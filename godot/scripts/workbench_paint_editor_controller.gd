@@ -56,6 +56,8 @@ var _save_hold := false
 var _message := "Drag to paint · paused construction"
 var last_result: Dictionary = {}
 var last_receipt: Dictionary = {}
+var _phase_profile_enabled: bool = OS.get_environment("CYBERSAND_PAINT_PHASE_PROFILE") == "1"
+var _fill_phase_accum: Dictionary = {}
 var _retired_operation := 0
 var _retired_history_job: Dictionary = {}
 var completed_actions := 0
@@ -692,6 +694,7 @@ func copy_selection() -> bool:
 	return _queue_capture("copy",selection)
 
 func fill_at(point: Vector2i) -> bool:
+	if _phase_profile_enabled: _fill_phase_accum={"capture_elapsed_usec":0,"capture_inside_step_wall_usec":0,"capture_attempts":0}
 	var region := selection
 	if not region.has_area() or not region.has_point(point):
 		var size := Vector2i(256,256).min(extent())
@@ -767,6 +770,7 @@ func _begin_plan(job: Dictionary, label: String) -> bool:
 	return _start_planner(job)
 
 func _start_planner(job: Dictionary) -> bool:
+	if _phase_profile_enabled: job.phase_profile=true
 	_planning_job = job
 	_planning_cancelled = false
 	_planner = Thread.new()
@@ -784,6 +788,8 @@ func _start_planner(job: Dictionary) -> bool:
 
 # Copied values only: this thread never reads a World or scene object.
 func _plan(job: Dictionary) -> Dictionary:
+	var profile: bool = bool(job.get("phase_profile",false))
+	var geometry_started: int = Time.get_ticks_usec() if profile else 0
 	var cells := PackedInt32Array()
 	var shape: Dictionary = {}
 	var dimensions: Vector2i = job.extent
@@ -851,6 +857,7 @@ func _plan(job: Dictionary) -> Dictionary:
 			cells[i*3] = shape.cells[i*2]
 			cells[i*3+1] = shape.cells[i*2+1]
 			cells[i*3+2] = int(job.material)
+	var history_started: int = Time.get_ticks_usec() if profile else 0
 	var candidate: Dictionary
 	if job.has("override_edits"):
 		candidate = job.setup.duplicate(true)
@@ -874,6 +881,8 @@ func _plan(job: Dictionary) -> Dictionary:
 		candidate = prepared.setup
 	var planned: Dictionary = {"accepted":true,"error":"","cells":cells,"setup":candidate}
 	if str(job.tool)=="Replace Material": planned.expected_before=shape.expected_before
+	if profile: planned.phase_profile={"geometry_wall_usec":history_started-geometry_started,
+		"history_prepare_wall_usec":Time.get_ticks_usec()-history_started}
 	return planned
 
 func _consume_plan() -> void:
@@ -1004,6 +1013,10 @@ func _receive(receipt: Dictionary) -> void:
 		_notify_history(operation.get("job",{}),retired,false)
 		return
 	if str(operation.kind) != "edit":
+		if _phase_profile_enabled and operation.kind=="fill":
+			_fill_phase_accum.capture_elapsed_usec=int(_fill_phase_accum.get("capture_elapsed_usec",0))+int(receipt.get("elapsed_usec",0))
+			_fill_phase_accum.capture_inside_step_wall_usec=int(_fill_phase_accum.get("capture_inside_step_wall_usec",0))+int(receipt.get("authoring_phase_profile",{}).get("inside_step_wall_usec",0))
+			_fill_phase_accum.capture_attempts=int(_fill_phase_accum.get("capture_attempts",0))+1
 		if operation.kind == "strata_capture":
 			var copied := receipt.duplicate(true)
 			if bool(operation.get("cancel_requested",false)):
@@ -1038,6 +1051,10 @@ func _receive(receipt: Dictionary) -> void:
 				"fence":_source(receipt),"label":"Fill"}
 			_start_planner(job)
 		return
+	if _phase_profile_enabled:
+		var phase: Dictionary = operation.get("planned",{}).get("phase_profile",{}).duplicate(true)
+		if str(operation.job.get("tool",""))=="Fill": phase.merge(_fill_phase_accum,true)
+		last_receipt.creative_phase_profile=phase
 	_receive_edit(operation,receipt,current)
 	var completed := receipt.duplicate(true)
 	completed.recorded = not _save_hold

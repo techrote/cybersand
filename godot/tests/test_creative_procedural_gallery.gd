@@ -119,8 +119,8 @@ func changed_pixels(before: Image,after: Image) -> int:
 	var high:=Vector2i(a.max(b).floor())
 	var area:=Rect2i(low,high-low).intersection(Rect2i(Vector2i.ZERO,before.get_size()))
 	var changed: int=0
-	for y: int in range(area.position.y+2,area.end.y,4):
-		for x: int in range(area.position.x+2,area.end.x,4):
+	for y: int in range(area.position.y+1,area.end.y,2):
+		for x: int in range(area.position.x+1,area.end.x,2):
 			var c: Color=before.get_pixel(x,y)
 			var d: Color=after.get_pixel(x,y)
 			if absf(c.r-d.r)+absf(c.g-d.g)+absf(c.b-d.b)>0.12: changed+=1
@@ -266,7 +266,8 @@ func reopen() -> void:
 	if not check(file!=null,"independent expected IDs retained"): return
 	expected=file.get_buffer(file.get_length()).to_int32_array()
 	file.close()
-	check(expected.size()==512*512 and await capture(Rect2i(0,0,512,512))==expected,
+	var observed: PackedInt32Array=await capture(Rect2i(0,0,512,512))
+	check(expected.size()==512*512 and observed==expected,
 		"fresh-process complete native gallery identical")
 	bench._set_view(Vector2.ZERO,Vector2i(512,512))
 	await process_frame

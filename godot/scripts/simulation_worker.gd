@@ -177,6 +177,8 @@ var _paint_native_wall_usec: int = 0
 var _paint_native_max_cycle_usec: int = 0
 var _paint_native_max_steps: int = 0
 var _paint_native_max_apply_steps: int = 0
+var _paint_phase_profile: bool = OS.get_environment("CYBERSAND_PAINT_PHASE_PROFILE") == "1"
+var _paint_phase_work: Dictionary = {}
 # Qualification-only barriers, disabled unless explicitly enabled before startup.
 var _paint_contract_gates: bool = OS.get_environment("CYBERSAND_PAINT_CONTRACT_GATES") == "1"
 var _paint_contract_phase: String = ""
@@ -3460,6 +3462,16 @@ func _paint_step_context_locked(local_paused: bool) -> Dictionary:
 	return context
 
 
+func _paint_profiled_step(context: Dictionary) -> Dictionary:
+	if not _paint_phase_profile: return _paint_owner.step(_world,context)
+	var phase: String = str(_paint_owner.status)
+	var started: int = Time.get_ticks_usec()
+	var result: Dictionary = _paint_owner.step(_world,context)
+	var elapsed: int = Time.get_ticks_usec()-started
+	_paint_phase_work[phase]=int(_paint_phase_work.get(phase,0))+elapsed
+	return result
+
+
 func _consume_paint(local_paused: bool) -> void:
 	# Only the existing exclusive simulation owner calls the executor.
 	if _paint_contract_gates: _paint_contract_wait_gate("before_consume")
@@ -3481,9 +3493,10 @@ func _consume_paint(local_paused: bool) -> void:
 		_paint_native_max_steps = 0
 		_paint_native_max_apply_steps = 0
 		_paint_contract_same_cycle_witness = {}
+		_paint_phase_work = {}
 	var receipt: Dictionary = {}
 	if not _paint_native_burst:
-		receipt = _paint_owner.step(_world, context)
+		receipt = _paint_profiled_step(context)
 		if _paint_contract_gates: _paint_contract_after_step(receipt)
 	else:
 		# Soft 6ms elapsed-work budget, hard four-step cap. A single native
@@ -3500,7 +3513,7 @@ func _consume_paint(local_paused: bool) -> void:
 				_mutex.unlock()
 			var before: int = _paint_owner.applied
 			var phase_before: String = _paint_owner.status
-			receipt = _paint_owner.step(_world, context)
+			receipt = _paint_profiled_step(context)
 			steps += 1
 			var after: int = _paint_owner.applied
 			if after > before: apply_steps += 1
@@ -3536,6 +3549,13 @@ func _consume_paint(local_paused: bool) -> void:
 				"hard_step_limit":4, "soft_budget_usec":6000}
 			if _paint_contract_same_cycle and not _paint_contract_same_cycle_witness.is_empty():
 				receipt.same_cycle_fence = _paint_contract_same_cycle_witness.duplicate(true)
+	if _paint_phase_profile and not receipt.is_empty():
+		var inside: int = 0
+		for v: int in _paint_phase_work.values(): inside+=v
+		receipt.authoring_phase_profile={"inside_step_wall_usec":inside,"capture_wall_usec":int(_paint_phase_work.get("capturing",0)),
+			"validation_wall_usec":int(_paint_phase_work.get("validating",0)),
+			"application_wall_usec":int(_paint_phase_work.get("executing",0)),
+			"outside_step_elapsed_usec":maxi(0,int(receipt.get("elapsed_usec",0))-inside)}
 	var progress: Dictionary = _paint_owner.progress()
 	_mutex.lock()
 	_paint_inflight = false

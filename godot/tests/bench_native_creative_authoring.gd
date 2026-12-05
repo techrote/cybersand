@@ -165,9 +165,10 @@ func run() -> void:
 		return
 	var native_enabled: bool = OS.get_environment("CYBERSAND_PAINT_NATIVE_SLICES") == "1"
 	var burst: bool = OS.get_environment("CYBERSAND_PAINT_NATIVE_BURST") == "1"
-	var mode: String = "native-burst" if burst else ("native-single" if native_enabled else "scalar")
+	var row_span: bool = OS.get_environment("CYBERSAND_PAINT_HOTPATH_004") == "1"
+	var mode: String = "native-span-burst" if row_span else ("native-burst" if burst else ("native-single" if native_enabled else "scalar"))
 	var slices: int = 4 if burst else 1
-	if not check(not burst or native_enabled, "burst requires compiled native slice mode"):
+	if not check((not burst or native_enabled) and (not row_span or (native_enabled and burst)), "burst and span require the compiled native slice mode"):
 		quit(1)
 		return
 	host = load("res://main.tscn").instantiate()
@@ -315,6 +316,10 @@ func run() -> void:
 		"requested_cells":requested,"applied":int(receipt.get("applied",0)),
 		"capture_region_size":region.size,
 		"native_slice_enabled":native_enabled,
+		"row_span_enabled":row_span,
+		"executor_phase_profile":receipt.get("authoring_phase_profile",{}),
+		"creative_phase_profile":receipt.get("creative_phase_profile",{}),
+		"engine_static_memory_peak_bytes":OS.get_static_memory_peak_usage(),
 		"native_slice_calls":int(receipt.get("native_slice_calls",0)),
 		"max_slices_per_cycle":slices,
 		"worker_budget_usec":6000 if burst else 0,
