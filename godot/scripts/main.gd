@@ -5,6 +5,10 @@ var _rrc_process_sequence: int = 0
 var _rrc_physics_sequence: int = 0
 var _rrc_seen_request: int = -1
 var _rrc_seen_applied: bool = false
+# Experimental scalar draw witnesses; no rendering or readiness policy changes.
+var _rrc_draw_pre_count: int = 0
+var _rrc_draw_post_count: int = 0
+var _rrc_draw_connected: bool = false
 
 const MaterialPublisher = preload("res://scripts/blit_material_publisher.gd")
 const FullImageRingPublisher = preload("res://scripts/full_image_ring_publisher.gd")
@@ -2181,6 +2185,10 @@ func apply_player_environment_profile(candidate: Dictionary) -> void:
 
 func _ready() -> void:
 	_rrc_mark_main("ready_enter")
+	if _rrc_trace.enabled and OS.get_environment("CYBERSAND_WORKBENCH_DRAW_TRACE") == "1":
+		RenderingServer.frame_pre_draw.connect(_rrc_draw_pre)
+		RenderingServer.frame_post_draw.connect(_rrc_draw_post)
+		_rrc_draw_connected = true
 	if _flight_pacing:
 		simulation_worker.workbench_sample_completed.connect(_service_held_flight_callback, CONNECT_DEFERRED)
 		RenderingServer.frame_post_draw.connect(_service_held_flight_callback)
@@ -2395,6 +2403,10 @@ func _notification(what: int) -> void:
 
 func _exit_tree() -> void:
 	_rrc_mark_main("exit_tree_enter")
+	if _rrc_draw_connected:
+		RenderingServer.frame_pre_draw.disconnect(_rrc_draw_pre)
+		RenderingServer.frame_post_draw.disconnect(_rrc_draw_post)
+		_rrc_draw_connected = false
 	if _owner_gameplay != null:
 		RenderingServer.frame_post_draw.disconnect(_owner_gameplay.draw)
 		_owner_gameplay.close()
@@ -8903,6 +8915,20 @@ func material_name(material_id: int) -> String:
 			return "material-%d" % material_id
 
 # Copy only Main-owned identity and immutable snapshot scalars.
+# The registered focus runners use --render-thread safe. Do not touch the
+# main-thread trace or scene state from a render-thread callback.
+func _rrc_draw_pre() -> void:
+	if OS.get_thread_caller_id() != OS.get_main_thread_id() or _rrc_draw_pre_count >= 8:
+		return
+	_rrc_draw_pre_count += 1
+	_rrc_mark_main("draw_pre", {"draw_index": _rrc_draw_pre_count})
+
+func _rrc_draw_post() -> void:
+	if OS.get_thread_caller_id() != OS.get_main_thread_id() or _rrc_draw_post_count >= 8:
+		return
+	_rrc_draw_post_count += 1
+	_rrc_mark_main("draw_post", {"draw_index": _rrc_draw_post_count})
+
 func _rrc_mark_main(event: String, extra: Dictionary = {}) -> void:
 	if not _rrc_trace.enabled: return
 	var values: Dictionary = {"host_id":get_instance_id(),
