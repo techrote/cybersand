@@ -11,8 +11,8 @@ import hashlib
 import json
 from pathlib import Path
 from canonical import digest_value, require
-from reduce_engine import atoms, capture, close, reduce_source_partition, reduce_transfer
-from reduce_compact_recut import geometry, plan, whole_retirement
+from reduce_engine import atoms, capture, close, grid_integer, reduce_source_partition, reduce_transfer
+from reduce_compact_recut import geometry, plan
 from reduce_compact_envelope_reuse import direct_native
 from reduce_dynamic_destruction import compact_transfer, full_resource_key, physical, selected_transfer
 from reduce_micro_retirement import reduce_retirement
@@ -34,7 +34,7 @@ def read_log(path):
     return result
 
 
-def native_claims(row, expected):
+def native_claims(row, expected, retirement_prepared=False):
     status = row["m5"]
     if "debris" not in status:
         require(not expected and not status.get("motion", []) and row["native_readback"] == [], "Missing native claim authority")
@@ -42,14 +42,16 @@ def native_claims(row, expected):
     lane = status["debris"]; claims = status["motion"]
     require(len(claims) == digest_value(lane["active"]) == digest_value(status["motion_active"]) <= 4096,
             "Active native population differs")
-    require(status.get("motion_held") is False and status.get("pending") is False,
-            "Completed native observation is held or has pending transfer custody")
+    require(status.get("motion_held") is False and status.get("pending") is retirement_prepared,
+            "Native observation has an unregistered held or pending frontier")
     result = {}; points = set(); momentum = [0, 0]
     for cell in claims:
-        serial = digest_value(cell["serial"]); point = tuple(cell["position"]); velocity = tuple(cell["velocity_q"])
+        serial = digest_value(cell["serial"])
+        point = tuple(grid_integer(v, "native claim coordinate") for v in cell["position"])
+        velocity = tuple(grid_integer(v, "native q256 velocity") for v in cell["velocity_q"])
         require(serial > 0 and serial not in result and point not in points and len(point) == len(velocity) == 2,
                 "Duplicate or invalid native claim")
-        require(all(type(v) is int for v in (*point, *velocity)) and 0 <= point[0] < 512 and 0 <= point[1] < 1024 and
+        require(0 <= point[0] < 512 and 0 <= point[1] < 1024 and
                 all(-2048 <= v <= 2048 for v in velocity) and cell["material"] == 43,
                 "Native claim left declared source/material/motion bounds")
         points.add(point); result[serial] = (point, velocity, 43)
@@ -90,8 +92,9 @@ def reduce_report(report):
     active = {}; earlier = set(); resources = set(); generations = set(); freed = set(); slot_generations = {}
     sinks = 0; intervals = 0; observed = 0; contacts = {}; retirements = []; recuts = []; reuses = []
     admitted_parents = set(); previous_claims = {}; native_origin = {}; maximum_compacts = 0
+    lane_identity = None; deposited = {}
 
-    def observe(row):
+    def observe(row, retirement_prepared=False):
         nonlocal observed, maximum_compacts
         inv = roster_inventory(row["inventory"])
         require(inv["full"] == full and inv["native"] == native and inv["complete"] == total and not inv["held"] and
@@ -147,7 +150,10 @@ def reduce_report(report):
             expected -= sum(accounting[k][material] for k in ("authored_destroyed", "destroyed", "expired", "reset_disposed"))
             require(expected == total[material], "Lifetime material accounting does not close")
         observed += 1
-        return native_claims(row, earlier)
+        if lane_identity is not None:
+            require(tuple(digest_value(row["m5"][key]) for key in ("world_identity", "world_incarnation", "owner_generation",
+                    "native_instance_id", "motion_lane_generation")) == lane_identity, "Same-World native owner or lane identity changed")
+        return native_claims(row, earlier, retirement_prepared)
 
     def same_time(before, after):
         require((before["tick"], before["physics_step"]) == (after["tick"], after["physics_step"]), "Transaction advanced simulation time")
@@ -193,6 +199,8 @@ def reduce_report(report):
     native[43] += 15
     earlier = {digest_value(c["serial"]) for c in prep["native_after"]["m5"]["motion"]}
     require(len(earlier) == 15, "Earlier native identity population changed")
+    lane_identity = tuple(digest_value(prep["native_after"]["m5"][key]) for key in ("world_identity", "world_incarnation",
+                          "owner_generation", "native_instance_id", "motion_lane_generation"))
     previous_claims = observe(prep["native_after"]); native_origin = dict(previous_claims)
     previous = prep["native_after"]
     require((previous["tick"], previous["physics_step"]) == (1, 0), "Initial authoring or transfer advanced time")
@@ -250,7 +258,12 @@ def reduce_report(report):
             group = [a for a in attempts if a["waited_intervals"] == waited]
             require(sorted(a["slot"] for a in group) == expected_slots, "Natural retirement attempt omitted, duplicated or reordered")
             for attempt in group:
-                same_time(previous, attempt["before"]); observe(attempt["before"]); observe(attempt["after"])
+                same_time(previous, attempt["before"]); observe(attempt["before"])
+                accepted_preparation = attempt["receipt"].get("accepted") is True
+                if accepted_preparation:
+                    require(attempt["receipt"]["retirement"]["phase"] == "Prepared" and
+                            attempt["receipt"]["retirement"]["pending"] is True, "Accepted preparation lacks explicit pending custody")
+                observe(attempt["after"], retirement_prepared=accepted_preparation)
                 same_time(attempt["before"], attempt["after"])
                 if not attempt["receipt"].get("accepted"):
                     require(attempt["receipt"].get("reason") == "Unsupported", "Unregistered natural retirement refusal")
@@ -267,6 +280,8 @@ def reduce_report(report):
                 points = {(credit["x"], credit["y"]): credit for credit in complete["native_credit"]}
                 require(len(points) == reduced["atoms"] == 7, "Exact child native deposition changed")
                 direct_native(retirement["native_cells"], points)
+                require(not set(points).intersection(deposited), "A later retirement overwrote earlier deposited material")
+                deposited.update(points)
                 del active[tx]; freed.add(natural["resource"]); native[43] += 7
                 observe(retirement["after"]); same_time(retirement["before"], retirement["after"])
                 require(not retirement["after"]["m5"]["microfragments"][natural["slot"]]["active"] and
@@ -282,15 +297,23 @@ def reduce_report(report):
             len(recuts) == 3 and len(reuses) == 6 and len(resources) == len(freed) == 9 and maximum_compacts == 2,
             "Final exact lifecycle or resource population differs")
     require(all(previous_claims[s][0][1] > native_origin[s][0][1] for s in earlier), "Earlier native cohort did not actually continue falling")
+    require(len(deposited) == 42, "Natural deposited-cell identity population changed")
+    direct_native(case["final_deposited_native_cells"], deposited)
     expected_checks = 563 + sum(20 + len(c["waits"]) + sum(not a["receipt"].get("accepted", False) for a in c["attempts"]) for c in case["cycles"]) + 3
     require(report["checks"] == expected_checks, "Actual assertion population changed")
-    whole_retirement(case, case["final"])
+    owner_retirement = case["whole_owner_retirement"]
+    require(case["helper_empty"] is True and case["final"]["raw_resources"] == [] and
+            case["final"]["helper"]["pooled_shapes"] == case["final"]["helper"]["pooled_shape_references"] == 0 and
+            owner_retirement.get("accepted") is True and owner_retirement.get("phase") == "held" and
+            owner_retirement.get("reason") == "native_owner_retired" and "m5_micro_resource_retirement" not in owner_retirement,
+            "Empty compact helper or explicit final owner retirement differs")
     return {"schema": "cybersand.m5.recut-continuing-stress-reduction.v1", "ok": True,
             "evidence_reduction": "PASS", "physical_disposition": "PASS_BOUNDED_DOMAIN", "checks": report["checks"],
             "cycles": 3, "recuts": recuts, "natural_retirements": retirements, "slot_reuses": reuses,
             "actual_native_intervals": intervals, "independent_snapshots": observed, "earlier_active_native_claims": len(earlier),
             "native_claim_minimum_fall_cells": min(previous_claims[s][0][1] - native_origin[s][0][1] for s in earlier),
-            "actual_compact_resources_created_and_freed": len(resources), "maximum_simultaneous_compacts": maximum_compacts,
+            "actual_compact_resources_created_and_freed": len(resources), "maximum_compacts_at_completed_observations": maximum_compacts,
+            "compact_slot_capacity": 4, "final_exact_deposited_native_cells": len(deposited),
             "natural_refusals": sum(not a["receipt"].get("accepted", False) for c in case["cycles"] for a in c["attempts"]),
             "final_material_partition": {"authored": 548, "authored_sinks": 7, "coherent": 484, "compact": 0, "native": 57},
             "original405_new_comparison_identities": 0, "representation_equivalence": "INCONCLUSIVE",
@@ -312,6 +335,13 @@ def adverse(report):
         ("unknown_parent_impulse", lambda r: r["records"][0]["cycles"][2]["separation"][1].update(commands=[{"kind": "impulse"}])),
         ("lost_retirement_refusal", lambda r: r["records"][0]["cycles"][0]["attempts"].pop(0)),
         ("wrong_final_census", lambda r: r["records"][0]["final"]["inventory"]["complete_material_counts"].__setitem__(43, 540)),
+        ("pending_completed_interval", lambda r: r["records"][0]["cycles"][0]["waits"][0]["after"]["m5"].update(pending=True)),
+        ("hidden_pending_preparation", lambda r: next(a for a in r["records"][0]["cycles"][0]["attempts"] if a["receipt"].get("accepted"))["after"]["m5"].update(pending=False)),
+        ("pooled_shape_leak", lambda r: r["records"][0]["final"]["helper"].update(pooled_shape_references=1)),
+        ("owner_retirement_not_acknowledged", lambda r: r["records"][0]["whole_owner_retirement"].update(accepted=False)),
+        ("substituted_native_lane", lambda r: r["records"][0]["cycles"][1]["after"]["m5"].update(motion_lane_generation="999")),
+        ("lost_prior_native_deposit", lambda r: r["records"][0]["final_deposited_native_cells"].pop()),
+        ("changed_prior_native_deposit", lambda r: r["records"][0]["final_deposited_native_cells"][0]["actual"].update(temperature=201)),
     ]
     rejected = []
     for name, mutation in mutations:

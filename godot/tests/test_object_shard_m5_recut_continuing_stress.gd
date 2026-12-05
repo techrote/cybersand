@@ -190,6 +190,11 @@ func run() -> void:
 			if not stress_cycle(value,index,record):
 				break
 		record["final"] = stress_snapshot(value)
+		var deposited: Array = []
+		for cycle: Dictionary in record.cycles:
+			for retirement: Dictionary in cycle.retirements:
+				deposited.append_array(retirement.complete.get("retirement",{}).get("native_credit",[]))
+		record["final_deposited_native_cells"] = chain_native_cells(value,deposited)
 	var owner: RefCounted = value.owner
 	var helper: RefCounted = owner._m5_micro_destination
 	if owner._m5_pending:
