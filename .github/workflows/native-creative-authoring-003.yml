@@ -261,7 +261,9 @@ jobs:
           w=rows[0]["same_cycle_witnesses"]
           assert [r["mode"] for r in w]==["continue","stop","settings","authoring","policy","transition","stop"],w
           assert all(r["diagnostic_timing_override"] and r["first_step"]==1 and r["second_step"]==2 and r["applied_before"]==4096 for r in w),w
-          assert w[0]["applied_after"]==8192 and w[0]["applied"]==16384
+          assert w[0]["applied_after"]==8192 and w[0]["applied"]==16384 and w[0]["maximum_apply_steps_per_cycle"]>=2
+          assert all(2<=r["maximum_steps_per_cycle"]<=4 and r["fence_to_observed_receipt_usec"]>0 and len(r["applied_material_sha256"])==64 and len(r["restored_material_sha256"])==64 for r in w),w
+          assert len({r["restored_material_sha256"] for r in w})==1,w
           assert all(r["applied_after"]==4096 and r["applied"]==4096 and r["receipt_status"]=="partial" for r in w[1:]),w
           p.with_suffix(".json").write_text(json.dumps(rows[0],indent=2))
           print("CREATIVE_SAME_CYCLE_PASS",len(w))

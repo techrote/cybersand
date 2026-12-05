@@ -18,10 +18,13 @@ var contract_gate_witnesses: int = 0
 var same_cycle_witnesses: Array[Dictionary] = []
 func sources() -> Dictionary:
 	var out := {}
-	for name: String in ["main.gd","simulation_worker.gd","shared_workbench.gd","workbench_setup.gd","workbench_paint_editor_executor.gd","workbench_paint_editor_controller.gd","workbench_paint_editor_history.gd","workbench_paint_editor_shapes.gd","workbench_paint_editor_overlay.gd"]:
+	for name: String in ["main.gd","simulation_worker.gd","shared_workbench.gd","workbench_setup.gd","workbench_paint_editor_executor.gd","workbench_paint_editor_controller.gd","workbench_paint_editor_history.gd","workbench_paint_editor_shapes.gd","workbench_paint_procedural.gd","workbench_paint_editor_overlay.gd"]:
 		out[name]=FileAccess.get_sha256("res://scripts/"+name)
 	out["test_paint_editor_native.gd"]=FileAccess.get_sha256("res://tests/test_paint_editor_native.gd")
-	out["native_linux"]=FileAccess.get_sha256("res://addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so")
+	if OS.get_name()=="Windows":
+		out["native_windows"]=FileAccess.get_sha256("res://addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll")
+	else:
+		out["native_linux"]=FileAccess.get_sha256("res://addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so")
 	return out
 func _initialize() -> void: run.call_deferred()
 func check(value: bool, label: String) -> bool:
@@ -260,6 +263,7 @@ func test_same_cycle() -> void:
 			worker.paint_stop()
 			worker.paint_contract_release_gate()
 			return
+		var fence_requested_usec: int = Time.get_ticks_usec()
 		match mode:
 			"stop": worker.paint_stop()
 			"settings":
@@ -269,6 +273,9 @@ func test_same_cycle() -> void:
 				check(worker.paint_contract_inject_fence(mode),mode+" simulated owner-context fence injected")
 		check(worker.paint_contract_release_gate(),mode+" diagnostic barrier released")
 		var receipt: Dictionary = await result()
+		var fence_to_receipt_usec: int = Time.get_ticks_usec()-fence_requested_usec
+		var profile: Dictionary = receipt.get("native_burst_profile",{})
+		check(int(profile.get("maximum_steps_per_cycle",0)) in [2,3,4] and int(profile.get("hard_step_limit",0))==4 and int(profile.get("soft_budget_usec",0))==6000,mode+" same-cycle diagnostic retains four-step cap")
 		var witness: Dictionary = receipt.get("same_cycle_fence",{})
 		if not check(witness.get("diagnostic_timing_override",false)
 				and int(witness.get("first_step",0))==1 and int(witness.get("second_step",0))==2
@@ -295,8 +302,11 @@ func test_same_cycle() -> void:
 				mode+" exact acknowledged native prefix"): return
 		var captured: Dictionary = await submit({"kind":"capture","region":area})
 		var ids: PackedInt32Array = captured.get("materials",PackedInt32Array())
-		check(ids.size()==16384 and ids.count(58)==prefix and ids.count(0)==16384-prefix,
-			mode+" entire native region confirms no hidden tail")
+		var ordered_prefix: bool = ids.size()==16384
+		for i: int in range(ids.size()):
+			if ids[i] != (58 if i<prefix else 0): ordered_prefix=false; break
+		check(ordered_prefix,mode+" entire ordered native prefix and untouched tail")
+		var applied_hash: String = witnesses.back().sha256 if not witnesses.is_empty() else ""
 		for i: int in range(prefix): exact[i*3+2]=before[i]
 		var inverse: Dictionary = await submit({"kind":"edit","cells":exact,"expected_before":after})
 		check(inverse.get("status")=="completed",mode+" inverse recovery completed")
@@ -307,6 +317,11 @@ func test_same_cycle() -> void:
 		row.mode = mode
 		row.receipt_status = receipt.get("status")
 		row.applied = prefix
+		row.fence_to_observed_receipt_usec=fence_to_receipt_usec
+		row.applied_material_sha256=applied_hash
+		row.restored_material_sha256=witnesses.back().sha256 if not witnesses.is_empty() else ""
+		row.maximum_steps_per_cycle=int(profile.get("maximum_steps_per_cycle",0))
+		row.maximum_apply_steps_per_cycle=int(profile.get("maximum_apply_steps_per_cycle",0))
 		same_cycle_witnesses.append(row)
 
 
