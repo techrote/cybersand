@@ -9,6 +9,31 @@ const STRESS_REST_LIMIT: int = 60
 
 func stress_snapshot(value: Dictionary) -> Dictionary:
 	var state: Dictionary = chain_snapshot(value)
+	# Exact sparse carrier for the occupied material arrays; the complete material
+	# inventory and independent actual backend geometry remain separately recorded.
+	# Repeated historical transfer captures are retained in their own receipts.
+	for full: Dictionary in state.full_physical:
+		full.erase("payload")
+	var sparse: Array[Dictionary] = []
+	for source: Dictionary in state.native_shards:
+		var reduced: Dictionary = {}
+		for key: String in ["id","generation","width","height","owns_inventory","has_body","geometry_pending"]:
+			reduced[key] = source[key]
+		reduced["occupied"] = []
+		for index: int in range(source.materials.size()):
+			if int(source.materials[index])!=0:
+				reduced.occupied.append([index,int(source.materials[index]),int(source.states_a[index]),
+					int(source.states_b[index]),int(source.temperature[index]),int(source.roles[index]),int(source.incarnations[index])])
+		sparse.append(reduced)
+	state["native_shards"] = sparse
+	var status: Dictionary = {}
+	for key: String in ["schema","ok","accepted","reason","enabled","phase","pending","tick","world_identity",
+		"world_incarnation","owner_generation","native_instance_id","ordinary_full_body_limit",
+		"microfragment_capacity_slots","microfragment_capacity_atoms","microfragment_capacity_shapes","microfragment_count",
+		"microfragments","motion","motion_held","motion_active","motion_frontier","motion_lane_generation","debris"]:
+		if state.m5.has(key):
+			status[key] = state.m5[key]
+	state["m5"] = status
 	state["native_readback"] = []
 	for claim: Dictionary in state.m5.get("motion",[]):
 		var point := Vector2i(int(claim.position[0]),int(claim.position[1]))

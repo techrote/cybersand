@@ -15,7 +15,6 @@ from reduce_engine import atoms, capture, close, reduce_source_partition, reduce
 from reduce_compact_recut import geometry, plan, whole_retirement
 from reduce_compact_envelope_reuse import direct_native
 from reduce_dynamic_destruction import compact_transfer, full_resource_key, physical, selected_transfer
-from reduce_matched_contacts import source_atoms
 from reduce_micro_retirement import reduce_retirement
 from reduce_micro_roster import roster_inventory
 
@@ -103,7 +102,12 @@ def reduce_report(report):
         for body in row["full_physical"]:
             identity = digest_value(body["id"])
             shard = next(s for s in row["native_shards"] if digest_value(s["id"]) == identity)
-            payload = source_atoms(shard)
+            require(shard["owns_inventory"] is True and shard["has_body"] is True and shard["geometry_pending"] is False and
+                    digest_value(shard["generation"]) > 0 and 0 < shard["width"] * shard["height"] <= 16384,
+                    "Full source authority or storage bounds changed")
+            payload = {cell[0]: tuple(cell[1:]) for cell in shard["occupied"]}
+            require(len(payload) == len(shard["occupied"]) and all(len(cell) == 7 and 0 <= cell[0] < shard["width"] * shard["height"]
+                    and all(type(value) is int for value in cell) for cell in shard["occupied"]), "Sparse material carrier lost or duplicated source cells")
             require(payload == {index: value for (owner, index), value in full.items() if owner == identity},
                     "Full material carrier differs from complete inventory")
             geometry(body["physical"], [(i % shard["width"], i // shard["width"]) for i in payload])
