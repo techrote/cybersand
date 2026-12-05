@@ -5,6 +5,7 @@ extends SceneTree
 # No controller instrumentation dependency and no production configuration.
 # Run with a newly source-built native DLL in a disposable source checkout.
 const Setup = preload("res://scripts/workbench_setup.gd")
+const FrameCoordinates = preload("res://tests/creative_framebuffer_coordinates.gd")
 class FocusHost extends "res://scripts/main.gd":
 	func _actor_window_has_focus() -> bool: return true
 
@@ -108,11 +109,12 @@ func interior_frame_samples(seed: Vector2i, side: int, screenshot: Image) -> Arr
 	var locations: Array[Dictionary] = []
 	var spread: int = maxi(8, int(side / 6))
 	var extent := Rect2i(Vector2i.ZERO,screenshot.get_size())
+	var mapping: Transform2D = FrameCoordinates.in_texture(host.presentation_camera_screen_transform(),FrameCoordinates.viewport_texture_offset(root,screenshot.get_size()))
 	for dy: int in [-2,-1,0,1,2]:
 		for dx: int in [-2,-1,0,1,2]:
 			var cell: Vector2i = seed + Vector2i(dx,dy)*spread
 			# The shader's world-to-framebuffer mapping includes final window stretch.
-			var screen: Vector2 = host.presentation_camera_screen_transform() * (Vector2(cell)+Vector2(0.5,0.5))
+			var screen: Vector2 = mapping * (Vector2(cell)+Vector2(0.5,0.5))
 			var pixel: Vector2i = Vector2i(screen.round())
 			if not extent.has_point(pixel): continue
 			locations.append({"cell":cell,"pixel":pixel,"before":screenshot.get_pixelv(pixel)})
@@ -121,14 +123,21 @@ func interior_frame_samples(seed: Vector2i, side: int, screenshot: Image) -> Arr
 # The Workbench shader uses an aspect-fit presentation path that is not
 # equivalent to the mouse's cell-to-screen conversion. Take the actual
 # rendered WorldView content bounds and compare pixels inside that region.
-func visible_world_screen_rect(screenshot: Image) -> Rect2i:
+func visible_world_screen_rect(screenshot: Image, edited: Rect2i) -> Rect2i:
+	var offset: Vector2 = FrameCoordinates.viewport_texture_offset(root,screenshot.get_size())
+	if not offset.is_finite(): return Rect2i()
 	var local: Rect2 = host.view_content_rect()
-	var canvas: Transform2D = host._world_view_screen_transform()
+	var canvas: Transform2D = FrameCoordinates.in_texture(host._world_view_screen_transform(),offset)
 	var a: Vector2 = canvas * local.position
 	var b: Vector2 = canvas * local.end
 	var low: Vector2i = Vector2i(a.min(b).floor())
 	var high: Vector2i = Vector2i(a.max(b).ceil())
-	return Rect2i(low,high-low).intersection(Rect2i(Vector2i.ZERO,screenshot.get_size()))
+	var mapping: Transform2D = FrameCoordinates.in_texture(host.presentation_camera_screen_transform(),offset)
+	var ea: Vector2 = mapping * Vector2(edited.position)
+	var eb: Vector2 = mapping * Vector2(edited.end)
+	var elo: Vector2i = Vector2i(ea.min(eb).ceil())
+	var ehi: Vector2i = Vector2i(ea.max(eb).floor())
+	return Rect2i(low,high-low).intersection(Rect2i(Vector2i.ZERO,screenshot.get_size())).intersection(Rect2i(elo,ehi-elo))
 
 func changed_world_screen_samples(before: Image, after: Image, region: Rect2i) -> Dictionary:
 	var checked := 0
@@ -216,8 +225,16 @@ func run() -> void:
 	await RenderingServer.frame_post_draw
 	await RenderingServer.frame_post_draw
 	var before_frame: Image = root.get_texture().get_image()
+	var offset: Vector2 = FrameCoordinates.viewport_texture_offset(root,before_frame.get_size())
+	if not check(offset.is_finite(),"valid window-to-viewport texture offset"):
+		quit(1)
+		return
+	var baseline_window_size: Vector2i = root.size
+	var baseline_mapping: Transform2D = host.presentation_camera_screen_transform()
+	var baseline_screen: Transform2D = host._world_view_screen_transform()
 	var pixels: Array[Dictionary] = interior_frame_samples(seed,side,before_frame)
-	var screen_world: Rect2i = visible_world_screen_rect(before_frame)
+	var fill_region := Rect2i(seed-Vector2i(side >> 1,side >> 1),Vector2i(side,side))
+	var screen_world: Rect2i = visible_world_screen_rect(before_frame,fill_region)
 	if not check(screen_world.size.x>=128 and screen_world.size.y>=128,
 			"actual framebuffer has sufficient WorldView content area"):
 		quit(1)
@@ -268,6 +285,11 @@ func run() -> void:
 		var frame_usec: int = Time.get_ticks_usec()
 		if first_post_draw_usec < 0: first_post_draw_usec = frame_usec
 		after_frame = root.get_texture().get_image()
+		if not check(root.size==baseline_window_size and after_frame.get_size()==before_frame.get_size() \
+				and host.presentation_camera_screen_transform().is_equal_approx(baseline_mapping) \
+				and host._world_view_screen_transform().is_equal_approx(baseline_screen),"stable Fill framebuffer mapping"):
+			quit(1)
+			return
 		render_attempts = attempt+1
 		var observed: Dictionary = changed_world_screen_samples(before_frame,after_frame,screen_world)
 		changed_pixels = int(observed.changed)
@@ -282,6 +304,7 @@ func run() -> void:
 	if visible_change_usec < 0:
 		print("PAINT_FILL_TOTAL_VISUAL_DIAGNOSTIC ",JSON.stringify({
 			"seed":seed,"side":side,"screen_size":before_frame.get_size(),
+			"window_size":baseline_window_size,"viewport_texture_offset":offset,
 			"world_view_rect":Rect2(host.world_view.global_position,host.world_view.size),
 			"view_content":host.view_content_rect(),
 			"mapped_input_samples":pixels,"screen_world_rect":screen_world,
@@ -352,7 +375,8 @@ func run() -> void:
 		"render_was_full_refresh":host.last_render_was_full_refresh,
 		"image_pixel_changed":visible_change_usec >= 0 and changed_pixels>=32,
 		"failures":failures,
-		"measurement_boundary":"UI fill_at request to first changed post-draw WorldView framebuffer sample after matching native revision; excludes physical scanout",
+		"window_size":str(baseline_window_size),"framebuffer_size":str(before_frame.get_size()),"viewport_texture_offset":str(offset),
+		"measurement_boundary":"UI fill_at request to first 32 changed post-draw samples inside actual Fill region and WorldView after matching native revision; image-local viewport pixels; excludes physical scanout",
 		"timing_note":"Native executor elapsed is scheduling-inclusive. Opt-in phase profiles report measured inside-step wall time, capture elapsed, geometry/history preparation; outside-step time is a residual, not CPU or exclusive scheduler wait."
 	}
 	print("NATIVE_CREATIVE_VISIBLE ",JSON.stringify(result))

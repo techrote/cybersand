@@ -5,6 +5,7 @@ extends SceneTree
 const Procedural = preload("res://scripts/workbench_paint_procedural.gd")
 const Setup = preload("res://scripts/workbench_setup.gd")
 const PixelCamera = preload("res://scripts/pixel_camera_transform.gd")
+const FrameCoordinates = preload("res://tests/creative_framebuffer_coordinates.gd")
 const SAVE_NAME := "native-creative-gallery-003"
 class FocusHost extends "res://scripts/main.gd":
 	func _actor_window_has_focus() -> bool: return true
@@ -111,10 +112,9 @@ func screenshot() -> Image:
 	await RenderingServer.frame_post_draw
 	return root.get_texture().get_image()
 
-# Root.get_texture() is in framebuffer pixels, not the unscaled canvas_items
-# coordinate space. Use the same viewport-aware screen mapping as Main's
-# material shader. Restrict the witness to cells whose authoritative IDs
-# actually changed, so a UI repaint or unrelated specimen cannot pass it.
+# Image-local viewport pixels: remove centered window letterbox offset
+# from the camera and content transforms. Restrict to authoritative changed
+# cells, so an unrelated UI repaint or specimen cannot pass.
 func changed_pixels(before: Image,after: Image,region: Rect2i,changed_cells: Dictionary,
 		mapping: Transform2D,screen: Transform2D,content: Rect2) -> int:
 	if before.get_size()!=after.get_size(): return 0
@@ -155,8 +155,10 @@ func gesture(tool: String,a: Vector2i,b: Vector2i,plan: Dictionary,label: String
 	var mapping: Transform2D=host.presentation_camera_screen_transform()
 	var screen: Transform2D=host._world_view_screen_transform()
 	var content: Rect2=host.view_content_rect()
+	var window_size: Vector2i=root.size
+	var texture_offset: Vector2=FrameCoordinates.viewport_texture_offset(root,before.get_size())
 	editor._overlay.visible=true
-	if not check(PixelCamera.is_axis_aligned(mapping) and PixelCamera.is_axis_aligned(screen)
+	if not check(texture_offset.is_finite() and PixelCamera.is_axis_aligned(mapping) and PixelCamera.is_axis_aligned(screen)
 			and content.has_area() and before.get_width()>0 and before.get_height()>0,
 			label+" valid framebuffer camera mapping"): return false
 	var press:=InputEventMouseButton.new()
@@ -194,10 +196,12 @@ func gesture(tool: String,a: Vector2i,b: Vector2i,plan: Dictionary,label: String
 		if not host.presentation_camera_screen_transform().is_equal_approx(mapping) \
 				or not host._world_view_screen_transform().is_equal_approx(screen) \
 				or not host.view_content_rect().is_equal_approx(content) \
-				or before.get_size()!=after.get_size():
+				or root.size!=window_size or before.get_size()!=after.get_size() \
+				or FrameCoordinates.viewport_texture_offset(root,after.get_size())!=texture_offset:
 			editor._overlay.visible=true
 			return check(false,label+" stable framebuffer camera mapping")
-		changed=changed_pixels(before,after,region,changed_cells,mapping,screen,content)
+		changed=changed_pixels(before,after,region,changed_cells,
+			FrameCoordinates.in_texture(mapping,texture_offset),FrameCoordinates.in_texture(screen,texture_offset),content)
 		if changed>=8: break
 	editor._overlay.visible=true
 	check(changed>=8,label+" actual changed WorldView pixels")
@@ -210,6 +214,8 @@ func gesture(tool: String,a: Vector2i,b: Vector2i,plan: Dictionary,label: String
 	specimens.append({"name":label,"cells":int(plan.count),"visible_samples":changed,
 		"authoritative_changed_cells":changed_cells.size(),"framebuffer_size":str(before.get_size()),
 		"camera_mapping":str(mapping),"screen_transform":str(screen),"content_rect":str(content),
+		"window_size":str(window_size),"viewport_texture_offset":str(texture_offset),
+		"image_camera_mapping":str(FrameCoordinates.in_texture(mapping,texture_offset)),
 		"world_bounds":str(region),"uploaded_revision":host.last_uploaded_revision,
 		"uploaded_generation":host.last_uploaded_world_generation})
 	return true
