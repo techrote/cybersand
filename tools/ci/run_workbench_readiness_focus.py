@@ -76,7 +76,8 @@ def main():
                 row["parent_verified"] = True
                 row["status"] = "passed" if process.returncode == 0 and document.get("completed") else "failed"
                 # Never overlap a successor with an uncertain or timed-out child.
-                stopped = not bool(document.get("completed"))
+                stopped = not bool(document.get("completed")) or any(
+                    item.get("process", {}).get("timed_out") for item in document.get("results", []))
             else:
                 profile = directory / "profile"
                 profile.mkdir()
@@ -101,7 +102,7 @@ def main():
                     if result.get("timed_out"):
                         stopped = True
                         raise ValueError("Timed out; preserve retirement uncertainty")
-                    if result.get("returncode") != 0:
+                    if result.get("exit_code") != 0:
                         raise ValueError("Original process failed")
                 case = next(case for case in ergonomics.CASES if case[0] == "deferred-paint")
                 row["assertions"] = ergonomics.summary(directory, case, ROOT)
