@@ -2572,11 +2572,13 @@ Result Coordinator::begin_owner_world_tick() {
         world_->completed_tick_index() != last_owner_tick_)
         return finish({Outcome::Fenced, {}, 0, Phase::Suspended,
             "only an idle exact same-World owner may authorize its next native tick"});
+    if (microfragment_active() && microfragment_domain()!=Outcome::Accepted)
+        return finish({Outcome::Fenced,{},0,Phase::Suspended,
+            "microfragment requires its admitted dry material domain"});
     for (const auto& micro:registry_.microfragments()) if (micro.active && (micro.quarantined || !micro.segments_since_tick ||
         micro.segments_since_tick>16 || micro.completed_native_tick!=world_->completed_tick_index() ||
         micro.observation.completed_tick!=world_->completed_tick_index() ||
-        micro.observation.physics_step<=micro.last_completed_physics_step ||
-        microfragment_domain()!=Outcome::Accepted))
+        micro.observation.physics_step<=micro.last_completed_physics_step))
         return finish({Outcome::Fenced,{},0,Phase::Suspended,
             "microfragment requires actual completed motion and its admitted dry material domain"});
     last_owner_population_ = world_->quantity_ledger().material_cells;

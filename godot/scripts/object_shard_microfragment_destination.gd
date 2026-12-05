@@ -293,6 +293,7 @@ func _read_slot(slot: Dictionary) -> Dictionary:
 		"destination_generation":slot.destination_generation,"geometry_revision":slot.geometry_revision,
 		"component_digest":slot.component_digest,"pose":[pose.origin.x,pose.origin.y,pose.get_rotation()],
 		"velocity":[velocity.x,velocity.y,omega],"mass":actual_mass,"inertia":actual_inertia,
+		"sleeping":PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_SLEEPING),
 		"com":[actual_com.x,actual_com.y],"shapes":shapes.duplicate(true),"contacts":contacts.duplicate(),
 		"direct_state_available":direct != null}
 	if direct != null:

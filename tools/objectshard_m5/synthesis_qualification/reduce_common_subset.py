@@ -46,7 +46,7 @@ def physical(value, payload, resource=None, space=None):
     return {"resource":rid,"space":sid,"mass":mass,"inertia":inertia,"world_com":world_com,"pose":pose,"velocity":velocity}
 
 
-def payload_partition(row, payload):
+def payload_partition(row, payload, retained_cells=21):
     initial,admitted,final=(inventory(row[key])for key in ("initial_inventory","post_transfer_inventory","final_inventory"))
     require(initial["complete"]==admitted["complete"]==final["complete"] and initial["native"]==admitted["native"]==final["native"] and
             not initial["micro"] and not initial["held"] and not admitted["held"] and not final["held"],"Common comparison global inventory does not close")
@@ -55,7 +55,7 @@ def payload_partition(row, payload):
         key=(digest_value(payload["source_id"]),atom["source_index"])
         expected=tuple(atom[k]for k in ("material","state_a","state_b","temperature","role","incarnation"))
         require(retained.pop(key,None)==expected,"Actual initial source did not own the captured comparison atom")
-    require(len(retained)==21,"Additional retained source differs from declared partial-input deviation")
+    require(len(retained)==retained_cells,"Additional retained source differs from declared partial-input deviation")
     if row["representation"]=="micro":
         require(admitted["micro"]==final["micro"]==payload["atoms"],"Actual compact material credit or continuation changed payload")
     else:
@@ -68,7 +68,7 @@ def payload_partition(row, payload):
     return initial,admitted,final
 
 
-def reduce_execution(row, entry, disposal=None):
+def reduce_execution(row, entry, disposal=None, retained_cells=21):
     fixture=entry["fixture"]
     same_fixture(row["original_fixture"],fixture)
     require(row["fixture_sha256"]==entry["fixture_sha256"] and row["case_id"]==fixture["case_id"] and
@@ -91,7 +91,7 @@ def reduce_execution(row, entry, disposal=None):
         lineage.append({"original":[original["incarnation"],original["birth"],original["due"]],
                         "actual":[atom["incarnation"],atom["birth_tick"],atom["next_due_tick"]]})
     require(all(x["original"]!=x["actual"] for x in lineage),"Registered partial lineage deviation unexpectedly disappeared")
-    initial,admitted,final=payload_partition(row,payload)
+    initial,admitted,final=payload_partition(row,payload,retained_cells)
     terrain={}
     for region in fixture["terrain_regions"]:
         x,y,w,h=region["rect"]
@@ -138,7 +138,7 @@ def reduce_execution(row, entry, disposal=None):
     return {"case_id":fixture["case_id"],"fixture_sha256":entry["fixture_sha256"],"representation":row["representation"],
             "disposition":"PARTIAL_COMPARISON","physical_disposition":"INCONCLUSIVE","actual_custody":"PASS_SCOPED",
             "canonical_component_digest":canonical["canonical_component_digest"],"occupied_cells":len(payload["atoms"]),
-            "additional_retained_source_cells":21,"actual_lineage_deviation":lineage,"deviations":row["deviations"],
+            "additional_retained_source_cells":retained_cells,"actual_lineage_deviation":lineage,"deviations":row["deviations"],
             "initial_physical":actual,"completed_intervals":completed,"mechanical_segments":segments,
             "requested_native_workers":fixture["native_workers"],"actual_worker_participation":"NOT_INDEPENDENTLY_ESTABLISHED",
             "reported_contact_samples":contact_samples,"contact_scope":"Backend reported contact IDs; no impulse oracle",
@@ -152,21 +152,22 @@ def errors(values,units):
     return {"samples":len(values),"maximum":max(values),"rms":math.sqrt(sum(x*x for x in values)/len(values)),"units":units}
 
 
-def reduce_common_subset(report):
+def reduce_common_subset(report, selected=None, retained_cells=21):
+    selected=subset() if selected is None else selected
+    expected_count=len(selected["cases"])
     require(report.get("ok") is True and report.get("failures")==[] and report["matched_execution_count"]==0 and
-            report["original_case_count"]==405 and report["executed_original_ids"]==3,"Common subset claims unsupported complete execution")
-    selected=subset()
+            report["original_case_count"]==405 and report["executed_original_ids"]==expected_count,"Common subset claims unsupported complete execution")
     require(report["common_registry_sha256"]==selected["common_registry_sha256"],"Original common registry identity changed")
     rows=[x for x in report["records"] if "representation" in x]
     disposal={x["case_id"]:x for x in report["records"] if "representation" not in x}
-    require(len(report["records"])==9 and len(rows)==6 and len(disposal)==3,"Incomplete or duplicate common paired execution")
+    require(len(report["records"])==3*expected_count and len(rows)==2*expected_count and len(disposal)==expected_count,"Incomplete or duplicate common paired execution")
     executions=[];pairs=[]
     for entry in selected["cases"]:
         case=entry["fixture"]["case_id"]
         pair={x["representation"]:x for x in rows if x["case_id"]==case}
         require(set(pair)=={"micro","rigid"} and sum(x["case_id"]==case for x in rows)==2,"Common case lacks distinct actual paired routes")
-        reduced_micro,micro=reduce_execution(pair["micro"],entry,disposal[case+"-disposal"])
-        reduced_rigid,rigid=reduce_execution(pair["rigid"],entry)
+        reduced_micro,micro=reduce_execution(pair["micro"],entry,disposal[case+"-disposal"],retained_cells)
+        reduced_rigid,rigid=reduce_execution(pair["rigid"],entry,retained_cells=retained_cells)
         executions.extend((reduced_micro,reduced_rigid))
         require(len(micro)==len(rigid)==120,"Common paired interval count differs")
         position=[math.dist(a["world_com"],b["world_com"])for a,b in zip(micro,rigid)]
@@ -178,10 +179,10 @@ def reduce_common_subset(report):
             "position_error":errors(position,"cells"),"orientation_error":errors(angle,"radians"),
             "linear_velocity_error":errors(velocity,"cells/second"),"angular_velocity_error":errors(angular,"radians/second"),
             "equal_exported_motion_samples":sum(all(v==0 for v in values) for values in zip(position,angle,velocity,angular)),
-            "input_deviations":["Additional actual retained 21-cell source in each mechanical space", "Actual authored incarnation/birth/due differ from original fixture",
+            "input_deviations":[f"Additional actual retained {retained_cells}-cell source in each mechanical space", "Actual authored incarnation/birth/due differ from original fixture",
                 "Padded native storage differs while occupied World coordinates and COM match", "Final ordinary rigid schedule clocks not exported", "Actual worker participation not established"],
             "interpretation":"Equal observations within these partial inputs do not qualify original matched inputs or general physical equivalence"})
-    return {"schema":"cybersand.m5.common-partial-reduction.v1","ok":True,"case_count":405,"partial_original_ids":3,
+    return {"schema":"cybersand.m5.common-partial-reduction.v1","ok":True,"case_count":405,"partial_original_ids":expected_count,
             "matched_executions":0,"common_registry_sha256":selected["common_registry_sha256"],"executions":executions,"pairs":pairs,
             "complete_inventory_scope":"Per-material census plus exact captured/retained coherent and micro tuple partition",
             "runtime_fixture_serialization":"Godot JSON numeric normalization compared semantically to exact authenticated original fixture objects",

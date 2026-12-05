@@ -113,7 +113,7 @@ enum class MicrofragmentRetirementStage : std::uint8_t {
 };
 struct MicrofragmentRetirementReservation {
     std::uint32_t slot{UINT32_MAX};
-    std::uint64_t transaction{}, completed_tick{}, watch_incarnation{}, watch_revision{}, component_digest{};
+    std::uint64_t transaction{}, completed_tick{}, watch_incarnation{}, watch_revision{}, watch_generation{}, component_digest{};
     MicrofragmentObservation source{};
     std::int64_t projected_x{}, projected_y{};
     double maximum_projection_residual{};

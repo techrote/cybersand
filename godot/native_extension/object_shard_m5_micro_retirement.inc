@@ -39,6 +39,7 @@ if(operation.begins_with("micro_retire_")) {
             return refuse("micro_retirement_actual_completed_readback");
         // Allocate the detached capture before preparing the authoritative
         // reservation, so an allocation failure cannot conceal pending custody.
+        if(!compose_shard_with_workbench_occupancy())return refuse("micro_retirement_completed_composition_refresh");
         auto captured=micro.capture;os::MicrofragmentRetirementReservation reservation;
         const auto prepared=c.prepare_microfragment_retirement(static_cast<std::uint32_t>(slot),
             destination_generation,reservation);

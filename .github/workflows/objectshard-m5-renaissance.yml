@@ -146,6 +146,7 @@ jobs:
             --test test_object_shard_m5_micro_roster.gd=M5_RENAISSANCE_COMPACT_RESULT \
             --test test_object_shard_m5_micro_reuse.gd=M5_RENAISSANCE_REUSE_RESULT \
             --test test_object_shard_m5_micro_contacts.gd=M5_RENAISSANCE_CONTACT_RESULT \
+            --test test_object_shard_m5_common_renaissance.gd=M5_RENAISSANCE_COMMON_RESULT \
             --test test_object_shard_m5_lifecycle.gd=M5_SYNTHESIS_LIFECYCLE \
             --test test_object_shard_m5_translating.gd=M5_SYNTHESIS_TRANSLATING \
             --test test_object_shard_m5_micro_material.gd=M5_MICRO_MATERIAL_RESULT \
@@ -288,6 +289,7 @@ jobs:
             --test test_object_shard_m5_micro_roster.gd=M5_RENAISSANCE_COMPACT_RESULT \
             --test test_object_shard_m5_micro_reuse.gd=M5_RENAISSANCE_REUSE_RESULT \
             --test test_object_shard_m5_micro_contacts.gd=M5_RENAISSANCE_CONTACT_RESULT \
+            --test test_object_shard_m5_common_renaissance.gd=M5_RENAISSANCE_COMMON_RESULT \
             --test test_object_shard_m5_lifecycle.gd=M5_SYNTHESIS_LIFECYCLE \
             --test test_object_shard_m5_translating.gd=M5_SYNTHESIS_TRANSLATING \
             --test test_object_shard_m5_micro_material.gd=M5_MICRO_MATERIAL_RESULT \
@@ -345,3 +347,30 @@ jobs:
             !build/m5-synthesis/windows-evaluator/**
           retention-days: 90
           if-no-files-found: error
+
+  previous-checkpoint-readback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: m5-renaissance-linux-engine-47466527317-1
+          run-id: 47466527317
+          github-token: ${{ github.token }}
+          path: prior-evidence
+      - name: Read original first-checkpoint failures
+        run: |
+          python3 - <<'PY'
+          import pathlib,json
+          for name in ['test_object_shard_m5_renaissance_native','test_object_shard_m5_micro_reuse']:
+              paths=list(pathlib.Path('prior-evidence').rglob(name+'.terminal.json'))
+              assert len(paths)==1,(name,paths)
+              report=json.loads(paths[0].read_text())
+              print('PRIOR_FAILURE_SUMMARY',json.dumps({'source':'def6153ed400717b5bdc28deaf7d31c53562ecb6','test':name,'checks':report.get('checks'),'failures':report.get('failures',[])}))
+              for row in report.get('records',[]):
+                  failure=row.get('failure',{})
+                  if failure:
+                      print('PRIOR_RECORD_FAILURE',json.dumps({'case_id':row.get('case_id'),'reason':failure.get('reason',failure.get('outcome','')) if isinstance(failure,dict) else failure,'keys':list(row)}))
+                  for refusal in row.get('retirement_refusals',[])[-2:]:
+                      print('PRIOR_RETIREMENT_REFUSAL',json.dumps(refusal))
+          PY

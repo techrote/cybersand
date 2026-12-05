@@ -623,7 +623,7 @@ func request_material_action(id: int, cell: int, operation: String) -> Dictionar
 		"incarnation":int(shard.incarnations[cell]),
 		"expected":{"material":int(shard.materials[cell]),"state_a":int(shard.states_a[cell]),
 			"state_b":int(shard.states_b[cell]),"temperature":int(shard.temperature[cell])}}
-	if _m5_enabled and operation == "erase" and int(m5_status().get("microfragment_count",0)) > 0:
+	if _m5_enabled and operation == "erase":
 		return _m5_operation("cut",_material_bodies[id].node,
 			{"id":id,"generation":int(shard.generation),"cell":cell,"target":target})
 	return _native_world.object_shard_workbench_action({"operation":operation,"position":position,"target":target,

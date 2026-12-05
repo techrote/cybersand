@@ -1,0 +1,33 @@
+{
+  "schema": "cybersand.m5.renaissance.checkpoint.v1",
+  "source": "def6153ed400717b5bdc28deaf7d31c53562ecb6",
+  "tree": "10e91b070efcb8e20be32597183902373ac7ef95",
+  "run": 47466527317,
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "execution": {
+    "linux_engine": "FAIL_NEW_NATIVE_CONTINUING_CUT_AND_COMPACT_RETIREMENT",
+    "windows_engine": "FAIL_SAME_TWO_SPECIMENS",
+    "windows_native_build": "PASS",
+    "native_modes": "Optimized, sanitizer and MSVC stop at Coordinator 22739 checks with three new continuing-cut failures"
+  },
+  "scoped_results": {
+    "R2": "PASS_SCOPED_BOTH_PLATFORMS: two and four authoritative compact slots, same-space resources, exact census and disposal",
+    "R9": "PASS_CONTACT_WITNESS_BOTH_PLATFORMS: four compact plus sixteen full, 360 intervals, 592 compact contacts, 1238 full contacts, 186 terrain contacts; not comparative equivalence",
+    "R3": "INCOMPLETE: two subsequent material-specific cuts rejected by retained legacy mutation guard",
+    "R4": "INCOMPLETE: natural-rest preparation failed; raw failure readback required"
+  },
+  "successor_corrections": [
+    "Refresh completed occupancy before continuing cut and compact retirement",
+    "Retain raw mutation fence; route M5 erase through verified owner",
+    "Remove only frozen retiring compact derived mask before native credit",
+    "Retain material, slot and physical custody until all retirement receipts",
+    "Fence retirement against mutation-watch replacement",
+    "Scan shared compact dry domain once per cohort",
+    "Emit bounded failure summaries"
+  ],
+  "environment": {
+    "local_execution": "Heavy compilation and engine processes memory-killed; no local engine PASS",
+    "workspace": "Offline at 2026-12-05T02:28Z; reviewed successor source reconstructed through immutable repository blobs",
+    "publication": "Unpublished local changes are not delivered"
+  }
+}

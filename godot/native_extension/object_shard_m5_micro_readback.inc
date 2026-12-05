@@ -28,6 +28,9 @@ Dictionary micro_retirement_status(const ObjectShardM5State::MicroRetirement& r)
     d["destination_generation"]=number(r.reservation.source.resource.destination_generation);
     d["original_transaction"]=number(r.reservation.source.transaction);
     d["completed_tick"]=number(r.reservation.completed_tick);
+    d["watch_generation"]=number(r.reservation.watch_generation);
+    d["watch_incarnation"]=number(r.reservation.watch_incarnation);
+    d["watch_revision"]=number(r.reservation.watch_revision);
     d["world_credited_atoms"]=int(r.credited);d["total_atoms"]=int(r.capture.atoms.size());
     d["source_observation"]=micro_observation(r.reservation.source);
     d["component_digest"]=number(r.reservation.component_digest);

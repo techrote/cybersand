@@ -114,6 +114,8 @@ func cut_material(value: Dictionary, index: int, material: int) -> Dictionary:
 		var inventory_before: Dictionary = material_readback(value.owner)
 		var edited: Dictionary = value.owner.request_material_action(int(shard.id),cell,"erase")
 		if not check(edited.get("ok",false),"further actual coherent cut while prior native debris remains active"):
+			print("M5_NATIVE_CUT_REFUSAL ",JSON.stringify({"source_id":int(shard.id),"material":material,
+				"native_tick":value.world.get_tick_index(),"active_claims":int(prior.get("motion_active",0)),"receipt":edited}))
 			return {"ok":false,"receipt":edited}
 		var synced: Dictionary = value.owner.synchronize_population(false)
 		if not check(synced.get("accepted",false),"further cut installs actual retained-parent geometry"):

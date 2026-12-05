@@ -64,18 +64,28 @@ def snapshot_payload(snapshot):
     return result
 
 
-def inventory(observation):
+def coherent_identities(observation):
+    result = {}
+    for body in observation["coherent"]:
+        identifier, generation = digest_value(body["id"]), digest_value(body["generation"])
+        require(identifier > 0 and generation > 0 and identifier not in result,
+                "Missing or repeated coherent material identity")
+        result[identifier] = generation
+    require(len(result) == 16, "Complete sixteen-body coherent identity cohort required")
+    return result
+
+
+def inventory(observation, expected_identities=None):
     result = counts(observation["native_material_counts"])
-    identities = set()
+    identities = coherent_identities(observation)
+    if expected_identities is not None:
+        require(identities == expected_identities, "Coherent identity/generation cohort changed")
     coherent = observation["coherent"]
     require(isinstance(coherent, list) and len(coherent) == 16,
             "Complete sixteen-body authoritative inventory required")
     for body in coherent:
-        identity = (digest_value(body["id"]), digest_value(body["generation"]))
-        require(min(identity) > 0 and identity not in identities and
-                body["owns_inventory"] is True and digest_value(body["material_revision"]) > 0,
+        require(body["owns_inventory"] is True and digest_value(body["material_revision"]) > 0,
                 "Stale, repeated or non-owning coherent inventory")
-        identities.add(identity)
         cells = body["materials"]
         if isinstance(cells, str):
             cells = json.loads(cells)  # Godot PackedByteArray representation.
@@ -206,6 +216,7 @@ def samples(row, transfers, inventory_at_tick):
     require(isinstance(values, list) and 1 <= len(values) <= 400, "Missing bounded loaded interval population")
     first_tick = amount(transfers[0]["tick"], "first admission frontier")
     first_identity = owner_identity(transfers[0])
+    coherent = coherent_identities(row["initial_material_readback"])
     permitted, retired, previous = {}, set(), {}
     transfer_by_tick = {}
     for transfer in transfers:
@@ -233,7 +244,7 @@ def samples(row, transfers, inventory_at_tick):
                     for serial, data in observed.items()), "Unknown, changed or resurrected live material claim")
         retired.update(set(previous)-set(observed))
         previous = observed
-        require(counts(sample["material_counts"]) == inventory(sample["material_readback"]) == inventory_at_tick(tick),
+        require(counts(sample["material_counts"]) == inventory(sample["material_readback"], coherent) == inventory_at_tick(tick),
                 "Independent complete native/coherent inventory does not close")
         direct += len(observed)
         elapsed.append(amount(sample["interval_usec"], "actual owner interval microseconds"))
@@ -273,8 +284,12 @@ def reduce_report(report):
     result, consumed = [], set()
     for row in records:
         initial, final = counts(row["initial_material_counts"]), counts(row["final_material_counts"])
-        require(initial == inventory(row["initial_material_readback"]) and final == inventory(row["final_material_readback"]),
+        coherent = coherent_identities(row["initial_material_readback"])
+        require(initial == inventory(row["initial_material_readback"], coherent) and
+                final == inventory(row["final_material_readback"], coherent),
                 "Initial/final complete independent inventory differs")
+        require(set(coherent) == {amount(body["id"], "physical coherent ID", 1) for body in row["physical_full_roster"]},
+                "Material-owning identities differ from actual physical full-body roster")
         transfers = []
         checkpoints = []
         if row["case_id"].startswith("renaissance-native-continuing-materials-"):
@@ -331,7 +346,11 @@ def reduce_report(report):
                 check_transfer(receipt, transition["prior_motion"], 43, 256)
                 require(len(motion(receipt)) == (index+1)*256, "Large release failed simultaneous active cohort")
                 if index:
-                    require(transition["prior_motion"] == transfers[-1], "Unobserved activity between same-frontier large releases")
+                    prior, previous = transition["prior_motion"], transfers[-1]
+                    require(owner_identity(prior) == owner_identity(previous) and
+                            prior["tick"] == previous["tick"] and motion(prior) == motion(previous) and
+                            digest_value(prior["transaction"]) == digest_value(previous["transaction"]),
+                            "Unobserved activity between same-frontier large releases")
                 full_roster(row, receipt, 16)
                 transfers.append(receipt)
             require(len({digest_value(t["capture"]["source_id"]) for t in transfers}) == 4 and
@@ -343,8 +362,12 @@ def reduce_report(report):
             require(key in published and key not in consumed and published[key] == receipt,
                     "Actual transfer not uniquely bound to its observation")
             consumed.add(key)
+        durations = [amount(value["admission_usec"], "complete synchronous admission duration")
+                     for value in row.get("transitions", [])]
         result.append({"case_id": row["case_id"], "actual_full_bodies": 16, "transfers": len(transfers),
                        "complete_material_custody": "PASS", "continuing_native_claims": "PASS",
+                       "complete_admission": timing(durations, "complete synchronous request_m5_transfer; includes native stages")
+                           if durations else "NOT_INSTRUMENTED",
                        **samples(row, transfers, at_tick)})
     require(consumed == set(published), "Orphan completed transfer evidence")
     return {"schema": "cybersand.m5.renaissance-native-reduction.v1", "ok": True, "records": result,

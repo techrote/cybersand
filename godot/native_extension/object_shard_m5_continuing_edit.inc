@@ -70,13 +70,16 @@ if(operation=="cut") {
                 return refuse("m5_cut_parent_compact_contact");
         observations[count++]=prior;observed_resources.push_back(physical);
     }
+    // Republish the verified completed cohort after native tick expiration.
+    if(!compose_shard_with_workbench_occupancy())return refuse("m5_cut_completed_composition_refresh");
     if(state.debris&&!state.debris->before_managed_edit())return refuse("m5_cut_motion_witness_boundary");
     Dictionary removed=atom({request.cell,request.cell,request.expected,
         shard->role(request.cell),shard->schedule(request.cell)});
     removed["source_id"]=number(handle.id);removed["source_generation"]=number(handle.generation);
     const auto before=c.world_material_revision();
-    const auto applied=c.act_on_shard_batch_with_micro(std::span(&request,1),
-        std::span(observations.data(),count));
+    const auto applied=c.registry().microfragment_count()==0?
+        c.act_on_shard_batch(std::span(&request,1),os::ShardAction::Erase):
+        c.act_on_shard_batch_with_micro(std::span(&request,1),std::span(observations.data(),count));
     if(c.world_material_revision()!=before||applied.stats.changed_cells)++revision_;
     auto receipt=shard_lab_->result(applied.result);
     receipt["accepted"]=applied.result.outcome==os::Outcome::Accepted;

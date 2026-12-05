@@ -38,6 +38,7 @@ from reduce_renaissance_native import reduce_report as reduce_renaissance_native
 from reduce_micro_roster import reduce_report as reduce_micro_roster, adverse as micro_roster_adverse
 from reduce_micro_reuse import reduce_report as reduce_micro_reuse, adverse as micro_reuse_adverse
 from reduce_micro_contacts import reduce_report as reduce_micro_contacts, adverse as micro_contacts_adverse
+from reduce_common_renaissance import reduce_common_renaissance
 from common_register import annotate_partial
 from reduce_auxiliary import reduce_bounded, reduce_disabled
 SCOPES = ["Makefile", "native/include", "native/src", "native/tests", "godot/native_extension", "godot/scripts",
@@ -289,6 +290,8 @@ def engine(args):
             if len(observed)==1:
                 report=json.loads(observed[0])
                 write(out/(label+".terminal.json"),report)
+                if row["status"]!="pass":
+                    print("M5_FAILURE_SUMMARY "+json.dumps({"test":filename,"checks":report.get("checks"),"failures":report.get("failures",[])[:40]},sort_keys=True))
             require(row["status"]=="pass","Actual engine process failed")
             report=terminal(log_text,marker)
             if marker=="M5_SYNTHESIS_RESULT":
@@ -321,6 +324,8 @@ def engine(args):
             elif marker=="M5_RENAISSANCE_CONTACT_RESULT":
                 reduction=reduce_micro_contacts(report)
                 reduction["adverse_controls"]=micro_contacts_adverse(report)
+            elif marker=="M5_RENAISSANCE_COMMON_RESULT":
+                reduction=reduce_common_renaissance(report)
             elif marker=="M5_MICRO_FOREIGN_RESET_RESULT":
                 reduction=reduce_micro_foreign_reset(report)
             elif marker=="M5_PARTIAL_NATIVE_CREDIT_RESULT":

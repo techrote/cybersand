@@ -153,12 +153,15 @@ def reduce_report(report):
                     digest_value(receipt["completed_tick"]) == start_tick + 180,
                     "Invalid, duplicated or relabelled physical retirement")
             retired.add(resource)
+        admission_timing = quantiles(case["admission_usec"])
+        admission_timing["scope"] = ("Complete synchronous compact admission: reservation, source debit, "
+                                     "actual geometry installation, compact material credit and acknowledgement")
         reduced.append({"case_id": case["case_id"], "material_owning_compacts": population,
                         "ordinary_full_bodies": 16, "native_intervals": 180, "mechanical_segments": segments,
                         "exact_source_partition": "PASS", "complete_per_material_census": "PASS",
                         "actual_same_space_resource_cohorts": "PASS", "actual_resource_disposal": "PASS",
                         "shared_rectangle_resources": len(shape_ids), "loaded_intervals": len(loaded),
-                        "sampled_contacts": contact_samples, "admission_usec": quantiles(case["admission_usec"]),
+                        "sampled_contacts": contact_samples, "admission_usec": admission_timing,
                         "all_interval_usec": quantiles(case["interval_usec"]),
                         "loaded_interval_usec": quantiles(loaded) if loaded else None,
                         "natural_retirement": "NOT_EVALUATED_IN_THIS_SPECIMEN"})

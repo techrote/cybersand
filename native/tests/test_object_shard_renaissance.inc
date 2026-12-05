@@ -59,6 +59,10 @@ void m5_renaissance_roster_retirement_and_continuing_cut() {
             std::vector<MicrofragmentObservation> cohort;
             for (const auto& micro:c.registry().microfragments()) if (micro.active) cohort.push_back(micro.observation);
             auto incomplete=cohort;incomplete.pop_back();
+            // A completed native tick expires transient occupancy. Republish
+            // the completed cohort before further authoring, as the owner does.
+            CHECK(c.act_on_shard_batch_with_micro(requests,incomplete).result.outcome==Outcome::Fenced);
+            CHECK(c.set_immutable_occupancy({}).outcome==Outcome::Accepted);
             CHECK(c.act_on_shard_batch_with_micro(requests,incomplete).result.outcome==Outcome::Stale);
             changed=c.act_on_shard_batch_with_micro(requests,cohort);
         } else changed=c.act_on_shard_batch(requests,ShardAction::Erase);

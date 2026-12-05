@@ -48,7 +48,8 @@ Outcome Coordinator::prepare_microfragment_retirement(std::uint32_t slot,
     if (hard>32768 || micro.capture.atoms.size()>32768-hard) return Outcome::Capacity;
     MicrofragmentRetirementBarrier prepared;
     prepared.reservation={slot,next_transaction_,world_->completed_tick_index(),
-        world_->object_shard_mutations_->incarnation(),world_material_revision(),micro.capture.component_digest,
+        world_->object_shard_mutations_->incarnation(),world_material_revision(),
+        world_->stored_mutation_frontier().watch_generation,micro.capture.component_digest,
         observation,px,py,maximum_residual};
     prepared.composition=accepted_composition_;prepared.credited_watch_revision=world_material_revision();
     try {
@@ -115,13 +116,23 @@ Outcome Coordinator::advance_microfragment_retirement(const MicrofragmentRetirem
     if (retirement.stage==Stage::Quarantined || quarantined_) return report(Outcome::Quarantined);
     if (expected_credited!=prefix()) return report(Outcome::Stale);
     if (!max_additional) return report(Outcome::Invalid);
-    if (retirement.stage==Stage::WorldCommitted || retirement.stage==Stage::TerrainInstalled || retirement.stage==Stage::Retired)
+    if (retirement.stage==Stage::WorldCommitted || retirement.stage==Stage::TerrainInstalled || retirement.stage==Stage::Retired) {
+        if (!world_ || world_->has_failed() || world_->is_tick_in_progress() || owner_tick_admitted_ ||
+            world_->completed_tick_index()!=reservation.completed_tick ||
+        world_->stored_mutation_frontier().watch_generation!=reservation.watch_generation ||
+            world_->object_shard_mutations_->incarnation()!=reservation.watch_incarnation ||
+            world_material_revision()!=retirement.credited_watch_revision ||
+            (retirement.stage==Stage::Retired ? micro.active :
+                (!micro.active || !micro.retirement_pending || micro.observation!=reservation.source)))
+            return report(Outcome::Stale);
         return report(Outcome::Accepted);
+    }
     if ((retirement.stage!=Stage::Reserved && retirement.stage!=Stage::PartiallyCommitted) ||
         !micro.active || !micro.retirement_pending || micro.observation!=reservation.source ||
         micro.capture.component_digest!=reservation.component_digest || total!=micro.capture.atoms.size() ||
         prefix()>total || !world_ || world_->has_failed() || world_->is_tick_in_progress() || owner_tick_admitted_ ||
         world_->completed_tick_index()!=reservation.completed_tick ||
+        world_->stored_mutation_frontier().watch_generation!=reservation.watch_generation ||
         world_->object_shard_mutations_->incarnation()!=reservation.watch_incarnation ||
         world_material_revision()!=retirement.credited_watch_revision ||
         !world_->transient_composition_current(retirement.composition)) return report(Outcome::Stale);
@@ -146,6 +157,15 @@ Outcome Coordinator::advance_microfragment_retirement(const MicrofragmentRetirem
         retirement.stage=Stage::Quarantined;micro.quarantined=true;quarantined_=true;
         retirement.credited_watch_revision=world_material_revision();return report(Outcome::Quarantined);
     };
+    if (retirement.stage==Stage::Reserved) {
+        // Only the frozen resource's derived zero-material mask is removed.
+        // All material, slot and physical custody remain held until receipts.
+        try {
+            micro_slot_occupancy_[reservation.slot].clear();
+            if (rebuild_mask(false)!=Outcome::Accepted) return quarantine_retirement();
+            retirement.composition=accepted_composition_;
+        } catch (...) {return quarantine_retirement();}
+    }
     const auto stop=prefix()+std::min(max_additional,remaining);
     for (auto at=prefix();at<stop;++at) {
         auto& target=retirement.targets[at];const auto payload=micro.capture.atoms[at].payload;
@@ -176,9 +196,7 @@ Outcome Coordinator::advance_microfragment_retirement(const MicrofragmentRetirem
     }
     if (prefix()<total) return report(Outcome::Accepted);
     try {
-        micro_slot_occupancy_[reservation.slot].clear();
-        if (rebuild_mask(false)!=Outcome::Accepted) return quarantine_retirement();
-        retirement.composition=accepted_composition_;rebuild_terrain();
+        rebuild_terrain();
         const auto bounds=config_.world_bounds;const auto columns=(bounds.width+63U)/64U;
         for (const auto& target:retirement.targets) {
             const auto tile=static_cast<std::uint32_t>((target.y-bounds.y)/64)*columns+
@@ -201,6 +219,7 @@ Outcome Coordinator::acknowledge_microfragment_retirement_terrain(const Microfra
         !std::equal(installed.begin(),installed.end(),retirement.terrain.begin())) return Outcome::Stale;
     if (!world_ || world_->has_failed() || world_->is_tick_in_progress() || owner_tick_admitted_ ||
         world_->completed_tick_index()!=reservation.completed_tick ||
+        world_->stored_mutation_frontier().watch_generation!=reservation.watch_generation ||
         world_->object_shard_mutations_->incarnation()!=reservation.watch_incarnation ||
         world_material_revision()!=retirement.credited_watch_revision) return Outcome::Stale;
     if (retirement.stage==Stage::TerrainInstalled) return Outcome::Accepted;
@@ -209,6 +228,7 @@ Outcome Coordinator::acknowledge_microfragment_retirement_terrain(const Microfra
         !micro.inventory().empty() || micro.observation!=reservation.source || !world_ ||
         world_->has_failed() || world_->is_tick_in_progress() || owner_tick_admitted_ ||
         world_->completed_tick_index()!=reservation.completed_tick ||
+        world_->stored_mutation_frontier().watch_generation!=reservation.watch_generation ||
         world_->object_shard_mutations_->incarnation()!=reservation.watch_incarnation ||
         world_material_revision()!=retirement.credited_watch_revision) return Outcome::Stale;
     retirement.stage=Stage::TerrainInstalled;return Outcome::Accepted;
@@ -222,6 +242,7 @@ Outcome Coordinator::acknowledge_microfragment_retirement(const MicrofragmentRet
     auto& micro=registry_.microfragments_[reservation.slot];
     if (!world_ || world_->has_failed() || world_->is_tick_in_progress() || owner_tick_admitted_ ||
         world_->completed_tick_index()!=reservation.completed_tick ||
+        world_->stored_mutation_frontier().watch_generation!=reservation.watch_generation ||
         world_->object_shard_mutations_->incarnation()!=reservation.watch_incarnation ||
         world_material_revision()!=retirement.credited_watch_revision) return Outcome::Stale;
     if (retirement.stage==Stage::Retired) return micro.active ? Outcome::Stale : Outcome::Accepted;
@@ -229,6 +250,7 @@ Outcome Coordinator::acknowledge_microfragment_retirement(const MicrofragmentRet
         micro.observation.resource!=retired_resource || !micro.inventory().empty() || !world_ ||
         world_->has_failed() || world_->is_tick_in_progress() || owner_tick_admitted_ ||
         world_->completed_tick_index()!=reservation.completed_tick ||
+        world_->stored_mutation_frontier().watch_generation!=reservation.watch_generation ||
         world_->object_shard_mutations_->incarnation()!=reservation.watch_incarnation ||
         world_material_revision()!=retirement.credited_watch_revision) return Outcome::Stale;
     // The selected native owner has already freed THIS observed resource.

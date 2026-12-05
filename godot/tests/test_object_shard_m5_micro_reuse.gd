@@ -85,6 +85,10 @@ func reuse_specimen() -> void:
 		records.append(evidence)
 		close(value)
 		return
+	evidence["frozen_interval_refusal"] = owner.run_material_interval(4)
+	check(not evidence.frozen_interval_refusal.get("accepted",false)
+		and str(owner._m5_micro_destination.diagnostics().fault).is_empty(),
+		label + ":frozen pending interval refusal does not quarantine valid detached resource")
 	var prefix: Dictionary = owner._m5_operation("micro_retire_credit",null,
 		{"retirement_transaction":tx,"expected_credited":0,"max_additional":4})
 	evidence["prefix"] = prefix.duplicate(true)
@@ -94,6 +98,10 @@ func reuse_specimen() -> void:
 		close(value)
 		return
 	evidence["prefix_inventory"] = complete_inventory(owner)
+	evidence["prefix_interval_refusal"] = owner.run_material_interval(4)
+	check(not evidence.prefix_interval_refusal.get("accepted",false)
+		and str(owner._m5_micro_destination.diagnostics().fault).is_empty(),
+		label + ":partial-credit pending interval refusal preserves forward completion")
 	check(int(prefix.retirement.world_credited_atoms) == 4 and prefix.microfragments[0].inventory.size() == 5
 		and prefix.microfragments[0].active,label + ":four native plus five compact atoms with slot held")
 	check(evidence.prefix_inventory.complete_material_counts == evidence.initial.complete_material_counts,
