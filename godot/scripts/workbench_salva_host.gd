@@ -560,7 +560,7 @@ func _pump_boundary() -> void:
 		for population: RefCounted in _populations():
 			var key: int = population.get_instance_id()
 			if not _relocation_pending.has(key): continue
-			var transfer_idle := population != _hybrid_fluid or (_hybrid != null and _hybrid.relocation_ready())
+			var transfer_idle: bool = population != _hybrid_fluid or (_hybrid != null and bool(_hybrid.relocation_ready()))
 			var none: Array[Rect2] = []
 			var moved: int = population.displace_out_of(none, transfer_idle, boundary.blocks)
 			if moved >= 0: _relocation_pending.erase(key)

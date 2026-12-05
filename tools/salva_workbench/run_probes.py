@@ -180,6 +180,20 @@ def main():
         report["import"] = process
         if process["exit"] or re.search(r"SCRIPT ERROR:|Parse Error", text):
             raise ValueError("Cold import failed; retained original log")
+        # Editor import can return success without compiling Main's actual
+        # dependency graph. Exercise the pinned engine's script checker before
+        # launching any scene, retaining the complete original compiler output.
+        report["script_checks"] = []
+        for script in ("scripts/main.gd", "tests/test_workbench_salva_ui.gd"):
+            path = out / ("check-" + Path(script).stem + ".log")
+            process, text = run(base + ["--headless", "--script", "res://" + script, "--check-only"], path, 300)
+            row = {"script": script, "process": process, "status": "FAIL"}
+            report["script_checks"].append(row)
+            error = re.search(r"^\s*(?:SCRIPT ERROR:|ERROR:|FATAL:).*", text, re.M)
+            if process["exit"] or process["timed_out"] or error:
+                row["first_error"] = error.group(0).strip() if error else "Compiler did not complete successfully"
+                raise ValueError("Script compile check failed: " + script + ": " + row["first_error"])
+            row["status"] = "PASS"
         cases = [case for case in CASES if case[0] in {"salva-ui", "hybrid-ui", "salva-physics"}] if args.graphical else CASES
         for label, script, marker, user_args in cases:
             folder = out / label
@@ -190,8 +204,11 @@ def main():
             process, text = run(command, out / (label + ".log"), env=env)
             row = {"name":label, "process":process, "status":"FAIL"}
             report["cases"].append(row)
-            if process["exit"] or re.search(r"^\s*(ERROR:|SCRIPT ERROR:|FATAL:)", text, re.M):
-                raise ValueError("Application case failed: " + label)
+            error = re.search(r"^\s*(?:ERROR:|SCRIPT ERROR:|FATAL:).*", text, re.M)
+            if process["exit"] or process["timed_out"] or error:
+                row["first_error"] = error.group(0).strip() if error else "Process timeout or nonzero exit"
+                print(label + ": " + row["first_error"], file=sys.stderr, flush=True)
+                raise ValueError("Application case failed: " + label + ": " + row["first_error"])
             row["terminal"] = terminal(text, marker)
             if label in {"salva-ui", "salva-open-basin", "hybrid-ui"}:
                 ui_file = folder / ("workbench-hybrid-ui.json" if label == "hybrid-ui" else "workbench-salva-ui.json")
