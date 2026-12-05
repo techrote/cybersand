@@ -82,6 +82,11 @@ var _view_focus_world := Vector2(256,128)
 var _view_picker: OptionButton
 var _impulse_direction_picker: OptionButton
 var _impulse_strength_picker: OptionButton
+var _complete_action: Button
+var _compact_cut_pumping: bool = false
+var _compact_cut_last_frame: int = -1
+var _compact_cut_started_usec: int = 0
+var _compact_cut_pipeline: Array[Dictionary] = []
 
 
 
@@ -178,7 +183,7 @@ func _make_ui() -> void:
 	_button(controls,"Reset selected scenario",func() -> void: _mixed_mode = false; _replace_world())
 	_pause_button = _button(controls,"Resume",_toggle_pause)
 	_button(controls,"Single interval",_single_interval)
-	_cut_action = _button(controls,"Cut selected",_split_selected)
+	_cut_action = _button(controls,"Cut selected",_request_selected_cut)
 	_static_release = _button(controls,"Promote painted structures",_promote_renaissance_structures)
 	_moving_release = _button(controls,"Release native",func() -> void: _queue_renaissance_route(false))
 	_compact_release = _button(controls,"Release compact",func() -> void: _queue_renaissance_route(true))
@@ -197,7 +202,7 @@ func _make_ui() -> void:
 	overlay_toggle.toggled.connect(func(enabled: bool) -> void: _representation_overlay = enabled; _present())
 	settings.add_child(overlay_toggle)
 	_button(settings,"New mixed demonstration",_start_mixed)
-	_button(settings,"Complete pending transfer",_complete_pending)
+	_complete_action = _button(settings,"Complete pending transfer",_request_pending_transfer)
 	_button(settings,"Ordinary material workshop",func() -> void: _leave_scene("res://object_shard_workshop.tscn"))
 	_make_renaissance_controls(column)
 	_status = Label.new()
@@ -249,6 +254,10 @@ func _replace_world() -> void:
 	_compact_cut_target.clear()
 	_compact_cut_texture = null
 	_last_compact_cut_receipt.clear()
+	_compact_cut_pumping = false
+	_compact_cut_last_frame = -1
+	_compact_cut_started_usec = 0
+	_compact_cut_pipeline.clear()
 	_view_zoom = 1
 	_view_focus_world = Vector2(_extent)*0.5
 	_view_picker.select(0)
@@ -511,6 +520,10 @@ func _present_compact_cut_target() -> void:
 		_detail.text += "\n\nLast compact cut: %s · %s" % [str(_last_compact_cut_receipt.get("phase","refused")),str(_last_compact_cut_receipt.get("reason",""))]
 		if _last_compact_cut_receipt.get("pending",false):
 			_detail.text += "\nPending custody retained. Complete pending transfer explicitly continues the same transaction."
+	if _diagnostics_enabled and not _compact_cut_pipeline.is_empty():
+		var last: Dictionary = _compact_cut_pipeline.back()
+		_detail.text += "\n\nCut scheduling: %d bounded calls; last owner %.3f ms, whole call %.3f ms. Request elapsed %.3f ms includes frame scheduling. These are wall times, not owner-machine FPS." % [
+			_compact_cut_pipeline.size(),float(last.owner_elapsed_usec)/1000.0,float(last.whole_elapsed_usec)/1000.0,float(last.elapsed_since_request_usec)/1000.0]
 
 
 func _draw_selection() -> void:
@@ -758,6 +771,9 @@ func _add_gallery_reagent() -> Dictionary:
 
 
 func _select_next_renaissance_body() -> void:
+	if _owner != null and _owner.has_method("request_m5_micro_split") and _owner._m5_split_pending:
+		_notice.text = "The compact cut keeps its selected source until custody completes."
+		return
 	_compact_cut_target.clear()
 	if _owner == null:
 		return
@@ -790,6 +806,10 @@ func _make_renaissance_controls(column: VBoxContainer) -> void:
 	for label: String in ["Select / inspect","Cut coherent cell","Erase native cell","Paint RedBrick","Paint Wood","Paint SteelPlate","Rectangle material","Place Acid","Wake native cell","Place Wall support","Paint Water","Paint Sand","Place Lava","Ignite coherent Wood","Stamp recut module"]:
 		_tool_picker.add_item(label)
 	_tool_picker.item_selected.connect(func(index: int) -> void:
+		if _owner != null and _owner.has_method("request_m5_micro_split") and _owner._m5_split_pending:
+			_tool_picker.select(_tool)
+			_notice.text = "The compact cut keeps its tool and source until custody completes."
+			return
 		_tool = index
 		if index in [1,13]:
 			_compact_cut_target.clear()
@@ -1001,7 +1021,9 @@ func _retire_renaissance_compact() -> void:
 
 
 func _pump_renaissance_work() -> void:
-	if _native_edit_pumping and _owner != null:
+	if _compact_cut_pumping and _owner != null:
+		_pump_compact_cut()
+	elif _native_edit_pumping and _owner != null:
 		_pause_renaissance_edit()
 		var receipt: Dictionary = _owner.continue_m5_native_edit()
 		_record_renaissance_event("native-authoring-terrain",receipt)
@@ -1076,6 +1098,7 @@ func _retire_world() -> bool:
 		_batch_selection.clear()
 		_retirement_pumping = false
 		_native_edit_pumping = false
+		_compact_cut_pumping = false
 		_policy_resume_after_retirement = false
 		_representation_policy.reset()
 		_last_policy_frontier.clear()
@@ -1107,6 +1130,8 @@ func _export_renaissance_diagnostics() -> void:
 		"native_tick":_world.get_tick_index(),"complete_material_counts":_renaissance_census(status),
 		"m5":status,"events":_diagnostic_events,"component_inspection":_component_inspection,
 		"cell_inspection":_cell_inspection,"compact_cut_target":_compact_cut_target,"compact_cut_receipt":_last_compact_cut_receipt,
+		"compact_cut_pipeline":{"pumping":_compact_cut_pumping,"operations":_compact_cut_pipeline,
+			"scope":"At most one bounded owner call per process frame; monotonic main-thread wall time includes scheduling and publication separately"},
 		"presentation_view":{"zoom":_view_zoom,"focus_world":[_view_focus_world.x,_view_focus_world.y],
 			"clip":[_world_view_rect.position.x,_world_view_rect.position.y,_world_view_rect.size.x,_world_view_rect.size.y]},
 		"scope":"Detached diagnostic observations; not a live save or physical owner acceptance"}
@@ -1176,6 +1201,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _select_renaissance_batch(screen: Vector2) -> void:
+	if _owner != null and _owner.has_method("request_m5_micro_split") and _owner._m5_split_pending:
+		_notice.text = "The compact cut keeps its selected source until custody completes."
+		return
 	var hit: Dictionary = _renaissance_body_at(screen)
 	if hit.is_empty():
 		return
@@ -1374,7 +1402,7 @@ func _stamp_renaissance_recut_module(at: Vector2i) -> Dictionary:
 	return receipt
 
 
-func _cut_compact_selection() -> Dictionary:
+func _cut_compact_selection(stop_after: String = "") -> Dictionary:
 	_pause_renaissance_edit()
 	if _compact_cut_target.is_empty() or _compact_cut_target.get("retired",false):
 		return {"accepted":false,"reason":"select_current_compact_cell"}
@@ -1386,24 +1414,100 @@ func _cut_compact_selection() -> Dictionary:
 		_publish_compact_cut_receipt(unsupported,"compact-cell-cut")
 		return unsupported
 	var started: int = Time.get_ticks_usec()
-	var receipt: Dictionary = _owner.request_m5_micro_split(int(_compact_cut_target.slot),int(_compact_cut_target.atom.local_index),"",_compact_cut_target.observation,_compact_cut_target.atom)
+	var receipt: Dictionary = _owner.request_m5_micro_split(int(_compact_cut_target.slot),int(_compact_cut_target.atom.local_index),stop_after,_compact_cut_target.observation,_compact_cut_target.atom)
 	_last_admission_usec = Time.get_ticks_usec()-started
 	_publish_compact_cut_receipt(receipt,"compact-cell-cut")
 	return receipt
 
 
+func _request_selected_cut() -> void:
+	if _compact_cut_target.is_empty():
+		_split_selected()
+		return
+	if _renaissance_busy():
+		_notice.text = "Compact cut held: complete the current owner transaction first."
+		return
+	_compact_cut_pipeline.clear()
+	_compact_cut_started_usec = Time.get_ticks_usec()
+	_compact_cut_last_frame = Engine.get_process_frames()
+	var before := _compact_cut_clock()
+	_last_admission_usec = 0
+	var receipt: Dictionary = _cut_compact_selection("Prepared")
+	_record_compact_cut_operation("prepare",before,_compact_cut_started_usec,_last_admission_usec,receipt)
+	_compact_cut_pumping = receipt.get("accepted",false) and _owner._m5_split_pending
+	if _compact_cut_pumping:
+		_notice.text = "Compact cut prepared. One bounded owner operation advances per frame; simulation and reset remain held."
+
+
+func _request_pending_transfer() -> void:
+	if _owner != null and _owner.has_method("continue_m5_micro_split") and _owner._m5_split_pending:
+		_pause_renaissance_edit()
+		_compact_cut_pumping = true
+		_compact_cut_last_frame = Engine.get_process_frames()
+		if _compact_cut_started_usec == 0:
+			_compact_cut_started_usec = Time.get_ticks_usec()
+		_notice.text = "Explicitly continuing the retained compact cut, one bounded owner operation per frame."
+		return
+	_complete_pending()
+
+
+func _compact_cut_clock() -> Dictionary:
+	return {"tick":_world.get_tick_index(),"physics_step":_owner._manual_step_count}
+
+
+func _record_compact_cut_operation(operation: String, before: Dictionary, started: int, owner_usec: int, receipt: Dictionary) -> void:
+	var finished: int = Time.get_ticks_usec()
+	var after := _compact_cut_clock()
+	_compact_cut_pipeline.append({"operation":operation,"process_frame":Engine.get_process_frames(),
+		"started_usec":started,"finished_usec":finished,"owner_elapsed_usec":owner_usec,
+		"other_main_thread_elapsed_usec":finished-started-owner_usec,"whole_elapsed_usec":finished-started,
+		"elapsed_since_request_usec":finished-_compact_cut_started_usec,
+		"tick_before":before.tick,"tick_after":after.tick,
+		"physics_step_before":before.physics_step,"physics_step_after":after.physics_step,
+		"accepted":bool(receipt.get("accepted",false)),"deferred":bool(receipt.get("deferred",false)),
+		"phase":str(_last_compact_cut_receipt.get("phase","refused")),
+		"reason":str(_last_compact_cut_receipt.get("reason","")),
+		"transaction":_last_compact_cut_receipt.get("transaction",0),"owner_pending":_owner._m5_split_pending})
+	if _compact_cut_pipeline.size()>64:
+		_compact_cut_pipeline.pop_front()
+
+
+func _pump_compact_cut() -> void:
+	var frame: int = Engine.get_process_frames()
+	if frame <= _compact_cut_last_frame:
+		return
+	_compact_cut_last_frame = frame
+	_pause_renaissance_edit()
+	var before := _compact_cut_clock()
+	var started: int = Time.get_ticks_usec()
+	var receipt: Dictionary = _owner.continue_m5_micro_split("",1)
+	var owner_usec: int = Time.get_ticks_usec()-started
+	_last_admission_usec = owner_usec
+	_publish_compact_cut_receipt(receipt,"compact-cell-cut-frame")
+	_record_compact_cut_operation("continue",before,started,owner_usec,receipt)
+	# A bounded forward-completion receipt is expected between successful
+	# stages. Every other refusal keeps custody and requires a new user action.
+	var expected_deferred: bool = receipt.get("deferred",false) and receipt.get("reason","")=="micro_split_forward_completion_deferred"
+	_compact_cut_pumping = _owner._m5_split_pending and (receipt.get("accepted",false) or expected_deferred)
+	if _compact_cut_pumping:
+		_notice.text = "Compact cut advancing at %s; simulation and reset remain held. One owner operation per frame." % str(_last_compact_cut_receipt.phase)
+	elif _owner._m5_split_pending:
+		_notice.text = "Compact cut stopped at %s: %s. Custody is retained. Use Complete pending transfer to retry explicitly." % [str(_last_compact_cut_receipt.phase),str(_last_compact_cut_receipt.reason)]
+
+
 func _publish_compact_cut_receipt(receipt: Dictionary, event_kind: String) -> void:
 	var split: Dictionary = receipt.get("compact_split",receipt.get("custody",{}).get("compact_split",{}))
+	var owner_pending: bool = _owner != null and _owner.has_method("request_m5_micro_split") and _owner._m5_split_pending
 	_last_compact_cut_receipt = {"accepted":bool(receipt.get("accepted",false)),
 		"reason":str(receipt.get("reason",receipt.get("outcome",""))),"phase":str(split.get("phase","refused")),
-		"pending":bool(split.get("pending",false)),"source_slot":split.get("source_slot",_compact_cut_target.get("slot",-1)),
+		"pending":bool(split.get("pending",false)) or owner_pending,"source_slot":split.get("source_slot",_compact_cut_target.get("slot",-1)),
 		"transaction":split.get("transaction",0),"material_committed":bool(split.get("material_committed",false)),
 		"source_retirement":split.get("source_retirement",{}).duplicate(true)}
 	_record_renaissance_event(event_kind,_last_compact_cut_receipt)
-	if receipt.get("accepted",false) and split.get("phase","")=="Complete" and not split.get("pending",false):
+	if receipt.get("accepted",false) and split.get("phase","")=="Complete" and not _last_compact_cut_receipt.pending:
 		_compact_cut_target["retired"] = true
 		_notice.text = "Compact cut completed: one authored cell removed, two children installed, original resource retired. Select a child cell to inspect its own generation."
-	elif split.get("pending",false):
+	elif _last_compact_cut_receipt.pending:
 		_notice.text = "Compact cut holds custody at %s: %s. Complete pending transfer explicitly continues; simulation and reset remain blocked." % [str(split.get("phase","unknown")),_last_compact_cut_receipt.reason]
 	else:
 		var guidance: String = ""
