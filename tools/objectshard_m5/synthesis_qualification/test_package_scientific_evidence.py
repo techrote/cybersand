@@ -1,5 +1,8 @@
 """The package retains physical FAIL while refusing stale or incomplete evidence."""
 import copy
+import hashlib
+import json
+from pathlib import Path
 import unittest
 
 from package_windows import verify_scientific_evidence, verify_compact_rest_evidence
@@ -57,24 +60,33 @@ class ScientificPackageEvidence(unittest.TestCase):
 
 class RecoveredRestPackageEvidence(unittest.TestCase):
     def setUp(self):
-        self.identity={'commit':'a'*40,'tree':'b'*40}
-        self.qualification={'native_runtime_sha256':'c'*64,'rapier_runtime_sha256':'d'*64}
-        self.report={
-            'schema':'cybersand.m5.original-compact-rest-campaign.v1',
-            'execution_complete':True,'evidence_reduction':'PASS','platform':'windows',
-            'source':self.identity['commit'],'tree':self.identity['tree'],**self.qualification,
-            'admission_count':65,'paired_case_count':15,'accepted':False,
-            'owner_physical_acceptance':False,'original405_matched_executions':0,
-            'original_405_fully_matched':'NOT_RUN','representation_equivalence':'INCONCLUSIVE_NO_TOLERANCE',
-            'disposition':'EXPERIMENTAL_DRAFT_HOLD','physical_execution_disposition':'FAIL',
-            'admission_dispositions':{'Prepared':15,'Refused':50},
-            'refusal_reasons':{'unsupported original conditions':50}}
+        fixtures=Path(__file__).with_name('fixtures')
+        self.raw=(fixtures/'r2-windows-original-compact-rest.json').read_bytes()
+        self.report=json.loads(self.raw)
+        self.provenance=json.loads((fixtures/'r2-windows-original-compact-rest-provenance.json').read_text())
+        self.identity=self.provenance['identity']
+        self.qualification=self.provenance['qualification']
 
-    def test_complete_failed_rest_evidence_is_preserved(self):
+    def test_actual_completed_rest_evidence_retains_hold(self):
+        # This is the actual R2 producer report that the former package guard
+        # refused. Normalise only repository checkout line endings for hashing.
+        self.assertEqual(hashlib.sha256(self.raw.replace(b'\r\n',b'\n')).hexdigest(),
+                         self.provenance['report_normalized_sha256'])
         result=verify_compact_rest_evidence(self.identity,self.qualification,self.report)
-        self.assertEqual(result['physical_execution_disposition'],'FAIL')
+        self.assertEqual(result['physical_execution_disposition'],'COMPLETED')
         self.assertEqual(result['refusal_reasons'],self.report['refusal_reasons'])
         self.assertEqual(result['original405_matched_executions'],0)
+        self.assertEqual(result['representation_equivalence'],'INCONCLUSIVE_NO_TOLERANCE')
+        self.assertIs(self.report['accepted'],False)
+        self.assertIs(self.report['owner_physical_acceptance'],False)
+
+    def test_execution_completion_cannot_be_replaced_by_acceptance_enum(self):
+        for invalid in ('PASS','FAIL',None):
+            with self.subTest(invalid=invalid):
+                changed=copy.deepcopy(self.report)
+                changed['physical_execution_disposition']=invalid
+                with self.assertRaises(ValueError):
+                    verify_compact_rest_evidence(self.identity,self.qualification,changed)
 
     def test_stale_population_and_promotion_are_refused(self):
         mutations={'schema':'other','execution_complete':False,'evidence_reduction':'FAIL',

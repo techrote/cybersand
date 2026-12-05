@@ -176,6 +176,7 @@ jobs:
             --test test_object_shard_m5_recut_retirement_reuse.gd=M5_RECUT_RETIREMENT_REUSE_RESULT \
             --test test_object_shard_m5_recut_continuing_stress.gd=M5_RECUT_CONTINUING_STRESS_RESULT \
             --test test_object_shard_m5_graphical_lifecycle.gd=M5_RENAISSANCE_GRAPHICAL_LIFECYCLE_RESULT \
+            --test test_object_shard_m5_navigation_retirement.gd=M5_RENAISSANCE_NAVIGATION_RETIREMENT_RESULT \
             --test test_object_shard_m5_compact_ui.gd=M5_RENAISSANCE_COMPACT_UI_RESULT \
             --test test_object_shard_m5_compact_ui_pump.gd=M5_RENAISSANCE_COMPACT_UI_PUMP_RESULT \
             --test test_object_shard_m5_recut_gallery.gd=M5_RENAISSANCE_RECUT_GALLERY_RESULT \
@@ -416,6 +417,7 @@ jobs:
             --test test_object_shard_m5_recut_retirement_reuse.gd=M5_RECUT_RETIREMENT_REUSE_RESULT \
             --test test_object_shard_m5_recut_continuing_stress.gd=M5_RECUT_CONTINUING_STRESS_RESULT \
             --test test_object_shard_m5_graphical_lifecycle.gd=M5_RENAISSANCE_GRAPHICAL_LIFECYCLE_RESULT \
+            --test test_object_shard_m5_navigation_retirement.gd=M5_RENAISSANCE_NAVIGATION_RETIREMENT_RESULT \
             --test test_object_shard_m5_compact_ui.gd=M5_RENAISSANCE_COMPACT_UI_RESULT \
             --test test_object_shard_m5_compact_ui_pump.gd=M5_RENAISSANCE_COMPACT_UI_PUMP_RESULT \
             --test test_object_shard_m5_recut_gallery.gd=M5_RENAISSANCE_RECUT_GALLERY_RESULT \
