@@ -15,6 +15,7 @@ const ENTRIES: Array[Dictionary] = [
 	{"key":"landslide-rubble","title":"Landslide and Rubble"},
 	{"key":"impact-cascade","title":"Impact Cascade"},
 	{"key":"timber-workshop","title":"Timber Workshop"},
+	{"key":"recut-workshop","title":"Recut Workshop"},
 ]
 
 
@@ -44,12 +45,31 @@ static func recipe(scenario: int) -> Dictionary:
 		6: _landslide(value)
 		7: _impact(value)
 		8: _timber(value)
+		9: _recut(value)
 	value["expected_bodies"] = value.parts.size()
 	return value
 
 
 static func _part(value: Dictionary, name: String, material: int, rectangles: Array[Rect2i]) -> void:
 	value.parts.append({"name":name,"material":material,"rectangles":rectangles})
+
+
+static func _recut(value: Dictionary) -> void:
+	value.gravity = 24.0
+	value["initial_zoom"] = 4
+	value.instructions = "Slow-fall recutting: Impulse selected once (clockwise 60 preset); Cut selected; Release compact. Resume to clear the support, pause, inspect the middle neck, then Cut compact cell. Let children separate, pause and cut a remaining neck again."
+	value.domain = "Explicit slow-fall scene (gravity 24). Ambient RedBrick only; two free slots and clear two-cell surroundings are required for each compact cut. No automatic cuts or retirement."
+	var rectangles: Array[Rect2i] = []
+	for block: int in range(8):
+		rectangles.append(Rect2i(80+block*4,40,3,3))
+	for neck: int in range(7):
+		rectangles.append(Rect2i(83+neck*4,41,1,1))
+	_part(value,"Eight-block recut beam",43,rectangles)
+	# One native cell of air keeps authored discovery separate from the rooted
+	# terrain. The retained half subsequently lands on the real pedestal.
+	_terrain(value,Rect2i(80,44,15,180))
+	value["recut_recipe"] = {"initial_atoms":79,"first_full_cut":39,"first_compact_children":[19,19],
+		"second_compact_children":[9,9],"maximum_active_compacts":3,"spin_direction":4,"spin_strength":60}
 
 
 static func _terrain(value: Dictionary, rectangle: Rect2i, material: int = 1,

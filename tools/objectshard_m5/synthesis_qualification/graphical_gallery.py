@@ -15,6 +15,7 @@ import zlib
 
 import build_and_run as campaign
 from reduce_scene_gallery import MARKER, SCENES, adverse, reduce_report
+import reduce_recut_gallery
 
 
 def png_identity(path, expected=(1920, 1080)):
@@ -44,6 +45,57 @@ def png_identity(path, expected=(1920, 1080)):
     campaign.require(dimensions == tuple(expected), "Capture dimensions differ from its actual rendered observation")
     return {"file": path.name, "bytes": len(data), "sha256": campaign.digest(path),
             "width": dimensions[0], "height": dimensions[1]}
+
+
+def run_recut_gallery(command, out, platform, executable, engine_info):
+    capture_directory = out / "recut-gallery-captures"
+    capture_directory.mkdir()
+    keys = ["CYBERSAND_M5_RECUT_GALLERY_CAPTURE", "LIBGL_ALWAYS_SOFTWARE"]
+    prior = {key: os.environ.get(key) for key in keys}
+    os.environ[keys[0]] = str(capture_directory)
+    if platform == "linux":
+        os.environ[keys[1]] = "1"
+    label = "actual-" + platform + "-rendered-recut-gallery"
+    try:
+        process = campaign.qualify.execute(label, command[:-2] + ["--script", "res://tests/test_object_shard_m5_recut_gallery.gd"],
+                                           out, 300, reduce_recut_gallery.MARKER.strip(), cwd=campaign.ROOT)
+    finally:
+        for key, value in prior.items():
+            os.environ.pop(key, None) if value is None else os.environ.__setitem__(key, value)
+    campaign.require(process["status"] == "pass", "Actual appended recut gallery failed; process receipt/log retained")
+    terminal = campaign.terminal((out / (label + ".log")).read_text(encoding="utf-8"), reduce_recut_gallery.MARKER.strip())
+    campaign.require(terminal["engine_version_info"] == engine_info and terminal["platform"].lower() == platform
+                     and terminal["display"] not in ["", "headless"] and Path(terminal["executable_path"]).resolve() == executable
+                     and Path(terminal["project_path"]).resolve() == (campaign.ROOT / "godot").resolve(),
+                     "Recut graphical process differs from the qualified engine/project")
+    reduction = reduce_recut_gallery.reduce_report(terminal)
+    reduction["adverse_controls"] = reduce_recut_gallery.adverse(terminal)
+    campaign.write(out / "independent-recut-gallery.json", reduction)
+    actual = []
+    campaign.require([item["case"] for item in terminal["captures"]] == reduce_recut_gallery.CAPTURES,
+                     "All six actual recut stages must be captured")
+    for item in terminal["captures"]:
+        path = Path(item["path"]).resolve()
+        observed = item["display"]
+        dimensions = [item["width"], item["height"]]
+        campaign.require(path.parent == capture_directory and path.name == "m5-recut-gallery-" + item["case"] + ".png"
+                         and item["saved"] is True, "Recut capture path is unregistered")
+        campaign.require(dimensions == observed["rendered_viewport_pixels"] and observed["configured_target"] == [1920, 1080]
+                         and observed["logical_size"] == [1920, 1080]
+                         and all(0 < dimensions[i] <= observed["window_pixels"][i] for i in range(2)),
+                         "Recut capture/window observations disagree")
+        campaign.require(dimensions == [1920, 1080] if platform == "linux" else
+                         1024 <= dimensions[0] <= 1920 and 576 <= dimensions[1] <= 1080,
+                         "Recut viewport is outside the qualified actual-pixel domain")
+        row = png_identity(path, dimensions)
+        row.update(case=item["case"], display_observation=observed)
+        actual.append(row)
+    campaign.require(len({item["sha256"] for item in actual}) == 6
+                     and {path.name for path in capture_directory.iterdir()} == {item["file"] for item in actual},
+                     "Recut captures repeat rendered bytes or include unregistered files")
+    return {"status": "PASS", "process": process, "captures": actual, "independent": reduction,
+            "independent_sha256": campaign.digest(out / "independent-recut-gallery.json"),
+            "target_resolution_exercised": all((item["width"], item["height"]) == (1920, 1080) for item in actual)}
 
 
 def run(args, out, report):
@@ -180,10 +232,12 @@ def run(args, out, report):
             "Focus captures duplicate another rendered view")
     require({p.name for p in captures.iterdir()} == {item["file"] for item in actual + focused},
             "Unregistered captures appeared in the evidence directory")
+    recut = run_recut_gallery(command, out, platform, executable, observed_engine) if args.recut_gallery else {"status": "NOT_RUN"}
     require(campaign.source() == identity and campaign.digest(native) == report["native_runtime_sha256"] and
             campaign.digest(rapier_path) == report["rapier_runtime_sha256"] and campaign.digest(executable) == executable_sha,
             "Executable source/runtime changed during actual rendering")
     report.update(ok=True, status="PASS", captures=actual, display=terminal["display"],
+                  recut_gallery=recut,
                   view_captures=focused, view_controls=reduction["view_controls"],
                   renderer=terminal["renderer"], rendering_driver=terminal["rendering_driver"],
                   independent_reduction_sha256=campaign.digest(out / "independent-gallery.json"),
@@ -210,6 +264,8 @@ def main():
     parser.add_argument("--rendering-driver", choices=["opengl3", "opengl3_angle"])
     parser.add_argument("--live-timing", action="store_true",
                         help="Render and measure every original scene continuation interval before the separate paused sample")
+    parser.add_argument("--recut-gallery", action="store_true",
+                        help="Execute the separate appended tenth scene and capture all six recut stages with the same qualified runtime")
     args = parser.parse_args()
     out = args.output.resolve()
     out.mkdir(parents=True, exist_ok=False)
