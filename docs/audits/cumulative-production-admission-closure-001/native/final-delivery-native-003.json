@@ -1,0 +1,655 @@
+{
+  "disposition": "Draft/HOLD",
+  "evidence_policy": "Original archive IDs/digests, source identities and failed classifications are retained. Compact summaries reference complete independent readback digests; no raw log or runtime is committed here.",
+  "original_independent_readback": "T2-delivered-native-independent-readback.json",
+  "original_independent_readback_sha256": "ae1f5129abc9ac3016af26d80ed5a16a8d35215919a6392ae2bd88e355dbdff7",
+  "owner_physical_acceptance": false,
+  "readback": {
+    "archive": {
+      "archive": "CyberSand-Cumulative-Production-Admission-001-Windows-9c80df0d4db2a2ce9b74885b5ee097030e82531f.zip",
+      "archive_bytes": 109621073,
+      "archive_members": 2808,
+      "archive_sha256": "5aec4602d3b5331bb808dcfff5e853d044265155eda65adbcee86415b51928b4",
+      "backend_build_source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+      "backend_build_tree": "71e439cc1d3389568d8b5eddf1b2ee4d5fc63709",
+      "backend_inputs_verified": 17,
+      "backend_manifest_sha256": "db8bb04bd11f8f01194fe0a4ac5b57202f4fddd1cd28f75df36eefaeeee2d3bd",
+      "backend_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
+      "backend_size": 9985536,
+      "engine": {
+        "archive_sha512": "41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9",
+        "archive_size": 83764371,
+        "console_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+        "runtime_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+        "version": "4.7.stable.official.5b4e0cb0f"
+      },
+      "fixture_contracts_present": {
+        "godot/tests/test_cumulative_mechanical_workbench.gd": [
+          "unsupported native-material capture refuses explicitly",
+          "Flatten cannot silently discard coherent inventory",
+          "supported authored start remains saveable",
+          "Save explains unsupported evolved mechanical continuation"
+        ],
+        "godot/tests/test_workbench_mechanical_material.gd": [
+          "unsupported coherent material stays in authoritative native cells",
+          "refused biological promotion preserves native tissue state"
+        ],
+        "godot/tests/test_workbench_mechanical_material_ecosystem.gd": [
+          "native unsupported-parent retirement before structural admission",
+          "unadmitted living control remains in authoritative native custody"
+        ]
+      },
+      "guide_contracts_present": [
+        "living_native_custody",
+        "authored_start_save",
+        "unsupported_capture_and_flatten",
+        "coherent_and_presentation_caps",
+        "original_maturity_preserved",
+        "unit_carrier_mass",
+        "physical_acceptance_separate"
+      ],
+      "guide_specific_thin_pocket_limitation_present": false,
+      "hosted_registry_rows_including_import": 100,
+      "immutable_files_verified": 2806,
+      "immutable_uncompressed_bytes_verified": 260936688,
+      "manifest_sha256": "542fc60b10c40a8f892a3a8941a8863d8613425c9cee8ec9efc7324fe2e1806d",
+      "native_build_inputs_verified": 6,
+      "native_build_source": "934d2c302cf5bbbe4a84b49a8c732884aecc5f91",
+      "native_build_tree": "187ca6dcbf1179bd9f9e4423bd523b692a2e2638",
+      "native_compiled_inputs_verified": 150,
+      "native_manifest_sha256": "48eaaf84daa0d2fce9bad8ae6e608ca9f3e8dfe06c4745566d703ac227b27d4a",
+      "native_provenance_layout": {
+        "path": "godot/addons/cybersand_native/runtime-provenance.reference.json",
+        "scope": "historical reference only"
+      },
+      "native_sha256": "caa4a06bdd7eaa6b885363cb5fcf6ca76336b937920e818156ddb8d6bf088fe4",
+      "native_size": 7747584,
+      "owner_launcher_smoke_rows": 5,
+      "owner_physical_acceptance": false,
+      "packaged_script_and_scene_sources_verified": 1345,
+      "packaged_smoke_rows": 18,
+      "primary_launcher": "Open Cumulative Workbench.cmd",
+      "primary_scene": "res://main.tscn",
+      "source_checkout_crlf_paths": [],
+      "toolchain": {
+        "compiler": "clang version 23.1.0 (https://github.com/llvm/llvm-project.git ea7d852a70e8bdfaf601d6626a760f9771b2c4b4)\nTarget: x86_64-w64-windows-gnu\nThread model: posix\nInstalledDir: /home/runner/work/_temp/llvm-mingw/bin\nConfiguration file: /home/runner/work/_temp/llvm-mingw/bin/x86_64-w64-windows-gnu.cfg\n",
+        "godot_cpp_commit": "101ae38034304346a46ea9ea84ae156d3e860496",
+        "godot_cpp_library_sha256": "ffa18df5d77f81ced2b47fcf584dbaaacbe42212f60a88e47c519d308ee9c277",
+        "platform": "windows",
+        "scons": "4.10.1",
+        "toolchain_drift": false,
+        "windows_toolchain_archive_sha256": "cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65"
+      }
+    },
+    "classification": "PASS for immutable package identity and the specified original native/material/refusal witnesses.",
+    "later_development_runtime_publication": {
+      "application_and_native_source_unchanged": true,
+      "archive_identity_remains_T2": true,
+      "changed_paths": [
+        "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+        "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+        "godot/addons/cybersand_native/runtime-provenance.json",
+        "godot/addons/cybersand_native/runtime-provenance.linux.json",
+        "godot/addons/godot-rapier2d/runtime-provenance.linux.json",
+        "godot/addons/godot-rapier2d/runtime-provenance.windows.json"
+      ],
+      "parent": "9c80df0d4db2a2ce9b74885b5ee097030e82531f",
+      "published_native": [
+        {
+          "application_source": "9c80df0d4db2a2ce9b74885b5ee097030e82531f",
+          "build_source": "934d2c302cf5bbbe4a84b49a8c732884aecc5f91",
+          "native_sha256": "8c251a300a9fd2d8d483dc629273a4cb32e4a31dc248d2e8159bb174c5292a22",
+          "owner_physical_acceptance": false,
+          "platform": "linux",
+          "provenance_sha256": "fccd7f98b016f5ede60d9e11a9142f3f2c4221c8015745ae7ca231d4e1b2293b",
+          "status": "validated-development-runtime"
+        },
+        {
+          "application_source": "9c80df0d4db2a2ce9b74885b5ee097030e82531f",
+          "build_source": "934d2c302cf5bbbe4a84b49a8c732884aecc5f91",
+          "native_sha256": "caa4a06bdd7eaa6b885363cb5fcf6ca76336b937920e818156ddb8d6bf088fe4",
+          "owner_physical_acceptance": false,
+          "platform": "windows",
+          "provenance_sha256": "c62aaab54145d2cb1d7d5cb82c1eaccfb521e8333ecfd519e20790b41ef485ba",
+          "status": "validated-development-runtime"
+        }
+      ],
+      "source": "8e1b46056fdbf30cfc9b2b74c1791f80ab24ecc8",
+      "tree": "60054427e7f9d228dc77caedeb188ba4bd48a420"
+    },
+    "limits": [
+      "This is an independent byte/source and original-process readback, not another Windows execution. Separate hosted fresh extraction receipts remain mandatory.",
+      "The shipped native provenance reference is explicitly historical; native-candidate.json and physics-package.json bind the actual fresh DLL. The later runtime publication does not rewrite this archive.",
+      "Living tissue remains native; only its native dead-tissue product can become eligible Wood. No botanical state is silently converted into rigid inventory.",
+      "Narrow one-cell Sand pockets remain explicitly DEGRADED in original producer evidence; exact material quantity is retained. The shipped READ-ME does not name this specific limitation; it must be included in the final owner handoff without rewriting the executed archive.",
+      "Authored-start persistence is supported; evolved coherent capture and Flatten are explicitly refused.",
+      "The original 8192 maturity, AMD/forest performance, literal Acid deadline differential, CCD and full-law TSan obligations remain separate.",
+      "Hosted Windows execution does not establish physical owner NVIDIA acceptance; Draft/HOLD remains."
+    ],
+    "original_producer_evidence": [
+      {
+        "application_report_sha256": "a43bef9e3aef513d2652aca854c4e792efc32799306a7e014af216566975a17a",
+        "artifact_id": 15838577033,
+        "artifact_sha256": "41bcb55e40ba5ea5fe837d6699a8b1ac409acec1043363f07b59388c7d492969",
+        "platform": "linux",
+        "selected_original_specimens": [
+          {
+            "checks": 2072,
+            "failures": [],
+            "joined": true,
+            "label": "objectshard-owned-chemistry",
+            "log_sha256": "42934758a0bc24b5b52abbb1f0890335a054f441815e4fd477ba88b1d26d6eee",
+            "process_receipt_sha256": "5f65d1df85d96a9c5c23bc559dd609ad8e9a39708bacc55b736a06e560c86a60",
+            "records": [
+              {
+                "case": "repeated_acid_fragment_chain",
+                "gravity": 0.0,
+                "mechanical_steps": 184,
+                "native_tick": 47
+              },
+              {
+                "case": "lava_detached_ignition",
+                "gravity": 0.0,
+                "ignited": true,
+                "native_tick": 10
+              },
+              {
+                "case": "sleep_wake_reabsorption",
+                "native_tick": 303
+              },
+              {
+                "case": "same_world_gravity_acid_fragment_return",
+                "chemical_wood_destroyed": 2,
+                "gravity": 156.0,
+                "initial_wood": 5,
+                "mechanical_steps": 2924,
+                "native_tick": 732,
+                "returned_wood": 3
+              }
+            ],
+            "returncode": 0,
+            "seconds": 2.820229026000021,
+            "status": "pass",
+            "timeout_seconds": 600
+          },
+          {
+            "checks": 448,
+            "failures": [],
+            "joined": true,
+            "label": "cumulative-material-continuity",
+            "log_sha256": "cea793d1e7e269521f90fbb2f8594a49547fad81bf5f6ae8e98c5133985cd261",
+            "process_receipt_sha256": "32e3e7b6ac355e92a48da260467f068d817ba5543b242725180926bb34adf287",
+            "records": [
+              {
+                "authored_destroyed": 1,
+                "body_count": 2,
+                "case": "ordinary_material_component",
+                "native_tick": 8,
+                "wood": 4
+              },
+              {
+                "all_wood": 51,
+                "body_count": 16,
+                "case": "capacity_material_continuity",
+                "native_wood": 3
+              },
+              {
+                "capacity": 32768,
+                "case": "terrain_capacity",
+                "preserved_hash": true,
+                "reason": "material_terrain_global_capacity",
+                "rectangles": 33280
+              },
+              {
+                "body_count": 0,
+                "case": "component_acid_return_same_world",
+                "destroyed_wood": 2,
+                "native_instance": -9223372001991719434,
+                "native_tick": 19,
+                "world_wood": 3
+              },
+              {
+                "case": "component_lava_ignition",
+                "ignited": true,
+                "lava": 1,
+                "native_tick": 10
+              },
+              {
+                "body_count": 0,
+                "case": "botanical_native_only",
+                "materials": [
+                  11,
+                  167,
+                  186,
+                  197
+                ]
+              }
+            ],
+            "returncode": 0,
+            "seconds": 1.0165411020000192,
+            "status": "pass",
+            "timeout_seconds": 600
+          },
+          {
+            "checks": 392,
+            "failures": [],
+            "joined": true,
+            "label": "cumulative-material-ecosystem",
+            "log_sha256": "6e719b03eda70304bd9234459d8b50f35d7cb998e83d2607b42e9b5904b6614b",
+            "process_receipt_sha256": "c2e0d31fd54029d407ac039c1f9f4d0c09d28ae092808cf5d5da02d7f686d570",
+            "records": [
+              {
+                "admitted_materials": [
+                  1,
+                  7,
+                  31,
+                  40,
+                  43,
+                  57,
+                  58,
+                  62,
+                  63,
+                  64,
+                  66,
+                  70,
+                  71,
+                  72
+                ],
+                "case": "heterogeneous_unit_carrier_geometry",
+                "erased_material": 72,
+                "initial_mass": 14,
+                "mass_policy": "one unit per structural/cargo carrier; no catalogue-density calibration",
+                "remaining_mass": 13.0,
+                "return_native": true
+              },
+              {
+                "case": "actual_water_extinction",
+                "extinguished": 1,
+                "native_tick": 3,
+                "still_burning": false,
+                "water_quanta": "255",
+                "wood": 3
+              },
+              {
+                "case": "actual_native_sand_pocket",
+                "classification": "PASS",
+                "ingested_sand": 1,
+                "loaded_mass": 9.0,
+                "native_sand": 1,
+                "native_tick": 4,
+                "native_wood": 8,
+                "transfer_target_met": true
+              },
+              {
+                "case": "thin_pocket_clearance",
+                "classification": "DEGRADED",
+                "ingested_sand": 0,
+                "limitation": "conservative native occupancy can obstruct a one-cell pocket after selected-backend origin rounding",
+                "native_sand": 1,
+                "native_tick": 49,
+                "pose_y": 29.9999980926514,
+                "transfer_target_met": false
+              },
+              {
+                "case": "native_dead_tissue_then_coherent_wood",
+                "contract": "native unsupported-parent retirement before structural admission",
+                "living_control": 197,
+                "native_tick": 2,
+                "promoted_flora": 0,
+                "promoted_wood": 1,
+                "wood_state_a": 255,
+                "world_tick_delta_flora": -1,
+                "world_tick_delta_wood": 1
+              }
+            ],
+            "returncode": 0,
+            "seconds": 0.8661761409999826,
+            "status": "pass",
+            "timeout_seconds": 600
+          },
+          {
+            "checks": 4580,
+            "failures": [],
+            "joined": true,
+            "label": "objectshard-owned-lifecycle",
+            "log_sha256": "6af36365e6ccfa4d56168ba7495642aee165b43a827031ae984b781c0dda7395",
+            "process_receipt_sha256": "94fd32c55ddd8e3c15830b65fa5c40f223021ef997a74318c2aba97b83cf91fa",
+            "records": [
+              {
+                "case": "query_callback_retirement"
+              },
+              {
+                "after_vy": 76.8286361694336,
+                "after_y": 113.540634155273,
+                "before_y": 98.0017929077148,
+                "body_id": 1,
+                "case": "terrain_obstruction_release",
+                "native_tick": 189
+              },
+              {
+                "active_bodies": 2,
+                "active_shapes": 720,
+                "authored_wood": 3780,
+                "case": "aggregate_shape_capacity",
+                "native_world_wood": 1260
+              }
+            ],
+            "returncode": 0,
+            "seconds": 1.216672994000021,
+            "status": "pass",
+            "timeout_seconds": 600
+          },
+          {
+            "checks": 45,
+            "failures": [],
+            "joined": true,
+            "label": "cumulative-material-retirement",
+            "log_sha256": "7821b98789b1f56a8690f99b67dc240624b9107a57bc18572a2329ec748b27f2",
+            "process_receipt_sha256": "729acbff63b1d4641362b132671b9dac18ffe6b6e0f5356ec6722525627fe4fb",
+            "records": [],
+            "returncode": 0,
+            "seconds": 0.5655176739999774,
+            "status": "pass",
+            "timeout_seconds": 600
+          },
+          {
+            "checks": 123,
+            "failures": [],
+            "joined": true,
+            "label": "cumulative-ordinary-workbench",
+            "log_sha256": "e424dfdd6dddd14264512a24e61eb6e0fae53abf9410d6f67ba2b3aac1c85169",
+            "process_receipt_sha256": "801c52a54cd6ba815fdfc20fec62813266fab444d8d42416a5ab158f50f5cdc0",
+            "records": [
+              {
+                "body_count": 4,
+                "native_instance_id": -9223371945788045749,
+                "native_tick": 1,
+                "phase": "admitted",
+                "scenario": "authoring",
+                "wood": 2304
+              }
+            ],
+            "returncode": 0,
+            "seconds": 6.080695848000005,
+            "status": "pass",
+            "timeout_seconds": 600
+          }
+        ]
+      },
+      {
+        "application_report_sha256": "b290472c01ab37fa45d6540f6e12a00b0e99d93ba1e6b0c68c8643e1ae639df0",
+        "artifact_id": 15838373438,
+        "artifact_sha256": "b6851bef4973cabebc2df3254885a3bce2b8088f55a512b7b0ec6d5f3b024737",
+        "platform": "windows",
+        "selected_original_specimens": [
+          {
+            "checks": 2072,
+            "failures": [],
+            "joined": true,
+            "label": "objectshard-owned-chemistry",
+            "log_sha256": "f50110272dee5f5d45635f55ee44d4b1856448374a3fb152a9c7c2d8172ac7e2",
+            "process_receipt_sha256": "9d7cc28a879f59f882a57337f8ae9f65ba35d0cbe0d513d0320c0cdddb87ca85",
+            "records": [
+              {
+                "case": "repeated_acid_fragment_chain",
+                "gravity": 0.0,
+                "mechanical_steps": 184,
+                "native_tick": 47
+              },
+              {
+                "case": "lava_detached_ignition",
+                "gravity": 0.0,
+                "ignited": true,
+                "native_tick": 10
+              },
+              {
+                "case": "sleep_wake_reabsorption",
+                "native_tick": 303
+              },
+              {
+                "case": "same_world_gravity_acid_fragment_return",
+                "chemical_wood_destroyed": 2,
+                "gravity": 156.0,
+                "initial_wood": 5,
+                "mechanical_steps": 2924,
+                "native_tick": 732,
+                "returned_wood": 3
+              }
+            ],
+            "returncode": 0,
+            "seconds": 4.016000000000076,
+            "status": "pass",
+            "timeout_seconds": 600
+          },
+          {
+            "checks": 448,
+            "failures": [],
+            "joined": true,
+            "label": "cumulative-material-continuity",
+            "log_sha256": "c35927a099aaec9a4832f9338f5c95a8bc30c3de9aa7464de72635aa95254f8e",
+            "process_receipt_sha256": "a946a46da079605405122b14d961038fa80716f310dc02a03c886a06605e1e67",
+            "records": [
+              {
+                "authored_destroyed": 1,
+                "body_count": 2,
+                "case": "ordinary_material_component",
+                "native_tick": 8,
+                "wood": 4
+              },
+              {
+                "all_wood": 51,
+                "body_count": 16,
+                "case": "capacity_material_continuity",
+                "native_wood": 3
+              },
+              {
+                "capacity": 32768,
+                "case": "terrain_capacity",
+                "preserved_hash": true,
+                "reason": "material_terrain_global_capacity",
+                "rectangles": 33280
+              },
+              {
+                "body_count": 0,
+                "case": "component_acid_return_same_world",
+                "destroyed_wood": 2,
+                "native_instance": -9223372002125937162,
+                "native_tick": 19,
+                "world_wood": 3
+              },
+              {
+                "case": "component_lava_ignition",
+                "ignited": true,
+                "lava": 1,
+                "native_tick": 10
+              },
+              {
+                "body_count": 0,
+                "case": "botanical_native_only",
+                "materials": [
+                  11,
+                  167,
+                  186,
+                  197
+                ]
+              }
+            ],
+            "returncode": 0,
+            "seconds": 1.125,
+            "status": "pass",
+            "timeout_seconds": 600
+          },
+          {
+            "checks": 392,
+            "failures": [],
+            "joined": true,
+            "label": "cumulative-material-ecosystem",
+            "log_sha256": "3443134e8ae6d239851d89a8a4dfb40cebd93881ac5edd52fa0b33a7db1cab1b",
+            "process_receipt_sha256": "97d1f92d3f8b470532dd6b8572f7c0321c9d8b7fcceaea55ae09826f65412dbd",
+            "records": [
+              {
+                "admitted_materials": [
+                  1,
+                  7,
+                  31,
+                  40,
+                  43,
+                  57,
+                  58,
+                  62,
+                  63,
+                  64,
+                  66,
+                  70,
+                  71,
+                  72
+                ],
+                "case": "heterogeneous_unit_carrier_geometry",
+                "erased_material": 72,
+                "initial_mass": 14,
+                "mass_policy": "one unit per structural/cargo carrier; no catalogue-density calibration",
+                "remaining_mass": 13.0,
+                "return_native": true
+              },
+              {
+                "case": "actual_water_extinction",
+                "extinguished": 1,
+                "native_tick": 3,
+                "still_burning": false,
+                "water_quanta": "255",
+                "wood": 3
+              },
+              {
+                "case": "actual_native_sand_pocket",
+                "classification": "PASS",
+                "ingested_sand": 1,
+                "loaded_mass": 9.0,
+                "native_sand": 1,
+                "native_tick": 4,
+                "native_wood": 8,
+                "transfer_target_met": true
+              },
+              {
+                "case": "thin_pocket_clearance",
+                "classification": "DEGRADED",
+                "ingested_sand": 0,
+                "limitation": "conservative native occupancy can obstruct a one-cell pocket after selected-backend origin rounding",
+                "native_sand": 1,
+                "native_tick": 49,
+                "pose_y": 29.9999980926514,
+                "transfer_target_met": false
+              },
+              {
+                "case": "native_dead_tissue_then_coherent_wood",
+                "contract": "native unsupported-parent retirement before structural admission",
+                "living_control": 197,
+                "native_tick": 2,
+                "promoted_flora": 0,
+                "promoted_wood": 1,
+                "wood_state_a": 255,
+                "world_tick_delta_flora": -1,
+                "world_tick_delta_wood": 1
+              }
+            ],
+            "returncode": 0,
+            "seconds": 0.9210000000000491,
+            "status": "pass",
+            "timeout_seconds": 600
+          },
+          {
+            "checks": 4580,
+            "failures": [],
+            "joined": true,
+            "label": "objectshard-owned-lifecycle",
+            "log_sha256": "18c2a4105563c163d2c113347a0cb5af69a4deb29de87bd0be19529329c25151",
+            "process_receipt_sha256": "4558996a93fbbddf3b0744578ebf140834a3fdd3a7bb32f082a70965824553f0",
+            "records": [
+              {
+                "case": "query_callback_retirement"
+              },
+              {
+                "after_vy": 76.8286361694336,
+                "after_y": 113.540634155273,
+                "before_y": 98.0017929077148,
+                "body_id": 1,
+                "case": "terrain_obstruction_release",
+                "native_tick": 189
+              },
+              {
+                "active_bodies": 2,
+                "active_shapes": 720,
+                "authored_wood": 3780,
+                "case": "aggregate_shape_capacity",
+                "native_world_wood": 1260
+              }
+            ],
+            "returncode": 0,
+            "seconds": 1.6870000000001255,
+            "status": "pass",
+            "timeout_seconds": 600
+          },
+          {
+            "checks": 45,
+            "failures": [],
+            "joined": true,
+            "label": "cumulative-material-retirement",
+            "log_sha256": "080c0d3d5378b2b4f9bb5f61110f901dfde886eae29dc42cc716115e0b74601d",
+            "process_receipt_sha256": "c21d292ece2d3cf50e9f78c41a106d453e263c8e4d1d22e68e8531410bbc5244",
+            "records": [],
+            "returncode": 0,
+            "seconds": 0.6710000000000491,
+            "status": "pass",
+            "timeout_seconds": 600
+          },
+          {
+            "checks": 123,
+            "failures": [],
+            "joined": true,
+            "label": "cumulative-ordinary-workbench",
+            "log_sha256": "dad79e9e1a2459cb6487f82f6de4196f5fe962aedadcfd56af134e7796b03fe7",
+            "process_receipt_sha256": "bf30050ecc94ab4707c9deb473da611d75ab8b2a15cb7dfd3a563ead3cac1074",
+            "records": [
+              {
+                "body_count": 4,
+                "native_instance_id": -9223371945922263477,
+                "native_tick": 1,
+                "phase": "admitted",
+                "scenario": "authoring",
+                "wood": 2304
+              }
+            ],
+            "returncode": 0,
+            "seconds": 9.484000000000151,
+            "status": "pass",
+            "timeout_seconds": 600
+          }
+        ]
+      }
+    ],
+    "schema": "cybersand.cumulative-admission.delivered-native-independent-readback.v1",
+    "source": "9c80df0d4db2a2ce9b74885b5ee097030e82531f",
+    "tree": "b1460de6784da98757ac67146b5b12cd247cc1bf"
+  },
+  "runtime_publication_source_invariant_review": {
+    "original_independent_readback": "R-native-source-invariant-readback.json",
+    "original_independent_readback_sha256": "58d3267aef373937c8412515f878393ac3a2fb74bc7f0b8eec79f03249be289d",
+    "readback": {
+      "backend_source_changes_since_e5": [],
+      "baseline": "e5a3cd523fac560fc42b2d56e0c3beac807309e7",
+      "implementation_changes_T2_to_publication": [],
+      "native_build_source": "934d2c302cf5bbbe4a84b49a8c732884aecc5f91",
+      "native_paths_changed_U_to_publication": [],
+      "native_paths_changed_since_e5": [
+        "native/include/cybersand/object_shard_coordinator.hpp",
+        "native/src/object_shard_coordinator.cpp",
+        "native/tests/test_object_shard_coordinator.cpp"
+      ],
+      "native_world_law_changes_since_e5": [],
+      "qualified_application_source": "9c80df0d4db2a2ce9b74885b5ee097030e82531f",
+      "runtime_publication": "8e1b46056fdbf30cfc9b2b74c1791f80ab24ecc8"
+    }
+  },
+  "schema": "cybersand.cumulative-admission.final-native-handoff.v3",
+  "source": "9c80df0d4db2a2ce9b74885b5ee097030e82531f",
+  "tree": "b1460de6784da98757ac67146b5b12cd247cc1bf"
+}

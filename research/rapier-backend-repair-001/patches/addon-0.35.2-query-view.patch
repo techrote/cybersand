@@ -1,0 +1,292 @@
+diff --git a/src/rapier_wrapper/physics_world.rs b/src/rapier_wrapper/physics_world.rs
+--- a/src/rapier_wrapper/physics_world.rs
++++ b/src/rapier_wrapper/physics_world.rs
+@@ -172,6 +172,8 @@
+ }
+ pub struct PhysicsWorld {
+     pub physics_objects: PhysicsObjects,
++    // Explicit, read-only query view. Never part of PhysicsObjects or a snapshot.
++    query_view: Option<(DefaultBroadPhase, ColliderSet)>,
+     pub physics_pipeline: PhysicsPipeline,
+     pub fluids_pipeline: FluidsPipeline,
+     #[cfg(feature = "parallel")]
+@@ -201,6 +203,7 @@
+                 handle: WorldHandle::default(),
+             },
+             physics_pipeline,
++            query_view: None,
+             fluids_pipeline: FluidsPipeline::new_with_boundary_coef(
+                 settings.particle_radius,
+                 settings.smoothing_factor,
+@@ -214,6 +217,46 @@
+         }
+     }
+ 
++    /// Build an isolated current-position query view. No authoritative collider,
++    /// contact, event, island, pending-change or broad-phase state is modified.
++    /// Kinematic targets remain targets until an authoritative step.
++    fn refresh_query_view(&mut self, params: &IntegrationParameters) -> bool {
++        self.query_view = None;
++        let objects = &self.physics_objects;
++        let mut colliders = objects.collider_set.clone();
++        let mut broad_phase = DefaultBroadPhase::new();
++        for (handle, source) in objects.collider_set.iter_enabled() {
++            let mut pose = *source.position();
++            if let Some(parent) = source.parent() {
++                let Some(body) = objects.rigid_body_set.get(parent) else { return false; };
++                if !body.is_enabled() { continue; }
++                let Some(local) = source.position_wrt_parent() else { return false; };
++                pose = *body.position() * *local;
++            }
++            if !pose.is_finite() { return false; }
++            let aabb = source.shape().compute_aabb(&pose)
++                .loosened(source.contact_skin() + params.prediction_distance() / 2.0);
++            if !aabb.mins.is_finite() || !aabb.maxs.is_finite() { return false; }
++            let Some(collider) = colliders.get_mut(handle) else { return false; };
++            collider.set_position(pose);
++            broad_phase.set_aabb(params, handle, aabb);
++        }
++        self.query_view = Some((broad_phase, colliders));
++        true
++    }
++
++    pub(crate) fn query_broad_phase(&self) -> &DefaultBroadPhase {
++        self.query_view.as_ref().map_or(&self.physics_objects.broad_phase, |view| &view.0)
++    }
++
++    pub(crate) fn query_colliders(&self) -> &ColliderSet {
++        self.query_view.as_ref().map_or(&self.physics_objects.collider_set, |view| &view.1)
++    }
++
++    pub(crate) fn has_query_view(&self) -> bool {
++        self.query_view.is_some()
++    }
++
+     pub fn step(
+         &mut self,
+         settings: &SimulationSettings,
+@@ -702,9 +745,22 @@
+ }
+ impl PhysicsEngine {
+     pub fn get_mut_world(&mut self, world_handle: WorldHandle) -> Option<&mut PhysicsWorld> {
+-        self.physics_worlds.get_mut(&world_handle)
++        let world = self.physics_worlds.get_mut(&world_handle)?;
++        // Conservative lifetime fence: every mutable world access expires the view.
++        world.query_view = None;
++        Some(world)
+     }
+ 
++    pub fn world_update_queries(&mut self, world_handle: WorldHandle, length_unit: Real, prediction: Real) -> bool {
++        let Some(world) = self.get_mut_world(world_handle) else { return false; };
++        let params = IntegrationParameters {
++            length_unit,
++            normalized_prediction_distance: prediction,
++            ..Default::default()
++        };
++        world.refresh_query_view(&params)
++    }
++
+     pub fn get_world(&self, world_handle: WorldHandle) -> Option<&PhysicsWorld> {
+         self.physics_worlds.get(&world_handle)
+     }
+@@ -776,7 +832,7 @@
+ 
+     #[cfg(feature = "serde-serialize")]
+     pub fn world_export(&mut self, world_handle: WorldHandle) -> Option<&PhysicsObjects> {
+-        if let Some(physics_world) = self.get_mut_world(world_handle) {
++        if let Some(physics_world) = self.get_world(world_handle) {
+             return Some(&physics_world.physics_objects);
+         }
+         None
+diff --git a/src/rapier_wrapper/query.rs b/src/rapier_wrapper/query.rs
+--- a/src/rapier_wrapper/query.rs
++++ b/src/rapier_wrapper/query.rs
+@@ -248,13 +248,13 @@
+         };
+         filter.predicate = Some(&predicate);
+         let mut length_current = Real::MAX;
+-        let query_pipeline = physics_world.physics_objects.broad_phase.as_query_pipeline(
++        let query_pipeline = physics_world.query_broad_phase().as_query_pipeline(
+             physics_world
+                 .physics_objects
+                 .narrow_phase
+                 .query_dispatcher(),
+             &physics_world.physics_objects.rigid_body_set,
+-            &physics_world.physics_objects.collider_set,
++            physics_world.query_colliders(),
+             filter,
+         );
+         let broad_phase_empty = query_pipeline.bvh.is_empty();
+@@ -274,8 +274,8 @@
+         }
+         // Before the first physics step, Rapier's broad phase can still be empty.
+         // Scan colliders read-only so early direct-space raycasts can hit loaded shapes.
+-        if !result && broad_phase_empty && !physics_world.physics_objects.collider_set.is_empty() {
+-            for (handle, collider) in physics_world.physics_objects.collider_set.iter() {
++        if !result && broad_phase_empty && !physics_world.has_query_view() && !physics_world.query_colliders().is_empty() {
++            for (handle, collider) in physics_world.query_colliders().iter() {
+                 if !filter.test(
+                     &physics_world.physics_objects.rigid_body_set,
+                     handle,
+@@ -353,15 +353,14 @@
+             }
+             if let Some(hit_info_slice) = hit_info_slice_opt {
+                 for (handle, _) in physics_world
+-                    .physics_objects
+-                    .broad_phase
++                    .query_broad_phase()
+                     .as_query_pipeline(
+                         physics_world
+                             .physics_objects
+                             .narrow_phase
+                             .query_dispatcher(),
+                         &physics_world.physics_objects.rigid_body_set,
+-                        &physics_world.physics_objects.collider_set,
++                        physics_world.query_colliders(),
+                         filter,
+                     )
+                     .intersect_point(point)
+@@ -537,15 +536,14 @@
+                 target_distance: margin,
+             };
+             if let Some((_, hit)) = physics_world
+-                .physics_objects
+-                .broad_phase
++                .query_broad_phase()
+                 .as_query_pipeline(
+                     physics_world
+                         .physics_objects
+                         .narrow_phase
+                         .query_dispatcher(),
+                     &physics_world.physics_objects.rigid_body_set,
+-                    &physics_world.physics_objects.collider_set,
++                    physics_world.query_colliders(),
+                     filter,
+                 )
+                 .cast_shape(
+@@ -571,15 +569,14 @@
+             .compute_aabb(&shape_transform_with_motion)
+             .loosened(contact_prediction(margin));
+         for (_collider_handle, collider) in physics_world
+-            .physics_objects
+-            .broad_phase
++            .query_broad_phase()
+             .as_query_pipeline(
+                 physics_world
+                     .physics_objects
+                     .narrow_phase
+                     .query_dispatcher(),
+                 &physics_world.physics_objects.rigid_body_set,
+-                &physics_world.physics_objects.collider_set,
++                physics_world.query_colliders(),
+                 filter,
+             )
+             .intersect_aabb_conservative(query_aabb)
+@@ -672,15 +669,14 @@
+                         .compute_aabb(&shape_transform)
+                         .loosened(prediction);
+                     for (collider_handle, collider) in physics_world
+-                        .physics_objects
+-                        .broad_phase
++                        .query_broad_phase()
+                         .as_query_pipeline(
+                             physics_world
+                                 .physics_objects
+                                 .narrow_phase
+                                 .query_dispatcher(),
+                             &physics_world.physics_objects.rigid_body_set,
+-                            &physics_world.physics_objects.collider_set,
++                            physics_world.query_colliders(),
+                             filter,
+                         )
+                         .intersect_aabb_conservative(query_aabb)
+@@ -748,15 +744,14 @@
+                         }
+                         cast_filter.predicate = Some(&predicate);
+                         let Some((collider_handle, hit)) = physics_world
+-                            .physics_objects
+-                            .broad_phase
++                            .query_broad_phase()
+                             .as_query_pipeline(
+                                 physics_world
+                                     .physics_objects
+                                     .narrow_phase
+                                     .query_dispatcher(),
+                                 &physics_world.physics_objects.rigid_body_set,
+-                                &physics_world.physics_objects.collider_set,
++                                physics_world.query_colliders(),
+                                 cast_filter,
+                             )
+                             .cast_shape(
+@@ -778,8 +773,7 @@
+                             continue;
+                         }
+                         if let Some(collider) = physics_world
+-                            .physics_objects
+-                            .collider_set
++                            .query_colliders()
+                             .get(collider_handle)
+                         {
+                             let mut result = ShapeCastResult::new();
+@@ -861,21 +855,20 @@
+                 maxs: aabb_max,
+             };
+             for (handle, _) in physics_world
+-                .physics_objects
+-                .broad_phase
++                .query_broad_phase()
+                 .as_query_pipeline(
+                     physics_world
+                         .physics_objects
+                         .narrow_phase
+                         .query_dispatcher(),
+                     &physics_world.physics_objects.rigid_body_set,
+-                    &physics_world.physics_objects.collider_set,
++                    physics_world.query_colliders(),
+                     QueryFilter::default(),
+                 )
+                 .intersect_aabb_conservative(aabb)
+             {
+                 let mut valid_hit = false;
+-                if let Some(collider) = physics_world.physics_objects.collider_set.get(handle) {
++                if let Some(collider) = physics_world.query_colliders().get(handle) {
+                     // type filter
+                     if (collider.is_sensor() && collide_with_area)
+                         || (!collider.is_sensor() && collide_with_body)
+diff --git a/src/servers/rapier_physics_server_impl.rs b/src/servers/rapier_physics_server_impl.rs
+--- a/src/servers/rapier_physics_server_impl.rs
++++ b/src/servers/rapier_physics_server_impl.rs
+@@ -2694,6 +2694,14 @@
+         RapierSpace::step(step, space_rid, physics_data, settings);
+     }
+ 
++    pub(super) fn space_update_queries(&self, space_rid: &Rid) -> bool {
++        let physics_data = physics_data();
++        let Some(space) = physics_data.spaces.get(space_rid) else { return false; };
++        physics_data.physics_engine.world_update_queries(
++            space.get_state().get_id(), self.length_unit, self.normalized_prediction_distance,
++        )
++    }
++
+     pub(super) fn space_flush_queries(space: &Rid) {
+         let physics_data = physics_data();
+         if let Some(space) = physics_data.spaces.get_mut(space) {
+diff --git a/src/servers/rapier_physics_server_extra.rs b/src/servers/rapier_physics_server_extra.rs
+--- a/src/servers/rapier_physics_server_extra.rs
++++ b/src/servers/rapier_physics_server_extra.rs
+@@ -870,6 +870,15 @@
+             }
+ 
+             #[func]
++            /// Refresh an isolated current-position query view without stepping.
++            /// Call after the last mutation and before direct-space queries.
++            /// A later mutable world access or ordinary step expires the view.
++            fn space_update_queries(space: Rid) -> bool {
++                let Some(server) = try_rapier_physics_server() else { return false; };
++                let updated = server.bind().implementation.space_update_queries(&space); return updated;
++            }
++
++            #[func]
+             /// Get the id of the object by rid. The id can be saved and used when reloading the scene.
+             fn get_rapier_id(rid: Rid) -> i64 {
+                 let Some(physics_singleton) = try_rapier_physics_server() else {

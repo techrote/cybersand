@@ -2,7 +2,7 @@ name: Native #292 signed-copy endpoint regression (paired red / green)
 
 on:
   push:
-    branches: [main]
+    branches: [main, integration/cumulative-production-admission-closure-001]
     paths:
       - 'native/src/world.cpp'
       - 'native/src/world_ballistic.inc'
@@ -220,6 +220,12 @@ jobs:
       SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
       EVIDENCE: build/copy-extreme-292/msvc
     steps:
+      - name: Preserve exact source and long evidence paths before checkout
+        shell: pwsh
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Checkout exact repaired candidate
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:

@@ -30,6 +30,9 @@ ORACLE_VERSION = 'palette-bounded-crossfade-v3'
 ORACLE_ASSERTIONS = 1274
 # Independently registered canonical 4x256 RGBAH bytes, unchanged by v3.
 PROGRAM_SHA256 = '6ab9c18f2f2993eda7c552b86a28d639a70fb03e0ffdfb2ae070da5c587bb60d'
+PROGRAM_REGISTRATIONS = {'legacy-132': PROGRAM_SHA256,
+                         'cumulative-198': '95e405ca5caad319cf2579c3f07f79e85bea3b21e2464bd51a46be2ed083cc9a'}
+LEGACY_PREFIX_SHA256 = '027659524fc61843b0d38ce7ce963a891f12d7b48a64a2aa1204b7d15d114389'
 PROGRAM_PROBE_SHA256 = '9a21543c0cdf2105bf8350a94e7526547eed3a71f3062cee85370601f313e93e'
 # Runtime preparation is separate from the immutable scientific inputs.
 PYTHON_PACKAGES = ('numpy==2.3.5', 'Pillow==12.3.0')
@@ -346,9 +349,11 @@ def reference_pixels(condition: int):
     return np.concatenate([rgb, np.ones((36, 64, 1))], axis=2)
 
 
-def edited_program(canonical: bytes):
+def edited_program(canonical: bytes, registration: str = 'legacy-132'):
     import numpy as np
-    require(len(canonical) == 8192 and hashlib.sha256(canonical).hexdigest() == PROGRAM_SHA256,
+    require(type(registration) is str and registration in PROGRAM_REGISTRATIONS, 'Unknown canonical program registration')
+    require(len(canonical) == 8192 and hashlib.sha256(canonical).hexdigest() == PROGRAM_REGISTRATIONS[registration]
+            and hashlib.sha256(canonical[:132 * 32]).hexdigest() == LEGACY_PREFIX_SHA256,
             'Canonical CPU program differs from the independent byte registration')
     values = np.frombuffer(canonical, dtype='<f2').reshape(256, 4, 4).copy()
     require(values[2, 3, 3] == 33 and values[3, 3, 3] == 29, 'Registered Sand/Water HDR instructions differ')
@@ -380,7 +385,8 @@ def verify_program_inputs(value: dict, directory: Path, draw_timings: list) -> d
         require(len(data) == 8192 and sha(path) == item.get('sha256'), 'Retained CPU program bytes/digest differ')
         return data
 
-    expected = edited_program(cpu_bytes('canonical'))
+    registration = value.get('registration', 'legacy-132')
+    expected = edited_program(cpu_bytes('canonical'), registration)
     edited = cpu_bytes('edited')
     require(edited == expected.tobytes(), 'Edited CPU program differs from independently reconstructed instructions')
     clamped = expected.copy(); clamped[:, 3, 3] = np.minimum(clamped[:, 3, 3], 1)
@@ -430,7 +436,7 @@ def verify_program_inputs(value: dict, directory: Path, draw_timings: list) -> d
               'negative_rejection_max_error': rejection_error, 'sand_rejection_error': sand, 'water_rejection_error': water}
     require(all(type(value.get(key)) in (int, float) and math.isclose(value[key], error, abs_tol=1e-6)
                 for key, error in errors.items()), 'GPU input self-report differs from independent scalar reduction')
-    return {'status': 'passed', 'canonical_sha256': PROGRAM_SHA256, 'edited_sha256': hashlib.sha256(edited).hexdigest(),
+    return {'status': 'passed', 'registration': registration, 'canonical_sha256': PROGRAM_REGISTRATIONS[registration], 'edited_sha256': hashlib.sha256(edited).hexdigest(),
             'scalars_per_probe': 4096, 'retained_probe_images': 2, 'production_bindings': 21,
             'bound_texture': bound, 'clamped_texture': control, **errors,
             'scope': 'Actual production-bound GPU instructions and separately rendered clamped negative; neither uses endpoint self-reference'}
@@ -492,6 +498,9 @@ def compare_bounded_backends(left: Path, right: Path) -> dict:
     a = json.loads(file(left, 'crossfade.json').read_text()); b = json.loads(file(right, 'crossfade.json').read_text())
     require(a.get('fixture') == b.get('fixture') == ORACLE_VERSION and a.get('backend') == 'opengl3'
             and b.get('backend') == 'opengl3_angle', 'Cross-backend semantic contract/backend differs')
+    require(a.get('program_inputs', {}).get('registration', 'legacy-132')
+            == b.get('program_inputs', {}).get('registration', 'legacy-132'),
+            'Cross-backend canonical program registrations differ')
     require(len(a.get('rows', [])) == len(b.get('rows', [])) == 9, 'Cross-backend frame inventory differs')
     frames = []; outgoing = []
     for x, y in zip(a['rows'], b['rows']):

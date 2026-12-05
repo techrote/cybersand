@@ -1,0 +1,440 @@
+extends RefCounted
+
+# Ordinary Workbench component. The caller lends its existing native World at
+# an exclusive, completed worker boundary. Only the physical space is private;
+# no native World, simulation clock or competing scene controller is created.
+const MaterialOwner = preload("res://scripts/object_shard_owned_session.gd")
+const MAX_WORLD_SIDE: int = 1024
+const MAX_WORLD_CELLS: int = 1048576
+const MAX_SEGMENTS: int = 16
+const MAX_EDIT_CELLS: int = 4096
+const COHERENT_MATERIAL_IDS: Array[int] = [1,7,31,40,43,57,58,62,63,64,66,70,71,72]
+
+# Main's existing retirement collector can retain this value after its scene
+# disappears. No scheduler or physics authority is introduced: retry only asks
+# the existing sole owner to finish after an in-flight query ends.
+class RetirementCustody extends RefCounted:
+	var _component: RefCounted
+	var _id: int
+	var _receipt: Dictionary = {}
+	func _init(component: RefCounted) -> void:
+		_component = component
+		_id = component.get_instance_id()
+	func retry() -> Dictionary:
+		if _component != null:
+			_receipt = _component.stop()
+			if _receipt.get("accepted",false):
+				_component = null
+		return rows()
+	func rows() -> Dictionary:
+		if OS.get_thread_caller_id() != OS.get_main_thread_id():
+			return {"owner_id":_id,"complete":false,"reason":"main_thread_required"}
+		return {"owner_id":_id,"complete":_component == null and _receipt.get("accepted",false),
+			"retained_worlds":1 if _component != null and is_instance_valid(_component._world) else 0,
+			"private_viewports":1 if _component != null and is_instance_valid(_component._viewport) else 0,
+			"material_bodies":_component._owner._material_bodies.size() if _component != null and _component._owner != null else 0,
+			"receipt":_receipt.duplicate(true),"scope":"native material owner and isolated physical-space retirement"}
+
+var _world: Object
+var _world_instance: int = 0
+var _world_generation: int = 0
+var _bounds: Rect2i
+var _viewport: SubViewport
+var _host: Node2D
+var _owner: RefCounted
+var _frame: Dictionary = {}
+var _last_result: Dictionary = {}
+var _lifetime_started: bool = false
+var _active: bool = false
+var _busy: bool = false
+var _fault: String = ""
+var _intervals: int = 0
+var _defer_viewport_retirement: bool = false
+var _retirement_requires_replacement: bool = false
+
+
+func initialize(parent: Node, world: Object, bounds: Rect2i,
+		gravity: float = 156.0) -> Dictionary:
+	if not _on_main_thread():
+		return _refuse("main_thread_required")
+	if _lifetime_started:
+		return _refuse("component_single_lifetime")
+	if not is_instance_valid(parent) or not parent.is_inside_tree():
+		return _refuse("live_workbench_host_required")
+	if not is_instance_valid(world) or not world.is_class("CyberNativeCellWorld"):
+		return _refuse("actual_native_world_required")
+	if (bounds.position.x < 0 or bounds.position.y < 0 or bounds.size.x < 64 or bounds.size.y < 64
+		or bounds.size.x > MAX_WORLD_SIDE or bounds.size.y > MAX_WORLD_SIDE
+		or bounds.size.x * bounds.size.y > MAX_WORLD_CELLS):
+		return _refuse("material_world_bounds", "Structures supports a resident region from 64 to 1024 cells per side.")
+	if not is_finite(gravity) or gravity < 0.0 or gravity > 1000.0:
+		return _refuse("material_gravity")
+	if not world.has_method("object_shard_status") or not world.has_method("mechanical_interval_status"):
+		return _refuse("cumulative_native_runtime_required")
+	var native_status: Dictionary = world.mechanical_interval_status()
+	if native_status.get("owner_bound",false) or str(native_status.get("phase","idle")) != "idle":
+		return _refuse("native_world_already_owned")
+	# A supplied World must have an actual completed boundary. This component
+	# never advances a hidden warm-up tick or silently replaces authored matter.
+	if int(world.get_tick_index()) <= 0:
+		return _refuse("completed_native_tick_required")
+	_world = world
+	_world_instance = world.get_instance_id()
+	_world_generation = int(world.get_liquid_policy_session_generation())
+	_bounds = bounds
+	_viewport = SubViewport.new()
+	_viewport.name = "WorkbenchStructuresPhysics"
+	_viewport.world_2d = World2D.new()
+	_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	# This is an explicitly owned physics resource, not part of the caller's
+	# presentation scene. A contact callback may close that scene while the sole
+	# owner still owes consumed time and native retirement. Root it independently
+	# from admission so no unsafe query-time reparent is required.
+	parent.get_tree().root.add_child(_viewport)
+	PhysicsServer2D.space_set_active(_viewport.world_2d.space,false)
+	_host = Node2D.new()
+	_host.name = "NativeMaterialRepresentation"
+	_viewport.add_child(_host)
+	_owner = MaterialOwner.new()
+	_lifetime_started = true
+	var admitted: Dictionary = _owner.initialize_material_owner(_host,_world,_bounds,gravity)
+	if not admitted.get("accepted",false):
+		var reason: String = str(admitted.get("reason","material_owner_refused"))
+		var retirement: Dictionary = stop()
+		return _record({"accepted":false,"reason":reason,"native_receipt":admitted,
+			"retirement":retirement,"requires_world_replacement":retirement.get("requires_world_replacement",false)})
+	_active = true
+	if not _refresh_frame():
+		return _hold("material_initial_readback")
+	return _record({"accepted":true,"reason":"ordinary_workbench_material_owner",
+		"native_instance_id":_world_instance,"native_generation":_world_generation,
+		"same_world":true,"body_count":_body_count(),"bounds":_bounds,
+		"native_tick":int(_frame.get("tick",-1))})
+
+
+func _on_main_thread() -> bool:
+	return OS.get_thread_caller_id() == OS.get_main_thread_id()
+
+
+func _current() -> bool:
+	return (_on_main_thread() and _active and _owner != null and is_instance_valid(_world)
+		and _world.get_instance_id() == _world_instance
+		and int(_world.get_liquid_policy_session_generation()) == _world_generation)
+
+
+func _boundary() -> bool:
+	if not _current() or _busy or not _fault.is_empty():
+		return false
+	var status: Dictionary = _owner.interval_status()
+	return str(status.get("phase","")) == "idle" and not status.get("requires_world_replacement",false)
+
+
+func _record(value: Dictionary) -> Dictionary:
+	if _on_main_thread():
+		_last_result = value.duplicate(true)
+	return value
+
+
+func _refuse(reason: String, message: String = "") -> Dictionary:
+	return _record({"accepted":false,"reason":reason,"message":message,
+		"requires_world_replacement":not _fault.is_empty()})
+
+
+func _hold(reason: String, detail: Dictionary = {}) -> Dictionary:
+	_fault = reason
+	return _record({"accepted":false,"reason":reason,"detail":detail.duplicate(true),
+		"requires_world_replacement":true})
+
+
+func _refresh_frame() -> bool:
+	if not _current():
+		return false
+	var current: Dictionary = _owner.material_snapshot(false)
+	if not current.get("ok",false):
+		return false
+	_frame = current
+	return true
+
+
+func _body_count() -> int:
+	var count: int = 0
+	for shard: Dictionary in _frame.get("shards",[]):
+		if shard.get("has_body",false):
+			count += 1
+	return count
+
+
+func synchronize(discover: bool = true) -> Dictionary:
+	if not _boundary():
+		return _refuse("material_boundary")
+	_busy = true
+	var result: Dictionary = _owner.synchronize_population(discover)
+	_busy = false
+	if not _refresh_frame():
+		return _hold("material_synchronization_readback",result)
+	if result.get("requires_world_replacement",false):
+		_fault = str(result.get("reason","material_synchronization_held"))
+	return _record(result)
+
+
+func advance(segments: int = 4, commands: Array[Dictionary] = []) -> Dictionary:
+	if not _boundary():
+		return _refuse("material_boundary")
+	if segments < 1 or segments > MAX_SEGMENTS:
+		return _refuse("mechanical_segment_count")
+	var before: int = int(_world.get_tick_index())
+	_busy = true
+	var result: Dictionary = _owner.run_material_interval(segments,commands)
+	_busy = false
+	if not _refresh_frame():
+		return _hold("material_interval_readback",result)
+	var after: int = int(_world.get_tick_index())
+	result["native_tick_before"] = before
+	result["native_tick_after"] = after
+	result["native_ticks_advanced"] = after - before
+	result["completed_intervals"] = after - before
+	result["mechanical_segment_count"] = segments
+	if result.get("accepted",false):
+		if after != before + 1:
+			return _hold("native_interval_time_disagreement",result)
+		_intervals += 1
+	elif result.get("requires_world_replacement",false):
+		_fault = str(result.get("reason","material_interval_held"))
+	return _record(result)
+
+
+func frame(include_world: bool = false) -> Dictionary:
+	if not _current() or _busy:
+		return {}
+	# Ordinary presentation uses the Workbench's existing native publication.
+	# The optional full image is only for an explicit inspection request.
+	if include_world:
+		return _owner.material_snapshot(true)
+	return _frame.duplicate(true)
+
+
+func presentation_bodies() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	if not _current() or _busy:
+		return result
+	for shard: Dictionary in _frame.get("shards",[]):
+		if not shard.get("has_body",false):
+			continue
+		result.append({"id":int(shard.id),"generation":int(shard.generation),"has_body":true,
+			"material_revision":int(shard.material_revision),"geometry_revision":int(shard.geometry_revision),
+			"width":int(shard.width),"height":int(shard.height),"rgba":shard.rgba.duplicate(),
+			"position":Vector2(float(shard.position_x),float(shard.position_y)),
+			"position_x":float(shard.position_x),"position_y":float(shard.position_y),
+			"rotation":float(shard.rotation),"sleeping":bool(shard.sleeping)})
+	return result
+
+
+func body_summary(id: int) -> Dictionary:
+	# The ordinary inspector needs only completed scalar values. Keeping this
+	# separate avoids copying every body's cell payload and terrain roster each
+	# time the inspector label refreshes; the rich detached frame API is retained.
+	if not _current() or _busy or id <= 0:
+		return {}
+	var shard: Dictionary = _shard(id)
+	if shard.is_empty():
+		return {}
+	return {"id":int(shard.id),"generation":int(shard.generation),"has_body":true,
+		"structural":int(shard.get("structural",0)),"mass":float(shard.mass),
+		"inertia":float(shard.inertia),"com_x":float(shard.com_x),"com_y":float(shard.com_y),
+		"material_revision":int(shard.material_revision),"geometry_revision":int(shard.geometry_revision),
+		"applied_physics_revision":int(shard.applied_physics_revision),"pose_serial":int(shard.pose_serial),
+		"position_x":float(shard.position_x),"position_y":float(shard.position_y),
+		"rotation":float(shard.rotation),"vx":float(shard.vx),"vy":float(shard.vy),
+		"sleeping":bool(shard.sleeping),"native_tick":int(_frame.get("tick",-1)),
+		"native_generation":_world_generation}
+
+
+func brush_admission(center: Vector2i, radius: int) -> Dictionary:
+	# Live Workbench stamps are queued without a per-cell completion receipt.
+	# Refuse a complete stamp before its queue/history publication if any cell
+	# overlaps owned material. The native coordinator remains the final write
+	# guard when the accepted surrounding-native stamp is later consumed.
+	if not _boundary():
+		return _refuse("material_brush_boundary")
+	if radius < 0 or radius > 24 or not _bounds.has_point(center):
+		return _refuse("material_brush_bounds")
+	var squared: int = radius * radius
+	for dy: int in range(-radius,radius + 1):
+		for dx: int in range(-radius,radius + 1):
+			if dx * dx + dy * dy > squared:
+				continue
+			var cell := center + Vector2i(dx,dy)
+			if not _bounds.has_point(cell):
+				continue
+			if int(_world.rigid_body_id_at(cell.x,cell.y)) != 0:
+				return _refuse("coherent_brush_overlap",
+					"This brush overlaps coherent material. Paint the surrounding cells, or pause and use a supported Structures action.")
+	return {"accepted":true,"reason":"native_brush_clear","native_tick":int(_world.get_tick_index()),
+		"native_generation":_world_generation,"native_instance_id":_world_instance}
+
+
+func _shard(id: int) -> Dictionary:
+	for shard: Dictionary in _frame.get("shards",[]):
+		if (shard.get("has_body",false) and (id == 0 or int(shard.id) == id)):
+			return shard
+	return {}
+
+
+func _first_structural_cell(shard: Dictionary) -> int:
+	for cell: int in range(shard.get("roles",PackedByteArray()).size()):
+		if int(shard.roles[cell]) == 1:
+			return cell
+	return -1
+
+
+func inspect(cell: Vector2i) -> Dictionary:
+	if not _boundary() or not _bounds.has_point(cell):
+		return _refuse("material_inspection_boundary")
+	# Highest owner ID is the existing native foreground ordering. A cell that
+	# belongs to biological terrain never becomes coherent because of its colour.
+	var selected: Dictionary = {}
+	for shard: Dictionary in _frame.get("shards",[]):
+		if not shard.get("owns_inventory",false) or int(shard.id) < int(selected.get("body_id",0)):
+			continue
+		var pose := Transform2D(float(shard.rotation),Vector2(float(shard.position_x),float(shard.position_y)))
+		var local := Vector2i((pose.affine_inverse() * (Vector2(cell) + Vector2(0.5,0.5))).floor())
+		if local.x < 0 or local.y < 0 or local.x >= int(shard.width) or local.y >= int(shard.height):
+			continue
+		var index: int = local.y * int(shard.width) + local.x
+		if int(shard.roles[index]) == 0:
+			continue
+		selected = {"accepted":true,"domain":"coherent","body_id":int(shard.id),
+			"cell":index,"position":cell,"material":int(shard.materials[index]),
+			"structural":int(shard.roles[index]) == 1,"body":shard.duplicate(true)}
+	if not selected.is_empty():
+		return selected
+	return {"accepted":true,"domain":"native","position":cell,
+		"material":int(_world.stored_material_at(cell.x,cell.y)),
+		"native":_world.object_shard_inspect_cell(cell)}
+
+
+func edit_cell(cell: Vector2i, material: int, state_a: int = 0,
+		state_b: int = 0, temperature: int = 200) -> Dictionary:
+	if not _boundary() or not _bounds.has_point(cell):
+		return _refuse("material_edit_boundary")
+	var target: Dictionary = inspect(cell)
+	if str(target.get("domain","")) == "coherent":
+		if material != 0 or not target.get("structural",false):
+			return _refuse("coherent_material_replacement_unsupported",
+				"Erase structural material or edit the surrounding native cells; replacement of owned material is unavailable.")
+		return action("erase",int(target.body_id),int(target.cell))
+	var edited: Dictionary = _world.object_shard_edit_cell(cell,material,state_a,state_b,temperature)
+	edited["accepted"] = bool(edited.get("ok",false))
+	if not edited.accepted:
+		edited["reason"] = str(edited.get("outcome","native_edit_refused"))
+	# Discovery waits for the completed authoring operation/next interval. A
+	# multi-cell brush must not acquire each cell as a separate rigid body.
+	if not _refresh_frame():
+		return _hold("material_edit_readback",edited)
+	return _record(edited)
+
+
+func action(kind: String, id: int = 0, cell: int = -1, segments: int = 4) -> Dictionary:
+	if not _boundary():
+		return _refuse("material_action_boundary")
+	var shard: Dictionary = _shard(id)
+	if shard.is_empty():
+		return _refuse("select_material_body", "Select an admitted material body first.")
+	var actual_id: int = int(shard.id)
+	if kind == "pulse":
+		var commands: Array[Dictionary] = [{"kind":"impulse","body_id":actual_id,
+			"impulse":Vector2(0.0,-18.0 * float(shard.mass)),"torque":0.0}]
+		return advance(segments,commands)
+	if kind == "split":
+		return _split(actual_id)
+	if kind not in ["erase","ignite","inspect","return","reabsorb"]:
+		return _refuse("material_action_unsupported")
+	var selected: int = _first_structural_cell(shard) if cell < 0 else cell
+	var operation: String = "reabsorb" if kind == "return" else kind
+	var changed: Dictionary = _owner.request_material_action(actual_id,selected,operation)
+	changed["accepted"] = bool(changed.get("ok",false))
+	if not changed.accepted:
+		changed["reason"] = str(changed.get("outcome",changed.get("reason","native_action_refused")))
+		return _record(changed)
+	var installed: Dictionary = synchronize(false)
+	if not installed.get("accepted",false):
+		return _record({"accepted":false,"reason":"material_action_committed_installation_pending",
+			"committed":true,"native_receipt":changed,"continuation":installed,
+			"requires_world_replacement":installed.get("requires_world_replacement",false)})
+	return _record(changed)
+
+
+func _split(id: int) -> Dictionary:
+	var original: Dictionary = _shard(id)
+	var width: int = int(original.get("width",0))
+	var height: int = int(original.get("height",0))
+	if width < 3 or height < 1 or height > MAX_EDIT_CELLS:
+		return _refuse("material_split_bounds")
+	var removed: int = 0
+	var cut: int = width / 2
+	for y: int in range(height):
+		var fresh: Dictionary = _shard(id)
+		var cell: int = y * width + cut
+		if fresh.is_empty() or cell >= fresh.roles.size() or int(fresh.roles[cell]) != 1:
+			continue
+		var edited: Dictionary = action("erase",id,cell)
+		if not edited.get("accepted",false):
+			return _record({"accepted":false,"reason":"material_split_partial" if removed > 0 else "material_split_refused",
+				"committed_cells":removed,"detail":edited,
+				"requires_world_replacement":edited.get("requires_world_replacement",false)})
+		removed += 1
+	var installed: Dictionary = synchronize(true)
+	installed["committed_cells"] = removed
+	installed["operation"] = "split"
+	return _record(installed)
+
+
+func capture() -> Dictionary:
+	return _refuse("native_coherent_material_capture_unsupported",
+		"This save format cannot capture coherent material ownership. Return to a native-only authored session before saving.")
+
+
+func status() -> Dictionary:
+	if not _on_main_thread():
+		return {"active":false,"reason":"main_thread_required"}
+	return {"active":_active,"current":_current(),"busy":_busy,"fault":_fault,
+		"intervals":_intervals,"body_count":_body_count(),"native_instance_id":_world_instance,
+		"native_generation":_world_generation,"native_tick":int(_frame.get("tick",-1)),
+		"last_result":_last_result.duplicate(true),
+		"owner":_owner.material_diagnostics() if _owner != null else {},
+		"interval":_owner.interval_status() if _owner != null else {}}
+
+
+func stop(defer_viewport_free: bool = false) -> Dictionary:
+	if not _on_main_thread():
+		return _refuse("main_thread_required")
+	# Main may be leaving SceneTree.root while that parent is removing children.
+	# Removing our sibling viewport immediately from that callback is unsafe.
+	# Once requested, deferred scene retirement remains sticky across retries.
+	_defer_viewport_retirement = _defer_viewport_retirement or defer_viewport_free
+	if _owner != null:
+		_owner.shutdown()
+		if _owner._material_retirement_pending:
+			return _record({"accepted":false,"reason":"material_retirement_pending",
+				"deferred":true,"requires_world_replacement":true})
+		_retirement_requires_replacement = true
+	_owner = null
+	_active = false
+	_frame.clear()
+	if is_instance_valid(_viewport):
+		if _defer_viewport_retirement or _viewport.is_queued_for_deletion():
+			if not _viewport.is_queued_for_deletion():
+				_viewport.queue_free()
+			return _record({"accepted":false,"reason":"material_viewport_retirement_pending",
+				"deferred":true,"requires_world_replacement":_retirement_requires_replacement})
+		_viewport.free()
+	_viewport = null
+	_world = null
+	_host = null
+	return _record({"accepted":true,"reason":"material_component_retired",
+		"requires_world_replacement":_retirement_requires_replacement,
+		"message":"Restart or replace this session before native-only continuation." if _retirement_requires_replacement else ""})
+
+
+func retirement_custody() -> RefCounted:
+	return RetirementCustody.new(self) if _on_main_thread() else null

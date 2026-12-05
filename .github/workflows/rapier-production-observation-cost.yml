@@ -1,0 +1,173 @@
+name: Rapier production inclusive observation costs
+
+on:
+  push:
+    branches: [integration/rapier-production-convergence-002]
+    paths:
+      - '.github/workflows/rapier-production-observation-cost.yml'
+      - 'tools/rapier_production/run_observation_cost.py'
+      - 'tools/rapier_production/observation_cost_probe.gd'
+      - 'tools/rapier_production/inspect_observation_cost.py'
+      - 'tools/rapier_production/test_observation_cost.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: rapier-production-observation-cost-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  REFERENCE_SOURCE: '0f92123fa23fa7a3f73bb128d5f37263ecbf2bd8'
+  CANDIDATE_SOURCE: 'aef3d52754a73673a754662e26eda14c81bce71a'
+  BACKEND_BUILD_SOURCE: '8ff43e35fb03c53ec469dced2e7cd9b66a006e41'
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve exact source line endings
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Verify additive reader controls
+        run: python -m unittest discover -s tools/rapier_production -p test_observation_cost.py -v
+      - name: Prepare exact Godot and frozen source/runtime inputs
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/observation-godot.zip" 'https://downloads.godotengine.org/?flavor=stable&platform=linux.64&slug=linux.x86_64.zip&version=4.7'
+          git worktree add --detach "$RUNNER_TEMP/rapier-observation-inputs" "$REFERENCE_SOURCE"
+          python - <<'PYENGINE'
+          import json, os, sys
+          from pathlib import Path
+          sys.path.insert(0, 'tools/rapier_synthesis')
+          from qualify import prepare_engine
+          root = Path(os.environ['RUNNER_TEMP']) / 'rapier-observation-inputs'
+          for relative in ('third_party/godot-runtime.lock.json',):
+              path = root / relative
+              if path.read_bytes() != Path(relative).read_bytes():
+                  raise ValueError('Frozen engine lock differs: ' + relative)
+          binary, identity = prepare_engine(Path(os.environ['RUNNER_TEMP']) / 'observation-godot.zip')
+          output = Path('build/rapier-observation-cost').resolve()
+          output.mkdir(parents=True, exist_ok=False)
+          (output / 'engine.json').write_text(json.dumps(identity, indent=2) + '\n')
+          (output / 'runtime-selection.json').write_bytes((root / 'tools/rapier_production/runtime-selection.json').read_bytes())
+          with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as env:
+              env.write('GODOT_BIN=' + str(binary) + '\n')
+          PYENGINE
+      - name: Fetch and authenticate both pinned runtime archives
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python tools/rapier_production/fetch_builds.py --selection build/rapier-observation-cost/runtime-selection.json --platform linux --output build/rapier-observation-cost/candidates
+      - name: Measure actual observer work with balanced source order
+        id: performance
+        run: |
+          python tools/rapier_production/run_observation_cost.py \
+            --target-root "$RUNNER_TEMP/rapier-observation-inputs" \
+            --reference-source "$REFERENCE_SOURCE" --candidate-source "$CANDIDATE_SOURCE" \
+            --rapier-build build/rapier-observation-cost/candidates/backend/backend/rapier-build.json \
+            --native-build build/rapier-observation-cost/candidates/native/native-candidate.json \
+            --expected-build-source "$BACKEND_BUILD_SOURCE" --godot "$GODOT_BIN" \
+            --workers 1 2 4 6 --populations 16 64 128 256 --phases active sleeping \
+            --modes none sampled every_step --repetitions 4 --wall-budget 7200 \
+            --output build/rapier-observation-cost/paired
+      - name: Reopen every original and recompute all timing comparisons
+        if: always() && steps.performance.outcome != 'skipped'
+        run: |
+          python tools/rapier_production/inspect_observation_cost.py \
+            --campaign build/rapier-observation-cost/paired \
+            --expected-reference "$REFERENCE_SOURCE" --expected-candidate "$CANDIDATE_SOURCE" \
+            --expected-apparatus "$GITHUB_SHA" \
+            --output build/rapier-observation-cost/independent-readback.json
+      - name: Preserve original latencies, controls and source/runtime custody
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rapier-production-observation-cost-linux-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/rapier-observation-cost/
+          retention-days: 90
+          if-no-files-found: error
+
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 150
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve exact source line endings
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Verify additive reader controls
+        run: python -m unittest discover -s tools/rapier_production -p test_observation_cost.py -v
+      - name: Prepare exact Godot and frozen source/runtime inputs
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/observation-godot.zip" 'https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip'
+          git worktree add --detach "$RUNNER_TEMP/rapier-observation-inputs" "$REFERENCE_SOURCE"
+          python - <<'PYENGINE'
+          import json, os, sys
+          from pathlib import Path
+          sys.path.insert(0, 'tools/rapier_synthesis')
+          from qualify import prepare_engine
+          root = Path(os.environ['RUNNER_TEMP']) / 'rapier-observation-inputs'
+          for relative in ('third_party/godot-runtime.lock.json',):
+              path = root / relative
+              if path.read_bytes() != Path(relative).read_bytes():
+                  raise ValueError('Frozen engine lock differs: ' + relative)
+          binary, identity = prepare_engine(Path(os.environ['RUNNER_TEMP']) / 'observation-godot.zip')
+          output = Path('build/rapier-observation-cost').resolve()
+          output.mkdir(parents=True, exist_ok=False)
+          (output / 'engine.json').write_text(json.dumps(identity, indent=2) + '\n')
+          (output / 'runtime-selection.json').write_bytes((root / 'tools/rapier_production/runtime-selection.json').read_bytes())
+          with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as env:
+              env.write('GODOT_BIN=' + str(binary) + '\n')
+          PYENGINE
+      - name: Fetch and authenticate both pinned runtime archives
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python tools/rapier_production/fetch_builds.py --selection build/rapier-observation-cost/runtime-selection.json --platform windows --output build/rapier-observation-cost/candidates
+      - name: Measure actual observer work with balanced source order
+        id: performance
+        run: |
+          python tools/rapier_production/run_observation_cost.py \
+            --target-root "$RUNNER_TEMP/rapier-observation-inputs" \
+            --reference-source "$REFERENCE_SOURCE" --candidate-source "$CANDIDATE_SOURCE" \
+            --rapier-build build/rapier-observation-cost/candidates/backend/backend/rapier-build.json \
+            --native-build build/rapier-observation-cost/candidates/native/native-candidate.json \
+            --expected-build-source "$BACKEND_BUILD_SOURCE" --godot "$GODOT_BIN" \
+            --workers 1 2 4 6 --populations 16 64 128 256 --phases active sleeping \
+            --modes none sampled every_step --repetitions 4 --wall-budget 7200 \
+            --output build/rapier-observation-cost/paired
+      - name: Reopen every original and recompute all timing comparisons
+        if: always() && steps.performance.outcome != 'skipped'
+        run: |
+          python tools/rapier_production/inspect_observation_cost.py \
+            --campaign build/rapier-observation-cost/paired \
+            --expected-reference "$REFERENCE_SOURCE" --expected-candidate "$CANDIDATE_SOURCE" \
+            --expected-apparatus "$GITHUB_SHA" \
+            --output build/rapier-observation-cost/independent-readback.json
+      - name: Preserve original latencies, controls and source/runtime custody
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rapier-production-observation-cost-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/rapier-observation-cost/
+          retention-days: 90
+          if-no-files-found: error

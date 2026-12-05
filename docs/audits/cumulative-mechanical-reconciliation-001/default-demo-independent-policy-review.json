@@ -1,0 +1,44 @@
+{
+  "checks": [
+    "Exact70 words match native frozen policy",
+    "Original11 plus exact5 material assignments",
+    "Full original fixture files immutable",
+    "Unknown policy/capability/hash version refuses",
+    "All20 new raw constants and continuation constants independently compared to executed old/current logs"
+  ],
+  "cohorts": 4,
+  "compared_prefix": "All bytes through policy count offset51+4*transport_words; transport word count0 or39529 and every transport byte remain compared.",
+  "current_native_source": "625f3d9fdc9421049db720d60a33baa0157efcfd",
+  "current_raw": {
+    "gzip_sha256": "2d3533f84b70bba30ed9263ccd398b8806bddc678397add410e47675b6b060d0",
+    "original_bytes": 12536,
+    "original_sha256": "6f6ff90773a90761b1ea48eca123757b105988338eeed83ac2258d10c1d09377",
+    "path": "docs/audits/cumulative-mechanical-reconciliation-001/native-mechanical-local-raw/default-domain-current.log.gz"
+  },
+  "current_raw_hash_changes_retained": 20,
+  "exact_continuation_matches": 20,
+  "exact_cysd_payload_matches": 20,
+  "excluded_bytes": "Only separately frozen policy word count/envelope and independently verified full-state SHA256 footer.",
+  "fixture_sha256": "d59877e5a021301647eeb7ddac014e45fc3134f28b24f2626450935b26ab2ecb",
+  "old_native_sha256": "dc5fefc5be577ea87c5b278fca4dc38c1d144f925266be0dd40f4135fd4493d3",
+  "old_native_source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+  "old_native_tree": "71e439cc1d3389568d8b5eddf1b2ee4d5fc63709",
+  "old_raw": {
+    "gzip_sha256": "5c772fe2607d330bd4a3b51cd4d9e76a97c494b6b97acec81b4bb198844b431b",
+    "original_bytes": 11781,
+    "original_sha256": "8cfafa19719f51458f2bf91e952d40e1d0615b2f339aa049a68f863dc7021fba",
+    "path": "docs/audits/cumulative-mechanical-reconciliation-001/native-mechanical-local-raw/default-domain-old.log.gz"
+  },
+  "original_raw_hash_matches": 20,
+  "paired_observations": 20,
+  "reviewer": "Specialist A",
+  "schema": "cmr001.default-demo-independent-review.v1",
+  "status": "PASS",
+  "ticks_per_cohort": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ]
+}

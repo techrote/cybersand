@@ -1,0 +1,44 @@
+{
+  "schema": "workbench-production-002-actual-packaging-input-reuse-observation-v1",
+  "run_id": 47023753750,
+  "job_id": 143971536376,
+  "job_url": "https://github.com/techrote/cybersand/actions/runs/47023753750/job/143971536376",
+  "observed_original_record": {
+    "index_entries_sha256": "b1c61dc4d51fb722376cbbe7a8d8a65403e73fb16e031ba59a6e6aa49cd63c7c",
+    "network_fetch": false,
+    "objects": [
+      {
+        "bytes": 6901760,
+        "path": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+        "pointer_sha256": "7a43dc316fa9606d10baf3b8878b08666823a9fba2adf06b41e4145fe0eff43f",
+        "sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8"
+      },
+      {
+        "bytes": 9987072,
+        "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+        "pointer_sha256": "6672da180bcdc8d0380b1dbebe85e7deb05f6c764ffd0e9b26460766c9a82c5d",
+        "sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7"
+      },
+      {
+        "bytes": 3283968,
+        "path": "godot/tools/gentek_reciprocal.exe",
+        "pointer_sha256": "81913a0ed51c9bdcd1ed38822a8e545bdce6ebe5c08c94f78b761d2e91402486",
+        "sha256": "6da5e8c4f88783073dbeb3e0526b4434dc0183c056960e2c679ade03c68d484d"
+      }
+    ],
+    "passed": true,
+    "schema": "workbench-verified-lfs-reuse-v1",
+    "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+    "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517",
+    "staged_source_unchanged": true
+  },
+  "observation_scope": "Original record emitted by the completed actual Q5 Windows packaging step. This is a transcription of that record, not a claimed byte copy of the original on-disk JSON or a new local execution.",
+  "subsequent_actual_portable_archive": {
+    "archive_bytes": 99362347,
+    "archive_sha256": "691135a6208cb20b7122d9c2a5c4d29f6bf739ee7dadc8ea3931a4d69895f90e",
+    "immutable_file_count": 2054,
+    "manifest_sha256": "c0370a1f4123e8b7eb67f4bf7ced9ecceb9b3a338b71007d1353c27177666ab8",
+    "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+    "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517"
+  }
+}

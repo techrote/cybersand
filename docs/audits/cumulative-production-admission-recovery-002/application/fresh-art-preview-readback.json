@@ -1,0 +1,1329 @@
+{
+  "schema": "cybersand.cumulative-recovery.art-preview-readback.v1",
+  "reviewed_utc": "2026-12-04",
+  "disposition": "Draft/HOLD",
+  "run_id": 47368876094,
+  "run_url": "https://github.com/techrote/cybersand/actions/runs/47368876094",
+  "source": "c6fb494a5a67a055866bac5604774aaf503e8267",
+  "source_tree": "fc0c201eec0c8d7182eb47e692efbfe03e42840f",
+  "original_source": "8e1b46056fdbf30cfc9b2b74c1791f80ab24ecc8",
+  "scope": "Complete unchanged standalone World Art preview fixture and 15 source collections; no native simulation, collaborative Workbench or physical owner acceptance claim.",
+  "source_files": [
+    {
+      "path": "godot/tools/world_art_preview.gd",
+      "bytes": 38991,
+      "sha256": "2fa9edc8f1438b274c6b74731ffd92273412d2405b066a547ff5054bea4f4c85",
+      "unchanged_from_predecessor": true
+    },
+    {
+      "path": "godot/tools/world_art_preview.tscn",
+      "bytes": 311,
+      "sha256": "62baf6745e2299869ecbd1a61460c100136418fc5df57e33681c55cd4ae30b81",
+      "unchanged_from_predecessor": true
+    },
+    {
+      "path": "godot/tools/world_art_render_rig.gd",
+      "bytes": 7496,
+      "sha256": "a1d07c0885eba11baefcb58da3497aa73cb802cc17db327ecea4fc7566475dc2",
+      "unchanged_from_predecessor": true
+    },
+    {
+      "path": "godot/tools/world_design_pack_adapter.gd",
+      "bytes": 12506,
+      "sha256": "69a909152586c4d6d62c40ba75e7c99ff48358081616feb1b1bf1a3be9a26188",
+      "unchanged_from_predecessor": true
+    },
+    {
+      "path": "godot/tests/world_art_preview_smoke.gd",
+      "bytes": 21866,
+      "sha256": "bf7ada44a356c78f8dd0a546abbd820b1d3580e88d6a485d3547263ca85f10c5",
+      "unchanged_from_predecessor": true
+    },
+    {
+      "path": "godot/tests/test_world_design_pack_adapter.gd",
+      "bytes": 7452,
+      "sha256": "e66df3940fee9e9996a07506e60e68b61ec3b669c490c27193ff7313f740d3e9",
+      "unchanged_from_predecessor": true
+    },
+    {
+      "path": "godot/scripts/palette_shader_selector.gd",
+      "bytes": 2991,
+      "sha256": "31785f54212aa743e4cae521907355a3780c4c2e9cc40f6e36aa8bc9f5974eb4",
+      "unchanged_from_predecessor": true
+    },
+    {
+      "path": "godot/shaders/material_palette.gdshader",
+      "bytes": 139553,
+      "sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32",
+      "unchanged_from_predecessor": true
+    },
+    {
+      "path": "godot/shaders/material_emission.gdshader",
+      "bytes": 6692,
+      "sha256": "3e1336f5d1b9d39f93dd9465ad24d01cbf7d97d43697c927c118111e9d01e369",
+      "unchanged_from_predecessor": true
+    },
+    {
+      "path": "godot/shaders/glow_composite.gdshader",
+      "bytes": 2514,
+      "sha256": "3bf74ea8efbfa90469da2885f8953f3c33d4293e33ad1b8a1ac41b844821a208",
+      "unchanged_from_predecessor": true
+    },
+    {
+      "path": "tools/world_art_preview_launcher.py",
+      "bytes": 33210,
+      "sha256": "1475f0a77cf1eae5e68431681303cd3d0dc67a71be9bcf46217f35a196640fd4",
+      "unchanged_from_predecessor": true
+    }
+  ],
+  "source_pack_population": [
+    {
+      "path": "docs/world-design/ashroot-nursery/pack.json",
+      "sha256": "a3dbcd6988d4a1483d6b14aa47eb3b17d550f2fef5fd1f202e820dd0f8c31452",
+      "features": 8
+    },
+    {
+      "path": "docs/world-design/carved-ice-choir/pack.json",
+      "sha256": "b59bb27e1d5cb8bab1b4352fdc35a3db403baea3ef52787a1a3ae9fd99245839",
+      "features": 8
+    },
+    {
+      "path": "docs/world-design/cathedral-of-capacitors/pack.json",
+      "sha256": "7345463373d48a494173b7ab0fd0fad43d7f63f2e5dc77f57d1657df926911d3",
+      "features": 8
+    },
+    {
+      "path": "docs/world-design/chalkbone-coast/pack.json",
+      "sha256": "a3d610a2ec795536f153506e777685ced37cd52bcb6d6d99a119179a8e7c14ef",
+      "features": 8
+    },
+    {
+      "path": "docs/world-design/coral-telegraph/pack.json",
+      "sha256": "fc46fcb10c32788b5a08247b1515cde938203aa13765c3f0feaddd9218a66c49",
+      "features": 8
+    },
+    {
+      "path": "docs/world-design/drowned-observatory/pack.json",
+      "sha256": "3dd3d5281935e1ccb720179ea60c1523e97365f7aad30586293a37d0cf96bbef",
+      "features": 8
+    },
+    {
+      "path": "docs/world-design/dust-meridian/pack.json",
+      "sha256": "f8588e782e85eafe4a9c80e6499c61449a2df19f7df43de37fe65149545a93b8",
+      "features": 8
+    },
+    {
+      "path": "docs/world-design/emberglass-fumaroles/pack.json",
+      "sha256": "6165fbf3696d52825325689b73ca5bdacc954b5c6c763b2b498be3484c486add",
+      "features": 8
+    },
+    {
+      "path": "docs/world-design/fallow-carnival/pack.json",
+      "sha256": "85d7ff966aac5948700dfe91464baecdecd7491ff95e11405ad536613dd188b0",
+      "features": 8
+    },
+    {
+      "path": "docs/world-design/ironroot-necropolis/pack.json",
+      "sha256": "332887ddbb8f8adc4066883dee5a3b73f6d983dfa418e22ebb3d4a029d7f3592",
+      "features": 8
+    },
+    {
+      "path": "docs/world-design/lumen-fault/pack.json",
+      "sha256": "828de8b69c437c3d2b4f108d3f79e9ce3f9a0d904e6b1dfedb1fd825cf508fdd",
+      "features": 8
+    },
+    {
+      "path": "docs/world-design/mirror-marsh/pack.json",
+      "sha256": "81837a8066d8d523f0d9c77c71bea8233317af2ba01c25e8d1c71feda0143cf4",
+      "features": 8
+    },
+    {
+      "path": "docs/world-design/signal-orchard/pack.json",
+      "sha256": "729f15196c15590fdb4f528e1ab1d72ac675da4bad32f036dd64f72ab80f5162",
+      "features": 8
+    },
+    {
+      "path": "docs/world-design/silt-clockworks/pack.json",
+      "sha256": "1c1cbd1141c3c4254878635e6e3ece60055c53a1f44b824e87ef48a9b8ca17f5",
+      "features": 8
+    },
+    {
+      "path": "docs/world-design/tectonic-archive/pack.json",
+      "sha256": "8f5b57fe69557f7a99ad1b615dd9200ca2901115a91f36e69b84093d2aa66d1f",
+      "features": 8
+    }
+  ],
+  "platforms": [
+    {
+      "platform": "Linux",
+      "artifact": {
+        "id": 15859216571,
+        "name": "art-preview-linux-c6fb",
+        "bytes": 3569437,
+        "sha256": "41415075b0b5a0fc38e90713433c5142c6d18f13da82ff1dd944a8c0e2c8ed2b",
+        "members": 42,
+        "crc_verified": true,
+        "safe_paths_verified": true
+      },
+      "report": {
+        "backend": "opengl3",
+        "collections": 15,
+        "display": "X11",
+        "failures": 0,
+        "features": 120,
+        "source_revision": "c6fb494a5a67a055866bac5604774aaf503e8267",
+        "status": "pass"
+      },
+      "checks": 374,
+      "adapter_assertions": 37,
+      "direct_subprocess_checks": 5,
+      "direct_subprocess_included_in_main_checks": true,
+      "report_hash": {
+        "path": "build/world-art-linux/smoke-report.json",
+        "bytes": 28509,
+        "sha256": "8b6e5e356f2f921a457cd5c6c8025db09323fa6b410ef1958b182ee84dafca5f"
+      },
+      "direct_report_hash": {
+        "path": "build/world-art-linux/direct-pack-report.json",
+        "bytes": 580,
+        "sha256": "a514c9790ea1278f3dd13edd4e29e262c3d2b277ddd8712d4550d01157dd5bf3"
+      },
+      "raw_logs": [
+        {
+          "path": "build/world-art-linux/direct-pack.log",
+          "bytes": 636,
+          "sha256": "bdf48f7e93be1d138485ed558e4e0cf3b2aebecb83f8eeab1a173d01069807b7"
+        },
+        {
+          "path": "build/world-art-linux/execution.log",
+          "bytes": 24332,
+          "sha256": "1183effeb6b2654cefcbf038131ab0f2e652d142acf6c4a91b16c2c01d545b17"
+        },
+        {
+          "path": "build-world-art-adapter.log",
+          "bytes": 2718,
+          "sha256": "2c0fba0a2ab03be551bce172dab1cd66fc3d63503e5e3306d6428fd701376a51"
+        },
+        {
+          "path": "build-world-art-launch.log",
+          "bytes": 3160,
+          "sha256": "29af5fee808417eea3de2b84ed9c3c3184eb8a835b17ce8e80a8780cd9af8dea"
+        }
+      ],
+      "exports": [
+        {
+          "metadata": {
+            "path": "build/world-art-linux/direct-pack-exports/2026-12-04T15-50-23-viewport-320b2aeba20c9290/metadata.json",
+            "bytes": 1855,
+            "sha256": "b6a42e0893b0628494bfbcc8757d31409a5f9da0c0657f209c1dd98e3aa28408"
+          },
+          "status": {
+            "path": "build/world-art-linux/direct-pack-exports/2026-12-04T15-50-23-viewport-320b2aeba20c9290/status.json",
+            "bytes": 133,
+            "sha256": "e8fb380472a65fb6dc7c09de0a64b6efb31cc49085ebffac6f3bb820bb6dfc0b"
+          },
+          "image": {
+            "path": "build/world-art-linux/direct-pack-exports/2026-12-04T15-50-23-viewport-320b2aeba20c9290/viewport.png",
+            "bytes": 230455,
+            "sha256": "005ec99e4b80ff8b564c458d263b1d85c56e3732489caf179bef5160cae0e9fb"
+          },
+          "design_revision": "unverified external checkout",
+          "kind": "viewport",
+          "pixels": [
+            1059,
+            852
+          ],
+          "pack_sha256": "828de8b69c437c3d2b4f108d3f79e9ce3f9a0d904e6b1dfedb1fd825cf508fdd",
+          "source_rg8_sha256": "cf5255b8520fea1aad0638891a7d26c2247300c02ca1ae6c6f9bb1c01f0b7c5d",
+          "renderer": {
+            "display": "X11",
+            "godot": "4.7-stable (official)",
+            "graphics_adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+            "os": "Linux",
+            "palette": {
+              "source_bound": true,
+              "source_file_bound": true,
+              "source_file_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32",
+              "source_path": "res://shaders/material_palette.gdshader",
+              "source_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32",
+              "variant": "full_crossfade",
+              "variant_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32"
+            },
+            "rendering_driver": "opengl3",
+            "rendering_method": "gl_compatibility"
+          }
+        },
+        {
+          "metadata": {
+            "path": "build/world-art-linux/exports/2026-12-04T15-50-44-combined-13fa84aadfcb1082/metadata.json",
+            "bytes": 1871,
+            "sha256": "c750165afae09615af60a2b59545065dbc0fcb077ae093f17156939c816812de"
+          },
+          "status": {
+            "path": "build/world-art-linux/exports/2026-12-04T15-50-44-combined-13fa84aadfcb1082/status.json",
+            "bytes": 133,
+            "sha256": "e75a85fe5d202e442b8d5c69bf33ae3cd73b7d6e89841fdd251170ef2b9a8fd1"
+          },
+          "image": {
+            "path": "build/world-art-linux/exports/2026-12-04T15-50-44-combined-13fa84aadfcb1082/combined.png",
+            "bytes": 545634,
+            "sha256": "9f8e18d729ce099b9add2951845c19f2acc396dca325b519378cbbd31a723cb3"
+          },
+          "design_revision": "c6fb494a5a67a055866bac5604774aaf503e8267",
+          "kind": "combined",
+          "pixels": [
+            2740,
+            648
+          ],
+          "pack_sha256": "fc46fcb10c32788b5a08247b1515cde938203aa13765c3f0feaddd9218a66c49",
+          "source_rg8_sha256": "03ffd0923bf2b762c38abfb07e5a904798fc6f0bdfe856b5daddfb00e5d85d9f",
+          "renderer": {
+            "display": "X11",
+            "godot": "4.7-stable (official)",
+            "graphics_adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+            "os": "Linux",
+            "palette": {
+              "source_bound": true,
+              "source_file_bound": true,
+              "source_file_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32",
+              "source_path": "res://shaders/material_palette.gdshader",
+              "source_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32",
+              "variant": "full_crossfade",
+              "variant_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32"
+            },
+            "rendering_driver": "opengl3",
+            "rendering_method": "gl_compatibility"
+          }
+        },
+        {
+          "metadata": {
+            "path": "build/world-art-linux/exports/2026-12-04T15-50-47-viewport-1d5436b7d254d874/metadata.json",
+            "bytes": 1933,
+            "sha256": "5fef422cd0c57c60afd376f2d980eec36fe5908470920663202505159081dace"
+          },
+          "status": {
+            "path": "build/world-art-linux/exports/2026-12-04T15-50-47-viewport-1d5436b7d254d874/status.json",
+            "bytes": 133,
+            "sha256": "c652bc5e0d30e58deb377db0744ad28a111c4451312d4c02fa66f0c18cc73d12"
+          },
+          "image": {
+            "path": "build/world-art-linux/exports/2026-12-04T15-50-47-viewport-1d5436b7d254d874/viewport.png",
+            "bytes": 11628,
+            "sha256": "f664b0264c83a0be26d881e01c83966369d755a9ef12ddf7a236b70c0b1f80a2"
+          },
+          "design_revision": "c6fb494a5a67a055866bac5604774aaf503e8267",
+          "kind": "viewport",
+          "pixels": [
+            1059,
+            852
+          ],
+          "pack_sha256": "828de8b69c437c3d2b4f108d3f79e9ce3f9a0d904e6b1dfedb1fd825cf508fdd",
+          "source_rg8_sha256": "363e445f579a98f1064806a75837383ef9e8ca12082d0e2dff2b9c672face0bb",
+          "renderer": {
+            "display": "X11",
+            "godot": "4.7-stable (official)",
+            "graphics_adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+            "os": "Linux",
+            "palette": {
+              "source_bound": true,
+              "source_file_bound": true,
+              "source_file_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32",
+              "source_path": "res://shaders/material_palette.gdshader",
+              "source_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32",
+              "variant": "full_crossfade",
+              "variant_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32"
+            },
+            "rendering_driver": "opengl3",
+            "rendering_method": "gl_compatibility"
+          }
+        },
+        {
+          "metadata": {
+            "path": "build/world-art-linux/exports/2026-12-04T15-50-48-detail-f9fd4a7a35f7c82e/metadata.json",
+            "bytes": 1926,
+            "sha256": "4dfce2f5251412d3a50b8b6374ae8121a532ad452fd0ffb17c3c5f7238bc86f2"
+          },
+          "status": {
+            "path": "build/world-art-linux/exports/2026-12-04T15-50-48-detail-f9fd4a7a35f7c82e/status.json",
+            "bytes": 131,
+            "sha256": "63c70115fb31cdb59bc238bca5a51c6b9006334a4e76024257977e4ea639611d"
+          },
+          "image": {
+            "path": "build/world-art-linux/exports/2026-12-04T15-50-48-detail-f9fd4a7a35f7c82e/detail.png",
+            "bytes": 162071,
+            "sha256": "2f4deaa35f4715fd837e92509aa57f3cbb59e923ac751cc5ca2245f8300aca9d"
+          },
+          "design_revision": "c6fb494a5a67a055866bac5604774aaf503e8267",
+          "kind": "detail",
+          "pixels": [
+            529,
+            426
+          ],
+          "pack_sha256": "6165fbf3696d52825325689b73ca5bdacc954b5c6c763b2b498be3484c486add",
+          "source_rg8_sha256": "f800cf1b0a4857b9c592af1d563d2ee8e00b5f40a052f66461b9de4339a95b81",
+          "renderer": {
+            "display": "X11",
+            "godot": "4.7-stable (official)",
+            "graphics_adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+            "os": "Linux",
+            "palette": {
+              "source_bound": true,
+              "source_file_bound": true,
+              "source_file_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32",
+              "source_path": "res://shaders/material_palette.gdshader",
+              "source_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32",
+              "variant": "full_crossfade",
+              "variant_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32"
+            },
+            "rendering_driver": "opengl3",
+            "rendering_method": "gl_compatibility"
+          }
+        },
+        {
+          "metadata": {
+            "path": "build/world-art-linux/exports/2026-12-04T15-50-48-feature-39133e5561153ddc/metadata.json",
+            "bytes": 1953,
+            "sha256": "8ef09fb0c323023f4dbc3ed33a26579da1017a46366a4e3813515b84cfe3cc62"
+          },
+          "status": {
+            "path": "build/world-art-linux/exports/2026-12-04T15-50-48-feature-39133e5561153ddc/status.json",
+            "bytes": 132,
+            "sha256": "31aa428f650318e0660c98d465a74a7cfe7251ac5a2e664ed0ebf8dde64eac17"
+          },
+          "image": {
+            "path": "build/world-art-linux/exports/2026-12-04T15-50-48-feature-39133e5561153ddc/feature.png",
+            "bytes": 12175,
+            "sha256": "41efb3c4ae5dba4bab7990c3556d38fe13ef50b567b9ee943fdcb3751efa8b5e"
+          },
+          "design_revision": "c6fb494a5a67a055866bac5604774aaf503e8267",
+          "kind": "feature",
+          "pixels": [
+            232,
+            172
+          ],
+          "pack_sha256": "6165fbf3696d52825325689b73ca5bdacc954b5c6c763b2b498be3484c486add",
+          "source_rg8_sha256": "386eef2dda13f126b6a4475322316084fec1f69d91a6aaeb1268afa2d603f8a4",
+          "renderer": {
+            "display": "X11",
+            "godot": "4.7-stable (official)",
+            "graphics_adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+            "os": "Linux",
+            "palette": {
+              "source_bound": true,
+              "source_file_bound": true,
+              "source_file_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32",
+              "source_path": "res://shaders/material_palette.gdshader",
+              "source_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32",
+              "variant": "full_crossfade",
+              "variant_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32"
+            },
+            "rendering_driver": "opengl3",
+            "rendering_method": "gl_compatibility"
+          }
+        },
+        {
+          "metadata": {
+            "path": "build/world-art-linux/exports/2026-12-04T15-50-48-viewport-2b6550dcba035533/metadata.json",
+            "bytes": 1931,
+            "sha256": "48c6f2d967478337651c66d4ba8e83dcef8c95789e9d69d5a596663b37bf2bfb"
+          },
+          "status": {
+            "path": "build/world-art-linux/exports/2026-12-04T15-50-48-viewport-2b6550dcba035533/status.json",
+            "bytes": 133,
+            "sha256": "6e0b5564c20ec273c40eda05ca222379777246de5cc63d5de096f19695c99378"
+          },
+          "image": {
+            "path": "build/world-art-linux/exports/2026-12-04T15-50-48-viewport-2b6550dcba035533/viewport.png",
+            "bytes": 273785,
+            "sha256": "5634c6f1d87c2b9dfdc5091c437d76f8178e0f8c914c4be128b59a42c4a524e6"
+          },
+          "design_revision": "c6fb494a5a67a055866bac5604774aaf503e8267",
+          "kind": "viewport",
+          "pixels": [
+            1059,
+            852
+          ],
+          "pack_sha256": "6165fbf3696d52825325689b73ca5bdacc954b5c6c763b2b498be3484c486add",
+          "source_rg8_sha256": "f800cf1b0a4857b9c592af1d563d2ee8e00b5f40a052f66461b9de4339a95b81",
+          "renderer": {
+            "display": "X11",
+            "godot": "4.7-stable (official)",
+            "graphics_adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+            "os": "Linux",
+            "palette": {
+              "source_bound": true,
+              "source_file_bound": true,
+              "source_file_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32",
+              "source_path": "res://shaders/material_palette.gdshader",
+              "source_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32",
+              "variant": "full_crossfade",
+              "variant_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32"
+            },
+            "rendering_driver": "opengl3",
+            "rendering_method": "gl_compatibility"
+          }
+        },
+        {
+          "metadata": {
+            "path": "build/world-art-linux/exports/2026-12-04T15-50-48-viewport-350a6471fbf5d4d1/metadata.json",
+            "bytes": 1931,
+            "sha256": "48c6f2d967478337651c66d4ba8e83dcef8c95789e9d69d5a596663b37bf2bfb"
+          },
+          "status": {
+            "path": "build/world-art-linux/exports/2026-12-04T15-50-48-viewport-350a6471fbf5d4d1/status.json",
+            "bytes": 133,
+            "sha256": "6e0b5564c20ec273c40eda05ca222379777246de5cc63d5de096f19695c99378"
+          },
+          "image": {
+            "path": "build/world-art-linux/exports/2026-12-04T15-50-48-viewport-350a6471fbf5d4d1/viewport.png",
+            "bytes": 273785,
+            "sha256": "5634c6f1d87c2b9dfdc5091c437d76f8178e0f8c914c4be128b59a42c4a524e6"
+          },
+          "design_revision": "c6fb494a5a67a055866bac5604774aaf503e8267",
+          "kind": "viewport",
+          "pixels": [
+            1059,
+            852
+          ],
+          "pack_sha256": "6165fbf3696d52825325689b73ca5bdacc954b5c6c763b2b498be3484c486add",
+          "source_rg8_sha256": "f800cf1b0a4857b9c592af1d563d2ee8e00b5f40a052f66461b9de4339a95b81",
+          "renderer": {
+            "display": "X11",
+            "godot": "4.7-stable (official)",
+            "graphics_adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+            "os": "Linux",
+            "palette": {
+              "source_bound": true,
+              "source_file_bound": true,
+              "source_file_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32",
+              "source_path": "res://shaders/material_palette.gdshader",
+              "source_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32",
+              "variant": "full_crossfade",
+              "variant_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32"
+            },
+            "rendering_driver": "opengl3",
+            "rendering_method": "gl_compatibility"
+          }
+        },
+        {
+          "metadata": {
+            "path": "build/world-art-linux/exports/2026-12-04T15-50-49-combined-8350deaa0eccfdb7/metadata.json",
+            "bytes": 1942,
+            "sha256": "c3f63c3fcac803ca2fbdd768d0db3bb100995b6c462b5bfa25b71fd7e62f790b"
+          },
+          "status": {
+            "path": "build/world-art-linux/exports/2026-12-04T15-50-49-combined-8350deaa0eccfdb7/status.json",
+            "bytes": 133,
+            "sha256": "711ee83650e5df0c49e91f34aac1dcdced17a63f0d158d01e4b0f9d7c35d3201"
+          },
+          "image": {
+            "path": "build/world-art-linux/exports/2026-12-04T15-50-49-combined-8350deaa0eccfdb7/combined.png",
+            "bytes": 349154,
+            "sha256": "aa02e46a2e542c0f03b2397a75b68de5df204aa405a7d265044e43caca63ba85"
+          },
+          "design_revision": "c6fb494a5a67a055866bac5604774aaf503e8267",
+          "kind": "combined",
+          "pixels": [
+            2112,
+            476
+          ],
+          "pack_sha256": "6165fbf3696d52825325689b73ca5bdacc954b5c6c763b2b498be3484c486add",
+          "source_rg8_sha256": "f800cf1b0a4857b9c592af1d563d2ee8e00b5f40a052f66461b9de4339a95b81",
+          "renderer": {
+            "display": "X11",
+            "godot": "4.7-stable (official)",
+            "graphics_adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+            "os": "Linux",
+            "palette": {
+              "source_bound": true,
+              "source_file_bound": true,
+              "source_file_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32",
+              "source_path": "res://shaders/material_palette.gdshader",
+              "source_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32",
+              "variant": "full_crossfade",
+              "variant_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32"
+            },
+            "rendering_driver": "opengl3",
+            "rendering_method": "gl_compatibility"
+          }
+        }
+      ],
+      "images": [
+        {
+          "path": "build/world-art-linux/application-window.png",
+          "bytes": 449361,
+          "sha256": "48591564e2d4495b4f73eceb895250b3dfc9a48211681ce53b2d49225542bb34",
+          "pixels": [
+            1600,
+            900
+          ],
+          "decode_verified": true,
+          "nonconstant_rgb": true
+        },
+        {
+          "path": "build/world-art-linux/cathedral-of-capacitors.png",
+          "bytes": 119492,
+          "sha256": "9c401121fc2ca9679c118f8e3190b66867c4519448700d7cc10f40cbfcafa22e",
+          "pixels": [
+            1059,
+            852
+          ],
+          "decode_verified": true,
+          "nonconstant_rgb": true
+        },
+        {
+          "path": "build/world-art-linux/coral-telegraph.png",
+          "bytes": 262279,
+          "sha256": "116ead192d923f9a34661a31f6d88063df27349398e88f994b548037449e9772",
+          "pixels": [
+            1059,
+            852
+          ],
+          "decode_verified": true,
+          "nonconstant_rgb": true
+        },
+        {
+          "path": "build/world-art-linux/direct-pack-exports/2026-12-04T15-50-23-viewport-320b2aeba20c9290/viewport.png",
+          "bytes": 230455,
+          "sha256": "005ec99e4b80ff8b564c458d263b1d85c56e3732489caf179bef5160cae0e9fb",
+          "pixels": [
+            1059,
+            852
+          ],
+          "decode_verified": true,
+          "nonconstant_rgb": true
+        },
+        {
+          "path": "build/world-art-linux/dust-meridian.png",
+          "bytes": 249835,
+          "sha256": "964e5278c91457657fe046836958d6964fa685549c1a7cb9941361a11326f3bd",
+          "pixels": [
+            1059,
+            852
+          ],
+          "decode_verified": true,
+          "nonconstant_rgb": true
+        },
+        {
+          "path": "build/world-art-linux/emberglass-fumaroles.png",
+          "bytes": 273929,
+          "sha256": "670052f064f0d1e1d1ab9e8121e9a6c143df861fcf034843afb12fb32d9edcd2",
+          "pixels": [
+            1059,
+            852
+          ],
+          "decode_verified": true,
+          "nonconstant_rgb": true
+        },
+        {
+          "path": "build/world-art-linux/emission-letterbox.png",
+          "bytes": 8523,
+          "sha256": "a0aff96c7a211ba00bb022695e019be1ea180a3e89f0656afb6bc68b83582a30",
+          "pixels": [
+            512,
+            512
+          ],
+          "decode_verified": true,
+          "nonconstant_rgb": true
+        },
+        {
+          "path": "build/world-art-linux/exports/2026-12-04T15-50-44-combined-13fa84aadfcb1082/combined.png",
+          "bytes": 545634,
+          "sha256": "9f8e18d729ce099b9add2951845c19f2acc396dca325b519378cbbd31a723cb3",
+          "pixels": [
+            2740,
+            648
+          ],
+          "decode_verified": true,
+          "nonconstant_rgb": true
+        },
+        {
+          "path": "build/world-art-linux/exports/2026-12-04T15-50-47-viewport-1d5436b7d254d874/viewport.png",
+          "bytes": 11628,
+          "sha256": "f664b0264c83a0be26d881e01c83966369d755a9ef12ddf7a236b70c0b1f80a2",
+          "pixels": [
+            1059,
+            852
+          ],
+          "decode_verified": true,
+          "nonconstant_rgb": true
+        },
+        {
+          "path": "build/world-art-linux/exports/2026-12-04T15-50-48-detail-f9fd4a7a35f7c82e/detail.png",
+          "bytes": 162071,
+          "sha256": "2f4deaa35f4715fd837e92509aa57f3cbb59e923ac751cc5ca2245f8300aca9d",
+          "pixels": [
+            529,
+            426
+          ],
+          "decode_verified": true,
+          "nonconstant_rgb": true
+        },
+        {
+          "path": "build/world-art-linux/exports/2026-12-04T15-50-48-feature-39133e5561153ddc/feature.png",
+          "bytes": 12175,
+          "sha256": "41efb3c4ae5dba4bab7990c3556d38fe13ef50b567b9ee943fdcb3751efa8b5e",
+          "pixels": [
+            232,
+            172
+          ],
+          "decode_verified": true,
+          "nonconstant_rgb": true
+        },
+        {
+          "path": "build/world-art-linux/exports/2026-12-04T15-50-48-viewport-2b6550dcba035533/viewport.png",
+          "bytes": 273785,
+          "sha256": "5634c6f1d87c2b9dfdc5091c437d76f8178e0f8c914c4be128b59a42c4a524e6",
+          "pixels": [
+            1059,
+            852
+          ],
+          "decode_verified": true,
+          "nonconstant_rgb": true
+        },
+        {
+          "path": "build/world-art-linux/exports/2026-12-04T15-50-48-viewport-350a6471fbf5d4d1/viewport.png",
+          "bytes": 273785,
+          "sha256": "5634c6f1d87c2b9dfdc5091c437d76f8178e0f8c914c4be128b59a42c4a524e6",
+          "pixels": [
+            1059,
+            852
+          ],
+          "decode_verified": true,
+          "nonconstant_rgb": true
+        },
+        {
+          "path": "build/world-art-linux/exports/2026-12-04T15-50-49-combined-8350deaa0eccfdb7/combined.png",
+          "bytes": 349154,
+          "sha256": "aa02e46a2e542c0f03b2397a75b68de5df204aa405a7d265044e43caca63ba85",
+          "pixels": [
+            2112,
+            476
+          ],
+          "decode_verified": true,
+          "nonconstant_rgb": true
+        },
+        {
+          "path": "build/world-art-linux/fallow-carnival.png",
+          "bytes": 107624,
+          "sha256": "2914efcb26ee59f868e0842d3d81b1cd73d38f7d039b179244daeea491a94e15",
+          "pixels": [
+            1059,
+            852
+          ],
+          "decode_verified": true,
+          "nonconstant_rgb": true
+        },
+        {
+          "path": "build/world-art-linux/lumen-fault.png",
+          "bytes": 230455,
+          "sha256": "005ec99e4b80ff8b564c458d263b1d85c56e3732489caf179bef5160cae0e9fb",
+          "pixels": [
+            1059,
+            852
+          ],
+          "decode_verified": true,
+          "nonconstant_rgb": true
+        },
+        {
+          "path": "build/world-art-linux/small-window-tall-fit.png",
+          "bytes": 630,
+          "sha256": "69000cafa7d1b535fcf15c120455826d5d04d5d9ec584d0f101000ed357dd59b",
+          "pixels": [
+            200,
+            200
+          ],
+          "decode_verified": true,
+          "nonconstant_rgb": true
+        }
+      ],
+      "application_window_visually_reviewed": true
+    },
+    {
+      "platform": "Windows",
+      "artifact": {
+        "id": 15857408336,
+        "name": "art-preview-windows-c6fb",
+        "bytes": 3332983,
+        "sha256": "a3ea98e6125ef48171d20c97746ac86253fe68da6dedc7fec5e697835e81bc42",
+        "members": 41,
+        "crc_verified": true,
+        "safe_paths_verified": true
+      },
+      "report": {
+        "backend": "opengl3_angle",
+        "collections": 15,
+        "display": "Windows",
+        "failures": 0,
+        "features": 120,
+        "source_revision": "c6fb494a5a67a055866bac5604774aaf503e8267",
+        "status": "pass"
+      },
+      "checks": 375,
+      "adapter_assertions": 37,
+      "direct_subprocess_checks": 5,
+      "direct_subprocess_included_in_main_checks": true,
+      "report_hash": {
+        "path": "smoke-report.json",
+        "bytes": 28591,
+        "sha256": "403d57b887543b2b3d397e2cde0d5cf140cc94c4f0b5106105ba3f17bc230719"
+      },
+      "direct_report_hash": {
+        "path": "direct-pack-report.json",
+        "bytes": 580,
+        "sha256": "a514c9790ea1278f3dd13edd4e29e262c3d2b277ddd8712d4550d01157dd5bf3"
+      },
+      "raw_logs": [
+        {
+          "path": "direct-pack.log",
+          "bytes": 557,
+          "sha256": "2b6bf4128a15fb307d3fc5846aaa1105c51a410401c9202899f7473c7e191cd6"
+        },
+        {
+          "path": "execution.log",
+          "bytes": 24390,
+          "sha256": "f9f1696f64069c1e240622ac4a0edf84f41c35c69b491c3b864c4283ad08d6e4"
+        },
+        {
+          "path": "import.log",
+          "bytes": 2880,
+          "sha256": "2de2549a9d4fb0c35fe35a836a1ec52641aa9cb2942b2de736575e19642a1656"
+        }
+      ],
+      "exports": [
+        {
+          "metadata": {
+            "path": "direct-pack-exports/2026-12-04T15-50-47-viewport-48abe2751a77238e/metadata.json",
+            "bytes": 1942,
+            "sha256": "9c7e0a65856aa3130ca47f2791a0f003a91b3fd6bf505ff98bf1e77119be752a"
+          },
+          "status": {
+            "path": "direct-pack-exports/2026-12-04T15-50-47-viewport-48abe2751a77238e/status.json",
+            "bytes": 133,
+            "sha256": "3d61c0904557193420714692bae47f95033f892c6b483db8ce0f075eb457b9d1"
+          },
+          "image": {
+            "path": "direct-pack-exports/2026-12-04T15-50-47-viewport-48abe2751a77238e/viewport.png",
+            "bytes": 229524,
+            "sha256": "f703e5fbf9f947940ba125eb4d1d21a89f5b934006f4c9c4deb3a5ed69aef72a"
+          },
+          "design_revision": "unverified external checkout",
+          "kind": "viewport",
+          "pixels": [
+            1059,
+            852
+          ],
+          "pack_sha256": "828de8b69c437c3d2b4f108d3f79e9ce3f9a0d904e6b1dfedb1fd825cf508fdd",
+          "source_rg8_sha256": "cf5255b8520fea1aad0638891a7d26c2247300c02ca1ae6c6f9bb1c01f0b7c5d",
+          "renderer": {
+            "display": "Windows",
+            "godot": "4.7-stable (official)",
+            "graphics_adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+            "os": "Windows",
+            "palette": {
+              "source_bound": true,
+              "source_file_bound": true,
+              "source_file_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32",
+              "source_path": "res://shaders/material_palette.gdshader",
+              "source_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32",
+              "variant": "angle_bounded_crossfade",
+              "variant_sha256": "640f8609ee35ea8741cb8ac96c40122620604d7b92fa14f7154e2ca872f3477a"
+            },
+            "rendering_driver": "opengl3_angle",
+            "rendering_method": "gl_compatibility"
+          }
+        },
+        {
+          "metadata": {
+            "path": "exports/2026-12-04T15-51-03-combined-2fda9dd7c2430fdc/metadata.json",
+            "bytes": 1956,
+            "sha256": "7bd699f60727ff499bc8ec32ec437d84004651dce5f9c93171c26b7db5274c80"
+          },
+          "status": {
+            "path": "exports/2026-12-04T15-51-03-combined-2fda9dd7c2430fdc/status.json",
+            "bytes": 133,
+            "sha256": "4698c233875b62f85d75f16e9a04393ed469b9d14f8e3542e6ceb6a58c1a49c6"
+          },
+          "image": {
+            "path": "exports/2026-12-04T15-51-03-combined-2fda9dd7c2430fdc/combined.png",
+            "bytes": 545563,
+            "sha256": "3b5f5e2e7f11106e744c89570774076e6067a51d2c0f710a1b7d128bb16c6249"
+          },
+          "design_revision": "c6fb494a5a67a055866bac5604774aaf503e8267",
+          "kind": "combined",
+          "pixels": [
+            2740,
+            648
+          ],
+          "pack_sha256": "fc46fcb10c32788b5a08247b1515cde938203aa13765c3f0feaddd9218a66c49",
+          "source_rg8_sha256": "03ffd0923bf2b762c38abfb07e5a904798fc6f0bdfe856b5daddfb00e5d85d9f",
+          "renderer": {
+            "display": "Windows",
+            "godot": "4.7-stable (official)",
+            "graphics_adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+            "os": "Windows",
+            "palette": {
+              "source_bound": true,
+              "source_file_bound": true,
+              "source_file_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32",
+              "source_path": "res://shaders/material_palette.gdshader",
+              "source_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32",
+              "variant": "angle_bounded_crossfade",
+              "variant_sha256": "640f8609ee35ea8741cb8ac96c40122620604d7b92fa14f7154e2ca872f3477a"
+            },
+            "rendering_driver": "opengl3_angle",
+            "rendering_method": "gl_compatibility"
+          }
+        },
+        {
+          "metadata": {
+            "path": "exports/2026-12-04T15-51-13-viewport-3c19250521cef520/metadata.json",
+            "bytes": 2018,
+            "sha256": "ea81e85b16b00c26d79fa084b1bcc022852e23671edbc94d67d89de8baf231e3"
+          },
+          "status": {
+            "path": "exports/2026-12-04T15-51-13-viewport-3c19250521cef520/status.json",
+            "bytes": 133,
+            "sha256": "f228786a6daab29a63322080438ff9879766d1f5462816e3671cf8b37f68f6ac"
+          },
+          "image": {
+            "path": "exports/2026-12-04T15-51-13-viewport-3c19250521cef520/viewport.png",
+            "bytes": 11592,
+            "sha256": "890a04df89c9403e19ecdd360be2d97be94f42c8e3beee57628755620b49f905"
+          },
+          "design_revision": "c6fb494a5a67a055866bac5604774aaf503e8267",
+          "kind": "viewport",
+          "pixels": [
+            1059,
+            852
+          ],
+          "pack_sha256": "828de8b69c437c3d2b4f108d3f79e9ce3f9a0d904e6b1dfedb1fd825cf508fdd",
+          "source_rg8_sha256": "363e445f579a98f1064806a75837383ef9e8ca12082d0e2dff2b9c672face0bb",
+          "renderer": {
+            "display": "Windows",
+            "godot": "4.7-stable (official)",
+            "graphics_adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+            "os": "Windows",
+            "palette": {
+              "source_bound": true,
+              "source_file_bound": true,
+              "source_file_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32",
+              "source_path": "res://shaders/material_palette.gdshader",
+              "source_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32",
+              "variant": "angle_bounded_crossfade",
+              "variant_sha256": "640f8609ee35ea8741cb8ac96c40122620604d7b92fa14f7154e2ca872f3477a"
+            },
+            "rendering_driver": "opengl3_angle",
+            "rendering_method": "gl_compatibility"
+          }
+        },
+        {
+          "metadata": {
+            "path": "exports/2026-12-04T15-51-17-viewport-9c307eb0c9f58de6/metadata.json",
+            "bytes": 2016,
+            "sha256": "a36947444e33b000d590c1780bf2114bf962b38d44f5da889cf603d7d03252b8"
+          },
+          "status": {
+            "path": "exports/2026-12-04T15-51-17-viewport-9c307eb0c9f58de6/status.json",
+            "bytes": 133,
+            "sha256": "6699d129d5f3c4e83a67f56e18fe857bdca50a88b4a061bab3d46ca3d6dca1e2"
+          },
+          "image": {
+            "path": "exports/2026-12-04T15-51-17-viewport-9c307eb0c9f58de6/viewport.png",
+            "bytes": 274141,
+            "sha256": "615cfbf9caa80b24641653976ac1669214a65003356e8d6b2e695dc14be06d5e"
+          },
+          "design_revision": "c6fb494a5a67a055866bac5604774aaf503e8267",
+          "kind": "viewport",
+          "pixels": [
+            1059,
+            852
+          ],
+          "pack_sha256": "6165fbf3696d52825325689b73ca5bdacc954b5c6c763b2b498be3484c486add",
+          "source_rg8_sha256": "f800cf1b0a4857b9c592af1d563d2ee8e00b5f40a052f66461b9de4339a95b81",
+          "renderer": {
+            "display": "Windows",
+            "godot": "4.7-stable (official)",
+            "graphics_adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+            "os": "Windows",
+            "palette": {
+              "source_bound": true,
+              "source_file_bound": true,
+              "source_file_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32",
+              "source_path": "res://shaders/material_palette.gdshader",
+              "source_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32",
+              "variant": "angle_bounded_crossfade",
+              "variant_sha256": "640f8609ee35ea8741cb8ac96c40122620604d7b92fa14f7154e2ca872f3477a"
+            },
+            "rendering_driver": "opengl3_angle",
+            "rendering_method": "gl_compatibility"
+          }
+        },
+        {
+          "metadata": {
+            "path": "exports/2026-12-04T15-51-17-viewport-ea4cdabe4e186e39/metadata.json",
+            "bytes": 2016,
+            "sha256": "a36947444e33b000d590c1780bf2114bf962b38d44f5da889cf603d7d03252b8"
+          },
+          "status": {
+            "path": "exports/2026-12-04T15-51-17-viewport-ea4cdabe4e186e39/status.json",
+            "bytes": 133,
+            "sha256": "6699d129d5f3c4e83a67f56e18fe857bdca50a88b4a061bab3d46ca3d6dca1e2"
+          },
+          "image": {
+            "path": "exports/2026-12-04T15-51-17-viewport-ea4cdabe4e186e39/viewport.png",
+            "bytes": 274141,
+            "sha256": "615cfbf9caa80b24641653976ac1669214a65003356e8d6b2e695dc14be06d5e"
+          },
+          "design_revision": "c6fb494a5a67a055866bac5604774aaf503e8267",
+          "kind": "viewport",
+          "pixels": [
+            1059,
+            852
+          ],
+          "pack_sha256": "6165fbf3696d52825325689b73ca5bdacc954b5c6c763b2b498be3484c486add",
+          "source_rg8_sha256": "f800cf1b0a4857b9c592af1d563d2ee8e00b5f40a052f66461b9de4339a95b81",
+          "renderer": {
+            "display": "Windows",
+            "godot": "4.7-stable (official)",
+            "graphics_adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+            "os": "Windows",
+            "palette": {
+              "source_bound": true,
+              "source_file_bound": true,
+              "source_file_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32",
+              "source_path": "res://shaders/material_palette.gdshader",
+              "source_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32",
+              "variant": "angle_bounded_crossfade",
+              "variant_sha256": "640f8609ee35ea8741cb8ac96c40122620604d7b92fa14f7154e2ca872f3477a"
+            },
+            "rendering_driver": "opengl3_angle",
+            "rendering_method": "gl_compatibility"
+          }
+        },
+        {
+          "metadata": {
+            "path": "exports/2026-12-04T15-51-18-detail-246379aa941fb8a5/metadata.json",
+            "bytes": 2011,
+            "sha256": "dd81c881f0a5c934f9e08b14bc974ed3a38f641bf711e19534ff532267a17761"
+          },
+          "status": {
+            "path": "exports/2026-12-04T15-51-18-detail-246379aa941fb8a5/status.json",
+            "bytes": 131,
+            "sha256": "1e2aa31ef6b17fdad7872b03d1b63d9e7face09b3c58e4ff6b2be9f1f224fcff"
+          },
+          "image": {
+            "path": "exports/2026-12-04T15-51-18-detail-246379aa941fb8a5/detail.png",
+            "bytes": 162012,
+            "sha256": "98c117f30773536b31ef84211712a73bba0d9fd8f36aa8c5d5007665206c735a"
+          },
+          "design_revision": "c6fb494a5a67a055866bac5604774aaf503e8267",
+          "kind": "detail",
+          "pixels": [
+            529,
+            426
+          ],
+          "pack_sha256": "6165fbf3696d52825325689b73ca5bdacc954b5c6c763b2b498be3484c486add",
+          "source_rg8_sha256": "f800cf1b0a4857b9c592af1d563d2ee8e00b5f40a052f66461b9de4339a95b81",
+          "renderer": {
+            "display": "Windows",
+            "godot": "4.7-stable (official)",
+            "graphics_adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+            "os": "Windows",
+            "palette": {
+              "source_bound": true,
+              "source_file_bound": true,
+              "source_file_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32",
+              "source_path": "res://shaders/material_palette.gdshader",
+              "source_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32",
+              "variant": "angle_bounded_crossfade",
+              "variant_sha256": "640f8609ee35ea8741cb8ac96c40122620604d7b92fa14f7154e2ca872f3477a"
+            },
+            "rendering_driver": "opengl3_angle",
+            "rendering_method": "gl_compatibility"
+          }
+        },
+        {
+          "metadata": {
+            "path": "exports/2026-12-04T15-51-19-feature-4fb4827ea7852daa/metadata.json",
+            "bytes": 2038,
+            "sha256": "d996547d3da82bffdb702da47a4fc480f8302c0f52715324f23207842a8b8378"
+          },
+          "status": {
+            "path": "exports/2026-12-04T15-51-19-feature-4fb4827ea7852daa/status.json",
+            "bytes": 132,
+            "sha256": "72b59d0f9ff2a1b02d4c4da2fedf42c180cfaa8834d6607c0a932ff349ed021d"
+          },
+          "image": {
+            "path": "exports/2026-12-04T15-51-19-feature-4fb4827ea7852daa/feature.png",
+            "bytes": 12200,
+            "sha256": "380042828d04efd3eef9c6b0f88898bfeaa0b3c4baa6c48b17b1ec6422fefaed"
+          },
+          "design_revision": "c6fb494a5a67a055866bac5604774aaf503e8267",
+          "kind": "feature",
+          "pixels": [
+            232,
+            172
+          ],
+          "pack_sha256": "6165fbf3696d52825325689b73ca5bdacc954b5c6c763b2b498be3484c486add",
+          "source_rg8_sha256": "386eef2dda13f126b6a4475322316084fec1f69d91a6aaeb1268afa2d603f8a4",
+          "renderer": {
+            "display": "Windows",
+            "godot": "4.7-stable (official)",
+            "graphics_adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+            "os": "Windows",
+            "palette": {
+              "source_bound": true,
+              "source_file_bound": true,
+              "source_file_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32",
+              "source_path": "res://shaders/material_palette.gdshader",
+              "source_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32",
+              "variant": "angle_bounded_crossfade",
+              "variant_sha256": "640f8609ee35ea8741cb8ac96c40122620604d7b92fa14f7154e2ca872f3477a"
+            },
+            "rendering_driver": "opengl3_angle",
+            "rendering_method": "gl_compatibility"
+          }
+        },
+        {
+          "metadata": {
+            "path": "exports/2026-12-04T15-51-21-combined-5ac7ebf358beff71/metadata.json",
+            "bytes": 2027,
+            "sha256": "b0831822e5efbe68e71c6808bca2a46bffff145e3d2e5b021dd7ee704234bb35"
+          },
+          "status": {
+            "path": "exports/2026-12-04T15-51-21-combined-5ac7ebf358beff71/status.json",
+            "bytes": 133,
+            "sha256": "09cbf06e2d970bcb4309ea8c2999783fc1d68a06fd6c1eeb7aae9cddec723e16"
+          },
+          "image": {
+            "path": "exports/2026-12-04T15-51-21-combined-5ac7ebf358beff71/combined.png",
+            "bytes": 348859,
+            "sha256": "2e05b029cfb24492e7de9e4535cf072d79094233020fcca54a09991c56e39fad"
+          },
+          "design_revision": "c6fb494a5a67a055866bac5604774aaf503e8267",
+          "kind": "combined",
+          "pixels": [
+            2112,
+            476
+          ],
+          "pack_sha256": "6165fbf3696d52825325689b73ca5bdacc954b5c6c763b2b498be3484c486add",
+          "source_rg8_sha256": "f800cf1b0a4857b9c592af1d563d2ee8e00b5f40a052f66461b9de4339a95b81",
+          "renderer": {
+            "display": "Windows",
+            "godot": "4.7-stable (official)",
+            "graphics_adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+            "os": "Windows",
+            "palette": {
+              "source_bound": true,
+              "source_file_bound": true,
+              "source_file_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32",
+              "source_path": "res://shaders/material_palette.gdshader",
+              "source_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32",
+              "variant": "angle_bounded_crossfade",
+              "variant_sha256": "640f8609ee35ea8741cb8ac96c40122620604d7b92fa14f7154e2ca872f3477a"
+            },
+            "rendering_driver": "opengl3_angle",
+            "rendering_method": "gl_compatibility"
+          }
+        }
+      ],
+      "images": [
+        {
+          "path": "application-window.png",
+          "bytes": 216985,
+          "sha256": "7d754a50fc74a7d684954baae2e3fc070e2bc4f438ee0dabdd04cfc86d63e937",
+          "pixels": [
+            1028,
+            578
+          ],
+          "decode_verified": true,
+          "nonconstant_rgb": true
+        },
+        {
+          "path": "cathedral-of-capacitors.png",
+          "bytes": 118591,
+          "sha256": "4db2f9b052884d98057afe2ceac4a8139379c479d8a5b5acb3f4cff35a2e984a",
+          "pixels": [
+            1059,
+            852
+          ],
+          "decode_verified": true,
+          "nonconstant_rgb": true
+        },
+        {
+          "path": "coral-telegraph.png",
+          "bytes": 261949,
+          "sha256": "4b88761a478075167e0864f9591d53476bfcac4337d8acd6776588946b1d96f7",
+          "pixels": [
+            1059,
+            852
+          ],
+          "decode_verified": true,
+          "nonconstant_rgb": true
+        },
+        {
+          "path": "direct-pack-exports/2026-12-04T15-50-47-viewport-48abe2751a77238e/viewport.png",
+          "bytes": 229524,
+          "sha256": "f703e5fbf9f947940ba125eb4d1d21a89f5b934006f4c9c4deb3a5ed69aef72a",
+          "pixels": [
+            1059,
+            852
+          ],
+          "decode_verified": true,
+          "nonconstant_rgb": true
+        },
+        {
+          "path": "dust-meridian.png",
+          "bytes": 250021,
+          "sha256": "4664ea9864504e47c7838b616b25b52dcbc70928cd04ac0275143b1bce12d059",
+          "pixels": [
+            1059,
+            852
+          ],
+          "decode_verified": true,
+          "nonconstant_rgb": true
+        },
+        {
+          "path": "emberglass-fumaroles.png",
+          "bytes": 274339,
+          "sha256": "0c6c1ccf02efbda6151b427c60ddb947898cbf116227664c3033154103f86b73",
+          "pixels": [
+            1059,
+            852
+          ],
+          "decode_verified": true,
+          "nonconstant_rgb": true
+        },
+        {
+          "path": "emission-letterbox.png",
+          "bytes": 8555,
+          "sha256": "9aba5d15a1e66add2fd087f7a95738f5f559e24fef3c152cecefb71a32634a6b",
+          "pixels": [
+            512,
+            512
+          ],
+          "decode_verified": true,
+          "nonconstant_rgb": true
+        },
+        {
+          "path": "exports/2026-12-04T15-51-03-combined-2fda9dd7c2430fdc/combined.png",
+          "bytes": 545563,
+          "sha256": "3b5f5e2e7f11106e744c89570774076e6067a51d2c0f710a1b7d128bb16c6249",
+          "pixels": [
+            2740,
+            648
+          ],
+          "decode_verified": true,
+          "nonconstant_rgb": true
+        },
+        {
+          "path": "exports/2026-12-04T15-51-13-viewport-3c19250521cef520/viewport.png",
+          "bytes": 11592,
+          "sha256": "890a04df89c9403e19ecdd360be2d97be94f42c8e3beee57628755620b49f905",
+          "pixels": [
+            1059,
+            852
+          ],
+          "decode_verified": true,
+          "nonconstant_rgb": true
+        },
+        {
+          "path": "exports/2026-12-04T15-51-17-viewport-9c307eb0c9f58de6/viewport.png",
+          "bytes": 274141,
+          "sha256": "615cfbf9caa80b24641653976ac1669214a65003356e8d6b2e695dc14be06d5e",
+          "pixels": [
+            1059,
+            852
+          ],
+          "decode_verified": true,
+          "nonconstant_rgb": true
+        },
+        {
+          "path": "exports/2026-12-04T15-51-17-viewport-ea4cdabe4e186e39/viewport.png",
+          "bytes": 274141,
+          "sha256": "615cfbf9caa80b24641653976ac1669214a65003356e8d6b2e695dc14be06d5e",
+          "pixels": [
+            1059,
+            852
+          ],
+          "decode_verified": true,
+          "nonconstant_rgb": true
+        },
+        {
+          "path": "exports/2026-12-04T15-51-18-detail-246379aa941fb8a5/detail.png",
+          "bytes": 162012,
+          "sha256": "98c117f30773536b31ef84211712a73bba0d9fd8f36aa8c5d5007665206c735a",
+          "pixels": [
+            529,
+            426
+          ],
+          "decode_verified": true,
+          "nonconstant_rgb": true
+        },
+        {
+          "path": "exports/2026-12-04T15-51-19-feature-4fb4827ea7852daa/feature.png",
+          "bytes": 12200,
+          "sha256": "380042828d04efd3eef9c6b0f88898bfeaa0b3c4baa6c48b17b1ec6422fefaed",
+          "pixels": [
+            232,
+            172
+          ],
+          "decode_verified": true,
+          "nonconstant_rgb": true
+        },
+        {
+          "path": "exports/2026-12-04T15-51-21-combined-5ac7ebf358beff71/combined.png",
+          "bytes": 348859,
+          "sha256": "2e05b029cfb24492e7de9e4535cf072d79094233020fcca54a09991c56e39fad",
+          "pixels": [
+            2112,
+            476
+          ],
+          "decode_verified": true,
+          "nonconstant_rgb": true
+        },
+        {
+          "path": "fallow-carnival.png",
+          "bytes": 105502,
+          "sha256": "7e9f678155ca55360f0caa8f593474e4ee4ac6fe9d5028bf21ec46c240fad653",
+          "pixels": [
+            1059,
+            852
+          ],
+          "decode_verified": true,
+          "nonconstant_rgb": true
+        },
+        {
+          "path": "lumen-fault.png",
+          "bytes": 229524,
+          "sha256": "f703e5fbf9f947940ba125eb4d1d21a89f5b934006f4c9c4deb3a5ed69aef72a",
+          "pixels": [
+            1059,
+            852
+          ],
+          "decode_verified": true,
+          "nonconstant_rgb": true
+        },
+        {
+          "path": "small-window-tall-fit.png",
+          "bytes": 630,
+          "sha256": "942c08b7d1a2b9750e551de921db44053317ce43086c905d53379aca3ebc0466",
+          "pixels": [
+            200,
+            200
+          ],
+          "decode_verified": true,
+          "nonconstant_rgb": true
+        }
+      ],
+      "application_window_visually_reviewed": true
+    }
+  ],
+  "limits": [
+    "The five direct-pack checks are included in each main report and are not additional main checks.",
+    "The direct-pack subprocess deliberately retains its unverified external checkout label; no false source revision is supplied to it.",
+    "Actual graphical framebuffer coverage is not a proof of native playability or mechanical simulation.",
+    "Hosted workflow and exact source fixtures define the execution scope; preview artifacts do not contain an independent native-runtime receipt."
+  ]
+}

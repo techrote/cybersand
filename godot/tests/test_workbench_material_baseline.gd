@@ -17,7 +17,7 @@ func plane(extent: Vector2i) -> PackedByteArray:
 	var cells := PackedByteArray()
 	cells.resize(extent.x*extent.y*2)
 	# Every currently supported native ID, Empty, row edges and the last cell.
-	for material: int in 132:
+	for material: int in 198:
 		if material != 10: cells.encode_u16(material*2,material)
 	cells.encode_u16((extent.x-1)*2,131)
 	cells.encode_u16(extent.x*2,3)
@@ -65,7 +65,10 @@ func capture_refusals() -> void:
 	if not check(staged.has("baseline"),"complete native-value plane stages"): return
 	check(staged.baseline.cells == valid.cells and staged.baseline.cells.size() == 512*512*2,
 		"staging retains every uint16 byte, including Empty")
-	for id: int in [10,132,256,65535]:
+	for id: int in [161,186,197]:
+		check(staged.baseline.cells.decode_u16(id*2) == id,
+			"expanded native ID %d survives full uint16 staging" % id)
+	for id: int in [10,198,256,65535]:
 		var invalid := valid.duplicate(true)
 		invalid.cells.encode_u16(0,id)
 		invalid.sha256 = Generated.digest(invalid.cells)

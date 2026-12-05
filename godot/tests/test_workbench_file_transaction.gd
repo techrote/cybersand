@@ -53,6 +53,32 @@ class FaultIO extends Transaction.FileOperations:
 	func remove(path: String) -> Error:
 		return ERR_BUSY if fault == "cleanup" else super.remove(path)
 
+# Deterministic injection at the individual native attempt, not the whole
+# transaction. Run the Windows retry policy on both CI platforms without
+# sleeping or weakening any real sharing/permission-denial test.
+class RetryIO extends Transaction.FileOperations:
+	var platform := "Windows"
+	var refusals := 0
+	var refusal_message := ""
+	var attempts := 0
+	var waits: Array[int] = []
+	var staging_paths: Array[String] = []
+	var staging_hashes: Array[String] = []
+
+	func replacement_platform() -> String:
+		return platform
+
+	func wait_for_replacement_retry(delay_ms: int) -> void:
+		waits.append(delay_ms)
+
+	func replace_once(bridge: Object, source: String, target: String) -> Dictionary:
+		attempts += 1
+		staging_paths.append(source)
+		staging_hashes.append(FileAccess.get_sha256(source))
+		if attempts <= refusals:
+			return {"ok":false, "error":refusal_message}
+		return super.replace_once(bridge, source, target)
+
 var checks := 0
 var failures: Array[String] = []
 var cases: Array[Dictionary] = []
@@ -152,6 +178,39 @@ func run() -> void:
 		check(not refused.ok and refused.phase == "replace", "actual native symlink collision refuses")
 		check(FileAccess.get_file_as_string(fresh) == NEW and DirAccess.open(directory).is_link(link.get_file()), "symlink target and link preserved")
 		DirAccess.remove_absolute(link)
+	# All three transient-compatible native move errors share the same bounded
+	# policy. Persistent denial and other refusal classes must remain truthful.
+	var retry_fixtures := [
+		{"name":"windows-success-first", "platform":"Windows", "refusals":0, "message":"", "ok":true, "attempts":1, "waits":[]},
+		{"name":"windows-move-5", "platform":"Windows", "refusals":2, "message":"Atomic material baseline replacement failed (Windows error 5)", "ok":true, "attempts":3, "waits":[5,10]},
+		{"name":"windows-move-32", "platform":"Windows", "refusals":2, "message":"Atomic material baseline replacement failed (Windows error 32)", "ok":true, "attempts":3, "waits":[5,10]},
+		{"name":"windows-move-33", "platform":"Windows", "refusals":2, "message":"Atomic material baseline replacement failed (Windows error 33)", "ok":true, "attempts":3, "waits":[5,10]},
+		{"name":"windows-persistent-denial", "platform":"Windows", "refusals":99, "message":"Atomic material baseline replacement failed (Windows error 5)", "ok":false, "attempts":5, "waits":[5,10,20,40]},
+		{"name":"windows-other-move-refusal", "platform":"Windows", "refusals":99, "message":"Atomic material baseline replacement failed (Windows error 17)", "ok":false, "attempts":1, "waits":[]},
+		{"name":"windows-identity-refusal", "platform":"Windows", "refusals":99, "message":"Cannot inspect material baseline replacement identity (Windows error 5)", "ok":false, "attempts":1, "waits":[]},
+		{"name":"non-windows-no-retry", "platform":"Linux", "refusals":99, "message":"Atomic material baseline replacement failed (Windows error 5)", "ok":false, "attempts":1, "waits":[]}]
+	for fixture: Dictionary in retry_fixtures:
+		put(target, OLD)
+		var prior := FileAccess.get_sha256(target)
+		var io := RetryIO.new()
+		io.platform = fixture.platform
+		io.refusals = fixture.refusals
+		io.refusal_message = fixture.message
+		var outcome := Transaction.write_text(target, NEW, 1024, io)
+		var label: String = fixture.name
+		check(outcome.ok == fixture.ok and outcome.committed == fixture.ok, label + " truthful outcome")
+		check(io.attempts == fixture.attempts and io.waits == fixture.waits, label + " bounded attempt/wait sequence")
+		check(not io.staging_paths.is_empty() and not io.staging_hashes.is_empty(), label + " reaches exact staging boundary")
+		for index: int in io.staging_paths.size():
+			check(io.staging_paths[index] == io.staging_paths[0] and io.staging_hashes[index] == io.staging_hashes[0], label + " reuses the same closed bytes")
+		check(FileAccess.get_file_as_string(target) == (NEW if fixture.ok else OLD), label + " installs or preserves complete bytes")
+		if not fixture.ok:
+			check(FileAccess.get_sha256(target) == prior and outcome.error.contains("did not replace"), label + " preserves original hash with explicit refusal")
+		if not io.staging_paths.is_empty():
+			check(not FileAccess.file_exists(io.staging_paths[0]), label + " retires only its own staging")
+		cases.append({"kind":"injected-native-attempt", "case":label, "attempts":io.attempts,
+			"waits_ms":io.waits, "committed":outcome.committed, "before_sha256":prior,
+			"after_sha256":FileAccess.get_sha256(target), "staging_hashes":io.staging_hashes})
 	print("FILE_TRANSACTION_RESULT ", JSON.stringify({"schema":1, "checks":checks,
 		"failures":failures, "cases":cases, "platform":OS.get_name(),
 		"native_commit":"CyberDemoBridge.replace_material_baseline_file"}))

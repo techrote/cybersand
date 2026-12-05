@@ -1,0 +1,1310 @@
+{
+  "programme": "CYBERSAND-CUMULATIVE-MECHANICAL-RECONCILIATION-001",
+  "disposition": "Draft/HOLD",
+  "scope": "Three inherited GDExtension catalogue and exact physical-identity fixture corrections; no production runtime changes",
+  "substrate": "7794b15d44966b255e98065a5b36f49c29bd1f88",
+  "native_current_source": "625f3d9fdc9421049db720d60a33baa0157efcfd",
+  "native_current_runtime_sha256": "38f7c8e639495a0f82f015725339af0c1c7bd71c0cd75b8fa50320bffe65b686",
+  "native_original_manifest": {
+    "accepted_runtime_publication": false,
+    "artifact": "libcybersand_native.linux.x86_64.so",
+    "build_inputs": {
+      "third_party/native-toolchain.lock.json": "1d279b5fb4a09ae668c963dce794a3d7b7eac7d95aa88dc48fdf48189fc84414",
+      "tools/build_native_extension.sh": "6f62b57e0a8745bc5b3fccb3ece03a4caf96d1d25005475c8b664efcb608dc1c",
+      "tools/build_native_extension_windows.sh": "acf2c508f955a472d6aab27971a1124f754276417f4559fdd852b464d6761415",
+      "tools/build_pinned_godot_cpp.sh": "21bc23d818da7b80d89a7d4d9c6a113bdc035f0bab83496ec2c7410640bf58b1",
+      "tools/requirements-build.txt": "6ef2d94fd9f11d4b4e95730c9c14468c739f51f22d175212b5019edd9dbe7409",
+      "tools/toolchains/g++": "6f0fe037fbff10470be5f6861f5a1e06b9e37ea4638839ed9bc326c440ef4bd2"
+    },
+    "platform": "linux",
+    "schema": "cybersand.rapier-production.native-candidate.v1",
+    "sha256": "dc5fefc5be577ea87c5b278fca4dc38c1d144f925266be0dd40f4135fd4493d3",
+    "size": 5638264,
+    "source_commit": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+    "source_inputs": {
+      "godot/native_extension/cyber_demo_bridge.hpp": "645660f29292c0430e769099e692fdf832b8598b727c650fa30bafc533ffd6f3",
+      "godot/native_extension/cyber_native_cell_world.cpp": "da31312ff09015e13b8a3d5488d8683119163d953bc3659b0fd78e4272824468",
+      "godot/native_extension/cyber_native_cell_world.hpp": "4ca18bf4dd13727d53abcb8d928d5a1fbe1586f636970f0c9be6a1a10c1cdc79",
+      "godot/native_extension/cyber_native_paint_planner.hpp": "ebd43289791d4638619600b5c5256f86c7625a950f4fda8dc39ca7ce4c364ccd",
+      "godot/native_extension/cyber_observation_values.hpp": "47af553dafed4129aa689fef0e33214d3612148bbcb6b2c10dd6164dbcc3768f",
+      "godot/native_extension/cyber_persistent_area_continuation.hpp": "cf4016cd0ed0240522f1c80e0ebda907adff261623e78a40830bfe113afff996",
+      "godot/native_extension/cyber_persistent_area_residency.hpp": "41e36c139571bb4252f08f95152bbebc3c9a2aa5ccba229d0980055970aa6ae3",
+      "godot/native_extension/cyber_prepared_level_payload.hpp": "bb414a0f5d2b6272dec3c9f386cee99eb70e1c2f1b5ce74b23fd5953f06c1b5a",
+      "godot/native_extension/cyber_prepared_liquid_world.hpp": "ba8c7f96eb5e7cbb85181ac29fbc115544aad2269b4e06001196f26bfccf5e06",
+      "godot/native_extension/cyber_world_generator.cpp": "7c0570357f3f3a191c131b076ae914980250644ebe8cd017dfed9c57fd2676bd",
+      "godot/native_extension/cyber_world_generator.hpp": "8be2561cb5e81dee79b55fbe6431f3f50fca1ba89e4ec693fe12f4bed71e0822",
+      "godot/native_extension/generation_grammar_adapter.inc": "363255bf521f90435b620052ee8be288da5cefc4e7afe18f6871512949716b53",
+      "godot/native_extension/generation_grammar_inspection.inc": "5557ce1ef75f72862315ea69a196fd8c8449b7a6c9748e9bf57ee42dbfd3664c",
+      "godot/native_extension/generation_planes_adapter.inc": "f4b2eeba64b57140fb8e9f4f1ca5830cb12fc19b27c2b60367d65d51ff0e4d6b",
+      "godot/native_extension/generation_planes_inspection.inc": "299e87cf74bac6a4ace81e78e8ee052d4be8487f34be2e4c419680a07f9b0f72",
+      "godot/native_extension/generation_planes_methods.inc": "fcbffa284c0d2955bfcbf4ec40961f4ac4432400803470fa6f5f2984df6bf051",
+      "godot/native_extension/generation_workbench_inspection.inc": "13efa68f55fe2273ecf07a041ffcd5b4a274f808c9cb8f18fd260c4302c4e3cf",
+      "godot/native_extension/generation_workbench_methods.inc": "a7b74a41d6282777bd77220e6480258720dfde698938d3bef75d68a2841ae0d8",
+      "godot/native_extension/material_audition_adapter.inc": "9d4ea2d66d8ebfaa96933ace0709d0748335de7370801150e13f447f81b3a116",
+      "godot/native_extension/material_baseline_file.cpp": "03d7793bddc38414bca87d01f55d6c8d87553d49582bae547aef9bc6bbfd0873",
+      "godot/native_extension/material_baseline_file.hpp": "414558d0ebbdc73fcc43e216dd497a91d47ba142ef008cf7bbdd3352825a829f",
+      "godot/native_extension/material_lab_inspection.inc": "f02556482a21a8bf989be500a4f41e77144baf152b8fc9cb018db60fbdde67b4",
+      "godot/native_extension/persistent_area_storage.cpp": "4418669d1e82b5bb3cd8d0fbe075a5cf474acef3c37253d775976b3e6d2fa5e3",
+      "godot/native_extension/persistent_area_storage.hpp": "004bbd028c7a9f298f0f322111830977fbd5f3875e5011bffc1d74d178a9e0a8",
+      "godot/native_extension/pressure_optimization_inspection.inc": "d1d3044c05a50cddcae90fc96f46a3e04656e0ce034f650de50ecd431dc66b67",
+      "godot/native_extension/register_types.cpp": "95710dfa5e9dafd891dd4bc85b979a5f4062d665fee466bcda8d8fbcd78fc791",
+      "godot/native_extension/water_spray_coupling.inc": "2e8679b597b4b85bfdca3a707016f9a4e3e35b8ce7e8f06e7f32755b9d80d60b",
+      "godot/native_extension/workbench_granular_coupling.inc": "d6955d4bfafda0f3977aeaec87e4586ecea16b6b161b2e8a76dd137910d5beb6",
+      "godot/native_extension/workbench_retained_setup.hpp": "801fd58a1560a57cd5d14383ee69b8d243d8245719f786806f196a5ec06edb36",
+      "native/include/cybersand/ballistic_water.hpp": "a278129b53d3fe5d67f8fcfc73af6b40d5603fbdda32ddacef27a9460ae2d534",
+      "native/include/cybersand/bounded_ordered_index.hpp": "79105fd5fe6f3a7f1bda463984aec01b2d067400957c60f88e38db86cc180147",
+      "native/include/cybersand/c_api.h": "2b92b5b79176ffc92d9d7e67f0ee087cd7200586d9024caa4e8dc46b0b600b45",
+      "native/include/cybersand/default_demo_recipe.hpp": "1ca54bd4939c2e7e458279fbd928c700cf835be5f72772472f7f01e911c69df4",
+      "native/include/cybersand/demo_snapshot.hpp": "d0110a269002fcc001619bb363c9ca83ec36de4e45517eebe525f40a46ffbc8d",
+      "native/include/cybersand/generation_fields.hpp": "e405c49a96e912ce07535c57fc42467849384eddb43d405718bbefa98356da79",
+      "native/include/cybersand/generation_grammar.hpp": "c44524b7523b93f403fb5e8cf751040197e7689850c980fe21bb9dd8a8c922a0",
+      "native/include/cybersand/generation_numeric.hpp": "231fd8547985397103388d863297009aee8df944d3be453e6a88ca24ee18bb3a",
+      "native/include/cybersand/generation_planes.hpp": "b0a2cf2c045664cff32818f0e3a6a36b64e95a61d52923091fe1201673968947",
+      "native/include/cybersand/generation_spatial.hpp": "8e02a001775915dc8d8fe9b79c0a1ffb65b51989ffd424a7b847d741a49065e2",
+      "native/include/cybersand/generation_typed_fields.hpp": "012dc286192086b134b1b0e21811aac25ca4cb62b20fd742895698c90d13f151",
+      "native/include/cybersand/granular_contact_response.hpp": "32877bbd6fc7eb85feabab5452250f4a318388cd7b5e7a64b93576123c7caedb",
+      "native/include/cybersand/inertial_cellular.hpp": "826af4e7b9c8d3d2ba0f7d7a6be98e4bbb7575bc12525fc6e7818f499a6c44f8",
+      "native/include/cybersand/interaction_policy.hpp": "d959a2ef74afee0f9c2f794ef5ee5362f1d8cfe6fc86a733acf2a17fec54d5ff",
+      "native/include/cybersand/interaction_rules.hpp": "aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5",
+      "native/include/cybersand/liquid_comparison.hpp": "9212e0833cd5d2ff07ec37584a1579440991e87bcba7ee4aae88e4fc798e3105",
+      "native/include/cybersand/liquid_construction_refusal.hpp": "542db1338fc6bb86abf8d7b5c9eda664a4f172e19c99c94c9ee0da737d9f0c61",
+      "native/include/cybersand/liquid_policy_catalogue.hpp": "ec9153f5cf921d2834116831908e9feb16148695aa433a21b0e62a0981072303",
+      "native/include/cybersand/liquid_run_receipt.hpp": "0279b397afef4363122e67ffe3f4f543559b60d140232f7e188722c23498ac5c",
+      "native/include/cybersand/liquid_run_receipt_native_capture.hpp": "2c67c60aacb4ed160d69deef995f4d628fdc1714cdaadfadda80492b035901c2",
+      "native/include/cybersand/liquid_solver_policy.hpp": "c1f2e6b19ad57313eb1c5dd1a4ad56501140d4574f15b26463b4fb513a53827e",
+      "native/include/cybersand/material.hpp": "3e40f970e3205853a43643b4163041935ccd64d8a018d35a7473c3f95a1d0375",
+      "native/include/cybersand/material_appearance.hpp": "512ae47aeb6e4d3d88d9e5388c6954ae1150cc1ebdfd5bef01483984da9fb0a0",
+      "native/include/cybersand/material_audition.hpp": "eae75d534293370f48212052ff0e36c397f29a983616652cf218235d9d4b9ff4",
+      "native/include/cybersand/material_baseline.hpp": "f30727779d12bdcf7dd00f7fb7dc126b2c4d69ad9f289e3c94d4cf65398bc345",
+      "native/include/cybersand/material_capabilities.hpp": "564c15e56a7bbed737d5a495e24d311e3522bd57bcdff9a2d2752500532492c8",
+      "native/include/cybersand/material_rules.hpp": "175b44abd8585b909cb1a85f31b0ba810cf2f7050898bf8b6006a8cc17577362",
+      "native/include/cybersand/paint_fill_planner.hpp": "ea2296d9cc3bfb57c506af4abcccef57bd92447e24ff4aa72aed33f1cf0f7cd1",
+      "native/include/cybersand/persistent_area_continuation.hpp": "a20d29b7dfb9c33d7b050e875ba5f6a25c7aabcedbf8658b512cf14e7d82e043",
+      "native/include/cybersand/physics_diagnostics.hpp": "f027346b04b12ca67a1d38d1e772ff3992ab0a1807f710ca4b709631dac7f0e4",
+      "native/include/cybersand/precision_storage.hpp": "7b7bbdfa6ac5618665b22cf619bbba64c03caeea997a24c94ebdff9902dd4266",
+      "native/include/cybersand/prepared_setup_identity.hpp": "c923cf352014e143abca6ce8837e536edf3b9d69ea444a6cef805ddc8ea034ee",
+      "native/include/cybersand/prepared_world.hpp": "bf1fb2f551c54ab8818dcc6bb4486c0ecbf5997b98debd3b964e899bc159b8f2",
+      "native/include/cybersand/pressure_flow.hpp": "a01e3a6f8f95d52f6e370edacb29cc7408f5dc151b280acf7ad241b46e49627d",
+      "native/include/cybersand/pressure_optimization.hpp": "4ecc1609b07fd4ecbd50c752e11d8722c3353e3e6bbc17097c7a59967d9b6d33",
+      "native/include/cybersand/pressure_setup_capacity.hpp": "8461ef15f8603a39ae1c45d9a983370131f90c28f646173d03927cc3689c0239",
+      "native/include/cybersand/quantity_ledger.hpp": "d8c6463c7cea7193e8257115f6eddee911cc85467d5f2ab9be830f6ee7756a79",
+      "native/include/cybersand/render_snapshot.hpp": "2b7cefd96ab65aced44d117682ca560f5530bf02fdb6ef4e21150c6ef9a456fb",
+      "native/include/cybersand/scheduler_geometry.hpp": "69ad265aa5cb9823131b46c533a511c71fe089c2f2e3cae3d9950086f6f51460",
+      "native/include/cybersand/settled_discovery.hpp": "e98d772de9ed42397da48b30dc20cd8527ef1100a71757cf0b8a0a6811b150c3",
+      "native/include/cybersand/settled_regions.hpp": "05577c38da9e7fa6f2bbf1e6d589ee104dba71a840974843ff582326900493a1",
+      "native/include/cybersand/settled_world_discovery.hpp": "ab71dc2e0e13b0cc580ba3ce981a321f36b7b83d7904dd899f8746fd0e8d7138",
+      "native/include/cybersand/sha256.hpp": "0dd46c3dd8d3222c659b6b602e0c798f3c22afc034a7f1587d6ca7bcb5b1fcf7",
+      "native/include/cybersand/soliding_lifecycle.hpp": "044335712b4bfcec62a239a57092f11bc5598cc1b9a2427ef0ddbaf1d1d214cd",
+      "native/include/cybersand/transport_policy.hpp": "5943ae6a9479813768d1a62f54895e468288fc19ccb9c2f4b29f4a13aa41dd29",
+      "native/include/cybersand/water_cellular_yield.hpp": "64166e69983a5373a5d61539126e813d7797a69b61abd2d314f723bedd4fdd85",
+      "native/include/cybersand/water_experiment_policy.hpp": "60b6ef5e611ba39eb0d6220115eb2f0662bc58e02b56c0966a239e30ad57dfaf",
+      "native/include/cybersand/water_normalization.hpp": "5f33817ee4b1600e8d16efb861b5a532222c8b8f95c05e05333c371518158d49",
+      "native/include/cybersand/wave_flow.hpp": "4166f4622ce64ced588afc7bac8e4c6c52aa68134d4bc983e28a8cd56341200b",
+      "native/include/cybersand/workbench_authoring_patch.hpp": "ac2b359e9b4daba1d6ef57fa65e813475d247dddb49cc634b0104262f0517314",
+      "native/include/cybersand/world.hpp": "e14e094d556d3cf04e1dead54cea856297b0c8a36c6b5867d7f6049c2338b16d",
+      "native/include/cybersand/world_generation.hpp": "48df4a3434ea9253527c8df3a315c5b52909aedc7ca95d2c827d63ba3c4d8d4d",
+      "native/src/c_api.cpp": "b5be05c36810bbb08268e81d1ecd093dd5970288a51346dd36ba3c6048dc1344",
+      "native/src/generation_architecture_classic.inc": "ae2ce0a5540619d3d81dfb6f6d075d11c13822d36d8e2848047adcf238937c6a",
+      "native/src/generation_architecture_megablock.inc": "d623a38d484c6b4a6d252c3404854a58f8297dfb7d5878bd226b5ac8b68da8b8",
+      "native/src/generation_architecture_metabolist.inc": "82c8431eb007ff864b8b56408d63f7ec42afb2f02728f756b7e5d7aab5cf2101",
+      "native/src/generation_architecture_modules.inc": "3bab22d7ab5430d083991c6dcfdafc2ae74fff64f57b042ccd04c4f4ba6fb732",
+      "native/src/generation_architecture_rosework.inc": "9782c6c9b5e7f90a74f0282c467c2206c50ceac93211d5f34435665dd8ea3823",
+      "native/src/generation_fields.cpp": "0f4139421792d9e17c069b542620356a2978a09f7254bc4f11c1b725729a4df3",
+      "native/src/generation_grammar.cpp": "9c0367c885f1107c00cc143334c57b49617bb7b0e7a02f5373fdd4d4bdf40453",
+      "native/src/generation_interlaced_viaduct.inc": "b5e48c47fced9c916b62334ba8805d5a3f291900d17d58f0c1c1c6c68c001986",
+      "native/src/generation_interlock_brutalism.inc": "83ef2033d7ac84f77a16aae871c23144f841836f46210a0402c51f1c655cec03",
+      "native/src/generation_megablock_programme.hpp": "578100da73227831b1da418bed63ef6e4931565cd56cc04971926aa73b3cb369",
+      "native/src/generation_planes.cpp": "fde22fa3495dacefc779a6187dd954289c9e0fc4c5ba83036a036f42d537a7cb",
+      "native/src/generation_spatial.cpp": "8f99e577b7bec07142daf7c0e273146991528cdc3a13e6bf2301f14a7f049961",
+      "native/src/generation_suspended_arcology.inc": "e4210a8e9401621c8aa12c2781218dc77842dcaa4d50afcf05ca0b72aed12258",
+      "native/src/generation_typed_fields.cpp": "c3d2c2767cd0a10af967e8c975f11cbad9761e2b819d013fc5f7cf91bd832f5d",
+      "native/src/material_rules.cpp": "94928fa8f16010efaa3326750a3e951101e6905f3eafe8f99c0935ab33f0de8d",
+      "native/src/persistent_worker_pool.hpp": "ec16a2b99c478444cdf3577cc7e18bafe9498a24e543ab401ead3c811119ea8c",
+      "native/src/render_snapshot.cpp": "3239c4379f556f3a1e602d109b975e7d5522c3038dc7c9580e89a800c15f2f3c",
+      "native/src/render_snapshot_internal.hpp": "c36e3b4f41db0f4ac96788a74f66b92407690dccc8609951428ec7b54c292998",
+      "native/src/scheduler_geometry.cpp": "6ddfd5c5601a63edbcc1a8c430dcfe6332cbe54109c6b1d3763f933a6be38764",
+      "native/src/settled_world_discovery.cpp": "5f56ab11ac22eb6af105f52a3abca4ef91a0db1d0046855793123fa941e728b6",
+      "native/src/world.cpp": "9cdc78a8f14122c68f1d0357d75bf9b40dcb62c9ca563b6f33de2f5a0ddbda10",
+      "native/src/world_ballistic.inc": "081e0a2e9454658326ed847e7c87e8042b38839835c32b2cd0038855b59548dc",
+      "native/src/world_generation.cpp": "9d9d6e672f689b5824ab8869232070aa2bef61cd8c42869cc41430bc2f67cb52",
+      "native/src/world_inertial.inc": "51fa78b33df7ea5e7e468c670b348ae24a19fd41905e2e78d9e841fa99af1491",
+      "native/src/world_material_audition.inc": "d9651d0d651c0b4272be4530303e2cec13478438ae241c170c5a19d2cecfb2fd",
+      "native/src/world_pressure.inc": "70c617cea5556bb6121aba3b09af37ee7774fb6c08719dcf60b7042b72566817",
+      "native/src/world_pressure_cache.inc": "9a90d1cae841fbb151658c4ed130d3f7b7fdb2bc883d2d2bfec54715476511b7",
+      "native/src/world_pressure_cache_state.inc": "cf516d4d6d3363563c2273e29ee0ef2525654cf552031c74efb923ed4ac062b3",
+      "native/src/world_pressure_column_failure.inc": "103cd884f1fd1ed6ca279be47aa6b8ba9f848f1c1205c632fa176c02e182a268",
+      "native/src/world_pressure_gas_cache.inc": "a93ee3fbd9911a4eba673ce3f5af573f8df8c66fe7f0dce7053921ebd22b4962",
+      "native/src/world_pressure_state.inc": "e7444b96c7e03cbd83b352707e55d999fb939859b41783f5bf51bb40b4d2caa2",
+      "native/src/world_quantity.inc": "4ff7dd56d93d389cb3451dae82619edf0934d2bed5703ce673e1a5d95310d489",
+      "native/src/world_wave.inc": "9993b94ef76fcbab33dd332952b009fda29fdb3b7ae4ba6712aab1672f071585"
+    },
+    "source_tree": "71e439cc1d3389568d8b5eddf1b2ee4d5fc63709",
+    "toolchain": {
+      "compiler": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "godot_cpp_commit": "101ae38034304346a46ea9ea84ae156d3e860496",
+      "godot_cpp_library_sha256": "bc5f860471475c745ebad2b45988607a15c9a35c6996b0f08fea37570e6ef666",
+      "platform": "linux",
+      "scons": "4.10.1",
+      "toolchain_drift": false,
+      "windows_toolchain_archive_sha256": null
+    }
+  },
+  "file_sha256": {
+    "godot/tests/test_building_material_integration.gd": "2d39a16ee8512100ed80f9aead9272cf2cca451c10bd18a99b491f1ece943577",
+    "godot/tests/test_deepworks.gd": "eb75e1da0bb99523c28237346b30ea8f5c29464dfb0b5aec28d41f8fc657ec27",
+    "godot/tests/test_liquid_default_demo_preparation.gd": "112a733ba93ed81e8b3005ca71bb78a8be211175b45649a7eadfa5de64d922d7",
+    "godot/tests/helpers/capture_default_demo_policy_domain.gd": "ff48d779af88254a31bdc6178ed7ae287e2ab658027c83bf33b38407dbe2c968",
+    "godot/tests/fixtures/lcb/default-desktop-demo-material-renaissance.json": "d59877e5a021301647eeb7ddac014e45fc3134f28b24f2626450935b26ab2ecb",
+    "godot/tests/fixtures/lcb/default-desktop-demo-legacy.json": "c557604e68790f289633b6b8a0d496ed5d5a084f451f2ca1143528da595dcb4d",
+    "godot/tests/fixtures/lcb/default-desktop-demo-water-in-capability.json": "414daaabb8a193d325e4ab19533fabf29dd28fd2c76643e33b05ec622f7ab4c7"
+  },
+  "historical_campaign": "https://github.com/techrote/cybersand/actions/runs/47248456804",
+  "historical_failures_retained": [
+    {
+      "job": 144761308495,
+      "case": "test_building_material_integration",
+      "summary": "test_building_material_integration failed; elapsed=1.772s; exit=1; log=build/godot-regressions/shard-23/test_building_material_integration.log; snapshot=None",
+      "errors": [
+        "ERROR: BUILDING_MATERIAL_INTEGRATION: complete material catalogue boundary changed",
+        "ERROR: BUILDING_MATERIAL_INTEGRATION: MicroScenario evidence advertises the old material catalogue",
+        "ERROR: BUILDING_MATERIAL_INTEGRATION: save metadata accepted invalid selected material 161",
+        "ERROR: BUILDING_MATERIAL_INTEGRATION: native import accepts material 161",
+        "ERROR: BUILDING_MATERIAL_INTEGRATION: rejected import mutated the active level",
+        "ERROR: BUILDING_MATERIAL_INTEGRATION: rejected import mutated the active level",
+        "ERROR: BUILDING_MATERIAL_INTEGRATION: rejected constructor mutated the active level",
+        "ERROR: BUILDING_MATERIAL_INTEGRATION: rejected constructor mutated the active level",
+        "ERROR: BUILDING_MATERIAL_INTEGRATION: native constructor accepts material 161",
+        "ERROR: BUILDING_MATERIAL_INTEGRATION: rejected constructor mutated the active level",
+        "ERROR: BUILDING_MATERIAL_INTEGRATION: rejected constructor mutated the active level",
+        "ERROR: BUILDING_MATERIAL_INTEGRATION: rejected constructor mutated the active level",
+        "ERROR: BUILDING_MATERIAL_INTEGRATION: native diagnostic count extent differs from catalogue",
+        "ERROR: BUILDING_MATERIAL_INTEGRATION: diagnostics accept invalid or narrowing-wrapped ID 161",
+        "ERROR: BUILDING_MATERIAL_INTEGRATION: invalid diagnostic material changed stored cells",
+        "ERROR: BUILDING_MATERIAL_INTEGRATION: face histogram has the wrong catalogue stride",
+        "ERROR: BUILDING_MATERIAL_INTEGRATION: fallback diagnostic histogram does not cover the building catalogue"
+      ]
+    },
+    {
+      "job": 144761310151,
+      "case": "test_deepworks",
+      "summary": "test_deepworks failed; elapsed=1.306s; exit=1; log=build/godot-regressions/shard-29/test_deepworks.log; snapshot=None",
+      "errors": [
+        "ERROR: Rejected programme preserves installed world",
+        "ERROR: Rejected programme preserves installed world",
+        "ERROR: Rejected programme preserves installed world",
+        "ERROR: Rejected programme preserves installed world",
+        "ERROR: Rejected programme preserves installed world",
+        "ERROR: Rejected programme preserves installed world",
+        "ERROR: Rejected programme preserves installed world",
+        "ERROR: Rejected programme preserves installed world",
+        "ERROR: Rejected programme preserves installed world",
+        "ERROR: Rejected programme preserves installed world",
+        "ERROR: Rejected programme preserves installed world",
+        "ERROR: Rejected programme preserves installed world",
+        "ERROR: Rejected programme preserves installed world",
+        "ERROR: Rejected programme preserves installed world",
+        "ERROR: Rejected programme preserves installed world",
+        "ERROR: Rejected programme preserves installed world",
+        "ERROR: Rejected programme preserves installed world",
+        "ERROR: Rejected programme preserves installed world",
+        "ERROR: Rejected programme preserves installed world",
+        "ERROR: All invalid programmes leave native generation intact"
+      ]
+    },
+    {
+      "job": 144761310731,
+      "case": "test_liquid_default_demo_preparation",
+      "summary": "test_liquid_default_demo_preparation failed; elapsed=0.265s; exit=1; log=build/godot-regressions/shard-33/test_liquid_default_demo_preparation.log; snapshot=None",
+      "errors": [
+        "ERROR: LIQUID_DEFAULT_DEMO_PREPARATION: actual policy/capability/hash-version selects one separately frozen default namespace"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "case": "test_building_material_integration",
+      "scope": "original",
+      "status": "FAIL",
+      "exit_code": 1,
+      "sha256": "84248b4a6b48f48b987bf83f6d80f6a86bf479f8c67c545fee753ec460dd6709",
+      "output": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\nERROR: BUILDING_MATERIAL_INTEGRATION: complete material catalogue boundary changed\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _expect (/tmp/cybersand-cmr001/godot/tests/test_building_material_integration.gd:25)\n       [1] _test_metadata (/tmp/cybersand-cmr001/godot/tests/test_building_material_integration.gd:51)\n       [2] _run (/tmp/cybersand-cmr001/godot/tests/test_building_material_integration.gd:40)\nERROR: BUILDING_MATERIAL_INTEGRATION: MicroScenario evidence advertises the old material catalogue\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _expect (/tmp/cybersand-cmr001/godot/tests/test_building_material_integration.gd:25)\n       [1] _test_metadata (/tmp/cybersand-cmr001/godot/tests/test_building_material_integration.gd:52)\n       [2] _run (/tmp/cybersand-cmr001/godot/tests/test_building_material_integration.gd:40)\nERROR: BUILDING_MATERIAL_INTEGRATION: save metadata accepted invalid selected material 161\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _expect (/tmp/cybersand-cmr001/godot/tests/test_building_material_integration.gd:25)\n       [1] _test_metadata (/tmp/cybersand-cmr001/godot/tests/test_building_material_integration.gd:61)\n       [2] _run (/tmp/cybersand-cmr001/godot/tests/test_building_material_integration.gd:40)\nERROR: BUILDING_MATERIAL_INTEGRATION: native import accepts material 161\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _expect (/tmp/cybersand-cmr001/godot/tests/test_building_material_integration.gd:25)\n       [1] _test_native_construction_and_save (/tmp/cybersand-cmr001/godot/tests/test_building_material_integration.gd:97)\n       [2] _run (/tmp/cybersand-cmr001/godot/tests/test_building_material_integration.gd:41)\nERROR: BUILDING_MATERIAL_INTEGRATION: rejected import mutated the active level\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _expect (/tmp/cybersand-cmr001/godot/tests/test_building_material_integration.gd:25)\n       [1] _test_native_construction_and_save (/tmp/cybersand-cmr001/godot/tests/test_building_material_integration.gd:98)\n       [2] _run (/tmp/cybersand-cmr001/godot/tests/test_building_material_integration.gd:41)\nERROR: BUILDING_MATERIAL_INTEGRATION: rejected import mutated the active level\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _expect (/tmp/cybersand-cmr001/godot/tests/test_building_material_integration.gd:25)\n       [1] _test_native_construction_and_save (/tmp/cybersand-cmr001/godot/tests/test_building_material_integration.gd:98)\n       [2] _run (/tmp/cybersand-cmr001/godot/tests/test_building_material_integration.gd:41)\nERROR: BUILDING_MATERIAL_INTEGRATION: rejected constructor mutated the active level\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _expect (/tmp/cybersand-cmr001/godot/tests/test_building_material_integration.gd:25)\n       [1] _test_native_construction_and_save (/tmp/cybersand-cmr001/godot/tests/test_building_material_integration.gd:102)\n       [2] _run (/tmp/cybersand-cmr001/godot/tests/test_building_material_integration.gd:41)\nERROR: BUILDING_MATERIAL_INTEGRATION: rejected constructor mutated the active level\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _expect (/tmp/cybersand-cmr001/godot/tests/test_building_material_integration.gd:25)\n       [1] _test_native_construction_and_save (/tmp/cybersand-cmr001/godot/tests/test_building_material_integration.gd:102)\n       [2] _run (/tmp/cybersand-cmr001/godot/tests/test_building_material_integration.gd:41)\nERROR: BUILDING_MATERIAL_INTEGRATION: native constructor accepts material 161\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _expect (/tmp/cybersand-cmr001/godot/tests/test_building_material_integration.gd:25)\n       [1] _test_native_construction_and_save (/tmp/cybersand-cmr001/godot/tests/test_building_material_integration.gd:100)\n       [2] _run (/tmp/cybersand-cmr001/godot/tests/test_building_material_integration.gd:41)\nERROR: BUILDING_MATERIAL_INTEGRATION: rejected constructor mutated the active level\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _expect (/tmp/cybersand-cmr001/godot/tests/test_building_material_integration.gd:25)\n       [1] _test_native_construction_and_save (/tmp/cybersand-cmr001/godot/tests/test_building_material_integration.gd:102)\n       [2] _run (/tmp/cybersand-cmr001/godot/tests/test_building_material_integration.gd:41)\nERROR: BUILDING_MATERIAL_INTEGRATION: rejected constructor mutated the active level\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _expect (/tmp/cybersand-cmr001/godot/tests/test_building_material_integration.gd:25)\n       [1] _test_native_construction_and_save (/tmp/cybersand-cmr001/godot/tests/test_building_material_integration.gd:102)\n       [2] _run (/tmp/cybersand-cmr001/godot/tests/test_building_material_integration.gd:41)\nERROR: BUILDING_MATERIAL_INTEGRATION: rejected constructor mutated the active level\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _expect (/tmp/cybersand-cmr001/godot/tests/test_building_material_integration.gd:25)\n       [1] _test_native_construction_and_save (/tmp/cybersand-cmr001/godot/tests/test_building_material_integration.gd:102)\n       [2] _run (/tmp/cybersand-cmr001/godot/tests/test_building_material_integration.gd:41)\nERROR: BUILDING_MATERIAL_INTEGRATION: native diagnostic count extent differs from catalogue\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _expect (/tmp/cybersand-cmr001/godot/tests/test_building_material_integration.gd:25)\n       [1] _test_diagnostics (/tmp/cybersand-cmr001/godot/tests/test_building_material_integration.gd:112)\n       [2] _run (/tmp/cybersand-cmr001/godot/tests/test_building_material_integration.gd:42)\nERROR: BUILDING_MATERIAL_INTEGRATION: diagnostics accept invalid or narrowing-wrapped ID 161\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _expect (/tmp/cybersand-cmr001/godot/tests/test_building_material_integration.gd:25)\n       [1] _test_diagnostics (/tmp/cybersand-cmr001/godot/tests/test_building_material_integration.gd:117)\n       [2] _run (/tmp/cybersand-cmr001/godot/tests/test_building_material_integration.gd:42)\nERROR: BUILDING_MATERIAL_INTEGRATION: invalid diagnostic material changed stored cells\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _expect (/tmp/cybersand-cmr001/godot/tests/test_building_material_integration.gd:25)\n       [1] _test_diagnostics (/tmp/cybersand-cmr001/godot/tests/test_building_material_integration.gd:119)\n       [2] _run (/tmp/cybersand-cmr001/godot/tests/test_building_material_integration.gd:42)\nERROR: BUILDING_MATERIAL_INTEGRATION: face histogram has the wrong catalogue stride\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _expect (/tmp/cybersand-cmr001/godot/tests/test_building_material_integration.gd:25)\n       [1] _test_diagnostics (/tmp/cybersand-cmr001/godot/tests/test_building_material_integration.gd:136)\n       [2] _run (/tmp/cybersand-cmr001/godot/tests/test_building_material_integration.gd:42)\nERROR: BUILDING_MATERIAL_INTEGRATION: fallback diagnostic histogram does not cover the building catalogue\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _expect (/tmp/cybersand-cmr001/godot/tests/test_building_material_integration.gd:25)\n       [1] _test_fallback_and_tools (/tmp/cybersand-cmr001/godot/tests/test_building_material_integration.gd:151)\n       [2] _run (/tmp/cybersand-cmr001/godot/tests/test_building_material_integration.gd:43)\nBUILDING_MATERIAL_INTEGRATION: 515 assertions; 17 failures\n"
+    },
+    {
+      "case": "test_building_material_integration",
+      "scope": "corrected",
+      "status": "PASS",
+      "exit_code": 0,
+      "sha256": "c4ef1a2a14adae2a4b42b78d9ab5b61f5f7bf27c6fceb6cdffd4f28c832b8c80",
+      "output": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\nBUILDING_MATERIAL_INTEGRATION: 1390 assertions; 0 failures\n"
+    },
+    {
+      "case": "test_deepworks",
+      "scope": "original",
+      "status": "FAIL",
+      "exit_code": 1,
+      "sha256": "5f6aab5c8124b4ac6bf0a8880c8d4465b6cba8048bb7fff04b625bebfd5b751e",
+      "output": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\nDeepworks play: records=2895 writes=3164250 occupancy=[21433, 23555, 24946, 22313, 24171, 21645, 22960, 21094, 22949, 22045, 21686, 23604, 22274, 22896, 23069, 24874]\nDeepworks scripted: records=2174 writes=758675 occupancy=[13327, 15330, 14647, 14823, 13906, 13708, 13647, 14402, 13576, 14060, 13996, 13538, 13860, 13266, 14140, 14245]\nDeepworks effects: records=150 writes=4722 occupancy=[290, 290, 293, 293, 290, 290, 290, 290, 290, 293, 293, 290, 290, 293, 290, 293]\nDeepworks background: records=2391 writes=3232791 occupancy=[65025, 65280, 65280, 65025, 65280, 65536, 65536, 65280, 65280, 65536, 65536, 65280, 65025, 65280, 65280, 65025]\nERROR: Invalid programme rejected: { \"material\": 161 }\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _expect (/tmp/cybersand-cmr001/godot/tests/test_deepworks.gd:148)\n       [1] _run (/tmp/cybersand-cmr001/godot/tests/test_deepworks.gd:79)\nERROR: Rejected programme preserves installed world\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _expect (/tmp/cybersand-cmr001/godot/tests/test_deepworks.gd:148)\n       [1] _run (/tmp/cybersand-cmr001/godot/tests/test_deepworks.gd:80)\nERROR: Rejected programme preserves installed world\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _expect (/tmp/cybersand-cmr001/godot/tests/test_deepworks.gd:148)\n       [1] _run (/tmp/cybersand-cmr001/godot/tests/test_deepworks.gd:80)\nERROR: Rejected programme preserves installed world\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _expect (/tmp/cybersand-cmr001/godot/tests/test_deepworks.gd:148)\n       [1] _run (/tmp/cybersand-cmr001/godot/tests/test_deepworks.gd:80)\nERROR: Rejected programme preserves installed world\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _expect (/tmp/cybersand-cmr001/godot/tests/test_deepworks.gd:148)\n       [1] _run (/tmp/cybersand-cmr001/godot/tests/test_deepworks.gd:80)\nERROR: Rejected programme preserves installed world\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _expect (/tmp/cybersand-cmr001/godot/tests/test_deepworks.gd:148)\n       [1] _run (/tmp/cybersand-cmr001/godot/tests/test_deepworks.gd:80)\nERROR: Rejected programme preserves installed world\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _expect (/tmp/cybersand-cmr001/godot/tests/test_deepworks.gd:148)\n       [1] _run (/tmp/cybersand-cmr001/godot/tests/test_deepworks.gd:80)\nERROR: Rejected programme preserves installed world\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _expect (/tmp/cybersand-cmr001/godot/tests/test_deepworks.gd:148)\n       [1] _run (/tmp/cybersand-cmr001/godot/tests/test_deepworks.gd:80)\nERROR: Rejected programme preserves installed world\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _expect (/tmp/cybersand-cmr001/godot/tests/test_deepworks.gd:148)\n       [1] _run (/tmp/cybersand-cmr001/godot/tests/test_deepworks.gd:80)\nERROR: Rejected programme preserves installed world\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _expect (/tmp/cybersand-cmr001/godot/tests/test_deepworks.gd:148)\n       [1] _run (/tmp/cybersand-cmr001/godot/tests/test_deepworks.gd:80)\nERROR: Rejected programme preserves installed world\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _expect (/tmp/cybersand-cmr001/godot/tests/test_deepworks.gd:148)\n       [1] _run (/tmp/cybersand-cmr001/godot/tests/test_deepworks.gd:80)\nERROR: Rejected programme preserves installed world\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _expect (/tmp/cybersand-cmr001/godot/tests/test_deepworks.gd:148)\n       [1] _run (/tmp/cybersand-cmr001/godot/tests/test_deepworks.gd:80)\nERROR: Rejected programme preserves installed world\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _expect (/tmp/cybersand-cmr001/godot/tests/test_deepworks.gd:148)\n       [1] _run (/tmp/cybersand-cmr001/godot/tests/test_deepworks.gd:80)\nERROR: Rejected programme preserves installed world\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _expect (/tmp/cybersand-cmr001/godot/tests/test_deepworks.gd:148)\n       [1] _run (/tmp/cybersand-cmr001/godot/tests/test_deepworks.gd:80)\nERROR: Rejected programme preserves installed world\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _expect (/tmp/cybersand-cmr001/godot/tests/test_deepworks.gd:148)\n       [1] _run (/tmp/cybersand-cmr001/godot/tests/test_deepworks.gd:80)\nERROR: Rejected programme preserves installed world\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _expect (/tmp/cybersand-cmr001/godot/tests/test_deepworks.gd:148)\n       [1] _run (/tmp/cybersand-cmr001/godot/tests/test_deepworks.gd:80)\nERROR: Rejected programme preserves installed world\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _expect (/tmp/cybersand-cmr001/godot/tests/test_deepworks.gd:148)\n       [1] _run (/tmp/cybersand-cmr001/godot/tests/test_deepworks.gd:80)\nERROR: Rejected programme preserves installed world\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _expect (/tmp/cybersand-cmr001/godot/tests/test_deepworks.gd:148)\n       [1] _run (/tmp/cybersand-cmr001/godot/tests/test_deepworks.gd:80)\nERROR: Rejected programme preserves installed world\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _expect (/tmp/cybersand-cmr001/godot/tests/test_deepworks.gd:148)\n       [1] _run (/tmp/cybersand-cmr001/godot/tests/test_deepworks.gd:80)\nERROR: Rejected programme preserves installed world\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _expect (/tmp/cybersand-cmr001/godot/tests/test_deepworks.gd:148)\n       [1] _run (/tmp/cybersand-cmr001/godot/tests/test_deepworks.gd:80)\nERROR: Rejected programme preserves installed world\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _expect (/tmp/cybersand-cmr001/godot/tests/test_deepworks.gd:148)\n       [1] _run (/tmp/cybersand-cmr001/godot/tests/test_deepworks.gd:80)\nERROR: Rejected programme preserves installed world\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _expect (/tmp/cybersand-cmr001/godot/tests/test_deepworks.gd:148)\n       [1] _run (/tmp/cybersand-cmr001/godot/tests/test_deepworks.gd:80)\nERROR: All invalid programmes leave native generation intact\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _expect (/tmp/cybersand-cmr001/godot/tests/test_deepworks.gd:148)\n       [1] _run (/tmp/cybersand-cmr001/godot/tests/test_deepworks.gd:95)\nDeepworks map and programme: 304 assertions, 23 failures\n"
+    },
+    {
+      "case": "test_deepworks",
+      "scope": "corrected",
+      "status": "PASS",
+      "exit_code": 0,
+      "sha256": "831ae0cd26a6d537c0ba6c997e4575e24da9a78746f1a6922c573dc7be142d2e",
+      "output": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\nDeepworks play: records=2895 writes=3164250 occupancy=[21433, 23555, 24946, 22313, 24171, 21645, 22960, 21094, 22949, 22045, 21686, 23604, 22274, 22896, 23069, 24874]\nDeepworks scripted: records=2174 writes=758675 occupancy=[13327, 15330, 14647, 14823, 13906, 13708, 13647, 14402, 13576, 14060, 13996, 13538, 13860, 13266, 14140, 14245]\nDeepworks effects: records=150 writes=4722 occupancy=[290, 290, 293, 293, 290, 290, 290, 290, 290, 293, 293, 290, 290, 293, 290, 293]\nDeepworks background: records=2391 writes=3232791 occupancy=[65025, 65280, 65280, 65025, 65280, 65536, 65536, 65280, 65280, 65536, 65536, 65280, 65025, 65280, 65280, 65025]\nDeepworks map and programme: 312 assertions, 0 failures\n"
+    },
+    {
+      "case": "test_liquid_default_demo_preparation",
+      "scope": "original",
+      "status": "FAIL",
+      "exit_code": 1,
+      "sha256": "b8c08e0412ca0966b965f24c33dd41c36b33ae10a3776671a1ecafa348fc9826",
+      "output": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\nERROR: LIQUID_DEFAULT_DEMO_PREPARATION: actual policy/capability/hash-version selects one separately frozen default namespace\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] expect (/tmp/cybersand-cmr001/godot/tests/test_liquid_default_demo_preparation.gd:26)\n       [1] run (/tmp/cybersand-cmr001/godot/tests/test_liquid_default_demo_preparation.gd:82)\nLIQUID_DEFAULT_DEMO_PREPARATION: 4 assertions; 1 failures; completed={}\n"
+    },
+    {
+      "case": "test_liquid_default_demo_preparation",
+      "scope": "corrected-final",
+      "status": "PASS",
+      "exit_code": 0,
+      "sha256": "197cb3a5615bd178bd6534640ff1c18ee81da53403d3d98996f6676de6b76961",
+      "output": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\nLIQUID_DEFAULT_DEMO_PREPARATION: 309 assertions; 0 failures; completed={\"default_lifecycle\":true,\"origin_lifetime\":true,\"prepared_masks\":true,\"recipe_and_law_parity\":true,\"refusal_and_token_fences\":true,\"selected_policy\":true}\n"
+    },
+    {
+      "case": "retained original Water/IN namespace",
+      "status": "PASS",
+      "checks": 171,
+      "exit_code": 0,
+      "sha256": "c1c48bbd7c878a9b3869c7dc4fbaebfdeed9ce7f6052a13251123dcfd347570a",
+      "output": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\nLIQUID_DEFAULT_DEMO_PREPARATION: 171 assertions; 0 failures; completed={\"default_lifecycle\":true,\"origin_lifetime\":true,\"prepared_masks\":true,\"recipe_and_law_parity\":true,\"refusal_and_token_fences\":true,\"selected_policy\":true}\n"
+    }
+  ],
+  "paired_default_capture": {
+    "old": {
+      "exit_code": 0,
+      "sha256": "8cfafa19719f51458f2bf91e952d40e1d0615b2f339aa049a68f863dc7021fba",
+      "record": {
+        "cohorts": [
+          {
+            "coherence_ticks": 12.0,
+            "components": {
+              "backend": "1",
+              "catalogue_digest": "none",
+              "diagnostic_physics": "0:-1",
+              "execution": "window:nolod:adhesion",
+              "interaction_policy": "8:9:30",
+              "native_binary_sha256": "none",
+              "normalization_receipt": "none",
+              "physical_state_hash_version": "2",
+              "policy_hash": "4b7922ad7badb443556d82ea0c624c259da7b75e85f92f87cdab216f95cab53a",
+              "scheduler": "128:32:64:2:3",
+              "seed": "none",
+              "setup_hash": "none",
+              "simulation_region": "0:0:320:180",
+              "source_revision": "none",
+              "transport_profile": "baseline",
+              "water_policy": "1:8:12:0",
+              "workers": "1"
+            },
+            "mass_bits": 8.0,
+            "observations": [
+              {
+                "payload_sha256": "5fb22947ad8f2538dc88d4f419248dd7ffc4b4caf14935ad0c9ee948a01e7261",
+                "physical_continuation_bytes": 6312100,
+                "physical_continuation_sha256": "dd95d1c4475bd763d4218b996cbc18122ac038c274339bbed1486d16f2a166e0",
+                "physical_hash": "f542ff909e18a0d9",
+                "policy_offset": 51,
+                "policy_words": 55,
+                "tick": 0,
+                "transport_words": 0
+              },
+              {
+                "payload_sha256": "89b62b99c6e97cb7d7b3fb4f7be4c68530175d4372da100fbff2d606258fe779",
+                "physical_continuation_bytes": 6312132,
+                "physical_continuation_sha256": "c87690ed644408a4d662c4931c40eed827faf7718f423e9e94080a4ba7714a09",
+                "physical_hash": "b966db03ca6d132c",
+                "policy_offset": 51,
+                "policy_words": 55,
+                "tick": 1,
+                "transport_words": 0
+              },
+              {
+                "payload_sha256": "4ce502ae6fc8989dcb17720d97b3a1bd047495dfc211800e8f2e1075bb2b7d07",
+                "physical_continuation_bytes": 6312132,
+                "physical_continuation_sha256": "bbd8ea1f2f6f49957149fa13f20265cbb5613fad409a568e7dd5f39a812fcd73",
+                "physical_hash": "cb1e317d4b43d052",
+                "policy_offset": 51,
+                "policy_words": 55,
+                "tick": 2,
+                "transport_words": 0
+              },
+              {
+                "payload_sha256": "a02d16635dae6c7cd72067c9d1db8093972a036e21e37b190b9f8a18fa5c25b8",
+                "physical_continuation_bytes": 6312132,
+                "physical_continuation_sha256": "23fa611d0bb5ff9dfa481fe21b2397070d1431e648b3f0d738fe8bab1c812459",
+                "physical_hash": "52b85c9761064d39",
+                "policy_offset": 51,
+                "policy_words": 55,
+                "tick": 3,
+                "transport_words": 0
+              },
+              {
+                "payload_sha256": "2d948c80b13439ac89b95b6b11f59db469b46ab501a3df0bff5f697494aaab8b",
+                "physical_continuation_bytes": 6312132,
+                "physical_continuation_sha256": "569074fad7386a142f3fccecb6737f61c55a6ad24874cebfb309ae125c1b3de2",
+                "physical_hash": "6722ff22b8c782e4",
+                "policy_offset": 51,
+                "policy_words": 55,
+                "tick": 4,
+                "transport_words": 0
+              }
+            ],
+            "profile": -1.0
+          },
+          {
+            "coherence_ticks": 0.0,
+            "components": {
+              "backend": "1",
+              "catalogue_digest": "none",
+              "diagnostic_physics": "0:-1",
+              "execution": "window:nolod:adhesion",
+              "interaction_policy": "8:9:30",
+              "native_binary_sha256": "none",
+              "normalization_receipt": "none",
+              "physical_state_hash_version": "2",
+              "policy_hash": "4b7922ad7badb443556d82ea0c624c259da7b75e85f92f87cdab216f95cab53a",
+              "scheduler": "128:32:64:2:3",
+              "seed": "none",
+              "setup_hash": "none",
+              "simulation_region": "0:0:320:180",
+              "source_revision": "none",
+              "transport_profile": "08567de537114b3970190f422b2c61b94af0950cfa5fd795f1779e374af05eee",
+              "water_policy": "1:3:0:0",
+              "workers": "1"
+            },
+            "mass_bits": 3.0,
+            "observations": [
+              {
+                "payload_sha256": "e71ea9846802abdab6d8d2c21acbe10bb1554af7ebb43da907b0f541ef7ae69c",
+                "physical_continuation_bytes": 6470216,
+                "physical_continuation_sha256": "8d7487be64dc72a1e3059eb29913a23c1ff23aec3e30947a3ee80469c72d0f54",
+                "physical_hash": "e68995db0a63e123",
+                "policy_offset": 158167,
+                "policy_words": 55,
+                "tick": 0,
+                "transport_words": 39529
+              },
+              {
+                "payload_sha256": "bfafb34712666b450e22e9e133d90eb5e06ee0c44b62c90edbfa2438fce53c06",
+                "physical_continuation_bytes": 6470248,
+                "physical_continuation_sha256": "ebe66fc7d8b0c463eb036af03cfa4b0c7a17e4eb72ed308ab51f3898210812f7",
+                "physical_hash": "cda40e9796c43f44",
+                "policy_offset": 158167,
+                "policy_words": 55,
+                "tick": 1,
+                "transport_words": 39529
+              },
+              {
+                "payload_sha256": "acb374836cd879811ebe580988541cd3e9c86b77452b543006336e1f55aef371",
+                "physical_continuation_bytes": 6470248,
+                "physical_continuation_sha256": "138b02f1cc7ae9ce6a8227bdb70fac2ab7fa8290f00bf4ed57394bb6098bf325",
+                "physical_hash": "0e3dcba3d1712e84",
+                "policy_offset": 158167,
+                "policy_words": 55,
+                "tick": 2,
+                "transport_words": 39529
+              },
+              {
+                "payload_sha256": "4b9287e501bcf66bab974af2683881d5b880daecfe2fb152e4d6cb3d0a3c0e98",
+                "physical_continuation_bytes": 6470248,
+                "physical_continuation_sha256": "cd7760dba4c7812406724b6ce0f70adf47699d06edc7ea1c1e2b355c580a1853",
+                "physical_hash": "2d354f5ab8b30e8d",
+                "policy_offset": 158167,
+                "policy_words": 55,
+                "tick": 3,
+                "transport_words": 39529
+              },
+              {
+                "payload_sha256": "b3d00901034a5638c08130efb95c21e72937f4ab2c659907432fe3ac88063766",
+                "physical_continuation_bytes": 6470248,
+                "physical_continuation_sha256": "11422783430496c401d40ebf1988a7ebf52156f478b3c25dd62140256b657594",
+                "physical_hash": "564ecb7fc0b9a0ea",
+                "policy_offset": 158167,
+                "policy_words": 55,
+                "tick": 4,
+                "transport_words": 39529
+              }
+            ],
+            "profile": 1.0
+          },
+          {
+            "coherence_ticks": 5.0,
+            "components": {
+              "backend": "1",
+              "catalogue_digest": "none",
+              "diagnostic_physics": "0:-1",
+              "execution": "window:nolod:adhesion",
+              "interaction_policy": "8:9:30",
+              "native_binary_sha256": "none",
+              "normalization_receipt": "none",
+              "physical_state_hash_version": "2",
+              "policy_hash": "4b7922ad7badb443556d82ea0c624c259da7b75e85f92f87cdab216f95cab53a",
+              "scheduler": "128:32:64:2:3",
+              "seed": "none",
+              "setup_hash": "none",
+              "simulation_region": "0:0:320:180",
+              "source_revision": "none",
+              "transport_profile": "89eb9b9ac12349de69d9c58e540610037e4b6410c1da7dc2fe3ef90593143fb4",
+              "water_policy": "1:5:5:0",
+              "workers": "1"
+            },
+            "mass_bits": 5.0,
+            "observations": [
+              {
+                "payload_sha256": "9df80800044454fb3d8d030207aa2184bc3264f4105849e6fc04cb889ccbdcdd",
+                "physical_continuation_bytes": 6470216,
+                "physical_continuation_sha256": "ec944c8e129d0b7b44888e3c189d954b9825cd7bd0bdbd643dcfeb74162a09d5",
+                "physical_hash": "d6dc149d408c543d",
+                "policy_offset": 158167,
+                "policy_words": 55,
+                "tick": 0,
+                "transport_words": 39529
+              },
+              {
+                "payload_sha256": "ac8ed7604b08f38f7588556e61d2755488483559b0be7196af0cb1e59bd42415",
+                "physical_continuation_bytes": 6470248,
+                "physical_continuation_sha256": "0da1a81638691c161a0c6bfcf46030c05048cc94e53b24cfd3eb39bb2531d5fc",
+                "physical_hash": "948386edffd02b51",
+                "policy_offset": 158167,
+                "policy_words": 55,
+                "tick": 1,
+                "transport_words": 39529
+              },
+              {
+                "payload_sha256": "c606561babba4d994e6bfd4f99556cb05c3f926a0380338fdbd39112c6f7ee28",
+                "physical_continuation_bytes": 6470248,
+                "physical_continuation_sha256": "b0954a2b2d4c49edffe7dcbaa844ccfee38e641c0dfe83c7cfcb9756f020975d",
+                "physical_hash": "8c1a984415856521",
+                "policy_offset": 158167,
+                "policy_words": 55,
+                "tick": 2,
+                "transport_words": 39529
+              },
+              {
+                "payload_sha256": "f9d2f484827f506260e0b907ff7e29937ba1c001926bc6aa20c8e5d071fc6e73",
+                "physical_continuation_bytes": 6470248,
+                "physical_continuation_sha256": "55de60aa8804507f8c7920908837236ce0594ff9497ee165104deedd65a7938d",
+                "physical_hash": "49bf2198a0cbb7a3",
+                "policy_offset": 158167,
+                "policy_words": 55,
+                "tick": 3,
+                "transport_words": 39529
+              },
+              {
+                "payload_sha256": "699074b2337a5746f420bf0131f4c273e41739b3ea13250a62159cc8f7fbc928",
+                "physical_continuation_bytes": 6470248,
+                "physical_continuation_sha256": "ff1056636416f95731940cac65c2cd5877d9a5bb87f3b18f047afcd9a8d17f11",
+                "physical_hash": "c73d3e5eb20a596a",
+                "policy_offset": 158167,
+                "policy_words": 55,
+                "tick": 4,
+                "transport_words": 39529
+              }
+            ],
+            "profile": 0.0
+          },
+          {
+            "coherence_ticks": 12.0,
+            "components": {
+              "backend": "1",
+              "catalogue_digest": "none",
+              "diagnostic_physics": "0:-1",
+              "execution": "window:nolod:adhesion",
+              "interaction_policy": "8:9:30",
+              "native_binary_sha256": "none",
+              "normalization_receipt": "none",
+              "physical_state_hash_version": "2",
+              "policy_hash": "4b7922ad7badb443556d82ea0c624c259da7b75e85f92f87cdab216f95cab53a",
+              "scheduler": "128:32:64:2:3",
+              "seed": "none",
+              "setup_hash": "none",
+              "simulation_region": "0:0:320:180",
+              "source_revision": "none",
+              "transport_profile": "08567de537114b3970190f422b2c61b94af0950cfa5fd795f1779e374af05eee",
+              "water_policy": "1:8:12:0",
+              "workers": "1"
+            },
+            "mass_bits": 8.0,
+            "observations": [
+              {
+                "payload_sha256": "5fb22947ad8f2538dc88d4f419248dd7ffc4b4caf14935ad0c9ee948a01e7261",
+                "physical_continuation_bytes": 6470216,
+                "physical_continuation_sha256": "d684b2f226bb9d7fc9ce299871c1588781a0b95143916fe296b87458677e115a",
+                "physical_hash": "6717a03c4ae359b1",
+                "policy_offset": 158167,
+                "policy_words": 55,
+                "tick": 0,
+                "transport_words": 39529
+              },
+              {
+                "payload_sha256": "89b62b99c6e97cb7d7b3fb4f7be4c68530175d4372da100fbff2d606258fe779",
+                "physical_continuation_bytes": 6470248,
+                "physical_continuation_sha256": "db7acb7e652a11bf29f2babea6415c133f4ea9fbf2655c61073039be4e6d96bc",
+                "physical_hash": "d2e341cb69846648",
+                "policy_offset": 158167,
+                "policy_words": 55,
+                "tick": 1,
+                "transport_words": 39529
+              },
+              {
+                "payload_sha256": "4ce502ae6fc8989dcb17720d97b3a1bd047495dfc211800e8f2e1075bb2b7d07",
+                "physical_continuation_bytes": 6470248,
+                "physical_continuation_sha256": "82cc5992b2efe6208e187183345e0440c500cb715b6732050700810df82fb6fb",
+                "physical_hash": "6629d5a1970c1cce",
+                "policy_offset": 158167,
+                "policy_words": 55,
+                "tick": 2,
+                "transport_words": 39529
+              },
+              {
+                "payload_sha256": "a02d16635dae6c7cd72067c9d1db8093972a036e21e37b190b9f8a18fa5c25b8",
+                "physical_continuation_bytes": 6470248,
+                "physical_continuation_sha256": "d67b634bdac93f91a89a092d1f496a9cea617392fd3e52e687e8de8242782671",
+                "physical_hash": "1619cc5b3b7ffb49",
+                "policy_offset": 158167,
+                "policy_words": 55,
+                "tick": 3,
+                "transport_words": 39529
+              },
+              {
+                "payload_sha256": "2d948c80b13439ac89b95b6b11f59db469b46ab501a3df0bff5f697494aaab8b",
+                "physical_continuation_bytes": 6470248,
+                "physical_continuation_sha256": "09f431f634181046fbbda442f59097382fb6e7a4c5088cad358cc2678d6070cc",
+                "physical_hash": "f90af88b7cb61abc",
+                "policy_offset": 158167,
+                "policy_words": 55,
+                "tick": 4,
+                "transport_words": 39529
+              }
+            ],
+            "profile": 1.0
+          }
+        ],
+        "failures": [],
+        "ok": true,
+        "policy": {
+          "admission": "current_defaults_only",
+          "assignments": [
+            {
+              "applied_family": "freemass_v1",
+              "applied_variant": "reference",
+              "material": 3,
+              "name": "water",
+              "requested_family": "freemass_v1"
+            },
+            {
+              "applied_family": "cellular_yield_v1",
+              "applied_variant": "reference",
+              "material": 8,
+              "name": "lava",
+              "requested_family": "cellular_yield_v1"
+            },
+            {
+              "applied_family": "cellular_yield_v1",
+              "applied_variant": "reference",
+              "material": 12,
+              "name": "acid",
+              "requested_family": "cellular_yield_v1"
+            },
+            {
+              "applied_family": "cellular_yield_v1",
+              "applied_variant": "reference",
+              "material": 16,
+              "name": "oil",
+              "requested_family": "cellular_yield_v1"
+            },
+            {
+              "applied_family": "cellular_yield_v1",
+              "applied_variant": "reference",
+              "material": 20,
+              "name": "paste",
+              "requested_family": "cellular_yield_v1"
+            },
+            {
+              "applied_family": "cellular_yield_v1",
+              "applied_variant": "reference",
+              "material": 21,
+              "name": "slush",
+              "requested_family": "cellular_yield_v1"
+            },
+            {
+              "applied_family": "cellular_yield_v1",
+              "applied_variant": "reference",
+              "material": 24,
+              "name": "brine",
+              "requested_family": "cellular_yield_v1"
+            },
+            {
+              "applied_family": "cellular_yield_v1",
+              "applied_variant": "reference",
+              "material": 30,
+              "name": "cement",
+              "requested_family": "cellular_yield_v1"
+            },
+            {
+              "applied_family": "cellular_yield_v1",
+              "applied_variant": "reference",
+              "material": 32,
+              "name": "toxic-sludge",
+              "requested_family": "cellular_yield_v1"
+            },
+            {
+              "applied_family": "cellular_yield_v1",
+              "applied_variant": "reference",
+              "material": 33,
+              "name": "mercury",
+              "requested_family": "cellular_yield_v1"
+            },
+            {
+              "applied_family": "cellular_yield_v1",
+              "applied_variant": "reference",
+              "material": 36,
+              "name": "molten-glass",
+              "requested_family": "cellular_yield_v1"
+            }
+          ],
+          "capability_matrix_digest": "33c608f875e3d8b5730f1d3b81a54dbeff9579b433e061535610a8bfa276e237",
+          "catalogue_digest": "82b5ab9a6e87ae817072390105052f8a5ac6d0ee22b3301cd973efdfc7fdbad3",
+          "envelope": [
+            1279479895,
+            1,
+            1,
+            -2102023270,
+            1854385793,
+            1886533889,
+            84225930,
+            1522979054,
+            582168604,
+            -646713377,
+            -939672877,
+            868616440,
+            1977866421,
+            1930370363,
+            -2119873090,
+            -6981196,
+            870342995,
+            1443932351,
+            -1569267145,
+            11,
+            3,
+            1,
+            0,
+            8,
+            2,
+            0,
+            12,
+            2,
+            0,
+            16,
+            2,
+            0,
+            20,
+            2,
+            0,
+            21,
+            2,
+            0,
+            24,
+            2,
+            0,
+            30,
+            2,
+            0,
+            32,
+            2,
+            0,
+            33,
+            2,
+            0,
+            36,
+            2,
+            0,
+            0,
+            0
+          ],
+          "family_blocks": [],
+          "family_parameters": {},
+          "material_blocks": [],
+          "maximum_rule_radius": null,
+          "minimum_rule_radius": 2,
+          "normalization": null,
+          "physical_state_format_version": 2,
+          "physical_state_hash_version": 2,
+          "platform": "linux",
+          "policy_hash": "4b7922ad7badb443556d82ea0c624c259da7b75e85f92f87cdab216f95cab53a",
+          "refusal": null,
+          "session_generation": -1,
+          "version": 1,
+          "wire_version": 1
+        }
+      },
+      "output": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\nDEFAULT_DEMO_CAPTURE {\"cohorts\":[{\"coherence_ticks\":12.0,\"components\":{\"backend\":\"1\",\"catalogue_digest\":\"none\",\"diagnostic_physics\":\"0:-1\",\"execution\":\"window:nolod:adhesion\",\"interaction_policy\":\"8:9:30\",\"native_binary_sha256\":\"none\",\"normalization_receipt\":\"none\",\"physical_state_hash_version\":\"2\",\"policy_hash\":\"4b7922ad7badb443556d82ea0c624c259da7b75e85f92f87cdab216f95cab53a\",\"scheduler\":\"128:32:64:2:3\",\"seed\":\"none\",\"setup_hash\":\"none\",\"simulation_region\":\"0:0:320:180\",\"source_revision\":\"none\",\"transport_profile\":\"baseline\",\"water_policy\":\"1:8:12:0\",\"workers\":\"1\"},\"mass_bits\":8.0,\"observations\":[{\"payload_sha256\":\"5fb22947ad8f2538dc88d4f419248dd7ffc4b4caf14935ad0c9ee948a01e7261\",\"physical_continuation_bytes\":6312100,\"physical_continuation_sha256\":\"dd95d1c4475bd763d4218b996cbc18122ac038c274339bbed1486d16f2a166e0\",\"physical_hash\":\"f542ff909e18a0d9\",\"policy_offset\":51,\"policy_words\":55,\"tick\":0,\"transport_words\":0},{\"payload_sha256\":\"89b62b99c6e97cb7d7b3fb4f7be4c68530175d4372da100fbff2d606258fe779\",\"physical_continuation_bytes\":6312132,\"physical_continuation_sha256\":\"c87690ed644408a4d662c4931c40eed827faf7718f423e9e94080a4ba7714a09\",\"physical_hash\":\"b966db03ca6d132c\",\"policy_offset\":51,\"policy_words\":55,\"tick\":1,\"transport_words\":0},{\"payload_sha256\":\"4ce502ae6fc8989dcb17720d97b3a1bd047495dfc211800e8f2e1075bb2b7d07\",\"physical_continuation_bytes\":6312132,\"physical_continuation_sha256\":\"bbd8ea1f2f6f49957149fa13f20265cbb5613fad409a568e7dd5f39a812fcd73\",\"physical_hash\":\"cb1e317d4b43d052\",\"policy_offset\":51,\"policy_words\":55,\"tick\":2,\"transport_words\":0},{\"payload_sha256\":\"a02d16635dae6c7cd72067c9d1db8093972a036e21e37b190b9f8a18fa5c25b8\",\"physical_continuation_bytes\":6312132,\"physical_continuation_sha256\":\"23fa611d0bb5ff9dfa481fe21b2397070d1431e648b3f0d738fe8bab1c812459\",\"physical_hash\":\"52b85c9761064d39\",\"policy_offset\":51,\"policy_words\":55,\"tick\":3,\"transport_words\":0},{\"payload_sha256\":\"2d948c80b13439ac89b95b6b11f59db469b46ab501a3df0bff5f697494aaab8b\",\"physical_continuation_bytes\":6312132,\"physical_continuation_sha256\":\"569074fad7386a142f3fccecb6737f61c55a6ad24874cebfb309ae125c1b3de2\",\"physical_hash\":\"6722ff22b8c782e4\",\"policy_offset\":51,\"policy_words\":55,\"tick\":4,\"transport_words\":0}],\"profile\":-1.0},{\"coherence_ticks\":0.0,\"components\":{\"backend\":\"1\",\"catalogue_digest\":\"none\",\"diagnostic_physics\":\"0:-1\",\"execution\":\"window:nolod:adhesion\",\"interaction_policy\":\"8:9:30\",\"native_binary_sha256\":\"none\",\"normalization_receipt\":\"none\",\"physical_state_hash_version\":\"2\",\"policy_hash\":\"4b7922ad7badb443556d82ea0c624c259da7b75e85f92f87cdab216f95cab53a\",\"scheduler\":\"128:32:64:2:3\",\"seed\":\"none\",\"setup_hash\":\"none\",\"simulation_region\":\"0:0:320:180\",\"source_revision\":\"none\",\"transport_profile\":\"08567de537114b3970190f422b2c61b94af0950cfa5fd795f1779e374af05eee\",\"water_policy\":\"1:3:0:0\",\"workers\":\"1\"},\"mass_bits\":3.0,\"observations\":[{\"payload_sha256\":\"e71ea9846802abdab6d8d2c21acbe10bb1554af7ebb43da907b0f541ef7ae69c\",\"physical_continuation_bytes\":6470216,\"physical_continuation_sha256\":\"8d7487be64dc72a1e3059eb29913a23c1ff23aec3e30947a3ee80469c72d0f54\",\"physical_hash\":\"e68995db0a63e123\",\"policy_offset\":158167,\"policy_words\":55,\"tick\":0,\"transport_words\":39529},{\"payload_sha256\":\"bfafb34712666b450e22e9e133d90eb5e06ee0c44b62c90edbfa2438fce53c06\",\"physical_continuation_bytes\":6470248,\"physical_continuation_sha256\":\"ebe66fc7d8b0c463eb036af03cfa4b0c7a17e4eb72ed308ab51f3898210812f7\",\"physical_hash\":\"cda40e9796c43f44\",\"policy_offset\":158167,\"policy_words\":55,\"tick\":1,\"transport_words\":39529},{\"payload_sha256\":\"acb374836cd879811ebe580988541cd3e9c86b77452b543006336e1f55aef371\",\"physical_continuation_bytes\":6470248,\"physical_continuation_sha256\":\"138b02f1cc7ae9ce6a8227bdb70fac2ab7fa8290f00bf4ed57394bb6098bf325\",\"physical_hash\":\"0e3dcba3d1712e84\",\"policy_offset\":158167,\"policy_words\":55,\"tick\":2,\"transport_words\":39529},{\"payload_sha256\":\"4b9287e501bcf66bab974af2683881d5b880daecfe2fb152e4d6cb3d0a3c0e98\",\"physical_continuation_bytes\":6470248,\"physical_continuation_sha256\":\"cd7760dba4c7812406724b6ce0f70adf47699d06edc7ea1c1e2b355c580a1853\",\"physical_hash\":\"2d354f5ab8b30e8d\",\"policy_offset\":158167,\"policy_words\":55,\"tick\":3,\"transport_words\":39529},{\"payload_sha256\":\"b3d00901034a5638c08130efb95c21e72937f4ab2c659907432fe3ac88063766\",\"physical_continuation_bytes\":6470248,\"physical_continuation_sha256\":\"11422783430496c401d40ebf1988a7ebf52156f478b3c25dd62140256b657594\",\"physical_hash\":\"564ecb7fc0b9a0ea\",\"policy_offset\":158167,\"policy_words\":55,\"tick\":4,\"transport_words\":39529}],\"profile\":1.0},{\"coherence_ticks\":5.0,\"components\":{\"backend\":\"1\",\"catalogue_digest\":\"none\",\"diagnostic_physics\":\"0:-1\",\"execution\":\"window:nolod:adhesion\",\"interaction_policy\":\"8:9:30\",\"native_binary_sha256\":\"none\",\"normalization_receipt\":\"none\",\"physical_state_hash_version\":\"2\",\"policy_hash\":\"4b7922ad7badb443556d82ea0c624c259da7b75e85f92f87cdab216f95cab53a\",\"scheduler\":\"128:32:64:2:3\",\"seed\":\"none\",\"setup_hash\":\"none\",\"simulation_region\":\"0:0:320:180\",\"source_revision\":\"none\",\"transport_profile\":\"89eb9b9ac12349de69d9c58e540610037e4b6410c1da7dc2fe3ef90593143fb4\",\"water_policy\":\"1:5:5:0\",\"workers\":\"1\"},\"mass_bits\":5.0,\"observations\":[{\"payload_sha256\":\"9df80800044454fb3d8d030207aa2184bc3264f4105849e6fc04cb889ccbdcdd\",\"physical_continuation_bytes\":6470216,\"physical_continuation_sha256\":\"ec944c8e129d0b7b44888e3c189d954b9825cd7bd0bdbd643dcfeb74162a09d5\",\"physical_hash\":\"d6dc149d408c543d\",\"policy_offset\":158167,\"policy_words\":55,\"tick\":0,\"transport_words\":39529},{\"payload_sha256\":\"ac8ed7604b08f38f7588556e61d2755488483559b0be7196af0cb1e59bd42415\",\"physical_continuation_bytes\":6470248,\"physical_continuation_sha256\":\"0da1a81638691c161a0c6bfcf46030c05048cc94e53b24cfd3eb39bb2531d5fc\",\"physical_hash\":\"948386edffd02b51\",\"policy_offset\":158167,\"policy_words\":55,\"tick\":1,\"transport_words\":39529},{\"payload_sha256\":\"c606561babba4d994e6bfd4f99556cb05c3f926a0380338fdbd39112c6f7ee28\",\"physical_continuation_bytes\":6470248,\"physical_continuation_sha256\":\"b0954a2b2d4c49edffe7dcbaa844ccfee38e641c0dfe83c7cfcb9756f020975d\",\"physical_hash\":\"8c1a984415856521\",\"policy_offset\":158167,\"policy_words\":55,\"tick\":2,\"transport_words\":39529},{\"payload_sha256\":\"f9d2f484827f506260e0b907ff7e29937ba1c001926bc6aa20c8e5d071fc6e73\",\"physical_continuation_bytes\":6470248,\"physical_continuation_sha256\":\"55de60aa8804507f8c7920908837236ce0594ff9497ee165104deedd65a7938d\",\"physical_hash\":\"49bf2198a0cbb7a3\",\"policy_offset\":158167,\"policy_words\":55,\"tick\":3,\"transport_words\":39529},{\"payload_sha256\":\"699074b2337a5746f420bf0131f4c273e41739b3ea13250a62159cc8f7fbc928\",\"physical_continuation_bytes\":6470248,\"physical_continuation_sha256\":\"ff1056636416f95731940cac65c2cd5877d9a5bb87f3b18f047afcd9a8d17f11\",\"physical_hash\":\"c73d3e5eb20a596a\",\"policy_offset\":158167,\"policy_words\":55,\"tick\":4,\"transport_words\":39529}],\"profile\":0.0},{\"coherence_ticks\":12.0,\"components\":{\"backend\":\"1\",\"catalogue_digest\":\"none\",\"diagnostic_physics\":\"0:-1\",\"execution\":\"window:nolod:adhesion\",\"interaction_policy\":\"8:9:30\",\"native_binary_sha256\":\"none\",\"normalization_receipt\":\"none\",\"physical_state_hash_version\":\"2\",\"policy_hash\":\"4b7922ad7badb443556d82ea0c624c259da7b75e85f92f87cdab216f95cab53a\",\"scheduler\":\"128:32:64:2:3\",\"seed\":\"none\",\"setup_hash\":\"none\",\"simulation_region\":\"0:0:320:180\",\"source_revision\":\"none\",\"transport_profile\":\"08567de537114b3970190f422b2c61b94af0950cfa5fd795f1779e374af05eee\",\"water_policy\":\"1:8:12:0\",\"workers\":\"1\"},\"mass_bits\":8.0,\"observations\":[{\"payload_sha256\":\"5fb22947ad8f2538dc88d4f419248dd7ffc4b4caf14935ad0c9ee948a01e7261\",\"physical_continuation_bytes\":6470216,\"physical_continuation_sha256\":\"d684b2f226bb9d7fc9ce299871c1588781a0b95143916fe296b87458677e115a\",\"physical_hash\":\"6717a03c4ae359b1\",\"policy_offset\":158167,\"policy_words\":55,\"tick\":0,\"transport_words\":39529},{\"payload_sha256\":\"89b62b99c6e97cb7d7b3fb4f7be4c68530175d4372da100fbff2d606258fe779\",\"physical_continuation_bytes\":6470248,\"physical_continuation_sha256\":\"db7acb7e652a11bf29f2babea6415c133f4ea9fbf2655c61073039be4e6d96bc\",\"physical_hash\":\"d2e341cb69846648\",\"policy_offset\":158167,\"policy_words\":55,\"tick\":1,\"transport_words\":39529},{\"payload_sha256\":\"4ce502ae6fc8989dcb17720d97b3a1bd047495dfc211800e8f2e1075bb2b7d07\",\"physical_continuation_bytes\":6470248,\"physical_continuation_sha256\":\"82cc5992b2efe6208e187183345e0440c500cb715b6732050700810df82fb6fb\",\"physical_hash\":\"6629d5a1970c1cce\",\"policy_offset\":158167,\"policy_words\":55,\"tick\":2,\"transport_words\":39529},{\"payload_sha256\":\"a02d16635dae6c7cd72067c9d1db8093972a036e21e37b190b9f8a18fa5c25b8\",\"physical_continuation_bytes\":6470248,\"physical_continuation_sha256\":\"d67b634bdac93f91a89a092d1f496a9cea617392fd3e52e687e8de8242782671\",\"physical_hash\":\"1619cc5b3b7ffb49\",\"policy_offset\":158167,\"policy_words\":55,\"tick\":3,\"transport_words\":39529},{\"payload_sha256\":\"2d948c80b13439ac89b95b6b11f59db469b46ab501a3df0bff5f697494aaab8b\",\"physical_continuation_bytes\":6470248,\"physical_continuation_sha256\":\"09f431f634181046fbbda442f59097382fb6e7a4c5088cad358cc2678d6070cc\",\"physical_hash\":\"f90af88b7cb61abc\",\"policy_offset\":158167,\"policy_words\":55,\"tick\":4,\"transport_words\":39529}],\"profile\":1.0}],\"failures\":[],\"ok\":true,\"policy\":{\"admission\":\"current_defaults_only\",\"assignments\":[{\"applied_family\":\"freemass_v1\",\"applied_variant\":\"reference\",\"material\":3,\"name\":\"water\",\"requested_family\":\"freemass_v1\"},{\"applied_family\":\"cellular_yield_v1\",\"applied_variant\":\"reference\",\"material\":8,\"name\":\"lava\",\"requested_family\":\"cellular_yield_v1\"},{\"applied_family\":\"cellular_yield_v1\",\"applied_variant\":\"reference\",\"material\":12,\"name\":\"acid\",\"requested_family\":\"cellular_yield_v1\"},{\"applied_family\":\"cellular_yield_v1\",\"applied_variant\":\"reference\",\"material\":16,\"name\":\"oil\",\"requested_family\":\"cellular_yield_v1\"},{\"applied_family\":\"cellular_yield_v1\",\"applied_variant\":\"reference\",\"material\":20,\"name\":\"paste\",\"requested_family\":\"cellular_yield_v1\"},{\"applied_family\":\"cellular_yield_v1\",\"applied_variant\":\"reference\",\"material\":21,\"name\":\"slush\",\"requested_family\":\"cellular_yield_v1\"},{\"applied_family\":\"cellular_yield_v1\",\"applied_variant\":\"reference\",\"material\":24,\"name\":\"brine\",\"requested_family\":\"cellular_yield_v1\"},{\"applied_family\":\"cellular_yield_v1\",\"applied_variant\":\"reference\",\"material\":30,\"name\":\"cement\",\"requested_family\":\"cellular_yield_v1\"},{\"applied_family\":\"cellular_yield_v1\",\"applied_variant\":\"reference\",\"material\":32,\"name\":\"toxic-sludge\",\"requested_family\":\"cellular_yield_v1\"},{\"applied_family\":\"cellular_yield_v1\",\"applied_variant\":\"reference\",\"material\":33,\"name\":\"mercury\",\"requested_family\":\"cellular_yield_v1\"},{\"applied_family\":\"cellular_yield_v1\",\"applied_variant\":\"reference\",\"material\":36,\"name\":\"molten-glass\",\"requested_family\":\"cellular_yield_v1\"}],\"capability_matrix_digest\":\"33c608f875e3d8b5730f1d3b81a54dbeff9579b433e061535610a8bfa276e237\",\"catalogue_digest\":\"82b5ab9a6e87ae817072390105052f8a5ac6d0ee22b3301cd973efdfc7fdbad3\",\"envelope\":[1279479895,1,1,-2102023270,1854385793,1886533889,84225930,1522979054,582168604,-646713377,-939672877,868616440,1977866421,1930370363,-2119873090,-6981196,870342995,1443932351,-1569267145,11,3,1,0,8,2,0,12,2,0,16,2,0,20,2,0,21,2,0,24,2,0,30,2,0,32,2,0,33,2,0,36,2,0,0,0],\"family_blocks\":[],\"family_parameters\":{},\"material_blocks\":[],\"maximum_rule_radius\":null,\"minimum_rule_radius\":2,\"normalization\":null,\"physical_state_format_version\":2,\"physical_state_hash_version\":2,\"platform\":\"linux\",\"policy_hash\":\"4b7922ad7badb443556d82ea0c624c259da7b75e85f92f87cdab216f95cab53a\",\"refusal\":null,\"session_generation\":-1,\"version\":1,\"wire_version\":1}}\n"
+    },
+    "current": {
+      "exit_code": 0,
+      "sha256": "6f6ff90773a90761b1ea48eca123757b105988338eeed83ac2258d10c1d09377",
+      "record": {
+        "cohorts": [
+          {
+            "coherence_ticks": 12.0,
+            "components": {
+              "backend": "1",
+              "catalogue_digest": "none",
+              "diagnostic_physics": "0:-1",
+              "execution": "window:nolod:adhesion",
+              "interaction_policy": "8:9:30",
+              "native_binary_sha256": "none",
+              "normalization_receipt": "none",
+              "physical_state_hash_version": "2",
+              "policy_hash": "a278664c10302a61f6b564344ef36e085a8ccdc77e4907e40629d9af4e9cccb8",
+              "scheduler": "128:32:64:2:3",
+              "seed": "none",
+              "setup_hash": "none",
+              "simulation_region": "0:0:320:180",
+              "source_revision": "none",
+              "transport_profile": "baseline",
+              "water_policy": "1:8:12:0",
+              "workers": "1"
+            },
+            "mass_bits": 8.0,
+            "observations": [
+              {
+                "payload_sha256": "5fb22947ad8f2538dc88d4f419248dd7ffc4b4caf14935ad0c9ee948a01e7261",
+                "physical_continuation_bytes": 6312100,
+                "physical_continuation_sha256": "dd95d1c4475bd763d4218b996cbc18122ac038c274339bbed1486d16f2a166e0",
+                "physical_hash": "f5106657ceadb925",
+                "policy_offset": 51,
+                "policy_words": 70,
+                "tick": 0,
+                "transport_words": 0
+              },
+              {
+                "payload_sha256": "89b62b99c6e97cb7d7b3fb4f7be4c68530175d4372da100fbff2d606258fe779",
+                "physical_continuation_bytes": 6312132,
+                "physical_continuation_sha256": "c87690ed644408a4d662c4931c40eed827faf7718f423e9e94080a4ba7714a09",
+                "physical_hash": "11c45b0785ccab54",
+                "policy_offset": 51,
+                "policy_words": 70,
+                "tick": 1,
+                "transport_words": 0
+              },
+              {
+                "payload_sha256": "4ce502ae6fc8989dcb17720d97b3a1bd047495dfc211800e8f2e1075bb2b7d07",
+                "physical_continuation_bytes": 6312132,
+                "physical_continuation_sha256": "bbd8ea1f2f6f49957149fa13f20265cbb5613fad409a568e7dd5f39a812fcd73",
+                "physical_hash": "5e077e6cb610481a",
+                "policy_offset": 51,
+                "policy_words": 70,
+                "tick": 2,
+                "transport_words": 0
+              },
+              {
+                "payload_sha256": "a02d16635dae6c7cd72067c9d1db8093972a036e21e37b190b9f8a18fa5c25b8",
+                "physical_continuation_bytes": 6312132,
+                "physical_continuation_sha256": "23fa611d0bb5ff9dfa481fe21b2397070d1431e648b3f0d738fe8bab1c812459",
+                "physical_hash": "357cdda7a1811afd",
+                "policy_offset": 51,
+                "policy_words": 70,
+                "tick": 3,
+                "transport_words": 0
+              },
+              {
+                "payload_sha256": "2d948c80b13439ac89b95b6b11f59db469b46ab501a3df0bff5f697494aaab8b",
+                "physical_continuation_bytes": 6312132,
+                "physical_continuation_sha256": "569074fad7386a142f3fccecb6737f61c55a6ad24874cebfb309ae125c1b3de2",
+                "physical_hash": "91f188a758235690",
+                "policy_offset": 51,
+                "policy_words": 70,
+                "tick": 4,
+                "transport_words": 0
+              }
+            ],
+            "profile": -1.0
+          },
+          {
+            "coherence_ticks": 0.0,
+            "components": {
+              "backend": "1",
+              "catalogue_digest": "none",
+              "diagnostic_physics": "0:-1",
+              "execution": "window:nolod:adhesion",
+              "interaction_policy": "8:9:30",
+              "native_binary_sha256": "none",
+              "normalization_receipt": "none",
+              "physical_state_hash_version": "2",
+              "policy_hash": "a278664c10302a61f6b564344ef36e085a8ccdc77e4907e40629d9af4e9cccb8",
+              "scheduler": "128:32:64:2:3",
+              "seed": "none",
+              "setup_hash": "none",
+              "simulation_region": "0:0:320:180",
+              "source_revision": "none",
+              "transport_profile": "08567de537114b3970190f422b2c61b94af0950cfa5fd795f1779e374af05eee",
+              "water_policy": "1:3:0:0",
+              "workers": "1"
+            },
+            "mass_bits": 3.0,
+            "observations": [
+              {
+                "payload_sha256": "e71ea9846802abdab6d8d2c21acbe10bb1554af7ebb43da907b0f541ef7ae69c",
+                "physical_continuation_bytes": 6470216,
+                "physical_continuation_sha256": "8d7487be64dc72a1e3059eb29913a23c1ff23aec3e30947a3ee80469c72d0f54",
+                "physical_hash": "593504587e7a53df",
+                "policy_offset": 158167,
+                "policy_words": 70,
+                "tick": 0,
+                "transport_words": 39529
+              },
+              {
+                "payload_sha256": "bfafb34712666b450e22e9e133d90eb5e06ee0c44b62c90edbfa2438fce53c06",
+                "physical_continuation_bytes": 6470248,
+                "physical_continuation_sha256": "ebe66fc7d8b0c463eb036af03cfa4b0c7a17e4eb72ed308ab51f3898210812f7",
+                "physical_hash": "3e9501ff554fd8c8",
+                "policy_offset": 158167,
+                "policy_words": 70,
+                "tick": 1,
+                "transport_words": 39529
+              },
+              {
+                "payload_sha256": "acb374836cd879811ebe580988541cd3e9c86b77452b543006336e1f55aef371",
+                "physical_continuation_bytes": 6470248,
+                "physical_continuation_sha256": "138b02f1cc7ae9ce6a8227bdb70fac2ab7fa8290f00bf4ed57394bb6098bf325",
+                "physical_hash": "a26c71e0265a7274",
+                "policy_offset": 158167,
+                "policy_words": 70,
+                "tick": 2,
+                "transport_words": 39529
+              },
+              {
+                "payload_sha256": "4b9287e501bcf66bab974af2683881d5b880daecfe2fb152e4d6cb3d0a3c0e98",
+                "physical_continuation_bytes": 6470248,
+                "physical_continuation_sha256": "cd7760dba4c7812406724b6ce0f70adf47699d06edc7ea1c1e2b355c580a1853",
+                "physical_hash": "ff93c1f58b1d13c1",
+                "policy_offset": 158167,
+                "policy_words": 70,
+                "tick": 3,
+                "transport_words": 39529
+              },
+              {
+                "payload_sha256": "b3d00901034a5638c08130efb95c21e72937f4ab2c659907432fe3ac88063766",
+                "physical_continuation_bytes": 6470248,
+                "physical_continuation_sha256": "11422783430496c401d40ebf1988a7ebf52156f478b3c25dd62140256b657594",
+                "physical_hash": "cb0c34798396b362",
+                "policy_offset": 158167,
+                "policy_words": 70,
+                "tick": 4,
+                "transport_words": 39529
+              }
+            ],
+            "profile": 1.0
+          },
+          {
+            "coherence_ticks": 5.0,
+            "components": {
+              "backend": "1",
+              "catalogue_digest": "none",
+              "diagnostic_physics": "0:-1",
+              "execution": "window:nolod:adhesion",
+              "interaction_policy": "8:9:30",
+              "native_binary_sha256": "none",
+              "normalization_receipt": "none",
+              "physical_state_hash_version": "2",
+              "policy_hash": "a278664c10302a61f6b564344ef36e085a8ccdc77e4907e40629d9af4e9cccb8",
+              "scheduler": "128:32:64:2:3",
+              "seed": "none",
+              "setup_hash": "none",
+              "simulation_region": "0:0:320:180",
+              "source_revision": "none",
+              "transport_profile": "89eb9b9ac12349de69d9c58e540610037e4b6410c1da7dc2fe3ef90593143fb4",
+              "water_policy": "1:5:5:0",
+              "workers": "1"
+            },
+            "mass_bits": 5.0,
+            "observations": [
+              {
+                "payload_sha256": "9df80800044454fb3d8d030207aa2184bc3264f4105849e6fc04cb889ccbdcdd",
+                "physical_continuation_bytes": 6470216,
+                "physical_continuation_sha256": "ec944c8e129d0b7b44888e3c189d954b9825cd7bd0bdbd643dcfeb74162a09d5",
+                "physical_hash": "0e83303299710bc9",
+                "policy_offset": 158167,
+                "policy_words": 70,
+                "tick": 0,
+                "transport_words": 39529
+              },
+              {
+                "payload_sha256": "ac8ed7604b08f38f7588556e61d2755488483559b0be7196af0cb1e59bd42415",
+                "physical_continuation_bytes": 6470248,
+                "physical_continuation_sha256": "0da1a81638691c161a0c6bfcf46030c05048cc94e53b24cfd3eb39bb2531d5fc",
+                "physical_hash": "ba65d8dc64b0dcd5",
+                "policy_offset": 158167,
+                "policy_words": 70,
+                "tick": 1,
+                "transport_words": 39529
+              },
+              {
+                "payload_sha256": "c606561babba4d994e6bfd4f99556cb05c3f926a0380338fdbd39112c6f7ee28",
+                "physical_continuation_bytes": 6470248,
+                "physical_continuation_sha256": "b0954a2b2d4c49edffe7dcbaa844ccfee38e641c0dfe83c7cfcb9756f020975d",
+                "physical_hash": "4ebe86b35e4a0ddd",
+                "policy_offset": 158167,
+                "policy_words": 70,
+                "tick": 2,
+                "transport_words": 39529
+              },
+              {
+                "payload_sha256": "f9d2f484827f506260e0b907ff7e29937ba1c001926bc6aa20c8e5d071fc6e73",
+                "physical_continuation_bytes": 6470248,
+                "physical_continuation_sha256": "55de60aa8804507f8c7920908837236ce0594ff9497ee165104deedd65a7938d",
+                "physical_hash": "e6809d1f823bcc87",
+                "policy_offset": 158167,
+                "policy_words": 70,
+                "tick": 3,
+                "transport_words": 39529
+              },
+              {
+                "payload_sha256": "699074b2337a5746f420bf0131f4c273e41739b3ea13250a62159cc8f7fbc928",
+                "physical_continuation_bytes": 6470248,
+                "physical_continuation_sha256": "ff1056636416f95731940cac65c2cd5877d9a5bb87f3b18f047afcd9a8d17f11",
+                "physical_hash": "eb66b8d540155c52",
+                "policy_offset": 158167,
+                "policy_words": 70,
+                "tick": 4,
+                "transport_words": 39529
+              }
+            ],
+            "profile": 0.0
+          },
+          {
+            "coherence_ticks": 12.0,
+            "components": {
+              "backend": "1",
+              "catalogue_digest": "none",
+              "diagnostic_physics": "0:-1",
+              "execution": "window:nolod:adhesion",
+              "interaction_policy": "8:9:30",
+              "native_binary_sha256": "none",
+              "normalization_receipt": "none",
+              "physical_state_hash_version": "2",
+              "policy_hash": "a278664c10302a61f6b564344ef36e085a8ccdc77e4907e40629d9af4e9cccb8",
+              "scheduler": "128:32:64:2:3",
+              "seed": "none",
+              "setup_hash": "none",
+              "simulation_region": "0:0:320:180",
+              "source_revision": "none",
+              "transport_profile": "08567de537114b3970190f422b2c61b94af0950cfa5fd795f1779e374af05eee",
+              "water_policy": "1:8:12:0",
+              "workers": "1"
+            },
+            "mass_bits": 8.0,
+            "observations": [
+              {
+                "payload_sha256": "5fb22947ad8f2538dc88d4f419248dd7ffc4b4caf14935ad0c9ee948a01e7261",
+                "physical_continuation_bytes": 6470216,
+                "physical_continuation_sha256": "d684b2f226bb9d7fc9ce299871c1588781a0b95143916fe296b87458677e115a",
+                "physical_hash": "3972563877397e3d",
+                "policy_offset": 158167,
+                "policy_words": 70,
+                "tick": 0,
+                "transport_words": 39529
+              },
+              {
+                "payload_sha256": "89b62b99c6e97cb7d7b3fb4f7be4c68530175d4372da100fbff2d606258fe779",
+                "physical_continuation_bytes": 6470248,
+                "physical_continuation_sha256": "db7acb7e652a11bf29f2babea6415c133f4ea9fbf2655c61073039be4e6d96bc",
+                "physical_hash": "996a9c495c03d130",
+                "policy_offset": 158167,
+                "policy_words": 70,
+                "tick": 1,
+                "transport_words": 39529
+              },
+              {
+                "payload_sha256": "4ce502ae6fc8989dcb17720d97b3a1bd047495dfc211800e8f2e1075bb2b7d07",
+                "physical_continuation_bytes": 6470248,
+                "physical_continuation_sha256": "82cc5992b2efe6208e187183345e0440c500cb715b6732050700810df82fb6fb",
+                "physical_hash": "9cc0534a3cdcbcd6",
+                "policy_offset": 158167,
+                "policy_words": 70,
+                "tick": 2,
+                "transport_words": 39529
+              },
+              {
+                "payload_sha256": "a02d16635dae6c7cd72067c9d1db8093972a036e21e37b190b9f8a18fa5c25b8",
+                "physical_continuation_bytes": 6470248,
+                "physical_continuation_sha256": "d67b634bdac93f91a89a092d1f496a9cea617392fd3e52e687e8de8242782671",
+                "physical_hash": "71b9fc0cf88071ed",
+                "policy_offset": 158167,
+                "policy_words": 70,
+                "tick": 3,
+                "transport_words": 39529
+              },
+              {
+                "payload_sha256": "2d948c80b13439ac89b95b6b11f59db469b46ab501a3df0bff5f697494aaab8b",
+                "physical_continuation_bytes": 6470248,
+                "physical_continuation_sha256": "09f431f634181046fbbda442f59097382fb6e7a4c5088cad358cc2678d6070cc",
+                "physical_hash": "7a3317885ea0f428",
+                "policy_offset": 158167,
+                "policy_words": 70,
+                "tick": 4,
+                "transport_words": 39529
+              }
+            ],
+            "profile": 1.0
+          }
+        ],
+        "failures": [],
+        "ok": true,
+        "policy": {
+          "admission": "current_defaults_only",
+          "assignments": [
+            {
+              "applied_family": "freemass_v1",
+              "applied_variant": "reference",
+              "material": 3,
+              "name": "water",
+              "requested_family": "freemass_v1"
+            },
+            {
+              "applied_family": "cellular_yield_v1",
+              "applied_variant": "reference",
+              "material": 8,
+              "name": "lava",
+              "requested_family": "cellular_yield_v1"
+            },
+            {
+              "applied_family": "cellular_yield_v1",
+              "applied_variant": "reference",
+              "material": 12,
+              "name": "acid",
+              "requested_family": "cellular_yield_v1"
+            },
+            {
+              "applied_family": "cellular_yield_v1",
+              "applied_variant": "reference",
+              "material": 16,
+              "name": "oil",
+              "requested_family": "cellular_yield_v1"
+            },
+            {
+              "applied_family": "cellular_yield_v1",
+              "applied_variant": "reference",
+              "material": 20,
+              "name": "paste",
+              "requested_family": "cellular_yield_v1"
+            },
+            {
+              "applied_family": "cellular_yield_v1",
+              "applied_variant": "reference",
+              "material": 21,
+              "name": "slush",
+              "requested_family": "cellular_yield_v1"
+            },
+            {
+              "applied_family": "cellular_yield_v1",
+              "applied_variant": "reference",
+              "material": 24,
+              "name": "brine",
+              "requested_family": "cellular_yield_v1"
+            },
+            {
+              "applied_family": "cellular_yield_v1",
+              "applied_variant": "reference",
+              "material": 30,
+              "name": "cement",
+              "requested_family": "cellular_yield_v1"
+            },
+            {
+              "applied_family": "cellular_yield_v1",
+              "applied_variant": "reference",
+              "material": 32,
+              "name": "toxic-sludge",
+              "requested_family": "cellular_yield_v1"
+            },
+            {
+              "applied_family": "cellular_yield_v1",
+              "applied_variant": "reference",
+              "material": 33,
+              "name": "mercury",
+              "requested_family": "cellular_yield_v1"
+            },
+            {
+              "applied_family": "cellular_yield_v1",
+              "applied_variant": "reference",
+              "material": 36,
+              "name": "molten-glass",
+              "requested_family": "cellular_yield_v1"
+            },
+            {
+              "applied_family": "cellular_yield_v1",
+              "applied_variant": "reference",
+              "material": 135,
+              "name": "resin",
+              "requested_family": "cellular_yield_v1"
+            },
+            {
+              "applied_family": "cellular_yield_v1",
+              "applied_variant": "reference",
+              "material": 142,
+              "name": "morph-gel",
+              "requested_family": "cellular_yield_v1"
+            },
+            {
+              "applied_family": "cellular_yield_v1",
+              "applied_variant": "reference",
+              "material": 144,
+              "name": "repair-gel",
+              "requested_family": "cellular_yield_v1"
+            },
+            {
+              "applied_family": "cellular_yield_v1",
+              "applied_variant": "reference",
+              "material": 149,
+              "name": "grey-goo",
+              "requested_family": "cellular_yield_v1"
+            },
+            {
+              "applied_family": "cellular_yield_v1",
+              "applied_variant": "reference",
+              "material": 161,
+              "name": "crystal-solution",
+              "requested_family": "cellular_yield_v1"
+            }
+          ],
+          "capability_matrix_digest": "c957ecf90e193e0ca861a52290630c7bcbdebf74f0bbe7d240f00ac8d3a02f92",
+          "catalogue_digest": "ad715dd45c3dd077246dbea723fb7d0e657bd56ec619ebc309ce0701177a257d",
+          "envelope": [
+            1279479895,
+            1,
+            1,
+            -1385079340,
+            1547554935,
+            611172007,
+            603684110,
+            1702614382,
+            -971379773,
+            164497153,
+            393880957,
+            -916984583,
+            236535308,
+            -1469995742,
+            -1872556933,
+            -874594444,
+            -256120878,
+            1089473224,
+            -744476782,
+            16,
+            3,
+            1,
+            0,
+            8,
+            2,
+            0,
+            12,
+            2,
+            0,
+            16,
+            2,
+            0,
+            20,
+            2,
+            0,
+            21,
+            2,
+            0,
+            24,
+            2,
+            0,
+            30,
+            2,
+            0,
+            32,
+            2,
+            0,
+            33,
+            2,
+            0,
+            36,
+            2,
+            0,
+            135,
+            2,
+            0,
+            142,
+            2,
+            0,
+            144,
+            2,
+            0,
+            149,
+            2,
+            0,
+            161,
+            2,
+            0,
+            0,
+            0
+          ],
+          "family_blocks": [],
+          "family_parameters": {},
+          "material_blocks": [],
+          "maximum_rule_radius": null,
+          "minimum_rule_radius": 2,
+          "normalization": null,
+          "physical_state_format_version": 2,
+          "physical_state_hash_version": 2,
+          "platform": "linux",
+          "policy_hash": "a278664c10302a61f6b564344ef36e085a8ccdc77e4907e40629d9af4e9cccb8",
+          "refusal": null,
+          "session_generation": -1,
+          "version": 1,
+          "wire_version": 1
+        }
+      },
+      "output": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\nDEFAULT_DEMO_CAPTURE {\"cohorts\":[{\"coherence_ticks\":12.0,\"components\":{\"backend\":\"1\",\"catalogue_digest\":\"none\",\"diagnostic_physics\":\"0:-1\",\"execution\":\"window:nolod:adhesion\",\"interaction_policy\":\"8:9:30\",\"native_binary_sha256\":\"none\",\"normalization_receipt\":\"none\",\"physical_state_hash_version\":\"2\",\"policy_hash\":\"a278664c10302a61f6b564344ef36e085a8ccdc77e4907e40629d9af4e9cccb8\",\"scheduler\":\"128:32:64:2:3\",\"seed\":\"none\",\"setup_hash\":\"none\",\"simulation_region\":\"0:0:320:180\",\"source_revision\":\"none\",\"transport_profile\":\"baseline\",\"water_policy\":\"1:8:12:0\",\"workers\":\"1\"},\"mass_bits\":8.0,\"observations\":[{\"payload_sha256\":\"5fb22947ad8f2538dc88d4f419248dd7ffc4b4caf14935ad0c9ee948a01e7261\",\"physical_continuation_bytes\":6312100,\"physical_continuation_sha256\":\"dd95d1c4475bd763d4218b996cbc18122ac038c274339bbed1486d16f2a166e0\",\"physical_hash\":\"f5106657ceadb925\",\"policy_offset\":51,\"policy_words\":70,\"tick\":0,\"transport_words\":0},{\"payload_sha256\":\"89b62b99c6e97cb7d7b3fb4f7be4c68530175d4372da100fbff2d606258fe779\",\"physical_continuation_bytes\":6312132,\"physical_continuation_sha256\":\"c87690ed644408a4d662c4931c40eed827faf7718f423e9e94080a4ba7714a09\",\"physical_hash\":\"11c45b0785ccab54\",\"policy_offset\":51,\"policy_words\":70,\"tick\":1,\"transport_words\":0},{\"payload_sha256\":\"4ce502ae6fc8989dcb17720d97b3a1bd047495dfc211800e8f2e1075bb2b7d07\",\"physical_continuation_bytes\":6312132,\"physical_continuation_sha256\":\"bbd8ea1f2f6f49957149fa13f20265cbb5613fad409a568e7dd5f39a812fcd73\",\"physical_hash\":\"5e077e6cb610481a\",\"policy_offset\":51,\"policy_words\":70,\"tick\":2,\"transport_words\":0},{\"payload_sha256\":\"a02d16635dae6c7cd72067c9d1db8093972a036e21e37b190b9f8a18fa5c25b8\",\"physical_continuation_bytes\":6312132,\"physical_continuation_sha256\":\"23fa611d0bb5ff9dfa481fe21b2397070d1431e648b3f0d738fe8bab1c812459\",\"physical_hash\":\"357cdda7a1811afd\",\"policy_offset\":51,\"policy_words\":70,\"tick\":3,\"transport_words\":0},{\"payload_sha256\":\"2d948c80b13439ac89b95b6b11f59db469b46ab501a3df0bff5f697494aaab8b\",\"physical_continuation_bytes\":6312132,\"physical_continuation_sha256\":\"569074fad7386a142f3fccecb6737f61c55a6ad24874cebfb309ae125c1b3de2\",\"physical_hash\":\"91f188a758235690\",\"policy_offset\":51,\"policy_words\":70,\"tick\":4,\"transport_words\":0}],\"profile\":-1.0},{\"coherence_ticks\":0.0,\"components\":{\"backend\":\"1\",\"catalogue_digest\":\"none\",\"diagnostic_physics\":\"0:-1\",\"execution\":\"window:nolod:adhesion\",\"interaction_policy\":\"8:9:30\",\"native_binary_sha256\":\"none\",\"normalization_receipt\":\"none\",\"physical_state_hash_version\":\"2\",\"policy_hash\":\"a278664c10302a61f6b564344ef36e085a8ccdc77e4907e40629d9af4e9cccb8\",\"scheduler\":\"128:32:64:2:3\",\"seed\":\"none\",\"setup_hash\":\"none\",\"simulation_region\":\"0:0:320:180\",\"source_revision\":\"none\",\"transport_profile\":\"08567de537114b3970190f422b2c61b94af0950cfa5fd795f1779e374af05eee\",\"water_policy\":\"1:3:0:0\",\"workers\":\"1\"},\"mass_bits\":3.0,\"observations\":[{\"payload_sha256\":\"e71ea9846802abdab6d8d2c21acbe10bb1554af7ebb43da907b0f541ef7ae69c\",\"physical_continuation_bytes\":6470216,\"physical_continuation_sha256\":\"8d7487be64dc72a1e3059eb29913a23c1ff23aec3e30947a3ee80469c72d0f54\",\"physical_hash\":\"593504587e7a53df\",\"policy_offset\":158167,\"policy_words\":70,\"tick\":0,\"transport_words\":39529},{\"payload_sha256\":\"bfafb34712666b450e22e9e133d90eb5e06ee0c44b62c90edbfa2438fce53c06\",\"physical_continuation_bytes\":6470248,\"physical_continuation_sha256\":\"ebe66fc7d8b0c463eb036af03cfa4b0c7a17e4eb72ed308ab51f3898210812f7\",\"physical_hash\":\"3e9501ff554fd8c8\",\"policy_offset\":158167,\"policy_words\":70,\"tick\":1,\"transport_words\":39529},{\"payload_sha256\":\"acb374836cd879811ebe580988541cd3e9c86b77452b543006336e1f55aef371\",\"physical_continuation_bytes\":6470248,\"physical_continuation_sha256\":\"138b02f1cc7ae9ce6a8227bdb70fac2ab7fa8290f00bf4ed57394bb6098bf325\",\"physical_hash\":\"a26c71e0265a7274\",\"policy_offset\":158167,\"policy_words\":70,\"tick\":2,\"transport_words\":39529},{\"payload_sha256\":\"4b9287e501bcf66bab974af2683881d5b880daecfe2fb152e4d6cb3d0a3c0e98\",\"physical_continuation_bytes\":6470248,\"physical_continuation_sha256\":\"cd7760dba4c7812406724b6ce0f70adf47699d06edc7ea1c1e2b355c580a1853\",\"physical_hash\":\"ff93c1f58b1d13c1\",\"policy_offset\":158167,\"policy_words\":70,\"tick\":3,\"transport_words\":39529},{\"payload_sha256\":\"b3d00901034a5638c08130efb95c21e72937f4ab2c659907432fe3ac88063766\",\"physical_continuation_bytes\":6470248,\"physical_continuation_sha256\":\"11422783430496c401d40ebf1988a7ebf52156f478b3c25dd62140256b657594\",\"physical_hash\":\"cb0c34798396b362\",\"policy_offset\":158167,\"policy_words\":70,\"tick\":4,\"transport_words\":39529}],\"profile\":1.0},{\"coherence_ticks\":5.0,\"components\":{\"backend\":\"1\",\"catalogue_digest\":\"none\",\"diagnostic_physics\":\"0:-1\",\"execution\":\"window:nolod:adhesion\",\"interaction_policy\":\"8:9:30\",\"native_binary_sha256\":\"none\",\"normalization_receipt\":\"none\",\"physical_state_hash_version\":\"2\",\"policy_hash\":\"a278664c10302a61f6b564344ef36e085a8ccdc77e4907e40629d9af4e9cccb8\",\"scheduler\":\"128:32:64:2:3\",\"seed\":\"none\",\"setup_hash\":\"none\",\"simulation_region\":\"0:0:320:180\",\"source_revision\":\"none\",\"transport_profile\":\"89eb9b9ac12349de69d9c58e540610037e4b6410c1da7dc2fe3ef90593143fb4\",\"water_policy\":\"1:5:5:0\",\"workers\":\"1\"},\"mass_bits\":5.0,\"observations\":[{\"payload_sha256\":\"9df80800044454fb3d8d030207aa2184bc3264f4105849e6fc04cb889ccbdcdd\",\"physical_continuation_bytes\":6470216,\"physical_continuation_sha256\":\"ec944c8e129d0b7b44888e3c189d954b9825cd7bd0bdbd643dcfeb74162a09d5\",\"physical_hash\":\"0e83303299710bc9\",\"policy_offset\":158167,\"policy_words\":70,\"tick\":0,\"transport_words\":39529},{\"payload_sha256\":\"ac8ed7604b08f38f7588556e61d2755488483559b0be7196af0cb1e59bd42415\",\"physical_continuation_bytes\":6470248,\"physical_continuation_sha256\":\"0da1a81638691c161a0c6bfcf46030c05048cc94e53b24cfd3eb39bb2531d5fc\",\"physical_hash\":\"ba65d8dc64b0dcd5\",\"policy_offset\":158167,\"policy_words\":70,\"tick\":1,\"transport_words\":39529},{\"payload_sha256\":\"c606561babba4d994e6bfd4f99556cb05c3f926a0380338fdbd39112c6f7ee28\",\"physical_continuation_bytes\":6470248,\"physical_continuation_sha256\":\"b0954a2b2d4c49edffe7dcbaa844ccfee38e641c0dfe83c7cfcb9756f020975d\",\"physical_hash\":\"4ebe86b35e4a0ddd\",\"policy_offset\":158167,\"policy_words\":70,\"tick\":2,\"transport_words\":39529},{\"payload_sha256\":\"f9d2f484827f506260e0b907ff7e29937ba1c001926bc6aa20c8e5d071fc6e73\",\"physical_continuation_bytes\":6470248,\"physical_continuation_sha256\":\"55de60aa8804507f8c7920908837236ce0594ff9497ee165104deedd65a7938d\",\"physical_hash\":\"e6809d1f823bcc87\",\"policy_offset\":158167,\"policy_words\":70,\"tick\":3,\"transport_words\":39529},{\"payload_sha256\":\"699074b2337a5746f420bf0131f4c273e41739b3ea13250a62159cc8f7fbc928\",\"physical_continuation_bytes\":6470248,\"physical_continuation_sha256\":\"ff1056636416f95731940cac65c2cd5877d9a5bb87f3b18f047afcd9a8d17f11\",\"physical_hash\":\"eb66b8d540155c52\",\"policy_offset\":158167,\"policy_words\":70,\"tick\":4,\"transport_words\":39529}],\"profile\":0.0},{\"coherence_ticks\":12.0,\"components\":{\"backend\":\"1\",\"catalogue_digest\":\"none\",\"diagnostic_physics\":\"0:-1\",\"execution\":\"window:nolod:adhesion\",\"interaction_policy\":\"8:9:30\",\"native_binary_sha256\":\"none\",\"normalization_receipt\":\"none\",\"physical_state_hash_version\":\"2\",\"policy_hash\":\"a278664c10302a61f6b564344ef36e085a8ccdc77e4907e40629d9af4e9cccb8\",\"scheduler\":\"128:32:64:2:3\",\"seed\":\"none\",\"setup_hash\":\"none\",\"simulation_region\":\"0:0:320:180\",\"source_revision\":\"none\",\"transport_profile\":\"08567de537114b3970190f422b2c61b94af0950cfa5fd795f1779e374af05eee\",\"water_policy\":\"1:8:12:0\",\"workers\":\"1\"},\"mass_bits\":8.0,\"observations\":[{\"payload_sha256\":\"5fb22947ad8f2538dc88d4f419248dd7ffc4b4caf14935ad0c9ee948a01e7261\",\"physical_continuation_bytes\":6470216,\"physical_continuation_sha256\":\"d684b2f226bb9d7fc9ce299871c1588781a0b95143916fe296b87458677e115a\",\"physical_hash\":\"3972563877397e3d\",\"policy_offset\":158167,\"policy_words\":70,\"tick\":0,\"transport_words\":39529},{\"payload_sha256\":\"89b62b99c6e97cb7d7b3fb4f7be4c68530175d4372da100fbff2d606258fe779\",\"physical_continuation_bytes\":6470248,\"physical_continuation_sha256\":\"db7acb7e652a11bf29f2babea6415c133f4ea9fbf2655c61073039be4e6d96bc\",\"physical_hash\":\"996a9c495c03d130\",\"policy_offset\":158167,\"policy_words\":70,\"tick\":1,\"transport_words\":39529},{\"payload_sha256\":\"4ce502ae6fc8989dcb17720d97b3a1bd047495dfc211800e8f2e1075bb2b7d07\",\"physical_continuation_bytes\":6470248,\"physical_continuation_sha256\":\"82cc5992b2efe6208e187183345e0440c500cb715b6732050700810df82fb6fb\",\"physical_hash\":\"9cc0534a3cdcbcd6\",\"policy_offset\":158167,\"policy_words\":70,\"tick\":2,\"transport_words\":39529},{\"payload_sha256\":\"a02d16635dae6c7cd72067c9d1db8093972a036e21e37b190b9f8a18fa5c25b8\",\"physical_continuation_bytes\":6470248,\"physical_continuation_sha256\":\"d67b634bdac93f91a89a092d1f496a9cea617392fd3e52e687e8de8242782671\",\"physical_hash\":\"71b9fc0cf88071ed\",\"policy_offset\":158167,\"policy_words\":70,\"tick\":3,\"transport_words\":39529},{\"payload_sha256\":\"2d948c80b13439ac89b95b6b11f59db469b46ab501a3df0bff5f697494aaab8b\",\"physical_continuation_bytes\":6470248,\"physical_continuation_sha256\":\"09f431f634181046fbbda442f59097382fb6e7a4c5088cad358cc2678d6070cc\",\"physical_hash\":\"7a3317885ea0f428\",\"policy_offset\":158167,\"policy_words\":70,\"tick\":4,\"transport_words\":39529}],\"profile\":1.0}],\"failures\":[],\"ok\":true,\"policy\":{\"admission\":\"current_defaults_only\",\"assignments\":[{\"applied_family\":\"freemass_v1\",\"applied_variant\":\"reference\",\"material\":3,\"name\":\"water\",\"requested_family\":\"freemass_v1\"},{\"applied_family\":\"cellular_yield_v1\",\"applied_variant\":\"reference\",\"material\":8,\"name\":\"lava\",\"requested_family\":\"cellular_yield_v1\"},{\"applied_family\":\"cellular_yield_v1\",\"applied_variant\":\"reference\",\"material\":12,\"name\":\"acid\",\"requested_family\":\"cellular_yield_v1\"},{\"applied_family\":\"cellular_yield_v1\",\"applied_variant\":\"reference\",\"material\":16,\"name\":\"oil\",\"requested_family\":\"cellular_yield_v1\"},{\"applied_family\":\"cellular_yield_v1\",\"applied_variant\":\"reference\",\"material\":20,\"name\":\"paste\",\"requested_family\":\"cellular_yield_v1\"},{\"applied_family\":\"cellular_yield_v1\",\"applied_variant\":\"reference\",\"material\":21,\"name\":\"slush\",\"requested_family\":\"cellular_yield_v1\"},{\"applied_family\":\"cellular_yield_v1\",\"applied_variant\":\"reference\",\"material\":24,\"name\":\"brine\",\"requested_family\":\"cellular_yield_v1\"},{\"applied_family\":\"cellular_yield_v1\",\"applied_variant\":\"reference\",\"material\":30,\"name\":\"cement\",\"requested_family\":\"cellular_yield_v1\"},{\"applied_family\":\"cellular_yield_v1\",\"applied_variant\":\"reference\",\"material\":32,\"name\":\"toxic-sludge\",\"requested_family\":\"cellular_yield_v1\"},{\"applied_family\":\"cellular_yield_v1\",\"applied_variant\":\"reference\",\"material\":33,\"name\":\"mercury\",\"requested_family\":\"cellular_yield_v1\"},{\"applied_family\":\"cellular_yield_v1\",\"applied_variant\":\"reference\",\"material\":36,\"name\":\"molten-glass\",\"requested_family\":\"cellular_yield_v1\"},{\"applied_family\":\"cellular_yield_v1\",\"applied_variant\":\"reference\",\"material\":135,\"name\":\"resin\",\"requested_family\":\"cellular_yield_v1\"},{\"applied_family\":\"cellular_yield_v1\",\"applied_variant\":\"reference\",\"material\":142,\"name\":\"morph-gel\",\"requested_family\":\"cellular_yield_v1\"},{\"applied_family\":\"cellular_yield_v1\",\"applied_variant\":\"reference\",\"material\":144,\"name\":\"repair-gel\",\"requested_family\":\"cellular_yield_v1\"},{\"applied_family\":\"cellular_yield_v1\",\"applied_variant\":\"reference\",\"material\":149,\"name\":\"grey-goo\",\"requested_family\":\"cellular_yield_v1\"},{\"applied_family\":\"cellular_yield_v1\",\"applied_variant\":\"reference\",\"material\":161,\"name\":\"crystal-solution\",\"requested_family\":\"cellular_yield_v1\"}],\"capability_matrix_digest\":\"c957ecf90e193e0ca861a52290630c7bcbdebf74f0bbe7d240f00ac8d3a02f92\",\"catalogue_digest\":\"ad715dd45c3dd077246dbea723fb7d0e657bd56ec619ebc309ce0701177a257d\",\"envelope\":[1279479895,1,1,-1385079340,1547554935,611172007,603684110,1702614382,-971379773,164497153,393880957,-916984583,236535308,-1469995742,-1872556933,-874594444,-256120878,1089473224,-744476782,16,3,1,0,8,2,0,12,2,0,16,2,0,20,2,0,21,2,0,24,2,0,30,2,0,32,2,0,33,2,0,36,2,0,135,2,0,142,2,0,144,2,0,149,2,0,161,2,0,0,0],\"family_blocks\":[],\"family_parameters\":{},\"material_blocks\":[],\"maximum_rule_radius\":null,\"minimum_rule_radius\":2,\"normalization\":null,\"physical_state_format_version\":2,\"physical_state_hash_version\":2,\"platform\":\"linux\",\"policy_hash\":\"a278664c10302a61f6b564344ef36e085a8ccdc77e4907e40629d9af4e9cccb8\",\"refusal\":null,\"session_generation\":-1,\"version\":1,\"wire_version\":1}}\n"
+    }
+  },
+  "paired_comparison": {
+    "status": "PASS",
+    "cohorts": 4,
+    "states_per_cohort": 5,
+    "states": 20,
+    "all_normalized_serialized_continuation_sha256_and_lengths_equal": true,
+    "all_complete_CYSD_payload_sha256_equal": true,
+    "all20_original_Water_IN_raw_physical_hashes_reproduced": true,
+    "policy_offsets": [
+      51,
+      158167
+    ],
+    "transport_words": [
+      0,
+      39529
+    ],
+    "excluded_old_policy_bytes": 224,
+    "excluded_current_policy_bytes": 284,
+    "excluded_verified_footer_bytes": 32,
+    "all_other_bytes_preserved": true
+  },
+  "independent_review": {
+    "specialist": "A native_mechanical",
+    "status": "PASS",
+    "scope": "All20 paired observations, old frozen raw hashes, new frozen current raw hashes, old-derived continuation witnesses, exact fixture digest and corrected ec375 build identity; source namespace/policy gate and full transport/payload inclusion."
+  },
+  "qualification": {
+    "building_checks": 1390,
+    "deepworks_checks": 312,
+    "current_default_preparation_checks": 309,
+    "original_Water_IN_preparation_checks": 171,
+    "all_successful_runs_natural_exit": 0
+  },
+  "limitations": [
+    "Local Godot4.7 selected Rapier runtime and pinned native625 development apparatus; hosted fresh source qualification remains separate.",
+    "No change to original native chemical laws, scientific maturity, timing thresholds, physical capacities, coherent reconstruction or owner acceptance."
+  ]
+}

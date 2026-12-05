@@ -1,0 +1,2352 @@
+{
+  "schema": "rapier-completion-contact-isolation-comparison/v1",
+  "created_utc": "2026-12-02T20:43:46.319654+00:00",
+  "scope": "Fresh local Linux source-exact builds and actual Godot 4.7 executions. Not hosted Windows or physical owner acceptance. Pair-observation identity only; no CCD solver correction.",
+  "control": {
+    "evidence": {
+      "schema": "rapier-contact-space-isolation-evidence/v1",
+      "fixture_valid": true,
+      "passed": false,
+      "created_utc": "2026-12-02T20:30:33.559006+00:00",
+      "cases": [
+        {
+          "cycle": 0,
+          "local_impulses": [
+            [
+              -120.0,
+              0.0
+            ],
+            [
+              120.0,
+              0.0
+            ],
+            [
+              -480.0,
+              0.0
+            ],
+            [
+              480.0,
+              0.0
+            ]
+          ],
+          "foreign_impulses": [
+            [
+              -120.0,
+              0.0
+            ],
+            [
+              480.0,
+              0.0
+            ],
+            [
+              -480.0,
+              0.0
+            ],
+            [
+              120.0,
+              0.0
+            ]
+          ],
+          "foreign_failures": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "detached": [
+            0.0,
+            0.0
+          ],
+          "reattached": [
+            0.0,
+            0.0
+          ],
+          "passed": false
+        },
+        {
+          "cycle": 1,
+          "local_impulses": [
+            [
+              -240.0,
+              0.0
+            ],
+            [
+              240.0,
+              0.0
+            ],
+            [
+              -720.0,
+              0.0
+            ],
+            [
+              720.0,
+              0.0
+            ]
+          ],
+          "foreign_impulses": [
+            [
+              -240.0,
+              0.0
+            ],
+            [
+              720.0,
+              0.0
+            ],
+            [
+              -720.0,
+              0.0
+            ],
+            [
+              240.0,
+              0.0
+            ]
+          ],
+          "foreign_failures": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "detached": [
+            0.0,
+            0.0
+          ],
+          "reattached": [
+            0.0,
+            0.0
+          ],
+          "passed": false
+        },
+        {
+          "cycle": 2,
+          "local_impulses": [
+            [
+              -360.000030517578,
+              0.0
+            ],
+            [
+              360.000030517578,
+              0.0
+            ],
+            [
+              -960.0,
+              0.0
+            ],
+            [
+              960.0,
+              0.0
+            ]
+          ],
+          "foreign_impulses": [
+            [
+              -360.000030517578,
+              0.0
+            ],
+            [
+              960.0,
+              0.0
+            ],
+            [
+              -960.0,
+              0.0
+            ],
+            [
+              360.000030517578,
+              0.0
+            ]
+          ],
+          "foreign_failures": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "detached": [
+            0.0,
+            0.0
+          ],
+          "reattached": [
+            0.0,
+            0.0
+          ],
+          "passed": false
+        },
+        {
+          "cycle": 3,
+          "local_impulses": [
+            [
+              -480.0,
+              0.0
+            ],
+            [
+              480.0,
+              0.0
+            ],
+            [
+              -1200.0,
+              0.0
+            ],
+            [
+              1200.0,
+              0.0
+            ]
+          ],
+          "foreign_impulses": [
+            [
+              -480.0,
+              0.0
+            ],
+            [
+              1200.0,
+              0.0
+            ],
+            [
+              -1200.0,
+              0.0
+            ],
+            [
+              480.0,
+              0.0
+            ]
+          ],
+          "foreign_failures": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "detached": [
+            0.0,
+            0.0
+          ],
+          "reattached": [
+            0.0,
+            0.0
+          ],
+          "passed": false
+        },
+        {
+          "cycle": 4,
+          "local_impulses": [
+            [
+              -600.000061035156,
+              0.0
+            ],
+            [
+              600.000061035156,
+              0.0
+            ],
+            [
+              -1440.0,
+              0.0
+            ],
+            [
+              1440.0,
+              0.0
+            ]
+          ],
+          "foreign_impulses": [
+            [
+              -600.000061035156,
+              0.0
+            ],
+            [
+              1440.0,
+              0.0
+            ],
+            [
+              -1440.0,
+              0.0
+            ],
+            [
+              600.000061035156,
+              0.0
+            ]
+          ],
+          "foreign_failures": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "detached": [
+            0.0,
+            0.0
+          ],
+          "reattached": [
+            0.0,
+            0.0
+          ],
+          "passed": false
+        },
+        {
+          "cycle": 5,
+          "local_impulses": [
+            [
+              -720.000061035156,
+              0.0
+            ],
+            [
+              720.000061035156,
+              0.0
+            ],
+            [
+              -1680.0,
+              0.0
+            ],
+            [
+              1680.0,
+              0.0
+            ]
+          ],
+          "foreign_impulses": [
+            [
+              -720.000061035156,
+              0.0
+            ],
+            [
+              1680.0,
+              0.0
+            ],
+            [
+              -1680.0,
+              0.0
+            ],
+            [
+              720.000061035156,
+              0.0
+            ]
+          ],
+          "foreign_failures": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "detached": [
+            0.0,
+            0.0
+          ],
+          "reattached": [
+            0.0,
+            0.0
+          ],
+          "passed": false
+        }
+      ],
+      "apparatus_source": "69b0e6474198f6c62c149c2676c0b1cb83b85937",
+      "apparatus_tree": "b582cffd0893a3df10e5b45c55a918dfbc76a9f4",
+      "apparatus_sha256": {
+        "research/rapier-backend-repair-001/cross_space_contact.py": "1333779e26491cbffa747cc66dcea3523f03e996f428268271252aa0c60fa316",
+        "research/rapier-backend-repair-001/cross_space_contact.gd": "5e1d9cd92f529e2d448a78d927d6aee1aa86c438a907f20513b9a485f545e8f5",
+        "research/rapier-backend-repair-001/probe.gd": "92eadd8628884b730063ab87aeee34d0a56d700f035e0254d560fec8556478f7",
+        "research/rapier-backend-repair-001/project.godot": "aa92ab4124bbc83d7181e357292f3f80b55c6ac6f3231b64715f15bcd8e668f6",
+        "research/rapier-backend-repair-001/backend.gdextension": "b68bfee574e612953978c80bd581e34b693442fd08b6bc37270e2f6f3a503685",
+        "tools/rapier_production/run_candidate_adversarial.py": "dcad9af397938d31a15d4f8aa2c9923a641e2953ac45668b853a2ef57057acc3"
+      },
+      "backend_build_source": "69b0e6474198f6c62c149c2676c0b1cb83b85937",
+      "runtime_sha256": "29be4cb4aa02ecff88c9980acabbefe60278366257a976df30f809aed950091e",
+      "manifest_sha256": "755976f060d879e2b26ee91e5fa6d87b8de50b98d2c87d77ad1ee7162ae18479",
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "raw_sha256": "e2effe8d7d65d5de9fa5d428a1219d4fe0271a45bac6f98bb851cfe75d59f4a3",
+      "log_sha256": "57ebe1da8e798ed7829f417b6fe06c6d123bc3bffd96b8e1792eb5604e32a881"
+    },
+    "evidence_sha256": "c191844fc2f1579d71515b7fcf336d144ea4bfd70c868665b46b4d11628b2801",
+    "raw": {
+      "cases": [
+        {
+          "before_a": [
+            125.0,
+            0.0,
+            0.0,
+            120.0,
+            0.0,
+            0.0,
+            true
+          ],
+          "before_b": [
+            125.0,
+            0.0,
+            0.0,
+            240.0,
+            0.0,
+            0.0,
+            true
+          ],
+          "completed_a": [
+            126.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            false
+          ],
+          "completed_b": [
+            126.0,
+            0.0,
+            0.0,
+            -7.62939453125e-06,
+            0.0,
+            0.0,
+            false
+          ],
+          "cycle": 0,
+          "detached": [
+            0.0,
+            0.0
+          ],
+          "foreign": [
+            [
+              -120.0,
+              0.0
+            ],
+            [
+              480.0,
+              0.0
+            ],
+            [
+              -480.0,
+              0.0
+            ],
+            [
+              120.0,
+              0.0
+            ]
+          ],
+          "local": [
+            [
+              -120.0,
+              0.0
+            ],
+            [
+              120.0,
+              0.0
+            ],
+            [
+              -480.0,
+              0.0
+            ],
+            [
+              480.0,
+              0.0
+            ]
+          ],
+          "manual_steps": 2,
+          "mass_a": 1.0,
+          "mass_b": 2.0,
+          "memberships": true,
+          "reattached": [
+            0.0,
+            0.0
+          ],
+          "repeated": [
+            [
+              -120.0,
+              0.0
+            ],
+            [
+              480.0,
+              0.0
+            ],
+            [
+              -480.0,
+              0.0
+            ],
+            [
+              120.0,
+              0.0
+            ]
+          ],
+          "retired_resources": 0,
+          "retired_space": true,
+          "snapshot_bytes": [
+            3360,
+            3360
+          ],
+          "snapshots_unchanged": true,
+          "states_unchanged": true
+        },
+        {
+          "before_a": [
+            125.0,
+            0.0,
+            0.0,
+            120.0,
+            0.0,
+            0.0,
+            true
+          ],
+          "before_b": [
+            125.0,
+            0.0,
+            0.0,
+            240.0,
+            0.0,
+            0.0,
+            true
+          ],
+          "completed_a": [
+            126.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            false
+          ],
+          "completed_b": [
+            126.0,
+            0.0,
+            0.0,
+            -3.41060492836057e-14,
+            0.0,
+            -3.41060526717375e-14,
+            false
+          ],
+          "cycle": 1,
+          "detached": [
+            0.0,
+            0.0
+          ],
+          "foreign": [
+            [
+              -240.0,
+              0.0
+            ],
+            [
+              720.0,
+              0.0
+            ],
+            [
+              -720.0,
+              0.0
+            ],
+            [
+              240.0,
+              0.0
+            ]
+          ],
+          "local": [
+            [
+              -240.0,
+              0.0
+            ],
+            [
+              240.0,
+              0.0
+            ],
+            [
+              -720.0,
+              0.0
+            ],
+            [
+              720.0,
+              0.0
+            ]
+          ],
+          "manual_steps": 2,
+          "mass_a": 2.0,
+          "mass_b": 3.0,
+          "memberships": true,
+          "reattached": [
+            0.0,
+            0.0
+          ],
+          "repeated": [
+            [
+              -240.0,
+              0.0
+            ],
+            [
+              720.0,
+              0.0
+            ],
+            [
+              -720.0,
+              0.0
+            ],
+            [
+              240.0,
+              0.0
+            ]
+          ],
+          "retired_resources": 0,
+          "retired_space": true,
+          "snapshot_bytes": [
+            3360,
+            3360
+          ],
+          "snapshots_unchanged": true,
+          "states_unchanged": true
+        },
+        {
+          "before_a": [
+            125.0,
+            0.0,
+            0.0,
+            120.0,
+            0.0,
+            0.0,
+            true
+          ],
+          "before_b": [
+            125.0,
+            0.0,
+            0.0,
+            240.0,
+            0.0,
+            0.0,
+            true
+          ],
+          "completed_a": [
+            126.0,
+            0.0,
+            0.0,
+            -9.47390342581232e-15,
+            0.0,
+            -1.4210854715202e-14,
+            false
+          ],
+          "completed_b": [
+            126.0,
+            0.0,
+            0.0,
+            -7.62939453125e-06,
+            0.0,
+            0.0,
+            false
+          ],
+          "cycle": 2,
+          "detached": [
+            0.0,
+            0.0
+          ],
+          "foreign": [
+            [
+              -360.000030517578,
+              0.0
+            ],
+            [
+              960.0,
+              0.0
+            ],
+            [
+              -960.0,
+              0.0
+            ],
+            [
+              360.000030517578,
+              0.0
+            ]
+          ],
+          "local": [
+            [
+              -360.000030517578,
+              0.0
+            ],
+            [
+              360.000030517578,
+              0.0
+            ],
+            [
+              -960.0,
+              0.0
+            ],
+            [
+              960.0,
+              0.0
+            ]
+          ],
+          "manual_steps": 2,
+          "mass_a": 3.0,
+          "mass_b": 4.0,
+          "memberships": true,
+          "reattached": [
+            0.0,
+            0.0
+          ],
+          "repeated": [
+            [
+              -360.000030517578,
+              0.0
+            ],
+            [
+              960.0,
+              0.0
+            ],
+            [
+              -960.0,
+              0.0
+            ],
+            [
+              360.000030517578,
+              0.0
+            ]
+          ],
+          "retired_resources": 0,
+          "retired_space": true,
+          "snapshot_bytes": [
+            3360,
+            3360
+          ],
+          "snapshots_unchanged": true,
+          "states_unchanged": true
+        },
+        {
+          "before_a": [
+            125.0,
+            0.0,
+            0.0,
+            120.0,
+            0.0,
+            0.0,
+            true
+          ],
+          "before_b": [
+            125.0,
+            0.0,
+            0.0,
+            240.0,
+            0.0,
+            0.0,
+            true
+          ],
+          "completed_a": [
+            126.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            false
+          ],
+          "completed_b": [
+            126.0,
+            0.0,
+            0.0,
+            -1.52587890625e-05,
+            0.0,
+            0.0,
+            false
+          ],
+          "cycle": 3,
+          "detached": [
+            0.0,
+            0.0
+          ],
+          "foreign": [
+            [
+              -480.0,
+              0.0
+            ],
+            [
+              1200.0,
+              0.0
+            ],
+            [
+              -1200.0,
+              0.0
+            ],
+            [
+              480.0,
+              0.0
+            ]
+          ],
+          "local": [
+            [
+              -480.0,
+              0.0
+            ],
+            [
+              480.0,
+              0.0
+            ],
+            [
+              -1200.0,
+              0.0
+            ],
+            [
+              1200.0,
+              0.0
+            ]
+          ],
+          "manual_steps": 2,
+          "mass_a": 4.0,
+          "mass_b": 5.0,
+          "memberships": true,
+          "reattached": [
+            0.0,
+            0.0
+          ],
+          "repeated": [
+            [
+              -480.0,
+              0.0
+            ],
+            [
+              1200.0,
+              0.0
+            ],
+            [
+              -1200.0,
+              0.0
+            ],
+            [
+              480.0,
+              0.0
+            ]
+          ],
+          "retired_resources": 0,
+          "retired_space": true,
+          "snapshot_bytes": [
+            3360,
+            3360
+          ],
+          "snapshots_unchanged": true,
+          "states_unchanged": true
+        },
+        {
+          "before_a": [
+            125.0,
+            0.0,
+            0.0,
+            120.0,
+            0.0,
+            0.0,
+            true
+          ],
+          "before_b": [
+            125.0,
+            0.0,
+            0.0,
+            240.0,
+            0.0,
+            0.0,
+            true
+          ],
+          "completed_a": [
+            126.0,
+            0.0,
+            0.0,
+            -1.52587890625e-05,
+            0.0,
+            0.0,
+            false
+          ],
+          "completed_b": [
+            126.0,
+            0.0,
+            0.0,
+            -3.41060492836057e-14,
+            0.0,
+            -3.41060526717375e-14,
+            false
+          ],
+          "cycle": 4,
+          "detached": [
+            0.0,
+            0.0
+          ],
+          "foreign": [
+            [
+              -600.000061035156,
+              0.0
+            ],
+            [
+              1440.0,
+              0.0
+            ],
+            [
+              -1440.0,
+              0.0
+            ],
+            [
+              600.000061035156,
+              0.0
+            ]
+          ],
+          "local": [
+            [
+              -600.000061035156,
+              0.0
+            ],
+            [
+              600.000061035156,
+              0.0
+            ],
+            [
+              -1440.0,
+              0.0
+            ],
+            [
+              1440.0,
+              0.0
+            ]
+          ],
+          "manual_steps": 2,
+          "mass_a": 5.0,
+          "mass_b": 6.0,
+          "memberships": true,
+          "reattached": [
+            0.0,
+            0.0
+          ],
+          "repeated": [
+            [
+              -600.000061035156,
+              0.0
+            ],
+            [
+              1440.0,
+              0.0
+            ],
+            [
+              -1440.0,
+              0.0
+            ],
+            [
+              600.000061035156,
+              0.0
+            ]
+          ],
+          "retired_resources": 0,
+          "retired_space": true,
+          "snapshot_bytes": [
+            3360,
+            3360
+          ],
+          "snapshots_unchanged": true,
+          "states_unchanged": true
+        },
+        {
+          "before_a": [
+            125.0,
+            0.0,
+            0.0,
+            120.0,
+            0.0,
+            0.0,
+            true
+          ],
+          "before_b": [
+            125.0,
+            0.0,
+            0.0,
+            240.0,
+            0.0,
+            0.0,
+            true
+          ],
+          "completed_a": [
+            126.0,
+            0.0,
+            0.0,
+            -9.47390342581232e-15,
+            0.0,
+            -1.4210854715202e-14,
+            false
+          ],
+          "completed_b": [
+            126.0,
+            0.0,
+            0.0,
+            -1.52587890625e-05,
+            0.0,
+            0.0,
+            false
+          ],
+          "cycle": 5,
+          "detached": [
+            0.0,
+            0.0
+          ],
+          "foreign": [
+            [
+              -720.000061035156,
+              0.0
+            ],
+            [
+              1680.0,
+              0.0
+            ],
+            [
+              -1680.0,
+              0.0
+            ],
+            [
+              720.000061035156,
+              0.0
+            ]
+          ],
+          "local": [
+            [
+              -720.000061035156,
+              0.0
+            ],
+            [
+              720.000061035156,
+              0.0
+            ],
+            [
+              -1680.0,
+              0.0
+            ],
+            [
+              1680.0,
+              0.0
+            ]
+          ],
+          "manual_steps": 2,
+          "mass_a": 6.0,
+          "mass_b": 7.0,
+          "memberships": true,
+          "reattached": [
+            0.0,
+            0.0
+          ],
+          "repeated": [
+            [
+              -720.000061035156,
+              0.0
+            ],
+            [
+              1680.0,
+              0.0
+            ],
+            [
+              -1680.0,
+              0.0
+            ],
+            [
+              720.000061035156,
+              0.0
+            ]
+          ],
+          "retired_resources": 0,
+          "retired_space": true,
+          "snapshot_bytes": [
+            3360,
+            3360
+          ],
+          "snapshots_unchanged": true,
+          "states_unchanged": true
+        }
+      ],
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "failures": [],
+      "fixture_sha256": "5e1d9cd92f529e2d448a78d927d6aee1aa86c438a907f20513b9a485f545e8f5",
+      "schema": "rapier-contact-space-isolation/v1"
+    },
+    "runtime_log": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\nCONTACT_SPACE_ISOLATION {\"cases\":6,\"failures\":[]}\n",
+    "build_manifest": {
+      "schema_version": 1,
+      "source_tree": "b582cffd0893a3df10e5b45c55a918dfbc76a9f4",
+      "production_patches_applied": true,
+      "production_patch_sha256": {
+        "addon-0.35.2-authored-mass-readiness.patch": "5fa4dc716a5b76adfe8fee55728d433c47a347cedf3003eed7957f3ce3a53491",
+        "addon-0.35.2-query-view-reuse.patch": "85b3459677a04fd8235cd330ef405bd41c7f8fa5d16228d376ada3617f7b3a4e",
+        "addon-0.35.2-solved-contact-publication.patch": "2cf5b6bf448f9f067c0d41d3d7e235d9ec8a9b4dc1a89cb0f19fd9d112d815b2"
+      },
+      "production_addon_result_sha256": {
+        "src/bodies/rapier_body.rs": "b3df9a79c77fc207dbe8d62b23c79bd3511b1aed6ea79a1ec43c5c26c9d75ee4",
+        "src/rapier_wrapper/physics_world.rs": "1f881b82283d578390977b8e2bd125b6c469543baf3bf295ebb07fceabc06977"
+      },
+      "production_applicability_sha256": "b11c2cfb3694ffc5e0e24ab0d992e20c004bfbdaa0e092eaa397a50db1c05afb",
+      "core_probe_variant": "boundary-repair",
+      "source_sha": "69b0e6474198f6c62c149c2676c0b1cb83b85937",
+      "core_probe_sha256": "59c74ac44fbcb229dd922facd2e8b89177b9876f0d9309b2b3b880b92903b28c",
+      "core_probe_exit": 0,
+      "boundary_patches_applied": true,
+      "boundary_patch_sha256": {
+        "addon-0.35.2-query-view.patch": "569c927ec2ecf11730fd07945fc9a1b9673eaf6298af771bb58f82c0efb483d8",
+        "rapier-0.35.1-ccd-invalidation.patch": "3627bbfa344b2b79e9ecbfc6aaf9cd787a57b27d4ee65e6794cc4569025e2f11",
+        "rapier-0.35.1-pending-island-guard.patch": "a4dc15be2f567cab43003ce25e50cd6725156078e8de3cefc3817b0dd5888c48",
+        "addon-0.35.2-pending-capture-guard.patch": "0e7b8f505b7e08e9f9041e7142467d43e9edde9f918433b7cbd0fbfbb330519c"
+      },
+      "boundary_addon_result_sha256": {
+        "src/rapier_wrapper/physics_world.rs": "1f881b82283d578390977b8e2bd125b6c469543baf3bf295ebb07fceabc06977",
+        "src/rapier_wrapper/query.rs": "2d17134689d82e35858214aa6a7363093a315f97f8f589c2a9a8ad4d8c57ae85",
+        "src/servers/rapier_physics_server_impl.rs": "8947dd15756e0de889f7d0c00a688252a99e00faf9e2af2807c275cd910c4dac",
+        "src/servers/rapier_physics_server_extra.rs": "8ee895d2db53ea04b3d1a0ec2bc7a7e082320644ec4ff23a8f5bec099b98d38d",
+        "src/spaces/rapier_space.rs": "908ef714e19014a344f92cc1437fcd6359253460fc00d05583cdf3684986bc89",
+        "src/nodes/state_manager.rs": "c5bbd9f34d24b9eebc8ca35c6b70333e461473fa7153a8a274f65851e3612f3f"
+      },
+      "boundary_core_result_sha256": {
+        "src/dynamics/ccd/ccd_solver.rs": "1e2eede3b44dd89a67215dca2416e551f4f805245b05ca88d102baaed2e84616",
+        "src/pipeline/physics_pipeline/substep.rs": "48c48e034f6ca3db8f39bcf6d939511fa743ca4f3238357117efec34974ce444",
+        "src/dynamics/joint/impulse_joint/impulse_joint_set.rs": "160aea4d6162d13cef3f9e0c4f8993704fa71a27615ce11446d70c05977fc9b0",
+        "src/dynamics/joint/multibody_joint/multibody_joint_set.rs": "62c7c3d92bec2726b8ea4d8963dbd9f84d59cd27c90a89222659c6451b6e2abb"
+      },
+      "variant": "production-repair",
+      "platform": "linux",
+      "build_inputs": {
+        "status": "candidate; runtime publication requires paired control and patched evidence",
+        "addon_repository": "https://github.com/appsinacup/godot-rapier-physics.git",
+        "addon_tag": "v0.35.2",
+        "addon_commit": "172c66f5a88bf1164c2b8cf2d775ed889edefd75",
+        "crate": "rapier2d",
+        "crate_version": "0.35.1",
+        "crate_url": "https://static.crates.io/crates/rapier2d/rapier2d-0.35.1.crate",
+        "crate_sha256": "74bfd393193e08a812ba0c83c7c844dff29979fd30f96de2854cdea507350065",
+        "base_join_source_sha256": "b5fffdf4bd0c8e359d1aa52d9ddc95b04e21c11a8438b2ac8c31bebc57c32963",
+        "patch": "third_party/patches/rapier-0.35.1-cooperative-bvh-join.patch",
+        "patch_sha256": "6eda9ecd071925af35b7bfc92a2c3c01ac2b87831591947d79925cc92588975e",
+        "rust_toolchain": "1.98.0",
+        "features": [
+          "serde-serialize",
+          "parallel",
+          "register-docs",
+          "single-dim2",
+          "api-custom"
+        ],
+        "release_overrides": {
+          "CARGO_PROFILE_RELEASE_DEBUG": "1",
+          "CARGO_PROFILE_RELEASE_STRIP": "none"
+        },
+        "upstream_reports": [
+          "https://github.com/dimforge/rapier/issues/1008",
+          "https://github.com/appsinacup/godot-rapier-physics/issues/640"
+        ],
+        "upstream_cargo_lock_sha256": "63cb5170bd78cec10a46ecc912bfd56e101f7d30ed9bfd97789146f9b682d4dc",
+        "patched_join_source_sha256": "0a63cf10ae1111c4fa3c22d945d505918f36d1165b8176e130573d5259f9a973"
+      },
+      "addon_patch_blob": "241a1483c1a86650e628cc2e293384231cb5614e",
+      "addon_patch_sha256": "8912eaf3b0bc5a926d0a9782913f5e3b3b168792558dcb131ac3544a2b5103de",
+      "addon_patch_applied": true,
+      "retirement_patch_blob": "ad0026c518ba6bef8ab9bd21b2916b6461dd7d7f",
+      "retirement_patch_sha256": "33da4dafd016a663caf8156d6c251c51fdc5f9608bcae85c98e4de5877b1d9b5",
+      "retirement_patch_applied": true,
+      "retirement_base_source_blob": "3bda2d705f0d8e81101e5d043f7465189ce12f0a",
+      "retirement_result_source_sha256": "8947dd15756e0de889f7d0c00a688252a99e00faf9e2af2807c275cd910c4dac",
+      "addon_base_source_blob": "eb098da26fbeb7df3960926cfe734342b0fa686b",
+      "addon_result_source_sha256": "688dae7564ea22ff9e4ca908e71f81d0e3e1ef9afc05ff943c618379e5e563b2",
+      "build_lock_sha256": "0951b69d1b59c70c915f59bcae8390291ad9b89b4eb976ac8f3dfbed0fa7c46b",
+      "upstream_cargo_lock_sha256": "63cb5170bd78cec10a46ecc912bfd56e101f7d30ed9bfd97789146f9b682d4dc",
+      "resolved_cargo_lock_sha256": "6711ce94ea78d86e20cdd5b3eb4f5ff5c38499811afe3627f883d26fc370f6eb",
+      "join_source_sha256": "0a63cf10ae1111c4fa3c22d945d505918f36d1165b8176e130573d5259f9a973",
+      "godot_version": "4.7.stable.official.5b4e0cb0f",
+      "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "rustc": "rustc 1.98.0 (88d9e12ae 2026-08-18)\nbinary: rustc\ncommit-hash: 88d9e12ae178fab0fb5cc050a94da85685d449ea\ncommit-date: 2026-08-18\nhost: x86_64-unknown-linux-gnu\nrelease: 1.98.0\nLLVM version: 22.1.8\n",
+      "join_regression_exit": 0,
+      "artifacts": {
+        "Cargo.lock": "6711ce94ea78d86e20cdd5b3eb4f5ff5c38499811afe3627f883d26fc370f6eb",
+        "join-regression.log": "c019f57da8e6bca42ba34acfd1631d1c62f8ecd196b058661c464509e7fc84b0",
+        "addon-0.35.2-retired-object-shape-owners.patch": "33da4dafd016a663caf8156d6c251c51fdc5f9608bcae85c98e4de5877b1d9b5",
+        "core-boundary.log": "81b06adec0aad4bbc6c299b3afdd95b5f0871bda7ea4ccd077655f58cab27bb5",
+        "addon-0.35.2-authored-mass-readiness.patch": "5fa4dc716a5b76adfe8fee55728d433c47a347cedf3003eed7957f3ce3a53491",
+        "libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "29be4cb4aa02ecff88c9980acabbefe60278366257a976df30f809aed950091e",
+        "rapier-0.35.1-ccd-invalidation.patch": "3627bbfa344b2b79e9ecbfc6aaf9cd787a57b27d4ee65e6794cc4569025e2f11",
+        "addon-0.35.2-pending-capture-guard.patch": "0e7b8f505b7e08e9f9041e7142467d43e9edde9f918433b7cbd0fbfbb330519c",
+        "addon-0.35.2-query-view-reuse.patch": "85b3459677a04fd8235cd330ef405bd41c7f8fa5d16228d376ada3617f7b3a4e",
+        "addon-0.35.2-query-view.patch": "569c927ec2ecf11730fd07945fc9a1b9673eaf6298af771bb58f82c0efb483d8",
+        "addon-0.35.2-solved-contact-publication.patch": "2cf5b6bf448f9f067c0d41d3d7e235d9ec8a9b4dc1a89cb0f19fd9d112d815b2",
+        "rapier-0.35.1-pending-island-guard.patch": "a4dc15be2f567cab43003ce25e50cd6725156078e8de3cefc3817b0dd5888c48",
+        "addon-0.35.2-shape-replacement-ownership.patch": "8912eaf3b0bc5a926d0a9782913f5e3b3b168792558dcb131ac3544a2b5103de",
+        "core-boundary.json": "41aae54058874571d2212bf5ac058e81552c68dc51dca15f10e59c8db16235c9"
+      }
+    }
+  },
+  "candidate": {
+    "evidence": {
+      "schema": "rapier-contact-space-isolation-evidence/v1",
+      "fixture_valid": true,
+      "passed": true,
+      "created_utc": "2026-12-02T20:42:52.459058+00:00",
+      "cases": [
+        {
+          "cycle": 0,
+          "local_impulses": [
+            [
+              -120.0,
+              0.0
+            ],
+            [
+              120.0,
+              0.0
+            ],
+            [
+              -480.0,
+              0.0
+            ],
+            [
+              480.0,
+              0.0
+            ]
+          ],
+          "foreign_impulses": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "foreign_failures": [],
+          "detached": [
+            0.0,
+            0.0
+          ],
+          "reattached": [
+            0.0,
+            0.0
+          ],
+          "passed": true
+        },
+        {
+          "cycle": 1,
+          "local_impulses": [
+            [
+              -240.0,
+              0.0
+            ],
+            [
+              240.0,
+              0.0
+            ],
+            [
+              -720.0,
+              0.0
+            ],
+            [
+              720.0,
+              0.0
+            ]
+          ],
+          "foreign_impulses": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "foreign_failures": [],
+          "detached": [
+            0.0,
+            0.0
+          ],
+          "reattached": [
+            0.0,
+            0.0
+          ],
+          "passed": true
+        },
+        {
+          "cycle": 2,
+          "local_impulses": [
+            [
+              -360.000030517578,
+              0.0
+            ],
+            [
+              360.000030517578,
+              0.0
+            ],
+            [
+              -960.0,
+              0.0
+            ],
+            [
+              960.0,
+              0.0
+            ]
+          ],
+          "foreign_impulses": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "foreign_failures": [],
+          "detached": [
+            0.0,
+            0.0
+          ],
+          "reattached": [
+            0.0,
+            0.0
+          ],
+          "passed": true
+        },
+        {
+          "cycle": 3,
+          "local_impulses": [
+            [
+              -480.0,
+              0.0
+            ],
+            [
+              480.0,
+              0.0
+            ],
+            [
+              -1200.0,
+              0.0
+            ],
+            [
+              1200.0,
+              0.0
+            ]
+          ],
+          "foreign_impulses": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "foreign_failures": [],
+          "detached": [
+            0.0,
+            0.0
+          ],
+          "reattached": [
+            0.0,
+            0.0
+          ],
+          "passed": true
+        },
+        {
+          "cycle": 4,
+          "local_impulses": [
+            [
+              -600.000061035156,
+              0.0
+            ],
+            [
+              600.000061035156,
+              0.0
+            ],
+            [
+              -1440.0,
+              0.0
+            ],
+            [
+              1440.0,
+              0.0
+            ]
+          ],
+          "foreign_impulses": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "foreign_failures": [],
+          "detached": [
+            0.0,
+            0.0
+          ],
+          "reattached": [
+            0.0,
+            0.0
+          ],
+          "passed": true
+        },
+        {
+          "cycle": 5,
+          "local_impulses": [
+            [
+              -720.000061035156,
+              0.0
+            ],
+            [
+              720.000061035156,
+              0.0
+            ],
+            [
+              -1680.0,
+              0.0
+            ],
+            [
+              1680.0,
+              0.0
+            ]
+          ],
+          "foreign_impulses": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "foreign_failures": [],
+          "detached": [
+            0.0,
+            0.0
+          ],
+          "reattached": [
+            0.0,
+            0.0
+          ],
+          "passed": true
+        }
+      ],
+      "apparatus_source": "ae682a8af55bd1ac104f43be71b68611916a3ed6",
+      "apparatus_tree": "d79eec09a76b6e317d80836bf43760e3e97d6c74",
+      "apparatus_sha256": {
+        "research/rapier-backend-repair-001/cross_space_contact.py": "2c232b24ab98eb1047fe36cee6f596bde1807323a249340722b5bfb38eaf0e70",
+        "research/rapier-backend-repair-001/cross_space_contact.gd": "5e1d9cd92f529e2d448a78d927d6aee1aa86c438a907f20513b9a485f545e8f5",
+        "research/rapier-backend-repair-001/probe.gd": "92eadd8628884b730063ab87aeee34d0a56d700f035e0254d560fec8556478f7",
+        "research/rapier-backend-repair-001/project.godot": "aa92ab4124bbc83d7181e357292f3f80b55c6ac6f3231b64715f15bcd8e668f6",
+        "research/rapier-backend-repair-001/backend.gdextension": "b68bfee574e612953978c80bd581e34b693442fd08b6bc37270e2f6f3a503685",
+        "tools/rapier_production/run_candidate_adversarial.py": "dcad9af397938d31a15d4f8aa2c9923a641e2953ac45668b853a2ef57057acc3",
+        "third_party/workbench-godot.lock.json": "f828469561d88530dc3bb2779ce7a3ea19b3d97af7910e38f2784278bd6657c3"
+      },
+      "backend_build_source": "81aed514a61d370198828db8937bd23d234533c8",
+      "runtime_sha256": "4eb4e940345333ab7c1ff8212f2e18f1d1824c7e90aa849fd9735e054adad5bc",
+      "manifest_sha256": "c6a5d715532a0ade68ff7f14ee1d65ccd29890852a8246804438a4eaa5de220a",
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "engine_filename": "Godot_v4.7-stable_linux.x86_64",
+      "executed_engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "executed_engine_filename": "Godot_v4.7-stable_linux.x86_64",
+      "raw_sha256": "d25f2697d76b676251d71075043ed72b170253ba838e0ff95400401a975b1be3",
+      "log_sha256": "57ebe1da8e798ed7829f417b6fe06c6d123bc3bffd96b8e1792eb5604e32a881"
+    },
+    "evidence_sha256": "b013e27b73dd405b50b35ba8c6d722b37eeecf2b88c8c713ea68647fabb40a2b",
+    "raw": {
+      "cases": [
+        {
+          "before_a": [
+            125.0,
+            0.0,
+            0.0,
+            120.0,
+            0.0,
+            0.0,
+            true
+          ],
+          "before_b": [
+            125.0,
+            0.0,
+            0.0,
+            240.0,
+            0.0,
+            0.0,
+            true
+          ],
+          "completed_a": [
+            126.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            false
+          ],
+          "completed_b": [
+            126.0,
+            0.0,
+            0.0,
+            -7.62939453125e-06,
+            0.0,
+            0.0,
+            false
+          ],
+          "cycle": 0,
+          "detached": [
+            0.0,
+            0.0
+          ],
+          "foreign": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "local": [
+            [
+              -120.0,
+              0.0
+            ],
+            [
+              120.0,
+              0.0
+            ],
+            [
+              -480.0,
+              0.0
+            ],
+            [
+              480.0,
+              0.0
+            ]
+          ],
+          "manual_steps": 2,
+          "mass_a": 1.0,
+          "mass_b": 2.0,
+          "memberships": true,
+          "reattached": [
+            0.0,
+            0.0
+          ],
+          "repeated": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "retired_resources": 0,
+          "retired_space": true,
+          "snapshot_bytes": [
+            3360,
+            3360
+          ],
+          "snapshots_unchanged": true,
+          "states_unchanged": true
+        },
+        {
+          "before_a": [
+            125.0,
+            0.0,
+            0.0,
+            120.0,
+            0.0,
+            0.0,
+            true
+          ],
+          "before_b": [
+            125.0,
+            0.0,
+            0.0,
+            240.0,
+            0.0,
+            0.0,
+            true
+          ],
+          "completed_a": [
+            126.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            false
+          ],
+          "completed_b": [
+            126.0,
+            0.0,
+            0.0,
+            -3.41060492836057e-14,
+            0.0,
+            -3.41060526717375e-14,
+            false
+          ],
+          "cycle": 1,
+          "detached": [
+            0.0,
+            0.0
+          ],
+          "foreign": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "local": [
+            [
+              -240.0,
+              0.0
+            ],
+            [
+              240.0,
+              0.0
+            ],
+            [
+              -720.0,
+              0.0
+            ],
+            [
+              720.0,
+              0.0
+            ]
+          ],
+          "manual_steps": 2,
+          "mass_a": 2.0,
+          "mass_b": 3.0,
+          "memberships": true,
+          "reattached": [
+            0.0,
+            0.0
+          ],
+          "repeated": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "retired_resources": 0,
+          "retired_space": true,
+          "snapshot_bytes": [
+            3360,
+            3360
+          ],
+          "snapshots_unchanged": true,
+          "states_unchanged": true
+        },
+        {
+          "before_a": [
+            125.0,
+            0.0,
+            0.0,
+            120.0,
+            0.0,
+            0.0,
+            true
+          ],
+          "before_b": [
+            125.0,
+            0.0,
+            0.0,
+            240.0,
+            0.0,
+            0.0,
+            true
+          ],
+          "completed_a": [
+            126.0,
+            0.0,
+            0.0,
+            -9.47390342581232e-15,
+            0.0,
+            -1.4210854715202e-14,
+            false
+          ],
+          "completed_b": [
+            126.0,
+            0.0,
+            0.0,
+            -7.62939453125e-06,
+            0.0,
+            0.0,
+            false
+          ],
+          "cycle": 2,
+          "detached": [
+            0.0,
+            0.0
+          ],
+          "foreign": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "local": [
+            [
+              -360.000030517578,
+              0.0
+            ],
+            [
+              360.000030517578,
+              0.0
+            ],
+            [
+              -960.0,
+              0.0
+            ],
+            [
+              960.0,
+              0.0
+            ]
+          ],
+          "manual_steps": 2,
+          "mass_a": 3.0,
+          "mass_b": 4.0,
+          "memberships": true,
+          "reattached": [
+            0.0,
+            0.0
+          ],
+          "repeated": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "retired_resources": 0,
+          "retired_space": true,
+          "snapshot_bytes": [
+            3360,
+            3360
+          ],
+          "snapshots_unchanged": true,
+          "states_unchanged": true
+        },
+        {
+          "before_a": [
+            125.0,
+            0.0,
+            0.0,
+            120.0,
+            0.0,
+            0.0,
+            true
+          ],
+          "before_b": [
+            125.0,
+            0.0,
+            0.0,
+            240.0,
+            0.0,
+            0.0,
+            true
+          ],
+          "completed_a": [
+            126.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            false
+          ],
+          "completed_b": [
+            126.0,
+            0.0,
+            0.0,
+            -1.52587890625e-05,
+            0.0,
+            0.0,
+            false
+          ],
+          "cycle": 3,
+          "detached": [
+            0.0,
+            0.0
+          ],
+          "foreign": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "local": [
+            [
+              -480.0,
+              0.0
+            ],
+            [
+              480.0,
+              0.0
+            ],
+            [
+              -1200.0,
+              0.0
+            ],
+            [
+              1200.0,
+              0.0
+            ]
+          ],
+          "manual_steps": 2,
+          "mass_a": 4.0,
+          "mass_b": 5.0,
+          "memberships": true,
+          "reattached": [
+            0.0,
+            0.0
+          ],
+          "repeated": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "retired_resources": 0,
+          "retired_space": true,
+          "snapshot_bytes": [
+            3360,
+            3360
+          ],
+          "snapshots_unchanged": true,
+          "states_unchanged": true
+        },
+        {
+          "before_a": [
+            125.0,
+            0.0,
+            0.0,
+            120.0,
+            0.0,
+            0.0,
+            true
+          ],
+          "before_b": [
+            125.0,
+            0.0,
+            0.0,
+            240.0,
+            0.0,
+            0.0,
+            true
+          ],
+          "completed_a": [
+            126.0,
+            0.0,
+            0.0,
+            -1.52587890625e-05,
+            0.0,
+            0.0,
+            false
+          ],
+          "completed_b": [
+            126.0,
+            0.0,
+            0.0,
+            -3.41060492836057e-14,
+            0.0,
+            -3.41060526717375e-14,
+            false
+          ],
+          "cycle": 4,
+          "detached": [
+            0.0,
+            0.0
+          ],
+          "foreign": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "local": [
+            [
+              -600.000061035156,
+              0.0
+            ],
+            [
+              600.000061035156,
+              0.0
+            ],
+            [
+              -1440.0,
+              0.0
+            ],
+            [
+              1440.0,
+              0.0
+            ]
+          ],
+          "manual_steps": 2,
+          "mass_a": 5.0,
+          "mass_b": 6.0,
+          "memberships": true,
+          "reattached": [
+            0.0,
+            0.0
+          ],
+          "repeated": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "retired_resources": 0,
+          "retired_space": true,
+          "snapshot_bytes": [
+            3360,
+            3360
+          ],
+          "snapshots_unchanged": true,
+          "states_unchanged": true
+        },
+        {
+          "before_a": [
+            125.0,
+            0.0,
+            0.0,
+            120.0,
+            0.0,
+            0.0,
+            true
+          ],
+          "before_b": [
+            125.0,
+            0.0,
+            0.0,
+            240.0,
+            0.0,
+            0.0,
+            true
+          ],
+          "completed_a": [
+            126.0,
+            0.0,
+            0.0,
+            -9.47390342581232e-15,
+            0.0,
+            -1.4210854715202e-14,
+            false
+          ],
+          "completed_b": [
+            126.0,
+            0.0,
+            0.0,
+            -1.52587890625e-05,
+            0.0,
+            0.0,
+            false
+          ],
+          "cycle": 5,
+          "detached": [
+            0.0,
+            0.0
+          ],
+          "foreign": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "local": [
+            [
+              -720.000061035156,
+              0.0
+            ],
+            [
+              720.000061035156,
+              0.0
+            ],
+            [
+              -1680.0,
+              0.0
+            ],
+            [
+              1680.0,
+              0.0
+            ]
+          ],
+          "manual_steps": 2,
+          "mass_a": 6.0,
+          "mass_b": 7.0,
+          "memberships": true,
+          "reattached": [
+            0.0,
+            0.0
+          ],
+          "repeated": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "retired_resources": 0,
+          "retired_space": true,
+          "snapshot_bytes": [
+            3360,
+            3360
+          ],
+          "snapshots_unchanged": true,
+          "states_unchanged": true
+        }
+      ],
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "failures": [],
+      "fixture_sha256": "5e1d9cd92f529e2d448a78d927d6aee1aa86c438a907f20513b9a485f545e8f5",
+      "schema": "rapier-contact-space-isolation/v1"
+    },
+    "runtime_log": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\nCONTACT_SPACE_ISOLATION {\"cases\":6,\"failures\":[]}\n",
+    "build_manifest": {
+      "schema_version": 1,
+      "source_tree": "ec625a53271ce7177dfa5c8ca7c11973e88b13d2",
+      "production_patches_applied": true,
+      "production_patch_sha256": {
+        "addon-0.35.2-authored-mass-readiness.patch": "5fa4dc716a5b76adfe8fee55728d433c47a347cedf3003eed7957f3ce3a53491",
+        "addon-0.35.2-query-view-reuse.patch": "85b3459677a04fd8235cd330ef405bd41c7f8fa5d16228d376ada3617f7b3a4e",
+        "addon-0.35.2-solved-contact-publication.patch": "2cf5b6bf448f9f067c0d41d3d7e235d9ec8a9b4dc1a89cb0f19fd9d112d815b2",
+        "addon-0.35.2-contact-world-identity.patch": "d9ed637fe51bf183ae179045136053ca0efd24a9f7be7a7429a3b8190db79f7a"
+      },
+      "production_addon_result_sha256": {
+        "src/bodies/rapier_body.rs": "b3df9a79c77fc207dbe8d62b23c79bd3511b1aed6ea79a1ec43c5c26c9d75ee4",
+        "src/rapier_wrapper/physics_world.rs": "1f881b82283d578390977b8e2bd125b6c469543baf3bf295ebb07fceabc06977",
+        "src/servers/rapier_physics_server_extra.rs": "eb066477000594b17476ba7a80097a1195968c56253985f83b9e3b0e5045a44e"
+      },
+      "production_applicability_sha256": "b194a751488f8450af7367c4109a879618f4ab6028b40954da8e0b4f9758fc77",
+      "core_probe_variant": "boundary-repair",
+      "source_sha": "81aed514a61d370198828db8937bd23d234533c8",
+      "core_probe_sha256": "59c74ac44fbcb229dd922facd2e8b89177b9876f0d9309b2b3b880b92903b28c",
+      "core_probe_exit": 0,
+      "boundary_patches_applied": true,
+      "boundary_patch_sha256": {
+        "addon-0.35.2-query-view.patch": "569c927ec2ecf11730fd07945fc9a1b9673eaf6298af771bb58f82c0efb483d8",
+        "rapier-0.35.1-ccd-invalidation.patch": "3627bbfa344b2b79e9ecbfc6aaf9cd787a57b27d4ee65e6794cc4569025e2f11",
+        "rapier-0.35.1-pending-island-guard.patch": "a4dc15be2f567cab43003ce25e50cd6725156078e8de3cefc3817b0dd5888c48",
+        "addon-0.35.2-pending-capture-guard.patch": "0e7b8f505b7e08e9f9041e7142467d43e9edde9f918433b7cbd0fbfbb330519c"
+      },
+      "boundary_addon_result_sha256": {
+        "src/rapier_wrapper/physics_world.rs": "1f881b82283d578390977b8e2bd125b6c469543baf3bf295ebb07fceabc06977",
+        "src/rapier_wrapper/query.rs": "2d17134689d82e35858214aa6a7363093a315f97f8f589c2a9a8ad4d8c57ae85",
+        "src/servers/rapier_physics_server_impl.rs": "8947dd15756e0de889f7d0c00a688252a99e00faf9e2af2807c275cd910c4dac",
+        "src/servers/rapier_physics_server_extra.rs": "eb066477000594b17476ba7a80097a1195968c56253985f83b9e3b0e5045a44e",
+        "src/spaces/rapier_space.rs": "908ef714e19014a344f92cc1437fcd6359253460fc00d05583cdf3684986bc89",
+        "src/nodes/state_manager.rs": "c5bbd9f34d24b9eebc8ca35c6b70333e461473fa7153a8a274f65851e3612f3f"
+      },
+      "boundary_core_result_sha256": {
+        "src/dynamics/ccd/ccd_solver.rs": "1e2eede3b44dd89a67215dca2416e551f4f805245b05ca88d102baaed2e84616",
+        "src/pipeline/physics_pipeline/substep.rs": "48c48e034f6ca3db8f39bcf6d939511fa743ca4f3238357117efec34974ce444",
+        "src/dynamics/joint/impulse_joint/impulse_joint_set.rs": "160aea4d6162d13cef3f9e0c4f8993704fa71a27615ce11446d70c05977fc9b0",
+        "src/dynamics/joint/multibody_joint/multibody_joint_set.rs": "62c7c3d92bec2726b8ea4d8963dbd9f84d59cd27c90a89222659c6451b6e2abb"
+      },
+      "variant": "production-repair",
+      "platform": "linux",
+      "build_inputs": {
+        "status": "candidate; runtime publication requires paired control and patched evidence",
+        "addon_repository": "https://github.com/appsinacup/godot-rapier-physics.git",
+        "addon_tag": "v0.35.2",
+        "addon_commit": "172c66f5a88bf1164c2b8cf2d775ed889edefd75",
+        "crate": "rapier2d",
+        "crate_version": "0.35.1",
+        "crate_url": "https://static.crates.io/crates/rapier2d/rapier2d-0.35.1.crate",
+        "crate_sha256": "74bfd393193e08a812ba0c83c7c844dff29979fd30f96de2854cdea507350065",
+        "base_join_source_sha256": "b5fffdf4bd0c8e359d1aa52d9ddc95b04e21c11a8438b2ac8c31bebc57c32963",
+        "patch": "third_party/patches/rapier-0.35.1-cooperative-bvh-join.patch",
+        "patch_sha256": "6eda9ecd071925af35b7bfc92a2c3c01ac2b87831591947d79925cc92588975e",
+        "rust_toolchain": "1.98.0",
+        "features": [
+          "serde-serialize",
+          "parallel",
+          "register-docs",
+          "single-dim2",
+          "api-custom"
+        ],
+        "release_overrides": {
+          "CARGO_PROFILE_RELEASE_DEBUG": "1",
+          "CARGO_PROFILE_RELEASE_STRIP": "none"
+        },
+        "upstream_reports": [
+          "https://github.com/dimforge/rapier/issues/1008",
+          "https://github.com/appsinacup/godot-rapier-physics/issues/640"
+        ],
+        "upstream_cargo_lock_sha256": "63cb5170bd78cec10a46ecc912bfd56e101f7d30ed9bfd97789146f9b682d4dc",
+        "patched_join_source_sha256": "0a63cf10ae1111c4fa3c22d945d505918f36d1165b8176e130573d5259f9a973"
+      },
+      "addon_patch_blob": "241a1483c1a86650e628cc2e293384231cb5614e",
+      "addon_patch_sha256": "8912eaf3b0bc5a926d0a9782913f5e3b3b168792558dcb131ac3544a2b5103de",
+      "addon_patch_applied": true,
+      "retirement_patch_blob": "ad0026c518ba6bef8ab9bd21b2916b6461dd7d7f",
+      "retirement_patch_sha256": "33da4dafd016a663caf8156d6c251c51fdc5f9608bcae85c98e4de5877b1d9b5",
+      "retirement_patch_applied": true,
+      "retirement_base_source_blob": "3bda2d705f0d8e81101e5d043f7465189ce12f0a",
+      "retirement_result_source_sha256": "8947dd15756e0de889f7d0c00a688252a99e00faf9e2af2807c275cd910c4dac",
+      "addon_base_source_blob": "eb098da26fbeb7df3960926cfe734342b0fa686b",
+      "addon_result_source_sha256": "688dae7564ea22ff9e4ca908e71f81d0e3e1ef9afc05ff943c618379e5e563b2",
+      "build_lock_sha256": "0951b69d1b59c70c915f59bcae8390291ad9b89b4eb976ac8f3dfbed0fa7c46b",
+      "upstream_cargo_lock_sha256": "63cb5170bd78cec10a46ecc912bfd56e101f7d30ed9bfd97789146f9b682d4dc",
+      "resolved_cargo_lock_sha256": "6711ce94ea78d86e20cdd5b3eb4f5ff5c38499811afe3627f883d26fc370f6eb",
+      "join_source_sha256": "0a63cf10ae1111c4fa3c22d945d505918f36d1165b8176e130573d5259f9a973",
+      "godot_version": "4.7.stable.official.5b4e0cb0f",
+      "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "rustc": "rustc 1.98.0 (88d9e12ae 2026-08-18)\nbinary: rustc\ncommit-hash: 88d9e12ae178fab0fb5cc050a94da85685d449ea\ncommit-date: 2026-08-18\nhost: x86_64-unknown-linux-gnu\nrelease: 1.98.0\nLLVM version: 22.1.8\n",
+      "join_regression_exit": 0,
+      "artifacts": {
+        "Cargo.lock": "6711ce94ea78d86e20cdd5b3eb4f5ff5c38499811afe3627f883d26fc370f6eb",
+        "join-regression.log": "1803ae2d94813480603b3540f00bdc6cd72d69a655da26d2888c98f4d3c7d45f",
+        "addon-0.35.2-retired-object-shape-owners.patch": "33da4dafd016a663caf8156d6c251c51fdc5f9608bcae85c98e4de5877b1d9b5",
+        "core-boundary.log": "77c822ac8089b90f85aaf251ca5f09037ad231325bb7ff8a8b24c0a4eba43187",
+        "addon-0.35.2-authored-mass-readiness.patch": "5fa4dc716a5b76adfe8fee55728d433c47a347cedf3003eed7957f3ce3a53491",
+        "libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "4eb4e940345333ab7c1ff8212f2e18f1d1824c7e90aa849fd9735e054adad5bc",
+        "rapier-0.35.1-ccd-invalidation.patch": "3627bbfa344b2b79e9ecbfc6aaf9cd787a57b27d4ee65e6794cc4569025e2f11",
+        "addon-0.35.2-pending-capture-guard.patch": "0e7b8f505b7e08e9f9041e7142467d43e9edde9f918433b7cbd0fbfbb330519c",
+        "addon-0.35.2-query-view-reuse.patch": "85b3459677a04fd8235cd330ef405bd41c7f8fa5d16228d376ada3617f7b3a4e",
+        "addon-0.35.2-query-view.patch": "569c927ec2ecf11730fd07945fc9a1b9673eaf6298af771bb58f82c0efb483d8",
+        "addon-0.35.2-solved-contact-publication.patch": "2cf5b6bf448f9f067c0d41d3d7e235d9ec8a9b4dc1a89cb0f19fd9d112d815b2",
+        "rapier-0.35.1-pending-island-guard.patch": "a4dc15be2f567cab43003ce25e50cd6725156078e8de3cefc3817b0dd5888c48",
+        "addon-0.35.2-shape-replacement-ownership.patch": "8912eaf3b0bc5a926d0a9782913f5e3b3b168792558dcb131ac3544a2b5103de",
+        "addon-0.35.2-contact-world-identity.patch": "d9ed637fe51bf183ae179045136053ca0efd24a9f7be7a7429a3b8190db79f7a",
+        "core-boundary.json": "fbe3c1c15db4767495058e4455b26f98c5ec6aaa3072387234a24f18396a0ac6"
+      }
+    },
+    "additional_campaigns": {
+      "original_162": {
+        "campaign_sha256": "8d9ad245d70e274f8e28e36598506b18cd4e74e54383e99cface825d86b64c13",
+        "rows": 162,
+        "apparatus_ok": true,
+        "all_cases_correct": true,
+        "expected_signature_ok": true
+      },
+      "production_supplement": {
+        "campaign_sha256": "da3072f48251a030859d56bf5e9e5c5f4b4b48c9e0e8ae29fcbe2a01a240d02d",
+        "rows": 128,
+        "apparatus_ok": true,
+        "required_pass": 108,
+        "required_fail": 0,
+        "exploratory_pass": 16,
+        "exploratory_failures": [
+          "ccd-dynamic-crossing-t1-r0",
+          "ccd-dynamic-crossing-t1-r1",
+          "ccd-dynamic-crossing-t4-r0",
+          "ccd-dynamic-crossing-t4-r1"
+        ]
+      },
+      "core_lifetime": {
+        "schema": "rapier-core-lifetime-execution/v1",
+        "ok": true,
+        "build_source": "81aed514a61d370198828db8937bd23d234533c8",
+        "build_tree": "ec625a53271ce7177dfa5c8ca7c11973e88b13d2",
+        "build_manifest_sha256": "c6a5d715532a0ade68ff7f14ee1d65ccd29890852a8246804438a4eaa5de220a",
+        "apparatus_source": "81aed514a61d370198828db8937bd23d234533c8",
+        "apparatus_sha256": {
+          "core_lifetime.py": "fbdee786f0ef4c82270d88fe1cfee645fe0cb4dc2dc578cda521506b408177f1",
+          "core_lifetime_probe.rs": "f8ba8981c1408ef6ed7b019408287a023552e20eff91ce4ccff333e64983579d"
+        },
+        "scope": "Exact selected raw core and addon dependency graph. Standalone executable; not actual Godot execution or process memory reclamation evidence.",
+        "apparatus_committed": true,
+        "command": [
+          "cargo",
+          "+1.98.0",
+          "run",
+          "--locked",
+          "--release",
+          "--features",
+          "serde-serialize,parallel,register-docs,single-dim2,api-custom",
+          "--example",
+          "cybersand_geometry_lifetime_probe",
+          "--",
+          "/workspace/scratch/e48ae732449c/backend-world-fence-lifetime-retry/result.json"
+        ],
+        "returncode": 0,
+        "executable_sha256": "de4c4037f02d5b52e21827055819a4f424dc603c8513143bc114da8961a5b649",
+        "result_sha256": "4d44f8876eb6f625f69e005817a3ad9cb0d44ace7d8baa9cf3082b0f3d7b69e2",
+        "execution_log_sha256": "a2882724d6b6a77a143ddf3098dc623625f558e4854174566db55f513f679e9a",
+        "runtime_sha256": "4eb4e940345333ab7c1ff8212f2e18f1d1824c7e90aa849fd9735e054adad5bc",
+        "world_lifetimes": 12,
+        "held_owner_controls": 6
+      },
+      "failed_initial_lifetime_invocation": {
+        "receipt": {
+          "schema": "rapier-core-lifetime-execution/v1",
+          "ok": false,
+          "build_source": "81aed514a61d370198828db8937bd23d234533c8",
+          "build_tree": "ec625a53271ce7177dfa5c8ca7c11973e88b13d2",
+          "build_manifest_sha256": "c6a5d715532a0ade68ff7f14ee1d65ccd29890852a8246804438a4eaa5de220a",
+          "apparatus_source": "81aed514a61d370198828db8937bd23d234533c8",
+          "apparatus_sha256": {
+            "core_lifetime.py": "fbdee786f0ef4c82270d88fe1cfee645fe0cb4dc2dc578cda521506b408177f1",
+            "core_lifetime_probe.rs": "f8ba8981c1408ef6ed7b019408287a023552e20eff91ce4ccff333e64983579d"
+          },
+          "scope": "Exact selected raw core and addon dependency graph. Standalone executable; not actual Godot execution or process memory reclamation evidence.",
+          "apparatus_committed": true,
+          "error": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/e48ae732449c/backend-build-world-fence/addon/target/release/libgodot_rapier.so'"
+        },
+        "disposition": "Incomplete invocation: omitted existing --target-cache argument. No physics executed; preserved as failed. Separate corrected invocation passed original assertions."
+      }
+    }
+  },
+  "disposition": {
+    "cross_world_defect": "Corrected in scoped Linux execution; hosted Windows pending.",
+    "transverse_ccd": "Four existing exploratory failures unchanged and still unresolved by this correction.",
+    "physical_owner_acceptance": "Pending; Draft/HOLD remains."
+  }
+}

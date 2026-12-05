@@ -1,0 +1,58 @@
+{
+  "branch": "work/material-closure-003-scientific-evidence",
+  "principal_ref_moved": false,
+  "principal_source": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "published_checkpoints": [
+    {
+      "hosted": "8db3506bf5664fe7c1dae20c7f0edd73734cb42e",
+      "hosted_parent": "58186571629d0eba0cd9616b14b04b60921c77a5",
+      "local": "b5a8690b16f20be5041be2cd7c09a19776165352",
+      "scope": "Separate observer implementation, retained for reproduction; excluded from principal material source",
+      "tree": "87e07d77c40b2ac2539e12b7a77b7b36a6dbe85b"
+    },
+    {
+      "exact_git_blobs_created": 22,
+      "hosted": "6a0aac59543d10e70290b952acdfe4666b0cf55c",
+      "hosted_parent": "8db3506bf5664fe7c1dae20c7f0edd73734cb42e",
+      "local": "11ffe1ca06cdceee9b1ed05715900303694e6e77",
+      "scope": "Audit evidence only",
+      "tree": "78090a491de45abcf28bd64c8c843f1483f6c360"
+    },
+    {
+      "exact_git_blobs_created": 26,
+      "hosted": "dbe6b9b9fc91bca582a08156bfe3eb9eb52bb17e",
+      "hosted_parent": "6a0aac59543d10e70290b952acdfe4666b0cf55c",
+      "local": "9d1ff042c159066413deba192671abd9ff841516",
+      "scope": "Audit evidence only",
+      "tree": "f8ebde75d59bb380833cb771f8acf1b519e5ef93"
+    },
+    {
+      "exact_git_blobs_created": 4,
+      "hosted": "6c937d6bbb9a3d09bc09610c354917f738bc151b",
+      "hosted_parent": "dbe6b9b9fc91bca582a08156bfe3eb9eb52bb17e",
+      "local": "6d6452dae4fded8d9b9f563e0e38ec5d985d44b4",
+      "scope": "Audit evidence only; independent original/final ordinary-tail interpretation",
+      "tree": "da4f6d454724aeea3816e62941360d6b0f503258"
+    }
+  ],
+  "schema": "cybersand.material-closure-003.science-evidence-publication.v1",
+  "separate_original_local_raw_custody": {
+    "branch": "work/material-closure-003-local-science-custody",
+    "checkpoints": [
+      {
+        "hosted": "490ec61c7e7d7ea9c100480eabfd6612566da75a",
+        "hosted_parent": "e9758030b8b4fd55a7663c53536974bd256ba56e",
+        "local": "068e424b68a48aafc1e9ac3310ab42cdc2c34ed0",
+        "tree": "7a2577276f073595b22c9f3cdd8c2f3edcb954a0"
+      },
+      {
+        "hosted": "dd19ea1d46e52e0c01378ae6b3af5d0ea927b17c",
+        "hosted_parent": "490ec61c7e7d7ea9c100480eabfd6612566da75a",
+        "local": "90d5c97d981efff78594bbf7b2a55782877dc138",
+        "tree": "c715232c5877caf5806d21249d2dadd68c24dcf6"
+      }
+    ],
+    "scope": "Complete first local near-cut raw witness and operationally interrupted ENOSPC timing attempt; original ancestry preserved, no principal source mutation"
+  },
+  "verification": "Every local blob was read in bounded chunks with exact base64-length checks; returned Git blob identity matched; complete create_tree SHA matched each local tree before creating its normally parented hosted commit. Original ZIP streams and their sealed parts are retained unchanged."
+}

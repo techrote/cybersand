@@ -1,0 +1,85 @@
+name: ObjectShard R5 cumulative actual engine preflight
+# Includes exact R5 native-debris headers compiled by cyber_object_shard_m5_state.hpp.
+on:
+  push:
+    branches: [preflight/objectshard-r5-adoption-001]
+    paths: ['.github/workflows/objectshard-r5-adoption-engine.yml']
+permissions:
+  contents: read
+concurrency:
+  group: objectshard-adoption-engine-${{ github.run_id }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+jobs:
+  linux-engine-focused:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Preserve source line endings
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Prepare pinned native dependencies
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/scons"
+          "$RUNNER_TEMP/scons/bin/python" -m pip install --require-hashes -r tools/requirements-build.txt
+          git init "$RUNNER_TEMP/godot-cpp"
+          git -C "$RUNNER_TEMP/godot-cpp" remote add origin https://github.com/godotengine/godot-cpp.git
+          git -C "$RUNNER_TEMP/godot-cpp" fetch --depth=1 origin "$GODOT_CPP_COMMIT"
+          git -C "$RUNNER_TEMP/godot-cpp" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/godot-cpp" rev-parse HEAD)" = "$GODOT_CPP_COMMIT"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Build actual cumulative native extension
+        env:
+          GODOT_CPP_ROOT: ${{ runner.temp }}/godot-cpp
+          SCONS_PYTHON: ${{ runner.temp }}/scons/bin/python
+          SCONS_JOBS: '2'
+          CYBERSAND_REAL_CXX: /usr/bin/g++-13
+          LINUX_CXX: /usr/bin/g++-13
+        run: python3 tools/objectshard_m5/synthesis_qualification/build_and_run.py build --platform linux --output build/adoption-engine/linux-native
+      - name: Materialize selected Rapier and acquire exact engine
+        run: |
+          set -euo pipefail
+          python3 tools/ci/materialize_lfs.py --expected-source "$GITHUB_SHA" --output build/adoption-engine/linux-lfs \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so \
+            --include godot/tools/gentek_reciprocal
+          chmod +x godot/tools/gentek_reciprocal
+          curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/godot.zip" \
+            'https://downloads.godotengine.org/?flavor=stable&platform=linux.64&slug=linux.x86_64.zip&version=4.7'
+      - name: Execute focused original lifecycle and adverse-control witnesses
+        run: |
+          python3 tools/objectshard_m5/synthesis_qualification/build_and_run.py engine \
+            --platform linux --godot-archive "$RUNNER_TEMP/godot.zip" \
+            --native-manifest build/adoption-engine/linux-native/native-candidate.json \
+            --test test_object_shard_owned_session.gd=OBJECT_SHARD_OWNED_SESSION \
+            --test test_native_mechanical_interval.gd=NATIVE_MECHANICAL_INTERVAL \
+            --test test_object_shard_m5_compact_envelope.gd=M5_COMPACT_ENVELOPE_RESULT \
+            --test test_object_shard_m5_compact_recut.gd=M5_COMPACT_RECUT_RESULT \
+            --test test_object_shard_m5_compact_step_budget.gd=M5_COMPACT_STEP_BUDGET_RESULT \
+            --test test_object_shard_m5_compact_ui_cancel.gd=M5_RENAISSANCE_COMPACT_UI_CANCEL_RESULT \
+            --test test_object_shard_m5_partial_native_credit.gd=M5_PARTIAL_NATIVE_CREDIT_RESULT \
+            --test test_object_shard_m5_pending_motion.gd=M5_PENDING_NATIVE_MOTION_RESULT \
+            --test test_object_shard_m5_micro_foreign_reset.gd=M5_MICRO_FOREIGN_RESET_RESULT \
+            --test test_object_shard_m5_navigation_retirement.gd=M5_RENAISSANCE_NAVIGATION_RETIREMENT_RESULT \
+            --test test_object_shard_m5_recut_retirement_reuse.gd=M5_RECUT_RETIREMENT_REUSE_RESULT \
+            --test test_object_shard_m5_native_authoring.gd=M5_RENAISSANCE_NATIVE_AUTHORING_RESULT \
+            --test test_object_shard_m5_original_input_refusal.gd=M5_RENAISSANCE_ORIGINAL_INPUT_REFUSAL \
+            --test test_object_shard_m5_scene_gallery.gd=M5_RENAISSANCE_GALLERY_RESULT \
+            --scene object_shard_m5_destruction.tscn=M5_RENAISSANCE_LAB_RESULT \
+            --output build/adoption-engine/linux-engine
+      - name: Retain source-bound candidate and raw execution evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: objectshard-adoption-engine-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/adoption-engine/
+          if-no-files-found: warn
+          retention-days: 30

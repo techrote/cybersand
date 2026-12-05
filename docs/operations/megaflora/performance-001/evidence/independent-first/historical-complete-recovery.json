@@ -1,0 +1,3696 @@
+{
+  "artifact_metadata_sha256": "9678d95215064eff3ff8cb1ea77cc9f720b77aa77e166dccf59e7641374ba68f",
+  "campaigns": [
+    {
+      "archive_only_not_redownloaded": [],
+      "archive_only_now_verified": [
+        {
+          "bytes": 42768,
+          "path": "predecessor-material_rules.o",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "079add041774af510b6a80ff4b2a0c879c67fa1dd71d4db0e5379763fb91a9d4"
+        },
+        {
+          "bytes": 1021472,
+          "path": "predecessor-scale",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "e2be1686ef9fa3788eabe10b64a7f8bdeb0bb9b092148c1986e200f1a789aaed"
+        },
+        {
+          "bytes": 6040,
+          "path": "predecessor-scheduler_geometry.o",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "a7001157794173d39633baabdad160bf3f7233b1013a9169ac39d8d9a1715fa6"
+        },
+        {
+          "bytes": 208704,
+          "path": "predecessor-settled_world_discovery.o",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "ae93ade3d274f7221b08d847de4e0a67ba3b16440d545750db036330b6e04ab0"
+        },
+        {
+          "bytes": 28690,
+          "path": "predecessor-source/native/bench/megaflora_scale.cpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "aeca8c71e59227813eff24c206ceb0406d6c1a755a09d20865c8a584d29bb6e8"
+        },
+        {
+          "bytes": 8495,
+          "path": "predecessor-source/native/include/cybersand/ballistic_water.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "a278129b53d3fe5d67f8fcfc73af6b40d5603fbdda32ddacef27a9460ae2d534"
+        },
+        {
+          "bytes": 7902,
+          "path": "predecessor-source/native/include/cybersand/bounded_ordered_index.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "79105fd5fe6f3a7f1bda463984aec01b2d067400957c60f88e38db86cc180147"
+        },
+        {
+          "bytes": 14765,
+          "path": "predecessor-source/native/include/cybersand/c_api.h",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "2b92b5b79176ffc92d9d7e67f0ee087cd7200586d9024caa4e8dc46b0b600b45"
+        },
+        {
+          "bytes": 2308,
+          "path": "predecessor-source/native/include/cybersand/default_demo_recipe.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "1ca54bd4939c2e7e458279fbd928c700cf835be5f72772472f7f01e911c69df4"
+        },
+        {
+          "bytes": 6848,
+          "path": "predecessor-source/native/include/cybersand/demo_snapshot.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "d0110a269002fcc001619bb363c9ca83ec36de4e45517eebe525f40a46ffbc8d"
+        },
+        {
+          "bytes": 5486,
+          "path": "predecessor-source/native/include/cybersand/generation_fields.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "e405c49a96e912ce07535c57fc42467849384eddb43d405718bbefa98356da79"
+        },
+        {
+          "bytes": 10120,
+          "path": "predecessor-source/native/include/cybersand/generation_grammar.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "c44524b7523b93f403fb5e8cf751040197e7689850c980fe21bb9dd8a8c922a0"
+        },
+        {
+          "bytes": 772,
+          "path": "predecessor-source/native/include/cybersand/generation_numeric.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "231fd8547985397103388d863297009aee8df944d3be453e6a88ca24ee18bb3a"
+        },
+        {
+          "bytes": 10886,
+          "path": "predecessor-source/native/include/cybersand/generation_planes.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "b0a2cf2c045664cff32818f0e3a6a36b64e95a61d52923091fe1201673968947"
+        },
+        {
+          "bytes": 8745,
+          "path": "predecessor-source/native/include/cybersand/generation_spatial.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "8e02a001775915dc8d8fe9b79c0a1ffb65b51989ffd424a7b847d741a49065e2"
+        },
+        {
+          "bytes": 7088,
+          "path": "predecessor-source/native/include/cybersand/generation_typed_fields.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "012dc286192086b134b1b0e21811aac25ca4cb62b20fd742895698c90d13f151"
+        },
+        {
+          "bytes": 9479,
+          "path": "predecessor-source/native/include/cybersand/granular_contact_response.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "32877bbd6fc7eb85feabab5452250f4a318388cd7b5e7a64b93576123c7caedb"
+        },
+        {
+          "bytes": 7041,
+          "path": "predecessor-source/native/include/cybersand/inertial_cellular.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "826af4e7b9c8d3d2ba0f7d7a6be98e4bbb7575bc12525fc6e7818f499a6c44f8"
+        },
+        {
+          "bytes": 536,
+          "path": "predecessor-source/native/include/cybersand/interaction_policy.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "d959a2ef74afee0f9c2f794ef5ee5362f1d8cfe6fc86a733acf2a17fec54d5ff"
+        },
+        {
+          "bytes": 73581,
+          "path": "predecessor-source/native/include/cybersand/interaction_rules.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5"
+        },
+        {
+          "bytes": 805,
+          "path": "predecessor-source/native/include/cybersand/liquid_comparison.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "9212e0833cd5d2ff07ec37584a1579440991e87bcba7ee4aae88e4fc798e3105"
+        },
+        {
+          "bytes": 6455,
+          "path": "predecessor-source/native/include/cybersand/liquid_construction_refusal.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "542db1338fc6bb86abf8d7b5c9eda664a4f172e19c99c94c9ee0da737d9f0c61"
+        },
+        {
+          "bytes": 4188,
+          "path": "predecessor-source/native/include/cybersand/liquid_policy_catalogue.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "3c40a44516e4edb890d5df9aa2a6fe7cde40ceb02fc41ee5b261ef16e4591e48"
+        },
+        {
+          "bytes": 22826,
+          "path": "predecessor-source/native/include/cybersand/liquid_run_receipt.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "0279b397afef4363122e67ffe3f4f543559b60d140232f7e188722c23498ac5c"
+        },
+        {
+          "bytes": 2537,
+          "path": "predecessor-source/native/include/cybersand/liquid_run_receipt_native_capture.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "2c67c60aacb4ed160d69deef995f4d628fdc1714cdaadfadda80492b035901c2"
+        },
+        {
+          "bytes": 36727,
+          "path": "predecessor-source/native/include/cybersand/liquid_solver_policy.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "c1f2e6b19ad57313eb1c5dd1a4ad56501140d4574f15b26463b4fb513a53827e"
+        },
+        {
+          "bytes": 40675,
+          "path": "predecessor-source/native/include/cybersand/material.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "5f0de8fa930ff70fc5fd8bf80c35156b23657ae4ba5fd123e2e90f61e53b24f3"
+        },
+        {
+          "bytes": 11773,
+          "path": "predecessor-source/native/include/cybersand/material_appearance.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "e5c3da57b36e51a97c23324d549a0c0cef5f66ec1306db31d6e8e2c7ae3df697"
+        },
+        {
+          "bytes": 4940,
+          "path": "predecessor-source/native/include/cybersand/material_audition.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "5377b662cb43788fa614f2097a09639717130648c371428969806fee2b2ea2a3"
+        },
+        {
+          "bytes": 3708,
+          "path": "predecessor-source/native/include/cybersand/material_baseline.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "f30727779d12bdcf7dd00f7fb7dc126b2c4d69ad9f289e3c94d4cf65398bc345"
+        },
+        {
+          "bytes": 1265,
+          "path": "predecessor-source/native/include/cybersand/material_capabilities.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "d08f9d3da90bd2e9dbf903ee6409264aa3bad0f4d2ffdcd89587541be5e3aef4"
+        },
+        {
+          "bytes": 1975,
+          "path": "predecessor-source/native/include/cybersand/material_rules.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "175b44abd8585b909cb1a85f31b0ba810cf2f7050898bf8b6006a8cc17577362"
+        },
+        {
+          "bytes": 2408,
+          "path": "predecessor-source/native/include/cybersand/megaflora.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "2e6ead9d3e929c9b68c72321af65fd7e8a26d397d912c68f11ea4e8d523dad33"
+        },
+        {
+          "bytes": 18773,
+          "path": "predecessor-source/native/include/cybersand/megaflora_colonies.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "ed561c221bbeb0773adf618333620b81b61c6fdea5463887074ce8971fc99153"
+        },
+        {
+          "bytes": 11880,
+          "path": "predecessor-source/native/include/cybersand/megaflora_fungal.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "67d751363274e44e67df482e9ca396613139b503c783b1dc2005ec3d1e1b87a0"
+        },
+        {
+          "bytes": 11869,
+          "path": "predecessor-source/native/include/cybersand/megaflora_woody.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "cbd186948d80dcaaf694792123685a07fe53d3b89543d2595b92f5fd3038568b"
+        },
+        {
+          "bytes": 6844,
+          "path": "predecessor-source/native/include/cybersand/paint_fill_planner.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "ea2296d9cc3bfb57c506af4abcccef57bd92447e24ff4aa72aed33f1cf0f7cd1"
+        },
+        {
+          "bytes": 6902,
+          "path": "predecessor-source/native/include/cybersand/persistent_area_continuation.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "a20d29b7dfb9c33d7b050e875ba5f6a25c7aabcedbf8658b512cf14e7d82e043"
+        },
+        {
+          "bytes": 2320,
+          "path": "predecessor-source/native/include/cybersand/physics_diagnostics.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "f027346b04b12ca67a1d38d1e772ff3992ab0a1807f710ca4b709631dac7f0e4"
+        },
+        {
+          "bytes": 2800,
+          "path": "predecessor-source/native/include/cybersand/precision_storage.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "7b7bbdfa6ac5618665b22cf619bbba64c03caeea997a24c94ebdff9902dd4266"
+        },
+        {
+          "bytes": 5499,
+          "path": "predecessor-source/native/include/cybersand/prepared_setup_identity.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "c923cf352014e143abca6ce8837e536edf3b9d69ea444a6cef805ddc8ea034ee"
+        },
+        {
+          "bytes": 11887,
+          "path": "predecessor-source/native/include/cybersand/prepared_world.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "bf1fb2f551c54ab8818dcc6bb4486c0ecbf5997b98debd3b964e899bc159b8f2"
+        },
+        {
+          "bytes": 7548,
+          "path": "predecessor-source/native/include/cybersand/pressure_flow.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "a01e3a6f8f95d52f6e370edacb29cc7408f5dc151b280acf7ad241b46e49627d"
+        },
+        {
+          "bytes": 5647,
+          "path": "predecessor-source/native/include/cybersand/pressure_optimization.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "4ecc1609b07fd4ecbd50c752e11d8722c3353e3e6bbc17097c7a59967d9b6d33"
+        },
+        {
+          "bytes": 5885,
+          "path": "predecessor-source/native/include/cybersand/pressure_setup_capacity.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "8461ef15f8603a39ae1c45d9a983370131f90c28f646173d03927cc3689c0239"
+        },
+        {
+          "bytes": 4047,
+          "path": "predecessor-source/native/include/cybersand/quantity_ledger.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "d8c6463c7cea7193e8257115f6eddee911cc85467d5f2ab9be830f6ee7756a79"
+        },
+        {
+          "bytes": 3429,
+          "path": "predecessor-source/native/include/cybersand/render_snapshot.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "2b7cefd96ab65aced44d117682ca560f5530bf02fdb6ef4e21150c6ef9a456fb"
+        },
+        {
+          "bytes": 2208,
+          "path": "predecessor-source/native/include/cybersand/scheduler_geometry.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "69ad265aa5cb9823131b46c533a511c71fe089c2f2e3cae3d9950086f6f51460"
+        },
+        {
+          "bytes": 18008,
+          "path": "predecessor-source/native/include/cybersand/settled_discovery.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "e98d772de9ed42397da48b30dc20cd8527ef1100a71757cf0b8a0a6811b150c3"
+        },
+        {
+          "bytes": 222294,
+          "path": "predecessor-source/native/include/cybersand/settled_regions.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "05577c38da9e7fa6f2bbf1e6d589ee104dba71a840974843ff582326900493a1"
+        },
+        {
+          "bytes": 13400,
+          "path": "predecessor-source/native/include/cybersand/settled_world_discovery.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "ab71dc2e0e13b0cc580ba3ce981a321f36b7b83d7904dd899f8746fd0e8d7138"
+        },
+        {
+          "bytes": 5051,
+          "path": "predecessor-source/native/include/cybersand/sha256.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "0dd46c3dd8d3222c659b6b602e0c798f3c22afc034a7f1587d6ca7bcb5b1fcf7"
+        },
+        {
+          "bytes": 16339,
+          "path": "predecessor-source/native/include/cybersand/soliding_lifecycle.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "044335712b4bfcec62a239a57092f11bc5598cc1b9a2427ef0ddbaf1d1d214cd"
+        },
+        {
+          "bytes": 3861,
+          "path": "predecessor-source/native/include/cybersand/transport_policy.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "5943ae6a9479813768d1a62f54895e468288fc19ccb9c2f4b29f4a13aa41dd29"
+        },
+        {
+          "bytes": 498,
+          "path": "predecessor-source/native/include/cybersand/water_cellular_yield.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "64166e69983a5373a5d61539126e813d7797a69b61abd2d314f723bedd4fdd85"
+        },
+        {
+          "bytes": 3527,
+          "path": "predecessor-source/native/include/cybersand/water_experiment_policy.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "60b6ef5e611ba39eb0d6220115eb2f0662bc58e02b56c0966a239e30ad57dfaf"
+        },
+        {
+          "bytes": 19579,
+          "path": "predecessor-source/native/include/cybersand/water_normalization.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "5f33817ee4b1600e8d16efb861b5a532222c8b8f95c05e05333c371518158d49"
+        },
+        {
+          "bytes": 12128,
+          "path": "predecessor-source/native/include/cybersand/wave_flow.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "4166f4622ce64ced588afc7bac8e4c6c52aa68134d4bc983e28a8cd56341200b"
+        },
+        {
+          "bytes": 7673,
+          "path": "predecessor-source/native/include/cybersand/workbench_authoring_patch.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "ac2b359e9b4daba1d6ef57fa65e813475d247dddb49cc634b0104262f0517314"
+        },
+        {
+          "bytes": 51857,
+          "path": "predecessor-source/native/include/cybersand/world.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "e14e094d556d3cf04e1dead54cea856297b0c8a36c6b5867d7f6049c2338b16d"
+        },
+        {
+          "bytes": 15733,
+          "path": "predecessor-source/native/include/cybersand/world_generation.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "48df4a3434ea9253527c8df3a315c5b52909aedc7ca95d2c827d63ba3c4d8d4d"
+        },
+        {
+          "bytes": 27466,
+          "path": "predecessor-source/native/src/c_api.cpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "b5be05c36810bbb08268e81d1ecd093dd5970288a51346dd36ba3c6048dc1344"
+        },
+        {
+          "bytes": 83427,
+          "path": "predecessor-source/native/src/generation_architecture_classic.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "ae2ce0a5540619d3d81dfb6f6d075d11c13822d36d8e2848047adcf238937c6a"
+        },
+        {
+          "bytes": 5625,
+          "path": "predecessor-source/native/src/generation_architecture_megablock.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "d623a38d484c6b4a6d252c3404854a58f8297dfb7d5878bd226b5ac8b68da8b8"
+        },
+        {
+          "bytes": 7044,
+          "path": "predecessor-source/native/src/generation_architecture_metabolist.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "82c8431eb007ff864b8b56408d63f7ec42afb2f02728f756b7e5d7aab5cf2101"
+        },
+        {
+          "bytes": 8824,
+          "path": "predecessor-source/native/src/generation_architecture_modules.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "3bab22d7ab5430d083991c6dcfdafc2ae74fff64f57b042ccd04c4f4ba6fb732"
+        },
+        {
+          "bytes": 7285,
+          "path": "predecessor-source/native/src/generation_architecture_rosework.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "9782c6c9b5e7f90a74f0282c467c2206c50ceac93211d5f34435665dd8ea3823"
+        },
+        {
+          "bytes": 30092,
+          "path": "predecessor-source/native/src/generation_fields.cpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "0f4139421792d9e17c069b542620356a2978a09f7254bc4f11c1b725729a4df3"
+        },
+        {
+          "bytes": 78564,
+          "path": "predecessor-source/native/src/generation_grammar.cpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "9c0367c885f1107c00cc143334c57b49617bb7b0e7a02f5373fdd4d4bdf40453"
+        },
+        {
+          "bytes": 6030,
+          "path": "predecessor-source/native/src/generation_interlaced_viaduct.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "b5e48c47fced9c916b62334ba8805d5a3f291900d17d58f0c1c1c6c68c001986"
+        },
+        {
+          "bytes": 5675,
+          "path": "predecessor-source/native/src/generation_interlock_brutalism.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "83ef2033d7ac84f77a16aae871c23144f841836f46210a0402c51f1c655cec03"
+        },
+        {
+          "bytes": 2315,
+          "path": "predecessor-source/native/src/generation_megablock_programme.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "578100da73227831b1da418bed63ef6e4931565cd56cc04971926aa73b3cb369"
+        },
+        {
+          "bytes": 55771,
+          "path": "predecessor-source/native/src/generation_planes.cpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "fde22fa3495dacefc779a6187dd954289c9e0fc4c5ba83036a036f42d537a7cb"
+        },
+        {
+          "bytes": 30074,
+          "path": "predecessor-source/native/src/generation_spatial.cpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "8f99e577b7bec07142daf7c0e273146991528cdc3a13e6bf2301f14a7f049961"
+        },
+        {
+          "bytes": 6583,
+          "path": "predecessor-source/native/src/generation_suspended_arcology.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "e4210a8e9401621c8aa12c2781218dc77842dcaa4d50afcf05ca0b72aed12258"
+        },
+        {
+          "bytes": 72601,
+          "path": "predecessor-source/native/src/generation_typed_fields.cpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "c3d2c2767cd0a10af967e8c975f11cbad9761e2b819d013fc5f7cf91bd832f5d"
+        },
+        {
+          "bytes": 6918,
+          "path": "predecessor-source/native/src/material_renaissance002_artistic.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "62471bf24efd1cc12c3de8c7b1a9bd19c894bb526efaa42495eda2e1cd94977a"
+        },
+        {
+          "bytes": 9962,
+          "path": "predecessor-source/native/src/material_renaissance002_living.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "a5d057be069d25e5659dd85ff5bac18e3234d980739bca64bf366704a6666f85"
+        },
+        {
+          "bytes": 16063,
+          "path": "predecessor-source/native/src/material_renaissance_exotic.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "2b487d4e9ead80329773b452f09ef1d4b154a43d002fc3e614bcaeaa9ede1ac8"
+        },
+        {
+          "bytes": 6703,
+          "path": "predecessor-source/native/src/material_rules.cpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "94928fa8f16010efaa3326750a3e951101e6905f3eafe8f99c0935ab33f0de8d"
+        },
+        {
+          "bytes": 8789,
+          "path": "predecessor-source/native/src/persistent_worker_pool.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "ec16a2b99c478444cdf3577cc7e18bafe9498a24e543ab401ead3c811119ea8c"
+        },
+        {
+          "bytes": 4659,
+          "path": "predecessor-source/native/src/render_snapshot.cpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "3239c4379f556f3a1e602d109b975e7d5522c3038dc7c9580e89a800c15f2f3c"
+        },
+        {
+          "bytes": 1549,
+          "path": "predecessor-source/native/src/render_snapshot_internal.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "c36e3b4f41db0f4ac96788a74f66b92407690dccc8609951428ec7b54c292998"
+        },
+        {
+          "bytes": 3363,
+          "path": "predecessor-source/native/src/scheduler_geometry.cpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "6ddfd5c5601a63edbcc1a8c430dcfe6332cbe54109c6b1d3763f933a6be38764"
+        },
+        {
+          "bytes": 54297,
+          "path": "predecessor-source/native/src/settled_world_discovery.cpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "5f56ab11ac22eb6af105f52a3abca4ef91a0db1d0046855793123fa941e728b6"
+        },
+        {
+          "bytes": 291772,
+          "path": "predecessor-source/native/src/world.cpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "8852947a8894a3df5c09807229a45bdf03e7d2c6ee46bee33641c6538c1cdcb6"
+        },
+        {
+          "bytes": 43703,
+          "path": "predecessor-source/native/src/world_ballistic.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "081e0a2e9454658326ed847e7c87e8042b38839835c32b2cd0038855b59548dc"
+        },
+        {
+          "bytes": 123682,
+          "path": "predecessor-source/native/src/world_generation.cpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "9d9d6e672f689b5824ab8869232070aa2bef61cd8c42869cc41430bc2f67cb52"
+        },
+        {
+          "bytes": 23384,
+          "path": "predecessor-source/native/src/world_inertial.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "51fa78b33df7ea5e7e468c670b348ae24a19fd41905e2e78d9e841fa99af1491"
+        },
+        {
+          "bytes": 17079,
+          "path": "predecessor-source/native/src/world_living_kernels.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "1e0d4f83704da27334ef139815ab98c3c7acdbc6b6073d5c700c350c2276095a"
+        },
+        {
+          "bytes": 17287,
+          "path": "predecessor-source/native/src/world_material_audition.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "d9651d0d651c0b4272be4530303e2cec13478438ae241c170c5a19d2cecfb2fd"
+        },
+        {
+          "bytes": 13170,
+          "path": "predecessor-source/native/src/world_megaflora.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "1507b42b0895e0e016a3553f2f2457a4da89112d819b0e054f9c4e2823f07a1d"
+        },
+        {
+          "bytes": 173587,
+          "path": "predecessor-source/native/src/world_pressure.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "70c617cea5556bb6121aba3b09af37ee7774fb6c08719dcf60b7042b72566817"
+        },
+        {
+          "bytes": 25700,
+          "path": "predecessor-source/native/src/world_pressure_cache.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "9a90d1cae841fbb151658c4ed130d3f7b7fdb2bc883d2d2bfec54715476511b7"
+        },
+        {
+          "bytes": 9365,
+          "path": "predecessor-source/native/src/world_pressure_cache_state.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "cf516d4d6d3363563c2273e29ee0ef2525654cf552031c74efb923ed4ac062b3"
+        },
+        {
+          "bytes": 3232,
+          "path": "predecessor-source/native/src/world_pressure_column_failure.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "103cd884f1fd1ed6ca279be47aa6b8ba9f848f1c1205c632fa176c02e182a268"
+        },
+        {
+          "bytes": 9799,
+          "path": "predecessor-source/native/src/world_pressure_gas_cache.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "a93ee3fbd9911a4eba673ce3f5af573f8df8c66fe7f0dce7053921ebd22b4962"
+        },
+        {
+          "bytes": 9621,
+          "path": "predecessor-source/native/src/world_pressure_state.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "e7444b96c7e03cbd83b352707e55d999fb939859b41783f5bf51bb40b4d2caa2"
+        },
+        {
+          "bytes": 26220,
+          "path": "predecessor-source/native/src/world_quantity.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "4ff7dd56d93d389cb3451dae82619edf0934d2bed5703ce673e1a5d95310d489"
+        },
+        {
+          "bytes": 113964,
+          "path": "predecessor-source/native/src/world_wave.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "9993b94ef76fcbab33dd332952b009fda29fdb3b7ae4ba6712aab1672f071585"
+        },
+        {
+          "bytes": 1049496,
+          "path": "predecessor-world.o",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "fb1559cafea43d0a15ba80e85060962d0799fd85f92431277cf9b320ed1576e1"
+        },
+        {
+          "bytes": 3145745,
+          "path": "scale/w1/botanical-forest-1024x1024/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "2a12cd70388cfa34f14240198b49473da2369ac27da267fde84a56ae2ebe5bbf"
+        },
+        {
+          "bytes": 3145745,
+          "path": "scale/w1/botanical-forest-1024x1024/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "5dea6c15f44f9a39ba3849696224a5efbdf1187d61ef91f445df6a9b86f479e7"
+        },
+        {
+          "bytes": 3145745,
+          "path": "scale/w1/botanical-forest-1024x1024/tick-32768.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "dff9ff0bf2b9fc8d75c2a4ceb03f94f49f2f83e63e1fd570f3e3d2776f2e4560"
+        },
+        {
+          "bytes": 1572880,
+          "path": "scale/w1/botanical-forest-1024x512/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "1bec1e0e1b2b580fb41044a031e876a72be6eae353598e303ab63d2eba1b2ff8"
+        },
+        {
+          "bytes": 1572880,
+          "path": "scale/w1/botanical-forest-1024x512/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "f131f5e35d817763f679fc00e11a97c408b76f3515439b0c428fdf1ec8141dfc"
+        },
+        {
+          "bytes": 1572880,
+          "path": "scale/w1/botanical-forest-1024x512/tick-32768.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "69c72c2b58fbb22a2419828acf897835eadcb5d172d2bce0be94f85191d2e05a"
+        },
+        {
+          "bytes": 6291473,
+          "path": "scale/w1/botanical-forest-2048x1024/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "a677fcfccaadc45080ab0ed117e021ee66574441c07f92bfd8cb453bf8eb6834"
+        },
+        {
+          "bytes": 6291473,
+          "path": "scale/w1/botanical-forest-2048x1024/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "ff1fb89d53db5daf887e878ba7ef8a638b3d45247addbcc5e3018c5abe133004"
+        },
+        {
+          "bytes": 6291473,
+          "path": "scale/w1/botanical-forest-2048x1024/tick-32768.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "a3d66779f44695aa04f8078918a7b19bd807b56f25f77f38d89b60bb375ba8e3"
+        },
+        {
+          "bytes": 12582929,
+          "path": "scale/w1/botanical-forest-4096x1024/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "6b0114cdeb38ba405f7562e2e63cfe3711fc1cb7c9894895d75d89c1021a525d"
+        },
+        {
+          "bytes": 12582929,
+          "path": "scale/w1/botanical-forest-4096x1024/tick-15221-budget.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "3b3ba567fc9c284066ad347c5a4e1c889310db673fa2e525500dde9df195c23b"
+        },
+        {
+          "bytes": 12582929,
+          "path": "scale/w1/botanical-forest-4096x1024/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "5388d009466db89cc82b840e6c02826c042efffa42479e0ae28950f3bc93dca2"
+        },
+        {
+          "bytes": 786447,
+          "path": "scale/w1/botanical-forest-512x512/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "379c5ac7cbad21962f726fe441169bc6b9da80637a2661dc6e57b4696711b7ed"
+        },
+        {
+          "bytes": 786447,
+          "path": "scale/w1/botanical-forest-512x512/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "dd0009d8b3f4cf1ee599a240fbbc0822201f093dbb704769f302a23d9e887f24"
+        },
+        {
+          "bytes": 786447,
+          "path": "scale/w1/botanical-forest-512x512/tick-32768.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "8618261fd7b01ac75c5bd9ec328ea3439cc369fbc09de832b8b6b7e611d30ee3"
+        },
+        {
+          "bytes": 25165841,
+          "path": "scale/w1/botanical-forest-8192x1024/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "7e9a8075c0f1ff6ec5c2295f1f536974538d4b77724533ec53c79a1043eecc68"
+        },
+        {
+          "bytes": 25165841,
+          "path": "scale/w1/botanical-forest-8192x1024/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "4d956d3887b4e7063c262fcd1a5d3fdd850238e24fedf5a3a617031de3fe4d38"
+        },
+        {
+          "bytes": 25165841,
+          "path": "scale/w1/botanical-forest-8192x1024/tick-5818-budget.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "90609d06dbadc26c1397d960a62426bc4d42b2b5317e50d10fae45d8da698a2d"
+        },
+        {
+          "bytes": 3145745,
+          "path": "scale/w1/botanical-fungal-1024x1024/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "d3a1fd1cca316b265d3e31a5658106752c1cb73df61a9a696e11286cba6675aa"
+        },
+        {
+          "bytes": 3145745,
+          "path": "scale/w1/botanical-fungal-1024x1024/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "f7b52fa506c21cc92a0b6f3c9e311cd28646caa94ec1ef2854860f98a933fe2e"
+        },
+        {
+          "bytes": 3145745,
+          "path": "scale/w1/botanical-fungal-1024x1024/tick-8192.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "a88953c86fee04dfc5316277700c504c413eba2dbffd1127d8e975bb99b49d72"
+        },
+        {
+          "bytes": 1572880,
+          "path": "scale/w1/botanical-fungal-1024x512/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "00ed77a17869e7d5ccf671ba5b1a31ad7afa20294e407511e417b48221dbe50f"
+        },
+        {
+          "bytes": 1572880,
+          "path": "scale/w1/botanical-fungal-1024x512/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "457cb7b56c050ebbe66348bb657a00c94a7cfec6745cd33e426bfeabc5acb8c7"
+        },
+        {
+          "bytes": 1572880,
+          "path": "scale/w1/botanical-fungal-1024x512/tick-8192.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "4a86f43ca6596d613b7d854bc218a55409c732dfa339c98d05b05d1d7c94665b"
+        },
+        {
+          "bytes": 6291473,
+          "path": "scale/w1/botanical-fungal-2048x1024/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "ccbeed88ee99b4f14175de314cdd35ee994cf2f00f6fbb7979faf4551604ee80"
+        },
+        {
+          "bytes": 6291473,
+          "path": "scale/w1/botanical-fungal-2048x1024/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "dad7061cbdddc0215890318ec05a65b737957d4bd7bf25ab9718c2a4ce49279a"
+        },
+        {
+          "bytes": 6291473,
+          "path": "scale/w1/botanical-fungal-2048x1024/tick-8192.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "4face8c75cfcfb8b7405c4d12b96703e7a36927c884a8e4b1c61c3ce69e21140"
+        },
+        {
+          "bytes": 12582929,
+          "path": "scale/w1/botanical-fungal-4096x1024/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "148f2c0fde42b7ecc615c84adefe6c990f597fa169cbf9f484e6cd4539594c94"
+        },
+        {
+          "bytes": 12582929,
+          "path": "scale/w1/botanical-fungal-4096x1024/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "906b1c434a5a6eda5dce6d18f5dd841cfb022c548f66617e4a9a74601e85dd8f"
+        },
+        {
+          "bytes": 12582929,
+          "path": "scale/w1/botanical-fungal-4096x1024/tick-8192.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "f1a85572bcd55dbfa1543173854e9a64eb790258aeef94ed94b072f53dabc8f3"
+        },
+        {
+          "bytes": 786447,
+          "path": "scale/w1/botanical-fungal-512x512/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "adaa9ef1f244306fb6cfca42f6bb0a345c8ea78a91908ee607c98474dd6ea77c"
+        },
+        {
+          "bytes": 786447,
+          "path": "scale/w1/botanical-fungal-512x512/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "123c27e85199a9e3ff4e1ff321855ec7367fd610509cd5a366b7bfcdf8bf8f73"
+        },
+        {
+          "bytes": 786447,
+          "path": "scale/w1/botanical-fungal-512x512/tick-8192.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "45498963fdb8e65d468c853411b3273da84c5262b06b26820c8e09486d275db9"
+        },
+        {
+          "bytes": 25165841,
+          "path": "scale/w1/botanical-fungal-8192x1024/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "ebb84f9ac54f05a30fffe9000bc98745b11421b6f626a82dc8ed1e106269b31f"
+        },
+        {
+          "bytes": 25165841,
+          "path": "scale/w1/botanical-fungal-8192x1024/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "44bb3f164637e80ea274fca1dcb8f727b559722beaa2374b281f788049aa75e8"
+        },
+        {
+          "bytes": 25165841,
+          "path": "scale/w1/botanical-fungal-8192x1024/tick-8192.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "109d89e63a0efda5ddfd5880c56ccf0166d6a7f36da187a8d0f345cd852128d1"
+        },
+        {
+          "bytes": 3145745,
+          "path": "scale/w1/botanical-monument-1024x1024/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "0a8c7566e33415820376224ae3dacd2a5d37b444e62e91aa1c430708b9679e6a"
+        },
+        {
+          "bytes": 3145745,
+          "path": "scale/w1/botanical-monument-1024x1024/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "6e568a215ff522c922259ce117f608a7f33790d76e2814799fab322fd47e688d"
+        },
+        {
+          "bytes": 3145745,
+          "path": "scale/w1/botanical-monument-1024x1024/tick-32768.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "f865153b8c3492b6be271158d0b2f29179e2520db3f53eb8693841027e446ad6"
+        },
+        {
+          "bytes": 1572880,
+          "path": "scale/w1/botanical-monument-1024x512/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "7a0f8fe0c1ad1cdcb7bb131636e499ac96208dd67f7e1886ea1b0ac2c2c138b6"
+        },
+        {
+          "bytes": 1572880,
+          "path": "scale/w1/botanical-monument-1024x512/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "125e21a77710c34419b4c6e932a05b3db51b1ff3c3cb2c78b8e4eebabb439bd7"
+        },
+        {
+          "bytes": 1572880,
+          "path": "scale/w1/botanical-monument-1024x512/tick-32768.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "12f8399b4c3381091a7e5e5f8a95c532bba9c5861b2f63022667a45cf9327a47"
+        },
+        {
+          "bytes": 6291473,
+          "path": "scale/w1/botanical-monument-2048x1024/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "11f33f78255e10773fae3cc779762c379cf4fcea79761e4fb25eda39e35a4af4"
+        },
+        {
+          "bytes": 6291473,
+          "path": "scale/w1/botanical-monument-2048x1024/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "2db5ebf09b4acc2f1eeea1f1a1a64b512d8713adc8a5561ced533211753bcc5f"
+        },
+        {
+          "bytes": 6291473,
+          "path": "scale/w1/botanical-monument-2048x1024/tick-32768.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "b3b5205b17c83c548f0b538757d8f4b637428231ad7eaa720aa6ec89f28cf6fd"
+        },
+        {
+          "bytes": 12582929,
+          "path": "scale/w1/botanical-monument-4096x1024/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "77e81f12843df28793044ef7c1712799a84bab507150c55d58e8edfcebc96b31"
+        },
+        {
+          "bytes": 12582929,
+          "path": "scale/w1/botanical-monument-4096x1024/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "d8fabd7ff06bb1b01b388654276a0d0b69b25fa2d9f719bb475bf77f78d8fc76"
+        },
+        {
+          "bytes": 12582929,
+          "path": "scale/w1/botanical-monument-4096x1024/tick-32768.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "8ca8824f59780db016cd9761c0fcb0623d9f79f34c81e2df3ac43529bafea522"
+        },
+        {
+          "bytes": 786447,
+          "path": "scale/w1/botanical-monument-512x512/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "f2699126c81ca45c6a624471e01c04db99d925c38376e63f45b647c006ef6743"
+        },
+        {
+          "bytes": 786447,
+          "path": "scale/w1/botanical-monument-512x512/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "1c048d09db020412a2bdf57752a6fcf4cf088a57f1796f58c3f5c3ee22dd4eef"
+        },
+        {
+          "bytes": 786447,
+          "path": "scale/w1/botanical-monument-512x512/tick-32768.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "823e758f0d52ee7864d2b44e78f00569575dbdcb283085cb62435e2940ff51e1"
+        },
+        {
+          "bytes": 25165841,
+          "path": "scale/w1/botanical-monument-8192x1024/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "2367f9b32876eafaa1cb6c2e99729c76492a75b2e737d5cf8933ecc1cf8f0c3d"
+        },
+        {
+          "bytes": 25165841,
+          "path": "scale/w1/botanical-monument-8192x1024/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "823ae716d75d6c67904e3062add8ef043eab094bc00a8a04b29f71fdcebd4e68"
+        },
+        {
+          "bytes": 25165841,
+          "path": "scale/w1/botanical-monument-8192x1024/tick-32768.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "6cc0a3fc56f7d9ba6caa20c3aecd884d27c175df99d30ccee6c22b7bd5504837"
+        },
+        {
+          "bytes": 6291473,
+          "path": "scale/w1/botanical-rested-cut-recovery-2048x1024/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "7e0978fbf07a77197906eff92555c9e9ec5b7e7bf46ac3664badc9a5c862b865"
+        },
+        {
+          "bytes": 6291473,
+          "path": "scale/w1/botanical-rested-cut-recovery-2048x1024/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "20eb3b663e84f6effd3621310ad8a5fcf46c27142addb6fed5d6ed15e1479b79"
+        },
+        {
+          "bytes": 6291473,
+          "path": "scale/w1/botanical-rested-cut-recovery-2048x1024/tick-49152.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "84b16b3e2618de9eaf86a981ed12ecbe2f05c2590fac973c0b83949273349962"
+        }
+      ],
+      "extent_coverage": [
+        {
+          "case": "botanical-monument-512x512",
+          "complete": true,
+          "present": true
+        },
+        {
+          "case": "botanical-forest-512x512",
+          "complete": true,
+          "present": true
+        },
+        {
+          "case": "botanical-fungal-512x512",
+          "complete": true,
+          "present": true
+        },
+        {
+          "case": "botanical-monument-1024x512",
+          "complete": true,
+          "present": true
+        },
+        {
+          "case": "botanical-forest-1024x512",
+          "complete": true,
+          "present": true
+        },
+        {
+          "case": "botanical-fungal-1024x512",
+          "complete": true,
+          "present": true
+        },
+        {
+          "case": "botanical-monument-1024x1024",
+          "complete": true,
+          "present": true
+        },
+        {
+          "case": "botanical-forest-1024x1024",
+          "complete": true,
+          "present": true
+        },
+        {
+          "case": "botanical-fungal-1024x1024",
+          "complete": true,
+          "present": true
+        },
+        {
+          "case": "botanical-monument-2048x1024",
+          "complete": true,
+          "present": true
+        },
+        {
+          "case": "botanical-forest-2048x1024",
+          "complete": true,
+          "present": true
+        },
+        {
+          "case": "botanical-fungal-2048x1024",
+          "complete": true,
+          "present": true
+        },
+        {
+          "case": "botanical-monument-4096x1024",
+          "complete": true,
+          "present": true
+        },
+        {
+          "case": "botanical-forest-4096x1024",
+          "complete": false,
+          "present": true
+        },
+        {
+          "case": "botanical-fungal-4096x1024",
+          "complete": true,
+          "present": true
+        },
+        {
+          "case": "botanical-monument-8192x1024",
+          "complete": true,
+          "present": true
+        },
+        {
+          "case": "botanical-forest-8192x1024",
+          "complete": false,
+          "present": true
+        },
+        {
+          "case": "botanical-fungal-8192x1024",
+          "complete": true,
+          "present": true
+        }
+      ],
+      "hosted_archive": {
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15573028546/zip",
+        "created_at": "2026-12-02T05:26:04Z",
+        "digest": "sha256:937c88daab2cbaa9cdb2799a3c1157bc5fa13c32fbdac9fddcba21d95a3db34c",
+        "expired": false,
+        "expires_at": "2027-03-02T04:00:41Z",
+        "id": 15573028546,
+        "name": "megaflora-002-botanical-costs-a7927aad8b0906006a44f928c56a4657d7662f69-46806734938-1",
+        "size_in_bytes": 14153492,
+        "updated_at": "2026-12-02T05:26:04Z",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15573028546",
+        "workflow_run": {
+          "head_branch": "renaissance/megaflora-002",
+          "head_repository_id": 1350077435,
+          "head_sha": "a7927aad8b0906006a44f928c56a4657d7662f69",
+          "id": 46806734938,
+          "repository_id": 1350077435
+        }
+      },
+      "incomplete_windows": [
+        {
+          "has_summary": false,
+          "observed_ticks": 8191,
+          "path": "comparisons/candidate/w1/rested-cut-recovery-2048x1024",
+          "planned_ticks": 16384,
+          "process_status": "see original execution.json and log"
+        },
+        {
+          "has_summary": false,
+          "observed_ticks": 8191,
+          "path": "comparisons/candidate/w4/rested-cut-recovery-2048x1024",
+          "planned_ticks": 16384,
+          "process_status": "see original execution.json and log"
+        },
+        {
+          "has_summary": true,
+          "observed_ticks": 15221,
+          "path": "scale/w1/botanical-forest-4096x1024",
+          "planned_ticks": 32768,
+          "process_status": "see original execution.json and log"
+        },
+        {
+          "has_summary": true,
+          "observed_ticks": 5818,
+          "path": "scale/w1/botanical-forest-8192x1024",
+          "planned_ticks": 32768,
+          "process_status": "see original execution.json and log"
+        },
+        {
+          "has_summary": true,
+          "observed_ticks": 17002,
+          "path": "scale/w2/botanical-forest-8192x1024",
+          "planned_ticks": 32768,
+          "process_status": "see original execution.json and log"
+        }
+      ],
+      "independently_downloaded_archive": {
+        "bytes": 14153492,
+        "file": "run46806734938-costs.zip",
+        "original_native_binaries_executed": false,
+        "sha256": "937c88daab2cbaa9cdb2799a3c1157bc5fa13c32fbdac9fddcba21d95a3db34c",
+        "verified_original_members": 431,
+        "verified_uncompressed_bytes": 505694225
+      },
+      "original_bytes_verified": 36301737,
+      "original_inventory_sha256": "9a3e77e5c59de2ee224eb20cf3e0c4e74c7d01ce25eeef15d3037515412fc826",
+      "original_status": "failed",
+      "retained_files_verified": 273,
+      "run_id": 46806734938,
+      "source_commit": "a7927aad8b0906006a44f928c56a4657d7662f69"
+    },
+    {
+      "archive_only_not_redownloaded": [],
+      "archive_only_now_verified": [
+        {
+          "bytes": 42768,
+          "path": "predecessor-material_rules.o",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "079add041774af510b6a80ff4b2a0c879c67fa1dd71d4db0e5379763fb91a9d4"
+        },
+        {
+          "bytes": 1021472,
+          "path": "predecessor-scale",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "e2be1686ef9fa3788eabe10b64a7f8bdeb0bb9b092148c1986e200f1a789aaed"
+        },
+        {
+          "bytes": 6040,
+          "path": "predecessor-scheduler_geometry.o",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "a7001157794173d39633baabdad160bf3f7233b1013a9169ac39d8d9a1715fa6"
+        },
+        {
+          "bytes": 208704,
+          "path": "predecessor-settled_world_discovery.o",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "ae93ade3d274f7221b08d847de4e0a67ba3b16440d545750db036330b6e04ab0"
+        },
+        {
+          "bytes": 28690,
+          "path": "predecessor-source/native/bench/megaflora_scale.cpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "aeca8c71e59227813eff24c206ceb0406d6c1a755a09d20865c8a584d29bb6e8"
+        },
+        {
+          "bytes": 8495,
+          "path": "predecessor-source/native/include/cybersand/ballistic_water.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "a278129b53d3fe5d67f8fcfc73af6b40d5603fbdda32ddacef27a9460ae2d534"
+        },
+        {
+          "bytes": 7902,
+          "path": "predecessor-source/native/include/cybersand/bounded_ordered_index.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "79105fd5fe6f3a7f1bda463984aec01b2d067400957c60f88e38db86cc180147"
+        },
+        {
+          "bytes": 14765,
+          "path": "predecessor-source/native/include/cybersand/c_api.h",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "2b92b5b79176ffc92d9d7e67f0ee087cd7200586d9024caa4e8dc46b0b600b45"
+        },
+        {
+          "bytes": 2308,
+          "path": "predecessor-source/native/include/cybersand/default_demo_recipe.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "1ca54bd4939c2e7e458279fbd928c700cf835be5f72772472f7f01e911c69df4"
+        },
+        {
+          "bytes": 6848,
+          "path": "predecessor-source/native/include/cybersand/demo_snapshot.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "d0110a269002fcc001619bb363c9ca83ec36de4e45517eebe525f40a46ffbc8d"
+        },
+        {
+          "bytes": 5486,
+          "path": "predecessor-source/native/include/cybersand/generation_fields.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "e405c49a96e912ce07535c57fc42467849384eddb43d405718bbefa98356da79"
+        },
+        {
+          "bytes": 10120,
+          "path": "predecessor-source/native/include/cybersand/generation_grammar.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "c44524b7523b93f403fb5e8cf751040197e7689850c980fe21bb9dd8a8c922a0"
+        },
+        {
+          "bytes": 772,
+          "path": "predecessor-source/native/include/cybersand/generation_numeric.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "231fd8547985397103388d863297009aee8df944d3be453e6a88ca24ee18bb3a"
+        },
+        {
+          "bytes": 10886,
+          "path": "predecessor-source/native/include/cybersand/generation_planes.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "b0a2cf2c045664cff32818f0e3a6a36b64e95a61d52923091fe1201673968947"
+        },
+        {
+          "bytes": 8745,
+          "path": "predecessor-source/native/include/cybersand/generation_spatial.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "8e02a001775915dc8d8fe9b79c0a1ffb65b51989ffd424a7b847d741a49065e2"
+        },
+        {
+          "bytes": 7088,
+          "path": "predecessor-source/native/include/cybersand/generation_typed_fields.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "012dc286192086b134b1b0e21811aac25ca4cb62b20fd742895698c90d13f151"
+        },
+        {
+          "bytes": 9479,
+          "path": "predecessor-source/native/include/cybersand/granular_contact_response.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "32877bbd6fc7eb85feabab5452250f4a318388cd7b5e7a64b93576123c7caedb"
+        },
+        {
+          "bytes": 7041,
+          "path": "predecessor-source/native/include/cybersand/inertial_cellular.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "826af4e7b9c8d3d2ba0f7d7a6be98e4bbb7575bc12525fc6e7818f499a6c44f8"
+        },
+        {
+          "bytes": 536,
+          "path": "predecessor-source/native/include/cybersand/interaction_policy.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "d959a2ef74afee0f9c2f794ef5ee5362f1d8cfe6fc86a733acf2a17fec54d5ff"
+        },
+        {
+          "bytes": 73581,
+          "path": "predecessor-source/native/include/cybersand/interaction_rules.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5"
+        },
+        {
+          "bytes": 805,
+          "path": "predecessor-source/native/include/cybersand/liquid_comparison.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "9212e0833cd5d2ff07ec37584a1579440991e87bcba7ee4aae88e4fc798e3105"
+        },
+        {
+          "bytes": 6455,
+          "path": "predecessor-source/native/include/cybersand/liquid_construction_refusal.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "542db1338fc6bb86abf8d7b5c9eda664a4f172e19c99c94c9ee0da737d9f0c61"
+        },
+        {
+          "bytes": 4188,
+          "path": "predecessor-source/native/include/cybersand/liquid_policy_catalogue.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "3c40a44516e4edb890d5df9aa2a6fe7cde40ceb02fc41ee5b261ef16e4591e48"
+        },
+        {
+          "bytes": 22826,
+          "path": "predecessor-source/native/include/cybersand/liquid_run_receipt.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "0279b397afef4363122e67ffe3f4f543559b60d140232f7e188722c23498ac5c"
+        },
+        {
+          "bytes": 2537,
+          "path": "predecessor-source/native/include/cybersand/liquid_run_receipt_native_capture.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "2c67c60aacb4ed160d69deef995f4d628fdc1714cdaadfadda80492b035901c2"
+        },
+        {
+          "bytes": 36727,
+          "path": "predecessor-source/native/include/cybersand/liquid_solver_policy.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "c1f2e6b19ad57313eb1c5dd1a4ad56501140d4574f15b26463b4fb513a53827e"
+        },
+        {
+          "bytes": 40675,
+          "path": "predecessor-source/native/include/cybersand/material.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "5f0de8fa930ff70fc5fd8bf80c35156b23657ae4ba5fd123e2e90f61e53b24f3"
+        },
+        {
+          "bytes": 11773,
+          "path": "predecessor-source/native/include/cybersand/material_appearance.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "e5c3da57b36e51a97c23324d549a0c0cef5f66ec1306db31d6e8e2c7ae3df697"
+        },
+        {
+          "bytes": 4940,
+          "path": "predecessor-source/native/include/cybersand/material_audition.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "5377b662cb43788fa614f2097a09639717130648c371428969806fee2b2ea2a3"
+        },
+        {
+          "bytes": 3708,
+          "path": "predecessor-source/native/include/cybersand/material_baseline.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "f30727779d12bdcf7dd00f7fb7dc126b2c4d69ad9f289e3c94d4cf65398bc345"
+        },
+        {
+          "bytes": 1265,
+          "path": "predecessor-source/native/include/cybersand/material_capabilities.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "d08f9d3da90bd2e9dbf903ee6409264aa3bad0f4d2ffdcd89587541be5e3aef4"
+        },
+        {
+          "bytes": 1975,
+          "path": "predecessor-source/native/include/cybersand/material_rules.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "175b44abd8585b909cb1a85f31b0ba810cf2f7050898bf8b6006a8cc17577362"
+        },
+        {
+          "bytes": 2408,
+          "path": "predecessor-source/native/include/cybersand/megaflora.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "2e6ead9d3e929c9b68c72321af65fd7e8a26d397d912c68f11ea4e8d523dad33"
+        },
+        {
+          "bytes": 18773,
+          "path": "predecessor-source/native/include/cybersand/megaflora_colonies.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "ed561c221bbeb0773adf618333620b81b61c6fdea5463887074ce8971fc99153"
+        },
+        {
+          "bytes": 11880,
+          "path": "predecessor-source/native/include/cybersand/megaflora_fungal.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "67d751363274e44e67df482e9ca396613139b503c783b1dc2005ec3d1e1b87a0"
+        },
+        {
+          "bytes": 11869,
+          "path": "predecessor-source/native/include/cybersand/megaflora_woody.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "cbd186948d80dcaaf694792123685a07fe53d3b89543d2595b92f5fd3038568b"
+        },
+        {
+          "bytes": 6844,
+          "path": "predecessor-source/native/include/cybersand/paint_fill_planner.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "ea2296d9cc3bfb57c506af4abcccef57bd92447e24ff4aa72aed33f1cf0f7cd1"
+        },
+        {
+          "bytes": 6902,
+          "path": "predecessor-source/native/include/cybersand/persistent_area_continuation.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "a20d29b7dfb9c33d7b050e875ba5f6a25c7aabcedbf8658b512cf14e7d82e043"
+        },
+        {
+          "bytes": 2320,
+          "path": "predecessor-source/native/include/cybersand/physics_diagnostics.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "f027346b04b12ca67a1d38d1e772ff3992ab0a1807f710ca4b709631dac7f0e4"
+        },
+        {
+          "bytes": 2800,
+          "path": "predecessor-source/native/include/cybersand/precision_storage.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "7b7bbdfa6ac5618665b22cf619bbba64c03caeea997a24c94ebdff9902dd4266"
+        },
+        {
+          "bytes": 5499,
+          "path": "predecessor-source/native/include/cybersand/prepared_setup_identity.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "c923cf352014e143abca6ce8837e536edf3b9d69ea444a6cef805ddc8ea034ee"
+        },
+        {
+          "bytes": 11887,
+          "path": "predecessor-source/native/include/cybersand/prepared_world.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "bf1fb2f551c54ab8818dcc6bb4486c0ecbf5997b98debd3b964e899bc159b8f2"
+        },
+        {
+          "bytes": 7548,
+          "path": "predecessor-source/native/include/cybersand/pressure_flow.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "a01e3a6f8f95d52f6e370edacb29cc7408f5dc151b280acf7ad241b46e49627d"
+        },
+        {
+          "bytes": 5647,
+          "path": "predecessor-source/native/include/cybersand/pressure_optimization.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "4ecc1609b07fd4ecbd50c752e11d8722c3353e3e6bbc17097c7a59967d9b6d33"
+        },
+        {
+          "bytes": 5885,
+          "path": "predecessor-source/native/include/cybersand/pressure_setup_capacity.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "8461ef15f8603a39ae1c45d9a983370131f90c28f646173d03927cc3689c0239"
+        },
+        {
+          "bytes": 4047,
+          "path": "predecessor-source/native/include/cybersand/quantity_ledger.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "d8c6463c7cea7193e8257115f6eddee911cc85467d5f2ab9be830f6ee7756a79"
+        },
+        {
+          "bytes": 3429,
+          "path": "predecessor-source/native/include/cybersand/render_snapshot.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "2b7cefd96ab65aced44d117682ca560f5530bf02fdb6ef4e21150c6ef9a456fb"
+        },
+        {
+          "bytes": 2208,
+          "path": "predecessor-source/native/include/cybersand/scheduler_geometry.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "69ad265aa5cb9823131b46c533a511c71fe089c2f2e3cae3d9950086f6f51460"
+        },
+        {
+          "bytes": 18008,
+          "path": "predecessor-source/native/include/cybersand/settled_discovery.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "e98d772de9ed42397da48b30dc20cd8527ef1100a71757cf0b8a0a6811b150c3"
+        },
+        {
+          "bytes": 222294,
+          "path": "predecessor-source/native/include/cybersand/settled_regions.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "05577c38da9e7fa6f2bbf1e6d589ee104dba71a840974843ff582326900493a1"
+        },
+        {
+          "bytes": 13400,
+          "path": "predecessor-source/native/include/cybersand/settled_world_discovery.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "ab71dc2e0e13b0cc580ba3ce981a321f36b7b83d7904dd899f8746fd0e8d7138"
+        },
+        {
+          "bytes": 5051,
+          "path": "predecessor-source/native/include/cybersand/sha256.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "0dd46c3dd8d3222c659b6b602e0c798f3c22afc034a7f1587d6ca7bcb5b1fcf7"
+        },
+        {
+          "bytes": 16339,
+          "path": "predecessor-source/native/include/cybersand/soliding_lifecycle.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "044335712b4bfcec62a239a57092f11bc5598cc1b9a2427ef0ddbaf1d1d214cd"
+        },
+        {
+          "bytes": 3861,
+          "path": "predecessor-source/native/include/cybersand/transport_policy.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "5943ae6a9479813768d1a62f54895e468288fc19ccb9c2f4b29f4a13aa41dd29"
+        },
+        {
+          "bytes": 498,
+          "path": "predecessor-source/native/include/cybersand/water_cellular_yield.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "64166e69983a5373a5d61539126e813d7797a69b61abd2d314f723bedd4fdd85"
+        },
+        {
+          "bytes": 3527,
+          "path": "predecessor-source/native/include/cybersand/water_experiment_policy.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "60b6ef5e611ba39eb0d6220115eb2f0662bc58e02b56c0966a239e30ad57dfaf"
+        },
+        {
+          "bytes": 19579,
+          "path": "predecessor-source/native/include/cybersand/water_normalization.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "5f33817ee4b1600e8d16efb861b5a532222c8b8f95c05e05333c371518158d49"
+        },
+        {
+          "bytes": 12128,
+          "path": "predecessor-source/native/include/cybersand/wave_flow.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "4166f4622ce64ced588afc7bac8e4c6c52aa68134d4bc983e28a8cd56341200b"
+        },
+        {
+          "bytes": 7673,
+          "path": "predecessor-source/native/include/cybersand/workbench_authoring_patch.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "ac2b359e9b4daba1d6ef57fa65e813475d247dddb49cc634b0104262f0517314"
+        },
+        {
+          "bytes": 51857,
+          "path": "predecessor-source/native/include/cybersand/world.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "e14e094d556d3cf04e1dead54cea856297b0c8a36c6b5867d7f6049c2338b16d"
+        },
+        {
+          "bytes": 15733,
+          "path": "predecessor-source/native/include/cybersand/world_generation.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "48df4a3434ea9253527c8df3a315c5b52909aedc7ca95d2c827d63ba3c4d8d4d"
+        },
+        {
+          "bytes": 27466,
+          "path": "predecessor-source/native/src/c_api.cpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "b5be05c36810bbb08268e81d1ecd093dd5970288a51346dd36ba3c6048dc1344"
+        },
+        {
+          "bytes": 83427,
+          "path": "predecessor-source/native/src/generation_architecture_classic.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "ae2ce0a5540619d3d81dfb6f6d075d11c13822d36d8e2848047adcf238937c6a"
+        },
+        {
+          "bytes": 5625,
+          "path": "predecessor-source/native/src/generation_architecture_megablock.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "d623a38d484c6b4a6d252c3404854a58f8297dfb7d5878bd226b5ac8b68da8b8"
+        },
+        {
+          "bytes": 7044,
+          "path": "predecessor-source/native/src/generation_architecture_metabolist.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "82c8431eb007ff864b8b56408d63f7ec42afb2f02728f756b7e5d7aab5cf2101"
+        },
+        {
+          "bytes": 8824,
+          "path": "predecessor-source/native/src/generation_architecture_modules.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "3bab22d7ab5430d083991c6dcfdafc2ae74fff64f57b042ccd04c4f4ba6fb732"
+        },
+        {
+          "bytes": 7285,
+          "path": "predecessor-source/native/src/generation_architecture_rosework.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "9782c6c9b5e7f90a74f0282c467c2206c50ceac93211d5f34435665dd8ea3823"
+        },
+        {
+          "bytes": 30092,
+          "path": "predecessor-source/native/src/generation_fields.cpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "0f4139421792d9e17c069b542620356a2978a09f7254bc4f11c1b725729a4df3"
+        },
+        {
+          "bytes": 78564,
+          "path": "predecessor-source/native/src/generation_grammar.cpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "9c0367c885f1107c00cc143334c57b49617bb7b0e7a02f5373fdd4d4bdf40453"
+        },
+        {
+          "bytes": 6030,
+          "path": "predecessor-source/native/src/generation_interlaced_viaduct.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "b5e48c47fced9c916b62334ba8805d5a3f291900d17d58f0c1c1c6c68c001986"
+        },
+        {
+          "bytes": 5675,
+          "path": "predecessor-source/native/src/generation_interlock_brutalism.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "83ef2033d7ac84f77a16aae871c23144f841836f46210a0402c51f1c655cec03"
+        },
+        {
+          "bytes": 2315,
+          "path": "predecessor-source/native/src/generation_megablock_programme.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "578100da73227831b1da418bed63ef6e4931565cd56cc04971926aa73b3cb369"
+        },
+        {
+          "bytes": 55771,
+          "path": "predecessor-source/native/src/generation_planes.cpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "fde22fa3495dacefc779a6187dd954289c9e0fc4c5ba83036a036f42d537a7cb"
+        },
+        {
+          "bytes": 30074,
+          "path": "predecessor-source/native/src/generation_spatial.cpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "8f99e577b7bec07142daf7c0e273146991528cdc3a13e6bf2301f14a7f049961"
+        },
+        {
+          "bytes": 6583,
+          "path": "predecessor-source/native/src/generation_suspended_arcology.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "e4210a8e9401621c8aa12c2781218dc77842dcaa4d50afcf05ca0b72aed12258"
+        },
+        {
+          "bytes": 72601,
+          "path": "predecessor-source/native/src/generation_typed_fields.cpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "c3d2c2767cd0a10af967e8c975f11cbad9761e2b819d013fc5f7cf91bd832f5d"
+        },
+        {
+          "bytes": 6918,
+          "path": "predecessor-source/native/src/material_renaissance002_artistic.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "62471bf24efd1cc12c3de8c7b1a9bd19c894bb526efaa42495eda2e1cd94977a"
+        },
+        {
+          "bytes": 9962,
+          "path": "predecessor-source/native/src/material_renaissance002_living.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "a5d057be069d25e5659dd85ff5bac18e3234d980739bca64bf366704a6666f85"
+        },
+        {
+          "bytes": 16063,
+          "path": "predecessor-source/native/src/material_renaissance_exotic.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "2b487d4e9ead80329773b452f09ef1d4b154a43d002fc3e614bcaeaa9ede1ac8"
+        },
+        {
+          "bytes": 6703,
+          "path": "predecessor-source/native/src/material_rules.cpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "94928fa8f16010efaa3326750a3e951101e6905f3eafe8f99c0935ab33f0de8d"
+        },
+        {
+          "bytes": 8789,
+          "path": "predecessor-source/native/src/persistent_worker_pool.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "ec16a2b99c478444cdf3577cc7e18bafe9498a24e543ab401ead3c811119ea8c"
+        },
+        {
+          "bytes": 4659,
+          "path": "predecessor-source/native/src/render_snapshot.cpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "3239c4379f556f3a1e602d109b975e7d5522c3038dc7c9580e89a800c15f2f3c"
+        },
+        {
+          "bytes": 1549,
+          "path": "predecessor-source/native/src/render_snapshot_internal.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "c36e3b4f41db0f4ac96788a74f66b92407690dccc8609951428ec7b54c292998"
+        },
+        {
+          "bytes": 3363,
+          "path": "predecessor-source/native/src/scheduler_geometry.cpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "6ddfd5c5601a63edbcc1a8c430dcfe6332cbe54109c6b1d3763f933a6be38764"
+        },
+        {
+          "bytes": 54297,
+          "path": "predecessor-source/native/src/settled_world_discovery.cpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "5f56ab11ac22eb6af105f52a3abca4ef91a0db1d0046855793123fa941e728b6"
+        },
+        {
+          "bytes": 291772,
+          "path": "predecessor-source/native/src/world.cpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "8852947a8894a3df5c09807229a45bdf03e7d2c6ee46bee33641c6538c1cdcb6"
+        },
+        {
+          "bytes": 43703,
+          "path": "predecessor-source/native/src/world_ballistic.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "081e0a2e9454658326ed847e7c87e8042b38839835c32b2cd0038855b59548dc"
+        },
+        {
+          "bytes": 123682,
+          "path": "predecessor-source/native/src/world_generation.cpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "9d9d6e672f689b5824ab8869232070aa2bef61cd8c42869cc41430bc2f67cb52"
+        },
+        {
+          "bytes": 23384,
+          "path": "predecessor-source/native/src/world_inertial.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "51fa78b33df7ea5e7e468c670b348ae24a19fd41905e2e78d9e841fa99af1491"
+        },
+        {
+          "bytes": 17079,
+          "path": "predecessor-source/native/src/world_living_kernels.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "1e0d4f83704da27334ef139815ab98c3c7acdbc6b6073d5c700c350c2276095a"
+        },
+        {
+          "bytes": 17287,
+          "path": "predecessor-source/native/src/world_material_audition.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "d9651d0d651c0b4272be4530303e2cec13478438ae241c170c5a19d2cecfb2fd"
+        },
+        {
+          "bytes": 13170,
+          "path": "predecessor-source/native/src/world_megaflora.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "1507b42b0895e0e016a3553f2f2457a4da89112d819b0e054f9c4e2823f07a1d"
+        },
+        {
+          "bytes": 173587,
+          "path": "predecessor-source/native/src/world_pressure.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "70c617cea5556bb6121aba3b09af37ee7774fb6c08719dcf60b7042b72566817"
+        },
+        {
+          "bytes": 25700,
+          "path": "predecessor-source/native/src/world_pressure_cache.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "9a90d1cae841fbb151658c4ed130d3f7b7fdb2bc883d2d2bfec54715476511b7"
+        },
+        {
+          "bytes": 9365,
+          "path": "predecessor-source/native/src/world_pressure_cache_state.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "cf516d4d6d3363563c2273e29ee0ef2525654cf552031c74efb923ed4ac062b3"
+        },
+        {
+          "bytes": 3232,
+          "path": "predecessor-source/native/src/world_pressure_column_failure.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "103cd884f1fd1ed6ca279be47aa6b8ba9f848f1c1205c632fa176c02e182a268"
+        },
+        {
+          "bytes": 9799,
+          "path": "predecessor-source/native/src/world_pressure_gas_cache.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "a93ee3fbd9911a4eba673ce3f5af573f8df8c66fe7f0dce7053921ebd22b4962"
+        },
+        {
+          "bytes": 9621,
+          "path": "predecessor-source/native/src/world_pressure_state.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "e7444b96c7e03cbd83b352707e55d999fb939859b41783f5bf51bb40b4d2caa2"
+        },
+        {
+          "bytes": 26220,
+          "path": "predecessor-source/native/src/world_quantity.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "4ff7dd56d93d389cb3451dae82619edf0934d2bed5703ce673e1a5d95310d489"
+        },
+        {
+          "bytes": 113964,
+          "path": "predecessor-source/native/src/world_wave.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "9993b94ef76fcbab33dd332952b009fda29fdb3b7ae4ba6712aab1672f071585"
+        },
+        {
+          "bytes": 1049496,
+          "path": "predecessor-world.o",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "fb1559cafea43d0a15ba80e85060962d0799fd85f92431277cf9b320ed1576e1"
+        },
+        {
+          "bytes": 3145745,
+          "path": "scale/w1/botanical-forest-1024x1024/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "2a12cd70388cfa34f14240198b49473da2369ac27da267fde84a56ae2ebe5bbf"
+        },
+        {
+          "bytes": 3145745,
+          "path": "scale/w1/botanical-forest-1024x1024/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "5dea6c15f44f9a39ba3849696224a5efbdf1187d61ef91f445df6a9b86f479e7"
+        },
+        {
+          "bytes": 3145745,
+          "path": "scale/w1/botanical-forest-1024x1024/tick-32768.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "dff9ff0bf2b9fc8d75c2a4ceb03f94f49f2f83e63e1fd570f3e3d2776f2e4560"
+        },
+        {
+          "bytes": 1572880,
+          "path": "scale/w1/botanical-forest-1024x512/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "1bec1e0e1b2b580fb41044a031e876a72be6eae353598e303ab63d2eba1b2ff8"
+        },
+        {
+          "bytes": 1572880,
+          "path": "scale/w1/botanical-forest-1024x512/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "f131f5e35d817763f679fc00e11a97c408b76f3515439b0c428fdf1ec8141dfc"
+        },
+        {
+          "bytes": 1572880,
+          "path": "scale/w1/botanical-forest-1024x512/tick-32768.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "69c72c2b58fbb22a2419828acf897835eadcb5d172d2bce0be94f85191d2e05a"
+        },
+        {
+          "bytes": 6291473,
+          "path": "scale/w1/botanical-forest-2048x1024/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "a677fcfccaadc45080ab0ed117e021ee66574441c07f92bfd8cb453bf8eb6834"
+        },
+        {
+          "bytes": 6291473,
+          "path": "scale/w1/botanical-forest-2048x1024/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "ff1fb89d53db5daf887e878ba7ef8a638b3d45247addbcc5e3018c5abe133004"
+        },
+        {
+          "bytes": 6291473,
+          "path": "scale/w1/botanical-forest-2048x1024/tick-32768.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "a3d66779f44695aa04f8078918a7b19bd807b56f25f77f38d89b60bb375ba8e3"
+        },
+        {
+          "bytes": 12582929,
+          "path": "scale/w1/botanical-forest-4096x1024/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "6b0114cdeb38ba405f7562e2e63cfe3711fc1cb7c9894895d75d89c1021a525d"
+        },
+        {
+          "bytes": 12582929,
+          "path": "scale/w1/botanical-forest-4096x1024/tick-19020-budget.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "f9ec3254b47ffb1d89929645f848617c0e22781e6d1a67cc312643b0fd5e1160"
+        },
+        {
+          "bytes": 12582929,
+          "path": "scale/w1/botanical-forest-4096x1024/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "5388d009466db89cc82b840e6c02826c042efffa42479e0ae28950f3bc93dca2"
+        },
+        {
+          "bytes": 786447,
+          "path": "scale/w1/botanical-forest-512x512/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "379c5ac7cbad21962f726fe441169bc6b9da80637a2661dc6e57b4696711b7ed"
+        },
+        {
+          "bytes": 786447,
+          "path": "scale/w1/botanical-forest-512x512/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "dd0009d8b3f4cf1ee599a240fbbc0822201f093dbb704769f302a23d9e887f24"
+        },
+        {
+          "bytes": 786447,
+          "path": "scale/w1/botanical-forest-512x512/tick-32768.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "8618261fd7b01ac75c5bd9ec328ea3439cc369fbc09de832b8b6b7e611d30ee3"
+        },
+        {
+          "bytes": 25165841,
+          "path": "scale/w1/botanical-forest-8192x1024/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "7e9a8075c0f1ff6ec5c2295f1f536974538d4b77724533ec53c79a1043eecc68"
+        },
+        {
+          "bytes": 25165841,
+          "path": "scale/w1/botanical-forest-8192x1024/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "4d956d3887b4e7063c262fcd1a5d3fdd850238e24fedf5a3a617031de3fe4d38"
+        },
+        {
+          "bytes": 25165841,
+          "path": "scale/w1/botanical-forest-8192x1024/tick-6302-budget.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "1e90eb33b1c0114ae49d2b78b4e3fec90e3047261d26de608a7350487f866bb5"
+        },
+        {
+          "bytes": 3145745,
+          "path": "scale/w1/botanical-fungal-1024x1024/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "d3a1fd1cca316b265d3e31a5658106752c1cb73df61a9a696e11286cba6675aa"
+        },
+        {
+          "bytes": 3145745,
+          "path": "scale/w1/botanical-fungal-1024x1024/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "f7b52fa506c21cc92a0b6f3c9e311cd28646caa94ec1ef2854860f98a933fe2e"
+        },
+        {
+          "bytes": 3145745,
+          "path": "scale/w1/botanical-fungal-1024x1024/tick-8192.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "a88953c86fee04dfc5316277700c504c413eba2dbffd1127d8e975bb99b49d72"
+        },
+        {
+          "bytes": 1572880,
+          "path": "scale/w1/botanical-fungal-1024x512/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "00ed77a17869e7d5ccf671ba5b1a31ad7afa20294e407511e417b48221dbe50f"
+        },
+        {
+          "bytes": 1572880,
+          "path": "scale/w1/botanical-fungal-1024x512/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "457cb7b56c050ebbe66348bb657a00c94a7cfec6745cd33e426bfeabc5acb8c7"
+        },
+        {
+          "bytes": 1572880,
+          "path": "scale/w1/botanical-fungal-1024x512/tick-8192.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "4a86f43ca6596d613b7d854bc218a55409c732dfa339c98d05b05d1d7c94665b"
+        },
+        {
+          "bytes": 6291473,
+          "path": "scale/w1/botanical-fungal-2048x1024/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "ccbeed88ee99b4f14175de314cdd35ee994cf2f00f6fbb7979faf4551604ee80"
+        },
+        {
+          "bytes": 6291473,
+          "path": "scale/w1/botanical-fungal-2048x1024/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "dad7061cbdddc0215890318ec05a65b737957d4bd7bf25ab9718c2a4ce49279a"
+        },
+        {
+          "bytes": 6291473,
+          "path": "scale/w1/botanical-fungal-2048x1024/tick-8192.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "4face8c75cfcfb8b7405c4d12b96703e7a36927c884a8e4b1c61c3ce69e21140"
+        },
+        {
+          "bytes": 12582929,
+          "path": "scale/w1/botanical-fungal-4096x1024/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "148f2c0fde42b7ecc615c84adefe6c990f597fa169cbf9f484e6cd4539594c94"
+        },
+        {
+          "bytes": 12582929,
+          "path": "scale/w1/botanical-fungal-4096x1024/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "906b1c434a5a6eda5dce6d18f5dd841cfb022c548f66617e4a9a74601e85dd8f"
+        },
+        {
+          "bytes": 12582929,
+          "path": "scale/w1/botanical-fungal-4096x1024/tick-8192.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "f1a85572bcd55dbfa1543173854e9a64eb790258aeef94ed94b072f53dabc8f3"
+        },
+        {
+          "bytes": 786447,
+          "path": "scale/w1/botanical-fungal-512x512/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "adaa9ef1f244306fb6cfca42f6bb0a345c8ea78a91908ee607c98474dd6ea77c"
+        },
+        {
+          "bytes": 786447,
+          "path": "scale/w1/botanical-fungal-512x512/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "123c27e85199a9e3ff4e1ff321855ec7367fd610509cd5a366b7bfcdf8bf8f73"
+        },
+        {
+          "bytes": 786447,
+          "path": "scale/w1/botanical-fungal-512x512/tick-8192.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "45498963fdb8e65d468c853411b3273da84c5262b06b26820c8e09486d275db9"
+        },
+        {
+          "bytes": 25165841,
+          "path": "scale/w1/botanical-fungal-8192x1024/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "ebb84f9ac54f05a30fffe9000bc98745b11421b6f626a82dc8ed1e106269b31f"
+        },
+        {
+          "bytes": 25165841,
+          "path": "scale/w1/botanical-fungal-8192x1024/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "44bb3f164637e80ea274fca1dcb8f727b559722beaa2374b281f788049aa75e8"
+        },
+        {
+          "bytes": 25165841,
+          "path": "scale/w1/botanical-fungal-8192x1024/tick-8192.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "109d89e63a0efda5ddfd5880c56ccf0166d6a7f36da187a8d0f345cd852128d1"
+        },
+        {
+          "bytes": 3145745,
+          "path": "scale/w1/botanical-monument-1024x1024/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "0a8c7566e33415820376224ae3dacd2a5d37b444e62e91aa1c430708b9679e6a"
+        },
+        {
+          "bytes": 3145745,
+          "path": "scale/w1/botanical-monument-1024x1024/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "6e568a215ff522c922259ce117f608a7f33790d76e2814799fab322fd47e688d"
+        },
+        {
+          "bytes": 3145745,
+          "path": "scale/w1/botanical-monument-1024x1024/tick-32768.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "f865153b8c3492b6be271158d0b2f29179e2520db3f53eb8693841027e446ad6"
+        },
+        {
+          "bytes": 1572880,
+          "path": "scale/w1/botanical-monument-1024x512/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "7a0f8fe0c1ad1cdcb7bb131636e499ac96208dd67f7e1886ea1b0ac2c2c138b6"
+        },
+        {
+          "bytes": 1572880,
+          "path": "scale/w1/botanical-monument-1024x512/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "125e21a77710c34419b4c6e932a05b3db51b1ff3c3cb2c78b8e4eebabb439bd7"
+        },
+        {
+          "bytes": 1572880,
+          "path": "scale/w1/botanical-monument-1024x512/tick-32768.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "12f8399b4c3381091a7e5e5f8a95c532bba9c5861b2f63022667a45cf9327a47"
+        },
+        {
+          "bytes": 6291473,
+          "path": "scale/w1/botanical-monument-2048x1024/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "11f33f78255e10773fae3cc779762c379cf4fcea79761e4fb25eda39e35a4af4"
+        },
+        {
+          "bytes": 6291473,
+          "path": "scale/w1/botanical-monument-2048x1024/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "2db5ebf09b4acc2f1eeea1f1a1a64b512d8713adc8a5561ced533211753bcc5f"
+        },
+        {
+          "bytes": 6291473,
+          "path": "scale/w1/botanical-monument-2048x1024/tick-32768.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "b3b5205b17c83c548f0b538757d8f4b637428231ad7eaa720aa6ec89f28cf6fd"
+        },
+        {
+          "bytes": 12582929,
+          "path": "scale/w1/botanical-monument-4096x1024/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "77e81f12843df28793044ef7c1712799a84bab507150c55d58e8edfcebc96b31"
+        },
+        {
+          "bytes": 12582929,
+          "path": "scale/w1/botanical-monument-4096x1024/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "d8fabd7ff06bb1b01b388654276a0d0b69b25fa2d9f719bb475bf77f78d8fc76"
+        },
+        {
+          "bytes": 12582929,
+          "path": "scale/w1/botanical-monument-4096x1024/tick-32768.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "8ca8824f59780db016cd9761c0fcb0623d9f79f34c81e2df3ac43529bafea522"
+        },
+        {
+          "bytes": 786447,
+          "path": "scale/w1/botanical-monument-512x512/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "f2699126c81ca45c6a624471e01c04db99d925c38376e63f45b647c006ef6743"
+        },
+        {
+          "bytes": 786447,
+          "path": "scale/w1/botanical-monument-512x512/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "1c048d09db020412a2bdf57752a6fcf4cf088a57f1796f58c3f5c3ee22dd4eef"
+        },
+        {
+          "bytes": 786447,
+          "path": "scale/w1/botanical-monument-512x512/tick-32768.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "823e758f0d52ee7864d2b44e78f00569575dbdcb283085cb62435e2940ff51e1"
+        },
+        {
+          "bytes": 25165841,
+          "path": "scale/w1/botanical-monument-8192x1024/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "2367f9b32876eafaa1cb6c2e99729c76492a75b2e737d5cf8933ecc1cf8f0c3d"
+        },
+        {
+          "bytes": 25165841,
+          "path": "scale/w1/botanical-monument-8192x1024/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "823ae716d75d6c67904e3062add8ef043eab094bc00a8a04b29f71fdcebd4e68"
+        },
+        {
+          "bytes": 25165841,
+          "path": "scale/w1/botanical-monument-8192x1024/tick-32768.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "6cc0a3fc56f7d9ba6caa20c3aecd884d27c175df99d30ccee6c22b7bd5504837"
+        },
+        {
+          "bytes": 6291473,
+          "path": "scale/w1/botanical-rested-cut-recovery-2048x1024/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "7e0978fbf07a77197906eff92555c9e9ec5b7e7bf46ac3664badc9a5c862b865"
+        },
+        {
+          "bytes": 6291473,
+          "path": "scale/w1/botanical-rested-cut-recovery-2048x1024/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "20eb3b663e84f6effd3621310ad8a5fcf46c27142addb6fed5d6ed15e1479b79"
+        },
+        {
+          "bytes": 6291473,
+          "path": "scale/w1/botanical-rested-cut-recovery-2048x1024/tick-49152.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "84b16b3e2618de9eaf86a981ed12ecbe2f05c2590fac973c0b83949273349962"
+        }
+      ],
+      "extent_coverage": [
+        {
+          "case": "botanical-monument-512x512",
+          "complete": true,
+          "present": true
+        },
+        {
+          "case": "botanical-forest-512x512",
+          "complete": true,
+          "present": true
+        },
+        {
+          "case": "botanical-fungal-512x512",
+          "complete": true,
+          "present": true
+        },
+        {
+          "case": "botanical-monument-1024x512",
+          "complete": true,
+          "present": true
+        },
+        {
+          "case": "botanical-forest-1024x512",
+          "complete": true,
+          "present": true
+        },
+        {
+          "case": "botanical-fungal-1024x512",
+          "complete": true,
+          "present": true
+        },
+        {
+          "case": "botanical-monument-1024x1024",
+          "complete": true,
+          "present": true
+        },
+        {
+          "case": "botanical-forest-1024x1024",
+          "complete": true,
+          "present": true
+        },
+        {
+          "case": "botanical-fungal-1024x1024",
+          "complete": true,
+          "present": true
+        },
+        {
+          "case": "botanical-monument-2048x1024",
+          "complete": true,
+          "present": true
+        },
+        {
+          "case": "botanical-forest-2048x1024",
+          "complete": true,
+          "present": true
+        },
+        {
+          "case": "botanical-fungal-2048x1024",
+          "complete": true,
+          "present": true
+        },
+        {
+          "case": "botanical-monument-4096x1024",
+          "complete": true,
+          "present": true
+        },
+        {
+          "case": "botanical-forest-4096x1024",
+          "complete": false,
+          "present": true
+        },
+        {
+          "case": "botanical-fungal-4096x1024",
+          "complete": true,
+          "present": true
+        },
+        {
+          "case": "botanical-monument-8192x1024",
+          "complete": true,
+          "present": true
+        },
+        {
+          "case": "botanical-forest-8192x1024",
+          "complete": false,
+          "present": true
+        },
+        {
+          "case": "botanical-fungal-8192x1024",
+          "complete": true,
+          "present": true
+        }
+      ],
+      "hosted_archive": {
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15573794041/zip",
+        "created_at": "2026-12-02T05:43:07Z",
+        "digest": "sha256:bbdbc31cccd107b00855350f4a698ad9af12545ba236fff11f6925a8a897f0b1",
+        "expired": false,
+        "expires_at": "2027-03-02T04:26:57Z",
+        "id": 15573794041,
+        "name": "megaflora-002-botanical-costs-edb56fd871d10da4a0917e08d587c856fd567101-46809919736-1",
+        "size_in_bytes": 14016680,
+        "updated_at": "2026-12-02T05:43:07Z",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15573794041",
+        "workflow_run": {
+          "head_branch": "renaissance/megaflora-002",
+          "head_repository_id": 1350077435,
+          "head_sha": "edb56fd871d10da4a0917e08d587c856fd567101",
+          "id": 46809919736,
+          "repository_id": 1350077435
+        }
+      },
+      "incomplete_windows": [
+        {
+          "has_summary": false,
+          "observed_ticks": 8191,
+          "path": "comparisons/candidate/w1/rested-cut-recovery-2048x1024",
+          "planned_ticks": 16384,
+          "process_status": "see original execution.json and log"
+        },
+        {
+          "has_summary": false,
+          "observed_ticks": 8191,
+          "path": "comparisons/candidate/w4/rested-cut-recovery-2048x1024",
+          "planned_ticks": 16384,
+          "process_status": "see original execution.json and log"
+        },
+        {
+          "has_summary": true,
+          "observed_ticks": 19020,
+          "path": "scale/w1/botanical-forest-4096x1024",
+          "planned_ticks": 32768,
+          "process_status": "see original execution.json and log"
+        },
+        {
+          "has_summary": true,
+          "observed_ticks": 6302,
+          "path": "scale/w1/botanical-forest-8192x1024",
+          "planned_ticks": 32768,
+          "process_status": "see original execution.json and log"
+        }
+      ],
+      "independently_downloaded_archive": {
+        "bytes": 14016680,
+        "file": "run46809919736-costs.zip",
+        "original_native_binaries_executed": false,
+        "sha256": "bbdbc31cccd107b00855350f4a698ad9af12545ba236fff11f6925a8a897f0b1",
+        "verified_original_members": 431,
+        "verified_uncompressed_bytes": 506654872
+      },
+      "original_bytes_verified": 37262384,
+      "original_inventory_sha256": "809d357afafbb2e1e688daf53d1fb47aaa7c33471ae2b38e8410b609a9833717",
+      "original_status": "failed",
+      "retained_files_verified": 273,
+      "run_id": 46809919736,
+      "source_commit": "edb56fd871d10da4a0917e08d587c856fd567101"
+    },
+    {
+      "archive_only_not_redownloaded": [],
+      "archive_only_now_verified": [
+        {
+          "bytes": 42768,
+          "path": "predecessor-material_rules.o",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "079add041774af510b6a80ff4b2a0c879c67fa1dd71d4db0e5379763fb91a9d4"
+        },
+        {
+          "bytes": 1021472,
+          "path": "predecessor-scale",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "e2be1686ef9fa3788eabe10b64a7f8bdeb0bb9b092148c1986e200f1a789aaed"
+        },
+        {
+          "bytes": 6040,
+          "path": "predecessor-scheduler_geometry.o",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "a7001157794173d39633baabdad160bf3f7233b1013a9169ac39d8d9a1715fa6"
+        },
+        {
+          "bytes": 208704,
+          "path": "predecessor-settled_world_discovery.o",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "ae93ade3d274f7221b08d847de4e0a67ba3b16440d545750db036330b6e04ab0"
+        },
+        {
+          "bytes": 28690,
+          "path": "predecessor-source/native/bench/megaflora_scale.cpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "aeca8c71e59227813eff24c206ceb0406d6c1a755a09d20865c8a584d29bb6e8"
+        },
+        {
+          "bytes": 8495,
+          "path": "predecessor-source/native/include/cybersand/ballistic_water.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "a278129b53d3fe5d67f8fcfc73af6b40d5603fbdda32ddacef27a9460ae2d534"
+        },
+        {
+          "bytes": 7902,
+          "path": "predecessor-source/native/include/cybersand/bounded_ordered_index.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "79105fd5fe6f3a7f1bda463984aec01b2d067400957c60f88e38db86cc180147"
+        },
+        {
+          "bytes": 14765,
+          "path": "predecessor-source/native/include/cybersand/c_api.h",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "2b92b5b79176ffc92d9d7e67f0ee087cd7200586d9024caa4e8dc46b0b600b45"
+        },
+        {
+          "bytes": 2308,
+          "path": "predecessor-source/native/include/cybersand/default_demo_recipe.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "1ca54bd4939c2e7e458279fbd928c700cf835be5f72772472f7f01e911c69df4"
+        },
+        {
+          "bytes": 6848,
+          "path": "predecessor-source/native/include/cybersand/demo_snapshot.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "d0110a269002fcc001619bb363c9ca83ec36de4e45517eebe525f40a46ffbc8d"
+        },
+        {
+          "bytes": 5486,
+          "path": "predecessor-source/native/include/cybersand/generation_fields.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "e405c49a96e912ce07535c57fc42467849384eddb43d405718bbefa98356da79"
+        },
+        {
+          "bytes": 10120,
+          "path": "predecessor-source/native/include/cybersand/generation_grammar.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "c44524b7523b93f403fb5e8cf751040197e7689850c980fe21bb9dd8a8c922a0"
+        },
+        {
+          "bytes": 772,
+          "path": "predecessor-source/native/include/cybersand/generation_numeric.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "231fd8547985397103388d863297009aee8df944d3be453e6a88ca24ee18bb3a"
+        },
+        {
+          "bytes": 10886,
+          "path": "predecessor-source/native/include/cybersand/generation_planes.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "b0a2cf2c045664cff32818f0e3a6a36b64e95a61d52923091fe1201673968947"
+        },
+        {
+          "bytes": 8745,
+          "path": "predecessor-source/native/include/cybersand/generation_spatial.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "8e02a001775915dc8d8fe9b79c0a1ffb65b51989ffd424a7b847d741a49065e2"
+        },
+        {
+          "bytes": 7088,
+          "path": "predecessor-source/native/include/cybersand/generation_typed_fields.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "012dc286192086b134b1b0e21811aac25ca4cb62b20fd742895698c90d13f151"
+        },
+        {
+          "bytes": 9479,
+          "path": "predecessor-source/native/include/cybersand/granular_contact_response.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "32877bbd6fc7eb85feabab5452250f4a318388cd7b5e7a64b93576123c7caedb"
+        },
+        {
+          "bytes": 7041,
+          "path": "predecessor-source/native/include/cybersand/inertial_cellular.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "826af4e7b9c8d3d2ba0f7d7a6be98e4bbb7575bc12525fc6e7818f499a6c44f8"
+        },
+        {
+          "bytes": 536,
+          "path": "predecessor-source/native/include/cybersand/interaction_policy.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "d959a2ef74afee0f9c2f794ef5ee5362f1d8cfe6fc86a733acf2a17fec54d5ff"
+        },
+        {
+          "bytes": 73581,
+          "path": "predecessor-source/native/include/cybersand/interaction_rules.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5"
+        },
+        {
+          "bytes": 805,
+          "path": "predecessor-source/native/include/cybersand/liquid_comparison.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "9212e0833cd5d2ff07ec37584a1579440991e87bcba7ee4aae88e4fc798e3105"
+        },
+        {
+          "bytes": 6455,
+          "path": "predecessor-source/native/include/cybersand/liquid_construction_refusal.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "542db1338fc6bb86abf8d7b5c9eda664a4f172e19c99c94c9ee0da737d9f0c61"
+        },
+        {
+          "bytes": 4188,
+          "path": "predecessor-source/native/include/cybersand/liquid_policy_catalogue.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "3c40a44516e4edb890d5df9aa2a6fe7cde40ceb02fc41ee5b261ef16e4591e48"
+        },
+        {
+          "bytes": 22826,
+          "path": "predecessor-source/native/include/cybersand/liquid_run_receipt.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "0279b397afef4363122e67ffe3f4f543559b60d140232f7e188722c23498ac5c"
+        },
+        {
+          "bytes": 2537,
+          "path": "predecessor-source/native/include/cybersand/liquid_run_receipt_native_capture.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "2c67c60aacb4ed160d69deef995f4d628fdc1714cdaadfadda80492b035901c2"
+        },
+        {
+          "bytes": 36727,
+          "path": "predecessor-source/native/include/cybersand/liquid_solver_policy.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "c1f2e6b19ad57313eb1c5dd1a4ad56501140d4574f15b26463b4fb513a53827e"
+        },
+        {
+          "bytes": 40675,
+          "path": "predecessor-source/native/include/cybersand/material.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "5f0de8fa930ff70fc5fd8bf80c35156b23657ae4ba5fd123e2e90f61e53b24f3"
+        },
+        {
+          "bytes": 11773,
+          "path": "predecessor-source/native/include/cybersand/material_appearance.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "e5c3da57b36e51a97c23324d549a0c0cef5f66ec1306db31d6e8e2c7ae3df697"
+        },
+        {
+          "bytes": 4940,
+          "path": "predecessor-source/native/include/cybersand/material_audition.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "5377b662cb43788fa614f2097a09639717130648c371428969806fee2b2ea2a3"
+        },
+        {
+          "bytes": 3708,
+          "path": "predecessor-source/native/include/cybersand/material_baseline.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "f30727779d12bdcf7dd00f7fb7dc126b2c4d69ad9f289e3c94d4cf65398bc345"
+        },
+        {
+          "bytes": 1265,
+          "path": "predecessor-source/native/include/cybersand/material_capabilities.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "d08f9d3da90bd2e9dbf903ee6409264aa3bad0f4d2ffdcd89587541be5e3aef4"
+        },
+        {
+          "bytes": 1975,
+          "path": "predecessor-source/native/include/cybersand/material_rules.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "175b44abd8585b909cb1a85f31b0ba810cf2f7050898bf8b6006a8cc17577362"
+        },
+        {
+          "bytes": 2408,
+          "path": "predecessor-source/native/include/cybersand/megaflora.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "2e6ead9d3e929c9b68c72321af65fd7e8a26d397d912c68f11ea4e8d523dad33"
+        },
+        {
+          "bytes": 18773,
+          "path": "predecessor-source/native/include/cybersand/megaflora_colonies.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "ed561c221bbeb0773adf618333620b81b61c6fdea5463887074ce8971fc99153"
+        },
+        {
+          "bytes": 11880,
+          "path": "predecessor-source/native/include/cybersand/megaflora_fungal.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "67d751363274e44e67df482e9ca396613139b503c783b1dc2005ec3d1e1b87a0"
+        },
+        {
+          "bytes": 11869,
+          "path": "predecessor-source/native/include/cybersand/megaflora_woody.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "cbd186948d80dcaaf694792123685a07fe53d3b89543d2595b92f5fd3038568b"
+        },
+        {
+          "bytes": 6844,
+          "path": "predecessor-source/native/include/cybersand/paint_fill_planner.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "ea2296d9cc3bfb57c506af4abcccef57bd92447e24ff4aa72aed33f1cf0f7cd1"
+        },
+        {
+          "bytes": 6902,
+          "path": "predecessor-source/native/include/cybersand/persistent_area_continuation.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "a20d29b7dfb9c33d7b050e875ba5f6a25c7aabcedbf8658b512cf14e7d82e043"
+        },
+        {
+          "bytes": 2320,
+          "path": "predecessor-source/native/include/cybersand/physics_diagnostics.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "f027346b04b12ca67a1d38d1e772ff3992ab0a1807f710ca4b709631dac7f0e4"
+        },
+        {
+          "bytes": 2800,
+          "path": "predecessor-source/native/include/cybersand/precision_storage.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "7b7bbdfa6ac5618665b22cf619bbba64c03caeea997a24c94ebdff9902dd4266"
+        },
+        {
+          "bytes": 5499,
+          "path": "predecessor-source/native/include/cybersand/prepared_setup_identity.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "c923cf352014e143abca6ce8837e536edf3b9d69ea444a6cef805ddc8ea034ee"
+        },
+        {
+          "bytes": 11887,
+          "path": "predecessor-source/native/include/cybersand/prepared_world.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "bf1fb2f551c54ab8818dcc6bb4486c0ecbf5997b98debd3b964e899bc159b8f2"
+        },
+        {
+          "bytes": 7548,
+          "path": "predecessor-source/native/include/cybersand/pressure_flow.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "a01e3a6f8f95d52f6e370edacb29cc7408f5dc151b280acf7ad241b46e49627d"
+        },
+        {
+          "bytes": 5647,
+          "path": "predecessor-source/native/include/cybersand/pressure_optimization.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "4ecc1609b07fd4ecbd50c752e11d8722c3353e3e6bbc17097c7a59967d9b6d33"
+        },
+        {
+          "bytes": 5885,
+          "path": "predecessor-source/native/include/cybersand/pressure_setup_capacity.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "8461ef15f8603a39ae1c45d9a983370131f90c28f646173d03927cc3689c0239"
+        },
+        {
+          "bytes": 4047,
+          "path": "predecessor-source/native/include/cybersand/quantity_ledger.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "d8c6463c7cea7193e8257115f6eddee911cc85467d5f2ab9be830f6ee7756a79"
+        },
+        {
+          "bytes": 3429,
+          "path": "predecessor-source/native/include/cybersand/render_snapshot.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "2b7cefd96ab65aced44d117682ca560f5530bf02fdb6ef4e21150c6ef9a456fb"
+        },
+        {
+          "bytes": 2208,
+          "path": "predecessor-source/native/include/cybersand/scheduler_geometry.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "69ad265aa5cb9823131b46c533a511c71fe089c2f2e3cae3d9950086f6f51460"
+        },
+        {
+          "bytes": 18008,
+          "path": "predecessor-source/native/include/cybersand/settled_discovery.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "e98d772de9ed42397da48b30dc20cd8527ef1100a71757cf0b8a0a6811b150c3"
+        },
+        {
+          "bytes": 222294,
+          "path": "predecessor-source/native/include/cybersand/settled_regions.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "05577c38da9e7fa6f2bbf1e6d589ee104dba71a840974843ff582326900493a1"
+        },
+        {
+          "bytes": 13400,
+          "path": "predecessor-source/native/include/cybersand/settled_world_discovery.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "ab71dc2e0e13b0cc580ba3ce981a321f36b7b83d7904dd899f8746fd0e8d7138"
+        },
+        {
+          "bytes": 5051,
+          "path": "predecessor-source/native/include/cybersand/sha256.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "0dd46c3dd8d3222c659b6b602e0c798f3c22afc034a7f1587d6ca7bcb5b1fcf7"
+        },
+        {
+          "bytes": 16339,
+          "path": "predecessor-source/native/include/cybersand/soliding_lifecycle.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "044335712b4bfcec62a239a57092f11bc5598cc1b9a2427ef0ddbaf1d1d214cd"
+        },
+        {
+          "bytes": 3861,
+          "path": "predecessor-source/native/include/cybersand/transport_policy.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "5943ae6a9479813768d1a62f54895e468288fc19ccb9c2f4b29f4a13aa41dd29"
+        },
+        {
+          "bytes": 498,
+          "path": "predecessor-source/native/include/cybersand/water_cellular_yield.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "64166e69983a5373a5d61539126e813d7797a69b61abd2d314f723bedd4fdd85"
+        },
+        {
+          "bytes": 3527,
+          "path": "predecessor-source/native/include/cybersand/water_experiment_policy.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "60b6ef5e611ba39eb0d6220115eb2f0662bc58e02b56c0966a239e30ad57dfaf"
+        },
+        {
+          "bytes": 19579,
+          "path": "predecessor-source/native/include/cybersand/water_normalization.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "5f33817ee4b1600e8d16efb861b5a532222c8b8f95c05e05333c371518158d49"
+        },
+        {
+          "bytes": 12128,
+          "path": "predecessor-source/native/include/cybersand/wave_flow.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "4166f4622ce64ced588afc7bac8e4c6c52aa68134d4bc983e28a8cd56341200b"
+        },
+        {
+          "bytes": 7673,
+          "path": "predecessor-source/native/include/cybersand/workbench_authoring_patch.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "ac2b359e9b4daba1d6ef57fa65e813475d247dddb49cc634b0104262f0517314"
+        },
+        {
+          "bytes": 51857,
+          "path": "predecessor-source/native/include/cybersand/world.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "e14e094d556d3cf04e1dead54cea856297b0c8a36c6b5867d7f6049c2338b16d"
+        },
+        {
+          "bytes": 15733,
+          "path": "predecessor-source/native/include/cybersand/world_generation.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "48df4a3434ea9253527c8df3a315c5b52909aedc7ca95d2c827d63ba3c4d8d4d"
+        },
+        {
+          "bytes": 27466,
+          "path": "predecessor-source/native/src/c_api.cpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "b5be05c36810bbb08268e81d1ecd093dd5970288a51346dd36ba3c6048dc1344"
+        },
+        {
+          "bytes": 83427,
+          "path": "predecessor-source/native/src/generation_architecture_classic.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "ae2ce0a5540619d3d81dfb6f6d075d11c13822d36d8e2848047adcf238937c6a"
+        },
+        {
+          "bytes": 5625,
+          "path": "predecessor-source/native/src/generation_architecture_megablock.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "d623a38d484c6b4a6d252c3404854a58f8297dfb7d5878bd226b5ac8b68da8b8"
+        },
+        {
+          "bytes": 7044,
+          "path": "predecessor-source/native/src/generation_architecture_metabolist.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "82c8431eb007ff864b8b56408d63f7ec42afb2f02728f756b7e5d7aab5cf2101"
+        },
+        {
+          "bytes": 8824,
+          "path": "predecessor-source/native/src/generation_architecture_modules.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "3bab22d7ab5430d083991c6dcfdafc2ae74fff64f57b042ccd04c4f4ba6fb732"
+        },
+        {
+          "bytes": 7285,
+          "path": "predecessor-source/native/src/generation_architecture_rosework.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "9782c6c9b5e7f90a74f0282c467c2206c50ceac93211d5f34435665dd8ea3823"
+        },
+        {
+          "bytes": 30092,
+          "path": "predecessor-source/native/src/generation_fields.cpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "0f4139421792d9e17c069b542620356a2978a09f7254bc4f11c1b725729a4df3"
+        },
+        {
+          "bytes": 78564,
+          "path": "predecessor-source/native/src/generation_grammar.cpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "9c0367c885f1107c00cc143334c57b49617bb7b0e7a02f5373fdd4d4bdf40453"
+        },
+        {
+          "bytes": 6030,
+          "path": "predecessor-source/native/src/generation_interlaced_viaduct.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "b5e48c47fced9c916b62334ba8805d5a3f291900d17d58f0c1c1c6c68c001986"
+        },
+        {
+          "bytes": 5675,
+          "path": "predecessor-source/native/src/generation_interlock_brutalism.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "83ef2033d7ac84f77a16aae871c23144f841836f46210a0402c51f1c655cec03"
+        },
+        {
+          "bytes": 2315,
+          "path": "predecessor-source/native/src/generation_megablock_programme.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "578100da73227831b1da418bed63ef6e4931565cd56cc04971926aa73b3cb369"
+        },
+        {
+          "bytes": 55771,
+          "path": "predecessor-source/native/src/generation_planes.cpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "fde22fa3495dacefc779a6187dd954289c9e0fc4c5ba83036a036f42d537a7cb"
+        },
+        {
+          "bytes": 30074,
+          "path": "predecessor-source/native/src/generation_spatial.cpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "8f99e577b7bec07142daf7c0e273146991528cdc3a13e6bf2301f14a7f049961"
+        },
+        {
+          "bytes": 6583,
+          "path": "predecessor-source/native/src/generation_suspended_arcology.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "e4210a8e9401621c8aa12c2781218dc77842dcaa4d50afcf05ca0b72aed12258"
+        },
+        {
+          "bytes": 72601,
+          "path": "predecessor-source/native/src/generation_typed_fields.cpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "c3d2c2767cd0a10af967e8c975f11cbad9761e2b819d013fc5f7cf91bd832f5d"
+        },
+        {
+          "bytes": 6918,
+          "path": "predecessor-source/native/src/material_renaissance002_artistic.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "62471bf24efd1cc12c3de8c7b1a9bd19c894bb526efaa42495eda2e1cd94977a"
+        },
+        {
+          "bytes": 9962,
+          "path": "predecessor-source/native/src/material_renaissance002_living.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "a5d057be069d25e5659dd85ff5bac18e3234d980739bca64bf366704a6666f85"
+        },
+        {
+          "bytes": 16063,
+          "path": "predecessor-source/native/src/material_renaissance_exotic.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "2b487d4e9ead80329773b452f09ef1d4b154a43d002fc3e614bcaeaa9ede1ac8"
+        },
+        {
+          "bytes": 6703,
+          "path": "predecessor-source/native/src/material_rules.cpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "94928fa8f16010efaa3326750a3e951101e6905f3eafe8f99c0935ab33f0de8d"
+        },
+        {
+          "bytes": 8789,
+          "path": "predecessor-source/native/src/persistent_worker_pool.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "ec16a2b99c478444cdf3577cc7e18bafe9498a24e543ab401ead3c811119ea8c"
+        },
+        {
+          "bytes": 4659,
+          "path": "predecessor-source/native/src/render_snapshot.cpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "3239c4379f556f3a1e602d109b975e7d5522c3038dc7c9580e89a800c15f2f3c"
+        },
+        {
+          "bytes": 1549,
+          "path": "predecessor-source/native/src/render_snapshot_internal.hpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "c36e3b4f41db0f4ac96788a74f66b92407690dccc8609951428ec7b54c292998"
+        },
+        {
+          "bytes": 3363,
+          "path": "predecessor-source/native/src/scheduler_geometry.cpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "6ddfd5c5601a63edbcc1a8c430dcfe6332cbe54109c6b1d3763f933a6be38764"
+        },
+        {
+          "bytes": 54297,
+          "path": "predecessor-source/native/src/settled_world_discovery.cpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "5f56ab11ac22eb6af105f52a3abca4ef91a0db1d0046855793123fa941e728b6"
+        },
+        {
+          "bytes": 291772,
+          "path": "predecessor-source/native/src/world.cpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "8852947a8894a3df5c09807229a45bdf03e7d2c6ee46bee33641c6538c1cdcb6"
+        },
+        {
+          "bytes": 43703,
+          "path": "predecessor-source/native/src/world_ballistic.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "081e0a2e9454658326ed847e7c87e8042b38839835c32b2cd0038855b59548dc"
+        },
+        {
+          "bytes": 123682,
+          "path": "predecessor-source/native/src/world_generation.cpp",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "9d9d6e672f689b5824ab8869232070aa2bef61cd8c42869cc41430bc2f67cb52"
+        },
+        {
+          "bytes": 23384,
+          "path": "predecessor-source/native/src/world_inertial.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "51fa78b33df7ea5e7e468c670b348ae24a19fd41905e2e78d9e841fa99af1491"
+        },
+        {
+          "bytes": 17079,
+          "path": "predecessor-source/native/src/world_living_kernels.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "1e0d4f83704da27334ef139815ab98c3c7acdbc6b6073d5c700c350c2276095a"
+        },
+        {
+          "bytes": 17287,
+          "path": "predecessor-source/native/src/world_material_audition.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "d9651d0d651c0b4272be4530303e2cec13478438ae241c170c5a19d2cecfb2fd"
+        },
+        {
+          "bytes": 13170,
+          "path": "predecessor-source/native/src/world_megaflora.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "1507b42b0895e0e016a3553f2f2457a4da89112d819b0e054f9c4e2823f07a1d"
+        },
+        {
+          "bytes": 173587,
+          "path": "predecessor-source/native/src/world_pressure.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "70c617cea5556bb6121aba3b09af37ee7774fb6c08719dcf60b7042b72566817"
+        },
+        {
+          "bytes": 25700,
+          "path": "predecessor-source/native/src/world_pressure_cache.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "9a90d1cae841fbb151658c4ed130d3f7b7fdb2bc883d2d2bfec54715476511b7"
+        },
+        {
+          "bytes": 9365,
+          "path": "predecessor-source/native/src/world_pressure_cache_state.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "cf516d4d6d3363563c2273e29ee0ef2525654cf552031c74efb923ed4ac062b3"
+        },
+        {
+          "bytes": 3232,
+          "path": "predecessor-source/native/src/world_pressure_column_failure.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "103cd884f1fd1ed6ca279be47aa6b8ba9f848f1c1205c632fa176c02e182a268"
+        },
+        {
+          "bytes": 9799,
+          "path": "predecessor-source/native/src/world_pressure_gas_cache.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "a93ee3fbd9911a4eba673ce3f5af573f8df8c66fe7f0dce7053921ebd22b4962"
+        },
+        {
+          "bytes": 9621,
+          "path": "predecessor-source/native/src/world_pressure_state.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "e7444b96c7e03cbd83b352707e55d999fb939859b41783f5bf51bb40b4d2caa2"
+        },
+        {
+          "bytes": 26220,
+          "path": "predecessor-source/native/src/world_quantity.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "4ff7dd56d93d389cb3451dae82619edf0934d2bed5703ce673e1a5d95310d489"
+        },
+        {
+          "bytes": 113964,
+          "path": "predecessor-source/native/src/world_wave.inc",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "9993b94ef76fcbab33dd332952b009fda29fdb3b7ae4ba6712aab1672f071585"
+        },
+        {
+          "bytes": 1049496,
+          "path": "predecessor-world.o",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "fb1559cafea43d0a15ba80e85060962d0799fd85f92431277cf9b320ed1576e1"
+        },
+        {
+          "bytes": 3145745,
+          "path": "scale/w1/botanical-forest-1024x1024/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "2a12cd70388cfa34f14240198b49473da2369ac27da267fde84a56ae2ebe5bbf"
+        },
+        {
+          "bytes": 3145745,
+          "path": "scale/w1/botanical-forest-1024x1024/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "5dea6c15f44f9a39ba3849696224a5efbdf1187d61ef91f445df6a9b86f479e7"
+        },
+        {
+          "bytes": 3145745,
+          "path": "scale/w1/botanical-forest-1024x1024/tick-32768.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "dff9ff0bf2b9fc8d75c2a4ceb03f94f49f2f83e63e1fd570f3e3d2776f2e4560"
+        },
+        {
+          "bytes": 1572880,
+          "path": "scale/w1/botanical-forest-1024x512/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "1bec1e0e1b2b580fb41044a031e876a72be6eae353598e303ab63d2eba1b2ff8"
+        },
+        {
+          "bytes": 1572880,
+          "path": "scale/w1/botanical-forest-1024x512/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "f131f5e35d817763f679fc00e11a97c408b76f3515439b0c428fdf1ec8141dfc"
+        },
+        {
+          "bytes": 1572880,
+          "path": "scale/w1/botanical-forest-1024x512/tick-32768.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "69c72c2b58fbb22a2419828acf897835eadcb5d172d2bce0be94f85191d2e05a"
+        },
+        {
+          "bytes": 6291473,
+          "path": "scale/w1/botanical-forest-2048x1024/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "a677fcfccaadc45080ab0ed117e021ee66574441c07f92bfd8cb453bf8eb6834"
+        },
+        {
+          "bytes": 6291473,
+          "path": "scale/w1/botanical-forest-2048x1024/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "ff1fb89d53db5daf887e878ba7ef8a638b3d45247addbcc5e3018c5abe133004"
+        },
+        {
+          "bytes": 6291473,
+          "path": "scale/w1/botanical-forest-2048x1024/tick-32768.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "a3d66779f44695aa04f8078918a7b19bd807b56f25f77f38d89b60bb375ba8e3"
+        },
+        {
+          "bytes": 12582929,
+          "path": "scale/w1/botanical-forest-4096x1024/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "6b0114cdeb38ba405f7562e2e63cfe3711fc1cb7c9894895d75d89c1021a525d"
+        },
+        {
+          "bytes": 12582929,
+          "path": "scale/w1/botanical-forest-4096x1024/tick-21168-budget.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "42cde49c3285036e15a637eae47434cc6a3e5805f4129d9bf724a33aee448459"
+        },
+        {
+          "bytes": 12582929,
+          "path": "scale/w1/botanical-forest-4096x1024/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "5388d009466db89cc82b840e6c02826c042efffa42479e0ae28950f3bc93dca2"
+        },
+        {
+          "bytes": 786447,
+          "path": "scale/w1/botanical-forest-512x512/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "379c5ac7cbad21962f726fe441169bc6b9da80637a2661dc6e57b4696711b7ed"
+        },
+        {
+          "bytes": 786447,
+          "path": "scale/w1/botanical-forest-512x512/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "dd0009d8b3f4cf1ee599a240fbbc0822201f093dbb704769f302a23d9e887f24"
+        },
+        {
+          "bytes": 786447,
+          "path": "scale/w1/botanical-forest-512x512/tick-32768.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "8618261fd7b01ac75c5bd9ec328ea3439cc369fbc09de832b8b6b7e611d30ee3"
+        },
+        {
+          "bytes": 25165841,
+          "path": "scale/w1/botanical-forest-8192x1024/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "7e9a8075c0f1ff6ec5c2295f1f536974538d4b77724533ec53c79a1043eecc68"
+        },
+        {
+          "bytes": 25165841,
+          "path": "scale/w1/botanical-forest-8192x1024/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "4d956d3887b4e7063c262fcd1a5d3fdd850238e24fedf5a3a617031de3fe4d38"
+        },
+        {
+          "bytes": 25165841,
+          "path": "scale/w1/botanical-forest-8192x1024/tick-6730-budget.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "e79917b229fd396fabd1accd877df1d97bc7db7403677aee1b32f2b6a8e8a0d1"
+        },
+        {
+          "bytes": 3145745,
+          "path": "scale/w1/botanical-fungal-1024x1024/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "d3a1fd1cca316b265d3e31a5658106752c1cb73df61a9a696e11286cba6675aa"
+        },
+        {
+          "bytes": 3145745,
+          "path": "scale/w1/botanical-fungal-1024x1024/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "f7b52fa506c21cc92a0b6f3c9e311cd28646caa94ec1ef2854860f98a933fe2e"
+        },
+        {
+          "bytes": 3145745,
+          "path": "scale/w1/botanical-fungal-1024x1024/tick-8192.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "a88953c86fee04dfc5316277700c504c413eba2dbffd1127d8e975bb99b49d72"
+        },
+        {
+          "bytes": 1572880,
+          "path": "scale/w1/botanical-fungal-1024x512/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "00ed77a17869e7d5ccf671ba5b1a31ad7afa20294e407511e417b48221dbe50f"
+        },
+        {
+          "bytes": 1572880,
+          "path": "scale/w1/botanical-fungal-1024x512/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "457cb7b56c050ebbe66348bb657a00c94a7cfec6745cd33e426bfeabc5acb8c7"
+        },
+        {
+          "bytes": 1572880,
+          "path": "scale/w1/botanical-fungal-1024x512/tick-8192.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "4a86f43ca6596d613b7d854bc218a55409c732dfa339c98d05b05d1d7c94665b"
+        },
+        {
+          "bytes": 6291473,
+          "path": "scale/w1/botanical-fungal-2048x1024/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "ccbeed88ee99b4f14175de314cdd35ee994cf2f00f6fbb7979faf4551604ee80"
+        },
+        {
+          "bytes": 6291473,
+          "path": "scale/w1/botanical-fungal-2048x1024/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "dad7061cbdddc0215890318ec05a65b737957d4bd7bf25ab9718c2a4ce49279a"
+        },
+        {
+          "bytes": 6291473,
+          "path": "scale/w1/botanical-fungal-2048x1024/tick-8192.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "4face8c75cfcfb8b7405c4d12b96703e7a36927c884a8e4b1c61c3ce69e21140"
+        },
+        {
+          "bytes": 12582929,
+          "path": "scale/w1/botanical-fungal-4096x1024/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "148f2c0fde42b7ecc615c84adefe6c990f597fa169cbf9f484e6cd4539594c94"
+        },
+        {
+          "bytes": 12582929,
+          "path": "scale/w1/botanical-fungal-4096x1024/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "906b1c434a5a6eda5dce6d18f5dd841cfb022c548f66617e4a9a74601e85dd8f"
+        },
+        {
+          "bytes": 12582929,
+          "path": "scale/w1/botanical-fungal-4096x1024/tick-8192.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "f1a85572bcd55dbfa1543173854e9a64eb790258aeef94ed94b072f53dabc8f3"
+        },
+        {
+          "bytes": 786447,
+          "path": "scale/w1/botanical-fungal-512x512/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "adaa9ef1f244306fb6cfca42f6bb0a345c8ea78a91908ee607c98474dd6ea77c"
+        },
+        {
+          "bytes": 786447,
+          "path": "scale/w1/botanical-fungal-512x512/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "123c27e85199a9e3ff4e1ff321855ec7367fd610509cd5a366b7bfcdf8bf8f73"
+        },
+        {
+          "bytes": 786447,
+          "path": "scale/w1/botanical-fungal-512x512/tick-8192.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "45498963fdb8e65d468c853411b3273da84c5262b06b26820c8e09486d275db9"
+        },
+        {
+          "bytes": 25165841,
+          "path": "scale/w1/botanical-fungal-8192x1024/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "ebb84f9ac54f05a30fffe9000bc98745b11421b6f626a82dc8ed1e106269b31f"
+        },
+        {
+          "bytes": 25165841,
+          "path": "scale/w1/botanical-fungal-8192x1024/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "44bb3f164637e80ea274fca1dcb8f727b559722beaa2374b281f788049aa75e8"
+        },
+        {
+          "bytes": 25165841,
+          "path": "scale/w1/botanical-fungal-8192x1024/tick-8192.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "109d89e63a0efda5ddfd5880c56ccf0166d6a7f36da187a8d0f345cd852128d1"
+        },
+        {
+          "bytes": 3145745,
+          "path": "scale/w1/botanical-monument-1024x1024/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "0a8c7566e33415820376224ae3dacd2a5d37b444e62e91aa1c430708b9679e6a"
+        },
+        {
+          "bytes": 3145745,
+          "path": "scale/w1/botanical-monument-1024x1024/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "6e568a215ff522c922259ce117f608a7f33790d76e2814799fab322fd47e688d"
+        },
+        {
+          "bytes": 3145745,
+          "path": "scale/w1/botanical-monument-1024x1024/tick-32768.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "f865153b8c3492b6be271158d0b2f29179e2520db3f53eb8693841027e446ad6"
+        },
+        {
+          "bytes": 1572880,
+          "path": "scale/w1/botanical-monument-1024x512/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "7a0f8fe0c1ad1cdcb7bb131636e499ac96208dd67f7e1886ea1b0ac2c2c138b6"
+        },
+        {
+          "bytes": 1572880,
+          "path": "scale/w1/botanical-monument-1024x512/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "125e21a77710c34419b4c6e932a05b3db51b1ff3c3cb2c78b8e4eebabb439bd7"
+        },
+        {
+          "bytes": 1572880,
+          "path": "scale/w1/botanical-monument-1024x512/tick-32768.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "12f8399b4c3381091a7e5e5f8a95c532bba9c5861b2f63022667a45cf9327a47"
+        },
+        {
+          "bytes": 6291473,
+          "path": "scale/w1/botanical-monument-2048x1024/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "11f33f78255e10773fae3cc779762c379cf4fcea79761e4fb25eda39e35a4af4"
+        },
+        {
+          "bytes": 6291473,
+          "path": "scale/w1/botanical-monument-2048x1024/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "2db5ebf09b4acc2f1eeea1f1a1a64b512d8713adc8a5561ced533211753bcc5f"
+        },
+        {
+          "bytes": 6291473,
+          "path": "scale/w1/botanical-monument-2048x1024/tick-32768.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "b3b5205b17c83c548f0b538757d8f4b637428231ad7eaa720aa6ec89f28cf6fd"
+        },
+        {
+          "bytes": 12582929,
+          "path": "scale/w1/botanical-monument-4096x1024/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "77e81f12843df28793044ef7c1712799a84bab507150c55d58e8edfcebc96b31"
+        },
+        {
+          "bytes": 12582929,
+          "path": "scale/w1/botanical-monument-4096x1024/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "d8fabd7ff06bb1b01b388654276a0d0b69b25fa2d9f719bb475bf77f78d8fc76"
+        },
+        {
+          "bytes": 12582929,
+          "path": "scale/w1/botanical-monument-4096x1024/tick-32768.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "8ca8824f59780db016cd9761c0fcb0623d9f79f34c81e2df3ac43529bafea522"
+        },
+        {
+          "bytes": 786447,
+          "path": "scale/w1/botanical-monument-512x512/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "f2699126c81ca45c6a624471e01c04db99d925c38376e63f45b647c006ef6743"
+        },
+        {
+          "bytes": 786447,
+          "path": "scale/w1/botanical-monument-512x512/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "1c048d09db020412a2bdf57752a6fcf4cf088a57f1796f58c3f5c3ee22dd4eef"
+        },
+        {
+          "bytes": 786447,
+          "path": "scale/w1/botanical-monument-512x512/tick-32768.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "823e758f0d52ee7864d2b44e78f00569575dbdcb283085cb62435e2940ff51e1"
+        },
+        {
+          "bytes": 25165841,
+          "path": "scale/w1/botanical-monument-8192x1024/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "2367f9b32876eafaa1cb6c2e99729c76492a75b2e737d5cf8933ecc1cf8f0c3d"
+        },
+        {
+          "bytes": 25165841,
+          "path": "scale/w1/botanical-monument-8192x1024/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "823ae716d75d6c67904e3062add8ef043eab094bc00a8a04b29f71fdcebd4e68"
+        },
+        {
+          "bytes": 25165841,
+          "path": "scale/w1/botanical-monument-8192x1024/tick-32768.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "6cc0a3fc56f7d9ba6caa20c3aecd884d27c175df99d30ccee6c22b7bd5504837"
+        },
+        {
+          "bytes": 6291473,
+          "path": "scale/w1/botanical-rested-cut-recovery-2048x1024/tick-0.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "7e0978fbf07a77197906eff92555c9e9ec5b7e7bf46ac3664badc9a5c862b865"
+        },
+        {
+          "bytes": 6291473,
+          "path": "scale/w1/botanical-rested-cut-recovery-2048x1024/tick-256.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "20eb3b663e84f6effd3621310ad8a5fcf46c27142addb6fed5d6ed15e1479b79"
+        },
+        {
+          "bytes": 6291473,
+          "path": "scale/w1/botanical-rested-cut-recovery-2048x1024/tick-49152.ppm",
+          "retained_in_authenticated_actions_zip_only": true,
+          "sha256": "84b16b3e2618de9eaf86a981ed12ecbe2f05c2590fac973c0b83949273349962"
+        }
+      ],
+      "extent_coverage": [
+        {
+          "case": "botanical-monument-512x512",
+          "complete": true,
+          "present": true
+        },
+        {
+          "case": "botanical-forest-512x512",
+          "complete": true,
+          "present": true
+        },
+        {
+          "case": "botanical-fungal-512x512",
+          "complete": true,
+          "present": true
+        },
+        {
+          "case": "botanical-monument-1024x512",
+          "complete": true,
+          "present": true
+        },
+        {
+          "case": "botanical-forest-1024x512",
+          "complete": true,
+          "present": true
+        },
+        {
+          "case": "botanical-fungal-1024x512",
+          "complete": true,
+          "present": true
+        },
+        {
+          "case": "botanical-monument-1024x1024",
+          "complete": true,
+          "present": true
+        },
+        {
+          "case": "botanical-forest-1024x1024",
+          "complete": true,
+          "present": true
+        },
+        {
+          "case": "botanical-fungal-1024x1024",
+          "complete": true,
+          "present": true
+        },
+        {
+          "case": "botanical-monument-2048x1024",
+          "complete": true,
+          "present": true
+        },
+        {
+          "case": "botanical-forest-2048x1024",
+          "complete": true,
+          "present": true
+        },
+        {
+          "case": "botanical-fungal-2048x1024",
+          "complete": true,
+          "present": true
+        },
+        {
+          "case": "botanical-monument-4096x1024",
+          "complete": true,
+          "present": true
+        },
+        {
+          "case": "botanical-forest-4096x1024",
+          "complete": false,
+          "present": true
+        },
+        {
+          "case": "botanical-fungal-4096x1024",
+          "complete": true,
+          "present": true
+        },
+        {
+          "case": "botanical-monument-8192x1024",
+          "complete": true,
+          "present": true
+        },
+        {
+          "case": "botanical-forest-8192x1024",
+          "complete": false,
+          "present": true
+        },
+        {
+          "case": "botanical-fungal-8192x1024",
+          "complete": true,
+          "present": true
+        }
+      ],
+      "hosted_archive": {
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15575013836/zip",
+        "created_at": "2026-12-02T06:00:42Z",
+        "digest": "sha256:7ae6ad911528c85f8c8b1b488398c9d8bcb7f05cd049ea785a7feb43fa23e560",
+        "expired": false,
+        "expires_at": "2027-03-02T04:46:04Z",
+        "id": 15575013836,
+        "name": "megaflora-002-botanical-costs-e098bbf679189432328120f0b064029af3fe7bc0-46812216516-1",
+        "size_in_bytes": 14086594,
+        "updated_at": "2026-12-02T06:00:42Z",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15575013836",
+        "workflow_run": {
+          "head_branch": "renaissance/megaflora-002",
+          "head_repository_id": 1350077435,
+          "head_sha": "e098bbf679189432328120f0b064029af3fe7bc0",
+          "id": 46812216516,
+          "repository_id": 1350077435
+        }
+      },
+      "incomplete_windows": [
+        {
+          "has_summary": false,
+          "observed_ticks": 8191,
+          "path": "comparisons/candidate/w1/rested-cut-recovery-2048x1024",
+          "planned_ticks": 16384,
+          "process_status": "see original execution.json and log"
+        },
+        {
+          "has_summary": false,
+          "observed_ticks": 8191,
+          "path": "comparisons/candidate/w4/rested-cut-recovery-2048x1024",
+          "planned_ticks": 16384,
+          "process_status": "see original execution.json and log"
+        },
+        {
+          "has_summary": true,
+          "observed_ticks": 21168,
+          "path": "scale/w1/botanical-forest-4096x1024",
+          "planned_ticks": 32768,
+          "process_status": "see original execution.json and log"
+        },
+        {
+          "has_summary": true,
+          "observed_ticks": 6730,
+          "path": "scale/w1/botanical-forest-8192x1024",
+          "planned_ticks": 32768,
+          "process_status": "see original execution.json and log"
+        }
+      ],
+      "independently_downloaded_archive": {
+        "bytes": 14086594,
+        "file": "run46812216516-costs.zip",
+        "original_native_binaries_executed": false,
+        "sha256": "7ae6ad911528c85f8c8b1b488398c9d8bcb7f05cd049ea785a7feb43fa23e560",
+        "verified_original_members": 431,
+        "verified_uncompressed_bytes": 506810478
+      },
+      "original_bytes_verified": 37417990,
+      "original_inventory_sha256": "e2b8f4fb4e662b6e246600524e381ddd7fdc7a54114678dc767307fdfd45d59d",
+      "original_status": "failed",
+      "retained_files_verified": 273,
+      "run_id": 46812216516,
+      "source_commit": "e098bbf679189432328120f0b064029af3fe7bc0"
+    }
+  ],
+  "current_source_rest_tails": [
+    {
+      "case": "botanical-fungal-8192x1024",
+      "rest": {
+        "maximum_ms": 2.289451,
+        "native_seconds": 0.113192651,
+        "observed_workers_maximum": 0,
+        "p50_ms": 0.013971,
+        "p95_ms": 0.014051,
+        "p99_ms": 0.02002,
+        "scheduled_cores": 0,
+        "ticks": 4942,
+        "ticks_per_second": 43660.07825013304,
+        "visited_cells": 0
+      },
+      "rest_epoch_wraps": {
+        "maximum_ms": 2.289451,
+        "native_seconds": 0.043827823,
+        "observed_workers_maximum": 0,
+        "p50_ms": 2.184212,
+        "p95_ms": 2.232975,
+        "p99_ms": 2.289451,
+        "scheduled_cores": 0,
+        "ticks": 20,
+        "ticks_per_second": 456.3311301133985,
+        "visited_cells": 0
+      },
+      "rest_nonwrap": {
+        "maximum_ms": 0.082555,
+        "native_seconds": 0.069364828,
+        "observed_workers_maximum": 0,
+        "p50_ms": 0.013971,
+        "p95_ms": 0.014051,
+        "p99_ms": 0.01963,
+        "scheduled_cores": 0,
+        "ticks": 4922,
+        "ticks_per_second": 70958.15187489544,
+        "visited_cells": 0
+      },
+      "workers": 1,
+      "wrap_share_of_rest_native_time": 0.3871967182745813
+    },
+    {
+      "case": "botanical-forest-8192x1024",
+      "rest": {
+        "maximum_ms": 3.095618,
+        "native_seconds": 0.253174402,
+        "observed_workers_maximum": 0,
+        "p50_ms": 0.01333,
+        "p95_ms": 0.013621,
+        "p99_ms": 0.020161,
+        "scheduled_cores": 0,
+        "ticks": 11522,
+        "ticks_per_second": 45510.13020660754,
+        "visited_cells": 0
+      },
+      "rest_epoch_wraps": {
+        "maximum_ms": 3.095618,
+        "native_seconds": 0.097305248,
+        "observed_workers_maximum": 0,
+        "p50_ms": 2.135353,
+        "p95_ms": 2.20025,
+        "p99_ms": 3.095618,
+        "scheduled_cores": 0,
+        "ticks": 45,
+        "ticks_per_second": 462.4622096436155,
+        "visited_cells": 0
+      },
+      "rest_nonwrap": {
+        "maximum_ms": 0.349666,
+        "native_seconds": 0.155869154,
+        "observed_workers_maximum": 0,
+        "p50_ms": 0.01333,
+        "p95_ms": 0.0136,
+        "p99_ms": 0.01986,
+        "scheduled_cores": 0,
+        "ticks": 11477,
+        "ticks_per_second": 73632.27236095731,
+        "visited_cells": 0
+      },
+      "workers": 4,
+      "wrap_share_of_rest_native_time": 0.3843407833940494
+    }
+  ],
+  "interpretation": {
+    "amd_failure": "All work/tuple identities agree; candidate central times and late-window tails both worsen",
+    "cause": "No frequency/steal/cache/branch counters retained; platform sensitivity unresolved, not dismissed as noise",
+    "cut_refusal": "Fixed semantic tick8192 refusal cannot close by exact trajectory optimisation alone",
+    "epoch_exclusion": "Active-liquid window ends at tick160 before first 255-tick epoch wrap",
+    "gates": "Original failed observations and unchanged thresholds remain in force",
+    "registered_cpu_scope": "CPU identities belong to registered jobs; botanical jobs use separate hosts"
+  },
+  "registered_platform_sensitivity": [
+    {
+      "compiler": "g++-13 -std=c++20 -O2 -pthread; identical apparatus and accepted/candidate sources",
+      "executables": {
+        "baseline": {
+          "path": "/home/runner/work/_temp/material-baseline",
+          "sha256": "2815612f2ae26a5efe6fdd7aafa924c27603fb2dac691929eb674b7330b17404"
+        },
+        "candidate": {
+          "path": "/home/runner/work/_temp/material-candidate",
+          "sha256": "f4fabab0b4e85849d53c42bfefb496fcec633374744bd0a9c91e53ff53f3cf20"
+        }
+      },
+      "gate_pass": true,
+      "hardware": {
+        "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+        "logical_cpus": 4,
+        "machine": "x86_64",
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39"
+      },
+      "original_report_sha256": "51f26034ae394751c525d75bcfb451e1974f90331f616663c6cbab1ce7139b47",
+      "original_retention": 0.9847975363151111,
+      "paired_repeats": [
+        {
+          "baseline_median_ms": 4.509177,
+          "baseline_p99_ms": 5.385046,
+          "baseline_quarter_means_ms": [
+            4.78916471875,
+            4.24599903125,
+            4.4480405625,
+            4.6379699375
+          ],
+          "candidate_median_ms": 4.648772,
+          "candidate_over_baseline": 0.9526368195641136,
+          "candidate_p99_ms": 6.346127,
+          "candidate_quarter_means_ms": [
+            4.65608534375,
+            4.9422329375,
+            4.6581889375,
+            4.76561525
+          ],
+          "equal_work_and_tuples": true,
+          "repeat": 0
+        },
+        {
+          "baseline_median_ms": 4.564369,
+          "baseline_p99_ms": 5.120977,
+          "baseline_quarter_means_ms": [
+            4.40695878125,
+            4.4370391875,
+            4.8589288125,
+            4.5722725
+          ],
+          "candidate_median_ms": 4.624026,
+          "candidate_over_baseline": 0.9931680463720132,
+          "candidate_p99_ms": 5.034665,
+          "candidate_quarter_means_ms": [
+            4.436567125,
+            4.48070053125,
+            4.79842184375,
+            4.68522396875
+          ],
+          "equal_work_and_tuples": true,
+          "repeat": 1
+        },
+        {
+          "baseline_median_ms": 4.543567,
+          "baseline_p99_ms": 4.959785,
+          "baseline_quarter_means_ms": [
+            4.66828825,
+            4.37185078125,
+            4.444841625,
+            4.61579975
+          ],
+          "candidate_median_ms": 4.491631,
+          "candidate_over_baseline": 1.0028815881237299,
+          "candidate_p99_ms": 4.836338,
+          "candidate_quarter_means_ms": [
+            4.4795685,
+            4.36665021875,
+            4.52364471875,
+            4.67890784375
+          ],
+          "equal_work_and_tuples": true,
+          "repeat": 2
+        }
+      ],
+      "run_id": 46806734938
+    },
+    {
+      "compiler": "g++-13 -std=c++20 -O2 -pthread; identical apparatus and accepted/candidate sources",
+      "executables": {
+        "baseline": {
+          "path": "/home/runner/work/_temp/material-baseline",
+          "sha256": "2815612f2ae26a5efe6fdd7aafa924c27603fb2dac691929eb674b7330b17404"
+        },
+        "candidate": {
+          "path": "/home/runner/work/_temp/material-candidate",
+          "sha256": "48e04e457fdca91f977aef094fb2ef7a58c9e5705e82905d2f4294e2d7420763"
+        }
+      },
+      "gate_pass": false,
+      "hardware": {
+        "cpu_model": "AMD EPYC 7763 64-Core Processor",
+        "logical_cpus": 4,
+        "machine": "x86_64",
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39"
+      },
+      "original_report_sha256": "8f4ea9638a3f8d3382fd1f89d83649fdbffb0d4d2da5dff2001b743aea6ceb5e",
+      "original_retention": 0.9335236404506587,
+      "paired_repeats": [
+        {
+          "baseline_median_ms": 5.708063,
+          "baseline_p99_ms": 6.538292,
+          "baseline_quarter_means_ms": [
+            5.76446828125,
+            5.56799296875,
+            5.78009228125,
+            5.936874625
+          ],
+          "candidate_median_ms": 5.963263,
+          "candidate_over_baseline": 0.9319221450751326,
+          "candidate_p99_ms": 8.514168,
+          "candidate_quarter_means_ms": [
+            6.01986196875,
+            5.7006435,
+            6.41505496875,
+            6.59765175
+          ],
+          "equal_work_and_tuples": true,
+          "repeat": 0
+        },
+        {
+          "baseline_median_ms": 5.707437,
+          "baseline_p99_ms": 6.505808,
+          "baseline_quarter_means_ms": [
+            5.72458134375,
+            5.54624634375,
+            5.83752321875,
+            5.980687375
+          ],
+          "candidate_median_ms": 6.003343,
+          "candidate_over_baseline": 0.9321159320044298,
+          "candidate_p99_ms": 8.893917,
+          "candidate_quarter_means_ms": [
+            6.11017903125,
+            5.9613340625,
+            6.3678505,
+            6.33120140625
+          ],
+          "equal_work_and_tuples": true,
+          "repeat": 1
+        },
+        {
+          "baseline_median_ms": 5.836029,
+          "baseline_p99_ms": 6.646512,
+          "baseline_quarter_means_ms": [
+            5.7845488750000005,
+            5.70787515625,
+            5.9241194375,
+            6.0584080625
+          ],
+          "candidate_median_ms": 5.988074,
+          "candidate_over_baseline": 0.9765077425759663,
+          "candidate_p99_ms": 6.784131,
+          "candidate_quarter_means_ms": [
+            6.08693175,
+            5.70904759375,
+            6.030854875,
+            6.21286409375
+          ],
+          "equal_work_and_tuples": true,
+          "repeat": 2
+        }
+      ],
+      "run_id": 46809919736
+    },
+    {
+      "compiler": "g++-13 -std=c++20 -O2 -pthread; identical apparatus and accepted/candidate sources",
+      "executables": {
+        "baseline": {
+          "path": "/home/runner/work/_temp/material-baseline",
+          "sha256": "2815612f2ae26a5efe6fdd7aafa924c27603fb2dac691929eb674b7330b17404"
+        },
+        "candidate": {
+          "path": "/home/runner/work/_temp/material-candidate",
+          "sha256": "48e04e457fdca91f977aef094fb2ef7a58c9e5705e82905d2f4294e2d7420763"
+        }
+      },
+      "gate_pass": true,
+      "hardware": {
+        "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+        "logical_cpus": 4,
+        "machine": "x86_64",
+        "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39"
+      },
+      "original_report_sha256": "53456a328a07642c34503354a8473fbd6dd0a96f59b009932d8304848fdf2dd1",
+      "original_retention": 1.0079416535998846,
+      "paired_repeats": [
+        {
+          "baseline_median_ms": 3.936789,
+          "baseline_p99_ms": 4.323155,
+          "baseline_quarter_means_ms": [
+            3.9189404375,
+            3.852855875,
+            3.9462735625,
+            4.09156915625
+          ],
+          "candidate_median_ms": 4.144097,
+          "candidate_over_baseline": 0.9571511619728907,
+          "candidate_p99_ms": 4.508251,
+          "candidate_quarter_means_ms": [
+            4.22144278125,
+            4.10893128125,
+            4.01682228125,
+            4.17019365625
+          ],
+          "equal_work_and_tuples": true,
+          "repeat": 0
+        },
+        {
+          "baseline_median_ms": 4.101701,
+          "baseline_p99_ms": 4.540494,
+          "baseline_quarter_means_ms": [
+            4.14382525,
+            4.10335940625,
+            4.06191296875,
+            4.1419317187499995
+          ],
+          "candidate_median_ms": 4.082547,
+          "candidate_over_baseline": 1.0127373864989369,
+          "candidate_p99_ms": 4.92123,
+          "candidate_quarter_means_ms": [
+            4.19381825,
+            3.87132934375,
+            4.02259775,
+            4.15637634375
+          ],
+          "equal_work_and_tuples": true,
+          "repeat": 1
+        },
+        {
+          "baseline_median_ms": 4.093604,
+          "baseline_p99_ms": 4.35127,
+          "baseline_quarter_means_ms": [
+            4.1478350625,
+            4.128252375,
+            4.014040125,
+            4.0829993125
+          ],
+          "candidate_median_ms": 4.060864,
+          "candidate_over_baseline": 1.008892545091896,
+          "candidate_p99_ms": 4.443931,
+          "candidate_quarter_means_ms": [
+            4.17569715625,
+            3.88891290625,
+            4.0151093125,
+            4.1490920625
+          ],
+          "equal_work_and_tuples": true,
+          "repeat": 2
+        }
+      ],
+      "run_id": 46812216516
+    }
+  ],
+  "schema": "cybersand.megaflora-performance.historical-recheck.v1",
+  "scope": "Independently downloaded all three original authenticated ZIPs and verified every original member; original failures unchanged"
+}

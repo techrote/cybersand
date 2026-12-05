@@ -213,6 +213,99 @@ void wave_stored_quantity_domain() {
             "Wave-only coherence refusal leaked into ordinary fractional Water");
     refused(changed, RefusalCode::MalformedPolicy, WaterQuantityRegime::WaveStored16, NormalizationOptIn::None);
 }
+void finite_workbench_extent_limits() {
+    static_assert(kMaximumSetupSide == 1024 && kMaximumSetupCells == 1'048'576,
+                  "ordinary normalization defaults must remain unchanged");
+    constexpr PreparationLimits wide_limits{8'388'608,8192};
+    auto input = fixture(8,37,{water(8191,1023,255)},200,{0,0,8192,1024});
+    refused(input,RefusalCode::MalformedPolicy,WaterQuantityRegime::WholeCell,
+            NormalizationOptIn::None); // Explicit Workbench capacity is required.
+    auto wide = PreparedSetup::prepare(input,WaterQuantityRegime::WholeCell,
+                                       NormalizationOptIn::None,wide_limits);
+    require(std::holds_alternative<PreparedSetup>(wide),"explicit finite transect refused");
+    const auto& prepared = std::get<PreparedSetup>(wide);
+    require(prepared.domain() == input.setup.domain && prepared.final_cells().size() == 1 &&
+            prepared.final_cells()[0] == input.cells[0],"transect boundary tuple or identity domain changed");
+    setup::validate_setup_descriptor(input.setup); // Same absolute authority as receipt encoding.
+    const auto first_identity = setup::prepared_setup_identity(input.setup,prepared.native_payload_hash());
+    require(first_identity == prepared.setup_hash(),"wide receipt uses a different identity envelope");
+    refused(input,RefusalCode::CapacityRefused,WaterQuantityRegime::WholeCell,
+            NormalizationOptIn::None,{8'388'609,8192});
+    refused(input,RefusalCode::CapacityRefused,WaterQuantityRegime::WholeCell,
+            NormalizationOptIn::None,{67'108'864,8192});
+    refused(input,RefusalCode::CapacityRefused,WaterQuantityRegime::WholeCell,
+            NormalizationOptIn::None,{8'388'608,8193});
+    input.cells.clear();
+    for (const auto extent : {std::array<std::uint32_t,2>{8192,1088},
+                              std::array<std::uint32_t,2>{8192,8192},
+                              std::array<std::uint32_t,2>{8193,512}}) {
+        input.setup.domain = {0,0,extent[0],extent[1]};
+        refused(input,RefusalCode::MalformedPolicy,WaterQuantityRegime::WholeCell,
+                NormalizationOptIn::None,wide_limits);
+        bool descriptor_refused = false;
+        try { setup::validate_setup_descriptor(input.setup); }
+        catch (const std::invalid_argument&) { descriptor_refused = true; }
+        require(descriptor_refused,"empty payload bypassed the absolute descriptor area/side limit");
+    }
+    input = fixture(8,42,{water(0,0,127),water(1,0,128)});
+    const auto ordinary = accepted(input);
+    auto enlarged = PreparedSetup::prepare(input,WaterQuantityRegime::WholeCell,
+        NormalizationOptIn::WaterNormalizeV1,wide_limits);
+    require(std::holds_alternative<PreparedSetup>(enlarged),"ordinary input failed under explicit larger budget");
+    const auto& unchanged = std::get<PreparedSetup>(enlarged);
+    require(ordinary.setup_hash() == unchanged.setup_hash() &&
+            ordinary.native_payload_hash() == unchanged.native_payload_hash() &&
+            ordinary.normalization_receipt()->receipt_hash() == unchanged.normalization_receipt()->receipt_hash(),
+            "admission capacity changed existing payload, identity or receipt bytes");
+}
+void retained_botanical_development() {
+    namespace flora = cybersand::megaflora;
+    const auto carried = flora::encode(flora::Role::Stem,flora::direction(0,1),2);
+    for (unsigned id = static_cast<unsigned>(Material::BroadOak);
+         id <= static_cast<unsigned>(Material::LivingLattice); ++id) {
+        require(valid_material(static_cast<std::uint16_t>(id)),"botanical exception includes an unallocated catalogue slot");
+        for (const auto lanes : {std::array<unsigned,2>{0,255},
+                                 std::array<unsigned,2>{16,1},
+                                 std::array<unsigned,2>{255,255}}) {
+            const auto material = static_cast<Material>(id);
+            const FinalSetupCell tissue{10,10,material,flora::pack(lanes[0],lanes[1]),carried,-123};
+            const auto input = fixture(8,55,{tissue},200,{0,0,512,512});
+            for (const auto regime : {WaterQuantityRegime::Fractional,WaterQuantityRegime::WholeCell}) {
+                const auto prepared = accepted(input,regime,NormalizationOptIn::None);
+                require(prepared.final_cells().size() == 1 && prepared.final_cells()[0] == tissue &&
+                        input.cells[0] == tissue && !prepared.normalization_receipt(),
+                        "retained botanical tuple was truncated, rewritten or normalized");
+                require(flora::energy(prepared.final_cells()[0].state_a) == lanes[0] &&
+                        flora::development(prepared.final_cells()[0].state_a) == lanes[1],
+                        "development bits became finite nutrient or depleted credits were replenished");
+            }
+        }
+    }
+    auto mixed = fixture(8,55,{{10,10,Material::TowerFungus,flora::pack(16,37),carried,-123},
+                               water(11,10,127),water(12,10,128)});
+    const auto prepared = accepted(mixed);
+    require(prepared.final_cells().size() == 2 && prepared.final_cells()[0] == mixed.cells[0] &&
+            prepared.final_cells()[1] == water(12,10,255) &&
+            prepared.normalization_receipt()->totals() == NormalizationTotals{1,1,0,127,127,0,255,255},
+            "botanical carrier exception changed Water rounding, accounting or foreign tissue");
+    auto changed = mixed;
+    changed.cells[0].state_a = flora::pack(16,38);
+    require(accepted(changed).native_payload_hash() != prepared.native_payload_hash() &&
+            accepted(changed).setup_hash() != prepared.setup_hash(),
+            "botanical developmental byte was omitted from native setup identity");
+    changed = mixed; changed.cells.resize(1);
+    for (const auto material : {Material::Oil,static_cast<Material>(166),
+                                static_cast<Material>(10),static_cast<Material>(198),
+                                static_cast<Material>(255)}) {
+        changed.cells[0].material = material;
+        refused(changed,RefusalCode::MalformedPolicy);
+    }
+    changed = mixed; changed.cells.resize(1);
+    refused(changed,RefusalCode::CapacityRefused,WaterQuantityRegime::WholeCell,
+            NormalizationOptIn::None,{0});
+    changed.cells[0] = water(10,10,256);
+    refused(changed,RefusalCode::MalformedPolicy,WaterQuantityRegime::WholeCell,NormalizationOptIn::None);
+}
 void final_overlay_order_and_identity() {
     auto input = fixture(8, 1234,
         {water(20,3,128), {0,-1,Material::Oil,0,10,-250}, water(-2,3,127), water(0,0,255)},
@@ -355,7 +448,7 @@ static_assert(std::is_same_v<decltype(std::declval<const PreparedSetup&>().final
 static_assert(std::is_same_v<decltype(std::declval<const Receipt&>().totals()), const NormalizationTotals&>);
 
 void test_water_normalization_rounding() { exact_thresholds_and_all_precisions(); }
-void test_water_normalization_refusals() { refusals_and_no_live_conversion(); wave_stored_quantity_domain(); }
+void test_water_normalization_refusals() { refusals_and_no_live_conversion(); wave_stored_quantity_domain(); finite_workbench_extent_limits(); retained_botanical_development(); }
 void test_water_normalization_final_identity() { final_overlay_order_and_identity(); }
 void test_water_normalization_thermal() { empty_thermal_fields(); }
 void test_water_normalization_arithmetic() { arithmetic_and_signed_extremes(); }

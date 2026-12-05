@@ -1,0 +1,197 @@
+{
+  "schema": "cumulative-r5-material-join-v1",
+  "disposition": "Draft/HOLD; SOURCE_RECONCILED; executable qualification NOT_RUN",
+  "base": {
+    "commit": "d215a0ae2b74d0268f5a11857e014891f0f8ecfc",
+    "tree": "b9027f187c262d26931db8a884f57943bdf2c58d"
+  },
+  "material": {
+    "engineering": "33ad6feabe6ca86559078074425d66829166c528",
+    "evidence": "8ba5301a5529ba4724d5b6d05eb3838a6018d829",
+    "ordered_plan": "a5ae366b0e6e23bf014143df0a66c74690a30752"
+  },
+  "runtime": {
+    "commit": "324c3aa35c48ca16274f834169f6fb01d0a5f623",
+    "scope": "custody.py only; other delivery apparatus pending"
+  },
+  "application": "Same fail-closed algorithm as donor Python tool: in order, require exact occurrence counts in memory, replace, only publish after all anchors pass. UTF-8 connector files, no full overlapping donor files copied. Fresh checkout and donor Python replay still required on hosted runner.",
+  "ordered_hunks": [
+    {
+      "path": "native/include/cybersand/object_shard.hpp",
+      "scope": "both",
+      "required": 1,
+      "actual": 1
+    },
+    {
+      "path": "native/include/cybersand/object_shard.hpp",
+      "scope": "both",
+      "required": 1,
+      "actual": 1
+    },
+    {
+      "path": "native/src/object_shard_coordinator.cpp",
+      "scope": "r5",
+      "required": 1,
+      "actual": 1
+    },
+    {
+      "path": "native/src/object_shard_coordinator.cpp",
+      "scope": "both",
+      "required": 1,
+      "actual": 1
+    },
+    {
+      "path": "native/src/object_shard_coordinator.cpp",
+      "scope": "both",
+      "required": 1,
+      "actual": 1
+    },
+    {
+      "path": "native/src/object_shard_coordinator.cpp",
+      "scope": "both",
+      "required": 2,
+      "actual": 2
+    },
+    {
+      "path": "native/src/object_shard_coordinator.cpp",
+      "scope": "both",
+      "required": 1,
+      "actual": 1
+    },
+    {
+      "path": "native/include/cybersand/object_shard_microfragment.hpp",
+      "scope": "r5",
+      "required": 1,
+      "actual": 1
+    }
+  ],
+  "makefile_append": {
+    "anchor": "OBJECTSHARD_TESTS := storage contact chemistry coordinator admission external_fire material_census digest_cache stored_payload",
+    "appended": "material_compatibility"
+  },
+  "changed": [
+    {
+      "path": "native/include/cybersand/object_shard.hpp",
+      "before": "db51a391022316d3071f5399814f54cde6a45038",
+      "after": "9c617269a5b5c7dfb90e2ef20604fc26bc05b2ab",
+      "mode": "100644"
+    },
+    {
+      "path": "native/src/object_shard_coordinator.cpp",
+      "before": "f927918da64cc0d30672ff3b19204a72605940ad",
+      "after": "1d769665d8837667c2b3f32abfbb48c80732b618",
+      "mode": "100644"
+    },
+    {
+      "path": "native/include/cybersand/object_shard_microfragment.hpp",
+      "before": "622208e8a93e1df11bb3895d36b04b48989c028d",
+      "after": "14308e25ae47ff555035a7cedea39ea411ad8e15",
+      "mode": "100644"
+    },
+    {
+      "path": "Makefile",
+      "before": "fd6120d43aae0b548455432cc8e84c597d077e2e",
+      "after": "48012cb851004e887909b461ec49539c291365eb",
+      "mode": "100644"
+    }
+  ],
+  "copied": [
+    {
+      "path": "native/include/cybersand/material_mechanical_compat.hpp",
+      "sha": "01f536529dc05aecb2658bb31a3c128ae993f385",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "native/tests/test_material_mechanical_descriptor.cpp",
+      "sha": "01dee9397a71b7784c0b5fdcce383ec144d93c1e",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "native/tests/test_object_shard_material_compatibility.cpp",
+      "sha": "d9da8eba758d7d241607eb0a8c9834aca77fcb84",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "native/bench/material_mechanical_compatibility.cpp",
+      "sha": "0ee023ef3bbbe5ad49011c48c4558a369c5ed90a",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "godot/tests/test_object_shard_material_compatibility.gd",
+      "sha": "318fdb8feb9d37434d1e734e80d0e579054f891e",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/preflight/material-mechanical-compatibility-001/E1.md",
+      "sha": "3be47703771ca61bfe9a07e5e1acbb197ac7f94b",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/preflight/material-mechanical-compatibility-001/E2.md",
+      "sha": "2dffff6d5d88a169aafe5bad9cde6bdad6f78584",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/preflight/material-mechanical-compatibility-001/QUALIFICATION.md",
+      "sha": "71b5d52a1dc500d196a3f7b01b4eaf8720155c8e",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/preflight/material-mechanical-compatibility-001/apply_ordered_hunks.py",
+      "sha": "4affa637171a65942522849a3d1c8ade71feddce",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/preflight/material-mechanical-compatibility-001/ordered-hunks.json",
+      "sha": "a5ae366b0e6e23bf014143df0a66c74690a30752",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/preflight/material-mechanical-compatibility-001/paired_performance.py",
+      "sha": "7669dde32edfddddd27f84fc0094a466b9474c46",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/preflight/material-mechanical-compatibility-001/qualification-receipt.json",
+      "sha": "cede2d5786ff1df295895deef46fcf87a3941598",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/preflight/material-mechanical-compatibility-001/register.json",
+      "sha": "8bb04a64ee4dbf928eb879e2bcb49fe471b7b651",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tools/cumulative_runtime_preflight/custody.py",
+      "sha": "4d385c55155ffb67d9084d2d475d75624fb7adef",
+      "mode": "100644",
+      "type": "blob"
+    }
+  ],
+  "retained_science": {
+    "denominator": 405,
+    "moving_cases": [
+      "0010",
+      "0307"
+    ],
+    "one_segment": "adverse dispositions retained",
+    "protected_occupancy": "case0291 unresolved"
+  },
+  "foundation": {
+    "source": "076af7700dfe68e250118196b445bdf61da00e60",
+    "adopted": false
+  }
+}

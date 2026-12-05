@@ -1,0 +1,12 @@
+{
+  "archive_sha256": "b3b63c00c4574dc2a5ef9fe54cf8ba7bec0da738880467e5f831bec7fa205451",
+  "complete_verify_relocated_executed": true,
+  "frozen_publication_validator_sha256": "8a37d40cfb99363b94a910d04d3b83c4105bbe9a1f4968f6afdb380b38bd6677",
+  "native_sha256": "aaeb1235e94bd8834f1d3a0b40bc1cb94c8078668c1cee628266465ea7f97b40",
+  "new_target_execution": false,
+  "original_relocated_receipt_sha256": "3e97ec47b07598c76bc3af01d232629ae1365685a26d0dba1736118e72302ca4",
+  "original_relocated_status": "passed",
+  "runtime_publication_performed": false,
+  "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "status": "passed"
+}

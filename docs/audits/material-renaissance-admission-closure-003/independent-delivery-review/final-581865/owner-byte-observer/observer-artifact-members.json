@@ -1,0 +1,90 @@
+{
+  "complete-consumer-process.json": {
+    "bytes": 857,
+    "sha256": "b2128815214d9d48088f9416b846adbaa17244ba1c7a32afbbfe22834d799d7b"
+  },
+  "complete-consumer-review.json": {
+    "bytes": 1388,
+    "sha256": "3f07c9aa692ee8ee3a19def4ba96fb090f21e238f387d66ea1d3cfa901d7e9d3"
+  },
+  "complete-consumer-review.log": {
+    "bytes": 168,
+    "sha256": "1971cbd4f2dc69b72b656295e822477e7d6796c8ad500b9fb066d2fff52c50d5"
+  },
+  "complete-relocated-review.json": {
+    "bytes": 641,
+    "sha256": "4b0c385f441519d572877a9ea317a7bbed501ce31f9fd27888e17a4c193ec567"
+  },
+  "consumer-artifact-members.json": {
+    "bytes": 83622,
+    "sha256": "d51902b106aab2d2d14b03e90c1179ec53459a2534771c45c57d1a60e1ca8b7e"
+  },
+  "consumer-artifact.json": {
+    "bytes": 893,
+    "sha256": "cae336536dc840d97e76e5645059fa035bb355ce7840d344693939777fcaca7a"
+  },
+  "native-comparison/candidate-megaflora-scale.exe": {
+    "bytes": 1062400,
+    "sha256": "7e53a548ba2e1050060743d62d67e464c92725cd230fdf894743c3e182e1a14e"
+  },
+  "native-comparison/control-megaflora-scale.exe": {
+    "bytes": 1056768,
+    "sha256": "3c34aa8469f4ab5e50ee8ee7064ee369e7aa1c9d617b559bb1e45553e1444d80"
+  },
+  "native-comparison/manifest.json": {
+    "bytes": 60792,
+    "sha256": "73d74d13e399764f8a676311ee2624fb8f721d401ab5a0b782cdd98dd36491dc"
+  },
+  "original-independent-execution.json": {
+    "bytes": 7045,
+    "sha256": "bba143207c37a4491386e044aa0ea469ddc5014f2edb76fd4da0050fe3e10d5e"
+  },
+  "original-owner-manifest.json.gz": {
+    "bytes": 1303121,
+    "sha256": "ba05d38e7bae733439c917a1c570d380c56176562ded2a1bf17c88e36a8c9c24"
+  },
+  "original-publication-consumer-review.json": {
+    "bytes": 1388,
+    "sha256": "3f07c9aa692ee8ee3a19def4ba96fb090f21e238f387d66ea1d3cfa901d7e9d3"
+  },
+  "original-relocated-execution.json": {
+    "bytes": 1152,
+    "sha256": "3e97ec47b07598c76bc3af01d232629ae1365685a26d0dba1736118e72302ca4"
+  },
+  "owner-artifact-members.json": {
+    "bytes": 338,
+    "sha256": "c252d320f7568770a3db934a845113f8e35e2111e1f107e31119c3280957208a"
+  },
+  "owner-artifact.json": {
+    "bytes": 889,
+    "sha256": "dabc08ee895757a1f9dd220f9d37a69f9ccc8c2f3f193f9676fa791f6a3964bf"
+  },
+  "owner-identity.json": {
+    "bytes": 948,
+    "sha256": "164a36a8fe60583475f83f1ff480ed52fe0771a52a6255e8fff9362e27196882"
+  },
+  "primary-jobs-page-1.json": {
+    "bytes": 100364,
+    "sha256": "dc1baa0fc685e287be268475024769336615dea82d5726dffb84694f2e5becfa"
+  },
+  "primary-run.json": {
+    "bytes": 14181,
+    "sha256": "d79c929d23aa98b94c3791780d4e5ccc98e7b5236feaebf7648627831ab197e4"
+  },
+  "raw-and-canonical-source-review.json": {
+    "bytes": 12381,
+    "sha256": "4bb1155b0dcf91575a5aaa94e7fa75c7658fe4a48db4d905806e21141353c47f"
+  },
+  "relocated-artifact-members.json": {
+    "bytes": 178562,
+    "sha256": "75af6aef6c1098fa56d461f02588802523d1a5948f7e170ac0f7f937681b5204"
+  },
+  "relocated-artifact.json": {
+    "bytes": 890,
+    "sha256": "38df4a42ba25a8b03ce28ac93d469f2aee28b6568ba2d605313d40b84db49336"
+  },
+  "review.json": {
+    "bytes": 4654,
+    "sha256": "865cca0fa1dad88bf61f7ae20b0d3f236b700a3dfd83da5958ca68894c2cb0e5"
+  }
+}

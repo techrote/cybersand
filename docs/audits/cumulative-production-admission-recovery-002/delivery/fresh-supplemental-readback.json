@@ -1,0 +1,360 @@
+{
+  "biology": {
+    "linux": {
+      "artifact": {
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15858037138/zip",
+        "created_at": "2026-12-04T15:50:58Z",
+        "digest": "sha256:7cb56f7c330605594d769035e5840cba1f8eec8eeea294a196b003b9736f55b1",
+        "expired": false,
+        "expires_at": "2027-03-04T15:48:26Z",
+        "id": 15858037138,
+        "name": "cumulative-mature-biology-linux-47368876158-1",
+        "size_in_bytes": 53927017,
+        "updated_at": "2026-12-04T15:50:58Z",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15858037138",
+        "workflow_run": {
+          "head_branch": "integration/cumulative-production-admission-recovery-002",
+          "head_repository_id": 1350077435,
+          "head_sha": "c6fb494a5a67a055866bac5604774aaf503e8267",
+          "id": 47368876158,
+          "repository_id": 1350077435
+        }
+      },
+      "checks": 24389,
+      "continuation_diagnostic": {
+        "case": "continuation_summary",
+        "contact_observations": 21987,
+        "intervals": 2048,
+        "largest_scanned": 16991,
+        "living_contact_observations": 17413,
+        "p50_ms": 14.084,
+        "p95_ms": 15.942,
+        "p99_ms": 94.622,
+        "pulse_id": 4,
+        "segments": 8203,
+        "timing_scope": "local development diagnostic, observer included; no general throughput claim",
+        "worst_ms": 206.418
+      },
+      "fixture_sha256": "e87c264d671e3865649b5de9f672a0791361a22ec808fe8d03c90ac0c6579943",
+      "later_preflight": {
+        "case": "separate_mature_hazard_preflight",
+        "eligible": 0,
+        "growth_ticks": 8192,
+        "jobs": 0,
+        "moves": 0,
+        "rest_controls": 16,
+        "scanned": 0,
+        "seconds": 11.904806,
+        "settling_ticks": 593,
+        "tick": 8801
+      },
+      "later_rest_does_not_close_original_maturity_contract": true,
+      "native_build_inputs_independently_verified": 6,
+      "native_build_source": "934d2c302cf5bbbe4a84b49a8c732884aecc5f91",
+      "native_source_inputs_independently_verified": 150,
+      "observations": 43,
+      "original_horizon": {
+        "case": "original_8192_tick_observation",
+        "contract": "Retained original horizon; later hazard settling does not close its maturity obligation.",
+        "eligible": 13,
+        "jobs": 13,
+        "moves": 129,
+        "rest": false,
+        "scanned": 17272,
+        "tick": 8192
+      },
+      "processes": [
+        {
+          "label": "import",
+          "log_sha256": "7da99e95f34780ea45399a67a4ffbbf4835bd7901596e75ed5cf16fc75fdd0aa",
+          "natural_completion": true,
+          "returncode": 0,
+          "seconds": 9.888717440999997,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "mature-biology-capacity",
+          "log_sha256": "ecb10c57a5338e95e5a49a27afe17ffbe5fa28459648548722f2344658ef2580",
+          "natural_completion": true,
+          "returncode": 0,
+          "seconds": 50.664240651000014,
+          "timeout_seconds": 1200
+        }
+      ],
+      "protected_project_files": 1722,
+      "report_sha256": "9588fbdaeaede0b3997752bdefa3a6b88181f7dae019ea49ab29dbaf42e51ad1",
+      "runtime": {
+        "backend": {
+          "manifest_sha256": "53704c1242e0d2297e4da86a0db03e18481e30f5f723a5ddf3aa6e2bd5bd8304",
+          "runtime_path": "addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+          "runtime_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e"
+        },
+        "native": {
+          "manifest_sha256": "37b18f893f362ca56b7d7ae3dbcb587b99c2017d053e5331049ef503e6b99f3b",
+          "runtime_path": "addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+          "runtime_sha256": "8c251a300a9fd2d8d483dc629273a4cb32e4a31dc248d2e8159bb174c5292a22"
+        }
+      },
+      "severe_cut_continuation": {
+        "all_wood": 7204,
+        "case": "severe_cut_continuation",
+        "living_above_blocker": 0,
+        "living_below_blocker": 1782,
+        "promoted_living": 0,
+        "promoted_wood": 0,
+        "world_tick_delta_wood": 7204
+      },
+      "source_custody_file_count": 2721
+    },
+    "windows": {
+      "artifact": {
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15857904493/zip",
+        "created_at": "2026-12-04T15:50:16Z",
+        "digest": "sha256:8670a55f0b0b349c09fa63c5304c2ea069944addb98a15a4300a203b4f7fcb67",
+        "expired": false,
+        "expires_at": "2027-03-04T15:48:26Z",
+        "id": 15857904493,
+        "name": "cumulative-mature-biology-windows-47368876158-1",
+        "size_in_bytes": 31577789,
+        "updated_at": "2026-12-04T15:50:16Z",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15857904493",
+        "workflow_run": {
+          "head_branch": "integration/cumulative-production-admission-recovery-002",
+          "head_repository_id": 1350077435,
+          "head_sha": "c6fb494a5a67a055866bac5604774aaf503e8267",
+          "id": 47368876158,
+          "repository_id": 1350077435
+        }
+      },
+      "checks": 24389,
+      "continuation_diagnostic": {
+        "case": "continuation_summary",
+        "contact_observations": 21987,
+        "intervals": 2048,
+        "largest_scanned": 16991,
+        "living_contact_observations": 17413,
+        "p50_ms": 9.454,
+        "p95_ms": 13.312,
+        "p99_ms": 67.698,
+        "pulse_id": 4,
+        "segments": 8203,
+        "timing_scope": "local development diagnostic, observer included; no general throughput claim",
+        "worst_ms": 146.849
+      },
+      "fixture_sha256": "e87c264d671e3865649b5de9f672a0791361a22ec808fe8d03c90ac0c6579943",
+      "later_preflight": {
+        "case": "separate_mature_hazard_preflight",
+        "eligible": 0,
+        "growth_ticks": 8192,
+        "jobs": 0,
+        "moves": 0,
+        "rest_controls": 16,
+        "scanned": 0,
+        "seconds": 5.422708,
+        "settling_ticks": 593,
+        "tick": 8801
+      },
+      "later_rest_does_not_close_original_maturity_contract": true,
+      "native_build_inputs_independently_verified": 6,
+      "native_build_source": "934d2c302cf5bbbe4a84b49a8c732884aecc5f91",
+      "native_source_inputs_independently_verified": 150,
+      "observations": 43,
+      "original_horizon": {
+        "case": "original_8192_tick_observation",
+        "contract": "Retained original horizon; later hazard settling does not close its maturity obligation.",
+        "eligible": 13,
+        "jobs": 13,
+        "moves": 129,
+        "rest": false,
+        "scanned": 17272,
+        "tick": 8192
+      },
+      "processes": [
+        {
+          "label": "import",
+          "log_sha256": "bc3ea263f74124197ee853efdb02474aba00bb0073646a173a8da819fe82bc06",
+          "natural_completion": true,
+          "returncode": 0,
+          "seconds": 12.437000000000126,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "mature-biology-capacity",
+          "log_sha256": "db66c37d6f52b83cd2579f1077aee45c21ce86187b1ab10ae75104fc42f110a3",
+          "natural_completion": true,
+          "returncode": 0,
+          "seconds": 32.531999999999925,
+          "timeout_seconds": 1200
+        }
+      ],
+      "protected_project_files": 1722,
+      "report_sha256": "db2e9cfa55ab2fa8402e9e5c51aadeca0fe9a225f9bac8366a35b8d1c2455f8a",
+      "runtime": {
+        "backend": {
+          "manifest_sha256": "db8bb04bd11f8f01194fe0a4ac5b57202f4fddd1cd28f75df36eefaeeee2d3bd",
+          "runtime_path": "addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+          "runtime_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22"
+        },
+        "native": {
+          "manifest_sha256": "48eaaf84daa0d2fce9bad8ae6e608ca9f3e8dfe06c4745566d703ac227b27d4a",
+          "runtime_path": "addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+          "runtime_sha256": "caa4a06bdd7eaa6b885363cb5fcf6ca76336b937920e818156ddb8d6bf088fe4"
+        }
+      },
+      "severe_cut_continuation": {
+        "all_wood": 7204,
+        "case": "severe_cut_continuation",
+        "living_above_blocker": 0,
+        "living_below_blocker": 1782,
+        "promoted_living": 0,
+        "promoted_wood": 0,
+        "world_tick_delta_wood": 7204
+      },
+      "source_custody_file_count": 2721
+    }
+  },
+  "disposition": "Draft/HOLD",
+  "metadata_sha256": "209766f01e3c14e6c720a38be4a09976b342fafa2a474a51f1786508feab4b8b",
+  "native_contracts": {
+    "cumulative-mechanical-sanitize": {
+      "artifact": {
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15859212945/zip",
+        "created_at": "2026-12-04T15:56:13Z",
+        "digest": "sha256:6eba184141f5488d41d96f45f9d2ca6fbc716b57375865d98e9b1478ea2bca0f",
+        "expired": false,
+        "expires_at": "2027-03-04T15:48:26Z",
+        "id": 15859212945,
+        "name": "mechanical-material-cumulative-mechanical-sanitize-47368876158-1",
+        "size_in_bytes": 4579,
+        "updated_at": "2026-12-04T15:56:13Z",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15859212945",
+        "workflow_run": {
+          "head_branch": "integration/cumulative-production-admission-recovery-002",
+          "head_repository_id": 1350077435,
+          "head_sha": "c6fb494a5a67a055866bac5604774aaf503e8267",
+          "id": 47368876158,
+          "repository_id": 1350077435
+        }
+      },
+      "checks": [
+        63606
+      ],
+      "log_sha256": "c90251eb41a07da3819b5fa1da9c8d3c257afea3fb80beda3624a60e7d66db6a",
+      "natural_completion": true,
+      "receipt_sha256": "156e8b1bb8646f1a9f050e5aca0ea5fd0a85647f3a5848e6bfc3c77ed56a0882",
+      "seconds": 200.470837194,
+      "timeout_seconds": 3600.0,
+      "total_checks": 63606
+    },
+    "cumulative-mechanical-test": {
+      "artifact": {
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15856924084/zip",
+        "created_at": "2026-12-04T15:52:11Z",
+        "digest": "sha256:2ad9bc430ae9934bd1dac6b53a9d9c4fac9feaadad0056638bb2b725d87b5e8d",
+        "expired": false,
+        "expires_at": "2027-03-04T15:48:26Z",
+        "id": 15856924084,
+        "name": "mechanical-material-cumulative-mechanical-test-47368876158-1",
+        "size_in_bytes": 4328,
+        "updated_at": "2026-12-04T15:52:11Z",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15856924084",
+        "workflow_run": {
+          "head_branch": "integration/cumulative-production-admission-recovery-002",
+          "head_repository_id": 1350077435,
+          "head_sha": "c6fb494a5a67a055866bac5604774aaf503e8267",
+          "id": 47368876158,
+          "repository_id": 1350077435
+        }
+      },
+      "checks": [
+        63606
+      ],
+      "log_sha256": "23d54281caf9f18529d7d445b19c1d6cab93ada832e243d1e1e2d0e56f21e549",
+      "natural_completion": true,
+      "receipt_sha256": "9d4deec096eb93fd36ef52d65252a5743e42748542c7c1d6b84ac8f75c36e429",
+      "seconds": 47.50928368399997,
+      "timeout_seconds": 3600.0,
+      "total_checks": 63606
+    },
+    "objectshard-sanitize": {
+      "artifact": {
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15856834382/zip",
+        "created_at": "2026-12-04T15:51:23Z",
+        "digest": "sha256:d06d5b4fd0dc8b84c1c97f196f8b9fbf6894b247e4db7f757367e7f1fb39f128",
+        "expired": false,
+        "expires_at": "2027-03-04T15:48:26Z",
+        "id": 15856834382,
+        "name": "mechanical-material-objectshard-sanitize-47368876158-1",
+        "size_in_bytes": 8947,
+        "updated_at": "2026-12-04T15:51:23Z",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15856834382",
+        "workflow_run": {
+          "head_branch": "integration/cumulative-production-admission-recovery-002",
+          "head_repository_id": 1350077435,
+          "head_sha": "c6fb494a5a67a055866bac5604774aaf503e8267",
+          "id": 47368876158,
+          "repository_id": 1350077435
+        }
+      },
+      "checks": [
+        13672,
+        81255,
+        20665,
+        28092,
+        7261,
+        22
+      ],
+      "log_sha256": "95134ea2861776f3e4dbf6c626684a1de1cb85eb1385177f0ad83466281b2db3",
+      "natural_completion": true,
+      "receipt_sha256": "fa16d26b48a8972e43680a3593b34e7a12d6fa4e1e043e49995bf97910bcd757",
+      "seconds": 113.50023922399998,
+      "timeout_seconds": 3600.0,
+      "total_checks": 150967
+    },
+    "objectshard-test": {
+      "artifact": {
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15859113023/zip",
+        "created_at": "2026-12-04T15:50:17Z",
+        "digest": "sha256:4e9f5d1d3c544953027adddb966c0304cad080dd497e285735eb8bfac35b2df1",
+        "expired": false,
+        "expires_at": "2027-03-04T15:48:26Z",
+        "id": 15859113023,
+        "name": "mechanical-material-objectshard-test-47368876158-1",
+        "size_in_bytes": 8569,
+        "updated_at": "2026-12-04T15:50:17Z",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15859113023",
+        "workflow_run": {
+          "head_branch": "integration/cumulative-production-admission-recovery-002",
+          "head_repository_id": 1350077435,
+          "head_sha": "c6fb494a5a67a055866bac5604774aaf503e8267",
+          "id": 47368876158,
+          "repository_id": 1350077435
+        }
+      },
+      "checks": [
+        13672,
+        81255,
+        20665,
+        28092,
+        7261,
+        22
+      ],
+      "log_sha256": "5070125bcf3766a48d79b466f8c49e289f8405a350cade32b3df09b479609c53",
+      "natural_completion": true,
+      "receipt_sha256": "19edb4e1b75b73e6cc7d9aff2d599b7c1225b9e2ea73a4bb415c8503faaf8642",
+      "seconds": 45.016034604,
+      "timeout_seconds": 3600.0,
+      "total_checks": 150967
+    }
+  },
+  "new_engine_executions": 0,
+  "original_8192_tick_maturity_obligation_closed": false,
+  "physical_owner_acceptance": false,
+  "run_attempt": 1,
+  "run_id": 47368876158,
+  "schema": "cybersand.cumulative-recovery.supplemental-readback.v1",
+  "source": "c6fb494a5a67a055866bac5604774aaf503e8267",
+  "status": "passed",
+  "tree": "fc0c201eec0c8d7182eb47e692efbfe03e42840f",
+  "verifier_sha256": "6b36e4da896d799c2a06248e1a67dd9bdaf70dfde4ee19a447bc0ae2c919ab98"
+}

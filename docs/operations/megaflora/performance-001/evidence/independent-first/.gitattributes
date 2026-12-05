@@ -1,0 +1,6 @@
+# Preserve original evidence bytes; JSON/CSV/log content is not rewritten.
+* -text
+*.json -diff
+*.jsonl -diff
+*.log -diff
+*.gz -diff

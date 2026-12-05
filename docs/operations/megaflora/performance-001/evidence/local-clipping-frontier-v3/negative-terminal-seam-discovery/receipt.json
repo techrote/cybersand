@@ -1,0 +1,13 @@
+{
+  "scope": "Negative control-only discovery, not a performance campaign",
+  "source": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+  "apparatus_sha256": "32d476adec509a7965202164e5b9768b31aaf503d506be2493d2bbf59969da60",
+  "width": 192,
+  "height": 256,
+  "ground": 220,
+  "growth_ticks": 32768,
+  "requested_search": "Funded parent of a terminal foliage cell at a 64-cell chunk boundary",
+  "exit": 1,
+  "stderr": "LOCAL_CLIPPING FAIL no funded terminal clip at a chunk boundary",
+  "mutation_performed": false
+}

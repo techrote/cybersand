@@ -1,0 +1,96 @@
+{
+  "binary_sha256": "0686f91d367cb818ca5ece20b34b451f8bf0691119057fda96c9200c875a88a6",
+  "build_command": [
+    "/usr/bin/g++",
+    "-std=c++20",
+    "-O2",
+    "-g0",
+    "-pthread",
+    "-I/tmp/cmr001-principal-native-comparison001/sources/candidate/native/include",
+    "/tmp/cmr001-a-identical-mask001.cpp",
+    "/tmp/cmr001-principal-native-comparison001/build/candidate/world.o",
+    "/tmp/cmr001-principal-native-comparison001/build/candidate/material_rules.o",
+    "/tmp/cmr001-principal-native-comparison001/build/candidate/scheduler_geometry.o",
+    "/tmp/cmr001-principal-native-comparison001/build/candidate/settled_world_discovery.o",
+    "-o",
+    "/tmp/cmr001-a-identical-mask001/diagnostic"
+  ],
+  "build_returncode": 0,
+  "candidate": "a0d8c703254241a10db522810709682e68bd322d",
+  "candidate_objects": {
+    "material_rules": {
+      "sha256": "0fcaaee6cd135b6663ea3650a9982096ad0b88e0007d0369724e31d37e79781b"
+    },
+    "scheduler_geometry": {
+      "sha256": "16015546891748bc7aaec1fa8bbcd25eee1370d4d42a5caf0576e8e4b04f9719"
+    },
+    "settled_world_discovery": {
+      "sha256": "9013090435d4e315066afba2e3947a6fa11d25eb7cdc50785c7ad3de24b10d37"
+    },
+    "world": {
+      "sha256": "4acbb7f57303131d154385d5600e14bbddfce8d8a1393b8d2bf18e26f32a1c64"
+    }
+  },
+  "checks": [
+    "Both worlds retain exact native LumenCoral identity and state_a/state_b every tick.",
+    "Complete quantity ledgers equal every tick.",
+    "Both worlds have identical four-cell transient occupancy; repeated side obtains a fresh valid composition receipt every measured interval.",
+    "Both configurations complete128 ticks; first64 warmup, final64 measured.",
+    "No production World, coordinator, ownership fence, or qualification threshold was changed."
+  ],
+  "disposition": "Draft/HOLD",
+  "finding": "Identical occupancy republication creates native work after static occupancy becomes quiet:64 visited cells and128 scheduled cores over64 measured ticks, versus zero/zero for the unchanged retained mask, with both requested worker populations. This confirms a wake mechanism, not every cause of B mature-tree stress counters.",
+  "measurements": [
+    {
+      "identical_republication_jobs": 128,
+      "identical_republication_visited": 64,
+      "initial_quiet_hash": 1007663023297619705,
+      "measured_ticks": 64,
+      "physical_equal_ticks": 64,
+      "stable_mask_jobs": 0,
+      "stable_mask_visited": 0,
+      "workers": 1
+    },
+    {
+      "identical_republication_jobs": 128,
+      "identical_republication_visited": 64,
+      "initial_quiet_hash": 1007663023297619705,
+      "measured_ticks": 64,
+      "physical_equal_ticks": 64,
+      "stable_mask_jobs": 0,
+      "stable_mask_visited": 0,
+      "workers": 4
+    }
+  ],
+  "natural_completion": true,
+  "original_candidate_source_inputs_sha256": "e78f5f88f484e83ba3c04d76e26acd16bfa7d55ab9487f6cc6ad18467f82ad6f",
+  "physical_hash_note": "Complete physical hashes match the initial64 warmup ticks and differ throughout the64 repeated-publication ticks. The full hash includes block active/quiet/deadline state and nonempty-cell epoch; no complete continuation parity or production fast-path admission is claimed.",
+  "physical_owner_acceptance": false,
+  "production_source_changed": false,
+  "raw": [
+    {
+      "gzip_sha256": "4be857a9586fc1c19afe11068e1b757488a1d7ba47fb54aa18c9f16ac10bf817",
+      "original_bytes": 3136,
+      "original_sha256": "1eca8cb50e5e40a399b1dce843947976b7a15dfd8e11b06aa81c20353e662628",
+      "path": "docs/audits/cumulative-mechanical-reconciliation-001/native-mechanical-local-raw/identical-mask-work-diagnostic.cpp.gz"
+    },
+    {
+      "gzip_sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "original_bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "path": "docs/audits/cumulative-mechanical-reconciliation-001/native-mechanical-local-raw/identical-mask-work-build.log.gz"
+    },
+    {
+      "gzip_sha256": "3f6f846230e402cb10105004b4f3e9b5ae051f0ef35649d841d3197441cc109f",
+      "original_bytes": 488,
+      "original_sha256": "d4e83c8b414441ac7b754b138836bde400b0b95a857e1676fece23cac3d67f9a",
+      "path": "docs/audits/cumulative-mechanical-reconciliation-001/native-mechanical-local-raw/identical-mask-work.log.gz"
+    }
+  ],
+  "remaining_work": "A possible identical-mask fast path must still authenticate all input domains and overlap/capacity, issue a new receipt, reset contact/ballistic accumulators as required, preserve chemistry opportunities and current material-mutation witnesses, and independently qualify native/physical continuation. Cumulative Performance Reconciliation owns that separately reviewable work.",
+  "returncode": 0,
+  "schema": "cybersand.cmr001.identical-mask-work-diagnostic.v1",
+  "scope": "native unchanged-mask work diagnostic, no actual-engine/performance admission; original production source untouched",
+  "source_sha256": "1eca8cb50e5e40a399b1dce843947976b7a15dfd8e11b06aa81c20353e662628",
+  "status": "PASS_CAUSAL_WORK_DIAGNOSTIC"
+}

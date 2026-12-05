@@ -1,0 +1,95 @@
+{
+  "source_T": "162fec06b38c161f2645dc31ca45386136eaed99",
+  "source_U": "934d2c302cf5bbbe4a84b49a8c732884aecc5f91",
+  "specialist_native_fix": "879d00288a1c4c66033e22f311220ee6cd20dc44",
+  "disposition": "Draft/HOLD",
+  "U_actual_selected_engine_status": "PASS_FOCUSED_LINUX_CRITICAL_AND_EIGHT_SEAMS",
+  "blockers": [
+    {
+      "id": "original-mature-crown-retirement",
+      "status": "CORRECTED_ON_T_INDEPENDENTLY_VERIFIED",
+      "evidence": "final-strict-biology-independent-readback.json",
+      "detail": "Original unchanged fixture PASS24389 checks on both Linux and Windows, every biological/material observation equal after removal only of timings and native instance ID. Original e5 failed crown remains historical FAIL. Original8192 maturity remains separate."
+    },
+    {
+      "id": "projected-native-edit-custody",
+      "status": "CORRECTED_AND_INDEPENDENTLY_VERIFIED_LINUX_U",
+      "evidence": "edit-custody-correction-003/receipt.json",
+      "detail": "U native20665/0 plus principal replay; T-negative17 failures. Fresh U original selected-engine lifecycle4580/0, biology24389/0 and eight seams allPASS. Fresh Windows/full registry/evaluator separate."
+    },
+    {
+      "id": "literal-native-Acid-comparison",
+      "status": "REPRODUCED_INHERITED_FAIL",
+      "evidence": "T-acid-causal-independent-readback.json",
+      "detail": "Original56/64 timing groups and28/32 trace witnesses match; eight timing and four64tick Acid witnesses first differ at10. Exact sampled8bytecells+temperatures match; interaction deadlines differ. Diagnostic-only Acid deadline ablation restoresall256trace rows. Preserve production Acid wake correctness and unchanged literal gate; owner adjudication needed for changed semantics."
+    },
+    {
+      "id": "mature-biology-original8192",
+      "status": "SCIENTIFIC_CONTRACT_REQUIRES_OWNER_ADJUDICATION",
+      "detail": "T original8192 frontier remains restfalse/scanned17272/jobs13/moves129. Laterrest8801 protocol differs. Prior8294 zero-work and original maturity/forest evidence remain binding."
+    },
+    {
+      "id": "AMD-ordinary-material",
+      "status": "RETAINED_PERFORMANCE_FAIL",
+      "detail": "Original0.9499123083002411 below unchanged0.95. HostedIntel development subset does not close originalAMD host requirement."
+    },
+    {
+      "id": "botanical-rest-tail-performance",
+      "status": "ADVERSE_DEVELOPMENT_OBSERVATIONS_RETAINED",
+      "detail": "Tforest epochwrap ratios0.940122 w1/0.906228 w4, monument rest0.947467 w1 retained; registered95full gate not evaluated by these subsets."
+    },
+    {
+      "id": "original-full-law-TSan-spill",
+      "status": "UNRESOLVED_ORIGINAL_TIMEOUT",
+      "detail": "T six-family197testTSan pass is distinct from originaldiagnostic-spill full-law timeout47027779666/job143985223075."
+    },
+    {
+      "id": "megaflora-full-app",
+      "status": "LINUX_13_SCENE_PASS_WINDOWS_13_SCENE_TIMEOUT_AND_LINUX_GRAPHICAL_TIMEOUT",
+      "evidence": "megaflora-timeout-coarse-frontiers.json",
+      "detail": "T Linux original headless13-scene1871/0 natural0 in1035.480s. T Windows originalheadless1200timeout1731 true checks,11 completed scenes and12thMegatransect starts. T Linux originalgraphical performance1200timeout994true checks:32768growth complete,257rest and402damage steps admitted; final step completion censored. OriginalWindowsgraphical result still awaiting readback."
+    },
+    {
+      "id": "inherited-mechanical-admission",
+      "status": "RETAINED_PERFORMANCE_AND_CCD_FAIL",
+      "detail": "Inherited owned/legacy0.933Linux/0.931Windows and24/38below0.95 each;38physicalCCDpass12fail not changed by masks or segments."
+    },
+    {
+      "id": "living-coherent-capture",
+      "status": "EXPLICITLY_REFUSED_SUPPORTED_NATIVE_REPRESENTATION_PRESERVED",
+      "detail": "Plant/BroadOak/GiantRedwood/LivingLattice capture preserves exactnative state and refuses unsupported biology loss; not a new biological law."
+    },
+    {
+      "id": "owner-Windows",
+      "status": "NOT_RUN_PHYSICAL_OWNER",
+      "detail": "No physicalRyzen5600X/TITANRTX performance or acceptance claimed."
+    }
+  ],
+  "full_U_Windows_registry_evaluator": "PENDING_OTHER_CAMPAIGNS",
+  "files": {
+    "final-native-families.json": {
+      "bytes": 39283,
+      "sha256": "208d29e4553a2c40aa5f4aed88fe6a3d4e783a86ea1e481412d215654743f158"
+    },
+    "final-material-readback.json": {
+      "bytes": 40028,
+      "sha256": "cb09d77122b8ccf156a4b5dfb7ffe1324995aae321893b2c9afd1eeb3acd341e"
+    },
+    "acid-deadline-readback.json": {
+      "bytes": 12139,
+      "sha256": "028149fdb2d7e815415c15535c7d590e98fa422e075cee9d488f3c534de6b089"
+    },
+    "projected-custody-readback.json": {
+      "bytes": 86274,
+      "sha256": "3ec53aa5b4345bec1c7adbfbe12b3b63b3c470d0cc92a44b83fdc9d70d85ec05"
+    },
+    "engine-custody-continuation.json": {
+      "bytes": 18837,
+      "sha256": "fa0e8147450c68c1497eb2ba6723875091794688fe5737d2263c585e01176728"
+    },
+    "megaflora-final-frontiers.json": {
+      "bytes": 29605,
+      "sha256": "e6f59f7b856ae667b98bafc3264bbe063c205edee4cd8fdd9f14ac8d9d5bde2e"
+    }
+  }
+}

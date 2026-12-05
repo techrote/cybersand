@@ -1,6 +1,21 @@
 #pragma once
 
+// Selected exact botanical certificate. Keep this definition in the public
+// World header so the library and every caller use the same private layout.
+// The explicit opt-out is a matched-control build, not a different cell format.
+#if defined(CYBERSAND_DISABLE_BOTANICAL_NOOP_CACHE) && defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+#error Conflicting botanical cache enable and disable definitions.
+#endif
+#if !defined(CYBERSAND_DISABLE_BOTANICAL_NOOP_CACHE) && !defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+#define CYBERSAND_BOTANICAL_NOOP_CACHE 1
+#endif
+#if !defined(CYBERSAND_BOTANICAL_NOOP_CACHE) && \
+    (defined(CYBERSAND_BOTANICAL_NOOP_CENSUS) || defined(CYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE))
+#error Botanical cache diagnostics require the botanical cache to be enabled.
+#endif
+
 #include "cybersand/material.hpp"
+#include "cybersand/native_work_profile.hpp"
 #include "cybersand/physics_diagnostics.hpp"
 #include "cybersand/interaction_policy.hpp"
 #include "cybersand/liquid_solver_policy.hpp"
@@ -31,6 +46,7 @@ namespace cybersand {
 
 class RenderSnapshotExchange;
 class PreparedWorldBuilder;
+namespace object_shard { class Coordinator; class MutationJournal; }
 
 enum class SimulationBackend : std::uint8_t {
     SerialInPlace = 0,
@@ -201,6 +217,13 @@ struct TickStats {
     // Maximum distinct pool workers that executed tasks in one tick dispatch;
     // configured workers and actual participation are separate observations.
     std::uint32_t worker_threads_observed = 0;
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+    NativeWorkProfile native_work{};
+#endif
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE) && defined(CYBERSAND_BOTANICAL_NOOP_CENSUS)
+    std::uint64_t botanical_cache_hits = 0, botanical_cache_certifications = 0;
+    std::uint64_t botanical_cache_invalidated_slots = 0;
+#endif
 };
 
 struct DirtyChunk {
@@ -257,7 +280,22 @@ struct PlayerMaterialFieldResult {
     bool truncated = false;
 };
 
+struct StoredMaterialCensus {
+    bool complete = false;
+    std::uint64_t resident_chunks = 0;
+    std::uint64_t scanned_cells = 0;
+    std::array<std::uint64_t, kQuantityMaterialSlots> material_cells{};
+    std::array<std::uint64_t, kQuantityMaterialSlots> outside_region_cells{};
+};
+
 class PrecisionProbe;
+class PhysicalStateHashOracle;
+
+#ifdef CYBERSAND_PHYSICAL_HASH_ORACLE
+// Test builds only: count of production physical/liquid comparison hashes that
+// were compared with the per-byte oracle (any difference aborts).
+[[nodiscard]] std::uint64_t physical_state_hash_oracle_checks() noexcept;
+#endif
 
 class World {
     friend class PrecisionProbe;
@@ -315,6 +353,17 @@ public:
     [[nodiscard]] SimulationBackend backend() const noexcept;
     [[nodiscard]] Material get(std::int64_t x, std::int64_t y) const noexcept;
     [[nodiscard]] Material stored_material(std::int64_t x, std::int64_t y) const noexcept;
+    struct StoredPayload {
+        Material material{};
+        std::uint16_t state_a{};
+        std::uint8_t state_b{};
+        std::int16_t temperature{};
+        bool operator==(const StoredPayload&) const = default;
+    };
+    // Exclusive external-owner copied observation. Exactly the four stored_*
+    // queries, including masked cells and ambient fallback, with one lookup.
+    // Does not expose mutable Cell/thermal storage or transfer authority.
+    [[nodiscard]] StoredPayload stored_payload(std::int64_t x, std::int64_t y) const noexcept;
     // Serialized external-owner query. Never called from a rule kernel: its
     // bounded read neighbourhood extends beyond the kernel write domain.
     [[nodiscard]] bool granular_support_at(std::int64_t x, std::int64_t y,
@@ -346,6 +395,22 @@ public:
     // cells hidden by a transient body mask. Does not expose mutable storage.
     [[nodiscard]] std::int16_t stored_temperature(std::int64_t x, std::int64_t y) const noexcept;
 
+    // Read-only identities from the existing opt-in ObjectShard journal. These
+    // witness actual writes (including equal-payload ABA), not material custody
+    // or permission to mutate. Ordinary Worlds return an unavailable witness.
+    // watch_generation also fences disposal/re-attachment of a Coordinator in
+    // the same World; the journal's internal incarnation alone cannot do so.
+    struct StoredMutationWitness {
+        std::uint64_t watch_generation{}, incarnation{}, revision{};
+        [[nodiscard]] bool available() const noexcept {
+            return watch_generation != 0 && incarnation != 0 && revision != 0;
+        }
+        bool operator==(const StoredMutationWitness&) const = default;
+    };
+    [[nodiscard]] StoredMutationWitness stored_mutation_frontier() const noexcept;
+    [[nodiscard]] StoredMutationWitness stored_mutation_witness(
+        std::int64_t x, std::int64_t y) const noexcept;
+
     void set(std::int64_t x, std::int64_t y, Material material);
     [[nodiscard]] bool set_cell_state(std::int64_t x, std::int64_t y, Material material,
                                       std::uint16_t state_a_value,
@@ -371,6 +436,33 @@ public:
     }
     void set_liquid_surface_adhesion_enabled(bool enabled) noexcept;
     [[nodiscard]] bool liquid_surface_adhesion_enabled() const noexcept;
+
+    // M4 opt-in value-only composition. Both sources supply a complete, strictly
+    // increasing row-major list; the two body-ID namespaces must not overlap.
+    // Validation finishes before the existing mask is modified. A failed
+    // installation quarantines this World rather than publishing partial contact.
+    // Legacy GCR calls remain unchanged until their owner wires this transaction.
+    struct TransientCompositionCell {
+        std::int64_t x{}, y{};
+        std::uint16_t body_id{};
+    };
+    enum class TransientCompositionOutcome : std::uint8_t {
+        Applied, Invalid, Overlap, Capacity, Held, Quarantined
+    };
+    struct TransientCompositionReceipt {
+        TransientCompositionOutcome outcome{TransientCompositionOutcome::Invalid};
+        // A native World token prevents same-revision ABA after replacement.
+        std::uint64_t world_token{}, revision{}, completed_tick{};
+        std::size_t gcr_cells{}, shard_cells{};
+    };
+    [[nodiscard]] TransientCompositionReceipt compose_transient_obstacles(
+        std::span<const TransientCompositionCell> immutable_gcr,
+        std::span<const TransientCompositionCell> mutable_shards,
+        std::uint16_t first_shard_body_id);
+    // A legacy GCR or Lab clear/set invalidates even an earlier successful
+    // composition receipt. Does not borrow the mask or its scratch storage.
+    [[nodiscard]] bool transient_composition_current(
+        const TransientCompositionReceipt& receipt) const noexcept;
 
     // Dynamic rigid bodies are represented by a transient collision field,
     // separate from authoritative material storage. The field is immutable
@@ -510,6 +602,10 @@ public:
     [[nodiscard]] std::uint32_t gas_next_id() const noexcept;
     [[nodiscard]] PressureFlowLedger pressure_flow_ledger() const noexcept;
     [[nodiscard]] QuantityLedgerSnapshot quantity_ledger() const;
+    // Explicit serialized-owner diagnostic, independent of the quantity
+    // ledger and viewport projection. Refuses before scanning if the complete
+    // resident authority exceeds maximum_cells. No state mutation/allocation.
+    [[nodiscard]] StoredMaterialCensus material_census(RectI64 region, std::size_t maximum_cells) const;
     [[nodiscard]] PressureFlowDiagnostics pressure_flow_diagnostics() const noexcept;
     // WAVE-MT-001 wave_flow_v1: whether this World runs it, and cumulative
     // diagnostic work/timing counters (all zero when disabled).
@@ -575,6 +671,8 @@ public:
              : config_.ballistic_water.enabled || inertial_parameters_.signed_vertical ? 4U
              : inertial_enabled_ ? 3U : 2U;
     }
+    // Exact FNV-1a with zero bytes batched (WB800-06A): the digest equals the
+    // original serial per-byte evaluation of the same stream.
     [[nodiscard]] std::uint64_t physical_state_hash() const;
 
     // Explicit diagnostic domains. Same-tick equivalence normalizes only the
@@ -622,14 +720,46 @@ public:
     // region.width must be a positive multiple of 64; non-resident cells are
     // Empty. The display dithering and parcel overlay of copy_material_cells
     // only exchange Water and Empty, neither of which is a hard surface, so
-    // this mask equals is_hard_surface of that projection cell by cell.
+    // this mask equals is_hard_surface of that projection cell by cell. The
+    // last included coordinate must be representable (the exclusive end need
+    // not be); host-unrepresentable or undersized requests throw before any
+    // destination word is written.
     void copy_hard_surface_bits(RectI64 region, std::span<std::uint64_t> destination) const;
+    // Exact stored lanes, row-major, as stored_material/stored_state_a/
+    // stored_state_b/stored_temperature return them cell by cell (non-resident
+    // cells read Empty with zero state at ambient temperature), but with one
+    // chunk lookup per row run. Construction-time capture only. Negative,
+    // coordinate-overflowing, host-unrepresentable or undersized requests
+    // throw before any destination cell is written.
+    struct StoredCellValue {
+        Material material = Material::Empty;
+        std::uint16_t state_a = 0;
+        std::uint8_t state_b = 0;
+        std::int16_t temperature = 0;
+    };
+    void copy_stored_cells(RectI64 region, std::span<StoredCellValue> destination) const;
 
 private:
+    // Writes the canonical physical-state byte stream into Sink (see
+    // world_pressure.inc). Production uses the exact zero-run accumulator.
+    template <class Sink>
     [[nodiscard]] std::uint64_t physical_state_hash_impl(
+        Sink hash, std::optional<LiquidStateProjection> projection) const;
+    // Regression oracle only: the same stream evaluated by the original serial
+    // per-byte FNV-1a. Never a production decision input.
+    [[nodiscard]] std::uint64_t physical_state_hash_oracle(
         std::optional<LiquidStateProjection> projection) const;
+    friend class PhysicalStateHashOracle;
     friend class PreparedWorldBuilder;
     friend class RenderSnapshotExchange;
+    friend class object_shard::Coordinator;
+
+    // Optional standalone ObjectShard Lab witness. Disabled in ordinary Worlds.
+    // It observes committed serial writes and owner-merged worker effects only;
+    // it never grants a worker transfer or Godot authority.
+    std::unique_ptr<object_shard::MutationJournal> object_shard_mutations_;
+    std::uint64_t object_shard_mutation_watch_generation_{};
+    void enable_object_shard_mutation_watch(RectI64 bounds);
 
     struct Chunk;
     struct PressureChunk;
@@ -640,6 +770,7 @@ private:
     struct PressureCache;
     struct Address;
     struct KernelReadCursor;
+    struct BotanicalEvaluation;
     struct JobEffects;
     struct ParallelState;
     struct TransientObstacleState;
@@ -665,6 +796,13 @@ private:
     bool flow_mixing_enabled_ = false;
     bool flow_carrying_enabled_ = false;
     std::unordered_map<ChunkCoord, std::unique_ptr<Chunk>, ChunkCoordHash> chunks_;
+    // Owner-only traversal cache in exactly chunks_' iteration order. Membership
+    // and rehash changes invalidate it; capacity is admitted with chunk storage,
+    // so rebuilding the view at a tick boundary does not allocate.
+    std::vector<std::pair<ChunkCoord, Chunk*>> resident_order_;
+    bool resident_order_stale_ = true;
+    void reserve_resident_order(std::size_t required);
+    void refresh_resident_order();
     // Dense, authoritative mirror of chunks_ inside one reserved coordinate
     // window (owner-maintained; read-only during jobs). Coordinates outside it
     // use the hash map. Pointers are stable: chunks are only inserted or
@@ -777,6 +915,19 @@ private:
     // when storage geometry cannot be represented by aligned 64x64 tile bits.
     bool hard_surface_full_refresh_required_ = true;
 
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+    bool botanical_cache_ever_populated_ = false;
+    bool botanical_serial_cache_requested_ = false;
+#if defined(CYBERSAND_BOTANICAL_NOOP_CENSUS)
+    std::uint64_t botanical_serial_cache_hits_ = 0, botanical_serial_cache_certifications_ = 0;
+    std::uint64_t botanical_cache_invalidated_slots_ = 0;
+#endif
+    void invalidate_botanical_noops(std::int64_t min_x, std::int64_t min_y,
+                                    std::int64_t max_x, std::int64_t max_y) noexcept;
+    [[nodiscard]] bool botanical_cache_clean(const Address& source, const JobEffects* effects) const noexcept;
+    [[nodiscard]] bool botanical_cacheable(const KernelReadCursor& cursor, Material material) const noexcept;
+#endif
+
     // Hot cell-lookup path (PF renaissance O2): defined inline in world.cpp,
     // the only translation unit that uses them. The directory miss path and
     // the public stored_material/transient_obstacle_at stay out of line.
@@ -870,9 +1021,16 @@ private:
     void merge_pressure_effects(const JobEffects& effects) noexcept;
     [[nodiscard]] bool rule_is_active(Material material, std::uint16_t state_a_value,
                                       std::uint8_t state_b_value) const noexcept;
+    [[nodiscard]] bool update_base_rule_kernel(RuleKernel kernel, Material source_material,
+                                               std::int64_t x, std::int64_t y,
+                                               JobEffects* effects, const KernelReadCursor& cursor);
     [[nodiscard]] bool update_rule_kernel(RuleKernel kernel, Material source_material,
                                           std::int64_t x, std::int64_t y,
-                                          JobEffects* effects, const KernelReadCursor& cursor);
+                                          JobEffects* effects, const KernelReadCursor& cursor
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+                                           , BotanicalEvaluation* botanical_evaluation = nullptr
+#endif
+                                           );
     [[nodiscard]] std::uint8_t deterministic_random(std::int64_t x, std::int64_t y,
                                                     std::uint32_t stream) const noexcept;
     [[nodiscard]] bool granular_sample_stable(std::int64_t x, std::int64_t y,

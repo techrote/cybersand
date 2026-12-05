@@ -1,0 +1,238 @@
+{
+  "dynamic_loading": {
+    "existing_live_module_probe": "tools/ci/check_windows_package_modules.ps1",
+    "existing_live_probe_executed_here": false,
+    "loaded_module_paths_observed": false,
+    "resolution_observed": false,
+    "scope": "Static direct/delay import tables do not enumerate all LoadLibrary/GetProcAddress routes or prove the chosen loader path. Godot plugin loading, renderer/driver selection and OS API-set resolution still require actual Windows execution; this check ran no runtime."
+  },
+  "frozen_policy_inputs_sha256": {
+    "tools/ci/build_workbench_godot.py": "9bd4f14084b1fdeb49056a64a435adeb2f693b9ab8208d04d0c3b4a867db4cbe",
+    "tools/ci/check_windows_package_modules.ps1": "a8085ba53a456b14fa08e6b10bbf1a3c03c6242f43525894ed9bffec264b39f7",
+    "tools/ci/stage_windows_vc_runtime.ps1": "1195f51010a12ef91177b2f1c4de01e96265084a0c0ad1771db9520b9ae9d8ef"
+  },
+  "inner_archive_sha256": "b2ec84d1a7f03ed0aaa686514306a448473b43252e19cf46af81190e9d5dbc74",
+  "members": {
+    "Godot_v4.7-stable_win64.exe": {
+      "bytes": 178485256,
+      "certificate_table_bytes": 8712,
+      "delay_imports": [],
+      "imports": [
+        "advapi32.dll",
+        "api-ms-win-core-processthreads-l1-1-0.dll",
+        "api-ms-win-core-registry-l1-1-0.dll",
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "api-ms-win-core-winrt-error-l1-1-1.dll",
+        "api-ms-win-core-winrt-l1-1-0.dll",
+        "api-ms-win-security-base-l1-1-0.dll",
+        "api-ms-win-security-lsalookup-l2-1-0.dll",
+        "avrt.dll",
+        "bcrypt.dll",
+        "crypt32.dll",
+        "dbghelp.dll",
+        "dwmapi.dll",
+        "dwrite.dll",
+        "dxgi.dll",
+        "gdi32.dll",
+        "hid.dll",
+        "imm32.dll",
+        "iphlpapi.dll",
+        "kernel32.dll",
+        "msvcrt.dll",
+        "ntdll.dll",
+        "ole32.dll",
+        "oleaut32.dll",
+        "shcore.dll",
+        "shell32.dll",
+        "shlwapi.dll",
+        "uiautomationcore.dll",
+        "user32.dll",
+        "winmm.dll",
+        "ws2_32.dll",
+        "wsock32.dll"
+      ],
+      "machine": "x86_64",
+      "scope": "Static import closure only; runtime LoadLibrary paths require actual Windows execution.",
+      "sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+      "subsystem": 2,
+      "unresolved_non_system_imports": []
+    },
+    "Godot_v4.7-stable_win64_console.exe": {
+      "bytes": 198152,
+      "certificate_table_bytes": 8712,
+      "delay_imports": [],
+      "imports": [
+        "api-ms-win-core-version-l1-1-0.dll",
+        "api-ms-win-core-version-l1-1-1.dll",
+        "kernel32.dll",
+        "msvcrt.dll",
+        "shell32.dll",
+        "shlwapi.dll"
+      ],
+      "machine": "x86_64",
+      "scope": "Static import closure only; runtime LoadLibrary paths require actual Windows execution.",
+      "sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+      "subsystem": 3,
+      "unresolved_non_system_imports": []
+    },
+    "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll": {
+      "bytes": 7030272,
+      "certificate_table_bytes": 0,
+      "delay_imports": [],
+      "imports": [
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-multibyte-l1-1-0.dll",
+        "api-ms-win-crt-private-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "kernel32.dll"
+      ],
+      "machine": "x86_64",
+      "scope": "Static import closure only; runtime LoadLibrary paths require actual Windows execution.",
+      "sha256": "aaeb1235e94bd8834f1d3a0b40bc1cb94c8078668c1cee628266465ea7f97b40",
+      "subsystem": 2,
+      "unresolved_non_system_imports": []
+    },
+    "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll": {
+      "bytes": 9987072,
+      "certificate_table_bytes": 0,
+      "delay_imports": [],
+      "imports": [
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "bcryptprimitives.dll",
+        "kernel32.dll",
+        "ntdll.dll",
+        "vcruntime140.dll"
+      ],
+      "machine": "x86_64",
+      "scope": "Static import closure only; runtime LoadLibrary paths require actual Windows execution.",
+      "sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+      "subsystem": 2,
+      "unresolved_non_system_imports": [
+        "vcruntime140.dll"
+      ]
+    },
+    "vcruntime140.dll": {
+      "bytes": 124544,
+      "certificate_table_bytes": 20608,
+      "delay_imports": [],
+      "imports": [
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "kernel32.dll"
+      ],
+      "machine": "x86_64",
+      "scope": "Static import closure only; runtime LoadLibrary paths require actual Windows execution.",
+      "sha256": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066",
+      "subsystem": 3,
+      "unresolved_non_system_imports": []
+    }
+  },
+  "new_application_processes": 0,
+  "new_native_processes": 0,
+  "new_os_allowlist_introduced": false,
+  "non_system_package_resolution": [
+    {
+      "bytes": 124544,
+      "importer": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+      "library": "vcruntime140.dll",
+      "package_member": "vcruntime140.dll",
+      "sha256": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066"
+    }
+  ],
+  "outer_archive_sha256": "a8610c39ce893906a33fe8b0335b088cde3ee1e21ca647659f9b5cae63317b07",
+  "physical_owner_acceptance": false,
+  "policy": "Unchanged SYSTEM_DLLS and api-ms-/ext-ms- prefix classification from tools/ci/build_workbench_godot.py",
+  "reader_sha256": "3fe5694affd368b85a353e53ae09dc965e6bc13f36df76efa58b47b42e4b0b44",
+  "schema": "cybersand.material-closure.compact-pe-static-review.v1",
+  "scope": "No omitted statically declared non-system runtime was identified among both shipped Godot EXEs, the native extension, Rapier and the packaged VC runtime. This is not physical Windows11/NVIDIA portability acceptance.",
+  "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "source_tree": "ded21457c3c6dbdee19a1c0c52032825272bafb5",
+  "status": "static-import-package-closure-passed",
+  "supporting_powershell_text_identities": {
+    "tools/ci/check_windows_package_modules.ps1": {
+      "canonical_sha256": "a8085ba53a456b14fa08e6b10bbf1a3c03c6242f43525894ed9bffec264b39f7",
+      "git_raw_sha256": "a8085ba53a456b14fa08e6b10bbf1a3c03c6242f43525894ed9bffec264b39f7",
+      "working_raw_sha256": "a7d88a2309c66a699114a51f99f9a6b2127eb727615ae3c0b121ca83d5f260ee"
+    },
+    "tools/ci/stage_windows_vc_runtime.ps1": {
+      "canonical_sha256": "1195f51010a12ef91177b2f1c4de01e96265084a0c0ad1771db9520b9ae9d8ef",
+      "git_raw_sha256": "1195f51010a12ef91177b2f1c4de01e96265084a0c0ad1771db9520b9ae9d8ef",
+      "working_raw_sha256": "8b953e58bdd909a47c0f5ce9966c5843bfc0af2dc7b90436676d51c7062910d7"
+    }
+  },
+  "unresolved_non_system_imports_after_package_closure": [],
+  "vc_runtime_provenance": {
+    "architecture": "x86_64",
+    "authenticode": {
+      "signature_type": "Authenticode",
+      "signer_issuer": "CN=Microsoft Windows Third Party Component CA 2013, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+      "signer_not_after_utc": "2026-05-15T18:26:07.0000000Z",
+      "signer_not_before_utc": "2025-05-15T18:26:07.0000000Z",
+      "signer_subject": "CN=Microsoft Windows Software Compatibility Publisher, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+      "signer_thumbprint": "EC5F0D7EE2327688384B4FDF5D7633553A0D055F",
+      "status": "Valid",
+      "timestamp_subject": "CN=Microsoft Time-Stamp Service, OU=nShield TSS ESN:6F1A-05E0-D947, OU=Microsoft Ireland Operations Limited, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+      "timestamp_thumbprint": "4E412925739AA88DB07EA06CC3834B570A98AAAA"
+    },
+    "files_sha256": {
+      "Microsoft-Visual-C-Runtime-LICENSE.docx": "f1e3d56ceb2ad68aae0711b910375009e651ac5530fa0760f0dea6e81e54fae1",
+      "Microsoft-Visual-Studio-2022-LICENSE.docx": "9c0cd52b20db9d081854c75bd1b50c75514b8f8cb09c8cad15e89d90b97b5bf3",
+      "vcruntime140.dll": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066"
+    },
+    "kind": "app-local-microsoft-visual-c-runtime",
+    "licensing": {
+      "deployment_guidance_url": "https://learn.microsoft.com/cpp/windows/redistributing-visual-cpp-files",
+      "developer_license": "Microsoft-Visual-Studio-2022-LICENSE.docx",
+      "developer_license_url": "https://visualstudio.microsoft.com/wp-content/uploads/2021/11/Visual-Studio-2022-Enterprise-Professional-License-EN.docx",
+      "redistribution_basis": "Visual Studio 2022 Professional/Enterprise licence, section 5, and the referenced distributable-code list; the runtime end-user licence is not the redistribution grant.",
+      "redistribution_list_url": "https://aka.ms/vs/17/redistribution",
+      "runtime_end_user_license": "Microsoft-Visual-C-Runtime-LICENSE.docx",
+      "runtime_license_url": "https://visualstudio.microsoft.com/wp-content/uploads/2021/09/Visual-C-Runtime-2015-2022-License-1.docx"
+    },
+    "runner": {
+      "image_os": "win22",
+      "image_version": "20261123.376.1",
+      "runner_arch": "X64",
+      "runner_os": "Windows",
+      "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+      "workflow_attempt": "1",
+      "workflow_run": "47066389080"
+    },
+    "runtime": {
+      "company_name": "Microsoft Corporation",
+      "file": "vcruntime140.dll",
+      "file_version": "14.44.35211.0",
+      "pe_machine": "AMD64 (0x8664)",
+      "product_version": "14.44.35211.0",
+      "sha256": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066",
+      "size": 124544,
+      "source_relative_redist_path": "VC/Redist/MSVC/14.44.35112/x64/Microsoft.VC143.CRT/vcruntime140.dll"
+    },
+    "schema": 1,
+    "visual_studio": {
+      "installation_name": "VisualStudio/17.14.45+37906.3",
+      "installation_version": "17.14.37906.3",
+      "instance_id": "7b5f218d",
+      "is_prerelease": false,
+      "product_display_version": "17.14.45",
+      "product_id": "Microsoft.VisualStudio.Product.Enterprise",
+      "vswhere_sha256": "c54f3b7c9164ea9a0db8641e81ecdda80c2664ef5a47c4191406f848cc07c662"
+    }
+  },
+  "vc_runtime_provenance_sha256": "9d12a33a85172c5675b3d146e7e56e4ef1157d2b79b5e71ab81690bac861f960"
+}

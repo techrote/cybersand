@@ -1,0 +1,102 @@
+{
+  "all_declared_artifacts_rehashed": true,
+  "all_original_logs_reparsed": true,
+  "artifact": {
+    "archive_bytes": 35939866,
+    "archive_sha256": "709b4c60cfa4bd78e4740c4a5a4da9fa6a55b4ef0b3ced04520f7e8f4c89e94d",
+    "artifact_id": 15677322188,
+    "artifact_source_commit": "5bff73ff22318170ed078b6e71b5e9affa8cbd96",
+    "attempt": 1,
+    "declared_archive_paths_checked": true,
+    "extracted_to": "/home/agent/wpc002-c-final-evidence/q3-windows",
+    "job_id": 143927161447,
+    "run_id": 47010605505,
+    "schema": "workbench-c-original-artifact-download-v1",
+    "scope": "Downloaded prior Q3 Windows source evidence; no new application execution.",
+    "zip_crc_checked": true
+  },
+  "attempt": 1,
+  "authority": {
+    "checks": 54,
+    "evidence_kind": "ordinary Workbench and real native operations",
+    "failures": [],
+    "model_requests": 0,
+    "observations": [
+      {
+        "changed": 128,
+        "checked": 128,
+        "excluded": 0,
+        "human_admitted": 0,
+        "human_pending": 0,
+        "human_refused": 0,
+        "reason": "",
+        "refused": 0,
+        "status": "completed",
+        "unchanged": 0
+      },
+      {
+        "changed": 4096,
+        "checked": 4096,
+        "excluded": 0,
+        "human_admitted": 0,
+        "human_pending": 0,
+        "human_refused": 0,
+        "reason": "Approved native source changed; inspect and approve a fresh preview.",
+        "refused": 4096,
+        "status": "partial",
+        "unchanged": 0
+      }
+    ]
+  },
+  "campaign": 47010605505,
+  "cross_proof": {
+    "case": "test_native_module_catalogue_native",
+    "library_sha256": "3942650f47265dc22b6ff625a3159d31a12884d5915541c8c9de2e31c339d128",
+    "platform": "windows",
+    "report_sha256": "71dcaed910542093bc799ac182a2a89a057fa951c76ccedb564c398a9dd7aa07",
+    "scope": "Actual native catalogue fixture; imported geometry is historical, never current authority",
+    "source_commit": "5bff73ff22318170ed078b6e71b5e9affa8cbd96",
+    "source_tree": "6770e483bc8b65ff565d7bf6ebbcc07c30fafed6",
+    "summary_sha256": "a1d347ad1a23bb1ca434dd7f7c1f81af113e4841c8eb43558864494efaa15cb4"
+  },
+  "displayed": {
+    "artifact_count": 57,
+    "case_count": 11,
+    "checks": 1834,
+    "runtime": {
+      "engine_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+      "payloads": {
+        "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7"
+      },
+      "version": "4.7.stable.official.5b4e0cb0f"
+    },
+    "summary_sha256": "cb1e7c86aff8520e188909ad3834c02927a56aaa5afb2cb2a2be3f997eb74fc8"
+  },
+  "headless": {
+    "artifact_count": 319,
+    "case_count": 32,
+    "checks": 4505,
+    "runtime": {
+      "engine_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+      "payloads": {
+        "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7"
+      },
+      "version": "4.7.stable.official.5b4e0cb0f"
+    },
+    "summary_sha256": "a1d347ad1a23bb1ca434dd7f7c1f81af113e4841c8eb43558864494efaa15cb4"
+  },
+  "job_id": 143927161447,
+  "original_readers_sha256": {
+    "tools/ci/report_creative_workflow_003.py": "294a12c7ba26ecb3e85018e1a1e19d4c5dfb3aae9c74474db7d1b9e0c738ba47",
+    "tools/ci/run_creative_workflow_003.py": "898e93a17ec4a966119452a5be04dabd45c36a36a7888f3c2c136526d21bfd4e"
+  },
+  "physical_acceptance": false,
+  "schema": "workbench-creative-original-replay-v1",
+  "scope": "Independent replay of original Q3 Windows source evidence using exact committed readers. Full source success does not admit the failed packaging job; no Q3 evaluator exists.",
+  "source_commit": "5bff73ff22318170ed078b6e71b5e9affa8cbd96",
+  "source_tree": "6770e483bc8b65ff565d7bf6ebbcc07c30fafed6",
+  "status": "passed",
+  "windows_process_executed_locally": false
+}

@@ -55,6 +55,27 @@ class ReactionEffectsValidationTests(unittest.TestCase):
         for row in legacy["reactions"]:
             effects.validate_rule(row, self.native, "/reaction")
 
+    def test_current_megaflora_retention_uses_identity_bounds_without_register_admission(self):
+        for material in range(167, 198):
+            with self.subTest(material=material):
+                candidate = lab.create_candidate(3)
+                rule = candidate["reactions"][0]
+                rule["first"] = rule["first_product"] = material
+                rule["effects"] = {"version": 2, "first": {"kind": "keep_existing"},
+                                   "second": {"kind": "replace_with_defaults"}}
+                effects.validate_rule(rule, self.native, "/reaction")
+                normalized, full, _ = lab.expand_candidate(candidate)
+                self.assertEqual(normalized, candidate)
+                self.assertTrue(full["native"]["capabilities"][material]["pair_participant"])
+                rule["effects"]["first"] = {"kind": "set_state", "state_b": 1}
+                with self.assertRaisesRegex(lab.LabError, "no supported register contract"):
+                    effects.validate_rule(rule, self.native, "/reaction")
+        for material in (10, 198, 255, -1, True):
+            _, rule = salt_candidate()
+            rule["second"] = rule["second_product"] = material
+            with self.subTest(invalid=material), self.assertRaises(lab.LabError):
+                effects.validate_rule(rule, self.native, "/reaction")
+
     def test_refuses_water_identity_change_and_positional_effects(self):
         _, rule = salt_candidate()
         cases = []
@@ -131,14 +152,88 @@ class ReactionEffectsValidationTests(unittest.TestCase):
             effects.header(candidate, self.native)
 
     def test_world_adapter_preserves_legacy_block_and_requires_exact_source(self):
-        source = (lab.ROOT / "native/src/world.cpp").read_text()
+        # Historical single-file layout: retain the original one-block API and
+        # its fail-closed source anchors after production moves to shared code.
+        source = '#include "cybersand/world.hpp"\n' + effects.LEGACY_APPLICATION + "\n"
         for newline in ("\n", "\r\n"):
             value = source.replace("\n", newline)
             transformed = effects.stage_world(value)
             self.assertEqual(transformed.count(effects.LEGACY_APPLICATION.replace("\n", newline)), 1)
             self.assertEqual(transformed.count('"lab-reaction-effects.hpp"'), 1)
+            self.assertEqual(effects.stage_world_sources({effects.WORLD_SOURCE: value.encode()}),
+                             {effects.WORLD_SOURCE: transformed.encode()})
             with self.assertRaisesRegex(lab.LabError, "requires source review"):
                 effects.stage_world(value.replace("record_quantity_pair_event(reaction->rule_index, effects);", "changed();"))
+            for invalid in (value.replace(effects.LEGACY_APPLICATION.replace("\n", newline), ""),
+                            value + effects.LEGACY_APPLICATION.replace("\n", newline),
+                            value + '#include "cybersand/world.hpp"'):
+                with self.subTest(newline=repr(newline)), self.assertRaisesRegex(lab.LabError, "requires source review"):
+                    effects.stage_world_sources({effects.WORLD_SOURCE: invalid.encode()})
+
+    def shared_sources(self):
+        return {name: (lab.ROOT / name).read_bytes().replace(b"\r\n", b"\n")
+                for name in (effects.WORLD_SOURCE, effects.SHARED_PRELUDE, effects.SHARED_PAIR)}
+
+    def test_shared_world_adapter_changes_one_pair_block_for_both_dispatchers(self):
+        source = self.shared_sources()
+        for newline in (b"\n", b"\r\n"):
+            value = {name: data.replace(b"\n", newline) for name, data in source.items()}
+            transformed = effects.stage_world_sources(value)
+            self.assertEqual(set(transformed), {effects.WORLD_SOURCE, effects.SHARED_PAIR})
+            legacy = effects.LEGACY_APPLICATION.encode().replace(b"\n", newline)
+            extended = effects.EXTENDED_APPLICATION.encode().replace(b"\n", newline)
+            pair = transformed[effects.SHARED_PAIR]
+            self.assertEqual(pair, value[effects.SHARED_PAIR].replace(legacy, extended + legacy, 1))
+            self.assertEqual(pair.count(legacy), 1)
+            self.assertEqual(pair.count(extended), 1)
+            world = transformed[effects.WORLD_SOURCE]
+            self.assertEqual(world.count(b'"lab-reaction-effects.hpp"'), 1)
+            self.assertEqual(world.count(b'#include "world_rule_prelude.inc"'), 2)
+            self.assertEqual(world.replace(b'#include "lab-reaction-effects.hpp"' + newline, b""),
+                             value[effects.WORLD_SOURCE])
+            self.assertEqual(value, {name: data.replace(b"\n", newline) for name, data in source.items()})
+            with self.assertRaisesRegex(lab.LabError, "requires source review"):
+                effects.stage_world_sources({**value, **transformed})
+
+    def test_shared_world_adapter_refuses_missing_ambiguous_or_drifted_chain(self):
+        source = self.shared_sources()
+        cases = []
+        for missing in source:
+            cases.append(("missing " + missing, {k: v for k, v in source.items() if k != missing}))
+        for name, before, after in (
+            (effects.WORLD_SOURCE, b'#include "cybersand/world.hpp"', b""),
+            (effects.WORLD_SOURCE, b'#include "cybersand/world.hpp"', b'#include "cybersand/world.hpp"\n' * 2),
+            (effects.WORLD_SOURCE, b'#include "world_rule_prelude.inc"', b""),
+            (effects.WORLD_SOURCE, b'#include "world_rule_prelude.inc"', b'#include "world_rule_prelude.inc"\n' * 2),
+            (effects.WORLD_SOURCE, b"bool World::update_base_rule_kernel(", b"bool World::changed_base_rule_kernel("),
+            (effects.WORLD_SOURCE, b"bool World::update_rule_kernel(", b"bool World::changed_rule_kernel("),
+            (effects.SHARED_PRELUDE, b'#include "world_pair_reaction.inc"', b""),
+            (effects.SHARED_PRELUDE, b'#include "world_pair_reaction.inc"', b'#include "world_pair_reaction.inc"\n' * 2),
+            (effects.SHARED_PRELUDE, b"temporal_lane_due(4U, 190U)", b"temporal_lane_due(8U, 190U)"),
+            (effects.SHARED_PAIR, b"if (contact_chemistry_due &&", b"if (true &&"),
+            (effects.SHARED_PAIR, b"record_quantity_pair_event(reaction->rule_index, effects);", b"changed();"),
+        ):
+            self.assertIn(before, source[name])
+            cases.append((name + ": " + before.decode(), {**source, name: source[name].replace(before, after, 1)}))
+        for name, suffix in (
+            (effects.WORLD_SOURCE, b'\n#include "world_pair_reaction.inc"'),
+            (effects.WORLD_SOURCE, effects.LEGACY_APPLICATION.encode()),
+            (effects.SHARED_PAIR, effects.LEGACY_APPLICATION.encode()),
+            (effects.SHARED_PAIR, b"\n// changed outside the guarded replacement block\n"),
+        ):
+            cases.append(("extra " + name + str(suffix[:35]), {**source, name: source[name] + suffix}))
+        for label, changed in cases:
+            with self.subTest(case=label), self.assertRaisesRegex(lab.LabError, "requires source review"):
+                effects.stage_world_sources(changed)
+
+    def test_shared_world_adapter_cannot_fall_back_to_inline_on_partial_extraction(self):
+        source = self.shared_sources()
+        inline = b'#include "cybersand/world.hpp"\n' + effects.LEGACY_APPLICATION.encode() + b"\n"
+        for retained in ((effects.SHARED_PAIR,), (effects.SHARED_PRELUDE,),
+                         (effects.SHARED_PRELUDE, effects.SHARED_PAIR)):
+            value = {effects.WORLD_SOURCE: inline, **{name: source[name] for name in retained}}
+            with self.subTest(retained=retained), self.assertRaisesRegex(lab.LabError, "requires source review"):
+                effects.stage_world_sources(value)
 
 
 class NativeReactionEffectsTests(unittest.TestCase):

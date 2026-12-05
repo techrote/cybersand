@@ -1,0 +1,83 @@
+{
+  "branch": "work/material-closure-003-amd-mature-rest",
+  "protocol": "MATERIAL-CLOSURE-003-AMD-MATURE-REST-001",
+  "allocation": 1,
+  "mappings": [
+    {
+      "local_commit": "51f8d71d56f2d86eb63748be31a5cf2f44301adb",
+      "local_parent": "58186571629d0eba0cd9616b14b04b60921c77a5",
+      "tree": "082b7844a73785d46f48a1582f252d4232dbead5",
+      "base_tree": "ded21457c3c6dbdee19a1c0c52032825272bafb5",
+      "files": [
+        {
+          "path": ".github/workflows/material-amd-mature-rest.yml",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "313964ed3f9219016949c1fbd7348dd829524269",
+          "bytes": 1974
+        },
+        {
+          "path": "docs/audits/material-renaissance-admission-closure-003/performance/amd-mature-rest/REGISTRATION.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4e23b71641d1c9fd6f57a9699aee3918e53164c3",
+          "bytes": 2839
+        },
+        {
+          "path": "tools/material_convergence/amd_mature_rest.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e3a2fc739273901a04363c86fc561dc96f16d6f3",
+          "bytes": 12348
+        },
+        {
+          "path": "tools/material_convergence/amd_mature_rest_plan.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2772cf580c14383839f5716bbc20c4124db8aff6",
+          "bytes": 1426
+        },
+        {
+          "path": "tools/material_convergence/amd_mature_rest_request.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5a65a6ef0790df934b0f96b6d3b65eac8e105b7e",
+          "bytes": 177
+        },
+        {
+          "path": "tools/material_convergence/test_amd_mature_rest.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5a717bd1271858d057d6eef939ef48608a4aff47",
+          "bytes": 5934
+        }
+      ],
+      "hosted_parent": "58186571629d0eba0cd9616b14b04b60921c77a5",
+      "hosted_commit": "eaf1ce93d1de8071e79c17484076c2b6c7c28a24"
+    },
+    {
+      "local_commit": "726e2489d174ceaa1357430ec9ab2387941085d4",
+      "local_parent": "51f8d71d56f2d86eb63748be31a5cf2f44301adb",
+      "tree": "c710480aba12a25ed1b6adad3c34b476a8d8cdf2",
+      "base_tree": "082b7844a73785d46f48a1582f252d4232dbead5",
+      "files": [
+        {
+          "path": "tools/material_convergence/amd_mature_rest.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1456f494ee1fd6963295760d212a0dbfef2c358d",
+          "bytes": 12707
+        },
+        {
+          "path": "tools/material_convergence/test_amd_mature_rest.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "dc011201684927a947fe72348daeb85e3256e939",
+          "bytes": 7462
+        }
+      ],
+      "hosted_parent": "eaf1ce93d1de8071e79c17484076c2b6c7c28a24",
+      "hosted_commit": "a82aee095d4ed79167e7469ddce22b6a349d2725"
+    }
+  ]
+}

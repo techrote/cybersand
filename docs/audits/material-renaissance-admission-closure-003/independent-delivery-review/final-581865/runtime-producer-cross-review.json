@@ -1,0 +1,32 @@
+{
+  "cross_platform_execution_ledgers_equal": true,
+  "cross_platform_native_ledgers_equal": true,
+  "disposition": "Draft/HOLD",
+  "execution_input_count": 2926,
+  "native_input_count": 128,
+  "physical_owner_acceptance": false,
+  "run_attempt": 1,
+  "run_id": 47066389080,
+  "runtime_publication_performed": false,
+  "runtimes": {
+    "linux": {
+      "actual_build_log_custody_sha256": "1c433e248cadb6d27e441591ad431226e100a78b53075ce3f91af6b72a711667",
+      "candidate_manifest_sha256": "9c72e43d817bcc0d74d87132c5ae5a2e5633b9840e08879666ae370a243e2a7e",
+      "independent_review_sha256": "148f2ae9b3efae5fd52eb79720e18478d8d04e466bcb7e3d4b0cd42307701d8b",
+      "native_bytes": 5770104,
+      "native_sha256": "2bf53533107df0d053756ca9aded881d6109e8cbf589b2419c85c6e307c58d56"
+    },
+    "windows": {
+      "actual_build_log_custody_sha256": "036b895d03dc1adb6146048d2b85282cbcd174a4f4418eb4c650c60e135e75ac",
+      "candidate_manifest_sha256": "6c9db494da3a324e1d529754f2cc8a3092d0b975804984954d61b5461f9f6b72",
+      "independent_review_sha256": "1b8e4b410178de75b7e38e0db4141702b8ded6214737d782c1d21ba603c30e8d",
+      "native_bytes": 7030272,
+      "native_sha256": "aaeb1235e94bd8834f1d3a0b40bc1cb94c8078668c1cee628266465ea7f97b40"
+    }
+  },
+  "schema": "cybersand.material-closure.final-runtime-producer-cross-review.v1",
+  "scope": "Both actual final-source runtime producer ZIPs independently downloaded and byte/source-verified. Application and archive-consumer execution remain separate; this receipt is not LFS publication.",
+  "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "source_tree": "ded21457c3c6dbdee19a1c0c52032825272bafb5",
+  "status": "passed"
+}

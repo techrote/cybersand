@@ -1,0 +1,572 @@
+// Production opt-in native half of the mechanical interval. This code runs on
+// the existing exclusive World owner. It never advances Rapier or borrows RIDs.
+namespace mechanical_interval_detail {
+constexpr std::uint64_t maximum_identity = 9'007'199'254'740'991ULL;
+constexpr double semantic_delta = 1.0 / 60.0;
+
+bool integer(const Dictionary& value, const char* name, std::uint64_t& out,
+             bool positive = false) {
+    if (!value.has(name) || value[name].get_type() != Variant::INT) return false;
+    const auto read = static_cast<std::int64_t>(value[name]);
+    if (read < (positive ? 1 : 0) || static_cast<std::uint64_t>(read) > maximum_identity) return false;
+    out = static_cast<std::uint64_t>(read);
+    return true;
+}
+
+bool exact_keys(const Dictionary& value, std::initializer_list<const char*> names) {
+    if (value.size() != static_cast<std::int64_t>(names.size())) return false;
+    for (const auto* name : names) if (!value.has(name)) return false;
+    return true;
+}
+
+bool same_dictionary(const Dictionary& actual, const Dictionary& expected) {
+    if (actual.size() != expected.size()) return false;
+    const auto names = expected.keys();
+    for (std::int64_t i = 0; i < names.size(); ++i)
+        if (!actual.has(names[i]) || actual[names[i]] != expected[names[i]]) return false;
+    return true;
+}
+} // namespace mechanical_interval_detail
+
+bool CyberNativeCellWorld::mechanical_owner() const noexcept {
+    return mechanical_.owner == std::thread::id{} || mechanical_.owner == std::this_thread::get_id();
+}
+
+bool CyberNativeCellWorld::mechanical_mutation_fenced() const noexcept {
+    if (mechanical_.bound && !mechanical_owner()) return true;
+    if (mechanical_.internal_operation || mechanical_.committing_tick) return false;
+    // Controlled edits revoke claims before mutation. Unmediated same-payload
+    // ABA is refused while claims or committed transfer custody remain.
+    if (object_shard_m5_ && (object_shard_m5_->pending() ||
+        (object_shard_m5_->debris && object_shard_m5_->debris->active()!=0))) return true;
+    if (shard_owner() && shard_lab_->coordinator_->microfragment_active()) return true;
+    return mechanical_.phase == MechanicalPhase::Prepared ||
+        mechanical_.phase == MechanicalPhase::AwaitingNativeTick ||
+        mechanical_.phase == MechanicalPhase::Partial || mechanical_.phase == MechanicalPhase::Held;
+}
+
+bool CyberNativeCellWorld::mechanical_world_matches() const {
+    if (!mechanical_owner() || !world_ || world_->has_failed() || world_->is_tick_in_progress() ||
+        liquid_policy_session_generation_ != mechanical_.native_generation ||
+        world_->completed_tick_index() != mechanical_.native_tick) return false;
+    if (!shard_owner()) return mechanical_.shard_session == 0 && !shard_lab_.is_valid();
+    const auto proof = shard_lab_->coordinator_->m4_owner_readback();
+    return proof.world_available && !proof.quarantined && !shard_quarantined_ &&
+        proof.session == mechanical_.shard_session && proof.world_incarnation == mechanical_.world_incarnation;
+}
+
+bool CyberNativeCellWorld::mechanical_capture_material_frontier() {
+    mechanical_.initial_revision = revision_;
+    mechanical_.initial_material_revision = shard_owner()
+        ? shard_lab_->coordinator_->world_material_revision() : 0;
+    mechanical_.initial_material_owner_count = 0;
+    if (shard_owner()) for (const auto& shard : shard_lab_->coordinator_->registry().shards()) {
+        // A captured Prepared candidate does not yet own any material. Its
+        // reversible reservation and cancellation must not manufacture effects.
+        if (!shard.owns_inventory()) continue;
+        if (mechanical_.initial_material_owner_count == mechanical_.initial_material_owners.size()) return false;
+        const auto handle = shard.handle();
+        mechanical_.initial_material_owners[mechanical_.initial_material_owner_count++] = {
+            handle.session, handle.id, handle.generation, shard.material_revision(), shard.geometry().revision};
+    }
+    mechanical_.material_frontier_recorded = true;
+    return true;
+}
+
+bool CyberNativeCellWorld::mechanical_material_changed() const {
+    if (!mechanical_.material_frontier_recorded ||
+        liquid_policy_session_generation_ != mechanical_.native_generation) return false;
+    if (revision_ != mechanical_.initial_revision) return true;
+    if (!shard_owner()) return mechanical_.initial_material_owner_count != 0;
+    if (shard_lab_->coordinator_->world_material_revision() != mechanical_.initial_material_revision) return true;
+    std::size_t index = 0;
+    for (const auto& shard : shard_lab_->coordinator_->registry().shards()) {
+        if (!shard.owns_inventory()) continue;
+        if (index == mechanical_.initial_material_owner_count) return true;
+        const auto& original = mechanical_.initial_material_owners[index++];
+        const auto handle = shard.handle();
+        if (handle.session != original.session || handle.id != original.id || handle.generation != original.generation ||
+            shard.material_revision() != original.material_revision || shard.geometry().revision != original.geometry_revision)
+            return true;
+    }
+    return index != mechanical_.initial_material_owner_count;
+}
+
+bool CyberNativeCellWorld::mechanical_base_matches(const Dictionary& request) const {
+    using namespace mechanical_interval_detail;
+    std::uint64_t lease{}, interval{}, generation{};
+    return mechanical_owner() && integer(request, "native_lease", lease, true) &&
+        integer(request, "interval_id", interval, true) && integer(request, "generation", generation, true) &&
+        lease == mechanical_.native_lease && interval == mechanical_.interval_id && generation == mechanical_.generation;
+}
+
+Dictionary CyberNativeCellWorld::mechanical_identity(bool prepared) const {
+    Dictionary identity;
+    identity["native_instance_id"] = static_cast<std::int64_t>(get_instance_id());
+    identity["native_generation"] = static_cast<std::int64_t>(mechanical_.native_generation);
+    identity["shard_session"] = static_cast<std::int64_t>(mechanical_.shard_session);
+    identity["world_incarnation"] = static_cast<std::int64_t>(mechanical_.world_incarnation);
+    identity["native_lease"] = static_cast<std::int64_t>(mechanical_.native_lease);
+    identity["interval_id"] = static_cast<std::int64_t>(mechanical_.interval_id);
+    identity["generation"] = static_cast<std::int64_t>(mechanical_.generation);
+    identity["physics_step"] = static_cast<std::int64_t>(mechanical_.physics_step + (prepared ? 1U : 0U));
+    identity["segment_index"] = static_cast<std::int64_t>(mechanical_.completed_segments);
+    identity["segment_count"] = static_cast<std::int64_t>(mechanical_.segment_count);
+    identity["interval_delta"] = mechanical_.interval_delta;
+    identity["segment_delta"] = prepared ? mechanical_.prepared_delta : 0.0;
+    return identity;
+}
+
+Dictionary CyberNativeCellWorld::mechanical_readback() const {
+    Dictionary out;
+    out["native_instance_id"] = static_cast<std::int64_t>(get_instance_id());
+    out["native_generation"] = static_cast<std::int64_t>(liquid_policy_session_generation_);
+    out["native_tick"] = get_tick_index();
+    out["revision"] = static_cast<std::int64_t>(revision_);
+    out["world_healthy"] = world_ && !world_->has_failed();
+    out["shard_session"] = 0;
+    out["world_incarnation"] = 0;
+    out["material_revision"] = 0;
+    out["object_shard_attached"] = shard_owner();
+    out["geometry_pending"] = false;
+    out["promotion_pending"] = false;
+    Array cohort;
+    if (shard_owner()) {
+        const auto proof = shard_lab_->coordinator_->m4_owner_readback();
+        out["shard_session"] = static_cast<std::int64_t>(proof.session);
+        out["world_incarnation"] = static_cast<std::int64_t>(proof.world_incarnation);
+        out["material_revision"] = static_cast<std::int64_t>(shard_lab_->coordinator_->world_material_revision());
+        out["promotion_pending"] = proof.promotion_pending;
+        out["world_healthy"] = !proof.quarantined && !shard_quarantined_ && !proof.truncated &&
+            proof.world_available && world_ && !world_->has_failed();
+        bool geometry_pending = false;
+        for (std::size_t index = 0; index < proof.copied_count; ++index) {
+            const auto& body = proof.bodies[index];
+            geometry_pending = geometry_pending || body.geometry_pending;
+            if (!body.has_body) continue;
+            const auto& pose = body.pose;
+            Dictionary row;
+            row["session"] = static_cast<std::int64_t>(body.shard.session);
+            row["id"] = static_cast<std::int64_t>(body.shard.id);
+            row["generation"] = static_cast<std::int64_t>(body.shard.generation);
+            row["body_generation"] = static_cast<std::int64_t>(body.body_generation);
+            row["geometry_revision"] = static_cast<std::int64_t>(pose.geometry_revision);
+            row["pose_serial"] = static_cast<std::int64_t>(pose.pose_serial);
+            row["x"] = pose.x; row["y"] = pose.y; row["rotation"] = pose.rotation;
+            row["vx"] = pose.vx; row["vy"] = pose.vy; row["angular_velocity"] = pose.angular_velocity;
+            row["sleeping"] = pose.sleeping;
+            cohort.push_back(row);
+        }
+        out["geometry_pending"] = geometry_pending;
+    }
+    out["cohort"] = cohort;
+    out["active_bodies"] = cohort.size();
+    std::int64_t immutable_bodies = 0;
+    for (std::size_t id = 1; id <= current_body_high_water_; ++id)
+        if (current_bodies_[id].valid) ++immutable_bodies;
+    out["immutable_proxies"] = immutable_bodies;
+    return out;
+}
+
+Dictionary CyberNativeCellWorld::mechanical_interval_status(bool include_readback) const {
+    Dictionary out;
+    if (!mechanical_owner()) { out["ok"] = false; out["reason"] = "native_owner_thread"; return out; }
+    const char* phase = "idle";
+    switch (mechanical_.phase) {
+    case MechanicalPhase::Idle: break;
+    case MechanicalPhase::Ready: phase = "ready"; break;
+    case MechanicalPhase::Prepared: phase = "prepared"; break;
+    case MechanicalPhase::AwaitingNativeTick: phase = "awaiting_native_tick"; break;
+    case MechanicalPhase::Complete: phase = "complete"; break;
+    case MechanicalPhase::Cancelled: phase = "cancelled"; break;
+    case MechanicalPhase::Partial: phase = "partial_retired"; break;
+    case MechanicalPhase::Held: phase = "held"; break;
+    case MechanicalPhase::Retired: phase = "retired"; break;
+    }
+    out["schema"] = "cybersand-native-mechanical-interval-v1";
+    out["phase"] = phase;
+    out["owner_bound"] = mechanical_.bound;
+    out["identity"] = mechanical_identity(mechanical_.phase == MechanicalPhase::Prepared);
+    out["native_tick"] = get_tick_index();
+    out["native_tick_before"] = static_cast<std::int64_t>(mechanical_.native_tick);
+    out["physics_step"] = static_cast<std::int64_t>(mechanical_.physics_step);
+    out["completed_segments"] = static_cast<std::int64_t>(mechanical_.completed_segments);
+    out["segment_count"] = static_cast<std::int64_t>(mechanical_.segment_count);
+    out["interval_delta"] = mechanical_.interval_delta;
+    out["segment_delta"] = mechanical_.prepared_delta;
+    out["consumed_delta"] = mechanical_.consumed_delta;
+    out["material_effects_committed"] = mechanical_.material_effects_committed || mechanical_material_changed();
+    out["material_frontier_recorded"] = mechanical_.material_frontier_recorded;
+    out["native_revision_before"] = static_cast<std::int64_t>(mechanical_.initial_revision);
+    out["native_material_revision_before"] = static_cast<std::int64_t>(mechanical_.initial_material_revision);
+    out["owned_material_domains_before"] = static_cast<std::int64_t>(mechanical_.initial_material_owner_count);
+    out["occupancy_committed"] = mechanical_.occupancy_committed;
+    out["prepared_native_operations"] = 0; // Preparation only acquires an owner-local boundary.
+    out["committed_native_operations"] = static_cast<std::int64_t>(mechanical_.committed_native_operations);
+    out["native_tick_completed"] = mechanical_.phase == MechanicalPhase::Complete;
+    out["fault"] = mechanical_.fault;
+    // Internal scalar-frontier checks do not consume a second cohort export.
+    // Authoritative commit still takes its own independent fresh readback.
+    // Adverse held/partial/retired states always retain complete diagnostics.
+    if (include_readback || mechanical_.phase == MechanicalPhase::Held ||
+        mechanical_.phase == MechanicalPhase::Partial || mechanical_.phase == MechanicalPhase::Retired)
+        out["readback"] = mechanical_readback();
+    else out["observation_scope"] = "native-interval-frontier";
+    return out;
+}
+
+Dictionary CyberNativeCellWorld::mechanical_result(bool accepted, const char* reason) const {
+    auto out = mechanical_interval_status();
+    out["ok"] = accepted;
+    out["accepted"] = accepted;
+    out["reason"] = reason;
+    return out;
+}
+
+Dictionary CyberNativeCellWorld::mechanical_hold(const char* reason) {
+    mechanical_.phase = MechanicalPhase::Held;
+    mechanical_.fault = reason;
+    return mechanical_result(false, reason);
+}
+
+Dictionary CyberNativeCellWorld::mechanical_owner_bind(const Dictionary& request) {
+    using namespace mechanical_interval_detail;
+    std::uint64_t generation{};
+    if (!mechanical_owner() || !exact_keys(request, {"generation"}) ||
+        !integer(request, "generation", generation, true))
+        return mechanical_result(false, "native_owner_identity");
+    if (!world_ || world_->has_failed() || world_->is_tick_in_progress() || mechanical_.bound ||
+        (mechanical_.phase != MechanicalPhase::Idle && mechanical_.phase != MechanicalPhase::Retired))
+        return mechanical_result(false, "native_owner_already_bound_or_retired");
+    const auto sequence = mechanical_.lease_sequence;
+    mechanical_ = {};
+    mechanical_.lease_sequence = sequence;
+    mechanical_.owner = std::this_thread::get_id();
+    mechanical_.bound = true;
+    mechanical_.generation = generation;
+    mechanical_.native_generation = liquid_policy_session_generation_;
+    mechanical_.native_tick = world_->completed_tick_index();
+    return mechanical_result(true, "native_owner_bound");
+}
+
+Dictionary CyberNativeCellWorld::mechanical_owner_retire(const Dictionary& request) {
+    if (!mechanical_owner()) return mechanical_result(false,"native_owner_thread");
+    const bool split_disposal=object_shard_m5_&&object_shard_m5_->micro_split.pending()&&
+        object_shard_m5_->micro_split.disposal_requested&&!object_shard_m5_->micro_retirement.pending()&&
+        !object_shard_m5_->native_edit.pending&&!object_shard_m5_->continuing_geometry.pending&&
+        (object_shard_m5_->phase==ObjectShardM5State::Phase::Idle||
+         object_shard_m5_->phase==ObjectShardM5State::Phase::Complete||
+         object_shard_m5_->phase==ObjectShardM5State::Phase::Cancelled);
+    if (object_shard_m5_ && object_shard_m5_->pending() && !split_disposal)
+        return mechanical_result(false, "m5_pending_custody_requires_live_owner");
+    using namespace mechanical_interval_detail;
+    std::uint64_t generation{};
+    if (!mechanical_owner() || !exact_keys(request, {"generation"}) ||
+        !integer(request, "generation", generation, true) || !mechanical_.bound ||
+        generation != mechanical_.generation || liquid_policy_session_generation_ != mechanical_.native_generation)
+        return mechanical_result(false, "native_owner_identity");
+    // The admitted compact body has no scene node. Retire this exact stored
+    // resource here, on its actual owner, before permitting whole-World disposal.
+    // The Registry inventory remains authoritative until that explicit disposal;
+    // this is not deposition or natural material retirement.
+    if (shard_owner() && shard_lab_->coordinator_->microfragment_active()) {
+        if (!Thread::is_main_thread() || !object_shard_m5_)
+            return mechanical_result(false, "m5_micro_retirement_owner_required");
+        auto& state=*object_shard_m5_;
+        if (!state.micro_resources_retired()) {
+            auto* server=PhysicsServer2D::get_singleton();
+            if(!server)return mechanical_result(false,"m5_micro_retirement_server_required");
+            const auto slots=shard_lab_->coordinator_->registry().microfragments();
+            // Validate the complete roster before the first irreversible free.
+            for(std::size_t slot=0;slot<slots.size();++slot)if(slots[slot].active) {
+                const auto& stored=state.micro_resources[slot];
+                if(!stored.resource.is_valid()||
+                    stored.resource.get_id()!=slots[slot].observation.resource.resource_id||
+                    stored.transaction!=slots[slot].observation.transaction||
+                    stored.destination_generation!=slots[slot].observation.resource.destination_generation)
+                    return mechanical_result(false,"m5_micro_retirement_resource_required");
+            }
+            std::array<std::uint64_t,cybersand::object_shard::kMicrofragmentSlots> seen{};
+            std::size_t seen_count=0;
+            for(std::size_t slot=0;slot<slots.size();++slot) {
+                const auto& stored=state.micro_resources[slot];if(!stored.resource.is_valid())continue;
+                for(std::size_t at=0;at<seen_count;++at)if(seen[at]==stored.resource.get_id())
+                    return mechanical_result(false,"m5_micro_retirement_duplicate_resource");
+                seen[seen_count++]=stored.resource.get_id();
+                if(slots[slot].active)continue;
+                const auto& split=state.micro_split;bool attributed=false;
+                if(split_disposal) {
+                    attributed=slot==split.source_slot&&stored.resource.get_id()==split.source.resource.resource_id&&
+                        stored.transaction==split.source.transaction&&stored.destination_generation==split.source.resource.destination_generation;
+                    for(std::size_t child=0;child<2;++child)if(split.reserved[child]) {
+                        const auto& reserved=split.children[child].reservation;
+                        if(slot==reserved.micro_slot&&stored.transaction==reserved.transaction&&
+                            stored.destination_generation==reserved.generation)attributed=true;
+                    }
+                }
+                if(!attributed||server->body_get_object_instance_id(stored.resource)!=0||
+                    (server->body_get_space(stored.resource).is_valid()&&server->body_get_space(stored.resource)!=state.space))
+                    return mechanical_result(false,"m5_micro_retirement_unattributed_held_resource");
+            }
+            Array rows;
+            for(std::size_t slot=0;slot<slots.size();++slot) {
+                auto& prior=state.micro_resources[slot];
+                if(!prior.resource.is_valid()&&bool(prior.retirement.get("body_freed",false))) {
+                    rows.push_back(prior.retirement.duplicate(true));continue;
+                }
+                if(!prior.resource.is_valid())continue;
+                auto& stored=state.micro_resources[slot];Dictionary retired;
+                retired["slot"]=int(slot);
+                retired["transaction"]=String::utf8(std::to_string(stored.transaction).c_str());
+                retired["destination_generation"]=String::utf8(std::to_string(stored.destination_generation).c_str());
+                retired["resource_id"]=String::utf8(std::to_string(stored.resource.get_id()).c_str());
+                retired["space_id"]=String::utf8(std::to_string(server->body_get_space(stored.resource).get_id()).c_str());
+                retired["owner_generation"]=String::utf8(std::to_string(mechanical_.generation).c_str());
+                retired["completed_tick"]=String::utf8(std::to_string(world_->completed_tick_index()).c_str());
+                retired["shape_count"]=server->body_get_shape_count(stored.resource);
+                retired["material_slot_active_at_disposal"]=slots[slot].active;
+                if(split_disposal)retired["split_transaction"]=String::utf8(std::to_string(state.micro_split.transaction).c_str());
+                retired["body_freed"]=false;retired["scope"]="explicit_whole_owner_disposal";
+                retired["natural_material_retirement"]=false;stored.retirement=retired;rows.push_back(retired);
+                server->free_rid(stored.resource);stored.resource=RID();retired["body_freed"]=true;
+            }
+            if(rows.is_empty())return mechanical_result(false,"m5_micro_retirement_roster_missing");
+            // The first receipt remains a compatibility view; every resource
+            // has its own retained identity in the complete receipt cohort.
+            state.micro_resource_retirement=Dictionary(rows[0]).duplicate(true);
+            state.micro_resource_retirement["resources"]=rows;
+            state.micro_resource_retirement["all_bodies_freed"]=true;
+        }
+    }
+    if(split_disposal) {
+        // Raw RIDs are absent, but pooled references and full scene bodies may
+        // still exist. Keep native reset fenced until their actual closure is
+        // acknowledged by the same bound split helper and owner.
+        object_shard_m5_->micro_split.phase=ObjectShardM5State::MicroSplit::Phase::ResourcesDisposed;
+        object_shard_m5_->micro_resource_retirement["split_material_disposal"]="only upon explicit World replacement; Registry custody retained";
+    }
+    // The material/consumed-time ledger survives mechanical resource retirement.
+    // Reconstructing another solver from these values is not solver rollback.
+    mechanical_.material_effects_committed = mechanical_.material_effects_committed || mechanical_material_changed();
+    mechanical_.phase = MechanicalPhase::Held;
+    mechanical_.fault = "native_owner_retired_requires_world_replacement";
+    auto result=mechanical_result(true, "native_owner_retired");
+    if(object_shard_m5_&&!object_shard_m5_->micro_resource_retirement.is_empty())
+        result["m5_micro_resource_retirement"]=object_shard_m5_->micro_resource_retirement.duplicate(true);
+    return result;
+}
+
+Dictionary CyberNativeCellWorld::mechanical_interval_begin(const Dictionary& request) {
+    if (object_shard_m5_ && object_shard_m5_->pending())
+        return mechanical_result(false, "m5_transfer_pending");
+    using namespace mechanical_interval_detail;
+    if (!mechanical_owner()) return mechanical_result(false, "native_owner_thread");
+    if (!world_ || world_->has_failed() || world_->is_tick_in_progress())
+        return mechanical_result(false, "native_world_unavailable");
+    if (mechanical_.phase != MechanicalPhase::Idle && mechanical_.phase != MechanicalPhase::Complete &&
+        mechanical_.phase != MechanicalPhase::Cancelled && mechanical_.phase != MechanicalPhase::Retired)
+        return mechanical_result(false, "native_interval_active");
+    if (!exact_keys(request, {"generation", "physics_step", "interval_id", "interval_delta", "segment_count"}))
+        return mechanical_result(false, "native_interval_schema");
+    std::uint64_t generation{}, step{}, interval{}, count{};
+    if (!integer(request, "generation", generation, true) || !integer(request, "physics_step", step) ||
+        !integer(request, "interval_id", interval, true) || !integer(request, "segment_count", count, true) ||
+        count > 16 || step > maximum_identity - count ||
+        (request["interval_delta"].get_type() != Variant::FLOAT && request["interval_delta"].get_type() != Variant::INT))
+        return mechanical_result(false, "native_interval_identity");
+    if (!mechanical_.bound || generation != mechanical_.generation ||
+        liquid_policy_session_generation_ != mechanical_.native_generation)
+        return mechanical_result(false, "native_owner_binding");
+    const double delta = request["interval_delta"];
+    if (!std::isfinite(delta) || std::abs(delta - semantic_delta) > 1e-12)
+        return mechanical_result(false, "native_interval_duration");
+    const bool same_world = liquid_policy_session_generation_ == mechanical_.native_generation;
+    const bool same_owner = generation == mechanical_.generation && same_world;
+    if ((same_world && generation < mechanical_.generation) ||
+        interval != (same_owner ? mechanical_.interval_id + 1U : 1U) ||
+        mechanical_.lease_sequence == maximum_identity)
+        return mechanical_result(false, "native_interval_sequence");
+    const auto proof = mechanical_readback();
+    if (!proof.get("world_healthy", false) || proof.get("geometry_pending", false) || proof.get("promotion_pending", false))
+        return mechanical_result(false, "native_roster_pending");
+    const auto sequence = mechanical_.lease_sequence + 1U;
+    mechanical_ = {};
+    mechanical_.bound = true;
+    mechanical_.owner = std::this_thread::get_id();
+    mechanical_.phase = MechanicalPhase::Ready;
+    mechanical_.lease_sequence = mechanical_.native_lease = sequence;
+    mechanical_.interval_id = interval;
+    mechanical_.generation = generation;
+    mechanical_.native_generation = liquid_policy_session_generation_;
+    mechanical_.native_tick = world_->completed_tick_index();
+    mechanical_.shard_session = static_cast<std::int64_t>(proof["shard_session"]);
+    mechanical_.world_incarnation = static_cast<std::int64_t>(proof["world_incarnation"]);
+    mechanical_.initial_physics_step = mechanical_.physics_step = step;
+    mechanical_.segment_count = static_cast<std::uint32_t>(count);
+    mechanical_.interval_delta = delta;
+    if (!mechanical_capture_material_frontier()) return mechanical_hold("native_material_frontier_capacity");
+    return mechanical_result(true, "native_interval_admitted");
+}
+
+Dictionary CyberNativeCellWorld::mechanical_segment_prepare(const Dictionary& request) {
+    using namespace mechanical_interval_detail;
+    if (!exact_keys(request, {"native_lease", "interval_id", "generation", "physics_step", "segment_index"}) ||
+        !mechanical_base_matches(request)) return mechanical_result(false, "native_segment_identity");
+    if (mechanical_.phase != MechanicalPhase::Ready) return mechanical_result(false, "native_segment_not_ready");
+    if (!mechanical_world_matches()) return mechanical_hold("native_world_changed");
+    std::uint64_t step{}, segment{};
+    if (!integer(request, "physics_step", step, true) || !integer(request, "segment_index", segment) ||
+        step != mechanical_.physics_step + 1U || segment != mechanical_.completed_segments ||
+        segment >= mechanical_.segment_count) return mechanical_result(false, "native_segment_order");
+    const auto proof = mechanical_readback();
+    if (!proof.get("world_healthy", false) || proof.get("geometry_pending", false) || proof.get("promotion_pending", false))
+        return mechanical_result(false, "native_roster_pending");
+    mechanical_.material_effects_committed = mechanical_.material_effects_committed || mechanical_material_changed();
+    mechanical_.prepared_revision = revision_;
+    mechanical_.prepared_material_revision = static_cast<std::int64_t>(proof["material_revision"]);
+    // mechanical_readback constructed this detached cohort for this private
+    // call. Retain it until commit; no public response exposes this Array.
+    mechanical_.prepared_cohort = Array(proof["cohort"]);
+    mechanical_.prepared_delta = segment + 1U == mechanical_.segment_count
+        ? mechanical_.interval_delta - mechanical_.consumed_delta
+        : mechanical_.interval_delta / static_cast<double>(mechanical_.segment_count);
+    mechanical_.phase = MechanicalPhase::Prepared;
+    return mechanical_result(true, "native_segment_prepared");
+}
+
+Dictionary CyberNativeCellWorld::mechanical_segment_commit(const Dictionary& identity,
+        const Array& poses, const Dictionary& sample) try {
+    using namespace mechanical_interval_detail;
+    if (!mechanical_owner() || mechanical_.phase != MechanicalPhase::Prepared ||
+        !same_dictionary(identity, mechanical_identity(true)))
+        return mechanical_result(false, "native_segment_identity");
+    // The real mechanical owner invokes this only after its solver invocation.
+    // Even a refused native application cannot undo that physical time.
+    mechanical_.consumed_delta += mechanical_.prepared_delta;
+    ++mechanical_.physics_step;
+    if (!mechanical_world_matches()) return mechanical_hold("native_world_changed_after_mechanics");
+    const auto before = mechanical_readback();
+    if (revision_ != mechanical_.prepared_revision ||
+        static_cast<std::uint64_t>(static_cast<std::int64_t>(before["material_revision"])) != mechanical_.prepared_material_revision ||
+        Array(before["cohort"]) != mechanical_.prepared_cohort)
+        return mechanical_hold("native_prepared_frontier_changed");
+    if (poses.size() > static_cast<std::int64_t>(cybersand::object_shard::OwnerReadback::kBodySlots))
+        return mechanical_hold("native_pose_capacity");
+    Dictionary native_result;
+    mechanical_.internal_operation = true;
+    if (!sample.is_empty()) {
+        std::uint64_t session{}, epoch{};
+        if (!exact_keys(sample, {"states", "geometry", "bodies", "session", "epoch"}) ||
+            sample["states"].get_type() != Variant::PACKED_FLOAT64_ARRAY ||
+            sample["geometry"].get_type() != Variant::PACKED_FLOAT64_ARRAY ||
+            sample["bodies"].get_type() != Variant::ARRAY ||
+            !integer(sample, "session", session, true) || !integer(sample, "epoch", epoch, true)) {
+            mechanical_.internal_operation = false;
+            return mechanical_hold("native_workbench_sample_schema");
+        }
+        const bool installed = prepare_workbench_coupling(sample["states"], sample["geometry"], sample["bodies"],
+            static_cast<std::int64_t>(session), static_cast<std::int64_t>(epoch), false);
+        if (!installed) {
+            mechanical_.internal_operation = false;
+            return mechanical_hold("native_workbench_sample_refused");
+        }
+        mechanical_.occupancy_committed = true;
+        ++mechanical_.committed_native_operations;
+    } else if (static_cast<std::int64_t>(before["immutable_proxies"]) != 0) {
+        mechanical_.internal_operation = false;
+        return mechanical_hold("native_workbench_sample_required");
+    }
+    if (shard_owner()) {
+        native_result = shard_lab_->coordinator_->microfragment_active()
+            ? object_shard_m5_accept_motion(poses) : object_shard_accept_motion(poses);
+        mechanical_.internal_operation = false;
+        const auto material_after = shard_lab_->coordinator_->world_material_revision();
+        mechanical_.material_effects_committed = mechanical_.material_effects_committed ||
+            material_after != mechanical_.prepared_material_revision;
+        if (!native_result.get("ok", false) || !native_result.get("applied", false) ||
+            !native_result.get("pose_echo_complete", false) ||
+            static_cast<std::int64_t>(native_result.get("semantic_tick", -1)) != static_cast<std::int64_t>(mechanical_.native_tick)) {
+            auto failed = mechanical_hold("native_material_motion_refused");
+            failed["native_result"] = native_result.duplicate(true);
+            return failed;
+        }
+        mechanical_.occupancy_committed = true;
+        ++mechanical_.committed_native_operations;
+    } else {
+        mechanical_.internal_operation = false;
+        if (!poses.is_empty()) return mechanical_hold("native_coherent_roster_unattached");
+        // An empty native population still commits its actual empty occupancy
+        // boundary. No synthetic body or material acknowledgement is inserted.
+        if (sample.is_empty()) {
+            world_->clear_transient_obstacles();
+            mechanical_.occupancy_committed = true;
+            ++mechanical_.committed_native_operations;
+        }
+        native_result["ok"] = true;
+        native_result["applied"] = true;
+        native_result["semantic_tick"] = get_tick_index();
+        native_result["operation"] = sample.is_empty() ? "empty_native_occupancy" : "workbench_occupancy";
+    }
+    ++mechanical_.completed_segments;
+    mechanical_.phase = mechanical_.completed_segments == mechanical_.segment_count
+        ? MechanicalPhase::AwaitingNativeTick : MechanicalPhase::Ready;
+    auto result = mechanical_result(true, "native_segment_committed");
+    result["identity"] = identity.duplicate(true);
+    // The completed native receipt is a fresh value, with no stored authority
+    // behind its arrays. Transfer it into this fresh response without copying
+    // the complete pose echo a second time. Caller identity remains detached.
+    result["native_result"] = native_result;
+    return result;
+} catch (const std::exception& error) {
+    mechanical_.internal_operation = false;
+    record_native_failure("native mechanical segment commit", error.what());
+    return mechanical_hold("native_segment_exception");
+} catch (...) {
+    mechanical_.internal_operation = false;
+    record_native_failure("native mechanical segment commit", "unknown native exception");
+    return mechanical_hold("native_segment_exception");
+}
+
+Dictionary CyberNativeCellWorld::mechanical_interval_complete(const Dictionary& request) {
+    using namespace mechanical_interval_detail;
+    if (!exact_keys(request, {"native_lease", "interval_id", "generation"}) || !mechanical_base_matches(request))
+        return mechanical_result(false, "native_completion_identity");
+    if (mechanical_.phase != MechanicalPhase::AwaitingNativeTick ||
+        mechanical_.completed_segments != mechanical_.segment_count ||
+        std::abs(mechanical_.consumed_delta - mechanical_.interval_delta) > 1e-12)
+        return mechanical_result(false, "native_completion_not_due");
+    if (!mechanical_world_matches()) return mechanical_hold("native_world_changed_before_tick");
+    mechanical_.committing_tick = true;
+    const bool advanced = simulation_tick();
+    mechanical_.committing_tick = false;
+    if (!advanced || get_tick_index() != static_cast<std::int64_t>(mechanical_.native_tick + 1U))
+        return mechanical_hold("native_semantic_completion_failed");
+    ++mechanical_.committed_native_operations;
+    mechanical_.material_effects_committed = mechanical_.material_effects_committed ||
+        revision_ != mechanical_.prepared_revision;
+    mechanical_.phase = MechanicalPhase::Complete;
+    return mechanical_result(true, "native_interval_completed");
+}
+
+Dictionary CyberNativeCellWorld::mechanical_interval_cancel(const Dictionary& request) {
+    using namespace mechanical_interval_detail;
+    if (!exact_keys(request, {"native_lease", "interval_id", "generation"}) || !mechanical_base_matches(request))
+        return mechanical_result(false, "native_cancellation_identity");
+    if (mechanical_.phase != MechanicalPhase::Ready && mechanical_.phase != MechanicalPhase::Prepared)
+        return mechanical_result(false, "native_cancellation_not_due");
+    if (!mechanical_world_matches()) return mechanical_hold("native_world_changed_before_cancellation");
+    mechanical_.material_effects_committed = mechanical_.material_effects_committed || mechanical_material_changed();
+    if (mechanical_.consumed_delta > 0.0 || mechanical_.material_effects_committed || mechanical_.occupancy_committed) {
+        mechanical_.phase = MechanicalPhase::Partial;
+        mechanical_.fault = "partial_interval_requires_world_replacement";
+        auto result = mechanical_result(true, "native_unconsumed_remainder_cancelled");
+        result["partial"] = true;
+        result["rollback_performed"] = false;
+        return result;
+    }
+    mechanical_.phase = MechanicalPhase::Cancelled;
+    auto result = mechanical_result(true, "native_interval_cancelled_unconsumed");
+    result["partial"] = false;
+    result["rollback_performed"] = false;
+    return result;
+}

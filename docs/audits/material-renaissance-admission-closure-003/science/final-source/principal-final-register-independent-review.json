@@ -1,0 +1,126 @@
+{
+  "blocking_scientific_wording_corrections": [],
+  "canonical_owner_proposal_changed": false,
+  "historical_rows_verified": 45,
+  "inputs": {
+    "INTEGRATION-HANDOVER.md": {
+      "bytes": 15812,
+      "sha256": "3b3568f9b6e2f747c06091bf89319e6b5a7c03d93f3e6a6f06a01895ff7f3814"
+    },
+    "README.md": {
+      "bytes": 7849,
+      "sha256": "fb4953428cea018271b7b19c8ecf7ceacbaf044c4b555276fcfa161b8269379b"
+    },
+    "final-qualification-register.json": {
+      "bytes": 184674,
+      "sha256": "720a591afdfc25639c4c19fd870eac8f3458b78454b8d4ead7993633e2badd4c"
+    },
+    "historical-admission-register.json": {
+      "bytes": 65037,
+      "sha256": "17d0a3b0e697f7f0fce492d096761ed236e2ccb04b2153a97fc3bc7bd1aec5fd"
+    },
+    "owner-adjudication-proposal.json": {
+      "bytes": 1208,
+      "sha256": "c2624d0858b11bab068e3a9cd144c0a82772087935c42f3a6d7905337335104c"
+    },
+    "qualification/blocker-review-descriptors.json": {
+      "bytes": 9285,
+      "sha256": "baaab4ab5dae6955adc51583fef264dc77204b213014e5a762ec5f8430d0e36f"
+    },
+    "qualification/build_review_register.py": {
+      "bytes": 8874,
+      "sha256": "fed22789faa32fd81f99cf8602292aa11b9ff7d84aa1f3104af6c951eec50872"
+    },
+    "qualification/principal-execution-register-final.json": {
+      "bytes": 45030,
+      "sha256": "f56dd52be6dfd7585a62f093eec9feab0c04adc72bd4cfdd53fa0f036302c34d"
+    },
+    "qualification/principal-snapshot-final.json": {
+      "bytes": 150129,
+      "sha256": "ebe842e1dd3d9e41e3826c5725ce72129a08369cfc8b0d4e1739bedf14e8c7de"
+    },
+    "qualification/reviewed-findings-final.json": {
+      "bytes": 20514,
+      "sha256": "fdc2fc7ffb9cb74db768d6a88a1c75fb2de592c5ca7fc40d00e69390cfbeac85"
+    },
+    "science/actual-windows-packages/independent-peer-review.json": {
+      "bytes": 152159,
+      "sha256": "af58dbf8bfd3b9ae842c8c23bf3db0b474fcc8d59862678c4332f4d863b0af02"
+    },
+    "science/final-source/owner-adjudication-proposal.json": {
+      "bytes": 26669,
+      "sha256": "a2066f06cdf4fa776a2d82acc391d62c53dfd559b9efd77d61356003fa4b816a"
+    }
+  },
+  "mandatory_blockers": [
+    "botanical-original-costs",
+    "matched-botanical-forest-8192x1024",
+    "ordinary-material-tail",
+    "original-early-cut-rest-precondition",
+    "final-runtime-lfs-publication"
+  ],
+  "method": [
+    "Independently reran the retained audit builder against exact frozen581 source; both final closure and bare execution registers are byte-identical.",
+    "Independently compared every one of45 identities, original whole-row objects and all37 mandatory flags against the original cb635 register bytes.",
+    "Recomputed status counts and all five mandatory blockers; verified all seven historical blockers remain embedded.",
+    "Reread the three science closure descriptors and complete bound evidence identities, exact unchanged proposal and actual graphical peer report."
+  ],
+  "new_scientific_or_native_runs": 0,
+  "physical_owner_acceptance": false,
+  "principal_source": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "principal_tree": "ded21457c3c6dbdee19a1c0c52032825272bafb5",
+  "publisher_action_performed": false,
+  "reviewer_lane": "botanical_science",
+  "schema": "cybersand.material-closure-003.final-register-science-peer-review.v1",
+  "scientific_findings": {
+    "actual_independent_windows_graphical_cut": {
+      "cut_tick": 33037,
+      "occupied_erased_sites": 2005,
+      "recovered_flora": 58232,
+      "response_steps": 723
+    },
+    "coincident_occupancy_is_not_same_tick_state_parity": true,
+    "full_one_two_worker_ratio_unestablished": true,
+    "functional_and_old_source_long_budget_evidence_separate": true,
+    "historical_zero_statements_preserved_and_raw_attribution_unresolved": true,
+    "largest_censored_control_worker_groups": [
+      1,
+      2
+    ],
+    "largest_completed_control_worker_groups": [
+      4,
+      6
+    ],
+    "largest_final_matched_host": "Intel6975P-C,4logicalCPUs",
+    "m1_guard_valid_at_inception": true,
+    "m2_first_zero_work_tick": 8294,
+    "native_late_cut": {
+      "cut_before_tick": 32768,
+      "endpoint_tick": 49152,
+      "final_flora": 58227,
+      "occupied_erased_sites": 2005
+    },
+    "original_post_mutation_updates": 8193,
+    "owner_review_required_for_predicate_and_horizon": true,
+    "proposed_cut_before_tick": 8550,
+    "proposed_post_mutation_updates": 7835,
+    "recovery_updates_removed": 358,
+    "whole_forest_regeneration_and_reconciled_birth_ledger_not_established": true
+  },
+  "scope_note": "The three scientific failures still require explicit owner adjudication; this review grants no waiver of them or the independently failed AMD tail. Final package-status prose is being updated separately from the reviewed scientific contract.",
+  "status": "passed",
+  "status_counts": {
+    "failed": 4,
+    "incomplete": 3,
+    "invalid": 1,
+    "passed": 34,
+    "skipped": 1,
+    "unsupported": 2
+  },
+  "three_science_failures_preserved": [
+    "botanical-original-costs",
+    "original-early-cut-rest-precondition",
+    "matched-botanical-forest-8192x1024"
+  ],
+  "unchanged_mandatory_scopes": 37
+}

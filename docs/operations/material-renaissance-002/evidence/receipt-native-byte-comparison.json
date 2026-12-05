@@ -1,0 +1,20 @@
+{
+  "independent_complete_bytes": "PASS",
+  "limits": "Linux source qualification only. Four physical hashes are measured native facts; byte encoding is independently assembled. Original2026-10 and #813 archive artifacts remain frozen; both stale policy requests refuse.",
+  "native_assertions": 88,
+  "native_vector_count": 7,
+  "probe_main_sha256": "fa263192b4af069968c5d223e4d07db0db1706f4cb5ac3bbfa737d8eb1c39bcd",
+  "receipt_test_binary_sha256": "ba9d9237850f104e6a5f4f5a8dffd6748f3e6387a1b619dd49815c8dc0102231",
+  "status": "PASS",
+  "stdout": "controlled_native_scope e33b9410f292a9b2e2858fc8d080709a229cf1375396aa0e49b9e554f9978e59 physical=9384576763624273445 payload=613436ef3f0806009c1ff29628f5aea3fe22f4d87bc0b60935a94d76fbc66da3\nexploratory 2dab15461e14ccf6b0a3ccd7576a8d6d0e341daf48ea48bc2727f0f6380f8968 physical=9384576763624273445 payload=613436ef3f0806009c1ff29628f5aea3fe22f4d87bc0b60935a94d76fbc66da3\ncaller_claims a1285fd2f80d9433bbc8328c9776bc8fb6718208d0cb388fd07276b21932e003 physical=9384576763624273445 payload=613436ef3f0806009c1ff29628f5aea3fe22f4d87bc0b60935a94d76fbc66da3\nselected_region 1637bae7dc1d563928785e847e92b0437534c63278f8f72b19fa0692a2f305fb physical=15618307262190297306 payload=613436ef3f0806009c1ff29628f5aea3fe22f4d87bc0b60935a94d76fbc66da3\npressure_state_extension bbc953aa4d22b0e71fe24e815fa523162399b20d6652b1f162145536c86c6462 physical=8973545096021508751 payload=613436ef3f0806009c1ff29628f5aea3fe22f4d87bc0b60935a94d76fbc66da3\nnormalized_bound 43c804a5ecceafbbac642013746be571af029f97940d5243b46b590ae59755db physical=10402616346237542173 payload=8be69a6007281ba5974faad280f58c7480ad1960758e233e9c1ea06314e28d1c\nrefused_attempt 304d8cdd4cb0273a0197102422340b44b9090d320a4586d8f71f077e7475f893 physical=9384576763624273445 payload=613436ef3f0806009c1ff29628f5aea3fe22f4d87bc0b60935a94d76fbc66da3\n88 receipt assertions passed; host fields remain explicitly qualified\n",
+  "test_source_sha256": "e53fa5fb2f0cbe21329cbb39650effac1772aae002cb1a1639339ba969efb8d3",
+  "vector_sha256": {
+    "caller_claims.bin": "a1285fd2f80d9433bbc8328c9776bc8fb6718208d0cb388fd07276b21932e003",
+    "controlled_native_scope.bin": "e33b9410f292a9b2e2858fc8d080709a229cf1375396aa0e49b9e554f9978e59",
+    "exploratory.bin": "2dab15461e14ccf6b0a3ccd7576a8d6d0e341daf48ea48bc2727f0f6380f8968",
+    "normalized_bound.bin": "43c804a5ecceafbbac642013746be571af029f97940d5243b46b590ae59755db",
+    "pressure_state_extension.bin": "bbc953aa4d22b0e71fe24e815fa523162399b20d6652b1f162145536c86c6462",
+    "refused_attempt.bin": "304d8cdd4cb0273a0197102422340b44b9090d320a4586d8f71f077e7475f893",
+    "selected_region.bin": "1637bae7dc1d563928785e847e92b0437534c63278f8f72b19fa0692a2f305fb"
+  }
+}

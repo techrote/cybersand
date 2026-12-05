@@ -36,6 +36,7 @@ var controls := {}
 var prior_members := {}
 var prior_actors := {}
 var phase_members := {}
+var pause_transition := {}
 
 
 func _initialize() -> void:
@@ -264,6 +265,28 @@ func observe(label: String, msec: int) -> void:
 		failures.append(label + ": failed to stabilize all paused members")
 
 
+func pause_guard_observation() -> Dictionary:
+	# Read existing guard values at the original single Pause attempt. No extra
+	# frame, retry, source mutation or changed watchdog is introduced. Worker
+	# state can advance between observations; a passing replay is not a fix.
+	var persistent_refusal := ""
+	if host.has_method("persistent_operation_allowed"):
+		persistent_refusal = str(host.call("persistent_operation_allowed","authoring",{}))
+	return {"elapsed_usec":Time.get_ticks_usec(),"process_frame":Engine.get_process_frames(),
+		"paused":host.paused,"message":ui.message,"applied_empty":ui.applied.is_empty(),
+		"persistent_authoring_refusal":persistent_refusal,
+		"native_failed":host.simulation_worker.has_failed(),"step_pending":ui.step_pending,
+		"pending_install":not host.pending_microscenario_apply.is_empty(),
+		"mechanical_retired":ui._mechanical_owner_retired(),"flatten_pending":ui.is_flatten_pending(),
+		"paint_busy":ui.paint_editor!=null and ui.paint_editor.busy(),
+		"reciprocal_busy":ui.reciprocal_panel!=null and ui.reciprocal_panel.busy(),
+		"frame_error":host._workbench_frame_error,"physical_tick":host.physical_actor_session.tick,
+		"physical_error":host.physical_actor_session.last_error,
+		"terrain_ready":host._physical_terrain_ready,"pending_physical":host._pending_physical_candidate!=null,
+		"published_native_tick":host.latest_snapshot.tick_index if host.latest_snapshot!=null else -1,
+		"published_native_error":host.latest_snapshot.last_tick_error if host.latest_snapshot!=null else ""}
+
+
 func run() -> void:
 	host = load("res://main.tscn").instantiate()
 	host.set_script(ObservedHost)
@@ -280,12 +303,17 @@ func run() -> void:
 		await observe("paused", 1300)
 		if ui.toggle_pause() and not host.paused:
 			await observe("running", OBSERVATION_MSEC)
-			if ui.toggle_pause() and host.paused: await observe("repaused", 1300)
+			var pause_before := pause_guard_observation()
+			var pause_admitted: bool = ui.toggle_pause()
+			pause_transition = {"before":pause_before,"admitted":pause_admitted,"after":pause_guard_observation()}
+			print("WORKBENCH_PAUSE_TRANSITION ",JSON.stringify(pause_transition))
+			if pause_admitted and host.paused: await observe("repaused", 1300)
 			else: failures.append("Ordinary Pause failed")
 			if failures.is_empty(): await owner_controls()
 			if failures.is_empty(): await failed_owner_control()
 		else: failures.append("Ordinary Play failed")
 	var report := {"passed":failures.is_empty(), "schema":"pubpres-workshop-physical-visibility-v1", "controls":controls, "checks":controls.size(), "failures":failures, "phases":counts,
+		"pause_transition":pause_transition,
 		"actor_loss_examples":examples, "actor_losses_requiring_occlusion_review":unresolved_actor_losses,
 		"scope":"Submitted geometry population. A missing part or material refusal alone does not prove pixel occlusion.", "main_sha256":FileAccess.get_sha256("res://scripts/main.gd"),
 		"selected_owner_readback":{"flight_pacing":host._flight_pacing, "coupling_clock":host.simulation_worker._independent_coupling, "empty_effects":host._check_ambient_sources},

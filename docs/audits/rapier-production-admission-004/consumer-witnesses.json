@@ -1,0 +1,516 @@
+{
+  "schema": "cybersand.rapier-production-admission.consumer-witnesses.v1",
+  "date": "2026-12-03",
+  "classification": "REPRESENTATIVE_MECHANICAL_WITNESSES_PASS; FULL_CONSUMER_INTEGRATION_HOLD",
+  "source": {
+    "schema": "cybersand.consumer-contracts.current-source.v1",
+    "base": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+    "base_tree": "71e439cc1d3389568d8b5eddf1b2ee4d5fc63709",
+    "backend_source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+    "native_source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+    "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "engine_version": "4.7.stable.official.5b4e0cb0f",
+    "backend_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+    "native_sha256": "dc5fefc5be577ea87c5b278fca4dc38c1d144f925266be0dd40f4135fd4493d3",
+    "scope": "Current source-matched engine runtime with scout helper and fixture overlay; representative mechanical witnesses, no full consumer migration or physical owner acceptance"
+  },
+  "donors": {
+    "objectshard_scout": "3cc9cb2ed6a4d0ae7458a91f086da2b388ca6da9",
+    "vehicle_scout": "80901977aa3e60293961b250584b05c232efc9e1"
+  },
+  "overlay": {
+    "godot/tests/test_rapier_vehicle_command_plan.gd": "e58d1b786488a14a68dda03d042dd0e70dba3ade4fdb1f1c923a7eac1b1bcafe",
+    "godot/tests/test_rapier_consumer_boundary.gd": "bed6914d051c2fb6702ae05ee88d7b2e2114ada734da30fae00bc85badf4849a",
+    "godot/qualification/vehicle_physics_scout/vehicle_command_plan.gd": "59f2b462c5529fd0d35adbbba70142e08ac8fb42bbcd09acfcb658c36caf8682"
+  },
+  "current_source_import": {
+    "name": "import",
+    "command": [
+      "/workspace/scratch/836ac08e78f0/Godot_v4.7-stable_linux.x86_64/Godot_v4.7-stable_linux.x86_64",
+      "--headless",
+      "--audio-driver",
+      "Dummy",
+      "--path",
+      "/workspace/scratch/836ac08e78f0/consumer-contracts-current/project",
+      "--editor",
+      "--quit"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "0165a4105668802a03a3a8671cbd87f25d85fe769e99a4862e5f9a34dd616ba0"
+  },
+  "current_source_rows": [
+    {
+      "name": "vehicle",
+      "command": [
+        "/workspace/scratch/836ac08e78f0/Godot_v4.7-stable_linux.x86_64/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/836ac08e78f0/consumer-contracts-current/project",
+        "--script",
+        "res://tests/test_rapier_vehicle_command_plan.gd"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "24477c9f8816b03c58fb6f551b9e62bff0b9d3342f27908caa62dc78c10c5382",
+      "terminal": {
+        "checks": 55,
+        "engine": {
+          "build": "official",
+          "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+          "hex": 263936,
+          "major": 4,
+          "minor": 7,
+          "patch": 0,
+          "status": "stable",
+          "string": "4.7-stable (official)",
+          "timestamp": 0
+        },
+        "failures": [],
+        "fixture_sha256": "cabc61cdd344e6a8bed0dae2f3ff8913b9c605c3a521c45782625c36594a47c7",
+        "measurements": [
+          {
+            "actual_completed_steps": 1,
+            "bodies": [
+              {
+                "actual_angular": 0.226666688919067,
+                "actual_linear": [
+                  0.666666686534882,
+                  -0.0833333358168602
+                ],
+                "body_id": 101,
+                "expected_angular": 0.226666666666667,
+                "expected_linear": [
+                  0.666666686534882,
+                  -0.0833333358168602
+                ]
+              },
+              {
+                "actual_angular": -0.00083333341171965,
+                "actual_linear": [
+                  0.0,
+                  0.0166666675359011
+                ],
+                "body_id": 202,
+                "expected_angular": -0.000833333333333333,
+                "expected_linear": [
+                  0.0,
+                  0.0166666675359011
+                ]
+              }
+            ],
+            "family": "boats",
+            "fixed_delta": 0.0166666666666667
+          },
+          {
+            "actual_completed_steps": 1,
+            "bodies": [
+              {
+                "actual_angular": -0.965321362018585,
+                "actual_linear": [
+                  1.5,
+                  -4.0
+                ],
+                "body_id": 101,
+                "expected_angular": -0.965321350097656,
+                "expected_linear": [
+                  1.5,
+                  -4.0
+                ]
+              },
+              {
+                "actual_angular": 0.10611267387867,
+                "actual_linear": [
+                  -0.75,
+                  2.0
+                ],
+                "body_id": 202,
+                "expected_angular": 0.106112670898437,
+                "expected_linear": [
+                  -0.75,
+                  2.0
+                ]
+              }
+            ],
+            "family": "tanks",
+            "fixed_delta": 0.0166666666666667
+          },
+          {
+            "actual_completed_steps": 1,
+            "bodies": [
+              {
+                "actual_angular": -0.076839454472065,
+                "actual_linear": [
+                  -0.00833333469927311,
+                  -0.0333333387970924
+                ],
+                "body_id": 101,
+                "expected_angular": -0.0768394470214844,
+                "expected_linear": [
+                  -0.00833333469927311,
+                  -0.0333333387970924
+                ]
+              },
+              {
+                "actual_angular": 0.0,
+                "actual_linear": [
+                  0.0,
+                  0.0
+                ],
+                "body_id": 202,
+                "expected_angular": 0.0,
+                "expected_linear": [
+                  0.0,
+                  0.0
+                ]
+              }
+            ],
+            "family": "flyers",
+            "fixed_delta": 0.0166666666666667
+          }
+        ],
+        "ok": true,
+        "owner_sha256": "aeae7cb70121ed1a21af33a4c0ca938b43df0ad624b76ab38cbff72023fe5eec",
+        "physics_server": "RapierPhysicsServer2D",
+        "planner_sha256": "59f2b462c5529fd0d35adbbba70142e08ac8fb42bbcd09acfcb658c36caf8682",
+        "scope": "synthetic real-engine intent delivery; no actual vehicles or native World",
+        "tolerance": 0.003
+      },
+      "runtime_diagnostics": false
+    },
+    {
+      "name": "objectshard",
+      "command": [
+        "/workspace/scratch/836ac08e78f0/Godot_v4.7-stable_linux.x86_64/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/836ac08e78f0/consumer-contracts-current/project",
+        "--script",
+        "res://tests/test_rapier_consumer_boundary.gd"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "ff69e49ba79d4ddbd547350aa7ebcdf06a6d90e06f7c2d8ad4c00169841e1c19",
+      "terminal": {
+        "assertions": 10,
+        "bridge_sha256": "7703c9bea941a06537fd17fc08f65dd68dc9e1f9ba24a70ff5115278e2459d6b",
+        "classification": "EXPECTED_GAP_REPRODUCED",
+        "empty_result": 31,
+        "engine": {
+          "build": "official",
+          "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+          "hex": 263936,
+          "major": 4,
+          "minor": 7,
+          "patch": 0,
+          "status": "stable",
+          "string": "4.7-stable (official)",
+          "timestamp": 0
+        },
+        "failures": [],
+        "owner_sha256": "aeae7cb70121ed1a21af33a4c0ca938b43df0ad624b76ab38cbff72023fe5eec",
+        "platform": "Linux",
+        "raw_dx": 0.199996948242188,
+        "registered_ids": [
+          101
+        ],
+        "test_sha256": "7fac9b69d9d2d744bae047c1bb3fc958c0d0b6cac6c171d066a9a9757fed476c",
+        "unknown_command": {
+          "accepted": false,
+          "expected_sequence": 1,
+          "generation": 1,
+          "reason": "body_identity",
+          "target_step": 2
+        }
+      },
+      "runtime_diagnostics": false
+    },
+    {
+      "name": "frontier_witness",
+      "exit_code": 0,
+      "source_sha256": "c580a69c17a994deea6070debc4d33df804c73d70f2188e35b6666bbb8d7a6d9",
+      "stdout_sha256": "3680ec935dfb904564876f89f8ec4fbc2b6977a134773085b62d58e598ddfc47",
+      "synthetic_only": true
+    },
+    {
+      "name": "vehicle_command_witness",
+      "exit_code": 0,
+      "source_sha256": "c734617ff7436cd96e15503db311182234ded1f85c6f7d15ceda7422ffeaaec4",
+      "stdout_sha256": "b4bf9a44a2ba3a3b329c0132d3a18263da07e57e8c2c9e277d7da8adc0028de8",
+      "synthetic_only": true
+    },
+    {
+      "name": "objectshard-affirmative-terminal",
+      "command": [
+        "/workspace/scratch/836ac08e78f0/Godot_v4.7-stable_linux.x86_64/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/836ac08e78f0/consumer-contracts-current/project",
+        "--script",
+        "res://tests/test_rapier_consumer_boundary.gd"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "69b615dab3694c5e355961019f710d23ddba11981caaf45a5f430561170c8aa4",
+      "terminal": {
+        "assertions": 10,
+        "bridge_sha256": "7703c9bea941a06537fd17fc08f65dd68dc9e1f9ba24a70ff5115278e2459d6b",
+        "classification": "EXPECTED_GAP_REPRODUCED",
+        "empty_result": 31,
+        "engine": {
+          "build": "official",
+          "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+          "hex": 263936,
+          "major": 4,
+          "minor": 7,
+          "patch": 0,
+          "status": "stable",
+          "string": "4.7-stable (official)",
+          "timestamp": 0
+        },
+        "failures": [],
+        "ok": true,
+        "owner_sha256": "aeae7cb70121ed1a21af33a4c0ca938b43df0ad624b76ab38cbff72023fe5eec",
+        "platform": "Linux",
+        "raw_dx": 0.199996948242188,
+        "registered_ids": [
+          101
+        ],
+        "test_sha256": "bed6914d051c2fb6702ae05ee88d7b2e2114ada734da30fae00bc85badf4849a",
+        "unknown_command": {
+          "accepted": false,
+          "expected_sequence": 1,
+          "generation": 1,
+          "reason": "body_identity",
+          "target_step": 2
+        }
+      },
+      "runtime_diagnostics": false
+    },
+    {
+      "name": "vehicle-final-fixture",
+      "command": [
+        "/workspace/scratch/836ac08e78f0/Godot_v4.7-stable_linux.x86_64/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/836ac08e78f0/consumer-contracts-current/project",
+        "--script",
+        "res://tests/test_rapier_vehicle_command_plan.gd"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "585505017ce9f56412daa7d7a5ca6c7e4440a37e7c366ab2417d38a01e81b250",
+      "terminal": {
+        "checks": 55,
+        "engine": {
+          "build": "official",
+          "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+          "hex": 263936,
+          "major": 4,
+          "minor": 7,
+          "patch": 0,
+          "status": "stable",
+          "string": "4.7-stable (official)",
+          "timestamp": 0
+        },
+        "failures": [],
+        "fixture_sha256": "e58d1b786488a14a68dda03d042dd0e70dba3ade4fdb1f1c923a7eac1b1bcafe",
+        "measurements": [
+          {
+            "actual_completed_steps": 1,
+            "bodies": [
+              {
+                "actual_angular": 0.226666688919067,
+                "actual_linear": [
+                  0.666666686534882,
+                  -0.0833333358168602
+                ],
+                "body_id": 101,
+                "expected_angular": 0.226666666666667,
+                "expected_linear": [
+                  0.666666686534882,
+                  -0.0833333358168602
+                ]
+              },
+              {
+                "actual_angular": -0.00083333341171965,
+                "actual_linear": [
+                  0.0,
+                  0.0166666675359011
+                ],
+                "body_id": 202,
+                "expected_angular": -0.000833333333333333,
+                "expected_linear": [
+                  0.0,
+                  0.0166666675359011
+                ]
+              }
+            ],
+            "family": "boats",
+            "fixed_delta": 0.0166666666666667
+          },
+          {
+            "actual_completed_steps": 1,
+            "bodies": [
+              {
+                "actual_angular": -0.965321362018585,
+                "actual_linear": [
+                  1.5,
+                  -4.0
+                ],
+                "body_id": 101,
+                "expected_angular": -0.965321350097656,
+                "expected_linear": [
+                  1.5,
+                  -4.0
+                ]
+              },
+              {
+                "actual_angular": 0.10611267387867,
+                "actual_linear": [
+                  -0.75,
+                  2.0
+                ],
+                "body_id": 202,
+                "expected_angular": 0.106112670898437,
+                "expected_linear": [
+                  -0.75,
+                  2.0
+                ]
+              }
+            ],
+            "family": "tanks",
+            "fixed_delta": 0.0166666666666667
+          },
+          {
+            "actual_completed_steps": 1,
+            "bodies": [
+              {
+                "actual_angular": -0.076839454472065,
+                "actual_linear": [
+                  -0.00833333469927311,
+                  -0.0333333387970924
+                ],
+                "body_id": 101,
+                "expected_angular": -0.0768394470214844,
+                "expected_linear": [
+                  -0.00833333469927311,
+                  -0.0333333387970924
+                ]
+              },
+              {
+                "actual_angular": 0.0,
+                "actual_linear": [
+                  0.0,
+                  0.0
+                ],
+                "body_id": 202,
+                "expected_angular": 0.0,
+                "expected_linear": [
+                  0.0,
+                  0.0
+                ]
+              }
+            ],
+            "family": "flyers",
+            "fixed_delta": 0.0166666666666667
+          }
+        ],
+        "ok": true,
+        "owner_sha256": "aeae7cb70121ed1a21af33a4c0ca938b43df0ad624b76ab38cbff72023fe5eec",
+        "physics_server": "RapierPhysicsServer2D",
+        "planner_sha256": "59f2b462c5529fd0d35adbbba70142e08ac8fb42bbcd09acfcb658c36caf8682",
+        "scope": "synthetic real-engine intent delivery; no actual vehicles or native World",
+        "tolerance": 0.003
+      },
+      "runtime_diagnostics": false
+    }
+  ],
+  "predecessor_diagnostic": {
+    "backend_source": "42bcd6e3167a09e59a39877024dac6d6090f72f8",
+    "backend_sha256": "c3ea8bf4f399d99996bdf1cfc2df8b00a4fb3e72abe91d95fc7d0379d13ca0e3",
+    "native_extension_loaded": false,
+    "rows": [
+      {
+        "name": "import",
+        "command": [
+          "/workspace/scratch/836ac08e78f0/Godot_v4.7-stable_linux.x86_64/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "/workspace/scratch/836ac08e78f0/consumer-contracts-initial/project",
+          "--editor",
+          "--quit"
+        ],
+        "exit_code": -6,
+        "stdout_sha256": "023326c33b27c8ce57ce2840274b4e43899ac3162bbe15d556bdfdfd627c8320"
+      },
+      {
+        "name": "vehicle",
+        "command": [
+          "/workspace/scratch/836ac08e78f0/Godot_v4.7-stable_linux.x86_64/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "/workspace/scratch/836ac08e78f0/consumer-contracts-initial/project",
+          "--script",
+          "res://qualification/vehicle_physics_scout/test_vehicle_command_plan.gd"
+        ],
+        "exit_code": 0,
+        "stdout_sha256": "786c6e75d23054a62f749491b6af42a609cfed3d5f6dfd6a4578a522f711ba4b"
+      },
+      {
+        "name": "objectshard",
+        "command": [
+          "/workspace/scratch/836ac08e78f0/Godot_v4.7-stable_linux.x86_64/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "/workspace/scratch/836ac08e78f0/consumer-contracts-initial/project",
+          "--script",
+          "res://tests/probe_pinned_owned_roster.gd"
+        ],
+        "exit_code": 0,
+        "stdout_sha256": "af62c2170bf8a3c74a59d4ccb7a29d9348446ea87cf2ce752233e9df6f7d2ff8"
+      }
+    ],
+    "scope": "Rapier-only initial execution of previously unexecuted scout fixtures; selected backend predecessor lacks later one-way hook correction; no native World or full current application claim",
+    "failed_import_disposition": "Minimal project editor reached final layout but returned -6 without printed diagnostic. Preserved as a failed import; it does not invalidate independently completed test subprocess receipts and is not counted as application qualification."
+  },
+  "claims": {
+    "full_vehicle_migration": false,
+    "objectshard_native_motion_lease": false,
+    "dynamic_owned_membership": false,
+    "native_material_transactions": false,
+    "windows_execution": false,
+    "physical_owner_acceptance": false,
+    "performance_claim": false
+  },
+  "raw_evidence_local": {
+    "consumer-contracts-initial": "/workspace/scratch/836ac08e78f0/consumer-contracts-initial",
+    "consumer-contracts-current": "/workspace/scratch/836ac08e78f0/consumer-contracts-current",
+    "consumer-contracts-measured": "/workspace/scratch/836ac08e78f0/consumer-contracts-measured"
+  },
+  "documentation_check": {
+    "command": [
+      "python3",
+      "tools/ci/check_docs.py"
+    ],
+    "exit_code": 1,
+    "scope": "Unrelated missing companion-workspace sources, no new broken local links",
+    "errors": [
+      "Q01: missing expected-fact source ../../SOURCE-PROVENANCE.json",
+      "Q04: missing expected-fact source ../../docs/WEB_THREADING.md",
+      "Q28: missing expected-fact source ../../tools/dev.py",
+      "Q28: missing expected-fact source ../../docs/LOCAL_DEVELOPMENT.md",
+      "Q29: missing expected-fact source ../../tools/dev.py",
+      "Q30: missing expected-fact source ../../validation/browser-results.json"
+    ]
+  }
+}

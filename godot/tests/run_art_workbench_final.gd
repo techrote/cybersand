@@ -30,6 +30,7 @@ var baseline_frames: Dictionary = {}
 var shutdown_metrics: Dictionary = {}
 var preparation_type: Script
 var preparation_budgets: Array[Dictionary] = []
+var initial_startup: Dictionary = {}
 
 
 func _initialize() -> void:
@@ -77,6 +78,46 @@ func until(predicate: Callable, limit_ms: int = 15000) -> bool:
 		if predicate.call(): return true
 		await process_frame
 	return predicate.call()
+
+
+func startup_readiness_observation() -> Dictionary:
+	# Two boundary reads only. Observe the owner's accepted/cached state; never
+	# request native diagnostics, editing ownership or a different startup route.
+	var observed := {"host_valid":is_instance_valid(host),"workbench_valid":is_instance_valid(wb)}
+	if not is_instance_valid(host): return observed
+	var paint: Dictionary = host.simulation_worker.paint_state()
+	var snapshot: Variant = host.latest_snapshot
+	observed.merge({"pending_apply":not host.pending_microscenario_apply.is_empty(),
+		"pending_serial":int(host.pending_microscenario_apply.get("serial",-1)),
+		"pending_route":str(host.pending_microscenario_apply.get("route","")),
+		"paint_busy":bool(paint.get("busy",false)),"legacy_busy":bool(paint.get("legacy_busy",false)),
+		"transition_busy":bool(paint.get("transition_busy",false)),
+		"native_generation":int(paint.get("generation",-1)),"native_revision":int(paint.get("revision",-1)),
+		"native_tick":int(paint.get("tick",-1)),"worker_failed":host.simulation_worker.has_failed(),
+		"snapshot_available":snapshot != null,
+		"snapshot_failed":bool(snapshot.simulation_failed) if snapshot != null else false,
+		"snapshot_tick_error":str(snapshot.last_tick_error) if snapshot != null else "",
+		"owner_refusal":str(host.tower_context.get("workbench_refusal","")),
+		"microscenario_error":str(host.microscenario_error),"physical_frame_error":str(host._workbench_frame_error)})
+	if is_instance_valid(wb):
+		observed.merge({"applied":not wb.applied.is_empty(),"workbench_busy":wb.busy(),
+			"editor_valid":is_instance_valid(wb.paint_editor),
+			"editor_busy":wb.paint_editor.busy() if is_instance_valid(wb.paint_editor) else null,
+			"workbench_message":str(wb.message)})
+	return observed
+
+
+func observe_initial_startup() -> bool:
+	initial_startup = {"operation":"initial_workbench_ready","limit_ms":90000,
+		"limit_source":"unchanged_fixture_initial_90000_ms",
+		"readiness_before":startup_readiness_observation()}
+	var started := Time.get_ticks_msec()
+	var completed := await until(ready,90000)
+	initial_startup["elapsed_ms"] = Time.get_ticks_msec()-started
+	initial_startup["completed"] = completed
+	initial_startup["readiness_after"] = startup_readiness_observation()
+	print("ART_FINAL_STARTUP ",JSON.stringify(initial_startup))
+	return completed
 
 
 func ready() -> bool:
@@ -819,7 +860,9 @@ func run() -> void:
 	host.set_script(FocusHost)
 	root.add_child(host)
 	wb = host.shared_workbench
-	if not check(await until(ready,90000),"real native Workbench starts"):
+	if not check(await observe_initial_startup(),"real native Workbench starts"):
+		# Preserve the failed initial state even if later host teardown stalls.
+		checkpoint("initial_workbench_unready")
 		await finish()
 		return
 	panel = wb._ensure_art_batches()
@@ -962,7 +1005,7 @@ func checkpoint(progress: String) -> void:
 
 func result_data(phase: String) -> Dictionary:
 	return {"checks":checks,"failures":failures,"cases":cases,
-		"completion_phase":phase,
+		"completion_phase":phase,"initial_startup":initial_startup,
 		"native_activity_cases":native_activity_count,"manual_during_transport_cases":transport_manual_activity_count,
 		"manual_during_provider_activity_cases":active_manual_activity_count,
 		"baseline_frames":baseline_frames,"shutdown":shutdown_metrics,"unavailable":unavailable,

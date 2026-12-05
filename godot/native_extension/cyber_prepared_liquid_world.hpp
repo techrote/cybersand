@@ -3,7 +3,9 @@
 #include "cyber_prepared_level_payload.hpp"
 
 #include <string_view>
+#include <chrono>
 #include <cmath>
+#include "workbench_extent.hpp"
 #include "workbench_retained_setup.hpp"
 #include "cybersand/default_demo_recipe.hpp"
 
@@ -11,6 +13,48 @@
 // pointer crosses the Godot boundary; only a token and copied value receipts do.
 namespace godot {
 namespace prepared_liquid_detail {
+// Diagnostic-only lap clock; written to a Dictionary on every exit path.
+// Laps are sequential and disjoint: each phase runs from the end of the
+// previous lap's bookkeeping to this lap's first clock read, so Dictionary
+// writes are never charged to a phase. That bookkeeping is measured and
+// reported as instrumentation_overhead_duration_nsec. total_duration_usec runs
+// from `started` (after constructor bookkeeping) to the destructor's first
+// clock read, so it includes lap/put bookkeeping but not the constructor's or
+// the destructor's final writes. Values written with
+// put() describe nested sub-phases or counts and are named so.
+struct PhaseClock {
+    using Clock = std::chrono::steady_clock;
+    Dictionary& out;
+    Clock::time_point started, last;
+    Clock::duration overhead{};
+    explicit PhaseClock(Dictionary& target, bool report_sha256 = true) : out(target) {
+        const auto entered = Clock::now();
+        out.clear();
+        if (report_sha256) out["sha256_x86_extensions_flag"] = cybersand::Sha256::hardware_accelerated() ? 1 : 0;
+        started = last = Clock::now();
+        overhead += last - entered;
+    }
+    void lap(const char* name) {
+        const auto now = Clock::now();
+        out[name] = static_cast<std::int64_t>(std::chrono::duration_cast<std::chrono::microseconds>(now - last).count());
+        last = Clock::now();
+        overhead += last - now;
+    }
+    void put(const char* name, std::int64_t value) {
+        const auto before = Clock::now();
+        out[name] = value;
+        const auto after = Clock::now();
+        overhead += after - before;
+        last += after - before; // keep put() bookkeeping out of the running phase
+    }
+    ~PhaseClock() {
+        const auto ended = Clock::now();
+        out["instrumentation_overhead_duration_nsec"] = static_cast<std::int64_t>(
+            std::chrono::duration_cast<std::chrono::nanoseconds>(overhead).count());
+        out["total_duration_usec"] = static_cast<std::int64_t>(
+            std::chrono::duration_cast<std::chrono::microseconds>(ended - started).count());
+    }
+};
 inline Dictionary encoding(const cybersand::receipt::ReceiptEncoding& value, const char* kind) {
     Dictionary out;
     PackedByteArray bytes;
@@ -95,10 +139,18 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
     // the new request refuses. There is exactly one construction candidate.
     adapter->pending_liquid_world_.reset();
     adapter->liquid_construction_attempt_.clear();
+    prepared_liquid_detail::PhaseClock clock(last_liquid_preparation_timing_);
     try {
-        const auto retained_before = adapter->liquid_policy_session_generation_ != 0
-            ? std::make_unique<cybersand::receipt::NativeFacts>(cybersand::receipt::capture_native_facts(
-                *adapter->world_, adapter->applied_liquid_setup_)) : nullptr;
+        // The retained World is only read until commit, so its facts are
+        // identical at every refusal point. Capture them only when a refusal
+        // receipt needs them (one whole-World pass saved per accepted
+        // preparation), but keep the capture's admission preconditions here.
+        if (adapter->liquid_policy_session_generation_ != 0) {
+            cybersand::setup::validate_setup_descriptor(adapter->applied_liquid_setup_);
+            if (adapter->world_->tick_index() != adapter->world_->completed_tick_index())
+                throw std::invalid_argument("native receipt capture requires a healthy completed boundary");
+        }
+        clock.lap("retained_preconditions_duration_usec");
         const auto request = std::span<const std::int32_t>(liquid_policy.ptr(),
             static_cast<std::size_t>(liquid_policy.size()));
         const auto record_refusal = [&](const cybersand::ConstructionRefusal& refusal) {
@@ -107,6 +159,8 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
             // Initial legacy Worlds have no committed construction generation.
             // Never fabricate a native attempt receipt for that state.
             if (adapter->liquid_policy_session_generation_ != 0) {
+                const auto retained_before = std::make_unique<cybersand::receipt::NativeFacts>(
+                    cybersand::receipt::capture_native_facts(*adapter->world_, adapter->applied_liquid_setup_));
                 const auto after = std::make_unique<cybersand::receipt::NativeFacts>(
                     cybersand::receipt::capture_native_facts(*adapter->world_, adapter->applied_liquid_setup_));
                 const auto attempt = cybersand::receipt::build_construction_attempt_receipt(*retained_before, *after,
@@ -133,8 +187,8 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
             if (response != "RFT" && response != "LA" && response != "LA-SELECTIVE" && response != "LA-EVENT-OFF")
                 throw std::invalid_argument("Unknown workbench response");
             extent = options["workbench_extent"];
-            if (extent.x < 256 || extent.y < 256 || extent.x > 2048 || extent.y > 2048 || extent.x % 64 || extent.y % 64)
-                throw std::invalid_argument("Workbench extent must be a multiple of 64 in 256..2048");
+            if (!cybersand::workbench::valid_extent(extent.x, extent.y))
+                throw std::invalid_argument("Workbench extent must use 256..8192 sides in multiples of 64 and at most 8388608 cells");
         } else if (options.has("workbench_extent") || options.has("workbench_sample") || options.has("workbench_retain_cells") ||
                    options.has("workbench_convert_liquid_inventory")) {
             throw std::invalid_argument("Incomplete workbench configuration");
@@ -144,6 +198,8 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
             throw std::invalid_argument("Workbench inventory conversion intent must be boolean");
         const bool convert = options.get("workbench_convert_liquid_inventory",false);
         const bool retain = options.get("workbench_retain_cells",false);
+        if (retain && adapter->shard_retains_inventory())
+            throw std::invalid_argument("Retaining live cells requires all physical material inventory to be settled into the same World first");
         const bool authoring_patch = options.has("workbench_authoring_patch");
         Dictionary authoring_patch_receipt;
         if (authoring_patch && (!workbench || !retain || convert || !adapter->workbench_ ||
@@ -568,6 +624,7 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
              static_cast<bool>(options.get("liquid_surface_adhesion_enabled", true)) != adapter->liquid_surface_adhesion_enabled_))
             throw std::invalid_argument("Authoring patch may not change the retained physical configuration");
 
+        clock.lap("validation_duration_usec");
         cybersand::normalization::FinalSetupInput input;
         if (default_demo) {
             // Resolve the same ordered native recipe before normalization. The
@@ -772,6 +829,7 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
                     input.cells.push_back({x, y, cell.material, cell.a, cell.b, config->ambient_temperature});
             }
         }
+        clock.lap("input_duration_usec");
         cybersand::normalization::PreparationLimits limits;
         if (workbench) {
             limits.maximum_side = static_cast<std::uint32_t>(std::max(extent.x,extent.y));
@@ -793,9 +851,16 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
                     throw std::invalid_argument(
                         "Retained Wave Water overfill exceeds the target law's cell capacity; load a comparison scene with the requested solver");
         }
+        cybersand::PreparationTiming builder_timing;
         auto result = std::make_unique<cybersand::PreparedWorldBuilder::Result>(cybersand::PreparedWorldBuilder::prepare(
             *config, input, normalize_water ? cybersand::normalization::NormalizationOptIn::WaterNormalizeV1 :
-                cybersand::normalization::NormalizationOptIn::None, limits));
+                cybersand::normalization::NormalizationOptIn::None, limits, &builder_timing));
+        clock.lap("builder_duration_usec");
+        clock.put("builder_setup_duration_usec", builder_timing.setup_us);
+        clock.put("builder_install_duration_usec", builder_timing.install_us);
+        clock.put("builder_capture_duration_usec", builder_timing.capture_us);
+        clock.put("builder_ledger_duration_usec", builder_timing.ledger_us);
+        clock.put("input_cell_count", static_cast<std::int64_t>(input.cells.size()));
         if (const auto* refused = std::get_if<cybersand::ConstructionRefusal>(result.get())) {
             record_refusal(*refused);
             return 0;
@@ -804,6 +869,7 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
         if (adapter->liquid_policy_session_generation_ == static_cast<std::uint64_t>(INT64_MAX))
             throw std::length_error("Construction generation space exhausted");
         auto pending = std::make_unique<CyberNativeCellWorld::PendingLiquidWorld>();
+        pending->retains_cells = retain;
         pending->world = prepared.take_world();
         pending->reset_demo_coupling = default_demo;
         pending->extent = extent;
@@ -851,7 +917,7 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
             // Bind the actual tick-zero geometry, per-body context and routing,
             // independently of the legacy 11-field physical pose receipt.
             cybersand::setup::encoding::Writer identity;
-            identity.text("cybersand-workbench-physical-input-v1");
+            identity.text("cybersand-workbench-physical-input-v2");
             identity.integer(initial.session); identity.integer(initial.epoch);
             const PackedFloat64Array wire = packet["states"], geometry = packet["geometry"];
             for (const auto& array : {wire,geometry}) {
@@ -868,6 +934,8 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
                 identity.integer(std::bit_cast<std::uint64_t>(owner.budget));
                 identity.integer(std::bit_cast<std::uint64_t>(owner.gravity));
                 identity.integer(static_cast<std::uint8_t>(owner.external_drive));
+                identity.integer(std::bit_cast<std::uint64_t>(static_cast<double>(owner.local_com.x)));
+                identity.integer(std::bit_cast<std::uint64_t>(static_cast<double>(owner.local_com.y)));
             }
             pending->workbench_initial_digest=prepared_liquid_detail::digest(cybersand::Sha256::of(identity.bytes));
             pending->workbench->sample = initial;
@@ -894,14 +962,25 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
                 if (physical.valid!=present)
                     throw std::invalid_argument("Workbench physical input and hull roster differ");
                 if (!present) continue;
-                const auto& b=sample.proxies[sample.owners[slot].first];
-                // The legacy physical bridge samples float32. Its centre is the
-                // actual rigid origin, also COM for all admitted workbench rigs.
+                const auto& owner=sample.owners[slot];
+                const auto& b=sample.proxies[owner.first];
+                // The legacy physical bridge samples the actual rigid origin,
+                // which differs from a custom COM. Keep the origin agreement
+                // check, using the explicitly admitted body-local COM offset.
+                const auto origin=b.com-owner.local_com.rotated(static_cast<real_t>(b.rotation));
                 const auto near=[](double left,double right) {
                     const auto scale=std::max({1.,std::abs(left),std::abs(right)});
                     return std::abs(left-right)<=4.*std::numeric_limits<float>::epsilon()*scale;
                 };
-                if (!near(physical.center.x,b.com.x) || !near(physical.center.y,b.com.y) ||
+                // A large authored offset can cancel back to a small origin.
+                // Bound the float32 representation error by the sampled
+                // operands, not just the small result of that subtraction.
+                const double origin_scale=std::max({1.,std::abs(static_cast<double>(physical.center.x)),
+                    std::abs(static_cast<double>(physical.center.y)),std::abs(static_cast<double>(b.com.x)),
+                    std::abs(static_cast<double>(b.com.y)),std::abs(static_cast<double>(owner.local_com.x)),
+                    std::abs(static_cast<double>(owner.local_com.y))});
+                const double origin_tolerance=4.*std::numeric_limits<float>::epsilon()*origin_scale;
+                if (std::abs(physical.center.x-origin.x)>origin_tolerance || std::abs(physical.center.y-origin.y)>origin_tolerance ||
                     !near(physical.rotation,b.rotation) || !near(physical.mass,b.mass) ||
                     !near(physical.angular_velocity,b.angular_velocity) ||
                     !near(physical.velocity.x,b.velocity.x) || !near(physical.velocity.y,b.velocity.y))
@@ -981,6 +1060,7 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
             conversion_receipt["normalization_produced"] = produced;
             conversion_receipt["normalization_consumed"] = consumed;
         }
+        clock.lap("candidate_owner_duration_usec");
         // Census the actual staged topology, including inherited halo cells
         // and gas labels, before any token or authority replacement escapes.
         if (default_demo || workbench) {
@@ -999,8 +1079,10 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
         pending->exchange = std::make_unique<cybersand::RenderSnapshotExchange>(3, 64,
             static_cast<std::size_t>(extent.x) * extent.y * 2);
         pending->setup = prepared.setup().setup_descriptor();
+        clock.lap("pressure_capacity_and_exchange_duration_usec");
         const auto facts = std::make_unique<cybersand::receipt::NativeFacts>(
             cybersand::receipt::capture_native_facts(*pending->world, pending->setup));
+        clock.lap("candidate_capture_duration_usec");
         cybersand::receipt::HostExecution execution;
         execution.simulation_window_enabled = pending->window; execution.cadence_lod_enabled = pending->cadence;
         execution.pacing = pacing == "host_paced" ? cybersand::receipt::Pacing::HostPaced : cybersand::receipt::Pacing::FixedSteps;
@@ -1049,6 +1131,7 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
         }
         pending->receipt["policy_hash"] = String(pending->world->liquid_solver_policy().policy_hash_hex().c_str());
         pending->receipt["physical_state_hash"] = String::num_uint64(facts->values().physical_hash, 16).lpad(16,"0");
+        pending->candidate_physical_hash = facts->values().physical_hash;
         pending->receipt["physical_state_hash_version"] = static_cast<std::int64_t>(facts->values().physical_hash_version);
         Array extensions;
         for (const auto& extension : facts->values().solver_state_extensions) {
@@ -1119,7 +1202,9 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
         pending->token = ++adapter->next_liquid_preparation_token_;
         pending->retained_generation = adapter->liquid_policy_session_generation_;
         pending->retained_revision = adapter->revision_;
+        clock.lap("receipt_duration_usec");
         pending->retained_hash = adapter->world_->physical_state_hash();
+        clock.lap("retained_hash_duration_usec");
         pending->retained_cadence = adapter->cadence_lod_enabled_;
         pending->retained_window = adapter->simulation_window_enabled_;
         const auto token = pending->token;
@@ -1147,9 +1232,17 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
 
 inline bool CyberDemoBridge::commit_liquid_world(const Ref<CyberNativeCellWorld>& adapter, std::int64_t token) {
     error_ = String();
+    // Diagnostic-only: times the unchanged commit guards, staging and swap.
+    prepared_liquid_detail::PhaseClock clock(last_liquid_commit_timing_, false);
     if (adapter.is_null() || !adapter->pending_liquid_world_ || token <= 0 ||
         adapter->pending_liquid_world_->token != static_cast<std::uint64_t>(token)) {
         error_ = "Preparation token is absent or retired";
+        return false;
+    }
+    // Refuse before consuming the prepared token or retiring the current
+    // Registry. Non-retaining candidates cannot discard committed M5 custody.
+    if (adapter->object_shard_m5_ && adapter->object_shard_m5_->pending()) {
+        error_ = "M5 pending transfer requires forward completion before World replacement";
         return false;
     }
     if (adapter->pending_liquid_world_->continuation) {
@@ -1172,6 +1265,11 @@ inline bool CyberDemoBridge::commit_liquid_world(const Ref<CyberNativeCellWorld>
         }
     }
     auto pending = std::move(adapter->pending_liquid_world_); // One use, also on refusal.
+    if (pending->retains_cells && adapter->shard_retains_inventory()) {
+        error_ = "Physical material inventory changed after retained-cell preparation";
+        return false;
+    }
+    clock.lap("preconditions_duration_usec");
     if (pending->receipt.has("workbench_authoring_patch")) {
         // The physical hash binds scheduling-core coverage, which can remain
         // unchanged when the exact simulation rectangle moves within a core.
@@ -1189,6 +1287,8 @@ inline bool CyberDemoBridge::commit_liquid_world(const Ref<CyberNativeCellWorld>
         error_ = "Retained World changed after preparation";
         return false;
     }
+    // Dominated by the retained-World physical_state_hash() comparison above.
+    clock.lap("retained_guard_duration_usec");
     std::unique_ptr<CyberNativeCellWorld::PendingLiquidWorld> resident_departure;
     try {
         if (adapter->active_resident_handle_!=0) {
@@ -1201,8 +1301,12 @@ inline bool CyberDemoBridge::commit_liquid_world(const Ref<CyberNativeCellWorld>
         resident_departure=resident_stage_departure(*adapter.ptr());
     }
     catch (const std::exception& error) { error_=String(error.what()); return false; }
+    clock.lap("resident_staging_duration_usec");
     // No allocations, capture, configuration changes or host callbacks after
     // this fence. All final native facts and copied receipts were prepared.
+    // Retire the exclusive attached material owner while its source World is
+    // still alive. Refused preparation/commit above leaves it untouched.
+    adapter->retire_shard_for_world_replacement();
     resident_take_active(*adapter.ptr(),std::move(resident_departure));
     adapter->world_.swap(pending->world);
     adapter->worker_threads_ = adapter->world_->config().worker_threads;
@@ -1226,13 +1330,44 @@ inline bool CyberDemoBridge::commit_liquid_world(const Ref<CyberNativeCellWorld>
     adapter->last_horizontal_buffer_ = adapter->last_vertical_buffer_ = 0;
     adapter->cadence_lod_enabled_ = pending->cadence;
     adapter->liquid_surface_adhesion_enabled_ = pending->adhesion;
-    adapter->current_bodies_ = adapter->workbench_ ? adapter->workbench_->sample.proxies : pending->initial_bodies;
-    adapter->previous_bodies_ = adapter->current_bodies_; adapter->clear_observations();
+    adapter->replace_body_states(adapter->workbench_ ? adapter->workbench_->sample.proxies : pending->initial_bodies);
+    adapter->retain_previous_body_states(); adapter->clear_observations();
     adapter->raster_indices_.clear(); adapter->last_stats_ = {};
     adapter->simulation_time_ms_ = 0; adapter->tick_failure_count_ = 0; adapter->last_tick_error_ = String();
     adapter->render_cells_revision_ = adapter->hard_surface_rectangles_revision_ = adapter->hard_surface_chunk_rectangles_revision_ = UINT64_MAX;
     adapter->render_snapshot_full_refresh_required_ = true;
     ++adapter->revision_; ++adapter->hard_surface_revision_;
+    clock.lap("swap_duration_usec");
+    // The retired World is released here, exactly where scope exit released it,
+    // synchronously on this thread and in the member order the implicit
+    // destructor used (reverse declaration): candidate storage (receipt,
+    // setup, continuation values, bodies), then render exchange, World (with
+    // its worker pool), Workbench sample. The three owners are moved to locals
+    // only so each release can be timed; diagnostic sub-laps are nested inside
+    // retired_release_duration_usec.
+    {
+        using ReleaseClock = std::chrono::steady_clock;
+        const auto micros = [](ReleaseClock::time_point a, ReleaseClock::time_point b) {
+            return static_cast<std::int64_t>(std::chrono::duration_cast<std::chrono::microseconds>(b - a).count());
+        };
+        auto retired_exchange = std::move(pending->exchange);
+        auto retired_world = std::move(pending->world);
+        auto retired_workbench = std::move(pending->workbench);
+        const auto t0 = ReleaseClock::now();
+        pending.reset();
+        const auto t1 = ReleaseClock::now();
+        retired_exchange.reset();
+        const auto t2 = ReleaseClock::now();
+        retired_world.reset();
+        const auto t3 = ReleaseClock::now();
+        retired_workbench.reset();
+        const auto t4 = ReleaseClock::now();
+        clock.put("retired_release_candidate_storage_duration_usec", micros(t0, t1));
+        clock.put("retired_release_render_exchange_duration_usec", micros(t1, t2));
+        clock.put("retired_release_world_duration_usec", micros(t2, t3));
+        clock.put("retired_release_workbench_duration_usec", micros(t3, t4));
+    }
+    clock.lap("retired_release_duration_usec");
     return true;
 }
 } // namespace godot

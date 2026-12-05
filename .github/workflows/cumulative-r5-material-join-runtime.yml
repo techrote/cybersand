@@ -1,0 +1,202 @@
+name: Cumulative R5 material join - exact runtime and physical witnesses
+
+on:
+  push:
+    branches: [preflight/cumulative-r5-material-join-001]
+    paths:
+      - '.github/workflows/cumulative-r5-material-join-runtime.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: cumulative-r5-material-join-runtime-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+  GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+  LLVM_MINGW_URL: https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz
+  LLVM_MINGW_SHA256: cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65
+
+jobs:
+  native-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        target: [linux, windows]
+    steps:
+      - name: Preserve exact native source bytes
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Capture exact source and build inputs before compilation
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python tools/ci/check_ci_provider_policy.py
+          python tools/cumulative_runtime_preflight/custody.py capture --output build/rapier-production-native/input-before.json
+      - name: Prepare pinned native dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/scons"
+          "$RUNNER_TEMP/scons/bin/python" -m pip install --require-hashes -r tools/requirements-build.txt
+          git init "$RUNNER_TEMP/godot-cpp"
+          git -C "$RUNNER_TEMP/godot-cpp" remote add origin https://github.com/godotengine/godot-cpp.git
+          git -C "$RUNNER_TEMP/godot-cpp" fetch --depth=1 origin "$GODOT_CPP_COMMIT"
+          git -C "$RUNNER_TEMP/godot-cpp" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/godot-cpp" rev-parse HEAD)" = "$GODOT_CPP_COMMIT"
+      - name: Prepare pinned Windows cross compiler
+        if: matrix.target == 'windows'
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --max-time 600 --output "$RUNNER_TEMP/llvm-mingw.tar.xz" "$LLVM_MINGW_URL"
+          echo "$LLVM_MINGW_SHA256  $RUNNER_TEMP/llvm-mingw.tar.xz" | sha256sum --check --strict
+          mkdir "$RUNNER_TEMP/llvm-mingw"
+          tar -xJf "$RUNNER_TEMP/llvm-mingw.tar.xz" -C "$RUNNER_TEMP/llvm-mingw" --strip-components=1
+          if test ! -e "$RUNNER_TEMP/llvm-mingw/bin/x86_64-w64-mingw32-gcc-ar"; then
+            ln -s llvm-ar "$RUNNER_TEMP/llvm-mingw/bin/x86_64-w64-mingw32-gcc-ar"
+          fi
+      - name: Independently replay the exact donor hunks on frozen adoption parent
+        shell: bash
+        run: |
+          set -euo pipefail
+          git worktree add --detach "$RUNNER_TEMP/join-parent" d215a0ae2b74d0268f5a11857e014891f0f8ecfc
+          script=docs/preflight/material-mechanical-compatibility-001/apply_ordered_hunks.py
+          python3 "$script" --root "$RUNNER_TEMP/join-parent" --mode r5
+          python3 "$script" --root "$RUNNER_TEMP/join-parent" --mode r5 --write
+          for f in native/include/cybersand/object_shard.hpp native/src/object_shard_coordinator.cpp native/include/cybersand/object_shard_microfragment.hpp; do
+            cmp "$f" "$RUNNER_TEMP/join-parent/$f"
+          done
+          git worktree remove --force "$RUNNER_TEMP/join-parent"
+          git rev-parse HEAD HEAD^{tree} | tee build/rapier-production-native/join-source.txt
+          test "$(git hash-object tools/objectshard_m5/representation_transitions/fixtures.py)" = 1ccd35a3ed5a2ff2bee67b141a483d47c6504001
+          PYTHONPATH=tools/objectshard_m5/synthesis_qualification python3 -c 'import common_register as r; assert len(r.register()["cases"])==405'
+      - name: Build actual combined native extension with supplemental M5 custody
+        env:
+          TARGET_PLATFORM: ${{ matrix.target }}
+          GODOT_CPP_ROOT: ${{ runner.temp }}/godot-cpp
+          SCONS_PYTHON: ${{ runner.temp }}/scons/bin/python
+          SCONS_JOBS: '2'
+          CYBERSAND_REAL_CXX: /usr/bin/g++-13
+          LINUX_CXX: /usr/bin/g++-13
+          LLVM_MINGW_ROOT: ${{ runner.temp }}/llvm-mingw
+          WINDOWS_CXX: ${{ runner.temp }}/llvm-mingw/bin/x86_64-w64-mingw32-g++
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/objectshard_m5/synthesis_qualification/build_and_run.py build --platform "$TARGET_PLATFORM" --output build/rapier-production-native
+          python3 tools/cumulative_runtime_preflight/custody.py seal --record build/rapier-production-native/input-before.json --manifest build/rapier-production-native/native-candidate.json --platform "$TARGET_PLATFORM" --output build/rapier-production-native/native-input-custody.json
+          python3 tools/cumulative_runtime_preflight/custody.py verify --record build/rapier-production-native/native-input-custody.json --manifest build/rapier-production-native/native-candidate.json --platform "$TARGET_PLATFORM"
+      - name: Retain fresh exact-source candidate runtime
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cumulative-r5-material-native-${{ matrix.target }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/rapier-production-native/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Materialize exact retained backend and verified engine archive
+        if: matrix.target == 'linux'
+        run: |
+          set -euo pipefail
+          python3 tools/ci/materialize_lfs.py --expected-source "$GITHUB_SHA" --output build/join-lfs --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so --include godot/tools/gentek_reciprocal
+          chmod +x godot/tools/gentek_reciprocal
+          curl --fail --location --retry 3 --max-time 600 --output "$RUNNER_TEMP/godot.zip" 'https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip'
+          echo "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c  $RUNNER_TEMP/godot.zip" | sha256sum --check --strict
+      - name: Execute combined lifecycle, exact chemistry, 31 flora, ten galleries and ordinary Workbench
+        if: matrix.target == 'linux'
+        run: |
+          set -euo pipefail
+          python3 tools/objectshard_m5/synthesis_qualification/build_and_run.py engine \
+            --platform linux --godot-archive "$RUNNER_TEMP/godot.zip" \
+            --native-manifest build/rapier-production-native/native-candidate.json \
+            --test test_object_shard_owned_session.gd=OBJECT_SHARD_OWNED_SESSION \
+            --test test_native_mechanical_interval.gd=NATIVE_MECHANICAL_INTERVAL \
+            --test test_object_shard_owned_lifecycle.gd=OBJECT_SHARD_OWNED_LIFECYCLE \
+            --test test_object_shard_owned_chemistry.gd=OBJECT_SHARD_OWNED_CHEMISTRY \
+            --test test_object_shard_native_cancellation.gd=OBJECT_SHARD_NATIVE_CANCELLATION \
+            --test test_object_shard_material_compatibility.gd=OBJECT_SHARD_MATERIAL_COMPATIBILITY \
+            --test test_object_shard_m5_compact_envelope.gd=M5_COMPACT_ENVELOPE_RESULT \
+            --test test_object_shard_m5_compact_recut.gd=M5_COMPACT_RECUT_RESULT \
+            --test test_object_shard_m5_compact_step_budget.gd=M5_COMPACT_STEP_BUDGET_RESULT \
+            --test test_object_shard_m5_compact_ui_cancel.gd=M5_RENAISSANCE_COMPACT_UI_CANCEL_RESULT \
+            --test test_object_shard_m5_partial_native_credit.gd=M5_PARTIAL_NATIVE_CREDIT_RESULT \
+            --test test_object_shard_m5_pending_motion.gd=M5_PENDING_NATIVE_MOTION_RESULT \
+            --test test_object_shard_m5_micro_foreign_reset.gd=M5_MICRO_FOREIGN_RESET_RESULT \
+            --test test_object_shard_m5_navigation_retirement.gd=M5_RENAISSANCE_NAVIGATION_RETIREMENT_RESULT \
+            --test test_object_shard_m5_recut_retirement_reuse.gd=M5_RECUT_RETIREMENT_REUSE_RESULT \
+            --test test_object_shard_m5_native_authoring.gd=M5_RENAISSANCE_NATIVE_AUTHORING_RESULT \
+            --test test_object_shard_m5_original_input_refusal.gd=M5_RENAISSANCE_ORIGINAL_INPUT_REFUSAL \
+            --test test_object_shard_m5_scene_gallery.gd=M5_RENAISSANCE_GALLERY_RESULT \
+            --test test_object_shard_m5_recut_gallery.gd=M5_RENAISSANCE_RECUT_GALLERY_RESULT \
+            --test test_object_shard_m5_acid_severance.gd=M5_ACID_SEVERANCE_RESULT \
+            --test test_object_shard_m5_native_material_chemistry.gd=M5_RENAISSANCE_NATIVE_CHEMISTRY \
+            --test test_object_shard_m5_material_eligibility.gd=M5_MATERIAL_ELIGIBILITY_RESULT \
+            --test test_workbench_mechanical_material.gd=WORKBENCH_MECHANICAL_MATERIAL \
+            --test test_workbench_mechanical_retirement.gd=WORKBENCH_MECHANICAL_RETIREMENT \
+            --test test_cumulative_mechanical_workbench.gd=CUMULATIVE_MECHANICAL_WORKBENCH \
+            --scene object_shard_m5_destruction.tscn=M5_RENAISSANCE_LAB_RESULT \
+            --output build/join-engine
+      - name: Retain actual engine receipts and reductions
+        if: always() && matrix.target == 'linux'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cumulative-r5-material-engine-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/join-engine/
+            build/join-lfs/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Authenticate exact previously executed R5 adoption control
+        if: matrix.target == 'linux'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run view 47575497881 --json headSha,conclusion --jq '.headSha + " " + .conclusion' | grep -Fx '327c7db7ace2391ed7e47fd67e955e43628d6735 success'
+          gh run view 47573861670 --json headSha,conclusion --jq '.headSha + " " + .conclusion' | grep -Fx '7b2a3ca73163293ba362c59c44093b516a08a79f failure'
+          gh api repos/techrote/cybersand/actions/artifacts/15955363146 --jq '.digest' | grep -Fx 'sha256:070636389284b6594c39e3ee89f19ee670bf83b63a1e62942c4ff8df91dbaeed'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        if: matrix.target == 'linux'
+        with:
+          name: objectshard-adoption-engine-47573861670-1
+          path: ${{ runner.temp }}/adoption-artifact
+          run-id: 47573861670
+          github-token: ${{ github.token }}
+      - name: Alternate original dense and mixed R5 owner benchmark against exact adoption control
+        if: matrix.target == 'linux'
+        run: |
+          set -euo pipefail
+          git worktree add --detach "$RUNNER_TEMP/adoption-control" 7b2a3ca73163293ba362c59c44093b516a08a79f
+          python3 tools/ci/materialize_lfs.py --root "$RUNNER_TEMP/adoption-control" --expected-source 7b2a3ca73163293ba362c59c44093b516a08a79f --output build/join-control-lfs --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so --include godot/tools/gentek_reciprocal
+          chmod +x "$RUNNER_TEMP/adoption-control/godot/tools/gentek_reciprocal"
+          PYTHONPATH=tools/objectshard_m5/synthesis_qualification python3 -c 'import matched_performance as m; m.BASELINE="7b2a3ca73163293ba362c59c44093b516a08a79f"; m.BASELINE_BINARIES={"linux":"f457aef8c17931bae9c010edf98cac1c42785473ee2dfbb93f493dec9608965c"}; raise SystemExit(m.main())' \
+            --platform linux --baseline-root "$RUNNER_TEMP/adoption-control" --candidate-root "$PWD" \
+            --baseline-native-manifest "$RUNNER_TEMP/adoption-artifact/linux-native/native-candidate.json" \
+            --candidate-native-manifest build/rapier-production-native/native-candidate.json \
+            --godot-archive "$RUNNER_TEMP/godot.zip" --workers 2 --profiles mixed_compact_native,dense4096 --repeats 3 \
+            --output build/join-performance
+      - name: Preserve matched performance even if adverse
+        if: always() && matrix.target == 'linux'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cumulative-r5-material-performance-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/join-performance/
+            build/join-control-lfs/
+          if-no-files-found: warn
+          retention-days: 90

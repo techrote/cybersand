@@ -1,0 +1,90 @@
+{
+  "checks": 18,
+  "disposition": "Draft/HOLD",
+  "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "failures": [],
+  "native_sha256": "8c251a300a9fd2d8d483dc629273a4cb32e4a31dc248d2e8159bb174c5292a22",
+  "original_windows_failure": "Unresolved; successful nonreproduction is not causal correction",
+  "pause_transition": {
+    "admitted": true,
+    "after": {
+      "applied_empty": false,
+      "elapsed_usec": 29031035,
+      "flatten_pending": false,
+      "frame_error": "",
+      "mechanical_retired": false,
+      "message": "Mixed Actor Workshop ready. Play, inspect an NPC, Pilot inspected, then Hand back. Paint remains available.",
+      "native_failed": false,
+      "paint_busy": false,
+      "paused": true,
+      "pending_install": false,
+      "pending_physical": false,
+      "persistent_authoring_refusal": "",
+      "physical_error": "",
+      "physical_tick": 771,
+      "process_frame": 2134,
+      "published_native_error": "",
+      "published_native_tick": 446,
+      "reciprocal_busy": false,
+      "step_pending": false,
+      "terrain_ready": true
+    },
+    "before": {
+      "applied_empty": false,
+      "elapsed_usec": 29027793,
+      "flatten_pending": false,
+      "frame_error": "",
+      "mechanical_retired": false,
+      "message": "Mixed Actor Workshop ready. Play, inspect an NPC, Pilot inspected, then Hand back. Paint remains available.",
+      "native_failed": false,
+      "paint_busy": false,
+      "paused": false,
+      "pending_install": false,
+      "pending_physical": false,
+      "persistent_authoring_refusal": "",
+      "physical_error": "",
+      "physical_tick": 771,
+      "process_frame": 2134,
+      "published_native_error": "",
+      "published_native_tick": 446,
+      "reciprocal_busy": false,
+      "step_pending": false,
+      "terrain_ready": true
+    }
+  },
+  "physical_owner_acceptance": false,
+  "platform": "linux",
+  "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+  "raw_archive_published": false,
+  "raw_evidence": [
+    {
+      "bytes": 2529,
+      "path": "process.json",
+      "sha256": "9919db712aa6356cc04c7fcb91141011b22f8cb7eb87f7e30378eef41af58bfb"
+    },
+    {
+      "bytes": 5979,
+      "path": "test_workbench_running_workshop.log",
+      "sha256": "d19202de20d0c94f808b32a4a8d79573c83e074274fe86a44973b678aa937bda"
+    },
+    {
+      "bytes": 5774,
+      "path": "test_workbench_running_workshop-artifacts/workshop.json",
+      "sha256": "4807efc794411109127f366b403e00fe94f256f54fe3ad209d8878bd8988831a"
+    }
+  ],
+  "result": {
+    "diagnostic_error": false,
+    "name": "test_workbench_running_workshop",
+    "natural_completion": true,
+    "requires_display": false,
+    "returncode": 0,
+    "seconds": 36.135,
+    "status": "passed",
+    "timeout_seconds": 3940.0
+  },
+  "schema": "cybersand.cumulative-recovery.local-pause-readback.v1",
+  "scope": "Local Linux original registered Pause fixture with observation-only guard retention; not Windows or graphical qualification",
+  "source": "ad0745187e93f443630ecaa0f31e62e5443efd00",
+  "tree": "32ca20638dbeabd651d5e7128f58886ed42dac35"
+}

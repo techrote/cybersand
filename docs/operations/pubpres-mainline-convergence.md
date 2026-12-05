@@ -125,6 +125,40 @@ material history or publication is cached. The original three preset packet
 hashes, mutation controls, invalid inputs, concurrent callers and weak-reference
 lifetime control are checked by the 20-assertion focused regression.
 
+**Current on branch `perf/workbench-native-admission-phases` (converged from `perf/workbench-restore-authored-runs-cache`):**
+`Setup.rectangles` (`godot/scripts/workbench_setup.gd`) memoizes the last
+successful authored-run compilation, keyed by exact extent and a deep copy of
+the stamps. Only the Main thread uses the memo. Restore of an unchanged
+Mixed2048 start no longer recompiles 2048 rows on Main. On the physical owner
+machine its synchronous request fell from about 221–239 ms to 12–20 ms, and its
+frame gap from 228–247 ms to 67–69 ms. The roughly 0.9 s native admission of every
+Mixed2048 spawn, which remained when the memo was measured, is addressed in the next
+paragraph. See the [dated evidence](../audits/2026-11-29-workbench-restore-authored-runs.md).
+
+**Current on branch `perf/workbench-native-admission-phases`:** the worker,
+host and native prepared candidate report diagnostic phase timings in the
+`terrain_packet` and `physical_adopted` spawn rows (never receipt or hash inputs).
+The retained-World native facts are captured only when a construction refusal
+needs them. Prepared Workbench terrain installs with the existing lock-step
+budget (128 chunks / 4 ms). On the physical owner machine the Mixed2048
+Place/Reset/Restore halt fell from about 0.93–1.05 s to 0.76–0.80 s. Construction
+SHA-256 then moved to x86 SHA extensions with bulk payload bytes, and two redundant
+whole-World hashes were removed. The capture now streams bulk stored rows, and
+prepared collider tiles come from stored hard-surface bits with bit scans and reuse
+the receipt's candidate hash. The halt fell to about 0.57–0.60 s with every digest
+and refusal receipt byte-identical. Two further exact changes followed. The World
+physical fingerprint uses zero-run FNV-1a, with a permanent per-byte oracle in native
+tests. The runtime-file evidence SHA-256 is streamed natively.
+
+In the matched WB800-06C physical B-C-C-B the median Mixed2048 admission fell from
+about 0.55 s to **0.41–0.42 s**, with a worst frame of about 39 ms. Wave512 fell to
+about 0.14–0.16 s. The 250 ms objective remains unmet.
+
+All of these figures use local DLLs. Source-matched runtime publication, CI and
+owner acceptance are still outstanding; see the
+[delivery handover](../audits/wb800-admission-2026-11-30/delivery-handover.md) and the
+[dated evidence](../audits/2026-11-29-workbench-native-admission-phases.md).
+
 The [spawn witness](../../tools/pubpres_mainline/README.md) runs actual production
 Place/Reset/Restore, a real bounded keyboard pulse, coherent draw observation and
 real Rapier completion in Wave512 and Mixed2048. Recording-on and recording-off

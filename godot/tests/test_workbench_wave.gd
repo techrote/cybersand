@@ -124,6 +124,7 @@ func type_spin_text(field: SpinBox, text: String) -> bool:
 
 func click_spin_editor(field: SpinBox) -> bool:
 	var editor := field.get_line_edit()
+	if not require(field.is_visible_in_tree(),"numeric editor belongs to the visible production control group"): return false
 	var scroll := field.get_parent()
 	while scroll != null and not scroll is ScrollContainer: scroll = scroll.get_parent()
 	if scroll != null: scroll.ensure_control_visible(field)
@@ -594,6 +595,13 @@ func activation() -> bool:
 	# The action must commit child first and main second before construction.
 	panel.water_lab.select_tab(3)
 	panel.water_lab.window.position = Vector2i(480,300)
+	# X/Y now belongs to the production Actors & sources group. Keep the
+	# non-modal Water Lab open while exposing the actual main-window editor;
+	# the pending text must still be consumed through the real pointer path.
+	panel.workspace_layout.set_collapsed(false)
+	var main_tabs: TabContainer = panel.workspace_layout.tabs
+	for index: int in main_tabs.get_tab_count():
+		if main_tabs.get_tab_title(index) == "Actors & sources": main_tabs.current_tab = index
 	panel._position[0].value = 300
 	panel._position[1].value = 40
 	for frame: int in 2: await process_frame

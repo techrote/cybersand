@@ -1,0 +1,267 @@
+{
+  "engine": {
+    "path": "/home/agent/workbench-godot47/engine/Godot_v4.7-stable_linux.x86_64",
+    "sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "version": "4.7.stable.official.5b4e0cb0f"
+  },
+  "input_sha256": {
+    "godot/scripts/main.gd": "c3acb31a8e887a2e243e33f4fbc9a53e0ae4af8adf55dfb04bf8479842b5710b",
+    "godot/scripts/physical_actor_session.gd": "6df4302d2f9c7ccfac449f9e115ae05aaae84450bcdd4f7c6453afb42702d6a0",
+    "godot/scripts/shared_workbench.gd": "d65a72523f101427584ee4778ef8bc48e9ac1e84cc2cc56fe2ccc5485f0f6807",
+    "godot/scripts/simulation_worker.gd": "70784976aeba43208d94d4fe6bc2b94c3d755802128cddc61294970ccccb87fd",
+    "godot/tests/test_workbench_response_retirement.gd": "fcb6aed9ff03f20a31108559a91ea454afdbec9470779b32065db053371c64b0"
+  },
+  "original": {
+    "checks": 117,
+    "failures": [],
+    "headless": true,
+    "normal_cleanup": true,
+    "observations": {
+      "actions": {
+        "duplicate_revision": 33,
+        "effects": [
+          {
+            "actor_slot": 0,
+            "attempted_writes": 5,
+            "changed_cells": 5,
+            "consumed": true,
+            "epoch": 23,
+            "reads": 102,
+            "reason": "",
+            "sequence": 1,
+            "status": "applied"
+          }
+        ],
+        "equipment": [
+          {
+            "accepted": true,
+            "actor_id": 0,
+            "body_id": 6,
+            "changed_cells": 25,
+            "charge": 99.2,
+            "consumed": true,
+            "cooldown": 0.08,
+            "epoch": 23,
+            "equipment_epoch": 1,
+            "generation": 0,
+            "instance_id": "910495be29aea96ca0173745392d045f:23:0:equipment",
+            "operation": "use",
+            "power": 1.0,
+            "reason": "applied",
+            "request_id": "910495be29aea96ca0173745392d045f:23:0:equipment:1:1",
+            "run_id": "910495be29aea96ca0173745392d045f",
+            "sequence": 1,
+            "tick": 1,
+            "usable_index": 0,
+            "version": 1
+          }
+        ],
+        "original_revision": 33,
+        "sample_after": 4,
+        "sample_before": 3
+      },
+      "cancellation_consumption": {
+        "commands": [
+          {
+            "command": "stop",
+            "material": 0,
+            "origin": [
+              0,
+              0
+            ]
+          }
+        ],
+        "native_tick": 1,
+        "physical_tick": 0,
+        "remaining": [],
+        "revision": 34,
+        "sample": 6
+      },
+      "constructed_ordering": true,
+      "fresh_observation": {
+        "bridge_sample": 3,
+        "completed_sample": -1,
+        "epoch": 23,
+        "label": "fresh_observation",
+        "manual_steps": 0,
+        "native_failed": false,
+        "native_tick": 1,
+        "offered_sample": 3,
+        "pending_effects": 1,
+        "pending_equipment": 1,
+        "physical_tick": 0,
+        "prepared_sample": 2,
+        "result_valid": false,
+        "revision": 3,
+        "session": 1,
+        "waiting_sample": 3,
+        "worker_thread_started": false,
+        "world_generation": 1
+      },
+      "pause_retirement": {
+        "bridge_sample": 5,
+        "completed_sample": -1,
+        "epoch": 23,
+        "label": "pause_retirement",
+        "manual_steps": 0,
+        "native_failed": false,
+        "native_tick": 1,
+        "offered_sample": 5,
+        "pending_effects": 0,
+        "pending_equipment": 0,
+        "physical_tick": 0,
+        "prepared_sample": 5,
+        "previous_revision": 33,
+        "response_usec": 5662733,
+        "result_valid": false,
+        "revision": 34,
+        "session": 1,
+        "waiting_sample": 5,
+        "worker_thread_started": false,
+        "world_generation": 1
+      },
+      "receipt": {
+        "epoch": 23,
+        "prepared_revision": 2,
+        "retired_revision": 3,
+        "sample": 2,
+        "session": 1,
+        "status": "fresh_observation_required",
+        "world_generation": 1
+      },
+      "resumed": {
+        "bridge_sample": 6,
+        "completed_sample": -1,
+        "epoch": 23,
+        "label": "resumed",
+        "manual_steps": 0,
+        "native_failed": false,
+        "native_tick": 1,
+        "offered_sample": 6,
+        "pending_effects": 0,
+        "pending_equipment": 0,
+        "physical_tick": 0,
+        "prepared_sample": 5,
+        "result_valid": false,
+        "revision": 34,
+        "session": 1,
+        "waiting_sample": 6,
+        "worker_thread_started": false,
+        "world_generation": 1
+      },
+      "retired": {
+        "bridge_sample": 2,
+        "completed_sample": -1,
+        "epoch": 23,
+        "label": "retired",
+        "manual_steps": 0,
+        "native_failed": false,
+        "native_tick": 1,
+        "offered_sample": 2,
+        "pending_effects": 0,
+        "pending_equipment": 0,
+        "physical_tick": 0,
+        "prepared_sample": 2,
+        "previous_revision": 2,
+        "response_usec": 5656398,
+        "result_valid": false,
+        "revision": 3,
+        "session": 1,
+        "waiting_sample": 2,
+        "worker_thread_started": false,
+        "world_generation": 1
+      },
+      "same_native_sample_refused": true,
+      "single_step": {
+        "bridge_sample": 8,
+        "completed_sample": -1,
+        "epoch": 23,
+        "label": "single_step",
+        "manual_steps": 1,
+        "native_failed": false,
+        "native_tick": 1,
+        "offered_sample": 8,
+        "pending_effects": 0,
+        "pending_equipment": 0,
+        "physical_tick": 1,
+        "prepared_sample": 7,
+        "result_valid": false,
+        "revision": 35,
+        "session": 1,
+        "waiting_sample": 8,
+        "worker_thread_started": false,
+        "world_generation": 1
+      },
+      "step_retirement": {
+        "bridge_sample": 7,
+        "completed_sample": -1,
+        "epoch": 23,
+        "label": "step_retirement",
+        "manual_steps": 0,
+        "native_failed": false,
+        "native_tick": 1,
+        "offered_sample": 7,
+        "pending_effects": 0,
+        "pending_equipment": 0,
+        "physical_tick": 0,
+        "prepared_sample": 7,
+        "previous_revision": 34,
+        "response_usec": 5666739,
+        "result_valid": false,
+        "revision": 35,
+        "session": 1,
+        "waiting_sample": 7,
+        "worker_thread_started": false,
+        "world_generation": 1
+      },
+      "threaded_reproduction": false
+    },
+    "schema": "workbench-response-retirement-v1"
+  },
+  "original_four_population_contract": "unchanged",
+  "passed": true,
+  "physical_owner_acceptance": false,
+  "platform": "linux",
+  "process": {
+    "argv": [
+      "/home/agent/workbench-godot47/engine/Godot_v4.7-stable_linux.x86_64",
+      "--path",
+      "/home/agent/cybersand-wpc002/godot",
+      "--render-thread",
+      "safe",
+      "--audio-driver",
+      "Dummy",
+      "--headless",
+      "--script",
+      "res://tests/test_workbench_response_retirement.gd"
+    ],
+    "cleanup_confirmed": true,
+    "exit_code": 0,
+    "log_sha256": "a1970baefe62c1e07838d8408328df5c0688f3f70a9272ea9d5b7ba602839b45",
+    "pid": 27,
+    "seconds": 5.847,
+    "timed_out": false
+  },
+  "runtime": {
+    "godot/addons/cybersand_native/runtime-provenance.linux.json": {
+      "artifact": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+      "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+      "bytes": 5633848,
+      "manifest_sha256": "d042a3b60ff0b70d37ec27c3456eb499db0b2518738e23cbba2010d28ad2da4e",
+      "sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+      "unchanged_source_inputs": 115
+    },
+    "godot/addons/godot-rapier2d/runtime-provenance.linux.json": {
+      "artifact": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+      "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+      "bytes": 117275416,
+      "manifest_sha256": "5855a3132da91af8d3a9edffd520fbe8599f17f423fc791bd29fe9861e27c11b",
+      "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+      "unchanged_source_inputs": 4
+    }
+  },
+  "schema": "workbench-response-retirement-qualification-v1",
+  "scope": "source",
+  "source_commit": "fe1a8342db058e95699e762346359f9cd9080152",
+  "source_tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517"
+}

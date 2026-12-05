@@ -1,0 +1,37 @@
+{
+  "schema": "cybersand.cumulative-admission.docs-independent-readback.v1",
+  "run_id": 47308696385,
+  "job_id": 144958178555,
+  "attempt": 1,
+  "trigger": "pull_request",
+  "head_source": "0d3ed44fbc18954e9ac8ebbf5a630832c69748ee",
+  "actual_checkout": "7ea62f0d3b70817238f0854931822d9b330c6b5d",
+  "checkout_tree": "ef5efadb5ab657ae5b333ea635c60641789c455b",
+  "head_tree": "ef5efadb5ab657ae5b333ea635c60641789c455b",
+  "tree_identity_verified": true,
+  "status": "PASS",
+  "workflow_count": 193,
+  "policy_errors": [],
+  "scheduling_controls": 13,
+  "material_tests": 403,
+  "material_tests_seconds": 974.883,
+  "native_parity_status": "PASS",
+  "native_parity_material_slots": 198,
+  "native_parity_world_executed": false,
+  "native_parity_physics_qualification": false,
+  "dependency_pin_step": "SKIPPED by original trigger condition; not counted as executed",
+  "original_log_sha256": "f84ebcfb38a749b76553331eae1a050aedd137074094b72d3712d132c289cdf1",
+  "artifacts": {
+    "policy": {
+      "id": 15827512092,
+      "bytes": 41315,
+      "sha256": "79325e351b6422c191f46422749140a9aaf5de0f330bab46c04b147069001bdf"
+    },
+    "native_parity": {
+      "id": 15828902071,
+      "bytes": 15037,
+      "sha256": "2a4ca6d7d09a96ff0a09f6e7b6693aee7a34213c1a386638930e739d03b71d2b"
+    }
+  },
+  "disposition": "Draft/HOLD"
+}

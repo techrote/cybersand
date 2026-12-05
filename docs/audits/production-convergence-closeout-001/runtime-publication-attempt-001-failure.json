@@ -1,0 +1,112 @@
+{
+  "schema": "production-convergence-publication-failure-v1",
+  "source_commit": "2bf2edad62f8d2eca96be9c54e81bdfb619f848c",
+  "source_tree": "abb2ca928ffa4badfd174d42afafb3037bd50d45",
+  "request_sequence": 1,
+  "workflow_run": 46535816898,
+  "workflow_attempt": 1,
+  "workflow_url": "https://github.com/techrote/cybersand/actions/runs/46535816898",
+  "publish_job": 142268511716,
+  "failure_time_utc": "2026-11-30T23:37:24Z",
+  "classification": "publisher checkout omitted the established pinned companion documentation workspace",
+  "passed_before_failure": {
+    "publisher_guards": {
+      "inherited_contract_tests": 30,
+      "production_profile_tests": 15,
+      "evaluator_contract_tests": 10
+    },
+    "source_admission": true,
+    "linux_build_and_import_plus_13_cases": {
+      "job": 142262301731,
+      "status": "success",
+      "runtime_sha256": "13e581b165f2d476b52b3a01b526fb4fb0c361cd3b5def0f0ea57ee60a661cc8"
+    },
+    "windows_build": {
+      "job": 142262301553,
+      "status": "success"
+    },
+    "windows_import_plus_13_cases_and_package": {
+      "job": 142265089865,
+      "status": "success",
+      "runtime_sha256": "6cfad0d12be0213297cefbabef398ac38adfeb45ab52f9c2ee3aaef0c96541aa",
+      "package_manifest_sha256": "d004c5b6e02d418eed056211be7bac67fa30d9ecbe4c3204836431242291c5fc",
+      "package_qualification_sha256": "d8429c451cf98f4ab1ed0c22a547e73754bdb0d202531e673db1d9eafbd6a65f",
+      "package_cases": [
+        "import",
+        "test_wave_flow",
+        "test_workbench_canvas",
+        "test_workbench_wave",
+        "launcher"
+      ],
+      "payload_unchanged": true
+    },
+    "exact_source_and_four_path_index_verification": true,
+    "protected_source_compatibility": "PASS"
+  },
+  "failing_gate": "python3 tools/ci/check_repository.py",
+  "errors": [
+    "Q01: missing expected-fact source ../../SOURCE-PROVENANCE.json",
+    "Q04: missing expected-fact source ../../docs/WEB_THREADING.md",
+    "Q28: missing expected-fact source ../../tools/dev.py",
+    "Q28: missing expected-fact source ../../docs/LOCAL_DEVELOPMENT.md",
+    "Q29: missing expected-fact source ../../tools/dev.py",
+    "Q30: missing expected-fact source ../../validation/browser-results.json"
+  ],
+  "established_context": {
+    "workflow": ".github/workflows/documentation.yml",
+    "workflow_blob": "65121012075a0a9306221eb76a51e5116882bb24",
+    "companion_commit": "6a58311982941b75f46e22109a0829e5acb83c7e",
+    "companion_checkout": "workspace",
+    "candidate_checkout": "workspace/source",
+    "run_working_directory": "workspace/source",
+    "interpretation": "The retrieval fixture intentionally references the immutable companion above the current source checkout. The publisher had checked out only the current source at the workspace root."
+  },
+  "custody": {
+    "failed_job_created_local_four_path_commit": true,
+    "local_commit_short": "cdcd37aae",
+    "branch_push_reached": false,
+    "published_runtime": false,
+    "retained_owner_package_is_final_delivery": false,
+    "source_branch_unchanged_by_this_attempt": true,
+    "guards_disabled_or_relaxed": false,
+    "outside_evidence_fabricated": false
+  },
+  "correction": {
+    "workflow": ".github/workflows/production-runtime-publication.yml",
+    "workflow_blob": "ee716475d6797b9a93cc937f5c6b31961c98c65c",
+    "scope": "Mirror the documented pinned companion and child candidate layout only in the publisher job; adjust its two artifact destinations, assert the companion commit, and run check_docs before staging. Keep check_repository, protected-source, exact-source, four-path, single-parent and branch-lease checks intact.",
+    "credentials": "Companion checkout uses persist-credentials:false. Candidate checkout retains its .git credentials solely for the authorized push. The publisher job creates no archive and uploads no artifact.",
+    "validation": "Parsed both YAML documents and verified all other jobs unchanged, correct nested checkout/download/run paths, unchanged final stage/commit/check_repository/lease commands, and no publisher archive/upload step.",
+    "next_action": "Request sequence 2 rebuilds and re-executes under the corrected source identity. Do not relabel the first attempt's unpublished runtimes or owner package."
+  },
+  "artifacts": [
+    {
+      "id": 15435530831,
+      "name": "production-convergence-runtime-linux-46535816898-1",
+      "bytes": 2220121,
+      "sha256": "0f842d7acc19338b43230669ea9c6030e31834294d017eb7f3c9424c9257ad39",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46535816898/artifacts/15435530831"
+    },
+    {
+      "id": 15433987947,
+      "name": "production-convergence-build-windows-46535816898-1",
+      "bytes": 2560758,
+      "sha256": "aaa7ff2b6c3a41d223596123789b3311fa330ad89e82735e7f0fc12eb7cbdee8",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46535816898/artifacts/15433987947"
+    },
+    {
+      "id": 15433938622,
+      "name": "production-convergence-owner-windows-2bf2edad62f8d2eca96be9c54e81bdfb619f848c-1",
+      "bytes": 98913741,
+      "sha256": "fca67bc10b2e2413137851201c786ba500181ed49bf6997c603b39880c67d560",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46535816898/artifacts/15433938622"
+    },
+    {
+      "id": 15433554294,
+      "name": "production-convergence-runtime-windows-46535816898-1",
+      "bytes": 2616515,
+      "sha256": "d574d0f5b4eb64c63e9ae796f6aa42bca89339d775cebc4626e9beca23f9a3a7",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46535816898/artifacts/15433554294"
+    }
+  ]
+}

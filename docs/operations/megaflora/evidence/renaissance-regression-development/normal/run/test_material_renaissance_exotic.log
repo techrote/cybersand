@@ -1,0 +1,18 @@
+PASS descriptor_boundaries
+PASS gas_transport_ignition_and_expiry
+PASS resin_and_aerogel
+PASS finite_growth_and_long_idle
+PASS repair_and_morphology_require_resources
+PASS signals_propagate_refract_inhibit_and_exhaust
+PASS grey_goo_consumes_with_finite_budget
+SIGNAL_LOOP source_pulses=1 late_active_ticks=256 late_window=256 population=96
+PASS travelling_lifetimes_and_closed_signal_loop
+PASS exact_water_quantity_for_every_new_identity
+PASS parallel_masks_and_exact_continuation
+VISCOSITY_CONSUMER material_id=135 bays=96 ticks=1 moves_nu0=96 moves_nu128=54 moves_nu255=0 worker_parity=1 vertical_control_ticks=12 vertical_identical=1
+VISCOSITY_CONSUMER material_id=142 bays=96 ticks=1 moves_nu0=96 moves_nu128=42 moves_nu255=0 worker_parity=1 vertical_control_ticks=12 vertical_identical=1
+VISCOSITY_CONSUMER material_id=144 bays=96 ticks=1 moves_nu0=96 moves_nu128=42 moves_nu255=0 worker_parity=1 vertical_control_ticks=12 vertical_identical=1
+VISCOSITY_CONSUMER material_id=149 bays=96 ticks=1 moves_nu0=96 moves_nu128=50 moves_nu255=0 worker_parity=1 vertical_control_ticks=12 vertical_identical=1
+PASS new_liquid_viscosity_actual_consumer_and_negative_control
+PASS powders_and_structural_products_have_scoped_behavior
+PASS MATERIAL-RENAISSANCE-001 exotic contracts assertions=5683

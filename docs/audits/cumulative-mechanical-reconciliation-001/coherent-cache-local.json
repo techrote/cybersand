@@ -1,0 +1,1868 @@
+{
+  "cached_fields": [
+    "id",
+    "session",
+    "generation",
+    "body_generation",
+    "width",
+    "height",
+    "mass"
+  ],
+  "comparison": "Original full Dictionary.duplicate(true) control versus compact seven-scalar private record; all other measured phases unchanged",
+  "disposition": "Draft/HOLD",
+  "experiments": [
+    {
+      "attempt": "abba001",
+      "groups": [
+        {
+          "bodies": 0,
+          "engine_state_comparison_passed": true,
+          "independent_retained_state_traces_equal": true,
+          "phase_samples_per_owner": 48,
+          "segments": 4,
+          "state_trace_retention": "complete trajectory digest",
+          "timing": {
+            "population_synchronization_usec": {
+              "compact_over_original_mean_owner_p50": 0.9946157611355849,
+              "compact_owner_quantiles": [
+                {
+                  "p50": 919.0,
+                  "p95": 1457.0,
+                  "p99": 1865.0,
+                  "samples": 48,
+                  "worst": 1865.0
+                },
+                {
+                  "p50": 1113.0,
+                  "p95": 1945.0,
+                  "p99": 3685.0,
+                  "samples": 48,
+                  "worst": 3685.0
+                }
+              ],
+              "original_owner_quantiles": [
+                {
+                  "p50": 946.0,
+                  "p95": 1359.0,
+                  "p99": 1903.0,
+                  "samples": 48,
+                  "worst": 1903.0
+                },
+                {
+                  "p50": 1097.0,
+                  "p95": 2185.0,
+                  "p99": 2321.0,
+                  "samples": 48,
+                  "worst": 2321.0
+                }
+              ]
+            },
+            "total_interval_usec": {
+              "compact_over_original_mean_owner_p50": 1.0088105726872247,
+              "compact_owner_quantiles": [
+                {
+                  "p50": 2547.0,
+                  "p95": 4133.0,
+                  "p99": 11907.0,
+                  "samples": 48,
+                  "worst": 11907.0
+                },
+                {
+                  "p50": 3178.0,
+                  "p95": 8157.0,
+                  "p99": 11345.0,
+                  "samples": 48,
+                  "worst": 11345.0
+                }
+              ],
+              "original_owner_quantiles": [
+                {
+                  "p50": 2638.0,
+                  "p95": 3833.0,
+                  "p99": 6651.0,
+                  "samples": 48,
+                  "worst": 6651.0
+                },
+                {
+                  "p50": 3037.0,
+                  "p95": 6169.0,
+                  "p99": 7504.0,
+                  "samples": 48,
+                  "worst": 7504.0
+                }
+              ]
+            }
+          },
+          "trace_frames": 48,
+          "workers": 1
+        },
+        {
+          "bodies": 1,
+          "engine_state_comparison_passed": true,
+          "independent_retained_state_traces_equal": true,
+          "phase_samples_per_owner": 48,
+          "segments": 4,
+          "state_trace_retention": "complete trajectory digest",
+          "timing": {
+            "population_synchronization_usec": {
+              "compact_over_original_mean_owner_p50": 0.9335071707953064,
+              "compact_owner_quantiles": [
+                {
+                  "p50": 1026.0,
+                  "p95": 1384.0,
+                  "p99": 1682.0,
+                  "samples": 48,
+                  "worst": 1682.0
+                },
+                {
+                  "p50": 1122.0,
+                  "p95": 1662.0,
+                  "p99": 2324.0,
+                  "samples": 48,
+                  "worst": 2324.0
+                }
+              ],
+              "original_owner_quantiles": [
+                {
+                  "p50": 1154.0,
+                  "p95": 1914.0,
+                  "p99": 2226.0,
+                  "samples": 48,
+                  "worst": 2226.0
+                },
+                {
+                  "p50": 1147.0,
+                  "p95": 1788.0,
+                  "p99": 1912.0,
+                  "samples": 48,
+                  "worst": 1912.0
+                }
+              ]
+            },
+            "total_interval_usec": {
+              "compact_over_original_mean_owner_p50": 0.9050792054312295,
+              "compact_owner_quantiles": [
+                {
+                  "p50": 3296.0,
+                  "p95": 4797.0,
+                  "p99": 5034.0,
+                  "samples": 48,
+                  "worst": 5034.0
+                },
+                {
+                  "p50": 3903.0,
+                  "p95": 6068.0,
+                  "p99": 7878.0,
+                  "samples": 48,
+                  "worst": 7878.0
+                }
+              ],
+              "original_owner_quantiles": [
+                {
+                  "p50": 4017.0,
+                  "p95": 6137.0,
+                  "p99": 8990.0,
+                  "samples": 48,
+                  "worst": 8990.0
+                },
+                {
+                  "p50": 3937.0,
+                  "p95": 6407.0,
+                  "p99": 8957.0,
+                  "samples": 48,
+                  "worst": 8957.0
+                }
+              ]
+            }
+          },
+          "trace_frames": 81,
+          "workers": 1
+        },
+        {
+          "bodies": 4,
+          "engine_state_comparison_passed": true,
+          "independent_retained_state_traces_equal": true,
+          "phase_samples_per_owner": 48,
+          "segments": 4,
+          "state_trace_retention": "complete trajectory digest",
+          "timing": {
+            "population_synchronization_usec": {
+              "compact_over_original_mean_owner_p50": 0.9504078303425775,
+              "compact_owner_quantiles": [
+                {
+                  "p50": 1519.0,
+                  "p95": 2080.0,
+                  "p99": 3523.0,
+                  "samples": 48,
+                  "worst": 3523.0
+                },
+                {
+                  "p50": 1394.0,
+                  "p95": 1905.0,
+                  "p99": 3062.0,
+                  "samples": 48,
+                  "worst": 3062.0
+                }
+              ],
+              "original_owner_quantiles": [
+                {
+                  "p50": 1543.0,
+                  "p95": 1839.0,
+                  "p99": 1906.0,
+                  "samples": 48,
+                  "worst": 1906.0
+                },
+                {
+                  "p50": 1522.0,
+                  "p95": 1799.0,
+                  "p99": 2292.0,
+                  "samples": 48,
+                  "worst": 2292.0
+                }
+              ]
+            },
+            "total_interval_usec": {
+              "compact_over_original_mean_owner_p50": 0.9977024170572558,
+              "compact_owner_quantiles": [
+                {
+                  "p50": 5646.0,
+                  "p95": 8668.0,
+                  "p99": 16330.0,
+                  "samples": 48,
+                  "worst": 16330.0
+                },
+                {
+                  "p50": 5210.0,
+                  "p95": 7015.0,
+                  "p99": 10417.0,
+                  "samples": 48,
+                  "worst": 10417.0
+                }
+              ],
+              "original_owner_quantiles": [
+                {
+                  "p50": 5671.0,
+                  "p95": 6355.0,
+                  "p99": 11953.0,
+                  "samples": 48,
+                  "worst": 11953.0
+                },
+                {
+                  "p50": 5210.0,
+                  "p95": 7071.0,
+                  "p99": 7467.0,
+                  "samples": 48,
+                  "worst": 7467.0
+                }
+              ]
+            }
+          },
+          "trace_frames": 81,
+          "workers": 1
+        },
+        {
+          "bodies": 8,
+          "engine_state_comparison_passed": true,
+          "independent_retained_state_traces_equal": true,
+          "phase_samples_per_owner": 48,
+          "segments": 4,
+          "state_trace_retention": "complete trajectory digest",
+          "timing": {
+            "population_synchronization_usec": {
+              "compact_over_original_mean_owner_p50": 0.8913330400351958,
+              "compact_owner_quantiles": [
+                {
+                  "p50": 1949.0,
+                  "p95": 2210.0,
+                  "p99": 2781.0,
+                  "samples": 48,
+                  "worst": 2781.0
+                },
+                {
+                  "p50": 2103.0,
+                  "p95": 3052.0,
+                  "p99": 4749.0,
+                  "samples": 48,
+                  "worst": 4749.0
+                }
+              ],
+              "original_owner_quantiles": [
+                {
+                  "p50": 2148.0,
+                  "p95": 7340.0,
+                  "p99": 29415.0,
+                  "samples": 48,
+                  "worst": 29415.0
+                },
+                {
+                  "p50": 2398.0,
+                  "p95": 4982.0,
+                  "p99": 26483.0,
+                  "samples": 48,
+                  "worst": 26483.0
+                }
+              ]
+            },
+            "total_interval_usec": {
+              "compact_over_original_mean_owner_p50": 0.9318936877076412,
+              "compact_owner_quantiles": [
+                {
+                  "p50": 7447.0,
+                  "p95": 9059.0,
+                  "p99": 11142.0,
+                  "samples": 48,
+                  "worst": 11142.0
+                },
+                {
+                  "p50": 8261.0,
+                  "p95": 12275.0,
+                  "p99": 17948.0,
+                  "samples": 48,
+                  "worst": 17948.0
+                }
+              ],
+              "original_owner_quantiles": [
+                {
+                  "p50": 8165.0,
+                  "p95": 26620.0,
+                  "p99": 99541.0,
+                  "samples": 48,
+                  "worst": 99541.0
+                },
+                {
+                  "p50": 8691.0,
+                  "p95": 17574.0,
+                  "p99": 83378.0,
+                  "samples": 48,
+                  "worst": 83378.0
+                }
+              ]
+            }
+          },
+          "trace_frames": 81,
+          "workers": 1
+        },
+        {
+          "bodies": 12,
+          "engine_state_comparison_passed": true,
+          "independent_retained_state_traces_equal": true,
+          "phase_samples_per_owner": 48,
+          "segments": 4,
+          "state_trace_retention": "complete trajectory digest",
+          "timing": {
+            "population_synchronization_usec": {
+              "compact_over_original_mean_owner_p50": 0.821401077752117,
+              "compact_owner_quantiles": [
+                {
+                  "p50": 2683.0,
+                  "p95": 3066.0,
+                  "p99": 3727.0,
+                  "samples": 48,
+                  "worst": 3727.0
+                },
+                {
+                  "p50": 2652.0,
+                  "p95": 3276.0,
+                  "p99": 3821.0,
+                  "samples": 48,
+                  "worst": 3821.0
+                }
+              ],
+              "original_owner_quantiles": [
+                {
+                  "p50": 2978.0,
+                  "p95": 4208.0,
+                  "p99": 7844.0,
+                  "samples": 48,
+                  "worst": 7844.0
+                },
+                {
+                  "p50": 3517.0,
+                  "p95": 4619.0,
+                  "p99": 6569.0,
+                  "samples": 48,
+                  "worst": 6569.0
+                }
+              ]
+            },
+            "total_interval_usec": {
+              "compact_over_original_mean_owner_p50": 0.9075334846259956,
+              "compact_owner_quantiles": [
+                {
+                  "p50": 10087.0,
+                  "p95": 12814.0,
+                  "p99": 15137.0,
+                  "samples": 48,
+                  "worst": 15137.0
+                },
+                {
+                  "p50": 10308.0,
+                  "p95": 11637.0,
+                  "p99": 13215.0,
+                  "samples": 48,
+                  "worst": 13215.0
+                }
+              ],
+              "original_owner_quantiles": [
+                {
+                  "p50": 10782.0,
+                  "p95": 15047.0,
+                  "p99": 34643.0,
+                  "samples": 48,
+                  "worst": 34643.0
+                },
+                {
+                  "p50": 11691.0,
+                  "p95": 14484.0,
+                  "p99": 15003.0,
+                  "samples": 48,
+                  "worst": 15003.0
+                }
+              ]
+            }
+          },
+          "trace_frames": 81,
+          "workers": 1
+        },
+        {
+          "bodies": 16,
+          "engine_state_comparison_passed": true,
+          "independent_retained_state_traces_equal": true,
+          "phase_samples_per_owner": 48,
+          "segments": 4,
+          "state_trace_retention": "complete trajectory digest",
+          "timing": {
+            "population_synchronization_usec": {
+              "compact_over_original_mean_owner_p50": 0.9431442731277533,
+              "compact_owner_quantiles": [
+                {
+                  "p50": 3462.0,
+                  "p95": 6593.0,
+                  "p99": 7008.0,
+                  "samples": 48,
+                  "worst": 7008.0
+                },
+                {
+                  "p50": 3389.0,
+                  "p95": 4724.0,
+                  "p99": 4930.0,
+                  "samples": 48,
+                  "worst": 4930.0
+                }
+              ],
+              "original_owner_quantiles": [
+                {
+                  "p50": 3615.0,
+                  "p95": 6869.0,
+                  "p99": 12806.0,
+                  "samples": 48,
+                  "worst": 12806.0
+                },
+                {
+                  "p50": 3649.0,
+                  "p95": 5107.0,
+                  "p99": 11741.0,
+                  "samples": 48,
+                  "worst": 11741.0
+                }
+              ]
+            },
+            "total_interval_usec": {
+              "compact_over_original_mean_owner_p50": 1.050137078904871,
+              "compact_owner_quantiles": [
+                {
+                  "p50": 14320.0,
+                  "p95": 26631.0,
+                  "p99": 80914.0,
+                  "samples": 48,
+                  "worst": 80914.0
+                },
+                {
+                  "p50": 13642.0,
+                  "p95": 16278.0,
+                  "p99": 17607.0,
+                  "samples": 48,
+                  "worst": 17607.0
+                }
+              ],
+              "original_owner_quantiles": [
+                {
+                  "p50": 13525.0,
+                  "p95": 19840.0,
+                  "p99": 43048.0,
+                  "samples": 48,
+                  "worst": 43048.0
+                },
+                {
+                  "p50": 13102.0,
+                  "p95": 17063.0,
+                  "p99": 60555.0,
+                  "samples": 48,
+                  "worst": 60555.0
+                }
+              ]
+            }
+          },
+          "trace_frames": 81,
+          "workers": 1
+        },
+        {
+          "bodies": 4,
+          "engine_state_comparison_passed": true,
+          "independent_retained_state_traces_equal": true,
+          "phase_samples_per_owner": 48,
+          "segments": 4,
+          "state_trace_retention": "complete trajectory digest",
+          "timing": {
+            "population_synchronization_usec": {
+              "compact_over_original_mean_owner_p50": 0.9895124716553289,
+              "compact_owner_quantiles": [
+                {
+                  "p50": 1777.0,
+                  "p95": 2455.0,
+                  "p99": 2998.0,
+                  "samples": 48,
+                  "worst": 2998.0
+                },
+                {
+                  "p50": 1714.0,
+                  "p95": 2495.0,
+                  "p99": 2969.0,
+                  "samples": 48,
+                  "worst": 2969.0
+                }
+              ],
+              "original_owner_quantiles": [
+                {
+                  "p50": 1671.0,
+                  "p95": 1921.0,
+                  "p99": 2923.0,
+                  "samples": 48,
+                  "worst": 2923.0
+                },
+                {
+                  "p50": 1857.0,
+                  "p95": 2448.0,
+                  "p99": 2732.0,
+                  "samples": 48,
+                  "worst": 2732.0
+                }
+              ]
+            },
+            "total_interval_usec": {
+              "compact_over_original_mean_owner_p50": 0.9954664207776242,
+              "compact_owner_quantiles": [
+                {
+                  "p50": 6582.0,
+                  "p95": 8758.0,
+                  "p99": 9227.0,
+                  "samples": 48,
+                  "worst": 9227.0
+                },
+                {
+                  "p50": 6373.0,
+                  "p95": 9979.0,
+                  "p99": 15977.0,
+                  "samples": 48,
+                  "worst": 15977.0
+                }
+              ],
+              "original_owner_quantiles": [
+                {
+                  "p50": 6106.0,
+                  "p95": 7905.0,
+                  "p99": 10707.0,
+                  "samples": 48,
+                  "worst": 10707.0
+                },
+                {
+                  "p50": 6908.0,
+                  "p95": 10484.0,
+                  "p99": 113972.0,
+                  "samples": 48,
+                  "worst": 113972.0
+                }
+              ]
+            }
+          },
+          "trace_frames": 81,
+          "workers": 4
+        },
+        {
+          "bodies": 4,
+          "engine_state_comparison_passed": true,
+          "independent_retained_state_traces_equal": true,
+          "phase_samples_per_owner": 48,
+          "segments": 16,
+          "state_trace_retention": "complete trajectory digest",
+          "timing": {
+            "population_synchronization_usec": {
+              "compact_over_original_mean_owner_p50": 0.9108406453439004,
+              "compact_owner_quantiles": [
+                {
+                  "p50": 1740.0,
+                  "p95": 3996.0,
+                  "p99": 9455.0,
+                  "samples": 48,
+                  "worst": 9455.0
+                },
+                {
+                  "p50": 1478.0,
+                  "p95": 1848.0,
+                  "p99": 2472.0,
+                  "samples": 48,
+                  "worst": 2472.0
+                }
+              ],
+              "original_owner_quantiles": [
+                {
+                  "p50": 1892.0,
+                  "p95": 3467.0,
+                  "p99": 7434.0,
+                  "samples": 48,
+                  "worst": 7434.0
+                },
+                {
+                  "p50": 1641.0,
+                  "p95": 2185.0,
+                  "p99": 25111.0,
+                  "samples": 48,
+                  "worst": 25111.0
+                }
+              ]
+            },
+            "total_interval_usec": {
+              "compact_over_original_mean_owner_p50": 0.9613833834970753,
+              "compact_owner_quantiles": [
+                {
+                  "p50": 18483.0,
+                  "p95": 32798.0,
+                  "p99": 60405.0,
+                  "samples": 48,
+                  "worst": 60405.0
+                },
+                {
+                  "p50": 15375.0,
+                  "p95": 19897.0,
+                  "p99": 35230.0,
+                  "samples": 48,
+                  "worst": 35230.0
+                }
+              ],
+              "original_owner_quantiles": [
+                {
+                  "p50": 18909.0,
+                  "p95": 25232.0,
+                  "p99": 55754.0,
+                  "samples": 48,
+                  "worst": 55754.0
+                },
+                {
+                  "p50": 16309.0,
+                  "p95": 19553.0,
+                  "p99": 64272.0,
+                  "samples": 48,
+                  "worst": 64272.0
+                }
+              ]
+            }
+          },
+          "trace_frames": 81,
+          "workers": 1
+        }
+      ],
+      "independently_recomputed_quantile_records": 416,
+      "natural_completion": true,
+      "raw": {
+        "gzip_sha256": "3509bc75e4868a851ed21b58eb01c2f2269bf2e06bd4318a4a4736f3059dc823",
+        "original_bytes": 1344566,
+        "original_sha256": "51db68e9713006a0ef8ff57a015c78ec986af53acba56dea7a95556e721893ae",
+        "path": "docs/audits/cumulative-mechanical-reconciliation-001/native-mechanical-local-raw/coherent-cache-abba001.log.gz"
+      },
+      "returncode": 0,
+      "source_note": "Precommit implementation execution; terminal did not record source hashes. It is not upgraded to an exact-source qualification.",
+      "status": "PASS_SCOPED_SEMANTICS",
+      "terminal": {
+        "checks": 63547,
+        "failures": [],
+        "records": 32,
+        "scope": "ABBA actual coherent-material intervals and progressive mutation; no general owned/legacy or graphical throughput claim"
+      }
+    },
+    {
+      "attempt": "abba002",
+      "groups": [
+        {
+          "bodies": 0,
+          "engine_state_comparison_passed": true,
+          "independent_retained_state_traces_equal": true,
+          "phase_samples_per_owner": 48,
+          "segments": 4,
+          "state_trace_retention": "complete trajectory digest",
+          "timing": {
+            "population_synchronization_usec": {
+              "compact_over_original_mean_owner_p50": 0.955672068636797,
+              "compact_owner_quantiles": [
+                {
+                  "p50": 846.0,
+                  "p95": 1162.0,
+                  "p99": 1245.0,
+                  "samples": 48,
+                  "worst": 1245.0
+                },
+                {
+                  "p50": 1159.0,
+                  "p95": 1331.0,
+                  "p99": 1555.0,
+                  "samples": 48,
+                  "worst": 1555.0
+                }
+              ],
+              "original_owner_quantiles": [
+                {
+                  "p50": 927.0,
+                  "p95": 1164.0,
+                  "p99": 1184.0,
+                  "samples": 48,
+                  "worst": 1184.0
+                },
+                {
+                  "p50": 1171.0,
+                  "p95": 1449.0,
+                  "p99": 1808.0,
+                  "samples": 48,
+                  "worst": 1808.0
+                }
+              ]
+            },
+            "total_interval_usec": {
+              "compact_over_original_mean_owner_p50": 1.0088437602358336,
+              "compact_owner_quantiles": [
+                {
+                  "p50": 2634.0,
+                  "p95": 4502.0,
+                  "p99": 5134.0,
+                  "samples": 48,
+                  "worst": 5134.0
+                },
+                {
+                  "p50": 3526.0,
+                  "p95": 4993.0,
+                  "p99": 5582.0,
+                  "samples": 48,
+                  "worst": 5582.0
+                }
+              ],
+              "original_owner_quantiles": [
+                {
+                  "p50": 3004.0,
+                  "p95": 4145.0,
+                  "p99": 4505.0,
+                  "samples": 48,
+                  "worst": 4505.0
+                },
+                {
+                  "p50": 3102.0,
+                  "p95": 5254.0,
+                  "p99": 8623.0,
+                  "samples": 48,
+                  "worst": 8623.0
+                }
+              ]
+            }
+          },
+          "trace_frames": 48,
+          "workers": 1
+        },
+        {
+          "bodies": 1,
+          "engine_state_comparison_passed": true,
+          "independent_retained_state_traces_equal": true,
+          "phase_samples_per_owner": 48,
+          "segments": 4,
+          "state_trace_retention": "complete trajectory digest",
+          "timing": {
+            "population_synchronization_usec": {
+              "compact_over_original_mean_owner_p50": 1.0270038576939562,
+              "compact_owner_quantiles": [
+                {
+                  "p50": 1282.0,
+                  "p95": 4480.0,
+                  "p99": 6937.0,
+                  "samples": 48,
+                  "worst": 6937.0
+                },
+                {
+                  "p50": 1114.0,
+                  "p95": 1808.0,
+                  "p99": 2791.0,
+                  "samples": 48,
+                  "worst": 2791.0
+                }
+              ],
+              "original_owner_quantiles": [
+                {
+                  "p50": 1243.0,
+                  "p95": 1671.0,
+                  "p99": 1757.0,
+                  "samples": 48,
+                  "worst": 1757.0
+                },
+                {
+                  "p50": 1090.0,
+                  "p95": 1630.0,
+                  "p99": 3193.0,
+                  "samples": 48,
+                  "worst": 3193.0
+                }
+              ]
+            },
+            "total_interval_usec": {
+              "compact_over_original_mean_owner_p50": 1.212523961661342,
+              "compact_owner_quantiles": [
+                {
+                  "p50": 5623.0,
+                  "p95": 17810.0,
+                  "p99": 24953.0,
+                  "samples": 48,
+                  "worst": 24953.0
+                },
+                {
+                  "p50": 3865.0,
+                  "p95": 6600.0,
+                  "p99": 7206.0,
+                  "samples": 48,
+                  "worst": 7206.0
+                }
+              ],
+              "original_owner_quantiles": [
+                {
+                  "p50": 4125.0,
+                  "p95": 5090.0,
+                  "p99": 5587.0,
+                  "samples": 48,
+                  "worst": 5587.0
+                },
+                {
+                  "p50": 3700.0,
+                  "p95": 5529.0,
+                  "p99": 12381.0,
+                  "samples": 48,
+                  "worst": 12381.0
+                }
+              ]
+            }
+          },
+          "trace_frames": 81,
+          "workers": 1
+        },
+        {
+          "bodies": 4,
+          "engine_state_comparison_passed": true,
+          "independent_retained_state_traces_equal": true,
+          "phase_samples_per_owner": 48,
+          "segments": 4,
+          "state_trace_retention": "complete trajectory digest",
+          "timing": {
+            "population_synchronization_usec": {
+              "compact_over_original_mean_owner_p50": 1.171259842519685,
+              "compact_owner_quantiles": [
+                {
+                  "p50": 2120.0,
+                  "p95": 2858.0,
+                  "p99": 4233.0,
+                  "samples": 48,
+                  "worst": 4233.0
+                },
+                {
+                  "p50": 1450.0,
+                  "p95": 1848.0,
+                  "p99": 2377.0,
+                  "samples": 48,
+                  "worst": 2377.0
+                }
+              ],
+              "original_owner_quantiles": [
+                {
+                  "p50": 1504.0,
+                  "p95": 1880.0,
+                  "p99": 1984.0,
+                  "samples": 48,
+                  "worst": 1984.0
+                },
+                {
+                  "p50": 1544.0,
+                  "p95": 2168.0,
+                  "p99": 4462.0,
+                  "samples": 48,
+                  "worst": 4462.0
+                }
+              ]
+            },
+            "total_interval_usec": {
+              "compact_over_original_mean_owner_p50": 1.14511206069591,
+              "compact_owner_quantiles": [
+                {
+                  "p50": 7501.0,
+                  "p95": 10302.0,
+                  "p99": 14085.0,
+                  "samples": 48,
+                  "worst": 14085.0
+                },
+                {
+                  "p50": 5630.0,
+                  "p95": 7191.0,
+                  "p99": 10744.0,
+                  "samples": 48,
+                  "worst": 10744.0
+                }
+              ],
+              "original_owner_quantiles": [
+                {
+                  "p50": 5476.0,
+                  "p95": 9054.0,
+                  "p99": 10905.0,
+                  "samples": 48,
+                  "worst": 10905.0
+                },
+                {
+                  "p50": 5991.0,
+                  "p95": 11698.0,
+                  "p99": 12289.0,
+                  "samples": 48,
+                  "worst": 12289.0
+                }
+              ]
+            }
+          },
+          "trace_frames": 81,
+          "workers": 1
+        },
+        {
+          "bodies": 8,
+          "engine_state_comparison_passed": true,
+          "independent_retained_state_traces_equal": true,
+          "phase_samples_per_owner": 48,
+          "segments": 4,
+          "state_trace_retention": "complete trajectory digest",
+          "timing": {
+            "population_synchronization_usec": {
+              "compact_over_original_mean_owner_p50": 1.03351074315001,
+              "compact_owner_quantiles": [
+                {
+                  "p50": 2935.0,
+                  "p95": 6819.0,
+                  "p99": 8900.0,
+                  "samples": 48,
+                  "worst": 8900.0
+                },
+                {
+                  "p50": 2308.0,
+                  "p95": 3212.0,
+                  "p99": 3725.0,
+                  "samples": 48,
+                  "worst": 3725.0
+                }
+              ],
+              "original_owner_quantiles": [
+                {
+                  "p50": 2181.0,
+                  "p95": 3441.0,
+                  "p99": 5108.0,
+                  "samples": 48,
+                  "worst": 5108.0
+                },
+                {
+                  "p50": 2892.0,
+                  "p95": 3620.0,
+                  "p99": 3874.0,
+                  "samples": 48,
+                  "worst": 3874.0
+                }
+              ]
+            },
+            "total_interval_usec": {
+              "compact_over_original_mean_owner_p50": 1.1117136659436009,
+              "compact_owner_quantiles": [
+                {
+                  "p50": 11601.0,
+                  "p95": 37189.0,
+                  "p99": 59986.0,
+                  "samples": 48,
+                  "worst": 59986.0
+                },
+                {
+                  "p50": 8899.0,
+                  "p95": 11809.0,
+                  "p99": 13175.0,
+                  "samples": 48,
+                  "worst": 13175.0
+                }
+              ],
+              "original_owner_quantiles": [
+                {
+                  "p50": 8013.0,
+                  "p95": 9701.0,
+                  "p99": 15065.0,
+                  "samples": 48,
+                  "worst": 15065.0
+                },
+                {
+                  "p50": 10427.0,
+                  "p95": 13059.0,
+                  "p99": 16114.0,
+                  "samples": 48,
+                  "worst": 16114.0
+                }
+              ]
+            }
+          },
+          "trace_frames": 81,
+          "workers": 1
+        },
+        {
+          "bodies": 12,
+          "engine_state_comparison_passed": true,
+          "independent_retained_state_traces_equal": true,
+          "phase_samples_per_owner": 48,
+          "segments": 4,
+          "state_trace_retention": "complete trajectory digest",
+          "timing": {
+            "population_synchronization_usec": {
+              "compact_over_original_mean_owner_p50": 0.760337673486908,
+              "compact_owner_quantiles": [
+                {
+                  "p50": 2681.0,
+                  "p95": 3704.0,
+                  "p99": 5760.0,
+                  "samples": 48,
+                  "worst": 5760.0
+                },
+                {
+                  "p50": 2633.0,
+                  "p95": 3669.0,
+                  "p99": 5530.0,
+                  "samples": 48,
+                  "worst": 5530.0
+                }
+              ],
+              "original_owner_quantiles": [
+                {
+                  "p50": 3845.0,
+                  "p95": 4553.0,
+                  "p99": 32965.0,
+                  "samples": 48,
+                  "worst": 32965.0
+                },
+                {
+                  "p50": 3144.0,
+                  "p95": 3696.0,
+                  "p99": 6399.0,
+                  "samples": 48,
+                  "worst": 6399.0
+                }
+              ]
+            },
+            "total_interval_usec": {
+              "compact_over_original_mean_owner_p50": 0.8362508396886237,
+              "compact_owner_quantiles": [
+                {
+                  "p50": 10590.0,
+                  "p95": 14951.0,
+                  "p99": 17907.0,
+                  "samples": 48,
+                  "worst": 17907.0
+                },
+                {
+                  "p50": 10573.0,
+                  "p95": 12236.0,
+                  "p99": 14618.0,
+                  "samples": 48,
+                  "worst": 14618.0
+                }
+              ],
+              "original_owner_quantiles": [
+                {
+                  "p50": 14403.0,
+                  "p95": 18210.0,
+                  "p99": 73545.0,
+                  "samples": 48,
+                  "worst": 73545.0
+                },
+                {
+                  "p50": 10904.0,
+                  "p95": 12677.0,
+                  "p99": 17496.0,
+                  "samples": 48,
+                  "worst": 17496.0
+                }
+              ]
+            }
+          },
+          "trace_frames": 81,
+          "workers": 1
+        },
+        {
+          "bodies": 16,
+          "engine_state_comparison_passed": true,
+          "independent_retained_state_traces_equal": true,
+          "phase_samples_per_owner": 48,
+          "segments": 4,
+          "state_trace_retention": "complete trajectory digest",
+          "timing": {
+            "population_synchronization_usec": {
+              "compact_over_original_mean_owner_p50": 1.2204745762711864,
+              "compact_owner_quantiles": [
+                {
+                  "p50": 5540.0,
+                  "p95": 51166.0,
+                  "p99": 415297.0,
+                  "samples": 48,
+                  "worst": 415297.0
+                },
+                {
+                  "p50": 3461.0,
+                  "p95": 7497.0,
+                  "p99": 7936.0,
+                  "samples": 48,
+                  "worst": 7936.0
+                }
+              ],
+              "original_owner_quantiles": [
+                {
+                  "p50": 3673.0,
+                  "p95": 4316.0,
+                  "p99": 4969.0,
+                  "samples": 48,
+                  "worst": 4969.0
+                },
+                {
+                  "p50": 3702.0,
+                  "p95": 4740.0,
+                  "p99": 5179.0,
+                  "samples": 48,
+                  "worst": 5179.0
+                }
+              ]
+            },
+            "total_interval_usec": {
+              "compact_over_original_mean_owner_p50": 1.6954414267742175,
+              "compact_owner_quantiles": [
+                {
+                  "p50": 30998.0,
+                  "p95": 546761.0,
+                  "p99": 2090166.0,
+                  "samples": 48,
+                  "worst": 2090166.0
+                },
+                {
+                  "p50": 14823.0,
+                  "p95": 32024.0,
+                  "p99": 47119.0,
+                  "samples": 48,
+                  "worst": 47119.0
+                }
+              ],
+              "original_owner_quantiles": [
+                {
+                  "p50": 13538.0,
+                  "p95": 16453.0,
+                  "p99": 17089.0,
+                  "samples": 48,
+                  "worst": 17089.0
+                },
+                {
+                  "p50": 13488.0,
+                  "p95": 17097.0,
+                  "p99": 17811.0,
+                  "samples": 48,
+                  "worst": 17811.0
+                }
+              ]
+            }
+          },
+          "trace_frames": 81,
+          "workers": 1
+        },
+        {
+          "bodies": 4,
+          "engine_state_comparison_passed": true,
+          "independent_retained_state_traces_equal": true,
+          "phase_samples_per_owner": 48,
+          "segments": 4,
+          "state_trace_retention": "complete trajectory digest",
+          "timing": {
+            "population_synchronization_usec": {
+              "compact_over_original_mean_owner_p50": 0.8976099144290351,
+              "compact_owner_quantiles": [
+                {
+                  "p50": 1518.0,
+                  "p95": 1989.0,
+                  "p99": 2723.0,
+                  "samples": 48,
+                  "worst": 2723.0
+                },
+                {
+                  "p50": 1524.0,
+                  "p95": 2381.0,
+                  "p99": 6721.0,
+                  "samples": 48,
+                  "worst": 6721.0
+                }
+              ],
+              "original_owner_quantiles": [
+                {
+                  "p50": 1748.0,
+                  "p95": 2378.0,
+                  "p99": 4953.0,
+                  "samples": 48,
+                  "worst": 4953.0
+                },
+                {
+                  "p50": 1641.0,
+                  "p95": 4823.0,
+                  "p99": 8051.0,
+                  "samples": 48,
+                  "worst": 8051.0
+                }
+              ]
+            },
+            "total_interval_usec": {
+              "compact_over_original_mean_owner_p50": 0.988939708939709,
+              "compact_owner_quantiles": [
+                {
+                  "p50": 6040.0,
+                  "p95": 7660.0,
+                  "p99": 8159.0,
+                  "samples": 48,
+                  "worst": 8159.0
+                },
+                {
+                  "p50": 5852.0,
+                  "p95": 9637.0,
+                  "p99": 17800.0,
+                  "samples": 48,
+                  "worst": 17800.0
+                }
+              ],
+              "original_owner_quantiles": [
+                {
+                  "p50": 6163.0,
+                  "p95": 9178.0,
+                  "p99": 17075.0,
+                  "samples": 48,
+                  "worst": 17075.0
+                },
+                {
+                  "p50": 5862.0,
+                  "p95": 23068.0,
+                  "p99": 26981.0,
+                  "samples": 48,
+                  "worst": 26981.0
+                }
+              ]
+            }
+          },
+          "trace_frames": 81,
+          "workers": 4
+        },
+        {
+          "bodies": 4,
+          "engine_state_comparison_passed": true,
+          "independent_retained_state_traces_equal": true,
+          "phase_samples_per_owner": 48,
+          "segments": 16,
+          "state_trace_retention": "complete trajectory digest",
+          "timing": {
+            "population_synchronization_usec": {
+              "compact_over_original_mean_owner_p50": 0.9360024264482864,
+              "compact_owner_quantiles": [
+                {
+                  "p50": 1587.0,
+                  "p95": 2857.0,
+                  "p99": 4275.0,
+                  "samples": 48,
+                  "worst": 4275.0
+                },
+                {
+                  "p50": 1499.0,
+                  "p95": 1833.0,
+                  "p99": 2384.0,
+                  "samples": 48,
+                  "worst": 2384.0
+                }
+              ],
+              "original_owner_quantiles": [
+                {
+                  "p50": 1679.0,
+                  "p95": 3592.0,
+                  "p99": 23885.0,
+                  "samples": 48,
+                  "worst": 23885.0
+                },
+                {
+                  "p50": 1618.0,
+                  "p95": 2065.0,
+                  "p99": 2664.0,
+                  "samples": 48,
+                  "worst": 2664.0
+                }
+              ]
+            },
+            "total_interval_usec": {
+              "compact_over_original_mean_owner_p50": 1.0450841098502321,
+              "compact_owner_quantiles": [
+                {
+                  "p50": 17574.0,
+                  "p95": 22195.0,
+                  "p99": 95822.0,
+                  "samples": 48,
+                  "worst": 95822.0
+                },
+                {
+                  "p50": 16409.0,
+                  "p95": 20555.0,
+                  "p99": 23450.0,
+                  "samples": 48,
+                  "worst": 23450.0
+                }
+              ],
+              "original_owner_quantiles": [
+                {
+                  "p50": 16956.0,
+                  "p95": 45494.0,
+                  "p99": 59152.0,
+                  "samples": 48,
+                  "worst": 59152.0
+                },
+                {
+                  "p50": 15561.0,
+                  "p95": 19019.0,
+                  "p99": 22418.0,
+                  "samples": 48,
+                  "worst": 22418.0
+                }
+              ]
+            }
+          },
+          "trace_frames": 81,
+          "workers": 1
+        }
+      ],
+      "independently_recomputed_quantile_records": 416,
+      "natural_completion": true,
+      "raw": {
+        "gzip_sha256": "4c19d8ac1b0e4b244853e661ea8ac0592a32f43e7c1705e777cb8f6c414a2caf",
+        "original_bytes": 1345921,
+        "original_sha256": "724899d5bca17cb8ac3caabdc94e4500fa1e409e1a819caca2842793de0dacc1",
+        "path": "docs/audits/cumulative-mechanical-reconciliation-001/native-mechanical-local-raw/coherent-cache-abba002.log.gz"
+      },
+      "returncode": 0,
+      "status": "PASS_SCOPED_SEMANTICS",
+      "terminal": {
+        "base_benchmark_sha256": "e3c6c6cdc21572b157fc7fdd2a26255b63df4e121e564f9cb91bcc40662c4493",
+        "benchmark_sha256": "4873ba4c767b846097c3b928bbb0616c0ed26dc6e35308aca6573093392d8934",
+        "capacity_repeat": false,
+        "checks": 63547,
+        "failures": [],
+        "native_sha256": "36c5ccfce976b618ac74699caea1f5e94077e16a1c7fd100b0c0c1af764db58f",
+        "owner_sha256": "ab5928590cce61f227ccab376fe42556fc19a7f5868fc4868acd83016e3c3ecb",
+        "records": 32,
+        "scope": "ABBA actual coherent-material intervals and progressive mutation; no general owned/legacy or graphical throughput claim",
+        "source": "4e49adacdacb72dd79264c6e3d33bb668baf0d2b"
+      }
+    },
+    {
+      "attempt": "interleaved003",
+      "failure": "Typed Array[int] assignment from an untyped ternary aborted both interleaved groups before measurement and left owner leases. The terminal check failed; no performance result accepted.",
+      "groups": [],
+      "independently_recomputed_quantile_records": 0,
+      "natural_completion": true,
+      "raw": {
+        "gzip_sha256": "c75388fb57d980b67520a74f91ef0b8b11719ca9b37e479a9dcfcd7bd488440d",
+        "original_bytes": 1676,
+        "original_sha256": "a65f945ec644e6138c1fc7ec15fbfc1d4a571c32ec7c36465f3f9e07e6b6b0f5",
+        "path": "docs/audits/cumulative-mechanical-reconciliation-001/native-mechanical-local-raw/coherent-cache-interleaved003.log.gz"
+      },
+      "returncode": 1,
+      "status": "FAIL_APPARATUS",
+      "terminal": {
+        "base_benchmark_sha256": "e3c6c6cdc21572b157fc7fdd2a26255b63df4e121e564f9cb91bcc40662c4493",
+        "benchmark_sha256": "2c8872fb2fe010e53bb1991fec08895679fe5fcb2263f82970cdb482906fc576",
+        "capacity_repeat": false,
+        "checks": 8009,
+        "failures": [
+          "all actual owner leases released"
+        ],
+        "interleaved": true,
+        "native_sha256": "36c5ccfce976b618ac74699caea1f5e94077e16a1c7fd100b0c0c1af764db58f",
+        "owner_sha256": "ab5928590cce61f227ccab376fe42556fc19a7f5868fc4868acd83016e3c3ecb",
+        "records": 0,
+        "scope": "ABBA actual coherent-material intervals and progressive mutation; no general owned/legacy or graphical throughput claim",
+        "source": "af5abd73cf4756e0d6783376060f39610b36dfba"
+      }
+    },
+    {
+      "attempt": "interleaved004",
+      "groups": [
+        {
+          "bodies": 4,
+          "engine_state_comparison_passed": true,
+          "independent_retained_state_traces_equal": null,
+          "phase_samples_per_owner": 64,
+          "segments": 4,
+          "state_trace_retention": "Engine compared every interval, but this earlier version did not retain individual state hashes.",
+          "timing": {
+            "population_synchronization_usec": {
+              "compact_over_original_mean_owner_p50": 0.9410019775873434,
+              "compact_owner_quantiles": [
+                {
+                  "p50": 1413.0,
+                  "p95": 1788.0,
+                  "p99": 2471.0,
+                  "samples": 64,
+                  "worst": 2471.0
+                },
+                {
+                  "p50": 1442.0,
+                  "p95": 2160.0,
+                  "p99": 2921.0,
+                  "samples": 64,
+                  "worst": 2921.0
+                }
+              ],
+              "original_owner_quantiles": [
+                {
+                  "p50": 1490.0,
+                  "p95": 1765.0,
+                  "p99": 2776.0,
+                  "samples": 64,
+                  "worst": 2776.0
+                },
+                {
+                  "p50": 1544.0,
+                  "p95": 2301.0,
+                  "p99": 2853.0,
+                  "samples": 64,
+                  "worst": 2853.0
+                }
+              ]
+            },
+            "total_interval_usec": {
+              "compact_over_original_mean_owner_p50": 0.9343690288277811,
+              "compact_owner_quantiles": [
+                {
+                  "p50": 5454.0,
+                  "p95": 10733.0,
+                  "p99": 19103.0,
+                  "samples": 64,
+                  "worst": 19103.0
+                },
+                {
+                  "p50": 5793.0,
+                  "p95": 9636.0,
+                  "p99": 12702.0,
+                  "samples": 64,
+                  "worst": 12702.0
+                }
+              ],
+              "original_owner_quantiles": [
+                {
+                  "p50": 5733.0,
+                  "p95": 8779.0,
+                  "p99": 17346.0,
+                  "samples": 64,
+                  "worst": 17346.0
+                },
+                {
+                  "p50": 6304.0,
+                  "p95": 13216.0,
+                  "p99": 19069.0,
+                  "samples": 64,
+                  "worst": 19069.0
+                }
+              ]
+            }
+          },
+          "trace_frames": null,
+          "workers": 1
+        },
+        {
+          "bodies": 16,
+          "engine_state_comparison_passed": true,
+          "independent_retained_state_traces_equal": null,
+          "phase_samples_per_owner": 64,
+          "segments": 4,
+          "state_trace_retention": "Engine compared every interval, but this earlier version did not retain individual state hashes.",
+          "timing": {
+            "population_synchronization_usec": {
+              "compact_over_original_mean_owner_p50": 0.8732394366197183,
+              "compact_owner_quantiles": [
+                {
+                  "p50": 3699.0,
+                  "p95": 7778.0,
+                  "p99": 32423.0,
+                  "samples": 64,
+                  "worst": 32423.0
+                },
+                {
+                  "p50": 3803.0,
+                  "p95": 7137.0,
+                  "p99": 34645.0,
+                  "samples": 64,
+                  "worst": 34645.0
+                }
+              ],
+              "original_owner_quantiles": [
+                {
+                  "p50": 4264.0,
+                  "p95": 13610.0,
+                  "p99": 41219.0,
+                  "samples": 64,
+                  "worst": 41219.0
+                },
+                {
+                  "p50": 4327.0,
+                  "p95": 7732.0,
+                  "p99": 9986.0,
+                  "samples": 64,
+                  "worst": 9986.0
+                }
+              ]
+            },
+            "total_interval_usec": {
+              "compact_over_original_mean_owner_p50": 0.8791625644292581,
+              "compact_owner_quantiles": [
+                {
+                  "p50": 14539.0,
+                  "p95": 44248.0,
+                  "p99": 327265.0,
+                  "samples": 64,
+                  "worst": 327265.0
+                },
+                {
+                  "p50": 15822.0,
+                  "p95": 36749.0,
+                  "p99": 172509.0,
+                  "samples": 64,
+                  "worst": 172509.0
+                }
+              ],
+              "original_owner_quantiles": [
+                {
+                  "p50": 17957.0,
+                  "p95": 40047.0,
+                  "p99": 84486.0,
+                  "samples": 64,
+                  "worst": 84486.0
+                },
+                {
+                  "p50": 16577.0,
+                  "p95": 30275.0,
+                  "p99": 184883.0,
+                  "samples": 64,
+                  "worst": 184883.0
+                }
+              ]
+            }
+          },
+          "trace_frames": null,
+          "workers": 1
+        }
+      ],
+      "independently_recomputed_quantile_records": 0,
+      "natural_completion": true,
+      "raw": {
+        "gzip_sha256": "0fe33735e71a8f8f8369252bb0b04bdded16adbba5c9dac24b92cf0845ccad7f",
+        "original_bytes": 12036,
+        "original_sha256": "f6b5cf93841a4b8b69cdcbba0e36bb193ec12838d34bcc18614795068a8d0d4f",
+        "path": "docs/audits/cumulative-mechanical-reconciliation-001/native-mechanical-local-raw/coherent-cache-interleaved004.log.gz"
+      },
+      "returncode": 0,
+      "status": "PASS_SCOPED_SEMANTICS",
+      "terminal": {
+        "base_benchmark_sha256": "e3c6c6cdc21572b157fc7fdd2a26255b63df4e121e564f9cb91bcc40662c4493",
+        "benchmark_sha256": "d178eb38e054ca579ac498ab06ff5106df176b955667001ca66515286d37cd3c",
+        "capacity_repeat": false,
+        "checks": 15825,
+        "failures": [],
+        "interleaved": true,
+        "native_sha256": "36c5ccfce976b618ac74699caea1f5e94077e16a1c7fd100b0c0c1af764db58f",
+        "owner_sha256": "ab5928590cce61f227ccab376fe42556fc19a7f5868fc4868acd83016e3c3ecb",
+        "records": 8,
+        "scope": "ABBA actual coherent-material intervals and progressive mutation; no general owned/legacy or graphical throughput claim",
+        "source": "13688bb5113e2355077c45e50d94e4d8ec2ae88f"
+      }
+    },
+    {
+      "attempt": "interleaved005",
+      "groups": [
+        {
+          "bodies": 4,
+          "engine_state_comparison_passed": true,
+          "independent_retained_state_traces_equal": true,
+          "phase_samples_per_owner": 64,
+          "segments": 4,
+          "state_trace_retention": "full per-interval hashes",
+          "timing": {
+            "population_synchronization_usec": {
+              "compact_over_original_mean_owner_p50": 0.9449225473321858,
+              "compact_owner_quantiles": [
+                {
+                  "p50": 1943.0,
+                  "p95": 2769.0,
+                  "p99": 5978.0,
+                  "samples": 64,
+                  "worst": 5978.0
+                },
+                {
+                  "p50": 1900.0,
+                  "p95": 3422.0,
+                  "p99": 4264.0,
+                  "samples": 64,
+                  "worst": 4264.0
+                }
+              ],
+              "original_owner_quantiles": [
+                {
+                  "p50": 2055.0,
+                  "p95": 2903.0,
+                  "p99": 3211.0,
+                  "samples": 64,
+                  "worst": 3211.0
+                },
+                {
+                  "p50": 2012.0,
+                  "p95": 3011.0,
+                  "p99": 4422.0,
+                  "samples": 64,
+                  "worst": 4422.0
+                }
+              ]
+            },
+            "total_interval_usec": {
+              "compact_over_original_mean_owner_p50": 0.9947472436030789,
+              "compact_owner_quantiles": [
+                {
+                  "p50": 8448.0,
+                  "p95": 17283.0,
+                  "p99": 23009.0,
+                  "samples": 64,
+                  "worst": 23009.0
+                },
+                {
+                  "p50": 10679.0,
+                  "p95": 17229.0,
+                  "p99": 28398.0,
+                  "samples": 64,
+                  "worst": 28398.0
+                }
+              ],
+              "original_owner_quantiles": [
+                {
+                  "p50": 10304.0,
+                  "p95": 18868.0,
+                  "p99": 53353.0,
+                  "samples": 64,
+                  "worst": 53353.0
+                },
+                {
+                  "p50": 8924.0,
+                  "p95": 17748.0,
+                  "p99": 20094.0,
+                  "samples": 64,
+                  "worst": 20094.0
+                }
+              ]
+            }
+          },
+          "trace_frames": 64,
+          "workers": 1
+        },
+        {
+          "bodies": 16,
+          "engine_state_comparison_passed": true,
+          "independent_retained_state_traces_equal": true,
+          "phase_samples_per_owner": 64,
+          "segments": 4,
+          "state_trace_retention": "full per-interval hashes",
+          "timing": {
+            "population_synchronization_usec": {
+              "compact_over_original_mean_owner_p50": 0.8799691569568198,
+              "compact_owner_quantiles": [
+                {
+                  "p50": 5270.0,
+                  "p95": 9179.0,
+                  "p99": 18587.0,
+                  "samples": 64,
+                  "worst": 18587.0
+                },
+                {
+                  "p50": 5001.0,
+                  "p95": 8304.0,
+                  "p99": 12471.0,
+                  "samples": 64,
+                  "worst": 12471.0
+                }
+              ],
+              "original_owner_quantiles": [
+                {
+                  "p50": 5904.0,
+                  "p95": 9416.0,
+                  "p99": 15230.0,
+                  "samples": 64,
+                  "worst": 15230.0
+                },
+                {
+                  "p50": 5768.0,
+                  "p95": 10409.0,
+                  "p99": 18547.0,
+                  "samples": 64,
+                  "worst": 18547.0
+                }
+              ]
+            },
+            "total_interval_usec": {
+              "compact_over_original_mean_owner_p50": 0.9525637948964083,
+              "compact_owner_quantiles": [
+                {
+                  "p50": 23978.0,
+                  "p95": 42960.0,
+                  "p99": 73321.0,
+                  "samples": 64,
+                  "worst": 73321.0
+                },
+                {
+                  "p50": 23654.0,
+                  "p95": 37539.0,
+                  "p99": 115781.0,
+                  "samples": 64,
+                  "worst": 115781.0
+                }
+              ],
+              "original_owner_quantiles": [
+                {
+                  "p50": 25167.0,
+                  "p95": 36913.0,
+                  "p99": 52110.0,
+                  "samples": 64,
+                  "worst": 52110.0
+                },
+                {
+                  "p50": 24837.0,
+                  "p95": 38285.0,
+                  "p99": 53017.0,
+                  "samples": 64,
+                  "worst": 53017.0
+                }
+              ]
+            }
+          },
+          "trace_frames": 64,
+          "workers": 1
+        }
+      ],
+      "independently_recomputed_quantile_records": 104,
+      "natural_completion": true,
+      "raw": {
+        "gzip_sha256": "6d6e187f5a10a70eb2a62f26714aa92b8c7d7d6b9977135e4da591e43371fe7b",
+        "original_bytes": 268748,
+        "original_sha256": "d5f0e4c4231cdbba026d265511a4c75c6bd8ba1c9a7a1538489237eb8f20dfd2",
+        "path": "docs/audits/cumulative-mechanical-reconciliation-001/native-mechanical-local-raw/coherent-cache-interleaved005.log.gz"
+      },
+      "returncode": 0,
+      "status": "PASS_SCOPED_SEMANTICS",
+      "terminal": {
+        "base_benchmark_sha256": "e3c6c6cdc21572b157fc7fdd2a26255b63df4e121e564f9cb91bcc40662c4493",
+        "benchmark_sha256": "305c0fca702419b6621eea32479c1c719962d29128ac2b536dee6c96668e3fc5",
+        "capacity_repeat": false,
+        "checks": 15825,
+        "failures": [],
+        "interleaved": true,
+        "native_sha256": "36c5ccfce976b618ac74699caea1f5e94077e16a1c7fd100b0c0c1af764db58f",
+        "owner_sha256": "ab5928590cce61f227ccab376fe42556fc19a7f5868fc4868acd83016e3c3ecb",
+        "records": 8,
+        "scope": "ABBA actual coherent-material intervals and progressive mutation; no general owned/legacy or graphical throughput claim",
+        "source": "56406eb84920528ac5dabe674485064e46e2a82c"
+      }
+    }
+  ],
+  "identity": {
+    "backend_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+    "build_elapsed_seconds": 129.9823582379977,
+    "build_jobs": 2,
+    "build_manifest_sha256": "02db9477f0f4015b25f2593a67a57835ffd7f7fb62490862cc7264aa95811c2e",
+    "compiler": "GCC14.2 development build; toolchain drift explicitly enabled",
+    "godot": "4.7-stable official 5b4e0cb0f",
+    "godot_cpp": "101ae38034304346a46ea9ea84ae156d3e860496",
+    "qualification": "local development execution, not pinned hosted publication or physical owner acceptance",
+    "rapier_addon": "0.35.2 selected deferred-BVH backend",
+    "runtime_bytes": 6400576,
+    "runtime_sha256": "36c5ccfce976b618ac74699caea1f5e94077e16a1c7fd100b0c0c1af764db58f",
+    "source": "b2ede9416129e0b1357f82820d8b9fc0440481d0",
+    "tree": "527c5b9a9be4e9138287791edcda78a4252d27fc"
+  },
+  "implementation": "4e49adacdacb72dd79264c6e3d33bb668baf0d2b",
+  "interpretation": "The bounded cache retains all consumed private identity values and reduces copying. Interleaved controls support a population-synchronization reduction. Sequential observations include a 69.5 percent capacity slowdown and remain adverse evidence; favorable runs do not erase them.",
+  "original_regressions": [
+    {
+      "checks": 40420,
+      "engine_diagnostics": [],
+      "fixture": "test_mechanical_material_flight",
+      "natural_completion": true,
+      "owner_sha256": "ab5928590cce61f227ccab376fe42556fc19a7f5868fc4868acd83016e3c3ecb",
+      "raw": {
+        "gzip_sha256": "86fd14a4e599c7574d1c18b68d0b52e51b37dc4a7a4fd84096813b9160d3e99b",
+        "original_bytes": 177820,
+        "original_sha256": "15220ff62a0bd519a97a43648b48c4f8ab5b1d1ad4b3277a40a39404301c5798",
+        "path": "docs/audits/cumulative-mechanical-reconciliation-001/native-mechanical-local-raw/coherent-cache-test_mechanical_material_flight.log.gz"
+      },
+      "returncode": 0,
+      "runtime_sha256": "36c5ccfce976b618ac74699caea1f5e94077e16a1c7fd100b0c0c1af764db58f",
+      "scope": "Complete original fixture on actual cumulative development native and selected Rapier; result does not close broader vehicle or reconstruction domains"
+    },
+    {
+      "checks": 4580,
+      "engine_diagnostics": [],
+      "fixture": "test_object_shard_owned_lifecycle",
+      "natural_completion": true,
+      "owner_sha256": "ab5928590cce61f227ccab376fe42556fc19a7f5868fc4868acd83016e3c3ecb",
+      "raw": {
+        "gzip_sha256": "ecdac678405345bb36a17e98e47800c2ae9faede6f3332a7f007f00d90d18f88",
+        "original_bytes": 8973,
+        "original_sha256": "6af36365e6ccfa4d56168ba7495642aee165b43a827031ae984b781c0dda7395",
+        "path": "docs/audits/cumulative-mechanical-reconciliation-001/native-mechanical-local-raw/coherent-cache-test_object_shard_owned_lifecycle.log.gz"
+      },
+      "returncode": 0,
+      "runtime_sha256": "36c5ccfce976b618ac74699caea1f5e94077e16a1c7fd100b0c0c1af764db58f",
+      "scope": "Complete original fixture on actual cumulative development native and selected Rapier; result does not close broader vehicle or reconstruction domains"
+    },
+    {
+      "checks": 2072,
+      "engine_diagnostics": [],
+      "fixture": "test_object_shard_owned_chemistry",
+      "natural_completion": true,
+      "owner_sha256": "ab5928590cce61f227ccab376fe42556fc19a7f5868fc4868acd83016e3c3ecb",
+      "raw": {
+        "gzip_sha256": "cbe21e90b6f271a957c1047c1f60e5276780eacd591e40b8cc442636852dd2ed",
+        "original_bytes": 36023,
+        "original_sha256": "a3b9ff8ab1f56c3a5d96889f89a1325591788accfa0d0e3036790ebaec27abe0",
+        "path": "docs/audits/cumulative-mechanical-reconciliation-001/native-mechanical-local-raw/coherent-cache-test_object_shard_owned_chemistry.log.gz"
+      },
+      "returncode": 0,
+      "runtime_sha256": "36c5ccfce976b618ac74699caea1f5e94077e16a1c7fd100b0c0c1af764db58f",
+      "scope": "Complete original fixture on actual cumulative development native and selected Rapier; result does not close broader vehicle or reconstruction domains"
+    }
+  ],
+  "physical_owner_acceptance": false,
+  "preserved": [
+    "complete native material frame",
+    "detached rich material snapshots",
+    "generation and body-generation fences",
+    "fresh geometry/mass/COM/inertia validation",
+    "same-World custody through query-flush retirement"
+  ],
+  "qualification_limit": "Local development actual-World/selected-Rapier evidence. Host contention is uncontrolled. No general owned/legacy throughput, graphical performance, native release performance, or physical owner acceptance claim.",
+  "ratio_definition": "Mean of two compact-owner p50 durations divided by mean of two original-owner p50 durations; lower is faster",
+  "schema": "cybersand.cmr001.coherent-cache-local.v1"
+}

@@ -4,6 +4,7 @@ const Setup = preload("res://scripts/workbench_setup.gd")
 const WaterComparisonScenes = preload("res://scripts/workbench_water_comparison_scenes.gd")
 const GeneratedMaps = preload("res://scripts/workbench_generated_map.gd")
 const MaterialBaseline = preload("res://scripts/workbench_material_baseline.gd")
+const MaterialHelp = preload("res://scripts/material_renaissance_help.gd")
 const PaintEditor = preload("res://scripts/workbench_paint_editor_controller.gd")
 const ArtBatchPanel = preload("res://scripts/art_batch_panel.gd")
 const WorkbenchBridge = preload("res://scripts/workbench_physics_bridge.gd")
@@ -18,6 +19,9 @@ const RESPONSE_LABELS := ["LA-SA · selective arrivals","LA · all events","LA �
 const ZOOMS := [Vector2i(240,135),Vector2i(480,270),Vector2i(960,540)]
 const TOOL_NAMES := ["Paint","Place body","Select body","Move selected","Place source","Grab physical part","Place / rotate (paused)"]
 var actor_interaction: RefCounted
+var input_policy: Node
+var camera_navigation: Node
+var actions: Node
 var _pending_sandbox_demo := ""
 var _generated_dialog := preload("res://scripts/workbench_generator_dialog.gd").new()
 var _materials_lab_window: Window
@@ -75,6 +79,7 @@ var _instances := OptionButton.new()
 var _material := OptionButton.new()
 var _response := OptionButton.new()
 var _camera := OptionButton.new()
+var _applied_camera_mode := 0
 var _focus_pending: bool = false
 var _brush := SpinBox.new()
 var _fire := CheckButton.new()
@@ -102,6 +107,7 @@ var _zoom := 1
 var _last_status_ms := -1000
 var _runtime_label := ""
 var _processor_label := ""
+var workspace_layout: Node
 # WCX/BW-001 experimental Water spray controls (separate owner script).
 var water_lab := preload("res://scripts/workbench_water_lab.gd").new()
 var water_spray := preload("res://scripts/workbench_water_spray_panel.gd").new()
@@ -212,7 +218,7 @@ func _row(parent: Control) -> HFlowContainer:
 
 func _button(row: Control, caption: String, action: Callable) -> Button:
 	var button := Button.new()
-	button.focus_mode = Control.FOCUS_NONE
+	button.focus_mode = Control.FOCUS_ALL
 	button.text = caption
 	button.pressed.connect(func() -> void:
 		_commit_field(button.get_viewport())
@@ -226,7 +232,7 @@ func _label(row: Control, caption: String) -> void:
 	row.add_child(label)
 
 func _picker(row: Control, picker: OptionButton, names: Array, action: Callable = Callable()) -> void:
-	picker.focus_mode = Control.FOCUS_NONE
+	picker.focus_mode = Control.FOCUS_ALL
 	if picker in [_model,_roster,_instances]:
 		picker.fit_to_longest_item = false
 		picker.clip_text = true
@@ -248,7 +254,7 @@ func _spin(row: Control, caption: String, field: SpinBox, low: float, high: floa
 	row.add_child(field)
 	return field
 
-func setup(controller: Control, recovery: Dictionary = {}) -> void:
+func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dictionary = {}) -> void:
 	host = controller
 	# No previous Art conversation or profile session is read at game startup.
 	_art_history_session = {"state":"no_session","source":"","error":""}
@@ -258,6 +264,12 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 		if child != host.world_view: child.hide()
 	layout.add_child(self)
 	layout.move_child(self,0)
+	input_policy = preload("res://scripts/workbench_input_policy.gd").new()
+	add_child(input_policy)
+	input_policy.mount(self)
+	camera_navigation = preload("res://scripts/workbench_camera_navigation.gd").new()
+	add_child(camera_navigation)
+	camera_navigation.mount(self)
 	host.world_view.custom_minimum_size = Vector2(0,180)
 	host.world_view.mouse_filter = Control.MOUSE_FILTER_STOP
 	host.world_view.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -277,6 +289,7 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 	_button(row,"New from generator…",func() -> void: _generated_dialog.open_new())
 	_button(row,"Reciprocal assembly…",open_reciprocal)
 	_button(row,"Materials Lab…",open_materials_lab)
+	_button(row,"Structures / Mechanics…",func() -> void: host.open_workbench_mechanics())
 	_button(row,"Strata Theatre…",open_strata)
 	_button(row,"Water Lab…",water_lab.open)
 	engine_lab = preload("res://scripts/workbench_engine_lab.gd").new()
@@ -295,9 +308,8 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 	_button(row,"Batch Lab…",open_batch_lab)
 	_button(row,"Architecture…",open_architecture_lab)
 	_button(row,"Details",func() -> void: _details.visible = not _details.visible)
-	_button(row,"Menu [F2]",func() -> void:
-		if host.has_method(&"request_persistent_exit"): host.call(&"request_persistent_exit","launcher")
-		else: get_tree().change_scene_to_file("res://feature_launcher.tscn"))
+	var navigation := get_node("/root/FeatureNavigation")
+	navigation.navigation_failed.connect(refuse)
 	row = _row(self)
 	_picker(row,_tool,TOOL_NAMES)
 	_tool.item_selected.connect(func(_index: int) -> void: _cancel())
@@ -309,8 +321,12 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 	_model.tooltip_text = "Model for Place at X/Y, cursor placement, and Replace selected. Use Pilot to switch immediately."
 	_button(row,"Place at X/Y",func() -> void: place(model_choice(),entered_position()))
 	_label(row,"Instance")
-	_picker(row,_instances,[],func(i: int) -> void: select_instance(_instances.get_item_id(i)))
-	_button(row,"Focus",focus_selected)
+	_picker(row,_instances,[],func(i: int) -> void:
+		# OptionButton changes before the owner can refuse a pending request.
+		# Keep its displayed choice bound to the admitted actor selection.
+		if not select_instance(_instances.get_item_id(i)):
+			_instances.select(_instances.get_item_index(selected_id())))
+	_button(row,"Focus",func() -> void: camera_navigation.focus_inspected())
 	_button(row,"Replace with model",replace_selected)
 	_button(row,"Remove",remove_selected)
 	_picker(row,_material,Setup.MATERIAL_NAMES,func(i: int) -> void:
@@ -364,7 +380,7 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 	_button(row,"Reload JSON + reset",reload_definitions)
 	row = _row(_details)
 	for axis: String in ["New width","height"]:
-		_extent.append(_spin(row,axis,SpinBox.new(),512,2048,64,2048))
+		_extent.append(_spin(row,axis,SpinBox.new(),512,Setup.MAX_CANVAS_SIDE,64,2048))
 	_name.text = "my-canvas"
 	_name.custom_minimum_size.x = 150
 	_name.focus_entered.connect(_cancel)
@@ -397,7 +413,14 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 	add_child(_flatten_confirmation)
 	_material.clear()
 	for material_id: int in host.simulation_worker.paint_materials():
+		if material_id == 132: _material.add_separator("Industrial & energetic")
+		if material_id == 139: _material.add_separator("Programmable matter")
+		if material_id == 150: _material.add_separator("Living flora")
+		if material_id == 157: _material.add_separator("Living critters")
+		if material_id == 161: _material.add_separator("Experimental laboratory")
 		_material.add_item("%s · %d" % [host.material_name(material_id).capitalize(),material_id],material_id)
+		var play_help: String = MaterialHelp.for_material(material_id)
+		if not play_help.is_empty(): _material.set_item_tooltip(_material.item_count-1,play_help)
 	_brush.min_value = 0
 	_brush.tooltip_text = "Radius in cells. Zero paints one cell; [ and ] adjust width."
 	_liquids = host.playable_session_panel.policy_editor
@@ -413,14 +436,24 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 	_status.max_lines_visible = 2
 	_status.mouse_filter = Control.MOUSE_FILTER_PASS
 	add_child(_status)
+	_status.theme_changed.connect(_update_status_minimum_height)
+	_update_status_minimum_height()
+	workspace_layout = preload("res://scripts/workbench_workspace_layout.gd").new()
+	add_child(workspace_layout)
+	workspace_layout.mount(self)
 	DisplayServer.window_set_title("CyberSand · Development workbench")
 	_processor_label = "%s · %d logical CPUs" % [OS.get_processor_name(),OS.get_processor_count()]
 	var binary := "cybersand_native.windows.x86_64.dll" if OS.get_name() == "Windows" else "libcybersand_native.linux.x86_64.so"
 	var binary_hash := FileAccess.get_sha256("res://addons/cybersand_native/bin/"+binary)
 	_runtime_label = "%s · Godot %s · native %s · definitions %s" % [OS.get_name(),Engine.get_version_info().string,binary_hash.left(12),Fleet.registry_hash().left(12)]
+	workspace_layout.finish_mount()
+	actions = preload("res://scripts/workbench_actions.gd").new()
+	add_child(actions)
+	actions.mount(self)
 	if host.has_method(&"persistent_bootstrap_pending") and host.call(&"persistent_bootstrap_pending"): return
 	if recovery.is_empty(): new_canvas.call_deferred()
-	else: apply.call_deferred(recovery)
+	else: apply.call_deferred(recovery,false,0,false,false,
+		recovery_sources.get("generated_packet",{}),recovery_sources.get("material_baseline",{}),false)
 
 
 func _ensure_art_batches() -> Window:
@@ -908,14 +941,19 @@ func persistent_restore_camera(camera: Dictionary) -> void:
 	if not origin is Array or origin.size() != 2 or not size is Array or size.size() != 2: return
 	if not is_finite(float(origin[0])) or not is_finite(float(origin[1])): return
 	_zoom = clampi(int(camera.get("zoom",1)),0,ZOOMS.size()-1)
-	_camera.select(clampi(int(camera.get("mode",0)),0,2))
+	_select_camera_mode(clampi(int(camera.get("mode",0)),0,2))
 	host.current_view_size = Vector2i(clampi(int(size[0]),1,2048),clampi(int(size[1]),1,2048))
 	host.camera_origin = Vector2(origin[0],origin[1])
 
 func _editable() -> bool:
+	if _mechanical_owner_retired(): return refuse("Structures has retired this native World. Restore start before continuing.")
 	if busy() or applied.is_empty():
 		return refuse("Wait for the current owner transaction.")
 	return true
+
+func _mechanical_owner_retired() -> bool:
+	return host.has_method("workbench_mechanical_replacement_required") \
+		and not host.workbench_mechanical_active() and host.workbench_mechanical_replacement_required()
 
 func _flatten_pressed() -> void:
 	if is_flatten_pending():
@@ -940,6 +978,8 @@ func _refuse_flatten(reason: String) -> Dictionary:
 	return {"ok":false,"reason":reason}
 
 func request_flatten(capacity_bytes: int = 2048*2048*2) -> Dictionary:
+	if host != null and host.has_method("workbench_mechanical_active") and host.workbench_mechanical_active():
+		return _refuse_flatten("Flatten cannot capture native coherent-material inventory. Save the authored start or restore it to turn Structures off.")
 	if actor_interaction != null: actor_interaction.cancel("flatten")
 	var layer_guard := strata_play_edit_reason()
 	if not layer_guard.is_empty(): return _refuse_flatten("Flatten changes Play material history. " + layer_guard)
@@ -1045,6 +1085,9 @@ func apply(candidate: Dictionary, preserve: bool = false, reset_id: int = 0,
 		generated_packet: Dictionary = {}, material_baseline: Dictionary = {},
 		apply_staged_water: bool = true, pose_overrides: Dictionary = {}, authoring_patch: Dictionary = {},
 		retain_layers: bool = false) -> bool:
+	if host.has_method("workbench_mechanical_active") and (host.workbench_mechanical_active() or _mechanical_owner_retired()):
+		if preserve: return refuse("This operation replaces native ownership. End mechanics / Restore start first; ordinary material painting remains available.")
+		return host.workbench_restart(candidate,generated_packet,material_baseline)
 	if is_instance_valid(strata) and strata.authoring_busy(): return refuse("Finish or stop Strata native authoring before replacing its source.")
 	if busy(): return refuse("Wait for the current owner transaction.")
 	var observed: bool = host._owner_gameplay != null
@@ -1143,7 +1186,8 @@ func apply(candidate: Dictionary, preserve: bool = false, reset_id: int = 0,
 			"dirty":_liquids._dirty}
 	if observed:
 		host._owner_gameplay.spawn_phase("workbench_request_assembly",started_usec,
-			{"retained_cells":preserve,"authored_runs":runs.size()/5},request_serial,host)
+			{"retained_cells":preserve,"authored_runs":runs.size()/5,
+			"authored_runs_memo_hit_flag":Setup.last_rectangles_memo_hit if not runs.is_empty() else -1},request_serial,host)
 	var ok: bool = host.workbench_apply(candidate,definitions,runs,Setup.extent_of(candidate),
 		PackedInt32Array(candidate.liquid_policy),candidate.normalize,int(candidate.rule_radius),
 		str(candidate.response),preserve,convert_liquid_inventory,resume_play,generation,material_packet,apply_staged_water,authoring_patch)
@@ -1174,7 +1218,7 @@ func new_canvas() -> bool:
 	if applied.is_empty(): policy = _owner_test_policy(policy)
 	var candidate := Setup.fresh(policy,size)
 	if not applied.is_empty(): candidate.rule_radius = int(applied.rule_radius)
-	if host.simulation_worker.has_failed(): return host.workbench_restart(candidate)
+	if host.simulation_worker.has_failed() or (host.has_method("workbench_mechanical_active") and host.workbench_mechanical_active()): return host.workbench_restart(candidate)
 	return apply(candidate,false,0,false,false,{},{},applied.is_empty())
 
 # Owner-approved launch configuration (2026-12-04): --workbench starts with
@@ -1301,7 +1345,7 @@ func installed(candidate: Dictionary) -> void:
 		host.current_view_size = _saved_view.size
 		_saved_view.clear()
 	else:
-		_camera.select(0)
+		_select_camera_mode(0)
 		_zoom = 1
 		host.current_view_size = ZOOMS[_zoom]
 		host.camera_origin = Vector2.ZERO
@@ -1324,12 +1368,9 @@ func installed(candidate: Dictionary) -> void:
 	if not applied.source.is_empty():
 		host.workbench_source(Vector2i(applied.source[0],applied.source[1]),int(applied.source[2]),"configure")
 	if not _pending_water_comparison.is_empty():
-		var scene := WaterComparisonScenes.description(_pending_water_comparison)
 		_name.text = "water-" + _pending_water_comparison
-		_camera.select(2)
+		_select_camera_mode(2)
 		set_camera(2)
-		message = "%s · %s" % [str(scene.get("label","Water comparison")),str(scene.get("help",""))]
-		_pending_water_comparison = ""
 	equipment.installed(applied)
 	for i: int in 3:
 		host.world_shader.set_shader_parameter("rigid_body_data_%d" % i,Vector4(-1000,-1000,0,0))
@@ -1357,29 +1398,37 @@ func installed(candidate: Dictionary) -> void:
 			"Choose a flyer to pilot, or use Place model to add an independent body.")
 	var receipt: Dictionary = host.tower_context.get("liquid_construction_receipt",{}).get("workbench_conversion",{})
 	message += _inventory_report(receipt,rounded_on_apply)
+	if not _pending_water_comparison.is_empty():
+		var scene := WaterComparisonScenes.description(_pending_water_comparison)
+		message = "%s · %s" % [str(scene.get("label","Water comparison")),str(scene.get("help",""))]
+		message += _inventory_report(receipt,rounded_on_apply)
+		_pending_water_comparison = ""
 	if _pending_actor_workshop:
 		_pending_actor_workshop = false
 		_name.text = Setup.MIXED_ACTOR_LABEL
-		_camera.select(2)
+		_select_camera_mode(2)
 		set_camera(2)
 		message = "Mixed Actor Workshop ready. Play, inspect an NPC, Pilot inspected, then Hand back. Paint remains available."
 	if not _pending_sandbox_demo.is_empty():
 		_name.text = "actor-sandbox-" + _pending_sandbox_demo
-		_camera.select(2)
+		_select_camera_mode(2)
 		set_camera(2)
 		message = "%s ready · %d physical actors. Play to grab a part or paint; Pause to place / rotate an assembly." % [_pending_sandbox_demo.capitalize(),applied.actors.size()]
 		_pending_sandbox_demo = ""
 	if not _pending_material_demo.is_empty():
 		var scene := preload("res://scripts/workbench_material_audition_scenes.gd").description(_pending_material_demo)
 		_name.text = "materials-" + _pending_material_demo
-		_camera.select(2)
+		_select_camera_mode(2)
 		set_camera(2)
+		if scene.has("selected_material") and paint_editor != null:
+			_brush.value = int(scene.get("brush",2))
+			paint_editor.select_material(int(scene.selected_material))
 		message = "%s · %s" % [str(scene.get("label","Material audition")),str(scene.get("help",""))]
 		_pending_material_demo = ""
 	if not _pending_ambient_example.is_empty():
 		_name.text = _pending_ambient_example
 		_pending_ambient_example = ""
-		_camera.select(2)
+		_select_camera_mode(2)
 		set_camera(2)
 		message = "Ambient scene ready. Play, paint Oil or Water nearby, inspect decisions, and edit Behaviour profile. Save stores the authored profile; runtime timers restart on reopen."
 	if is_instance_valid(_actor_panel): _actor_panel.refresh(true)
@@ -1463,6 +1512,16 @@ func _water_identity(context: Dictionary) -> String:
 	return "pending"
 
 
+func _update_status_minimum_height() -> void:
+	# Status text refreshes independently of native publication and can wrap
+	# from one line to two after a selection, edit or owner receipt. Reserve
+	# both lines so that this ordinary update cannot move the canvas/camera
+	# between two otherwise identical submitted frames. Recompute from the
+	# effective theme so accessibility text scaling keeps its actual metrics.
+	var font: Font = _status.get_theme_font("font")
+	var line_height: float = font.get_height(_status.get_theme_font_size("font_size"))
+	_status.custom_minimum_size.y = ceilf(line_height * 2.0 + _status.get_theme_constant("line_spacing"))
+
 func _details_visibility_changed() -> void:
 	_details_scroll.visible = _details.visible
 	if is_instance_valid(host):
@@ -1511,6 +1570,9 @@ func select_instance(id: int, installing: bool = false) -> bool:
 
 
 func _reveal_selected() -> void:
+	# Selection changes the inspector. Focus and Follow are the explicit
+	# commands that move a deliberately placed Free camera.
+	if _camera.selected != 1: return
 	var state := body_state(selected_id())
 	var visible_cells := Rect2(Vector2(host.camera_origin),Vector2(host.current_view_size))
 	if not state.is_empty() and not visible_cells.grow(-8).has_point(state.position): focus_selected()
@@ -1620,6 +1682,8 @@ func reset_selected() -> bool:
 
 func restore_start() -> bool:
 	if applied.is_empty(): return refuse("No starting setup is installed.")
+	if host.has_method("workbench_mechanical_active") and (host.workbench_mechanical_active() or _mechanical_owner_retired()):
+		return host.workbench_restart(applied,_generated_active,_material_baseline)
 	if host.simulation_worker.has_failed():
 		if not _generated_active.is_empty() or not _material_baseline.is_empty():
 			return refuse("Native owner failed. Save the settled authored start, then restart the application and Load it.")
@@ -1732,6 +1796,8 @@ func save_setup() -> bool:
 			else "Saved starting setup · ") + _name.text
 	if host.simulation_worker.has_failed():
 		message += ". Native owner remains failed; restart the application and Load this start. Failed runtime state was not captured."
+	if host.has_method("workbench_mechanical_active") and host.workbench_mechanical_active():
+		message += ". Authored start only: moving material, evolved chemistry and mechanical state are not captured; Structures reopens off."
 	if material_audition != null:
 		var material_state: Dictionary = material_audition.material_audition_state()
 		if material_state.get("changes_behavior",false):
@@ -1829,7 +1895,7 @@ func load_equipment_start(label: String, ballistic: bool = true, preset_label: S
 		candidate.rule_radius = maxi(int(candidate.rule_radius),int(checked.receipt.get("minimum_rule_radius",2)))
 	host.workbench_water_options["workbench_ballistic"] = ballistic
 	water_spray._ballistic.set_pressed_no_signal(ballistic)
-	if host.simulation_worker.has_failed(): return host.workbench_restart(candidate)
+	if host.simulation_worker.has_failed() or (host.has_method("workbench_mechanical_active") and host.workbench_mechanical_active()): return host.workbench_restart(candidate)
 	if not apply(candidate): return false
 	message = "Loading %s (%s): V valve, [ ] choose valve, G drain, H nozzle, J/K aim." % [label,preset_label] + note
 	return true
@@ -1847,6 +1913,7 @@ func cancel_stroke() -> void:
 	_stream.set_pressed_no_signal(false)
 
 func toggle_pause() -> bool:
+	if _mechanical_owner_retired(): return refuse("Structures has retired this native World. Restore start before continuing.")
 	if applied.is_empty() or busy(): return refuse("Wait for the session.")
 	if not host._workbench_frame_error.is_empty(): return refuse(host._workbench_frame_error)
 	_cancel()
@@ -1871,6 +1938,11 @@ func step_once() -> bool:
 	return true
 
 func paint(pos: Vector2i, material: int) -> bool:
+	if _mechanical_owner_retired(): return refuse("Structures has retired this native World. Restore start before editing.")
+	if host.has_method("workbench_mechanical_active") and host.workbench_mechanical_active():
+		var admitted: Dictionary = host.workbench_mechanics.brush_admission(pos,int(applied.get("brush",0)))
+		if not admitted.get("accepted",false):
+			return refuse(str(admitted.get("message",admitted.get("reason","Mechanical material edit refused."))))
 	var layer_guard := strata_play_edit_reason()
 	if not layer_guard.is_empty(): return refuse(layer_guard)
 	if paint_editor != null and paint_editor.recovery_required():
@@ -1898,7 +1970,9 @@ func paint(pos: Vector2i, material: int) -> bool:
 	for old: Array in applied.edits: runs += Setup.stamp_rows(old)
 	if not has_baseline and new_stamp and runs > Setup.MAX_RUNS:
 		applied.edits.append(stamp)
-		var recipe := Setup.rectangles(applied)
+		# Transient capacity probe: compile directly so it neither copies the
+		# stamps into nor evicts the installed start's Restore memo.
+		var recipe := Setup.compile_rectangles(applied)
 		applied.edits.pop_back()
 		if recipe.has("error"): return refuse(recipe.error)
 	if not host.queue_brush_mutation(pos.x,pos.y,int(applied.brush),material): return refuse("Worker refused brush.")
@@ -1954,38 +2028,139 @@ func focus_selected(presentation: Dictionary = {}) -> void:
 	var state := body_state(selected_id())
 	if not state.is_empty(): _set_view(Vector2(state.position)-Vector2(host.current_view_size)*0.5,host.current_view_size)
 
+func _select_camera_mode(index: int) -> void:
+	_camera.select(index)
+	_applied_camera_mode = index
+
 func set_camera(index: int) -> void:
-	if applied.is_empty(): return
+	if applied.is_empty() or index < 0 or index > 2: return
+	if modal_input_blocked() or _camera_gesture_active() or _pan:
+		# OptionButton has already changed its selection before item_selected.
+		# Refusal must restore the admitted mode as well as leaving the view.
+		_camera.select(_applied_camera_mode)
+		refuse("Finish or cancel the current gesture/dialog before changing camera mode.")
+		return
+	if camera_navigation != null: camera_navigation.remember_view()
 	_focus_pending = false
+	_select_camera_mode(index)
 	if index == 2:
 		_set_view(Vector2.ZERO,Setup.extent_of(applied))
 	elif index == 1:
-		_set_view(host.camera_origin,ZOOMS[_zoom])
+		# Following changes the target, not the chosen magnification.
 		focus_selected(host.workbench_presentation_frame)
-	else:
-		_set_view(host.camera_origin,ZOOMS[_zoom])
+	# Choosing Free stops following without changing the view or magnification.
 
-func zoom_by(direction: int, local_anchor: Vector2 = Vector2.INF) -> void:
-	if applied.is_empty(): return
-	_focus_pending = false
+func zoom_by(direction: int, local_anchor: Vector2 = Vector2.INF, fine_override: bool = false) -> void:
+	if applied.is_empty() or direction == 0 or modal_input_blocked(): return
+	if actor_interaction != null and actor_interaction.actively_manipulating(): return
 	var old_content: Rect2 = host.view_content_rect()
 	if not old_content.has_area(): return
+	var extent := Setup.extent_of(applied)
+	var choices: Array[Vector2i] = []
+	for candidate: Vector2i in ZOOMS:
+		var size := candidate.min(extent)
+		if size not in choices: choices.append(size)
+	if extent not in choices: choices.append(extent)
+	var current_area: int = host.current_view_size.x * host.current_view_size.y
+	var next_size: Vector2i = host.current_view_size
+	if direction < 0:
+		for candidate: Vector2i in choices:
+			if candidate.x*candidate.y < current_area: next_size = candidate
+	else:
+		for candidate: Vector2i in choices:
+			if candidate.x*candidate.y > current_area:
+				next_size = candidate
+				break
+	# A wheel event at a legal limit is a true no-op. In particular, zooming
+	# out from Overview must never unexpectedly zoom back into the actor.
+	if camera_navigation != null:
+		var fine_size: Vector2i = camera_navigation.zoom_size(direction,extent,fine_override)
+		if fine_size != Vector2i.ZERO: next_size = fine_size
+	if next_size == host.current_view_size: return
+	if camera_navigation != null: camera_navigation.remember_view(true)
 	if not local_anchor.is_finite() or not old_content.has_point(local_anchor):
 		local_anchor = old_content.get_center()
-	# Anchor the continuous camera, retaining its subpixel remainder. Feeding
-	# the snapped presentation back into camera state accumulates zoom drift.
 	var anchor: Vector2 = host.PixelCamera.local_to_world(local_anchor,host.camera_origin,
 		host.current_view_size,old_content)
-	_zoom = clampi(_zoom+direction,0,ZOOMS.size()-1)
-	_camera.select(0)
-	_set_view(host.camera_origin,ZOOMS[_zoom])
-	# Extent clamping can change the aspect ratio, hence the content rectangle.
+	_focus_pending = false
+	_select_camera_mode(0)
+	var step_index := choices.find(next_size)
+	if step_index >= 0: _zoom = mini(step_index,ZOOMS.size()-1)
+	_set_view(host.camera_origin,next_size)
+	# Keep the continuous requested camera; presentation rounds only at draw.
 	var origin: Vector2 = host.PixelCamera.origin_for_anchor(anchor,local_anchor,
 		host.current_view_size,host.view_content_rect())
 	_set_view(origin,host.current_view_size)
 
+func modal_input_blocked(except_window: Window = null) -> bool:
+	return input_policy != null and input_policy.modal_blocked(except_window)
+
+func _camera_gesture_active() -> bool:
+	return (actor_interaction != null and actor_interaction.actively_manipulating()) \
+		or (paint_editor != null and paint_editor.dragging) or _drag_button != 0 \
+		or (reciprocal_panel != null and reciprocal_panel._dragging) \
+		or (is_instance_valid(strata) and not strata._gesture.is_empty())
+
+func _camera_world_input(event: InputEvent, exposed_window_route: bool = false) -> bool:
+	# World.gui_input and the guarded exposed-window route retain covered
+	# controls' routing. Presentation navigation precedes authoring locks; it never asks the native
+	# worker for edit ownership, cancels a job, or retires a prepared proposal.
+	var middle: bool = event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_MIDDLE
+	var wheel: bool = event is InputEventMouseButton and event.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]
+	if not middle and not wheel and not (event is InputEventMouseMotion and _pan): return false
+	if middle and not event.pressed:
+		_pan = false
+		return true
+	if applied.is_empty() or modal_input_blocked() or _camera_gesture_active():
+		_pan = false
+		return true
+	if middle:
+		if host.view_content_rect().has_point(event.position):
+			if camera_navigation != null: camera_navigation.remember_view()
+			_pan = true
+			_select_camera_mode(0)
+			_focus_pending = false
+		return true
+	if wheel:
+		if event.pressed and host.view_content_rect().has_point(event.position):
+			zoom_by(-1 if event.button_index == MOUSE_BUTTON_WHEEL_UP else 1,event.position,event.shift_pressed)
+			if paint_editor != null: paint_editor.cursor = host.world_cell_from_pointer_position(event.position)
+		return true
+	if (event.button_mask & MOUSE_BUTTON_MASK_MIDDLE) == 0:
+		_pan = false
+		return true
+	var area: Rect2 = host.view_content_rect()
+	# Do not keep dragging through covered UI after capture leaves the canvas.
+	var hovered := get_viewport().gui_get_hovered_control()
+	if not exposed_window_route and hovered != null and hovered != host.world_view and not host.world_view.is_ancestor_of(hovered):
+		_pan = false
+		return true
+	if area.has_area():
+		var sensitivity: float = camera_navigation.pan_sensitivity if camera_navigation != null else 1.0
+		_set_view(Vector2(host.camera_origin)-event.relative*Vector2(host.current_view_size)/area.size*sensitivity,host.current_view_size)
+	if paint_editor != null: paint_editor.cursor = host.world_cell_from_pointer_position(event.position)
+	return true
+
 func _input(event: InputEvent) -> void:
-	if actor_interaction != null and actor_interaction.global_input(event):
+	# Releases must retire a camera drag even over a toolbar. Secondary-window
+	# releases are handled by the same scoped input policy.
+	if _pan and event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_MIDDLE and not event.pressed:
+		_pan = false
+	if modal_input_blocked():
+		_pan = false
+		return
+	if actions != null and actions.key_input(event):
+		get_viewport().set_input_as_handled()
+		return
+	if _pan and event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
+		_pan = false
+		get_viewport().set_input_as_handled()
+		return
+	# Unregistered Alt chords belong to the window manager/GUI, never paint or
+	# actor tools. Ctrl/Meta editing chords still reach their existing owners.
+	if event is InputEventKey and event.alt_pressed: return
+	var actor_key_allowed: bool = not event is InputEventKey or not (event.ctrl_pressed or event.meta_pressed) or event.keycode == KEY_S
+	if actor_key_allowed and actor_interaction != null and actor_interaction.global_input(event):
 		get_viewport().set_input_as_handled()
 		return
 	if is_instance_valid(strata) and strata.key_input(event):
@@ -2004,16 +2179,18 @@ func _input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 		return
 	if not event is InputEventKey or not event.pressed or event.echo: return
-	if event.keycode == KEY_F:
+	# Modified chords belong to their explicit command or OS/text owner.
+	# They must never fall through to camera cycling or actor replacement.
+	if event.ctrl_pressed or event.alt_pressed or event.meta_pressed: return
+	if event.keycode == KEY_F and not event.shift_pressed:
 		var mode := (_camera.selected+1) % _camera.item_count
-		_camera.select(mode)
 		set_camera(mode)
-	elif event.keycode == KEY_TAB and not applied.actors.is_empty():
+	elif event.keycode == KEY_TAB and focus == null and not applied.actors.is_empty():
 		var current := _instances.selected-1
 		var direction := -1 if event.shift_pressed else 1
 		var next := posmod(current+direction,applied.actors.size())+1
 		select_instance(_instances.get_item_id(next))
-	elif event.keycode >= KEY_1 and event.keycode <= KEY_8:
+	elif event.keycode >= KEY_1 and event.keycode <= KEY_8 and not event.shift_pressed:
 		var index: int = event.keycode-KEY_1
 		if not Fleet.valid_index(index): return
 		pilot_model(Fleet.stable_id(index))
@@ -2064,6 +2241,13 @@ func _pick(pos: Vector2) -> void:
 
 
 func _world_input(event: InputEvent) -> void:
+	if modal_input_blocked(): return
+	if host.has_method("workbench_mechanical_active") and host.workbench_mechanical_active() \
+			and host.workbench_mechanics.world_input(event): return
+	if _camera_world_input(event): return
+	if _mechanical_owner_retired():
+		refuse("Structures has retired this native World. Restore start before editing.")
+		return
 	# An external reciprocal job owns this source until it settles, including
 	# when its dock is hidden or territory painting is switched off. PAINT's
 	# own gesture routing remains unchanged when that separate job is idle.
@@ -2074,28 +2258,12 @@ func _world_input(event: InputEvent) -> void:
 	if not applied.is_empty() and paint_editor != null and paint_editor.world_input(event): return
 	if applied.is_empty() or busy(): return
 	if event is InputEventMouseButton:
-		if event.button_index == MOUSE_BUTTON_MIDDLE:
-			_pan = event.pressed
-			if _pan:
-				_camera.select(0)
-				_focus_pending = false
-			return
-		if event.pressed and event.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
-			zoom_by(-1 if event.button_index == MOUSE_BUTTON_WHEEL_UP else 1,event.position)
-			if paint_editor != null: paint_editor.cursor = host.world_cell_from_local_point(event.position)
-			return
 		if event.button_index not in [MOUSE_BUTTON_LEFT,MOUSE_BUTTON_RIGHT]: return
 		_commit_field()
 		_drag_button = event.button_index if event.pressed else 0
 		_last_cell = Vector2i(-1,-1)
-	elif event is InputEventMouseMotion:
-		if _pan:
-			var area: Rect2 = host.view_content_rect()
-			if area.has_area(): _set_view(Vector2(host.camera_origin)-event.relative*Vector2(host.current_view_size)/area.size,host.current_view_size)
-			if paint_editor != null: paint_editor.cursor = host.world_cell_from_local_point(event.position)
-			return
-	else: return
-	var pos: Vector2i = host.world_cell_from_local_point(event.position, true)
+	elif not event is InputEventMouseMotion: return
+	var pos: Vector2i = host.world_cell_from_pointer_position(event.position, true)
 	if pos.x < 0: return
 	if _drag_button == 0 or pos == _last_cell: return
 	_last_cell = pos
@@ -2156,7 +2324,7 @@ func _process(_delta: float) -> void:
 		_reload_rollback.clear()
 	if Time.get_ticks_msec()-_last_status_ms < 150: return
 	_last_status_ms = Time.get_ticks_msec()
-	var cursor: Vector2i = host.world_cell_from_local_point(host.world_view.get_local_mouse_position(), true)
+	var cursor: Vector2i = host.world_cell_from_pointer_position(host.world_view.get_local_mouse_position(), true)
 	var context: Dictionary = host.tower_context
 	var source: Dictionary = context.get("workbench_source",{})
 	if _stream_was_active and not source.get("stream_enabled",false):

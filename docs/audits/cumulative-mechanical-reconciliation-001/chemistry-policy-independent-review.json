@@ -1,0 +1,165 @@
+{
+  "schema": "cmr001-independent-chemistry-policy-review-v1",
+  "date": "2026-12-04",
+  "reviewer": "Specialist A, independent from implementation/compilation by Specialist B",
+  "original_source": "30e1cddd3d678456df10f52f7a2fb2210a9daaad",
+  "scope": "Independent source-boundary inspection and exact readback comparison of original/cumulative actual native execution artifacts; this reviewer did not execute a third native binary.",
+  "six_direct_save_pairs": [
+    {
+      "backend": 1,
+      "tick": 0,
+      "old_words": 55,
+      "new_words": 70,
+      "old_assignments": 11,
+      "new_assignments": 16,
+      "added_materials": [
+        135,
+        142,
+        144,
+        149,
+        161
+      ],
+      "prefix_equal": true,
+      "post_policy_payload_equal": true,
+      "old_footer_valid": true,
+      "new_footer_valid": true,
+      "payload_sha256": "8c9c3d6c8ac9df4c9f42c855a94898b5db6d9decbfa5696ce34a6bdd9b987940"
+    },
+    {
+      "backend": 1,
+      "tick": 1,
+      "old_words": 55,
+      "new_words": 70,
+      "old_assignments": 11,
+      "new_assignments": 16,
+      "added_materials": [
+        135,
+        142,
+        144,
+        149,
+        161
+      ],
+      "prefix_equal": true,
+      "post_policy_payload_equal": true,
+      "old_footer_valid": true,
+      "new_footer_valid": true,
+      "payload_sha256": "6acce1fb9c6af1cd52a212793bd2c4a722d157a5ffd53682cc20681279fd5d0c"
+    },
+    {
+      "backend": 1,
+      "tick": 2,
+      "old_words": 55,
+      "new_words": 70,
+      "old_assignments": 11,
+      "new_assignments": 16,
+      "added_materials": [
+        135,
+        142,
+        144,
+        149,
+        161
+      ],
+      "prefix_equal": true,
+      "post_policy_payload_equal": true,
+      "old_footer_valid": true,
+      "new_footer_valid": true,
+      "payload_sha256": "502457cfa1ccb82bc98e614f48eb5000d489d13b6b035aeadd8870859e436ef7"
+    },
+    {
+      "backend": 2,
+      "tick": 0,
+      "old_words": 55,
+      "new_words": 70,
+      "old_assignments": 11,
+      "new_assignments": 16,
+      "added_materials": [
+        135,
+        142,
+        144,
+        149,
+        161
+      ],
+      "prefix_equal": true,
+      "post_policy_payload_equal": true,
+      "old_footer_valid": true,
+      "new_footer_valid": true,
+      "payload_sha256": "8c9c3d6c8ac9df4c9f42c855a94898b5db6d9decbfa5696ce34a6bdd9b987940"
+    },
+    {
+      "backend": 2,
+      "tick": 1,
+      "old_words": 55,
+      "new_words": 70,
+      "old_assignments": 11,
+      "new_assignments": 16,
+      "added_materials": [
+        135,
+        142,
+        144,
+        149,
+        161
+      ],
+      "prefix_equal": true,
+      "post_policy_payload_equal": true,
+      "old_footer_valid": true,
+      "new_footer_valid": true,
+      "payload_sha256": "2a9bc74053d24652b14d72f31d647ddfe35ab8c1cb9e55305b51971bce71d9fd"
+    },
+    {
+      "backend": 2,
+      "tick": 2,
+      "old_words": 55,
+      "new_words": 70,
+      "old_assignments": 11,
+      "new_assignments": 16,
+      "added_materials": [
+        135,
+        142,
+        144,
+        149,
+        161
+      ],
+      "prefix_equal": true,
+      "post_policy_payload_equal": true,
+      "old_footer_valid": true,
+      "new_footer_valid": true,
+      "payload_sha256": "89164e192e392476ce175ab0404263fb38838bfe950dad631b089fe95ef9a1de"
+    }
+  ],
+  "complete_campaign": {
+    "frames": 2964,
+    "trajectories": 16,
+    "actual_trace_records_identical": true,
+    "continuation_byte_count_and_sha256_identical_every_frame": true,
+    "frozen_trajectory_table_equals_actual_original_source": true,
+    "original_raw_oracle_table_unchanged": true,
+    "original_source_reproduces_every_raw_physical_oracle": true,
+    "cumulative_raw_physical_oracles_still_differ": 16,
+    "original_checks": 3238,
+    "cumulative_checks": 7778,
+    "failures": 0
+  },
+  "inputs": {
+    "cmr001-b-old-continuation-records.json": {
+      "sha256": "e6a97a47d9eebc9492ee565b7c1a6e50fe0ba0bb762311e138a49f4235a5d329",
+      "bytes": 5429
+    },
+    "cmr001-b-current-continuation-records.json": {
+      "sha256": "2d35caaa4a544d9506e6dde2d02f2755c412f9e3144be43123ff54572ed26983",
+      "bytes": 5571
+    },
+    "cmr001-b-old-continuation-frames.jsonl": {
+      "sha256": "c02cb5332b9ae6d9131c5481b33343f6b2e1b7e8d4a1e14d7f35f087f1c61a1d",
+      "bytes": 394128
+    },
+    "cmr001-b-current-continuation-frames.jsonl": {
+      "sha256": "c02cb5332b9ae6d9131c5481b33343f6b2e1b7e8d4a1e14d7f35f087f1c61a1d",
+      "bytes": 394128
+    },
+    "test_object_shard_chemistry.cpp": {
+      "sha256": "8bb448320dd2494410f5befc35bcb51fc0c4e54d9c87b7ecc32f0474e66bdc21",
+      "bytes": 24635
+    }
+  },
+  "review_conclusion": "Reviewed correction preserves all original tuple/accounting/physical continuation obligations under separately asserted exact catalogue domains; production hash unchanged and current complete hash checked against literal byte oracle. Original raw-hash failure remains valid as a source-domain mismatch."
+}

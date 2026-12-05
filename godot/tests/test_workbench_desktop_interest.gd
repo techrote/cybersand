@@ -113,7 +113,8 @@ func run() -> void:
 	check(panel.paint(NEAR,14),"near Dust insertion")
 	check(await wait_for(func(): return cell(NEAR)==14),"near uploaded powder")
 	var near_before: Vector2 = panel.body_state(2).position
-	var far_before: Vector2 = panel.body_state(1).position
+	var far_before: Vector2 = panel.body_state(3).position
+	var hover_before: Dictionary = host.physical_actor_session.observation(0)
 	host.simulation_worker.set_worker_participation_sampling(true)
 	check(panel.toggle_pause() and panel.burst() and panel.stream(true),"start ordinary play, burst and stream")
 	# Delay Main's render consumer without suspending its physics callbacks.
@@ -138,6 +139,9 @@ func run() -> void:
 		return sample.get("native_tick_ms",0.0) > 0.0 and sample.get("completed_tick",0) > retained_tick),
 		"sampled native duration is bound to a completed workbench tick")
 	host.simulation_worker.set_worker_participation_sampling(false)
+	# Pause intentionally cancels the actuator; retain its actual running receipt
+	# before that lifecycle boundary instead of expecting force after cancellation.
+	var hover_running: Dictionary = host.physical_actor_session.observation(0)
 	check(panel.toggle_pause(),"pause")
 	check(await wait_for(func(): return not host.tower_context.workbench_source.stream_enabled),"pause cancels active source")
 	var stepped: int = host.latest_snapshot.tick_index
@@ -146,7 +150,22 @@ func run() -> void:
 		"single-step on paused multi-body owner receives native completion")
 	var rows: Array = host.tower_context.workbench_gcr.get("rows",[])
 	check(rows.size()==3 and host.tower_context.workbench_gcr.get("response")=="LA-SELECTIVE","per-body response packet")
-	check(panel.body_state(2).position.y > near_before.y and panel.body_state(1).position.y > far_before.y,"distant physical actors continue falling")
+	# Scooper is a powered hoverboard: its authored neutral controller applies
+	# bounded antigravity. The already-present passive barrel is the far free-fall
+	# control; keep a separate actual-step witness for the distant active Scooper.
+	check(panel.body_state(2).position.y > near_before.y and panel.body_state(3).position.y > far_before.y,"distant physical actors continue falling")
+	var hover_after: Dictionary = host.physical_actor_session.observation(0)
+	check(hover_after.tick > hover_before.tick and hover_after.position.is_finite() \
+		and hover_after.velocity.is_finite() and hover_after.fault.is_empty() \
+		and hover_running.player_movement.controller == "gcr-review-fleet/v1" \
+		and hover_running.player_movement.movement_mode == "hoverboard" \
+		and hover_running.player_movement.applied_force.y < 0.0 \
+		and rows[0].sample > 1 and host.rapier_bridge.manual_step_count() == hover_after.tick,
+		"distant Scooper continues actual physical steps with its authored hover actuator")
+	report.distant_freefall = {"instance_id":3,"before":far_before,"after":panel.body_state(3).position}
+	report.distant_hover = {"instance_id":1,"before_tick":hover_before.tick,"after_tick":hover_after.tick,
+		"running_controller":hover_running.player_movement,"paused_controller":hover_after.player_movement,
+		"position":hover_after.position}
 	var near_dust := false
 	var far_sand := false
 	for y: int in range(NEAR.y+1,NEAR.y+70):

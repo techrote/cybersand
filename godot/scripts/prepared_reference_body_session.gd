@@ -17,7 +17,8 @@ func bodies() -> Array[RigidBody2D]:
 
 func prepare_reference(parent: Node, templates: Array[RigidBody2D], size: Vector2,
 		positions: PackedVector2Array = PackedVector2Array(), rotations: PackedFloat32Array = PackedFloat32Array()) -> bool:
-	if viewport != null or templates.size() != 3 or not size.is_finite() or size.x <= 0 or size.y <= 0:
+	if viewport != null or templates.size() != 3 or not size.is_finite() or size.x <= 0 or size.y <= 0 \
+			or (_retirement != null and not _retirement.rows().complete):
 		last_error = "Invalid reference body owner configuration"
 		return false
 	if (not positions.is_empty() and positions.size()!=3) or (not rotations.is_empty() and rotations.size()!=3):
@@ -29,6 +30,9 @@ func prepare_reference(parent: Node, templates: Array[RigidBody2D], size: Vector
 		if not initial_positions[index].is_finite() or not is_finite(initial_rotations[index]):
 			last_error = "Reference body poses must be finite"
 			return false
+	_retirement = null
+	_adopted = false
+	_verified_physics_frames = 0
 	viewport = SubViewport.new()
 	viewport.name = "PreparedReferenceBodySpace"
 	viewport.size = Vector2i(2,2)
@@ -59,5 +63,7 @@ func prepare_reference(parent: Node, templates: Array[RigidBody2D], size: Vector
 	return _capture_frozen_pose()
 
 func _close_prepared_owner() -> void:
-	_bridge.shutdown()
+	if _retirement == null:
+		_retirement = Session.RetirementCustody.new(_bridge,viewport.world_2d if viewport != null else null)
+	_retirement.retry()
 	_bodies.clear()

@@ -1,0 +1,22 @@
+{
+  "schema": "cybersand.material-closure-004.development-source-bundle.v1",
+  "baseline_prerequisite": "b0a3dc0bf041b6fa5aeeda167fcbf8a46e24b4cd",
+  "refs": {
+    "combined-oracle": "34d3e50a4cd9262e685cbab2860da9289bd42cdd",
+    "ordinary-prototype": "3ac523bc8c4006d623989102707f209d3eab8a23",
+    "ordinary-development": "cdac13de8831ec6c3469d76e308204e4cd1bab26",
+    "botanical-development": "381c030463c358177241b33cb7c58f2fdece7cde",
+    "scientific-development": "1153b74e60ec2e22572ae8dc88fdd0a574819a78",
+    "local-implementation": "e4680a2830ed74f408c37a3ab81396724c628177",
+    "local-registration": "94ad752112076502f7932ed2a3e1e0a841d4b5fe"
+  },
+  "bytes": 243339,
+  "sha256": "2d62c2685a5e4fe745d5eed140f2bd03d847cb5b834a9702cb3bbdc6ebf8b950",
+  "verification": "The bundle contains these 7 refs:\n34d3e50a4cd9262e685cbab2860da9289bd42cdd refs/evidence/material-closure-004/combined-oracle\n3ac523bc8c4006d623989102707f209d3eab8a23 refs/evidence/material-closure-004/ordinary-prototype\ncdac13de8831ec6c3469d76e308204e4cd1bab26 refs/evidence/material-closure-004/ordinary-development\n381c030463c358177241b33cb7c58f2fdece7cde refs/evidence/material-closure-004/botanical-development\n1153b74e60ec2e22572ae8dc88fdd0a574819a78 refs/evidence/material-closure-004/scientific-development\ne4680a2830ed74f408c37a3ab81396724c628177 refs/evidence/material-closure-004/local-implementation\n94ad752112076502f7932ed2a3e1e0a841d4b5fe refs/evidence/material-closure-004/local-registration\nThe bundle requires these 2 refs:\n58186571629d0eba0cd9616b14b04b60921c77a5 \nb0a3dc0bf041b6fa5aeeda167fcbf8a46e24b4cd \nThe bundle uses this hash algorithm: sha1\n/workspace/scratch/5347cff5a2ba/material-closure-004-development-source.bundle is okay\n",
+  "scope": "Retained local experimental commit identities; these are not relabelled as public qualification source Q or its successor.",
+  "prerequisites": [
+    "58186571629d0eba0cd9616b14b04b60921c77a5",
+    "b0a3dc0bf041b6fa5aeeda167fcbf8a46e24b4cd"
+  ],
+  "repository_path": "docs/audits/material-renaissance-performance-closure-004/intake/development-source.bundle"
+}

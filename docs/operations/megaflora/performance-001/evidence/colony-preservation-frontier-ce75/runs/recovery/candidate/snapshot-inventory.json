@@ -1,0 +1,74 @@
+{
+  "grass-recovered.cells": {
+    "bytes": 393229,
+    "retained_as": "grass-recovered.cells.gz",
+    "retained_sha256": "b0e991ec9909504403de360e7d954083fe5052b7b25a91db04d8e9231583982e",
+    "sha256": "e362f24e7b63e3953c5c42f254b225768e601ac4fddb1ad305188439ddd5198e"
+  },
+  "grass-recovered.cyps": {
+    "bytes": 597534,
+    "retained_as": "grass-recovered.cyps.gz",
+    "retained_sha256": "87de32d956944a2cf471362d97ec769120ca9bc432c37b2adc9046a49d60b3c5",
+    "sha256": "2909066b517ccf2a3cac8192e73af47fc12ab49d7a705f31cc3e8a12f4ad32a2"
+  },
+  "grass-recovered.ppm": {
+    "bytes": 196623,
+    "retained_as": "grass-recovered.ppm.gz",
+    "retained_sha256": "323b880dcf7b5eaeea5a673fcd034c06af5a18e433596879721fb3ba0b4ad4d0",
+    "sha256": "5109e71205745ecdf960afaf6d9aeb1e6bf9e75c203ffe507c06d6648c309236"
+  },
+  "grass-roots-erased.cells": {
+    "bytes": 393229,
+    "retained_as": "grass-roots-erased.cells.gz",
+    "retained_sha256": "edeeb7fda3ea20f1bdd4045cc71b35d73e8481ed12da46eb4d3f46f4dfedcea7",
+    "sha256": "2a080e44413f3d8bc3076247d6014049778f507ed4335ccc20709b0ce7397656"
+  },
+  "grass-roots-erased.cyps": {
+    "bytes": 597534,
+    "retained_as": "grass-roots-erased.cyps.gz",
+    "retained_sha256": "7b85b6ca743718103fd3446b280bacf22894d97b0144781ab4e4640a46b8b38d",
+    "sha256": "70379c1c6f481c607352e97439ce837528d4ba53dbd0efda0e3fa1eab1a3fbbb"
+  },
+  "grass-roots-erased.ppm": {
+    "bytes": 196623,
+    "retained_as": "grass-roots-erased.ppm.gz",
+    "retained_sha256": "e83f75a87bf156a4ef013cc16cd4741ee6d27efc726b04ce8a956873958ee3f6",
+    "sha256": "891d7844bc624e1c81a50224d210a0bf66a2aca0de5977bd4cf7afd8fdbbeef3"
+  },
+  "reed-recovered.cells": {
+    "bytes": 393229,
+    "retained_as": "reed-recovered.cells.gz",
+    "retained_sha256": "4109787f5b16626b4915a8703ed2d9ded36cf6cc151d397c5625222892d157d8",
+    "sha256": "50bd4a24d49c021d3aecffd662c20e810251e4bbc12fc2114d9e3328c153efa8"
+  },
+  "reed-recovered.cyps": {
+    "bytes": 597534,
+    "retained_as": "reed-recovered.cyps.gz",
+    "retained_sha256": "b844cbddd057edd14aae299e88ccca83e1dbada565471ab0d5f15d61b4977e95",
+    "sha256": "7aa3f18e29e74374ee1f3971d2eb487f9932a608520bbe61a0d88f732b3b33a8"
+  },
+  "reed-recovered.ppm": {
+    "bytes": 196623,
+    "retained_as": "reed-recovered.ppm.gz",
+    "retained_sha256": "4a225610daf8954c335fdbc69a5716f21cf59fadd0ee8ea937d8178e2fda1143",
+    "sha256": "49500257a7f196ab0430bdd9e19c223926255fdd0b6b9593669f764239914b8c"
+  },
+  "reed-roots-erased.cells": {
+    "bytes": 393229,
+    "retained_as": "reed-roots-erased.cells.gz",
+    "retained_sha256": "30cd1fc02deab767efb27f781118f0eba0cb4d342dad83dd27b421ca03f24d9d",
+    "sha256": "d5c532375764bf10b55be07de06962a4935f786294b969b48d027fd64f38cbc6"
+  },
+  "reed-roots-erased.cyps": {
+    "bytes": 597534,
+    "retained_as": "reed-roots-erased.cyps.gz",
+    "retained_sha256": "eab956ecf73cbd90a4b19bd8b45de790367efb593dc3d7b5005e31fcf0fd39eb",
+    "sha256": "10e31e9ca27260b5980dfbe6754839c5c72e8e38080eaf9c84fd5f3f2a6bd049"
+  },
+  "reed-roots-erased.ppm": {
+    "bytes": 196623,
+    "retained_as": "reed-roots-erased.ppm.gz",
+    "retained_sha256": "9bc6e4d0f7d6ce189a470f939bb848ae70df238fd251b38c352d0e8e5dfbf44a",
+    "sha256": "32673c23e3073ec2a1ed65e578a20d7195f7c7ec86e8b7a2123d5f8877c40612"
+  }
+}

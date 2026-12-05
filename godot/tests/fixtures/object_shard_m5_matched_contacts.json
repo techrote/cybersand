@@ -1,0 +1,1399 @@
+{
+  "cases": [
+    {
+      "input": {
+        "bridge_rect": [
+          50,
+          32,
+          14,
+          1
+        ],
+        "case_id": "M5-R9-paired-actual-17-compact-floor-rest-001",
+        "cells": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "cut_world_at_authoring": [
+          63,
+          32
+        ],
+        "gravity_cells_s2": 60,
+        "launch_angular": 0.0,
+        "launch_intervals": 0,
+        "launch_linear": [
+          0,
+          0
+        ],
+        "mass_policy": "unit-square-structural-v1",
+        "material": 43,
+        "native_intervals": 180,
+        "native_workers": 2,
+        "occupied_cells": 17,
+        "original_matched_execution": false,
+        "original_reference_ids": [
+          "M5-v1-0231-17-compact-43-rest"
+        ],
+        "retained_rect": [
+          40,
+          32,
+          10,
+          8
+        ],
+        "retained_source_cells": 93,
+        "segments_per_interval": 4,
+        "shape": "compact",
+        "storage_origin": [
+          64,
+          32
+        ],
+        "terrain": "floor",
+        "terrain_regions": [
+          {
+            "material": 1,
+            "rect": [
+              0,
+              96,
+              192,
+              1
+            ]
+          }
+        ],
+        "world_region": [
+          0,
+          0,
+          192,
+          128
+        ]
+      },
+      "input_sha256": "b3c4494918cea9246f2162fa7f40533c4cefd10d1955246268fd00f77c743698"
+    },
+    {
+      "input": {
+        "bridge_rect": [
+          50,
+          32,
+          14,
+          1
+        ],
+        "case_id": "M5-R9-paired-actual-32-compact-floor-rest-001",
+        "cells": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "cut_world_at_authoring": [
+          63,
+          32
+        ],
+        "gravity_cells_s2": 60,
+        "launch_angular": 0.0,
+        "launch_intervals": 0,
+        "launch_linear": [
+          0,
+          0
+        ],
+        "mass_policy": "unit-square-structural-v1",
+        "material": 43,
+        "native_intervals": 180,
+        "native_workers": 2,
+        "occupied_cells": 32,
+        "original_matched_execution": false,
+        "original_reference_ids": [
+          "M5-v1-0291-32-compact-43-rest"
+        ],
+        "retained_rect": [
+          40,
+          32,
+          10,
+          8
+        ],
+        "retained_source_cells": 93,
+        "segments_per_interval": 4,
+        "shape": "compact",
+        "storage_origin": [
+          64,
+          32
+        ],
+        "terrain": "floor",
+        "terrain_regions": [
+          {
+            "material": 1,
+            "rect": [
+              0,
+              96,
+              192,
+              1
+            ]
+          }
+        ],
+        "world_region": [
+          0,
+          0,
+          192,
+          128
+        ]
+      },
+      "input_sha256": "7705ca5b5ee2502d58eb6e0a2a1655062a3ec025a58c79c0efa28177ed30bb53"
+    },
+    {
+      "input": {
+        "bridge_rect": [
+          50,
+          32,
+          14,
+          1
+        ],
+        "case_id": "M5-R9-paired-actual-17-splinter-wall-rotation-001",
+        "cells": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            8,
+            0
+          ],
+          [
+            9,
+            0
+          ],
+          [
+            10,
+            0
+          ],
+          [
+            11,
+            0
+          ],
+          [
+            12,
+            0
+          ],
+          [
+            13,
+            0
+          ],
+          [
+            14,
+            0
+          ],
+          [
+            15,
+            0
+          ],
+          [
+            16,
+            0
+          ]
+        ],
+        "cut_world_at_authoring": [
+          63,
+          32
+        ],
+        "gravity_cells_s2": 60,
+        "launch_angular": 1.2,
+        "launch_intervals": 1,
+        "launch_linear": [
+          24,
+          0
+        ],
+        "mass_policy": "unit-square-structural-v1",
+        "material": 43,
+        "native_intervals": 180,
+        "native_workers": 2,
+        "occupied_cells": 17,
+        "original_matched_execution": false,
+        "original_reference_ids": [
+          "M5-v1-0250-17-splinter-43-parent_rotation"
+        ],
+        "retained_rect": [
+          40,
+          32,
+          10,
+          8
+        ],
+        "retained_source_cells": 93,
+        "segments_per_interval": 4,
+        "shape": "splinter",
+        "storage_origin": [
+          64,
+          32
+        ],
+        "terrain": "wall",
+        "terrain_regions": [
+          {
+            "material": 1,
+            "rect": [
+              0,
+              96,
+              192,
+              1
+            ]
+          },
+          {
+            "material": 1,
+            "rect": [
+              90,
+              0,
+              1,
+              96
+            ]
+          }
+        ],
+        "world_region": [
+          0,
+          0,
+          192,
+          128
+        ]
+      },
+      "input_sha256": "e810c9367705b0c5994b11e1ec3ba33700c7cef635b11b98dc08619acdaaeeef"
+    },
+    {
+      "input": {
+        "bridge_rect": [
+          50,
+          32,
+          14,
+          1
+        ],
+        "case_id": "M5-R9-paired-actual-32-splinter-wall-rotation-001",
+        "cells": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            8,
+            0
+          ],
+          [
+            9,
+            0
+          ],
+          [
+            10,
+            0
+          ],
+          [
+            11,
+            0
+          ],
+          [
+            12,
+            0
+          ],
+          [
+            13,
+            0
+          ],
+          [
+            14,
+            0
+          ],
+          [
+            15,
+            0
+          ],
+          [
+            16,
+            0
+          ],
+          [
+            17,
+            0
+          ],
+          [
+            18,
+            0
+          ],
+          [
+            19,
+            0
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            21,
+            0
+          ],
+          [
+            22,
+            0
+          ],
+          [
+            23,
+            0
+          ],
+          [
+            24,
+            0
+          ],
+          [
+            25,
+            0
+          ],
+          [
+            26,
+            0
+          ],
+          [
+            27,
+            0
+          ],
+          [
+            28,
+            0
+          ],
+          [
+            29,
+            0
+          ],
+          [
+            30,
+            0
+          ],
+          [
+            31,
+            0
+          ]
+        ],
+        "cut_world_at_authoring": [
+          63,
+          32
+        ],
+        "gravity_cells_s2": 60,
+        "launch_angular": 1.2,
+        "launch_intervals": 1,
+        "launch_linear": [
+          24,
+          0
+        ],
+        "mass_policy": "unit-square-structural-v1",
+        "material": 43,
+        "native_intervals": 180,
+        "native_workers": 2,
+        "occupied_cells": 32,
+        "original_matched_execution": false,
+        "original_reference_ids": [
+          "M5-v1-0310-32-splinter-43-parent_rotation"
+        ],
+        "retained_rect": [
+          40,
+          32,
+          10,
+          8
+        ],
+        "retained_source_cells": 93,
+        "segments_per_interval": 4,
+        "shape": "splinter",
+        "storage_origin": [
+          64,
+          32
+        ],
+        "terrain": "wall",
+        "terrain_regions": [
+          {
+            "material": 1,
+            "rect": [
+              0,
+              96,
+              192,
+              1
+            ]
+          },
+          {
+            "material": 1,
+            "rect": [
+              104,
+              0,
+              1,
+              96
+            ]
+          }
+        ],
+        "world_region": [
+          0,
+          0,
+          192,
+          128
+        ]
+      },
+      "input_sha256": "8a2f1227307a81b9041eb35e88d34386c41f7fa536545ec22035d298625c080b"
+    },
+    {
+      "input": {
+        "bridge_rect": [
+          50,
+          32,
+          14,
+          1
+        ],
+        "case_id": "M5-R9-paired-actual-17-L-floor-rotation-001",
+        "cells": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            8,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            8
+          ]
+        ],
+        "cut_world_at_authoring": [
+          63,
+          32
+        ],
+        "gravity_cells_s2": 60,
+        "launch_angular": 1.5,
+        "launch_intervals": 1,
+        "launch_linear": [
+          0,
+          0
+        ],
+        "mass_policy": "unit-square-structural-v1",
+        "material": 43,
+        "native_intervals": 180,
+        "native_workers": 2,
+        "occupied_cells": 17,
+        "original_matched_execution": false,
+        "original_reference_ids": [
+          "M5-v1-0265-17-L-43-parent_rotation"
+        ],
+        "retained_rect": [
+          40,
+          32,
+          10,
+          8
+        ],
+        "retained_source_cells": 93,
+        "segments_per_interval": 4,
+        "shape": "L",
+        "storage_origin": [
+          64,
+          32
+        ],
+        "terrain": "floor",
+        "terrain_regions": [
+          {
+            "material": 1,
+            "rect": [
+              0,
+              96,
+              192,
+              1
+            ]
+          }
+        ],
+        "world_region": [
+          0,
+          0,
+          192,
+          128
+        ]
+      },
+      "input_sha256": "33a8a392cb1669881695da1a6af90503075852afa8ee1988d63c6e6b169ad97f"
+    },
+    {
+      "input": {
+        "bridge_rect": [
+          50,
+          32,
+          14,
+          1
+        ],
+        "case_id": "M5-R9-paired-actual-32-L-steps-rotation-001",
+        "cells": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            8,
+            0
+          ],
+          [
+            9,
+            0
+          ],
+          [
+            10,
+            0
+          ],
+          [
+            11,
+            0
+          ],
+          [
+            12,
+            0
+          ],
+          [
+            13,
+            0
+          ],
+          [
+            14,
+            0
+          ],
+          [
+            15,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            8
+          ],
+          [
+            0,
+            9
+          ],
+          [
+            0,
+            10
+          ],
+          [
+            0,
+            11
+          ],
+          [
+            0,
+            12
+          ],
+          [
+            0,
+            13
+          ],
+          [
+            0,
+            14
+          ],
+          [
+            0,
+            15
+          ],
+          [
+            0,
+            16
+          ]
+        ],
+        "cut_world_at_authoring": [
+          63,
+          32
+        ],
+        "gravity_cells_s2": 60,
+        "launch_angular": 1.5,
+        "launch_intervals": 1,
+        "launch_linear": [
+          12,
+          -3
+        ],
+        "mass_policy": "unit-square-structural-v1",
+        "material": 43,
+        "native_intervals": 180,
+        "native_workers": 2,
+        "occupied_cells": 32,
+        "original_matched_execution": false,
+        "original_reference_ids": [
+          "M5-v1-0325-32-L-43-parent_rotation"
+        ],
+        "retained_rect": [
+          40,
+          32,
+          10,
+          8
+        ],
+        "retained_source_cells": 93,
+        "segments_per_interval": 4,
+        "shape": "L",
+        "storage_origin": [
+          64,
+          32
+        ],
+        "terrain": "steps",
+        "terrain_regions": [
+          {
+            "material": 1,
+            "rect": [
+              0,
+              96,
+              192,
+              1
+            ]
+          },
+          {
+            "material": 1,
+            "rect": [
+              80,
+              92,
+              16,
+              4
+            ]
+          },
+          {
+            "material": 1,
+            "rect": [
+              96,
+              88,
+              16,
+              8
+            ]
+          },
+          {
+            "material": 1,
+            "rect": [
+              112,
+              84,
+              16,
+              12
+            ]
+          },
+          {
+            "material": 1,
+            "rect": [
+              128,
+              80,
+              16,
+              16
+            ]
+          }
+        ],
+        "world_region": [
+          0,
+          0,
+          192,
+          128
+        ]
+      },
+      "input_sha256": "b2b870c1762f8506766bceb125dc7928f04ae26f6d01e5285b9c512b4f0881f0"
+    },
+    {
+      "input": {
+        "bridge_rect": [
+          50,
+          32,
+          14,
+          1
+        ],
+        "case_id": "M5-R9-paired-actual-17-irregular-floor-rotation-001",
+        "cells": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            7,
+            2
+          ]
+        ],
+        "cut_world_at_authoring": [
+          63,
+          32
+        ],
+        "gravity_cells_s2": 60,
+        "launch_angular": 2.0,
+        "launch_intervals": 1,
+        "launch_linear": [
+          0,
+          0
+        ],
+        "mass_policy": "unit-square-structural-v1",
+        "material": 43,
+        "native_intervals": 180,
+        "native_workers": 2,
+        "occupied_cells": 17,
+        "original_matched_execution": false,
+        "original_reference_ids": [
+          "M5-v1-0280-17-irregular-43-parent_rotation"
+        ],
+        "retained_rect": [
+          40,
+          32,
+          10,
+          8
+        ],
+        "retained_source_cells": 93,
+        "segments_per_interval": 4,
+        "shape": "irregular",
+        "storage_origin": [
+          64,
+          32
+        ],
+        "terrain": "floor",
+        "terrain_regions": [
+          {
+            "material": 1,
+            "rect": [
+              0,
+              96,
+              192,
+              1
+            ]
+          }
+        ],
+        "world_region": [
+          0,
+          0,
+          192,
+          128
+        ]
+      },
+      "input_sha256": "68a4e03f844a0d29ca2de73a815127ea8d12cf3f64c63a9eeeffebc450b43316"
+    },
+    {
+      "input": {
+        "bridge_rect": [
+          50,
+          32,
+          14,
+          1
+        ],
+        "case_id": "M5-R9-paired-actual-32-hollow-steps-rotation-001",
+        "cells": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            8,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            8,
+            6
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            8,
+            7
+          ],
+          [
+            0,
+            8
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            8
+          ]
+        ],
+        "cut_world_at_authoring": [
+          63,
+          32
+        ],
+        "gravity_cells_s2": 60,
+        "launch_angular": 1.0,
+        "launch_intervals": 1,
+        "launch_linear": [
+          6,
+          0
+        ],
+        "mass_policy": "unit-square-structural-v1",
+        "material": 43,
+        "native_intervals": 180,
+        "native_workers": 2,
+        "occupied_cells": 32,
+        "original_matched_execution": false,
+        "original_reference_ids": [],
+        "retained_rect": [
+          40,
+          32,
+          10,
+          8
+        ],
+        "retained_source_cells": 93,
+        "segments_per_interval": 4,
+        "shape": "hollow",
+        "storage_origin": [
+          64,
+          32
+        ],
+        "terrain": "steps",
+        "terrain_regions": [
+          {
+            "material": 1,
+            "rect": [
+              0,
+              96,
+              192,
+              1
+            ]
+          },
+          {
+            "material": 1,
+            "rect": [
+              80,
+              92,
+              16,
+              4
+            ]
+          },
+          {
+            "material": 1,
+            "rect": [
+              96,
+              88,
+              16,
+              8
+            ]
+          },
+          {
+            "material": 1,
+            "rect": [
+              112,
+              84,
+              16,
+              12
+            ]
+          },
+          {
+            "material": 1,
+            "rect": [
+              128,
+              80,
+              16,
+              16
+            ]
+          }
+        ],
+        "world_region": [
+          0,
+          0,
+          192,
+          128
+        ]
+      },
+      "input_sha256": "b2f787ef4591c0a5b7007973db10223a736d2be87794fa63183a162aa0fe709b"
+    }
+  ],
+  "original_fixture_generator_blob": "1ccd35a3ed5a2ff2bee67b141a483d47c6504001",
+  "schema": "cybersand.m5.paired-actual-contact-inputs.v1",
+  "scope": "supplementary matched actual preparations; original 405 inputs and statuses unchanged"
+}
