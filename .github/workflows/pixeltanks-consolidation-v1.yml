@@ -66,8 +66,10 @@ jobs:
           retention-days: 90
   linux_application:
     name: Fresh exact-source Linux application and matched experiments
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 80
+    env:
+      CYBERSAND_LAB_CXX: /usr/bin/g++-13
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -140,6 +142,18 @@ jobs:
           timeout 1800 "$GODOT_BIN" --headless --path godot --script res://tests/pixeltanks/test_consolidation_comparison.gd > evidence/consolidation-comparison.log 2>&1
           grep -E '^CONSOLIDATION_(TRIAL|ROUTE) ' evidence/consolidation-comparison.log
           if grep -E 'SCRIPT ERROR:|^ERROR:' evidence/consolidation-comparison.log; then exit 1; fi
+      - name: Identical productive work-cycle inputs under experimental native profile
+        if: ${{ !cancelled() && env.GODOT_BIN != '' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          export MECHANOGENESIS_SOURCE_SHA="$GITHUB_SHA"
+          export CYBERSAND_ENGINEERING_CONSOLIDATED=1
+          export CYBERSAND_ENGINEERING_CASE=
+          export GODOT_SILENCE_ROOT_WARNING=1
+          timeout 1200 "$GODOT_BIN" --headless --path godot --script res://tests/pixeltanks/test_engineering_work_cycles.gd > evidence/consolidation-work-cycles.log 2>&1
+          grep '^ENGINEERING_WORK_CYCLES ' evidence/consolidation-work-cycles.log
+          if grep -E 'SCRIPT ERROR:|^ERROR:' evidence/consolidation-work-cycles.log; then exit 1; fi
       - name: Record handoff and failures
         if: always()
         run: python3 tools/pixeltanks/resource_telemetry.py handoff > evidence/resources-handoff.json

@@ -1,0 +1,32 @@
+{
+  "scope": "first V1 native candidate; app not executed due runner provisioning",
+  "source": "05d9d54645381ec215428785e164bcfdb2141c6c",
+  "run": 47551669053,
+  "optimized": {
+    "job": 145772539043,
+    "artifact": 15945558948,
+    "archive_sha256": "8551d9713f4e1befc7bc4c58052c8023521fac939121e09135fc50beada659b4",
+    "status": "pass",
+    "source_tree_sha256": "d6195402ffd956abe2144accab9bb1011e797e6089cf5e74488f68ac8e8ac376",
+    "native_integration_groups": 25,
+    "shear_groups": 11,
+    "repeated_native_test": {
+      "baseline_shear_moves": 64,
+      "consolidated_shear_moves": 16,
+      "baseline_maximum_depth": 4,
+      "consolidated_maximum_depth": 1
+    }
+  },
+  "sanitized": {
+    "job": 145772539233,
+    "artifact": 15945932408,
+    "status": "pass"
+  },
+  "application": {
+    "job": 145772539237,
+    "artifact": 15945739547,
+    "status": "not-run: Ubuntu 22.04 runner lacked g++-13; corrected to predecessor 24.04 runner and compiler",
+    "original_adverse_receipts_retained": true
+  },
+  "owner_accepted": false
+}

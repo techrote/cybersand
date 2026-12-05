@@ -46,7 +46,9 @@ func _run()->void:
 
 func _fresh(id: String, wet: bool=false)->Node:
 	var runtime: Node=Runtime.new();root.add_child(runtime)
-	check(runtime.configure({"vehicle":id,"architecture":"raycast_virtual","environment":"open_sandbox","extent":EXTENT,"workers":2}),id+" actual runtime admission")
+	var settings: Dictionary={"vehicle":id,"architecture":"raycast_virtual","environment":"open_sandbox","extent":EXTENT,"workers":2}
+	if OS.get_environment("CYBERSAND_ENGINEERING_CONSOLIDATED")=="1": settings["consolidated_shear"]=true
+	check(runtime.configure(settings),id+" actual runtime admission")
 	if not runtime.active():return runtime
 	check(runtime.world.diagnostic_fill_rect(Vector2i.ZERO,EXTENT,0),"constructor clears default site")
 	check(runtime.world.diagnostic_fill_rect(Vector2i(0,FLOOR),Vector2i(1024,512-FLOOR),58),"constructor structural foundation")

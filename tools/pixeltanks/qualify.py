@@ -232,6 +232,7 @@ def main() -> int:
             env.update({key: str(profile) for key in ("APPDATA", "LOCALAPPDATA", "XDG_DATA_HOME", "XDG_CONFIG_HOME")})
             if case.name == "engineering_work_cycles":
                 env["CYBERSAND_ENGINEERING_CASE"] = ""
+                env["CYBERSAND_ENGINEERING_CONSOLIDATED"] = ""
             if case.name == "mechanogenesis_implements":
                 env["CYBERSAND_IMPLEMENTS_CASE"] = ""
             if case.name in ("mechanogenesis_quarry", "mechanogenesis_quarry_recovery"):

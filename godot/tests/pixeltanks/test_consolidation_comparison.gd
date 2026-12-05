@@ -80,11 +80,13 @@ func _turn(runtime: Node,command: Dictionary,stats: Dictionary,experimental: boo
 	stats.supported_turns=int(stats.supported_turns)+int(int(v.contact_count)>0)
 	stats.sum_slip=float(stats.sum_slip)+float(v.slip_ratio)
 	for contact: Dictionary in r.get("contacts",[]):
-		stats.peak_sinkage_q8=maxi(int(stats.peak_sinkage_q8),int(contact.get("sinkage_q8",0)))
+		stats.peak_sinkage_q8=maxi(int(stats.peak_sinkage_q8),int(contact.get("max_sinkage_q8",0)))
 		stats.peak_compaction_q8=maxi(int(stats.peak_compaction_q8),int(contact.get("compaction_q8",0)))
 		stats.peak_pressure_q8=maxi(int(stats.peak_pressure_q8),int(contact.get("pressure_q8",0)))
 		stats.pressure_moves=int(stats.pressure_moves)+int(contact.get("pressure_moves",0))
 		stats.shear_moves=int(stats.shear_moves)+int(contact.get("shear_moves",0))
+	if int(stats.pressure_moves)+int(stats.shear_moves)+int(stats.recovery_moves)!=int(stats.moves):
+		check(false,"native pressure/shear/recovery movement partition");return false
 	return true
 
 func _stats()->Dictionary:
