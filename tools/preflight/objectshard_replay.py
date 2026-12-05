@@ -25,6 +25,7 @@ def verify_source(z,ref,p):
         out[side]={'commit':commit,'tree':s['tree'],'inputs':len(s['inputs']),'supplement_sha256':sha(sup),'native_sha256':sha(binary),'declaration':src['inventory_declaration'],'rapier_sha256':rt['rapier_sha256'],'engine_sha256':rt['engine_sha256']}
     check(out['candidate']['rapier_sha256']==out['baseline']['rapier_sha256'] and out['candidate']['engine_sha256']==out['baseline']['engine_sha256'],'runtime drift')
     return out
+
 def perf(z,p):
     samples={}; inventory={}; maxad={}; maxbridge={}; mem={}
     for side in ['baseline','candidate']:
@@ -65,6 +66,7 @@ def perf(z,p):
          v=statistics.median(vals);ratios[f'{prof}/w{w}/{k}/{quant}']=v
          if k=='native' and quant=='p99' and v>1:native_regress.append([prof,w,v])
     return {'processes':len(samples),'pairs':len(samples)//2,'strata':len(PROFILES)*4,'all_sampled_traces_equal':True,'median_repeat_ratios':ratios,'p99_adverse_repeats':adverse,'native_p99_adverse_strata':native_regress,'max_admission_us':maxad,'max_bridge_us':maxbridge,'process_memory_max_bytes':{s:max(x for x in v if x is not None) for s,v in mem.items()},'memory_scope':'Godot child RSS' if p=='linux' else 'console launcher only; actual engine NOT_MEASURED','frame_gaps':'NOT_ISOLATED','raw_log_sha256':inventory}
+
 def science(z,p,reg):
     result={}; rawhash={}; allpartial=set(); capacity=set(); focused={}
     def fixture(r):
@@ -100,6 +102,7 @@ def science(z,p,reg):
     stem=p+'-engine/test_object_shard_m5_original_cover_followup';b=z.read(stem+'.log');receipt=read(z,stem+'.process.json');check(sha(b)==receipt['log_sha256'] and receipt['joined'] and receipt['returncode']==0,'cover receipt');t=read(z,stem+'.terminal.json');check(t['ok'] and t['original405_matched_execution_count']==0 and len(t['records'])==4 and len(t['capacity_refusals'])==3,'cover population')
     allpartial|={fixture(r) for r in t['records']};check(sum(trajectory(r) for r in t['records'])==480,'cover intervals');capacity={r['case_id'] for r in t['capacity_refusals']};check(len(capacity)==3 and capacity<=reg.keys() and not (capacity&allpartial),'capacity identities');check(len(allpartial)==127,'partial population');rawhash[stem]=sha(b)
     return {'denominator':len(reg),'exact_matched':0,'partial_ids':sorted(allpartial),'capacity_only_ids':sorted(capacity),'unobserved_ids':sorted(reg.keys()-allpartial-capacity),'lanes':result,'focused':focused,'raw_log_sha256':rawhash}
+
 def main():
     a=argparse.ArgumentParser();a.add_argument('platform',choices=['linux','windows']);a.add_argument('r5');a.add_argument('reference');a.add_argument('output');v=a.parse_args();p=v.platform
     with zipfile.ZipFile(v.r5) as z,zipfile.ZipFile(v.reference) as r:
