@@ -32,4 +32,4 @@ Owner screenshots and a [comment on #955](https://github.com/techrote/cybersand/
 - **PressureFlow:** Sand does not sink at all. It only reaches the pool floor by falling into voids and cavitation made by waves and sloshing. Tall wet Sand spires stand in and above the Water.
 - **FreeMass:** roughly the same as Wave flow, with the same flicker.
 
-These come from each Water law's density exchange with powders, not from wet Sand itself: the same sinking limits apply with the switch off. Making Sand sink believably needs a per-law fix in how Water yields cells to falling powder.
+**Unverified hypothesis:** these come mostly from each Water law's density exchange with powders, and soaked Sand's alternate-tick fall may add to it. First check: compare the same scene with `--sand-wetting` off. If the limits persist, sinking needs a per-law fix in how Water yields cells to falling powder.
