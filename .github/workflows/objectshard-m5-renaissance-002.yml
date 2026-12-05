@@ -153,6 +153,7 @@ jobs:
             --test test_object_shard_m5_interval_frontier.gd=M5_INTERVAL_FRONTIER_RESULT \
             --test test_object_shard_m5_sync_snapshot.gd=M5_SYNC_SNAPSHOT_RESULT \
             --test test_object_shard_m5_compact_recut.gd=M5_COMPACT_RECUT_RESULT \
+            --test test_object_shard_m5_recut_retirement_reuse.gd=M5_RECUT_RETIREMENT_REUSE_RESULT \
             --test test_object_shard_m5_compact_ui.gd=M5_RENAISSANCE_COMPACT_UI_RESULT \
             --test test_object_shard_m5_compact_ui_pump.gd=M5_RENAISSANCE_COMPACT_UI_PUMP_RESULT \
             --test test_object_shard_m5_recut_gallery.gd=M5_RENAISSANCE_RECUT_GALLERY_RESULT \
@@ -367,6 +368,7 @@ jobs:
             --test test_object_shard_m5_interval_frontier.gd=M5_INTERVAL_FRONTIER_RESULT \
             --test test_object_shard_m5_sync_snapshot.gd=M5_SYNC_SNAPSHOT_RESULT \
             --test test_object_shard_m5_compact_recut.gd=M5_COMPACT_RECUT_RESULT \
+            --test test_object_shard_m5_recut_retirement_reuse.gd=M5_RECUT_RETIREMENT_REUSE_RESULT \
             --test test_object_shard_m5_compact_ui.gd=M5_RENAISSANCE_COMPACT_UI_RESULT \
             --test test_object_shard_m5_compact_ui_pump.gd=M5_RENAISSANCE_COMPACT_UI_PUMP_RESULT \
             --test test_object_shard_m5_recut_gallery.gd=M5_RENAISSANCE_RECUT_GALLERY_RESULT \

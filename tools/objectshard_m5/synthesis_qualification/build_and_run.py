@@ -71,6 +71,7 @@ from reduce_compact_recut import reduce_report as reduce_compact_recut, adverse 
 from reduce_compact_ui import reduce_report as reduce_compact_ui, adverse as compact_ui_adverse
 from reduce_compact_ui_pump import reduce_report as reduce_compact_ui_pump, adverse as compact_ui_pump_adverse
 from reduce_recut_gallery import reduce_report as reduce_recut_gallery, adverse as recut_gallery_adverse
+from reduce_recut_retirement_reuse import reduce_report as reduce_recut_retirement_reuse, adverse as recut_retirement_reuse_adverse
 SCOPES = ["Makefile", "native/include", "native/src", "native/tests", "godot/native_extension", "godot/scripts",
           "godot/tests", "godot/*.tscn", "godot/project.godot", "tools/objectshard_m5", "tools/build_pinned_godot_cpp.sh",
           "tools/build_native_extension.sh", "tools/build_native_extension_windows.sh",
@@ -397,6 +398,9 @@ def engine(args):
             elif marker=="M5_RENAISSANCE_RECUT_GALLERY_RESULT":
                 reduction=reduce_recut_gallery(report)
                 reduction["adverse_controls"]=recut_gallery_adverse(report)
+            elif marker=="M5_RECUT_RETIREMENT_REUSE_RESULT":
+                reduction=reduce_recut_retirement_reuse(report)
+                reduction["adverse_controls"]=recut_retirement_reuse_adverse(report)
             elif marker=="M5_MICRO_MATERIAL_RESULT":
                 reduction=reduce_micro_report(report)
             elif marker=="M5_MICRO_INHERITANCE_RESULT":
