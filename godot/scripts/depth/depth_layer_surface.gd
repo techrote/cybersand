@@ -25,6 +25,14 @@ var material_surface_size: Vector2i = MATERIAL_SURFACE_SIZE
 var native_size: Vector2i = NATIVE_SIZE
 var render_enabled: bool = true
 var bake_requests: int = 0
+# Experimental only: static canonical whole-plane packets can bypass the
+# intermediate patch Image and full blit. Keep the original texture and ACK.
+var compact_full_publication: bool = OS.get_environment("CYBERSAND_DEPTH_PUBLICATION") == "compact"
+var compact_full_packets: int = 0
+var patch_prepare_usec: int = 0
+var cpu_apply_usec: int = 0
+var texture_submit_usec: int = 0
+var validation_usec: int = 0
 var _configured: bool = false
 
 var cell_image: Image
@@ -104,45 +112,68 @@ func freeze_material_time(value: float) -> bool:
 	return true
 
 func apply_packet(packet: Dictionary) -> bool:
+	var validation_started: int = Time.get_ticks_usec()
 	var error: String = _validate_packet(packet)
+	validation_usec += Time.get_ticks_usec()-validation_started
 	if not error.is_empty():
 		return _reject(error)
 	var rectangles: PackedInt32Array = packet["rectangles"]
 	var cells: PackedByteArray = packet["cells"]
-	var images: Array[Image] = []
-	var locations: Array[Vector2i] = []
 	var compacted_bytes: int = 0
-	for offset: int in range(0, rectangles.size(), META_STRIDE):
-		var width: int = rectangles[offset + 2]
-		var height: int = rectangles[offset + 3]
-		var data_offset: int = rectangles[offset + 4]
-		var stride: int = rectangles[offset + 5]
-		var row_bytes: int = width * 2
-		var compact := PackedByteArray()
-		if stride == row_bytes:
-			compact = cells.slice(data_offset, data_offset + row_bytes * height)
-		else:
-			compact.resize(row_bytes * height)
-			for row: int in range(height):
-				for byte_index: int in range(row_bytes):
-					compact[row * row_bytes + byte_index] = cells[data_offset + row * stride + byte_index]
-		var patch: Image = Image.create_from_data(width, height, false, Image.FORMAT_RG8, compact)
-		if patch == null or patch.is_empty():
-			return _reject("Image construction rejected an otherwise bounded patch")
-		images.append(patch)
-		locations.append(Vector2i(rectangles[offset], rectangles[offset + 1]))
-		compacted_bytes += compact.size()
-	for index: int in range(images.size()):
-		cell_image.blit_rect(
-			images[index],
-			Rect2i(Vector2i.ZERO, images[index].get_size()),
-			locations[index]
-		)
-	if not images.is_empty():
+	var has_patches: bool = not rectangles.is_empty()
+	var canonical: bool = compact_full_publication and static_bake and bool(packet.get("full_refresh",false)) \
+		and rectangles == PackedInt32Array([0,0,native_size.x,native_size.y,0,native_size.x*2]) \
+		and cells.size() == native_size.x*native_size.y*2 \
+		and cell_image != null and cell_image.get_size() == native_size \
+		and cell_image.get_format() == Image.FORMAT_RG8 and not cell_image.has_mipmaps()
+	if canonical:
+		var apply_started: int = Time.get_ticks_usec()
+		# Preserve the CPU Image object and its exact full bytes. The texture
+		# submission below still snapshots the mutable Image for queued upload.
+		cell_image.set_data(native_size.x,native_size.y,false,Image.FORMAT_RG8,cells.duplicate())
+		compacted_bytes = cells.size()
+		compact_full_packets += 1
+		cpu_apply_usec += Time.get_ticks_usec()-apply_started
+	else:
+		var prepare_started: int = Time.get_ticks_usec()
+		var images: Array[Image] = []
+		var locations: Array[Vector2i] = []
+		for offset: int in range(0, rectangles.size(), META_STRIDE):
+			var width: int = rectangles[offset + 2]
+			var height: int = rectangles[offset + 3]
+			var data_offset: int = rectangles[offset + 4]
+			var stride: int = rectangles[offset + 5]
+			var row_bytes: int = width * 2
+			var compact := PackedByteArray()
+			if stride == row_bytes:
+				compact = cells.slice(data_offset, data_offset + row_bytes * height)
+			else:
+				compact.resize(row_bytes * height)
+				for row: int in range(height):
+					for byte_index: int in range(row_bytes):
+						compact[row * row_bytes + byte_index] = cells[data_offset + row * stride + byte_index]
+			var patch: Image = Image.create_from_data(width, height, false, Image.FORMAT_RG8, compact)
+			if patch == null or patch.is_empty():
+				return _reject("Image construction rejected an otherwise bounded patch")
+			images.append(patch)
+			locations.append(Vector2i(rectangles[offset], rectangles[offset + 1]))
+			compacted_bytes += compact.size()
+		patch_prepare_usec += Time.get_ticks_usec()-prepare_started
+		var apply_started: int = Time.get_ticks_usec()
+		for index: int in range(images.size()):
+			cell_image.blit_rect(
+				images[index],
+				Rect2i(Vector2i.ZERO, images[index].get_size()),
+				locations[index]
+			)
+		cpu_apply_usec += Time.get_ticks_usec()-apply_started
+	if has_patches:
 		# The mutable CPU atlas is reused by the next packet. Preserve the
 		# exact bytes of this accepted upload until the rendering owner consumes it.
+		var submit_started: int = Time.get_ticks_usec()
 		cell_texture.update(cell_image.duplicate())
 		set_source_texture(cell_texture)
+		texture_submit_usec += Time.get_ticks_usec()-submit_started
 		if not render_enabled: render_target_update_mode = SubViewport.UPDATE_ONCE
 		upload_count += 1
 		# ImageTexture.update uploads the complete backing image.
@@ -156,7 +187,7 @@ func apply_packet(packet: Dictionary) -> bool:
 	last_serial = maxi(last_serial, int(packet.get("serial", 0)))
 	accepted_packets += 1
 	last_rejection = ""
-	if static_bake and not images.is_empty():
+	if static_bake and has_patches:
 		bake_requests += 1
 	return true
 
@@ -181,6 +212,12 @@ func diagnostics() -> Dictionary:
 		"static_bake": static_bake,
 		"render_enabled": render_enabled,
 		"bake_requests": bake_requests,
+		"compact_full_packets": compact_full_packets,
+		"compact_full_publication": compact_full_publication,
+		"validation_usec": validation_usec,
+		"patch_prepare_usec": patch_prepare_usec,
+		"cpu_apply_usec": cpu_apply_usec,
+		"texture_submit_usec": texture_submit_usec,
 		"viewport_update_mode": render_target_update_mode,
 	}
 
