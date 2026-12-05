@@ -1,0 +1,73 @@
+name: CCD004 - selected backend executable correction
+
+on:
+  push:
+    branches: [research/rapier-ccd-executable-correction-004]
+    paths:
+      - 'research/rapier-ccd-executable-correction-004/**'
+      - '.github/workflows/rapier-ccd-executable-correction-004.yml'
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'research/rapier-ccd-executable-correction-004/**'
+      - '.github/workflows/rapier-ccd-executable-correction-004.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ccd004-${{ github.sha }}-${{ github.event_name }}
+  cancel-in-progress: false
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+
+jobs:
+  experiment:
+    if: github.event_name != 'pull_request' || github.head_ref == 'research/rapier-ccd-executable-correction-004'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            platform: linux
+            archive: https://downloads.godotengine.org/?flavor=stable&platform=linux.64&slug=linux.x86_64.zip&version=4.7
+          - runner: windows-2022
+            platform: windows
+            archive: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve line endings
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Prepare selected toolchain
+        run: |
+          rustup toolchain install 1.98.0 --profile minimal
+          if [ "${{ matrix.platform }}" = linux ]; then
+            sudo apt-get update
+            sudo apt-get install --no-install-recommends --yes libclang-dev clang
+          fi
+          curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/godot.zip" '${{ matrix.archive }}'
+      - name: Compare retained, freshly built selected, instrumented and bounded corrective backend
+        run: |
+          python research/rapier-ccd-executable-correction-004/campaign.py --godot-archive "$RUNNER_TEMP/godot.zip" --workspace "$RUNNER_TEMP/ccd004" --output build/ccd004
+      - name: Retain all builds, original outcomes and bounded causal logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ccd004-${{ matrix.platform }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/ccd004/
+          if-no-files-found: error
+          retention-days: 90
