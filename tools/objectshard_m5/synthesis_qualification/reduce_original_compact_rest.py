@@ -200,7 +200,7 @@ def reduce_log(path,run_adverse=False):
     admitted_entries=[e for e in expected["cases"] if e["input"]["compact_expected_admitted"]]
     admissions=[];pairs=[];executions=[];reports=[];first_refused=None;first_prepared=None;first_pair=None;additional_record=None
     for line in Path(path).open(encoding="utf-8"):
-        require(not line.startswith(("SCRIPT ERROR:","ERROR:")),"Engine error cannot qualify")
+        require(not line.lstrip().startswith(("SCRIPT ERROR:","ERROR:","FATAL:")),"Engine error cannot qualify")
         if line.startswith(ADMISSION):
             require(len(admissions)<65,"Extra admission")
             record=json.loads(line[len(ADMISSION):]);entry=expected["cases"][len(admissions)]
