@@ -134,6 +134,9 @@ func salva_hybrid_return(destination: Rect2i, region: Rect2, maximum_count: int 
 func salva_hybrid_retry_deposit(destination: Rect2i) -> Dictionary:
 	return _workbench_salva_host.hybrid_retry_deposit(destination)
 
+func salva_set_contact_exchange(enabled: bool, environment: Dictionary = {}) -> Dictionary:
+	return _workbench_salva_host.set_contact_exchange(enabled,environment)
+
 func salva_hybrid_state() -> Dictionary:
 	return _workbench_salva_host.hybrid_state()
 

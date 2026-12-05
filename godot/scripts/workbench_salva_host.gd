@@ -20,29 +20,29 @@ var boundary_block := -1
 # Trim each solid block's top to its first solid row (cell-accurate floors).
 var boundary_trim := true
 var boundary := Boundary.new()
-# Salva cell coupling (2026-12-05): wet and wash Sand, absorb native Water and
-# Oil, quench Lava and Fire, ignite particle Oil. See salva_cell_coupling.inc.
+# Only wet/dry and nominal granular relocation run in the contact adapter.
+# Water quantity exchange uses the existing homogeneous HybridWater journal.
 var coupling_enabled := true
-var coupling_params := {"wet": true, "erode": true, "absorb": true, "lava": true, "fire": true, "ignite": true,
-	"erode_speed": 45.0, "soaked_ticks": 120, "damp_ticks": 1800}
-var coupling_stats := {"wetted": 0, "dried": 0, "eroded": 0, "erode_fast": 0, "erode_front": 0, "absorbed_cells": 0, "absorbed_particles": 0,
-	"lava_cells": 0, "fires": 0, "quenched": 0, "ignited": 0, "native_usec": 0, "native_usec_total": 0, "applied": 0, "posted": 0}
-var _last_coupling_serial := 0
-# Settled handoff (2026-12-05): a 64x64 tile whose Water particles (and every
-# neighbouring tile's) stay under settle_speed for settle_ticks hands its
-# particles back to native Water: (2r)^2 cells each, where they rest. Its
-# native Water is then not absorbed again until a particle faster than
-# wake_speed comes within one tile, after which contact absorption pulls the
-# pool back into particles locally.
-var settle_enabled := false # Requires a confirmed retirement/deposit journal.
-var settle_speed := 20.0
-var wake_speed := 60.0
-var settle_ticks := 180
-var _tile_calm := {}
-var _settled := PackedByteArray()
-var _pending_deposits := PackedVector2Array()
-var settle_stats := {"settled_tiles": 0, "settled_particles": 0, "woken_tiles": 0, "deposited_cells": 0}
+var coupling_params := {"wet":true,"erode":true,"erode_speed":45.0,"soaked_ticks":120,"damp_ticks":1800}
+var coupling_stats := {"wetted":0,"dried":0,"eroded":0,"erode_fast":0,"erode_front":0,
+	"absorbed_cells":0,"absorbed_particles":0,"lava_cells":0,"fires":0,"quenched":0,"ignited":0,
+	"native_usec":0,"native_usec_total":0,"applied":0,"posted":0,"refused":0,"busy_observations":0,
+	"water_contacts":0,"oil_contacts":0,"thermal_contacts":0,"last_code":""}
+var _coupling_ticket := 0
 var _wet_queue := 0
+var _wet_recovery := 0
+var _drying_posted_tick := -1
+# Optional automatic contact/settled return within the authored Hybrid
+# Waterworks regions. Never include external brush Water or Oil in its ledger.
+var settle_enabled := true
+var settle_speed := 20.0
+var settle_ticks := 180
+var _contact_scope: Dictionary = {}
+var _contact_calm := 0
+var _contact_last_step := -1000
+var _contact_placement_attempt := 0
+var settle_stats := {"settled_tiles":0,"settled_particles":0,"woken_tiles":0,"deposited_cells":0,
+	"contact_requests":0,"return_requests":0,"requested_return_particles":0,"last_code":""}
 # Calm water (2026-12-05): when no particle has moved faster than calm_speed
 # for calm_ticks completed steps, Salva runs 1 solver step per tick instead of
 # the configured count; any faster particle restores it on the next tick.
@@ -51,10 +51,6 @@ var calm_speed := 24.0
 var calm_ticks := 45
 var _calm_count := 0
 var calm_active := false
-var _absorb_water := {}
-var _absorb_oil := {}
-var _retire_water := PackedVector2Array()
-var _retire_oil := PackedVector2Array()
 const RADIUS: float = 4.0
 # Salva core (2026-12-05): selectable particle radius. Big particles keep a
 # fun, sloshy bulk at a fraction of the particle count; the presentation draws
@@ -114,6 +110,7 @@ func set_enabled(value: bool) -> Dictionary:
 	if host == null or host.shared_workbench == null:
 		return _receipt(false, "Open Workbench before selecting Salva Flow.")
 	if not value:
+		if not _coupling_quiescent(): return _receipt(false,"Finish the current native contact observation before changing liquid ownership.")
 		if _hybrid_owns_quantity():
 			return _receipt(false, "Return transferred Water to native capacity and finish pending transactions before changing liquid ownership.")
 		if not _handoff.is_empty() or host.workbench_salva.has_owned_liquid() or _oil_owned():
@@ -121,6 +118,8 @@ func set_enabled(value: bool) -> Dictionary:
 		var disabled: Dictionary = host.workbench_salva.set_enabled(false)
 		if not disabled.get("accepted", false): return disabled
 		host.workbench_salva.shutdown("empty_particle_owner_disabled")
+		_contact_scope.clear()
+		_contact_calm = 0
 		_close_hybrid("empty_particle_owner_disabled")
 		_close_oil("empty_particle_owner_disabled")
 		_close_boundary()
@@ -238,6 +237,8 @@ func pump() -> void:
 		host.microscenario_error = "Salva Oil could not join this Workbench owner: " + str(oil.get("reason", ""))
 		return
 	_bound_native_generation = generation
+	_wet_recovery = 1 # Request an initial bounded wet-state scan even without particles.
+	_drying_posted_tick = -1
 	_bind_boundary()
 	_last_native_tick = host.latest_snapshot.tick_index
 	_rebind_needed = false
@@ -306,6 +307,7 @@ func before_world_install(preserve: bool) -> void:
 	_rebind_needed = selected
 
 func replacement_allowed(preserve: bool) -> String:
+	if not _coupling_quiescent(): return "World replacement refused while a native Salva contact receipt is in flight."
 	if _hybrid_owns_quantity():
 		return "World replacement refused: return transferred Water to native capacity and finish Hybrid Water transactions first. Unfinished ownership cannot be silently discarded."
 	if not _handoff.is_empty():
@@ -332,6 +334,8 @@ func _close_empty_space() -> void:
 
 func close() -> void:
 	if host == null: return
+	_coupling_quiescent()
+	_contact_scope.clear()
 	_close_hybrid("whole_unsaved_workbench_closed")
 	host.workbench_salva.shutdown("workbench_closed")
 	_close_oil("workbench_closed")
@@ -391,8 +395,8 @@ func after_step(snapshot: CyberSimulationSnapshot, single_step: bool) -> Diction
 	if result.get("accepted", false) and _oil_fluid != null:
 		result = _oil_fluid.after_step(_bound_native_generation)
 	if result.get("accepted", false):
-		_post_coupling()
 		_completed_steps += 1
+		_post_coupling()
 		_last_native_tick = snapshot.tick_index + int(single_step and host.physical_actor_session == null)
 		if _mechanical_usec.size() >= 2048: _mechanical_usec.remove_at(0)
 		_mechanical_usec.append(Time.get_ticks_usec() - _step_started_usec)
@@ -408,7 +412,10 @@ func diagnostics() -> Dictionary:
 		"pending_owner": _rebind_needed, "receipt": last_receipt.duplicate(true),
 		"hybrid": hybrid_state(), "hybrid_lifecycle": _hybrid_lifecycle_receipt.duplicate(true),
 		"oil": _oil_fluid.telemetry() if _oil_fluid != null else {},
-		"boundary": boundary_telemetry(), "coupling": coupling_stats.duplicate(), "settle": settle_stats.duplicate()}
+		"boundary": boundary_telemetry(), "coupling": coupling_stats.duplicate(), "settle": settle_stats.duplicate(),
+		"contact_exchange":{"enabled":not _contact_scope.is_empty(),"scope":"mass8 FreeMass radius 4; separate transferred population; authored regions only",
+			"pending_ticket":_coupling_ticket,"wet_recovery_tiles":_wet_recovery,"calm_intervals":_contact_calm,
+			"thermal_and_oil_transfer":"held; observations only"}}
 
 func hybrid_enable() -> Dictionary:
 	if host == null or not selected or _rebind_needed or not host.workbench_salva.is_enabled():
@@ -572,17 +579,14 @@ func _populations() -> Array[RefCounted]:
 	return result
 
 func _reset_coupling() -> void:
-	_tile_calm.clear()
-	_settled = PackedByteArray()
-	_pending_deposits = PackedVector2Array()
-	_absorb_water.clear()
-	_absorb_oil.clear()
-	_absorb_attempt.clear()
-	_retire_water = PackedVector2Array()
-	_retire_oil = PackedVector2Array()
-	_last_coupling_serial = 0
-	if host != null and host.latest_snapshot != null and not host.latest_snapshot.salva_coupling.is_empty():
-		_last_coupling_serial = int(host.latest_snapshot.salva_coupling.get("serial", 0))
+	# replacement_allowed requires the worker receipt to be quiescent.
+	_contact_scope.clear()
+	_contact_calm = 0
+	_contact_last_step = -1000
+	_contact_placement_attempt = 0
+	_wet_queue = 0
+	_wet_recovery = 0
+	_drying_posted_tick = -1
 
 func _close_boundary() -> void:
 	_boundary_request = -1
@@ -614,8 +618,9 @@ func set_boundary_block(block: int) -> Dictionary:
 		return _receipt(true, "Salva boundary unchanged.")
 	if selected and (not _handoff.is_empty() or host.workbench_salva.has_owned_liquid() or _oil_owned() or _hybrid_owns_quantity()):
 		return _receipt(false, "Clear external liquid and return transferred Water before changing boundary quality.")
-	if not _absorb_water.is_empty() or not _absorb_oil.is_empty() or not _retire_water.is_empty() or not _retire_oil.is_empty():
-		return _receipt(false, "Pending experimental cell exchange; reset the World explicitly before changing boundary quality.")
+	if not _coupling_quiescent(): return _receipt(false,"Finish the current native contact receipt before changing boundary quality.")
+	_contact_scope.clear()
+	_contact_calm = 0
 	_calm_count = 0
 	_set_calm(false)
 	boundary_block = block
@@ -631,7 +636,7 @@ func boundary_telemetry() -> Dictionary:
 	result["ready"] = block_size() == 0 or (boundary.ready() and _boundary_available)
 	result["request"] = _boundary_request
 	result["installed_hard_revision"] = _boundary_revision
-	result["automatic_cell_coupling"] = coupling_enabled and block_size() != 1
+	result["automatic_cell_coupling"] = coupling_enabled
 	result["pending_relocation_owners"] = _relocation_pending.size()
 	if host != null and host.latest_snapshot != null:
 		result["native_ms"] = host.latest_snapshot.fluid_boundary_time_ms
@@ -639,119 +644,172 @@ func boundary_telemetry() -> Dictionary:
 			result["ready"] = false
 	return result
 
-# --- Cell coupling --------------------------------------------------------
+# --- Conservative contact and automatic journaled Water exchange -----------
+func _coupling_quiescent() -> bool:
+	if _coupling_ticket == 0: return true
+	if host == null or host.simulation_worker == null: return false
+	_consume_coupling(false)
+	if _coupling_ticket == 0: return true
+	if host.simulation_worker.cancel_queued_salva_coupling(_coupling_ticket):
+		_coupling_ticket = 0
+		return true
+	return false
+
+func _coupling_params() -> Dictionary:
+	var params := coupling_params.duplicate()
+	params["conservative_contact_v1"] = true
+	for domain: String in ["absorb","lava","fire","ignite"]: params[domain] = false
+	params.erase("deposit_water")
+	params.erase("settled_tiles")
+	return params
+
+func _post_observation(water_points: PackedVector2Array, water_velocities: PackedVector2Array,
+		oil_points: PackedVector2Array, oil_velocities: PackedVector2Array) -> void:
+	if _coupling_ticket != 0:
+		coupling_stats.busy_observations += 1
+		return
+	_coupling_ticket = host.simulation_worker.post_salva_coupling({"water_points":water_points,"water_velocities":water_velocities,
+		"oil_points":oil_points,"oil_velocities":oil_velocities,"radius":particle_radius,
+		"params":_coupling_params(),"generation":_bound_native_generation,"observation_step":_completed_steps})
+	if _coupling_ticket > 0: coupling_stats.posted += 1
+
 func _post_coupling() -> void:
-	if block_size() == 1 or not coupling_enabled or host == null or host.simulation_worker == null: return
+	if host == null or host.simulation_worker == null or (not coupling_enabled and not calm_steps_enabled): return
 	var water: RefCounted = host.workbench_salva
-	var water_points: PackedVector2Array = water.snapshot_positions() if water.has_method("snapshot_positions") else PackedVector2Array()
+	var water_points: PackedVector2Array = water.snapshot_positions()
+	var water_velocities: PackedVector2Array = water.velocities()
 	var oil_points := PackedVector2Array()
 	var oil_velocities := PackedVector2Array()
 	if _oil_fluid != null and _oil_fluid.has_owned_liquid():
 		oil_points = _oil_fluid.snapshot_positions()
 		oil_velocities = _oil_fluid.velocities()
-		if oil_velocities.size() != oil_points.size(): oil_velocities.resize(oil_points.size())
-	var water_velocities: PackedVector2Array = water.velocities()
-	if water_velocities.size() != water_points.size(): water_velocities.resize(water_points.size())
-	# With no particles left, keep calling while wet Sand still has to dry.
-	if water_points.is_empty() and oil_points.is_empty() and _wet_queue == 0 and _pending_deposits.is_empty(): return
-	host.simulation_worker.post_salva_coupling({"water_points": water_points, "water_velocities": water_velocities,
-		"oil_points": oil_points, "oil_velocities": oil_velocities, "radius": particle_radius,
-		"params": _coupling_params(), "generation": _bound_native_generation})
-	coupling_stats.posted += 1
+	var valid: bool = water_points.size() == water_velocities.size() and oil_points.size() == oil_velocities.size()
+	var speed := 0.0
+	var samples: int = water_velocities.size() + oil_velocities.size()
+	for velocity: Vector2 in water_velocities:
+		speed = maxf(speed,velocity.length()) if velocity.is_finite() else INF
+	for velocity: Vector2 in oil_velocities:
+		speed = maxf(speed,velocity.length()) if velocity.is_finite() else INF
+	_update_calm(speed if valid and samples > 0 else INF)
+	if not coupling_enabled or not valid: return
+	if _hybrid_fluid != null and _hybrid_fluid.has_owned_liquid():
+		var transferred: PackedVector2Array = _hybrid_fluid.snapshot_positions()
+		var velocities: PackedVector2Array = _hybrid_fluid.velocities()
+		if transferred.size() != velocities.size(): return
+		_update_contact_settle(transferred,velocities)
+		water_points.append_array(transferred)
+		water_velocities.append_array(velocities)
+	else:
+		_contact_calm = 0
+	if water_points.is_empty() and oil_points.is_empty() and _wet_queue <= 0 and _wet_recovery <= 0: return
+	_post_observation(water_points,water_velocities,oil_points,oil_velocities)
 
-# Without particles no mechanical step completes (and none posts coupling);
-# wet Sand still has to dry, so post an empty input once per native tick.
-var _drying_posted_tick := -1
+# Continue drying the same native World even after leaving Salva authoring.
 func _post_drying_only() -> void:
-	if block_size() == 1 or (_wet_queue <= 0 and _pending_deposits.is_empty()) or not coupling_enabled or host == null or host.latest_snapshot == null or not selected: return
-	if host.workbench_salva.has_owned_liquid() or (_oil_fluid != null and _oil_fluid.has_owned_liquid()): return
+	if (_wet_queue <= 0 and _wet_recovery <= 0) or not coupling_enabled or host == null or host.latest_snapshot == null or _rebind_needed: return
+	if host.latest_snapshot.physics_world_generation != _bound_native_generation: return
+	if _coupling_ticket != 0: return
+	if host.workbench_salva.has_owned_liquid() or _oil_owned() or (_hybrid_fluid != null and _hybrid_fluid.has_owned_liquid()): return
 	var tick: int = int(host.latest_snapshot.tick_index)
 	if tick == _drying_posted_tick: return
 	_drying_posted_tick = tick
-	host.simulation_worker.post_salva_coupling({"water_points": PackedVector2Array(), "water_velocities": PackedVector2Array(),
-		"oil_points": PackedVector2Array(), "oil_velocities": PackedVector2Array(), "radius": particle_radius,
-		"params": _coupling_params(), "generation": _bound_native_generation})
+	_post_observation(PackedVector2Array(),PackedVector2Array(),PackedVector2Array(),PackedVector2Array())
 
-# The posted parameters: the shared settings plus this tick's handoff data.
-func _coupling_params() -> Dictionary:
-	var params := coupling_params.duplicate()
-	# Intake checkpoint: no unjournaled quantity transfer. The next commit
-	# implements confirmed ownership before enabling additional domains.
-	for domain: String in ["absorb","lava","fire","ignite"]: params[domain] = false
-	if settle_enabled and not _settled.is_empty(): params["settled_tiles"] = _settled
-	if not _pending_deposits.is_empty():
-		params["deposit_water"] = _pending_deposits
-		_pending_deposits = PackedVector2Array()
-	return params
-
-func _consume_coupling() -> void:
-	if host == null or host.latest_snapshot == null or not selected or _rebind_needed: return
-	var result: Dictionary = host.latest_snapshot.salva_coupling
-	if result.is_empty() or int(result.get("serial", 0)) <= _last_coupling_serial: return
-	_last_coupling_serial = int(result.serial)
-	if int(result.get("generation", -1)) != _bound_native_generation: return
-	for key: String in ["wetted", "dried", "eroded", "erode_fast", "erode_front", "absorbed_cells", "lava_cells", "fires"]:
-		coupling_stats[key] += int(result.get(key, 0))
-	_wet_queue = int(result.get("wet_queue", 0))
-	settle_stats.deposited_cells += int(result.get("deposited", 0))
-	_update_settle(result.get("tile_speeds", PackedFloat32Array()))
-	_update_calm(float(result.get("max_speed", INF)))
-	coupling_stats.native_usec = int(result.get("usec", 0))
-	coupling_stats.native_usec_total += int(result.get("usec", 0))
+func _consume_coupling(allow_exchange: bool = true) -> void:
+	if host == null or host.simulation_worker == null or _coupling_ticket <= 0: return
+	var result: Dictionary = host.simulation_worker.poll_salva_coupling(_coupling_ticket)
+	if result.is_empty(): return
+	if int(result.get("ticket",-1)) != _coupling_ticket: return
+	if not host.simulation_worker.acknowledge_salva_coupling(_coupling_ticket): return
+	_coupling_ticket = 0
+	coupling_stats.last_code = str(result.get("code","contact_receipt_missing"))
+	if int(result.get("generation",-1)) != _bound_native_generation or not result.get("ok",false):
+		coupling_stats.refused += 1
+		return
+	for key: String in ["wetted","dried","eroded","erode_fast","erode_front"]:
+		coupling_stats[key] += int(result.get(key,0))
+	_wet_queue = int(result.get("wet_queue",0))
+	_wet_recovery = int(result.get("wet_recovery_tiles",0))
+	coupling_stats.native_usec = int(result.get("usec",0))
+	coupling_stats.native_usec_total += int(result.get("usec",0))
 	coupling_stats.applied += 1
-	_retire_water.append_array(result.get("quenched", PackedVector2Array()))
-	_retire_oil.append_array(result.get("ignited", PackedVector2Array()))
-	coupling_stats.quenched += (result.get("quenched", PackedVector2Array()) as PackedVector2Array).size()
-	coupling_stats.ignited += (result.get("ignited", PackedVector2Array()) as PackedVector2Array).size()
-	_accumulate(_absorb_water, result.get("absorbed_water", PackedInt32Array()))
-	_accumulate(_absorb_oil, result.get("absorbed_oil", PackedInt32Array()))
-	if not _retire_water.is_empty(): _retire_water = host.workbench_salva.retire_near(_retire_water)
-	if not _retire_oil.is_empty() and _oil_fluid != null: _retire_oil = _oil_fluid.retire_near(_retire_oil)
-	_admit_absorbed(_absorb_water, host.workbench_salva)
-	if _oil_fluid != null: _admit_absorbed(_absorb_oil, _oil_fluid)
+	var water_contacts: PackedInt32Array = result.get("water_contacts",PackedInt32Array())
+	coupling_stats.water_contacts += water_contacts.size()/3
+	coupling_stats.oil_contacts += (result.get("oil_contacts",PackedInt32Array()) as PackedInt32Array).size()/3
+	coupling_stats.thermal_contacts += (result.get("thermal_contacts",PackedInt32Array()) as PackedInt32Array).size()/3
+	if allow_exchange and selected and not _rebind_needed and _completed_steps-int(result.get("observation_step",-1000)) in [0,1,2]:
+		_consider_contact_take(water_contacts)
 
-# Native reports per 2r bucket; pooling into 4r buckets keeps remainders from
-# stranding (2r buckets turned 3,641 absorbed cells into only 14 particles).
-func _accumulate(buckets: Dictionary, packed: PackedInt32Array) -> void:
-	var size := maxi(1, int(round(4.0 * particle_radius)))
-	for offset: int in range(0, packed.size() - 2, 3):
-		var key := Vector2i(int(floor(packed[offset] / float(size))) * size + size / 2,
-			int(floor(packed[offset + 1] / float(size))) * size + size / 2)
-		buckets[key] = int(buckets.get(key, 0)) + packed[offset + 2]
+func set_contact_exchange(enabled: bool, environment: Dictionary = {}) -> Dictionary:
+	if not enabled:
+		_contact_scope.clear()
+		_contact_calm = 0
+		return _receipt(true,"Automatic contact exchange off; journaled Water remains recoverable with Return / Retry.")
+	if not coupling_enabled or not selected or _rebind_needed or _hybrid == null or not is_equal_approx(particle_radius,RADIUS):
+		return _receipt(false,"Load Hybrid Waterworks at radius 4 with contact coupling enabled.")
+	var state: Dictionary = _hybrid.state()
+	if state.get("phase","") != "ready" or not bool(state.get("native",{}).get("balanced",false)):
+		return _receipt(false,"Wait for the conservative FreeMass Water journal to be ready.")
+	if int(environment.get("world_generation",-1)) != _bound_native_generation:
+		return _receipt(false,"Contact regions do not belong to this native World.")
+	if not environment.get("source",null) is Rect2i or not environment.get("destination",null) is Rect2i or not environment.get("pickup",null) is Rect2:
+		return _receipt(false,"Authored contact source, return region and pickup required.")
+	var source: Rect2i = environment.source
+	var destination: Rect2i = environment.destination
+	var pickup: Rect2 = environment.pickup
+	var bounds := Rect2i(Vector2i.ZERO,host.world_extent)
+	if not bounds.encloses(source) or not bounds.encloses(destination) or not Rect2(bounds).encloses(pickup) or not pickup.has_area() \
+			or not source.has_area() or not destination.has_area() or source.get_area() > 4096 or destination.get_area() > 4096 or source.intersects(destination):
+		return _receipt(false,"Invalid or overlapping bounded Waterworks regions.")
+	_contact_scope = {"source":source,"destination":destination,"pickup":pickup,"generation":_bound_native_generation}
+	_contact_calm = 0
+	_contact_last_step = _completed_steps - 12
+	return _receipt(true,"Automatic Water contact exchange enabled in the authored source; only journaled particles may settle into the return region.")
 
-# Every (2r)^2 absorbed native cells become one particle near where they were
-# taken (the same quantity as Load start as particles' lattice). One batched
-# admission per tick: each full bucket places its particle on top of the local
-# particle column (the bucket centre is usually inside the body), alternating
-# sides on later attempts.
-const ABSORB_SIDE := [0.0, -1.0, 1.0, -2.0, 2.0]
-var _absorb_attempt := {}
+func _contact_ready() -> bool:
+	if _contact_scope.is_empty() or _hybrid == null or _hybrid_fluid == null or host == null or host.paused: return false
+	if int(_contact_scope.generation) != _bound_native_generation or host.shared_workbench.busy() or not host.pending_microscenario_apply.is_empty(): return false
+	return _hybrid.state().get("phase","") == "ready" and not _hybrid.state().get("request_pending",true)
 
-func _admit_absorbed(buckets: Dictionary, population: RefCounted) -> void:
-	if buckets.is_empty(): return
-	var cells_per_particle := maxi(1, int(round(4.0 * particle_radius * particle_radius)))
-	var points := PackedVector2Array()
-	var owners := {}
-	for key: Vector2i in buckets:
-		if int(buckets[key]) < cells_per_particle: continue
-		var attempt: int = int(_absorb_attempt.get(key, 0))
-		_absorb_attempt[key] = attempt + 1
-		var x: float = key.x + ABSORB_SIDE[attempt % ABSORB_SIDE.size()] * 2.0 * particle_radius
-		var top: float = population.column_top(x, particle_radius)
-		var point := Vector2(x, minf(float(key.y), top - 2.0 * particle_radius) if is_finite(top) else float(key.y))
-		points.append(point)
-		owners[point] = key
-		if points.size() >= 32: break
-	if points.is_empty(): return
-	var receipt: Dictionary = population.admit(points)
-	if not receipt.get("accepted", false): return
-	for point: Vector2 in receipt.get("admitted_points", PackedVector2Array()):
-		var key: Vector2i = owners.get(point, Vector2i(-1, -1))
-		if not buckets.has(key): continue
-		buckets[key] = int(buckets[key]) - cells_per_particle
-		_absorb_attempt.erase(key)
-		coupling_stats.absorbed_particles += 1
-		if int(buckets[key]) <= 0: buckets.erase(key)
+func _consider_contact_take(contacts: PackedInt32Array) -> void:
+	if not _contact_ready() or _completed_steps - _contact_last_step < 12: return
+	if int(_hybrid_fluid.snapshot().get("count",0)) >= 64: return
+	var source: Rect2i = _contact_scope.source
+	var offsets := [0,-8,8,-16,16]
+	for at: int in range(0,contacts.size()-2,3):
+		var point := Vector2i(contacts[at],contacts[at+1])
+		if contacts[at+2] != 3 or not source.has_point(point): continue
+		var local_source := source.intersection(Rect2i(point-Vector2i(12,12),Vector2i(25,25)))
+		if local_source.get_area() < 64: continue
+		var target := Vector2(point)+Vector2(float(offsets[_contact_placement_attempt%offsets.size()]),-12.0)
+		_contact_placement_attempt += 1
+		_contact_last_step = _completed_steps
+		# Journal revalidates native quantity; FluidSession validates actual
+		# peer/terrain/capacity admission. A refusal refunds or retains escrow.
+		var receipt: Dictionary = _hybrid.convert_to_particles(local_source,PackedVector2Array([target]),Vector2.ZERO)
+		settle_stats.last_code = str(receipt.get("reason","contact_take_requested"))
+		if receipt.get("accepted",false): settle_stats.contact_requests += 1
+		return
+
+func _update_contact_settle(positions: PackedVector2Array, velocities: PackedVector2Array) -> void:
+	if not settle_enabled or _contact_scope.is_empty() or positions.is_empty() or positions.size() != velocities.size():
+		_contact_calm = 0
+		return
+	var pickup: Rect2 = _contact_scope.pickup
+	for i: int in positions.size():
+		if not positions[i].is_finite() or not velocities[i].is_finite() or not pickup.has_point(positions[i]) or velocities[i].length() >= settle_speed:
+			_contact_calm = 0
+			return
+	_contact_calm += 1
+	if _contact_calm < settle_ticks or _completed_steps - _contact_last_step < 12 or not _contact_ready(): return
+	var count := mini(8,positions.size())
+	_contact_last_step = _completed_steps
+	var receipt: Dictionary = _hybrid.return_particles(_contact_scope.destination,pickup,count)
+	settle_stats.last_code = str(receipt.get("reason","settled_return_requested"))
+	if receipt.get("accepted",false):
+		settle_stats.return_requests += 1
+		settle_stats.requested_return_particles += count
+		_contact_calm = 0
 
 func _update_calm(max_speed: float) -> void:
 	if not calm_steps_enabled or steps_per_tick() <= 1:
@@ -768,90 +826,3 @@ func _set_calm(value: bool) -> void:
 	if host != null and host.workbench_salva != null: host.workbench_salva.mechanical_segments = segments
 	if _oil_fluid != null: _oil_fluid.mechanical_segments = segments
 	if value: coupling_stats.calm_entries = int(coupling_stats.get("calm_entries", 0)) + 1
-
-# --- Settled handoff --------------------------------------------------------
-func _update_settle(speeds: PackedFloat32Array) -> void:
-	if not settle_enabled or host == null: return
-	var columns := maxi(1, host.world_extent.x / 64)
-	var count := columns * maxi(1, host.world_extent.y / 64)
-	if _settled.size() != count:
-		_settled = PackedByteArray()
-		_settled.resize(count)
-		_tile_calm.clear()
-	var present := {}
-	var fast: Array[int] = []
-	for offset: int in range(0, speeds.size() - 1, 2):
-		var tile := int(speeds[offset])
-		var speed: float = speeds[offset + 1]
-		present[tile] = true
-		_tile_calm[tile] = int(_tile_calm.get(tile, 0)) + 1 if speed < settle_speed else 0
-		if speed > wake_speed: fast.append(tile)
-	for tile: int in _tile_calm.keys():
-		if not present.has(tile): _tile_calm.erase(tile)
-	# Wake settled tiles that any particle enters (a settled tile has none),
-	# and settled tiles next to fast particles.
-	for tile: int in present:
-		if _settled[tile] != 0:
-			_settled[tile] = 0
-			settle_stats.woken_tiles += 1
-	for tile: int in fast:
-		for neighbour: int in _neighbours(tile, columns, count, true):
-			if _settled[neighbour] != 0:
-				_settled[neighbour] = 0
-				settle_stats.woken_tiles += 1
-	# Settle whole connected bodies only: every particle tile 8-connected to a
-	# calm tile must be calm too. Settling one tile at a time leaked its
-	# native Water into neighbours, which absorbed it and woke the pool.
-	var water: RefCounted = host.workbench_salva
-	if not water.has_owned_liquid() or not bool(water.telemetry().get("mutation_ready", false)): return
-	var tiles: Array[int] = []
-	var visited := {}
-	for seed: int in _tile_calm:
-		if visited.has(seed) or int(_tile_calm[seed]) < settle_ticks: continue
-		var component: Array[int] = [seed]
-		var calm := true
-		visited[seed] = true
-		var cursor := 0
-		while cursor < component.size():
-			var tile: int = component[cursor]
-			cursor += 1
-			if int(_tile_calm.get(tile, 0)) < settle_ticks: calm = false
-			for neighbour: int in _neighbours(tile, columns, count, false):
-				if present.has(neighbour) and not visited.has(neighbour):
-					visited[neighbour] = true
-					component.append(neighbour)
-		if calm: tiles.append_array(component)
-	if tiles.is_empty(): return
-	var chosen := {}
-	for tile: int in tiles: chosen[tile] = true
-	var positions: PackedVector2Array = water.snapshot_positions()
-	var indices := PackedInt32Array()
-	var deposits := PackedVector2Array()
-	for index: int in positions.size():
-		var point := positions[index]
-		var tile := int(point.y / 64.0) * columns + int(point.x / 64.0)
-		if chosen.has(tile):
-			indices.append(index)
-			deposits.append(point)
-	if indices.is_empty(): return
-	var receipt: Dictionary = water.request_retirement(indices, int(water.snapshot().get("population_revision", -1)))
-	if not receipt.get("accepted", false): return
-	_pending_deposits.append_array(deposits)
-	for tile: int in tiles:
-		_settled[tile] = 1
-		_tile_calm.erase(tile)
-	settle_stats.settled_tiles += tiles.size()
-	settle_stats.settled_particles += indices.size()
-
-func _neighbours(tile: int, columns: int, count: int, include_self: bool) -> Array[int]:
-	var result: Array[int] = []
-	var tx := tile % columns
-	var ty := tile / columns
-	for dy: int in range(-1, 2):
-		for dx: int in range(-1, 2):
-			if dx == 0 and dy == 0 and not include_self: continue
-			var x := tx + dx
-			var y := ty + dy
-			var index := y * columns + x
-			if x >= 0 and x < columns and y >= 0 and index < count: result.append(index)
-	return result
