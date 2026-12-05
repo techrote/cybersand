@@ -55,6 +55,14 @@ unchanged. This avoids repeatedly constructing full history and native-motion
 arrays during a single admitted multi-stage operation; it does not stage or
 weaken authoritative commitment.
 
+The [bounded-response interruption witness](../audits/objectshard-m5-destruction-renaissance-002/fast-return-interruption-local.json)
+executes three deferred owner frontiers, a four-atom native prefix, a refused
+stale cursor and an actual frozen-source mass mismatch before restoring and
+completing the exact five-atom suffix. Its separate reader recomputes source
+and global material partitions and checks actual resources, native targets,
+retained protection and complete returned evidence. The original partial-credit
+and lifecycle readers remain independent, unchanged gates.
+
 The native debris lane reads only material for occupancy/support predicates.
 It no longer locates the same World chunk for unused state and temperature
 fields in those predicates. Full payload equality and watched-coordinate
