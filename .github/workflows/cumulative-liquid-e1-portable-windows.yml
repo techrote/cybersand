@@ -34,10 +34,12 @@ jobs:
           run-id: '47475732988'
           github-token: ${{ github.token }}
           path: build/e1-native-candidate
+          merge-multiple: true
       - name: Verify original source-built candidate and dependency custody
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force evidence | Out-Null
+          Get-ChildItem build/e1-native-candidate -Recurse -File | Select-Object FullName,Length | Out-String | Set-Content evidence/download-inventory.txt
           if ((git rev-parse HEAD).Trim() -ne $env:E1_SOURCE -or (git rev-parse 'HEAD^{tree}').Trim() -ne $env:E1_TREE) { throw 'Frozen E1 source identity differs' }
           python tools/ci/native_candidate_identity.py build/e1-native-candidate
           if ($LASTEXITCODE -ne 0) { throw 'Original candidate provenance refused' }
