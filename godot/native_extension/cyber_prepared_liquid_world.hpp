@@ -1239,6 +1239,12 @@ inline bool CyberDemoBridge::commit_liquid_world(const Ref<CyberNativeCellWorld>
         error_ = "Preparation token is absent or retired";
         return false;
     }
+    // Refuse before consuming the prepared token or retiring the current
+    // Registry. Non-retaining candidates cannot discard committed M5 custody.
+    if (adapter->object_shard_m5_ && adapter->object_shard_m5_->pending()) {
+        error_ = "M5 pending transfer requires forward completion before World replacement";
+        return false;
+    }
     if (adapter->pending_liquid_world_->continuation) {
         // Body masks are intentionally absent from physical_state_hash(). A
         // new host dependency can therefore appear without a physical-hash

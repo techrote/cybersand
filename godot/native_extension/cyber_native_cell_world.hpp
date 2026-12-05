@@ -29,6 +29,7 @@
 #include <vector>
 
 namespace godot {
+struct ObjectShardM5State;
 
 class CyberNativeCellWorld final : public RefCounted {
     GDCLASS(CyberNativeCellWorld, RefCounted)
@@ -62,11 +63,11 @@ public:
         const Array& poses, const Dictionary& workbench_sample = Dictionary());
     [[nodiscard]] Dictionary mechanical_interval_complete(const Dictionary& request);
     [[nodiscard]] Dictionary mechanical_interval_cancel(const Dictionary& request);
-    [[nodiscard]] Dictionary mechanical_interval_status() const;
+    [[nodiscard]] Dictionary mechanical_interval_status(bool include_readback = true) const;
     // Optional same-World native operations, worker exclusive and value-only.
     [[nodiscard]] Dictionary object_shard_attach(Rect2i bounds);
     [[nodiscard]] Dictionary object_shard_status() const;
-    [[nodiscard]] Dictionary object_shard_snapshot(bool include_world = true);
+    [[nodiscard]] Dictionary object_shard_snapshot(bool include_world = true, bool full_evidence = true);
     [[nodiscard]] Dictionary object_shard_workbench_action(const Dictionary& request);
     // Worker-only native edits and exact payload inspections in this SAME World.
     [[nodiscard]] Dictionary object_shard_edit_cell(Vector2i cell, std::int64_t material,
@@ -85,6 +86,12 @@ public:
     [[nodiscard]] Dictionary object_shard_ignite_shard(std::int64_t id,
         std::int64_t generation, std::int64_t cell);
     [[nodiscard]] bool object_shard_retire();
+    // Experimental Main-only physical observation. No caller-made receipt.
+    [[nodiscard]] Dictionary object_shard_m5_action(const String& operation,
+        const Dictionary& identity, Object* source_body, const Array& terrain_nodes,
+        bool full_evidence = true);
+    [[nodiscard]] Dictionary object_shard_m5_status() const;
+    [[nodiscard]] Dictionary object_shard_m5_presentation_status(bool include_motion = false) const;
     [[nodiscard]] bool has_failed() const;
     [[nodiscard]] std::int64_t get_attempted_tick_index() const;
     void emit_disc(std::int64_t centre_x, std::int64_t centre_y,
@@ -253,6 +260,7 @@ private:
     [[nodiscard]] Dictionary mechanical_readback() const;
     [[nodiscard]] Dictionary mechanical_result(bool accepted, const char* reason) const;
     [[nodiscard]] Dictionary mechanical_hold(const char* reason);
+    [[nodiscard]] Dictionary object_shard_m5_readback(bool full, bool include_motion) const;
 
     struct BodyState {
         std::uint16_t id = 0;
@@ -308,6 +316,9 @@ private:
     std::unique_ptr<cybersand::World> world_;
     // Destroy before any World replacement. Never owns or ticks another World.
     Ref<CyberObjectShardLab> shard_lab_;
+    std::unique_ptr<ObjectShardM5State> object_shard_m5_;
+    // Internal actual selected-owner readback; never bound as a caller receipt API.
+    [[nodiscard]] Dictionary object_shard_m5_accept_motion(const Array& poses);
     std::thread::id shard_owner_thread_{};
     bool shard_quarantined_{};
     std::vector<std::uint16_t> shard_gcr_mask_;
