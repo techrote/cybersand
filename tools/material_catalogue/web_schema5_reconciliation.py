@@ -105,7 +105,7 @@ def authenticate_donor(repository, guard):
         run(repository, "git", "worktree", "add", "--detach", "--no-checkout", str(checkout), DONOR)
         try:
             run(checkout, "git", "checkout", DONOR, "--", "native", "godot",
-                "materials/catalogue", "docs/reference", "tools/material_catalogue")
+                "materials/catalogue", "docs/reference", "tools")
             require(run(checkout, "git", "rev-parse", "HEAD").decode().strip() == DONOR,
                     "donor HEAD mismatch", guard)
             proof = json.loads(run(checkout, sys.executable, "tools/material_catalogue/compatibility.py", "--check"))
