@@ -6,6 +6,8 @@ extends RefCounted
 const MAX_SLOTS: int = 32
 const MAX_CELLS: int = 1024
 const MAX_SHAPES: int = 256
+const NATIVE_COMPACT_CELLS: int = 64
+const NATIVE_COMPACT_SHAPES: int = 16
 const SERVER: StringName = &"RapierPhysicsServer2D"
 var _owner: WeakRef
 var _space: RID
@@ -114,6 +116,25 @@ func _cover(occupied: PackedInt32Array) -> PackedInt32Array:
 	return packed
 
 
+func _cover_native_compact(occupied: PackedInt32Array) -> PackedInt32Array:
+	var original: PackedInt32Array = _cover(occupied)
+	if original.size() / 4 <= NATIVE_COMPACT_SHAPES:
+		return original
+	var transposed := PackedInt32Array()
+	for index: int in range(0,occupied.size(),2):
+		transposed.append_array(PackedInt32Array([occupied[index + 1],occupied[index]]))
+	var alternate: PackedInt32Array = _cover(transposed)
+	if alternate.size() / 4 > NATIVE_COMPACT_SHAPES:
+		return original
+	for index: int in range(0,alternate.size(),4):
+		var rectangle := Rect2i(alternate[index],alternate[index + 1],alternate[index + 2],alternate[index + 3])
+		alternate[index] = rectangle.position.y
+		alternate[index + 1] = rectangle.position.x
+		alternate[index + 2] = rectangle.size.y
+		alternate[index + 3] = rectangle.size.x
+	return alternate
+
+
 func reserve_physics(specification: Dictionary) -> Dictionary:
 	if not _at_boundary():
 		return _refuse("material_boundary")
@@ -144,6 +165,12 @@ func reserve_physics(specification: Dictionary) -> Dictionary:
 	var occupied: PackedInt32Array = specification.occupied
 	if occupied.is_empty() or occupied.size() % 2 != 0 or occupied.size() / 2 > MAX_CELLS:
 		return _refuse("occupied_count")
+	# This marker belongs only to native M5's bounded compact slots. Independent
+	# raw-resource callers retain their original row-run cover and limits.
+	if specification.has("native_compact_slot") and (typeof(specification.native_compact_slot) != TYPE_BOOL
+		or not specification.native_compact_slot or occupied.size() / 2 > NATIVE_COMPACT_CELLS):
+		return _refuse("native_compact_slot_limit")
+	var native_compact: bool = specification.get("native_compact_slot",false)
 	var seen: Dictionary = {}
 	var com := Vector2.ZERO
 	for index: int in range(0,occupied.size(),2):
@@ -159,7 +186,9 @@ func reserve_physics(specification: Dictionary) -> Dictionary:
 		inertia += (Vector2(cell) + Vector2(0.5,0.5) - com).length_squared() + 1.0 / 6.0
 	if not is_equal_approx(mass,float(specification.mass)) or not com.is_equal_approx(specification.com) or not is_equal_approx(inertia,float(specification.inertia)):
 		return _refuse("unit_square_mass_policy")
-	var rectangles: PackedInt32Array = _cover(occupied)
+	var rectangles: PackedInt32Array = _cover_native_compact(occupied) if native_compact else _cover(occupied)
+	if native_compact and rectangles.size() / 4 > NATIVE_COMPACT_SHAPES:
+		return _refuse("native_compact_shape_limit")
 	var used: Vector3i = _usage()
 	if used.x >= MAX_SLOTS or used.y + int(mass) > MAX_CELLS or used.z + rectangles.size() / 4 > MAX_SHAPES:
 		return _refuse("experimental_destination_capacity")

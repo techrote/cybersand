@@ -759,6 +759,7 @@ func request_m5_transfer(id: int, dynamic: bool = false, stop_after: String = ""
 		var pose: Array = capture.proposed_pose
 		var mass: Array = capture.mass
 		var specification: Dictionary = {"transaction":_m5_transaction,
+			"native_compact_slot":true,
 			"reservation_generation":int(prepared.destination_generation),"destination_generation":int(prepared.destination_generation),
 			"geometry_revision":1,"material_revision":int(capture.material_revision),"completed_tick":int(prepared.tick),
 			"component_digest":str(capture.component_digest),"occupied":occupied,
@@ -1148,6 +1149,7 @@ func _reserve_m5_split_child(child: Dictionary) -> Dictionary:
 		var pose: Array = child.proposed_pose
 		var mass: Array = child.mass
 		var specification: Dictionary = {"transaction":transaction,
+			"native_compact_slot":true,
 			"reservation_generation":int(child.destination_generation),"destination_generation":int(child.destination_generation),
 			"geometry_revision":1,"material_revision":int(child.material_revision),"completed_tick":int(child.captured_tick),
 			"component_digest":str(child.component_digest),"occupied":occupied,
