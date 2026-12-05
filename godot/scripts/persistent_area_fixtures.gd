@@ -31,7 +31,7 @@ const EXTRA_AREAS := [
 		"landmark":[248,388],"empty_edit":[248,388],"paint_edit":[440,472]},
 	{"id":"g","letter":"G","label":"Chemical laboratory",
 		"help":"Three glass-lined experimental bays contain Acid, Salt and Ice/Lava. Break a marked partition or observe the native thermal and chemical rules.",
-		"landmark":[248,350],"empty_edit":[248,350],"paint_edit":[448,472]},
+		"landmark":[248,350],"empty_edit":[248,350],"paint_edit":[480,450]},
 ]
 
 
@@ -80,7 +80,7 @@ static func create(area_id: String, policy: PackedInt32Array) -> Dictionary:
 			authored.material = Setup.WATER
 		"g":
 			_laboratory(edits)
-			authored.material = Setup.GLASS
+			authored.material = Setup.ACID
 	return authored
 
 

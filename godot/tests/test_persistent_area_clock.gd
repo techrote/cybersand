@@ -4,6 +4,7 @@ const Clock = preload("res://scripts/persistent_area_clock.gd")
 const Routes = preload("res://scripts/persistent_area_connectivity.gd")
 const Store = preload("res://scripts/persistent_area_store.gd")
 const Fixtures = preload("res://scripts/persistent_area_fixtures.gd")
+const Setup = preload("res://scripts/workbench_setup.gd")
 var checks := 0
 var failures := 0
 
@@ -142,6 +143,7 @@ func _initialize() -> void:
 		var authored := Fixtures.create(id,PackedInt32Array())
 		check(not authored.is_empty() and authored.extent==[512,512] and authored.edits.size()>5,
 			"bounded authored start: "+id)
+		check(authored.material in Setup.MATERIALS,"selected brush is admitted by legacy Workbench contract: "+id)
 		for rect: Array in authored.edits:
 			check(rect[0]>=0 and rect[1]>=0 and rect[2]>0 and rect[3]>0 and rect[0]+rect[2]<=512 and rect[1]+rect[3]<=512,
 				"authored rectangle remains inside native extent: "+id)
