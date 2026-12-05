@@ -34,16 +34,21 @@ inline bool eligible(const FragmentCapture& capture) noexcept {
 }
 // Coalesce the same exact row runs as the raw-RID helper. This discovers no
 // components: it consumes the existing Registry's authenticated extraction.
-inline Outcome cover(const FragmentCapture& capture,
-        std::array<Rect,kMicrofragmentShapes>& result,std::uint32_t& count) noexcept {
+inline Outcome row_run_cover(const FragmentCapture& capture,
+        std::array<Rect,kMicrofragmentShapes>& result,std::uint32_t& count,
+        bool transposed=false) noexcept {
     count=0;result={};
     if (!eligible(capture)) return Outcome::Unsupported;
     std::array<std::uint32_t,kMicrofragmentAtoms> occupied{};
-    for (std::size_t i=0;i<capture.atoms.size();++i) occupied[i]=capture.atoms[i].local_index;
+    for (std::size_t i=0;i<capture.atoms.size();++i) {
+        const auto local=capture.atoms[i].local_index;
+        occupied[i]=transposed ? (local%capture.bounds.width)*capture.bounds.height+
+            local/capture.bounds.width : local;
+    }
     std::sort(occupied.begin(),occupied.begin()+static_cast<std::ptrdiff_t>(capture.atoms.size()));
     for (std::size_t i=1;i<capture.atoms.size();++i)
         if (occupied[i]==occupied[i-1]) return Outcome::Invalid;
-    const auto width=static_cast<std::uint32_t>(capture.bounds.width);
+    const auto width=static_cast<std::uint32_t>(transposed ? capture.bounds.height : capture.bounds.width);
     std::size_t cursor=0;
     while (cursor<capture.atoms.size()) {
         const auto y=occupied[cursor]/width;
@@ -66,6 +71,24 @@ inline Outcome cover(const FragmentCapture& capture,
                 static_cast<std::uint16_t>(end-x),1};
         }
     }
+    return Outcome::Accepted;
+}
+// Preserve every previously admitted cover exactly. Only an existing capacity
+// refusal tries the same bounded algorithm across the other axis. No material,
+// motion, resource or population admission predicate changes here.
+inline Outcome cover(const FragmentCapture& capture,
+        std::array<Rect,kMicrofragmentShapes>& result,std::uint32_t& count) noexcept {
+    const auto original=row_run_cover(capture,result,count);
+    if (original!=Outcome::Capacity) return original;
+    std::array<Rect,kMicrofragmentShapes> alternate{};
+    std::uint32_t alternate_count=0;
+    if (row_run_cover(capture,alternate,alternate_count,true)!=Outcome::Accepted)
+        return original;
+    for (std::uint32_t i=0;i<alternate_count;++i) {
+        const auto rectangle=alternate[i];
+        alternate[i]={rectangle.y,rectangle.x,rectangle.height,rectangle.width};
+    }
+    result=alternate;count=alternate_count;
     return Outcome::Accepted;
 }
 // An alternate rectangle insertion order is allowed; phantom, missing, and

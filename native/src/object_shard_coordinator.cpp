@@ -306,7 +306,8 @@ bool Coordinator::immutable_occupied(std::int64_t x, std::int64_t y) const noexc
 }
 Payload Coordinator::inspect_world(std::int64_t x, std::int64_t y) const noexcept {
     if (!world_) return {};
-    return {world_->stored_material(x,y), world_->stored_state_a(x,y), world_->stored_state_b(x,y), world_->stored_temperature(x,y)};
+    const auto value = world_->stored_payload(x,y);
+    return {value.material, value.state_a, value.state_b, value.temperature};
 }
 std::uint64_t Coordinator::world_witness(std::int64_t x,std::int64_t y) const noexcept {
     if (!world_ || !world_->object_shard_mutations_) return 0;
@@ -375,7 +376,7 @@ bool Coordinator::fragment_hold_pending() const noexcept {
         fragment_placement_.stage==FragmentPlacementBarrier::Stage::Quarantined;
 }
 bool Coordinator::non_fragment_barrier_pending() const noexcept {
-    if (!world_ || quarantined_ || pending_->present || native_edit_pending() ||
+    if (!world_ || quarantined_ || pending_->present || native_edit_pending() || microfragment_split_pending() ||
         (motion_contacts_.pending && !motion_contacts_.applying)) return true;
     for (const auto& micro:registry_.microfragments())
         if (micro.quarantined || micro.retirement_pending) return true;
@@ -3370,7 +3371,7 @@ Result Coordinator::reset(std::uint32_t scenario,std::uint64_t seed) {
     if (result!=Outcome::Accepted) return finish({result});
     session_=session;world_incarnation_=session;config_.scenario=scenario;config_.seed=seed;
     pending_->present=false;pending_->cells.clear();pending_->terrain.clear();
-    fragment_hold_barrier_={};fragment_placement_={};micro_retirement_={};native_edit_={};
+    fragment_hold_barrier_={};fragment_placement_={};micro_retirement_={};micro_split_={};native_edit_={};
     micro_occupancy_.clear();micro_composed_immutable_.clear();
     for (auto& cells:micro_slot_occupancy_) cells.clear();
     for (auto& b:bodies_) b={};
@@ -3449,6 +3450,7 @@ const Snapshot& Coordinator::snapshot(bool include_world) {
 
 #include "object_shard_microfragment.inc"
 #include "object_shard_microfragment_retirement.inc"
+#include "object_shard_microfragment_split.inc"
 #include "object_shard_native_edit_with_micro.inc"
 
 } // namespace cybersand::object_shard

@@ -1,0 +1,69 @@
+{
+  "schema": "cybersand.m5.stress-aggregate-independent-source-review.v1",
+  "timestamp_utc": "2026-12-05T15:43:16.879876+00:00",
+  "source": "db421269da20252d00567f495d24696a6e85c74b",
+  "tree": "efe14ce2e0404e2e3e39d3acdcba5becb5d199df",
+  "source_sha256": {
+    "tools/objectshard_m5/synthesis_qualification/stress_evidence.py": "92350983ba831c70f370af75e0f9bdda9e41d9cc00d1b585e769818357247ff6",
+    "tools/objectshard_m5/synthesis_qualification/test_stress_evidence.py": "970b346f050e3df4161b6811f0ff27d53d29d6da88989ff317023b0c1f81cc70",
+    "tools/objectshard_m5/synthesis_qualification/build_and_run.py": "57ff423a4272d357708b5b15741f9146e124188e165d23f601049c5ff4bf480f",
+    "tools/objectshard_m5/synthesis_qualification/package_windows.py": "2f00af136c0e065967cc85ac24e9d3bf948b3a15dee3762ab3c34cc3b3692370"
+  },
+  "status": "PASS",
+  "review_scope": "Independent source inspection, unit execution and complete byte/hash relocation verification; no new engine execution or Windows package execution",
+  "unit_exit_code": 0,
+  "unit_log_sha256": "acfb09536560388410092c5cee079b9ee896afa337322fef4582c0abab99ae18",
+  "initial_invocation_error": "Top-level unittest invocation lacked the harness module path; retained import-error log. Correct script-directory invocation passed.",
+  "referenced_files_verified": [
+    {
+      "role": "terminal",
+      "location": "/tmp/m5-recovery-mechanics/stress-aggregate-replay-001/test_object_shard_m5_recut_continuing_stress.terminal.json",
+      "sha256": "ea1180a25c0946b3cf623c71329115102a130ea41be8f716fd5055cc827a2b63",
+      "bytes": 89456780
+    },
+    {
+      "role": "terminal",
+      "location": "/tmp/m5-recovery-mechanics/stress-aggregate-replay-001/relocated-package/test_object_shard_m5_recut_continuing_stress.terminal.json",
+      "sha256": "ea1180a25c0946b3cf623c71329115102a130ea41be8f716fd5055cc827a2b63",
+      "bytes": 89456780
+    },
+    {
+      "role": "log",
+      "location": "/tmp/m5-recovery-mechanics/stress-aggregate-replay-001/test_object_shard_m5_recut_continuing_stress.log",
+      "sha256": "5d829901d840a067a27f5446fcc09c050f8367026c38cd9eb9164a4d284d101d",
+      "bytes": 89457035
+    },
+    {
+      "role": "log",
+      "location": "/tmp/m5-recovery-mechanics/stress-aggregate-replay-001/relocated-package/test_object_shard_m5_recut_continuing_stress.log",
+      "sha256": "5d829901d840a067a27f5446fcc09c050f8367026c38cd9eb9164a4d284d101d",
+      "bytes": 89457035
+    },
+    {
+      "role": "independent_reduction",
+      "location": "/tmp/m5-recovery-mechanics/stress-aggregate-replay-001/test_object_shard_m5_recut_continuing_stress.independent-reduction.json",
+      "sha256": "fc5a02169b5056aec5d4f8a38c5faa080ebe80546e7e8a5c3b26cf76505a3e9a",
+      "bytes": 6507
+    },
+    {
+      "role": "independent_reduction",
+      "location": "/tmp/m5-recovery-mechanics/stress-aggregate-replay-001/relocated-package/test_object_shard_m5_recut_continuing_stress.independent-reduction.json",
+      "sha256": "fc5a02169b5056aec5d4f8a38c5faa080ebe80546e7e8a5c3b26cf76505a3e9a",
+      "bytes": 6507
+    }
+  ],
+  "complete_campaign_byte_identity": true,
+  "source_changes_product_native_gdscript": false,
+  "observations": [
+    "Aggregation is restricted to one registered successful stress case after complete independent physical reduction and all20 adverse controls.",
+    "All complete raw evidence and independent reduction remain referenced by exact size/hash and current source/tree.",
+    "Unsuccessful stress reports and all old programmes remain fully inline; unregistered fields refuse aggregation.",
+    "Package stages every referenced file before manifest/archive inventory and verifies exact bytes after relocation.",
+    "Full physical re-reduction replay is separately retained by mechanical specialist; this review did not repeat it."
+  ],
+  "limitations": [
+    "Current hosted campaign d9ff319 remains unchanged. A follow-up orchestration source identity is required before adopting this helper.",
+    "Actual Windows package execution for optional follow-up is NOT_RUN."
+  ],
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD"
+}

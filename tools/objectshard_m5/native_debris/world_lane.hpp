@@ -110,8 +110,8 @@ class Lane {
     bool inside(Pos p)const noexcept{return p.x>=0&&p.y>=0&&p.x<width_&&p.y<height_;}
     std::uint64_t key(Pos p)const noexcept{return std::uint64_t(p.y)*std::uint64_t(width_)+std::uint64_t(p.x);}
     bool masked(Pos p)const{return w_.transient_obstacle_at(p.x,p.y)!=0;}
-    Cell read(Pos p)const{return {w_.stored_state_a(p.x,p.y),w_.stored_temperature(p.x,p.y),
-        static_cast<std::uint8_t>(w_.stored_material(p.x,p.y)),w_.stored_state_b(p.x,p.y)};}
+    Cell read(Pos p)const{const auto v=w_.stored_payload(p.x,p.y);return {v.state_a,v.temperature,
+        static_cast<std::uint8_t>(v.material),v.state_b};}
     void revoke_all() noexcept {
         for(const auto& p:live_)revoke_motion(p);
         live_.clear();claims_.clear();published_.clear();
@@ -174,11 +174,14 @@ class Lane {
         }
         live_.resize(out);
     }
+    // These predicates consume material only. Query it directly instead of
+    // locating the same chunk again for state_a, state_b and temperature.
+    // Custody/current/relocation payload checks below still read every field.
     bool blocked(Pos p,Pos source) {
         ++stats_.queries;
         return !inside(p)||(mutation_frontier_.available() &&
             !w_.stored_mutation_witness(p.x,p.y).available()) ||
-            (p!=source&&(masked(p)||read(p).material!=0));
+            (p!=source&&(masked(p)||w_.stored_material(p.x,p.y)!=cybersand::Material::Empty));
     }
     bool resting_support(Pos occupied) {
         const Pos below{occupied.x,occupied.y+1};
@@ -190,15 +193,14 @@ class Lane {
         if(masked(below))return true; // actual completed owner-composed occupancy
         if(claims_.contains(key(below)))
             return peer_support_==PeerSupport::immediate_deposit_control;
-        return cybersand::MaterialRules::is_hard_surface(
-            static_cast<cybersand::Material>(read(below).material));
+        return cybersand::MaterialRules::is_hard_surface(w_.stored_material(below.x,below.y));
     }
     bool relocate(Pos a,Pos b,const Cell& expected) {
-        if(!inside(a)||!inside(b)||masked(a)||masked(b)||read(a)!=expected||read(b).material!=0||
+        if(!inside(a)||!inside(b)||masked(a)||masked(b)||read(a)!=expected||w_.stored_material(b.x,b.y)!=cybersand::Material::Empty||
             !claims_.contains(key(a))||claims_.contains(key(b)))return false;
         if(!w_.relocate_stored_cell(a.x,a.y,b.x,b.y))return false;
         // Native hard-surface movement is an actual revision-producing mutation.
-        if(read(b)!=expected||read(a).material!=0||revision_==UINT64_MAX||
+        if(read(b)!=expected||w_.stored_material(a.x,a.y)!=cybersand::Material::Empty||revision_==UINT64_MAX||
             w_.hard_surface_revision()!=revision_+1)return false;
         revision_=w_.hard_surface_revision();
         auto node=claims_.extract(key(a));node.key()=key(b);

@@ -1,0 +1,175 @@
+{
+  "artifacts": {
+    "m5-compact-recut-build-r6.log": {
+      "bytes": 24564,
+      "sha256": "bf19a5d04f8d0846c8d8263b655c3b02e382503b480c025a4ab9c3fc2de1b087"
+    },
+    "m5-compact-recut-engine-r16.log": {
+      "bytes": 116387354,
+      "sha256": "1a8ac04bb50624b8e5d7ce16a35c253e79da42fc0909225eecf1782cd70b7c21"
+    },
+    "m5-compact-recut-final-source-after.json": {
+      "bytes": 202168,
+      "sha256": "413845e272b0b90490f5c1db20dead10ff239f80c827c5eeb78958e7ed2aa948"
+    },
+    "m5-compact-recut-final-source-before.json": {
+      "bytes": 202168,
+      "sha256": "413845e272b0b90490f5c1db20dead10ff239f80c827c5eeb78958e7ed2aa948"
+    },
+    "m5-compact-recut-native-final.log": {
+      "bytes": 14453,
+      "sha256": "4edcb7eb136b7384ff12b82f665ed14b6d10f84118252a477d57e5901373f281"
+    },
+    "m5-compact-recut-reader-r16-strengthened.log": {
+      "bytes": 100,
+      "sha256": "abdf7091f9c8d4610f062f91f31bbfc683dfb5d0a696253172ae07d5b7ba93df"
+    },
+    "m5-compact-recut-reader-r16.log": {
+      "bytes": 100,
+      "sha256": "0c5c3e6fbbb8883476100de41f348c1ebe3ab8f997ab7a99036b42b3f4d31bf1"
+    },
+    "m5-compact-recut-reduction-r16-strengthened.json": {
+      "bytes": 10297,
+      "sha256": "850384465d9e8d4958265e96ebc6c5d7911dfe099f42b548081fcd6afaa06c15"
+    },
+    "m5-compact-recut-reduction-r16.json": {
+      "bytes": 10194,
+      "sha256": "cdcdcdd4ecbe3dc2f8dd74da5289b7fef5b06b9387f1278770249cfd25b44439"
+    },
+    "m5-compact-recut-unaffected-review.log": {
+      "bytes": 97,
+      "sha256": "6061a4ba2ca648c22c560c648af21aa2d08ce6f49e3caeb74a21781a535f4ae9"
+    }
+  },
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "engine": {
+    "adverse_rejections": 41,
+    "assertions": 5051,
+    "cases": 17,
+    "continued_intervals": 120,
+    "execution": "PASS",
+    "independent_reduction": "PASS"
+  },
+  "independent_reader": {
+    "commit": "96233ea3e",
+    "scope": "Post-execution stronger independent reduction of unchanged82524875f runtime/raw log; original39 adverse controls retained, two unaffected-cohort controls added.",
+    "sha256": "4906d3972ccb529d5dc0e70dc498a700911be2c34e707d2d803880944cc55ac6"
+  },
+  "native_coordinator": {
+    "checks": 25459,
+    "failures": 0,
+    "physical_receipts": "SYNTHETIC_SEPARATE_FROM_ENGINE"
+  },
+  "qualification_limits": [
+    "Local GCC14.2 differs from canonical13.3; hosted source-matched Linux and Windows NOT_RUN for this freeze.",
+    "Physical owner-machine acceptance NOT_RUN.",
+    "Original405 complete matched representation corpus NOT_RUN; no general motion equivalence tolerance.",
+    "Explicit ambient RedBrick two-child recut only; water/contact-time and arbitrary thermal/stateful transfers unsupported.",
+    "Native material remains held after exceptional resource disposal until separate explicit World replacement."
+  ],
+  "retained_development_logs": {
+    "m5-compact-recut-engine-r1.log": {
+      "bytes": 1427,
+      "disposition": "RETAINED_DEVELOPMENT_ITERATION_NOT_CURRENT_PASS_EVIDENCE",
+      "sha256": "c048cdaf05be997df16812273d85bb8126c6a358f14594b786a655d2611812b2"
+    },
+    "m5-compact-recut-engine-r10.log": {
+      "bytes": 43907888,
+      "disposition": "RETAINED_DEVELOPMENT_ITERATION_NOT_CURRENT_PASS_EVIDENCE",
+      "sha256": "c8dd9c1d5eb6566aaa286fab77f10b244a48e5457f62c03dfe1796cc7df021bb"
+    },
+    "m5-compact-recut-engine-r11.log": {
+      "bytes": 44504895,
+      "disposition": "RETAINED_DEVELOPMENT_ITERATION_NOT_CURRENT_PASS_EVIDENCE",
+      "sha256": "3e96842fc4969e44da2cf489f1ed5dc1abdb63415cdfd4ba0f613c3c9583d5bc"
+    },
+    "m5-compact-recut-engine-r12.log": {
+      "bytes": 81096010,
+      "disposition": "RETAINED_DEVELOPMENT_ITERATION_NOT_CURRENT_PASS_EVIDENCE",
+      "sha256": "3e8617eddbd5258a9a3fa64c2aa236371801c26d366da0bffa70eccb44e11b3f"
+    },
+    "m5-compact-recut-engine-r13.log": {
+      "bytes": 91324500,
+      "disposition": "RETAINED_DEVELOPMENT_ITERATION_NOT_CURRENT_PASS_EVIDENCE",
+      "sha256": "49313c84db9901589df82d029418843c98ed3daf853ea80223a30ee6b5ec4837"
+    },
+    "m5-compact-recut-engine-r14.log": {
+      "bytes": 105458166,
+      "disposition": "RETAINED_DEVELOPMENT_ITERATION_NOT_CURRENT_PASS_EVIDENCE",
+      "sha256": "cd2ce887f1d4a4bb5ee84c45a4c00b5bd46e4ab357c3f0e11ec2183440b798b5"
+    },
+    "m5-compact-recut-engine-r15.log": {
+      "bytes": 116387382,
+      "disposition": "RETAINED_DEVELOPMENT_ITERATION_NOT_CURRENT_PASS_EVIDENCE",
+      "sha256": "ef760c36570144bbdd110220c96b833355914b461623a48534b115463c9697f5"
+    },
+    "m5-compact-recut-engine-r2.log": {
+      "bytes": 79547,
+      "disposition": "RETAINED_DEVELOPMENT_ITERATION_NOT_CURRENT_PASS_EVIDENCE",
+      "sha256": "abca62c95d0b4015eba2916c64c693ac2c9b44fe4a11aa487191b09de584f440"
+    },
+    "m5-compact-recut-engine-r3.log": {
+      "bytes": 243532,
+      "disposition": "RETAINED_DEVELOPMENT_ITERATION_NOT_CURRENT_PASS_EVIDENCE",
+      "sha256": "49d6d9aae66f467b260a442e09d0b04dc03cbcfec1d12b57c306a963a9a54664"
+    },
+    "m5-compact-recut-engine-r4.log": {
+      "bytes": 2026497,
+      "disposition": "RETAINED_DEVELOPMENT_ITERATION_NOT_CURRENT_PASS_EVIDENCE",
+      "sha256": "90c25325252d11eb9a248752f3ba16c00d9fb9076484eb4bf2132c0e217a37d2"
+    },
+    "m5-compact-recut-engine-r5.log": {
+      "bytes": 5820111,
+      "disposition": "RETAINED_DEVELOPMENT_ITERATION_NOT_CURRENT_PASS_EVIDENCE",
+      "sha256": "bab5e501955afc7d9f9d9d064b95f9ba36ccafaae7e80b00fb7e5ed5993c4778"
+    },
+    "m5-compact-recut-engine-r6.log": {
+      "bytes": 29944360,
+      "disposition": "RETAINED_DEVELOPMENT_ITERATION_NOT_CURRENT_PASS_EVIDENCE",
+      "sha256": "48a1f04005dad0232767cfa2ed09684517343905ecd6818b0abec9131ae6f67f"
+    },
+    "m5-compact-recut-engine-r7.log": {
+      "bytes": 43426193,
+      "disposition": "RETAINED_DEVELOPMENT_ITERATION_NOT_CURRENT_PASS_EVIDENCE",
+      "sha256": "eb5a8aacc7e1743358083b1917f3c2fb81ccb1ef70fa5821f60939418d0d9f1a"
+    },
+    "m5-compact-recut-engine-r8.log": {
+      "bytes": 43420286,
+      "disposition": "RETAINED_DEVELOPMENT_ITERATION_NOT_CURRENT_PASS_EVIDENCE",
+      "sha256": "cad07efcee5f98d838bc688f84224c0859e5b6ec90c3691f48db4409eb67dad1"
+    },
+    "m5-compact-recut-engine-r9.log": {
+      "bytes": 43420124,
+      "disposition": "RETAINED_DEVELOPMENT_ITERATION_NOT_CURRENT_PASS_EVIDENCE",
+      "sha256": "665f0761bd77c0906a63abe7d0f77180dbbe50afb09f358b3ee02d6302fedf8e"
+    }
+  },
+  "retained_failure_details": {
+    "m5-compact-recut-engine-r15.log": "FAIL: two comparisons included each snapshot readback call wall-clock snapshot_ns. Both direct resets refused; all native/material fields identical. Final witness retains raw timings and compares every other field exactly."
+  },
+  "schema": "cybersand.m5.compact-recut-local-custody.v1",
+  "source": {
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "engine_log": "m5-compact-recut-engine-r16.log",
+    "godot": {
+      "bytes": 144186224,
+      "path": "/workspace/scratch/b5ff5c354306/crash-check/engine/Godot_v4.7-stable_linux.x86_64",
+      "sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75"
+    },
+    "native": {
+      "bytes": 7862720,
+      "path": "/workspace/scratch/e6cc12d4008b/m5-dynamic/godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+      "sha256": "6e9b50ef697ab017e10cdb3b7872fc2bf8583d0cbafb97b9603a5a39d3c186fa"
+    },
+    "qualification": "EXPLORATORY_LOCAL_GCC14_2_DRIFT_FROM_CANONICAL13_3",
+    "rapier": {
+      "bytes": 117219088,
+      "path": "/workspace/scratch/e6cc12d4008b/m5-dynamic/godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+      "sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e"
+    },
+    "scope_inputs": 1660,
+    "source_before_equals_after": true,
+    "source_commit": "82524875fb714f0ef7b0d8a73bf0d891398b0370",
+    "source_tree": "35b5743bdbc6e441160b51a2a772b1c826f098a7"
+  }
+}

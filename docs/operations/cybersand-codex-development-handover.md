@@ -4,22 +4,31 @@ status: Current
 document-kind: guide
 scope: Short onboarding sequence and checkpoint protocol; product intent, source identity and contracts have canonical homes
 canonical-for: [development-onboarding]
-last-reviewed: 2026-12-04
+last-reviewed: 2026-12-05
 related-documents: [source-checkpoint-and-recovery.md, ../reference/product-intent-and-priorities.md, ../reference/status-and-roadmap.md, microscenarios-programme.md, development-claims-remediation-programme.md, water-hybrid-pressure-extension-programme.md, github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
 # Development handover
 
-## ObjectShard M5 Destruction Renaissance — 2026-12-05
+## ObjectShard M5 Renaissance Recovery 003 — 2026-12-05
 
-Continue [Draft PR #924](https://github.com/techrote/cybersand/pull/924) on the
-authenticated #917 substrate. The [evaluation guide](objectshard-m5-destruction-evaluation.md)
-owns continuing destruction, four reusable compact material slots, native motion
-and the bounded authoring successor. Preserve historical H and failed A–D
-campaigns exactly. C/D R2–R6 passes are source-specific, not qualification of
-new edits. Read the dated audit for runtime/package custody and remaining gates.
+Continue [Draft PR #941](https://github.com/techrote/cybersand/pull/941), the
+recovered Renaissance 002 successor of authenticated #924 and #917. The
+[evaluation guide](objectshard-m5-destruction-evaluation.md) owns admitted moving
+cuts, four reusable compact material slots, native motion and the ten-scene
+environmental authoring gallery. The [recovery record](../audits/objectshard-m5-renaissance-recovery-003/README.md)
+binds executed source, runtime and package custody; [readback performance](../research/objectshard-m5-readback-performance.md)
+separates exact caches and private receipt reuse from public custody and measured
+owner timings. Preserve historical H, failed A–D, numerical divergences and all
+405 original comparison obligations. Prior passes do not qualify changed source.
+Exact recovered compact recutting, pre-freeze cancellation, explicit cleanup retries
+and one-child-per-operation installation retain authoritative material custody.
+The original R4 engine failures and incomplete original405 coverage remain explicit.
 Keep the sixteen full-body limit, default Structures-off state, selected backend,
 native semantic interval and independently owned cumulative/solver programmes.
+The #924/accepted-main source contains 132 catalogue slots; frozen cumulative
+#905 contains 198 and separate native biology/edit-custody changes. Do not claim
+198-slot or Megaflora compatibility from an appended enum/header alone.
 
 ## Rapier production admission — 2026-12-03
 

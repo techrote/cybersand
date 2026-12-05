@@ -1,0 +1,74 @@
+{
+  "schema": "cybersand.m5.recovery003-hosted-disposition.v1",
+  "campaign": "Recovery003-R3",
+  "workflow_run_id": 47547398147,
+  "source": "bc75b93ccf60690f3efd48fab3733c8149db03ce",
+  "tree": "5aba607f6379bd4555b57e2a270260bf4f2498e9",
+  "input_count": 1755,
+  "jobs": [
+    {
+      "id": 145759021388,
+      "name": "previous-checkpoint-readback",
+      "conclusion": "success",
+      "failed_steps": []
+    },
+    {
+      "id": 145759021556,
+      "name": "linux-engine",
+      "conclusion": "failure",
+      "failed_steps": [
+        "Record recovered all65 compact admission census and fixed15 original rest pairs"
+      ]
+    },
+    {
+      "id": 145759021561,
+      "name": "native-linux (sanitizer)",
+      "conclusion": "success",
+      "failed_steps": []
+    },
+    {
+      "id": 145759021643,
+      "name": "native-msvc",
+      "conclusion": "success",
+      "failed_steps": []
+    },
+    {
+      "id": 145759021698,
+      "name": "windows-build",
+      "conclusion": "success",
+      "failed_steps": []
+    },
+    {
+      "id": 145759021729,
+      "name": "native-linux (normal)",
+      "conclusion": "success",
+      "failed_steps": []
+    },
+    {
+      "id": 145760577015,
+      "name": "windows-engine",
+      "conclusion": "failure",
+      "failed_steps": [
+        "Record recovered all65 compact admission census and fixed15 original rest pairs"
+      ]
+    }
+  ],
+  "disposition": "FAIL",
+  "failure": {
+    "stage": "Original65 compact admission census and fixed15 rest pairs",
+    "case_id": "M5-v1-0336-32-irregular-43-rest",
+    "checks": 16180,
+    "failed_assertions": 1,
+    "observed": "Prepared with16 exact shapes, cancelled before debit and physical resources absent",
+    "historical_expectation": "Capacity refusal from17 row-run rectangles",
+    "other_census_records": 64,
+    "all_census_ids_executed": 65,
+    "fixed_paired_ids_executed": 15,
+    "reader_failure": "Compact domain silently widened/narrowed"
+  },
+  "matched_performance": "NOT_RUN",
+  "graphical_campaign": "NOT_RUN",
+  "windows_evaluator": "NOT_RUN",
+  "separate_local_packaging_defect": "Cold direct script could not load native/classes after cache cleanup; fixed and separately witnessed in R4, not a hosted R3 package outcome.",
+  "physical_admission": "EXPERIMENTAL_DRAFT_HOLD"
+}

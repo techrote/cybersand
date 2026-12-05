@@ -1,0 +1,420 @@
+{
+  "actual_windows_qualification": "NOT_RUN_BY_THIS_LOCAL_RECORD",
+  "application_inputs": 1741,
+  "capture_count": 28,
+  "capture_validation": "Complete PNG framing, every chunk CRC, nonempty IDAT and actual1920x1080 passed",
+  "captures": [
+    {
+      "bytes": 188355,
+      "height": 1080,
+      "path": "gallery/captures/m5-gallery-acid-undercut.png",
+      "programme": "gallery",
+      "sha256": "cf7d1f99a7c0d3613e835f465252defa5bed478a395393ec05431a39ebd7891e",
+      "width": 1920
+    },
+    {
+      "bytes": 191086,
+      "height": 1080,
+      "path": "gallery/captures/m5-gallery-flooded-foundations.png",
+      "programme": "gallery",
+      "sha256": "e6d98f48e7fc4216f9101a3b0bbbabe75be19bb67f9ed9d8f4f2078a6db0e544",
+      "width": 1920
+    },
+    {
+      "bytes": 192035,
+      "height": 1080,
+      "path": "gallery/captures/m5-gallery-fragmentation-tower.png",
+      "programme": "gallery",
+      "sha256": "348d02445784cb2924053eec2bd25021c61fa94701060620a877be0ca62f00d7",
+      "width": 1920
+    },
+    {
+      "bytes": 190851,
+      "height": 1080,
+      "path": "gallery/captures/m5-gallery-impact-cascade.png",
+      "programme": "gallery",
+      "sha256": "eda5e4690efba7121408bd7370fbd4ae8ae18f05b80a29ff6e4341c7e0a4204b",
+      "width": 1920
+    },
+    {
+      "bytes": 189960,
+      "height": 1080,
+      "path": "gallery/captures/m5-gallery-industrial-demolition.png",
+      "programme": "gallery",
+      "sha256": "fdb47046ba42d1930100217042f2a360662492b8008c159f66c039bc04d09f42",
+      "width": 1920
+    },
+    {
+      "bytes": 192243,
+      "height": 1080,
+      "path": "gallery/captures/m5-gallery-landslide-rubble.png",
+      "programme": "gallery",
+      "sha256": "4950a1c2616af02418a1738efc58c66ac4e008e0ce61c8c9ee72a7bc18e62e6c",
+      "width": 1920
+    },
+    {
+      "bytes": 188993,
+      "height": 1080,
+      "path": "gallery/captures/m5-gallery-masonry-cascade.png",
+      "programme": "gallery",
+      "sha256": "11df214e4d665de1b17da838ea8e1225574d6270e17a3c44a6de218feffa597c",
+      "width": 1920
+    },
+    {
+      "bytes": 188853,
+      "height": 1080,
+      "path": "gallery/captures/m5-gallery-suspension-failure.png",
+      "programme": "gallery",
+      "sha256": "0efab902ff0d36aa4a094d95d855a645f8514d03d1965a2266731eda312532fc",
+      "width": 1920
+    },
+    {
+      "bytes": 194544,
+      "height": 1080,
+      "path": "gallery/captures/m5-gallery-timber-workshop.png",
+      "programme": "gallery",
+      "sha256": "875945c5e7cf7cec113352d0e07f0a5b9a6081001597c892d4f83bb6a5ac7216",
+      "width": 1920
+    },
+    {
+      "bytes": 188700,
+      "height": 1080,
+      "path": "gallery/captures/m5-view-2x.png",
+      "programme": "gallery",
+      "sha256": "5b6dcbf2c20e64c0a5b9ddbdc059cdb3ec398ad29db46e00632b176ae4f1b508",
+      "width": 1920
+    },
+    {
+      "bytes": 188669,
+      "height": 1080,
+      "path": "gallery/captures/m5-view-4x.png",
+      "programme": "gallery",
+      "sha256": "ee1d56f6b67a4aa568026cdae8304a462b759e2ff8ccf830e34295740ac30e63",
+      "width": 1920
+    },
+    {
+      "bytes": 196889,
+      "height": 1080,
+      "path": "recut/captures/m5-recut-gallery-authored-beam.png",
+      "programme": "recut",
+      "sha256": "16d4e9b3228fc0cf13db0b5cc0e57851a83165c579b2e051e123f42a6b45b5be",
+      "width": 1920
+    },
+    {
+      "bytes": 223745,
+      "height": 1080,
+      "path": "recut/captures/m5-recut-gallery-capacity-refusal.png",
+      "programme": "recut",
+      "sha256": "0ab8b951d26fc8d15917b5cb6d2a83c22b4c0a23dc743cc9d88f8dc50026425d",
+      "width": 1920
+    },
+    {
+      "bytes": 227605,
+      "height": 1080,
+      "path": "recut/captures/m5-recut-gallery-clearance-refusal.png",
+      "programme": "recut",
+      "sha256": "cafe58b48550591bf018f965ab978aa2d5f52d4e31b5d5a6d63fe433484a40f0",
+      "width": 1920
+    },
+    {
+      "bytes": 224857,
+      "height": 1080,
+      "path": "recut/captures/m5-recut-gallery-first-generation.png",
+      "programme": "recut",
+      "sha256": "8b0d563faecdfe278e175846a58386487dc296fede0ae023822ad8df31816dbf",
+      "width": 1920
+    },
+    {
+      "bytes": 194002,
+      "height": 1080,
+      "path": "recut/captures/m5-recut-gallery-released-compact.png",
+      "programme": "recut",
+      "sha256": "0c99da7f73e0bad6cf35e69c75895bc0b8dbf5a65e6f38285e0e346cae5ff2d2",
+      "width": 1920
+    },
+    {
+      "bytes": 224929,
+      "height": 1080,
+      "path": "recut/captures/m5-recut-gallery-second-generation.png",
+      "programme": "recut",
+      "sha256": "0d2450a73257d83ff8fd005411aba07801d6acf191b1ec76ca1472087c8aa5bc",
+      "width": 1920
+    },
+    {
+      "bytes": 228117,
+      "height": 1080,
+      "path": "pump/captures/m5-compact-ui-pump-fault-held.png",
+      "programme": "pump",
+      "sha256": "a7622da00511fa19b1b7fd689e6f4cb50eef827d56a72de7c2ad71e4e85452cf",
+      "width": 1920
+    },
+    {
+      "bytes": 213723,
+      "height": 1080,
+      "path": "pump/captures/m5-compact-ui-pump-ordinary-completed.png",
+      "programme": "pump",
+      "sha256": "48a7e8448541d7a0fe96e96cdba5dcc2f345ae1851324506b13bd68502933fb7",
+      "width": 1920
+    },
+    {
+      "bytes": 223754,
+      "height": 1080,
+      "path": "pump/captures/m5-compact-ui-pump-ordinary-frozen.png",
+      "programme": "pump",
+      "sha256": "9f06479887c26eecbf2eed6ac5dff9a529fd7177d759955244fac53ceb25614f",
+      "width": 1920
+    },
+    {
+      "bytes": 218968,
+      "height": 1080,
+      "path": "pump/captures/m5-compact-ui-pump-ordinary-prepared.png",
+      "programme": "pump",
+      "sha256": "9eb45b0ed449e83a4f978351452e10815f8e7a0cdfec748b89300f3bfa5ad2e0",
+      "width": 1920
+    },
+    {
+      "bytes": 213723,
+      "height": 1080,
+      "path": "pump/captures/m5-compact-ui-pump-retry-completed.png",
+      "programme": "pump",
+      "sha256": "48a7e8448541d7a0fe96e96cdba5dcc2f345ae1851324506b13bd68502933fb7",
+      "width": 1920
+    },
+    {
+      "bytes": 210265,
+      "height": 1080,
+      "path": "cancel/compact-ui-cancel-captures/m5-compact-ui-cancel-prepared-cancelled.png",
+      "programme": "cancel",
+      "sha256": "257e459ab9e94d84246bd47f1b98c4bebcf68b14fb6343b9f5ac9899adf98b3b",
+      "width": 1920
+    },
+    {
+      "bytes": 210265,
+      "height": 1080,
+      "path": "cancel/compact-ui-cancel-captures/m5-compact-ui-cancel-reserved-cancelled.png",
+      "programme": "cancel",
+      "sha256": "257e459ab9e94d84246bd47f1b98c4bebcf68b14fb6343b9f5ac9899adf98b3b",
+      "width": 1920
+    },
+    {
+      "bytes": 220559,
+      "height": 1080,
+      "path": "cancel/compact-ui-cancel-captures/m5-compact-ui-cancel-cancelled-cleanup-held.png",
+      "programme": "cancel",
+      "sha256": "e3941c8f5cd68c06517daf8d4bee87ad1475d5bb6489e3ee64a4d8698ac0e7d8",
+      "width": 1920
+    },
+    {
+      "bytes": 210265,
+      "height": 1080,
+      "path": "cancel/compact-ui-cancel-captures/m5-compact-ui-cancel-cancelled-cleanup-completed.png",
+      "programme": "cancel",
+      "sha256": "257e459ab9e94d84246bd47f1b98c4bebcf68b14fb6343b9f5ac9899adf98b3b",
+      "width": 1920
+    },
+    {
+      "bytes": 223568,
+      "height": 1080,
+      "path": "cancel/compact-ui-cancel-captures/m5-compact-ui-cancel-frozen-refusal.png",
+      "programme": "cancel",
+      "sha256": "f67170928b7810f8ecc97e70eaa3c0b89f735f25d0895115282c3dbb07c57b58",
+      "width": 1920
+    },
+    {
+      "bytes": 225569,
+      "height": 1080,
+      "path": "cancel/compact-ui-cancel-captures/m5-compact-ui-cancel-credited-refusal.png",
+      "programme": "cancel",
+      "sha256": "5db696da0f1e14b86f7a62af01ed88879323d0815639a59fee92dc54d1192811",
+      "width": 1920
+    }
+  ],
+  "catalogue_slots": 132,
+  "full198_integration": "NOT_RUN",
+  "graphical_process_register": {
+    "bytes": 13841,
+    "path": "graphical-report.json",
+    "sha256": "e6de7754c9029e034d8cbc448bd4ea06d4a4a3e5e8d7033e76ec1ce27422fe72"
+  },
+  "independent_specialist_review": "B found no hidden simulation or sampled-population change; original1140 live intervals and30+120 paused frames per scene retained",
+  "native_source_equivalence": {
+    "bytes": 33214,
+    "path": "native-source-equivalence.json",
+    "sha256": "c0f6646e0adae8266498dcef53067839c42bab48745a7c7fa1d8aa2ffda04531"
+  },
+  "original405_complete": "NOT_RUN",
+  "owner_physical_acceptance": "NOT_RUN",
+  "programmes": [
+    {
+      "adverse_rejections": 76,
+      "approximate_motion_equivalence": "INCONCLUSIVE",
+      "first_live_anchor": {
+        "drawn_frame": 1,
+        "post_draw_usec": 1006356,
+        "process_frame": 1
+      },
+      "first_live_interval": {
+        "drawn_frame": 2,
+        "physics_after": 4,
+        "physics_before": 0,
+        "process_frame": 2,
+        "tick_after": 2,
+        "tick_before": 1
+      },
+      "functional_assertions": 4237,
+      "independent_reduction": {
+        "bytes": 253821,
+        "path": "gallery/independent.json",
+        "sha256": "a5f3da1ecb3e8d2b9225b9cd2f6e9c91e76c619fb0d0e6f5b07743e943da55fc"
+      },
+      "live_rendered_timing_status": "PASS",
+      "native_catalogue_slots": 132,
+      "original_live_intervals": 1140,
+      "original_scene_count": 9,
+      "paused_sample_frames": 1080,
+      "paused_warmup_frames": 270,
+      "process_receipt": {
+        "bytes": 800,
+        "path": "gallery/gallery.process.json",
+        "sha256": "818943f4645f0f6ae58689615f11f504b13c1f60ebd7fbaebbe3a1b198da3af1"
+      },
+      "process_seconds": 46.12418578500001,
+      "programme": "gallery",
+      "raw_log": {
+        "bytes": 3713578,
+        "path": "gallery/gallery.log",
+        "sha256": "f26d09c144d62419b33102a7ca5aebfc2c3562763c2da111586299b838a834d9"
+      },
+      "raw_native_backend_comparison": "FAIL",
+      "rendered_timing_status": "PASS",
+      "source_report_schema": "cybersand.m5.gallery.actual-engine.v1",
+      "status": "PASS"
+    },
+    {
+      "adverse_rejections": 14,
+      "functional_assertions": 396,
+      "independent_reduction": {
+        "bytes": 2245,
+        "path": "recut/independent.json",
+        "sha256": "44c73e716b48a0fd7021aa85ed0e1503a5ebd752c82f8ca6e95a97da2c3b744b"
+      },
+      "process_receipt": {
+        "bytes": 798,
+        "path": "recut/recut.process.json",
+        "sha256": "82ef28e617152a0c27a399ea0fa775619c59b3a3e8514cbe8ded166e95356dbf"
+      },
+      "process_seconds": 2.87357204500222,
+      "programme": "recut",
+      "raw_log": {
+        "bytes": 1486910,
+        "path": "recut/recut.log",
+        "sha256": "13c8700cb33d5ea6822db63b783a8a163dab76098be1e3a46a7886cec1cfc193"
+      },
+      "source_report_schema": "cybersand.m5.recut-gallery.actual-engine.v1",
+      "status": "PASS"
+    },
+    {
+      "adverse_rejections": 23,
+      "functional_assertions": 113,
+      "independent_reduction": {
+        "bytes": 3870,
+        "path": "pump/independent.json",
+        "sha256": "f8424e7ad7bcca21ac94dea8282e773d0fa7bd69d40320d28726bb62029fffeb"
+      },
+      "process_receipt": {
+        "bytes": 801,
+        "path": "pump/pump.process.json",
+        "sha256": "b6c3f3285548cc0dee430a16110606ea724d58a9bc28fbe0767b53f7c925ba83"
+      },
+      "process_seconds": 2.9385471980021975,
+      "programme": "pump",
+      "raw_log": {
+        "bytes": 4049830,
+        "path": "pump/pump.log",
+        "sha256": "3ebbb41bce76dedceabad22cfbf79b520d6c9640a55091985b445a7d79be8932"
+      },
+      "rendered": {
+        "boundary": "RenderingServer.frame_post_draw; no GPU fence or physical display scanout",
+        "bounded_continuations_rendered": 21,
+        "captures": 5,
+        "observed_frames": 22,
+        "render_checks": 209,
+        "rendered_pixels": [
+          1920,
+          1080
+        ],
+        "status": "PASS",
+        "target_resolution_exercised": true,
+        "wait_to_post_draw_usec": {
+          "count": 22,
+          "maximum": 19131,
+          "p50": 12409.5
+        }
+      },
+      "source_report_schema": "cybersand.m5.compact-ui-pump.actual-engine.v2",
+      "status": "PASS"
+    },
+    {
+      "adverse_rejections": 21,
+      "functional_assertions": 288,
+      "independent_reduction": {
+        "bytes": 3449,
+        "path": "cancel/independent-compact-ui-cancel.json",
+        "sha256": "edaa3332a521e09ec41f2c569d8dd3b4f8b3b5becf1420e7beb3f17fc769ba99"
+      },
+      "process_receipt": {
+        "bytes": 794,
+        "path": "cancel/actual-linux-rendered-compact-ui-cancel.process.json",
+        "sha256": "802855fd8ee74aaac5882e92e4d6829322b0081b293983d344f4708bf09e735b"
+      },
+      "process_seconds": 5.603626234002149,
+      "programme": "cancel",
+      "raw_log": {
+        "bytes": 10301371,
+        "path": "cancel/actual-linux-rendered-compact-ui-cancel.log",
+        "sha256": "885d66105c803027b77cf50d0c6568fe15e13df595a63b6ea014a161e32ca0d5"
+      },
+      "rendered": {
+        "captures": 6,
+        "observed_frames": 57,
+        "render_checks": 312,
+        "rendered_pixels": [
+          1920,
+          1080
+        ],
+        "status": "PASS"
+      },
+      "source_report_schema": "cybersand.m5.compact-ui-cancel.actual-engine.v3",
+      "status": "PASS"
+    }
+  ],
+  "retained_failed_predecessor": {
+    "directory": "/workspace/scratch/84a6ed9f0f4b/recovery/workbench-qualification/final-f22a28e-graphical",
+    "reduction": {
+      "bytes": 1316,
+      "path": "failure-reduction.json",
+      "sha256": "7e1ebcec1bbb1d2215a85a2bde0ae70e30b3f630dc92794e47fbafc5152d50eb"
+    }
+  },
+  "runtime": {
+    "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "native_sha256": "7822c45b7b478cd401650335f5d3135c157a2db26852cfddd00c04a22826f9ef",
+    "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+    "scope": "Actual Linux Xorg dummy/Mesa software rendering; no owner hardware acceptance",
+    "source": "0a4870d8aaa3e31ace58581d02cbd3f2b5177332",
+    "tree": "b1c8fec227464ab639178515582fba2aff71353e"
+  },
+  "schema": "cybersand.m5.final-local-graphical-qualification.v1",
+  "scientific_disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "scope": "Actual Linux Xorg dummy/Mesa software Compatibility rendering using authenticated source-equivalent GCC14 native runtime; final pinned hosted and Windows qualification remain independent gates.",
+  "source": "0a4870d8aaa3e31ace58581d02cbd3f2b5177332",
+  "source_manifest": {
+    "bytes": 201845,
+    "path": "source.json",
+    "sha256": "19b5518e17e360ef077b4dafcb66f134214e17fae8b775e3182f6890b199a917"
+  },
+  "status": "PASS_BOUNDED_LOCAL_EXECUTION",
+  "total_adverse_rejections": 134,
+  "total_functional_assertions": 5034,
+  "tree": "b1c8fec227464ab639178515582fba2aff71353e"
+}

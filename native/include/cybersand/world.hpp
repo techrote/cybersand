@@ -324,6 +324,17 @@ public:
     [[nodiscard]] SimulationBackend backend() const noexcept;
     [[nodiscard]] Material get(std::int64_t x, std::int64_t y) const noexcept;
     [[nodiscard]] Material stored_material(std::int64_t x, std::int64_t y) const noexcept;
+    struct StoredPayload {
+        Material material{};
+        std::uint16_t state_a{};
+        std::uint8_t state_b{};
+        std::int16_t temperature{};
+        bool operator==(const StoredPayload&) const = default;
+    };
+    // Exclusive external-owner copied observation. Exactly the four stored_*
+    // queries, including masked cells and ambient fallback, with one lookup.
+    // Does not expose mutable Cell/thermal storage or transfer authority.
+    [[nodiscard]] StoredPayload stored_payload(std::int64_t x, std::int64_t y) const noexcept;
     // Serialized external-owner query. Never called from a rule kernel: its
     // bounded read neighbourhood extends beyond the kernel write domain.
     [[nodiscard]] bool granular_support_at(std::int64_t x, std::int64_t y,

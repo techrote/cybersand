@@ -1,0 +1,1390 @@
+{
+  "schema": "cybersand.m5.partial-archive-independent-authentication.v1",
+  "timestamp_utc": "2026-12-05T14:41:51.150036+00:00",
+  "archive_sha256": "7874db0fecdfd8e58458aa4c2b80d3b16a3e8ceed4eac8954649d314a70b2419",
+  "archive_classification": "PARTIAL_RECOVERY",
+  "surviving_source_classification": "EXACT_RECOVERY",
+  "commits": [
+    {
+      "oid": "9b434992d5b5905b9ff27e4154fb8289c61e6044",
+      "git_hash_matches": true,
+      "surviving_bytes_equal": true
+    },
+    {
+      "oid": "15e5949119279cf111d6ddbd6a90bb181c590b09",
+      "git_hash_matches": true,
+      "surviving_bytes_equal": true
+    },
+    {
+      "oid": "895c188b01eb30b693727fe51a60a21e8ff90727",
+      "git_hash_matches": true,
+      "surviving_bytes_equal": true
+    },
+    {
+      "oid": "1064f7042ee0e4bef2f08d2fd6197c5ffff52c59",
+      "git_hash_matches": true,
+      "surviving_bytes_equal": true
+    },
+    {
+      "oid": "fdbce69944d4dc9fcd3f588c8365a2ff24e567b6",
+      "git_hash_matches": true,
+      "surviving_bytes_equal": true
+    },
+    {
+      "oid": "03194e21149346c2dff91f3d318a610c5c5fbde1",
+      "git_hash_matches": true,
+      "surviving_bytes_equal": true
+    },
+    {
+      "oid": "017489cc4b1f0e5352efccd6639e6665d6f648c9",
+      "git_hash_matches": true,
+      "surviving_bytes_equal": true
+    },
+    {
+      "oid": "8d75f81dadf14052b15ff4973ba03adf50550b85",
+      "git_hash_matches": true,
+      "surviving_bytes_equal": true
+    },
+    {
+      "oid": "f29178fcebf0839781b5fcc43dc6ca2bef4e25c2",
+      "git_hash_matches": true,
+      "surviving_bytes_equal": true
+    },
+    {
+      "oid": "70fcc8719765f2062163469b52128a6a4e934b17",
+      "git_hash_matches": true,
+      "surviving_bytes_equal": true
+    },
+    {
+      "oid": "82524875fb714f0ef7b0d8a73bf0d891398b0370",
+      "git_hash_matches": true,
+      "surviving_bytes_equal": true
+    },
+    {
+      "oid": "cba1eb04fd249513eb2695390842d73df02205bf",
+      "git_hash_matches": true,
+      "surviving_bytes_equal": true
+    },
+    {
+      "oid": "223c3e9d04c77f3836d74da5a481997c5ac3c287",
+      "git_hash_matches": true,
+      "surviving_bytes_equal": true
+    },
+    {
+      "oid": "96233ea3eecdb43cad45faba2f630df1e9a5f356",
+      "git_hash_matches": true,
+      "surviving_bytes_equal": true
+    },
+    {
+      "oid": "ca45ded84e0d99915b8c9582b3ea801260b78aab",
+      "git_hash_matches": true,
+      "surviving_bytes_equal": true
+    },
+    {
+      "oid": "95c3f2ff5fbea1f059131b8692872bcb1f949102",
+      "git_hash_matches": true,
+      "surviving_bytes_equal": true
+    },
+    {
+      "oid": "0f716d4d6a967c19e920b7f39ab4614453a6b464",
+      "git_hash_matches": true,
+      "surviving_bytes_equal": true
+    },
+    {
+      "oid": "1ef1e3172b7407431055bf6cc7023836e9c0e38f",
+      "git_hash_matches": true,
+      "surviving_bytes_equal": true
+    },
+    {
+      "oid": "0697966214d0d443df7a205586598d50f7b0b8ba",
+      "git_hash_matches": true,
+      "surviving_bytes_equal": true
+    },
+    {
+      "oid": "882e1433bed7e1026331804c7706c6455b5a25bb",
+      "git_hash_matches": true,
+      "surviving_bytes_equal": true
+    },
+    {
+      "oid": "e2f203af3e472905da12991708d81f6e7a32934a",
+      "git_hash_matches": true,
+      "surviving_bytes_equal": true
+    },
+    {
+      "oid": "21582815df500ef78b53dfe60efe741858e0a64a",
+      "git_hash_matches": true,
+      "surviving_bytes_equal": true
+    },
+    {
+      "oid": "943ced1c50e6a9e753a6c363f7945b7db4111491",
+      "git_hash_matches": true,
+      "surviving_bytes_equal": true
+    },
+    {
+      "oid": "8f63cee22401f9ae1791fa53fa7ec9f513b626cf",
+      "git_hash_matches": true,
+      "surviving_bytes_equal": true
+    },
+    {
+      "oid": "2df72e420749ab581ac6eafb6bfac25db594c6cd",
+      "git_hash_matches": true,
+      "surviving_bytes_equal": true
+    },
+    {
+      "oid": "7b5464e0b0cfc65fbbfaf7295f0c6c15d73e0ac0",
+      "git_hash_matches": true,
+      "surviving_bytes_equal": true
+    },
+    {
+      "oid": "10b9a9ae39030586538c147a94ef00200a7fabdf",
+      "git_hash_matches": true,
+      "surviving_bytes_equal": true
+    }
+  ],
+  "blobs": [
+    {
+      "oid": "bb2d1c2d3405004ee4163a64343faf2f52f0bd4e",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/third-hosted-linux-independent-performance-review.json",
+      "archive_recovered": true,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true,
+      "archive_git_hash_matches": true,
+      "archive_surviving_bytes_equal": true
+    },
+    {
+      "oid": "b8a9c458c53d5f49aa7cf8996f9a9de76c088c69",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/third-hosted-linux-independent-performance-review.md",
+      "archive_recovered": true,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true,
+      "archive_git_hash_matches": true,
+      "archive_surviving_bytes_equal": true
+    },
+    {
+      "oid": "61b26e81958b16a8dc7961022feb98b75e097ff9",
+      "path": "docs/research/objectshard-m5-readback-performance.md",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "b984cd49e5b59d6ccfc9d05396ecfa9f12fa1f0b",
+      "path": "tools/objectshard_m5/synthesis_qualification/review_hosted_performance.py",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "d43b2a949581ebf44e40dd8191cd17849dd8d67b",
+      "path": "tools/objectshard_m5/synthesis_qualification/test_hosted_performance_review.py",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "1e99ed2409874f26b2ee305ab22a033762c1341f",
+      "path": "tools/objectshard_m5/synthesis_qualification/review_hosted_performance.py",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "cf1910bc7f2bbf2813cee8c7abc3bfdddf046e83",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/first-hosted-independent-performance-review.md",
+      "archive_recovered": true,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true,
+      "archive_git_hash_matches": true,
+      "archive_surviving_bytes_equal": true
+    },
+    {
+      "oid": "912b0eb96865cfdd4f8a2287ad68d919c5e68a6d",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/third-hosted-linux-independent-performance-review.json",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "500f73d2cc66d2be27fb02165950e90b7d8bd916",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/third-hosted-linux-independent-performance-review.md",
+      "archive_recovered": true,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true,
+      "archive_git_hash_matches": true,
+      "archive_surviving_bytes_equal": true
+    },
+    {
+      "oid": "084309f36112b993b7c217b1ce0fe04517d86813",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/third-hosted-windows-independent-performance-review.json",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "831d3bd946b7cfa0173c8e74ae0cd31e0911590c",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/third-hosted-windows-independent-performance-review.md",
+      "archive_recovered": true,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true,
+      "archive_git_hash_matches": true,
+      "archive_surviving_bytes_equal": true
+    },
+    {
+      "oid": "169e0e0a70f091e5443c2ed1fb8f6c6d51131c6c",
+      "path": "docs/research/objectshard-m5-readback-performance.md",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "41fed62cd869a62b85442819af787d174cf6b6b8",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/specialist-b-compact-recut-domain.md",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "b8d161151fb0e8170e9ee7591b8d964f746428b3",
+      "path": "godot/native_extension/cyber_object_shard_m5_state.hpp",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "75d61407f09c08d9a7f1d06329bb6abae1653102",
+      "path": "godot/native_extension/mechanical_native_interval.inc",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "9a19756974387c174916b87e0cd15c66af3250b3",
+      "path": "godot/native_extension/object_shard_m5_adapter.inc",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "b0de718987047c51aae66bba35285b5d2d256f59",
+      "path": "godot/native_extension/object_shard_m5_micro_split.inc",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "ed7a2e94e9b25797712aa4a64d64478b47eb4f7c",
+      "path": "godot/native_extension/object_shard_m5_micro_split_commit.inc",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "025a6d00a6bc58a096fd53058cda5f66b2138cb0",
+      "path": "godot/native_extension/object_shard_m5_micro_split_readback.inc",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "e3337ebe03fbfcce158f8394d16a198d09499fd7",
+      "path": "godot/scripts/object_shard_microfragment_destination.gd",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "2c70c408cf81d329f6f0baac12eb4fb2d0e4a19b",
+      "path": "godot/scripts/object_shard_owned_session.gd",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "d7de2c65d3f5ec376e790c2687c45af2abc1400f",
+      "path": "godot/tests/test_object_shard_m5_compact_recut.gd",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "6bf84902e9d1c9e534d6cbd6c01a939d6545d320",
+      "path": "native/include/cybersand/object_shard_coordinator.hpp",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "15918b924e9822e1abe4a1db36c7b6d051cd2ab4",
+      "path": "native/src/object_shard_coordinator.cpp",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "affa6ec9c682a63c3f27875837ec8fc1a80c0b6e",
+      "path": "native/src/object_shard_microfragment_split.inc",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "66c35626e6957496ec58d0fb904729a8f2a28669",
+      "path": "native/tests/test_object_shard_coordinator.cpp",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "f3e604311fd38850b3c73e06e392fc89677d5460",
+      "path": "native/tests/test_object_shard_microfragment_split.inc",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "5e11e77341500540c4e5050941450fdc36d35ae1",
+      "path": "godot/native_extension/mechanical_native_interval.inc",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "fddd3e60f9eef3604b01a633cbd0e102505c958d",
+      "path": "godot/tests/test_object_shard_m5_compact_recut.gd",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "468b467c1f18c0567d591e0291b66b55a55b0969",
+      "path": "tools/objectshard_m5/synthesis_qualification/reduce_compact_recut.py",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "669538d37dee30bd97f0dcb88b1db7f96e3ff13c",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/specialist-b-compact-recut-domain.md",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "8e6973ec8d0271a3ef0da37a84dd4ef5c186d249",
+      "path": "godot/scripts/object_shard_owned_session.gd",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "fd832e7199ce8b1ca886de7a9dce7a4bf9eae3cd",
+      "path": "godot/tests/test_object_shard_m5_compact_recut.gd",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "e0d46e9de006dc0970fda06639c49a8f90426bcf",
+      "path": "godot/native_extension/cyber_native_cell_world.cpp",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "a0f8a9d4f9687e4af4d3ed648be8a32115488ef2",
+      "path": "godot/native_extension/cyber_object_shard_m5_state.hpp",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "3223b85dc2c039fb42f04b048681d0a8e18d2d72",
+      "path": "godot/native_extension/mechanical_native_interval.inc",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "909dc0b00ee50cc2e44e0d5a9a4e1940c85eea79",
+      "path": "godot/native_extension/object_shard_m5_adapter.inc",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "c2cc4630391ae5fa933fbcc4755f5f2d92b84463",
+      "path": "godot/native_extension/object_shard_m5_micro_split.inc",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "921d7cdd86553b17594fc33c6425498fd7b1c253",
+      "path": "godot/native_extension/object_shard_m5_micro_split_readback.inc",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "c3ae6454728c305b0dcffedaf50c3213873a2da7",
+      "path": "godot/scripts/object_shard_owned_session.gd",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "727d35f10be48e0d41fbc8c3dfe17b0ee094a80b",
+      "path": "godot/tests/test_object_shard_m5_compact_recut.gd",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "89d00f312c60f5a96405f78f6e6711fb4f52bb26",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/specialist-b-compact-recut-domain.md",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "493a4178b8b22051c6f9dd709b9830e59ed7b518",
+      "path": "godot/native_extension/object_shard_m5_micro_split.inc",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "cb87e284f8462330cc9308fdc617cedef0a0a390",
+      "path": "godot/tests/test_object_shard_m5_compact_recut.gd",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "4fcaa394b68f01f6fe057c0a9c8904ccb249b65b",
+      "path": "tools/objectshard_m5/synthesis_qualification/reduce_compact_recut.py",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "524a8ee6c6eff3d53c37870c6f9cfd8f395bbe98",
+      "path": "godot/tests/test_object_shard_m5_compact_recut.gd",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "450d718f99d912b253b450194b3d3b0cd5408992",
+      "path": "tools/objectshard_m5/synthesis_qualification/reduce_compact_recut.py",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "cd58c83c3b2ea611818867e4a9427937b9d88b68",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/specialist-b-compact-recut-domain.md",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "895fe2cd63589ae3e51b7d8275e4c836810d2798",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/specialist-b-compact-recut-independent.json",
+      "archive_recovered": true,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true,
+      "archive_git_hash_matches": true,
+      "archive_surviving_bytes_equal": true
+    },
+    {
+      "oid": "b2c865456ba869482aa42cd2d5d9d26406194af4",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/specialist-b-compact-recut-local-custody.json",
+      "archive_recovered": true,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true,
+      "archive_git_hash_matches": true,
+      "archive_surviving_bytes_equal": true
+    },
+    {
+      "oid": "dba4a4c93f0f1e6033055ba7e6b83479b7d068a2",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/specialist-b-compact-recut-source-inputs.json",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "391dab94d67a4991ac977733dca67e762d1c926e",
+      "path": "godot/native_extension/cyber_native_cell_world.cpp",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "868f2bb4363e1421c75f2fd5c660433aa289bfba",
+      "path": "godot/native_extension/mechanical_native_interval.inc",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "c07c86f1008fa3cf82cf129cdd5bb6b1ea01542b",
+      "path": "godot/scripts/object_shard_owned_session.gd",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "cde6b712097105d9d05e9e3428bf6aab47b77db5",
+      "path": "native/src/object_shard_coordinator.cpp",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "16197126a98157cc0ff3e18832f83525082aeea0",
+      "path": "tools/objectshard_m5/synthesis_qualification/reduce_compact_recut.py",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "a1afc823eb36df8f9785f56c9ec3f9d1902c732f",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/specialist-b-compact-recut-domain.md",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "ee5d4d86bdbed2595d0d25ad10211cbf9dadf410",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/specialist-b-compact-recut-independent.json",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "f99944b3121c583b69de6a9d935faadac5618720",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/specialist-b-compact-recut-local-custody.json",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "e325d62b97306aef32bff086ffe3dd32e5519b6e",
+      "path": ".github/workflows/objectshard-m5-renaissance-002.yml",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "0405c7f85642f6302128fa1fbc5285a1b59ddf30",
+      "path": "Makefile",
+      "archive_recovered": true,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true,
+      "archive_git_hash_matches": true,
+      "archive_surviving_bytes_equal": true
+    },
+    {
+      "oid": "33f7c70ad456db2119e4ec55e5a350a7f9c01a78",
+      "path": "docs/architecture/mechanical-consumers.md",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "9534a6d8f47fa31422e9e03c29d5b7e6f98d5604",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/README.md",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "a9140701600301b21e08e250b3b48e5bfefaa74f",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/cumulative-probes/catalogue_probe.cpp",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "045ceb6ad2dedfde720fc0fb156e7e26badea518",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/cumulative-probes/fill_bound_campaign.py",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "57b962bf141a885b9f9e12d5e11d773d9886ba45",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/cumulative-probes/run_probe.py",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "e3ddd716323821d4c60d8190224f87e01f731fd0",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/digest-moved-storage-correction.json",
+      "archive_recovered": true,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true,
+      "archive_git_hash_matches": true,
+      "archive_surviving_bytes_equal": true
+    },
+    {
+      "oid": "2abd479cad5d0db913dd5487b46afae9268bd967",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/fast-return-interruption-local.json",
+      "archive_recovered": true,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true,
+      "archive_git_hash_matches": true,
+      "archive_surviving_bytes_equal": true
+    },
+    {
+      "oid": "26c386d4a0b1ef63e838d75da0b18182d3450fb2",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/fast-return-local-regression.json",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "acac5a16099e2a6bf9e309a25455f13cb6bd6e4b",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/native-material-query-abba.json",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "cd4dc8dfcd51ff1b3e751625137da3504ecc91ae",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/native-readback-microbenchmark.json",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "a13b1c7180b16911e70548b3e2d29a6fdcfbfcd0",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/owner-guide.md",
+      "archive_recovered": true,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true,
+      "archive_git_hash_matches": true,
+      "archive_surviving_bytes_equal": true
+    },
+    {
+      "oid": "411cb0d9637e390bf86b5f0a88da7854109549e2",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/presentation-local-observation.json",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "ad8265dd85a2718e79b869a7b6895aed2bd0204c",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/source-authentication.json",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "32a9f98d35cd3402eecdf975e485dd59ad4c3332",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/specialist-b-checkpoint.md",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "3f2ec02ee00d4053e27505abd8828ba78f36bcd7",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/specialist-b-comparative-and-native-boundary.md",
+      "archive_recovered": true,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true,
+      "archive_git_hash_matches": true,
+      "archive_surviving_bytes_equal": true
+    },
+    {
+      "oid": "ae7ce740bfefa2e4106c32b32e3c66377b7358c9",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/specialist-b-cumulative-compatibility.json",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "d74d789025c3bc5ac24a7e052174ed31ffa8d8c1",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/specialist-b-cumulative-handoff.md",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "fb5dc0b94b3c50f9c491887ec5cca1385091b758",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/specialist-b-fill-bound-correction.json",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "2b9f8f5312e5a048f657f072c3b242249347d497",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/specialist-b-followon-local-custody.json",
+      "archive_recovered": true,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true,
+      "archive_git_hash_matches": true,
+      "archive_surviving_bytes_equal": true
+    },
+    {
+      "oid": "3e6038a5c1de64cd97cb8e5b911aa151acaf2cb1",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/specialist-b-integrated-review.json",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "769b45159cdf53037eeed6a654be900c28e46d81",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/specialist-b-local-custody.json",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "72f9517da759a13a8c46e4ca24d1a8f1f3df58c3",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/specialist-b-local-sanitizers.json",
+      "archive_recovered": true,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true,
+      "archive_git_hash_matches": true,
+      "archive_surviving_bytes_equal": true
+    },
+    {
+      "oid": "185327b4ef1f0f41571426810d78bac60d57ae9d",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/specialist-b-m5-compact-envelope-independent-final.json",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "384b563e977736af9bbec67a19e73fb83c360b2d",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/specialist-b-m5-compact-envelope-reuse-independent.json",
+      "archive_recovered": true,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true,
+      "archive_git_hash_matches": true,
+      "archive_surviving_bytes_equal": true
+    },
+    {
+      "oid": "bbd158c91bd7f0bf717cacf717cfa5707be0c2e2",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/specialist-b-m5-dynamic-independent-final.json",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "a6e791148db79f94b97174bc10a62c577beefdc5",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/specialist-b-m5-dynamic-native-boundary-independent-r1.json",
+      "archive_recovered": true,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true,
+      "archive_git_hash_matches": true,
+      "archive_surviving_bytes_equal": true
+    },
+    {
+      "oid": "8e914a958e46fba46f737cdcfbd18532833e9950",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/specialist-b-m5-dynamic-prior-boundaries-independent.json",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "d67cb048d91fb6e47fd5c7d23514980cc803f90f",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/specialist-b-m5-original-motion-independent-r3.json",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "add872ca76056fbada6033816c8d638346ec25fb",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/specialist-b-max-reuse-local-custody.json",
+      "archive_recovered": true,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true,
+      "archive_git_hash_matches": true,
+      "archive_surviving_bytes_equal": true
+    },
+    {
+      "oid": "6d2a6490ebdd59ac60f8744a037dbcd4c9476631",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/specialist-b-maximum-retirement-reuse.md",
+      "archive_recovered": true,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true,
+      "archive_git_hash_matches": true,
+      "archive_surviving_bytes_equal": true
+    },
+    {
+      "oid": "3ed2ced8da3bb10be78bc83fd906111ad7f44e81",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/specialist-b-original-native-comparison.md",
+      "archive_recovered": true,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true,
+      "archive_git_hash_matches": true,
+      "archive_surviving_bytes_equal": true
+    },
+    {
+      "oid": "28ffdabbd15f0269893dc2b4fce1a2adf92b7e17",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/specialist-b-original-native-custody.json",
+      "archive_recovered": true,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true,
+      "archive_git_hash_matches": true,
+      "archive_surviving_bytes_equal": true
+    },
+    {
+      "oid": "eeb8dfeb459512e2a27090271ade31870e1940ca",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/specialist-b-original-native-independent.json",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "5d0b8a352482b9fd74af9925a1c1592b2da7d8f4",
+      "path": "docs/reference/retrieval-corpus.json",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "622e2a01e4531b780daf53bde71a111db84d3228",
+      "path": "docs/reference/retrieval-index.md",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "9bc48da3933ad18894c3841cf545adf1c1b40ba2",
+      "path": "docs/reference/retrieval-questions-objectshard-m5.json",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "e1bebb2570cc6b6d1457aad54e6f036bf06f3ba8",
+      "path": "docs/research/objectshard-m5-readback-performance.md",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "5077e8308252beb17352551024297b7c3628033a",
+      "path": "godot/native_extension/cyber_native_cell_world.cpp",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "c89d0940a9c30796054150f8aab6951e7abb5fcd",
+      "path": "godot/native_extension/cyber_native_cell_world.hpp",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "0167391bd0a22f5be2ad9aca29a86151e684340e",
+      "path": "godot/native_extension/object_shard_m5_continuing_edit.inc",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "563958defb9e7494911281528c1cb07352e8b1c2",
+      "path": "godot/native_extension/object_shard_m5_micro_readback.inc",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "7274b6d8cac3615a9e3006a231605ff88050cca5",
+      "path": "godot/native_extension/object_shard_m5_native_edit_readback.inc",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "810fa8c057df223fd37b76b0baaafc9d4d7f9fc0",
+      "path": "godot/tests/fixtures/object_shard_m5_original_motion.json",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "2c573ef8168b71d9a55f03e1a8e00f9e0050b4b1",
+      "path": "godot/tests/fixtures/object_shard_m5_original_native.json",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "cdeda5a6e1218e523427601211514d7155174783",
+      "path": "godot/tests/test_object_shard_m5_compact_envelope.gd",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "5dc7db698163a53d7e78c3af1196fe26243a5d64",
+      "path": "godot/tests/test_object_shard_m5_compact_envelope_reuse.gd",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "bb4418a6d9cd1aa9f23282d841b1c970c338c66a",
+      "path": "godot/tests/test_object_shard_m5_dynamic_destruction.gd",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "1110dc20bca862ba4f6bacb95de14fdec0dd4220",
+      "path": "godot/tests/test_object_shard_m5_dynamic_native_boundary.gd",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "53b39b758d206fb1b6c6de003326277bc472d853",
+      "path": "godot/tests/test_object_shard_m5_fast_return.gd",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "8ba4348f1f5270591320ebf748035ceff4e58023",
+      "path": "godot/tests/test_object_shard_m5_original_motion.gd",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "a5036c8ecf764dfe81f1a9e8712314c8a208ffde",
+      "path": "godot/tests/test_object_shard_m5_original_native.gd",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "95300c9e26e5efb188ecd9e5093e72cae5f4e865",
+      "path": "godot/tests/test_object_shard_m5_presentation_observation.gd",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "0bd0062a3d480af2eeccb92a1e1aecf7b41a9f1b",
+      "path": "godot/tests/test_object_shard_m5_renaissance_benchmark.gd",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "bb2b9c54721da262fba16226855cd1d4341cc326",
+      "path": "native/bench/object_shard_readback.cpp",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "db51a391022316d3071f5399814f54cde6a45038",
+      "path": "native/include/cybersand/object_shard.hpp",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "4aeddcddba57eb6e77fbb48f45ae61606d218192",
+      "path": "native/include/cybersand/paint_fill_planner.hpp",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "02dc028514e3bdf7cdb4e6cffeefd5c8d14b5737",
+      "path": "native/src/object_shard.cpp",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "8777c237f3c4b1b32fbb0b7803c99a842d5f7993",
+      "path": "native/src/object_shard_microfragment.inc",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "e9fe268791ada7a88470a513315c8a4c8ce18205",
+      "path": "native/tests/test_object_shard_digest_cache.cpp",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "8bd438d99e9c05076beb1e04f04a098a840eb58e",
+      "path": "native/tests/test_object_shard_m5_dynamic.inc",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "b1b76da63c8c46d522531c20f065783f6c4422f5",
+      "path": "tools/objectshard_m5/native_debris/world_lane.hpp",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "e136b7f5b68a44a59394bde1b42564ed87dcce4c",
+      "path": "tools/objectshard_m5/synthesis_qualification/build_and_run.py",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "f572594d91369ce7f0198fb44278ba3910c6cc6d",
+      "path": "tools/objectshard_m5/synthesis_qualification/matched_performance.py",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "6018ac996832d0ba186446204d5ae28494d9f8d8",
+      "path": "tools/objectshard_m5/synthesis_qualification/original_motion_campaign.py",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "48c7028e3f7a0abe6fa773d5e43fc38a68a9235c",
+      "path": "tools/objectshard_m5/synthesis_qualification/original_motion_inputs.py",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "49266161372c673355ca5ed3f7cb95fdcc7c3d62",
+      "path": "tools/objectshard_m5/synthesis_qualification/original_native_inputs.py",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "b483956df0f182e0ce6b4d415a0dda98cb1309ad",
+      "path": "tools/objectshard_m5/synthesis_qualification/package_windows.py",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "7aacfee73d6627503ace2bb2dccfb6f2749803dc",
+      "path": "tools/objectshard_m5/synthesis_qualification/reduce_compact_envelope.py",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "525ed59b3f7b6e220b6711bdd72a333e8040d327",
+      "path": "tools/objectshard_m5/synthesis_qualification/reduce_compact_envelope_reuse.py",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "13da48f3bdec494bc00be0cef61e973e81654027",
+      "path": "tools/objectshard_m5/synthesis_qualification/reduce_dynamic_destruction.py",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "7d3f990e030531c5810b9c7d0990fde23928ed7e",
+      "path": "tools/objectshard_m5/synthesis_qualification/reduce_dynamic_native_boundary.py",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "671e3415bae054fa5cbe72761bf338ae926172a4",
+      "path": "tools/objectshard_m5/synthesis_qualification/reduce_fast_return.py",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "0141211381c49f42acabd5e5003e642bfed8797a",
+      "path": "tools/objectshard_m5/synthesis_qualification/reduce_matched_contacts.py",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "125d0fe788e9537395c082cfa956ab6929fabdac",
+      "path": "tools/objectshard_m5/synthesis_qualification/reduce_original_motion.py",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "2dabacf2e8857f6d5174f8d425eecd8fe60241eb",
+      "path": "tools/objectshard_m5/synthesis_qualification/reduce_original_native.py",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "edf0edb820420b28e5cf6e15171bcc4c89ca540b",
+      "path": "tools/objectshard_m5/synthesis_qualification/reduce_presentation_observation.py",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "2e89a152dc8e3b7806faaa22f6a5c07dd44ea899",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/owner-guide.md",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "1797e877f99305711778d68bba0f92bfed8127d4",
+      "path": "docs/operations/objectshard-m5-gallery-r3-visual-review.md",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "59e0dc144982089a182f3549887c4d525e786bf8",
+      "path": "godot/tests/test_object_shard_m5_compact_ui.gd",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "87a00363003a93af8b4f9541659dad1610ee96da",
+      "path": "tools/objectshard_m5/synthesis_qualification/reduce_compact_ui.py",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "8f77c5c0f1c93dc080b62d5ebfb0982d498cc97c",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/owner-guide.md",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "dd39a6e34349c1672c987ece58396d85f8939528",
+      "path": "docs/operations/objectshard-m5-destruction-evaluation.md",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "58bac47e244c2b00dc544f3ac8222ad3dbf48927",
+      "path": "godot/scripts/object_shard_m5_destruction_lab.gd",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "7a950fe83d471c86e1e7d01da0a08e29b7304e9c",
+      "path": "godot/scripts/object_shard_m5_scene_gallery.gd",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "5db356507bc7e9476b62a56763aa44e55af26dd8",
+      "path": "godot/tests/test_object_shard_m5_recut_gallery.gd",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "5b6413742face1ee5aca3fecf2c501ee76751437",
+      "path": "godot/tests/test_object_shard_m5_scene_gallery.gd",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "bf23cc5f65095735696ea8ff2ffc2bc799766972",
+      "path": "tools/objectshard_m5/synthesis_qualification/graphical_gallery.py",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "beb1ef1dc7d623d860eaefe8b0f00d5116fa1e0f",
+      "path": "tools/objectshard_m5/synthesis_qualification/reduce_compact_ui.py",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "87bc1a5c1d0bc22e604eb6e9a61a8b9ebb4f987a",
+      "path": "tools/objectshard_m5/synthesis_qualification/reduce_recut_gallery.py",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "8b660fa49f1e4cc88686f22144c1fae35d5369a3",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/owner-guide.md",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "be3666cb8f181c4b4bd13b71eca1707e1da0f5fb",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/specialist-c-frame-scheduled-compact-cut.md",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "492be7ccf5b9d49de06c2799fe56cdb1c5659af8",
+      "path": "godot/scripts/object_shard_m5_destruction_lab.gd",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "7e5e9b87ffb06ff039438b6a5d4241ad8da4535d",
+      "path": "godot/tests/test_object_shard_m5_compact_ui_pump.gd",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "368a735b9bf6441b2abf5e97b9eafd30039a7e97",
+      "path": "tools/objectshard_m5/synthesis_qualification/reduce_compact_ui_pump.py",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "472c6fd87b4225437972e4585bd75fe034efec4b",
+      "path": ".github/workflows/objectshard-m5-renaissance-002.yml",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "160d74a5613c09b8754d9979c9188095aabb7f1c",
+      "path": "tools/objectshard_m5/synthesis_qualification/build_and_run.py",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "1bf6ab731c3f184fd7f922203659e536f03fd536",
+      "path": "tools/objectshard_m5/synthesis_qualification/package_windows.py",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "6a04ba7df40b0a6d35ee35df11b7069d82da7d88",
+      "path": "tools/objectshard_m5/synthesis_qualification/test_package_scientific_evidence.py",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "d61c3e6b4225acfb0a8a41567cc01fba8fcba49e",
+      "path": "tools/objectshard_m5/synthesis_qualification/reduce_fast_return.py",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "08b1a094c6cc316e2a8aca2d50ae642d80085fab",
+      "path": "godot/tests/test_object_shard_m5_recut_retirement_reuse.gd",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "b7d74cffcaf0fcba1c235fa5013285cb2bd2e6e8",
+      "path": "godot/scripts/object_shard_owned_session.gd",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "22ee5786b9bd4237de729e49e2279540f8729ad7",
+      "path": "godot/scripts/object_shard_owned_session.gd",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "8b4721db4b34e11eabf22f1191bd17b67edd3bc7",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/hosted-r3-linux-independent-custody.json",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "a1c7eb384749782e76cc037f9dcdc983f7cf5718",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/hosted-r3-windows-independent-custody.json",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "ca1dff6a9f199b6ab0ed4b1561ebf8ca7289fe1a",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/hosted-r4-retained-failure.json",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "7bd1bf6e4ce67426e2ab724233ed884d8135ba2e",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/local-implementation-ancestry.json",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "aee8014cb132cb007af2b4afd749461e46a5e148",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/local-integrated-006.json",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    },
+    {
+      "oid": "74dde55117af4aae72932946e78b4bf1d207ab78",
+      "path": "docs/audits/objectshard-m5-destruction-renaissance-002/restore_local_ancestry.py",
+      "archive_recovered": false,
+      "surviving_git_hash_matches": true,
+      "recorded_size_matches": true
+    }
+  ],
+  "specialist_manifest": {
+    "source_commit": "82524875fb714f0ef7b0d8a73bf0d891398b0370",
+    "source_tree": "35b5743bdbc6e441160b51a2a772b1c826f098a7",
+    "recorded_tree_matches": true,
+    "input_count": 1660,
+    "mismatches": []
+  },
+  "transcript": {
+    "present": true,
+    "recorded_sha256": "3b51d3d225e012a6d4a8a64fd476e00adbbd149a4b132d3df6c66f67c41c6fae",
+    "actual_sha256": "3b51d3d225e012a6d4a8a64fd476e00adbbd149a4b132d3df6c66f67c41c6fae",
+    "matches": true
+  },
+  "summary": {
+    "raw_commit_objects": 27,
+    "commit_hashes_and_bytes_all_exact": true,
+    "archive_exact_blobs": 20,
+    "previously_missing_blobs_now_exactly_present": 149,
+    "inventory_blob_count": 169,
+    "blob_hashes_and_bytes_all_exact": true
+  }
+}

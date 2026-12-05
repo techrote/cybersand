@@ -2,6 +2,8 @@
 
 // SCRIPT-HOTPATH-001: pure, value-only connected-component planner.
 // No Godot API, World access, threads, rendering, or mutable live state.
+#include "cybersand/material.hpp"
+
 #include <algorithm>
 #include <cstddef>
 #include <cstdint>
@@ -11,7 +13,7 @@ namespace cybersand::paint_fill {
 
 constexpr std::int64_t kMaxSampleCells = 262144;
 constexpr std::int32_t kMaxExtent = 2048;
-constexpr std::int32_t kMaxMaterialId = 131;
+constexpr std::int32_t kMaxMaterialId = static_cast<std::int32_t>(kLastMaterial);
 
 enum class Outcome {
     accepted,
@@ -87,7 +89,8 @@ inline Plan plan(
         return refuse(Outcome::seed_outside);
     // Match the script's all-sample validation before exploring the seed component.
     for (std::size_t i = 0; i < material_count; ++i)
-        if (materials[i] < 0 || materials[i] > kMaxMaterialId || materials[i] == 10)
+        if (materials[i] < 0 || materials[i] > kMaxMaterialId ||
+            !valid_material(static_cast<std::uint16_t>(materials[i])))
             return refuse(Outcome::invalid_material);
 
     const std::int32_t local_x = seed_x - origin_x;

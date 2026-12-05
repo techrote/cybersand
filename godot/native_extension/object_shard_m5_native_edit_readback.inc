@@ -20,7 +20,7 @@ Dictionary native_edit_target_value(const os::NativeEditTarget& t) {
     d["expected"]=native_edit_payload_value(t.expected);d["replacement"]=native_edit_payload_value(t.replacement);
     d["witness"]=number(t.witness);return d;
 }
-Dictionary native_edit_status(const os::Coordinator& c,const ObjectShardM5State& s) {
+Dictionary native_edit_status(const os::Coordinator& c,const ObjectShardM5State& s,bool full=true) {
     Dictionary d;const auto& p=c.native_edit_progress();const auto& e=s.native_edit;
     switch(p.stage) {
     case os::NativeEditStage::Empty:d["stage"]="Empty";break;
@@ -32,12 +32,14 @@ Dictionary native_edit_status(const os::Coordinator& c,const ObjectShardM5State&
     d["pending"]=e.pending||c.native_edit_pending();d["reservation"]=native_edit_reservation_value(p.reservation);
     d["changed_cells"]=p.changed_cells;d["created_cells"]=p.created_cells;d["destroyed_cells"]=p.destroyed_cells;
     d["completed_revision"]=number(p.completed_revision);
+    if(full) {
     Array targets;for(const auto& t:c.native_edit_targets())targets.push_back(native_edit_target_value(t));
     d["targets"]=targets;d["capture"]=e.capture.duplicate(true);
     d["physical_before"]=e.physical_before.duplicate(true);d["physical_after"]=e.physical_after.duplicate(true);
     d["compact_before"]=e.compact_before.duplicate(true);d["compact_after"]=e.compact_after.duplicate(true);
     d["native_before"]=e.native_before.duplicate(true);d["native_after"]=e.native_after.duplicate(true);
     d["installed_terrain"]=e.installed_terrain.duplicate(true);
+    }
     d["scope"]="bounded remote ambient native authoring with actual terrain acknowledgement";
     d["exceptional_resume_supported"]=false;return d;
 }

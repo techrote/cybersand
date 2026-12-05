@@ -6,6 +6,8 @@ extends RefCounted
 const MAX_SLOTS: int = 32
 const MAX_CELLS: int = 1024
 const MAX_SHAPES: int = 256
+const NATIVE_COMPACT_CELLS: int = 64
+const NATIVE_COMPACT_SHAPES: int = 16
 const SERVER: StringName = &"RapierPhysicsServer2D"
 var _owner: WeakRef
 var _space: RID
@@ -114,6 +116,25 @@ func _cover(occupied: PackedInt32Array) -> PackedInt32Array:
 	return packed
 
 
+func _cover_native_compact(occupied: PackedInt32Array) -> PackedInt32Array:
+	var original: PackedInt32Array = _cover(occupied)
+	if original.size() / 4 <= NATIVE_COMPACT_SHAPES:
+		return original
+	var transposed := PackedInt32Array()
+	for index: int in range(0,occupied.size(),2):
+		transposed.append_array(PackedInt32Array([occupied[index + 1],occupied[index]]))
+	var alternate: PackedInt32Array = _cover(transposed)
+	if alternate.size() / 4 > NATIVE_COMPACT_SHAPES:
+		return original
+	for index: int in range(0,alternate.size(),4):
+		var rectangle := Rect2i(alternate[index],alternate[index + 1],alternate[index + 2],alternate[index + 3])
+		alternate[index] = rectangle.position.y
+		alternate[index + 1] = rectangle.position.x
+		alternate[index + 2] = rectangle.size.y
+		alternate[index + 3] = rectangle.size.x
+	return alternate
+
+
 func reserve_physics(specification: Dictionary) -> Dictionary:
 	if not _at_boundary():
 		return _refuse("material_boundary")
@@ -144,6 +165,12 @@ func reserve_physics(specification: Dictionary) -> Dictionary:
 	var occupied: PackedInt32Array = specification.occupied
 	if occupied.is_empty() or occupied.size() % 2 != 0 or occupied.size() / 2 > MAX_CELLS:
 		return _refuse("occupied_count")
+	# This marker belongs only to native M5's bounded compact slots. Independent
+	# raw-resource callers retain their original row-run cover and limits.
+	if specification.has("native_compact_slot") and (typeof(specification.native_compact_slot) != TYPE_BOOL
+		or not specification.native_compact_slot or occupied.size() / 2 > NATIVE_COMPACT_CELLS):
+		return _refuse("native_compact_slot_limit")
+	var native_compact: bool = specification.get("native_compact_slot",false)
 	var seen: Dictionary = {}
 	var com := Vector2.ZERO
 	for index: int in range(0,occupied.size(),2):
@@ -159,7 +186,9 @@ func reserve_physics(specification: Dictionary) -> Dictionary:
 		inertia += (Vector2(cell) + Vector2(0.5,0.5) - com).length_squared() + 1.0 / 6.0
 	if not is_equal_approx(mass,float(specification.mass)) or not com.is_equal_approx(specification.com) or not is_equal_approx(inertia,float(specification.inertia)):
 		return _refuse("unit_square_mass_policy")
-	var rectangles: PackedInt32Array = _cover(occupied)
+	var rectangles: PackedInt32Array = _cover_native_compact(occupied) if native_compact else _cover(occupied)
+	if native_compact and rectangles.size() / 4 > NATIVE_COMPACT_SHAPES:
+		return _refuse("native_compact_shape_limit")
 	var used: Vector3i = _usage()
 	if used.x >= MAX_SLOTS or used.y + int(mass) > MAX_CELLS or used.z + rectangles.size() / 4 > MAX_SHAPES:
 		return _refuse("experimental_destination_capacity")
@@ -432,3 +461,64 @@ func diagnostics() -> Dictionary:
 		"fault":_fault,"owner_generation":_generation,"space_id":_space.get_id(),"completed_tick":_last_tick,
 		"physics_step":_last_step,"last_transaction":_last_transaction,
 		"scope":"physical_resources_only","authoritative_material_cells":0}
+
+
+func release_split_source(split_transaction: int) -> Dictionary:
+	if not _at_boundary():
+		return _refuse("split_source_release_boundary")
+	var owner: RefCounted = _current_owner()
+	var split: Dictionary = owner.m5_status().get("compact_split",{})
+	var receipt: Dictionary = split.get("source_retirement",{})
+	if (int(split.get("transaction",0)) != split_transaction or str(split.get("phase","")) != "ResourceRetired"
+		or not receipt.get("body_freed",false) or not receipt.get("native_material_partition_committed",false)
+		or str(receipt.get("owner_generation","")) != str(_generation)):
+		return _refuse("actual_split_source_retirement_required")
+	var transaction: int = int(receipt.get("transaction",0))
+	if not _slots.has(transaction):
+		return {"accepted":true,"already_released":true,"material_credit":false,"receipt":receipt.duplicate(true)}
+	var slot: Dictionary = _slots[transaction]
+	if (not slot.installed or str(slot.rid.get_id()) != str(receipt.get("resource_id",""))
+		or int(slot.destination_generation) != int(receipt.get("destination_generation",0))):
+		return _refuse("split_source_resource_generation")
+	_release_shapes(slot.shape_keys)
+	_slots.erase(transaction)
+	return {"accepted":true,"material_credit":false,"resource_retired":true,
+		"derived_shape_references_released":true,"receipt":receipt.duplicate(true)}
+
+
+func release_split_cancelled(split_transaction: int) -> Dictionary:
+	if not _at_boundary():
+		return _refuse("split_cancel_release_boundary")
+	var owner: RefCounted = _current_owner()
+	var status: Dictionary = owner.m5_status()
+	var split: Dictionary = status.get("compact_split",{})
+	if int(split.get("transaction",0)) != split_transaction or str(split.get("phase","")) != "Cancelled":
+		return _refuse("actual_split_cancellation_required")
+	var released: Array[Dictionary] = []
+	for child: Dictionary in split.get("children",[]):
+		var transaction: int = int(child.transaction)
+		if not _slots.has(transaction):
+			continue
+		var slot: Dictionary = _slots[transaction]
+		if slot.installed or int(slot.destination_generation) != int(child.destination_generation):
+			return _refuse("split_cancel_live_or_stale_child")
+		if not child.get("reserved",false):
+			var cancelled: Dictionary = cancel_prepared(transaction,int(slot.destination_generation))
+			if not cancelled.get("accepted",false):
+				return cancelled
+			cancelled["resource_id"] = str(slot.rid.get_id())
+			cancelled["transaction"] = str(transaction)
+			cancelled["destination_generation"] = str(slot.destination_generation)
+			cancelled["body_freed"] = true
+			cancelled["scope"] = "cancelled_unregistered_compact_split_child"
+			released.append(cancelled)
+			continue
+		var receipt: Dictionary = status.microfragments[int(child.slot)].get("resource_retirement",{})
+		if (not receipt.get("body_freed",false) or str(receipt.get("transaction","")) != str(transaction)
+			or str(receipt.get("resource_id","")) != str(slot.rid.get_id())
+			or int(receipt.get("destination_generation",0)) != int(slot.destination_generation)):
+			return _refuse("split_cancel_actual_native_free_required")
+		_release_shapes(slot.shape_keys)
+		_slots.erase(transaction)
+		released.append(receipt.duplicate(true))
+	return {"accepted":true,"material_credit":false,"derived_shape_references_released":true,"resources":released}

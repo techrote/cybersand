@@ -1,0 +1,317 @@
+{
+  "actual_engine_assertions": 5051,
+  "adverse_rejections": [
+    "missing_child_atom",
+    "prepared_copy_owns_material",
+    "stale_source_generation",
+    "stale_native_frontier",
+    "changed_child_velocity",
+    "missing_unaffected_full_owner",
+    "foreign_temporary_rid",
+    "lost_pooled_shape_reference",
+    "early_source_slot_release",
+    "native_time_across_barrier",
+    "accepted_foreign_thread_retirement",
+    "accepted_direct_native_step",
+    "unfreed_original_rid",
+    "unreleased_original_shapes",
+    "wrong_actual_child_mass",
+    "wrong_actual_child_velocity",
+    "second_authored_sink",
+    "shortened_continuation",
+    "capacity_refusal_hidden",
+    "cancelled_actual_resource_missing",
+    "cancelled_generation_reaccepted",
+    "protected_native_halo_accepted",
+    "actual_fault_not_applied",
+    "corrupted_child_accepted",
+    "held_child_resource_leaked",
+    "resource_retirement_called_deposition",
+    "held_material_erased_before_world_replacement",
+    "implicit_world_replacement",
+    "old_material_in_fresh_world",
+    "old_split_admitted_in_fresh_world",
+    "cancel_helper_failure_lost_pending",
+    "cancel_helper_retry_changed_free_receipt",
+    "disposal_failure_lost_world_reference",
+    "disposal_failure_permits_world_replacement",
+    "derived_failure_cleared_native_reset_fence",
+    "derived_failure_direct_reset_accepted",
+    "premature_disposal_acknowledgement_accepted",
+    "missing_actual_disposal_acknowledgement",
+    "full_node_not_actually_retired",
+    "unaffected_full_pose_changed_after_fault",
+    "unaffected_compact_geometry_changed_after_fault"
+  ],
+  "case_count": 17,
+  "cases": [
+    {
+      "barrier_frontiers": 8,
+      "barrier_operation_attempts": 80,
+      "case_id": "M5-R2-compact-recut-moving-two-generations-001",
+      "continued_native_intervals": 120,
+      "physical_disposition": "PASS_BOUNDED_RECORDED_DOMAIN",
+      "splits": [
+        {
+          "authored_sink": 1,
+          "child_atoms": [
+            7,
+            7
+          ],
+          "child_generations": [
+            2,
+            3
+          ],
+          "linear_and_angular_momentum_with_sink": "PASS",
+          "maximum_actual_child_point_error": 1.7842669706169545e-06,
+          "maximum_prepared_point_error": 1.4210854715202004e-14,
+          "original_resource_id": 291,
+          "point_velocity": "PASS",
+          "source_atoms": 15,
+          "source_generation": 1
+        },
+        {
+          "authored_sink": 1,
+          "child_atoms": [
+            3,
+            3
+          ],
+          "child_generations": [
+            4,
+            5
+          ],
+          "linear_and_angular_momentum_with_sink": "PASS",
+          "maximum_actual_child_point_error": 1.8555473957349022e-06,
+          "maximum_prepared_point_error": 1.7763568394002505e-15,
+          "original_resource_id": 297,
+          "point_velocity": "PASS",
+          "source_atoms": 7,
+          "source_generation": 2
+        }
+      ]
+    },
+    {
+      "case_id": "M5-R2-compact-recut-precommit-refusals-identity",
+      "physical_disposition": "PASS_BOUNDED_REFUSALS",
+      "refusals": [
+        "stale_generation",
+        "stale_atom",
+        "nonsevering_end_cell",
+        "missing_full_cohort",
+        "missing_actual_helper"
+      ]
+    },
+    {
+      "case_id": "M5-R2-compact-recut-precommit-refusals-terrain",
+      "physical_disposition": "PASS_BOUNDED_REFUSALS",
+      "refusals": [
+        "protected_native_halo"
+      ]
+    },
+    {
+      "cancelled_actual_resources": 0,
+      "case_id": "M5-R2-compact-recut-cancel-Prepared",
+      "fresh_generation_reuse": {
+        "authored_sink": 1,
+        "child_atoms": [
+          7,
+          7
+        ],
+        "child_generations": [
+          4,
+          5
+        ],
+        "linear_and_angular_momentum_with_sink": "PASS",
+        "maximum_actual_child_point_error": 1.7842669706169545e-06,
+        "maximum_prepared_point_error": 1.4210854715202004e-14,
+        "original_resource_id": 1126,
+        "point_velocity": "PASS",
+        "source_atoms": 15,
+        "source_generation": 1
+      },
+      "phase": "Prepared",
+      "physical_disposition": "PASS_BOUNDED_RECORDED_DOMAIN"
+    },
+    {
+      "cancelled_actual_resources": 1,
+      "case_id": "M5-R2-compact-recut-cancel-Child0Reserved",
+      "fresh_generation_reuse": {
+        "authored_sink": 1,
+        "child_atoms": [
+          7,
+          7
+        ],
+        "child_generations": [
+          4,
+          5
+        ],
+        "linear_and_angular_momentum_with_sink": "PASS",
+        "maximum_actual_child_point_error": 1.7842669706169545e-06,
+        "maximum_prepared_point_error": 1.4210854715202004e-14,
+        "original_resource_id": 1404,
+        "point_velocity": "PASS",
+        "source_atoms": 15,
+        "source_generation": 1
+      },
+      "phase": "Child0Reserved",
+      "physical_disposition": "PASS_BOUNDED_RECORDED_DOMAIN"
+    },
+    {
+      "cancelled_actual_resources": 2,
+      "case_id": "M5-R2-compact-recut-cancel-Reserved",
+      "fresh_generation_reuse": {
+        "authored_sink": 1,
+        "child_atoms": [
+          7,
+          7
+        ],
+        "child_generations": [
+          4,
+          5
+        ],
+        "linear_and_angular_momentum_with_sink": "PASS",
+        "maximum_actual_child_point_error": 1.7842669706169545e-06,
+        "maximum_prepared_point_error": 1.4210854715202004e-14,
+        "original_resource_id": 1684,
+        "point_velocity": "PASS",
+        "source_atoms": 15,
+        "source_generation": 1
+      },
+      "phase": "Reserved",
+      "physical_disposition": "PASS_BOUNDED_RECORDED_DOMAIN"
+    },
+    {
+      "cancelled_actual_resources": 1,
+      "case_id": "M5-R2-compact-recut-cancel-Prepared-unregistered",
+      "fresh_generation_reuse": {
+        "authored_sink": 1,
+        "child_atoms": [
+          7,
+          7
+        ],
+        "child_generations": [
+          4,
+          5
+        ],
+        "linear_and_angular_momentum_with_sink": "PASS",
+        "maximum_actual_child_point_error": 1.7842669706169545e-06,
+        "maximum_prepared_point_error": 1.4210854715202004e-14,
+        "original_resource_id": 1965,
+        "point_velocity": "PASS",
+        "source_atoms": 15,
+        "source_generation": 1
+      },
+      "phase": "Prepared",
+      "physical_disposition": "PASS_BOUNDED_RECORDED_DOMAIN"
+    },
+    {
+      "actual_resources_disposed": 3,
+      "case_id": "M5-R2-compact-recut-held-disposal-Child0Reserved",
+      "explicit_fresh_world": "PASS",
+      "held_material_cells": 2292,
+      "phase": "Child0Reserved",
+      "physical_disposition": "PASS_BOUNDED_EXCEPTIONAL_RECOVERY"
+    },
+    {
+      "actual_resources_disposed": 3,
+      "case_id": "M5-R2-compact-recut-held-disposal-Reserved",
+      "explicit_fresh_world": "PASS",
+      "held_material_cells": 2292,
+      "phase": "Reserved",
+      "physical_disposition": "PASS_BOUNDED_EXCEPTIONAL_RECOVERY"
+    },
+    {
+      "actual_resources_disposed": 3,
+      "case_id": "M5-R2-compact-recut-held-disposal-Frozen",
+      "explicit_fresh_world": "PASS",
+      "held_material_cells": 2292,
+      "phase": "Frozen",
+      "physical_disposition": "PASS_BOUNDED_EXCEPTIONAL_RECOVERY"
+    },
+    {
+      "actual_resources_disposed": 3,
+      "case_id": "M5-R2-compact-recut-held-disposal-Child0Installed",
+      "explicit_fresh_world": "PASS",
+      "held_material_cells": 2292,
+      "phase": "Child0Installed",
+      "physical_disposition": "PASS_BOUNDED_EXCEPTIONAL_RECOVERY"
+    },
+    {
+      "actual_resources_disposed": 3,
+      "case_id": "M5-R2-compact-recut-held-disposal-Installed",
+      "explicit_fresh_world": "PASS",
+      "held_material_cells": 2292,
+      "phase": "Installed",
+      "physical_disposition": "PASS_BOUNDED_EXCEPTIONAL_RECOVERY"
+    },
+    {
+      "actual_resources_disposed": 3,
+      "case_id": "M5-R2-compact-recut-held-disposal-Credited",
+      "explicit_fresh_world": "PASS",
+      "held_material_cells": 2291,
+      "phase": "Credited",
+      "physical_disposition": "PASS_BOUNDED_EXCEPTIONAL_RECOVERY"
+    },
+    {
+      "actual_resources_disposed": 3,
+      "case_id": "M5-R2-compact-recut-held-disposal-ResourceRetired",
+      "explicit_fresh_world": "PASS",
+      "held_material_cells": 2291,
+      "phase": "ResourceRetired",
+      "physical_disposition": "PASS_BOUNDED_EXCEPTIONAL_RECOVERY"
+    },
+    {
+      "cancelled_actual_resources": 2,
+      "case_id": "M5-R2-compact-recut-cancel-Reserved-release-retry",
+      "fresh_generation_reuse": {
+        "authored_sink": 1,
+        "child_atoms": [
+          7,
+          7
+        ],
+        "child_generations": [
+          4,
+          5
+        ],
+        "linear_and_angular_momentum_with_sink": "PASS",
+        "maximum_actual_child_point_error": 1.7842669706169545e-06,
+        "maximum_prepared_point_error": 1.4210854715202004e-14,
+        "original_resource_id": 4646,
+        "point_velocity": "PASS",
+        "source_atoms": 15,
+        "source_generation": 1
+      },
+      "phase": "Reserved",
+      "physical_disposition": "PASS_BOUNDED_RECORDED_DOMAIN"
+    },
+    {
+      "actual_resources_disposed": 3,
+      "case_id": "M5-R2-compact-recut-disposal-retry-native",
+      "direct_reset_refused_until_actual_closure": true,
+      "explicit_fresh_world": "PASS",
+      "held_material_cells": 2292,
+      "phase": "Reserved",
+      "physical_disposition": "PASS_BOUNDED_EXCEPTIONAL_RECOVERY",
+      "retry_frontier": "native_before_free"
+    },
+    {
+      "actual_resources_disposed": 3,
+      "case_id": "M5-R2-compact-recut-disposal-retry-derived",
+      "direct_reset_refused_until_actual_closure": true,
+      "explicit_fresh_world": "PASS",
+      "held_material_cells": 2292,
+      "phase": "Reserved",
+      "physical_disposition": "PASS_BOUNDED_EXCEPTIONAL_RECOVERY",
+      "retry_frontier": "derived_after_native_free"
+    }
+  ],
+  "continued_intervals": 120,
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "evidence_reduction": "PASS",
+  "general_representation_equivalence": "INCONCLUSIVE_NO_TOLERANCE",
+  "ok": true,
+  "original405_equivalence": "NOT_RUN",
+  "physical_disposition": "PASS_BOUNDED_RECORDED_DOMAINS",
+  "schema": "cybersand.m5.compact-recut-reduction.v1",
+  "source_runtime_custody": "EXTERNAL_EXACT_SOURCE_MANIFEST_REQUIRED"
+}

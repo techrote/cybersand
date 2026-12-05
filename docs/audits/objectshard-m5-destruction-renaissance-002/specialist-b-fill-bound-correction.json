@@ -1,0 +1,177 @@
+{
+  "actual_material_catalogue_remains132": true,
+  "after": {
+    "assertions_enabled": true,
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "expected_fixed": true,
+    "ok": true,
+    "original_test_sha256": "55a1277c68be9b723566152b812ca1b811fcf9dd394ecf60d610c999e2e12480",
+    "planner_sha256": "1531c0317fcf97848bdbdec4563d132430362d8d0dd7456f039c0d9b0ca3766f",
+    "schema": "cybersand.m5.catalogue-fill-bound.v1",
+    "source": "ac56423200e14a758999d6bead5688e5b76f2ec7",
+    "variants": [
+      {
+        "binary_sha256": "a24d4c84b3b5ca0e55764dbf26b058bf412797dfeaa80451af026ee019d14895",
+        "compile_command": [
+          "/usr/bin/g++",
+          "-std=c++20",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-I/workspace/scratch/e6cc12d4008b/cumulative-905-compatibility/probe-r2/current/include",
+          "-I/workspace/scratch/e6cc12d4008b/m5-dynamic/native/include",
+          "/workspace/scratch/e6cc12d4008b/m5-dynamic/native/tests/test_paint_fill_planner.cpp",
+          "-o",
+          "/workspace/scratch/e6cc12d4008b/cumulative-905-compatibility/fill-after/current"
+        ],
+        "compile_exit": 0,
+        "compile_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "expected_exit": 0,
+        "run_exit": 0,
+        "run_log": "SCRIPT_HOTPATH_NATIVE_TEST PASS\n",
+        "run_log_sha256": "3de37f36ea8b9a96bd6d88bbf29a5f915310fff8b1dac871938266642e4aba19",
+        "runtime_assertions": "PASS",
+        "variant": "current"
+      },
+      {
+        "binary_sha256": "e1edb5190cad1f68e5da8b8d57c9fb30d407bb13f46848cada6d381ef1feceb5",
+        "compile_command": [
+          "/usr/bin/g++",
+          "-std=c++20",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-I/workspace/scratch/e6cc12d4008b/cumulative-905-compatibility/probe-r2/catalogue_only/include",
+          "-I/workspace/scratch/e6cc12d4008b/m5-dynamic/native/include",
+          "/workspace/scratch/e6cc12d4008b/m5-dynamic/native/tests/test_paint_fill_planner.cpp",
+          "-o",
+          "/workspace/scratch/e6cc12d4008b/cumulative-905-compatibility/fill-after/catalogue_only"
+        ],
+        "compile_exit": 0,
+        "compile_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "expected_exit": 0,
+        "run_exit": 0,
+        "run_log": "SCRIPT_HOTPATH_NATIVE_TEST PASS\n",
+        "run_log_sha256": "3de37f36ea8b9a96bd6d88bbf29a5f915310fff8b1dac871938266642e4aba19",
+        "runtime_assertions": "PASS",
+        "variant": "catalogue_only"
+      },
+      {
+        "binary_sha256": "e1edb5190cad1f68e5da8b8d57c9fb30d407bb13f46848cada6d381ef1feceb5",
+        "compile_command": [
+          "/usr/bin/g++",
+          "-std=c++20",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-I/workspace/scratch/e6cc12d4008b/cumulative-905-compatibility/probe-r2/catalogue_and_capabilities/include",
+          "-I/workspace/scratch/e6cc12d4008b/m5-dynamic/native/include",
+          "/workspace/scratch/e6cc12d4008b/m5-dynamic/native/tests/test_paint_fill_planner.cpp",
+          "-o",
+          "/workspace/scratch/e6cc12d4008b/cumulative-905-compatibility/fill-after/catalogue_and_capabilities"
+        ],
+        "compile_exit": 0,
+        "compile_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "expected_exit": 0,
+        "run_exit": 0,
+        "run_log": "SCRIPT_HOTPATH_NATIVE_TEST PASS\n",
+        "run_log_sha256": "3de37f36ea8b9a96bd6d88bbf29a5f915310fff8b1dac871938266642e4aba19",
+        "runtime_assertions": "PASS",
+        "variant": "catalogue_and_capabilities"
+      }
+    ]
+  },
+  "before": {
+    "assertions_enabled": true,
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "expected_fixed": false,
+    "ok": true,
+    "original_test_sha256": "55a1277c68be9b723566152b812ca1b811fcf9dd394ecf60d610c999e2e12480",
+    "planner_sha256": "ea2296d9cc3bfb57c506af4abcccef57bd92447e24ff4aa72aed33f1cf0f7cd1",
+    "schema": "cybersand.m5.catalogue-fill-bound.v1",
+    "source": "c4992ed510a69ebe56fcc3f4c97034d615dbf6e2",
+    "variants": [
+      {
+        "binary_sha256": "387452acaacecbf0e063317dc20008342fc8258fdb991c4756ea957072ab3d9b",
+        "compile_command": [
+          "/usr/bin/g++",
+          "-std=c++20",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-I/workspace/scratch/e6cc12d4008b/cumulative-905-compatibility/probe-r2/current/include",
+          "-I/workspace/scratch/e6cc12d4008b/m5-dynamic/native/include",
+          "/workspace/scratch/e6cc12d4008b/m5-dynamic/native/tests/test_paint_fill_planner.cpp",
+          "-o",
+          "/workspace/scratch/e6cc12d4008b/cumulative-905-compatibility/fill-before/current"
+        ],
+        "compile_exit": 0,
+        "compile_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "expected_exit": 0,
+        "run_exit": 0,
+        "run_log": "SCRIPT_HOTPATH_NATIVE_TEST PASS\n",
+        "run_log_sha256": "3de37f36ea8b9a96bd6d88bbf29a5f915310fff8b1dac871938266642e4aba19",
+        "runtime_assertions": "PASS",
+        "variant": "current"
+      },
+      {
+        "binary_sha256": "35cb181df27854ebdfaacaa3028d411c3cc1ec523bc4f1677d9e1b4e882cf44a",
+        "compile_command": [
+          "/usr/bin/g++",
+          "-std=c++20",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-I/workspace/scratch/e6cc12d4008b/cumulative-905-compatibility/probe-r2/catalogue_only/include",
+          "-I/workspace/scratch/e6cc12d4008b/m5-dynamic/native/include",
+          "/workspace/scratch/e6cc12d4008b/m5-dynamic/native/tests/test_paint_fill_planner.cpp",
+          "-o",
+          "/workspace/scratch/e6cc12d4008b/cumulative-905-compatibility/fill-before/catalogue_only"
+        ],
+        "compile_exit": 0,
+        "compile_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "expected_exit": -6,
+        "run_exit": -6,
+        "run_log": "catalogue_only: /workspace/scratch/e6cc12d4008b/m5-dynamic/native/tests/test_paint_fill_planner.cpp:31: int main(): Assertion `candidate.outcome == Outcome::accepted' failed.\n",
+        "run_log_sha256": "58d93e7ac302224e0d9d368bc89929845b743c3bb7804b4355365e17a5d653fa",
+        "runtime_assertions": "FAIL",
+        "variant": "catalogue_only"
+      },
+      {
+        "binary_sha256": "35cb181df27854ebdfaacaa3028d411c3cc1ec523bc4f1677d9e1b4e882cf44a",
+        "compile_command": [
+          "/usr/bin/g++",
+          "-std=c++20",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-I/workspace/scratch/e6cc12d4008b/cumulative-905-compatibility/probe-r2/catalogue_and_capabilities/include",
+          "-I/workspace/scratch/e6cc12d4008b/m5-dynamic/native/include",
+          "/workspace/scratch/e6cc12d4008b/m5-dynamic/native/tests/test_paint_fill_planner.cpp",
+          "-o",
+          "/workspace/scratch/e6cc12d4008b/cumulative-905-compatibility/fill-before/catalogue_and_capabilities"
+        ],
+        "compile_exit": 0,
+        "compile_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "expected_exit": -6,
+        "run_exit": -6,
+        "run_log": "catalogue_and_capabilities: /workspace/scratch/e6cc12d4008b/m5-dynamic/native/tests/test_paint_fill_planner.cpp:31: int main(): Assertion `candidate.outcome == Outcome::accepted' failed.\n",
+        "run_log_sha256": "f9e744cf4b83868626c5f0184b49797c2300d94da91b0ea772cf65e96e8d3a82",
+        "runtime_assertions": "FAIL",
+        "variant": "catalogue_and_capabilities"
+      }
+    ]
+  },
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "original_assertions_unchanged_and_enabled": true,
+  "patch": "diff --git a/Makefile b/Makefile\nindex 74d082a9..0405c7f8 100644\n--- a/Makefile\n+++ b/Makefile\n@@ -665,7 +665,7 @@ worldgen-test: gentek-showcases-test\n worldgen-sanitize: gentek-showcases-sanitize\n \n # SCRIPT-HOTPATH-001: isolated pure-C++ kernel qualification (no Godot required).\n-$(BUILD_DIR)/test_paint_fill_planner: native/tests/test_paint_fill_planner.cpp native/include/cybersand/paint_fill_planner.hpp | $(BUILD_DIR)\n+$(BUILD_DIR)/test_paint_fill_planner: native/tests/test_paint_fill_planner.cpp native/include/cybersand/paint_fill_planner.hpp native/include/cybersand/material.hpp | $(BUILD_DIR)\n \t$(CXX) $(COMMON_FLAGS) -O2 -g -Werror $< -o $@\n \n .PHONY: script-hotpath-native-test\ndiff --git a/native/include/cybersand/paint_fill_planner.hpp b/native/include/cybersand/paint_fill_planner.hpp\nindex 64fd795d..4aeddcdd 100644\n--- a/native/include/cybersand/paint_fill_planner.hpp\n+++ b/native/include/cybersand/paint_fill_planner.hpp\n@@ -2,6 +2,8 @@\n \n // SCRIPT-HOTPATH-001: pure, value-only connected-component planner.\n // No Godot API, World access, threads, rendering, or mutable live state.\n+#include \"cybersand/material.hpp\"\n+\n #include <algorithm>\n #include <cstddef>\n #include <cstdint>\n@@ -11,7 +13,7 @@ namespace cybersand::paint_fill {\n \n constexpr std::int64_t kMaxSampleCells = 262144;\n constexpr std::int32_t kMaxExtent = 2048;\n-constexpr std::int32_t kMaxMaterialId = 131;\n+constexpr std::int32_t kMaxMaterialId = static_cast<std::int32_t>(kLastMaterial);\n \n enum class Outcome {\n     accepted,\n@@ -87,7 +89,8 @@ inline Plan plan(\n         return refuse(Outcome::seed_outside);\n     // Match the script's all-sample validation before exploring the seed component.\n     for (std::size_t i = 0; i < material_count; ++i)\n-        if (materials[i] < 0 || materials[i] > kMaxMaterialId || materials[i] == 10)\n+        if (materials[i] < 0 || materials[i] > kMaxMaterialId ||\n+            !valid_material(static_cast<std::uint16_t>(materials[i])))\n             return refuse(Outcome::invalid_material);\n \n     const std::int32_t local_x = seed_x - origin_x;\n",
+  "schema": "cybersand.m5.catalogue-fill-bound-correction.v1",
+  "scope": "Existing132 ID domain unchanged; declared198 overlay authoring interface repaired; no catalogue, biology, liquid-law, save-schema, canvas or production-capacity adoption",
+  "source_identity_note": "After source field records pre-patch Git checkpoint; the actual executed planner is bound by its SHA256 and this exact uncommitted patch before publication."
+}

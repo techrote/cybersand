@@ -1,0 +1,79 @@
+{
+  "schema": "cybersand.m5.stress-aggregate-storage-replay.v1",
+  "timestamp_utc": "2026-12-05T15:32:13.002194+00:00",
+  "scope": "Post-hoc storage/reduction replay; no new engine execution, hosted campaign or physical acceptance claimed",
+  "engine_execution_source": "6b7c367b25e4a70fa45dbcc9144ff94f3eb8e9f9",
+  "engine_execution_tree": "0283337e0c6e47c8dabaacf2076f0e3418da8988",
+  "engine_execution_qualification": "EXPLORATORY_LOCAL",
+  "orchestration_base": "0a4870d8aaa3e31ace58581d02cbd3f2b5177332",
+  "changed_orchestration_files": {
+    "tools/objectshard_m5/synthesis_qualification/stress_evidence.py": "92350983ba831c70f370af75e0f9bdda9e41d9cc00d1b585e769818357247ff6",
+    "tools/objectshard_m5/synthesis_qualification/test_stress_evidence.py": "970b346f050e3df4161b6811f0ff27d53d29d6da88989ff317023b0c1f81cc70",
+    "tools/objectshard_m5/synthesis_qualification/build_and_run.py": "57ff423a4272d357708b5b15741f9146e124188e165d23f601049c5ff4bf480f",
+    "tools/objectshard_m5/synthesis_qualification/package_windows.py": "2f00af136c0e065967cc85ac24e9d3bf948b3a15dee3762ab3c34cc3b3692370"
+  },
+  "complete_terminal_reconstructed_exactly": true,
+  "independent_reduction_exact": true,
+  "adverse_controls": 20,
+  "checks": 1022,
+  "native_intervals": 171,
+  "independent_snapshots": 736,
+  "original405_new_comparison_identities": 0,
+  "raw_log_bytes": 89457035,
+  "raw_log_sha256": "5d829901d840a067a27f5446fcc09c050f8367026c38cd9eb9164a4d284d101d",
+  "terminal_bytes": 89456780,
+  "bounded_report_bytes": 1204,
+  "full_independent_reduction_retained": true,
+  "relocated_package_byte_identity": true,
+  "referenced_files": {
+    "terminal": {
+      "file": "test_object_shard_m5_recut_continuing_stress.terminal.json",
+      "bytes": 89456780,
+      "sha256": "ea1180a25c0946b3cf623c71329115102a130ea41be8f716fd5055cc827a2b63"
+    },
+    "log": {
+      "file": "test_object_shard_m5_recut_continuing_stress.log",
+      "bytes": 89457035,
+      "sha256": "5d829901d840a067a27f5446fcc09c050f8367026c38cd9eb9164a4d284d101d"
+    },
+    "independent_reduction": {
+      "file": "test_object_shard_m5_recut_continuing_stress.independent-reduction.json",
+      "bytes": 6507,
+      "sha256": "fc5a02169b5056aec5d4f8a38c5faa080ebe80546e7e8a5c3b26cf76505a3e9a"
+    }
+  },
+  "consumer_source_sha256": {
+    "tools/objectshard_m5/synthesis_qualification/build_and_run.py": "57ff423a4272d357708b5b15741f9146e124188e165d23f601049c5ff4bf480f",
+    "tools/objectshard_m5/synthesis_qualification/package_windows.py": "2f00af136c0e065967cc85ac24e9d3bf948b3a15dee3762ab3c34cc3b3692370",
+    "tools/objectshard_m5/synthesis_qualification/review_package_artifact.py": "4c2c193bc3d09c46539a6cc175ea994891ec117d71f2b3446ebd0ea737a5f6e4",
+    "tools/objectshard_m5/synthesis_qualification/graphical_lab.py": "8d55824f20b389d8b7868b44d2f6156299c55629bba36dc3227d840c2ddf4f84",
+    "tools/objectshard_m5/synthesis_qualification/graphical_gallery.py": "b1df7bd0d33fafbeef437b8ceaa78243ed083541044ea943c07f8855d3193ab2",
+    "tools/objectshard_m5/synthesis_qualification/original_motion_campaign.py": "fbcddf272076f28cc7ba3b430e534cb7d50b84d16ce8a8459cc2e0d350232fd9",
+    "tools/objectshard_m5/synthesis_qualification/original_native_campaign.py": "e6aa571cb6473acc1131cf3e0a4c67a4a93e92c86eb352b48166cd9c677ddb28",
+    "tools/objectshard_m5/synthesis_qualification/original_compact_rest_campaign.py": "e8acebe96db2af039b70aa072160251286d6d8a61b487efda6fa40f2f5f97ef2",
+    "tools/objectshard_m5/synthesis_qualification/matched_performance.py": "f1ff7618cf201555d0e2441c767453e4f16e42c2473595a1be20469876b9502c",
+    ".github/workflows/objectshard-m5-synthesis.yml": "2457a58978caa865a305ac2d1994ab3240cf50cd046032ea3e295def8af6274a",
+    ".github/workflows/objectshard-m5-renaissance.yml": "673c4818dca6ffff7d276a6650c452d563b118172a982af5e99684e4b9b478d7",
+    ".github/workflows/objectshard-m5-renaissance-002.yml": "99cd9f642604682da3583254117aec94dc562ad461c99664cc43e031eaaf21fc",
+    ".github/workflows/objectshard-m5-renaissance-readback.yml": "c782baad06023ec1440a3a807aa459ed59354fa523de70f6942651416e34465c"
+  },
+  "consumer_review": {
+    "scientific_and_graphical_readers": "Only consume top-level exact source, tree, platform, ok and runtime fields; no stress records accessed",
+    "historical_readback": "Preserves historical failed campaign disposition; inspects separately retained native-wake log",
+    "performance": "Does not consume the campaign report; authenticates native source and runtime independently",
+    "package": "Copies all3 unchanged referenced files beside hosted-qualification.json before archive inventory; existing legacy input requires no extra files",
+    "artifact_review": "Validates full archive inventory including referenced evidence; no nested stress report assumption"
+  },
+  "seconds": 104.78024682700197,
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "current_hosted_campaign_modified": false,
+  "actual_windows_packaging": "NOT_RUN for this optional orchestration follow-up",
+  "focused_unit_tests": {
+    "command": "python -m unittest -v test_stress_evidence test_package_scientific_evidence",
+    "tests": 13,
+    "status": "PASS",
+    "log_sha256": "c30d809e5a84be99f78d0665c8dc9fa95db308eb014cf612dbbc1f7be17558ba"
+  },
+  "optional_followup_adoption": "PRINCIPAL_REVIEW_PENDING",
+  "aggregate_scope": "Only successful independently reduced continuing stress; historical programmes and failed stress remain inline"
+}

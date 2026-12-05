@@ -1,0 +1,590 @@
+name: ObjectShard M5 recovery 003 qualification
+on:
+  push:
+    branches: [renaissance/objectshard-m5-destruction-002]
+    paths:
+      - Makefile
+      - 'godot/tests/fixtures/**'
+      - 'native/**'
+      - 'godot/native_extension/**'
+      - 'godot/scripts/**'
+      - 'godot/object_shard_m5_synthesis.tscn'
+      - 'godot/object_shard_m5_destruction.tscn'
+      - 'godot/tests/test_object_shard*.gd'
+      - 'tools/objectshard_m5/**'
+      - '.github/workflows/objectshard-m5-renaissance-002.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: objectshard-m5-renaissance-002-${{ github.run_id }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+  LLVM_MINGW_URL: https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz
+  LLVM_MINGW_SHA256: cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65
+jobs:
+  native-linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        mode: [normal, sanitizer]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Record visible resources before qualification
+        run: python tools/objectshard_m5/synthesis_qualification/resource_telemetry.py --role "${{ github.job }}" --phase intake --output build/m5-synthesis/resource-telemetry.jsonl
+      - name: Execute original controls, actual Coordinator and shared-World motion scheduling
+        run: |
+          python3 docs/audits/objectshard-m5-destruction-renaissance-002/restore_local_ancestry.py \
+            docs/audits/objectshard-m5-renaissance-recovery-003/integrated-local-ancestry.json \
+            --repository . > build/m5-synthesis/recovered-ancestry-verification.json
+          python3 tools/objectshard_m5/synthesis_qualification/build_and_run.py native \
+            --mode "${{ matrix.mode }}" --compiler g++-13 \
+            --output "build/m5-synthesis/native-${{ matrix.mode }}"
+      - name: Record visible resources after qualification
+        if: always()
+        run: python tools/objectshard_m5/synthesis_qualification/resource_telemetry.py --role "${{ github.job }}" --phase final --output build/m5-synthesis/resource-telemetry.jsonl
+      - name: Retain original native evidence including failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: m5-renaissance-native-${{ matrix.mode }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/m5-synthesis/
+            !build/m5-synthesis/windows-evaluator/**
+          retention-days: 90
+          if-no-files-found: error
+  native-msvc:
+    runs-on: windows-2022
+    timeout-minutes: 90
+    steps:
+      - name: Preserve exact source paths and line endings
+        run: |
+          git config --global core.longpaths true
+          git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Record visible resources before qualification
+        run: python tools/objectshard_m5/synthesis_qualification/resource_telemetry.py --role "${{ github.job }}" --phase intake --output build/m5-synthesis/resource-telemetry.jsonl
+      - name: Execute nine ordinary ObjectShard tests, original controls and native debris with MSVC
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          python docs/audits/objectshard-m5-destruction-renaissance-002/restore_local_ancestry.py docs/audits/objectshard-m5-renaissance-recovery-003/integrated-local-ancestry.json --repository . | Out-File -Encoding utf8 build/m5-synthesis/recovered-ancestry-verification.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $vs = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (-not $vs) { throw 'MSVC not located' }
+          $vcvars = Join-Path $vs 'VC\Auxiliary\Build\vcvars64.bat'
+          $command = 'call "' + $vcvars + '" && python tools/objectshard_m5/synthesis_qualification/build_and_run.py native --mode msvc --output build/m5-synthesis/native-msvc'
+          & cmd.exe /d /c $command
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Record visible resources after qualification
+        if: always()
+        run: python tools/objectshard_m5/synthesis_qualification/resource_telemetry.py --role "${{ github.job }}" --phase final --output build/m5-synthesis/resource-telemetry.jsonl
+      - name: Retain compiler lifetime and original MSVC execution evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: m5-renaissance-native-msvc-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/m5-synthesis/
+            !build/m5-synthesis/windows-evaluator/**
+          retention-days: 90
+          if-no-files-found: error
+  linux-engine:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve exact source line endings
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Record visible resources before qualification
+        run: python tools/objectshard_m5/synthesis_qualification/resource_telemetry.py --role "${{ github.job }}" --phase intake --output build/m5-synthesis/resource-telemetry.jsonl
+      - name: Prepare pinned native dependencies
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/scons"
+          "$RUNNER_TEMP/scons/bin/python" -m pip install --require-hashes -r tools/requirements-build.txt
+          git init "$RUNNER_TEMP/godot-cpp"
+          git -C "$RUNNER_TEMP/godot-cpp" remote add origin https://github.com/godotengine/godot-cpp.git
+          git -C "$RUNNER_TEMP/godot-cpp" fetch --depth=1 origin "$GODOT_CPP_COMMIT"
+          git -C "$RUNNER_TEMP/godot-cpp" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/godot-cpp" rev-parse HEAD)" = "$GODOT_CPP_COMMIT"
+      - name: Build the exact Linux native extension
+        env:
+          GODOT_CPP_ROOT: ${{ runner.temp }}/godot-cpp
+          SCONS_PYTHON: ${{ runner.temp }}/scons/bin/python
+          SCONS_JOBS: '2'
+          CYBERSAND_REAL_CXX: /usr/bin/g++-13
+          LINUX_CXX: /usr/bin/g++-13
+        run: |
+          python3 tools/objectshard_m5/synthesis_qualification/build_and_run.py build \
+            --platform linux --output build/m5-synthesis/linux-native
+      - name: Materialize selected Rapier and acquire the pinned engine
+        run: |
+          set -euo pipefail
+          python3 tools/ci/materialize_lfs.py --expected-source "$GITHUB_SHA" --output build/m5-synthesis/linux-lfs \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so \
+            --include godot/tools/gentek_reciprocal
+          chmod +x godot/tools/gentek_reciprocal
+          curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/godot.zip" \
+            'https://downloads.godotengine.org/?flavor=stable&platform=linux.64&slug=linux.x86_64.zip&version=4.7'
+      - name: Execute actual-engine synthesis and separately scoped compact-mechanics controls
+        run: |
+          python3 tools/objectshard_m5/synthesis_qualification/build_and_run.py engine --accepted-foundation \
+            --platform linux --godot-archive "$RUNNER_TEMP/godot.zip" \
+            --native-manifest build/m5-synthesis/linux-native/native-candidate.json \
+            --test test_object_shard_m5_synthesis.gd=M5_SYNTHESIS_RESULT \
+            --test test_object_shard_m5_presentation_observation.gd=M5_PRESENTATION_OBSERVATION_RESULT \
+            --test test_object_shard_m5_fast_return.gd=M5_FAST_RETURN_RESULT \
+            --test test_object_shard_m5_prepare_custody.gd=M5_PREPARE_CUSTODY_RESULT \
+            --test test_object_shard_m5_dynamic_destruction.gd=M5_DYNAMIC_DESTRUCTION_RESULT \
+            --test test_object_shard_m5_dynamic_native_boundary.gd=M5_DYNAMIC_NATIVE_BOUNDARY_RESULT \
+            --test test_object_shard_m5_compact_envelope.gd=M5_COMPACT_ENVELOPE_RESULT \
+            --test test_object_shard_m5_compact_envelope_reuse.gd=M5_COMPACT_ENVELOPE_REUSE_RESULT \
+            --test test_object_shard_m5_receipt_isolation.gd=M5_RECEIPT_ISOLATION_RESULT \
+            --test test_object_shard_m5_interval_frontier.gd=M5_INTERVAL_FRONTIER_RESULT \
+            --test test_object_shard_m5_sync_snapshot.gd=M5_SYNC_SNAPSHOT_RESULT \
+            --test test_object_shard_m5_compact_recut.gd=M5_COMPACT_RECUT_RESULT \
+            --test test_object_shard_m5_compact_step_budget.gd=M5_COMPACT_STEP_BUDGET_RESULT \
+            --test test_object_shard_m5_compact_ui_cancel.gd=M5_RENAISSANCE_COMPACT_UI_CANCEL_RESULT \
+            --test test_object_shard_m5_recut_retirement_reuse.gd=M5_RECUT_RETIREMENT_REUSE_RESULT \
+            --test test_object_shard_m5_recut_continuing_stress.gd=M5_RECUT_CONTINUING_STRESS_RESULT \
+            --test test_object_shard_m5_graphical_lifecycle.gd=M5_RENAISSANCE_GRAPHICAL_LIFECYCLE_RESULT \
+            --test test_object_shard_m5_navigation_retirement.gd=M5_RENAISSANCE_NAVIGATION_RETIREMENT_RESULT \
+            --test test_object_shard_m5_original_cover_followup.gd=M5_ORIGINAL_COVER_FOLLOWUP_RESULT \
+            --test test_object_shard_m5_compact_ui.gd=M5_RENAISSANCE_COMPACT_UI_RESULT \
+            --test test_object_shard_m5_compact_ui_pump.gd=M5_RENAISSANCE_COMPACT_UI_PUMP_RESULT \
+            --test test_object_shard_m5_recut_gallery.gd=M5_RENAISSANCE_RECUT_GALLERY_RESULT \
+            --test test_object_shard_m5_scene_gallery.gd=M5_RENAISSANCE_GALLERY_RESULT \
+            --test test_object_shard_m5_renaissance_native.gd=M5_RENAISSANCE_NATIVE \
+            --test test_object_shard_m5_micro_roster.gd=M5_RENAISSANCE_COMPACT_RESULT \
+            --test test_object_shard_m5_micro_reuse.gd=M5_RENAISSANCE_REUSE_RESULT \
+            --test test_object_shard_m5_micro_contacts.gd=M5_RENAISSANCE_CONTACT_RESULT \
+            --test test_object_shard_m5_common_renaissance.gd=M5_RENAISSANCE_COMMON_RESULT \
+            --test test_object_shard_m5_native_wake.gd=M5_RENAISSANCE_NATIVE_WAKE \
+            --test test_object_shard_m5_native_material_chemistry.gd=M5_RENAISSANCE_NATIVE_CHEMISTRY \
+            --test test_object_shard_m5_continuing_mixed.gd=M5_RENAISSANCE_MIXED_RESULT \
+            --test test_object_shard_m5_compact_cost_scopes.gd=M5_RENAISSANCE_COMPACT_COST_RESULT \
+            --test test_object_shard_m5_native_population_4096.gd=M5_RENAISSANCE_NATIVE_4096 \
+            --test test_object_shard_m5_native_contact_support.gd=M5_RENAISSANCE_NATIVE_CONTACT \
+            --test test_object_shard_m5_transition_queue.gd=M5_RENAISSANCE_BATCH_RESULT \
+            --test test_object_shard_m5_pending_motion.gd=M5_PENDING_NATIVE_MOTION_RESULT \
+            --test test_object_shard_m5_cut_geometry_boundaries.gd=M5_RENAISSANCE_CUT_GEOMETRY_RESULT \
+            --test test_object_shard_m5_destruction_tools.gd=M5_RENAISSANCE_TOOLS_RESULT \
+            --test test_object_shard_m5_native_authoring.gd=M5_RENAISSANCE_NATIVE_AUTHORING_RESULT \
+            --test test_object_shard_m5_matched_contacts.gd=M5_RENAISSANCE_MATCHED_CONTACTS_RESULT \
+            --test test_object_shard_m5_representation_policy.gd=M5_RENAISSANCE_POLICY_RESULT \
+            --test test_object_shard_m5_brick_crumble.gd=M5_RENAISSANCE_CRUMBLE_RESULT \
+            --test test_object_shard_m5_original_input_refusal.gd=M5_RENAISSANCE_ORIGINAL_INPUT_REFUSAL \
+            --test test_object_shard_m5_lifecycle.gd=M5_SYNTHESIS_LIFECYCLE \
+            --test test_object_shard_m5_translating.gd=M5_SYNTHESIS_TRANSLATING \
+            --test test_object_shard_m5_micro_material.gd=M5_MICRO_MATERIAL_RESULT \
+            --test test_object_shard_m5_micro_inherited_motion.gd=M5_MICRO_INHERITANCE_RESULT \
+            --test test_object_shard_m5_micro_lifecycle.gd=M5_MICRO_LIFECYCLE_RESULT \
+            --test test_object_shard_m5_micro_exact_geometry.gd=M5_MICRO_EXACT_GEOMETRY_RESULT \
+            --test test_object_shard_m5_micro_foreign_reset.gd=M5_MICRO_FOREIGN_RESET_RESULT \
+            --test test_object_shard_m5_partial_native_credit.gd=M5_PARTIAL_NATIVE_CREDIT_RESULT \
+            --test test_object_shard_m5_material_eligibility.gd=M5_MATERIAL_ELIGIBILITY_RESULT \
+            --test test_object_shard_m5_acid_severance.gd=M5_ACID_SEVERANCE_RESULT \
+            --test test_object_shard_m5_terrain_capacity.gd=M5_TERRAIN_CAPACITY_RESULT \
+            --test test_object_shard_m5_common_subset.gd=M5_COMMON_SUBSET_RESULT \
+            --test test_object_shard_m5_cost_scopes.gd=M5_COST_SCOPES_RESULT \
+            --test test_object_shard_m5_native_population.gd=M5_SYNTHESIS_NATIVE_POPULATION \
+            --test test_object_shard_m5_bounded.gd=M5_SYNTHESIS_BOUNDED \
+            --test test_object_shard_m5_disabled.gd=M5_SYNTHESIS_DISABLED \
+            --test test_object_shard_owned_session.gd=OBJECT_SHARD_OWNED_SESSION \
+            --test test_object_shard_owned_lifecycle.gd=OBJECT_SHARD_OWNED_LIFECYCLE \
+            --test test_object_shard_native_cancellation.gd=OBJECT_SHARD_NATIVE_CANCELLATION \
+            --test test_native_mechanical_interval.gd=NATIVE_MECHANICAL_INTERVAL \
+            --test test_object_shard_microfragment_same_space.gd=M5_MICRO_SAME_SPACE_CONTROL \
+            --test test_object_shard_microfragment_raw_physics.gd=M5_MICRO_RAW_PHYSICS_CONTROL \
+            --scene object_shard_m5_synthesis.tscn=M5_SYNTHESIS_LAB_RESULT \
+            --scene object_shard_m5_destruction.tscn=M5_RENAISSANCE_LAB_RESULT \
+            --output build/m5-synthesis/linux-engine
+      - name: Record original moving comparisons including adverse trajectories
+        run: |
+          python tools/objectshard_m5/synthesis_qualification/original_motion_campaign.py \
+            --godot-archive "$RUNNER_TEMP/godot.zip" \
+            --qualification build/m5-synthesis/linux-engine/engine-campaign.json \
+            --native-manifest build/m5-synthesis/linux-native/native-candidate.json \
+            --output build/m5-synthesis/linux-original-motion
+      - name: Record all admitted original native comparisons including protected overlap
+        run: |
+          python tools/objectshard_m5/synthesis_qualification/original_native_campaign.py \
+            --godot-archive "$RUNNER_TEMP/godot.zip" \
+            --qualification build/m5-synthesis/linux-engine/engine-campaign.json \
+            --native-manifest build/m5-synthesis/linux-native/native-candidate.json \
+            --output build/m5-synthesis/linux-original-native
+      - name: Record recovered all65 compact admission census and fixed15 original rest pairs
+        run: |
+          python tools/objectshard_m5/synthesis_qualification/original_compact_rest_campaign.py \
+            --godot-archive "$RUNNER_TEMP/godot.zip" \
+            --qualification build/m5-synthesis/linux-engine/engine-campaign.json \
+            --native-manifest build/m5-synthesis/linux-native/native-candidate.json \
+            --output build/m5-synthesis/linux-original-compact-rest
+      - name: Acquire authenticated executed M5 reference
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: m5-renaissance-linux-engine-47485245231-1
+          run-id: 47485245231
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/m5-reference
+      - name: Execute matched predecessor and successor performance
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/m5-baseline" caee385d5dc09e1f193d3db97b12d32a08be118b
+          python - <<'PYTHON'
+          from pathlib import Path
+          import os, shutil
+          target = Path(os.environ['RUNNER_TEMP']) / 'm5-baseline'
+          for relative in ['godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so', 'godot/tools/gentek_reciprocal']:
+              shutil.copy2(relative, target / relative)
+          PYTHON
+          python tools/objectshard_m5/synthesis_qualification/matched_performance.py \
+            --platform linux --godot-archive "$RUNNER_TEMP/godot.zip" \
+            --baseline-root "$RUNNER_TEMP/m5-baseline" \
+            --baseline-native-manifest "$RUNNER_TEMP/m5-reference/linux-native/native-candidate.json" \
+            --candidate-native-manifest build/m5-synthesis/linux-native/native-candidate.json \
+            --workers 1,2,4,6 --repeats 3 --output build/m5-synthesis/linux-matched
+      - name: Review the qualified experimental laboratory through the real graphical renderer
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri libglx-mesa0
+          python3 tools/objectshard_m5/synthesis_qualification/graphical_lab.py \
+            --godot-archive "$RUNNER_TEMP/godot.zip" \
+            --qualification build/m5-synthesis/linux-engine/engine-campaign.json \
+            --output build/m5-synthesis/linux-graphical
+          xvfb-run -a -s '-screen 0 1920x1080x24' python3 tools/objectshard_m5/synthesis_qualification/graphical_gallery.py \
+            --live-timing --recut-gallery --cancel-ui --lifecycle-ui \
+            --godot-archive "$RUNNER_TEMP/godot.zip" \
+            --qualification build/m5-synthesis/linux-engine/engine-campaign.json \
+            --output build/m5-synthesis/linux-gallery
+      - name: Record visible resources after qualification
+        if: always()
+        run: python tools/objectshard_m5/synthesis_qualification/resource_telemetry.py --role "${{ github.job }}" --phase final --output build/m5-synthesis/resource-telemetry.jsonl
+      - name: Preserve Linux source build and actual-engine receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: m5-renaissance-linux-engine-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/m5-synthesis/
+            !build/m5-synthesis/windows-evaluator/**
+          retention-days: 90
+          if-no-files-found: error
+
+  windows-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve exact source line endings
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Record visible resources before qualification
+        run: python tools/objectshard_m5/synthesis_qualification/resource_telemetry.py --role "${{ github.job }}" --phase intake --output build/m5-synthesis/resource-telemetry.jsonl
+      - name: Prepare pinned native dependencies and Windows cross compiler
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/scons"
+          "$RUNNER_TEMP/scons/bin/python" -m pip install --require-hashes -r tools/requirements-build.txt
+          git init "$RUNNER_TEMP/godot-cpp"
+          git -C "$RUNNER_TEMP/godot-cpp" remote add origin https://github.com/godotengine/godot-cpp.git
+          git -C "$RUNNER_TEMP/godot-cpp" fetch --depth=1 origin "$GODOT_CPP_COMMIT"
+          git -C "$RUNNER_TEMP/godot-cpp" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/godot-cpp" rev-parse HEAD)" = "$GODOT_CPP_COMMIT"
+          curl --fail --location --retry 3 --max-time 600 --output "$RUNNER_TEMP/llvm-mingw.tar.xz" "$LLVM_MINGW_URL"
+          echo "$LLVM_MINGW_SHA256  $RUNNER_TEMP/llvm-mingw.tar.xz" | sha256sum --check --strict
+          mkdir "$RUNNER_TEMP/llvm-mingw"
+          tar -xJf "$RUNNER_TEMP/llvm-mingw.tar.xz" -C "$RUNNER_TEMP/llvm-mingw" --strip-components=1
+          if test ! -e "$RUNNER_TEMP/llvm-mingw/bin/x86_64-w64-mingw32-gcc-ar"; then
+            ln -s llvm-ar "$RUNNER_TEMP/llvm-mingw/bin/x86_64-w64-mingw32-gcc-ar"
+          fi
+      - name: Build source-matched Windows native candidate
+        env:
+          GODOT_CPP_ROOT: ${{ runner.temp }}/godot-cpp
+          SCONS_PYTHON: ${{ runner.temp }}/scons/bin/python
+          SCONS_JOBS: '2'
+          LLVM_MINGW_ROOT: ${{ runner.temp }}/llvm-mingw
+          WINDOWS_CXX: ${{ runner.temp }}/llvm-mingw/bin/x86_64-w64-mingw32-g++
+        run: |
+          python3 tools/objectshard_m5/synthesis_qualification/build_and_run.py build \
+            --platform windows --output build/m5-synthesis/windows-native
+      - name: Preserve cross-build resource observations
+        if: always()
+        run: |
+          mkdir -p build/m5-synthesis/windows-native
+          cp build/m5-synthesis/resource-telemetry.jsonl build/m5-synthesis/windows-native/resource-telemetry.jsonl
+          python tools/objectshard_m5/synthesis_qualification/resource_telemetry.py --role "${{ github.job }}" --phase final --output build/m5-synthesis/windows-native/resource-telemetry.jsonl
+      - name: Preserve exact Windows candidate and original build custody
+        id: upload
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: m5-renaissance-windows-native-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/m5-synthesis/windows-native/
+          retention-days: 90
+          if-no-files-found: error
+
+  windows-engine:
+    needs: [windows-build]
+    runs-on: windows-2022
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve exact source paths and line endings
+        run: |
+          git config --global core.longpaths true
+          git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Record visible resources before qualification
+        run: python tools/objectshard_m5/synthesis_qualification/resource_telemetry.py --role "${{ github.job }}" --phase intake --output build/m5-synthesis/resource-telemetry.jsonl
+      - name: Download exact same-run Windows source build
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.windows-build.outputs.artifact_id }}
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
+          merge-multiple: true
+          path: build/m5-synthesis/windows-native
+      - name: Materialize selected Windows Rapier and acquire the pinned engine
+        run: |
+          set -euo pipefail
+          python tools/ci/materialize_lfs.py --expected-source "$GITHUB_SHA" --output build/m5-synthesis/windows-lfs \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll \
+            --include godot/tools/gentek_reciprocal.exe
+          curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/godot.zip" \
+            https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+      - name: Independently verify source custody and execute actual Windows Godot
+        run: |
+          python tools/objectshard_m5/synthesis_qualification/build_and_run.py engine --accepted-foundation \
+            --platform windows --godot-archive "$RUNNER_TEMP/godot.zip" \
+            --native-manifest build/m5-synthesis/windows-native/native-candidate.json \
+            --test test_object_shard_m5_synthesis.gd=M5_SYNTHESIS_RESULT \
+            --test test_object_shard_m5_presentation_observation.gd=M5_PRESENTATION_OBSERVATION_RESULT \
+            --test test_object_shard_m5_fast_return.gd=M5_FAST_RETURN_RESULT \
+            --test test_object_shard_m5_prepare_custody.gd=M5_PREPARE_CUSTODY_RESULT \
+            --test test_object_shard_m5_dynamic_destruction.gd=M5_DYNAMIC_DESTRUCTION_RESULT \
+            --test test_object_shard_m5_dynamic_native_boundary.gd=M5_DYNAMIC_NATIVE_BOUNDARY_RESULT \
+            --test test_object_shard_m5_compact_envelope.gd=M5_COMPACT_ENVELOPE_RESULT \
+            --test test_object_shard_m5_compact_envelope_reuse.gd=M5_COMPACT_ENVELOPE_REUSE_RESULT \
+            --test test_object_shard_m5_receipt_isolation.gd=M5_RECEIPT_ISOLATION_RESULT \
+            --test test_object_shard_m5_interval_frontier.gd=M5_INTERVAL_FRONTIER_RESULT \
+            --test test_object_shard_m5_sync_snapshot.gd=M5_SYNC_SNAPSHOT_RESULT \
+            --test test_object_shard_m5_compact_recut.gd=M5_COMPACT_RECUT_RESULT \
+            --test test_object_shard_m5_compact_step_budget.gd=M5_COMPACT_STEP_BUDGET_RESULT \
+            --test test_object_shard_m5_compact_ui_cancel.gd=M5_RENAISSANCE_COMPACT_UI_CANCEL_RESULT \
+            --test test_object_shard_m5_recut_retirement_reuse.gd=M5_RECUT_RETIREMENT_REUSE_RESULT \
+            --test test_object_shard_m5_recut_continuing_stress.gd=M5_RECUT_CONTINUING_STRESS_RESULT \
+            --test test_object_shard_m5_graphical_lifecycle.gd=M5_RENAISSANCE_GRAPHICAL_LIFECYCLE_RESULT \
+            --test test_object_shard_m5_navigation_retirement.gd=M5_RENAISSANCE_NAVIGATION_RETIREMENT_RESULT \
+            --test test_object_shard_m5_original_cover_followup.gd=M5_ORIGINAL_COVER_FOLLOWUP_RESULT \
+            --test test_object_shard_m5_compact_ui.gd=M5_RENAISSANCE_COMPACT_UI_RESULT \
+            --test test_object_shard_m5_compact_ui_pump.gd=M5_RENAISSANCE_COMPACT_UI_PUMP_RESULT \
+            --test test_object_shard_m5_recut_gallery.gd=M5_RENAISSANCE_RECUT_GALLERY_RESULT \
+            --test test_object_shard_m5_scene_gallery.gd=M5_RENAISSANCE_GALLERY_RESULT \
+            --test test_object_shard_m5_renaissance_native.gd=M5_RENAISSANCE_NATIVE \
+            --test test_object_shard_m5_micro_roster.gd=M5_RENAISSANCE_COMPACT_RESULT \
+            --test test_object_shard_m5_micro_reuse.gd=M5_RENAISSANCE_REUSE_RESULT \
+            --test test_object_shard_m5_micro_contacts.gd=M5_RENAISSANCE_CONTACT_RESULT \
+            --test test_object_shard_m5_common_renaissance.gd=M5_RENAISSANCE_COMMON_RESULT \
+            --test test_object_shard_m5_native_wake.gd=M5_RENAISSANCE_NATIVE_WAKE \
+            --test test_object_shard_m5_native_material_chemistry.gd=M5_RENAISSANCE_NATIVE_CHEMISTRY \
+            --test test_object_shard_m5_continuing_mixed.gd=M5_RENAISSANCE_MIXED_RESULT \
+            --test test_object_shard_m5_compact_cost_scopes.gd=M5_RENAISSANCE_COMPACT_COST_RESULT \
+            --test test_object_shard_m5_native_population_4096.gd=M5_RENAISSANCE_NATIVE_4096 \
+            --test test_object_shard_m5_native_contact_support.gd=M5_RENAISSANCE_NATIVE_CONTACT \
+            --test test_object_shard_m5_transition_queue.gd=M5_RENAISSANCE_BATCH_RESULT \
+            --test test_object_shard_m5_pending_motion.gd=M5_PENDING_NATIVE_MOTION_RESULT \
+            --test test_object_shard_m5_cut_geometry_boundaries.gd=M5_RENAISSANCE_CUT_GEOMETRY_RESULT \
+            --test test_object_shard_m5_destruction_tools.gd=M5_RENAISSANCE_TOOLS_RESULT \
+            --test test_object_shard_m5_native_authoring.gd=M5_RENAISSANCE_NATIVE_AUTHORING_RESULT \
+            --test test_object_shard_m5_matched_contacts.gd=M5_RENAISSANCE_MATCHED_CONTACTS_RESULT \
+            --test test_object_shard_m5_representation_policy.gd=M5_RENAISSANCE_POLICY_RESULT \
+            --test test_object_shard_m5_brick_crumble.gd=M5_RENAISSANCE_CRUMBLE_RESULT \
+            --test test_object_shard_m5_original_input_refusal.gd=M5_RENAISSANCE_ORIGINAL_INPUT_REFUSAL \
+            --test test_object_shard_m5_lifecycle.gd=M5_SYNTHESIS_LIFECYCLE \
+            --test test_object_shard_m5_translating.gd=M5_SYNTHESIS_TRANSLATING \
+            --test test_object_shard_m5_micro_material.gd=M5_MICRO_MATERIAL_RESULT \
+            --test test_object_shard_m5_micro_inherited_motion.gd=M5_MICRO_INHERITANCE_RESULT \
+            --test test_object_shard_m5_micro_lifecycle.gd=M5_MICRO_LIFECYCLE_RESULT \
+            --test test_object_shard_m5_micro_exact_geometry.gd=M5_MICRO_EXACT_GEOMETRY_RESULT \
+            --test test_object_shard_m5_micro_foreign_reset.gd=M5_MICRO_FOREIGN_RESET_RESULT \
+            --test test_object_shard_m5_partial_native_credit.gd=M5_PARTIAL_NATIVE_CREDIT_RESULT \
+            --test test_object_shard_m5_material_eligibility.gd=M5_MATERIAL_ELIGIBILITY_RESULT \
+            --test test_object_shard_m5_acid_severance.gd=M5_ACID_SEVERANCE_RESULT \
+            --test test_object_shard_m5_terrain_capacity.gd=M5_TERRAIN_CAPACITY_RESULT \
+            --test test_object_shard_m5_common_subset.gd=M5_COMMON_SUBSET_RESULT \
+            --test test_object_shard_m5_cost_scopes.gd=M5_COST_SCOPES_RESULT \
+            --test test_object_shard_m5_native_population.gd=M5_SYNTHESIS_NATIVE_POPULATION \
+            --test test_object_shard_m5_bounded.gd=M5_SYNTHESIS_BOUNDED \
+            --test test_object_shard_m5_disabled.gd=M5_SYNTHESIS_DISABLED \
+            --test test_object_shard_owned_session.gd=OBJECT_SHARD_OWNED_SESSION \
+            --test test_object_shard_owned_lifecycle.gd=OBJECT_SHARD_OWNED_LIFECYCLE \
+            --test test_object_shard_native_cancellation.gd=OBJECT_SHARD_NATIVE_CANCELLATION \
+            --test test_native_mechanical_interval.gd=NATIVE_MECHANICAL_INTERVAL \
+            --test test_object_shard_microfragment_same_space.gd=M5_MICRO_SAME_SPACE_CONTROL \
+            --test test_object_shard_microfragment_raw_physics.gd=M5_MICRO_RAW_PHYSICS_CONTROL \
+            --scene object_shard_m5_synthesis.tscn=M5_SYNTHESIS_LAB_RESULT \
+            --scene object_shard_m5_destruction.tscn=M5_RENAISSANCE_LAB_RESULT \
+            --output build/m5-synthesis/windows-engine
+      - name: Record original moving comparisons including adverse trajectories
+        run: |
+          python tools/objectshard_m5/synthesis_qualification/original_motion_campaign.py \
+            --godot-archive "$RUNNER_TEMP/godot.zip" \
+            --qualification build/m5-synthesis/windows-engine/engine-campaign.json \
+            --native-manifest build/m5-synthesis/windows-native/native-candidate.json \
+            --output build/m5-synthesis/windows-original-motion
+      - name: Record all admitted original native comparisons including protected overlap
+        run: |
+          python tools/objectshard_m5/synthesis_qualification/original_native_campaign.py \
+            --godot-archive "$RUNNER_TEMP/godot.zip" \
+            --qualification build/m5-synthesis/windows-engine/engine-campaign.json \
+            --native-manifest build/m5-synthesis/windows-native/native-candidate.json \
+            --output build/m5-synthesis/windows-original-native
+      - name: Record recovered all65 compact admission census and fixed15 original rest pairs
+        run: |
+          python tools/objectshard_m5/synthesis_qualification/original_compact_rest_campaign.py \
+            --godot-archive "$RUNNER_TEMP/godot.zip" \
+            --qualification build/m5-synthesis/windows-engine/engine-campaign.json \
+            --native-manifest build/m5-synthesis/windows-native/native-candidate.json \
+            --output build/m5-synthesis/windows-original-compact-rest
+      - name: Acquire authenticated executed M5 reference
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: m5-renaissance-windows-native-47485245231-1
+          run-id: 47485245231
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/m5-reference/windows-native
+      - name: Execute matched predecessor and successor performance
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/m5-baseline" caee385d5dc09e1f193d3db97b12d32a08be118b
+          python - <<'PYTHON'
+          from pathlib import Path
+          import os, shutil
+          target = Path(os.environ['RUNNER_TEMP']) / 'm5-baseline'
+          for relative in ['godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll', 'godot/tools/gentek_reciprocal.exe']:
+              shutil.copy2(relative, target / relative)
+          PYTHON
+          python tools/objectshard_m5/synthesis_qualification/matched_performance.py \
+            --platform windows --godot-archive "$RUNNER_TEMP/godot.zip" \
+            --baseline-root "$RUNNER_TEMP/m5-baseline" \
+            --baseline-native-manifest "$RUNNER_TEMP/m5-reference/windows-native/native-candidate.json" \
+            --candidate-native-manifest build/m5-synthesis/windows-native/native-candidate.json \
+            --workers 1,2,4,6 --repeats 3 --output build/m5-synthesis/windows-matched
+      - name: Render ten authored scenes and focused views on the actual Windows display
+        run: |
+          python tools/objectshard_m5/synthesis_qualification/graphical_gallery.py \
+            --live-timing --recut-gallery --cancel-ui --lifecycle-ui \
+            --godot-archive "$RUNNER_TEMP/godot.zip" \
+            --qualification build/m5-synthesis/windows-engine/engine-campaign.json \
+            --output build/m5-synthesis/windows-gallery
+      - name: Capture portable Windows dependency custody after actual-engine qualification
+        shell: pwsh
+        run: |
+          ./tools/pubpres_final/prepare_windows_dependencies.ps1 -Output "$env:RUNNER_TEMP/m5-windows-dependencies"
+      - name: Assemble and independently extract the qualified experimental Windows evaluator
+        run: |
+          python tools/objectshard_m5/synthesis_qualification/package_windows.py \
+            --godot-archive "$RUNNER_TEMP/godot.zip" \
+            --qualification build/m5-synthesis/windows-engine/engine-campaign.json \
+            --native-manifest build/m5-synthesis/windows-native/native-candidate.json \
+            --dependencies "$RUNNER_TEMP/m5-windows-dependencies" \
+            --comparison build/m5-synthesis/windows-matched/comparison.json \
+            --original-motion build/m5-synthesis/windows-original-motion/original-motion-campaign.json \
+            --original-native build/m5-synthesis/windows-original-native/original-native-campaign.json \
+            --original-compact-rest build/m5-synthesis/windows-original-compact-rest/original-compact-rest-campaign.json \
+            --output "$RUNNER_TEMP/CyberSand-ObjectShard-M5-Destruction-Renaissance-Windows-$GITHUB_SHA" \
+            --zip "build/m5-synthesis/windows-evaluator/CyberSand-ObjectShard-M5-Destruction-Renaissance-Windows-$GITHUB_SHA.zip"
+      - name: Preserve evaluator archive and independent package evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: m5-renaissance-windows-evaluator-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/m5-synthesis/windows-evaluator/
+            !build/m5-synthesis/windows-evaluator/**/fresh-extraction/**
+          retention-days: 90
+          if-no-files-found: warn
+      - name: Record visible resources after qualification
+        if: always()
+        run: python tools/objectshard_m5/synthesis_qualification/resource_telemetry.py --role "${{ github.job }}" --phase final --output build/m5-synthesis/resource-telemetry.jsonl
+      - name: Retain original actual Windows engine execution and runtime custody
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: m5-renaissance-windows-engine-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/m5-synthesis/
+            !build/m5-synthesis/windows-evaluator/**
+          retention-days: 90
+          if-no-files-found: error
+
+  previous-checkpoint-readback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: m5-renaissance-linux-engine-47466527317-1
+          run-id: 47466527317
+          github-token: ${{ github.token }}
+          path: prior-evidence
+      - name: Read original first-checkpoint failures
+        run: |
+          python3 - <<'PY'
+          import pathlib,json
+          for name in ['test_object_shard_m5_renaissance_native','test_object_shard_m5_micro_reuse']:
+              paths=list(pathlib.Path('prior-evidence').rglob(name+'.terminal.json'))
+              assert len(paths)==1,(name,paths)
+              report=json.loads(paths[0].read_text())
+              print('PRIOR_FAILURE_SUMMARY',json.dumps({'source':'def6153ed400717b5bdc28deaf7d31c53562ecb6','test':name,'checks':report.get('checks'),'failures':report.get('failures',[])}))
+              for row in report.get('records',[]):
+                  failure=row.get('failure',{})
+                  if failure:
+                      print('PRIOR_RECORD_FAILURE',json.dumps({'case_id':row.get('case_id'),'reason':failure.get('reason',failure.get('outcome','')) if isinstance(failure,dict) else failure,'keys':list(row)}))
+                  for refusal in row.get('retirement_refusals',[])[-2:]:
+                      print('PRIOR_RETIREMENT_REFUSAL',json.dumps(refusal))
+          PY

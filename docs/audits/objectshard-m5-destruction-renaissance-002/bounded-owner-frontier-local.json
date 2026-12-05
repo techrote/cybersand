@@ -1,0 +1,1086 @@
+{
+  "schema": "cybersand.m5.bounded-owner-frontier-local.v1",
+  "implementation_commit": "dc81b0d582fb2ca0b31ba9e2a710bab8638045fb",
+  "source_tree": "df5dc5cbfd2a7b8343285f748cb635a9b24add42",
+  "platform": "Local Linux x86_64 Godot4.7 selected Rapier with GCC14.2 exploratory native build; canonical GCC13.3 hosted qualification remains separate",
+  "runtime_sha256": "847b68429b2950c4f7ad67bae8c34779f242a75e74598e3ff1ce5c12d7c54fff",
+  "regressions": [
+    {
+      "name": "test_mechanical_consumer_binding",
+      "checks": 210,
+      "ok": true,
+      "failures": [],
+      "log_sha256": "4b2c3d73963c576360c4dd7523c28656599d2a7c3da21a513d5cfd26a2ff4aca"
+    },
+    {
+      "name": "test_mechanical_consumer_segments",
+      "checks": 324,
+      "ok": true,
+      "failures": [],
+      "log_sha256": "0f83dfdfaa94a70d7397f9ef496d23c58a785a04007776d2e9c973047e413e7f"
+    },
+    {
+      "name": "test_mechanical_interval_lifecycle",
+      "checks": 121,
+      "ok": true,
+      "failures": [],
+      "log_sha256": "316839da6699d30b03a8afc1512b931b7284ebdb2915f543fe8d9839899ca20f"
+    },
+    {
+      "name": "test_mechanical_material_view_isolation",
+      "checks": 11,
+      "ok": true,
+      "failures": [],
+      "log_sha256": "a1a9f2c65dac59cbca7a4597e811d5dcb5df572f94d0e3d9ad9c00f3cd00008b"
+    },
+    {
+      "name": "test_native_mechanical_interval",
+      "checks": 761,
+      "ok": true,
+      "failures": [],
+      "log_sha256": "9d62c309fb9021451300a82adb3c543cc5b997e131ddb972348cbfdf87f247a7"
+    },
+    {
+      "name": "test_object_shard_m5_fast_return",
+      "checks": 847,
+      "ok": true,
+      "failures": [],
+      "log_sha256": "4fba19270ec04fc71f9c2b9e98966d16bf4f1586cb8f953cf036ec2236cf9ca4"
+    },
+    {
+      "name": "test_object_shard_m5_interval_frontier",
+      "checks": 621,
+      "ok": true,
+      "failures": [],
+      "log_sha256": "fc355da5ee64d975437af8c4fbb4807baf267ace61646f1a80c6d5fe35600299"
+    },
+    {
+      "name": "test_object_shard_m5_lifecycle",
+      "checks": 6026,
+      "ok": true,
+      "failures": [],
+      "log_sha256": "1cfb4ae1708890ab9fcb326de1da0074b450a651f55fe6bfbaadf829f2901145"
+    },
+    {
+      "name": "test_object_shard_m5_partial_native_credit",
+      "checks": 626,
+      "ok": true,
+      "failures": [],
+      "log_sha256": "93a79b3e34e86c5741aaabeafc231e75c6126448fdc9b0fbcb86758b6a58d067"
+    },
+    {
+      "name": "test_object_shard_m5_receipt_isolation",
+      "checks": 1971,
+      "ok": true,
+      "failures": [],
+      "log_sha256": "b31f2ee562bae71e82f340c893f46285dc668ed5b36ff8b28be726af7f3f2ff0"
+    },
+    {
+      "name": "test_object_shard_native_cancellation",
+      "checks": 75,
+      "ok": true,
+      "failures": [],
+      "log_sha256": "74ba20161a33c7368fa8594b533ba2fc17919c2c685d7e15e288a20855ffa260"
+    },
+    {
+      "name": "test_object_shard_owned_lifecycle",
+      "checks": 4580,
+      "ok": true,
+      "failures": [],
+      "log_sha256": "097aeb3afa84489b2e1d312c104ebc948b75b4a7e3305c97cbb16798409cb440"
+    },
+    {
+      "name": "test_object_shard_owned_session",
+      "checks": 1099,
+      "ok": true,
+      "failures": [],
+      "log_sha256": "16c78f06a6648a9aa6909d57a0f939bbdceda0e2c9da41f9b1e0b60461c67385"
+    }
+  ],
+  "total_actual_checks": 17272,
+  "independent_reductions": {
+    "partial": {
+      "schema": "cybersand.m5.partial-native-credit-reduction.v1",
+      "ok": true,
+      "case_id": "M5-supp-native-partial-credit-forward-completion-001",
+      "transfer": {
+        "transaction": "18",
+        "world_identity": "3",
+        "source_id": "1",
+        "component_digest": "5722751751767071771",
+        "atoms": 9,
+        "material_tuple_partition": "PASS",
+        "retained_schedule_lineage": "PASS",
+        "native_credit_payload": "PASS",
+        "physical_source_geometry": "PASS",
+        "parent_shapes_before": {
+          "occupied_collision_cells": 18,
+          "rectangles": 2
+        },
+        "parent_shapes_after": {
+          "occupied_collision_cells": 9,
+          "rectangles": 1
+        },
+        "native_terrain_covers_credit": "PASS",
+        "source_resource": "281",
+        "admitted_space": "26",
+        "native_tick": 1,
+        "motion_admission": "PASS",
+        "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+        "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+        "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+        "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY"
+      },
+      "native_prefix": 4,
+      "held_suffix": 5,
+      "full_body_resources": 16,
+      "exact_global_material_partition": "PASS",
+      "attributable_known_prefix_forward_completion": "PASS",
+      "refusals": [
+        "actual_frozen_mass_changed",
+        "duplicate_cursor",
+        "early_terrain_acknowledgement",
+        "future_cursor",
+        "missing_cursor",
+        "over_budget",
+        "stale_transaction",
+        "zero_budget"
+      ],
+      "completed_native_intervals": 12,
+      "completed_mechanical_segments": 48,
+      "actual_native_motion_payload_readbacks": 108,
+      "single_whole_main_owner_call_usec": {
+        "bounded_prefix_owner_call": 229,
+        "known_suffix_owner_call": 924,
+        "terrain_acknowledgement_and_reactivation": 1936
+      },
+      "timing_scope": "Includes readback and final reconstruction; no pure native-credit or 8-ms guarantee",
+      "native_lineage_scope": "Canonical audit association; native World has no added persistent lineage fields",
+      "scope": "Deterministic budget interruption; unknown exceptional commitment remains quarantined",
+      "source_runtime_custody": "Requires external exact-source build and execution manifests",
+      "adverse_controls": {
+        "count": 30,
+        "refused": [
+          "lost_held_atom",
+          "boolean_holder_counter",
+          "boolean_progress_counter",
+          "replayed_native_prefix",
+          "missing_actual_native_atom",
+          "wrong_native_temperature",
+          "uncredited_suffix_written",
+          "protected_native_credit",
+          "prefix_advances_native_time",
+          "prefix_advances_physics",
+          "changed_world_identity",
+          "lost_source_resource",
+          "early_motion_admission",
+          "prefix_falsely_complete",
+          "resume_from_wrong_cursor",
+          "unchanged_material_frontier",
+          "duplicate_cursor_accepted",
+          "refusal_wrote_native_material",
+          "changed_refusal_request",
+          "replacement_accepted",
+          "owner_disposed_with_custody",
+          "missing_physical_terrain",
+          "all_credit_double_counted",
+          "changed_complete_material_census",
+          "changed_canonical_digest",
+          "duplicate_full_body_resource",
+          "missing_motion_readback",
+          "lost_continuation_cell",
+          "extra_continuation_time",
+          "duplicate_specimen"
+        ]
+      }
+    },
+    "lifecycle": {
+      "schema": "cybersand.m5.lifecycle-independent-reduction.v1",
+      "ok": true,
+      "execution_disposition": "PASS_SCOPED",
+      "original_failures": [],
+      "failed_observations": [],
+      "transfers": [
+        {
+          "transaction": "4",
+          "world_identity": "3",
+          "source_id": "1",
+          "component_digest": "5722751751767071771",
+          "atoms": 9,
+          "material_tuple_partition": "PASS",
+          "retained_schedule_lineage": "PASS",
+          "native_credit_payload": "PASS",
+          "physical_source_geometry": "PASS",
+          "parent_shapes_before": {
+            "occupied_collision_cells": 18,
+            "rectangles": 2
+          },
+          "parent_shapes_after": {
+            "occupied_collision_cells": 9,
+            "rectangles": 1
+          },
+          "native_terrain_covers_credit": "PASS",
+          "source_resource": "121",
+          "admitted_space": "26",
+          "native_tick": 1,
+          "motion_admission": "NOT_REQUESTED",
+          "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+          "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+          "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+          "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+          "case_id": "synthesis-lifecycle-after-cancellation"
+        },
+        {
+          "transaction": "3",
+          "world_identity": "7",
+          "source_id": "1",
+          "component_digest": "5722751751767071771",
+          "atoms": 9,
+          "material_tuple_partition": "PASS",
+          "retained_schedule_lineage": "PASS",
+          "native_credit_payload": "PASS",
+          "physical_source_geometry": "PASS",
+          "parent_shapes_before": {
+            "occupied_collision_cells": 18,
+            "rectangles": 2
+          },
+          "parent_shapes_after": {
+            "occupied_collision_cells": 9,
+            "rectangles": 1
+          },
+          "native_terrain_covers_credit": "PASS",
+          "source_resource": "244",
+          "admitted_space": "149",
+          "native_tick": 1,
+          "motion_admission": "NOT_REQUESTED",
+          "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+          "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+          "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+          "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+          "case_id": "synthesis-lifecycle-terrain-forward-completion"
+        },
+        {
+          "transaction": "5",
+          "world_identity": "12",
+          "source_id": "1",
+          "component_digest": "5722751751767071771",
+          "atoms": 9,
+          "material_tuple_partition": "PASS",
+          "retained_schedule_lineage": "PASS",
+          "native_credit_payload": "PASS",
+          "physical_source_geometry": "PASS",
+          "parent_shapes_before": {
+            "occupied_collision_cells": 18,
+            "rectangles": 2
+          },
+          "parent_shapes_after": {
+            "occupied_collision_cells": 9,
+            "rectangles": 1
+          },
+          "native_terrain_covers_credit": "PASS",
+          "source_resource": "377",
+          "admitted_space": "272",
+          "native_tick": 1,
+          "motion_admission": "PASS",
+          "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+          "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+          "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+          "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+          "case_id": "synthesis-lifecycle-repeat-first"
+        },
+        {
+          "transaction": "7",
+          "world_identity": "12",
+          "source_id": "2",
+          "component_digest": "15523555487668413265",
+          "atoms": 9,
+          "material_tuple_partition": "PASS",
+          "retained_schedule_lineage": "PASS",
+          "native_credit_payload": "PASS",
+          "physical_source_geometry": "PASS",
+          "parent_shapes_before": {
+            "occupied_collision_cells": 18,
+            "rectangles": 2
+          },
+          "parent_shapes_after": {
+            "occupied_collision_cells": 9,
+            "rectangles": 1
+          },
+          "native_terrain_covers_credit": "PASS",
+          "source_resource": "401",
+          "admitted_space": "272",
+          "native_tick": 114,
+          "motion_admission": "PASS",
+          "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+          "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+          "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+          "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+          "case_id": "synthesis-lifecycle-repeat-second"
+        },
+        {
+          "transaction": "3",
+          "world_identity": "16",
+          "source_id": "1",
+          "component_digest": "5722751751767071771",
+          "atoms": 9,
+          "material_tuple_partition": "PASS",
+          "retained_schedule_lineage": "PASS",
+          "native_credit_payload": "PASS",
+          "physical_source_geometry": "PASS",
+          "parent_shapes_before": {
+            "occupied_collision_cells": 18,
+            "rectangles": 2
+          },
+          "parent_shapes_after": {
+            "occupied_collision_cells": 9,
+            "rectangles": 1
+          },
+          "native_terrain_covers_credit": "PASS",
+          "source_resource": "2344",
+          "admitted_space": "2249",
+          "native_tick": 1,
+          "motion_admission": "PASS",
+          "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+          "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+          "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+          "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+          "case_id": "synthesis-lifecycle-controlled-revocation"
+        },
+        {
+          "transaction": "3",
+          "world_identity": "20",
+          "source_id": "1",
+          "component_digest": "5722751751767071771",
+          "atoms": 9,
+          "material_tuple_partition": "PASS",
+          "retained_schedule_lineage": "PASS",
+          "native_credit_payload": "PASS",
+          "physical_source_geometry": "PASS",
+          "parent_shapes_before": {
+            "occupied_collision_cells": 18,
+            "rectangles": 2
+          },
+          "parent_shapes_after": {
+            "occupied_collision_cells": 9,
+            "rectangles": 1
+          },
+          "native_terrain_covers_credit": "PASS",
+          "source_resource": "2467",
+          "admitted_space": "2372",
+          "native_tick": 1,
+          "motion_admission": "PASS",
+          "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+          "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+          "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+          "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+          "case_id": "synthesis-lifecycle-native-chemistry"
+        }
+      ],
+      "records": [
+        {
+          "case_id": "synthesis-lifecycle-precommit-cancellation",
+          "complete_per_material_counts": "PASS",
+          "materials": {
+            "1": 2048,
+            "43": 18
+          },
+          "population": 2066,
+          "state_and_lineage_scope": "Exact immediate transfer tuples; census is per material",
+          "precommit_cancellation": "PASS"
+        },
+        {
+          "case_id": "synthesis-lifecycle-postcredit-forward-completion",
+          "complete_per_material_counts": "PASS",
+          "materials": {
+            "1": 2048,
+            "43": 18
+          },
+          "population": 2066,
+          "state_and_lineage_scope": "Exact immediate transfer tuples; census is per material",
+          "postcredit_forward_completion": "PASS",
+          "partial_native_credit": "NOT_EXERCISED"
+        },
+        {
+          "case_id": "synthesis-lifecycle-repeat-second-frontier",
+          "completed_tick": 114,
+          "completed_idle_frontier": "PASS",
+          "motion": {
+            "represented_momentum_q": [
+              0,
+              0
+            ],
+            "contributions_q": {
+              "launch_x": 0,
+              "launch_y": 0,
+              "gravity_y": 8505,
+              "clamp_y": 0,
+              "contact_x": 0,
+              "contact_y": -8505,
+              "revoked_x": 0,
+              "revoked_y": 0
+            },
+            "active": 0,
+            "admitted": 9,
+            "deposited": 9,
+            "revoked": 0,
+            "motion_custody": "PASS",
+            "represented_momentum": "PASS",
+            "units": "unit gameplay mass times 1/256 cell per native interval",
+            "angular_energy_fidelity": "NOT_ESTABLISHED_BY_LINEAR_LEDGER"
+          }
+        },
+        {
+          "case_id": "synthesis-lifecycle-repeated-release",
+          "complete_per_material_counts": "PASS",
+          "materials": {
+            "1": 2048,
+            "43": 36
+          },
+          "population": 2084,
+          "state_and_lineage_scope": "Exact immediate transfer tuples; census is per material",
+          "first_rest": {
+            "represented_momentum_q": [
+              0,
+              0
+            ],
+            "contributions_q": {
+              "launch_x": 0,
+              "launch_y": 0,
+              "gravity_y": 8505,
+              "clamp_y": 0,
+              "contact_x": 0,
+              "contact_y": -8505,
+              "revoked_x": 0,
+              "revoked_y": 0
+            },
+            "active": 0,
+            "admitted": 9,
+            "deposited": 9,
+            "revoked": 0,
+            "motion_custody": "PASS",
+            "represented_momentum": "PASS",
+            "units": "unit gameplay mass times 1/256 cell per native interval",
+            "angular_energy_fidelity": "NOT_ESTABLISHED_BY_LINEAR_LEDGER",
+            "completed_intervals": 110,
+            "timing": {
+              "samples": 110,
+              "p50_ms": 2.064,
+              "p95_ms": 2.197,
+              "p99_ms": 2.259,
+              "worst_ms": 2.274,
+              "scope": "whole owner interval; not isolated Rapier work or sustained loaded throughput"
+            }
+          },
+          "second_rest": {
+            "represented_momentum_q": [
+              0,
+              0
+            ],
+            "contributions_q": {
+              "launch_x": 0,
+              "launch_y": 0,
+              "gravity_y": 17010,
+              "clamp_y": 0,
+              "contact_x": 0,
+              "contact_y": -17010,
+              "revoked_x": 0,
+              "revoked_y": 0
+            },
+            "active": 0,
+            "admitted": 18,
+            "deposited": 18,
+            "revoked": 0,
+            "motion_custody": "PASS",
+            "represented_momentum": "PASS",
+            "units": "unit gameplay mass times 1/256 cell per native interval",
+            "angular_energy_fidelity": "NOT_ESTABLISHED_BY_LINEAR_LEDGER",
+            "completed_intervals": 110,
+            "timing": {
+              "samples": 110,
+              "p50_ms": 2.075,
+              "p95_ms": 2.32,
+              "p99_ms": 4.459,
+              "worst_ms": 4.649,
+              "scope": "whole owner interval; not isolated Rapier work or sustained loaded throughput"
+            }
+          },
+          "repeated_release": "PASS"
+        },
+        {
+          "case_id": "synthesis-lifecycle-controlled-motion-revocation",
+          "complete_per_material_counts": "PASS",
+          "materials": {
+            "1": 2048,
+            "43": 18
+          },
+          "population": 2066,
+          "state_and_lineage_scope": "Exact immediate transfer tuples; census is per material",
+          "before": {
+            "represented_momentum_q": [
+              0,
+              81
+            ],
+            "contributions_q": {
+              "launch_x": 0,
+              "launch_y": 0,
+              "gravity_y": 81,
+              "clamp_y": 0,
+              "contact_x": 0,
+              "contact_y": 0,
+              "revoked_x": 0,
+              "revoked_y": 0
+            },
+            "active": 9,
+            "admitted": 9,
+            "deposited": 0,
+            "revoked": 0,
+            "motion_custody": "PASS",
+            "represented_momentum": "PASS",
+            "units": "unit gameplay mass times 1/256 cell per native interval",
+            "angular_energy_fidelity": "NOT_ESTABLISHED_BY_LINEAR_LEDGER"
+          },
+          "barrier": {
+            "represented_momentum_q": [
+              0,
+              0
+            ],
+            "contributions_q": {
+              "launch_x": 0,
+              "launch_y": 0,
+              "gravity_y": 81,
+              "clamp_y": 0,
+              "contact_x": 0,
+              "contact_y": 0,
+              "revoked_x": 0,
+              "revoked_y": -81
+            },
+            "active": 0,
+            "admitted": 9,
+            "deposited": 0,
+            "revoked": 9,
+            "motion_custody": "PASS",
+            "represented_momentum": "PASS",
+            "units": "unit gameplay mass times 1/256 cell per native interval",
+            "angular_energy_fidelity": "NOT_ESTABLISHED_BY_LINEAR_LEDGER"
+          },
+          "after": {
+            "represented_momentum_q": [
+              0,
+              0
+            ],
+            "contributions_q": {
+              "launch_x": 0,
+              "launch_y": 0,
+              "gravity_y": 81,
+              "clamp_y": 0,
+              "contact_x": 0,
+              "contact_y": 0,
+              "revoked_x": 0,
+              "revoked_y": -81
+            },
+            "active": 0,
+            "admitted": 9,
+            "deposited": 0,
+            "revoked": 9,
+            "motion_custody": "PASS",
+            "represented_momentum": "PASS",
+            "units": "unit gameplay mass times 1/256 cell per native interval",
+            "angular_energy_fidelity": "NOT_ESTABLISHED_BY_LINEAR_LEDGER"
+          },
+          "controlled_motion_revocation": "PASS",
+          "automatic_re_admission": false
+        },
+        {
+          "case_id": "synthesis-lifecycle-native-rest-support-acid",
+          "authored_support_removal_cells": 3,
+          "rested_redbrick_cells": 9,
+          "chemical_intervals": 90,
+          "observed_material_deltas": {
+            "43": -9
+          },
+          "chemical_scope": "EXISTING_WORLD_LAW_OBSERVATION_ONLY",
+          "closed_inventory_transformations": "NOT_REGISTERED",
+          "automatic_native_wake": false
+        }
+      ],
+      "complete_material_state_census": "NOT_EXPORTED",
+      "canonical_405_matched_cases": "NOT_RUN",
+      "chemical_closed_inventory": "NOT_REGISTERED",
+      "physical_fidelity": "INCONCLUSIVE",
+      "source_runtime_custody": "REQUIRES_EXTERNAL_RECEIPTS",
+      "disposition": "EXPERIMENTAL_DRAFT_HOLD"
+    },
+    "fast-return": {
+      "schema": "cybersand.m5.fast-return-independent-reduction.v1",
+      "ok": true,
+      "fixture_checks": 847,
+      "deferred_frontiers": [
+        "CommittedHeld",
+        "SourceGeometryInstalled",
+        "DestinationReserved"
+      ],
+      "known_native_prefix": 4,
+      "remaining_native_suffix": 5,
+      "complete_material_count": 303,
+      "exact_source_partition": {
+        "transaction": "18",
+        "world_identity": "3",
+        "source_id": "1",
+        "component_digest": "5722751751767071771",
+        "atoms": 9,
+        "material_tuple_partition": "PASS",
+        "retained_schedule_lineage": "PASS",
+        "native_credit_payload": "PASS",
+        "physical_source_geometry": "PASS",
+        "parent_shapes_before": {
+          "occupied_collision_cells": 18,
+          "rectangles": 2
+        },
+        "parent_shapes_after": {
+          "occupied_collision_cells": 9,
+          "rectangles": 1
+        },
+        "native_terrain_covers_credit": "PASS",
+        "source_resource": "281",
+        "admitted_space": "26",
+        "native_tick": 1,
+        "motion_admission": "PASS",
+        "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+        "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+        "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+        "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY"
+      },
+      "full_external_evidence": "PASS",
+      "actual_physical_refusal": "PASS",
+      "stale_prefix_no_write": "PASS",
+      "limits": "Source-matched hosted qualification and physical owner acceptance remain separate",
+      "adverse_controls": {
+        "count": 15,
+        "refused": [
+          "missing_frontier",
+          "boolean_assertion_count",
+          "not_bounded_request",
+          "lost_full_source_evidence",
+          "early_source_mask_release",
+          "lost_held_atom",
+          "changed_actual_native_payload",
+          "accepted_stale_cursor",
+          "refusal_mutated_native_world",
+          "physical_fault_not_observed",
+          "lost_failure_full_custody",
+          "replayed_committed_prefix",
+          "lost_global_material",
+          "extra_physical_time",
+          "duplicated_actual_resource"
+        ]
+      }
+    },
+    "receipt-isolation": {
+      "result": "PASS",
+      "checks": 1971,
+      "observations": 184,
+      "coherent_populations": [
+        2,
+        16
+      ],
+      "segments_per_interval": [
+        1,
+        4,
+        16
+      ],
+      "public_nested_mutation": "ISOLATED",
+      "eight_material_carriers": "ISOLATED",
+      "physical_equivalence": "NOT_CLAIMED",
+      "runtime_attribution": "REQUIRES_SOURCE_MATCHED_BUILD_AND_EXECUTION",
+      "adverse_controls": 12
+    },
+    "interval-frontier": {
+      "result": "PASS",
+      "checks": 621,
+      "native_frontiers": 26,
+      "bounded_completed_segments": 11,
+      "default_full_segments": 10,
+      "adverse_cases": [
+        "unconsumed-cancel",
+        "stale-generation",
+        "consumed-partial",
+        "native-only-partial",
+        "invalid-payload",
+        "retired-payload",
+        "completed-boundary"
+      ],
+      "full_default_and_adverse_custody": "PASS",
+      "scalar_frontier_exactness": "PASS",
+      "actual_mixed_material_census": 302,
+      "physical_equivalence": "NOT_CLAIMED",
+      "runtime_attribution": "REQUIRES_SOURCE_MATCHED_BUILD_AND_EXECUTION",
+      "adverse_controls": 13
+    }
+  },
+  "matched_incremental_performance": {
+    "baseline_source": "8cad4b71297174b1b5cc4896f5bc0480f8ab9a5d",
+    "candidate_source": "dc81b0d582fb2ca0b31ba9e2a710bab8638045fb",
+    "baseline_runtime_sha256": "01e62fa8edfe6f92b49120d43f2d642b93424e7e9ca30c9840268bb18a2dac2f",
+    "candidate_runtime_sha256": "847b68429b2950c4f7ad67bae8c34779f242a75e74598e3ff1ce5c12d7c54fff",
+    "apparatus_sha256": "8af155680386ad36c1006ecf6351dfbd93d643c941967d66a844325138968c8b",
+    "order": [
+      "A1",
+      "B1",
+      "B2",
+      "A2"
+    ],
+    "worker_configuration": 1,
+    "both_sources_include_carrier_isolation_fix": true,
+    "sample_policy": "All intervals pooled across two runs per source; median p50, floor(p*(N-1)) p95/p99; no samples removed",
+    "comparisons": [
+      {
+        "profile": "empty",
+        "baseline": {
+          "samples": 384,
+          "p50_usec": 1182.0,
+          "p95_usec": 1962,
+          "p99_usec": 3132,
+          "maximum_usec": 20794
+        },
+        "candidate": {
+          "samples": 384,
+          "p50_usec": 1109.0,
+          "p95_usec": 1460,
+          "p99_usec": 2990,
+          "maximum_usec": 5408
+        },
+        "p50_reduction_percent": 6.175972927241958,
+        "p99_reduction_percent": 4.5338441890166,
+        "exact_complete_trace_equality_all_four_runs": true,
+        "exact_admission_retirement_counts": true
+      },
+      {
+        "profile": "intact16",
+        "baseline": {
+          "samples": 384,
+          "p50_usec": 4821.5,
+          "p95_usec": 5018,
+          "p99_usec": 5803,
+          "maximum_usec": 7295
+        },
+        "candidate": {
+          "samples": 384,
+          "p50_usec": 3916.5,
+          "p95_usec": 4368,
+          "p99_usec": 5622,
+          "maximum_usec": 5778
+        },
+        "p50_reduction_percent": 18.770092294928965,
+        "p99_reduction_percent": 3.119076339824234,
+        "exact_complete_trace_equality_all_four_runs": true,
+        "exact_admission_retirement_counts": true
+      },
+      {
+        "profile": "mixed_compact_native",
+        "baseline": {
+          "samples": 384,
+          "p50_usec": 6373.5,
+          "p95_usec": 8240,
+          "p99_usec": 14758,
+          "maximum_usec": 72803
+        },
+        "candidate": {
+          "samples": 384,
+          "p50_usec": 5119.5,
+          "p95_usec": 6385,
+          "p99_usec": 9697,
+          "maximum_usec": 18402
+        },
+        "p50_reduction_percent": 19.675217698281944,
+        "p99_reduction_percent": 34.293264670009485,
+        "exact_complete_trace_equality_all_four_runs": true,
+        "exact_admission_retirement_counts": true
+      },
+      {
+        "profile": "dense4096",
+        "baseline": {
+          "samples": 800,
+          "p50_usec": 10267.0,
+          "p95_usec": 14137,
+          "p99_usec": 20049,
+          "maximum_usec": 71009
+        },
+        "candidate": {
+          "samples": 800,
+          "p50_usec": 8920.5,
+          "p95_usec": 12760,
+          "p99_usec": 20010,
+          "maximum_usec": 94640
+        },
+        "p50_reduction_percent": 13.114833933963189,
+        "p99_reduction_percent": 0.1945234176268129,
+        "exact_complete_trace_equality_all_four_runs": true,
+        "exact_admission_retirement_counts": true
+      }
+    ],
+    "runs": [
+      {
+        "phase": "A1",
+        "kind": "baseline",
+        "profile": "empty",
+        "exit": 0,
+        "ok": true,
+        "checks": 602,
+        "failures": [],
+        "intervals": 192,
+        "p50": 1194.0,
+        "p95": 2240,
+        "p99": 3465,
+        "max": 20794,
+        "runtime_sha256": "01e62fa8edfe6f92b49120d43f2d642b93424e7e9ca30c9840268bb18a2dac2f",
+        "log_sha256": "dc61ce9f4ae00cfd9bd9696e46c4582bfd33fa58cad0c99cc92ecd4cab3e8d61"
+      },
+      {
+        "phase": "A1",
+        "kind": "baseline",
+        "profile": "intact16",
+        "exit": 0,
+        "ok": true,
+        "checks": 922,
+        "failures": [],
+        "intervals": 192,
+        "p50": 4848.0,
+        "p95": 5018,
+        "p99": 5607,
+        "max": 6525,
+        "runtime_sha256": "01e62fa8edfe6f92b49120d43f2d642b93424e7e9ca30c9840268bb18a2dac2f",
+        "log_sha256": "c8574200c83eca206763817a86b0b438421240ae6b0a0b4b2ff87d313bcc9149"
+      },
+      {
+        "phase": "A1",
+        "kind": "baseline",
+        "profile": "mixed_compact_native",
+        "exit": 0,
+        "ok": true,
+        "checks": 1324,
+        "failures": [],
+        "intervals": 192,
+        "p50": 6238.5,
+        "p95": 6909,
+        "p99": 9230,
+        "max": 72803,
+        "runtime_sha256": "01e62fa8edfe6f92b49120d43f2d642b93424e7e9ca30c9840268bb18a2dac2f",
+        "log_sha256": "3137d4ff9a8750ad76889cb7620a03e6ed075b862d0378e9210f66c448971484"
+      },
+      {
+        "phase": "A1",
+        "kind": "baseline",
+        "profile": "dense4096",
+        "exit": 0,
+        "ok": true,
+        "checks": 10296,
+        "failures": [],
+        "intervals": 400,
+        "p50": 10073.0,
+        "p95": 12899,
+        "p99": 16959,
+        "max": 64187,
+        "runtime_sha256": "01e62fa8edfe6f92b49120d43f2d642b93424e7e9ca30c9840268bb18a2dac2f",
+        "log_sha256": "5af67d5d46281d14ccf00767f0aedac206160989c30b7534eaf629afe07c0845"
+      },
+      {
+        "phase": "B1",
+        "kind": "candidate",
+        "profile": "empty",
+        "exit": 0,
+        "ok": true,
+        "checks": 602,
+        "failures": [],
+        "intervals": 192,
+        "p50": 1078.0,
+        "p95": 1383,
+        "p99": 2287,
+        "max": 2990,
+        "runtime_sha256": "847b68429b2950c4f7ad67bae8c34779f242a75e74598e3ff1ce5c12d7c54fff",
+        "log_sha256": "f43ae6ea01fbe1dd193b611bf66cf61f3b610b318aef4d598c512f7150bf9fc0"
+      },
+      {
+        "phase": "B1",
+        "kind": "candidate",
+        "profile": "intact16",
+        "exit": 0,
+        "ok": true,
+        "checks": 922,
+        "failures": [],
+        "intervals": 192,
+        "p50": 3862.0,
+        "p95": 4415,
+        "p99": 5716,
+        "max": 5778,
+        "runtime_sha256": "847b68429b2950c4f7ad67bae8c34779f242a75e74598e3ff1ce5c12d7c54fff",
+        "log_sha256": "8f0f66a06ed94899ea9780284e1fea148ba234bee27f56d0e7fd7b0d84302ec4"
+      },
+      {
+        "phase": "B1",
+        "kind": "candidate",
+        "profile": "mixed_compact_native",
+        "exit": 0,
+        "ok": true,
+        "checks": 1324,
+        "failures": [],
+        "intervals": 192,
+        "p50": 4790.0,
+        "p95": 5613,
+        "p99": 5905,
+        "max": 6168,
+        "runtime_sha256": "847b68429b2950c4f7ad67bae8c34779f242a75e74598e3ff1ce5c12d7c54fff",
+        "log_sha256": "067ec0da79adeb8180f747780eeb080f5d28b93a059e276d923c51b92219d388"
+      },
+      {
+        "phase": "B1",
+        "kind": "candidate",
+        "profile": "dense4096",
+        "exit": 0,
+        "ok": true,
+        "checks": 10296,
+        "failures": [],
+        "intervals": 400,
+        "p50": 8554.0,
+        "p95": 10663,
+        "p99": 19139,
+        "max": 94640,
+        "runtime_sha256": "847b68429b2950c4f7ad67bae8c34779f242a75e74598e3ff1ce5c12d7c54fff",
+        "log_sha256": "096fd4fccfecdb6a5e45f84242394ebb01da5725a926a7973f613c362f7555ea"
+      },
+      {
+        "phase": "B2",
+        "kind": "candidate",
+        "profile": "empty",
+        "exit": 0,
+        "ok": true,
+        "checks": 602,
+        "failures": [],
+        "intervals": 192,
+        "p50": 1137.5,
+        "p95": 1501,
+        "p99": 4299,
+        "max": 5408,
+        "runtime_sha256": "847b68429b2950c4f7ad67bae8c34779f242a75e74598e3ff1ce5c12d7c54fff",
+        "log_sha256": "69cdcc3b45ce023e62ace3cd441653c2b6f78b25e7e86e24e9489b67e92efcc5"
+      },
+      {
+        "phase": "B2",
+        "kind": "candidate",
+        "profile": "intact16",
+        "exit": 0,
+        "ok": true,
+        "checks": 922,
+        "failures": [],
+        "intervals": 192,
+        "p50": 3979.0,
+        "p95": 4351,
+        "p99": 5305,
+        "max": 5704,
+        "runtime_sha256": "847b68429b2950c4f7ad67bae8c34779f242a75e74598e3ff1ce5c12d7c54fff",
+        "log_sha256": "199e3f746f5120276ec9ea5b60f2d041739a047f5a6325d92dccf20f904e29ec"
+      },
+      {
+        "phase": "B2",
+        "kind": "candidate",
+        "profile": "mixed_compact_native",
+        "exit": 0,
+        "ok": true,
+        "checks": 1324,
+        "failures": [],
+        "intervals": 192,
+        "p50": 5174.0,
+        "p95": 7255,
+        "p99": 12323,
+        "max": 18402,
+        "runtime_sha256": "847b68429b2950c4f7ad67bae8c34779f242a75e74598e3ff1ce5c12d7c54fff",
+        "log_sha256": "6a04c10ff7cbb39972d7c524805d5c27244d5279a06ace9f64fd79f633317c95"
+      },
+      {
+        "phase": "B2",
+        "kind": "candidate",
+        "profile": "dense4096",
+        "exit": 0,
+        "ok": true,
+        "checks": 10296,
+        "failures": [],
+        "intervals": 400,
+        "p50": 9331.0,
+        "p95": 14677,
+        "p99": 20170,
+        "max": 33710,
+        "runtime_sha256": "847b68429b2950c4f7ad67bae8c34779f242a75e74598e3ff1ce5c12d7c54fff",
+        "log_sha256": "a18f3e30757be49b928653de200d0dab479e1efc4bbb587279bd646cc93aa822"
+      },
+      {
+        "phase": "A2",
+        "kind": "baseline",
+        "profile": "empty",
+        "exit": 0,
+        "ok": true,
+        "checks": 602,
+        "failures": [],
+        "intervals": 192,
+        "p50": 1177.5,
+        "p95": 1621,
+        "p99": 2230,
+        "max": 4369,
+        "runtime_sha256": "01e62fa8edfe6f92b49120d43f2d642b93424e7e9ca30c9840268bb18a2dac2f",
+        "log_sha256": "63b2fc4a3a01404e51fd7fd70ddf48e13238d33e45e04020dc9f1e746a6beed7"
+      },
+      {
+        "phase": "A2",
+        "kind": "baseline",
+        "profile": "intact16",
+        "exit": 0,
+        "ok": true,
+        "checks": 922,
+        "failures": [],
+        "intervals": 192,
+        "p50": 4718.5,
+        "p95": 5012,
+        "p99": 5803,
+        "max": 7295,
+        "runtime_sha256": "01e62fa8edfe6f92b49120d43f2d642b93424e7e9ca30c9840268bb18a2dac2f",
+        "log_sha256": "26f789c19eb770fec4b11a2f8eecbbb3319891478803e71d6ef690c0cfe5ff4f"
+      },
+      {
+        "phase": "A2",
+        "kind": "baseline",
+        "profile": "mixed_compact_native",
+        "exit": 0,
+        "ok": true,
+        "checks": 1324,
+        "failures": [],
+        "intervals": 192,
+        "p50": 6428.0,
+        "p95": 8780,
+        "p99": 17031,
+        "max": 67831,
+        "runtime_sha256": "01e62fa8edfe6f92b49120d43f2d642b93424e7e9ca30c9840268bb18a2dac2f",
+        "log_sha256": "57db2dc38b0bdc2935d8b0a8b3fc89c1351babd397b13013378c89310eb12795"
+      },
+      {
+        "phase": "A2",
+        "kind": "baseline",
+        "profile": "dense4096",
+        "exit": 0,
+        "ok": true,
+        "checks": 10296,
+        "failures": [],
+        "intervals": 400,
+        "p50": 10708.5,
+        "p95": 14501,
+        "p99": 23241,
+        "max": 71009,
+        "runtime_sha256": "01e62fa8edfe6f92b49120d43f2d642b93424e7e9ca30c9840268bb18a2dac2f",
+        "log_sha256": "52ef696bea5821512946fc3fd559a2cbd4e70638bf62f2c32394490c148363f6"
+      }
+    ]
+  },
+  "limits": [
+    "Incremental local timing only; this is not original924-to-final canonical hosted performance.",
+    "Actual native and sampled material/physical trace equality is scoped to these workloads; no general representation equivalence or405-case completion claim.",
+    "Scheduling noise remains in maxima and tails; no8ms bound or physical owner FPS claim."
+  ],
+  "edge_review": "Bounded refusal after an already completed idle interval does not mislabel the previous completed duration as a newly partial transaction; the seventh adverse case and reader control establish that boundary."
+}

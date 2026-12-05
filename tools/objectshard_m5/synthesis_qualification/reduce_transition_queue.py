@@ -500,7 +500,9 @@ def adverse(report):
         # 1us capacity specimen also captures this same actual first-credit
         # boundary, so select the witness from the complete executed record.
         return next(row for record in value["records"] for row in record["pumps"]
-                    if "debris" in row["m5_status"] and "motion" not in row["m5_status"])
+                    if "debris" in row["m5_status"] and row["m5_status"].get("phase") == "WorldCommitted"
+                    and digest_value(row["m5_status"]["motion_active"]) == 0
+                    and digest_value(row["m5_status"]["motion_admitted"]) == 0)
     controls = {
         "lost_full_material": lambda d: case(d, "four-distinct")["after_batch"]["inventory"]["coherent_atoms"].pop(),
         "lost_compact_material": lambda d: case(d, "four-distinct")["after_batch"]["inventory"]["micro_slots"][0]["inventory"].pop(),
@@ -530,6 +532,10 @@ def adverse(report):
         "missing_actual_retirement": lambda d: case(d, "four-distinct")["whole_owner_retirement"]["m5_micro_resource_retirement"]["resources"].pop(),
         "atomic_outcome_claim": lambda d: case(d, "four-distinct")["queue_final"].update(atomic=True),
     }
+    # The corrected bridge publishes even the empty first-credit cohort.
+    # Historical raw reports may retain the strict unavailable-zero boundary.
+    if "motion" in unadmitted_pump(report)["m5_status"]:
+        controls["unavailable_reconciled_empty_motion"] = lambda d: unadmitted_pump(d)["m5_status"].pop("motion")
     rejected = []
     for name, mutate in controls.items():
         changed = copy.deepcopy(report)

@@ -107,6 +107,7 @@ bool Shard::surface(std::size_t index) const noexcept { return bit(surface_mask_
 
 Outcome Shard::prepare(Handle handle, std::uint64_t world, Bounds bounds,
         std::uint64_t tick, const Limits& limits) {
+    payload_digest_dirty_ = true;
     const auto area = bounds.area();
     const auto words = (area + 63U) / 64U;
     // Each vector is created at the exact admitted bounding-box size. Geometry
@@ -191,6 +192,7 @@ Outcome Shard::set_cell(std::size_t index, Payload value, Role role_value,
         ((old_role == Role::Cargo) != (role_value == Role::Cargo));
 
     // No capacity acquisition or fallible operation follows the first write.
+    payload_digest_dirty_ = true;
     auto& cell = cells_[index];
     cell.set_material(value.material);
     cell.set_state_a(value.state_a);
@@ -227,11 +229,16 @@ Outcome Shard::set_due(std::size_t index, std::uint64_t next_tick) noexcept {
     if (index >= area() || !occupied(index)) return Outcome::Invalid;
     if (phase_ != Phase::Prepared && !chemistry_allowed()) return Outcome::Fenced;
     if (next_tick <= schedule_[index].birth_tick) return Outcome::Stale;
+    if (schedule_[index].next_due_tick != next_tick) payload_digest_dirty_ = true;
     schedule_[index].next_due_tick = next_tick;
     return Outcome::Accepted;
 }
 
 std::uint64_t Shard::payload_digest() const noexcept {
+    // Default move operations leave the moved-from scalar cache intact while
+    // transferring its vectors. Empty storage therefore recomputes the small
+    // bounds-only stream instead of returning a digest of moved-away carriers.
+    if (!payload_digest_dirty_ && !cells_.empty()) return cached_payload_digest_;
     std::uint64_t hash = kHashOffset;
     hash_value(hash, static_cast<std::uint64_t>(bounds_.x));
     hash_value(hash, static_cast<std::uint64_t>(bounds_.y));
@@ -246,6 +253,8 @@ std::uint64_t Shard::payload_digest() const noexcept {
         hash_value(hash, schedule_[index].birth_tick);
         hash_value(hash, schedule_[index].next_due_tick);
     }
+    cached_payload_digest_ = hash;
+    payload_digest_dirty_ = false;
     return hash;
 }
 
@@ -404,6 +413,7 @@ MemoryUsage Shard::memory_usage() const noexcept {
 }
 
 void Shard::clear_inventory() noexcept {
+    payload_digest_dirty_ = true;
     // Explicit retirement/reset boundary, never a chemistry operation. Release
     // the empty domain so retired slots cannot consume unreported bbox budget.
     std::vector<detail::PrecisionStorage>{}.swap(cells_);
@@ -630,6 +640,7 @@ Outcome Registry::stage_fragment(const FragmentCapture& capture, std::uint64_t t
         const auto copied=child->set_cell(atom.local_index,atom.payload,atom.role,tick);
         if (copied!=Outcome::Accepted) {(void)cancel_precommit(child_handle);return copied;}
         child->schedule_[atom.local_index]=atom.schedule;
+        child->payload_digest_dirty_=true;
     }
     const auto ready=child->rebuild_geometry(scratch_,tick);
     if (ready!=Outcome::Accepted) {(void)cancel_precommit(child_handle);return ready;}
@@ -904,6 +915,7 @@ Outcome Registry::quarantine_partial_commit(Handle handle,
     for (std::size_t index = 0; index < shard->area(); ++index) {
         if (!shard->occupied(index) || scratch_.seen_[index] != 0) continue;
         adjust(shard->counts_, shard->roles_[index], false);
+        shard->payload_digest_dirty_ = true;
         shard->cells_[index] = {};
         shard->roles_[index] = Role::Empty;
         if (!shard->temperatures_.empty()) shard->temperatures_[index] = shard->ambient_temperature_;

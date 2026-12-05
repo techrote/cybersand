@@ -1,0 +1,12 @@
+{
+  "schema": "cybersand.m5.hosted-source-independent-review.v1",
+  "campaign": 47511618487,
+  "platform": "linux",
+  "published_commit": "7fc97303eb505d7c10e2aee4c501d8789c6642f5",
+  "local_implementation_commit": "2486a77d3de3ca342f4dad5655fc169d057e2963",
+  "identical_tree": "1c7a32d79900eab26536275677f6dc2a9c48a91e",
+  "all_input_hashes_compared": 1647,
+  "source_manifest_sha256": "2a9bd3ead913038011006d2754dc9dcbc19f99911652286213f0548257619dc2",
+  "result": "PASS",
+  "scope": "Every source-input hash independently recomputed from the exact local Git tree; executable runtime evidence remains separately identified"
+}

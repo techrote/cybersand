@@ -1,0 +1,84 @@
+{
+  "schema": "cybersand.m5.recovery003-hosted-disposition.v1",
+  "campaign": "Recovery003-R4",
+  "workflow_run_id": 47549305123,
+  "source": "710f73aa267dc9d5471e22c843d4ada0c77ff1db",
+  "local_source": "c0d6b4350131f11bba3d9a32a7b590b586e82ca8",
+  "tree": "b66a4ea79150016ff2bc554532a2991997141d07",
+  "input_count": 1755,
+  "jobs": [
+    {
+      "id": 145765067930,
+      "name": "native-msvc",
+      "conclusion": "success",
+      "failed_steps": []
+    },
+    {
+      "id": 145765068125,
+      "name": "previous-checkpoint-readback",
+      "conclusion": "success",
+      "failed_steps": []
+    },
+    {
+      "id": 145765068181,
+      "name": "linux-engine",
+      "conclusion": "failure",
+      "failed_steps": [
+        "Record recovered all65 compact admission census and fixed15 original rest pairs"
+      ]
+    },
+    {
+      "id": 145765068225,
+      "name": "windows-build",
+      "conclusion": "success",
+      "failed_steps": []
+    },
+    {
+      "id": 145765068232,
+      "name": "native-linux (normal)",
+      "conclusion": "success",
+      "failed_steps": []
+    },
+    {
+      "id": 145765068259,
+      "name": "native-linux (sanitizer)",
+      "conclusion": "success",
+      "failed_steps": []
+    },
+    {
+      "id": 145767408065,
+      "name": "windows-engine",
+      "conclusion": "failure",
+      "failed_steps": [
+        "Independently verify source custody and execute actual Windows Godot"
+      ]
+    }
+  ],
+  "disposition": "FAIL",
+  "linux": {
+    "failure_stage": "Original compact-rest admission census",
+    "failure": "Historical v1 expects Capacity for case0336; new exact transposed cover prepares16 rectangles",
+    "full_main_engine_campaign": "PASS",
+    "motion_and_native_scientific_evidence_execution": "COMPLETED_WITH_RETAINED_PHYSICAL_FAILURES",
+    "compact_rest_gate": "FAIL",
+    "matched_performance": "NOT_RUN",
+    "graphical_campaign": "NOT_RUN"
+  },
+  "windows": {
+    "failure_stage": "Main actual-engine campaign independent transition-queue reader",
+    "failure": "Pending WorldCommitted snapshot: motion_observation_available=false, nine active/admitted native debris bodies and no detailed motion record",
+    "reader": "Unavailable motion is not an empty, unadmitted first-credit boundary",
+    "registered_transition_queue_assertions": 1236,
+    "registered_terminal_ok": true,
+    "independent_evidence_reduction": "FAIL",
+    "process_receipts": 74,
+    "raw_log_bytes": 825656914,
+    "source_inputs_verified": 1755,
+    "scientific_comparisons": "NOT_RUN",
+    "matched_performance": "NOT_RUN",
+    "graphical_campaign": "NOT_RUN",
+    "windows_evaluator": "NOT_RUN"
+  },
+  "historical_failures_retained": true,
+  "physical_admission": "EXPERIMENTAL_DRAFT_HOLD"
+}

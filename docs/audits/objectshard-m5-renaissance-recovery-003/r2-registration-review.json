@@ -1,0 +1,28 @@
+{
+  "schema": "cybersand.m5.recovery003.r2-registration-review.v1",
+  "status": "PASS",
+  "independent_reviewer": "specialist-C-workbench-delivery",
+  "principal_population_check": {
+    "workflow_programmes": 124,
+    "per_platform": 62,
+    "platform_populations_identical": true,
+    "duplicate_markers": 0,
+    "lifecycle_headless_registered": 2,
+    "lifecycle_graphical_calls": 2
+  },
+  "reviewed_file_sha256": {
+    ".github/workflows/objectshard-m5-renaissance-002.yml": "0e9eec04991102b0789074d1e3622092162ea3ee733e5003e809f4453628756c",
+    "tools/objectshard_m5/synthesis_qualification/build_and_run.py": "aff4776d497f1fa34d826488cba0d57833e7318408de98d577dfd0c5ada015be",
+    "tools/objectshard_m5/synthesis_qualification/package_windows.py": "8aadebcd3cef8c4a7a730ef5e0f26fce8d89572fc36312567f7c82affa322996"
+  },
+  "findings": [
+    "All122 prior headless registrations retained; exactly2 new lifecycle entries with marker dispatch.",
+    "Both actual graphical calls register lifecycle.",
+    "Fresh extracted evaluator executes five actual staged project programmes with independent readers.",
+    "Bounded stress reference applies only to its exact marker; original report bytes remain staged and verified.",
+    "Cold ancestry verification is read-only, runs after telemetry creates output directory, and propagates failure on MSVC."
+  ],
+  "limits": [
+    "Source review and registration checks do not establish new hosted execution or Windows package success."
+  ]
+}

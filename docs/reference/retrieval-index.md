@@ -4,7 +4,7 @@ status: Current
 document-kind: navigation
 scope: Question-to-canonical-document routes; detailed answers belong to the linked contracts
 canonical-for: []
-last-reviewed: 2026-11-21
+last-reviewed: 2026-12-05
 related-documents: [../README.md, retrieval-corpus.json, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/atlas-agent-runner.md, ../architecture/pressure-optimization.md]
 ---
 
@@ -16,6 +16,16 @@ The [experimental evaluation guide](../operations/objectshard-m5-destruction-eva
 owns representation custody, bounded capacity, reusable compact lifecycle,
 continuing authoring and owner controls. The [focused questions](retrieval-questions-objectshard-m5.json)
 keep that candidate scope distinct from accepted main and physical owner acceptance.
+Recovery 003 / #941 preserves exact Renaissance 002 source and continues #924
+with moving cuts, compact recutting, explicit cancellation, full compact-capacity
+reuse and ten authored environmental scenes. The guide preserves the original
+405-case obligation and identifies the 132-slot source versus separately owned
+198-slot/Megaflora integration boundary.
+The [recovery register](../audits/objectshard-m5-renaissance-recovery-003/README.md)
+keeps exact bytes, tree-equivalent publication and new corrections distinct.
+The [readback performance reference](../research/objectshard-m5-readback-performance.md)
+defines exact payload caching, bounded display observations and the distinction
+between scoped local timings and integrated application qualification.
 
 ## Mechanical consumer convergence
 

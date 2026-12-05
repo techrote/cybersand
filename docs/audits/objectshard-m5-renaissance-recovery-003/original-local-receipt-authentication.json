@@ -1,0 +1,1285 @@
+{
+  "schema": "cybersand.m5.original-local-receipt-authentication.v1",
+  "timestamp_utc": "2026-12-05T15:56:53.673478+00:00",
+  "reviewer": "compact_mechanics",
+  "status": "PASS_BYTE_SOURCE_AND_RETAINED_RECEIPT_AUTHENTICATION",
+  "method": "Streaming raw SHA256 and bounded 2048-byte line headers; complete manifests hashed against actual Git blobs; only small stored reductions parsed",
+  "new_engine_execution": false,
+  "new_physical_reduction": false,
+  "new_hosted_qualification": false,
+  "integrated006": {
+    "audit_record": {
+      "path": "/workspace/scratch/e6cc12d4008b/cybersand/docs/audits/objectshard-m5-destruction-renaissance-002/local-integrated-006.json",
+      "bytes": 295989,
+      "sha256": "f1fe792fb75d51f5373be005e073ad0fec578ada059c42943eb9ce71e29662d4"
+    },
+    "source_custody": {
+      "source": "21582815df500ef78b53dfe60efe741858e0a64a",
+      "tree": "01c62538937061bb98d29aa5908ce22a8dbc7c1e",
+      "input_count": 1678,
+      "all_inputs_match_recomputed_git_blob_sha256": true,
+      "git_blob_sha1_recomputed": true,
+      "commit_payload_sha1_verified": true,
+      "before_after_bytes_identical": true,
+      "source_before": {
+        "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-r6/source.json",
+        "bytes": 194585,
+        "sha256": "69f6e3ed51839a68f45bd995434b899ff357a3c857c00969c8c8879e062c9ec8"
+      },
+      "source_after": {
+        "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-r6/source-after.json",
+        "bytes": 194585,
+        "sha256": "69f6e3ed51839a68f45bd995434b899ff357a3c857c00969c8c8879e062c9ec8"
+      }
+    },
+    "programmes": 15,
+    "assertions": 45811,
+    "records": [
+      {
+        "programme": "compact_recut",
+        "checks": 5051,
+        "raw_log": {
+          "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-r6/compact_recut.log",
+          "bytes": 116387353,
+          "sha256": "3433e43f77eb9e464d5d2d8c207e3e1fbcf6ce6ee7b4d541cb0f72055df51214",
+          "line_count": 5,
+          "bounded_terminal_headers": [
+            {
+              "marker": "M5_COMPACT_RECUT_RESULT",
+              "checks": 5051,
+              "case_id": null
+            }
+          ],
+          "diagnostic_headers": []
+        },
+        "process_receipt": {
+          "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-r6/compact_recut.process.json",
+          "bytes": 692,
+          "sha256": "7cb555c5aa46e9391ac27798a0b995b281929661cc34ab40f3ea71ba9571906b"
+        },
+        "process_exit_code": 0,
+        "initial_reader_ok": true,
+        "initial_reader_error": null,
+        "corrected_reader_disposition": null,
+        "independent_receipt": {
+          "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-r6/compact_recut.independent.json",
+          "bytes": 7757,
+          "sha256": "c24be4d2703ebe7e48975eb486c40d72db2bdc76c68c154263f1585e6e957855"
+        },
+        "independent_receipt_matches_audit": true
+      },
+      {
+        "programme": "compact_ui",
+        "checks": 85,
+        "raw_log": {
+          "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-r6/compact_ui.log",
+          "bytes": 288306,
+          "sha256": "9ed8264df321d539784cc4507ff12b327bee59daadc2261e481e3c6b7f5baed8",
+          "line_count": 6,
+          "bounded_terminal_headers": [
+            {
+              "marker": "M5_RENAISSANCE_COMPACT_UI_RESULT",
+              "checks": 85,
+              "case_id": null
+            }
+          ],
+          "diagnostic_headers": []
+        },
+        "process_receipt": {
+          "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-r6/compact_ui.process.json",
+          "bytes": 687,
+          "sha256": "c9126804f32b4cedf264658372d438cb70dbee9d722c93d9dcc376bf84bca486"
+        },
+        "process_exit_code": 0,
+        "initial_reader_ok": true,
+        "initial_reader_error": null,
+        "corrected_reader_disposition": null,
+        "independent_receipt": {
+          "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-r6/compact_ui.independent.json",
+          "bytes": 2188,
+          "sha256": "ac1392b27cca2588b4bfa030857259dae51d56c44ebfdd79ddec984c170c5a4e"
+        },
+        "independent_receipt_matches_audit": true
+      },
+      {
+        "programme": "compact_ui_pump",
+        "checks": 110,
+        "raw_log": {
+          "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-r6/compact_ui_pump.log",
+          "bytes": 1814693,
+          "sha256": "8d495e8bab60583e078882b5c4453630dd2f0811d35a1c70c698f1b42a9f1476",
+          "line_count": 6,
+          "bounded_terminal_headers": [
+            {
+              "marker": "M5_RENAISSANCE_COMPACT_UI_PUMP_RESULT",
+              "checks": 110,
+              "case_id": null
+            }
+          ],
+          "diagnostic_headers": []
+        },
+        "process_receipt": {
+          "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-r6/compact_ui_pump.process.json",
+          "bytes": 697,
+          "sha256": "26599371c789b6439b2c097e19baffe31bb4aaba6245d17ce8ed997aa68cbd8f"
+        },
+        "process_exit_code": 0,
+        "initial_reader_ok": true,
+        "initial_reader_error": null,
+        "corrected_reader_disposition": null,
+        "independent_receipt": {
+          "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-r6/compact_ui_pump.independent.json",
+          "bytes": 2603,
+          "sha256": "0fc057424085a04c014f0742ff9b724c139214abb21faab82c5dca2c9f9a6ba4"
+        },
+        "independent_receipt_matches_audit": true
+      },
+      {
+        "programme": "recut_gallery",
+        "checks": 204,
+        "raw_log": {
+          "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-r6/recut_gallery.log",
+          "bytes": 1202596,
+          "sha256": "1b8639127a67ada77128a0b3f3dc11b3c235daf484a0478b56cb50df3692208e",
+          "line_count": 6,
+          "bounded_terminal_headers": [
+            {
+              "marker": "M5_RENAISSANCE_RECUT_GALLERY_RESULT",
+              "checks": 204,
+              "case_id": null
+            }
+          ],
+          "diagnostic_headers": []
+        },
+        "process_receipt": {
+          "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-r6/recut_gallery.process.json",
+          "bytes": 693,
+          "sha256": "801fbb023d9da8e77fc26309d2b7b05d425591f306732956b8dd5f4897386204"
+        },
+        "process_exit_code": 0,
+        "initial_reader_ok": true,
+        "initial_reader_error": null,
+        "corrected_reader_disposition": null,
+        "independent_receipt": {
+          "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-r6/recut_gallery.independent.json",
+          "bytes": 1896,
+          "sha256": "1d3f8475ddd6bb554d24e560260796242fb0642fe1c6bc66d026bb9df8c1e818"
+        },
+        "independent_receipt_matches_audit": true
+      },
+      {
+        "programme": "presentation_observation",
+        "checks": 1507,
+        "raw_log": {
+          "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-r6/presentation_observation.log",
+          "bytes": 124570,
+          "sha256": "d9900a747f0ac973aa85322f3f81f65edeb0364d1201459ca8cece5eef6e27d1",
+          "line_count": 5,
+          "bounded_terminal_headers": [
+            {
+              "marker": "M5_PRESENTATION_OBSERVATION_RESULT",
+              "checks": 1507,
+              "case_id": null
+            }
+          ],
+          "diagnostic_headers": []
+        },
+        "process_receipt": {
+          "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-r6/presentation_observation.process.json",
+          "bytes": 715,
+          "sha256": "6812744f21a37508057e3e599bbc689a03e13a8eaa37bdc374bc9cd05fe5b5e6"
+        },
+        "process_exit_code": 0,
+        "initial_reader_ok": true,
+        "initial_reader_error": null,
+        "corrected_reader_disposition": null,
+        "independent_receipt": {
+          "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-r6/presentation_observation.independent.json",
+          "bytes": 1209,
+          "sha256": "f7fb52fde1df2387ed3549eb1aa86b7a7f94e4ae139fe95053ee24b03e7725ec"
+        },
+        "independent_receipt_matches_audit": true
+      },
+      {
+        "programme": "fast_return",
+        "checks": 855,
+        "raw_log": {
+          "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-r6/fast_return.log",
+          "bytes": 834200,
+          "sha256": "13d9945795d62da4c02e3d3b6bba1a50edb7a1965f47dd3691d082ec7eeec9c9",
+          "line_count": 5,
+          "bounded_terminal_headers": [
+            {
+              "marker": "M5_FAST_RETURN_RESULT",
+              "checks": 855,
+              "case_id": null
+            }
+          ],
+          "diagnostic_headers": []
+        },
+        "process_receipt": {
+          "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-r6/fast_return.process.json",
+          "bytes": 688,
+          "sha256": "5223c4f2adf6be7a3073491465ad46533077cfbb6abbec7da906f22c78efb37f"
+        },
+        "process_exit_code": 0,
+        "initial_reader_ok": false,
+        "initial_reader_error": "ValueError('Invalid fixture assertions')",
+        "corrected_reader_disposition": "PASS",
+        "independent_receipt": {
+          "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-r6/fast_return-corrected-independent.json",
+          "bytes": 2149,
+          "sha256": "3b94ed8df7a4a952b5980e55d8115e8a3b668e203679e10c751bde800b9e9cf1"
+        },
+        "independent_receipt_matches_audit": true
+      },
+      {
+        "programme": "receipt_isolation",
+        "checks": 1971,
+        "raw_log": {
+          "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-r6/receipt_isolation.log",
+          "bytes": 8753911,
+          "sha256": "b31f2ee562bae71e82f340c893f46285dc668ed5b36ff8b28be726af7f3f2ff0",
+          "line_count": 5,
+          "bounded_terminal_headers": [
+            {
+              "marker": "M5_RECEIPT_ISOLATION_RESULT",
+              "checks": 1971,
+              "case_id": null
+            }
+          ],
+          "diagnostic_headers": []
+        },
+        "process_receipt": {
+          "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-r6/receipt_isolation.process.json",
+          "bytes": 700,
+          "sha256": "49f6ebb2238c1c7ce4e5d2cf5b5592729b7ef210f254f7656d86fba65cca8aee"
+        },
+        "process_exit_code": 0,
+        "initial_reader_ok": true,
+        "initial_reader_error": null,
+        "corrected_reader_disposition": null,
+        "independent_receipt": {
+          "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-r6/receipt_isolation.independent.json",
+          "bytes": 314,
+          "sha256": "44b757665cf8d721f7681361c8a8ce024b670a208a7914397a714aebfd9cb95b"
+        },
+        "independent_receipt_matches_audit": true
+      },
+      {
+        "programme": "interval_frontier",
+        "checks": 621,
+        "raw_log": {
+          "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-r6/interval_frontier.log",
+          "bytes": 1219491,
+          "sha256": "fc355da5ee64d975437af8c4fbb4807baf267ace61646f1a80c6d5fe35600299",
+          "line_count": 5,
+          "bounded_terminal_headers": [
+            {
+              "marker": "M5_INTERVAL_FRONTIER_RESULT",
+              "checks": 621,
+              "case_id": null
+            }
+          ],
+          "diagnostic_headers": []
+        },
+        "process_receipt": {
+          "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-r6/interval_frontier.process.json",
+          "bytes": 701,
+          "sha256": "6dcf6d1d7b20294583ffaced811f7ac9bae6f7584ccf4d16dfa7e4c1ed851fe9"
+        },
+        "process_exit_code": 0,
+        "initial_reader_ok": true,
+        "initial_reader_error": null,
+        "corrected_reader_disposition": null,
+        "independent_receipt": {
+          "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-r6/interval_frontier.independent.json",
+          "bytes": 506,
+          "sha256": "382afab2516e484827b969a48f9879f590f4e684fe87300844eec348d2e27c32"
+        },
+        "independent_receipt_matches_audit": true
+      },
+      {
+        "programme": "dynamic_destruction",
+        "checks": 898,
+        "raw_log": {
+          "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-r6/dynamic_destruction.log",
+          "bytes": 10022159,
+          "sha256": "29198b238879f6f16e1453a06b591eedce9e81d6cd4edf0b53a05ac1fefa1811",
+          "line_count": 5,
+          "bounded_terminal_headers": [
+            {
+              "marker": "M5_DYNAMIC_DESTRUCTION_RESULT",
+              "checks": 898,
+              "case_id": "M5-R2-dynamic-recursive-w1-001"
+            }
+          ],
+          "diagnostic_headers": []
+        },
+        "process_receipt": {
+          "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-r6/dynamic_destruction.process.json",
+          "bytes": 705,
+          "sha256": "eebd712dc346fa8cf39ee31b9fc380d1cf9c5b442471e961ae3caf04ca4b48a2"
+        },
+        "process_exit_code": 0,
+        "initial_reader_ok": true,
+        "initial_reader_error": null,
+        "corrected_reader_disposition": null,
+        "independent_receipt": {
+          "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-r6/dynamic_destruction.independent.json",
+          "bytes": 3143,
+          "sha256": "25974038e90bddd5dae36fc01a202349dd461b9b085d634aafc0c93abd1e138b"
+        },
+        "independent_receipt_matches_audit": true
+      },
+      {
+        "programme": "dynamic_native_boundary",
+        "checks": 363,
+        "raw_log": {
+          "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-r6/dynamic_native_boundary.log",
+          "bytes": 875557,
+          "sha256": "87fa840d9a6c70cbe91b95ac1c4810073cafdcf72e0415d4ae8de1e047908137",
+          "line_count": 5,
+          "bounded_terminal_headers": [
+            {
+              "marker": "M5_DYNAMIC_NATIVE_BOUNDARY_RESULT",
+              "checks": 363,
+              "case_id": "M5-R2-moving-native-padding-boundary-001"
+            }
+          ],
+          "diagnostic_headers": []
+        },
+        "process_receipt": {
+          "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-r6/dynamic_native_boundary.process.json",
+          "bytes": 713,
+          "sha256": "520581e700fb12838bc16d4825cf5c7a4f22464264913c9143f22a8c6b74afc4"
+        },
+        "process_exit_code": 0,
+        "initial_reader_ok": true,
+        "initial_reader_error": null,
+        "corrected_reader_disposition": null,
+        "independent_receipt": {
+          "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-r6/dynamic_native_boundary.independent.json",
+          "bytes": 1291,
+          "sha256": "ee7242b788ebc160500ad32f2a2f8080ec9ace0e1acc9120d439a820779e3820"
+        },
+        "independent_receipt_matches_audit": true
+      },
+      {
+        "programme": "compact_envelope",
+        "checks": 2074,
+        "raw_log": {
+          "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-r6/compact_envelope.log",
+          "bytes": 43966626,
+          "sha256": "ec4721d3db642ffb8382481f98ab868ea508eacc474a2428c0a399f38ff66452",
+          "line_count": 5,
+          "bounded_terminal_headers": [
+            {
+              "marker": "M5_COMPACT_ENVELOPE_RESULT",
+              "checks": 2074,
+              "case_id": null
+            }
+          ],
+          "diagnostic_headers": []
+        },
+        "process_receipt": {
+          "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-r6/compact_envelope.process.json",
+          "bytes": 698,
+          "sha256": "35b644c54a0d2f674031fe0b7f56ce25ce495c404a0c7e723d7e7091e88d3eb1"
+        },
+        "process_exit_code": 0,
+        "initial_reader_ok": true,
+        "initial_reader_error": null,
+        "corrected_reader_disposition": null,
+        "independent_receipt": {
+          "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-r6/compact_envelope.independent.json",
+          "bytes": 1759,
+          "sha256": "ece534841d86ed136e6347b47abb160f848aab7a484f31c7d416f2e8f6618376"
+        },
+        "independent_receipt_matches_audit": true
+      },
+      {
+        "programme": "compact_envelope_reuse",
+        "checks": 1581,
+        "raw_log": {
+          "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-r6/compact_envelope_reuse.log",
+          "bytes": 41758769,
+          "sha256": "97a43a8d419ec26afa9a5e89b782a98d1fe9b0920898d5f1d3cff2531e3343fb",
+          "line_count": 5,
+          "bounded_terminal_headers": [
+            {
+              "marker": "M5_COMPACT_ENVELOPE_REUSE_RESULT",
+              "checks": 1581,
+              "case_id": null
+            }
+          ],
+          "diagnostic_headers": []
+        },
+        "process_receipt": {
+          "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-r6/compact_envelope_reuse.process.json",
+          "bytes": 710,
+          "sha256": "70f7ccb1924431f6a25ec6049ccee964553f75ef4d280a3f98558ef1cf018e30"
+        },
+        "process_exit_code": 0,
+        "initial_reader_ok": true,
+        "initial_reader_error": null,
+        "corrected_reader_disposition": null,
+        "independent_receipt": {
+          "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-r6/compact_envelope_reuse.independent.json",
+          "bytes": 6569,
+          "sha256": "3606c7dac8038966943f2f1d36d8c923e664c5bbd53d95202f865a28bbf8ebe9"
+        },
+        "independent_receipt_matches_audit": true
+      },
+      {
+        "programme": "scene_gallery",
+        "checks": 4186,
+        "raw_log": {
+          "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-r6/scene_gallery.log",
+          "bytes": 3090354,
+          "sha256": "da0d9931f966835dd4becacec9e89fa18e1762b58f3f034f4304be895a0786dc",
+          "line_count": 6,
+          "bounded_terminal_headers": [
+            {
+              "marker": "M5_RENAISSANCE_GALLERY_RESULT",
+              "checks": 4186,
+              "case_id": null
+            }
+          ],
+          "diagnostic_headers": []
+        },
+        "process_receipt": {
+          "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-r6/scene_gallery.process.json",
+          "bytes": 692,
+          "sha256": "f049a715288727403c97e738cd0b1ebe0fdfc414a80f7fdcac0638ac90f010c3"
+        },
+        "process_exit_code": 0,
+        "initial_reader_ok": true,
+        "initial_reader_error": null,
+        "corrected_reader_disposition": null,
+        "independent_receipt": {
+          "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-r6/scene_gallery.independent.json",
+          "bytes": 6472,
+          "sha256": "22d8cdfddd54fdc00e8e978f7ae8a6678ade450800c8bbb6ad6b670b5188e6b8"
+        },
+        "independent_receipt_matches_audit": true
+      },
+      {
+        "programme": "sync_snapshot",
+        "checks": 1287,
+        "raw_log": {
+          "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-r6/sync_snapshot.log",
+          "bytes": 1014422,
+          "sha256": "cd762cb56637f4956c59383ba35a39d49235baa7dbd551b252c70079a845e8ca",
+          "line_count": 5,
+          "bounded_terminal_headers": [
+            {
+              "marker": "M5_SYNC_SNAPSHOT_RESULT",
+              "checks": 1287,
+              "case_id": null
+            }
+          ],
+          "diagnostic_headers": []
+        },
+        "process_receipt": {
+          "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-r6/sync_snapshot.process.json",
+          "bytes": 693,
+          "sha256": "88dcacfaae0918c8029f3fb7ba5ff1a1ce17133b46b1434382b15e8690dd20c7"
+        },
+        "process_exit_code": 0,
+        "initial_reader_ok": true,
+        "initial_reader_error": null,
+        "corrected_reader_disposition": null,
+        "independent_receipt": {
+          "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-r6/sync_snapshot.independent.json",
+          "bytes": 763,
+          "sha256": "92011488bfad6f29cf7826dd15ded83970c093fd5a30d243802e32aac3f700d3"
+        },
+        "independent_receipt_matches_audit": true
+      },
+      {
+        "programme": "native_material_chemistry",
+        "checks": 25018,
+        "raw_log": {
+          "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-r6/native_material_chemistry.log",
+          "bytes": 13321910,
+          "sha256": "ac7c529cd7fe07a16f1e37a3587c085b29a2ef14ee8fbd589c36305392f36a27",
+          "line_count": 5,
+          "bounded_terminal_headers": [
+            {
+              "marker": "M5_RENAISSANCE_NATIVE_CHEMISTRY",
+              "checks": 25018,
+              "case_id": "renaissance-native-chemical-material-43"
+            }
+          ],
+          "diagnostic_headers": []
+        },
+        "process_receipt": {
+          "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-r6/native_material_chemistry.process.json",
+          "bytes": 716,
+          "sha256": "e0cbb5d1225477e904478dfe92bfe6927cd42c1c8d3e09fea641fe90446973ba"
+        },
+        "process_exit_code": 0,
+        "initial_reader_ok": true,
+        "initial_reader_error": null,
+        "corrected_reader_disposition": null,
+        "independent_receipt": {
+          "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-r6/native_material_chemistry.independent.json",
+          "bytes": 3707,
+          "sha256": "a76f3c36f9a1d1490e5662e0b0c819cfdb9f3c341f8cc8a12f59fee5a8663207"
+        },
+        "independent_receipt_matches_audit": true
+      }
+    ],
+    "import": {
+      "process": {
+        "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-r6/import.process.json",
+        "bytes": 596,
+        "sha256": "dca940157073a3d839c6045d42db90c304543a2d33ec7304cd212f98357146f3"
+      },
+      "raw_log": {
+        "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-r6/import.log",
+        "bytes": 1848,
+        "sha256": "8848c44c157223d111a50ad56adcaf5da8bea64004733228666b8d8018a48193",
+        "line_count": 30,
+        "bounded_terminal_headers": [],
+        "diagnostic_headers": []
+      }
+    },
+    "initial_reader_disposition": "FAIL_RETAINED",
+    "corrected_reader_disposition": "PASS_RETAINED_RECEIPT",
+    "reader_correction_commit": "943ced1c50e6a9e753a6c363f7945b7db4111491",
+    "reader_correction_source_sha256": "592a9d4fd65283f485df7bb69d20fd0f40422aa2e304d3ce43708fb4fa534c97",
+    "fast_return_note": "855 actual assertions = original847 plus8 compact_split full-response observations; corrected reader intentionally labels fixture_checks847 as the preserved original population",
+    "original_results": {
+      "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-r6/results.json",
+      "bytes": 9945,
+      "sha256": "e17677ed57f59d7520ecd8305fffbae8a16f93c8bee5f52830a74600e869518b"
+    },
+    "historical847_reader": {
+      "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-r6/fast_return-retained-847-independent.json",
+      "bytes": 2078,
+      "sha256": "8da168fbdf33427e3567fd1d22e6d403ed3a421fc5ce5ce9a04acf0448cc3477"
+    }
+  },
+  "corrected_original_motion": {
+    "audit_record": {
+      "path": "/workspace/scratch/e6cc12d4008b/cybersand/docs/audits/objectshard-m5-destruction-renaissance-002/local-original-motion-quarantine-correction.json",
+      "bytes": 1897,
+      "sha256": "d14b58fa6c30d4e448993a30ba82466b2d19351756cda5be6c23194ade6fb024"
+    },
+    "source_custody": {
+      "source": "10b9a9ae39030586538c147a94ef00200a7fabdf",
+      "tree": "ec60678c213dbfa8fac824e015139b94a8c2f9e9",
+      "input_count": 1679,
+      "all_inputs_match_recomputed_git_blob_sha256": true,
+      "git_blob_sha1_recomputed": true,
+      "commit_payload_sha1_verified": true,
+      "before_after_bytes_identical": true,
+      "source_before": {
+        "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-original-motion-r7/source.json",
+        "bytes": 194713,
+        "sha256": "f074b3976403d6bc0442230ceb2b45b7e09b512818fe97f10bd8a1aa9fe65b1b"
+      },
+      "source_after": {
+        "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-original-motion-r7/source-after.json",
+        "bytes": 194713,
+        "sha256": "f074b3976403d6bc0442230ceb2b45b7e09b512818fe97f10bd8a1aa9fe65b1b"
+      }
+    },
+    "raw_log": {
+      "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-original-motion-r7/actual-original-motion.log",
+      "bytes": 614980979,
+      "sha256": "b3f8d9f9df5702f23f1ea9e90cd463ddbee3777a9f04665ef954ad389ac1401a",
+      "line_count": 125,
+      "bounded_terminal_headers": [
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 465,
+          "case_id": "M5-v1-0007-1-single-43-falling"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 465,
+          "case_id": "M5-v1-0007-1-single-43-falling"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 866,
+          "case_id": "M5-v1-0010-1-single-43-parent_rotation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 866,
+          "case_id": "M5-v1-0010-1-single-43-parent_rotation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 1323,
+          "case_id": "M5-v1-0022-2-compact-43-falling"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 1323,
+          "case_id": "M5-v1-0022-2-compact-43-falling"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 1782,
+          "case_id": "M5-v1-0023-2-compact-43-horizontal"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 1782,
+          "case_id": "M5-v1-0023-2-compact-43-horizontal"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 2247,
+          "case_id": "M5-v1-0024-2-compact-43-parent_translation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 2247,
+          "case_id": "M5-v1-0024-2-compact-43-parent_translation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 2704,
+          "case_id": "M5-v1-0039-2-splinter-43-parent_translation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 2704,
+          "case_id": "M5-v1-0039-2-splinter-43-parent_translation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 3163,
+          "case_id": "M5-v1-0040-2-splinter-43-parent_rotation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 3163,
+          "case_id": "M5-v1-0040-2-splinter-43-parent_rotation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 3626,
+          "case_id": "M5-v1-0052-4-compact-43-falling"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 3626,
+          "case_id": "M5-v1-0052-4-compact-43-falling"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 4095,
+          "case_id": "M5-v1-0053-4-compact-43-horizontal"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 4095,
+          "case_id": "M5-v1-0053-4-compact-43-horizontal"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 4556,
+          "case_id": "M5-v1-0068-4-splinter-43-horizontal"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 4556,
+          "case_id": "M5-v1-0068-4-splinter-43-horizontal"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 5019,
+          "case_id": "M5-v1-0069-4-splinter-43-parent_translation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 5019,
+          "case_id": "M5-v1-0069-4-splinter-43-parent_translation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 5488,
+          "case_id": "M5-v1-0070-4-splinter-43-parent_rotation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 5488,
+          "case_id": "M5-v1-0070-4-splinter-43-parent_rotation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 5957,
+          "case_id": "M5-v1-0082-4-L-43-falling"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 5957,
+          "case_id": "M5-v1-0082-4-L-43-falling"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 6418,
+          "case_id": "M5-v1-0085-4-L-43-parent_rotation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 6418,
+          "case_id": "M5-v1-0085-4-L-43-parent_rotation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 6879,
+          "case_id": "M5-v1-0097-4-irregular-43-falling"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 6879,
+          "case_id": "M5-v1-0097-4-irregular-43-falling"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 7342,
+          "case_id": "M5-v1-0098-4-irregular-43-horizontal"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 7342,
+          "case_id": "M5-v1-0098-4-irregular-43-horizontal"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 7811,
+          "case_id": "M5-v1-0099-4-irregular-43-parent_translation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 7811,
+          "case_id": "M5-v1-0099-4-irregular-43-parent_translation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 8280,
+          "case_id": "M5-v1-0114-8-compact-43-parent_translation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 8280,
+          "case_id": "M5-v1-0114-8-compact-43-parent_translation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 8751,
+          "case_id": "M5-v1-0115-8-compact-43-parent_rotation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 8751,
+          "case_id": "M5-v1-0115-8-compact-43-parent_rotation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 9222,
+          "case_id": "M5-v1-0127-8-splinter-43-falling"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 9222,
+          "case_id": "M5-v1-0127-8-splinter-43-falling"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 9699,
+          "case_id": "M5-v1-0128-8-splinter-43-horizontal"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 9699,
+          "case_id": "M5-v1-0128-8-splinter-43-horizontal"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 10168,
+          "case_id": "M5-v1-0143-8-L-43-horizontal"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 10168,
+          "case_id": "M5-v1-0143-8-L-43-horizontal"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 10639,
+          "case_id": "M5-v1-0144-8-L-43-parent_translation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 10639,
+          "case_id": "M5-v1-0144-8-L-43-parent_translation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 11116,
+          "case_id": "M5-v1-0145-8-L-43-parent_rotation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 11116,
+          "case_id": "M5-v1-0145-8-L-43-parent_rotation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 11593,
+          "case_id": "M5-v1-0157-8-irregular-43-falling"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 11593,
+          "case_id": "M5-v1-0157-8-irregular-43-falling"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 12062,
+          "case_id": "M5-v1-0160-8-irregular-43-parent_rotation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 12062,
+          "case_id": "M5-v1-0160-8-irregular-43-parent_rotation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 12547,
+          "case_id": "M5-v1-0172-16-compact-43-falling"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 12547,
+          "case_id": "M5-v1-0172-16-compact-43-falling"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 13034,
+          "case_id": "M5-v1-0173-16-compact-43-horizontal"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 13034,
+          "case_id": "M5-v1-0173-16-compact-43-horizontal"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 13527,
+          "case_id": "M5-v1-0174-16-compact-43-parent_translation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 13527,
+          "case_id": "M5-v1-0174-16-compact-43-parent_translation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 14012,
+          "case_id": "M5-v1-0189-16-splinter-43-parent_translation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 14012,
+          "case_id": "M5-v1-0189-16-splinter-43-parent_translation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 14499,
+          "case_id": "M5-v1-0190-16-splinter-43-parent_rotation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 14499,
+          "case_id": "M5-v1-0190-16-splinter-43-parent_rotation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 14986,
+          "case_id": "M5-v1-0202-16-L-43-falling"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 14986,
+          "case_id": "M5-v1-0202-16-L-43-falling"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 15479,
+          "case_id": "M5-v1-0203-16-L-43-horizontal"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 15479,
+          "case_id": "M5-v1-0203-16-L-43-horizontal"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 15964,
+          "case_id": "M5-v1-0218-16-irregular-43-horizontal"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 15964,
+          "case_id": "M5-v1-0218-16-irregular-43-horizontal"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 16451,
+          "case_id": "M5-v1-0219-16-irregular-43-parent_translation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 16451,
+          "case_id": "M5-v1-0219-16-irregular-43-parent_translation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 16944,
+          "case_id": "M5-v1-0220-16-irregular-43-parent_rotation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 16944,
+          "case_id": "M5-v1-0220-16-irregular-43-parent_rotation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 17439,
+          "case_id": "M5-v1-0232-17-compact-43-falling"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 17439,
+          "case_id": "M5-v1-0232-17-compact-43-falling"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 17926,
+          "case_id": "M5-v1-0235-17-compact-43-parent_rotation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 17926,
+          "case_id": "M5-v1-0235-17-compact-43-parent_rotation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 18413,
+          "case_id": "M5-v1-0247-17-splinter-43-falling"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 18413,
+          "case_id": "M5-v1-0247-17-splinter-43-falling"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 18902,
+          "case_id": "M5-v1-0248-17-splinter-43-horizontal"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 18902,
+          "case_id": "M5-v1-0248-17-splinter-43-horizontal"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 19397,
+          "case_id": "M5-v1-0249-17-splinter-43-parent_translation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 19397,
+          "case_id": "M5-v1-0249-17-splinter-43-parent_translation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 19884,
+          "case_id": "M5-v1-0264-17-L-43-parent_translation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 19884,
+          "case_id": "M5-v1-0264-17-L-43-parent_translation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 20373,
+          "case_id": "M5-v1-0265-17-L-43-parent_rotation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 20373,
+          "case_id": "M5-v1-0265-17-L-43-parent_rotation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 20862,
+          "case_id": "M5-v1-0277-17-irregular-43-falling"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 20862,
+          "case_id": "M5-v1-0277-17-irregular-43-falling"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 21357,
+          "case_id": "M5-v1-0278-17-irregular-43-horizontal"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 21357,
+          "case_id": "M5-v1-0278-17-irregular-43-horizontal"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 21874,
+          "case_id": "M5-v1-0293-32-compact-43-horizontal"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 21874,
+          "case_id": "M5-v1-0293-32-compact-43-horizontal"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 22393,
+          "case_id": "M5-v1-0294-32-compact-43-parent_translation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 22393,
+          "case_id": "M5-v1-0294-32-compact-43-parent_translation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 22918,
+          "case_id": "M5-v1-0295-32-compact-43-parent_rotation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 22918,
+          "case_id": "M5-v1-0295-32-compact-43-parent_rotation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 23400,
+          "case_id": "M5-v1-0307-32-splinter-43-falling"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 23400,
+          "case_id": "M5-v1-0307-32-splinter-43-falling"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 23917,
+          "case_id": "M5-v1-0310-32-splinter-43-parent_rotation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 23917,
+          "case_id": "M5-v1-0310-32-splinter-43-parent_rotation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 24434,
+          "case_id": "M5-v1-0322-32-L-43-falling"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 24434,
+          "case_id": "M5-v1-0322-32-L-43-falling"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 24953,
+          "case_id": "M5-v1-0323-32-L-43-horizontal"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 24953,
+          "case_id": "M5-v1-0323-32-L-43-horizontal"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 25478,
+          "case_id": "M5-v1-0324-32-L-43-parent_translation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 25478,
+          "case_id": "M5-v1-0324-32-L-43-parent_translation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 26061,
+          "case_id": "M5-v1-0352-64-compact-43-falling"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 26061,
+          "case_id": "M5-v1-0352-64-compact-43-falling"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 26650,
+          "case_id": "M5-v1-0353-64-compact-43-horizontal"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 26650,
+          "case_id": "M5-v1-0353-64-compact-43-horizontal"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 27231,
+          "case_id": "M5-v1-0368-64-splinter-43-horizontal"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 27231,
+          "case_id": "M5-v1-0368-64-splinter-43-horizontal"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 27814,
+          "case_id": "M5-v1-0369-64-splinter-43-parent_translation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 27814,
+          "case_id": "M5-v1-0369-64-splinter-43-parent_translation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 28403,
+          "case_id": "M5-v1-0370-64-splinter-43-parent_rotation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 28403,
+          "case_id": "M5-v1-0370-64-splinter-43-parent_rotation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 28992,
+          "case_id": "M5-v1-0382-64-L-43-falling"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 28992,
+          "case_id": "M5-v1-0382-64-L-43-falling"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PAIR_RESULT",
+          "checks": 29573,
+          "case_id": "M5-v1-0385-64-L-43-parent_rotation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_PROGRESS",
+          "checks": 29573,
+          "case_id": "M5-v1-0385-64-L-43-parent_rotation"
+        },
+        {
+          "marker": "M5_ORIGINAL_MOTION_RESULT",
+          "checks": 29574,
+          "case_id": "M5-v1-0001-1-single-7-rest"
+        }
+      ],
+      "diagnostic_headers": []
+    },
+    "process_receipt": {
+      "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-original-motion-r7/actual-original-motion.process.json",
+      "bytes": 637,
+      "sha256": "8551778b4b32599aeeae3369172a341d226e98f73fd1800c254f7972fb2c04d4"
+    },
+    "completion_receipt": {
+      "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-original-motion-r7/completion.json",
+      "bytes": 975,
+      "sha256": "8e0e365ec250ea5c3c03118d30e2ea766f0f0c767dbe4a8b9856e20fecbf8de3"
+    },
+    "independent_receipt": {
+      "path": "/workspace/scratch/e6cc12d4008b/qualification/integrated-original-motion-r7/independent-original-motion.json",
+      "bytes": 693263,
+      "sha256": "3ea74a47ebc1d004927bace8ad0172e9960b894d66dfab4e321bbd6675a03ac4"
+    },
+    "original_population": 405,
+    "moving_original_identities": 60,
+    "actual_trajectories": 120,
+    "fully_completed_trajectories": 118,
+    "refused_trajectories": 2,
+    "actual_native_intervals": 14301,
+    "adverse_controls": 22,
+    "physical_execution_disposition": "FAIL",
+    "process_exit_code": 1,
+    "failures": [
+      {
+        "case_id": "M5-v1-0010-1-single-43-parent_rotation",
+        "representation": "compact",
+        "native_intervals": 65,
+        "failed_interval": 66,
+        "execution_disposition": "FAIL"
+      },
+      {
+        "case_id": "M5-v1-0307-32-splinter-43-falling",
+        "representation": "compact",
+        "native_intervals": 76,
+        "failed_interval": 77,
+        "execution_disposition": "FAIL"
+      }
+    ],
+    "original_matched_executions": 0,
+    "evidence_reduction": "PASS_RETAINED_RECEIPT"
+  },
+  "current_retained_runtime_bytes_match_recorded_hashes": {
+    "native_sha256": {
+      "path": "/workspace/scratch/e6cc12d4008b/cybersand/godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+      "bytes": 7872072,
+      "sha256": "7822c45b7b478cd401650335f5d3135c157a2db26852cfddd00c04a22826f9ef"
+    },
+    "engine_sha256": {
+      "path": "/workspace/scratch/b5ff5c354306/crash-check/engine/Godot_v4.7-stable_linux.x86_64",
+      "bytes": 144186224,
+      "sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75"
+    },
+    "rapier_sha256": {
+      "path": "/workspace/scratch/e6cc12d4008b/cybersand/godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+      "bytes": 117219088,
+      "sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e"
+    }
+  },
+  "historical_native_build_checkpoint": "882e1433bed7e1026331804c7706c6455b5a25bb",
+  "native_source_paths_compared_to_build": [
+    "native/include",
+    "native/src",
+    "godot/native_extension",
+    "tools/objectshard_m5/native_debris"
+  ],
+  "native_source_differences": {
+    "21582815df500ef78b53dfe60efe741858e0a64a": [],
+    "10b9a9ae39030586538c147a94ef00200a7fabdf": []
+  },
+  "unique_git_blobs_sha1_and_sha256_verified": 1680,
+  "limitations": [
+    "Historical process observations are authenticated retained records, not fresh execution.",
+    "Stored independent reductions and adverse-control outcomes are byte-authenticated; physical predicates were not rerun in this review.",
+    "Native build attribution remains the retained GCC14.2 exploratory record; no pinned rebuild or Windows qualification is inferred.",
+    "The615MB trajectory log was streamed for hashes and bounded headers, not parsed as a complete in-memory object."
+  ],
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "owner_acceptance": false,
+  "root_repository_mutations": false
+}

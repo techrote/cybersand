@@ -1,0 +1,864 @@
+{
+  "schema": "cybersand.m5.hosted-native-independent-review.v1",
+  "reviewed_utc": "2026-12-05T15:36:36.591164+00:00",
+  "run_id": 47535482991,
+  "source": "d9ff3191b0ce224fd85927be123f7a13b0bd8c63",
+  "tree": "b1c8fec227464ab639178515582fba2aff71353e",
+  "mode": "msvc",
+  "status": "PASS",
+  "archive_sha256": "3579db3847777277aa58f98f2c4916b4c1aceedca4272cee5ba2b25797ffb42e",
+  "source_inputs_verified": 1741,
+  "ordinary_fixture_assertions": 183122,
+  "ordinary_fixtures": {
+    "storage": 13672,
+    "contact": 81255,
+    "chemistry": 4472,
+    "coordinator": 25459,
+    "admission": 28092,
+    "external_fire": 7261,
+    "material_census": 22,
+    "digest_cache": 2621,
+    "stored_payload": 20268
+  },
+  "native_foundation": {
+    "ok": true,
+    "required_cases": 193,
+    "completed_cases": 193,
+    "exact_order": true,
+    "no_filter": true,
+    "log_sha256": "b0b2a5d38aacf6de1febbe7f121824496397f3079de89f6fe2815c8279b44fdf",
+    "scope": "Actual complete native test registry; no graphical or owner-hardware claim"
+  },
+  "foundation_adverse_controls": [
+    {
+      "case": "missing_case",
+      "refused": true
+    },
+    {
+      "case": "duplicate_case",
+      "refused": true
+    },
+    {
+      "case": "reordered_cases",
+      "refused": true
+    },
+    {
+      "case": "unknown_case",
+      "refused": true
+    },
+    {
+      "case": "filtered_total",
+      "refused": true
+    },
+    {
+      "case": "missing_terminal",
+      "refused": true
+    },
+    {
+      "case": "duplicate_terminal",
+      "refused": true
+    },
+    {
+      "case": "late_assertion",
+      "refused": true
+    },
+    {
+      "case": "address_sanitizer",
+      "refused": true
+    },
+    {
+      "case": "undefined_behavior",
+      "refused": true
+    }
+  ],
+  "processes": [
+    {
+      "label": "reference",
+      "log_sha256": "cd799c3873ffe5150b039e523bb6e7d2bd8e2e99a8f186860f3a3d60560af9ab",
+      "status": "PASS"
+    },
+    {
+      "label": "original-capture",
+      "log_sha256": "4ddb687d36027cdc77cc36507c501030b8dffb536d05b51cd06f1b5f3432499e",
+      "status": "PASS"
+    },
+    {
+      "label": "canonical-capture",
+      "log_sha256": "5c53d4a6a4b980c4f6c0ed9b3ed6bd56eca5ef387c70d738e7ed1c3c946cd37d",
+      "status": "PASS"
+    },
+    {
+      "label": "micro-destination-contract",
+      "log_sha256": "baa1eadd95de376ae72bf42ebc87d5ae5d22d488642502266ad10f4649455494",
+      "status": "PASS"
+    },
+    {
+      "label": "original-reducer",
+      "log_sha256": "28411d0dd26784793f880c111b6eb46473a5292556ba756d9d492ee733295dc0",
+      "status": "PASS"
+    },
+    {
+      "label": "independent-oracle-controls",
+      "log_sha256": "827027e6e086ec9d691df908065e7a49833a000f772b308711422dcbd6648f8a",
+      "status": "PASS"
+    },
+    {
+      "label": "common-registry",
+      "log_sha256": "b0a029b9190917c32b0a3b2bbde626a17f93de0cf4ee1f423e4a21dbb1cb737c",
+      "status": "PASS"
+    },
+    {
+      "label": "storage",
+      "log_sha256": "97df4882f4294a44adac01568bf4c7e9bf2237636f2ae4aa86ae9d7ff65bf859",
+      "status": "PASS"
+    },
+    {
+      "label": "contact",
+      "log_sha256": "bad17c6f3da1f97c6b2fae2c88abdf2f51a4fb9e12827aec99f4fb783af0f8be",
+      "status": "PASS"
+    },
+    {
+      "label": "chemistry",
+      "log_sha256": "b1c7cf89ecf9d58b4aa8ea617785efc61a1e4ddd5c7e982ed0a955eac23b7a71",
+      "status": "PASS"
+    },
+    {
+      "label": "coordinator",
+      "log_sha256": "b9ce09add5f152bace85c4e744fb369113ff4f0521b0d64c1da46bb7fa54cfeb",
+      "status": "PASS"
+    },
+    {
+      "label": "admission",
+      "log_sha256": "d7481d99ad32188f3e1e18396e0e76eda01e7bb700b0176301fca0231a05bcd4",
+      "status": "PASS"
+    },
+    {
+      "label": "external_fire",
+      "log_sha256": "bed838382e7d8896d95643863764b3aa47aff16caa61ce995e25972a78ed7abd",
+      "status": "PASS"
+    },
+    {
+      "label": "material_census",
+      "log_sha256": "efb3545fbbc920d07bd4e38a38f42df94e44157d18c8f6a9f57bfdc8bd3873dc",
+      "status": "PASS"
+    },
+    {
+      "label": "digest_cache",
+      "log_sha256": "5ee22bb4e6c1c71a0863d6505ca575fd0dff372e295db8d05873c393a0b06c27",
+      "status": "PASS"
+    },
+    {
+      "label": "stored_payload",
+      "log_sha256": "f510c30fa3f4a382b39dccc78bdf589a1f8a6801a78c6033b32a4f935735d324",
+      "status": "PASS"
+    },
+    {
+      "label": "native-owner",
+      "log_sha256": "e990b74cb8e62a4a14fb4571ff53e7798eae4454f3e0ff5d7c86cf9abebed121",
+      "status": "PASS"
+    },
+    {
+      "label": "native-renaissance-owner",
+      "log_sha256": "3de7c5dfcda5db55701c17407d383cf84de7d2542abbc85499f88f03cadfd5d0",
+      "status": "PASS"
+    },
+    {
+      "label": "native-foundation",
+      "log_sha256": "795dbc2e0b5c4fc3014d2c3863249bfcac4629bc9f92fd67bbaedc4ff664efc2",
+      "status": "PASS"
+    }
+  ],
+  "compiler_services": [
+    {
+      "stage": "compile-reference",
+      "current_job_retirement": {
+        "active_after": 0,
+        "active_before": 0,
+        "assigned_before_resume": true,
+        "assigned_processes": 0,
+        "complete": true,
+        "direct_child_status": 0,
+        "lifetime_after": 3,
+        "lifetime_before": 3,
+        "limit_flags": 8192,
+        "listed_processes": 0,
+        "retained_handle_waits": {
+          "6956": 0,
+          "7508": 0
+        },
+        "schema": "cybersand.rapier-production.current-job-retirement.v1",
+        "scope": "Current exact non-breakaway Job plus all retained handles; historical handle coverage remains separate",
+        "termination_requested": true
+      },
+      "historical_handle_coverage_complete": false,
+      "forced_service_retirement": true,
+      "compiler_path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe"
+    },
+    {
+      "stage": "compile-original-capture",
+      "current_job_retirement": {
+        "active_after": 0,
+        "active_before": 0,
+        "assigned_before_resume": true,
+        "assigned_processes": 0,
+        "complete": true,
+        "direct_child_status": 0,
+        "lifetime_after": 3,
+        "lifetime_before": 3,
+        "limit_flags": 8192,
+        "listed_processes": 0,
+        "retained_handle_waits": {
+          "2392": 0,
+          "7732": 0
+        },
+        "schema": "cybersand.rapier-production.current-job-retirement.v1",
+        "scope": "Current exact non-breakaway Job plus all retained handles; historical handle coverage remains separate",
+        "termination_requested": true
+      },
+      "historical_handle_coverage_complete": false,
+      "forced_service_retirement": true,
+      "compiler_path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe"
+    },
+    {
+      "stage": "compile-canonical-capture",
+      "current_job_retirement": {
+        "active_after": 0,
+        "active_before": 0,
+        "assigned_before_resume": true,
+        "assigned_processes": 0,
+        "complete": true,
+        "direct_child_status": 0,
+        "lifetime_after": 3,
+        "lifetime_before": 3,
+        "limit_flags": 8192,
+        "listed_processes": 0,
+        "retained_handle_waits": {
+          "2120": 0,
+          "7668": 0
+        },
+        "schema": "cybersand.rapier-production.current-job-retirement.v1",
+        "scope": "Current exact non-breakaway Job plus all retained handles; historical handle coverage remains separate",
+        "termination_requested": true
+      },
+      "historical_handle_coverage_complete": false,
+      "forced_service_retirement": true,
+      "compiler_path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe"
+    },
+    {
+      "stage": "compile-micro-destination-contract",
+      "current_job_retirement": {
+        "active_after": 0,
+        "active_before": 0,
+        "assigned_before_resume": true,
+        "assigned_processes": 0,
+        "complete": true,
+        "direct_child_status": 0,
+        "lifetime_after": 3,
+        "lifetime_before": 3,
+        "limit_flags": 8192,
+        "listed_processes": 0,
+        "retained_handle_waits": {
+          "2964": 0,
+          "7528": 0
+        },
+        "schema": "cybersand.rapier-production.current-job-retirement.v1",
+        "scope": "Current exact non-breakaway Job plus all retained handles; historical handle coverage remains separate",
+        "termination_requested": true
+      },
+      "historical_handle_coverage_complete": false,
+      "forced_service_retirement": true,
+      "compiler_path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe"
+    },
+    {
+      "stage": "compile-core-world",
+      "current_job_retirement": {
+        "active_after": 0,
+        "active_before": 0,
+        "assigned_before_resume": true,
+        "assigned_processes": 0,
+        "complete": true,
+        "direct_child_status": 0,
+        "lifetime_after": 2,
+        "lifetime_before": 2,
+        "limit_flags": 8192,
+        "listed_processes": 0,
+        "retained_handle_waits": {
+          "2836": 0,
+          "8164": 0
+        },
+        "schema": "cybersand.rapier-production.current-job-retirement.v1",
+        "scope": "Current exact non-breakaway Job plus all retained handles; historical handle coverage remains separate",
+        "termination_requested": true
+      },
+      "historical_handle_coverage_complete": true,
+      "forced_service_retirement": true,
+      "compiler_path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe"
+    },
+    {
+      "stage": "compile-core-material_rules",
+      "current_job_retirement": {
+        "active_after": 0,
+        "active_before": 0,
+        "assigned_before_resume": true,
+        "assigned_processes": 0,
+        "complete": true,
+        "direct_child_status": 0,
+        "lifetime_after": 2,
+        "lifetime_before": 2,
+        "limit_flags": 8192,
+        "listed_processes": 0,
+        "retained_handle_waits": {
+          "3888": 0,
+          "5060": 0
+        },
+        "schema": "cybersand.rapier-production.current-job-retirement.v1",
+        "scope": "Current exact non-breakaway Job plus all retained handles; historical handle coverage remains separate",
+        "termination_requested": true
+      },
+      "historical_handle_coverage_complete": true,
+      "forced_service_retirement": true,
+      "compiler_path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe"
+    },
+    {
+      "stage": "compile-core-scheduler_geometry",
+      "current_job_retirement": {
+        "active_after": 0,
+        "active_before": 0,
+        "assigned_before_resume": true,
+        "assigned_processes": 0,
+        "complete": true,
+        "direct_child_status": 0,
+        "lifetime_after": 2,
+        "lifetime_before": 2,
+        "limit_flags": 8192,
+        "listed_processes": 0,
+        "retained_handle_waits": {
+          "5400": 0,
+          "7172": 0
+        },
+        "schema": "cybersand.rapier-production.current-job-retirement.v1",
+        "scope": "Current exact non-breakaway Job plus all retained handles; historical handle coverage remains separate",
+        "termination_requested": true
+      },
+      "historical_handle_coverage_complete": true,
+      "forced_service_retirement": true,
+      "compiler_path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe"
+    },
+    {
+      "stage": "compile-core-settled_world_discovery",
+      "current_job_retirement": {
+        "active_after": 0,
+        "active_before": 0,
+        "assigned_before_resume": true,
+        "assigned_processes": 0,
+        "complete": true,
+        "direct_child_status": 0,
+        "lifetime_after": 2,
+        "lifetime_before": 2,
+        "limit_flags": 8192,
+        "listed_processes": 0,
+        "retained_handle_waits": {
+          "1508": 0,
+          "7076": 0
+        },
+        "schema": "cybersand.rapier-production.current-job-retirement.v1",
+        "scope": "Current exact non-breakaway Job plus all retained handles; historical handle coverage remains separate",
+        "termination_requested": true
+      },
+      "historical_handle_coverage_complete": true,
+      "forced_service_retirement": true,
+      "compiler_path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe"
+    },
+    {
+      "stage": "compile-core-object_shard",
+      "current_job_retirement": {
+        "active_after": 0,
+        "active_before": 0,
+        "assigned_before_resume": true,
+        "assigned_processes": 0,
+        "complete": true,
+        "direct_child_status": 0,
+        "lifetime_after": 2,
+        "lifetime_before": 2,
+        "limit_flags": 8192,
+        "listed_processes": 0,
+        "retained_handle_waits": {
+          "2960": 0,
+          "2988": 0
+        },
+        "schema": "cybersand.rapier-production.current-job-retirement.v1",
+        "scope": "Current exact non-breakaway Job plus all retained handles; historical handle coverage remains separate",
+        "termination_requested": true
+      },
+      "historical_handle_coverage_complete": true,
+      "forced_service_retirement": true,
+      "compiler_path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe"
+    },
+    {
+      "stage": "compile-core-object_shard_coordinator",
+      "current_job_retirement": {
+        "active_after": 0,
+        "active_before": 0,
+        "assigned_before_resume": true,
+        "assigned_processes": 0,
+        "complete": true,
+        "direct_child_status": 0,
+        "lifetime_after": 2,
+        "lifetime_before": 2,
+        "limit_flags": 8192,
+        "listed_processes": 0,
+        "retained_handle_waits": {
+          "3908": 0,
+          "6256": 0
+        },
+        "schema": "cybersand.rapier-production.current-job-retirement.v1",
+        "scope": "Current exact non-breakaway Job plus all retained handles; historical handle coverage remains separate",
+        "termination_requested": true
+      },
+      "historical_handle_coverage_complete": true,
+      "forced_service_retirement": true,
+      "compiler_path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe"
+    },
+    {
+      "stage": "compile-storage",
+      "current_job_retirement": {
+        "active_after": 0,
+        "active_before": 0,
+        "assigned_before_resume": true,
+        "assigned_processes": 0,
+        "complete": true,
+        "direct_child_status": 0,
+        "lifetime_after": 3,
+        "lifetime_before": 3,
+        "limit_flags": 8192,
+        "listed_processes": 0,
+        "retained_handle_waits": {
+          "3656": 0,
+          "7972": 0
+        },
+        "schema": "cybersand.rapier-production.current-job-retirement.v1",
+        "scope": "Current exact non-breakaway Job plus all retained handles; historical handle coverage remains separate",
+        "termination_requested": true
+      },
+      "historical_handle_coverage_complete": false,
+      "forced_service_retirement": true,
+      "compiler_path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe"
+    },
+    {
+      "stage": "compile-contact",
+      "current_job_retirement": {
+        "active_after": 0,
+        "active_before": 0,
+        "assigned_before_resume": true,
+        "assigned_processes": 0,
+        "complete": true,
+        "direct_child_status": 0,
+        "lifetime_after": 3,
+        "lifetime_before": 3,
+        "limit_flags": 8192,
+        "listed_processes": 0,
+        "retained_handle_waits": {
+          "5424": 0,
+          "6412": 0
+        },
+        "schema": "cybersand.rapier-production.current-job-retirement.v1",
+        "scope": "Current exact non-breakaway Job plus all retained handles; historical handle coverage remains separate",
+        "termination_requested": true
+      },
+      "historical_handle_coverage_complete": false,
+      "forced_service_retirement": true,
+      "compiler_path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe"
+    },
+    {
+      "stage": "compile-chemistry",
+      "current_job_retirement": {
+        "active_after": 0,
+        "active_before": 0,
+        "assigned_before_resume": true,
+        "assigned_processes": 0,
+        "complete": true,
+        "direct_child_status": 0,
+        "lifetime_after": 3,
+        "lifetime_before": 3,
+        "limit_flags": 8192,
+        "listed_processes": 0,
+        "retained_handle_waits": {
+          "4536": 0,
+          "7336": 0
+        },
+        "schema": "cybersand.rapier-production.current-job-retirement.v1",
+        "scope": "Current exact non-breakaway Job plus all retained handles; historical handle coverage remains separate",
+        "termination_requested": true
+      },
+      "historical_handle_coverage_complete": false,
+      "forced_service_retirement": true,
+      "compiler_path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe"
+    },
+    {
+      "stage": "compile-coordinator",
+      "current_job_retirement": {
+        "active_after": 0,
+        "active_before": 0,
+        "assigned_before_resume": true,
+        "assigned_processes": 0,
+        "complete": true,
+        "direct_child_status": 0,
+        "lifetime_after": 3,
+        "lifetime_before": 3,
+        "limit_flags": 8192,
+        "listed_processes": 0,
+        "retained_handle_waits": {
+          "1996": 0,
+          "7704": 0
+        },
+        "schema": "cybersand.rapier-production.current-job-retirement.v1",
+        "scope": "Current exact non-breakaway Job plus all retained handles; historical handle coverage remains separate",
+        "termination_requested": true
+      },
+      "historical_handle_coverage_complete": false,
+      "forced_service_retirement": true,
+      "compiler_path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe"
+    },
+    {
+      "stage": "compile-admission",
+      "current_job_retirement": {
+        "active_after": 0,
+        "active_before": 0,
+        "assigned_before_resume": true,
+        "assigned_processes": 0,
+        "complete": true,
+        "direct_child_status": 0,
+        "lifetime_after": 3,
+        "lifetime_before": 3,
+        "limit_flags": 8192,
+        "listed_processes": 0,
+        "retained_handle_waits": {
+          "2184": 0,
+          "6916": 0
+        },
+        "schema": "cybersand.rapier-production.current-job-retirement.v1",
+        "scope": "Current exact non-breakaway Job plus all retained handles; historical handle coverage remains separate",
+        "termination_requested": true
+      },
+      "historical_handle_coverage_complete": false,
+      "forced_service_retirement": true,
+      "compiler_path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe"
+    },
+    {
+      "stage": "compile-external_fire",
+      "current_job_retirement": {
+        "active_after": 0,
+        "active_before": 0,
+        "assigned_before_resume": true,
+        "assigned_processes": 0,
+        "complete": true,
+        "direct_child_status": 0,
+        "lifetime_after": 3,
+        "lifetime_before": 3,
+        "limit_flags": 8192,
+        "listed_processes": 0,
+        "retained_handle_waits": {
+          "4792": 0,
+          "7924": 0
+        },
+        "schema": "cybersand.rapier-production.current-job-retirement.v1",
+        "scope": "Current exact non-breakaway Job plus all retained handles; historical handle coverage remains separate",
+        "termination_requested": true
+      },
+      "historical_handle_coverage_complete": false,
+      "forced_service_retirement": true,
+      "compiler_path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe"
+    },
+    {
+      "stage": "compile-material_census",
+      "current_job_retirement": {
+        "active_after": 0,
+        "active_before": 0,
+        "assigned_before_resume": true,
+        "assigned_processes": 0,
+        "complete": true,
+        "direct_child_status": 0,
+        "lifetime_after": 3,
+        "lifetime_before": 3,
+        "limit_flags": 8192,
+        "listed_processes": 0,
+        "retained_handle_waits": {
+          "2196": 0,
+          "3048": 0
+        },
+        "schema": "cybersand.rapier-production.current-job-retirement.v1",
+        "scope": "Current exact non-breakaway Job plus all retained handles; historical handle coverage remains separate",
+        "termination_requested": true
+      },
+      "historical_handle_coverage_complete": false,
+      "forced_service_retirement": true,
+      "compiler_path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe"
+    },
+    {
+      "stage": "compile-digest_cache",
+      "current_job_retirement": {
+        "active_after": 0,
+        "active_before": 0,
+        "assigned_before_resume": true,
+        "assigned_processes": 0,
+        "complete": true,
+        "direct_child_status": 0,
+        "lifetime_after": 3,
+        "lifetime_before": 3,
+        "limit_flags": 8192,
+        "listed_processes": 0,
+        "retained_handle_waits": {
+          "1320": 0,
+          "1860": 0
+        },
+        "schema": "cybersand.rapier-production.current-job-retirement.v1",
+        "scope": "Current exact non-breakaway Job plus all retained handles; historical handle coverage remains separate",
+        "termination_requested": true
+      },
+      "historical_handle_coverage_complete": false,
+      "forced_service_retirement": true,
+      "compiler_path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe"
+    },
+    {
+      "stage": "compile-stored_payload",
+      "current_job_retirement": {
+        "active_after": 0,
+        "active_before": 0,
+        "assigned_before_resume": true,
+        "assigned_processes": 0,
+        "complete": true,
+        "direct_child_status": 0,
+        "lifetime_after": 3,
+        "lifetime_before": 3,
+        "limit_flags": 8192,
+        "listed_processes": 0,
+        "retained_handle_waits": {
+          "4808": 0,
+          "652": 0
+        },
+        "schema": "cybersand.rapier-production.current-job-retirement.v1",
+        "scope": "Current exact non-breakaway Job plus all retained handles; historical handle coverage remains separate",
+        "termination_requested": true
+      },
+      "historical_handle_coverage_complete": false,
+      "forced_service_retirement": true,
+      "compiler_path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe"
+    },
+    {
+      "stage": "compile-native-owner",
+      "current_job_retirement": {
+        "active_after": 0,
+        "active_before": 0,
+        "assigned_before_resume": true,
+        "assigned_processes": 0,
+        "complete": true,
+        "direct_child_status": 0,
+        "lifetime_after": 3,
+        "lifetime_before": 3,
+        "limit_flags": 8192,
+        "listed_processes": 0,
+        "retained_handle_waits": {
+          "2128": 0,
+          "6004": 0
+        },
+        "schema": "cybersand.rapier-production.current-job-retirement.v1",
+        "scope": "Current exact non-breakaway Job plus all retained handles; historical handle coverage remains separate",
+        "termination_requested": true
+      },
+      "historical_handle_coverage_complete": false,
+      "forced_service_retirement": true,
+      "compiler_path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe"
+    },
+    {
+      "stage": "compile-native-renaissance-owner",
+      "current_job_retirement": {
+        "active_after": 0,
+        "active_before": 0,
+        "assigned_before_resume": true,
+        "assigned_processes": 0,
+        "complete": true,
+        "direct_child_status": 0,
+        "lifetime_after": 3,
+        "lifetime_before": 3,
+        "limit_flags": 8192,
+        "listed_processes": 0,
+        "retained_handle_waits": {
+          "3532": 0,
+          "4000": 0
+        },
+        "schema": "cybersand.rapier-production.current-job-retirement.v1",
+        "scope": "Current exact non-breakaway Job plus all retained handles; historical handle coverage remains separate",
+        "termination_requested": true
+      },
+      "historical_handle_coverage_complete": false,
+      "forced_service_retirement": true,
+      "compiler_path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe"
+    },
+    {
+      "stage": "compile-native-foundation",
+      "current_job_retirement": {
+        "active_after": 0,
+        "active_before": 0,
+        "assigned_before_resume": true,
+        "assigned_processes": 0,
+        "complete": true,
+        "direct_child_status": 0,
+        "lifetime_after": 3,
+        "lifetime_before": 3,
+        "limit_flags": 8192,
+        "listed_processes": 0,
+        "retained_handle_waits": {
+          "1204": 0,
+          "2272": 0
+        },
+        "schema": "cybersand.rapier-production.current-job-retirement.v1",
+        "scope": "Current exact non-breakaway Job plus all retained handles; historical handle coverage remains separate",
+        "termination_requested": true
+      },
+      "historical_handle_coverage_complete": false,
+      "forced_service_retirement": true,
+      "compiler_path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe"
+    }
+  ],
+  "compiler_historical_handle_coverage_incomplete": 16,
+  "binaries": [
+    {
+      "test": "reference",
+      "sha256": "9b85c36f1be02dc516dd52ac4ae5e0857872d2199077d814d4e534dc394489e2",
+      "size": 291840,
+      "archived_binary_verified": true
+    },
+    {
+      "test": "original-capture",
+      "sha256": "4309207a04d9e8fdce4c24b306d8717e09d90e2d40a1d1397ab73c6cfc978b1e",
+      "size": 314368,
+      "archived_binary_verified": true
+    },
+    {
+      "test": "canonical-capture",
+      "sha256": "fe17ca7c24eb24bbc4d2d86c7223159dffd3fb12ea14cb5666f547d1d768bbe5",
+      "size": 300032,
+      "archived_binary_verified": true
+    },
+    {
+      "test": "micro-destination-contract",
+      "sha256": "52df1ca0ed11267cba16d01200bb3dbda58b43ddeff3fec9e4a6d182d7f39f8e",
+      "size": 296448,
+      "archived_binary_verified": true
+    },
+    {
+      "test": "storage",
+      "sha256": "6b6192635749097803a524bf1c4402dec0594ba672ddb623492617c7b9639155",
+      "size": 289280,
+      "archived_binary_verified": true
+    },
+    {
+      "test": "contact",
+      "sha256": "ddf99d130f7139648ff3fd02d5d7d2eb899b6421b1c1b46adbbfe4f705ed99d3",
+      "size": 286208,
+      "archived_binary_verified": true
+    },
+    {
+      "test": "chemistry",
+      "sha256": "458a497ce4b3a60565e951b28d22178154c7adcc083390f0e1f3e9b18e5d77c4",
+      "size": 904704,
+      "archived_binary_verified": true
+    },
+    {
+      "test": "coordinator",
+      "sha256": "c5f6fc497fd7d5c9b175e8d0558600a75f817e0844e8bbde116e5b6aee2eb5d0",
+      "size": 1737728,
+      "archived_binary_verified": true
+    },
+    {
+      "test": "admission",
+      "sha256": "47bb993edf9363524243daf7ae571bb8d11511684ba44914bdd0e7ce600c1da7",
+      "size": 1054720,
+      "archived_binary_verified": true
+    },
+    {
+      "test": "external_fire",
+      "sha256": "24e616b1d1d2de303527170b704d6be780577d02ae22e45d36cbd3aae2c6911f",
+      "size": 1059328,
+      "archived_binary_verified": true
+    },
+    {
+      "test": "material_census",
+      "sha256": "5761f87185a917cb728a1c68e8ca6a1a1bfe986247bd9705ded201fc955e6dc0",
+      "size": 453632,
+      "archived_binary_verified": true
+    },
+    {
+      "test": "digest_cache",
+      "sha256": "90eed468fc0b4e061d149fab319b7831c60a136320845ecc57786c0cad961d2b",
+      "size": 253952,
+      "archived_binary_verified": true
+    },
+    {
+      "test": "stored_payload",
+      "sha256": "c353024238b638105b7cdc767b7a8b5b3ad473db01e8572721494474712fc435",
+      "size": 416256,
+      "archived_binary_verified": true
+    },
+    {
+      "test": "native-owner",
+      "sha256": "c7f9958bc81801a5f502d574c1a3c016a4db6bd1d456029022b018f491c2b666",
+      "size": 933888,
+      "archived_binary_verified": true
+    },
+    {
+      "test": "native-renaissance-owner",
+      "sha256": "37807c019c9a3d265a4f897c3b648cdf56e68c537ae1e1a7bef9ca0911936c5e",
+      "size": 1015296,
+      "archived_binary_verified": true
+    },
+    {
+      "test": "native-foundation",
+      "sha256": "acf1c062909a4e3c62e0796c4c8ecc0fde979f91240899214de5922a8e5026a8",
+      "size": 2429440,
+      "archived_binary_verified": true
+    }
+  ],
+  "native_owner_checks": 50597,
+  "native_owner_parity_cases": 40,
+  "native_owner_configured_workers": [
+    1,
+    2,
+    4,
+    6
+  ],
+  "native_owner_segments": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "native_renaissance_checks": 335726,
+  "native_renaissance_population": {
+    "renaissance-native-targeted-aba": 1,
+    "renaissance-native-watch-lifetime": 1,
+    "renaissance-native-completed-watch-replacement": 1,
+    "renaissance-native-explicit-support-wake": 1,
+    "renaissance-native-bounded-batch-wake": 1,
+    "renaissance-native-simultaneous-materials": 8,
+    "renaissance-native-simultaneous-population": 3,
+    "renaissance-native-contact-support": 20,
+    "renaissance-native-completed-support-withdrawal": 1,
+    "renaissance-native-owner-total": 1
+  },
+  "reader_unit_tests": 33,
+  "original_reducer_controls": {
+    "positive": 1,
+    "negative": 9
+  },
+  "canonical_capture": "PASS native value oracle; physical acknowledgements SYNTHETIC",
+  "original_405_manifest": "All original identities exact; matched executions NOT_RUN",
+  "actual_engine": "NOT_RUN_IN_THIS_JOB",
+  "physical_owner_acceptance": false,
+  "limits": [
+    "Current compiler Job cleanup does not establish complete historical handle coverage.",
+    "Ordinary Linux make-target binaries are hash-recorded by execution but not carried in this artifact.",
+    "Native World/value tests do not establish actual selected-Rapier trajectory acceptance."
+  ]
+}

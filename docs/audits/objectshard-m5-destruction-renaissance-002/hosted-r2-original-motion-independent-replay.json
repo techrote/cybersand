@@ -1,0 +1,66 @@
+{
+  "schema": "cybersand.m5.hosted-original-independent-replay.v1",
+  "campaign": 47511618487,
+  "review_host": "Linux Python 3; actual logs retain Linux and Windows runtime identities",
+  "records": [
+    {
+      "platform": "linux",
+      "source": "7fc97303eb505d7c10e2aee4c501d8789c6642f5",
+      "tree": "1c7a32d79900eab26536275677f6dc2a9c48a91e",
+      "raw_log_bytes": 614915938,
+      "raw_log_sha256": "7601cab96a1f1681df826d336ce4464e786e3ff3e8d47d5e700b5b24e8bf1fbc",
+      "raw_log_custody": "PASS",
+      "unchanged_reader_sha256": "0ff0986238f97612db22e2a68de847ffa70f17eccbe4b9685719b4153c893042",
+      "evidence_predicate_reduction": "PASS",
+      "adverse_controls": 22,
+      "exact_derived_json_reproduction": "PASS",
+      "exact_differences": [],
+      "physical_execution_disposition": "FAIL",
+      "fully_completed_trajectories": 118,
+      "refused_trajectories": 2,
+      "actual_native_intervals": 14301,
+      "recomputed_json_sha256": "aa4a14c9b939915c7c7bc26bbeab668a76f05dce85e948db50c4339e50ed4821",
+      "published_json_sha256": "a2d0cae05ad5288c2310d5d37f316ed5921430b5579840317c25983ce2dda0b4",
+      "general_representation_equivalence": "INCONCLUSIVE",
+      "original405_fully_matched": "NOT_RUN",
+      "scope": "Full original ZIP log streamed through unchanged reader; exact tuple/list JSON normalization only. Cross-platform floating-point diagnostic differences are retained without an acceptance tolerance."
+    },
+    {
+      "platform": "windows",
+      "source": "7fc97303eb505d7c10e2aee4c501d8789c6642f5",
+      "tree": "1c7a32d79900eab26536275677f6dc2a9c48a91e",
+      "raw_log_bytes": 614913789,
+      "raw_log_sha256": "e52535cd39b85d36ef55f21da9a7f891a0ce45ba1f2f7bddd375c9b902a64660",
+      "raw_log_custody": "PASS",
+      "unchanged_reader_sha256": "0ff0986238f97612db22e2a68de847ffa70f17eccbe4b9685719b4153c893042",
+      "evidence_predicate_reduction": "PASS",
+      "adverse_controls": 22,
+      "exact_derived_json_reproduction": "FAIL",
+      "exact_differences": [
+        {
+          "path": "/pairs/58/position_error/rms",
+          "recomputed": 0.07360215801191965,
+          "published": 0.07360215801191962,
+          "case_id": "M5-v1-0382-64-L-43-falling"
+        },
+        {
+          "path": "/pairs/59/position_error/rms",
+          "recomputed": 7.767144011501455e-05,
+          "published": 7.767144011512908e-05,
+          "case_id": "M5-v1-0385-64-L-43-parent_rotation"
+        }
+      ],
+      "physical_execution_disposition": "FAIL",
+      "fully_completed_trajectories": 118,
+      "refused_trajectories": 2,
+      "actual_native_intervals": 14301,
+      "recomputed_json_sha256": "1d77a3f8124a9b02a8afb58083090585f142257c8c9f48fed8d518df3074d4fa",
+      "published_json_sha256": "a8f1f8959d08a12031afcf807f7ff22a2b3e34302c50c32ff8a203568079fe88",
+      "general_representation_equivalence": "INCONCLUSIVE",
+      "original405_fully_matched": "NOT_RUN",
+      "scope": "Full original ZIP log streamed through unchanged reader; exact tuple/list JSON normalization only. Cross-platform floating-point diagnostic differences are retained without an acceptance tolerance."
+    }
+  ],
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "owner_physical_acceptance": false
+}

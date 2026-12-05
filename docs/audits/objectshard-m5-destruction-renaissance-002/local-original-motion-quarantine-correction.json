@@ -1,0 +1,49 @@
+{
+  "actual_native_intervals": 14301,
+  "adverse_controls": 22,
+  "evidence_reduction": "PASS",
+  "exact_source_and_runtime_unchanged": true,
+  "fully_completed_trajectories": 118,
+  "physical_execution_disposition": "FAIL",
+  "process": {
+    "command": [
+      "/workspace/scratch/b5ff5c354306/crash-check/engine/Godot_v4.7-stable_linux.x86_64",
+      "--headless",
+      "--audio-driver",
+      "Dummy",
+      "--path",
+      "/workspace/scratch/e6cc12d4008b/cybersand/godot",
+      "--script",
+      "res://tests/test_object_shard_m5_original_motion.gd",
+      "--",
+      "--rapier-production-owned"
+    ],
+    "cwd": "/workspace/scratch/e6cc12d4008b/cybersand",
+    "diagnostics": [],
+    "joined": true,
+    "log_bytes": 614980979,
+    "log_sha256": "b3f8d9f9df5702f23f1ea9e90cd463ddbee3777a9f04665ef954ad389ac1401a",
+    "log_storage": "streamed directly to file",
+    "pid": 28,
+    "returncode": 1,
+    "seconds": 84.03200587300125,
+    "status": "PROCESS_EXITED",
+    "terminal_count": 1,
+    "timeout_seconds": 600
+  },
+  "refused_trajectories": 2,
+  "source": "10b9a9ae39030586538c147a94ef00200a7fabdf",
+  "tree": "ec60678c213dbfa8fac824e015139b94a8c2f9e9",
+  "runtime": {
+    "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "native_build_checkpoint": "882e1433b",
+    "native_sha256": "7822c45b7b478cd401650335f5d3135c157a2db26852cfddd00c04a22826f9ef",
+    "native_sources_unchanged": true,
+    "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+    "toolchain": "GCC14.2 exploratory"
+  },
+  "independent_reduction_sha256": "3ea74a47ebc1d004927bace8ad0172e9960b894d66dfab4e321bbd6675a03ac4",
+  "source_input_count": 1679,
+  "hosted_qualification": "NOT_RUN_FOR_THIS_SOURCE",
+  "scope": "Exploratory cumulative local actual engine; original fixture and independent reader unchanged; physical FAIL retained"
+}

@@ -95,7 +95,7 @@ def complete_partition(observed, initial, source, credited, retired=False):
     return actual
 
 
-def phase(observation, source, initial, transfer, credited, expected_phase, changed_mass=False):
+def phase(observation, source, initial, transfer, credited, expected_phase, changed_mass=False, *, motion_admission_on_completion=9):
     status = observation["status"]
     retired = expected_phase == "Complete"
     require(status.get("ok") is True and status["phase"] == expected_phase and
@@ -124,7 +124,7 @@ def phase(observation, source, initial, transfer, credited, expected_phase, chan
             observation["physics_step"] == 0 and observation["full_body_count"] == 16 and
             observation["active_full_body_count"] == (16 if retired else 15),
             "Partial credit consumed time or changed ordinary roster")
-    require(status["motion_admitted"] == (9 if retired else 0) and
+    require(status["motion_admitted"] == (motion_admission_on_completion if retired else 0) and
             (retired or status["installed_terrain"] == []), "Motion or terrain acknowledged before complete credit")
     if credited:
         require(status["physical_credit_source"] == transfer["physical_after"],

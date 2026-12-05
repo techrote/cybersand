@@ -1,0 +1,204 @@
+{
+  "schema": "cybersand.m5.recovery-principal-gates.v1",
+  "frozen_local_application": "0a4870d8aaa3e31ace58581d02cbd3f2b5177332",
+  "frozen_published_application": "d9ff3191b0ce224fd85927be123f7a13b0bd8c63",
+  "documentation_followup": "3e2896272cd346f2ede2280ecbc60a3f262aa812",
+  "checks": {
+    "docs-prepublish.json": {
+      "sha256": "0bfe1ae89703494f798282addf38c8d471d671444cd5a211d21e919ff1a046f0",
+      "result": {
+        "status": "passed",
+        "documents": 207,
+        "navigation_link_documents": 8,
+        "canonical_claims": 366,
+        "local_links": 4865,
+        "heading_anchors": 851,
+        "questions": 33,
+        "errors": [],
+        "warnings": [],
+        "limitations": [
+          "Does not verify source semantics or runtime claims",
+          "Does not fetch external URLs",
+          "Does not rewrite or reattest historical audits",
+          "Retrieval quality requires the separate lexical evaluation and expected-fact review"
+        ]
+      }
+    },
+    "ci-policy-prepublish.json": {
+      "sha256": "4e64d073155dc5a1655bf13eb2060b8f9930ba169e749c6ec486ba2248b1618f",
+      "result": {
+        "status": "passed",
+        "scope": "active CI provider and runner routing",
+        "errors": [],
+        "policy": {
+          "routine_provider": "GitHub-hosted Actions",
+          "external_provider_config": "forbidden unless policy is explicitly changed",
+          "runner_indirection": "forbidden"
+        }
+      }
+    },
+    "m11-prepublish.json": {
+      "sha256": "8a902e9528f585b5d77d40881ac2df4076bff609ad23191bf56b26a0b8d79f3d",
+      "result": {
+        "status": "passed",
+        "scope": "historical M11 integrity; no current runtime acceptance",
+        "historical_source_commit": "05ea45fda7bdd7b0150eb86c4922c202e89e08f4",
+        "records_checked": 18,
+        "source_hashes_checked": 28,
+        "compare_working_tree": false,
+        "working_tree_differences": [],
+        "errors": []
+      }
+    },
+    "integrated-ancestry-verification.json": {
+      "sha256": "7b60899fb4ab9b8834b5d5f06e58d61beb4afa12932ed8cdbd02083c9ca33317",
+      "result": {
+        "ok": true,
+        "raw_commits_verified": 157,
+        "trees_and_external_parents_present": true,
+        "objects_written": false,
+        "refs_changed": false,
+        "checkout_changed": false,
+        "covered_local_head": "0a4870d8aaa3e31ace58581d02cbd3f2b5177332",
+        "covered_published_head": "d9ff3191b0ce224fd85927be123f7a13b0bd8c63"
+      }
+    },
+    "docs-current.json": {
+      "sha256": "0bfe1ae89703494f798282addf38c8d471d671444cd5a211d21e919ff1a046f0",
+      "result": {
+        "status": "passed",
+        "documents": 207,
+        "navigation_link_documents": 8,
+        "canonical_claims": 366,
+        "local_links": 4865,
+        "heading_anchors": 851,
+        "questions": 33,
+        "errors": [],
+        "warnings": [],
+        "limitations": [
+          "Does not verify source semantics or runtime claims",
+          "Does not fetch external URLs",
+          "Does not rewrite or reattest historical audits",
+          "Retrieval quality requires the separate lexical evaluation and expected-fact review"
+        ]
+      }
+    },
+    "repository-check-intake.log": {
+      "sha256": "f1868cdadcfb36772b6154fa53292bae93cb06648ea359a0b4fccf9418d5bf22",
+      "result": {
+        "status": "failed",
+        "scope": "current source/documentation and artifact identity",
+        "documentation": {
+          "status": "passed",
+          "documents": 207,
+          "navigation_link_documents": 8,
+          "canonical_claims": 366,
+          "local_links": 4864,
+          "heading_anchors": 851,
+          "questions": 33,
+          "errors": [],
+          "warnings": [],
+          "limitations": [
+            "Does not verify source semantics or runtime claims",
+            "Does not fetch external URLs",
+            "Does not rewrite or reattest historical audits",
+            "Retrieval quality requires the separate lexical evaluation and expected-fact review"
+          ]
+        },
+        "materialized_runtime_files": [
+          "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+          "godot/tools/gentek_reciprocal"
+        ],
+        "unmaterialized_runtime_files": [
+          "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+          "godot/addons/godot-rapier2d/bin/godot_rapier.wasm",
+          "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.aarch64-linux-android.so",
+          "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.armv7-linux-androideabi.so",
+          "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.i686-linux-android.so",
+          "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.x86_64-linux-android.so",
+          "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.arm64.framework/libgodot_rapier.ios.arm64",
+          "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.x86_64.framework/libgodot_rapier.ios.x86_64",
+          "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.aarch64-unknown-linux-gnu.so",
+          "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.armv7-unknown-linux-gnueabihf.so",
+          "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.i686-unknown-linux-gnu.so",
+          "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/libgodot_rapier.macos.dylib",
+          "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.aarch64-pc-windows-msvc.dll",
+          "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.i686-pc-windows-msvc.dll",
+          "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+          "godot/addons/godot-rapier2d/bin/wasm-nothreads/godot_rapier.wasm",
+          "godot/tools/gentek_reciprocal.exe"
+        ],
+        "errors": [
+          "windows production native provenance: Native compiled source coverage or hashes differ",
+          "linux production native provenance: Native compiled source coverage or hashes differ",
+          "runtime differs from committed LFS identity: godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so"
+        ],
+        "limitations": [
+          "Identity is not execution evidence; read the dated runtime acceptance report",
+          "Retained vendor binaries and platform execution have separate dated provenance",
+          "Historical M11 integrity is checked separately by check_m11_consistency.py"
+        ]
+      }
+    },
+    "python-reader-tests.log": {
+      "sha256": "34ce06b3f5eec9287579d4799ca61224478dba13c155e391f3339e5c1f55b1d5",
+      "status": "PASS",
+      "tests": 33
+    },
+    "focused_retrieval": {
+      "sha256": "0e1be9263f2b4d223584ba2db1cd9c16cfb96a33e6c9e8f057e6ee56ab13c46d",
+      "summary": {
+        "questions": 6,
+        "canonical_hit_at_1": 5,
+        "canonical_hit_at_k": 6,
+        "mrr_at_k": 0.8889,
+        "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness."
+      },
+      "answer_sufficiency": "PASS independent B review: all6 canonical expected-fact sets and all6 returned top5 sets sufficient; all207 corpus hashes match current3e289 source. Canonical hits alone were not treated as correctness."
+    },
+    "docs-r2-freeze.json": {
+      "sha256": "dc1317794cca42ffcc18e65e76687274e5ce0e937c4cd4c1a5378fe1fb8530b7",
+      "result": {
+        "status": "passed",
+        "documents": 207,
+        "navigation_link_documents": 8,
+        "canonical_claims": 366,
+        "local_links": 4866,
+        "heading_anchors": 851,
+        "questions": 33,
+        "errors": [],
+        "warnings": [],
+        "limitations": [
+          "Does not verify source semantics or runtime claims",
+          "Does not fetch external URLs",
+          "Does not rewrite or reattest historical audits",
+          "Retrieval quality requires the separate lexical evaluation and expected-fact review"
+        ]
+      }
+    },
+    "ci-policy-r2-freeze.json": {
+      "sha256": "de5a0b7ed1ae5f1584627aa88fd3757824c924f04bf1ad0e369c9a4a0f6b4072",
+      "result": {
+        "status": "passed",
+        "scope": "active CI provider and runner routing",
+        "errors": [],
+        "policy": {
+          "routine_provider": "GitHub-hosted Actions",
+          "external_provider_config": "forbidden unless policy is explicitly changed",
+          "runner_indirection": "forbidden"
+        }
+      }
+    },
+    "python-reader-tests-r2": {
+      "status": "PASS",
+      "tests": 48,
+      "command": "python -m unittest discover -s tools/objectshard_m5/synthesis_qualification -p 'test_*.py' -q",
+      "observed_exit_code": 0,
+      "scope": "Combined stress, historical-source inventory and existing Python controls after mergingfd79dacb and8fc091; physical execution remains separate."
+    }
+  },
+  "current_production_repository_gate": "FAIL",
+  "scope": "Each gate retains its actual scope and source. No historical or production runtime acceptance is inherited.",
+  "r1_hosted_disposition": "FAIL: five jobs pass; both engines finish programme/science execution then refuse historical performance inventory before benchmark processes. Graphics and evaluator NOT_RUN.",
+  "r2_preparation": "Per-source inventory correction, portable stress references, actual graphical natural lifecycle and fresh-extraction fifth programme integrated; complete new hosted execution required."
+}

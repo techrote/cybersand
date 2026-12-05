@@ -4,11 +4,28 @@ status: Current
 document-kind: reference
 scope: Current implementation map, unresolved correctness and policy decisions, and bounded next checkpoints
 canonical-for: [implementation-status, foundational-priorities, open-decisions]
-last-reviewed: 2026-12-04
+last-reviewed: 2026-12-05
 related-documents: [validation-evidence.md, invariants.md, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/development-claims-remediation-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
 # Status and foundational roadmap
+
+## ObjectShard M5 Renaissance Recovery 003 — 2026-12-05
+
+**Implemented experimental successor / Draft/HOLD, qualification in progress:**
+[PR #941](https://github.com/techrote/cybersand/pull/941) preserves #924 ancestry
+and adds exact payload caching, bounded presentation and successful interval
+observations, isolated public material carriers, moving-parent severance and
+ten authored destruction scenes, bounded compact recutting, explicit cancellation
+and continued natural deposition. Dedicated witnesses exercise the full
+256-atom/64-rectangle compact population and its natural retirement/reuse.
+The [evaluation guide](../operations/objectshard-m5-destruction-evaluation.md)
+defines dry compact, native-release, Water, Acid and thermal domains; the
+[recovery record](../audits/objectshard-m5-renaissance-recovery-003/README.md)
+keeps source-specific execution and comparative performance separate from
+physical equivalence or owner acceptance. The original 405 matched trajectories,
+general motion equivalence and cumulative 198-slot/Megaflora integration remain
+open. Ordinary defaults, selected backend and mechanical capacities are unchanged.
 
 ## ObjectShard M5 Destruction Renaissance — 2026-12-05
 

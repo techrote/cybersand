@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "raw_commits_verified": 157,
+  "trees_and_external_parents_present": true,
+  "objects_written": false,
+  "refs_changed": false,
+  "checkout_changed": false,
+  "covered_local_head": "0a4870d8aaa3e31ace58581d02cbd3f2b5177332",
+  "covered_published_head": "d9ff3191b0ce224fd85927be123f7a13b0bd8c63",
+  "external_original_parents": [
+    "9ede8876533ca175b8c41dfa80176bdcdcb26b61"
+  ],
+  "external_parent_scope": "Only published predecessor #924 is needed; all157 archived original/local commits retain verified exact payloads."
+}

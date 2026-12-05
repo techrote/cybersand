@@ -6,23 +6,94 @@
     {
       "id": "OBJECTSHARD-M5-01",
       "query": "Does continuing ObjectShard destruction increase the ordinary sixteen-body limit?",
-      "canonical": ["operations/objectshard-m5-destruction-evaluation.md"],
-      "facts": ["Ordinary full capacity remains16; four separately bounded compact material slots and4096 sparse native claims are experimental representations.", "PR924 is Draft/HOLD and not accepted main."],
-      "sources": ["../native/include/cybersand/object_shard_coordinator.hpp", "../godot/scripts/object_shard_owned_session.gd"]
+      "canonical": [
+        "operations/objectshard-m5-destruction-evaluation.md"
+      ],
+      "facts": [
+        "Ordinary full capacity remains16; four separately bounded compact material slots and4096 sparse native claims are experimental representations.",
+        "PR941 continues PR924 as Draft/HOLD; neither is accepted main."
+      ],
+      "sources": [
+        "../native/include/cybersand/object_shard_coordinator.hpp",
+        "../godot/scripts/object_shard_owned_session.gd"
+      ]
     },
     {
       "id": "OBJECTSHARD-M5-02",
       "query": "When can a sleeping compact fragment release and reuse its material slot?",
-      "canonical": ["operations/objectshard-m5-destruction-evaluation.md"],
-      "facts": ["Sleep alone is insufficient; supported projection, exact material credit, actual terrain acknowledgement and actual physical resource retirement precede generation-fenced reuse.", "Partial commitment and unsafe projection retain explicit custody."],
-      "sources": ["../native/src/object_shard_microfragment_retirement.inc"]
+      "canonical": [
+        "operations/objectshard-m5-destruction-evaluation.md"
+      ],
+      "facts": [
+        "Sleep alone is insufficient; supported projection, exact material credit, actual terrain acknowledgement and actual physical resource retirement precede generation-fenced reuse.",
+        "Partial commitment and unsafe projection retain explicit custody."
+      ],
+      "sources": [
+        "../native/src/object_shard_microfragment_retirement.inc"
+      ]
     },
     {
       "id": "OBJECTSHARD-M5-03",
       "query": "Can native structural painting continue while compact fragments and native debris are active?",
-      "canonical": ["operations/objectshard-m5-destruction-evaluation.md"],
-      "facts": ["A bounded remote Empty/Wall/RedBrick route uses exact target witnesses, complete actual resource cohorts and a terrain acknowledgement barrier.", "Hot/stateful material, active claims, protected occupancy and nearby targets refuse; successor source needs its own actual-engine qualification.", "Fresh full-body promotion after M5 starts remains unsupported."],
-      "sources": ["../native/src/object_shard_native_edit_with_micro.inc", "../godot/native_extension/object_shard_m5_native_edit.inc"]
+      "canonical": [
+        "operations/objectshard-m5-destruction-evaluation.md"
+      ],
+      "facts": [
+        "A bounded remote Empty/Wall/RedBrick route uses exact target witnesses, complete actual resource cohorts and a terrain acknowledgement barrier.",
+        "Hot/stateful material, active claims, protected occupancy and nearby targets refuse; successor source needs its own actual-engine qualification.",
+        "Fresh full-body promotion after M5 starts remains unsupported."
+      ],
+      "sources": [
+        "../native/src/object_shard_native_edit_with_micro.inc",
+        "../godot/native_extension/object_shard_m5_native_edit.inc"
+      ]
+    },
+    {
+      "id": "OBJECTSHARD-M5-04",
+      "query": "Can bounded M5 presentation observations or cached payload digests authorize material transfer?",
+      "canonical": [
+        "research/objectshard-m5-readback-performance.md"
+      ],
+      "facts": [
+        "The cached digest preserves the existing byte stream and is invalidated by payload, clock and direct custody writes.",
+        "Bounded presentation observations omit historical evidence and provide no transfer acknowledgement; authoritative actions retain existing validation and public full evidence remains the default.",
+        "Local digest and native-query timings do not establish whole-admission, application FPS or owner-hardware performance."
+      ],
+      "sources": [
+        "../native/src/object_shard.cpp",
+        "../godot/native_extension/object_shard_m5_adapter.inc",
+        "../godot/scripts/object_shard_owned_session.gd"
+      ]
+    },
+    {
+      "id": "OBJECTSHARD-M5-05",
+      "query": "Does the nine-scene Renaissance 002 gallery establish general buoyancy or stateful debris transfer?",
+      "canonical": [
+        "operations/objectshard-m5-destruction-evaluation.md"
+      ],
+      "facts": [
+        "Flooded Foundations establishes bounded native Water contacts and exact integer accounting, not general buoyancy.",
+        "Timber Workshop uses three explicitly pre-scorched Wood joints and existing combustion; hot/stateful M5 transfer still refuses conservatively."
+      ],
+      "sources": [
+        "../godot/scripts/object_shard_m5_scene_gallery.gd",
+        "../godot/tests/test_object_shard_m5_scene_gallery.gd"
+      ]
+    },
+    {
+      "id": "OBJECTSHARD-M5-06",
+      "query": "Does the authenticated ObjectShard M5 successor include the complete cumulative 198-slot catalogue and Megaflora?",
+      "canonical": [
+        "operations/objectshard-m5-destruction-evaluation.md"
+      ],
+      "facts": [
+        "The authenticated #924 and accepted-main lineage contains132 slots; the separate frozen #905 lineage contains198.",
+        "Existing IDs and reserved10 are preserved; full catalogue, native biology and accepted edit-custody reconciliation require separate cumulative qualification."
+      ],
+      "sources": [
+        "../native/include/cybersand/material.hpp",
+        "../native/include/cybersand/object_shard_coordinator.hpp"
+      ]
     }
   ]
 }

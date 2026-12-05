@@ -1,0 +1,107 @@
+{
+  "all_1649_campaign_input_files_equal_frozen_integration": true,
+  "build_command": "GODOT_CPP_ROOT=/workspace/scratch/e6cc12d4008b/toolchain/godot-cpp LINUX_CXX=/usr/bin/g++ CYBERSAND_ALLOW_TOOLCHAIN_DRIFT=1 bash tools/build_native_extension.sh",
+  "build_exit": 0,
+  "build_log": {
+    "bytes": 24564,
+    "path": "/workspace/scratch/e6cc12d4008b/m5-b-integrated-build.log",
+    "sha256": "997015de5141c889dabc75a2feb1c7f4bd940211b0d09c0a685be161cd9be1e6"
+  },
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "equivalence_evidence": "git diff --exit-code fbdb1ee4af2606df5ea586f09f5855b70991c808 HEAD -- all build_and_run.SCOPES returned0; source() verified clean inputs",
+  "executed_source": "59c5f9add54a1fb3be52956e5722a9448ceef580",
+  "executed_tree": "a0b8259e4378f57b07734a0b893912ec79670864",
+  "executions": [
+    {
+      "adverse_controls": 13,
+      "checks": 898,
+      "engine_exit": 0,
+      "failures": 0,
+      "raw": {
+        "bytes": 9873798,
+        "path": "/workspace/scratch/e6cc12d4008b/m5-b-integrated-dynamic.log",
+        "sha256": "17ddf29021ed29a21c46992af44f0884913939e58ad1eb6d8f45c339672fc397"
+      },
+      "reducer_exit": 0,
+      "reduction": {
+        "bytes": 4859,
+        "path": "/workspace/scratch/e6cc12d4008b/m5-b-integrated-dynamic-independent.json",
+        "sha256": "f765fdf8307f66b3d96b15e5865628c8f42d23bafe3331087845ef82990906b4"
+      },
+      "test": "dynamic"
+    },
+    {
+      "adverse_controls": 19,
+      "checks": 1581,
+      "engine_exit": 0,
+      "failures": 0,
+      "raw": {
+        "bytes": 41617068,
+        "path": "/workspace/scratch/e6cc12d4008b/m5-b-integrated-maximum-reuse.log",
+        "sha256": "7771e4fda7865780babaed7e11e8fb398c0eb740be13d6a3ec7f4ac269ab0557"
+      },
+      "reducer_exit": 0,
+      "reduction": {
+        "bytes": 8113,
+        "path": "/workspace/scratch/e6cc12d4008b/m5-b-integrated-maximum-reuse-independent.json",
+        "sha256": "5994956f58b5c4f078c8b972902813f090044de0adbbcca4dcd7e4950174501f"
+      },
+      "test": "maximum-reuse"
+    },
+    {
+      "adverse_controls": 15,
+      "checks": 847,
+      "engine_exit": 0,
+      "failures": 0,
+      "raw": {
+        "bytes": 814400,
+        "path": "/workspace/scratch/e6cc12d4008b/m5-b-integrated-fast-return.log",
+        "sha256": "24078c10e298a961234e6826bfd614f42bd4a34477dc644a60abef8cf61149d3"
+      },
+      "reducer_exit": 0,
+      "reduction": {
+        "bytes": 2042,
+        "path": "/workspace/scratch/e6cc12d4008b/m5-b-integrated-fast-return-independent.json",
+        "sha256": "418385a26c154dc8c61653c3fc59f61208cf80e0016525cb43bd3a92061ebeef"
+      },
+      "test": "fast-return"
+    }
+  ],
+  "frozen_integrated_source": "fbdb1ee4af2606df5ea586f09f5855b70991c808",
+  "review": {
+    "correctness_defect_found": false,
+    "findings": [
+      "Digest invalidation covers all private carrier, role, schedule and bounds writers including set_due, staged schedule copies, partial quarantine, retirement/reset and moved-from storage.",
+      "Material-only blocked/support/destination queries preserve the previous material projection; full payload, mutation witness, protected occupancy and relocation postconditions remain authoritative.",
+      "Bounded successful orchestration preserves phase and credited prefix; mutation checks are unchanged. Partial/refusal/deferred/final returns retain complete custody.",
+      "Moving cuts retain actual complete compact cohort and conservative transformed parent bounds; nearby native claims use exact managed mutation reconciliation."
+    ],
+    "limits": "Manual review and bounded executions do not prove all inputs or all exception paths.",
+    "reviewer": "Specialist B, independent of A implementation"
+  },
+  "runtimes": {
+    "engine": {
+      "bytes": 144186224,
+      "path": "/workspace/scratch/b5ff5c354306/crash-check/engine/Godot_v4.7-stable_linux.x86_64",
+      "sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75"
+    },
+    "native": {
+      "bytes": 7780776,
+      "path": "/workspace/scratch/e6cc12d4008b/m5-dynamic/godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+      "sha256": "14c6ba4b32dc70b7af6a6654e98f2431b49ead2339d2d5e9f38d9cfdad8d4253"
+    },
+    "rapier": {
+      "bytes": 117219088,
+      "path": "/workspace/scratch/e6cc12d4008b/m5-dynamic/godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+      "sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e"
+    }
+  },
+  "schema": "cybersand.m5.specialist-b-integrated-review.v1",
+  "scope": "Exploratory GCC14.2, not canonical GCC13.3. Parallel functional executions are not performance evidence, hosted Windows qualification, original405 equivalence or owner acceptance.",
+  "source_inventory": {
+    "bytes": 200687,
+    "path": "/workspace/scratch/e6cc12d4008b/m5-b-integrated-source-inputs.json",
+    "sha256": "d4706fc9f81c9b72a821e37dc523a07bd939d95522cc5a79b758cb90d05dd0e3"
+  }
+}

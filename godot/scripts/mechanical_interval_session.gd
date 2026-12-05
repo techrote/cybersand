@@ -135,7 +135,9 @@ func begin_interval(segment_count: int, interval_delta: float = 1.0 / 60.0) -> D
 	_cancelled_loads = 0
 	_interval_fault = ""
 	_prepared_identity = {}
-	_last_native_receipt = receipt.duplicate(true)
+	# Native returns a fresh detached value; retain it privately. Every public
+	# status/completion path still copies before handing observations to callers.
+	_last_native_receipt = receipt
 	var identity: Dictionary = receipt.get("identity", {})
 	_native_lease = int(identity.get("native_lease", 0))
 	_native_tick_before = int(receipt.get("native_tick", -1))
@@ -163,7 +165,7 @@ func prepare_segment() -> Dictionary:
 	var request: Dictionary = {"native_lease": _native_lease, "interval_id": _interval_id,
 		"generation": _generation, "physics_step": _manual_step_count + 1, "segment_index": _completed_segments}
 	var receipt: Dictionary = _native_world.call("mechanical_segment_prepare", request)
-	_last_native_receipt = receipt.duplicate(true)
+	_last_native_receipt = receipt
 	if not receipt.get("accepted", false):
 		return _interval_refuse("native_prepare_" + str(receipt.get("reason", "refused")))
 	_prepared_identity = receipt.get("identity", {}).duplicate(true)
@@ -177,7 +179,24 @@ func prepare_segment() -> Dictionary:
 		"segment_delta": _segment_delta, "roster_revision": _roster_revision}
 
 
-func advance_segment() -> Dictionary:
+func advance_segment(full_evidence: bool = true) -> Dictionary:
+	if not _on_owner_thread():
+		return {"accepted": false, "reason": "owner_thread"}
+	var result: Dictionary = _advance_segment(full_evidence)
+	if not full_evidence and not result.get("accepted", false):
+		# A bounded synchronous success never becomes a bounded external
+		# failure. Preserve both the retained owner receipt and fresh native
+		# custody, including an explicitly changed binding or its retirement.
+		result["status"] = interval_status()
+		result["partial"] = _interval_phase != "idle" and (_consumed_delta > 0.0 or _native_effects_committed())
+		result["native_binding_current"] = _native_is_current()
+		result["native_custody_available"] = is_instance_valid(_native_world)
+		if is_instance_valid(_native_world):
+			result["native_custody"] = _native_world.call("mechanical_interval_status")
+	return result
+
+
+func _advance_segment(full_evidence: bool) -> Dictionary:
 	if not _on_owner_thread():
 		return {"accepted": false, "reason": "owner_thread"}
 	if _interval_phase != "prepared" or not _native_is_current():
@@ -185,7 +204,7 @@ func advance_segment() -> Dictionary:
 	var admission: Dictionary = super.can_advance()
 	if not admission.get("accepted", false):
 		return admission
-	var native_before: Dictionary = _native_world.call("mechanical_interval_status")
+	var native_before: Dictionary = _native_world.call("mechanical_interval_status", false)
 	if not _valid_native_identity(native_before.get("identity", {}), _completed_segments, _manual_step_count + 1):
 		return _interval_quarantine("native_prepared_frontier_changed")
 	_interval_dispatch = true
@@ -236,10 +255,10 @@ func advance_segment() -> Dictionary:
 		return _interval_quarantine("native_payload_after_consumption")
 	_interval_phase = "awaiting_native"
 	var receipt: Dictionary = _native_world.call("mechanical_segment_commit", _prepared_identity, payload.poses, payload.workbench_sample)
-	_last_native_receipt = receipt.duplicate(true)
+	_last_native_receipt = receipt
 	if not receipt.get("accepted", false):
 		return _interval_quarantine("native_commit_" + str(receipt.get("reason", "refused")))
-	var native_after: Dictionary = _native_world.call("mechanical_interval_status")
+	var native_after: Dictionary = _native_world.call("mechanical_interval_status", false)
 	if (not _valid_native_identity(receipt.get("identity", {}), _completed_segments - 1, _manual_step_count)
 			or not _valid_native_identity(native_after.get("identity", {}))
 			or int(native_after.get("completed_segments", -1)) != _completed_segments
@@ -249,6 +268,11 @@ func advance_segment() -> Dictionary:
 	_native_consumed_delta = float(native_after.consumed_delta)
 	_prepared_identity = {}
 	_interval_phase = "completion_pending" if _completed_segments == _segment_count else "ready"
+	if not full_evidence:
+		return {"accepted": true, "reason": "segment_completed", "observation_scope": "completed-segment-frontier",
+			"generation": _generation, "interval_id": _interval_id, "completed_segments": _completed_segments,
+			"native_completed_segments": _native_completed_segments, "consumed_delta": _consumed_delta,
+			"native_consumed_delta": _native_consumed_delta}
 	return {"accepted": true, "reason": "segment_completed", "observation": observation,
 		"native_receipt": receipt.duplicate(true), "status": interval_status()}
 
@@ -289,10 +313,10 @@ func complete_interval() -> Dictionary:
 			or not _same_time(_native_consumed_delta, _interval_delta)):
 		return _interval_quarantine("interval_time_accounting")
 	var receipt: Dictionary = _native_world.call("mechanical_interval_complete", _lease_request())
-	_last_native_receipt = receipt.duplicate(true)
+	_last_native_receipt = receipt
 	if not receipt.get("accepted", false) or int(receipt.get("native_tick", -1)) != _native_tick_before + 1:
 		return _interval_quarantine("native_semantic_completion")
-	var native_after: Dictionary = _native_world.call("mechanical_interval_status")
+	var native_after: Dictionary = _native_world.call("mechanical_interval_status", false)
 	if (not _valid_native_identity(native_after.get("identity", {}))
 			or int(native_after.get("native_tick", -1)) != _native_tick_before + 1):
 		return _interval_quarantine("native_semantic_readback")
@@ -304,7 +328,7 @@ func complete_interval() -> Dictionary:
 		"interval_id": _interval_id, "interval_delta": _interval_delta, "segment_count": _segment_count,
 		"completed_segments": _completed_segments, "consumed_delta": _consumed_delta,
 		"native_consumed_delta": _native_consumed_delta, "native_tick": _native_tick_before + 1,
-		"cancelled_sustained_loads": _cancelled_loads, "native_receipt": receipt.duplicate(true)}
+		"cancelled_sustained_loads": _cancelled_loads, "native_receipt": receipt}
 	return _last_interval.duplicate(true)
 
 
@@ -318,14 +342,14 @@ func cancel_interval() -> Dictionary:
 		receipt = _native_world.call("mechanical_interval_cancel", _lease_request())
 	_cancel_retained_commands()
 	_sustained_commands.clear()
-	_last_native_receipt = receipt.duplicate(true)
+	_last_native_receipt = receipt
 	if (_consumed_delta > 0.0 or _native_effects_committed()
 		or not receipt.get("accepted", false)):
 		return _interval_quarantine("partial_interval_requires_replacement")
 	_interval_phase = "idle"
 	_prepared_identity = {}
 	return {"accepted": true, "reason": "unconsumed_interval_cancelled", "interval_id": _interval_id,
-		"consumed_delta": 0.0, "native_receipt": receipt}
+		"consumed_delta": 0.0, "native_receipt": receipt.duplicate(true)}
 
 
 func interval_status() -> Dictionary:

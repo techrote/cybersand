@@ -1,0 +1,258 @@
+{
+  "schema": "cybersand.m5.hosted-sanitizer-instrumentation-review.v1",
+  "timestamp_utc": "2026-12-05T15:50:16.259086+00:00",
+  "run_id": 47535482991,
+  "source": "d9ff3191b0ce224fd85927be123f7a13b0bd8c63",
+  "tree": "b1c8fec227464ab639178515582fba2aff71353e",
+  "status": "PASS",
+  "direct_instrumented_compile_commands": [
+    "compile-reference",
+    "compile-original-capture",
+    "compile-canonical-capture",
+    "compile-micro-destination-contract",
+    "compile-native-owner",
+    "compile-native-renaissance-owner",
+    "compile-native-foundation"
+  ],
+  "instrumented_make_commands": 15,
+  "ordinary_instrumented_targets": [
+    "storage",
+    "contact",
+    "chemistry",
+    "coordinator",
+    "admission",
+    "external_fire",
+    "material_census",
+    "digest_cache",
+    "stored_payload"
+  ],
+  "archived_instrumented_binaries": [
+    {
+      "binary": "reference",
+      "sha256": "2f6f133649d78c745503c778d8901816e18440d60a3e38d5dd34756ad79386e7",
+      "instrumentation_symbols_and_runtime_names": [
+        "__asan_init",
+        "__ubsan_handle",
+        "libasan.so",
+        "libubsan.so"
+      ]
+    },
+    {
+      "binary": "original-capture",
+      "sha256": "85761266bf12780b731b7f01748ba40b5330cabf4c19546bf07fb024c7088f9f",
+      "instrumentation_symbols_and_runtime_names": [
+        "__asan_init",
+        "__ubsan_handle",
+        "libasan.so",
+        "libubsan.so"
+      ]
+    },
+    {
+      "binary": "canonical-capture",
+      "sha256": "dff8dd0c83273b7c531f7fa65f380b22b127df514bef27ba481afb578adedee1",
+      "instrumentation_symbols_and_runtime_names": [
+        "__asan_init",
+        "__ubsan_handle",
+        "libasan.so",
+        "libubsan.so"
+      ]
+    },
+    {
+      "binary": "micro-destination-contract",
+      "sha256": "c58825055bfd47654424cc26e1b9518c81fc3535ecfc3c4195caab58d85b412b",
+      "instrumentation_symbols_and_runtime_names": [
+        "__asan_init",
+        "__ubsan_handle",
+        "libasan.so",
+        "libubsan.so"
+      ]
+    },
+    {
+      "binary": "native-owner",
+      "sha256": "c654cfa337363366a1ed0fabd229313d52d747197024fe6ead427d6f028dab93",
+      "instrumentation_symbols_and_runtime_names": [
+        "__asan_init",
+        "__ubsan_handle",
+        "libasan.so",
+        "libubsan.so"
+      ]
+    },
+    {
+      "binary": "native-renaissance-owner",
+      "sha256": "d7e1a3e7760c1a0516f079c93d38111f279029bfc48e5d225e1446ad8677cffb",
+      "instrumentation_symbols_and_runtime_names": [
+        "__asan_init",
+        "__ubsan_handle",
+        "libasan.so",
+        "libubsan.so"
+      ]
+    },
+    {
+      "binary": "native-foundation",
+      "sha256": "d8c43f827934c5aa604a46ee52f2a6be576ed7b51fe67dac3e0bb576458dc929",
+      "instrumentation_symbols_and_runtime_names": [
+        "__asan_init",
+        "__ubsan_handle",
+        "libasan.so",
+        "libubsan.so"
+      ]
+    }
+  ],
+  "runtime_sanitizer_diagnostics": 0,
+  "ASAN_OPTIONS": "detect_leaks=0:strict_string_checks=1",
+  "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1",
+  "option_proof": "Explicit assignments in exact authenticated runner; per-child environment is not separately serialized in process receipts.",
+  "leak_sanitizer": "NOT_RUN (detect_leaks=0)",
+  "compiler_warnings_retained": [
+    {
+      "label": "compile-objectshard-tests",
+      "warning": "native/include/cybersand/water_experiment_policy.hpp:62:24: warning: conversion from \u2018unsigned int\u2019 to \u2018uint16_t\u2019 {aka \u2018short unsigned int\u2019} may change value [-Wconversion]"
+    },
+    {
+      "label": "compile-objectshard-tests",
+      "warning": "native/src/world.cpp:3491:61: warning: conversion from \u2018int\u2019 to \u2018uint16_t\u2019 {aka \u2018short unsigned int\u2019} may change value [-Wconversion]"
+    },
+    {
+      "label": "compile-objectshard-tests",
+      "warning": "native/src/world_pressure.inc:1210:26: warning: declaration of \u2018position\u2019 shadows a previous local [-Wshadow]"
+    },
+    {
+      "label": "compile-objectshard-tests",
+      "warning": "native/src/world_pressure.inc:1488:20: warning: declaration of \u2018begin\u2019 shadows a previous local [-Wshadow]"
+    },
+    {
+      "label": "compile-objectshard-tests",
+      "warning": "native/src/world_pressure_bulk.inc:564:47: warning: declaration of \u2018k\u2019 shadows a previous local [-Wshadow]"
+    },
+    {
+      "label": "compile-objectshard-tests",
+      "warning": "native/src/world_pressure_bulk.inc:679:54: warning: conversion from \u2018long int\u2019 to \u2018int32_t\u2019 {aka \u2018int\u2019} may change value [-Wconversion]"
+    },
+    {
+      "label": "compile-objectshard-tests",
+      "warning": "native/src/world_pressure_bulk.inc:691:59: warning: conversion from \u2018long int\u2019 to \u2018int32_t\u2019 {aka \u2018int\u2019} may change value [-Wconversion]"
+    },
+    {
+      "label": "compile-objectshard-tests",
+      "warning": "native/src/world_pressure_bulk.inc:735:63: warning: conversion from \u2018long int\u2019 to \u2018int32_t\u2019 {aka \u2018int\u2019} may change value [-Wconversion]"
+    },
+    {
+      "label": "compile-objectshard-tests",
+      "warning": "native/include/cybersand/water_experiment_policy.hpp:62:24: warning: conversion from \u2018unsigned int\u2019 to \u2018uint16_t\u2019 {aka \u2018short unsigned int\u2019} may change value [-Wconversion]"
+    },
+    {
+      "label": "compile-objectshard-tests",
+      "warning": "native/src/object_shard_coordinator.cpp:1603:119: warning: conversion from \u2018std::array<cybersand::object_shard::AdmissionCandidate, 16>::size_type\u2019 {aka \u2018long unsigned int\u2019} to \u2018unsigned int\u2019 may change value [-Wconversion]"
+    },
+    {
+      "label": "compile-objectshard-tests",
+      "warning": "native/src/object_shard_microfragment_retirement.inc:47:30: warning: conversion from \u2018long int\u2019 to \u2018double\u2019 may change value [-Wconversion]"
+    },
+    {
+      "label": "compile-objectshard-tests",
+      "warning": "native/src/object_shard_microfragment_retirement.inc:47:64: warning: conversion from \u2018long int\u2019 to \u2018double\u2019 may change value [-Wconversion]"
+    },
+    {
+      "label": "compile-objectshard-tests",
+      "warning": "native/src/object_shard_microfragment_retirement.inc:48:30: warning: conversion from \u2018long int\u2019 to \u2018double\u2019 may change value [-Wconversion]"
+    },
+    {
+      "label": "compile-objectshard-tests",
+      "warning": "native/src/object_shard_microfragment_retirement.inc:48:64: warning: conversion from \u2018long int\u2019 to \u2018double\u2019 may change value [-Wconversion]"
+    },
+    {
+      "label": "compile-objectshard-tests",
+      "warning": "native/src/object_shard_microfragment_retirement.inc:62:54: warning: conversion from \u2018long int\u2019 to \u2018double\u2019 may change value [-Wconversion]"
+    },
+    {
+      "label": "compile-objectshard-tests",
+      "warning": "native/src/object_shard_microfragment_retirement.inc:63:54: warning: conversion from \u2018long int\u2019 to \u2018double\u2019 may change value [-Wconversion]"
+    },
+    {
+      "label": "compile-objectshard-tests",
+      "warning": "native/src/object_shard_microfragment_split.inc:70:65: warning: conversion from \u2018long int\u2019 to \u2018double\u2019 may change value [-Wconversion]"
+    },
+    {
+      "label": "compile-objectshard-tests",
+      "warning": "native/src/object_shard_microfragment_split.inc:70:84: warning: conversion from \u2018long int\u2019 to \u2018double\u2019 may change value [-Wconversion]"
+    },
+    {
+      "label": "compile-objectshard-tests",
+      "warning": "native/src/object_shard_microfragment_split.inc:71:35: warning: conversion from \u2018long int\u2019 to \u2018double\u2019 may change value [-Wconversion]"
+    },
+    {
+      "label": "compile-objectshard-tests",
+      "warning": "native/src/object_shard_microfragment_split.inc:71:68: warning: conversion from \u2018long int\u2019 to \u2018double\u2019 may change value [-Wconversion]"
+    },
+    {
+      "label": "compile-objectshard-tests",
+      "warning": "native/tests/test_object_shard_storage.cpp:435:43: warning: conversion from \u2018long unsigned int\u2019 to \u2018double\u2019 may change value [-Wconversion]"
+    },
+    {
+      "label": "compile-objectshard-tests",
+      "warning": "native/tests/test_object_shard_storage.cpp:439:15: warning: conversion from \u2018std::size_t\u2019 {aka \u2018long unsigned int\u2019} to \u2018double\u2019 may change value [-Wconversion]"
+    },
+    {
+      "label": "compile-objectshard-tests",
+      "warning": "native/tests/test_object_shard_storage.cpp:439:29: warning: conversion from \u2018std::size_t\u2019 {aka \u2018long unsigned int\u2019} to \u2018double\u2019 may change value [-Wconversion]"
+    },
+    {
+      "label": "compile-objectshard-tests",
+      "warning": "native/tests/test_object_shard_storage.cpp:443:25: warning: conversion from \u2018std::size_t\u2019 {aka \u2018long unsigned int\u2019} to \u2018double\u2019 may change value [-Wconversion]"
+    },
+    {
+      "label": "compile-objectshard-tests",
+      "warning": "native/tests/test_object_shard_storage.cpp:443:41: warning: conversion from \u2018std::size_t\u2019 {aka \u2018long unsigned int\u2019} to \u2018double\u2019 may change value [-Wconversion]"
+    },
+    {
+      "label": "compile-objectshard-tests",
+      "warning": "native/tests/test_object_shard_contact.cpp:289:74: warning: conversion from \u2018std::size_t\u2019 {aka \u2018long unsigned int\u2019} to \u2018double\u2019 may change value [-Wconversion]"
+    },
+    {
+      "label": "compile-objectshard-tests",
+      "warning": "native/include/cybersand/water_experiment_policy.hpp:62:24: warning: conversion from \u2018unsigned int\u2019 to \u2018uint16_t\u2019 {aka \u2018short unsigned int\u2019} may change value [-Wconversion]"
+    },
+    {
+      "label": "compile-objectshard-tests",
+      "warning": "native/include/cybersand/water_experiment_policy.hpp:62:24: warning: conversion from \u2018unsigned int\u2019 to \u2018uint16_t\u2019 {aka \u2018short unsigned int\u2019} may change value [-Wconversion]"
+    },
+    {
+      "label": "compile-objectshard-tests",
+      "warning": "native/tests/test_object_shard_coordinator.cpp:624:90: warning: conversion from \u2018int\u2019 to \u2018uint16_t\u2019 {aka \u2018short unsigned int\u2019} may change value [-Wconversion]"
+    },
+    {
+      "label": "compile-objectshard-tests",
+      "warning": "native/tests/test_object_shard_coordinator.cpp:841:92: warning: conversion from \u2018int\u2019 to \u2018int16_t\u2019 {aka \u2018short int\u2019} may change value [-Wconversion]"
+    },
+    {
+      "label": "compile-objectshard-tests",
+      "warning": "native/tests/test_object_shard_coordinator.cpp:1865:34: warning: conversion from \u2018long int\u2019 to \u2018double\u2019 may change value [-Wconversion]"
+    },
+    {
+      "label": "compile-objectshard-tests",
+      "warning": "native/tests/test_object_shard_coordinator.cpp:1865:62: warning: conversion from \u2018long int\u2019 to \u2018double\u2019 may change value [-Wconversion]"
+    },
+    {
+      "label": "compile-objectshard-tests",
+      "warning": "native/tests/test_object_shard_native_debris.inc:65:68: warning: conversion from \u2018int64_t\u2019 {aka \u2018long int\u2019} to \u2018double\u2019 may change value [-Wconversion]"
+    },
+    {
+      "label": "compile-objectshard-tests",
+      "warning": "native/include/cybersand/water_experiment_policy.hpp:62:24: warning: conversion from \u2018unsigned int\u2019 to \u2018uint16_t\u2019 {aka \u2018short unsigned int\u2019} may change value [-Wconversion]"
+    },
+    {
+      "label": "compile-objectshard-tests",
+      "warning": "native/include/cybersand/water_experiment_policy.hpp:62:24: warning: conversion from \u2018unsigned int\u2019 to \u2018uint16_t\u2019 {aka \u2018short unsigned int\u2019} may change value [-Wconversion]"
+    },
+    {
+      "label": "compile-objectshard-tests",
+      "warning": "native/include/cybersand/water_experiment_policy.hpp:62:24: warning: conversion from \u2018unsigned int\u2019 to \u2018uint16_t\u2019 {aka \u2018short unsigned int\u2019} may change value [-Wconversion]"
+    },
+    {
+      "label": "compile-objectshard-tests",
+      "warning": "native/include/cybersand/water_experiment_policy.hpp:62:24: warning: conversion from \u2018unsigned int\u2019 to \u2018uint16_t\u2019 {aka \u2018short unsigned int\u2019} may change value [-Wconversion]"
+    }
+  ],
+  "physical_engine": "NOT_RUN_IN_THIS_JOB",
+  "production_runtime_admission": false
+}

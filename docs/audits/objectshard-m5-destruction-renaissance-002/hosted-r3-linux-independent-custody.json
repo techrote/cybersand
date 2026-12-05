@@ -1,0 +1,17 @@
+{
+  "schema": "cybersand.m5.hosted-custody-independent-review.v1",
+  "campaign": 47514977563,
+  "published_source": "82dfc8009af095d5d09113c3a1151e326d770773",
+  "local_implementation_source": "78390d43e485f2193632f50d568c0d4a7d21989d",
+  "identical_tree": "9c4c1528d63973a8c09197038d3e5ffb569f558d",
+  "platform": "linux",
+  "full_campaign_sha256": "db894da01dd8caa9530e5162cbe40b84fac49b1094fa19b06bba1002b55b4296",
+  "source_inventory_sha256": "d90c55c03a5388a707ce34d8a3e4a537bb2c56d093cbdfdf8c5773a9f1761f9c",
+  "source_inputs_verified": 1655,
+  "raw_actual_engine_logs_verified": 53,
+  "native_runtime_sha256": "faaeb6c87617ee6a80ba76f81b64653e041a5fd34f80d557d1f33d4308f1fb10",
+  "native_binary_independently_verified": true,
+  "result": "PASS exact source-input and raw-process custody",
+  "physical_owner_acceptance": false,
+  "original405_matched": "NOT_RUN"
+}

@@ -1,0 +1,711 @@
+{
+  "schema": "cybersand.m5.owner-receipt-isolation-local.v1",
+  "implementation_commit": "8cad4b71297174b1b5cc4896f5bc0480f8ab9a5d",
+  "source_tree": "9c885fe7ee26d94dc136a98462a85e04370a5d17",
+  "platform": "Linux x86_64, Godot4.7 selected Rapier, GCC14.2 exploratory native build; canonical GCC13.3 hosted qualification remains separate",
+  "runtime_sha256": "01e62fa8edfe6f92b49120d43f2d642b93424e7e9ca30c9840268bb18a2dac2f",
+  "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+  "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "actual_fixture": {
+    "marker": "M5_RECEIPT_ISOLATION_RESULT",
+    "checks": 1971,
+    "ok": true,
+    "failures": [],
+    "log_sha256": "b31f2ee562bae71e82f340c893f46285dc668ed5b36ff8b28be726af7f3f2ff0"
+  },
+  "independent_reduction": {
+    "result": "PASS",
+    "checks": 1971,
+    "observations": 184,
+    "coherent_populations": [
+      2,
+      16
+    ],
+    "segments_per_interval": [
+      1,
+      4,
+      16
+    ],
+    "public_nested_mutation": "ISOLATED",
+    "eight_material_carriers": "ISOLATED",
+    "physical_equivalence": "NOT_CLAIMED",
+    "runtime_attribution": "REQUIRES_SOURCE_MATCHED_BUILD_AND_EXECUTION",
+    "adverse_controls_refused": 12
+  },
+  "unchanged_original_regressions": [
+    {
+      "name": "test_mechanical_interval_lifecycle",
+      "marker": "MECHANICAL_INTERVAL_LIFECYCLE",
+      "checks": 121,
+      "ok": true,
+      "failures": [],
+      "log_sha256": "316839da6699d30b03a8afc1512b931b7284ebdb2915f543fe8d9839899ca20f"
+    },
+    {
+      "name": "test_mechanical_material_view_isolation",
+      "marker": "MECHANICAL_MATERIAL_VIEW_ISOLATION",
+      "checks": 11,
+      "ok": true,
+      "failures": [],
+      "log_sha256": "a1a9f2c65dac59cbca7a4597e811d5dcb5df572f94d0e3d9ad9c00f3cd00008b"
+    },
+    {
+      "name": "test_native_mechanical_interval",
+      "marker": "NATIVE_MECHANICAL_INTERVAL",
+      "checks": 761,
+      "ok": true,
+      "failures": [],
+      "log_sha256": "9d62c309fb9021451300a82adb3c543cc5b997e131ddb972348cbfdf87f247a7"
+    },
+    {
+      "name": "test_object_shard_m5_fast_return",
+      "marker": "M5_FAST_RETURN_RESULT",
+      "checks": 847,
+      "ok": true,
+      "failures": [],
+      "log_sha256": "740386e3878b5add1de02a0e59bc32f8ffcf1bf2fd66624a2c81e03314b1591d"
+    },
+    {
+      "name": "test_object_shard_m5_lifecycle",
+      "marker": "M5_SYNTHESIS_LIFECYCLE",
+      "checks": 6026,
+      "ok": true,
+      "failures": [],
+      "log_sha256": "df133234a3535e7faec714f1e9bea3aeb98fa6044a1b4bff8ebe4224ca1b77fe"
+    },
+    {
+      "name": "test_object_shard_m5_partial_native_credit",
+      "marker": "M5_PARTIAL_NATIVE_CREDIT_RESULT",
+      "checks": 626,
+      "ok": true,
+      "failures": [],
+      "log_sha256": "dbf0cefde88eed1630a1ba63b6357c912692d79f082d442acb301ea197bb02e3"
+    },
+    {
+      "name": "test_object_shard_native_cancellation",
+      "marker": "OBJECT_SHARD_NATIVE_CANCELLATION",
+      "checks": 75,
+      "ok": true,
+      "failures": [],
+      "log_sha256": "74ba20161a33c7368fa8594b533ba2fc17919c2c685d7e15e288a20855ffa260"
+    },
+    {
+      "name": "test_object_shard_owned_session",
+      "marker": "OBJECT_SHARD_OWNED_SESSION",
+      "checks": 1099,
+      "ok": true,
+      "failures": [],
+      "log_sha256": "0065aa3b6a94313ab46d45e7f0d2e37023bbbbb8fb90526ad4f0c8ca4789efcb"
+    }
+  ],
+  "unchanged_reducers": {
+    "partial": {
+      "actual_native_motion_payload_readbacks": 108,
+      "adverse_controls": {
+        "count": 30,
+        "refused": [
+          "lost_held_atom",
+          "boolean_holder_counter",
+          "boolean_progress_counter",
+          "replayed_native_prefix",
+          "missing_actual_native_atom",
+          "wrong_native_temperature",
+          "uncredited_suffix_written",
+          "protected_native_credit",
+          "prefix_advances_native_time",
+          "prefix_advances_physics",
+          "changed_world_identity",
+          "lost_source_resource",
+          "early_motion_admission",
+          "prefix_falsely_complete",
+          "resume_from_wrong_cursor",
+          "unchanged_material_frontier",
+          "duplicate_cursor_accepted",
+          "refusal_wrote_native_material",
+          "changed_refusal_request",
+          "replacement_accepted",
+          "owner_disposed_with_custody",
+          "missing_physical_terrain",
+          "all_credit_double_counted",
+          "changed_complete_material_census",
+          "changed_canonical_digest",
+          "duplicate_full_body_resource",
+          "missing_motion_readback",
+          "lost_continuation_cell",
+          "extra_continuation_time",
+          "duplicate_specimen"
+        ]
+      },
+      "attributable_known_prefix_forward_completion": "PASS",
+      "case_id": "M5-supp-native-partial-credit-forward-completion-001",
+      "completed_mechanical_segments": 48,
+      "completed_native_intervals": 12,
+      "exact_global_material_partition": "PASS",
+      "full_body_resources": 16,
+      "held_suffix": 5,
+      "native_lineage_scope": "Canonical audit association; native World has no added persistent lineage fields",
+      "native_prefix": 4,
+      "ok": true,
+      "refusals": [
+        "actual_frozen_mass_changed",
+        "duplicate_cursor",
+        "early_terrain_acknowledgement",
+        "future_cursor",
+        "missing_cursor",
+        "over_budget",
+        "stale_transaction",
+        "zero_budget"
+      ],
+      "schema": "cybersand.m5.partial-native-credit-reduction.v1",
+      "scope": "Deterministic budget interruption; unknown exceptional commitment remains quarantined",
+      "single_whole_main_owner_call_usec": {
+        "bounded_prefix_owner_call": 253,
+        "known_suffix_owner_call": 875,
+        "terrain_acknowledgement_and_reactivation": 1585
+      },
+      "source_runtime_custody": "Requires external exact-source build and execution manifests",
+      "timing_scope": "Includes readback and final reconstruction; no pure native-credit or 8-ms guarantee",
+      "transfer": {
+        "admitted_space": "26",
+        "atoms": 9,
+        "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+        "component_digest": "5722751751767071771",
+        "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+        "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+        "material_tuple_partition": "PASS",
+        "motion_admission": "PASS",
+        "native_credit_payload": "PASS",
+        "native_terrain_covers_credit": "PASS",
+        "native_tick": 1,
+        "parent_shapes_after": {
+          "occupied_collision_cells": 9,
+          "rectangles": 1
+        },
+        "parent_shapes_before": {
+          "occupied_collision_cells": 18,
+          "rectangles": 2
+        },
+        "physical_source_geometry": "PASS",
+        "retained_schedule_lineage": "PASS",
+        "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+        "source_id": "1",
+        "source_resource": "281",
+        "transaction": "18",
+        "world_identity": "3"
+      }
+    },
+    "lifecycle": {
+      "canonical_405_matched_cases": "NOT_RUN",
+      "chemical_closed_inventory": "NOT_REGISTERED",
+      "complete_material_state_census": "NOT_EXPORTED",
+      "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+      "execution_disposition": "PASS_SCOPED",
+      "failed_observations": [],
+      "ok": true,
+      "original_failures": [],
+      "physical_fidelity": "INCONCLUSIVE",
+      "records": [
+        {
+          "case_id": "synthesis-lifecycle-precommit-cancellation",
+          "complete_per_material_counts": "PASS",
+          "materials": {
+            "1": 2048,
+            "43": 18
+          },
+          "population": 2066,
+          "precommit_cancellation": "PASS",
+          "state_and_lineage_scope": "Exact immediate transfer tuples; census is per material"
+        },
+        {
+          "case_id": "synthesis-lifecycle-postcredit-forward-completion",
+          "complete_per_material_counts": "PASS",
+          "materials": {
+            "1": 2048,
+            "43": 18
+          },
+          "partial_native_credit": "NOT_EXERCISED",
+          "population": 2066,
+          "postcredit_forward_completion": "PASS",
+          "state_and_lineage_scope": "Exact immediate transfer tuples; census is per material"
+        },
+        {
+          "case_id": "synthesis-lifecycle-repeat-second-frontier",
+          "completed_idle_frontier": "PASS",
+          "completed_tick": 114,
+          "motion": {
+            "active": 0,
+            "admitted": 9,
+            "angular_energy_fidelity": "NOT_ESTABLISHED_BY_LINEAR_LEDGER",
+            "contributions_q": {
+              "clamp_y": 0,
+              "contact_x": 0,
+              "contact_y": -8505,
+              "gravity_y": 8505,
+              "launch_x": 0,
+              "launch_y": 0,
+              "revoked_x": 0,
+              "revoked_y": 0
+            },
+            "deposited": 9,
+            "motion_custody": "PASS",
+            "represented_momentum": "PASS",
+            "represented_momentum_q": [
+              0,
+              0
+            ],
+            "revoked": 0,
+            "units": "unit gameplay mass times 1/256 cell per native interval"
+          }
+        },
+        {
+          "case_id": "synthesis-lifecycle-repeated-release",
+          "complete_per_material_counts": "PASS",
+          "first_rest": {
+            "active": 0,
+            "admitted": 9,
+            "angular_energy_fidelity": "NOT_ESTABLISHED_BY_LINEAR_LEDGER",
+            "completed_intervals": 110,
+            "contributions_q": {
+              "clamp_y": 0,
+              "contact_x": 0,
+              "contact_y": -8505,
+              "gravity_y": 8505,
+              "launch_x": 0,
+              "launch_y": 0,
+              "revoked_x": 0,
+              "revoked_y": 0
+            },
+            "deposited": 9,
+            "motion_custody": "PASS",
+            "represented_momentum": "PASS",
+            "represented_momentum_q": [
+              0,
+              0
+            ],
+            "revoked": 0,
+            "timing": {
+              "p50_ms": 2.317,
+              "p95_ms": 3.926,
+              "p99_ms": 4.66,
+              "samples": 110,
+              "scope": "whole owner interval; not isolated Rapier work or sustained loaded throughput",
+              "worst_ms": 4.833
+            },
+            "units": "unit gameplay mass times 1/256 cell per native interval"
+          },
+          "materials": {
+            "1": 2048,
+            "43": 36
+          },
+          "population": 2084,
+          "repeated_release": "PASS",
+          "second_rest": {
+            "active": 0,
+            "admitted": 18,
+            "angular_energy_fidelity": "NOT_ESTABLISHED_BY_LINEAR_LEDGER",
+            "completed_intervals": 110,
+            "contributions_q": {
+              "clamp_y": 0,
+              "contact_x": 0,
+              "contact_y": -17010,
+              "gravity_y": 17010,
+              "launch_x": 0,
+              "launch_y": 0,
+              "revoked_x": 0,
+              "revoked_y": 0
+            },
+            "deposited": 18,
+            "motion_custody": "PASS",
+            "represented_momentum": "PASS",
+            "represented_momentum_q": [
+              0,
+              0
+            ],
+            "revoked": 0,
+            "timing": {
+              "p50_ms": 2.361,
+              "p95_ms": 2.707,
+              "p99_ms": 3.713,
+              "samples": 110,
+              "scope": "whole owner interval; not isolated Rapier work or sustained loaded throughput",
+              "worst_ms": 4.449
+            },
+            "units": "unit gameplay mass times 1/256 cell per native interval"
+          },
+          "state_and_lineage_scope": "Exact immediate transfer tuples; census is per material"
+        },
+        {
+          "after": {
+            "active": 0,
+            "admitted": 9,
+            "angular_energy_fidelity": "NOT_ESTABLISHED_BY_LINEAR_LEDGER",
+            "contributions_q": {
+              "clamp_y": 0,
+              "contact_x": 0,
+              "contact_y": 0,
+              "gravity_y": 81,
+              "launch_x": 0,
+              "launch_y": 0,
+              "revoked_x": 0,
+              "revoked_y": -81
+            },
+            "deposited": 0,
+            "motion_custody": "PASS",
+            "represented_momentum": "PASS",
+            "represented_momentum_q": [
+              0,
+              0
+            ],
+            "revoked": 9,
+            "units": "unit gameplay mass times 1/256 cell per native interval"
+          },
+          "automatic_re_admission": false,
+          "barrier": {
+            "active": 0,
+            "admitted": 9,
+            "angular_energy_fidelity": "NOT_ESTABLISHED_BY_LINEAR_LEDGER",
+            "contributions_q": {
+              "clamp_y": 0,
+              "contact_x": 0,
+              "contact_y": 0,
+              "gravity_y": 81,
+              "launch_x": 0,
+              "launch_y": 0,
+              "revoked_x": 0,
+              "revoked_y": -81
+            },
+            "deposited": 0,
+            "motion_custody": "PASS",
+            "represented_momentum": "PASS",
+            "represented_momentum_q": [
+              0,
+              0
+            ],
+            "revoked": 9,
+            "units": "unit gameplay mass times 1/256 cell per native interval"
+          },
+          "before": {
+            "active": 9,
+            "admitted": 9,
+            "angular_energy_fidelity": "NOT_ESTABLISHED_BY_LINEAR_LEDGER",
+            "contributions_q": {
+              "clamp_y": 0,
+              "contact_x": 0,
+              "contact_y": 0,
+              "gravity_y": 81,
+              "launch_x": 0,
+              "launch_y": 0,
+              "revoked_x": 0,
+              "revoked_y": 0
+            },
+            "deposited": 0,
+            "motion_custody": "PASS",
+            "represented_momentum": "PASS",
+            "represented_momentum_q": [
+              0,
+              81
+            ],
+            "revoked": 0,
+            "units": "unit gameplay mass times 1/256 cell per native interval"
+          },
+          "case_id": "synthesis-lifecycle-controlled-motion-revocation",
+          "complete_per_material_counts": "PASS",
+          "controlled_motion_revocation": "PASS",
+          "materials": {
+            "1": 2048,
+            "43": 18
+          },
+          "population": 2066,
+          "state_and_lineage_scope": "Exact immediate transfer tuples; census is per material"
+        },
+        {
+          "authored_support_removal_cells": 3,
+          "automatic_native_wake": false,
+          "case_id": "synthesis-lifecycle-native-rest-support-acid",
+          "chemical_intervals": 90,
+          "chemical_scope": "EXISTING_WORLD_LAW_OBSERVATION_ONLY",
+          "closed_inventory_transformations": "NOT_REGISTERED",
+          "observed_material_deltas": {
+            "43": -9
+          },
+          "rested_redbrick_cells": 9
+        }
+      ],
+      "schema": "cybersand.m5.lifecycle-independent-reduction.v1",
+      "source_runtime_custody": "REQUIRES_EXTERNAL_RECEIPTS",
+      "transfers": [
+        {
+          "admitted_space": "26",
+          "atoms": 9,
+          "case_id": "synthesis-lifecycle-after-cancellation",
+          "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+          "component_digest": "5722751751767071771",
+          "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+          "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+          "material_tuple_partition": "PASS",
+          "motion_admission": "NOT_REQUESTED",
+          "native_credit_payload": "PASS",
+          "native_terrain_covers_credit": "PASS",
+          "native_tick": 1,
+          "parent_shapes_after": {
+            "occupied_collision_cells": 9,
+            "rectangles": 1
+          },
+          "parent_shapes_before": {
+            "occupied_collision_cells": 18,
+            "rectangles": 2
+          },
+          "physical_source_geometry": "PASS",
+          "retained_schedule_lineage": "PASS",
+          "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+          "source_id": "1",
+          "source_resource": "121",
+          "transaction": "4",
+          "world_identity": "3"
+        },
+        {
+          "admitted_space": "149",
+          "atoms": 9,
+          "case_id": "synthesis-lifecycle-terrain-forward-completion",
+          "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+          "component_digest": "5722751751767071771",
+          "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+          "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+          "material_tuple_partition": "PASS",
+          "motion_admission": "NOT_REQUESTED",
+          "native_credit_payload": "PASS",
+          "native_terrain_covers_credit": "PASS",
+          "native_tick": 1,
+          "parent_shapes_after": {
+            "occupied_collision_cells": 9,
+            "rectangles": 1
+          },
+          "parent_shapes_before": {
+            "occupied_collision_cells": 18,
+            "rectangles": 2
+          },
+          "physical_source_geometry": "PASS",
+          "retained_schedule_lineage": "PASS",
+          "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+          "source_id": "1",
+          "source_resource": "244",
+          "transaction": "3",
+          "world_identity": "7"
+        },
+        {
+          "admitted_space": "272",
+          "atoms": 9,
+          "case_id": "synthesis-lifecycle-repeat-first",
+          "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+          "component_digest": "5722751751767071771",
+          "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+          "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+          "material_tuple_partition": "PASS",
+          "motion_admission": "PASS",
+          "native_credit_payload": "PASS",
+          "native_terrain_covers_credit": "PASS",
+          "native_tick": 1,
+          "parent_shapes_after": {
+            "occupied_collision_cells": 9,
+            "rectangles": 1
+          },
+          "parent_shapes_before": {
+            "occupied_collision_cells": 18,
+            "rectangles": 2
+          },
+          "physical_source_geometry": "PASS",
+          "retained_schedule_lineage": "PASS",
+          "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+          "source_id": "1",
+          "source_resource": "377",
+          "transaction": "5",
+          "world_identity": "12"
+        },
+        {
+          "admitted_space": "272",
+          "atoms": 9,
+          "case_id": "synthesis-lifecycle-repeat-second",
+          "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+          "component_digest": "15523555487668413265",
+          "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+          "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+          "material_tuple_partition": "PASS",
+          "motion_admission": "PASS",
+          "native_credit_payload": "PASS",
+          "native_terrain_covers_credit": "PASS",
+          "native_tick": 114,
+          "parent_shapes_after": {
+            "occupied_collision_cells": 9,
+            "rectangles": 1
+          },
+          "parent_shapes_before": {
+            "occupied_collision_cells": 18,
+            "rectangles": 2
+          },
+          "physical_source_geometry": "PASS",
+          "retained_schedule_lineage": "PASS",
+          "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+          "source_id": "2",
+          "source_resource": "401",
+          "transaction": "7",
+          "world_identity": "12"
+        },
+        {
+          "admitted_space": "2249",
+          "atoms": 9,
+          "case_id": "synthesis-lifecycle-controlled-revocation",
+          "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+          "component_digest": "5722751751767071771",
+          "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+          "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+          "material_tuple_partition": "PASS",
+          "motion_admission": "PASS",
+          "native_credit_payload": "PASS",
+          "native_terrain_covers_credit": "PASS",
+          "native_tick": 1,
+          "parent_shapes_after": {
+            "occupied_collision_cells": 9,
+            "rectangles": 1
+          },
+          "parent_shapes_before": {
+            "occupied_collision_cells": 18,
+            "rectangles": 2
+          },
+          "physical_source_geometry": "PASS",
+          "retained_schedule_lineage": "PASS",
+          "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+          "source_id": "1",
+          "source_resource": "2344",
+          "transaction": "3",
+          "world_identity": "16"
+        },
+        {
+          "admitted_space": "2372",
+          "atoms": 9,
+          "case_id": "synthesis-lifecycle-native-chemistry",
+          "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+          "component_digest": "5722751751767071771",
+          "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+          "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+          "material_tuple_partition": "PASS",
+          "motion_admission": "PASS",
+          "native_credit_payload": "PASS",
+          "native_terrain_covers_credit": "PASS",
+          "native_tick": 1,
+          "parent_shapes_after": {
+            "occupied_collision_cells": 9,
+            "rectangles": 1
+          },
+          "parent_shapes_before": {
+            "occupied_collision_cells": 18,
+            "rectangles": 2
+          },
+          "physical_source_geometry": "PASS",
+          "retained_schedule_lineage": "PASS",
+          "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+          "source_id": "1",
+          "source_resource": "2467",
+          "transaction": "3",
+          "world_identity": "20"
+        }
+      ]
+    },
+    "fast-return": {
+      "actual_physical_refusal": "PASS",
+      "adverse_controls": {
+        "count": 15,
+        "refused": [
+          "missing_frontier",
+          "boolean_assertion_count",
+          "not_bounded_request",
+          "lost_full_source_evidence",
+          "early_source_mask_release",
+          "lost_held_atom",
+          "changed_actual_native_payload",
+          "accepted_stale_cursor",
+          "refusal_mutated_native_world",
+          "physical_fault_not_observed",
+          "lost_failure_full_custody",
+          "replayed_committed_prefix",
+          "lost_global_material",
+          "extra_physical_time",
+          "duplicated_actual_resource"
+        ]
+      },
+      "complete_material_count": 303,
+      "deferred_frontiers": [
+        "CommittedHeld",
+        "SourceGeometryInstalled",
+        "DestinationReserved"
+      ],
+      "exact_source_partition": {
+        "admitted_space": "26",
+        "atoms": 9,
+        "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+        "component_digest": "5722751751767071771",
+        "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+        "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+        "material_tuple_partition": "PASS",
+        "motion_admission": "PASS",
+        "native_credit_payload": "PASS",
+        "native_terrain_covers_credit": "PASS",
+        "native_tick": 1,
+        "parent_shapes_after": {
+          "occupied_collision_cells": 9,
+          "rectangles": 1
+        },
+        "parent_shapes_before": {
+          "occupied_collision_cells": 18,
+          "rectangles": 2
+        },
+        "physical_source_geometry": "PASS",
+        "retained_schedule_lineage": "PASS",
+        "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+        "source_id": "1",
+        "source_resource": "281",
+        "transaction": "18",
+        "world_identity": "3"
+      },
+      "fixture_checks": 847,
+      "full_external_evidence": "PASS",
+      "known_native_prefix": 4,
+      "limits": "Source-matched hosted qualification and physical owner acceptance remain separate",
+      "ok": true,
+      "remaining_native_suffix": 5,
+      "schema": "cybersand.m5.fast-return-independent-reduction.v1",
+      "stale_prefix_no_write": "PASS"
+    }
+  },
+  "retained_failures": [
+    {
+      "phase": "old-source-copies-and-pre-existing-cache",
+      "marker": "M5_RECEIPT_ISOLATION_RESULT",
+      "checks": 1603,
+      "ok": false,
+      "failures": [
+        "coherent:material-snapshot: exact material census unchanged",
+        "mixed:material-snapshot: exact material census unchanged"
+      ],
+      "log_sha256": "a0d1aa4eb419706e4aaf685d9a06024dbb134570cd6b928860a19cb08e0263cd"
+    },
+    {
+      "phase": "first-private-retention-without-cancellation-boundary-copy",
+      "marker": "M5_RECEIPT_ISOLATION_RESULT",
+      "checks": 1603,
+      "ok": false,
+      "failures": [
+        "coherent:material-snapshot: exact material census unchanged",
+        "coherent:cancel: caller cannot mutate retained native receipt",
+        "mixed:material-snapshot: exact material census unchanged",
+        "mixed:cancel: caller cannot mutate retained native receipt"
+      ],
+      "log_sha256": "3a66df506aa6672f92da0c5cef9eaade2f41560f8db3ebaf089e220e6d0d74cf"
+    }
+  ],
+  "failure_explanation": [
+    "The old native public carrier cache exposed mutable packed wrappers. Changing returned material arrays corrupted later observations while native payload digests and mass stayed unchanged. Explicit publication copies now protect all eight carriers.",
+    "The first private receipt retention attempt exposed the cancellation return. The outgoing cancellation receipt now retains a deep copy; the exact failing case is included in the final witness.",
+    "The initial development witness reused a synthesis-only census helper that omitted active compact inventory. Final registered witness explicitly adds compact inventory and its reader requires complete38/302 RedBrick counts. No failing observation gate was removed."
+  ],
+  "scope": "Detached publication and internal copy elimination only. No ownership predicate, selected backend, native state law, material identity, physical equivalence criterion or production capacity changed. Timing is published separately after matched local execution."
+}

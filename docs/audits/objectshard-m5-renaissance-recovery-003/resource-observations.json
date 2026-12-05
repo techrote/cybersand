@@ -1,0 +1,756 @@
+{
+  "schema": "cybersand.m5.resource-register.v1",
+  "records": [
+    {
+      "source_record": "telemetry-native.json",
+      "observation": {
+        "agent": "native_recovery",
+        "timestamp_utc": "2026-12-05T14:32:57.620715+00:00",
+        "cwd": "/workspace/scratch/84a6ed9f0f4b",
+        "cpu_count": 9,
+        "filesystems": {
+          "/workspace/scratch/e6cc12d4008b": {
+            "capacity_bytes": 20957446144,
+            "available_bytes": 2105524224,
+            "available_inodes": 1220734,
+            "device": 65040
+          },
+          "/workspace/scratch/84a6ed9f0f4b": {
+            "capacity_bytes": 20957446144,
+            "available_bytes": 2105524224,
+            "available_inodes": 1220734,
+            "device": 65040
+          },
+          "/tmp": {
+            "capacity_bytes": 5225701376,
+            "available_bytes": 5225701376,
+            "available_inodes": 1275801,
+            "device": 39
+          },
+          "/dev/shm": {
+            "capacity_bytes": 5225701376,
+            "available_bytes": 5225701376,
+            "available_inodes": 1275805,
+            "device": 38
+          }
+        },
+        "tools": {
+          "git": "/usr/local/bin/git",
+          "gcc": "/usr/bin/gcc",
+          "g++": "/usr/bin/g++",
+          "godot": "/usr/local/bin/godot",
+          "godot4": "/usr/local/bin/godot4",
+          "gh": "/usr/bin/gh",
+          "python": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "node": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+          "git_execution": {
+            "exit": 0,
+            "output": "git version 2.56.1"
+          },
+          "gcc_execution": {
+            "exit": 0,
+            "output": "gcc (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+          },
+          "godot_execution": {
+            "exit": 0,
+            "output": "4.7.2.stable.official.ed1daf0bf"
+          }
+        },
+        "limits": {
+          "/proc/meminfo": "MemTotal:       10206448 kB\nMemFree:         8557076 kB\nMemAvailable:    8812160 kB\nBuffers:            2532 kB\nCached:          1061736 kB\nSwapCached:            0 kB\nActive:           639028 kB\nInactive:         468696 kB\nActive(anon):     634324 kB\nInactive(anon):    73292 kB\nActive(file):       4704 kB\nInactive(file):   395404 kB\nUnevictable:       29944 kB\nMlocked:               0 kB\nSwapTotal:             0 kB\nSwapFree:              0 kB\nDirty:               436 kB\nWriteback:             0 kB\nAnonPages:         73676 kB\nMapped:            68512 kB\nShmem:            634240 kB\nKReclaimable:     168152 kB\nSlab:             228336 kB\nSReclaimable:     168152 kB\nSUnreclaim:        60184 kB\nKernelStack:        3740 kB\nPageTables:         4380 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     5103224 kB\nCommitted_AS:    1240396 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:        5048 kB\nVmallocChunk:          0 kB\nPercpu:             4224 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:    391168 kB\nFilePmdMapped:         0 kB\nBalloon:               0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      284672 kB\nDirectMap2M:     8224768 kB\nDirectMap1G:    18874368 kB\n",
+          "/proc/self/cgroup": "0::/\n",
+          "/sys/fs/cgroup/cpu.max": "[Errno 2] No such file or directory: '/sys/fs/cgroup/cpu.max'",
+          "/sys/fs/cgroup/memory.max": "[Errno 2] No such file or directory: '/sys/fs/cgroup/memory.max'"
+        },
+        "direct_repository_connectivity": {
+          "timestamp": "2026-12-05T14:35:22.274173+00:00",
+          "exit": 0,
+          "refs": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e\trefs/heads/main\n1b322e619f8a97a123d4e829240e704858dd8ce0\trefs/heads/renaissance/objectshard-m5-destruction-002",
+          "error": ""
+        }
+      }
+    },
+    {
+      "source_record": "telemetry-mechanics.json",
+      "observation": {
+        "agent": "compact_mechanics",
+        "timestamp_utc": "2026-12-05T14:33:05.907560+00:00",
+        "cwd": "/workspace/scratch/84a6ed9f0f4b",
+        "cpus": 9,
+        "disk": {
+          "/workspace/scratch/84a6ed9f0f4b": {
+            "capacity_bytes": 20957446144,
+            "free_bytes": 2105520128,
+            "free_inodes": 1220733
+          },
+          "/tmp": {
+            "capacity_bytes": 5225701376,
+            "free_bytes": 5225701376,
+            "free_inodes": 1275801
+          },
+          "/dev/shm": {
+            "capacity_bytes": 5225701376,
+            "free_bytes": 5225701376,
+            "free_inodes": 1275805
+          }
+        },
+        "tools": {
+          "git": "/usr/local/bin/git",
+          "gcc": "/usr/bin/gcc",
+          "g++": "/usr/bin/g++",
+          "godot": "/usr/local/bin/godot",
+          "godot4": "/usr/local/bin/godot4",
+          "gh": "/usr/bin/gh",
+          "cmake": null,
+          "ninja": null
+        },
+        "limits": {
+          "/proc/meminfo": "MemTotal:       10206448 kB\nMemFree:         8503384 kB\nMemAvailable:    8781392 kB\nBuffers:           19204 kB\nCached:          1067848 kB\nSwapCached:            0 kB\nActive:           657520 kB\nInactive:         473404 kB\nActive(anon):     634344 kB\nInactive(anon):    73716 kB\nActive(file):      23176 kB\nInactive(file):   399688 kB\nUnevictable:       29944 kB\nMlocked:               0 kB\nSwapTotal:             0 kB\nSwapFree:              0 kB\nDirty:               592 kB\nWriteback:             0 kB\nAnonPages:         74512 kB\nMapped:            68548 kB\nShmem:            634240 kB\nKReclaimable:     168484 kB\nSlab:             228892 kB\nSReclaimable:     168484 kB\nSUnreclaim:        60408 kB\nKernelStack:        3772 kB\nPageTables:         4092 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     5103224 kB\nCommitted_AS:    1240368 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:        5128 kB\nVmallocChunk:          0 kB\nPercpu:             4224 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:    391168 kB\nFilePmdMapped:         0 kB\nBalloon:               0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      284672 kB\nDirectMap2M:     8224768 kB\nDirectMap1G:    18874368 kB\n",
+          "/proc/self/cgroup": "0::/\n",
+          "/sys/fs/cgroup/cpu.max": "[Errno 2] No such file or directory: '/sys/fs/cgroup/cpu.max'",
+          "/sys/fs/cgroup/memory.max": "[Errno 2] No such file or directory: '/sys/fs/cgroup/memory.max'"
+        }
+      }
+    },
+    {
+      "source_record": "telemetry-workbench.json",
+      "observation": {
+        "observer": "specialist-C-workbench",
+        "timestamp_utc": "2026-12-05T14:33:16.552352+00:00",
+        "cwd": "/workspace/scratch/84a6ed9f0f4b",
+        "logical_cpus": 9,
+        "disk": {
+          "/workspace/scratch/84a6ed9f0f4b": {
+            "capacity_bytes": 20957446144,
+            "free_bytes": 2105516032,
+            "free_inodes": 1220732
+          },
+          "/tmp": {
+            "capacity_bytes": 5225701376,
+            "free_bytes": 5225701376,
+            "free_inodes": 1275801
+          },
+          "/dev/shm": {
+            "capacity_bytes": 5225701376,
+            "free_bytes": 5225701376,
+            "free_inodes": 1275805
+          }
+        },
+        "tools": {
+          "git": "/usr/local/bin/git",
+          "gcc": "/usr/bin/gcc",
+          "g++": "/usr/bin/g++",
+          "godot": "/usr/local/bin/godot",
+          "godot4": "/usr/local/bin/godot4",
+          "Xvfb": null,
+          "wine": null,
+          "gh": "/usr/bin/gh"
+        },
+        "limits": {
+          "/proc/meminfo": "MemTotal:       10206448 kB\nMemFree:         8202576 kB\nMemAvailable:    8783936 kB\nBuffers:           23008 kB\nCached:          1367644 kB\nSwapCached:            0 kB\nActive:           664752 kB\nInactive:         788588 kB\nActive(anon):     634356 kB\nInactive(anon):    92832 kB\nActive(file):      30396 kB\nInactive(file):   695756 kB\nUnevictable:       29944 kB\nMlocked:               0 kB\nSwapTotal:             0 kB\nSwapFree:              0 kB\nDirty:               760 kB\nWriteback:             0 kB\nAnonPages:         93220 kB\nMapped:            73196 kB\nShmem:            634240 kB\nKReclaimable:     168612 kB\nSlab:             228908 kB\nSReclaimable:     168612 kB\nSUnreclaim:        60296 kB\nKernelStack:        3952 kB\nPageTables:         5228 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     5103224 kB\nCommitted_AS:    1302284 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:        5260 kB\nVmallocChunk:          0 kB\nPercpu:             4224 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:    391168 kB\nFilePmdMapped:         0 kB\nBalloon:               0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      284672 kB\nDirectMap2M:     8224768 kB\nDirectMap1G:    18874368 kB\n",
+          "/sys/fs/cgroup/cpu.max": "[Errno 2] No such file or directory: '/sys/fs/cgroup/cpu.max'",
+          "/sys/fs/cgroup/memory.max": "[Errno 2] No such file or directory: '/sys/fs/cgroup/memory.max'",
+          "/proc/self/cgroup": "0::/\n"
+        },
+        "git_version": "git version 2.56.1\n",
+        "gcc_version": "gcc (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+        "godot_version": "4.7.2.stable.official.ed1daf0bf\n",
+        "observations": [
+          {
+            "timestamp_utc": "2026-12-05T14:46:26.243205+00:00",
+            "free_bytes": 2011889664,
+            "free_inodes": 1218868,
+            "stage": "Recovered UI and10scene graphical qualification complete; preparing5case cancellation qualification",
+            "actual_graphics": {
+              "display": "private Xorg dummy",
+              "renderer": "Godot4.7 Compatibility/Mesa software",
+              "pixels": [
+                1920,
+                1080
+              ],
+              "captures": 22,
+              "display_reaped": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "source_record": "telemetry-principal.jsonl",
+      "observation": {
+        "affinity_cpus": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "executables": {
+          "clang++": {
+            "available_in_path": false
+          },
+          "g++": {
+            "command": [
+              "/usr/bin/g++",
+              "--version"
+            ],
+            "exit_code": 0,
+            "output": "g++ (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+          },
+          "g++-13": {
+            "available_in_path": false
+          },
+          "gcc": {
+            "command": [
+              "/usr/bin/gcc",
+              "--version"
+            ],
+            "exit_code": 0,
+            "output": "gcc (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+          },
+          "git": {
+            "command": [
+              "/usr/local/bin/git",
+              "--version"
+            ],
+            "exit_code": 0,
+            "output": "git version 2.56.1"
+          },
+          "godot": {
+            "command": [
+              "/usr/local/bin/godot",
+              "--version"
+            ],
+            "exit_code": 0,
+            "output": "4.7.2.stable.official.ed1daf0bf"
+          },
+          "godot4": {
+            "command": [
+              "/usr/local/bin/godot4",
+              "--version"
+            ],
+            "exit_code": 0,
+            "output": "4.7.2.stable.official.ed1daf0bf"
+          },
+          "selected_engine": {
+            "command": [
+              "/workspace/scratch/b5ff5c354306/crash-check/engine/Godot_v4.7-stable_linux.x86_64",
+              "--version"
+            ],
+            "exit_code": 0,
+            "output": "4.7.stable.official.5b4e0cb0f"
+          }
+        },
+        "filesystems": [
+          {
+            "available_bytes": 1921441792,
+            "available_inodes": 1218661,
+            "capacity_bytes": 20957446144,
+            "device": 65040,
+            "free_bytes": 1921441792,
+            "path": "/workspace/scratch/e6cc12d4008b/cybersand",
+            "total_inodes": 1310720
+          },
+          {
+            "available_bytes": 4449898496,
+            "available_inodes": 1275670,
+            "capacity_bytes": 5225701376,
+            "device": 39,
+            "free_bytes": 4449898496,
+            "path": "/tmp",
+            "total_inodes": 1275806
+          },
+          {
+            "available_bytes": 5225701376,
+            "available_inodes": 1275805,
+            "capacity_bytes": 5225701376,
+            "device": 38,
+            "free_bytes": 5225701376,
+            "path": "/dev/shm",
+            "total_inodes": 1275806
+          }
+        ],
+        "logical_cpus": 9,
+        "observable_limits": {
+          "/proc/meminfo": "MemTotal:       10206448 kB\nMemFree:         7794496 kB\nMemAvailable:    8621396 kB\nBuffers:           13636 kB\nCached:          1776644 kB\nSwapCached:            0 kB\nActive:          1267808 kB\nInactive:         561468 kB\nActive(anon):     766828 kB\nInactive(anon):   117512 kB\nActive(file):     500980 kB\nInactive(file):   443956 kB\nUnevictable:       29944 kB\nMlocked:               0 kB\nSwapTotal:             0 kB\nSwapFree:              0 kB\nDirty:             10228 kB\nWriteback:             0 kB\nAnonPages:         69084 kB\nMapped:            68136 kB\nShmem:            815416 kB\nKReclaimable:     195664 kB\nSlab:             254156 kB\nSReclaimable:     195664 kB\nSUnreclaim:        58492 kB\nKernelStack:        3868 kB\nPageTables:         4544 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     5103224 kB\nCommitted_AS:    1356952 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:        5128 kB\nVmallocChunk:          0 kB\nPercpu:             4224 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:    452608 kB\nFilePmdMapped:         0 kB\nBalloon:               0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      290816 kB\nDirectMap2M:     8218624 kB\nDirectMap1G:    18874368 kB\n",
+          "/proc/self/cgroup": "0::/\n"
+        },
+        "phase": "integrated-prequalification",
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "role": "principal",
+        "schema": "cybersand.m5.resource-observation.v1",
+        "scope": "This process and visible filesystems only; not platform-wide quotas or proof of a separate VM.",
+        "source": {
+          "command": [
+            "git",
+            "-C",
+            "/workspace/scratch/e6cc12d4008b/cybersand",
+            "rev-parse",
+            "HEAD",
+            "HEAD^{tree}"
+          ],
+          "exit_code": 0,
+          "output": "4dac63505cf91885010a66b12c5fe763042fc744\n1b8c0a4c80ccdf15f1c8969797659e5fa10a214f"
+        },
+        "timestamp_utc": "2026-12-05T14:53:48.163359+00:00"
+      }
+    },
+    {
+      "source_record": "telemetry-mechanics.jsonl",
+      "observation": {
+        "agent": "compact_mechanics",
+        "timestamp_utc": "2026-12-05T14:33:05.907560+00:00",
+        "cwd": "/workspace/scratch/84a6ed9f0f4b",
+        "cpus": 9,
+        "disk": {
+          "/workspace/scratch/84a6ed9f0f4b": {
+            "capacity_bytes": 20957446144,
+            "free_bytes": 2105520128,
+            "free_inodes": 1220733
+          },
+          "/tmp": {
+            "capacity_bytes": 5225701376,
+            "free_bytes": 5225701376,
+            "free_inodes": 1275801
+          },
+          "/dev/shm": {
+            "capacity_bytes": 5225701376,
+            "free_bytes": 5225701376,
+            "free_inodes": 1275805
+          }
+        },
+        "tools": {
+          "git": "/usr/local/bin/git",
+          "gcc": "/usr/bin/gcc",
+          "g++": "/usr/bin/g++",
+          "godot": "/usr/local/bin/godot",
+          "godot4": "/usr/local/bin/godot4",
+          "gh": "/usr/bin/gh",
+          "cmake": null,
+          "ninja": null
+        },
+        "limits": {
+          "/proc/meminfo": "MemTotal:       10206448 kB\nMemFree:         8503384 kB\nMemAvailable:    8781392 kB\nBuffers:           19204 kB\nCached:          1067848 kB\nSwapCached:            0 kB\nActive:           657520 kB\nInactive:         473404 kB\nActive(anon):     634344 kB\nInactive(anon):    73716 kB\nActive(file):      23176 kB\nInactive(file):   399688 kB\nUnevictable:       29944 kB\nMlocked:               0 kB\nSwapTotal:             0 kB\nSwapFree:              0 kB\nDirty:               592 kB\nWriteback:             0 kB\nAnonPages:         74512 kB\nMapped:            68548 kB\nShmem:            634240 kB\nKReclaimable:     168484 kB\nSlab:             228892 kB\nSReclaimable:     168484 kB\nSUnreclaim:        60408 kB\nKernelStack:        3772 kB\nPageTables:         4092 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     5103224 kB\nCommitted_AS:    1240368 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:        5128 kB\nVmallocChunk:          0 kB\nPercpu:             4224 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:    391168 kB\nFilePmdMapped:         0 kB\nBalloon:               0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      284672 kB\nDirectMap2M:     8224768 kB\nDirectMap1G:    18874368 kB\n",
+          "/proc/self/cgroup": "0::/\n",
+          "/sys/fs/cgroup/cpu.max": "[Errno 2] No such file or directory: '/sys/fs/cgroup/cpu.max'",
+          "/sys/fs/cgroup/memory.max": "[Errno 2] No such file or directory: '/sys/fs/cgroup/memory.max'"
+        }
+      }
+    },
+    {
+      "source_record": "telemetry-mechanics.jsonl",
+      "observation": {
+        "agent": "compact_mechanics",
+        "timestamp_utc": "2026-12-05T14:49:14.841088+00:00",
+        "phase": "post-corrected-mechanics-qualification",
+        "logical_cpus": 9,
+        "disk": {
+          "/workspace/scratch/84a6ed9f0f4b": {
+            "capacity_bytes": 20957446144,
+            "free_bytes": 1972641792,
+            "free_inodes": 1218757
+          },
+          "/tmp": {
+            "capacity_bytes": 5225701376,
+            "free_bytes": 4449902592,
+            "free_inodes": 1275671
+          },
+          "/dev/shm": {
+            "capacity_bytes": 5225701376,
+            "free_bytes": 5225701376,
+            "free_inodes": 1275805
+          }
+        },
+        "actual_engine_execution": "PASS source1277d96f original17recut + naturalreuse +3operationbudgets",
+        "native_execution": "actual native GDExtension exercised through selected Godot/Rapier; no new standalone compiler build by this specialist",
+        "memory": {
+          "MemTotal": "10206448 kB",
+          "MemAvailable": "8646632 kB",
+          "SwapTotal": "0 kB"
+        }
+      }
+    },
+    {
+      "source_record": "telemetry-principal.jsonl",
+      "observation": {
+        "affinity_cpus": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "executables": {
+          "clang++": {
+            "available_in_path": false
+          },
+          "g++": {
+            "command": [
+              "/usr/bin/g++",
+              "--version"
+            ],
+            "exit_code": 0,
+            "output": "g++ (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+          },
+          "g++-13": {
+            "available_in_path": false
+          },
+          "gcc": {
+            "command": [
+              "/usr/bin/gcc",
+              "--version"
+            ],
+            "exit_code": 0,
+            "output": "gcc (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+          },
+          "git": {
+            "command": [
+              "/usr/local/bin/git",
+              "--version"
+            ],
+            "exit_code": 0,
+            "output": "git version 2.56.1"
+          },
+          "godot": {
+            "command": [
+              "/usr/local/bin/godot",
+              "--version"
+            ],
+            "exit_code": 0,
+            "output": "4.7.2.stable.official.ed1daf0bf"
+          },
+          "godot4": {
+            "command": [
+              "/usr/local/bin/godot4",
+              "--version"
+            ],
+            "exit_code": 0,
+            "output": "4.7.2.stable.official.ed1daf0bf"
+          },
+          "selected_engine": {
+            "command": [
+              "/workspace/scratch/b5ff5c354306/crash-check/engine/Godot_v4.7-stable_linux.x86_64",
+              "--version"
+            ],
+            "exit_code": 0,
+            "output": "4.7.stable.official.5b4e0cb0f"
+          }
+        },
+        "filesystems": [
+          {
+            "available_bytes": 1816670208,
+            "available_inodes": 1217956,
+            "capacity_bytes": 20957446144,
+            "device": 65040,
+            "free_bytes": 1816670208,
+            "path": "/workspace/scratch/e6cc12d4008b/cybersand",
+            "total_inodes": 1310720
+          },
+          {
+            "available_bytes": 3991277568,
+            "available_inodes": 1275642,
+            "capacity_bytes": 5225701376,
+            "device": 39,
+            "free_bytes": 3991277568,
+            "path": "/tmp",
+            "total_inodes": 1275806
+          },
+          {
+            "available_bytes": 5225701376,
+            "available_inodes": 1275805,
+            "capacity_bytes": 5225701376,
+            "device": 38,
+            "free_bytes": 5225701376,
+            "path": "/dev/shm",
+            "total_inodes": 1275806
+          }
+        ],
+        "logical_cpus": 9,
+        "observable_limits": {
+          "/proc/meminfo": "MemTotal:       10206448 kB\nMemFree:         7227748 kB\nMemAvailable:    7759444 kB\nBuffers:           15340 kB\nCached:          1998720 kB\nSwapCached:            0 kB\nActive:          1857720 kB\nInactive:         551564 kB\nActive(anon):    1246772 kB\nInactive(anon):   482532 kB\nActive(file):     610948 kB\nInactive(file):    69032 kB\nUnevictable:       29944 kB\nMlocked:               0 kB\nSwapTotal:             0 kB\nSwapFree:              0 kB\nDirty:              2856 kB\nWriteback:             0 kB\nAnonPages:        425824 kB\nMapped:           197836 kB\nShmem:           1304152 kB\nKReclaimable:     161628 kB\nSlab:             220052 kB\nSReclaimable:     161628 kB\nSUnreclaim:        58424 kB\nKernelStack:        4756 kB\nPageTables:         7080 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     5103224 kB\nCommitted_AS:    2912192 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:        6076 kB\nVmallocChunk:          0 kB\nPercpu:             4224 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:    114688 kB\nFilePmdMapped:     12288 kB\nBalloon:               0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      292864 kB\nDirectMap2M:     8216576 kB\nDirectMap1G:    18874368 kB\n",
+          "/proc/self/cgroup": "0::/\n"
+        },
+        "phase": "first-integrated-publication",
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "role": "principal",
+        "schema": "cybersand.m5.resource-observation.v1",
+        "scope": "This process and visible filesystems only; not platform-wide quotas or proof of a separate VM.",
+        "source": {
+          "command": [
+            "git",
+            "-C",
+            "/workspace/scratch/e6cc12d4008b/cybersand",
+            "rev-parse",
+            "HEAD",
+            "HEAD^{tree}"
+          ],
+          "exit_code": 0,
+          "output": "f22a28e3ec08a3981d264a146dc6dd10f1364a03\n6302319053970a7024fd0a6982db3ac58508a7ab"
+        },
+        "timestamp_utc": "2026-12-05T15:17:59.693939+00:00"
+      }
+    },
+    {
+      "source_record": "telemetry-mechanics.jsonl",
+      "observation": {
+        "timestamp_utc": "2026-12-05T15:03:07.241370+00:00",
+        "role": "mechanics",
+        "phase": "stress_process_sigkill_review",
+        "filesystem": {
+          "/workspace/scratch/84a6ed9f0f4b": {
+            "capacity_bytes": 20957446144,
+            "free_bytes": 1879871488,
+            "free_inodes": 1218388
+          },
+          "/tmp": {
+            "capacity_bytes": 5225701376,
+            "free_bytes": 4170825728,
+            "free_inodes": 1275657
+          },
+          "/dev/shm": {
+            "capacity_bytes": 5225701376,
+            "free_bytes": 5225701376,
+            "free_inodes": 1275805
+          }
+        },
+        "cpu_visible": 9,
+        "observation": "First full stress emitted complete ok terminal, then process returncode -9; cause not independently established. Redundant evidence serialization reduced without changing physical programme.",
+        "meminfo": {
+          "MemTotal": "10206448 kB",
+          "MemAvailable": "7472104 kB",
+          "SwapTotal": "0 kB",
+          "SwapFree": "0 kB"
+        }
+      }
+    },
+    {
+      "source_record": "telemetry-mechanics.jsonl",
+      "observation": {
+        "timestamp_utc": "2026-12-05T15:19:59.513215+00:00",
+        "role": "mechanics",
+        "phase": "integrated-source-review",
+        "filesystem": {
+          "/workspace/scratch/84a6ed9f0f4b": {
+            "capacity_bytes": 20957446144,
+            "free_bytes": 1792647168,
+            "free_inodes": 1217917
+          },
+          "/tmp": {
+            "capacity_bytes": 5225701376,
+            "free_bytes": 3991289856,
+            "free_inodes": 1275646
+          },
+          "/dev/shm": {
+            "capacity_bytes": 5225701376,
+            "free_bytes": 5225701376,
+            "free_inodes": 1275805
+          }
+        },
+        "logical_cpu_visible": 9,
+        "task": "Finished source-bound stress, original405 admission review, campaign and focused retrieval review; awaiting frozen platform evidence.",
+        "memory": {
+          "MemTotal": "10206448 kB",
+          "MemAvailable": "8145640 kB",
+          "SwapTotal": "0 kB",
+          "SwapFree": "0 kB"
+        }
+      }
+    },
+    {
+      "source_record": "workbench-telemetry-at-audit.json",
+      "observation": {
+        "observer": "specialist-C-workbench",
+        "timestamp_utc": "2026-12-05T14:33:16.552352+00:00",
+        "cwd": "/workspace/scratch/84a6ed9f0f4b",
+        "logical_cpus": 9,
+        "disk": {
+          "/workspace/scratch/84a6ed9f0f4b": {
+            "capacity_bytes": 20957446144,
+            "free_bytes": 2105516032,
+            "free_inodes": 1220732
+          },
+          "/tmp": {
+            "capacity_bytes": 5225701376,
+            "free_bytes": 5225701376,
+            "free_inodes": 1275801
+          },
+          "/dev/shm": {
+            "capacity_bytes": 5225701376,
+            "free_bytes": 5225701376,
+            "free_inodes": 1275805
+          }
+        },
+        "tools": {
+          "git": "/usr/local/bin/git",
+          "gcc": "/usr/bin/gcc",
+          "g++": "/usr/bin/g++",
+          "godot": "/usr/local/bin/godot",
+          "godot4": "/usr/local/bin/godot4",
+          "Xvfb": null,
+          "wine": null,
+          "gh": "/usr/bin/gh"
+        },
+        "limits": {
+          "/proc/meminfo": "MemTotal:       10206448 kB\nMemFree:         8202576 kB\nMemAvailable:    8783936 kB\nBuffers:           23008 kB\nCached:          1367644 kB\nSwapCached:            0 kB\nActive:           664752 kB\nInactive:         788588 kB\nActive(anon):     634356 kB\nInactive(anon):    92832 kB\nActive(file):      30396 kB\nInactive(file):   695756 kB\nUnevictable:       29944 kB\nMlocked:               0 kB\nSwapTotal:             0 kB\nSwapFree:              0 kB\nDirty:               760 kB\nWriteback:             0 kB\nAnonPages:         93220 kB\nMapped:            73196 kB\nShmem:            634240 kB\nKReclaimable:     168612 kB\nSlab:             228908 kB\nSReclaimable:     168612 kB\nSUnreclaim:        60296 kB\nKernelStack:        3952 kB\nPageTables:         5228 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     5103224 kB\nCommitted_AS:    1302284 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:        5260 kB\nVmallocChunk:          0 kB\nPercpu:             4224 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:    391168 kB\nFilePmdMapped:         0 kB\nBalloon:               0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      284672 kB\nDirectMap2M:     8224768 kB\nDirectMap1G:    18874368 kB\n",
+          "/sys/fs/cgroup/cpu.max": "[Errno 2] No such file or directory: '/sys/fs/cgroup/cpu.max'",
+          "/sys/fs/cgroup/memory.max": "[Errno 2] No such file or directory: '/sys/fs/cgroup/memory.max'",
+          "/proc/self/cgroup": "0::/\n"
+        },
+        "git_version": "git version 2.56.1\n",
+        "gcc_version": "gcc (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+        "godot_version": "4.7.2.stable.official.ed1daf0bf\n",
+        "observations": [
+          {
+            "timestamp_utc": "2026-12-05T14:46:26.243205+00:00",
+            "free_bytes": 2011889664,
+            "free_inodes": 1218868,
+            "stage": "Recovered UI and10scene graphical qualification complete; preparing5case cancellation qualification",
+            "actual_graphics": {
+              "display": "private Xorg dummy",
+              "renderer": "Godot4.7 Compatibility/Mesa software",
+              "pixels": [
+                1920,
+                1080
+              ],
+              "captures": 22,
+              "display_reaped": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "source_record": "principal-resource-telemetry.jsonl:before-r2-freeze",
+      "observation": {
+        "affinity_cpus": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "executables": {
+          "clang++": {
+            "available_in_path": false
+          },
+          "g++": {
+            "command": [
+              "/usr/bin/g++",
+              "--version"
+            ],
+            "exit_code": 0,
+            "output": "g++ (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+          },
+          "g++-13": {
+            "available_in_path": false
+          },
+          "gcc": {
+            "command": [
+              "/usr/bin/gcc",
+              "--version"
+            ],
+            "exit_code": 0,
+            "output": "gcc (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+          },
+          "git": {
+            "command": [
+              "/usr/local/bin/git",
+              "--version"
+            ],
+            "exit_code": 0,
+            "output": "git version 2.56.1"
+          },
+          "godot": {
+            "command": [
+              "/usr/local/bin/godot",
+              "--version"
+            ],
+            "exit_code": 0,
+            "output": "4.7.2.stable.official.ed1daf0bf"
+          },
+          "godot4": {
+            "command": [
+              "/usr/local/bin/godot4",
+              "--version"
+            ],
+            "exit_code": 0,
+            "output": "4.7.2.stable.official.ed1daf0bf"
+          },
+          "selected_engine": {
+            "command": [
+              "/workspace/scratch/b5ff5c354306/crash-check/engine/Godot_v4.7-stable_linux.x86_64",
+              "--version"
+            ],
+            "exit_code": 0,
+            "output": "4.7.stable.official.5b4e0cb0f"
+          }
+        },
+        "filesystems": [
+          {
+            "available_bytes": 1226977280,
+            "available_inodes": 1217417,
+            "capacity_bytes": 20957446144,
+            "device": 65040,
+            "free_bytes": 1226977280,
+            "path": "/workspace/scratch/e6cc12d4008b/cybersand",
+            "total_inodes": 1310720
+          },
+          {
+            "available_bytes": 3653582848,
+            "available_inodes": 1273839,
+            "capacity_bytes": 5225701376,
+            "device": 39,
+            "free_bytes": 3653582848,
+            "path": "/tmp",
+            "total_inodes": 1275806
+          },
+          {
+            "available_bytes": 5225701376,
+            "available_inodes": 1275805,
+            "capacity_bytes": 5225701376,
+            "device": 38,
+            "free_bytes": 5225701376,
+            "path": "/dev/shm",
+            "total_inodes": 1275806
+          }
+        ],
+        "logical_cpus": 9,
+        "observable_limits": {
+          "/proc/meminfo": "MemTotal:       10206448 kB\nMemFree:         6777504 kB\nMemAvailable:    7726636 kB\nBuffers:           12824 kB\nCached:          2810476 kB\nSwapCached:            0 kB\nActive:          2322476 kB\nInactive:         542172 kB\nActive(anon):    1701512 kB\nInactive(anon):    71320 kB\nActive(file):     620964 kB\nInactive(file):   470852 kB\nUnevictable:       29944 kB\nMlocked:               0 kB\nSwapTotal:             0 kB\nSwapFree:              0 kB\nDirty:              2740 kB\nWriteback:             0 kB\nAnonPages:         71644 kB\nMapped:            68636 kB\nShmem:           1701552 kB\nKReclaimable:     171016 kB\nSlab:             231548 kB\nSReclaimable:     171016 kB\nSUnreclaim:        60532 kB\nKernelStack:        3836 kB\nPageTables:         4392 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     5103224 kB\nCommitted_AS:    2243528 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:        5144 kB\nVmallocChunk:          0 kB\nPercpu:             4224 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:    114688 kB\nFilePmdMapped:         0 kB\nBalloon:               0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      292864 kB\nDirectMap2M:     8216576 kB\nDirectMap1G:    18874368 kB\n",
+          "/proc/self/cgroup": "0::/\n"
+        },
+        "phase": "before-r2-freeze",
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "role": "principal",
+        "schema": "cybersand.m5.resource-observation.v1",
+        "scope": "This process and visible filesystems only; not platform-wide quotas or proof of a separate VM.",
+        "source": {
+          "command": [
+            "git",
+            "-C",
+            ".",
+            "rev-parse",
+            "HEAD",
+            "HEAD^{tree}"
+          ],
+          "exit_code": 0,
+          "output": "c1754f233fa34295d820484b324e8776aa63d654\nfc4835a15bb74b3e79cc00df988d41f6f6f3d98c"
+        },
+        "timestamp_utc": "2026-12-05T16:09:14.534981+00:00"
+      }
+    }
+  ],
+  "scope": "Directly observed shared workspace/process resources. First retained principal machine-readable sample is14:53 UTC; original principal intake resource output was observed in the conversation but was not retained with an independent sample timestamp. No platform-wide quotas inferred."
+}
