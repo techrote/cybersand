@@ -1,0 +1,107 @@
+{
+  "schema": "cybersand.m5.loaded-crumble-independent-readback.v1",
+  "scope": "Actual F native runtime plus successor scripts; no source-matched G claim",
+  "reader_sha256": "6dbcbabb358f6d8fcff8101018c0e08a46b1438cf5f9c2d3ff95ded711be2667",
+  "independent_result": {
+    "actual_compact_contact_observations": 300,
+    "actual_compact_transfer": {
+      "actual_physical": {
+        "com": [
+          3.5,
+          3.5
+        ],
+        "geometry": {
+          "occupied_collision_cells": 25,
+          "rectangles": 1
+        },
+        "inertia": 104.16666666666667,
+        "mass": 25,
+        "resource": "2008",
+        "space": "504"
+      },
+      "atoms": 25,
+      "budget": {
+        "atoms": 64,
+        "shapes": 16,
+        "slots": 4
+      },
+      "component_digest": "8766945802081634783",
+      "initial_parent_motion": "COHERENT_MICRO",
+      "micro_credit": "PASS",
+      "native_tick": 91,
+      "parent_geometry": "PASS",
+      "source_partition": "PASS",
+      "transaction": "18",
+      "world_identity": "3"
+    },
+    "actual_full_contact_observations": {
+      "compact": 240,
+      "full": 5280,
+      "terrain": 894
+    },
+    "actual_full_mass_com_inertia_pose": "PASS",
+    "actual_whole_owner_disposal": "PASS",
+    "adverse_controls": [
+      "shortened-precut",
+      "shortened-postcut",
+      "native-clock",
+      "mechanical-clock",
+      "native-floor-census",
+      "full-mass",
+      "full-inertia",
+      "full-com",
+      "full-pose",
+      "full-gravity",
+      "full-resource",
+      "full-shape-basis",
+      "declared-floor-hole",
+      "compact-mass",
+      "retained-parent-floor-contact-missing",
+      "unregistered-compact-contact",
+      "missing-source-wake",
+      "wake-wrong-resource",
+      "wake-invented-step",
+      "wake-still-sleeping",
+      "wake-changed-pose",
+      "missing-owner-disposal",
+      "leaked-helper-resource"
+    ],
+    "case_id": "M5-R13-gravity-brick-crumble-001",
+    "compact_atoms": 25,
+    "complete_material_custody": "PASS",
+    "exact_cut_sinks": 1,
+    "final_full_atoms": 790,
+    "floor_lower_face_y": 228,
+    "full_bodies": 16,
+    "maximum_full_translation_cells": 4.037340475093805,
+    "maximum_occupied_full_cell_center_y": 223.50726272448344,
+    "mechanical_segments": 4,
+    "native_wall_cells": 2048,
+    "ok": true,
+    "postcut_parent_terrain_contact_observations": 60,
+    "schema": "cybersand.m5.renaissance.brick-crumble-reduction.v1",
+    "scope": "Actual loaded cut and continuing selected mechanics; no general CCD, calibrated mechanics or owner hardware acceptance",
+    "shared_intervals_after_cut": 90,
+    "shared_intervals_before_cut": 90,
+    "source_runtime_custody": "REQUIRES_EXACT_EXTERNAL_MANIFEST",
+    "verified_retained_source_wake": {
+      "completed_tick": 91,
+      "physics_step": 360,
+      "reason": "changed_geometry_contact_support",
+      "resource_id": "1195",
+      "sleeping_after": false,
+      "sleeping_before": true,
+      "unchanged_pose_and_velocity": true
+    }
+  },
+  "reviewers": [
+    "A independent custody and physical reduction",
+    "Root source review and existing continuing mixed actual regression",
+    "C independent failure-frontier and wake correction review"
+  ],
+  "historical_failures_preserved": [
+    "gravity-contact-failure-f-runtime.json",
+    "loaded-crumble-first-failure.json",
+    "loaded-source-reactivation-wake-controls.json"
+  ]
+}

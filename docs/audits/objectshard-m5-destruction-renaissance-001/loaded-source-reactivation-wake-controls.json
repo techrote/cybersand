@@ -1,0 +1,92 @@
+{
+  "schema": "cybersand.m5.loaded-source-wake-causal-controls.v1",
+  "disposition": "LOCAL_ACTUAL_ENGINE_CORRECTION_REQUIRES_FRESH_SOURCE_CAMPAIGN",
+  "native_source": "55360fc199ff0cf0d1367d39cb55ad11b8908c71",
+  "native_runtime_sha256": "2c95d72b507b57631d3d0dddb53274fcd5d0bc862bdf091414e7aaf1b282ec4d",
+  "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "selected_rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+  "controls": [
+    {
+      "variant": "baseline-f",
+      "owner_script_sha256": "9a14aa9b4fbf211ae2abf9670cff4562320546536b05f33e6fb6272f171f232d",
+      "owner_script_record": "Exact baseline F or reconstruction of the recorded local edit; original failed variants are not retained in current runtime source",
+      "log_sha256": "ba93f0d1682d64731fd09ff43f1fc782d3ab7082b3d6cefd49621c588b1ef344",
+      "checks": 139,
+      "ok": false,
+      "failures": [
+        "actual gravity workshop completes one shared interval"
+      ],
+      "completed_fall_intervals": 90,
+      "completed_post_transfer_intervals": 38,
+      "source_local_path": "/tmp/m5-b-causal-owner-sources/baseline-f.gd",
+      "raw_local_path": "/tmp/m5-G-crumble-F-runtime-details.log"
+    },
+    {
+      "variant": "shape-owner-reuse-rejected",
+      "owner_script_sha256": "732e3d509fefabbac876e93e23b5597e0410ef38d6b47c017e98ad3347220a69",
+      "owner_script_record": "Exact baseline F or reconstruction of the recorded local edit; original failed variants are not retained in current runtime source",
+      "log_sha256": "2d55b63b0d4b761f677bd783ebbf6d1e53cc214faad9b6253fe450321d9f7e6c",
+      "checks": 139,
+      "ok": false,
+      "failures": [
+        "actual gravity workshop completes one shared interval"
+      ],
+      "completed_fall_intervals": 90,
+      "completed_post_transfer_intervals": 38,
+      "source_local_path": "/tmp/m5-b-causal-owner-sources/shape-owner-reuse-rejected.gd",
+      "raw_local_path": "/tmp/m5-b-crumble-shape-owner-probe.log"
+    },
+    {
+      "variant": "reactivation-wake-minimal",
+      "owner_script_sha256": "263c327b03e5a04e788ec726aa680b40e19ce6e3431e0ce74262a3f7fdd91bf5",
+      "owner_script_record": "Exact baseline F or reconstruction of the recorded local edit; original failed variants are not retained in current runtime source",
+      "log_sha256": "5711e8d654c376ff3685a9072442b9495a0eacea721549c0f095fedf579c1bcd",
+      "checks": 191,
+      "ok": true,
+      "failures": [],
+      "completed_fall_intervals": 90,
+      "completed_post_transfer_intervals": 90,
+      "source_local_path": "/tmp/m5-b-causal-owner-sources/reactivation-wake-minimal.gd",
+      "raw_local_path": "/tmp/m5-b-crumble-reactivation-wake-probe.log"
+    },
+    {
+      "variant": "reactivation-wake-verified",
+      "owner_script_sha256": "0050a601e352e62630dcba2ded2e1fee74f982bef3ea64395e60875c344b8e7f",
+      "owner_script_record": "Exact baseline F or reconstruction of the recorded local edit; original failed variants are not retained in current runtime source",
+      "log_sha256": "31cea46faea7c348ca6809f296c0f0653a0f5af6aff828435cdfc4158a65a2b2",
+      "checks": 191,
+      "ok": true,
+      "failures": [],
+      "completed_fall_intervals": 90,
+      "completed_post_transfer_intervals": 90,
+      "source_local_path": "/tmp/m5-b-causal-owner-sources/reactivation-wake-verified.gd",
+      "raw_local_path": "/tmp/m5-b-crumble-verified-wake-probe.log"
+    }
+  ],
+  "implemented_correction": "Wake the exact retained full source after its changed geometry is reactivated; verify actual wake and unchanged pose/linear/angular velocities before clearing the pending owner boundary",
+  "successful_wake": {
+    "source_rid": "1195",
+    "native_tick": 91,
+    "physics_step": 360,
+    "sleeping_before": true,
+    "sleeping_after": false,
+    "pose_and_velocities_unchanged": true,
+    "final_source_y": 218.0088653564453,
+    "final_source_velocity": [
+      0,
+      0,
+      0
+    ]
+  },
+  "rejected_experiment": "Retaining CollisionShape2D owners did not prevent the fall-through and was reverted",
+  "material_scope": "Sixteen full bodies,816 initial Brick and2048Wall; one authored Brick sink;25 Brick transferred to one actual compact; complete retained790+25Brick custody. Native guards remain unchanged.",
+  "interpretation": "The actual stale-sleep restoration is an effective causal control for this loaded contact failure. This does not establish a general backend contact-reconstruction theorem or justify solver rollback.",
+  "com_velocity_review": "Coordinator commits retained source debit then preserves material point velocity using omega cross deltaCOM; fresh shard velocities are read at reactivation. No separate COM defect established.",
+  "raw_control_archive": {
+    "path": "/tmp/m5-b-loaded-source-wake-controls.tar.gz",
+    "bytes": 6232842,
+    "sha256": "e324bc0720b0d8a42f79f7f51502e8c35a9f845baab6595764562c901f11fa81",
+    "entries": 8,
+    "publication_status": "LOCAL_ARCHIVE_AWAITING_PRINCIPAL_PUBLICATION"
+  }
+}

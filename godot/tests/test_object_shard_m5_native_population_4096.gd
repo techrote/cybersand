@@ -3,6 +3,8 @@ extends "res://tests/test_object_shard_m5_renaissance_native.gd"
 # Existing 4,096-claim and 256-atom transfer ceilings. Observation hashes below
 # are independent payload summaries, never canonical Registry identities.
 const PAYLOAD_OBSERVATION: String = "cybersand.m5.observed-payload-le-i64-sha256.v1"
+const MOTION_OBSERVATION: String = "cybersand.m5.observed-motion-le-i64-sha256.v1"
+const COMPACT_OBSERVER_INTERVALS: int = 12
 
 
 func population_payload_summary(shard: Dictionary) -> Dictionary:
@@ -60,7 +62,42 @@ func population_status(owner: RefCounted, with_motion: bool = false) -> Dictiona
 	return result.duplicate(true)
 
 
-func population_sample(value: Dictionary, expected: Array[int]) -> Dictionary:
+func population_observer_witness(value: Dictionary, status: Dictionary) -> Dictionary:
+	var by_serial: Dictionary = {}
+	for claim: Dictionary in status.get("motion",[]):
+		by_serial[int(claim.serial)] = claim
+	var ids: Array = by_serial.keys()
+	ids.sort()
+	var words := PackedInt64Array([ids.size()])
+	for serial: int in ids:
+		var claim: Dictionary = by_serial[serial]
+		words.append_array(PackedInt64Array([serial,int(claim.position[0]),int(claim.position[1]),
+			int(claim.velocity_q[0]),int(claim.velocity_q[1]),int(claim.material)]))
+	var context := HashingContext.new()
+	check(context.start(HashingContext.HASH_SHA256)==OK and context.update(words.to_byte_array())==OK,
+		"bounded observer witness hashes actual complete claim tuples")
+	var census: Array[int] = complete_material_counts(value.owner)
+	var inventory: Dictionary = population_inventory(value.owner)
+	return {"tick":value.world.get_tick_index(),"physics_step":value.owner._manual_step_count,
+		"world_hash":value.world.get_physical_state_hash(),"status":population_status(value.owner),
+		"material_counts":census,"inventory":inventory,"motion_count":ids.size(),
+		"motion_observation_contract":MOTION_OBSERVATION,"motion_sha256":context.finish().hex_encode()}
+
+
+func population_compact_observer(value: Dictionary, actual: Dictionary) -> Dictionary:
+	var before: Dictionary = population_observer_witness(value,actual)
+	var started: int = Time.get_ticks_usec()
+	var response: Dictionary = value.owner._m5_operation("compact_frontier",null)
+	var elapsed: int = Time.get_ticks_usec()-started
+	var encoded: String = JSON.stringify(response,"",true,true)
+	var after: Dictionary = population_observer_witness(value,value.owner.m5_status())
+	check(response.get("ok",false) and response.get("accepted",false),"bounded compact observer accepts actual completed frontier")
+	check(before==after,"read-only bounded observer preserves complete material census, payload summaries, claims and clocks")
+	return {"before":before,"after":after,"response":response,"serialized_response":encoded,
+		"serialized_bytes":encoded.to_utf8_buffer().size(),"operation_usec":elapsed}
+
+
+func population_sample(value: Dictionary, expected: Array[int], interval_index: int) -> Dictionary:
 	var started: int = Time.get_ticks_usec()
 	var advanced: Dictionary = value.owner.run_material_interval(4)
 	var elapsed: int = Time.get_ticks_usec()-started
@@ -69,6 +106,10 @@ func population_sample(value: Dictionary, expected: Array[int]) -> Dictionary:
 		return {"ok":false,"receipt":advanced}
 	var diagnostic_started: int = Time.get_ticks_usec()
 	var actual: Dictionary = value.owner.m5_status()
+	var observer: Dictionary = {}
+	if interval_index % COMPACT_OBSERVER_INTERVALS == 0:
+		observer = population_compact_observer(value,actual)
+		actual = value.owner.m5_status()
 	var claims: Array = []
 	for claim: Dictionary in actual.get("motion",[]):
 		var x: int = int(claim.position[0])
@@ -92,6 +133,8 @@ func population_sample(value: Dictionary, expected: Array[int]) -> Dictionary:
 		"mechanical":value.world.mechanical_interval_status(),"full_body_count":value.owner.roster_status().body_ids.size(),
 		"workers_observed":int(value.world.get_wave_flow_status().get("workers_observed",-1)),
 		"owner_interval_usec":elapsed,"engine_static_memory_bytes":OS.get_static_memory_usage()}
+	if not observer.is_empty():
+		result["compact_observer"] = observer
 	result["diagnostic_usec"] = Time.get_ticks_usec()-diagnostic_started
 	return result
 
@@ -202,7 +245,7 @@ func integrated_4096() -> void:
 	for interval: int in range(400):
 		if int(value.owner.m5_status().motion_active) == 0:
 			break
-		var sample: Dictionary = population_sample(value,expected)
+		var sample: Dictionary = population_sample(value,expected,interval)
 		if not sample.get("ok",false):
 			close(value)
 			return
@@ -222,6 +265,8 @@ func integrated_4096() -> void:
 		"native_cells":native_cells,"completion":"all_deposited" if int(final_status.motion_active) == 0 else "active_custody_retained",
 		"maximum_loaded_intervals":400,"payload_observation_contract":PAYLOAD_OBSERVATION,
 		"admission_stage_contract":"cybersand.m5.native-owner-admission-stages.v1",
+		"compact_observer_contract":"cybersand.m5.native-population-compact-observer.v1",
+		"compact_observer_intervals":COMPACT_OBSERVER_INTERVALS,
 		"claim_row_contract":["serial","x","y","vx_q256","vy_q256","claim_material","stored_material",
 			"inspected_material","state_a","state_b","temperature","mask","owner_is_world"],
 		"memory_scope":"Godot OS static allocator observation; not process RSS",

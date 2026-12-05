@@ -1,0 +1,716 @@
+{
+  "schema": "cybersand.m5.completed-support-engine-local-custody.v1",
+  "status": "PASS",
+  "scope": "Exact checkpoint E native and selected Rapier bytes with corrected successor GDScript contact fixture. Does not qualify the later accepted-main refresh.",
+  "native_source": "e0b04e960fb0a02b1d48b9adafd381157381a719",
+  "native_tree": "ba9aac37ebe2ea3d1b0ea766c002ee95f87161ae",
+  "artifact_id": 15915206573,
+  "archive_sha256": "3f25401fb48b88b68be5e1569f444603406717039981850e55107e9bd3380b0f",
+  "native_sha256": "84f075fa299e30b24cd17a8582cc55271c1e858538609de9e066db017a7960b9",
+  "native_source_inputs_verified_against_git": 141,
+  "godot_version": "4.7.stable.official.5b4e0cb0f",
+  "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+  "fixture_sha256": "fef0a01a7df35746fb8a3fd44ae3f21c75148476a28ad57e924a47f80ec7c3cf",
+  "fixture_git_blob": "fee1463e6177f3dd1e9ee9a69fe9d30a20c4c816",
+  "reader_sha256": "fdbea5a0fa2defa6049c510b2edaf60df4203094d3139014d7dd32e8d5f09fae",
+  "reader_git_blob": "f516afcfb4a147313ae84f539abd1a5ee6455a9d",
+  "raw_log_sha256": "c17c00046e9baa5606b030ce68ce29ec4de977265af401bcf6620d4a31111990",
+  "raw_log_path": "/tmp/m5-a-contact-e-runtime/execution.log",
+  "independent_reduction_path": "/tmp/m5-a-contact-e-runtime/independent-reduction.json",
+  "command": [
+    "/workspace/scratch/b768da0f1685/shared-tools/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+    "--headless",
+    "--audio-driver",
+    "Dummy",
+    "--path",
+    "/tmp/m5-a-contact-e-runtime",
+    "--script",
+    "res://tests/test_object_shard_m5_native_contact_support.gd",
+    "--",
+    "--rapier-production-owned"
+  ],
+  "fixture_checks": 15328,
+  "fixture_failures": 0,
+  "independent_adverse_controls": 21,
+  "cases": 6,
+  "old_law_control": "/tmp/m5-local-evidence/native-debris/old-law-contact-engine-control.log.gz",
+  "independent_review": "Specialist C replay: all six positives and21adverse controls reproduce the reduction; raw, fixture and reader hashes matched custody and frozen F files",
+  "independent_reduction": {
+    "adverse_controls": [
+      {
+        "case": "wrong_source_translation",
+        "refused": true
+      },
+      {
+        "case": "rotated_installed_rectangle",
+        "refused": true
+      },
+      {
+        "case": "invented_source_material",
+        "refused": true
+      },
+      {
+        "case": "missing_actual_barrier",
+        "refused": true
+      },
+      {
+        "case": "false_actual_barrier_payload",
+        "refused": true
+      },
+      {
+        "case": "changed_actual_native_payload",
+        "refused": true
+      },
+      {
+        "case": "changed_motion_identity",
+        "refused": true
+      },
+      {
+        "case": "false_completed_below_support",
+        "refused": true
+      },
+      {
+        "case": "duplicated_native_interval",
+        "refused": true
+      },
+      {
+        "case": "duplicated_mechanical_interval",
+        "refused": true
+      },
+      {
+        "case": "unacknowledged_retained_geometry",
+        "refused": true
+      },
+      {
+        "case": "omitted_loaded_update",
+        "refused": true
+      },
+      {
+        "case": "changed_source_brake",
+        "refused": true
+      },
+      {
+        "case": "unsupported_final_deposit",
+        "refused": true
+      },
+      {
+        "case": "lost_final_native_material",
+        "refused": true
+      },
+      {
+        "case": "hidden_claim_revocation",
+        "refused": true
+      },
+      {
+        "case": "false_completed_support_counter",
+        "refused": true
+      },
+      {
+        "case": "peer_contacts_substituted_for_wall",
+        "refused": true
+      },
+      {
+        "case": "unsupported_wall_retention_removed",
+        "refused": true
+      },
+      {
+        "case": "false_barrier_probe_material",
+        "refused": true
+      },
+      {
+        "case": "retired_material_crossed_barrier",
+        "refused": true
+      }
+    ],
+    "cases": [
+      {
+        "actual_adjacent_wall_contact_observations": 3,
+        "actual_canonical_transfer": {
+          "admitted_space": "26",
+          "atoms": 9,
+          "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+          "component_digest": "15523555487668413265",
+          "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+          "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+          "material_tuple_partition": "PASS",
+          "motion_admission": "PASS",
+          "native_credit_payload": "PASS",
+          "native_terrain_covers_credit": "PASS",
+          "native_tick": 2,
+          "parent_shapes_after": {
+            "occupied_collision_cells": 9,
+            "rectangles": 1
+          },
+          "parent_shapes_before": {
+            "occupied_collision_cells": 18,
+            "rectangles": 2
+          },
+          "physical_source_geometry": "PASS",
+          "retained_schedule_lineage": "PASS",
+          "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+          "source_id": "1",
+          "source_resource": "137",
+          "transaction": "3",
+          "world_identity": "3"
+        },
+        "actual_thin_barrier_crossings": 0,
+        "admission_usec": 8390,
+        "automatic_retired_material_wake": "NOT_SUPPORTED",
+        "case_id": "M5-R3-native-supported-contact-43-wall",
+        "complete_material_custody": "PASS",
+        "completed_hard_support_deposition": "PASS",
+        "completed_intervals": 109,
+        "general_rigid_body_ccd": "NOT_CLAIMED",
+        "geometry": "wall",
+        "independent_active_payload_readbacks": 909,
+        "inherited_velocity_residual_q256": [
+          0.0,
+          0.0
+        ],
+        "material": 43,
+        "maximum_observed_cell_displacement": [
+          7,
+          4
+        ],
+        "native_cells": 9,
+        "native_motion": {
+          "p50_ms": 0.011939,
+          "p95_ms": 0.016452,
+          "p99_ms": 0.083368,
+          "samples": 109,
+          "scope": "nested owner scope",
+          "sum_ms": 1.4636120000000001,
+          "worst_ms": 0.11864
+        },
+        "native_publication": {
+          "p50_ms": 0.003166,
+          "p95_ms": 0.00412,
+          "p99_ms": 0.029182,
+          "samples": 109,
+          "scope": "nested owner scope",
+          "sum_ms": 0.41938400000000003,
+          "worst_ms": 0.02983
+        },
+        "native_velocity_q256": [
+          1792,
+          0
+        ],
+        "native_world_tick": {
+          "p50_ms": 0.10907599999999999,
+          "p95_ms": 0.6865249999999999,
+          "p99_ms": 1.186277,
+          "samples": 109,
+          "scope": "nested owner scope; do not add to owner interval",
+          "sum_ms": 19.375788,
+          "worst_ms": 1.19838
+        },
+        "ordinary_full_bodies": 1,
+        "owner_interval": {
+          "p50_ms": 6.279,
+          "p95_ms": 7.852,
+          "p99_ms": 10.94,
+          "samples": 109,
+          "scope": "loaded direct owner call; diagnostics excluded",
+          "sum_ms": 694.436,
+          "worst_ms": 13.117
+        },
+        "retained_unsupported_observations": 9,
+        "source_brake": "actual same-space one-shot impulse after release",
+        "source_launch": "actual same-space one-shot impulse",
+        "source_runtime_custody": "MATCHED_EXTERNAL_BUILD_REQUIRED",
+        "unsupported_after_actual_wall_contact": 3
+      },
+      {
+        "actual_adjacent_wall_contact_observations": 3,
+        "actual_canonical_transfer": {
+          "admitted_space": "2437",
+          "atoms": 9,
+          "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+          "component_digest": "15523555487668413265",
+          "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+          "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+          "material_tuple_partition": "PASS",
+          "motion_admission": "PASS",
+          "native_credit_payload": "PASS",
+          "native_terrain_covers_credit": "PASS",
+          "native_tick": 2,
+          "parent_shapes_after": {
+            "occupied_collision_cells": 9,
+            "rectangles": 1
+          },
+          "parent_shapes_before": {
+            "occupied_collision_cells": 18,
+            "rectangles": 2
+          },
+          "physical_source_geometry": "PASS",
+          "retained_schedule_lineage": "PASS",
+          "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+          "source_id": "1",
+          "source_resource": "2538",
+          "transaction": "3",
+          "world_identity": "7"
+        },
+        "actual_thin_barrier_crossings": 0,
+        "admission_usec": 7763,
+        "automatic_retired_material_wake": "NOT_SUPPORTED",
+        "case_id": "M5-R3-native-supported-contact-43-ceiling",
+        "complete_material_custody": "PASS",
+        "completed_hard_support_deposition": "PASS",
+        "completed_intervals": 114,
+        "general_rigid_body_ccd": "NOT_CLAIMED",
+        "geometry": "ceiling",
+        "independent_active_payload_readbacks": 972,
+        "inherited_velocity_residual_q256": [
+          0.0,
+          0.0
+        ],
+        "material": 43,
+        "maximum_observed_cell_displacement": [
+          0,
+          7
+        ],
+        "native_cells": 9,
+        "native_motion": {
+          "p50_ms": 0.010884,
+          "p95_ms": 0.014065,
+          "p99_ms": 0.017339,
+          "samples": 114,
+          "scope": "nested owner scope",
+          "sum_ms": 1.172218,
+          "worst_ms": 0.019022999999999998
+        },
+        "native_publication": {
+          "p50_ms": 0.0024460000000000003,
+          "p95_ms": 0.003451,
+          "p99_ms": 0.003646,
+          "samples": 114,
+          "scope": "nested owner scope",
+          "sum_ms": 0.27363600000000005,
+          "worst_ms": 0.003713
+        },
+        "native_velocity_q256": [
+          0,
+          -1792
+        ],
+        "native_world_tick": {
+          "p50_ms": 0.063731,
+          "p95_ms": 0.227078,
+          "p99_ms": 0.399478,
+          "samples": 114,
+          "scope": "nested owner scope; do not add to owner interval",
+          "sum_ms": 11.942839,
+          "worst_ms": 1.0445719999999998
+        },
+        "ordinary_full_bodies": 1,
+        "owner_interval": {
+          "p50_ms": 5.384,
+          "p95_ms": 6.819,
+          "p99_ms": 7.404,
+          "samples": 114,
+          "scope": "loaded direct owner call; diagnostics excluded",
+          "sum_ms": 617.23,
+          "worst_ms": 8.663
+        },
+        "retained_unsupported_observations": 9,
+        "source_brake": "actual same-space one-shot impulse after release",
+        "source_launch": "actual same-space one-shot impulse",
+        "source_runtime_custody": "MATCHED_EXTERNAL_BUILD_REQUIRED",
+        "unsupported_after_actual_wall_contact": 3
+      },
+      {
+        "actual_adjacent_wall_contact_observations": 3,
+        "actual_canonical_transfer": {
+          "admitted_space": "3558",
+          "atoms": 9,
+          "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+          "component_digest": "10121864376985095309",
+          "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+          "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+          "material_tuple_partition": "PASS",
+          "motion_admission": "PASS",
+          "native_credit_payload": "PASS",
+          "native_terrain_covers_credit": "PASS",
+          "native_tick": 2,
+          "parent_shapes_after": {
+            "occupied_collision_cells": 9,
+            "rectangles": 1
+          },
+          "parent_shapes_before": {
+            "occupied_collision_cells": 18,
+            "rectangles": 2
+          },
+          "physical_source_geometry": "PASS",
+          "retained_schedule_lineage": "PASS",
+          "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+          "source_id": "1",
+          "source_resource": "3669",
+          "transaction": "3",
+          "world_identity": "11"
+        },
+        "actual_thin_barrier_crossings": 0,
+        "admission_usec": 6474,
+        "automatic_retired_material_wake": "NOT_SUPPORTED",
+        "case_id": "M5-R3-native-supported-contact-7-wall",
+        "complete_material_custody": "PASS",
+        "completed_hard_support_deposition": "PASS",
+        "completed_intervals": 109,
+        "general_rigid_body_ccd": "NOT_CLAIMED",
+        "geometry": "wall",
+        "independent_active_payload_readbacks": 909,
+        "inherited_velocity_residual_q256": [
+          0.0,
+          0.0
+        ],
+        "material": 7,
+        "maximum_observed_cell_displacement": [
+          7,
+          4
+        ],
+        "native_cells": 9,
+        "native_motion": {
+          "p50_ms": 0.012426999999999999,
+          "p95_ms": 0.015723,
+          "p99_ms": 0.042543,
+          "samples": 109,
+          "scope": "nested owner scope",
+          "sum_ms": 1.335673,
+          "worst_ms": 0.055494999999999996
+        },
+        "native_publication": {
+          "p50_ms": 0.0029140000000000004,
+          "p95_ms": 0.0037949999999999998,
+          "p99_ms": 0.006537,
+          "samples": 109,
+          "scope": "nested owner scope",
+          "sum_ms": 0.33576100000000003,
+          "worst_ms": 0.028626000000000002
+        },
+        "native_velocity_q256": [
+          1792,
+          0
+        ],
+        "native_world_tick": {
+          "p50_ms": 0.06909699999999999,
+          "p95_ms": 0.22559,
+          "p99_ms": 0.37972100000000003,
+          "samples": 109,
+          "scope": "nested owner scope; do not add to owner interval",
+          "sum_ms": 12.753739,
+          "worst_ms": 0.905562
+        },
+        "ordinary_full_bodies": 1,
+        "owner_interval": {
+          "p50_ms": 6.125,
+          "p95_ms": 8.02,
+          "p99_ms": 10.08,
+          "samples": 109,
+          "scope": "loaded direct owner call; diagnostics excluded",
+          "sum_ms": 693.607,
+          "worst_ms": 11.061
+        },
+        "retained_unsupported_observations": 9,
+        "source_brake": "actual same-space one-shot impulse after release",
+        "source_launch": "actual same-space one-shot impulse",
+        "source_runtime_custody": "MATCHED_EXTERNAL_BUILD_REQUIRED",
+        "unsupported_after_actual_wall_contact": 3
+      },
+      {
+        "actual_adjacent_wall_contact_observations": 3,
+        "actual_canonical_transfer": {
+          "admitted_space": "5969",
+          "atoms": 9,
+          "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+          "component_digest": "10121864376985095309",
+          "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+          "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+          "material_tuple_partition": "PASS",
+          "motion_admission": "PASS",
+          "native_credit_payload": "PASS",
+          "native_terrain_covers_credit": "PASS",
+          "native_tick": 2,
+          "parent_shapes_after": {
+            "occupied_collision_cells": 9,
+            "rectangles": 1
+          },
+          "parent_shapes_before": {
+            "occupied_collision_cells": 18,
+            "rectangles": 2
+          },
+          "physical_source_geometry": "PASS",
+          "retained_schedule_lineage": "PASS",
+          "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+          "source_id": "1",
+          "source_resource": "6070",
+          "transaction": "3",
+          "world_identity": "15"
+        },
+        "actual_thin_barrier_crossings": 0,
+        "admission_usec": 6992,
+        "automatic_retired_material_wake": "NOT_SUPPORTED",
+        "case_id": "M5-R3-native-supported-contact-7-ceiling",
+        "complete_material_custody": "PASS",
+        "completed_hard_support_deposition": "PASS",
+        "completed_intervals": 114,
+        "general_rigid_body_ccd": "NOT_CLAIMED",
+        "geometry": "ceiling",
+        "independent_active_payload_readbacks": 972,
+        "inherited_velocity_residual_q256": [
+          0.0,
+          0.0
+        ],
+        "material": 7,
+        "maximum_observed_cell_displacement": [
+          0,
+          7
+        ],
+        "native_cells": 9,
+        "native_motion": {
+          "p50_ms": 0.011516,
+          "p95_ms": 0.014889,
+          "p99_ms": 0.089244,
+          "samples": 114,
+          "scope": "nested owner scope",
+          "sum_ms": 1.4782270000000002,
+          "worst_ms": 0.209345
+        },
+        "native_publication": {
+          "p50_ms": 0.002676,
+          "p95_ms": 0.003676,
+          "p99_ms": 0.004891,
+          "samples": 114,
+          "scope": "nested owner scope",
+          "sum_ms": 0.32481400000000005,
+          "worst_ms": 0.025286000000000003
+        },
+        "native_velocity_q256": [
+          0,
+          -1792
+        ],
+        "native_world_tick": {
+          "p50_ms": 0.067965,
+          "p95_ms": 0.264809,
+          "p99_ms": 0.418485,
+          "samples": 114,
+          "scope": "nested owner scope; do not add to owner interval",
+          "sum_ms": 13.06522,
+          "worst_ms": 0.793942
+        },
+        "ordinary_full_bodies": 1,
+        "owner_interval": {
+          "p50_ms": 6.752,
+          "p95_ms": 8.434,
+          "p99_ms": 11.098,
+          "samples": 114,
+          "scope": "loaded direct owner call; diagnostics excluded",
+          "sum_ms": 788.148,
+          "worst_ms": 11.691
+        },
+        "retained_unsupported_observations": 9,
+        "source_brake": "actual same-space one-shot impulse after release",
+        "source_launch": "actual same-space one-shot impulse",
+        "source_runtime_custody": "MATCHED_EXTERNAL_BUILD_REQUIRED",
+        "unsupported_after_actual_wall_contact": 3
+      },
+      {
+        "actual_adjacent_wall_contact_observations": 3,
+        "actual_canonical_transfer": {
+          "admitted_space": "7090",
+          "atoms": 9,
+          "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+          "component_digest": "790687614702400452",
+          "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+          "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+          "material_tuple_partition": "PASS",
+          "motion_admission": "PASS",
+          "native_credit_payload": "PASS",
+          "native_terrain_covers_credit": "PASS",
+          "native_tick": 2,
+          "parent_shapes_after": {
+            "occupied_collision_cells": 9,
+            "rectangles": 1
+          },
+          "parent_shapes_before": {
+            "occupied_collision_cells": 18,
+            "rectangles": 2
+          },
+          "physical_source_geometry": "PASS",
+          "retained_schedule_lineage": "PASS",
+          "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+          "source_id": "1",
+          "source_resource": "7201",
+          "transaction": "3",
+          "world_identity": "19"
+        },
+        "actual_thin_barrier_crossings": 0,
+        "admission_usec": 6798,
+        "automatic_retired_material_wake": "NOT_SUPPORTED",
+        "case_id": "M5-R3-native-supported-contact-62-wall",
+        "complete_material_custody": "PASS",
+        "completed_hard_support_deposition": "PASS",
+        "completed_intervals": 109,
+        "general_rigid_body_ccd": "NOT_CLAIMED",
+        "geometry": "wall",
+        "independent_active_payload_readbacks": 909,
+        "inherited_velocity_residual_q256": [
+          0.0,
+          0.0
+        ],
+        "material": 62,
+        "maximum_observed_cell_displacement": [
+          7,
+          4
+        ],
+        "native_cells": 9,
+        "native_motion": {
+          "p50_ms": 0.011961000000000001,
+          "p95_ms": 0.015455,
+          "p99_ms": 0.0176,
+          "samples": 109,
+          "scope": "nested owner scope",
+          "sum_ms": 1.2712480000000002,
+          "worst_ms": 0.041905
+        },
+        "native_publication": {
+          "p50_ms": 0.0030830000000000002,
+          "p95_ms": 0.004018,
+          "p99_ms": 0.00432,
+          "samples": 109,
+          "scope": "nested owner scope",
+          "sum_ms": 0.36773,
+          "worst_ms": 0.056984
+        },
+        "native_velocity_q256": [
+          1792,
+          0
+        ],
+        "native_world_tick": {
+          "p50_ms": 0.094815,
+          "p95_ms": 0.323709,
+          "p99_ms": 1.2702909999999998,
+          "samples": 109,
+          "scope": "nested owner scope; do not add to owner interval",
+          "sum_ms": 18.698085,
+          "worst_ms": 3.9523110000000004
+        },
+        "ordinary_full_bodies": 1,
+        "owner_interval": {
+          "p50_ms": 6.378,
+          "p95_ms": 11.856,
+          "p99_ms": 16.65,
+          "samples": 109,
+          "scope": "loaded direct owner call; diagnostics excluded",
+          "sum_ms": 759.877,
+          "worst_ms": 20.033
+        },
+        "retained_unsupported_observations": 9,
+        "source_brake": "actual same-space one-shot impulse after release",
+        "source_launch": "actual same-space one-shot impulse",
+        "source_runtime_custody": "MATCHED_EXTERNAL_BUILD_REQUIRED",
+        "unsupported_after_actual_wall_contact": 3
+      },
+      {
+        "actual_adjacent_wall_contact_observations": 3,
+        "actual_canonical_transfer": {
+          "admitted_space": "9501",
+          "atoms": 9,
+          "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+          "component_digest": "790687614702400452",
+          "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+          "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+          "material_tuple_partition": "PASS",
+          "motion_admission": "PASS",
+          "native_credit_payload": "PASS",
+          "native_terrain_covers_credit": "PASS",
+          "native_tick": 2,
+          "parent_shapes_after": {
+            "occupied_collision_cells": 9,
+            "rectangles": 1
+          },
+          "parent_shapes_before": {
+            "occupied_collision_cells": 18,
+            "rectangles": 2
+          },
+          "physical_source_geometry": "PASS",
+          "retained_schedule_lineage": "PASS",
+          "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+          "source_id": "1",
+          "source_resource": "9602",
+          "transaction": "3",
+          "world_identity": "23"
+        },
+        "actual_thin_barrier_crossings": 0,
+        "admission_usec": 10223,
+        "automatic_retired_material_wake": "NOT_SUPPORTED",
+        "case_id": "M5-R3-native-supported-contact-62-ceiling",
+        "complete_material_custody": "PASS",
+        "completed_hard_support_deposition": "PASS",
+        "completed_intervals": 114,
+        "general_rigid_body_ccd": "NOT_CLAIMED",
+        "geometry": "ceiling",
+        "independent_active_payload_readbacks": 972,
+        "inherited_velocity_residual_q256": [
+          0.0,
+          0.0
+        ],
+        "material": 62,
+        "maximum_observed_cell_displacement": [
+          0,
+          7
+        ],
+        "native_cells": 9,
+        "native_motion": {
+          "p50_ms": 0.011493,
+          "p95_ms": 0.014256,
+          "p99_ms": 0.051537,
+          "samples": 114,
+          "scope": "nested owner scope",
+          "sum_ms": 1.358481,
+          "worst_ms": 0.105261
+        },
+        "native_publication": {
+          "p50_ms": 0.002597,
+          "p95_ms": 0.003507,
+          "p99_ms": 0.00372,
+          "samples": 114,
+          "scope": "nested owner scope",
+          "sum_ms": 0.2898,
+          "worst_ms": 0.003828
+        },
+        "native_velocity_q256": [
+          0,
+          -1792
+        ],
+        "native_world_tick": {
+          "p50_ms": 0.063621,
+          "p95_ms": 0.24690399999999998,
+          "p99_ms": 0.371593,
+          "samples": 114,
+          "scope": "nested owner scope; do not add to owner interval",
+          "sum_ms": 11.503588,
+          "worst_ms": 0.37555
+        },
+        "ordinary_full_bodies": 1,
+        "owner_interval": {
+          "p50_ms": 5.62,
+          "p95_ms": 7.336,
+          "p99_ms": 7.895,
+          "samples": 114,
+          "scope": "loaded direct owner call; diagnostics excluded",
+          "sum_ms": 648.632,
+          "worst_ms": 8.617
+        },
+        "retained_unsupported_observations": 9,
+        "source_brake": "actual same-space one-shot impulse after release",
+        "source_launch": "actual same-space one-shot impulse",
+        "source_runtime_custody": "MATCHED_EXTERNAL_BUILD_REQUIRED",
+        "unsupported_after_actual_wall_contact": 3
+      }
+    ],
+    "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+    "historical_control": "separate native probe retains point and immediate-contact failures",
+    "ok": true,
+    "physical_scope": "finite-cell native approximation with completed local hard support",
+    "schema": "cybersand.m5.native-completed-support-reduction.v1"
+  }
+}

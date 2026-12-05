@@ -1,0 +1,404 @@
+{
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "material_identity_migration": false,
+  "normalization": "SHA256 over repository blob bytes with CRLF converted to LF; no other normalization.",
+  "persistent_cell_or_save_schema_changed_by_this_record": false,
+  "protected_paths": [
+    {
+      "F_equals_E": true,
+      "F_equals_accepted_main": true,
+      "F_equals_prepared_adoption": true,
+      "lf_sha256": {
+        "accepted_main": "3e40f970e3205853a43643b4163041935ccd64d8a018d35a7473c3f95a1d0375",
+        "prepared_adoption_tree": "3e40f970e3205853a43643b4163041935ccd64d8a018d35a7473c3f95a1d0375",
+        "renaissance_E": "3e40f970e3205853a43643b4163041935ccd64d8a018d35a7473c3f95a1d0375",
+        "renaissance_F": "3e40f970e3205853a43643b4163041935ccd64d8a018d35a7473c3f95a1d0375"
+      },
+      "path": "native/include/cybersand/material.hpp",
+      "protected_role": "stable IDs and descriptor bytes",
+      "requires_new_current_source_transition": false
+    },
+    {
+      "F_equals_E": true,
+      "F_equals_accepted_main": true,
+      "F_equals_prepared_adoption": true,
+      "lf_sha256": {
+        "accepted_main": "aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5",
+        "prepared_adoption_tree": "aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5",
+        "renaissance_E": "aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5",
+        "renaissance_F": "aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5"
+      },
+      "path": "native/include/cybersand/interaction_rules.hpp",
+      "protected_role": "reaction, family and ordinal identity",
+      "requires_new_current_source_transition": false
+    },
+    {
+      "F_equals_E": true,
+      "F_equals_accepted_main": true,
+      "F_equals_prepared_adoption": true,
+      "lf_sha256": {
+        "accepted_main": "175b44abd8585b909cb1a85f31b0ba810cf2f7050898bf8b6006a8cc17577362",
+        "prepared_adoption_tree": "175b44abd8585b909cb1a85f31b0ba810cf2f7050898bf8b6006a8cc17577362",
+        "renaissance_E": "175b44abd8585b909cb1a85f31b0ba810cf2f7050898bf8b6006a8cc17577362",
+        "renaissance_F": "175b44abd8585b909cb1a85f31b0ba810cf2f7050898bf8b6006a8cc17577362"
+      },
+      "path": "native/include/cybersand/material_rules.hpp",
+      "protected_role": "material query interface",
+      "requires_new_current_source_transition": false
+    },
+    {
+      "F_equals_E": true,
+      "F_equals_accepted_main": true,
+      "F_equals_prepared_adoption": true,
+      "lf_sha256": {
+        "accepted_main": "94928fa8f16010efaa3326750a3e951101e6905f3eafe8f99c0935ab33f0de8d",
+        "prepared_adoption_tree": "94928fa8f16010efaa3326750a3e951101e6905f3eafe8f99c0935ab33f0de8d",
+        "renaissance_E": "94928fa8f16010efaa3326750a3e951101e6905f3eafe8f99c0935ab33f0de8d",
+        "renaissance_F": "94928fa8f16010efaa3326750a3e951101e6905f3eafe8f99c0935ab33f0de8d"
+      },
+      "path": "native/src/material_rules.cpp",
+      "protected_role": "capability and pair-query semantics",
+      "requires_new_current_source_transition": false
+    },
+    {
+      "F_equals_E": true,
+      "F_equals_accepted_main": true,
+      "F_equals_prepared_adoption": true,
+      "lf_sha256": {
+        "accepted_main": "512ae47aeb6e4d3d88d9e5388c6954ae1150cc1ebdfd5bef01483984da9fb0a0",
+        "prepared_adoption_tree": "512ae47aeb6e4d3d88d9e5388c6954ae1150cc1ebdfd5bef01483984da9fb0a0",
+        "renaissance_E": "512ae47aeb6e4d3d88d9e5388c6954ae1150cc1ebdfd5bef01483984da9fb0a0",
+        "renaissance_F": "512ae47aeb6e4d3d88d9e5388c6954ae1150cc1ebdfd5bef01483984da9fb0a0"
+      },
+      "path": "native/include/cybersand/material_appearance.hpp",
+      "protected_role": "visual state projection",
+      "requires_new_current_source_transition": false
+    },
+    {
+      "F_equals_E": true,
+      "F_equals_accepted_main": true,
+      "F_equals_prepared_adoption": true,
+      "lf_sha256": {
+        "accepted_main": "7b7bbdfa6ac5618665b22cf619bbba64c03caeea997a24c94ebdff9902dd4266",
+        "prepared_adoption_tree": "7b7bbdfa6ac5618665b22cf619bbba64c03caeea997a24c94ebdff9902dd4266",
+        "renaissance_E": "7b7bbdfa6ac5618665b22cf619bbba64c03caeea997a24c94ebdff9902dd4266",
+        "renaissance_F": "7b7bbdfa6ac5618665b22cf619bbba64c03caeea997a24c94ebdff9902dd4266"
+      },
+      "path": "native/include/cybersand/precision_storage.hpp",
+      "protected_role": "Cell layout and state widths",
+      "requires_new_current_source_transition": false
+    },
+    {
+      "F_equals_E": true,
+      "F_equals_accepted_main": true,
+      "F_equals_prepared_adoption": true,
+      "lf_sha256": {
+        "accepted_main": "d8c6463c7cea7193e8257115f6eddee911cc85467d5f2ab9be830f6ee7756a79",
+        "prepared_adoption_tree": "d8c6463c7cea7193e8257115f6eddee911cc85467d5f2ab9be830f6ee7756a79",
+        "renaissance_E": "d8c6463c7cea7193e8257115f6eddee911cc85467d5f2ab9be830f6ee7756a79",
+        "renaissance_F": "d8c6463c7cea7193e8257115f6eddee911cc85467d5f2ab9be830f6ee7756a79"
+      },
+      "path": "native/include/cybersand/quantity_ledger.hpp",
+      "protected_role": "quantity schema and positional slots",
+      "requires_new_current_source_transition": false
+    },
+    {
+      "F_equals_E": false,
+      "F_equals_accepted_main": false,
+      "F_equals_prepared_adoption": true,
+      "lf_sha256": {
+        "accepted_main": "c1e3666e8c84fdfe13e314a020f97188be86154a6a53134a5fe6833bb20e98d2",
+        "prepared_adoption_tree": "9ec93447e412e90f35f7b801a06f89ec0d123efc5cbb6b25e63d00b982386a51",
+        "renaissance_E": "2fdc75a0e4d03c5c2d0212a8c241cf6dca59ebc4b18f0900110a3b67ae3da6b5",
+        "renaissance_F": "9ec93447e412e90f35f7b801a06f89ec0d123efc5cbb6b25e63d00b982386a51"
+      },
+      "path": "native/src/world_quantity.inc",
+      "protected_role": "quantity codec, endpoints and specialized ordinal mapping",
+      "requires_new_current_source_transition": true
+    },
+    {
+      "F_equals_E": false,
+      "F_equals_accepted_main": false,
+      "F_equals_prepared_adoption": true,
+      "lf_sha256": {
+        "accepted_main": "6027f44c6bf9b7ebbbe1df177d0711dbdb5f86128be3e436b10419e3e23e22b5",
+        "prepared_adoption_tree": "7891f0bd91b71166ff007ae083b5ba5ae79d6c3f1f5db9ffaf6f757f69371cb6",
+        "renaissance_E": "52c400391cc760602219a3020215c06988fcc11a44ead5aa28eba8a49761fa0f",
+        "renaissance_F": "7891f0bd91b71166ff007ae083b5ba5ae79d6c3f1f5db9ffaf6f757f69371cb6"
+      },
+      "path": "native/src/world.cpp",
+      "protected_role": "legacy movement, chemistry, thermal and scheduling authority",
+      "requires_new_current_source_transition": true
+    },
+    {
+      "F_equals_E": false,
+      "F_equals_accepted_main": true,
+      "F_equals_prepared_adoption": true,
+      "lf_sha256": {
+        "accepted_main": "86c420d8d8c06c5907a5373792eea6329513baba47be2f1ef7c603489a1208d2",
+        "prepared_adoption_tree": "86c420d8d8c06c5907a5373792eea6329513baba47be2f1ef7c603489a1208d2",
+        "renaissance_E": "70c617cea5556bb6121aba3b09af37ee7774fb6c08719dcf60b7042b72566817",
+        "renaissance_F": "86c420d8d8c06c5907a5373792eea6329513baba47be2f1ef7c603489a1208d2"
+      },
+      "path": "native/src/world_pressure.inc",
+      "protected_role": "policy admission, physical hash and CYPS restoration",
+      "requires_new_current_source_transition": false
+    },
+    {
+      "F_equals_E": false,
+      "F_equals_accepted_main": true,
+      "F_equals_prepared_adoption": true,
+      "lf_sha256": {
+        "accepted_main": "1f45bca862309f5892ebd3416358fce5b8d7967f9448bf1593e25dacaa65a231",
+        "prepared_adoption_tree": "1f45bca862309f5892ebd3416358fce5b8d7967f9448bf1593e25dacaa65a231",
+        "renaissance_E": "51fa78b33df7ea5e7e468c670b348ae24a19fd41905e2e78d9e841fa99af1491",
+        "renaissance_F": "1f45bca862309f5892ebd3416358fce5b8d7967f9448bf1593e25dacaa65a231"
+      },
+      "path": "native/src/world_inertial.inc",
+      "protected_role": "IN sidecar and state authority",
+      "requires_new_current_source_transition": false
+    },
+    {
+      "F_equals_E": true,
+      "F_equals_accepted_main": true,
+      "F_equals_prepared_adoption": true,
+      "lf_sha256": {
+        "accepted_main": "5943ae6a9479813768d1a62f54895e468288fc19ccb9c2f4b29f4a13aa41dd29",
+        "prepared_adoption_tree": "5943ae6a9479813768d1a62f54895e468288fc19ccb9c2f4b29f4a13aa41dd29",
+        "renaissance_E": "5943ae6a9479813768d1a62f54895e468288fc19ccb9c2f4b29f4a13aa41dd29",
+        "renaissance_F": "5943ae6a9479813768d1a62f54895e468288fc19ccb9c2f4b29f4a13aa41dd29"
+      },
+      "path": "native/include/cybersand/transport_policy.hpp",
+      "protected_role": "transport v1 dimensions and wire contract",
+      "requires_new_current_source_transition": false
+    },
+    {
+      "F_equals_E": true,
+      "F_equals_accepted_main": true,
+      "F_equals_prepared_adoption": true,
+      "lf_sha256": {
+        "accepted_main": "c1f2e6b19ad57313eb1c5dd1a4ad56501140d4574f15b26463b4fb513a53827e",
+        "prepared_adoption_tree": "c1f2e6b19ad57313eb1c5dd1a4ad56501140d4574f15b26463b4fb513a53827e",
+        "renaissance_E": "c1f2e6b19ad57313eb1c5dd1a4ad56501140d4574f15b26463b4fb513a53827e",
+        "renaissance_F": "c1f2e6b19ad57313eb1c5dd1a4ad56501140d4574f15b26463b4fb513a53827e"
+      },
+      "path": "native/include/cybersand/liquid_solver_policy.hpp",
+      "protected_role": "native stale-identity refusal",
+      "requires_new_current_source_transition": false
+    },
+    {
+      "F_equals_E": true,
+      "F_equals_accepted_main": true,
+      "F_equals_prepared_adoption": true,
+      "lf_sha256": {
+        "accepted_main": "ec9153f5cf921d2834116831908e9feb16148695aa433a21b0e62a0981072303",
+        "prepared_adoption_tree": "ec9153f5cf921d2834116831908e9feb16148695aa433a21b0e62a0981072303",
+        "renaissance_E": "ec9153f5cf921d2834116831908e9feb16148695aa433a21b0e62a0981072303",
+        "renaissance_F": "ec9153f5cf921d2834116831908e9feb16148695aa433a21b0e62a0981072303"
+      },
+      "path": "native/include/cybersand/liquid_policy_catalogue.hpp",
+      "protected_role": "generated native policy identities",
+      "requires_new_current_source_transition": false
+    },
+    {
+      "F_equals_E": true,
+      "F_equals_accepted_main": true,
+      "F_equals_prepared_adoption": true,
+      "lf_sha256": {
+        "accepted_main": "60b6ef5e611ba39eb0d6220115eb2f0662bc58e02b56c0966a239e30ad57dfaf",
+        "prepared_adoption_tree": "60b6ef5e611ba39eb0d6220115eb2f0662bc58e02b56c0966a239e30ad57dfaf",
+        "renaissance_E": "60b6ef5e611ba39eb0d6220115eb2f0662bc58e02b56c0966a239e30ad57dfaf",
+        "renaissance_F": "60b6ef5e611ba39eb0d6220115eb2f0662bc58e02b56c0966a239e30ad57dfaf"
+      },
+      "path": "native/include/cybersand/water_experiment_policy.hpp",
+      "protected_role": "Water quantity defaults and bounds",
+      "requires_new_current_source_transition": false
+    },
+    {
+      "F_equals_E": true,
+      "F_equals_accepted_main": true,
+      "F_equals_prepared_adoption": true,
+      "lf_sha256": {
+        "accepted_main": "763f5047c2f028ec71109a3f44a420bab75122e3ce15cfbad9b6fb3787bee035",
+        "prepared_adoption_tree": "763f5047c2f028ec71109a3f44a420bab75122e3ce15cfbad9b6fb3787bee035",
+        "renaissance_E": "763f5047c2f028ec71109a3f44a420bab75122e3ce15cfbad9b6fb3787bee035",
+        "renaissance_F": "763f5047c2f028ec71109a3f44a420bab75122e3ce15cfbad9b6fb3787bee035"
+      },
+      "path": "godot/scripts/cell_world.gd",
+      "protected_role": "fallback identity, capabilities and separate physics",
+      "requires_new_current_source_transition": false
+    },
+    {
+      "F_equals_E": true,
+      "F_equals_accepted_main": true,
+      "F_equals_prepared_adoption": true,
+      "lf_sha256": {
+        "accepted_main": "ba4acd7587b044ca412caaa75c740a6487f59ed6cae09c4d9d271a7342d06742",
+        "prepared_adoption_tree": "ba4acd7587b044ca412caaa75c740a6487f59ed6cae09c4d9d271a7342d06742",
+        "renaissance_E": "ba4acd7587b044ca412caaa75c740a6487f59ed6cae09c4d9d271a7342d06742",
+        "renaissance_F": "ba4acd7587b044ca412caaa75c740a6487f59ed6cae09c4d9d271a7342d06742"
+      },
+      "path": "godot/scripts/interaction_policy.gd",
+      "protected_role": "fallback granular support",
+      "requires_new_current_source_transition": false
+    },
+    {
+      "F_equals_E": true,
+      "F_equals_accepted_main": true,
+      "F_equals_prepared_adoption": true,
+      "lf_sha256": {
+        "accepted_main": "1033dbe5e61e330578aa8a3bb2d3d7c98a8b7b4c42775b91d50b5a87fd443b0a",
+        "prepared_adoption_tree": "1033dbe5e61e330578aa8a3bb2d3d7c98a8b7b4c42775b91d50b5a87fd443b0a",
+        "renaissance_E": "1033dbe5e61e330578aa8a3bb2d3d7c98a8b7b4c42775b91d50b5a87fd443b0a",
+        "renaissance_F": "1033dbe5e61e330578aa8a3bb2d3d7c98a8b7b4c42775b91d50b5a87fd443b0a"
+      },
+      "path": "godot/scripts/material_appearance_lut.gd",
+      "protected_role": "palette bytes and Godot appearance calculations",
+      "requires_new_current_source_transition": false
+    },
+    {
+      "F_equals_E": true,
+      "F_equals_accepted_main": true,
+      "F_equals_prepared_adoption": true,
+      "lf_sha256": {
+        "accepted_main": "ca36baa34c14cf4d95519cf7b7bc9b46dc9f794bf1882110eae5e7353b4c9b21",
+        "prepared_adoption_tree": "ca36baa34c14cf4d95519cf7b7bc9b46dc9f794bf1882110eae5e7353b4c9b21",
+        "renaissance_E": "ca36baa34c14cf4d95519cf7b7bc9b46dc9f794bf1882110eae5e7353b4c9b21",
+        "renaissance_F": "ca36baa34c14cf4d95519cf7b7bc9b46dc9f794bf1882110eae5e7353b4c9b21"
+      },
+      "path": "godot/scripts/transport_profiles.gd",
+      "protected_role": "transport ownership, precedence and validation",
+      "requires_new_current_source_transition": false
+    },
+    {
+      "F_equals_E": true,
+      "F_equals_accepted_main": true,
+      "F_equals_prepared_adoption": true,
+      "lf_sha256": {
+        "accepted_main": "57053b4c0aab9b9c7a811c017e0df752bfd1388319d5f7dfd49ff65677330f36",
+        "prepared_adoption_tree": "57053b4c0aab9b9c7a811c017e0df752bfd1388319d5f7dfd49ff65677330f36",
+        "renaissance_E": "57053b4c0aab9b9c7a811c017e0df752bfd1388319d5f7dfd49ff65677330f36",
+        "renaissance_F": "57053b4c0aab9b9c7a811c017e0df752bfd1388319d5f7dfd49ff65677330f36"
+      },
+      "path": "godot/shaders/material_palette.gdshader",
+      "protected_role": "hand-coded appearance programme",
+      "requires_new_current_source_transition": false
+    },
+    {
+      "F_equals_E": true,
+      "F_equals_accepted_main": true,
+      "F_equals_prepared_adoption": true,
+      "lf_sha256": {
+        "accepted_main": "8ccea6c3bca94116e1714fd4a2ae0b3bbef046e604c4ffe734bca46c54b5d5ea",
+        "prepared_adoption_tree": "8ccea6c3bca94116e1714fd4a2ae0b3bbef046e604c4ffe734bca46c54b5d5ea",
+        "renaissance_E": "8ccea6c3bca94116e1714fd4a2ae0b3bbef046e604c4ffe734bca46c54b5d5ea",
+        "renaissance_F": "8ccea6c3bca94116e1714fd4a2ae0b3bbef046e604c4ffe734bca46c54b5d5ea"
+      },
+      "path": "tools/lcb/derive_capability_matrix.py",
+      "protected_role": "literal-source parser contract",
+      "requires_new_current_source_transition": false
+    },
+    {
+      "F_equals_E": true,
+      "F_equals_accepted_main": true,
+      "F_equals_prepared_adoption": true,
+      "lf_sha256": {
+        "accepted_main": "3b9d6634f884621a3506cea761af7500e484d513b0e5bb75e2a81361fe9a81b2",
+        "prepared_adoption_tree": "3b9d6634f884621a3506cea761af7500e484d513b0e5bb75e2a81361fe9a81b2",
+        "renaissance_E": "3b9d6634f884621a3506cea761af7500e484d513b0e5bb75e2a81361fe9a81b2",
+        "renaissance_F": "3b9d6634f884621a3506cea761af7500e484d513b0e5bb75e2a81361fe9a81b2"
+      },
+      "path": "tools/lcb/policy_contract.py",
+      "protected_role": "catalogue, capability and policy digest contract",
+      "requires_new_current_source_transition": false
+    },
+    {
+      "F_equals_E": true,
+      "F_equals_accepted_main": true,
+      "F_equals_prepared_adoption": true,
+      "lf_sha256": {
+        "accepted_main": "1eba32bb3e3e80a4d6cb62219287421abee454b32865cde183bd2d451523c230",
+        "prepared_adoption_tree": "1eba32bb3e3e80a4d6cb62219287421abee454b32865cde183bd2d451523c230",
+        "renaissance_E": "1eba32bb3e3e80a4d6cb62219287421abee454b32865cde183bd2d451523c230",
+        "renaissance_F": "1eba32bb3e3e80a4d6cb62219287421abee454b32865cde183bd2d451523c230"
+      },
+      "path": "tools/lcb/native_policy_artifacts.py",
+      "protected_role": "existing native identity generator",
+      "requires_new_current_source_transition": false
+    },
+    {
+      "F_equals_E": true,
+      "F_equals_accepted_main": true,
+      "F_equals_prepared_adoption": true,
+      "lf_sha256": {
+        "accepted_main": "3d7a471391ffa551d8580fd83625bdf3b40954adfa8f683045dd1e168abdcddb",
+        "prepared_adoption_tree": "3d7a471391ffa551d8580fd83625bdf3b40954adfa8f683045dd1e168abdcddb",
+        "renaissance_E": "3d7a471391ffa551d8580fd83625bdf3b40954adfa8f683045dd1e168abdcddb",
+        "renaissance_F": "3d7a471391ffa551d8580fd83625bdf3b40954adfa8f683045dd1e168abdcddb"
+      },
+      "path": "docs/reference/liquid-solver-capability-matrix.json",
+      "protected_role": "capability identity bytes",
+      "requires_new_current_source_transition": false
+    },
+    {
+      "F_equals_E": true,
+      "F_equals_accepted_main": true,
+      "F_equals_prepared_adoption": true,
+      "lf_sha256": {
+        "accepted_main": "cac210f88ca96078d9920de80505e9e28c63a630df87fd1d5c16801bde5a8c31",
+        "prepared_adoption_tree": "cac210f88ca96078d9920de80505e9e28c63a630df87fd1d5c16801bde5a8c31",
+        "renaissance_E": "cac210f88ca96078d9920de80505e9e28c63a630df87fd1d5c16801bde5a8c31",
+        "renaissance_F": "cac210f88ca96078d9920de80505e9e28c63a630df87fd1d5c16801bde5a8c31"
+      },
+      "path": "docs/reference/liquid-policy-wire-vectors.json",
+      "protected_role": "retained policy wire oracle",
+      "requires_new_current_source_transition": false
+    },
+    {
+      "F_equals_E": true,
+      "F_equals_accepted_main": true,
+      "F_equals_prepared_adoption": true,
+      "lf_sha256": {
+        "accepted_main": "ec6541c726b534a016dba5fd9d5eb22bf2a2ff07d9da9ed4ca802fbb9f1d8c17",
+        "prepared_adoption_tree": "ec6541c726b534a016dba5fd9d5eb22bf2a2ff07d9da9ed4ca802fbb9f1d8c17",
+        "renaissance_E": "ec6541c726b534a016dba5fd9d5eb22bf2a2ff07d9da9ed4ca802fbb9f1d8c17",
+        "renaissance_F": "ec6541c726b534a016dba5fd9d5eb22bf2a2ff07d9da9ed4ca802fbb9f1d8c17"
+      },
+      "path": "docs/reference/water-normalization-vectors.json",
+      "protected_role": "retained normalization oracle",
+      "requires_new_current_source_transition": false
+    },
+    {
+      "F_equals_E": true,
+      "F_equals_accepted_main": true,
+      "F_equals_prepared_adoption": true,
+      "lf_sha256": {
+        "accepted_main": "5c07d0fe8d79bcbfbc76bfc3b7675926ebc3860cb3a062147559e4487cb6c0a8",
+        "prepared_adoption_tree": "5c07d0fe8d79bcbfbc76bfc3b7675926ebc3860cb3a062147559e4487cb6c0a8",
+        "renaissance_E": "5c07d0fe8d79bcbfbc76bfc3b7675926ebc3860cb3a062147559e4487cb6c0a8",
+        "renaissance_F": "5c07d0fe8d79bcbfbc76bfc3b7675926ebc3860cb3a062147559e4487cb6c0a8"
+      },
+      "path": "docs/reference/liquid-run-receipt-vectors.json",
+      "protected_role": "retained receipt oracle",
+      "requires_new_current_source_transition": false
+    }
+  ],
+  "required_before_production_admission": [
+    "Bind every resulting changed protected consumer to its final implementation commit and LF hashes in the existing reviewed transition mechanism.",
+    "Preserve all accepted-main and donor historical records; no relabelling of former source hashes.",
+    "Run the ordinary compatibility checker and its source ancestry controls for the new admitted transition.",
+    "Rebuild and qualify the composed World and every consumer from that exact source."
+  ],
+  "reviewed_transition_table_updated": false,
+  "reviewer": "Specialist C",
+  "schema": "cybersand.m5.renaissance.protected-source-adoption-review.v1",
+  "scope": "Exact protected consumer hashes at the independently reviewed prepared adoption and F source; qualification pending. No admission-table mutation or production authority.",
+  "source_objects": {
+    "accepted_main": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+    "prepared_adoption_tree": "fdc32c32c664a99e66d354f970dec06eb4a6de60",
+    "renaissance_E": "e0b04e960fb0a02b1d48b9adafd381157381a719",
+    "renaissance_F": "55360fc199ff0cf0d1367d39cb55ad11b8908c71"
+  },
+  "source_tree": "f62fe2e5455aff04061586ca95f4fe757f81d56c",
+  "thermal_admission": false
+}

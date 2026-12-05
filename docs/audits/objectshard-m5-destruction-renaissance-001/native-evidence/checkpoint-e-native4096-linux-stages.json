@@ -1,0 +1,580 @@
+{
+  "archive_sha256": "3f25401fb48b88b68be5e1569f444603406717039981850e55107e9bd3380b0f",
+  "artifact_id": 15915206573,
+  "execution_source": "e0b04e960fb0a02b1d48b9adafd381157381a719",
+  "execution_tree": "ba9aac37ebe2ea3d1b0ea766c002ee95f87161ae",
+  "job_id": 145537387375,
+  "native_sha256": "84f075fa299e30b24cd17a8582cc55271c1e858538609de9e066db017a7960b9",
+  "native_source_inputs_verified_against_git": 141,
+  "per_admission_observations": {
+    "rows": [
+      {
+        "native_claims_after": 256,
+        "native_claims_before": 0,
+        "outside_bridge_usec": 13583,
+        "sequential_bridge_usec": 18434,
+        "stages_usec": {
+          "commit_placement": 4747,
+          "frozen": 2076,
+          "geometry": 3390,
+          "prepare": 3318,
+          "reserve_placement": 2427,
+          "terrain": 2476
+        },
+        "transaction": "33",
+        "whole_usec": 32017
+      },
+      {
+        "native_claims_after": 512,
+        "native_claims_before": 256,
+        "outside_bridge_usec": 16231,
+        "sequential_bridge_usec": 20926,
+        "stages_usec": {
+          "commit_placement": 4637,
+          "frozen": 2276,
+          "geometry": 3553,
+          "prepare": 5080,
+          "reserve_placement": 2692,
+          "terrain": 2688
+        },
+        "transaction": "35",
+        "whole_usec": 37157
+      },
+      {
+        "native_claims_after": 768,
+        "native_claims_before": 512,
+        "outside_bridge_usec": 17966,
+        "sequential_bridge_usec": 22552,
+        "stages_usec": {
+          "commit_placement": 4900,
+          "frozen": 2464,
+          "geometry": 3779,
+          "prepare": 5286,
+          "reserve_placement": 3015,
+          "terrain": 3108
+        },
+        "transaction": "37",
+        "whole_usec": 40518
+      },
+      {
+        "native_claims_after": 1024,
+        "native_claims_before": 768,
+        "outside_bridge_usec": 21393,
+        "sequential_bridge_usec": 26776,
+        "stages_usec": {
+          "commit_placement": 5082,
+          "frozen": 4838,
+          "geometry": 4121,
+          "prepare": 5793,
+          "reserve_placement": 3412,
+          "terrain": 3530
+        },
+        "transaction": "39",
+        "whole_usec": 48169
+      },
+      {
+        "native_claims_after": 1280,
+        "native_claims_before": 1024,
+        "outside_bridge_usec": 21777,
+        "sequential_bridge_usec": 27343,
+        "stages_usec": {
+          "commit_placement": 4902,
+          "frozen": 5291,
+          "geometry": 4139,
+          "prepare": 6045,
+          "reserve_placement": 3482,
+          "terrain": 3484
+        },
+        "transaction": "41",
+        "whole_usec": 49120
+      },
+      {
+        "native_claims_after": 1536,
+        "native_claims_before": 1280,
+        "outside_bridge_usec": 22844,
+        "sequential_bridge_usec": 28817,
+        "stages_usec": {
+          "commit_placement": 4959,
+          "frozen": 5701,
+          "geometry": 4319,
+          "prepare": 6257,
+          "reserve_placement": 3711,
+          "terrain": 3870
+        },
+        "transaction": "43",
+        "whole_usec": 51661
+      },
+      {
+        "native_claims_after": 1792,
+        "native_claims_before": 1536,
+        "outside_bridge_usec": 24612,
+        "sequential_bridge_usec": 30361,
+        "stages_usec": {
+          "commit_placement": 4997,
+          "frozen": 6210,
+          "geometry": 4543,
+          "prepare": 6491,
+          "reserve_placement": 4058,
+          "terrain": 4062
+        },
+        "transaction": "45",
+        "whole_usec": 54973
+      },
+      {
+        "native_claims_after": 2048,
+        "native_claims_before": 1792,
+        "outside_bridge_usec": 27943,
+        "sequential_bridge_usec": 33218,
+        "stages_usec": {
+          "commit_placement": 5219,
+          "frozen": 6601,
+          "geometry": 5434,
+          "prepare": 6961,
+          "reserve_placement": 4624,
+          "terrain": 4379
+        },
+        "transaction": "47",
+        "whole_usec": 61161
+      },
+      {
+        "native_claims_after": 2304,
+        "native_claims_before": 2048,
+        "outside_bridge_usec": 32427,
+        "sequential_bridge_usec": 35836,
+        "stages_usec": {
+          "commit_placement": 6181,
+          "frozen": 7087,
+          "geometry": 5070,
+          "prepare": 7222,
+          "reserve_placement": 5211,
+          "terrain": 5065
+        },
+        "transaction": "49",
+        "whole_usec": 68263
+      },
+      {
+        "native_claims_after": 2560,
+        "native_claims_before": 2304,
+        "outside_bridge_usec": 29487,
+        "sequential_bridge_usec": 36093,
+        "stages_usec": {
+          "commit_placement": 5434,
+          "frozen": 7912,
+          "geometry": 5194,
+          "prepare": 7664,
+          "reserve_placement": 4924,
+          "terrain": 4965
+        },
+        "transaction": "51",
+        "whole_usec": 65580
+      },
+      {
+        "native_claims_after": 2816,
+        "native_claims_before": 2560,
+        "outside_bridge_usec": 35565,
+        "sequential_bridge_usec": 37650,
+        "stages_usec": {
+          "commit_placement": 5178,
+          "frozen": 8194,
+          "geometry": 5852,
+          "prepare": 8145,
+          "reserve_placement": 4993,
+          "terrain": 5288
+        },
+        "transaction": "53",
+        "whole_usec": 73215
+      },
+      {
+        "native_claims_after": 3072,
+        "native_claims_before": 2816,
+        "outside_bridge_usec": 35078,
+        "sequential_bridge_usec": 37731,
+        "stages_usec": {
+          "commit_placement": 4960,
+          "frozen": 8481,
+          "geometry": 5666,
+          "prepare": 8087,
+          "reserve_placement": 5035,
+          "terrain": 5502
+        },
+        "transaction": "55",
+        "whole_usec": 72809
+      },
+      {
+        "native_claims_after": 3328,
+        "native_claims_before": 3072,
+        "outside_bridge_usec": 39032,
+        "sequential_bridge_usec": 40985,
+        "stages_usec": {
+          "commit_placement": 5592,
+          "frozen": 9084,
+          "geometry": 6048,
+          "prepare": 8621,
+          "reserve_placement": 5558,
+          "terrain": 6082
+        },
+        "transaction": "57",
+        "whole_usec": 80017
+      },
+      {
+        "native_claims_after": 3584,
+        "native_claims_before": 3328,
+        "outside_bridge_usec": 39781,
+        "sequential_bridge_usec": 41894,
+        "stages_usec": {
+          "commit_placement": 5243,
+          "frozen": 9577,
+          "geometry": 6172,
+          "prepare": 9043,
+          "reserve_placement": 5727,
+          "terrain": 6132
+        },
+        "transaction": "59",
+        "whole_usec": 81675
+      },
+      {
+        "native_claims_after": 3840,
+        "native_claims_before": 3584,
+        "outside_bridge_usec": 43932,
+        "sequential_bridge_usec": 43631,
+        "stages_usec": {
+          "commit_placement": 5382,
+          "frozen": 9997,
+          "geometry": 6392,
+          "prepare": 9335,
+          "reserve_placement": 5929,
+          "terrain": 6596
+        },
+        "transaction": "61",
+        "whole_usec": 87563
+      },
+      {
+        "native_claims_after": 4096,
+        "native_claims_before": 3840,
+        "outside_bridge_usec": 45892,
+        "sequential_bridge_usec": 47217,
+        "stages_usec": {
+          "commit_placement": 5299,
+          "frozen": 10397,
+          "geometry": 6584,
+          "prepare": 11808,
+          "reserve_placement": 6146,
+          "terrain": 6983
+        },
+        "transaction": "63",
+        "whole_usec": 93109
+      }
+    ],
+    "scope": "Sixteen sequential source admissions into the same paused World; fixed16 full-body resources and256 atoms per transfer. Aggregate timings are nested, and no causal optimization claim follows from these observations."
+  },
+  "platform": "linux",
+  "process": {
+    "command": [
+      "/home/runner/work/_temp/godot/Godot_v4.7-stable_linux.x86_64",
+      "--headless",
+      "--audio-driver",
+      "Dummy",
+      "--path",
+      "/home/runner/work/cybersand/cybersand/godot",
+      "--script",
+      "res://tests/test_object_shard_m5_native_population_4096.gd",
+      "--",
+      "--rapier-production-owned"
+    ],
+    "cwd": "/home/runner/work/cybersand/cybersand",
+    "diagnostics": [],
+    "joined": true,
+    "label": "test_object_shard_m5_native_population_4096",
+    "log_sha256": "4271fa954dbad79c32c2f552cf9dd2c8731cb410f648548a5bb4f3a6a125fece",
+    "marker_present": true,
+    "pid": 9823,
+    "returncode": 0,
+    "seconds": 40.387056101999974,
+    "status": "pass",
+    "timeout_seconds": 1200
+  },
+  "raw_log_sha256": "4271fa954dbad79c32c2f552cf9dd2c8731cb410f648548a5bb4f3a6a125fece",
+  "readback_scope": "Original raw log independently re-executed with all13adverse controls; complete parsed output equals retained hosted reduction. Whole E campaign remains failed.",
+  "reduction": {
+    "active_peak": 4096,
+    "actual_canonical_transfers": 16,
+    "actual_native_payload_readbacks": 868352,
+    "actual_participating_workers_max": 4,
+    "actual_participating_workers_min": 2,
+    "actual_peer_contacts": 86016,
+    "actual_relocations": 315392,
+    "admission_native_bridge_operations": {
+      "commit_placement": {
+        "p50_ms": 5.082,
+        "p95_ms": 6.181,
+        "p99_ms": 6.181,
+        "samples": 16,
+        "scope": "sequential native bridge call nested within whole admission",
+        "sum_ms": 82.712,
+        "worst_ms": 6.181
+      },
+      "frozen": {
+        "p50_ms": 6.601,
+        "p95_ms": 10.397,
+        "p99_ms": 10.397,
+        "samples": 16,
+        "scope": "sequential native bridge call nested within whole admission",
+        "sum_ms": 106.186,
+        "worst_ms": 10.397
+      },
+      "geometry": {
+        "p50_ms": 5.07,
+        "p95_ms": 6.584,
+        "p99_ms": 6.584,
+        "samples": 16,
+        "scope": "sequential native bridge call nested within whole admission",
+        "sum_ms": 80.256,
+        "worst_ms": 6.584
+      },
+      "prepare": {
+        "p50_ms": 6.961,
+        "p95_ms": 11.808,
+        "p99_ms": 11.808,
+        "samples": 16,
+        "scope": "sequential native bridge call nested within whole admission",
+        "sum_ms": 115.156,
+        "worst_ms": 11.808
+      },
+      "reserve_placement": {
+        "p50_ms": 4.624,
+        "p95_ms": 6.146,
+        "p99_ms": 6.146,
+        "samples": 16,
+        "scope": "sequential native bridge call nested within whole admission",
+        "sum_ms": 70.944,
+        "worst_ms": 6.146
+      },
+      "terrain": {
+        "p50_ms": 4.379,
+        "p95_ms": 6.983,
+        "p99_ms": 6.983,
+        "samples": 16,
+        "scope": "sequential native bridge call nested within whole admission",
+        "sum_ms": 74.21,
+        "worst_ms": 6.983
+      }
+    },
+    "admission_outside_native_bridge": {
+      "p50_ms": 27.943,
+      "p95_ms": 45.892,
+      "p99_ms": 45.892,
+      "samples": 16,
+      "scope": "whole admission minus sequential bridge calls; includes unseparated scene geometry and orchestration",
+      "sum_ms": 467.543,
+      "worst_ms": 45.892
+    },
+    "adverse_controls": [
+      {
+        "case": "native-payload-substitution",
+        "refused": true
+      },
+      {
+        "case": "duplicated-live-claim",
+        "refused": true
+      },
+      {
+        "case": "hidden-retained-payload-change",
+        "refused": true
+      },
+      {
+        "case": "false-aggregate-native-census",
+        "refused": true
+      },
+      {
+        "case": "unknown-motion-identity",
+        "refused": true
+      },
+      {
+        "case": "duplicated-loaded-frontier",
+        "refused": true
+      },
+      {
+        "case": "missing-final-native-cell",
+        "refused": true
+      },
+      {
+        "case": "changed-ordinary-roster-capacity",
+        "refused": true
+      },
+      {
+        "case": "false-source-cut",
+        "refused": true
+      },
+      {
+        "case": "fabricated-extra-motion-update",
+        "refused": true
+      },
+      {
+        "case": "unregistered-admission-stage",
+        "refused": true
+      },
+      {
+        "case": "stage-outside-containing-duration",
+        "refused": true
+      },
+      {
+        "case": "stage-wrong-transaction",
+        "refused": true
+      }
+    ],
+    "atoms_per_transfer": 256,
+    "canonical_digest": "registry-fragment-atom-fnv64-v1",
+    "case_id": "renaissance-native-simultaneous-population-4096-v1",
+    "common_405_matched_cases": "NOT_RUN",
+    "complete_material_custody": "PASS",
+    "completed_ticks_per_measured_second": 46.377927937521875,
+    "completion": "all_deposited",
+    "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+    "final_active_claims": 0,
+    "full_coherent_bodies": 16,
+    "godot_static_allocator_bytes_max": 599552010,
+    "godot_static_allocator_bytes_min": 195324566,
+    "loaded_cell_intervals": 868352,
+    "loaded_intervals": 368,
+    "loaded_owner_by_active_population": {
+      "1024_to_4095": {
+        "p50_ms": 21.926,
+        "p95_ms": 23.785,
+        "p99_ms": 25.128,
+        "samples": 237,
+        "scope": "owner interval grouped by actual active population before stepping",
+        "sum_ms": 5218.289,
+        "worst_ms": 30.148
+      },
+      "1_to_255": {
+        "p50_ms": 19.872,
+        "p95_ms": 20.264,
+        "p99_ms": 20.264,
+        "samples": 15,
+        "scope": "owner interval grouped by actual active population before stepping",
+        "sum_ms": 296.144,
+        "worst_ms": 20.264
+      },
+      "256_to_1023": {
+        "p50_ms": 20.771,
+        "p95_ms": 23.491,
+        "p99_ms": 30.712,
+        "samples": 60,
+        "scope": "owner interval grouped by actual active population before stepping",
+        "sum_ms": 1263.376,
+        "worst_ms": 30.712
+      },
+      "4096": {
+        "p50_ms": 21.21,
+        "p95_ms": 23.29,
+        "p99_ms": 23.742,
+        "samples": 56,
+        "scope": "owner interval grouped by actual active population before stepping",
+        "sum_ms": 1157.0,
+        "worst_ms": 23.742
+      }
+    },
+    "loaded_owner_interval": {
+      "p50_ms": 21.495,
+      "p95_ms": 23.74,
+      "p99_ms": 25.51,
+      "samples": 368,
+      "scope": "direct owner call; raw diagnostics excluded",
+      "sum_ms": 7934.809,
+      "worst_ms": 30.712
+    },
+    "mean_active_before_interval": 2359.6521739130435,
+    "minimum_active_before_interval": 64,
+    "motion_storage_lower_bound_bytes": 362472,
+    "native_column_observations": [
+      {
+        "left": 37,
+        "maximum_y": 219,
+        "minimum_y": 156,
+        "native_cells": 1024,
+        "unoccupied_cells_in_extent": 0
+      },
+      {
+        "left": 137,
+        "maximum_y": 219,
+        "minimum_y": 156,
+        "native_cells": 1024,
+        "unoccupied_cells_in_extent": 0
+      },
+      {
+        "left": 237,
+        "maximum_y": 219,
+        "minimum_y": 156,
+        "native_cells": 1024,
+        "unoccupied_cells_in_extent": 0
+      },
+      {
+        "left": 337,
+        "maximum_y": 219,
+        "minimum_y": 156,
+        "native_cells": 1024,
+        "unoccupied_cells_in_extent": 0
+      }
+    ],
+    "native_material_cells": 4096,
+    "native_motion": {
+      "p50_ms": 0.9903869999999999,
+      "p95_ms": 1.726146,
+      "p99_ms": 1.927493,
+      "samples": 368,
+      "scope": "nested claim motion",
+      "sum_ms": 371.790538,
+      "worst_ms": 2.276999
+    },
+    "native_publication": {
+      "p50_ms": 0.199423,
+      "p95_ms": 0.354184,
+      "p99_ms": 0.38402,
+      "samples": 368,
+      "scope": "nested claim publication",
+      "sum_ms": 73.49977899999999,
+      "worst_ms": 0.415178
+    },
+    "native_world_tick": {
+      "p50_ms": 0.565841,
+      "p95_ms": 0.646061,
+      "p99_ms": 0.819195,
+      "samples": 368,
+      "scope": "nested in owner duration; never add enclosing scopes",
+      "sum_ms": 215.88257199999998,
+      "worst_ms": 4.0598090000000004
+    },
+    "natural_depositions": 4096,
+    "payload_observation_contract": "cybersand.m5.observed-payload-le-i64-sha256.v1",
+    "persistent_native_lineage": "NOT_CLAIMED_AFTER_MOTION_RETIREMENT",
+    "process_rss": "NOT_MEASURED_BY_GODOT_STATIC_ALLOCATOR",
+    "retained_full_material_cells": 4096,
+    "separate_raw_diagnostics": {
+      "p50_ms": 49.667,
+      "p95_ms": 70.438,
+      "p99_ms": 73.915,
+      "samples": 368,
+      "scope": "raw evidence readback; outside owner timing",
+      "sum_ms": 18496.266,
+      "worst_ms": 75.835
+    },
+    "source_runtime_custody": "REQUIRES_MATCHING_BUILD_AND_LAUNCH_RECEIPTS",
+    "version": "cybersand.m5.native-population-4096.v1",
+    "whole_admission": {
+      "p50_ms": 61.161,
+      "p95_ms": 93.109,
+      "p99_ms": 93.109,
+      "samples": 16,
+      "scope": "whole synchronous actual transition; pump budget does not bound it",
+      "sum_ms": 997.007,
+      "worst_ms": 93.109
+    }
+  },
+  "run_id": 47476592170,
+  "schema": "cybersand.m5.native-population-stage-raw-readback.v1",
+  "supplemental_memory_readback": {
+    "after_all_claims_deposited_bytes": 362472,
+    "peak_with4096_active_bytes": 493544,
+    "scope": "Declared sparse storage lower bound; excludes allocator/node overhead, observation dictionaries and process RSS"
+  }
+}

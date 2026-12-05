@@ -1,54 +1,54 @@
 {
   "disposition": "EXPERIMENTAL_DRAFT_HOLD",
-  "frontier": "E native results available; E actual-engine and accepted-main successor pending",
+  "frontier": "E scoped actual gates independently qualified both platforms; E complete campaign FAIL preserved. Accepted-main successor F is executing.",
   "gates": [
     {
-      "evidence": "E source/tree and1604inputs independently match; accepted main #920 merged during mission.",
+      "evidence": "F exact commit/tree and1615inputs independently match; ordered parents E and accepted-main#920.27protected hashes reviewed,25equal acceptedmain;2composed consumer transitions remain for admission.",
       "gate": "R0",
       "limit": "Accepted-main integration gets a new exact source and qualification.",
-      "status": "SOURCE_AUTHENTICATED_REFRESH_PENDING"
+      "status": "F_TWO_PARENT_SOURCE_AUTHENTICATED"
     },
     {
-      "evidence": "Historical synthesis fixtures replayed in C/D actual engines.",
+      "evidence": "Historical synthesis actual-engine fixtures preserved in E33 reduction families on each OS; exact runtime custody independently authenticated.",
       "gate": "R1",
-      "limit": "E final engine aggregate pending; historical H is immutable.",
-      "status": "C_D_SCOPED_PASS_E_PENDING"
+      "limit": "Historical H and failed E campaign retain exact source scope; F requires its own execution.",
+      "status": "E_SCOPED_PASS_BOTH_PLATFORMS_F_PENDING"
     },
     {
       "evidence": "Actual2/4 authoritative slots, unique generations/RIDs/occupancy, one selected space.",
       "gate": "R2",
       "limit": "4slots/64atoms/16rectangles per slot; no larger compact admission.",
-      "status": "C_D_SCOPED_PASS_E_PENDING"
+      "status": "E_SCOPED_PASS_BOTH_PLATFORMS_F_PENDING"
     },
     {
       "evidence": "Distinct/same-parent native releases preserve earlier claims and exact custody;7/43/62.",
       "gate": "R3",
       "limit": "Recapture changed parents; direct native projection still grid/zero-angle/zero-spin.",
-      "status": "C_D_SCOPED_PASS_E_PENDING"
+      "status": "E_SCOPED_PASS_BOTH_PLATFORMS_F_PENDING"
     },
     {
       "evidence": "Natural near-grid RedBrick rest;4+5 prefix, actual terrain/resource retirement, slot0 generation1->5.",
       "gate": "R4",
       "limit": "Observed almost-zero rotation; not general arbitrarily rotated demotion.",
-      "status": "C_D_SCOPED_PASS_E_PENDING"
+      "status": "E_SCOPED_PASS_BOTH_PLATFORMS_F_PENDING"
     },
     {
       "evidence": "Actual further coherent cuts while compact and earlier native populations active.",
       "gate": "R5",
       "limit": "Stationary separated ambient RedBrick parent; last-cell/contacting/moving cuts refused.",
-      "status": "C_D_SCOPED_PASS_E_PENDING"
+      "status": "E_SCOPED_PASS_BOTH_PLATFORMS_F_PENDING"
     },
     {
       "evidence": "16full mixed World,6cuts/6transfers,168intervals, compact native retirement/live reuse.",
       "gate": "R6",
       "limit": "Exact census with authored cut sinks; no general automatic routing.",
-      "status": "C_D_SCOPED_PASS_E_PENDING"
+      "status": "E_SCOPED_PASS_BOTH_PLATFORMS_F_PENDING"
     },
     {
       "evidence": "Wood/RedBrick/SteelPlate native transfer and actual Acid wells independently reduced.",
       "gate": "R7",
       "limit": "No active compact chemistry expansion; stateful/hot/living transfer unsupported.",
-      "status": "C_D_SCOPED_PASS_E_PENDING"
+      "status": "E_SCOPED_PASS_BOTH_PLATFORMS_F_PENDING"
     },
     {
       "evidence": "Known prefix forward completion, capacity, stale/partial geometry and individual batch outcomes.",
@@ -69,10 +69,10 @@
       "status": "PARTIAL_COMPARISONS_INCONCLUSIVE"
     },
     {
-      "evidence": "Actual16x256 releases:4096 peak claims,368loaded intervals,315392 relocations; corrected reader+10adverses eachOS.",
+      "evidence": "Fresh E16x256 releases:4096peak,368loaded,315392relocations,86016peer contacts, all4096deposited;13adverses eachOS. D original reader failure remains.",
       "gate": "R11",
       "limit": "Original D initializer failure retained; no16384/65536 or >4 authoritative compacts qualified.",
-      "status": "D4096_RETAINED_READBACK_PASS_E_PENDING"
+      "status": "E_4096_ACTUAL_PASS_BOTH_PLATFORMS"
     },
     {
       "evidence": "Loaded owner/backend/native/motion/diagnostic scopes and staged queue timing separately observed.",
@@ -81,16 +81,16 @@
       "status": "MEASURED_BOUNDED_POLICY_NOT_LATENCY_GUARANTEE"
     },
     {
-      "evidence": "Interactive authoring/cut/route/step/retirement plus new native edit pending-terrain path implemented.",
+      "evidence": "Actual Workbench handlers/scenarios, native paint/erase with2compacts+9claims, exact selected terrain acknowledgements, and live slot reuse independently reduced.",
       "gate": "R13",
-      "limit": "D tool fixture2failures retained; new actual E authoring/UI execution required.",
-      "status": "IMPLEMENTED_ACTUAL_E_GATE_PENDING"
+      "limit": "Headless handler/control execution is not OS gesture or owner-hardware acceptance; broader material/contacting edit domains refused.",
+      "status": "E_ACTUAL_TOOLS_AND_NATIVE_AUTHORING_PASS_BOTH_PLATFORMS"
     },
     {
-      "evidence": "E7ordinary159255checks and Coordinator24481 pass; normal/sanitizer/MSVC fail old rest-law control.",
+      "evidence": "E seven ordinary159255/0 and Coordinator24481/0 per native mode; later historical rest control fails.33actual reduction families PASS eachOS; contact setup gate fails. F fresh combined source executing.",
       "gate": "R14",
       "limit": "Fresh corrected/source-matched Linux+Windows campaigns required.",
-      "status": "E_CAMPAIGN_FAIL_WITH_SCOPED_NATIVE_PASS"
+      "status": "E_CAMPAIGN_FAIL_WITH_SCOPED_CROSS_PLATFORM_PASS"
     },
     {
       "evidence": "Historical H package retains its exact-source extraction and lifecycle results.",
@@ -110,5 +110,29 @@
   "run": 47476592170,
   "schema": "cybersand.m5.renaissance.qualification-register-draft.v1",
   "source": "e0b04e960fb0a02b1d48b9adafd381157381a719",
+  "successor_F": {
+    "critical_actual_raw_replays": 10,
+    "critical_adverse_refusals": 264,
+    "independent_readbacks": [
+      "checkpoint-f-independent-source-custody.json",
+      "checkpoint-f-independent-native-readback.json",
+      "checkpoint-f-independent-engine-readback.json"
+    ],
+    "loaded_successor_failure": "loaded-crumble-first-failure.json",
+    "run": 47478855692,
+    "source": "55360fc199ff0cf0d1367d39cb55ad11b8908c71",
+    "status": "NATIVE3_MODES_PASS_35_SCOPED_ENGINE_REDUCTIONS_EACH_OS_WHOLE_ENGINE_CAMPAIGN_FAIL_LAUNCHER_ARGUMENT",
+    "tree": "f62fe2e5455aff04061586ca95f4fe757f81d56c"
+  },
+  "successor_G": {
+    "new_source_requirements": [
+      "Complete ordinary launcher actual real --workbench invocation.",
+      "Fresh actual policy/frontier operations and loaded observer controls.",
+      "Actual original-input refusal witness without original405 statuspromotion.",
+      "Fresh retained-parent geometry wake and loaded crumble scenario.",
+      "Complete portable Renaissance artifact including independent versioned reader, graphical startup and normalclose."
+    ],
+    "status": "SOURCE_CANDIDATE_NOT_YET_FROZEN_OR_QUALIFIED"
+  },
   "tree": "ba9aac37ebe2ea3d1b0ea766c002ee95f87161ae"
 }

@@ -22,7 +22,10 @@
     "retirement_corner_residual_cells": 0.05,
     "retirement_angle_radians": 0.005,
     "main_budget_usec": 8000,
-    "indivisible_operation_bound": false
+    "indivisible_operation_bound": false,
+    "native_authoring_targets": 64,
+    "native_authoring_ui_targets": 16,
+    "native_authoring_protected_gap_cells": 2
   },
   "materials": {
     "native_dynamic": [
@@ -38,12 +41,20 @@
     ],
     "state_a": 0,
     "state_b": 0,
-    "temperature": 200
+    "temperature": 200,
+    "compact_mixed_native_world": [
+      1,
+      43
+    ],
+    "active_compact_native_authoring": [
+      0,
+      1,
+      43
+    ]
   },
   "unsupported": [
     "production_admission",
     "owner_hardware_acceptance",
-    "automatic_routing",
     "off_grid_carriers",
     "hot_stateful_living_transfer",
     "jointed_transfer",
@@ -51,5 +62,22 @@
     "exact_live_continuation",
     "durable_crash_recovery"
   ],
-  "persistent_cell_bytes": 8
+  "persistent_cell_bytes": 8,
+  "experimental_policy": {
+    "implemented": true,
+    "enabled_by_default": false,
+    "qualification": "Fresh exact-source G actual-engine qualification required; F does not include policy",
+    "route_after_cut": "Fresh inspection selects eligible lattice candidate, else eligible compact candidate, else explicit source retention; actual reservations remain authoritative",
+    "resting_retirement": {
+      "minimum_residence_completed_intervals": 60,
+      "minimum_observed_rest_intervals": 30,
+      "reevaluation_intervals": 12,
+      "refusal_cooldown_intervals": 60,
+      "maximum_candidates_per_evaluation": 1,
+      "native_owner_eligibility_bypass": false,
+      "exact_paused_repeat": "No age or candidate; preserve unchanged history",
+      "skipped_changed_or_replaced_frontier": "Reset rest history"
+    },
+    "observation": "At most four completed Registry compact observations, no full native claim population copy"
+  }
 }

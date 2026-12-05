@@ -121,15 +121,17 @@ fresh capture after each committed material change.
 
 Promotion of newly painted structures uses ordinary discovery before the first
 M5 transfer. Fresh promotion after M5 starts remains unsupported. Existing full
-structures can still be cut and routed. Experimental automatic routing,
-off-grid carriers, automatic bonding and live-state saves are not admitted.
+structures can still be cut and routed. The G successor adds opt-in routing after a cut and conservative resting
+retirement, with its own exact-source qualification requirement. Off-grid
+carriers, automatic bonding and live-state saves are not admitted.
 The [owner guide](../audits/objectshard-m5-destruction-renaissance-001/owner-guide.md)
 describes the scenario controls and refusal meanings.
 
 Optional overlays preserve material colours while showing compact outlines and
 native claims. The panel distinguishes complete material census from lifetime
 deposition-event counters. Exported diagnostics are detached observations, not
-a restorable live save. Pending custody blocks destructive reset or replacement.
+a restorable live save. Pending custody blocks destructive reset or replacement. The detail panel
+scrolls within the viewport, including long component inspections.
 
 ## Qualification, performance and compatibility
 
@@ -166,3 +168,30 @@ production save schema or ordinary full capacity change.
 Exact solver continuation, pending-transaction persistence,
 exceptional crash recovery, broad moving/rotating demotion, general fluid
 coupling and production admission remain separate work.
+
+## Opt-in policy and bounded observation
+
+The G successor supplies two separately disabled switches. Routing after a cut
+uses a fresh complete inspection to choose an eligible lattice candidate, then
+an eligible compact candidate, otherwise source retention. Its recommendation
+never grants destination admission. The selected owner still captures, reserves
+and acknowledges each individual transition.
+
+Resting retirement requires at least60 completed intervals of observed residence
+and30 continuously observed intervals of sleep with zero motion. It checks at
+most one candidate every12 intervals and waits60 intervals before retrying a
+refused generation. The existing native owner then verifies exact material,
+actual resources, supported projection, occupancy and capacity. No timer or
+capacity pressure bypasses those checks.
+
+A read-only four-slot observation binds World identity/incarnation, owner and
+resource generations, transaction and completed native/mechanical frontier. It
+avoids copying the complete native debris population each interval. Exact paused
+repeats do not age history or emit candidates. Skipped frontiers, wake and
+resource replacement reset rest history. Pending material retirement uses the
+existing staged owner pump and blocks semantic advancement until acknowledged.
+
+Source: `godot/scripts/object_shard_m5_representation_policy.gd`,
+`godot/scripts/object_shard_m5_destruction_lab.gd`, and
+`godot/native_extension/object_shard_m5_compact_frontier.inc`.
+Implementation and local parsing do not substitute for the G campaign.

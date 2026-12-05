@@ -159,6 +159,9 @@ jobs:
             --test test_object_shard_m5_destruction_tools.gd=M5_RENAISSANCE_TOOLS_RESULT \
             --test test_object_shard_m5_native_authoring.gd=M5_RENAISSANCE_NATIVE_AUTHORING_RESULT \
             --test test_object_shard_m5_matched_contacts.gd=M5_RENAISSANCE_MATCHED_CONTACTS_RESULT \
+            --test test_object_shard_m5_representation_policy.gd=M5_RENAISSANCE_POLICY_RESULT \
+            --test test_object_shard_m5_brick_crumble.gd=M5_RENAISSANCE_CRUMBLE_RESULT \
+            --test test_object_shard_m5_original_input_refusal.gd=M5_RENAISSANCE_ORIGINAL_INPUT_REFUSAL \
             --test test_object_shard_m5_lifecycle.gd=M5_SYNTHESIS_LIFECYCLE \
             --test test_object_shard_m5_translating.gd=M5_SYNTHESIS_TRANSLATING \
             --test test_object_shard_m5_micro_material.gd=M5_MICRO_MATERIAL_RESULT \
@@ -314,6 +317,9 @@ jobs:
             --test test_object_shard_m5_destruction_tools.gd=M5_RENAISSANCE_TOOLS_RESULT \
             --test test_object_shard_m5_native_authoring.gd=M5_RENAISSANCE_NATIVE_AUTHORING_RESULT \
             --test test_object_shard_m5_matched_contacts.gd=M5_RENAISSANCE_MATCHED_CONTACTS_RESULT \
+            --test test_object_shard_m5_representation_policy.gd=M5_RENAISSANCE_POLICY_RESULT \
+            --test test_object_shard_m5_brick_crumble.gd=M5_RENAISSANCE_CRUMBLE_RESULT \
+            --test test_object_shard_m5_original_input_refusal.gd=M5_RENAISSANCE_ORIGINAL_INPUT_REFUSAL \
             --test test_object_shard_m5_lifecycle.gd=M5_SYNTHESIS_LIFECYCLE \
             --test test_object_shard_m5_translating.gd=M5_SYNTHESIS_TRANSLATING \
             --test test_object_shard_m5_micro_material.gd=M5_MICRO_MATERIAL_RESULT \

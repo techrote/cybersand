@@ -54,6 +54,8 @@ def run(root: Path, prefix: list, out: Path, execute) -> dict:
     for filename, marker in CASES:
         label = "accepted-" + Path(filename).stem
         command = [str(x) for x in prefix] + ["--script", "res://tests/" + filename, "--", "--rapier-production-owned"]
+        if filename == "test_persistent_areas_ordinary_launcher.gd":
+            command.append("--workbench")
         # This selector belongs solely to the existing explicit diagnostic case.
         previous = os.environ.get("CYBERSAND_DIAG_WORKBENCH_SAMPLE_IDLE")
         if filename == CASES[4][0]:

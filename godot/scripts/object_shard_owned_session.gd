@@ -798,6 +798,24 @@ func continue_m5_transfer(stop_after: String = "", max_operations: int = 6) -> D
 				var activated: Dictionary = _activate_material_body(_find_material(_m5_source_id))
 				if not activated.get("accepted",false):
 					return activated
+				# Changed geometry must rebuild live contact support. Restoring the
+				# old completed sleeping flag after detach/reinsert can leave the
+				# selected backend's retained body without effective support.
+				# Waking changes no pose, velocity, material or semantic time.
+				var source_rid: RID = node.get_rid()
+				var was_sleeping: bool = PhysicsServer2D.body_get_state(source_rid,PhysicsServer2D.BODY_STATE_SLEEPING)
+				var wake_pose: Transform2D = PhysicsServer2D.body_get_state(source_rid,PhysicsServer2D.BODY_STATE_TRANSFORM)
+				var wake_velocity: Vector2 = PhysicsServer2D.body_get_state(source_rid,PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
+				var wake_angular: float = PhysicsServer2D.body_get_state(source_rid,PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY)
+				node.sleeping = false
+				if (bool(PhysicsServer2D.body_get_state(source_rid,PhysicsServer2D.BODY_STATE_SLEEPING))
+					or not Transform2D(PhysicsServer2D.body_get_state(source_rid,PhysicsServer2D.BODY_STATE_TRANSFORM)).is_equal_approx(wake_pose)
+					or not Vector2(PhysicsServer2D.body_get_state(source_rid,PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)).is_equal_approx(wake_velocity)
+					or not is_equal_approx(float(PhysicsServer2D.body_get_state(source_rid,PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY)),wake_angular)):
+					return _material_hold("m5_parent_geometry_wake_readback")
+				status["source_geometry_wake"]={"resource_id":str(source_rid.get_id()),"sleeping_before":was_sleeping,
+					"sleeping_after":false,"unchanged_pose_and_velocity":true,"physics_step":_manual_step_count,
+					"completed_tick":_native_world.get_tick_index(),"reason":"changed_geometry_contact_support"}
 				_m5_pending = false
 				status["accepted"] = true
 				status["full_body_count"] = _material_bodies.size()

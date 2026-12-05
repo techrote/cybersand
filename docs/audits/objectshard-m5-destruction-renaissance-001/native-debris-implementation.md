@@ -230,7 +230,8 @@ separate diagnostics and is not rendered application throughput. The declared
 admissions. Native motion is a small part of the measured interval cost;
 coordination and geometry remain the practical performance priority.
 
-The lane's sparse storage lower bound was 360,448 bytes. Godot's static
+The Windows lane's sparse storage lower bound was 491,520 bytes with all 4,096
+claims active and 360,448 bytes after they deposited. Godot's static
 allocator reading grew from 195,172,875 to 599,130,739 bytes during this
 evidence-rich fixture. That reading includes the process's accumulated
 diagnostic data, is not isolated lane memory, and is not process RSS. Hosted
@@ -262,6 +263,40 @@ Loaded owner p50/p99/worst measured 17.455/32.756/36.300 ms over 368 intervals.
 Nested native motion, World tick and publication p50 values were 0.703, 0.458 and
 0.153 ms. Source/tree, job, archive hash and the complete reduction are retained
 in `native-evidence/checkpoint-e-native4096-windows-stages.json`.
+
+The unchanged E Linux raw log was independently replayed locally with all
+thirteen adverse controls; its complete reduction equals the hosted result.
+It retains the same material, motion and deposition totals. Whole admission
+p50/p99/worst was 61.161/93.109/93.109 ms, and the outside-bridge remainder was
+27.943/45.892/45.892 ms. Loaded owner p50/p99/worst was
+21.495/25.510/30.712 ms. The native sparse storage lower bound was 493,544 bytes
+with all 4,096 claims active and 362,472 bytes after deposition. The formula
+includes retained hash-table buckets, so these lower bounds are platform-specific. The
+raw process receipt, independently verified native artifact, complete reduction
+and limits are recorded in `native-evidence/checkpoint-e-native4096-linux-stages.json`.
+
+The same Linux batch also shows where further profiling should concentrate.
+Its first and sixteenth 256-cell admissions took 32.017 and 93.109 ms; native
+credit itself took 4.747 and 5.299 ms. The measured work outside the six native
+bridge calls grew from 13.583 to 45.892 ms. These are actual within-process
+observations while existing claims increased from zero to 3,840, with sixteen
+full resources throughout. They implicate admission and coordination as a useful
+profiling target; they do not isolate a particular allocation, snapshot or
+geometry operation and do not establish a causal speedup.
+
+The next specimen revision measures the separate read-only `compact_frontier`
+query every twelve loaded intervals. It brackets that call with exact native
+and mechanical clocks, the actual World physical-state hash, complete material
+census and retained-payload summaries, and a separately versioned SHA256 of
+every current native claim tuple. The independent reader recomputes the claim
+digest from direct cell observations and requires a four-slot response with no
+copied native or material populations, at most 4,096 serialized bytes, and
+unchanged bracketed observations. Its operation timing is nested within separate
+diagnostics and lies outside the measured simulation interval. Twelve new
+adverse controls cover missing/off-cadence observations, changed state, copied
+populations, identity, byte count and timing. Godot parse and detached reader
+schema controls passed; actual G runtime execution remains required. Historical
+D/E/F records retain their explicit absence of this new measurement.
 
 Raw per-interval retained payload summaries use the separately named
 `cybersand.m5.observed-payload-le-i64-sha256.v1` contract. They are independently
@@ -304,6 +339,11 @@ but retains its snapped-prefix, complete contact-dissipation and projection
 limitations. These are local diagnostic results, not general rigid-body CCD.
 Support that disappears after a claim has already retired still requires a
 fresh explicit wake; there is no automatic support-collapse claim.
+Protected coherent occupancy is a blocking sample in this native approximation.
+The lane dissipates native contact motion without applying a matched reaction
+impulse to the coherent resource. The thin-barrier successor specimens use
+stationary Wall terrain; they do not qualify general moving-body contact or
+two-way momentum exchange.
 
 The additional actual-engine contact fixture uses actual owner impulses to
 establish 420 cells/second translation, canonical source debit/native credit,
@@ -318,8 +358,18 @@ cells cannot satisfy this specific physical claim. Empty space or a still-live
 native neighbor below is recorded separately as missing stable support.
 Final retired material is independently checked against the barrier side as
 well, so disappearance from the active-claim roster cannot hide a crossing.
-Godot 4.7 parse and Python syntax checks passed. Fresh integrated runtime
-execution remains required before this changed default is qualified.
+Godot 4.7 parse and Python syntax checks passed. A local actual-engine replay
+then used the exact E native runtime with the corrected fixture and reader that
+are present unchanged in frozen F. All six cases passed 15,328 fixture checks;
+all twenty-one independent adverse controls refused. Specialist C independently
+replayed the original raw log and reproduced the complete reduction. Each wall
+case completed 109 native intervals, each ceiling case 114, with three actual
+unsupported adjacent-Wall contacts retained per case. All nine cells reached
+actual hard support. Inherited q256 velocity residual was zero for these exact
+420-cells/second launches. Runtime, fixture, reader and raw hashes are recorded
+in `native-evidence/completed-support-engine-local-readback.json`. This scoped
+E-runtime/F-fixture result does not qualify F's separate accepted-main refresh;
+fresh F platform execution remains required.
 
 A separately labelled actual-engine old-law control ran the new fixture against
 the exact D native runtime and selected Rapier bytes. Its initial setup exposed

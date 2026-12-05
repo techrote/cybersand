@@ -1,0 +1,30 @@
+{
+  "schema": "cybersand.m5.policy-local-review.v1",
+  "status": "IMPLEMENTED_SOURCE_REVIEWED_FRESH_ENGINE_REQUIRED",
+  "sources": {
+    "godot/native_extension/object_shard_m5_compact_frontier.inc": "7ac25ca93ffd377f2ed0a35bfdae5e771f94b6fd80b163b2c577558eb77a941d",
+    "godot/scripts/object_shard_m5_representation_policy.gd": "9349f2751dbf9d5bf83494e165ff0b322dae9c3f0469ec08ce94755b762232a1",
+    "godot/scripts/object_shard_m5_destruction_lab.gd": "cc1d9d979baded4af16dd0595119e1221314d269915e12acc3d0f1a09edae629"
+  },
+  "native_cpp20_syntax": "PASS",
+  "godot4_7_actual_parser": "PASS",
+  "native_runtime_for_parse_only": "E; no new endpoint execution claimed",
+  "independent_reviews": [
+    "C: bounded completed Registry observer; correct native/physical frontier relationship",
+    "C: World/incarnation/owner/generation/resource/transaction/tick history identity",
+    "B: paused exact repeats preserve history without advancing it",
+    "B: actual Control layout found original clipping; corrected scroll bounds independently measured",
+    "A: native custody/time review; independent reducer native-clock omission corrected by B and adverse control",
+    "C: completed-cohort query source reviewed after final interface handoff"
+  ],
+  "semantics": {
+    "ordinary_default_changed": false,
+    "policy_default_enabled": false,
+    "material_authority_added": false,
+    "native_tick_added": false,
+    "solver_clock_added": false,
+    "retirement_eligibility_bypass": false
+  },
+  "next_gate": "Actual source-matched G policy fixture, independent reader and adverse controls on Linux and Windows",
+  "source_digest_kind": "sha256"
+}

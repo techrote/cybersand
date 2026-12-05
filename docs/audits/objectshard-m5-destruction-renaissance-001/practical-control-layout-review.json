@@ -1,0 +1,55 @@
+{
+  "schema": "cybersand.m5.renaissance.control-layout-review.v1",
+  "disposition": "PARTIAL_LOCAL_DIAGNOSTIC",
+  "source_scope": "Source E native extension with current post-F GDScript changes; not exact G runtime qualification",
+  "native_extension": {
+    "sha256": "84f075fa299e30b24cd17a8582cc55271c1e858538609de9e066db017a7960b9",
+    "executed_source": "e0b04e960fb0a02b1d48b9adafd381157381a719"
+  },
+  "godot": {
+    "version": "4.7.stable.official.5b4e0cb0f",
+    "sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75"
+  },
+  "pre_fix": {
+    "initial_detail_bottom": 1384,
+    "inspected_detail_bottom": 1709,
+    "logical_viewport_height": 1080,
+    "log_sha256": "11b4a004c2e44704e65d7d13a99f1b552bcb1c176493c401f670e0b26ad95c34"
+  },
+  "post_fix": {
+    "logical_viewport": [
+      1920.0,
+      1080.0
+    ],
+    "scroll_position": [
+      1528,
+      310
+    ],
+    "scroll_size": [
+      356,
+      746
+    ],
+    "scroll_bottom": 1056,
+    "initial_content_size": [
+      348,
+      1074
+    ],
+    "inspected_content_size": [
+      348,
+      1399
+    ],
+    "log_sha256": "7becae64b56daaf5a591ce910a9f04adb0590db14df01429398c4e510014c90e"
+  },
+  "mechanism": "Actual ScrollContainer clips the details inside the logical viewport and exposes vertical scrolling; child content retains its complete height",
+  "graphical_environment": {
+    "status": "UNAVAILABLE_LOCALLY",
+    "reason": "Xorg dummy driver could not open listening sockets before Godot execution",
+    "xorg_log_sha256": "56d111a43fd5dd775d20cf8fee29b0f6eef108ff6de07bb955f463864c001e95"
+  },
+  "scope": [
+    "Actual headless Godot Control layout; no rendered screenshot or OS gesture claim.",
+    "Policy actual-scene fixture records independent viewport, scroll, content, clipping and scroll-range evidence for successor cross-platform execution.",
+    "Configured target resolution, logical viewport, rendered image, OS client window and desktop resolution remain distinct."
+  ],
+  "fresh_source_qualification": "PENDING_SUCCESSOR_CAMPAIGN"
+}

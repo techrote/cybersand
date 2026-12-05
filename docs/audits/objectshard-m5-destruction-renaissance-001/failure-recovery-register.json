@@ -9,9 +9,9 @@
     },
     {
       "boundary": "Stale source/destination generations and queued captures",
-      "evidence": "C actual installation lifecycle refuses stale/duplicate/late values; retirement/reuse binds old generation1/new5. D Windows queue raw execution plus corrected reduction refuses an actually edited queued capture before preparation.",
+      "evidence": "C actual installation lifecycle refuses stale/duplicate/late values; retirement/reuse binds old generation1/new5. D Windows queue raw execution plus corrected reduction refuses an actually edited queued capture before preparation. Fresh E both platforms pass all three queue cases/23 adverse controls, independently replayed from exact E.",
       "id": "R8-02",
-      "limit": "Original D reducer failure remains. Fresh successor execution required.",
+      "limit": "Original D reducer failure retained. No durable capture permission or post-crash receipt reuse.",
       "status": "PASS_SCOPED"
     },
     {
@@ -25,7 +25,7 @@
       "boundary": "World identity, payload/topology ABA and watch replacement",
       "evidence": "C native controls execute real World mutations with synthetic physical receipts. New local authoring controls additionally refuse postcommit World payload ABA, body-local payload ABA, watch replacement and mask replacement.",
       "id": "R8-04",
-      "limit": "Native fixtures do not establish actual physical resources. New authoring delta still requires hosted engine qualification.",
+      "limit": "E core tests pass all three native modes; actual authoring engine covers stale capture/terrain and protected regions. Unspecified illicit postcommit physical/World changes remain native-core-only controls.",
       "status": "PASS_NATIVE_CORE_SCOPE"
     },
     {
@@ -44,9 +44,9 @@
     },
     {
       "boundary": "Partial parent geometry installation",
-      "evidence": "D actual cut-boundary specimen removes one real source shape, observes refusal, restores geometry, then completes exact receipt.17 immediate boundaries/22 adverse controls reduced.",
+      "evidence": "D actual cut-boundary specimen removes one real source shape, observes refusal, restores geometry, then completes exact receipt.17 immediate boundaries/22 adverse controls reduced. Fresh E both platforms independently replayed with the same17 immediate boundaries/22 adverse controls.",
       "id": "R8-07",
-      "limit": "Fresh successor Linux/Windows replay required; unexpected allocation interruption during shape creation NOT_RUN.",
+      "limit": "Unexpected allocator interruption during shape creation remains NOT_RUN.",
       "status": "PASS_SCOPED_D_BOTH_PLATFORMS"
     },
     {
@@ -145,28 +145,61 @@
       "evidence": "Exact D normal/sanitizer/MSVC each fail4 new fixture assertions. Corrected no-op restoration and occupied-cell selection passes23720 checks/102cache controls on frozen D+fixture; local authoring successor24481 total. E fresh normal/MSVC/sanitizer Coordinator gates pass; independent normal raw log reports24481/0.",
       "id": "R8-21",
       "limit": "Full E native campaign still fails later historical rest-law control. Accepted-main successor needs fresh compilation; watch is not a universal native-state epoch.",
-      "status": "E_COORDINATOR_PASS_ORIGINAL_D_FIXTURE_FAILURE_RETAINED"
+      "status": "E_COORDINATOR_PASS_ORIGINAL_D_FIXTURE_FAILURE_RETAINED",
+      "successor_F": "Fresh combined-source normal/sanitizer/MSVC and both actual-engine scoped execution pass; critical actual boundary families independently replayed against exact F source. Complete F engine campaign still fails unrelated ordinary launcher invocation."
     },
     {
       "boundary": "Sequential batch partial success then refusal then success",
-      "evidence": "D actual3queue cases1236checks0 Windows/1240checks0 Linux. Corrected independent reader passes3cases/23adverses on each, per-pump custody and0 admission semantic time. Fourth compact succeeds, fifth Capacity refuses, later native succeeds.",
+      "evidence": "D actual3queue cases1236checks0 Windows/1240checks0 Linux. Corrected independent reader passes3cases/23adverses on each, per-pump custody and0 admission semantic time. Fourth compact succeeds, fifth Capacity refuses, later native succeeds. Fresh E Linux and Windows actual execution plus exact frozen-oracle replay passes3cases/23adverses.",
       "id": "R8-22",
       "limit": "Original D reader FAIL retained. Only empty held inventory and zero-counter unpublished first native credit normalized. No atomic rollback or indivisible8ms guarantee.",
-      "status": "PASS_RETAINED_D_BOTH_PLATFORMS_REDUCTION"
+      "status": "PASS_E_BOTH_PLATFORMS_ORIGINAL_D_READER_FAILURE_RETAINED",
+      "successor_F": "Fresh combined-source normal/sanitizer/MSVC and both actual-engine scoped execution pass; critical actual boundary families independently replayed against exact F source. Complete F engine campaign still fails unrelated ordinary launcher invocation."
     },
     {
       "boundary": "Native paint/erase while compact material active",
-      "evidence": "Current core64targets, ambient0/1/43, exact completed cohorts/frontier,2cell gap, pending terrain.761new native checks pass including erased empty tile, reuse and4illegal late mutations. These same core tests are included in fresh E Coordinator passes on normal/MSVC/sanitizer; actual-engine authoring remains pending.",
+      "evidence": "E native761 authoring controls are included in24481 Coordinator checks on all three modes. Actual Linux and Windows16full/2compact/9earlier claims execute2native edits/11changed cells, exact source/sink ledger, pending no-step/reset/transfer refusal, stale values, an actually missing terrain node, actual zero-shape tile acknowledgement and8further shared intervals. Independent exact-E raw replay passes14 immediate refusal boundaries and34 evidence mutations on each OS.",
       "id": "R8-23",
-      "limit": "Actual selected terrain/resources/earlier claims need independent engine gate. Native physical receipts are synthetic; no exceptional allocator injection.",
-      "status": "PASS_E_NATIVE_CORE_ENGINE_PENDING"
+      "limit": "Trusted Main first full-ID-to-node binding is a scoped owner boundary. Actual exceptional allocator/write failure remains NOT_RUN; no automatic wake or crash recovery claim.",
+      "status": "PASS_E_ACTUAL_BOTH_PLATFORMS",
+      "successor_F": "Fresh combined-source normal/sanitizer/MSVC and both actual-engine scoped execution pass; critical actual boundary families independently replayed against exact F source. Complete F engine campaign still fails unrelated ordinary launcher invocation."
     },
     {
       "boundary": "Historical collision control must retain its selected rest law",
       "evidence": "All three E native modes stop at retained immediate-deposit negative control after ordinary Coordinator passes. Original two-branch peer comparison had inherited new completed-hard-support default. Explicit immediate_contact_control restores original adverse law/expected suspended6; reviewed successor local50597checks pass against frozen D objects plus current lane.",
       "id": "R8-24",
       "limit": "This correction changes the historical fixture policy selection, not the new runtime support law. Fresh integrated successor execution remains required.",
-      "status": "E_NATIVE_FAILURE_PRESERVED_SUCCESSOR_FIXTURE_CORRECTION"
+      "status": "F_THREE_NATIVE_MODES_PASS_E_FAILURE_PRESERVED",
+      "successor_F": "All three exact F native modes50597 owner checks and335726 Renaissance owner checks pass; native source, raw processes, logs and foundation binary independently authenticated."
+    },
+    {
+      "boundary": "Contact specimen source preparation",
+      "evidence": "Both E actual-engine jobs fail six one-source assertions before any contact record because a detached native Wall barrier was present during promotion. Other33 reduction families pass independently.",
+      "id": "R8-25",
+      "limit": "Corrected fixture moves barrier authoring after source promotion and fixes typed command-array setup; E failure is not relabelled. New F actual execution required.",
+      "status": "F_ACTUAL_BOTH_PLATFORMS_PASS_E_SETUP_FAILURE_PRESERVED",
+      "successor_F": "Six actual3-material wall/ceiling contact specimens and21 adverse evidence controls pass on Linux and Windows F; no barrier crossing or unsupported retirement in these specimens."
+    },
+    {
+      "boundary": "Gravity-loaded retained source after partial geometry transfer",
+      "evidence": "loaded-crumble-first-failure.json independently binds actual out-of-domain source 13 at solver step 515/native tick 129, 790 full + 25 compact RedBrick atoms and 2,048 Wall cells with exactly one authored sink. Failed shape-owner recreation control retains the failure. Narrow actual wake after reactivation preserves the retained source RID, pose and velocity and succeeds in 191 checks across 180 intervals on the F native runtime with G candidate scripts.",
+      "id": "R8-26",
+      "limit": "No native residency relaxation or physical rollback. The causal whole-script successor is not yet a fresh source-matched G Linux/Windows campaign; exact general stacking/contact fidelity remains unqualified.",
+      "status": "FIRST_F_RUNTIME_FAILURE_PRESERVED_G_SCRIPT_SUCCESSOR_LOCAL_PASS_FRESH_EXECUTION_REQUIRED"
+    },
+    {
+      "boundary": "Original input coherent admission and whole-parent extraction",
+      "evidence": "original-input-admission-refusal.json: authenticated F native runtime plus new fixture passes 52 checks; independent Specialist B replay passes three cases and 22 adverse controls. Actual completed-zero attach/owner refuses without material or time changes. The first actual native frontier promotes one full body and observes incarnation 2, birth 1 and due 2; native/compact whole-parent capture refuses Unsupported.",
+      "id": "R8-27",
+      "limit": "All 405 original fully matched cases remain NOT_RUN. No lineage fabrication, initialization-guard change or matched physical trajectory claim.",
+      "status": "THREE_ACTUAL_SUPPLEMENTARY_REFUSALS_PASS_ORIGINAL_MATCHED_CASES_NOT_RUN"
+    },
+    {
+      "boundary": "Portable evaluator version/profile mixing",
+      "evidence": "Explicit historical Synthesis and Renaissance archive, schema, scene, terminal and READY profiles in review_package_artifact.py. Specialist A independently reviews the source and repeats two positive profile parses plus 12 metadata/marker adverse controls per profile. Existing CRC, inventory, runtime and actual Windows normal-close gates are retained.",
+      "id": "R8-28",
+      "limit": "Metadata parser controls do not execute an actual produced Renaissance archive; extracted-package/GUI/normal-close qualification remains required.",
+      "status": "SOURCE_AND_VERSION_PARSER_CONTROLS_PASS_ACTUAL_G_PACKAGE_PENDING"
     }
   ],
   "disposition": "EXPERIMENTAL_DRAFT_HOLD",
@@ -183,7 +216,7 @@
     "Earlier failures remain attached to their executed source and are not relabelled."
   ],
   "schema": "cybersand.m5.renaissance.failure-recovery-register.v1",
-  "scope": "C/D exact historical results; E raw native and runtime custody readback; E actual-engine and accepted-main successor pending.",
+  "scope": "C/D/E exact historical results, independently authenticated E runtime/raw replay; accepted-main F qualification pending.",
   "sources": {
     "C": {
       "R2_R6": "PASS_SCOPED_BOTH_PLATFORMS",
@@ -205,7 +238,10 @@
     },
     "E": {
       "coordinator_normal": "24481 checks / 0 failures",
-      "engine": "PENDING",
+      "engine": "33_SCOPED_REDUCTIONS_PASS_EACH_PLATFORM_CAMPAIGN_FAIL_CONTACT_SETUP",
+      "independent_adverse_refusals_per_platform": 132,
+      "independent_critical_raw_replays_per_platform": 5,
+      "linux_job": 145537387375,
       "native_campaign": "FAIL_HISTORICAL_REST_CONTROL_DEFAULT",
       "native_msvc_job": 145537387441,
       "native_normal_job": 145537387283,
@@ -213,7 +249,31 @@
       "ordinary_seven_normal": "159255 checks / 0 failures; independently downloaded raw log",
       "run": 47476592170,
       "source": "e0b04e960fb0a02b1d48b9adafd381157381a719",
-      "tree": "ba9aac37ebe2ea3d1b0ea766c002ee95f87161ae"
+      "tree": "ba9aac37ebe2ea3d1b0ea766c002ee95f87161ae",
+      "windows_job": 145538931035
+    },
+    "F": {
+      "accepted_foundation_native_cases_each_mode": 193,
+      "coordinator_checks_included": 24481,
+      "engine_reduction_families_each_platform": 35,
+      "independent_adverse_refusals_each_platform": 132,
+      "independent_critical_raw_replays_each_platform": 5,
+      "linux_job": 145544714988,
+      "native_msvc_job": 145544715096,
+      "native_normal_job": 145544715051,
+      "native_owner_checks_each_mode": 50597,
+      "native_renaissance_checks_each_mode": 335726,
+      "native_sanitizer_job": 145544714713,
+      "ordinary_checks_each_mode": 159255,
+      "parents": [
+        "e0b04e960fb0a02b1d48b9adafd381157381a719",
+        "05e8049054bc3b7ef8c87a809ffd1c57fcba972e"
+      ],
+      "qualification": "NATIVE_THREE_MODES_PASS_M5_ENGINE_SCOPES_PASS_WHOLE_CAMPAIGN_FAIL_ORDINARY_LAUNCHER_ARGUMENT",
+      "run": 47478855692,
+      "source": "55360fc199ff0cf0d1367d39cb55ad11b8908c71",
+      "tree": "f62fe2e5455aff04061586ca95f4fe757f81d56c",
+      "windows_job": 145547151851
     },
     "H": {
       "audit_only": "3925554479c106c06c17ac695cdb4c014e7c1755",

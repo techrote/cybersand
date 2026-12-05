@@ -26,20 +26,37 @@
   },
   "reviewer": "Specialist C",
   "runtime_custody": {
+    "linux": {
+      "actual_engine": "33_SCOPED_REDUCTIONS_PASS_CAMPAIGN_FAIL_CONTACT_SETUP",
+      "compiled_includes_checked": 44,
+      "engine_artifact_id": 15915206573,
+      "engine_artifact_sha256": "3f25401fb48b88b68be5e1569f444603406717039981850e55107e9bd3380b0f",
+      "independent_adverse_refusals": 132,
+      "independent_critical_raw_replays": 5,
+      "native_runtime_bytes": 7839128,
+      "native_runtime_sha256": "84f075fa299e30b24cd17a8582cc55271c1e858538609de9e066db017a7960b9",
+      "source_inputs_checked": 1604
+    },
     "windows": {
-      "actual_engine": "PENDING",
+      "actual_engine": "33_SCOPED_REDUCTIONS_PASS_CAMPAIGN_FAIL_CONTACT_SETUP",
       "artifact_id": 15913873687,
       "artifact_sha256": "f9a1fd3ab0d4055493de373d65ca1e63aac45efc1058dc9a9f8ad4e3107ea6b1",
       "bytes": 8697344,
       "compiled_includes_checked": 44,
       "complete_m5_inputs_checked": 1604,
+      "engine_artifact_id": 15914726029,
+      "engine_artifact_sha256": "f6162fdcf9176dabdf887bfaa63607b5a26c0c6b6b425b58b963b9924c126b81",
       "identity": "INDEPENDENT_BYTE_AND_SOURCE_MATCH",
+      "independent_adverse_refusals": 132,
+      "independent_critical_raw_replays": 5,
+      "native_runtime_bytes": 8697344,
       "native_runtime_sha256": "18d19a4938761c4a8142d26247c3497cb58306073a7e62422534809f82732017",
-      "native_source_input_count": 141
+      "native_source_input_count": 141,
+      "source_inputs_checked": 1604
     }
   },
   "schema": "cybersand.m5.renaissance.independent-source-custody.v1",
-  "scope": "Read-only source verification; does not infer runtime success or qualify later accepted-main integration.",
+  "scope": "Exact E source, archive/runtime bytes and independent actual-engine raw replay; no inferred qualification of accepted-main successor.",
   "source": "e0b04e960fb0a02b1d48b9adafd381157381a719",
   "tree": "ba9aac37ebe2ea3d1b0ea766c002ee95f87161ae"
 }

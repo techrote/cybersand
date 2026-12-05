@@ -21,6 +21,8 @@ from reduce_native_material_chemistry import closed_mechanical
 MARKER = "M5_RENAISSANCE_NATIVE_4096 "
 CASE = "renaissance-native-simultaneous-population-4096-v1"
 CONTRACT = "cybersand.m5.observed-payload-le-i64-sha256.v1"
+MOTION_CONTRACT = "cybersand.m5.observed-motion-le-i64-sha256.v1"
+OBSERVER_CONTRACT = "cybersand.m5.native-population-compact-observer.v1"
 CLAIM_COLUMNS = ["serial","x","y","vx_q256","vy_q256","claim_material","stored_material",
                  "inspected_material","state_a","state_b","temperature","mask","owner_is_world"]
 
@@ -128,6 +130,47 @@ def final_native(rows):
                 "Duplicated or changed final actual native material")
         result.add(at)
     return result
+
+
+def compact_observer(sample, claims, expected_sources, expected):
+    measured = sample["compact_observer"]
+    before, after = measured["before"], measured["after"]
+    require(before == after,"Read-only compact observer changed actual time, material, claims or native state")
+    require(before["tick"] == sample["tick"] and before["physics_step"] == sample["physics_step"] and
+            before["status"] == sample["status"] and before["inventory"] == sample["inventory"] and
+            counts(before["material_counts"]) == expected == inventory(before["inventory"],expected_sources),
+            "Compact observer boundary differs from its actual completed loaded interval")
+    state_hash = before["world_hash"]
+    require(isinstance(state_hash,str) and len(state_hash) == 16 and all(c in "0123456789abcdef" for c in state_hash),
+            "Compact observer lacks actual native physical-state hash")
+    words = [len(claims)]
+    for serial,(position,velocity,material) in sorted(claims.items()):
+        words.extend((serial,*position,*velocity,material))
+    observed_hash = hashlib.sha256(b"".join(struct.pack("<q",value) for value in words)).hexdigest()
+    require(before["motion_observation_contract"] == MOTION_CONTRACT and
+            before["motion_count"] == len(claims) and before["motion_sha256"] == observed_hash,
+            "Compact observer claim digest differs from independent complete actual claim tuples")
+    response = measured["response"]
+    require(set(response) == {"schema","ok","accepted","owns_material","world_identity","world_incarnation",
+            "owner_generation","completed_tick","physics_step","slots","admission_granted","scope","owner_operation_usec"},
+            "Bounded compact observer copied undeclared material/motion populations or changed its schema")
+    require(response["schema"] == "cybersand.m5.compact-frontier.v1" and response["ok"] is True and
+            response["accepted"] is True and response["owns_material"] is False and response["admission_granted"] is False and
+            response["slots"] == [{"slot":i,"active":False} for i in range(4)],
+            "Cold observation fabricated an active compact, extra slot or material/admission authority")
+    for name in ("world_identity","world_incarnation","owner_generation"):
+        require(digest_value(response[name]) == digest_value(sample["status"][name]),"Compact observer changed owner identity")
+    require(digest_value(response["completed_tick"]) == sample["tick"] and
+            digest_value(response["physics_step"]) == sample["physics_step"],"Compact observer reports a different semantic frontier")
+    encoded = measured["serialized_response"]
+    size = amount(measured["serialized_bytes"],"bounded serialized compact response bytes",1,4096)
+    require(isinstance(encoded,str) and len(encoded.encode("utf8")) == size and json.loads(encoded) == response,
+            "Serialized observer byte count or actual value differs")
+    duration = amount(measured["operation_usec"],"complete cold observer operation duration")
+    require(amount(response["owner_operation_usec"],"nested native observer duration") <= duration <=
+            amount(sample["diagnostic_usec"],"containing evidence duration"),
+            "Cold observer duration exceeds its containing measured scope")
+    return duration,size,len(claims)
 
 
 def reduce_report(report):
@@ -261,6 +304,11 @@ def reduce_report(report):
     require(isinstance(values,list) and 48 <= len(values) <= 400,"Sustained loaded native intervals required")
     retired, direct, previous_observation = set(),0,admitted
     elapsed,diagnostics,native_ns,motion_ns,publication_ns,workers,memory,active_before = [],[],[],[],[],[],[],[]
+    observer_recorded = "compact_observer_contract" in row
+    observer_times,observer_bytes,observer_populations = [],[],[]
+    if observer_recorded:
+        require(row["compact_observer_contract"] == OBSERVER_CONTRACT and row["compact_observer_intervals"] == 12,
+                "Unknown bounded compact-observer cadence or evidence contract")
     previous_updates = digest_value(admitted["status"]["debris"]["updates"])
     for offset,value in enumerate(values,1):
         require(value.get("ok") is True and amount(value["full_body_count"],"full coherent population",1,16) == 16,
@@ -292,6 +340,11 @@ def reduce_report(report):
         diagnostics.append(amount(value["diagnostic_usec"],"separate raw evidence duration"))
         workers.append(amount(value["workers_observed"],"actual participating native workers",0,6))
         memory.append(amount(value["engine_static_memory_bytes"],"Godot static allocator bytes"))
+        if observer_recorded and (offset-1)%12 == 0:
+            duration,size,population = compact_observer(value,claims,expected_sources,expected)
+            observer_times.append(duration);observer_bytes.append(size);observer_populations.append(population)
+        else:
+            require("compact_observer" not in value,"Unregistered or off-cadence compact observer operation")
         for target,key in ((native_ns,"native_ns"),(motion_ns,"motion_ns"),(publication_ns,"publication_ns")):
             target.append(digest_value(status["debris"][key])/1000)
         previous_claims,previous_observation = claims,value
@@ -349,6 +402,15 @@ def reduce_report(report):
             "native_motion":timing(motion_ns,"nested claim motion"),
             "native_publication":timing(publication_ns,"nested claim publication"),
             "separate_raw_diagnostics":timing(diagnostics,"raw evidence readback; outside owner timing"),
+            "bounded_compact_observer":{
+                "contract":OBSERVER_CONTRACT,"cadence_loaded_intervals":12,"actual_queries":len(observer_times),
+                "unchanged_time_material_claims_and_native_hash":"PASS","compact_slots_per_response":4,
+                "active_compacts":0,"copied_native_or_material_populations":False,
+                "active_native_claims_min":min(observer_populations),"active_native_claims_max":max(observer_populations),
+                "operation":timing(observer_times,"read-only compact_frontier owner call; nested within separate raw diagnostics, outside owner interval timing"),
+                "serialized_response_bytes":{"min":min(observer_bytes),"max":max(observer_bytes),"sum":sum(observer_bytes)},
+                "scope":"Cold four-slot observer with sixteen full bodies and loaded native debris; active compact policy cost belongs to its separate specimen"}
+                if observer_recorded else "NOT_RECORDED_IN_THIS_EXECUTED_SOURCE",
             "completed_ticks_per_measured_second":len(values)*1_000_000/sum(elapsed) if sum(elapsed) else None,
             "motion_storage_lower_bound_bytes":digest_value(final["motion_storage_lower_bound"]),
             "godot_static_allocator_bytes_min":min(memory),"godot_static_allocator_bytes_max":max(memory),
@@ -379,6 +441,27 @@ def adverse_controls(report):
             "stage-outside-containing-duration":lambda d:d["records"][0]["transitions"][0]["operation_timings"][0].__setitem__(
                 "duration_usec",d["records"][0]["transitions"][0]["admission_usec"]+1),
             "stage-wrong-transaction":lambda d:d["records"][0]["transitions"][0]["operation_timings"][0].__setitem__("transaction","0"),
+        })
+    if "compact_observer_contract" in report["records"][0]:
+        def observation(d):
+            return d["records"][0]["samples"][0]["compact_observer"]
+        def response_change(d,key,value):
+            observed = observation(d);observed["response"][key] = value
+            observed["serialized_response"] = json.dumps(observed["response"],separators=(",",":"),sort_keys=True)
+            observed["serialized_bytes"] = len(observed["serialized_response"].encode("utf8"))
+        controls.update({
+            "observer-omitted":lambda d:d["records"][0]["samples"][0].pop("compact_observer"),
+            "observer-off-cadence":lambda d:d["records"][0]["samples"][1].__setitem__("compact_observer",copy.deepcopy(observation(d))),
+            "observer-changed-clock":lambda d:observation(d)["after"].__setitem__("physics_step",99999),
+            "observer-changed-native-state":lambda d:observation(d)["after"].__setitem__("world_hash","0"*16),
+            "observer-changed-claims":lambda d:observation(d)["after"].__setitem__("motion_sha256","0"*64),
+            "observer-changed-census":lambda d:observation(d)["after"]["material_counts"].__setitem__(43,1),
+            "observer-copied-native-population":lambda d:response_change(d,"motion",[1]),
+            "observer-missing-slot":lambda d:response_change(d,"slots",[{"slot":i,"active":False} for i in range(3)]),
+            "observer-wrong-world":lambda d:response_change(d,"world_identity","1"),
+            "observer-false-byte-count":lambda d:observation(d).__setitem__("serialized_bytes",1),
+            "observer-oversized-response":lambda d:response_change(d,"scope","x"*4097),
+            "observer-duration-outside-scope":lambda d:observation(d).__setitem__("operation_usec",d["records"][0]["samples"][0]["diagnostic_usec"]+1),
         })
     for name,mutate in controls.items():
         changed = copy.deepcopy(report)

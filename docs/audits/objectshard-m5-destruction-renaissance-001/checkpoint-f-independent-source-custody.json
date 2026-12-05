@@ -1,0 +1,75 @@
+{
+  "compiled_include_inputs": 46,
+  "critical_input_sha256": {
+    "godot/native_extension/object_shard_m5_full_payload_readback.inc": "608475d2fc719c16965967d6e784156c7ccf67bb30c75731e60a518afe820444",
+    "godot/tests/test_object_shard_m5_matched_contacts.gd": "c837273344330ba47cbeed28ddc2b7a5d3ccddb0c7d98bbef556eca66f60d2ec",
+    "native/include/cybersand/world.hpp": "914b7b38a92649035d3457d0c187257845bf48f68d726bc9a9a98617faee7c25",
+    "native/src/object_shard_native_edit_with_micro.inc": "1a64cd67180035c2fd40fb8ce841ac9a94f74659f0fedd97859ff7d000067739",
+    "native/src/world.cpp": "7891f0bd91b71166ff007ae083b5ba5ae79d6c3f1f5db9ffaf6f757f69371cb6",
+    "native/src/world_quantity.inc": "9ec93447e412e90f35f7b801a06f89ec0d123efc5cbb6b25e63d00b982386a51",
+    "tools/objectshard_m5/synthesis_qualification/reduce_matched_contacts.py": "fb49c849fab3ec7ca4fb37c7ad3736dccbd114bec780050782032d45fcab2161",
+    "tools/objectshard_m5/synthesis_qualification/reduce_native_foundation.py": "783d23ecbb190129e8ff3a7c19d4389a90707d6ff109000dcb370c11bfdd95ce"
+  },
+  "execution_input_count": 1615,
+  "github_commit_tree_and_parents": "INDEPENDENTLY_MATCHED",
+  "hosted_native_readback": "checkpoint-f-independent-native-readback.json",
+  "hosted_native_status": {
+    "msvc": "PASS",
+    "normal": "PASS",
+    "sanitizer": "PASS"
+  },
+  "local_input_manifest_sha256": "a33fa2c1d8323c6a80e926d5c27552e2ae67aa43cbd7ca957a4a7f485a200519",
+  "local_native_foundation": {
+    "adverse_output_controls": 10,
+    "all_compiled_inputs_equal_F_git_blobs": true,
+    "binary_sha256": "0a09d28df884a234f5c3ef62f7c41f6f1042430873303ca7af4decf5f2eaa05f",
+    "compiled_input_count": 193,
+    "compiled_manifest_sha256": "247fd72701b1069033bd6b2e78f0fc5fa1217eb8743fe5a5f6262e3f1f67d894",
+    "equals_principal_reduction": true,
+    "historical_missing_documentation_run": "FAIL_PRESERVED_NO_CODE_CHANGE",
+    "independently_reduced_ordered_cases": 193,
+    "log_sha256": "b5f15d76b5ce45311e41cb6494b250fb3add14dfa1c5d66aeb61242a7d45249e",
+    "scope": "Local GCC frozen source compilation; exact F native inputs match. Does not qualify Windows, sanitizer, engine bridge, GUI or later policy delta."
+  },
+  "ordered_parents": [
+    "e0b04e960fb0a02b1d48b9adafd381157381a719",
+    "05e8049054bc3b7ef8c87a809ffd1c57fcba972e"
+  ],
+  "production_admission": false,
+  "protected_source_review": "protected-source-adoption-review.json",
+  "qualification": "NATIVE_THREE_MODES_PASS_35_M5_ENGINE_SCOPES_EACH_PLATFORM_PASS_WHOLE_CAMPAIGN_FAIL_PRESERVED",
+  "reviewer": "Specialist C",
+  "run": 47478855692,
+  "runtime_custody": {
+    "actual_engine_campaign": "checkpoint-f-independent-engine-readback.json",
+    "linux_native_runtime": {
+      "path": "/tmp/m5-F-evidence/linux-native/libcybersand_native.linux.x86_64.so",
+      "sha256": "2c95d72b507b57631d3d0dddb53274fcd5d0bc862bdf091414e7aaf1b282ec4d",
+      "source_commit": "55360fc199ff0cf0d1367d39cb55ad11b8908c71",
+      "source_input_independent_review": "Specialist C independently matched all 143 native input hashes against the frozen 1,615-input F source manifest and authenticated actual runtime bytes inside the retained Linux engine artifact.",
+      "status": "INDEPENDENT_COMPLETE_ARCHIVE_SOURCE_INPUT_AND_RUNTIME_BYTES_MATCH",
+      "tree": "f62fe2e5455aff04061586ca95f4fe757f81d56c"
+    },
+    "windows_native_build": {
+      "accepted_runtime_publication": false,
+      "all_build_process_log_hashes_matched": true,
+      "all_source_input_hashes_match_frozen_F": true,
+      "archive_crc": "PASS",
+      "archive_entries": 9,
+      "archive_sha256": "318825fac3977c426eb0cf72e55b206d166db0575683d6a581e0e1a654e8c4cd",
+      "artifact_id": 15915720671,
+      "compiled_include_inputs": 46,
+      "native_runtime_bytes": 8819712,
+      "native_runtime_sha256": "dbb48144bb14db79ce2228af92fd3e20dcea5aa47349cae7b96e0ff9207ae736",
+      "native_source_inputs": 143,
+      "source_commit": "55360fc199ff0cf0d1367d39cb55ad11b8908c71",
+      "source_tree": "f62fe2e5455aff04061586ca95f4fe757f81d56c",
+      "status": "INDEPENDENTLY_MATCHED"
+    }
+  },
+  "schema": "cybersand.m5.renaissance.independent-source-custody.v1",
+  "source": "55360fc199ff0cf0d1367d39cb55ad11b8908c71",
+  "source_inventory_method": "Exact build_and_run.source() with executable-scope clean diff and untracked-source refusal; local checked-out tree equals hosted source.",
+  "thermal_admission": false,
+  "tree": "f62fe2e5455aff04061586ca95f4fe757f81d56c"
+}

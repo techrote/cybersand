@@ -17,7 +17,8 @@ var _mixed_mode: bool = false
 var _display_micro: Dictionary = {}
 var _lab_mixed_receipt: Dictionary = {}
 const TransitionQueue = preload("res://scripts/object_shard_m5_transition_queue.gd")
-const RENAISSANCE_SCENARIOS: Array[String] = ["Capacity relief tower","Timber splinters","Steel frame","Blank authoring","Moving structure","Rubble basin","Compact lifecycle","Mixed destruction","Population challenge","Chemical destruction"]
+const RepresentationPolicy = preload("res://scripts/object_shard_m5_representation_policy.gd")
+const RENAISSANCE_SCENARIOS: Array[String] = ["Capacity relief tower","Timber splinters","Steel frame","Blank authoring","Moving structure","Rubble basin","Compact lifecycle","Mixed destruction","Population challenge","Chemical destruction","Brick crumble"]
 var _renaissance_queue: RefCounted
 var _scenario: int = 0
 var _tool: int = 0
@@ -35,6 +36,13 @@ var _last_admission_usec: int = 0
 var _representation_overlay: bool = true
 var _last_diagnostic_export: Dictionary = {}
 var _component_inspection: Dictionary = {}
+var _representation_policy: RefCounted = RepresentationPolicy.new()
+var _auto_route_after_cut: bool = false
+var _auto_retire_resting: bool = false
+var _policy_resume_after_retirement: bool = false
+var _last_policy_frontier: Dictionary = {}
+var _last_policy_usec: int = 0
+var _detail_scroll: ScrollContainer
 
 
 
@@ -137,8 +145,14 @@ func _make_ui() -> void:
 	_notice = Label.new()
 	_notice.add_theme_color_override("font_color",Color("#e6cf89"))
 	column.add_child(_notice)
+	_detail_scroll = ScrollContainer.new()
+	_detail_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_detail_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	_detail_scroll.clip_contents = true
+	layer.add_child(_detail_scroll)
 	_detail_panel = VBoxContainer.new()
-	layer.add_child(_detail_panel)
+	_detail_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_detail_scroll.add_child(_detail_panel)
 	var selected := Label.new()
 	selected.text = "SELECTED COHERENT MATERIAL"
 	selected.add_theme_font_size_override("font_size",20)
@@ -211,6 +225,9 @@ func _replace_world() -> void:
 	_batch_selection.clear()
 	_diagnostic_events.clear()
 	_component_inspection.clear()
+	_representation_policy.reset()
+	_last_policy_frontier.clear()
+	_policy_resume_after_retirement = false
 	_static_release.disabled = not _owner.has_method("request_m5_transfer") or not _owner.m5_status().get("ok",false)
 	_moving_release.disabled = _static_release.disabled
 	_compact_release.disabled = _static_release.disabled or not _owner.has_method("request_m5_microfragment")
@@ -329,6 +346,9 @@ func _present() -> void:
 		fresh = fresh and str(_frame.get("tick",0))==str(captured.get("captured_tick",-1))
 		_m5_details.text += "\n\nCOMPONENT INSPECTION\n"+("Fresh capture" if fresh else "Stale capture: inspect again")
 		_m5_details.text += "\n"+str(inspected.get("summary","No supported detached component."))
+	_m5_details.text += "\n\nPOLICY\nRoute after cut: %s / resting retirement: %s" % ["on" if _auto_route_after_cut else "off","on" if _auto_retire_resting else "off"]
+	if _diagnostics_enabled and _auto_retire_resting:
+		_m5_details.text += "\nCompact policy observation %.3f ms" % (float(_last_policy_usec)/1000.0)
 	_overlay.queue_redraw()
 
 
@@ -440,6 +460,8 @@ func _author_renaissance_parent(index: int) -> bool:
 	var origin := Vector2i(20 + index * 28,40 + (index % 4) * 28)
 	if _scenario == 8:
 		origin = Vector2i(14 + (index % 8) * 60,35 + (index / 8) * 58)
+	elif _scenario == 10:
+		origin = Vector2i(72 + (index % 4) * 100,218 - (index / 4) * 6)
 	for y: int in range(height):
 		for x: int in range(width * 2 + 1):
 			if x == width and y != height / 2:
@@ -454,7 +476,7 @@ func _author_renaissance_parent(index: int) -> bool:
 
 
 func _hold_renaissance_sources() -> void:
-	if _scenario != 4:
+	if _scenario not in [4,10]:
 		for row: Dictionary in _owner._material_bodies.values():
 			row.node.gravity_scale = 0.0
 
@@ -482,6 +504,20 @@ func _make_renaissance_controls(column: VBoxContainer) -> void:
 	_button(row,"Impulse selected",_pulse_selected)
 	_button(row,"Inspect component",_inspect_renaissance_component)
 	_button(row,"Export diagnostics",_export_renaissance_diagnostics)
+	var policy_row := HBoxContainer.new()
+	policy_row.add_theme_constant_override("separation",12)
+	column.add_child(policy_row)
+	var route_toggle := CheckButton.new()
+	route_toggle.text = "Route after cut (experimental)"
+	route_toggle.toggled.connect(func(enabled: bool) -> void: _auto_route_after_cut = enabled)
+	policy_row.add_child(route_toggle)
+	var rest_toggle := CheckButton.new()
+	rest_toggle.text = "Retire eligible resting fragments"
+	rest_toggle.toggled.connect(_set_renaissance_rest_policy)
+	policy_row.add_child(rest_toggle)
+	var policy_note := Label.new()
+	policy_note.text = "60 intervals residence · 30 intervals observed rest · owner checks still required"
+	policy_row.add_child(policy_note)
 
 
 func _layout() -> void:
@@ -490,8 +526,9 @@ func _layout() -> void:
 	_origin = Vector2(36,310)
 	_world_sprite.position = _origin
 	_world_sprite.scale = Vector2.ONE * _scale
-	_detail_panel.position = Vector2(_origin.x+float(_extent.x)*_scale+32,_origin.y)
-	_detail_panel.size = Vector2(maxf(300.0,size.x-_detail_panel.position.x-36),650)
+	_detail_scroll.position = Vector2(_origin.x+float(_extent.x)*_scale+32,_origin.y)
+	_detail_scroll.size = Vector2(maxf(300.0,size.x-_detail_scroll.position.x-36),maxf(160.0,size.y-_origin.y-24.0))
+	_detail_panel.custom_minimum_size = Vector2(maxf(280.0,_detail_scroll.size.x-22.0),0)
 	_present()
 
 
@@ -585,8 +622,13 @@ func _pump_renaissance_work() -> void:
 			_retirement_pumping = false
 			_notice.text = "Native deposition and physical retirement acknowledged. Compact capacity is reusable."
 			_record_renaissance_event("retirement-complete",receipt)
+			if _policy_resume_after_retirement and _auto_retire_resting and not _stopped:
+				_paused = false
+				_pause_button.text = "Pause"
+			_policy_resume_after_retirement = false
 		elif not receipt.get("ok",false) and str(receipt.get("reason","")) != "m5_retirement_forward_completion_deferred":
 			_retirement_pumping = false
+			_policy_resume_after_retirement = false
 			_notice.text = "Retirement held: "+str(receipt.get("reason",receipt.get("outcome","unknown")))
 			_record_renaissance_event("retirement-held",receipt)
 	elif not _authoring_queue.is_empty():
@@ -594,6 +636,10 @@ func _pump_renaissance_work() -> void:
 
 
 func _toggle_pause() -> void:
+	if _policy_resume_after_retirement and _owner != null and _owner._m5_retirement_pending:
+		_policy_resume_after_retirement = false
+		_notice.text = "Retirement will finish; the World will remain paused."
+		return
 	if _renaissance_busy():
 		_notice.text = "Complete the current owner operation before advancing time."
 		return
@@ -621,6 +667,9 @@ func _retire_world() -> bool:
 		_batch_selection.clear()
 		_retirement_pumping = false
 		_native_edit_pumping = false
+		_policy_resume_after_retirement = false
+		_representation_policy.reset()
+		_last_policy_frontier.clear()
 	return retired
 
 
@@ -648,6 +697,8 @@ func _export_renaissance_diagnostics() -> void:
 		"engine":Engine.get_version_info(),"platform":OS.get_name(),"display":_display_observation(),
 		"native_tick":_world.get_tick_index(),"complete_material_counts":_renaissance_census(status),
 		"m5":status,"events":_diagnostic_events,"component_inspection":_component_inspection,"scope":"Detached diagnostic observations; not a live save or physical owner acceptance"}
+	report["representation_policy"] = _representation_policy.status()
+	report["policy_enabled"] = {"route_after_cut":_auto_route_after_cut,"resting_retirement":_auto_retire_resting}
 	var path: String = "user://m5-renaissance-%d.json" % Time.get_unix_time_from_system()
 	var file: FileAccess = FileAccess.open(path,FileAccess.WRITE)
 	if file == null:
@@ -743,14 +794,18 @@ func _cut_renaissance_cell(screen: Vector2) -> void:
 			continue
 		var cell: int = local.y * int(shard.width) + local.x
 		var receipt: Dictionary = _owner.request_material_action(int(id),cell,"erase")
+		var geometry_ready: bool = false
 		_record_renaissance_event("coherent-cell-cut",{"id":int(id),"cell":cell,"receipt":receipt})
 		if receipt.get("ok",false):
 			var installed: Dictionary = _owner.synchronize_population(false)
+			geometry_ready = bool(installed.get("accepted",false))
 			_notice.text = "Cut committed; route any disconnected component." if installed.get("accepted",false) else "Changed geometry remains held."
 		else:
 			_notice.text = "Cut refused: " + str(receipt.get("reason",receipt.get("outcome","unknown")))
 		_selected = int(id)
 		_present()
+		if geometry_ready and _auto_route_after_cut:
+			_policy_route_after_cut(int(id))
 		return
 
 
@@ -844,6 +899,71 @@ func _split_selected() -> void:
 	_hold_renaissance_sources()
 	_notice.text = "Removed %d structural cells. Choose a destination for each detached component." % erased
 	_present()
+	if erased > 0 and _auto_route_after_cut:
+		_policy_route_after_cut(id)
+
+
+func _policy_route_after_cut(id: int) -> Dictionary:
+	if not _auto_route_after_cut or _renaissance_busy():
+		return {"accepted":false,"reason":"experimental_routing_disabled_or_busy"}
+	_selected = id
+	_batch_selection.clear()
+	var inspected: Dictionary = _inspect_renaissance_component()
+	var decision: Dictionary = RepresentationPolicy.route(inspected)
+	_record_renaissance_event("policy-route-candidate",decision)
+	if not decision.get("accepted",false):
+		_notice.text = "Component retained: "+str(decision.get("reason","no_supported_candidate"))
+		return {"accepted":false,"policy":decision,"reason":decision.get("reason","no_supported_candidate")}
+	var queued: Dictionary = _queue_renaissance_route(str(decision.destination)=="compact")
+	return {"accepted":bool(queued.get("accepted",false)),"policy":decision,"queued":queued}
+
+
+func _set_renaissance_rest_policy(enabled: bool) -> void:
+	_auto_retire_resting = enabled
+	_representation_policy.reset()
+	_last_policy_frontier.clear()
+	if not enabled:
+		_policy_resume_after_retirement = false
+	# Observe only at the next successfully completed interval. Enabling while
+	# paused grants no residence/rest history and starts no transition.
+
+
+func _observe_renaissance_policy() -> Dictionary:
+	if not _auto_retire_resting or _renaissance_busy():
+		return {"accepted":false,"reason":"experimental_retirement_disabled_or_busy"}
+	var started: int = Time.get_ticks_usec()
+	var frontier: Dictionary = _owner._m5_operation("compact_frontier",null)
+	var observed: Dictionary = _representation_policy.observe(frontier)
+	_last_policy_frontier = frontier.duplicate(true)
+	_last_policy_usec = Time.get_ticks_usec()-started
+	if not observed.get("accepted",false):
+		_notice.text = "Resting policy retained all fragments: "+str(frontier.get("reason",observed.get("reason","unavailable")))
+		return observed
+	var candidate: Dictionary = observed.get("candidate",{})
+	if candidate.is_empty():
+		return observed
+	# There is no await or solver operation between this completed observation
+	# and the existing owner's fresh native reservation/resource verification.
+	var receipt: Dictionary = _owner.request_m5_micro_retirement(int(candidate.slot),"Prepared")
+	_representation_policy.record_attempt(candidate,receipt)
+	_record_renaissance_event("policy-rest-preparation",{"candidate":candidate,"receipt":receipt})
+	observed["preparation"] = receipt
+	if receipt.get("accepted",false):
+		_policy_resume_after_retirement = not _paused
+		_pause_renaissance_edit()
+		_retirement_pumping = true
+		_notice.text = "Resting fragment passed owner preparation; material and resource retirement are pending."
+	else:
+		_notice.text = "Resting fragment retained: "+str(receipt.get("reason",receipt.get("outcome","unsupported")))
+	return observed
+
+
+func _step(commands: Array[Dictionary] = []) -> bool:
+	if not super._step(commands):
+		return false
+	if _auto_retire_resting:
+		_observe_renaissance_policy()
+	return true
 
 
 func _pulse_selected() -> void:

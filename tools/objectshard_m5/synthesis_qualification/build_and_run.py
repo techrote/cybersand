@@ -50,6 +50,9 @@ from reduce_cut_geometry_boundaries import reduce_report as reduce_cut_geometry_
 from reduce_destruction_tools import reduce_report as reduce_destruction_tools, adverse as destruction_tools_adverse
 from reduce_native_authoring import reduce_report as reduce_native_authoring, adverse as native_authoring_adverse
 from reduce_matched_contacts import reduce_report as reduce_matched_contacts, adverse as matched_contacts_adverse
+from reduce_representation_policy import reduce_report as reduce_representation_policy, adverse as representation_policy_adverse
+from reduce_brick_crumble import reduce_report as reduce_brick_crumble, adverse as brick_crumble_adverse
+from reduce_original_input_refusal import reduce_report as reduce_original_input_refusal, adverse as original_input_refusal_adverse
 from reduce_native_foundation import expected_cases as foundation_cases, reduce_log as reduce_foundation, adverse as foundation_adverse
 from qualify_accepted_foundation import run as run_accepted_foundation
 from common_register import annotate_partial
@@ -406,6 +409,15 @@ def engine(args):
             elif marker=="M5_RENAISSANCE_MATCHED_CONTACTS_RESULT":
                 reduction=reduce_matched_contacts(report)
                 reduction["adverse_controls"]=matched_contacts_adverse(report)
+            elif marker=="M5_RENAISSANCE_POLICY_RESULT":
+                reduction=reduce_representation_policy(report)
+                reduction["adverse_controls"]=representation_policy_adverse(report)
+            elif marker=="M5_RENAISSANCE_CRUMBLE_RESULT":
+                reduction=reduce_brick_crumble(report)
+                reduction["adverse_controls"]=brick_crumble_adverse(report)
+            elif marker=="M5_RENAISSANCE_ORIGINAL_INPUT_REFUSAL":
+                reduction=reduce_original_input_refusal(report)
+                reduction["adverse_controls"]=original_input_refusal_adverse(report)
             elif marker=="M5_MICRO_FOREIGN_RESET_RESULT":
                 reduction=reduce_micro_foreign_reset(report)
             elif marker=="M5_PARTIAL_NATIVE_CREDIT_RESULT":
