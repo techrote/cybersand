@@ -87,14 +87,14 @@ jobs:
           PYTHONPATH=tools/objectshard_m5/synthesis_qualification python3 -c 'import common_register as r; assert len(r.register()["cases"])==405'
       - name: Build actual combined native extension with supplemental M5 custody
         env:
-          TARGET_PLATFORM: @@ matrix.target }}
-          GODOT_CPP_ROOT: @@ runner.temp }}/godot-cpp
-          SCONS_PYTHON: @@ runner.temp }}/scons/bin/python
+          TARGET_PLATFORM: ${{ matrix.target }}
+          GODOT_CPP_ROOT: ${{ runner.temp }}/godot-cpp
+          SCONS_PYTHON: ${{ runner.temp }}/scons/bin/python
           SCONS_JOBS: '2'
           CYBERSAND_REAL_CXX: /usr/bin/g++-13
           LINUX_CXX: /usr/bin/g++-13
-          LLVM_MINGW_ROOT: @@ runner.temp }}/llvm-mingw
-          WINDOWS_CXX: @@ runner.temp }}/llvm-mingw/bin/x86_64-w64-mingw32-g++
+          LLVM_MINGW_ROOT: ${{ runner.temp }}/llvm-mingw
+          WINDOWS_CXX: ${{ runner.temp }}/llvm-mingw/bin/x86_64-w64-mingw32-g++
         shell: bash
         run: |
           set -euo pipefail
@@ -105,7 +105,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: cumulative-r5-material-native-@@ matrix.target }}-@@ github.run_id }}-@@ github.run_attempt }}
+          name: cumulative-r5-material-native-${{ matrix.target }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: build/rapier-production-native/
           if-no-files-found: error
           retention-days: 90
