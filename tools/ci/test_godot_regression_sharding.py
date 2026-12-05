@@ -1222,7 +1222,7 @@ class Life011ReadbackTests(unittest.TestCase):
         self.assertGreater(kwargs["timeout"], 0)
         self.assertLessEqual(kwargs["timeout"], subject.execution_policy.watchdog_seconds("operation_seconds"))
         result = dict(self.contract.required_values, source_revision=self.source, rig="acrobat")
-        result["adverse_controls"] = [{"name": str(i), "rejected_for": "controlled"} for i in range(43)]
+        result["adverse_controls"] = [{"name": str(i), "rejected_for": "controlled"} for i in range(44)]
         for field, argument in (("process_sha256", "--process-json"), ("log_sha256", "--log"),
                                 ("result_sha256", "--result")):
             result[field] = subject.sha256(Path(command[command.index(argument) + 1]))

@@ -25,6 +25,12 @@ inline bool workbench_same_authoring_physics(const cybersand::WorldConfig& sourc
     // Compare those configurable lanes, never object padding or raw struct bytes.
     return source.worker_threads == target.worker_threads &&
         source.pressure_gas_compartment_capacity == target.pressure_gas_compartment_capacity &&
+        source.pressure_gas_cadence == target.pressure_gas_cadence &&
+        source.pressure_gas_atmosphere_recheck == target.pressure_gas_atmosphere_recheck &&
+        source.pressure_gas_atmosphere_cells == target.pressure_gas_atmosphere_cells &&
+        source.pressure_bulk_transport == target.pressure_bulk_transport &&
+        source.pressure_bulk_ballistic_pour == target.pressure_bulk_ballistic_pour &&
+        source.pressure_bulk_inertia == target.pressure_bulk_inertia &&
         source.workbench_parallel_pressure_heads == target.workbench_parallel_pressure_heads &&
         source.maximum_chunk_count == target.maximum_chunk_count &&
         source.active_chunk_capacity == target.active_chunk_capacity &&

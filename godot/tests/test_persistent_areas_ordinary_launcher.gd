@@ -1,8 +1,8 @@
 extends SceneTree
 
-# Ordinary opt-in isolation regression. Enter through the actual launcher's
-# --workbench route, then require an acknowledged native installation and real
-# material progression. The launcher's early READY print is not acceptance.
+# Ordinary-host opt-in isolation regression. The actual --workbench route
+# selects the owner-approved PF bulk profile, then must acknowledge a native
+# installation and real material progression. Early READY is not acceptance.
 const Setup = preload("res://scripts/workbench_setup.gd")
 const Contract = preload("res://scripts/microscenario_contract.gd")
 var host: Control
@@ -92,15 +92,32 @@ func exercise() -> void:
 	check(str(receipt.get("receipt_hash","")).length()==64 and int(receipt.get("session_generation",0))>0,
 		"native preparation has a real applied-run receipt and positive generation")
 	var defaults: Dictionary = ClassDB.class_call_static(&"CyberNativeCellWorld",&"gameplay_water_options")
-	for key: String in defaults:
-		check(host.workbench_water_options.has(key) and host.workbench_water_options[key]==defaults[key],
-			"ordinary Main preserves accepted gameplay Water option "+key)
+	check(bool(defaults.get("workbench_wave_flow",false)),
+		"gameplay Water defaults remain Wave outside the explicit owner launch")
+	# This fixture supplies the real --workbench argument. Its owner-approved
+	# launch profile is PF bulk; the unflagged launcher entry and Wave tuning
+	# remain exercised by test_workbench_wave.gd through actual Main ownership.
+	var launch_options: Dictionary = defaults.duplicate(true)
+	launch_options.merge({"workbench_wave_flow":false,"workbench_ballistic":true,
+		"pressure_bulk_transport":true,"pressure_bulk_ballistic_pour":8,"pressure_bulk_inertia":true},true)
+	for key: String in launch_options:
+		check(host.workbench_water_options.has(key) and host.workbench_water_options[key]==launch_options[key],
+			"explicit owner launch preserves its selected Water option "+key)
 	var wave: Dictionary = host.tower_context.get("wave_flow",{})
-	check(bool(defaults.get("workbench_wave_flow",false)) and bool(wave.get("enabled",false)),
-		"actual ordinary native World retains accepted Wave gameplay Water")
-	check(int(wave.get("substeps",-1))==int(defaults.get("workbench_wave_substeps",-2)) \
-		and int(wave.get("parameters",{}).get("gain",-1))==int(defaults.get("workbench_wave_gain",-2)),
-		"native Wave readback matches accepted gameplay substeps and gain")
+	var construction: Dictionary = wave.get("construction_options",{})
+	var water: Dictionary = {}
+	for row: Dictionary in host.tower_context.get("liquid_solver_policy",{}).get("assignments",[]):
+		if int(row.get("material",-1))==Setup.WATER: water = row
+	check(water.get("applied_family","")=="pressure_flow_v1" and water.get("applied_variant","")=="cached_dormant",
+		"actual owner-launched native World applies PressureFlow cached_dormant Water")
+	check(wave.has("enabled") and not bool(wave.enabled),"owner PressureFlow launch has no native Wave overlay")
+	for key: String in ["pressure_bulk_transport","pressure_bulk_ballistic_pour","pressure_bulk_inertia","workbench_ballistic"]:
+		check(construction.has(key) and construction[key]==launch_options[key],
+			"actual native owner launch applies "+key)
+	check(int(construction.get("pressure_gas_cadence",-1))==1 and int(construction.get("pressure_gas_atmosphere_recheck",-1))==0,
+		"owner launch does not enable approximate Fast PF gas")
+	check(int(wave.get("spill",{}).get("parcels_capacity",0))==32768,
+		"owner native Ballistic Water pool has the selected 32768 parcel capacity")
 	check(not bench._roster.disabled and not bench._model.disabled and not bench._instances.disabled \
 		and not bench._response.disabled and not bench._stream.disabled and not bench._fire.disabled,
 		"ordinary actor, source, response and thruster controls remain enabled")
@@ -162,6 +179,8 @@ func exercise() -> void:
 		"definition_sha256":checked.hash,"constructor_receipt_sha256":receipt.receipt_hash,
 		"completed_native_ticks":after_tick-before_tick,"tick_before":before_tick,"tick_after":after_tick,
 		"extent":[host.world_extent.x,host.world_extent.y],"gameplay_options":defaults,
+		"launch_options":launch_options,"native_water_assignment":water,"native_construction_options":construction,
+		"ballistic_capacity":int(wave.get("spill",{}).get("parcels_capacity",0)),
 		"wave_enabled":bool(wave.get("enabled",false)),"paint_erase_native_readback":painted and erased},true)
 	if DisplayServer.get_name()!="headless" and not output.is_empty():
 		DirAccess.make_dir_recursive_absolute(output)

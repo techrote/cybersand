@@ -7,6 +7,10 @@ const Contract = preload("res://scripts/microscenario_contract.gd")
 const Host = preload("res://scripts/microscenario_host.gd")
 const Runner = preload("res://tests/lcb_scenario_runner.gd")
 const PATH: String = "res://tests/fixtures/lcb/lcb.dam.water.freemass.reference.v1.json"
+# Immutable native-only schema fixture from accepted main 7b991938a2b66e3d82e062873eac654eada02282.
+# This historical declaration is test data, never the current runtime manifest.
+const NATIVE_ONLY_MANIFEST_PATH: String = "res://tests/fixtures/liquid_host_native_only_manifest.json"
+const NATIVE_ONLY_MANIFEST_GIT_SHA256: String = "d042a3b60ff0b70d37ec27c3456eb499db0b2518738e23cbba2010d28ad2da4e"
 var assertions: int = 0
 var failures: int = 0
 
@@ -138,11 +142,14 @@ func run() -> void:
 		and listed.resource_script_observations[0].status == "observed"
 		and listed.resource_script_observations[0].matches_declared_git_text,
 		"a declared current script has its actual bounded file hash")
-	# Authenticated #800 historical data fixture, independent of today's selected
-	# publication schema. It is not a claim about this process's native runtime.
-	# Donor485cb89e7e50bdddb7681abfc6b271ed430cfc84, original Git blob
-	# d826897c9067d8ae5e38477af73715b2e06cab56.
-	var native_only: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/wb800_native_only_runtime_provenance.json"))
+	var native_only_text: String = FileAccess.get_file_as_string(NATIVE_ONLY_MANIFEST_PATH)
+	var native_only_pinned: bool = native_only_text.replace("\r\n","\n").sha256_text() == NATIVE_ONLY_MANIFEST_GIT_SHA256
+	expect(native_only_pinned,"historical native-only fixture retains its exact accepted-main Git blob identity")
+	if not native_only_pinned: finish();return
+	var native_only_value: Variant = JSON.parse_string(native_only_text)
+	expect(native_only_value is Dictionary,"historical native-only fixture is a complete manifest object")
+	if not native_only_value is Dictionary: finish();return
+	var native_only: Dictionary = native_only_value
 	var absent: Dictionary = Evidence.resource_script_observations(native_only)
 	expect(absent.script_status == "not_declared_native_only" and absent.resource_script_observations.is_empty(),
 		"known internally source-bound native-only publication declares no script-file identity")

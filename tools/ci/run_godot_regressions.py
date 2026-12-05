@@ -653,9 +653,9 @@ LIFE011_READBACK = ReadbackContract(
      ("fresh_observation_admissions", 8), ("unsupported_oil_refusals", 8),
      ("inertial_radius_refusals", 3), ("waits", 75),
      ("graphical_qualification", False), ("physical_device_qualification", False)),
-    # Original 37 controls plus exact envelope length and five new-liquid
-    # assignment substitutions; every original control remains mandatory.
-    (("adverse_controls", 43),), arguments=("--platform", "{platform}"),
+    # Original 37 controls plus exact envelope length, five new-liquid
+    # assignment substitutions and the stale PressureFlow repair-budget control.
+    (("adverse_controls", 44),), arguments=("--platform", "{platform}"),
     source_inputs=("godot/tests/play_life011_solver_case.gd",
                    "godot/scripts/liquid_comparison_panel.gd",
                    "godot/tests/test_play_life011_{rig}.gd",
