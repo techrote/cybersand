@@ -11,6 +11,8 @@ import hashlib
 import json
 import math
 import os
+import re
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -27,12 +29,58 @@ EXTRA_INPUTS = {
     "tools/ci/run_persistent_area_travel_benchmark.py",
     "tools/ci/benchmark_persistent_area_travel.gd",
 }
+# Exact six tracked PNG assets that receive first-import metadata on a
+# fresh checkout. Only the focused expedition campaign seals those outputs.
+EXPEDITION_IMPORT_ASSETS = {
+    "godot/data/strata2/imports/alpha-cutout.png",
+    "godot/data/strata2/imports/left-half-mask.png",
+    "godot/data/strata2/reference-imports/asteroid-service-gallery.mask.png",
+    "godot/data/strata2/reference-imports/asteroid-service-gallery.png",
+    "godot/data/strata2/reference-imports/rocket-hangar-frame.mask.png",
+    "godot/data/strata2/reference-imports/rocket-hangar-frame.png",
+}
+SEALED_EXPEDITION_IMPORTS: dict[str, str] = {}
 _donor_source_identity = donor.source_identity
+
+
+def seal_expedition_imports(project: Path, initial_identity: dict) -> dict[str, str]:
+    root = project.parent
+    observed = _donor_source_identity(project)
+    generated = {}
+    if initial_identity.get("local_delta"):
+        raise RuntimeError("Import sealing requires a clean initial checkout")
+    for line in observed["local_delta"]:
+        if not line.startswith("?? ") or not line.endswith(".png.import"):
+            raise RuntimeError("Unexpected post-import source change: " + line)
+        relative = line[3:]
+        asset = relative[:-len(".import")]
+        if asset not in EXPEDITION_IMPORT_ASSETS:
+            raise RuntimeError("Unexpected generated import descriptor: " + relative)
+        source, descriptor = root / asset, root / relative
+        if source.is_symlink() or descriptor.is_symlink() or not source.is_file() or not descriptor.is_file():
+            raise RuntimeError("Generated importer identity is not a regular file")
+        committed = subprocess.check_output(["git", "show", "HEAD:" + asset], cwd=root)
+        if source.read_bytes() != committed:
+            raise RuntimeError("Importer source differs from the exact tracked PNG: " + asset)
+        content = descriptor.read_text(encoding="utf-8")
+        expected_source = "res://" + asset.removeprefix("godot/")
+        if (re.findall(r'^source_file="([^"]+)"$', content, re.MULTILINE) != [expected_source]
+                or re.findall(r'^importer="([^"]+)"$', content, re.MULTILINE) != ["texture"]
+                or re.findall(r'^type="([^"]+)"$', content, re.MULTILINE) != ["CompressedTexture2D"]):
+            raise RuntimeError("Generated import descriptor does not bind expected texture: " + relative)
+        outputs = re.findall(r'"res://\.godot/imported/([^"]+\.ctex)"', content)
+        if not outputs or any("/" in name or "\\" in name or not name.startswith(source.name + "-")
+                              or not (project / ".godot/imported" / name).is_file() for name in outputs):
+            raise RuntimeError("Generated descriptor lacks its actual bounded texture output: " + relative)
+        generated[relative] = hashlib.sha256(descriptor.read_bytes()).hexdigest()
+    if set(generated) != {asset + ".import" for asset in EXPEDITION_IMPORT_ASSETS}:
+        raise RuntimeError("Unexpected set of generated import descriptors")
+    return generated
 
 
 def source_identity(project: Path) -> dict:
     value = _donor_source_identity(project)
-    paths = EXTRA_INPUTS | {path.relative_to(project.parent).as_posix()
+    paths = EXTRA_INPUTS | EXPEDITION_IMPORT_ASSETS | {path.relative_to(project.parent).as_posix()
         for path in project.rglob("*.gdextension") if ".godot" not in path.parts}
     for relative in sorted(paths):
         path = project.parent / relative
@@ -40,6 +88,17 @@ def source_identity(project: Path) -> dict:
             value["missing_source_inputs"].append(relative)
         else:
             value["source_inputs_sha256"][relative] = hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+    if SEALED_EXPEDITION_IMPORTS:
+        # Revalidate all sealed outputs, including disappearance. All other
+        # dirty paths remain failures under the original custody comparator.
+        for relative, expected in SEALED_EXPEDITION_IMPORTS.items():
+            entry = "?? " + relative
+            path = project.parent / relative
+            if (entry in value["local_delta"] and path.is_file() and not path.is_symlink()
+                    and hashlib.sha256(path.read_bytes()).hexdigest() == expected):
+                value["local_delta"].remove(entry)
+            else:
+                value["local_delta"].append("Generated import custody changed: " + relative)
     return value
 
 
@@ -122,6 +181,17 @@ class Campaign(donor.Campaign):
         try:
             self.run("import", [str(self.engine), "--headless", "--path", str(self.project),
                                   "--editor", "--import", "--quit"], timeout=240)
+            # The original failure proved the six generated descriptors were
+            # the only dirty paths. Preserve and freeze these engine outputs.
+            SEALED_EXPEDITION_IMPORTS.update(seal_expedition_imports(self.project, self.identity))
+            self.report["sealed_generated_imports_sha256"] = dict(SEALED_EXPEDITION_IMPORTS)
+            sealed_dir = self.output / "sealed-import-descriptors"
+            sealed_dir.mkdir()
+            for relative in SEALED_EXPEDITION_IMPORTS:
+                destination = sealed_dir / relative
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(self.project.parent / relative, destination)
+            donor.write(self.output / "sealed-generated-imports.json", SEALED_EXPEDITION_IMPORTS)
             if not self.record_custody("after-import"):
                 raise RuntimeError("Source or executed binary changed during import")
             self.run("expedition-clock", self.command("test_persistent_area_clock.gd"),
@@ -145,7 +215,7 @@ class Campaign(donor.Campaign):
             self.report["files_sha256"] = {
                 p.relative_to(self.output).as_posix(): donor.sha(p)
                 for p in sorted(self.output.rglob("*")) if p.is_file()
-                and (p.suffix in {".json", ".log", ".png", ".cypm", ".cypa"} and p.name != "qualification.json")}
+                and (p.suffix in {".json", ".log", ".png", ".cypm", ".cypa", ".import"} and p.name != "qualification.json")}
             donor.write(self.output / "qualification.json", self.report)
         return self.report
 
@@ -183,12 +253,23 @@ class Campaign(donor.Campaign):
                              and p.suffix in {".cypm", ".cypa"}]
             if not any(p["name"] == "current.cypm" for p in profile_files):
                 raise RuntimeError("No current durable expedition manifest")
+            # Preserve original writer bytes before independent reopening can
+            # retire older immutable generations.
+            frozen = folder / ("frozen-" + mode)
+            frozen.mkdir()
+            for item in profile_files:
+                source = folder / "profile" / item["name"]
+                target = frozen / item["name"]
+                shutil.copy2(source, target)
+                if target.stat().st_size != item["bytes"] or donor.sha(target) != item["sha256"]:
+                    raise RuntimeError("Frozen original checkpoint bytes changed during readback")
             predictions = receipt.get("evidence", {}).get("metrics", {}).get("prefetch_records", [])
             proof[mode] = {"pid": row["pid"], "assertions": row["completion"]["checks"],
                            "whole_process_peak_rss_bytes": row["os_peak_rss_bytes"],
                            "whole_process_cpu_seconds": row["sampled_cpu_seconds"],
                            "profile_disk_bytes": sum(p["bytes"] for p in profile_files),
                            "profile_files": profile_files,
+                           "frozen_profile": str(frozen.relative_to(self.output)),
                            "arrivals": {tier: statistics([record for record in arrivals if record.get("residency") == tier])
                                         for tier in ("HOT", "WARM", "COLD")},
                            "arrival_count": len(arrivals),
