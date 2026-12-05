@@ -6,6 +6,7 @@ extends RefCounted
 const Setup = preload("res://scripts/workbench_setup.gd")
 const EXTENT := Vector2i(512,512)
 const IDS := ["a","b","c"]
+const EXTRA_IDS := ["d","e","f","g"]
 const AREAS := [
 	{"id":"a","letter":"A","label":"Industrial fire",
 		"help":"Watch the timber and Oil burn. Erase part of the timber or paint a firebreak, visit another area, then return to its retained fire and smoke.",
@@ -18,15 +19,38 @@ const AREAS := [
 		"landmark":[252,312],"empty_edit":[58,390],"paint_edit":[400,472]},
 ]
 
+const EXTRA_AREAS := [
+	{"id":"d","letter":"D","label":"Mountain quarry",
+		"help":"Excavate the layered quarry benches; remove the timber support or release the sand hopper. Revisit the same excavated rock.",
+		"landmark":[260,326],"empty_edit":[260,326],"paint_edit":[448,472]},
+	{"id":"e","letter":"E","label":"Forest valley",
+		"help":"The sheltered valley has wet terraces, seed beds, native plants and a timber bridge. Alter the irrigation gate and observe actual native progression.",
+		"landmark":[240,340],"empty_edit":[240,340],"paint_edit":[400,472]},
+	{"id":"f","letter":"F","label":"Coastal settlement",
+		"help":"A sea basin, breakwater, houses and a dock. Cut the wooden flood barrier and revisit the resulting water distribution.",
+		"landmark":[248,388],"empty_edit":[248,388],"paint_edit":[440,472]},
+	{"id":"g","letter":"G","label":"Chemical laboratory",
+		"help":"Three glass-lined experimental bays contain Acid, Salt and Ice/Lava. Break a marked partition or observe the native thermal and chemical rules.",
+		"landmark":[248,350],"empty_edit":[248,350],"paint_edit":[480,450]},
+]
+
+
+static func areas_for(ids: Array = IDS) -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for id: String in ids:
+		var area := description(id)
+		if not area.is_empty(): result.append(area)
+	return result
+
 
 static func description(area_id: String) -> Dictionary:
-	for area: Dictionary in AREAS:
+	for area: Dictionary in AREAS + EXTRA_AREAS:
 		if area.id == area_id: return area.duplicate(true)
 	return {}
 
 
 static func create(area_id: String, policy: PackedInt32Array) -> Dictionary:
-	if not area_id in IDS: return {}
+	if not area_id in IDS and not area_id in EXTRA_IDS: return {}
 	var authored := Setup.fresh(policy,EXTENT)
 	authored.brush = 6
 	var edits: Array = authored.edits
@@ -45,6 +69,18 @@ static func create(area_id: String, policy: PackedInt32Array) -> Dictionary:
 		"c":
 			_gallery(edits)
 			authored.material = Setup.SAND
+		"d":
+			_quarry(edits)
+			authored.material = Setup.STONE
+		"e":
+			_forest(edits)
+			authored.material = Setup.SEED
+		"f":
+			_coast(edits)
+			authored.material = Setup.WATER
+		"g":
+			_laboratory(edits)
+			authored.material = Setup.ACID
 	return authored
 
 
@@ -126,6 +162,78 @@ static func _gallery(edits: Array) -> void:
 	_box(edits,376,204,424,252,Setup.DUST)
 	_box(edits,48,264,176,272,Setup.METAL)
 	_box(edits,336,264,464,272,Setup.METAL)
+
+
+static func _quarry(edits: Array) -> void:
+	# Native stone benches and a suspended sand pocket, not cosmetic meshes.
+	for i: int in range(6):
+		var y := 226 + i * 40
+		_box(edits,16,y,112+i*22,y+40,Setup.STONE)
+		_box(edits,400-i*16,y,496,y+40,Setup.STONE)
+		_box(edits,112+i*22,y,126+i*22,y+10,Setup.METAL)
+	_box(edits,220,124,300,190,Setup.SAND)
+	_box(edits,212,116,220,216,Setup.METAL)
+	_box(edits,300,116,308,216,Setup.METAL)
+	_box(edits,220,208,300,216,Setup.WOOD)
+	_box(edits,248,310,272,342,Setup.WOOD)
+	_box(edits,208,342,304,350,Setup.METAL)
+	_box(edits,224,438,320,488,Setup.SAND)
+
+
+static func _forest(edits: Array) -> void:
+	# Sheltered terraces, live material seed beds and a creek.
+	for i: int in range(5):
+		var y := 366+i*24
+		_box(edits,16,y,106+i*14,y+24,Setup.STONE)
+		_box(edits,406-i*14,y,496,y+24,Setup.STONE)
+		_box(edits,24,y-10,100+i*14,y,Setup.SAND)
+		_box(edits,412-i*14,y-10,488,y,Setup.SAND)
+		for j: int in range(4):
+			_box(edits,32+j*17,y-13,35+j*17,y-10,Setup.SEED)
+			_box(edits,428+j*15-i*8,y-15,433+j*15-i*8,y-10,Setup.PLANT)
+	_box(edits,188,420,324,488,Setup.WATER)
+	_box(edits,180,408,188,488,Setup.STONE)
+	_box(edits,324,408,332,488,Setup.STONE)
+	_box(edits,180,336,332,344,Setup.WOOD)
+	_box(edits,180,344,192,408,Setup.WOOD)
+	_box(edits,320,344,332,408,Setup.WOOD)
+	_box(edits,62,310,84,346,Setup.WOOD)
+	_box(edits,38,288,108,312,Setup.PLANT)
+	_box(edits,420,286,442,346,Setup.WOOD)
+	_box(edits,396,262,466,290,Setup.PLANT)
+
+
+static func _coast(edits: Array) -> void:
+	_box(edits,16,350,240,488,Setup.WATER)
+	_box(edits,240,340,256,376,Setup.STONE)
+	_box(edits,240,376,256,408,Setup.WOOD)
+	_box(edits,240,408,256,488,Setup.STONE)
+	_box(edits,16,332,192,342,Setup.WOOD)
+	for x: int in [40,100,160]:
+		_box(edits,x,342,x+8,488,Setup.WOOD)
+	_box(edits,304,440,496,488,Setup.SAND)
+	for x: int in [300,402]:
+		_box(edits,x,366,x+8,440,Setup.WOOD)
+		_box(edits,x+72,366,x+80,440,Setup.WOOD)
+		_box(edits,x,358,x+80,366,Setup.METAL)
+		_box(edits,x+28,386,x+50,410,Setup.GLASS)
+	_box(edits,448,216,472,354,Setup.STONE)
+	_box(edits,440,200,480,216,Setup.GLASS)
+
+
+static func _laboratory(edits: Array) -> void:
+	for x: int in [36,184,332]:
+		_box(edits,x,280,x+8,472,Setup.GLASS)
+		_box(edits,x+128,280,x+136,472,Setup.GLASS)
+		_box(edits,x,472,x+136,488,Setup.WALL)
+		_box(edits,x+8,272,x+128,280,Setup.METAL)
+	_box(edits,44,406,164,472,Setup.ACID)
+	_box(edits,192,418,312,472,Setup.WATER)
+	_box(edits,208,300,288,342,Setup.SALT)
+	_box(edits,192,346,312,354,Setup.WOOD)
+	_box(edits,340,416,460,472,Setup.LAVA)
+	_box(edits,368,300,432,344,Setup.ICE)
+	_box(edits,340,360,460,368,Setup.GLASS)
 
 
 static func _box(edits: Array, x0: int, y0: int, x1: int, y1: int, material: int) -> void:

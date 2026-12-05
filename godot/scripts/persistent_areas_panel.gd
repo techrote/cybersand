@@ -11,12 +11,17 @@ signal retry_requested
 signal recovery_requested
 signal cache_configuration_requested(configuration: Dictionary)
 signal prefetch_requested(area_id: String)
+signal prefetch_hovered(area_id: String)
+signal prefetch_unhovered(area_id: String)
 signal eviction_requested
 signal diagnostics_requested
 signal recoverable_save_requested
 signal recovery_exit_requested(destination: String, expected_revision: int)
 
 const Fixtures = preload("res://scripts/persistent_area_fixtures.gd")
+const Connectivity = preload("res://scripts/persistent_area_connectivity.gd")
+var area_specs: Array[Dictionary] = Fixtures.areas_for()
+var expedition := false
 const TICKS_PER_SECOND := 60
 const AHEAD_SECONDS := [5,30,120]
 var _area_buttons: Dictionary = {}
@@ -68,16 +73,20 @@ func _ready() -> void:
 	var travel := HFlowContainer.new()
 	travel.add_theme_constant_override("h_separation",6)
 	add_child(travel)
-	_identity.text = "PERSISTENT AREAS / experimental"
+	_identity.text = "EXPEDITION / experimental" if expedition else "PERSISTENT AREAS / experimental"
 	_identity.add_theme_font_size_override("font_size",15)
 	travel.add_child(_identity)
-	for area: Dictionary in Fixtures.AREAS:
+	for area: Dictionary in area_specs:
 		var area_id: String = area.id
 		var button := _button(travel,"%s · %s" % [area.letter,area.label],
 			func() -> void: travel_requested.emit(area_id))
 		button.name = "Travel_" + area_id
-		button.tooltip_text = area.help
-		button.mouse_entered.connect(func() -> void: prefetch_requested.emit(area_id))
+		button.tooltip_text = area.help + ("\nEditor exits: " + ", ".join(Connectivity.adjacent(area_id,true)) if expedition else "")
+		if expedition:
+			button.mouse_entered.connect(func() -> void: prefetch_hovered.emit(area_id))
+			button.mouse_exited.connect(func() -> void: prefetch_unhovered.emit(area_id))
+		else:
+			button.mouse_entered.connect(func() -> void: prefetch_requested.emit(area_id))
 		_area_buttons[area_id] = button
 	_button(travel,"Details / limits",_open_details)
 	_button(travel,"RAM cache…",_open_cache)
@@ -253,11 +262,11 @@ func _build_cache() -> void:
 	_button(actions,"Export diagnostics",func() -> void: diagnostics_requested.emit())
 	var preparation := HFlowContainer.new()
 	column.add_child(preparation)
-	for area: Dictionary in Fixtures.AREAS:
+	for area: Dictionary in area_specs:
 		_cache_prepare.add_item("%s · %s" % [area.letter,area.label])
 	preparation.add_child(_cache_prepare)
 	_button(preparation,"Prepare destination",func() -> void:
-		prefetch_requested.emit(str(Fixtures.AREAS[_cache_prepare.selected].id)))
+		prefetch_requested.emit(str(area_specs[_cache_prepare.selected].id)))
 	_cache_areas.bbcode_enabled = false
 	_cache_areas.fit_content = true
 	_cache_areas.scroll_active = false
@@ -274,7 +283,7 @@ func update_state(state: Dictionary) -> void:
 	var busy := bool(state.get("busy",false))
 	var ready := bool(state.get("ready",false))
 	var lifecycle := str(state.get("state","Loading"))
-	_identity.text = "PERSISTENT / %s" % ("%s · %s" % [area.letter,area.label] if not area.is_empty() else lifecycle)
+	_identity.text = "%s / %s" % ["EXPEDITION" if expedition else "PERSISTENT", ("%s · %s" % [area.letter,area.label] if not area.is_empty() else lifecycle)]
 	for id: String in _area_buttons:
 		_area_buttons[id].disabled = busy or not ready or id == area_id
 	_clock.text = "Game %.2f s · Area %.2f s · Debt %.2f s" % [
@@ -326,7 +335,7 @@ func _open_recovery_exit() -> void:
 func _refresh_details() -> void:
 	var state := _last_state
 	var lines := PackedStringArray([
-		"GEN-006 / persistent authored areas — optional experimental profile",
+		"GEN-006 / seven-area expedition — optional experimental profile" if expedition else "GEN-006 / persistent authored areas — optional experimental profile",
 		"",
 		"One 512 × 512 native area is active. The optional RAM cache retains admitted native Worlds. A hot return transfers an existing World; warm and cold returns reconstruct its validated native continuation. Remaining game-time debt stays visible.",
 		"",
@@ -344,7 +353,12 @@ func _refresh_details() -> void:
 		"Message: " + str(state.get("message","")),
 	])
 	var areas: Dictionary = state.get("areas",{})
-	for area: Dictionary in Fixtures.AREAS:
+	if expedition:
+		lines.append("Editor route overview (explicit travel, no cross-area flux):")
+		for area: Dictionary in area_specs:
+			lines.append("%s · %s → %s" % [area.letter,area.label,", ".join(Connectivity.adjacent(str(area.id),true))])
+		lines.append("")
+	for area: Dictionary in area_specs:
 		var record: Dictionary = areas.get(area.id,{})
 		lines.append("%s · %s: accounted %.2f s, debt %.2f s, %s" % [area.letter,area.label,
 			float(record.get("accounted_tick",0))/TICKS_PER_SECOND,
@@ -372,7 +386,7 @@ func _refresh_cache() -> void:
 	var reserved := int(accounting.get("reserved_bytes",cache.get("reserved_bytes",0)))
 	var counters: Dictionary = cache.get("counters",{})
 	_cache_summary.text = "\n".join(PackedStringArray([
-		"HOT %d · WARM %d · COLD %d" % [int(cache.get("hot_count",0)),int(cache.get("warm_count",0)),int(cache.get("cold_count",3))],
+		"HOT %d · WARM %d · COLD %d" % [int(cache.get("hot_count",0)),int(cache.get("warm_count",0)),int(cache.get("cold_count",area_specs.size()))],
 		"Cache lookups: %d HOT hits · %d WARM hits · %d COLD misses" % [int(counters.get("hot_hits",0)),int(counters.get("warm_hits",0)),int(counters.get("cold_misses",0))],
 		"Accounted %.2f MiB; preparation reserved %.2f MiB; publication %.2f / %.0f MiB." % [
 			float(retained)/1048576.0,float(reserved)/1048576.0,
@@ -385,7 +399,7 @@ func _refresh_cache() -> void:
 	]))
 	_cache_summary.tooltip_text = "Cache lookups count admitted tier selections, including Ahead/catch-up and operations later cancelled or refused; they are not successful arrival counts. Native capacity is the last observed owned-container estimate, excluding allocator and external host/renderer overhead. Encoded payload sizes count bytes, not all host allocations. Growth, preparation and essential publication reservations are admitted headroom; they are not measured resident memory."
 	var lines := PackedStringArray()
-	for area: Dictionary in Fixtures.AREAS:
+	for area: Dictionary in area_specs:
 		var record: Dictionary = state.get("areas",{}).get(area.id,{})
 		lines.append("%s · %s: %s\n  Behind game time %.2f s; %s" % [area.letter,area.label,
 			str(record.get("residency","COLD")),float(record.get("debt_ticks",0))/TICKS_PER_SECOND,
@@ -393,6 +407,13 @@ func _refresh_cache() -> void:
 	var saving: Dictionary = state.get("writeback",{})
 	lines.append("Background publication: "+str(saving.get("status","idle")))
 	lines.append("Destination preparation: "+str(state.get("prefetch",{}).get("message","idle")))
+	var decision: Dictionary = state.get("prediction_selection",{})
+	if bool(configuration.get("prefetch",false)) and not decision.is_empty():
+		lines.append("Automatic prediction: "+str(decision.get("summary","")))
+		if expedition:
+			lines.append("  Explicit preparation: %s; transient hover: %s" % [str(decision.get("explicit_intent","")),str(decision.get("hover_hint",""))])
+		for id: String in decision.get("skipped",{}):
+			lines.append("  %s: %s" % [id.to_upper(),str(decision.skipped[id])])
 	_cache_areas.text = "\n".join(lines)
 	var busy := bool(state.get("busy",false))
 	_cache_apply.disabled = busy

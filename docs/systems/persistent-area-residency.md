@@ -126,6 +126,26 @@ metadata ledger may be reinitialized after successful restoration, without clear
 
 ## Predictive preparation and game-time admission
 
+### World continuity successor 002 (Draft/HOLD source candidate)
+
+When optional prefetch is enabled, evaluate all ranked adjacent areas instead of blindly attempting
+only the first. Scalar ledger observations report residency, native reservation size and available
+admission capacity without copying WARM checkpoints, authoring envelopes or native receipts.
+Skip HOT entries with no debt, memory-blocked entries and recently refused/cancelled predictions.
+Weak adjacency/recent hints prefer building a missing owner to routine two-tick HOT maintenance;
+directional and explicit hints have priority. Manual intent remains exclusive until superseded,
+cancelled or another area is adopted. Camera history resets at adoption. Strong directional reversal
+can cancel obsolete private work, not an authoritative HOT slice. Existing cancellation, reservation,
+import, receipt, clock and durable ACK gates remain authoritative.
+
+The three-second retry cooldown is session-local scheduling, not game time. The cache panel and
+diagnostics expose the latest automatic choice and skip reasons; preparation records include priority
+and reason. No native law, time credit, profile/schema, capacity or ordinary default changes. Source
+regressions are added to the existing RAMCACHE cache test; platform qualification and matched travel
+measurements remain NOT RUN for this successor pending exact-head execution.
+
+### Existing preparation and accounting boundaries
+
 `persistent_area_connectivity.gd` declares the A/B/C graph, authored exit regions and directional priorities.
 Explicit destination intent has priority; camera approach/motion and recent/adjacent areas provide weaker signals.
 The metadata is not a square-grid residency assumption and does not pretend a persistent player actor exists.

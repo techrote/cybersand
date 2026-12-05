@@ -271,7 +271,7 @@ class Campaign:
                         peak, os_peak = max(peak, sampled[0]), max(os_peak, sampled[1])
                     used = cpu_seconds(process)
                     if used is not None: cpu = max(cpu, used)
-                    if label.startswith("workbench-"):
+                    if label.startswith(("workbench-", "world-continuity-expedition-")):
                         # Sample the real process near declared fixture phases.
                         # These elapsed/CPU/RSS observations are not native tick
                         # throughput and do not attribute the entire process to

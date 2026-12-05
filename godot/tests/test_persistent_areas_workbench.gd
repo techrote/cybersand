@@ -18,6 +18,7 @@ var failures: Array[String] = []
 var samples: Array[Dictionary] = []
 var captures: Array[String] = []
 var graphical := false
+var expedition := false
 var expected: Dictionary = {}
 var _initial_tick := 0
 var _initial_clock := 0
@@ -66,6 +67,7 @@ func operation_finished(label: String) -> bool:
 
 func run() -> void:
 	graphical = DisplayServer.get_name() != "headless"
+	expedition = "--persistent-expedition" in OS.get_cmdline_user_args()
 	phase("starting "+mode)
 	if not check(mode in ["write","reopen","crash","faults","exit_fault"],"known qualification mode"):
 		await _finish()
@@ -73,6 +75,13 @@ func run() -> void:
 	if not check(not output.is_empty(),"explicit evidence directory required"):
 		await _finish()
 		return
+	if expedition:
+		var isolated := false
+		for arg: String in OS.get_cmdline_user_args():
+			if arg.begins_with("--persistent-profile=") and arg.trim_prefix("--persistent-profile=")!="": isolated = true
+		if not check(isolated and (mode in ["write","reopen"] or (mode=="crash" and "--persistent-expedition-endurance" in OS.get_cmdline_user_args())),"expedition campaign requires an explicit isolated profile and supported mode"):
+			await _finish()
+			return
 	DirAccess.make_dir_recursive_absolute(output)
 	if "--persistent-require-graphics" in OS.get_cmdline_user_args() \
 		and not check(graphical,"graphical execution requires a real display"):
@@ -96,7 +105,7 @@ func run() -> void:
 		"persistent profile reaches a terminal startup state",180000):
 		await _finish()
 		return
-	if not check(controller.active_ready,"real native three-area bootstrap/restore: "+str(controller.message)):
+	if not check(controller.active_ready,"real native profile bootstrap/restore: "+str(controller.message)):
 		await _finish()
 		return
 	if not await until(settled,"native Workbench settled"):
@@ -104,8 +113,14 @@ func run() -> void:
 		return
 	check(host.paused,"qualification begins with the native area paused")
 	check(host.world_extent == Vector2i(512,512),"actual installed native extent is 512 by 512")
-	check(controller.manifest.areas.keys().size()==3 and controller.manifest.areas.has_all(["a","b","c"]),
-		"three independent durable native checkpoints exist")
+	var ids: Array = AreaClock.EXPEDITION_IDS if expedition else AreaClock.AREA_IDS
+	if not check(controller.manifest.areas.size()==ids.size() and controller.manifest.areas.has_all(ids)
+		and AreaClock.validate(controller.manifest.clock,ids).is_empty(),"exact profile independent durable native checkpoints exist"):
+		await _finish()
+		return
+	if expedition:
+		check(controller.manifest.profile_id==AreaClock.EXPEDITION_PROFILE_ID,"separate expedition profile identity")
+		check(controller.panel._area_buttons.size()==7,"all seven travel controls are exposed")
 	check(host.physical_actor_session == null or host.physical_actor_session.bodies().is_empty(),
 		"editor traveller owns no hidden retained actor")
 	check(not bool(host.tower_context.get("wave_flow",{}).get("enabled",false)),"actual profile uses supported Current Water rather than Wave")
@@ -121,6 +136,12 @@ func run() -> void:
 	phase("layout at 720p and 1080p")
 	await layout_checks()
 	await screenshot("initial-"+mode)
+	if expedition:
+		if mode=="write": await exercise_expedition_write()
+		elif mode=="crash": await exercise_expedition_crash()
+		else: await exercise_expedition_reopen()
+		await _finish()
+		return
 	match mode:
 		"write": await exercise_write()
 		"reopen": await exercise_reopen()
@@ -132,6 +153,141 @@ func run() -> void:
 
 func configure_host() -> void:
 	pass
+
+
+# The expedition path uses the actual Main, worker, owner and OS store. It
+# deliberately stays paused outside explicit native Ahead/catch-up requests.
+func expedition_config(changes: Dictionary) -> bool:
+	var configuration: Dictionary = controller._cache_configuration.duplicate(true)
+	configuration.merge(changes,true)
+	if not check(controller.request_cache_configuration(configuration),"expedition cache policy admitted"): return false
+	return await operation_finished("expedition cache policy acknowledged")
+
+
+func expedition_pay_debt(id: String) -> bool:
+	for attempt: int in range(16):
+		var debt := AreaClock.debt(controller.clock,id)
+		if debt==0: return true
+		if not check(debt>0 and controller.active_area==id,"valid debt interval on "+id): return false
+		var previous_game := int(controller.clock.game_ticks)
+		var previous_native := int(controller.clock.areas[id].native_ticks)
+		if not check(controller.request_catch_up(),"bounded expedition debt payment admitted"): return false
+		if not await operation_finished("expedition debt payment "+id): return false
+		var done := int(controller.clock.areas[id].native_ticks)-previous_native
+		if not check(done>0 and done<=debt and AreaClock.debt(controller.clock,id)==debt-done
+			and int(controller.clock.game_ticks)==previous_game,"only observed completed ticks reduce debt"): return false
+	return check(AreaClock.debt(controller.clock,id)==0,"bounded debt loop reaches frontier")
+
+
+func exercise_expedition_write() -> void:
+	if not check(controller.active_area=="a" and int(controller.clock.game_ticks)==0
+		and int(controller.manifest.revision)>=1,"fresh expedition begins with seven durable tick-zero starts"): return
+	if not await expedition_config({"enabled":true,"deferred":false,"prefetch":false,"background":false,
+		"budget_bytes":512*1024*1024}): return
+	# An actual private native preparation must cross the extended-area worker
+	# protocol, import its exact owner and be reused at the travel boundary.
+	if not await expedition_config({"prefetch":true}): return
+	if not check(controller.request_prefetch("g"),"expedition chemical-lab prediction admitted"): return
+	if not await until(func() -> bool:
+		return not controller._prefetch_busy and not controller._cache.entry("g").hot.is_empty(),
+		"extended-area destination becomes inactive HOT",90000): return
+	var prepared_handle := int(controller._cache.entry("g").hot.handle)
+	var deserializations := int(controller._io_metrics.native_deserializations)
+	if not await travel("g"): return
+	# The qualification-only inventory may legitimately let the newly active
+	# area's next prediction finish. Compare the completed travel interval,
+	# not a later global counter that includes unrelated preparations.
+	var arrival: Dictionary = controller.metrics.operation_records.back()
+	if not check(arrival.operation_id==controller.operation.operation_id and arrival.target_area=="g"
+		and int(controller._cache.entry("g").hot.handle)==prepared_handle
+		and int(arrival.io_before.native_deserializations)==deserializations
+		and int(arrival.io_after.native_deserializations)==deserializations
+		and bool(arrival.prefetch_hit),"extended-area arrival reuses actual privately prepared owner"): return
+	if not await expedition_config({"prefetch":false}): return
+	if not await travel("a"): return
+	check(int(controller.clock.game_ticks)==0,"zero-debt private preparation and travel add no time")
+	var initial_sources := {}
+	for id: String in AreaClock.EXPEDITION_IDS:
+		initial_sources[id] = str(controller.manifest.areas[id].authored_source_sha256)
+		if id!=controller.active_area and not await travel(id): return
+		var info := Fixtures.description(id)
+		var erased := Vector2i(info.empty_edit[0],info.empty_edit[1])
+		var painted := Vector2i(info.paint_edit[0],info.paint_edit[1])
+		if not check(await native_cell(erased)==Setup.WOOD,"authored wooden landmark is physically present: "+id): return
+		if not check(await native_cell(painted)!=Setup.WALL,"persistent marker changes a real cell: "+id): return
+		if not await edit_area(id): return
+		if not check(await native_cell(erased)==0,"explicit Empty edit survives durable paused capture: "+id): return
+		check(int(controller.clock.game_ticks)==0,"paused editing and travel do not invent elapsed time")
+	# Revisit after actual native evolution. A has fire and B has flowing water.
+	if not await travel("a"): return
+	var game_before := int(controller.clock.game_ticks)
+	if not check(controller.request_ahead(24),"expedition native Ahead admitted"): return
+	if not await operation_finished("expedition Ahead"): return
+	var completed := int(controller.clock.game_ticks)-game_before
+	if not check(completed>0 and completed<=24 and AreaClock.debt(controller.clock,"b")==completed
+		and AreaClock.debt(controller.clock,"g")==completed,"inactive debt reflects completed A ticks only"): return
+	if not await travel("b"): return
+	if not await expedition_pay_debt("b"): return
+	check(int(controller.clock.game_ticks)==game_before+completed,"Waterworks catch-up does not advance global time")
+	if not await verify_edits("b"): return
+	# Cancel before a safe boundary; a second travel must not supersede ownership.
+	var before_cancel := int(controller.clock.game_ticks)
+	if not check(controller.request_ahead(600),"cancellable expedition Ahead admitted"): return
+	check(not controller.request_travel("f"),"busy operation refuses superseding travel")
+	controller.request_cancel()
+	if not await operation_finished("cancelled expedition Ahead"): return
+	check(int(controller.clock.game_ticks)-before_cancel==int(controller.operation.completed_ticks)
+		and int(controller.operation.completed_ticks)<=600,"cancel accounts only the actual admitted completed prefix")
+	for id: String in ["c","d","e","f","g","a","b"]:
+		if id!=controller.active_area and not await travel(id): return
+		if not await expedition_pay_debt(id): return
+		if not await verify_edits(id): return
+		check(controller.manifest.areas[id].authored_source_sha256==initial_sources[id],
+			"retained original authored source is not regenerated: "+id)
+	if not await save_current("seven edited native frontiers durably saved"): return
+	# Real cache pressure: active World remains mandatory, inactive state must
+	# fall back to a durably restored native owner rather than an authored start.
+	if not await expedition_config({"budget_bytes":1024*1024}): return
+	var pressure: Dictionary = controller._cache.status(controller.clock)
+	if not check(pressure.over_budget and int(pressure.hot_count)==1,"tiny budget retains only mandatory active native owner"): return
+	if not await travel("f"): return
+	check(controller.operation.get("cache_budget_fallback",false),"budget exhaustion takes explicit durable cold fallback")
+	if not await verify_edits("f"): return
+	if not await expedition_config({"budget_bytes":512*1024*1024}): return
+	if not await save_current("final expedition checkpoint"): return
+	expected = {"version":1,"session_id":controller.manifest.session_id,"clock":controller.clock.duplicate(true),"areas":{}}
+	for id: String in AreaClock.EXPEDITION_IDS:
+		var record: Dictionary = controller.manifest.areas[id]
+		expected.areas[id] = {"physical_hash":record.physical_hash,"native_sha256":record.native_sha256,
+			"completed_tick":record.completed_tick,"authored_source_sha256":record.authored_source_sha256}
+	write_json(output.path_join("expected-expedition-reopen.json"),expected)
+	await screenshot("expedition-write-final")
+
+
+func exercise_expedition_crash() -> void:
+	check(false,"expedition crash requires the dedicated endurance fixture")
+
+
+func exercise_expedition_reopen() -> void:
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(output.path_join("expected-expedition-reopen.json")))
+	if not check(parsed is Dictionary and parsed.get("areas",{}).size()==7,"independent-process expedition expectation exists"): return
+	expected = parsed
+	if not check(controller.manifest.session_id==expected.session_id
+		and AreaClock.canonical(controller.clock)==AreaClock.canonical(expected.clock),"fresh process retains exact expedition identity and completed time"): return
+	for id: String in AreaClock.EXPEDITION_IDS:
+		var record: Dictionary = controller.manifest.areas[id]
+		if not check(record.native_sha256==expected.areas[id].native_sha256
+			and record.physical_hash==expected.areas[id].physical_hash,"validated durable native identity: "+id): return
+	for id: String in ["a","b","c","d","e","f","g","a"]:
+		if id!=controller.active_area and not await travel(id): return
+		if not await verify_edits(id): return
+		if not await save_current("reopened expedition "+id): return
+		check(controller.manifest.areas[id].physical_hash==expected.areas[id].physical_hash
+			and int(controller.clock.areas[id].native_ticks)==int(expected.areas[id].completed_tick),
+			"actual reopened native World retains exact zero-debt physical state: "+id)
+	check(AreaClock.canonical(controller.clock)==AreaClock.canonical(expected.clock),
+		"repeated expedition reopen visits add no unsimulated time")
+	await screenshot("expedition-reopen-final")
 
 
 func exercise_write() -> void:
@@ -435,7 +591,24 @@ func travel(id: String) -> bool:
 	else:
 		if not check(controller.request_travel(id),"travel request to "+id): return false
 	if not await operation_finished("native travel to "+id): return false
-	check(controller.active_area==id and host.world_extent==Vector2i(512,512),"actual acknowledged selected area "+id)
+	if not check(controller.active_area==id and host.world_extent==Vector2i(512,512),"actual acknowledged selected area "+id): return false
+	if expedition and graphical:
+		# Observe a real post-ack framebuffer before disk inventory. This is
+		# an upper bound on first presentation, not an assertion that the
+		# destination had not already appeared during strict publication.
+		var terminal: Dictionary = controller.metrics.operation_records.back()
+		await RenderingServer.frame_post_draw
+		var observed_usec := Time.get_ticks_usec()
+		var frame := root.get_texture().get_image()
+		if not check(frame != null and not frame.is_empty(),"post-ack expedition framebuffer exists"): return false
+		var sample := {"kind":"travel_post_ack_frame","area_id":id,"process_id":OS.get_process_id(),
+			"operation_id":terminal.operation_id,"render_world_generation":int(host.latest_snapshot.render_world_generation),
+			"snapshot_serial":int(host.latest_snapshot.serial),"travel_started_usec":int(terminal.start_usec),
+			"travel_terminal_usec":int(terminal.end_usec),"post_ack_frame_observed_usec":observed_usec,
+			"intent_to_observed_frame_us":observed_usec-int(terminal.start_usec),
+			"post_ack_observation_scope":"Upper bound; actual first visible frame may precede terminal."}
+		samples.append(sample)
+		print("GEN006_TRAVEL_POST_ACK_FRAME ",JSON.stringify(sample))
 	if not await travel_profile_inventory(id): return false
 	await screenshot("area-"+id+"-"+str(controller.manifest.revision))
 	return true
@@ -444,8 +617,17 @@ func travel(id: String) -> bool:
 func travel_profile_inventory(area_id: String) -> bool:
 	# Qualification-only, after the acknowledged transition has ended. This
 	# read-only bounded native inventory is excluded from its travel latency.
+	# Speculation may restart immediately after a successful arrival. Wait
+	# for the real store owner to retire instead of attempting overlapping
+	# I/O. This does not cancel or disable product prediction or weaken the
+	# native storage gate. No frame is yielded between predicate and request.
+	var inventory_wait_started := Time.get_ticks_usec()
+	if not await until(func() -> bool:
+		return not controller._prefetch_busy and not controller._io_busy and not controller._writeback.busy(),
+		"native profile owner available for post-travel inventory",90000): return false
 	var inventory: Dictionary = await controller._io("_qualification_inventory",[])
-	if not check(inventory.get("ok",false),"bounded profile inventory after travel to "+area_id): return false
+	if not check(inventory.get("ok",false),"bounded profile inventory after travel to "+area_id+
+		" / "+str(inventory.get("error",""))): return false
 	var checkpoint_count := 0
 	var checkpoint_bytes := 0
 	for file: Dictionary in inventory.get("files",[]):
@@ -459,6 +641,7 @@ func travel_profile_inventory(area_id: String) -> bool:
 		"debt_ticks":AreaClock.debt(controller.clock,area_id),
 		"profile_bytes":int(inventory.get("bytes",0)),"profile_file_count":inventory.get("files",[]).size(),
 		"checkpoint_files":checkpoint_count,"checkpoint_bytes":checkpoint_bytes,
+		"inventory_wait_and_read_us":Time.get_ticks_usec()-inventory_wait_started,
 		"files":inventory.get("files",[]).duplicate(true)}
 	samples.append(sample)
 	print("GEN006_TRAVEL_PROFILE_INVENTORY ",JSON.stringify(sample))
@@ -680,7 +863,7 @@ func _finish() -> void:
 			if check(controller.request_exit("launcher"),"durable scene exit admitted"):
 				await until(func() -> bool: return current_scene==null or current_scene.scene_file_path=="res://feature_launcher.tscn", "durable scene exit",30000)
 	if not output.is_empty():
-		write_json(output.path_join("workbench-"+mode+".json"),{"schema":1,"mode":mode,
+		write_json(output.path_join("workbench-"+mode+".json"),{"schema":1,"mode":mode,"expedition":expedition,
 			"process_id":OS.get_process_id(),"godot":Engine.get_version_info(),"display":DisplayServer.get_name(),
 			"graphical":graphical,"assertions":checks,"failures":failures,"captures":captures,"native_samples":samples,
 			"evidence":retained_evidence})

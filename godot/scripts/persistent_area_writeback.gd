@@ -49,12 +49,14 @@ func start(store: RefCounted, next_state: Dictionary, updates: Dictionary, expec
 	if busy(): return {"ok":false,"error":"One immutable write-behind batch is already in flight"}
 	var build_fence := immutable_fence.is_empty()
 	if build_fence: immutable_fence = {"snapshot_id":Store.new_nonce()}
-	if store == null or expected_revision < 1 or updates.size() > 3 \
+	if store == null or expected_revision < 1 \
 		or not Store._keys(next_state,["active_area","clock"]) or not Clock.validate(next_state.clock).is_empty() \
-		or not next_state.active_area is String or not next_state.active_area in Clock.AREA_IDS \
+		or not next_state.active_area is String or not next_state.active_area in next_state.clock.areas \
 		or not Store.metadata_size(immutable_fence,16384,1024).get("ok",false) \
 		or not Store._hex(immutable_fence.get("snapshot_id"),32):
 		return {"ok":false,"error":"Write-behind batch has an invalid store, revision, clock or immutable fence"}
+	var ids := Clock.ids_from_areas(next_state.clock.areas)
+	if updates.size() > ids.size(): return {"ok":false,"error":"Write-behind batch has too many areas"}
 	var started := Time.get_ticks_usec()
 	# Deep-duplicated containers isolate GDScript edits. Packed arrays are copied
 	# on mutation by Godot; no native/scene/Rapier object enters this value batch.
@@ -66,7 +68,7 @@ func start(store: RefCounted, next_state: Dictionary, updates: Dictionary, expec
 	# itself remains a separate measured exclusive-owner boundary.
 	var bytes := 0
 	for id: Variant in updates:
-		if not id is String or not id in Clock.AREA_IDS or not updates[id] is Dictionary \
+		if not id is String or not id in ids or not updates[id] is Dictionary \
 			or not Store._keys(updates[id],["capture","authoring","mutation_generation","incarnation"]) \
 			or not updates[id].get("capture") is Dictionary or not updates[id].capture.get("bytes") is PackedByteArray \
 			or not Store._keys(updates[id].capture,Store.CAPTURE_KEYS) \
@@ -84,7 +86,7 @@ func start(store: RefCounted, next_state: Dictionary, updates: Dictionary, expec
 		if metadata_bytes+authoring_bytes+4096>Store.MAX_METADATA_BYTES:
 			return {"ok":false,"error":"Write-behind area metadata exceeds its bounded encoding capacity"}
 		bytes += updates[id].capture.bytes.size()+metadata_bytes+authoring_bytes+4096
-	if bytes > MAX_BATCH_BYTES: return {"ok":false,"error":"Write-behind batch exceeds its bounded immutable-buffer capacity"}
+	if bytes > ids.size() * (Store.MAX_NATIVE_BYTES + Store.MAX_METADATA_BYTES): return {"ok":false,"error":"Write-behind batch exceeds its bounded immutable-buffer capacity"}
 	_batch = {"next_state":next_state.duplicate(true),"updates":updates.duplicate(true),"expected_revision":expected_revision,
 		"fence":immutable_fence.duplicate(true),"build_fence":build_fence,
 		"bytes":bytes,"started_usec":started,"detach_us":Time.get_ticks_usec()-started}

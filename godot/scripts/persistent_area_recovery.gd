@@ -14,21 +14,22 @@ static func _fail(reason: String) -> Dictionary:
 
 static func plan(manifest: Dictionary, resident_clock: Dictionary, failed_area: String,
 		healthy_updates: Dictionary, operation_id: String) -> Dictionary:
+	var ids := Clock.profile_area_ids(str(manifest.get("profile_id","")))
 	if not Store._keys(manifest,["version","profile_id","session_id","compatibility","revision",
 			"operation_nonce","active_area","clock","areas"]) \
 		or manifest.get("version")!=Store.VERSION or not Store._hex(manifest.get("session_id"),32) \
 		or not Store._hex(manifest.get("operation_nonce"),32) or not Store._hex(operation_id,32) \
 		or operation_id==manifest.operation_nonce or not Clock._integer(manifest.get("revision")) \
 		or int(manifest.revision)<1 or not manifest.get("areas") is Dictionary \
-		or not Store._keys(manifest.areas,Clock.AREA_IDS) or not failed_area in Clock.AREA_IDS \
-		or not manifest.get("active_area") in Clock.AREA_IDS \
+		or not Store._keys(manifest.areas,ids) or not failed_area in ids \
+		or not manifest.get("active_area") in ids \
 		or not Store._pure(manifest,[Store.MAX_VALUE_ITEMS]):
 		return _fail("Recovery requires the exact acknowledged session and a fresh operation identity")
-	if not Clock.validate(manifest.get("clock")).is_empty() or not Clock.validate(resident_clock).is_empty():
+	if not Clock.validate(manifest.get("clock"),ids).is_empty() or not Clock.validate(resident_clock,ids).is_empty():
 		return _fail("Recovery requires valid durable and resident game-time frontiers")
 	if int(resident_clock.game_ticks)<int(manifest.clock.game_ticks):
 		return _fail("Recovery cannot move acknowledged global game time backwards")
-	for id: String in Clock.AREA_IDS:
+	for id: String in ids:
 		var prior: Variant=manifest.areas[id]
 		if not prior is Dictionary or not Store._keys(prior,Store.RECORD_KEYS) \
 			or prior.area_id!=id or not Store._hex(prior.incarnation,32):
@@ -45,13 +46,13 @@ static func plan(manifest: Dictionary, resident_clock: Dictionary, failed_area: 
 			or int(current.origin_game_tick)!=int(before.origin_game_tick):
 			return _fail("Recovery cannot rebase an area or rewind acknowledged native/accounted time")
 	for id: Variant in healthy_updates:
-		if not id is String or not id in Clock.AREA_IDS or id==failed_area:
+		if not id is String or not id in ids or id==failed_area:
 			return _fail("Recovery may publish only explicitly captured healthy inactive areas")
 	if healthy_updates.is_empty(): return _fail("No healthy inactive area capture is available to preserve")
 	var recovery_clock: Dictionary=Clock.canonical(manifest.clock)
 	var captured_native_delta:=0
 	var saved_areas: Array[String]=[]
-	for id: String in Clock.AREA_IDS:
+	for id: String in ids:
 		if not healthy_updates.has(id): continue
 		var update: Variant=healthy_updates[id]
 		if not update is Dictionary or not Store._keys(update,["capture","authoring","mutation_generation","incarnation"]) \
@@ -85,7 +86,7 @@ static func plan(manifest: Dictionary, resident_clock: Dictionary, failed_area: 
 	var durable_game_tick:=int(manifest.clock.game_ticks)
 	var recovered_game_tick:=mini(int(resident_clock.game_ticks),durable_game_tick+captured_native_delta)
 	var minimum_game_tick:=durable_game_tick
-	for id: String in Clock.AREA_IDS:
+	for id: String in ids:
 		minimum_game_tick=maxi(minimum_game_tick,int(recovery_clock.areas[id].accounted_ticks))
 	if recovered_game_tick<minimum_game_tick:
 		return _fail("Recovery cannot reconcile captured accounted frontiers with backed global time")

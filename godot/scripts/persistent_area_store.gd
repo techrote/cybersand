@@ -1,5 +1,5 @@
 extends RefCounted
-## Three-area desktop continuation store. Native CYPS is authoritative; the
+## Fixed-profile desktop continuation store. Native CYPS is authoritative; the
 ## Workbench envelope preserves authoring identity and camera state separately.
 ## One controller serializes this object's I/O calls on its private I/O thread.
 ## Strict publication retains the frozen owner fence. Deferred publication owns
@@ -28,6 +28,7 @@ const RECORD_KEYS := ["area_id", "generation", "incarnation", "mutation_generati
 
 var _io: Object
 var _profile_id := ""
+var _area_ids: Array = Clock.AREA_IDS
 var _compatibility := ""
 var _manifest: Dictionary = {}
 var _current_bytes := PackedByteArray()
@@ -37,6 +38,7 @@ var _previous_sha := ""
 var _pending: Dictionary = {}
 var _last_commit: Dictionary = {}
 var _quarantined := false
+var _expedition_validation := {"full_records":0, "reused_records":0, "read_bytes":0, "elapsed_us":0}
 var _test_fault := ""
 var _test_barrier_phase := ""
 var _test_barrier_gate: Semaphore
@@ -216,6 +218,9 @@ func io_telemetry() -> Dictionary:
 	if not _io.has_method("telemetry"): return {"available":false,"error":"Runtime has no profile I/O instrumentation"}
 	var result: Dictionary = _io.call("telemetry")
 	result["available"] = true
+	if _profile_id == Clock.EXPEDITION_PROFILE_ID:
+		for field: String in _expedition_validation:
+			result["expedition_validation_" + field] = _expedition_validation[field]
 	return result
 
 
@@ -231,9 +236,11 @@ func open_profile(absolute_path: String, profile_id: String, compatibility: Stri
 		_io = null
 		return locked
 	_profile_id = profile_id
+	_expedition_validation = {"full_records":0, "reused_records":0, "read_bytes":0, "elapsed_us":0}
+	_area_ids = Clock.profile_area_ids(profile_id)
 	_compatibility = compatibility
 	for file: Dictionary in locked.files:
-		if not _recognized(file.name):
+		if not _recognized(file.name,_area_ids):
 			_quarantined = true
 			return _fail("Persistent profile contains an unknown file; inspect it before continuing: " + str(file.name), {"quarantined":true})
 	var current: Dictionary = _io.call("read_file", CURRENT, MAX_MANIFEST_BYTES)
@@ -268,7 +275,7 @@ func open_profile(absolute_path: String, profile_id: String, compatibility: Stri
 		return _fail("Persistent profile has retained files but no current manifest; seed regeneration is refused",
 			{"quarantined":true, "recovery_available":not _previous.is_empty()})
 	_manifest = {"version":VERSION, "profile_id":profile_id, "session_id":new_nonce(), "compatibility":compatibility,
-		"revision":0, "operation_nonce":"", "active_area":"a", "clock":Clock.fresh(), "areas":{}}
+		"revision":0, "operation_nonce":"", "active_area":"a", "clock":Clock.fresh(_area_ids), "areas":{}}
 	return {"ok":true, "fresh":true, "manifest":current_manifest(), "recovery_available":false}
 
 
@@ -473,12 +480,12 @@ func _manifest_error(manifest: Variant) -> String:
 		or not _hex(manifest.session_id, 32) or not _hex(manifest.operation_nonce, 32) \
 		or not Clock._integer(manifest.revision) or int(manifest.revision) < 1:
 		return "Persistent manifest version, profile, runtime or transaction identity is incompatible"
-	if not manifest.active_area is String or not manifest.active_area in Clock.AREA_IDS \
-		or not manifest.areas is Dictionary or not _keys(manifest.areas, Clock.AREA_IDS):
-		return "Persistent manifest must identify three independent areas and one active area"
-	var error := Clock.validate(manifest.clock)
+	if not manifest.active_area is String or not manifest.active_area in _area_ids \
+		or not manifest.areas is Dictionary or not _keys(manifest.areas, _area_ids):
+		return "Persistent manifest must identify the exact profile area set and one active area"
+	var error := Clock.validate(manifest.clock,_area_ids)
 	if not error.is_empty(): return error
-	for id: String in Clock.AREA_IDS:
+	for id: String in _area_ids:
 		error = _record_error(manifest.areas[id], id)
 		if not error.is_empty(): return error
 		if int(manifest.areas[id].completed_tick) != int(manifest.clock.areas[id].native_ticks):
@@ -486,7 +493,13 @@ func _manifest_error(manifest: Variant) -> String:
 	return ""
 
 
-func _decode_manifest(bytes: PackedByteArray, verify_areas: bool) -> Dictionary:
+func _decode_manifest(bytes: PackedByteArray, verify_areas: bool, reuse_committed_records: bool = false) -> Dictionary:
+	# A publication may reuse semantic validation only for a byte-identical
+	# record already admitted by this locked store. Reopen/recovery decoding
+	# always uses full validation. The native read and whole-file SHA-256
+	# remain mandatory even for unchanged records.
+	var started := Time.get_ticks_usec()
+	var validation := {"full_records":0, "reused_records":0, "read_bytes":0, "elapsed_us":0}
 	if bytes.size() > MAX_MANIFEST_BYTES: return _fail("Persistent manifest exceeds its capacity")
 	var container := _unwrap(bytes, MANIFEST_MAGIC, MAX_MANIFEST_BYTES - HEADER_BYTES, 0)
 	if not container.get("ok", false): return container
@@ -499,16 +512,32 @@ func _decode_manifest(bytes: PackedByteArray, verify_areas: bool) -> Dictionary:
 	manifest.version = int(manifest.version)
 	manifest.revision = int(manifest.revision)
 	manifest.clock = Clock.canonical(manifest.clock)
-	for id: String in Clock.AREA_IDS:
+	for id: String in _area_ids:
 		for key: String in ["generation", "mutation_generation", "completed_tick", "native_format_version", "physical_hash_version"]:
 			manifest.areas[id][key] = int(manifest.areas[id][key])
 		manifest.areas[id].extent = [512, 512]
 		if verify_areas:
 			var file: Dictionary = _io.call("read_file", manifest.areas[id].blob, MAX_FILE_BYTES)
 			if not file.get("ok", false) or not file.get("exists", false): return _fail("Persistent area checkpoint is unavailable: " + id)
+			validation.read_bytes += file.bytes.size()
+			var exact_prior: bool = reuse_committed_records and _profile_id == Clock.EXPEDITION_PROFILE_ID \
+				and manifest.profile_id == _manifest.get("profile_id", "") \
+				and manifest.session_id == _manifest.get("session_id", "") \
+				and manifest.compatibility == _manifest.get("compatibility", "") \
+				and manifest.areas[id] == _manifest.get("areas", {}).get(id, {})
+			if exact_prior:
+				# Native read_file hashes the complete bounded bytes returned
+				# by the filesystem. Never accept a stale cache/hash or skip
+				# rereading a file referenced by the staged manifest.
+				if file.get("sha256", "") != manifest.areas[id].sha256:
+					return _fail("Persistent area " + id + " refused: unchanged checkpoint byte identity differs from its manifest")
+				validation.reused_records += 1
+				continue
 			var area := _decode_area(file.bytes, manifest.areas[id], manifest.session_id)
 			if not area.get("ok", false): return _fail("Persistent area " + id + " refused: " + str(area.error))
-	return {"ok":true, "manifest":manifest}
+			validation.full_records += 1
+	validation.elapsed_us = Time.get_ticks_usec() - started
+	return {"ok":true, "manifest":manifest, "validation":validation}
 
 
 func read_area(area_id: String) -> Dictionary:
@@ -533,13 +562,13 @@ func prepare_commit(next_state: Dictionary, updates: Dictionary, expected_revisi
 		or operation_nonce == _manifest.operation_nonce or not metadata_size(owner_fence,16384,1024).get("ok",false) \
 		or var_to_bytes(owner_fence).size() > 16384:
 		return _fail("Persistent prepare rejected a stale revision or invalid operation/owner fence")
-	if not _keys(next_state, ["active_area", "clock"]) or not next_state.active_area in Clock.AREA_IDS:
+	if not _keys(next_state, ["active_area", "clock"]) or not next_state.active_area in _area_ids:
 		return _fail("Persistent next-state selection is invalid")
-	var error := Clock.validate(next_state.clock)
+	var error := Clock.validate(next_state.clock,_area_ids)
 	if not error.is_empty(): return _fail(error)
 	for key: Variant in updates:
-		if not key is String or not key in Clock.AREA_IDS or not updates[key] is Dictionary: return _fail("Persistent update has an unknown area")
-	if int(_manifest.revision) == 0 and not _keys(updates, Clock.AREA_IDS): return _fail("Initial durable profile requires all three native area captures")
+		if not key is String or not key in _area_ids or not updates[key] is Dictionary: return _fail("Persistent update has an unknown area")
+	if int(_manifest.revision) == 0 and not _keys(updates, _area_ids): return _fail("Initial durable profile requires every admitted native area capture")
 	if int(_manifest.revision) >= Clock.MAX_INTEGER: return _fail("Persistent transaction revision capacity exhausted")
 	var collected := _collect_garbage()
 	if not collected.get("ok", false): return collected
@@ -552,7 +581,7 @@ func prepare_commit(next_state: Dictionary, updates: Dictionary, expected_revisi
 	var staged_files := []
 	var encoded_updates := {}
 	var completed_advancement := 0
-	for id: String in Clock.AREA_IDS:
+	for id: String in _area_ids:
 		var before: Dictionary = _manifest.clock.areas[id]
 		var after: Dictionary = candidate.clock.areas[id]
 		if after.accounted_ticks < before.accounted_ticks: return _fail("Persistent accounted time cannot move backwards")
@@ -628,10 +657,13 @@ func commit_prepared(receipt: Dictionary, current_owner_fence: Dictionary) -> Di
 	var current: Dictionary = _io.call("read_file", CURRENT, MAX_MANIFEST_BYTES)
 	if not current.get("ok", false) or str(current.get("sha256", "")) != _current_sha:
 		return _fail("Persistent current manifest changed after prepare; publication refused")
-	var checked := _decode_manifest(_pending.bytes, true)
+	var checked := _decode_manifest(_pending.bytes, true, _profile_id == Clock.EXPEDITION_PROFILE_ID)
 	if not checked.get("ok", false):
 		_quarantined = true
 		return _fail("Prepared checkpoint integrity changed before commit: " + str(checked.error), {"quarantined":true})
+	if _profile_id == Clock.EXPEDITION_PROFILE_ID:
+		for field: String in _expedition_validation:
+			_expedition_validation[field] += checked.validation[field]
 	if not _current_bytes.is_empty():
 		var previous_stage := "previous-" + str(receipt.operation_nonce) + ".tmp"
 		var written: Dictionary = _io.call("write_new", previous_stage, _current_bytes)
@@ -658,6 +690,7 @@ func commit_prepared(receipt: Dictionary, current_owner_fence: Dictionary) -> Di
 		return _fail("Injected lost acknowledgement after atomic manifest publication; reopen this profile", {"published":true, "quarantined":true})
 	var collected := _collect_garbage()
 	return {"ok":true, "idempotent":false, "manifest":current_manifest(),
+		"checkpoint_validation":checked.validation,
 		"cleanup_warning":"" if collected.get("ok", false) else str(collected.error)}
 
 
@@ -665,13 +698,14 @@ static func snapshot_fence(manifest: Dictionary, next_state: Dictionary, updates
 	## The caller has acquired capture authority and detached the complete batch.
 	## A later active edit does not revoke ownership of these immutable bytes. It
 	## makes RAM newer than this durable snapshot and must remain visibly dirty.
+	var ids := Clock.profile_area_ids(str(manifest.get("profile_id","")))
 	if not _hex(snapshot_id,32) or not _hex(manifest.get("session_id"),32) \
 		or not manifest.get("compatibility") is String or not manifest.get("areas") is Dictionary \
-		or not _keys(manifest.areas,Clock.AREA_IDS) or not _keys(next_state,["active_area","clock"]) \
-		or not next_state.active_area in Clock.AREA_IDS or not Clock.validate(next_state.clock).is_empty():
+		or not _keys(manifest.areas,ids) or not _keys(next_state,["active_area","clock"]) \
+		or not next_state.active_area in ids or not Clock.validate(next_state.clock,ids).is_empty():
 		return _fail("Immutable capture batch has an invalid session, clock or snapshot identity")
 	var areas := {}
-	for id: String in Clock.AREA_IDS:
+	for id: String in ids:
 		var record: Dictionary = manifest.areas[id]
 		if updates.has(id):
 			var value: Variant = updates[id]
@@ -695,7 +729,7 @@ static func snapshot_fence(manifest: Dictionary, next_state: Dictionary, updates
 		if int(areas[id].completed_tick) != int(next_state.clock.areas[id].native_ticks):
 			return _fail("Immutable snapshot clock requires a matching capture for every changed area")
 	for key: Variant in updates:
-		if not key is String or not key in Clock.AREA_IDS: return _fail("Immutable capture batch identifies an unknown area")
+		if not key is String or not key in ids: return _fail("Immutable capture batch identifies an unknown area")
 	return {"ok":true,"fence":{"schema":"gen006-immutable-capture-v1","session_id":manifest.session_id,
 		"compatibility":manifest.compatibility,"snapshot_id":snapshot_id,"clock_sha256":Clock.identity(next_state.clock),
 		"active_area":next_state.active_area,"areas":areas}}
@@ -740,9 +774,9 @@ func _cleanup(files: Array) -> Dictionary:
 	return {"ok":true}
 
 
-static func _recognized(name: String) -> bool:
+static func _recognized(name: String, ids: Array = Clock.AREA_IDS) -> bool:
 	if name in [CURRENT, PREVIOUS, QUARANTINE]: return true
-	if name.begins_with("area-") and name.length() == 44 and name.substr(5, 1) in Clock.AREA_IDS \
+	if name.begins_with("area-") and name.length() == 44 and name.substr(5, 1) in ids \
 		and name.substr(6, 1) == "-" and _hex(name.substr(7, 32), 32) and name.ends_with(".cypa"): return true
 	for prefix: String in ["manifest-", "previous-", "recover-"]:
 		if name.begins_with(prefix) and name.length() == prefix.length() + 36 and name.ends_with(".tmp") \
@@ -758,7 +792,7 @@ func _collect_garbage() -> Dictionary:
 	var inventory: Dictionary = _io.call("list_files")
 	if not inventory.get("ok", false): return inventory
 	for file: Dictionary in inventory.files:
-		if not _recognized(file.name): return _fail("Unknown file prevents bounded persistent cleanup")
+		if not _recognized(file.name,_area_ids): return _fail("Unknown file prevents bounded persistent cleanup")
 		if not keep.has(file.name):
 			var removed: Dictionary = _io.call("remove_file", file.name)
 			if not removed.get("ok", false): return removed

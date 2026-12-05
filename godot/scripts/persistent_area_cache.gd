@@ -20,6 +20,7 @@ var compatibility := ""
 var runtime_sha256 := ""
 var durable_revision := 0
 var _entries: Dictionary = {}
+var _area_ids: Array = Clock.AREA_IDS
 var _reservations: Dictionary = {}
 var _publication: Dictionary = {}
 var _sequence := 0
@@ -34,19 +35,21 @@ static func _fail(reason: String) -> Dictionary:
 
 func open(manifest: Dictionary, maximum_bytes: int = DEFAULT_BUDGET_BYTES) -> Dictionary:
 	if not _entries.is_empty(): return _fail("A cache session is already open")
+	var ids := Clock.profile_area_ids(str(manifest.get("profile_id","")))
 	if not Store._hex(manifest.get("session_id"),32) or not manifest.get("compatibility") is String \
-		or not manifest.get("areas") is Dictionary or not Store._keys(manifest.areas,Clock.AREA_IDS) \
-		or not manifest.get("active_area") in Clock.AREA_IDS \
+		or not manifest.get("areas") is Dictionary or not Store._keys(manifest.areas,ids) \
+		or not manifest.get("active_area") in ids \
 		or not Clock._integer(manifest.get("revision")) or int(manifest.revision) < 1 \
-		or not Clock.validate(manifest.get("clock")).is_empty():
+		or not Clock.validate(manifest.get("clock"),ids).is_empty():
 		return _fail("Cache opening requires a complete admitted durable manifest")
 	if maximum_bytes < 0 or maximum_bytes > MAX_BUDGET_BYTES: return _fail("Cache budget is outside its bounded range")
-	for id: String in Clock.AREA_IDS:
+	for id: String in ids:
 		var record: Dictionary = manifest.areas[id]
 		if record.get("area_id") != id or not Store._hex(record.get("incarnation"),32) \
 			or not Store._hex(record.get("authored_source_sha256"),64) or not Store._hex(record.get("physics_profile_sha256"),64) \
 			or not Clock._integer(record.get("mutation_generation")) or not Clock._integer(record.get("completed_tick")):
 			return _fail("Cache opening found an invalid durable area identity")
+	_area_ids = ids
 	session_id = str(manifest.session_id)
 	compatibility = str(manifest.compatibility)
 	runtime_sha256 = compatibility.get_slice(":",compatibility.get_slice_count(":")-1)
@@ -54,7 +57,7 @@ func open(manifest: Dictionary, maximum_bytes: int = DEFAULT_BUDGET_BYTES) -> Di
 	_opened_active_area = str(manifest.active_area)
 	budget_bytes = maximum_bytes
 	enabled = maximum_bytes > 0
-	for id: String in Clock.AREA_IDS:
+	for id: String in ids:
 		var record: Dictionary = manifest.areas[id]
 		_entries[id] = {"area_id":id,"incarnation":str(record.incarnation),
 			"authored_source_sha256":str(record.authored_source_sha256),"physics_profile_sha256":str(record.physics_profile_sha256),
@@ -81,6 +84,27 @@ func entry(area_id: String) -> Dictionary:
 	result["receipt"] = result.hot
 	result["capture"] = result.warm
 	return result
+
+
+# Scheduling preflight: no deep copy of authoring, WARM payload or native
+# receipt. reserve() still checks and owns the actual admission decision.
+func prediction_observation(area_id: String) -> Dictionary:
+	if not _entries.has(area_id): return {}
+	var item: Dictionary = _entries[area_id]
+	var active: Dictionary = _entries.get(active_area,{})
+	var active_hot: Dictionary = active.get("hot",{})
+	var native_estimate := maxi(int(active_hot.get("native_reservation_bytes",active.get("native_bytes",0))),16*1024*1024)
+	var hot: bool = not item.hot.is_empty()
+	var reservation_bytes := 0 if hot else 3*native_estimate+64*1024*1024
+	return {"residency":"HOT" if hot else ("WARM" if not item.warm.is_empty() else "COLD"),
+		"incarnation":str(item.incarnation),"mutation_generation":int(item.mutation_generation),
+		"completed_tick":int(item.completed_tick),"native_estimate":native_estimate,
+		"reservation_bytes":reservation_bytes,
+		"can_prepare":enabled and _publication.is_empty() and (hot or _can_reserve_bytes(reservation_bytes))}
+
+
+func _can_reserve_bytes(bytes: int) -> bool:
+	return enabled and _publication.is_empty() and _reservations.size()<MAX_RESERVATIONS and bytes>=0 and bytes<=MAX_BUDGET_BYTES and _used_bytes()+_reserved_bytes()+bytes<=budget_bytes
 
 
 func _touch(area_id: String) -> void:
@@ -129,7 +153,7 @@ func reserve(operation_id: String, area_id: String, bytes: int, priority: int = 
 		if existing.area_id == area_id and int(existing.bytes) == bytes and int(existing.priority) == priority:
 			return {"ok":true,"idempotent":true,"reservation":existing.duplicate(true)}
 		return _fail("An existing cache reservation cannot change its identity or size")
-	if not enabled or not _publication.is_empty() or _reservations.size() >= MAX_RESERVATIONS or _used_bytes()+_reserved_bytes()+bytes > budget_bytes:
+	if not _can_reserve_bytes(bytes):
 		_counters.reservation_refusals += 1
 		return {"ok":false,"error":"Cache admission exceeds the configured retained and reserved memory budget",
 			"evictions":eviction_candidates(bytes),"used_bytes":_used_bytes(),"reserved_bytes":_reserved_bytes()}
@@ -141,12 +165,17 @@ func release_reservation(operation_id: String) -> void:
 	_reservations.erase(operation_id)
 
 
+func publication_headroom_cap() -> int:
+	# Three bounded capture/encoding/readback copies per admitted area.
+	return _area_ids.size() * 3 * (Store.MAX_NATIVE_BYTES + Store.MAX_METADATA_BYTES)
+
+
 func reserve_publication(operation_id: String, maximum_bytes: int) -> Dictionary:
 	## Essential capture/publication has a separately bounded working reserve.
 	## It cannot deadlock Save-all when the only dirty authorities fill cache RAM.
 	## Speculative preparations yield while this reserve is held. This is not a
 	## claim that the retained-cache setting strictly caps total process RSS.
-	if not Store._hex(operation_id,32) or maximum_bytes < 1 or maximum_bytes > MAX_PUBLICATION_HEADROOM_BYTES:
+	if not Store._hex(operation_id,32) or maximum_bytes < 1 or maximum_bytes > publication_headroom_cap():
 		return _fail("Essential publication headroom exceeds its fixed bounded capacity")
 	if not _publication.is_empty():
 		if _publication.operation_id == operation_id and int(_publication.bytes)==maximum_bytes:
@@ -422,11 +451,12 @@ func _is_dirty(item: Dictionary) -> bool:
 func durable_ack(manifest: Dictionary) -> Dictionary:
 	if manifest.get("session_id") != session_id or manifest.get("compatibility") != compatibility \
 		or not Clock._integer(manifest.get("revision")) or not manifest.get("areas") is Dictionary \
-		or not Store._keys(manifest.areas,Clock.AREA_IDS): return _fail("Durable ACK belongs to another cache session or runtime")
+		or Clock.profile_area_ids(str(manifest.get("profile_id",""))) != _area_ids \
+		or not Store._keys(manifest.areas,_area_ids): return _fail("Durable ACK belongs to another cache session or runtime")
 	if int(manifest.revision) < durable_revision:
 		_counters.stale_acks += 1
 		return _fail("Durable ACK is older than the acknowledged profile revision")
-	for id: String in Clock.AREA_IDS:
+	for id: String in _area_ids:
 		var item: Dictionary = _entries[id]
 		var record: Dictionary = manifest.areas[id]
 		if record.get("incarnation") != item.incarnation or record.get("authored_source_sha256") != item.authored_source_sha256 \
@@ -438,7 +468,7 @@ func durable_ack(manifest: Dictionary) -> Dictionary:
 			return _fail("Durable ACK is ahead of resident authority or behind an earlier durable ACK")
 		if int(manifest.revision) == durable_revision and record != item.durable:
 			return _fail("A repeated durable revision changed its area identity")
-	for id: String in Clock.AREA_IDS:
+	for id: String in _area_ids:
 		_entries[id].durable = manifest.areas[id].duplicate(true)
 		_entries[id].dirty = _is_dirty(_entries[id])
 	durable_revision = int(manifest.revision)
@@ -529,7 +559,7 @@ func status(clock: Dictionary = {}) -> Dictionary:
 			"debt_ticks":Clock.debt(clock,id) if not clock.is_empty() else -1,"failure":str(item.failure)}
 	return {"enabled":enabled,"budget_bytes":budget_bytes,"used_bytes":_used_bytes(),"reserved_bytes":_reserved_bytes(),
 		"essential_publication_reserved_bytes":int(_publication.get("bytes",0)),
-		"essential_publication_cap_bytes":MAX_PUBLICATION_HEADROOM_BYTES,
+		"essential_publication_cap_bytes":publication_headroom_cap(),
 		"total_accounted_and_reserved_bytes":_used_bytes()+_reserved_bytes()+int(_publication.get("bytes",0)),
 		"publication_reservation":_publication.duplicate(true),
 		"eviction_low_watermark_bytes":budget_bytes*9/10,
