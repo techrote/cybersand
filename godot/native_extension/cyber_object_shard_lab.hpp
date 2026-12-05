@@ -30,7 +30,7 @@ public:
     [[nodiscard]] Dictionary prepare_next();
     [[nodiscard]] Dictionary acknowledge(const Dictionary& receipt);
     [[nodiscard]] Dictionary cancel(std::int64_t transaction);
-    [[nodiscard]] Dictionary snapshot(bool include_world = true);
+    [[nodiscard]] Dictionary snapshot(bool include_world = true, bool full_evidence = true);
     [[nodiscard]] Dictionary inspect(Vector2i position) const;
     [[nodiscard]] Dictionary capabilities() const;
     [[nodiscard]] Dictionary metrics() const;

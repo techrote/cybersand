@@ -63,6 +63,15 @@ from reduce_compact_envelope import reduce_report as reduce_compact_envelope, ad
 from reduce_scene_gallery import reduce_report as reduce_scene_gallery, adverse as scene_gallery_adverse
 from reduce_fast_return import reduce_report as reduce_fast_return, adverse_controls as fast_return_adverse
 from reduce_dynamic_native_boundary import reduce_report as reduce_dynamic_native_boundary, adverse as dynamic_native_boundary_adverse
+from reduce_compact_envelope_reuse import reduce_report as reduce_compact_envelope_reuse, adverse as compact_envelope_reuse_adverse
+from reduce_receipt_isolation import reduce_report as reduce_receipt_isolation, adverse_controls as receipt_isolation_adverse
+from reduce_interval_frontier import reduce_report as reduce_interval_frontier, adverse_controls as interval_frontier_adverse
+from reduce_sync_snapshot import reduce_report as reduce_sync_snapshot, adverse_controls as sync_snapshot_adverse
+from reduce_compact_recut import reduce_report as reduce_compact_recut, adverse as compact_recut_adverse
+from reduce_compact_ui import reduce_report as reduce_compact_ui, adverse as compact_ui_adverse
+from reduce_compact_ui_pump import reduce_report as reduce_compact_ui_pump, adverse as compact_ui_pump_adverse
+from reduce_recut_gallery import reduce_report as reduce_recut_gallery, adverse as recut_gallery_adverse
+from reduce_recut_retirement_reuse import reduce_report as reduce_recut_retirement_reuse, adverse as recut_retirement_reuse_adverse
 SCOPES = ["Makefile", "native/include", "native/src", "native/tests", "godot/native_extension", "godot/scripts",
           "godot/tests", "godot/*.tscn", "godot/project.godot", "tools/objectshard_m5", "tools/build_pinned_godot_cpp.sh",
           "tools/build_native_extension.sh", "tools/build_native_extension_windows.sh",
@@ -75,7 +84,7 @@ SCOPES = ["Makefile", "native/include", "native/src", "native/tests", "godot/nat
 WORLD = ["native/src/world.cpp", "native/src/material_rules.cpp",
          "native/src/scheduler_geometry.cpp", "native/src/settled_world_discovery.cpp"]
 OBJECT = WORLD + ["native/src/object_shard.cpp", "native/src/object_shard_coordinator.cpp"]
-OBJECT_TESTS = ("storage", "contact", "chemistry", "coordinator", "admission", "external_fire", "material_census", "digest_cache")
+OBJECT_TESTS = ("storage", "contact", "chemistry", "coordinator", "admission", "external_fire", "material_census", "digest_cache", "stored_payload")
 
 def require(ok, detail):
     if not ok: raise ValueError(detail)
@@ -365,6 +374,33 @@ def engine(args):
             elif marker=="M5_DYNAMIC_NATIVE_BOUNDARY_RESULT":
                 reduction=reduce_dynamic_native_boundary(report)
                 reduction["adverse_controls"]=dynamic_native_boundary_adverse(report)
+            elif marker=="M5_COMPACT_ENVELOPE_REUSE_RESULT":
+                reduction=reduce_compact_envelope_reuse(report)
+                reduction["adverse_controls"]=compact_envelope_reuse_adverse(report)
+            elif marker=="M5_RECEIPT_ISOLATION_RESULT":
+                reduction=reduce_receipt_isolation(report)
+                reduction["adverse_controls"]=receipt_isolation_adverse(report)
+            elif marker=="M5_INTERVAL_FRONTIER_RESULT":
+                reduction=reduce_interval_frontier(report)
+                reduction["adverse_controls"]=interval_frontier_adverse(report)
+            elif marker=="M5_SYNC_SNAPSHOT_RESULT":
+                reduction=reduce_sync_snapshot(report)
+                reduction["adverse_controls"]=sync_snapshot_adverse(report)
+            elif marker=="M5_COMPACT_RECUT_RESULT":
+                reduction=reduce_compact_recut(report)
+                reduction["adverse_controls"]=compact_recut_adverse(report)
+            elif marker=="M5_RENAISSANCE_COMPACT_UI_RESULT":
+                reduction=reduce_compact_ui(report)
+                reduction["adverse_controls"]=compact_ui_adverse(report)
+            elif marker=="M5_RENAISSANCE_COMPACT_UI_PUMP_RESULT":
+                reduction=reduce_compact_ui_pump(report)
+                reduction["adverse_controls"]=compact_ui_pump_adverse(report)
+            elif marker=="M5_RENAISSANCE_RECUT_GALLERY_RESULT":
+                reduction=reduce_recut_gallery(report)
+                reduction["adverse_controls"]=recut_gallery_adverse(report)
+            elif marker=="M5_RECUT_RETIREMENT_REUSE_RESULT":
+                reduction=reduce_recut_retirement_reuse(report)
+                reduction["adverse_controls"]=recut_retirement_reuse_adverse(report)
             elif marker=="M5_MICRO_MATERIAL_RESULT":
                 reduction=reduce_micro_report(report)
             elif marker=="M5_MICRO_INHERITANCE_RESULT":

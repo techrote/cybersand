@@ -1,0 +1,69 @@
+{
+  "schema": "cybersand.m5.hosted-r4-failure.v1",
+  "run_id": 47518634032,
+  "source": "1b322e619f8a97a123d4e829240e704858dd8ce0",
+  "tree": "b81697ec4c7205b9bb57ed7fb17d72a1b06b24e0",
+  "linux_engine_artifact_id": 15933605453,
+  "linux_engine_artifact_sha256": "5bfa089f401380c8e4619f02732c6d247e67fd2264c3834181fc759f37502339",
+  "outer_sha_and_all_zip_crc_verified": true,
+  "linux_original_motion_campaign": {
+    "accepted": false,
+    "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+    "engine": {
+      "archive_sha256": "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c",
+      "binary_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "version": "4.7.stable.official.5b4e0cb0f"
+    },
+    "error": "ValueError: Comparative process incomplete or has unregistered engine errors; raw evidence retained",
+    "evidence_reduction": "FAIL",
+    "execution_complete": false,
+    "native_runtime_sha256": "5aa3a0b5ec192bbe5a66b17f4729ac8f1a003327d9b8dbd5dd40820896062f00",
+    "original_405_fully_matched": "NOT_RUN",
+    "owner_physical_acceptance": false,
+    "physical_execution_disposition": "NOT_RUN",
+    "platform": "linux",
+    "process": {
+      "command": [
+        "/home/runner/work/_temp/godot/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/home/runner/work/cybersand/cybersand/godot",
+        "--script",
+        "res://tests/test_object_shard_m5_original_motion.gd",
+        "--",
+        "--rapier-production-owned"
+      ],
+      "cwd": "/home/runner/work/cybersand/cybersand",
+      "diagnostics": [
+        "SCRIPT ERROR: Invalid access to property or key 'generation' on a base object of type 'Dictionary'.",
+        "SCRIPT ERROR: Invalid access to property or key 'generation' on a base object of type 'Dictionary'."
+      ],
+      "joined": true,
+      "log_bytes": 614919868,
+      "log_sha256": "8b90af807499b589e68a79882b386fe2d082991e6eec0bc5058304a4a7495a02",
+      "log_storage": "streamed directly to file",
+      "pid": 13449,
+      "returncode": 1,
+      "seconds": 122.80031220299998,
+      "status": "PROCESS_EXITED",
+      "terminal_count": 1,
+      "timeout_seconds": 2400
+    },
+    "qualification_sha256": "5f22c14d2fd58f065b8c4007ff46f5b74327db20d0ea4f9d7e4f5fd2dbd1692a",
+    "rapier_runtime_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+    "representation_equivalence": "INCONCLUSIVE",
+    "schema": "cybersand.m5.original-motion-campaign.v1",
+    "source": "1b322e619f8a97a123d4e829240e704858dd8ce0",
+    "tree": "b81697ec4c7205b9bb57ed7fb17d72a1b06b24e0",
+    "workflow_success_scope": "Complete readable comparative execution, including retained physical failures"
+  },
+  "both_platform_base_engine_suites": "PASS",
+  "both_platform_original_motion_command": "FAIL",
+  "subsequent_performance_original_native_graphical_package": "NOT_RUN_AFTER_COMPARISON_FAILURE",
+  "diagnosis": "Bounded _find_material lookup rejected fresh full quarantine custody solely because the native success predicate was false. Complete failed-motion payload must remain observable; mutation gates remain unchanged.",
+  "correction_local_commit": "2df72e420749ab581ac6eafb6bfac25db594c6cd",
+  "correction_hosted_status": "NOT_RUN",
+  "historical_two_physical_failures_remain": true
+}

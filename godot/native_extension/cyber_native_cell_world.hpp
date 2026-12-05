@@ -59,11 +59,11 @@ public:
         const Array& poses, const Dictionary& workbench_sample = Dictionary());
     [[nodiscard]] Dictionary mechanical_interval_complete(const Dictionary& request);
     [[nodiscard]] Dictionary mechanical_interval_cancel(const Dictionary& request);
-    [[nodiscard]] Dictionary mechanical_interval_status() const;
+    [[nodiscard]] Dictionary mechanical_interval_status(bool include_readback = true) const;
     // Optional same-World native operations, worker exclusive and value-only.
     [[nodiscard]] Dictionary object_shard_attach(Rect2i bounds);
     [[nodiscard]] Dictionary object_shard_status() const;
-    [[nodiscard]] Dictionary object_shard_snapshot(bool include_world = true);
+    [[nodiscard]] Dictionary object_shard_snapshot(bool include_world = true, bool full_evidence = true);
     [[nodiscard]] Dictionary object_shard_workbench_action(const Dictionary& request);
     // Worker-only native edits and exact payload inspections in this SAME World.
     [[nodiscard]] Dictionary object_shard_edit_cell(Vector2i cell, std::int64_t material,

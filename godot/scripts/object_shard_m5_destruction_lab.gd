@@ -65,7 +65,28 @@ var _layout_queued: bool = false
 var _cell_inspection: Dictionary = {}
 var _cell_inspection_label: Label
 var _material_labels: Dictionary = {}
+var _material_colours: Dictionary = {}
 var _compact_picker: OptionButton
+var _cut_action: Button
+var _impulse_action: Button
+var _component_action: Button
+var _selection_heading: Label
+var _compact_cut_target: Dictionary = {}
+var _compact_cut_texture: Texture2D
+var _last_compact_cut_receipt: Dictionary = {}
+var _world_clip: Control
+var _world_content: Node2D
+var _world_view_rect := Rect2()
+var _view_zoom: int = 1
+var _view_focus_world := Vector2(256,128)
+var _view_picker: OptionButton
+var _impulse_direction_picker: OptionButton
+var _impulse_strength_picker: OptionButton
+var _complete_action: Button
+var _compact_cut_pumping: bool = false
+var _compact_cut_last_frame: int = -1
+var _compact_cut_started_usec: int = 0
+var _compact_cut_pipeline: Array[Dictionary] = []
 
 
 
@@ -82,14 +103,20 @@ func _ready() -> void:
 			if requested >= 0:
 				_scenario = requested
 	_make_ui()
+	_world_clip = Control.new()
+	_world_clip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_world_clip.clip_contents = true
+	add_child(_world_clip)
+	_world_content = Node2D.new()
+	_world_clip.add_child(_world_content)
 	_world_sprite = Sprite2D.new()
 	_world_sprite.centered = false
 	_world_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	add_child(_world_sprite)
+	_world_content.add_child(_world_sprite)
 	_overlay = Node2D.new()
 	_overlay.z_index = 10
 	_overlay.draw.connect(_draw_selection)
-	add_child(_overlay)
+	_world_content.add_child(_overlay)
 	get_viewport().size_changed.connect(_layout)
 	_replace_world()
 	_layout()
@@ -129,6 +156,9 @@ func _make_ui() -> void:
 	var layer := CanvasLayer.new()
 	add_child(layer)
 	var margin := MarginContainer.new()
+	# Text should retain antialiased strokes when the hosted window is scaled
+	# below the 1920x1080 logical canvas. World material pixels stay nearest.
+	margin.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	margin.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
 	margin.add_theme_constant_override("margin_left",32)
 	margin.add_theme_constant_override("margin_right",32)
@@ -153,7 +183,7 @@ func _make_ui() -> void:
 	_button(controls,"Reset selected scenario",func() -> void: _mixed_mode = false; _replace_world())
 	_pause_button = _button(controls,"Resume",_toggle_pause)
 	_button(controls,"Single interval",_single_interval)
-	_button(controls,"Cut selected",_split_selected)
+	_cut_action = _button(controls,"Cut selected",_request_selected_cut)
 	_static_release = _button(controls,"Promote painted structures",_promote_renaissance_structures)
 	_moving_release = _button(controls,"Release native",func() -> void: _queue_renaissance_route(false))
 	_compact_release = _button(controls,"Release compact",func() -> void: _queue_renaissance_route(true))
@@ -172,7 +202,7 @@ func _make_ui() -> void:
 	overlay_toggle.toggled.connect(func(enabled: bool) -> void: _representation_overlay = enabled; _present())
 	settings.add_child(overlay_toggle)
 	_button(settings,"New mixed demonstration",_start_mixed)
-	_button(settings,"Complete pending transfer",_complete_pending)
+	_complete_action = _button(settings,"Complete pending transfer",_request_pending_transfer)
 	_button(settings,"Ordinary material workshop",func() -> void: _leave_scene("res://object_shard_workshop.tscn"))
 	_make_renaissance_controls(column)
 	_status = Label.new()
@@ -183,6 +213,7 @@ func _make_ui() -> void:
 	_notice.add_theme_color_override("font_color",Color("#e6cf89"))
 	column.add_child(_notice)
 	_detail_scroll = ScrollContainer.new()
+	_detail_scroll.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	_detail_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_detail_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
 	_detail_scroll.clip_contents = true
@@ -196,10 +227,10 @@ func _make_ui() -> void:
 	_cell_inspection_label.add_theme_color_override("font_color",Color("#a8c6ce"))
 	_cell_inspection_label.visible = false
 	_detail_panel.add_child(_cell_inspection_label)
-	var selected := Label.new()
-	selected.text = "SELECTED COHERENT MATERIAL"
-	selected.add_theme_font_size_override("font_size",20)
-	_detail_panel.add_child(selected)
+	_selection_heading = Label.new()
+	_selection_heading.text = "SELECTED COHERENT MATERIAL"
+	_selection_heading.add_theme_font_size_override("font_size",20)
+	_detail_panel.add_child(_selection_heading)
 	_magnifier = TextureRect.new()
 	_magnifier.custom_minimum_size = Vector2(280,100)
 	_magnifier.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -220,6 +251,16 @@ func _replace_world() -> void:
 	if not _retire_world():
 		return
 	_active_scenario = _scenario
+	_compact_cut_target.clear()
+	_compact_cut_texture = null
+	_last_compact_cut_receipt.clear()
+	_compact_cut_pumping = false
+	_compact_cut_last_frame = -1
+	_compact_cut_started_usec = 0
+	_compact_cut_pipeline.clear()
+	_view_zoom = 1
+	_view_focus_world = Vector2(_extent)*0.5
+	_view_picker.select(0)
 	_gallery_recipe = SceneGallery.recipe(_active_scenario)
 	_gallery_authored_receipt.clear()
 	_gallery_support_group = 0
@@ -297,6 +338,17 @@ func _replace_world() -> void:
 	_rate_started_tick = _world.get_tick_index()
 	_observed_rate = 0.0
 	_layout()
+	if _gallery_recipe.has("recut_recipe"):
+		_impulse_direction = int(_gallery_recipe.recut_recipe.spin_direction)
+		_impulse_speed = float(_gallery_recipe.recut_recipe.spin_strength)
+		_impulse_direction_picker.select(_impulse_direction)
+		for item: int in range(_impulse_strength_picker.item_count):
+			if _impulse_strength_picker.get_item_id(item)==int(_impulse_speed):
+				_impulse_strength_picker.select(item)
+		_tool = 0
+		_tool_picker.select(0)
+		_set_renaissance_view(int(_gallery_recipe.initial_zoom))
+		_notice.text = str(_gallery_recipe.domain)
 	if _scenario == 7:
 		_seed_renaissance_mixed()
 
@@ -361,6 +413,10 @@ func _complete_pending() -> void:
 	_pause_renaissance_edit()
 	if _owner == null:
 		return
+	if _owner.has_method("continue_m5_micro_split") and bool(_owner.m5_status().get("compact_split",{}).get("pending",false)):
+		var receipt: Dictionary = _owner.continue_m5_micro_split()
+		_publish_compact_cut_receipt(receipt,"compact-cell-cut-forward")
+		return
 	if _owner._m5_native_edit_pending:
 		_native_edit_pumping = true
 	elif _renaissance_queue != null and _renaissance_queue.has_work():
@@ -377,6 +433,11 @@ func _complete_pending() -> void:
 
 func _present() -> void:
 	super._present()
+	# The clipping container is presentation only. Its child transform cancels
+	# its placement, preserving the existing World-to-screen coordinate map.
+	for sprite: Sprite2D in _sprites.values():
+		if sprite.get_parent()!=_world_content:
+			sprite.reparent(_world_content,false)
 	if _owner == null or _stopped or not _frame.get("ok",false):
 		return
 	var status: Dictionary = _owner.m5_presentation_status(_representation_overlay) if _owner.has_method("m5_presentation_status") else _owner.m5_status()
@@ -384,6 +445,8 @@ func _present() -> void:
 	# read them. Avoid another deep copy of the optional 4,096-claim overlay.
 	_display_compacts = status.get("microfragments",[])
 	_display_claims = status.get("motion",[])
+	if int(status.get("microfragment_count",0))>0:
+		_load_renaissance_material_presentation()
 	var counts: Array = _renaissance_census(status)
 	var lines: Array[String] = []
 	for compact: Dictionary in _display_compacts:
@@ -394,7 +457,12 @@ func _present() -> void:
 		_rate_started_usec = Time.get_ticks_usec()
 		_rate_started_tick = int(_frame.tick)
 	_status.text = "Full %d / 16   Compact %d / 4   Moving native %d   Motion deposited %s   Frontier %d   %.1f ticks/s   Segments %d" % [_owner._material_bodies.size(),int(status.get("microfragment_count",0)),int(status.get("motion_active",0)),str(status.get("debris",{}).get("deposited",0)),int(_frame.tick),_observed_rate,_segments]
-	_m5_details.text = "COMPLETE MATERIAL CENSUS\nRedBrick %d / Wood %d / SteelPlate %d\n\nCOMPACT SLOTS\n%s\n\nHeld material %d cells\nTransfer %s\nRetirement %s\n\nShift-click: batch up to four sources\nSpace: pause / resume\nPeriod: one native interval\n\nRetirement requires actual rest, ambient RedBrick, native support and projection within 0.05 cell. Ineligible fragments retain custody. Paint and chemistry may refuse while compact material is active." % [int(counts[43]),int(counts[7]),int(counts[62]),"\n".join(lines),int(status.get("held_atoms",0)),str(status.get("phase","Empty")),str(status.get("retirement",{}).get("phase","Empty"))]
+	var environmental: Array[String] = []
+	for item: Array in [[3,"Water"],[2,"Sand"],[12,"Acid"],[8,"Lava"],[6,"Fire"],[4,"Smoke"]]:
+		if int(counts[int(item[0])])>0:
+			environmental.append("%s %d" % [str(item[1]),int(counts[int(item[0])])])
+	var environmental_text: String = "\n"+" / ".join(environmental) if not environmental.is_empty() else ""
+	_m5_details.text = "MATERIAL CENSUS · ALL OWNERS\nRedBrick %d / Wood %d / SteelPlate %d\nWall %d%s\n\nCOMPACT SLOTS\n%s\n\nHeld material %d cells\nTransfer %s\nRetirement %s\n\nShift-click: batch up to four sources\nSpace: pause / resume\nPeriod: one native interval\n\nRetirement requires actual rest, ambient RedBrick, native support and projection within 0.05 cell. Ineligible fragments retain custody. Paint and chemistry may refuse while compact material is active." % [int(counts[43]),int(counts[7]),int(counts[62]),int(counts[1]),environmental_text,"\n".join(lines),int(status.get("held_atoms",0)),str(status.get("phase","Empty")),str(status.get("retirement",{}).get("phase","Empty"))]
 	if _diagnostics_enabled:
 		_m5_details.text += "\n\nOwner interval %.2f ms\nWorst transfer stage %.2f ms\nBudget checked between indivisible operations." % [float(_last_interval_usec)/1000.0,float(_last_admission_usec)/1000.0]
 	if not _component_inspection.is_empty():
@@ -421,11 +489,46 @@ func _present() -> void:
 			str(_cell_inspection.owner_label),str(cell.material_name),int(cell.material),
 			"Local" if _cell_inspection.has("local_cell") else "World",int(coordinate[0]),int(coordinate[1]),
 			int(cell.state_a),int(cell.state_b),int(cell.temperature),int(_cell_inspection.tick),int(_frame.tick)]
+	_present_compact_cut_target()
 	_overlay.queue_redraw()
 
 
+func _present_compact_cut_target() -> void:
+	var selected_compact: bool = not _compact_cut_target.is_empty()
+	_cut_action.text = "Cut compact cell" if selected_compact else "Cut selected"
+	_cut_action.disabled = selected_compact and (bool(_compact_cut_target.get("retired",false)) or _renaissance_busy())
+	_impulse_action.disabled = selected_compact
+	_component_action.disabled = selected_compact
+	_moving_release.disabled = selected_compact
+	_compact_release.disabled = selected_compact
+	_selection_heading.text = "SELECTED COMPACT MATERIAL" if selected_compact else "SELECTED COHERENT MATERIAL"
+	if not selected_compact:
+		return
+	_magnifier.texture = _compact_cut_texture
+	var matching: bool = false
+	var free_slots: int = 0
+	for compact: Dictionary in _display_compacts:
+		if not compact.get("active",false):
+			free_slots += 1
+		elif int(compact.slot)==int(_compact_cut_target.slot) and compact.observation==_compact_cut_target.observation:
+			matching = true
+	var selection_state: String = "Source retired by completed cut; select a child cell." if _compact_cut_target.get("retired",false) else ("Completed source observation still matches." if matching else "Observation changed. Reselect a compact cell before cutting.")
+	_detail.text = "Slot %d · generation %s\nSelected local cell (%d, %d) · index %d\n%s\n\nCut compact cell removes exactly this cell and creates two compact children. It requires ambient zero-state RedBrick, two disconnected children, two already-free slots, no contact and clear placement.\n\nFree slots now: %d / 4. Refusals retain existing material and report the actual owner reason." % [
+		int(_compact_cut_target.slot),str(_compact_cut_target.generation),int(_compact_cut_target.local.x),int(_compact_cut_target.local.y),
+		int(_compact_cut_target.atom.local_index),selection_state,free_slots]
+	if not _last_compact_cut_receipt.is_empty():
+		_detail.text += "\n\nLast compact cut: %s · %s" % [str(_last_compact_cut_receipt.get("phase","refused")),str(_last_compact_cut_receipt.get("reason",""))]
+		if _last_compact_cut_receipt.get("pending",false):
+			_detail.text += "\nPending custody retained. Complete pending transfer explicitly continues the same transaction."
+	if _diagnostics_enabled and not _compact_cut_pipeline.is_empty():
+		var last: Dictionary = _compact_cut_pipeline.back()
+		_detail.text += "\n\nCut scheduling: %d bounded calls; last owner %.3f ms, whole call %.3f ms. Request elapsed %.3f ms includes frame scheduling. These are wall times, not owner-machine FPS." % [
+			_compact_cut_pipeline.size(),float(last.owner_elapsed_usec)/1000.0,float(last.whole_elapsed_usec)/1000.0,float(last.elapsed_since_request_usec)/1000.0]
+
+
 func _draw_selection() -> void:
-	super._draw_selection()
+	if _compact_cut_target.is_empty():
+		super._draw_selection()
 	if _show_supports and not _gallery_recipe.is_empty():
 		var groups: Array = _gallery_recipe.get("support_groups",[])
 		if _gallery_support_group>=0 and _gallery_support_group<groups.size():
@@ -455,14 +558,23 @@ func _draw_selection() -> void:
 		_overlay.draw_set_transform(_origin+Vector2(pose[0],pose[1])*_scale,float(pose[2]),Vector2.ONE*_scale)
 		for atom: Dictionary in compact.inventory:
 			var index: int = int(atom.local_index)
-			_overlay.draw_rect(Rect2(Vector2(index%width,index/width),Vector2.ONE),Color("#b75947"))
+			_overlay.draw_rect(Rect2(Vector2(index%width,index/width),Vector2.ONE),_material_colours.get(int(atom.material),Color.MAGENTA))
 		if _representation_overlay:
 			_overlay.draw_rect(Rect2(Vector2.ZERO,Vector2(compact.bounds[2],compact.bounds[3])),Color("#f0d77a"),false,0.35)
+		if not _compact_cut_target.is_empty() and int(compact.slot)==int(_compact_cut_target.slot) and str(compact.observation.destination_generation)==str(_compact_cut_target.generation):
+			_overlay.draw_rect(Rect2(Vector2.ZERO,Vector2(compact.bounds[2],compact.bounds[3])),Color("#86e2ca"),false,0.35)
+			_overlay.draw_rect(Rect2(Vector2(_compact_cut_target.local),Vector2.ONE),Color("#ffffff"),false,0.25)
 		_overlay.draw_set_transform(Vector2.ZERO)
 	if not _representation_overlay:
 		return
 	for claim: Dictionary in _display_claims:
 		_overlay.draw_rect(Rect2(_origin+Vector2(claim.position[0],claim.position[1])*_scale,Vector2.ONE*_scale),Color("#71baf2"),false,0.65)
+
+
+func _draw() -> void:
+	draw_rect(get_viewport_rect(),Color("#0d151b"),true)
+	if _world_view_rect.has_area():
+		draw_rect(_world_view_rect.grow(2.0),Color("#29434b"),false,2.0)
 
 
 func _process(delta: float) -> void:
@@ -659,6 +771,10 @@ func _add_gallery_reagent() -> Dictionary:
 
 
 func _select_next_renaissance_body() -> void:
+	if _owner != null and _owner.has_method("request_m5_micro_split") and _owner._m5_split_pending:
+		_notice.text = "The compact cut keeps its selected source until custody completes."
+		return
+	_compact_cut_target.clear()
 	if _owner == null:
 		return
 	var ids: Array = _owner._material_bodies.keys()
@@ -687,10 +803,16 @@ func _make_renaissance_controls(column: VBoxContainer) -> void:
 		_notice.text = "Selected " + _scene_picker.get_item_text(index) + ". Reset selected scenario to load its authored start.")
 	row.add_child(_scene_picker)
 	_tool_picker = OptionButton.new()
-	for label: String in ["Select / inspect","Cut coherent cell","Erase native cell","Paint RedBrick","Paint Wood","Paint SteelPlate","Rectangle material","Place Acid","Wake native cell","Place Wall support","Paint Water","Paint Sand","Place Lava","Ignite coherent Wood"]:
+	for label: String in ["Select / inspect","Cut coherent cell","Erase native cell","Paint RedBrick","Paint Wood","Paint SteelPlate","Rectangle material","Place Acid","Wake native cell","Place Wall support","Paint Water","Paint Sand","Place Lava","Ignite coherent Wood","Stamp recut module"]:
 		_tool_picker.add_item(label)
 	_tool_picker.item_selected.connect(func(index: int) -> void:
+		if _owner != null and _owner.has_method("request_m5_micro_split") and _owner._m5_split_pending:
+			_tool_picker.select(_tool)
+			_notice.text = "The compact cut keeps its tool and source until custody completes."
+			return
 		_tool = index
+		if index in [1,13]:
+			_compact_cut_target.clear()
 		_rectangle_start = Vector2i(-1,-1)
 		_last_painted = Vector2i(-1,-1)
 		_notice.text = "Tool: " + _tool_picker.get_item_text(index) + (". Drag a region; maximum 256 cells." if index == 6 else ". Click or drag inside the World."))
@@ -703,17 +825,19 @@ func _make_renaissance_controls(column: VBoxContainer) -> void:
 	rectangle_material.item_selected.connect(func(index: int) -> void: _rectangle_material = rectangle_material.get_item_id(index))
 	row.add_child(rectangle_material)
 	var direction := OptionButton.new()
+	_impulse_direction_picker = direction
 	for label: String in ["Push up","Push right","Push down","Push left","Spin clockwise","Spin anticlockwise"]:
 		direction.add_item(label)
 	direction.item_selected.connect(func(index: int) -> void: _impulse_direction = index)
 	row.add_child(direction)
 	var strength := OptionButton.new()
+	_impulse_strength_picker = strength
 	for speed: int in [8,18,36,60]:
 		strength.add_item("Impulse " + str(speed),speed)
 	strength.select(1)
 	strength.item_selected.connect(func(index: int) -> void: _impulse_speed = float(strength.get_item_id(index)))
 	row.add_child(strength)
-	_button(row,"Impulse selected",_pulse_selected)
+	_impulse_action = _button(row,"Impulse selected",_pulse_selected)
 	var gallery_row := HFlowContainer.new()
 	gallery_row.add_theme_constant_override("separation",9)
 	column.add_child(gallery_row)
@@ -728,8 +852,15 @@ func _make_renaissance_controls(column: VBoxContainer) -> void:
 	supports.toggled.connect(func(enabled: bool) -> void: _show_supports = enabled; _overlay.queue_redraw())
 	gallery_row.add_child(supports)
 	_button(gallery_row,"Select next body",_select_next_renaissance_body)
-	_button(gallery_row,"Inspect component",_inspect_renaissance_component)
+	_component_action = _button(gallery_row,"Inspect component",_inspect_renaissance_component)
 	_button(gallery_row,"Export diagnostics",_export_renaissance_diagnostics)
+	_view_picker = OptionButton.new()
+	for label: String in ["View: whole World","View: 2×","View: 4×"]:
+		_view_picker.add_item(label)
+	_view_picker.tooltip_text = "Presentation zoom only. All material outside the view continues in the same native and mechanical World."
+	_view_picker.item_selected.connect(func(index: int) -> void: _set_renaissance_view([1,2,4][index]))
+	gallery_row.add_child(_view_picker)
+	_button(gallery_row,"Focus selection",_focus_renaissance_selection)
 	_scene_help = Label.new()
 	_scene_help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_scene_help.add_theme_color_override("font_color",Color("#a8c6ce"))
@@ -771,17 +902,54 @@ func _layout() -> void:
 		return
 	var size: Vector2 = get_viewport_rect().size
 	var top: float = maxf(310.0,_control_column.global_position.y+_control_column.size.y+18.0)
-	_scale = maxf(0.5,minf((size.y-top-30.0)/float(_extent.y),(size.x-440.0)/float(_extent.x)))
-	_origin = Vector2(36,top)
+	var fit_scale: float = maxf(0.5,minf((size.y-top-30.0)/float(_extent.y),(size.x-440.0)/float(_extent.x)))
+	_world_view_rect = Rect2(Vector2(36,top),Vector2(_extent)*fit_scale)
+	_world_clip.position = _world_view_rect.position
+	_world_clip.size = _world_view_rect.size
+	_world_content.position = -_world_clip.position
+	_scale = fit_scale*float(_view_zoom)
+	_origin = _world_view_rect.position if _view_zoom==1 else _world_view_rect.get_center()-_view_focus_world*_scale
 	_world_sprite.position = _origin
 	_world_sprite.scale = Vector2.ONE * _scale
-	_detail_scroll.position = Vector2(_origin.x+float(_extent.x)*_scale+32,_origin.y)
+	_detail_scroll.position = Vector2(_world_view_rect.end.x+32,_world_view_rect.position.y)
 	var detail_width: float = maxf(300.0,size.x-_detail_scroll.position.x-36)
 	# Derive the child minimum from the requested width, not a container size
 	# clamped by its previous child minimum during a wrapping-header resize.
 	_detail_panel.custom_minimum_size = Vector2(maxf(280.0,detail_width-22.0),0)
-	_detail_scroll.size = Vector2(detail_width,maxf(160.0,size.y-_origin.y-24.0))
+	_detail_scroll.size = Vector2(detail_width,maxf(160.0,size.y-_world_view_rect.position.y-24.0))
 	_present()
+	queue_redraw()
+
+
+func _renaissance_selection_centre() -> Vector2:
+	if not _compact_cut_target.is_empty():
+		for compact: Dictionary in _display_compacts:
+			if compact.get("active",false) and int(compact.slot)==int(_compact_cut_target.slot) and str(compact.observation.destination_generation)==str(_compact_cut_target.generation):
+				var pose: Array = compact.observation.pose
+				return Transform2D(float(pose[2]),Vector2(pose[0],pose[1]))*(Vector2(compact.bounds[2],compact.bounds[3])*0.5)
+		if _compact_cut_target.get("retired",false):
+			var pose: Array = _compact_cut_target.pose
+			return Transform2D(float(pose[2]),Vector2(pose[0],pose[1]))*(Vector2(_compact_cut_target.bounds[2],_compact_cut_target.bounds[3])*0.5)
+	if not _cell_inspection.is_empty() and _cell_inspection.get("representation","")=="native":
+		return Vector2(_cell_inspection.world_cell[0],_cell_inspection.world_cell[1])+Vector2(0.5,0.5)
+	var selected: Dictionary = _selected_shard()
+	if not selected.is_empty():
+		return Vector2(float(selected.position_x),float(selected.position_y))+Transform2D(float(selected.rotation),Vector2.ZERO)*(Vector2(int(selected.width),int(selected.height))*0.5)
+	return Vector2(_extent)*0.5
+
+
+func _set_renaissance_view(zoom: int) -> void:
+	if zoom not in [1,2,4]:
+		return
+	_view_focus_world = _renaissance_selection_centre()
+	_view_zoom = zoom
+	_view_picker.select([1,2,4].find(zoom))
+	_layout()
+	_notice.text = "Whole World view restored." if zoom==1 else "View %d× focused on the selected material. Focus selection recentres it; material outside this clipped view remains simulated." % zoom
+
+
+func _focus_renaissance_selection() -> void:
+	_set_renaissance_view(2 if _view_zoom==1 else _view_zoom)
 
 
 func _queue_renaissance_layout() -> void:
@@ -808,6 +976,9 @@ func _record_renaissance_event(kind: String, receipt: Dictionary) -> void:
 
 func _queue_renaissance_route(compact: bool) -> Dictionary:
 	_pause_renaissance_edit()
+	if not _compact_cut_target.is_empty():
+		_notice.text = "Select a full coherent body to release a detached component. Compact-cell cuts use Cut compact cell."
+		return {"accepted":false,"reason":"selected_target_is_compact"}
 	if _renaissance_busy():
 		return {"accepted":false,"reason":"workshop_transition_pending"}
 	var ids: Array[int] = _batch_selection.duplicate()
@@ -850,7 +1021,9 @@ func _retire_renaissance_compact() -> void:
 
 
 func _pump_renaissance_work() -> void:
-	if _native_edit_pumping and _owner != null:
+	if _compact_cut_pumping and _owner != null:
+		_pump_compact_cut()
+	elif _native_edit_pumping and _owner != null:
 		_pause_renaissance_edit()
 		var receipt: Dictionary = _owner.continue_m5_native_edit()
 		_record_renaissance_event("native-authoring-terrain",receipt)
@@ -925,6 +1098,7 @@ func _retire_world() -> bool:
 		_batch_selection.clear()
 		_retirement_pumping = false
 		_native_edit_pumping = false
+		_compact_cut_pumping = false
 		_policy_resume_after_retirement = false
 		_representation_policy.reset()
 		_last_policy_frontier.clear()
@@ -955,7 +1129,12 @@ func _export_renaissance_diagnostics() -> void:
 		"engine":Engine.get_version_info(),"platform":OS.get_name(),"display":_display_observation(),
 		"native_tick":_world.get_tick_index(),"complete_material_counts":_renaissance_census(status),
 		"m5":status,"events":_diagnostic_events,"component_inspection":_component_inspection,
-		"cell_inspection":_cell_inspection,"scope":"Detached diagnostic observations; not a live save or physical owner acceptance"}
+		"cell_inspection":_cell_inspection,"compact_cut_target":_compact_cut_target,"compact_cut_receipt":_last_compact_cut_receipt,
+		"compact_cut_pipeline":{"pumping":_compact_cut_pumping,"operations":_compact_cut_pipeline,
+			"scope":"At most one bounded owner call per process frame; monotonic main-thread wall time includes scheduling and publication separately"},
+		"presentation_view":{"zoom":_view_zoom,"focus_world":[_view_focus_world.x,_view_focus_world.y],
+			"clip":[_world_view_rect.position.x,_world_view_rect.position.y,_world_view_rect.size.x,_world_view_rect.size.y]},
+		"scope":"Detached diagnostic observations; not a live save or physical owner acceptance"}
 	report["representation_policy"] = _representation_policy.status()
 	report["policy_enabled"] = {"route_after_cut":_auto_route_after_cut,"resting_retirement":_auto_retire_resting}
 	report["authored_scene"] = {"scenario":_active_scenario,"key":_gallery_recipe.get("key","original-fixture"),
@@ -975,7 +1154,7 @@ func _export_renaissance_diagnostics() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
-		_cursor_cell = Vector2i(_world_sprite.to_local(event.position).floor())
+		_cursor_cell = Vector2i(_world_sprite.to_local(event.position).floor()) if _world_view_rect.has_point(event.position) else Vector2i(-1,-1)
 		if _rectangle_start.x>=0:
 			_overlay.queue_redraw()
 	if event is InputEventKey and event.pressed and not event.echo:
@@ -990,7 +1169,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		var at := Vector2i(_world_sprite.to_local(event.position).floor())
-		if not Rect2i(Vector2i.ZERO,_extent).has_point(at):
+		if not _world_view_rect.has_point(event.position) or not Rect2i(Vector2i.ZERO,_extent).has_point(at):
 			if not event.pressed:
 				_rectangle_start = Vector2i(-1,-1)
 				_last_painted = Vector2i(-1,-1)
@@ -1015,16 +1194,20 @@ func _unhandled_input(event: InputEvent) -> void:
 			_last_painted = Vector2i(-1,-1)
 	elif event is InputEventMouseMotion and (event.button_mask & MOUSE_BUTTON_MASK_LEFT)!=0 and _tool in [2,3,4,5,7,9,10,11,12]:
 		var at := Vector2i(_world_sprite.to_local(event.position).floor())
-		if Rect2i(Vector2i.ZERO,_extent).has_point(at):
+		if _world_view_rect.has_point(event.position) and Rect2i(Vector2i.ZERO,_extent).has_point(at):
 			_apply_renaissance_tool(at,event.position)
 	else:
 		super._unhandled_input(event)
 
 
 func _select_renaissance_batch(screen: Vector2) -> void:
+	if _owner != null and _owner.has_method("request_m5_micro_split") and _owner._m5_split_pending:
+		_notice.text = "The compact cut keeps its selected source until custody completes."
+		return
 	var hit: Dictionary = _renaissance_body_at(screen)
 	if hit.is_empty():
 		return
+	_compact_cut_target.clear()
 	_selected = int(hit.id)
 	if _batch_selection.has(_selected):
 		_batch_selection.erase(_selected)
@@ -1035,7 +1218,7 @@ func _select_renaissance_batch(screen: Vector2) -> void:
 
 
 func _renaissance_body_at(screen: Vector2) -> Dictionary:
-	if _owner == null:
+	if _owner == null or not _world_view_rect.has_point(screen):
 		return {}
 	for id: Variant in _sprites:
 		var sprite: Sprite2D = _sprites[id]
@@ -1049,19 +1232,30 @@ func _renaissance_body_at(screen: Vector2) -> Dictionary:
 	return {}
 
 
-func _renaissance_material_name(material: int) -> String:
+func _load_renaissance_material_presentation() -> void:
 	# A cold, read-only lookup from the loaded native catalogue. It is never
 	# consulted by authoring, chemical rules or representation eligibility.
+	# Compact admission currently requires ambient, zero-state RedBrick, so its
+	# native base colour is also the full-coherent material pixel colour.
 	if _material_labels.is_empty() and ClassDB.class_exists(&"CyberDemoBridge"):
 		var bridge: Object = ClassDB.instantiate(&"CyberDemoBridge")
 		if bridge != null and bridge.has_method("inspect_material_catalogue"):
 			var catalogue: Dictionary = bridge.inspect_material_catalogue()
 			for entry: Dictionary in catalogue.get("materials",[]):
 				_material_labels[int(entry.id)] = str(entry.name)
+				var rgba: Array = entry.get("rgba",[])
+				if rgba.size()==4:
+					_material_colours[int(entry.id)] = Color8(int(rgba[0]),int(rgba[1]),int(rgba[2]),int(rgba[3]))
+
+
+func _renaissance_material_name(material: int) -> String:
+	_load_renaissance_material_presentation()
 	return str(_material_labels.get(material,"material %d" % material))
 
 
 func _renaissance_compact_at(screen: Vector2) -> Dictionary:
+	if not _world_view_rect.has_point(screen):
+		return {}
 	var world_point: Vector2 = (screen-_origin)/_scale
 	for compact: Dictionary in _display_compacts:
 		if not compact.get("active",false):
@@ -1075,11 +1269,15 @@ func _renaissance_compact_at(screen: Vector2) -> Dictionary:
 		for atom: Dictionary in compact.inventory:
 			if int(atom.local_index) == local.y*width+local.x:
 				return {"slot":int(compact.slot),"generation":str(compact.observation.destination_generation),
-					"local":local,"atom":atom.duplicate(true),"pose":pose.duplicate()}
+					"local":local,"atom":atom.duplicate(true),"pose":pose.duplicate(),
+					"observation":compact.observation.duplicate(true),"bounds":compact.bounds.duplicate(),
+					"inventory":compact.inventory.duplicate(true)}
 	return {}
 
 
 func _inspect_renaissance_cell(screen: Vector2) -> Dictionary:
+	if not _world_view_rect.has_point(screen):
+		return {"ok":false,"reason":"outside_view"}
 	if _owner == null or _stopped or _renaissance_busy():
 		return {"ok":false,"reason":"completed_material_frontier_required"}
 	# Refresh the detached published geometry once on explicit inspection. No
@@ -1093,6 +1291,7 @@ func _inspect_renaissance_cell(screen: Vector2) -> Dictionary:
 		"scope":"Detached clicked payload; does not admit a transfer or preserve a live save"}
 	var hit: Dictionary = _renaissance_body_at(screen)
 	if not hit.is_empty():
+		_compact_cut_target.clear()
 		var shard: Dictionary = _owner._find_material(int(hit.id))
 		var index: int = int(hit.cell)
 		_selected = int(hit.id)
@@ -1104,6 +1303,15 @@ func _inspect_renaissance_cell(screen: Vector2) -> Dictionary:
 	else:
 		var compact: Dictionary = _renaissance_compact_at(screen)
 		if not compact.is_empty():
+			_pause_renaissance_edit()
+			_compact_cut_target = compact.duplicate(true)
+			_compact_cut_target["tick"] = int(_frame.tick)
+			var compact_image: Image = Image.create(int(compact.bounds[2]),int(compact.bounds[3]),false,Image.FORMAT_RGBA8)
+			compact_image.fill(Color.TRANSPARENT)
+			for atom: Dictionary in compact.inventory:
+				var local_index: int = int(atom.local_index)
+				compact_image.set_pixel(local_index%compact_image.get_width(),local_index/compact_image.get_width(),_material_colours.get(int(atom.material),Color.MAGENTA))
+			_compact_cut_texture = ImageTexture.create_from_image(compact_image)
 			_compact_slot = int(compact.slot)
 			_compact_picker.select(_compact_slot)
 			observation.merge({"representation":"compact","slot":compact.slot,"generation":compact.generation,
@@ -1112,6 +1320,7 @@ func _inspect_renaissance_cell(screen: Vector2) -> Dictionary:
 				"payload":{"material":int(compact.atom.material),"state_a":int(compact.atom.state_a),
 					"state_b":int(compact.atom.state_b),"temperature":int(compact.atom.temperature)}})
 		else:
+			_compact_cut_target.clear()
 			var native: Dictionary = _world.object_shard_inspect_cell(at)
 			if not native.get("ok",false):
 				return native.duplicate(true)
@@ -1123,7 +1332,7 @@ func _inspect_renaissance_cell(screen: Vector2) -> Dictionary:
 	observation.payload["material_name"] = _renaissance_material_name(int(observation.payload.material))
 	_cell_inspection = observation.duplicate(true)
 	_detail_scroll.scroll_vertical = 0
-	_notice.text = "%s inspected. Payload snapshot is shown above the coherent-body controls." % observation.owner_label
+	_notice.text = "Paused on compact material. Cut compact cell targets this exact slot, generation and occupied cell; it needs two already-free slots." if observation.representation == "compact" else "%s inspected. Payload snapshot is shown above the coherent-body controls." % observation.owner_label
 	_present()
 	return observation.duplicate(true)
 
@@ -1148,6 +1357,8 @@ func _apply_renaissance_tool(at: Vector2i, screen: Vector2) -> void:
 		return
 	if _tool in [1,13] and _authoring_queue.is_empty():
 		_coherent_renaissance_cell(screen,"erase" if _tool == 1 else "ignite")
+	elif _tool == 14 and _authoring_queue.is_empty():
+		_stamp_renaissance_recut_module(at)
 	elif _tool == 8 and _authoring_queue.is_empty():
 		var cells: Array[Vector2i] = [at]
 		var receipt: Dictionary = _owner.request_m5_native_wake(cells)
@@ -1164,11 +1375,157 @@ func _cut_renaissance_cell(screen: Vector2) -> void:
 	_coherent_renaissance_cell(screen,"erase")
 
 
+func _stamp_renaissance_recut_module(at: Vector2i) -> Dictionary:
+	if _owner == null or _renaissance_busy():
+		return {"accepted":false,"reason":"workshop_transition_pending"}
+	var positions: Array[Vector2i] = []
+	for block: int in range(4):
+		for y: int in range(3):
+			for x: int in range(3):
+				positions.append(at+Vector2i(block*4+x,y))
+	for x: int in [3,7,11]:
+		positions.append(at+Vector2i(x,1))
+	for position: Vector2i in positions:
+		if not Rect2i(Vector2i.ZERO,_extent).has_point(position):
+			_notice.text = "Recut module refused before writes: its 15×3 footprint must fit inside the World."
+			return {"accepted":false,"reason":"recut_module_outside_world"}
+		var actual: Dictionary = _world.object_shard_inspect_cell(position)
+		if actual.get("owner","")!="World" or int(actual.get("material",-1))!=0:
+			_notice.text = "Recut module refused before writes: all 39 destinations must be empty native cells."
+			return {"accepted":false,"reason":"recut_module_destination_occupied"}
+	_pause_renaissance_edit()
+	for position: Vector2i in positions:
+		_authoring_queue.append({"position":position,"material":43,"expected_material":0})
+	var receipt: Dictionary = {"accepted":true,"queued_cells":positions.size(),"origin":[at.x,at.y],"bounds":[15,3]}
+	_record_renaissance_event("recut-module-authored",receipt)
+	_notice.text = "Queued 39 ambient RedBrick cells. Promote; Cut selected splits the centre neck. Release compact, let it clear its parent, then select the remaining neck cell and Cut compact cell."
+	return receipt
+
+
+func _cut_compact_selection(stop_after: String = "") -> Dictionary:
+	_pause_renaissance_edit()
+	if _compact_cut_target.is_empty() or _compact_cut_target.get("retired",false):
+		return {"accepted":false,"reason":"select_current_compact_cell"}
+	if _renaissance_busy():
+		_notice.text = "Compact cut held: complete the current owner transaction first."
+		return {"accepted":false,"reason":"workshop_transition_pending"}
+	if not _owner.has_method("request_m5_micro_split"):
+		var unsupported: Dictionary = {"accepted":false,"reason":"compact_recut_backend_unavailable"}
+		_publish_compact_cut_receipt(unsupported,"compact-cell-cut")
+		return unsupported
+	var started: int = Time.get_ticks_usec()
+	var receipt: Dictionary = _owner.request_m5_micro_split(int(_compact_cut_target.slot),int(_compact_cut_target.atom.local_index),stop_after,_compact_cut_target.observation,_compact_cut_target.atom)
+	_last_admission_usec = Time.get_ticks_usec()-started
+	_publish_compact_cut_receipt(receipt,"compact-cell-cut")
+	return receipt
+
+
+func _request_selected_cut() -> void:
+	if _compact_cut_target.is_empty():
+		_split_selected()
+		return
+	if _renaissance_busy():
+		_notice.text = "Compact cut held: complete the current owner transaction first."
+		return
+	_compact_cut_pipeline.clear()
+	_compact_cut_started_usec = Time.get_ticks_usec()
+	_compact_cut_last_frame = Engine.get_process_frames()
+	var before := _compact_cut_clock()
+	_last_admission_usec = 0
+	var receipt: Dictionary = _cut_compact_selection("Prepared")
+	_record_compact_cut_operation("prepare",before,_compact_cut_started_usec,_last_admission_usec,receipt)
+	_compact_cut_pumping = receipt.get("accepted",false) and _owner._m5_split_pending
+	if _compact_cut_pumping:
+		_notice.text = "Compact cut prepared. One bounded owner operation advances per frame; simulation and reset remain held."
+
+
+func _request_pending_transfer() -> void:
+	if _owner != null and _owner.has_method("continue_m5_micro_split") and _owner._m5_split_pending:
+		_pause_renaissance_edit()
+		_compact_cut_pumping = true
+		_compact_cut_last_frame = Engine.get_process_frames()
+		if _compact_cut_started_usec == 0:
+			_compact_cut_started_usec = Time.get_ticks_usec()
+		_notice.text = "Explicitly continuing the retained compact cut, one bounded owner operation per frame."
+		return
+	_complete_pending()
+
+
+func _compact_cut_clock() -> Dictionary:
+	return {"tick":_world.get_tick_index(),"physics_step":_owner._manual_step_count}
+
+
+func _record_compact_cut_operation(operation: String, before: Dictionary, started: int, owner_usec: int, receipt: Dictionary) -> void:
+	var finished: int = Time.get_ticks_usec()
+	var after := _compact_cut_clock()
+	_compact_cut_pipeline.append({"operation":operation,"process_frame":Engine.get_process_frames(),
+		"started_usec":started,"finished_usec":finished,"owner_elapsed_usec":owner_usec,
+		"other_main_thread_elapsed_usec":finished-started-owner_usec,"whole_elapsed_usec":finished-started,
+		"elapsed_since_request_usec":finished-_compact_cut_started_usec,
+		"tick_before":before.tick,"tick_after":after.tick,
+		"physics_step_before":before.physics_step,"physics_step_after":after.physics_step,
+		"accepted":bool(receipt.get("accepted",false)),"deferred":bool(receipt.get("deferred",false)),
+		"phase":str(_last_compact_cut_receipt.get("phase","refused")),
+		"reason":str(_last_compact_cut_receipt.get("reason","")),
+		"transaction":_last_compact_cut_receipt.get("transaction",0),"owner_pending":_owner._m5_split_pending})
+	if _compact_cut_pipeline.size()>64:
+		_compact_cut_pipeline.pop_front()
+
+
+func _pump_compact_cut() -> void:
+	var frame: int = Engine.get_process_frames()
+	if frame <= _compact_cut_last_frame:
+		return
+	_compact_cut_last_frame = frame
+	_pause_renaissance_edit()
+	var before := _compact_cut_clock()
+	var started: int = Time.get_ticks_usec()
+	var receipt: Dictionary = _owner.continue_m5_micro_split("",1)
+	var owner_usec: int = Time.get_ticks_usec()-started
+	_last_admission_usec = owner_usec
+	_publish_compact_cut_receipt(receipt,"compact-cell-cut-frame")
+	_record_compact_cut_operation("continue",before,started,owner_usec,receipt)
+	# A bounded forward-completion receipt is expected between successful
+	# stages. Every other refusal keeps custody and requires a new user action.
+	var expected_deferred: bool = receipt.get("deferred",false) and receipt.get("reason","")=="micro_split_forward_completion_deferred"
+	_compact_cut_pumping = _owner._m5_split_pending and (receipt.get("accepted",false) or expected_deferred)
+	if _compact_cut_pumping:
+		_notice.text = "Compact cut advancing at %s; simulation and reset remain held. One owner operation per frame." % str(_last_compact_cut_receipt.phase)
+	elif _owner._m5_split_pending:
+		_notice.text = "Compact cut stopped at %s: %s. Custody is retained. Use Complete pending transfer to retry explicitly." % [str(_last_compact_cut_receipt.phase),str(_last_compact_cut_receipt.reason)]
+
+
+func _publish_compact_cut_receipt(receipt: Dictionary, event_kind: String) -> void:
+	var split: Dictionary = receipt.get("compact_split",receipt.get("custody",{}).get("compact_split",{}))
+	var owner_pending: bool = _owner != null and _owner.has_method("request_m5_micro_split") and _owner._m5_split_pending
+	_last_compact_cut_receipt = {"accepted":bool(receipt.get("accepted",false)),
+		"reason":str(receipt.get("reason",receipt.get("outcome",""))),"phase":str(split.get("phase","refused")),
+		"pending":bool(split.get("pending",false)) or owner_pending,"source_slot":split.get("source_slot",_compact_cut_target.get("slot",-1)),
+		"transaction":split.get("transaction",0),"material_committed":bool(split.get("material_committed",false)),
+		"source_retirement":split.get("source_retirement",{}).duplicate(true)}
+	_record_renaissance_event(event_kind,_last_compact_cut_receipt)
+	if receipt.get("accepted",false) and split.get("phase","")=="Complete" and not _last_compact_cut_receipt.pending:
+		_compact_cut_target["retired"] = true
+		_notice.text = "Compact cut completed: one authored cell removed, two children installed, original resource retired. Select a child cell to inspect its own generation."
+	elif _last_compact_cut_receipt.pending:
+		_notice.text = "Compact cut holds custody at %s: %s. Complete pending transfer explicitly continues; simulation and reset remain blocked." % [str(split.get("phase","unknown")),_last_compact_cut_receipt.reason]
+	else:
+		var guidance: String = ""
+		match _last_compact_cut_receipt.reason:
+			"Capacity": guidance = " Two compact slots must already be free; existing fragments keep custody."
+			"Unsupported": guidance = " Select an ambient zero-state RedBrick neck cell whose removal makes exactly two connected children."
+			"micro_split_stale_selection", "Stale": guidance = " Reselect the current compact cell at a completed interval."
+			"DestinationUnavailable", "micro_split_contact", "micro_split_actual_contact_free_source_required": guidance = " Let the fragment clear its support and neighbours, pause, then select the neck again. The owner requires no contact and two clear cells."
+		_notice.text = "Compact cut refused: %s.%s" % [_last_compact_cut_receipt.reason,guidance]
+	_present()
+
+
 func _coherent_renaissance_cell(screen: Vector2, operation: String) -> void:
 	var hit: Dictionary = _renaissance_body_at(screen)
 	if hit.is_empty():
 		_notice.text = "Point at an occupied coherent material cell. Empty shape bounds are not material."
 		return
+	_compact_cut_target.clear()
 	var id: int = int(hit.id)
 	var receipt: Dictionary = _owner.request_material_action(id,int(hit.cell),operation)
 	var geometry_ready: bool = false
@@ -1270,6 +1627,9 @@ func _pump_renaissance_authoring() -> void:
 
 
 func _split_selected() -> void:
+	if not _compact_cut_target.is_empty():
+		_cut_compact_selection()
+		return
 	_pause_renaissance_edit()
 	if _renaissance_busy():
 		_notice.text = "Finish the owner transition before cutting another source."
@@ -1369,6 +1729,9 @@ func _step(commands: Array[Dictionary] = []) -> bool:
 
 
 func _pulse_selected() -> void:
+	if not _compact_cut_target.is_empty():
+		_notice.text = "Select a full coherent body for bounded impulses. The compact cut target is retained."
+		return
 	if _renaissance_busy():
 		return
 	_pause_renaissance_edit()
@@ -1400,6 +1763,8 @@ func _renaissance_timing(enabled: bool) -> void:
 
 
 func _inspect_renaissance_component() -> Dictionary:
+	if not _compact_cut_target.is_empty():
+		return {"accepted":false,"reason":"selected_target_is_compact"}
 	if _renaissance_busy():
 		return {"accepted":false,"reason":"workshop_transition_pending"}
 	_pause_renaissance_edit()

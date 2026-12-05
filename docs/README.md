@@ -4,13 +4,13 @@ status: Current
 document-kind: navigation
 scope: Entry routes and authority rules for the focused documentation hierarchy
 canonical-for: []
-last-reviewed: 2026-12-04
+last-reviewed: 2026-12-05
 related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.md, operations/documentation-maintenance.md, operations/microscenarios-programme.md, operations/development-claims-remediation-programme.md, operations/water-hybrid-pressure-extension-programme.md, operations/atlas-agent-runner.md, architecture/pressure-optimization.md]
 ---
 
 # CyberSand documentation
 
-**ObjectShard M5 continuing destruction — experimental / Draft/HOLD:** [ownership, reusable compact slots, native debris, authoring controls and qualification boundaries](operations/objectshard-m5-destruction-evaluation.md). [PR #924](https://github.com/techrote/cybersand/pull/924) extends the authenticated #917 substrate; ordinary sixteen-body capacity and Structures-off defaults remain unchanged.
+**ObjectShard M5 Destruction Renaissance 002 — experimental / Draft/HOLD:** [PR #941](https://github.com/techrote/cybersand/pull/941) continues the authenticated [#924](https://github.com/techrote/cybersand/pull/924) implementation. Read [ownership, moving cuts, reusable compact capacity, native debris and nine authored scenes](operations/objectshard-m5-destruction-evaluation.md), [readback performance boundaries](research/objectshard-m5-readback-performance.md), and the [source-specific mission evidence](audits/objectshard-m5-destruction-renaissance-002/README.md). Ordinary sixteen-body capacity and Structures-off defaults remain unchanged. Complete 405-case trajectory and cumulative 198-slot/Megaflora integration obligations remain open.
 
 **Mechanical consumer convergence — Draft/HOLD:** [native intervals and dynamic material ownership](architecture/mechanical-consumers.md), [shared environmental commands and finite actuators](architecture/mechanical-consumer-adapters.md), and [cumulative qualification and delivery](operations/mechanical-consumer-convergence.md). [Successor PR #886](https://github.com/techrote/cybersand/pull/886) is stacked on #863; physical Windows owner acceptance remains outstanding.
 

@@ -71,3 +71,141 @@ original native owner and Renaissance owner probes remain unchanged. A local
 ABBA run preserves every non-timing observation exactly; its large-population
 whole-interval medians are mixed, so this scoped result does not claim a general
 application speedup.
+
+The native/mechanical interval retains freshly constructed receipts privately
+instead of recursively copying the same values at each internal assignment.
+The caller-facing interval status, prepared identity, segment and completed
+interval remain detached. Cancellation also explicitly copies its outgoing
+receipt because it now shares a privately retained value. Native preparation
+retains its privately constructed cohort until the existing fresh commit
+comparison; the complete native pose receipt enters the freshly constructed
+result without an additional copy. Every authority, generation, material and
+consumed-time check still runs.
+
+The actual-engine M5_RECEIPT_ISOLATION_RESULT witness exercises two coherent
+bodies and a concurrent population of sixteen coherent bodies, one compact
+fragment and native debris. It corrupts returned nested observations at 184
+frontiers across one-, four- and sixteen-segment intervals, then continues real
+selected-backend and native stepping. Its independent reader compares returned
+and subsequent authority observations and rejects twelve altered evidence
+controls. This is an isolation gate, with no new trajectory equivalence claim.
+
+That witness also exposed an earlier snapshot defect: publishing cached packed
+arrays through a Dictionary could share a mutable wrapper. Calling fill() on
+the published material array corrupted later snapshot inventories without
+changing authoritative native payloads. The native bridge now explicitly
+duplicates all eight cached packed carrier arrays at publication. Internal
+owner synchronization can therefore retain its private detached snapshot row.
+The original false copy-on-write assumption and the failed observation witness
+remain recorded; the correction does not debit, credit or replace native matter.
+
+The synchronous material-owner loop also requests a bounded successful segment
+return. The public advance_segment method defaults to complete detached
+observations. Its explicit false argument returns exact completed generation,
+interval, segment and consumed-time accounting after all existing validation
+and native commitment. Refusals restore complete owner status and fresh full
+native custody, or explicitly report a retired native reference alongside its
+retained full retirement receipt. Partial material or mechanical progress stays
+explicit.
+
+Native mechanical_interval_status defaults to its complete readback. An
+explicit false argument omits the cohort export for internal scalar identity
+and clock checks; held, partial and retired states always retain full readback.
+The independent native preparation/commit cohort and material validations
+remain unchanged. The M5_INTERVAL_FRONTIER_RESULT witness checks the exact
+projection, default complete responses, mixed stepping and seven adverse cases:
+ordinary cancellation, stale native generation, consumed partial state,
+material-only partial state, malformed post-step payload and payload-time
+retirement, plus an extra advancement after successful completion. That last
+case preserves the complete prior interval without labelling it a new partial
+transaction. Its separate reader rejects thirteen altered evidence controls.
+
+World exposes a copied stored-payload query containing material, both state
+fields and authoritative temperature. It performs the same lookup and fallback
+rules as the four existing scalar stored queries, including cells hidden by a
+transient mask and ambient temperature when no thermal field exists. Coordinator
+inspection and native debris custody checks use this value to avoid resolving
+the same chunk four times. The scalar methods, Cell storage, solver laws and all
+complete payload comparisons remain unchanged.
+
+The native parity fixture compares both paths across every valid material in
+the compiled catalogue, arbitrary admitted byte states, thermal extrema,
+masked cells, absent chunks, sparse chunks outside the directory and three
+chunk sizes. It explicitly reports the catalogue size: the local qualified
+M5 descendant has 132 slots. This does not claim execution of the separate
+198-slot cumulative catalogue.
+
+The [stored-payload local qualification](../audits/objectshard-m5-destruction-renaissance-002/stored-payload-local.json)
+binds this query to implementation ae16588e and an exploratory GCC 14.2 runtime.
+It records 20,268 parity checks under both optimization and ASan/UBSan,
+182,144 checks across the complete original native ObjectShard suite plus the
+two added fixtures, and 40,245 actual-engine checks. The unchanged chemistry,
+partial-credit, lifecycle and synthesis readers pass alongside the new
+interruption and mutation-isolation readers. A local four-run ABBA comparison
+retains exact sampled traces and reduces pooled whole-owner medians from
+4,978 to 4,661 microseconds for mixed debris and from 9,574.5 to 9,041 for
+4,096 claims. Mixed and dense p99 results regress in this run, so these median
+observations do not establish a general tail-latency improvement. Pinned
+hosted comparison and Windows qualification remain separate obligations.
+
+The native snapshot API additionally accepts full_evidence, defaulting to true.
+Only the private population-synchronization loop requests a bounded export.
+That export retains every current scalar, identity, geometry, mass property,
+terrain chunk and transaction field; it omits the eight cell carrier arrays,
+material-count export, accounting and metrics serialization. Native snapshot
+construction, terrain preparation and all actual commitment validation still
+execute. Any aggregate M5 pending state or Coordinator pause/quarantine forces
+the full response. This includes compact split and retirement barriers through
+their shared pending predicates, without a separate phase list.
+
+The private synchronization frame never serves public material or presentation
+reads. Those calls obtain fresh full native snapshots and regenerate carriers
+when material revisions change. The retained _find_material lookup also upgrades
+an abbreviated private frame before returning a complete row to existing
+authoring, transition-policy and independent-evidence consumers. The
+M5_SYNC_SNAPSHOT_RESULT witness compares
+eighteen actual projections, mutates their returned nested values, and observes
+fresh public reads. It includes actual Wood ignition without a geometry change,
+an actual occupied-cell debit with geometry installation pending, and six
+forced-full custody frontiers through a four-atom native prefix. Its independent
+reader checks exact projection and subsequent public values and rejects fifteen
+altered-evidence controls. Eighteen actual off-owner requests refuse through the
+existing native owner fence before inspection of mutable pending state. Existing
+owner, chemistry, cancellation and lifecycle
+gates remain required.
+
+The [bounded synchronization local register](../audits/objectshard-m5-destruction-renaissance-002/bounded-sync-snapshot-local.json)
+binds the corrected complete-lookup implementation to 108,120 actual-engine
+checks across nineteen scripts and thirteen independent readers. It retains
+the original chemistry reader's failure on the earlier incomplete lookup, even
+though that process had reported success. No original scientific reader was
+changed to accept missing source carriers.
+
+The matched local ABBA run records pooled whole-owner medians of 1,259.5 to
+925 microseconds for the empty case, 3,951.5 to 3,572 for sixteen intact bodies,
+4,698.5 to 4,438.5 for mixed compact/native debris, and 9,615 to 9,561.5 for
+4,096 claims. All sampled raw traces agree. The dense median is effectively
+unchanged in this run; the empty-case p99 and some maxima regress. These remain
+exploratory local observations, with every run and adverse tail retained.
+Canonical hosted comparison must establish the integrated result.
+
+The [third hosted Linux independent review](../audits/objectshard-m5-destruction-renaissance-002/third-hosted-linux-independent-performance-review.md)
+checks all 168 raw processes and 84 matched pairs at frozen source
+82dfc8009af095d5d09113c3a1151e326d770773, before the stored-payload and bounded
+synchronization changes. All sampled traces match. Dense loaded medians improve
+23.10–25.13% and p99 improves 20.13–21.32% across configured workers 1, 2, 4 and 6;
+the 30% objectives remain unmet. The review retains every component-level
+regression, actual worker participation, memory change and admission timing.
+It establishes neither physical owner acceptance nor the 8 ms indivisible
+operation target.
+
+The [third hosted Windows independent review](../audits/objectshard-m5-destruction-renaissance-002/third-hosted-windows-independent-performance-review.md)
+completes the same 168-process population on Windows. Across both platforms,
+the strengthened independent reader verifies 336 raw processes, 168 matched
+pairs and 1,680 additional published timing values. All sampled traces match.
+Dense Windows loaded p50 improves 23.41–25.38% and p99 improves 20.99–21.58%;
+single-cut/four-worker loaded p99 instead regresses 9.45%, and the empty/six-worker
+whole-owner p99 regresses 2.23%. The largest Windows admission changes from
+104.691 to 58.790 ms. The measured longest bridge call is 13.433 ms, so even that
+subset exceeds 8 ms. These results retain their exact R3 source identity and do
+not qualify the later stored-payload or bounded-snapshot changes.

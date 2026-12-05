@@ -14,6 +14,8 @@ const ENTRIES: Array[Dictionary] = [
 	{"key":"acid-undercut","title":"Acid Undercut"},
 	{"key":"landslide-rubble","title":"Landslide and Rubble"},
 	{"key":"impact-cascade","title":"Impact Cascade"},
+	{"key":"timber-workshop","title":"Timber Workshop"},
+	{"key":"recut-workshop","title":"Recut Workshop"},
 ]
 
 
@@ -42,12 +44,32 @@ static func recipe(scenario: int) -> Dictionary:
 		5: _acid(value)
 		6: _landslide(value)
 		7: _impact(value)
+		8: _timber(value)
+		9: _recut(value)
 	value["expected_bodies"] = value.parts.size()
 	return value
 
 
 static func _part(value: Dictionary, name: String, material: int, rectangles: Array[Rect2i]) -> void:
 	value.parts.append({"name":name,"material":material,"rectangles":rectangles})
+
+
+static func _recut(value: Dictionary) -> void:
+	value.gravity = 24.0
+	value["initial_zoom"] = 4
+	value.instructions = "Slow-fall recutting: Impulse selected once (clockwise 60 preset); Cut selected; Release compact. Resume to clear the support, pause, inspect the middle neck, then Cut compact cell. Let children separate, pause and cut a remaining neck again."
+	value.domain = "Explicit slow-fall scene (gravity 24). Ambient RedBrick only; two free slots and clear two-cell surroundings are required for each compact cut. No automatic cuts or retirement."
+	var rectangles: Array[Rect2i] = []
+	for block: int in range(8):
+		rectangles.append(Rect2i(80+block*4,40,3,3))
+	for neck: int in range(7):
+		rectangles.append(Rect2i(83+neck*4,41,1,1))
+	_part(value,"Eight-block recut beam",43,rectangles)
+	# One native cell of air keeps authored discovery separate from the rooted
+	# terrain. The retained half subsequently lands on the real pedestal.
+	_terrain(value,Rect2i(80,44,15,180))
+	value["recut_recipe"] = {"initial_atoms":79,"first_full_cut":39,"first_compact_children":[19,19],
+		"second_compact_children":[9,9],"maximum_active_compacts":3,"spin_direction":4,"spin_strength":60}
 
 
 static func _terrain(value: Dictionary, rectangle: Rect2i, material: int = 1,
@@ -184,6 +206,22 @@ static func _impact(value: Dictionary) -> void:
 	_terrain(value,Rect2i(362,117,3,107))
 
 
+static func _timber(value: Dictionary) -> void:
+	value.environment = "thermal"
+	value.instructions = "Three pre-scorched Wood joints finish their existing burn countdown when you resume. Watch the supported loads fall as actual timber cells burn away. Inspect a hot joint, ignite more Wood, or remove a footing for another failure."
+	value.domain = "Existing Wood combustion with explicit authored burn state 16 and temperature 650 at each sacrificial joint. Fire/Smoke and lost Wood are accounted reactions. Hot/stateful M5 transfer remains unsupported."
+	for bay: int in range(3):
+		var x: int = 42 + bay*144
+		_part(value,"Timber cantilever %d" % (bay+1),7,
+			[Rect2i(x-4,214,48,6),Rect2i(x,162,4,52),Rect2i(x,158,12,4),
+			Rect2i(x+12,159,1,1),Rect2i(x+13,158,27,4)])
+		value.parts[-1]["state_overrides"] = [{"position":Vector2i(x+12,159),"state_a":0,"state_b":16,"temperature":650}]
+		_part(value,"Supported load %d" % (bay+1),62 if bay==1 else 43,[Rect2i(x+22,148,10,7)])
+		_support(value,"Timber bay %d footing" % (bay+1),[Rect2i(x-4,221,48,3)])
+	value["thermal_joints"] = [Vector2i(54,159),Vector2i(198,159),Vector2i(342,159)]
+	value["thermal_load_origins"] = [Vector2i(64,148),Vector2i(208,148),Vector2i(352,148)]
+
+
 static func payloads(value: Dictionary) -> Dictionary:
 	## Expand once during authored-start preparation. Duplicate coordinates are
 	## rejected across owners/materials; overlapping rectangles within one part
@@ -198,8 +236,19 @@ static func payloads(value: Dictionary) -> Dictionary:
 			for y: int in range(rectangle.position.y,rectangle.end.y):
 				for x: int in range(rectangle.position.x,rectangle.end.x):
 					local[Vector2i(x,y)] = true
+		var states: Dictionary = {}
+		for state: Dictionary in part.get("state_overrides",[]):
+			var point: Vector2i = state.get("position",Vector2i(-1,-1))
+			if not local.has(point) or states.has(point) or int(state.get("state_a",0))<0 or int(state.get("state_a",0))>65535 \
+				or int(state.get("state_b",0))<0 or int(state.get("state_b",0))>255 \
+				or int(state.get("temperature",200))<-32768 or int(state.get("temperature",200))>32767:
+				errors.append("invalid or repeated authored state override at %s" % point)
+				continue
+			states[point] = state
 		for point: Vector2i in local:
-			_append_payload(result,occupied,errors,point,int(part.material),0,0,200,"part:%d" % part_index)
+			var state: Dictionary = states.get(point,{})
+			_append_payload(result,occupied,errors,point,int(part.material),int(state.get("state_a",0)),
+				int(state.get("state_b",0)),int(state.get("temperature",200)),"part:%d" % part_index)
 		part_index += 1
 	for terrain: Dictionary in value.get("terrain",[]):
 		var rectangle: Rect2i = terrain.rectangle

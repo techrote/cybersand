@@ -26,6 +26,12 @@ The target is 1920×1080 with Godot 4.7 Compatibility rendering. Controls wrap a
 the detail panel scrolls. Hosted captures retain their actual window and rendered
 dimensions; they do not establish Windows 11 / Ryzen 5 5600X / TITAN RTX acceptance.
 
+For a closer look, select material and choose **View: 2×** or **View: 4×**.
+**Focus selection** recentres the view on the current full body, compact fragment
+or inspected native cell. **View: whole World** restores the original framing.
+The view is clipped to the canvas; off-canvas clicks cannot paint hidden cells.
+Material outside the focused view continues in the same World.
+
 ## Authored gallery
 
 | Scene | Experiment |
@@ -38,12 +44,18 @@ dimensions; they do not establish Windows 11 / Ryzen 5 5600X / TITAN RTX accepta
 | Acid Undercut | Add three Acid charges and observe existing Wood, RedBrick and SteelPlate erosion. |
 | Landslide and Rubble | Release coherent structures into loose cellular Sand. |
 | Impact Cascade | Release staged falling bodies into lower structures. |
+| Timber Workshop | Resume three pre-scorched Wood joints and watch existing combustion release the supported loads. |
+| Recut Workshop | Spin an eight-block beam and cut two successive compact generations while keeping three ordinary slots. |
 
 The original eleven scenarios remain available, including Blank authoring,
 Timber splinters, Steel frame and Brick crumble. The water scene is a bounded
 contact and accounting witness, not general buoyancy or fluid-displacement
 qualification. Acid reactions retain destroyed-material accounting and strength
 debit. These scenes execute existing native laws and actual mechanical motion.
+Timber Workshop deliberately starts its three sacrificial joints with burn
+countdown 16 and temperature 650. It attributes consumed Wood and emitted Fire
+and Smoke to the existing reaction ledger. It does not enable stateful M5
+material transfer.
 
 ## Author, select and cut
 
@@ -71,6 +83,70 @@ can retain admitted motion; unsupported material, state, geometry or occupancy
 retains source custody. **Impulse selected** is a bounded external command through
 the existing mechanical owner, not a finite-element fracture solver.
 
+### Cut an already detached compact fragment
+
+The compact recut is explicit and uses the exact cell you select. A useful
+specimen can be authored without a script:
+
+1. Choose **Blank authoring**, reset, select **Stamp recut module**, and click empty
+   canvas space well above the floor. The tool adds four 3×3 RedBrick blocks
+   joined by three one-cell necks: 39 material cells in a 15×3 footprint.
+2. Use **Promote painted structures**, then **Cut selected**. This removes the
+   middle neck and leaves two 19-cell halves in the same source owner.
+3. Use **Release compact**. One half becomes a compact fragment while the other
+   remains a full coherent body. Advance time until the compact is clear of its
+   parent, then pause. The actual UI witness uses 24 native intervals for this
+   empty-air specimen; other placements can require more or refuse.
+4. With **Select / inspect**, click the compact's remaining one-cell neck. The
+   laboratory pauses, shows its slot, generation and exact local cell, and changes
+   the action to **Cut compact cell**. A 4× focused view makes this small cell
+   easier to select. Click the neck again after changing to a current view if needed.
+5. Use **Cut compact cell**. The laboratory prepares the exact selected source,
+   then advances one bounded owner call per process frame while the World stays
+   paused. For this admitted specimen, the owner removes one authored cell,
+   installs two nine-cell children and retires the original resource and slot.
+   After completion, select a child to inspect its own generation, or
+   **Select next body** to restore the full-parent controls.
+
+The operation needs two already-free compact slots, ambient zero-state RedBrick,
+exactly two connected children after the erasure, no contact and a clear two-cell
+halo around the transformed source. It does not evict another fragment to create
+capacity. The inspector displays the actual refusal reason. Stepping after
+selection makes the old click stale; reselect the current cell before retrying.
+An ordinary rectangular child usually cannot be split by removing a single cell.
+
+During pending custody, simulation, reset and target/tool changes remain blocked.
+Expected intermediate stages continue from the original Cut action. A real
+refusal stops this progression and displays its actual reason. **Complete pending
+transfer** explicitly retries the same retained transaction in bounded calls; it
+does not resume simulation or dispose held material. A successfully retired
+selection stays labelled as the old source until you select a new target.
+Optional diagnostics show the separate owner call, other main-thread work and
+elapsed request wall times; the last includes scheduling between frames. These
+observations do not establish the 8 ms target or physical owner-machine FPS.
+Older evaluators without the recut backend refuse explicitly. Consult the
+source-bound qualification register for this evaluator's platform results.
+
+**Recut Workshop** provides the larger two-generation experiment directly.
+It starts paused and focused at 4×, with clockwise **Impulse 60** already selected.
+Press **Impulse selected** once, **Cut selected**, then **Release compact**.
+The 79-cell beam leaves a 39-cell full half above its native pedestal and a
+39-cell compact half with inherited spin. Resume until the compact has cleared
+the pedestal and parent, pause, inspect its middle neck, and use **Cut compact
+cell**. Its two 19-cell children need time to clear each other before one can
+be cut again into two nine-cell children. **View: whole World** helps locate
+falling material; **Focus selection** enlarges the selected neck.
+
+This scene explicitly uses gravity 24 for a slower fall; its native pedestal,
+body contact and inherited motion remain active. There are no scripted poses,
+forced sleep or automatic erasures. The bounded witness retains every failed
+contact/clearance attempt. Its final ownership is 39 full + 19 + 9 + 9 compact
+cells, with three attributed cut cells and three active compact slots. A further
+recut refuses **Capacity** because it needs two free slots. Waiting too long can
+bring the material into terrain contact; reset to replay rather than forcing an
+ineligible transfer. The original nine scenes and their timing populations remain
+separate from this appended experiment.
+
 ## Material and capacity boundaries
 
 The native World owns cellular matter. Full and compact coherent material uses
@@ -85,14 +161,24 @@ presentation copies do not own additional matter.
 
 The successor includes the complete simultaneous compact-envelope specimen:
 four 64-atom, sixteen-rectangle fragments plus sixteen full bodies. Its platform
-status belongs to the final qualification register. Its disposal is distinct
-from natural retirement and recycling.
+status belongs to the final qualification register. A separate maximum-population
+witness follows eight natural retirements and four slot reuses across two full
+compact populations, retaining sixteen full bodies. That witness uses
+flat-bottom inverted-comb RedBrick fragments, disjoint receiving columns and the
+existing rest/projection criteria; it does not admit arbitrary fragment shapes.
 
 Water, Sand, Wall, Acid and ignition tools use existing material identities.
 Active compact material still requires the bounded dry Wall/RedBrick World.
 Separate environmental scenes do not authorize Water, Wood, SteelPlate or Acid
 inside that compact domain. Hot or stateful material cannot enter an unsupported
 M5 transfer; refusal preserves custody instead of discarding state or temperature.
+
+The authenticated #924/main lineage currently contains 132 catalogue slots;
+the independently owned cumulative #905 lineage contains 198. This evaluator
+reports the actual loaded catalogue and preserves reserved ID 10. Compatibility
+with the complete 198-slot catalogue and Megaflora remains a separate integration
+and qualification obligation; appended identities alone do not import their
+native laws, authoring, save or mechanical edit-custody behavior.
 
 Support markers identify exact authored cells. Changed or replaced supports
 refuse stale removal. Support removal is an attributed sink; reagent placement

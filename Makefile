@@ -18,7 +18,7 @@ CORE_HEADERS := $(wildcard native/include/cybersand/*.hpp native/include/cybersa
 OBJECTSHARD_SOURCES := $(SIMULATION_SOURCES) native/src/object_shard.cpp native/src/object_shard_coordinator.cpp
 OBJECTSHARD_OBJECTS := $(patsubst native/src/%.cpp,$(BUILD_DIR)/objectshard-objects/%.o,$(OBJECTSHARD_SOURCES))
 OBJECTSHARD_SAN_OBJECTS := $(patsubst native/src/%.cpp,$(BUILD_DIR)/objectshard-objects/sanitized/%.o,$(OBJECTSHARD_SOURCES))
-OBJECTSHARD_TESTS := storage contact chemistry coordinator admission external_fire material_census digest_cache
+OBJECTSHARD_TESTS := storage contact chemistry coordinator admission external_fire material_census digest_cache stored_payload
 OBJECTSHARD_TEST_INCLUDES := $(wildcard native/tests/test_object_shard_*.inc)
 
 $(BUILD_DIR)/objectshard-objects/%.o: native/src/%.cpp $(CORE_HEADERS)
