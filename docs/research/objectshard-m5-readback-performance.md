@@ -81,6 +81,9 @@ admission p50 improves in all four pairs, with a median paired reduction of
 24.31%; dense loaded-owner p50 is 3.32% higher and remains adverse evidence.
 This supports the narrow admission change without claiming general throughput
 closure or replacing final pinned platform qualification.
+The ordinary refusal checks do not cover the existing native C++ exception
+handlers: those retain their explicit failed-state diagnostic without a full
+receipt. Allocation/exception injection was not performed for this change.
 
 The [bounded-response interruption witness](../audits/objectshard-m5-destruction-renaissance-002/fast-return-interruption-local.json)
 executes three deferred owner frontiers, a four-atom native prefix, a refused

@@ -47,6 +47,13 @@ external custody, absent compact physical readback and concealed refusal.
 The original interrupted-transfer witness retains its known four-atom prefix,
 stale cursor refusal, actual-resource failure, repair and exact completion.
 
+The full-refusal claim applies to ordinary returned native refusals and known
+partial commitment. The pre-existing native C++ catch handlers record failure
+and return `m5_exception_committed_state_retained` without reconstructing a full
+dictionary. That behavior is unchanged on both sides. This witness exercises
+an actual source mass mismatch; it does not inject allocation failure or a C++
+exception, and establishes no new exception-recovery guarantee.
+
 The initial local report printer encountered a Python type error after three
 successful programmes when applying `len()` to an integer control count. The
 original logs and process receipts were retained and reread; only the remaining
