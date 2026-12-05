@@ -62,6 +62,7 @@ from reduce_dynamic_destruction import reduce_report as reduce_dynamic_destructi
 from reduce_compact_envelope import reduce_report as reduce_compact_envelope, adverse as compact_envelope_adverse
 from reduce_scene_gallery import reduce_report as reduce_scene_gallery, adverse as scene_gallery_adverse
 from reduce_fast_return import reduce_report as reduce_fast_return, adverse_controls as fast_return_adverse
+from reduce_prepare_custody import reduce_report as reduce_prepare_custody, adverse_controls as prepare_custody_adverse
 from reduce_dynamic_native_boundary import reduce_report as reduce_dynamic_native_boundary, adverse as dynamic_native_boundary_adverse
 from reduce_compact_envelope_reuse import reduce_report as reduce_compact_envelope_reuse, adverse as compact_envelope_reuse_adverse
 from reduce_receipt_isolation import reduce_report as reduce_receipt_isolation, adverse_controls as receipt_isolation_adverse
@@ -373,6 +374,9 @@ def engine(args):
             elif marker=="M5_FAST_RETURN_RESULT":
                 reduction=reduce_fast_return(report)
                 reduction["adverse_controls"]=fast_return_adverse(report)
+            elif marker=="M5_PREPARE_CUSTODY_RESULT":
+                reduction=reduce_prepare_custody(report)
+                reduction["adverse_controls"]=prepare_custody_adverse(report)
             elif marker=="M5_DYNAMIC_NATIVE_BOUNDARY_RESULT":
                 reduction=reduce_dynamic_native_boundary(report)
                 reduction["adverse_controls"]=dynamic_native_boundary_adverse(report)
