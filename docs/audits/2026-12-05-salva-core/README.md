@@ -2,7 +2,7 @@
 
 Status: **experimental, Draft.** Evidence for draft PR techrote/cybersand#923 (branch `claude/salva-core-big-particles`, stacked on #893): Salva as the Workbench's core liquid solver. The design, every measurement and the handover notes are in [docs/architecture/workbench-salva.md](../../architecture/workbench-salva.md) (sections dated 2026-12-05, ending with "Handover"). This folder keeps the **visual evidence**, because pictures describe the desired behaviour better than numbers do, plus the prompt for the follow-up work in the two public forks.
 
-- Integration tracking issue: see the cybersand issue "Integrate Salva core (PR #923)".
+- Integration tracking issue: techrote/cybersand#954 ("Integrate Salva core (PR #923): handover").
 - Follow-up work outside this repository: [codex-handover-salva-forks.md](codex-handover-salva-forks.md) (techrote/salvaformance#10 and #11, techrote/godot-rapier-physics-pixelmod#11 and #12).
 - To reproduce a shot: run `godot/tests/probe_workbench_salva_timing.gd` windowed, with a canvas from `godot/tests/fixtures/salva_canvases/` (`--shot=` and `--out=`).
 
