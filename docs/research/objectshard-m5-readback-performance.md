@@ -10,6 +10,15 @@ related-documents: [../operations/objectshard-m5-destruction-evaluation.md]
 
 # ObjectShard M5 exact readback performance
 
+Recovery 003 additionally retains an exact material-local occupied enclosure on
+the exclusive Shard owner. Empty/non-Empty carrier transitions, preparation,
+partial-quarantine debits and disposal invalidate it. Product boundaries do not
+need a rigid-geometry rebuild to become visible, and each motion-domain query
+still reads current mass/COM. This bounded per-Shard value adds no per-cell bytes
+or capacity. The [recovered benchmark and native qualification](../audits/objectshard-m5-renaissance-recovery-003/native-occupied-bounds.md)
+separate exact new-fixture/native execution and domain-query microtimings from
+unmeasured whole-owner benefit and pending final integrated/Windows results.
+
 The Renaissance 002 candidate caches the existing canonical payload digest on
 its exclusive native owner. The digest still hashes every carrier, role and
 scheduling field, in exactly the existing order. Payload writes, clock-only

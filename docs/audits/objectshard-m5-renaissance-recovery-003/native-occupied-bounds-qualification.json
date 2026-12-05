@@ -1,0 +1,110 @@
+{
+  "schema": "cybersand.m5.recovered-native-qualification.v1",
+  "recovered_baseline": "c0329c9ec20f581d5de25a7a005194708f15d7d9",
+  "toolchain": "GCC 14.2 exploratory Linux",
+  "native_tests": [
+    {
+      "test": "storage",
+      "exit_code": 0,
+      "elapsed_seconds": 0.007889445001637796,
+      "log_sha256": "f8c11e5e1d146a4401fdd2e3dfd84125125fc552004a19f44ac287f8ce2642e0",
+      "checks": 13672,
+      "failures": 0
+    },
+    {
+      "test": "contact",
+      "exit_code": 0,
+      "elapsed_seconds": 0.0067045770010736305,
+      "log_sha256": "51f393c131c2d1f86e6dfbe04fdcb5f941472d12c8ea781bcad3b582ae8a35d7",
+      "checks": 81255,
+      "failures": 0
+    },
+    {
+      "test": "chemistry",
+      "exit_code": 0,
+      "elapsed_seconds": 0.15217258200209471,
+      "log_sha256": "06a8fc85daa6e3943d6b22f779c2e62bb84c745dcc8e0eeb0dd708fff3233bda",
+      "checks": 4472,
+      "failures": 0
+    },
+    {
+      "test": "coordinator",
+      "exit_code": 0,
+      "elapsed_seconds": 2.5862082050007302,
+      "log_sha256": "dd9c6b3858b3be54aa0e25a416aeab34e90e96ddfe4125619590938d08688879",
+      "checks": 25459,
+      "failures": 0
+    },
+    {
+      "test": "admission",
+      "exit_code": 0,
+      "elapsed_seconds": 0.06857453300108318,
+      "log_sha256": "0c2146664d17b4b84bafc5991477b1ca0ba6d1b105078c4b9920bbc8b1bad4bb",
+      "checks": 28092,
+      "failures": 0
+    },
+    {
+      "test": "external_fire",
+      "exit_code": 0,
+      "elapsed_seconds": 0.06987004799884744,
+      "log_sha256": "5b531f9c6206bf021ec4220f257a77e142760eb55a3b7198eeedd012fe1d218f",
+      "checks": 7261,
+      "failures": 0
+    },
+    {
+      "test": "material_census",
+      "exit_code": 0,
+      "elapsed_seconds": 0.011224353998841252,
+      "log_sha256": "bc98dfa5150a268ac350e75a7f7cdc254bb8eb5d575fdfc0b1fadc09b5f0ae54",
+      "checks": 22,
+      "failures": 0
+    },
+    {
+      "test": "digest_cache",
+      "exit_code": 0,
+      "elapsed_seconds": 0.007174438000220107,
+      "log_sha256": "825ad6b1389b01d25005aa710ce422c9281391e73a5e186521470074d3ca8f61",
+      "checks": 2621,
+      "failures": 0
+    },
+    {
+      "test": "stored_payload",
+      "exit_code": 0,
+      "elapsed_seconds": 0.05017355800009682,
+      "log_sha256": "5cdd9d3e226fc8e4caf67ec6381817a0d075e73bffb141f1f46452d93d1e5d08",
+      "checks": 20268,
+      "failures": 0
+    },
+    {
+      "test": "motion_cache",
+      "exit_code": 0,
+      "elapsed_seconds": 0.040678907000256004,
+      "log_sha256": "cf222b64a09021fa63bddec4382caa6e65a887d43949a392d9347f2073cb6bfa",
+      "checks": 12246,
+      "failures": 0
+    }
+  ],
+  "total_checks": 195368,
+  "sanitizer": {
+    "name": "ASan+UBSan",
+    "test": "motion_cache",
+    "checks": 12246,
+    "failures": 0,
+    "leak_detection": "disabled (not a leak qualification)",
+    "command": "g++ -std=c++20 -O1 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Inative/include -fsanitize=address,undefined -fno-omit-frame-pointer native/src/object_shard.cpp native/tests/test_object_shard_motion_cache.cpp; ASAN_OPTIONS=detect_leaks=0 test_motion_cache_sanitized"
+  },
+  "source_sha256": {
+    "native/src/object_shard.cpp": "ea7a29cd4f170bcf3d522efb8b76eb5c8248c18dbdd54f9ff101067b30c57405",
+    "native/include/cybersand/object_shard.hpp": "dd61e4473d35b8d4dea61c75d5f5b13b68c30ec000d79d4b41e117b6de3ebc0c",
+    "native/include/cybersand/object_shard_contact.hpp": "55fc31641a439fac48777fbc581954374528d75e66e279eb3f2d48c69453cf1a",
+    "native/tests/test_object_shard_motion_cache.cpp": "e731ba0252dfd82a000f23c90ac603c614aad7891d7ef93076cca7b8b466c3fe",
+    "native/bench/object_shard_motion_readback.cpp": "c12b87f0e7fa37ebf56ad9dd0416836c1dea779e424b10c6cd246a2f6348b70a"
+  },
+  "limitations": [
+    "Whole-owner benefit not yet measured for this change",
+    "Windows and final integrated runtime qualification pending",
+    "Original physical comparison failures remain unchanged",
+    "Compilation of all 10 suites succeeded; Makefile invocation with an absolute BUILD_DIR failed in its ./-prefixed execution path; all 10 exact binaries were then executed directly and passed",
+    "Initial new fixture mistakenly attempted unsupported Product/Cargo preparation; four setup assertions failed, then fixture was corrected to assert actual unsupported preparation and add Products only after ordinary structural activation. Production admission was not changed."
+  ]
+}
