@@ -2,6 +2,15 @@ name: MEGAFLORA-006 experimental qualification
 on:
   push:
     branches: [renaissance/megaflora-living-landscapes-performance-006]
+    paths:
+      - 'native/**'
+      - 'godot/scripts/**'
+      - 'godot/addons/**'
+      - 'tools/**'
+      - 'materials/**'
+      - 'tests/**'
+      - 'godot/tests/**'
+      - '!godot/tests/test_living_landscapes_006.gd'
 permissions:
   contents: read
 concurrency:

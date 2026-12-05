@@ -50,11 +50,15 @@ func _initialize() -> void:
 			else:
 				check(not saw_seed,"terrain must precede all seed placements: "+id)
 		check(seed_positions.size() > 5,"substantial seed population: "+id)
-		var save_name := "living-006-recipe-"+id
-		check(Setup.write_named(save_name,start).is_empty(),"authored start saves: "+id)
-		var reopened := Setup.read_named(save_name)
-		check(not reopened.has("error") and reopened.get("setup",{}) == start,"exact authored start reopens: "+id)
-		DirAccess.remove_absolute(Setup._path(save_name))
+		var save_name := "living006-recipe-%d" % seen.size()
+		var save_error := Setup.write_named(save_name,start)
+		check(save_error.is_empty(),"authored start saves: "+id+" "+save_error)
+		if save_error.is_empty():
+			var reopened := Setup.read_named(save_name)
+			check(not reopened.has("error") and reopened.get("setup",{}) == start,"exact authored start reopens: "+id+" "+str(reopened.get("error","")))
+			DirAccess.remove_absolute(Setup._path(save_name))
+		else:
+			check(false,"exact authored start reopens: "+id+" (save failed)")
 		print("LIVING_LANDSCAPE_006 ",id," extent=",start.extent," rectangles=",start.edits.size()," seeds=",seed_positions.size())
 	check(Starts.create("missing",policy).is_empty(),"unknown scene refuses")
 	print("LIVING_LANDSCAPES_006_RESULT ",JSON.stringify({"ok":failures.is_empty(),"checks":checks,"failures":failures}))
