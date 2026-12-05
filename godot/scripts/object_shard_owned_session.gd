@@ -160,7 +160,10 @@ func synchronize_population(discover: bool = true, maximum_operations: int = 256
 			if shard.get("owns_inventory",false):
 				retained[int(shard.id)] = true
 			if _material_bodies.has(int(shard.id)):
-				_material_bodies[int(shard.id)].native = shard.duplicate(true)
+				# This native snapshot is already detached and remains private to
+				# this owner. Public material_snapshot() obtains a separate value.
+				# Retain the current row; no caller receives this internal alias.
+				_material_bodies[int(shard.id)].native = shard
 		for id: Variant in _material_bodies.keys():
 			if not retained.has(id):
 				var retired: Dictionary = _retire_material_body(int(id))

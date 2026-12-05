@@ -953,9 +953,14 @@ Dictionary CyberObjectShardLab::snapshot(bool include_world) {
             carriers["roles"] = roles; carriers["incarnations"] = incarnations;
             cached={handle,shard.material_revision(),carriers};
             }
-            // Godot's packed values are copy-on-write. A later caller mutation
-            // cannot alter the native cache or another published observation.
-            row.merge(cached.values);
+            // Variant-held packed arrays can retain the same mutable wrapper
+            // across Dictionary publication. Copy each carrier at this public
+            // boundary: caller fill()/resize() must not poison the native cache
+            // or a separately completed material observation.
+            for (const char* name : {"materials", "rgba", "render_cells"})
+                row[name] = PackedByteArray(cached.values[name]).duplicate();
+            for (const char* name : {"states_a", "states_b", "temperature", "roles", "incarnations"})
+                row[name] = PackedInt32Array(cached.values[name]).duplicate();
             shards.push_back(row);
         }
         output["shards"] = shards;
