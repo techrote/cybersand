@@ -10,12 +10,14 @@ related-documents: [mechanical-consumer-convergence.md, ../architecture/mechanic
 
 # ObjectShard M5 continuing destruction evaluation
 
-**Current experimental implementation / Draft/HOLD:** [PR #924](https://github.com/techrote/cybersand/pull/924)
-extends the actual [#917 synthesis](https://github.com/techrote/cybersand/pull/917)
-on `renaissance/objectshard-m5-destruction-001`. Ordinary Structures remain off
-by default. This guide describes that branch, not an accepted mainline feature.
-The [dated audit](../audits/objectshard-m5-destruction-renaissance-001/README.md)
-owns executed source identities, failures, reductions and artifact custody.
+**Current experimental implementation / Draft/HOLD:** [PR #941](https://github.com/techrote/cybersand/pull/941)
+on `renaissance/objectshard-m5-destruction-002` continues the qualified
+[#924 reference](https://github.com/techrote/cybersand/pull/924) and the actual
+[#917 synthesis](https://github.com/techrote/cybersand/pull/917). Ordinary Structures
+remain off by default. This guide describes the experimental successor, not an
+accepted mainline feature. The original
+[dated audit](../audits/objectshard-m5-destruction-renaissance-001/README.md)
+retains #924's executed source identities, failures, reductions and artifact custody.
 
 The **Renaissance-002 successor** continues that qualified reference with an
 authored scene gallery, native environmental tools and more direct interaction.
@@ -233,6 +235,17 @@ body** cycles the actual full-body roster. Direction and strength selectors appl
 bounded linear or angular impulses through the selected mechanical owner.
 **Escape** cancels an uncommitted rectangle preview or batch selection. Releasing
 a rectangle outside the World cancels the gesture without writing.
+
+Clicking occupied full or compact material, or a native cell, now shows the
+actual material name, state A/B and stored temperature above the body inspector.
+Full and compact selection uses the completed transform and exact occupied local
+cell, so a frame hole does not intercept another material. A compact click also
+selects its explicit retirement slot. Native and compact inspection remain
+separate from the selected full body's cutting controls. The payload is a
+detached snapshot: its observed tick and the current tick stay visible, and
+another click refreshes it. Inspection itself owns no material and grants no
+transfer eligibility. Environmental state remains inspectable when an unsupported
+stateful transfer refuses. Diagnostic export includes this snapshot.
 
 Controls wrap within the available width, important scene instructions remain
 visible, and representation policies/retirement controls expand on demand. Native

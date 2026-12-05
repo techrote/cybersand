@@ -257,6 +257,24 @@ def reduce_report(report):
     require(tools["tool_readback"][0]["stored_material"] == 1 and tools["tool_readback"][1]["stored_material"] == 3
             and tools["tool_readback"][1]["actual"]["state_a"] == 255 and tools["tool_readback"][2]["stored_material"] == 8
             and tools["tool_readback"][2]["actual"]["temperature"] == 1200, "Environmental authoring payload changed")
+    inspections = tools["native_inspection"]
+    require(len(inspections) == 3, "Missing direct native environmental inspection")
+    authored_tools = census(tools["initial"]["counts"])
+    authored_tools[1] += 15
+    authored_tools[3] += 1
+    authored_tools[8] += 1
+    for inspection, direct in zip(inspections, tools["tool_readback"]):
+        observed = inspection["observation"]
+        payload = observed["payload"]
+        require(observed.get("ok") is True and observed["representation"] == "native" and
+                observed["owns_material"] is False and observed["native_instance_id"] == tools["initial"]["native_instance_id"]
+                and observed["world_cell"] == direct["position"] and observed["tick"] == tools["initial"]["tick"],
+                "Native material inspector changes custody, position or frontier")
+        require(inspection["direct"] == observed["native_readback"] == direct["actual"] and
+                all(payload[key] == direct["actual"][key] for key in ("material", "state_a", "state_b", "temperature")) and
+                payload["material_name"] == direct["actual"]["material_name"], "Native inspector misreports material state")
+        require(census(inspection["before"]) == census(inspection["after"]) == authored_tools,
+                "Material inspection alters actual native/coherent inventory")
     ignited, retained, continued = (observe(tools[k]) for k in ("ignited", "after_stateful_refusal", "thermal_after"))
     require(ignited["identity"] == retained["identity"] == continued["identity"] and
             tools["stateful_transfer"].get("accepted") is False and tools["stateful_transfer"].get("ok") is False
@@ -265,6 +283,34 @@ def reduce_report(report):
     later = sum(b["states_b"][i] for b in continued["bodies"].values() for i, m in enumerate(b["materials"]) if m == 7)
     require(burning > 0 and 0 < later < burning and tools["thermal_continued"] is True
             and continued["tick"] == retained["tick"] + 24, "Refused stateful material does not continue its real combustion state")
+    inspected = tools["burning_inspection"]
+    source = ignited["bodies"][digest_value(inspected["source_id"])]
+    cell = integer(inspected["local_index"], "inspected coherent cell", 0, len(source["roles"]) - 1)
+    require(inspected.get("ok") is True and inspected["representation"] == "full" and inspected["owns_material"] is False
+            and inspected["generation"] == source["generation"] and inspected["material_revision"] == source["material_revision"]
+            and inspected["geometry_revision"] == source["geometry_revision"] and inspected["tick"] == ignited["tick"]
+            and inspected["native_instance_id"] == tools["ignited"]["native_instance_id"]
+            and inspected["local_cell"] == [cell % source["width"], cell // source["width"]] and source["roles"][cell] == 1,
+            "Burning full-cell inspector uses stale or unoccupied geometry")
+    require(all(inspected["payload"][key] == source[values][cell] for key, values in
+                (("material", "materials"), ("state_a", "states_a"), ("state_b", "states_b"), ("temperature", "temperature")))
+            and inspected["payload"]["material"] == 7 and inspected["payload"]["state_b"] > 0,
+            "Burning full-cell inspection discards retained native state")
+    compact = tools["compact_inspection"]
+    inspected = compact["observation"]
+    atom = next((atom for atom in compact["inventory"] if atom["local_index"] == inspected["local_index"]), None)
+    require(atom is not None and compact["receipt"].get("accepted") is True and len(compact["inventory"]) == 25
+            and inspected.get("ok") is True and inspected["representation"] == "compact" and inspected["owns_material"] is False
+            and inspected["generation"] == compact["destination_generation"] and inspected["slot"] == compact["slot"] == 0,
+            "Compact inspector aliases a parent hole, different generation or empty slot")
+    require(all(inspected["payload"][key] == atom[key] for key in ("material", "state_a", "state_b", "temperature"))
+            and inspected["payload"]["material"] == 43 and inspected["payload"]["temperature"] == 200
+            and inspected["payload"]["state_a"] == inspected["payload"]["state_b"] == 0
+            and compact["stored_inspection"] == inspected, "Returned compact inspection aliases retained material state")
+    expected_compact = [0] * 256
+    expected_compact[1], expected_compact[43] = 2048, 815
+    require(census(compact["before"]) == census(compact["after"]) == expected_compact,
+            "Compact inspection changes the complete material census")
     captures = report.get("captures", [])
     if captures:
         require([capture["case"] for capture in captures] == [scene[0] for scene in SCENES],
@@ -317,6 +363,11 @@ def adverse(report):
         "offscreen_control": lambda r: r["records"][0]["layout"]["controls"][0].update(rectangle=[1900,0,40,30]),
         "clipped_detail_inspector": lambda r: r["records"][0]["layout"].update(detail_size=[1500,600]),
         "collapsed_optional_controls": lambda r: r["records"][-1]["expanded_layout"].update(advanced_visible=False),
+        "inspector_owns_material": lambda r: r["records"][-1]["native_inspection"][0]["observation"].update(owns_material=True),
+        "inspector_water_state_lost": lambda r: r["records"][-1]["native_inspection"][1]["observation"]["payload"].update(state_a=0),
+        "inspector_burning_state_lost": lambda r: r["records"][-1]["burning_inspection"]["payload"].update(state_b=0),
+        "inspector_compact_generation_stale": lambda r: r["records"][-1]["compact_inspection"]["observation"].update(generation="9"),
+        "inspector_compact_snapshot_alias": lambda r: r["records"][-1]["compact_inspection"]["stored_inspection"]["payload"].update(material=1),
     }
     if report.get("captures"):
         mutations.update({
