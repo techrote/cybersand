@@ -353,7 +353,7 @@ func run() -> void:
 		"image_pixel_changed":visible_change_usec >= 0 and changed_pixels>=32,
 		"failures":failures,
 		"measurement_boundary":"UI fill_at request to first changed post-draw WorldView framebuffer sample after matching native revision; excludes physical scanout",
-		"timing_note":"Native executor elapsed is scheduling-inclusive. Capture/planner are included in total wall time, but are not independently timestamped in this instrument-free fixture."
+		"timing_note":"Native executor elapsed is scheduling-inclusive. Opt-in phase profiles report measured inside-step wall time, capture elapsed, geometry/history preparation; outside-step time is a residual, not CPU or exclusive scheduler wait."
 	}
 	print("NATIVE_CREATIVE_VISIBLE ",JSON.stringify(result))
 	host.queue_free()

@@ -567,20 +567,24 @@ jobs:
           Remove-Item Env:PAINT_GENERATED_REOPEN -ErrorAction SilentlyContinue
           Invoke-Paint 'test_workbench_canvas' 'existing-canvas'
           Invoke-Paint 'test_worldgen_workbench' 'existing-generator'
+          $env:CYBERSAND_PAINT_CONTRACT_GATES='1'
+          $env:CYBERSAND_PAINT_CONTRACT_SAME_CYCLE='1'
+          Invoke-Paint 'test_paint_editor_native' 'same-cycle'
+          $line=Get-Content evidence/same-cycle.stdout.log | Where-Object { $_ -match '^PAINT_EDITOR_NATIVE ' }
+          if (@($line).Count -ne 1) { throw 'Missing diagnostic receipt' }
+          $receipt=$line.Substring('PAINT_EDITOR_NATIVE '.Length) | ConvertFrom-Json
+          if (@($receipt.failures).Count -ne 0 -or @($receipt.same_cycle_witnesses).Count -ne 7) { throw 'Incomplete same-cycle diagnostic' }
+          $receipt | ConvertTo-Json -Depth 50 | Set-Content -Encoding UTF8 evidence/same-cycle.json
+          $env:CYBERSAND_PAINT_CONTRACT_GATES='0'
+          $env:CYBERSAND_PAINT_CONTRACT_SAME_CYCLE='0'
       - name: Stage official engine notices and signed redistributable
         shell: pwsh
         run: |
-          $notices=Join-Path $env:RUNNER_TEMP 'creative-notices'
-          New-Item -ItemType Directory -Force $notices | Out-Null
-          foreach ($file in @('LICENSE.txt','COPYRIGHT.txt')) {
-            curl.exe -fL --retry 3 -o (Join-Path $notices $file) "https://raw.githubusercontent.com/godotengine/godot/5b4e0cb0f/$file"
-            if ($LASTEXITCODE -ne 0) { throw 'Engine notice download failed' }
-          }
-          $stage=Join-Path $env:RUNNER_TEMP 'creative-vc-runtime'
-          & tools/ci/stage_windows_vc_runtime.ps1 -Output $stage
-          if (!$?) { throw 'VC runtime stage failed' }
-          "CREATIVE_NOTICES=$notices" | Out-File -Append -FilePath $env:GITHUB_ENV
-          "CREATIVE_VC_STAGE=$stage" | Out-File -Append -FilePath $env:GITHUB_ENV
+          $deps=Join-Path $env:RUNNER_TEMP 'creative-dependencies'
+          & tools/pubpres_final/prepare_windows_dependencies.ps1 -Output $deps
+          if (!$?) { throw 'Licensed dependency stage failed' }
+          "CREATIVE_NOTICES=$(Join-Path $deps 'notices')" | Out-File -Append -FilePath $env:GITHUB_ENV
+          "CREATIVE_VC_STAGE=$(Join-Path $deps 'vc')" | Out-File -Append -FilePath $env:GITHUB_ENV
       - name: Assemble verified source-built self-contained Windows evaluator
         shell: pwsh
         run: |
