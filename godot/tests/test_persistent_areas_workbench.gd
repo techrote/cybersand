@@ -183,6 +183,22 @@ func exercise_expedition_write() -> void:
 		and int(controller.manifest.revision)>=1,"fresh expedition begins with seven durable tick-zero starts"): return
 	if not await expedition_config({"enabled":true,"deferred":false,"prefetch":false,"background":false,
 		"budget_bytes":512*1024*1024}): return
+	# An actual private native preparation must cross the extended-area worker
+	# protocol, import its exact owner and be reused at the travel boundary.
+	if not await expedition_config({"prefetch":true}): return
+	if not check(controller.request_prefetch("g"),"expedition chemical-lab prediction admitted"): return
+	if not await until(func() -> bool:
+		return not controller._prefetch_busy and not controller._cache.entry("g").hot.is_empty(),
+		"extended-area destination becomes inactive HOT",90000): return
+	var prepared_handle := int(controller._cache.entry("g").hot.handle)
+	var deserializations := int(controller._io_metrics.native_deserializations)
+	if not await travel("g"): return
+	if not check(int(controller._cache.entry("g").hot.handle)==prepared_handle
+		and int(controller._io_metrics.native_deserializations)==deserializations
+		and controller.operation.get("prefetch_hit",false),"extended-area arrival reuses actual privately prepared owner"): return
+	if not await expedition_config({"prefetch":false}): return
+	if not await travel("a"): return
+	check(int(controller.clock.game_ticks)==0,"zero-debt private preparation and travel add no time")
 	var initial_sources := {}
 	for id: String in AreaClock.EXPEDITION_IDS:
 		initial_sources[id] = str(controller.manifest.areas[id].authored_source_sha256)

@@ -1,7 +1,11 @@
 extends RefCounted
 
 # Bounded pure values are checked before they cross a native-owner thread.
+# The controller and cache admit the exact profile area set and session.
+# This transport validates only the fixed union of supported area identities;
+# it does not confer profile membership or permission to import a native owner.
 const Store = preload("res://scripts/persistent_area_store.gd")
+const Clock = preload("res://scripts/persistent_area_clock.gd")
 const Setup = preload("res://scripts/workbench_setup.gd")
 const MAX_RESERVATION_BYTES := 8*1024*1024*1024
 const EXECUTION_KEYS := ["worker_threads","chunk_size","activity_block_size","scheduling_core_size",
@@ -17,7 +21,7 @@ static func prefetch_error(value: Dictionary) -> String:
 	if not value.get("identity") is Dictionary: return "Prefetch area identity is absent."
 	var identity: Dictionary = value.identity
 	if not Store._keys(identity,["session_id","area_id","incarnation","runtime_sha256","authored_source_sha256"]) \
-			or not identity.get("area_id") is String or not identity.area_id in ["a","b","c"] \
+			or not identity.get("area_id") is String or not identity.area_id in Clock.EXPEDITION_IDS \
 			or not Store._hex(identity.get("session_id"),32) or not Store._hex(identity.get("incarnation"),32) \
 			or not Store._hex(identity.get("runtime_sha256"),64) or not Store._hex(identity.get("authored_source_sha256"),64):
 		return "Prefetch area, session, incarnation or source/runtime digest is malformed."

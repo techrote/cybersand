@@ -3,6 +3,7 @@ extends SceneTree
 const Clock = preload("res://scripts/persistent_area_clock.gd")
 const Routes = preload("res://scripts/persistent_area_connectivity.gd")
 const Store = preload("res://scripts/persistent_area_store.gd")
+const WorkerProtocol = preload("res://scripts/persistent_area_worker_protocol.gd")
 const Fixtures = preload("res://scripts/persistent_area_fixtures.gd")
 const Setup = preload("res://scripts/workbench_setup.gd")
 var checks := 0
@@ -150,5 +151,15 @@ func _initialize() -> void:
 	check(Store._recognized("area-g-0123456789abcdef0123456789abcdef.cypa",Clock.EXPEDITION_IDS)
 		and not Store._recognized("area-g-0123456789abcdef0123456789abcdef.cypa"),
 		"legacy store refuses expedition checkpoint names")
+	# Pure protocol shape tests; no native receipt authority is implied.
+	for id: String in Clock.EXPEDITION_IDS + ["h",""]:
+		var identity := {"session_id":"1".repeat(32),"area_id":id,"incarnation":"2".repeat(32),
+			"runtime_sha256":"3".repeat(64),"authored_source_sha256":"4".repeat(64)}
+		var request := {"identity":identity,"operation_id":"5".repeat(32),"advance_only":true,
+			"receipt":{"identity":identity.duplicate(true),"active":false},"max_ticks":2,"max_us":5000}
+		check(WorkerProtocol.prefetch_error(request).is_empty()==(id in Clock.EXPEDITION_IDS),
+			"bounded worker transport accepts exactly admitted area identity alphabet: "+id)
+		request.receipt.active = true
+		check(not WorkerProtocol.prefetch_error(request).is_empty(),"active native receipt cannot cross background transport: "+id)
 	print("GEN006_CLOCK checks=", checks, " failures=", failures)
 	quit(0 if failures == 0 else 1)

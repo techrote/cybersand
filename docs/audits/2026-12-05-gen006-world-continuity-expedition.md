@@ -28,3 +28,7 @@ godot --headless --path godot --audio-driver Dummy --script res://tests/test_per
 ```
 
 Write mode asserts authored wood and distinct marker sites, actual Empty edits, durable checkpoints, actual Ahead and inactive debt, safe cancellation/supersession refusal, seven-area revisits, a 1 MiB cache-pressure fallback and final hashes. Reopen mode compares complete native identity and clock, then revisits every area and validates persistent edits and physical state. Use a real display with `--persistent-require-graphics` and the Compatibility renderer for layout/framebuffer evidence. The test has not yet been run, and the commands above require the correct source-built native extension and installed Godot. The inherited legacy path remains separate. The chemical laboratory selects Acid as its legacy brush; Glass remains valid in authored rectangle stamps.
+
+## Extended-area private preparation closure
+
+The private-worker value protocol recognises only the fixed A–G alphabet, while controller/cache/store retain exact profile membership, session, incarnation and receipt admission. Previously the transport independently rejected D–G even for an admitted expedition. Added pure transport assertions for supported identities, unknown identities and active-receipt refusal; the write campaign now prepares the actual G native World from A, checks exact handle reuse, no additional native deserialization, a recorded prefetch hit and unchanged zero-debt game time. These are source assertions, not executed evidence.
