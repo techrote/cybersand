@@ -1,0 +1,67 @@
+{
+  "source": "26dc800174644d561a82a6406b2afe6d83bfba8b",
+  "tree": "4557a8b6ec0f9ceaec9282e8a16a40a9e452f9e2",
+  "runtime": {
+    "native": "0f115b812e10ceaf9c365559d7d93cbc4e4dbdde2abd558c5e68c17787419f7e",
+    "rapier": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+    "godot_archive": "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c",
+    "godot_binary": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "version": "4.7.stable.official.5b4e0cb0f"
+  },
+  "case0291": {
+    "artifact_id": 15959411171,
+    "run_id": 47582851686,
+    "fixture_sha256": "7ff95ba5fb0346b7f016cf673a412128dc21fc0e2f06738e19f4392ea0791978",
+    "raw_log_sha256": "9bb5429eafdb58baba51a6bf1eea53c07764eb432cb3e19d003a92dc089f39d4",
+    "full_boundaries": 630,
+    "native_boundaries": 630,
+    "unique_native_pose_steps": 145,
+    "mask_positive_area_census": {
+      "unmasked_zero_area": 68,
+      "masked_positive_area": 77,
+      "disagreements": 0
+    },
+    "first_positive_area_cells2": 2.60559572011197e-10,
+    "max_area_cells2": 1.2836688857789416e-9,
+    "first_mask": {
+      "native_tick": 92,
+      "mechanical_step": 1458,
+      "claim_serial": 31,
+      "material": 43,
+      "mask": 4081
+    },
+    "first_revocation": {
+      "native_tick": 93,
+      "mechanical_step": 1472,
+      "claim_serial": 31,
+      "material": 43
+    },
+    "geometry_revision": 3,
+    "applied_revision": 3,
+    "geometry_pending": false,
+    "physical_disposition": "FAIL",
+    "adverse_controls": {
+      "stale_digest": "REJECTED: Raw log SHA differs",
+      "rehashed_mask": "REJECTED: Mask and independent geometric clipping disagree"
+    }
+  },
+  "direct": {
+    "reset_refused": 35,
+    "warm_preparations": 69,
+    "warm_completed": 12,
+    "warm_preparation_only": 57,
+    "completed_intervals": 1440,
+    "all_preparations_inertia_matches_binary32_rounding": 69,
+    "inherited_absolute_inertia_check_failures": 26,
+    "max_absolute_inertia_difference": 0.0006510416678793263,
+    "completed_with_inherited_inertia_check_failures": 5,
+    "previously_unobserved_warm_preparations": 47,
+    "previously_unobserved_completed_trajectories": 0,
+    "exact_original_matched": 0
+  },
+  "campaigns": {
+    "initial_failed_before_engine": 47582758668,
+    "reset_and_trace_pass": 47582851686,
+    "warm_pass": 47583192561
+  }
+}
