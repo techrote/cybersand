@@ -5,7 +5,8 @@ import json
 from pathlib import Path
 import unittest
 
-from package_windows import verify_scientific_evidence, verify_compact_rest_evidence
+from package_windows import (verify_scientific_evidence, verify_compact_rest_evidence,
+                             verify_current_compact_rest_contract)
 
 
 class ScientificPackageEvidence(unittest.TestCase):
@@ -87,6 +88,20 @@ class RecoveredRestPackageEvidence(unittest.TestCase):
                 changed['physical_execution_disposition']=invalid
                 with self.assertRaises(ValueError):
                     verify_compact_rest_evidence(self.identity,self.qualification,changed)
+
+    def test_current_assembly_requires_its_exact_admission_contract(self):
+        # Contract-only controls, without inventing a Windows execution report.
+        from original_compact_rest_inputs import inputs
+        current={'admission_contract':inputs()['admission_contract']}
+        verify_current_compact_rest_contract(current)
+        wrong_case=copy.deepcopy(current)
+        wrong_case['admission_contract']['additional_prepare_cancel_cases'][0]['case_id']='M5-v1-0006-1-single-43-rest'
+        promoted=copy.deepcopy(current)
+        promoted['admission_contract']['physical_acceptance']=True
+        for invalid in ({},wrong_case,promoted):
+            with self.subTest(invalid=invalid):
+                with self.assertRaises(ValueError):
+                    verify_current_compact_rest_contract(invalid)
 
     def test_stale_population_and_promotion_are_refused(self):
         mutations={'schema':'other','execution_complete':False,'evidence_reduction':'FAIL',

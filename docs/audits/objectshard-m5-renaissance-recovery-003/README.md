@@ -78,6 +78,14 @@ separate [graphical archive identity](combined-graphical-archive.json).
 
 ## Qualification and limitations
 
+The [Recovery003 R5 candidate](r5-candidate.md) explicitly versions the single
+new compact-rest preparation while preserving all original case objects and
+the fixed fifteen paired identities. It also repairs pending native-motion
+observations and binds the package's census metadata to its exact source.
+The corrected local gates pass; the [R3](r3-hosted-disposition.json) and
+[R4 hosted failures](r4-hosted-disposition.json) remain unchanged. R5 requires
+fresh full hosted and portable-evaluator qualification.
+
 The [Recovery003 R4 candidate](r4-candidate.md) preserves R3 product code and
 corrects the actual cold-cache package startup failure. Each extracted programme
 now has a checked editor import and receipt. The complete Linux analogue passed;

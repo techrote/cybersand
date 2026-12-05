@@ -84,7 +84,15 @@ def verify_compact_rest_evidence(identity, qualification, report):
         'Recovered rest evidence changed the original matching or acceptance boundary')
     return {key:report.get(key) for key in ('physical_execution_disposition','admission_count',
         'paired_case_count','admission_dispositions','refusal_reasons','actual_engine_assertions',
-        'original405_matched_executions','original_405_fully_matched','representation_equivalence')}
+        'original405_matched_executions','original_405_fully_matched','representation_equivalence',
+        'admission_contract')}
+
+
+def verify_current_compact_rest_contract(report):
+    """Current assembly cannot relabel a different census as this source's v2."""
+    from original_compact_rest_inputs import inputs
+    campaign.require(report.get('admission_contract') == inputs()['admission_contract'],
+        'Recovered compact-rest admission contract differs from the exact package source')
 
 
 def exercise_extracted_recovery(root, console_name, evidence, manifest):
@@ -267,6 +275,7 @@ def main():
     scientific=verify_scientific_evidence(identity,q,scientific_reports)
     scientific_paths['original-compact-rest']=args.original_compact_rest
     scientific_reports['original-compact-rest']=json.loads(args.original_compact_rest.read_text(encoding='utf-8'))
+    verify_current_compact_rest_contract(scientific_reports['original-compact-rest'])
     scientific['original-compact-rest']=verify_compact_rest_evidence(identity,q,scientific_reports['original-compact-rest'])
     for name,path in scientific_paths.items():
         require(scientific_reports[name].get('qualification_sha256')==sha(args.qualification) and
