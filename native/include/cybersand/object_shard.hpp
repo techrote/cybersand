@@ -224,6 +224,10 @@ public:
     [[nodiscard]] bool surface(std::size_t index) const noexcept;
     [[nodiscard]] std::span<const std::uint64_t> occupied_mask() const noexcept { return occupied_mask_; }
     [[nodiscard]] std::span<const std::uint64_t> structural_mask() const noexcept { return structural_mask_; }
+    // Exact material-local enclosure of every occupied carrier, including
+    // Product and Cargo. Zero extents mean empty/retired storage. This derived
+    // value has the same exclusive native owner as the immutable mask view.
+    [[nodiscard]] Rect local_occupied_bounds() const noexcept;
     [[nodiscard]] std::uint64_t payload_digest() const noexcept;
     [[nodiscard]] MemoryUsage memory_usage() const noexcept;
 
@@ -261,6 +265,8 @@ private:
     // every payload/clock writer invalidates explicitly (including set_due).
     mutable std::uint64_t cached_payload_digest_{};
     mutable bool payload_digest_dirty_{true};
+    mutable Rect cached_occupied_bounds_{};
+    mutable bool occupied_bounds_dirty_{true};
     Bounds bounds_{};
     Phase phase_{Phase::Empty};
     bool authoritative_{}, geometry_dirty_{};

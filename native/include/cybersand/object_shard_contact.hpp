@@ -93,29 +93,18 @@ inline constexpr double kMaximumObservedRotation = 1.57079632679489661923;
     if (!bounds.width || !bounds.height || !std::isfinite(mass.mass) || mass.mass<=0 ||
         !std::isfinite(mass.com_x) || !std::isfinite(mass.com_y) ||
         mass.com_x<0 || mass.com_y<0 || mass.com_x>bounds.width || mass.com_y>bounds.height) return {};
-    std::size_t min_x=bounds.width,min_y=bounds.height,max_x=0,max_y=0;
-    bool occupied=false;
-    const auto mask=shard.occupied_mask();
-    for (std::size_t word=0;word<mask.size();++word) {
-        auto bits=mask[word];
-        while (bits) {
-            const auto index=word*64+static_cast<std::size_t>(std::countr_zero(bits));
-            bits&=bits-1;
-            if (index>=shard.area()) return {};
-            const auto x=index%bounds.width,y=index/bounds.width;
-            min_x=std::min(min_x,x);min_y=std::min(min_y,y);
-            max_x=std::max(max_x,x);max_y=std::max(max_y,y);occupied=true;
-        }
-    }
-    if (!occupied) return {};
+    const auto occupied=shard.local_occupied_bounds();
+    if (!occupied.width || !occupied.height) return {};
     // Water ports include the one-cell Moore ring; Sand apertures are inside
     // this same enclosure. Include Product and Cargo carriers, not only the
     // current rigid rectangle cover, without treating abandoned Empty storage
     // as physical material. Native local indices and capture origin stay fixed.
-    const auto low_x=static_cast<double>(min_x ? min_x-1 : 0);
-    const auto low_y=static_cast<double>(min_y ? min_y-1 : 0);
-    const auto high_x=static_cast<double>(std::min<std::size_t>(bounds.width,max_x+2));
-    const auto high_y=static_cast<double>(std::min<std::size_t>(bounds.height,max_y+2));
+    const auto low_x=static_cast<double>(occupied.x ? occupied.x-1 : 0);
+    const auto low_y=static_cast<double>(occupied.y ? occupied.y-1 : 0);
+    const auto high_x=static_cast<double>(std::min<std::size_t>(bounds.width,
+        static_cast<std::size_t>(occupied.x)+occupied.width+1));
+    const auto high_y=static_cast<double>(std::min<std::size_t>(bounds.height,
+        static_cast<std::size_t>(occupied.y)+occupied.height+1));
     const auto dx=std::max(std::abs(low_x-mass.com_x),std::abs(high_x-mass.com_x));
     const auto dy=std::max(std::abs(low_y-mass.com_y),std::abs(high_y-mass.com_y));
     const auto radius=magnitude(dx,dy);
