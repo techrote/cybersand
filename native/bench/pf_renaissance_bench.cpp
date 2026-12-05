@@ -220,7 +220,8 @@ WorldConfig make_config(const Args& a, int w, int h) {
     const auto variant = a.get("variant", "2");
     if (variant == "wave") cfg.wave_flow.enabled = true;  // contextual bulk-law reference
     // Mirrors accepted gameplay and #922's Fast Lip reference; balanced is exploratory.
-    if (variant == "wavegame" || variant == "wavefast" || variant == "wavebalanced") {
+    if (variant == "wavegame" || variant == "wavefast" || variant == "wavebalanced" ||
+        variant == "wavebalanced256") {
         auto& wave = cfg.wave_flow;
         wave.enabled = true; wave.substeps = 2; wave.gain = 32; wave.deep_gain = 32; wave.floor_gain = 1024;
         wave.flux_smoothing = 16; wave.coast = 32; wave.empty_pour_shift = 2; wave.damp_shift = 16;
@@ -230,8 +231,9 @@ WorldConfig make_config(const Args& a, int w, int h) {
         wave.spill.launch_budget = 128;
         if (variant == "wavefast") {
             wave.coast = 256; wave.substeps = 3; wave.spill.launch_speed = 512; wave.spill.launch_budget = 1024;
-        } else if (variant == "wavebalanced") {
-            wave.coast = 128; wave.spill.launch_speed = 384; wave.spill.launch_budget = 512;
+        } else if (variant == "wavebalanced" || variant == "wavebalanced256") {
+            wave.coast = 128; wave.spill.launch_speed = 384;
+            wave.spill.launch_budget = variant == "wavebalanced256" ? 256 : 512;
         }
         cfg.inertial_signed_vertical = false;
         cfg.ballistic_water.enabled = true;
@@ -248,7 +250,7 @@ WorldConfig make_config(const Args& a, int w, int h) {
             cfg.water_experiment_policy = WaterExperimentPolicy(static_cast<std::uint8_t>(a.num("massbits", 8)));
     }
 #endif
-    if (variant != "fm" && variant != "wave" && variant != "wavegame" && variant != "wavefast" && variant != "wavebalanced") {
+    if (variant != "fm" && variant != "wave" && variant != "wavegame" && variant != "wavefast" && variant != "wavebalanced" && variant != "wavebalanced256") {
         auto request = LiquidSolverPolicy::default_request();
         request[21] = 3;
         request[22] = (variant == "bulk" || variant == "b2") ? 2 : std::stoi(variant);
@@ -266,7 +268,8 @@ WorldConfig make_config(const Args& a, int w, int h) {
 // Untimed diagnostics. Visible grid mass is a spatial proxy, not the full
 // conserved ledger; overfill and ballistic quantity are reported separately.
 void hydro_sample(const World& world, const Scene& scene, long long tick) {
-    std::uint64_t mass = 0, mx = 0, my = 0, upper = 0, left = 0, probe_mass = 0;
+    std::uint64_t mass = 0, mx = 0, my = 0, mxx = 0, myy = 0, upper = 0, left = 0, probe_mass = 0;
+    std::uint64_t right_of_source = 0, below_source = 0, boundary_mass = 0;
     const auto& p = scene.probe;
     int minx = scene.width, maxx = -1, miny = scene.height, maxy = -1;
     for (int y = 0; y < scene.height; ++y) for (int x = 0; x < scene.width; ++x) {
@@ -274,6 +277,11 @@ void hydro_sample(const World& world, const Scene& scene, long long tick) {
         const auto q = static_cast<std::uint64_t>(world.liquid_mass(x,y));
         if (!q) continue;
         mass += q; mx += q * static_cast<std::uint64_t>(x); my += q * static_cast<std::uint64_t>(y);
+        mxx += q * static_cast<std::uint64_t>(x) * static_cast<std::uint64_t>(x);
+        myy += q * static_cast<std::uint64_t>(y) * static_cast<std::uint64_t>(y);
+        if (x >= p[0] + p[2]) right_of_source += q;
+        if (y >= p[1] + p[3]) below_source += q;
+        if (x == 0 || y == 0 || x == scene.width-1 || y == scene.height-1) boundary_mass += q;
         if (y < scene.height / 2) upper += q;
         if (x < scene.width / 2) left += q;
         if (x >= p[0] && x < p[0] + p[2] && y >= p[1] && y < p[1] + p[3]) probe_mass += q;
@@ -292,8 +300,15 @@ void hydro_sample(const World& world, const Scene& scene, long long tick) {
         max_abs_vx = std::max(max_abs_vx, std::abs(static_cast<double>(parcel.vx)) / BallisticWaterConfig::kQ);
         max_abs_vy = std::max(max_abs_vy, std::abs(static_cast<double>(parcel.vy)) / BallisticWaterConfig::kQ);
     }
+    const double cx = mass ? static_cast<double>(mx)/mass : 0.0;
+    const double cy = mass ? static_cast<double>(my)/mass : 0.0;
+    const double spread_x = mass ? std::sqrt(std::max(0.0, static_cast<double>(mxx)/mass - cx*cx)) : 0.0;
+    const double spread_y = mass ? std::sqrt(std::max(0.0, static_cast<double>(myy)/mass - cy*cy)) : 0.0;
     std::cout << "HYDRO tick=" << tick << " grid_mass=" << mass << " upper_mass=" << upper << " left_mass=" << left
               << " probe_mass=" << probe_mass << " max_abs_vx=" << max_abs_vx << " max_abs_vy=" << max_abs_vy
+              << " spread_x=" << spread_x << " spread_y=" << spread_y
+              << " right_of_source_mass=" << right_of_source << " below_source_mass=" << below_source
+              << " boundary_grid_mass=" << boundary_mass
               << " cx=" << (mass ? static_cast<double>(mx)/mass : -1.0) << " cy=" << (mass ? static_cast<double>(my)/mass : -1.0)
               << " width=" << (mass ? maxx-minx+1 : 0) << " height=" << (mass ? maxy-miny+1 : 0)
               << " visible=" << q.water_visible << " overfill=" << q.water_overfill << " ballistic=" << q.water_ballistic
@@ -344,6 +359,18 @@ int main(int argc, char** argv) {
             require(x >= 0 && y >= 0 && x < scene.width && y < scene.height &&
                     w > 0 && h > 0 && w <= scene.width-x && h <= scene.height-y, "invalid hydro probe rectangle");
             scene.probe = {static_cast<int>(x),static_cast<int>(y),static_cast<int>(w),static_cast<int>(h)};
+        }
+        // Native-only magnified authored start, preserving material proportions and probe.
+        // Never enlarge the interactive Workbench's admitted extent.
+        const auto scale = a.num("scale", 1);
+        require(scale == 1 || scale == 2, "scale outside 1..2");
+        if (scale == 2) {
+            require(scene.width <= 2048 && scene.height <= 2048, "scale base extent too large");
+            scene.width *= 2; scene.height *= 2;
+            for (auto& r : scene.rects) for (int i = 0; i < 4; ++i) r[static_cast<std::size_t>(i)] *= 2;
+            for (auto& actor : scene.actors) { actor.first *= 2; actor.second *= 2; }
+            if (scene.edit.first >= 0) { scene.edit.first *= 2; scene.edit.second *= 2; }
+            for (auto& value : scene.probe) value *= 2;
         }
         const auto cfg = make_config(a, scene.width, scene.height);
         World world(cfg);

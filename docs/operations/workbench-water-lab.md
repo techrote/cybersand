@@ -101,6 +101,8 @@ High-rate Wave spill uses a bounded 32768-slot pool; ordinary gameplay Wave and
 all launch defaults are unchanged. A profile does not modify worker count,
 other material assignments, or introduce a new simulation owner.
 
+Measured short-run comparison: [native campaign reduction](../audits/water-dynamics-006/campaign-47511385100.md). Balanced Lip increases drainage over Gameplay Wave with modest median cost in these fixtures; high-inertia PF has the fastest drawdown but is costly in dense canals. Neither is a new default.
+
 See [the experimental campaign](../audits/water-dynamics-006/README.md) for
 reproduction commands and outstanding admission evidence.
 

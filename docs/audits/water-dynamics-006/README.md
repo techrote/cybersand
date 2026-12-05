@@ -66,6 +66,10 @@ not a substitute for the full 600-tick counterbalanced matrix or actual
 application qualification. Artifacts are CI-only; no published runtime,
 production default, or merge authority is granted.
 
+## Original campaign recovery (2026-12-05)
+
+[Independent reduction and retained trade-offs](campaign-47511385100.md). Original five-job run passed at `f9c8c7efc1a0a17f0d01b30fcadb90cfb31efc03`; all five archives were downloaded and SHA-256 verified. Historical checkpoint below retains its original NOT RUN scope.
+
 ## Status and handoffs
 
 - Gallery and profile source: authored; engine compilation, stage/apply tests,

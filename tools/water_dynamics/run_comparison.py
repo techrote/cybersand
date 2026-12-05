@@ -23,6 +23,13 @@ PROFILES = {
     "pf_high": ["variant=b2", "pour=16", "inertia=1", "ballistic=1", "bcap=32768", "facerel=0"],
     "wave_balanced": ["variant=wavebalanced"],
 }
+# Additional benchmark-only points; the default eleven-profile campaign stays unchanged.
+REFERENCE_PROFILES = list(PROFILES)
+PROFILES.update({
+    "wave_budget256_large": ["variant=wavebalanced256", "bcap=32768"],
+    "wave_budget256_small": ["variant=wavebalanced256", "bcap=4096"],
+    "pf_inertia12": ["variant=b2", "pour=12", "inertia=1", "ballistic=1", "bcap=32768", "facerel=0"],
+})
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "native/bench/data/water_dynamics"
 SCENES = sorted(p.stem for p in DATA.glob("*-canvas.txt"))
@@ -52,8 +59,8 @@ def profile_matches(config, profile):
     c = {k: int(v) for k, v in config[0].items()}
     wave = profile.startswith("wave")
     bulk = profile.startswith("pf_")
-    pour = {"pf_pour": 8, "pf_inertia": 8, "pf_industrial": 24, "pf_high": 16}.get(profile, 0)
-    inertia = profile in ("pf_inertia", "pf_heavy", "pf_high")
+    pour = {"pf_pour": 8, "pf_inertia": 8, "pf_industrial": 24, "pf_high": 16, "pf_inertia12": 12}.get(profile, 0)
+    inertia = profile in ("pf_inertia", "pf_heavy", "pf_high", "pf_inertia12")
     if (c["wave"] != wave or c["pressure"] != profile.startswith("pf")
             or c["bulk"] != bulk or c["pour"] != pour or c["inertia"] != inertia
             or c["ballistic"] != (wave or pour > 0) or c["face"] != 0):
@@ -63,6 +70,8 @@ def profile_matches(config, profile):
             "wave": (2, 32, 256, 128, 4096),
             "wave_fast": (3, 256, 512, 1024, 32768),
             "wave_balanced": (2, 128, 384, 512, 32768),
+            "wave_budget256_large": (2, 128, 384, 256, 32768),
+            "wave_budget256_small": (2, 128, 384, 256, 4096),
         }[profile]
         return c["spill"] == 1 and (c["rounds"], c["coast"], c["speed"], c["budget"], c["capacity"]) == (
             rounds, coast, speed, budget, capacity)
@@ -99,7 +108,8 @@ def main():
     p.add_argument("bench", type=Path)
     p.add_argument("out", type=Path)
     p.add_argument("--scene", choices=SCENES, nargs="+", default=SCENES)
-    p.add_argument("--profile", choices=PROFILES, nargs="+", default=list(PROFILES))
+    p.add_argument("--profile", choices=PROFILES, nargs="+", default=REFERENCE_PROFILES)
+    p.add_argument("--scale", type=int, choices=[1,2], default=1, help="Native-only authored geometry magnification")
     p.add_argument("--workers", type=int, nargs="+", default=[1, 4, 6])
     p.add_argument("--ticks", type=int, default=600)
     p.add_argument("--warmup", type=int, default=60)
@@ -117,7 +127,7 @@ def main():
     out = a.out.resolve()
     out.mkdir(parents=True, exist_ok=False)
     source = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip()
-    identity = {"source": source, "bench_sha256": sha256(bench),
+    identity = {"source": source, "bench_sha256": sha256(bench), "scale": a.scale,
                 "scene_sha256": {scene: sha256(DATA / (scene + ".txt")) for scene in a.scene}}
     (out / "identity.json").write_text(json.dumps(identity, indent=2) + "\n", encoding="utf-8")
     lanes = ["performance"] + (["behavior"] if a.hydro else [])
@@ -132,10 +142,10 @@ def main():
                 hydro = a.hydro if lane == "behavior" else 0
                 cmd = [str(bench), scene, f"data={DATA}", f"workers={workers}", f"fine={fine}",
                        f"ticks={a.ticks}", f"warmup={a.warmup}", f"hydro={hydro}", f"verify={hydro}",
-                       f"csv={csv_path}", "ledger=1", "gas=0", "campaign=1", *PROFILES[profile]]
+                       f"csv={csv_path}", "ledger=1", "gas=0", "campaign=1", f"scale={a.scale}", *PROFILES[profile]]
                 probe = PROBES[scene.removesuffix("-canvas")]
                 cmd += [f"probe_{key}={value}" for key, value in zip(("x", "y", "w", "h"), probe)]
-                row = dict(key=key, command=cmd, profile=profile, scene=scene, workers=workers,
+                row = dict(key=key, command=cmd, profile=profile, scene=scene, workers=workers, scale=a.scale,
                            fine=fine, repeat=repeat, lane=lane, status="FAIL")
                 try:
                     result = subprocess.run(cmd, capture_output=True, text=True, timeout=a.timeout)
@@ -151,7 +161,9 @@ def main():
                     expected = [0] + list(range(hydro, total + 1, hydro)) if hydro else []
                     if hydro and expected[-1] != total:
                         expected.append(total)
-                    if (result.returncode == 0 and profile_matches(cc, profile)
+                    dims = [int(n)*a.scale for n in (DATA / (scene + ".txt")).read_text().splitlines()[0].split()]
+                    if (result.returncode == 0 and len(rr) == 1 and [int(rr[0]["w"]), int(rr[0]["h"])] == dims
+                            and profile_matches(cc, profile)
                             and validated(rr, hh, ticks, total, expected, scene, workers, fine, a.ticks)):
                         row["status"] = "EXECUTED"
                 except (OSError, KeyError, ValueError, subprocess.TimeoutExpired) as error:
