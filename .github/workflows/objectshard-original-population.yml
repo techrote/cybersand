@@ -1,0 +1,80 @@
+name: ObjectShard R5 original authored population 002
+on:
+  push:
+    branches: [preflight/objectshard-original-scientific-population-002]
+    paths:
+      - 'tools/preflight/objectshard_original_population.py'
+      - '.github/workflows/objectshard-original-population.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+jobs:
+  original-state:
+    strategy:
+      fail-fast: false
+      matrix:
+        cohort: [0, 5, 17, 36, trace0291]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: apparatus
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: '26dc800174644d561a82a6406b2afe6d83bfba8b'
+          path: r5
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: m5-renaissance-linux-engine-47554499215-1
+          run-id: 47554499215
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/r5-evidence
+      - name: Materialize selected runtime from frozen source
+        working-directory: r5
+        run: |
+          set -euo pipefail
+          python tools/ci/materialize_lfs.py --expected-source '26dc800174644d561a82a6406b2afe6d83bfba8b' --output "$RUNNER_TEMP/r5-lfs" \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so \
+            --include godot/tools/gentek_reciprocal
+          chmod +x godot/tools/gentek_reciprocal
+          curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/godot.zip" \
+            'https://downloads.godotengine.org/?flavor=stable&platform=linux.64&slug=linux.x86_64.zip&version=4.7'
+      - name: Direct original authoring or boundary observation
+        shell: bash
+        run: |
+          set -euo pipefail
+          cohort="${{ matrix.cohort }}"
+          args=(--shard-count 48)
+          if [[ "$cohort" == trace0291 ]]; then args+=(--trace0291); else args+=(--shard-index "$cohort"); fi
+          python apparatus/tools/preflight/objectshard_original_population.py --root r5 \
+            --archive "$RUNNER_TEMP/r5-evidence" --godot-archive "$RUNNER_TEMP/godot.zip" \
+            --platform linux "${args[@]}" --output "$RUNNER_TEMP/original-population"
+      - name: Verify real resume without rerunning completed cases
+        if: matrix.cohort != 'trace0291'
+        shell: bash
+        run: |
+          set -euo pipefail
+          find "$RUNNER_TEMP/original-population" -name actual-case.log -print0 | sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/logs-before.txt"
+          python apparatus/tools/preflight/objectshard_original_population.py --root r5 \
+            --archive "$RUNNER_TEMP/r5-evidence" --godot-archive "$RUNNER_TEMP/godot.zip" \
+            --platform linux --shard-count 48 --shard-index "${{ matrix.cohort }}" \
+            --output "$RUNNER_TEMP/original-population" --resume
+          sha256sum -c "$RUNNER_TEMP/logs-before.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: objectshard-original-population-${{ matrix.cohort }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/original-population/
+            ${{ runner.temp }}/r5-lfs/
+          retention-days: 90
+          if-no-files-found: error
