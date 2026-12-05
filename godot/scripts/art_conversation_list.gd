@@ -76,7 +76,7 @@ func set_item_text(index: int, caption: String) -> void:
 
 func refresh_navigation() -> void:
 	navigation.visible = expected_count > ROWS_PER_PAGE
-	previous_turns.disabled = page_start == 0
+	previous_turns.disabled = page_start == 0 or page_start-ROWS_PER_PAGE >= rows.size()
 	next_turns.disabled = page_start+ROWS_PER_PAGE >= rows.size()
 	jump_turn.editable = not rows.is_empty()
 	var end := mini(page_start+ROWS_PER_PAGE,rows.size())

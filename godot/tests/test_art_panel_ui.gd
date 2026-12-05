@@ -550,7 +550,7 @@ func large_conversation_checks() -> void:
 	var max_item_delta := 0
 	var min_item_delta: int = dialog.LIST_ITEMS_PER_FRAME
 	var progress_valid := true
-	var peak_visible_rows := dialog.messages.viewport.item_count
+	var peak_visible_rows: int = dialog.messages.viewport.item_count
 	var last_frame_usec := fill_started
 	var max_frame_gap_usec := 0
 	# This is a frame-paced algorithm, not a minimum-FPS promise. Each active

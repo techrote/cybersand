@@ -1,0 +1,106 @@
+name: Independent Art residual reproduction 004
+on:
+  push:
+    branches: ['qualification/independent-delivery-004-art-residual']
+    paths:
+      - 'godot/scripts/art_*.gd'
+      - 'godot/tests/test_art*.gd'
+      - '.github/workflows/independent-art-residual-004.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: independent-art-residual-004-${{ github.run_id }}
+  cancel-in-progress: false
+jobs:
+  windows-residual:
+    name: Exact-source Windows original residual arms
+    runs-on: windows-2022
+    timeout-minutes: 120
+    steps:
+      - name: Preserve exact source bytes and long paths
+        shell: bash
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Authenticate selected source and materialized runtime
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force evidence | Out-Null
+          if ((git rev-parse HEAD).Trim() -ne $env:GITHUB_SHA) { throw 'Wrong source' }
+          git lfs install --local
+          git lfs pull --include='godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll,godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll,godot/tools/gentek_reciprocal.exe' --exclude=''
+          if ($LASTEXITCODE -ne 0) { throw 'LFS materialization failed' }
+          python tools/ci/check_art_runtime.py --platform windows --output evidence/runtime-admission.json
+          if ($LASTEXITCODE -ne 0) { throw 'Current-source native/backend custody refused' }
+      - name: Authenticate official Godot 4.7
+        shell: pwsh
+        run: |
+          $zip = Join-Path $env:RUNNER_TEMP 'godot-win47.zip'
+          curl.exe -fL --retry 3 -o $zip 'https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip'
+          if ($LASTEXITCODE -ne 0) { throw 'Download failed' }
+          $expected = '41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9'
+          if ((Get-FileHash $zip -Algorithm SHA512).Hash.ToLowerInvariant() -ne $expected) { throw 'Godot checksum mismatch' }
+          Expand-Archive -Path $zip -DestinationPath (Join-Path $env:RUNNER_TEMP 'godot-win47')
+          'GODOT_EXE=' + (Join-Path $env:RUNNER_TEMP 'godot-win47/Godot_v4.7-stable_win64_console.exe') | Out-File -Append -FilePath $env:GITHUB_ENV
+      - name: Import and reproduce original failed arms without changing budgets
+        shell: pwsh
+        run: |
+          $receipts = [System.Collections.Generic.List[object]]::new()
+          function Invoke-OriginalGodot([string]$label, [string[]]$argv, [int]$limit, [string]$marker) {
+            $env:APPDATA = Join-Path $env:RUNNER_TEMP "independent-art-$label"
+            $env:LOCALAPPDATA = Join-Path $env:RUNNER_TEMP "independent-art-local-$label"
+            $env:CYBERSAND_TEST_ARTIFACT_DIR = Join-Path $env:GITHUB_WORKSPACE "evidence/$label"
+            foreach ($p in @($env:APPDATA,$env:LOCALAPPDATA,$env:CYBERSAND_TEST_ARTIFACT_DIR)) {
+              if (Test-Path $p) { throw "Fresh path required: $p" }
+              New-Item -ItemType Directory -Force $p | Out-Null
+            }
+            $stdout = "evidence/$label.stdout.log"
+            $stderr = "evidence/$label.stderr.log"
+            $proc = Start-Process -FilePath $env:GODOT_EXE -ArgumentList $argv -PassThru -NoNewWindow -RedirectStandardOutput $stdout -RedirectStandardError $stderr
+            $timer = [Diagnostics.Stopwatch]::StartNew()
+            try {
+              $timedOut = -not $proc.WaitForExit($limit * 1000)
+              if ($timedOut) { taskkill.exe /PID $proc.Id /T /F | Out-Null; $proc.WaitForExit() }
+              $proc.Refresh()
+              $output = (Get-Content $stdout -Raw -ErrorAction SilentlyContinue) + (Get-Content $stderr -Raw -ErrorAction SilentlyContinue)
+              $passed = -not $timedOut -and $proc.ExitCode -eq 0 -and $output -notmatch 'SCRIPT ERROR:|Parse Error:' -and ($marker -eq '' -or $output.Contains($marker))
+              $receipts.Add(@{case=$label;passed=$passed;exit_code=$proc.ExitCode;timed_out=$timedOut;watchdog_seconds=$limit;elapsed_ms=$timer.ElapsedMilliseconds;stdout_sha256=(Get-FileHash $stdout -Algorithm SHA256).Hash.ToLowerInvariant();stderr_sha256=(Get-FileHash $stderr -Algorithm SHA256).Hash.ToLowerInvariant()})
+              Write-Output "$label passed=$passed exit=$($proc.ExitCode) timed_out=$timedOut"
+              if (-not $passed) { Write-Warning "$label original gate failed; retaining raw evidence" }
+            } finally {
+              $proc.Dispose()
+              Remove-Item Env:CYBERSAND_TEST_ARTIFACT_DIR
+            }
+          }
+          Invoke-OriginalGodot 'import' @('--headless','--path','godot','--editor','--import') 180 ''
+          if (-not $receipts[0].passed) { throw 'Import failed; no application execution claim' }
+          Invoke-OriginalGodot 'paging-headless' @('--headless','--path','godot','-s','res://tests/test_art_conversation_paging.gd') 240 'ART_CONVERSATION_PAGING_RESULT '
+          Invoke-OriginalGodot 'panel-headless' @('--headless','--path','godot','-s','res://tests/test_art_panel_ui.gd') 240 'ART_PANEL_UI '
+          Invoke-OriginalGodot 'panel-displayed' @('--path','godot','--audio-driver','Dummy','--rendering-method','gl_compatibility','--rendering-driver','opengl3_angle','-s','res://tests/test_art_panel_ui.gd') 240 'ART_PANEL_UI '
+          $nativeBudget = [int](python tools/ci/execution_policy.py seconds graphical_case_seconds)
+          if ($LASTEXITCODE -ne 0 -or $nativeBudget -le 0) { throw 'Original native watchdog unavailable' }
+          Invoke-OriginalGodot 'native-displayed' @('--path','godot','--audio-driver','Dummy','--rendering-method','gl_compatibility','--rendering-driver','opengl3_angle','-s','res://tests/test_art_batch_native_render.gd') $nativeBudget 'ART_STAGE1_RESULT '
+          foreach ($group in @('network','preparation')) {
+            python tools/ci/run_art_workbench_final.py --godot $env:GODOT_EXE --project godot --output "evidence/art-final-displayed-$group" --group $group --graphical
+            $code = $LASTEXITCODE
+            $receipts.Add(@{case=$group;passed=($code -eq 0);exit_code=$code})
+          }
+          $tree = (git rev-parse 'HEAD^{tree}').Trim()
+          @{source_commit=$env:GITHUB_SHA;source_tree=$tree;scope='Focused original Windows adverse cases, not complete Art acceptance';cases=$receipts} | ConvertTo-Json -Depth 5 | Set-Content -Encoding utf8 evidence/residual-receipts.json
+          if (@($receipts | Where-Object { -not $_.passed }).Count -gt 0) { throw 'One or more original residual gates failed' }
+      - name: Retain originals including adverse results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: independent-art-residual-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: error
