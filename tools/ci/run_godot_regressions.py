@@ -47,6 +47,17 @@ def tested_inputs(root: Path, *, timeout: float | None = None) -> dict[str, str]
 # not pass/fail thresholds. Unknown tests deliberately receive a conservative
 # weight so new fixtures are never omitted and are unlikely to overload one shard.
 CASE_WEIGHTS_SECONDS = {
+    # CI-QUALIFICATION-RENAISSANCE-001: provisional upper-platform hints from
+    # clean run 46763740858, tested source 27f017d05ac48d8a915bb1ae66a6d3f4ba9aef9a.
+    # Previously unknown cases above 100s are rounded up to 5s; the existing
+    # 1.5x margin is applied below. These are not a qualified rolling baseline
+    # or acceptance limits. Full process watchdogs and scientific work remain.
+    "test_workbench_water_composition_native": 750.0,
+    "test_architecture_gameplay": 340.0,
+    "test_material_lab_ui": 270.0,
+    "test_material_lab_world": 140.0,
+    "test_persistent_area_advance_recovery": 145.0,
+    "test_persistent_area_hot_recovery": 110.0,
     # First Linux production-mount probe: 8.043s. This 30s provisional
     # cross-platform hint is not a Windows measurement or a watchdog change.
     "test_art_architecture_workbench": 30.0,

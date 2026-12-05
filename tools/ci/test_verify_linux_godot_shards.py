@@ -94,6 +94,20 @@ class LinuxCoverageTests(unittest.TestCase):
     def verify(self):
         return subject.verify(self.root, **self.options)
 
+    def test_contradictory_duplicate_exit_and_nonfinite_receipt_are_rejected(self):
+        path = self.reports[0]
+        raw = path.read_text()
+        mutations = (raw.replace('"returncode": 0', '"returncode": 19, "returncode": 0', 1),
+                     raw[:-1] + ', "untrusted_metric": NaN}',
+                     raw[:-1] + ', "untrusted_metric": 1e999}')
+        for changed in mutations:
+            with self.subTest(receipt=changed[-80:]):
+                path.write_text(changed)
+                with self.assertRaises(ValueError):
+                    self.verify()
+        path.write_text(raw)
+        self.assertEqual(self.verify()["status"], "passed")
+
     def test_selected_mixed_attempt_reports_keep_strict_source_and_artifact_binding(self):
         receipt = {"shards": {}}
         for index, path in enumerate(self.reports):

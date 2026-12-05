@@ -4,7 +4,7 @@ status: Current
 document-kind: runbook
 scope: Independent scheduling estimates, Godot and native watchdogs, hosted safety boundaries, retained failures and comparable performance history
 canonical-for: [ci-execution-watchdogs, advisory-performance-history, ci-scheduling]
-last-reviewed: 2026-11-21
+last-reviewed: 2026-12-02
 related-documents: [github-development-and-release.md, profiling-observability-and-performance.md, testing-validation-and-replay.md, ../audits/2026-10-31-execution-watchdog-modernization.md, ../audits/2026-11-03-linux-display-mesa-utils-removal.md]
 ---
 
@@ -64,9 +64,10 @@ only when that case's full allowance fits the remaining execution boundary.
 Unstarted cases are explicitly incomplete and fail coverage; an underestimate
 never shortens a running case's watchdog or silently counts missing work.
 
-The source inventory at intake is 246 Linux cases, including 13 rendered cases,
-and 233 applicable Windows cases. Machine discovery remains authoritative as
-the game expands. The dated [scheduling qualification](../audits/2026-11-01-ci-scheduling-qualification.md)
+The 2026-12-02 accepted-main intake at `7b991938a2b6` contains 565 Linux and 533
+applicable Windows cases in 36 and 34 shards. These are a dated observation,
+not hard-coded coverage totals; machine discovery remains authoritative as the
+game expands. The earlier [scheduling qualification](../audits/2026-11-01-ci-scheduling-qualification.md)
 records estimator inputs, selected counts, original results and limitations.
 The [hosted job limit](https://docs.github.com/en/actions/reference/limits) remains
 six hours; an individual case that cannot fit or an oversized matrix is rejected.
@@ -288,6 +289,59 @@ qualified runs intentionally report insufficient history.
 
 ## Reproducing the apparatus checks
 
+### Complete attempt-history cost accounting
+
+The accounting readers capture each bounded input once, then parse and hash
+those same bytes. Duplicate JSON keys, nonfinite numeric values and inputs above
+32 MiB are refused. This includes API snapshots, source plans, consolidated
+telemetry and original coverage receipts; changing a file during reduction
+cannot attach replacement bytes to previously parsed evidence.
+
+Job execution cost and step timing have separate completeness fields. Step
+timestamps outside their enclosing job, missing clocks or reversed clocks make
+the affected step metrics unavailable with explicit limitations. They do not
+erase a valid job duration. A skipped job containing an executed step is a
+contradictory inventory and is refused. If any original failed step has an
+invalid clock envelope, the first-failure interval is unavailable; a later valid
+failure is not silently substituted for the unknown first one.
+
+[`ci_run_metrics.py`](../../tools/ci/ci_run_metrics.py) binds both run metadata and
+complete paginated job inventories to the selected attempt. It recognizes the
+current and historical Windows shard names and leaves total cost unknown when
+execution clocks are missing. Its result describes an API representation, not
+necessarily work newly executed in that attempt. GitHub may assign new job IDs,
+creation clocks and attempt numbers to retained jobs whose execution clocks,
+runner and steps are unchanged.
+
+Use [`ci_retry_metrics.py`](../../tools/ci/ci_retry_metrics.py) for retry costs.
+Supply consecutive complete attempt records starting with attempt 1, explicit
+attempt-endpoint metadata, every original job page and the exact required job
+names to observe. The input schema is `github-actions-attempt-history-v1`, with
+`repository`, `required_jobs` and `attempts`; each attempt has `run` and
+`job_pages`. The tool hashes the input bytes, applies the accepted rerun execution
+identity, counts actual executions once and retains every original non-success.
+Contradictory retained metadata, incomplete pagination, unresolved old execution
+clocks and changing source identity are rejected.
+
+```sh
+python3 tools/ci/test_ci_run_metrics.py
+python3 tools/ci/test_ci_retry_metrics.py
+python3 tools/ci/ci_retry_metrics.py \
+  --history build/complete-attempt-history.json \
+  --output build/retry-cost.json
+```
+
+The report separates new and retained runner time, workflow-only peak occupancy,
+first observed failed step and time to explicitly registered required metadata.
+Runner-seconds are unweighted API-clock observations, not billing charges. Queue
+timestamps cannot distinguish matrix admission, dispatch, provisioning and shared
+account contention. A successful metadata report never establishes runtime,
+source-tree, case, package or physical-owner qualification; original independent
+reducers remain authoritative. Missing requirements or an unsuccessful final
+workflow cannot produce a reported-success requirements observation.
+
+### Execution and evidence controls
+
 ```sh
 python3 tools/ci/test_execution_policy.py
 python3 tools/ci/test_execution_telemetry.py
@@ -310,3 +364,25 @@ The [2026-11-29 stock submission reader correction](../audits/2026-11-29-stock-s
 retains full source-derived command equality for the official-engine held-limb
 fixture, including its exact target-OS/shard receipt path. Original failed
 aggregate evidence and the supplemental complete Windows replay remain distinct.
+
+
+## CI renaissance candidate resource admission
+
+The independent Draft/HOLD CI-QUALIFICATION-RENAISSANCE-001 candidate retains
+literal Linux/Windows regression caps 8/8, Native cap 6 and `fail-fast: false`.
+Its named GDExtension producers opt into two fresh extension compiler drivers;
+standalone builders retain their serial default. All source/flag/link/runtime
+identities and original process outcomes remain required. The Windows output
+basename stays canonical inside its private atomic-publication directory.
+
+The Linux dependency producer permits a maximum of four SCons workers only after
+`tools/ci/native_build_capacity.py` authenticates clean workflow source and complete
+hosted CPU, memory and inherited cgroup observations. Four usable CPUs and 4 GiB
+available memory are required; unknown or constrained environments retain two.
+The Windows dependency producer remains maximum two. A pre-build resource snapshot
+is not a peak-memory guarantee. Native/sanitizer parallelism does not change.
+
+The audit's [admission plan](../audits/ci-qualification-renaissance-001/admission-and-rollback.md)
+records paired component benefits, measured CPU increases, provisional scheduling
+estimates and unresolved whole-workflow qualification. Neither the resource
+selector nor an advisory status/model report can grant behavioural success.

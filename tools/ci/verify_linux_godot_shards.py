@@ -14,6 +14,7 @@ import godot_attempt_custody
 import verify_godot_shard_command
 import run_godot_regressions as runner
 import verify_retained_play_readback
+from performance_history import strict_json
 
 
 def require(condition: bool, message: str) -> None:
@@ -45,7 +46,8 @@ def verify(root: Path, *, cases: list, source: str, tree: str, runtime: dict,
     observed = []
     originals = []
     for path in paths:
-        report = json.loads(path.read_text(encoding="utf-8"))
+        report = strict_json(path.read_text(encoding="utf-8"))
+        require(isinstance(report, dict), "Invalid original Linux report")
         identity = report.get("identity", {})
         index = identity.get("shard_index")
         require(type(index) is int and 0 <= index < shard_count and index not in seen,
