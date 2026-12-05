@@ -57,6 +57,22 @@ func _run() -> void:
 	expect(clipped.get("accepted", false) and clipped.get("count", 0) == 6 and clipped.get("clipped", false),
 		"clipped boundary disc never targets off-world cells")
 
+	var taper_a := Vector2i(840, 90)
+	var taper_b := Vector2i(860, 90)
+	var taper: Dictionary = Shapes.line(taper_a,taper_b,4,extent,4096,true)
+	var reverse_taper: Dictionary = Shapes.line(taper_b,taper_a,4,extent,4096,true)
+	var straight: Dictionary = Shapes.line(taper_a,taper_b,4,extent,4096)
+	expect(taper.accepted and reverse_taper.accepted and taper.count < straight.count,
+		"tapered line is bounded and narrower than constant-radius line")
+	expect(taper.cells != reverse_taper.cells and taper.count == reverse_taper.count,
+		"taper has directed wide base and narrow tip")
+	var taper_points := {}
+	for i: int in range(0,taper.cells.size(),2):
+		taper_points[Vector2i(taper.cells[i],taper.cells[i+1])] = true
+	expect(taper_points.has(taper_a+Vector2i(0,4)) and taper_points.has(taper_b)
+		and not taper_points.has(taper_b+Vector2i(0,1)), "exact taper base and tip")
+	expect(not Shapes.line(taper_a,taper_b,4,extent,10,true).accepted,
+		"taper refuses without partial result at capacity")
 	var filled: Dictionary = Shapes.rectangle(Vector2i(800, 80), Vector2i(803, 82), true, extent)
 	expect(filled.get("accepted", false) and filled.get("count", 0) == 12, "inclusive filled rectangle")
 	expect(filled.get("cells", PackedInt32Array()) == Shapes.rectangle(
