@@ -244,7 +244,10 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
         const Dictionary& identity,Object* source_body,const Array& terrain_nodes,bool full_evidence) try {
     using namespace m5_bridge;
     auto refuse=[&](const char* reason){
-        Dictionary d;d["ok"]=false;d["accepted"]=false;d["reason"]=reason;return d;
+        // Opt-in bounded orchestration may only abbreviate successful,
+        // uninterrupted progress. Refusals expose the current full custody.
+        auto d=full_evidence?Dictionary{}:object_shard_m5_status();
+        d["ok"]=false;d["accepted"]=false;d["reason"]=reason;return d;
     };
     auto outcome=[&](os::Outcome value){
         auto d=refuse(os::outcome_name(value));d["outcome"]=os::outcome_name(value);return d;
@@ -260,7 +263,8 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
     // owner/phase/resource/material check below is identical in both modes.
     // Refusals and exceptional custody retain their complete existing evidence.
     auto successful_status=[&]() {
-        return full_evidence?object_shard_m5_status():object_shard_m5_presentation_status(false);
+        const bool partial=object_shard_m5_&&object_shard_m5_->phase==Phase::PartialCredit;
+        return full_evidence||partial?object_shard_m5_status():object_shard_m5_presentation_status(false);
     };
     auto& c=*shard_lab_->coordinator_;const auto proof=c.m4_owner_readback();
     std::uint64_t native{},generation{},world_id{};
