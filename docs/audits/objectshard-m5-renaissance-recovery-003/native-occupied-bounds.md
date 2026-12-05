@@ -7,6 +7,10 @@ is recovered byte for byte. Its implementation is supplemented by a new exact
 occupied-bound cache; this optimization is new engineering, not claimed original
 source recovery.
 
+This experiment was [explicitly excluded from the evaluator](native-occupied-bounds-exclusion.json)
+after repeated whole-owner observations failed to establish a useful benefit.
+The implementation described below remains reachable historical evidence.
+
 The previous motion-domain query repeatedly scanned every occupied carrier.
 `Shard::local_occupied_bounds()` now retains its exact enclosure until an actual
 Empty/non-Empty occupancy transition. Preparation, direct partial-quarantine

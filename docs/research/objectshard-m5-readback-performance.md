@@ -75,6 +75,12 @@ the fresh continuation read, and the final full external custody are unchanged.
 The preparation-custody witness independently checks complete native/compact
 returns and an actual mass-mismatch refusal followed by repaired fresh retry;
 the original fast-return interruption population remains separate.
+The [exact-source local follow-up](../audits/objectshard-m5-renaissance-recovery-003/native-prepare-receipt.md)
+records 5,509 focused assertions and 92,960 matched benchmark assertions. Dense
+admission p50 improves in all four pairs, with a median paired reduction of
+24.31%; dense loaded-owner p50 is 3.32% higher and remains adverse evidence.
+This supports the narrow admission change without claiming general throughput
+closure or replacing final pinned platform qualification.
 
 The [bounded-response interruption witness](../audits/objectshard-m5-destruction-renaissance-002/fast-return-interruption-local.json)
 executes three deferred owner frontiers, a four-atom native prefix, a refused
