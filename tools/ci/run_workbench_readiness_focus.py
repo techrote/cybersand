@@ -22,6 +22,30 @@ import qualification_maintenance as ergonomics
 def write(path, record):
     path.write_text(json.dumps(record, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
+def draw_receipt(logfile):
+    """Independent instrumentation admission; do not change fixture verdicts."""
+    starts, ends = {}, {}
+    for line in logfile.read_text(encoding="utf-8", errors="replace").splitlines():
+        if not line.startswith("WB_RRC "):
+            continue
+        record = json.loads(line[len("WB_RRC "):])
+        event = record.get("event")
+        if record.get("role") != "main" or event not in ("draw_pre", "draw_post"):
+            continue
+        key = (record["trace_id"], record["values"]["draw_index"])
+        target = starts if event == "draw_pre" else ends
+        if key in target:
+            raise ValueError("Duplicate draw trace marker")
+        target[key] = int(record["usec"])
+    paired = starts.keys() & ends.keys()
+    intervals = [ends[key] - starts[key] for key in paired]
+    valid = bool(intervals) and min(intervals) >= 0 and not (ends.keys() - starts.keys())
+    return {"status": "observed" if valid else "incomplete",
+            "pre": len(starts), "post": len(ends), "pairs": len(paired),
+            "unpaired_pre": len(starts.keys() - ends.keys()),
+            "unpaired_post": len(ends.keys() - starts.keys()),
+            "max_pair_usec": max(intervals, default=None)}
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--engine", type=Path, required=True)
@@ -37,13 +61,14 @@ def main():
         raise ValueError("Wrong hosted source")
     budget, binding = parent.load_budget(a.parent_budget)
     tracing = os.environ.get("CYBERSAND_WORKBENCH_READINESS_TRACE") == "1"
+    draw_tracing = tracing and os.environ.get("CYBERSAND_WORKBENCH_DRAW_TRACE") == "1"
     plan = []
     for repeat in range(1, 4):
         kinds = ["session", "paint"]
         if (repeat + int(tracing)) % 2 == 0:
             kinds.reverse()
         plan.extend({"repeat": repeat, "fixture": kind, "status": "not_executed"} for kind in kinds)
-    report = {**identity, "trace_enabled": tracing, "runtime": c.runtime(ROOT),
+    report = {**identity, "trace_enabled": tracing, "draw_trace_enabled": draw_tracing, "runtime": c.runtime(ROOT),
               "parent": binding, "plan": plan,
               "scope": "focused; separate hosted runner allocations, not full qualification"}
     dest = a.output / "focus.json"
@@ -83,6 +108,8 @@ def main():
                 profile.mkdir()
                 env = c.environment(ROOT, profile, source_identity=identity)
                 env["CYBERSAND_WORKBENCH_READINESS_TRACE"] = "1" if tracing else "0"
+                # The stock environment selector deliberately strips all Workbench flags.
+                env["CYBERSAND_WORKBENCH_DRAW_TRACE"] = "1" if draw_tracing else "0"
                 for stage, timeout, argv in (
                     ("import", 300, c.engine_flags(paint_engine, ROOT, graphical=False) + ["--editor", "--quit"]),
                     ("paint", 900, c.engine_flags(paint_engine, ROOT) + [
@@ -115,8 +142,25 @@ def main():
                 stopped = True
             if kind == "paint" and "paint" not in row:
                 stopped = True
+        if draw_tracing:
+            try:
+                if kind == "session":
+                    logs = list((directory / "original").glob(
+                        "repeat-*/test_workbench_engine_lab_session_native/exercise/"
+                        "test_workbench_engine_lab_session_native.log"))
+                    if len(logs) != 1:
+                        raise ValueError("Expected exactly one session exercise log")
+                    logfile = logs[0]
+                else:
+                    logfile = directory / "process.log"
+                row["draw_trace"] = draw_receipt(logfile)
+            except (OSError, ValueError, KeyError, TypeError) as exc:
+                row["draw_trace"] = {"status": "incomplete", "error": repr(exc)}
         write(dest, report)
-    return 0 if all(row["status"] == "passed" for row in plan) else 1
+    application_pass = all(row["status"] == "passed" for row in plan)
+    instrumentation_pass = not draw_tracing or all(
+        row.get("draw_trace", {}).get("status") == "observed" for row in plan)
+    return 0 if application_pass and instrumentation_pass else 1
 
 if __name__ == "__main__":
     raise SystemExit(main())

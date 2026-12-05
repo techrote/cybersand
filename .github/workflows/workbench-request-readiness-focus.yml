@@ -4,13 +4,15 @@ on:
     branches:
       - 'research/workbench-request-readiness-baseline-001'
       - 'research/workbench-request-readiness-causal-closure-001'
+      - 'research/windows-lifecycle-readiness-synthesis-003'
 permissions:
   contents: read
   actions: read
 env:
   PYTHONUTF8: '1'
   PYTHONDONTWRITEBYTECODE: '1'
-  CYBERSAND_WORKBENCH_READINESS_TRACE: ${{ github.ref_name == 'research/workbench-request-readiness-causal-closure-001' && '1' || '0' }}
+  CYBERSAND_WORKBENCH_READINESS_TRACE: ${{ github.ref_name != 'research/workbench-request-readiness-baseline-001' && '1' || '0' }}
+  CYBERSAND_WORKBENCH_DRAW_TRACE: ${{ github.ref_name == 'research/windows-lifecycle-readiness-synthesis-003' && '1' || '0' }}
 jobs:
   plan:
     name: Resolve the canonical hosted parent allowance
