@@ -93,8 +93,25 @@ def reduce_report(report):
                 split.get("material_committed") is False and split.get("children")==[] and
                 digest_value(split.get("transaction"))==0,
                 "Unrequested compact split changed bounded-transfer custody")
-    require(integer(report.get("checks"), "fixture assertions",847+additions,847+additions)==847+additions,
-            "Original 847 and additional full-receipt assertions changed")
+    # Reconciled first-credit snapshots expose motion/frontier/generation
+    # instead of one unavailable flag. The unchanged fixture checks each field:
+    # exactly three pending observations therefore add two assertions apiece.
+    # Old raw logs retain their original unavailable observation and count.
+    motion_additions = 0
+    for item in (row["partial_observation"]["status"], row["stale_after"]["status"], row["invalid_after"]["status"]):
+        if "motion_reconciled" in item.get("last_credit_progress", {}):
+            require(item["last_credit_progress"]["motion_reconciled"] is True and
+                    item["phase"] == "WorldPartiallyCommitted" and item["pending"] is True and
+                    item.get("motion") == [] and "motion_observation_available" not in item and
+                    digest_value(item["motion_frontier"]) == digest_value(item["tick"]) and
+                    digest_value(item["motion_lane_generation"]) > 0 and
+                    digest_value(item["motion_active"]) == digest_value(item["motion_admitted"]) == 0,
+                    "New pending-motion fields are not a fresh reconciled empty frontier")
+            motion_additions += 2
+    require(motion_additions in (0, 6), "Incomplete pending-motion full-receipt population")
+    expected_checks = 847+additions+motion_additions
+    require(integer(report.get("checks"), "fixture assertions",expected_checks,expected_checks)==expected_checks,
+            "Original and independently counted additional full-receipt assertions changed")
     require(row.get("bounded_full_evidence_requested") is False and
             integer(row["initial_physics_step"], "initial physical frontier", 0, 0) == 0,
             "Specimen did not request the registered bounded-response path")
@@ -217,6 +234,12 @@ def adverse_controls(report):
         controls.extend([
             ("missing_compact_frontier",lambda r:r["records"][0]["actual"]["status"].pop("compact_split")),
             ("unrequested_compact_custody",lambda r:r["records"][0]["actual"]["status"]["compact_split"].__setitem__("pending",True)),
+        ])
+    if "motion_reconciled" in last(report)["partial_observation"]["status"].get("last_credit_progress", {}):
+        controls.extend([
+            ("missing_reconciled_pending_motion",lambda r:last(r)["partial_observation"]["status"].pop("motion")),
+            ("concealed_pending_reconciliation_failure",lambda r:last(r)["stale_after"]["status"]["last_credit_progress"].__setitem__("motion_reconciled",False)),
+            ("stale_pending_motion_frontier",lambda r:last(r)["invalid_after"]["status"].__setitem__("motion_frontier","99999")),
         ])
     refused = []
     for name, mutate in controls:

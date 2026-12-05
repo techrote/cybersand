@@ -559,3 +559,13 @@ Source: `godot/scripts/object_shard_m5_representation_policy.gd`,
 `godot/native_extension/object_shard_m5_compact_frontier.inc`.
 Implementation and local parsing do not substitute for exact-source actual-engine
 execution and independent material, resource and time readback.
+
+### Pending native motion observations
+
+The recovery bridge reconciles existing native motion claims after each bounded
+native material credit, before returning a pending receipt. The current owner
+therefore observes the earlier cohort at the same completed native frontier;
+new claims still require actual terrain acknowledgement. A reconciliation
+failure retains the actual credited prefix and explicit quarantine. The
+[correction and qualification scope](../audits/objectshard-m5-renaissance-recovery-003/pending-native-motion.md)
+preserve the original hosted failure and the strict independent custody checks.
