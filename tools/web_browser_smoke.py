@@ -108,6 +108,7 @@ def main() -> int:
     parser.add_argument('--residency-probe',action='store_true')
     parser.add_argument('--memory-probe',action='store_true')
     parser.add_argument('--skip-native-probe',action='store_true',help='Observe ordinary startup without constructing private qualification Worlds')
+    parser.add_argument('--native-probe-pacing',choices=('single','bounded'),default='bounded',help='Matched explicit native qualification control; no ordinary gameplay effect')
     parser.add_argument('--skip-core-interaction',action='store_true',help='Feature debugging only: omit the basic brush/file roundtrip, retaining all selected feature actions')
     parser.add_argument('--without-isolation',action='store_true',help='Serve without COOP/COEP and require the observed browser to agree')
     parser.add_argument('--expect-isolation-refusal',action='store_true',help='Qualify a threaded engine refusing startup without its required isolation')
@@ -165,6 +166,7 @@ def main() -> int:
             if args.residency_probe: command += ['--residency-probe','true']
             if args.memory_probe: command += ['--memory-probe','true']
             if args.skip_native_probe: command += ['--skip-native-probe','true']
+            if not args.engine_filesystem_probe: command += ['--native-probe-pacing',args.native_probe_pacing]
             if args.skip_core_interaction: command += ['--skip-core-interaction','true']
             if args.without_isolation: command += ['--without-isolation','true']
             if args.expect_isolation_refusal: command += ['--expect-isolation-refusal','true']

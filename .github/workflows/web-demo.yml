@@ -3,7 +3,7 @@ name: Web Workbench build and browser qualification
 on:
   workflow_dispatch:
   push:
-    branches: [main, integration/web-renaissance-001, integration/web-renaissance-002, scouting/web-desktop-compatibility-001, preflight/web-desktop-convergence-002, preflight/web-cumulative-native-material-convergence-003, preflight/web-cumulative-convergence-closure-004]
+    branches: [main, integration/web-renaissance-001, integration/web-renaissance-002, scouting/web-desktop-compatibility-001, preflight/web-desktop-convergence-002, preflight/web-cumulative-native-material-convergence-003, preflight/web-cumulative-convergence-closure-004, preflight/web-runtime-evaluator-closure-005]
     paths:
       - .github/workflows/web-demo.yml
       - .github/web-renaissance-run.json
@@ -131,6 +131,7 @@ jobs:
         run: |
           mkdir -p build/qualification
           web_contract_status=0
+          "$GODOT_BIN" --headless --path build/web-project --script res://tests/test_web_native_probe.gd 2>&1 | tee build/qualification/web-native-probe-pacing.log || web_contract_status=1
           "$GODOT_BIN" --headless --path build/web-project --script res://tests/test_web_profile_archive.gd 2>&1 | tee build/qualification/web-profile-archive.log || web_contract_status=1
           "$GODOT_BIN" --headless --path build/web-project --script res://tests/test_web_generator_preview_budget.gd 2>&1 | tee build/qualification/web-generator-preview-budget.log || web_contract_status=1
           "$GODOT_BIN" --headless --path build/web-project --script res://tests/test_engine_lab_capture_clock.gd 2>&1 | tee build/qualification/engine-lab-capture-clock.log || web_contract_status=1
@@ -250,6 +251,50 @@ jobs:
           path: evidence
           retention-days: 90
           if-no-files-found: error
+
+  chromium-compat-single-pacing-control:
+    needs: build
+    if: github.event_name == 'push' && github.ref_name == 'preflight/web-runtime-evaluator-closure-005'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        profile: [compat]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tools/web/package-lock.json
+      - name: Prepare pinned browser
+        run: |
+          npm ci --prefix tools/web --ignore-scripts --no-audit --no-fund
+          node tools/web/node_modules/playwright/cli.js install --with-deps chromium
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: cybersand-web-${{ matrix.profile }}-${{ github.sha }}
+          path: downloaded
+      - name: Verify browser controls in the real Chromium DOM
+        run: |
+          node --test tools/web/test_browser_shell.mjs
+          node tools/web/test_browser_shell_dom.mjs --browser chromium --output evidence/browser-shell-dom
+      - name: Execute actual extracted Chromium evaluator
+        env:
+          WEB_PROFILE: ${{ matrix.profile }}
+        run: |
+          python3 -m zipfile -e "downloaded/CyberSand-Web-$WEB_PROFILE.zip" extracted
+          python3 tools/web_browser_smoke.py --directory "extracted/CyberSand-Web-$WEB_PROFILE" --browser chromium --output "evidence/chromium-$WEB_PROFILE-single" --timeout-seconds 600 --observe-only --native-probe-pacing single
+      - name: Preserve original single-callback control outcome and phase evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: web005-single-pacing-control-${{ github.run_attempt }}
+          path: evidence
+          if-no-files-found: error
+          retention-days: 90
 
   firefox-windows:
     needs: build
