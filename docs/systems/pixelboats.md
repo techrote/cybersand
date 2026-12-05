@@ -29,9 +29,15 @@ Rapier2D, native World, worker publication and environmental editing. The
 or presentation-only ocean supplying buoyancy. Native C++ owns cellular material
 and compartments. Godot owns input, physical actors, UI and copied telemetry.
 
-`pixelboat_profile.gd` defines five mechanically different catalog actors:
-Workboat (`pixelboat_motor`), Light Skiff, Heavy Barge, Experimental Hydrocraft
-and Flooding Test Vessel. Profiles centralize hull dimensions, inertial loading,
+The qualified #816 predecessor defines five mechanically different catalog
+actors: Workboat (`pixelboat_motor`), Light Skiff, Heavy Barge, Experimental
+Hydrocraft and Flooding Test Vessel. The stacked experimental [#940](https://github.com/techrote/cybersand/pull/940)
+adds Coastal Rescue Runner, Harbour Tug, Shallow Survey Launch and Floating
+Engineering Platform, plus Rocky Archipelago, Coastal Trench, Reef Passage
+and Open Water Cargo Route. The nine-vessel/sixteen-scene successor remains
+unqualified; its compact physical navigation and principal-canvas admission
+are separate from full route traversal and productive equipment operations.
+Profiles centralize hull dimensions, inertial loading,
 propulsion and equipment geometry. Each assembly has one compound hull, two
 independent payload bodies, a physical anchor body and a drogue body. Eight
 carrying pin joints initially hold the four apparatus bodies. The hull's

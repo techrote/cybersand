@@ -12,6 +12,17 @@ using gcr::cross;
 using gcr::dot;
 using gcr::length;
 
+// Interpolate Water velocity conditioned on actual Water occupancy. Dry
+// gauges carry no liquid momentum; interpolating their zero velocity directly
+// would introduce artificial resistance for a partially immersed co-moving hull.
+inline Vec blend_water_velocity(Vec a, double wet_a, Vec b, double wet_b, double t) {
+    t=std::clamp(t,0.,1.);
+    const double wa=(1.-t)*std::clamp(wet_a,0.,1.);
+    const double wb=t*std::clamp(wet_b,0.,1.);
+    const double total=wa+wb;
+    return total>0. ? a*(wa/total)+b*(wb/total) : Vec{};
+}
+
 // Version 1: cell-coordinate, displaced-volume hydrostatics and wet-surface
 // resistance. The adapter supplies bounded reconstructed water observations;
 // this pure wrench model neither owns nor modifies material or physics state.

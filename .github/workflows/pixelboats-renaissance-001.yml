@@ -1,7 +1,7 @@
-name: PIXELBOATS-RENAISSANCE-001 source-bound evaluation
+name: PIXELBOATS-RENAISSANCE source-bound evaluation
 on:
   push:
-    branches: [integration/pixelboats-renaissance-001]
+    branches: [integration/pixelboats-renaissance-001, renaissance/pixelboats-hydrodynamic-002]
     paths:
       - '.github/workflows/pixelboats-renaissance-001.yml'
       - 'tools/pixelboats/renaissance-request.json'
@@ -24,7 +24,7 @@ env:
 jobs:
   runtimes:
     name: Build and attest identical native runtimes
-    if: github.ref == 'refs/heads/integration/pixelboats-renaissance-001'
+    if: github.ref == 'refs/heads/integration/pixelboats-renaissance-001' || github.ref == 'refs/heads/renaissance/pixelboats-hydrodynamic-002'
     runs-on: ubuntu-24.04
     timeout-minutes: 110
     env:
@@ -197,7 +197,7 @@ jobs:
 
   native:
     name: Water, hydromechanics and ownership regressions
-    if: github.ref == 'refs/heads/integration/pixelboats-renaissance-001'
+    if: github.ref == 'refs/heads/integration/pixelboats-renaissance-001' || github.ref == 'refs/heads/renaissance/pixelboats-hydrodynamic-002'
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:

@@ -92,14 +92,24 @@ func run() -> void:
 		return
 	owner=Node2D.new()
 	root.add_child(owner)
-	for preset: Dictionary in Canvas.presets(): admit(preset.extent)
+	var admitted_principal: int=0
+	check(Boats.IDS.size()==9,"all nine successor vessel identities are present")
+	for preset: Dictionary in Canvas.presets():
+		var previous_failures: int=failures
+		admit(preset.extent)
+		if preset.extent==Vector2i(8192,1024) and failures==previous_failures:
+			admitted_principal+=1
 	for model: StringName in Boats.IDS:
-		if model!=Boats.ID: admit(Vector2i(8192,1024),model)
+		if model==Boats.ID: continue
+		var previous_failures: int=failures
+		admit(Vector2i(8192,1024),model)
+		if failures==previous_failures: admitted_principal+=1
+	check(admitted_principal==9,"nine actual principal-canvas vessel admissions completed")
 	admit(Vector2i(384,256)) # historical positive-lower-bound compatibility
 	for extent: Vector2i in [Vector2i(8193,1024),Vector2i(8192,2048)]:
 		check(not Session.valid_definitions([actor(extent)]),"actor admission refuses side or area overflow")
 	effects_at_far_end()
 	owner.free()
 	print("PIXELBOATS_ACTOR_CANVAS ","PASS" if failures==0 else "FAIL"," checks=",checks,
-		" actual_physics_ticks=",physics_ticks," ordinary_canvas_presets=7 principal_vessel_types=5")
+		" actual_physics_ticks=",physics_ticks," ordinary_canvas_presets=7 principal_vessel_types=",admitted_principal)
 	quit(0 if failures==0 else 1)

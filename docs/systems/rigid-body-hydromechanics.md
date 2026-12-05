@@ -70,7 +70,14 @@ independently of exact volume integration.
 Wave Water supplies approximate horizontal velocity from retained face flux,
 quantity, solver substeps and sampled timestep. Inertial Water supplies its q16
 velocity. Current Water has no comparable retained field and supplies zero
-flow. These observations remain different approximations of different families;
+flow. On the experimental #940 successor, interpolation weights velocity by
+observed Water occupancy: a dry endpoint contributes no liquid momentum, while
+the independently interpolated wet extent still scales surface resistance. Two
+dry endpoints yield zero flow. The polygon integrator rejects row bands
+provably disjoint from each rectangle without changing the integrated field.
+These changes are source implementations pending exact-source native and engine
+qualification; no improvement in measured interactive performance is claimed.
+These observations remain different approximations of different families;
 inferred flow is bounded to two cells per sampled timestep.
 
 The resistance limiter avoids overshooting kinetic energy in the sampled

@@ -98,10 +98,10 @@ def completion(name: str, output: str) -> dict:
             raise ValueError("Cruise semantic clock differs from completed trials")
         return row
     if name == "test_pixelboats_actor_canvas":
-        found = re.findall(r"^PIXELBOATS_ACTOR_CANVAS PASS checks=(\d+) actual_physics_ticks=(\d+) ordinary_canvas_presets=7 principal_vessel_types=5$", output, re.M)
-        if len(found) != 1 or int(found[0][0]) < 150 or int(found[0][1]) < 288:
+        found = re.findall(r"^PIXELBOATS_ACTOR_CANVAS PASS checks=(\d+) actual_physics_ticks=(\d+) ordinary_canvas_presets=7 principal_vessel_types=9$", output, re.M)
+        if len(found) != 1 or int(found[0][0]) < 150 or int(found[0][1]) < 384:
             raise ValueError("Missing real Rapier admission and teardown across all canvas and vessel presets")
-        return {"checks":int(found[0][0]), "physical_ticks":int(found[0][1]), "failures":0, "canvases":7, "vessels":5}
+        return {"checks":int(found[0][0]), "physical_ticks":int(found[0][1]), "failures":0, "canvases":7, "vessels":9}
     if name == "test_pixelboats_hydro_geometry":
         found = re.findall(r"^PIXELBOATS_HYDRO_GEOMETRY: (\d+) checks, 0 failures$", output, re.M)
         if len(found) != 1 or int(found[0]) < 20:

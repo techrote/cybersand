@@ -357,11 +357,36 @@ func multiple_vessel_witness() -> void:
 	metrics.multiple_vessels={"semantic_steps":360,"bodies":10,"proxies":20,"remaining_joints":12}
 
 func lifecycle_witnesses() -> void:
+	var new_models: Array[StringName]=[&"pixelboat_rescue",&"pixelboat_tug",&"pixelboat_survey",&"pixelboat_platform"]
+	var successor_navigation: Array[Dictionary]=[]
 	for model: StringName in Boat.IDS:
 		chosen_model=model
 		if not start_boat() or not steps(90): return
 		var rig: CyberPhysicalActorRig=session._rigs[0]
 		check(rig.bodies().size()==5 and rig.physical_joint_count()==8,"fresh vessel reconstructs all apparatus: "+str(model))
+		if model not in new_models: continue
+		# Real compact-basin motion; no pose assignment or relocation after
+		# admission. Record adverse progress and keep the four new hulls in HOLD.
+		if not steps(150): return
+		var rest: Dictionary=session.observation(0)
+		var water_start: String=world.get_wave_flow_status().water_quantity
+		var start_tick: int=semantic_steps
+		var wet_peak: float=0.0
+		var thrust_peak: float=0.0
+		for tick: int in 120:
+			if not real_step({"move":Vector2.UP}): return
+			wet_peak=maxf(wet_peak,float(rig._hydro_observation.get("propulsor_wetness",0.0)))
+			thrust_peak=maxf(thrust_peak,Vector2(session.observation(0).applied_impulse).length())
+		var forward: Dictionary=session.observation(0)
+		var progress: float=float(forward.position.x)-float(rest.position.x)
+		var conserved: bool=world.get_wave_flow_status().water_quantity==water_start
+		check(wet_peak>0.0 and thrust_peak>0.0,"actual wet propulsion on "+str(model))
+		check(progress>5.0,"actual positive forward travel on "+str(model))
+		check(conserved,"closed basin retains exact Water on "+str(model))
+		successor_navigation.append({"model":str(model),"steps":semantic_steps-start_tick,"progress":progress,
+			"peak_propulsor_wetness":wet_peak,"peak_applied_impulse":thrust_peak,"water_conserved":conserved})
+	metrics.successor_navigation=successor_navigation
+	check(successor_navigation.size()==4,"all four new models complete compact navigation trials")
 	chosen_model=Boat.ID
 	for cycle: int in 3:
 		if not start_boat() or not steps(90) or not pulse("drop") or not pulse("anchor") or not pulse("drogue"): return
@@ -397,7 +422,8 @@ func run() -> void:
 	if not step_times.is_empty():
 		step_times.sort()
 		metrics.step_timing_us={"count":step_times.size(),"p50":step_times[int(step_times.size()*0.5)],
-			"p95":step_times[mini(step_times.size()-1,int(step_times.size()*0.95))],"maximum":step_times[-1]}
+			"p95":step_times[mini(step_times.size()-1,int(step_times.size()*0.95))],
+			"p99":step_times[mini(step_times.size()-1,int(step_times.size()*0.99))],"maximum":step_times[-1]}
 	metrics.total_semantic_steps=semantic_steps
 	metrics.simulated_seconds=semantic_steps*DT
 	print("PIXELBOATS_RENAISSANCE_METRICS ",JSON.stringify(plain(metrics)))

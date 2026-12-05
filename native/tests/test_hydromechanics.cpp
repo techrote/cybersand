@@ -75,8 +75,39 @@ void geometry_witnesses() {
         }
     }
 }
+void wet_flow_witnesses() {
+    const Vec current{30.,-12.};
+    const auto partial=blend_water_velocity(current,1.,{},0.,.75);
+    check(length(partial-current)<1e-9,"dry endpoint does not dilute partially wet current");
+    check(length(blend_water_velocity({},0.,current,.2,.25)-current)<1e-9,
+        "partially filled Water endpoint retains its velocity");
+    check(length(blend_water_velocity({9.,7.},0.,{-8.,-2.},0.,.5))==0.,
+        "two dry endpoints have no inferred Water velocity");
+    check(length(blend_water_velocity({10.,-2.},.25,{30.,6.},.75,.5)-Vec{25.,4.})<1e-9,
+        "unequal liquid occupancy weights both velocity components");
+    check(length(blend_water_velocity({10.,-2.},1.,{30.,6.},1.,.5)-Vec{20.,2.})<1e-9,
+        "fully wet interpolation retains the previous linear field");
+    check(length(blend_water_velocity(current,1.,{},0.,0.)-current)<1e-9 &&
+        length(blend_water_velocity(current,1.,{},0.,1.))==0.,
+        "interpolation endpoints distinguish wet and dry");
+    const Vec boost{-120.,44.};
+    const Vec mixed=blend_water_velocity({10.,-2.},.25,{30.,6.},.75,.5);
+    check(length(blend_water_velocity(Vec{10.,-2.}+boost,.25,Vec{30.,6.}+boost,.75,.5)-mixed-boost)<1e-9,
+        "wet velocity interpolation is frame covariant");
+    check(length(blend_water_velocity(current,1e-300,{},0.,.5)-current)<1e-9,
+        "near-dry finite positive occupancy retains a finite velocity");
+    auto drifting=response(current);
+    drifting.surface({5,0},{1,0},10,.25,partial);
+    const auto result=drifting.finish();
+    check(length(result.resistance)<1e-9 && std::abs(result.resistance_torque)<1e-9,
+        "partially immersed hull moving with Water receives no spurious drag");
+    auto resting=response();
+    resting.surface({-5,0},{-1,0},10,.25,partial);
+    check(resting.finish().resistance.x>0.,"partially immersed surface still receives current momentum");
+}
 int main() {
     geometry_witnesses();
+    wet_flow_witnesses();
     auto calm=response();
     calm.volume({-4,2},40,.5); calm.volume({4,2},40,.5);
     auto q=calm.finish();

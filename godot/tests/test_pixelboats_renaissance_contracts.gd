@@ -32,6 +32,7 @@ func _initialize() -> void:
 			var region: Rect2i = driver.region
 			_expect(region.size.x*region.size.y<=4096,"bounded driver work")
 			_expect(Rect2i(Vector2i.ZERO,extent).encloses(region),"driver inside canvas")
+	_expect(Config.SCENES.size()==16,"all sixteen successor scenes present")
 	var principal := Scenes.create("long_coast",policy)
 	_expect(principal.extent==[8192,1024],"principal first-class default")
 	_expect(Scenes.landmarks("long_coast",Vector2i(8192,1024)).size()==10,"ten journey landmarks")
@@ -43,6 +44,26 @@ func _initialize() -> void:
 			for edit: Array in principal.edits:
 				if x>=int(edit[0]) and x<int(edit[0])+int(edit[2]) and y>=int(edit[1]) and y<int(edit[1])+int(edit[3]): material=int(edit[4])
 			_expect(material in [0,Setup.WATER],"continuous authored surface route")
+	# Four new principal routes retain their actual authored navigable surface
+	# and ordered positions. This is geometry, not successful navigation.
+	for route: String in ["archipelago","coastal_trench","reef_passage","cargo_route"]:
+		var recipe := Scenes.create(route,policy)
+		_expect(recipe.get("extent",[])==[8192,1024],"principal route extent "+route)
+		var marks := Scenes.landmarks(route,Vector2i(8192,1024))
+		_expect(marks.size()==10,"ten route-specific landmarks "+route)
+		var last_x: float=0.0
+		for marker: Dictionary in marks:
+			_expect(float(marker.x)>last_x and float(marker.x)<8192.0 and marker.position.y==sea,"ordered route landmark "+route)
+			last_x=float(marker.x)
+		for x: int in range(160,8032,64):
+			var observed_water: bool=false
+			for y: int in [sea-3,sea,sea+8,sea+16]:
+				var material: int=0
+				for edit: Array in recipe.edits:
+					if x>=int(edit[0]) and x<int(edit[0])+int(edit[2]) and y>=int(edit[1]) and y<int(edit[1])+int(edit[3]): material=int(edit[4])
+				_expect(material in [0,Setup.WATER],"surface geometry remains open "+route)
+				observed_water=observed_water or material==Setup.WATER
+			_expect(observed_water,"authored route contains actual Water "+route)
 	_expect(Scenes.create("long_coast",policy,Vector2i(8192,8192)).is_empty(),"cell ceiling refusal")
 	_expect(Scenes.create("flotation",policy).extent==[512,512],"historical compact extent")
 	_expect(Scenes.create("inlet",policy).extent==[768,512],"historical inlet extent")

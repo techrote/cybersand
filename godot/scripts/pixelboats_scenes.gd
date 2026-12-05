@@ -98,6 +98,13 @@ static func waterline(extent: Vector2i) -> int:
 static func landmarks(id: String, extent: Vector2i) -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	var names := ["Start Harbour","Calm Reach","Needle Channel","Shoal Bank","Outer Sound","Skerry Passage","Rough Reach","Old Waterworks","Stone Narrows","Far Harbour"] if id == "long_coast" else ["Launch","Experiment Reach","Destination"]
+	# The ten depth zones are genuine route positions; marker labels describe
+	# the authored bathymetry, not teleports or a second physical world.
+	match id:
+		"archipelago": names=["Start Harbour","First Skerry","Deep Channel","Rock Shelf","Outer Sound","Second Skerry","Deep Basin","Narrow Shelf","Sheltered Reach","Far Harbour"]
+		"coastal_trench": names=["Start Harbour","Upper Slope","Shelf Break","Trench Descent","Deep Trench West","Deep Trench East","Trench Ascent","Lower Shelf","Coastal Approach","Far Harbour"]
+		"reef_passage": names=["Start Harbour","First Reef","Inner Channel","Shallow Shelf","Open Pool","Second Shelf","Reef Channel","Outer Reef","Deep Approach","Far Harbour"]
+		"cargo_route": names=["Loading Harbour","Outer Approach","West Sound","Deep Transit West","Midwater West","Midwater East","Deep Transit East","East Sound","Harbour Approach","Unloading Harbour"]
 	for i: int in names.size():
 		var fraction := 0.04 + 0.92*float(i)/float(maxi(1,names.size()-1))
 		result.append({"id":"landmark_%d"%i,"label":names[i],"position":Vector2(extent.x*fraction,waterline(extent)),"x":extent.x*fraction})
