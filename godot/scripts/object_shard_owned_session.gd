@@ -679,6 +679,14 @@ func m5_status() -> Dictionary:
 	return _native_world.object_shard_m5_status()
 
 
+# Read-only display values. Full source/resource evidence remains in m5_status().
+# The ordinary lab requests active native trajectories only for its overlay.
+func m5_presentation_status(include_motion: bool = false) -> Dictionary:
+	if not _on_owner_thread() or not _native_is_current() or not _native_world.has_method("object_shard_m5_presentation_status"):
+		return {"ok":false,"reason":"source_matched_m5_presentation_runtime_required"}
+	return _native_world.object_shard_m5_presentation_status(include_motion)
+
+
 func request_m5_microfragment(id: int, stop_after: String = "") -> Dictionary:
 	return request_m5_transfer(id,false,stop_after,true)
 
