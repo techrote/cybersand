@@ -6,7 +6,10 @@ extends "res://tests/test_object_shard_m5_compact_recut.gd"
 
 func chain_snapshot(value: Dictionary) -> Dictionary:
 	if value.owner._m5_micro_destination != null:
-		return recut_snapshot(value)
+		var complete: Dictionary = recut_snapshot(value)
+		complete["full_count"] = value.owner._material_bodies.size()
+		complete["actual"] = actual_roster(value.owner)
+		return complete
 	var owner: RefCounted = value.owner
 	var full: Array[Dictionary] = []
 	for id: int in owner._material_bodies:
@@ -14,10 +17,10 @@ func chain_snapshot(value: Dictionary) -> Dictionary:
 		payload.erase("owner_operation_usec")
 		full.append({"id":str(id),"physical":paired_physical(owner._material_bodies[id].node.get_rid()),"payload":payload})
 	var snapshot: Dictionary = owner.material_snapshot()
-	return {"tick":value.world.get_tick_index(),"physics_step":owner._manual_step_count,
+	return {"tick":value.world.get_tick_index(),"physics_step":owner._manual_step_count,"full_count":owner._material_bodies.size(),
 		"inventory":complete_inventory(owner),"full_resources":full_resource_observations(owner),
 		"native_shards":snapshot.shards.duplicate(true),"full_physical":full,"raw_resources":[],
-		"m5":owner.m5_status().duplicate(true),"accounting":snapshot.accounting.duplicate(true),"helper":{}}
+		"m5":owner.m5_status().duplicate(true),"accounting":snapshot.accounting.duplicate(true),"helper":{},"actual":[]}
 
 
 func chain_fixture() -> Dictionary:
