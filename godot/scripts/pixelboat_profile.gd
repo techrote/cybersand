@@ -3,7 +3,7 @@ extends RefCounted
 # Authored cell/second motorboat; the native hydromechanical response remains
 # generic and opt-in. These values do not assert an SI calibration.
 const ID: StringName = &"pixelboat_motor"
-const IDS: Array[StringName] = [ID, &"pixelboat_skiff", &"pixelboat_barge", &"pixelboat_hydrocraft", &"pixelboat_flood_test"]
+const IDS: Array[StringName] = [ID, &"pixelboat_skiff", &"pixelboat_barge", &"pixelboat_hydrocraft", &"pixelboat_flood_test", &"pixelboat_rescue", &"pixelboat_tug", &"pixelboat_survey", &"pixelboat_platform"]
 const FORCE: float = 220.0
 const MASS: float = 3.5
 const NUMERIC_LIMITS := {
@@ -84,6 +84,10 @@ static func vessel_parameters(id: StringName = ID) -> Dictionary:
 		&"pixelboat_barge": return {"name":"Heavy Barge","scale":Vector2(1.4,1.25),"mass":7.2,"thrust":350.0,"torque":5500.0,"ballast_capacity":10.0,"colour":Color(0.42,0.64,0.69)}
 		&"pixelboat_hydrocraft": return {"name":"Experimental Hydrocraft","scale":Vector2(1.0,0.8),"mass":2.8,"thrust":390.0,"torque":3200.0,"ballast_capacity":4.0,"colour":Color(0.78,0.39,0.92)}
 		&"pixelboat_flood_test": return {"name":"Flooding Test Vessel","scale":Vector2.ONE,"mass":5.8,"thrust":250.0,"torque":3400.0,"ballast_capacity":6.0,"colour":Color(0.37,0.83,0.64)}
+		&"pixelboat_rescue": return {"name":"Coastal Rescue Runner","scale":Vector2(1.05,0.82),"mass":3.0,"thrust":430.0,"torque":3900.0,"ballast_capacity":3.0,"colour":Color(1.0,0.27,0.12)}
+		&"pixelboat_tug": return {"name":"Harbour Tug","scale":Vector2(0.92,1.35),"mass":6.2,"thrust":480.0,"torque":6400.0,"ballast_capacity":7.0,"colour":Color(0.93,0.63,0.18)}
+		&"pixelboat_survey": return {"name":"Shallow Survey Launch","scale":Vector2(1.12,0.65),"mass":2.4,"thrust":210.0,"torque":2100.0,"ballast_capacity":2.0,"colour":Color(0.22,0.82,0.78)}
+		&"pixelboat_platform": return {"name":"Floating Engineering Platform","scale":Vector2(1.65,1.15),"mass":8.5,"thrust":310.0,"torque":5700.0,"ballast_capacity":12.0,"colour":Color(0.64,0.70,0.35)}
 		_: return {"name":"Workboat / Inlet Runner","scale":Vector2.ONE,"mass":MASS,"thrust":FORCE,"torque":3200.0,"ballast_capacity":6.0,"colour":Color(0.96,0.38,0.16)}
 
 
