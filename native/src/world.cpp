@@ -3938,7 +3938,10 @@ bool World::update_cell(std::int64_t x, std::int64_t y, JobEffects* effects) {
             update_base_rule_kernel(kernel, material, x, y, effects, cursor) :
 #endif
 #if !defined(CYBERSAND_DISABLE_BOTANICAL_SPECIALIZED_DISPATCH)
-        kernel == RuleKernel::Megaflora ?
+        // The B1 all-family trial improved woody forests but showed an
+        // adverse large-fungal tail. Restrict this experiment to woody
+        // species; all other botanical families retain the general dispatcher.
+        kernel == RuleKernel::Megaflora && megaflora::is_woody(material) ?
             update_botanical_rule_kernel(material, x, y, effects, cursor
 #if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
             , &observed
