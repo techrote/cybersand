@@ -57,3 +57,8 @@ best for size 5 before the fix, every thread best for size 2.
 Shipping it means replacing a pinned, LFS-tracked runtime with provenance
 records. That is an owner decision; the clean route is to upstream the serial
 boundary loop change to dimforge/salva and take a godot-rapier release with it.
+
+## Follow-up work (2026-12-05)
+Upstream-quality versions of these fixes, the engine-free benchmark and the godot-rapier side (builds, a plain-Godot benchmark, `Fluid2D` API and settings issues) are planned in two public forks:
+- techrote/salvaformance: issue #10 (boundary performance, do first) and #11 (follow-ups).
+- techrote/godot-rapier-physics-pixelmod: issue #11 (builds, benchmark, CyberSand adoption) and #12 (API and settings fixes).
