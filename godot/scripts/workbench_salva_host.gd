@@ -24,6 +24,20 @@ var coupling_params := {"wet": true, "erode": true, "absorb": true, "lava": true
 var coupling_stats := {"wetted": 0, "dried": 0, "eroded": 0, "erode_fast": 0, "erode_front": 0, "absorbed_cells": 0, "absorbed_particles": 0,
 	"lava_cells": 0, "fires": 0, "quenched": 0, "ignited": 0, "native_usec": 0, "native_usec_total": 0, "applied": 0, "posted": 0}
 var _last_coupling_serial := 0
+# Settled handoff (2026-12-05): a 64x64 tile whose Water particles (and every
+# neighbouring tile's) stay under settle_speed for settle_ticks hands its
+# particles back to native Water: (2r)^2 cells each, where they rest. Its
+# native Water is then not absorbed again until a particle faster than
+# wake_speed comes within one tile, after which contact absorption pulls the
+# pool back into particles locally.
+var settle_enabled := true
+var settle_speed := 20.0
+var wake_speed := 60.0
+var settle_ticks := 180
+var _tile_calm := {}
+var _settled := PackedByteArray()
+var _pending_deposits := PackedVector2Array()
+var settle_stats := {"settled_tiles": 0, "settled_particles": 0, "woken_tiles": 0, "deposited_cells": 0}
 var _wet_queue := 0
 # Calm water (2026-12-05): when no particle has moved faster than calm_speed
 # for calm_ticks completed steps, Salva runs 1 solver step per tick instead of
@@ -43,7 +57,9 @@ const RADIUS: float = 4.0
 # one interpolated pixel surface from them. Solver segments follow the radius
 # (a bigger particle tolerates a longer step). Hybrid native exchange keeps
 # the qualified radius-4 lattice.
-const RADII := [2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 12.0, 16.0]
+# Every whole size 1-20 (owner, 2026-12-05): tiny particles leak through walls
+# (a possible "radiation" look) and huge ones make organic globules.
+const RADII := [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0, 17.0, 18.0, 19.0, 20.0]
 var particle_radius: float = RADIUS
 # 0: steps per tick follow the particle size; 1..4: fixed (owner experiment).
 var steps_override := 0
@@ -87,6 +103,7 @@ func configure(owner: Control) -> void:
 		if value == "--salva-boundary-untrimmed": boundary_trim = false
 		if value == "--salva-no-coupling": coupling_enabled = false
 		if value == "--salva-no-calm-steps": calm_steps_enabled = false
+		if value == "--salva-no-settle": settle_enabled = false
 	_rebind_needed = selected
 
 func set_enabled(value: bool) -> Dictionary:
@@ -386,7 +403,7 @@ func diagnostics() -> Dictionary:
 		"pending_owner": _rebind_needed, "receipt": last_receipt.duplicate(true),
 		"hybrid": hybrid_state(), "hybrid_lifecycle": _hybrid_lifecycle_receipt.duplicate(true),
 		"oil": _oil_fluid.telemetry() if _oil_fluid != null else {},
-		"boundary": boundary_telemetry(), "coupling": coupling_stats.duplicate()}
+		"boundary": boundary_telemetry(), "coupling": coupling_stats.duplicate(), "settle": settle_stats.duplicate()}
 
 func hybrid_enable() -> Dictionary:
 	if host == null or not selected or _rebind_needed or not host.workbench_salva.is_enabled():
@@ -523,6 +540,9 @@ func _populations() -> Array[RefCounted]:
 	return result
 
 func _reset_coupling() -> void:
+	_tile_calm.clear()
+	_settled = PackedByteArray()
+	_pending_deposits = PackedVector2Array()
 	_absorb_water.clear()
 	_absorb_oil.clear()
 	_absorb_attempt.clear()
@@ -578,24 +598,33 @@ func _post_coupling() -> void:
 	var water_velocities: PackedVector2Array = water.velocities()
 	if water_velocities.size() != water_points.size(): water_velocities.resize(water_points.size())
 	# With no particles left, keep calling while wet Sand still has to dry.
-	if water_points.is_empty() and oil_points.is_empty() and _wet_queue == 0: return
+	if water_points.is_empty() and oil_points.is_empty() and _wet_queue == 0 and _pending_deposits.is_empty(): return
 	host.simulation_worker.post_salva_coupling({"water_points": water_points, "water_velocities": water_velocities,
 		"oil_points": oil_points, "oil_velocities": oil_velocities, "radius": particle_radius,
-		"params": coupling_params, "generation": _bound_native_generation})
+		"params": _coupling_params(), "generation": _bound_native_generation})
 	coupling_stats.posted += 1
 
 # Without particles no mechanical step completes (and none posts coupling);
 # wet Sand still has to dry, so post an empty input once per native tick.
 var _drying_posted_tick := -1
 func _post_drying_only() -> void:
-	if _wet_queue <= 0 or not coupling_enabled or host == null or host.latest_snapshot == null or not selected: return
+	if (_wet_queue <= 0 and _pending_deposits.is_empty()) or not coupling_enabled or host == null or host.latest_snapshot == null or not selected: return
 	if host.workbench_salva.has_owned_liquid() or (_oil_fluid != null and _oil_fluid.has_owned_liquid()): return
 	var tick: int = int(host.latest_snapshot.tick_index)
 	if tick == _drying_posted_tick: return
 	_drying_posted_tick = tick
 	host.simulation_worker.post_salva_coupling({"water_points": PackedVector2Array(), "water_velocities": PackedVector2Array(),
 		"oil_points": PackedVector2Array(), "oil_velocities": PackedVector2Array(), "radius": particle_radius,
-		"params": coupling_params, "generation": _bound_native_generation})
+		"params": _coupling_params(), "generation": _bound_native_generation})
+
+# The posted parameters: the shared settings plus this tick's handoff data.
+func _coupling_params() -> Dictionary:
+	var params := coupling_params.duplicate()
+	if settle_enabled and not _settled.is_empty(): params["settled_tiles"] = _settled
+	if not _pending_deposits.is_empty():
+		params["deposit_water"] = _pending_deposits
+		_pending_deposits = PackedVector2Array()
+	return params
 
 func _consume_coupling() -> void:
 	if host == null or host.latest_snapshot == null or not selected or _rebind_needed: return
@@ -606,6 +635,8 @@ func _consume_coupling() -> void:
 	for key: String in ["wetted", "dried", "eroded", "erode_fast", "erode_front", "absorbed_cells", "lava_cells", "fires"]:
 		coupling_stats[key] += int(result.get(key, 0))
 	_wet_queue = int(result.get("wet_queue", 0))
+	settle_stats.deposited_cells += int(result.get("deposited", 0))
+	_update_settle(result.get("tile_speeds", PackedFloat32Array()))
 	_update_calm(float(result.get("max_speed", INF)))
 	coupling_stats.native_usec = int(result.get("usec", 0))
 	coupling_stats.native_usec_total += int(result.get("usec", 0))
@@ -679,3 +710,90 @@ func _set_calm(value: bool) -> void:
 	if host != null and host.workbench_salva != null: host.workbench_salva.mechanical_segments = segments
 	if _oil_fluid != null: _oil_fluid.mechanical_segments = segments
 	if value: coupling_stats.calm_entries = int(coupling_stats.get("calm_entries", 0)) + 1
+
+# --- Settled handoff --------------------------------------------------------
+func _update_settle(speeds: PackedFloat32Array) -> void:
+	if not settle_enabled or host == null: return
+	var columns := maxi(1, host.world_extent.x / 64)
+	var count := columns * maxi(1, host.world_extent.y / 64)
+	if _settled.size() != count:
+		_settled = PackedByteArray()
+		_settled.resize(count)
+		_tile_calm.clear()
+	var present := {}
+	var fast: Array[int] = []
+	for offset: int in range(0, speeds.size() - 1, 2):
+		var tile := int(speeds[offset])
+		var speed: float = speeds[offset + 1]
+		present[tile] = true
+		_tile_calm[tile] = int(_tile_calm.get(tile, 0)) + 1 if speed < settle_speed else 0
+		if speed > wake_speed: fast.append(tile)
+	for tile: int in _tile_calm.keys():
+		if not present.has(tile): _tile_calm.erase(tile)
+	# Wake settled tiles that any particle enters (a settled tile has none),
+	# and settled tiles next to fast particles.
+	for tile: int in present:
+		if _settled[tile] != 0:
+			_settled[tile] = 0
+			settle_stats.woken_tiles += 1
+	for tile: int in fast:
+		for neighbour: int in _neighbours(tile, columns, count, true):
+			if _settled[neighbour] != 0:
+				_settled[neighbour] = 0
+				settle_stats.woken_tiles += 1
+	# Settle whole connected bodies only: every particle tile 8-connected to a
+	# calm tile must be calm too. Settling one tile at a time leaked its
+	# native Water into neighbours, which absorbed it and woke the pool.
+	var water: RefCounted = host.workbench_salva
+	if not water.has_owned_liquid() or not bool(water.telemetry().get("mutation_ready", false)): return
+	var tiles: Array[int] = []
+	var visited := {}
+	for seed: int in _tile_calm:
+		if visited.has(seed) or int(_tile_calm[seed]) < settle_ticks: continue
+		var component: Array[int] = [seed]
+		var calm := true
+		visited[seed] = true
+		var cursor := 0
+		while cursor < component.size():
+			var tile: int = component[cursor]
+			cursor += 1
+			if int(_tile_calm.get(tile, 0)) < settle_ticks: calm = false
+			for neighbour: int in _neighbours(tile, columns, count, false):
+				if present.has(neighbour) and not visited.has(neighbour):
+					visited[neighbour] = true
+					component.append(neighbour)
+		if calm: tiles.append_array(component)
+	if tiles.is_empty(): return
+	var chosen := {}
+	for tile: int in tiles: chosen[tile] = true
+	var positions: PackedVector2Array = water.snapshot_positions()
+	var indices := PackedInt32Array()
+	var deposits := PackedVector2Array()
+	for index: int in positions.size():
+		var point := positions[index]
+		var tile := int(point.y / 64.0) * columns + int(point.x / 64.0)
+		if chosen.has(tile):
+			indices.append(index)
+			deposits.append(point)
+	if indices.is_empty(): return
+	var receipt: Dictionary = water.request_retirement(indices, int(water.snapshot().get("population_revision", -1)))
+	if not receipt.get("accepted", false): return
+	_pending_deposits.append_array(deposits)
+	for tile: int in tiles:
+		_settled[tile] = 1
+		_tile_calm.erase(tile)
+	settle_stats.settled_tiles += tiles.size()
+	settle_stats.settled_particles += indices.size()
+
+func _neighbours(tile: int, columns: int, count: int, include_self: bool) -> Array[int]:
+	var result: Array[int] = []
+	var tx := tile % columns
+	var ty := tile / columns
+	for dy: int in range(-1, 2):
+		for dx: int in range(-1, 2):
+			if dx == 0 and dy == 0 and not include_self: continue
+			var x := tx + dx
+			var y := ty + dy
+			var index := y * columns + x
+			if x >= 0 and x < columns and y >= 0 and index < count: result.append(index)
+	return result

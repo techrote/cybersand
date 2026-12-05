@@ -263,3 +263,20 @@ Status: **experimental, Draft**. The owner asked for Water pushing or washing Sa
   - Native Water touching a particle body is drained into it rather than balanced by pressure.
 
 The baseline still applies: production defaults, native liquid laws, save schemas and ADR-009 authority are unchanged. Salva Flow stays opt-in.
+
+### Sizes 1–20, fuller clipped surface, settled handoff (2026-12-05)
+
+- **Sizes.** Every whole particle size from 1 to 20 is available (picker and `--salva-radius`). The owner wants small sizes for clip-through effects such as "radiation", and large ones for organic globules. Size 1 and 2 lattices from Load start as particles are capped at 8,192 particles.
+- **Sand probes scale with size.** Big particles rest about two radii off the boundary, so the far Sand probe reaches `max(r + 1.5, 2.2 r) + 4` cells. Radius 12 previously never wetted Sand.
+- **Surface.**
+  - The field threshold is now 0.3, with no downward offset. A second kernel per particle, 1.2 r lower (the "skirt"), fills the band between resting particles and the ground.
+  - The threshold shader discards texels whose native cell is a hard surface or granular-support material, read from the presented material image. The fuller surface therefore never covers walls or Sand.
+  - Floors and Sand beds now meet the liquid at radius 3 and 12.
+  - The drawn surface reaches about 1.8 r above particle centres (it was about 0.8 r), which narrows the gap under floating bodies. The owner accepts some offset at large sizes.
+- **Settled handoff.**
+  - A connected particle body whose 64×64 tiles have all stayed under 20 cells/s for 180 coupling results is handed back to native Water. Its particles retire, and `(2r)²` native Water cells are deposited around each position, lowest rows first.
+  - Settled tiles do not absorb native Water. Any particle entering a settled tile, or a particle faster than 60 cells/s next to one, wakes it, and contact absorption then pulls the pool back into particles locally.
+  - Settling one tile at a time ping-ponged: deposited Water leaked into particle-holding neighbours, which absorbed it, dropped new particles and woke the pool. Hence the whole-body rule.
+  - `godot/tests/test_workbench_salva_settle.gd`: 135 resting particles become 12,714 native cells (94% of 13,500), and a splash wakes the pool and re-absorbs 48–96 particles (3 of 3 runs).
+  - On water-silly-adv2 the lower pool is always fed by the waterfall, so it never settles (21 particles in 30 s; 12.1 ms per step either way). The gain is for worlds that come to rest.
+  - `--salva-no-settle` turns it off.

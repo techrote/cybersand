@@ -71,8 +71,8 @@ func mount(workbench: Control, pages: Dictionary) -> void:
 	_label(row,"Particle size")
 	var size_picker := OptionButton.new()
 	size_picker.name = "SalvaParticleSize"
-	for radius: int in [2, 3, 4, 5, 6, 7, 8, 12, 16]:
-		size_picker.add_item("%d%s" % [radius, " · fine" if radius <= 4 else (" · big" if radius == 16 else "")], radius)
+	for radius: int in range(1, 21):
+		size_picker.add_item("%d%s" % [radius, " · fine" if radius <= 4 else (" · globules" if radius >= 12 else "")], radius)
 	size_picker.select(size_picker.get_item_index(int(host.salva_particle_radius())) if host.has_method("salva_particle_radius") else 0)
 	size_picker.tooltip_text = "Particle radius in cells. Bigger particles: fewer of them, fewer solver segments, bolder motion. Size 3 at 2 steps costs about a third more than size 5; size 2 is expensive and can leak through thin walls. Changing size needs no particle Water present (Clear particle liquid first)."
 	size_picker.item_selected.connect(func(index: int) -> void:

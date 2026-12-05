@@ -122,10 +122,41 @@ Dictionary CyberNativeCellWorld::apply_salva_coupling(const PackedVector2Array& 
         salva_wet_tile_stage_[tile] = 1U;
         return true;
     };
+    // Settled handoff (2026-12-05): tiles the host has handed back to native
+    // Water do not absorb it again until they wake; deposits place (2r)^2
+    // native Water cells for each settled particle.
+    const PackedByteArray settled_tiles = params.get("settled_tiles", PackedByteArray());
+    const bool have_settled = static_cast<std::size_t>(settled_tiles.size()) == tile_count;
+    const auto settled_at = [&settled_tiles, have_settled, tile_columns](std::int64_t x, std::int64_t y) {
+        return have_settled && settled_tiles[static_cast<std::int64_t>(static_cast<std::size_t>(y / 64) * tile_columns + static_cast<std::size_t>(x / 64))] != 0U;
+    };
+    std::int64_t deposited = 0;
+    const PackedVector2Array deposits = params.get("deposit_water", PackedVector2Array());
+    const auto deposit_cells = static_cast<std::int64_t>(std::llround(4.0 * radius * radius));
+    for (int index = 0; index < deposits.size(); ++index) {
+        const Vector2 point = deposits[index];
+        if (!point.is_finite()) continue;
+        // Fill Empty cells in growing squares, lowest rows first within each
+        // ring is not needed: native Water levels itself.
+        std::int64_t placed = 0;
+        const auto cx = static_cast<std::int64_t>(std::floor(point.x)), cy = static_cast<std::int64_t>(std::floor(point.y));
+        const auto max_ring = static_cast<std::int64_t>(std::ceil(radius * 2.5)) + 2;
+        for (std::int64_t ring = 0; ring <= max_ring && placed < deposit_cells; ++ring)
+            for (std::int64_t dy = ring; dy >= -ring && placed < deposit_cells; --dy)
+                for (std::int64_t dx = -ring; dx <= ring && placed < deposit_cells; ++dx) {
+                    if (std::max(std::abs(dx), std::abs(dy)) != ring || !inside(cx + dx, cy + dy)) continue;
+                    if (world_->get(cx + dx, cy + dy) != cybersand::Material::Empty) continue;
+                    world_->set(cx + dx, cy + dy, cybersand::Material::Water);
+                    ++placed;
+                }
+        deposited += placed;
+    }
     const double reach = radius + 1.5;
     // Sand sits inside the coarse boundary blocks, up to a block beyond the
     // particles' reach: Sand probes look that much further.
-    const double sand_reach = reach + std::clamp(number("probe_extra", 4.0), 0.0, 16.0);
+    // Big particles rest about two radii off the boundary (radius 12 never
+    // wetted at radius + 5.5), so the far probe scales with the size.
+    const double sand_reach = std::max(reach, 2.2 * radius) + std::clamp(number("probe_extra", 4.0), 0.0, 16.0);
     // The coarse boundary mask (if built) says where solid blocks are: far Sand
     // probes run only into solid blocks (about 3x fewer World reads).
     const bool have_mask = fluid_boundary_world_ == world_.get() && fluid_boundary_block_ > 0 &&
@@ -183,7 +214,7 @@ Dictionary CyberNativeCellWorld::apply_salva_coupling(const PackedVector2Array& 
             } else if (material == cybersand::Material::Sand) {
                 if (wet && budget.wet > 0 && soak(x, y)) { --budget.wet; ++wetted; }
             } else if (material == cybersand::Material::Water) {
-                if (absorb && budget.absorb > 0) {
+                if (absorb && budget.absorb > 0 && !settled_at(x, y)) {
                     world_->set(x, y, cybersand::Material::Empty);
                     ++absorbed_water[bucket_key(x, y)];
                     --budget.absorb; ++absorbed_cells;
@@ -297,6 +328,24 @@ Dictionary CyberNativeCellWorld::apply_salva_coupling(const PackedVector2Array& 
     for (int index = 0; index < oil_velocities.size(); ++index)
         max_speed = std::max(max_speed, static_cast<double>(oil_velocities[index].length_squared()));
     result["max_speed"] = std::sqrt(max_speed);
+    // Per tile: the fastest Water particle (tile index, speed) for handoff.
+    std::unordered_map<std::int64_t, float> tile_speed;
+    for (int index = 0; index < water_points.size() && index < water_velocities.size(); ++index) {
+        const Vector2 point = water_points[index];
+        if (!point.is_finite() || !inside(static_cast<std::int64_t>(point.x), static_cast<std::int64_t>(point.y))) continue;
+        const auto tile = static_cast<std::int64_t>(static_cast<std::size_t>(point.y / 64.0) * tile_columns + static_cast<std::size_t>(point.x / 64.0));
+        auto& fastest = tile_speed[tile];
+        fastest = std::max(fastest, water_velocities[index].length());
+    }
+    PackedFloat32Array speeds;
+    speeds.resize(static_cast<std::int64_t>(tile_speed.size() * 2U));
+    std::size_t cursor_speed = 0;
+    for (const auto& [tile, speed] : tile_speed) {
+        speeds[static_cast<std::int64_t>(cursor_speed++)] = static_cast<float>(tile);
+        speeds[static_cast<std::int64_t>(cursor_speed++)] = speed;
+    }
+    result["tile_speeds"] = speeds;
+    result["deposited"] = deposited;
     result["absorbed_water"] = pack(absorbed_water);
     result["absorbed_oil"] = pack(absorbed_oil);
     result["quenched"] = quenched;
