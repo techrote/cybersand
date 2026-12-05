@@ -221,7 +221,7 @@ func step(world: Variant, context: Dictionary) -> Dictionary:
 # method returns only values and the exact attempted prefix of this slice.
 func _step_native_slice(world: Variant, context: Dictionary, stop: int) -> Dictionary:
 	var executing := status == "executing"
-	var capturing := command.kind == "capture"
+	var capturing: bool = str(command.kind) == "capture"
 	var offset := applied if executing else checked
 	var length := stop - offset
 	var expected := PackedInt32Array()
