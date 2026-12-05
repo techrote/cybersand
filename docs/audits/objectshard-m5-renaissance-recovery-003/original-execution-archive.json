@@ -1,0 +1,26 @@
+{
+  "archive": "/tmp/m5-recovery-original-evidence/ObjectShard-M5-002-Original-Execution-Evidence.zip",
+  "bytes": 36577055,
+  "sha256": "26f535f03ad5e785366074be28e514d14ee537fd1fd73f83daa86ee3c4280849",
+  "payload_files": 86,
+  "raw_bytes": 891258342,
+  "all_payload_digests_and_crc": "PASS",
+  "source_generations": {
+    "integrated-r6": {
+      "commit": "21582815df500ef78b53dfe60efe741858e0a64a",
+      "tree": "01c62538937061bb98d29aa5908ce22a8dbc7c1e",
+      "inputs": 1678
+    },
+    "integrated-r7": {
+      "commit": "7d528de9c7fb657eac2433d9929844d210be5ce2",
+      "tree": "b7f9ec2f167a0051dd79dac961dee36f062322e0",
+      "inputs": 1680
+    },
+    "integrated-original-motion-r7": {
+      "commit": "10b9a9ae39030586538c147a94ef00200a7fabdf",
+      "tree": "ec60678c213dbfa8fac824e015139b94a8c2f9e9",
+      "inputs": 1679
+    }
+  },
+  "scope": "Recovered original Renaissance002 local execution including failures and reader reconciliation; not current-source qualification or an evaluator."
+}

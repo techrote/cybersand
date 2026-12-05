@@ -93,11 +93,13 @@ def exercise_extracted_recovery(root, console_name, evidence, manifest):
     from reduce_compact_ui_cancel import reduce_report as cancel, adverse as cancel_adverse
     from reduce_compact_ui_pump import reduce_report as pump, adverse as pump_adverse
     from reduce_recut_retirement_reuse import reduce_report as reuse, adverse as reuse_adverse
+    from reduce_graphical_lifecycle import reduce_report as lifecycle, adverse as lifecycle_adverse
     population = (
         ('compact_step_budget','M5_COMPACT_STEP_BUDGET_RESULT',budget,budget_adverse),
         ('compact_ui_cancel','M5_RENAISSANCE_COMPACT_UI_CANCEL_RESULT',cancel,cancel_adverse),
         ('compact_ui_pump','M5_RENAISSANCE_COMPACT_UI_PUMP_RESULT',pump,pump_adverse),
         ('recut_retirement_reuse','M5_RECUT_RETIREMENT_REUSE_RESULT',reuse,reuse_adverse),
+        ('graphical_lifecycle','M5_RENAISSANCE_GRAPHICAL_LIFECYCLE_RESULT',lifecycle,lifecycle_adverse),
     )
     prefix=[str(root/console_name),'--headless','--audio-driver','Dummy','--path',str(root/'godot')]
     rows=[]

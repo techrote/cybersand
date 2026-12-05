@@ -88,7 +88,10 @@
     "tree": "b1c8fec227464ab639178515582fba2aff71353e",
     "source_inputs": 1741,
     "workflow_run": 47535482991,
-    "qualification": "IN_PROGRESS",
-    "production_repository_runtime_gate": "FAIL"
+    "qualification": "FAIL",
+    "production_repository_runtime_gate": "FAIL",
+    "matched_performance": "NOT_RUN: predecessor inventory guard refused before benchmark execution",
+    "hosted_graphics": "NOT_RUN",
+    "windows_evaluator": "NOT_RUN"
   }
 }

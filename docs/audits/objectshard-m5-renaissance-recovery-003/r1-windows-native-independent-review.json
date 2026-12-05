@@ -1,0 +1,32 @@
+{
+  "schema": "cybersand.m5.hosted-windows-native-independent-review.v1",
+  "reviewed_utc": "2026-12-05T15:40:15.152949+00:00",
+  "run_id": 47535482991,
+  "source": "d9ff3191b0ce224fd85927be123f7a13b0bd8c63",
+  "tree": "b1c8fec227464ab639178515582fba2aff71353e",
+  "status": "PASS",
+  "archive_sha256": "6cbc9a0ef2cf07e99f5f11ca34118da8c0b0dc8fa4382f520c99bdcb1b08a9e3",
+  "archive_bytes": 3297981,
+  "application_source_inputs": 1741,
+  "compiled_native_source_inputs": 148,
+  "compiled_include_sources": 51,
+  "native_sha256": "6fb728d4b070097450317bfc329607c83668839577f67400b85e3e682c858844",
+  "native_bytes": 8915456,
+  "pe_x86_64_verified": true,
+  "toolchain": {
+    "compiler": "clang version 23.1.0 (https://github.com/llvm/llvm-project.git ea7d852a70e8bdfaf601d6626a760f9771b2c4b4)\nTarget: x86_64-w64-windows-gnu\nThread model: posix\nInstalledDir: /home/runner/work/_temp/llvm-mingw/bin\nConfiguration file: /home/runner/work/_temp/llvm-mingw/bin/x86_64-w64-windows-gnu.cfg\n",
+    "godot_cpp_commit": "101ae38034304346a46ea9ea84ae156d3e860496",
+    "godot_cpp_library_sha256": "e315a5253736bd35bb45f1c3e5171b3bb25381e7152eb5dfc7f87bae42f5c925",
+    "platform": "windows",
+    "scons": "4.10.1",
+    "toolchain_drift": false,
+    "windows_toolchain_archive_sha256": "cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65"
+  },
+  "build_commands_verified": [
+    "godot-cpp-build",
+    "native-extension-build"
+  ],
+  "runtime_publication": false,
+  "production_provenance_modified": false,
+  "actual_engine": "NOT_RUN in native-build artifact; separate Windows engine/package obligations remain"
+}

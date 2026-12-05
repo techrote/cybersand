@@ -46,6 +46,9 @@ jobs:
         run: python tools/objectshard_m5/synthesis_qualification/resource_telemetry.py --role "${{ github.job }}" --phase intake --output build/m5-synthesis/resource-telemetry.jsonl
       - name: Execute original controls, actual Coordinator and shared-World motion scheduling
         run: |
+          python3 docs/audits/objectshard-m5-destruction-renaissance-002/restore_local_ancestry.py \
+            docs/audits/objectshard-m5-renaissance-recovery-003/integrated-local-ancestry.json \
+            --repository . > build/m5-synthesis/recovered-ancestry-verification.json
           python3 tools/objectshard_m5/synthesis_qualification/build_and_run.py native \
             --mode "${{ matrix.mode }}" --compiler g++-13 \
             --output "build/m5-synthesis/native-${{ matrix.mode }}"
@@ -83,6 +86,8 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
+          python docs/audits/objectshard-m5-destruction-renaissance-002/restore_local_ancestry.py docs/audits/objectshard-m5-renaissance-recovery-003/integrated-local-ancestry.json --repository . | Out-File -Encoding utf8 build/m5-synthesis/recovered-ancestry-verification.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
           $vs = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
           if (-not $vs) { throw 'MSVC not located' }
@@ -170,6 +175,7 @@ jobs:
             --test test_object_shard_m5_compact_ui_cancel.gd=M5_RENAISSANCE_COMPACT_UI_CANCEL_RESULT \
             --test test_object_shard_m5_recut_retirement_reuse.gd=M5_RECUT_RETIREMENT_REUSE_RESULT \
             --test test_object_shard_m5_recut_continuing_stress.gd=M5_RECUT_CONTINUING_STRESS_RESULT \
+            --test test_object_shard_m5_graphical_lifecycle.gd=M5_RENAISSANCE_GRAPHICAL_LIFECYCLE_RESULT \
             --test test_object_shard_m5_compact_ui.gd=M5_RENAISSANCE_COMPACT_UI_RESULT \
             --test test_object_shard_m5_compact_ui_pump.gd=M5_RENAISSANCE_COMPACT_UI_PUMP_RESULT \
             --test test_object_shard_m5_recut_gallery.gd=M5_RENAISSANCE_RECUT_GALLERY_RESULT \
@@ -271,7 +277,7 @@ jobs:
             --qualification build/m5-synthesis/linux-engine/engine-campaign.json \
             --output build/m5-synthesis/linux-graphical
           xvfb-run -a -s '-screen 0 1920x1080x24' python3 tools/objectshard_m5/synthesis_qualification/graphical_gallery.py \
-            --live-timing --recut-gallery --cancel-ui \
+            --live-timing --recut-gallery --cancel-ui --lifecycle-ui \
             --godot-archive "$RUNNER_TEMP/godot.zip" \
             --qualification build/m5-synthesis/linux-engine/engine-campaign.json \
             --output build/m5-synthesis/linux-gallery
@@ -409,6 +415,7 @@ jobs:
             --test test_object_shard_m5_compact_ui_cancel.gd=M5_RENAISSANCE_COMPACT_UI_CANCEL_RESULT \
             --test test_object_shard_m5_recut_retirement_reuse.gd=M5_RECUT_RETIREMENT_REUSE_RESULT \
             --test test_object_shard_m5_recut_continuing_stress.gd=M5_RECUT_CONTINUING_STRESS_RESULT \
+            --test test_object_shard_m5_graphical_lifecycle.gd=M5_RENAISSANCE_GRAPHICAL_LIFECYCLE_RESULT \
             --test test_object_shard_m5_compact_ui.gd=M5_RENAISSANCE_COMPACT_UI_RESULT \
             --test test_object_shard_m5_compact_ui_pump.gd=M5_RENAISSANCE_COMPACT_UI_PUMP_RESULT \
             --test test_object_shard_m5_recut_gallery.gd=M5_RENAISSANCE_RECUT_GALLERY_RESULT \
@@ -504,7 +511,7 @@ jobs:
       - name: Render ten authored scenes and focused views on the actual Windows display
         run: |
           python tools/objectshard_m5/synthesis_qualification/graphical_gallery.py \
-            --live-timing --recut-gallery --cancel-ui \
+            --live-timing --recut-gallery --cancel-ui --lifecycle-ui \
             --godot-archive "$RUNNER_TEMP/godot.zip" \
             --qualification build/m5-synthesis/windows-engine/engine-campaign.json \
             --output build/m5-synthesis/windows-gallery

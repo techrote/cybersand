@@ -155,8 +155,50 @@
         "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness."
       },
       "answer_sufficiency": "PASS independent B review: all6 canonical expected-fact sets and all6 returned top5 sets sufficient; all207 corpus hashes match current3e289 source. Canonical hits alone were not treated as correctness."
+    },
+    "docs-r2-freeze.json": {
+      "sha256": "dc1317794cca42ffcc18e65e76687274e5ce0e937c4cd4c1a5378fe1fb8530b7",
+      "result": {
+        "status": "passed",
+        "documents": 207,
+        "navigation_link_documents": 8,
+        "canonical_claims": 366,
+        "local_links": 4866,
+        "heading_anchors": 851,
+        "questions": 33,
+        "errors": [],
+        "warnings": [],
+        "limitations": [
+          "Does not verify source semantics or runtime claims",
+          "Does not fetch external URLs",
+          "Does not rewrite or reattest historical audits",
+          "Retrieval quality requires the separate lexical evaluation and expected-fact review"
+        ]
+      }
+    },
+    "ci-policy-r2-freeze.json": {
+      "sha256": "de5a0b7ed1ae5f1584627aa88fd3757824c924f04bf1ad0e369c9a4a0f6b4072",
+      "result": {
+        "status": "passed",
+        "scope": "active CI provider and runner routing",
+        "errors": [],
+        "policy": {
+          "routine_provider": "GitHub-hosted Actions",
+          "external_provider_config": "forbidden unless policy is explicitly changed",
+          "runner_indirection": "forbidden"
+        }
+      }
+    },
+    "python-reader-tests-r2": {
+      "status": "PASS",
+      "tests": 48,
+      "command": "python -m unittest discover -s tools/objectshard_m5/synthesis_qualification -p 'test_*.py' -q",
+      "observed_exit_code": 0,
+      "scope": "Combined stress, historical-source inventory and existing Python controls after mergingfd79dacb and8fc091; physical execution remains separate."
     }
   },
   "current_production_repository_gate": "FAIL",
-  "scope": "Each gate retains its actual scope and source. No historical or production runtime acceptance is inherited."
+  "scope": "Each gate retains its actual scope and source. No historical or production runtime acceptance is inherited.",
+  "r1_hosted_disposition": "FAIL: five jobs pass; both engines finish programme/science execution then refuse historical performance inventory before benchmark processes. Graphics and evaluator NOT_RUN.",
+  "r2_preparation": "Per-source inventory correction, portable stress references, actual graphical natural lifecycle and fresh-extraction fifth programme integrated; complete new hosted execution required."
 }

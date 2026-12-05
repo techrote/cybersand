@@ -1,0 +1,212 @@
+{
+  "schema": "cybersand.m5.recovery003.r1-hosted-disposition.v1",
+  "run_id": 47535482991,
+  "source": "d9ff3191b0ce224fd85927be123f7a13b0bd8c63",
+  "tree": "b1c8fec227464ab639178515582fba2aff71353e",
+  "disposition": "FAIL",
+  "jobs": [
+    {
+      "id": 145721826988,
+      "name": "native-msvc",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": []
+    },
+    {
+      "id": 145721827185,
+      "name": "native-linux (sanitizer)",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": []
+    },
+    {
+      "id": 145721827241,
+      "name": "native-linux (normal)",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": []
+    },
+    {
+      "id": 145721827245,
+      "name": "previous-checkpoint-readback",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": []
+    },
+    {
+      "id": 145721827278,
+      "name": "windows-build",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": []
+    },
+    {
+      "id": 145721827385,
+      "name": "linux-engine",
+      "status": "completed",
+      "conclusion": "failure",
+      "steps": [
+        {
+          "name": "Execute matched predecessor and successor performance",
+          "conclusion": "failure"
+        },
+        {
+          "name": "Review the qualified experimental laboratory through the real graphical renderer",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "conclusion": "skipped"
+        }
+      ]
+    },
+    {
+      "id": 145723470342,
+      "name": "windows-engine",
+      "status": "completed",
+      "conclusion": "failure",
+      "steps": [
+        {
+          "name": "Execute matched predecessor and successor performance",
+          "conclusion": "failure"
+        },
+        {
+          "name": "Render ten authored scenes and focused views on the actual Windows display",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Capture portable Windows dependency custody after actual-engine qualification",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Assemble and independently extract the qualified experimental Windows evaluator",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "conclusion": "skipped"
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15940375898,
+      "name": "m5-renaissance-native-sanitizer-47535482991-1",
+      "size_in_bytes": 68691985,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15940375898",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15940375898/zip",
+      "expired": false,
+      "created_at": "2026-12-05T15:41:25Z",
+      "expires_at": "2027-03-05T15:18:59Z",
+      "updated_at": "2026-12-05T15:41:25Z",
+      "digest": "sha256:d4d0e88e092055e005edde8aef3a33fa710ca09546233b5f45bad3183dbf48cd",
+      "workflow_run": {
+        "id": 47535482991,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "renaissance/objectshard-m5-destruction-002",
+        "head_sha": "d9ff3191b0ce224fd85927be123f7a13b0bd8c63"
+      }
+    },
+    {
+      "id": 15940368596,
+      "name": "m5-renaissance-windows-engine-47535482991-1",
+      "size_in_bytes": 184746835,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15940368596",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15940368596/zip",
+      "expired": false,
+      "created_at": "2026-12-05T15:58:38Z",
+      "expires_at": "2027-03-05T15:18:59Z",
+      "updated_at": "2026-12-05T15:58:38Z",
+      "digest": "sha256:f916f5cdbefd17ade1f7dd5d3942af82d665970b05add712272933da9286d4c2",
+      "workflow_run": {
+        "id": 47535482991,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "renaissance/objectshard-m5-destruction-002",
+        "head_sha": "d9ff3191b0ce224fd85927be123f7a13b0bd8c63"
+      }
+    },
+    {
+      "id": 15940142576,
+      "name": "m5-renaissance-linux-engine-47535482991-1",
+      "size_in_bytes": 184640548,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15940142576",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15940142576/zip",
+      "expired": false,
+      "created_at": "2026-12-05T15:49:08Z",
+      "expires_at": "2027-03-05T15:18:59Z",
+      "updated_at": "2026-12-05T15:49:08Z",
+      "digest": "sha256:b3533fc18217abbfbe149eb1da12aed8034d22a6e6138c99e44a5d5c80f17b33",
+      "workflow_run": {
+        "id": 47535482991,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "renaissance/objectshard-m5-destruction-002",
+        "head_sha": "d9ff3191b0ce224fd85927be123f7a13b0bd8c63"
+      }
+    },
+    {
+      "id": 15939650727,
+      "name": "m5-renaissance-windows-native-47535482991-1",
+      "size_in_bytes": 3297981,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15939650727",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15939650727/zip",
+      "expired": false,
+      "created_at": "2026-12-05T15:24:18Z",
+      "expires_at": "2027-03-05T15:18:59Z",
+      "updated_at": "2026-12-05T15:24:18Z",
+      "digest": "sha256:6cbc9a0ef2cf07e99f5f11ca34118da8c0b0dc8fa4382f520c99bdcb1b08a9e3",
+      "workflow_run": {
+        "id": 47535482991,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "renaissance/objectshard-m5-destruction-002",
+        "head_sha": "d9ff3191b0ce224fd85927be123f7a13b0bd8c63"
+      }
+    },
+    {
+      "id": 15938688842,
+      "name": "m5-renaissance-native-msvc-47535482991-1",
+      "size_in_bytes": 7812226,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15938688842",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15938688842/zip",
+      "expired": false,
+      "created_at": "2026-12-05T15:25:48Z",
+      "expires_at": "2027-03-05T15:18:59Z",
+      "updated_at": "2026-12-05T15:25:48Z",
+      "digest": "sha256:3579db3847777277aa58f98f2c4916b4c1aceedca4272cee5ba2b25797ffb42e",
+      "workflow_run": {
+        "id": 47535482991,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "renaissance/objectshard-m5-destruction-002",
+        "head_sha": "d9ff3191b0ce224fd85927be123f7a13b0bd8c63"
+      }
+    },
+    {
+      "id": 15938519069,
+      "name": "m5-renaissance-native-normal-47535482991-1",
+      "size_in_bytes": 27574390,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15938519069",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15938519069/zip",
+      "expired": false,
+      "created_at": "2026-12-05T15:24:15Z",
+      "expires_at": "2027-03-05T15:18:59Z",
+      "updated_at": "2026-12-05T15:24:15Z",
+      "digest": "sha256:0b1d26164c018e21e39c8c0b4f5cf2cfbbfed3eff2be7dfeac950021350d83be",
+      "workflow_run": {
+        "id": 47535482991,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "renaissance/objectshard-m5-destruction-002",
+        "head_sha": "d9ff3191b0ce224fd85927be123f7a13b0bd8c63"
+      }
+    }
+  ],
+  "performance": "NOT_RUN: source inventory rejected predecessor before benchmark processes",
+  "graphics": "NOT_RUN: skipped after performance source-custody refusal",
+  "windows_evaluator": "NOT_RUN: construction and fresh extraction skipped",
+  "physical_admission": "HOLD: original trajectory failures retained"
+}

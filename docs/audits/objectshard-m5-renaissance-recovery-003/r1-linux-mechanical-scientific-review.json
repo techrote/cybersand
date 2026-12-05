@@ -1,0 +1,540 @@
+{
+  "schema": "cybersand.m5.independent-hosted-mechanics-review.v1",
+  "timestamp_utc": "2026-12-05T16:04:41.240031+00:00",
+  "run_id": 47535482991,
+  "platform": "linux",
+  "source": "d9ff3191b0ce224fd85927be123f7a13b0bd8c63",
+  "tree": "b1c8fec227464ab639178515582fba2aff71353e",
+  "archive": {
+    "path": "/workspace/scratch/84a6ed9f0f4b/recovery/hosted-47535482991/linux-engine.zip",
+    "bytes": 184640548,
+    "sha256": "b3533fc18217abbfbe149eb1da12aed8034d22a6e6138c99e44a5d5c80f17b33",
+    "entries": 295,
+    "uncompressed_bytes": 3839077729
+  },
+  "source_inputs_verified_against_actual_git_blobs": 1741,
+  "source_json_sha256": "a6ee243db084863cbda0a4375ccd67c93e49716929cd7139cb22919b5a923dc1",
+  "runtime_identity_sha256": "791e488b72c03acfabfa31a3490db2257f8c939f1cd69a24c569c5d3424591cd",
+  "native_runtime_sha256": "dcc7509cce6356a251d5b13c91360fa1c577f3fa39755e6cc6f4a75d92b298f7",
+  "rapier_runtime_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+  "godot": {
+    "archive_sha256": "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c",
+    "binary_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "version": "4.7.stable.official.5b4e0cb0f"
+  },
+  "complete_engine_qualification_sha256": "218e42f5e3b850a326240a241751adcca8db885ce501f0720d0f03e4b90910e7",
+  "method": "Read-only ZipExtFile carriers; no archive extraction or duplicate download; unmodified frozen physical reader bytes and all their tracked dependencies checked",
+  "workflow_disposition": "FAIL",
+  "workflow_failure_scope": "Matched performance setup source inventory guard; engine and scientific steps completed",
+  "performance_processes": "NOT_RUN_IN_FAILED_ATTEMPT",
+  "new_engine_execution": false,
+  "science": {
+    "original-motion": {
+      "accepted": false,
+      "actual_native_intervals": 14301,
+      "adverse_controls": 22,
+      "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+      "evidence_reduction": "PASS",
+      "execution_complete": true,
+      "fully_completed_trajectories": 118,
+      "independent_reduction_sha256": "67439df1b1ddb1a82be57d7cf1bf7d5e11785b59212a415dd2e228fd40608719",
+      "launch_native_intervals": 120,
+      "native_runtime_sha256": "dcc7509cce6356a251d5b13c91360fa1c577f3fa39755e6cc6f4a75d92b298f7",
+      "original_405_fully_matched": "NOT_RUN",
+      "owner_physical_acceptance": false,
+      "partial_original_ids": 60,
+      "physical_execution_disposition": "FAIL",
+      "platform": "linux",
+      "qualification_sha256": "218e42f5e3b850a326240a241751adcca8db885ce501f0720d0f03e4b90910e7",
+      "rapier_runtime_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+      "refused_trajectories": 2,
+      "representation_equivalence": "INCONCLUSIVE",
+      "schema": "cybersand.m5.original-motion-campaign.v1",
+      "source": "d9ff3191b0ce224fd85927be123f7a13b0bd8c63",
+      "tree": "b1c8fec227464ab639178515582fba2aff71353e",
+      "workflow_success_scope": "Complete readable comparative execution, including retained physical failures",
+      "process_exit": 1,
+      "raw_log_sha256": "4bdc7a8dbe93d373ba99505fa248963d220b5515f82b92ea900fa312e506be6d",
+      "raw_log_bytes": 614986426,
+      "independent_reduction_exact": true,
+      "all_adverse_controls_rerun": true,
+      "seconds": 20.10895317199902,
+      "physical_failures": [
+        {
+          "actual_rotation_radians": 0.2916332483291626,
+          "actual_translation_cells": 1.1043780104297198,
+          "actual_translation_plus_rotated_radius_cells": 1.9292414004817648,
+          "case_id": "M5-v1-0010-1-single-43-parent_rotation",
+          "failed_interval": 66,
+          "native_intervals": 65,
+          "refusal_detail": "actual compact motion outside admitted envelope; time is not rolled back",
+          "representation": "compact"
+        },
+        {
+          "actual_rotation_radians": 0.06076774373650551,
+          "actual_translation_cells": 2.019344756455193,
+          "actual_translation_plus_rotated_radius_cells": 4.03936809137182,
+          "case_id": "M5-v1-0307-32-splinter-43-falling",
+          "failed_interval": 77,
+          "native_intervals": 76,
+          "refusal_detail": "actual compact motion outside admitted envelope; time is not rolled back",
+          "representation": "compact"
+        }
+      ]
+    },
+    "original-native": {
+      "accepted": false,
+      "actual_native_intervals": 15600,
+      "actual_trajectories": 130,
+      "adverse_controls": 21,
+      "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+      "evidence_reduction": "PASS",
+      "execution_complete": true,
+      "full_gravity_cells_s2": 60,
+      "independent_reduction_sha256": "7fd82deff02a18bd4a05bf5f179c32f675812f0359ec505e1facbc73f4bd4749",
+      "material_custody": "PASS",
+      "maximum_constituent_com_difference_cells": 33.9677848815918,
+      "native_q256_gravity_cells_s2": 126.5625,
+      "native_runtime_sha256": "dcc7509cce6356a251d5b13c91360fa1c577f3fa39755e6cc6f4a75d92b298f7",
+      "occupancy_qualification": "FAIL",
+      "original_405_fully_matched": "NOT_RUN",
+      "owner_physical_acceptance": false,
+      "partial_original_ids": 65,
+      "physical_execution_disposition": "COMPLETED",
+      "platform": "linux",
+      "qualification_sha256": "218e42f5e3b850a326240a241751adcca8db885ce501f0720d0f03e4b90910e7",
+      "rapier_runtime_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+      "representation_equivalence": "INCONCLUSIVE",
+      "schema": "cybersand.m5.original-native-campaign.v1",
+      "source": "d9ff3191b0ce224fd85927be123f7a13b0bd8c63",
+      "tree": "b1c8fec227464ab639178515582fba2aff71353e",
+      "workflow_success_scope": "Complete readable comparative execution; protected-occupancy failures remain explicit",
+      "process_exit": 0,
+      "raw_log_sha256": "48476f79ed1ce6dfa6519e53d1c48a62d150cbd27ba79f45d8b48cb64ab031a7",
+      "raw_log_bytes": 704099285,
+      "independent_reduction_exact": true,
+      "all_adverse_controls_rerun": true,
+      "seconds": 21.802138412000204,
+      "physical_predicate_failures": [
+        {
+          "case_id": "M5-v1-0291-32-compact-43-rest",
+          "disposition": "FAIL",
+          "observations": [
+            {
+              "interval": 92,
+              "motion_claim": "REVOKED",
+              "native_mask_id": 4081,
+              "native_material_retained": true,
+              "position": [
+                64,
+                87
+              ]
+            },
+            {
+              "interval": 93,
+              "motion_claim": "REVOKED",
+              "native_mask_id": 4081,
+              "native_material_retained": true,
+              "position": [
+                64,
+                87
+              ]
+            },
+            {
+              "interval": 94,
+              "motion_claim": "REVOKED",
+              "native_mask_id": 4081,
+              "native_material_retained": true,
+              "position": [
+                64,
+                87
+              ]
+            },
+            {
+              "interval": 95,
+              "motion_claim": "REVOKED",
+              "native_mask_id": 4081,
+              "native_material_retained": true,
+              "position": [
+                64,
+                87
+              ]
+            },
+            {
+              "interval": 96,
+              "motion_claim": "REVOKED",
+              "native_mask_id": 4081,
+              "native_material_retained": true,
+              "position": [
+                64,
+                87
+              ]
+            },
+            {
+              "interval": 97,
+              "motion_claim": "REVOKED",
+              "native_mask_id": 4081,
+              "native_material_retained": true,
+              "position": [
+                64,
+                87
+              ]
+            },
+            {
+              "interval": 98,
+              "motion_claim": "REVOKED",
+              "native_mask_id": 4081,
+              "native_material_retained": true,
+              "position": [
+                64,
+                87
+              ]
+            },
+            {
+              "interval": 101,
+              "motion_claim": "REVOKED",
+              "native_mask_id": 4081,
+              "native_material_retained": true,
+              "position": [
+                64,
+                87
+              ]
+            },
+            {
+              "interval": 102,
+              "motion_claim": "REVOKED",
+              "native_mask_id": 4081,
+              "native_material_retained": true,
+              "position": [
+                64,
+                87
+              ]
+            },
+            {
+              "interval": 103,
+              "motion_claim": "REVOKED",
+              "native_mask_id": 4081,
+              "native_material_retained": true,
+              "position": [
+                64,
+                87
+              ]
+            },
+            {
+              "interval": 104,
+              "motion_claim": "REVOKED",
+              "native_mask_id": 4081,
+              "native_material_retained": true,
+              "position": [
+                64,
+                87
+              ]
+            },
+            {
+              "interval": 105,
+              "motion_claim": "REVOKED",
+              "native_mask_id": 4081,
+              "native_material_retained": true,
+              "position": [
+                64,
+                87
+              ]
+            },
+            {
+              "interval": 106,
+              "motion_claim": "REVOKED",
+              "native_mask_id": 4081,
+              "native_material_retained": true,
+              "position": [
+                64,
+                87
+              ]
+            },
+            {
+              "interval": 107,
+              "motion_claim": "REVOKED",
+              "native_mask_id": 4081,
+              "native_material_retained": true,
+              "position": [
+                64,
+                87
+              ]
+            },
+            {
+              "interval": 108,
+              "motion_claim": "REVOKED",
+              "native_mask_id": 4081,
+              "native_material_retained": true,
+              "position": [
+                64,
+                87
+              ]
+            },
+            {
+              "interval": 109,
+              "motion_claim": "REVOKED",
+              "native_mask_id": 4081,
+              "native_material_retained": true,
+              "position": [
+                64,
+                87
+              ]
+            },
+            {
+              "interval": 110,
+              "motion_claim": "REVOKED",
+              "native_mask_id": 4081,
+              "native_material_retained": true,
+              "position": [
+                64,
+                87
+              ]
+            },
+            {
+              "interval": 111,
+              "motion_claim": "REVOKED",
+              "native_mask_id": 4081,
+              "native_material_retained": true,
+              "position": [
+                64,
+                87
+              ]
+            },
+            {
+              "interval": 112,
+              "motion_claim": "REVOKED",
+              "native_mask_id": 4081,
+              "native_material_retained": true,
+              "position": [
+                64,
+                87
+              ]
+            },
+            {
+              "interval": 113,
+              "motion_claim": "REVOKED",
+              "native_mask_id": 4081,
+              "native_material_retained": true,
+              "position": [
+                64,
+                87
+              ]
+            },
+            {
+              "interval": 116,
+              "motion_claim": "REVOKED",
+              "native_mask_id": 4081,
+              "native_material_retained": true,
+              "position": [
+                64,
+                87
+              ]
+            },
+            {
+              "interval": 117,
+              "motion_claim": "REVOKED",
+              "native_mask_id": 4081,
+              "native_material_retained": true,
+              "position": [
+                64,
+                87
+              ]
+            },
+            {
+              "interval": 118,
+              "motion_claim": "REVOKED",
+              "native_mask_id": 4081,
+              "native_material_retained": true,
+              "position": [
+                64,
+                87
+              ]
+            },
+            {
+              "interval": 119,
+              "motion_claim": "REVOKED",
+              "native_mask_id": 4081,
+              "native_material_retained": true,
+              "position": [
+                64,
+                87
+              ]
+            },
+            {
+              "interval": 120,
+              "motion_claim": "REVOKED",
+              "native_mask_id": 4081,
+              "native_material_retained": true,
+              "position": [
+                64,
+                87
+              ]
+            }
+          ],
+          "predicate": "all_native_constituents_outside_full_occupancy",
+          "representation": "native"
+        }
+      ]
+    },
+    "original-compact-rest": {
+      "accepted": false,
+      "actual_engine_assertions": 16178,
+      "admission_count": 65,
+      "adverse_controls": 25,
+      "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+      "evidence_reduction": "PASS",
+      "execution_complete": true,
+      "independent_reduction_sha256": "db34fa733d6c140e8415d87613f351643e3b765f965fc8a007100942bf6abddf",
+      "native_runtime_sha256": "dcc7509cce6356a251d5b13c91360fa1c577f3fa39755e6cc6f4a75d92b298f7",
+      "original405_matched_executions": 0,
+      "original_405_fully_matched": "NOT_RUN",
+      "owner_physical_acceptance": false,
+      "paired_case_count": 15,
+      "physical_execution_disposition": "COMPLETED",
+      "platform": "linux",
+      "qualification_sha256": "218e42f5e3b850a326240a241751adcca8db885ce501f0720d0f03e4b90910e7",
+      "rapier_runtime_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+      "representation_equivalence": "INCONCLUSIVE_NO_TOLERANCE",
+      "schema": "cybersand.m5.original-compact-rest-campaign.v1",
+      "source": "d9ff3191b0ce224fd85927be123f7a13b0bd8c63",
+      "tree": "b1c8fec227464ab639178515582fba2aff71353e",
+      "workflow_success_scope": "Complete readable admission and comparative execution; physical failures remain explicit",
+      "process_exit": 0,
+      "raw_log_sha256": "714ecfc928ba823ae8944c6d265883cb75b13d69189007e5a132925bcafa8a2f",
+      "raw_log_bytes": 237767695,
+      "independent_reduction_exact": true,
+      "all_adverse_controls_rerun": true,
+      "seconds": 6.308370228998683,
+      "admission_dispositions": {
+        "PREPARED_AND_CANCELLED_BEFORE_DEBIT": 15,
+        "UNSUPPORTED_BY_ADMITTED_DOMAIN": 50
+      },
+      "refusal_reasons": {
+        "Capacity": 1,
+        "Unsupported": 5,
+        "m5_ambient_structural_redbrick_required": 44
+      }
+    }
+  },
+  "mechanics": {
+    "compact_recut": {
+      "schema": "cybersand.m5.compact-recut-reduction.v1",
+      "ok": true,
+      "evidence_reduction": "PASS",
+      "case_count": 17,
+      "actual_engine_assertions": 5051,
+      "physical_disposition": "PASS_BOUNDED_RECORDED_DOMAINS",
+      "continued_intervals": 120,
+      "original405_equivalence": "NOT_RUN",
+      "general_representation_equivalence": "INCONCLUSIVE_NO_TOLERANCE",
+      "source_runtime_custody": "EXTERNAL_EXACT_SOURCE_MANIFEST_REQUIRED",
+      "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+      "actual_assertions": 5051,
+      "process_exit": 0,
+      "raw_log_sha256": "3281440b02080a6cd0684122727fa8525d3b77cd63482db4825a14f5d68d3828",
+      "raw_log_bytes": 116391982,
+      "independent_physical_reduction_exact": true,
+      "adverse_controls": 41,
+      "adverse_controls_rerun": false,
+      "stored_independent_reduction_sha256": "4b24705419d27b8d0a3c0d159b0a3d31d5090eaf19b284c60943d79bba5ae438",
+      "seconds": 1.174882710998645
+    },
+    "compact_step_budget": {
+      "schema": "cybersand.m5.compact-step-budget-reduction.v1",
+      "ok": true,
+      "evidence_reduction": "PASS",
+      "actual_engine_assertions": 865,
+      "case_count": 3,
+      "physical_disposition": "PASS_BOUNDED_RECORDED_DOMAIN",
+      "eight_ms_indivisible_objective": "MEASURED_NOT_ADMISSION_GATE",
+      "original405_equivalence": "NOT_RUN",
+      "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+      "actual_assertions": 865,
+      "process_exit": 0,
+      "raw_log_sha256": "58b99f601f82e27619ac4448d15ffb2043f656768fece5aebbf7cee5569638fd",
+      "raw_log_bytes": 9951291,
+      "independent_physical_reduction_exact": true,
+      "adverse_controls": 12,
+      "adverse_controls_rerun": true,
+      "stored_independent_reduction_sha256": "0812adeac09d08f89cdcdd659ea93fb4aca1bb461973466a08404bfa976dc2c0",
+      "seconds": 2.938496042999759
+    },
+    "recut_retirement_reuse": {
+      "schema": "cybersand.m5.recut-natural-retirement-reuse.v1",
+      "ok": true,
+      "evidence_reduction": "PASS",
+      "physical_disposition": "PASS_BOUNDED_DOMAIN",
+      "checks": 541,
+      "actual_native_intervals": 171,
+      "independent_snapshots": 86,
+      "rest_refusals": 0,
+      "capacity_refusal_recovered": true,
+      "native_prefix_atoms": 1,
+      "remaining_actual_compacts_explicitly_disposed": 3,
+      "representation_equivalence": "INCONCLUSIVE",
+      "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+      "owner_physical_acceptance": false,
+      "supported_domain": "Moving zero-angular ambient RedBrick; natural flat-floor rest; unchanged <=0.05-cell projection and <=0.005-radian angle",
+      "actual_assertions": 541,
+      "process_exit": 0,
+      "raw_log_sha256": "b1adb6d00d0c9dca8b957cadb1ca29a1a685516d8e5661c45c6f851d75adb5c8",
+      "raw_log_bytes": 26098303,
+      "independent_physical_reduction_exact": true,
+      "adverse_controls": 21,
+      "adverse_controls_rerun": true,
+      "stored_independent_reduction_sha256": "7964c04fbd8102464cacf4162b26d6fa242a22b97681373130078ba3c13201c9",
+      "seconds": 16.2402593730003
+    },
+    "recut_continuing_stress": {
+      "schema": "cybersand.m5.recut-continuing-stress-reduction.v1",
+      "ok": true,
+      "evidence_reduction": "PASS",
+      "physical_disposition": "PASS_BOUNDED_DOMAIN",
+      "checks": 1022,
+      "cycles": 3,
+      "actual_native_intervals": 171,
+      "independent_snapshots": 736,
+      "earlier_active_native_claims": 15,
+      "native_claim_minimum_fall_cells": 517,
+      "actual_compact_resources_created_and_freed": 9,
+      "maximum_compacts_at_completed_observations": 2,
+      "compact_slot_capacity": 4,
+      "final_exact_deposited_native_cells": 42,
+      "natural_refusals": 264,
+      "original405_new_comparison_identities": 0,
+      "representation_equivalence": "INCONCLUSIVE",
+      "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+      "owner_physical_acceptance": false,
+      "actual_assertions": 1022,
+      "process_exit": 0,
+      "raw_log_sha256": "32f16485fe4290d72e1434b39e9ca90597ebcca9d0f57a766a95609de5721e7b",
+      "raw_log_bytes": 89457125,
+      "independent_physical_reduction_exact": true,
+      "adverse_controls": 20,
+      "adverse_controls_rerun": true,
+      "stored_independent_reduction_sha256": "fc5a02169b5056aec5d4f8a38c5faa080ebe80546e7e8a5c3b26cf76505a3e9a",
+      "seconds": 92.60328579899942
+    }
+  },
+  "errors": [],
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "owner_acceptance": false,
+  "population": {
+    "original_identities": 405,
+    "distinct_partially_exercised_identities": 125,
+    "remaining_original_identities": 280,
+    "exact_original_matched_executions": 0,
+    "moving_ids": 60,
+    "native_rest_ids": 65,
+    "compact_admission_ids": 65,
+    "compact_paired_ids": 15
+  },
+  "status": "PASS_INDEPENDENT_SELECTED_REDUCTIONS_WITH_RETAINED_PHYSICAL_FAILURES",
+  "limitations": [
+    "Workflow failed before matched performance; this does not promote that campaign to overall success.",
+    "The17 current-source recut cases were independently re-reduced; their41 existing adverse receipts were authenticated rather than rerun.",
+    "Every scientific adverse population and budget/retirement/stress adverse population was rerun.",
+    "Graphical and package workflow stages were skipped after the performance setup failure.",
+    "No fresh engine process or physical owner acceptance is claimed by this independent reduction."
+  ]
+}

@@ -85,9 +85,33 @@ The first corrected-source hosted campaign is
 [47535482991](https://github.com/techrote/cybersand/actions/runs/47535482991).
 Independent [Linux normal](r1-native-normal-independent-review.json) and
 [Windows MSVC](r1-native-msvc-independent-review.json) reviews pass their native
-scopes. Actual selected-Rapier trajectories, matched performance, graphical
-execution and portable Windows delivery remain separately qualified steps;
-an in-progress job is not a pass.
+scopes. The [sanitizer review](r1-native-sanitizer-independent-review.json) and
+[instrumentation check](r1-native-sanitizer-instrumentation-review.json) verify
+ASan/UBSan execution; leak detection was disabled. The [fresh Windows native
+review](r1-windows-native-independent-review.json) binds the same-run DLL.
+The [final R1 disposition](r1-hosted-disposition.json) retains five successful
+jobs and both failed engine jobs. Both engines completed their main programmes
+and all three historical scientific stages, then refused the predecessor's
+source inventory before any matched benchmark process. Graphical execution and
+Windows evaluator construction were skipped. This is a campaign FAIL.
+The [independent Linux mechanical/scientific review](r1-linux-mechanical-scientific-review.json)
+authenticates all 1,741 source inputs and freshly reduces the moving, native-rest,
+compact-rest, recut, operation-budget, retirement/reuse and continuing-stress
+receipts. Their original adverse trajectories remain physical FAIL.
+
+The [inventory correction](matched-inventory-scope.md) reads each frozen
+builder's committed declaration: 1,623 exact predecessor inputs and 1,741 exact
+first-candidate inputs. It preserves complete supplement/source/tree equality
+and checks the union of scopes for dirty or unexpected files. Seven new controls
+and independent review retain the original refusal while qualifying the fix.
+A subsequent candidate must execute a new complete hosted campaign.
+
+The [original receipt authentication](original-local-receipt-authentication.json)
+binds the recovered 45,811-assertion integrated execution and corrected original
+motion replay to their original source and runtime identities. The [original
+execution archive](original-execution-archive.json) retains all 86 raw logs,
+receipts and supporting files, including failures. Authentication is separate
+from new execution of the current candidate.
 
 The [original population register](original405-coverage.json) preserves all 405
 IDs: 125 have partial trajectories; 280 do not. Zero exact original matched
@@ -104,8 +128,18 @@ stress programme. The stress evidence preserves its initial process-kill FAIL;
 the corrected evidence carrier executes the same physical workload and
 independently accounts for all 42 final deposited cells. Packaging requires
 source-matched Windows execution, the original
-scientific reports, the recovered rest report and four independently reduced
+scientific reports, the recovered rest report and five independently reduced
 programmes executed from a fresh extraction. Physical failures remain visible.
+
+The new [graphical natural-lifecycle witness](graphical-lifecycle.md) executes
+actual authoring, selection, recutting, natural falling, native deposition,
+physical retirement, slot reuse and continued painting through the controls.
+Its nine 1920×1080 captures bind actual native observations and resource
+generations. The reader derives its assertion population from executed inputs,
+intervals, pump operations and refusals; it does not require one observed
+settlement duration. The [stress storage review](stress-aggregate-independent-review.json)
+preserves the complete successful stress terminal and raw log behind a bounded
+aggregate entry, with exact hashes and portable relocation checks.
 
 Complete 198-slot/Megaflora integration, general motion equivalence, physical
 Windows 11/NVIDIA acceptance, universal 8 ms operations and final matched

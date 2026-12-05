@@ -1,0 +1,169 @@
+{
+  "schema": "cybersand.m5.native-worker-observations.v1",
+  "source": "d9ff3191b0ce224fd85927be123f7a13b0bd8c63",
+  "tree": "b1c8fec227464ab639178515582fba2aff71353e",
+  "reviewed_utc": "2026-12-05T15:55:33.114088+00:00",
+  "native_owner_parity": {
+    "configured_workers": [
+      1,
+      2,
+      4,
+      6
+    ],
+    "observed_participation": "NOT_RECORDED by this programme",
+    "cases": 40
+  },
+  "native_renaissance": {
+    "normal": [
+      {
+        "case": "renaissance-native-simultaneous-materials",
+        "workers_requested": 1,
+        "workers_observed_peak": 1,
+        "contact": "point"
+      },
+      {
+        "case": "renaissance-native-simultaneous-materials",
+        "workers_requested": 2,
+        "workers_observed_peak": 1,
+        "contact": "point"
+      },
+      {
+        "case": "renaissance-native-simultaneous-materials",
+        "workers_requested": 4,
+        "workers_observed_peak": 1,
+        "contact": "point"
+      },
+      {
+        "case": "renaissance-native-simultaneous-materials",
+        "workers_requested": 6,
+        "workers_observed_peak": 1,
+        "contact": "point"
+      },
+      {
+        "case": "renaissance-native-simultaneous-materials",
+        "workers_requested": 1,
+        "workers_observed_peak": 1,
+        "contact": "finite"
+      },
+      {
+        "case": "renaissance-native-simultaneous-materials",
+        "workers_requested": 2,
+        "workers_observed_peak": 1,
+        "contact": "finite"
+      },
+      {
+        "case": "renaissance-native-simultaneous-materials",
+        "workers_requested": 4,
+        "workers_observed_peak": 1,
+        "contact": "finite"
+      },
+      {
+        "case": "renaissance-native-simultaneous-materials",
+        "workers_requested": 6,
+        "workers_observed_peak": 1,
+        "contact": "finite"
+      }
+    ],
+    "msvc": [
+      {
+        "case": "renaissance-native-simultaneous-materials",
+        "workers_requested": 1,
+        "workers_observed_peak": 1,
+        "contact": "point"
+      },
+      {
+        "case": "renaissance-native-simultaneous-materials",
+        "workers_requested": 2,
+        "workers_observed_peak": 1,
+        "contact": "point"
+      },
+      {
+        "case": "renaissance-native-simultaneous-materials",
+        "workers_requested": 4,
+        "workers_observed_peak": 1,
+        "contact": "point"
+      },
+      {
+        "case": "renaissance-native-simultaneous-materials",
+        "workers_requested": 6,
+        "workers_observed_peak": 1,
+        "contact": "point"
+      },
+      {
+        "case": "renaissance-native-simultaneous-materials",
+        "workers_requested": 1,
+        "workers_observed_peak": 1,
+        "contact": "finite"
+      },
+      {
+        "case": "renaissance-native-simultaneous-materials",
+        "workers_requested": 2,
+        "workers_observed_peak": 1,
+        "contact": "finite"
+      },
+      {
+        "case": "renaissance-native-simultaneous-materials",
+        "workers_requested": 4,
+        "workers_observed_peak": 1,
+        "contact": "finite"
+      },
+      {
+        "case": "renaissance-native-simultaneous-materials",
+        "workers_requested": 6,
+        "workers_observed_peak": 1,
+        "contact": "finite"
+      }
+    ],
+    "sanitizer": [
+      {
+        "case": "renaissance-native-simultaneous-materials",
+        "workers_requested": 1,
+        "workers_observed_peak": 1,
+        "contact": "point"
+      },
+      {
+        "case": "renaissance-native-simultaneous-materials",
+        "workers_requested": 2,
+        "workers_observed_peak": 1,
+        "contact": "point"
+      },
+      {
+        "case": "renaissance-native-simultaneous-materials",
+        "workers_requested": 4,
+        "workers_observed_peak": 1,
+        "contact": "point"
+      },
+      {
+        "case": "renaissance-native-simultaneous-materials",
+        "workers_requested": 6,
+        "workers_observed_peak": 1,
+        "contact": "point"
+      },
+      {
+        "case": "renaissance-native-simultaneous-materials",
+        "workers_requested": 1,
+        "workers_observed_peak": 1,
+        "contact": "finite"
+      },
+      {
+        "case": "renaissance-native-simultaneous-materials",
+        "workers_requested": 2,
+        "workers_observed_peak": 1,
+        "contact": "finite"
+      },
+      {
+        "case": "renaissance-native-simultaneous-materials",
+        "workers_requested": 4,
+        "workers_observed_peak": 1,
+        "contact": "finite"
+      },
+      {
+        "case": "renaissance-native-simultaneous-materials",
+        "workers_requested": 6,
+        "workers_observed_peak": 1,
+        "contact": "finite"
+      }
+    ]
+  },
+  "scope": "Native World worker observations; no Rapier pool attribution or physical owner CPU assumption"
+}

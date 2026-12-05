@@ -626,6 +626,130 @@
           }
         ]
       }
+    },
+    {
+      "source_record": "principal-resource-telemetry.jsonl:before-r2-freeze",
+      "observation": {
+        "affinity_cpus": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "executables": {
+          "clang++": {
+            "available_in_path": false
+          },
+          "g++": {
+            "command": [
+              "/usr/bin/g++",
+              "--version"
+            ],
+            "exit_code": 0,
+            "output": "g++ (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+          },
+          "g++-13": {
+            "available_in_path": false
+          },
+          "gcc": {
+            "command": [
+              "/usr/bin/gcc",
+              "--version"
+            ],
+            "exit_code": 0,
+            "output": "gcc (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+          },
+          "git": {
+            "command": [
+              "/usr/local/bin/git",
+              "--version"
+            ],
+            "exit_code": 0,
+            "output": "git version 2.56.1"
+          },
+          "godot": {
+            "command": [
+              "/usr/local/bin/godot",
+              "--version"
+            ],
+            "exit_code": 0,
+            "output": "4.7.2.stable.official.ed1daf0bf"
+          },
+          "godot4": {
+            "command": [
+              "/usr/local/bin/godot4",
+              "--version"
+            ],
+            "exit_code": 0,
+            "output": "4.7.2.stable.official.ed1daf0bf"
+          },
+          "selected_engine": {
+            "command": [
+              "/workspace/scratch/b5ff5c354306/crash-check/engine/Godot_v4.7-stable_linux.x86_64",
+              "--version"
+            ],
+            "exit_code": 0,
+            "output": "4.7.stable.official.5b4e0cb0f"
+          }
+        },
+        "filesystems": [
+          {
+            "available_bytes": 1226977280,
+            "available_inodes": 1217417,
+            "capacity_bytes": 20957446144,
+            "device": 65040,
+            "free_bytes": 1226977280,
+            "path": "/workspace/scratch/e6cc12d4008b/cybersand",
+            "total_inodes": 1310720
+          },
+          {
+            "available_bytes": 3653582848,
+            "available_inodes": 1273839,
+            "capacity_bytes": 5225701376,
+            "device": 39,
+            "free_bytes": 3653582848,
+            "path": "/tmp",
+            "total_inodes": 1275806
+          },
+          {
+            "available_bytes": 5225701376,
+            "available_inodes": 1275805,
+            "capacity_bytes": 5225701376,
+            "device": 38,
+            "free_bytes": 5225701376,
+            "path": "/dev/shm",
+            "total_inodes": 1275806
+          }
+        ],
+        "logical_cpus": 9,
+        "observable_limits": {
+          "/proc/meminfo": "MemTotal:       10206448 kB\nMemFree:         6777504 kB\nMemAvailable:    7726636 kB\nBuffers:           12824 kB\nCached:          2810476 kB\nSwapCached:            0 kB\nActive:          2322476 kB\nInactive:         542172 kB\nActive(anon):    1701512 kB\nInactive(anon):    71320 kB\nActive(file):     620964 kB\nInactive(file):   470852 kB\nUnevictable:       29944 kB\nMlocked:               0 kB\nSwapTotal:             0 kB\nSwapFree:              0 kB\nDirty:              2740 kB\nWriteback:             0 kB\nAnonPages:         71644 kB\nMapped:            68636 kB\nShmem:           1701552 kB\nKReclaimable:     171016 kB\nSlab:             231548 kB\nSReclaimable:     171016 kB\nSUnreclaim:        60532 kB\nKernelStack:        3836 kB\nPageTables:         4392 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     5103224 kB\nCommitted_AS:    2243528 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:        5144 kB\nVmallocChunk:          0 kB\nPercpu:             4224 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:    114688 kB\nFilePmdMapped:         0 kB\nBalloon:               0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      292864 kB\nDirectMap2M:     8216576 kB\nDirectMap1G:    18874368 kB\n",
+          "/proc/self/cgroup": "0::/\n"
+        },
+        "phase": "before-r2-freeze",
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "role": "principal",
+        "schema": "cybersand.m5.resource-observation.v1",
+        "scope": "This process and visible filesystems only; not platform-wide quotas or proof of a separate VM.",
+        "source": {
+          "command": [
+            "git",
+            "-C",
+            ".",
+            "rev-parse",
+            "HEAD",
+            "HEAD^{tree}"
+          ],
+          "exit_code": 0,
+          "output": "c1754f233fa34295d820484b324e8776aa63d654\nfc4835a15bb74b3e79cc00df988d41f6f6f3d98c"
+        },
+        "timestamp_utc": "2026-12-05T16:09:14.534981+00:00"
+      }
     }
   ],
   "scope": "Directly observed shared workspace/process resources. First retained principal machine-readable sample is14:53 UTC; original principal intake resource output was observed in the conversation but was not retained with an independent sample timestamp. No platform-wide quotas inferred."
