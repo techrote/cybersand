@@ -41,6 +41,8 @@ var _field_rect := TextureRect.new()
 # (the reallocation is uploaded after the sub-viewport has drawn). Only the
 # visible count and the buffer contents change per frame.
 var _field_buffer := PackedFloat32Array()
+# Body, crest and particle-inspection colours (Water by default).
+var _palette: Array[Color] = [Color(0.212, 0.498, 0.757), Color(0.42, 0.68, 0.92), Color("83cff3"), Color("367fc1")]
 
 func mount(owner: Control) -> void:
 	host = owner
@@ -114,7 +116,17 @@ func set_inspection(enabled: bool) -> void:
 	_instances.texture = _inspection_texture if enabled else _surface_texture
 	_instances.visible = enabled
 	_field_rect.visible = not enabled
-	_instances.modulate = Color("83cff3") if enabled else Color("367fc1")
+	_instances.modulate = _palette[2] if enabled else _palette[3]
+	_frontier.clear()
+
+# Another particle liquid (Salva Oil) reuses this presentation in its own colours.
+func set_palette(body: Color, crest_colour: Color, inspection: Color) -> void:
+	_palette = [body, crest_colour, inspection, body]
+	var material := _field_rect.material as ShaderMaterial
+	if material != null:
+		material.set_shader_parameter("water", body)
+		material.set_shader_parameter("crest", crest_colour)
+	_instances.modulate = _palette[2] if inspect_particles else _palette[3]
 	_frontier.clear()
 
 func present(snapshot: Dictionary) -> void:

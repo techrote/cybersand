@@ -139,4 +139,28 @@ Status: **experimental, Draft**. The owner asked for Salva as the core liquid so
 3. **Cheaper boundaries** (the biggest lever). Build the hard-surface colliders from a terrain mask snapped to small blocks, or from simplified outlines, instead of exact row runs. Native cells stay exact; only collision shapes coarsen, by a few cells, which suits a fun emulation. The blocky adv2 copy shows the expected gain: 5× fewer shapes, 9× cheaper.
 4. **Persistence.** Saving converts particles to cells (or refuses, as now). Fall back to native particles if Salva limits bite.
 
+### Salva Oil: the first liquid interaction (2026-12-05)
+
+Status: **experimental, Draft**. The owner chose radius 5 at 2 steps and asked for interactions with Sand and other liquids, starting with Oil.
+
+- **What it is.** A second particle population (`WorkbenchSalvaHost._oil_fluid`, one more `workbench_salva_session.gd` owner) in the same Salva space and solver as particle Water. Its reference density is 600 (Water 1000) and its XSPH viscosity 0.3 (Water 0.1). The two liquids push on each other inside one pressure solve, so Oil floats, layers and sloshes with Water. No new native exchange or bridge change is involved.
+- **Ownership.** Oil follows the Water population's lifecycle in the host: it binds after Water in the same parent and radius, shares its step preflight and admission, takes and restores its own value handoff on a preserved replacement, and shuts down on explicit replacement, disable or close. Admission keeps the existing cross-owner occupancy check, so Oil and Water particles are never placed on top of each other. Any Oil particle blocks authored saves, like particle Water.
+- **Authoring.** Water Lab → Salva Flow → **Choose Oil brush**, or the Oil material, paints Oil particles. The Eraser retires both liquids. **Load start as particles** converts native Oil cells to Oil particles on the same 2r lattice as Water.
+- **Presentation.** A second interpolated surface (`SalvaOilPresentation`) in native Oil's palette colour (`4b4348`) with a lighter crest, drawn above Water.
+- **Density choice** (radius 5, 2 steps; 120 × 40 Oil under 120 × 40 Water in a basin; share of Oil particles above the Water median height; headless, so only the tick counts matter):
+
+  | Oil density | XSPH | Oil above the Water median |
+  |---|---|---|
+  | 800 (real oil) | 0.3 | 38% at 600 ticks, 54% at 1,500 |
+  | 700 | 0.3 | 81% at 600, 92% at 900 |
+  | 600 | 0.1 | 88% at 600, 94% at 900 |
+  | **600** | **0.3** | **96% at 300, 98% from 450** |
+  | 600 | 0.6 | 67% at 600 (stuck) |
+  | 400 | 0.3 | 100% at 450 |
+
+  In this solver a realistic 800 separates too slowly to read as floating; 600 reads as Oil within a few seconds.
+- **Cost.** Windowed, packaged launch settings, radius 5 at 2 steps, blocky adv2 copy with its top 16 Water blocks as Oil (`setup-water-silly-adv2-clean-oil.json`): 947 Water + 206 Oil particles run at 7.9 ms per physics step, against 7.0 ms for the same 1,153 particles as Water only. The Oil lands on the Water in the tank and stays a layer on top in the lower basin.
+- **Not yet.** Salva Oil has no native chemistry: it does not burn, and native Fire, Lava or Acid do not see it. Native Oil cells that were not converted do not interact with particles. Both need phase 2 (local deposit back to cells at interaction zones).
+- **Regression.** `godot/tests/test_workbench_salva_oil.gd` starts Oil under Water, converts both with Load start as particles, and requires both populations kept and drawn, saves blocked, and Oil risen at least 10 cells above Water after 600 ticks.
+
 The baseline still applies: production defaults, native liquid laws, save schemas and ADR-009 authority are unchanged. Salva Flow stays opt-in.

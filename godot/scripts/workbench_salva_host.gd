@@ -31,6 +31,16 @@ var _owner_rebuild_requested := false
 var _hybrid_fluid: RefCounted
 var _hybrid: RefCounted
 var _hybrid_lifecycle_receipt: Dictionary = {}
+# Salva oil (2026-12-05): a second, lighter particle fluid in the same space and
+# solver. Oil and Water then float, layer and slosh together with no native
+# exchange. Native Oil chemistry (burning, mixing rules) stays with native
+# cells; this population is only the bulk-liquid analog. Thicker than Water.
+# Measured (radius 5, Oil under Water, 120 x 40 each): real-oil density 800
+# needed ~1,400 ticks to cross the Water; 700 left 8% under at 900; 600
+# floated 98% within 300 ticks. XSPH 0.3 beat 0.1 (slower) and 0.6 (stuck).
+var oil_density := 600.0
+var oil_viscosity := 0.3
+var _oil_fluid: RefCounted
 
 func configure(owner: Control) -> void:
 	host = owner
@@ -48,12 +58,13 @@ func set_enabled(value: bool) -> Dictionary:
 	if not value:
 		if _hybrid_owns_quantity():
 			return _receipt(false, "Return transferred Water to native capacity and finish pending transactions before changing liquid ownership.")
-		if not _handoff.is_empty() or host.workbench_salva.has_owned_liquid():
-			return _receipt(false, "Erase particle Water or reset the World before returning to native authoring.")
+		if not _handoff.is_empty() or host.workbench_salva.has_owned_liquid() or _oil_owned():
+			return _receipt(false, "Erase particle Water and Oil or reset the World before returning to native authoring.")
 		var disabled: Dictionary = host.workbench_salva.set_enabled(false)
 		if not disabled.get("accepted", false): return disabled
 		host.workbench_salva.shutdown("empty_particle_owner_disabled")
 		_close_hybrid("empty_particle_owner_disabled")
+		_close_oil("empty_particle_owner_disabled")
 		selected = false
 		_rebind_needed = false
 		_close_empty_space()
@@ -81,6 +92,7 @@ func set_steps_override(steps: int) -> Dictionary:
 	steps_override = clampi(steps, 0, 4)
 	if host != null and host.workbench_salva != null:
 		host.workbench_salva.mechanical_segments = steps_per_tick()
+	if _oil_fluid != null: _oil_fluid.mechanical_segments = steps_per_tick()
 	return _receipt(true, "Salva steps per tick: %s." % ("automatic (%d)" % steps_per_tick() if steps_override == 0 else str(steps_override)))
 
 # Changing the radius rebuilds the particle space (Salva copies the radius
@@ -150,6 +162,12 @@ func pump() -> void:
 			host.paused = true
 			return
 		_handoff.clear()
+	var oil: Dictionary = _bind_oil(parent, generation, radius)
+	if not oil.get("accepted", false):
+		last_receipt = oil
+		host.paused = true
+		host.microscenario_error = "Salva Oil could not join this Workbench owner: " + str(oil.get("reason", ""))
+		return
 	_bound_native_generation = generation
 	_last_native_tick = host.latest_snapshot.tick_index
 	_rebind_needed = false
@@ -200,8 +218,16 @@ func before_world_install(preserve: bool) -> void:
 			host.paused = true
 			host.microscenario_error = "Particle ownership could not be captured for the committed replacement."
 			return
+		# The oil session keeps its own value handoff until the rebind restores it.
+		if _oil_fluid != null and _oil_fluid.is_enabled():
+			var oil_handoff: Dictionary = _oil_fluid.take_handoff()
+			if not oil_handoff.get("accepted", false):
+				host.paused = true
+				host.microscenario_error = "Particle Oil ownership could not be captured for the committed replacement."
+				return
 	else:
 		host.workbench_salva.shutdown("explicit_world_replacement")
+		_close_oil("explicit_world_replacement")
 		_handoff.clear()
 	_close_empty_space()
 	_bound_native_generation = -1
@@ -214,7 +240,8 @@ func replacement_allowed(preserve: bool) -> String:
 		return "Finish restoring retained particle ownership before replacing this World."
 	if preserve and host.workbench_salva.is_enabled():
 		var state: Dictionary = host.workbench_salva.snapshot()
-		if int(state.get("pending_retire", 0)) > 0:
+		var oil_retiring: int = int(_oil_fluid.telemetry().get("pending_retire", 0)) if _oil_fluid != null else 0
+		if int(state.get("pending_retire", 0)) + oil_retiring > 0:
 			return "Single-step once to acknowledge particle erasure before changing mechanical bodies."
 	return ""
 
@@ -235,6 +262,7 @@ func close() -> void:
 	if host == null: return
 	_close_hybrid("whole_unsaved_workbench_closed")
 	host.workbench_salva.shutdown("workbench_closed")
+	_close_oil("workbench_closed")
 	_handoff.clear()
 	_close_empty_space()
 	selected = false
@@ -244,7 +272,7 @@ func allow_mechanical_step() -> bool:
 	if _empty_viewport == null: return true
 	if not selected or _rebind_needed: return false
 	return host.workbench_salva.has_owned_liquid() \
-		or (_hybrid_fluid != null and _hybrid_fluid.has_owned_liquid()) \
+		or (_hybrid_fluid != null and _hybrid_fluid.has_owned_liquid()) or _oil_owned() \
 		or not _empty_bridge.roster_status().get("body_ids", PackedInt64Array()).is_empty()
 
 func before_step(snapshot: CyberSimulationSnapshot, single_step: bool) -> Dictionary:
@@ -266,10 +294,15 @@ func before_step(snapshot: CyberSimulationSnapshot, single_step: bool) -> Dictio
 	if _hybrid_fluid != null:
 		preflight = _hybrid_fluid.can_prepare_step(_bound_native_generation, snapshot.hard_surface_revision)
 		if not preflight.get("accepted", false): return preflight
+	if _oil_fluid != null:
+		preflight = _oil_fluid.can_prepare_step(_bound_native_generation, snapshot.hard_surface_revision)
+		if not preflight.get("accepted", false): return preflight
 	var admission: Dictionary = host.workbench_salva.before_step(
 		_bound_native_generation, snapshot.hard_surface_revision)
 	if admission.get("accepted", false) and _hybrid_fluid != null:
 		admission = _hybrid_fluid.before_step(_bound_native_generation, snapshot.hard_surface_revision)
+	if admission.get("accepted", false) and _oil_fluid != null:
+		admission = _oil_fluid.before_step(_bound_native_generation, snapshot.hard_surface_revision)
 	if admission.get("accepted", false): _step_started_usec = Time.get_ticks_usec()
 	return admission
 
@@ -278,6 +311,8 @@ func after_step(snapshot: CyberSimulationSnapshot, single_step: bool) -> Diction
 	var result: Dictionary = host.workbench_salva.after_step(_bound_native_generation)
 	if result.get("accepted", false) and _hybrid_fluid != null:
 		result = _hybrid_fluid.after_step(_bound_native_generation)
+	if result.get("accepted", false) and _oil_fluid != null:
+		result = _oil_fluid.after_step(_bound_native_generation)
 	if result.get("accepted", false):
 		_completed_steps += 1
 		_last_native_tick = snapshot.tick_index + int(single_step and host.physical_actor_session == null)
@@ -293,7 +328,8 @@ func diagnostics() -> Dictionary:
 		"last_native_tick": _last_native_tick, "completed_steps": _completed_steps,
 		"mechanical_usec": _mechanical_usec.duplicate(), "handoff_owned": not _handoff.is_empty(),
 		"pending_owner": _rebind_needed, "receipt": last_receipt.duplicate(true),
-		"hybrid": hybrid_state(), "hybrid_lifecycle": _hybrid_lifecycle_receipt.duplicate(true)}
+		"hybrid": hybrid_state(), "hybrid_lifecycle": _hybrid_lifecycle_receipt.duplicate(true),
+		"oil": _oil_fluid.telemetry() if _oil_fluid != null else {}}
 
 func hybrid_enable() -> Dictionary:
 	if host == null or not selected or _rebind_needed or not host.workbench_salva.is_enabled():
@@ -359,3 +395,32 @@ func _close_hybrid(reason: String) -> void:
 	_hybrid_lifecycle_receipt["population_retirement"] = _hybrid_fluid.shutdown(reason)
 	_hybrid = null
 	_hybrid_fluid = null
+
+# Binds (or, after a preserved replacement, rebinds and restores) the oil
+# population in the same parent, space and radius as the Water population.
+func _bind_oil(parent: Node, generation: int, radius: float) -> Dictionary:
+	if _oil_fluid == null:
+		_oil_fluid = FluidSession.new()
+		_oil_fluid.density = oil_density
+		_oil_fluid.viscosity_coefficient = oil_viscosity
+	var bound: Dictionary = _oil_fluid.bind(parent, host.rapier_bridge, generation, host.world_extent, radius)
+	if not bound.get("accepted", false): return bound
+	_oil_fluid.mechanical_segments = host.workbench_salva.mechanical_segments
+	_oil_fluid.particle_limit = host.workbench_salva.particle_limit
+	var enabled: Dictionary = _oil_fluid.set_enabled(true)
+	if not enabled.get("accepted", false): return enabled
+	return _oil_fluid.restore_handoff()
+
+func _oil_owned() -> bool:
+	return _oil_fluid != null and _oil_fluid.has_owned_liquid()
+
+func _close_oil(reason: String) -> void:
+	if _oil_fluid == null: return
+	_oil_fluid.shutdown(reason)
+	_oil_fluid = null
+
+func oil() -> RefCounted:
+	return _oil_fluid
+
+func oil_snapshot() -> Dictionary:
+	return _oil_fluid.snapshot() if _oil_fluid != null else {}

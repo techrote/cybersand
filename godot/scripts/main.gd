@@ -140,6 +140,12 @@ func salva_hybrid_state() -> Dictionary:
 func salva_hybrid_snapshot() -> Dictionary:
 	return _workbench_salva_host.hybrid_snapshot()
 
+func salva_oil() -> RefCounted:
+	return _workbench_salva_host.oil()
+
+func salva_oil_snapshot() -> Dictionary:
+	return _workbench_salva_host.oil_snapshot()
+
 # Opt-in physical presentation trace. Empty and inactive in normal operation.
 var workbench_pose_trace = WorkbenchPoseTrace.new()
 var _owner_gameplay: OwnerGameplay

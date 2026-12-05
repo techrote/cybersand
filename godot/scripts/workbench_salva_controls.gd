@@ -6,6 +6,10 @@ const Scenes = preload("res://scripts/workbench_salva_environments.gd")
 const Presentation = preload("res://scripts/workbench_salva_presentation.gd")
 const Setup = preload("res://scripts/workbench_setup.gd")
 const WATER := 3
+const OIL := 16
+# Native Oil's palette colour (material_appearance_lut 16) and a lighter crest.
+const OIL_BODY := Color("4b4348")
+const OIL_CREST := Color("7a6c6f")
 const MAX_AUTHOR_POINTS := 8192
 const MAX_SHAPE_WORK := 262144
 var bench: Control
@@ -16,6 +20,8 @@ var status: Label
 var presentation: Control
 var hybrid_status: Label
 var hybrid_presentation: Control
+var oil_presentation: Control
+var _last_oil_snapshot: Dictionary = {}
 var _hybrid_environment: Dictionary = {}
 var jet_x: SpinBox
 var jet_y: SpinBox
@@ -89,12 +95,14 @@ func mount(workbench: Control, pages: Dictionary) -> void:
 	row = HFlowContainer.new()
 	page.add_child(row)
 	_button(row,"Choose Water brush",select_water)
-	_button(row,"Clear particle liquid",clear_liquid).tooltip_text = "Clear externally authored particle Water. Transferred native Water uses its conservative return controls below."
+	_button(row,"Choose Oil brush",select_water.bind(OIL)).tooltip_text = "Paint Salva Oil: a lighter, thicker particle liquid that floats on particle Water."
+	_button(row,"Clear particle liquid",clear_liquid).tooltip_text = "Clear externally authored particle Water and Oil. Transferred native Water uses its conservative return controls below."
 	var inspect := CheckButton.new()
 	inspect.text = "Inspect individual particles"
 	inspect.toggled.connect(func(enabled: bool) -> void:
 		if presentation != null: presentation.set_inspection(enabled)
-		if hybrid_presentation != null: hybrid_presentation.set_inspection(enabled))
+		if hybrid_presentation != null: hybrid_presentation.set_inspection(enabled)
+		if oil_presentation != null: oil_presentation.set_inspection(enabled))
 	row.add_child(inspect)
 	row = HFlowContainer.new()
 	page.add_child(row)
@@ -145,10 +153,23 @@ func mount(workbench: Control, pages: Dictionary) -> void:
 		host.world_view.move_child(hybrid_presentation,host.physical_actor_overlay.get_index())
 	hybrid_presentation.mount(host)
 	hybrid_presentation.hide()
+	# Salva Oil draws after Water so a floating layer reads on top.
+	oil_presentation = Presentation.new()
+	oil_presentation.name = "SalvaOilPresentation"
+	host.world_view.add_child(oil_presentation)
+	if host.physical_actor_overlay != null:
+		host.world_view.move_child(oil_presentation,host.physical_actor_overlay.get_index())
+	oil_presentation.mount(host)
+	oil_presentation.set_palette(OIL_BODY,OIL_CREST,Color("b09a8a"))
+	oil_presentation.hide()
 
 func owner() -> RefCounted:
 	if host == null: return null
 	return host.get("workbench_salva") as RefCounted
+
+func oil_owner() -> RefCounted:
+	if host == null or not host.has_method("salva_oil"): return null
+	return host.call("salva_oil") as RefCounted
 
 func is_enabled() -> bool:
 	var service := owner()
@@ -188,30 +209,33 @@ func set_population_limit(value: int) -> bool:
 		return bench.refuse("The limit cannot be lower than the live particle population. Clear some particles first.")
 	requested_limit = clampi(value,64,MAX_AUTHOR_POINTS)
 	if service != null: service.set("particle_limit",requested_limit)
+	var oil := oil_owner()
+	if oil != null and int(oil.snapshot().get("count",0)) <= requested_limit: oil.set("particle_limit",requested_limit)
 	return true
 
 func _sync_mode() -> void:
 	if mode_picker != null: mode_picker.select(1 if is_selected() else 0)
 
-func select_water() -> void:
+func select_water(material: int = WATER) -> void:
 	if bench.paint_editor != null:
-		bench.paint_editor.select_material(WATER)
+		bench.paint_editor.select_material(material)
 		bench.paint_editor.select_tool("Brush")
 	bench._tool.select(0)
-	if not bench.applied.is_empty(): bench.applied.material = WATER
+	if not bench.applied.is_empty(): bench.applied.material = material
 
 func handles_material(material: int, selected_material: int = -1) -> bool:
 	if not is_selected(): return false
 	if selected_material < 0:
 		selected_material = int(bench.paint_editor.material_id) if bench.paint_editor != null else int(bench.applied.get("material",-1))
-	return material == WATER or (material == 0 and selected_material == WATER)
+	return material in [WATER, OIL] or (material == 0 and selected_material in [WATER, OIL])
 
 func author_disc(point: Vector2i, material: int, brush_radius: int) -> bool:
 	return author_job({"tool":"Brush","anchor":point,"cursor":point,"stroke":[point],"radius":brush_radius,"material":material})
 
 func author_job(job: Dictionary) -> bool:
-	var service := owner()
-	if service == null or not is_enabled(): return bench.refuse("Wait for Salva Flow to join the current Workbench mechanical owner before authoring Water.")
+	var material := int(job.get("material",WATER))
+	var service := oil_owner() if material == OIL else owner()
+	if service == null or not is_enabled() or not service.is_enabled(): return bench.refuse("Wait for Salva Flow to join the current Workbench mechanical owner before authoring particle liquid.")
 	if bench.busy() or not host.pending_microscenario_apply.is_empty(): return bench.refuse("Wait for the current World transaction.")
 	var tool := str(job.get("tool",""))
 	if tool not in ["Brush","Eraser","Line","Rectangle","Outline"]:
@@ -220,19 +244,25 @@ func author_job(job: Dictionary) -> bool:
 	var radius_value := maxf(0.25,float(snapshot.get("radius",4.0)))
 	var geometry := _geometry(job,radius_value)
 	if not geometry.get("accepted",false): return bench.refuse(str(geometry.reason))
-	var material := int(job.get("material",WATER))
 	var receipt: Dictionary
 	if material == 0:
-		var indices := PackedInt32Array()
-		var positions: PackedVector2Array = snapshot.get("positions",PackedVector2Array())
-		for index: int in positions.size():
-			if _contains(positions[index],geometry): indices.append(index)
-		if indices.is_empty():
-			receipt = {"accepted":true,"removed":0,"reason":"No particles within the eraser."}
-		elif service.has_method("erase_indices"):
-			receipt = service.call("erase_indices",indices,int(snapshot.get("population_revision",-1)))
-		else:
-			return bench.refuse("This runtime does not support the particle-shape retirement contract.")
+		# The eraser retires Water and Oil particles inside the shape.
+		var removed := 0
+		receipt = {"accepted":true,"removed":0,"reason":"No particles within the eraser."}
+		for population: RefCounted in [service, oil_owner()]:
+			if population == null or not population.is_enabled(): continue
+			var state: Dictionary = population.snapshot()
+			var indices := PackedInt32Array()
+			var positions: PackedVector2Array = state.get("positions",PackedVector2Array())
+			for index: int in positions.size():
+				if _contains(positions[index],geometry): indices.append(index)
+			if indices.is_empty(): continue
+			var erased: Dictionary = population.call("erase_indices",indices,int(state.get("population_revision",-1)))
+			if not erased.get("accepted",false):
+				receipt = erased
+				break
+			removed += indices.size()
+			receipt = {"accepted":true,"removed":removed,"reason":""}
 	else:
 		var planned := _plan_points(geometry,snapshot,radius_value)
 		if not planned.get("accepted",false): return bench.refuse(str(planned.reason))
@@ -259,7 +289,7 @@ func author_job(job: Dictionary) -> bool:
 	last_authoring["native_quantity_debit"] = 0
 	if not receipt.get("accepted",false): return bench.refuse(_reason_text(str(receipt.get("reason","Particle authoring refused."))))
 	bench.message = ("Particle retirement queued · Step or Play to confirm removal." if material == 0
-		else "Particle Water authored · native Water unchanged.")
+		else ("Particle Oil authored · native Oil unchanged." if material == OIL else "Particle Water authored · native Water unchanged."))
 	if not str(receipt.get("reason","")).is_empty(): bench.message += " " + str(receipt.reason)
 	return true
 
@@ -345,7 +375,14 @@ func _near_existing(point: Vector2, occupied: Dictionary, spacing: float) -> boo
 	return false
 
 func clear_liquid() -> bool:
+	var oil := oil_owner()
+	if oil != null and oil.has_owned_liquid():
+		var cleared: Dictionary = oil.clear()
+		if not cleared.get("accepted",false): return bench.refuse(str(cleared.get("reason","Particle Oil removal refused.")))
 	var service := owner()
+	if oil != null and oil.has_owned_liquid() and (service == null or not service.has_owned_liquid()):
+		bench.message = "Particle removal queued. Play or Step to acknowledge retirement before saving or changing ownership."
+		return true
 	if service == null or not service.has_owned_liquid():
 		bench.message = ("No externally authored particles to clear. Use Return all transferred Water for the separately owned hybrid population."
 			if int(_hybrid_state().get("particles",{}).get("count",0)) > 0 else "No externally authored particle liquid to clear.")
@@ -360,7 +397,8 @@ func save_block_reason() -> String:
 	if not _pending_scene.is_empty(): return "Wait for the particle environment to finish installing before saving."
 	if bool(_hybrid_state().get("save_refused",false)):
 		return "Save refused: transferred Water or unfinished Hybrid Water ownership is not captured. Return all transferred Water, Step to acknowledge retirement, and finish any native deposit before saving."
-	if service != null and service.has_owned_liquid():
+	var oil := oil_owner()
+	if (service != null and service.has_owned_liquid()) or (oil != null and oil.has_owned_liquid()):
 		return "Save refused: particle-owned liquid is not captured by authored native saves. Clear the particles and acknowledge retirement with Step, or reset the World first."
 	return ""
 
@@ -377,35 +415,41 @@ func load_start_as_particles() -> bool:
 	var setup: Dictionary = bench.applied.duplicate(true)
 	var rects: Dictionary = Setup.rectangles(setup)
 	if rects.has("error"): return bench.refuse(str(rects.error))
-	var water := {}
-	var runs: Array = rects.runs
 	var width := int(setup.extent[0])
-	for i: int in range(0, runs.size(), 5):
-		if int(runs[i+4]) != WATER: continue
-		for y: int in range(int(runs[i+1]), int(runs[i+1]) + int(runs[i+3])):
-			for x: int in range(int(runs[i]), int(runs[i]) + int(runs[i+2])): water[y * width + x] = true
-	if water.is_empty(): return bench.refuse("This start has no native Water to convert.")
 	var radius: float = host.salva_particle_radius() if host.has_method("salva_particle_radius") else 4.0
 	var spacing := maxi(1, int(round(2.0 * radius)))
-	var points := PackedVector2Array()
-	for key: int in water:
-		var x: int = key % width
-		var y: int = key / width
-		if x % spacing == 0 and y % spacing == 0: points.append(Vector2(x + 0.5 * spacing, y + 0.5 * spacing))
-	if points.size() > MAX_AUTHOR_POINTS: points = points.slice(0, MAX_AUTHOR_POINTS)
+	var points := _lattice(rects.runs, WATER, width, spacing)
+	# Native Oil becomes the lighter Salva Oil population on the same lattice.
+	var oil_points := _lattice(rects.runs, OIL, width, spacing) if host.has_method("salva_oil") else PackedVector2Array()
+	if points.is_empty() and oil_points.is_empty(): return bench.refuse("This start has no native Water or Oil to convert.")
 	var edits: Array = []
 	for item: Variant in setup.edits:
 		var copy: Array = (item as Array).duplicate()
-		if not copy.is_empty() and int(copy[-1]) == WATER: copy[-1] = 0
+		if not copy.is_empty() and (int(copy[-1]) == WATER or (int(copy[-1]) == OIL and not oil_points.is_empty())): copy[-1] = 0
 		edits.append(copy)
 	setup.edits = edits
 	if not bench.apply(setup): return false
-	_pending_scene = {"id":"start_particles","setup":setup,"regions":[],"points":points,
+	_pending_scene = {"id":"start_particles","setup":setup,"regions":[],"points":points,"oil_points":oil_points,
 		"camera_origin":host.camera_origin,"view_size":host.current_view_size,
-		"help":"Start loaded as particle Water: %d particles of radius %d." % [points.size(), int(radius)]}
+		"help":"Start loaded as particle liquid: %d Water and %d Oil particles of radius %d." % [points.size(), oil_points.size(), int(radius)]}
 	_pending_install = true
 	bench.message = "Preparing native terrain for particle Water…"
 	return true
+
+# One particle per occupied 2r lattice cell of a material (bounded by the
+# authoring limit), in canvas run order.
+func _lattice(runs: Array, material: int, width: int, spacing: int) -> PackedVector2Array:
+	var cells := {}
+	for i: int in range(0, runs.size(), 5):
+		if int(runs[i+4]) != material: continue
+		for y: int in range(int(runs[i+1]), int(runs[i+1]) + int(runs[i+3])):
+			for x: int in range(int(runs[i]), int(runs[i]) + int(runs[i+2])): cells[y * width + x] = true
+	var points := PackedVector2Array()
+	for key: int in cells:
+		var x: int = key % width
+		var y: int = key / width
+		if x % spacing == 0 and y % spacing == 0: points.append(Vector2(x + 0.5 * spacing, y + 0.5 * spacing))
+	return points.slice(0, MAX_AUTHOR_POINTS) if points.size() > MAX_AUTHOR_POINTS else points
 
 func load_environment(id: String) -> bool:
 	if bench.busy() or bench._liquids == null: return bench.refuse("Wait for the Workbench owner transaction.")
@@ -448,6 +492,7 @@ func installed(candidate: Dictionary) -> void:
 			_pending_install = false
 	if presentation != null: presentation.clear()
 	if hybrid_presentation != null: hybrid_presentation.clear()
+	if oil_presentation != null: oil_presentation.clear()
 
 func _finish_environment() -> void:
 	if _pending_scene.is_empty() or _pending_install or bench.busy(): return
@@ -458,6 +503,9 @@ func _finish_environment() -> void:
 	var environment := _pending_scene
 	var service := owner()
 	if not bool(service.telemetry().get("mutation_ready",false)): return
+	var oil_lattice: PackedVector2Array = environment.get("oil_points", PackedVector2Array())
+	var oil := oil_owner()
+	if not oil_lattice.is_empty() and (oil == null or not bool(oil.telemetry().get("mutation_ready",false))): return
 	if environment.has("hybrid"):
 		var receipt: Dictionary = host.call("salva_hybrid_enable")
 		if not receipt.get("accepted",false):
@@ -481,6 +529,15 @@ func _finish_environment() -> void:
 			_pending_scene.clear()
 			return
 	seeded = int(service.snapshot().get("count",0))
+	if not oil_lattice.is_empty():
+		oil.particle_limit = maxi(int(oil.particle_limit), mini(MAX_AUTHOR_POINTS, oil_lattice.size()))
+		for start: int in range(0, oil_lattice.size(), 2048):
+			var admitted: Dictionary = oil.admit(oil_lattice.slice(start, mini(start + 2048, oil_lattice.size())))
+			if not admitted.get("accepted", false):
+				bench.refuse("Particle Oil admission refused: " + str(admitted.get("reason", "")))
+				_pending_scene.clear()
+				return
+	var oil_seeded: int = int(oil.snapshot().get("count",0)) if oil != null else 0
 	for region: Rect2 in environment.regions:
 		var job := {"tool":"Rectangle","anchor":Vector2i(region.position),
 			"cursor":Vector2i(region.end)-Vector2i.ONE,"material":WATER,"radius":0}
@@ -489,7 +546,7 @@ func _finish_environment() -> void:
 			return
 		seeded += int(service.snapshot().get("count",0))
 	bench._set_view(environment.camera_origin,environment.view_size)
-	last_environment = {"id":environment.id,"seeded_count":seeded,"native_setup":environment.setup.duplicate(true)}
+	last_environment = {"id":environment.id,"seeded_count":seeded,"oil_seeded_count":oil_seeded,"native_setup":environment.setup.duplicate(true)}
 	bench.message = str(environment.help)
 	_pending_scene.clear()
 
@@ -551,6 +608,13 @@ func refresh() -> void:
 		_last_snapshot = service.snapshot()
 		presentation.present(_last_snapshot)
 	elif presentation != null: presentation.clear()
+	var oil := oil_owner()
+	if oil != null and oil_presentation != null:
+		_last_oil_snapshot = oil.snapshot()
+		oil_presentation.present(_last_oil_snapshot)
+	else:
+		_last_oil_snapshot = {}
+		if oil_presentation != null: oil_presentation.clear()
 	if hybrid_presentation != null:
 		if host.has_method("salva_hybrid_snapshot"):
 			hybrid_presentation.present(host.call("salva_hybrid_snapshot"))
@@ -563,7 +627,8 @@ func refresh() -> void:
 		status.text = ("Preparing Salva Flow in this Workbench mechanical owner…"
 			if is_selected() else "Native Water authoring selected · Salva is inactive.")
 		return
-	status.text = "Salva Flow · %d external particles · %d retiring · radius %.3f cells · %d completed mechanical intervals · %.6f s advanced\nObservation %.3f ms · particle presentation %.3f ms. External authoring and transferred native Water have separate ownership." % [
+	status.text = "Salva Flow · %d Oil particles · " % int(_last_oil_snapshot.get("count",0))
+	status.text += "%d external particles · %d retiring · radius %.3f cells · %d completed mechanical intervals · %.6f s advanced\nObservation %.3f ms · particle presentation %.3f ms. External authoring and transferred native Water have separate ownership." % [
 		int(_last_snapshot.get("count",0)),int(_last_snapshot.get("pending_retire",0)),float(_last_snapshot.get("radius",0.0)),
 		int(_last_snapshot.get("steps",0)),float(_last_snapshot.get("advanced_seconds",0.0)),
 		float(_last_snapshot.get("observation_usec",0))/1000.0,float(presentation.last_render_usec)/1000.0]
