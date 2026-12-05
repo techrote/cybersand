@@ -1,0 +1,28 @@
+# GDScript worker/lockstep suites, headless, Godot 4.7 console (30 Nov 2026)
+## L1: app-l1 0691d519 + dll-l1 c3fa4037
+test_coupling_lockstep exit 0 4s 
+test_coupling_lockstep_desktop exit 0 26s COUPLING_LOCKSTEP_DESKTOP_RESULT assertions=64 failures=0
+test_coupling_lockstep_semantics exit 0 3s 
+test_render_ack_deadlines exit 0 3s RENDER_ACK_DEADLINES_RESULT {"checks":108,"failures":[]}
+test_workbench_independent_clocks exit 0 16s INDEPENDENT_CLOCKS_RESULT {"cases":[{"camera":"free","follow_frames":0,"max_follow_target_residual_cells":0.0,"mode":"or
+test_workbench_owner_deadline exit 0 18s WORKBENCH_OWNER_DEADLINE: 60 checks, 0 failures
+test_workbench_physics_pacing exit 0 15s PHYSICS_PACING_RESULT {"checks":1356,"failures":[],"phases":6}
+test_workbench_physics_publication exit 0 8s PHYSICS_PUBLICATION_RESULT {"checks":64,"display":"headless","failures":[],"godot":"4.7-stable (official)","observations
+test_workbench_sample_idle exit 1 6s WORKBENCH_SAMPLE_IDLE: 3 checks, 1 failures
+test_render_cadence_worker exit 0 2s RENDER_CADENCE_WORKER: 43 checks, 0 failures; native=5 publications=4 holds=3 ACK=1
+test_workbench_physics_causal_trace exit 0 6s WORKBENCH_PHYSICS_CAUSAL_RESULT {"checks":13,"display":"headless","enabled":false,"failures":[],"godot":"4.7-stable (off
+## Base scheduling: app-trace 9aac6c2b + dll-w4 2595e52c
+test_coupling_lockstep exit 0 3s 
+test_coupling_lockstep_desktop exit 0 22s COUPLING_LOCKSTEP_DESKTOP_RESULT assertions=64 failures=0
+test_coupling_lockstep_semantics exit 0 3s 
+test_render_ack_deadlines exit 0 3s RENDER_ACK_DEADLINES_RESULT {"checks":108,"failures":[]}
+test_workbench_independent_clocks exit 0 16s INDEPENDENT_CLOCKS_RESULT {"cases":[{"camera":"free","follow_frames":0,"max_follow_target_residual_cells":0.0,"mode":"or
+test_workbench_owner_deadline exit 0 19s WORKBENCH_OWNER_DEADLINE: 60 checks, 0 failures
+test_workbench_physics_pacing exit 0 15s PHYSICS_PACING_RESULT {"checks":1146,"failures":[],"phases":6}
+test_workbench_physics_publication exit 0 8s PHYSICS_PUBLICATION_RESULT {"checks":64,"display":"headless","failures":[],"godot":"4.7-stable (official)","observations
+test_workbench_sample_idle exit 1 7s WORKBENCH_SAMPLE_IDLE: 3 checks, 1 failures
+test_render_cadence_worker exit 0 3s RENDER_CADENCE_WORKER: 43 checks, 0 failures; native=5 publications=4 holds=3 ACK=1
+test_workbench_physics_causal_trace exit 0 7s WORKBENCH_PHYSICS_CAUSAL_RESULT {"checks":13,"display":"headless","enabled":false,"failures":[],"godot":"4.7-stable (off
+## test_workbench_sample_idle with CYBERSAND_DIAG_WORKBENCH_SAMPLE_IDLE=1 (required selector)
+l1: WORKBENCH_SAMPLE_IDLE: 58 checks, 0 failures
+base: WORKBENCH_SAMPLE_IDLE: 58 checks, 0 failures

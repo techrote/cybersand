@@ -1,0 +1,15 @@
+BUILD_FAILED test_ballistic_water.plain
+BUILD_FAILED test_ballistic_water.asan
+test_wave_flow.plain exit 0 24s
+test_wave_spill.plain exit 0 53s
+test_wave_empty_derived.plain exit 0 0s
+test_wave_body_boundary.plain exit 0 20s
+test_wave_flow.asan exit 0 86s
+test_wave_spill.asan exit 0 213s
+test_wave_empty_derived.asan exit 0 2s
+test_wave_body_boundary.asan exit 0 87s
+test_wave_flow.tsan exit 66 0s
+test_wave_spill.tsan exit 66 0s
+wave_mask_extremes.plain exit 134 1s
+wave_mask_extremes.asan exit 134 0s
+wave_mask_extremes.tsan exit 66 0s
