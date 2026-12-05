@@ -61,6 +61,11 @@ func _leave_scene(tree: SceneTree, scene: Node, already_deferred: bool = false) 
 	# its replacement. Navigation must cancel that pending recovery as well.
 	if (scene != null and scene.scene_file_path != "res://feature_launcher.tscn") \
 		or tree.has_meta("cybersand_playable_recovery"):
+		# R5 destruction lab must retire actual native and mechanical custody before exit.
+		# Refusal leaves the pending-navigation latch clear and the scene usable.
+		if scene != null and scene.has_method("prepare_feature_navigation_exit"):
+			if not scene.prepare_feature_navigation_exit():
+				return
 		_launcher_change_pending = true
 		last_error = ""
 		if scene != null and scene.has_method("cancel_playable_session_recovery"):
