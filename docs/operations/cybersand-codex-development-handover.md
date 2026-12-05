@@ -4,11 +4,33 @@ status: Current
 document-kind: guide
 scope: Short onboarding sequence and checkpoint protocol; product intent, source identity and contracts have canonical homes
 canonical-for: [development-onboarding]
-last-reviewed: 2026-11-30
+last-reviewed: 2026-12-05
 related-documents: [source-checkpoint-and-recovery.md, ../reference/product-intent-and-priorities.md, ../reference/status-and-roadmap.md, microscenarios-programme.md, development-claims-remediation-programme.md, water-hybrid-pressure-extension-programme.md, github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
 # Development handover
+
+## PressureFlow production reconciliation — 2026-12-04
+
+The owner authorized admission of [#920](https://github.com/techrote/cybersand/pull/920)
+and accepted its selected Water feel. It merged on 2026-12-05 at 02:16:46 UTC.
+The former admission branch was `claude/pressureflow-performance-renaissance-001`.
+For cumulative work continue on `preflight/cumulative-liquid-native-reconciliation-001`;
+do not reconstruct the solver from individual research commits or reopen its selected law. The
+[reconciliation record](../audits/2026-12-04-pf-production-reconciliation-001.md)
+binds actual source, the four protected transitions, documentation checks and
+remaining runtime/final-head obligations. The accepted mainline merge is 05e8049054bc3b7ef8c87a809ffd1c57fcba972e.
+Combined native inputs require a separate experimental rebuild; no publication request is armed.
+
+Freeze all publisher inputs, including the dated evidence records, before
+arming the branch-leased runtime request. Push nothing while publication runs.
+Verify its actual runtime objects/provenance, then qualify the stable Ready head
+and use a history-preserving merge so reviewed source commits remain reachable.
+Late gate results belong in PR metadata if changing an audit would invalidate
+build inputs. Keep the [explicit Workbench profile](../reference/configuration-reference.md#pf-renaissance-construction-and-workbench-controls)
+and ordinary defaults distinct; retained donor Windows/local results are not
+new-source qualification. The historical audit remains unchanged.
+
 
 ## Cumulative production admission recovery 002 — 2026-12-04
 

@@ -4,11 +4,31 @@ status: Current
 document-kind: reference
 scope: Current implementation map, unresolved correctness and policy decisions, and bounded next checkpoints
 canonical-for: [implementation-status, foundational-priorities, open-decisions]
-last-reviewed: 2026-11-30
+last-reviewed: 2026-12-05
 related-documents: [validation-evidence.md, invariants.md, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/development-claims-remediation-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
 # Status and foundational roadmap
+
+## PressureFlow renaissance production admission — 2026-12-04
+
+**Accepted mainline / cumulative preflight remains Draft/HOLD:** the owner accepted the selected
+Water feel and authorized merging [#920](https://github.com/techrote/cybersand/pull/920)
+when source reconciliation, protected transitions, runtime publication and all
+applicable final-head gates pass. The
+[canonical contract](../architecture/pressure-optimization.md#pf-renaissance-candidate-pressureflow-performance-renaissance-001-2026-12-03)
+separates exact PressureFlow optimizations, optional approximate gas and the
+B2 alternate transport law. The explicit `--workbench` PF profile is intentional;
+other entry points retain their existing defaults. The exact #920 mainline merge occurred on 2026-12-05 at 02:16:46 UTC.
+This cumulative preflight is not a claim of fresh owner-machine testing or combined-source qualification.
+
+The [reconciliation record](../audits/2026-12-04-pf-production-reconciliation-001.md)
+owns the four reviewed native source transitions, inherited-check diagnosis and
+qualification obligations. Downstream native, material, mechanical, ObjectShard,
+Web, thermodynamics and vehicle work must refresh from the actual admitted
+history and its qualified runtime after merge; this task grants no admission
+authority for those separate candidates.
+
 
 ## Cumulative admission recovery 002 — 2026-12-04, Draft/HOLD
 
