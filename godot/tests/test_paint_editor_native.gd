@@ -2,6 +2,7 @@ extends SceneTree
 
 # Actual existing worker/native World. No RG8 render samples are material identity.
 const Setup = preload("res://scripts/workbench_setup.gd")
+const Profiles = preload("res://scripts/player_environment_profiles.gd")
 class FocusHost extends "res://scripts/main.gd":
 	func _actor_window_has_focus() -> bool: return true
 var host: Control
@@ -14,6 +15,7 @@ var witnesses: Array = []
 var replacement_retirement := {}
 var source_identity: Dictionary = {}
 var contract_gate_witnesses: int = 0
+var same_cycle_witnesses: Array[Dictionary] = []
 func sources() -> Dictionary:
 	var out := {}
 	for name: String in ["main.gd","simulation_worker.gd","shared_workbench.gd","workbench_setup.gd","workbench_paint_editor_executor.gd","workbench_paint_editor_controller.gd","workbench_paint_editor_history.gd","workbench_paint_editor_shapes.gd","workbench_paint_editor_overlay.gd"]:
@@ -241,6 +243,73 @@ func test_native() -> void:
 	check(capture.get("status")=="completed" and capture.get("generation")!=retiring_request.expected_generation
 		and replacement_cells.size()==262144 and replacement_cells.count(0)==262144,
 		"entire replacement native World is Empty with no retired edit leakage")
+# These tests intentionally hold the actual worker after its first real
+# application slice. The one-shot diagnostic continuation is not performance
+# evidence; real uninstrumented burst execution is measured separately.
+func test_same_cycle() -> void:
+	if OS.get_environment("CYBERSAND_PAINT_CONTRACT_SAME_CYCLE") != "1": return
+	for mode: String in ["continue","stop","settings","authoring","policy","transition","stop"]:
+		if not await install(512): return
+		var area := Rect2i(120,120,128,128)
+		var cells := rectangle(area,58)
+		if not check(worker.paint_contract_arm_gate("after_first_write"),mode+" diagnostic barrier armed"): return
+		var admitted: Dictionary = worker.paint_queue(request({"kind":"edit","cells":cells}))
+		if not check(admitted.get("status")=="queued",mode+" actual edit admitted"): return
+		if not check(await wait_for(func()->bool:return worker.paint_contract_gate_engaged(),15000),
+				mode+" first application held"):
+			worker.paint_stop()
+			worker.paint_contract_release_gate()
+			return
+		match mode:
+			"stop": worker.paint_stop()
+			"settings":
+				check(worker.queue_player_environment_profile(Profiles.preset(Profiles.PRESET_CURRENT)),
+					"real settings revision changed between native application slices")
+			"authoring","policy","transition":
+				check(worker.paint_contract_inject_fence(mode),mode+" simulated owner-context fence injected")
+		check(worker.paint_contract_release_gate(),mode+" diagnostic barrier released")
+		var receipt: Dictionary = await result()
+		var witness: Dictionary = receipt.get("same_cycle_fence",{})
+		if not check(witness.get("diagnostic_timing_override",false)
+				and int(witness.get("first_step",0))==1 and int(witness.get("second_step",0))==2
+				and int(witness.get("applied_before",-1))==4096,mode+" same-cycle second step witnessed"):
+			return
+		var prefix: int = int(receipt.get("applied",-1))
+		if mode == "continue":
+			check(int(witness.get("applied_after",-1))==8192 and receipt.get("status")=="completed"
+				and prefix==16384,"two actual application slices in a single diagnostic owner cycle")
+		else:
+			var reason: String = str(receipt.get("reason",""))
+			var expected_reason: String = {"stop":"Operation cancelled.",
+				"settings":"Construction settings changed.","authoring":"Authoring history was replaced.",
+				"policy":"The installed scenario changed its painting permission.",
+				"transition":"The canvas is changing."}[mode]
+			check(int(witness.get("applied_after",-1))==4096 and prefix==4096
+				and receipt.get("status")=="partial" and reason==expected_reason,
+				mode+" next same-cycle slice refuses without extra writes")
+		var exact: PackedInt32Array = receipt.get("cells",PackedInt32Array())
+		var before: PackedInt32Array = receipt.get("before",PackedInt32Array())
+		var after: PackedInt32Array = receipt.get("after",PackedInt32Array())
+		if not check(prefix>0 and exact==cells.slice(0,prefix*3) and before.size()==prefix
+				and before.count(0)==prefix and after.size()==prefix and after.count(58)==prefix,
+				mode+" exact acknowledged native prefix"): return
+		var captured: Dictionary = await submit({"kind":"capture","region":area})
+		var ids: PackedInt32Array = captured.get("materials",PackedInt32Array())
+		check(ids.size()==16384 and ids.count(58)==prefix and ids.count(0)==16384-prefix,
+			mode+" entire native region confirms no hidden tail")
+		for i: int in range(prefix): exact[i*3+2]=before[i]
+		var inverse: Dictionary = await submit({"kind":"edit","cells":exact,"expected_before":after})
+		check(inverse.get("status")=="completed",mode+" inverse recovery completed")
+		captured = await submit({"kind":"capture","region":area})
+		ids = captured.get("materials",PackedInt32Array())
+		check(ids.size()==16384 and ids.count(0)==16384,mode+" entire native region restored")
+		var row: Dictionary = witness.duplicate(true)
+		row.mode = mode
+		row.receipt_status = receipt.get("status")
+		row.applied = prefix
+		same_cycle_witnesses.append(row)
+
+
 func run() -> void:
 	source_identity=sources()
 	var configured := int(OS.get_environment("PAINT_TEST_WORKERS"))
@@ -261,9 +330,10 @@ func run() -> void:
 		var snapshot: CyberSimulationSnapshot = worker.take_latest_snapshot(-1)
 		check(snapshot != null and (configured not in [1,4] or snapshot.scheduler_thread_capacity_hint==configured),"actual native worker capacity matches requested run")
 		await test_native()
+		await test_same_cycle()
 	host.queue_free()
 	await process_frame
 	await process_frame
 	check(source_identity==sources(),"tested source and native bytes unchanged during execution")
-	print("PAINT_EDITOR_NATIVE ",JSON.stringify({"checks":checks,"failures":failures,"workers":configured,"measurements":measurements,"native_material_witnesses":witnesses,"witness_sha256":JSON.stringify(witnesses).sha256_text(),"source_identity":source_identity,"replacement_retirement":replacement_retirement,"contract_gate_witnesses":contract_gate_witnesses,"native_burst":OS.get_environment("CYBERSAND_PAINT_NATIVE_BURST") == "1"}))
+	print("PAINT_EDITOR_NATIVE ",JSON.stringify({"checks":checks,"failures":failures,"workers":configured,"measurements":measurements,"native_material_witnesses":witnesses,"witness_sha256":JSON.stringify(witnesses).sha256_text(),"source_identity":source_identity,"replacement_retirement":replacement_retirement,"contract_gate_witnesses":contract_gate_witnesses,"same_cycle_witnesses":same_cycle_witnesses,"native_burst":OS.get_environment("CYBERSAND_PAINT_NATIVE_BURST") == "1"}))
 	quit(int(not failures.is_empty()))
