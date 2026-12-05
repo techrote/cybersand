@@ -324,8 +324,10 @@ The rendered gallery witness records one anchor frame, then 30 fixed warmup
 frames and 120 consecutive measured frames for each of the nine scenes. The
 World is paused at the already observed final scene frontier. Each measured
 frame makes one explicit presentation call; ordinary interactive presentation
-keeps its existing 10 Hz cadence. Raw monotonic timestamps separate presentation
-CPU work, process-frame to render notification time, and completion spacing.
+keeps its existing 10 Hz cadence. Raw monotonic timestamps separate the
+synchronous presentation call, process-frame to render notification time, and
+completion spacing. Call timings measure wall elapsed time on the main thread,
+including scheduling and preemption; they do not measure on-CPU cycles.
 The boundary is Godot's documented
 [`RenderingServer.frame_post_draw`](https://docs.godotengine.org/en/stable/classes/class_renderingserver.html#class-renderingserver-signal-frame-post-draw)
 notification after viewport updates, not a GPU fence or physical display scanout
@@ -333,11 +335,27 @@ measurement. All 150 frame records are retained, and the independent reader
 requires consecutive process and drawn-frame counters, unchanged material and
 mechanical frontiers, and stable actual rendered pixel dimensions. It derives
 nearest-rank p50/p95/p99, minimum and maximum from all 120 samples. PNG readback,
-export and material scans stay outside the measured population. VSync, frame cap
+export and independent qualification material scans stay outside the measured
+population. The ordinary presentation readbacks remain inside its call. VSync, frame cap
 and low-processor settings remain recorded rather than being silently changed.
 Hosted rendering timings do not establish owner-machine FPS or satisfy an
 unmeasured performance target. Headless gallery execution marks these timings
 **NOT_RUN**.
+
+Pass `--live-timing` to the graphical gallery runner for a separate continuing
+destruction observation. It renders every original scene interval: 120 for each
+of eight scenes and 180 for Acid Undercut, totaling 1,140. There is no interval
+warmup, skipped sample or added simulation step. Every record binds exactly one
+native tick, the configured four selected mechanical segments, the real owner
+call, presentation of that completed tick and an actual rendered-frame counter.
+The existing final inventory, chemistry, water, thermal and geometry assertions
+remain in force. The subsequent paused 30+120-frame sample stays separate.
+Whole owner-call and presentation-call elapsed times exclude PNG export and the
+independent resident-census fixtures. Completion spacing retains any fixed qualification
+observations between Timber Workshop's four phases; it is not treated as pure
+renderer cost. The ordinary interactive clock and presentation defaults are
+unchanged. Headless execution and graphical runs without the explicit flag mark
+live timings **NOT_RUN**.
 
 The gallery's native liquid construction retains the laboratory's existing
 FreeMass default. Flooded Foundations is a bounded native Water contact witness,

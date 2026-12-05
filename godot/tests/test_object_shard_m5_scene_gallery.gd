@@ -9,6 +9,8 @@ const GALLERY_RENDER_SAMPLES: int = 120
 var gallery_records: Array[Dictionary] = []
 var gallery_captures: Array[Dictionary] = []
 var gallery_catalogue: Dictionary = {}
+var gallery_live_requested: bool = false
+var gallery_live_timing: Dictionary = {}
 
 
 func gallery_native_catalogue() -> Dictionary:
@@ -102,6 +104,57 @@ func gallery_intervals(count: int, key: String) -> bool:
 	return true
 
 
+func gallery_begin_live_timing(key: String, intervals: int) -> void:
+	workshop._present()
+	var before: Dictionary = gallery_rendered_boundary()
+	var display: Dictionary = workshop._display_observation(true)
+	await process_frame
+	await RenderingServer.frame_post_draw
+	gallery_live_timing = {"schema":"cybersand.m5.gallery.live-rendered-intervals.v1","case":key,
+		"sample_intervals":intervals,"excluded_intervals":0,"warmup_intervals":0,
+		"scope":"Every original scene continuation interval; one explicit owner call and presentation per rendered frame",
+		"clock_scope":"Monotonic wall elapsed around synchronous main-thread calls; scheduling/preemption included; CPU cycles unmeasured",
+		"spacing_scope":"Consecutive completion spacing includes fixed qualification observation work between Timber phases",
+		"completion_boundary":"RenderingServer.frame_post_draw; no GPU fence or physical display scanout observation",
+		"owner_fps_acceptance":false,"screenshot_cost_included":false,
+		"max_fps":Engine.max_fps,"vsync_mode":DisplayServer.window_get_vsync_mode(),
+		"low_processor_usage_mode":OS.low_processor_usage_mode,
+		"before":before,"display_before":display,
+		"anchor":{"post_draw_usec":Time.get_ticks_usec(),"process_frame":Engine.get_process_frames(),
+			"drawn_frame":Engine.get_frames_drawn()},"frames":[]}
+
+
+func gallery_continuation(count: int, key: String) -> bool:
+	if not gallery_live_requested:
+		return gallery_intervals(count,key)
+	for interval: int in range(count):
+		await process_frame
+		var tick_before: int = workshop._world.get_tick_index()
+		var physics_before: int = workshop._owner._manual_step_count
+		var started: int = Time.get_ticks_usec()
+		var accepted: bool = workshop._step()
+		var stepped: int = Time.get_ticks_usec()
+		var tick_after: int = workshop._world.get_tick_index()
+		var physics_after: int = workshop._owner._manual_step_count
+		var presentation_started: int = Time.get_ticks_usec()
+		workshop._present()
+		var presented: int = Time.get_ticks_usec()
+		await RenderingServer.frame_post_draw
+		var completed: int = Time.get_ticks_usec()
+		gallery_live_timing.frames.append({"index":gallery_live_timing.frames.size(),"phase":key,
+			"process_frame":Engine.get_process_frames(),"drawn_frame":Engine.get_frames_drawn(),
+			"started_usec":started,"stepped_usec":stepped,"presentation_started_usec":presentation_started,
+			"presented_usec":presented,"post_draw_usec":completed,"accepted":accepted,
+			"tick_before":tick_before,"tick_after":tick_after,"published_tick":int(workshop._frame.tick),
+			"physics_before":physics_before,"physics_after":physics_after})
+		# Preserve the original assertion population and original interval count.
+		if not check(accepted,key+":actual shared interval accepted"):
+			return false
+		check(tick_after==tick_before+1,key+":exactly one native interval")
+		check(physics_after==physics_before+workshop._segments,key+":configured selected mechanical segments")
+	return true
+
+
 func gallery_drained() -> bool:
 	for pump: int in range(40):
 		if workshop._authoring_queue.is_empty() and not workshop._native_edit_pumping:
@@ -180,6 +233,8 @@ func gallery_case(index: int) -> void:
 		record["reagent_repeat_refusal"] = workshop._add_gallery_reagent()
 		check(not record.reagent_repeat_refusal.get("accepted",true),"occupied Acid inlet refuses repeated overwrite")
 	var intervals: int = 180 if key=="acid-undercut" else 120
+	if gallery_live_requested:
+		await gallery_begin_live_timing(key,intervals)
 	if key=="timber-workshop":
 		record["hot_joint_inspections"] = []
 		for point: Vector2i in recipe.thermal_joints:
@@ -192,12 +247,17 @@ func gallery_case(index: int) -> void:
 		var previous: int = 0
 		var continued: bool = true
 		for phase: int in [16,32,64,120]:
-			continued = gallery_intervals(phase-previous,key+"-phase-%d" % phase) and continued
+			var phase_continued: bool = await gallery_continuation(phase-previous,key+"-phase-%d" % phase)
+			continued = phase_continued and continued
 			record.thermal_phases.append({"interval":phase,"observation":gallery_observation()})
 			previous = phase
 		record["continued"] = continued
 	else:
-		record["continued"] = gallery_intervals(intervals,key)
+		record["continued"] = await gallery_continuation(intervals,key)
+	if gallery_live_requested:
+		gallery_live_timing["after"] = gallery_rendered_boundary()
+		gallery_live_timing["display_after"] = workshop._display_observation(true)
+		record["live_rendered_timing"] = gallery_live_timing.duplicate(true)
 	record["final"] = gallery_observation()
 	record["intervals"] = intervals
 	check(int(record.final.tick)==int(initial.tick)+intervals,key+":complete actual continuation population")
@@ -276,8 +336,8 @@ func gallery_rendered_boundary() -> Dictionary:
 func gallery_rendered_timing(label: String) -> Dictionary:
 	# A fixed paused population isolates actual presentation and rendered-frame
 	# completion. Calling _present on every measured frame is explicit benchmark
-	# cadence; ordinary lab presentation remains throttled to 10 Hz. Readbacks,
-	# material scans, PNG export and the following JSON serialization stay outside
+	# cadence; ordinary lab presentation remains throttled to 10 Hz. Independent
+	# material scans, image readbacks, PNG export and JSON serialization stay outside
 	# the complete warmup/sample interval. frame_post_draw is an engine boundary,
 	# not a GPU fence, display scanout measurement or owner-machine FPS claim.
 	var before: Dictionary = gallery_rendered_boundary()
@@ -312,6 +372,7 @@ func gallery_rendered_timing(label: String) -> Dictionary:
 		"warmup_policy":"One anchor frame followed by all 30 fixed warmup frames; retain all 120 consecutive samples",
 		"presentation_cadence":"One explicit _present call per rendered frame; paused World; ordinary presentation remains 10 Hz",
 		"completion_boundary":"RenderingServer.frame_post_draw; no GPU fence or physical display scanout observation",
+		"clock_scope":"Monotonic wall elapsed around synchronous main-thread calls; scheduling/preemption included; CPU cycles unmeasured",
 		"screenshot_cost_included":false,"owner_fps_acceptance":false,
 		"max_fps":Engine.max_fps,"vsync_mode":DisplayServer.window_get_vsync_mode(),
 		"low_processor_usage_mode":OS.low_processor_usage_mode,
@@ -521,6 +582,16 @@ func gallery_material_tools() -> void:
 
 
 func run() -> void:
+	gallery_live_requested = OS.get_environment("CYBERSAND_M5_GALLERY_LIVE_TIMING")=="1"
+	if gallery_live_requested and not check(DisplayServer.get_name()!="headless"
+		and not OS.get_environment("CYBERSAND_M5_GALLERY_CAPTURE").is_empty(),"live rendering requires the actual graphical capture campaign"):
+		print("M5_RENAISSANCE_GALLERY_RESULT ",JSON.stringify({"schema":"cybersand.m5.gallery.actual-engine.v1",
+			"ok":false,"status":"UNSUPPORTED","reason":"actual_graphical_capture_campaign_required",
+			"checks":checks,"failures":failures,"live_rendering_requested":true,"material_owner_created":false,
+			"engine":Engine.get_version_info().string,"platform":OS.get_name(),"display":DisplayServer.get_name(),
+			"canonical_405_matched_cases":"NOT_RUN"}))
+		quit(1)
+		return
 	workshop = Workshop.instantiate()
 	root.add_child(workshop)
 	workshop.set_process(false)
@@ -528,7 +599,7 @@ func run() -> void:
 	workshop._segments = 4
 	if check(not workshop._stopped,"original laboratory remains executable before gallery qualification"):
 		for index: int in range(Gallery.ENTRIES.size()):
-			gallery_case(index)
+			await gallery_case(index)
 			gallery_records[-1]["layout"] = await gallery_layout()
 			await gallery_capture(str(Gallery.ENTRIES[index].key))
 		gallery_material_tools()
@@ -543,6 +614,7 @@ func run() -> void:
 		"engine":Engine.get_version_info().string,"platform":OS.get_name(),"retired":retired,"captures":gallery_captures,
 		"engine_version_info":Engine.get_version_info(),
 		"native_catalogue":gallery_native_catalogue(),
+		"live_rendering_requested":gallery_live_requested,
 		"executable_path":OS.get_executable_path(),"project_path":ProjectSettings.globalize_path("res://"),
 		"display":DisplayServer.get_name(),"renderer":RenderingServer.get_current_rendering_method(),
 		"rendering_driver":RenderingServer.get_current_rendering_driver_name(),

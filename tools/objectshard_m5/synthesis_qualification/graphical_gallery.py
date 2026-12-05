@@ -92,9 +92,10 @@ def run(args, out, report):
     campaign.write(out / "runtime-identity.json", runtime)
     captures = out / "captures"
     captures.mkdir()
-    environment_keys = ["CYBERSAND_M5_GALLERY_CAPTURE", "LIBGL_ALWAYS_SOFTWARE"]
+    environment_keys = ["CYBERSAND_M5_GALLERY_CAPTURE", "LIBGL_ALWAYS_SOFTWARE", "CYBERSAND_M5_GALLERY_LIVE_TIMING"]
     prior = {key: os.environ.get(key) for key in environment_keys}
     os.environ[environment_keys[0]] = str(captures)
+    os.environ[environment_keys[2]] = "1" if args.live_timing else "0"
     if platform == "linux":
         os.environ[environment_keys[1]] = "1"
     command = [str(godot), "--audio-driver", "Dummy", "--path", str(campaign.ROOT / "godot"),
@@ -114,6 +115,8 @@ def run(args, out, report):
     report["process"] = process
     require(process["status"] == "pass", "Actual rendered gallery failed; original process receipt and log retained")
     terminal = campaign.terminal((out / (label + ".log")).read_text(encoding="utf-8"), MARKER.strip())
+    require(terminal.get("live_rendering_requested", False) is args.live_timing,
+            "Actual live-rendered execution mode differs from the explicit campaign request")
     require(terminal.get("display") not in (None, "", "headless") and terminal.get("renderer") == "gl_compatibility",
             "Gallery did not execute on an actual Compatibility display")
     observed_engine = terminal["engine_version_info"]
@@ -178,6 +181,10 @@ def run(args, out, report):
                   rendered_timing_status=reduction["rendered_timing_status"],
                   rendered_frame_timing=reduction["rendered_frame_timing"],
                   timed_frame_population=sum(item["observed_frames"] for item in reduction["rendered_frame_timing"]),
+                  live_timing_requested=args.live_timing,
+                  live_rendered_timing_status=reduction["live_rendered_timing_status"],
+                  live_rendered_timing=reduction["live_rendered_timing"],
+                  live_interval_population=sum(item["sample_intervals"] for item in reduction["live_rendered_timing"]),
                   target_resolution_exercised=all((item["width"], item["height"]) == (1920, 1080) for item in actual))
 
 
@@ -187,6 +194,8 @@ def main():
     parser.add_argument("--qualification", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--rendering-driver", choices=["opengl3", "opengl3_angle"])
+    parser.add_argument("--live-timing", action="store_true",
+                        help="Render and measure every original scene continuation interval before the separate paused sample")
     args = parser.parse_args()
     out = args.output.resolve()
     out.mkdir(parents=True, exist_ok=False)
