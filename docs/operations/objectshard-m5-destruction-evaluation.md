@@ -29,7 +29,11 @@ from the exact current commit and tree, its complete source inventory and its
 native/engine/selected-Rapier runtime receipt. It executes the same eight scenes
 on a real Compatibility display, preserves the process receipt and raw log,
 runs the independent scene and adverse readers, and verifies eight distinct
-1920×1080 PNG files against the actual viewport observations. A failed render
+PNG files against the actual viewport observations. Linux requires 1920×1080.
+A constrained hosted Windows desktop retains its original smaller pixels and
+reports `target_resolution_exercised: false`; it does not supply owner 1080p
+evidence. Control bounds and their actual projected pixel sizes remain recorded.
+A failed render
 keeps a failed `graphical-gallery.json`; packaging does not imply acceptance.
 Linux supplies its display externally, for example:
 

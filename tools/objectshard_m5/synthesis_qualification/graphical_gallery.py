@@ -17,7 +17,7 @@ import build_and_run as campaign
 from reduce_scene_gallery import MARKER, SCENES, adverse, reduce_report
 
 
-def png_identity(path):
+def png_identity(path, expected=(1920, 1080)):
     """Validate complete PNG framing and every chunk CRC before recording bytes."""
     data = path.read_bytes()
     campaign.require(data[:8] == b"\x89PNG\r\n\x1a\n", "Capture is not a PNG")
@@ -41,7 +41,7 @@ def png_identity(path):
             campaign.require(length == 0 and end == len(data), "Capture has data after IEND")
             break
     campaign.require(chunks and chunks[-1] == b"IEND" and image_bytes > 0, "Capture is incomplete")
-    campaign.require(dimensions == (1920, 1080), "Capture is not the required rendered 1920 by 1080 viewport")
+    campaign.require(dimensions == tuple(expected), "Capture dimensions differ from its actual rendered observation")
     return {"file": path.name, "bytes": len(data), "sha256": campaign.digest(path),
             "width": dimensions[0], "height": dimensions[1]}
 
@@ -137,10 +137,27 @@ def run(args, out, report):
         require(path.parent == captures and path.name == "m5-gallery-" + item["case"] + ".png" and item["saved"] is True,
                 "Capture escaped its registered evidence path or was not saved")
         observed = item["display"]
-        require([item["width"], item["height"]] == observed["rendered_viewport_pixels"] ==
-                observed["window_pixels"] == observed["logical_size"] == [1920, 1080],
-                "Actual capture/window/logical observation dimensions disagree")
-        row = png_identity(path)
+        dimensions = [item["width"], item["height"]]
+        window = observed["window_pixels"]
+        require(dimensions == observed["rendered_viewport_pixels"] and observed["configured_target"] == [1920, 1080]
+                and len(window) == 2 and all(type(value) is int and value > 0 for value in window)
+                and dimensions[0] <= window[0] and dimensions[1] <= window[1],
+                "Actual capture/window observation dimensions disagree")
+        if platform == "linux":
+            require(dimensions == [1920, 1080], "Linux display did not exercise the required 1920 by 1080 target")
+        else:
+            require(1024 <= dimensions[0] <= 1920 and 576 <= dimensions[1] <= 1080,
+                    "Hosted Windows display is outside the reviewed actual-pixel domain")
+        row = png_identity(path, dimensions)
+        scene_layout = terminal["records"][len(actual)]["layout"]
+        logical = scene_layout["viewport"]
+        require(observed["logical_size"] == logical, "Rendered logical viewport differs from observed Control geometry")
+        scale = [dimensions[axis] / logical[axis] for axis in (0, 1)]
+        row["logical_viewport"] = logical
+        row["logical_to_rendered_scale"] = scale
+        row["minimum_control_pixels"] = [min(control["rectangle"][axis + 2] * scale[axis]
+                                              for control in scene_layout["controls"]) for axis in (0, 1)]
+        row["control_count"] = len(scene_layout["controls"])
         row.update(case=item["case"], display_observation=observed)
         actual.append(row)
     require(len({item["sha256"] for item in actual}) == 8, "Different gallery scenes reuse identical rendered bytes")
@@ -152,7 +169,8 @@ def run(args, out, report):
     report.update(ok=True, status="PASS", captures=actual, display=terminal["display"],
                   renderer=terminal["renderer"], rendering_driver=terminal["rendering_driver"],
                   independent_reduction_sha256=campaign.digest(out / "independent-gallery.json"),
-                  actual_assertions=terminal["checks"], adverse_controls=len(reduction["adverse_controls"]))
+                  actual_assertions=terminal["checks"], adverse_controls=len(reduction["adverse_controls"]),
+                  target_resolution_exercised=all((item["width"], item["height"]) == (1920, 1080) for item in actual))
 
 
 def main():
