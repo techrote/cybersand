@@ -35,8 +35,30 @@ func _coalescer_control() -> void:
 	check(Districts._rectangles(cells,4,Vector2i.ZERO,1).has("error"),"coalescer refuses overflow, no partial result")
 	check(Districts._rectangles(PackedByteArray([58]),4,Vector2i.ZERO,8).has("error"),"coalescer rejects partial raster")
 
+func _stitch_control() -> void:
+	var chunks: Array[PackedByteArray] = []
+	var expected := PackedByteArray()
+	expected.resize(256*256)
+	for cy: int in 2:
+		for cx: int in 2:
+			var chunk := PackedByteArray()
+			chunk.resize(16384)
+			for y: int in 128:
+				for x: int in 128:
+					var value := (cy*71+cx*43+y*11+x*3)%256
+					chunk[y*128+x] = value
+					expected[(cy*128+y)*256+cx*128+x] = value
+			chunks.append(chunk)
+	check(Districts._stitch_chunks(chunks,256)==expected,"packed row stitching equals independent cell oracle")
+	check(Districts._stitch_chunks(chunks,512).is_empty(),"wrong chunk count refused")
+	var short_chunk := chunks[0]
+	short_chunk.resize(16383)
+	chunks[0] = short_chunk
+	check(Districts._stitch_chunks(chunks,256).is_empty(),"short chunk refused")
+
 func _initialize() -> void:
 	_coalescer_control()
+	_stitch_control()
 	var native_hierarchy := OS.get_environment("STRATA_NATIVE_HIERARCHY")=="1"
 	if native_hierarchy and not check(Districts.native_sampler_available(),"source-built hierarchy is registered"): quit(1); return
 	check(Legacy.ids().size()==11 and Districts.ids().size()==6,"original eleven plus six distinct native families")
@@ -72,7 +94,10 @@ func _initialize() -> void:
 		var repeat := Districts.make(id,PackedInt32Array([1]),options)
 		check(not repeat.has("error") and repeat.composition==built.composition and repeat.setup==built.setup and repeat.document==built.document,
 			id+" same-seed exact native receipts, Play and decoration")
-		check(built.composition.regions.size()==3,id+" three default native regions")
+		var expected_regions := 5 if native_hierarchy else 3
+		check(built.composition.regions.size()==expected_regions,id+" bounded default native region population")
+		if native_hierarchy and built.composition.regions.size()==5:
+			check(built.composition.regions[3].native_family != built.composition.regions[0].native_family,id+" complementary upper-tier native family")
 		var source_manifest: Dictionary = built.composition
 		for region: Dictionary in source_manifest.regions:
 			check(region.sampler == ("strata_district-v1" if native_hierarchy else "accepted-gen007-pairs"),id+" explicit sampler identity")

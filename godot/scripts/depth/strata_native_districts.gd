@@ -121,10 +121,12 @@ static func plan(id: String, raw_options: Dictionary) -> Dictionary:
 		var yy := ground-side-96+jitter
 		regions.append(_region(slot,plane,xs[slot],yy,side,pair,
 			Base._lane(options.seed,slot,83,2147483647)))
-	if options.density == 3:
-		# Additional upper districts, separated by a 32-cell transfer gallery.
-		# Compact 1024-high maps leave the upper band unoccupied if needed.
-		for slot: int in [0,1,2]:
+	if options.density == 3 or (options.native_sampler and options.density == 2):
+		# Opt-in hierarchy uses the spare preparation budget for an upper tier.
+		# Accepted GEN-007 pair compositions retain their original placement.
+		var upper_slots: Array[int] = [0,2]
+		if options.density == 3: upper_slots.insert(1,1)
+		for slot: int in upper_slots:
 			var yy := ground-side-96-256-32
 			if yy < 24: continue
 			var pair: Array = spec[4][(slot+1)%3]
@@ -134,7 +136,11 @@ static func plan(id: String, raw_options: Dictionary) -> Dictionary:
 	var chunks := 0
 	var prior: Array = []
 	for region: Dictionary in regions:
-		region.native_family = [0,3,2,1,4,5][ids().find(id)]
+		var family_index := ids().find(id)
+		region.native_family = [0,3,2,1,4,5][family_index]
+		# Upper tiers use complementary structural programmes, not copies.
+		if options.native_sampler and int(region.slot) >= 3:
+			region.native_family = [1,0,4,3,1,2][family_index]
 		var box := Rect2i(region.origin[0],region.origin[1],region.side,region.side)
 		if not Rect2i(1,1,w-2,h-2).encloses(box):
 			return {"error":"Native district exceeds its protected canvas."}
@@ -244,6 +250,21 @@ static func _rectangles(cells: PackedByteArray, side: int, origin: Vector2i, bud
 	if rows.is_empty(): return {"error":"Native district returned no visible material."}
 	return {"rows":rows}
 
+# Bounded row-major assembly; native chunk ordering and bytes are unchanged.
+static func _stitch_chunks(chunks: Array[PackedByteArray], side: int) -> PackedByteArray:
+	if side < 128 or side > 512 or side % 128 != 0: return PackedByteArray()
+	var count := side / 128
+	if chunks.size() != count * count: return PackedByteArray()
+	for chunk: PackedByteArray in chunks:
+		if chunk.size() != 16384: return PackedByteArray()
+	var cells := PackedByteArray()
+	for cy: int in count:
+		for yy: int in 128:
+			var offset := yy * 128
+			for cx: int in count:
+				cells.append_array(chunks[cy * count + cx].slice(offset,offset+128))
+	return cells
+
 static func _native_region(region: Dictionary, options: Dictionary, budget: int) -> Dictionary:
 	var compiled := _compile_region(region,options)
 	if compiled.has("error"): return compiled
@@ -255,8 +276,7 @@ static func _native_region(region: Dictionary, options: Dictionary, budget: int)
 	var configure_us := Time.get_ticks_usec()-began
 	var side: int = int(region.side)
 	var count: int = side/128
-	var cells := PackedByteArray()
-	cells.resize(side*side)
+	var chunks: Array[PackedByteArray] = []
 	var chunk_receipts: Array = []
 	var operations := 0
 	var native_us := 0
@@ -273,8 +293,11 @@ static func _native_region(region: Dictionary, options: Dictionary, budget: int)
 				return {"error":"Incomplete native GEN-007 chunk or receipt."}
 			chunk_receipts.append(str(packet.receipt_hash))
 			operations += int(packet.get("operations",0))
-			for yy: int in 128:
-				for xx: int in 128: cells[(cy*128+yy)*side+cx*128+xx] = chunk[yy*128+xx]
+			chunks.append(chunk)
+	var copy_start := Time.get_ticks_usec()
+	var cells := _stitch_chunks(chunks,side)
+	var chunk_copy_us := Time.get_ticks_usec()-copy_start
+	if cells.size() != side*side: return {"error":"Native chunk assembly refused incomplete rectangle."}
 	var raster_us := Time.get_ticks_usec()-began
 	began = Time.get_ticks_usec()
 	var origin := Vector2i(int(region.origin[0]),int(region.origin[1]))
@@ -287,8 +310,9 @@ static func _native_region(region: Dictionary, options: Dictionary, budget: int)
 		"native_fingerprint":str(configured.get("fingerprint","")),"material_sha256":Store.digest(cells),
 		"chunk_receipts":chunk_receipts,"operations":operations,
 		"rectangles":packed.rows.size(),"ordered_rectangle_sha256":JSON.stringify(packed.rows).sha256_text()}
+	if options.native_sampler: manifest.native_family = int(region.native_family)
 	return {"rows":packed.rows,"manifest":manifest,"timing":{"configure_us":configure_us,
-		"native_execution_us":native_us,"raster_and_copy_us":raster_us,"rectangle_planning_us":coalesce_us}}
+		"native_execution_us":native_us,"chunk_copy_us":chunk_copy_us,"raster_and_copy_us":raster_us,"rectangle_planning_us":coalesce_us}}
 
 static func _build_play(id: String, planned: Dictionary, layers: Dictionary) -> void:
 	var o: Dictionary = planned.options
@@ -371,6 +395,22 @@ static func _build_play(id: String, planned: Dictionary, layers: Dictionary) -> 
 		if o.depth_detail:
 			for dx: int in range(20,side-20,64):
 				Base._r(e,x+dx,y+side-12,14,3,77 if rock==100 else 79)
+	# Static connective galleries link the upper native districts; they do not
+	# create Play collision. Preserve the legacy pair composition verbatim.
+	if o.native_sampler:
+		var upper: Array = []
+		for region: Dictionary in planned.regions:
+			if int(region.slot) >= 3: upper.append(region)
+		if upper.size() >= 2:
+			var first: Dictionary = upper.front()
+			var last: Dictionary = upper.back()
+			var gallery_x: int = int(first.origin[0])
+			var gallery_y: int = int(first.origin[1])+256+12
+			var gallery_w: int = int(last.origin[0])+256-gallery_x
+			Base._deck(s,gallery_x,gallery_y,gallery_w,face)
+			for x: int in range(gallery_x+24,gallery_x+gallery_w-24,96):
+				Base._r(s,x,gallery_y-28,5,28,62)
+				if o.depth_detail: Base._r(e,x,gallery_y-32,14,3,77)
 	if o.depth_detail:
 		for x: int in range(48,w-120,160):
 			var tall := 100+Base._lane(seed,x,95,180)
