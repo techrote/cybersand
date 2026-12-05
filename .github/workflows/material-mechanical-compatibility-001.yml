@@ -2,6 +2,7 @@ name: Material mechanical compatibility preflight
 on:
   push:
     branches: [preflight/material-mechanical-compatibility-001]
+    paths: ['native/**', 'Makefile', 'docs/preflight/material-mechanical-compatibility-001/paired_performance.py', '.github/workflows/material-mechanical-compatibility-001.yml']
 permissions:
   contents: read
 concurrency:
