@@ -2,7 +2,6 @@
 #include "cybersand/interaction_rules.hpp"
 
 #include <algorithm>
-#include <bit>
 #include <chrono>
 #include <limits>
 #include <new>
@@ -109,7 +108,6 @@ bool Shard::surface(std::size_t index) const noexcept { return bit(surface_mask_
 Outcome Shard::prepare(Handle handle, std::uint64_t world, Bounds bounds,
         std::uint64_t tick, const Limits& limits) {
     payload_digest_dirty_ = true;
-    occupied_bounds_dirty_ = true;
     const auto area = bounds.area();
     const auto words = (area + 63U) / 64U;
     // Each vector is created at the exact admitted bounding-box size. Geometry
@@ -195,7 +193,6 @@ Outcome Shard::set_cell(std::size_t index, Payload value, Role role_value,
 
     // No capacity acquisition or fallible operation follows the first write.
     payload_digest_dirty_ = true;
-    if ((old_role == Role::Empty) != (role_value == Role::Empty)) occupied_bounds_dirty_ = true;
     auto& cell = cells_[index];
     cell.set_material(value.material);
     cell.set_state_a(value.state_a);
@@ -235,31 +232,6 @@ Outcome Shard::set_due(std::size_t index, std::uint64_t next_tick) noexcept {
     if (schedule_[index].next_due_tick != next_tick) payload_digest_dirty_ = true;
     schedule_[index].next_due_tick = next_tick;
     return Outcome::Accepted;
-}
-
-Rect Shard::local_occupied_bounds() const noexcept {
-    // Default moves leave scalar caches in the moved-from object. Do not
-    // expose an enclosure of carriers whose vector storage moved elsewhere.
-    if (cells_.empty() || !bounds_.width || !bounds_.height) return {};
-    if (!occupied_bounds_dirty_) return cached_occupied_bounds_;
-    std::size_t min_x=bounds_.width,min_y=bounds_.height,max_x=0,max_y=0;
-    bool occupied=false;
-    for (std::size_t word=0;word<occupied_mask_.size();++word) {
-        auto bits=occupied_mask_[word];
-        while (bits) {
-            const auto index=word*64+static_cast<std::size_t>(std::countr_zero(bits));
-            bits&=bits-1;
-            if (index>=area()) return {};
-            const auto x=index%bounds_.width,y=index/bounds_.width;
-            min_x=std::min(min_x,x);min_y=std::min(min_y,y);
-            max_x=std::max(max_x,x);max_y=std::max(max_y,y);occupied=true;
-        }
-    }
-    cached_occupied_bounds_=occupied ? Rect{static_cast<std::uint16_t>(min_x),
-        static_cast<std::uint16_t>(min_y),static_cast<std::uint16_t>(max_x-min_x+1),
-        static_cast<std::uint16_t>(max_y-min_y+1)} : Rect{};
-    occupied_bounds_dirty_=false;
-    return cached_occupied_bounds_;
 }
 
 std::uint64_t Shard::payload_digest() const noexcept {
@@ -442,7 +414,6 @@ MemoryUsage Shard::memory_usage() const noexcept {
 
 void Shard::clear_inventory() noexcept {
     payload_digest_dirty_ = true;
-    occupied_bounds_dirty_ = true;
     // Explicit retirement/reset boundary, never a chemistry operation. Release
     // the empty domain so retired slots cannot consume unreported bbox budget.
     std::vector<detail::PrecisionStorage>{}.swap(cells_);
@@ -945,7 +916,6 @@ Outcome Registry::quarantine_partial_commit(Handle handle,
         if (!shard->occupied(index) || scratch_.seen_[index] != 0) continue;
         adjust(shard->counts_, shard->roles_[index], false);
         shard->payload_digest_dirty_ = true;
-        shard->occupied_bounds_dirty_ = true;
         shard->cells_[index] = {};
         shard->roles_[index] = Role::Empty;
         if (!shard->temperatures_.empty()) shard->temperatures_[index] = shard->ambient_temperature_;
