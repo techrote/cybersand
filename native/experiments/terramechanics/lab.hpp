@@ -32,6 +32,8 @@ struct LabConfig {
     std::uint8_t scan_down = 48;
     std::uint8_t berm_margin = 24;
     std::uint8_t lift_height = 32;
+    // Explicit construction-time experiment; false retains exact v3 behavior.
+    bool consolidated_shear = false;
 };
 
 enum class ContactOutcome : std::uint8_t {

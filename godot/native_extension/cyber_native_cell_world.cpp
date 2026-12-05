@@ -112,6 +112,7 @@ Dictionary CyberNativeCellWorld::native_failure_status() const {
 void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("mechanical_terrain_command","request"), &CyberNativeCellWorld::mechanical_terrain_command);
     ClassDB::bind_method(D_METHOD("mechanical_terramechanics_configure","origin","size"), &CyberNativeCellWorld::mechanical_terramechanics_configure);
+    ClassDB::bind_method(D_METHOD("mechanical_terramechanics_configure_profile","origin","size","consolidated_shear"), &CyberNativeCellWorld::mechanical_terramechanics_configure_profile);
     ClassDB::bind_method(D_METHOD("mechanical_terramechanics_step","rows","expected_tick","unloaded"), &CyberNativeCellWorld::mechanical_terramechanics_step);
     ClassDB::bind_method(D_METHOD("mechanical_terramechanics_fleet_step","rows","expected_tick","tools_idle"), &CyberNativeCellWorld::mechanical_terramechanics_fleet_step);
     ClassDB::bind_method(D_METHOD("mechanical_terramechanics_save"), &CyberNativeCellWorld::mechanical_terramechanics_save);

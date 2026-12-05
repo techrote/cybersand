@@ -42,6 +42,7 @@ var _slow: bool = false
 var _precision_drive: bool = false
 var _precision_button: Button
 var _terrain_assist_button: Button
+var _consolidated_soil_button: CheckButton
 var _terrain_assist: bool = false
 var _slow_credit: float = 0.0
 var _refresh_clock: float = 0.0
@@ -184,6 +185,10 @@ func _build_ui() -> void:
 		_terrain_assist_button=_button(row,"Terrain assist",func() -> void: _terrain_assist=_terrain_assist_button.button_pressed)
 		_terrain_assist_button.toggle_mode=true
 		_terrain_assist_button.tooltip_text="Experimental load/slip belt demand governor; rated braking retained. Unavailable for articulation."
+		_consolidated_soil_button=CheckButton.new()
+		_consolidated_soil_button.text="Consolidated soil (next build)"
+		_consolidated_soil_button.tooltip_text="Experimental native compaction-dependent shear excavation. Applied only when building a new world; retained in continuation."
+		row.add_child(_consolidated_soil_button)
 	_button(row,"Save continuation",_save)
 	_button(row,"Reopen",_load)
 	_advanced_controls.append(_button(row,"Export log",_export))
@@ -302,6 +307,7 @@ func _open(custom: bool = false) -> void:
 	var settings := {"extent":Worlds.CANVASES[_canvases.selected],
 		"environment":Worlds.ENVIRONMENTS[_worlds.selected],"vehicle":model,
 		"architecture":architecture,"definition":definition,"workers":int(_native_workers.value)}
+	if is_instance_valid(_consolidated_soil_button) and _consolidated_soil_button.button_pressed: settings["consolidated_shear"]=true
 	if not runtime.configure(settings):
 		_message = runtime.last_error
 		return
@@ -318,6 +324,7 @@ func _sync_definition_controls() -> void:
 	if runtime == null or not runtime.active(): return
 	var definition: Dictionary = runtime.config.definition
 	_native_workers.value = int(runtime.world.get_worker_threads())
+	if is_instance_valid(_consolidated_soil_button): _consolidated_soil_button.set_pressed_no_signal(bool(runtime.config.get("consolidated_shear",false)))
 	for key: String in _tuning: _tuning[key].value = float(definition[key])
 	var model_index: int = _vehicle_ids().find(str(definition.id))
 	if model_index>=0: _vehicles.select(model_index)
@@ -842,6 +849,7 @@ func _apply_definition() -> void:
 	var settings := {"extent":Worlds.CANVASES[_canvases.selected],
 		"environment":Worlds.ENVIRONMENTS[_worlds.selected],"vehicle":str(definition.id),
 		"architecture":str(definition.track_architecture),"definition":definition,"workers":int(_native_workers.value)}
+	if is_instance_valid(_consolidated_soil_button) and _consolidated_soil_button.button_pressed: settings["consolidated_shear"]=true
 	if not runtime.configure(settings):
 		_definition_status.text = runtime.last_error
 		return

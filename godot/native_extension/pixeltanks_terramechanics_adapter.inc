@@ -6,7 +6,10 @@ bool CyberNativeCellWorld::terramechanics_ready() const noexcept {
            world_->material_audition_world_id() == terramechanics_world_id_;
 }
 
-bool CyberNativeCellWorld::mechanical_terramechanics_configure(Vector2i origin, Vector2i size) try {
+bool CyberNativeCellWorld::mechanical_terramechanics_configure(Vector2i origin, Vector2i size) {
+    return mechanical_terramechanics_configure_profile(origin,size,false);
+}
+bool CyberNativeCellWorld::mechanical_terramechanics_configure_profile(Vector2i origin, Vector2i size, bool consolidated_shear) try {
     if (!mechanical_terrain_ || !world_ || world_->has_failed() || world_->is_tick_in_progress() ||
         terramechanics_ready() || size.x < 1 || size.y < 1 ||
         static_cast<std::int64_t>(size.x) * size.y > 8'388'608 ||
@@ -20,6 +23,7 @@ bool CyberNativeCellWorld::mechanical_terramechanics_configure(Vector2i origin, 
     // history across the full finite landscape without region-edge loss.
     cfg.history_capacity = 16384;
     cfg.bind_native_continuation = true;
+    cfg.consolidated_shear = consolidated_shear;
     // Per-contact maxima; the fleet owner shares 24576 examinations / 48 moves.
     // Start near the actual probe so the search does not cross the hull.
     cfg.examination_budget = 4096;
@@ -177,6 +181,7 @@ Dictionary CyberNativeCellWorld::mechanical_terramechanics_fleet_step(
     result["recovery_protected_regions"]=protected_regions; // x,y,width,height
     result["recovery_moves"]=recovery_moves; // source x,y,destination x,y,material
     result["load_scale"]=load_scale;
+    if (terramechanics_->config().consolidated_shear) result["soil_profile"]="consolidated_shear_v1";
     result["contacts"]=observations;
     return result;
 } catch (const std::exception& error) {

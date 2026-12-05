@@ -1,0 +1,34 @@
+{
+  "source": "231d9d1e38cd620bc2ecc6aaec1d323579e826b7",
+  "tree": "f5df85702edbb95d52038bf8952383963a9b2d9e",
+  "qualification_run": 47529996398,
+  "results": "7/7 jobs; 51/51 independent extracted application cases",
+  "owner_artifact": 15939060907,
+  "owner_artifact_sha256": "ffc1bfb559efcb539cddde9aab72402e45262e2136985e5451da506c5200f847",
+  "extracted_artifact": 15939532285,
+  "extracted_artifact_sha256": "b4ab502323f2b4d62993bdc813db8f760b54d1f0bb6723d442c6f52edd4c0d5d",
+  "portable_archive_sha256": "43e73fc8ec8c4dc5312d254a1a0a9d22690e9fe9a1ff49174559a0556bdba205",
+  "manifest_sha256": "f8dbcac94175ab74fda9cfa5e04988d04ac814f88ed7d40cba334c971f4b5950",
+  "verified_payload_files": 1717,
+  "verified_process_logs": 51,
+  "windows_native": "a939619b794da9758769150652178b1fc6082c5dfd5409f0a7060f788310c3ae",
+  "windows_rapier": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+  "linux_artifact": 15937917106,
+  "linux_archive_sha256": "28360c19fc5de57690b29266997e5c2e05a038da651e934db1bd8c87c261c0b1",
+  "linux_native": "b0f1f62a1046dd5d734cdfda0adcea133d5f2e564f491b4b25cfca4521a3c304",
+  "verified_compiled_inputs": 136,
+  "retention_branch": "qualified/pixeltanks-mechanical-002-231d9d1",
+  "handoffs": [
+    {
+      "pr": 886,
+      "head": "d52688eb2e49079019db66ac81abf7cedc80ed3e",
+      "disposition": "read-only frozen interface reference; no backend migration"
+    },
+    {
+      "pr": 869,
+      "head": "80901977aa3e60293961b250584b05c232efc9e1",
+      "disposition": "read-only synthetic interface reference; no actual migration credited"
+    }
+  ],
+  "owner_accepted": false
+}
