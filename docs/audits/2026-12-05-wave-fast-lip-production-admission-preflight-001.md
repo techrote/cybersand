@@ -1,3 +1,13 @@
+---
+title: Wave Fast lip production admission preflight — independent source and qualification record
+status: Current
+document-kind: evidence
+scope: Draft/HOLD branch-local Wave Fast lip reconciliation and runtime publication preparation, not production admission
+canonical-for: []
+last-reviewed: 2026-12-05
+related-documents: [../architecture/wave-flow-v1.md, ../architecture/pressure-optimization.md, ../operations/workbench-water-lab.md, ../reference/configuration-reference.md, 2026-12-04-pf-production-reconciliation-001.md]
+---
+
 # Wave Fast lip production admission preflight — 2026-12-05
 
 Status: **Draft/HOLD**. No production runtime or physical owner acceptance claim.
@@ -20,10 +30,10 @@ Corrective checkpoints: `dcbc66164d668902681264733b673eb5f2b52469` (launcher fix
 | Collaborative Art | 47446327676 | failed; Windows packaging requires rebuilt runtime; Linux display/native passed |
 | Source-scope advisory | 47447221417 | advisory pass only |
 
-Historical Fast lip measurements and limitations remain in [Wave Flow](../architecture/wave-flow-v1.md#fast-lip-drain-preset-2026-12-04). New matched performance and owner evaluation are not run. The independent pool threshold is strictly above 256 with spill and release enabled; PF inertia retains its separate existing 32768 capacity condition.
+Historical Fast lip measurements and limitations remain in [Wave Flow](../architecture/wave-flow-v1.md#fast-lip-drain-preset-2026-12-04). New matched performance and owner evaluation are not yet run. The staged publisher now retains a counterbalanced ABC/CBA twice campaign (four independent processes per configuration, 1200 measured ticks, six requested workers) over the owner canvas, deep and vessels. PF comparison explicitly uses gas=0 and exact gas cadence, and is a contextual native comparison, not a claim of owner-PC or identical historical timing. Raw owner-canvas frames at 300-tick intervals preserve subsequent surface/discharge inspection. Native benchmark RESOURCE/LEDGER, per-tick CSV and process RSS evidence are retained; no performance threshold is weakened or invented. The independent pool threshold is strictly above 256 with spill and release enabled; PF inertia retains its separate existing 32768 capacity condition.
 
 ## Publication boundary and next action
 
-New branch-specific publisher and guard tests reuse the accepted four-path source/build-input custody, pinned toolchains, actual target-OS execution, native PF groups, Wave/Waterwall normal and sanitizer targets, strict generation/progress reducers and atomic guarded append. Existing publishers and historical requests are unchanged. The example request in tools/ci is not the live request; there is no arming action until exact-head guard checks and prepublication source checks are independently verified. After verification, copy the example to the exact branch-scoped request path, commit the request, and stop branch writes until the publication completes. Request sequence starts at 1. Authenticate the single-parent publication commit, four-path perimeter, LFS objects and manifest ledgers before any final gates.
+New branch-specific publisher and guard tests reuse the accepted four-path source/build-input custody, pinned toolchains, actual target-OS execution, native PF groups, Wave/Waterwall normal and sanitizer targets, strict generation/progress reducers and atomic guarded append. Existing publishers and historical requests are unchanged. Hosted unarmed guard campaign [47470504657](https://github.com/techrote/cybersand/actions/runs/47470504657) at `8062a6f24729cfcf134c3797b7da25c9d9a96e9e` passed 17 Wave, 30 shared and 16 PF guard tests and provider policy; admission returned unarmed and all build jobs skipped. The arming gate additionally checks current docs, protected material compatibility and both retrieval sets before any builds. The example request in tools/ci is not the live request; there is no arming action until exact-head guard checks and prepublication source checks are independently verified. After verification, copy the example to the exact branch-scoped request path, commit the request, and stop branch writes until the publication completes. Request sequence starts at 1. Authenticate the single-parent publication commit, four-path perimeter, LFS objects and manifest ledgers before any final gates.
 
 Do not count skips or predecessor checks as acceptance. Final full resulting-source gates, counterbalanced native owner-canvas timings, portable Windows evaluator and independent owner decision remain outstanding. No Ready promotion, retargeting, branch deletion or merge is authorized. Cumulative integration should adopt only the nine-file source delta plus relevant fixture/docs corrections, not the branch-specific publication infrastructure or stale runtime objects.

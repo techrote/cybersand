@@ -251,7 +251,7 @@ class ProfileTests(unittest.TestCase):
         self.assertIn("branches: [" + BRANCH + "]", workflow)
         self.assertIn('refs/heads/' + BRANCH + ':$GITHUB_SHA', workflow)
         self.assertIn('test "$(git rev-list --parents -n 1 HEAD)" = "$(git rev-parse HEAD) $GITHUB_SHA"', workflow)
-        self.assertIn("needs: [linux, windows-execution, native-wave]", workflow)
+        self.assertIn("needs: [linux, windows-execution, native-wave, matched-drainage]", workflow)
         self.assertIn("${{ needs.windows-build.outputs.artifact_attempt }}", workflow)
         self.assertIn("${{ needs.windows-execution.outputs.artifact_attempt }}", workflow)
         self.assertIn("${{ needs.linux.outputs.artifact_attempt }}", workflow)

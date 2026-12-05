@@ -72,10 +72,11 @@ jobs:
     outputs:
       armed: ${{ steps.gate.outputs.armed }}
     steps:
-      - name: Check out exact candidate source
+      - name: Check out exact candidate source and audited history
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: ${{ github.sha }}
+          fetch-depth: 0
           lfs: false
       - name: Validate request and exact branch lease before any runtime build
         id: gate
@@ -85,11 +86,26 @@ jobs:
           python3 tools/ci/test_lcb001_shared_contract_runtime_publication.py
           if test -f 'tools/ci/wave_fast_lip_publish_request.json'; then
             python3 tools/ci/wave_fast_lip_runtime_publication.py check-source --source-sha "$GITHUB_SHA"
+            git diff --check HEAD^ HEAD
+            timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/ci/check_docs.py
+            timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/material_catalogue/compatibility.py --check
+            mkdir -p build/wave-fast-lip-preflight
+            timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/docs/retrieval_eval.py --output build/wave-fast-lip-preflight/frozen.json
+            timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/docs/retrieval_eval.py --queries docs/reference/retrieval-questions-pf-renaissance.json --output build/wave-fast-lip-preflight/pf.json
             echo 'armed=true' >> "$GITHUB_OUTPUT"
           else
             echo 'armed=false' >> "$GITHUB_OUTPUT"
             echo 'No explicit Wave Fast lip #922 preflight publish request. Build and publication disabled.' >> "$GITHUB_STEP_SUMMARY"
           fi
+
+      - name: Retain prepublication retrieval evidence
+        if: always() && steps.gate.outputs.armed == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wave-fast-lip-prepublication-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/wave-fast-lip-preflight/
+          if-no-files-found: error
+          retention-days: 90
 
   native-pressure:
     name: native PF renaissance, LCB-002, LCB-001 pressure, parallel-heads and pair-table groups
@@ -179,6 +195,75 @@ jobs:
         with:
           name: wave-fast-lip-native-${{ matrix.mode }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: build/wave-fast-lip-native/
+          if-no-files-found: error
+          retention-days: 90
+
+  matched-drainage:
+    name: Matched drainage ${{ matrix.scene }}
+    needs: admission
+    if: needs.admission.outputs.armed == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        scene: [water-silly-adv2-canvas, deep, vessels]
+    steps:
+      - name: Check out exact source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+      - name: Build and execute matched complete native ticks
+        env:
+          SCENE: ${{ matrix.scene }}
+        run: |
+          set -euo pipefail
+          python3 tools/ci/wave_fast_lip_runtime_publication.py check-source --source-sha "$GITHUB_SHA"
+          out=build/wave-fast-lip-drainage
+          mkdir -p "$out"
+          git rev-parse HEAD HEAD^{tree} > "$out/source.txt"
+          g++-13 --version > "$out/compiler.txt"
+          lscpu > "$out/cpu.txt"
+          timeout "$(python3 tools/ci/execution_policy.py seconds native_compile_seconds)" \
+            g++-13 -std=c++20 -O3 -DNDEBUG -pthread -I native/include \
+            native/src/world.cpp native/src/material_rules.cpp native/src/scheduler_geometry.cpp \
+            native/src/settled_world_discovery.cpp native/bench/pf_renaissance_bench.cpp \
+            -o "$out/bench" 2>&1 | tee "$out/build.log"
+          sha256sum "$out/bench" native/bench/pf_renaissance_bench.cpp \
+            native/bench/data/pf_renaissance/water-silly-adv2-canvas.txt > "$out/sha256.txt"
+          # ABC/CBA twice: equal completed workloads, four independent processes per arm.
+          # No warmup ticks hidden from the physical-duration comparison.
+          i=0
+          for arm in A B C C B A A B C C B A; do
+            i=$((i+1))
+            prefix="$out/$(printf '%02d' "$i")-$arm"
+            case "$arm" in
+              A) opts=(variant=wavegame bcap=4096) ;;
+              B) opts=(variant=wavegame w.coast=256 w.substeps=3 ws.launch_speed=512 ws.launch_budget=1024 bcap=32768) ;;
+              C) opts=(variant=b2 pour=8 inertia=1 bcap=32768 facerel=0 gas=0 gascad=1 recheck=0) ;;
+            esac
+            frames=()
+            if test "$SCENE" = water-silly-adv2-canvas; then
+              mkdir -p "$prefix.frames"
+              frames=(framedir="$prefix.frames" frameevery=300)
+            fi
+            printf '%s\n' "$SCENE" "$arm" "${opts[@]}" > "$prefix.options.txt"
+            timeout "$(python3 tools/ci/execution_policy.py seconds native_suite_seconds)" \
+              /usr/bin/time -v "$out/bench" "$SCENE" workers=6 ticks=1200 warmup=0 verify=300 ledger=1 \
+              bodies=0 edits=0 camera=0 csv="$prefix.csv" "${opts[@]}" "${frames[@]}" \
+              2>&1 | tee "$prefix.log"
+            test "$(grep -c '^RESULT .*ticks=1200 ' "$prefix.log")" = 1
+            test "$(grep -c '^CHECK tick=' "$prefix.log")" = 4
+            test "$(wc -l < "$prefix.csv")" = 1201
+          done
+          test "$(find "$out" -maxdepth 1 -name '[0-9][0-9]-*.csv' | wc -l)" = 12
+      - name: Retain all matched raw process evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wave-fast-lip-drainage-${{ matrix.scene }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/wave-fast-lip-drainage/
           if-no-files-found: error
           retention-days: 90
 
@@ -413,7 +498,7 @@ jobs:
 
   publish:
     name: fast-forward the source branch with both validated runtimes
-    needs: [linux, windows-execution, native-wave]
+    needs: [linux, windows-execution, native-wave, matched-drainage]
     if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/preflight/wave-fast-lip-production-admission-001'
     runs-on: ubuntu-24.04
     timeout-minutes: 30

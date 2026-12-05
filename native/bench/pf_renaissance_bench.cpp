@@ -479,7 +479,11 @@ int main(int argc, char** argv) {
                   << " wall_s=" << wall << " stream=" << hex(stream.v)
                   << " final_hash=" << hex(world.physical_state_hash()) << '\n';
         if (a.num("ledger", 0) != 0) {
-            const auto l = world.ballistic_water_snapshot().ledger;
+            const auto flight = world.ballistic_water_snapshot();
+            const auto& l = flight.ledger;
+            std::cout << "RESOURCE capacity=" << flight.capacity << " live=" << flight.live
+                      << " peak=" << l.maximum_live << " in_flight=" << flight.in_flight_quantity
+                      << " resident_cell_bytes=" << world.resident_cell_bytes() << '\n';
             std::cout << "LEDGER launched=" << l.launched_parcels << " deposited=" << l.deposited_parcels
                       << " writes=" << l.deposit_writes << " column=" << l.column_deposits << " deferred=" << l.deferred_deposits
                       << " forced=" << l.forced_deposits << " refused=" << l.refused_launches << " entries=" << l.surface_entries
