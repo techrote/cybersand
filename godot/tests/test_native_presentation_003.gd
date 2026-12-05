@@ -121,6 +121,30 @@ func _worker(channels: int, with_baseline: bool) -> void:
 	check(retained_bytes == original_bytes and retained_rects == original_rects, "published arrays remain immutable")
 	check(candidate._acknowledged_render_snapshot_serial == 0, "compaction creates no ACK")
 	check(candidate._pending_render_full_refresh == with_baseline, "baseline identity preserved")
+	# Two more pressure cycles, exercising chronological overlap after the
+	# first rebuild and actual worker ACK admission (no live worker thread).
+	for index: int in range(510):
+		serial += 1
+		var rect := Rect2i(1,1,3,2) if index%2 == 0 else Rect2i(2,2,3,2)
+		var packet: Dictionary = _packet(serial,channels,false,rect,index+31)
+		candidate._append_native_render_packet(packet)
+		_apply(expected,packet.rectangles,packet.cells,channels)
+	check(candidate._render_pending_compactions == 3 and not candidate._pending_render_recovery_required,
+		"repeated pressure stays bounded and accepted")
+	actual.fill(0)
+	_apply(actual,candidate._pending_render_patch_rectangles,candidate._pending_render_patch_cells,channels)
+	check(actual == expected,"repeated compactions preserve ordered byte state")
+	var offered := CyberSimulationSnapshot.new()
+	offered.render_snapshot_serial = serial
+	candidate._published_snapshot = offered
+	candidate.acknowledge_render_snapshot(serial+1)
+	check(candidate._acknowledged_render_snapshot_serial == 0,"future ACK refuses")
+	candidate.acknowledge_render_snapshot(serial-2)
+	candidate.acknowledge_render_snapshot(serial-3)
+	check(candidate._acknowledged_render_snapshot_serial == serial-2,"stale ACK does not retreat")
+	check(not candidate._pending_render_patch_cells.is_empty(),"partial ACK has not retired latest bytes")
+	candidate.acknowledge_render_snapshot(serial)
+	check(candidate._acknowledged_render_snapshot_serial == serial,"latest ACK admitted")
 	candidate._clear_pending_render_patches()
 	check(candidate._pending_render_patch_cells.is_empty() and candidate._pending_render_patch_rectangles.is_empty(), "existing retirement clears journal")
 

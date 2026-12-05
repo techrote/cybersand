@@ -304,13 +304,24 @@ func sync_view() -> void:
 	_content = host.call("view_content_rect")
 	if not _content.has_area() or _view_size.x <= 0.0 or _view_size.y <= 0.0: return
 	var geometry_started: int = Time.get_ticks_usec()
-	_set_geometry(_clip,"position",_content.position)
-	_set_geometry(_clip,"size",_content.size)
-	for id: String in REAR_IDS:
-		var drawable: TextureRect = _drawables[id]
-		_set_geometry(drawable,"position",_logical_for_layer(Vector2.ZERO,id)/_view_size*_content.size)
-		_set_geometry(drawable,"size",Vector2(extent)/_view_size*_content.size)
-		_set_geometry(_atmospheres[id],"scale",drawable.size/Vector2(extent))
+	if _skip_equal_geometry:
+		_set_geometry(_clip,"position",_content.position)
+		_set_geometry(_clip,"size",_content.size)
+		for id: String in REAR_IDS:
+			var drawable: TextureRect = _drawables[id]
+			_set_geometry(drawable,"position",_logical_for_layer(Vector2.ZERO,id)/_view_size*_content.size)
+			_set_geometry(drawable,"size",Vector2(extent)/_view_size*_content.size)
+			_set_geometry(_atmospheres[id],"scale",drawable.size/Vector2(extent))
+	else:
+		# Retain the original direct property path as the timing control.
+		_clip.position = _content.position
+		_clip.size = _content.size
+		for id: String in REAR_IDS:
+			var drawable: TextureRect = _drawables[id]
+			drawable.position = _logical_for_layer(Vector2.ZERO,id)/_view_size*_content.size
+			drawable.size = Vector2(extent)/_view_size*_content.size
+			_atmospheres[id].scale = drawable.size/Vector2(extent)
+		_geometry_writes += 11
 	_geometry_sync_usec += Time.get_ticks_usec()-geometry_started
 	var actor_bounds: Array[Rect2] = []
 	if _optics.actor_reveal_active(): actor_bounds = _presented_actor_bounds()
