@@ -23,8 +23,10 @@ static func refuse(reason: String) -> Dictionary:
 
 static func _valid_options(p: Dictionary) -> bool:
 	return Shapes._valid_native_material_id(int(p.get("secondary",-1))) \
-		and int(p.get("scale",0)) in range(1,65) and int(p.get("seed",-1)) in range(0,1000001) \
-		and absi(int(p.get("bend",129))) <= 128 and int(p.get("specimen",-1)) in range(GALLERY.size())
+		and int(p.get("scale",0))>=1 and int(p.get("scale",0))<=64 \
+		and int(p.get("seed",-1))>=0 and int(p.get("seed",-1))<=1000000 \
+		and absi(int(p.get("bend",129)))<=128 \
+		and int(p.get("specimen",-1))>=0 and int(p.get("specimen",-1))<GALLERY.size()
 
 static func _noise(x: int,y: int,seed: int) -> int:
 	# Stable bounded integer hash, independent of global RNG and draw order.
@@ -163,7 +165,7 @@ static func _path(tool: String,a: Vector2i,b: Vector2i,radius: int,material: int
 static func _stamp(tool: String,area: Rect2i,clip: Dictionary,p: Dictionary,limit: int) -> Dictionary:
 	var size: Vector2i = clip.get("size",Vector2i.ZERO)
 	var ids: PackedInt32Array = clip.get("materials",PackedInt32Array())
-	if size.x<=0 or size.y<=0 or size.get_area()!=ids.size() or area.get_area()>limit:
+	if size.x<=0 or size.y<=0 or size.x*size.y!=ids.size() or area.get_area()>limit:
 		return refuse("Copy a complete bounded native selection before transforming.")
 	var cells := PackedInt32Array()
 	cells.resize(area.get_area()*3)

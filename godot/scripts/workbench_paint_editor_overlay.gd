@@ -32,6 +32,7 @@ var _stroke_bounds_only: bool = false
 var _procedural_key: Array = []
 var _procedural_clip: Dictionary = {}
 var _procedural_plan: Dictionary = {}
+var _procedural_spans: Array[Dictionary] = []
 
 
 func _ready() -> void:
@@ -53,6 +54,7 @@ func invalidate() -> void:
 	_procedural_key.clear()
 	_procedural_clip={}
 	_procedural_plan={}
+	_procedural_spans.clear()
 	_clipboard = {}
 	_reset_stroke()
 	queue_redraw()
@@ -290,22 +292,26 @@ func _draw_procedural(tool: String,to: Vector2i,radius: int,edge: Color) -> void
 		_procedural_key=key
 		_procedural_clip=clip
 		_procedural_plan=Procedural.plan(tool,from,to,radius,int(editor.material_id),_extent,p,clip,selection,MAX_PREVIEW_CELLS)
+		_procedural_spans.clear()
+		if _procedural_plan.get("accepted",false):
+			var cells: PackedInt32Array = _procedural_plan.cells
+			var i: int = 0
+			while i<cells.size():
+				var start: int = cells[i]
+				var y: int = cells[i+1]
+				var material: int = cells[i+2]
+				var finish: int = start+1
+				i+=3
+				while i<cells.size() and cells[i]==finish and cells[i+1]==y and cells[i+2]==material:
+					finish+=1
+					i+=3
+				_procedural_spans.append({"region":Rect2i(start,y,finish-start,1),"material":material})
 	if not _procedural_plan.get("accepted",false):
 		_draw_region(region,Color.TRANSPARENT,Color(1.0,0.35,0.3,0.95))
 		_note(to,"preview refused")
 		return
-	var cells: PackedInt32Array = _procedural_plan.cells
-	var i: int = 0
-	while i<cells.size():
-		var start: int = cells[i]
-		var y: int = cells[i+1]
-		var material: int = cells[i+2]
-		var end: int = start+1
-		i+=3
-		while i<cells.size() and cells[i]==end and cells[i+1]==y and cells[i+2]==material:
-			end+=1
-			i+=3
-		_draw_region(Rect2i(start,y,end-start,1),_material_tint(material))
+	for span: Dictionary in _procedural_spans:
+		_draw_region(span.region,_material_tint(int(span.material)))
 	_draw_region(region,Color.TRANSPARENT,edge)
 	_note(to,"%d cells" % int(_procedural_plan.count))
 

@@ -31,12 +31,15 @@ for script in \
     scripts/workbench_paint_editor_executor.gd \
     scripts/simulation_worker.gd \
     scripts/workbench_paint_editor_shapes.gd \
+    scripts/workbench_paint_procedural.gd \
     scripts/workbench_paint_editor_controller.gd \
     scripts/workbench_paint_editor_overlay.gd \
     scripts/main.gd \
     tests/test_paint_editor_native.gd \
     tests/test_paint_editor_shapes.gd \
-    tests/bench_native_creative_authoring.gd; do
+    tests/bench_native_creative_authoring.gd \
+    tests/bench_native_authoring_hotpath_004.gd \
+    tests/test_creative_procedural_gallery.gd; do
     run_check "$(basename "$script" .gd)" --script "res://$script" --check-only
 done
 printf 'NATIVE_CREATIVE_SCRIPT_COMPILE_PASS %s\n' "$(git rev-parse HEAD)" | tee "$output/receipt.txt"
