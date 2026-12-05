@@ -10,7 +10,11 @@ const Boundary = preload("res://scripts/workbench_salva_boundary.gd")
 # -1 = automatic (4). On a settled Sand bank no radius-5 particle entered the
 # Sand with 4- or 8-cell blocks (exact terrain: 117 of 720 samples did); 8-cell
 # blocks pinned part of an Oil layer under Water, 4-cell blocks did not.
-const BOUNDARY_BLOCKS := [-1, 0, 2, 4, 8, 16]
+const BOUNDARY_BLOCKS := [-1, 0, 1, 2, 4, 8, 16]
+var _boundary_request := -1
+var _boundary_revision := -1
+var _boundary_available := false
+var _relocation_pending := {}
 const BOUNDARY_TILE_BUDGET := 64
 var boundary_block := -1
 # Trim each solid block's top to its first solid row (cell-accurate floors).
@@ -30,7 +34,7 @@ var _last_coupling_serial := 0
 # native Water is then not absorbed again until a particle faster than
 # wake_speed comes within one tile, after which contact absorption pulls the
 # pool back into particles locally.
-var settle_enabled := true
+var settle_enabled := false # Requires a confirmed retirement/deposit journal.
 var settle_speed := 20.0
 var wake_speed := 60.0
 var settle_ticks := 180
@@ -352,7 +356,8 @@ func before_step(snapshot: CyberSimulationSnapshot, single_step: bool) -> Dictio
 		return {"accepted": false, "reason": "salva_native_generation"}
 	if not host._workbench_terrain_installed(snapshot):
 		return {"accepted": false, "reason": "salva_terrain_pending"}
-	if block_size() > 0 and not boundary.ready():
+	if block_size() > 0 and (not boundary.ready() or not _boundary_available \
+			or (block_size() == 1 and _boundary_revision != snapshot.hard_surface_revision)):
 		return {"accepted": false, "reason": "salva_boundary_pending"}
 	_join_bodies_to_boundary_layer()
 	if host.physical_actor_session == null and not single_step and snapshot.tick_index <= _last_native_tick:
@@ -419,7 +424,7 @@ func hybrid_enable() -> Dictionary:
 	if block_size() > 0:
 		service.collision_layer = Boundary.FLUID_LAYER
 		service.collision_mask = Boundary.FLUID_MASK
-		service.admission_blocker = boundary.blocks
+		service.admission_blocker = _boundary_blocks
 	var bound: Dictionary = service.bind(parent, host.rapier_bridge,
 		_bound_native_generation, host.world_extent, RADIUS, "native_transfer")
 	if not bound.get("accepted", false): return bound
@@ -506,7 +511,7 @@ func oil_snapshot() -> Dictionary:
 # --- Coarse liquid boundary -------------------------------------------------
 func _bind_boundary() -> void:
 	var mask := Boundary.FLUID_MASK if block_size() > 0 else 0
-	var blocker := boundary.blocks if block_size() > 0 else Callable()
+	var blocker := _boundary_blocks if block_size() > 0 else Callable()
 	for population: RefCounted in _populations():
 		population.set_collision_groups(Boundary.FLUID_LAYER, mask)
 		population.admission_blocker = blocker
@@ -515,22 +520,49 @@ func _bind_boundary() -> void:
 		return
 	boundary.bind(host.rapier_bridge.physics_space())
 	boundary.columns = maxi(1, host.world_extent.x / Boundary.CHUNK)
-	host.simulation_worker.set_fluid_boundary(block_size(), BOUNDARY_TILE_BUDGET, boundary_trim)
+	boundary.rows = maxi(1, host.world_extent.y / Boundary.CHUNK)
+	_boundary_request = host.simulation_worker.set_fluid_boundary(block_size(), BOUNDARY_TILE_BUDGET, boundary_trim)
 
 func _pump_boundary() -> void:
 	if host == null or not boundary.is_bound() or host.latest_snapshot == null: return
-	var packet: PackedInt32Array = host.latest_snapshot.fluid_boundary_chunk_rectangles
-	if not packet.is_empty(): boundary.queue(packet)
-	# The first install is complete before Salva may step; later sand and terrain
-	# changes stream in a bounded number of chunks per frame.
-	boundary.process(4096 if not boundary.installed_once else 64, 0 if not boundary.installed_once else 2000)
+	var snapshot: CyberSimulationSnapshot = host.latest_snapshot
+	var identity: Dictionary = snapshot.fluid_boundary_identity
+	if int(identity.get("request",-1)) != _boundary_request or int(identity.get("mode",-1)) != block_size() \
+			or int(identity.get("generation",-1)) != _bound_native_generation:
+		return
+	var packet: PackedInt32Array = snapshot.fluid_boundary_chunk_rectangles
+	_boundary_available = bool(identity.get("available",false)) and not packet.is_empty()
+	if not _boundary_available: return
+	if not boundary.queue(packet):
+		_boundary_available = false
+		return
+	# Cold and subsequent installs are budgeted. Salva will not step or admit
+	# liquid until the actual changed-chunk roster has finished.
+	boundary.process(64, 2000)
+	# Each owner gets its own pending additions. Successful Water relocation
+	# must not be replayed merely because Oil or journaled Water was busy.
 	if not boundary.added.is_empty():
-		# A population that cannot mutate now (a retirement awaiting its step)
-		# keeps the rectangles until the next frame.
-		var deferred := false
 		for population: RefCounted in _populations():
-			if population.displace_out_of(boundary.added) < 0: deferred = true
-		if not deferred or boundary.added.size() > 2048: boundary.added.clear()
+			var key: int = population.get_instance_id()
+			var pending: Array[Rect2] = []
+			pending.assign(_relocation_pending.get(key,[]))
+			pending.append_array(boundary.added)
+			_relocation_pending[key] = pending
+		boundary.added.clear()
+	if boundary.ready():
+		for population: RefCounted in _populations():
+			var key: int = population.get_instance_id()
+			if not _relocation_pending.has(key): continue
+			var pending: Array[Rect2] = []
+			pending.assign(_relocation_pending[key])
+			if population.displace_out_of(pending) >= 0: _relocation_pending.erase(key)
+	if boundary.ready(): _boundary_revision = int(identity.get("revision",-1))
+
+func _boundary_blocks(point: Vector2, radius: float) -> bool:
+	if not _boundary_available or not boundary.ready(): return true
+	if block_size() == 1 and host.latest_snapshot != null \
+			and _boundary_revision != host.latest_snapshot.hard_surface_revision: return true
+	return boundary.blocks(point,radius)
 
 func _populations() -> Array[RefCounted]:
 	var result: Array[RefCounted] = []
@@ -553,6 +585,10 @@ func _reset_coupling() -> void:
 		_last_coupling_serial = int(host.latest_snapshot.salva_coupling.get("serial", 0))
 
 func _close_boundary() -> void:
+	_boundary_request = -1
+	_boundary_revision = -1
+	_boundary_available = false
+	_relocation_pending.clear()
 	boundary.clear()
 	if host != null and host.simulation_worker != null: host.simulation_worker.set_fluid_boundary(0)
 
@@ -572,21 +608,40 @@ func block_size() -> int:
 
 func set_boundary_block(block: int) -> Dictionary:
 	if not block in BOUNDARY_BLOCKS: return _receipt(false, "Unsupported boundary block size.")
+	var next_block := 4 if block < 0 else block
+	if next_block == block_size():
+		boundary_block = block
+		return _receipt(true, "Salva boundary unchanged.")
+	if selected and (not _handoff.is_empty() or host.workbench_salva.has_owned_liquid() or _oil_owned() or _hybrid_owns_quantity()):
+		return _receipt(false, "Clear external liquid and return transferred Water before changing boundary quality.")
+	if not _absorb_water.is_empty() or not _absorb_oil.is_empty() or not _retire_water.is_empty() or not _retire_oil.is_empty():
+		return _receipt(false, "Pending experimental cell exchange; reset the World explicitly before changing boundary quality.")
+	_calm_count = 0
+	_set_calm(false)
 	boundary_block = block
 	if selected and not _rebind_needed and host.workbench_salva.is_enabled():
 		_close_boundary()
 		_bind_boundary()
-	return _receipt(true, "Salva boundary: %s." % ("exact terrain" if block_size() == 0 else "%d-cell blocks with packed powders" % block_size()))
+	var label := "exact terrain" if block_size() == 0 else ("adaptive exact hard cells / packed powder" if block_size() == 1 else "%d-cell blocks with packed powders" % block_size())
+	return _receipt(true, "Salva boundary: %s." % label)
 
 func boundary_telemetry() -> Dictionary:
 	var result := boundary.telemetry()
 	result["block"] = block_size()
-	if host != null and host.latest_snapshot != null: result["native_ms"] = host.latest_snapshot.fluid_boundary_time_ms
+	result["ready"] = block_size() == 0 or (boundary.ready() and _boundary_available)
+	result["request"] = _boundary_request
+	result["installed_hard_revision"] = _boundary_revision
+	result["automatic_cell_coupling"] = coupling_enabled and block_size() != 1
+	result["pending_relocation_owners"] = _relocation_pending.size()
+	if host != null and host.latest_snapshot != null:
+		result["native_ms"] = host.latest_snapshot.fluid_boundary_time_ms
+		if block_size() == 1 and _boundary_revision != host.latest_snapshot.hard_surface_revision:
+			result["ready"] = false
 	return result
 
 # --- Cell coupling --------------------------------------------------------
 func _post_coupling() -> void:
-	if not coupling_enabled or host == null or host.simulation_worker == null: return
+	if block_size() == 1 or not coupling_enabled or host == null or host.simulation_worker == null: return
 	var water: RefCounted = host.workbench_salva
 	var water_points: PackedVector2Array = water.snapshot_positions() if water.has_method("snapshot_positions") else PackedVector2Array()
 	var oil_points := PackedVector2Array()
@@ -608,7 +663,7 @@ func _post_coupling() -> void:
 # wet Sand still has to dry, so post an empty input once per native tick.
 var _drying_posted_tick := -1
 func _post_drying_only() -> void:
-	if (_wet_queue <= 0 and _pending_deposits.is_empty()) or not coupling_enabled or host == null or host.latest_snapshot == null or not selected: return
+	if block_size() == 1 or (_wet_queue <= 0 and _pending_deposits.is_empty()) or not coupling_enabled or host == null or host.latest_snapshot == null or not selected: return
 	if host.workbench_salva.has_owned_liquid() or (_oil_fluid != null and _oil_fluid.has_owned_liquid()): return
 	var tick: int = int(host.latest_snapshot.tick_index)
 	if tick == _drying_posted_tick: return
@@ -620,6 +675,9 @@ func _post_drying_only() -> void:
 # The posted parameters: the shared settings plus this tick's handoff data.
 func _coupling_params() -> Dictionary:
 	var params := coupling_params.duplicate()
+	# Intake checkpoint: no unjournaled quantity transfer. The next commit
+	# implements confirmed ownership before enabling additional domains.
+	for domain: String in ["absorb","lava","fire","ignite"]: params[domain] = false
 	if settle_enabled and not _settled.is_empty(): params["settled_tiles"] = _settled
 	if not _pending_deposits.is_empty():
 		params["deposit_water"] = _pending_deposits

@@ -72,6 +72,8 @@ var hard_surface_chunk_rectangles_valid: bool = false
 # Salva coarse liquid boundary, same chunk packet format; empty when unused.
 var fluid_boundary_chunk_rectangles: PackedInt32Array = PackedInt32Array()
 var fluid_boundary_time_ms: float = 0.0
+# Identity belongs to the cached packet, not to the enclosing snapshot.
+var fluid_boundary_identity: Dictionary = {}
 # Latest Salva cell-coupling result (serial increases once per application).
 var salva_coupling: Dictionary = {}
 

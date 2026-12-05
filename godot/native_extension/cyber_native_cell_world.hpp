@@ -22,7 +22,6 @@
 
 #include <algorithm>
 #include <array>
-#include <deque>
 #include <cstdint>
 #include <memory>
 #include <thread>
@@ -119,6 +118,10 @@ public:
     // rescans at most tile_budget tiles (all on a cold start), so moving
     // Sand updates within a bounded number of calls at a bounded cost.
     [[nodiscard]] PackedInt32Array get_fluid_boundary_chunk_rectangles(std::int64_t block, std::int64_t tile_budget, bool trim_tops = true) const;
+    [[nodiscard]] PackedInt32Array get_adaptive_fluid_boundary_chunk_rectangles(std::int64_t tile_budget, bool trim_tops, bool reset_cache) const {
+        if (reset_cache) fluid_boundary_world_ = nullptr;
+        return get_fluid_boundary_chunk_rectangles(1, tile_budget, trim_tops);
+    }
     [[nodiscard]] Dictionary diagnostic_fluid_boundary_stats() const;
     // Salva core cell coupling: wet/erode Sand, absorb native Water/Oil,
     // quench Lava and Fire, ignite particle Oil. Owner thread, between ticks.
@@ -376,6 +379,10 @@ private:
     mutable std::uint64_t hard_surface_last_invalidated_tiles_ = 0;
     mutable std::uint64_t hard_surface_last_changed_tiles_ = 0;
     mutable std::vector<std::vector<std::uint64_t>> fluid_boundary_masks_;
+    // Exact hard-only rows from the last adaptive scan, tile-major. Independent
+    // of the packed-powder union so edits hidden by powder are still observed.
+    mutable std::vector<std::uint64_t> fluid_boundary_hard_masks_;
+    mutable std::uint64_t fluid_boundary_priority_tiles_ = 0, fluid_boundary_hard_cache_hits_ = 0;
     mutable std::vector<std::vector<HardSurfaceRectangle>> fluid_boundary_rectangles_;
     // Per tile, from the same scan: bit 0 granular cells, bit 1 Water, Oil,
     // Lava or Fire cells. Salva coupling skips particles in tiles with neither.
@@ -383,10 +390,6 @@ private:
     // Per tile: scanned while its chunk slept (so it needs no rescan until the
     // chunk wakes or hard terrain changes).
     mutable std::vector<std::uint8_t> fluid_boundary_settled_;
-    // Salva wet Sand drying, per 64x64 tile (soaked grains keep sinking, so
-    // cell positions go stale): the tick a tile last soaked a cell. A tile
-    // untouched for soaked_ticks turns its soaked (255) Sand damp (160); after
-    // damp_ticks more, dry (0). Particle Water rewets anything still touched.
     std::vector<std::uint64_t> salva_wet_tile_tick_;
     std::vector<std::uint8_t> salva_wet_tile_stage_;
     std::size_t salva_wet_cursor_ = 0;
