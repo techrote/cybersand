@@ -19,7 +19,7 @@ func navigation_button(node: Node, label: String) -> BaseButton:
 
 
 func navigation_metadata() -> Dictionary:
-	return {"feature_present":has_meta("cybersand_feature"),"feature":get_meta("cybersand_feature",null),
+	return {"feature_present":has_meta("cybersand_feature"),"feature":get_meta("cybersand_feature","") as String,
 		"recovery_present":has_meta("cybersand_playable_recovery"),
 		"recovery":get_meta("cybersand_playable_recovery",{}).duplicate(true)}
 
