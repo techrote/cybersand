@@ -1,0 +1,139 @@
+name: GEN-006 seven-area expedition actual qualification
+on:
+  push:
+    branches: [renaissance/gen006-world-continuity-002]
+    paths:
+      - '.github/workflows/gen006-expedition-qualification.yml'
+      - 'tools/ci/run_gen006_expedition_ci.py'
+      - 'tools/ci/run_persistent_area_ramcache_qualification.py'
+      - 'tools/ci/run_persistent_areas_qualification.py'
+      - 'godot/scripts/persistent_area*.gd'
+      - 'godot/tests/test_persistent_area*.gd'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gen006-expedition-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  GODOT_SILENCE_ROOT_WARNING: '1'
+  PYTHONUTF8: '1'
+  GIT_LFS_SKIP_SMUDGE: '1'
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  linux-expedition:
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/renaissance/gen006-world-continuity-002'
+    name: Linux graphical seven-area write and independent reopen
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+      - name: Record execution resources before dependencies
+        run: |
+          set -euo pipefail
+          mkdir -p build/gen006-expedition-resources
+          { date -u; df -Th . /dev/shm; df -i .; free -h; nproc; git --version; g++ --version; cat /sys/fs/cgroup/memory.max /sys/fs/cgroup/cpu.max || true; } | tee build/gen006-expedition-resources/start.txt
+          git rev-parse HEAD
+          python tools/ci/check_ci_provider_policy.py
+      - name: Materialize only pinned native and Rapier runtimes
+        run: |
+          python tools/ci/materialize_lfs.py --expected-source "$GITHUB_SHA" --include godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so --output build/gen006-expedition-resources/lfs.json
+          sudo apt-get update -qq
+          sudo apt-get install --no-install-recommends -y xvfb xauth libgl1-mesa-dri libglx-mesa0
+      - name: Verify source-matched retained runtime and pinned Godot
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --connect-timeout 60 --max-time 600 --output "$RUNNER_TEMP/godot.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+          python tools/ci/run_gen006_expedition_ci.py --archive "$RUNNER_TEMP/godot.zip" --engine-dir "$RUNNER_TEMP/gen006-engine" --receipt build/gen006-expedition-resources/runtime.json
+      - name: Execute explicit expedition campaign without promoting Draft
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          LP_NUM_THREADS: '2'
+        run: |
+          set -euo pipefail
+          xvfb-run -a -s '-screen 0 1920x1080x24' python tools/ci/run_persistent_area_ramcache_qualification.py --godot "$RUNNER_TEMP/gen006-engine/Godot_v4.7-stable_linux.x86_64" --project godot --evidence build/gen006-expedition-linux --include-expedition --expedition-only --require-clean-source
+      - name: Record final resources
+        if: always()
+        run: |
+          mkdir -p build/gen006-expedition-resources
+          { date -u; df -Th . /dev/shm; df -i .; free -h; git rev-parse HEAD; } | tee build/gen006-expedition-resources/end.txt
+      - name: Retain original profile bytes, logs, identity and timing receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: gen006-expedition-linux-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/gen006-expedition-linux/
+            build/gen006-expedition-resources/
+          if-no-files-found: error
+          retention-days: 90
+
+  windows-expedition:
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/renaissance/gen006-world-continuity-002'
+    name: Windows graphical seven-area write and independent reopen
+    runs-on: windows-2022
+    timeout-minutes: 85
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Record execution resources
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force build/gen006-expedition-resources | Out-Null
+          Get-Date -AsUTC -Format o | Out-File build/gen006-expedition-resources/start.txt
+          Get-CimInstance Win32_OperatingSystem | Select-Object TotalVisibleMemorySize,FreePhysicalMemory | Out-File -Append build/gen006-expedition-resources/start.txt
+          Get-CimInstance Win32_Processor | Select-Object Name,NumberOfLogicalProcessors | Out-File -Append build/gen006-expedition-resources/start.txt
+          Get-Volume | Select-Object DriveLetter,FileSystem,Size,SizeRemaining | Out-File -Append build/gen006-expedition-resources/start.txt
+          git rev-parse HEAD
+          python tools/ci/check_ci_provider_policy.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Materialize only pinned native, Rapier and reciprocal runtimes
+        run: |
+          python tools/ci/materialize_lfs.py --expected-source "$GITHUB_SHA" --include godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll --include godot/tools/gentek_reciprocal.exe --output build/gen006-expedition-resources/lfs.json
+      - name: Verify source-matched retained runtime and pinned Godot
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP 'godot.zip'
+          curl.exe --fail --location --retry 3 --connect-timeout 60 --max-time 600 --output $archive 'https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/ci/run_gen006_expedition_ci.py --archive $archive --engine-dir (Join-Path $env:RUNNER_TEMP 'gen006-engine') --receipt build/gen006-expedition-resources/runtime.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Execute explicit expedition campaign without promoting Draft
+        shell: pwsh
+        run: |
+          $engine = Join-Path $env:RUNNER_TEMP 'gen006-engine/Godot_v4.7-stable_win64.exe'
+          python tools/ci/run_persistent_area_ramcache_qualification.py --godot $engine --project godot --evidence build/gen006-expedition-windows --include-expedition --expedition-only --require-clean-source
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Record final resources
+        if: always()
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force build/gen006-expedition-resources | Out-Null
+          Get-Date -AsUTC -Format o | Out-File build/gen006-expedition-resources/end.txt
+          Get-Volume | Select-Object DriveLetter,FileSystem,Size,SizeRemaining | Out-File -Append build/gen006-expedition-resources/end.txt
+          Get-CimInstance Win32_OperatingSystem | Select-Object TotalVisibleMemorySize,FreePhysicalMemory | Out-File -Append build/gen006-expedition-resources/end.txt
+      - name: Retain original profile bytes, logs, identity and timing receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: gen006-expedition-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/gen006-expedition-windows/
+            build/gen006-expedition-resources/
+          if-no-files-found: error
+          retention-days: 90

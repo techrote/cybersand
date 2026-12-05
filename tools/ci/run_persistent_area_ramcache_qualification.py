@@ -114,6 +114,41 @@ class Campaign(donor.Campaign):
         if getattr(self.args, "include_expedition", False):
             self.expedition_workbench()
 
+    def execute_expedition_only(self) -> dict:
+        """Independent, explicitly scoped gate; never a legacy-suite pass."""
+        self.report.update(schema="gen006-expedition-qualification-v1",
+                           legacy_ramcache="not_requested", expedition={"status":"pending"},
+                           qualification_scope="expedition-only")
+        try:
+            self.run("import", [str(self.engine), "--headless", "--path", str(self.project),
+                                  "--editor", "--import", "--quit"], timeout=240)
+            if not self.record_custody("after-import"):
+                raise RuntimeError("Source or executed binary changed during import")
+            self.run("expedition-clock", self.command("test_persistent_area_clock.gd"),
+                     marker="GEN006_CLOCK", timeout=300)
+            self.run("expedition-prediction-ledger", self.command("test_persistent_area_cache.gd"),
+                     marker="GEN006_RAMCACHE_CACHE", timeout=300)
+            self.expedition_workbench()
+            if not self.record_custody("after-campaign"):
+                raise RuntimeError("Expedition source/runtime custody changed")
+            self.report.update(status="passed", completed=True, input_custody="passed")
+        except Exception as error:
+            self.report.update(status="failed", error=str(error))
+            if self.report["expedition"].get("status") != "passed":
+                self.report["expedition"] = {"status":"failed_or_incomplete", "error":str(error)}
+            print("FAIL", error, flush=True)
+        finally:
+            if not self.custody_checks or self.custody_checks[-1]["phase"] != "after-campaign":
+                self.record_custody("after-failure")
+            donor.write(self.output / "results.json", self.results)
+            # Hash original profile bytes as well as the JSON/log/framebuffer evidence.
+            self.report["files_sha256"] = {
+                p.relative_to(self.output).as_posix(): donor.sha(p)
+                for p in sorted(self.output.rglob("*")) if p.is_file()
+                and (p.suffix in {".json", ".log", ".png", ".cypm", ".cypa"} and p.name != "qualification.json")}
+            donor.write(self.output / "qualification.json", self.report)
+        return self.report
+
     def expedition_workbench(self) -> None:
         """Run seven-area native write/reopen in two independent processes."""
         folder = self.output / "world-continuity-expedition"
@@ -138,8 +173,29 @@ class Campaign(donor.Campaign):
                 raise RuntimeError("Expedition receipt differs from the measured native process")
             if mode == "reopen" and row["pid"] == proof["write"]["pid"]:
                 raise RuntimeError("Expedition reopen requires a distinct OS process")
+            operations = receipt.get("evidence", {}).get("metrics", {}).get("operation_records", [])
+            arrivals = [record for record in operations if record.get("kind") == "travel"
+                        and record.get("status") == "completed" and not record.get("cancel_requested")]
+            if not arrivals or set(str(record.get("target_area")) for record in arrivals) != set("abcdefg"):
+                raise RuntimeError("Expedition evidence lacks actual completed arrivals in every area")
+            profile_files = [{"name": p.name, "bytes": p.stat().st_size, "sha256": donor.sha(p)}
+                             for p in sorted((folder / "profile").iterdir()) if p.is_file()
+                             and p.suffix in {".cypm", ".cypa"}]
+            if not any(p["name"] == "current.cypm" for p in profile_files):
+                raise RuntimeError("No current durable expedition manifest")
+            predictions = receipt.get("evidence", {}).get("metrics", {}).get("prefetch_records", [])
             proof[mode] = {"pid": row["pid"], "assertions": row["completion"]["checks"],
                            "whole_process_peak_rss_bytes": row["os_peak_rss_bytes"],
+                           "whole_process_cpu_seconds": row["sampled_cpu_seconds"],
+                           "profile_disk_bytes": sum(p["bytes"] for p in profile_files),
+                           "profile_files": profile_files,
+                           "arrivals": {tier: statistics([record for record in arrivals if record.get("residency") == tier])
+                                        for tier in ("HOT", "WARM", "COLD")},
+                           "arrival_count": len(arrivals),
+                           "prefetch_hits": sum(bool(record.get("prefetch_hit")) for record in arrivals),
+                           "prediction_records": len(predictions),
+                           "prediction_outcomes": {outcome: sum(record.get("status") == outcome for record in predictions)
+                                                   for outcome in sorted({str(record.get("status")) for record in predictions})},
                            "receipt": str((folder / f"workbench-{mode}.json").relative_to(self.output))}
         self.report["expedition"] = {"status": "passed", "graphical": not self.args.headless, "runs": proof}
 
@@ -375,8 +431,13 @@ def main() -> int:
     parser.add_argument("--native-build-ledger", type=Path)
     parser.add_argument("--include-expedition", action="store_true",
                         help="Additionally qualify the opt-in seven-area write/reopen campaign")
+    parser.add_argument("--expedition-only", action="store_true",
+                        help="Run the isolated seven-area gate first, without claiming legacy-suite coverage")
     args = parser.parse_args()
-    report = Campaign(args).execute()
+    if args.expedition_only and not args.include_expedition:
+        parser.error("--expedition-only requires explicit --include-expedition")
+    campaign = Campaign(args)
+    report = campaign.execute_expedition_only() if args.expedition_only else campaign.execute()
     print(json.dumps({"status": report["status"], "evidence": str(args.evidence)}))
     return 0 if report["status"] == "passed" else 1
 
