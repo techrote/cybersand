@@ -1013,6 +1013,7 @@ World& World::operator=(World&&) noexcept = default;
 void World::enable_object_shard_mutation_watch(RectI64 bounds) {
     require_healthy();
     if (tick_in_progress_ || object_shard_mutations_ != nullptr ||
+        object_shard_mutation_watch_generation_ == std::numeric_limits<std::uint64_t>::max() ||
         bounds.width <= 0 || bounds.height <= 0 || bounds.width > 1024 || bounds.height > 1024 ||
         bounds.x < std::numeric_limits<std::int64_t>::min() + 1024 ||
         bounds.y < std::numeric_limits<std::int64_t>::min() + 1024 ||
@@ -1026,6 +1027,21 @@ void World::enable_object_shard_mutation_watch(RectI64 bounds) {
         for (auto x = bounds.x; x < bounds.x + bounds.width; ++x)
             journal->observe(x, y, stored_material(x, y));
     object_shard_mutations_ = std::move(journal);
+    ++object_shard_mutation_watch_generation_;
+}
+
+World::StoredMutationWitness World::stored_mutation_frontier() const noexcept {
+    if (!object_shard_mutations_ || object_shard_mutations_->exhausted()) return {};
+    return {object_shard_mutation_watch_generation_, object_shard_mutations_->incarnation(),
+        object_shard_mutations_->revision()};
+}
+
+World::StoredMutationWitness World::stored_mutation_witness(
+        std::int64_t x, std::int64_t y) const noexcept {
+    if (!object_shard_mutations_ || object_shard_mutations_->exhausted()) return {};
+    const auto revision = object_shard_mutations_->witness(x, y);
+    if (revision == 0) return {};
+    return {object_shard_mutation_watch_generation_, object_shard_mutations_->incarnation(), revision};
 }
 
 void World::initialize_settled_discovery() {
@@ -2023,6 +2039,15 @@ World::GranularContactAdmission World::granular_contact_admission_at(
 
 Material World::stored_material(std::int64_t x, std::int64_t y) const noexcept {
     return material_at(x, y);
+}
+
+World::StoredPayload World::stored_payload(std::int64_t x, std::int64_t y) const noexcept {
+    const auto target = address(x, y);
+    const auto* chunk = find_chunk(target.chunk);
+    if (chunk == nullptr) return {Material::Empty, 0, 0, config_.ambient_temperature};
+    const auto& cell = chunk->cells[target.index];
+    return {cell.material_value(), cell.state_a_value(), cell.state_b_value(),
+            chunk->temperatures == nullptr ? config_.ambient_temperature : (*chunk->temperatures)[target.index]};
 }
 
 std::uint16_t World::stored_state_a(std::int64_t x, std::int64_t y) const noexcept {
@@ -4477,6 +4502,8 @@ void World::begin_tick(TickStats& stats) {
 #endif
         prepare_pressure_tick();
     }
+    // PF renaissance B2: bulk Water transport from the just-prepared heads.
+    if (pressure_bulk_ != nullptr) advance_pressure_bulk(stats);
     // PF renaissance B2: bulk Water transport from the just-prepared heads.
     if (pressure_bulk_ != nullptr) advance_pressure_bulk(stats);
     // Bulk strip-parallel Water rounds; they may wake blocks for other materials.
