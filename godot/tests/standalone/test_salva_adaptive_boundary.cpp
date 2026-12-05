@@ -44,6 +44,28 @@ int main() {
     hard = {};
     for (int x = 0; x < 64; ++x) for (int y = 40 - (x % 17); y < 56; ++y) set(hard, x, y);
     report("irregular_roof", hard);
+    Rows transposed{};
+    for (int y = 0; y < 64; ++y) for (int x = 0; x < 64; ++x)
+        if (occupied(hard, x, y)) set(transposed, y, x);
+    assert(partition(transposed, true).size() < partition(transposed, false).size());
+    report("transposed_roof", transposed);
+    // A geometric adversary to four-cell snapping, not a Salva physical test.
+    // Two full-height hard walls occupy x=3 and x=6, leaving a two-cell gap.
+    Rows gap{}, coarse{};
+    for (int y = 0; y < 64; ++y) {
+        set(gap, 3, y); set(gap, 6, y);
+        for (int x = 0; x < 8; ++x) set(coarse, x, y);
+    }
+    const auto exact_gap = packed_mask(gap, powder, true);
+    assert(exact_gap == gap && !occupied(exact_gap, 4, 32) && !occupied(exact_gap, 5, 32));
+    assert(occupied(coarse, 4, 32) && occupied(coarse, 5, 32));
+    verify(exact_gap);
+    int false_solid = 0;
+    for (int y = 0; y < 64; ++y) for (int x = 0; x < 64; ++x)
+        if (occupied(coarse, x, y) && !occupied(gap, x, y)) ++false_solid;
+    assert(false_solid == 384);
+    std::cout << "two-cell gap: four-cell snapped false-solid cells=" << false_solid
+              << " adaptive false-solid cells=0\n";
     hard = {};
     for (int y = 0; y < 61; ++y) for (int dx = 0; dx < 3; ++dx) set(hard, y + dx, y);
     report("diagonal", hard);

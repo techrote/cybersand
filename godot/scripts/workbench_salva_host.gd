@@ -577,6 +577,10 @@ func set_boundary_block(block: int) -> Dictionary:
 		return _receipt(true, "Salva boundary unchanged.")
 	if selected and (not _handoff.is_empty() or host.workbench_salva.has_owned_liquid() or _oil_owned() or _hybrid_owns_quantity()):
 		return _receipt(false, "Clear external liquid and return transferred Water before changing boundary quality.")
+	if not _absorb_water.is_empty() or not _absorb_oil.is_empty() or not _retire_water.is_empty() or not _retire_oil.is_empty():
+		return _receipt(false, "Pending experimental cell exchange; reset the World explicitly before changing boundary quality.")
+	_calm_count = 0
+	_set_calm(false)
 	boundary_block = block
 	if selected and not _rebind_needed and host.workbench_salva.is_enabled():
 		_close_boundary()
@@ -591,14 +595,31 @@ func boundary_telemetry() -> Dictionary:
 	result["request"] = _boundary_request
 	result["installed_hard_revision"] = _boundary_revision
 	result["automatic_cell_coupling"] = coupling_enabled and block_size() != 1
-	if host != null and host.latest_snapshot != null: result["native_ms"] = host.latest_snapshot.fluid_boundary_time_ms
+	if host != null and host.latest_snapshot != null:
+		result["native_ms"] = host.latest_snapshot.fluid_boundary_time_ms
+		if block_size() == 1 and _boundary_revision != host.latest_snapshot.hard_surface_revision:
+			result["ready"] = false
 	return result
 
 # --- Cell coupling --------------------------------------------------------
 func _post_coupling() -> void:
 	# Unjournaled automatic chemistry/absorption is not qualified for the new geometry.
 	# The fixed-region conservative Hybrid Water service is unchanged.
-	if block_size() == 1 or not coupling_enabled or host == null or host.simulation_worker == null: return
+	if host == null or host.simulation_worker == null: return
+	if block_size() == 1:
+		# Preserve optional calm stepping without writing native cells.
+		if calm_steps_enabled and steps_per_tick() > 1:
+			var speed := 0.0
+			var samples := 0
+			var populations: Array[RefCounted] = [host.workbench_salva]
+			if _oil_fluid != null: populations.append(_oil_fluid)
+			for population: RefCounted in populations:
+				for velocity: Vector2 in population.velocities():
+					speed = maxf(speed,velocity.length()) if velocity.is_finite() else INF
+					samples += 1
+			_update_calm(speed if samples > 0 else INF)
+		return
+	if not coupling_enabled: return
 	var water: RefCounted = host.workbench_salva
 	var water_points: PackedVector2Array = water.snapshot_positions() if water.has_method("snapshot_positions") else PackedVector2Array()
 	var oil_points := PackedVector2Array()
@@ -616,7 +637,7 @@ func _post_coupling() -> void:
 	coupling_stats.posted += 1
 
 func _consume_coupling() -> void:
-	if host == null or host.latest_snapshot == null or not selected or _rebind_needed: return
+	if host == null or host.latest_snapshot == null or not selected or _rebind_needed or block_size() == 1: return
 	var result: Dictionary = host.latest_snapshot.salva_coupling
 	if result.is_empty() or int(result.get("serial", 0)) <= _last_coupling_serial: return
 	_last_coupling_serial = int(result.serial)

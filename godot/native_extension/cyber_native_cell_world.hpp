@@ -118,7 +118,8 @@ public:
     // rescans at most tile_budget tiles (all on a cold start), so moving
     // Sand updates within a bounded number of calls at a bounded cost.
     [[nodiscard]] PackedInt32Array get_fluid_boundary_chunk_rectangles(std::int64_t block, std::int64_t tile_budget, bool trim_tops = true) const;
-    [[nodiscard]] PackedInt32Array get_adaptive_fluid_boundary_chunk_rectangles(std::int64_t tile_budget, bool trim_tops) const {
+    [[nodiscard]] PackedInt32Array get_adaptive_fluid_boundary_chunk_rectangles(std::int64_t tile_budget, bool trim_tops, bool reset_cache) const {
+        if (reset_cache) fluid_boundary_world_ = nullptr;
         return get_fluid_boundary_chunk_rectangles(1, tile_budget, trim_tops);
     }
     [[nodiscard]] Dictionary diagnostic_fluid_boundary_stats() const;

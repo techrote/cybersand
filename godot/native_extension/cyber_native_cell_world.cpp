@@ -242,7 +242,7 @@ void CyberNativeCellWorld::_bind_methods() {
                          &CyberNativeCellWorld::get_fluid_boundary_chunk_rectangles);
     ClassDB::bind_method(D_METHOD("apply_salva_coupling", "water_points", "water_velocities", "oil_points", "oil_velocities", "radius", "params"),
                          &CyberNativeCellWorld::apply_salva_coupling);
-    ClassDB::bind_method(D_METHOD("get_adaptive_fluid_boundary_chunk_rectangles", "tile_budget", "trim_tops"),
+    ClassDB::bind_method(D_METHOD("get_adaptive_fluid_boundary_chunk_rectangles", "tile_budget", "trim_tops", "reset_cache"),
                          &CyberNativeCellWorld::get_adaptive_fluid_boundary_chunk_rectangles);
     ClassDB::bind_method(D_METHOD("diagnostic_fluid_boundary_stats"),
                          &CyberNativeCellWorld::diagnostic_fluid_boundary_stats);
