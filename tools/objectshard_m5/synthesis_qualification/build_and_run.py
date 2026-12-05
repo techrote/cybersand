@@ -46,6 +46,7 @@ from reduce_compact_cost_scopes import reduce_report as reduce_compact_cost_scop
 from reduce_native_population_4096 import reduce_report as reduce_native_population_4096, adverse_controls as native_population_4096_adverse
 from reduce_native_contact_support import reduce_report as reduce_native_contact_support, adverse_controls as native_contact_support_adverse
 from reduce_transition_queue import reduce_report as reduce_transition_queue, adverse as transition_queue_adverse
+from reduce_pending_native_motion import reduce_report as reduce_pending_motion, adverse_controls as pending_motion_adverse
 from reduce_cut_geometry_boundaries import reduce_report as reduce_cut_geometry_boundaries, adverse as cut_geometry_adverse
 from reduce_destruction_tools import reduce_report as reduce_destruction_tools, adverse as destruction_tools_adverse
 from reduce_native_authoring import reduce_report as reduce_native_authoring, adverse as native_authoring_adverse
@@ -485,6 +486,9 @@ def engine(args):
             elif marker=="M5_RENAISSANCE_NATIVE_CONTACT":
                 reduction=reduce_native_contact_support(report)
                 reduction["adverse_controls"]=native_contact_support_adverse(report)
+            elif marker=="M5_PENDING_NATIVE_MOTION_RESULT":
+                reduction=reduce_pending_motion(report)
+                reduction["adverse_controls"]=pending_motion_adverse(report)
             elif marker=="M5_RENAISSANCE_BATCH_RESULT":
                 reduction=reduce_transition_queue(report)
                 reduction["adverse_controls"]=transition_queue_adverse(report)
