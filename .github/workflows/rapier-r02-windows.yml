@@ -1,0 +1,303 @@
+name: R02 Rapier state semantics Windows
+
+on:
+  push:
+    branches:
+      - research/rapier-renaissance-r02-state-semantics
+    paths:
+      - '.github/workflows/rapier-r02-windows.yml'
+      - 'godot/tools/rapier_renaissance/**'
+      - 'tools/rapier_renaissance/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: rapier-r02-windows-${{ github.ref }}-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  GODOT_URL: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+  GODOT_RAPIER_036_COMMIT: 7bd25b62de20078419f059e6a157df5ded350902
+  CURRENT_RAPIER_SHA256: b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7
+  R02_SCENARIOS: rest,moving,dense,geometry,articulated
+
+jobs:
+  windows-state-semantics:
+    name: Windows current vs isolated v0.36.1 state semantics
+    runs-on: windows-2022
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out exact R02 source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          lfs: false
+
+      - name: Prepare Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+
+      - name: Validate research tooling
+        run: |
+          set -euo pipefail
+          python -m py_compile tools/rapier_renaissance/run_r02_state_semantics.py tools/rapier_renaissance/run_r02_cross_version.py
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          m=json.loads(Path("tools/rapier_renaissance/r02_matrix.json").read_text())
+          assert m["registration"]=="RAPIER-RENAISSANCE-R02"
+          assert len(m["micro_scenarios"])==6
+          print("R02 matrix OK")
+          PY
+
+      - name: Prepare pinned official Godot 4.7
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --connect-timeout 30 --max-time 600 --output "$RUNNER_TEMP/godot.zip" "$GODOT_URL"
+          python - <<'PY'
+          import os,sys
+          from pathlib import Path
+          sys.path.insert(0,"tools/ci")
+          from run_windows_godot_regressions import prepare_godot
+          binary,identity=prepare_godot(Path(os.environ["RUNNER_TEMP"])/"godot.zip")
+          print(identity)
+          with open(os.environ["GITHUB_ENV"],"a",encoding="utf-8") as out:
+              out.write("GODOT_BIN="+str(binary)+"\n")
+          Path("build/r02-windows").mkdir(parents=True,exist_ok=True)
+          Path("build/r02-windows/godot-identity.json").write_text(__import__("json").dumps(identity,indent=2)+"\n")
+          PY
+          "$RUNNER_TEMP/godot/Godot_v4.7-stable_win64_console.exe" --version
+
+      - name: Materialize exact selected Windows Rapier runtime
+        run: |
+          set -euo pipefail
+          python tools/ci/materialize_lfs.py \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll \
+            --expected-source "$GITHUB_SHA" \
+            --output build/r02-windows/lfs-acquisition
+          python - <<'PY'
+          import hashlib,os
+          from pathlib import Path
+          p=Path("godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll")
+          h=hashlib.sha256(p.read_bytes()).hexdigest()
+          expected=os.environ["CURRENT_RAPIER_SHA256"]
+          print("current Rapier SHA256",h)
+          assert h==expected,(h,expected)
+          PY
+
+      - name: Prepare minimal current-runtime project
+        run: |
+          set -euo pipefail
+          project="$RUNNER_TEMP/r02-current-windows"
+          mkdir -p "$project/addons" "$project/tools/rapier_renaissance" build/r02-windows/current
+          cp -a godot/addons/godot-rapier2d "$project/addons/"
+          cp godot/tools/rapier_renaissance/state_semantics_fixture.gd "$project/tools/rapier_renaissance/"
+          cat > "$project/project.godot" <<'EOF'
+          [application]
+          config/name="CyberSand R02 current Rapier Windows"
+          [physics]
+          2d/physics_engine="Rapier2D"
+          [rendering]
+          renderer/rendering_method="gl_compatibility"
+          renderer/rendering_method.mobile="gl_compatibility"
+          EOF
+          echo "CURRENT_PROJECT=$project" >> "$GITHUB_ENV"
+          set +e
+          "$GODOT_BIN" --headless --editor --path "$project" --import > build/r02-windows/current/import.log 2>&1
+          code=$?
+          set -e
+          echo "$code" > build/r02-windows/current/import.exit
+          cat build/r02-windows/current/import.log
+          grep -q 'PHYSICS ENGINE 2D: Rapier2D v0.35.2' build/r02-windows/current/import.log
+          test -f "$project/.godot/extension_list.cfg"
+          cp "$project/.godot/extension_list.cfg" build/r02-windows/current/extension-list.cfg
+          # Import completion and registered extension are the bootstrap authority;
+          # some Godot editor shutdown paths can report nonzero after completed import.
+          if [ "$code" -ne 0 ]; then echo "completed import returned $code; retaining as bootstrap note"; fi
+
+      - name: Execute current patched v0.35.2 suite
+        id: current
+        continue-on-error: true
+        run: |
+          set +e
+          python tools/rapier_renaissance/run_r02_state_semantics.py \
+            --godot "$GODOT_BIN" --project "$CURRENT_PROJECT" --suite --keep-going \
+            --scenarios "$R02_SCENARIOS" --out build/r02-windows/current \
+            > build/r02-windows/current/runner.log 2>&1
+          code=$?
+          set -e
+          cat build/r02-windows/current/runner.log
+          echo "exit=$code" >> "$GITHUB_OUTPUT"
+          exit "$code"
+
+      - name: Build isolated Godot Rapier v0.36.1
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.94.0 --profile minimal
+          src="$RUNNER_TEMP/godot-rapier-036-windows"
+          git init "$src"
+          git -C "$src" remote add origin https://github.com/appsinacup/godot-rapier-physics.git
+          git -C "$src" fetch --depth=1 origin "$GODOT_RAPIER_036_COMMIT"
+          git -C "$src" checkout --detach FETCH_HEAD
+          test "$(git -C "$src" rev-parse HEAD)" = "$GODOT_RAPIER_036_COMMIT"
+          export GDRUST_GODOT_BIN="$GODOT_BIN"
+          export CARGO_BUILD_JOBS=2
+          cargo +1.94.0 build --manifest-path "$src/Cargo.toml" --locked --release \
+            --features serde-serialize,parallel,register-docs,single-dim2,api-custom \
+            2>&1 | tee build/r02-windows/candidate-build.log
+          test -f "$src/target/release/godot_rapier.dll"
+          python - <<'PY'
+          import hashlib,os
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])/"godot-rapier-036-windows"/"target/release/godot_rapier.dll"
+          h=hashlib.sha256(p.read_bytes()).hexdigest()
+          Path("build/r02-windows/candidate-runtime.sha256").write_text(h+"  godot_rapier.dll\n")
+          print("candidate Rapier SHA256",h)
+          PY
+          echo "CANDIDATE_SOURCE=$src" >> "$GITHUB_ENV"
+
+      - name: Prepare minimal v0.36.1 candidate project
+        run: |
+          set -euo pipefail
+          project="$RUNNER_TEMP/r02-candidate-windows"
+          mkdir -p "$project/addons" "$project/tools/rapier_renaissance" build/r02-windows/candidate-default
+          cp -a "$CANDIDATE_SOURCE/bin2d/addons/godot-rapier2d" "$project/addons/"
+          mkdir -p "$project/addons/godot-rapier2d/bin/editor"
+          cp "$CANDIDATE_SOURCE/target/release/godot_rapier.dll" "$project/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll"
+          cp "$CANDIDATE_SOURCE/target/release/godot_rapier.dll" "$project/addons/godot-rapier2d/bin/editor/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll"
+          cp godot/tools/rapier_renaissance/state_semantics_fixture.gd "$project/tools/rapier_renaissance/"
+          cat > "$project/project.godot" <<'EOF'
+          [application]
+          config/name="CyberSand R02 candidate Rapier Windows"
+          [physics]
+          2d/physics_engine="Rapier2D"
+          [rendering]
+          renderer/rendering_method="gl_compatibility"
+          renderer/rendering_method.mobile="gl_compatibility"
+          EOF
+          echo "CANDIDATE_PROJECT=$project" >> "$GITHUB_ENV"
+          set +e
+          "$GODOT_BIN" --headless --editor --path "$project" --import > build/r02-windows/candidate-import.log 2>&1
+          code=$?
+          set -e
+          echo "$code" > build/r02-windows/candidate-import.exit
+          cat build/r02-windows/candidate-import.log
+          grep -q 'PHYSICS ENGINE 2D: Rapier2D v0.36.1' build/r02-windows/candidate-import.log
+          test -f "$project/.godot/extension_list.cfg"
+          cp "$project/.godot/extension_list.cfg" build/r02-windows/candidate-extension-list.cfg
+          if [ "$code" -ne 0 ]; then echo "completed candidate import returned $code; retaining as bootstrap note"; fi
+
+      - name: Execute v0.36.1 default worker suite
+        id: candidate_default
+        continue-on-error: true
+        run: |
+          set +e
+          python tools/rapier_renaissance/run_r02_state_semantics.py \
+            --godot "$GODOT_BIN" --project "$CANDIDATE_PROJECT" --suite --keep-going \
+            --scenarios "$R02_SCENARIOS" --out build/r02-windows/candidate-default \
+            > build/r02-windows/candidate-default/runner.log 2>&1
+          code=$?
+          set -e
+          cat build/r02-windows/candidate-default/runner.log
+          echo "exit=$code" >> "$GITHUB_OUTPUT"
+          exit "$code"
+
+      - name: Execute v0.36.1 Windows worker-count arms
+        id: candidate_workers
+        continue-on-error: true
+        run: |
+          set +e
+          overall=0
+          for workers in 1 4; do
+            mkdir -p "build/r02-windows/candidate-w${workers}"
+            python tools/rapier_renaissance/run_r02_state_semantics.py \
+              --godot "$GODOT_BIN" --project "$CANDIDATE_PROJECT" --suite --keep-going \
+              --scenarios "$R02_SCENARIOS" --rapier-threads "$workers" \
+              --out "build/r02-windows/candidate-w${workers}" \
+              > "build/r02-windows/candidate-w${workers}/runner.log" 2>&1
+            code=$?
+            echo "$code" > "build/r02-windows/candidate-w${workers}/runner.exit"
+            cat "build/r02-windows/candidate-w${workers}/runner.log"
+            if [ "$code" -ne 0 ]; then overall=1; fi
+          done
+          set -e
+          echo "exit=$overall" >> "$GITHUB_OUTPUT"
+          exit "$overall"
+
+      - name: Attempt current snapshots in v0.36.1
+        continue-on-error: true
+        run: |
+          python tools/rapier_renaissance/run_r02_cross_version.py \
+            --source-dir build/r02-windows/current \
+            --target-godot "$GODOT_BIN" --target-project "$CANDIDATE_PROJECT" \
+            --target-rapier-threads 1 --label "windows-0.35.2-patched-to-0.36.1" \
+            --out build/r02-windows/cross-035-to-036
+
+      - name: Attempt v0.36.1 snapshots in current runtime
+        continue-on-error: true
+        run: |
+          python tools/rapier_renaissance/run_r02_cross_version.py \
+            --source-dir build/r02-windows/candidate-default \
+            --target-godot "$GODOT_BIN" --target-project "$CURRENT_PROJECT" \
+            --label "windows-0.36.1-to-0.35.2-patched" \
+            --out build/r02-windows/cross-036-to-035
+
+      - name: Build Windows evidence ledger
+        if: always()
+        env:
+          CURRENT_SUITE_EXIT: ${{ steps.current.outputs.exit }}
+          CANDIDATE_DEFAULT_EXIT: ${{ steps.candidate_default.outputs.exit }}
+          CANDIDATE_WORKERS_EXIT: ${{ steps.candidate_workers.outputs.exit }}
+        run: |
+          python - <<'PY'
+          import hashlib,json,os,subprocess
+          from pathlib import Path
+          root=Path("build/r02-windows")
+          def sha(p):
+              h=hashlib.sha256()
+              with Path(p).open("rb") as f:
+                  for b in iter(lambda:f.read(1048576),b""):h.update(b)
+              return h.hexdigest()
+          def read(p):
+              p=Path(p);return json.loads(p.read_text()) if p.exists() else None
+          current_dll=Path("godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll")
+          candidate_sha=(root/"candidate-runtime.sha256").read_text().split()[0] if (root/"candidate-runtime.sha256").exists() else ""
+          ledger={
+            "schema":"cybersand-r02-windows-runtime-ledger-v1",
+            "source_commit":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
+            "source_tree":subprocess.check_output(["git","rev-parse","HEAD^{tree}"],text=True).strip(),
+            "godot_identity":read(root/"godot-identity.json"),
+            "current":{"godot_rapier":"0.35.2","rapier2d":"0.35.1","runtime_sha256":sha(current_dll),
+              "suite_exit":os.environ.get("CURRENT_SUITE_EXIT",""),"summary":read(root/"current/r02-suite-summary.json")},
+            "candidate":{"godot_rapier":"0.36.1","upstream_commit":os.environ["GODOT_RAPIER_036_COMMIT"],
+              "runtime_sha256":candidate_sha,"default_suite_exit":os.environ.get("CANDIDATE_DEFAULT_EXIT",""),
+              "worker_matrix_exit":os.environ.get("CANDIDATE_WORKERS_EXIT",""),
+              "default_summary":read(root/"candidate-default/r02-suite-summary.json"),
+              "w1_summary":read(root/"candidate-w1/r02-suite-summary.json"),
+              "w4_summary":read(root/"candidate-w4/r02-suite-summary.json")},
+            "cross_version":{"035_to_036":read(root/"cross-035-to-036/cross-version-summary.json"),
+              "036_to_035":read(root/"cross-036-to-035/cross-version-summary.json")},
+            "qualification":"research evidence only; no production migration or dependency replacement"}
+          (root/"runtime-ledger.json").write_text(json.dumps(ledger,indent=2,sort_keys=True)+"\n")
+          print(json.dumps({"current":ledger["current"]["suite_exit"],"candidate":ledger["candidate"]["default_suite_exit"],
+            "workers":ledger["candidate"]["worker_matrix_exit"],
+            "035_to_036":(ledger["cross_version"]["035_to_036"] or {}).get("counts"),
+            "036_to_035":(ledger["cross_version"]["036_to_035"] or {}).get("counts")},indent=2))
+          PY
+
+      - name: Retain complete Windows R02 evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rapier-r02-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/r02-windows/
+          if-no-files-found: error
+          retention-days: 90

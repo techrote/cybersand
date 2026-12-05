@@ -1,0 +1,161 @@
+{
+  "registration": "RAPIER-RENAISSANCE-R02",
+  "intake_main": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+  "disposition": "Research / Draft / HOLD",
+  "runtime_status": "NOT_EXECUTED_IN_CHAT",
+  "micro_scenarios": [
+    {
+      "id": "rest",
+      "purpose": "Save/restore after settling and sleeping eligibility.",
+      "warmup_steps": 240,
+      "horizon_steps": 180,
+      "comparisons": [
+        "uninterrupted",
+        "same-process snapshot",
+        "repeated snapshot",
+        "fresh-process snapshot",
+        "body projection"
+      ]
+    },
+    {
+      "id": "moving",
+      "purpose": "Save/restore with nonzero linear and angular velocity away from contact.",
+      "warmup_steps": 15,
+      "horizon_steps": 180,
+      "comparisons": [
+        "uninterrupted",
+        "snapshot",
+        "fresh process",
+        "body projection"
+      ]
+    },
+    {
+      "id": "dense",
+      "purpose": "Restore while a multi-body contact graph and warm starts are active.",
+      "warmup_steps": 35,
+      "horizon_steps": 180,
+      "comparisons": [
+        "uninterrupted",
+        "snapshot",
+        "repeated snapshot",
+        "body projection"
+      ]
+    },
+    {
+      "id": "geometry",
+      "purpose": "Resize an existing collider shape and capture before the next physics step.",
+      "warmup_steps": 30,
+      "horizon_steps": 180,
+      "comparisons": [
+        "same-topology StateManager shape state",
+        "body-only projection"
+      ],
+      "known_limit": "StateManager source explicitly does not smoothly support shape add/remove."
+    },
+    {
+      "id": "articulated",
+      "purpose": "Jointed bodies with live constraint impulses.",
+      "warmup_steps": 75,
+      "horizon_steps": 240,
+      "comparisons": [
+        "uninterrupted",
+        "snapshot",
+        "repeated snapshot",
+        "authored joint topology plus body projection"
+      ]
+    },
+    {
+      "id": "separation-ray",
+      "purpose": "Directly exercise Godot Rapier's custom persistent SeparationRay dispatcher before and after StateManager import.",
+      "warmup_steps": 120,
+      "horizon_steps": 60,
+      "comparisons": [
+        "uninterrupted",
+        "same-process StateManager restore",
+        "fresh-process StateManager restore",
+        "body projection"
+      ],
+      "expected_research_question": "Does the imported NarrowPhase lose separation-ray simulation contacts exactly as upstream world_import documents?"
+    }
+  ],
+  "cybersand_scenarios": [
+    {
+      "id": "cysd1-web-rapier",
+      "apparatus": "godot/scripts/web_rapier_probe.gd",
+      "status": "HISTORICAL_EXECUTED",
+      "contract": "Native payload exact; projected rigid body state numerical; sleep flag exact."
+    },
+    {
+      "id": "coupling-lockstep",
+      "apparatus": "godot/tests/test_coupling_lockstep.gd",
+      "status": "HISTORICAL_EXECUTED",
+      "contract": "Qualified same-host/native-worker/cross-host deterministic coupling fixture; not a save format."
+    },
+    {
+      "id": "persistent-area-cyps",
+      "apparatus": "native/include/cybersand/persistent_area_continuation.hpp",
+      "status": "HISTORICAL_EXECUTED",
+      "contract": "Native CYPS continuation only; refuses live transient body masks."
+    },
+    {
+      "id": "water-rigid-combined-checkpoint",
+      "apparatus": "Current source-matched Workbench/Water plus CyberRapierPhysicsBridge",
+      "status": "OWNER_OR_CI_REQUIRED",
+      "capture_boundary": "completed native tick + corresponding Rapier step/flush/publication; regenerate body mask before next native tick"
+    },
+    {
+      "id": "objectshard-m4-live-mechanical-projection",
+      "apparatus": "Draft PR #797 head eac25f8f8994ec4d2f52a35862a5ca18b6f1f275",
+      "status": "OWNER_OR_CI_REQUIRED_SEPARATE_BRANCH",
+      "control": "Existing authored fresh-process reopen remains unchanged."
+    },
+    {
+      "id": "separation-ray-state-manager",
+      "apparatus": "Godot Rapier current and candidate builds",
+      "status": "REQUIRED",
+      "reason": "world_import source documents loss of custom separation-ray query dispatcher after deserialization."
+    },
+    {
+      "id": "soft-body-2d-continuation",
+      "apparatus": "Prospective Godot Rapier v0.36.1 isolated build",
+      "status": "FUTURE_REQUIRED",
+      "reason": "Rapier issue #1038 demonstrates the class of live-vs-restored divergence in a 0.36-generation soft-body snapshot."
+    }
+  ],
+  "version_matrix": [
+    {
+      "name": "current",
+      "godot_rapier": "0.35.2",
+      "rapier2d": "0.35.1",
+      "enhanced_determinism": true,
+      "rapier_worker_override": false
+    },
+    {
+      "name": "prospective",
+      "godot_rapier": "0.36.1",
+      "rapier2d": "0.36.1",
+      "enhanced_determinism": true,
+      "rapier_worker_override": "GODOT_RAPIER_NUM_THREADS"
+    }
+  ],
+  "platform_matrix": [
+    "Windows x86_64 owner runtime",
+    "source-matched Linux/WSL x86_64"
+  ],
+  "rapier_worker_matrix_v036": [
+    1,
+    2,
+    4,
+    "default"
+  ],
+  "native_worker_matrix": [
+    1,
+    4
+  ],
+  "acceptance_classes": {
+    "same_build_state_manager": "bitwise body-state trace is a target, not assumed",
+    "same_build_projection": "numerical/mechanical acceptance",
+    "cross_version": "mechanical acceptance only",
+    "cross_platform": "bitwise only where exact source/runtime fixture qualifies it"
+  }
+}
