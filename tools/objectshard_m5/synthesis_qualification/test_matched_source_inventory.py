@@ -40,7 +40,7 @@ class MatchedSourceInventoryTests(unittest.TestCase):
     def test_historical_inventory_uses_its_committed_declaration(self):
         identity = self.identity()
         paths = self.git("ls-files", "--", *self.scopes).splitlines()
-        expected = {path: hashlib.sha256((self.root / path).read_bytes()).hexdigest() for path in paths}
+        expected = {path: hashlib.sha256((self.root / path).read_bytes().replace(b"\r\n", b"\n")).hexdigest() for path in paths}
         self.assertEqual(identity["inputs"], expected)
         self.assertNotIn("native/bench/probe.cpp", identity["inputs"])
         self.assertIn("native/bench", identity["dirty_and_untracked_guard_scopes"])
