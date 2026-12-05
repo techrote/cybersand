@@ -78,6 +78,11 @@ separate [graphical archive identity](combined-graphical-archive.json).
 
 ## Qualification and limitations
 
+The [Recovery003 R4 candidate](r4-candidate.md) preserves R3 product code and
+corrects the actual cold-cache package startup failure. Each extracted programme
+now has a checked editor import and receipt. The complete Linux analogue passed;
+actual Windows qualification remains a separate required gate.
+
 The [Recovery003 R3 candidate contract](r3-candidate.md) records the integrated
 navigation-retirement correction, actual-producer package verification and
 bounded alternate cover. It preserves the [R2 campaign FAIL](r2-hosted-disposition.json)

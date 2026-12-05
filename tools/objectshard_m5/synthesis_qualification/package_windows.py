@@ -110,6 +110,11 @@ def exercise_extracted_recovery(root, console_name, evidence, manifest):
     for name,marker,reader,adverse in population:
         label='extracted-'+name
         logfile=evidence/(label+'.log')
+        # Every preceding package cleanup removes .godot. Rebuild the real
+        # extension/class/import registry before this cold extracted process.
+        # An exit-zero script with unresolved native classes is still refused.
+        imported=checked(prefix+['--editor','--import','--quit'],
+                         evidence/(label+'-import.log'),timeout=600)
         process=checked(prefix+['--script','res://tests/test_object_shard_m5_'+name+'.gd',
             '--','--rapier-production-owned'],logfile,marker+' ',timeout=1200)
         terminal=(read_navigation(logfile) if name=='navigation_retirement' else
@@ -119,7 +124,7 @@ def exercise_extracted_recovery(root, console_name, evidence, manifest):
         reduction['adverse_controls']=adverse(terminal)
         campaign.require(reduction.get('ok') is True,'Independent extracted recovery reader failed: '+name)
         campaign.write(evidence/(label+'.independent.json'),reduction)
-        rows.append({'test':name,'process':process,'independent_reduction':reduction,
+        rows.append({'test':name,'import_process':imported,'process':process,'independent_reduction':reduction,
                      'raw_sha256':campaign.digest(logfile)})
         clean_generated_products(root,manifest['files_sha256'])
     return rows
