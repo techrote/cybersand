@@ -153,6 +153,16 @@ const WAVE_PRESETS := [
 		"workbench_wave_calm":128,"workbench_wave_stick":128}},
 	{"label":"Gameplay default","values":{},"gameplay":true},
 ]
+# Wave fast lip drain (2026-12-04): gameplay Wave plus a lip that drains like
+# PF bulk. Coast 256 lets bulk flow carry a half cell per face per round on
+# momentum; a third round per tick; throws leave at twice the head speed and
+# up to 1024 per tick (the native Workbench raises Ballistic capacity to 32768
+# for that). Owner canvas water-silly-adv2: upper tank 63k -> 8k cells left at
+# 20 s; about +45-75% tick cost, still below PF bulk.
+const FAST_LIP_DRAIN := {
+	"workbench_wave_coast":256,"workbench_wave_substeps":3,
+	"workbench_wave_spill_launch_speed":512,"workbench_wave_spill_launch_budget":1024,
+}
 const MAX_OVER_LEDGE := {
 	"workbench_wave_spill_sheet_rate":64,"workbench_wave_spill_coyote_ticks":4,
 	"workbench_wave_spill_draw":127,"workbench_wave_spill_draw_head":65535,
@@ -415,6 +425,8 @@ func _build_spill(tuning: Control, row_factory: Callable) -> void:
 	row.add_child(heading)
 	_max_over_ledge = _button(row,"Max over-ledge",_stage_max_over_ledge)
 	_max_over_ledge.tooltip_text = "Stage a falling sheet with outward spray and a brief crest overhang. Apply installs the bundle."
+	var fast := _button(row,"Fast lip drain",stage_fast_lip_drain)
+	fast.tooltip_text = "Stage gameplay Wave with a fast-draining lip: coast 256, 3 rounds per tick, throws at twice the head speed and up to 1024 per tick. Costs about half again per tick. Apply installs it."
 	var explanation := Label.new()
 	explanation.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	explanation.text = "Max over-ledge stages the spill controls below. Gameplay default stages both Wave and spill. Other Wave presets affect only Wave tuning."
@@ -462,6 +474,18 @@ func _build_spill(tuning: Control, row_factory: Callable) -> void:
 	_spill_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_spill_status.text = "Waterwall spill · awaiting native readback"
 	tuning.add_child(_spill_status)
+
+# Gameplay Wave and spill, then the fast lip drain values (Wave on).
+func stage_fast_lip_drain() -> void:
+	for index: int in WAVE_PRESETS.size():
+		if WAVE_PRESETS[index].get("gameplay",false): _select_wave_preset(index)
+	for key: String in FAST_LIP_DRAIN:
+		host.workbench_water_options[key] = int(FAST_LIP_DRAIN[key])
+		if _wave_fields.has(key): _wave_fields[key].set_value_no_signal(int(FAST_LIP_DRAIN[key]))
+		if _spill_fields.has(key): _spill_fields[key].set_value_no_signal(int(FAST_LIP_DRAIN[key]))
+	if not _option_on("workbench_wave_flow"): _wave.button_pressed = true
+	_fallback_message = "Fast lip drain staged (gameplay Wave). Apply solver / tuning to use it."
+	_wave_notice.text = _fallback_message
 
 func _stage_max_over_ledge() -> void:
 	_stage_spill_bundle(MAX_OVER_LEDGE)
