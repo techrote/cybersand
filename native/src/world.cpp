@@ -1898,7 +1898,7 @@ bool World::copy_stored_authoring_row(std::int64_t x, std::int64_t y,
     std::fill(bodies.begin(), bodies.end(), std::uint16_t{0});
     const auto& mask = *transient_obstacles_;
     if (mask.region.width <= 0 || mask.region.height <= 0 ||
-        mask.occupied_indices.empty() || y < mask.region.y) return true;
+        y < mask.region.y) return true;
     const auto local_y = static_cast<std::uint64_t>(y) -
                          static_cast<std::uint64_t>(mask.region.y);
     if (local_y >= static_cast<std::uint64_t>(mask.region.height)) return true;

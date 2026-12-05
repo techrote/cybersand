@@ -1,0 +1,254 @@
+name: NATIVE-AUTHORING-HOTPATH-004 exact-source research
+
+on:
+  push:
+    branches: [research/native-authoring-hotpath-004]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: authoring-hotpath-004-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  world-row:
+    name: Actual native World row oracle and matched read microbenchmark
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+      - name: Source identity and available execution resources
+        run: |
+          set -euo pipefail
+          mkdir -p build/hotpath-row
+          git rev-parse HEAD | tee build/hotpath-row/source-sha.txt
+          g++-13 --version | tee build/hotpath-row/compiler.txt
+          lscpu > build/hotpath-row/cpu.txt
+          df -h . /dev/shm > build/hotpath-row/storage.txt
+          free -h > build/hotpath-row/memory.txt
+      - name: Compile matching non-LTO O3 native World benchmark
+        run: |
+          set -euo pipefail
+          g++-13 -std=c++20 -O3 -DNDEBUG -Wall -Wextra -Wpedantic -Wconversion -Wshadow -pthread -I native/include \
+            native/src/world.cpp native/src/material_rules.cpp native/src/scheduler_geometry.cpp native/src/settled_world_discovery.cpp \
+            native/bench/authoring_row.cpp -o build/hotpath-row/authoring-row \
+            2>&1 | tee build/hotpath-row/build.log
+          sha256sum build/hotpath-row/authoring-row | tee build/hotpath-row/executable.sha256
+      - name: Execute exact native row oracle and four balanced comparisons
+        run: |
+          set -euo pipefail
+          build/hotpath-row/authoring-row | tee build/hotpath-row/results.log
+          python3 - <<'PY'
+          import json,pathlib
+          root=pathlib.Path("build/hotpath-row")
+          lines=(root/"results.log").read_text().splitlines()
+          assert len([x for x in lines if x.startswith("AUTHORING_ROW_ORACLE_PASS ")])==1
+          rows=[json.loads(x.removeprefix("AUTHORING_ROW_BENCH ")) for x in lines if x.startswith("AUTHORING_ROW_BENCH ")]
+          assert len(rows)==4 and all(len(r["scalar_samples"])==len(r["span_samples"])==6 for r in rows),rows
+          (root/"summary.json").write_text(json.dumps(rows,indent=2)+"\n")
+          PY
+      - name: Retain native microbenchmark and oracle results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: authoring-hotpath-004-world-${{ github.sha }}-${{ github.run_id }}
+          path: |
+            build/hotpath-row/*.txt
+            build/hotpath-row/*.sha256
+            build/hotpath-row/*.log
+            build/hotpath-row/*.json
+          retention-days: 90
+          if-no-files-found: warn
+  world-sanitized:
+    name: Native read differential under ASan and UBSan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+      - name: Sanitized actual World and row oracle
+        run: |
+          set -euo pipefail
+          mkdir -p build/hotpath-sanitized
+          git rev-parse HEAD | tee build/hotpath-sanitized/source-sha.txt
+          g++-13 -std=c++20 -O1 -g -pthread -fno-omit-frame-pointer -fsanitize=address,undefined -I native/include \
+            native/src/world.cpp native/src/material_rules.cpp native/src/scheduler_geometry.cpp native/src/settled_world_discovery.cpp \
+            native/bench/authoring_row.cpp -o build/hotpath-sanitized/authoring-row \
+            2>&1 | tee build/hotpath-sanitized/build.log
+          ASAN_OPTIONS=detect_leaks=1 UBSAN_OPTIONS=halt_on_error=1 \
+            build/hotpath-sanitized/authoring-row oracle-only 2>&1 | tee build/hotpath-sanitized/results.log
+          grep -q '^AUTHORING_ROW_ORACLE_PASS ' build/hotpath-sanitized/results.log
+      - name: Retain sanitizer logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: authoring-hotpath-004-sanitized-${{ github.sha }}-${{ github.run_id }}
+          path: |
+            build/hotpath-sanitized/*.txt
+            build/hotpath-sanitized/*.log
+          retention-days: 90
+          if-no-files-found: warn
+  linux-native:
+    name: Source-built GDExtension — matched native ABI and rendered A/B
+    if: github.repository == 'techrote/cybersand'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 140
+    env:
+      GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+      GODOT_URL: https://downloads.godotengine.org/?flavor=stable&platform=linux.64&slug=linux.x86_64.zip&version=4.7
+      GODOT_SHA256: 0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c
+      RAPIER_SHA256: 566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a
+      GODOT_SILENCE_ROOT_WARNING: '1'
+    steps:
+      - name: Checkout exact immutable experimental source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+      - name: Install actual Rapier and pin toolchain
+        run: |
+          set -euo pipefail
+          git lfs install --local
+          git lfs pull --include="godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so" --exclude=""
+          echo "$RAPIER_SHA256  godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so" | sha256sum --check --strict
+          python3 -m venv "$RUNNER_TEMP/scons"
+          "$RUNNER_TEMP/scons/bin/python" -m pip install --require-hashes -r tools/requirements-build.txt
+          "$RUNNER_TEMP/scons/bin/python" -c 'import SCons; assert SCons.__version__ == "4.10.1"'
+          mkdir -p "$RUNNER_TEMP/godot-cpp"
+          git -C "$RUNNER_TEMP/godot-cpp" init
+          git -C "$RUNNER_TEMP/godot-cpp" remote add origin https://github.com/godotengine/godot-cpp.git
+          timeout 15m git -C "$RUNNER_TEMP/godot-cpp" fetch --depth=1 origin "$GODOT_CPP_COMMIT"
+          git -C "$RUNNER_TEMP/godot-cpp" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/godot-cpp" rev-parse HEAD)" = "$GODOT_CPP_COMMIT"
+      - name: Compile the exact source-matched native Linux GDExtension
+        timeout-minutes: 55
+        env:
+          GODOT_CPP_ROOT: ${{ runner.temp }}/godot-cpp
+          SCONS_PYTHON: ${{ runner.temp }}/scons/bin/python
+          SCONS_JOBS: '2'
+          CYBERSAND_REAL_CXX: /usr/bin/g++-13
+          LINUX_CXX: /usr/bin/g++-13
+          CYBERSAND_NATIVE_OUTPUT: ${{ runner.temp }}/libcybersand_native.linux.x86_64.so
+        run: |
+          set -euo pipefail
+          mkdir -p build/authoring-hotpath-004
+          tools/build_pinned_godot_cpp.sh linux 2>&1 | tee build/authoring-hotpath-004/build-godot-cpp.log
+          tools/build_native_extension.sh 2>&1 | tee build/authoring-hotpath-004/build-cybersand.log
+          cp "$CYBERSAND_NATIVE_OUTPUT" godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so
+          file "$CYBERSAND_NATIVE_OUTPUT" | tee build/authoring-hotpath-004/native-type.txt
+          grep -q 'ELF 64-bit.*x86-64' build/authoring-hotpath-004/native-type.txt
+          sha256sum "$CYBERSAND_NATIVE_OUTPUT" | tee build/authoring-hotpath-004/native.sha256
+          git rev-parse HEAD | tee build/authoring-hotpath-004/source-sha.txt
+      - name: Install and import pinned Godot 4.7
+        timeout-minutes: 15
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --connect-timeout 60 --max-time 600 -o "$RUNNER_TEMP/godot.zip" "$GODOT_URL"
+          echo "$GODOT_SHA256  $RUNNER_TEMP/godot.zip" | sha256sum --check --strict
+          mkdir -p "$RUNNER_TEMP/godot"
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
+          GODOT_BIN="$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64"
+          chmod +x "$GODOT_BIN"
+          test "$("$GODOT_BIN" --version)" = "4.7.stable.official.5b4e0cb0f"
+          echo "GODOT_BIN=$GODOT_BIN" >> "$GITHUB_ENV"
+          bash tools/ci/check_native_creative_scripts.sh "$GODOT_BIN" build/authoring-hotpath-004/compile
+          bash tools/ci/prepare_linux_display.sh
+      - name: Compile direct native ABI benchmark
+        run: |
+          set -euo pipefail
+          timeout 120 "$GODOT_BIN" --headless --path godot --script res://tests/bench_native_authoring_hotpath_004.gd --check-only \
+            2>&1 | tee build/authoring-hotpath-004/abi-compile.log
+          if grep -Eq 'SCRIPT ERROR:|Parse Error:|Compile Error:' build/authoring-hotpath-004/abi-compile.log; then exit 1; fi
+      - name: Actual native ABI phase timings and exact source/dirty parity
+        timeout-minutes: 20
+        run: |
+          set -euo pipefail
+          index=0
+          for mode in 0 1 1 0 1 0 0 1; do
+            index=$((index+1))
+            export CYBERSAND_PAINT_HOTPATH_004="$mode"
+            export XDG_DATA_HOME="$PWD/build/authoring-hotpath-004/abi-user-$index"
+            mkdir -p "$XDG_DATA_HOME"
+            timeout 3m "$GODOT_BIN" --headless --path godot -s res://tests/bench_native_authoring_hotpath_004.gd \
+              2>&1 | tee "build/authoring-hotpath-004/abi-$index.log"
+          done
+          python3 tools/ci/summarize_native_authoring_hotpath_004.py build/authoring-hotpath-004 abi
+      - name: Real mounted native contracts on both source-matched variants
+        timeout-minutes: 25
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          CYBERSAND_PAINT_NATIVE_SLICES: '1'
+          CYBERSAND_PAINT_NATIVE_BURST: '0'
+          CYBERSAND_PAINT_CONTRACT_GATES: '1'
+        run: |
+          set -euo pipefail
+          for mode in 0 1; do
+            export CYBERSAND_PAINT_HOTPATH_004="$mode"
+            export XDG_DATA_HOME="$PWD/build/authoring-hotpath-004/contracts-user-$mode"
+            mkdir -p "$XDG_DATA_HOME"
+            xvfb-run -a -s '-screen 0 1600x1000x24 -nolisten tcp' \
+              timeout 10m "$GODOT_BIN" --rendering-method gl_compatibility --display-driver x11 --audio-driver Dummy \
+              --path godot -s res://tests/test_paint_editor_native.gd \
+              2>&1 | tee "build/authoring-hotpath-004/contracts-$mode.log"
+          done
+          python3 - <<'PY'
+          import json,pathlib
+          root=pathlib.Path("build/authoring-hotpath-004")
+          rows=[]
+          for mode in (0,1):
+              text=(root/f"contracts-{mode}.log").read_text(errors="replace")
+              assert "SCRIPT ERROR:" not in text
+              r=[json.loads(x.removeprefix("PAINT_EDITOR_NATIVE ")) for x in text.splitlines() if x.startswith("PAINT_EDITOR_NATIVE {")]
+              assert len(r)==1 and r[0]["failures"]==[] and r[0]["checks"]>=100 and r[0]["contract_gate_witnesses"]==2,r
+              rows.append(r[0])
+          assert rows[0]["witness_sha256"]==rows[1]["witness_sha256"],rows
+          print("HOTPATH_CONTRACT_PARITY",rows[0]["witness_sha256"])
+          PY
+      - name: Balanced real rendered Fill A/B — native burst fixed on both arms
+        timeout-minutes: 40
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          CYBERSAND_PAINT_NATIVE_SLICES: '1'
+          CYBERSAND_PAINT_NATIVE_BURST: '1'
+          CYBERSAND_PAINT_CONTRACT_GATES: '0'
+        run: |
+          set -euo pipefail
+          for scenario in 16k 65k 262k; do
+            index=0
+            for mode in 0 1 1 0 1 0 0 1; do
+              index=$((index+1))
+              export CYBERSAND_PAINT_HOTPATH_004="$mode"
+              export FILL_TOTAL_CASE="$scenario"
+              export XDG_DATA_HOME="$PWD/build/authoring-hotpath-004/user-$scenario-$index"
+              export FILL_TOTAL_CAPTURE_DIR="$PWD/build/authoring-hotpath-004/frames-$scenario-$index"
+              mkdir -p "$XDG_DATA_HOME"
+              log="build/authoring-hotpath-004/fill-$scenario-$index.log"
+              printf 'HOTPATH_EXACT_ARM %s\n' "$mode" | tee "$log"
+              xvfb-run -a -s '-screen 0 1600x1000x24 -nolisten tcp' \
+                timeout 5m "$GODOT_BIN" --rendering-method gl_compatibility --display-driver x11 --audio-driver Dummy \
+                --path godot -s res://tests/bench_native_creative_authoring.gd \
+                2>&1 | tee -a "$log"
+            done
+          done
+          python3 tools/ci/summarize_native_authoring_hotpath_004.py build/authoring-hotpath-004 application
+      - name: Retain source-build and A/B evidence, including failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: authoring-hotpath-004-application-${{ github.sha }}-${{ github.run_id }}
+          path: |
+            build/authoring-hotpath-004/*.log
+            build/authoring-hotpath-004/*.txt
+            build/authoring-hotpath-004/*.sha256
+            build/authoring-hotpath-004/*.json
+            build/authoring-hotpath-004/compile/
+            build/authoring-hotpath-004/frames-*/
+          retention-days: 90
+          if-no-files-found: warn
