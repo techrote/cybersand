@@ -4,7 +4,7 @@ status: Approved design
 document-kind: evidence
 scope: Owner-authorized PR 920 admission preparation; immutable protected-source transitions, source-backed documentation and prepublication evidence, without a completed merge claim
 canonical-for: []
-last-reviewed: 2026-12-04
+last-reviewed: 2026-12-05
 related-documents: [../architecture/pressure-optimization.md, ../reference/configuration-reference.md, ../operations/workbench-water-lab.md, 2026-12-03-pf-renaissance-001.md, 2026-12-04-pf-production-downstream-handover.md]
 ---
 
@@ -492,3 +492,149 @@ readback remain required even if native payload bytes are unchanged. Final Ready
 qualification must execute at the resulting stable source/tree. At this audit
 freeze, sequence 3 publication and final qualification are pending; their actual
 completion belongs in PR metadata.
+
+## Bounded host-observation fixture alignment before publication sequence 4
+
+Sequence 3 completed a genuine publication: build source
+`f88d6ed082ead1ce80aee93b8774e81ee6dc43a9`, publisher
+[47446784948](https://github.com/techrote/cybersand/actions/runs/47446784948),
+bot `4b5e472ffbd2ff2b42192c65b275e521ebd7d034`, tree
+`7a7638b4519b82f2ebcf8787381ab9b882ed1a9a`. Independent readback verified all
+116 native/1,418 build inputs, actual committed Linux and Windows payloads,
+all 20 materialized runtime objects, and the unchanged 27 protected paths/66
+reviewed transitions. Linux remained SHA-256
+`81eb495389652d8e8807c7fb9ab49b55be5197c2428a0c7fcfd5c52660f8e2a2`
+(5,748,112 bytes); Windows became
+`678130942c8f77abe605df22f8bc10fa3deedb212478480bf9d3dee561d16204`
+(7,020,032 bytes).
+
+Final head `51c27a4f65020171d0abd4495ea835ff221412a6` and actual synthetic
+checkout `73a6d7c46efe2879591dbb5225c28e2a9250e191` share that same tree.
+Its original Ready/synchronize Documentation run
+[47449060540](https://github.com/techrote/cybersand/actions/runs/47449060540),
+attempt 1, job
+[145445876509](https://github.com/techrote/cybersand/actions/runs/47449060540/job/145445876509)
+passed all 29 steps and 555 unit cases, including 239 material tests. All four
+original artifacts were downloaded, their digests verified and their declared
+source hashes matched to this exact checkout. The decoded original job log
+SHA-256 is `aaa5d05a3f0c3bfc03f1f65f6411e2c9fc6fac599d4ca6c7a7404413a2cccbf6`.
+These successes remain bound to source 51c27a4f; they do not qualify the next
+changed source. The later Draft-triggered Documentation run is a separate event.
+
+### Observed scope and uncertainty
+
+The long Linux 6 and Windows 16 jobs belonged to the earlier c9be78dc campaign,
+[47441583728](https://github.com/techrote/cybersand/actions/runs/47441583728):
+jobs `145424850295` and `145422898534`, actual checkout
+`3891d1ee2d4fcc6e86c27399b5e6c93c047265b0`, tree
+`cbbb4296ea0f210373cd77e6e187f3389d67d985`. Both exact shard plans assign
+`test_liquid_host_evidence`. Their active case could not be observed while they
+ran; requests for partial logs returned `404 BlobNotFound`. Assignment is not
+proof that this case caused either hosted delay. The source-51c27a4f GDExtension
+run `47449060727` instantiated no jobs and was cancelled at 23:58:44 UTC after
+the principal returned the PR to Draft. It is not an observed host-evidence
+fixture failure or successful qualification.
+
+Before the sequence 4 freeze, both earlier jobs completed. Their completed
+original logs now prove the exact `test_liquid_host_evidence` stale-capacity and
+native-only assertions, missing `native_input_binding` access at line 114, and
+registered 3,940-second case watchdog. On each OS import and the other 15 assigned
+cases passed; this was the sole failed assigned case. This completed evidence
+resolves the earlier active-case uncertainty without rewriting that observation.
+
+| Original evidence | Linux 6 | Windows 16 |
+|---|---|---|
+| Artifact | `15903270815` | `15903730570` |
+| Actual ZIP bytes | 1,295,564 | 434,708 |
+| ZIP SHA-256 | `4c491a29017c440ae46f094e6e22f5455bda91616f9c3cc82b8ef1a7eb9eda26` | `201f923a3de23a509f156766fccccd5cd5286a624ee528112f71d231e39c8b00` |
+| Failed case log SHA-256 | `07cb55afec067d3a2a0cd4f69433fa58afdff01a2d4524a2bdc0d3214049ff9e` | `753cc29d4445bb780b0b7f40301e53df89a42182d1feb63c3d9c0357a2ecd6ce` |
+| Full job log SHA-256 | `c4f3432e0c35450db712d81c7877cc3a0b4613032ae561a9ef8273ef365baa7e` | `eb585dcabefa7b2cccb0995cb3f733b1449a3c3abae151eacdafffb4865cf21d` |
+
+The publication specialist independently downloaded and verified both archives
+and all 17 original log hashes per OS. The native specialist separately verified
+Linux's complete population. The principal's [status checkpoint](https://github.com/techrote/cybersand/pull/920#issuecomment-7428012089)
+retains the correction and qualification disposition.
+
+Source review found two concrete fixture assumptions incompatible with the new
+publication family. Its complete manifest declares 1,099 Godot scripts. The
+unchanged production helper has `MAX_SCRIPT_INPUTS = 1024` and correctly returns
+`capacity_refused` with 1,024 bounded observations, while the old fixture demands
+`observed` and all 1,099 entries. Separately, the fixture loads the current Linux
+manifest as if it were the historical PUBPRES native-only family. The new
+manifest has `build_inputs` and no `native_input_binding`; the mutation loop can
+therefore dereference an absent dictionary before `finish()` and `quit()`.
+
+The fixture and production helper bytes are inherited unchanged from accepted
+main and donor 568159cf, but the candidate's expanded publication inventory
+exposes their incompatibility. No accepted-main runtime failure is inferred.
+A bounded 20-second local diagnostic reproduced three stale fixture assertion
+failures followed by invalid access to `native_input_binding` at original line
+114; its normal finish marker is absent. The original log SHA-256 is
+`9ef7952ba180f73fff9ded066231988162652c4f6c2e3ab06dceaba968462458`.
+The diagnostic launcher exit status was not retained, so no timeout exit code is
+claimed. This local reproduction does not identify the active hosted case.
+
+### Exact bounded correction
+
+Authenticated implementation commit `37e8e79a14db636cfc331443e687dda8c5de1305`, tree
+`fb8ebda55a9d56ade37cb10d0e700e7d9cb7b462`, precedes this audit. The change is confined to
+`godot/tests/test_liquid_host_evidence.gd` and the added immutable fixture
+`godot/tests/fixtures/liquid_host_native_only_manifest.json`. Production helper,
+native source, script-observation capacity, mapped-module/executed-script
+qualifications and Water behavior are unchanged.
+
+The new JSON exactly preserves accepted-main
+`7b991938a2b66e3d82e062873eac654eada02282`'s
+`godot/addons/cybersand_native/runtime-provenance.linux.json`: 44,618 bytes,
+SHA-256 `d042a3b60ff0b70d37ec27c3456eb499db0b2518738e23cbba2010d28ad2da4e`,
+kind `source-matched-pubpres-mainline-draft-runtime`, no `build_inputs`, and
+`pubpres-native-identical-input-reuse-v1` binding. It is a historical test input,
+not a claim that these prior runtime bytes qualify the candidate.
+
+The corrected fixture requires `capacity_refused` and exactly 1,024 actual
+observations when the declared script count exceeds the unchanged bound; every
+per-item declared/current-file hash check remains. It pins and validates the
+historical native-only JSON before parsing or mutation, so the current runtime
+manifest is no longer mistaken for that prior schema. The corrected GDScript
+SHA-256 is `18e230e58b280fb57f3ae71bfae7ec2c085a39680839694e0747c8a0d171ed82`.
+
+The complete corrected local fixture exited naturally with 1,084 assertions and
+zero failures; parse and process exit codes were both zero. The actual manifest
+had 1,099 declared scripts and all 1,024 bounded observations were checked. All
+eight native-only adverse mutations and the existing 1,024-positive/1,025-refusal
+controls executed. The corrected raw log SHA-256 is
+`c8133dd2f7677dd0fb022a6872e2dade31485616b3dab0df6887530f00a62a80`;
+the compact diagnostic receipt SHA-256 is
+`9547bfbd58fccaefd6e84be52157aa61bd8d0613e48209439f8d5a83cba82feb`.
+
+This diagnostic used Godot 4.7.2 stable `ed1daf0bf` with actual Linux native
+SHA-256 `81eb495389652d8e8807c7fb9ab49b55be5197c2428a0c7fcfd5c52660f8e2a2`
+and Rapier `566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a`.
+It does not replace pinned hosted 4.7 qualification on the later admitted source.
+
+All eight native-only binding mutations remain required, along with unknown or
+malformed input maps, invalid resource paths, the exact 1,024-entry bound and
+one-entry overflow, immutable native/host receipts and refusal of fabricated
+eligibility. No observation is promoted to mapped-module identity, executed
+script identity or full matched host eligibility.
+
+Scoped prepublication checks on the authenticated correction plus this audit
+passed: documentation 199 documents/355 canonical claims/33 frozen questions,
+zero errors or warnings; compatibility 27 protected paths/66 retained transitions;
+historical M11 integrity 18 records/28 source hashes; full repository identity
+with all 20 runtime files materialized. Frozen retrieval remains 19/33 at rank 1,
+31/33 within rank 5, MRR 0.7273, without question or predicate changes. These
+retrieval results are not answer correctness. All four PressureFlow transitions
+remain bound to `fac5e44a38f7f2dcef4794e362ba37478fd80e0b`; no new protected
+native transition is required for these two fixture paths. Whitespace checks
+passed. Runtime identity checks do not substitute for the changed BUILD_EXACT
+inventory's required new publication.
+
+The existing publisher automatically includes every tracked file under
+`godot/tests/fixtures/`, including this JSON. The expected new inventory is
+116 native/1,419 build inputs, with only the corrected fixture, added historical
+JSON, this audit and request sequence 4 changing relative to sequence 3. The
+principal must verify the actual frozen inventory. A real rebuild/publication
+and complete final Ready-head qualification remain required. At this audit
+freeze those steps are pending; final results belong in PR metadata, preserving
+the immutable sequence 3 evidence and all earlier original failures.
