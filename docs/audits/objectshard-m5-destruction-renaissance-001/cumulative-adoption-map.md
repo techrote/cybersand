@@ -1,7 +1,8 @@
 # Renaissance cumulative adoption map
 
-The initial [source-selection.json](source-selection.json) remains historical.
-This register records a later accepted-main change and its integration obligations.
+The [source-selection.json](source-selection.json) register preserves the initial
+authentication alongside the current selected source. This map records the
+accepted-main change, its actual integration and remaining admission obligations.
 
 ## Refreshed source authority
 
@@ -21,9 +22,17 @@ Frozen E is `e0b04e960fb0a02b1d48b9adafd381157381a719`, tree
 to `6c008c411beb9fbfb0fd8546f30850e2c7cecbdf`; the selected #917 base
 `3925554479c106c06c17ac695cdb4c014e7c1755` is its audit-only descendant.
 
-The principal selected an attributable accepted-main merge on the existing
-mission branch after reviewing the shared seams. Integration and qualification
-must receive new source/tree identities; E evidence cannot qualify that successor.
+The principal integrated accepted main on the existing mission branch in
+**F `55360fc199ff0cf0d1367d39cb55ad11b8908c71`**, tree
+`f62fe2e5455aff04061586ca95f4fe757f81d56c`, with ordered parents E and the accepted
+main above. Of 66 accepted delta paths, 52 retain exact accepted bytes and 14 are
+attributable compositions. The separate protected-path review covers 27 paths:
+25 retain accepted bytes, while `world.cpp` and `world_quantity.inc` remain subject
+to formal production transition review. Their composed bytes are unchanged
+through I. The principal reauthenticated main at 05:35:59 UTC on 5 December;
+it still points to the same accepted merge. Newer Salva source remains open and
+unmerged and is not imported. E evidence does not qualify this integration by
+inheritance; every successor has its own source/runtime campaign.
 
 ## Exact affected seams
 
@@ -60,8 +69,13 @@ imported. See [state-continuity-extension.md](state-continuity-extension.md).
 Living branches, nutrient scheduling, joints/actuators and atmospheric reservoirs
 remain independently owned and unsupported transfers retain source custody.
 
-The integrated successor must independently pass M5 R1–R6/R8, optimized/native
+The integrated source must independently pass M5 R1–R6/R8, optimized/native
 sanitizer/MSVC, accepted PF/native and relevant ordinary Workbench controls,
 source-matched Linux/Windows actual physics, and fresh evaluator extraction.
-Preserve every original failed source. No production/owner acceptance, exact live
+Consult the final qualification register for the executed I result and exact
+remaining gates. Preserve every original failed source. No production/owner acceptance, exact live
 continuation or exceptional crash recovery follows from a clean merge.
+
+## Final accepted-source refresh
+
+At 06:19:19 UTC the principal reauthenticated main as `05e8049054bc3b7ef8c87a809ffd1c57fcba972e`, already integrated through F. Independent Salva PR #923 advanced to `e9114e5572a51618534c1ee300a8d82f7ba44d1d` and remains open and unmerged. It is not imported. The prior timestamped reference observations remain historical records; final runtime source I remains unchanged.

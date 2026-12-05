@@ -25,7 +25,10 @@
     "indivisible_operation_bound": false,
     "native_authoring_targets": 64,
     "native_authoring_ui_targets": 16,
-    "native_authoring_protected_gap_cells": 2
+    "native_authoring_protected_gap_cells": 2,
+    "native_hard_cells_after_compact_retirement": 32768,
+    "native_hard_cells_after_compact_active_native_edit": 32768,
+    "hard_cell_bound_scope": "Separate conservative native hard-material cell count for compact retirement and compact-active native authoring; not the ordinary32768 terrain-rectangle limit."
   },
   "materials": {
     "native_dynamic": [
@@ -60,13 +63,19 @@
     "jointed_transfer",
     "fresh_coherent_discovery_after_M5",
     "exact_live_continuation",
-    "durable_crash_recovery"
+    "durable_crash_recovery",
+    "arbitrary_rotation_native_projection",
+    "moving_parent_structural_cut_with_active_compact_material",
+    "automatic_support_propagation",
+    "general_rigid_body_ccd",
+    "thermal_energy_or_biological_state_continuity",
+    "full_original_405_matched_qualification"
   ],
   "persistent_cell_bytes": 8,
   "experimental_policy": {
     "implemented": true,
     "enabled_by_default": false,
-    "qualification": "Fresh exact-source G actual-engine qualification required; F does not include policy",
+    "qualification": "Fresh source I campaign 47485245231 passes the actual 226-check policy fixture and its independent reduction with38 adverse controls on Linux and Windows. Independent exact-source readback is recorded separately in qualification.json. G original policy-reader failure remains preserved.",
     "route_after_cut": "Fresh inspection selects eligible lattice candidate, else eligible compact candidate, else explicit source retention; actual reservations remain authoritative",
     "resting_retirement": {
       "minimum_residence_completed_intervals": 60,
@@ -79,5 +88,13 @@
       "skipped_changed_or_replaced_frontier": "Reset rest history"
     },
     "observation": "At most four completed Registry compact observations, no full native claim population copy"
-  }
+  },
+  "not_run_expansions": [
+    "One original parent simultaneously yielding retained full, native, compact and explicit deferred outcomes",
+    "Four simultaneous64-atom/16-rectangle compact slots at aggregate maximum",
+    "More than4 authoritative compact slots",
+    "Native populations16384 or65536"
+  ],
+  "executed_source": "caee385d5dc09e1f193d3db97b12d32a08be118b",
+  "executed_tree": "a710810202326a855600dac39127351d6a0c9d41"
 }

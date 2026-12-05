@@ -1,0 +1,450 @@
+{
+  "audit_publication": {
+    "scope": "The final PR/publication register records the separate audit-only descendant; it does not replace this executed source identity."
+  },
+  "classification": "OBJECTSHARD M5 CONTINUING MIXED DESTRUCTION QUALIFIED \u2014 BROADER REPRESENTATION AND PERFORMANCE ADMISSION OUTSTANDING",
+  "comparative_physics": {
+    "equivalence": "INCONCLUSIVE_NO_ADMITTED_TOLERANCE",
+    "original_adverse17_and32_cells": "PRESERVED",
+    "scope": "All eight paired cases retain this disposition, including six coincident exported trajectories. Exact material custody and actual physical observations do not admit an equivalence tolerance.",
+    "windows_derived_metric_recomputation": {
+      "binary64_ulp_difference": 1,
+      "case": "M5-R9-paired-actual-17-splinter-wall-rotation-001",
+      "field": "/pairs/2/position_difference/rms",
+      "hosted_windows": 0.14099176619794898,
+      "recomputed_on_linux": 0.14099176619794895,
+      "scope": "One derived numeric result differs across math runtimes; original raw/terminal UTF8 semantics remain identical. No normalization or new physical-equivalence tolerance."
+    }
+  },
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "evidence": {
+    "common405": "common-405-register.json",
+    "engine": "checkpoint-i-independent-engine-readback.json",
+    "failures": "failure-recovery-register.json",
+    "mechanics": "checkpoint-i-mechanics-readback.json",
+    "native": "checkpoint-i-independent-native-readback.json",
+    "native_population_and_contact": "native-evidence/checkpoint-i-native-actual-engine-readback.json",
+    "offline_reader_review": "offline-reader-principal-review.json",
+    "package": "checkpoint-i-package-review.json",
+    "performance": "performance-review.md",
+    "source": "checkpoint-i-independent-source-custody.json"
+  },
+  "evidence_rules": [
+    "Each executed source and failure retains its original identity and disposition.",
+    "A successful fixture terminal alone is not qualification: source/runtime custody, complete original process receipt, and independent material/physical reduction are required.",
+    "Native contract tests with synthetic physical acknowledgements and adversarial evidence mutations do not execute the corresponding actual solver failure.",
+    "Complete campaign success requires every registered original process, native mode, actual engine platform, graphical/evaluator lifecycle and independent package byte review.",
+    "Audit-only descendants do not change the identity of physically executed source."
+  ],
+  "exercised_compact_envelopes": {
+    "evidence_status": "FRESH_I_ACTUAL_ENGINE_POSITIVES_AND_EXACT_INSTALLED_COHORTS; G_MAXIMUM_INVENTORY_LEDGER_RETAINED",
+    "four_slot_cohort": {
+      "atoms": 36,
+      "rectangles": 4,
+      "slots": 4
+    },
+    "limit": "Different specimens establish these maxima. Four simultaneous64-atom/16-rectangle slots and aggregate256 atoms/64 rectangles have not been executed as one workload.",
+    "maximum_multiple_slot_atoms": {
+      "atoms": 50,
+      "rectangles": 2,
+      "slots": 2
+    },
+    "maximum_single_slot_atoms": {
+      "atoms": 64,
+      "rectangles": 2,
+      "scope": "Compact64 uses one rectangle; L64 uses two."
+    },
+    "maximum_single_slot_rectangles": {
+      "atoms": 17,
+      "rectangles": 9
+    }
+  },
+  "experimental_budgets": {
+    "aggregate_compact_atoms": 256,
+    "aggregate_compact_rectangles": 64,
+    "atoms_per_compact_slot": 64,
+    "authoritative_compact_slots": 4,
+    "hard_cell_ceiling_scope": "Post-operation native hard-cell count, separate from ordinary terrain rectangle budget",
+    "native_atoms_per_transfer": 256,
+    "native_authoring_targets": 64,
+    "native_authoring_ui_targets": 16,
+    "native_motion_claims": 4096,
+    "post_retirement_or_native_edit_hard_cell_ceiling": 32768,
+    "queue_requests": 4,
+    "rectangles_per_compact_slot": 16
+  },
+  "gates": [
+    {
+      "evidence": "Exact I source/tree and1,623 executable inputs,144 native inputs and47 compiled includes; accepted-main#920 is an actual ancestor through the independently reviewed two-parent F integration.",
+      "executed_source": "caee385d5dc09e1f193d3db97b12d32a08be118b",
+      "gate": "R0",
+      "limit": "Historical donor H remains immutable. Audit-only descendants and protected production consumer admission remain separately attributed.",
+      "status": "PASS_AUTHENTICATED_SOURCE_AND_ADOPTED_FOUNDATION"
+    },
+    {
+      "evidence": "The final exact-source campaign retains actual synthesis specimens and original native controls; prior qualification is never substituted for current execution.",
+      "executed_source": "caee385d5dc09e1f193d3db97b12d32a08be118b",
+      "gate": "R1",
+      "limit": "Every historical failure remains attached to its own source.",
+      "status": "PASS_FRESH_EXACT_SOURCE_SCOPED_REGRESSIONS"
+    },
+    {
+      "evidence": "Actual2/4 authoritative slots, unique generations/RIDs/occupancy, one selected space.",
+      "executed_source": "caee385d5dc09e1f193d3db97b12d32a08be118b",
+      "gate": "R2",
+      "limit": "Four declared slots,64 atoms/16 rectangles each,256 atoms/64 rectangles aggregate; actual four-slot cohort36 atoms/4 rectangles. No larger authoritative roster admitted.",
+      "status": "PASS_MULTIPLE_AUTHORITATIVE_COMPACT_SLOTS"
+    },
+    {
+      "evidence": "Distinct/same-parent native releases preserve earlier claims and exact custody;7/43/62.",
+      "executed_source": "caee385d5dc09e1f193d3db97b12d32a08be118b",
+      "gate": "R3",
+      "limit": "Recapture changed parents; direct native projection still grid/zero-angle/zero-spin.",
+      "status": "PASS_SIMULTANEOUS_NATIVE_RELEASE"
+    },
+    {
+      "evidence": "Natural near-grid RedBrick rest;4+5 prefix, actual terrain/resource retirement, slot0 generation1->5.",
+      "executed_source": "caee385d5dc09e1f193d3db97b12d32a08be118b",
+      "gate": "R4",
+      "limit": "Ambient RedBrick near-grid resting resources only; angle<=0.005rad, occupied-corner residual<=0.05cell, actual hard native support and post-retirement native hard-cell count<=32768. Arbitrary rotated demotion unsupported.",
+      "status": "PASS_CONSERVATIVE_RETIREMENT_AND_ACKNOWLEDGED_LIVE_REUSE"
+    },
+    {
+      "evidence": "Actual further coherent cuts while compact and earlier native populations active.",
+      "executed_source": "caee385d5dc09e1f193d3db97b12d32a08be118b",
+      "gate": "R5",
+      "limit": "Compact-active coherent cuts require separated stationary integer pose, zero angle/velocity/spin. A moving already-cut component transfer is a different operation. Native edit64 core/16 UI targets, ambient Empty/Wall/RedBrick and two-cell protected gap.",
+      "status": "PASS_SCOPED_CONTINUING_COHERENT_AND_NATIVE_EDITS"
+    },
+    {
+      "evidence": "16full mixed World,6cuts/6transfers,168intervals, compact native retirement/live reuse.",
+      "executed_source": "caee385d5dc09e1f193d3db97b12d32a08be118b",
+      "gate": "R6",
+      "limit": "Explicit authored cut sinks close the material census. Several distinct parents participate; one original parent with all four retained/native/compact/deferred outcomes together remains NOT_RUN.",
+      "status": "PASS_CONTINUING_MIXED_WORLD_REPEATED_TRANSITIONS"
+    },
+    {
+      "evidence": "Wood/RedBrick/SteelPlate native transfer and actual Acid wells independently reduced.",
+      "executed_source": "caee385d5dc09e1f193d3db97b12d32a08be118b",
+      "gate": "R7",
+      "limit": "No active compact chemistry expansion; stateful/hot/living transfer unsupported.",
+      "status": "PASS_AMBIENT_NATIVE_7_43_62_BROADER_STATE_UNADMITTED"
+    },
+    {
+      "evidence": "Known prefix forward completion, capacity, stale/partial geometry and individual batch outcomes.",
+      "executed_source": "caee385d5dc09e1f193d3db97b12d32a08be118b",
+      "gate": "R8",
+      "limit": "Exceptional allocation/write/crash, real free_rid failure, post-solver observation loss remain unqualified.",
+      "status": "PASS_KNOWN_SCOPED_BOUNDARIES_EXCEPTIONAL_RECOVERY_UNQUALIFIED"
+    },
+    {
+      "evidence": "Actual same-space contact cohorts and eight supplementary paired17/32-cell inputs preserve measured physical discrepancies and original adverse controls.",
+      "executed_source": "caee385d5dc09e1f193d3db97b12d32a08be118b",
+      "gate": "R9",
+      "limit": "No general physical-equivalence tolerance, calibrated SI mechanics, rigid-body CCD or hydrodynamic exchange.",
+      "status": "ACTUAL_COMPARISONS_EXECUTED_GENERAL_FIDELITY_INCONCLUSIVE"
+    },
+    {
+      "evidence": "15 immutable original identities in18 partial pairs/36 actual runs perOS; three exact-input admission refusal cases perOS identify schedule/whole-parent boundaries.",
+      "executed_source": "caee385d5dc09e1f193d3db97b12d32a08be118b",
+      "gate": "R10",
+      "limit": "All405 fully matched integrated trajectories remain NOT_RUN. Partial extra-parent/source-birth deviations and supplementary paired inputs cannot promote original statuses.",
+      "status": "MATCHED405_NOT_RUN_PARTIAL_COMPARISONS_INCONCLUSIVE"
+    },
+    {
+      "evidence": "Both platforms:16 actual256-cell releases;4096 peak claims;368 loaded intervals;868352 actual payload observations;315392 relocations;86016 peer contacts;4096 deposited and0 revoked/remaining. Four-slot authoritative compact cohort separately executes.",
+      "executed_source": "caee385d5dc09e1f193d3db97b12d32a08be118b",
+      "gate": "R11",
+      "limit": "No native16,384/65,536 or authoritative compact roster abovefour qualified. Declared maximum compact atoms/rectangles are not an exercised aggregate cohort.",
+      "status": "PASS_4096_NATIVE_AND_FOUR_COMPACT_LARGER_POPULATIONS_NOT_RUN"
+    },
+    {
+      "evidence": "Loaded owner/backend/native/motion/diagnostic scopes and staged queue timing separately observed.",
+      "executed_source": "caee385d5dc09e1f193d3db97b12d32a08be118b",
+      "gate": "R12",
+      "limit": "Indivisible admissions and pump may exceed8ms; no owner-hardware extrapolation.",
+      "status": "MEASURED_ADMISSION_AND_COORDINATION_COSTS_NO_8MS_GUARANTEE"
+    },
+    {
+      "evidence": "Actual scene tools and native authoring preserve earlier compact/native matter; opt-in policy observes60 residence/30 consecutive rest intervals, onecandidate per12 ticks and60-tick refusal cooldown.",
+      "executed_source": "caee385d5dc09e1f193d3db97b12d32a08be118b",
+      "gate": "R13",
+      "limit": "Policy defaults off and only proposes existing authoritative operations. Handler/capture evidence does not establish all operating-system gestures or owner hardware acceptance.",
+      "status": "PASS_ACTUAL_TOOLS_POLICY_AND_GRAPHICS_OWNER_ASSESSMENT_OUTSTANDING"
+    },
+    {
+      "evidence": "Final source-matched optimized,ASan/UBSan,MSVC and Linux/Windows Godot/Rapier execute original controls,193 accepted native cases and dedicated actual-engine specimens.",
+      "executed_source": "caee385d5dc09e1f193d3db97b12d32a08be118b",
+      "gate": "R14",
+      "limit": "The complete standard668-case Godot campaign remains NOT_RUN.47 registered script overlaps occur in50 dedicated process invocations;621 names lack dedicated receipts. The separate generic repository identity gate fails both production native provenance checks and remains HOLD.",
+      "status": "PASS_LISTED_CROSS_PLATFORM_CONTROLS_STANDARD668_CAMPAIGN_NOT_RUN"
+    },
+    {
+      "evidence": "1842 sealed inventory entries and exact runtimes; actual fresh extracted headless/graphical/default launcher; normal WM_CLOSE; missing native and excessive path refusals;12 version-profile adverses.",
+      "executed_source": "caee385d5dc09e1f193d3db97b12d32a08be118b",
+      "gate": "R15",
+      "limit": "Hosted Windows is not owner hardware acceptance. Configured target, logical viewport, rendered image, client window and desktop dimensions remain distinct.",
+      "status": "PASS_INDEPENDENT_PORTABLE_EXTRACTION_AND_NORMAL_LIFECYCLE"
+    }
+  ],
+  "generic_repository_identity_gate": {
+    "errors": [
+      "windows production native provenance: Native compiled source coverage or hashes differ",
+      "linux production native provenance: Native compiled source coverage or hashes differ"
+    ],
+    "evidence": "final-documentation-and-identity-checks.json",
+    "exit_code": 1,
+    "scope": "After restoring only the two local execution overlays, these two production-provenance failures remain. The unchanged production runtime/provenance is not promoted; the independently source-matched experimental I package is separate.",
+    "status": "HOLD_FAILED_PRODUCTION_PROVENANCE_GATE"
+  },
+  "graphics": {
+    "linux": "Actual four1920x1080 PNGs, Compatibility renderer, source/process/hash independently read",
+    "owner_physical_acceptance": false,
+    "windows": "Actual four1028x578 PNGs on hosted1024x768 desktop; logical target1920x1080 and observed window1028x749 are separate"
+  },
+  "historical_failure_register": "failure-recovery-register.json",
+  "hosted_campaign": {
+    "conclusion": "success",
+    "created_at": "2026-12-05T05:43:04Z",
+    "head_sha": "caee385d5dc09e1f193d3db97b12d32a08be118b",
+    "html_url": "https://github.com/techrote/cybersand/actions/runs/47485245231",
+    "id": 47485245231,
+    "jobs": [
+      {
+        "conclusion": "success",
+        "id": 145565269422,
+        "name": "linux-engine",
+        "run_id": 47485245231,
+        "status": "completed"
+      },
+      {
+        "conclusion": "success",
+        "id": 145565269659,
+        "name": "native-linux (normal)",
+        "run_id": 47485245231,
+        "status": "completed"
+      },
+      {
+        "conclusion": "success",
+        "id": 145565269694,
+        "name": "previous-checkpoint-readback",
+        "run_id": 47485245231,
+        "status": "completed"
+      },
+      {
+        "conclusion": "success",
+        "id": 145565269779,
+        "name": "windows-build",
+        "run_id": 47485245231,
+        "status": "completed"
+      },
+      {
+        "conclusion": "success",
+        "id": 145565269812,
+        "name": "native-linux (sanitizer)",
+        "run_id": 47485245231,
+        "status": "completed"
+      },
+      {
+        "conclusion": "success",
+        "id": 145565269818,
+        "name": "native-msvc",
+        "run_id": 47485245231,
+        "status": "completed"
+      },
+      {
+        "conclusion": "success",
+        "id": 145566571771,
+        "name": "windows-engine",
+        "run_id": 47485245231,
+        "status": "completed"
+      }
+    ],
+    "path": ".github/workflows/objectshard-m5-renaissance.yml",
+    "run_attempt": 1,
+    "status": "completed",
+    "updated_at": "2026-12-05T06:07:15Z"
+  },
+  "mission": "OBJECTSHARD-M5-DESTRUCTION-RENAISSANCE-001",
+  "native_modes": {
+    "msvc": {
+      "accepted_foundation_adverse_controls": 10,
+      "accepted_foundation_cases": 193,
+      "additional_native_owner_checks": 50597,
+      "additional_native_renaissance_owner_checks": 335726,
+      "coordinator_checks_included_in_ordinary": 24481,
+      "historical_capture": 203,
+      "historical_reference": 590,
+      "independent_readback": "checkpoint-i-independent-native-readback.json",
+      "ordinary_assertions": 159255,
+      "source": "caee385d5dc09e1f193d3db97b12d32a08be118b"
+    },
+    "normal": {
+      "accepted_foundation_adverse_controls": 10,
+      "accepted_foundation_cases": 193,
+      "additional_native_owner_checks": 50597,
+      "additional_native_renaissance_owner_checks": 335726,
+      "coordinator_checks_included_in_ordinary": 24481,
+      "historical_capture": 203,
+      "historical_reference": 590,
+      "independent_readback": "checkpoint-i-independent-native-readback.json",
+      "ordinary_assertions": 159255,
+      "source": "caee385d5dc09e1f193d3db97b12d32a08be118b"
+    },
+    "sanitizer": {
+      "accepted_foundation_adverse_controls": 10,
+      "accepted_foundation_cases": 193,
+      "additional_native_owner_checks": 50597,
+      "additional_native_renaissance_owner_checks": 335726,
+      "coordinator_checks_included_in_ordinary": 24481,
+      "historical_capture": 203,
+      "historical_reference": 590,
+      "independent_readback": "checkpoint-i-independent-native-readback.json",
+      "ordinary_assertions": 159255,
+      "source": "caee385d5dc09e1f193d3db97b12d32a08be118b"
+    }
+  },
+  "ordinary_structures_default": false,
+  "original_common_corpus": {
+    "exact_original_input_admission_refusals": 3,
+    "exact_original_input_refusals_per_platform": 3,
+    "fully_matched_integrated_executions": 0,
+    "matched_status": "NOT_RUN",
+    "partial_actual_runs_per_platform": 36,
+    "partial_identity_union": 15,
+    "partial_original_identities": 15,
+    "partial_pairs_per_platform": 18,
+    "partial_status": "INCONCLUSIVE",
+    "scope": "Counts refer to different specimen categories; neither partial comparisons nor actual admission refusals qualify a matched trajectory.",
+    "supplementary_contact_actual_runs_per_platform": 16,
+    "supplementary_paired_actual_runs": 16,
+    "supplementary_paired_contact_inputs": 8,
+    "total": 405
+  },
+  "owner_physical_acceptance": false,
+  "platforms": {
+    "linux": {
+      "accepted_ordinary_engine_cases": 5,
+      "accepted_ordinary_output_adverses": 15,
+      "all_original_utf8_fields_equal_retained_terminals": true,
+      "checks_scope": "Sum of integer checks fields in the44 registered actual terminal records; accepted-foundation counts are reported separately.",
+      "critical_raw_replayed_families": 8,
+      "critical_reader_adverse_refusals": 215,
+      "engine": {
+        "archive_sha256": "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c",
+        "binary_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "version": "4.7.stable.official.5b4e0cb0f"
+      },
+      "engine_artifact_sha256": "721cd504ac96ce7cccb56907d58dd62e6706f42cc90c3c71486296b0e0f1487f",
+      "exported_integer_check_total": 1439635,
+      "native_inputs": 144,
+      "native_runtime_sha256": "cab40a49daf14a40d0ee0b16835873014d51c030084562d4f2cd492738679536",
+      "original_processes": 50,
+      "owner_hardware_acceptance": false,
+      "rapier_runtime_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+      "retained_reduction_families": 38,
+      "source_inputs": 1623,
+      "terminal_records": 44
+    },
+    "windows": {
+      "accepted_ordinary_engine_cases": 5,
+      "accepted_ordinary_output_adverses": 15,
+      "all_original_utf8_fields_equal_retained_terminals": true,
+      "checks_scope": "Sum of integer checks fields in the44 registered actual terminal records; accepted-foundation counts are reported separately.",
+      "critical_raw_replayed_families": 8,
+      "critical_reader_adverse_refusals": 215,
+      "engine": {
+        "archive_sha512": "41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9",
+        "archive_size": 83764371,
+        "console_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+        "runtime_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+        "version": "4.7.stable.official.5b4e0cb0f"
+      },
+      "engine_artifact_sha256": "bc97c2fc8f84b1ff7a7664740e5cb602b3c2aca987caa50242fe60787af244e1",
+      "exported_integer_check_total": 1439639,
+      "native_inputs": 144,
+      "native_runtime_sha256": "b11605ddb8b203437886bb4992b6c08e6775971e9899b6ca09fa9a04363c187f",
+      "original_processes": 50,
+      "owner_hardware_acceptance": false,
+      "rapier_runtime_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
+      "retained_reduction_families": 38,
+      "source_inputs": 1623,
+      "terminal_records": 44
+    }
+  },
+  "portable_evaluator": {
+    "artifact_archive_sha256": "ff5ae8dccf6c799f54c5d8f55c19ea49bb9d700db9cfa8562ac115ea26b12034",
+    "artifact_id": 15918951351,
+    "complete_manifest_entries_verified": 1842,
+    "display_observation": {
+      "configured_target": [
+        1920,
+        1080
+      ],
+      "logical_size": [
+        1920.0,
+        1080.0
+      ],
+      "rendered_viewport_pixels": [
+        1028,
+        578
+      ],
+      "screen_pixels": [
+        1024,
+        768
+      ],
+      "window_pixels": [
+        1028,
+        749
+      ]
+    },
+    "excessive_path_refusal": true,
+    "manifest_sha256": "5d82f3faa4f4c3814a8743c5f8c53f0c69c87b832eb590bbcc8b453600012887",
+    "missing_native_refusal": true,
+    "native_runtime_sha256": "b11605ddb8b203437886bb4992b6c08e6775971e9899b6ca09fa9a04363c187f",
+    "normal_WM_CLOSE": true,
+    "offline_memory_adapter": "Principal-reviewed complete JSON grammar/byte proof; six used top-level hosted metadata scalars projected without changing frozen reviewer assertions.",
+    "owner_physical_acceptance": false,
+    "packaged_compiled_input_files": 42,
+    "produced_archive": "CyberSand-ObjectShard-M5-Destruction-Renaissance-Windows-caee385d5dc09e1f193d3db97b12d32a08be118b.zip",
+    "produced_archive_bytes": 121598572,
+    "produced_archive_sha256": "72883babdd46d3274a99b72f407995739b7ad71382692c1df8722fbd67f81dbe",
+    "production_admission": false,
+    "profile_adverse_controls": 12,
+    "rapier_runtime_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
+    "source_manifest_native_inputs": 144,
+    "status": "PASS_ACTUAL_INDEPENDENT_EXTRACTION_AND_BYTE_REVIEW",
+    "target_resolution_exercised": false
+  },
+  "production_admission": false,
+  "protected_budgets": {
+    "aggregate_coherent_area": 65536,
+    "aggregate_coherent_material_shapes": 1024,
+    "cells_per_full_body": 16384,
+    "full_bodies": 16,
+    "global_terrain_rectangles": 32768,
+    "persistent_cell_bytes": 8,
+    "rectangles_per_full_body": 512
+  },
+  "qualification": "PASS_LISTED_SCOPED_CROSS_PLATFORM_EXECUTION_AND_INDEPENDENT_EVALUATOR_REVIEW",
+  "remaining_unqualified": [
+    "All original 405 fully matched integrated trajectories; partial and supplementary observations remain separately classified.",
+    "One original parent simultaneously yielding retained full, native, compact and explicitly deferred components; the principal mixed proof uses several distinct parents.",
+    "Unexpected allocation/write interruption, exceptional restart or crash recovery, durable pending custody and exact live multirepresentation continuation.",
+    "Actual failing backend resource retirement, unexpected destination obstruction after debit, changed connectivity after accepted preparation, and missing completed observation after actual solver advancement.",
+    "Authoritative compact populations above four, native populations above4096, admitted off-grid carriers, and native release from arbitrary rotating/off-grid parents.",
+    "General compact-to-native demotion at arbitrary orientation, contact-rich physical equivalence and calibrated SI or hydrodynamic exchange.",
+    "Hot/stateful/living transfer, exact material-bound energy continuity, biological scheduling and joint/actuator/attachment migration.",
+    "Active-compact Wood/SteelPlate/Acid/Water worlds beyond the admitted dry RedBrick/Wall predicate.",
+    "A universal8ms operation/pump guarantee or owner-hardware performance/acceptance.",
+    "The complete668-case standard Godot campaign remains NOT_RUN. Dedicated M5 execution covers47 distinct registered scripts in50 invocations;621 registered names have no dedicated process receipt. Overlap does not qualify other standard-runner flags.",
+    "Production admission of composed protected native consumer paths through their existing authority process.",
+    "Actual GUI presentation/rendering cost and process RSS were not independently instrumented; exhaustive diagnostics are a different measured scope.",
+    "The full requested worker/segment/population factorial matrix was not executed; the specific loaded workloads are listed in performance-review.md.",
+    "The generic repository identity gate remains HOLD on Linux and Windows production native compiled-source coverage/hash mismatches; resolve through the existing production provenance admission process before mainline/default promotion."
+  ],
+  "run": 47485245231,
+  "schema": "cybersand.m5.destruction-renaissance-qualification.v1",
+  "source": "caee385d5dc09e1f193d3db97b12d32a08be118b",
+  "tree": "a710810202326a855600dac39127351d6a0c9d41"
+}

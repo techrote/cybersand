@@ -1,5 +1,7 @@
 # CyberSand destruction workshop — experimental / Draft/HOLD
 
+Qualified evaluator source: `caee385d5dc09e1f193d3db97b12d32a08be118b`, tree `a710810202326a855600dac39127351d6a0c9d41`. The produced Windows archive contains 121,598,572 bytes, with SHA-256 `72883babdd46d3274a99b72f407995739b7ad71382692c1df8722fbd67f81dbe`. This companion guide includes final audit clarifications; the evaluator retains its originally produced bytes. The [final qualification register](qualification.json) records the exact execution scope.
+
 Extract the entire archive into a short folder such as C:\CyberSand-M5 and run **Open Destruction Laboratory.cmd**. The package contains the engine, source-matched native extension, selected Rapier runtime and dependencies. No installed compiler, Python, Godot, Rust, Git or Git LFS is required. The launcher verifies its manifest and refuses missing native bytes or an engine launch path longer than 240 characters.
 
 The target is Windows 11, Compatibility rendering and 1920×1080. Hosted window, logical, rendered and desktop dimensions are recorded separately. Hosted execution is not physical owner acceptance on Ryzen 5600X / TITAN RTX.
@@ -10,9 +12,13 @@ Start Capacity relief tower. Select a coherent pair, press **Cut selected**, the
 
 Four experimental compact slots each support 64 ambient zero-state RedBrick cells and 16 exact rectangles: 256 cells/64 rectangles aggregate. Native moving debris supports ambient zero-state RedBrick 43, Wood 7 and SteelPlate 62, up to 256 cells per transfer and 4,096 simultaneous sparse claims. Ordinary full coherent capacity remains sixteen.
 
+These are declared research ceilings. The actual four-slot witnesses do not establish a loaded four-by-64-cell, four-by-16-rectangle maximum. The capacity layout keeps its initial parents stationary so repeated cuts can remain within the current edit domain; choose Brick crumble for gravity-enabled masonry.
+
 ## Retirement and reuse
 
 Select a compact slot and press **Retire if eligible** after actual rest. Retirement also requires supported native placement, no foreign protected occupancy, near-zero orientation and at most 0.05 cell residual at every occupied square corner. Ineligible fragments retain material and resources. A slot becomes reusable only after complete native credit, terrain acknowledgement and actual physical retirement.
+
+The native hard-material census after compact retirement or compact-active native authoring must not exceed 32,768 cells. This conservative cell-count bound is separate from the ordinary terrain-rectangle limit. Dense rubble can therefore produce a capacity refusal; the fragment remains owned and keeps its slot.
 
 **Complete pending transfer** resumes supported forward completion. It does not invent rollback or acknowledgements. Reset and scene replacement refuse while a transition remains pending.
 
@@ -24,7 +30,7 @@ Cut coherent cell removes a witnessed structural pixel. Erase support uses the n
 
 Wake native cell requests a fresh zero-velocity claim for explicitly selected eligible native material; it is not automatic collapse or reaggregation. Wood, SteelPlate and chemistry authoring still refuse in the compact mixed dry domain. A refused operation reports its actual eligibility reason.
 
-Impulse selected submits a one-shot command to the existing mechanical owner. Moving or rotated sources may be unsuitable for lattice release. Use an admitted compact destination or retain the source; capacity never overrides eligibility.
+Impulse selected submits a one-shot command to the existing mechanical owner. Direct native release requires exact completed grid placement, zero orientation and zero angular velocity; admitted translational motion is inherited. Components outside that native domain require an admitted compact destination or retained source custody. Capacity never overrides eligibility. Native contact with coherent occupancy is a blocking approximation; matched reaction impulses are not established.
 
 Scenario selections create actual layouts for masonry, timber, steel, moving structure, rubble basin, compact lifecycle, mixed destruction, population and chemical exploration. The population layout contains sixteen 64-cell targets. No precomputed trajectories are used.
 

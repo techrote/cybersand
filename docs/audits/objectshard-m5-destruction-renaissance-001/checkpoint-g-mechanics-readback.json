@@ -1,0 +1,2464 @@
+{
+  "campaign": 47482379105,
+  "campaign_disposition": "ORIGINAL_FAILED_POLICY_READER_KEYERROR_PRESERVED",
+  "limits": [
+    "Original405 fully matched count remains0",
+    "Supplementary physical equivalence remains INCONCLUSIVE_NO_ADMITTED_TOLERANCE",
+    "No owner-hardware acceptance or production admission",
+    "G policy positive successor-reader replay is separately attributed; H campaign remains separate"
+  ],
+  "platforms": {
+    "linux": {
+      "archive_sha256": "2b6bbf8abb7e944379ba5c5e75e58a580bdf16728f0db92561cd7928ad6c5a7b",
+      "engine": {
+        "archive_sha256": "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c",
+        "binary_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "version": "4.7.stable.official.5b4e0cb0f"
+      },
+      "families": {
+        "brick_crumble": {
+          "actual_process": {
+            "joined": true,
+            "log_sha256": "d5e548a16595fcb029d94c53b78bb01d6735d134bdde6361e0e39cb342cd087f",
+            "pid": 10089,
+            "returncode": 0,
+            "seconds": 6.028014398999858
+          },
+          "adverse_controls": 23,
+          "independent_reduction_sha256": "7f2bd73140170ee3ce8932679ebd2f3fdede173e1c99b960ffe4defdf2021009",
+          "observations": {
+            "actual_compact_contact_observations": 300,
+            "actual_full_contact_observations": {
+              "compact": 240,
+              "full": 5280,
+              "terrain": 894
+            },
+            "actual_full_mass_com_inertia_pose": "PASS",
+            "actual_whole_owner_disposal": "PASS",
+            "case_id": "M5-R13-gravity-brick-crumble-001",
+            "compact_atoms": 25,
+            "complete_material_custody": "PASS",
+            "exact_cut_sinks": 1,
+            "final_full_atoms": 790,
+            "floor_lower_face_y": 228,
+            "full_bodies": 16,
+            "maximum_full_translation_cells": 4.037340475093805,
+            "maximum_occupied_full_cell_center_y": 223.50726272448344,
+            "mechanical_segments": 4,
+            "native_wall_cells": 2048,
+            "ok": true,
+            "postcut_parent_terrain_contact_observations": 60,
+            "schema": "cybersand.m5.renaissance.brick-crumble-reduction.v1",
+            "scope": "Actual loaded cut and continuing selected mechanics; no general CCD, calibrated mechanics or owner hardware acceptance",
+            "shared_intervals_after_cut": 90,
+            "shared_intervals_before_cut": 90,
+            "verified_retained_source_wake": {
+              "completed_tick": 91,
+              "physics_step": 360,
+              "reason": "changed_geometry_contact_support",
+              "resource_id": "1195",
+              "sleeping_after": false,
+              "sleeping_before": true,
+              "unchanged_pose_and_velocity": true
+            }
+          }
+        },
+        "common_renaissance": {
+          "actual_process": {
+            "joined": true,
+            "log_sha256": "92f438448b27d877142760fc5f47e8a5db66fde4e06070d5a92a9ac267b0a9ed",
+            "pid": 8941,
+            "returncode": 0,
+            "seconds": 13.497502015999999
+          },
+          "adverse_controls": 0,
+          "independent_reduction_sha256": "899e2adc395170309c980bad9546e0ef4001f635bddf54379c2fc87cd3e44bd2",
+          "observations": {
+            "case_count": 405,
+            "common_registry_sha256": "00446a4420fc3828d90a63302ca0fb1b00844cf2ac9c56f8b721b90a8a009148",
+            "complete_inventory_scope": "Per-material census plus exact captured/retained coherent and micro tuple partition",
+            "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+            "executions_count": 30,
+            "historical_adverse_comparisons": "Retained unchanged; no physical equivalence threshold inferred",
+            "mass_policy": "Original unit-square-structural-v1; no calibrated SI claim",
+            "matched_executions": 0,
+            "ok": true,
+            "pairs_count": 15,
+            "partial_original_ids": 15,
+            "physical_disposition": "INCONCLUSIVE",
+            "runtime_fixture_serialization": "Godot JSON numeric normalization compared semantically to exact authenticated original fixture objects",
+            "schema": "cybersand.m5.common-partial-reduction.v1",
+            "successor_selection": "cybersand.m5.common-renaissance-subset.v1"
+          }
+        },
+        "compact_cost_scopes": {
+          "actual_process": {
+            "joined": true,
+            "log_sha256": "543b5f579f279d4fbb7ae67c8b6cf6116a42302c92fc6036ca200bc9c52bc97c",
+            "pid": 9478,
+            "returncode": 0,
+            "seconds": 10.339943446000007
+          },
+          "adverse_controls": 13,
+          "independent_reduction_sha256": "d3c6e51b47ee63e25796daf9f67cde82d0d476eacd9492b00524e2c25f234cfd",
+          "observations": {
+            "allocation_and_process_rss": "NOT_MEASURED",
+            "cases": [
+              {
+                "actual_contact_samples": {
+                  "compact": 0,
+                  "full": 520,
+                  "terrain": 144
+                },
+                "admission": {
+                  "p50_ms": 4.339,
+                  "p95_ms": 6.409,
+                  "p99_ms": 6.409,
+                  "samples": 2,
+                  "scope": "Complete synchronous compact admission",
+                  "sum_ms": 10.748,
+                  "worst_ms": 6.409
+                },
+                "admission_unattributed_main": {
+                  "p50_ms": 3.137,
+                  "p95_ms": 3.163,
+                  "p99_ms": 3.163,
+                  "samples": 2,
+                  "scope": "Admission remainder; helper geometry, application orchestration and observation",
+                  "sum_ms": 6.3,
+                  "worst_ms": 3.163
+                },
+                "advance_remainder": {
+                  "p50_ms": 0.9,
+                  "p95_ms": 0.932,
+                  "p99_ms": 1.237,
+                  "samples": 180,
+                  "scope": "Advance excluding measured Rapier step, query flush and pose publication; includes native cohort work",
+                  "sum_ms": 162.914,
+                  "worst_ms": 1.372
+                },
+                "backend_loaded_intervals": 130,
+                "case_id": "M5-R12-compact-2-separated-s1-001",
+                "compact_loaded_intervals": 129,
+                "compact_loaded_owner": {
+                  "p50_ms": 3.321,
+                  "p95_ms": 3.522,
+                  "p99_ms": 4.529,
+                  "samples": 129,
+                  "scope": "Owner interval with active compact population at entry",
+                  "sum_ms": 432.813,
+                  "worst_ms": 5.042
+                },
+                "complete_custody": "PASS_EXACT_PARTITION",
+                "completed_native_intervals": 180,
+                "full_bodies": 16,
+                "layout": "separated",
+                "nested_diagnostics": {
+                  "command_latency_usec": {
+                    "p50_ms": 0.0,
+                    "p95_ms": 0.0,
+                    "p99_ms": 0.0,
+                    "samples": 180,
+                    "scope": "Command age, not additive work",
+                    "sum_ms": 0.0,
+                    "worst_ms": 0.0
+                  },
+                  "native_owner_tick_usec": {
+                    "p50_ms": 0.186941,
+                    "p95_ms": 0.29249,
+                    "p99_ms": 0.368063,
+                    "samples": 180,
+                    "scope": "Nested diagnostic; never add to its containing owner stage: native_owner_tick_usec",
+                    "sum_ms": 34.443809,
+                    "worst_ms": 0.370517
+                  },
+                  "pose_publication_usec": {
+                    "p50_ms": 0.008,
+                    "p95_ms": 0.009,
+                    "p99_ms": 0.012,
+                    "samples": 180,
+                    "scope": "Nested diagnostic; never add to its containing owner stage: pose_publication_usec",
+                    "sum_ms": 1.48,
+                    "worst_ms": 0.021
+                  },
+                  "query_flush_usec": {
+                    "p50_ms": 0.014,
+                    "p95_ms": 0.024,
+                    "p99_ms": 0.052,
+                    "samples": 180,
+                    "scope": "Nested diagnostic; never add to its containing owner stage: query_flush_usec",
+                    "sum_ms": 2.28,
+                    "worst_ms": 0.058
+                  },
+                  "rapier_space_step_usec": {
+                    "p50_ms": 0.095,
+                    "p95_ms": 0.156,
+                    "p99_ms": 0.334,
+                    "samples": 180,
+                    "scope": "Nested diagnostic; never add to its containing owner stage: rapier_space_step_usec",
+                    "sum_ms": 17.225,
+                    "worst_ms": 0.403
+                  }
+                },
+                "observer": {
+                  "p50_ms": 1.65,
+                  "p95_ms": 1.713,
+                  "p99_ms": 2.283,
+                  "samples": 180,
+                  "scope": "Independent complete census and actual physical evidence after owner sequence",
+                  "sum_ms": 299.232,
+                  "worst_ms": 2.354
+                },
+                "population": 2,
+                "segments": 1
+              },
+              {
+                "actual_contact_samples": {
+                  "compact": 0,
+                  "full": 984,
+                  "terrain": 248
+                },
+                "admission": {
+                  "p50_ms": 4.583,
+                  "p95_ms": 6.285,
+                  "p99_ms": 6.285,
+                  "samples": 4,
+                  "scope": "Complete synchronous compact admission",
+                  "sum_ms": 19.784,
+                  "worst_ms": 6.285
+                },
+                "admission_unattributed_main": {
+                  "p50_ms": 3.135,
+                  "p95_ms": 3.305,
+                  "p99_ms": 3.305,
+                  "samples": 4,
+                  "scope": "Admission remainder; helper geometry, application orchestration and observation",
+                  "sum_ms": 12.846,
+                  "worst_ms": 3.305
+                },
+                "advance_remainder": {
+                  "p50_ms": 3.954,
+                  "p95_ms": 4.051,
+                  "p99_ms": 4.144,
+                  "samples": 180,
+                  "scope": "Advance excluding measured Rapier step, query flush and pose publication; includes native cohort work",
+                  "sum_ms": 712.817,
+                  "worst_ms": 4.208
+                },
+                "backend_loaded_intervals": 134,
+                "case_id": "M5-R12-compact-4-separated-s4-001",
+                "compact_loaded_intervals": 124,
+                "compact_loaded_owner": {
+                  "p50_ms": 7.213,
+                  "p95_ms": 7.44,
+                  "p99_ms": 7.761,
+                  "samples": 124,
+                  "scope": "Owner interval with active compact population at entry",
+                  "sum_ms": 898.331,
+                  "worst_ms": 7.763
+                },
+                "complete_custody": "PASS_EXACT_PARTITION",
+                "completed_native_intervals": 180,
+                "full_bodies": 16,
+                "layout": "separated",
+                "nested_diagnostics": {
+                  "command_latency_usec": {
+                    "p50_ms": 0.0,
+                    "p95_ms": 0.0,
+                    "p99_ms": 0.0,
+                    "samples": 180,
+                    "scope": "Command age, not additive work",
+                    "sum_ms": 0.0,
+                    "worst_ms": 0.0
+                  },
+                  "native_owner_tick_usec": {
+                    "p50_ms": 0.171387,
+                    "p95_ms": 0.2995,
+                    "p99_ms": 0.342144,
+                    "samples": 180,
+                    "scope": "Nested diagnostic; never add to its containing owner stage: native_owner_tick_usec",
+                    "sum_ms": 33.494061,
+                    "worst_ms": 0.39117799999999997
+                  },
+                  "pose_publication_usec": {
+                    "p50_ms": 0.031,
+                    "p95_ms": 0.039,
+                    "p99_ms": 0.046,
+                    "samples": 180,
+                    "scope": "Nested diagnostic; never add to its containing owner stage: pose_publication_usec",
+                    "sum_ms": 5.842,
+                    "worst_ms": 0.05
+                  },
+                  "query_flush_usec": {
+                    "p50_ms": 0.051,
+                    "p95_ms": 0.066,
+                    "p99_ms": 0.075,
+                    "samples": 180,
+                    "scope": "Nested diagnostic; never add to its containing owner stage: query_flush_usec",
+                    "sum_ms": 7.463,
+                    "worst_ms": 0.108
+                  },
+                  "rapier_space_step_usec": {
+                    "p50_ms": 0.244,
+                    "p95_ms": 0.353,
+                    "p99_ms": 0.424,
+                    "samples": 180,
+                    "scope": "Nested diagnostic; never add to its containing owner stage: rapier_space_step_usec",
+                    "sum_ms": 43.671,
+                    "worst_ms": 0.617
+                  }
+                },
+                "observer": {
+                  "p50_ms": 1.971,
+                  "p95_ms": 2.053,
+                  "p99_ms": 2.311,
+                  "samples": 180,
+                  "scope": "Independent complete census and actual physical evidence after owner sequence",
+                  "sum_ms": 357.052,
+                  "worst_ms": 2.394
+                },
+                "population": 4,
+                "segments": 4
+              },
+              {
+                "actual_contact_samples": {
+                  "compact": 20,
+                  "full": 763,
+                  "terrain": 225
+                },
+                "admission": {
+                  "p50_ms": 4.288,
+                  "p95_ms": 6.371,
+                  "p99_ms": 6.371,
+                  "samples": 2,
+                  "scope": "Complete synchronous compact admission",
+                  "sum_ms": 10.659,
+                  "worst_ms": 6.371
+                },
+                "admission_unattributed_main": {
+                  "p50_ms": 3.155,
+                  "p95_ms": 3.161,
+                  "p99_ms": 3.161,
+                  "samples": 2,
+                  "scope": "Admission remainder; helper geometry, application orchestration and observation",
+                  "sum_ms": 6.316,
+                  "worst_ms": 3.161
+                },
+                "advance_remainder": {
+                  "p50_ms": 3.731,
+                  "p95_ms": 3.815,
+                  "p99_ms": 3.936,
+                  "samples": 360,
+                  "scope": "Advance excluding measured Rapier step, query flush and pose publication; includes native cohort work",
+                  "sum_ms": 1343.871,
+                  "worst_ms": 4.599
+                },
+                "backend_loaded_intervals": 188,
+                "case_id": "M5-R12-compact-2-contact-s4-001",
+                "compact_loaded_intervals": 188,
+                "compact_loaded_owner": {
+                  "p50_ms": 7.006,
+                  "p95_ms": 7.336,
+                  "p99_ms": 7.599,
+                  "samples": 188,
+                  "scope": "Owner interval with active compact population at entry",
+                  "sum_ms": 1322.079,
+                  "worst_ms": 8.292
+                },
+                "complete_custody": "PASS_EXACT_PARTITION",
+                "completed_native_intervals": 360,
+                "full_bodies": 16,
+                "layout": "contact",
+                "nested_diagnostics": {
+                  "command_latency_usec": {
+                    "p50_ms": 0.0,
+                    "p95_ms": 0.0,
+                    "p99_ms": 0.0,
+                    "samples": 360,
+                    "scope": "Command age, not additive work",
+                    "sum_ms": 0.0,
+                    "worst_ms": 0.0
+                  },
+                  "native_owner_tick_usec": {
+                    "p50_ms": 0.17981999999999998,
+                    "p95_ms": 0.234162,
+                    "p99_ms": 0.344297,
+                    "samples": 360,
+                    "scope": "Nested diagnostic; never add to its containing owner stage: native_owner_tick_usec",
+                    "sum_ms": 68.66180100000001,
+                    "worst_ms": 0.42691199999999996
+                  },
+                  "pose_publication_usec": {
+                    "p50_ms": 0.032,
+                    "p95_ms": 0.039,
+                    "p99_ms": 0.049,
+                    "samples": 360,
+                    "scope": "Nested diagnostic; never add to its containing owner stage: pose_publication_usec",
+                    "sum_ms": 11.652,
+                    "worst_ms": 0.052
+                  },
+                  "query_flush_usec": {
+                    "p50_ms": 0.004,
+                    "p95_ms": 0.07,
+                    "p99_ms": 0.08,
+                    "samples": 360,
+                    "scope": "Nested diagnostic; never add to its containing owner stage: query_flush_usec",
+                    "sum_ms": 9.241,
+                    "worst_ms": 0.122
+                  },
+                  "rapier_space_step_usec": {
+                    "p50_ms": 0.174,
+                    "p95_ms": 0.455,
+                    "p99_ms": 0.527,
+                    "samples": 360,
+                    "scope": "Nested diagnostic; never add to its containing owner stage: rapier_space_step_usec",
+                    "sum_ms": 81.601,
+                    "worst_ms": 0.81
+                  }
+                },
+                "observer": {
+                  "p50_ms": 1.711,
+                  "p95_ms": 1.785,
+                  "p99_ms": 1.893,
+                  "samples": 360,
+                  "scope": "Independent complete census and actual physical evidence after owner sequence",
+                  "sum_ms": 617.823,
+                  "worst_ms": 2.145
+                },
+                "population": 2,
+                "segments": 4
+              },
+              {
+                "actual_contact_samples": {
+                  "compact": 592,
+                  "full": 1238,
+                  "terrain": 186
+                },
+                "admission": {
+                  "p50_ms": 4.529,
+                  "p95_ms": 6.357,
+                  "p99_ms": 6.357,
+                  "samples": 4,
+                  "scope": "Complete synchronous compact admission",
+                  "sum_ms": 19.872,
+                  "worst_ms": 6.357
+                },
+                "admission_unattributed_main": {
+                  "p50_ms": 3.188,
+                  "p95_ms": 3.31,
+                  "p99_ms": 3.31,
+                  "samples": 4,
+                  "scope": "Admission remainder; helper geometry, application orchestration and observation",
+                  "sum_ms": 12.947,
+                  "worst_ms": 3.31
+                },
+                "advance_remainder": {
+                  "p50_ms": 3.984,
+                  "p95_ms": 4.084,
+                  "p99_ms": 4.204,
+                  "samples": 360,
+                  "scope": "Advance excluding measured Rapier step, query flush and pose publication; includes native cohort work",
+                  "sum_ms": 1432.848,
+                  "worst_ms": 4.406
+                },
+                "backend_loaded_intervals": 206,
+                "case_id": "M5-R12-compact-4-contact-s4-001",
+                "compact_loaded_intervals": 123,
+                "compact_loaded_owner": {
+                  "p50_ms": 7.243,
+                  "p95_ms": 7.596,
+                  "p99_ms": 7.649,
+                  "samples": 123,
+                  "scope": "Owner interval with active compact population at entry",
+                  "sum_ms": 898.859,
+                  "worst_ms": 7.649
+                },
+                "complete_custody": "PASS_EXACT_PARTITION",
+                "completed_native_intervals": 360,
+                "full_bodies": 16,
+                "layout": "contact",
+                "nested_diagnostics": {
+                  "command_latency_usec": {
+                    "p50_ms": 0.0,
+                    "p95_ms": 0.0,
+                    "p99_ms": 0.0,
+                    "samples": 360,
+                    "scope": "Command age, not additive work",
+                    "sum_ms": 0.0,
+                    "worst_ms": 0.0
+                  },
+                  "native_owner_tick_usec": {
+                    "p50_ms": 0.181013,
+                    "p95_ms": 0.23663599999999999,
+                    "p99_ms": 0.353231,
+                    "samples": 360,
+                    "scope": "Nested diagnostic; never add to its containing owner stage: native_owner_tick_usec",
+                    "sum_ms": 69.338098,
+                    "worst_ms": 0.417768
+                  },
+                  "pose_publication_usec": {
+                    "p50_ms": 0.032,
+                    "p95_ms": 0.037,
+                    "p99_ms": 0.048,
+                    "samples": 360,
+                    "scope": "Nested diagnostic; never add to its containing owner stage: pose_publication_usec",
+                    "sum_ms": 11.665,
+                    "worst_ms": 0.06
+                  },
+                  "query_flush_usec": {
+                    "p50_ms": 0.019,
+                    "p95_ms": 0.067,
+                    "p99_ms": 0.074,
+                    "samples": 360,
+                    "scope": "Nested diagnostic; never add to its containing owner stage: query_flush_usec",
+                    "sum_ms": 9.561,
+                    "worst_ms": 0.104
+                  },
+                  "rapier_space_step_usec": {
+                    "p50_ms": 0.206,
+                    "p95_ms": 0.423,
+                    "p99_ms": 0.455,
+                    "samples": 360,
+                    "scope": "Nested diagnostic; never add to its containing owner stage: rapier_space_step_usec",
+                    "sum_ms": 81.692,
+                    "worst_ms": 0.618
+                  }
+                },
+                "observer": {
+                  "p50_ms": 2.034,
+                  "p95_ms": 2.139,
+                  "p99_ms": 2.276,
+                  "samples": 360,
+                  "scope": "Independent complete census and actual physical evidence after owner sequence",
+                  "sum_ms": 738.723,
+                  "worst_ms": 5.351
+                },
+                "population": 4,
+                "segments": 4
+              }
+            ],
+            "cross_thread_queue": "NOT_PRESENT_IN_THIS_CONTROL",
+            "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+            "nested_scope_tolerance_usec": 2,
+            "ok": true,
+            "owner_hardware_acceptance": "NOT_ESTABLISHED",
+            "rendering": "NOT_MEASURED",
+            "schema": "cybersand.m5.renaissance.compact-cost-scopes.v1",
+            "source_comparison": "Requires identical harness and independently attributed earlier source; no speedup inferred"
+          }
+        },
+        "continuing_mixed": {
+          "actual_process": {
+            "joined": true,
+            "log_sha256": "7ddc7aa0caeaaea5cb11b9fe15095e60b1957a793376edfef519bdeba399c6a4",
+            "pid": 9455,
+            "returncode": 0,
+            "seconds": 2.7226137269999526
+          },
+          "adverse_controls": 28,
+          "independent_reduction_sha256": "a820d3acab8b603d6f2f772cef8dc9b78c71a3fee6cc5705c6aa8e6613a76aaa",
+          "observations": {
+            "acknowledged_slot_reuses": [
+              {
+                "generation": "5",
+                "old_generation": "1",
+                "resource": "2318",
+                "slot": 0,
+                "tick": 133
+              }
+            ],
+            "all_owner_intervals": {
+              "p50_ms": 9.668,
+              "p95_ms": 10.045,
+              "p99_ms": 10.335,
+              "samples": 168,
+              "scope": "whole owner interval; not isolated Rapier work or sustained loaded throughput",
+              "worst_ms": 10.534
+            },
+            "authored_erased_cells": 6,
+            "case_id": "M5-R6-continuing-mixed-lifecycle-001",
+            "complete_event_custody": "PASS",
+            "completed_intervals": 168,
+            "continuing_active_mixed_cuts": [
+              {
+                "cell": 22,
+                "compact": 1,
+                "moving_native": 9,
+                "parent": "2",
+                "tick": 7
+              },
+              {
+                "cell": 22,
+                "compact": 2,
+                "moving_native": 9,
+                "parent": "6",
+                "tick": 13
+              }
+            ],
+            "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+            "exact_future_continuation": "UNSUPPORTED",
+            "full_body_count": 16,
+            "loaded_mixed_intervals": 157,
+            "loaded_owner_intervals": {
+              "p50_ms": 9.677,
+              "p95_ms": 10.047,
+              "p99_ms": 10.335,
+              "samples": 157,
+              "scope": "whole owner interval; not isolated Rapier work or sustained loaded throughput",
+              "worst_ms": 10.534
+            },
+            "maximum_active_native": 18,
+            "maximum_authoritative_compact": 2,
+            "native_deposited": "18",
+            "ok": true,
+            "retirements": [
+              {
+                "acknowledged_physical_retirement": "PASS",
+                "actual_terrain_geometry": "PASS",
+                "atoms": 9,
+                "exact_native_payload": "PASS",
+                "final_native_support_masks": "PASS_REMOVED",
+                "foreign_support_owner_observations": "PASS_NONE",
+                "generation": "1",
+                "native_tick": "133",
+                "physical_scope": "Resting near-grid ambient RedBrick; <=0.05 cell corner projection residual",
+                "prepared_own_mask_support_cells": 3,
+                "projection_residual": 0.0009155247045709407,
+                "resource": "633"
+              }
+            ],
+            "schema": "cybersand.m5.renaissance-continuing-mixed-reduction.v1",
+            "scope": "Actual one-World stationary-parent RedBrick cuts, selected same-space compact motion, native motion and conservative resting retirement",
+            "simultaneous_native_releases": [
+              {
+                "added": 9,
+                "earlier": 9,
+                "tick": 13
+              }
+            ],
+            "transfers": [
+              {
+                "actual_physical": {
+                  "com": [
+                    2.5,
+                    2.5
+                  ],
+                  "geometry": {
+                    "occupied_collision_cells": 9,
+                    "rectangles": 1
+                  },
+                  "inertia": 13.5,
+                  "mass": 9,
+                  "resource": "633",
+                  "space": "26"
+                },
+                "atoms": 9,
+                "budget": {
+                  "atoms": 64,
+                  "shapes": 16,
+                  "slots": 4
+                },
+                "component_digest": "5722751751767071771",
+                "initial_parent_motion": "STATIONARY",
+                "micro_credit": "PASS",
+                "native_tick": 1,
+                "parent_geometry": "PASS",
+                "source_partition": "PASS",
+                "transaction": "18",
+                "world_identity": "3"
+              },
+              {
+                "admitted_space": "26",
+                "atoms": 9,
+                "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+                "component_digest": "5722751751767071771",
+                "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+                "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+                "material_tuple_partition": "PASS",
+                "motion_admission": "PASS",
+                "native_credit_payload": "PASS",
+                "native_terrain_covers_credit": "PASS",
+                "native_tick": 1,
+                "parent_shapes_after": {
+                  "occupied_collision_cells": 9,
+                  "rectangles": 1
+                },
+                "parent_shapes_before": {
+                  "occupied_collision_cells": 18,
+                  "rectangles": 2
+                },
+                "physical_source_geometry": "PASS",
+                "retained_schedule_lineage": "PASS",
+                "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+                "source_id": "5",
+                "source_resource": "357",
+                "transaction": "20",
+                "world_identity": "3"
+              },
+              {
+                "actual_physical": {
+                  "com": [
+                    2.5,
+                    2.5
+                  ],
+                  "geometry": {
+                    "occupied_collision_cells": 9,
+                    "rectangles": 1
+                  },
+                  "inertia": 13.5,
+                  "mass": 9,
+                  "resource": "657",
+                  "space": "26"
+                },
+                "atoms": 9,
+                "budget": {
+                  "atoms": 64,
+                  "shapes": 16,
+                  "slots": 4
+                },
+                "component_digest": "15523555487668413265",
+                "initial_parent_motion": "STATIONARY",
+                "micro_credit": "PASS",
+                "native_tick": 7,
+                "parent_geometry": "PASS",
+                "source_partition": "PASS",
+                "transaction": "23",
+                "world_identity": "3"
+              },
+              {
+                "admitted_space": "26",
+                "atoms": 9,
+                "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+                "component_digest": "15523555487668413265",
+                "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+                "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+                "material_tuple_partition": "PASS",
+                "motion_admission": "PASS",
+                "native_credit_payload": "PASS",
+                "native_terrain_covers_credit": "PASS",
+                "native_tick": 13,
+                "parent_shapes_after": {
+                  "occupied_collision_cells": 9,
+                  "rectangles": 1
+                },
+                "parent_shapes_before": {
+                  "occupied_collision_cells": 18,
+                  "rectangles": 2
+                },
+                "physical_source_geometry": "PASS",
+                "retained_schedule_lineage": "PASS",
+                "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+                "source_id": "6",
+                "source_resource": "387",
+                "transaction": "25",
+                "world_identity": "3"
+              },
+              {
+                "actual_physical": {
+                  "com": [
+                    2.5,
+                    2.5
+                  ],
+                  "geometry": {
+                    "occupied_collision_cells": 9,
+                    "rectangles": 1
+                  },
+                  "inertia": 13.5,
+                  "mass": 9,
+                  "resource": "2318",
+                  "space": "26"
+                },
+                "atoms": 9,
+                "budget": {
+                  "atoms": 64,
+                  "shapes": 16,
+                  "slots": 4
+                },
+                "component_digest": "15523555487668413265",
+                "initial_parent_motion": "STATIONARY",
+                "micro_credit": "PASS",
+                "native_tick": 133,
+                "parent_geometry": "PASS",
+                "source_partition": "PASS",
+                "transaction": "29",
+                "world_identity": "3"
+              },
+              {
+                "admitted_space": "26",
+                "atoms": 9,
+                "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+                "component_digest": "15523555487668413265",
+                "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+                "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+                "material_tuple_partition": "PASS",
+                "motion_admission": "PASS",
+                "native_credit_payload": "PASS",
+                "native_terrain_covers_credit": "PASS",
+                "native_tick": 133,
+                "parent_shapes_after": {
+                  "occupied_collision_cells": 9,
+                  "rectangles": 1
+                },
+                "parent_shapes_before": {
+                  "occupied_collision_cells": 18,
+                  "rectangles": 2
+                },
+                "physical_source_geometry": "PASS",
+                "retained_schedule_lineage": "PASS",
+                "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+                "source_id": "7",
+                "source_resource": "407",
+                "transaction": "31",
+                "world_identity": "3"
+              }
+            ]
+          }
+        },
+        "matched_contacts": {
+          "actual_process": {
+            "joined": true,
+            "log_sha256": "be0bb36e55e9b5d83820874605e65f01e97179e36f6f50dbf6a20bc4decad7ba",
+            "pid": 9821,
+            "returncode": 0,
+            "seconds": 20.225352553999983
+          },
+          "adverse_controls": 30,
+          "independent_reduction_sha256": "8153889a4a377092a3f16a85cf694a66174a179dba606c9ebdb7ee3dd86e647b",
+          "observations": {
+            "actual_executions": 16,
+            "actual_native_intervals": 2880,
+            "actual_schedule_observation": "PASS",
+            "complete_material_custody": "PASS",
+            "original405_matched_executions": 0,
+            "paired_inputs": 8,
+            "physical_equivalence": "INCONCLUSIVE_NO_ADMITTED_TOLERANCE"
+          },
+          "pairs": [
+            {
+              "case_id": "M5-R9-paired-actual-17-compact-floor-rest-001",
+              "contact_category_disagreements": 0,
+              "equal_motion_intervals": 180,
+              "linear_velocity_difference_cells_per_second": {
+                "p50": 0.0,
+                "p95": 0.0,
+                "p99": 0.0,
+                "rms": 0.0,
+                "samples": 180,
+                "units": "cells/second",
+                "worst": 0.0
+              },
+              "position_difference_cells": {
+                "p50": 0.0,
+                "p95": 0.0,
+                "p99": 0.0,
+                "rms": 0.0,
+                "samples": 180,
+                "units": "cells",
+                "worst": 0.0
+              }
+            },
+            {
+              "case_id": "M5-R9-paired-actual-32-compact-floor-rest-001",
+              "contact_category_disagreements": 0,
+              "equal_motion_intervals": 180,
+              "linear_velocity_difference_cells_per_second": {
+                "p50": 0.0,
+                "p95": 0.0,
+                "p99": 0.0,
+                "rms": 0.0,
+                "samples": 180,
+                "units": "cells/second",
+                "worst": 0.0
+              },
+              "position_difference_cells": {
+                "p50": 0.0,
+                "p95": 0.0,
+                "p99": 0.0,
+                "rms": 0.0,
+                "samples": 180,
+                "units": "cells",
+                "worst": 0.0
+              }
+            },
+            {
+              "case_id": "M5-R9-paired-actual-17-splinter-wall-rotation-001",
+              "contact_category_disagreements": 24,
+              "equal_motion_intervals": 44,
+              "linear_velocity_difference_cells_per_second": {
+                "p50": 0.008738654698336982,
+                "p95": 1.585226937525935,
+                "p99": 3.9116218816876773,
+                "rms": 0.9051527147215409,
+                "samples": 180,
+                "units": "cells/second",
+                "worst": 8.469947794444552
+              },
+              "position_difference_cells": {
+                "p50": 0.16486715268691657,
+                "p95": 0.1867773660795048,
+                "p99": 0.22175919294482832,
+                "rms": 0.14099182197049603,
+                "samples": 180,
+                "units": "cells",
+                "worst": 0.24140211196749747
+              }
+            },
+            {
+              "case_id": "M5-R9-paired-actual-32-splinter-wall-rotation-001",
+              "contact_category_disagreements": 104,
+              "equal_motion_intervals": 78,
+              "linear_velocity_difference_cells_per_second": {
+                "p50": 7.530019312687943e-09,
+                "p95": 0.005243965883673737,
+                "p99": 2.60541729848838,
+                "rms": 5.055562035520558,
+                "samples": 180,
+                "units": "cells/second",
+                "worst": 67.7233925986022
+              },
+              "position_difference_cells": {
+                "p50": 0.15091948014686876,
+                "p95": 0.16735087247012717,
+                "p99": 0.3330316725793884,
+                "rms": 0.12256033178570229,
+                "samples": 180,
+                "units": "cells",
+                "worst": 0.3988239604551126
+              }
+            },
+            {
+              "case_id": "M5-R9-paired-actual-17-L-floor-rotation-001",
+              "contact_category_disagreements": 0,
+              "equal_motion_intervals": 180,
+              "linear_velocity_difference_cells_per_second": {
+                "p50": 0.0,
+                "p95": 0.0,
+                "p99": 0.0,
+                "rms": 0.0,
+                "samples": 180,
+                "units": "cells/second",
+                "worst": 0.0
+              },
+              "position_difference_cells": {
+                "p50": 0.0,
+                "p95": 0.0,
+                "p99": 0.0,
+                "rms": 0.0,
+                "samples": 180,
+                "units": "cells",
+                "worst": 0.0
+              }
+            },
+            {
+              "case_id": "M5-R9-paired-actual-32-L-steps-rotation-001",
+              "contact_category_disagreements": 0,
+              "equal_motion_intervals": 180,
+              "linear_velocity_difference_cells_per_second": {
+                "p50": 0.0,
+                "p95": 0.0,
+                "p99": 0.0,
+                "rms": 0.0,
+                "samples": 180,
+                "units": "cells/second",
+                "worst": 0.0
+              },
+              "position_difference_cells": {
+                "p50": 0.0,
+                "p95": 0.0,
+                "p99": 0.0,
+                "rms": 0.0,
+                "samples": 180,
+                "units": "cells",
+                "worst": 0.0
+              }
+            },
+            {
+              "case_id": "M5-R9-paired-actual-17-irregular-floor-rotation-001",
+              "contact_category_disagreements": 0,
+              "equal_motion_intervals": 180,
+              "linear_velocity_difference_cells_per_second": {
+                "p50": 0.0,
+                "p95": 0.0,
+                "p99": 0.0,
+                "rms": 0.0,
+                "samples": 180,
+                "units": "cells/second",
+                "worst": 0.0
+              },
+              "position_difference_cells": {
+                "p50": 0.0,
+                "p95": 0.0,
+                "p99": 0.0,
+                "rms": 0.0,
+                "samples": 180,
+                "units": "cells",
+                "worst": 0.0
+              }
+            },
+            {
+              "case_id": "M5-R9-paired-actual-32-hollow-steps-rotation-001",
+              "contact_category_disagreements": 0,
+              "equal_motion_intervals": 180,
+              "linear_velocity_difference_cells_per_second": {
+                "p50": 0.0,
+                "p95": 0.0,
+                "p99": 0.0,
+                "rms": 0.0,
+                "samples": 180,
+                "units": "cells/second",
+                "worst": 0.0
+              },
+              "position_difference_cells": {
+                "p50": 0.0,
+                "p95": 0.0,
+                "p99": 0.0,
+                "rms": 0.0,
+                "samples": 180,
+                "units": "cells",
+                "worst": 0.0
+              }
+            }
+          ]
+        },
+        "micro_contacts": {
+          "actual_process": {
+            "joined": true,
+            "log_sha256": "3059cde8ea8a1c7f5fdd4814b8d652826040f693c259b3d0a44eb83808b592e2",
+            "pid": 8912,
+            "returncode": 0,
+            "seconds": 4.577808312999991
+          },
+          "adverse_controls": 6,
+          "independent_reduction_sha256": "e2ecdd81f819cc6dacea89ee7165b5d76f2dfcd1e36cc6513933b008089a0e0a",
+          "observations": {
+            "actual_contact_samples": {
+              "compact": 592,
+              "full": 1238,
+              "terrain": 186
+            },
+            "all_interval_usec": {
+              "p50_ms": 8.082,
+              "p95_ms": 8.403,
+              "p99_ms": 8.665,
+              "samples": 360,
+              "scope": "whole owner interval; not isolated Rapier work or sustained loaded throughput",
+              "worst_ms": 9.936
+            },
+            "case_id": "M5-R9-four-compact-contact-rich-shared-space-001",
+            "complete_material_custody": "PASS",
+            "completed_native_intervals": 360,
+            "distinct_compact_contact_pairs": 4,
+            "full_bodies": 16,
+            "loaded_interval_usec": {
+              "p50_ms": 7.857,
+              "p95_ms": 8.412,
+              "p99_ms": 8.631,
+              "samples": 122,
+              "scope": "whole owner interval; not isolated Rapier work or sustained loaded throughput",
+              "worst_ms": 9.936
+            },
+            "loaded_intervals": 122,
+            "matched_full_body_physical_equivalence": "NOT_EVALUATED",
+            "material_owning_compacts": 4,
+            "ok": true,
+            "schema": "cybersand.m5.renaissance.multiscale-contact-reduction.v1",
+            "segments": 4
+          }
+        },
+        "micro_reuse": {
+          "actual_process": {
+            "joined": true,
+            "log_sha256": "9d61ac6386ef0461f1d5873602a1257f7ccfa2785b5f995bd58420d9dcb19def",
+            "pid": 8887,
+            "returncode": 0,
+            "seconds": 1.7686013169999342
+          },
+          "adverse_controls": 25,
+          "independent_reduction_sha256": "34d0ecb42391eaccbfc4b990da12e63ac054b09bde11559859aab7eb793efdc5",
+          "observations": {
+            "case_id": "M5-R4-resting-compact-native-retirement-reuse-001",
+            "complete_per_material_census": "PASS",
+            "continued_native_intervals": 12,
+            "four_authoritative_slots": "PASS",
+            "known_prefix_partition": {
+              "compact": 5,
+              "world": 4
+            },
+            "live_slot_reuse": {
+              "new_generation": "5",
+              "old_generation": "1",
+              "resource": "668",
+              "slot": 0
+            },
+            "maximum_observed_rotation": 2.65970889756773e-09,
+            "maximum_observed_translation": 177.000915527344,
+            "ok": true,
+            "retirement": {
+              "acknowledged_physical_retirement": "PASS",
+              "actual_terrain_geometry": "PASS",
+              "atoms": 9,
+              "exact_native_payload": "PASS",
+              "final_native_support_masks": "PASS_REMOVED",
+              "foreign_support_owner_observations": "PASS_NONE",
+              "generation": "1",
+              "native_tick": "134",
+              "physical_scope": "Resting near-grid ambient RedBrick; <=0.05 cell corner projection residual",
+              "prepared_own_mask_support_cells": 3,
+              "projection_residual": 0.000915524684364041,
+              "resource": "649"
+            },
+            "sampled_contacts": 28,
+            "schema": "cybersand.m5.renaissance.compact-reuse-reduction.v1",
+            "scope": "One supported resting ambient RedBrick retirement/reuse; exact future solver continuation not claimed",
+            "settling_intervals": 133,
+            "settling_owner_usec": {
+              "p50_ms": 7.213,
+              "p95_ms": 8.055,
+              "p99_ms": 8.333,
+              "samples": 133,
+              "scope": "whole owner interval; not isolated Rapier work or sustained loaded throughput",
+              "worst_ms": 8.352
+            }
+          }
+        },
+        "micro_roster": {
+          "actual_process": {
+            "joined": true,
+            "log_sha256": "6ef65e04169ba86e440ca981030e223650f745e9887893196366a436e0716aaa",
+            "pid": 8852,
+            "returncode": 0,
+            "seconds": 3.4724919499999487
+          },
+          "adverse_controls": 10,
+          "independent_reduction_sha256": "015b1fffe18289e98a652b4e46f82d10d49e8872e5bd1f6ae7d814096b2045d7",
+          "observations": {
+            "cases": [
+              {
+                "actual_resource_disposal": "PASS",
+                "actual_same_space_resource_cohorts": "PASS",
+                "admission_usec": {
+                  "p50_ms": 4.311,
+                  "p95_ms": 6.104,
+                  "p99_ms": 6.104,
+                  "samples": 2,
+                  "scope": "Complete synchronous compact admission: reservation, source debit, actual geometry installation, compact material credit and acknowledgement",
+                  "worst_ms": 6.104
+                },
+                "all_interval_usec": {
+                  "p50_ms": 3.32,
+                  "p95_ms": 3.468,
+                  "p99_ms": 3.64,
+                  "samples": 180,
+                  "scope": "whole owner interval; not isolated Rapier work or sustained loaded throughput",
+                  "worst_ms": 3.641
+                },
+                "case_id": "M5-R2-authoritative-compact-2-s1-001",
+                "complete_per_material_census": "PASS",
+                "exact_source_partition": "PASS",
+                "loaded_interval_usec": {
+                  "p50_ms": 3.315,
+                  "p95_ms": 3.486,
+                  "p99_ms": 3.64,
+                  "samples": 128,
+                  "scope": "whole owner interval; not isolated Rapier work or sustained loaded throughput",
+                  "worst_ms": 3.641
+                },
+                "loaded_intervals": 128,
+                "material_owning_compacts": 2,
+                "mechanical_segments": 1,
+                "native_intervals": 180,
+                "natural_retirement": "NOT_EVALUATED_IN_THIS_SPECIMEN",
+                "ordinary_full_bodies": 16,
+                "sampled_contacts": 664,
+                "shared_rectangle_resources": 1
+              },
+              {
+                "actual_resource_disposal": "PASS",
+                "actual_same_space_resource_cohorts": "PASS",
+                "admission_usec": {
+                  "p50_ms": 4.564,
+                  "p95_ms": 6.026,
+                  "p99_ms": 6.026,
+                  "samples": 4,
+                  "scope": "Complete synchronous compact admission: reservation, source debit, actual geometry installation, compact material credit and acknowledgement",
+                  "worst_ms": 6.026
+                },
+                "all_interval_usec": {
+                  "p50_ms": 7.585,
+                  "p95_ms": 7.884,
+                  "p99_ms": 10.284,
+                  "samples": 180,
+                  "scope": "whole owner interval; not isolated Rapier work or sustained loaded throughput",
+                  "worst_ms": 10.417
+                },
+                "case_id": "M5-R2-authoritative-compact-4-s4-001",
+                "complete_per_material_census": "PASS",
+                "exact_source_partition": "PASS",
+                "loaded_interval_usec": {
+                  "p50_ms": 7.64,
+                  "p95_ms": 7.884,
+                  "p99_ms": 7.994,
+                  "samples": 123,
+                  "scope": "whole owner interval; not isolated Rapier work or sustained loaded throughput",
+                  "worst_ms": 8.198
+                },
+                "loaded_intervals": 123,
+                "material_owning_compacts": 4,
+                "mechanical_segments": 4,
+                "native_intervals": 180,
+                "natural_retirement": "NOT_EVALUATED_IN_THIS_SPECIMEN",
+                "ordinary_full_bodies": 16,
+                "sampled_contacts": 1232,
+                "shared_rectangle_resources": 1
+              }
+            ],
+            "ok": true,
+            "schema": "cybersand.m5.renaissance.compact-roster-reduction.v1"
+          }
+        }
+      },
+      "native_runtime_sha256": "cab40a49daf14a40d0ee0b16835873014d51c030084562d4f2cd492738679536",
+      "rapier_runtime_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+      "source_input_count": 1623,
+      "source_manifest_sha256": "d773f7d55d4f7bc37389c81514210db269818a8ecaaa77e871750028430fc32c"
+    },
+    "windows": {
+      "archive_sha256": "da1cd438098fea0094c2d619f416c78a70156f2c72460889251b4e849c6d932a",
+      "engine": {
+        "archive_sha512": "41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9",
+        "archive_size": 83764371,
+        "console_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+        "runtime_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+        "version": "4.7.stable.official.5b4e0cb0f"
+      },
+      "families": {
+        "brick_crumble": {
+          "actual_process": {
+            "joined": true,
+            "log_sha256": "159758388f57034b376d7307408bf3686246038be373d7c06ba6a46c62a9da90",
+            "pid": 5068,
+            "returncode": 0,
+            "seconds": 9.8599999999999
+          },
+          "adverse_controls": 23,
+          "independent_reduction_sha256": "7a814ba49374f4c207f7fb7332314945188a6e320bb4b6c479c38b1501a10b14",
+          "observations": {
+            "actual_compact_contact_observations": 300,
+            "actual_full_contact_observations": {
+              "compact": 240,
+              "full": 5280,
+              "terrain": 894
+            },
+            "actual_full_mass_com_inertia_pose": "PASS",
+            "actual_whole_owner_disposal": "PASS",
+            "case_id": "M5-R13-gravity-brick-crumble-001",
+            "compact_atoms": 25,
+            "complete_material_custody": "PASS",
+            "exact_cut_sinks": 1,
+            "final_full_atoms": 790,
+            "floor_lower_face_y": 228,
+            "full_bodies": 16,
+            "maximum_full_translation_cells": 4.037340475093805,
+            "maximum_occupied_full_cell_center_y": 223.50726272448344,
+            "mechanical_segments": 4,
+            "native_wall_cells": 2048,
+            "ok": true,
+            "postcut_parent_terrain_contact_observations": 60,
+            "schema": "cybersand.m5.renaissance.brick-crumble-reduction.v1",
+            "scope": "Actual loaded cut and continuing selected mechanics; no general CCD, calibrated mechanics or owner hardware acceptance",
+            "shared_intervals_after_cut": 90,
+            "shared_intervals_before_cut": 90,
+            "verified_retained_source_wake": {
+              "completed_tick": 91,
+              "physics_step": 360,
+              "reason": "changed_geometry_contact_support",
+              "resource_id": "1195",
+              "sleeping_after": false,
+              "sleeping_before": true,
+              "unchanged_pose_and_velocity": true
+            }
+          }
+        },
+        "common_renaissance": {
+          "actual_process": {
+            "joined": true,
+            "log_sha256": "4508a85296dfe782eb5baf5171a6c4b0d31ba8604285fcc29b660374228bab1e",
+            "pid": 2432,
+            "returncode": 0,
+            "seconds": 24.2349999999999
+          },
+          "adverse_controls": 0,
+          "independent_reduction_sha256": "7ff917749c6adc82c8593684cc4635fd65885f0cf0b9528c8c33e16528391b2c",
+          "observations": {
+            "case_count": 405,
+            "common_registry_sha256": "00446a4420fc3828d90a63302ca0fb1b00844cf2ac9c56f8b721b90a8a009148",
+            "complete_inventory_scope": "Per-material census plus exact captured/retained coherent and micro tuple partition",
+            "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+            "executions_count": 30,
+            "historical_adverse_comparisons": "Retained unchanged; no physical equivalence threshold inferred",
+            "mass_policy": "Original unit-square-structural-v1; no calibrated SI claim",
+            "matched_executions": 0,
+            "ok": true,
+            "pairs_count": 15,
+            "partial_original_ids": 15,
+            "physical_disposition": "INCONCLUSIVE",
+            "runtime_fixture_serialization": "Godot JSON numeric normalization compared semantically to exact authenticated original fixture objects",
+            "schema": "cybersand.m5.common-partial-reduction.v1",
+            "successor_selection": "cybersand.m5.common-renaissance-subset.v1"
+          }
+        },
+        "compact_cost_scopes": {
+          "actual_process": {
+            "joined": true,
+            "log_sha256": "8286a121dbeef9f2c12ed766404fce65dc7713a29180c5ed569516310c4f37a2",
+            "pid": 5344,
+            "returncode": 0,
+            "seconds": 21.45399999999995
+          },
+          "adverse_controls": 13,
+          "independent_reduction_sha256": "f4dc05cf727327f008d40c762d3d4404388dee762815cffd31677a29fa6fb801",
+          "observations": {
+            "allocation_and_process_rss": "NOT_MEASURED",
+            "cases": [
+              {
+                "actual_contact_samples": {
+                  "compact": 0,
+                  "full": 520,
+                  "terrain": 144
+                },
+                "admission": {
+                  "p50_ms": 8.82,
+                  "p95_ms": 10.817,
+                  "p99_ms": 10.817,
+                  "samples": 2,
+                  "scope": "Complete synchronous compact admission",
+                  "sum_ms": 19.637,
+                  "worst_ms": 10.817
+                },
+                "admission_unattributed_main": {
+                  "p50_ms": 6.564,
+                  "p95_ms": 6.705,
+                  "p99_ms": 6.705,
+                  "samples": 2,
+                  "scope": "Admission remainder; helper geometry, application orchestration and observation",
+                  "sum_ms": 13.269,
+                  "worst_ms": 6.705
+                },
+                "advance_remainder": {
+                  "p50_ms": 1.659,
+                  "p95_ms": 1.986,
+                  "p99_ms": 2.433,
+                  "samples": 180,
+                  "scope": "Advance excluding measured Rapier step, query flush and pose publication; includes native cohort work",
+                  "sum_ms": 307.809,
+                  "worst_ms": 3.381
+                },
+                "backend_loaded_intervals": 130,
+                "case_id": "M5-R12-compact-2-separated-s1-001",
+                "compact_loaded_intervals": 129,
+                "compact_loaded_owner": {
+                  "p50_ms": 6.188,
+                  "p95_ms": 8.344,
+                  "p99_ms": 11.465,
+                  "samples": 129,
+                  "scope": "Owner interval with active compact population at entry",
+                  "sum_ms": 830.343,
+                  "worst_ms": 13.724
+                },
+                "complete_custody": "PASS_EXACT_PARTITION",
+                "completed_native_intervals": 180,
+                "full_bodies": 16,
+                "layout": "separated",
+                "nested_diagnostics": {
+                  "command_latency_usec": {
+                    "p50_ms": 0.0,
+                    "p95_ms": 0.0,
+                    "p99_ms": 0.0,
+                    "samples": 180,
+                    "scope": "Command age, not additive work",
+                    "sum_ms": 0.0,
+                    "worst_ms": 0.0
+                  },
+                  "native_owner_tick_usec": {
+                    "p50_ms": 0.2161,
+                    "p95_ms": 0.3516,
+                    "p99_ms": 0.3907,
+                    "samples": 180,
+                    "scope": "Nested diagnostic; never add to its containing owner stage: native_owner_tick_usec",
+                    "sum_ms": 40.940400000000004,
+                    "worst_ms": 0.3975
+                  },
+                  "pose_publication_usec": {
+                    "p50_ms": 0.026,
+                    "p95_ms": 0.036,
+                    "p99_ms": 0.054,
+                    "samples": 180,
+                    "scope": "Nested diagnostic; never add to its containing owner stage: pose_publication_usec",
+                    "sum_ms": 4.926,
+                    "worst_ms": 0.062
+                  },
+                  "query_flush_usec": {
+                    "p50_ms": 0.081,
+                    "p95_ms": 0.092,
+                    "p99_ms": 0.151,
+                    "samples": 180,
+                    "scope": "Nested diagnostic; never add to its containing owner stage: query_flush_usec",
+                    "sum_ms": 10.94,
+                    "worst_ms": 0.215
+                  },
+                  "rapier_space_step_usec": {
+                    "p50_ms": 0.252,
+                    "p95_ms": 0.75,
+                    "p99_ms": 5.595,
+                    "samples": 180,
+                    "scope": "Nested diagnostic; never add to its containing owner stage: rapier_space_step_usec",
+                    "sum_ms": 72.295,
+                    "worst_ms": 7.209
+                  }
+                },
+                "observer": {
+                  "p50_ms": 3.553,
+                  "p95_ms": 3.952,
+                  "p99_ms": 4.345,
+                  "samples": 180,
+                  "scope": "Independent complete census and actual physical evidence after owner sequence",
+                  "sum_ms": 648.318,
+                  "worst_ms": 5.818
+                },
+                "population": 2,
+                "segments": 1
+              },
+              {
+                "actual_contact_samples": {
+                  "compact": 0,
+                  "full": 984,
+                  "terrain": 248
+                },
+                "admission": {
+                  "p50_ms": 9.177,
+                  "p95_ms": 10.39,
+                  "p99_ms": 10.39,
+                  "samples": 4,
+                  "scope": "Complete synchronous compact admission",
+                  "sum_ms": 38.084,
+                  "worst_ms": 10.39
+                },
+                "admission_unattributed_main": {
+                  "p50_ms": 6.657,
+                  "p95_ms": 6.743,
+                  "p99_ms": 6.743,
+                  "samples": 4,
+                  "scope": "Admission remainder; helper geometry, application orchestration and observation",
+                  "sum_ms": 26.608,
+                  "worst_ms": 6.743
+                },
+                "advance_remainder": {
+                  "p50_ms": 7.14,
+                  "p95_ms": 8.929,
+                  "p99_ms": 12.117,
+                  "samples": 180,
+                  "scope": "Advance excluding measured Rapier step, query flush and pose publication; includes native cohort work",
+                  "sum_ms": 1320.393,
+                  "worst_ms": 13.118
+                },
+                "backend_loaded_intervals": 134,
+                "case_id": "M5-R12-compact-4-separated-s4-001",
+                "compact_loaded_intervals": 124,
+                "compact_loaded_owner": {
+                  "p50_ms": 14.32,
+                  "p95_ms": 19.881,
+                  "p99_ms": 24.383,
+                  "samples": 124,
+                  "scope": "Owner interval with active compact population at entry",
+                  "sum_ms": 1853.711,
+                  "worst_ms": 31.146
+                },
+                "complete_custody": "PASS_EXACT_PARTITION",
+                "completed_native_intervals": 180,
+                "full_bodies": 16,
+                "layout": "separated",
+                "nested_diagnostics": {
+                  "command_latency_usec": {
+                    "p50_ms": 0.0,
+                    "p95_ms": 0.0,
+                    "p99_ms": 0.0,
+                    "samples": 180,
+                    "scope": "Command age, not additive work",
+                    "sum_ms": 0.0,
+                    "worst_ms": 0.0
+                  },
+                  "native_owner_tick_usec": {
+                    "p50_ms": 0.21280000000000002,
+                    "p95_ms": 0.3604,
+                    "p99_ms": 0.422,
+                    "samples": 180,
+                    "scope": "Nested diagnostic; never add to its containing owner stage: native_owner_tick_usec",
+                    "sum_ms": 41.4011,
+                    "worst_ms": 0.49269999999999997
+                  },
+                  "pose_publication_usec": {
+                    "p50_ms": 0.093,
+                    "p95_ms": 0.119,
+                    "p99_ms": 0.143,
+                    "samples": 180,
+                    "scope": "Nested diagnostic; never add to its containing owner stage: pose_publication_usec",
+                    "sum_ms": 16.951,
+                    "worst_ms": 0.196
+                  },
+                  "query_flush_usec": {
+                    "p50_ms": 0.293,
+                    "p95_ms": 0.348,
+                    "p99_ms": 0.494,
+                    "samples": 180,
+                    "scope": "Nested diagnostic; never add to its containing owner stage: query_flush_usec",
+                    "sum_ms": 41.412,
+                    "worst_ms": 0.638
+                  },
+                  "rapier_space_step_usec": {
+                    "p50_ms": 0.852,
+                    "p95_ms": 2.785,
+                    "p99_ms": 10.938,
+                    "samples": 180,
+                    "scope": "Nested diagnostic; never add to its containing owner stage: rapier_space_step_usec",
+                    "sum_ms": 214.201,
+                    "worst_ms": 15.616
+                  }
+                },
+                "observer": {
+                  "p50_ms": 4.567,
+                  "p95_ms": 5.453,
+                  "p99_ms": 7.034,
+                  "samples": 180,
+                  "scope": "Independent complete census and actual physical evidence after owner sequence",
+                  "sum_ms": 842.861,
+                  "worst_ms": 9.203
+                },
+                "population": 4,
+                "segments": 4
+              },
+              {
+                "actual_contact_samples": {
+                  "compact": 20,
+                  "full": 763,
+                  "terrain": 225
+                },
+                "admission": {
+                  "p50_ms": 9.639,
+                  "p95_ms": 19.015,
+                  "p99_ms": 19.015,
+                  "samples": 2,
+                  "scope": "Complete synchronous compact admission",
+                  "sum_ms": 28.654,
+                  "worst_ms": 19.015
+                },
+                "admission_unattributed_main": {
+                  "p50_ms": 7.118,
+                  "p95_ms": 12.749,
+                  "p99_ms": 12.749,
+                  "samples": 2,
+                  "scope": "Admission remainder; helper geometry, application orchestration and observation",
+                  "sum_ms": 19.867,
+                  "worst_ms": 12.749
+                },
+                "advance_remainder": {
+                  "p50_ms": 6.958,
+                  "p95_ms": 8.523,
+                  "p99_ms": 11.557,
+                  "samples": 360,
+                  "scope": "Advance excluding measured Rapier step, query flush and pose publication; includes native cohort work",
+                  "sum_ms": 2552.532,
+                  "worst_ms": 20.769
+                },
+                "backend_loaded_intervals": 188,
+                "case_id": "M5-R12-compact-2-contact-s4-001",
+                "compact_loaded_intervals": 188,
+                "compact_loaded_owner": {
+                  "p50_ms": 13.383,
+                  "p95_ms": 15.975,
+                  "p99_ms": 18.152,
+                  "samples": 188,
+                  "scope": "Owner interval with active compact population at entry",
+                  "sum_ms": 2564.15,
+                  "worst_ms": 22.252
+                },
+                "complete_custody": "PASS_EXACT_PARTITION",
+                "completed_native_intervals": 360,
+                "full_bodies": 16,
+                "layout": "contact",
+                "nested_diagnostics": {
+                  "command_latency_usec": {
+                    "p50_ms": 0.0,
+                    "p95_ms": 0.0,
+                    "p99_ms": 0.0,
+                    "samples": 360,
+                    "scope": "Command age, not additive work",
+                    "sum_ms": 0.0,
+                    "worst_ms": 0.0
+                  },
+                  "native_owner_tick_usec": {
+                    "p50_ms": 0.21080000000000002,
+                    "p95_ms": 0.3049,
+                    "p99_ms": 0.3896,
+                    "samples": 360,
+                    "scope": "Nested diagnostic; never add to its containing owner stage: native_owner_tick_usec",
+                    "sum_ms": 81.062,
+                    "worst_ms": 0.454
+                  },
+                  "pose_publication_usec": {
+                    "p50_ms": 0.096,
+                    "p95_ms": 0.129,
+                    "p99_ms": 0.155,
+                    "samples": 360,
+                    "scope": "Nested diagnostic; never add to its containing owner stage: pose_publication_usec",
+                    "sum_ms": 35.171,
+                    "worst_ms": 0.259
+                  },
+                  "query_flush_usec": {
+                    "p50_ms": 0.014,
+                    "p95_ms": 0.331,
+                    "p99_ms": 0.36,
+                    "samples": 360,
+                    "scope": "Nested diagnostic; never add to its containing owner stage: query_flush_usec",
+                    "sum_ms": 43.204,
+                    "worst_ms": 0.416
+                  },
+                  "rapier_space_step_usec": {
+                    "p50_ms": 0.647,
+                    "p95_ms": 1.489,
+                    "p99_ms": 2.852,
+                    "samples": 360,
+                    "scope": "Nested diagnostic; never add to its containing owner stage: rapier_space_step_usec",
+                    "sum_ms": 298.3,
+                    "worst_ms": 8.01
+                  }
+                },
+                "observer": {
+                  "p50_ms": 4.133,
+                  "p95_ms": 4.881,
+                  "p99_ms": 6.27,
+                  "samples": 360,
+                  "scope": "Independent complete census and actual physical evidence after owner sequence",
+                  "sum_ms": 1509.63,
+                  "worst_ms": 9.586
+                },
+                "population": 2,
+                "segments": 4
+              },
+              {
+                "actual_contact_samples": {
+                  "compact": 592,
+                  "full": 1238,
+                  "terrain": 186
+                },
+                "admission": {
+                  "p50_ms": 10.436,
+                  "p95_ms": 11.213,
+                  "p99_ms": 11.213,
+                  "samples": 4,
+                  "scope": "Complete synchronous compact admission",
+                  "sum_ms": 41.936,
+                  "worst_ms": 11.213
+                },
+                "admission_unattributed_main": {
+                  "p50_ms": 7.039,
+                  "p95_ms": 7.776,
+                  "p99_ms": 7.776,
+                  "samples": 4,
+                  "scope": "Admission remainder; helper geometry, application orchestration and observation",
+                  "sum_ms": 29.283,
+                  "worst_ms": 7.776
+                },
+                "advance_remainder": {
+                  "p50_ms": 7.469,
+                  "p95_ms": 9.192,
+                  "p99_ms": 12.95,
+                  "samples": 360,
+                  "scope": "Advance excluding measured Rapier step, query flush and pose publication; includes native cohort work",
+                  "sum_ms": 2761.256,
+                  "worst_ms": 15.14
+                },
+                "backend_loaded_intervals": 206,
+                "case_id": "M5-R12-compact-4-contact-s4-001",
+                "compact_loaded_intervals": 123,
+                "compact_loaded_owner": {
+                  "p50_ms": 14.733,
+                  "p95_ms": 20.077,
+                  "p99_ms": 25.843,
+                  "samples": 123,
+                  "scope": "Owner interval with active compact population at entry",
+                  "sum_ms": 1875.982,
+                  "worst_ms": 26.939
+                },
+                "complete_custody": "PASS_EXACT_PARTITION",
+                "completed_native_intervals": 360,
+                "full_bodies": 16,
+                "layout": "contact",
+                "nested_diagnostics": {
+                  "command_latency_usec": {
+                    "p50_ms": 0.0,
+                    "p95_ms": 0.0,
+                    "p99_ms": 0.0,
+                    "samples": 360,
+                    "scope": "Command age, not additive work",
+                    "sum_ms": 0.0,
+                    "worst_ms": 0.0
+                  },
+                  "native_owner_tick_usec": {
+                    "p50_ms": 0.212,
+                    "p95_ms": 0.32939999999999997,
+                    "p99_ms": 0.4294,
+                    "samples": 360,
+                    "scope": "Nested diagnostic; never add to its containing owner stage: native_owner_tick_usec",
+                    "sum_ms": 84.3118,
+                    "worst_ms": 1.4243
+                  },
+                  "pose_publication_usec": {
+                    "p50_ms": 0.098,
+                    "p95_ms": 0.133,
+                    "p99_ms": 0.232,
+                    "samples": 360,
+                    "scope": "Nested diagnostic; never add to its containing owner stage: pose_publication_usec",
+                    "sum_ms": 36.76,
+                    "worst_ms": 0.479
+                  },
+                  "query_flush_usec": {
+                    "p50_ms": 0.083,
+                    "p95_ms": 0.352,
+                    "p99_ms": 0.402,
+                    "samples": 360,
+                    "scope": "Nested diagnostic; never add to its containing owner stage: query_flush_usec",
+                    "sum_ms": 50.626,
+                    "worst_ms": 0.843
+                  },
+                  "rapier_space_step_usec": {
+                    "p50_ms": 0.704,
+                    "p95_ms": 1.554,
+                    "p99_ms": 6.054,
+                    "samples": 360,
+                    "scope": "Nested diagnostic; never add to its containing owner stage: rapier_space_step_usec",
+                    "sum_ms": 319.09,
+                    "worst_ms": 6.703
+                  }
+                },
+                "observer": {
+                  "p50_ms": 4.86,
+                  "p95_ms": 5.911,
+                  "p99_ms": 7.473,
+                  "samples": 360,
+                  "scope": "Independent complete census and actual physical evidence after owner sequence",
+                  "sum_ms": 1785.589,
+                  "worst_ms": 8.833
+                },
+                "population": 4,
+                "segments": 4
+              }
+            ],
+            "cross_thread_queue": "NOT_PRESENT_IN_THIS_CONTROL",
+            "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+            "nested_scope_tolerance_usec": 2,
+            "ok": true,
+            "owner_hardware_acceptance": "NOT_ESTABLISHED",
+            "rendering": "NOT_MEASURED",
+            "schema": "cybersand.m5.renaissance.compact-cost-scopes.v1",
+            "source_comparison": "Requires identical harness and independently attributed earlier source; no speedup inferred"
+          }
+        },
+        "continuing_mixed": {
+          "actual_process": {
+            "joined": true,
+            "log_sha256": "4cd4647bdf00a280c0427a12de50ff66d393032b722b4ebb9d98dfe893c54e9c",
+            "pid": 2316,
+            "returncode": 0,
+            "seconds": 5.015999999999963
+          },
+          "adverse_controls": 28,
+          "independent_reduction_sha256": "03416b33269b5b68e35b194f25fafe25f1a0bdc5e61c914d6eab881c40c73566",
+          "observations": {
+            "acknowledged_slot_reuses": [
+              {
+                "generation": "5",
+                "old_generation": "1",
+                "resource": "2318",
+                "slot": 0,
+                "tick": 133
+              }
+            ],
+            "all_owner_intervals": {
+              "p50_ms": 16.877,
+              "p95_ms": 19.457,
+              "p99_ms": 22.183,
+              "samples": 168,
+              "scope": "whole owner interval; not isolated Rapier work or sustained loaded throughput",
+              "worst_ms": 22.933
+            },
+            "authored_erased_cells": 6,
+            "case_id": "M5-R6-continuing-mixed-lifecycle-001",
+            "complete_event_custody": "PASS",
+            "completed_intervals": 168,
+            "continuing_active_mixed_cuts": [
+              {
+                "cell": 22,
+                "compact": 1,
+                "moving_native": 9,
+                "parent": "2",
+                "tick": 7
+              },
+              {
+                "cell": 22,
+                "compact": 2,
+                "moving_native": 9,
+                "parent": "6",
+                "tick": 13
+              }
+            ],
+            "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+            "exact_future_continuation": "UNSUPPORTED",
+            "full_body_count": 16,
+            "loaded_mixed_intervals": 157,
+            "loaded_owner_intervals": {
+              "p50_ms": 17.048,
+              "p95_ms": 19.617,
+              "p99_ms": 22.183,
+              "samples": 157,
+              "scope": "whole owner interval; not isolated Rapier work or sustained loaded throughput",
+              "worst_ms": 22.933
+            },
+            "maximum_active_native": 18,
+            "maximum_authoritative_compact": 2,
+            "native_deposited": "18",
+            "ok": true,
+            "retirements": [
+              {
+                "acknowledged_physical_retirement": "PASS",
+                "actual_terrain_geometry": "PASS",
+                "atoms": 9,
+                "exact_native_payload": "PASS",
+                "final_native_support_masks": "PASS_REMOVED",
+                "foreign_support_owner_observations": "PASS_NONE",
+                "generation": "1",
+                "native_tick": "133",
+                "physical_scope": "Resting near-grid ambient RedBrick; <=0.05 cell corner projection residual",
+                "prepared_own_mask_support_cells": 3,
+                "projection_residual": 0.0009155247045709407,
+                "resource": "633"
+              }
+            ],
+            "schema": "cybersand.m5.renaissance-continuing-mixed-reduction.v1",
+            "scope": "Actual one-World stationary-parent RedBrick cuts, selected same-space compact motion, native motion and conservative resting retirement",
+            "simultaneous_native_releases": [
+              {
+                "added": 9,
+                "earlier": 9,
+                "tick": 13
+              }
+            ],
+            "transfers": [
+              {
+                "actual_physical": {
+                  "com": [
+                    2.5,
+                    2.5
+                  ],
+                  "geometry": {
+                    "occupied_collision_cells": 9,
+                    "rectangles": 1
+                  },
+                  "inertia": 13.5,
+                  "mass": 9,
+                  "resource": "633",
+                  "space": "26"
+                },
+                "atoms": 9,
+                "budget": {
+                  "atoms": 64,
+                  "shapes": 16,
+                  "slots": 4
+                },
+                "component_digest": "5722751751767071771",
+                "initial_parent_motion": "STATIONARY",
+                "micro_credit": "PASS",
+                "native_tick": 1,
+                "parent_geometry": "PASS",
+                "source_partition": "PASS",
+                "transaction": "18",
+                "world_identity": "3"
+              },
+              {
+                "admitted_space": "26",
+                "atoms": 9,
+                "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+                "component_digest": "5722751751767071771",
+                "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+                "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+                "material_tuple_partition": "PASS",
+                "motion_admission": "PASS",
+                "native_credit_payload": "PASS",
+                "native_terrain_covers_credit": "PASS",
+                "native_tick": 1,
+                "parent_shapes_after": {
+                  "occupied_collision_cells": 9,
+                  "rectangles": 1
+                },
+                "parent_shapes_before": {
+                  "occupied_collision_cells": 18,
+                  "rectangles": 2
+                },
+                "physical_source_geometry": "PASS",
+                "retained_schedule_lineage": "PASS",
+                "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+                "source_id": "5",
+                "source_resource": "357",
+                "transaction": "20",
+                "world_identity": "3"
+              },
+              {
+                "actual_physical": {
+                  "com": [
+                    2.5,
+                    2.5
+                  ],
+                  "geometry": {
+                    "occupied_collision_cells": 9,
+                    "rectangles": 1
+                  },
+                  "inertia": 13.5,
+                  "mass": 9,
+                  "resource": "657",
+                  "space": "26"
+                },
+                "atoms": 9,
+                "budget": {
+                  "atoms": 64,
+                  "shapes": 16,
+                  "slots": 4
+                },
+                "component_digest": "15523555487668413265",
+                "initial_parent_motion": "STATIONARY",
+                "micro_credit": "PASS",
+                "native_tick": 7,
+                "parent_geometry": "PASS",
+                "source_partition": "PASS",
+                "transaction": "23",
+                "world_identity": "3"
+              },
+              {
+                "admitted_space": "26",
+                "atoms": 9,
+                "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+                "component_digest": "15523555487668413265",
+                "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+                "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+                "material_tuple_partition": "PASS",
+                "motion_admission": "PASS",
+                "native_credit_payload": "PASS",
+                "native_terrain_covers_credit": "PASS",
+                "native_tick": 13,
+                "parent_shapes_after": {
+                  "occupied_collision_cells": 9,
+                  "rectangles": 1
+                },
+                "parent_shapes_before": {
+                  "occupied_collision_cells": 18,
+                  "rectangles": 2
+                },
+                "physical_source_geometry": "PASS",
+                "retained_schedule_lineage": "PASS",
+                "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+                "source_id": "6",
+                "source_resource": "387",
+                "transaction": "25",
+                "world_identity": "3"
+              },
+              {
+                "actual_physical": {
+                  "com": [
+                    2.5,
+                    2.5
+                  ],
+                  "geometry": {
+                    "occupied_collision_cells": 9,
+                    "rectangles": 1
+                  },
+                  "inertia": 13.5,
+                  "mass": 9,
+                  "resource": "2318",
+                  "space": "26"
+                },
+                "atoms": 9,
+                "budget": {
+                  "atoms": 64,
+                  "shapes": 16,
+                  "slots": 4
+                },
+                "component_digest": "15523555487668413265",
+                "initial_parent_motion": "STATIONARY",
+                "micro_credit": "PASS",
+                "native_tick": 133,
+                "parent_geometry": "PASS",
+                "source_partition": "PASS",
+                "transaction": "29",
+                "world_identity": "3"
+              },
+              {
+                "admitted_space": "26",
+                "atoms": 9,
+                "complete_world_inventory": "NOT_PROVEN_BY_TRANSACTION_SUBTOTAL",
+                "component_digest": "15523555487668413265",
+                "continued_motion": "NOT_PROVEN_BY_TRANSFER_RECEIPT",
+                "destination_schedule_lineage": "AUDIT_CAPTURE_ONLY_NOT_NATIVE_RUNTIME_IDENTITY",
+                "material_tuple_partition": "PASS",
+                "motion_admission": "PASS",
+                "native_credit_payload": "PASS",
+                "native_terrain_covers_credit": "PASS",
+                "native_tick": 133,
+                "parent_shapes_after": {
+                  "occupied_collision_cells": 9,
+                  "rectangles": 1
+                },
+                "parent_shapes_before": {
+                  "occupied_collision_cells": 18,
+                  "rectangles": 2
+                },
+                "physical_source_geometry": "PASS",
+                "retained_schedule_lineage": "PASS",
+                "runtime_attribution": "REQUIRES_MATCHING_BUILD_AND_EXECUTION_CUSTODY",
+                "source_id": "7",
+                "source_resource": "407",
+                "transaction": "31",
+                "world_identity": "3"
+              }
+            ]
+          }
+        },
+        "matched_contacts": {
+          "actual_process": {
+            "joined": true,
+            "log_sha256": "c5caab2db4e0816941f2b3ea53e3c1735c14d97fb3486530126e2027ffb2aa67",
+            "pid": 2900,
+            "returncode": 0,
+            "seconds": 35.343000000000075
+          },
+          "adverse_controls": 30,
+          "independent_reduction_sha256": "32824c1d3be799a468fba199179484c1d374b8ff2b54f0c555e6c31f1996e5e2",
+          "observations": {
+            "actual_executions": 16,
+            "actual_native_intervals": 2880,
+            "actual_schedule_observation": "PASS",
+            "complete_material_custody": "PASS",
+            "original405_matched_executions": 0,
+            "paired_inputs": 8,
+            "physical_equivalence": "INCONCLUSIVE_NO_ADMITTED_TOLERANCE"
+          },
+          "pairs": [
+            {
+              "case_id": "M5-R9-paired-actual-17-compact-floor-rest-001",
+              "contact_category_disagreements": 0,
+              "equal_motion_intervals": 180,
+              "linear_velocity_difference_cells_per_second": {
+                "p50": 0.0,
+                "p95": 0.0,
+                "p99": 0.0,
+                "rms": 0.0,
+                "samples": 180,
+                "units": "cells/second",
+                "worst": 0.0
+              },
+              "position_difference_cells": {
+                "p50": 0.0,
+                "p95": 0.0,
+                "p99": 0.0,
+                "rms": 0.0,
+                "samples": 180,
+                "units": "cells",
+                "worst": 0.0
+              }
+            },
+            {
+              "case_id": "M5-R9-paired-actual-32-compact-floor-rest-001",
+              "contact_category_disagreements": 0,
+              "equal_motion_intervals": 180,
+              "linear_velocity_difference_cells_per_second": {
+                "p50": 0.0,
+                "p95": 0.0,
+                "p99": 0.0,
+                "rms": 0.0,
+                "samples": 180,
+                "units": "cells/second",
+                "worst": 0.0
+              },
+              "position_difference_cells": {
+                "p50": 0.0,
+                "p95": 0.0,
+                "p99": 0.0,
+                "rms": 0.0,
+                "samples": 180,
+                "units": "cells",
+                "worst": 0.0
+              }
+            },
+            {
+              "case_id": "M5-R9-paired-actual-17-splinter-wall-rotation-001",
+              "contact_category_disagreements": 24,
+              "equal_motion_intervals": 44,
+              "linear_velocity_difference_cells_per_second": {
+                "p50": 0.008738654698336982,
+                "p95": 1.585226937525935,
+                "p99": 3.9116218816876773,
+                "rms": 0.9051527147215409,
+                "samples": 180,
+                "units": "cells/second",
+                "worst": 8.469947794444552
+              },
+              "position_difference_cells": {
+                "p50": 0.16486678746624525,
+                "p95": 0.1867773660795048,
+                "p99": 0.221759112680617,
+                "rms": 0.14099176619794898,
+                "samples": 180,
+                "units": "cells",
+                "worst": 0.24140202879580241
+              }
+            },
+            {
+              "case_id": "M5-R9-paired-actual-32-splinter-wall-rotation-001",
+              "contact_category_disagreements": 104,
+              "equal_motion_intervals": 78,
+              "linear_velocity_difference_cells_per_second": {
+                "p50": 7.530019312687943e-09,
+                "p95": 0.005243965883673737,
+                "p99": 2.60541729848838,
+                "rms": 5.055562035520558,
+                "samples": 180,
+                "units": "cells/second",
+                "worst": 67.7233925986022
+              },
+              "position_difference_cells": {
+                "p50": 0.15091948014686876,
+                "p95": 0.16735087360144776,
+                "p99": 0.3330316725793884,
+                "rms": 0.12256033238381442,
+                "samples": 180,
+                "units": "cells",
+                "worst": 0.3988239604551126
+              }
+            },
+            {
+              "case_id": "M5-R9-paired-actual-17-L-floor-rotation-001",
+              "contact_category_disagreements": 0,
+              "equal_motion_intervals": 180,
+              "linear_velocity_difference_cells_per_second": {
+                "p50": 0.0,
+                "p95": 0.0,
+                "p99": 0.0,
+                "rms": 0.0,
+                "samples": 180,
+                "units": "cells/second",
+                "worst": 0.0
+              },
+              "position_difference_cells": {
+                "p50": 0.0,
+                "p95": 0.0,
+                "p99": 0.0,
+                "rms": 0.0,
+                "samples": 180,
+                "units": "cells",
+                "worst": 0.0
+              }
+            },
+            {
+              "case_id": "M5-R9-paired-actual-32-L-steps-rotation-001",
+              "contact_category_disagreements": 0,
+              "equal_motion_intervals": 180,
+              "linear_velocity_difference_cells_per_second": {
+                "p50": 0.0,
+                "p95": 0.0,
+                "p99": 0.0,
+                "rms": 0.0,
+                "samples": 180,
+                "units": "cells/second",
+                "worst": 0.0
+              },
+              "position_difference_cells": {
+                "p50": 0.0,
+                "p95": 0.0,
+                "p99": 0.0,
+                "rms": 0.0,
+                "samples": 180,
+                "units": "cells",
+                "worst": 0.0
+              }
+            },
+            {
+              "case_id": "M5-R9-paired-actual-17-irregular-floor-rotation-001",
+              "contact_category_disagreements": 0,
+              "equal_motion_intervals": 180,
+              "linear_velocity_difference_cells_per_second": {
+                "p50": 0.0,
+                "p95": 0.0,
+                "p99": 0.0,
+                "rms": 0.0,
+                "samples": 180,
+                "units": "cells/second",
+                "worst": 0.0
+              },
+              "position_difference_cells": {
+                "p50": 0.0,
+                "p95": 0.0,
+                "p99": 0.0,
+                "rms": 0.0,
+                "samples": 180,
+                "units": "cells",
+                "worst": 0.0
+              }
+            },
+            {
+              "case_id": "M5-R9-paired-actual-32-hollow-steps-rotation-001",
+              "contact_category_disagreements": 0,
+              "equal_motion_intervals": 180,
+              "linear_velocity_difference_cells_per_second": {
+                "p50": 0.0,
+                "p95": 0.0,
+                "p99": 0.0,
+                "rms": 0.0,
+                "samples": 180,
+                "units": "cells/second",
+                "worst": 0.0
+              },
+              "position_difference_cells": {
+                "p50": 0.0,
+                "p95": 0.0,
+                "p99": 0.0,
+                "rms": 0.0,
+                "samples": 180,
+                "units": "cells",
+                "worst": 0.0
+              }
+            }
+          ]
+        },
+        "micro_contacts": {
+          "actual_process": {
+            "joined": true,
+            "log_sha256": "224ca65d86f747d138d3123e362063f283bf83e6dd76d21940846224e19ddea1",
+            "pid": 7924,
+            "returncode": 0,
+            "seconds": 8.078000000000088
+          },
+          "adverse_controls": 6,
+          "independent_reduction_sha256": "22a7a57a6d5efb42c06cac07e09bda01b31280e81208ae62f1104e118e69fbda",
+          "observations": {
+            "actual_contact_samples": {
+              "compact": 592,
+              "full": 1238,
+              "terrain": 186
+            },
+            "all_interval_usec": {
+              "p50_ms": 13.946,
+              "p95_ms": 17.265,
+              "p99_ms": 21.343,
+              "samples": 360,
+              "scope": "whole owner interval; not isolated Rapier work or sustained loaded throughput",
+              "worst_ms": 22.352
+            },
+            "case_id": "M5-R9-four-compact-contact-rich-shared-space-001",
+            "complete_material_custody": "PASS",
+            "completed_native_intervals": 360,
+            "distinct_compact_contact_pairs": 4,
+            "full_bodies": 16,
+            "loaded_interval_usec": {
+              "p50_ms": 14.002,
+              "p95_ms": 16.002,
+              "p99_ms": 19.653,
+              "samples": 122,
+              "scope": "whole owner interval; not isolated Rapier work or sustained loaded throughput",
+              "worst_ms": 22.253
+            },
+            "loaded_intervals": 122,
+            "matched_full_body_physical_equivalence": "NOT_EVALUATED",
+            "material_owning_compacts": 4,
+            "ok": true,
+            "schema": "cybersand.m5.renaissance.multiscale-contact-reduction.v1",
+            "segments": 4
+          }
+        },
+        "micro_reuse": {
+          "actual_process": {
+            "joined": true,
+            "log_sha256": "c842d69e88c1eba3dadfc78d156c953b8749781f129e58f21f9a1e693c980dcd",
+            "pid": 3928,
+            "returncode": 0,
+            "seconds": 3.2970000000000255
+          },
+          "adverse_controls": 25,
+          "independent_reduction_sha256": "69ee3704cc136aabdad84863b3b89638cb6bd1a65a1fdec4d956105ffbdd6410",
+          "observations": {
+            "case_id": "M5-R4-resting-compact-native-retirement-reuse-001",
+            "complete_per_material_census": "PASS",
+            "continued_native_intervals": 12,
+            "four_authoritative_slots": "PASS",
+            "known_prefix_partition": {
+              "compact": 5,
+              "world": 4
+            },
+            "live_slot_reuse": {
+              "new_generation": "5",
+              "old_generation": "1",
+              "resource": "668",
+              "slot": 0
+            },
+            "maximum_observed_rotation": 2.65970889756773e-09,
+            "maximum_observed_translation": 177.000915527344,
+            "ok": true,
+            "retirement": {
+              "acknowledged_physical_retirement": "PASS",
+              "actual_terrain_geometry": "PASS",
+              "atoms": 9,
+              "exact_native_payload": "PASS",
+              "final_native_support_masks": "PASS_REMOVED",
+              "foreign_support_owner_observations": "PASS_NONE",
+              "generation": "1",
+              "native_tick": "134",
+              "physical_scope": "Resting near-grid ambient RedBrick; <=0.05 cell corner projection residual",
+              "prepared_own_mask_support_cells": 3,
+              "projection_residual": 0.000915524684364041,
+              "resource": "649"
+            },
+            "sampled_contacts": 28,
+            "schema": "cybersand.m5.renaissance.compact-reuse-reduction.v1",
+            "scope": "One supported resting ambient RedBrick retirement/reuse; exact future solver continuation not claimed",
+            "settling_intervals": 133,
+            "settling_owner_usec": {
+              "p50_ms": 13.405,
+              "p95_ms": 16.533,
+              "p99_ms": 23.016,
+              "samples": 133,
+              "scope": "whole owner interval; not isolated Rapier work or sustained loaded throughput",
+              "worst_ms": 23.922
+            }
+          }
+        },
+        "micro_roster": {
+          "actual_process": {
+            "joined": true,
+            "log_sha256": "8adf1b08cfc1fa483471183af5ab2fbefd39661feb4f66d8649736911eb53931",
+            "pid": 2960,
+            "returncode": 0,
+            "seconds": 6.4220000000000255
+          },
+          "adverse_controls": 10,
+          "independent_reduction_sha256": "3699f6e587ecb501af3e66589ed79963de85bfdf214d5059afcc4b36ee985c91",
+          "observations": {
+            "cases": [
+              {
+                "actual_resource_disposal": "PASS",
+                "actual_same_space_resource_cohorts": "PASS",
+                "admission_usec": {
+                  "p50_ms": 8.53,
+                  "p95_ms": 10.037,
+                  "p99_ms": 10.037,
+                  "samples": 2,
+                  "scope": "Complete synchronous compact admission: reservation, source debit, actual geometry installation, compact material credit and acknowledgement",
+                  "worst_ms": 10.037
+                },
+                "all_interval_usec": {
+                  "p50_ms": 5.865,
+                  "p95_ms": 6.789,
+                  "p99_ms": 8.256,
+                  "samples": 180,
+                  "scope": "whole owner interval; not isolated Rapier work or sustained loaded throughput",
+                  "worst_ms": 8.776
+                },
+                "case_id": "M5-R2-authoritative-compact-2-s1-001",
+                "complete_per_material_census": "PASS",
+                "exact_source_partition": "PASS",
+                "loaded_interval_usec": {
+                  "p50_ms": 5.877,
+                  "p95_ms": 7.143,
+                  "p99_ms": 7.95,
+                  "samples": 128,
+                  "scope": "whole owner interval; not isolated Rapier work or sustained loaded throughput",
+                  "worst_ms": 8.256
+                },
+                "loaded_intervals": 128,
+                "material_owning_compacts": 2,
+                "mechanical_segments": 1,
+                "native_intervals": 180,
+                "natural_retirement": "NOT_EVALUATED_IN_THIS_SPECIMEN",
+                "ordinary_full_bodies": 16,
+                "sampled_contacts": 664,
+                "shared_rectangle_resources": 1
+              },
+              {
+                "actual_resource_disposal": "PASS",
+                "actual_same_space_resource_cohorts": "PASS",
+                "admission_usec": {
+                  "p50_ms": 8.891,
+                  "p95_ms": 9.3,
+                  "p99_ms": 9.3,
+                  "samples": 4,
+                  "scope": "Complete synchronous compact admission: reservation, source debit, actual geometry installation, compact material credit and acknowledgement",
+                  "worst_ms": 9.3
+                },
+                "all_interval_usec": {
+                  "p50_ms": 14.089,
+                  "p95_ms": 16.26,
+                  "p99_ms": 18.486,
+                  "samples": 180,
+                  "scope": "whole owner interval; not isolated Rapier work or sustained loaded throughput",
+                  "worst_ms": 22.061
+                },
+                "case_id": "M5-R2-authoritative-compact-4-s4-001",
+                "complete_per_material_census": "PASS",
+                "exact_source_partition": "PASS",
+                "loaded_interval_usec": {
+                  "p50_ms": 13.872,
+                  "p95_ms": 16.22,
+                  "p99_ms": 18.449,
+                  "samples": 123,
+                  "scope": "whole owner interval; not isolated Rapier work or sustained loaded throughput",
+                  "worst_ms": 22.061
+                },
+                "loaded_intervals": 123,
+                "material_owning_compacts": 4,
+                "mechanical_segments": 4,
+                "native_intervals": 180,
+                "natural_retirement": "NOT_EVALUATED_IN_THIS_SPECIMEN",
+                "ordinary_full_bodies": 16,
+                "sampled_contacts": 1232,
+                "shared_rectangle_resources": 1
+              }
+            ],
+            "ok": true,
+            "schema": "cybersand.m5.renaissance.compact-roster-reduction.v1"
+          }
+        }
+      },
+      "native_runtime_sha256": "0af1a0cebecec72514516ac417b498ef01c3405b9a4036c959e762f4ddcd6075",
+      "rapier_runtime_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
+      "source_input_count": 1623,
+      "source_manifest_sha256": "055ca13b16e90b4d1ad12e31e812ac516d36c1e46b24bb05d34449b15c1dadee"
+    }
+  },
+  "schema": "cybersand.m5.checkpoint-g-mechanics-independent-readback.v1",
+  "selected_source_files_verified": {
+    "godot/native_extension/object_shard_m5_compact_frontier.inc": "7ac25ca93ffd377f2ed0a35bfdae5e771f94b6fd80b163b2c577558eb77a941d",
+    "godot/native_extension/object_shard_m5_full_payload_readback.inc": "608475d2fc719c16965967d6e784156c7ccf67bb30c75731e60a518afe820444",
+    "godot/native_extension/object_shard_m5_micro_readback.inc": "982149afc7ad2870cf53a2957b0088ca5d8bf6ec0a3bca85692cec660253f845",
+    "godot/native_extension/object_shard_m5_micro_retirement.inc": "65a9b381f9faed94234814d6885eb0942e45e43bf936676921afa866b52283bf",
+    "godot/scripts/object_shard_m5_representation_policy.gd": "9349f2751dbf9d5bf83494e165ff0b322dae9c3f0469ec08ce94755b762232a1",
+    "godot/scripts/object_shard_microfragment_destination.gd": "fa0e95e741176116071f5ec74ef7592a475ab676381c8861e902382d528d9edc",
+    "godot/scripts/object_shard_owned_session.gd": "0050a601e352e62630dcba2ded2e1fee74f982bef3ea64395e60875c344b8e7f",
+    "godot/tests/test_object_shard_m5_brick_crumble.gd": "5c4ac4ba41c08a2964aed1622fc20783713cfa60760c576c7591e15c07dbdf93",
+    "godot/tests/test_object_shard_m5_common_renaissance.gd": "5f5da26aec22c81ac074a78bcec2e8455ca744fefec522670afa931ce6b321ef",
+    "godot/tests/test_object_shard_m5_compact_cost_scopes.gd": "dd8ee940c058064c68b8d6f8bea39b3060967c87f2324733f9d99e876b6f4e33",
+    "godot/tests/test_object_shard_m5_continuing_mixed.gd": "f6c0304310ff0ff86203ed1b5ec5a88cb8b36ac18e4e049e58860a6950bf336e",
+    "godot/tests/test_object_shard_m5_matched_contacts.gd": "c837273344330ba47cbeed28ddc2b7a5d3ccddb0c7d98bbef556eca66f60d2ec",
+    "godot/tests/test_object_shard_m5_micro_contacts.gd": "ee7592dce1da8615d8edcab9a580c5f86b8b17f8bc42bcbd66f4820c756825f9",
+    "godot/tests/test_object_shard_m5_micro_reuse.gd": "16ce8db3c5f0960fbea076698aac7768bcaa222563e399a610b8548ceed92e80",
+    "godot/tests/test_object_shard_m5_micro_roster.gd": "380b3717ca80e8634c98f084a4dbfda4f77325c245640b953e9ed985510bc270",
+    "godot/tests/test_object_shard_m5_representation_policy.gd": "c23d48786675d9ca013e2a5197ca39be540ab3afffd823724871e25498ff1a1f",
+    "tools/objectshard_m5/synthesis_qualification/reduce_representation_policy.py": "a6fc34d3a3059d48a736f9322858a2a133f6a8b07e010c17f02da3ee5e9c6898"
+  },
+  "source": "25fbf19673ca2e0e00408bf05c2093465462025d",
+  "tree": "558b13c31d8309c6feeff1636146e8df98634103"
+}

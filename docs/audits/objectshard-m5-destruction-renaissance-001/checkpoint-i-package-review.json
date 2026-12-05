@@ -1,0 +1,209 @@
+{
+  "actual_extracted_launches": {
+    "extracted-graphical-launch": {
+      "actual_executable_project_scene": "PASS",
+      "display": "Windows",
+      "log_sha256": "b18cbd40a985f5eac799cd93b6e9375e236829c9070c49d44f83044d12027818",
+      "returncode": 0
+    },
+    "extracted-owner-launcher": {
+      "actual_executable_project_scene": "PASS",
+      "display": "headless",
+      "log_sha256": "807bb56f200bb584ed7102d08ca9b8f25ea0a71c2618fc6e2c0715d56c0b150d",
+      "returncode": 0
+    }
+  },
+  "artifact_archive_bytes": 114384850,
+  "artifact_archive_sha256": "ff5ae8dccf6c799f54c5d8f55c19ea49bb9d700db9cfa8562ac115ea26b12034",
+  "artifact_id": 15918951351,
+  "both_archive_crcs": "PASS",
+  "captures": [
+    {
+      "bytes": 73431,
+      "case": "m5-capacity-before",
+      "file": "windows-captures/object-shard-m5-capacity-before.png",
+      "height": 578,
+      "sha256": "a66e6f78b8bce826e8776e203d04f8cf77e1660c3f4b609c2779497f2df1b371",
+      "width": 1028
+    },
+    {
+      "bytes": 70928,
+      "case": "m5-static-native-placement",
+      "file": "windows-captures/object-shard-m5-static-native-placement.png",
+      "height": 578,
+      "sha256": "6494f26aa393adee9e24b2115fc6552da29f89684b2d8e30428b1b29c571d573",
+      "width": 1028
+    },
+    {
+      "bytes": 72290,
+      "case": "m5-moving-native-debris",
+      "file": "windows-captures/object-shard-m5-moving-native-debris.png",
+      "height": 578,
+      "sha256": "a5678539cd2db30ed829fafda4a71bbcb4a9286daa26863198333fa749747b73",
+      "width": 1028
+    },
+    {
+      "bytes": 75200,
+      "case": "m5-mixed-destruction",
+      "file": "windows-captures/object-shard-m5-mixed-destruction.png",
+      "height": 578,
+      "sha256": "70ea53a099733eb3bd9c1384ce701ec3c57092d90b84040c9d966d6a6e348805",
+      "width": 1028
+    }
+  ],
+  "complete_manifest_entries_verified": 1842,
+  "complete_package_qualification": true,
+  "complete_review_in_raw_evidence": "windows-package-independent-review.json",
+  "default_owner": {
+    "process": {
+      "command": [
+        "C:\\Windows\\system32\\cmd.exe",
+        "/d",
+        "/c",
+        "D:\\a\\_temp\\m5-extracted-_pow1ud9\\CyberSand-ObjectShard-M5-Destruction-Renaissance-Windows-caee385d5dc09e1f193d3db97b12d32a08be118b\\Open Destruction Laboratory.cmd"
+      ],
+      "cwd": "D:\\a\\cybersand\\cybersand\\build\\m5-synthesis\\windows-evaluator\\CyberSand-ObjectShard-M5-Destruction-Renaissance-Windows-caee385d5dc09e1f193d3db97b12d32a08be118b-package-evidence\\unrelated-working-directory",
+      "diagnostics": [],
+      "joined": true,
+      "log_sha256": "98686c85824849051de5d27edccc5dcd1d08aa0c6a7b8084a6c8e76907cf2ba6",
+      "mode": "actual no-argument owner CMD",
+      "ok": true,
+      "owner_physical_acceptance": false,
+      "pid": 1260,
+      "ready_report": {
+        "display": "Windows",
+        "display_observation": {
+          "configured_target": [
+            1920,
+            1080
+          ],
+          "logical_size": [
+            1920.0,
+            1080.0
+          ],
+          "rendered_viewport_pixels": [
+            0,
+            0
+          ],
+          "screen_pixels": [
+            1024,
+            768
+          ],
+          "window_pixels": [
+            1028,
+            749
+          ]
+        },
+        "engine": "4.7-stable (official)",
+        "executable_path": "D:/a/_temp/m5-extracted-_pow1ud9/CyberSand-ObjectShard-M5-Destruction-Renaissance-Windows-caee385d5dc09e1f193d3db97b12d32a08be118b/Godot_v4.7-stable_win64.exe",
+        "experimental": true,
+        "ok": true,
+        "platform": "Windows",
+        "project_path": "D:/a/_temp/m5-extracted-_pow1ud9/CyberSand-ObjectShard-M5-Destruction-Renaissance-Windows-caee385d5dc09e1f193d3db97b12d32a08be118b/godot/",
+        "scene": "res://object_shard_m5_destruction.tscn",
+        "scene_path": "res://object_shard_m5_destruction.tscn"
+      },
+      "returncode": 0,
+      "scope": "Hosted default-window launch/WM_CLOSE; owner Windows 11 GPU evaluation remains pending",
+      "seconds": 14.531999999999925,
+      "timed_out": false,
+      "timeout_seconds": 120,
+      "unsupported_renderer_reported": false,
+      "wm_close": [
+        {
+          "message": "WM_CLOSE",
+          "pid": 3364,
+          "window": 1507844
+        }
+      ]
+    },
+    "qualified": true,
+    "renderer_unavailable": false
+  },
+  "display_observation": {
+    "configured_target": [
+      1920,
+      1080
+    ],
+    "logical_size": [
+      1920.0,
+      1080.0
+    ],
+    "rendered_viewport_pixels": [
+      1028,
+      578
+    ],
+    "screen_pixels": [
+      1024,
+      768
+    ],
+    "window_pixels": [
+      1028,
+      749
+    ]
+  },
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "evaluator_profile": "renaissance",
+  "independent_complete_review_sha256": "0df1b315e52f13a93f4432b33bc083b2365460b5a301dc62f1dc6d1808d904ee",
+  "local_readback_failures": "offline-readback-local-failures.json in raw archive; original hosted execution is separate",
+  "long_path_refused_before_engine": true,
+  "manifest_sha256": "5d82f3faa4f4c3814a8743c5f8c53f0c69c87b832eb590bbcc8b453600012887",
+  "missing_native_refused_before_engine": true,
+  "native_runtime_bytes": 8823808,
+  "native_runtime_sha256": "b11605ddb8b203437886bb4992b6c08e6775971e9899b6ca09fa9a04363c187f",
+  "offline_bounded_adapter": {
+    "adapter_sha256": "4910b69edabd5b0f8b0988a8c6338b322c8e1f10e7bcfdc64fb7b772c762508f",
+    "artifact_changed": false,
+    "frozen_reviewer_sha256": "4c2c193bc3d09c46539a6cc175ea994891ec117d71f2b3446ebd0ea737a5f6e4",
+    "metadata_projection": [
+      {
+        "bytes": 392314084,
+        "fields": [
+          "native_runtime_sha256",
+          "ok",
+          "platform",
+          "rapier_runtime_sha256",
+          "source",
+          "tree"
+        ],
+        "file": "hosted-qualification.json",
+        "full_json_grammar_and_duplicate_keys": "PASS",
+        "scope": "All frozen reader accesses preserved; complete payload bytes verified against manifest",
+        "semantic_fingerprint": "37d99856ef83b699a0d856c5cd50927327ea7d1a0a519a4c533b1ad86319b393",
+        "sha256": "a118a714124cdf17bbb3b03f12432d81bb46860e0cb4abcab87bc36a8da4b7ca"
+      }
+    ],
+    "runtime_source_changed": false,
+    "scope": "Independent offline memory-bounded invocation; frozen sourceI reviewer assertions unchanged",
+    "semantic_reader_sha256": "d6e3cf5eec6d3d48dbb99a14316da0415a93452d20a9dcd0382e391d1782c058"
+  },
+  "owner_physical_acceptance": false,
+  "packaged_compiled_inputs_verified": 42,
+  "produced_archive": "CyberSand-ObjectShard-M5-Destruction-Renaissance-Windows-caee385d5dc09e1f193d3db97b12d32a08be118b.zip",
+  "produced_archive_bytes": 121598572,
+  "produced_archive_sha256": "72883babdd46d3274a99b72f407995739b7ad71382692c1df8722fbd67f81dbe",
+  "production_admission": false,
+  "profile_control_scope": "Version metadata/parser controls; independent actual launch, CRC, inventory and physical review remain separately required",
+  "profile_metadata_adverse_refusals": [
+    "missing_archive",
+    "multiple_version_archives",
+    "unknown_archive_version",
+    "other_archive_current_manifest",
+    "other_manifest_schema",
+    "other_actual_scene",
+    "other_manifest_and_scene_current_archive",
+    "other_terminal_marker",
+    "mixed_terminal_markers",
+    "other_ready_marker",
+    "mixed_ready_markers",
+    "other_complete_package_schema"
+  ],
+  "rapier_runtime_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
+  "reviewer_sha256": "4c2c193bc3d09c46539a6cc175ea994891ec117d71f2b3446ebd0ea737a5f6e4",
+  "run": 47485245231,
+  "schema": "cybersand.m5.renaissance.checkpoint-i-independent-package-review.v1",
+  "scope": "Full portable inventory and runtime bytes, actual original Windows extraction/launch/WM_CLOSE receipts, source-bound frozen reviewer through principal-reviewed bounded metadata projection; owner hardware remains unassessed.",
+  "source": "caee385d5dc09e1f193d3db97b12d32a08be118b",
+  "target_resolution_exercised": false,
+  "tree": "a710810202326a855600dac39127351d6a0c9d41"
+}

@@ -1,0 +1,81 @@
+{
+  "H_scope": "H changes only the policy reader and owner guide; unchanged log loader still has this source-level defect. H actual result remains separately observed.",
+  "actual_script_checks": 226,
+  "actual_script_failures": 0,
+  "all_other_leaf_fields_equal": true,
+  "archive_mutated": false,
+  "artifact_id": 15917766237,
+  "artifact_sha256": "da1cd438098fea0094c2d619f416c78a70156f2c72460889251b4e849c6d932a",
+  "cause": "build_and_run.py used Path.read_text(errors=replace) without an explicit encoding when parsing the original retained log.",
+  "different_leaf_fields": [
+    {
+      "actual_utf8": "25 occupied cells / 7\u00d77 / 1 exact rectangles\nMaterials { 43: 25 }\nNative: grid/angle/spin\nCompact: candidate\nActual reservation and physical eligibility remain required.",
+      "path": "/records/0/manual_events/3/owner_events/4/receipt/summary",
+      "retained_locale_decoded": "25 occupied cells / 7\u00c3\u20147 / 1 exact rectangles\nMaterials { 43: 25 }\nNative: grid/angle/spin\nCompact: candidate\nActual reservation and physical eligibility remain required."
+    },
+    {
+      "actual_utf8": "25 occupied cells / 7\u00d77 / 1 exact rectangles\nMaterials { 43: 25 }\nNative: candidate\nCompact: candidate\nActual reservation and physical eligibility remain required.",
+      "path": "/records/0/manual_events/3/owner_events/11/receipt/summary",
+      "retained_locale_decoded": "25 occupied cells / 7\u00c3\u20147 / 1 exact rectangles\nMaterials { 43: 25 }\nNative: candidate\nCompact: candidate\nActual reservation and physical eligibility remain required."
+    },
+    {
+      "actual_utf8": "25 occupied cells / 7\u00d77 / 1 exact rectangles\nMaterials { 43: 25 }\nNative: grid/angle/spin\nCompact: candidate\nActual reservation and physical eligibility remain required.",
+      "path": "/records/0/manual_events/4/owner_events/4/receipt/summary",
+      "retained_locale_decoded": "25 occupied cells / 7\u00c3\u20147 / 1 exact rectangles\nMaterials { 43: 25 }\nNative: grid/angle/spin\nCompact: candidate\nActual reservation and physical eligibility remain required."
+    },
+    {
+      "actual_utf8": "25 occupied cells / 7\u00d77 / 1 exact rectangles\nMaterials { 43: 25 }\nNative: candidate\nCompact: candidate\nActual reservation and physical eligibility remain required.",
+      "path": "/records/0/manual_events/4/owner_events/11/receipt/summary",
+      "retained_locale_decoded": "25 occupied cells / 7\u00c3\u20147 / 1 exact rectangles\nMaterials { 43: 25 }\nNative: candidate\nCompact: candidate\nActual reservation and physical eligibility remain required."
+    },
+    {
+      "actual_utf8": "25 occupied cells / 7\u00d77 / 1 exact rectangles\nMaterials { 43: 25 }\nNative: candidate\nCompact: candidate\nActual reservation and physical eligibility remain required.",
+      "path": "/records/0/manual_events/4/owner_events/16/receipt/summary",
+      "retained_locale_decoded": "25 occupied cells / 7\u00c3\u20147 / 1 exact rectangles\nMaterials { 43: 25 }\nNative: candidate\nCompact: candidate\nActual reservation and physical eligibility remain required."
+    },
+    {
+      "actual_utf8": "25 occupied cells / 7\u00d77 / 1 exact rectangles\nMaterials { 43: 25 }\nNative: grid/angle/spin\nCompact: candidate\nActual reservation and physical eligibility remain required.",
+      "path": "/records/0/manual_events/5/owner_events/4/receipt/summary",
+      "retained_locale_decoded": "25 occupied cells / 7\u00c3\u20147 / 1 exact rectangles\nMaterials { 43: 25 }\nNative: grid/angle/spin\nCompact: candidate\nActual reservation and physical eligibility remain required."
+    },
+    {
+      "actual_utf8": "25 occupied cells / 7\u00d77 / 1 exact rectangles\nMaterials { 43: 25 }\nNative: candidate\nCompact: candidate\nActual reservation and physical eligibility remain required.",
+      "path": "/records/0/manual_events/5/owner_events/11/receipt/summary",
+      "retained_locale_decoded": "25 occupied cells / 7\u00c3\u20147 / 1 exact rectangles\nMaterials { 43: 25 }\nNative: candidate\nCompact: candidate\nActual reservation and physical eligibility remain required."
+    },
+    {
+      "actual_utf8": "25 occupied cells / 7\u00d77 / 1 exact rectangles\nMaterials { 43: 25 }\nNative: candidate\nCompact: candidate\nActual reservation and physical eligibility remain required.",
+      "path": "/records/0/manual_events/5/owner_events/16/receipt/summary",
+      "retained_locale_decoded": "25 occupied cells / 7\u00c3\u20147 / 1 exact rectangles\nMaterials { 43: 25 }\nNative: candidate\nCompact: candidate\nActual reservation and physical eligibility remain required."
+    },
+    {
+      "actual_utf8": "25 occupied cells / 7\u00d77 / 1 exact rectangles\nMaterials { 43: 25 }\nNative: grid/angle/spin\nCompact: candidate\nActual reservation and physical eligibility remain required.",
+      "path": "/records/0/routes/0/inspection/summary",
+      "retained_locale_decoded": "25 occupied cells / 7\u00c3\u20147 / 1 exact rectangles\nMaterials { 43: 25 }\nNative: grid/angle/spin\nCompact: candidate\nActual reservation and physical eligibility remain required."
+    },
+    {
+      "actual_utf8": "25 occupied cells / 7\u00d77 / 1 exact rectangles\nMaterials { 43: 25 }\nNative: candidate\nCompact: candidate\nActual reservation and physical eligibility remain required.",
+      "path": "/records/0/routes/1/inspection/summary",
+      "retained_locale_decoded": "25 occupied cells / 7\u00c3\u20147 / 1 exact rectangles\nMaterials { 43: 25 }\nNative: candidate\nCompact: candidate\nActual reservation and physical eligibility remain required."
+    },
+    {
+      "actual_utf8": "25 occupied cells / 7\u00d77 / 1 exact rectangles\nMaterials { 43: 25 }\nNative: candidate\nCompact: candidate\nActual reservation and physical eligibility remain required.",
+      "path": "/records/0/routes/2/inspection/summary",
+      "retained_locale_decoded": "25 occupied cells / 7\u00c3\u20147 / 1 exact rectangles\nMaterials { 43: 25 }\nNative: candidate\nCompact: candidate\nActual reservation and physical eligibility remain required."
+    }
+  ],
+  "job": 145557733970,
+  "known_locale_decoder_exactly_reproduces_retained_terminal": true,
+  "observed_failure": "UTF-8 multiplication glyph in11 diagnostic summary strings decoded as Windows cp1252; numerical material, resource and clock data unchanged.",
+  "original_policy_reducer_failure": "Separate KeyError debris; G complete campaign remains FAIL.",
+  "raw_log_matches_original_process": true,
+  "raw_log_sha256": "192a2e62a433db8e92912f539edad8a912832497bd3bfc3e7784bbe67566dcf5",
+  "raw_utf8_equals_retained_terminal": false,
+  "required_successor": "Explicit UTF-8 at actual retained log reads; no runtime/fixture change. Fresh source-specific campaign remains required.",
+  "retained_terminal_sha256": "cd1104e33c8087147db39040b2b78cbf610b20c11601080c60c8add3e96456e6",
+  "reviewer": "Specialist C",
+  "run": 47482379105,
+  "schema": "cybersand.m5.renaissance.windows-evidence-text-decoding.v1",
+  "source": "25fbf19673ca2e0e00408bf05c2093465462025d",
+  "tree": "558b13c31d8309c6feeff1636146e8df98634103"
+}

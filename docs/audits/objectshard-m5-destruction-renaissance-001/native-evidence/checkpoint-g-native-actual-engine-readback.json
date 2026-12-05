@@ -1,0 +1,2086 @@
+{
+  "date": "2026-12-05",
+  "disposition": "Experimental / Draft/HOLD",
+  "engine_and_backend_custody": "../checkpoint-g-independent-engine-readback.json",
+  "independent_cold_observer_cross_review": "../checkpoint-g-cold-observer-cross-review.json",
+  "limits": [
+    "No general rigid-body CCD or two-way native/coherent momentum claim.",
+    "Ambient zero-state materials and bounded direct native projection only.",
+    "Loaded owner throughput excludes evidence readback, presentation and rendering.",
+    "Cold query covers four inactive compact slots with loaded native debris; active compact policy has a separate specimen.",
+    "No owner hardware acceptance, cross-host speedup, process RSS, or exhaustive worker/segment matrix claim."
+  ],
+  "native_modes": {
+    "msvc": {
+      "completed_support_withdrawal": {
+        "automatic_wake": false,
+        "case": "renaissance-native-completed-support-withdrawal",
+        "completed_intervals": 50,
+        "final_position": [
+          8,
+          59
+        ],
+        "first_active": 1,
+        "scope": "actual_world_controlled_native-boundary_mutation",
+        "status": "PASS",
+        "wall_sink": 1,
+        "withdrawn_support_contacts": 1
+      },
+      "matched_support_controls": 20,
+      "native_only_population_observations": [
+        {
+          "case": "renaissance-native-simultaneous-population",
+          "completed_intervals_per_second": 7969.05,
+          "final_active": 64,
+          "loaded_intervals": 48,
+          "nested_motion_p50_ns": 44000,
+          "nested_native_tick_p50_ns": 80800,
+          "nested_publication_p50_ns": 5000,
+          "peak_active": 64,
+          "relocations": 2176,
+          "scope": "actual_world_motion_only",
+          "sparse_storage_lower_bound": 7680,
+          "status": "PASS",
+          "whole_interval_p50_ns": 129700,
+          "whole_interval_p95_ns": 159700,
+          "whole_interval_p99_ns": 227900,
+          "whole_interval_worst_ns": 227900
+        },
+        {
+          "case": "renaissance-native-simultaneous-population",
+          "completed_intervals_per_second": 3877.88,
+          "final_active": 256,
+          "loaded_intervals": 48,
+          "nested_motion_p50_ns": 125100,
+          "nested_native_tick_p50_ns": 111500,
+          "nested_publication_p50_ns": 19800,
+          "peak_active": 256,
+          "relocations": 7208,
+          "scope": "actual_world_motion_only",
+          "sparse_storage_lower_bound": 30720,
+          "status": "PASS",
+          "whole_interval_p50_ns": 297500,
+          "whole_interval_p95_ns": 334800,
+          "whole_interval_p99_ns": 366700,
+          "whole_interval_worst_ns": 366700
+        },
+        {
+          "case": "renaissance-native-simultaneous-population",
+          "completed_intervals_per_second": 1552.71,
+          "final_active": 1024,
+          "loaded_intervals": 48,
+          "nested_motion_p50_ns": 245900,
+          "nested_native_tick_p50_ns": 113600,
+          "nested_publication_p50_ns": 79600,
+          "peak_active": 1024,
+          "relocations": 24872,
+          "scope": "actual_world_motion_only",
+          "sparse_storage_lower_bound": 122880,
+          "status": "PASS",
+          "whole_interval_p50_ns": 483600,
+          "whole_interval_p95_ns": 951900,
+          "whole_interval_p99_ns": 1090800,
+          "whole_interval_worst_ns": 1090800
+        }
+      ],
+      "native_owner_checks": 335726,
+      "normalized_stdout_sha256": "cafac5a7bb405eca603592aa8863728f4741cc0eee8d4a7f1c945a4e497bb3e6",
+      "old_unsupported_side_ceiling_deposition": "ADVERSE_REPRODUCED_FOR_ALL_THREE_MATERIALS",
+      "point_corner_crossing": "ADVERSE_REPRODUCED_UNDER_BOTH_REST_LAWS",
+      "raw_stdout_sha256": "7b7bf28a291b65825d1f6512f16e48e655920c4ddea008766bdaa7b8e9490673",
+      "records": 38,
+      "source": "25fbf19673ca2e0e00408bf05c2093465462025d",
+      "tree": "558b13c31d8309c6feeff1636146e8df98634103",
+      "workers": [
+        {
+          "case": "renaissance-native-simultaneous-materials",
+          "contact": "point",
+          "deposited": 3,
+          "peak_active": 3,
+          "revoked": 0,
+          "scope": "actual_world_motion_only",
+          "status": "PASS",
+          "workers_observed_peak": 1,
+          "workers_requested": 1
+        },
+        {
+          "case": "renaissance-native-simultaneous-materials",
+          "contact": "point",
+          "deposited": 3,
+          "peak_active": 3,
+          "revoked": 0,
+          "scope": "actual_world_motion_only",
+          "status": "PASS",
+          "workers_observed_peak": 1,
+          "workers_requested": 2
+        },
+        {
+          "case": "renaissance-native-simultaneous-materials",
+          "contact": "point",
+          "deposited": 3,
+          "peak_active": 3,
+          "revoked": 0,
+          "scope": "actual_world_motion_only",
+          "status": "PASS",
+          "workers_observed_peak": 1,
+          "workers_requested": 4
+        },
+        {
+          "case": "renaissance-native-simultaneous-materials",
+          "contact": "point",
+          "deposited": 3,
+          "peak_active": 3,
+          "revoked": 0,
+          "scope": "actual_world_motion_only",
+          "status": "PASS",
+          "workers_observed_peak": 1,
+          "workers_requested": 6
+        },
+        {
+          "case": "renaissance-native-simultaneous-materials",
+          "contact": "finite",
+          "deposited": 3,
+          "peak_active": 3,
+          "revoked": 0,
+          "scope": "actual_world_motion_only",
+          "status": "PASS",
+          "workers_observed_peak": 1,
+          "workers_requested": 1
+        },
+        {
+          "case": "renaissance-native-simultaneous-materials",
+          "contact": "finite",
+          "deposited": 3,
+          "peak_active": 3,
+          "revoked": 0,
+          "scope": "actual_world_motion_only",
+          "status": "PASS",
+          "workers_observed_peak": 1,
+          "workers_requested": 2
+        },
+        {
+          "case": "renaissance-native-simultaneous-materials",
+          "contact": "finite",
+          "deposited": 3,
+          "peak_active": 3,
+          "revoked": 0,
+          "scope": "actual_world_motion_only",
+          "status": "PASS",
+          "workers_observed_peak": 1,
+          "workers_requested": 4
+        },
+        {
+          "case": "renaissance-native-simultaneous-materials",
+          "contact": "finite",
+          "deposited": 3,
+          "peak_active": 3,
+          "revoked": 0,
+          "scope": "actual_world_motion_only",
+          "status": "PASS",
+          "workers_observed_peak": 1,
+          "workers_requested": 6
+        }
+      ]
+    },
+    "normal": {
+      "completed_support_withdrawal": {
+        "automatic_wake": false,
+        "case": "renaissance-native-completed-support-withdrawal",
+        "completed_intervals": 50,
+        "final_position": [
+          8,
+          59
+        ],
+        "first_active": 1,
+        "scope": "actual_world_controlled_native-boundary_mutation",
+        "status": "PASS",
+        "wall_sink": 1,
+        "withdrawn_support_contacts": 1
+      },
+      "matched_support_controls": 20,
+      "native_only_population_observations": [
+        {
+          "case": "renaissance-native-simultaneous-population",
+          "completed_intervals_per_second": 19822.4,
+          "final_active": 64,
+          "loaded_intervals": 48,
+          "nested_motion_p50_ns": 12649,
+          "nested_native_tick_p50_ns": 37707,
+          "nested_publication_p50_ns": 1061,
+          "peak_active": 64,
+          "relocations": 2176,
+          "scope": "actual_world_motion_only",
+          "sparse_storage_lower_bound": 7704,
+          "status": "PASS",
+          "whole_interval_p50_ns": 51557,
+          "whole_interval_p95_ns": 60231,
+          "whole_interval_p99_ns": 100201,
+          "whole_interval_worst_ns": 100201
+        },
+        {
+          "case": "renaissance-native-simultaneous-population",
+          "completed_intervals_per_second": 10888.1,
+          "final_active": 256,
+          "loaded_intervals": 48,
+          "nested_motion_p50_ns": 35364,
+          "nested_native_tick_p50_ns": 50967,
+          "nested_publication_p50_ns": 4347,
+          "peak_active": 256,
+          "relocations": 7208,
+          "scope": "actual_world_motion_only",
+          "sparse_storage_lower_bound": 30728,
+          "status": "PASS",
+          "whole_interval_p50_ns": 106010,
+          "whole_interval_p95_ns": 117397,
+          "whole_interval_p99_ns": 121143,
+          "whole_interval_worst_ns": 121143
+        },
+        {
+          "case": "renaissance-native-simultaneous-population",
+          "completed_intervals_per_second": 4983.94,
+          "final_active": 1024,
+          "loaded_intervals": 48,
+          "nested_motion_p50_ns": 70636,
+          "nested_native_tick_p50_ns": 51307,
+          "nested_publication_p50_ns": 17026,
+          "peak_active": 1024,
+          "relocations": 24872,
+          "scope": "actual_world_motion_only",
+          "sparse_storage_lower_bound": 122936,
+          "status": "PASS",
+          "whole_interval_p50_ns": 173212,
+          "whole_interval_p95_ns": 288355,
+          "whole_interval_p99_ns": 336168,
+          "whole_interval_worst_ns": 336168
+        }
+      ],
+      "native_owner_checks": 335726,
+      "normalized_stdout_sha256": "a8615358b2a8c92154374aa3a8eafb3860850e274598efab24380afad4e6f84a",
+      "old_unsupported_side_ceiling_deposition": "ADVERSE_REPRODUCED_FOR_ALL_THREE_MATERIALS",
+      "point_corner_crossing": "ADVERSE_REPRODUCED_UNDER_BOTH_REST_LAWS",
+      "raw_stdout_sha256": "a8615358b2a8c92154374aa3a8eafb3860850e274598efab24380afad4e6f84a",
+      "records": 38,
+      "source": "25fbf19673ca2e0e00408bf05c2093465462025d",
+      "tree": "558b13c31d8309c6feeff1636146e8df98634103",
+      "workers": [
+        {
+          "case": "renaissance-native-simultaneous-materials",
+          "contact": "point",
+          "deposited": 3,
+          "peak_active": 3,
+          "revoked": 0,
+          "scope": "actual_world_motion_only",
+          "status": "PASS",
+          "workers_observed_peak": 1,
+          "workers_requested": 1
+        },
+        {
+          "case": "renaissance-native-simultaneous-materials",
+          "contact": "point",
+          "deposited": 3,
+          "peak_active": 3,
+          "revoked": 0,
+          "scope": "actual_world_motion_only",
+          "status": "PASS",
+          "workers_observed_peak": 1,
+          "workers_requested": 2
+        },
+        {
+          "case": "renaissance-native-simultaneous-materials",
+          "contact": "point",
+          "deposited": 3,
+          "peak_active": 3,
+          "revoked": 0,
+          "scope": "actual_world_motion_only",
+          "status": "PASS",
+          "workers_observed_peak": 1,
+          "workers_requested": 4
+        },
+        {
+          "case": "renaissance-native-simultaneous-materials",
+          "contact": "point",
+          "deposited": 3,
+          "peak_active": 3,
+          "revoked": 0,
+          "scope": "actual_world_motion_only",
+          "status": "PASS",
+          "workers_observed_peak": 1,
+          "workers_requested": 6
+        },
+        {
+          "case": "renaissance-native-simultaneous-materials",
+          "contact": "finite",
+          "deposited": 3,
+          "peak_active": 3,
+          "revoked": 0,
+          "scope": "actual_world_motion_only",
+          "status": "PASS",
+          "workers_observed_peak": 1,
+          "workers_requested": 1
+        },
+        {
+          "case": "renaissance-native-simultaneous-materials",
+          "contact": "finite",
+          "deposited": 3,
+          "peak_active": 3,
+          "revoked": 0,
+          "scope": "actual_world_motion_only",
+          "status": "PASS",
+          "workers_observed_peak": 1,
+          "workers_requested": 2
+        },
+        {
+          "case": "renaissance-native-simultaneous-materials",
+          "contact": "finite",
+          "deposited": 3,
+          "peak_active": 3,
+          "revoked": 0,
+          "scope": "actual_world_motion_only",
+          "status": "PASS",
+          "workers_observed_peak": 1,
+          "workers_requested": 4
+        },
+        {
+          "case": "renaissance-native-simultaneous-materials",
+          "contact": "finite",
+          "deposited": 3,
+          "peak_active": 3,
+          "revoked": 0,
+          "scope": "actual_world_motion_only",
+          "status": "PASS",
+          "workers_observed_peak": 1,
+          "workers_requested": 6
+        }
+      ]
+    },
+    "sanitizer": {
+      "completed_support_withdrawal": {
+        "automatic_wake": false,
+        "case": "renaissance-native-completed-support-withdrawal",
+        "completed_intervals": 50,
+        "final_position": [
+          8,
+          59
+        ],
+        "first_active": 1,
+        "scope": "actual_world_controlled_native-boundary_mutation",
+        "status": "PASS",
+        "wall_sink": 1,
+        "withdrawn_support_contacts": 1
+      },
+      "matched_support_controls": 20,
+      "native_only_population_observations": [
+        {
+          "case": "renaissance-native-simultaneous-population",
+          "completed_intervals_per_second": 2211.35,
+          "final_active": 64,
+          "loaded_intervals": 48,
+          "nested_motion_p50_ns": 204139,
+          "nested_native_tick_p50_ns": 254210,
+          "nested_publication_p50_ns": 22001,
+          "peak_active": 64,
+          "relocations": 2176,
+          "scope": "actual_world_motion_only",
+          "sparse_storage_lower_bound": 7704,
+          "status": "PASS",
+          "whole_interval_p50_ns": 492253,
+          "whole_interval_p95_ns": 564417,
+          "whole_interval_p99_ns": 690969,
+          "whole_interval_worst_ns": 690969
+        },
+        {
+          "case": "renaissance-native-simultaneous-population",
+          "completed_intervals_per_second": 1008.93,
+          "final_active": 256,
+          "loaded_intervals": 48,
+          "nested_motion_p50_ns": 551088,
+          "nested_native_tick_p50_ns": 350245,
+          "nested_publication_p50_ns": 84237,
+          "peak_active": 256,
+          "relocations": 7208,
+          "scope": "actual_world_motion_only",
+          "sparse_storage_lower_bound": 30728,
+          "status": "PASS",
+          "whole_interval_p50_ns": 993058,
+          "whole_interval_p95_ns": 1340598,
+          "whole_interval_p99_ns": 1440738,
+          "whole_interval_worst_ns": 1440738
+        },
+        {
+          "case": "renaissance-native-simultaneous-population",
+          "completed_intervals_per_second": 379.792,
+          "final_active": 1024,
+          "loaded_intervals": 48,
+          "nested_motion_p50_ns": 926320,
+          "nested_native_tick_p50_ns": 356004,
+          "nested_publication_p50_ns": 339831,
+          "peak_active": 1024,
+          "relocations": 24872,
+          "scope": "actual_world_motion_only",
+          "sparse_storage_lower_bound": 122936,
+          "status": "PASS",
+          "whole_interval_p50_ns": 1643381,
+          "whole_interval_p95_ns": 4045067,
+          "whole_interval_p99_ns": 4827021,
+          "whole_interval_worst_ns": 4827021
+        }
+      ],
+      "native_owner_checks": 335726,
+      "normalized_stdout_sha256": "89efb9b6dc94185295d8ec3166bf25783138a4eb662588db9959420fc98f6f7f",
+      "old_unsupported_side_ceiling_deposition": "ADVERSE_REPRODUCED_FOR_ALL_THREE_MATERIALS",
+      "point_corner_crossing": "ADVERSE_REPRODUCED_UNDER_BOTH_REST_LAWS",
+      "raw_stdout_sha256": "89efb9b6dc94185295d8ec3166bf25783138a4eb662588db9959420fc98f6f7f",
+      "records": 38,
+      "source": "25fbf19673ca2e0e00408bf05c2093465462025d",
+      "tree": "558b13c31d8309c6feeff1636146e8df98634103",
+      "workers": [
+        {
+          "case": "renaissance-native-simultaneous-materials",
+          "contact": "point",
+          "deposited": 3,
+          "peak_active": 3,
+          "revoked": 0,
+          "scope": "actual_world_motion_only",
+          "status": "PASS",
+          "workers_observed_peak": 1,
+          "workers_requested": 1
+        },
+        {
+          "case": "renaissance-native-simultaneous-materials",
+          "contact": "point",
+          "deposited": 3,
+          "peak_active": 3,
+          "revoked": 0,
+          "scope": "actual_world_motion_only",
+          "status": "PASS",
+          "workers_observed_peak": 1,
+          "workers_requested": 2
+        },
+        {
+          "case": "renaissance-native-simultaneous-materials",
+          "contact": "point",
+          "deposited": 3,
+          "peak_active": 3,
+          "revoked": 0,
+          "scope": "actual_world_motion_only",
+          "status": "PASS",
+          "workers_observed_peak": 1,
+          "workers_requested": 4
+        },
+        {
+          "case": "renaissance-native-simultaneous-materials",
+          "contact": "point",
+          "deposited": 3,
+          "peak_active": 3,
+          "revoked": 0,
+          "scope": "actual_world_motion_only",
+          "status": "PASS",
+          "workers_observed_peak": 1,
+          "workers_requested": 6
+        },
+        {
+          "case": "renaissance-native-simultaneous-materials",
+          "contact": "finite",
+          "deposited": 3,
+          "peak_active": 3,
+          "revoked": 0,
+          "scope": "actual_world_motion_only",
+          "status": "PASS",
+          "workers_observed_peak": 1,
+          "workers_requested": 1
+        },
+        {
+          "case": "renaissance-native-simultaneous-materials",
+          "contact": "finite",
+          "deposited": 3,
+          "peak_active": 3,
+          "revoked": 0,
+          "scope": "actual_world_motion_only",
+          "status": "PASS",
+          "workers_observed_peak": 1,
+          "workers_requested": 2
+        },
+        {
+          "case": "renaissance-native-simultaneous-materials",
+          "contact": "finite",
+          "deposited": 3,
+          "peak_active": 3,
+          "revoked": 0,
+          "scope": "actual_world_motion_only",
+          "status": "PASS",
+          "workers_observed_peak": 1,
+          "workers_requested": 4
+        },
+        {
+          "case": "renaissance-native-simultaneous-materials",
+          "contact": "finite",
+          "deposited": 3,
+          "peak_active": 3,
+          "revoked": 0,
+          "scope": "actual_world_motion_only",
+          "status": "PASS",
+          "workers_observed_peak": 1,
+          "workers_requested": 6
+        }
+      ]
+    }
+  },
+  "platforms": {
+    "linux": {
+      "archive_bytes": 69365347,
+      "archive_sha256": "2b6bbf8abb7e944379ba5c5e75e58a580bdf16728f0db92561cd7928ad6c5a7b",
+      "artifact": 15917258894,
+      "contact_support": {
+        "adverse_controls": [
+          {
+            "case": "wrong_source_translation",
+            "refused": true
+          },
+          {
+            "case": "rotated_installed_rectangle",
+            "refused": true
+          },
+          {
+            "case": "invented_source_material",
+            "refused": true
+          },
+          {
+            "case": "missing_actual_barrier",
+            "refused": true
+          },
+          {
+            "case": "false_actual_barrier_payload",
+            "refused": true
+          },
+          {
+            "case": "changed_actual_native_payload",
+            "refused": true
+          },
+          {
+            "case": "changed_motion_identity",
+            "refused": true
+          },
+          {
+            "case": "false_completed_below_support",
+            "refused": true
+          },
+          {
+            "case": "duplicated_native_interval",
+            "refused": true
+          },
+          {
+            "case": "duplicated_mechanical_interval",
+            "refused": true
+          },
+          {
+            "case": "unacknowledged_retained_geometry",
+            "refused": true
+          },
+          {
+            "case": "omitted_loaded_update",
+            "refused": true
+          },
+          {
+            "case": "changed_source_brake",
+            "refused": true
+          },
+          {
+            "case": "unsupported_final_deposit",
+            "refused": true
+          },
+          {
+            "case": "lost_final_native_material",
+            "refused": true
+          },
+          {
+            "case": "hidden_claim_revocation",
+            "refused": true
+          },
+          {
+            "case": "false_completed_support_counter",
+            "refused": true
+          },
+          {
+            "case": "peer_contacts_substituted_for_wall",
+            "refused": true
+          },
+          {
+            "case": "unsupported_wall_retention_removed",
+            "refused": true
+          },
+          {
+            "case": "false_barrier_probe_material",
+            "refused": true
+          },
+          {
+            "case": "retired_material_crossed_barrier",
+            "refused": true
+          }
+        ],
+        "cases": [
+          {
+            "actual_adjacent_wall_contact_observations": 3,
+            "actual_thin_barrier_crossings": 0,
+            "admission_usec": 3883,
+            "automatic_retired_material_wake": "NOT_SUPPORTED",
+            "case_id": "M5-R3-native-supported-contact-43-wall",
+            "complete_material_custody": "PASS",
+            "completed_hard_support_deposition": "PASS",
+            "completed_intervals": 109,
+            "general_rigid_body_ccd": "NOT_CLAIMED",
+            "geometry": "wall",
+            "independent_active_payload_readbacks": 909,
+            "inherited_velocity_residual_q256": [
+              0.0,
+              0.0
+            ],
+            "material": 43,
+            "maximum_observed_cell_displacement": [
+              7,
+              4
+            ],
+            "native_cells": 9,
+            "native_velocity_q256": [
+              1792,
+              0
+            ],
+            "ordinary_full_bodies": 1,
+            "retained_unsupported_observations": 9,
+            "source_brake": "actual same-space one-shot impulse after release",
+            "source_launch": "actual same-space one-shot impulse",
+            "source_runtime_custody": "MATCHED_EXTERNAL_BUILD_REQUIRED",
+            "unsupported_after_actual_wall_contact": 3
+          },
+          {
+            "actual_adjacent_wall_contact_observations": 3,
+            "actual_thin_barrier_crossings": 0,
+            "admission_usec": 3699,
+            "automatic_retired_material_wake": "NOT_SUPPORTED",
+            "case_id": "M5-R3-native-supported-contact-43-ceiling",
+            "complete_material_custody": "PASS",
+            "completed_hard_support_deposition": "PASS",
+            "completed_intervals": 114,
+            "general_rigid_body_ccd": "NOT_CLAIMED",
+            "geometry": "ceiling",
+            "independent_active_payload_readbacks": 972,
+            "inherited_velocity_residual_q256": [
+              0.0,
+              0.0
+            ],
+            "material": 43,
+            "maximum_observed_cell_displacement": [
+              0,
+              7
+            ],
+            "native_cells": 9,
+            "native_velocity_q256": [
+              0,
+              -1792
+            ],
+            "ordinary_full_bodies": 1,
+            "retained_unsupported_observations": 9,
+            "source_brake": "actual same-space one-shot impulse after release",
+            "source_launch": "actual same-space one-shot impulse",
+            "source_runtime_custody": "MATCHED_EXTERNAL_BUILD_REQUIRED",
+            "unsupported_after_actual_wall_contact": 3
+          },
+          {
+            "actual_adjacent_wall_contact_observations": 3,
+            "actual_thin_barrier_crossings": 0,
+            "admission_usec": 3888,
+            "automatic_retired_material_wake": "NOT_SUPPORTED",
+            "case_id": "M5-R3-native-supported-contact-7-wall",
+            "complete_material_custody": "PASS",
+            "completed_hard_support_deposition": "PASS",
+            "completed_intervals": 109,
+            "general_rigid_body_ccd": "NOT_CLAIMED",
+            "geometry": "wall",
+            "independent_active_payload_readbacks": 909,
+            "inherited_velocity_residual_q256": [
+              0.0,
+              0.0
+            ],
+            "material": 7,
+            "maximum_observed_cell_displacement": [
+              7,
+              4
+            ],
+            "native_cells": 9,
+            "native_velocity_q256": [
+              1792,
+              0
+            ],
+            "ordinary_full_bodies": 1,
+            "retained_unsupported_observations": 9,
+            "source_brake": "actual same-space one-shot impulse after release",
+            "source_launch": "actual same-space one-shot impulse",
+            "source_runtime_custody": "MATCHED_EXTERNAL_BUILD_REQUIRED",
+            "unsupported_after_actual_wall_contact": 3
+          },
+          {
+            "actual_adjacent_wall_contact_observations": 3,
+            "actual_thin_barrier_crossings": 0,
+            "admission_usec": 4010,
+            "automatic_retired_material_wake": "NOT_SUPPORTED",
+            "case_id": "M5-R3-native-supported-contact-7-ceiling",
+            "complete_material_custody": "PASS",
+            "completed_hard_support_deposition": "PASS",
+            "completed_intervals": 114,
+            "general_rigid_body_ccd": "NOT_CLAIMED",
+            "geometry": "ceiling",
+            "independent_active_payload_readbacks": 972,
+            "inherited_velocity_residual_q256": [
+              0.0,
+              0.0
+            ],
+            "material": 7,
+            "maximum_observed_cell_displacement": [
+              0,
+              7
+            ],
+            "native_cells": 9,
+            "native_velocity_q256": [
+              0,
+              -1792
+            ],
+            "ordinary_full_bodies": 1,
+            "retained_unsupported_observations": 9,
+            "source_brake": "actual same-space one-shot impulse after release",
+            "source_launch": "actual same-space one-shot impulse",
+            "source_runtime_custody": "MATCHED_EXTERNAL_BUILD_REQUIRED",
+            "unsupported_after_actual_wall_contact": 3
+          },
+          {
+            "actual_adjacent_wall_contact_observations": 3,
+            "actual_thin_barrier_crossings": 0,
+            "admission_usec": 3867,
+            "automatic_retired_material_wake": "NOT_SUPPORTED",
+            "case_id": "M5-R3-native-supported-contact-62-wall",
+            "complete_material_custody": "PASS",
+            "completed_hard_support_deposition": "PASS",
+            "completed_intervals": 109,
+            "general_rigid_body_ccd": "NOT_CLAIMED",
+            "geometry": "wall",
+            "independent_active_payload_readbacks": 909,
+            "inherited_velocity_residual_q256": [
+              0.0,
+              0.0
+            ],
+            "material": 62,
+            "maximum_observed_cell_displacement": [
+              7,
+              4
+            ],
+            "native_cells": 9,
+            "native_velocity_q256": [
+              1792,
+              0
+            ],
+            "ordinary_full_bodies": 1,
+            "retained_unsupported_observations": 9,
+            "source_brake": "actual same-space one-shot impulse after release",
+            "source_launch": "actual same-space one-shot impulse",
+            "source_runtime_custody": "MATCHED_EXTERNAL_BUILD_REQUIRED",
+            "unsupported_after_actual_wall_contact": 3
+          },
+          {
+            "actual_adjacent_wall_contact_observations": 3,
+            "actual_thin_barrier_crossings": 0,
+            "admission_usec": 3972,
+            "automatic_retired_material_wake": "NOT_SUPPORTED",
+            "case_id": "M5-R3-native-supported-contact-62-ceiling",
+            "complete_material_custody": "PASS",
+            "completed_hard_support_deposition": "PASS",
+            "completed_intervals": 114,
+            "general_rigid_body_ccd": "NOT_CLAIMED",
+            "geometry": "ceiling",
+            "independent_active_payload_readbacks": 972,
+            "inherited_velocity_residual_q256": [
+              0.0,
+              0.0
+            ],
+            "material": 62,
+            "maximum_observed_cell_displacement": [
+              0,
+              7
+            ],
+            "native_cells": 9,
+            "native_velocity_q256": [
+              0,
+              -1792
+            ],
+            "ordinary_full_bodies": 1,
+            "retained_unsupported_observations": 9,
+            "source_brake": "actual same-space one-shot impulse after release",
+            "source_launch": "actual same-space one-shot impulse",
+            "source_runtime_custody": "MATCHED_EXTERNAL_BUILD_REQUIRED",
+            "unsupported_after_actual_wall_contact": 3
+          }
+        ]
+      },
+      "job": 145556085491,
+      "loaded_brick_crumble": {
+        "actual_compact_contact_observations": 300,
+        "actual_compact_transfer": {
+          "actual_physical": {
+            "com": [
+              3.5,
+              3.5
+            ],
+            "geometry": {
+              "occupied_collision_cells": 25,
+              "rectangles": 1
+            },
+            "inertia": 104.16666666666667,
+            "mass": 25,
+            "resource": "2008",
+            "space": "504"
+          },
+          "atoms": 25,
+          "budget": {
+            "atoms": 64,
+            "shapes": 16,
+            "slots": 4
+          },
+          "component_digest": "8766945802081634783",
+          "initial_parent_motion": "COHERENT_MICRO",
+          "micro_credit": "PASS",
+          "native_tick": 91,
+          "parent_geometry": "PASS",
+          "source_partition": "PASS",
+          "transaction": "18",
+          "world_identity": "3"
+        },
+        "actual_full_contact_observations": {
+          "compact": 240,
+          "full": 5280,
+          "terrain": 894
+        },
+        "actual_full_mass_com_inertia_pose": "PASS",
+        "actual_whole_owner_disposal": "PASS",
+        "adverse_controls": [
+          "shortened-precut",
+          "shortened-postcut",
+          "native-clock",
+          "mechanical-clock",
+          "native-floor-census",
+          "full-mass",
+          "full-inertia",
+          "full-com",
+          "full-pose",
+          "full-gravity",
+          "full-resource",
+          "full-shape-basis",
+          "declared-floor-hole",
+          "compact-mass",
+          "retained-parent-floor-contact-missing",
+          "unregistered-compact-contact",
+          "missing-source-wake",
+          "wake-wrong-resource",
+          "wake-invented-step",
+          "wake-still-sleeping",
+          "wake-changed-pose",
+          "missing-owner-disposal",
+          "leaked-helper-resource"
+        ],
+        "case_id": "M5-R13-gravity-brick-crumble-001",
+        "compact_atoms": 25,
+        "complete_material_custody": "PASS",
+        "exact_cut_sinks": 1,
+        "final_full_atoms": 790,
+        "floor_lower_face_y": 228,
+        "full_bodies": 16,
+        "maximum_full_translation_cells": 4.037340475093805,
+        "maximum_occupied_full_cell_center_y": 223.50726272448344,
+        "mechanical_segments": 4,
+        "native_wall_cells": 2048,
+        "ok": true,
+        "postcut_parent_terrain_contact_observations": 60,
+        "schema": "cybersand.m5.renaissance.brick-crumble-reduction.v1",
+        "scope": "Actual loaded cut and continuing selected mechanics; no general CCD, calibrated mechanics or owner hardware acceptance",
+        "shared_intervals_after_cut": 90,
+        "shared_intervals_before_cut": 90,
+        "source_runtime_custody": "REQUIRES_EXACT_EXTERNAL_MANIFEST",
+        "verified_retained_source_wake": {
+          "completed_tick": 91,
+          "physics_step": 360,
+          "reason": "changed_geometry_contact_support",
+          "resource_id": "1195",
+          "sleeping_after": false,
+          "sleeping_before": true,
+          "unchanged_pose_and_velocity": true
+        }
+      },
+      "mechanical_segments": 4,
+      "native_runtime": {
+        "bytes": 7961720,
+        "filename": "libcybersand_native.linux.x86_64.so",
+        "sha256": "cab40a49daf14a40d0ee0b16835873014d51c030084562d4f2cd492738679536",
+        "source_inputs_independently_matched": 144
+      },
+      "population": {
+        "active_peak": 4096,
+        "actual_canonical_transfers": 16,
+        "actual_native_payload_readbacks": 868352,
+        "actual_participating_workers_max": 4,
+        "actual_participating_workers_min": 2,
+        "actual_peer_contacts": 86016,
+        "actual_relocations": 315392,
+        "admission_native_bridge_operations": {
+          "commit_placement": {
+            "p50_ms": 3.64,
+            "p95_ms": 4.212,
+            "p99_ms": 4.212,
+            "samples": 16,
+            "scope": "sequential native bridge call nested within whole admission",
+            "sum_ms": 59.108,
+            "worst_ms": 4.212
+          },
+          "frozen": {
+            "p50_ms": 5.833,
+            "p95_ms": 9.166,
+            "p99_ms": 9.166,
+            "samples": 16,
+            "scope": "sequential native bridge call nested within whole admission",
+            "sum_ms": 91.511,
+            "worst_ms": 9.166
+          },
+          "geometry": {
+            "p50_ms": 3.797,
+            "p95_ms": 5.295,
+            "p99_ms": 5.295,
+            "samples": 16,
+            "scope": "sequential native bridge call nested within whole admission",
+            "sum_ms": 61.149,
+            "worst_ms": 5.295
+          },
+          "prepare": {
+            "p50_ms": 5.37,
+            "p95_ms": 7.445,
+            "p99_ms": 7.445,
+            "samples": 16,
+            "scope": "sequential native bridge call nested within whole admission",
+            "sum_ms": 86.063,
+            "worst_ms": 7.445
+          },
+          "reserve_placement": {
+            "p50_ms": 3.725,
+            "p95_ms": 4.78,
+            "p99_ms": 4.78,
+            "samples": 16,
+            "scope": "sequential native bridge call nested within whole admission",
+            "sum_ms": 55.202,
+            "worst_ms": 4.78
+          },
+          "terrain": {
+            "p50_ms": 3.558,
+            "p95_ms": 5.389,
+            "p99_ms": 5.389,
+            "samples": 16,
+            "scope": "sequential native bridge call nested within whole admission",
+            "sum_ms": 57.146,
+            "worst_ms": 5.389
+          }
+        },
+        "admission_outside_native_bridge": {
+          "p50_ms": 26.528,
+          "p95_ms": 39.34,
+          "p99_ms": 39.34,
+          "samples": 16,
+          "scope": "whole admission minus sequential bridge calls; includes unseparated scene geometry and orchestration",
+          "sum_ms": 411.298,
+          "worst_ms": 39.34
+        },
+        "adverse_controls": [
+          {
+            "case": "native-payload-substitution",
+            "refused": true
+          },
+          {
+            "case": "duplicated-live-claim",
+            "refused": true
+          },
+          {
+            "case": "hidden-retained-payload-change",
+            "refused": true
+          },
+          {
+            "case": "false-aggregate-native-census",
+            "refused": true
+          },
+          {
+            "case": "unknown-motion-identity",
+            "refused": true
+          },
+          {
+            "case": "duplicated-loaded-frontier",
+            "refused": true
+          },
+          {
+            "case": "missing-final-native-cell",
+            "refused": true
+          },
+          {
+            "case": "changed-ordinary-roster-capacity",
+            "refused": true
+          },
+          {
+            "case": "false-source-cut",
+            "refused": true
+          },
+          {
+            "case": "fabricated-extra-motion-update",
+            "refused": true
+          },
+          {
+            "case": "unregistered-admission-stage",
+            "refused": true
+          },
+          {
+            "case": "stage-outside-containing-duration",
+            "refused": true
+          },
+          {
+            "case": "stage-wrong-transaction",
+            "refused": true
+          },
+          {
+            "case": "observer-omitted",
+            "refused": true
+          },
+          {
+            "case": "observer-off-cadence",
+            "refused": true
+          },
+          {
+            "case": "observer-changed-clock",
+            "refused": true
+          },
+          {
+            "case": "observer-changed-native-state",
+            "refused": true
+          },
+          {
+            "case": "observer-changed-claims",
+            "refused": true
+          },
+          {
+            "case": "observer-changed-census",
+            "refused": true
+          },
+          {
+            "case": "observer-copied-native-population",
+            "refused": true
+          },
+          {
+            "case": "observer-missing-slot",
+            "refused": true
+          },
+          {
+            "case": "observer-wrong-world",
+            "refused": true
+          },
+          {
+            "case": "observer-false-byte-count",
+            "refused": true
+          },
+          {
+            "case": "observer-oversized-response",
+            "refused": true
+          },
+          {
+            "case": "observer-duration-outside-scope",
+            "refused": true
+          }
+        ],
+        "atoms_per_transfer": 256,
+        "bounded_compact_observer": {
+          "active_compacts": 0,
+          "active_native_claims_max": 4096,
+          "active_native_claims_min": 128,
+          "actual_queries": 31,
+          "cadence_loaded_intervals": 12,
+          "compact_slots_per_response": 4,
+          "contract": "cybersand.m5.native-population-compact-observer.v1",
+          "copied_native_or_material_populations": false,
+          "operation": {
+            "p50_ms": 0.046,
+            "p95_ms": 0.101,
+            "p99_ms": 0.106,
+            "samples": 31,
+            "scope": "read-only compact_frontier owner call; nested within separate raw diagnostics, outside owner interval timing",
+            "sum_ms": 1.506,
+            "worst_ms": 0.106
+          },
+          "scope": "Cold four-slot observer with sixteen full bodies and loaded native debris; active compact policy cost belongs to its separate specimen",
+          "serialized_response_bytes": {
+            "max": 523,
+            "min": 518,
+            "sum": 16179
+          },
+          "unchanged_time_material_claims_and_native_hash": "PASS"
+        },
+        "canonical_digest": "registry-fragment-atom-fnv64-v1",
+        "case_id": "renaissance-native-simultaneous-population-4096-v1",
+        "common_405_matched_cases": "NOT_RUN",
+        "complete_material_custody": "PASS",
+        "completed_ticks_per_measured_second": 58.111854265575914,
+        "completion": "all_deposited",
+        "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+        "final_active_claims": 0,
+        "full_coherent_bodies": 16,
+        "godot_static_allocator_bytes_max": 602961503,
+        "godot_static_allocator_bytes_min": 195488343,
+        "loaded_cell_intervals": 868352,
+        "loaded_intervals": 368,
+        "loaded_owner_by_active_population": {
+          "1024_to_4095": {
+            "p50_ms": 17.215,
+            "p95_ms": 19.008,
+            "p99_ms": 21.605,
+            "samples": 237,
+            "scope": "owner interval grouped by actual active population before stepping",
+            "sum_ms": 4100.939,
+            "worst_ms": 30.497
+          },
+          "1_to_255": {
+            "p50_ms": 16.178,
+            "p95_ms": 18.908,
+            "p99_ms": 18.908,
+            "samples": 15,
+            "scope": "owner interval grouped by actual active population before stepping",
+            "sum_ms": 245.733,
+            "worst_ms": 18.908
+          },
+          "256_to_1023": {
+            "p50_ms": 17.432,
+            "p95_ms": 21.207,
+            "p99_ms": 23.339,
+            "samples": 60,
+            "scope": "owner interval grouped by actual active population before stepping",
+            "sum_ms": 1081.09,
+            "worst_ms": 23.339
+          },
+          "4096": {
+            "p50_ms": 16.644,
+            "p95_ms": 18.364,
+            "p99_ms": 18.853,
+            "samples": 56,
+            "scope": "owner interval grouped by actual active population before stepping",
+            "sum_ms": 904.853,
+            "worst_ms": 18.853
+          }
+        },
+        "loaded_owner_interval": {
+          "p50_ms": 17.131,
+          "p95_ms": 19.747,
+          "p99_ms": 22.718,
+          "samples": 368,
+          "scope": "direct owner call; raw diagnostics excluded",
+          "sum_ms": 6332.615,
+          "worst_ms": 30.497
+        },
+        "mean_active_before_interval": 2359.6521739130435,
+        "minimum_active_before_interval": 64,
+        "motion_storage_lower_bound_bytes": 362472,
+        "native_column_observations": [
+          {
+            "left": 37,
+            "maximum_y": 219,
+            "minimum_y": 156,
+            "native_cells": 1024,
+            "unoccupied_cells_in_extent": 0
+          },
+          {
+            "left": 137,
+            "maximum_y": 219,
+            "minimum_y": 156,
+            "native_cells": 1024,
+            "unoccupied_cells_in_extent": 0
+          },
+          {
+            "left": 237,
+            "maximum_y": 219,
+            "minimum_y": 156,
+            "native_cells": 1024,
+            "unoccupied_cells_in_extent": 0
+          },
+          {
+            "left": 337,
+            "maximum_y": 219,
+            "minimum_y": 156,
+            "native_cells": 1024,
+            "unoccupied_cells_in_extent": 0
+          }
+        ],
+        "native_material_cells": 4096,
+        "native_motion": {
+          "p50_ms": 0.8102480000000001,
+          "p95_ms": 1.318042,
+          "p99_ms": 1.4515419999999999,
+          "samples": 368,
+          "scope": "nested claim motion",
+          "sum_ms": 289.705451,
+          "worst_ms": 1.749781
+        },
+        "native_publication": {
+          "p50_ms": 0.14267500000000002,
+          "p95_ms": 0.24380600000000002,
+          "p99_ms": 0.293341,
+          "samples": 368,
+          "scope": "nested claim publication",
+          "sum_ms": 51.389407,
+          "worst_ms": 0.40517899999999996
+        },
+        "native_world_tick": {
+          "p50_ms": 0.417959,
+          "p95_ms": 0.485319,
+          "p99_ms": 0.562816,
+          "samples": 368,
+          "scope": "nested in owner duration; never add enclosing scopes",
+          "sum_ms": 160.081897,
+          "worst_ms": 1.196097
+        },
+        "natural_depositions": 4096,
+        "payload_observation_contract": "cybersand.m5.observed-payload-le-i64-sha256.v1",
+        "persistent_native_lineage": "NOT_CLAIMED_AFTER_MOTION_RETIREMENT",
+        "process_rss": "NOT_MEASURED_BY_GODOT_STATIC_ALLOCATOR",
+        "retained_full_material_cells": 4096,
+        "separate_raw_diagnostics": {
+          "p50_ms": 43.23,
+          "p95_ms": 116.907,
+          "p99_ms": 145.049,
+          "samples": 368,
+          "scope": "raw evidence readback; outside owner timing",
+          "sum_ms": 17666.643,
+          "worst_ms": 151.757
+        },
+        "source_runtime_custody": "REQUIRES_MATCHING_BUILD_AND_LAUNCH_RECEIPTS",
+        "version": "cybersand.m5.native-population-4096.v1",
+        "whole_admission": {
+          "p50_ms": 53.233,
+          "p95_ms": 75.14,
+          "p99_ms": 75.14,
+          "samples": 16,
+          "scope": "whole synchronous actual transition; pump budget does not bound it",
+          "sum_ms": 821.477,
+          "worst_ms": 75.14
+        }
+      },
+      "raw_replays": {
+        "crumble": {
+          "adverse_controls": 23,
+          "process_log_sha256": "d5e548a16595fcb029d94c53b78bb01d6735d134bdde6361e0e39cb342cd087f",
+          "process_seconds": 6.028014398999858,
+          "raw_bytes": 41909657,
+          "raw_matches_process_hash": true,
+          "raw_sha256": "d5e548a16595fcb029d94c53b78bb01d6735d134bdde6361e0e39cb342cd087f",
+          "reducer_sha256": "6dbcbabb358f6d8fcff8101018c0e08a46b1438cf5f9c2d3ff95ded711be2667",
+          "reproduces_original_hosted_reduction": true
+        },
+        "native-contact": {
+          "adverse_controls": 21,
+          "process_log_sha256": "66834261b59d429704948a888827c9b0bba65feb34dd87000c2d3ed7aebe186e",
+          "process_seconds": 4.735756233000075,
+          "raw_bytes": 7284202,
+          "raw_matches_process_hash": true,
+          "raw_sha256": "66834261b59d429704948a888827c9b0bba65feb34dd87000c2d3ed7aebe186e",
+          "reducer_sha256": "fdbea5a0fa2defa6049c510b2edaf60df4203094d3139014d7dd32e8d5f09fae",
+          "reproduces_original_hosted_reduction": true
+        },
+        "native4096": {
+          "adverse_controls": 25,
+          "process_log_sha256": "141c8a41110d725f318a385f634eb9fe2864912fc4d8651b80691d51bd4ab3b2",
+          "process_seconds": 36.66853869800002,
+          "raw_bytes": 52698359,
+          "raw_matches_process_hash": true,
+          "raw_sha256": "141c8a41110d725f318a385f634eb9fe2864912fc4d8651b80691d51bd4ab3b2",
+          "reducer_sha256": "ee9000e0ee4b1e9484e5ada0d7434a4008a4d09891a76fd3c4a7034027836679",
+          "reproduces_original_hosted_reduction": true
+        }
+      },
+      "workers_requested": 4
+    },
+    "windows": {
+      "archive_bytes": 69610866,
+      "archive_sha256": "da1cd438098fea0094c2d619f416c78a70156f2c72460889251b4e849c6d932a",
+      "artifact": 15917766237,
+      "contact_support": {
+        "adverse_controls": [
+          {
+            "case": "wrong_source_translation",
+            "refused": true
+          },
+          {
+            "case": "rotated_installed_rectangle",
+            "refused": true
+          },
+          {
+            "case": "invented_source_material",
+            "refused": true
+          },
+          {
+            "case": "missing_actual_barrier",
+            "refused": true
+          },
+          {
+            "case": "false_actual_barrier_payload",
+            "refused": true
+          },
+          {
+            "case": "changed_actual_native_payload",
+            "refused": true
+          },
+          {
+            "case": "changed_motion_identity",
+            "refused": true
+          },
+          {
+            "case": "false_completed_below_support",
+            "refused": true
+          },
+          {
+            "case": "duplicated_native_interval",
+            "refused": true
+          },
+          {
+            "case": "duplicated_mechanical_interval",
+            "refused": true
+          },
+          {
+            "case": "unacknowledged_retained_geometry",
+            "refused": true
+          },
+          {
+            "case": "omitted_loaded_update",
+            "refused": true
+          },
+          {
+            "case": "changed_source_brake",
+            "refused": true
+          },
+          {
+            "case": "unsupported_final_deposit",
+            "refused": true
+          },
+          {
+            "case": "lost_final_native_material",
+            "refused": true
+          },
+          {
+            "case": "hidden_claim_revocation",
+            "refused": true
+          },
+          {
+            "case": "false_completed_support_counter",
+            "refused": true
+          },
+          {
+            "case": "peer_contacts_substituted_for_wall",
+            "refused": true
+          },
+          {
+            "case": "unsupported_wall_retention_removed",
+            "refused": true
+          },
+          {
+            "case": "false_barrier_probe_material",
+            "refused": true
+          },
+          {
+            "case": "retired_material_crossed_barrier",
+            "refused": true
+          }
+        ],
+        "cases": [
+          {
+            "actual_adjacent_wall_contact_observations": 3,
+            "actual_thin_barrier_crossings": 0,
+            "admission_usec": 6869,
+            "automatic_retired_material_wake": "NOT_SUPPORTED",
+            "case_id": "M5-R3-native-supported-contact-43-wall",
+            "complete_material_custody": "PASS",
+            "completed_hard_support_deposition": "PASS",
+            "completed_intervals": 109,
+            "general_rigid_body_ccd": "NOT_CLAIMED",
+            "geometry": "wall",
+            "independent_active_payload_readbacks": 909,
+            "inherited_velocity_residual_q256": [
+              0.0,
+              0.0
+            ],
+            "material": 43,
+            "maximum_observed_cell_displacement": [
+              7,
+              4
+            ],
+            "native_cells": 9,
+            "native_velocity_q256": [
+              1792,
+              0
+            ],
+            "ordinary_full_bodies": 1,
+            "retained_unsupported_observations": 9,
+            "source_brake": "actual same-space one-shot impulse after release",
+            "source_launch": "actual same-space one-shot impulse",
+            "source_runtime_custody": "MATCHED_EXTERNAL_BUILD_REQUIRED",
+            "unsupported_after_actual_wall_contact": 3
+          },
+          {
+            "actual_adjacent_wall_contact_observations": 3,
+            "actual_thin_barrier_crossings": 0,
+            "admission_usec": 5950,
+            "automatic_retired_material_wake": "NOT_SUPPORTED",
+            "case_id": "M5-R3-native-supported-contact-43-ceiling",
+            "complete_material_custody": "PASS",
+            "completed_hard_support_deposition": "PASS",
+            "completed_intervals": 114,
+            "general_rigid_body_ccd": "NOT_CLAIMED",
+            "geometry": "ceiling",
+            "independent_active_payload_readbacks": 972,
+            "inherited_velocity_residual_q256": [
+              0.0,
+              0.0
+            ],
+            "material": 43,
+            "maximum_observed_cell_displacement": [
+              0,
+              7
+            ],
+            "native_cells": 9,
+            "native_velocity_q256": [
+              0,
+              -1792
+            ],
+            "ordinary_full_bodies": 1,
+            "retained_unsupported_observations": 9,
+            "source_brake": "actual same-space one-shot impulse after release",
+            "source_launch": "actual same-space one-shot impulse",
+            "source_runtime_custody": "MATCHED_EXTERNAL_BUILD_REQUIRED",
+            "unsupported_after_actual_wall_contact": 3
+          },
+          {
+            "actual_adjacent_wall_contact_observations": 3,
+            "actual_thin_barrier_crossings": 0,
+            "admission_usec": 6680,
+            "automatic_retired_material_wake": "NOT_SUPPORTED",
+            "case_id": "M5-R3-native-supported-contact-7-wall",
+            "complete_material_custody": "PASS",
+            "completed_hard_support_deposition": "PASS",
+            "completed_intervals": 109,
+            "general_rigid_body_ccd": "NOT_CLAIMED",
+            "geometry": "wall",
+            "independent_active_payload_readbacks": 909,
+            "inherited_velocity_residual_q256": [
+              0.0,
+              0.0
+            ],
+            "material": 7,
+            "maximum_observed_cell_displacement": [
+              7,
+              4
+            ],
+            "native_cells": 9,
+            "native_velocity_q256": [
+              1792,
+              0
+            ],
+            "ordinary_full_bodies": 1,
+            "retained_unsupported_observations": 9,
+            "source_brake": "actual same-space one-shot impulse after release",
+            "source_launch": "actual same-space one-shot impulse",
+            "source_runtime_custody": "MATCHED_EXTERNAL_BUILD_REQUIRED",
+            "unsupported_after_actual_wall_contact": 3
+          },
+          {
+            "actual_adjacent_wall_contact_observations": 3,
+            "actual_thin_barrier_crossings": 0,
+            "admission_usec": 6730,
+            "automatic_retired_material_wake": "NOT_SUPPORTED",
+            "case_id": "M5-R3-native-supported-contact-7-ceiling",
+            "complete_material_custody": "PASS",
+            "completed_hard_support_deposition": "PASS",
+            "completed_intervals": 114,
+            "general_rigid_body_ccd": "NOT_CLAIMED",
+            "geometry": "ceiling",
+            "independent_active_payload_readbacks": 972,
+            "inherited_velocity_residual_q256": [
+              0.0,
+              0.0
+            ],
+            "material": 7,
+            "maximum_observed_cell_displacement": [
+              0,
+              7
+            ],
+            "native_cells": 9,
+            "native_velocity_q256": [
+              0,
+              -1792
+            ],
+            "ordinary_full_bodies": 1,
+            "retained_unsupported_observations": 9,
+            "source_brake": "actual same-space one-shot impulse after release",
+            "source_launch": "actual same-space one-shot impulse",
+            "source_runtime_custody": "MATCHED_EXTERNAL_BUILD_REQUIRED",
+            "unsupported_after_actual_wall_contact": 3
+          },
+          {
+            "actual_adjacent_wall_contact_observations": 3,
+            "actual_thin_barrier_crossings": 0,
+            "admission_usec": 6376,
+            "automatic_retired_material_wake": "NOT_SUPPORTED",
+            "case_id": "M5-R3-native-supported-contact-62-wall",
+            "complete_material_custody": "PASS",
+            "completed_hard_support_deposition": "PASS",
+            "completed_intervals": 109,
+            "general_rigid_body_ccd": "NOT_CLAIMED",
+            "geometry": "wall",
+            "independent_active_payload_readbacks": 909,
+            "inherited_velocity_residual_q256": [
+              0.0,
+              0.0
+            ],
+            "material": 62,
+            "maximum_observed_cell_displacement": [
+              7,
+              4
+            ],
+            "native_cells": 9,
+            "native_velocity_q256": [
+              1792,
+              0
+            ],
+            "ordinary_full_bodies": 1,
+            "retained_unsupported_observations": 9,
+            "source_brake": "actual same-space one-shot impulse after release",
+            "source_launch": "actual same-space one-shot impulse",
+            "source_runtime_custody": "MATCHED_EXTERNAL_BUILD_REQUIRED",
+            "unsupported_after_actual_wall_contact": 3
+          },
+          {
+            "actual_adjacent_wall_contact_observations": 3,
+            "actual_thin_barrier_crossings": 0,
+            "admission_usec": 6964,
+            "automatic_retired_material_wake": "NOT_SUPPORTED",
+            "case_id": "M5-R3-native-supported-contact-62-ceiling",
+            "complete_material_custody": "PASS",
+            "completed_hard_support_deposition": "PASS",
+            "completed_intervals": 114,
+            "general_rigid_body_ccd": "NOT_CLAIMED",
+            "geometry": "ceiling",
+            "independent_active_payload_readbacks": 972,
+            "inherited_velocity_residual_q256": [
+              0.0,
+              0.0
+            ],
+            "material": 62,
+            "maximum_observed_cell_displacement": [
+              0,
+              7
+            ],
+            "native_cells": 9,
+            "native_velocity_q256": [
+              0,
+              -1792
+            ],
+            "ordinary_full_bodies": 1,
+            "retained_unsupported_observations": 9,
+            "source_brake": "actual same-space one-shot impulse after release",
+            "source_launch": "actual same-space one-shot impulse",
+            "source_runtime_custody": "MATCHED_EXTERNAL_BUILD_REQUIRED",
+            "unsupported_after_actual_wall_contact": 3
+          }
+        ]
+      },
+      "job": 145557733970,
+      "loaded_brick_crumble": {
+        "actual_compact_contact_observations": 300,
+        "actual_compact_transfer": {
+          "actual_physical": {
+            "com": [
+              3.5,
+              3.5
+            ],
+            "geometry": {
+              "occupied_collision_cells": 25,
+              "rectangles": 1
+            },
+            "inertia": 104.16666666666667,
+            "mass": 25,
+            "resource": "2008",
+            "space": "504"
+          },
+          "atoms": 25,
+          "budget": {
+            "atoms": 64,
+            "shapes": 16,
+            "slots": 4
+          },
+          "component_digest": "8766945802081634783",
+          "initial_parent_motion": "COHERENT_MICRO",
+          "micro_credit": "PASS",
+          "native_tick": 91,
+          "parent_geometry": "PASS",
+          "source_partition": "PASS",
+          "transaction": "18",
+          "world_identity": "3"
+        },
+        "actual_full_contact_observations": {
+          "compact": 240,
+          "full": 5280,
+          "terrain": 894
+        },
+        "actual_full_mass_com_inertia_pose": "PASS",
+        "actual_whole_owner_disposal": "PASS",
+        "adverse_controls": [
+          "shortened-precut",
+          "shortened-postcut",
+          "native-clock",
+          "mechanical-clock",
+          "native-floor-census",
+          "full-mass",
+          "full-inertia",
+          "full-com",
+          "full-pose",
+          "full-gravity",
+          "full-resource",
+          "full-shape-basis",
+          "declared-floor-hole",
+          "compact-mass",
+          "retained-parent-floor-contact-missing",
+          "unregistered-compact-contact",
+          "missing-source-wake",
+          "wake-wrong-resource",
+          "wake-invented-step",
+          "wake-still-sleeping",
+          "wake-changed-pose",
+          "missing-owner-disposal",
+          "leaked-helper-resource"
+        ],
+        "case_id": "M5-R13-gravity-brick-crumble-001",
+        "compact_atoms": 25,
+        "complete_material_custody": "PASS",
+        "exact_cut_sinks": 1,
+        "final_full_atoms": 790,
+        "floor_lower_face_y": 228,
+        "full_bodies": 16,
+        "maximum_full_translation_cells": 4.037340475093805,
+        "maximum_occupied_full_cell_center_y": 223.50726272448344,
+        "mechanical_segments": 4,
+        "native_wall_cells": 2048,
+        "ok": true,
+        "postcut_parent_terrain_contact_observations": 60,
+        "schema": "cybersand.m5.renaissance.brick-crumble-reduction.v1",
+        "scope": "Actual loaded cut and continuing selected mechanics; no general CCD, calibrated mechanics or owner hardware acceptance",
+        "shared_intervals_after_cut": 90,
+        "shared_intervals_before_cut": 90,
+        "source_runtime_custody": "REQUIRES_EXACT_EXTERNAL_MANIFEST",
+        "verified_retained_source_wake": {
+          "completed_tick": 91,
+          "physics_step": 360,
+          "reason": "changed_geometry_contact_support",
+          "resource_id": "1195",
+          "sleeping_after": false,
+          "sleeping_before": true,
+          "unchanged_pose_and_velocity": true
+        }
+      },
+      "mechanical_segments": 4,
+      "native_runtime": {
+        "bytes": 8823808,
+        "filename": "cybersand_native.windows.x86_64.dll",
+        "sha256": "0af1a0cebecec72514516ac417b498ef01c3405b9a4036c959e762f4ddcd6075",
+        "source_inputs_independently_matched": 144
+      },
+      "population": {
+        "active_peak": 4096,
+        "actual_canonical_transfers": 16,
+        "actual_native_payload_readbacks": 868352,
+        "actual_participating_workers_max": 4,
+        "actual_participating_workers_min": 3,
+        "actual_peer_contacts": 86016,
+        "actual_relocations": 315392,
+        "admission_native_bridge_operations": {
+          "commit_placement": {
+            "p50_ms": 5.921,
+            "p95_ms": 8.444,
+            "p99_ms": 8.444,
+            "samples": 16,
+            "scope": "sequential native bridge call nested within whole admission",
+            "sum_ms": 98.094,
+            "worst_ms": 8.444
+          },
+          "frozen": {
+            "p50_ms": 8.321,
+            "p95_ms": 12.723,
+            "p99_ms": 12.723,
+            "samples": 16,
+            "scope": "sequential native bridge call nested within whole admission",
+            "sum_ms": 139.31,
+            "worst_ms": 12.723
+          },
+          "geometry": {
+            "p50_ms": 7.826,
+            "p95_ms": 10.903,
+            "p99_ms": 10.903,
+            "samples": 16,
+            "scope": "sequential native bridge call nested within whole admission",
+            "sum_ms": 130.292,
+            "worst_ms": 10.903
+          },
+          "prepare": {
+            "p50_ms": 11.583,
+            "p95_ms": 21.156,
+            "p99_ms": 21.156,
+            "samples": 16,
+            "scope": "sequential native bridge call nested within whole admission",
+            "sum_ms": 193.921,
+            "worst_ms": 21.156
+          },
+          "reserve_placement": {
+            "p50_ms": 7.119,
+            "p95_ms": 9.735,
+            "p99_ms": 9.735,
+            "samples": 16,
+            "scope": "sequential native bridge call nested within whole admission",
+            "sum_ms": 110.404,
+            "worst_ms": 9.735
+          },
+          "terrain": {
+            "p50_ms": 8.734,
+            "p95_ms": 11.257,
+            "p99_ms": 11.257,
+            "samples": 16,
+            "scope": "sequential native bridge call nested within whole admission",
+            "sum_ms": 134.025,
+            "worst_ms": 11.257
+          }
+        },
+        "admission_outside_native_bridge": {
+          "p50_ms": 48.369,
+          "p95_ms": 64.616,
+          "p99_ms": 64.616,
+          "samples": 16,
+          "scope": "whole admission minus sequential bridge calls; includes unseparated scene geometry and orchestration",
+          "sum_ms": 763.757,
+          "worst_ms": 64.616
+        },
+        "adverse_controls": [
+          {
+            "case": "native-payload-substitution",
+            "refused": true
+          },
+          {
+            "case": "duplicated-live-claim",
+            "refused": true
+          },
+          {
+            "case": "hidden-retained-payload-change",
+            "refused": true
+          },
+          {
+            "case": "false-aggregate-native-census",
+            "refused": true
+          },
+          {
+            "case": "unknown-motion-identity",
+            "refused": true
+          },
+          {
+            "case": "duplicated-loaded-frontier",
+            "refused": true
+          },
+          {
+            "case": "missing-final-native-cell",
+            "refused": true
+          },
+          {
+            "case": "changed-ordinary-roster-capacity",
+            "refused": true
+          },
+          {
+            "case": "false-source-cut",
+            "refused": true
+          },
+          {
+            "case": "fabricated-extra-motion-update",
+            "refused": true
+          },
+          {
+            "case": "unregistered-admission-stage",
+            "refused": true
+          },
+          {
+            "case": "stage-outside-containing-duration",
+            "refused": true
+          },
+          {
+            "case": "stage-wrong-transaction",
+            "refused": true
+          },
+          {
+            "case": "observer-omitted",
+            "refused": true
+          },
+          {
+            "case": "observer-off-cadence",
+            "refused": true
+          },
+          {
+            "case": "observer-changed-clock",
+            "refused": true
+          },
+          {
+            "case": "observer-changed-native-state",
+            "refused": true
+          },
+          {
+            "case": "observer-changed-claims",
+            "refused": true
+          },
+          {
+            "case": "observer-changed-census",
+            "refused": true
+          },
+          {
+            "case": "observer-copied-native-population",
+            "refused": true
+          },
+          {
+            "case": "observer-missing-slot",
+            "refused": true
+          },
+          {
+            "case": "observer-wrong-world",
+            "refused": true
+          },
+          {
+            "case": "observer-false-byte-count",
+            "refused": true
+          },
+          {
+            "case": "observer-oversized-response",
+            "refused": true
+          },
+          {
+            "case": "observer-duration-outside-scope",
+            "refused": true
+          }
+        ],
+        "atoms_per_transfer": 256,
+        "bounded_compact_observer": {
+          "active_compacts": 0,
+          "active_native_claims_max": 4096,
+          "active_native_claims_min": 128,
+          "actual_queries": 31,
+          "cadence_loaded_intervals": 12,
+          "compact_slots_per_response": 4,
+          "contract": "cybersand.m5.native-population-compact-observer.v1",
+          "copied_native_or_material_populations": false,
+          "operation": {
+            "p50_ms": 0.083,
+            "p95_ms": 0.09,
+            "p99_ms": 0.104,
+            "samples": 31,
+            "scope": "read-only compact_frontier owner call; nested within separate raw diagnostics, outside owner interval timing",
+            "sum_ms": 2.516,
+            "worst_ms": 0.104
+          },
+          "scope": "Cold four-slot observer with sixteen full bodies and loaded native debris; active compact policy cost belongs to its separate specimen",
+          "serialized_response_bytes": {
+            "max": 523,
+            "min": 518,
+            "sum": 16179
+          },
+          "unchanged_time_material_claims_and_native_hash": "PASS"
+        },
+        "canonical_digest": "registry-fragment-atom-fnv64-v1",
+        "case_id": "renaissance-native-simultaneous-population-4096-v1",
+        "common_405_matched_cases": "NOT_RUN",
+        "complete_material_custody": "PASS",
+        "completed_ticks_per_measured_second": 43.95358692323458,
+        "completion": "all_deposited",
+        "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+        "final_active_claims": 0,
+        "full_coherent_bodies": 16,
+        "godot_static_allocator_bytes_max": 603076147,
+        "godot_static_allocator_bytes_min": 195602475,
+        "loaded_cell_intervals": 868352,
+        "loaded_intervals": 368,
+        "loaded_owner_by_active_population": {
+          "1024_to_4095": {
+            "p50_ms": 23.298,
+            "p95_ms": 26.924,
+            "p99_ms": 32.944,
+            "samples": 237,
+            "scope": "owner interval grouped by actual active population before stepping",
+            "sum_ms": 5603.44,
+            "worst_ms": 36.545
+          },
+          "1_to_255": {
+            "p50_ms": 19.243,
+            "p95_ms": 19.897,
+            "p99_ms": 19.897,
+            "samples": 15,
+            "scope": "owner interval grouped by actual active population before stepping",
+            "sum_ms": 284.583,
+            "worst_ms": 19.897
+          },
+          "256_to_1023": {
+            "p50_ms": 20.396,
+            "p95_ms": 22.126,
+            "p99_ms": 26.706,
+            "samples": 60,
+            "scope": "owner interval grouped by actual active population before stepping",
+            "sum_ms": 1241.489,
+            "worst_ms": 26.706
+          },
+          "4096": {
+            "p50_ms": 22.726,
+            "p95_ms": 25.402,
+            "p99_ms": 26.533,
+            "samples": 56,
+            "scope": "owner interval grouped by actual active population before stepping",
+            "sum_ms": 1242.956,
+            "worst_ms": 26.533
+          }
+        },
+        "loaded_owner_interval": {
+          "p50_ms": 22.666,
+          "p95_ms": 26.426,
+          "p99_ms": 31.364,
+          "samples": 368,
+          "scope": "direct owner call; raw diagnostics excluded",
+          "sum_ms": 8372.468,
+          "worst_ms": 36.545
+        },
+        "mean_active_before_interval": 2359.6521739130435,
+        "minimum_active_before_interval": 64,
+        "motion_storage_lower_bound_bytes": 360448,
+        "native_column_observations": [
+          {
+            "left": 37,
+            "maximum_y": 219,
+            "minimum_y": 156,
+            "native_cells": 1024,
+            "unoccupied_cells_in_extent": 0
+          },
+          {
+            "left": 137,
+            "maximum_y": 219,
+            "minimum_y": 156,
+            "native_cells": 1024,
+            "unoccupied_cells_in_extent": 0
+          },
+          {
+            "left": 237,
+            "maximum_y": 219,
+            "minimum_y": 156,
+            "native_cells": 1024,
+            "unoccupied_cells_in_extent": 0
+          },
+          {
+            "left": 337,
+            "maximum_y": 219,
+            "minimum_y": 156,
+            "native_cells": 1024,
+            "unoccupied_cells_in_extent": 0
+          }
+        ],
+        "native_material_cells": 4096,
+        "native_motion": {
+          "p50_ms": 0.7343,
+          "p95_ms": 1.277,
+          "p99_ms": 1.5137,
+          "samples": 368,
+          "scope": "nested claim motion",
+          "sum_ms": 273.9343,
+          "worst_ms": 1.9963
+        },
+        "native_publication": {
+          "p50_ms": 0.2074,
+          "p95_ms": 0.37989999999999996,
+          "p99_ms": 0.42169999999999996,
+          "samples": 368,
+          "scope": "nested claim publication",
+          "sum_ms": 77.019,
+          "worst_ms": 0.4869
+        },
+        "native_world_tick": {
+          "p50_ms": 0.5632,
+          "p95_ms": 0.7139,
+          "p99_ms": 1.7369,
+          "samples": 368,
+          "scope": "nested in owner duration; never add enclosing scopes",
+          "sum_ms": 233.4923,
+          "worst_ms": 9.2981
+        },
+        "natural_depositions": 4096,
+        "payload_observation_contract": "cybersand.m5.observed-payload-le-i64-sha256.v1",
+        "persistent_native_lineage": "NOT_CLAIMED_AFTER_MOTION_RETIREMENT",
+        "process_rss": "NOT_MEASURED_BY_GODOT_STATIC_ALLOCATOR",
+        "retained_full_material_cells": 4096,
+        "separate_raw_diagnostics": {
+          "p50_ms": 91.021,
+          "p95_ms": 229.959,
+          "p99_ms": 314.398,
+          "samples": 368,
+          "scope": "raw evidence readback; outside owner timing",
+          "sum_ms": 35476.618,
+          "worst_ms": 320.026
+        },
+        "source_runtime_custody": "REQUIRES_MATCHING_BUILD_AND_LAUNCH_RECEIPTS",
+        "version": "cybersand.m5.native-population-4096.v1",
+        "whole_admission": {
+          "p50_ms": 96.748,
+          "p95_ms": 130.62,
+          "p99_ms": 130.62,
+          "samples": 16,
+          "scope": "whole synchronous actual transition; pump budget does not bound it",
+          "sum_ms": 1569.803,
+          "worst_ms": 130.62
+        }
+      },
+      "raw_replays": {
+        "crumble": {
+          "adverse_controls": 23,
+          "process_log_sha256": "159758388f57034b376d7307408bf3686246038be373d7c06ba6a46c62a9da90",
+          "process_seconds": 9.8599999999999,
+          "raw_bytes": 41910654,
+          "raw_matches_process_hash": true,
+          "raw_sha256": "159758388f57034b376d7307408bf3686246038be373d7c06ba6a46c62a9da90",
+          "reducer_sha256": "6dbcbabb358f6d8fcff8101018c0e08a46b1438cf5f9c2d3ff95ded711be2667",
+          "reproduces_original_hosted_reduction": true
+        },
+        "native-contact": {
+          "adverse_controls": 21,
+          "process_log_sha256": "10f5232d7b95d32aa61f39efd14f7174109534f911853cffb6a2598886b633c2",
+          "process_seconds": 7.4529999999999745,
+          "raw_bytes": 7284999,
+          "raw_matches_process_hash": true,
+          "raw_sha256": "10f5232d7b95d32aa61f39efd14f7174109534f911853cffb6a2598886b633c2",
+          "reducer_sha256": "fdbea5a0fa2defa6049c510b2edaf60df4203094d3139014d7dd32e8d5f09fae",
+          "reproduces_original_hosted_reduction": true
+        },
+        "native4096": {
+          "adverse_controls": 25,
+          "process_log_sha256": "75e15b860a170484fe87214b908e451e2c3953dcb1a571595f24ff6be3dc8776",
+          "process_seconds": 61.60900000000004,
+          "raw_bytes": 52698558,
+          "raw_matches_process_hash": true,
+          "raw_sha256": "75e15b860a170484fe87214b908e451e2c3953dcb1a571595f24ff6be3dc8776",
+          "reducer_sha256": "ee9000e0ee4b1e9484e5ada0d7434a4008a4d09891a76fd3c4a7034027836679",
+          "reproduces_original_hosted_reduction": true
+        }
+      },
+      "workers_requested": 4
+    }
+  },
+  "schema": "cybersand.m5.renaissance.native-g-independent-readback.v1",
+  "scope": "Actual native support, simultaneous4096 claims, bounded cold query and loaded Brick crumble; these scoped passes do not override the original campaign failure.",
+  "source": "25fbf19673ca2e0e00408bf05c2093465462025d",
+  "tree": "558b13c31d8309c6feeff1636146e8df98634103",
+  "whole_campaign": "FAIL: original policy reader incorrectly required a native lane during the first compact-only transfer; preserved separately",
+  "workflow_run": 47482379105
+}

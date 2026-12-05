@@ -1,18 +1,20 @@
 # Production admission requirements after continuing destruction
 
-The implemented lifecycle has a source-specific actual-engine witness: four material-owning compact slots, simultaneous native release, conservative compact-to-native retirement, acknowledged slot reuse, and further destruction in one continuing mixed World. Checkpoint E independently establishes those narrow capabilities on Linux and Windows. Its complete campaign remains failed because the historical native rest control and new contact specimen selected incorrect setup behavior. The accepted-main successor F has its own source and qualification; E does not qualify it by inheritance.
+The final I source `caee385d5dc09e1f193d3db97b12d32a08be118b`, tree `a710810202326a855600dac39127351d6a0c9d41`, passes campaign 47485245231 on Linux and Windows. Independent original-process, runtime and raw-record readback confirms the bounded lifecycle: four material-owning compact slots, simultaneous native release, conservative compact-to-native retirement, acknowledged slot reuse and further destruction in one continuing mixed World. I also executes opt-in policy, loaded masonry and the independently reviewed portable evaluator. Every earlier campaign failure remains preserved, including G's policy reader and G/H Windows diagnostic-text decoding defects.
 
-This document describes remaining admission work. It grants no Ready promotion, merge, production default, save-schema change, material migration or physical owner acceptance. The result remains experimental Draft/HOLD. Exact status belongs to [the qualification register](qualification-register-draft.json), [the failure register](failure-recovery-register.json) and the source-specific checkpoint readbacks.
+This document describes remaining admission work. It grants no Ready promotion, merge, production default, save-schema change, material migration or physical owner acceptance. The result remains experimental Draft/HOLD. Exact status belongs to [the final qualification register](qualification.json), [the failure register](failure-recovery-register.json) and the source-specific checkpoint readbacks.
 
-## Freeze and qualify one deliverable
+## Retain source-bound delivery and close wider regression
 
 Every final executable change needs one explicit source/tree identity, matching Linux and Windows extension bytes, the selected Rapier runtime, and matching actual-engine execution. Audit-only publication may follow that source without claiming that changed runtime inputs were executed. Accepted main `05e8049054bc3b7ef8c87a809ffd1c57fcba972e` is an actual parent of F; the independently reviewed adoption preserves its native solver implementation and ordinary Workbench profile.
 
-The full 193-case native foundation is now part of the Renaissance campaign. Its optimized, ASan/UBSan and MSVC executions must all complete from the selected final source, alongside original ObjectShard controls and current native-owner probes. The separately scoped ordinary engine controls do not replace the wider repository's complete graphical corpus.
+The full 193-case native foundation completed from I in optimized, ASan/UBSan and MSVC modes, alongside original ObjectShard controls and current native-owner probes. Each mode also rejects ten adverse native-output controls. The standard Godot runner registers 668 cases; its complete campaign has not been run. The dedicated configuration executes 47 distinct registered scripts in 50 processes, leaving 621 registered script/case names without a dedicated process receipt. Even those 47 overlapping names do not qualify the complete standard runner's flags and graphical configurations. See [broader-regression-scope.json](broader-regression-scope.json).
 
 The [protected-source review](protected-source-adoption-review.json) binds all 27 protected paths. F retains accepted-main bytes for 25; `native/src/world.cpp` and `native/src/world_quantity.inc` contain attributable composed changes. Their final implementation commit and LF-normalized hashes still need the existing reviewed transition mechanism before production admission. This audit does not alter that mechanism or confer new thermal authority.
 
-The Windows evaluator must be assembled from the qualified source/runtime set and independently extracted. Required evidence includes complete inventory and runtime hashes, actual executable/project/scene identity, headless and graphical execution, normal GUI close, damaged-package and excessive-path refusals, and separately observed viewport, client-window and desktop dimensions. Hosted execution cannot establish the owner's Ryzen 5600X/TITAN RTX experience.
+The final generic repository identity check remains **HOLD** on the Linux and Windows production-native provenance checks: their compiled-source coverage or hashes differ from this experimental source. The source-matched I candidates and evaluator have separate qualified manifests. Production runtime publication remains outstanding. Documentation checks and historical M11 integrity pass; the lexical retrieval evaluation finds canonical routes for 31 of 33 questions within its top-k results. See [the final maintenance-gate record](final-documentation-and-identity-checks.json). The first check with the local F execution overlay and the isolated rerun after restoring committed bytes are both preserved.
+
+The I Windows evaluator completed source-matched assembly, independent extraction and review of all 1,842 sealed inventory entries. Its exact runtime hashes, actual executable/project/scene identity, headless and graphical execution, default startup, normal GUI close, missing-runtime refusal and excessive-path refusal are retained. Hosted Windows rendered pixels are 1,028 by 578 on a 1,024 by 768 desktop, separately from the 1,920 by 1,080 configured/logical target. Actual Linux captures reach 1,920 by 1,080. Physical assessment on the owner's Ryzen 5600X/TITAN RTX remains outstanding.
 
 ## Preserve the qualified representation domain
 
@@ -27,6 +29,15 @@ The Windows evaluator must be assembled from the qualified source/runtime set an
 | Native paint/erase with compacts | At most 64 targets in the core; ambient Empty/Wall/RedBrick; two-cell protected gap; explicit terrain barrier | Broader authoring must preserve earlier claims and actual resources, and must not bypass terrain acknowledgement. |
 
 The compact-active dry predicate cache has a domain-specific justification. The uncached all-material guard excludes wet/chemical states before a cache hit. The existing mutation watch is not a universal epoch for independently owned liquid sidecars, including their direct state-writing paths. No new liquid law, fluid coupling or thermodynamic representation is admitted by the M5 work.
+
+Compact retirement and compact-active native authoring also enforce a conservative
+32,768 native hard-material cell ceiling after the operation. This is a separate
+count from the unchanged 32,768 terrain-rectangle limit. Dense accumulated rubble
+can therefore refuse a retirement even when a compact slot would otherwise be
+eligible. Four simultaneous maximum-size 64-atom/16-rectangle compact fragments
+have not been qualified as an actual aggregate workload. The actual mixed-world
+proof uses several full parents; one original parent yielding retained full,
+native, compact and explicitly deferred outcomes together remains NOT_RUN.
 
 ## Close consequential recovery gaps
 
@@ -44,7 +55,7 @@ The finite native collision route is an approximation. Retain point controls, co
 
 Loaded population evidence must distinguish native motion, native World tick, backend segments, occupancy composition, owner coordination, admission and diagnostic observation. The 8 ms pump policy only checks boundaries between operations; actual admissions and some pumps exceed it. Before ordinary admission, set measured owner-hardware budgets and reduce expensive stages without sacrificing acknowledgement or custody. Godot allocator totals are not process RSS, and hosted timings are not TITAN RTX estimates.
 
-Opt-in automatic routing or retirement remains a proposal mechanism. Native reservations and physical readback retain final authority. Consecutive completed rest, minimum residence, bounded reevaluation, exact resource/generation identity and refusal cooldown need actual scene qualification. Elapsed time or capacity pressure alone must never force conversion.
+Opt-in automatic routing or retirement remains a proposal mechanism. Native reservations and physical readback retain final authority. The I scene qualification exercises consecutive completed rest, minimum residence, bounded reevaluation, exact resource/generation identity, refusal cooldown, unchanged paused observations and live slot reuse in its narrow domain. Broader materials, relationships and workload admission remain outstanding. Elapsed time or capacity pressure alone must never force conversion.
 
 ## Complete practical owner assessment
 

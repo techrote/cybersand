@@ -55,6 +55,12 @@ orientation, spin, projection, obstruction or protected occupancy. Compact
 capacity does not authorize unsupported material or relationships. Unadmitted
 components remain at their existing source.
 
+Compact retirement and native authoring while compact material is active also
+require the resulting native hard-material census to stay at or below 32,768
+cells. This separate conservative bound is not the ordinary terrain-rectangle
+limit. The declared four-slot aggregate maximum is not evidence of a loaded
+four-by-64-atom, four-by-16-rectangle actual-engine qualification.
+
 Native motion is a finite-cell approximation. The successor support law retains
 claims after side or ceiling contact unless actual hard support exists below at
 the completed native frontier. The original immediate-contact retirement control
@@ -101,14 +107,14 @@ Unexpected partial failure quarantines the boundary; it does not invent rollback
 Source: `native/src/object_shard_native_edit_with_micro.inc`,
 `godot/native_extension/object_shard_m5_native_edit.inc`, and
 `godot/native_extension/object_shard_m5_native_edit_readback.inc`.
-Checkpoint E executed this bounded authoring route in the actual Windows engine,
-with complete independent custody and 34 adverse reader controls. This evidence
-belongs to E; subsequent runtime changes require fresh exact-source execution.
+This bounded authoring route has executed on both actual-engine platforms at
+I, with complete independent custody and 34 adverse reader controls. Exact source
+and terminal campaign status remain bound to the dated qualification register.
 
 ## Owner controls and practical limits
 
 Open `res://object_shard_m5_destruction.tscn` with the source-matched runtime or
-use the qualified portable package when published. The actual scene extends
+use the independently reviewed I portable package. The actual scene extends
 the existing material workshop and uses its owner. It supplies native painting,
 bounded rectangle authoring, coherent selection and cuts, explicit native or
 compact routing, impulses, support erasure, explicit native wake, pause,
@@ -121,8 +127,11 @@ fresh capture after each committed material change.
 
 Promotion of newly painted structures uses ordinary discovery before the first
 M5 transfer. Fresh promotion after M5 starts remains unsupported. Existing full
-structures can still be cut and routed. The G successor adds opt-in routing after a cut and conservative resting
-retirement, with its own exact-source qualification requirement. Off-grid
+structures can still be cut and routed in the admitted stationary, grid-aligned
+domain. Pausing does not erase a parent's velocity or make a moving cut eligible.
+A previously cut component may later transfer with its completed parent's motion
+through the compact route. G adds opt-in routing after a cut and conservative resting
+retirement, with exact-source qualification. Off-grid
 carriers, automatic bonding and live-state saves are not admitted.
 The [owner guide](../audits/objectshard-m5-destruction-renaissance-001/owner-guide.md)
 describes the scenario controls and refusal meanings.
@@ -135,14 +144,18 @@ scrolls within the viewport, including long component inspections.
 
 ## Qualification, performance and compatibility
 
-Checkpoints C, D and E retained actual Linux and Windows passes for multiple
-authoritative compact resources, simultaneous native releases, compact-to-native
-credit and resource retirement, slot generation reuse, and continuing mixed
-destruction. Their overall campaigns still contain explicitly retained failures.
-These results qualify only their exact executed sources. E also executes the
-authoring and completed-support changes; its whole campaign remains failed on
-the explicitly retained historical-law control and new contact-fixture setup.
-Corrected fixtures and the accepted-main refresh require a fresh campaign.
+The final executed delivery is source
+`caee385d5dc09e1f193d3db97b12d32a08be118b`, tree
+`a710810202326a855600dac39127351d6a0c9d41`, with passing campaign 47485245231.
+Its independent source/runtime, process, reduction and package readbacks belong
+to the dated final qualification register. Fresh I actual-engine execution
+establishes multiple authoritative compact resources, simultaneous native releases,
+compact-to-native credit and resource retirement, slot generation reuse and
+continuing mixed destruction in the bounded domain. Every failed complete
+campaign remains failed. G's policy process passed its 226 checks but its original
+reader failed before the first native lane existed; H corrects that reader.
+I makes evidence log decoding explicitly UTF-8 on Windows. Runtime and fixture
+source are unchanged from G through H and I.
 
 The original 405-case identities remain preserved. Fifteen added paired samples
 are partial comparisons with explicit input differences; they do not become
@@ -150,7 +163,9 @@ fully matched physical passes. The historical adverse 17-cell and 32-cell
 contact results remain adverse.
 
 Loaded 4,096-cell evidence distinguishes actual motion, World computation,
-publication, diagnostics and whole admission. Admission can exceed the 8 ms Main
+publication, diagnostics and whole admission. The bounded compact observer serves
+policy; the display still reads a fuller status at 10 Hz, and its GUI cost is not
+isolated by the fixture diagnostic timings. Admission can exceed the 8 ms Main
 pump budget: checking elapsed time between indivisible operations provides no
 per-operation bound. Hosted timing is not an estimate of Ryzen 5600X/TITAN RTX
 performance.
@@ -158,7 +173,7 @@ performance.
 The [source-selection register](../audits/objectshard-m5-destruction-renaissance-001/source-selection.json)
 retains the initially authenticated #917 substrate. During this mission #920
 was accepted into main at `05e8049054bc3b7ef8c87a809ffd1c57fcba972e`.
-Checkpoint F prepares an attributable same-branch refresh against that accepted
+Checkpoint F integrates an attributable same-branch refresh against that accepted
 native-solver and Workbench foundation, with both histories retained. Its native
 World registry executes all 193 cases, rather than inheriting #920's result.
 The [adoption map](../audits/objectshard-m5-destruction-renaissance-001/cumulative-adoption-map.md)
@@ -177,9 +192,9 @@ an eligible compact candidate, otherwise source retention. Its recommendation
 never grants destination admission. The selected owner still captures, reserves
 and acknowledges each individual transition.
 
-Resting retirement requires at least60 completed intervals of observed residence
-and30 continuously observed intervals of sleep with zero motion. It checks at
-most one candidate every12 intervals and waits60 intervals before retrying a
+Resting retirement requires at least 60 completed intervals of observed residence
+and 30 continuously observed intervals of sleep with zero motion. It checks at
+most one candidate every 12 intervals and waits 60 intervals before retrying a
 refused generation. The existing native owner then verifies exact material,
 actual resources, supported projection, occupancy and capacity. No timer or
 capacity pressure bypasses those checks.
@@ -194,4 +209,5 @@ existing staged owner pump and blocks semantic advancement until acknowledged.
 Source: `godot/scripts/object_shard_m5_representation_policy.gd`,
 `godot/scripts/object_shard_m5_destruction_lab.gd`, and
 `godot/native_extension/object_shard_m5_compact_frontier.inc`.
-Implementation and local parsing do not substitute for the G campaign.
+Implementation and local parsing do not substitute for exact-source actual-engine
+execution and independent material, resource and time readback.

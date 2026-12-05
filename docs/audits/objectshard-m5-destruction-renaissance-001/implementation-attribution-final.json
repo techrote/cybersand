@@ -1,0 +1,124 @@
+{
+  "schema": "cybersand.m5.renaissance.implementation-attribution-final.v1",
+  "principal": {
+    "owns": [
+      "Common GDExtension declarations",
+      "Continuing-cut actual bridge",
+      "Selected owner orchestration and bounded queue",
+      "Destruction Workbench/scenarios",
+      "Hosted qualification workflow and delivery",
+      "Read-only completed compact frontier and opt-in scene policy",
+      "Bounded detail-panel layout and ordinary accepted-foundation runners",
+      "Actual gravity-driven masonry scenario and loaded-cut fixture"
+    ],
+    "reviewers": [
+      "Specialist B: session retirement/actual bridge",
+      "Specialist C: complete custody/continuing edits",
+      "C: policy identity/rest history and light frontier",
+      "B: actual scene policy, layout and independent policy reducer"
+    ]
+  },
+  "specialists": [
+    {
+      "name": "A",
+      "owns": [
+        "tools/objectshard_m5/native_debris",
+        "World stored-mutation witness seam",
+        "Native release actual-engine fixtures and reducers",
+        "Independent loaded masonry material/contact oracle and adverse controls"
+      ],
+      "reviewer": "C"
+    },
+    {
+      "name": "B",
+      "owns": [
+        "Compact actual resource/shape helper",
+        "Per-slot GDExtension resource records/readback",
+        "Compact retirement bridge",
+        "Compact actual-engine specimens",
+        "Supplementary matched contact comparisons",
+        "Actual scene policy fixture and independent reducer",
+        "Retained source contact wake after actual M5 geometry reactivation; causal failure controls"
+      ],
+      "reviewer": "C and principal"
+    },
+    {
+      "name": "C",
+      "owns": [
+        "ObjectShard Registry/Coordinator contracts and implementations",
+        "Native custody tests",
+        "Independent mixed and retirement evidence reducers",
+        "Historical/current evaluator artifact profile reader and independent failure-frontier custody"
+      ],
+      "reviewers": [
+        "A for native mutation seams",
+        "B for physical lifecycle",
+        "principal for integration"
+      ]
+    }
+  ],
+  "commits": "Principal serializes combined checkpoints; no author is sole qualification authority.",
+  "source": "caee385d5dc09e1f193d3db97b12d32a08be118b",
+  "tree": "a710810202326a855600dac39127351d6a0c9d41",
+  "scope": "Logical task write ownership and independent review, not a claim that each shared checkpoint Git author names its individual implementation authors. Qualification remains exact-source and gate-specific.",
+  "team": {
+    "principal": "/root",
+    "specialists": [
+      "/root/native_debris",
+      "/root/compact_mechanics",
+      "/root/ownership_qualification"
+    ],
+    "specialist_count": 3
+  },
+  "shared_handoffs": [
+    {
+      "interface": "Registry compact slot/generation/material accounting",
+      "author": "C",
+      "consumers": [
+        "B actual resource adapter",
+        "principal main owner and cohort orchestration"
+      ],
+      "review": "B physical lifecycle; A native credit; principal complete actual-engine integration"
+    },
+    {
+      "interface": "World mutation witness and preserved native claims",
+      "authors": [
+        "A native lane/World seam",
+        "C Coordinator mutation boundary"
+      ],
+      "review": "C source/ABA accounting; principal actual simultaneous releases and edits"
+    },
+    {
+      "interface": "Completed compact frontier and opt-in routing/rest policy",
+      "author": "principal",
+      "review": "C generation/clock/authority; B actual scene fixture and oracle; A native observer side effects"
+    },
+    {
+      "interface": "Loaded retained-parent contact wake",
+      "author": "B",
+      "review": "A independent complete material/contact oracle; principal source review and existing mixed regression; C actual interrupted frontier accounting"
+    },
+    {
+      "interface": "Policy evidence pre-native schema correction",
+      "author": "B",
+      "review": "principal,C,A; raw positive and38 adverse controls"
+    },
+    {
+      "interface": "UTF-8 evidence decoding",
+      "author": "principal",
+      "review": "B and C independent exact11 summary-difference reproduction and7-argument source review"
+    }
+  ],
+  "readback_records": [
+    "checkpoint-g-independent-source-custody.json",
+    "checkpoint-g-independent-native-readback.json",
+    "checkpoint-g-mechanics-readback.json",
+    "checkpoint-g-policy-oracle-correction.json",
+    "checkpoint-g-cold-observer-cross-review.json",
+    "qualification.json"
+  ],
+  "reviewed_source_changes_after_G": {
+    "H": "One independent policy reader plus owner-guide text; no native/runtime/fixture changes.",
+    "I": "Seven explicit UTF-8 log-read keyword arguments in three qualification/package harness files. Other Python AST independently unchanged."
+  }
+}

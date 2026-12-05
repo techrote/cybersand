@@ -1,0 +1,31 @@
+{
+  "schema": "cybersand.m5.b-independent-cold-observer-readback.v1",
+  "ok": true,
+  "source": "25fbf19673ca2e0e00408bf05c2093465462025d",
+  "tree": "558b13c31d8309c6feeff1636146e8df98634103",
+  "raw_sha256": "999a2db58d44b7710c3684c4bab0f7c67d854e55ee2bf74a19a12a6c66775db3",
+  "raw_bytes": 52698111,
+  "native_intervals": 368,
+  "queries": 31,
+  "claims_min": 128,
+  "claims_max": 4096,
+  "response_bytes_min": 518,
+  "response_bytes_max": 523,
+  "observer_median_usec": 46,
+  "observer_worst_usec": 106,
+  "raw_claim_digest_readbacks": "PASS_ALL31",
+  "owner_material_clock_and_native_hash_equality": "PASS_ALL31",
+  "actual_response_literal_bytes": "PASS_ALL31",
+  "native_population_copy": "ABSENT",
+  "semantic_authority": "NONE_GRANTED",
+  "scope": "B independently parsed complete raw claim tuples and serialized cold responses without calling the implementation author observer oracle. Full population positive replay is separate; no owner hardware or rendering claim.",
+  "full_population_independent_positive": "PASS_EXACT_HOSTED_RESULT_MATCH",
+  "population_reader_sha256": "ee9000e0ee4b1e9484e5ada0d7434a4008a4d09891a76fd3c4a7034027836679",
+  "positive_result_sha256": "43f85064366f4826622d1f90093cfe4fc0db2653fe261f70d260e10123053742",
+  "hosted_original_adverse_controls": 25,
+  "local_initial_cli_attempt": {
+    "exit_code": 137,
+    "scope": "The CLI unconditionally also runs all adverse deep-copy controls; no result was produced. Direct reduce_report positive replay then completed successfully. The original hosted25 controls remain the adverse authority.",
+    "cause": "NOT_ESTABLISHED_BY_PROCESS_RECEIPT"
+  }
+}

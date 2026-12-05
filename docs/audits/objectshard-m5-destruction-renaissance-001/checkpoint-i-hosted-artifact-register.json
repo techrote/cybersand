@@ -1,0 +1,143 @@
+{
+  "schema": "cybersand.m5.renaissance.hosted-artifact-register.v1",
+  "source": "caee385d5dc09e1f193d3db97b12d32a08be118b",
+  "tree": "a710810202326a855600dac39127351d6a0c9d41",
+  "run": 47485245231,
+  "retrieved_at": "2026-12-05 06:13:27 UTC",
+  "scope": "Principal GitHub API artifact identities. Local byte verification is separately recorded; job success does not replace execution and custody readback.",
+  "artifacts": [
+    {
+      "id": 15919195647,
+      "name": "m5-renaissance-windows-engine-47485245231-1",
+      "size_in_bytes": 69542353,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15919195647",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15919195647/zip",
+      "expired": false,
+      "created_at": "2026-12-05T06:07:10Z",
+      "expires_at": "2027-03-05T05:43:04Z",
+      "updated_at": "2026-12-05T06:07:10Z",
+      "digest": "sha256:bc97c2fc8f84b1ff7a7664740e5cb602b3c2aca987caa50242fe60787af244e1",
+      "workflow_run": {
+        "id": 47485245231,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "renaissance/objectshard-m5-destruction-001",
+        "head_sha": "caee385d5dc09e1f193d3db97b12d32a08be118b"
+      }
+    },
+    {
+      "id": 15918951351,
+      "name": "m5-renaissance-windows-evaluator-47485245231-1",
+      "size_in_bytes": 114384850,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15918951351",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15918951351/zip",
+      "expired": false,
+      "created_at": "2026-12-05T06:06:57Z",
+      "expires_at": "2027-03-05T05:43:04Z",
+      "updated_at": "2026-12-05T06:06:57Z",
+      "digest": "sha256:ff5ae8dccf6c799f54c5d8f55c19ea49bb9d700db9cfa8562ac115ea26b12034",
+      "workflow_run": {
+        "id": 47485245231,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "renaissance/objectshard-m5-destruction-001",
+        "head_sha": "caee385d5dc09e1f193d3db97b12d32a08be118b"
+      }
+    },
+    {
+      "id": 15918850922,
+      "name": "m5-renaissance-native-sanitizer-47485245231-1",
+      "size_in_bytes": 68473548,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15918850922",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15918850922/zip",
+      "expired": false,
+      "created_at": "2026-12-05T06:01:27Z",
+      "expires_at": "2027-03-05T05:43:04Z",
+      "updated_at": "2026-12-05T06:01:27Z",
+      "digest": "sha256:124b18053b4bbfd8ba1139ac2ad10a88644b66da0f8db23907c21113c9844f47",
+      "workflow_run": {
+        "id": 47485245231,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "renaissance/objectshard-m5-destruction-001",
+        "head_sha": "caee385d5dc09e1f193d3db97b12d32a08be118b"
+      }
+    },
+    {
+      "id": 15918692612,
+      "name": "m5-renaissance-linux-engine-47485245231-1",
+      "size_in_bytes": 70037279,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15918692612",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15918692612/zip",
+      "expired": false,
+      "created_at": "2026-12-05T06:02:18Z",
+      "expires_at": "2027-03-05T05:43:04Z",
+      "updated_at": "2026-12-05T06:02:18Z",
+      "digest": "sha256:721cd504ac96ce7cccb56907d58dd62e6706f42cc90c3c71486296b0e0f1487f",
+      "workflow_run": {
+        "id": 47485245231,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "renaissance/objectshard-m5-destruction-001",
+        "head_sha": "caee385d5dc09e1f193d3db97b12d32a08be118b"
+      }
+    },
+    {
+      "id": 15918143122,
+      "name": "m5-renaissance-native-normal-47485245231-1",
+      "size_in_bytes": 27506355,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15918143122",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15918143122/zip",
+      "expired": false,
+      "created_at": "2026-12-05T05:49:20Z",
+      "expires_at": "2027-03-05T05:43:04Z",
+      "updated_at": "2026-12-05T05:49:20Z",
+      "digest": "sha256:7c56696af4740427aa7d0e096005d196b34ccf367b5beee63a04deb41e3ab34f",
+      "workflow_run": {
+        "id": 47485245231,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "renaissance/objectshard-m5-destruction-001",
+        "head_sha": "caee385d5dc09e1f193d3db97b12d32a08be118b"
+      }
+    },
+    {
+      "id": 15917703895,
+      "name": "m5-renaissance-windows-native-47485245231-1",
+      "size_in_bytes": 3252499,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15917703895",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15917703895/zip",
+      "expired": false,
+      "created_at": "2026-12-05T05:48:00Z",
+      "expires_at": "2027-03-05T05:43:04Z",
+      "updated_at": "2026-12-05T05:48:00Z",
+      "digest": "sha256:e647bf61e72ba8189cea5495474e492034009236b22eed8f09c142ea7bcb5fc6",
+      "workflow_run": {
+        "id": 47485245231,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "renaissance/objectshard-m5-destruction-001",
+        "head_sha": "caee385d5dc09e1f193d3db97b12d32a08be118b"
+      }
+    },
+    {
+      "id": 15917623224,
+      "name": "m5-renaissance-native-msvc-47485245231-1",
+      "size_in_bytes": 7440074,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15917623224",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15917623224/zip",
+      "expired": false,
+      "created_at": "2026-12-05T05:47:27Z",
+      "expires_at": "2027-03-05T05:43:04Z",
+      "updated_at": "2026-12-05T05:47:27Z",
+      "digest": "sha256:71e8eb511600d00cedbc818ff9d303135538868a70a047a33eaa3ccd07fb1f49",
+      "workflow_run": {
+        "id": 47485245231,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "renaissance/objectshard-m5-destruction-001",
+        "head_sha": "caee385d5dc09e1f193d3db97b12d32a08be118b"
+      }
+    }
+  ]
+}

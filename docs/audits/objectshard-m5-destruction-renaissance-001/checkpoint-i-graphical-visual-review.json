@@ -1,0 +1,252 @@
+{
+  "schema": "cybersand.m5.renaissance.final-graphical-independent-review.v1",
+  "source": "caee385d5dc09e1f193d3db97b12d32a08be118b",
+  "tree": "a710810202326a855600dac39127351d6a0c9d41",
+  "run": 47485245231,
+  "platforms": {
+    "linux": {
+      "job": 145565269422,
+      "original_graphical_receipt_sha256": "b32ab74ce91d42c40c2d7a53997e06bc3e54004dbcf67ad4266c6f5681e6eb6c",
+      "receipt": {
+        "captures": [
+          {
+            "bytes": 172244,
+            "case": "m5-capacity-before",
+            "file": "object-shard-m5-capacity-before.png",
+            "height": 1080,
+            "sha256": "626971a6d7ae53958c5254ea48f02139e38a003bd5a8fe5fc4a485e090f6fc7d",
+            "width": 1920
+          },
+          {
+            "bytes": 168274,
+            "case": "m5-static-native-placement",
+            "file": "object-shard-m5-static-native-placement.png",
+            "height": 1080,
+            "sha256": "23c1846027d78e20087c2963cd8c88e46fb47690c882ef781604c924f14f4807",
+            "width": 1920
+          },
+          {
+            "bytes": 171336,
+            "case": "m5-moving-native-debris",
+            "file": "object-shard-m5-moving-native-debris.png",
+            "height": 1080,
+            "sha256": "d1530bdac8859fe646d797c096783b77a5bbdd9e90e41fa1dba07b588a7fb49f",
+            "width": 1920
+          },
+          {
+            "bytes": 177241,
+            "case": "m5-mixed-destruction",
+            "file": "object-shard-m5-mixed-destruction.png",
+            "height": 1080,
+            "sha256": "ffab2c4c5ef869b615451d2c13c4e8e5f3e851d64f4522ffb002a1ef5ff7de0e",
+            "width": 1920
+          }
+        ],
+        "ok": true,
+        "owner_physical_acceptance": false,
+        "platform": "linux",
+        "process": {
+          "command": [
+            "xvfb-run",
+            "-a",
+            "-s",
+            "-screen 0 1920x1080x24",
+            "/home/runner/work/_temp/godot/Godot_v4.7-stable_linux.x86_64",
+            "--audio-driver",
+            "Dummy",
+            "--path",
+            "/home/runner/work/cybersand/cybersand/godot",
+            "--rendering-method",
+            "gl_compatibility",
+            "--resolution",
+            "1920x1080",
+            "res://object_shard_m5_destruction.tscn",
+            "--",
+            "--m5-renaissance-smoke"
+          ],
+          "cwd": "/home/runner/work/cybersand/cybersand",
+          "diagnostics": [],
+          "joined": true,
+          "label": "actual-linux-rendered-laboratory",
+          "log_sha256": "4d4318e9c7c5c74a3b75d7bd3636c7d303df2aba7efa2f4546a8092a896082f6",
+          "marker_present": true,
+          "pid": 12502,
+          "returncode": 0,
+          "seconds": 9.435889395999993,
+          "status": "pass",
+          "timeout_seconds": 600
+        },
+        "production_admission": false,
+        "schema": "cybersand.m5.renaissance-graphical-lab.v1",
+        "scope": "Actual hosted software OpenGL Compatibility display; no owner GPU or throughput acceptance",
+        "source": "caee385d5dc09e1f193d3db97b12d32a08be118b",
+        "tree": "a710810202326a855600dac39127351d6a0c9d41"
+      },
+      "independent_visual_review": {
+        "mixed_capture": "Independently viewed; controls/world/material colours/representation outlines/right vertical scrollbar visible at actual1920x1080. No clipped right-panel glyph observed.",
+        "other_three_captures": "Exact byte-identical image hashes to separately viewed H initial/static/native captures; all source-I PNG bytes and dimensions independently authenticated.",
+        "diagnostic_rate": "93.5ticks/s is only a displayed sampled value, not a sustained owner-hardware throughput result."
+      }
+    },
+    "windows": {
+      "job": 145566571771,
+      "evaluator_artifact_id": 15918951351,
+      "outer_artifact_sha256": "ff5ae8dccf6c799f54c5d8f55c19ea49bb9d700db9cfa8562ac115ea26b12034",
+      "package_review_sha256": "58ac32bddf7948a109e5ec994616ffbbe208f3a554e1a22094588155523b6086",
+      "display_review_sha256": "f9cedc27810d5022e6dda8c6cf0d742d4b3758b7fd1b0bbe7906197de524069c",
+      "portable_archive": {
+        "archive": "CyberSand-ObjectShard-M5-Destruction-Renaissance-Windows-caee385d5dc09e1f193d3db97b12d32a08be118b.zip",
+        "archive_bytes": 121598572,
+        "archive_sha256": "72883babdd46d3274a99b72f407995739b7ad71382692c1df8722fbd67f81dbe",
+        "manifest_sha256": "5d82f3faa4f4c3814a8743c5f8c53f0c69c87b832eb590bbcc8b453600012887"
+      },
+      "captures": [
+        {
+          "bytes": 73431,
+          "case": "m5-capacity-before",
+          "file": "object-shard-m5-capacity-before.png",
+          "height": 578,
+          "sha256": "a66e6f78b8bce826e8776e203d04f8cf77e1660c3f4b609c2779497f2df1b371",
+          "width": 1028
+        },
+        {
+          "bytes": 70928,
+          "case": "m5-static-native-placement",
+          "file": "object-shard-m5-static-native-placement.png",
+          "height": 578,
+          "sha256": "6494f26aa393adee9e24b2115fc6552da29f89684b2d8e30428b1b29c571d573",
+          "width": 1028
+        },
+        {
+          "bytes": 72290,
+          "case": "m5-moving-native-debris",
+          "file": "object-shard-m5-moving-native-debris.png",
+          "height": 578,
+          "sha256": "a5678539cd2db30ed829fafda4a71bbcb4a9286daa26863198333fa749747b73",
+          "width": 1028
+        },
+        {
+          "bytes": 75200,
+          "case": "m5-mixed-destruction",
+          "file": "object-shard-m5-mixed-destruction.png",
+          "height": 578,
+          "sha256": "70ea53a099733eb3bd9c1384ce701ec3c57092d90b84040c9d966d6a6e348805",
+          "width": 1028
+        }
+      ],
+      "display_observation": {
+        "configured_target": [
+          1920,
+          1080
+        ],
+        "logical_size": [
+          1920.0,
+          1080.0
+        ],
+        "rendered_viewport_pixels": [
+          1028,
+          578
+        ],
+        "screen_pixels": [
+          1024,
+          768
+        ],
+        "window_pixels": [
+          1028,
+          749
+        ]
+      },
+      "graphical_process": {
+        "command": [
+          "C:\\Windows\\system32\\cmd.exe",
+          "/d",
+          "/c",
+          "D:\\a\\_temp\\m5-extracted-_pow1ud9\\CyberSand-ObjectShard-M5-Destruction-Renaissance-Windows-caee385d5dc09e1f193d3db97b12d32a08be118b\\Open Destruction Laboratory.cmd",
+          "-Smoke",
+          "-GraphicalSmoke"
+        ],
+        "cwd": "D:\\a\\cybersand\\cybersand\\build\\m5-synthesis\\windows-evaluator\\CyberSand-ObjectShard-M5-Destruction-Renaissance-Windows-caee385d5dc09e1f193d3db97b12d32a08be118b-package-evidence\\unrelated-working-directory",
+        "pid": 2384,
+        "seconds": 20.9849999999999,
+        "joined": true,
+        "returncode": 0,
+        "diagnostics": [],
+        "log_sha256": "b18cbd40a985f5eac799cd93b6e9375e236829c9070c49d44f83044d12027818"
+      },
+      "default_launcher_process": {
+        "command": [
+          "C:\\Windows\\system32\\cmd.exe",
+          "/d",
+          "/c",
+          "D:\\a\\_temp\\m5-extracted-_pow1ud9\\CyberSand-ObjectShard-M5-Destruction-Renaissance-Windows-caee385d5dc09e1f193d3db97b12d32a08be118b\\Open Destruction Laboratory.cmd"
+        ],
+        "cwd": "D:\\a\\cybersand\\cybersand\\build\\m5-synthesis\\windows-evaluator\\CyberSand-ObjectShard-M5-Destruction-Renaissance-Windows-caee385d5dc09e1f193d3db97b12d32a08be118b-package-evidence\\unrelated-working-directory",
+        "diagnostics": [],
+        "joined": true,
+        "log_sha256": "98686c85824849051de5d27edccc5dcd1d08aa0c6a7b8084a6c8e76907cf2ba6",
+        "mode": "actual no-argument owner CMD",
+        "ok": true,
+        "owner_physical_acceptance": false,
+        "pid": 1260,
+        "ready_report": {
+          "display": "Windows",
+          "display_observation": {
+            "configured_target": [
+              1920,
+              1080
+            ],
+            "logical_size": [
+              1920.0,
+              1080.0
+            ],
+            "rendered_viewport_pixels": [
+              0,
+              0
+            ],
+            "screen_pixels": [
+              1024,
+              768
+            ],
+            "window_pixels": [
+              1028,
+              749
+            ]
+          },
+          "engine": "4.7-stable (official)",
+          "executable_path": "D:/a/_temp/m5-extracted-_pow1ud9/CyberSand-ObjectShard-M5-Destruction-Renaissance-Windows-caee385d5dc09e1f193d3db97b12d32a08be118b/Godot_v4.7-stable_win64.exe",
+          "experimental": true,
+          "ok": true,
+          "platform": "Windows",
+          "project_path": "D:/a/_temp/m5-extracted-_pow1ud9/CyberSand-ObjectShard-M5-Destruction-Renaissance-Windows-caee385d5dc09e1f193d3db97b12d32a08be118b/godot/",
+          "scene": "res://object_shard_m5_destruction.tscn",
+          "scene_path": "res://object_shard_m5_destruction.tscn"
+        },
+        "returncode": 0,
+        "scope": "Hosted default-window launch/WM_CLOSE; owner Windows 11 GPU evaluation remains pending",
+        "seconds": 14.531999999999925,
+        "timed_out": false,
+        "timeout_seconds": 120,
+        "unsupported_renderer_reported": false,
+        "wm_close": [
+          {
+            "message": "WM_CLOSE",
+            "pid": 3364,
+            "window": 1507844
+          }
+        ]
+      },
+      "visual_findings": [
+        "All four exact original PNGs independently viewed; material colours, outlines, controls and right scrollbar visible.",
+        "Actual1028x578 on hosted1024x768 desktop. Logical/configured1920x1080 differs. Controls downscaled; very small text cramped. No owner1920x1080 readability claim.",
+        "Exact extracted executable/project/scene reached READY; recorded WM_CLOSE and normal exit0 without timeout."
+      ]
+    }
+  },
+  "scope": [
+    "Actual Linux hosted software OpenGL Compatibility; no owner GPU acceptance.",
+    "Configured target, logical viewport, rendered pixels, OS client and desktop remain separately attributed.",
+    "Owner Windows11/TITAN RTX assessment unperformed.",
+    "Default READY observes0x0 rendered pixels before first frame; separate graphical capture observes1028x578.",
+    "C independently verifies complete package inventory/runtime custody; this visual review does not replace that gate."
+  ]
+}

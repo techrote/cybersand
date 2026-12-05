@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-05",
+  "files_sha256": {
+    "README.md": "33f8fd95b3b05f34eefcdd3cc6fa57bd224c99b8121dfc8db3bf30e4797d4114",
+    "capabilities.json": "45370bdac434975fc64fdfe0caf2fbe6e093d7c7ff0b0eb83b9929c33bc15e20",
+    "owner-guide.md": "853ad7375be094a602b244a0684b49eb5b8e93a4df637ea3cfb6c0934bba3601",
+    "remaining-admission-requirements.md": "b7f7d696cf0a4db4fa9f2cc06ebed71f13d668540540b975dd9829e0bbd07c68"
+  },
+  "final_refresh": "2026-12-05: refreshed after final production identity-HOLD paragraph and explicit compact-active moving-cut scope; precompact moving/rotating supplementary cut evidence remains separately supported. No native projection domain broadened.",
+  "remaining_scope": "This review checks native-domain claims against actual implementation and I evidence; package review, all-process custody and final publication identity are separately witnessed.",
+  "review_clarifications_closed": [
+    "Owner guide now states exact native placement/angular domain and the coherent-reaction limitation.",
+    "Remaining-admission register now links final qualification.json and separates I evidence from production requirements.",
+    "README/capabilities moving-cut refusal is explicitly scoped to active compact material; original partial comparisons are 15 identities in 18 pairs per platform."
+  ],
+  "reviewer": "Specialist A",
+  "schema": "cybersand.m5.renaissance.native-domain-documentation-review.v1",
+  "source": "caee385d5dc09e1f193d3db97b12d32a08be118b",
+  "status": "PASS_WITH_REMAINING_LIMITS_EXPLICIT",
+  "verified_domains": [
+    "Native dynamic material IDs 7, 43 and 62, State A/B zero and ambient numerical temperature 200.",
+    "Native canonical transfers at most 256 atoms and simultaneously active claims at most 4,096; ordinary full capacity 16 unchanged.",
+    "Compact-active native World and native authoring remain restricted to ambient dry Wall/RedBrick (and Empty for authoring).",
+    "Direct native release requires exact grid placement, zero orientation and zero angular velocity; admitted translation is inherited.",
+    "Explicit native wake is fresh zero-velocity motion admission, not automatic support propagation or material transfer.",
+    "Compact retirement and compact-active native authoring retain the independent 32,768 hard-cell bound.",
+    "Finite native motion is not general rigid-body CCD; coherent occupancy blocking does not establish matched reaction impulse.",
+    "Hot, stateful, living, jointed and off-grid transfers, exact future continuation and durable crash recovery remain unsupported."
+  ]
+}

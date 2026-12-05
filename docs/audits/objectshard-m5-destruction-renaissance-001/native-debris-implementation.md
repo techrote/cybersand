@@ -84,7 +84,9 @@ unless separately exposed and executed by the application.
 The native world_renaissance_probe.cpp exercises:
 
 - Simultaneous actual World motion claims for RedBrick, Wood and SteelPlate,
-  with requested workers 1/2/4/6 and distinct observed worker participation.
+  with requested worker limits 1/2/4/6 and separately recorded actual
+  participation. The tiny three-cell specimen used one participating worker
+  under each requested limit; it does not establish parallel scaling.
 - Per-coordinate payload and temperature ABA, protected occupancy and retained
   unrelated claim identity.
 - Same-World watch reattachment, foreign-thread refusal and a replaced watch
@@ -130,6 +132,8 @@ corrected evidence reducer does not change the executed implementation.
 | `21a3f4e1d68e169b81861ccaff4f70a9b816b911`, tree `ba170f94deec175322a47d646a3f6120d7882dff` | Both actual engine platforms passed all four continuing-native cases and ten independent adverse controls, including three material identities, recapture after a committed same-parent cut, and 1,024 simultaneous native cells. Both passed the three-material Acid wells and nine adverse controls. The newly added wake fixture failed one strict physical-hash assertion. |
 | `60d1721d83ea96c66161696c4a829854c0cc25e7`, tree `377275886d8ea503f6af94c2719e08520217bc1b` | Corrected wake passed independent reduction and eleven adverse controls. The actual Windows 4,096-cell process executed 975,790 checks without a fixture failure. Its original independent reducer failed before loaded-sample processing because eight accumulators had nine initializer values. A one-line corrected reducer subsequently reproduced complete custody and all ten adverse refusals from the unchanged original raw log. The full D campaign remains failed because its original reducer, new cache tests and other application controls did not all pass. |
 | `e0b04e960fb0a02b1d48b9adafd381157381a719`, tree `ba9aac37ebe2ea3d1b0ea766c002ee95f87161ae` | The native optimized, sanitizer and MSVC campaigns failed the historical immediate-deposit negative control: its constructor inherited the new completed-support default. The successor explicitly selects the original rest law for that historical peer-contact comparison. Its local replay passed 50,597 checks. Windows actual-engine execution independently passed the 4,096-cell population and all thirteen adverse controls, including admission stages, but failed all six new contact cases during source admission because their detached Wall barriers were promoted. The original E campaign remains failed. |
+| `55360fc199ff0cf0d1367d39cb55ad11b8908c71`, tree `f62fe2e5455aff04061586ca95f4fe757f81d56c` | All three native modes passed 159,255 ordinary assertions, 50,597 historical native-owner checks and 335,726 Renaissance native-owner checks per mode, with the accepted-main 193-case foundation retained. Both actual-engine platforms passed all 38 registered M5/owner processes and 35 independent reductions, including the six completed-support contact cases and 4,096-cell population. The whole campaign remains failed because the separate ordinary-launcher runner omitted `--workbench`. |
+| `25fbf19673ca2e0e00408bf05c2093465462025d`, tree `558b13c31d8309c6feeff1636146e8df98634103` | All three native modes retained the complete support controls and native/foundation passes. Both actual-engine platforms passed the 4,096-cell population with twenty-five adverse controls, six support cases with twenty-one adverse controls, and the loaded 90+90-interval Brick crumble with twenty-three adverse controls. The new bounded query executed thirty-one times per platform without changing material, claims, clocks or native hash. The original whole campaign remains failed because the policy reader assumed a native lane existed before the first native release. |
 
 The checkpoint C wake failure was independently read from the retained Linux and
 Windows artifacts. Only the physical hash changed, from
@@ -284,6 +288,27 @@ full resources throughout. They implicate admission and coordination as a useful
 profiling target; they do not isolate a particular allocation, snapshot or
 geometry operation and do not establish a causal speedup.
 
+Checkpoint F independently reproduced the same 4,096 active claims, sixteen
+canonical transfers, 368 loaded intervals, 868,352 direct payload observations,
+315,392 relocations, 86,016 peer contacts and 4,096 natural depositions on both
+platforms, with zero revoked or remaining claims. Its original Linux raw logs
+were independently replayed with thirteen adverse population controls and
+twenty-one adverse contact controls. The results equal the original hosted
+reductions. The later observer extension explicitly reports its absence when
+reading these historical logs.
+
+| F measured scope | Linux p50 / p99 / worst | Windows p50 / p99 / worst |
+|---|---:|---:|
+| Complete synchronous admission, sixteen samples | 55.901 / 88.489 / 88.489 ms | 65.766 / 101.010 / 101.010 ms |
+| Loaded owner interval, 368 samples | 17.582 / 20.756 / 21.894 ms | 17.574 / 21.474 / 21.969 ms |
+| Native World tick, nested scope | 0.519 / 1.095 / 1.331 ms | 0.499 / 0.581 / 0.755 ms |
+| Native motion, nested scope | 0.604 / 1.212 / 1.267 ms | 0.709 / 1.494 / 1.555 ms |
+
+These remain hosted workload observations, without a controlled cross-checkpoint
+speedup or owner-hardware claim. Admission still exceeds the Main pump budget.
+Exact source, runtime, process hashes, stage distributions and scoped results
+are retained in `native-evidence/checkpoint-f-native-actual-engine-readback.json`.
+
 The next specimen revision measures the separate read-only `compact_frontier`
 query every twelve loaded intervals. It brackets that call with exact native
 and mechanical clocks, the actual World physical-state hash, complete material
@@ -294,8 +319,14 @@ copied native or material populations, at most 4,096 serialized bytes, and
 unchanged bracketed observations. Its operation timing is nested within separate
 diagnostics and lies outside the measured simulation interval. Twelve new
 adverse controls cover missing/off-cadence observations, changed state, copied
-populations, identity, byte count and timing. Godot parse and detached reader
-schema controls passed; actual G runtime execution remains required. Historical
+populations, identity, byte count and timing. Exact G Linux and Windows execution
+passed all twenty-five population adverse controls. Each platform performed
+thirty-one queries over 128–4,096 live native claims, returning 518–523 bytes.
+Independent raw replay reproduced both complete hosted reductions. A separate
+specialist also recomputed the query claim hashes and byte counts without using
+the observer oracle. Source-matched timings and their limits are recorded in
+`performance-review.md`; complete G custody is in
+`native-evidence/checkpoint-g-native-actual-engine-readback.json`. Historical
 D/E/F records retain their explicit absence of this new measurement.
 
 Raw per-interval retained payload summaries use the separately named
@@ -369,7 +400,27 @@ actual hard support. Inherited q256 velocity residual was zero for these exact
 420-cells/second launches. Runtime, fixture, reader and raw hashes are recorded
 in `native-evidence/completed-support-engine-local-readback.json`. This scoped
 E-runtime/F-fixture result does not qualify F's separate accepted-main refresh;
-fresh F platform execution remains required.
+that refresh was subsequently exercised by fresh F Linux and Windows runs. Both
+passed the same six contact cases and all twenty-one adverse controls. Each
+material/barrier case retained three actual adjacent-Wall contacts, crossed no
+barrier, preserved zero inherited q256 velocity residual, and deposited all nine
+cells on actual hard support. The unrelated F launcher failure remains recorded.
+
+The later loaded Brick-crumble specimen exposed a separate mechanical failure:
+after a real cut and compact transfer, the retained full parent crossed its
+unchanged four-cell native floor and entered the existing bounds quarantine.
+The original mixed-source run completed 90 intervals before the cut and only
+38 afterward. Independent native readback found unchanged Wall inventory,
+authoritative terrain geometry and available actual terrain resource identities,
+with no native motion claims. A verified explicit wake after retained-parent
+geometry reactivation subsequently completed the unchanged 90+90 specimen.
+The original failure and narrower evidence scope are preserved in
+`native-evidence/loaded-brick-floor-failure-readback.json`; this is not a native
+motion-law correction or permission to relax the bounds fence. Subsequent
+homogeneous G Linux and Windows executions each passed the unchanged 90+90
+interval specimen and twenty-three independent adverse controls. Independent
+raw replay reproduced both hosted reductions, including actual retained-parent
+floor contacts, complete material custody and acknowledged resource disposal.
 
 A separately labelled actual-engine old-law control ran the new fixture against
 the exact D native runtime and selected Rapier bytes. Its initial setup exposed
@@ -416,3 +467,42 @@ temperature is preserved only in the admitted ambient domain; material-bound
 energy, living state and biological scheduling still need their own versioned
 transfer contract and qualification. The supplementary specimens here do not
 count as original common-405 matched cases.
+
+
+## Final I native execution and independent readback
+
+The final executable source is `caee385d5dc09e1f193d3db97b12d32a08be118b`,
+tree `a710810202326a855600dac39127351d6a0c9d41`, campaign
+[47485245231](https://github.com/techrote/cybersand/actions/runs/47485245231).
+Fresh Linux and Windows actual-engine execution passed the simultaneous
+4,096-cell population, three-material completed-support contacts, explicit
+wake, native chemistry and continuing destruction specimens. Historical
+failures described above remain unchanged.
+
+Independent local positive replay of each original I population and support
+report reproduced the hosted reductions exactly. Original process log hashes,
+actual native runtime bytes and all 144 native source-input hashes per platform
+matched the exact I source. The original hosted 25 population and 21 contact
+adverse controls per platform are retained and source-bound. Large local I
+adverse copies were not repeated during final readback under the shared memory
+budget; those controls had already been independently rerun against the
+unchanged native/runtime/fixture/oracle source at G. Rebuilt runtime artifact
+identities are separately bound. This distinction is explicit in
+`native-evidence/checkpoint-i-native-actual-engine-readback.json`.
+
+Each platform again records sixteen canonical 256-cell transfers, 4,096 active
+claims, 368 loaded intervals, 868,352 direct active-payload observations,
+315,392 relocations, 86,016 peer contacts and 4,096 actual depositions with zero
+revocations or final claims. Four requested native workers produced actual
+participation ranges of 1–4 on Linux and 3–4 on Windows. The six support cases
+retain three actual adjacent-Wall contacts each, have zero barrier crossings
+and zero inherited q256 velocity residual in the supported exact-grid launch,
+and deposit all nine cells onto actual hard support.
+
+Independent readback of all three I native modes reproduced the 335,726-check
+Renaissance probe, its twenty matched contact/support controls, the original
+immediate-contact and point-corner adverse outcomes, and the completed-support
+withdrawal witness. This preserves the physical approximation's limits. Final
+loaded, admission, observer and actual backend timings, with separate memory
+and presentation qualifications, are in `performance-review.md`. No native
+capacity constant or ordinary coherent limit was increased.

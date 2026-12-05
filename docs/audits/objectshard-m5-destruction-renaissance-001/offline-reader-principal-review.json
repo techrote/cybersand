@@ -1,0 +1,154 @@
+{
+  "schema": "cybersand.m5.offline-reader-principal-review.v1",
+  "reviewer": "Astra principal",
+  "executed_source": "caee385d5dc09e1f193d3db97b12d32a08be118b",
+  "reader_sha256": "e175d64a5532477857c20c60d64346b16e2034b3f9021c07630df1bca8a6f42a",
+  "reader_scope": "Independent offline audit utility; not runtime or hosted source I; Python finite-number semantic equality, exact arbitrary precision integers, decoded Unicode, object key order immaterial, arrays ordered",
+  "positive_controls": 2,
+  "adverse_controls": [
+    {
+      "case": "VT_before_key",
+      "refused": true
+    },
+    {
+      "case": "FF_suffix",
+      "refused": true
+    },
+    {
+      "case": "VT_array",
+      "refused": true
+    },
+    {
+      "case": "duplicate_escaped_key",
+      "refused": true
+    },
+    {
+      "case": "nested_duplicate",
+      "refused": true
+    },
+    {
+      "case": "missing_comma",
+      "refused": true
+    },
+    {
+      "case": "missing_colon",
+      "refused": true
+    },
+    {
+      "case": "invalid_utf8",
+      "refused": true
+    },
+    {
+      "case": "lone_surrogate",
+      "refused": true
+    },
+    {
+      "case": "nonfinite_exponent",
+      "refused": true
+    },
+    {
+      "case": "nan",
+      "refused": true
+    },
+    {
+      "case": "leading_plus",
+      "refused": true
+    },
+    {
+      "case": "leading_zero",
+      "refused": true
+    },
+    {
+      "case": "leading_dot",
+      "refused": true
+    },
+    {
+      "case": "missing_fraction",
+      "refused": true
+    },
+    {
+      "case": "trailing_array_comma",
+      "refused": true
+    },
+    {
+      "case": "trailing_object_comma",
+      "refused": true
+    },
+    {
+      "case": "empty_document",
+      "refused": true
+    },
+    {
+      "case": "nonobject_report",
+      "refused": true
+    },
+    {
+      "case": "multiple_documents",
+      "refused": true
+    },
+    {
+      "case": "unterminated_string",
+      "refused": true
+    },
+    {
+      "case": "invalid_escape",
+      "refused": true
+    },
+    {
+      "case": "raw_control_string",
+      "refused": true
+    },
+    {
+      "case": "array_order",
+      "refused": true
+    },
+    {
+      "case": "full_integer",
+      "refused": true
+    },
+    {
+      "case": "bool_numeric",
+      "refused": true
+    },
+    {
+      "case": "unicode_mojibake",
+      "refused": true
+    },
+    {
+      "case": "nested_value",
+      "refused": true
+    }
+  ],
+  "rejected_count": 28,
+  "runtime_or_artifact_changes": false,
+  "status": "PASS_SCOPED",
+  "metadata_projection_successor": {
+    "reader_sha256": "d6e3cf5eec6d3d48dbb99a14316da0415a93452d20a9dcd0382e391d1782c058",
+    "adapter_sha256": "4910b69edabd5b0f8b0988a8c6338b322c8e1f10e7bcfdc64fb7b772c762508f",
+    "default_reader_identical_after_removing_only_optional_metadata_capture": true,
+    "exact_original_reader_sha256": "e175d64a5532477857c20c60d64346b16e2034b3f9021c07630df1bca8a6f42a",
+    "selected_field_count": 6,
+    "projection_metadata_positive": true,
+    "full_payload_semantic_digest_unchanged": true,
+    "adverse_controls": [
+      {
+        "case": "nonscalar_selected",
+        "refused": true
+      },
+      {
+        "case": "duplicate_unselected",
+        "refused": true
+      },
+      {
+        "case": "malformed_unselected",
+        "refused": true
+      },
+      {
+        "case": "invalid_utf8_unselected",
+        "refused": true
+      }
+    ],
+    "frozen_package_reader_actual_hosted_accesses_independently_read": "source, tree, ok, platform, native_runtime_sha256, rapier_runtime_sha256",
+    "scope": "Full original payload grammar/duplicate-key validation and sealed-byte SHA retained; runtime and hosted artifacts unchanged; no package execution inferred from reader controls"
+  }
+}
