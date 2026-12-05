@@ -405,6 +405,40 @@ func expedition_validation() -> void:
 	check(full.get("ok", false) and full.validation.full_records == 7 and full.validation.reused_records == 0,
 		"ordinary complete manifest decoding never uses publication-only reuse")
 	var prior := FileAccess.get_file_as_bytes(profile.path_join(Store.CURRENT))
+	# Controlled, same-process interleaved measurements of both validation
+	# paths over the same locked, immutable manifest and exact bytes. Alternate
+	# order to avoid systematically warming the filesystem for one path.
+	var pairs: Array[Dictionary] = []
+	var benchmark_before := store.io_telemetry()
+	for index: int in range(30):
+		var baseline_first := index % 2 == 0
+		var left := store._decode_manifest(prior, true, not baseline_first)
+		var right := store._decode_manifest(prior, true, baseline_first)
+		var baseline: Dictionary = left if baseline_first else right
+		var candidate: Dictionary = right if baseline_first else left
+		if not check(baseline.get("ok", false) and candidate.get("ok", false)
+			and baseline.manifest == candidate.manifest and baseline.manifest == third.manifest
+			and baseline.validation.full_records == 7 and baseline.validation.reused_records == 0
+			and candidate.validation.full_records == 0 and candidate.validation.reused_records == 7
+			and baseline.validation.read_bytes == candidate.validation.read_bytes,
+			"paired read/validation preserves all seven identities and byte scope: " + str(index)):
+			store.close_profile(); finish(); return
+		pairs.append({"pair":index, "order":"full-reuse" if baseline_first else "reuse-full",
+			"full_us":baseline.validation.elapsed_us, "reuse_us":candidate.validation.elapsed_us,
+			"bytes_per_path":baseline.validation.read_bytes})
+	var benchmark_after := store.io_telemetry()
+	var expected_reads: int = 2 * pairs.size() * 7
+	var expected_bytes: int = 2 * pairs.size() * int(third.checkpoint_validation.read_bytes)
+	check(benchmark_after.checkpoint_read_requests - benchmark_before.checkpoint_read_requests == expected_reads
+		and benchmark_after.checkpoint_read_bytes - benchmark_before.checkpoint_read_bytes == expected_bytes,
+		"both paths perform exactly the same actual native filesystem reads and bytes")
+	check(benchmark_after.write_requests == benchmark_before.write_requests
+		and benchmark_after.publication_requests == benchmark_before.publication_requests
+		and FileAccess.get_file_as_bytes(profile.path_join(Store.CURRENT)) == prior,
+		"read-only benchmark neither writes nor publishes a new generation")
+	print("GEN006_EXPEDITION_VALIDATION_AB ", JSON.stringify({"schema":"gen006-expedition-validation-ab-v1",
+		"pid":OS.get_process_id(), "processor":OS.get_processor_name(), "pairs":pairs,
+		"actual_checkpoint_reads":expected_reads, "actual_checkpoint_bytes":expected_bytes}))
 	var unchanged_path := profile.path_join(third.manifest.areas.g.blob)
 	var original := FileAccess.get_file_as_bytes(unchanged_path)
 	fence = owner_fence()
