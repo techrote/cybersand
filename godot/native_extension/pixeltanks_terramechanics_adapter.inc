@@ -9,7 +9,10 @@ bool CyberNativeCellWorld::terramechanics_ready() const noexcept {
 bool CyberNativeCellWorld::mechanical_terramechanics_configure(Vector2i origin, Vector2i size) {
     return mechanical_terramechanics_configure_profile(origin,size,false);
 }
-bool CyberNativeCellWorld::mechanical_terramechanics_configure_profile(Vector2i origin, Vector2i size, bool consolidated_shear) try {
+bool CyberNativeCellWorld::mechanical_terramechanics_configure_profile(Vector2i origin, Vector2i size, bool consolidated_shear) {
+    return mechanical_terramechanics_configure_experiment(origin,size,consolidated_shear,false);
+}
+bool CyberNativeCellWorld::mechanical_terramechanics_configure_experiment(Vector2i origin, Vector2i size, bool consolidated_shear, bool pressure_consolidation) try {
     if (!mechanical_terrain_ || !world_ || world_->has_failed() || world_->is_tick_in_progress() ||
         terramechanics_ready() || size.x < 1 || size.y < 1 ||
         static_cast<std::int64_t>(size.x) * size.y > 8'388'608 ||
@@ -24,6 +27,7 @@ bool CyberNativeCellWorld::mechanical_terramechanics_configure_profile(Vector2i 
     cfg.history_capacity = 16384;
     cfg.bind_native_continuation = true;
     cfg.consolidated_shear = consolidated_shear;
+    cfg.pressure_consolidation = pressure_consolidation;
     // Per-contact maxima; the fleet owner shares 24576 examinations / 48 moves.
     // Start near the actual probe so the search does not cross the hull.
     cfg.examination_budget = 4096;
@@ -122,6 +126,7 @@ Dictionary CyberNativeCellWorld::mechanical_terramechanics_fleet_step(
         row["sinkage_q8"]=static_cast<std::int64_t>(q.sinkage_q8);
         row["compaction_q8"]=static_cast<std::int64_t>(q.compaction_q8);
         row["pressure_moves"]=static_cast<std::int64_t>(q.pressure_moves);
+        row["pressure_requested_cells"]=static_cast<std::int64_t>(q.pressure_requested_cells);
         row["shear_moves"]=static_cast<std::int64_t>(q.shear_moves);
         row["max_sinkage_q8"]=static_cast<std::int64_t>(q.max_sinkage_q8);
         row["supported_columns"]=static_cast<std::int64_t>(q.supported_columns);
@@ -185,6 +190,7 @@ Dictionary CyberNativeCellWorld::mechanical_terramechanics_fleet_step(
     result["recovery_moves"]=recovery_moves; // source x,y,destination x,y,material
     result["load_scale"]=load_scale;
     if (terramechanics_->config().consolidated_shear) result["soil_profile"]="consolidated_shear_v1";
+    if (terramechanics_->config().pressure_consolidation) result["pressure_profile"]="finite_rate_pressure_v1";
     result["contacts"]=observations;
     return result;
 } catch (const std::exception& error) {

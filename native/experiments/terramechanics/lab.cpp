@@ -150,6 +150,7 @@ std::uint64_t config_hash(const LabConfig& c) noexcept {
     // The original mode retains its exact v3 checkpoint fingerprint.
     // Experimental mode is domain-separated and cannot consume legacy soil.
     if (c.consolidated_shear) hash_number(h,0x31524548534e4f43ULL);
+    if (c.pressure_consolidation) hash_number(h,0x3154455345525055ULL);
     return h;
 }
 std::uint64_t native_checkpoint_binding(const World& world, const LabConfig& config) {
@@ -294,8 +295,12 @@ Response TerrainLab::apply(const Contact& c, StepBudget limit) {
             : std::uint16_t{256};
         const auto depth = static_cast<std::uint32_t>(std::clamp<std::int64_t>(
             s.y - h->soil.reference_y, 0, 32)) * 256U;
-        const auto pr = evaluate_pressure(pressure_law(p, s.terrain),
-            {c.normal_load, area, depth, h->soil.compaction_q8, c.duration_q8, h->soil.compaction_residual});
+        const PressureInput pressure_input{c.normal_load, area, depth, h->soil.compaction_q8,
+            c.duration_q8, h->soil.compaction_residual};
+        const auto law = pressure_law(p, s.terrain);
+        const auto pr = config_.pressure_consolidation
+            ? evaluate_consolidating_pressure(law, pressure_input)
+            : evaluate_pressure(law, pressure_input);
         if (!pr.valid) { sample.blocked = true; continue; }
         result.constitutive_clamped = result.constitutive_clamped || pr.clamped;
         result.depth_limited = result.depth_limited || pr.sinkage_limited;
@@ -315,6 +320,7 @@ Response TerrainLab::apply(const Contact& c, StepBudget limit) {
         sample.shear_requests = rigid_terrain(s.terrain) ? 0U : sh.requested_cells;
         result.saturated_requests += sh.saturated_cells;
         if (rigid_terrain(s.terrain)) sample.pressure_requests = 0;
+        result.pressure_requested_cells += sample.pressure_requests;
     }
     result.pressure_q8 = static_cast<std::uint32_t>(sum_pressure / count);
     result.support_q8 = static_cast<std::uint32_t>(sum_support / count);

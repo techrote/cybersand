@@ -318,6 +318,55 @@ void compacted_bed_resists_repeated_shear() {
         maximum_depth(old_world,contact)<<" "<<maximum_depth(new_world,contact)<<'\n';
 }
 
+void pressure_consolidation_rejects_impulse_excavation() {
+    terrain::LabConfig legacy_cfg, candidate_cfg;
+    candidate_cfg.pressure_consolidation=true;
+    World legacy_world(world_config()), candidate_world(world_config());
+    seed_bed(legacy_world,legacy_cfg,Material::PackedEarth);
+    seed_bed(candidate_world,candidate_cfg,Material::PackedEarth);
+    const auto inventory=census(legacy_world,legacy_cfg.prepared_region);
+    auto legacy=std::make_unique<terrain::TerrainLab>(legacy_world,legacy_cfg);
+    auto candidate=std::make_unique<terrain::TerrainLab>(candidate_world,candidate_cfg);
+    terrain::Contact c;
+    c.width=11; c.out_of_plane_width=6; c.normal_load=14387;
+    c.velocity_q8=0; c.slip_q8=0;
+    const auto first_legacy=legacy->apply(c), first_candidate=candidate->apply(c);
+    check_receipt(first_legacy,legacy_cfg); check_receipt(first_candidate,candidate_cfg);
+    require(first_legacy.pressure_q8==first_candidate.pressure_q8 &&
+        first_legacy.support_q8==first_candidate.support_q8 &&
+        first_legacy.mean_compaction_q8==first_candidate.mean_compaction_q8,
+        "pressure-rate experiment changes neither pressure, bearing nor compaction at entry");
+    require(first_legacy.pressure_moves>0 && first_candidate.pressure_moves==0 &&
+        first_candidate.pressure_requested_cells==0,
+        "single high load pulse cannot command instantaneous whole-cell excavation");
+    std::uint32_t lm=first_legacy.pressure_moves, cm=first_candidate.pressure_moves;
+    for (int t=1;t<4;++t) {
+        const auto a=legacy->apply(c), b=candidate->apply(c);
+        check_receipt(a,legacy_cfg); check_receipt(b,candidate_cfg);
+        lm+=a.pressure_moves; cm+=b.pressure_moves;
+    }
+    const auto ld=maximum_depth(legacy_world,c), cd=maximum_depth(candidate_world,c);
+    require(cm<lm && cd<ld,"finite-rate pulse reduces actual rut depth");
+    const auto pulse_candidate_moves=cm;
+    c.normal_load=40000;
+    for (int t=0;t<160;++t) {
+        const auto b=candidate->apply(c); check_receipt(b,candidate_cfg); cm+=b.pressure_moves;
+    }
+    require(cm>pulse_candidate_moves && maximum_depth(candidate_world,c)>cd,
+        "persistent overload still excavates real cells");
+    require(census(legacy_world,legacy_cfg.prepared_region)==inventory &&
+        census(candidate_world,candidate_cfg.prepared_region)==inventory,
+        "both pressure laws preserve exact payloads and Water");
+    std::string error;
+    auto wrong=std::make_unique<terrain::TerrainLab>(candidate_world,legacy_cfg);
+    require(!wrong->restore_state(candidate->save_state(),error),"pressure profile cannot restore into legacy");
+    auto matching=std::make_unique<terrain::TerrainLab>(candidate_world,candidate_cfg);
+    require(matching->restore_state(candidate->save_state(),error) &&
+        matching->state_hash()==candidate->state_hash(),"same pressure profile exact checkpoint");
+    std::cout<<"PRESSURE_RATE_NATIVE "<<lm<<" "<<pulse_candidate_moves<<" "<<ld<<" "<<cd
+        <<" "<<cm<<" "<<maximum_depth(candidate_world,c)<<'\n';
+}
+
 void stationary_load_settles_and_spin_stays_local() {
     terrain::LabConfig config;
     World pressure_world(world_config());
@@ -1236,6 +1285,7 @@ int main() {
         group("body masks and blocked destinations", masks_and_barriers_preserve_authority);
         group("footprint and repeated-pass memory", narrow_wide_and_repeated_passes);
         group("compaction-dependent repeated native shear", compacted_bed_resists_repeated_shear);
+        group("finite-rate irreversible pressure settlement", pressure_consolidation_rejects_impulse_excavation);
         group("stationary load and 1000-step spinning bound", stationary_load_settles_and_spin_stays_local);
         group("matched native slip causality control", slip_causally_changes_native_geometry);
         group("invalid zero tiny and extreme contacts", invalid_zero_tiny_and_extreme_contacts);
@@ -1261,7 +1311,7 @@ int main() {
             std::cerr << "terramechanics native lab: " << failed_groups << " integration groups failed\n";
             return 1;
         }
-        std::cout << "terramechanics native lab: 25 integration groups passed\n";
+        std::cout << "terramechanics native lab: 26 integration groups passed\n";
         return 0;
     } catch (const std::exception& error) {
         std::cerr << "terramechanics native lab failure: " << error.what() << '\n';

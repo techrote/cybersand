@@ -86,7 +86,9 @@ func _advance_equipment(apparatus: Node2D, controls: Dictionary, delta: float) -
 func _terramechanics_region(_layout: Dictionary, extent: Vector2i) -> Rect2i:
 	return Rect2i(Vector2i.ZERO,extent)
 
-func _configure_soil(owner: Object, region: Rect2i, consolidated: bool) -> bool:
+func _configure_soil(owner: Object, region: Rect2i, consolidated: bool, pressure: bool = false) -> bool:
+	if pressure:
+		return owner.has_method("mechanical_terramechanics_configure_experiment") and owner.mechanical_terramechanics_configure_experiment(region.position,region.size,consolidated,true)
 	if consolidated:
 		return owner.has_method("mechanical_terramechanics_configure_profile") and owner.mechanical_terramechanics_configure_profile(region.position,region.size,true)
 	return owner.mechanical_terramechanics_configure(region.position,region.size)
@@ -104,12 +106,14 @@ func configure(value: Dictionary) -> bool:
 	var env_id: String = str(value.get("environment","suspension"))
 	if not value.get("consolidated_shear",false) is bool: return _refuse("Invalid soil profile selection.")
 	var consolidated: bool = bool(value.get("consolidated_shear",false))
+	if not value.get("pressure_consolidation",false) is bool: return _refuse("Invalid pressure profile selection.")
+	var pressure: bool = bool(value.get("pressure_consolidation",false))
 	if not extent is Vector2i or not Worlds.valid_extent(extent): return _refuse("Unsupported canvas.")
 	var definition: Dictionary = Definitions.entry(model,architecture)
 	if value.get("definition") is Dictionary: definition = value.definition.duplicate(true)
 	var problem: String = Definitions.validate(definition)
 	if not problem.is_empty(): return _refuse(problem)
-	if consolidated and str(definition.track_architecture)!="raycast_virtual": return _refuse("Consolidated soil requires selected virtual tracks.")
+	if (consolidated or pressure) and str(definition.track_architecture)!="raycast_virtual": return _refuse("Experimental soil requires selected virtual tracks.")
 	var layout: Dictionary = Worlds.definition(env_id,extent)
 	if layout.is_empty(): return _refuse("Unknown environment.")
 	if not ClassDB.class_exists(&"CyberNativeCellWorld") or not ClassDB.class_exists(&"RapierPhysicsServer2D"):
@@ -127,7 +131,7 @@ func configure(value: Dictionary) -> bool:
 		if not next_world.has_method("mechanical_terramechanics_configure"):
 			return _refuse("Raycast specimen requires the source-built Terramechanics runtime.")
 		var region: Rect2i = _terramechanics_region(layout,extent)
-		if not _configure_soil(next_world,region,consolidated):
+		if not _configure_soil(next_world,region,consolidated,pressure):
 			return _refuse("Bounded native Terramechanics owner refused.")
 	var next_viewport := SubViewport.new()
 	next_viewport.name = "PixelTanksWorld"
@@ -846,6 +850,7 @@ func capture_state() -> Dictionary:
 		if soil.is_empty(): return {"ok":false,"reason":"Native soil continuation refused."}
 		state["terramechanics"] = soil
 		if bool(config.get("consolidated_shear",false)): state["consolidated_shear"] = true
+		if bool(config.get("pressure_consolidation",false)): state["pressure_consolidation"] = true
 	return state
 
 static func _continuation_fleet_identity(state: Dictionary) -> Dictionary:
@@ -932,6 +937,8 @@ func restore_state(state: Dictionary) -> bool:
 	var restored_view: Rect2i = state.get("view",Rect2i(0,0,512,288))
 	var definition: Dictionary = state.definition
 	var raycast: bool = str(definition.get("track_architecture","")) == "raycast_virtual"
+	if not state.get("pressure_consolidation",false) is bool or (bool(state.get("pressure_consolidation",false)) and not raycast):
+		return _refuse("Invalid saved pressure profile; running workshop retained.")
 	if not state.get("consolidated_shear",false) is bool or (bool(state.get("consolidated_shear",false)) and not raycast):
 		return _refuse("Invalid saved soil profile; running workshop retained.")
 	if raycast:
@@ -946,6 +953,7 @@ func restore_state(state: Dictionary) -> bool:
 		"definition":definition,"workers":int(state.get("workers",1)),
 		"assembly_id":int(identity.primary_id),"assembly_generation":int(identity.primary_generation)}
 	if bool(state.get("consolidated_shear",false)): settings["consolidated_shear"] = true
+	if bool(state.get("pressure_consolidation",false)): settings["pressure_consolidation"] = true
 	if not candidate.configure(settings):
 		last_error = candidate.last_error
 		candidate.free()
@@ -964,7 +972,7 @@ func restore_state(state: Dictionary) -> bool:
 	if admitted and raycast:
 		stage = "paired native soil continuation"
 		var region: Rect2i = _terramechanics_region(candidate.environment,state.extent)
-		admitted = _configure_soil(candidate.world,region,bool(state.get("consolidated_shear",false)))
+		admitted = _configure_soil(candidate.world,region,bool(state.get("consolidated_shear",false)),bool(state.get("pressure_consolidation",false)))
 		if admitted: admitted = candidate.world.mechanical_terramechanics_restore(state.terramechanics)
 	if admitted:
 		stage = "vehicle bodies and detached payload"

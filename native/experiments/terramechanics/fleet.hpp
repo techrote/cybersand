@@ -123,6 +123,7 @@ struct FleetObservation {
     std::uint32_t resistance_q8=0, sinkage_q8=0, compaction_q8=0;
     bool metrics_complete=false, work_limited=false, history_limited=false;
     std::uint32_t pressure_moves=0, shear_moves=0, max_sinkage_q8=0;
+    std::uint32_t pressure_requested_cells=0;
 };
 struct FleetResponse {
     bool ok=false, metrics_complete=false, work_limited=false, history_limited=false;
@@ -166,7 +167,7 @@ struct FleetResponse {
             q.removed_cells,q.deposited_cells,q.pressure_q8,q.support_q8,q.traction_q8,
             q.traction_capacity_q8,q.resistance_q8,q.mean_sinkage_q8,q.mean_compaction_q8,
             q.metrics_complete,q.work_limited,q.history_limited,
-            q.pressure_moves,q.shear_moves,q.max_sinkage_q8};
+            q.pressure_moves,q.shear_moves,q.max_sinkage_q8,q.pressure_requested_cells};
     }
     if (tools_idle && remaining.examinations != 0) {
         out.recovery = lab.recover_unloaded(1,64,{loaded.data(),batch.count},remaining);

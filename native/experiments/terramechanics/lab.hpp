@@ -34,6 +34,8 @@ struct LabConfig {
     std::uint8_t lift_height = 32;
     // Explicit construction-time experiment; false retains exact v3 behavior.
     bool consolidated_shear = false;
+    // Independent pressure-only experiment; no change to legacy or shear-only profiles.
+    bool pressure_consolidation = false;
 };
 
 enum class ContactOutcome : std::uint8_t {
@@ -52,6 +54,7 @@ struct Response {
     std::uint32_t removed_cells = 0, deposited_cells = 0;
     std::uint32_t transformed_cells = 0, lost_cells = 0;
     std::uint32_t pressure_moves = 0, shear_moves = 0, refused_moves = 0;
+    std::uint32_t pressure_requested_cells = 0;
     std::uint32_t pressure_q8 = 0, support_q8 = 0;
     // Mobilized shear and available cohesive/friction capacity are distinct.
     std::uint32_t traction_q8 = 0, traction_capacity_q8 = 0, resistance_q8 = 0;
