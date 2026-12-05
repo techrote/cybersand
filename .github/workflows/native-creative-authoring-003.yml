@@ -10,7 +10,8 @@ permissions:
 
 concurrency:
   group: native-creative-authoring-003-${{ github.ref }}
-  cancel-in-progress: true
+  # Preserve an already-running immutable candidate; do not discard its build or evidence.
+  cancel-in-progress: false
 
 jobs:
   linux-native:
@@ -76,7 +77,7 @@ jobs:
           chmod +x "$GODOT_BIN"
           test "$("$GODOT_BIN" --version)" = "4.7.stable.official.5b4e0cb0f"
           echo "GODOT_BIN=$GODOT_BIN" >> "$GITHUB_ENV"
-          timeout 240 "$GODOT_BIN" --headless --editor --path godot --import
+          bash tools/ci/check_native_creative_scripts.sh "$GODOT_BIN" build/creative-authoring/compile
           bash tools/ci/prepare_linux_display.sh
       - name: Real native Workbench contracts and geometry, scalar and native-single
         timeout-minutes: 35
@@ -95,6 +96,7 @@ jobs:
                 --display-driver x11 --audio-driver Dummy --path godot \
                 -s "res://tests/$test.gd" \
                 2>&1 | tee "build/creative-authoring/$test-$mode.log"
+              if grep -Eq 'SCRIPT ERROR:|Parse Error:|Compile Error:' "build/creative-authoring/$test-$mode.log"; then exit 1; fi
             done
           done
           python3 - <<'PY'
@@ -134,6 +136,7 @@ jobs:
                 --display-driver x11 --audio-driver Dummy --path godot \
                 -s res://tests/bench_native_creative_authoring.gd \
                 2>&1 | tee "build/creative-authoring/fill-$scenario-$index.log"
+              if grep -Eq 'SCRIPT ERROR:|Parse Error:|Compile Error:' "build/creative-authoring/fill-$scenario-$index.log"; then exit 1; fi
             done
           done
           python3 tools/ci/summarize_native_creative_authoring.py build/creative-authoring
@@ -148,5 +151,6 @@ jobs:
             build/creative-authoring/*.sha256
             build/creative-authoring/*.json
             build/creative-authoring/frames-*/
+            build/creative-authoring/compile/
           retention-days: 90
           if-no-files-found: warn

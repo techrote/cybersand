@@ -17,3 +17,13 @@ The historical physical baseline (not remeasured in this environment) is 3402.41
 
 ## Remaining
 Native source build, actual Godot execution, hosted Windows, physical owner GPU A/B, portable evaluator, independent review, broader procedural brush/stamp/transform/terrain gallery. No merge, Ready promotion, production default change, protection relaxation, or LFS publication authorized.
+
+## Continuation checkpoint — 2026-12-05
+
+Recovered failed exact-source campaign [47511586573](https://github.com/techrote/cybersand/actions/runs/47511586573), job 145647851856, evidence artifact [15929705153](https://github.com/techrote/cybersand/actions/runs/47511586573/artifacts/15929705153). Old source `f8f1ff38632d78884589dab44ce869993a2ab563` built successfully, Linux ELF SHA-256 `f33c17bb161347b5408584543b0630cd20a41cd6ba72056a6b96ef72071a9271`. Import returned zero but did not establish compilation. First application failure was executor line 224, unable to infer capturing from Dictionary Variant. SimulationWorker, Main and mounted native test compilation failed next. Subsequent nonexistent native_materials / Nil liquid_host_observation are cascading symptoms; no speculative application patches. No Fill trial ran.
+
+Parser-only application checkpoint [34a980cf](https://github.com/techrote/cybersand/commit/34a980cff342533be7ef6c979f25de461ca44e0d) explicitly types capturing as bool and compares str(command.kind). ABI, C++, bounds, permissions, receipt ownership and production defaults unchanged. [Run 47526032710](https://github.com/techrote/cybersand/actions/runs/47526032710) initiated for that exact checkpoint.
+
+Qualification hardening: separate early actual pinned Godot import + nine dependent-script checks using the SHA-pinned retained runtime (syntax/dependency only; not new ABI execution). The same checks run against the freshly built exact-source GDExtension before mounted contracts; all logs retained. Nonzero exit and script/parse/compile errors fail admission independently. Runtime logs in the three-arm campaign also refuse script errors. Preserve an in-progress immutable campaign rather than cancelling it on a later checkpoint.
+
+Local recovery inspection: 30 GiB disk free, ~4.8 GiB available RAM, 3 GiB /dev/shm, C++ compiler present. No prior checkout/unpublished files or Godot binary found. Direct GitHub DNS unavailable; the GitHub connection can read and publish exact repository objects and retrieve hosted logs. No local application evidence recovered. No fresh runtime pass claimed until hosted evidence arrives. No new independently qualified authoring donor identified at inspection; retain #949 as principal integration PR, do not import unrelated Workbench or material changes.
