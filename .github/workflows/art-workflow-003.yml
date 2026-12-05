@@ -1,13 +1,14 @@
 name: Creative workflow 003 source and extracted Windows
 on:
   push:
-    branches: ['integration/workbench-maintenance-creative-001']
+    branches: ['qualification/independent-delivery-004']
     paths:
       - 'godot/**'
       - 'tools/ci/run_creative_workflow_003.py'
       - 'tools/ci/test_creative_workflow_003.py'
       - 'tools/ci/report_creative_workflow_003.py'
       - 'tools/package_creative_workflow_003.py'
+      - 'tools/package_art_workbench_final.py'
       - 'docs/operations/art-architecture-workflow-003-evaluation.md'
       - 'docs/systems/creative-workflow-modes.md'
       - '.github/workflows/art-workflow-003.yml'
@@ -339,17 +340,31 @@ jobs:
           if ($actual -ne $expected) { throw 'Archive hash mismatch' }
           Write-Output ('WORKFLOW_EXTRACTED_ARCHIVE ' + (@{sha256=$actual; bytes=(Get-Item $zip).Length; expected_source=$env:GITHUB_SHA} | ConvertTo-Json -Compress))
           $destination = Join-Path $env:RUNNER_TEMP 'Independent Workflow Installation'
+          $short = Join-Path $env:RUNNER_TEMP 'cs'
+          $outside = Join-Path $env:RUNNER_TEMP 'unrelated-launch-cwd'
+          foreach ($path in @($destination, $short, $outside)) {
+            if (Test-Path $path) { throw "Fresh path required: $path" }
+          }
           Expand-Archive $zip $destination
+          Expand-Archive $zip $short
+          New-Item -ItemType Directory $outside | Out-Null
           'PACKAGE=' + (Join-Path $destination 'CyberSand-Creative-Workflow-003-Windows') | Out-File -Append $env:GITHUB_ENV
+          'SHORT_PACKAGE=' + (Join-Path $short 'CyberSand-Creative-Workflow-003-Windows') | Out-File -Append $env:GITHUB_ENV
+          'LAUNCH_CWD=' + $outside | Out-File -Append $env:GITHUB_ENV
           'EVIDENCE=' + (Join-Path $env:RUNNER_TEMP 'independent-evidence') | Out-File -Append $env:GITHUB_ENV
       - name: Verify all immutable bytes and execute the shipped CMD
         shell: pwsh
         run: |
-          Set-Location $env:PACKAGE
-          python tools/package_creative_workflow_003.py verify --output .
-          if ($LASTEXITCODE -ne 0) { throw 'Extracted inventory rejected' }
-          python tools/package_creative_workflow_003.py smoke --output . --evidence "$env:EVIDENCE/launcher"
-          if ($LASTEXITCODE -ne 0) { throw 'Actual extracted launcher failed' }
+          foreach ($variant in @('short', 'spaces')) {
+            $root = if ($variant -eq 'short') { $env:SHORT_PACKAGE } else { $env:PACKAGE }
+            Set-Location $root
+            python tools/package_creative_workflow_003.py verify --output .
+            if ($LASTEXITCODE -ne 0) { throw "Extracted inventory rejected: $variant" }
+            python tools/package_creative_workflow_003.py smoke --output . --evidence "$env:EVIDENCE/launcher-$variant" --launch-cwd "$env:LAUNCH_CWD"
+            if ($LASTEXITCODE -ne 0) { throw "Actual extracted launcher failed: $variant" }
+            python tools/package_creative_workflow_003.py verify --output .
+            if ($LASTEXITCODE -ne 0) { throw "Post-launch inventory rejected: $variant" }
+          }
       - name: Exercise extracted native and displayed workflows
         shell: pwsh
         run: |
