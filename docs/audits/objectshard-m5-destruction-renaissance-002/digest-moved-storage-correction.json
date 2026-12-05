@@ -1,0 +1,36 @@
+{
+  "schema": "cybersand.m5.digest-moved-storage-correction.v1",
+  "source_parent": "52419e58",
+  "finding": "Default C++ Shard move transfers vector storage and leaves source scalar cache values. The first cache implementation returned stale nonempty digest bytes when a moved-from object was read. Existing admitted Registry moves retain correct payloads; the edge case was found by independent API parity review.",
+  "correction": "For empty carrier storage compute the original bounds-only canonical stream. Nonempty unchanged storage retains the exact fast cache path.",
+  "executions": [
+    {
+      "phase": "before",
+      "status": "FAIL",
+      "test": "object_shard_exact_digest_cache",
+      "checks": 2621,
+      "failures": 16,
+      "log_sha256": "2ed395e8687ab1b210a382656b20f7e0add529f8a707c58d946d5175a43955db"
+    },
+    {
+      "phase": "after",
+      "status": "PASS",
+      "test": "object_shard_exact_digest_cache",
+      "checks": 2621,
+      "failures": 0,
+      "log_sha256": "825ad6b1389b01d25005aa710ce422c9281391e73a5e186521470074d3ca8f61"
+    },
+    {
+      "phase": "sanitized",
+      "status": "PASS",
+      "test": "object_shard_exact_digest_cache",
+      "checks": 2621,
+      "failures": 0,
+      "log_sha256": "825ad6b1389b01d25005aa710ce422c9281391e73a5e186521470074d3ca8f61"
+    }
+  ],
+  "sanitizer_scope": "GCC14.2 ASan and UBSan; LeakSanitizer disabled because this executor uses ptrace. No sanitizer violation observed.",
+  "original_assertions_retained": 2575,
+  "new_assertions": 46,
+  "qualification": "Local native correctness only; final integrated canonical Linux and Windows campaigns remain required."
+}

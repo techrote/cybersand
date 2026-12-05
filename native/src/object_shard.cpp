@@ -235,7 +235,10 @@ Outcome Shard::set_due(std::size_t index, std::uint64_t next_tick) noexcept {
 }
 
 std::uint64_t Shard::payload_digest() const noexcept {
-    if (!payload_digest_dirty_) return cached_payload_digest_;
+    // Default move operations leave the moved-from scalar cache intact while
+    // transferring its vectors. Empty storage therefore recomputes the small
+    // bounds-only stream instead of returning a digest of moved-away carriers.
+    if (!payload_digest_dirty_ && !cells_.empty()) return cached_payload_digest_;
     std::uint64_t hash = kHashOffset;
     hash_value(hash, static_cast<std::uint64_t>(bounds_.x));
     hash_value(hash, static_cast<std::uint64_t>(bounds_.y));
