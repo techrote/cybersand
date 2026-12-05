@@ -168,7 +168,25 @@ def reduce_report(report):
             item = {"source": source, "resource": resource, "generation": generation,
                     "slot": expected_slot, "observation": copy.deepcopy(observed)}
             active[tx] = item; admitted[tx] = item; resources.add(resource); generations.add(generation)
-            require(not preserve(event["before"]["m5"], event["after"]["m5"]), "Compact admission revokes earlier native claims")
+            earlier_status, later_status = event["before"]["m5"], event["after"]["m5"]
+            require(("debris" in earlier_status) == ("debris" in later_status),
+                    "Compact admission creates or removes the observed native lane")
+            require(claim_cohort(earlier_status) == claim_cohort(later_status),
+                    "Compact admission changes an earlier native claim")
+            if "debris" in later_status:
+                require(owner_identity(earlier_status) == owner_identity(later_status) and
+                        not preserve(earlier_status, later_status),
+                        "Compact admission changes the native owner/lane or admits claims")
+            else:
+                # The first compact-only transitions precede any native release.
+                # Their actual status has no published motion observation. Bind
+                # that empty domain without inventing a synthetic zero lane.
+                require(not native_claims and all(
+                    not status.get("motion", []) and
+                    digest_value(status.get("motion_active", 0)) == 0 and
+                    status.get("motion_held", False) is False
+                    for status in (earlier_status, later_status)),
+                    "Unobserved native motion before the first native admission")
         else:
             source = reduce_source_partition(receipt); result = reduce_transfer(receipt)
             added = preserve(event["before"]["m5"], receipt); cohort = claim_cohort(receipt)
@@ -422,8 +440,17 @@ def adverse(report):
         try: reduce_report(changed)
         except (AssertionError, ValueError, KeyError, TypeError, IndexError, StopIteration): return name
         raise AssertionError("Independent policy oracle accepted adverse mutation: "+name)
+    def hide_existing_lane(row):
+        for side in ("before", "after"):
+            row["manual_events"][-1][side]["m5"].pop("debris")
     controls = [
         ("initial-material", lambda r: r["initial"]["inventory"]["complete_material_counts"].__setitem__(43, 817)),
+        ("compact-before-native-invented-claims", lambda r: r["manual_events"][2]["after"]["m5"].__setitem__("motion", [{"serial":"99999"}])),
+        ("compact-before-native-hidden-active", lambda r: r["manual_events"][2]["after"]["m5"].__setitem__("motion_active", "1")),
+        ("compact-created-native-lane", lambda r: r["manual_events"][2]["after"]["m5"].__setitem__("debris", {})),
+        ("compact-existing-lane-disappeared", lambda r: r["manual_events"][-1]["after"]["m5"].pop("debris")),
+        ("compact-existing-lane-hidden-both", hide_existing_lane),
+        ("compact-existing-lane-generation", lambda r: r["manual_events"][-1]["after"]["m5"].__setitem__("motion_lane_generation", "99999")),
         ("route-authority", lambda r: r["routes"][0]["queued"]["policy"].__setitem__("admission_granted", True)),
         ("route-digest", lambda r: r["routes"][1]["queued"]["policy"].__setitem__("component_digest", "1")),
         ("route-choice", lambda r: r["routes"][0]["queued"]["policy"].__setitem__("destination", "native")),

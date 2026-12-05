@@ -6,7 +6,7 @@ The target is Windows 11, Compatibility rendering and 1920×1080. Hosted window,
 
 ## Continuing destruction
 
-Start Capacity relief tower. Select a coherent pair, press **Cut selected**, then **Release compact**. Select another pair, cut it and **Release native**. Resume or single-step. Pause to make another controlled coherent cut while earlier fragments remain active. Shift-click selects up to four distinct sources for a bounded transition queue. Every result is individually attributed; a later refusal does not roll back earlier committed material.
+Start Capacity relief tower. Select a coherent pair, press **Cut selected**, then **Release compact**. Select another pair, cut it and **Release native**. Resume or single-step. Pause to make another controlled coherent cut while earlier fragments remain active. The edited full parent must still satisfy the stationary, grid-aligned cut domain; pausing does not make a moving parent eligible. A component cut earlier can subsequently inherit translating-parent motion through the compact route. Shift-click selects up to four distinct sources for a bounded transition queue. Every result is individually attributed; a later refusal does not roll back earlier committed material.
 
 Four experimental compact slots each support 64 ambient zero-state RedBrick cells and 16 exact rectangles: 256 cells/64 rectangles aggregate. Native moving debris supports ambient zero-state RedBrick 43, Wood 7 and SteelPlate 62, up to 256 cells per transfer and 4,096 simultaneous sparse claims. Ordinary full coherent capacity remains sixteen.
 
@@ -20,7 +20,7 @@ Select a compact slot and press **Retire if eligible** after actual rest. Retire
 
 Choose Blank authoring, then Reset selected scenario. Paint RedBrick, Wood or SteelPlate, or draw a RedBrick rectangle. Rectangle gestures are bounded to 256 cells. **Promote painted structures** uses ordinary coherent discovery before the first M5 transfer. Fresh coherent discovery remains fenced after M5 begins; existing full structures can still be cut and routed.
 
-Cut coherent cell removes a witnessed structural pixel. Erase support uses the native owner. With active compact material, the successor bounded authoring route accepts remote ambient Empty, Wall and RedBrick targets only, preserving earlier claims and actual resources. It refuses active claims and a two-cell gap around protected coherent occupancy. The UI batches at most 16 targets, commits actual writes and acknowledges reconstructed terrain in a later pump. Complete pending transfer resumes supported forward completion. This successor requires its own exact-source engine qualification.
+Cut coherent cell removes a witnessed structural pixel. Erase support uses the native owner. With active compact material, the bounded authoring route accepts remote ambient Empty, Wall and RedBrick targets only, preserving earlier claims and actual resources. It refuses active claims and a two-cell gap around protected coherent occupancy. The UI batches at most 16 targets, commits actual writes and acknowledges reconstructed terrain in a later pump. Complete pending transfer resumes supported forward completion.
 
 Wake native cell requests a fresh zero-velocity claim for explicitly selected eligible native material; it is not automatic collapse or reaggregation. Wood, SteelPlate and chemistry authoring still refuse in the compact mixed dry domain. A refused operation reports its actual eligibility reason.
 
@@ -54,4 +54,4 @@ Both policy switches start off. **Route after cut** inspects the newly detached 
 
 Paused inspection does not age the policy. Wake, skipped observations, changed resource/generation, World replacement or changed observations at the same completed frontier restart the appropriate history. An exact repeated paused observation preserves existing history without attempting another transition. An automatically prepared retirement pauses time while its stages complete. If the World was running, it resumes after acknowledged retirement; pressing Pause or disabling the policy keeps it paused.
 
-These switches are implemented in the G successor and require that successor's exact-source engine evidence. F source predates these switches. The right detail panel scrolls vertically so full material, slot and component-inspection details remain accessible within the viewport.
+These switches were introduced after F. The package provenance and accompanying qualification register identify the exact executed source and the scope of its evidence. The right detail panel scrolls vertically so full material, slot and component-inspection details remain accessible within the viewport.
