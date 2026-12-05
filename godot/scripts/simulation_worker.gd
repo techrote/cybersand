@@ -170,6 +170,13 @@ var _paint_progress: Dictionary = {"status":"idle"}
 var _paint_context: Dictionary = {"generation":-1,"revision":-1,"tick":-1,"paused":false,"extent":Vector2i.ZERO}
 var _paint_materials: PackedInt32Array = PaintEditorExecutor.native_materials()
 var _paint_owner: RefCounted
+# Only the experimental compiled slice path may request an extra worker quantum.
+var _paint_native_burst: bool = OS.get_environment("CYBERSAND_PAINT_NATIVE_SLICES") == "1" and OS.get_environment("CYBERSAND_PAINT_NATIVE_BURST") == "1"
+var _paint_native_cycles: int = 0
+var _paint_native_wall_usec: int = 0
+var _paint_native_max_cycle_usec: int = 0
+var _paint_native_max_steps: int = 0
+var _paint_native_max_apply_steps: int = 0
 
 # WB-ART-002: one bounded chunk/result, ordinary owner loop; no authorizing session.
 var _art_epoch := 1
@@ -3346,10 +3353,9 @@ func paint_stop() -> Dictionary:
 	return result
 
 
-func _consume_paint(local_paused: bool) -> void:
-	# This method runs only on the existing exclusive simulation thread, after
-	# ordinary emissions/ticks. No caller can read or own the mutable World.
-	_mutex.lock()
+# Caller owns _mutex and the worker owns the World. Refresh the complete
+# context before each additional bounded slice, not just the Stop epoch.
+func _paint_step_context_locked(local_paused: bool) -> Dictionary:
 	var context := {"epoch":_paint_epoch,"generation":_world_generation,
 		"revision":int(_world.revision),"tick":int(_world.tick_index),
 		"authoring_generation":_authoring_generation,
@@ -3362,6 +3368,13 @@ func _consume_paint(local_paused: bool) -> void:
 	elif _world_change_inflight or _reset_requested or not _lab_request.is_empty() or not _prepared_physical_publication.is_empty(): context.error = "The canvas is changing."
 	elif _workbench_extent == Vector2i.ZERO: context.error = "The Workbench World was replaced."
 	elif not _workbench_refusal.is_empty(): context.error = _workbench_refusal
+	return context
+
+
+func _consume_paint(local_paused: bool) -> void:
+	# Only the existing exclusive simulation owner calls the executor.
+	_mutex.lock()
+	var context := _paint_step_context_locked(local_paused)
 	_paint_context = context.duplicate()
 	var candidate: Dictionary = _paint_pending
 	_paint_pending = {}
@@ -3372,7 +3385,45 @@ func _consume_paint(local_paused: bool) -> void:
 	if not candidate.is_empty():
 		_paint_owner = PaintEditorExecutor.new()
 		_paint_owner.begin(candidate, _workbench_extent, _paint_materials)
-	var receipt: Dictionary = _paint_owner.step(_world, context)
+		_paint_native_cycles = 0
+		_paint_native_wall_usec = 0
+		_paint_native_max_cycle_usec = 0
+		_paint_native_max_steps = 0
+		_paint_native_max_apply_steps = 0
+	var receipt: Dictionary = {}
+	if not _paint_native_burst:
+		receipt = _paint_owner.step(_world, context)
+	else:
+		# Soft 6ms elapsed-work budget, hard four-step cap. A single native
+		# step is not preemptible; do not begin another after the budget.
+		var started_usec := Time.get_ticks_usec()
+		var steps: int = 0
+		var apply_steps: int = 0
+		for i: int in range(4):
+			if i > 0:
+				if Time.get_ticks_usec() - started_usec >= 6000: break
+				_mutex.lock()
+				context = _paint_step_context_locked(local_paused)
+				_mutex.unlock()
+			var before: int = _paint_owner.applied
+			receipt = _paint_owner.step(_world, context)
+			steps += 1
+			if int(_paint_owner.applied) > before: apply_steps += 1
+			if not receipt.is_empty(): break
+		var elapsed: int = Time.get_ticks_usec() - started_usec
+		_paint_native_cycles += 1
+		_paint_native_wall_usec += elapsed
+		_paint_native_max_cycle_usec = maxi(_paint_native_max_cycle_usec, elapsed)
+		_paint_native_max_steps = maxi(_paint_native_max_steps, steps)
+		_paint_native_max_apply_steps = maxi(_paint_native_max_apply_steps, apply_steps)
+		if not receipt.is_empty():
+			receipt.native_burst_profile = {
+				"worker_cycles":_paint_native_cycles,
+				"worker_wall_usec":_paint_native_wall_usec,
+				"maximum_cycle_usec":_paint_native_max_cycle_usec,
+				"maximum_steps_per_cycle":_paint_native_max_steps,
+				"maximum_apply_steps_per_cycle":_paint_native_max_apply_steps,
+				"hard_step_limit":4, "soft_budget_usec":6000}
 	var progress: Dictionary = _paint_owner.progress()
 	_mutex.lock()
 	_paint_inflight = false
