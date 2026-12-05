@@ -543,13 +543,17 @@ jobs:
           }
           $env:CYBERSAND_PAINT_NATIVE_SLICES='1'
           $env:CYBERSAND_PAINT_NATIVE_BURST='1'
-          $env:CYBERSAND_PAINT_CONTRACT_GATES='0'
+          # Partial-cancellation fixture requires a deterministic first-write barrier.
+          # No timing override for these ordinary native contract runs.
+          $env:CYBERSAND_PAINT_CONTRACT_GATES='1'
+          $env:CYBERSAND_PAINT_CONTRACT_SAME_CYCLE='0'
           Invoke-Paint 'test_paint_editor_shapes' 'geometry'
           foreach ($n in @(1,4)) {
             $env:PAINT_TEST_WORKERS = "$n"
             Invoke-Paint 'test_paint_editor_native' "native-workers-$n"
           }
           Remove-Item Env:PAINT_TEST_WORKERS -ErrorAction SilentlyContinue
+          $env:CYBERSAND_PAINT_CONTRACT_GATES='0'
           Invoke-Paint 'test_paint_editor_executor' 'executor'
           Invoke-Paint 'test_paint_editor_recovery' 'recovery'
           Remove-Item Env:CYBERSAND_PAINT_HISTORY_REOPEN -ErrorAction SilentlyContinue
