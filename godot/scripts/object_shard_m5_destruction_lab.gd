@@ -83,6 +83,7 @@ var _view_picker: OptionButton
 var _impulse_direction_picker: OptionButton
 var _impulse_strength_picker: OptionButton
 var _complete_action: Button
+var _cancel_compact_action: Button
 var _compact_cut_pumping: bool = false
 var _compact_cut_last_frame: int = -1
 var _compact_cut_started_usec: int = 0
@@ -203,6 +204,8 @@ func _make_ui() -> void:
 	settings.add_child(overlay_toggle)
 	_button(settings,"New mixed demonstration",_start_mixed)
 	_complete_action = _button(settings,"Complete pending transfer",_request_pending_transfer)
+	_cancel_compact_action = _button(settings,"Cancel pending cut",_request_cancel_compact_cut)
+	_cancel_compact_action.tooltip_text = "Only Prepared/Reserved can cancel. Frozen or credited cuts retain custody for explicit forward completion. Retained cancellation cleanup retries here."
 	_button(settings,"Ordinary material workshop",func() -> void: _leave_scene("res://object_shard_workshop.tscn"))
 	_make_renaissance_controls(column)
 	_status = Label.new()
@@ -495,6 +498,7 @@ func _present() -> void:
 
 func _present_compact_cut_target() -> void:
 	var selected_compact: bool = not _compact_cut_target.is_empty()
+	_cancel_compact_action.disabled = _owner == null or not _owner.has_method("cancel_m5_micro_split") or not _owner._m5_split_pending
 	_cut_action.text = "Cut compact cell" if selected_compact else "Cut selected"
 	_cut_action.disabled = selected_compact and (bool(_compact_cut_target.get("retired",false)) or _renaissance_busy())
 	_impulse_action.disabled = selected_compact
@@ -519,7 +523,7 @@ func _present_compact_cut_target() -> void:
 	if not _last_compact_cut_receipt.is_empty():
 		_detail.text += "\n\nLast compact cut: %s · %s" % [str(_last_compact_cut_receipt.get("phase","refused")),str(_last_compact_cut_receipt.get("reason",""))]
 		if _last_compact_cut_receipt.get("pending",false):
-			_detail.text += "\nPending custody retained. Complete pending transfer explicitly continues the same transaction."
+			_detail.text += "\nNative cancellation is acknowledged. Retry Cancel pending cut for retained helper cleanup." if _last_compact_cut_receipt.phase=="Cancelled" else "\nPending custody retained. Complete pending transfer explicitly continues the same transaction. Cancellation is admitted only before freeze."
 	if _diagnostics_enabled and not _compact_cut_pipeline.is_empty():
 		var last: Dictionary = _compact_cut_pipeline.back()
 		_detail.text += "\n\nCut scheduling: %d bounded calls; last owner %.3f ms, whole call %.3f ms. Request elapsed %.3f ms includes frame scheduling. These are wall times, not owner-machine FPS." % [
@@ -1441,6 +1445,9 @@ func _request_selected_cut() -> void:
 
 func _request_pending_transfer() -> void:
 	if _owner != null and _owner.has_method("continue_m5_micro_split") and _owner._m5_split_pending:
+		if str(_owner.m5_status().get("compact_split",{}).get("phase",""))=="Cancelled":
+			_notice.text = "Native cancellation is acknowledged. Use Cancel pending cut to retry its retained helper cleanup."
+			return
 		_pause_renaissance_edit()
 		_compact_cut_pumping = true
 		_compact_cut_last_frame = Engine.get_process_frames()
@@ -1449,6 +1456,21 @@ func _request_pending_transfer() -> void:
 		_notice.text = "Explicitly continuing the retained compact cut, one bounded owner operation per frame."
 		return
 	_complete_pending()
+
+
+func _request_cancel_compact_cut() -> Dictionary:
+	_pause_renaissance_edit()
+	# This explicit action stops the existing forward pump even if the owner
+	# conservatively refuses cancellation at a later commitment frontier.
+	_compact_cut_pumping = false
+	if _owner == null or not _owner.has_method("cancel_m5_micro_split"):
+		_notice.text = "Compact cancellation is unavailable in this owner."
+		return {"accepted":false,"reason":"compact_cancel_backend_unavailable"}
+	var started: int = Time.get_ticks_usec()
+	var receipt: Dictionary = _owner.cancel_m5_micro_split()
+	_last_admission_usec = Time.get_ticks_usec()-started
+	_publish_compact_cut_receipt(receipt,"compact-cell-cut-cancel")
+	return receipt
 
 
 func _compact_cut_clock() -> Dictionary:
@@ -1507,11 +1529,16 @@ func _publish_compact_cut_receipt(receipt: Dictionary, event_kind: String) -> vo
 	if receipt.get("accepted",false) and split.get("phase","")=="Complete" and not _last_compact_cut_receipt.pending:
 		_compact_cut_target["retired"] = true
 		_notice.text = "Compact cut completed: one authored cell removed, two children installed, original resource retired. Select a child cell to inspect its own generation."
+	elif receipt.get("accepted",false) and split.get("phase","")=="Cancelled" and not _last_compact_cut_receipt.pending:
+		_notice.text = "Compact cut cancelled before freeze. The original source, material and RID remain; child reservations and helper references are released."
+	elif split.get("phase","")=="Cancelled" and _last_compact_cut_receipt.pending:
+		_notice.text = "Native cancellation acknowledged; helper cleanup retains the owner barrier: %s. Retry Cancel pending cut explicitly. Time and reset remain blocked." % _last_compact_cut_receipt.reason
 	elif _last_compact_cut_receipt.pending:
 		_notice.text = "Compact cut holds custody at %s: %s. Complete pending transfer explicitly continues; simulation and reset remain blocked." % [str(split.get("phase","unknown")),_last_compact_cut_receipt.reason]
 	else:
 		var guidance: String = ""
 		match _last_compact_cut_receipt.reason:
+			"micro_split_cancel_after_freeze": guidance = " Cancellation is admitted only before freeze. Complete pending transfer explicitly finishes the retained cut."
 			"Capacity": guidance = " Two compact slots must already be free; existing fragments keep custody."
 			"Unsupported": guidance = " Select an ambient zero-state RedBrick neck cell whose removal makes exactly two connected children."
 			"micro_split_stale_selection", "Stale": guidance = " Reselect the current compact cell at a completed interval."
