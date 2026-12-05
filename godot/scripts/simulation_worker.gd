@@ -573,6 +573,10 @@ static func apply_world_execution_settings(world: Object, scenario_owns_interest
 		world.simulation_window_enabled = window_enabled
 	world.cadence_lod_enabled = cadence_enabled
 	world.set_liquid_surface_adhesion_enabled(adhesion_enabled)
+	# Opt-in wet Sand (2026-12-05): Sand touching Water soaks, clumps and sinks
+	# slowly; it dries away from Water. Launch with --sand-wetting.
+	if world.has_method(&"set_sand_wetting_enabled"):
+		world.set_sand_wetting_enabled(OS.get_cmdline_user_args().has("--sand-wetting"))
 	world.set_interest_center(interest_center)
 	if not scenario_owns_interest:
 		world.set_simulation_window(view_origin, view_size, horizontal_buffer, vertical_buffer)

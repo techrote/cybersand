@@ -84,6 +84,10 @@ public:
     void set_cadence_lod_enabled(bool enabled);
     [[nodiscard]] bool get_cadence_lod_enabled() const;
     void set_liquid_surface_adhesion_enabled(bool enabled);
+    // Opt-in wet Sand (World::set_sand_wetting_enabled); re-applied before
+    // every tick, so prepared and rebuilt Worlds keep it.
+    void set_sand_wetting_enabled(bool enabled);
+    [[nodiscard]] bool get_sand_wetting_enabled() const;
     [[nodiscard]] bool get_liquid_surface_adhesion_enabled() const;
 
     [[nodiscard]] std::int64_t get_revision() const;
@@ -406,6 +410,7 @@ private:
     bool simulation_window_enabled_ = true;
     bool cadence_lod_enabled_ = true;
     bool liquid_surface_adhesion_enabled_ = true;
+    bool sand_wetting_enabled_ = false;
     bool render_snapshot_full_refresh_required_ = true;
 
     [[nodiscard]] static bool character_box_collides_in(const cybersand::World* world, Vector2i extent, Vector2 origin, Vector2 size, std::int64_t mode);

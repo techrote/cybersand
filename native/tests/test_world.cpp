@@ -3442,6 +3442,36 @@ void test_int000_sparse_schema_shadow_equivalence() {
 }
 
 
+// Opt-in wet Sand (2026-12-05): Sand under a Water pool soaks only when the
+// switch is on; with it off, Sand state stays zero (existing behaviour).
+void test_wet_sand_opt_in() {
+    for (const bool enabled : {false, true}) {
+        World world;
+        world.reserve_region({0, 0, 128, 128});
+        world.set_sand_wetting_enabled(enabled);
+        for (std::int64_t x = 40; x <= 80; ++x) world.set(x, 100, Material::Wall);
+        for (std::int64_t y = 80; y < 100; ++y) {
+            world.set(40, y, Material::Wall);
+            world.set(80, y, Material::Wall);
+        }
+        for (std::int64_t y = 95; y < 100; ++y)
+            for (std::int64_t x = 41; x < 80; ++x) world.set(x, y, Material::Sand);
+        for (std::int64_t y = 88; y < 95; ++y)
+            for (std::int64_t x = 41; x < 80; ++x) world.set(x, y, Material::Water);
+        for (int tick = 0; tick < 40; ++tick) (void)world.tick();
+        std::size_t sand = 0, wet = 0;
+        for (std::int64_t y = 80; y < 100; ++y)
+            for (std::int64_t x = 41; x < 80; ++x)
+                if (world.stored_material(x, y) == Material::Sand) {
+                    ++sand;
+                    if (world.stored_state_a(x, y) != 0U) ++wet;
+                }
+        require(sand > 0, "wet sand fixture lost its Sand");
+        if (enabled) require(wet >= 30, "Sand under Water did not soak with wet Sand enabled");
+        else require(wet == 0, "Sand state changed with wet Sand disabled");
+    }
+}
+
 void test_serialized_relocation_preserves_payload() {
     World world;
     world.reserve_region({0, 0, 128, 128});
@@ -4206,6 +4236,7 @@ int main(int argc, char** argv) {
         {"default Water experiment state-hash correspondence", test_water_experiment_default_state_hash_correspondence},
         {"optional temperature movement", test_optional_temperature_moves_across_chunk},
         {"serialized relocation preserves payload", test_serialized_relocation_preserves_payload},
+        {"opt-in wet Sand soaks under Water", test_wet_sand_opt_in},
         {"preallocated hot path", test_preallocated_tick_has_no_owned_allocations},
         {"chunk capacity", test_chunk_capacity_fails_explicitly},
         {"smoke", test_smoke_rises},

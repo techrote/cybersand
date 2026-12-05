@@ -371,6 +371,13 @@ public:
     }
     void set_liquid_surface_adhesion_enabled(bool enabled) noexcept;
     [[nodiscard]] bool liquid_surface_adhesion_enabled() const noexcept;
+    // Wet Sand (opt-in, default off; 2026-12-05). Sand touching Water becomes
+    // soaked (state_a 255): it falls on alternate ticks (sinks slowly through
+    // liquid) and, while wet, slides sideways only 1 time in 16 (holds steep
+    // banks). Away from Water it dries in steps while its chunk is awake.
+    // Solver-agnostic: it reads neighbouring cells, whichever law moves Water.
+    void set_sand_wetting_enabled(bool enabled) noexcept;
+    [[nodiscard]] bool sand_wetting_enabled() const noexcept;
 
     // Dynamic rigid bodies are represented by a transient collision field,
     // separate from authoritative material storage. The field is immutable
@@ -762,6 +769,7 @@ private:
     std::optional<CoreRange> selected_core_region_;
     std::optional<CoreRange> applied_core_region_;
     bool liquid_surface_adhesion_enabled_ = true;
+    bool sand_wetting_enabled_ = false;
     std::uint64_t tick_index_ = 0;
     std::uint64_t completed_tick_index_ = 0;
     std::uint8_t update_epoch_ = 0;

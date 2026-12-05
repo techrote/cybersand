@@ -224,6 +224,10 @@ void CyberNativeCellWorld::_bind_methods() {
                          &CyberNativeCellWorld::get_cadence_lod_enabled);
     ClassDB::bind_method(D_METHOD("set_liquid_surface_adhesion_enabled", "enabled"),
                          &CyberNativeCellWorld::set_liquid_surface_adhesion_enabled);
+    ClassDB::bind_method(D_METHOD("set_sand_wetting_enabled", "enabled"),
+                         &CyberNativeCellWorld::set_sand_wetting_enabled);
+    ClassDB::bind_method(D_METHOD("get_sand_wetting_enabled"),
+                         &CyberNativeCellWorld::get_sand_wetting_enabled);
     ClassDB::bind_method(D_METHOD("get_liquid_surface_adhesion_enabled"),
                          &CyberNativeCellWorld::get_liquid_surface_adhesion_enabled);
 
@@ -522,6 +526,8 @@ bool CyberNativeCellWorld::simulation_tick() {
     const auto start = std::chrono::steady_clock::now();
     bool succeeded = false;
     try {
+        if (world_->sand_wetting_enabled() != sand_wetting_enabled_)
+            world_->set_sand_wetting_enabled(sand_wetting_enabled_);
         last_stats_ = world_->tick();
         if (last_stats_.moved_cells != 0U || last_stats_.deferred_events != 0U) ++revision_;
         succeeded = true;
@@ -1851,6 +1857,13 @@ void CyberNativeCellWorld::set_cadence_lod_enabled(bool enabled) {
 bool CyberNativeCellWorld::get_cadence_lod_enabled() const {
     return cadence_lod_enabled_;
 }
+
+void CyberNativeCellWorld::set_sand_wetting_enabled(bool enabled) {
+    sand_wetting_enabled_ = enabled;
+    if (world_ != nullptr) world_->set_sand_wetting_enabled(enabled);
+}
+
+bool CyberNativeCellWorld::get_sand_wetting_enabled() const { return sand_wetting_enabled_; }
 
 void CyberNativeCellWorld::set_liquid_surface_adhesion_enabled(bool enabled) try {
     if (has_failed()) return;

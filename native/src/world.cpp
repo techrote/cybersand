@@ -2359,6 +2359,10 @@ bool World::liquid_surface_adhesion_enabled() const noexcept {
     return liquid_surface_adhesion_enabled_;
 }
 
+void World::set_sand_wetting_enabled(bool enabled) noexcept { sand_wetting_enabled_ = enabled; }
+
+bool World::sand_wetting_enabled() const noexcept { return sand_wetting_enabled_; }
+
 std::size_t World::transient_occupancy_capacity() const noexcept {
     return transient_obstacles_->occupied_indices.capacity();
 }
@@ -3668,7 +3672,14 @@ bool World::update_rule_kernel(RuleKernel kernel, Material source_material,
                           effects);
     };
     const auto fall_as_powder = [this, material, x, y, direction, effects]() {
+        // Wet Sand (opt-in): soaked Sand falls on alternate ticks; strict tick
+        // parity never leaves a lone grain quiet long enough to sleep mid-fall.
+        const bool wet_sand = sand_wetting_enabled_ && material == Material::Sand && state_a(x, y) != 0U;
+        if (wet_sand && state_a(x, y) >= 200U &&
+            ((tick_index_ + static_cast<std::uint64_t>(x)) & 1U) != 0U) return false;
         if (try_move(material, x, y, x, y + 1, true, effects)) return true;
+        // Wet Sand clumps: it slides sideways only 1 time in 16.
+        if (wet_sand && (deterministic_random(x, y, 211U) & 15U) != 0U) return false;
         if (try_move(material, x, y, x + direction, y + 1, true, effects)) return true;
         return try_move(material, x, y, x - direction, y + 1, true, effects);
     };
@@ -3733,6 +3744,21 @@ bool World::update_rule_kernel(RuleKernel kernel, Material source_material,
             return false;
 
         case RuleKernel::Sand:
+            if (sand_wetting_enabled_ && material == Material::Sand) {
+                // Soak on contact with Water (4-neighbourhood, any Water law);
+                // otherwise dry by 16 roughly every 16th update. Writes only
+                // when the state changes, so resting wet Sand can sleep.
+                const bool touching = cursor.visible(x, y + 1) == Material::Water ||
+                    cursor.visible(x, y - 1) == Material::Water ||
+                    cursor.visible(x + 1, y) == Material::Water ||
+                    cursor.visible(x - 1, y) == Material::Water;
+                const auto wetness = state_a(x, y);
+                if (touching && wetness < 200U) {
+                    (void)write_cell(x, y, Material::Sand, 255U, 0U, effects);
+                } else if (!touching && wetness != 0U && (deterministic_random(x, y, 213U) & 15U) == 0U) {
+                    (void)write_cell(x, y, Material::Sand, wetness > 16U ? static_cast<std::uint16_t>(wetness - 16U) : 0U, 0U, effects);
+                }
+            }
             return fall_as_powder();
 
         case RuleKernel::Water:

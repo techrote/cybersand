@@ -2788,6 +2788,10 @@ void fragment() {
 	);
 	vec4 colour = material_colour(inside_view ? material_id : 0,
 		inside_view ? condition : 0.0, world_pixel, false);
+	// Wet Sand (opt-in; wetness in the state byte) reads darker and cooler.
+	if (inside_view && material_id == 2 && condition > 0.002) {
+		colour.rgb *= mix(vec3(1.0), vec3(0.46, 0.47, 0.54), clamp(condition * 2.0, 0.0, 1.0));
+	}
 	if (
 		inside_view && previous_material_id != material_id
 		&& (
