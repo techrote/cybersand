@@ -31,12 +31,13 @@ def resident(pid):
         return {'rss_bytes':values.WorkingSetSize,'peak_rss_bytes':values.PeakWorkingSetSize,'threads':None}
     finally: kernel.CloseHandle(handle)
 
-def execute(engine, folder, config, graphical, rayon=None):
+def execute(engine, folder, config, graphical, rayon=None, script='measure_workbench_salva.gd', extra_args=()):
     folder.mkdir()
     flags = ['--rendering-method','gl_compatibility','--resolution','1920x1080'] if graphical else ['--headless']
     command = [str(engine),'--audio-driver','Dummy','--path',str(ROOT/'godot'),*flags,
-               '--script','res://tests/measure_workbench_salva.gd','--']
-    command += ['--profile-'+key+'='+str(value).lower() for key,value in config.items()]
+               '--script','res://tests/'+script,'--']
+    command += ['--profile-'+key+'='+(str(value).lower() if isinstance(value,bool) else str(value)) for key,value in config.items()]
+    command += list(extra_args)
     memory, errors = [], []
     started = time.monotonic()
     timed_out = False
