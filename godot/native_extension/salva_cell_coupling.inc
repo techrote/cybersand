@@ -33,6 +33,22 @@ Dictionary CyberNativeCellWorld::apply_salva_coupling(const PackedVector2Array& 
     if (has_failed() || world_ == nullptr || !std::isfinite(radius) || radius <= 0.0 || radius > 32.0) return result;
     if (water_points.size() != water_velocities.size() || oil_points.size() != oil_velocities.size())
         throw std::invalid_argument("Salva coupling arrays differ in size");
+    // Convergence-003: only state/contact observations and nominal Sand
+    // relocation may run here. The exclusive HybridWater journal owns every
+    // native/particle Water transfer. Refuse the old lossy mutation protocol.
+    result["ok"] = false;
+    result["code"] = "conservative_contract_required";
+    if (!static_cast<bool>(params.get("conservative_contact_v1", false)) ||
+        static_cast<bool>(params.get("absorb", true)) ||
+        static_cast<bool>(params.get("lava", true)) ||
+        static_cast<bool>(params.get("fire", true)) ||
+        static_cast<bool>(params.get("ignite", true))) return result;
+    const PackedVector2Array forbidden_deposits = params.get("deposit_water", PackedVector2Array());
+    if (!forbidden_deposits.is_empty()) return result;
+    if (water_points.size() > 16448 || oil_points.size() > 8192) {
+        result["code"] = "contact_population_capacity";
+        return result;
+    }
     const auto started = std::chrono::steady_clock::now();
     const auto flag = [&params](const char* key, bool fallback) {
         const Variant value = params.get(key, fallback);
@@ -40,13 +56,16 @@ Dictionary CyberNativeCellWorld::apply_salva_coupling(const PackedVector2Array& 
     };
     const auto number = [&params](const char* key, double fallback) {
         const Variant value = params.get(key, fallback);
-        return value.get_type() == Variant::FLOAT || value.get_type() == Variant::INT ? static_cast<double>(value) : fallback;
+        if (value.get_type() != Variant::FLOAT && value.get_type() != Variant::INT) return fallback;
+        const auto converted = static_cast<double>(value);
+        return std::isfinite(converted) ? converted : fallback;
     };
     const bool wet = flag("wet", true), erode = flag("erode", true), absorb = flag("absorb", true);
     const bool lava = flag("lava", true), fire = flag("fire", true), ignite = flag("ignite", true);
     const double erode_speed = std::max(1.0, number("erode_speed", 45.0));
     SalvaCouplingBudget budget{
-        static_cast<std::int64_t>(number("wet_budget", 4096)), static_cast<std::int64_t>(number("erode_budget", 384)),
+        static_cast<std::int64_t>(std::clamp(number("wet_budget", 4096), 0.0, 4096.0)),
+        static_cast<std::int64_t>(std::clamp(number("erode_budget", 384), 0.0, 384.0)),
         static_cast<std::int64_t>(number("absorb_budget", 4096)), static_cast<std::int64_t>(number("lava_budget", 64)),
         static_cast<std::int64_t>(number("fire_budget", 256)), static_cast<std::int64_t>(number("ignite_budget", 16))};
     const std::int64_t ignite_cells = static_cast<std::int64_t>(number("ignite_cells", 24));
@@ -87,19 +106,42 @@ Dictionary CyberNativeCellWorld::apply_salva_coupling(const PackedVector2Array& 
     const auto soaked_ticks = static_cast<std::uint64_t>(std::clamp(number("soaked_ticks", 120.0), 1.0, 1.0e6));
     const auto damp_ticks = static_cast<std::uint64_t>(std::clamp(number("damp_ticks", 1800.0), 1.0, 1.0e7));
     const auto tile_columns = static_cast<std::size_t>(width / 64), tile_count = tile_columns * static_cast<std::size_t>(height / 64);
-    if (salva_wet_tile_tick_.size() != tile_count) {
+    if (salva_wet_tile_tick_.size() != tile_count || salva_wet_generation_ != liquid_policy_session_generation_) {
         salva_wet_tile_tick_.assign(tile_count, 0U);
         salva_wet_tile_stage_.assign(tile_count, 0U);
         salva_wet_cursor_ = 0;
+        salva_wet_generation_ = liquid_policy_session_generation_;
+        salva_wet_recovery_cursor_ = 0;
+        salva_wet_recovery_remaining_ = tile_count;
     }
     std::int64_t dried = 0, wet_tiles = 0;
     std::array<std::uint8_t, 64 * 64> tile_cells{};
+    // Reconstruct metadata for retained wet Sand after a new World identity.
+    // At most four tiles per owner call; never inherit old tick ages.
+    for (std::size_t pass = 0; pass < 4 && salva_wet_recovery_remaining_ > 0; ++pass) {
+        const auto index = salva_wet_recovery_cursor_++;
+        --salva_wet_recovery_remaining_;
+        if (salva_wet_tile_stage_[index] != 0U) continue;
+        const auto x0 = static_cast<std::int64_t>(index % tile_columns) * 64;
+        const auto y0 = static_cast<std::int64_t>(index / tile_columns) * 64;
+        world_->copy_material_cells({x0, y0, 64, 64}, std::span<std::uint8_t>{tile_cells.data(), tile_cells.size()}, 64);
+        std::uint16_t wet_state = 0;
+        for (std::size_t cell = 0; cell < tile_cells.size(); ++cell) {
+            if (tile_cells[cell] != static_cast<std::uint8_t>(cybersand::Material::Sand)) continue;
+            wet_state = std::max(wet_state, world_->stored_state_a(x0 + static_cast<std::int64_t>(cell % 64U),
+                y0 + static_cast<std::int64_t>(cell / 64U)));
+        }
+        if (wet_state != 0U) {
+            salva_wet_tile_tick_[index] = tick;
+            salva_wet_tile_stage_[index] = 1U;
+        }
+    }
     for (std::size_t visited = 0, passes = 0; visited < tile_count && passes < 4; ++visited) {
         const auto index = salva_wet_cursor_;
         salva_wet_cursor_ = (salva_wet_cursor_ + 1) % tile_count;
         const auto stage = salva_wet_tile_stage_[index];
         if (stage == 0U) continue;
-        const auto age = tick - salva_wet_tile_tick_[index];
+        const auto age = tick >= salva_wet_tile_tick_[index] ? tick - salva_wet_tile_tick_[index] : 0U;
         if ((stage == 1U && age < soaked_ticks) || (stage == 2U && age < soaked_ticks + damp_ticks)) continue;
         ++passes;
         const auto x0 = static_cast<std::int64_t>(index % tile_columns) * 64, y0 = static_cast<std::int64_t>(index / tile_columns) * 64;
@@ -114,12 +156,18 @@ Dictionary CyberNativeCellWorld::apply_salva_coupling(const PackedVector2Array& 
         }
         salva_wet_tile_stage_[index] = stage == 1U ? 2U : 0U;
     }
-    const auto soak = [this, tick, tile_columns](std::int64_t x, std::int64_t y) {
-        if (world_->stored_state_a(x, y) >= kRewetBelow) return false;
-        if (!world_->set_cell_state(x, y, cybersand::Material::Sand, kSoaked, 0U)) return false;
+    const auto mark_wet = [this, tick, tile_columns](std::int64_t x, std::int64_t y) {
         const auto tile = static_cast<std::size_t>(y / 64) * tile_columns + static_cast<std::size_t>(x / 64);
         salva_wet_tile_tick_[tile] = tick;
         salva_wet_tile_stage_[tile] = 1U;
+    };
+    const auto soak = [this, &mark_wet](std::int64_t x, std::int64_t y) {
+        if (world_->stored_state_a(x, y) >= kRewetBelow) {
+            mark_wet(x, y); // Continued contact refreshes drying age.
+            return false;
+        }
+        if (!world_->set_cell_state(x, y, cybersand::Material::Sand, kSoaked, 0U)) return false;
+        mark_wet(x, y);
         return true;
     };
     // Settled handoff (2026-12-05): tiles the host has handed back to native
@@ -159,7 +207,9 @@ Dictionary CyberNativeCellWorld::apply_salva_coupling(const PackedVector2Array& 
     const double sand_reach = std::max(reach, 2.2 * radius) + std::clamp(number("probe_extra", 4.0), 0.0, 16.0);
     // The coarse boundary mask (if built) says where solid blocks are: far Sand
     // probes run only into solid blocks (about 3x fewer World reads).
-    const bool have_mask = fluid_boundary_world_ == world_.get() && fluid_boundary_block_ > 0 &&
+    const bool have_mask = number("boundary_mode", 0) == fluid_boundary_block_ &&
+        fluid_boundary_hard_revision_ == static_cast<std::uint64_t>(world_->hard_surface_revision()) &&
+        fluid_boundary_world_ == world_.get() && fluid_boundary_block_ > 0 &&
         fluid_boundary_masks_.size() == static_cast<std::size_t>((width / 64) * (height / 64)) &&
         fluid_boundary_interest_.size() == fluid_boundary_masks_.size();
     // OR of the interest bits of the tiles a particle's probes can reach.
@@ -171,10 +221,29 @@ Dictionary CyberNativeCellWorld::apply_salva_coupling(const PackedVector2Array& 
         const auto y1 = std::clamp<std::int64_t>(static_cast<std::int64_t>(std::floor(point.y + distance)), 0, height - 1) / 64;
         std::uint8_t bits = 0U;
         for (auto ty = y0; ty <= y1; ++ty)
-            for (auto tx = x0; tx <= x1; ++tx) bits |= fluid_boundary_interest_[static_cast<std::size_t>(ty * (width / 64) + tx)];
+            for (auto tx = x0; tx <= x1; ++tx) {
+                const auto index = static_cast<std::size_t>(ty * (width / 64) + tx);
+                // Awake/unsettled tiles can have newly arrived materials that
+                // were not present in their bounded previous scan.
+                if (!fluid_boundary_settled_[index] || world_->chunk_awake_at(tx * 64 + 32, ty * 64 + 32)) return 3U;
+                bits |= fluid_boundary_interest_[index];
+            }
         return bits;
     };
     std::int64_t skipped = 0;
+    PackedInt32Array water_contacts, oil_contacts, thermal_contacts;
+    const auto contact = [](PackedInt32Array& out, std::int64_t x, std::int64_t y, cybersand::Material material) {
+        constexpr int limit = 64 * 3;
+        if (out.size() >= limit) return;
+        for (int i = 0; i < out.size(); i += 3)
+            if (out[i] == x && out[i + 1] == y && out[i + 2] == static_cast<int>(material)) return;
+        out.push_back(static_cast<std::int32_t>(x));
+        out.push_back(static_cast<std::int32_t>(y));
+        out.push_back(static_cast<std::int32_t>(material));
+    };
+    const auto valid_point = [width,height](Vector2 point) {
+        return point.is_finite() && point.x >= 0 && point.y >= 0 && point.x < width && point.y < height;
+    };
     const auto solid_block = [this, have_mask, width](std::int64_t x, std::int64_t y) {
         if (!have_mask) return true;
         const auto tile = static_cast<std::size_t>((y / 64) * (width / 64) + x / 64);
@@ -184,7 +253,7 @@ Dictionary CyberNativeCellWorld::apply_salva_coupling(const PackedVector2Array& 
     };
     for (int index = 0; index < water_points.size(); ++index) {
         const Vector2 point = water_points[index];
-        if (!point.is_finite()) continue;
+        if (!valid_point(point)) continue;
         const auto interest = interest_near(point, sand_reach + 1.0);
         if (interest == 0U) { ++skipped; continue; }
         bool removed = false;
@@ -214,12 +283,14 @@ Dictionary CyberNativeCellWorld::apply_salva_coupling(const PackedVector2Array& 
             } else if (material == cybersand::Material::Sand) {
                 if (wet && budget.wet > 0 && soak(x, y)) { --budget.wet; ++wetted; }
             } else if (material == cybersand::Material::Water) {
+                contact(water_contacts, x, y, material);
                 if (absorb && budget.absorb > 0 && !settled_at(x, y)) {
                     world_->set(x, y, cybersand::Material::Empty);
                     ++absorbed_water[bucket_key(x, y)];
                     --budget.absorb; ++absorbed_cells;
                 }
             } else if (material == cybersand::Material::Lava) {
+                contact(thermal_contacts, x, y, material);
                 // One particle (about (2r)^2 cells of Water) quenches every
                 // Lava cell it touches, then boils away.
                 if (lava && budget.lava > 0) {
@@ -232,6 +303,7 @@ Dictionary CyberNativeCellWorld::apply_salva_coupling(const PackedVector2Array& 
                     --budget.lava; ++lava_cells;
                 }
             } else if (material == cybersand::Material::Fire) {
+                contact(thermal_contacts, x, y, material);
                 if (fire && budget.fire > 0) { world_->set(x, y, cybersand::Material::Steam); --budget.fire; ++fires; }
             }
         }
@@ -278,16 +350,24 @@ Dictionary CyberNativeCellWorld::apply_salva_coupling(const PackedVector2Array& 
             const auto tx = fx + static_cast<std::int64_t>(std::llround(ax));
             const auto ty = fy + static_cast<std::int64_t>(std::llround(ay));
             if (!inside(tx, ty) || world_->get(tx, ty) != cybersand::Material::Empty) continue;
-            world_->set(fx, fy, cybersand::Material::Empty);
-            if (!world_->set_cell_state(tx, ty, front, front == cybersand::Material::Sand ? state : 0U, 0U))
+            // Commit the destination first and verify material identity.
+            // A failed destination must leave the original Sand untouched.
+            const auto b = world_->stored_state_b(fx, fy);
+            if (!world_->set_cell_state(tx, ty, front, front == cybersand::Material::Sand ? state : 0U,
+                    front == cybersand::Material::Sand ? b : 0U))
                 world_->set(tx, ty, front);
+            if (world_->get(tx, ty) != front) continue;
+            world_->set(fx, fy, cybersand::Material::Empty);
+            if (world_->stored_material(fx, fy) != cybersand::Material::Empty)
+                throw std::runtime_error("Salva granular source retirement ambiguous");
+            if (front == cybersand::Material::Sand && state != 0U) mark_wet(tx, ty);
             --budget.erode; ++eroded;
             moved = true;
         }
     }
     for (int index = 0; index < oil_points.size(); ++index) {
         const Vector2 point = oil_points[index];
-        if (!point.is_finite()) continue;
+        if (!valid_point(point)) continue;
         for (const auto& offset : kSalvaProbe) {
             const double length = (offset[0] != 0 && offset[1] != 0) ? 0.7071 : 1.0;
             const auto x = static_cast<std::int64_t>(std::floor(point.x + offset[0] * length * reach));
@@ -295,12 +375,15 @@ Dictionary CyberNativeCellWorld::apply_salva_coupling(const PackedVector2Array& 
             if (!inside(x, y)) continue;
             const auto material = world_->get(x, y);
             if (material == cybersand::Material::Oil) {
+                contact(oil_contacts, x, y, material);
                 if (absorb && budget.absorb > 0) {
                     world_->set(x, y, cybersand::Material::Empty);
                     ++absorbed_oil[bucket_key(x, y)];
                     --budget.absorb; ++absorbed_cells;
                 }
-            } else if ((material == cybersand::Material::Fire || material == cybersand::Material::Lava) && ignite && budget.ignite > 0) {
+            } else if (material == cybersand::Material::Fire || material == cybersand::Material::Lava) {
+                contact(thermal_contacts, x, y, material);
+                if (!ignite || budget.ignite <= 0) continue;
                 deposit(static_cast<std::int64_t>(point.x), static_cast<std::int64_t>(point.y), cybersand::Material::Oil, ignite_cells);
                 deposit(static_cast<std::int64_t>(point.x), static_cast<std::int64_t>(point.y) - 2, cybersand::Material::Fire, 2);
                 ignited.push_back(point);
@@ -354,6 +437,12 @@ Dictionary CyberNativeCellWorld::apply_salva_coupling(const PackedVector2Array& 
     result["dried"] = dried;
     for (const auto stage : salva_wet_tile_stage_) wet_tiles += stage != 0U ? 1 : 0;
     result["wet_queue"] = wet_tiles;
+    result["wet_recovery_tiles"] = static_cast<std::int64_t>(salva_wet_recovery_remaining_);
+    result["water_contacts"] = water_contacts;
+    result["oil_contacts"] = oil_contacts;
+    result["thermal_contacts"] = thermal_contacts;
+    result["ok"] = true;
+    result["code"] = "conservative_contact_observed";
     result["eroded"] = eroded;
     result["erode_fast"] = erode_fast;
     result["erode_front"] = erode_front;

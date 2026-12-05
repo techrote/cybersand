@@ -393,6 +393,8 @@ private:
     std::vector<std::uint64_t> salva_wet_tile_tick_;
     std::vector<std::uint8_t> salva_wet_tile_stage_;
     std::size_t salva_wet_cursor_ = 0;
+    std::size_t salva_wet_recovery_cursor_ = 0, salva_wet_recovery_remaining_ = 0;
+    std::uint64_t salva_wet_generation_ = UINT64_MAX;
     mutable std::uint64_t fluid_boundary_hard_revision_ = UINT64_MAX, fluid_boundary_skipped_tiles_ = 0;
     mutable const cybersand::World* fluid_boundary_world_ = nullptr;
     mutable Vector2i fluid_boundary_extent_{};

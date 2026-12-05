@@ -1482,6 +1482,9 @@ var _snapshot_fluid_boundary_identity: Dictionary = {}
 # Salva cell coupling (2026-12-05): the host posts the latest particle
 # observation; the worker applies it to the World once, between ticks.
 var _salva_coupling_input: Dictionary = {} # Under _mutex.
+var _salva_coupling_next_ticket := 0 # Under _mutex.
+var _salva_coupling_active_ticket := 0 # Held until explicit receipt acknowledgement.
+var _salva_coupling_receipt: Dictionary = {} # Under _mutex.
 var _salva_coupling_serial: int = 0
 var _snapshot_salva_coupling: Dictionary = {}
 var _last_hard_surface_snapshot_usec: int = -HARD_SURFACE_SNAPSHOT_INTERVAL_USEC
@@ -2597,12 +2600,46 @@ func set_fluid_boundary(block: int, tile_budget: int = 64, trim_tops: bool = tru
 	return request
 
 
-# Replaces any unconsumed input: only the newest observation matters.
-func post_salva_coupling(input: Dictionary) -> void:
+# Single-flight mutation/observation: no input or receipt can be overwritten.
+func post_salva_coupling(input: Dictionary) -> int:
 	_mutex.lock()
+	if _salva_coupling_active_ticket != 0 or int(input.get("generation",-1)) != _world_generation:
+		_mutex.unlock()
+		return 0
+	_salva_coupling_next_ticket += 1
+	_salva_coupling_active_ticket = _salva_coupling_next_ticket
 	_salva_coupling_input = input.duplicate()
 	_salva_coupling_input["boundary_request"] = _fluid_boundary_request
+	_salva_coupling_input["ticket"] = _salva_coupling_active_ticket
+	var ticket: int = _salva_coupling_active_ticket
 	_mutex.unlock()
+	return ticket
+
+func poll_salva_coupling(ticket: int) -> Dictionary:
+	_mutex.lock()
+	var receipt: Dictionary = _salva_coupling_receipt.duplicate() if ticket > 0 and ticket == _salva_coupling_active_ticket else {}
+	_mutex.unlock()
+	return receipt
+
+func acknowledge_salva_coupling(ticket: int) -> bool:
+	_mutex.lock()
+	var accepted: bool = ticket > 0 and ticket == _salva_coupling_active_ticket and int(_salva_coupling_receipt.get("ticket",-1)) == ticket
+	if accepted:
+		_salva_coupling_receipt = {}
+		_salva_coupling_active_ticket = 0
+	_mutex.unlock()
+	return accepted
+
+# Only a not-yet-taken observation can be cancelled. Once executing, retain
+# its receipt until the main-thread owner has read it.
+func cancel_queued_salva_coupling(ticket: int) -> bool:
+	_mutex.lock()
+	var accepted: bool = ticket > 0 and ticket == _salva_coupling_active_ticket and int(_salva_coupling_input.get("ticket",-1)) == ticket
+	if accepted:
+		_salva_coupling_input = {}
+		_salva_coupling_active_ticket = 0
+	_mutex.unlock()
+	return accepted
 
 
 func set_engine_lab_ack_gated_publication(enabled: bool) -> void:
@@ -4725,15 +4762,24 @@ func _publish_snapshot(
 	_salva_coupling_input = {}
 	var current_boundary_request: int = _fluid_boundary_request
 	_mutex.unlock()
-	if not coupling.is_empty() and fluid_block != 1 and current_boundary_request == fluid_request \
-			and int(coupling.get("boundary_request",-1)) == fluid_request \
-			and int(coupling.get("generation",-1)) == _world_generation and _world.has_method(&"apply_salva_coupling"):
-		var coupled: Dictionary = _world.apply_salva_coupling(coupling.water_points, coupling.water_velocities,
-			coupling.oil_points, coupling.oil_velocities, float(coupling.radius), coupling.params)
+	if not coupling.is_empty():
+		var coupled: Dictionary = {"ok":false,"code":"stale_or_unavailable_contact_observation"}
+		if current_boundary_request == fluid_request and int(coupling.get("boundary_request",-1)) == fluid_request \
+				and int(coupling.get("generation",-1)) == _world_generation and _world.has_method(&"apply_salva_coupling"):
+			var params: Dictionary = coupling.params.duplicate()
+			params["boundary_mode"] = fluid_block
+			coupled = _world.apply_salva_coupling(coupling.water_points, coupling.water_velocities,
+				coupling.oil_points, coupling.oil_velocities, float(coupling.radius), params)
 		_salva_coupling_serial += 1
 		coupled["serial"] = _salva_coupling_serial
-		coupled["generation"] = int(coupling.get("generation", -1))
+		coupled["generation"] = int(coupling.get("generation",-1))
+		coupled["ticket"] = int(coupling.get("ticket",-1))
+		coupled["boundary_request"] = int(coupling.get("boundary_request",-1))
+		coupled["observation_step"] = int(coupling.get("observation_step",-1))
 		_snapshot_salva_coupling = coupled
+		_mutex.lock()
+		_salva_coupling_receipt = coupled
+		_mutex.unlock()
 	var current_hard_surface_revision: int = int(_world.hard_surface_revision)
 	var copy_time_ms: float = float(Time.get_ticks_usec() - copy_start_usec) / 1000.0
 	var publication_start_usec: int = Time.get_ticks_usec()
