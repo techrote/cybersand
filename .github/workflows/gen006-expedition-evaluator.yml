@@ -1,0 +1,127 @@
+name: GEN-006 frozen Windows expedition evaluator
+on:
+  push:
+    branches: [renaissance/gen006-world-continuity-002]
+    paths:
+      - '.github/workflows/gen006-expedition-evaluator.yml'
+      - 'tools/package_gen006_expedition.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: gen006-expedition-evaluator-${{ github.run_id }}
+  cancel-in-progress: false
+jobs:
+  windows-package:
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/renaissance/gen006-world-continuity-002'
+    name: Package frozen qualified application and execute independently extracted evaluator
+    runs-on: windows-2022
+    timeout-minutes: 85
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONUTF8: '1'
+      GODOT_SILENCE_ROOT_WARNING: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 834509863af23932122d92759373822024c30ca2
+          path: frozen-baseline
+          lfs: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Record source and resource identity
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force build/expedition-delivery | Out-Null
+          Get-Date -AsUTC -Format o | Out-File build/expedition-delivery/resources-start.txt
+          Get-Volume | Select-Object DriveLetter,FileSystem,Size,SizeRemaining | Out-File -Append build/expedition-delivery/resources-start.txt
+          Get-CimInstance Win32_OperatingSystem | Select-Object TotalVisibleMemorySize,FreePhysicalMemory | Out-File -Append build/expedition-delivery/resources-start.txt
+          Get-CimInstance Win32_Processor | Select-Object Name,NumberOfLogicalProcessors | Out-File -Append build/expedition-delivery/resources-start.txt
+          git -C frozen-baseline rev-parse HEAD
+      - name: Download original passing Windows evidence
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: gen006-expedition-windows-47543238485-1
+          run-id: 47543238485
+          github-token: ${{ github.token }}
+          path: build/frozen-qualification
+      - name: Materialize exact native, Rapier and reciprocal runtime
+        working-directory: frozen-baseline
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tools/ci/materialize_lfs.py --expected-source 834509863af23932122d92759373822024c30ca2 --include godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll --include godot/tools/gentek_reciprocal.exe --output ../build/expedition-delivery/lfs.json
+      - name: Verify frozen application native inputs and engine, stage portable dependencies
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $root = Get-Location
+          $archive = Join-Path $env:RUNNER_TEMP 'godot-expedition.zip'
+          curl.exe --fail --location --retry 3 --connect-timeout 60 --max-time 600 --output $archive 'https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip'
+          if ($LASTEXITCODE -ne 0) { throw 'Godot download failed' }
+          $deps = Join-Path $env:RUNNER_TEMP 'gen006-expedition-dependencies'
+          $receipt = Join-Path $root 'build/expedition-delivery/runtime-reuse.json'
+          $deliveryCommit = $env:GITHUB_SHA
+          $env:GITHUB_SHA = '834509863af23932122d92759373822024c30ca2'
+          python frozen-baseline/tools/ci/run_gen006_expedition_ci.py --archive $archive --engine-dir $deps --receipt $receipt
+          if ($LASTEXITCODE -ne 0) { throw 'Frozen runtime verification failed' }
+          $env:GITHUB_SHA = $deliveryCommit
+          Invoke-WebRequest 'https://raw.githubusercontent.com/godotengine/godot/5b4e0cb0f/LICENSE.txt' -OutFile "$deps/Godot-LICENSE.txt"
+          Invoke-WebRequest 'https://raw.githubusercontent.com/godotengine/godot/5b4e0cb0f/COPYRIGHT.txt' -OutFile "$deps/Godot-COPYRIGHT.txt"
+          $runtimeLicense = "$deps/Microsoft-Visual-C-Runtime-LICENSE.docx"
+          $developerLicense = "$deps/Microsoft-Visual-Studio-2022-LICENSE.docx"
+          Invoke-WebRequest 'https://visualstudio.microsoft.com/wp-content/uploads/2021/09/Visual-C-Runtime-2015-2022-License-1.docx' -OutFile $runtimeLicense
+          Invoke-WebRequest 'https://visualstudio.microsoft.com/wp-content/uploads/2021/11/Visual-Studio-2022-Enterprise-Professional-License-EN.docx' -OutFile $developerLicense
+          $vc = Join-Path $env:RUNNER_TEMP 'gen006-expedition-vc'
+          ./frozen-baseline/tools/ci/stage_windows_vc_runtime.ps1 -Output $vc -License $runtimeLicense -DeveloperLicense $developerLicense
+          Copy-Item "$vc/vcruntime140.dll","$vc/vc-runtime-provenance.json" $deps
+      - name: Build frozen source-bound portable ZIP
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          python tools/package_gen006_expedition.py build --baseline frozen-baseline --dependencies (Join-Path $env:RUNNER_TEMP 'gen006-expedition-dependencies') --evidence build/frozen-qualification/gen006-expedition-windows --runtime-receipt build/expedition-delivery/runtime-reuse.json --output (Join-Path $env:RUNNER_TEMP 'gen006-expedition-owner') --archive build/expedition-delivery/CyberSand-Expedition-83450986-Windows.zip
+          if ($LASTEXITCODE -ne 0) { throw 'Evaluator packaging failed' }
+      - name: Independently extract to relocated directory and execute real packaged writer/reopener
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $unpacked = Join-Path $env:RUNNER_TEMP 'GEN006 Expedition Extracted With Spaces'
+          Expand-Archive build/expedition-delivery/CyberSand-Expedition-83450986-Windows.zip $unpacked
+          python tools/package_gen006_expedition.py verify $unpacked
+          if ($LASTEXITCODE -ne 0) { throw 'Extracted payload verification failed' }
+          & powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$unpacked/Run Expedition Smoke.ps1" 2>&1 | Tee-Object -FilePath build/expedition-delivery/packaged-smoke.log
+          if ($LASTEXITCODE -ne 0) { throw 'Actual extracted graphical expedition smoke failed' }
+          python tools/package_gen006_expedition.py verify $unpacked
+          if ($LASTEXITCODE -ne 0) { throw 'Original package bytes changed during execution' }
+      - name: Retain package only after extracted qualification succeeds
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: gen006-frozen-expedition-owner-windows-${{ github.run_id }}
+          path: build/expedition-delivery/CyberSand-Expedition-83450986-Windows.zip
+          if-no-files-found: error
+          retention-days: 90
+      - name: Record final resources and extract smoke evidence
+        if: always()
+        shell: pwsh
+        run: |
+          Get-Date -AsUTC -Format o | Out-File build/expedition-delivery/resources-end.txt
+          Get-Volume | Select-Object DriveLetter,FileSystem,Size,SizeRemaining | Out-File -Append build/expedition-delivery/resources-end.txt
+          Get-CimInstance Win32_OperatingSystem | Select-Object TotalVisibleMemorySize,FreePhysicalMemory | Out-File -Append build/expedition-delivery/resources-end.txt
+          $smoke = Join-Path $env:RUNNER_TEMP 'GEN006 Expedition Extracted With Spaces/smoke'
+          if (Test-Path $smoke) { Copy-Item $smoke build/expedition-delivery/packaged-smoke -Recurse }
+      - name: Retain original diagnostics including refusals
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: gen006-frozen-expedition-delivery-evidence-${{ github.run_id }}
+          path: |
+            build/expedition-delivery/
+            !build/expedition-delivery/CyberSand-Expedition-83450986-Windows.zip
+          if-no-files-found: warn
+          retention-days: 90
