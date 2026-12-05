@@ -160,12 +160,15 @@ their shared pending predicates, without a separate phase list.
 
 The private synchronization frame never serves public material or presentation
 reads. Those calls obtain fresh full native snapshots and regenerate carriers
-when material revisions change. The M5_SYNC_SNAPSHOT_RESULT witness compares
+when material revisions change. The retained _find_material lookup also upgrades
+an abbreviated private frame before returning a complete row to existing
+authoring, transition-policy and independent-evidence consumers. The
+M5_SYNC_SNAPSHOT_RESULT witness compares
 eighteen actual projections, mutates their returned nested values, and observes
 fresh public reads. It includes actual Wood ignition without a geometry change,
 an actual occupied-cell debit with geometry installation pending, and six
 forced-full custody frontiers through a four-atom native prefix. Its independent
-reader checks exact projection and subsequent public values and rejects fourteen
+reader checks exact projection and subsequent public values and rejects fifteen
 altered-evidence controls. Eighteen actual off-owner requests refuse through the
 existing native owner fence before inspection of mutable pending state. Existing
 owner, chemistry, cancellation and lifecycle

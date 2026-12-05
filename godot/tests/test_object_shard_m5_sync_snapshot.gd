@@ -52,6 +52,10 @@ func projection(value: Dictionary, label: String, forced_full: bool = false) -> 
 	var observation: Dictionary = value.owner.observe()
 	var counts: int = census(value.owner)
 	var actual: Dictionary = value.world.object_shard_snapshot(false, false)
+	check(value.owner._read_material_frame(false), label + ": actual private synchronization read")
+	var lookup: Dictionary = value.owner._find_material(int(full.shards[0].id)) if not full.shards.is_empty() else value.owner._find_material(-1)
+	check(lookup == (full.shards[0] if not full.shards.is_empty() else {}),
+		label + ": retained authoring/policy lookup restores the complete current native row")
 	var expected: Dictionary = full if forced_full else expected_projection(full)
 	check(stable_fields(actual) == stable_fields(expected), label + ": exact current native projection")
 	check(actual.has("evidence_scope") != forced_full, label + ": complete custody overrides projection")
@@ -79,6 +83,7 @@ func projection(value: Dictionary, label: String, forced_full: bool = false) -> 
 	records.append({"kind":"projection", "label":label, "forced_full":forced_full,
 		"full_before":before, "returned":returned, "full_after":plain(stable_fields(after)),
 		"foreign_started":started == OK, "foreign_result":foreign_result,
+		"complete_lookup":plain(lookup),
 		"tick":tick, "tick_after":value.world.get_tick_index(), "step":step,
 		"step_after":value.owner.manual_step_count(), "world_hash":world_hash,
 		"world_hash_after":str(value.world.get_physical_state_hash()), "census":counts,

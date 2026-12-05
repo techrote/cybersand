@@ -65,6 +65,8 @@ def reduce_report(report):
                 require(len(shard[field]) == area * multiplier, "Incomplete actual material carrier extent")
         expected = before if label in FULL else project(before)
         require(actual == expected, "Bounded export differs from exact current full projection")
+        require(row.get("complete_lookup") == (before["shards"][0] if before["shards"] else {}),
+                "Retained authoring/policy lookup returned an incomplete or stale source")
         require(all(row[field] == row[field + "_after"] for field in
                     ("tick", "step", "world_hash", "census")),
                 "Observation consumed authority time, changed material or native World")
@@ -129,6 +131,7 @@ def adverse_controls(report):
     changed("changed_terrain", lambda value: row(value, "mixed:initial")["returned"]["terrain_chunks"].pop())
     changed("changed_identity", lambda value: row(value, "mixed:initial")["returned"]["shards"][0].__setitem__("body_generation", -1))
     changed("changed_geometry", lambda value: row(value, "mixed:initial")["returned"]["shards"][0]["rectangles"].pop())
+    changed("bounded_source_lookup", lambda value: row(value, "mixed:initial")["complete_lookup"].pop("materials"))
     changed("partial_credit_omitted", lambda value: row(value, "native-partial-credit").__setitem__("forced_full", False))
     payload_cell = next(r for r in report["records"] if r.get("kind") == "changed-payload")["cell"]
     geometry_cell = next(r for r in report["records"] if r.get("kind") == "changed-geometry")["cell"]

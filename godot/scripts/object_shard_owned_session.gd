@@ -262,6 +262,12 @@ func _native_segment_payload(observation: Dictionary) -> Dictionary:
 
 
 func _find_material(id: int) -> Dictionary:
+	# Authoring, transition policies and independent evidence callers already
+	# consume complete rows here. Upgrade a private bounded synchronization
+	# frame from current native authority before satisfying that contract.
+	if (_material_frame.get("evidence_scope", "") == "synchronization"
+		and not _read_material_frame()):
+		return {}
 	for shard: Dictionary in _material_frame.get("shards",[]):
 		if int(shard.id) == id:
 			return shard
