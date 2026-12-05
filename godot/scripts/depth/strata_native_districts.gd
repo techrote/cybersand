@@ -2,7 +2,8 @@ extends RefCounted
 
 ## Finite hierarchical composition of the existing schema-4 GEN-007 samplers.
 ## Each macro district is a detached native recipe, never another live World.
-## Original eleven worldgen recipes and native binary inputs remain untouched.
+## Original eleven worldgen recipes remain untouched. The experimental native
+## hierarchy is explicit opt-in and requires a matching source-built runtime.
 const Base = preload("res://scripts/depth/strata_worldgen_scenes.gd")
 const Recipes = preload("res://scripts/depth/strata_showcase_scenes.gd")
 const Project = preload("res://scripts/architectural_generator_project.gd")
@@ -56,7 +57,7 @@ static func defaults(id: String) -> Dictionary:
 	var spec := _spec(id)
 	if spec.is_empty(): return {}
 	return {"seed":spec[2], "extent":1, "density":2, "spacing":1,
-		"variation":true, "palette":"family", "depth_detail":true}
+		"variation":true, "palette":"family", "depth_detail":true, "native_sampler":false}
 
 static func metadata(id: String) -> Dictionary:
 	var spec := _spec(id)
@@ -68,8 +69,9 @@ static func _integer(value: Variant, lo: int, hi: int) -> bool:
 	return Setup._integer(value,lo,hi)
 
 static func validate_options(options: Variant) -> String:
-	if not options is Dictionary or not options.has_all(["seed","extent","density","spacing","variation","palette","depth_detail"]) or options.size() != 7:
-		return "District controls require exactly seven explicit fields."
+	if not options is Dictionary or not options.has_all(["seed","extent","density","spacing","variation","palette","depth_detail"]) or options.size() not in [7,8] or (options.size()==8 and not options.has("native_sampler")):
+		return "District controls require seven base fields and optional explicit native sampler."
+	if not options.get("native_sampler",false) is bool: return "Native sampler selection must be boolean."
 	if not _integer(options.seed,0,2147483647): return "Seed must be an exact integer from 0 to 2147483647."
 	if not _integer(options.extent,0,2): return "Only 1536 × 1024, 2048 × 1536 and 2048 × 2048 are admitted. Larger layered extents require a separate memory/ownership contract."
 	if not _integer(options.density,1,3) or not _integer(options.spacing,0,2):
@@ -80,6 +82,7 @@ static func validate_options(options: Variant) -> String:
 
 static func _normal(options: Dictionary) -> Dictionary:
 	var result := options.duplicate(true)
+	result.native_sampler = options.get("native_sampler",false)
 	for key: String in ["seed","extent","density","spacing"]: result[key] = int(result[key])
 	return result
 
@@ -118,10 +121,12 @@ static func plan(id: String, raw_options: Dictionary) -> Dictionary:
 		var yy := ground-side-96+jitter
 		regions.append(_region(slot,plane,xs[slot],yy,side,pair,
 			Base._lane(options.seed,slot,83,2147483647)))
-	if options.density == 3:
-		# Additional upper districts, separated by a 32-cell transfer gallery.
-		# Compact 1024-high maps leave the upper band unoccupied if needed.
-		for slot: int in [0,1,2]:
+	if options.density == 3 or (options.native_sampler and options.density == 2):
+		# Opt-in hierarchy uses the spare preparation budget for an upper tier.
+		# Accepted GEN-007 pair compositions retain their original placement.
+		var upper_slots: Array[int] = [0,2]
+		if options.density == 3: upper_slots.insert(1,1)
+		for slot: int in upper_slots:
 			var yy := ground-side-96-256-32
 			if yy < 24: continue
 			var pair: Array = spec[4][(slot+1)%3]
@@ -131,6 +136,11 @@ static func plan(id: String, raw_options: Dictionary) -> Dictionary:
 	var chunks := 0
 	var prior: Array = []
 	for region: Dictionary in regions:
+		var family_index := ids().find(id)
+		region.native_family = [0,3,2,1,4,5][family_index]
+		# Upper tiers use complementary structural programmes, not copies.
+		if options.native_sampler and int(region.slot) >= 3:
+			region.native_family = [1,0,4,3,1,2][family_index]
 		var box := Rect2i(region.origin[0],region.origin[1],region.side,region.side)
 		if not Rect2i(1,1,w-2,h-2).encloses(box):
 			return {"error":"Native district exceeds its protected canvas."}
@@ -145,7 +155,30 @@ static func plan(id: String, raw_options: Dictionary) -> Dictionary:
 	return {"id":id,"options":options,"extent":extent,"ground":ground,
 		"regions":regions,"native_cells":total,"native_chunks":chunks}
 
+static func native_sampler_available() -> bool:
+	if not ClassDB.class_exists(&"CyberWorldGenerator"): return false
+	var generator: Variant = ClassDB.instantiate(&"CyberWorldGenerator")
+	var catalogue: Dictionary = generator.get_catalogue()
+	for module: Dictionary in catalogue.get("modules",[]):
+		if module.get("id")=="strata_district" and module.get("version")==1 and module.get("minimum_recipe_schema")==4: return true
+	return false
+
 static func _compile_region(region: Dictionary, options: Dictionary) -> Dictionary:
+	if options.get("native_sampler",false):
+		if not native_sampler_available(): return {"error":"Experimental strata_district v1 unavailable; a source-matched native build is required."}
+		var side: int = region.side
+		var bay: int = [32,64,128][int(options.spacing)]
+		var family: int = region.native_family
+		var palette: String = options.palette
+		if palette=="family": palette=["steel","stone","steel","basalt","stone","steel"][family]
+		var colours: Array = {"steel":[62,66,121],"stone":[98,111,120],"basalt":[100,101,123]}[palette]
+		var parameters := {"family":family,"bay_width":bay,"floor_height":bay,"wall":3,
+			"density":options.density,"variation":1 if options.variation else 0,
+			"wall_material":colours[0],"floor_material":colours[1],"window_material":colours[2]}
+		return {"ok":true,"recipe":{"schema":4,"seed":region.seed,"chunk_size":128,"candidate":"strata",
+			"architecture":{"version":1,"automatic_tunnels":false,"automatic_doors":false,"door_width":0},
+			"parameters":{"surface_y":-100},"modules":[{"id":"native-hierarchy","module":"strata_district",
+				"version":1,"bounds":[0,0,side,side],"parameters":parameters}]}}
 	var project := Project.default_project()
 	project.seed = int(region.seed)
 	project.extent = [int(region.side),int(region.side)]
@@ -217,6 +250,21 @@ static func _rectangles(cells: PackedByteArray, side: int, origin: Vector2i, bud
 	if rows.is_empty(): return {"error":"Native district returned no visible material."}
 	return {"rows":rows}
 
+# Bounded row-major assembly; native chunk ordering and bytes are unchanged.
+static func _stitch_chunks(chunks: Array[PackedByteArray], side: int) -> PackedByteArray:
+	if side < 128 or side > 512 or side % 128 != 0: return PackedByteArray()
+	var count := side / 128
+	if chunks.size() != count * count: return PackedByteArray()
+	for chunk: PackedByteArray in chunks:
+		if chunk.size() != 16384: return PackedByteArray()
+	var cells := PackedByteArray()
+	for cy: int in count:
+		for yy: int in 128:
+			var offset := yy * 128
+			for cx: int in count:
+				cells.append_array(chunks[cy * count + cx].slice(offset,offset+128))
+	return cells
+
 static func _native_region(region: Dictionary, options: Dictionary, budget: int) -> Dictionary:
 	var compiled := _compile_region(region,options)
 	if compiled.has("error"): return compiled
@@ -228,8 +276,7 @@ static func _native_region(region: Dictionary, options: Dictionary, budget: int)
 	var configure_us := Time.get_ticks_usec()-began
 	var side: int = int(region.side)
 	var count: int = side/128
-	var cells := PackedByteArray()
-	cells.resize(side*side)
+	var chunks: Array[PackedByteArray] = []
 	var chunk_receipts: Array = []
 	var operations := 0
 	var native_us := 0
@@ -246,8 +293,11 @@ static func _native_region(region: Dictionary, options: Dictionary, budget: int)
 				return {"error":"Incomplete native GEN-007 chunk or receipt."}
 			chunk_receipts.append(str(packet.receipt_hash))
 			operations += int(packet.get("operations",0))
-			for yy: int in 128:
-				for xx: int in 128: cells[(cy*128+yy)*side+cx*128+xx] = chunk[yy*128+xx]
+			chunks.append(chunk)
+	var copy_start := Time.get_ticks_usec()
+	var cells := _stitch_chunks(chunks,side)
+	var chunk_copy_us := Time.get_ticks_usec()-copy_start
+	if cells.size() != side*side: return {"error":"Native chunk assembly refused incomplete rectangle."}
 	var raster_us := Time.get_ticks_usec()-began
 	began = Time.get_ticks_usec()
 	var origin := Vector2i(int(region.origin[0]),int(region.origin[1]))
@@ -256,11 +306,13 @@ static func _native_region(region: Dictionary, options: Dictionary, budget: int)
 	if packed.has("error"): return packed
 	var manifest := {"slot":region.slot,"plane":region.plane,"origin":region.origin.duplicate(),
 		"side":side,"styles":region.styles.duplicate(),"seed":region.seed,"recipe_hash":Store.recipe_hash(compiled.recipe),
+		"sampler":"strata_district-v1" if options.get("native_sampler",false) else "accepted-gen007-pairs",
 		"native_fingerprint":str(configured.get("fingerprint","")),"material_sha256":Store.digest(cells),
 		"chunk_receipts":chunk_receipts,"operations":operations,
 		"rectangles":packed.rows.size(),"ordered_rectangle_sha256":JSON.stringify(packed.rows).sha256_text()}
+	if options.native_sampler: manifest.native_family = int(region.native_family)
 	return {"rows":packed.rows,"manifest":manifest,"timing":{"configure_us":configure_us,
-		"native_execution_us":native_us,"raster_and_copy_us":raster_us,"rectangle_planning_us":coalesce_us}}
+		"native_execution_us":native_us,"chunk_copy_us":chunk_copy_us,"raster_and_copy_us":raster_us,"rectangle_planning_us":coalesce_us}}
 
 static func _build_play(id: String, planned: Dictionary, layers: Dictionary) -> void:
 	var o: Dictionary = planned.options
@@ -343,6 +395,22 @@ static func _build_play(id: String, planned: Dictionary, layers: Dictionary) -> 
 		if o.depth_detail:
 			for dx: int in range(20,side-20,64):
 				Base._r(e,x+dx,y+side-12,14,3,77 if rock==100 else 79)
+	# Static connective galleries link the upper native districts; they do not
+	# create Play collision. Preserve the legacy pair composition verbatim.
+	if o.native_sampler:
+		var upper: Array = []
+		for region: Dictionary in planned.regions:
+			if int(region.slot) >= 3: upper.append(region)
+		if upper.size() >= 2:
+			var first: Dictionary = upper.front()
+			var last: Dictionary = upper.back()
+			var gallery_x: int = int(first.origin[0])
+			var gallery_y: int = int(first.origin[1])+256+12
+			var gallery_w: int = int(last.origin[0])+256-gallery_x
+			Base._deck(s,gallery_x,gallery_y,gallery_w,face)
+			for x: int in range(gallery_x+24,gallery_x+gallery_w-24,96):
+				Base._r(s,x,gallery_y-28,5,28,62)
+				if o.depth_detail: Base._r(e,x,gallery_y-32,14,3,77)
 	if o.depth_detail:
 		for x: int in range(48,w-120,160):
 			var tall := 100+Base._lane(seed,x,95,180)

@@ -33,6 +33,9 @@ func run() -> void:
 	if id not in Gallery.ids() and id not in Districts.ids():
 		refuse("Unregistered scene "+id); return
 	var smoke := "--smoke" in args
+	var native := "--native-hierarchy" in args
+	if native and (id not in Districts.ids() or not Districts.native_sampler_available()):
+		refuse("Explicit source-built native hierarchy is unavailable for this scene."); return
 	set_meta("cybersand_feature","shared_workbench")
 	host = load("res://main.tscn").instantiate()
 	root.add_child(host)
@@ -42,7 +45,18 @@ func run() -> void:
 	if not await wait_for(idle,180000):
 		refuse("Ordinary Workbench bootstrap failed."); return
 	var strata: Node = wb.ensure_strata()
-	if not strata.load_demo(id):
+	if native:
+		var options := Districts.defaults(id)
+		options.native_sampler = true
+		var review: Dictionary = strata.preview_native_worldgen(id,options)
+		if review.has("error"):
+			refuse(str(review.error)); return
+		for region: Dictionary in review.manifest.regions:
+			if region.sampler != "strata_district-v1":
+				refuse("Wrong sampler in reviewed native proposal."); return
+		if not strata.commit_native_worldgen(str(review.token)):
+			refuse(str(wb.message)); return
+	elif not strata.load_demo(id):
 		refuse(str(wb.message)); return
 	if not await wait_for(func() -> bool: return idle() and strata.has_document() and host.physical_actor_session!=null,180000):
 		refuse("Four-plane scene admission failed: "+str(wb.message)); return
@@ -54,5 +68,5 @@ func run() -> void:
 	var image := root.get_texture().get_image()
 	if image==null or image.is_empty():
 		refuse("Actual framebuffer missing."); return
-	print("STRATA_DIRECT_LAUNCH_READY ",JSON.stringify({"id":id,"extent":meta.extent,"pixels":[image.get_width(),image.get_height()],"source":OS.get_environment("CYBERSAND_SOURCE_REVISION")}))
+	print("STRATA_DIRECT_LAUNCH_READY ",JSON.stringify({"id":id,"extent":meta.extent,"pixels":[image.get_width(),image.get_height()],"source":OS.get_environment("CYBERSAND_SOURCE_REVISION"),"native_sampler":native}))
 	if smoke: quit()

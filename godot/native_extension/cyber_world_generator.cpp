@@ -922,7 +922,7 @@ Dictionary CyberWorldGenerator::get_catalogue() const {
             module == "interlaced_viaduct" ||
             module == "rosework_gatehouse" ||
             module == "interlock_brutalism" ||
-            module == "suspended_arcology";
+            module == "suspended_arcology" || module == "strata_district";
         const bool has_v2 = module == "arcology" || module == "vault" ||
             module == "terraced" || module == "hex_hive" || module == "arcade";
         if (schema4_only) item["minimum_recipe_schema"] = gen::kArchitecturalSchemaVersion;
