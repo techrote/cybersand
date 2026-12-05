@@ -13,6 +13,7 @@ import copy
 import json
 import math
 from pathlib import Path
+import struct
 
 from canonical import digest_value, integer, require
 from reduce_engine import grid_integer, vector
@@ -29,6 +30,7 @@ SCENES = [
     ("acid-undercut", 3, 2, {1: 2465, 7: 99, 43: 99, 62: 99}, 0, "acid"),
     ("landslide-rubble", 8, 4, {1: 3890, 2: 10116, 43: 792}, 114, "granular"),
     ("impact-cascade", 12, 6, {1: 2768, 43: 2648}, 78, "dry"),
+    ("timber-workshop", 6, 2, {1: 2480, 7: 1959, 43: 140, 62: 70}, 0, "thermal"),
 ]
 
 
@@ -39,7 +41,7 @@ def census(values):
     return result
 
 
-def observe(row):
+def observe(row, catalogue_slots):
     tick = integer(row["tick"], "native frontier", 1, 1 << 40)
     integer(row["physics_step"], "selected frontier", 0, 1 << 40)
     # Godot exposes RefCounted ObjectIDs through signed Variant integers. Keep
@@ -52,6 +54,34 @@ def observe(row):
     require(-(1 << 63) <= native_id < (1 << 63) and native_id != 0 and space > 0,
             "Missing actual World/selected-space identity")
     total, native = census(row["counts"]), census(row["world_counts"])
+    scan = row["world_scan"]
+    require(scan["origin"] == [0,0] and scan["extent"] == [512,256] and scan["failed"] is False and
+            scan["completed_tick"] == scan["attempted_tick"] == tick and
+            len(scan["counts"]) == scan["catalogue_slots"] == catalogue_slots,
+            "Independent actual World scan is incomplete, failed or stale")
+    scanned = [integer(value, "stored World catalogue count", 0, 512*256) for value in scan["counts"]]
+    require(sum(scanned) == 512*256 and scanned[10] == 0, "Independent actual World scan omits cells or reuses reserved identity")
+    scanned[0] = 0
+    scanned.extend([0] * (256-len(scanned)))
+    resident = row["resident_scan"]
+    require(resident.get("ok") is True and resident["schema"] == "resident-material-census-v1" and
+            resident["outcome"] == "CompleteResidentMaterialCensus" and resident["tick"] == tick and
+            resident["maximum_cells"] == 2097152 and 0 < resident["scanned_cells"] <= resident["maximum_cells"] and
+            resident["scanned_cells"] == integer(resident["resident_chunks"], "actual resident chunks", 1, 128) * 128 * 128,
+            "Independent resident World census is incomplete, stale or outside its bounded scan")
+    stored, outside = census(resident["material_counts"]), census(resident["outside_viewport_counts"])
+    require(stored == native and [a+b for a, b in zip(scanned, outside)] == stored,
+            "Published native census does not close independent inside/outside resident material")
+    accounting = row["accounting"]
+    ledger = [0] * 256
+    for name, sign in (("setup_created", 1), ("authored_created", 1), ("authored_destroyed", -1),
+                       ("world_tick_delta", 1), ("created", 1), ("destroyed", -1), ("expired", -1), ("reset_disposed", -1)):
+        values = accounting[name]
+        require(isinstance(values, list) and len(values) == 256, "Incomplete actual native reaction/authoring ledger")
+        for material in range(1, 256):
+            value = integer(values[material], "actual accounting counter", -(1 << 40) if name == "world_tick_delta" else 0, 1 << 40)
+            ledger[material] += sign * value
+    require(ledger == total, "Complete actual material inventory does not close native reaction and authoring accounting")
     reconstructed = native.copy()
     bodies = {}
     for body in row["full"]:
@@ -83,12 +113,28 @@ def observe(row):
     require(reconstructed == total, "Native and exact coherent payloads do not close the complete census")
     require(len(bodies) == integer(row["full_count"], "actual full count", 0, 16), "Ordinary coherent capacity/count mismatch")
     physical = {}
+    raw_motion_differences = []
     for actual in row["physical"]:
         identity, resource = digest_value(actual["id"]), digest_value(actual["rid"])
         require(identity in bodies and identity not in physical and resource > 0 and
                 digest_value(actual["space"]) == space and actual.get("installed") is True,
                 "Actual coherent resource is missing, duplicate or in a foreign space")
         body = bodies[identity]
+        # The selected official Godot/"single-dim2" backend stores Vector2
+        # coordinates as binary32. A freshly composed native child origin can
+        # still be binary64 at this handoff. Require the exact prescribed storage
+        # encoding, not a fitted numerical tolerance or trajectory equivalence.
+        encoded_position = [struct.unpack("<f", struct.pack("<f", value))[0] for value in body["position"]]
+        require(vector(actual["position"], 2, "actual selected-backend position") == encoded_position
+                and actual["rotation"] == body["rotation"], "Actual selected-backend transform differs from the completed native publication")
+        vector(actual["linear_velocity"], 2, "actual selected-backend velocity")
+        require(math.isfinite(float(actual["rotation"])) and math.isfinite(float(actual["angular_velocity"])),
+                "Invalid actual selected-backend motion readback")
+        for native_key, actual_key in (("position", "position"), ("velocity", "linear_velocity"),
+                                       ("rotation", "rotation"), ("angular_velocity", "angular_velocity")):
+            if body[native_key] != actual[actual_key]:
+                raw_motion_differences.append({"body": str(identity), "field": native_key, "native": body[native_key],
+                                               "actual_backend": actual[actual_key], "raw_exact_comparison": "FAIL"})
         expected = {(i % body["width"], i // body["width"]) for i, role in enumerate(body["roles"]) if role == 1}
         covered = Counter()
         require(actual["shapes"] == len(actual["geometry"]) and 0 < actual["shapes"] <= 512,
@@ -112,7 +158,8 @@ def observe(row):
                     for i, material in enumerate(body["materials"]) if material == 3)
     require(quantity == integer(row["water_units"], "complete Water quantity", 0, 1 << 40), "Water quantity omitted coherent custody")
     return {"tick": tick, "counts": total, "bodies": bodies, "native": native,
-            "identity": (native_id, space), "water": quantity}
+            "identity": (native_id, space), "water": quantity, "raw_motion_differences": raw_motion_differences,
+            "outside_viewport_counts": outside}
 
 
 def native_cells(rows, material):
@@ -167,17 +214,29 @@ def reduce_report(report):
             report.get("ok") is True and report.get("failures") == [] and report.get("retired") is True,
             "Actual gallery execution failed or did not retire")
     require(report.get("canonical_405_matched_cases") == "NOT_RUN", "Gallery launders original trajectory qualification")
+    catalogue = report["native_catalogue"]
+    slots = integer(catalogue["allocated_slots"], "actual loaded catalogue allocation", 11, 256)
+    require(catalogue["schema_version"] == 1 and len(catalogue["materials"]) == slots and
+            [material["id"] for material in catalogue["materials"]] == list(range(slots)) and
+            catalogue["materials"][10]["valid"] is False, "Actual loaded material identities or reserved slot changed")
+    for material in (1,2,3,4,6,7,8,12,43,62):
+        require(catalogue["materials"][material]["valid"] is True, "An authored material is absent from the loaded catalogue")
+    def read_observation(value):
+        return observe(value, slots)
     rows = report["records"]
     expected_ids = ["M5-R2-gallery-" + s[0] + "-v1" for s in SCENES] + ["M5-R2-gallery-material-tools-v1"]
     require([row["case_id"] for row in rows] == expected_ids, "Incomplete or replaced registered gallery population")
     worlds = set()
     summaries = []
+    numerical_differences = []
     for row, (key, population, workers, authored, removed, environment) in zip(rows, SCENES):
         layout(row["layout"])
         require(row["key"] == key and row["expected_bodies"] == population and row["workers_requested"] == workers
                 and row["environment"] == environment and row["segments"] == 4 and row["continued"] is True,
                 "Registered scene/configuration/continuation changed")
-        initial, final = observe(row["initial"]), observe(row["final"])
+        initial, final = read_observation(row["initial"]), read_observation(row["final"])
+        for phase, observed in (("initial", initial), ("final", final)):
+            numerical_differences.extend({"scene": key, "phase": phase, **difference} for difference in observed["raw_motion_differences"])
         require(initial["identity"] not in worlds and initial["identity"] == final["identity"], "Gallery reused or replaced an active World")
         worlds.add(initial["identity"])
         expected = [authored.get(i, 0) for i in range(256)]
@@ -199,7 +258,7 @@ def reduce_report(report):
             require(queued.get("accepted") is True and queued["committed"] is False and
                     queued["queued_cells"] == removed, "Preparation falsely claims material commitment")
             expected[1] -= removed
-            observed = observe(row["after_support"])
+            observed = read_observation(row["after_support"])
             require(observed["identity"] == initial["identity"] and observed["tick"] == initial["tick"]
                     and observed["counts"] == expected, "Support action mutates other material or advances time")
             refusal = row["support_repeat_refusal"]
@@ -228,6 +287,50 @@ def reduce_report(report):
                     "Complete direct native Acid inventory missing")
             require(sum(integer(a["actual"]["state_a"], "Acid strength", 0, 255) for a in acid) == 765 - 24 * total_loss,
                     "Existing native Acid strength debit does not account for material dissolution")
+        elif environment == "thermal":
+            require(final["counts"][7] == 1956 and len(final["bodies"]) == 9 and
+                    row["final"]["accounting"]["destroyed"][7] - row["initial"]["accounting"]["destroyed"][7] == 3,
+                    "Actual thermal joints did not burn away and create continuing fragments")
+            require(row["final"]["accounting"]["authored_destroyed"] == row["initial"]["accounting"]["authored_destroyed"]
+                    and row["final"]["accounting"]["authored_created"] == row["initial"]["accounting"]["authored_created"],
+                    "Thermal failure substituted authored erasure or fresh material for combustion")
+            require(all(final["counts"][m] == initial["counts"][m] for m in (1, 43, 62)), "Thermal failure destroys inert loads or footings")
+            require(row["final"]["accounting"]["created"][6] > row["initial"]["accounting"]["created"][6],
+                    "Existing Wood emission produced no actual Fire")
+            phases = row["thermal_phases"]
+            require([phase["interval"] for phase in phases] == [16, 32, 64, 120], "Thermal continuing phases incomplete")
+            for phase in phases:
+                current = read_observation(phase["observation"])
+                numerical_differences.extend({"scene": key, "phase": phase["interval"], **difference}
+                                             for difference in current["raw_motion_differences"])
+                require(current["identity"] == initial["identity"] and current["tick"] == initial["tick"] + phase["interval"]
+                        and phase["observation"]["physics_step"] == row["initial"]["physics_step"] + phase["interval"] * 4,
+                        "Thermal phase replaced the World or skipped completed time")
+            require(current == final and phases[-1]["observation"]["physical"] == row["final"]["physical"],
+                    "Thermal final does not match its completed phase")
+            hot = row["hot_joint_inspections"]
+            require(len(hot) == 3 and len({h["source_id"] for h in hot}) == 3 and
+                    [h["world_cell"] for h in hot] == [[54,159],[198,159],[342,159]], "Missing independent authored hot joints")
+            for inspected in hot:
+                identity = digest_value(inspected["source_id"])
+                body, after = initial["bodies"][identity], final["bodies"][identity]
+                cell = integer(inspected["local_index"], "thermal joint index", 0, len(body["roles"]) - 1)
+                require(inspected["representation"] == "full" and inspected["owns_material"] is False and
+                        inspected["tick"] == initial["tick"] and inspected["native_instance_id"] == row["initial"]["native_instance_id"] and
+                        body["roles"][cell] == 1 and body["materials"][cell] == 7 and body["states_a"][cell] == 0 and
+                        body["states_b"][cell] == 16 and body["temperature"][cell] == 650,
+                        "Thermal joint bypasses actual retained native payload")
+                require(inspected["payload"]["state_b"] == 16 and inspected["payload"]["temperature"] == 650 and
+                        body["materials"].count(7) == 653 and after["materials"].count(7) == 544 and
+                        digest_value(after["geometry_revision"]) > digest_value(body["geometry_revision"]),
+                        "Thermal parent did not install changed exact structural geometry")
+            children = set(final["bodies"]) - set(initial["bodies"])
+            require(len(children) == 3 and all(final["bodies"][identity]["materials"].count(7) == 108 for identity in children),
+                    "Burned supports did not create all three material-preserving Wood platforms")
+            loads = [identity for identity, body in initial["bodies"].items() if body["materials"].count(7) == 0]
+            actual = {digest_value(body["id"]): body for body in row["final"]["physical"]}
+            require(len(loads) == 3 and all(final["bodies"][identity]["position"][1] > 162 and actual[identity]["position"][1] > 162
+                                          for identity in loads), "Supported loads did not physically fall below their authored upper shelf")
         else:
             for material in (1, 2, 7, 43, 62):
                 require(final["counts"][material] == expected[material], "Nonreactive material conservation changed")
@@ -251,6 +354,7 @@ def reduce_report(report):
         summaries.append({"scene": key, "initial_bodies": population, "final_bodies": len(final["bodies"]),
                           "native_intervals": intervals, "workers_configured": workers,
                           "workers_observed": observed_workers, "removed_native_support_cells": removed,
+                          "outside_viewport_material": {str(material): count for material, count in enumerate(final["outside_viewport_counts"]) if count},
                           "environment": environment, "status": "PASS"})
     tools = rows[-1]
     layout(tools["expanded_layout"], expanded=True)
@@ -275,7 +379,7 @@ def reduce_report(report):
                 payload["material_name"] == direct["actual"]["material_name"], "Native inspector misreports material state")
         require(census(inspection["before"]) == census(inspection["after"]) == authored_tools,
                 "Material inspection alters actual native/coherent inventory")
-    ignited, retained, continued = (observe(tools[k]) for k in ("ignited", "after_stateful_refusal", "thermal_after"))
+    ignited, retained, continued = (read_observation(tools[k]) for k in ("ignited", "after_stateful_refusal", "thermal_after"))
     require(ignited["identity"] == retained["identity"] == continued["identity"] and
             tools["stateful_transfer"].get("accepted") is False and tools["stateful_transfer"].get("ok") is False
             and ignited["counts"] == retained["counts"], "Unsupported thermal transfer loses material or replaces World")
@@ -311,6 +415,15 @@ def reduce_report(report):
     expected_compact[1], expected_compact[43] = 2048, 815
     require(census(compact["before"]) == census(compact["after"]) == expected_compact,
             "Compact inspection changes the complete material census")
+    refused_states = tools["authored_state_refusals"]
+    require([item["case"] for item in refused_states] == ["outside_part", "burn_overflow", "repeated_override"],
+            "Authored thermal state refusal population changed")
+    for item in refused_states:
+        require(item["receipt"].get("accepted") is False and item["receipt"]["reason"] == "invalid_authored_recipe"
+                and item["receipt"]["errors"] and census(item["before"]) == census(item["after"]) == expected_compact
+                and item["tick_before"] == item["tick_after"] == compact["observation"]["tick"]
+                and item["native_instance_id"] == compact["observation"]["native_instance_id"],
+                "Invalid authored state writes material, advances time or replaces the World")
     captures = report.get("captures", [])
     if captures:
         require([capture["case"] for capture in captures] == [scene[0] for scene in SCENES],
@@ -328,12 +441,25 @@ def reduce_report(report):
             layout(captured_layout)
     return {"schema": "cybersand.m5.gallery.independent-readback.v1", "ok": True,
             "engine": report["engine"], "platform": report["platform"], "scenes": summaries,
+            "native_catalogue_slots": slots,"catalogue_198_slot_semantic_coverage": "NOT_RUN",
             "authoring_and_stateful_refusal": "PASS", "actual_assertions": report["checks"],
             "captures": report.get("captures", []), "canonical_405_matched_cases": "NOT_RUN",
+            "raw_native_backend_differences": numerical_differences,
+            "raw_native_backend_comparison": "FAIL" if numerical_differences else "PASS",
+            "position_storage_check": "Exact selected binary32 encoding; no empirical epsilon",
+            "approximate_motion_equivalence": "INCONCLUSIVE",
+            "approximate_motion_criterion_admitted": False,
             "scope": "Bounded authored scene input, exact material/resource/clock readback and native environmental interaction"}
 
 
 def adverse(report):
+    def thermal_load_never_falls(changed):
+        row = changed["records"][8]
+        identity = next(body["id"] for body in row["initial"]["full"] if body["materials"].count(7) == 0)
+        for observed in (row["final"], row["thermal_phases"][-1]["observation"]):
+            for body in observed["full"] + observed["physical"]:
+                if str(body["id"]) == str(identity):
+                    body["position"] = [63, 148]
     mutations = {
         "missing_scene": lambda r: r["records"].pop(0),
         "failed_execution": lambda r: r.update(ok=False),
@@ -368,6 +494,21 @@ def adverse(report):
         "inspector_burning_state_lost": lambda r: r["records"][-1]["burning_inspection"]["payload"].update(state_b=0),
         "inspector_compact_generation_stale": lambda r: r["records"][-1]["compact_inspection"]["observation"].update(generation="9"),
         "inspector_compact_snapshot_alias": lambda r: r["records"][-1]["compact_inspection"]["stored_inspection"]["payload"].update(material=1),
+        "thermal_phase_missing": lambda r: r["records"][8]["thermal_phases"].pop(1),
+        "thermal_state_laundered": lambda r: r["records"][8]["initial"]["full"][0]["states_b"].__setitem__(
+            r["records"][8]["hot_joint_inspections"][0]["local_index"],0),
+        "thermal_load_never_falls": thermal_load_never_falls,
+        "thermal_fire_unattributed": lambda r: r["records"][8]["final"]["accounting"]["created"].__setitem__(6,0),
+        "reaction_ledger_incomplete": lambda r: r["records"][0]["final"]["accounting"]["world_tick_delta"].pop(),
+        "physical_pose_stale": lambda r: r["records"][0]["final"]["physical"][0].update(position=[0,0]),
+        "invalid_authored_state_admitted": lambda r: r["records"][-1]["authored_state_refusals"][0]["receipt"].update(accepted=True),
+        "native_scan_count_mismatch": lambda r: r["records"][0]["final"]["world_scan"]["counts"].__setitem__(43,1),
+        "native_scan_stale": lambda r: r["records"][0]["final"]["world_scan"].update(completed_tick=1),
+        "resident_scan_incomplete": lambda r: r["records"][0]["final"]["resident_scan"].update(ok=False),
+        "outside_native_material_mismatch": lambda r: r["records"][6]["final"]["resident_scan"]["outside_viewport_counts"].__setitem__(
+            2,r["records"][6]["final"]["resident_scan"]["outside_viewport_counts"][2]+1),
+        "catalogue_invented_capacity": lambda r: r["native_catalogue"].update(allocated_slots=r["native_catalogue"]["allocated_slots"]+1),
+        "reserved_identity_reassigned": lambda r: r["native_catalogue"]["materials"][10].update(valid=True),
     }
     if report.get("captures"):
         mutations.update({

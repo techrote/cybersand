@@ -130,7 +130,7 @@ def run(args, out, report):
     campaign.write(out / "independent-gallery.json", reduction)
     expected = [scene[0] for scene in SCENES]
     require([item["case"] for item in terminal.get("captures", [])] == expected,
-            "All eight registered rendered gallery captures are required in order")
+            "Every registered rendered gallery capture is required in order")
     actual = []
     for item in terminal["captures"]:
         path = Path(item["path"]).resolve()
@@ -160,7 +160,7 @@ def run(args, out, report):
         row["control_count"] = len(scene_layout["controls"])
         row.update(case=item["case"], display_observation=observed)
         actual.append(row)
-    require(len({item["sha256"] for item in actual}) == 8, "Different gallery scenes reuse identical rendered bytes")
+    require(len({item["sha256"] for item in actual}) == len(expected), "Different gallery scenes reuse identical rendered bytes")
     require({p.name for p in captures.iterdir()} == {item["file"] for item in actual},
             "Unregistered captures appeared in the evidence directory")
     require(campaign.source() == identity and campaign.digest(native) == report["native_runtime_sha256"] and
@@ -170,6 +170,10 @@ def run(args, out, report):
                   renderer=terminal["renderer"], rendering_driver=terminal["rendering_driver"],
                   independent_reduction_sha256=campaign.digest(out / "independent-gallery.json"),
                   actual_assertions=terminal["checks"], adverse_controls=len(reduction["adverse_controls"]),
+                  raw_native_backend_comparison=reduction["raw_native_backend_comparison"],
+                  raw_native_backend_difference_count=len(reduction["raw_native_backend_differences"]),
+                  approximate_motion_equivalence=reduction["approximate_motion_equivalence"],
+                  native_catalogue_slots=reduction["native_catalogue_slots"],
                   target_resolution_exercised=all((item["width"], item["height"]) == (1920, 1080) for item in actual))
 
 
