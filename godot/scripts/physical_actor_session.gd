@@ -32,6 +32,7 @@ const BUTTON_KEYS: Array[String] = ["primary", "secondary", "auxiliary", "tool",
 const PRODUCERS: Array[StringName] = [&"human", &"demo", &"policy"]
 const Boats = preload("res://scripts/pixelboat_profile.gd")
 const BoatInput = preload("res://scripts/pixelboats_input.gd")
+const BoatTowing = preload("res://scripts/pixelboat_towing.gd")
 const ACTION_KEYS: Array[String] = ["boat", "move", "aim", "effort", "trim", "reel", "primary", "secondary", "auxiliary", "tool", "release_usable", "attach_usable", "equipment"]
 const COMMAND_KEYS: Array[String] = ["version", "kind", "run_id", "actor_id", "epoch", "sequence", "observed_tick", "observation_id", "lease_ticks", "action"]
 
@@ -90,6 +91,8 @@ var _ambient_peer_tick := -1
 var _ambient_slots: Dictionary = {}
 var _ambient_peer_observations: Array[Dictionary] = []
 var _workbench_group_applying := false
+var _boat_towing: RefCounted
+var _boat_tow_pressed: Dictionary = {}
 
 
 static func _valid_retained_motion(value: Variant) -> bool:
@@ -345,6 +348,12 @@ func configure(definitions: Array, space: RID, new_epoch: int = 1, diagnostic_ob
 	_ambient_completed_physics_step = bridge.manual_step_count()
 	_flight_pause_step = _flight_completed_step
 	_active = true
+	if bridge is WorkbenchBridge:
+		_boat_towing = BoatTowing.new()
+		if not _boat_towing.configure(self):
+			last_error = "Saved marine attachments no longer match the restored physical roster."
+			close()
+			return false
 	if diagnostic_observer.is_valid():
 		diagnostic_observer.call("session_configuration",configuration_started,{"expected_epoch":new_epoch,"bodies":all_bodies.size()})
 	return true
@@ -390,6 +399,40 @@ func slot_for_instance(instance_id: int) -> int:
 	for slot: int in range(_definitions.size()):
 		if int(_definitions[slot].instance_id) == instance_id: return slot
 	return -1
+
+
+func pixelboat_tow_attach(source: int, target: int, target_part: int, expected_epoch: int) -> bool:
+	# Explicit main-thread equipment command. The manager additionally binds
+	# both actual body identities and rejects stale, distant or invalid targets.
+	if not _active or expected_epoch != epoch or _boat_towing == null: return false
+	return _boat_towing.attach(source,target,target_part)
+
+
+func pixelboat_tow_release(source: int, expected_epoch: int) -> bool:
+	if not _active or expected_epoch != epoch or _boat_towing == null: return false
+	if not _boat_towing.has_line(source): return false
+	_boat_towing.release(source)
+	return true
+
+
+func pixelboat_tow_state(source: int) -> Dictionary:
+	return _boat_towing.observation(source) if _active and _boat_towing != null else {}
+
+
+func pixelboat_tow_targets(source: int) -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	if not _active or _boat_towing == null: return result
+	for slot: int in range(_rigs.size()):
+		var id := int(_definitions[slot].get("instance_id",-1))
+		if id <= 0 or id == source: continue
+		var rig = _rigs[slot]
+		if not str(rig.fault).is_empty(): continue
+		for part: int in range(rig.bodies().size()):
+			if part > 0 and not rig._detached.has(part): continue
+			result.append({"instance_id":id,"part":part,
+				"label":"%d · %s%s" % [id,str(_catalogue[slot].get("name",_definitions[slot].model)),
+					" / "+str(rig._part_defs[part].get("id",part)) if part > 0 else ""]})
+	return result
 
 
 func _workbench_configuration(slot: int) -> Dictionary:
@@ -818,7 +861,8 @@ func pack_workbench_sample() -> Dictionary:
 		var driven: bool = not rig._action.is_empty() and (rig._last_impulse != Vector2.ZERO or rig._last_torque_impulse != 0.0)
 		for part: int in range(rig.bodies().size()):
 			var grabbed: bool = slot == _manipulated_actor and _manipulator != null and _manipulator.grabs_part(slot, part)
-			drives.append(grabbed or rig.pixelboat_external_drive(part) or (driven and not rig._detached.has(part)))
+			var towed: bool = _boat_towing != null and _boat_towing.is_driven(int(_definitions[slot].instance_id),part)
+			drives.append(grabbed or towed or rig.pixelboat_external_drive(part) or (driven and not rig._detached.has(part)))
 	var packet: Dictionary = bridge.pack_sample(drives)
 	if packet.is_empty(): return packet
 	packet["emitters"] = []
@@ -1108,6 +1152,8 @@ func cancel_input(actor_id: int, expected_epoch: int, producer: StringName, pres
 	_effects = _effects.filter(func(effect: Dictionary) -> bool: return int(effect.actor_slot) != actor_id)
 	_workbench_ports.erase(actor_id)
 	_rigs[actor_id].cancel()
+	_boat_tow_pressed.erase(actor_id)
+	if _boat_towing != null: _boat_towing.cancel_controls(int(_definitions[actor_id].get("instance_id",-1)))
 	if bridge is WorkbenchBridge: _scripts[actor_id].cancel(preserve_ambient)
 	else: _scripts[actor_id].cancel()
 	_workbench_decision_ticks[actor_id] = -1
@@ -1235,6 +1281,12 @@ func advance(delta: float) -> void:
 					command.equipment[button] = bool(_applied_buttons[index].get("equipment_" + button, false))
 		_equipment[index].pre_advance(command.get("equipment", {}), command.get("aim", Vector2.ZERO), not command.is_empty())
 		_rigs[index].advance(command, delta, not command.is_empty())
+		if _boat_towing != null and StringName(str(_definitions[index].model)) in Boats.IDS:
+			var source := int(_definitions[index].instance_id)
+			var pressed := bool(command.get("boat",{}).get("tow",false))
+			if pressed and not bool(_boat_tow_pressed.get(index,false)): _boat_towing.toggle(source)
+			_boat_tow_pressed[index] = pressed
+			_boat_towing.set_reel(source,float(command.get("reel",0.0)))
 		if is_flight_actor(index):
 			var view: Dictionary = _rigs[index].observation()
 			_flight_applied[index] = {"run_id": run_id, "epoch": epoch, "actor_id": index,
@@ -1254,6 +1306,9 @@ func advance(delta: float) -> void:
 	# This is the existing authoritative prepare-before-Rapier-step boundary.
 	# The spring is never advanced by UI frames or by the native cell worker.
 	if _manipulator != null: _manipulator.advance(delta)
+	# All vessel actuators have published their forces first. Every bilateral
+	# cable is then advanced once at this same authoritative Rapier boundary.
+	if _boat_towing != null: _boat_towing.advance(delta)
 
 
 func _capture_flight_step(actor_id: int) -> void:
@@ -1460,6 +1515,10 @@ func snapshot() -> Dictionary:
 
 func close() -> void:
 	if _manipulator != null: _manipulator.end_grab("session_closed")
+	if _boat_towing != null:
+		_boat_towing.close()
+		_boat_towing = null
+	_boat_tow_pressed.clear()
 	_manipulated_actor = -1
 	_active = false
 	_ambient_perception.reset()

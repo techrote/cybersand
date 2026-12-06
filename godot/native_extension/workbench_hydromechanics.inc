@@ -8,36 +8,15 @@ Dictionary CyberNativeCellWorld::workbench_hydromechanics(std::size_t id) const 
     using cybersand::gcr::length;
     struct Fluid { double wet=0; Vec velocity{}; bool known=false; };
     struct Row { double left=0, right=0; Fluid a{}, b{}; bool valid=false; };
+    struct ShapeGeometry { double c=1.,s=0.; std::array<Vec,4> corners{}; };
     constexpr int maximum_rows=192;
     std::array<Row,maximum_rows> rows{};
+    std::array<ShapeGeometry,8> shapes{};
     unsigned unknown_gauges=0,one_sided_rows=0;
     const auto fluid=[&](int x,int y) -> Fluid {
-        if (!in_bounds(x,y) || world_->transient_obstacle_at(x,y)) return {};
-        const auto material=world_->stored_material(x,y);
-        if (material!=cybersand::Material::Water) {
-            const auto state=cybersand::material_definition(material).state;
-            // Real air/gas and another liquid are observed absence of Water.
-            // A solid/powder/foreign body obscures the gauge; it is not dry air.
-            return {0.,{},state==cybersand::MaterialState::Empty ||
-                state==cybersand::MaterialState::Gas || state==cybersand::MaterialState::Liquid};
-        }
-        const double maximum=world_->config().water_experiment_policy.maximum();
-        const double mass=world_->stored_state_a(x,y);
-        Fluid result;
-        result.known=true;
-        result.wet=world_->whole_cell_water_enabled() ? 1. : std::clamp(mass/maximum,0.,1.);
-        if (!(result.wet>0.)) return result;
-        if (world_->wave_flow_enabled()) {
-            const double flux=.5*(static_cast<double>(world_->wave_flow_flux(x-1,y))+world_->wave_flow_flux(x,y));
-            const double velocity=flux/4096./std::max(1.,std::min(mass,maximum))*
-                world_->config().wave_flow.substeps/body.dt;
-            // Retained flux is a flow proxy, not a new conserved velocity field.
-            result.velocity.x=std::clamp(velocity,-2./body.dt,2./body.dt);
-        } else if (world_->inertial_family(cybersand::Material::Water)) {
-            const auto value=world_->inertial_cell(x,y);
-            if (value.available) result.velocity={value.vx/(16.*body.dt),value.vy/(16.*body.dt)};
-        }
-        return result;
+        if (!in_bounds(x,y)) return {};
+        const auto observed=cybersand::marine_water::observe(*world_,x,y,body.dt);
+        return {observed.wet,{observed.vx,observed.vy},observed.known};
     };
     const auto blend=[](Fluid a,Fluid b,double t) {
         t=std::clamp(t,0.,1.);
@@ -56,12 +35,30 @@ Dictionary CyberNativeCellWorld::workbench_hydromechanics(std::size_t id) const 
         }
     };
     double low_y=1e9,high_y=-1e9;
+    double low_forward=1e9,high_forward=-1e9,low_down=1e9,high_down=-1e9;
+    const Vec forward{std::cos(body.rotation),std::sin(body.rotation)};
+    const Vec down{-forward.y,forward.x};
     for (int proxy=owner.first;proxy<owner.first+owner.count;++proxy) {
         const auto& shape=current_bodies_[proxy];
-        const double span=std::abs(std::sin(shape.rotation))*shape.half_size.x+
-            std::abs(std::cos(shape.rotation))*shape.half_size.y;
+        auto& prepared=shapes[proxy-owner.first];
+        prepared.c=std::cos(shape.rotation); prepared.s=std::sin(shape.rotation);
+        const double c=prepared.c,s=prepared.s,hx=shape.half_size.x,hy=shape.half_size.y;
+        prepared.corners={{{shape.center.x-c*hx+s*hy,shape.center.y-s*hx-c*hy},
+            {shape.center.x+c*hx+s*hy,shape.center.y+s*hx-c*hy},
+            {shape.center.x+c*hx-s*hy,shape.center.y+s*hx+c*hy},
+            {shape.center.x-c*hx-s*hy,shape.center.y-s*hx+c*hy}}};
+        const double span=std::abs(s)*shape.half_size.x+std::abs(c)*shape.half_size.y;
         low_y=std::min(low_y,shape.center.y-span);
         high_y=std::max(high_y,shape.center.y+span);
+        const double angle=shape.rotation-body.rotation;
+        const double along=std::abs(std::cos(angle))*shape.half_size.x+
+            std::abs(std::sin(angle))*shape.half_size.y;
+        const double across=std::abs(std::sin(angle))*shape.half_size.x+
+            std::abs(std::cos(angle))*shape.half_size.y;
+        const Vec offset{shape.center.x-body.com.x,shape.center.y-body.com.y};
+        const double x=cybersand::gcr::dot(offset,forward),y=cybersand::gcr::dot(offset,down);
+        low_forward=std::min(low_forward,x-along); high_forward=std::max(high_forward,x+along);
+        low_down=std::min(low_down,y-across); high_down=std::max(high_down,y+across);
     }
     const int first_y=static_cast<int>(std::floor(low_y))-2;
     const int row_count=static_cast<int>(std::ceil(high_y))-first_y+3;
@@ -78,14 +75,10 @@ Dictionary CyberNativeCellWorld::workbench_hydromechanics(std::size_t id) const 
         const double line=y+.5;
         double left=1e9,right=-1e9;
         for (int proxy=owner.first;proxy<owner.first+owner.count;++proxy) {
-            const auto& shape=current_bodies_[proxy];
-            const double c=std::cos(shape.rotation),s=std::sin(shape.rotation);
-            const double hx=shape.half_size.x,hy=shape.half_size.y;
-            const std::array<Vec,4> corners{{
-                {shape.center.x-c*hx+s*hy,shape.center.y-s*hx-c*hy},
-                {shape.center.x+c*hx+s*hy,shape.center.y+s*hx-c*hy},
-                {shape.center.x+c*hx-s*hy,shape.center.y+s*hx+c*hy},
-                {shape.center.x-c*hx-s*hy,shape.center.y-s*hx+c*hy}}};
+            // These corners are immutable for the entire read-only sample.
+            // Reuse their exact construction rather than repeat trigonometry
+            // and transforms for every one of up to 192 Water gauge rows.
+            const auto& corners=shapes[proxy-owner.first].corners;
             for (int edge=0;edge<4;++edge) {
                 const auto a=corners[edge],b=corners[(edge+1)%4];
                 if (a.y==b.y || line<std::min(a.y,b.y) || line>=std::max(a.y,b.y)) continue;
@@ -125,7 +118,8 @@ Dictionary CyberNativeCellWorld::workbench_hydromechanics(std::size_t id) const 
     const auto own_shape=[&](Vec point) {
         for (int proxy=owner.first;proxy<owner.first+owner.count;++proxy) {
             const auto& shape=current_bodies_[proxy];
-            const double c=std::cos(shape.rotation),s=std::sin(shape.rotation);
+            const auto& prepared=shapes[proxy-owner.first];
+            const double c=prepared.c,s=prepared.s;
             const Vec offset{point.x-shape.center.x,point.y-shape.center.y};
             if (std::abs(c*offset.x+s*offset.y)<shape.half_size.x-1e-5 &&
                 std::abs(-s*offset.x+c*offset.y)<shape.half_size.y-1e-5) return true;
@@ -134,10 +128,12 @@ Dictionary CyberNativeCellWorld::workbench_hydromechanics(std::size_t id) const 
     };
     cybersand::hydro::Accumulator accumulation{owner.hydro,
         {{body.com.x,body.com.y},{body.velocity.x,body.velocity.y},body.angular_velocity,
-         body.mass,body.inertia,owner.gravity,body.dt,body.rotation}};
+         body.mass,body.inertia,owner.gravity,body.dt,body.rotation,
+         high_forward-low_forward,high_down-low_down}};
     for (int proxy=owner.first;proxy<owner.first+owner.count;++proxy) {
         const auto& shape=current_bodies_[proxy];
-        const double c=std::cos(shape.rotation),s=std::sin(shape.rotation);
+        const auto& prepared=shapes[proxy-owner.first];
+        const double c=prepared.c,s=prepared.s;
         const double width=shape.half_size.x*2.,height=shape.half_size.y*2.;
         const auto transform=[&](double x,double y) {
             return Vec{shape.center.x+c*x-s*y,shape.center.y+s*x+c*y};
@@ -222,23 +218,47 @@ Dictionary CyberNativeCellWorld::workbench_hydromechanics(std::size_t id) const 
     const Vec probe{body.com.x+c*owner.hydro_probe.x-s*owner.hydro_probe.y,
                     body.com.y+s*owner.hydro_probe.x+c*owner.hydro_probe.y};
     double propulsor=0.;
+    Vec propulsor_flow{};
+    double propulsor_weight=0.;
     // Probe actual nearby Water, never reconstructed water inside the hull.
     // A finite blade footprint tolerates the cell boundary without permitting
     // air thrust. Its copied response expires on the main-thread controller.
-    for (int y=-1;y<=1;++y) for (int x=-1;x<=1;++x)
-        propulsor+=fluid(static_cast<int>(std::floor(probe.x))+x,static_cast<int>(std::floor(probe.y))+y).wet/9.;
+    for (int y=-1;y<=1;++y) for (int x=-1;x<=1;++x) {
+        const auto blade=fluid(static_cast<int>(std::floor(probe.x))+x,static_cast<int>(std::floor(probe.y))+y);
+        propulsor+=blade.wet/9.;
+        propulsor_flow=propulsor_flow+blade.velocity*blade.wet;
+        propulsor_weight+=blade.wet;
+    }
+    if (propulsor_weight>0.) propulsor_flow=propulsor_flow*(1./propulsor_weight);
     propulsor=std::clamp(propulsor,0.,1.);
     Dictionary value;
-    value["version"]=1; value["model"]="displaced-volume/wet-surface-v1";
+    const auto water_solver=cybersand::marine_water::solver(*world_);
+    value["water_adapter_version"]=1;
+    value["water_solver"]=cybersand::marine_water::name(water_solver);
+    value["water_flow_semantics"]=cybersand::marine_water::flow_semantics(water_solver);
+    value["pressure_force_semantics"]="displaced-volume-buoyancy; no-derived-pressure-head-force";
+    value["version"]=1;
+    value["model"]=owner.hydro.model_version==2 ? "displaced-volume/maritime-v2" : "displaced-volume/wet-surface-v1";
     value["impulse"]=sampled_vec(result.impulse.x,result.impulse.y); value["torque"]=result.torque;
     value["buoyancy_impulse"]=sampled_vec(result.buoyancy.x,result.buoyancy.y);
     value["resistance_impulse"]=sampled_vec(result.resistance.x,result.resistance.y);
     value["planing_impulse"]=sampled_vec(result.planing_impulse.x,result.planing_impulse.y);
     value["planing_torque"]=result.planing_torque;
     value["planing_coefficient"]=owner.hydro.planing;
+    value["entry_impulse"]=sampled_vec(result.entry_impulse.x,result.entry_impulse.y);
+    value["entry_torque"]=result.entry_torque;
+    value["wave_resistance_impulse"]=sampled_vec(result.wave_impulse.x,result.wave_impulse.y);
+    value["center_of_buoyancy"]=sampled_vec(result.center_of_buoyancy.x,result.center_of_buoyancy.y);
+    value["immersion"]=result.immersion;
+    value["hull_length"]=high_forward-low_forward; value["hull_depth"]=high_down-low_down;
+    value["froude_number"]=result.froude_number;
+    value["sampled_water_work"]=result.water_work;
+    value["resistance_energy_change"]=result.resistance_energy_change;
+    value["resistance_dissipation"]=result.dissipated_energy;
     value["buoyancy_torque"]=result.buoyancy_torque; value["resistance_torque"]=result.resistance_torque;
     value["wet_area"]=result.wet_area; value["area"]=result.area; value["wetted_surface"]=result.wetted_surface;
     value["mean_flow"]=sampled_vec(result.flow.x,result.flow.y); value["propulsor_wetness"]=propulsor;
+    value["propulsor_flow"]=sampled_vec(propulsor_flow.x,propulsor_flow.y);
     value["resistance_scale"]=result.resistance_scale; value["capacity_scale"]=result.capacity_scale;
     value["volume_samples"]=static_cast<std::int64_t>(result.volume_samples);
     value["surface_samples"]=static_cast<std::int64_t>(result.surface_samples);

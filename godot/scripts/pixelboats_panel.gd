@@ -5,6 +5,8 @@ extends RefCounted
 const Config = preload("res://scripts/pixelboats_config.gd")
 const Scenes = preload("res://scripts/pixelboats_scenes.gd")
 const Boat = preload("res://scripts/pixelboat_profile.gd")
+const Maritime = preload("res://scripts/pixelboat_maritime_profile.gd")
+const MaritimeWorlds = preload("res://scripts/pixelboats_maritime_worlds.gd")
 const Setup = preload("res://scripts/workbench_setup.gd")
 const Canvas = preload("res://scripts/pixelboats_canvas.gd")
 const Navigation = preload("res://scripts/pixelboats_navigation.gd")
@@ -32,6 +34,7 @@ var drag := SpinBox.new()
 var slam := SpinBox.new()
 var thrust := SpinBox.new()
 var response := SpinBox.new()
+var hydro_model := OptionButton.new()
 var canvas := OptionButton.new()
 var vessel := OptionButton.new()
 var canvas_description := Label.new()
@@ -87,7 +90,7 @@ func mount(workbench: Control) -> void:
 	wb._button(strip,"Open voyage…",persistence.choose_open)
 	_view_button = wb._button(strip,"Boating view",func() -> void: set_pilot_view(not _pilot_view))
 	metrics.text = "W/S thrust · A/D torque · Ctrl Pump · Space Unweight · X Anchor · F Kick · F9 Lab"
-	metrics.tooltip_text = Boat.controls()+" Hold H to winch your nearest released payload back to its cradle. Brush / Eraser remain available during play."
+	metrics.tooltip_text = Boat.controls()+" T: attach/release tow; Z/Y: reel in/pay out. Hold H to recover your own released cargo. Brush / Eraser remain available during play."
 	strip.add_child(metrics)
 	navigation = Navigation.new()
 	strip.add_child(navigation)
@@ -165,6 +168,9 @@ func _build_window() -> void:
 	_caption(body,"Physical impact spray is enabled for boating starts: overlapping Water launches as native parcels and re-enters the same material ledger. Water Lab → Transport & spray exposes its bounded controls.")
 	_caption(body,"Hull and propulsion · prepared physical tuning",17)
 	row = wb._row(body)
+	wb._picker(row,hydro_model,["Original wet-surface forces","Maritime hull and planing forces"])
+	_caption(body,"Maritime forces use the actual hull dimensions, immersion and Water-relative velocity. Existing voyages retain their selected model. New maritime expeditions select the maritime model explicitly.")
+	row = wb._row(body)
 	wb._spin(row,"Load ×",mass,0.25,2.5,0.05,1)
 	wb._spin(row,"Inertia ×",inertia,0.25,3,0.05,1)
 	wb._spin(row,"Flotation ×",flotation,0.1,4,0.05,1)
@@ -211,7 +217,7 @@ func shutdown() -> void:
 	# The detailed Window is lazy. Its not-yet-parented controls are Nodes,
 	# not reference-counted resources, and must be retired on ordinary exit.
 	for node: Node in [status,scenario,solver,wave_enabled,amplitude,period,current,
-			mass,inertia,flotation,drag,slam,thrust,response,canvas,vessel,canvas_description]:
+			mass,inertia,flotation,drag,slam,thrust,response,hydro_model,canvas,vessel,canvas_description]:
 		if is_instance_valid(node) and node.get_parent() == null: node.free()
 	_pending_config.clear()
 	_driver_install_pending.clear()
@@ -278,6 +284,14 @@ func load_scene(scene_id: String = "inlet", requested: Dictionary = {}, chosen_e
 		actor.hash = Setup.ActorCatalog.definition_hash(str(model))
 		actor.control = Setup.ActorCatalog.default_control(str(model))
 	actor.options = _profile_options(str(settings.feel),StringName(str(actor.model)))
+	if scene_id in MaritimeWorlds.ROUTES:
+		actor.options.hydromechanics = Maritime.hydro(StringName(str(actor.model)))
+		actor.options.boat["shaft_power"] = float(Boat.vessel_parameters(StringName(str(actor.model))).thrust)*40.0
+		actor.options.boat["anchor_mode"] = "physical"
+		actor.options.boat["initial_breach_a"] = 0.0
+		if scene_id == "coastal_trench":
+			actor.options.boat.ballast = Maritime.diving_ballast(StringName(str(actor.model)),float(actor.options.mass_multiplier))
+			actor.options.boat["initial_tank_fill"] = 0.0
 	if not _spray_owned:
 		_spray_restore = wb.host.tower_context.get("water_spray",{}).get("settings",{}).duplicate(true)
 		_spray_requested_restore = wb.water_spray._requested.duplicate(true)
@@ -337,6 +351,8 @@ func installed() -> void:
 		wb._name.text = "pixelboats-"+_installed_scene
 		pilot_boat.call_deferred()
 		wb.message = "%s ready · P to play. W/S thrust, A/D torque, Ctrl Pump, Space Unweight. F9 opens Physics Lab. Brush / Eraser stay live." % Config.item(Config.SCENES,_installed_scene).label
+		if _installed_scene in MaritimeWorlds.ROUTES:
+			wb.message += "\n"+MaritimeWorlds.guidance(_installed_scene,wb.host.world_extent)
 		var admitted_actor: Dictionary = wb.actor(wb.applied,_first_boat())
 		print("PIXELBOATS_SCENE_READY ",JSON.stringify({"scene":_installed_scene,"boat":_first_boat(),
 			"model":str(admitted_actor.get("model","")),"width":wb.host.world_extent.x,"height":wb.host.world_extent.y,
@@ -391,7 +407,14 @@ func _profile_options(id: String, model: StringName = Boat.ID) -> Dictionary:
 func change_feel(id: String) -> bool:
 	if Config.item(Config.FEELS,id).is_empty(): return wb.refuse("Unknown physical-feel profile.")
 	var model := StringName(str(wb.actor(wb.applied,_first_boat()).get("model",Boat.ID)))
-	return _apply_options(_profile_options(id,model),id)
+	var options := _profile_options(id,model)
+	var prior: Dictionary = wb.actor(wb.applied,_first_boat()).get("options",{}).get("hydromechanics",{})
+	if prior.get("model","") == "maritime-v2":
+		var chosen := Maritime.hydro(model)
+		chosen.drag = options.hydromechanics.drag
+		chosen.slam = options.hydromechanics.slam
+		options.hydromechanics = chosen
+	return _apply_options(options,id)
 
 func apply_hull_fields() -> bool:
 	var id := _first_boat()
@@ -400,7 +423,7 @@ func apply_hull_fields() -> bool:
 	options.mass_multiplier = mass.value
 	options.inertia_multiplier = inertia.value
 	var model := StringName(str(wb.actor(wb.applied,id).get("model",Boat.ID)))
-	var hydro: Dictionary = options.get("hydromechanics",Boat.hydro_defaults(model)).duplicate(true)
+	var hydro: Dictionary = Maritime.hydro(model) if hydro_model.selected == 1 else Boat.hydro_defaults(model)
 	hydro.density=float(Boat.hydro_defaults().density)*flotation.value
 	hydro.drag=drag.value
 	hydro.slam=slam.value
@@ -440,6 +463,7 @@ func _sync_fields() -> void:
 	var options: Dictionary = wb.actor(wb.applied,id).get("options",Setup.DEFAULT_OPTIONS)
 	var hydro: Dictionary = options.get("hydromechanics",Boat.hydro_defaults())
 	var engine: Dictionary = options.get("boat",Boat.boat_defaults())
+	hydro_model.select(1 if hydro.get("model","") == "maritime-v2" else 0)
 	mass.set_value_no_signal(float(options.mass_multiplier))
 	inertia.set_value_no_signal(float(options.inertia_multiplier))
 	flotation.set_value_no_signal(float(hydro.density)/float(Boat.hydro_defaults().density))
@@ -520,7 +544,11 @@ func refresh(context: Dictionary) -> void:
 			float(mechanics.get("water_mass",0)),"on" if bool(flood.get("bilge",false)) else "off"]
 		if int(mechanics.get("cargo_target",-1))>=0:
 			metrics.text+=" · Cargo winch %.0f" % float(mechanics.get("cargo_load",0.0))
-	metrics.tooltip_text = _status+"\nHold H to recover nearby released payloads. Release H to stop the winch. Native tick rate is measured independently of rendering. Reset boat retains evolved Water; Restore start rebuilds the authored scene."
+		var tow: Dictionary = wb.host.physical_actor_session.pixelboat_tow_state(_first_boat())
+		if not tow.is_empty(): metrics.text += " · Tow %s / %.0f load / %.0f cells" % [str(tow.get("state","released")),float(tow.get("load",0.0)),float(tow.get("length",0.0))]
+		if int(flood.get("version",1)) == 2:
+			metrics.text += " · Tanks %.0f%% · Breaches %.0f/%.0f%%" % [100.0*float(mechanics.get("flooding",{}).get("quantity",0))/maxf(1.0,float(mechanics.get("flooding",{}).get("capacity",1))),100.0*float(flood.get("breach_a",0.0)),100.0*float(flood.get("breach_b",0.0))]
+	metrics.tooltip_text = _status+"\n"+MaritimeWorlds.guidance(str(_settings().scene),wb.host.world_extent)+"\nT: tow; Z/Y: reel in/pay out; H: own-cargo recovery. F9 opens equipment, tanks and measurements. Native tick rate is independent of rendering."
 
 func _load_preferences() -> void:
 	var config := ConfigFile.new()

@@ -149,7 +149,7 @@ World::BallisticCell World::classify_ballistic_cell(std::int64_t x, std::int64_t
     if (chunk == nullptr) return BallisticCell::Outside;
     if (wave_ != nullptr && !ballistic_region_selects(selected_core_region_, scheduler_geometry_, x, y))
         return BallisticCell::Outside;
-    if (const auto id = transient_obstacle_at(x, y); id != 0U) {
+    if (const auto id = obstacle_at(x, y); id != 0U) {
         if (id == parcel.source_body && parcel.age <= BallisticWaterConfig::kSelfContactGraceTicks)
             return BallisticCell::Free;
         body = id;
@@ -191,7 +191,7 @@ BallisticLaunchResult World::admit_ballistic_spawn(std::int64_t spawn_x, std::in
     const auto cx = ballistic_cell(spawn_x), cy = ballistic_cell(spawn_y);
     const auto* chunk = find_chunk(address(cx, cy).chunk);
     if (chunk == nullptr) { result.outcome = BallisticLaunchOutcome::NonResident; return result; }
-    if (transient_obstacle_at(cx, cy) != 0U) { result.outcome = BallisticLaunchOutcome::Masked; return result; }
+    if (obstacle_at(cx, cy) != 0U) { result.outcome = BallisticLaunchOutcome::Masked; return result; }
     if (wave_ != nullptr && !ballistic_region_selects(selected_core_region_, scheduler_geometry_, cx, cy)) {
         result.outcome = BallisticLaunchOutcome::Paused;
         return result;
@@ -315,7 +315,7 @@ bool World::deposit_ballistic_parcel(BallisticParcel& parcel, std::int64_t cx, s
     const bool inertial_water = inertial_family(Material::Water);
     std::uint32_t remaining = parcel.quantity;
     const auto try_cell = [&](std::int64_t tx, std::int64_t ty) {
-        if (remaining == 0U || transient_obstacle_at(tx, ty) != 0U) return;
+        if (remaining == 0U || obstacle_at(tx, ty) != 0U) return;
         if (wave_ != nullptr && !ballistic_region_selects(selected_core_region_, scheduler_geometry_, tx, ty)) return;
         const auto target = address(tx, ty);
         const auto* chunk = find_chunk(target.chunk);
@@ -369,8 +369,8 @@ bool World::deposit_ballistic_parcel(BallisticParcel& parcel, std::int64_t cx, s
             // squeeze through a diagonal gap. A ring cell needs an open cell
             // between it and the parcel (wave_flow_v1 Worlds only).
             const auto passable = [&](std::int64_t px, std::int64_t py) {
-                if (transient_obstacle_at(px, py) != 0U || find_chunk(address(px, py).chunk) == nullptr) return false;
-                const auto material = stored_material(px, py);
+                if (obstacle_at(px, py) != 0U || find_chunk(address(px, py).chunk) == nullptr) return false;
+                const auto material = material_at(px, py);
                 return material == Material::Empty || material == Material::Water ||
                        MaterialRules::descriptor(material).state == MaterialState::Gas;
             };
@@ -393,7 +393,7 @@ bool World::deposit_ballistic_parcel(BallisticParcel& parcel, std::int64_t cx, s
         // Solids, bodies and non-resident chunks stop the bounded search.
         for (std::int64_t rise = 1; rise <= kBallisticColumnReach && remaining != 0U; ++rise) {
             const auto ty = cy - rise;
-            if (transient_obstacle_at(cx, ty) != 0U) break;
+            if (obstacle_at(cx, ty) != 0U) break;
             const auto target = address(cx, ty);
             const auto* chunk = find_chunk(target.chunk);
             if (chunk == nullptr) break;
@@ -480,10 +480,10 @@ void World::release_water_faces() {
         });
     }
     const auto water_at = [&](std::int64_t x, std::int64_t y) {
-        return stored_material(x, y) == Material::Water && transient_obstacle_at(x, y) == 0U;
+        return material_at(x, y) == Material::Water && obstacle_at(x, y) == 0U;
     };
     const auto open_at = [&](std::int64_t x, std::int64_t y) {
-        return stored_material(x, y) == Material::Empty && transient_obstacle_at(x, y) == 0U &&
+        return material_at(x, y) == Material::Empty && obstacle_at(x, y) == 0U &&
                find_chunk(address(x, y).chunk) != nullptr;
     };
     for (std::size_t listed = 0; listed < coords.size(); ++listed) {
@@ -513,7 +513,7 @@ void World::release_water_faces() {
                             continue;
                     }
                     const auto x = coord.x * size + lx, y = coord.y * size + ly;
-                    if (transient_obstacle_at(x, y) != 0U) continue;
+                    if (obstacle_at(x, y) != 0U) continue;
                     if ((tick_index_ + mix64(static_cast<std::uint64_t>(x) * 0x9e3779b97f4a7c15ULL)) % c.face_period != 0U)
                         continue;
                     // A vertical face: open beside this cell and beside the cell above it.
@@ -667,7 +667,7 @@ bool World::step_ballistic_parcel(BallisticParcel& p) {
         // film as a floor (Coulomb slide) and merges only once it has slowed.
         const bool skim = kind == BallisticCell::Water && c.film_skim && ncy > cy && ncx == cx &&
             std::abs(p.vy) * 2 < std::abs(p.vx) && std::abs(p.vx) > 2 * c.settle_speed_q &&
-            stored_material(ncx, ncy + 1) != Material::Water;
+            material_at(ncx, ncy + 1) != Material::Water;
         if (kind == BallisticCell::Water && !skim) {
             surface = true;
             surface_cell = {ncx, ncy};

@@ -144,10 +144,129 @@ void planing_witnesses() {
     invalid.planing=NAN;
     check(!valid(invalid),"nonfinite planing coefficient refused");
 }
+
+// A resolved rectangular perimeter: longitudinal extent and immersion are
+// geometric inputs, and every force is sampled at its actual body point.
+Result maritime_trial(Vec velocity,double omega,double angle,double fraction,
+        double hull_length=48.,Vec current={},double shear=0.,double dt=1./60.,
+        double slam=1.,double planing=1.) {
+    const double c=std::cos(angle),s=std::sin(angle),depth=12.;
+    const Vec forward{c,s},down{-s,c};
+    Accumulator sample({true,.02,1.,slam,planing,2},
+        {{},velocity,omega,3.5,700.,156.,dt,angle,hull_length,depth});
+    sample.volume(down*3.,hull_length*depth,fraction);
+    for (int i=0;i<24;++i) {
+        const double x=hull_length*((i+.5)/24.-.5);
+        const Vec bottom=forward*x+down*6.;
+        sample.surface(bottom,down,hull_length/24.,fraction,current+Vec{shear*x,0});
+        if (fraction==1.) {
+            const Vec top=forward*x-down*6.;
+            sample.surface(top,down*-1.,hull_length/24.,1.,current+Vec{shear*x,0});
+        }
+    }
+    for (int side:{-1,1}) {
+        const Vec point=forward*(side*hull_length*.5);
+        sample.surface(point,forward*side,depth,fraction,current+Vec{shear*side*hull_length*.5,0});
+    }
+    return sample.finish();
+}
+
+void maritime_witnesses() {
+    check(valid({true,.02,1.,1.,1.,2}) && !valid({true,.02,1.,1.,1.,3}),
+        "only explicitly versioned hydro models are admitted");
+    const auto dry=maritime_trial({90.,42.},1.2,-.2,0.);
+    check(length(dry.impulse)==0. && dry.torque==0. && dry.water_work==0.,
+        "maritime dry hull has no force, torque or inferred liquid work");
+    const auto short_hull=maritime_trial({30.,0.},0.,-.2,.5,24.);
+    const auto long_hull=maritime_trial({30.,0.},0.,-.2,.5,96.);
+    check(short_hull.froude_number>long_hull.froude_number &&
+        length(short_hull.planing_impulse)>0. && length(long_hull.planing_impulse)==0.,
+        "actual hull length changes planing onset at the same physical speed");
+    const auto light_entry=maritime_trial({18.,12.},0.,0.,.5);
+    const auto hard_entry=maritime_trial({18.,36.},0.,0.,.5);
+    check(hard_entry.entry_impulse.y<light_entry.entry_impulse.y*3. &&
+        hard_entry.resistance.y<light_entry.resistance.y,
+        "partly immersed high-speed entry adds stronger dissipative impact response");
+    const auto deep=maritime_trial({60.,24.},.2,-.2,1.);
+    const auto deep_no_slam=maritime_trial({60.,24.},.2,-.2,1.,48.,{},0.,1./60.,0.);
+    check(length(deep.planing_impulse)==0. && length(deep.entry_impulse)==0. &&
+        length(deep.wave_impulse)==0. && length(deep.resistance)>0. &&
+        length(deep.resistance-deep_no_slam.resistance)<1e-10,
+        "fully submerged motion keeps form drag without recurring free-surface impact or planing");
+    const auto flowing=maritime_trial({25.,-11.},0.,-.2,.6,48.,{25.,-11.});
+    check(length(flowing.resistance)<1e-12 && std::abs(flowing.resistance_torque)<1e-12,
+        "maritime co-moving hull has no world-frame drag or lift");
+    const auto upside_down=maritime_trial({},0.,3.141592653589793,.5);
+    check(std::abs(upside_down.torque)<1e-10 && length(upside_down.planing_impulse)==0.,
+        "symmetric fully capsized stationary hull receives no automatic righting moment");
+    Accumulator offset({true,.02,1.,1.,0.,2},{{100.,200.},{},0.,3.5,700.,156.,1./60.,0.,48.,12.});
+    offset.volume({94.,202.},40.,1.);offset.volume({106.,202.},40.,.25);
+    const auto centre=offset.finish();
+    check(length(centre.center_of_buoyancy-Vec{96.4,202.})<1e-10 &&
+        near(centre.buoyancy_torque,cross(centre.center_of_buoyancy-Vec{100.,200.},centre.buoyancy)),
+        "reported buoyancy centre reconstructs the actual displaced-water moment about loaded COM");
+    const auto fine=maritime_trial({24.,2.},.05,-.12,.55,48.,{},0.,1./120.);
+    const auto coarse=maritime_trial({24.,2.},.05,-.12,.55,48.,{},0.,1./30.);
+    check(fine.capacity_scale==1. && coarse.capacity_scale==1. &&
+        fine.resistance_scale==1. && coarse.resistance_scale==1. &&
+        length(fine.impulse*4.-coarse.impulse)<1e-9 && near(fine.torque*4.,coarse.torque,1e-8),
+        "unlimited maritime force and moment are timestep consistent across 30 and 120 Hz");
+    const auto surface_supported=[](double fraction,double mass) {
+        const double angle=-.12;
+        Accumulator sample({true,.02,0.,0.,1.,2},
+            {{},{120.,0.},0.,mass,700.*mass/2.8,156.,1./60.,angle,48.,12.});
+        sample.volume({0.,3.},200.,fraction);
+        sample.surface({0.,3.},{-std::sin(angle),std::cos(angle)},24.,1.,{});
+        return sample.finish();
+    };
+    const auto shallow=surface_supported(.05,2.8),half=surface_supported(.5,2.8),heavy=surface_supported(.05,7.);
+    check(length(shallow.planing_impulse-half.planing_impulse)<1e-10,
+        "actually wet keel retains dynamic support as displacement falls to shallow planing draft");
+    check(shallow.capacity_scale==1. && shallow.resistance_scale==1. &&
+        length(shallow.planing_impulse-heavy.planing_impulse)<1e-10,
+        "unlimited dynamic pressure depends on wet geometry and flow rather than dry hull mass");
+    check(-shallow.planing_impulse.y>2.8*156./60.,
+        "sampled pressure can support carried load beyond bare-hull weight without an arbitrary lift ceiling");
+
+    double minimum_dissipation=1e30,maximum_frame_error=0.;
+    unsigned population=0;
+    for (double angle:{-3.141592653589793,-1.3,-.4,-.12,0.,.3,1.3,3.141592653589793})
+        for (double speed:{-160.,-40.,0.,20.,45.,80.,240.})
+            for (double omega:{-3.,-.25,0.,.25,3.})
+                for (double shear:{-.8,0.,.8}) {
+                    const Vec velocity{speed,9.},current{11.,-3.},boost{137.,-82.};
+                    const auto q=maritime_trial(velocity,omega,angle,.55,48.,current,shear);
+                    const auto shifted=maritime_trial(velocity+boost,omega,angle,.55,48.,current+boost,shear);
+                    const double change=energy(velocity+q.resistance*(1./3.5),omega+q.resistance_torque/700.,3.5,700.)-
+                        energy(velocity,omega,3.5,700.);
+                    check(change<=q.water_work+1e-7 && q.dissipated_energy>=-1e-7,
+                        "actual finite resistance energy change is paid by sampled currents and dissipation");
+                    check(near(change,q.resistance_energy_change,1e-7),
+                        "reported resistance work matches independent before/after kinetic energy");
+                    const double frame_error=length(shifted.resistance-q.resistance)+
+                        std::abs(shifted.resistance_torque-q.resistance_torque);
+                    check(frame_error<1e-8 && near(shifted.dissipated_energy,q.dissipated_energy,1e-7),
+                        "nonuniform-flow wrench and dissipation are invariant under a uniform frame boost");
+                    minimum_dissipation=std::min(minimum_dissipation,q.dissipated_energy);
+                    maximum_frame_error=std::max(maximum_frame_error,frame_error);
+                    ++population;
+                }
+    std::cout<<"MARITIME_V2_WORK: cases="<<population<<" minimum_dissipation="<<minimum_dissipation
+        <<" maximum_frame_error="<<maximum_frame_error<<'\n';
+    for (double speed:{0.,10.,20.,40.,60.,90.,120.}) {
+        const auto q=maritime_trial({speed,0.},0.,-.12,.5);
+        check(q.resistance.x<=1e-10 && q.planing_impulse.y<=1e-10 && q.dissipated_energy>=-1e-8,
+            "sampled force curve has resistance and no unpaid propulsion");
+        std::cout<<"MARITIME_V2_CURVE: speed="<<speed<<" froude="<<q.froude_number
+            <<" drag="<<-q.resistance.x*60.<<" dynamic_lift="<<-q.planing_impulse.y*60.
+            <<" entry="<<-q.entry_impulse.y*60.<<" wave_drag="<<-q.wave_impulse.x*60.<<'\n';
+    }
+}
 int main() {
     geometry_witnesses();
     planing_witnesses();
     wet_flow_witnesses();
+    maritime_witnesses();
     auto calm=response();
     calm.volume({-4,2},40,.5); calm.volume({4,2},40,.5);
     auto q=calm.finish();

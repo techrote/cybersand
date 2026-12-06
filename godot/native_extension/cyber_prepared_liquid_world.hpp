@@ -353,6 +353,17 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
             throw std::invalid_argument("Retained gas capacity change requires a fresh World");
         config->pressure_gas_compartment_capacity = static_cast<std::uint16_t>(gas_capacity);
         config->workbench_parallel_pressure_heads = workbench;
+        if (options.has("workbench_pressure_large_repair") &&
+            (!workbench || options["workbench_pressure_large_repair"].get_type() != Variant::BOOL))
+            throw std::invalid_argument("Large pressure repair requires the workbench and a boolean value");
+        const bool large_pressure_repair = options.get("workbench_pressure_large_repair", false);
+        if (large_pressure_repair && !destination_pressure)
+            throw std::invalid_argument("Large pressure repair requires PressureFlow Water");
+        // Explicit maritime execution admission, not a new global solver default.
+        // The derived cache identity records the budget; physical state is unchanged.
+        config->pressure_optimization.head_repair_cell_budget = large_pressure_repair
+            ? std::uint64_t{1} << 28U
+            : cybersand::PressureOptimizationConfig{}.head_repair_cell_budget;
         // Bound the finite reservation, halo, eligible chunks and active task list.
         // Ordinary controlled/demo replacements keep their established limits.
         if (options.has("workbench_fine_cores") && (!workbench || options["workbench_fine_cores"].get_type() != Variant::BOOL))

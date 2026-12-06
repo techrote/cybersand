@@ -113,6 +113,27 @@ halo replaces the historical 64-patch cap. This avoids forcing a full canvas
 render publication merely because more than 64 physically active chunks
 changed. Full initialization and requested refreshes remain explicit work.
 
+## Pressure-only publication compaction
+
+The explicit `CYBERSAND_RENDER_PENDING_COMPACT=1` experiment adopts the exact
+overwrite compactor from presentation donor #948, source
+`6829f9eff6c03bf118ed18ededccb804ad6c7f14`. It runs only when the existing pending
+byte or rectangle budget would otherwise demand a complete native refresh.
+It removes an older rectangle only when a later rectangle overwrites precisely
+the same area, preserving chronological overlap, material and condition bytes,
+the baseline, serials, generations, immutable publications and acknowledgement
+ownership. Failure falls back to the original full-refresh path. The existing
+finite-grid budget and the 32,768 absolute rectangle cap remain enforced.
+The experiment is disabled by default; adaptive presentation is not adopted.
+
+The principal graphical witness and its compact companion retain the same
+180 physical ticks, ten actual camera views, native material probes and offscreen
+continuation. Both record frame wall intervals, completed native-step samples,
+coupled progress intervals and upload timings with p50/p95/p99, separate semantic
+and rendered clocks, memory, pending rectangles/bytes and acknowledgement history.
+These observed CPU/renderer clocks are not owner GPU measurements. Exact journal
+oracles separately cover R8/RG8, delayed ACKs and immutable prior publications.
+
 ## Authored box compilation
 
 Box-only recipes use a vertical-boundary sweep. Each vertical band applies paint

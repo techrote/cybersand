@@ -6,6 +6,8 @@ const Setup = preload("res://scripts/workbench_setup.gd")
 const Boat = preload("res://scripts/pixelboat_profile.gd")
 const WindowPolicy = preload("res://scripts/workbench_lab_window_policy.gd")
 const MAGIC := "CYBOAT1\n"
+const SCHEMA := "pixelboats-voyage-v2"
+const LEGACY_SCHEMA := "pixelboats-voyage-v1"
 const MAX_BYTES := 576 * 1024 * 1024
 const TIMEOUT_USEC := 65000000
 var owner: RefCounted
@@ -123,7 +125,7 @@ func poll() -> void:
 		_fail("Vessel state does not agree with the completed native ownership boundary.")
 		return
 	var wb: Control = owner.wb
-	var packet := {"schema":"pixelboats-voyage-v1","extent":Setup.extent_of(wb.applied),
+	var packet := {"schema":SCHEMA,"extent":Setup.extent_of(wb.applied),
 		"setup":wb.applied.duplicate(true),"capsule":capsule,"bodies":bodies,
 		"camera":{"origin":[wb.host.camera_origin.x,wb.host.camera_origin.y],
 			"size":[wb.host.current_view_size.x,wb.host.current_view_size.y],"zoom":wb._zoom,"mode":wb._camera.selected},
@@ -252,7 +254,7 @@ static func decode(bytes: PackedByteArray) -> Dictionary:
 	var value: Variant = bytes_to_var(body)
 	if not value is Dictionary: return {"ok":false,"error":"Voyage payload must be a value dictionary."}
 	var packet: Dictionary = value
-	if packet.get("schema","") != "pixelboats-voyage-v1" or not packet.get("setup") is Dictionary or not packet.get("extent") is Vector2i:
+	if packet.get("schema","") not in [SCHEMA,LEGACY_SCHEMA] or not packet.get("setup") is Dictionary or not packet.get("extent") is Vector2i:
 		return {"ok":false,"error":"Unknown voyage schema."}
 	var reason := Setup.validate(packet.setup)
 	if not reason.is_empty() or Setup.extent_of(packet.setup) != packet.extent:
@@ -261,7 +263,28 @@ static func decode(bytes: PackedByteArray) -> Dictionary:
 			or not packet.get("water_options") is Dictionary or not packet.get("visited",{}) is Dictionary:
 		return {"ok":false,"error":"Voyage owner records are incomplete."}
 	if not _loading_matches(packet): return {"ok":false,"error":"Vessel inertial loading differs from its owned cellular Water."}
+	if packet.schema == LEGACY_SCHEMA:
+		var migration_error := _migrate_wave_v1(packet)
+		if not migration_error.is_empty(): return {"ok":false,"error":migration_error}
 	return {"ok":true,"packet":packet}
+
+static func _migrate_wave_v1(packet: Dictionary) -> String:
+	# Wave bytes, body poses/momenta, reservoir cells and CP05 hull definitions
+	# stay identical. New machinery is inactive until explicitly selected.
+	# Older applications reject v2 rather than silently dropping new equipment.
+	if not bool(packet.water_options.get("workbench_wave_flow",false)):
+		return "Legacy voyage migration requires its original Wave Water law."
+	for value: Variant in packet.bodies.values():
+		if not value is Dictionary: return "Malformed legacy physical owner."
+		if not value.has("boat"): continue
+		var boat: Dictionary = value.boat
+		if boat.get("version") != 1 or not boat.get("flood_settings") is Dictionary or boat.flood_settings.get("version") != 1:
+			return "Legacy voyage contains an unversioned marine machinery state."
+		if not boat.get("equipment") is Dictionary or boat.equipment.has("tow"):
+			return "A tow attachment requires the explicit v2 voyage contract."
+	packet["migration"] = {"from":LEGACY_SCHEMA,"to":SCHEMA,"kind":"unchanged-wave-owners"}
+	packet.schema = SCHEMA
+	return ""
 
 static func _loading_matches(packet: Dictionary) -> bool:
 	if not packet.capsule.get("flooding") is Dictionary: return false

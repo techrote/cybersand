@@ -16,6 +16,7 @@ related-documents: [../README.md, retrieval-corpus.json, ../operations/documenta
 | --- | --- |
 | Which controls change vessel weight, actual mass, torque or equipment? | [Pixelboats forces, mass and controls](../systems/pixelboats.md) |
 | Is flooding real Water, how is quantity conserved, and what does the internal approximation omit? | [Compartment ownership and transfer](../systems/pixelboats-flooding-lab.md) |
+| How do maritime consumers sample different Water solvers and exchange finite reservoir quantity? | [Water adapters and conservative custody](../systems/pixelboats-water-adapters.md) |
 | Which canvases and environments exist, and what evidence qualifies the principal world? | [Large-world implementation](../systems/pixelboats-large-worlds.md), [scenes and qualification boundaries](../systems/pixelboats.md#canvases-environments-and-navigation) |
 | Does Physics Lab exercise normal runtime physics, and how is its history bounded? | [Experiments and instrumentation](../systems/pixelboats-flooding-lab.md#experiments-and-instrumentation) |
 | What does a live voyage preserve, and has the Windows evaluator been physically accepted? | [Persistence and qualification](../systems/pixelboats.md#persistence-and-editing), [owner evaluation](../operations/pixelboats-evaluation.md) |

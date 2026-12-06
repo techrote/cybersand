@@ -10,10 +10,32 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 # Status and foundational roadmap
 
-## PIXELBOATS-RENAISSANCE-001 candidate — 2026-11-30
+## PIXELBOATS-MARITIME-RENAISSANCE-004 candidate — 2026-12-06
 
-**Implemented candidate / Draft/HOLD:** [Pixelboats Renaissance](../systems/pixelboats.md) extends predecessor `99a28299703b94bb4403b27c2cfcd88852e134f1` over accepted main `2e8d81dd9510657e537e52a6e9e493e9576bf89c`. It adds [shared canvas admission through 1024 × 8192](../systems/pixelboats-large-worlds.md), differentiated physical vessels, momentary weight controls, ballast/trim, anchor/drogue/payload equipment, [conservative cellular flooding and Physics Lab](../systems/pixelboats-flooding-lab.md), and a Wave live-voyage continuation path. Distributed lift, relative-flow resistance, entry response and bounded wake feedback remain generic mechanisms. Internal water uses a finite hydrostatic approximation; trapped-air pressure, structural damage and resolved slosh momentum remain unimplemented. The [owner guide](../operations/pixelboats-evaluation.md) owns the physical evaluation sequence. [Predecessor evidence](../audits/2026-11-30-pixelboats-001/record.md) does not qualify reconstructed or repaired successor bytes. Exact-source runtime, sustained principal-world traversal, fresh-process persistence and actual Windows package qualification remain separate gates. Unmerged ObjectShard and unrelated research remain excluded; no automatic merge or physical owner acceptance is implied.
+**Implemented candidate / Draft/HOLD:** [Pixelboats Maritime](../systems/pixelboats.md)
+retains nine vessels, sixteen authored scenes, all seven canvases through
+1024 × 8192 and eleven live Physics Lab schedules. New explicit maritime profiles
+add hull-oriented restoring, drag, re-entry and progressive planing with finite
+shaft power. Session-owned finite tow lines connect actual vessels and cargo.
+Submerged damage, shared conservative Water tanks, trim, pumping and a bounded
+depth governor alter real mass, center of mass and inertia. The four maritime
+routes add real casualties, cargo, quays, shallows and submerged structures.
+[Solver-specific Water adapters](../systems/pixelboats-water-adapters.md) define
+occupancy, velocity and conservative transfers; Wave alone currently admits
+voyage continuation. Versioned voyages retain machinery and attachments and
+explicitly migrate historical Wave files.
 
+The [independent CP05 audit](../audits/pixelboats-maritime-004/README.md)
+authenticates all 17 jobs and the exact portable Windows evaluator. It does not
+qualify later candidate bytes. Initial maritime native/engine evidence is local
+diagnostic execution until source-matched hosted Linux/Windows and extraction
+campaigns pass. The [owner guide](../operations/pixelboats-evaluation.md) owns
+controls and practical evaluation. Trapped-air pressure, structural fracture,
+resolved slosh momentum and exact fluid momentum conservation remain outside
+the implemented planar approximations. Hosted performance remains adverse;
+owner 60 FPS/60 Hz and physical acceptance are unestablished. Experimental
+presentation stays opt-in, with the 32,768 rectangle cap retained. No automatic
+merge, production runtime promotion or owner acceptance is implied.
 
 ## RAMCACHE and Strata owner-accepted integration — 2026-11-28
 

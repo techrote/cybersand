@@ -1,0 +1,148 @@
+{
+  "schema": "pixelboats-maritime-integration-contract-v1",
+  "mission": "PIXELBOATS-MARITIME-RENAISSANCE-004",
+  "checkpoint": 6,
+  "disposition": "Experimental / Draft / HOLD",
+  "inherited_checkpoint": {
+    "commit": "49bbb4b5eeeb67257dc59544782b0ff0c9004b36",
+    "tree": "4528583d1d1430bded929afdc8abcd45b8631255",
+    "run": "https://github.com/techrote/cybersand/actions/runs/47553140215",
+    "authentication": "cp05-independent-authentication.json"
+  },
+  "authority": {
+    "world": "one native World",
+    "mechanical_owner": "ordinary physical actor session / pinned Rapier2D",
+    "commands": "session epoch and body identity fenced",
+    "observations": "completed native receipts; generation and revision fenced",
+    "water_ownership": "external World plus two per-vessel 14x6 reservoirs; explicit finite transfer"
+  },
+  "hydrodynamics": {
+    "opt_in_model": "maritime-v2",
+    "legacy_model": "wet-surface-v1 unchanged",
+    "water_force_owner": "distributed maritime hydrodynamics; exclude only legacy empirical Water overlap and attempted-cell-contact impulses",
+    "retained_momentum_paths": [
+      "booked spray recoil",
+      "ballistic impacts",
+      "non-Water contacts",
+      "granular and hard-surface coupling"
+    ],
+    "propulsion": "optional finite shaft rating; positive isolated impulse work bound includes mass and stern pitch torque",
+    "limits": [
+      "planar numerical approximation",
+      "no resolved CFD",
+      "no exact global cellular fluid momentum conservation"
+    ]
+  },
+  "machinery": {
+    "tow_lines": 8,
+    "casting_radius_cells": 96,
+    "line_length_cells": [
+      4,
+      300
+    ],
+    "constraints": "finite unilateral equal-and-opposite force and COM torque with slack and breakaway",
+    "flooding": "versioned submerged breaches, valves, bilge, shared Water ballast, trim, emergency discharge",
+    "depth": "bounded integral governor meters actual tank Water; no vertical control force",
+    "damage": "exterior seal damage from actual contact impulse; no structural fracture"
+  },
+  "compatibility": {
+    "immutable_catalog_definition_hashes": "preserved",
+    "vessels": 9,
+    "scenes": 16,
+    "canvas_presets": 7,
+    "principal_width_height": [
+      8192,
+      1024
+    ],
+    "lab_schedules": 11,
+    "rectangle_cap": 32768,
+    "global_solver_defaults": "unchanged",
+    "rapier_version": "unchanged",
+    "production_runtime_pointers": "unchanged"
+  },
+  "water_adapters": {
+    "live": [
+      "wave-flow-v1",
+      "current Water",
+      "inertial Water",
+      "pressure-flow-v1"
+    ],
+    "voyage_carriers": [
+      "Wave"
+    ],
+    "pf_bulk": "successor under development; excluded from this checkpoint",
+    "pressure_repair": "explicit workbench_pressure_large_repair only; global 4Mi budget retained; admitted maritime PF selects 1<<28 budget and dense backoff"
+  },
+  "adopted_components": [
+    {
+      "donor_pr": 920,
+      "commit": "e8e60a5f0",
+      "component": "exact hot cell lookup",
+      "qualification_limit": "new-host principal quiet pair neutral/adverse; no new performance claim"
+    },
+    {
+      "donor_pr": 920,
+      "commit": "b2daf62bf",
+      "component": "dense pressure repair/backoff isolated behind explicit maritime budget"
+    },
+    {
+      "donor_pr": 948,
+      "commit": "6829f9e",
+      "component": "exact pressure-only pending presentation compaction",
+      "default": "disabled"
+    }
+  ],
+  "voyage": {
+    "envelope": "pixelboats-voyage-v2",
+    "migration": "authenticated Wave v1 retains exact external bytes, compartment cells and original physical states",
+    "retained": [
+      "damage",
+      "valves",
+      "Water tanks",
+      "depth integral",
+      "solid ballast",
+      "cargo identities",
+      "attachments",
+      "winches",
+      "camera",
+      "navigation progress"
+    ],
+    "reopen_input": "held controls neutral; fresh owner epoch"
+  },
+  "local_evidence": {
+    "status": "diagnostic; pinned engine/Rapier but GCC14.2 differs from hosted GCC13.3",
+    "native_after_water_force_fix": "c47d59266c4b5f3497add70dfdfac53725b3c9994095206ba0b7518ce7f56cf0",
+    "native_with_explicit_pressure_repair": "c50e88af35c05ab13b81362f6b951d1b94ba879ff300d29d8b3f6421c9c222c7",
+    "completed_populations": {
+      "original_hydromechanics": 143,
+      "original_geometry": 43,
+      "original_workbench": 267,
+      "original_scene_canvas_contracts": 199384,
+      "historical_voyage_migration": 58,
+      "maritime_hydrodynamics_and_power": 791,
+      "conservative_marine_flooding": 19360,
+      "depth_damage_sinking_refloating": 8767,
+      "marine_voyage_creator": 34,
+      "marine_voyage_fresh_child": 51,
+      "authored_cargo_and_rescue": 63
+    }
+  },
+  "required_delivery_evidence": [
+    "exact-source Linux/Windows candidate runtimes",
+    "all inherited source qualification processes",
+    "eight continuous expedition jobs",
+    "complete fresh extracted Windows package campaign",
+    "four independently extracted expedition entry jobs",
+    "full and exact compact graphical witnesses"
+  ],
+  "owner_acceptance": {
+    "status": "pending",
+    "platform": "Windows 11 / Ryzen 5 5600X / TITAN RTX / 1920x1080 / Godot 4.7 Compatibility",
+    "targets": {
+      "presentation_fps": 60,
+      "semantic_hz": 60
+    },
+    "hosted_results_are_owner_performance": false
+  },
+  "reversal": "Existing voyages retain explicit model and format. Remove optional new-profile selections to return new starts to legacy forces; no global policy migration. Do not discard wet owners or translate unknown voyage formats."
+}

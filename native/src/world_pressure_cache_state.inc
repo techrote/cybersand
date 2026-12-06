@@ -175,6 +175,10 @@ struct World::PressureCache {
     std::uint64_t certificate_accounted_reuses=0, certificate_accounted_saved=0;
     std::uint64_t certificate_water_calls_begin=0, certificate_prior_water_calls=0;
     bool use_heads = false;
+    // O1b warm-up admission: set by every index rebuild; a dense repair right
+    // after an admitted warm-up backs further warm-ups off (derived only).
+    bool fresh_index = false, warmed_last_tick = false;
+    std::uint32_t warmup_wait = 0, warmup_backoff = 0;
     bool gas_ready = false;
     std::size_t gas_member_limit = 0;
     std::vector<GasMember> gas_members;

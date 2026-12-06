@@ -53,6 +53,19 @@ class QualificationEvidence(unittest.TestCase):
         principal = {"passed":True,"checks":100,"failures":[],"extent":[8192,1024],"semantic_ticks":4000,
             "physical_ticks":4000,"furthest_x":7984,"far_edge_paint_acknowledged":True,"headless":True,
             "neutral_input_rearmed":True,"pilot_control_acknowledged":True,"source_revision":"a"*40}
+        graphical["performance"] = {"pending_compact_enabled":False, **{clock:{"count":180,
+            "mean":25.0,"p50":24.0,"p95":28.0,"p99":29.0,"maximum":30.0}
+            for clock in ("frame_wall_ms","native_step_ms","coupled_step_ms","upload_ms")}}
+        graphical["publication_trace"] = [{"rectangles":128,"bytes":4096,"render_serial":i+2,
+            "acknowledged_serial":i+1} for i in range(6)]
+        compact_graphical = copy.deepcopy(graphical)
+        compact_graphical["performance"]["pending_compact_enabled"] = True
+        marine_voyage = {"suite":"pixelboats_marine_voyage","passed":True,"completed":True,
+            "fresh_process":True,"checks":34,"failures":[],"child_mode":False,"creation_only":False,
+            "process_nonce":"5"*32,"source_revision":"a"*40,"native_sha256":"b"*64}
+        marine_voyage["child"] = {**marine_voyage,"checks":51,"child_mode":True,"process_nonce":"6"*32,
+            "comparison":{"exact_world_bytes":True,"exact_world_hash":True,"exact_internal_cells":True,
+                          "exact_internal_quantity":True,"continued_target_distance":2.0,"continued_peak_load":15.0}}
         text = {
             "test_pixelboats_legacy_import": "PIXELBOATS_LEGACY_IMPORT PASS checks=34 actual_physics_ticks=12 source_commit=99a28299703b94bb4403b27c2cfcd88852e134f1\n",
             "test_pixelboats_cruise": "PIXELBOATS_CRUISE_RESULT "+json.dumps(cruise)+"\n",
@@ -71,11 +84,28 @@ class QualificationEvidence(unittest.TestCase):
             "test_pixelboats_flooding": "{\"suite\":\"pixelboats_flooding\",\"checks\":100,\"failures\":0,\"semantic_ticks\":1200}\n",
             "test_pixelboats_renaissance_mechanics": "PIXELBOATS_RENAISSANCE_MECHANICS: 100 checks, 0 failures, 1800 semantic steps\n",
             "test_pixelboats_large_world_display": "PIXELBOATS_LARGE_WORLD_DISPLAY_RESULT "+json.dumps(graphical)+"\n",
+            "test_pixelboats_large_world_display_compact": "PIXELBOATS_LARGE_WORLD_DISPLAY_RESULT "+json.dumps(compact_graphical)+"\n",
+            "test_pixelboats_render_pending": "PIXELBOATS_RENDER_PENDING: 65 checks, 0 failures\n",
             "test_pixelboats_large_world": "PIXELBOATS_LARGE_WORLD_RESULT "+json.dumps(principal)+"\n",
             "import": "Godot engine import complete\n",
             "test_pixelboats_worker": "PIXELBOATS_WORKER: 23 checks, 0 failures\n",
             "test_pixelboats_water_driver": "PIXELBOATS_WATER_DRIVER: PASS (269 checks, 0 failures)\n",
             "test_pixelboats_hydromechanics": "PIXELBOATS_HYDROMECHANICS: 81 checks, 0 failures\n",
+            "test_pixelboats_maritime_hydrodynamics": "PIXELBOATS_MARITIME_HYDRODYNAMICS: 791 checks, 0 failures\n",
+            "test_pixelboats_towing": "PIXELBOATS_TOWING: 44 checks, 0 failures\n",
+            "test_pixelboats_marine_voyage": "PIXELBOATS_MARINE_VOYAGE_RESULT "+json.dumps(marine_voyage)+"\n",
+            "test_pixelboats_maritime_workbench": "PIXELBOATS_MARITIME_WORKBENCH_RESULT "+json.dumps({
+                "suite":"pixelboats_maritime_workbench","passed":True,"completed":True,"checks":63,"failures":[],
+                "source_revision":"a"*40,"native_sha256":"b"*64,"operations":[
+                    {"route":route,"body_count":count,"peak_load":15.0,"target_before":[200.0,300.0],"target_after":[180.0,300.0]}
+                    for route,count in (("cargo_route",12),("archipelago",11))]})+"\n",
+            "test_pixelboats_marine_operations": "PIXELBOATS_MARINE_OPERATIONS: 8767 checks, 0 failures\n",
+            "test_pixelboats_marine_flooding": "PIXELBOATS_MARINE_FLOODING: 19360 checks, 0 failures\n",
+            "test_pixelboats_voyage_migration": "PIXELBOATS_VOYAGE_MIGRATION_RESULT "+json.dumps({
+                "suite":"pixelboats_voyage_migration","passed":True,"checks":58,"failures":[],
+                "legacy_file_sha256":"cefb35d809926460c9e4c5a518e4160d842e13a96cd98e6cdc771174f585632e",
+                "external_bytes_equal":True,"compartments_equal":True,"continued":True,
+                "source_revision":"a"*40,"native_sha256":"b"*64})+"\n",
             "test_pixelboats_workbench": 'PIXELBOATS_WORKBENCH_RESULT {"checks":128,"failures":[],"passed":true,"headless":false}\n',
         }
         self.report = {"schema":"cybersand-pixelboats-qualification-v1", "status":"passed",
@@ -90,7 +120,7 @@ class QualificationEvidence(unittest.TestCase):
             log.write_text(output)
             self.report["results"].append({"name":name,"status":"passed","returncode":0,
                 "natural_completion":True,"log":log.name,"log_sha256":qualify.sha(log),
-                "completion":qualify.completion(name,output),"requires_display":name.endswith("workbench") or name=="test_pixelboats_large_world_display",
+                "completion":qualify.completion(name,output),"requires_display":name.endswith("workbench") or name in qualify.DISPLAY_CASES,
                 "command":["pinned-godot", "--path", "source-matched-project"]})
         self.save()
 
@@ -104,6 +134,54 @@ class QualificationEvidence(unittest.TestCase):
 
     def test_complete_original_logs_are_required(self):
         self.assertEqual(qualify.verify_report(self.path,require_graphical=True),self.report)
+
+    def test_maritime_populations_and_unique_success_are_required(self):
+        for name, marker, minimum in (
+            ("test_pixelboats_maritime_hydrodynamics", "PIXELBOATS_MARITIME_HYDRODYNAMICS", 791),
+            ("test_pixelboats_towing", "PIXELBOATS_TOWING", 44),
+            ("test_pixelboats_render_pending", "PIXELBOATS_RENDER_PENDING", 65),
+            ("test_pixelboats_marine_operations", "PIXELBOATS_MARINE_OPERATIONS", 8767),
+            ("test_pixelboats_marine_flooding", "PIXELBOATS_MARINE_FLOODING", 19360),
+        ):
+            footer = f"{marker}: {minimum} checks, 0 failures\n"
+            self.assertEqual(qualify.completion(name, footer)["checks"], minimum)
+            for bad in (footer.replace(str(minimum), str(minimum-1)),
+                        footer.replace("0 failures", "1 failures"), footer+footer):
+                with self.subTest(name=name,footer=bad), self.assertRaises(ValueError):
+                    qualify.completion(name,bad)
+
+    def test_migration_requires_actual_cp05_bytes_and_continuation(self):
+        base = next(row["completion"] for row in self.report["results"] if row["name"] == "test_pixelboats_voyage_migration")
+        for key,value in (("checks",57),("passed",False),("failures",["bad"]),
+                          ("legacy_file_sha256","0"*64),("external_bytes_equal",False),
+                          ("compartments_equal",False),("continued",False)):
+            receipt = {**base,key:value}
+            with self.subTest(field=key),self.assertRaises(ValueError):
+                qualify.completion("test_pixelboats_voyage_migration","PIXELBOATS_VOYAGE_MIGRATION_RESULT "+json.dumps(receipt)+"\n")
+
+    def test_marine_voyage_requires_two_exact_continued_lifetimes(self):
+        base = next(row["completion"] for row in self.report["results"] if row["name"] == "test_pixelboats_marine_voyage")
+        changes = [("checks", 33), ("completed", False), ("child", "checks", 50),
+            ("child", "process_nonce", base["process_nonce"]), ("child", "native_sha256", "c"*64),
+            ("child", "comparison", "exact_internal_cells", False),
+            ("child", "comparison", "continued_target_distance", .5),
+            ("child", "comparison", "continued_peak_load", float("nan"))]
+        for change in changes:
+            receipt = copy.deepcopy(base)
+            target = receipt
+            for key in change[:-2]: target = target[key]
+            target[change[-2]] = change[-1]
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                qualify.completion("test_pixelboats_marine_voyage", "PIXELBOATS_MARINE_VOYAGE_RESULT "+json.dumps(receipt)+"\n")
+
+    def test_authored_operations_require_real_rosters_and_motion(self):
+        base = next(row["completion"] for row in self.report["results"] if row["name"] == "test_pixelboats_maritime_workbench")
+        for field,value in (("route","long_coast"),("body_count",1),("peak_load",0.0),
+                            ("target_after",[200.0,300.0]),("target_before",[float("nan"),300.0])):
+            receipt = copy.deepcopy(base)
+            receipt["operations"][0][field] = value
+            with self.subTest(field=field),self.assertRaises(ValueError):
+                qualify.completion("test_pixelboats_maritime_workbench", "PIXELBOATS_MARITIME_WORKBENCH_RESULT "+json.dumps(receipt)+"\n")
 
     def test_incomplete_failed_development_and_implicit_statuses_refuse(self):
         baseline=copy.deepcopy(self.report)
@@ -194,6 +272,19 @@ class QualificationEvidence(unittest.TestCase):
         for view in receipt["views"]: view["screenshot_sha256"] = "0"*64
         with self.assertRaises(ValueError):
             qualify.completion("test_pixelboats_large_world_display","PIXELBOATS_LARGE_WORLD_DISPLAY_RESULT "+json.dumps(receipt)+"\n")
+
+    def test_maritime_graphics_require_finite_clocks_and_valid_acknowledgements(self):
+        base = next(row["completion"] for row in self.report["results"] if row["name"] == "test_pixelboats_large_world_display")
+        for field,value in (("frame_wall_ms",{}),("native_step_ms",{"count":0}),("pending_compact_enabled",True)):
+            receipt = copy.deepcopy(base)
+            receipt["performance"][field] = value
+            with self.subTest(field=field),self.assertRaises(ValueError):
+                qualify.completion("test_pixelboats_large_world_display","PIXELBOATS_LARGE_WORLD_DISPLAY_RESULT "+json.dumps(receipt)+"\n")
+        for field,value in (("rectangles",32769),("acknowledged_serial",999)):
+            receipt = copy.deepcopy(base)
+            receipt["publication_trace"][0][field] = value
+            with self.subTest(field=field),self.assertRaises(ValueError):
+                qualify.completion("test_pixelboats_large_world_display","PIXELBOATS_LARGE_WORLD_DISPLAY_RESULT "+json.dumps(receipt)+"\n")
 
     def test_principal_journey_requires_actual_control_admission(self):
         base = next(row["completion"] for row in self.report["results"] if row["name"] == "test_pixelboats_large_world")

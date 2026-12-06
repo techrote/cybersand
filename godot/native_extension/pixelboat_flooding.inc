@@ -17,19 +17,42 @@ bool CyberNativeCellWorld::parse_pixelboat_flood(WorkbenchBody& next,const Workb
     if (!row.has("pixelboat_flood")) return !live || !previous.flood.enabled;
     if (!next.hydro.enabled || !next.dynamic_mass || row["pixelboat_flood"].get_type()!=Variant::DICTIONARY) return false;
     const Dictionary value=row["pixelboat_flood"];
-    if (value.size()!=5 || pixelboat_integer(value,"version")!=1 ||
+    const auto version=pixelboat_integer(value,"version");
+    if ((version!=1 && version!=2) || value.size()!=(version==1?5:18) ||
         value.get("bilge",Variant()).get_type()!=Variant::BOOL) return false;
     const auto mask=pixelboat_integer(value,"valve_mask");
     double ingress=0,bilge=0;
     if (mask<0 || mask>7 || !pixelboat_number(value,"ingress_per_second",0,32,ingress) ||
         !pixelboat_number(value,"bilge_per_second",0,64,bilge)) return false;
     if (live && !previous.flood.enabled) return false;
-    next.flood={true,static_cast<bool>(value["bilge"]),static_cast<std::int32_t>(mask),ingress,bilge};
+    PixelboatFloodConfig config;
+    config.enabled=true;config.bilge=static_cast<bool>(value["bilge"]);
+    config.valve_mask=static_cast<std::int32_t>(mask);
+    config.ingress_per_second=ingress;config.bilge_per_second=bilge;
+    if (version==2) {
+        double ax=0,ay=0,bx=0,by=0,depth=0;
+        if (!pixelboat_number(value,"breach_a",0,1,config.breaches[0]) ||
+            !pixelboat_number(value,"breach_b",0,1,config.breaches[1]) ||
+            !pixelboat_number(value,"breach_a_x",-64,64,ax) || !pixelboat_number(value,"breach_a_y",-64,64,ay) ||
+            !pixelboat_number(value,"breach_b_x",-64,64,bx) || !pixelboat_number(value,"breach_b_y",-64,64,by) ||
+            !pixelboat_number(value,"tank_fill",-1,1,config.tank_fill) ||
+            (config.tank_fill<0 && config.tank_fill!= -1) ||
+            !pixelboat_number(value,"tank_trim",-1,1,config.tank_trim) ||
+            !pixelboat_number(value,"tank_rate",0,64,config.tank_rate) ||
+            !pixelboat_number(value,"depth_target",0,16384,depth) ||
+            value.get("emergency_blow",Variant()).get_type()!=Variant::BOOL ||
+            value.get("damage_enabled",Variant()).get_type()!=Variant::BOOL ||
+            value.get("depth_hold",Variant()).get_type()!=Variant::BOOL) return false;
+        config.marine=true;
+        config.emergency_blow=static_cast<bool>(value["emergency_blow"]);
+        config.damage_enabled=static_cast<bool>(value["damage_enabled"]);
+        config.breach_points={sampled_vec(ax,ay),sampled_vec(bx,by)};
+    }
+    next.flood=config;
     return true;
 }
 void CyberNativeCellWorld::pixelboat_flooding_before_tick() {
     if (!world_ || world_->has_failed() || !workbench_ || !workbench_->valid ||
-        world_->pressure_flow_enabled() ||
         world_->completed_tick_index()-workbench_->prepared_tick>1U) return;
     const auto tick=world_->completed_tick_index();
     const auto quantum=world_->config().water_experiment_policy.maximum();
@@ -56,75 +79,106 @@ void CyberNativeCellWorld::pixelboat_flooding_before_tick() {
             const auto p=origin+sampled_vec(x,y).rotated(angle);
             return Vector2i(static_cast<int>(std::floor(p.x)),static_cast<int>(std::floor(p.y)));
         };
-        const auto velocity=[&](int x,int y,std::uint32_t amount) {
-            Vector2 out;
-            if (world_->wave_flow_enabled()) {
-                const double flux=.5*(static_cast<double>(world_->wave_flow_flux(x-1,y))+world_->wave_flow_flux(x,y));
-                const double speed=flux/4096./std::max(1.,std::min(static_cast<double>(amount),static_cast<double>(quantum)))*
-                    world_->config().wave_flow.substeps/body.dt;
-                out.x=static_cast<real_t>(std::clamp(speed,-2./body.dt,2./body.dt));
-            } else if (world_->inertial_family(cybersand::Material::Water)) {
-                const auto cell=world_->inertial_cell(x,y);
-                if (cell.available) out=sampled_vec(cell.vx/(16.*body.dt),cell.vy/(16.*body.dt));
-            }
-            return out;
-        };
-        for (std::size_t compartment=0;compartment<2;++compartment) {
-            auto& credit=state.ingress_credit[compartment];
-            if ((owner.flood.valve_mask&(1<<compartment))==0) {credit=0;continue;}
-            credit=std::min(2.*quantum,credit+owner.flood.ingress_per_second*.5*quantum*body.dt);
-            auto budget=static_cast<std::uint32_t>(credit);
+        // Every transfer has one authoritative external write and one exact
+        // reservoir receipt. Bounded searches are shared by valves, pumps and
+        // damage; no controller can claim an unavailable amount of Water.
+        const auto intake=[&](std::size_t compartment,Vector2i point,std::uint32_t budget) {
+            std::uint32_t transferred=0;
             budget=static_cast<std::uint32_t>(std::min<std::uint64_t>(budget,state.water.room(compartment,quantum)));
-            const auto point=world_point(compartment==0?left-1.5:right+1.5,3.);
             bool wet=false;
             for (int dy=-1;dy<=1 && budget;++dy) for (int dx=-1;dx<=1 && budget;++dx) {
                 const auto x=point.x+dx,y=point.y+dy;
                 if (!in_bounds(x,y) || world_->transient_obstacle_at(x,y) ||
                     world_->stored_material(x,y)!=cybersand::Material::Water) continue;
                 wet=true;
-                const auto available=world_->whole_cell_water_enabled()?quantum:world_->stored_state_a(x,y);
-                auto amount=std::min<std::uint32_t>(budget,available);
-                if (world_->whole_cell_water_enabled()) amount=budget>=available?available:0;
+                const auto sample=cybersand::marine_water::observe(*world_,x,y,body.dt);
+                const auto incoming=sampled_vec(sample.vx,sample.vy);
+                const auto amount=world_->withdraw_water_quantity(x,y,budget);
                 if (!amount) continue;
-                const auto incoming=velocity(x,y,available);
-                const auto remainder=static_cast<std::uint16_t>(available-amount);
-                const auto b=world_->stored_state_b(x,y);
-                if (!world_->set_cell_state(x,y,remainder?cybersand::Material::Water:cybersand::Material::Empty,remainder,remainder?b:0)) continue;
-                const auto accepted=state.water.receive(compartment,amount,quantum);
-                if (accepted!=amount) throw std::runtime_error("Pixelboat reservoir capacity accounting failed");
+                if (state.water.receive(compartment,amount,quantum)!=amount)
+                    throw std::runtime_error("Pixelboat reservoir capacity accounting failed");
                 state.incoming_momentum+=incoming*static_cast<real_t>(amount);
-                credit-=amount; budget-=amount; state.last_ingress+=amount;
+                budget-=amount;transferred+=amount;state.last_ingress+=amount;
                 state.cumulative_ingress+=amount;changed=true;
             }
             if (!wet) ++state.dry_intakes;
-        }
-        for (std::size_t compartment=0;compartment<2;++compartment) {
-            auto& credit=state.bilge_credit[compartment];
-            if (!owner.flood.bilge) {credit=0;continue;}
-            credit=std::min(2.*quantum,credit+owner.flood.bilge_per_second*.5*quantum*body.dt);
-            auto budget=static_cast<std::uint32_t>(std::min<std::uint64_t>(
-                static_cast<std::uint32_t>(credit),state.water.quantity(compartment)));
-            const auto point=world_point(compartment==0?left-2.5:right+2.5,-9.);
+            return transferred;
+        };
+        const auto discharge=[&](std::size_t compartment,Vector2i point,std::uint32_t budget) {
+            std::uint32_t transferred=0;
+            budget=static_cast<std::uint32_t>(std::min<std::uint64_t>(budget,state.water.quantity(compartment)));
             bool outlet=false;
             for (int dy=-1;dy<=1 && budget;++dy) for (int dx=-1;dx<=1 && budget;++dx) {
                 const auto x=point.x+dx,y=point.y+dy;
                 if (!in_bounds(x,y) || world_->transient_obstacle_at(x,y)) continue;
                 const auto material=world_->stored_material(x,y);
                 if (material!=cybersand::Material::Empty && material!=cybersand::Material::Water) continue;
-                const std::uint32_t old=material==cybersand::Material::Water?world_->stored_state_a(x,y):0U;
-                const auto limit=world_->wave_flow_enabled()?static_cast<std::uint32_t>(world_->config().wave_flow.maximum_mass):quantum;
-                if (old>=limit) continue;
-                auto amount=std::min<std::uint32_t>(budget,limit-old);
-                if (world_->whole_cell_water_enabled()) amount=old==0 && budget>=quantum?quantum:0;
+                const double outlet_vx=body.velocity.x-body.angular_velocity*(y+.5-body.com.y);
+                const auto flow=static_cast<std::int16_t>(std::clamp(outlet_vx*body.dt*
+                    cybersand::PressureFlowParameters::kFlowScale,-32768.,32767.));
+                const auto amount=world_->deposit_water_quantity(x,y,budget,flow);
                 if (!amount) continue;
-                const auto b=material==cybersand::Material::Water?world_->stored_state_b(x,y):0U;
-                if (!world_->set_cell_state(x,y,cybersand::Material::Water,static_cast<std::uint16_t>(old+amount),static_cast<std::uint8_t>(b))) continue;
                 if (state.water.drain(compartment,amount)!=amount)
-                    throw std::runtime_error("Pixelboat bilge quantity accounting failed");
-                credit-=amount;budget-=amount;state.last_discharge+=amount;state.cumulative_discharge+=amount;
+                    throw std::runtime_error("Pixelboat discharge quantity accounting failed");
+                budget-=amount;transferred+=amount;state.last_discharge+=amount;state.cumulative_discharge+=amount;
                 changed=outlet=true;
             }
             if (budget && !outlet) ++state.blocked_outlets;
+            return transferred;
+        };
+        const bool controlled=owner.flood.marine && owner.flood.tank_fill>=0;
+        const auto targets=cybersand::pixelboat::ballast_targets(owner.flood.tank_fill,owner.flood.tank_trim,quantum);
+        for (std::size_t compartment=0;compartment<2;++compartment) {
+            auto& credit=state.ingress_credit[compartment];
+            const bool manual=(owner.flood.valve_mask&(1<<compartment))!=0;
+            const auto quantity=state.water.quantity(compartment);
+            const bool fill=controlled && !owner.flood.bilge && !owner.flood.emergency_blow && quantity<targets[compartment];
+            if (!manual && !fill) {credit=0;continue;}
+            const double rate=(manual?owner.flood.ingress_per_second:owner.flood.tank_rate)*.5;
+            credit=std::min(2.*quantum,credit+rate*quantum*body.dt);
+            auto budget=static_cast<std::uint32_t>(credit);
+            if (!manual) budget=static_cast<std::uint32_t>(std::min<std::uint64_t>(budget,targets[compartment]-quantity));
+            const auto point=world_point(compartment==0?left-1.5:right+1.5,3.);
+            credit-=intake(compartment,point,budget);
+        }
+        for (std::size_t compartment=0;compartment<2;++compartment) {
+            auto& credit=state.bilge_credit[compartment];
+            const auto quantity=state.water.quantity(compartment);
+            const bool trim_down=controlled && quantity>targets[compartment];
+            if (!owner.flood.bilge && !owner.flood.emergency_blow && !trim_down) {credit=0;continue;}
+            const double rate=(owner.flood.emergency_blow?64.:
+                owner.flood.bilge?owner.flood.bilge_per_second:owner.flood.tank_rate)*.5;
+            credit=std::min(2.*quantum,credit+rate*quantum*body.dt);
+            auto budget=static_cast<std::uint32_t>(std::min<std::uint64_t>(
+                static_cast<std::uint32_t>(credit),quantity));
+            if (!owner.flood.bilge && !owner.flood.emergency_blow)
+                budget=static_cast<std::uint32_t>(std::min<std::uint64_t>(budget,quantity-targets[compartment]));
+            const auto point=world_point(compartment==0?left-2.5:right+2.5,-9.);
+            credit-=discharge(compartment,point,budget);
+        }
+        if (owner.flood.marine) for (std::size_t compartment=0;compartment<2;++compartment) {
+            auto& credit=state.breach_credit[compartment];
+            if (owner.flood.breaches[compartment]<=0) {credit=0;continue;}
+            const auto local=owner.flood.breach_points[compartment];
+            const auto point=world_point(local.x,local.y);
+            // Vertical free-surface head is measured through contiguous real
+            // Water, with a finite sixteen-cell ceiling. A dry breach cannot
+            // draw sea Water merely because another part of the hull is wet.
+            double external_head=0;
+            for (int depth=0;depth<16;++depth) {
+                if (!in_bounds(point.x,point.y-depth) || world_->transient_obstacle_at(point.x,point.y-depth) ||
+                    world_->stored_material(point.x,point.y-depth)!=cybersand::Material::Water) break;
+                const double occupied=cybersand::marine_water::observe(*world_,point.x,point.y-depth,body.dt).wet;
+                external_head+=occupied;
+                if (occupied<1.) break;
+            }
+            const double internal_head=state.water.head_at(compartment,local.x,local.y,
+                std::sin(body.rotation),std::cos(body.rotation),quantum);
+            const double rate=cybersand::pixelboat::breach_rate(owner.flood.breaches[compartment],external_head-internal_head);
+            if (rate*credit<0) credit=0;
+            credit=std::clamp(credit+rate*quantum*body.dt,-2.*quantum,2.*quantum);
+            if (credit>=1 && external_head>0) credit-=intake(compartment,point,static_cast<std::uint32_t>(credit));
+            else if (credit<= -1) credit+=discharge(compartment,point,static_cast<std::uint32_t>(-credit));
         }
         // Bit 2 opens the independent internal equalization manifold. Its
         // metered pump transfers only between the two existing local owners;
@@ -160,6 +214,11 @@ Dictionary CyberNativeCellWorld::pixelboat_flood_result(std::size_t id) const {
     PackedInt32Array amounts;for (std::size_t c=0;c<2;++c) amounts.push_back(static_cast<std::int32_t>(state.water.quantity(c)));
     out["compartment_quantities"]=amounts;
     out["valve_mask"]=owner.flood.valve_mask;out["bilge"]=owner.flood.bilge;
+    out["marine"]=owner.flood.marine;
+    out["breach_a"]=owner.flood.breaches[0];out["breach_b"]=owner.flood.breaches[1];
+    out["tank_fill"]=owner.flood.tank_fill;out["tank_trim"]=owner.flood.tank_trim;
+    out["tank_rate"]=owner.flood.tank_rate;out["emergency_blow"]=owner.flood.emergency_blow;
+    out["tank_actual_fill"]=static_cast<double>(state.water.quantity())/(cybersand::pixelboat::kCellCount*quantum);
     out["ingress_per_second"]=owner.flood.ingress_per_second;out["bilge_per_second"]=owner.flood.bilge_per_second;
     out["last_ingress"]=state.last_ingress;out["last_discharge"]=state.last_discharge;
     out["cumulative_ingress"]=static_cast<std::int64_t>(state.cumulative_ingress);
@@ -185,10 +244,12 @@ Dictionary CyberNativeCellWorld::get_pixelboat_flooding_state() const {
         const auto& state=workbench_->floods[id];PackedInt32Array cells;
         for (auto q:state.water.cells) cells.push_back(q);
         row["cells"]=cells;
-        PackedFloat64Array ingress,bilge;
+        PackedFloat64Array ingress,bilge,breach;
         for (double v:state.ingress_credit) ingress.push_back(v);
         for (double v:state.bilge_credit) bilge.push_back(v);
+        for (double v:state.breach_credit) breach.push_back(v);
         row["ingress_credit"]=ingress;row["bilge_credit"]=bilge;
+        row["breach_credit"]=breach;
         owners.push_back(row);total+=state.water.quantity();
     }
     out["owners"]=owners;out["quantity"]=static_cast<std::int64_t>(total);
@@ -249,6 +310,18 @@ bool CyberNativeCellWorld::restore_pixelboat_flooding_value(Workbench& target,co
             if (!std::isfinite(ingress[c]) || !std::isfinite(bilge[c]) || ingress[c]<0 || bilge[c]<0 ||
                 ingress[c]>2.*quantum || bilge[c]>2.*quantum) return false;
             state.ingress_credit[c]=ingress[c];state.bilge_credit[c]=bilge[c];
+        }
+        // Version-1 Wave voyages have no damage-flow credit. New voyages keep
+        // the fractional demand, including its direction, at the same paused
+        // native boundary as the exact compartment cells.
+        if (row.has("breach_credit")) {
+            if (row["breach_credit"].get_type()!=Variant::PACKED_FLOAT64_ARRAY) return false;
+            const PackedFloat64Array breach=row["breach_credit"];
+            if (breach.size()!=2) return false;
+            for (int c=0;c<2;++c) {
+                if (!std::isfinite(breach[c]) || std::abs(breach[c])>2.*quantum) return false;
+                state.breach_credit[c]=breach[c];
+            }
         }
         const auto revision=pixelboat_integer(row,"revision"),added=pixelboat_integer(row,"cumulative_ingress"),
             removed=pixelboat_integer(row,"cumulative_discharge");

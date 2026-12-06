@@ -15,7 +15,7 @@
         "Name verified recovery coverage and limitations; a base hash or export identity does not prove current commit or backup coverage."
       ],
       "sources": [
-        "../../SOURCE-PROVENANCE.json",
+        "operations/source-checkpoint-and-recovery.md",
         "../AGENTS.md",
         "audits/2026-09-08-documentation-audit.md"
       ],
@@ -69,7 +69,7 @@
       "sources": [
         "../tools/build_web.py",
         "../godot/native_extension/cyber_native_cell_world.cpp",
-        "../../docs/WEB_THREADING.md"
+        "operations/web-threading.md"
       ]
     },
     {
@@ -484,10 +484,9 @@
         "Use local dev wrappers and distinguish local override from historical release provenance."
       ],
       "sources": [
-        "../../tools/dev.py",
+        "operations/local-build-and-validation.md",
         "../tools/build_web.py",
-        "../tools/requirements-build.txt",
-        "../../docs/LOCAL_DEVELOPMENT.md"
+        "../tools/requirements-build.txt"
       ]
     },
     {
@@ -504,7 +503,7 @@
       ],
       "sources": [
         "../tools/build_web.py",
-        "../../tools/dev.py",
+        "operations/local-build-and-validation.md",
         "audits/2026-09-08-documentation-audit.md"
       ]
     },
@@ -523,7 +522,7 @@
       "sources": [
         "audits/m11/README.md",
         "audits/2026-09-08-documentation-audit.md",
-        "../../validation/browser-results.json",
+        "reference/validation-evidence.md",
         "audits/2026-10-19-mat002-review-and-validation.md"
       ]
     },
@@ -626,6 +625,6 @@
       "revision_sensitive": true
     }
   ],
-  "expectations_reviewed": "2026-09-08: original query wording retained; Q31 expected facts updated for explicit current/M11 gate separation. Metrics are not frozen-answer improvement claims. 2026-10-18 ACT-004: Q10 expected capacity corrected from 16 to 64 for current source. The 32 frozen query IDs and query wording are unchanged; this is a disclosed source-fact correction, not a retrieval-quality improvement claim. 2026-10-19 MAT-002: Q30 expected facts now distinguish separately recorded current Linux execution from what historical sanitizer and Windows results prove. Query IDs and wording remain unchanged; this is a disclosed source-fact correction, not a retrieval-quality improvement claim. 2026-11-24 CI-ENGINEERING-CLOSURE-001: one new, explicitly revision-sensitive CI-CLOSURE-001 question is appended; all previous 32 question IDs, wording and facts are unchanged by this mission. Added-question retrieval is reported separately and is not a frozen-suite improvement claim.",
+  "expectations_reviewed": "2026-09-08: original query wording retained; Q31 expected facts updated for explicit current/M11 gate separation. Metrics are not frozen-answer improvement claims. 2026-10-18 ACT-004: Q10 expected capacity corrected from 16 to 64 for current source. The 32 frozen query IDs and query wording are unchanged; this is a disclosed source-fact correction, not a retrieval-quality improvement claim. 2026-10-19 MAT-002: Q30 expected facts now distinguish separately recorded current Linux execution from what historical sanitizer and Windows results prove. Query IDs and wording remain unchanged; this is a disclosed source-fact correction, not a retrieval-quality improvement claim. 2026-11-24 CI-ENGINEERING-CLOSURE-001: one new, explicitly revision-sensitive CI-CLOSURE-001 question is appended; all previous 32 question IDs, wording and facts are unchanged by this mission. Added-question retrieval is reported separately and is not a frozen-suite improvement claim. 2026-12-06 MARITIME-004: repaired six dangling external-workspace source references to their existing canonical source/build/validation routes. All query IDs, wording, expected facts and populations remain unchanged; no retrieval-quality improvement is claimed.",
   "pixelboats_addendum": "2026-11-30; Q34\u2013Q35 extend the original development set, not held-out validation."
 }

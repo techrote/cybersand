@@ -3,6 +3,8 @@ const Profile=preload("res://scripts/pixelboat_profile.gd")
 const Controller=preload("res://scripts/pixelboat_controller.gd")
 const Mass=preload("res://scripts/pixelboat_mass.gd")
 const Equipment=preload("res://scripts/pixelboat_equipment.gd")
+const MARINE_FIELDS: Array[String]=["breach_a","breach_b","breach_a_x","breach_a_y","breach_b_x","breach_b_y",
+	"tank_fill","tank_trim","tank_rate","emergency_blow","damage_enabled","depth_hold","depth_target"]
 var rig: Node2D
 var equipment: RefCounted
 var settings: Dictionary={}
@@ -22,13 +24,23 @@ var acceleration:=Vector2.ZERO
 var last_transition: Dictionary={}
 var diagnostics: Dictionary={}
 var external_drives: Array[bool]=[]
+var water_density_value: float=0.02
+var last_damage: Dictionary={}
+var neutral_tank_fill: float=0.0
+var depth_integral: float=0.0
 
 func configure(owner: Node2D,tuning: Dictionary,water_density: float=0.02) -> bool:
 	rig=owner
+	water_density_value=water_density
 	settings=Profile.resolved_tuning(tuning)
 	if settings.is_empty(): return false
 	equipment=Equipment.new()
 	equipment.configure(rig,settings)
+	for key: String in ["initial_breach_a","initial_breach_b","initial_tank_fill","initial_tank_trim"]:
+		if not settings.has(key): continue
+		if int(flood_settings.version)==1: flood_settings=_marine_settings(flood_settings)
+		flood_settings[key.trim_prefix("initial_")]=settings[key]
+		flood_settings.damage_enabled=true
 	base_mass=rig._parts[0].mass
 	base_inertia=rig._parts[0].inertia
 	# Reserve all valid loading before committing a native owner. The 168-cell
@@ -50,11 +62,16 @@ func parameters(value: Dictionary) -> bool:
 	var candidate: Dictionary=settings.duplicate(true)
 	var water: Dictionary=flood_settings.duplicate(true)
 	for key: Variant in value:
-		if key in ["valve_mask","bilge","ingress_per_second","bilge_per_second"]: water[key]=value[key]
+		if key in MARINE_FIELDS:
+			if int(water.version)==1: water=_marine_settings(water)
+			water[key]=value[key]
+		elif key in ["valve_mask","bilge","ingress_per_second","bilge_per_second"]: water[key]=value[key]
 		else: candidate[key]=value[key]
 	if not Profile.validate_boat(candidate).is_empty() or not _valid_flood_settings(water): return false
 	if float(candidate.ballast)>float(equipment.geometry.ballast_capacity): return false
 	if candidate.anchor_mode!=settings.anchor_mode and equipment.anchor_state!="stowed": return false
+	if water.get("depth_hold",false)!=flood_settings.get("depth_hold",false) \
+		or water.get("depth_target",0.0)!=flood_settings.get("depth_target",0.0): depth_integral=0.0
 	settings=candidate
 	flood_settings=water
 	ballast=float(settings.ballast)
@@ -64,10 +81,30 @@ func parameters(value: Dictionary) -> bool:
 	rig._parts[0].angular_damp=float(settings.angular_damping)
 	return true
 
+func _marine_settings(previous: Dictionary) -> Dictionary:
+	var bounds: Rect2=equipment.geometry.hull_bounds
+	var result: Dictionary={"breach_a":0.0,"breach_b":0.0,"breach_a_x":bounds.position.x-1.5,"breach_a_y":3.0,
+		"breach_b_x":bounds.end.x+1.5,"breach_b_y":3.0,"tank_fill":-1.0,"tank_trim":0.0,"tank_rate":24.0,
+		"emergency_blow":false,"damage_enabled":false,"depth_hold":false,"depth_target":0.0}
+	result.merge(previous,true)
+	result.version=2
+	return result
+
 static func _valid_flood_settings(value: Variant) -> bool:
-	if not value is Dictionary or value.size()!=5 or not value.has_all(["version","valve_mask","bilge","ingress_per_second","bilge_per_second"]): return false
-	return value.version is int and value.version==1 and value.valve_mask is int and value.valve_mask>=0 and value.valve_mask<=7 and value.bilge is bool \
-		and Profile._range(value.ingress_per_second,0.0,32.0) and Profile._range(value.bilge_per_second,0.0,64.0)
+	if not value is Dictionary or not value.has_all(["version","valve_mask","bilge","ingress_per_second","bilge_per_second"]): return false
+	if not value.version is int or value.version not in [1,2] or value.size()!=(5 if value.version==1 else 18): return false
+	if not value.valve_mask is int or value.valve_mask<0 or value.valve_mask>7 or not value.bilge is bool \
+		or not Profile._range(value.ingress_per_second,0.0,32.0) or not Profile._range(value.bilge_per_second,0.0,64.0): return false
+	if value.version==1: return true
+	if not value.has_all(MARINE_FIELDS): return false
+	for key: String in ["breach_a","breach_b"]:
+		if not Profile._range(value[key],0.0,1.0): return false
+	for key: String in ["breach_a_x","breach_a_y","breach_b_x","breach_b_y"]:
+		if not Profile._range(value[key],-64.0,64.0): return false
+	for key: String in ["emergency_blow","damage_enabled","depth_hold"]:
+		if not value[key] is bool: return false
+	return (value.tank_fill==-1.0 or Profile._range(value.tank_fill,0.0,1.0)) and Profile._range(value.tank_trim,-1.0,1.0) \
+		and Profile._range(value.tank_rate,0.0,64.0) and Profile._range(value.depth_target,0.0,16384.0)
 
 func accept_flood(value: Dictionary) -> bool:
 	if not value.get("generation",null) is int or not value.get("revision",null) is int or int(value.revision)<0: return false
@@ -178,7 +215,83 @@ func cancel() -> void:
 	for key: String in ["pump","unweight","brace"]: diagnostics[key]=false
 	if diagnostics.has("attached_mass"): diagnostics["effective_weight"]=float(diagnostics.attached_mass)*rig._gravity*float(settings.base_gravity_multiplier)
 
+func _outside_hull(point: Vector2) -> bool:
+	for rectangle: Dictionary in rig.collision_rects(0):
+		if Rect2(Vector2(rectangle.center)-Vector2(rectangle.size)*0.5,rectangle.size).has_point(point): return false
+	return true
+
+func _exterior_breach(contact_local: Vector2,normal_local: Vector2) -> Vector2:
+	# Verify the exterior sample against the actual compound hull before
+	# retaining a fluid opening, including oblique impacts and shape seams.
+	var candidate: Vector2=contact_local-normal_local.normalized()*1.5
+	if _outside_hull(candidate): return candidate
+	for distance: float in [1.5,2.5,3.5]:
+		for direction: Vector2 in [Vector2.LEFT,Vector2.RIGHT,Vector2.UP,Vector2.DOWN]:
+			candidate=contact_local+direction*distance
+			if _outside_hull(candidate): return candidate
+	return Vector2.INF
+
+func _marine_advance(dt: float) -> void:
+	if int(flood_settings.version)!=2: return
+	var hull: RigidBody2D=rig._parts[0]
+	var pose: Transform2D=equipment._pose(0)
+	if bool(flood_settings.damage_enabled):
+		# Completed Rapier contacts cause persistent seal damage at their actual
+		# local impact points. The collider remains structurally intact; native
+		# Water admission independently requires the saved breach to be wet.
+		var direct: PhysicsDirectBodyState2D=PhysicsServer2D.body_get_direct_state(hull.get_rid())
+		if direct!=null:
+			var impulses: Array[float]=[0.0,0.0]
+			var points: Array[Vector2]=[Vector2.ZERO,Vector2.ZERO]
+			for index: int in range(mini(direct.get_contact_count(),8)):
+				var other: RID=direct.get_contact_collider(index)
+				var own_part: bool=false
+				for part: RigidBody2D in rig._parts:
+					if part.get_rid()==other: own_part=true
+				if own_part: continue
+				var impulse: float=direct.get_contact_impulse(index).length()
+				# The pinned Rapier backend returns a world normal despite the
+				# method's historical "local" name (qualified oblique wall hit).
+				var normal: Vector2=direct.get_contact_local_normal(index).rotated(-pose.get_rotation())
+				var point: Vector2=_exterior_breach(pose.affine_inverse()*direct.get_contact_local_position(index),normal)
+				if not is_finite(impulse) or not point.is_finite() or absf(point.x)>64.0 or absf(point.y)>64.0: continue
+				var compartment: int=0 if point.x<0.0 else 1
+				if impulse>impulses[compartment]:
+					impulses[compartment]=impulse
+					points[compartment]=point
+			for compartment: int in 2:
+				var excess: float=impulses[compartment]-hull.mass*32.0
+				if excess<=0.0: continue
+				var key: String="breach_a" if compartment==0 else "breach_b"
+				flood_settings[key]=minf(1.0,float(flood_settings[key])+minf(0.35,excess/(hull.mass*160.0)))
+				flood_settings[key+"_x"]=points[compartment].x
+				flood_settings[key+"_y"]=points[compartment].y
+				last_damage={"tick":rig._tick,"compartment":compartment,"impulse":impulses[compartment],
+					"point_local":points[compartment],"severity":flood_settings[key]}
+	if not bool(flood_settings.depth_hold) or bool(flood_settings.emergency_blow) or bool(flood_settings.bilge): return
+	var dry: float=base_mass+ballast
+	var displacement: float=0.0
+	for part: int in rig._parts.size():
+		if rig._detached.has(part): continue
+		if part>0: dry+=rig._parts[part].mass
+		for rectangle: Dictionary in rig.collision_rects(part):
+			displacement+=Vector2(rectangle.size).x*Vector2(rectangle.size).y*water_density_value
+	neutral_tank_fill=(displacement-dry)/maxf(0.001,168.0*water_density_value)
+	var velocity: Vector2=PhysicsServer2D.body_get_state(hull.get_rid(),PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
+	var error: float=float(flood_settings.depth_target)-pose.origin.y
+	# The bounded depth governor changes only metered Water demand. The actual
+	# force balance, pump rate, exterior Water and damaged seals determine motion.
+	var demand: float=neutral_tank_fill+depth_integral+0.018*error-0.065*velocity.y
+	var change: float=0.0015*error*dt
+	# Slow bounded integration compensates the cellular displacement reaction
+	# and changing cargo immersion. Anti-windup stops an unreachable target
+	# from accumulating an unbounded request. It still actuates only pumps.
+	if (demand>0.0 and demand<1.0) or (demand>=1.0 and change<0.0) or (demand<=0.0 and change>0.0):
+		depth_integral=clampf(depth_integral+change,-1.0,1.0)
+	flood_settings.tank_fill=clampf(neutral_tank_fill+depth_integral+0.018*error-0.065*velocity.y,0.0,1.0)
+
 func advance(action: Dictionary,dt: float) -> void:
+	_marine_advance(dt)
 	var buttons:=Controller.normalized_buttons(action.get("boat",{}))
 	if bool(buttons.get("ballast",false)) and not bool(previous_buttons.get("ballast",false)):
 		var capacity: float=equipment.geometry.ballast_capacity
@@ -202,7 +315,12 @@ func advance(action: Dictionary,dt: float) -> void:
 	previous_velocity=velocity
 	var wetness: float=float(rig._hydro_observation.get("propulsor_wetness",0.0)) if rig._tick-rig._hydro_received_step<=2 else 0.0
 	var mount: Vector2=Vector2(rig._definition.propulsor_mount)-body.center_of_mass
-	var response: Dictionary=rig._boat_controller.advance(action,pose.get_rotation(),mount,wetness,dt,angular,body.inertia)
+	var arm: Vector2=mount.rotated(pose.get_rotation())
+	var propulsor_velocity: Vector2=velocity+Vector2(-angular*arm.y,angular*arm.x)
+	var propulsor_flow: Vector2=rig._hydro_observation.get("propulsor_flow",rig._hydro_observation.get("mean_flow",Vector2.ZERO)) if rig._tick-rig._hydro_received_step<=2 else Vector2.ZERO
+	var propulsor_speed: float=(propulsor_velocity-propulsor_flow).dot(Vector2.RIGHT.rotated(pose.get_rotation()))
+	var response: Dictionary=rig._boat_controller.advance(action,pose.get_rotation(),mount,wetness,dt,angular,body.inertia,propulsor_speed,body.mass)
+	response["propulsor_flow"]=propulsor_flow
 	var gear: Dictionary=equipment.advance(action,dt,float(response.gravity_multiplier))
 	var forces: Array=gear.forces
 	var torques: Array=gear.torques
@@ -223,6 +341,9 @@ func advance(action: Dictionary,dt: float) -> void:
 		"position":pose.origin,"attitude":pose.get_rotation(),"gravity_multiplier":response.gravity_multiplier,
 		"parameters":settings.duplicate(true),"flood_settings":flood_settings.duplicate(true),
 		"flooding":flood.duplicate(true),"mass_transition":last_transition.duplicate(true)}
+	diagnostics["damage"]=last_damage.duplicate(true)
+	diagnostics["neutral_tank_fill"]=neutral_tank_fill
+	diagnostics["depth_integral"]=depth_integral
 	diagnostics.merge(equipment.observation(),true)
 	response.merge(diagnostics,true)
 	rig._boat_state=response
@@ -265,13 +386,19 @@ func state() -> Dictionary:
 func export_state() -> Dictionary:
 	var water: Dictionary=pending_flood if not pending_flood.is_empty() else flood
 	var center: Vector2=water.get("center_of_mass_local",Vector2.ZERO)
-	return {"version":1,"parameters":settings.duplicate(true),"flood_settings":flood_settings.duplicate(true),
+	var result: Dictionary={"version":1,"parameters":settings.duplicate(true),"flood_settings":flood_settings.duplicate(true),
 		"equipment":equipment.export_state(),"flood_loading":{"mass":float(water.get("mass",0.0)),
 			"inertia":float(water.get("inertia",0.0)),"center_of_mass_local":[center.x,center.y]}}
+	if int(flood_settings.version)==2:
+		result.version=2
+		result["depth_integral"]=depth_integral
+	return result
 
 func restore_state(value: Dictionary) -> bool:
-	if value.size()!=5 or not value.has_all(["version","parameters","flood_settings","equipment","flood_loading"]): return false
-	if not value.version is int or value.version!=1 or not value.parameters is Dictionary or not Profile.validate_boat(value.parameters).is_empty(): return false
+	if not value.has_all(["version","parameters","flood_settings","equipment","flood_loading"]): return false
+	if not value.version is int or value.version not in [1,2] or value.size()!=(5 if value.version==1 else 6): return false
+	if value.version==2 and not Profile._range(value.get("depth_integral"),-1.0,1.0): return false
+	if not value.parameters is Dictionary or not Profile.validate_boat(value.parameters).is_empty(): return false
 	if not _valid_flood_settings(value.flood_settings) or not value.equipment is Dictionary or not equipment.can_restore_state(value.equipment): return false
 	if not value.flood_loading is Dictionary or value.flood_loading.size()!=3 or not value.flood_loading.has_all(["mass","inertia","center_of_mass_local"]): return false
 	var loading: Dictionary=value.flood_loading
@@ -296,6 +423,7 @@ func restore_state(value: Dictionary) -> bool:
 		"center_of_mass_local":Vector2(loading.center_of_mass_local[0],loading.center_of_mass_local[1])}
 	_apply_loading(false)
 	if not equipment.restore_state(value.equipment): return false
+	depth_integral=float(value.get("depth_integral",0.0))
 	cancel()
 	rig._boat_controller.cancel()
 	return true

@@ -110,6 +110,19 @@ $(BUILD_DIR)/pixelboats_water: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/benc
 
 pixelboats-water-bench: $(BUILD_DIR)/pixelboats_water
 
+.PHONY: marine-water-test marine-water-sanitize
+$(BUILD_DIR)/test_marine_water: $(CORE_SOURCES) $(CORE_HEADERS) native/tests/test_marine_water.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread $(CORE_SOURCES) native/tests/test_marine_water.cpp -o $@
+
+$(BUILD_DIR)/test_marine_water_sanitized: $(CORE_SOURCES) $(CORE_HEADERS) native/tests/test_marine_water.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O1 -g -pthread -fno-omit-frame-pointer -fsanitize=address,undefined $(CORE_SOURCES) native/tests/test_marine_water.cpp -o $@
+
+marine-water-test: $(BUILD_DIR)/test_marine_water
+	./$(BUILD_DIR)/test_marine_water
+
+marine-water-sanitize: $(BUILD_DIR)/test_marine_water_sanitized
+	UBSAN_OPTIONS=halt_on_error=1 ./$(BUILD_DIR)/test_marine_water_sanitized
+
 wave-flow-test: $(BUILD_DIR)/test_wave_flow
 	./$(BUILD_DIR)/test_wave_flow
 

@@ -5,6 +5,7 @@ extends RefCounted
 # simulation, secondary host, decorative ocean or per-cell physical objects.
 const Setup = preload("res://scripts/workbench_setup.gd")
 const Config = preload("res://scripts/pixelboats_config.gd")
+const MaritimeWorlds = preload("res://scripts/pixelboats_maritime_worlds.gd")
 
 static func _legacy_create(id: String, policy: PackedInt32Array) -> Dictionary:
 	if Config.item(Config.SCENES,id).is_empty(): return {}
@@ -187,4 +188,5 @@ static func _modern_create(id: String, policy: PackedInt32Array, extent: Vector2
 	data.actors = [Setup.instance(Config.MODEL,1,spawn)]
 	data.next_id = 2
 	data.selected = 1
+	MaritimeWorlds.apply(id,data,extent,sea)
 	return data

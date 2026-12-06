@@ -130,6 +130,37 @@ void manifold_witnesses() {
     }
 }
 
+void marine_witnesses() {
+    using namespace cybersand::pixelboat;
+    for (const std::uint16_t q:{1U,255U,4095U,65535U}) {
+        for (unsigned percent=0;percent<=100;++percent) for (int trim=-10;trim<=10;++trim) {
+            const auto target=ballast_targets(percent*.01,trim*.1,q);
+            const auto neutral=ballast_targets(percent*.01,0,q);
+            expect(target[0]+target[1]==neutral[0]+neutral[1],"trim preserves exact target Water inventory");
+            expect(target[0]<=84ULL*q && target[1]<=84ULL*q,"controlled targets stay inside both real tanks");
+            expect(trim<=0 || target[1]>=target[0],"positive trim places Water forward");
+        }
+    }
+    expect(ballast_targets(-1,0,255)==std::array<std::uint64_t,2>{},"dormant target has no demand");
+    expect(ballast_targets(NAN,0,255)==std::array<std::uint64_t,2>{},"nonfinite target rejected");
+    Compartments tank;
+    expect(tank.head_at(0,-7,3,0,1,255)==0,"dry tank has no outward head");
+    tank.receive(0,84U*255U,255);
+    expect(near(tank.head_at(0,-7,3,0,1,255),6),"full upright tank head follows its actual six-cell geometry");
+    expect(near(tank.head_at(0,-7,-3,0,-1,255),6),"capsized full tank head reverses with gravity");
+    expect(tank.head_at(1,7,3,0,1,255)==0,"isolated empty fore tank has no fictitious stern pressure");
+    const auto retained=tank.cells;
+    for (int n=0;n<720;++n) {
+        const double angle=n*.017453292519943295;
+        const auto head=tank.head_at(0,-7,3,std::sin(angle),std::cos(angle),255);
+        expect(std::isfinite(head) && head>=0 && head<=32,"arbitrary-orientation head remains bounded");
+    }
+    expect(tank.cells==retained,"pressure sampling never redistributes Water");
+    expect(breach_rate(0,100)==0 && breach_rate(1,0)==0,"sealed or balanced breach has zero demand");
+    expect(near(breach_rate(.5,16),16) && near(breach_rate(.5,-16),-16),"pressure reversal reverses bounded breach direction");
+    expect(breach_rate(1,4)>breach_rate(1,1) && breach_rate(1,100)==32,"orifice demand grows with head and respects fixed ceiling");
+    expect(breach_rate(NAN,2)==0 && breach_rate(1,NAN)==0,"nonfinite breach input cannot actuate");
+}
 }
 int main() {
     using namespace cybersand::pixelboat;
@@ -186,6 +217,7 @@ int main() {
     expect(tank.mass_properties(q,std::numeric_limits<double>::infinity()).mass==0,"invalid density rejected");
     equivalence_witnesses();
     manifold_witnesses();
+    marine_witnesses();
     std::cout<<"{\"suite\":\"pixelboat_compartments\",\"checks\":"<<checks
         <<",\"relaxation_ticks\":12600,\"transfer_cycles\":10000,\"failures\":"<<failures<<"}\n";
     return failures?1:0;

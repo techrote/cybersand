@@ -59,10 +59,11 @@ func sample_at(position: Vector2, velocity: Vector2 = Vector2.ZERO, angle: float
 			"gravity":156.0,"external_drive":false,"hydromechanics":Boat.hydro_defaults(),"hydromechanical_probe":Vector2(-14,3)}]}
 
 
-func native_response(position: Vector2, velocity: Vector2 = Vector2.ZERO, angle: float = 0.0, wave: bool = true, planing: float = 0.0) -> Dictionary:
+func native_response(position: Vector2, velocity: Vector2 = Vector2.ZERO, angle: float = 0.0, wave: bool = true, planing: float = 0.0, model: String = "") -> Dictionary:
 	world=ClassDB.instantiate(&"CyberNativeCellWorld")
 	var sample := sample_at(position,velocity,angle)
 	if planing>0.0: sample.bodies[0].hydromechanics["planing"]=planing
+	if not model.is_empty(): sample.bodies[0].hydromechanics["model"]=model
 	if not check(prepare(sample,wave),"prepare native hydro body"): return {}
 	if not check(world.prepare_workbench_coupling(sample.states,sample.geometry,sample.bodies,1,1,true),"native hydro sample accepted"): return {}
 	var packet: Dictionary=world.workbench_coupling_results()
@@ -185,7 +186,11 @@ func start_boat(mass: float = 1.0, position: Vector2 = Vector2(104,86), angle: f
 
 
 func step_boat(move: float = 0.0, brace: bool = false) -> bool:
-	if not session.submit_workbench_action(101,{"move":Vector2(0,-move),"boat":{"brace":brace},"effort":1.0},
+	return step_action({"move":Vector2(0,-move),"boat":{"brace":brace},"effort":1.0})
+
+
+func step_action(action: Dictionary) -> bool:
+	if not session.submit_workbench_action(101,action,
 			{"q":false,"e":false,"s":false,"boost":false},false):
 		check(false,"human control lease accepted")
 		return false

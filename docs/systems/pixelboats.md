@@ -4,22 +4,28 @@ status: Current
 document-kind: reference
 scope: Renaissance candidate controls, force and mass semantics, Workbench ownership, equipment lifecycle and qualification boundaries
 canonical-for: [pixelboats, workbench-hydromechanics]
-last-reviewed: 2026-11-30
-related-documents: [pixelboats-flooding-lab.md, pixelboats-large-worlds.md, ../operations/pixelboats-evaluation.md, rigid-body-hydromechanics.md, ../architecture/wave-flow-v1.md, workbench-liquid-equipment.md]
+last-reviewed: 2026-12-06
+related-documents: [pixelboats-water-adapters.md, pixelboats-flooding-lab.md, pixelboats-large-worlds.md, ../operations/pixelboats-evaluation.md, rigid-body-hydromechanics.md, ../architecture/wave-flow-v1.md, workbench-liquid-equipment.md]
 ---
 
 # Pixelboats and generic hydromechanics
 
-**PIXELBOATS-RENAISSANCE-001 is an implemented candidate, Draft/HOLD.** Source
-describes the behavior below; it does not establish physical Windows acceptance,
-60 FPS on the target PC, successful end-to-end traversal or completed packaged
-qualification. The integration branch is `integration/pixelboats-renaissance-001`
-and the principal draft is [PR #816](https://github.com/techrote/cybersand/pull/816).
-The [baseline manifest](../audits/2026-11-30-pixelboats-renaissance-001/baseline-manifest.json)
-identifies predecessor `99a28299703b94bb4403b27c2cfcd88852e134f1` over accepted
-main `2e8d81dd9510657e537e52a6e9e493e9576bf89c`. Unmerged ObjectShard and Rapier
-research are not runtime dependencies. The [owner guide](../operations/pixelboats-evaluation.md)
-owns evaluator instructions and the remaining physical acceptance sequence.
+**PIXELBOATS-MARITIME-RENAISSANCE-004 is an implemented experimental candidate,
+Draft/HOLD.** The current branch is `renaissance/pixelboats-maritime-004`, stacked
+on [principal PR #940](https://github.com/techrote/cybersand/pull/940) and the
+[original Renaissance #816](https://github.com/techrote/cybersand/pull/816).
+The [independent CP05 audit](../audits/pixelboats-maritime-004/README.md)
+authenticates source `49bbb4b5eeeb67257dc59544782b0ff0c9004b36`, all 17 hosted jobs,
+the exact Windows evaluator and its separate extraction evidence. CP05 remains
+the strongest qualified inherited checkpoint until the new cumulative campaign
+passes. Its hosted graphical rates were below interactive targets; headless
+expedition rates are not graphical performance or owner-platform acceptance.
+
+Source describes the additional behavior below. Per-checkpoint evidence must
+separately establish which new mechanisms, compound operations and runtime bytes
+passed. Unmerged ObjectShard and Rapier research are not runtime dependencies.
+The [owner guide](../operations/pixelboats-evaluation.md) owns evaluator controls,
+scenario recommendations and the remaining physical acceptance sequence.
 
 ## Shared gameplay ownership
 
@@ -34,9 +40,9 @@ actors: Workboat (`pixelboat_motor`), Light Skiff, Heavy Barge, Experimental
 Hydrocraft and Flooding Test Vessel. The stacked experimental [#940](https://github.com/techrote/cybersand/pull/940)
 adds Coastal Rescue Runner, Harbour Tug, Shallow Survey Launch and Floating
 Engineering Platform, plus Rocky Archipelago, Coastal Trench, Reef Passage
-and Open Water Cargo Route. The nine-vessel/sixteen-scene successor remains
-unqualified; its compact physical navigation and principal-canvas admission
-are separate from full route traversal and productive equipment operations.
+and Open Water Cargo Route. The nine-vessel/sixteen-scene CP05 successor has a separately authenticated
+source and extracted qualification campaign. That inherited evidence does not
+qualify later maritime changes or new productive equipment operations.
 Profiles centralize hull dimensions, inertial loading,
 propulsion and equipment geometry. Each assembly has one compound hull, two
 independent payload bodies, a physical anchor body and a drogue body. Eight
@@ -63,6 +69,8 @@ boat action active.
 | Kick | F | Cooldown-limited stern impulse |
 | Drop Weight | G | Release an existing physical payload body |
 | Recover cargo | Hold H | Finite winch on the nearest own released payload; release H to stop |
+| Tow / release | T | Cast to a real nearby fitting or physical object; release an existing line |
+| Reel / pay out | Hold Z / Y | Change the attached line's finite rest length; Ctrl-Z/Y retain editing history |
 | Drogue | C | Deploy/retrieve the physical drag device |
 | Bilge | V | Toggle discharge of owned internal cellular Water |
 | Physics Lab | F9 / panel entry | Live parameters, plots, experiments and explicit export |
@@ -76,8 +84,30 @@ bindings do not describe this candidate.
 ## Forces, mass and momentum
 
 The controller applies propulsion at the stern rather than assigning velocity.
+New maritime expeditions explicitly select `maritime-v2`; immutable vessel
+catalog definitions and existing voyages retain their selected force model.
 Distributed native buoyancy, relative-flow drag and entry response act on the
-actual admitted hull. Water observations gate wet propulsion. Steering remains
+actual admitted hull. Wet occupancy, oriented hull geometry, local angular point
+velocity, Water flow and the actual displaced mass determine the wrench.
+Progressive planing lift is limited by wet keel support, immersion, available
+passive work and finite-step response. A fully immersed hull loses surface
+planing support. Inversion does not select an artificial righting target.
+The [hydromechanics contract](rigid-body-hydromechanics.md) defines the bounded
+planar approximation and numerical qualification; this is not resolved CFD.
+
+For the new model, distributed hydrodynamics owns the empirical Water wrench.
+The older overlap-displacement and attempted-cell-contact Water reactions are
+partitioned out of the returned body impulse and reported explicitly. Actual
+cell relocation, non-Water interactions, granular contact and booked ballistic
+parcel recoil/impacts retain their owners. Legacy force-model outputs remain
+unchanged. This prevents double-counted support from masking sinking or ascent;
+it does not assert exact global cellular-fluid momentum conservation.
+
+Water observations gate wet propulsion. Explicit `shaft_power` limits positive
+propulsive work using wet local flow sampled at the stern and the body's actual
+point velocity. New expedition profiles supply a finite rating derived from the
+vessel's thrust specification. Missing or zero shaft power preserves the original
+constant-force control contract for historical setups. Steering remains
 available as bounded pitch torque, including an explicit airborne control
 capability. This is planar two-dimensional rotation; there is no independent
 three-dimensional yaw or roll simulation.
@@ -117,7 +147,8 @@ large changes refuse old forces until a fresh valid sample arrives.
 
 The laboratory anchor immediately defines a world attachment below the hull.
 The physical mode releases the existing anchor body, which retains its own
-collision and Water interaction. Both active tethers use a unilateral implicit
+collision and Water interaction. New maritime expedition starts select this
+physical mode explicitly; old setups keep their saved mode. Both active tethers use a unilateral implicit
 spring-damper force law with slack, damping, force ceiling and optional overload
 failure. A slack rope applies no force. The boat can rotate, move within slack
 and load the tether through waves, propulsion or weight changes. This is an
@@ -148,9 +179,36 @@ is released. Capture requires the actual payload to be within 4.5 cells, with
 low relative point speed and angular-speed difference; the original two
 carrying pins rebind at the retained pose. No body is respawned or relocated.
 Release, input cancellation, or simultaneous Drop clears the transient winch;
-only the existing detached roster/joints persist. This is own-cargo recovery,
-not cross-vessel towing, arbitrary cargo ownership transfer, or completed
-physical voyage qualification.
+only the existing detached roster/joints persist. This preserves the original own-cargo recovery mechanism. Cross-vessel and
+arbitrary physical-object handling use the separate session-owned tow manager
+below; they do not silently transfer payload ownership or create a replacement.
+
+
+## Session towing, rescue and salvage
+
+`pixelboat_towing.gd` owns at most eight lines in the existing actor session.
+Attachment searches the actual bow/stern fittings of the source and target
+vessels, or a physical object's center of mass, within a 96-cell casting radius.
+Commands require the current session epoch and retained body identities. A
+retired actor or invalid generation releases the line instead of redirecting it
+to a newly allocated body. No attachment moves either endpoint.
+
+Each taut line applies bounded equal-and-opposite forces and corresponding
+moments about both real centers of mass. Its effective inverse mass includes
+endpoint rotation. Slack applies no force; overload can break the line. Reel-in
+and payout change rest length within 4–300 cells, with finite actuator work and
+brake/damping receipts. Pausing, selecting another actor, opening a panel or
+losing input clears held reel commands. The live cable display shows actual
+endpoints and load. The Physics Lab can select a particular vessel or cargo
+body and attach or release through the same generation-fenced manager.
+
+A tow can pull an unpowered casualty, retrieve a submerged physical barrel or
+hold cargo beside a receiving quay. Foreign objects remain their original actor
+owners; being near a dock does not invent a delivery event. A damaged vessel
+must regain adequate displacement and lose actual internal Water to recover.
+Repairing an admitted seal is an explicit machinery action, not a scripted
+rescue outcome. Saved voyages retain line endpoints, length, loading settings
+and work history and rebuild the attachment only after all target owners exist.
 
 ## Cellular flooding and bilge
 
@@ -166,8 +224,19 @@ Owned Water contributes absolute mass, local center of mass and inertia; the
 solid hull continues to supply displacement. Conservative bounded redistribution
 approximates an internal free surface and changes trim-dependent loading. It is
 not a resolved sloshing velocity field, sealed-air pressure model, structural
-damage system or heat/solute transport. Pressure Flow compartments are unsupported;
-the selectable Pixelboats laws are Wave, Current and Inertial Water.
+fracture system or heat/solute transport. Explicit marine machinery extends the
+same two reservoirs with independently controllable breach areas, ballast intake
+and discharge, tank trim, emergency discharge and a bounded depth governor.
+Actual contact impulses can damage an exterior seal. Only an immersed exterior
+breach admits Water; a dry opening does not create it. The governor meters real
+Water against world-Y depth and vertical motion; it supplies no hidden vertical
+force. The reservoirs are shared, so floodwater consumes usable tank capacity.
+
+The [Water adapter contract](pixelboats-water-adapters.md) defines Wave, Current,
+Inertial and PressureFlow occupancy, point flow and transfer semantics. PressureFlow
+now admits conservative compartment transfer in its exact volume-quantum units.
+Different laws need not produce identical trajectories. Wave remains the only
+admitted live-voyage checkpoint carrier until another format is qualified.
 
 Native receipts include exact total and compartment quantities, transfer ledgers,
 mass properties and a bounded 168-byte occupancy visualization. Ordinary play
@@ -205,6 +274,16 @@ rough water, constructed waterworks, narrow passages and a destination harbour.
 Its elevated reservoir contains finite real Water; there is no hidden source
 painting. Landmarks feed a lightweight strip navigation aid and visited progress.
 Compact starts initialize without first allocating Long Coast.
+
+The maritime routes additionally contain useful editable quays, hazardous
+shallows, an unpowered damaged casualty in the Archipelago, a grounded skiff in
+Reef Passage, physical barge/cargo handling in Cargo Route and a flooded
+industrial structure with salvageable objects in Coastal Trench. Geometry uses
+the existing material atlas and ordinary collision semantics. The Trench start
+provides real solid loading chosen so Water-tank control can span neutral
+buoyancy for the selected hull. Navigation, towing, recovery and ascent must
+occur through continuous physical motion; landmarks do not teleport the vessel
+or certify success.
 
 The native wave/current actuator changes retained wet-face flux without emitting
 material. The authored apparatus uses a bounded 16 by 128 region; generic driver
@@ -255,8 +334,13 @@ inertia; a valid file checksum cannot authorize inconsistent loading fields.
 This is application continuation, not serialized Rapier solver caches or a promise
 of bit-identical future rigid-body trajectories. Existing persistent-area travel
 has its own narrower domain and must not infer support from the voyage format.
-Live voyages currently require Wave Flow. Save/open failures leave an explicit
-refusal; source inspection alone does not qualify the fresh-process workflow.
+Live voyages currently require Wave Flow. The `pixelboats-voyage-v2` envelope
+adds explicit machinery and tow state. An authenticated `pixelboats-voyage-v1`
+Wave file migrates without rewriting native checkpoint bytes, original body
+properties or definition hashes; unsupported carriers and inconsistent custody
+are refused. Held throttle, pitch, weight and reel controls reopen neutral.
+Save/open failures leave an explicit refusal; source inspection alone does not
+qualify the fresh-process workflow.
 
 ## Qualification routes and remaining gates
 
@@ -275,10 +359,14 @@ file hashes and independent process-lifetime nonces bind that handoff. A
 well-formed file with deliberately inconsistent Water mass must leave the prior
 owners unchanged.
 
-The development session required recovery of unpublished source after an executor
-outage. Earlier passes do not qualify reconstructed or subsequently repaired
-bytes. Dated logs and exact source/artifact identities determine which witnesses
-passed; this reference does not convert supplied tests into passing results.
+The new campaign retains every inherited population, deadline and threshold.
+Added witnesses cover progressive hydrodynamics, bounded shaft work, real
+cross-vessel constraints, conservative Wave/PF machinery, historical CP05
+migration and wet two-vessel save/reopen with physical tow continuation. A
+separate ordinary-Workbench scenario witness exercises keyboard approach,
+attachment, reeling and casualty pumping. Each result must identify its exact
+source, native runtime, platform and process completion.
+
 The full native/Godot regression, sustained principal-world operation, fresh
 process continuation and actual extracted Windows evaluator remain independent
 release gates. The Windows 11 Ryzen 5 5600X / TITAN RTX, 1920 × 1080 Compatibility

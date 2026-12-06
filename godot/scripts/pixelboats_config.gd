@@ -22,10 +22,10 @@ const SCENES := [
 	{"id":"flooding_lab","label":"Flooding Laboratory","help":"Two real Water compartments, independent valves, trim and bilge recovery in deep water."},
 	{"id":"channel_run","label":"Channel Run","help":"A compact coastal navigation route through shallow passages and harbour structures."},
 	{"id":"long_coast","label":"Long Coast","help":"The principal 1024-high × 8192-wide voyage: ten landmarks, channels, shoals, open water and a distant harbour."},
-	{"id":"archipelago","label":"Rocky Archipelago","help":"Navigate submerged skerries and alternating deep channels."},
-	{"id":"coastal_trench","label":"Coastal Trench","help":"Explore deep water with ballast and recovery equipment."},
-	{"id":"reef_passage","label":"Reef Passage","help":"Negotiate shallow shelves with careful draft control."},
-	{"id":"cargo_route","label":"Open Water Cargo Route","help":"Carry payloads between distant harbours."},
+	{"id":"archipelago","label":"Rocky Archipelago","help":"Rescue a breached survey launch, recover its cargo and cross real skerries between industrial harbours."},
+	{"id":"coastal_trench","label":"Coastal Trench","help":"Descend with metered Water ballast, survey a flooded works and recover its cargo through the broken roof."},
+	{"id":"reef_passage","label":"Reef Passage","help":"Refloat a damaged skiff with pumps and a real tow line, then negotiate shallow shelves and harbour sills."},
+	{"id":"cargo_route","label":"Open Water Cargo Route","help":"Tow an unpowered barge, recover submerged cargo and deliver it to the receiving cradle across the open sound."},
 ]
 const SEAS := [
 	{"id":"harbour","label":"Harbour","amplitude":1.5,"period_ticks":180,"current":0.0},
@@ -42,6 +42,7 @@ const FEELS := [
 ]
 const SOLVERS := [
 	{"id":"wave","label":"Wave Flow + real spray","family":"freemass_v1","variant":"reference"},
+	{"id":"pressure","label":"PressureFlow (experimental marine adapter)","family":"pressure_flow_v1","variant":"cached_dormant"},
 	{"id":"current","label":"Current Water comparison","family":"freemass_v1","variant":"reference"},
 	{"id":"inertial","label":"Inertial Water comparison","family":"inertial_cellular_v1","variant":"reference"},
 ]

@@ -4,7 +4,7 @@ status: Current
 document-kind: contract
 scope: Pixelboats Renaissance candidate; bounded buoyancy, vessel loading and equipment; Draft/HOLD pending owner physical Windows evaluation
 canonical-for: [rigid-body-hydromechanics]
-last-reviewed: 2026-11-30
+last-reviewed: 2026-12-06
 related-documents: [../architecture/rigid-body-and-cellular-coupling.md, physical-actor-rigs.md, ../operations/workbench-water-lab.md, ../architecture/wave-flow-v1.md]
 ---
 
@@ -21,7 +21,7 @@ owner's physical Windows evaluation remain separate acceptance requirements.
 Native C++ exclusively owns external Water and vessel-local compartments.
 Godot owns copied controls, presentation and actual Rapier bodies. Native
 receipts carry session, epoch, instance, generation and sample identity. No
-separate ocean, per-cell physics object or velocity-based propulsion is used.
+separate ocean, per-cell physics object or assigned-velocity propulsion is used.
 
 Sources: [pure wrench model](../../native/include/cybersand/hydromechanics.hpp),
 [fixed-capacity geometry](../../native/include/cybersand/hydromechanics_geometry.hpp),
@@ -74,6 +74,86 @@ law or an upright servo. Initially only the new Rescue Runner enables 0.65;
 auxiliary bodies and all five predecessor hulls retain their original model.
 Native mathematical tests and prescribed native Water fixtures are separate
 from sustained actual free-vessel qualification.
+
+## Explicit maritime-v2 consumer model
+
+The 004 successor admits the immutable optional profile selector
+`model: "maritime-v2"`. Omission or `"wet-surface-v1"` retains the original
+wrench model. This does not change the original vessel definitions or saved
+voyage hashes. New authored maritime scenarios may select v2 explicitly;
+auxiliary cargo, anchors and drogues inherit that model without planing. A receipt must identify the
+same model as its prepared owner. Live model changes require a fresh owner.
+
+For v2, the distributed hydrodynamic wrench replaces the legacy fixed-per-cell
+Water overlap reaction and attempted-movement contact push. Native counters
+partition Water from other materials so granular, solid and other-liquid forces
+remain in their existing paths. Water relocation, unresolved-overlap reporting,
+contact counts and quantity are preserved. Actual booked spray launch recoil and
+droplet impact momentum remain active. Receipts expose both excluded empirical
+Water contributions and identify this force policy. V1 retains its original
+responses. The change removes a second approximate Water-force owner; it does
+not turn cellular displacement into a fluid momentum solver.
+
+V2 preserves exact displaced-volume buoyancy and reports the resulting centre
+of buoyancy. Actual union extents in the hull frame supply characteristic length
+and depth. Forward Water-relative point speed divided by `sqrt(gravity × length)`
+defines the planar Froude parameter. Planing onset changes smoothly between
+0.30 and 0.80, with pressure on the actual entering keel and its actual moment
+about COM. The existing 0–1 planing coefficient remains the only lift tuning
+field. Reverse flow, separating faces, inversion, air and full submersion do
+not receive planing assistance. There is no target attitude or righting servo.
+
+Entry pressure is accumulated separately from ordinary normal and skin drag.
+It is strongest during partial immersion and vanishes in air and at full
+immersion, so submerged navigation retains drag without perpetual free-surface
+impact. Actual wet keel samples gate planing pressure. Its smooth suppression
+starts above 70% immersion and reaches zero at full submersion; a shallow-draft
+vessel retains support from its wet bottom instead of losing lift merely because
+dynamic pressure has reduced its displaced volume. A bounded wave-making resistance approximation depends on immersed
+area, depth/length and the Froude regime. It acts at COM against relative forward
+motion and disappears at full submersion. Its dissipated work is explicit; it
+does not manufacture a wave field. V2 uses the common energy and acceleration
+limits; it has no separate bare-hull-weight lift ceiling that would prevent
+supporting carried bodies. This is a computational planar model, not a calibrated
+naval-architecture or CFD solution.
+
+The linear normal-pressure coefficient is `(pi/2) × alpha × cos(alpha)` with
+the actual entering-flow incidence bounded to 0.5 radians. This uses the ideal
+planar limit of the linear component described in
+[NACA TN 3233, equations 32–36](https://ntrs.nasa.gov/api/citations/19930084205/downloads/19930084205.pdf).
+Existing normal drag supplies the quadratic crossflow component. Applying that
+limit to local stepped-hull samples, adding the Froude transition and blending
+with cellular hydrostatics are explicit CyberSand approximations; the paper
+does not validate this implementation or its trajectories.
+
+The v2 resistance budget sums work supplied by each sampled local current.
+For resultant resistance impulse `J` and angular impulse `L`, the reported
+finite kinetic change is `v·J + omega×L + (J²/m + L²/I)/2`. Its upper bound is
+the correspondingly scaled sum of local `water_velocity·surface_impulse`.
+The remainder is reported dissipation. This formulation is invariant under a
+uniform change of reference velocity and admits physical energy input from
+nonuniform currents. It does not debit the cellular solver's momentum or energy;
+exact coupled fluid conservation remains unclaimed. Buoyancy is a separate
+hydrostatic contribution and is not included in this resistance work budget.
+V2's emergency capacity is `mass × 1920 × dt` (32 mass units of impulse at 60 Hz),
+so this numerical acceleration ceiling has the same units at other timesteps.
+
+Copied telemetry adds `entry_impulse`, `entry_torque`,
+`wave_resistance_impulse`, `center_of_buoyancy`, `immersion`, `hull_length`,
+`hull_depth`, `froude_number`, `sampled_water_work`, `resistance_energy_change`
+and `resistance_dissipation`. Existing receipt schema version remains 1; its
+model identity becomes `displaced-volume/maritime-v2` only for the selected hull.
+The native standalone population retains every predecessor assertion and adds
+840 current/shear/attitude/velocity combinations, independent finite-energy and
+frame-invariance checks, force curves, capsized neutrality, deep-submerged drag
+and 30/120 Hz force consistency. Actual source-matched Godot, rough-water voyage,
+Windows package and physical owner qualification remain separate requirements.
+
+The native adapter now prepares the eight-or-fewer proxy orientations and
+corners once per evaluation. Waterline rows and exposed-surface queries reuse
+those exact values. This removes repeated trigonometry/geometry work while
+retaining row order, sample positions, clipping arithmetic and all capacities.
+It is a bounded consumer optimization, not a claim about whole-world FPS.
 
 ## Resistance, entry and material feedback
 
@@ -152,6 +232,29 @@ equipped-vessel trim leaving the propulsor mostly dry. Probe observations expire
 after two semantic advances. Steering remains deliberate player torque in air;
 neutral steering gives no angle correction. Brace damps spin without locking
 orientation. Kick is a distinct impulse and can act in air.
+
+New maritime profiles may specify `boat.shaft_power` (0–250000 in the existing
+cell–mass–second units). Omission or zero preserves the legacy constant-force
+propulsor, including existing voyage definition hashes. A positive rating bounds
+commanded useful power in the local Water frame, while the existing thrust value
+remains the bollard-force limit. Both limits scale with the thrust multiplier,
+slewed throttle, effort and actual blade wetness; powered reverse retains its
+0.55 authority. Reverse thrust opposing forward motion remains dissipative
+braking. This is a finite motor rating, not a velocity clamp or a change to the
+body's velocity.
+
+The native blade probe reports wet-weighted local Water velocity independently
+of the hull's mean flow. The controller subtracts that flow from the attachment
+point's linear-plus-angular velocity before applying the shaft limit. Receipts
+expose the Water-relative shaft speed, commanded useful power, available rating,
+force reduction and isolated finite-impulse work. For signed axial force `F`,
+shaft speed `u`, local mount height `h`, hull mass `m` and inertia `I`, the latter
+is `F × u × dt + 0.5 × F² × dt² × (1/m + h²/I)`. A stable quadratic limit bounds
+that work by the available rating times `dt`; the moment of the propulsor is
+therefore included independently of deliberate helm torque. Midpoint actuation
+work from the complete engine step also includes simultaneous motion from
+gravity, constraints, currents and hydrodynamics and is reported separately.
+The cellular Water model still does not debit equal propeller momentum or energy.
 
 Pump/Unweight apply additional force to the hull and currently carried gear.
 Detached bodies and cellular materials keep normal gravity. Inertial mass and

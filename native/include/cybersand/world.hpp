@@ -296,6 +296,16 @@ public:
     [[nodiscard]] bool set_cell_state(std::int64_t x, std::int64_t y, Material material,
                                       std::uint16_t state_a_value,
                                       std::uint8_t state_b_value);
+    // Exclusive serialized owner, between ticks: finite World/reservoir Water
+    // exchange. Only the returned quantity changes custody. Refuses foreign,
+    // masked, nonresident and out-of-region cells. PF overfill is included in
+    // withdrawal; discharge fills visible capacity without creating overfill.
+    // pressure_flow is incoming horizontal velocity in PF's 1/1024 cell/tick
+    // units. Other solvers retain their existing external-write momentum law.
+    [[nodiscard]] std::uint32_t withdraw_water_quantity(std::int64_t x, std::int64_t y,
+                                                        std::uint32_t budget);
+    [[nodiscard]] std::uint32_t deposit_water_quantity(std::int64_t x, std::int64_t y,
+        std::uint32_t budget, std::int16_t pressure_flow = 0);
     void set_temperature(std::int64_t x, std::int64_t y, std::int16_t temperature);
     void paint_disc(std::int64_t centre_x, std::int64_t centre_y, std::int32_t radius, Material material);
     void reserve_region(RectI64 region);
@@ -340,6 +350,11 @@ public:
     [[nodiscard]] std::uint64_t transient_contact_count(std::uint16_t body_id) const noexcept;
     [[nodiscard]] std::int64_t transient_contact_impulse_x(std::uint16_t body_id) const noexcept;
     [[nodiscard]] std::int64_t transient_contact_impulse_y(std::uint16_t body_id) const noexcept;
+    // Water's partition of the legacy direction/density contact heuristic.
+    // This is not measured fluid momentum. Consumers may replace this force
+    // without changing material motion, counts, or other material responses.
+    [[nodiscard]] std::int64_t transient_water_contact_impulse_x(std::uint16_t body_id) const noexcept;
+    [[nodiscard]] std::int64_t transient_water_contact_impulse_y(std::uint16_t body_id) const noexcept;
     // BW-001: momentum (quantity * q256 velocity) parcels delivered to a body
     // since the last contact-observation reset. Serialized owner reads only.
     [[nodiscard]] std::int64_t transient_ballistic_impulse_x(std::uint16_t body_id) const noexcept;
@@ -577,6 +592,8 @@ public:
     void copy_hard_surface_bits(RectI64 region, std::span<std::uint64_t> destination) const;
 
 private:
+    [[nodiscard]] std::uint32_t exchange_water_quantity(std::int64_t x, std::int64_t y,
+        std::uint32_t budget, bool deposit, std::int16_t incoming_flow);
     [[nodiscard]] std::uint64_t physical_state_hash_impl(
         std::optional<LiquidStateProjection> projection) const;
     friend class PreparedWorldBuilder;
@@ -717,9 +734,15 @@ private:
     // when storage geometry cannot be represented by aligned 64x64 tile bits.
     bool hard_surface_full_refresh_required_ = true;
 
+    // Hot cell-lookup path (PF renaissance O2): defined inline in world.cpp,
+    // the only translation unit that uses them. The directory miss path and
+    // the public stored_material/transient_obstacle_at stay out of line.
     [[nodiscard]] Address address(std::int64_t x, std::int64_t y) const noexcept;
     [[nodiscard]] Chunk* find_chunk(ChunkCoord coord) noexcept;
     [[nodiscard]] const Chunk* find_chunk(ChunkCoord coord) const noexcept;
+    [[nodiscard]] const Chunk* find_chunk_outside_directory(ChunkCoord coord) const noexcept;
+    [[nodiscard]] Material material_at(std::int64_t x, std::int64_t y) const noexcept;
+    [[nodiscard]] std::uint16_t obstacle_at(std::int64_t x, std::int64_t y) const noexcept;
     [[nodiscard]] Chunk& ensure_chunk(ChunkCoord coord);
     void ensure_temperature_field(Chunk& chunk);
     void apply_pending_explosions(TickStats& stats);

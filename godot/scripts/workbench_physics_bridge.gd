@@ -68,7 +68,8 @@ func configure_instances(definitions: Array, rigs: Array, epoch: int) -> Error:
 			if hydro != null:
 				if not BoatProfile.validate_hydro(hydro).is_empty(): return ERR_INVALID_DATA
 				_members[-1]["hydromechanics"]=hydro.duplicate(true)
-				if part!=0: _members[-1].hydromechanics.erase("planing")
+				if part!=0:
+					_members[-1].hydromechanics.erase("planing")
 				_members[-1]["hydromechanical_probe"]=Vector2(physical_definition.get("propulsor_mount",Vector2.ZERO)) if part==0 else Vector2.ZERO
 				if part==0 and StringName(str(physical_definition.id)) in BoatProfile.IDS: _members[-1]["dynamic_mass"]=true
 			_hydro_rigs.append(rigs[actor_slot] if hydro!=null else null)
@@ -231,17 +232,26 @@ func apply_packet(snapshot_serial: int, packet: Dictionary) -> int:
 		if row.get("instance_id") != member.instance_id or row.get("generation") != member.generation or row.get("budget") != member.budget: return _refuse("identity")
 		if member.has("hydromechanics"):
 			var hydro: Variant=row.get("hydromechanics")
-			if not hydro is Dictionary or hydro.get("version")!=1 or hydro.get("model")!="displaced-volume/wet-surface-v1": return _refuse("hydromechanics")
+			var model: String=str(member.hydromechanics.get("model","wet-surface-v1"))
+			if not hydro is Dictionary or hydro.get("version")!=1 or hydro.get("model")!="displaced-volume/"+model: return _refuse("hydromechanics")
 			for key: String in ["wet_area","area","wetted_surface","propulsor_wetness","capacity_scale","resistance_scale","torque"]:
 				if not (hydro.get(key) is int or hydro.get(key) is float) or not is_finite(float(hydro[key])): return _refuse("hydromechanics")
 			if float(hydro.propulsor_wetness)<0.0 or float(hydro.propulsor_wetness)>1.0+0.000000001 \
 				or float(hydro.wet_area)<0.0 or float(hydro.wet_area)>float(hydro.area)+0.00001: return _refuse("hydromechanics")
 			for key: String in ["impulse","buoyancy_impulse","resistance_impulse","mean_flow"]:
 				if not hydro.get(key) is Vector2 or not Vector2(hydro[key]).is_finite(): return _refuse("hydromechanics")
+			if hydro.has("propulsor_flow") and (not hydro.propulsor_flow is Vector2 or not Vector2(hydro.propulsor_flow).is_finite()): return _refuse("hydromechanics")
 			if member.hydromechanics.has("planing"):
 				if not hydro.get("planing_impulse") is Vector2 or not Vector2(hydro.planing_impulse).is_finite(): return _refuse("hydromechanics_planing")
 				if not (hydro.get("planing_torque") is float or hydro.get("planing_torque") is int) or not is_finite(float(hydro.planing_torque)): return _refuse("hydromechanics_planing")
 				if not (hydro.get("planing_coefficient") is float or hydro.get("planing_coefficient") is int) or not is_equal_approx(float(hydro.planing_coefficient),float(member.hydromechanics.planing)): return _refuse("hydromechanics_planing")
+			if model=="maritime-v2":
+				for key: String in ["entry_torque","immersion","hull_length","hull_depth","froude_number","sampled_water_work","resistance_energy_change","resistance_dissipation"]:
+					if not (hydro.get(key) is int or hydro.get(key) is float) or not is_finite(float(hydro[key])): return _refuse("hydromechanics_maritime")
+				for key: String in ["entry_impulse","wave_resistance_impulse","center_of_buoyancy"]:
+					if not hydro.get(key) is Vector2 or not Vector2(hydro[key]).is_finite(): return _refuse("hydromechanics_maritime")
+				if float(hydro.immersion)<0.0 or float(hydro.immersion)>1.0 or float(hydro.froude_number)<0.0 \
+					or float(hydro.hull_length)<=0.0 or float(hydro.hull_depth)<=0.0: return _refuse("hydromechanics_maritime")
 		elif row.has("hydromechanics"):
 			return _refuse("hydromechanics")
 		if row.has("flooding"):

@@ -4,14 +4,14 @@ status: Current
 document-kind: guide
 scope: Draft Renaissance candidate controls, physical evaluation route and acceptance boundaries
 canonical-for: [pixelboats-owner-evaluation]
-last-reviewed: 2026-12-01
-related-documents: [../systems/pixelboats.md, ../systems/pixelboats-large-worlds.md, ../systems/pixelboats-flooding-lab.md, workbench-water-lab.md, workbench-actor-composition.md]
+last-reviewed: 2026-12-06
+related-documents: [../systems/pixelboats.md, ../systems/pixelboats-large-worlds.md, ../systems/pixelboats-flooding-lab.md, ../systems/pixelboats-water-adapters.md, workbench-water-lab.md, workbench-actor-composition.md]
 ---
 
 # Pixelboats Renaissance owner evaluation
 
 **Draft/HOLD pending physical owner evaluation.** This guide describes the
-PIXELBOATS-RENAISSANCE-001 integration candidate. Every downloadable candidate must
+PIXELBOATS-MARITIME-RENAISSANCE-004 integration candidate above #940. Every downloadable candidate must
 identify its exact source commit and retain its original automated qualification
 receipts. Automated Linux or hosted Windows results do not establish Windows 11,
 Ryzen 5 5600X, TITAN RTX, 1920×1080 playfeel acceptance.
@@ -65,11 +65,13 @@ measured owner-hardware performance.
 | Unweight: reduce vessel weight while held | Space |
 | Brace: bounded rotational damping | Shift |
 | Deploy / retrieve anchor | X |
-| Cycle ballast | B |
+| Cycle solid laboratory ballast | B |
 | Shift ballast trim | Q / E |
 | Propulsion impulse | F |
 | Release physical payload | G |
 | Recover own nearby released payload | Hold H (winch) |
+| Attach nearest reachable vessel/object, or release current tow | T |
+| Reel in / pay out tow cable | Hold Z / Y |
 | Deploy / retrieve drogue | C |
 | Toggle bilge pump | V |
 | Physics Lab | F9 or Boating strip |
@@ -94,13 +96,58 @@ The default laboratory anchor is a unilateral spring/damper tether to a world
 point. Physical mode deploys a real equipment body. Drogue drag depends on its
 wet native observation and relative velocity. There are two payloads; released
 bodies remain in that vessel's finite physical roster until the roster is replaced
-or the world is reset. The experimental H winch can recover the same released payload body within reach;
-there is no creation or live refill of replacement payload bodies. The Rescue
-Runner alone opts into bounded free-surface planing pressure. In the flooding
+or the world is reset. The H winch can recover the same released payload body within reach;
+there is no creation or live refill of replacement payload bodies. New maritime
+expeditions explicitly select hull-dependent maritime hydrodynamics; existing
+starts and voyages preserve their selected force model. In the flooding
 lab, valve bit 4 (internal equalization) transfers Water between isolated hull
 compartments without changing external Water ownership or total vessel mass.
 These features require their own source-matched receipts; prior checkpoints
 do not qualify them.
+
+## Recommended maritime operations
+
+For an immediate equipment session, use **World / vessel**, select the desired
+expedition and a compact 512-high canvas, then **Create selected world**. The
+four direct Windows entries retain the complete 1024-high × 8192-wide voyages.
+All obstacles, casualty vessels and cargo use the same editable native World.
+The operation hint gives the actual casualty or salvage position in cell units.
+
+| Expedition | Equipment and practical route |
+|---|---|
+| Cargo Route | Approach the unpowered barge slowly. T casts a cable to a reachable fitting; the Lab's **Tow and salvage** page selects a particular target. Take up slack with Z, then tow gently. Two submerged cargo bodies can also be retrieved and delivered to the receiving cradle. |
+| Rocky Archipelago | Find the breached Survey Launch. Its internal Water comes from the surrounding sea after Play. Establish a tow, inspect tension, and move it toward sheltered water. Select the casualty to inspect its damaged compartment and operate its bilge; a still-open submerged breach can refill it. |
+| Reef Passage | The damaged Skiff rests over a real shallow shelf. Pumping, load reduction and a tow act together. Excessive pull can break the line or pitch the tug; grounding does not complete a rescue automatically. |
+| Coastal Trench | The starting Tug carries solid loading chosen to make Water ballast useful. Open **F9 → Flooding** and meter Water into its tanks. Set a target vertical position or choose **Hold current depth**. Explore the flooded works and cast to an original cargo body. **Emergency empty and ascend** requests real tank discharge. |
+
+The tow line connects actual local fittings and transmits equal-and-opposite
+forces and moments. It is slack until stretched; force limits and breakaway
+remain active. The HUD shows state, load and length. Release Z/Y to stop the
+winch. Switching selection, pausing or reopening releases held winch input;
+it does not silently detach a saved cable. A cable does not teleport or respawn
+the target. Foreign cargo remains in its original physical roster while towed;
+H can secure only your own released payloads back into their original cradles.
+
+**F9 → Flooding** separates solid ballast from Water tanks. Target fill is a
+fraction from 0 to 1; -1 leaves manual valves and bilge in control. Tank trim
+changes the fore/aft allocation. The tank rate limits actual transfer per
+semantic second. The two compartments are also the ballast tanks, so damage
+and intentional filling consume the same finite capacity. A submerged breach
+bypasses the valve. Closing a damaged seal in the Lab represents an explicit
+repair intervention; impacts can damage it again while impact damage is enabled.
+
+Target vertical position uses the World's downward-positive y coordinate;
+it is not metres below the instantaneous wave surface. The depth controller
+changes Water loading only. Check the measured position, tank quantity, ballast
+and buoyancy while descending. A blocked outlet, damage, grounded hull or
+insufficient reserve buoyancy can prevent ascent. Ordinary bilge and emergency
+emptying retain Water if the external solver cannot accept it.
+
+An original vessel enables the additional machinery through **Enable Water
+ballast and damage controls**. Simply opening or applying unchanged Lab values
+preserves its original configuration. New maritime starts already enable the
+extended machinery. Every accepted change remains bounded by the real vessel's
+mass, geometry and native ownership limits.
 
 ## Physical evaluation route
 
@@ -141,17 +188,25 @@ Flooding transfers real native Water into two finite local compartments.
 External removal precedes local acceptance; bilge discharge is limited by
 available external capacity. Rebuilding actors while retaining a wet vessel's
 world is refused until the water is accounted for. Restore world start explicitly
-resets both inventories. This is not a damage percentage or trapped-air model.
+resets both inventories. Impact damage is a persistent opening at a completed
+physical contact. It does not fracture the collision hull or simulate compressed
+trapped air. Internal cell relaxation approximates a free surface; it does not
+resolve liquid slosh velocity or exact fluid momentum.
 
 Ordinary Workbench Save records an authored start. The native CYPS6 checkpoint
 additionally preserves Wave state, actuator phase and internal compartment cells.
-Live voyages currently require **Wave Flow**. Current and Inertial Water remain
-playable but do not support this live-voyage format.
+Live voyages currently require **Wave Flow**. PressureFlow, Current and Inertial
+Water remain playable comparisons but do not support this live-voyage format.
 **Save voyage** pauses both owners and writes the live cellular state, compartment
 water, current physical transforms and velocities, ballast, trim, equipment and
 camera into a checksummed `.cyboat` file. **Open voyage** stages a replacement and
 opens it paused. Held manoeuvre controls restart neutral. Deployed tethers and
 detached payloads reconstruct from their saved configuration and body poses.
+Version 2 also retains damage, tank settings and cross-vessel tow endpoints.
+Known original Wave version-1 voyages migrate explicitly without changing their
+native World bytes, body state or compartment cells. Unknown versions and
+inconsistent loading are refused before owner replacement. Reopened voyages
+start paused, with held controls neutral.
 Rapier solver warm-start caches are rebuilt, so bit-identical future rigid-body
 trajectories are not promised. The complete fresh-process receipt remains a
 required release gate; a native codec test alone does not establish this workflow.

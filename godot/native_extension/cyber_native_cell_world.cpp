@@ -2,6 +2,7 @@
 
 #include "cybersand/material_rules.hpp"
 #include "cybersand/default_demo_recipe.hpp"
+#include "cybersand/marine_water.hpp"
 
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/classes/project_settings.hpp>
@@ -862,6 +863,9 @@ void CyberNativeCellWorld::reconcile_overlap(std::int32_t cell_index,
     const auto y = cell_index / extent_.x;
     const auto material = world_->stored_material(x, y);
     auto& observation = observations_[body_id];
+    const bool maritime_water = workbench_ && material == cybersand::Material::Water &&
+        workbench_->sample.owners[workbench_->sample.owner_of[body_id]].hydro.enabled &&
+        workbench_->sample.owners[workbench_->sample.owner_of[body_id]].hydro.model_version == 2;
     ++observation.contacts;
 
     double penetration = 0.5;
@@ -892,12 +896,13 @@ void CyberNativeCellWorld::reconcile_overlap(std::int32_t cell_index,
     // Measured before the cell can leave as a parcel.
     const auto push = water_push_scale(material, x, y);
     if (material == cybersand::Material::Water && try_water_spray(body, body_id, x, y, outward, target)) {
-        // WCX/BW-001: the displaced Water left as a parcel. The body receives the
-        // same displacement reaction as an ordinary relocation.
+        // Actual launch recoil is booked inside try_water_spray. This extra
+        // fixed cell-count reaction belongs to the legacy approximation.
         ++observation.displaced;
         const auto impulse = -outward * displacement_gain_ * density_scale(material) * push;
         if (body_diagnostics_) (*body_diagnostics_)[body_id].displacement += impulse;
-        record_impulse(body_id, impulse);
+        if (maritime_water) observation.water_overlap_excluded += impulse;
+        else record_impulse(body_id, impulse);
         ++revision_;
         return;
     }
@@ -906,15 +911,19 @@ void CyberNativeCellWorld::reconcile_overlap(std::int32_t cell_index,
         ++observation.unresolved;
         const auto impulse = -outward * displacement_gain_ * push;
         if (body_diagnostics_) (*body_diagnostics_)[body_id].displacement += impulse;
-        if (!workbench_ || !cybersand::MaterialRules::supports_granular_load(material))
-            record_impulse(body_id, impulse);
+        if (!workbench_ || !cybersand::MaterialRules::supports_granular_load(material)) {
+            if (maritime_water) observation.water_overlap_excluded += impulse;
+            else record_impulse(body_id, impulse);
+        }
         return;
     }
     ++observation.displaced;
     const auto impulse = -outward * displacement_gain_ * density_scale(material) * push;
     if (body_diagnostics_) (*body_diagnostics_)[body_id].displacement += impulse;
-    if (!workbench_ || !cybersand::MaterialRules::supports_granular_load(material))
-        record_impulse(body_id, impulse);
+    if (!workbench_ || !cybersand::MaterialRules::supports_granular_load(material)) {
+        if (maritime_water) observation.water_overlap_excluded += impulse;
+        else record_impulse(body_id, impulse);
+    }
     ++revision_;
 }
 

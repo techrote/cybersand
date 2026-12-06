@@ -3,7 +3,7 @@ extends RefCounted
 # A bounded recorder and physics-tick input scheduler. Every experiment uses
 # ordinary runtime input and parameter commands; this class owns no physics.
 const HISTORY_LIMIT := 900
-const BUTTONS := ["pump","unweight","brace","anchor","ballast","kick","drop","drogue","bilge","recover"]
+const BUTTONS := ["pump","unweight","brace","anchor","ballast","kick","drop","drogue","bilge","recover","tow"]
 const PRESETS := [
 	{"id":"static_equilibrium","label":"Static Equilibrium","help":"Reset first. Measure draft and buoyancy at fixed ballast for 900 physics ticks."},
 	{"id":"pump_oscillation","label":"Pump Oscillation","help":"Repeated normal Ctrl Pump holds excite the actual vessel and Water."},
@@ -18,6 +18,10 @@ const PRESETS := [
 	{"id":"compound_excitation","label":"Compound Excitation","help":"Reset equipment. Combine normal thrust, weight changes, Brace, tether, payload and flooding."},
 ]
 const CSV_FIELDS := ["physics_tick","native_tick","elapsed_seconds","x","y","vx","vy","angular_velocity","attitude","mass","inertia","effective_weight","buoyancy_force_estimate","anchor_load","drogue_load","water_quantity","water_mass","render_fps","simulation_ms"]
+const MARINE_CSV_FIELDS := ["vessel_model","water_solver","hydro_model","depth","attached_mass","solid_ballast","solid_trim",
+	"immersion","wet_area","froude_number","planing_force_estimate","drag_force_estimate","entry_force_estimate","restoring_torque_estimate",
+	"water_a","water_b","tank_actual_fill","tank_target_fill","tank_trim","breach_a","breach_b","water_ingress_total","water_discharge_total",
+	"tow_load","tow_length","winch_work","brake_work","propulsor_speed","propulsive_power","shaft_power_limit","propulsion_power_scale"]
 
 var _running := false
 var _preset := ""
@@ -210,6 +214,11 @@ func observe(telemetry: Dictionary, context: Dictionary) -> void:
 	for key: String in ["native_tick","render_fps","simulation_ms"]: _finite_number(row,key,context.get(key))
 	for key: String in ["inertia","effective_weight","anchor_load","drogue_load","water_mass","angular_velocity"]:
 		_finite_number(row,key,telemetry.get(key))
+	for key: String in ["depth","attached_mass","tow_load","propulsor_speed","propulsive_power","shaft_power_limit","propulsion_power_scale"]:
+		_finite_number(row,key,telemetry.get(key))
+	_finite_number(row,"solid_ballast",telemetry.get("ballast"))
+	_finite_number(row,"solid_trim",telemetry.get("trim"))
+	if telemetry.get("vessel_model") is String: row.vessel_model=telemetry.vessel_model
 	_finite_number(row,"mass",telemetry.get("hull_mass",telemetry.get("mass")))
 	_finite_number(row,"attitude",telemetry.get("attitude",telemetry.get("rotation")))
 	var position: Variant = telemetry.get("position")
@@ -222,11 +231,32 @@ func observe(telemetry: Dictionary, context: Dictionary) -> void:
 		row.vy = velocity.y
 	var flooding: Dictionary = telemetry.get("flooding",{})
 	_finite_number(row,"water_quantity",flooding.get("quantity"))
+	for key: String in ["tank_actual_fill","tank_trim","breach_a","breach_b"]:
+		_finite_number(row,key,flooding.get(key))
+	_finite_number(row,"tank_target_fill",flooding.get("tank_fill"))
+	_finite_number(row,"water_ingress_total",flooding.get("cumulative_ingress"))
+	_finite_number(row,"water_discharge_total",flooding.get("cumulative_discharge"))
+	var amounts: Variant=flooding.get("compartment_quantities")
+	if amounts is PackedInt32Array and amounts.size()==2:
+		row.water_a=amounts[0]
+		row.water_b=amounts[1]
+	var tow: Dictionary=telemetry.get("tow",{})
+	_finite_number(row,"tow_length",tow.get("length"))
+	for key: String in ["winch_work","brake_work"]: _finite_number(row,key,tow.get(key))
 	var hydro: Dictionary = telemetry.get("hydromechanics",telemetry.get("hydro",{}))
+	for key: String in ["immersion","wet_area","froude_number"]: _finite_number(row,key,hydro.get(key))
+	if hydro.get("water_solver") is String: row.water_solver=hydro.water_solver
+	if hydro.get("model") is String: row.hydro_model=hydro.model
 	var impulse: Variant = hydro.get("buoyancy_impulse")
 	var delta: float = float(context.get("physics_delta",0.0))
 	if impulse is Vector2 and impulse.is_finite() and delta > 0:
 		row.buoyancy_force_estimate = -impulse.y/delta
+	if delta>0:
+		for pair: Array in [["planing_impulse","planing_force_estimate"],["resistance_impulse","drag_force_estimate"],["entry_impulse","entry_force_estimate"]]:
+			var measured: Variant=hydro.get(pair[0])
+			if measured is Vector2 and measured.is_finite(): row[pair[1]]=measured.length()/delta
+		var restoring: Variant=hydro.get("buoyancy_torque")
+		if (restoring is float or restoring is int) and is_finite(float(restoring)): row.restoring_torque_estimate=float(restoring)/delta
 	if _history.size() < HISTORY_LIMIT: _history.append(row)
 	else:
 		_history[_cursor] = row
@@ -245,11 +275,12 @@ func export_csv(path: String) -> bool:
 	if path.is_empty(): return false
 	var file := FileAccess.open(path,FileAccess.WRITE)
 	if file == null: return false
-	file.store_csv_line(PackedStringArray(CSV_FIELDS))
+	var columns: Array=CSV_FIELDS+MARINE_CSV_FIELDS
+	file.store_csv_line(PackedStringArray(columns))
 	var state := snapshot()
 	for row: Dictionary in state.history:
 		var values := PackedStringArray()
-		for field: String in CSV_FIELDS: values.append(str(row[field]) if row.has(field) else "")
+		for field: String in columns: values.append(str(row[field]) if row.has(field) else "")
 		file.store_csv_line(values)
 	file.close()
 	return true

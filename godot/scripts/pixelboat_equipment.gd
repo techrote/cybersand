@@ -23,6 +23,10 @@ var last_release: Dictionary = {}
 var cargo_target: int = -1
 var cargo_load: float = 0.0
 var cargo_recoveries: int = 0
+# Cross-vessel lines belong to the session's one main-thread marine manager.
+# These copied values join existing per-vessel voyage persistence and displays.
+var tow_saved: Dictionary = {}
+var tow_view: Dictionary = {"state":"stowed"}
 
 func configure(owner: Node2D, value: Dictionary) -> void:
 	rig=owner
@@ -290,6 +294,7 @@ func observation() -> Dictionary:
 		"anchor_load":anchor_load,"anchor_part":anchor_part,"drogue_state":drogue_state,"drogue_length":drogue_length,
 		"drogue_load":drogue_load,"drogue_part":drogue_part,"payload_count":payload_count,
 		"cargo_target":cargo_target,"cargo_load":cargo_load,"cargo_recoveries":cargo_recoveries,
+		"tow":tow_view.duplicate(true),
 		"payload_releases":payload_parts.size()-payload_count,"equipment_releases":releases,
 		"constraint_breaks":breaks,"kick_cooldown":cooldown,"last_kick":last_kick,"last_release":last_release.duplicate(true),
 		"tether_law":"unilateral implicit spring-damper; force and overload bounded",
@@ -299,12 +304,32 @@ func export_state() -> Dictionary:
 	var detached: Array=rig._detached.keys()
 	var grace: Array=[]
 	for part: int in detached: grace.append(clampf(float(rig._detached[part]),0.0,0.2))
-	return {"anchor_state":anchor_state,"drogue_state":drogue_state,"anchor_point":[anchor_point.x,anchor_point.y],
+	var result: Dictionary={"anchor_state":anchor_state,"drogue_state":drogue_state,"anchor_point":[anchor_point.x,anchor_point.y],
 		"anchor_length":anchor_length,"drogue_length":drogue_length,"detached_parts":detached,"detached_grace_elapsed":grace,"kick_cooldown":cooldown}
+	if not tow_saved.is_empty(): result["tow"]=tow_saved.duplicate(true)
+	return result
+
+static func valid_saved_tow(value: Variant) -> bool:
+	if not value is Dictionary: return false
+	if value.is_empty(): return true
+	if value.size()!=10 or not value.has_all(["version","state","target_instance","target_part","source_local","target_local","length","winch_work","brake_work","breaks"]): return false
+	if not value.version is int or value.version!=1 or value.state not in ["attached","broken","released"]: return false
+	if not value.target_instance is int or value.target_instance<1 or value.target_instance>9007199254740991: return false
+	if not value.target_part is int or value.target_part<0 or value.target_part>7: return false
+	if not value.breaks is int or value.breaks<0 or value.breaks>1000000: return false
+	for key: String in ["source_local","target_local"]:
+		if not value[key] is Array or value[key].size()!=2: return false
+		for component: Variant in value[key]:
+			if not (component is float or component is int) or not is_finite(float(component)) or absf(float(component))>64.0: return false
+	for key: String in ["length","winch_work","brake_work"]:
+		if not (value[key] is float or value[key] is int) or not is_finite(float(value[key])) or float(value[key])<0.0: return false
+	return float(value.length)<=300.0 and float(value.winch_work)<=1e12 and float(value.brake_work)<=1e12
 
 static func valid_state(value: Variant) -> bool:
-	if not value is Dictionary or value.size()<7 or value.size()>8 or not value.has_all(["anchor_state","drogue_state","anchor_point","anchor_length","drogue_length","detached_parts","kick_cooldown"]): return false
-	if value.size()==8 and not value.has("detached_grace_elapsed"): return false
+	if not value is Dictionary or value.size()<7 or value.size()>9 or not value.has_all(["anchor_state","drogue_state","anchor_point","anchor_length","drogue_length","detached_parts","kick_cooldown"]): return false
+	for key: Variant in value:
+		if key not in ["anchor_state","drogue_state","anchor_point","anchor_length","drogue_length","detached_parts","kick_cooldown","detached_grace_elapsed","tow"]: return false
+	if value.has("tow") and not valid_saved_tow(value.tow): return false
 	if value.anchor_state not in ["stowed","laboratory","physical","retrieving","broken"] or value.drogue_state not in ["stowed","deployed","retrieving","broken"]: return false
 	for key: String in ["anchor_length","drogue_length","kick_cooldown"]:
 		if not (value[key] is float or value[key] is int) or not is_finite(float(value[key])) or float(value[key])<0.0 or float(value[key])>300.0: return false
@@ -356,5 +381,7 @@ func restore_state(value: Dictionary) -> bool:
 	anchor_length=float(value.anchor_length)
 	drogue_length=float(value.drogue_length)
 	cooldown=float(value.kick_cooldown)
+	tow_saved=value.get("tow",{}).duplicate(true)
+	tow_view={"state":tow_saved.get("state","stowed")}
 	cancel()
 	return true
