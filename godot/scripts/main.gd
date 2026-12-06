@@ -2562,7 +2562,15 @@ func _process(delta: float) -> void:
 			rapier_bridge.process_hard_surface_collider_budget(32, 1000)
 	var foundation_material_start: int = Time.get_ticks_usec() if _foundation_timing else 0
 	var material_started_usec: int = Time.get_ticks_usec() if _pubpres_trace_enabled else 0
-	consume_worker_snapshot()
+	var defer_paused_step_observation: bool = paused and shared_workbench != null \
+		and shared_workbench.step_pending and not shared_workbench.step_requested \
+		and physical_actor_session == null and not workbench_mechanical_active() \
+		and pending_microscenario_apply.is_empty() and _pending_physical_candidate == null \
+		and _actor_reset_receipt == 0 and worker_start_error == OK \
+		and not _workbench_submission_requested and _material_deadline_hz <= 0 \
+		and _material_step_interval <= 0 and _workbench_frame_error.is_empty() \
+		and not simulation_worker.has_failed()
+	if not defer_paused_step_observation: consume_worker_snapshot()
 	# A paused World may publish no newer mailbox. An already offered material
 	# packet still drains at its fixed deadline on every ordinary process turn.
 	_drain_material_deadline()
@@ -2595,6 +2603,18 @@ func _process(delta: float) -> void:
 		maximum_collider_time_ms,
 		rapier_bridge.last_hard_surface_build_time_ms()
 	)
+	# An explicitly admitted paused Step can complete while controls and
+	# collider maintenance run. Perform its sole nonblocking mailbox read here,
+	# before camera/material resolution, instead of accepting an earlier paused
+	# metadata-only publication and waiting another full rendered frame.
+	# Command admission, native/physical execution and the exact ACK are unchanged.
+	if defer_paused_step_observation:
+		var late_material_started: int = Time.get_ticks_usec() if _foundation_timing or _pubpres_trace_enabled else 0
+		consume_worker_snapshot()
+		if _foundation_timing: _foundation_material_usec += Time.get_ticks_usec() - late_material_started
+		if _pubpres_trace_enabled:
+			_pubpres_packet_observed("paused_step_material_consumption", late_material_started, latest_snapshot,
+				{"uploaded_serial":last_uploaded_render_snapshot_serial, "ack_serial":_engine_lab_last_ack_serial})
 	if not workbench_presentation_submission_enabled():
 		if shared_workbench != null:
 			_resolve_workbench_presentation_frame(workbench_display_frame())
