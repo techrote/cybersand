@@ -1,0 +1,54 @@
+name: MEGAFLORA-008 retire exact unintended default delivery duplicate
+on:
+  push:
+    branches: [integration/megaflora-definitive-completion-008]
+    paths: [.github/workflows/megaflora-008-retire-unintended-duplicate.yml]
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: megaflora-008-retire-unintended-47648022374
+  cancel-in-progress: false
+jobs:
+  retire:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Authenticate and stop only the accidental default-policy duplicate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, urllib.request
+          run_id = 47648022374
+          endpoint = f'https://api.github.com/repos/techrote/cybersand/actions/runs/{run_id}'
+          headers = {'Authorization': 'Bearer ' + os.environ['GH_TOKEN'],
+                     'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28'}
+          with urllib.request.urlopen(urllib.request.Request(endpoint, headers=headers), timeout=30) as response:
+              run = json.load(response)
+          assert run['id'] == run_id
+          assert run['repository']['full_name'] == 'techrote/cybersand'
+          assert run['head_sha'] == '18d8ffa2f55e878a05c9b78bb74de78857a54d97'
+          assert run['head_branch'] == 'integration/megaflora-definitive-completion-008'
+          assert run['event'] == 'push' and run['run_attempt'] == 1
+          assert run['path'] == '.github/workflows/megaflora-008-portable.yml'
+          receipt = {'schema': 'cybersand.megaflora008.unintended-duplicate-retirement.v1',
+                     'original_run': run, 'retirement_apparatus': os.environ['GITHUB_SHA'],
+                     'reason': 'Unrelated bounded AMD request matched the old broad packaging path filter.',
+                     'admission_credit': False, 'other_runs_touched': False}
+          if run['status'] != 'completed':
+              request = urllib.request.Request(endpoint + '/cancel', data=b'', headers=headers, method='POST')
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  assert response.status == 202
+                  receipt['cancellation_requested'] = True
+          else:
+              receipt['cancellation_requested'] = False
+          pathlib.Path('retirement.json').write_text(json.dumps(receipt, indent=2) + '\n')
+          print(json.dumps({key: receipt[key] for key in ('cancellation_requested', 'admission_credit', 'other_runs_touched')}))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: megaflora-008-unintended-duplicate-retirement-${{ github.sha }}
+          path: retirement.json
+          if-no-files-found: error
+          retention-days: 90

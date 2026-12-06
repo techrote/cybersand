@@ -3,9 +3,6 @@ on:
   push:
     branches: [integration/megaflora-definitive-completion-008]
     paths:
-      - '.github/workflows/megaflora-008-portable.yml'
-      - '.github/qualification/megaflora_008_*'
-      - '.github/qualification/megaflora_007_*'
       - '.github/qualification/megaflora_delivery_008_compact_request.json'
 permissions:
   contents: read
