@@ -1,0 +1,157 @@
+# Cumulative portable delivery implementation
+
+Disposition: **Experimental / Draft / HOLD**. The assembler and independent
+consumer are implemented. Local qualification covers Python syntax and eleven
+bounded custody controls only. **No Windows executable, delivered archive,
+PowerShell launch, or extracted application campaign was executed by this
+specialist.** Actual source-matched Windows construction and execution remain
+required after the corrected foundation is consumed from main.
+
+## Selected engine and inherited defaults
+
+The provisional foundation's actual packaging route is
+package_mainline_convergence.py → package_production_convergence.py →
+package_explore001_candidate.py. Its runtime-publication workflow downloads and
+supplies Godot_v4.7-stable_win64.exe. The new assembler requires explicit
+--engine-selection foundation-official and authenticates the official archive,
+GUI, console and version against official_reference in the existing
+third_party/workbench-godot.lock.json.
+
+The separately retained cybersand_egl_handoff build and evaluation locks remain
+unchanged. This evaluator does not substitute that engine or claim its
+qualification. A different final foundation selection requires an explicit
+source update and affected qualification; the assembler has no silent fallback.
+
+Open CyberSand.cmd launches the ordinary project with --workbench and scalar
+authoring. Consequently the foundation's owner-approved ordinary PressureFlow
+launch configuration is retained by application code. The launcher does not
+select or rewrite Water profiles. Open Native Single.cmd and Open Native
+Burst.cmd explicitly set the existing authoring opt-ins. The separate row-span
+experiment and artificial owner timing gates are disabled for these owner
+launchers. No repository runtime pointer or global default is changed.
+
+The delivered PowerShell launcher needs no Git, Python, compiler or separately
+installed Godot. It checks the complete immutable payload, copies it into a
+fresh writable run directory beside the evaluator, imports that copy, and waits
+for genuine process exit. Persistent owner userdata is outside the sealed
+payload under the adjacent CyberSand-Runs directory. Hosted smoke uses isolated
+userdata, Compatibility/ANGLE and the application's actual drawn-World
+readiness receipt; ordinary owner launching retains Compatibility driver
+selection for the physical host.
+
+## Runtime source custody
+
+The assembler requires all three producer records:
+
+- candidate-provenance.json, verified by the existing native_candidate_identity:
+  exact commit, tree, complete normalized native input map, DLL size and SHA-256.
+- Parent runtime-identity.json: exact source, production compiler identity,
+  godot-cpp source/static library, toolchain lock and workflow identifiers.
+- New mainline-feature-build.json: pinned LLVM-MinGW archive and installed
+  toolchain files, SCons wheel/version, actual build-script hashes and retained
+  godot-cpp/native build logs.
+
+The package retains those records and logs. It archives canonical committed
+application source, native inputs, assets, generation recipes, relevant
+documentation, qualification helpers and dependency locks. Existing materialized
+Windows Rapier and reciprocal-generator LFS identities are checked by the
+retained stager. The app-local VC runtime and licences retain their verification.
+
+A package-local native observation manifest keeps the existing Water/host
+runtime identity route available. Its native source and file hash derive
+exactly from the candidate proof; native inputs are listed without claiming
+executed-script or mapped-module proof. The historical committed runtime record
+is retained under a reference filename. This changes only the assembled
+evaluator, not production source pointers.
+
+The candidate-manifest.json seals every immutable delivered file and records
+source, native inputs, engine selection, dependencies, launch policies and the
+owner guide. The ZIP is compared against that exact ledger after writing.
+Adjacent .assembly.json and .zip.sha256 records contain the inner archive
+size/hash and manifest hash. Assembly status is expressly
+assembled-not-execution-qualified.
+
+## Producer commands
+
+After successful pinned cross-compilation and parent runtime-identity creation,
+retain the pinned SCons wheel as well as the LLVM-MinGW archive, then run:
+
+    python tools/package_mainline_feature.py attest-build \
+      --native-candidate build/mainline-feature-windows \
+      --llvm-mingw-archive "$RUNNER_TEMP/llvm-mingw.tar.xz" \
+      --scons-wheel "$RUNNER_TEMP/wheels/scons-4.10.1-py3-none-any.whl" \
+      --scons-python "$RUNNER_TEMP/scons/bin/python" \
+      --godot-cpp-log evidence/build-godot-cpp.log \
+      --extension-log evidence/build-dll.log
+
+Retain the wheel using the existing hash-locked build requirements:
+
+    python -m pip download --require-hashes --no-deps \
+      -r tools/requirements-build.txt --dest "$RUNNER_TEMP/wheels"
+
+Upload the entire candidate directory, including its two retained build logs.
+The Windows consumer then assembles the exact same source:
+
+    python tools/package_mainline_feature.py build --native-candidate build/mainline-feature-windows --engine-selection foundation-official --engine-archive "$env:RUNNER_TEMP/godot-win47.zip" --engine-notices "$env:RUNNER_TEMP/godot-notices" --vc-runtime "$env:RUNNER_TEMP/vc-runtime" --output build/mainline-feature-evaluator --archive build/mainline-feature-evaluator.zip
+
+Publish these three files together as the evaluator Actions artifact:
+
+- mainline-feature-evaluator.zip
+- mainline-feature-evaluator.assembly.json
+- mainline-feature-evaluator.zip.sha256
+
+The native proof and assembler source must identify the final cumulative commit.
+An earlier or source-equivalent Windows runtime is refused for distribution.
+The parent workflow remains responsible for the completed-foundation gate,
+exact-source campaign dependencies and artifact upload/download custody.
+
+## Independent downloaded-artifact execution
+
+On a separate Windows job, download the published Actions artifact as its
+original outer ZIP and obtain its expected SHA-256 independently from artifact
+custody. Run the consumer from the same committed verifier source:
+
+    python tools/mainline_feature/qualify_portable.py --artifact-archive C:\evidence\downloaded-artifact.zip --artifact-sha256 <independently-authenticated-outer-sha256> --inner-member mainline-feature-evaluator.zip --assembly-member mainline-feature-evaluator.assembly.json --expected-source <final-40-character-commit> --expected-tree <final-40-character-tree> --output C:\evidence\mainline-feature-extracted --short-root C:\cs-mf --spaced-root "C:\CyberSand Feature Evaluation"
+
+Both extraction destinations and the output directory must be absent. The
+consumer verifies every outer member, the inner archive, its manifest and the
+entire pristine payload. It invokes the actual delivered primary CMD launcher
+from an unrelated working directory. The application must report an installed,
+actually drawn ordinary World and exit naturally.
+
+The consumer authenticates the byte-identical private runtime created by that
+launcher, allowing only Godot's import cache, imported descriptors and valid
+generated UIDs. It then freezes the resulting source/runtime inventory and
+calls the shared run_interactions.run_population with a mandatory verifier
+before and after every process. All ten A–F graphical processes run for each
+extraction, preserving the original populations and strict reducer thresholds.
+The spaced-path execution directory also contains spaces.
+
+Success requires two ordinary launcher executions, twenty graphical interaction
+processes, genuine natural exits, source-matched native receipts, the A–F
+readback/persistence predicates, and unchanged original payload/inner/outer ZIP
+hashes. An incomplete, skipped, timed-out or interrupted campaign remains failed
+or interrupted. Results are written incrementally to qualification.json; the
+MAINLINE_FEATURE_PORTABLE_QUALIFICATION terminal record is successful only
+after the complete population.
+
+## Local controls and remaining validation
+
+Executed locally:
+
+    python -m py_compile tools/package_mainline_feature.py tools/mainline_feature/qualify_portable.py
+    PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tools/mainline_feature -p test_portable.py -v
+    git diff --check
+
+All eleven custody controls passed. They cover real ZIP round-trip/CRC hashing,
+unexpected files, wrong hashes, case aliases, unsafe Windows member names,
+linked members, refusing an existing extraction destination, bounded import
+metadata, source/runtime replacement, invalid UIDs and wrong-source/toolchain
+records. These controls make no claim about native execution, graphical behavior
+or PowerShell parsing on Windows.
+
+Outstanding execution is precise: production cross-build plus attestation;
+Windows assembler and actual launcher; authenticated published-artifact
+download; both complete extracted populations; post-run immutable integrity;
+and physical owner evaluation. Preserve Draft/HOLD until those gates and the
+owner's admission decision are satisfied.
