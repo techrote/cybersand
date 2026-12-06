@@ -153,6 +153,10 @@ enum class Material : std::uint8_t {
     SynthAnt = 133,
     FuseWire = 134,
     ScaffoldFoam = 135,
+    RustMite = 136,
+    FirefighterDrone = 137,
+    TripwireGel = 138,
+    BrineCoral = 139,
 };
 
 enum class MaterialState : std::uint8_t {
@@ -234,7 +238,7 @@ struct MaterialDefinition {
     std::uint8_t viscosity_index;
 };
 
-inline constexpr std::array<MaterialDefinition, 136> kMaterialDefinitions{{
+inline constexpr std::array<MaterialDefinition, 140> kMaterialDefinitions{{
     {"empty", MaterialState::Empty, 0, {8, 11, 18, 255}, false, true, true,
      RuleKernel::None, 0, 0, 0, DensityMotion::None, false, LateralFlowMode::None, 0},
     {"wall", MaterialState::Solid, 65'535, {82, 91, 106, 255}, false, true, true,
@@ -517,6 +521,15 @@ inline constexpr std::array<MaterialDefinition, 136> kMaterialDefinitions{{
      RuleKernel::None, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
     {"scaffold-foam", MaterialState::Solid, 150, {225, 225, 205, 255}, true, true, true,
      RuleKernel::None, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    // initial_state_a is the starting energy for metabolising materials.
+    {"rust-mite", MaterialState::Agent, 800, {150, 60, 50, 255}, true, true, true,
+     RuleKernel::None, 120, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"firefighter-drone", MaterialState::Agent, 300, {235, 235, 250, 255}, true, true, true,
+     RuleKernel::None, 200, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"tripwire-gel", MaterialState::Solid, 1'100, {110, 200, 90, 255}, false, true, true,
+     RuleKernel::None, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"brine-coral", MaterialState::Solid, 1'300, {240, 130, 150, 255}, true, true, true,
+     RuleKernel::None, 120, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
 }};
 
 [[nodiscard]] constexpr const MaterialDefinition& material_definition(Material material) noexcept {
@@ -530,7 +543,7 @@ inline constexpr std::array<MaterialDefinition, 136> kMaterialDefinitions{{
 
 inline constexpr Material kFirstBuildingMaterial = Material::PinePlanks;
 inline constexpr Material kLastBuildingMaterial = Material::HeatShieldTile;
-inline constexpr Material kLastMaterial = Material::ScaffoldFoam;
+inline constexpr Material kLastMaterial = Material::BrineCoral;
 static_assert(static_cast<std::size_t>(kLastMaterial) + 1U == kMaterialDefinitions.size());
 
 static_assert(sizeof(Material) == 1, "material identifiers must remain byte-sized");

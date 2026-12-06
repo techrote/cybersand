@@ -21,6 +21,8 @@
 //   state_b             Signal: 0 rest, 1/2 excited (tick parity), 3.. refractory
 //                       Lattice (if no Signal): support distance, 0 = grounded
 // Signal and Lattice both use state_b and are mutually exclusive in one profile.
+// Water quantity is ledger-accounted, so set_behaviour_profiles rejects rows
+// that would create or destroy Water (food, waste, products, replicate_into).
 
 #include <array>
 #include <cstdint>
@@ -111,6 +113,9 @@ struct BehaviourProfile {
     Material remains = Material::Dust;      // what a starved agent becomes
     std::uint8_t replicate_energy = 160;    // needs this much; parent and child split it
     std::uint8_t initial_energy = 96;
+    // Replicate also grows into touching members of this set (default: Empty
+    // only). Lets static colonies such as coral grow into a liquid.
+    MaterialSet replicate_into{};
 };
 
 inline constexpr std::size_t kMaxBehaviourProfiles = 16;

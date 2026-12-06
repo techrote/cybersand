@@ -2000,7 +2000,7 @@ void test_sandspiel_material_catalog() {
     }
 
     const auto descriptors = cybersand::MaterialRules::descriptors();
-    require(descriptors.size() == 136, "MaterialRules descriptor span has the wrong extent");
+    require(descriptors.size() == 140, "MaterialRules descriptor span has the wrong extent");
     cybersand_material_info info{};
     require(cybersand_material_get_info(static_cast<std::uint16_t>(Material::Lava), &info) == 1,
             "C API could not query imported material information");
@@ -2271,7 +2271,7 @@ void test_building_level_snapshot_round_trip() {
     }
 
     for (const std::int32_t invalid_id : {
-             -1, 10, 136, 255, 256, 65536,
+             -1, 10, 140, 255, 256, 65536,
              std::numeric_limits<std::int32_t>::min(),
              std::numeric_limits<std::int32_t>::max()}) {
         require(!cybersand::demo::valid_material(invalid_id),
@@ -2288,7 +2288,7 @@ void test_building_level_snapshot_round_trip() {
     // Put the bad value at the end so validation must inspect the entire
     // payload before a replacement World can be constructed.
     const auto last_cell = bytes.size() - cybersand::demo::kCellBytes;
-    for (const auto invalid_id : std::array<std::uint8_t, 3>{10U, 136U, 255U}) {
+    for (const auto invalid_id : std::array<std::uint8_t, 3>{10U, 140U, 255U}) {
         bytes[last_cell] = invalid_id;
         bool rejected = false;
         try {
@@ -3481,6 +3481,10 @@ void test_behaviour_profiles_validate() {
     std::array<BehaviourProfile, 2> dup{};
     dup[0].material = dup[1].material = Material::Sand;
     require(!world.set_behaviour_profiles(dup.data(), 2), "duplicate material accepted");
+    BehaviourProfile drinker{};
+    drinker.material = Material::Mite;
+    drinker.food.add_classes(cybersand::kClassLiquid);  // would destroy Water
+    require(!world.set_behaviour_profiles(&drinker, 1), "Water-consuming row accepted");
     require(world.behaviour_profile_count() == 0, "rejected profiles were installed");
 }
 
@@ -3686,6 +3690,70 @@ void test_active_materials() {
         std::printf("ants clumped before=%d after=%d sand=%d ants=%d carried=%d ", int(before), int(clumped()),
                     int(count(world, Material::Sand)), int(count(world, Material::SynthAnt)), int(carried));
         require(clumped() >= before + 10, "synth-ants did not gather Sand");
+    }
+    const auto agents = [](const World& world, Material m) { return behaviour_tests::count(world, m); };
+    // Rust mites: a Rust heap becomes partly Metal; the colony grows, then
+    // with no Rust left it starves away.
+    {
+        World world = floor_world();
+        install(world);
+        for (std::int64_t y = 92; y < 100; ++y)
+            for (std::int64_t x = 50; x < 58; ++x) world.set(x, y, Material::Rust);
+        world.set(54, 91, Material::RustMite);
+        std::size_t peak = 0;
+        for (int tick = 0; tick < 6000; ++tick) {
+            (void)world.tick();
+            if (tick % 50 == 0) peak = std::max(peak, agents(world, Material::RustMite));
+        }
+        std::printf("rustmite peak=%d metal=%d rust=%d left=%d ", int(peak), int(count(world, Material::Metal)),
+                    int(count(world, Material::Rust)), int(agents(world, Material::RustMite)));
+        require(peak >= 3, "rust mites never multiplied");
+        require(count(world, Material::Metal) >= 10, "rust mites restored no Metal");
+    }
+    // Firefighter drone: snuffs a touching Fire and gains energy.
+    {
+        World world = floor_world();
+        install(world);
+        world.set(60, 60, Material::FirefighterDrone);
+        world.set(61, 60, Material::Fire);
+        const auto before = cybersand::behaviour_energy(world.stored_state_a(60, 60));
+        bool fed = false;
+        for (int tick = 0; tick < 8 && !fed; ++tick) {
+            (void)world.tick();
+            for (std::int64_t y = 50; y < 70; ++y)
+                for (std::int64_t x = 50; x < 70; ++x)
+                    if (world.stored_material(x, y) == Material::FirefighterDrone &&
+                        cybersand::behaviour_energy(world.stored_state_a(x, y)) > before) fed = true;
+        }
+        require(fed, "firefighter drone did not feed on Fire");
+    }
+    // Tripwire gel: an agent touching one end lights Gunpowder at the other.
+    for (const bool tripped : {true, false}) {
+        World world = floor_world();
+        install(world);
+        for (std::int64_t x = 30; x <= 60; ++x) world.set(x, 99, Material::TripwireGel);
+        world.set(61, 99, Material::Gunpowder);
+        world.set(62, 99, Material::Wall);
+        if (tripped) world.set(30, 98, Material::SynthAnt);
+        for (int tick = 0; tick < 60; ++tick) (void)world.tick();
+        const bool lit = world.stored_material(61, 99) != Material::Gunpowder;
+        require(lit == tripped, tripped ? "tripwire did not fire" : "tripwire fired with nothing touching it");
+    }
+    // Brine coral: grows into a Brine pool and freshens it.
+    {
+        World world = floor_world();
+        install(world);
+        for (std::int64_t y = 80; y < 100; ++y) {
+            world.set(39, y, Material::Wall);
+            world.set(80, y, Material::Wall);
+            for (std::int64_t x = 40; x < 80; ++x) world.set(x, y, Material::Brine);
+        }
+        world.set(60, 99, Material::BrineCoral);
+        for (int tick = 0; tick < 3000; ++tick) (void)world.tick();
+        std::printf("coral=%d brine=%d salt=%d ", int(agents(world, Material::BrineCoral)),
+                    int(count(world, Material::Brine)), int(count(world, Material::Salt)));
+        require(agents(world, Material::BrineCoral) >= 8, "brine coral did not grow");
+        require(count(world, Material::Brine) < 800 - 8, "coral drank no Brine");
     }
 }
 

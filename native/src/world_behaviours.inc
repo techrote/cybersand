@@ -37,6 +37,12 @@ bool World::set_behaviour_profiles(const BehaviourProfile* profiles, std::size_t
             slots[id] != kNoBehaviour) return false;
         // Signal and Lattice both own state_b.
         if ((p.primitives & kBehaveSignal) != 0U && (p.primitives & kBehaveLattice) != 0U) return false;
+        // Water quantity is ledger-accounted: no row may create or destroy it.
+        if (p.food_waste == Material::Water || p.signal_product == Material::Water ||
+            p.remains == Material::Water || p.carry == Material::Water ||
+            behaviour_set_contains(p.food, Material::Water) ||
+            behaviour_set_contains(p.replicate_into, Material::Water) ||
+            behaviour_set_contains(p.signal_target, Material::Water)) return false;
         slots[id] = static_cast<std::uint8_t>(i);
     }
     for (std::size_t i = 0; i < count; ++i) behaviour_profiles_[i] = profiles[i];
@@ -80,6 +86,9 @@ bool World::update_behaviours(const BehaviourProfile& p, Material material, std:
     std::int64_t tx = 0, ty = 0;
 
     // --- Life cycle: Metabolise, Replicate -------------------------------
+    // Living cells stay scheduled (they eat and starve even when settled);
+    // cost scales with the number of living cells.
+    if ((p.primitives & (kBehaveMetabolise | kBehaveReplicate)) != 0U) keep_cell_active(x, y, effects);
     auto energy = behaviour_energy(a);
     if ((p.primitives & kBehaveMetabolise) != 0U) {
         if (find_touching(p.food, tx, ty) && behaviour_set_contains(p.food, get(tx, ty)) && chance(231U, 1U)) {
@@ -94,8 +103,8 @@ bool World::update_behaviours(const BehaviourProfile& p, Material material, std:
         const auto start = deterministic_random(x, y, 233U);
         for (unsigned i = 0; i < 4U; ++i) {
             const auto& s = kBehaviourStep[(start + i) & 3U];
-            if (cursor.visible(x + s[0], y + s[1]) != Material::Empty ||
-                get(x + s[0], y + s[1]) != Material::Empty) continue;  // live re-check
+            const auto live = get(x + s[0], y + s[1]);  // live re-check
+            if (live != Material::Empty && !behaviour_set_contains(p.replicate_into, live)) continue;
             const auto half = static_cast<std::uint8_t>(energy / 2U);
             // Child gets half the energy and the opposite heading (spreads out).
             changed = write_cell(x + s[0], y + s[1], material,

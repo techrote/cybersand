@@ -68,7 +68,7 @@ For example, "flee anything hot" is `repel.add_classes(kClassHot)`. It keeps wor
 - **Presentation (recommended for the integrator):** add active materials to `is_temporally_smoothed_material` in `material_palette.gdshader`, so moving agents cross-fade instead of popping.
 
 ## Provisional active materials (second round)
-Four new material IDs, 132-135, with flat colours and no art: `NaniteSwarm`, `SynthAnt`, `FuseWire` and `ScaffoldFoam`. Their profiles live in `native/include/cybersand/active_materials.hpp`.
+Four new material IDs, 132-135 (four more in the third round, below), with flat colours and no art: `NaniteSwarm`, `SynthAnt`, `FuseWire` and `ScaffoldFoam`. Their profiles live in `native/include/cybersand/active_materials.hpp`.
 - **Workbench:** launch with `--active-materials`. The GDExtension installs the profiles on the simulation thread before the next tick (`CyberNativeCellWorld.set_active_materials_enabled`). Without the flag the materials are inert placeholders.
 - **Brush list:** all four appear (checked on 2026-12-06 by probing `native_materials()` in the project copy). The Workbench launches cleanly, windowed, with gl_compatibility.
 
@@ -78,6 +78,22 @@ Four new material IDs, 132-135, with flat colours and no art: `NaniteSwarm`, `Sy
 | Synth-ant | crawls; Wander + Seek (repel hot and liquid) + Carry (Sand; strays only, builds onto Sand) | 38 scattered Sand grains: 0 clumped before, all 38 clumped after 3,000 ticks |
 | Fuse wire | Signal (trigger hot class; target Gunpowder and combustibles, product Fire; refractory 6) | Lava at one end lights Gunpowder 41 cells away; the wire is not consumed |
 | Scaffold foam | Lattice, span 6 | a cantilever from a post holds exactly post + 6 cells |
+
+### Third round: four more (IDs 136-139)
+
+| Material | Profile | Tested behaviour |
+|---|---|---|
+| Rust mite | crawls; Wander + Seek (attract Rust, repel hot) + Metabolise (Rust becomes Metal) + Replicate | from one mite on an 8×8 Rust heap: peak 4 mites, 17 Metal restored, then the colony starved with 47 Rust left (it never found it) |
+| Firefighter drone | flies; Wander + Seek (attract hot class, radius 16) + Metabolise (Fire becomes Smoke; starves to Dust) | gains energy by snuffing a touching Fire within 8 ticks |
+| Tripwire gel | Signal (trigger agent class; target Gunpowder and combustibles, product Fire; refractory 10) | a synth-ant touching one end lights Gunpowder 31 cells away; with no agent, nothing fires |
+| Brine coral | Lattice (span 3) + Metabolise (drinks Brine) + Replicate into Brine; starves to Sand | from one seed in a 40×20 Brine pool: a 234-cell reef after 3,000 ticks, and the pool drunk dry |
+
+The definition's `initial_state_a` is the starting energy of a painted metabolising material: 120 for the mite and coral, 200 for the drone.
+
+**Primitive changes in this round:**
+- `replicate_into` lets static colonies grow into a liquid.
+- Metabolising and replicating cells now stay scheduled while settled. A settled coral otherwise slept and never ate; cost scales with living cells.
+- **Water guard:** `set_behaviour_profiles` now rejects rows that would create or destroy Water. The first coral design turned Brine into Water, and the quantity ledger correctly aborted with "unclassified Water conversion". A Salt-crust waste was also tried, but it walled the coral in.
 
 **Primitive changes made while building these:**
 - **Seek** now samples random offsets in a square, not along axes. Targets off-axis were missed, and nanites barely found Metal.
