@@ -73,9 +73,9 @@ inline Outcome row_run_cover(const FragmentCapture& capture,
     }
     return Outcome::Accepted;
 }
-// Preserve every previously admitted cover exactly. Only an existing capacity
-// refusal tries the same bounded algorithm across the other axis. No material,
-// motion, resource or population admission predicate changes here.
+// Historical geometry-only alternate control. An exact occupied union does
+// not qualify a different contact decomposition for coherent-body mechanics;
+// production admission and installation use the canonical row-run cover.
 inline Outcome cover(const FragmentCapture& capture,
         std::array<Rect,kMicrofragmentShapes>& result,std::uint32_t& count) noexcept {
     const auto original=row_run_cover(capture,result,count);
@@ -119,6 +119,17 @@ inline bool exact_geometry(const FragmentCapture& capture,
             }
     }
     return total==capture.atoms.size();
+}
+inline bool canonical_geometry(const FragmentCapture& capture,
+        const MicrofragmentInstallation& installed) noexcept {
+    if (!exact_geometry(capture,installed)) return false;
+    std::array<Rect,kMicrofragmentShapes> canonical{};
+    std::uint32_t count{};
+    if (row_run_cover(capture,canonical,count)!=Outcome::Accepted || count!=installed.shape_count)
+        return false;
+    // Collider boundaries and their insertion order determine the selected
+    // solver's contact constraints, even when two covers occupy equal area.
+    return std::equal(canonical.begin(),canonical.begin()+count,installed.shapes.begin());
 }
 inline bool same_installation(const MicrofragmentInstallation& a,
         const MicrofragmentInstallation& b) noexcept {

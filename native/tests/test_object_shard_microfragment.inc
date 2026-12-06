@@ -1,5 +1,52 @@
 // Focused native ownership/control tests. ALL physical receipts below are
 // synthetic test values; these tests do not satisfy the actual-engine G5 gate.
+void m5_microfragment_canonical_capacity_retains_source() {
+    WorldConfig wc;wc.backend=SimulationBackend::SerialInPlace;wc.worker_threads=1;
+    wc.initial_chunk_reserve=64;wc.maximum_chunk_count=256;
+    wc.active_chunk_capacity=256;wc.active_core_capacity=256;
+    World owner(wc);const RectI64 domain{0,0,128,96};
+    owner.reserve_region({-32,-32,192,160});owner.reserve_temperature_region({-32,-32,192,160});
+    owner.set_simulation_region(domain);owner.configure_transient_obstacles(domain,true);(void)owner.tick();
+    Coordinator c(owner,small_config());
+    // A 32-cell comb has 17 canonical row rectangles but 16 transposed ones.
+    // The larger retained island keeps the comb as the detached candidate.
+    for (int x=0;x<16;++x) {
+        CHECK(c.edit(8+x,9,{Material::RedBrick}).outcome==Outcome::Accepted);
+        CHECK(c.edit(8+x,(x%2?10:8),{Material::RedBrick}).outcome==Outcome::Accepted);
+    }
+    CHECK(c.edit(24,9,{Material::RedBrick}).outcome==Outcome::Accepted);
+    for (int y=0;y<8;++y) for (int x=0;x<8;++x)
+        CHECK(c.edit(25+x,8+y,{Material::RedBrick}).outcome==Outcome::Accepted);
+    const auto prepared=discover(c);CHECK(prepared.outcome==Outcome::Accepted);
+    if (prepared.outcome!=Outcome::Accepted || !activate(c,prepared.shard)) return;
+    const auto* source=c.registry().find(prepared.shard);CHECK(source!=nullptr);if (!source) return;
+    const auto bounds=source->bounds();
+    const auto cut=static_cast<std::uint32_t>((9-bounds.y)*bounds.width+24-bounds.x);
+    const auto* physical=CoordinatorTestAccess::body(c,prepared.shard);
+    const ShardEditRequest request{prepared.shard,c.next_transaction(),physical->body_generation,
+        source->geometry().revision,physical->pose.pose_serial,source->material_revision(),cut,
+        source->schedule(cut).incarnation,source->payload(cut)};
+    CHECK(c.erase_shard(request).outcome==Outcome::Accepted);install_geometry(c);
+    CHECK(source->geometry().islands==2);
+    CHECK(c.set_immutable_occupancy({}).outcome==Outcome::Accepted);
+    FragmentCandidate candidate;CHECK(c.inspect_fragment(prepared.shard,candidate)==Outcome::Accepted);
+    CHECK(candidate.capture.atoms.size()==32);
+    std::array<Rect,kMicrofragmentShapes> shapes{};std::uint32_t count{};
+    CHECK(microfragment_detail::row_run_cover(candidate.capture,shapes,count)==Outcome::Capacity);
+    CHECK(microfragment_detail::cover(candidate.capture,shapes,count)==Outcome::Accepted && count==16);
+    const auto population=owned_population(c,Material::RedBrick);
+    const auto payload=source->payload_digest(),geometry=source->geometry().revision;
+    const auto transaction=c.next_transaction(),tick=owner.completed_tick_index();
+    const auto pose=physical->pose;
+    FragmentReservation refused;CHECK(c.prepare_microfragment_hold(prepared.shard,refused)==Outcome::Capacity);
+    CHECK(!c.paused() && c.registry().fragment_hold().inventory().empty() && !c.registry().microfragment_count());
+    CHECK(c.next_transaction()==transaction && owner.completed_tick_index()==tick);
+    CHECK(source->payload_digest()==payload && source->geometry().revision==geometry && physical->pose==pose);
+    CHECK(owned_population(c,Material::RedBrick)==population && population==96);
+    CHECK(c.m4_owner_readback().active_count==1 && source->owns_inventory());
+    std::printf("M5_CANONICAL_COMPACT_CAPACITY cells=32 canonical=REFUSED alternate=16 source_atoms=96 custody=PRESERVED physical_receipts=SYNTHETIC\n");
+}
+
 void m5_microfragment_single_slot_custody() {
     WorldConfig wc;wc.backend=SimulationBackend::SerialInPlace;wc.worker_threads=1;
     wc.initial_chunk_reserve=64;wc.maximum_chunk_count=256;

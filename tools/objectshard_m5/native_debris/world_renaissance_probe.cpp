@@ -359,6 +359,7 @@ void corrected_gravity_ballistic(){
         World world(config);setup(world);
         world.set(8,8,Material::RedBrick);
         world.set_temperature(8,8,200);
+        os::Coordinator coordinator(world,configuration());
         const auto expected_inventory=inventory(world);
         Lane lane(world,700+workers*20+segments,64,64,1,Contact::finite,
             PeerSupport::provisional,RestSupport::completed_hard_below,
@@ -398,6 +399,7 @@ void corrected_gravity_ballistic(){
     World world(config);setup(world);
     world.set(8,8,Material::RedBrick);
     world.set_temperature(8,8,200);
+    os::Coordinator coordinator(world,configuration());
     Lane historical(world,799,64,64,1,Contact::finite);
     check(historical.admit({8,8},{0,0})==Admission::accepted,"historical gravity admission");
     for(unsigned i=0;i<15;++i)interval(world,historical,4);
@@ -439,9 +441,12 @@ void completed_support_withdrawal(){
         <<"\"completed_intervals\":"<<lane.stats().intervals<<",\"automatic_wake\":false}\n";
 }
 
+#include "world_ballistic_qualification.inc"
+#include "owner_contact_qualification.inc"
 }
 int main(){
     try{
+        owner_contact_protocol_contract();
         targeted_mutation_and_aba();watch_lifetime_and_foreign_thread();completed_watch_replacement();explicit_support_wake();bounded_batch_wake();
         for(const auto contact:{Contact::point,Contact::finite})for(unsigned workers:{1U,2U,4U,6U})simultaneous_materials(workers,contact);
         simultaneous_population(64);simultaneous_population(256);simultaneous_population(1024);
@@ -454,6 +459,7 @@ int main(){
                 for(auto rest:{RestSupport::immediate_contact_control,RestSupport::completed_hard_below})
                     contact_support_case(geometry,Material::RedBrick,contact,rest);
         corrected_gravity_ballistic();completed_support_withdrawal();
+        ballistic_segment_and_worker_contract();ballistic_independent_admission_phase();
         std::cout<<"{\"case\":\"renaissance-native-owner-total\",\"status\":\"PASS\",\"checks\":"<<checks<<"}\n";
     }catch(const std::exception& e){std::cerr<<"RENAISSANCE_NATIVE_FAILURE: "<<e.what()<<'\n';return 1;}
 }

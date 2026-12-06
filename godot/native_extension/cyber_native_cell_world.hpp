@@ -26,6 +26,11 @@
 #include <thread>
 #include <vector>
 
+namespace m5_debris::world_v2 {
+struct OwnerContactRequest;
+struct OwnerContactDecision;
+}
+
 namespace godot {
 struct ObjectShardM5State;
 
@@ -321,6 +326,15 @@ private:
     // Internal actual selected-owner readback; never bound as a caller receipt API.
     [[nodiscard]] Dictionary object_shard_m5_accept_motion(const Array& poses);
     [[nodiscard]] bool object_shard_m5_publish_motion_claims();
+    [[nodiscard]] bool object_shard_m5_bind_native_contacts(const Dictionary& identity);
+    [[nodiscard]] bool object_shard_m5_prepare_native_contacts();
+    [[nodiscard]] bool object_shard_m5_apply_native_contacts();
+    [[nodiscard]] m5_debris::world_v2::OwnerContactDecision object_shard_m5_resolve_native_contact(
+        const m5_debris::world_v2::OwnerContactRequest& request) noexcept;
+    [[nodiscard]] bool object_shard_m5_commit_native_contact(
+        const m5_debris::world_v2::OwnerContactRequest& request,
+        const m5_debris::world_v2::OwnerContactDecision& decision) noexcept;
+    [[nodiscard]] Dictionary object_shard_m5_native_contact_status(bool full) const;
     std::thread::id shard_owner_thread_{};
     bool shard_quarantined_{};
     std::vector<std::uint16_t> shard_gcr_mask_;

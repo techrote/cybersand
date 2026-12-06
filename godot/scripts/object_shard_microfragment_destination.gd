@@ -117,6 +117,9 @@ func _cover(occupied: PackedInt32Array) -> PackedInt32Array:
 
 
 func _cover_native_compact(occupied: PackedInt32Array) -> PackedInt32Array:
+	# Frozen historical exact-union control. Production reservation uses the
+	# canonical full-body cover; a smaller transposed cover is not evidence of
+	# equivalent selected-backend contact geometry.
 	var original: PackedInt32Array = _cover(occupied)
 	if original.size() / 4 <= NATIVE_COMPACT_SHAPES:
 		return original
@@ -186,7 +189,7 @@ func reserve_physics(specification: Dictionary) -> Dictionary:
 		inertia += (Vector2(cell) + Vector2(0.5,0.5) - com).length_squared() + 1.0 / 6.0
 	if not is_equal_approx(mass,float(specification.mass)) or not com.is_equal_approx(specification.com) or not is_equal_approx(inertia,float(specification.inertia)):
 		return _refuse("unit_square_mass_policy")
-	var rectangles: PackedInt32Array = _cover_native_compact(occupied) if native_compact else _cover(occupied)
+	var rectangles: PackedInt32Array = _cover(occupied)
 	if native_compact and rectangles.size() / 4 > NATIVE_COMPACT_SHAPES:
 		return _refuse("native_compact_shape_limit")
 	var used: Vector3i = _usage()
@@ -195,11 +198,10 @@ func reserve_physics(specification: Dictionary) -> Dictionary:
 	var rid: RID = PhysicsServer2D.body_create()
 	if not rid.is_valid():
 		return _refuse("body_allocation")
-	# Match the full coherent-body reservation lifecycle: the selected backend
-	# sees a collision-disabled frozen/static body in the target space before
-	# mass properties are installed.  Previously compact RIDs stayed outside the
-	# space until activation, which changed solver/island insertion order at the
-	# first real contact despite identical geometry and scalar properties.
+	# Reserve Godot resources and exact shape capacity without inserting live
+	# backend colliders. Both full and compact bodies enter the selected space
+	# only after the source/terrain transaction reaches its installation fence.
+	# Earlier insertion made contact-pair orientation depend on representation.
 	PhysicsServer2D.body_set_mode(rid,PhysicsServer2D.BODY_MODE_STATIC)
 	PhysicsServer2D.body_set_collision_layer(rid,0)
 	PhysicsServer2D.body_set_collision_mask(rid,0)
@@ -223,7 +225,6 @@ func reserve_physics(specification: Dictionary) -> Dictionary:
 		_shapes[key].references += 1
 		keys.append(key)
 		PhysicsServer2D.body_add_shape(rid,_shapes[key].rid,Transform2D(0.0,Vector2(rectangles[index],rectangles[index + 1]) + Vector2(key) * 0.5))
-	PhysicsServer2D.body_set_space(rid,_space)
 	PhysicsServer2D.body_set_param(rid,PhysicsServer2D.BODY_PARAM_MASS,mass)
 	PhysicsServer2D.body_set_param(rid,PhysicsServer2D.BODY_PARAM_INERTIA,inertia)
 	PhysicsServer2D.body_set_param(rid,PhysicsServer2D.BODY_PARAM_CENTER_OF_MASS,com)
@@ -232,7 +233,7 @@ func reserve_physics(specification: Dictionary) -> Dictionary:
 	slot["rectangles"] = rectangles
 	slot["shape_keys"] = keys
 	slot["installed"] = false
-	if (not _geometry_matches(slot) or PhysicsServer2D.body_get_space(rid) != _space
+	if (not _geometry_matches(slot) or PhysicsServer2D.body_get_space(rid).is_valid()
 			or PhysicsServer2D.body_get_mode(rid) != PhysicsServer2D.BODY_MODE_STATIC
 			or PhysicsServer2D.body_get_collision_layer(rid) != 0 or PhysicsServer2D.body_get_collision_mask(rid) != 0):
 		PhysicsServer2D.free_rid(rid)
@@ -275,6 +276,14 @@ func install_physics(transaction: int, reservation_generation: int) -> Dictionar
 	if not _geometry_matches(slot):
 		return _quarantine("reserved_geometry_changed")
 	var rid: RID = slot.rid
+	if (PhysicsServer2D.body_get_space(rid).is_valid()
+		or PhysicsServer2D.body_get_mode(rid) != PhysicsServer2D.BODY_MODE_STATIC
+		or PhysicsServer2D.body_get_collision_layer(rid) != 0
+		or PhysicsServer2D.body_get_collision_mask(rid) != 0):
+		return _quarantine("reserved_physical_frontier_changed")
+	# Attachment creates the backend body/colliders while still frozen. Keep
+	# this ordering aligned with full-body activation after terrain commitment.
+	PhysicsServer2D.body_set_space(rid,_space)
 	PhysicsServer2D.body_set_mode(rid,PhysicsServer2D.BODY_MODE_RIGID)
 	PhysicsServer2D.body_set_collision_layer(rid,1)
 	PhysicsServer2D.body_set_collision_mask(rid,1)

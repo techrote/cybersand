@@ -83,6 +83,11 @@ func run() -> void:
 	check(first.get("accepted",false) and second.get("accepted",false),"derived_reservation")
 	check(not first.get("material_credit",true),"reservation_zero_material")
 	check(first.get("shape_count",0) == 2,"exact_nonrectangular_geometry")
+	var reserved_rid: RID = destination._slots[1].rid
+	check(not PhysicsServer2D.body_get_space(reserved_rid).is_valid(),"reservation_detached_before_installation")
+	check(PhysicsServer2D.body_get_mode(reserved_rid) == PhysicsServer2D.BODY_MODE_STATIC
+		and PhysicsServer2D.body_get_collision_layer(reserved_rid) == 0
+		and PhysicsServer2D.body_get_collision_mask(reserved_rid) == 0,"reservation_inactive_before_installation")
 	check(not destination.reserve_physics(spec(1,tick0,Vector2.ZERO)).get("accepted",false),"duplicate_transaction_refusal")
 	# Exercise the separate experimental slot budget, then cancel every extra
 	# preparation before progression. No full-body capacity is changed.

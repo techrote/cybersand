@@ -68,8 +68,9 @@ def reduce_full(record,f,digest):
     scientific_checks["unit_square_inertia"]=scientific["inertia_exact_binary32"]
     scientific_checks["initial_world_com"]=scientific["world_com"]["pass"]
     scientific_checks["initial_motion"]=motion["pass"]
-    scientific_checks["effective_inverse_mass"]=scientific["inverse_mass_within_2ulp"]
-    scientific_checks["effective_inverse_inertia"]=scientific["inverse_inertia_within_2ulp"]
+    scientific_checks["effective_inverse_mass"]=scientific["inverse_mass_exact_binary32"]
+    scientific_checks["effective_inverse_inertia"]=scientific["inverse_inertia_exact_binary32"]
+    scientific_checks["complete_mass_property_contract"]=scientific["pass"]
     scientific_all=all(scientific_checks.values())
     result["historical_initial_field_checks"]=dict(checks)
     result["historical_all_observed_initial_fields_match"]=historical_all
@@ -129,8 +130,9 @@ def reduce_compact(terminal,f,digest):
     scientific_checks["inertia"]=scientific["inertia_exact_binary32"] and ph["inertia"]==source["inertia"]
     scientific_checks["com"]=scientific["world_com"]["pass"]
     scientific_checks["motion"]=motion["pass"]
-    scientific_checks["effective_inverse_mass"]=scientific["inverse_mass_within_2ulp"]
-    scientific_checks["effective_inverse_inertia"]=scientific["inverse_inertia_within_2ulp"]
+    scientific_checks["effective_inverse_mass"]=scientific["inverse_mass_exact_binary32"]
+    scientific_checks["effective_inverse_inertia"]=scientific["inverse_inertia_exact_binary32"]
+    scientific_checks["complete_mass_property_contract"]=scientific["pass"]
     scientific_checks["representation_contract"]=contract_ok
     scientific_all=all(scientific_checks.values())
     clock=all(s["tick"]==i and s["step"]==i*f["segments_per_interval"] and s["interval"]==i and s["full_count"]==0 for i,s in enumerate(r["rows"],1))
@@ -158,7 +160,10 @@ def main():
     p.add_argument("--platform",choices=("linux","windows"),default="linux")
     p.add_argument("--output",type=Path,required=True);p.add_argument("--shard-count",type=int,default=16);p.add_argument("--shard-index",type=int,default=0)
     p.add_argument("--case-id",action="append",default=[]);p.add_argument("--resume",action="store_true")
+    p.add_argument("--segment-probe",action="store_true",help="Read-only selected-step/contact and native-commit observations")
+    p.add_argument("--segment-count",type=int,choices=(1,2,4,8,16),help="Separately versioned supplementary schedule; never original-population credit")
     a=p.parse_args();out=a.output.resolve()
+    require(a.segment_count is None or a.case_id,"Supplementary schedules require explicit original case IDs")
     require(0<=a.shard_index<a.shard_count<=405,"Invalid shard")
     require(not out.exists() or a.resume,"Existing output requires --resume")
     out.mkdir(parents=True,exist_ok=True)
@@ -184,7 +189,19 @@ def main():
     cohort=fixtures()
     selected=[(f,d) for i,(f,d) in enumerate(cohort) if (f["case_id"] in a.case_id if a.case_id else i%a.shard_count==a.shard_index)]
     require(not a.case_id or len(selected)==len(set(a.case_id)),"Unknown/duplicate requested case")
-    write(out/"selection.json",{"denominator":405,"case_ids":[f["case_id"] for f,d in selected],"original_matched_executions":0})
+    originals=[{"case_id":f["case_id"],"fixture_sha256":d} for f,d in selected]
+    population_scope="IMMUTABLE_ORIGINAL_405" if a.segment_count is None else "COHERENT_SEGMENT_CONTROLS_V1"
+    if a.segment_count is not None:
+        supplementary=[]
+        for f,d in selected:
+            derived={**f,"case_id":f["case_id"]+"-segment-control-v1-"+str(a.segment_count),
+                     "segments_per_interval":a.segment_count,"original_case_id":f["case_id"],
+                     "original_fixture_sha256":d,"experiment_version":"coherent-segment-controls-v1"}
+            supplementary.append((derived,hashlib.sha256(canonical(derived)).hexdigest()))
+        selected=supplementary
+    write(out/"selection.json",{"denominator":405,"population_scope":population_scope,
+        "original_cases":originals,"case_ids":[f["case_id"] for f,d in selected],
+        "segment_probe":a.segment_probe,"original_matched_executions":0})
     prefix=[str(godot),"--headless","--audio-driver","Dummy","--path",str(ROOT/"godot")]
     imp=out/"import";imp.mkdir(exist_ok=True)
     campaign.execute("cold-import",prefix+["--editor","--quit"],imp,600)
@@ -192,7 +209,9 @@ def main():
     require(not input_path.exists(),"Input overlay already occupied")
     for f,d in selected:
         cid=f["case_id"];folder=out/cid;folder.mkdir(exist_ok=True)
-        actual_input=canonical({**f,"fixture_sha256":d});input_digest=hashlib.sha256(actual_input).hexdigest()
+        execution_input={**f,"fixture_sha256":d}
+        if a.segment_probe:execution_input["segment_probe"]=True
+        actual_input=canonical(execution_input);input_digest=hashlib.sha256(actual_input).hexdigest()
         finished=folder/"reduction.json";logfile=folder/"actual-case.log"
         if a.resume and finished.exists():
             old=load(finished)
@@ -206,7 +225,7 @@ def main():
             for item in list(folder.iterdir()):
                 if item.is_file():item.rename(archive/item.name)
         input_path.write_bytes(actual_input)
-        saved={"case_id":cid,"fixture_sha256":d,"execution_input_sha256":input_digest,"runtime":runtime,"original_matched_execution":"NOT_RUN","reduction":None}
+        saved={"case_id":cid,"population_scope":population_scope,"original_case_id":f.get("original_case_id",cid),"original_fixture_sha256":f.get("original_fixture_sha256",d),"fixture_sha256":d,"execution_input_sha256":input_digest,"runtime":runtime,"original_matched_execution":"NOT_RUN","reduction":None}
         try:
             receipt,log=execute_stream(prefix+["--script","res://tests/test_object_shard_original_exact_compact.gd","--","--rapier-production-owned"],folder,240,"case",MARKER)
             saved.update(process=receipt,log_sha256=sha(log))
@@ -225,7 +244,7 @@ def main():
         r=saved.get("reduction") or {}
         print("ORIGINAL_COMPACT_CASE "+json.dumps({"case_id":cid,"initial":r.get("initial"),"execution":r.get("execution"),"intervals":r.get("intervals",0),"refusal":r.get("refusal"),"pair":r.get("full_compact_pair"),"equal":r.get("equal_exported_motion_samples"),"error":saved.get("apparatus_failure")}),flush=True)
     require(campaign.source()==identity,"Actual source moved")
-    summary={"runtime":runtime,"selected":len(selected),"receipts":len(results),"actual_reduced":sum(r["reduction"] is not None for r in results),"compact_initial_pass":sum((r["reduction"] or {}).get("initial")=="PASS" for r in results),"full_compact_pair_pass":sum((r["reduction"] or {}).get("full_compact_pair")=="COMPLETE_INITIAL_CLOCK_CUSTODY_PASS" for r in results),"exact_original_matched_executions":0,"results":results}
+    summary={"runtime":runtime,"population_scope":population_scope,"segment_probe":a.segment_probe,"selected":len(selected),"receipts":len(results),"actual_reduced":sum(r["reduction"] is not None for r in results),"compact_initial_pass":sum((r["reduction"] or {}).get("initial")=="PASS" for r in results),"full_compact_pair_pass":sum((r["reduction"] or {}).get("full_compact_pair")=="COMPLETE_INITIAL_CLOCK_CUSTODY_PASS" for r in results),"exact_original_matched_executions":0,"results":results}
     write(out/"summary.json",summary)
     print("ORIGINAL_COMPACT_SHARD "+json.dumps({k:v for k,v in summary.items() if k not in ("results","runtime")}),flush=True)
     require(summary["actual_reduced"]==len(selected),"Some actual engine apparatus failed; retained all receipts")

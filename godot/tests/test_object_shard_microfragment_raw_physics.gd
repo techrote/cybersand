@@ -94,6 +94,11 @@ func run() -> void:
 	var reserved: Dictionary = destination.reserve_physics(spec(1,Vector2(104,150)))
 	check(reserved.get("accepted",false),"real_resource_reservation")
 	check(reserved.get("shape_count",0) == 2,"exact_L_cover")
+	var reserved_rid: RID = destination._slots[1].rid
+	check(not PhysicsServer2D.body_get_space(reserved_rid).is_valid(),"reservation_detached_before_installation")
+	check(PhysicsServer2D.body_get_mode(reserved_rid) == PhysicsServer2D.BODY_MODE_STATIC
+		and PhysicsServer2D.body_get_collision_layer(reserved_rid) == 0
+		and PhysicsServer2D.body_get_collision_mask(reserved_rid) == 0,"reservation_inactive_before_installation")
 	check(destination.reserve_physics(spec(2,Vector2(180,180))).get("accepted",false),"second_real_reservation")
 	for tx: int in range(3,33):
 		var position := Vector2(12 + ((tx - 3) % 8) * 28,40 + ((tx - 3) / 8) * 10)
@@ -151,7 +156,27 @@ func run() -> void:
 	check(body_contact,"raw_to_scene_body_contact")
 	check(terrain_contact,"raw_to_static_terrain_contact")
 	var diagnostics: Dictionary = destination.diagnostics()
+	# An external attachment cannot impersonate the authenticated install fence.
+	# Refusal retains the same resource and consumes no owner step or material.
+	var adverse_destination := PhysicalDestinationControl.new()
+	adverse_destination.bind_fixture(owner)
+	var adverse_spec: Dictionary = spec(1,Vector2(24,24))
+	adverse_spec.completed_tick = owner._native_world.get_tick_index()
+	var adverse_reserved: Dictionary = adverse_destination.reserve_physics(adverse_spec)
+	check(adverse_reserved.get("accepted",false),"adverse_detached_reservation")
+	var adverse_rid: RID = adverse_destination._slots[1].rid
+	var adverse_pose: Transform2D = PhysicsServer2D.body_get_state(adverse_rid,PhysicsServer2D.BODY_STATE_TRANSFORM)
+	var adverse_step: int = owner._manual_step_count
+	PhysicsServer2D.body_set_space(adverse_rid,owner._space)
+	var adverse_install: Dictionary = adverse_destination.install_physics(1,1)
+	check(not adverse_install.get("accepted",false)
+		and adverse_install.get("reason","") == "reserved_physical_frontier_changed","external_attachment_refused")
+	check(adverse_destination._slots[1].rid == adverse_rid
+		and not adverse_destination._slots[1].installed
+		and PhysicsServer2D.body_get_state(adverse_rid,PhysicsServer2D.BODY_STATE_TRANSFORM) == adverse_pose
+		and owner._manual_step_count == adverse_step,"external_attachment_retains_resource_and_clock")
 	owner.shutdown()
+	check(adverse_destination.close_after_owner_retirement().get("resources_retired",false),"adverse_resource_retirement")
 	var disposal: Dictionary = destination.close_after_owner_retirement()
 	check(disposal.get("resources_retired",false),"real_resource_disposal")
 	view.free()

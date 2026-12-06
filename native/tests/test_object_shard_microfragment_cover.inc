@@ -78,12 +78,20 @@ void compare(const FragmentCapture& capture) {
         CHECK(exact(capture,after,ac));
         MicrofragmentInstallation installed;installed.shapes=after;installed.shape_count=ac;installed.mass=capture.mass;
         CHECK(microfragment_detail::exact_geometry(capture,installed));
+        CHECK(microfragment_detail::canonical_geometry(capture,installed)==(old==Outcome::Accepted));
+        if (ac>1) {
+            std::swap(installed.shapes[0],installed.shapes[1]);
+            CHECK(microfragment_detail::exact_geometry(capture,installed));
+            CHECK(!microfragment_detail::canonical_geometry(capture,installed));
+            std::swap(installed.shapes[0],installed.shapes[1]);
+        }
         ++installed.shapes[0].width;CHECK(!microfragment_detail::exact_geometry(capture,installed));
     }
 }
 } // namespace micro_cover_test
 
 void m5_microfragment_alternate_cover_is_exact_and_compatible() {
+    m5_microfragment_canonical_capacity_retains_source();
     using namespace micro_cover_test;
     CHECK(kMicrofragmentSlots==4 && kMicrofragmentAtoms==64 && kMicrofragmentShapes==16);
     for (std::uint32_t mask=1;mask<65536;++mask) {

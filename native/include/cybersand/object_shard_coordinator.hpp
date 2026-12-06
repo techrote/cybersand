@@ -76,7 +76,27 @@ struct ProtectedMotionClaim {
     std::int64_t x{}, y{};
     Payload payload{};
     std::uint64_t serial{};
+    std::int32_t velocity_qx{}, velocity_qy{};
+    std::int8_t velocity_residual{};
+    World::StoredMutationWitness witness{};
+    bool relocatable{};
     bool operator==(const ProtectedMotionClaim&) const = default;
+};
+struct ProtectedMotionRelocation {
+    ProtectedMotionClaim claim{};
+    std::int64_t to_x{},to_y{};
+    std::int32_t velocity_qx{},velocity_qy{};
+    std::int8_t velocity_residual{};
+    World::StoredMutationWitness destination_witness{};
+    Handle owner{};
+    double normal_x{},normal_y{},contact_fraction{},contact_fraction_lower{};
+    double impulse_x{},impulse_y{};
+};
+struct ProtectedMotionResponse {
+    PoseSample before{},after{};
+    double impulse_x{},impulse_y{},angular_impulse{},mass{},inertia{};
+    double energy_before{},energy_after{},quantization_error{};
+    double backend_rounding_energy_bound{},numerical_energy_bound{},projection_angular_change{};
 };
 // Last motion-call evidence only. Fixed-size values and literal predicates keep
 // refusal diagnosis bounded; this is not a replay checkpoint or a permission to
@@ -368,6 +388,25 @@ public:
     // This does not alter transient composition or material ownership.
     [[nodiscard]] Result set_protected_motion_claims(
         std::span<const ProtectedMotionClaim> claims);
+    // Derived occupancy uses the stable body slot, never the Registry's
+    // monotonic material handle. Zero means no current mechanical resource.
+    [[nodiscard]] std::uint16_t body_occupancy_id(Handle handle) const noexcept;
+    [[nodiscard]] std::span<const ProtectedMotionRelocation> protected_motion_relocations() const noexcept {
+        return protected_motion_relocations_;
+    }
+    [[nodiscard]] std::span<const ProtectedMotionResponse> protected_motion_responses() const noexcept {
+        return {protected_motion_responses_.data(),protected_motion_response_count_};
+    }
+    [[nodiscard]] bool protected_motion_response_pending() const noexcept { return protected_motion_response_pending_; }
+    // Same completed solver frontier, velocity-only reciprocal contact response.
+    // No pose rollback, additional solver step, or material mutation is permitted.
+    [[nodiscard]] Result acknowledge_protected_motion_response(std::span<const PoseSample> poses);
+    // Native debris completed its real World tick; the owner applies reciprocal
+    // velocity changes before publishing post-tick service, without a new step.
+    [[nodiscard]] Result apply_native_boundary_response(std::span<const PoseSample> before,
+        std::span<const PoseSample> after,
+        std::span<const MicrofragmentObservation> micro_before = {},
+        std::span<const MicrofragmentObservation> micro_after = {});
     ~Coordinator();
     Coordinator(const Coordinator&) = delete;
     Coordinator& operator=(const Coordinator&) = delete;
@@ -391,6 +430,10 @@ public:
         std::span<const std::uint64_t> owner_ids = {});
     [[nodiscard]] const MotionDiagnostic& motion_diagnostic() const noexcept { return motion_diagnostic_; }
     [[nodiscard]] Result edit(std::int64_t x, std::int64_t y, Payload value);
+    // Explicit diagnostic-only seam for the versioned post-debit obstruction
+    // experiment. Ordinary authoring remains fenced by the held transaction.
+    [[nodiscard]] Result diagnostic_obstruction_edit_v3(const FragmentReservation& reservation,
+        std::uint32_t source_index, World::StoredMutationWitness witness, Payload expected, Payload value);
     [[nodiscard]] Result ignite(std::int64_t x, std::int64_t y);
     [[nodiscard]] Result ignite_shard(Handle shard, std::uint32_t cell);
     [[nodiscard]] Result erase_shard(const ShardEditRequest& request);
@@ -533,6 +576,11 @@ private:
     std::vector<World::TransientCompositionCell> immutable_occupancy_backup_;
     std::vector<World::TransientCompositionCell> shard_occupancy_;
     std::vector<ProtectedMotionClaim> protected_motion_claims_;
+    std::vector<std::uint64_t> protected_motion_serial_scratch_;
+    std::vector<ProtectedMotionRelocation> protected_motion_relocations_;
+    std::array<ProtectedMotionResponse,OwnerReadback::kBodySlots> protected_motion_responses_{};
+    std::size_t protected_motion_response_count_{};
+    bool protected_motion_response_pending_{};
     std::vector<World::TransientCompositionCell> micro_occupancy_, micro_composed_immutable_;
     std::array<std::vector<World::TransientCompositionCell>,kMicrofragmentSlots> micro_slot_occupancy_;
     bool micro_cohort_dispatch_{}, micro_edit_dispatch_{};
@@ -614,6 +662,13 @@ private:
     } native_edit_{};
     [[nodiscard]] bool native_edit_owners_current() const noexcept;
     [[nodiscard]] Result apply_geometry_ack(const Acknowledgement& receipt);
+    [[nodiscard]] Result write_authored_world_cell(std::int64_t x,std::int64_t y,Payload value);
+    struct DiagnosticObstructionInjection {
+        bool active{};
+        std::uint64_t transaction{},generation{};
+        std::uint32_t source_index{};
+        World::StoredMutationWitness witness{};
+    } diagnostic_obstruction_{};
     [[nodiscard]] bool fragment_hold_pending() const noexcept;
     [[nodiscard]] bool non_fragment_barrier_pending() const noexcept;
     [[nodiscard]] Outcome prepare_grid_fragment_hold(Handle parent,
@@ -634,7 +689,11 @@ private:
     // Previous accepted sparse-mask vacancies, reused only inside the existing
     // displacement radius and global probe budget. No tick-time allocation.
     std::vector<std::uint32_t> vacated_destinations_;
-    struct Relocation { std::int64_t from_x{},from_y{},to_x{},to_y{}; Payload payload{}; };
+    struct Relocation {
+        std::int64_t from_x{},from_y{},to_x{},to_y{};
+        Payload payload{};
+        std::uint32_t protected_contact{UINT32_MAX};
+    };
     std::vector<Relocation> relocations_;
     std::vector<std::uint8_t> reserved_destinations_;
     std::vector<std::uint8_t> ingress_exclusion_;
@@ -684,6 +743,8 @@ private:
     std::vector<std::uint8_t> materials_;
     std::vector<TerrainChunk> terrain_;
     std::uint64_t terrain_source_revision_{UINT64_MAX};
+    std::uint64_t protected_claim_geometry_revision_{};
+    std::uint64_t terrain_claim_geometry_revision_{UINT64_MAX};
     std::vector<std::uint8_t> terrain_scratch_;
     Snapshot snapshot_{};
     Metrics metrics_{};
@@ -726,6 +787,7 @@ private:
     [[nodiscard]] Outcome capture_fire_ignition(Shard& shard, const BodyView& body);
     [[nodiscard]] std::uint32_t& fire_opportunity(std::int64_t x, std::int64_t y) noexcept;
     [[nodiscard]] Outcome reconcile_overlap();
+    [[nodiscard]] Outcome plan_protected_contact(std::size_t claim_index,std::uint32_t& probes);
     void automatic_ingress(bool transfer = true);
     void refresh_ingress_fences();
     [[nodiscard]] bool pocket_fenced(Handle shard,std::uint32_t cell) const noexcept;

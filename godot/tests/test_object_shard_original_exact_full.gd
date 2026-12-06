@@ -36,7 +36,7 @@ func original_full_case(spec: Dictionary) -> Dictionary:
 	var host := Node2D.new()
 	view.add_child(host)
 	var world: Object = ClassDB.instantiate(&"CyberNativeCellWorld")
-	var owner: RefCounted = MaterialOwner.new()
+	var owner: RefCounted = preload("res://tests/support/object_shard_segment_observer.gd").new() if spec.get("segment_probe",false) else MaterialOwner.new()
 	var region: Array = spec.world_region
 	var value: Dictionary = {"view":view,"host":host,"world":world,"owner":owner,"valid":false}
 	record["reset"] = world.diagnostic_reset({"extent":Vector2i(int(region[2]),int(region[3])),
@@ -93,6 +93,8 @@ func original_full_case(spec: Dictionary) -> Dictionary:
 		var id: int = int(owner._material_bodies.keys()[0])
 		var node: RigidBody2D = owner._material_bodies[id].node
 		var rid: RID = node.get_rid()
+		if spec.get("segment_probe",false):
+			owner.observed_rid = rid
 		record["snapshot"] = owner._find_material(id).duplicate(true)
 		record["physical"] = paired_physical(rid)
 		record["payload"] = full_payload(owner,id)
@@ -134,6 +136,8 @@ func original_full_case(spec: Dictionary) -> Dictionary:
 			record["final_frontier"] = world.mechanical_interval_status()
 			if owner._material_bodies.has(id):
 				record["final_payload"] = full_payload(owner,id)
+	if spec.get("segment_probe",false):
+		record["segment_samples"] = owner.segment_samples
 	owner.shutdown()
 	record["retirement"] = owner._native_retirement_receipt.duplicate(true)
 	view.free()

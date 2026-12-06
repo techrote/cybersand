@@ -4,6 +4,7 @@ import argparse, json, subprocess, hashlib
 from collections import Counter
 from pathlib import Path
 from original_initial_precommit import fixtures, encode, sha, require
+from ballistic_science import OriginalBallisticError
 def reduce(row,f,digest,rational=False):
     require(row["case_id"]==f["case_id"] and row["fixture_sha256"]==digest and row["initial_tick"]==0,"Fixture/frontier mismatch")
     ox,oy=f["storage_origin"];target={(ox+a["x"],oy+a["y"]):[a["material"],a["state_a"],a["state_b"],a["temperature"],0] for a in f["cells"]}
@@ -33,6 +34,7 @@ def reduce(row,f,digest,rational=False):
     require(len({tuple(a[3:5]) for a in initial["claims"]})==1,"Original initial translation")
     q=initial["claims"][0][3:5];v=[x*60/256 for x in q]
     require(all(abs(a-b)<=30/256 for a,b in zip(v,f["velocity_cells_s"])),"Native quantization bound")
+    original_error=OriginalBallisticError(f["velocity_cells_s"],q) if rational else None
     previous=set();protected=[];bad_counts=[];bad_claims=[];free_flight_checks=0
     initial_claims={a[0]:a for a in initial['claims']}
     for i,s in enumerate([initial]+row["rows"]):
@@ -54,11 +56,12 @@ def reduce(row,f,digest,rational=False):
                     b=initial_claims[a[0]]
                     require(a[4]*15+a[12]==b[4]*15+64*i,"Analytical free flight velocity")
                     require(a[11]*1920+a[13]==b[11]*1920+1920*b[4]*i+4096*i*i and a[10]==b[10]+b[3]*i,"Analytical free flight displacement")
+                    original_error.observe(i,b[10:12],a[10:12],a[13],a[1:3])
                     free_flight_checks+=int(i>0)
         previous=ids
     length=0 if f["blocked_deposition_cell"] is not None else f["native_intervals"]
     require(len(row["rows"])==row["final_tick"]==length,"Native interval denominator")
-    return {"case_id":f["case_id"],"fixture_sha256":digest,"admission":row["admission"],"execution":row["execution"],"intervals":length,"represented_velocity":v,"original_velocity":f["velocity_cells_s"],"represented_gravity":60 if rational else 126.5625,"original_gravity":60,"free_flight_checks":free_flight_checks,"census_adverse":bad_counts,"claim_ledger_adverse":bad_claims,"protected_adverse":protected,"rigid_schedule":"NOT_REPRESENTED","original_matched_execution":"NOT_RUN"}
+    return {"case_id":f["case_id"],"fixture_sha256":digest,"admission":row["admission"],"execution":row["execution"],"intervals":length,"represented_velocity":v,"original_velocity":f["velocity_cells_s"],"represented_gravity":60 if rational else 126.5625,"original_gravity":60,"free_flight_checks":free_flight_checks,"original_state_error":original_error.result() if original_error else None,"census_adverse":bad_counts,"claim_ledger_adverse":bad_claims,"protected_adverse":protected,"rigid_schedule":"NOT_REPRESENTED","original_matched_execution":"NOT_RUN"}
 def main():
     p=argparse.ArgumentParser();p.add_argument("--binary",type=Path,required=True);p.add_argument("--output",type=Path,required=True);p.add_argument("--rational-gravity",action="store_true");a=p.parse_args()
     out=a.output.resolve();out.mkdir(parents=True,exist_ok=True)

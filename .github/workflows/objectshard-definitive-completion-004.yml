@@ -273,6 +273,9 @@ jobs:
           --test test_object_shard_m5_compact_cost_scopes.gd=M5_RENAISSANCE_COMPACT_COST_RESULT \
           --test test_object_shard_m5_native_population_4096.gd=M5_RENAISSANCE_NATIVE_4096 \
           --test test_object_shard_m5_native_contact_support.gd=M5_RENAISSANCE_NATIVE_CONTACT \
+          --test test_object_shard_m5_native_reciprocal.gd=M5_NATIVE_RECIPROCAL_RESULT \
+          --test test_object_shard_m5_reciprocal_impact.gd=M5_RECIPROCAL_IMPACT \
+          --test test_object_shard_m5_obstruction_v3.gd=M5_OBSTRUCTED_DEPOSITION_V3 \
           --test test_object_shard_m5_transition_queue.gd=M5_RENAISSANCE_BATCH_RESULT \
           --test test_object_shard_m5_pending_motion.gd=M5_PENDING_NATIVE_MOTION_RESULT \
           --test test_object_shard_m5_cut_geometry_boundaries.gd=M5_RENAISSANCE_CUT_GEOMETRY_RESULT \
@@ -328,16 +331,16 @@ jobs:
           --qualification build/m5-synthesis/linux-engine/engine-campaign.json \
           --native-manifest build/m5-synthesis/linux-native/native-candidate.json \
           --output build/m5-synthesis/linux-original-compact-rest
-    - name: Acquire authenticated executed M5 reference
+    - name: Acquire authenticated R5 performance reference
       uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
       with:
-        name: m5-renaissance-linux-engine-47485245231-1
-        run-id: 47485245231
+        name: m5-renaissance-linux-engine-47554499215-1
+        run-id: 47554499215
         github-token: ${{ github.token }}
         path: ${{ runner.temp }}/m5-reference
     - name: Execute matched predecessor and successor performance
       run: |
-        git worktree add --detach "$RUNNER_TEMP/m5-baseline" caee385d5dc09e1f193d3db97b12d32a08be118b
+        git worktree add --detach "$RUNNER_TEMP/m5-baseline" 26dc800174644d561a82a6406b2afe6d83bfba8b
         python - <<'PYTHON'
         from pathlib import Path
         import os, shutil
@@ -345,7 +348,7 @@ jobs:
         for relative in ['godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so', 'godot/tools/gentek_reciprocal']:
             shutil.copy2(relative, target / relative)
         PYTHON
-        python tools/objectshard_m5/synthesis_qualification/matched_performance.py \
+        python tools/objectshard_m5/synthesis_qualification/matched_performance.py --baseline-contract recovery003-r5-v1 \
           --platform linux --godot-archive "$RUNNER_TEMP/godot.zip" \
           --baseline-root "$RUNNER_TEMP/m5-baseline" \
           --baseline-native-manifest "$RUNNER_TEMP/m5-reference/linux-native/native-candidate.json" \
@@ -456,6 +459,9 @@ jobs:
           --test test_object_shard_m5_compact_cost_scopes.gd=M5_RENAISSANCE_COMPACT_COST_RESULT \
           --test test_object_shard_m5_native_population_4096.gd=M5_RENAISSANCE_NATIVE_4096 \
           --test test_object_shard_m5_native_contact_support.gd=M5_RENAISSANCE_NATIVE_CONTACT \
+          --test test_object_shard_m5_native_reciprocal.gd=M5_NATIVE_RECIPROCAL_RESULT \
+          --test test_object_shard_m5_reciprocal_impact.gd=M5_RECIPROCAL_IMPACT \
+          --test test_object_shard_m5_obstruction_v3.gd=M5_OBSTRUCTED_DEPOSITION_V3 \
           --test test_object_shard_m5_transition_queue.gd=M5_RENAISSANCE_BATCH_RESULT \
           --test test_object_shard_m5_pending_motion.gd=M5_PENDING_NATIVE_MOTION_RESULT \
           --test test_object_shard_m5_cut_geometry_boundaries.gd=M5_RENAISSANCE_CUT_GEOMETRY_RESULT \
@@ -511,16 +517,16 @@ jobs:
           --qualification build/m5-synthesis/windows-engine/engine-campaign.json \
           --native-manifest build/m5-synthesis/windows-native/native-candidate.json \
           --output build/m5-synthesis/windows-original-compact-rest
-    - name: Acquire authenticated executed M5 reference
+    - name: Acquire authenticated R5 performance reference
       uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
       with:
-        name: m5-renaissance-windows-native-47485245231-1
-        run-id: 47485245231
+        name: m5-renaissance-windows-native-47554499215-1
+        run-id: 47554499215
         github-token: ${{ github.token }}
         path: ${{ runner.temp }}/m5-reference/windows-native
     - name: Execute matched predecessor and successor performance
       run: |
-        git worktree add --detach "$RUNNER_TEMP/m5-baseline" caee385d5dc09e1f193d3db97b12d32a08be118b
+        git worktree add --detach "$RUNNER_TEMP/m5-baseline" 26dc800174644d561a82a6406b2afe6d83bfba8b
         python - <<'PYTHON'
         from pathlib import Path
         import os, shutil
@@ -528,7 +534,7 @@ jobs:
         for relative in ['godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll', 'godot/tools/gentek_reciprocal.exe']:
             shutil.copy2(relative, target / relative)
         PYTHON
-        python tools/objectshard_m5/synthesis_qualification/matched_performance.py \
+        python tools/objectshard_m5/synthesis_qualification/matched_performance.py --baseline-contract recovery003-r5-v1 \
           --platform windows --godot-archive "$RUNNER_TEMP/godot.zip" \
           --baseline-root "$RUNNER_TEMP/m5-baseline" \
           --baseline-native-manifest "$RUNNER_TEMP/m5-reference/windows-native/native-candidate.json" \
@@ -585,7 +591,6 @@ jobs:
   focused-original-linux:
     needs:
     - linux-build
-    - windows-build
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     defaults:
@@ -627,7 +632,7 @@ jobs:
       run: |-
         set -euo pipefail
         for lane in full compact debris; do
-          python "tools/objectshard_m5/synthesis_qualification/original_initial_${lane}_engine.py" --platform "${{ matrix.platform }}" --native-manifest "build/m5-synthesis/${{ matrix.platform }}-native/native-candidate.json" --godot-archive "$RUNNER_TEMP/godot.zip" --case-id case0010 --case-id case0085 --case-id case0157 --case-id case0291 --case-id case0307 --case-id case0336 --case-id case0339 --case-id case0340 --case-id case0381 --output "build/m5-synthesis/original-${lane}"
+          python "tools/objectshard_m5/synthesis_qualification/original_initial_${lane}_engine.py" --platform "${{ matrix.platform }}" --native-manifest "build/m5-synthesis/${{ matrix.platform }}-native/native-candidate.json" --godot-archive "$RUNNER_TEMP/godot.zip" --case-id M5-v1-0010-1-single-43-parent_rotation --case-id M5-v1-0085-4-L-43-parent_rotation --case-id M5-v1-0157-8-irregular-43-falling --case-id M5-v1-0291-32-compact-43-rest --case-id M5-v1-0307-32-splinter-43-falling --case-id M5-v1-0336-32-irregular-43-rest --case-id M5-v1-0339-32-irregular-43-parent_translation --case-id M5-v1-0340-32-irregular-43-parent_rotation --case-id M5-v1-0381-64-L-43-rest --case-id M5-v1-0382-64-L-43-falling --output "build/m5-synthesis/original-${lane}"
         done
     - name: Retain all original evidence including refusals and failures
       if: always()
@@ -642,7 +647,6 @@ jobs:
     if: ${{ !contains(github.event.head_commit.message, '[full004]') }}
   focused-original-windows:
     needs:
-    - linux-build
     - windows-build
     runs-on: windows-2022
     timeout-minutes: 120
@@ -685,7 +689,7 @@ jobs:
       run: |-
         set -euo pipefail
         for lane in full compact debris; do
-          python "tools/objectshard_m5/synthesis_qualification/original_initial_${lane}_engine.py" --platform "${{ matrix.platform }}" --native-manifest "build/m5-synthesis/${{ matrix.platform }}-native/native-candidate.json" --godot-archive "$RUNNER_TEMP/godot.zip" --case-id case0010 --case-id case0085 --case-id case0157 --case-id case0291 --case-id case0307 --case-id case0336 --case-id case0339 --case-id case0340 --case-id case0381 --output "build/m5-synthesis/original-${lane}"
+          python "tools/objectshard_m5/synthesis_qualification/original_initial_${lane}_engine.py" --platform "${{ matrix.platform }}" --native-manifest "build/m5-synthesis/${{ matrix.platform }}-native/native-candidate.json" --godot-archive "$RUNNER_TEMP/godot.zip" --case-id M5-v1-0010-1-single-43-parent_rotation --case-id M5-v1-0085-4-L-43-parent_rotation --case-id M5-v1-0157-8-irregular-43-falling --case-id M5-v1-0291-32-compact-43-rest --case-id M5-v1-0307-32-splinter-43-falling --case-id M5-v1-0336-32-irregular-43-rest --case-id M5-v1-0339-32-irregular-43-parent_translation --case-id M5-v1-0340-32-irregular-43-parent_rotation --case-id M5-v1-0381-64-L-43-rest --case-id M5-v1-0382-64-L-43-falling --output "build/m5-synthesis/original-${lane}"
         done
     - name: Retain all original evidence including refusals and failures
       if: always()
@@ -701,7 +705,6 @@ jobs:
   original-population-linux:
     needs:
     - linux-build
-    - windows-build
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     defaults:
@@ -775,7 +778,6 @@ jobs:
     if: ${{ contains(github.event.head_commit.message, '[full004]') }}
   original-population-windows:
     needs:
-    - linux-build
     - windows-build
     runs-on: windows-2022
     timeout-minutes: 120

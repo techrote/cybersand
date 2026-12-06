@@ -884,9 +884,18 @@ bool CyberNativeCellWorld::simulation_tick() {
                 return false;
             }
         }
+        if (!object_shard_m5_prepare_native_contacts()) return false;
         if (object_shard_m5_ && object_shard_m5_->debris &&
             !object_shard_m5_->debris->begin_interval(mechanical_.segment_count ? mechanical_.segment_count : 1)) {
-            record_native_failure("M5 motion admission", "one-interval motion claim fence");
+            // A partially prepared native interval retains claims, material,
+            // rational phases and pending reciprocal responses. The mechanical
+            // owner enters HOLD; revocation cannot masquerade as contact.
+            if(object_shard_m5_->debris->preparation_pending()) {
+                mechanical_.material_effects_committed=true;
+                auto& boundary=object_shard_m5_->native_boundary;
+                boundary.held=true;
+                if(!boundary.hold_reason)boundary.hold_reason="native_contact_preparation_pending";
+            }
             return false;
         }
         const bool measure_m5_native=object_shard_m5_ && object_shard_m5_->debris;
@@ -896,6 +905,19 @@ bool CyberNativeCellWorld::simulation_tick() {
         const auto m5_native_elapsed=measure_m5_native
             ? static_cast<std::uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(
                 std::chrono::steady_clock::now()-m5_native_started).count()) : 0;
+        // Reconcile the lane at the completed World frontier before material
+        // service derives static terrain. Live hard-cell claims remain mobile;
+        // only genuinely retired/deposited cells return to static terrain.
+        if (object_shard_m5_ && object_shard_m5_->debris &&
+            !object_shard_m5_->debris->finish_interval(m5_native_elapsed)) {
+            record_native_failure("M5 motion completion", "completed native frontier mismatch");
+            return false;
+        }
+        if (shard_owner() && !object_shard_m5_publish_motion_claims()) {
+            record_native_failure("M5 motion census", "completed claim identity mismatch");
+            return false;
+        }
+        if (!object_shard_m5_apply_native_contacts()) return false;
         if (shard_owner()) {
             const auto advanced = shard_lab_->after_owner_tick();
             if (!advanced.get("ok", false)) {
@@ -903,11 +925,6 @@ bool CyberNativeCellWorld::simulation_tick() {
                 record_native_failure("ObjectShard after owner tick", "exact owner-local service refused");
                 return false;
             }
-        }
-        if (object_shard_m5_ && object_shard_m5_->debris &&
-            !object_shard_m5_->debris->finish_interval(m5_native_elapsed)) {
-            record_native_failure("M5 motion completion", "completed native frontier mismatch");
-            return false;
         }
         if (last_stats_.moved_cells != 0U || last_stats_.deferred_events != 0U ||
             (shard_owner() && shard_lab_->coordinator_->world_material_revision()!=shard_before)) ++revision_;
@@ -3585,5 +3602,6 @@ std::int64_t CyberNativeCellWorld::get_tick_failure_count() const {
 #include "material_audition_adapter.inc"
 #include "mechanical_native_interval.inc"
 #include "object_shard_m5_adapter.inc"
+#include "object_shard_m5_native_boundary.inc"
 
 }  // namespace godot

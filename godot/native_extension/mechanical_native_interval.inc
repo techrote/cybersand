@@ -491,26 +491,60 @@ Dictionary CyberNativeCellWorld::mechanical_segment_commit(const Dictionary& ide
         if (!native_result.get("ok", false) || !native_result.get("applied", false) ||
             !native_result.get("pose_echo_complete", false) ||
             static_cast<std::int64_t>(native_result.get("semantic_tick", -1)) != static_cast<std::int64_t>(mechanical_.native_tick)) {
-            const Dictionary diagnostic=native_result.get("motion_diagnostic",Dictionary());
-            const bool recoverable=diagnostic.get("recoverable",false) &&
-                diagnostic.get("stage",String())=="protected_motion_claim" &&
-                diagnostic.get("predicate",String())=="live_native_motion_claim" &&
-                diagnostic.get("precommit_refusal",false) && diagnostic.get("poses_restored",false) &&
-                !diagnostic.get("material_committed",true) && !diagnostic.get("occupancy_committed",true);
-            if (recoverable) {
-                mechanical_.phase=MechanicalPhase::Constraint;
-                auto pending=mechanical_result(false,"native_motion_constraint_required");
-                pending["recoverable"]=true;
-                pending["identity"]=mechanical_identity(false);
-                pending["native_result"]=native_result.duplicate(true);
-                return pending;
-            }
             auto failed = mechanical_hold("native_material_motion_refused");
             failed["native_result"] = native_result.duplicate(true);
             return failed;
         }
         mechanical_.occupancy_committed = true;
         ++mechanical_.committed_native_operations;
+        auto& coordinator=*shard_lab_->coordinator_;
+        if(coordinator.protected_motion_response_pending()) {
+            if(!object_shard_m5_ || !object_shard_m5_->debris ||
+                !object_shard_m5_->debris->accept_owner_relocations(coordinator.protected_motion_relocations()))
+                return mechanical_hold("native_contact_claim_commit_refused");
+            Array responses,relocations;
+            for(const auto& response:coordinator.protected_motion_responses()) {
+                Dictionary row;const auto& pose=response.after;
+                row["session"]=static_cast<std::int64_t>(pose.shard.session);
+                row["id"]=static_cast<std::int64_t>(pose.shard.id);
+                row["generation"]=static_cast<std::int64_t>(pose.shard.generation);
+                row["body_generation"]=static_cast<std::int64_t>(pose.body_generation);
+                row["geometry_revision"]=static_cast<std::int64_t>(pose.geometry_revision);
+                row["pose_serial"]=static_cast<std::int64_t>(pose.pose_serial);
+                row["x"]=pose.x;row["y"]=pose.y;row["rotation"]=pose.rotation;
+                row["before_vx"]=response.before.vx;row["before_vy"]=response.before.vy;
+                row["before_angular_velocity"]=response.before.angular_velocity;
+                row["vx"]=pose.vx;row["vy"]=pose.vy;row["angular_velocity"]=pose.angular_velocity;
+                row["sleeping"]=pose.sleeping;row["mass"]=response.mass;row["inertia"]=response.inertia;
+                row["native_impulse_x"]=response.impulse_x;row["native_impulse_y"]=response.impulse_y;
+                row["native_angular_impulse"]=response.angular_impulse;
+                row["energy_before"]=response.energy_before;row["energy_after"]=response.energy_after;
+                row["velocity_quantization_error"]=response.quantization_error;
+                row["backend_rounding_energy_bound"]=response.backend_rounding_energy_bound;
+                row["numerical_energy_bound"]=response.numerical_energy_bound;
+                row["lattice_projection_angular_change"]=response.projection_angular_change;
+                responses.push_back(row);
+            }
+            for(const auto& move:coordinator.protected_motion_relocations()) {
+                Dictionary row;row["claim_serial"]=static_cast<std::int64_t>(move.claim.serial);
+                row["material"]=static_cast<int>(move.claim.payload.material);
+                row["from_x"]=move.claim.x;row["from_y"]=move.claim.y;row["to_x"]=move.to_x;row["to_y"]=move.to_y;
+                row["normal_x"]=move.normal_x;row["normal_y"]=move.normal_y;
+                row["contact_fraction_lower"]=move.contact_fraction_lower;row["contact_fraction"]=move.contact_fraction;
+                row["impulse_x"]=move.impulse_x;row["impulse_y"]=move.impulse_y;
+                row["destination_witness_revision"]=static_cast<std::int64_t>(move.destination_witness.revision);
+                relocations.push_back(row);
+            }
+            mechanical_.phase=MechanicalPhase::Constraint;
+            auto pending=mechanical_result(false,"native_motion_response_required");
+            pending["recoverable"]=true;pending["identity"]=mechanical_identity(false);
+            pending["native_result"]=native_result;pending["contact_responses"]=responses;
+            pending["claim_relocations"]=relocations;
+            pending["contact_law"]="finite-mass-inelastic-native-lattice-v1";
+            pending["pose_rewind"]=false;pending["additional_mechanical_time"]=0.0;
+            return pending;
+        }
+        if(!object_shard_m5_publish_motion_claims()) return mechanical_hold("native_completed_claim_frontier");
     } else {
         mechanical_.internal_operation = false;
         if (!poses.is_empty()) return mechanical_hold("native_coherent_roster_unattached");
@@ -555,42 +589,56 @@ Dictionary CyberNativeCellWorld::mechanical_segment_constrain(
     if (!mechanical_world_matches() ||
         poses.size()>static_cast<std::int64_t>(cybersand::object_shard::OwnerReadback::kBodySlots))
         return mechanical_hold("native_constraint_frontier");
-    const auto before=mechanical_readback();
-    if (revision_!=mechanical_.prepared_revision ||
-        static_cast<std::uint64_t>(static_cast<std::int64_t>(before["material_revision"]))!=mechanical_.prepared_material_revision ||
-        Array(before["cohort"])!=mechanical_.prepared_cohort)
-        return mechanical_hold("native_constraint_native_frontier_changed");
-    if (!shard_owner()) return mechanical_hold("native_constraint_requires_shard_owner");
-    const auto& diagnostic=shard_lab_->coordinator_->motion_diagnostic();
-    if (!diagnostic.valid || !diagnostic.recoverable ||
-        std::string_view(diagnostic.stage)!="protected_motion_claim" ||
-        std::string_view(diagnostic.predicate)!="live_native_motion_claim" ||
+    if(!shard_owner() || !shard_lab_->coordinator_->protected_motion_response_pending() ||
         !object_shard_m5_ || !object_shard_m5_->debris ||
-        !object_shard_m5_->debris->has_motion_claim({
-            static_cast<int>(diagnostic.source_x),static_cast<int>(diagnostic.source_y)}))
-        return mechanical_hold("native_constraint_claim_changed");
-    mechanical_.internal_operation=true;
-    Dictionary native_result=shard_lab_->constrain_motion(poses,"previous_native_pose",Array());
-    mechanical_.internal_operation=false;
-    const auto material_after=shard_lab_->coordinator_->world_material_revision();
-    mechanical_.material_effects_committed=mechanical_.material_effects_committed ||
-        material_after!=mechanical_.prepared_material_revision;
-    if (!native_result.get("ok",false) || !native_result.get("applied",false) ||
-        !native_result.get("pose_echo_complete",false) ||
-        static_cast<std::int64_t>(native_result.get("semantic_tick",-1))!=static_cast<std::int64_t>(mechanical_.native_tick)) {
-        auto failed=mechanical_hold("native_motion_constraint_refused");
-        failed["native_result"]=native_result.duplicate(true);
-        return failed;
+        object_shard_m5_->debris->copy_motion_claims(object_shard_m5_->debris_claim_scratch)==std::numeric_limits<std::size_t>::max())
+        return mechanical_hold("native_response_current_claims_required");
+    std::array<cybersand::object_shard::PoseSample,cybersand::object_shard::OwnerReadback::kBodySlots> copied{};
+    for(std::int64_t index=0;index<poses.size();++index) {
+        if(poses[index].get_type()!=Variant::DICTIONARY) return mechanical_hold("native_response_pose_schema");
+        const Dictionary row=poses[index];auto& pose=copied[static_cast<std::size_t>(index)];
+        if(!exact_keys(row,{"session","id","generation","body_generation","geometry_revision","pose_serial",
+            "x","y","rotation","vx","vy","angular_velocity","sleeping"}) ||
+            !integer(row,"session",pose.shard.session,true) || !integer(row,"id",pose.shard.id,true) ||
+            !integer(row,"generation",pose.shard.generation,true) ||
+            !integer(row,"body_generation",pose.body_generation,true) ||
+            !integer(row,"geometry_revision",pose.geometry_revision,true) || !integer(row,"pose_serial",pose.pose_serial,true))
+            return mechanical_hold("native_response_pose_identity");
+        for(const auto* name:{"x","y","rotation","vx","vy","angular_velocity"})
+            if(row[name].get_type()!=Variant::FLOAT && row[name].get_type()!=Variant::INT)
+                return mechanical_hold("native_response_pose_scalar");
+        if(row["sleeping"].get_type()!=Variant::BOOL) return mechanical_hold("native_response_pose_sleep");
+        pose.x=row["x"];pose.y=row["y"];pose.rotation=row["rotation"];pose.vx=row["vx"];pose.vy=row["vy"];
+        pose.angular_velocity=row["angular_velocity"];pose.sleeping=row["sleeping"];
     }
+    const auto accepted=shard_lab_->coordinator_->acknowledge_protected_motion_response(
+        std::span(copied.data(),static_cast<std::size_t>(poses.size())));
+    if(accepted.outcome!=cybersand::object_shard::Outcome::Accepted)
+        return mechanical_hold("native_response_readback_refused");
+    if(!object_shard_m5_publish_motion_claims()) return mechanical_hold("native_response_claim_frontier");
+    const auto proof=mechanical_readback();
+    if(!proof.get("world_healthy",false) || proof.get("geometry_pending",true))
+        return mechanical_hold("native_response_owner_readback");
+    Array echoes;const Array cohort=proof["cohort"];
+    for(std::int64_t index=0;index<cohort.size();++index) {
+        Dictionary echo=Dictionary(cohort[index]).duplicate(true);
+        echo["has_body"]=true;echo["position_x"]=echo["x"];echo["position_y"]=echo["y"];
+        echo.erase("x");echo.erase("y");echoes.push_back(echo);
+    }
+    Dictionary native_result;native_result["ok"]=true;native_result["applied"]=true;
+    native_result["semantic_tick"]=get_tick_index();native_result["pose_echo_contract"]="bounded-owner-readback-v1";
+    native_result["pose_echo_complete"]=echoes.size()==poses.size();native_result["applied_pose_echoes"]=echoes;
+    native_result["contact_law"]="finite-mass-inelastic-native-lattice-v1";
+    native_result["pose_rewind"]=false;native_result["additional_mechanical_time"]=0.0;
     mechanical_.occupancy_committed=true;
     ++mechanical_.committed_native_operations;
     ++mechanical_.completed_segments;
     mechanical_.phase=mechanical_.completed_segments==mechanical_.segment_count
         ? MechanicalPhase::AwaitingNativeTick : MechanicalPhase::Ready;
-    auto result=mechanical_result(true,"native_segment_constrained");
+    auto result=mechanical_result(true,"native_segment_response_committed");
     result["identity"]=identity.duplicate(true);
     result["native_result"]=native_result;
-    result["constraint_applied"]=true;
+    result["velocity_response_applied"]=true;
     return result;
 } catch (const std::exception& error) {
     mechanical_.internal_operation=false;

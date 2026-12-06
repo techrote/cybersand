@@ -4,6 +4,7 @@
 #include "cybersand/object_shard_contact.hpp"
 #include "cybersand/object_shard_mutation.hpp"
 #include "cybersand/material_lifecycle.hpp"
+#include "../../tools/objectshard_m5/native_debris/world_lane.hpp"
 
 #include <algorithm>
 #include <array>
@@ -2495,8 +2496,13 @@ void m4_sparse_overlap_scratch_matches_dense_pockets_and_refused_plans() {
     }
 }
 
+#include "test_object_shard_native_contact.inc"
+
 void m5_protected_motion_claim_contact_is_recoverable_and_generation_safe() {
-    Coordinator c(small_config());
+    World world;
+    world.reserve_region({-32,-32,192,160});world.reserve_temperature_region({-32,-32,192,160});
+    world.set_simulation_region(RectI64{0,0,128,96});world.configure_transient_obstacles({0,0,128,96},true);(void)world.tick();
+    Coordinator c(world,small_config());
     make_supported(c);erase_support(c);
     const auto prepared=discover(c);CHECK(prepared.outcome==Outcome::Accepted);
     if(prepared.outcome!=Outcome::Accepted || !activate(c,prepared.shard)) return;
@@ -4380,6 +4386,7 @@ int main() {
     small_low_inertia_fragment_accepts_bounded_actual_segment();
     m4_sparse_overlap_scratch_matches_dense_pockets_and_refused_plans();
     m5_protected_motion_claim_contact_is_recoverable_and_generation_safe();
+    m5_live_claim_chain_contact_preserves_custody_and_reciprocal_response();
     m4_reabsorption_scratch_cannot_change_later_material_displacement();
     m4_attached_displacement_crosses_original_mixed_pool_with_exact_inventory();
     m4_displacement_radius_and_work_refuse_before_any_material_move();

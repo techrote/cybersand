@@ -144,7 +144,7 @@ Outcome Coordinator::prepare_microfragment_split(std::uint32_t slot,
                 captured.mass.inertia+=dx*dx+dy*dy+1./6.;
             }
             std::array<Rect,kMicrofragmentShapes> shapes{};std::uint32_t count{};
-            const auto covered=microfragment_detail::cover(captured,shapes,count);
+            const auto covered=microfragment_detail::row_run_cover(captured,shapes,count);
             if (covered!=Outcome::Accepted) return covered;
             auto& token=destination.reservation;token.destination=FragmentDestination::Microfragment;
             token.source=captured.source;token.transaction=next_transaction_+1+child;
@@ -199,7 +199,7 @@ Outcome Coordinator::commit_microfragment_split(std::uint64_t transaction,
     for (std::size_t i=0;i<2;++i) {
         const auto& child=plan.children[i];const auto& got=installed[i];const auto& pose=got.observation;
         const auto& wanted=child.proposed;
-        if (got.reservation!=child.reservation || !microfragment_detail::exact_geometry(child.capture,got) ||
+        if (got.reservation!=child.reservation || !microfragment_detail::canonical_geometry(child.capture,got) ||
             !pose.resource.resource_id || pose.resource.resource_id==plan.source.resource.resource_id ||
             pose.resource.space_id!=wanted.resource.space_id || pose.resource.owner_generation!=wanted.resource.owner_generation ||
             pose.resource.destination_generation!=wanted.resource.destination_generation ||

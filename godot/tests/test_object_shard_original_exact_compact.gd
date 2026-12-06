@@ -10,7 +10,7 @@ func original_compact_case(spec: Dictionary) -> Dictionary:
 	var host := Node2D.new()
 	view.add_child(host)
 	var world: Object = ClassDB.instantiate(&"CyberNativeCellWorld")
-	var owner: RefCounted = MaterialOwner.new()
+	var owner: RefCounted = preload("res://tests/support/object_shard_segment_observer.gd").new() if spec.get("segment_probe",false) else MaterialOwner.new()
 	var region: Array = spec.world_region
 	var value: Dictionary = {"view":view,"host":host,"world":world,"owner":owner,"valid":false}
 	record["reset"] = world.diagnostic_reset({"extent":Vector2i(int(region[2]),int(region[3])),
@@ -103,6 +103,8 @@ func original_compact_case(spec: Dictionary) -> Dictionary:
 				record["cancel"] = owner.cancel_m5_preparation()
 			else:
 				var compact_rid: RID = owner._m5_micro_destination._slots[owner._m5_transaction].rid
+				if spec.get("segment_probe",false):
+					owner.observed_rid = compact_rid
 				var verified: Dictionary = owner._m5_operation("micro_reserved",node,{"destination_resource":compact_rid})
 				record["compact_reserved_readback"] = verified
 				if not verified.get("ok",false):
@@ -151,6 +153,8 @@ func original_compact_case(spec: Dictionary) -> Dictionary:
 			record["refusal_tick"] = world.get_tick_index()
 			record["refusal_step"] = owner._manual_step_count
 
+	if spec.get("segment_probe",false):
+		record["segment_samples"] = owner.segment_samples
 	owner.shutdown()
 	record["retirement"] = owner._native_retirement_receipt.duplicate(true)
 	view.free()

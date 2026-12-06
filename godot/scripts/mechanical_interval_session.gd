@@ -258,7 +258,7 @@ func _advance_segment(full_evidence: bool) -> Dictionary:
 	_last_native_receipt = receipt
 	if not receipt.get("accepted", false):
 		var continuation: Dictionary = {}
-		if receipt.get("recoverable", false) and receipt.get("reason", "") == "native_motion_constraint_required":
+		if receipt.get("recoverable", false) and receipt.get("reason", "") == "native_motion_response_required":
 			continuation = _recover_native_motion_constraint(receipt, payload, observation)
 		if not continuation.get("accepted", false):
 			return _interval_quarantine("native_commit_" + str(receipt.get("reason", "refused")))

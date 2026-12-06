@@ -6,7 +6,7 @@ from pathlib import Path
 from canonical import digest_value, require
 from original_cover_followup_inputs import inputs
 from reduce_common_subset import same_fixture
-from reduce_matched_contacts import prepared, exact_inventory, actual_full
+from reduce_matched_contacts import prepared, exact_inventory, actual_full, reduce_execution
 from reduce_original_motion import reduce_pair
 MARKER = "M5_ORIGINAL_COVER_FOLLOWUP_RESULT "
 
@@ -21,7 +21,7 @@ def reduce_capacity(row, entry):
     require(row["before_physical"]==row["after_physical"],"Refused compact changed actual source mechanics")
     actual_full(row["after_physical"],row["preparation"]["after_cut"],domain["resource"],domain["space"])
     refusal=row["refusal"]
-    require(refusal.get("accepted") is False and refusal.get("ok") is False and refusal.get("outcome")=="Capacity" and refusal.get("reason")=="Capacity","Original 64-cell capacity refusal changed")
+    require(refusal.get("accepted") is False and refusal.get("ok") is False and refusal.get("outcome")=="Capacity" and refusal.get("reason")=="Capacity","Original canonical-cover capacity refusal changed")
     require(row["before"]["m5_enabled"] is False and row["before"]["micro_slots"]==[] and row["after"]["m5_enabled"] is True,"Fresh observation activation differs")
     slots=row["after"]["micro_slots"]
     require(len(slots)==4 and [r["slot"] for r in slots]==list(range(4)),"Refusal altered compact capacity")
@@ -38,11 +38,11 @@ def reduce_capacity(row, entry):
     require(retirement.get("accepted") is True and retirement.get("reason")=="native_owner_retired" and
             retirement["native_tick"]==domain["tick"] and retirement["physics_step"]==domain["step"],"Refused fixture owner was not retired at its completed frontier")
     return {"case_id":row["case_id"],"fixture_sha256":spec["original_fixture_sha256"],"outcome":"Capacity",
-            "original_rectangles":33,"alternate_rectangles":32,"unchanged_material_and_actual_motion":True,
+            "original_rectangles":len(entry["original_row_run_rectangles"]),"alternate_rectangles":len(entry["transposed_rectangles"]),"unchanged_material_and_actual_motion":True,
             "fresh_empty_slots":4,"material_transferred":0,"matched_status":"NOT_RUN"}
 
 
-def reduce_report(report):
+def reduce_historical_report(report):
     expected=inputs()
     require(report.get("schema")=="cybersand.m5.original-cover-followup.actual-engine.v1" and report.get("ok") is True and
             report.get("failures")==[] and report.get("original_case_count")==405 and report.get("original405_matched_execution_count")==0 and
@@ -79,7 +79,84 @@ def reduce_report(report):
             "scope":"New geometry engineering; existing explicit partial preparations; no exact original matched execution"}
 
 
+def reduce_canonical_report(report):
+    expected=inputs();all_entries=expected["cases"]+expected["capacity_refusals"]
+    require(report.get("schema")=="cybersand.m5.original-cover-followup.actual-engine.v2" and report.get("ok") is True and
+            report.get("failures")==[] and report.get("original_case_count")==405 and report.get("original405_matched_execution_count")==0 and
+            report.get("common_registry_sha256")==expected["common_registry_sha256"] and report.get("compatibility_masks")==65535 and
+            report.get("admission_contract")=="canonical_row_run_contact_geometry" and
+            report.get("historical_alternate_cover")=="GEOMETRY_ONLY_NO_PHYSICAL_ADMISSION",
+            "Failed or relabelled canonical geometry admission execution")
+    require([(r["case_id"],r["representation"]) for r in report["records"]]==[(e["input"]["case_id"],"full") for e in expected["cases"]],
+            "Canonical overflow full fallback trajectories changed")
+    executions=[]
+    for row,entry in zip(report["records"],expected["cases"]):
+        result,_,_=reduce_execution(row,entry,trajectory_contract=(120,entry["input"]["segments_per_interval"],False))
+        executions.append(result)
+    require([r["case_id"] for r in report["covers"]]==[e["input"]["case_id"] for e in all_entries],"Missing or extra historical geometry control")
+    for row,entry in zip(report["covers"],all_entries):
+        require(row["occupied"]==[v for point in entry["input"]["cells"] for v in point],"Geometry control changed original occupied cells")
+        original=[v for rect in entry["original_row_run_rectangles"] for v in rect]
+        historical=entry["transposed_rectangles"] if len(entry["transposed_rectangles"])<=16 else entry["original_row_run_rectangles"]
+        require(row["original_rectangles"]==original and row["native_compact_rectangles"]==[v for rect in historical for v in rect],
+                "Historical exact-union geometry control was rewritten")
+    require([r["case_id"] for r in report["capacity_refusals"]]==[e["input"]["case_id"] for e in all_entries],"Canonical capacity population changed")
+    refusals=[reduce_capacity(r,e) for r,e in zip(report["capacity_refusals"],all_entries)]
+    population={"registration":1,"compatibility_masks":65535,"geometry_controls":2*len(all_entries),
+        "paired_preparation":sum(6+len(e["input"]["terrain_regions"])+94+e["input"]["occupied_cells"] for e in expected["cases"]),
+        "paired_admission_and_payload":3*len(executions),"paired_intervals":sum(r["native_intervals"] for r in executions),
+        "paired_disposal":len(executions),
+        "capacity_preparation":sum(6+len(e["input"]["terrain_regions"])+94+e["input"]["occupied_cells"] for e in all_entries),
+        "capacity_controls":3*len(refusals),"capacity_disposal":len(refusals),"final_cleanup":1}
+    require(report["checks"]==sum(population.values()),"Canonical fixture/control assertion population differs")
+    return {"schema":"cybersand.m5.original-cover-followup-reduction.v2","ok":True,"evidence_reduction":"PASS",
+            "actual_assertions":report["checks"],"assertion_population":population,"compatibility_masks":65535,
+            "original_case_count":405,"original_matched_executions":0,"actual_native_intervals":sum(r["native_intervals"] for r in executions),
+            "admission_contract":"canonical_row_run_contact_geometry","historical_alternate_cover":"GEOMETRY_ONLY_NO_PHYSICAL_ADMISSION",
+            "executions":executions,"capacity_refusals":refusals,"pairs":[],
+            "scope":"Versioned canonical production eligibility and complete custody; historical v1 comparator remains separately readable"}
+
+
+def reduce_report(report):
+    if report.get("schema")=="cybersand.m5.original-cover-followup.actual-engine.v2":
+        return reduce_canonical_report(report)
+    return reduce_historical_report(report)
+
+
+def canonical_adverse(report):
+    def full(r):return r["records"][0]
+    def refused(r):return r["capacity_refusals"][0]
+    mutations={
+        "missing_full_fallback":lambda r:r["records"].pop(),
+        "missing_canonical_capacity":lambda r:r["capacity_refusals"].pop(),
+        "unqualified_compact_trajectory":lambda r:full(r).update(representation="compact"),
+        "changed_actual_full_mass":lambda r:full(r)["initial"]["physical"].update(mass=31),
+        "changed_original_fixture":lambda r:refused(r)["input"].update(original_fixture_sha256="0"*64),
+        "capacity_refusal_hidden":lambda r:refused(r)["refusal"].update(accepted=True),
+        "capacity_shape_limit_increased":lambda r:refused(r)["after"]["micro_slots"][0].update(capacity_shapes=32),
+        "capacity_native_mass_lost":lambda r:refused(r)["after"]["complete_material_counts"].__setitem__(43,1),
+        "capacity_source_moved":lambda r:refused(r)["after_physical"]["pose"].__setitem__(0,0),
+        "capacity_resource_allocated":lambda r:refused(r)["after"]["micro_slots"][0]["observation"].update(resource_id="1"),
+        "capacity_disposal_missing":lambda r:refused(r)["whole_owner_retirement"].update(accepted=False),
+        "alternate_control_rewritten":lambda r:r["covers"][0]["native_compact_rectangles"].__setitem__(0,999),
+        "unqualified_alternate_promotion":lambda r:r.update(historical_alternate_cover="PHYSICALLY_ADMITTED"),
+        "original_population_reduced":lambda r:r.update(original_case_count=5),
+        "matched_execution_invented":lambda r:r.update(original405_matched_execution_count=5),
+        "assertions_omitted":lambda r:r.update(checks=r["checks"]-1),
+    }
+    rejected=[]
+    for name,mutate in mutations.items():
+        changed=copy.deepcopy(report);mutate(changed)
+        try:reduce_canonical_report(changed)
+        except (ValueError,KeyError,TypeError,AssertionError,StopIteration) as error:
+            rejected.append({"case":name,"refused":True,"reason":str(error)})
+        else:raise ValueError("Invalid canonical evidence accepted: "+name)
+    return rejected
+
+
 def adverse(report):
+    if report.get("schema")=="cybersand.m5.original-cover-followup.actual-engine.v2":
+        return canonical_adverse(report)
     def compact(r): return r["records"][1]
     def refused(r): return r["capacity_refusals"][0]
     mutations={

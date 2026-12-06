@@ -4,6 +4,7 @@ import argparse, hashlib, json, math, os, shutil, subprocess, sys
 from collections import Counter
 from pathlib import Path
 from original_initial_precommit import fixtures, require, sha, canonical
+from ballistic_science import OriginalBallisticError
 import build_and_run as campaign
 from original_motion_campaign import execute_stream
 ROOT=campaign.ROOT
@@ -94,6 +95,7 @@ def reduce_debris(terminal,f,digest,ballistic=False):
     require(receipt.get("gravity_law")==law and int(receipt["gravity_q_numerator"])==64 and int(receipt["gravity_q_denominator"])==15 and receipt["q_scale"]==256 and receipt["owns_material"] is False,"Corrected native motion law identity")
     status=init["status"];claims=status["motion"]
     q=receipt["initial_velocity_q"]
+    original_error=OriginalBallisticError(f["velocity_cells_s"],q) if ballistic else None
     require(len(claims)==len(expected) and {tuple(a["position"]) for a in claims}==set(expected) and all(a["velocity_q"]==q and a["material"]==f["material_id"] for a in claims),"Actual initial native motion claims differ")
     represented=[v*60/256 for v in q];gravity=(int(receipt["gravity_q_numerator"])/int(receipt["gravity_q_denominator"]))*60*60/256
     out.update(initial_native_world="PASS",represented_velocity_cells_s=represented,original_velocity_cells_s=f["velocity_cells_s"],
@@ -124,6 +126,7 @@ def reduce_debris(terminal,f,digest,ballistic=False):
                 if int(stats["contacts"])==0 and v0*15+64*i<=2048*15:
                     require(vy*15+vr==v0*15+64*i,"Selected-engine exact ballistic velocity")
                     require(qy*1920+pr==y0*1920+1920*v0*i+4096*i*i and qx==x0+u0*i,"Selected-engine exact ballistic displacement")
+                    original_error.observe(i,[x0,y0],[qx,qy],pr,point)
                     free_flight_checks+=1
         for cell in s["cells"]:
             if cell["mask"]:protected.append([i,cell["x"],cell["y"],cell["mask"]])
@@ -131,6 +134,7 @@ def reduce_debris(terminal,f,digest,ballistic=False):
     if r["execution"]=="COMPLETED_CORRECTED_NATIVE_LAW":require(len(r["rows"])==f["native_intervals"],"Truncated native trajectory")
     out.update(clock_check=clock,complete_census=census,claim_ledger=claim_ledger,gravity_residual_check=gravity_residual,protected_observations=protected,
                free_flight_checks=free_flight_checks,momentum_checks=momentum_checks,motion_law=law,
+               original_state_error=original_error.result() if original_error else None,
                qualification="CORRECTED NATIVE TRANSLATIONAL LAW; EXACT 60 CELLS/S2 MEAN ACCELERATION; NO RIGID ANGULAR EQUIVALENCE")
     return out
 

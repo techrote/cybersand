@@ -45,7 +45,7 @@ func capacity_refusal(entry: Dictionary) -> void:
 	record["refusal"] = owner.request_m5_microfragment(value.source_id)
 	record["after"] = complete_inventory(owner)
 	record["after_physical"] = paired_physical(owner._material_bodies[value.source_id].node.get_rid())
-	check(not record.refusal.get("accepted",false) and not record.refusal.get("ok",false),"64-cell comb retains native admission refusal")
+	check(not record.refusal.get("accepted",false) and not record.refusal.get("ok",false),"canonical cover overflow retains native admission refusal")
 	var same_matter: bool = true
 	for key: String in ["coherent_atoms","complete_material_counts","held_atoms","micro_atoms","tick","world_material_counts"]:
 		same_matter = same_matter and record.before[key]==record.after[key]
@@ -69,11 +69,12 @@ func run() -> void:
 	cover_controls(selected)
 	for entry: Dictionary in selected.cases:
 		paired_case(entry,false)
-		paired_case(entry,true)
-	for entry: Dictionary in selected.capacity_refusals:
+	for entry: Dictionary in selected.cases + selected.capacity_refusals:
 		capacity_refusal(entry)
 	check((get_meta(&"_cybersand_physics_space_leases_v1",{}) as Dictionary).is_empty(),"all follow-up selected-space owners retired")
-	print("M5_ORIGINAL_COVER_FOLLOWUP_RESULT ",JSON.stringify({"schema":"cybersand.m5.original-cover-followup.actual-engine.v1",
+	print("M5_ORIGINAL_COVER_FOLLOWUP_RESULT ",JSON.stringify({"schema":"cybersand.m5.original-cover-followup.actual-engine.v2",
+		"admission_contract":"canonical_row_run_contact_geometry",
+		"historical_alternate_cover":"GEOMETRY_ONLY_NO_PHYSICAL_ADMISSION",
 		"ok":failures.is_empty(),"checks":checks,"failures":failures,"records":records,"covers":cover_records,
 		"capacity_refusals":capacity_records,"compatibility_masks":65535,"original405_matched_execution_count":0,
 		"original_case_count":405,"common_registry_sha256":selected.common_registry_sha256},"",true,true))

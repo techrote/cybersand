@@ -210,6 +210,7 @@ Dictionary CyberNativeCellWorld::object_shard_m5_readback(bool full,bool include
     d["world_credited_atoms"]=hold.world_credited_atoms;
     d["motion_admitted"]=s.motion_admitted;d["motion_capacity"]=int(ObjectShardM5State::debris_capacity);
     d["transfer_atom_limit"]=256;
+    d["native_contact"]=object_shard_m5_native_contact_status(full);
     if(s.debris){
         Dictionary stats;const auto& t=s.debris->stats();
 #define M5_COUNT(name) stats[#name]=number(t.name)
@@ -218,6 +219,7 @@ Dictionary CyberNativeCellWorld::object_shard_m5_readback(bool full,bool include
         M5_COUNT(peer_contacts);M5_COUNT(motion_ns);M5_COUNT(native_ns);M5_COUNT(publication_ns);
         M5_COUNT(witnessed_refreshes);M5_COUNT(preserved_claims);M5_COUNT(managed_edit_boundaries);
         M5_COUNT(unsupported_contacts);M5_COUNT(qualified_support_contacts);M5_COUNT(withdrawn_support_contacts);
+        M5_COUNT(owner_contacts);M5_COUNT(owner_contact_holds);M5_COUNT(owner_mask_misses);M5_COUNT(owner_commit_holds);
 #undef M5_COUNT
 #define M5_SIGNED(name) stats[#name]=t.name
         M5_SIGNED(launch_x);M5_SIGNED(launch_y);M5_SIGNED(gravity_y);M5_SIGNED(clamp_y);
@@ -234,6 +236,8 @@ Dictionary CyberNativeCellWorld::object_shard_m5_readback(bool full,bool include
         d["debris_stats"]=stats;d["motion_active"]=number(s.debris->active());
         d["motion_storage_lower_bound"]=number(s.debris->storage_lower_bound());
         d["motion_held"]=s.debris->held();
+        d["motion_preparation_pending"]=s.debris->preparation_pending();
+        d["motion_owner_commit_pending"]=s.debris->owner_commit_pending();
         if(include_motion) try{
             const auto observation=s.debris->completed(ballistic);Array motion;
             for(const auto& p:observation.motion){
@@ -298,6 +302,12 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
     #include "object_shard_m5_full_payload_readback.inc"
     if(object_shard_m5_&&object_shard_m5_->micro_split.pending()&&!operation.begins_with("micro_split_"))
         return refuse("micro_split_exclusive_pending_custody");
+    if(operation=="bind_native_contacts") {
+        if(!object_shard_m5_bind_native_contacts(identity))
+            return refuse("native_contact_resource_binding");
+        Dictionary result;result["ok"]=true;result["accepted"]=true;
+        result["reason"]="native_contact_resources_bound";return result;
+    }
     #include "object_shard_m5_compact_frontier.inc"
     if(operation=="edit_barrier"||operation=="revoke_motion"){
         if(object_shard_m5_&&object_shard_m5_->pending())return refuse("committed_or_prepared_custody_pending");
@@ -357,6 +367,8 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
         staged->owner_generation=generation;staged->native_generation=liquid_policy_session_generation_;
         staged->motion_admitted=static_cast<std::uint32_t>(requests.size());
         object_shard_m5_=std::move(staged);
+        if(!object_shard_m5_publish_motion_claims())
+            return refuse("original_debris_claim_census_pending");
         auto d=object_shard_m5_status();d["ok"]=true;d["accepted"]=true;
         d["initial_velocity_q"]=values({double(v.x),double(v.y)});
         d["gravity_law"]=ballistic_original_debris ? "original_60_ballistic" : corrected_original_debris ? "original_60_residual" : "historical_q9";
@@ -526,6 +538,7 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
         node->get_rid().get_id()!=s.source_resource)return refuse("stale_transaction_resource");
     const auto* parent=c.registry().find(s.reservation.source);
     if(!parent)return refuse("source_generation_missing");
+    #include "object_shard_m5_obstruction_probe.inc"
     if(operation=="cancel"){
         if(s.phase!=Phase::Prepared)return refuse("precommit_cancellation_only");
         const auto result=c.cancel_fragment_hold(s.reservation);
@@ -544,7 +557,7 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
         for(const auto& resource:s.micro_resources)
             if(resource.resource==rid)return refuse("micro_resource_already_owned");
         os::MicrofragmentInstallation installed;Dictionary physical;
-        if(!micro_body(rid,s.candidate.capture,s.space,false,installed,physical,true))return refuse("micro_reservation_readback");
+        if(!micro_body(rid,s.candidate.capture,s.space,false,installed,physical))return refuse("micro_reservation_readback");
         const auto& p=s.candidate.proposed_pose;const auto& observed=installed.observation;
         if(!near(observed.x,p.x)||!near(observed.y,p.y)||
             !near(std::remainder(observed.rotation-p.rotation,6.283185307179586),0.))
@@ -709,6 +722,8 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
                 else motion_complete=false;
             }
         }
+        if(s.dynamic&&!object_shard_m5_publish_motion_claims())
+            return refuse("material_credited_motion_census_pending");
         if(!motion_complete){auto d=object_shard_m5_status();d["ok"]=false;d["accepted"]=false;
             d["reason"]="material_credited_motion_admission_incomplete";return d;}
     }else return refuse("unknown_operation");
@@ -742,7 +757,7 @@ bool CyberNativeCellWorld::object_shard_m5_publish_motion_claims() {
         state.protected_claim_scratch[i]={
             source.position.x,source.position.y,
             {static_cast<cybersand::Material>(source.cell.material),source.cell.a,source.cell.b,source.cell.temperature},
-            source.serial};
+            source.serial,source.velocity.x,source.velocity.y,source.residual.velocity,source.witness,true};
     }
     auto claims=std::span(state.protected_claim_scratch.data(),count);
     std::sort(claims.begin(),claims.end(),[](const auto& a,const auto& b) {

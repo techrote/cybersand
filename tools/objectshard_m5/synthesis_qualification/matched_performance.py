@@ -25,6 +25,16 @@ CUSTODY_DECLARATION = "tools/objectshard_m5/synthesis_qualification/build_and_ru
 BASELINE = "caee385d5dc09e1f193d3db97b12d32a08be118b"
 BASELINE_BINARIES = {"linux": "cab40a49daf14a40d0ee0b16835873014d51c030084562d4f2cd492738679536",
                      "windows": "b11605ddb8b203437886bb4992b6c08e6775971e9899b6ca09fa9a04363c187f"}
+BASELINE_CONTRACTS = {
+    "reference924-v1": {"source": BASELINE, "tree": "a710810202326a855600dac39127351d6a0c9d41",
+                        "native_sha256": BASELINE_BINARIES, "reference_pr": 924},
+    "recovery003-r5-v1": {"source": "26dc800174644d561a82a6406b2afe6d83bfba8b",
+                          "tree": "4557a8b6ec0f9ceaec9282e8a16a40a9e452f9e2",
+                          "native_sha256": {
+                              "linux": "0f115b812e10ceaf9c365559d7d93cbc4e4dbdde2abd558c5e68c17787419f7e",
+                              "windows": "e0e2b35df0591dcaef7dd4fc50d137e55bdf03b6d5804ab787d71012ca74adfd"},
+                          "reference_pr": 941},
+}
 PROFILES = ("empty", "intact16", "single_cut", "same_parent", "multiple_parents", "mixed_compact_native", "dense4096")
 ADMISSIONS = dict(zip(PROFILES, (0, 0, 1, 3, 6, 6, 16)))
 NATIVE = dict(zip(PROFILES, (0, 0, 9, 192, 54, 18, 4096)))
@@ -37,6 +47,19 @@ def sha(path):
 
 def git(root, *args):
     return subprocess.check_output(["git", "-C", str(root), *args], text=True, timeout=120).strip()
+
+
+def verify_baseline_contract(name, source, tree, platform=None, native_sha256=None):
+    """Named immutable predecessors only; no caller-supplied hash bypass."""
+    require(name in BASELINE_CONTRACTS, "Unregistered benchmark baseline contract")
+    contract = BASELINE_CONTRACTS[name]
+    require(source == contract["source"] and tree == contract["tree"],
+            "Benchmark baseline source/tree differs from " + name)
+    if platform is not None:
+        require(platform in contract["native_sha256"] and
+                native_sha256 == contract["native_sha256"][platform],
+                "Benchmark baseline runtime differs from executed " + name)
+    return contract
 
 
 def number(value, name, minimum=0):
@@ -267,6 +290,7 @@ def parse_args():
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--candidate-root", type=Path, default=campaign.ROOT)
     parser.add_argument("--platform", choices=("linux", "windows"), required=True)
+    parser.add_argument("--baseline-contract", choices=tuple(BASELINE_CONTRACTS), default="reference924-v1")
     parser.add_argument("--workers", default="1,2,4,6")
     parser.add_argument("--profiles", default=",".join(PROFILES))
     parser.add_argument("--repeats", type=int, default=3)
@@ -306,8 +330,9 @@ def main():
     args = parse_args()
     out = args.output.resolve(); out.mkdir(parents=True, exist_ok=False)
     roots = {"baseline": args.baseline_root.resolve(), "candidate": args.candidate_root.resolve()}
-    require(roots["baseline"] != roots["candidate"] and git(roots["baseline"], "rev-parse", "HEAD") == BASELINE,
-            "Expected isolated exact executed #924 baseline")
+    require(roots["baseline"] != roots["candidate"], "Expected isolated baseline and candidate checkouts")
+    baseline_contract = verify_baseline_contract(args.baseline_contract,
+        git(roots["baseline"], "rev-parse", "HEAD"), git(roots["baseline"], "rev-parse", "HEAD^{tree}"))
     apparatus = (roots["candidate"] / APPARATUS).read_bytes()
     target = roots["baseline"] / APPARATUS
     require(not target.exists() or target.read_bytes() == apparatus, "Predecessor apparatus differs")
@@ -318,13 +343,15 @@ def main():
     runtimes = {label: runtime(roots[label], manifest.resolve(), args.platform, godot, identities[label]) for label, manifest in (
         ("baseline", args.baseline_native_manifest), ("candidate", args.candidate_native_manifest))}
     require(runtimes["baseline"]["rapier_sha256"] == runtimes["candidate"]["rapier_sha256"], "Mechanical backend changed")
-    require(runtimes["baseline"]["native"]["runtime_sha256"] == BASELINE_BINARIES[args.platform] and
-            runtimes["baseline"]["native"]["manifest"]["source_commit"] == BASELINE,
-            "Reference binary is not the independently authenticated executed #924 artifact")
+    verify_baseline_contract(args.baseline_contract,
+        runtimes["baseline"]["native"]["manifest"]["source_commit"],
+        runtimes["baseline"]["native"]["manifest"]["source_tree"], args.platform,
+        runtimes["baseline"]["native"]["runtime_sha256"])
     campaign.write(out / "inputs.json", {"sources": identities, "runtimes": runtimes, "engine": engine,
         "profiles": args.profiles, "workers": args.workers, "repeats": args.repeats,
         "order": "alternating AB/BA by paired ordinal", "quantile": "nearest rank", "warmup_discard": 0,
-        "owner_acceptance": False})
+        "owner_acceptance": False, "baseline_contract": args.baseline_contract,
+        "baseline_reference": baseline_contract})
     for label, root in roots.items():
         row = campaign.qualify.execute(label + "-import", [str(godot), "--headless", "--audio-driver", "Dummy",
             "--path", str(root / "godot"), "--editor", "--quit"], out, 600, cwd=root)
@@ -356,7 +383,8 @@ def run_campaign(args, roots, identities, runtimes, godot, out):
                 "Runtime changed during matched campaign")
     report = {"schema": "cybersand.m5.renaissance-matched-performance.v1", "ok": not errors,
         "platform": args.platform, "source": identities["candidate"]["source"], "tree": identities["candidate"]["tree"],
-        "baseline_source": BASELINE, "expected_processes": len(args.profiles)*len(args.workers)*args.repeats*2,
+        "baseline_source": identities["baseline"]["source"], "baseline_contract": args.baseline_contract,
+        "expected_processes": len(args.profiles)*len(args.workers)*args.repeats*2,
         "executed_processes": len(processes), "errors": errors, "pairs": compare(pairs),
         "owner_physical_acceptance": False, "general_representation_equivalence": "NOT_CLAIMED",
         "original_405_matched_trajectories": "NOT_RUN", "performance_targets_are_aspirational": True,

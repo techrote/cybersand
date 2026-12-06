@@ -52,7 +52,7 @@ Dictionary micro_retirement_status(const ObjectShardM5State::MicroRetirement& r,
 }
 
 bool micro_body(RID rid,const os::FragmentCapture& capture,RID space,bool installed,
-        os::MicrofragmentInstallation& result,Dictionary& evidence,bool reserved_in_space=false) {
+        os::MicrofragmentInstallation& result,Dictionary& evidence) {
     evidence.clear();evidence["verified"]=false;
     auto* server=PhysicsServer2D::get_singleton();
     if(!server||!rid.is_valid()||!space.is_valid())return false;
@@ -61,13 +61,10 @@ bool micro_body(RID rid,const os::FragmentCapture& capture,RID space,bool instal
         if(server->body_get_space(rid)!=space||server->body_get_mode(rid)!=PhysicsServer2D::BODY_MODE_RIGID||
             server->body_get_collision_layer(rid)!=1||server->body_get_collision_mask(rid)!=1)return false;
     }else {
-        // A newly reserved body is installed collision-disabled in the admitted
-        // space, matching the full-body reservation lifecycle. A frozen source
-        // for retirement/recutting must instead be detached. These are distinct
-        // ownership frontiers; accepting either indiscriminately would weaken
-        // the irreversible-source freeze witness.
-        const auto actual_space=server->body_get_space(rid);
-        if((reserved_in_space ? actual_space!=space : actual_space.is_valid())||
+        // Prepared destinations and frozen retirement/recut sources are both
+        // explicitly detached. Phase/resource identities distinguish their
+        // authority; neither may own live backend colliders at this frontier.
+        if(server->body_get_space(rid).is_valid()||
             server->body_get_mode(rid)!=PhysicsServer2D::BODY_MODE_STATIC||
             server->body_get_collision_layer(rid)!=0||server->body_get_collision_mask(rid)!=0)return false;
     }
@@ -95,7 +92,7 @@ bool micro_body(RID rid,const os::FragmentCapture& capture,RID space,bool instal
     const double inertia=server->body_get_param(rid,PhysicsServer2D::BODY_PARAM_INERTIA);
     const Vector2 com=server->body_get_param(rid,PhysicsServer2D::BODY_PARAM_CENTER_OF_MASS);
     result.mass={mass,com.x,com.y,inertia};
-    if(!os::microfragment_detail::exact_geometry(capture,result))return false;
+    if(!os::microfragment_detail::canonical_geometry(capture,result))return false;
     const Transform2D transform=server->body_get_state(rid,PhysicsServer2D::BODY_STATE_TRANSFORM);
     const Vector2 velocity=server->body_get_state(rid,PhysicsServer2D::BODY_STATE_LINEAR_VELOCITY);
     const double omega=server->body_get_state(rid,PhysicsServer2D::BODY_STATE_ANGULAR_VELOCITY);
@@ -116,7 +113,7 @@ bool micro_body(RID rid,const os::FragmentCapture& capture,RID space,bool instal
             contacts.push_back(number(direct->get_contact_collider(i).get_id()));
     }
     evidence["verified"]=true;evidence["installed"]=installed;
-    evidence["reserved_in_space"]=!installed&&reserved_in_space;
+    evidence["detached_inactive"]=!installed;
     evidence["resource_id"]=number(rid.get_id());evidence["space_id"]=number(server->body_get_space(rid).get_id());
     evidence["admitted_space_id"]=number(space.get_id());evidence["shapes"]=shapes;
     evidence["mass"]=mass;evidence["inertia"]=inertia;evidence["com"]=values({com.x,com.y});

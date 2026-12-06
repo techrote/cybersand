@@ -17,7 +17,49 @@ def sha(p):
     with Path(p).open("rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
 
 def f32(value):
-    return struct.unpack("<f",struct.pack("<f",float(value)))[0]
+    rounded=struct.unpack("<f",struct.pack("<f",float(value)))[0]
+    if isinstance(value,Fraction) and math.isfinite(rounded):
+        # Avoid rational -> binary64 -> binary32 double rounding at a half-ULP
+        # boundary. Compare exact rational distances to adjacent binary32s;
+        # the low significand bit implements round-to-nearest, ties-to-even.
+        bits=struct.unpack("<I",struct.pack("<f",rounded))[0]
+        candidates=[]
+        for b in (bits-1,bits,bits+1):
+            if not 0<=b<=0xffffffff:continue
+            v=struct.unpack("<f",struct.pack("<I",b))[0]
+            if math.isfinite(v):candidates.append((abs(Fraction(v)-value),b&1,v))
+        return min(candidates)[2]
+    return rounded
+
+def finite_scalar(value):
+    return type(value) in (int,float) and math.isfinite(value)
+
+def installed_unit_square_geometry(physical,points):
+    """Exact actual collider cover, allowing a common local-origin offset."""
+    expected=Counter(points);cover=Counter()
+    try:
+        shapes=physical["shapes"]
+        require(isinstance(shapes,list) and bool(shapes),"Actual collision shapes missing")
+        for shape in shapes:
+            require(shape["type"]==4,"Nonrectangle actual shape")
+            half=shape["half_extents"];transform=shape["transform"]
+            require(len(half)==2 and len(transform)==6 and
+                    all(finite_scalar(v) for v in half+transform),"Invalid rectangle scalar")
+            hx,hy=half;a,b,c,d,x,y=transform
+            require([a,b,c,d]==[1,0,0,1] and hx>0 and hy>0,"Noncanonical rectangle transform")
+            bounds=[x-hx,y-hy,2*hx,2*hy]
+            require(all(float(v).is_integer() for v in bounds),"Nonlattice rectangle")
+            xx,yy,w,h=map(int,bounds)
+            require(w*h<=len(points),"Rectangle exceeds immutable population")
+            for y in range(yy,yy+h):
+                for x in range(xx,xx+w):cover[x,y]+=1
+        require(cover and sum(cover.values())==len(points),"Actual cover population")
+        dx=min(x for x,y in cover)-min(x for x,y in expected)
+        dy=min(y for x,y in cover)-min(y for x,y in expected)
+        require(cover==Counter({(x+dx,y+dy):v for (x,y),v in expected.items()}),"Actual geometry differs")
+        return {"pass":True,"local_offset":[dx,dy],"covered_unit_squares":len(cover)}
+    except (KeyError,ValueError,TypeError,IndexError,OverflowError):
+        return {"pass":False,"local_offset":None,"covered_unit_squares":len(cover)}
 
 def ulp32(value):
     value=abs(float(value))
@@ -28,7 +70,8 @@ def ulp32(value):
 def scientific_mass_properties(physical,points,expected_world_com=None):
     """Independent scalar contract: exact lattice mechanics -> binary32 backend."""
     pts=list(points)
-    require(bool(pts),"Mass-property population")
+    require(bool(pts) and len(set(pts))==len(pts) and
+            all(len(p)==2 and all(type(v) is int for v in p) for p in pts),"Mass-property population")
     n=len(pts)
     cx=sum((Fraction(2*x+1,2) for x,y in pts),Fraction())/n
     cy=sum((Fraction(2*y+1,2) for x,y in pts),Fraction())/n
@@ -36,14 +79,26 @@ def scientific_mass_properties(physical,points,expected_world_com=None):
                  for x,y in pts),Fraction())
     expected_i=f32(inertia)
     expected_inv_mass=f32(Fraction(1,n))
-    expected_inv_i=f32(1.0/expected_i)
+    expected_inv_i=f32(1/Fraction(expected_i))
     observed_i=physical.get("inertia")
     observed_inv_mass=physical.get("effective_inverse_mass")
     observed_inv_i=physical.get("effective_inverse_inertia")
-    inertia_exact=isinstance(observed_i,(int,float)) and math.isfinite(observed_i) and float(observed_i)==expected_i
-    inv_mass_ok=isinstance(observed_inv_mass,(int,float)) and math.isfinite(observed_inv_mass) and abs(float(observed_inv_mass)-expected_inv_mass)<=2*ulp32(expected_inv_mass)
-    inv_i_ok=isinstance(observed_inv_i,(int,float)) and math.isfinite(observed_inv_i) and abs(float(observed_inv_i)-expected_inv_i)<=2*ulp32(expected_inv_i)
-    mass_ok=physical.get("mass")==n
+    inertia_exact=finite_scalar(observed_i) and float(observed_i)==expected_i
+    inv_mass_ok=finite_scalar(observed_inv_mass) and abs(float(observed_inv_mass)-expected_inv_mass)<=2*ulp32(expected_inv_mass)
+    inv_i_ok=finite_scalar(observed_inv_i) and abs(float(observed_inv_i)-expected_inv_i)<=2*ulp32(expected_inv_i)
+    # Selected addon 172c66f5 uses one binary32 reciprocal for these direct
+    # state properties. Retain the previous 2-ULP observation, but qualify the
+    # actual correctly rounded scalar rather than an unnecessary tolerance.
+    inv_mass_exact=finite_scalar(observed_inv_mass) and float(observed_inv_mass)==expected_inv_mass
+    inv_i_exact=finite_scalar(observed_inv_i) and float(observed_inv_i)==expected_inv_i
+    mass_ok=finite_scalar(physical.get("mass")) and physical["mass"]==n
+    geometry=installed_unit_square_geometry(physical,pts)
+    local_expected=[f32(cx+geometry["local_offset"][0]),f32(cy+geometry["local_offset"][1])] if geometry["pass"] else None
+    def exact_com(value):
+        return (isinstance(value,list) and len(value)==2 and all(finite_scalar(v) for v in value)
+                and local_expected is not None and value==local_expected)
+    local_com_ok=exact_com(physical.get("com"))
+    effective_com_ok=exact_com(physical.get("effective_local_com"))
     com_report=None;com_ok=True
     if expected_world_com is not None:
         observed=physical.get("world_com",[])
@@ -52,8 +107,11 @@ def scientific_mass_properties(physical,points,expected_world_com=None):
         # trigonometric readback. Bound accumulated first-order roundoff; this
         # is independent of the observed error and is not fitted to the corpus.
         bound=16.0*(2.0**-23)*scale
-        errors=[abs(float(a)-float(b)) for a,b in zip(observed,expected_world_com)] if len(observed)==2 else [math.inf,math.inf]
-        com_ok=len(errors)==2 and max(errors)<=bound
+        valid=(isinstance(observed,list) and len(observed)==2 and
+               all(finite_scalar(v) for v in observed) and len(expected_world_com)==2 and
+               all(finite_scalar(v) for v in expected_world_com))
+        errors=[abs(float(a)-float(b)) for a,b in zip(observed,expected_world_com)] if valid else [math.inf,math.inf]
+        com_ok=valid and all(error<=bound for error in errors)
         com_report={"observed":observed,"expected":expected_world_com,"absolute_error":errors,"forward_error_bound":bound,"pass":com_ok}
     return {
         "scalar":"IEEE-754 binary32 backend contract",
@@ -61,14 +119,22 @@ def scientific_mass_properties(physical,points,expected_world_com=None):
         "correctly_rounded_inertia":expected_i,
         "observed_inertia":observed_i,
         "inertia_exact_binary32":inertia_exact,
+        "mass_exact":mass_ok,
+        "installed_unit_square_geometry":geometry,
+        "correctly_rounded_local_com":local_expected,
+        "local_com_exact_binary32":local_com_ok,
+        "effective_local_com_exact_binary32":effective_com_ok,
         "expected_inverse_mass":expected_inv_mass,
         "observed_inverse_mass":observed_inv_mass,
         "inverse_mass_within_2ulp":inv_mass_ok,
+        "inverse_mass_exact_binary32":inv_mass_exact,
         "expected_inverse_inertia":expected_inv_i,
         "observed_inverse_inertia":observed_inv_i,
         "inverse_inertia_within_2ulp":inv_i_ok,
+        "inverse_inertia_exact_binary32":inv_i_exact,
         "world_com":com_report,
-        "pass":mass_ok and inertia_exact and inv_mass_ok and inv_i_ok and com_ok,
+        "pass":mass_ok and inertia_exact and inv_mass_exact and inv_i_exact and
+               geometry["pass"] and local_com_ok and effective_com_ok and com_ok,
     }
 
 def scientific_motion(physical,expected_velocity,expected_angle):
@@ -76,7 +142,7 @@ def scientific_motion(physical,expected_velocity,expected_angle):
     expected=[f32(v) for v in expected_velocity]
     rows=[]
     for index,want in enumerate(expected):
-        got=float(observed[index]) if index<len(observed) and isinstance(observed[index],(int,float)) else math.nan
+        got=float(observed[index]) if index<len(observed) and finite_scalar(observed[index]) else math.nan
         bound=4.0*ulp32(want)
         rows.append({"observed":got,"correctly_rounded":want,
                      "absolute_error":abs(got-want) if math.isfinite(got) else math.inf,
@@ -85,22 +151,29 @@ def scientific_motion(physical,expected_velocity,expected_angle):
     pose=physical.get("pose",[])
     angle_got=pose[2] if len(pose)>=3 else None
     angle_want=f32(expected_angle);angle_bound=4.0*ulp32(angle_want)
-    angle_ok=isinstance(angle_got,(int,float)) and math.isfinite(angle_got) and abs(float(angle_got)-angle_want)<=angle_bound
+    angle_ok=finite_scalar(angle_got) and abs(float(angle_got)-angle_want)<=angle_bound
     return {"scalar":"IEEE-754 binary32 backend contract","velocity":rows,
             "angle":{"observed":angle_got,"correctly_rounded":angle_want,
                      "forward_error_bound":angle_bound,"pass":angle_ok},
-            "pass":all(r["pass"] for r in rows) and angle_ok}
+            "pass":len(observed)==len(expected) and all(r["pass"] for r in rows) and angle_ok}
 
 def scientific_mass_property_negative_controls():
     points=[(0,0),(1,0)]
     exact_i=f32(Fraction(5,6))
     base={"mass":2,"inertia":exact_i,"effective_inverse_mass":f32(.5),
-          "effective_inverse_inertia":f32(1.0/exact_i),"world_com":[1.0,.5]}
+          "effective_inverse_inertia":f32(1.0/exact_i),"world_com":[1.0,.5],
+          "com":[1.0,.5],"effective_local_com":[1.0,.5],
+          "shapes":[{"type":4,"half_extents":[1.0,.5],"transform":[1,0,0,1,1,.5]}]}
     require(scientific_mass_properties(base,points,[1.0,.5])["pass"],"Scientific mass-property positive control")
-    for key,value in (("mass",3),("inertia",f32(exact_i+1.0)),("effective_inverse_inertia",0.0)):
+    controls={}
+    for key,value in (("mass",3),("inertia",f32(exact_i+1.0)),("effective_inverse_inertia",0.0),
+                      ("effective_inverse_mass",f32(.5+ulp32(.5))),
+                      ("world_com",[1.0,math.nan]),("effective_local_com",[1.0,.6]),
+                      ("shapes",[{"type":4,"half_extents":[.5,1.0],"transform":[1,0,0,1,.5,1.0]}])):
         bad=dict(base);bad[key]=value
         require(not scientific_mass_properties(bad,points,[1.0,.5])["pass"],"Scientific mass-property negative control "+key)
-    return {"incorrect_mass":"REJECTED","incorrect_inertia":"REJECTED","incorrect_inverse_inertia":"REJECTED"}
+        controls["incorrect_"+key]="REJECTED"
+    return controls
 def fixtures():
     rows=register()["cases"]
     spec=importlib.util.spec_from_file_location("frozen_original",FIXTURE)

@@ -122,6 +122,8 @@ if(operation=="inspect_native_wake"||operation=="wake_native") {
         std::span(requests.data(),static_cast<std::size_t>(input.size())));
     if(admitted!=m5_debris::Admission::accepted)
         return refuse("native_wake_admission_refused");
+    if(!object_shard_m5_publish_motion_claims())
+        return refuse("native_wake_claim_census_pending");
     auto result=object_shard_m5_status();result["ok"]=true;result["accepted"]=true;
     result["wake_contract"]="cybersand.m5.native-wake.v1";result["wake_admitted"]=input.size();
     result["wake_active_before"]=static_cast<int64_t>(before);result["wake_cells"]=witnesses;

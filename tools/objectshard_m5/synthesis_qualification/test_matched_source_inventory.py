@@ -11,6 +11,19 @@ import matched_performance as matched
 
 
 class MatchedSourceInventoryTests(unittest.TestCase):
+    def test_frozen_baseline_contracts_refuse_cross_source_or_runtime_relabelling(self):
+        for name, expected in matched.BASELINE_CONTRACTS.items():
+            for platform, binary in expected["native_sha256"].items():
+                self.assertEqual(matched.verify_baseline_contract(name, expected["source"],
+                    expected["tree"], platform, binary), expected)
+                for source, tree, runtime in (("0" * 40, expected["tree"], binary),
+                        (expected["source"], "0" * 40, binary),
+                        (expected["source"], expected["tree"], "0" * 64)):
+                    with self.assertRaises(ValueError):
+                        matched.verify_baseline_contract(name, source, tree, platform, runtime)
+        with self.assertRaises(ValueError):
+            matched.verify_baseline_contract("arbitrary", matched.BASELINE, "0" * 40)
+
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)

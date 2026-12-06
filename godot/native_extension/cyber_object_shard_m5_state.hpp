@@ -5,6 +5,7 @@
 #include <godot_cpp/classes/physics_direct_body_state2d.hpp>
 #include "cybersand/object_shard_microfragment.hpp"
 #include "cybersand/object_shard_coordinator.hpp"
+#include "cybersand/object_shard_native_contact.hpp"
 #include <godot_cpp/classes/rigid_body2d.hpp>
 #include <godot_cpp/classes/static_body2d.hpp>
 #include <godot_cpp/classes/thread.hpp>
@@ -96,6 +97,59 @@ struct ObjectShardM5State {
     std::unique_ptr<m5_debris::world_v2::Lane> debris;
     std::array<m5_debris::world_v2::MotionClaim,debris_capacity> debris_claim_scratch{};
     std::array<cybersand::object_shard::ProtectedMotionClaim,debris_capacity> protected_claim_scratch{};
+    // Main-owner contact bindings own no material. Per-interval response values
+    // are staged before native placement and applied to actual selected RIDs at
+    // that native tick's completed boundary, without moving any rigid pose.
+    struct NativeBoundary {
+        static constexpr std::size_t maximum_owners =
+            cybersand::object_shard::OwnerReadback::kBodySlots + cybersand::object_shard::kMicrofragmentSlots;
+        static constexpr std::size_t maximum_shapes = 512;
+        struct Binding {
+            cybersand::object_shard::Handle shard{};
+            std::uint64_t body_generation{}, object{};
+            RID resource;
+        };
+        struct Owner {
+            std::uint16_t mask{};
+            std::uint32_t compact_slot{UINT32_MAX};
+            std::uint64_t object{};
+            RID resource;
+            Transform2D transform;
+            cybersand::object_shard::PoseSample full_before{}, full_after{};
+            cybersand::object_shard::MicrofragmentObservation compact_before{}, compact_after{};
+            cybersand::object_shard::MassProperties mass{};
+            cybersand::object_shard::contact::Vec world_com{};
+            cybersand::object_shard::native_contact::Velocity velocity{};
+            std::array<cybersand::object_shard::Rect,maximum_shapes> shapes{};
+            std::size_t shape_count{};
+            bool changed{}, backend_applied{};
+        };
+        struct Receipt {
+            std::uint64_t id{}, native_serial{};
+            std::uint16_t mask{};
+            std::size_t owner{};
+            m5_debris::Pos source{}, destination{}, sweep_from_q{}, sweep_to_q{};
+            cybersand::World::StoredMutationWitness before_witness{}, after_witness{};
+            cybersand::object_shard::contact::Vec normal{}, native_before{}, native_after{}, impulse{};
+            cybersand::object_shard::native_contact::Velocity body_before{}, body_after{};
+            cybersand::object_shard::native_contact::EnergyCheck energy{};
+            double fraction{}, fraction_lower{}, angular_impulse{}, quantization_error{}, lattice_angular_change{};
+            std::uint32_t probes{};
+        };
+        std::array<Binding,cybersand::object_shard::OwnerReadback::kBodySlots> bindings{};
+        std::array<Owner,maximum_owners> owners{};
+        std::size_t binding_count{}, owner_count{};
+        RID space;
+        std::uint64_t generation{}, native_generation{}, world_incarnation{}, session{}, lane_generation{}, bound_tick{}, tick{}, next_receipt{1};
+        std::uint64_t acknowledged_receipt{}, applied_tick{}, lifetime_contacts{}, lifetime_holds{}, lifetime_mask_misses{};
+        bool bound{}, prepared{}, applied{}, held{}, pending{};
+        const char* hold_reason{};
+        Receipt pending_receipt{};
+        m5_debris::world_v2::OwnerContactDecision pending_decision{};
+        // At most one contact per existing native claim per native interval.
+        // Reserve outside the lane's hot loop; no capacity growth in callbacks.
+        std::vector<Receipt> receipts;
+    } native_boundary;
     [[nodiscard]] bool pending() const noexcept {
         return (phase!=Phase::Idle && phase!=Phase::Complete && phase!=Phase::Cancelled) ||
             micro_retirement.pending() || micro_split.pending() || continuing_geometry.pending || native_edit.pending;

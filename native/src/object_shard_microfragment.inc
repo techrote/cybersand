@@ -9,7 +9,7 @@ Outcome Registry::credit_microfragment(const MicrofragmentInstallation& installa
     if (hold.stage!=FragmentHoldStage::Complete || hold.reservation!=installation.reservation ||
         hold.reservation.destination!=FragmentDestination::Microfragment ||
         hold.committed_atoms!=hold.capture.atoms.size() || hold.world_credited_atoms ||
-        !microfragment_detail::exact_geometry(hold.capture,installation))
+        !microfragment_detail::canonical_geometry(hold.capture,installation))
         return Outcome::Stale;
     // All fallible physical/mask validation precedes this noexcept vector move.
     // The same atoms cease held custody exactly as micro custody becomes live.
@@ -134,7 +134,9 @@ Outcome Coordinator::prepare_microfragment_hold(Handle parent_handle,FragmentRes
     if (domain!=Outcome::Accepted) return domain;
     std::array<Rect,kMicrofragmentShapes> rectangles{};
     std::uint32_t rectangle_count{};
-    const auto geometry=microfragment_detail::cover(candidate.capture,rectangles,rectangle_count);
+    // A transposed union is exact storage geometry but is not an admitted
+    // coherent contact decomposition. Capacity retains the complete source.
+    const auto geometry=microfragment_detail::row_run_cover(candidate.capture,rectangles,rectangle_count);
     if (geometry!=Outcome::Accepted) return geometry;
     for (const auto& cell:immutable_occupancy_)
         if (cell.body_id==microfragment_body_id(slot)) return Outcome::Capacity;
@@ -309,7 +311,7 @@ Outcome Coordinator::admit_microfragment(const MicrofragmentInstallation& instal
         observed.component_digest!=hold.capture.component_digest ||
         observed.geometry_revision!=kMicrofragmentGeometryRevision ||
         !observed.pose_serial || !microfragment_detail::finite(observed) ||
-        !microfragment_detail::exact_geometry(hold.capture,installation))
+        !microfragment_detail::canonical_geometry(hold.capture,installation))
         return Outcome::Invalid;
     const auto& expected=barrier.destination_pose;
     if (!microfragment_detail::close(observed.x,expected.x) ||

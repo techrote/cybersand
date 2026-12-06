@@ -94,7 +94,7 @@ SCOPES = ["Makefile", "native/include", "native/src", "native/tests", "native/be
 WORLD = ["native/src/world.cpp", "native/src/material_rules.cpp",
          "native/src/scheduler_geometry.cpp", "native/src/settled_world_discovery.cpp"]
 OBJECT = WORLD + ["native/src/object_shard.cpp", "native/src/object_shard_coordinator.cpp"]
-OBJECT_TESTS = ("storage", "contact", "chemistry", "coordinator", "admission", "external_fire", "material_census", "digest_cache", "stored_payload")
+OBJECT_TESTS = ("storage", "contact", "native_contact", "chemistry", "coordinator", "admission", "external_fire", "material_census", "digest_cache", "stored_payload")
 
 def require(ok, detail):
     if not ok: raise ValueError(detail)
@@ -177,7 +177,8 @@ def native(args):
         ("reference",[lab+"/reference.cpp"]),
         ("original-capture",[lab+"/native_capture_witness.cpp","native/src/object_shard.cpp"]),
         ("canonical-capture",["tools/objectshard_m5/synthesis_qualification/capture_witness.cpp","native/src/object_shard.cpp"]),
-        ("micro-destination-contract",["tools/objectshard_m5/microfragment_convergence/destination_test.cpp"])]:
+        ("micro-destination-contract",["tools/objectshard_m5/microfragment_convergence/destination_test.cpp"]),
+        ("native-contact-independent-science",["tools/objectshard_m5/native_debris/native_contact_science.cpp"])]:
         binary=out/(name+suffix)
         command=[compiler,*flags,*files]+(["/Fe:"+str(binary)] if mode=="msvc" else ["-o",str(binary)])
         records.append(compile_native("compile-"+name,command,out))
@@ -228,6 +229,13 @@ def native(args):
         [compiler,*flags,"tools/objectshard_m5/native_debris/world_renaissance_probe.cpp",*object_files]+
         (["/Fe:"+str(renaissance)] if mode=="msvc" else ["-o",str(renaissance)]),out))
     records.append(execute_native("native-renaissance-owner",renaissance,out,1200))
+    if mode != "sanitizer":
+        performance=out/("native-ballistic-performance"+suffix)
+        include=["/I","tools/objectshard_m5/native_debris"] if mode=="msvc" else ["-Itools/objectshard_m5/native_debris"]
+        records.append(compile_native("compile-native-ballistic-performance",
+            [compiler,*flags,*include,"tools/objectshard_m5/native_debris/world_ballistic_performance.cpp",*object_files]+
+            (["/Fe:"+str(performance)] if mode=="msvc" else ["-o",str(performance)]),out))
+        records.append(execute_native("native-ballistic-performance",performance,out,1200))
     for line in (out/"native-renaissance-owner.log").read_text(encoding="utf-8").splitlines():
         if line.startswith("{"):
             print("M5_NATIVE_RENAISSANCE_OBSERVATION "+json.dumps({"source":identity["commit"],

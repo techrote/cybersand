@@ -1,0 +1,362 @@
+// Main-thread, same-World reciprocal response for the native lattice sweep.
+// Occupancy is broad phase only; authenticate actual selected geometry.
+bool CyberNativeCellWorld::object_shard_m5_bind_native_contacts(const Dictionary& identity) {
+    using namespace m5_bridge;
+    if(!object_shard_m5_ || !object_shard_m5_->debris || !object_shard_m5_->debris->active()) return true;
+    auto& state=*object_shard_m5_;auto& boundary=state.native_boundary;
+    if(state.pending() || boundary.held || (boundary.prepared&&!boundary.applied) ||
+        identity.get("space",Variant()).get_type()!=Variant::RID ||
+        identity.get("full_bodies",Variant()).get_type()!=Variant::ARRAY) return false;
+    const RID space=identity["space"];const Array supplied=identity["full_bodies"];
+    if(!space.is_valid() || supplied.size()>static_cast<int64_t>(boundary.bindings.size())) return false;
+    auto& coordinator=*shard_lab_->coordinator_;const auto proof=coordinator.m4_owner_readback();
+    std::array<ObjectShardM5State::NativeBoundary::Binding,os::OwnerReadback::kBodySlots> bindings{};
+    std::size_t count=0;
+    for(std::size_t i=0;i<proof.copied_count;++i) {
+        const auto& current=proof.bodies[i];if(!current.has_body)continue;
+        if(current.geometry_pending || count==bindings.size()) return false;
+        RigidBody2D* node=nullptr;
+        for(int64_t j=0;j<supplied.size();++j) {
+            if(supplied[j].get_type()!=Variant::DICTIONARY) return false;
+            const Dictionary row=supplied[j];std::uint64_t id{};
+            if(!mechanical_interval_detail::integer(row,"id",id,true) ||
+                row.get("node",Variant()).get_type()!=Variant::OBJECT) return false;
+            if(id!=current.shard.id)continue;
+            if(node)return false;
+            node=Object::cast_to<RigidBody2D>(static_cast<Object*>(row["node"]));
+        }
+        const auto* shard=coordinator.registry().find(current.shard);
+        if(!node || !shard || !bool(body(node,*shard,current.pose,false,space).get("verified",false))) return false;
+        bindings[count++]={current.shard,current.body_generation,node->get_instance_id(),node->get_rid()};
+    }
+    if(count!=static_cast<std::size_t>(supplied.size())) return false;
+    if(coordinator.microfragment_active() && state.space!=space) return false;
+    boundary.bindings=bindings;boundary.binding_count=count;boundary.space=space;
+    boundary.generation=mechanical_.generation;boundary.native_generation=liquid_policy_session_generation_;
+    boundary.world_incarnation=proof.world_incarnation;boundary.bound_tick=proof.tick;boundary.bound=true;
+    return true;
+}
+
+bool CyberNativeCellWorld::object_shard_m5_prepare_native_contacts() {
+    using namespace m5_bridge;
+    if(!object_shard_m5_ || !object_shard_m5_->debris) return true;
+    auto& state=*object_shard_m5_;auto& boundary=state.native_boundary;auto& lane=*state.debris;
+    if(!lane.active()) {boundary.receipts.clear();boundary.prepared=false;return true;}
+    if(!Thread::is_main_thread() || !mechanical_owner() || !shard_owner() || boundary.held) return false;
+    if(lane.preparation_pending()) return boundary.prepared&&!boundary.applied;
+    const auto proof=shard_lab_->coordinator_->m4_owner_readback();auto& coordinator=*shard_lab_->coordinator_;
+    const auto tick=world_->completed_tick_index();
+    if(proof.paused || proof.quarantined || proof.truncated || proof.promotion_pending ||
+        (boundary.prepared&&!boundary.applied)) return false;
+    if((proof.active_count||coordinator.microfragment_active()) &&
+        (!boundary.bound || boundary.bound_tick!=tick || boundary.generation!=mechanical_.generation ||
+         boundary.native_generation!=liquid_policy_session_generation_ || boundary.world_incarnation!=proof.world_incarnation)) return false;
+    boundary.owner_count=0;boundary.receipts.clear();boundary.pending=false;boundary.hold_reason=nullptr;
+    if(lane.session_identity()!=proof.session)return false;
+    boundary.tick=tick;boundary.session=proof.session;boundary.lane_generation=lane.generation_identity();
+    boundary.applied=false;boundary.prepared=false;
+    if(boundary.receipts.capacity()<lane.active())boundary.receipts.reserve(lane.active());
+    auto* server=PhysicsServer2D::get_singleton();if(!server)return false;
+    auto effective=[&](ObjectShardM5State::NativeBoundary::Owner& owner,const os::MassProperties& expected) {
+        const auto rid=owner.resource;auto* direct=server->body_get_direct_state(rid);if(!direct)return false;
+        const float mass=static_cast<float>(server->body_get_param(rid,PhysicsServer2D::BODY_PARAM_MASS));
+        const float inertia=static_cast<float>(server->body_get_param(rid,PhysicsServer2D::BODY_PARAM_INERTIA));
+        const Vector2 com=server->body_get_param(rid,PhysicsServer2D::BODY_PARAM_CENTER_OF_MASS);
+        const Vector2 velocity=server->body_get_state(rid,PhysicsServer2D::BODY_STATE_LINEAR_VELOCITY);
+        const double angular=server->body_get_state(rid,PhysicsServer2D::BODY_STATE_ANGULAR_VELOCITY);
+        if(!(mass>0)||!(inertia>0)||!std::isfinite(mass)||!std::isfinite(inertia)||
+            mass!=static_cast<float>(expected.mass)||inertia!=static_cast<float>(expected.inertia)||
+            com!=Vector2(expected.com_x,expected.com_y)||
+            double(velocity.x)!=owner.velocity.x||double(velocity.y)!=owner.velocity.y||angular!=owner.velocity.angular||
+            double(direct->get_inverse_mass())!=double(1.0f/mass)||
+            double(direct->get_inverse_inertia())!=double(1.0f/inertia)||direct->get_center_of_mass_local()!=com) return false;
+        if(server->body_get_shape_count(rid)!=static_cast<int>(owner.shape_count))return false;
+        for(std::size_t i=0;i<owner.shape_count;++i) {
+            const auto& rect=owner.shapes[i];const auto shape=server->body_get_shape(rid,static_cast<int>(i));
+            if(server->shape_get_type(shape)!=PhysicsServer2D::SHAPE_RECTANGLE ||
+                Vector2(server->shape_get_data(shape))!=Vector2(rect.width*.5,rect.height*.5) ||
+                server->body_get_shape_transform(rid,static_cast<int>(i))!=
+                    Transform2D(0,Vector2(rect.x+rect.width*.5,rect.y+rect.height*.5)))return false;
+        }
+        owner.mass={mass,com.x,com.y,inertia};
+        owner.transform=server->body_get_state(rid,PhysicsServer2D::BODY_STATE_TRANSFORM);
+        const Vector2 actual_com=owner.transform.xform(com);owner.world_com={actual_com.x,actual_com.y};return true;
+    };
+    std::size_t full_count=0;
+    for(std::size_t i=0;i<proof.copied_count;++i) {
+        const auto& current=proof.bodies[i];if(!current.has_body)continue;
+        const auto* shard=coordinator.registry().find(current.shard);
+        const ObjectShardM5State::NativeBoundary::Binding* binding=nullptr;
+        for(std::size_t j=0;j<boundary.binding_count;++j)
+            if(boundary.bindings[j].shard==current.shard)binding=&boundary.bindings[j];
+        if(!binding || binding->body_generation!=current.body_generation || !shard || current.geometry_pending ||
+            shard->geometry().shapes.size()>ObjectShardM5State::NativeBoundary::maximum_shapes) return false;
+        auto* node=Object::cast_to<RigidBody2D>(ObjectDB::get_instance(binding->object));
+        if(!node || node->get_rid()!=binding->resource ||
+            !bool(body(node,*shard,current.pose,false,boundary.space).get("verified",false))) return false;
+        auto& owner=boundary.owners[boundary.owner_count++];owner={};
+        owner.mask=coordinator.body_occupancy_id(current.shard);
+        if(!owner.mask)return false;
+        owner.object=binding->object;owner.resource=binding->resource;
+        owner.full_before=current.pose;owner.full_after=current.pose;
+        owner.velocity={current.pose.vx,current.pose.vy,current.pose.angular_velocity};
+        owner.shape_count=shard->geometry().shapes.size();
+        std::copy(shard->geometry().shapes.begin(),shard->geometry().shapes.end(),owner.shapes.begin());
+        if(!effective(owner,shard->geometry().mass) || bool(server->body_get_state(owner.resource,PhysicsServer2D::BODY_STATE_SLEEPING))!=current.pose.sleeping) return false;
+        ++full_count;
+    }
+    if(full_count!=boundary.binding_count) return false;
+    const auto slots=coordinator.registry().microfragments();
+    for(std::size_t slot=0;slot<slots.size();++slot) {
+        const auto& micro=slots[slot];if(!micro.active)continue;
+        if(micro.quarantined || micro.retirement_pending || boundary.owner_count==boundary.owners.size()) return false;
+        const auto& resource=state.micro_resources[slot];os::MicrofragmentInstallation actual;Dictionary observed;
+        if(!micro_body(resource.resource,micro.capture,state.space,true,actual,observed) ||
+            resource.resource.get_id()!=micro.observation.resource.resource_id ||
+            resource.destination_generation!=micro.observation.resource.destination_generation ||
+            resource.transaction!=micro.observation.transaction || actual.observation.x!=micro.observation.x ||
+            actual.observation.y!=micro.observation.y ||
+            !near(std::remainder(actual.observation.rotation-micro.observation.rotation,6.283185307179586),0.) ||
+            actual.observation.vx!=micro.observation.vx || actual.observation.vy!=micro.observation.vy ||
+            actual.observation.angular_velocity!=micro.observation.angular_velocity ||
+            actual.observation.sleeping!=micro.observation.sleeping) return false;
+        auto& owner=boundary.owners[boundary.owner_count++];owner={};
+        owner.mask=os::Coordinator::microfragment_body_id(static_cast<std::uint32_t>(slot));
+        owner.compact_slot=static_cast<std::uint32_t>(slot);owner.resource=resource.resource;
+        owner.compact_before=micro.observation;owner.compact_after=micro.observation;
+        owner.velocity={micro.observation.vx,micro.observation.vy,micro.observation.angular_velocity};
+        owner.shape_count=actual.shape_count;std::copy_n(actual.shapes.begin(),owner.shape_count,owner.shapes.begin());
+        if(!effective(owner,micro.capture.mass))return false;
+    }
+    if(!lane.set_owner_contact_resolver(this,
+        [](void* context,const m5_debris::world_v2::OwnerContactRequest& request) noexcept {
+            return static_cast<CyberNativeCellWorld*>(context)->object_shard_m5_resolve_native_contact(request);
+        },[](void* context,const m5_debris::world_v2::OwnerContactRequest& request,
+              const m5_debris::world_v2::OwnerContactDecision& decision) noexcept {
+            return static_cast<CyberNativeCellWorld*>(context)->object_shard_m5_commit_native_contact(request,decision);
+        })) return false;
+    boundary.prepared=true;return true;
+}
+
+m5_debris::world_v2::OwnerContactDecision CyberNativeCellWorld::object_shard_m5_resolve_native_contact(
+        const m5_debris::world_v2::OwnerContactRequest& request) noexcept {
+    using namespace m5_bridge;using namespace m5_debris::world_v2;
+    namespace nc=cybersand::object_shard::native_contact;
+    try {
+        if(!object_shard_m5_ || !object_shard_m5_->debris || !world_ || !shard_owner())return {};
+        auto& boundary=object_shard_m5_->native_boundary;
+        auto refuse=[&](const char* reason) {boundary.hold_reason=reason;++boundary.lifetime_holds;return OwnerContactDecision{};};
+        if(!Thread::is_main_thread() || !boundary.prepared || boundary.applied || boundary.held || boundary.pending ||
+            request.incompatible_tie || request.world!=world_->material_audition_world_id() ||
+            request.session!=boundary.session || request.completed_tick!=boundary.tick ||
+            request.completed_tick!=world_->completed_tick_index() || world_->is_tick_in_progress() ||
+            request.lane_generation!=boundary.lane_generation ||
+            world_->stored_mutation_witness(request.source.x,request.source.y)!=request.witness ||
+            world_->transient_obstacle_at(request.blocker.x,request.blocker.y)!=request.mask_id)
+            return refuse("native_contact_identity_or_tied_boundary");
+        std::size_t index=0;while(index<boundary.owner_count&&boundary.owners[index].mask!=request.mask_id)++index;
+        if(index==boundary.owner_count)return refuse("native_contact_unbound_owner");
+        auto& owner=boundary.owners[index];const auto origin=owner.transform.get_origin();
+        const os::contact::Pose before{origin.x,origin.y,owner.transform.get_rotation()};
+        const os::contact::Vec start{request.sweep_from_q.x/double(m5_debris::Q),request.sweep_from_q.y/double(m5_debris::Q)};
+        const os::contact::Vec delta{(request.sweep_to_q.x-request.sweep_from_q.x)/double(m5_debris::Q),
+            (request.sweep_to_q.y-request.sweep_from_q.y)/double(m5_debris::Q)};
+        // Relative translation preserves the physical sweep while keeping the
+        // native unit carrier fixed for the shared conservative contact helper.
+        const os::contact::Pose after{before.x-delta.x,before.y-delta.y,before.angle};
+        std::uint32_t budget=65536;
+        const auto hit=nc::sweep(before,after,{owner.mass.com_x,owner.mass.com_y},
+            std::span(owner.shapes.data(),owner.shape_count),start,budget);
+        if(!hit.valid)return refuse(hit.initial_penetration?"native_contact_initial_penetration":"native_contact_sweep_capacity");
+        if(!hit.hit){++boundary.lifetime_mask_misses;return {OwnerContactDisposition::broad_phase_only,{},{},0};}
+        const os::contact::Vec native_before{request.velocity.x*(60.0/256.0),
+            (15*request.velocity.y+request.velocity_residual)/64.0};
+        // Native placement retains the actual last clear lattice carrier.
+        // Exchange impulse at that retained centre and disclose the separate
+        // discrete placement contribution to orbital angular momentum.
+        const os::contact::Vec center{request.destination.x+.5,request.destination.y+.5};
+        const std::array<os::contact::Vec,1> velocities{{native_before}};
+        const auto response=nc::chain_response(owner.mass,owner.velocity,owner.world_com,center,hit.normal,velocities);
+        if(!response.valid)return refuse("native_contact_response_invalid");
+        const auto projected=native_before.x*hit.normal.x+native_before.y*hit.normal.y;
+        const auto amount=response.common_normal_velocity-projected;
+        const os::contact::Vec desired{native_before.x+amount*hit.normal.x,native_before.y+amount*hit.normal.y};
+        if(!os::contact::finite(desired) || std::abs(desired.x)>480.0 || std::abs(desired.y)>480.0)
+            return refuse("native_contact_unrepresentable_velocity");
+        const auto qx=std::llround(desired.x*(256.0/60.0));
+        const auto vy15=std::llround(desired.y*64.0);
+        const auto qy=std::llround(double(vy15)/15.0);
+        const auto residual=static_cast<std::int8_t>(vy15-qy*15);
+        if(qx < -m5_debris::speed_cap || qx>m5_debris::speed_cap ||
+            std::abs(vy15)>m5_debris::speed_cap*15LL || std::abs(int(residual))>7)
+            return refuse("native_contact_velocity_capacity");
+        const os::contact::Vec native_after{double(qx)*(60.0/256.0),double(15*qy+residual)/64.0};
+        const os::contact::Vec impulse{native_after.x-native_before.x,native_after.y-native_before.y};
+        const double torque=(center.x-owner.world_com.x)*impulse.y-(center.y-owner.world_com.y)*impulse.x;
+        const nc::Velocity unrounded{owner.velocity.x-impulse.x/owner.mass.mass,
+            owner.velocity.y-impulse.y/owner.mass.mass,owner.velocity.angular-torque/owner.mass.inertia};
+        const nc::Velocity actual{static_cast<float>(unrounded.x),static_cast<float>(unrounded.y),static_cast<float>(unrounded.angular)};
+        const std::array<os::contact::Vec,1> outgoing{{native_after}};
+        const auto energy=nc::energy_check(owner.mass,owner.velocity,unrounded,actual,velocities,outgoing);
+        if(!energy.admissible)return refuse("native_contact_quantized_energy");
+        if(boundary.next_receipt==UINT64_MAX || boundary.receipts.size()==boundary.receipts.capacity())
+            return refuse("native_contact_receipt_capacity");
+        ObjectShardM5State::NativeBoundary::Receipt receipt;
+        receipt.id=boundary.next_receipt++;receipt.native_serial=request.serial;receipt.mask=request.mask_id;receipt.owner=index;
+        receipt.source=request.source;receipt.destination=request.destination;
+        receipt.sweep_from_q=request.sweep_from_q;receipt.sweep_to_q=request.sweep_to_q;receipt.before_witness=request.witness;
+        receipt.normal=hit.normal;receipt.fraction=hit.fraction;receipt.fraction_lower=hit.fraction_lower;receipt.probes=hit.probes;
+        receipt.native_before=native_before;receipt.native_after=native_after;receipt.impulse=impulse;
+        receipt.body_before=owner.velocity;receipt.body_after=actual;receipt.energy=energy;receipt.angular_impulse=torque;
+        receipt.quantization_error=os::contact::magnitude(native_after.x-desired.x,native_after.y-desired.y);
+        receipt.lattice_angular_change=(request.destination.x-request.source.x)*native_before.y-
+            (request.destination.y-request.source.y)*native_before.x;
+        boundary.pending_receipt=receipt;
+        boundary.pending_decision={OwnerContactDisposition::resolve,{static_cast<int>(qx),static_cast<int>(qy)},residual,receipt.id};
+        boundary.pending=true;return boundary.pending_decision;
+    }catch(...){if(object_shard_m5_){object_shard_m5_->native_boundary.held=true;object_shard_m5_->native_boundary.hold_reason="native_contact_exception";}return {};}
+}
+
+bool CyberNativeCellWorld::object_shard_m5_commit_native_contact(
+        const m5_debris::world_v2::OwnerContactRequest& request,
+        const m5_debris::world_v2::OwnerContactDecision& decision) noexcept {
+    try {
+        if(!object_shard_m5_ || !world_ || !Thread::is_main_thread() || !mechanical_owner())return false;
+        auto& boundary=object_shard_m5_->native_boundary;
+        if(!boundary.prepared || boundary.held || boundary.applied || decision.receipt==0)return false;
+        if(decision.receipt==boundary.acknowledged_receipt)return !boundary.pending;
+        const auto& staged=boundary.pending_decision;auto& receipt=boundary.pending_receipt;
+        if(!boundary.pending || decision.receipt!=staged.receipt || decision.velocity.x!=staged.velocity.x ||
+            decision.velocity.y!=staged.velocity.y || decision.velocity_residual!=staged.velocity_residual ||
+            request.serial!=receipt.native_serial || request.source!=receipt.source || request.destination!=receipt.destination ||
+            request.witness!=receipt.before_witness || request.completed_tick!=boundary.tick ||
+            world_->completed_tick_index()!=boundary.tick || receipt.owner>=boundary.owner_count ||
+            boundary.receipts.size()==boundary.receipts.capacity() ||
+            world_->transient_obstacle_at(receipt.destination.x,receipt.destination.y))return false;
+        const auto at=receipt.destination;
+        if(world_->stored_material(at.x,at.y)!=static_cast<cybersand::Material>(request.cell.material) ||
+            world_->stored_state_a(at.x,at.y)!=request.cell.a || world_->stored_state_b(at.x,at.y)!=request.cell.b ||
+            world_->stored_temperature(at.x,at.y)!=request.cell.temperature)return false;
+        receipt.after_witness=world_->stored_mutation_witness(at.x,at.y);
+        if(!receipt.after_witness.available())return false;
+        auto& owner=boundary.owners[receipt.owner];owner.velocity=receipt.body_after;owner.changed=true;
+        boundary.receipts.push_back(receipt);boundary.acknowledged_receipt=receipt.id;
+        boundary.pending=false;++boundary.lifetime_contacts;
+        // Acknowledge retained reciprocal custody. Actual backend/native owner
+        // ACK follows after World::tick; refusal retains this complete ledger.
+        return true;
+    }catch(...){if(object_shard_m5_)object_shard_m5_->native_boundary.held=true;return false;}
+}
+
+bool CyberNativeCellWorld::object_shard_m5_apply_native_contacts() {
+    using namespace m5_bridge;
+    if(!object_shard_m5_ || !object_shard_m5_->debris)return true;
+    auto& boundary=object_shard_m5_->native_boundary;
+    if(!boundary.prepared)return true;
+    auto refuse=[&](const char* reason){boundary.held=true;boundary.hold_reason=reason;++boundary.lifetime_holds;return false;};
+    if(!Thread::is_main_thread() || !mechanical_owner() || !shard_owner() || boundary.held || boundary.pending ||
+        boundary.applied || world_->completed_tick_index()!=boundary.tick+1 || world_->is_tick_in_progress())
+        return refuse("native_contact_completion_frontier");
+    auto* server=PhysicsServer2D::get_singleton();if(!server)return refuse("native_contact_backend_missing");
+    const auto proof=shard_lab_->coordinator_->m4_owner_readback();
+    std::array<os::PoseSample,os::OwnerReadback::kBodySlots> before{},after{};
+    std::array<os::MicrofragmentObservation,os::kMicrofragmentSlots> micro_before{},micro_after{};
+    std::size_t full_count=0,micro_count=0;
+    // Validate the whole response cohort before its first velocity mutation.
+    for(std::size_t i=0;i<boundary.owner_count;++i) {
+        auto& owner=boundary.owners[i];if(!owner.changed)continue;
+        const auto rid=owner.resource;
+        if(!rid.is_valid() || server->body_get_space(rid)!=boundary.space ||
+            server->body_get_mode(rid)!=PhysicsServer2D::BODY_MODE_RIGID ||
+            Transform2D(server->body_get_state(rid,PhysicsServer2D::BODY_STATE_TRANSFORM))!=owner.transform)
+            return refuse("native_contact_resource_changed_after_commit");
+        double vx{},vy{},omega{};
+        if(owner.compact_slot==UINT32_MAX) {
+            const os::BodyView* current=nullptr;
+            for(std::size_t j=0;j<proof.copied_count;++j)if(proof.bodies[j].shard==owner.full_before.shard)current=&proof.bodies[j];
+            const auto* shard=shard_lab_->coordinator_->registry().find(owner.full_before.shard);
+            auto* node=Object::cast_to<RigidBody2D>(ObjectDB::get_instance(owner.object));
+            if(!current || current->pose!=owner.full_before || !shard || !node || node->get_rid()!=rid ||
+                !bool(body(node,*shard,owner.full_before,false,boundary.space).get("verified",false)))
+                return refuse("native_contact_full_owner_changed");
+            vx=owner.full_before.vx;vy=owner.full_before.vy;omega=owner.full_before.angular_velocity;
+        }else {
+            const auto& micro=shard_lab_->coordinator_->registry().microfragments()[owner.compact_slot];
+            os::MicrofragmentInstallation actual;Dictionary observed;
+            if(!micro.active || micro.observation!=owner.compact_before ||
+                !micro_body(rid,micro.capture,boundary.space,true,actual,observed))return refuse("native_contact_compact_owner_changed");
+            vx=owner.compact_before.vx;vy=owner.compact_before.vy;omega=owner.compact_before.angular_velocity;
+        }
+        const Vector2 velocity=server->body_get_state(rid,PhysicsServer2D::BODY_STATE_LINEAR_VELOCITY);
+        if(velocity!=Vector2(vx,vy) || double(server->body_get_state(rid,PhysicsServer2D::BODY_STATE_ANGULAR_VELOCITY))!=omega)
+            return refuse("native_contact_velocity_changed_before_exchange");
+    }
+    for(std::size_t i=0;i<boundary.owner_count;++i) {
+        auto& owner=boundary.owners[i];if(!owner.changed)continue;
+        const auto rid=owner.resource;
+        server->body_set_state(rid,PhysicsServer2D::BODY_STATE_SLEEPING,false);
+        server->body_set_state(rid,PhysicsServer2D::BODY_STATE_LINEAR_VELOCITY,Vector2(owner.velocity.x,owner.velocity.y));
+        server->body_set_state(rid,PhysicsServer2D::BODY_STATE_ANGULAR_VELOCITY,owner.velocity.angular);
+        owner.backend_applied=true;
+        const Vector2 actual=server->body_get_state(rid,PhysicsServer2D::BODY_STATE_LINEAR_VELOCITY);
+        const double angular=server->body_get_state(rid,PhysicsServer2D::BODY_STATE_ANGULAR_VELOCITY);
+        if(actual!=Vector2(owner.velocity.x,owner.velocity.y) || angular!=owner.velocity.angular ||
+            bool(server->body_get_state(rid,PhysicsServer2D::BODY_STATE_SLEEPING)) ||
+            Transform2D(server->body_get_state(rid,PhysicsServer2D::BODY_STATE_TRANSFORM))!=owner.transform)
+            return refuse("native_contact_backend_readback_partial_hold");
+        if(owner.compact_slot==UINT32_MAX) {
+            auto p=owner.full_before;p.vx=actual.x;p.vy=actual.y;p.angular_velocity=angular;p.sleeping=false;
+            before[full_count]=owner.full_before;after[full_count++]=p;owner.full_after=p;
+        }else {
+            auto p=owner.compact_before;p.vx=actual.x;p.vy=actual.y;p.angular_velocity=angular;p.sleeping=false;
+            micro_before[micro_count]=owner.compact_before;micro_after[micro_count++]=p;owner.compact_after=p;
+        }
+    }
+    if(full_count||micro_count) {
+        const auto result=shard_lab_->coordinator_->apply_native_boundary_response(
+            std::span(before.data(),full_count),std::span(after.data(),full_count),
+            std::span(micro_before.data(),micro_count),std::span(micro_after.data(),micro_count));
+        if(result.outcome!=os::Outcome::Accepted)return refuse("native_contact_owner_acknowledgement_partial_hold");
+    }
+    boundary.applied=true;boundary.applied_tick=world_->completed_tick_index();return true;
+}
+
+Dictionary CyberNativeCellWorld::object_shard_m5_native_contact_status(bool full) const {
+    using namespace m5_bridge;Dictionary result;
+    if(!object_shard_m5_)return result;
+    const auto& boundary=object_shard_m5_->native_boundary;
+    result["contract"]="cybersand.m5.native-coherent-contact.v1";
+    result["bound"]=boundary.bound;result["prepared"]=boundary.prepared;result["applied"]=boundary.applied;
+    result["held"]=boundary.held;result["pending_reciprocal_receipt"]=boundary.pending;
+    result["hold_reason"]=boundary.hold_reason?boundary.hold_reason:"";
+    result["native_tick"]=number(boundary.tick);result["applied_tick"]=number(boundary.applied_tick);
+    result["owners"]=int(boundary.owner_count);result["contacts"]=int(boundary.receipts.size());
+    result["lifetime_contacts"]=number(boundary.lifetime_contacts);result["lifetime_holds"]=number(boundary.lifetime_holds);
+    result["lifetime_mask_misses"]=number(boundary.lifetime_mask_misses);
+    result["receipt_capacity"]=int(boundary.receipts.capacity());
+    result["receipt_memory_bytes"]=number(boundary.receipts.capacity()*sizeof(ObjectShardM5State::NativeBoundary::Receipt));
+    result["fixed_state_bytes"]=number(sizeof(ObjectShardM5State::NativeBoundary));
+    result["mass_contract"]="one structural unit per native cell, matching coherent unit-square mass";
+    result["time_contract"]="one native interval; velocity-only reaction at its completed boundary";
+    if(full) {
+        Array rows;
+        for(const auto& r:boundary.receipts) {
+            Dictionary row;row["receipt"]=number(r.id);row["native_serial"]=number(r.native_serial);row["mask_id"]=int(r.mask);
+            row["source"]=values({double(r.source.x),double(r.source.y)});row["destination"]=values({double(r.destination.x),double(r.destination.y)});
+            row["normal"]=values({r.normal.x,r.normal.y});row["fraction"]=r.fraction;row["fraction_lower"]=r.fraction_lower;
+            row["sweep_probes"]=int(r.probes);row["native_before"]=values({r.native_before.x,r.native_before.y});
+            row["native_after"]=values({r.native_after.x,r.native_after.y});
+            row["body_before"]=values({r.body_before.x,r.body_before.y,r.body_before.angular});
+            row["body_after"]=values({r.body_after.x,r.body_after.y,r.body_after.angular});
+            row["native_impulse"]=values({r.impulse.x,r.impulse.y});row["angular_impulse"]=r.angular_impulse;
+            row["energy_before"]=r.energy.before;row["energy_after"]=r.energy.after;
+            row["unrounded_energy_after"]=r.energy.unrounded_after;row["backend_rounding_bound"]=r.energy.backend_rounding_bound;
+            row["energy_numerical_bound"]=r.energy.numerical_bound;row["quantization_error"]=r.quantization_error;
+            row["lattice_projection_angular_change"]=r.lattice_angular_change;
+            row["claim_write_revision_before"]=number(r.before_witness.revision);
+            row["claim_write_revision_after"]=number(r.after_witness.revision);rows.push_back(row);
+        }
+        result["receipts"]=rows;
+    }
+    return result;
+}

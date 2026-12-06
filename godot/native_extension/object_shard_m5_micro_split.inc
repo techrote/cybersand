@@ -135,7 +135,7 @@ if(operation.begins_with("micro_split_")) {
         const auto& expected=r.children[child];const auto& resource=s.micro_resources[expected.reservation.micro_slot];
         if(!r.reserved[child]||!resource.resource.is_valid()||resource.transaction!=expected.reservation.transaction||
             resource.destination_generation!=expected.reservation.generation||
-            !micro_body(resource.resource,expected.capture,s.space,installed,actual,evidence,!installed)||
+            !micro_body(resource.resource,expected.capture,s.space,installed,actual,evidence)||
             !same_pose(actual.observation,expected.proposed,!installed))return false;
         const auto observed=actual.observation;actual.reservation=expected.reservation;actual.observation=expected.proposed;
         actual.observation.resource.resource_id=resource.resource.get_id();
@@ -169,7 +169,7 @@ if(operation.begins_with("micro_split_")) {
             return refuse("micro_split_foreign_or_changed_helper_resource");
         for(const auto& existing:s.micro_resources)if(existing.resource==rid)return refuse("micro_split_duplicate_resource");
         os::MicrofragmentInstallation actual;Dictionary evidence;
-        if(!micro_body(rid,expected.capture,s.space,false,actual,evidence,true)||
+        if(!micro_body(rid,expected.capture,s.space,false,actual,evidence)||
             !same_pose(actual.observation,expected.proposed,true))return refuse("micro_split_reserved_actual_readback");
         resource={};resource.resource=rid;resource.transaction=expected.reservation.transaction;
         resource.destination_generation=expected.reservation.generation;resource.installation=evidence;
