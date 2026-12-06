@@ -135,9 +135,9 @@ The final four-plane hashes include this additional 382-cell stroke.
 
 Actual GUI actions cover the tool menu, Creative open/close, shelf controls,
 mouse drag, Undo/Redo, Water Lab open/close, profile staging, solver selection,
-native Apply, authored name input, Save/Load and Play/Pause. Material
-and radius fixture selection and seeded environment installation use retained
-controller/control APIs. This witness does not claim manual execution of every
+native Apply, authored name input, Save/Load and Play/Pause. The two pre-Lab
+material changes use the ordinary dropdown; earlier material/radius fixture
+setup and seeded environment installation use retained controller/control APIs. This witness does not claim manual execution of every
 secondary Creative field or replace the separate Strata generation UI witness.
 Before complete four-plane capture it verifies explicit refusal of hidden
 decorative selection, visibly admits the stack, reads every native cell and
@@ -175,7 +175,9 @@ substitute for the original 16k/65k/262k campaign.
 The receipt marker is `MAINLINE_FEATURE_AUTHORING `; each phase also writes
 `authoring-author.json` or `authoring-reopen.json` beneath its evidence directory.
 Require exactly one matching receipt, `completed=true`, no failures, natural
-teardown, no script errors and external natural exit zero within 480 seconds.
+teardown, no script errors and external natural exit zero within the accepted
+1,200-second graphical watchdog. This execution deadline is not a performance
+threshold.
 The author phase applies 1,024 ordinary Rectangle cells, 29 Eraser cells,
 16,384 Strata Rectangle cells, 595 Strata Taper cells, and 382 Taper cells after
 Water Lab closes; reopen applies 382 Taper cells.
@@ -256,8 +258,8 @@ Earlier witness attempts remain adverse evidence. They exposed incorrect
 embedded-window event routing and initial menu focus assumptions, an omitted
 explicit 16k planner budget, and attempted capture of deliberately solo-filtered
 planes. Each was corrected in the witness while preserving product limits,
-visibility refusals and expected behavior. No authoring production correction
-was needed for the exercised integration paths. The successful six-process run
+visibility refusals and expected behavior. That historical population required
+no authoring production correction. The successful six-process run
 uses one committed test revision; failed attempts are not combined into a PASS.
 
 Independent parent review found two limits in that historical evidence and
@@ -286,11 +288,11 @@ from the post-Lab path by bypassing its tool popup entirely.
 The next attempt at `59772a939b40be13249f5e3db5c54709606b45f0` passed
 primary readiness but stopped on the new preselected-material assertion.
 Earlier fixtures used `paint_editor.select_material`, which deliberately does
-not update `applied.material`; native policy Apply restores the authored
-selection. The focused witness now chooses its pre-Lab material through the
-ordinary dropdown and verifies both the editor and authored selection before
-opening the Lab. It still performs no selector or focus operation after Close.
-The failed attempt remains visible and contributes no completed A/D/F result.
+not update the smaller legacy `applied.material` selector. That attempt did not
+isolate whether the same reset affected actual ordinary dropdown selection.
+The witness was extended to use that real dropdown before entering Water Lab;
+it still performs no selector or focus operation after Close. The failed
+attempt remains visible and contributes no completed A/D/F result.
 
 The third attempt at `0aab76dec75978a683959810a54a7d8f35bc120e` stopped
 when its new material-popup click selected a row on release. Focused graphical
@@ -305,3 +307,64 @@ opening release. Only the material-picker mouse route changes in the fixture.
 Both actual dropdown selections remain required; the post-Lab gesture still
 begins directly on the canvas without a selector or focus action. No application
 dropdown, layout, native policy or default is changed by this correction.
+
+The fourth attempt at `1e76cb4c2694b9ba8b1b5bc43c1d4a753a01c867`
+completed both real material dropdown selections, then correctly stopped on an
+incorrect fixture assumption: native Concrete ID 31 is absent from the legacy
+`Setup.MATERIALS` selector. The native editor and ordinary picker selected 31,
+while the legacy authored selector remained 58. The fixture now records these
+two states separately and requires exact pre/post-Apply equality. This preserves
+the existing save codec and does not claim that every paint choice is serialized.
+
+The stronger workflow also exposed a product defect: acknowledged retained-cell
+settings restored the smaller authored selection, silently replacing the current
+native paint material. Specialist C's bounded correction retains a validated
+native material only when the positive pending request serial matches the
+acknowledged retained-cell install. Fresh Load and Restore continue selecting
+the authored candidate's material. The renewed A/F population exercises this
+correction through real material controls, Water Apply, then direct canvas input,
+without reopening a selector or forcing focus after the Lab closes.
+
+## Renewed primary-policy development evidence
+
+The complete seven-process renewal passed on executed source
+`5a685fb0313a761b5ba6977e857fe7ae24036329`, tree
+`b91c199b077e2332ab6c2d16044886607d1b8869`. The
+[primary-policy evidence record](authoring-primary-policy-evidence.json) retains
+all seven full receipts, the actual driver bytes, all 153 native input hashes,
+4,238 tracked-source custody, and SHA-256 ledgers for logs, framebuffers, authored
+save files and separate failed attempts. No failures are borrowed into the
+successful population. The binary is the source-equivalent cumulative native
+build identified above; GCC 14.2 remains development-only toolchain drift.
+
+| Actual execution | Author checks | Fresh reopen checks | Outcome |
+|---|---:|---:|---|
+| Ordinary primary launch | Native readiness and default-policy predicates | — | Natural exit zero |
+| Scalar | 1,440 | 469 | Both natural exit zero |
+| Native-single | 1,440 | 469 | Both natural exit zero |
+| Native-burst | 1,440 | 469 | Both natural exit zero |
+
+The six authoring processes total **5,727 checks**. All three arms produced the
+same complete four-plane native hashes and identical authored save bytes,
+SHA-256 `0f436fba38b7c587391cf24b47e451575371a8bae9025f147481ffd7ebf584fb`.
+The actual primary policy hash was
+`d3cda6483243ba39748691e18d866a120afb5a12345a80cedbbc7b898edb790d`;
+explicit admitted cached-variant application changed it to
+`d3ccb7293f58faf09778297c4bae7d2f2203bb802c1ac633b687c011e7445b89`.
+Each fresh process first verified the primary baseline, then restored the
+changed envelope/hash, radius 2 and normalization exactly. Each continued
+382-cell Taper authoring, Undo/Redo and actual native progression from tick 0
+to tick 4. All decorative owners retired before natural application exit.
+
+The retained selection was tool 8, native editor/picker material 31 and radius
+4; the distinct legacy authored material stayed 58. The first post-Lab input
+reached the canvas directly in every arm, with no selector or focus repair, and
+produced the full visible 382-cell stroke. The actual 1920×1080 framebuffer was
+inspected alongside authoritative native readback and completion receipts.
+Thirty-six before/after framebuffer captures are retained across the six cases.
+
+This scoped result renews A/D/F and actual primary-launch coverage. It does not
+replace the parent's complete ten-process population, original donor campaigns,
+final pinned Linux/Windows qualification, independent portable extraction or
+physical owner evaluation. Recorded llvmpipe durations are functional execution
+observations, not matched performance or owner-GPU measurements.
