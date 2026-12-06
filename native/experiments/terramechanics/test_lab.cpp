@@ -607,7 +607,7 @@ void bearing_redistribution_equalizes_inside_loaded_station() {
         result.bearing_redistribution_moves<<' '<<filled<<'\n';
 }
 
-void loaded_flank_relief_moves_actual_crest_into_rut() {
+void loaded_flank_relief_moves_actual_crest_into_rut(bool shear_case=false) {
     terrain::LabConfig cfg;
     cfg.pressure_consolidation=true;cfg.gravity_bounded_berms=true;
     cfg.bearing_redistribution=true;
@@ -626,7 +626,9 @@ void loaded_flank_relief_moves_actual_crest_into_rut() {
     world.configure_transient_obstacles(cfg.prepared_region);
     for (int x=142;x<153;++x) for (int y=46;y<=55;++y)
         require(world.set_transient_obstacle(x,y,1),"overhead chassis occupancy remains");
-    c.normal_load=7000;
+    c.normal_load=shear_case ? 1000 : 7000;
+    c.slip_q8=shear_case ? 2048 : 0;
+    c.velocity_q8=shear_case ? 128 : 0;
     const terrain::TransportFootprint footprint{142,152};
     std::uint32_t relieved=0;
     for (int turn=0;turn<8;++turn) {
@@ -639,6 +641,8 @@ void loaded_flank_relief_moves_actual_crest_into_rut() {
             const auto& move=receipt.moves[i];
             if (move.sx==149 && move.sy<=60 && move.dx==145 && move.dy>=64) ++relieved;
         }
+        if (shear_case) require(receipt.pressure_moves==0,
+            "signed shear-only work cannot invent pressure displacement");
         if (relieved) break;
     }
     require(relieved>0,"actual berm crest is the source, not buried support proxy");
@@ -648,7 +652,7 @@ void loaded_flank_relief_moves_actual_crest_into_rut() {
         "rut backfilled at actual destination");
     require(census(world,cfg.prepared_region)==inventory,
         "complete native tuple and volume conservation");
-    std::cout<<"LOADED_FLANK_RELIEF_NATIVE "<<relieved<<' '
+    std::cout<<(shear_case?"LOADED_SHEAR_FLANK_RELIEF_NATIVE ":"LOADED_FLANK_RELIEF_NATIVE ")<<relieved<<' '
         <<(world.stored_material(149,60)==Material::Empty)<<' '
         <<(world.stored_material(145,64)==Material::PackedEarth)<<'\n';
 }
@@ -1628,7 +1632,8 @@ int main() {
         group("gravity-bounded berm relocation", gravity_bounded_berms_conserve_and_spread);
         group("whole footprint bearing redistribution", bearing_redistribution_fills_existing_ruts);
         group("intra-station full-footprint redistribution", bearing_redistribution_equalizes_inside_loaded_station);
-        group("loaded flank crest relief under hull", loaded_flank_relief_moves_actual_crest_into_rut);
+        group("loaded pressure flank relief under hull", []{loaded_flank_relief_moves_actual_crest_into_rut(false);});
+        group("loaded shear flank relief under hull", []{loaded_flank_relief_moves_actual_crest_into_rut(true);});
         group("repeated full-footprint sweep", bearing_repeated_sweep);
         group("stationary load and 1000-step spinning bound", stationary_load_settles_and_spin_stays_local);
         group("matched native slip causality control", slip_causally_changes_native_geometry);

@@ -502,11 +502,12 @@ Response TerrainLab::apply(const Contact& c, StepBudget limit, PressureFrame* fr
             bool flank_relief=false;
             std::int64_t relief_source_x=0,relief_source_y=0;
             // V4: a loaded footprint straddles a real rut and an elevated
-            // flank crest. Spend existing pressure work on conservative
+            // flank crest. Spend existing pressure OR signed shear work on conservative
             // downhill repose relief rather than generating another crest.
             // Occupancy, tuple conservation and both finite budgets remain
             // authoritative: no force, lift, storage or extra work credit.
-            if (!shear && s.pressure_requests && config_.bearing_redistribution &&
+            if ((shear ? s.shear_requests != 0 : s.pressure_requests != 0) &&
+                config_.bearing_redistribution &&
                 footprint && footprint->left<=c.left && footprint->right>=right &&
                 footprint->right-footprint->left<128 &&
                 y>s.history->soil.reference_y) {
@@ -518,7 +519,8 @@ Response TerrainLab::apply(const Contact& c, StepBudget limit, PressureFrame* fr
                         if (k<0 || k>=static_cast<std::int64_t>(count)) continue;
                         const auto& crest=samples[static_cast<std::size_t>(k)];
                         if (crest.blocked || crest.moved || crest.surface.material!=s.surface.material ||
-                            crest.surface.terrain!=s.surface.terrain) continue;
+                            crest.surface.terrain!=s.surface.terrain ||
+                            (shear && (crest.surface.x>s.surface.x?-1:1)!=direction)) continue;
                         // Normal short station scans can start inside a high
                         // berm. Walk upward through the known same native soil
                         // until its real top, never through air or body masks.
