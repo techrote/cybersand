@@ -13,6 +13,7 @@ import platform
 import re
 import subprocess
 import sys
+import tempfile
 import time
 import zipfile
 
@@ -183,7 +184,9 @@ def prepare_godot(archive: Path) -> tuple[Path, dict]:
     # JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE job. Killing it at the shared runner's
     # per-case timeout therefore also terminates its engine process tree.
     binary = directory / "Godot_v4.7-stable_win64_console.exe"
-    version = subprocess.check_output([str(binary), "--version"], text=True, timeout=metadata_remaining()).strip()
+    with tempfile.TemporaryDirectory(prefix="cybersand-windows-version-") as profile:
+        version = subprocess.check_output([str(binary), "--version"], text=True,
+            env=runner.isolated_engine_environment(Path(profile)), timeout=metadata_remaining()).strip()
     if version != GODOT_VERSION:
         raise RuntimeError("Windows Godot version mismatch: " + version)
     return binary, {

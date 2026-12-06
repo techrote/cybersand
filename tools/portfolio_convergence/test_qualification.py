@@ -32,6 +32,14 @@ def document():
 
 
 class PlanAndReadback(unittest.TestCase):
+    def test_complete_original_palette_population_is_required(self):
+        case = worker("test_palette_shader_compile_bounds")
+        record = {"assertions": 31, "failures": 0}
+        self.assertEqual(subject.completion(case, "PALETTE_COMPILE_BOUNDS_RESULT " + json.dumps(record), "a" * 40), record)
+        for count in (1, 30, 32):
+            with self.subTest(count=count), self.assertRaisesRegex(ValueError, "Incomplete original assertion"):
+                subject.completion(case, "PALETTE_COMPILE_BOUNDS_RESULT " + json.dumps({**record, "assertions": count}), "a" * 40)
+
     def test_manifest_preserves_flags_watchdogs_default_and_opt_in(self):
         discovered = [worker(), worker("test_window_placement")]
         plan = subject.select_plan(discovered, document())
@@ -53,11 +61,21 @@ class PlanAndReadback(unittest.TestCase):
             elif change == "disable-display": bad["cases"][0]["graphical"] = False
             with self.subTest(change=change), self.assertRaises(ValueError):
                 subject.select_plan(actual, bad)
+        pixel = subject.runner.Case("test_material_primitive_render",
+            ("--script", "res://tests/test_material_primitive_render.gd"), 1200, 15, True)
+        displayed = document()
+        displayed["cases"].append({"case": pixel.name, "label": "material-pixels", "extra_user_args": []})
+        with mock.patch.object(subject.sys, "platform", "win32"):
+            selected = subject.select_plan([*discovered, pixel], displayed)[-1][1]
+            command = subject.runner.case_command("godot", selected, "win32")
+        self.assertEqual(selected.timeout, pixel.timeout)
+        self.assertNotIn("--headless", command)
+        self.assertEqual(command[command.index("--rendering-driver") + 1], "opengl3_angle")
 
     def test_matching_default_and_enabled_receipts_are_distinct(self):
         for enabled in (False, True):
             case = replace(worker(), flags=(*worker().flags, "--", *subject.OPT_IN)) if enabled else worker()
-            record = {"checks": 72, "failures": [], "startup_wet": enabled, "startup_mask": 15 if enabled else 0,
+            record = {"checks": 74, "failures": [], "startup_wet": enabled, "startup_mask": 15 if enabled else 0,
                       "startup_profiles": enabled, "workers": 2}
             text = "MATERIAL_PRIMITIVES_WORKER_RESULT " + json.dumps(record) + "\n"
             self.assertEqual(subject.completion(case, text, "a" * 40), record)
@@ -70,7 +88,7 @@ class PlanAndReadback(unittest.TestCase):
             with self.assertRaises(ValueError):
                 subject.completion(case, text + text, "a" * 40)
             with self.assertRaises(ValueError):
-                subject.completion(case, text.replace('"checks": 72', '"checks": 72, "checks": 72'), "a" * 40)
+                subject.completion(case, text.replace('"checks": 74', '"checks": 74, "checks": 74'), "a" * 40)
 
 
 class RepositoryControls(unittest.TestCase):
@@ -156,7 +174,7 @@ elif name=="test_material_primitives_worker":
     enabled="--sand-wetting" in sys.argv
     if not enabled:
         print("ERROR: deliberate earlier application failure");sys.exit(1)
-    print("MATERIAL_PRIMITIVES_WORKER_RESULT "+json.dumps({"checks":72,"failures":[],"startup_wet":True,"startup_mask":15,"startup_profiles":True,"workers":2}))
+    print("MATERIAL_PRIMITIVES_WORKER_RESULT "+json.dumps({"checks":74,"failures":[],"startup_wet":True,"startup_mask":15,"startup_profiles":True,"workers":2}))
 ''')
         native_file, rapier_file = self.outer / "native.so", self.outer / "rapier.so"
         native_file.write_bytes(b"synthetic native")

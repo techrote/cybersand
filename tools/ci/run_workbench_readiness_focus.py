@@ -30,6 +30,11 @@ SUCCESSOR_BRANCHES = {
 def build_plan(branch, tracing):
     # The cumulative candidate keeps all six original runs. Lifecycle is an
     # additional witness, never a replacement for either repeated fixture.
+    historical = {"research/workbench-request-readiness-baseline-001",
+                  "research/workbench-request-readiness-causal-closure-001",
+                  "research/windows-application-reliability-003"}
+    if branch not in SUCCESSOR_BRANCHES | historical:
+        raise ValueError("Unregistered readiness source branch; refusing to omit lifecycle silently")
     plan = []
     for repeat in range(1, 4):
         kinds = ["session", "paint"]
@@ -74,6 +79,16 @@ def candidate_native(manifest, custody_path, source):
     return {"native": native_record, "rapier": rapier_record, "complete_native_inputs": verified,
             "accepted_runtime_publication": False}
 
+
+def runtime_inputs(engine, manifest=None, custody_path=None, platform=sys.platform):
+    # source_inputs deliberately excludes materialized bin directories. Bind the
+    # console wrapper, actual engine, both libraries and external build evidence
+    # around the entire seven-run cohort, including its final paint/lifecycle.
+    paths = {Path(path) for path in sessions.engine_files(engine, platform)}
+    paths.update(sessions.regressions.runtime_paths())
+    paths.update(path for path in (manifest, custody_path) if path is not None)
+    return {str(path.resolve()): c.digest(path) for path in sorted(paths)}
+
 def write(path, record):
     path.write_text(json.dumps(record, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
@@ -101,9 +116,11 @@ def main():
     plan, successor = build_plan(branch, tracing)
     runtime = candidate_native(a.native_build, a.native_custody, a.expected_source) or c.runtime(ROOT)
     inputs = sessions.source_inputs()
+    runtime_before = runtime_inputs(a.engine, a.native_build, a.native_custody)
     report = {**identity, "trace_enabled": tracing, "startup_trace_enabled": successor, "runtime": runtime,
               "parent": binding, "plan": plan,
               "source_inputs_before": inputs, "complete": False, "disposition": "Draft/HOLD",
+              "runtime_inputs_before": runtime_before,
               "scope": "focused; separate hosted runner allocations, not full qualification"}
     dest = a.output / "focus.json"
     write(dest, report)
@@ -136,7 +153,9 @@ def main():
                 row["original_status"] = document.get("status")
                 row["completed"] = document.get("completed")
                 verifier.verify_campaign(folder, source_commit=identity["source_commit"],
-                    source_tree=identity["source_tree"], platform=sys.platform, graphical=True)
+                    source_tree=identity["source_tree"], platform=sys.platform, graphical=True,
+                    expected_cases=("test_workbench_engine_lab_session_native",))
+                row["verified_case_scope"] = ["test_workbench_engine_lab_session_native"]
                 row["parent_verified"] = True
                 row["status"] = "passed" if (process.returncode == 0 and document.get("completed")
                     and document.get("status") == "passed") else "failed"
@@ -209,10 +228,20 @@ def main():
             if kind == "paint" and "paint" not in row:
                 stopped = True
         write(dest, report)
-    report["source_inputs_after"] = sessions.source_inputs()
-    report["inputs_unchanged"] = report["source_inputs_after"] == inputs
+    report["inputs_unchanged"] = False
+    report["runtime_unchanged"] = False
+    try:
+        report["source_inputs_after"] = sessions.source_inputs()
+        report["inputs_unchanged"] = report["source_inputs_after"] == inputs
+    except (OSError, ValueError) as error:
+        report["source_custody_error"] = str(error)
+    try:
+        report["runtime_inputs_after"] = runtime_inputs(a.engine, a.native_build, a.native_custody)
+        report["runtime_unchanged"] = report["runtime_inputs_after"] == runtime_before
+    except (OSError, ValueError) as error:
+        report["runtime_custody_error"] = str(error)
     report["complete"] = all(row["status"] != "not_executed" for row in plan)
-    report["status"] = "passed" if (report["inputs_unchanged"] and report["complete"]
+    report["status"] = "passed" if (report["inputs_unchanged"] and report["runtime_unchanged"] and report["complete"]
         and all(row["status"] == "passed" for row in plan)) else "failed"
     write(dest, report)
     return 0 if report["status"] == "passed" else 1
