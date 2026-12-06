@@ -1,0 +1,732 @@
+{
+  "schema": "cybersand.megaflora008.independent-original-residency-review.v1",
+  "status": "passed",
+  "source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+  "source_tree": "8337bea4497d4e1b6f85be2099172ed579f6219b",
+  "apparatus_commit": "6beaa2f9245773607ae8abea9f7973a5f7e941de",
+  "run_id": 47629145617,
+  "run_attempt": 1,
+  "artifact_id": 15979690590,
+  "archive_sha256": "2905f28bf017bed67637f147349073e5d6f40bdfde993ab7ccf8c326e4988af0",
+  "archive_bytes": 3069637,
+  "world_lifetimes": 112,
+  "actual_processes": 8,
+  "all_source_binary_command_log_and_inventory_custody_verified": true,
+  "cohorts": {
+    "sparse": {
+      "all_physical_hashes_equal": true,
+      "rss": {
+        "ordinary-resident": {
+          "median_process_rss_bytes": {
+            "control": 168833024.0,
+            "candidate": 160485376.0
+          },
+          "control_minus_candidate_rss_bytes": 8347648.0
+        },
+        "botanical-resident": {
+          "median_process_rss_bytes": {
+            "control": 168841216.0,
+            "candidate": 160485376.0
+          },
+          "control_minus_candidate_rss_bytes": 8355840.0
+        }
+      }
+    },
+    "full": {
+      "all_physical_hashes_equal": true,
+      "rss": {
+        "ordinary-resident": {
+          "median_process_rss_bytes": {
+            "control": 169103360.0,
+            "candidate": 160833536.0
+          },
+          "control_minus_candidate_rss_bytes": 8269824.0
+        },
+        "botanical-resident": {
+          "median_process_rss_bytes": {
+            "control": 169107456.0,
+            "candidate": 161779712.0
+          },
+          "control_minus_candidate_rss_bytes": 7327744.0
+        }
+      }
+    }
+  },
+  "retirement_observations": [
+    {
+      "process": "sparse-01-control",
+      "generation": 1,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "sparse-01-control",
+      "generation": 2,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "sparse-01-control",
+      "generation": 3,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "sparse-01-control",
+      "generation": 4,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "sparse-01-control",
+      "generation": 5,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "sparse-01-control",
+      "generation": 6,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "sparse-01-control",
+      "generation": 7,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "sparse-01-control",
+      "generation": 8,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "sparse-01-control",
+      "generation": 9,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "sparse-01-control",
+      "generation": 10,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "sparse-01-control",
+      "generation": 11,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "sparse-01-control",
+      "generation": 12,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "sparse-02-candidate",
+      "generation": 1,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "sparse-02-candidate",
+      "generation": 2,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "sparse-02-candidate",
+      "generation": 3,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "sparse-02-candidate",
+      "generation": 4,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "sparse-02-candidate",
+      "generation": 5,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "sparse-02-candidate",
+      "generation": 6,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "sparse-02-candidate",
+      "generation": 7,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "sparse-02-candidate",
+      "generation": 8,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "sparse-02-candidate",
+      "generation": 9,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "sparse-02-candidate",
+      "generation": 10,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "sparse-02-candidate",
+      "generation": 11,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "sparse-02-candidate",
+      "generation": 12,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "sparse-03-candidate",
+      "generation": 1,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "sparse-03-candidate",
+      "generation": 2,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "sparse-03-candidate",
+      "generation": 3,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "sparse-03-candidate",
+      "generation": 4,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "sparse-03-candidate",
+      "generation": 5,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "sparse-03-candidate",
+      "generation": 6,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "sparse-03-candidate",
+      "generation": 7,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "sparse-03-candidate",
+      "generation": 8,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "sparse-03-candidate",
+      "generation": 9,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "sparse-03-candidate",
+      "generation": 10,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "sparse-03-candidate",
+      "generation": 11,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "sparse-03-candidate",
+      "generation": 12,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "sparse-04-control",
+      "generation": 1,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "sparse-04-control",
+      "generation": 2,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "sparse-04-control",
+      "generation": 3,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "sparse-04-control",
+      "generation": 4,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "sparse-04-control",
+      "generation": 5,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "sparse-04-control",
+      "generation": 6,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "sparse-04-control",
+      "generation": 7,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "sparse-04-control",
+      "generation": 8,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "sparse-04-control",
+      "generation": 9,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "sparse-04-control",
+      "generation": 10,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "sparse-04-control",
+      "generation": 11,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "sparse-04-control",
+      "generation": 12,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-01-control",
+      "generation": 1,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-01-control",
+      "generation": 2,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-01-control",
+      "generation": 3,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-01-control",
+      "generation": 4,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-01-control",
+      "generation": 5,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-01-control",
+      "generation": 6,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-01-control",
+      "generation": 7,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-01-control",
+      "generation": 8,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-01-control",
+      "generation": 9,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-01-control",
+      "generation": 10,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-01-control",
+      "generation": 11,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-01-control",
+      "generation": 12,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-01-control",
+      "generation": 13,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-01-control",
+      "generation": 14,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-01-control",
+      "generation": 15,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-01-control",
+      "generation": 16,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-02-candidate",
+      "generation": 1,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-02-candidate",
+      "generation": 2,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-02-candidate",
+      "generation": 3,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-02-candidate",
+      "generation": 4,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-02-candidate",
+      "generation": 5,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-02-candidate",
+      "generation": 6,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-02-candidate",
+      "generation": 7,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-02-candidate",
+      "generation": 8,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-02-candidate",
+      "generation": 9,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-02-candidate",
+      "generation": 10,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-02-candidate",
+      "generation": 11,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-02-candidate",
+      "generation": 12,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-02-candidate",
+      "generation": 13,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-02-candidate",
+      "generation": 14,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-02-candidate",
+      "generation": 15,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-02-candidate",
+      "generation": 16,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-03-candidate",
+      "generation": 1,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-03-candidate",
+      "generation": 2,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-03-candidate",
+      "generation": 3,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-03-candidate",
+      "generation": 4,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-03-candidate",
+      "generation": 5,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-03-candidate",
+      "generation": 6,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-03-candidate",
+      "generation": 7,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-03-candidate",
+      "generation": 8,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-03-candidate",
+      "generation": 9,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-03-candidate",
+      "generation": 10,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-03-candidate",
+      "generation": 11,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-03-candidate",
+      "generation": 12,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-03-candidate",
+      "generation": 13,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-03-candidate",
+      "generation": 14,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-03-candidate",
+      "generation": 15,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-03-candidate",
+      "generation": 16,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-04-control",
+      "generation": 1,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-04-control",
+      "generation": 2,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-04-control",
+      "generation": 3,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-04-control",
+      "generation": 4,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-04-control",
+      "generation": 5,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-04-control",
+      "generation": 6,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-04-control",
+      "generation": 7,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-04-control",
+      "generation": 8,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-04-control",
+      "generation": 9,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-04-control",
+      "generation": 10,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-04-control",
+      "generation": 11,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-04-control",
+      "generation": 12,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-04-control",
+      "generation": 13,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-04-control",
+      "generation": 14,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-04-control",
+      "generation": 15,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    },
+    {
+      "process": "full-04-control",
+      "generation": 16,
+      "process_threads": 1,
+      "malloc_mapped_bytes": 0
+    }
+  ],
+  "historical_immediate_sample_failures_erased": false,
+  "native_execution_repeated_by_reader": false,
+  "physical_owner_acceptance": false
+}

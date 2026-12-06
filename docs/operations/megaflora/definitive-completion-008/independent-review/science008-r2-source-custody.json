@@ -1,0 +1,204 @@
+{
+  "schema": "cybersand.megaflora008.final-source-science-custody.v1",
+  "status": "passed",
+  "source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+  "run_id": 47628568126,
+  "run_attempt": 1,
+  "counts": {
+    "semantic_tick_rows": 132504,
+    "authoritative_snapshot_pairs": 160,
+    "seed_recipe_pairs": 8,
+    "biological_snapshot_pairs": 100,
+    "maturity_observation_pairs": 1024,
+    "sealed_members_per_platform": 216
+  },
+  "archives": [
+    {
+      "run_id": 47628568126,
+      "run_attempt": 1,
+      "artifact_id": 15979676531,
+      "archive_sha256": "d20ec0700597b8e4e2a7cc256f432601b780d152bf543cb74fa262bc17ccbdbd",
+      "archive_bytes": 40214984,
+      "all_original_sources_binaries_logs_and_raw_observations_rehashed": true,
+      "native_execution_repeated": false
+    },
+    {
+      "run_id": 47628568126,
+      "run_attempt": 1,
+      "artifact_id": 15979149213,
+      "archive_sha256": "6bdc29bdb1d04925fee6e4f3534a89188bbc7d6d278de9a7509cc86b08e6e7dd",
+      "archive_bytes": 42804785,
+      "all_original_sources_binaries_logs_and_raw_observations_rehashed": true,
+      "native_execution_repeated": false
+    }
+  ],
+  "independent_review_inputs": [
+    {
+      "path": "docs/operations/megaflora/definitive-completion-008/independent-review/science-linux008-r2-independent-review.json",
+      "sha256": "b7de028ad80bfd041d643e4e4d7e3f3bf509db88afdeb1ab58225058461fef5c"
+    },
+    {
+      "path": "docs/operations/megaflora/definitive-completion-008/independent-review/science-windows008-r2-independent-review.json",
+      "sha256": "37ec4f58dd21b2f245fed1059accc49261642d623f73a6228f5e8f4809bb1b12"
+    },
+    {
+      "path": "docs/operations/megaflora/definitive-completion-008/independent-review/science-cross-platform008-r2-finalsource.json",
+      "sha256": "fdb2dc7f8ea5d5f6519e6ce8514f048c6fd09a48ee5a08066e2dfe8742e0d96e"
+    }
+  ],
+  "selected_candidate_scientific_observations": [
+    {
+      "platform": "linux",
+      "protocol": "fixed-time-disturbance",
+      "completed_ticks": 16384,
+      "cut_before_tick": 8192,
+      "qualifying_start_tick": 0,
+      "post_damage_updates": 8193,
+      "removed_flora_cells": 2670,
+      "erased_sites_occupied_at_end": 2006,
+      "qualifying_literal_updates": 0,
+      "maturity_stored_tuple_equality": null,
+      "final_flora": 58246,
+      "resource_observations": {
+        "before_cut": {
+          "botanical_credit": 1351286,
+          "soil_credit_potential": 2678272,
+          "donor_credit_potential": 0,
+          "total_credited_potential": 4029558
+        },
+        "immediately_after_cut": {
+          "botanical_credit": 1340386,
+          "soil_credit_potential": 2678272,
+          "donor_credit_potential": 0,
+          "total_credited_potential": 4018658
+        },
+        "endpoint": {
+          "botanical_credit": 1215226,
+          "soil_credit_potential": 2678272,
+          "donor_credit_potential": 0,
+          "total_credited_potential": 3893498
+        },
+        "exact_cut_botanical_credit_removed": 10900,
+        "recovery_total_credited_potential_change": -125160,
+        "kernel_birth_debit_ledger_available": false
+      }
+    },
+    {
+      "platform": "linux",
+      "protocol": "matched-post-damage",
+      "completed_ticks": 16742,
+      "cut_before_tick": 8550,
+      "qualifying_start_tick": 8294,
+      "post_damage_updates": 8193,
+      "removed_flora_cells": 2670,
+      "erased_sites_occupied_at_end": 2010,
+      "qualifying_literal_updates": 256,
+      "maturity_stored_tuple_equality": true,
+      "final_flora": 58255,
+      "resource_observations": {
+        "before_cut": {
+          "botanical_credit": 1351259,
+          "soil_credit_potential": 2678272,
+          "donor_credit_potential": 0,
+          "total_credited_potential": 4029531
+        },
+        "immediately_after_cut": {
+          "botanical_credit": 1340359,
+          "soil_credit_potential": 2678272,
+          "donor_credit_potential": 0,
+          "total_credited_potential": 4018631
+        },
+        "endpoint": {
+          "botanical_credit": 1215217,
+          "soil_credit_potential": 2678272,
+          "donor_credit_potential": 0,
+          "total_credited_potential": 3893489
+        },
+        "exact_cut_botanical_credit_removed": 10900,
+        "recovery_total_credited_potential_change": -125142,
+        "kernel_birth_debit_ledger_available": false
+      }
+    },
+    {
+      "platform": "windows",
+      "protocol": "fixed-time-disturbance",
+      "completed_ticks": 16384,
+      "cut_before_tick": 8192,
+      "qualifying_start_tick": 0,
+      "post_damage_updates": 8193,
+      "removed_flora_cells": 2670,
+      "erased_sites_occupied_at_end": 2006,
+      "qualifying_literal_updates": 0,
+      "maturity_stored_tuple_equality": null,
+      "final_flora": 58246,
+      "resource_observations": {
+        "before_cut": {
+          "botanical_credit": 1351286,
+          "soil_credit_potential": 2678272,
+          "donor_credit_potential": 0,
+          "total_credited_potential": 4029558
+        },
+        "immediately_after_cut": {
+          "botanical_credit": 1340386,
+          "soil_credit_potential": 2678272,
+          "donor_credit_potential": 0,
+          "total_credited_potential": 4018658
+        },
+        "endpoint": {
+          "botanical_credit": 1215226,
+          "soil_credit_potential": 2678272,
+          "donor_credit_potential": 0,
+          "total_credited_potential": 3893498
+        },
+        "exact_cut_botanical_credit_removed": 10900,
+        "recovery_total_credited_potential_change": -125160,
+        "kernel_birth_debit_ledger_available": false
+      }
+    },
+    {
+      "platform": "windows",
+      "protocol": "matched-post-damage",
+      "completed_ticks": 16742,
+      "cut_before_tick": 8550,
+      "qualifying_start_tick": 8294,
+      "post_damage_updates": 8193,
+      "removed_flora_cells": 2670,
+      "erased_sites_occupied_at_end": 2010,
+      "qualifying_literal_updates": 256,
+      "maturity_stored_tuple_equality": true,
+      "final_flora": 58255,
+      "resource_observations": {
+        "before_cut": {
+          "botanical_credit": 1351259,
+          "soil_credit_potential": 2678272,
+          "donor_credit_potential": 0,
+          "total_credited_potential": 4029531
+        },
+        "immediately_after_cut": {
+          "botanical_credit": 1340359,
+          "soil_credit_potential": 2678272,
+          "donor_credit_potential": 0,
+          "total_credited_potential": 4018631
+        },
+        "endpoint": {
+          "botanical_credit": 1215217,
+          "soil_credit_potential": 2678272,
+          "donor_credit_potential": 0,
+          "total_credited_potential": 3893489
+        },
+        "exact_cut_botanical_credit_removed": 10900,
+        "recovery_total_credited_potential_change": -125142,
+        "kernel_birth_debit_ledger_available": false
+      }
+    }
+  ],
+  "historical_fixed_time_refusals_per_platform": 4,
+  "current_owner_section4_prospective_scientific_contract_authority": true,
+  "original_fixed_time_failures_relabelled": false,
+  "fixed_delayed_predecessor_cost_supplement_substituted_for_protocol_b": false,
+  "complete_kernel_birth_debit_event_ledger_claimed": false,
+  "continuous_organism_lineage_claimed": false,
+  "performance_admission_claimed": false,
+  "graphical_admission_claimed": false,
+  "physical_owner_acceptance": false
+}

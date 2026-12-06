@@ -1,0 +1,221 @@
+[
+  {
+    "evidence": [
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/delivery-review/r2-windows-runtime-custody.json",
+        "sha256": "637c740f3e48280a21116a66575255f04342f1cca72e1f0762343a3d097ec2a0"
+      },
+      {
+        "artifact_id": 15978434952,
+        "run_attempt": 1,
+        "run_id": 47628568126,
+        "sha256": "f1521c6c6d0f1bd05ab48566654b21dc895ce6df505c3a80a230c3e540576cf7",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15978434952"
+      }
+    ],
+    "executed_source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+    "id": "windows-build",
+    "independent_complete_input_review": true,
+    "reason": "Actual pinned Windows build independently authenticated against all2990 execution and132 native inputs, exact source/tree/run/attempt, DLL and toolchain bytes. Build custody grants no graphical pass.",
+    "status": "passed"
+  },
+  {
+    "evidence": [
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/delivery-review/r2-linux-runtime-custody.json",
+        "sha256": "d21560aa8d64c72611718959325a38db6d153f8bae352cfd477fc2a7ddcbbf04"
+      },
+      {
+        "artifact_id": 15979570878,
+        "run_attempt": 1,
+        "run_id": 47628568126,
+        "sha256": "6006628b601cdf1a7edd7a346ae651735dd91afc823ebaae2300ac622b38a659",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15979570878"
+      }
+    ],
+    "executed_source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+    "id": "linux-build",
+    "independent_complete_input_review": true,
+    "reason": "Actual source-built Linux runtime independently authenticated against all2990 execution and132 native inputs, exact source/tree/run/attempt, SO and toolchain bytes. Build custody grants no graphical pass.",
+    "status": "passed"
+  },
+  {
+    "evidence": [],
+    "id": "linux-application",
+    "reason": "Exact R2 actual execution or independent complete reduction is pending; no queued/running job or prior-source pass is transferred.",
+    "status": "incomplete"
+  },
+  {
+    "evidence": [],
+    "id": "windows-application",
+    "reason": "Exact R2 actual execution or independent complete reduction is pending; no queued/running job or prior-source pass is transferred.",
+    "status": "incomplete"
+  },
+  {
+    "evidence": [
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/delivery-review/r2-linux-legacy-application-review.json",
+        "sha256": "7ee8f5dec66796ec5b13906b2685b702d433a6b19d7be3bfceee589fbfca30ea"
+      },
+      {
+        "artifact_id": 15980840478,
+        "run_attempt": 1,
+        "run_id": 47628568126,
+        "sha256": "e7aecf59c34bb6c8b572a81d6f858874d709e4720271631b89d57f3a361b29c4",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15980840478"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/delivery-review/r2-linux-runtime-custody.json",
+        "sha256": "d21560aa8d64c72611718959325a38db6d153f8bae352cfd477fc2a7ddcbbf04"
+      },
+      {
+        "artifact_id": 15979570878,
+        "run_attempt": 1,
+        "run_id": 47628568126,
+        "sha256": "6006628b601cdf1a7edd7a346ae651735dd91afc823ebaae2300ac622b38a659",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15979570878"
+      }
+    ],
+    "executed_source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+    "id": "linux-legacy-application",
+    "independent_complete_input_review": true,
+    "reason": "Independently downloaded exact R2 Linux original ten displayed landscapes,20 original before/after PNGs,1084 true assertions,all31 adapter seed-growth endpoints and authored reopening; unchanged original validators and deadlines pass. This is source application evidence, not extracted archive execution.",
+    "status": "passed"
+  },
+  {
+    "evidence": [
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/delivery-review/r2-windows-legacy-application-review.json",
+        "sha256": "f53ae7187dfd13fb32f55894116156c5b647ec936ff6eedc62617010c5fef978"
+      },
+      {
+        "artifact_id": 15980325237,
+        "run_attempt": 1,
+        "run_id": 47628568126,
+        "sha256": "91bb0e9b95571bfb2774b0eb5dcf4255ac8f47e3564cf5e750881e34e3f50861",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15980325237"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/delivery-review/r2-windows-runtime-custody.json",
+        "sha256": "637c740f3e48280a21116a66575255f04342f1cca72e1f0762343a3d097ec2a0"
+      },
+      {
+        "artifact_id": 15978434952,
+        "run_attempt": 1,
+        "run_id": 47628568126,
+        "sha256": "f1521c6c6d0f1bd05ab48566654b21dc895ce6df505c3a80a230c3e540576cf7",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15978434952"
+      }
+    ],
+    "executed_source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+    "id": "windows-legacy-application",
+    "independent_complete_input_review": true,
+    "reason": "Independently downloaded exact R2 Windows original ten displayed landscapes,20 original before/after PNGs,1084 true assertions,all31 adapter seed-growth endpoints and authored reopening; unchanged original validators and deadlines pass. This is source application evidence, not extracted archive execution.",
+    "status": "passed"
+  },
+  {
+    "evidence": [],
+    "id": "windows-package",
+    "reason": "Original CI engineering archive scope is pending in run47629145610. Its unchanged relocated and original six-process independent consumers are required; compact eight-scene graphics and31 recipe checks do not substitute.",
+    "status": "incomplete"
+  },
+  {
+    "evidence": [],
+    "id": "windows-assembly",
+    "reason": "Original CI engineering archive scope is pending in run47629145610. Its unchanged relocated and original six-process independent consumers are required; compact eight-scene graphics and31 recipe checks do not substitute.",
+    "status": "incomplete"
+  },
+  {
+    "evidence": [],
+    "id": "windows-independent-extraction",
+    "reason": "Original CI engineering archive scope is pending in run47629145610. Its unchanged relocated and original six-process independent consumers are required; compact eight-scene graphics and31 recipe checks do not substitute.",
+    "status": "incomplete"
+  },
+  {
+    "evidence": [
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/delivery-review/r2-linux-runtime-custody.json",
+        "sha256": "d21560aa8d64c72611718959325a38db6d153f8bae352cfd477fc2a7ddcbbf04"
+      },
+      {
+        "artifact_id": 15979570878,
+        "run_attempt": 1,
+        "run_id": 47628568126,
+        "sha256": "6006628b601cdf1a7edd7a346ae651735dd91afc823ebaae2300ac622b38a659",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15979570878"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/delivery-review/r2-windows-runtime-custody.json",
+        "sha256": "637c740f3e48280a21116a66575255f04342f1cca72e1f0762343a3d097ec2a0"
+      },
+      {
+        "artifact_id": 15978434952,
+        "run_attempt": 1,
+        "run_id": 47628568126,
+        "sha256": "f1521c6c6d0f1bd05ab48566654b21dc895ce6df505c3a80a230c3e540576cf7",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15978434952"
+      }
+    ],
+    "executed_source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+    "id": "source-bound-desktop-runtime-custody",
+    "independent_complete_input_review": true,
+    "reason": "Both actual R2 SO and DLL artifacts,all2990 execution/132 native/1378 application input hashes per platform,exact source/tree/run/attempt and recorded toolchains independently authenticated. Runtime publication remains HOLD.",
+    "status": "passed"
+  },
+  {
+    "evidence": [],
+    "id": "independent-desktop-application-byte-review",
+    "reason": "Both source runtime and original ten-scene per-platform artifacts independently pass; complete current13-scene/198-slot/mature application artifacts and full six-artifact join remain pending.",
+    "status": "incomplete"
+  },
+  {
+    "evidence": [],
+    "id": "independent-sealed-owner-archive-byte-review",
+    "reason": "Original CI engineering archive scope is pending in run47629145610. Its unchanged relocated and original six-process independent consumers are required; compact eight-scene graphics and31 recipe checks do not substitute.",
+    "status": "incomplete"
+  },
+  {
+    "evidence": [],
+    "id": "frozen-publication-source-contract",
+    "reason": "Original CI engineering archive scope is pending in run47629145610. Its unchanged relocated and original six-process independent consumers are required; compact eight-scene graphics and31 recipe checks do not substitute.",
+    "status": "incomplete"
+  },
+  {
+    "evidence": [],
+    "id": "living-landscapes-linux-graphical",
+    "reason": "Exact R2 actual execution or independent complete reduction is pending; no queued/running job or prior-source pass is transferred.",
+    "status": "incomplete"
+  },
+  {
+    "evidence": [],
+    "id": "living-landscapes-windows-graphical",
+    "reason": "Exact R2 actual execution or independent complete reduction is pending; no queued/running job or prior-source pass is transferred.",
+    "status": "incomplete"
+  },
+  {
+    "evidence": [
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/delivery-review/r2-policy0-compact-byte-custody.json",
+        "sha256": "bf687cd0f9cdc969437b0fc65efa4b3a043ef022235a1fbf660026e3956285e6"
+      },
+      {
+        "artifact_id": 15980266637,
+        "run_attempt": 1,
+        "run_id": 47629145593,
+        "sha256": "ec6ddda3b7ee5ab6ce1c9a0d556ba5e3622680fe0d41f222936e164bacb8c914",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47629145593/artifacts/15980266637"
+      }
+    ],
+    "executed_source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+    "id": "portable-windows-producer",
+    "independent_complete_input_review": true,
+    "reason": "Actual final R2 compact policy0 producer and shipped Verify launcher passed. Independent complete byte review verifies2990 execution/132 native/1378 application inputs,1807 sealed payload files,exact runtime/engine/Rapier and separately materialized LFS objects,MSVC A/B source binding. Consumer remains a separate requirement; policy1 candidate remains unselected pending strict proof/full8 execution.",
+    "status": "passed"
+  },
+  {
+    "evidence": [],
+    "id": "portable-windows-independent-consumer",
+    "reason": "Exact R2 policy0 fresh-extraction consumer146027158401 is executing; separately registered policy1 candidate47633057522 remains unselected pending strict pixels/same-hostABBA/full8 consumer. Earlier023 source Valley deadline failures remain retained.",
+    "status": "incomplete"
+  }
+]

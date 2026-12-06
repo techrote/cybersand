@@ -1,0 +1,3850 @@
+{
+  "artifact_bytes": 43607199,
+  "artifact_id": 15980570226,
+  "artifact_sha256": "e759d5cdacebbbfbbf0ab3d7ba663db99d3043aff7c892e109c663d8739509f9",
+  "biological_censuses": [
+    {
+      "active_blocks": null,
+      "active_chunks": 202,
+      "aerial_bounds": {
+        "height": 21,
+        "width": 8129,
+        "x": 40,
+        "y": 827
+      },
+      "bounds": {
+        "height": 21,
+        "width": 8129,
+        "x": 40,
+        "y": 827
+      },
+      "candidate_frontier_cells": 96,
+      "candidate_frontier_ports": 384,
+      "case": "botanical-forest-8192x1024",
+      "cell_wakeups": null,
+      "content_hash": "ae06f587199d1ba0",
+      "dormant_cells": null,
+      "feed_credit_potential": 0,
+      "flora_cells": 96,
+      "funded_candidate_frontier_cells": 96,
+      "funded_tissue": 96,
+      "inhibited_cells": 0,
+      "last_tick_visits": 0,
+      "planned_cells": 96,
+      "potential_relay_sources": 0,
+      "raw_candidate_frontier_ports": 384,
+      "resident_cell_bytes": 67239936,
+      "resident_chunks": 512,
+      "resource_contact_cells": 0,
+      "roles": [
+        96,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "root_bounds": null,
+      "soil_candidate_ports": 148,
+      "soil_credit_potential": 87273536,
+      "species": [
+        {
+          "bounds": {
+            "height": 1,
+            "width": 6145,
+            "x": 640,
+            "y": 827
+          },
+          "count": 5,
+          "id": 167
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 168
+        },
+        {
+          "bounds": {
+            "height": 1,
+            "width": 6145,
+            "x": 1152,
+            "y": 827
+          },
+          "count": 5,
+          "id": 169
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 170
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 171
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 172
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 173
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 174
+        },
+        {
+          "bounds": {
+            "height": 1,
+            "width": 7681,
+            "x": 232,
+            "y": 847
+          },
+          "count": 16,
+          "id": 175
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 176
+        },
+        {
+          "bounds": {
+            "height": 1,
+            "width": 7937,
+            "x": 40,
+            "y": 847
+          },
+          "count": 32,
+          "id": 177
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 178
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 179
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 180
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 181
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 182
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 183
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 184
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 185
+        },
+        {
+          "bounds": {
+            "height": 1,
+            "width": 7681,
+            "x": 128,
+            "y": 827
+          },
+          "count": 6,
+          "id": 186
+        },
+        {
+          "bounds": {
+            "height": 1,
+            "width": 7681,
+            "x": 384,
+            "y": 827
+          },
+          "count": 6,
+          "id": 187
+        },
+        {
+          "bounds": {
+            "height": 1,
+            "width": 6145,
+            "x": 896,
+            "y": 827
+          },
+          "count": 5,
+          "id": 188
+        },
+        {
+          "bounds": {
+            "height": 1,
+            "width": 6145,
+            "x": 1408,
+            "y": 827
+          },
+          "count": 5,
+          "id": 189
+        },
+        {
+          "bounds": {
+            "height": 1,
+            "width": 7681,
+            "x": 488,
+            "y": 847
+          },
+          "count": 16,
+          "id": 190
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 191
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 192
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 193
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 194
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 195
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 196
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 197
+        }
+      ],
+      "stored_resource": 21504,
+      "tick": 0,
+      "water_candidate_ports": 0,
+      "water_quantity": 0,
+      "zero_energy_tissue": 0
+    },
+    {
+      "active_blocks": 1167,
+      "active_chunks": 111,
+      "aerial_bounds": {
+        "height": 63,
+        "width": 8190,
+        "x": 1,
+        "y": 785
+      },
+      "bounds": {
+        "height": 107,
+        "width": 8190,
+        "x": 1,
+        "y": 785
+      },
+      "candidate_frontier_cells": 5384,
+      "candidate_frontier_ports": 7787,
+      "case": "botanical-forest-8192x1024",
+      "cell_wakeups": null,
+      "content_hash": "fca3cafd29fe4c08",
+      "dormant_cells": null,
+      "feed_credit_potential": 0,
+      "flora_cells": 92035,
+      "funded_candidate_frontier_cells": 1534,
+      "funded_tissue": 74039,
+      "inhibited_cells": 0,
+      "last_tick_visits": 87594,
+      "planned_cells": 81309,
+      "potential_relay_sources": 4513,
+      "raw_candidate_frontier_ports": 7787,
+      "resident_cell_bytes": 67502592,
+      "resident_chunks": 514,
+      "resource_contact_cells": 0,
+      "roles": [
+        96,
+        51850,
+        5542,
+        13797,
+        1723,
+        16981,
+        0,
+        2046
+      ],
+      "root_bounds": {
+        "height": 64,
+        "width": 8190,
+        "x": 1,
+        "y": 828
+      },
+      "soil_candidate_ports": 964,
+      "soil_credit_potential": 83796416,
+      "species": [
+        {
+          "bounds": {
+            "height": 85,
+            "width": 6215,
+            "x": 605,
+            "y": 807
+          },
+          "count": 8360,
+          "id": 167
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 168
+        },
+        {
+          "bounds": {
+            "height": 87,
+            "width": 6211,
+            "x": 1119,
+            "y": 805
+          },
+          "count": 6917,
+          "id": 169
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 170
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 171
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 172
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 173
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 174
+        },
+        {
+          "bounds": {
+            "height": 44,
+            "width": 7775,
+            "x": 169,
+            "y": 808
+          },
+          "count": 15225,
+          "id": 175
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 176
+        },
+        {
+          "bounds": {
+            "height": 9,
+            "width": 8039,
+            "x": 1,
+            "y": 843
+          },
+          "count": 12688,
+          "id": 177
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 178
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 179
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 180
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 181
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 182
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 183
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 184
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 185
+        },
+        {
+          "bounds": {
+            "height": 84,
+            "width": 7748,
+            "x": 92,
+            "y": 808
+          },
+          "count": 9306,
+          "id": 186
+        },
+        {
+          "bounds": {
+            "height": 107,
+            "width": 7772,
+            "x": 356,
+            "y": 785
+          },
+          "count": 13684,
+          "id": 187
+        },
+        {
+          "bounds": {
+            "height": 86,
+            "width": 6210,
+            "x": 863,
+            "y": 806
+          },
+          "count": 7104,
+          "id": 188
+        },
+        {
+          "bounds": {
+            "height": 87,
+            "width": 6215,
+            "x": 1371,
+            "y": 805
+          },
+          "count": 7204,
+          "id": 189
+        },
+        {
+          "bounds": {
+            "height": 34,
+            "width": 7766,
+            "x": 425,
+            "y": 818
+          },
+          "count": 11547,
+          "id": 190
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 191
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 192
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 193
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 194
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 195
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 196
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 197
+        }
+      ],
+      "stored_resource": 3333590,
+      "tick": 64,
+      "water_candidate_ports": 0,
+      "water_quantity": 0,
+      "zero_energy_tissue": 17996
+    },
+    {
+      "active_blocks": 991,
+      "active_chunks": 109,
+      "aerial_bounds": {
+        "height": 99,
+        "width": 8190,
+        "x": 1,
+        "y": 749
+      },
+      "bounds": {
+        "height": 194,
+        "width": 8190,
+        "x": 1,
+        "y": 749
+      },
+      "candidate_frontier_cells": 5576,
+      "candidate_frontier_ports": 8182,
+      "case": "botanical-forest-8192x1024",
+      "cell_wakeups": null,
+      "content_hash": "a41b9c44cc7e8ce5",
+      "dormant_cells": null,
+      "feed_credit_potential": 0,
+      "flora_cells": 173638,
+      "funded_candidate_frontier_cells": 205,
+      "funded_tissue": 137217,
+      "inhibited_cells": 0,
+      "last_tick_visits": 155682,
+      "planned_cells": 150063,
+      "potential_relay_sources": 3720,
+      "raw_candidate_frontier_ports": 8182,
+      "resident_cell_bytes": 67502592,
+      "resident_chunks": 514,
+      "resource_contact_cells": 0,
+      "roles": [
+        96,
+        69609,
+        8979,
+        41617,
+        5698,
+        42742,
+        0,
+        4897
+      ],
+      "root_bounds": {
+        "height": 115,
+        "width": 8190,
+        "x": 1,
+        "y": 828
+      },
+      "soil_candidate_ports": 0,
+      "soil_credit_potential": 82580096,
+      "species": [
+        {
+          "bounds": {
+            "height": 131,
+            "width": 6215,
+            "x": 605,
+            "y": 771
+          },
+          "count": 11940,
+          "id": 167
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 168
+        },
+        {
+          "bounds": {
+            "height": 127,
+            "width": 6213,
+            "x": 1117,
+            "y": 776
+          },
+          "count": 10113,
+          "id": 169
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 170
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 171
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 172
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 173
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 174
+        },
+        {
+          "bounds": {
+            "height": 62,
+            "width": 7797,
+            "x": 147,
+            "y": 790
+          },
+          "count": 36450,
+          "id": 175
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 176
+        },
+        {
+          "bounds": {
+            "height": 9,
+            "width": 8044,
+            "x": 1,
+            "y": 843
+          },
+          "count": 13057,
+          "id": 177
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 178
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 179
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 180
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 181
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 182
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 183
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 184
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 185
+        },
+        {
+          "bounds": {
+            "height": 118,
+            "width": 7748,
+            "x": 92,
+            "y": 781
+          },
+          "count": 13911,
+          "id": 186
+        },
+        {
+          "bounds": {
+            "height": 194,
+            "width": 7828,
+            "x": 348,
+            "y": 749
+          },
+          "count": 34454,
+          "id": 187
+        },
+        {
+          "bounds": {
+            "height": 154,
+            "width": 6210,
+            "x": 863,
+            "y": 765
+          },
+          "count": 11026,
+          "id": 188
+        },
+        {
+          "bounds": {
+            "height": 152,
+            "width": 6215,
+            "x": 1371,
+            "y": 754
+          },
+          "count": 10961,
+          "id": 189
+        },
+        {
+          "bounds": {
+            "height": 73,
+            "width": 7786,
+            "x": 405,
+            "y": 779
+          },
+          "count": 31726,
+          "id": 190
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 191
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 192
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 193
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 194
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 195
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 196
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 197
+        }
+      ],
+      "stored_resource": 4425374,
+      "tick": 254,
+      "water_candidate_ports": 0,
+      "water_quantity": 0,
+      "zero_energy_tissue": 36421
+    },
+    {
+      "active_blocks": 998,
+      "active_chunks": 112,
+      "aerial_bounds": {
+        "height": 100,
+        "width": 8190,
+        "x": 1,
+        "y": 748
+      },
+      "bounds": {
+        "height": 195,
+        "width": 8190,
+        "x": 1,
+        "y": 748
+      },
+      "candidate_frontier_cells": 5598,
+      "candidate_frontier_ports": 8201,
+      "case": "botanical-forest-8192x1024",
+      "cell_wakeups": null,
+      "content_hash": "a3f9c8870ccc6884",
+      "dormant_cells": null,
+      "feed_credit_potential": 0,
+      "flora_cells": 173844,
+      "funded_candidate_frontier_cells": 187,
+      "funded_tissue": 137355,
+      "inhibited_cells": 0,
+      "last_tick_visits": 156642,
+      "planned_cells": 150239,
+      "potential_relay_sources": 3701,
+      "raw_candidate_frontier_ports": 8201,
+      "resident_cell_bytes": 67502592,
+      "resident_chunks": 514,
+      "resource_contact_cells": 0,
+      "roles": [
+        96,
+        69609,
+        8991,
+        41754,
+        5704,
+        42788,
+        0,
+        4902
+      ],
+      "root_bounds": {
+        "height": 115,
+        "width": 8190,
+        "x": 1,
+        "y": 828
+      },
+      "soil_candidate_ports": 0,
+      "soil_credit_potential": 82580096,
+      "species": [
+        {
+          "bounds": {
+            "height": 132,
+            "width": 6215,
+            "x": 605,
+            "y": 770
+          },
+          "count": 11963,
+          "id": 167
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 168
+        },
+        {
+          "bounds": {
+            "height": 128,
+            "width": 6213,
+            "x": 1117,
+            "y": 775
+          },
+          "count": 10137,
+          "id": 169
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 170
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 171
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 172
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 173
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 174
+        },
+        {
+          "bounds": {
+            "height": 62,
+            "width": 7797,
+            "x": 147,
+            "y": 790
+          },
+          "count": 36452,
+          "id": 175
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 176
+        },
+        {
+          "bounds": {
+            "height": 9,
+            "width": 8044,
+            "x": 1,
+            "y": 843
+          },
+          "count": 13057,
+          "id": 177
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 178
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 179
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 180
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 181
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 182
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 183
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 184
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 185
+        },
+        {
+          "bounds": {
+            "height": 118,
+            "width": 7748,
+            "x": 92,
+            "y": 781
+          },
+          "count": 13929,
+          "id": 186
+        },
+        {
+          "bounds": {
+            "height": 195,
+            "width": 7829,
+            "x": 347,
+            "y": 748
+          },
+          "count": 34504,
+          "id": 187
+        },
+        {
+          "bounds": {
+            "height": 155,
+            "width": 6210,
+            "x": 863,
+            "y": 764
+          },
+          "count": 11042,
+          "id": 188
+        },
+        {
+          "bounds": {
+            "height": 152,
+            "width": 6215,
+            "x": 1371,
+            "y": 754
+          },
+          "count": 10976,
+          "id": 189
+        },
+        {
+          "bounds": {
+            "height": 74,
+            "width": 7786,
+            "x": 405,
+            "y": 778
+          },
+          "count": 31784,
+          "id": 190
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 191
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 192
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 193
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 194
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 195
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 196
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 197
+        }
+      ],
+      "stored_resource": 4425164,
+      "tick": 255,
+      "water_candidate_ports": 0,
+      "water_quantity": 0,
+      "zero_energy_tissue": 36489
+    },
+    {
+      "active_blocks": 1000,
+      "active_chunks": 111,
+      "aerial_bounds": {
+        "height": 100,
+        "width": 8190,
+        "x": 1,
+        "y": 748
+      },
+      "bounds": {
+        "height": 195,
+        "width": 8190,
+        "x": 1,
+        "y": 748
+      },
+      "candidate_frontier_cells": 5607,
+      "candidate_frontier_ports": 8208,
+      "case": "botanical-forest-8192x1024",
+      "cell_wakeups": null,
+      "content_hash": "83c2f9d03f2388c7",
+      "dormant_cells": null,
+      "feed_credit_potential": 0,
+      "flora_cells": 174033,
+      "funded_candidate_frontier_cells": 191,
+      "funded_tissue": 137472,
+      "inhibited_cells": 0,
+      "last_tick_visits": 156909,
+      "planned_cells": 150398,
+      "potential_relay_sources": 3732,
+      "raw_candidate_frontier_ports": 8208,
+      "resident_cell_bytes": 67502592,
+      "resident_chunks": 514,
+      "resource_contact_cells": 0,
+      "roles": [
+        96,
+        69609,
+        8997,
+        41871,
+        5718,
+        42832,
+        0,
+        4910
+      ],
+      "root_bounds": {
+        "height": 115,
+        "width": 8190,
+        "x": 1,
+        "y": 828
+      },
+      "soil_candidate_ports": 0,
+      "soil_credit_potential": 82580096,
+      "species": [
+        {
+          "bounds": {
+            "height": 132,
+            "width": 6215,
+            "x": 605,
+            "y": 770
+          },
+          "count": 11976,
+          "id": 167
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 168
+        },
+        {
+          "bounds": {
+            "height": 128,
+            "width": 6213,
+            "x": 1117,
+            "y": 775
+          },
+          "count": 10155,
+          "id": 169
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 170
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 171
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 172
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 173
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 174
+        },
+        {
+          "bounds": {
+            "height": 62,
+            "width": 7797,
+            "x": 147,
+            "y": 790
+          },
+          "count": 36455,
+          "id": 175
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 176
+        },
+        {
+          "bounds": {
+            "height": 9,
+            "width": 8044,
+            "x": 1,
+            "y": 843
+          },
+          "count": 13057,
+          "id": 177
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 178
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 179
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 180
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 181
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 182
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 183
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 184
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 185
+        },
+        {
+          "bounds": {
+            "height": 118,
+            "width": 7748,
+            "x": 92,
+            "y": 781
+          },
+          "count": 13954,
+          "id": 186
+        },
+        {
+          "bounds": {
+            "height": 195,
+            "width": 7829,
+            "x": 347,
+            "y": 748
+          },
+          "count": 34543,
+          "id": 187
+        },
+        {
+          "bounds": {
+            "height": 155,
+            "width": 6210,
+            "x": 863,
+            "y": 764
+          },
+          "count": 11050,
+          "id": 188
+        },
+        {
+          "bounds": {
+            "height": 152,
+            "width": 6215,
+            "x": 1371,
+            "y": 754
+          },
+          "count": 11000,
+          "id": 189
+        },
+        {
+          "bounds": {
+            "height": 74,
+            "width": 7786,
+            "x": 405,
+            "y": 778
+          },
+          "count": 31843,
+          "id": 190
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 191
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 192
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 193
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 194
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 195
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 196
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 197
+        }
+      ],
+      "stored_resource": 4424970,
+      "tick": 256,
+      "water_candidate_ports": 0,
+      "water_quantity": 0,
+      "zero_energy_tissue": 36561
+    },
+    {
+      "active_blocks": 1002,
+      "active_chunks": 112,
+      "aerial_bounds": {
+        "height": 100,
+        "width": 8190,
+        "x": 1,
+        "y": 748
+      },
+      "bounds": {
+        "height": 195,
+        "width": 8190,
+        "x": 1,
+        "y": 748
+      },
+      "candidate_frontier_cells": 5613,
+      "candidate_frontier_ports": 8216,
+      "case": "botanical-forest-8192x1024",
+      "cell_wakeups": null,
+      "content_hash": "bf3bcfdc10a2084c",
+      "dormant_cells": null,
+      "feed_credit_potential": 0,
+      "flora_cells": 174222,
+      "funded_candidate_frontier_cells": 190,
+      "funded_tissue": 137621,
+      "inhibited_cells": 0,
+      "last_tick_visits": 157148,
+      "planned_cells": 150559,
+      "potential_relay_sources": 3750,
+      "raw_candidate_frontier_ports": 8216,
+      "resident_cell_bytes": 67502592,
+      "resident_chunks": 514,
+      "resource_contact_cells": 0,
+      "roles": [
+        96,
+        69609,
+        9005,
+        42002,
+        5724,
+        42864,
+        0,
+        4922
+      ],
+      "root_bounds": {
+        "height": 115,
+        "width": 8190,
+        "x": 1,
+        "y": 828
+      },
+      "soil_candidate_ports": 0,
+      "soil_credit_potential": 82580096,
+      "species": [
+        {
+          "bounds": {
+            "height": 132,
+            "width": 6215,
+            "x": 605,
+            "y": 770
+          },
+          "count": 11995,
+          "id": 167
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 168
+        },
+        {
+          "bounds": {
+            "height": 128,
+            "width": 6213,
+            "x": 1117,
+            "y": 775
+          },
+          "count": 10170,
+          "id": 169
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 170
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 171
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 172
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 173
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 174
+        },
+        {
+          "bounds": {
+            "height": 62,
+            "width": 7797,
+            "x": 147,
+            "y": 790
+          },
+          "count": 36457,
+          "id": 175
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 176
+        },
+        {
+          "bounds": {
+            "height": 9,
+            "width": 8044,
+            "x": 1,
+            "y": 843
+          },
+          "count": 13057,
+          "id": 177
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 178
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 179
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 180
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 181
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 182
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 183
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 184
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 185
+        },
+        {
+          "bounds": {
+            "height": 118,
+            "width": 7748,
+            "x": 92,
+            "y": 781
+          },
+          "count": 13977,
+          "id": 186
+        },
+        {
+          "bounds": {
+            "height": 195,
+            "width": 7829,
+            "x": 347,
+            "y": 748
+          },
+          "count": 34581,
+          "id": 187
+        },
+        {
+          "bounds": {
+            "height": 155,
+            "width": 6210,
+            "x": 863,
+            "y": 764
+          },
+          "count": 11067,
+          "id": 188
+        },
+        {
+          "bounds": {
+            "height": 152,
+            "width": 6215,
+            "x": 1371,
+            "y": 754
+          },
+          "count": 11022,
+          "id": 189
+        },
+        {
+          "bounds": {
+            "height": 74,
+            "width": 7786,
+            "x": 405,
+            "y": 778
+          },
+          "count": 31896,
+          "id": 190
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 191
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 192
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 193
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 194
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 195
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 196
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 197
+        }
+      ],
+      "stored_resource": 4424775,
+      "tick": 257,
+      "water_candidate_ports": 0,
+      "water_quantity": 0,
+      "zero_energy_tissue": 36601
+    },
+    {
+      "active_blocks": 1574,
+      "active_chunks": 155,
+      "aerial_bounds": {
+        "height": 226,
+        "width": 8190,
+        "x": 1,
+        "y": 622
+      },
+      "bounds": {
+        "height": 321,
+        "width": 8190,
+        "x": 1,
+        "y": 622
+      },
+      "candidate_frontier_cells": 17879,
+      "candidate_frontier_ports": 22195,
+      "case": "botanical-forest-8192x1024",
+      "cell_wakeups": null,
+      "content_hash": "febe616d2a5b055d",
+      "dormant_cells": null,
+      "feed_credit_potential": 0,
+      "flora_cells": 283204,
+      "funded_candidate_frontier_cells": 143,
+      "funded_tissue": 199697,
+      "inhibited_cells": 0,
+      "last_tick_visits": 265349,
+      "planned_cells": 241451,
+      "potential_relay_sources": 8539,
+      "raw_candidate_frontier_ports": 22195,
+      "resident_cell_bytes": 67502592,
+      "resident_chunks": 514,
+      "resource_contact_cells": 0,
+      "roles": [
+        96,
+        71231,
+        12323,
+        109901,
+        13015,
+        70393,
+        0,
+        6245
+      ],
+      "root_bounds": {
+        "height": 115,
+        "width": 8190,
+        "x": 1,
+        "y": 828
+      },
+      "soil_candidate_ports": 0,
+      "soil_credit_potential": 82455552,
+      "species": [
+        {
+          "bounds": {
+            "height": 251,
+            "width": 6312,
+            "x": 562,
+            "y": 651
+          },
+          "count": 24571,
+          "id": 167
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 168
+        },
+        {
+          "bounds": {
+            "height": 250,
+            "width": 6267,
+            "x": 1083,
+            "y": 653
+          },
+          "count": 21533,
+          "id": 169
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 170
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 171
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 172
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 173
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 174
+        },
+        {
+          "bounds": {
+            "height": 62,
+            "width": 7797,
+            "x": 147,
+            "y": 790
+          },
+          "count": 36518,
+          "id": 175
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 176
+        },
+        {
+          "bounds": {
+            "height": 9,
+            "width": 8044,
+            "x": 1,
+            "y": 843
+          },
+          "count": 13057,
+          "id": 177
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 178
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 179
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 180
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 181
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 182
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 183
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 184
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 185
+        },
+        {
+          "bounds": {
+            "height": 231,
+            "width": 7748,
+            "x": 92,
+            "y": 668
+          },
+          "count": 30632,
+          "id": 186
+        },
+        {
+          "bounds": {
+            "height": 321,
+            "width": 7912,
+            "x": 264,
+            "y": 622
+          },
+          "count": 68447,
+          "id": 187
+        },
+        {
+          "bounds": {
+            "height": 269,
+            "width": 6292,
+            "x": 819,
+            "y": 650
+          },
+          "count": 23974,
+          "id": 188
+        },
+        {
+          "bounds": {
+            "height": 218,
+            "width": 6313,
+            "x": 1329,
+            "y": 688
+          },
+          "count": 24451,
+          "id": 189
+        },
+        {
+          "bounds": {
+            "height": 101,
+            "width": 7786,
+            "x": 405,
+            "y": 751
+          },
+          "count": 40021,
+          "id": 190
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 191
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 192
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 193
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 194
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 195
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 196
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 197
+        }
+      ],
+      "stored_resource": 4423064,
+      "tick": 1024,
+      "water_candidate_ports": 0,
+      "water_quantity": 0,
+      "zero_energy_tissue": 83507
+    },
+    {
+      "active_blocks": 1750,
+      "active_chunks": 217,
+      "aerial_bounds": {
+        "height": 642,
+        "width": 8190,
+        "x": 1,
+        "y": 206
+      },
+      "bounds": {
+        "height": 737,
+        "width": 8190,
+        "x": 1,
+        "y": 206
+      },
+      "candidate_frontier_cells": 16647,
+      "candidate_frontier_ports": 20763,
+      "case": "botanical-forest-8192x1024",
+      "cell_wakeups": null,
+      "content_hash": "d9f3ad4d83979487",
+      "dormant_cells": null,
+      "feed_credit_potential": 0,
+      "flora_cells": 536001,
+      "funded_candidate_frontier_cells": 58,
+      "funded_tissue": 401106,
+      "inhibited_cells": 0,
+      "last_tick_visits": 441272,
+      "planned_cells": 440813,
+      "potential_relay_sources": 7926,
+      "raw_candidate_frontier_ports": 20763,
+      "resident_cell_bytes": 67502592,
+      "resident_chunks": 514,
+      "resource_contact_cells": 0,
+      "roles": [
+        96,
+        71258,
+        15142,
+        182806,
+        36115,
+        224339,
+        0,
+        6245
+      ],
+      "root_bounds": {
+        "height": 115,
+        "width": 8190,
+        "x": 1,
+        "y": 828
+      },
+      "soil_candidate_ports": 0,
+      "soil_credit_potential": 82453888,
+      "species": [
+        {
+          "bounds": {
+            "height": 326,
+            "width": 6338,
+            "x": 536,
+            "y": 576
+          },
+          "count": 62969,
+          "id": 167
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 168
+        },
+        {
+          "bounds": {
+            "height": 307,
+            "width": 6267,
+            "x": 1083,
+            "y": 596
+          },
+          "count": 53119,
+          "id": 169
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 170
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 171
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 172
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 173
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 174
+        },
+        {
+          "bounds": {
+            "height": 62,
+            "width": 7797,
+            "x": 147,
+            "y": 790
+          },
+          "count": 36518,
+          "id": 175
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 176
+        },
+        {
+          "bounds": {
+            "height": 9,
+            "width": 8044,
+            "x": 1,
+            "y": 843
+          },
+          "count": 13057,
+          "id": 177
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 178
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 179
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 180
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 181
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 182
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 183
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 184
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 185
+        },
+        {
+          "bounds": {
+            "height": 693,
+            "width": 7882,
+            "x": 31,
+            "y": 206
+          },
+          "count": 82265,
+          "id": 186
+        },
+        {
+          "bounds": {
+            "height": 355,
+            "width": 7919,
+            "x": 257,
+            "y": 588
+          },
+          "count": 132951,
+          "id": 187
+        },
+        {
+          "bounds": {
+            "height": 280,
+            "width": 6307,
+            "x": 817,
+            "y": 639
+          },
+          "count": 64171,
+          "id": 188
+        },
+        {
+          "bounds": {
+            "height": 236,
+            "width": 6324,
+            "x": 1318,
+            "y": 670
+          },
+          "count": 50930,
+          "id": 189
+        },
+        {
+          "bounds": {
+            "height": 101,
+            "width": 7786,
+            "x": 405,
+            "y": 751
+          },
+          "count": 40021,
+          "id": 190
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 191
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 192
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 193
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 194
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 195
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 196
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 197
+        }
+      ],
+      "stored_resource": 4155272,
+      "tick": 4096,
+      "water_candidate_ports": 0,
+      "water_quantity": 0,
+      "zero_energy_tissue": 134895
+    },
+    {
+      "active_blocks": 763,
+      "active_chunks": 108,
+      "aerial_bounds": {
+        "height": 794,
+        "width": 8190,
+        "x": 1,
+        "y": 54
+      },
+      "bounds": {
+        "height": 889,
+        "width": 8190,
+        "x": 1,
+        "y": 54
+      },
+      "candidate_frontier_cells": 9264,
+      "candidate_frontier_ports": 11831,
+      "case": "botanical-forest-8192x1024",
+      "cell_wakeups": null,
+      "content_hash": "ef0689931152ad28",
+      "dormant_cells": null,
+      "feed_credit_potential": 0,
+      "flora_cells": 704261,
+      "funded_candidate_frontier_cells": 14,
+      "funded_tissue": 562744,
+      "inhibited_cells": 0,
+      "last_tick_visits": 212908,
+      "planned_cells": 578154,
+      "potential_relay_sources": 3280,
+      "raw_candidate_frontier_ports": 11831,
+      "resident_cell_bytes": 67502592,
+      "resident_chunks": 514,
+      "resource_contact_cells": 0,
+      "roles": [
+        96,
+        71258,
+        15485,
+        212510,
+        55951,
+        342716,
+        0,
+        6245
+      ],
+      "root_bounds": {
+        "height": 115,
+        "width": 8190,
+        "x": 1,
+        "y": 828
+      },
+      "soil_candidate_ports": 0,
+      "soil_credit_potential": 82453888,
+      "species": [
+        {
+          "bounds": {
+            "height": 333,
+            "width": 6338,
+            "x": 536,
+            "y": 569
+          },
+          "count": 98783,
+          "id": 167
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 168
+        },
+        {
+          "bounds": {
+            "height": 309,
+            "width": 6267,
+            "x": 1083,
+            "y": 594
+          },
+          "count": 75758,
+          "id": 169
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 170
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 171
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 172
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 173
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 174
+        },
+        {
+          "bounds": {
+            "height": 62,
+            "width": 7797,
+            "x": 147,
+            "y": 790
+          },
+          "count": 36518,
+          "id": 175
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 176
+        },
+        {
+          "bounds": {
+            "height": 9,
+            "width": 8044,
+            "x": 1,
+            "y": 843
+          },
+          "count": 13057,
+          "id": 177
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 178
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 179
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 180
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 181
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 182
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 183
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 184
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 185
+        },
+        {
+          "bounds": {
+            "height": 845,
+            "width": 7882,
+            "x": 31,
+            "y": 54
+          },
+          "count": 133814,
+          "id": 186
+        },
+        {
+          "bounds": {
+            "height": 355,
+            "width": 7919,
+            "x": 257,
+            "y": 588
+          },
+          "count": 158498,
+          "id": 187
+        },
+        {
+          "bounds": {
+            "height": 280,
+            "width": 6307,
+            "x": 817,
+            "y": 639
+          },
+          "count": 96845,
+          "id": 188
+        },
+        {
+          "bounds": {
+            "height": 236,
+            "width": 6324,
+            "x": 1318,
+            "y": 670
+          },
+          "count": 50967,
+          "id": 189
+        },
+        {
+          "bounds": {
+            "height": 101,
+            "width": 7786,
+            "x": 405,
+            "y": 751
+          },
+          "count": 40021,
+          "id": 190
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 191
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 192
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 193
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 194
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 195
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 196
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 197
+        }
+      ],
+      "stored_resource": 3971149,
+      "tick": 8192,
+      "water_candidate_ports": 0,
+      "water_quantity": 0,
+      "zero_energy_tissue": 141517
+    },
+    {
+      "active_blocks": 284,
+      "active_chunks": 42,
+      "aerial_bounds": {
+        "height": 804,
+        "width": 8190,
+        "x": 1,
+        "y": 44
+      },
+      "bounds": {
+        "height": 899,
+        "width": 8190,
+        "x": 1,
+        "y": 44
+      },
+      "candidate_frontier_cells": 7496,
+      "candidate_frontier_ports": 10128,
+      "case": "botanical-forest-8192x1024",
+      "cell_wakeups": null,
+      "content_hash": "ee602d530bf5a97d",
+      "dormant_cells": null,
+      "feed_credit_potential": 0,
+      "flora_cells": 790594,
+      "funded_candidate_frontier_cells": 5,
+      "funded_tissue": 632286,
+      "inhibited_cells": 0,
+      "last_tick_visits": 106393,
+      "planned_cells": 645843,
+      "potential_relay_sources": 1522,
+      "raw_candidate_frontier_ports": 10128,
+      "resident_cell_bytes": 67502592,
+      "resident_chunks": 514,
+      "resource_contact_cells": 0,
+      "roles": [
+        96,
+        71258,
+        15485,
+        236121,
+        65000,
+        396389,
+        0,
+        6245
+      ],
+      "root_bounds": {
+        "height": 115,
+        "width": 8190,
+        "x": 1,
+        "y": 828
+      },
+      "soil_candidate_ports": 0,
+      "soil_credit_potential": 82453888,
+      "species": [
+        {
+          "bounds": {
+            "height": 333,
+            "width": 6338,
+            "x": 536,
+            "y": 569
+          },
+          "count": 98922,
+          "id": 167
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 168
+        },
+        {
+          "bounds": {
+            "height": 309,
+            "width": 6267,
+            "x": 1083,
+            "y": 594
+          },
+          "count": 75758,
+          "id": 169
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 170
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 171
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 172
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 173
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 174
+        },
+        {
+          "bounds": {
+            "height": 62,
+            "width": 7797,
+            "x": 147,
+            "y": 790
+          },
+          "count": 36518,
+          "id": 175
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 176
+        },
+        {
+          "bounds": {
+            "height": 9,
+            "width": 8044,
+            "x": 1,
+            "y": 843
+          },
+          "count": 13057,
+          "id": 177
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 178
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 179
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 180
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 181
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 182
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 183
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 184
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 185
+        },
+        {
+          "bounds": {
+            "height": 855,
+            "width": 7882,
+            "x": 31,
+            "y": 44
+          },
+          "count": 219296,
+          "id": 186
+        },
+        {
+          "bounds": {
+            "height": 355,
+            "width": 7919,
+            "x": 257,
+            "y": 588
+          },
+          "count": 158498,
+          "id": 187
+        },
+        {
+          "bounds": {
+            "height": 280,
+            "width": 6307,
+            "x": 817,
+            "y": 639
+          },
+          "count": 97557,
+          "id": 188
+        },
+        {
+          "bounds": {
+            "height": 236,
+            "width": 6324,
+            "x": 1318,
+            "y": 670
+          },
+          "count": 50967,
+          "id": 189
+        },
+        {
+          "bounds": {
+            "height": 101,
+            "width": 7786,
+            "x": 405,
+            "y": 751
+          },
+          "count": 40021,
+          "id": 190
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 191
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 192
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 193
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 194
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 195
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 196
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 197
+        }
+      ],
+      "stored_resource": 3877817,
+      "tick": 16384,
+      "water_candidate_ports": 0,
+      "water_quantity": 0,
+      "zero_energy_tissue": 158308
+    },
+    {
+      "active_blocks": 0,
+      "active_chunks": 0,
+      "aerial_bounds": {
+        "height": 804,
+        "width": 8190,
+        "x": 1,
+        "y": 44
+      },
+      "bounds": {
+        "height": 899,
+        "width": 8190,
+        "x": 1,
+        "y": 44
+      },
+      "candidate_frontier_cells": 6749,
+      "candidate_frontier_ports": 9337,
+      "case": "botanical-forest-8192x1024",
+      "cell_wakeups": null,
+      "content_hash": "417c0de03731a2d1",
+      "dormant_cells": null,
+      "feed_credit_potential": 0,
+      "flora_cells": 812661,
+      "funded_candidate_frontier_cells": 0,
+      "funded_tissue": 649001,
+      "inhibited_cells": 0,
+      "last_tick_visits": 262,
+      "planned_cells": 662747,
+      "potential_relay_sources": 423,
+      "raw_candidate_frontier_ports": 9337,
+      "resident_cell_bytes": 67502592,
+      "resident_chunks": 514,
+      "resource_contact_cells": 0,
+      "roles": [
+        96,
+        71258,
+        15485,
+        240805,
+        67135,
+        411637,
+        0,
+        6245
+      ],
+      "root_bounds": {
+        "height": 115,
+        "width": 8190,
+        "x": 1,
+        "y": 828
+      },
+      "soil_candidate_ports": 0,
+      "soil_credit_potential": 82453888,
+      "species": [
+        {
+          "bounds": {
+            "height": 333,
+            "width": 6338,
+            "x": 536,
+            "y": 569
+          },
+          "count": 98922,
+          "id": 167
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 168
+        },
+        {
+          "bounds": {
+            "height": 309,
+            "width": 6267,
+            "x": 1083,
+            "y": 594
+          },
+          "count": 75758,
+          "id": 169
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 170
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 171
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 172
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 173
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 174
+        },
+        {
+          "bounds": {
+            "height": 62,
+            "width": 7797,
+            "x": 147,
+            "y": 790
+          },
+          "count": 36518,
+          "id": 175
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 176
+        },
+        {
+          "bounds": {
+            "height": 9,
+            "width": 8044,
+            "x": 1,
+            "y": 843
+          },
+          "count": 13057,
+          "id": 177
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 178
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 179
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 180
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 181
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 182
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 183
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 184
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 185
+        },
+        {
+          "bounds": {
+            "height": 855,
+            "width": 7882,
+            "x": 31,
+            "y": 44
+          },
+          "count": 241363,
+          "id": 186
+        },
+        {
+          "bounds": {
+            "height": 355,
+            "width": 7919,
+            "x": 257,
+            "y": 588
+          },
+          "count": 158498,
+          "id": 187
+        },
+        {
+          "bounds": {
+            "height": 280,
+            "width": 6307,
+            "x": 817,
+            "y": 639
+          },
+          "count": 97557,
+          "id": 188
+        },
+        {
+          "bounds": {
+            "height": 236,
+            "width": 6324,
+            "x": 1318,
+            "y": 670
+          },
+          "count": 50967,
+          "id": 189
+        },
+        {
+          "bounds": {
+            "height": 101,
+            "width": 7786,
+            "x": 405,
+            "y": 751
+          },
+          "count": 40021,
+          "id": 190
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 191
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 192
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 193
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 194
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 195
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 196
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 197
+        }
+      ],
+      "stored_resource": 3854371,
+      "tick": 21246,
+      "water_candidate_ports": 0,
+      "water_quantity": 0,
+      "zero_energy_tissue": 163660
+    },
+    {
+      "active_blocks": 0,
+      "active_chunks": 0,
+      "aerial_bounds": {
+        "height": 804,
+        "width": 8190,
+        "x": 1,
+        "y": 44
+      },
+      "bounds": {
+        "height": 899,
+        "width": 8190,
+        "x": 1,
+        "y": 44
+      },
+      "candidate_frontier_cells": 6749,
+      "candidate_frontier_ports": 9337,
+      "case": "botanical-forest-8192x1024",
+      "cell_wakeups": null,
+      "content_hash": "417c0de03731a2d1",
+      "dormant_cells": null,
+      "feed_credit_potential": 0,
+      "flora_cells": 812661,
+      "funded_candidate_frontier_cells": 0,
+      "funded_tissue": 649001,
+      "inhibited_cells": 0,
+      "last_tick_visits": 0,
+      "planned_cells": 662747,
+      "potential_relay_sources": 423,
+      "raw_candidate_frontier_ports": 9337,
+      "resident_cell_bytes": 67502592,
+      "resident_chunks": 514,
+      "resource_contact_cells": 0,
+      "roles": [
+        96,
+        71258,
+        15485,
+        240805,
+        67135,
+        411637,
+        0,
+        6245
+      ],
+      "root_bounds": {
+        "height": 115,
+        "width": 8190,
+        "x": 1,
+        "y": 828
+      },
+      "soil_candidate_ports": 0,
+      "soil_credit_potential": 82453888,
+      "species": [
+        {
+          "bounds": {
+            "height": 333,
+            "width": 6338,
+            "x": 536,
+            "y": 569
+          },
+          "count": 98922,
+          "id": 167
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 168
+        },
+        {
+          "bounds": {
+            "height": 309,
+            "width": 6267,
+            "x": 1083,
+            "y": 594
+          },
+          "count": 75758,
+          "id": 169
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 170
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 171
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 172
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 173
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 174
+        },
+        {
+          "bounds": {
+            "height": 62,
+            "width": 7797,
+            "x": 147,
+            "y": 790
+          },
+          "count": 36518,
+          "id": 175
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 176
+        },
+        {
+          "bounds": {
+            "height": 9,
+            "width": 8044,
+            "x": 1,
+            "y": 843
+          },
+          "count": 13057,
+          "id": 177
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 178
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 179
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 180
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 181
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 182
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 183
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 184
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 185
+        },
+        {
+          "bounds": {
+            "height": 855,
+            "width": 7882,
+            "x": 31,
+            "y": 44
+          },
+          "count": 241363,
+          "id": 186
+        },
+        {
+          "bounds": {
+            "height": 355,
+            "width": 7919,
+            "x": 257,
+            "y": 588
+          },
+          "count": 158498,
+          "id": 187
+        },
+        {
+          "bounds": {
+            "height": 280,
+            "width": 6307,
+            "x": 817,
+            "y": 639
+          },
+          "count": 97557,
+          "id": 188
+        },
+        {
+          "bounds": {
+            "height": 236,
+            "width": 6324,
+            "x": 1318,
+            "y": 670
+          },
+          "count": 50967,
+          "id": 189
+        },
+        {
+          "bounds": {
+            "height": 101,
+            "width": 7786,
+            "x": 405,
+            "y": 751
+          },
+          "count": 40021,
+          "id": 190
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 191
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 192
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 193
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 194
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 195
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 196
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 197
+        }
+      ],
+      "stored_resource": 3854371,
+      "tick": 21247,
+      "water_candidate_ports": 0,
+      "water_quantity": 0,
+      "zero_energy_tissue": 163660
+    },
+    {
+      "active_blocks": 0,
+      "active_chunks": 0,
+      "aerial_bounds": {
+        "height": 804,
+        "width": 8190,
+        "x": 1,
+        "y": 44
+      },
+      "bounds": {
+        "height": 899,
+        "width": 8190,
+        "x": 1,
+        "y": 44
+      },
+      "candidate_frontier_cells": 6749,
+      "candidate_frontier_ports": 9337,
+      "case": "botanical-forest-8192x1024",
+      "cell_wakeups": null,
+      "content_hash": "417c0de03731a2d1",
+      "dormant_cells": null,
+      "feed_credit_potential": 0,
+      "flora_cells": 812661,
+      "funded_candidate_frontier_cells": 0,
+      "funded_tissue": 649001,
+      "inhibited_cells": 0,
+      "last_tick_visits": 0,
+      "planned_cells": 662747,
+      "potential_relay_sources": 423,
+      "raw_candidate_frontier_ports": 9337,
+      "resident_cell_bytes": 67502592,
+      "resident_chunks": 514,
+      "resource_contact_cells": 0,
+      "roles": [
+        96,
+        71258,
+        15485,
+        240805,
+        67135,
+        411637,
+        0,
+        6245
+      ],
+      "root_bounds": {
+        "height": 115,
+        "width": 8190,
+        "x": 1,
+        "y": 828
+      },
+      "soil_candidate_ports": 0,
+      "soil_credit_potential": 82453888,
+      "species": [
+        {
+          "bounds": {
+            "height": 333,
+            "width": 6338,
+            "x": 536,
+            "y": 569
+          },
+          "count": 98922,
+          "id": 167
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 168
+        },
+        {
+          "bounds": {
+            "height": 309,
+            "width": 6267,
+            "x": 1083,
+            "y": 594
+          },
+          "count": 75758,
+          "id": 169
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 170
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 171
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 172
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 173
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 174
+        },
+        {
+          "bounds": {
+            "height": 62,
+            "width": 7797,
+            "x": 147,
+            "y": 790
+          },
+          "count": 36518,
+          "id": 175
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 176
+        },
+        {
+          "bounds": {
+            "height": 9,
+            "width": 8044,
+            "x": 1,
+            "y": 843
+          },
+          "count": 13057,
+          "id": 177
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 178
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 179
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 180
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 181
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 182
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 183
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 184
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 185
+        },
+        {
+          "bounds": {
+            "height": 855,
+            "width": 7882,
+            "x": 31,
+            "y": 44
+          },
+          "count": 241363,
+          "id": 186
+        },
+        {
+          "bounds": {
+            "height": 355,
+            "width": 7919,
+            "x": 257,
+            "y": 588
+          },
+          "count": 158498,
+          "id": 187
+        },
+        {
+          "bounds": {
+            "height": 280,
+            "width": 6307,
+            "x": 817,
+            "y": 639
+          },
+          "count": 97557,
+          "id": 188
+        },
+        {
+          "bounds": {
+            "height": 236,
+            "width": 6324,
+            "x": 1318,
+            "y": 670
+          },
+          "count": 50967,
+          "id": 189
+        },
+        {
+          "bounds": {
+            "height": 101,
+            "width": 7786,
+            "x": 405,
+            "y": 751
+          },
+          "count": 40021,
+          "id": 190
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 191
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 192
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 193
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 194
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 195
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 196
+        },
+        {
+          "bounds": null,
+          "count": 0,
+          "id": 197
+        }
+      ],
+      "stored_resource": 3854371,
+      "tick": 32768,
+      "water_candidate_ports": 0,
+      "water_quantity": 0,
+      "zero_energy_tissue": 163660
+    }
+  ],
+  "cpu": "Intel(R) Xeon(R) 6975P-C",
+  "expanded_archive_bytes": 61117801,
+  "full_semantic_work_rows": 32768,
+  "literal_pairs": [
+    {
+      "bytes": 50331686,
+      "literal_equal": true,
+      "path": "captures/tick-0.cells",
+      "sha256": "6b264418103fa4b3cd0a708b473dc026068ea6825f8867df2cde8639118bcc30"
+    },
+    {
+      "bytes": 50455200,
+      "literal_equal": true,
+      "path": "captures/tick-0.cyps",
+      "sha256": "6a9b22154118c273606f951355e0a5cda60ea239e221cae202381a893c1f3d31"
+    },
+    {
+      "bytes": 50331686,
+      "literal_equal": true,
+      "path": "captures/tick-1024.cells",
+      "sha256": "67e5d31e2fcd8289b13aeaf9d6a0a784e2737bb24e885139f86076086cf03653"
+    },
+    {
+      "bytes": 50652298,
+      "literal_equal": true,
+      "path": "captures/tick-1024.cyps",
+      "sha256": "aa1f279519d815e1b826330d25655f9bd5cf6676f4151fbdb226b6c0b2633ab5"
+    },
+    {
+      "bytes": 50331686,
+      "literal_equal": true,
+      "path": "captures/tick-16384.cells",
+      "sha256": "925f6e25ced4cd20c691c7ef865e168b540d30b887d09a672026eba12f4995f8"
+    },
+    {
+      "bytes": 50652298,
+      "literal_equal": true,
+      "path": "captures/tick-16384.cyps",
+      "sha256": "86e7429daaef4c16e3911ed861e4aef9a6d09b3575467d6fe945fb8fdfa6977e"
+    },
+    {
+      "bytes": 50331686,
+      "literal_equal": true,
+      "path": "captures/tick-21246.cells",
+      "sha256": "d66a96da589a86a2c768e6cebca6a37cf54518c3250dc783b8cc7b0570315153"
+    },
+    {
+      "bytes": 50652298,
+      "literal_equal": true,
+      "path": "captures/tick-21246.cyps",
+      "sha256": "3d9365c5d5a77703ce7259c26b932c38c2ef3fc6afd0570127e60af2e1998f50"
+    },
+    {
+      "bytes": 50331686,
+      "literal_equal": true,
+      "path": "captures/tick-21247.cells",
+      "sha256": "d66a96da589a86a2c768e6cebca6a37cf54518c3250dc783b8cc7b0570315153"
+    },
+    {
+      "bytes": 50652298,
+      "literal_equal": true,
+      "path": "captures/tick-21247.cyps",
+      "sha256": "545f87b9eea0fd340f430dee39bfe1785ee0ebab996c82e152bc905f68b04085"
+    },
+    {
+      "bytes": 50331686,
+      "literal_equal": true,
+      "path": "captures/tick-254.cells",
+      "sha256": "67a0b0602040a5483ada512dd47ffb228c1148b3ce1e852e4b13a505066d8d71"
+    },
+    {
+      "bytes": 50652298,
+      "literal_equal": true,
+      "path": "captures/tick-254.cyps",
+      "sha256": "e0c7c45a777de4257328e3a81736ca234ee30f5682ab865d5f1052d867cba5ef"
+    },
+    {
+      "bytes": 50331686,
+      "literal_equal": true,
+      "path": "captures/tick-255.cells",
+      "sha256": "c1adebf7ab6621ade51ea8d409c9089dff9e530d14223ebd982be2a8cb0eb81a"
+    },
+    {
+      "bytes": 50652298,
+      "literal_equal": true,
+      "path": "captures/tick-255.cyps",
+      "sha256": "72bc5c9ebaa3726841651e1cadea9c3ee2bb5e22d57c746b05406fd74b50279c"
+    },
+    {
+      "bytes": 50331686,
+      "literal_equal": true,
+      "path": "captures/tick-256.cells",
+      "sha256": "332c80c3e5370c3835916307a11f8af40fc09e65a568cca9356b381013091d30"
+    },
+    {
+      "bytes": 50652298,
+      "literal_equal": true,
+      "path": "captures/tick-256.cyps",
+      "sha256": "b6b4c17a00da84bc0cb9fb58842cb27e698282941a1dda24ed30eac43591b7bb"
+    },
+    {
+      "bytes": 50331686,
+      "literal_equal": true,
+      "path": "captures/tick-257.cells",
+      "sha256": "d3c9ede38cdbd22c7b6824889ae3206c5a2ece4f3030566a51e94136bf0e2f24"
+    },
+    {
+      "bytes": 50652298,
+      "literal_equal": true,
+      "path": "captures/tick-257.cyps",
+      "sha256": "cd77d35b518d9b0d64da008ac5f2cf4feb9982d35ea8357413c541236eed8326"
+    },
+    {
+      "bytes": 50331686,
+      "literal_equal": true,
+      "path": "captures/tick-32768.cells",
+      "sha256": "d66a96da589a86a2c768e6cebca6a37cf54518c3250dc783b8cc7b0570315153"
+    },
+    {
+      "bytes": 50652298,
+      "literal_equal": true,
+      "path": "captures/tick-32768.cyps",
+      "sha256": "776f4eeee38403b488f557826d5722187046c7d7e26686f012e70aa948310a6d"
+    },
+    {
+      "bytes": 50331686,
+      "literal_equal": true,
+      "path": "captures/tick-4096.cells",
+      "sha256": "dbdeb4f2003101905c762f26e4d39c3ed0f75329a2127f50059f37c061c5801c"
+    },
+    {
+      "bytes": 50652298,
+      "literal_equal": true,
+      "path": "captures/tick-4096.cyps",
+      "sha256": "c24da4510814337a2a422bf088ab811532621e117e9c8f30ca3b473e8849f3dd"
+    },
+    {
+      "bytes": 50331686,
+      "literal_equal": true,
+      "path": "captures/tick-64.cells",
+      "sha256": "04589915a17659b295e9eefeb3749a00926db4698622437d1dae6c67a4985b2b"
+    },
+    {
+      "bytes": 50652298,
+      "literal_equal": true,
+      "path": "captures/tick-64.cyps",
+      "sha256": "bada55ef8678d69df241bb73fb7a1a9b5110a1d8f2ffd9978cd8393e7eb77267"
+    },
+    {
+      "bytes": 50331686,
+      "literal_equal": true,
+      "path": "captures/tick-8192.cells",
+      "sha256": "8399dc7ce19b4e1159c595ec427fe0db54bae020ca9d76e5880bd570f082a19f"
+    },
+    {
+      "bytes": 50652298,
+      "literal_equal": true,
+      "path": "captures/tick-8192.cyps",
+      "sha256": "bca0f96dade843c234db66619b9f8e5117ede3fca3bd5187f03cd7c66c64eee8"
+    }
+  ],
+  "logical_bytes_compared": 1312594694,
+  "native_timing_measured": false,
+  "observer_commit": "6beaa2f9245773607ae8abea9f7973a5f7e941de",
+  "observer_tree": "9687e3c3e4f0e03700a7985f982d3d8cb8d048e4",
+  "original_600_second_performance_requirement_executed": false,
+  "physical_owner_acceptance": false,
+  "post_restore": {
+    "candidate": {
+      "continuation_ticks": 64,
+      "continued_physical_equal": true,
+      "initial_physical_equal": true,
+      "restore_ns": 291399403,
+      "save_bytes": 50652298,
+      "save_ns": 303235959
+    },
+    "control": {
+      "continuation_ticks": 64,
+      "continued_physical_equal": true,
+      "initial_physical_equal": true,
+      "restore_ns": 295534673,
+      "save_bytes": 50652298,
+      "save_ns": 302697539
+    }
+  },
+  "raw_members": 565,
+  "raw_work_sha256": "8d6419e08dd1d1ae7f1d3023d94ae63ea0eb1cd349b44dc734c7d199fdf3975c",
+  "roles": {
+    "candidate": {
+      "binary_sha256": "d049bc392f73a01babfe04a57ad47510275a9f09b8dcdf6b6efcdc12ec97ce1b",
+      "compiler": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "native_inputs": 102,
+      "native_summary": {
+        "active_ticks": 21246,
+        "case": "botanical-forest-8192x1024",
+        "checkpoints": [
+          0,
+          64,
+          254,
+          255,
+          256,
+          257,
+          1024,
+          4096,
+          8192,
+          16384,
+          21246,
+          21247,
+          32768
+        ],
+        "completed_original_ticks": 32768,
+        "configured_workers": 1,
+        "final_consecutive_rest_ticks": 11522,
+        "final_flora": 812661,
+        "height": 1024,
+        "moved_cells": 78863415,
+        "native_timing_measured": false,
+        "observed_workers": 1,
+        "original_600_second_performance_gate_executed": false,
+        "post_window_replay_ticks": 64,
+        "requested_ticks": 32768,
+        "rest_ticks": 11522,
+        "schema": 1,
+        "scope": "FUNCTIONAL_LITERAL_STATE_ONLY_NOT_PERFORMANCE_OR_ADMISSION",
+        "status": "passed",
+        "visited_cells": 4555558449,
+        "width": 8192
+      },
+      "process": {
+        "command": [
+          "/home/runner/work/cybersand/cybersand/evidence/largest/roles/candidate/build/candidate/large_forest_literal",
+          "/home/runner/work/cybersand/cybersand/evidence/largest/roles/candidate/captures"
+        ],
+        "cwd": "/home/runner/work/cybersand/cybersand",
+        "exit_kind": "natural",
+        "observer_wall_seconds_not_native_timing": 366.1365317520001,
+        "pid": 2515,
+        "returncode": 0,
+        "started_utc": "2026-12-06T09:04:31Z",
+        "status": "passed",
+        "stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout.log": {
+          "bytes": 1106,
+          "sha256": "f1b79bea3793607e68fcbe3d46c57674252b6db1653386c9705246cca331c365"
+        },
+        "wall_timeout_seconds": 3600
+      },
+      "source": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11"
+    },
+    "control": {
+      "binary_sha256": "1e040b4cd109052dd8e88a1805cb155476ab300006431e1c219f72e248d91751",
+      "compiler": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "native_inputs": 95,
+      "native_summary": {
+        "active_ticks": 21246,
+        "case": "botanical-forest-8192x1024",
+        "checkpoints": [
+          0,
+          64,
+          254,
+          255,
+          256,
+          257,
+          1024,
+          4096,
+          8192,
+          16384,
+          21246,
+          21247,
+          32768
+        ],
+        "completed_original_ticks": 32768,
+        "configured_workers": 1,
+        "final_consecutive_rest_ticks": 11522,
+        "final_flora": 812661,
+        "height": 1024,
+        "moved_cells": 78863415,
+        "native_timing_measured": false,
+        "observed_workers": 1,
+        "original_600_second_performance_gate_executed": false,
+        "post_window_replay_ticks": 64,
+        "requested_ticks": 32768,
+        "rest_ticks": 11522,
+        "schema": 1,
+        "scope": "FUNCTIONAL_LITERAL_STATE_ONLY_NOT_PERFORMANCE_OR_ADMISSION",
+        "status": "passed",
+        "visited_cells": 4555558449,
+        "width": 8192
+      },
+      "process": {
+        "command": [
+          "/home/runner/work/cybersand/cybersand/evidence/largest/roles/control/build/control/large_forest_literal",
+          "/home/runner/work/cybersand/cybersand/evidence/largest/roles/control/captures"
+        ],
+        "cwd": "/home/runner/work/cybersand/cybersand",
+        "exit_kind": "natural",
+        "observer_wall_seconds_not_native_timing": 1279.296365596,
+        "pid": 2297,
+        "returncode": 0,
+        "started_utc": "2026-12-06T08:42:42Z",
+        "status": "passed",
+        "stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout.log": {
+          "bytes": 1106,
+          "sha256": "f1b79bea3793607e68fcbe3d46c57674252b6db1653386c9705246cca331c365"
+        },
+        "wall_timeout_seconds": 3600
+      },
+      "source": "867b31fcb3bee9a7b092e74641e30053fe1bb27a"
+    }
+  },
+  "run_attempt": 1,
+  "run_id": 47629145617,
+  "schema": "cybersand.megaflora-008.independent-largest-functional-review.v1",
+  "scope": "Actual final-source original full largest-world functional and supported Restore population; separate 3600-wall budget",
+  "source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+  "states": [
+    {
+      "content_hash": "ae06f587199d1ba0",
+      "dense_tuple_bytes": 50331686,
+      "dense_tuple_cells": 8388608,
+      "observed_workers_last_tick": 0,
+      "physical_hash": "9956253e8eaedb6c",
+      "physical_hash_version": 2,
+      "save_format_version": 2,
+      "saved_state_bytes": 50455200,
+      "state_hash": "1d089ba8b89dff21",
+      "tick": 0
+    },
+    {
+      "content_hash": "fca3cafd29fe4c08",
+      "dense_tuple_bytes": 50331686,
+      "dense_tuple_cells": 8388608,
+      "observed_workers_last_tick": 1,
+      "physical_hash": "eecb49d851036af0",
+      "physical_hash_version": 2,
+      "save_format_version": 2,
+      "saved_state_bytes": 50652298,
+      "state_hash": "206d5fa7a35234e0",
+      "tick": 64
+    },
+    {
+      "content_hash": "a41b9c44cc7e8ce5",
+      "dense_tuple_bytes": 50331686,
+      "dense_tuple_cells": 8388608,
+      "observed_workers_last_tick": 1,
+      "physical_hash": "75dfcd26e35895e3",
+      "physical_hash_version": 2,
+      "save_format_version": 2,
+      "saved_state_bytes": 50652298,
+      "state_hash": "e984462e35e0e0fa",
+      "tick": 254
+    },
+    {
+      "content_hash": "a3f9c8870ccc6884",
+      "dense_tuple_bytes": 50331686,
+      "dense_tuple_cells": 8388608,
+      "observed_workers_last_tick": 1,
+      "physical_hash": "19c5f66fc71f893a",
+      "physical_hash_version": 2,
+      "save_format_version": 2,
+      "saved_state_bytes": 50652298,
+      "state_hash": "cdbc51e1e40315c4",
+      "tick": 255
+    },
+    {
+      "content_hash": "83c2f9d03f2388c7",
+      "dense_tuple_bytes": 50331686,
+      "dense_tuple_cells": 8388608,
+      "observed_workers_last_tick": 1,
+      "physical_hash": "9a40dddaf2ab7c37",
+      "physical_hash_version": 2,
+      "save_format_version": 2,
+      "saved_state_bytes": 50652298,
+      "state_hash": "67bb0aed1e194b96",
+      "tick": 256
+    },
+    {
+      "content_hash": "bf3bcfdc10a2084c",
+      "dense_tuple_bytes": 50331686,
+      "dense_tuple_cells": 8388608,
+      "observed_workers_last_tick": 1,
+      "physical_hash": "6745a73df6e84ba7",
+      "physical_hash_version": 2,
+      "save_format_version": 2,
+      "saved_state_bytes": 50652298,
+      "state_hash": "91abeee3cc3e946d",
+      "tick": 257
+    },
+    {
+      "content_hash": "febe616d2a5b055d",
+      "dense_tuple_bytes": 50331686,
+      "dense_tuple_cells": 8388608,
+      "observed_workers_last_tick": 1,
+      "physical_hash": "dec3dc356cbb3c35",
+      "physical_hash_version": 2,
+      "save_format_version": 2,
+      "saved_state_bytes": 50652298,
+      "state_hash": "779d32dbf48e20b4",
+      "tick": 1024
+    },
+    {
+      "content_hash": "d9f3ad4d83979487",
+      "dense_tuple_bytes": 50331686,
+      "dense_tuple_cells": 8388608,
+      "observed_workers_last_tick": 1,
+      "physical_hash": "9cea91084e8204fa",
+      "physical_hash_version": 2,
+      "save_format_version": 2,
+      "saved_state_bytes": 50652298,
+      "state_hash": "6f496420663c3926",
+      "tick": 4096
+    },
+    {
+      "content_hash": "ef0689931152ad28",
+      "dense_tuple_bytes": 50331686,
+      "dense_tuple_cells": 8388608,
+      "observed_workers_last_tick": 1,
+      "physical_hash": "1f7ad0ca0ecfab57",
+      "physical_hash_version": 2,
+      "save_format_version": 2,
+      "saved_state_bytes": 50652298,
+      "state_hash": "acab85ed74cac307",
+      "tick": 8192
+    },
+    {
+      "content_hash": "ee602d530bf5a97d",
+      "dense_tuple_bytes": 50331686,
+      "dense_tuple_cells": 8388608,
+      "observed_workers_last_tick": 1,
+      "physical_hash": "df58968cc29f64c7",
+      "physical_hash_version": 2,
+      "save_format_version": 2,
+      "saved_state_bytes": 50652298,
+      "state_hash": "948ee872e0ed11e8",
+      "tick": 16384
+    },
+    {
+      "content_hash": "417c0de03731a2d1",
+      "dense_tuple_bytes": 50331686,
+      "dense_tuple_cells": 8388608,
+      "observed_workers_last_tick": 1,
+      "physical_hash": "451e9bbd7eed81d3",
+      "physical_hash_version": 2,
+      "save_format_version": 2,
+      "saved_state_bytes": 50652298,
+      "state_hash": "4ca7937869719ae5",
+      "tick": 21246
+    },
+    {
+      "content_hash": "417c0de03731a2d1",
+      "dense_tuple_bytes": 50331686,
+      "dense_tuple_cells": 8388608,
+      "observed_workers_last_tick": 0,
+      "physical_hash": "4d67dd91f216f6ac",
+      "physical_hash_version": 2,
+      "save_format_version": 2,
+      "saved_state_bytes": 50652298,
+      "state_hash": "cb1dc9f9fb6de8a8",
+      "tick": 21247
+    },
+    {
+      "content_hash": "417c0de03731a2d1",
+      "dense_tuple_bytes": 50331686,
+      "dense_tuple_cells": 8388608,
+      "observed_workers_last_tick": 0,
+      "physical_hash": "8ea5dd1f5e0c076f",
+      "physical_hash_version": 2,
+      "save_format_version": 2,
+      "saved_state_bytes": 50652298,
+      "state_hash": "2104c6a17af9e1e7",
+      "tick": 32768
+    }
+  ],
+  "status": "passed"
+}

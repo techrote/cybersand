@@ -1,0 +1,34 @@
+{
+  "original_reader_sha256": "0449a096739dc9118cde8a676d4a9a46eeb947f1530ccba74168cd15c8f45e79",
+  "adapted_reader_sha256": "cca0f85f6f9803ad73fd772b92fcfc4be33aeafa182a49a872cba7ca4c16f9bd",
+  "identity_replacements": {
+    "58186571629d0eba0cd9616b14b04b60921c77a5": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+    "8db3506bf5664fe7c1dae20c7f0edd73734cb42e": "6beaa2f9245773607ae8abea9f7973a5f7e941de",
+    "b5a8690b16f20be5041be2cd7c09a19776165352": "6beaa2f9245773607ae8abea9f7973a5f7e941de",
+    "87e07d77c40b2ac2539e12b7a77b7b36a6dbe85b": "9687e3c3e4f0e03700a7985f982d3d8cb8d048e4",
+    "15700529049": "15979024127",
+    "26808153": "26870687",
+    "d9f0234a6e59bb0a45df88b9b99b359a7104f4fdcb7b1dd9e7cb790b76b75db5": "1095498e7cb1f0887c0dcd936288c892179ea14defc672a4bca8dd15331973e9",
+    "47068777381": "47629145617",
+    "cybersand.material-closure-003.independent-monumental-review.v1": "cybersand.megaflora-008.independent-monumental-review.v1"
+  },
+  "scientific_validation_changes": false,
+  "imported_inputs": [
+    {
+      "path": "tools/megaflora_performance/compare.py",
+      "sha256": "fe9a247c0e5c749091eb093e9958779cb42ac7fc621c655872ca57803dece373"
+    },
+    {
+      "path": "tools/megaflora_performance/delivery_contract.py",
+      "sha256": "8903358d8e7514c0ed90be4700b3fbf14502d42cea293268bf7e0e50977f0df0"
+    },
+    {
+      "path": "tools/megaflora_performance/preservation.py",
+      "sha256": "59661a3f21b0650d4bb24e173525cbe94b022404691eb551823484c0ea4cb1d5"
+    },
+    {
+      "path": "tools/megaflora_performance/woody_preservation.py",
+      "sha256": "cf59cab4a321298a64df0131f2b05e2e862dfdb0123b296eb406999de83a2010"
+    }
+  ]
+}

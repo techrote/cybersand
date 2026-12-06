@@ -1,0 +1,17 @@
+{
+  "kind": "largest-functional",
+  "prior_adapter_sha256": "2a1fb253038db2a7a29c0a6e76611e341a36b7ac597f407b43bedd15c08d2c71",
+  "adapted_reader_sha256": "96cf5ce7e5fba66b9319243251224d3ab2b737bc4e449e7ff3b36540c71fb6b4",
+  "identity_replacements": {
+    "a4c76d2b780c73363845674ff4fe8f8e96f9f733": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+    "2bc662059896cffb770d6d83b42a4a345386d4dd": "6beaa2f9245773607ae8abea9f7973a5f7e941de",
+    "3bdfa7ed66e6a6a5f1eb9197350986e06f152978": "9687e3c3e4f0e03700a7985f982d3d8cb8d048e4",
+    "15978007371": "15980570226",
+    "d2df9bddfda5d5f84b3d5550e77fa847870cfdeaf28c9eeba7e81a1361ae7585": "e759d5cdacebbbfbbf0ab3d7ba663db99d3043aff7c892e109c663d8739509f9",
+    "43608342": "43607199",
+    "47624191452": "47629145617"
+  },
+  "scientific_checks_changed": false,
+  "member_population_changed": false,
+  "native_execution_repeated": false
+}

@@ -11,6 +11,9 @@ The current owner mandate explicitly requires resolution of predecessor-comparis
 The [original contract recovery](independent-review/original-botanical-cost-contract.json) authenticates the introducing driver, retained current driver, both native apparatus versions and historical admission records. The original predecessor timings are explicitly advisory; the original ordinary 0.95 retention and 1.10 tail gates are separate. There is no predecessor throughput floor or p99 ceiling to waive.
 
 The original cost job must still execute and retain all 47 build/execution receipts. Its native population contains 25 scale windows, 16 predecessor comparison processes and one wake observer. Six non-rest predecessor pairs, both original M1 rested executions, all scale windows, worker parity, water conservation and save/restore obligations must complete under the existing predicates. Only the two recorded modern-candidate rest refusals may receive the prospective disposition: workers 1 and 4, 8191 completed updates, positive active blocks, no cut event, and the exact original `rested cut fixture has not reached sleep` diagnostic. The original workflow remains red and its requirement status remains `failed`.
+The original cost artifact retains the candidate build/execution digest receipts,
+but not that executable itself; this limitation remains explicit. The separate
+delayed-cost artifact retains both actual native executables for independent hashing.
 
 This is a real difference between the accepted biological generations. The original M1 lineage reaches rest before the fixed tick-8192 intervention. The expanded accepted biology remains active at that time. Shortening its growth or reporting active cells as resting would violate the mandate. The recovered original contract and complete retained rows identify the incompatibility directly.
 
@@ -21,7 +24,7 @@ The additional mandatory observation `prospective-predecessor-performance-contra
 - Eight pure timing runs: control/candidate/candidate/control at both one and four workers.
 - Four separate literal witnesses: both native sources at both worker counts.
 - All 49,152 updates in every process, the same authored recipe and cut geometry, the unchanged 600-second native deadline, and the complete growth, quiet and recovery costs.
-- The registered fixed intervention before tick 32768, 256 verified quiet updates before it, and the separately reduced inclusive 8193-update recovery interval. Full post-intervention and whole-window costs remain visible.
+- The registered fixed intervention before tick 32768, 256 verified quiet updates before it, and the separately reduced inclusive 8193-update recovery interval. Whole-window, active, rest, pre-damage, pre-damage-active, matched recovery, active matched recovery, full recovery, active full recovery and the verified quiet interval are all reduced from the same retained ticks.
 - Exact same-source biological work and state between timing and witness runs and across workers; source, compiler, actual executable and raw-input custody; every favorable and unfavorable elapsed/p99 ratio.
 
 The fixed delayed experiment is explicitly a **supplementary full-cost comparison**. Its intervention is not observation-derived protocol B. It does not establish cross-lineage state equality or direct M1-versus-modern timing under A/B. Earlier immutable supplementary reports can retain their then-pending adjudication flag; the present admission register records the separately authorized 008 disposition without editing those reports.

@@ -1,0 +1,35 @@
+{
+  "all_archive_member_sha256": {
+    "build/renaissance-linux/libcybersand_native.linux.x86_64.so": "c53988f8fad536c7d8e34c02b53e50dc4718c5cdf7d49cf3db519047dcaa947d",
+    "build/renaissance-linux/material-audition-candidate.json": "124985a60fdb63c90d6bc18f2e39346d76112a8a2a3d2e776f98b419f67c3653",
+    "build/renaissance-linux/toolchain.txt": "2b1bd368392c9fc676520fa1be428d6662261ea97526df121f732960d8d09331",
+    "evidence/extension-linux.log": "c53d5b3baef2d903474b48f2a73c7e8d29d289120eab52794c741dd6f3568719",
+    "evidence/godot-cpp-linux.log": "9dcadd5a481c927aeaf87c18e82cc881efa2ae0ab7e250c615e5d697c56a1302",
+    "evidence/linux-runtime-floor.log": "4ffe4701650ea55c729c88d89ed92ef01dfb620c95d2c70bec295b457c2d2d3e",
+    "evidence/linux-toolchain.txt": "2b1bd368392c9fc676520fa1be428d6662261ea97526df121f732960d8d09331"
+  },
+  "artifact_bytes": 2343506,
+  "artifact_id": 15979570878,
+  "artifact_sha256": "6006628b601cdf1a7edd7a346ae651735dd91afc823ebaae2300ac622b38a659",
+  "declared_CRLF_normalized_inputs": [
+    "tools/swarm45/fixtures/ui_process_q5/windows-create.process.json",
+    "tools/swarm45/fixtures/ui_process_q5/windows-create.stdout.txt",
+    "tools/swarm45/fixtures/ui_process_q5/windows-reopen.process.json",
+    "tools/swarm45/fixtures/ui_process_q5/windows-reopen.stdout.txt"
+  ],
+  "execution_inputs_verified": 2990,
+  "native_bytes": 5791464,
+  "native_inputs_verified": 132,
+  "native_sha256": "c53988f8fad536c7d8e34c02b53e50dc4718c5cdf7d49cf3db519047dcaa947d",
+  "physical_owner_acceptance": false,
+  "registered_application_inputs_verified": 1378,
+  "runtime_publication_eligible": false,
+  "schema": "cybersand.megaflora008.runtime-custody.v1",
+  "scope": "Exact source-bound runtime/input/toolchain custody; application execution separately required",
+  "source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+  "source_tree": "8337bea4497d4e1b6f85be2099172ed579f6219b",
+  "status": "PASS-RUNTIME-BYTE-CUSTODY",
+  "toolchain_drift": false,
+  "toolchain_sha256": "2b1bd368392c9fc676520fa1be428d6662261ea97526df121f732960d8d09331",
+  "workflow_run": 47628568126
+}

@@ -25,6 +25,7 @@ def performance_observation():
         'original_native_processes': 42, 'original_scale_windows_complete': 25,
         'original_wake_observer_windows_complete': 1, 'original_complete_predecessor_pairs': 6,
         'original_predecessor_rested_windows_complete': 2,
+        'original_candidate_executable_evidence_scope': 'producer build and execution receipts; executable bytes not retained',
         'original_candidate_native_budget_seconds': 600, 'original_predecessor_native_budget_seconds': 600,
         'cost_control_source': '19f98ffbfe9d7c3d4678943a64269ac4a0f7d31d',
         'cost_workers': [1, 4], 'cost_full_updates': 49152, 'cost_fixed_cut_before_tick': 32768,
@@ -34,7 +35,7 @@ def performance_observation():
         'cost_is_observation_derived_protocol_b': False, 'cost_primary_timing_contains_literal_witness': False,
         'cost_all_growth_quiet_and_recovery_intervals_retained': True,
         'same_authored_recipe_and_requested_windows_verified': True,
-        'actual_source_binary_and_raw_input_custody_verified': True,
+        'cost_actual_source_binary_and_raw_input_custody_verified': True,
         'same_source_timing_witness_and_worker_semantics_exact': True,
         'all_unfavorable_cost_ratios_retained': True, 'new_predecessor_numeric_threshold': None,
         'other_original_failures_waived': False, 'biology_changed_for_qualification': False,
@@ -42,7 +43,7 @@ def performance_observation():
             active_blocks_after=16, message='MEGAFLORA_SCALE_FAIL rested cut fixture has not reached sleep') for w in (1, 4)],
         'reported_costs': [dict(workers=w, phases={name: {
             'candidate_over_predecessor_elapsed': 1.4, 'candidate_over_predecessor_p99': 1.2}
-            for name in ('full', 'matched_post_damage', 'full_post_damage')}) for w in (1, 4)],
+            for name in subject.PERFORMANCE_COST_PHASES}) for w in (1, 4)],
     }
     return row
 

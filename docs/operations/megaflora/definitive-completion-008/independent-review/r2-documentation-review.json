@@ -1,0 +1,130 @@
+{
+  "schema": "cybersand.megaflora008.documentation-independent-review.v1",
+  "status": "passed",
+  "source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+  "source_tree": "8337bea4497d4e1b6f85be2099172ed579f6219b",
+  "run_id": 47628568126,
+  "job_id": 146015996482,
+  "artifact_id": 15980426729,
+  "artifact_sha256": "21ea730c2a3439860da2b7bc3ee3f23e7ce8b00467e02a0df9dae7161e7d687b",
+  "source_bound_helper_receipt": {
+    "schema": "cybersand.material-convergence.documentation.v1",
+    "qualified_source": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+    "checked_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+    "checked_tree": "8337bea4497d4e1b6f85be2099172ed579f6219b",
+    "scope": "exact-source-documentation",
+    "companion": {
+      "source_commit": "6a58311982941b75f46e22109a0829e5acb83c7e",
+      "files_sha256": {
+        "SOURCE-PROVENANCE.json": "49b86e67fa7b753f7e0904923a66192aed0348c280a46ef6750c0392e193f30d",
+        "docs/WEB_THREADING.md": "85b13f5d943ad6017fa4fa264bf8f9a54c9d49f80e40697a770d0524a3b9cd34",
+        "docs/LOCAL_DEVELOPMENT.md": "fafc00052588507c63380fbe312b875345699a5a145a4135ea81de461d0ab95d",
+        "tools/dev.py": "e9aaee35d135012f24b030acccb25d76f0e38893c58ff019138880f73f50f8ea",
+        "validation/browser-results.json": "de154dd896b78384069be360c0f9424efa2ade182e6729eca6a242fcf9839839"
+      }
+    },
+    "checks": [
+      {
+        "name": "documentation",
+        "command": [
+          "/usr/bin/python3",
+          "tools/ci/check_docs.py"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "log": "documentation.log",
+        "log_sha256": "d0fbcc1b1ae9275c84d7e8de78f0c209744bd7abe320243d43a6dd012eed3bea",
+        "status": "passed"
+      },
+      {
+        "name": "historical-integrity",
+        "command": [
+          "/usr/bin/python3",
+          "tools/ci/check_m11_consistency.py"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "log": "historical-integrity.log",
+        "log_sha256": "8a902e9528f585b5d77d40881ac2df4076bff609ad23191bf56b26a0b8d79f3d",
+        "status": "passed"
+      },
+      {
+        "name": "retrieval-frozen",
+        "command": [
+          "/usr/bin/python3",
+          "tools/docs/retrieval_eval.py",
+          "--output",
+          "/home/runner/work/cybersand/cybersand/evidence/documentation/retrieval-frozen.json"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "log": "retrieval-frozen.log",
+        "log_sha256": "82c1f6140ce53fb71587966122f883b13f326c7473773543d08c10394b882061",
+        "status": "passed"
+      },
+      {
+        "name": "retrieval-challenges",
+        "command": [
+          "/usr/bin/python3",
+          "tools/docs/retrieval_eval.py",
+          "--queries",
+          "docs/reference/retrieval-challenges.json",
+          "--output",
+          "/home/runner/work/cybersand/cybersand/evidence/documentation/retrieval-challenges.json"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "log": "retrieval-challenges.log",
+        "log_sha256": "4f7e5d21db77cd52702cbad599ee5753b4f34f7ebb31b008b46ad3fb80e22dcb",
+        "status": "passed"
+      }
+    ],
+    "status": "passed",
+    "disposition": "Draft/HOLD",
+    "physical_owner_acceptance": "incomplete",
+    "limitations": [
+      "Committed identity does not replace native or application execution.",
+      "This check neither publishes nor materializes unrelated retained runtimes."
+    ]
+  },
+  "raw_members": {
+    "documentation.log": {
+      "bytes": 470,
+      "sha256": "d0fbcc1b1ae9275c84d7e8de78f0c209744bd7abe320243d43a6dd012eed3bea"
+    },
+    "historical-integrity.log": {
+      "bytes": 308,
+      "sha256": "8a902e9528f585b5d77d40881ac2df4076bff609ad23191bf56b26a0b8d79f3d"
+    },
+    "preflight.json": {
+      "bytes": 2885,
+      "sha256": "c18fd54eaf56936f2f9baec3698de340d778511957c49a84aca27a3a10a4237a"
+    },
+    "retrieval-challenges.contexts.md": {
+      "bytes": 2517401,
+      "sha256": "23553a551fd9230ab421a1b3bb580aec40fba97d56d220202176f7fbd5dc911b"
+    },
+    "retrieval-challenges.log": {
+      "bytes": 26338,
+      "sha256": "4f7e5d21db77cd52702cbad599ee5753b4f34f7ebb31b008b46ad3fb80e22dcb"
+    },
+    "retrieval-frozen.contexts.md": {
+      "bytes": 367778,
+      "sha256": "09e5c5f7ad37bb5177368d1edbdf85d0fa25321d6e52962495ec22bbcf1b32e3"
+    },
+    "retrieval-challenges.json": {
+      "bytes": 2908596,
+      "sha256": "94dafc91a27cd8a57233d056f4e19589b9e31f478122317cda801e306d960234"
+    },
+    "retrieval-frozen.json": {
+      "bytes": 478527,
+      "sha256": "016767c0171af8add5a7388e61e0a063b1d9ada87caeea14a71394c7f91dc9c0"
+    },
+    "retrieval-frozen.log": {
+      "bytes": 4582,
+      "sha256": "82c1f6140ce53fb71587966122f883b13f326c7473773543d08c10394b882061"
+    }
+  },
+  "companion_git_bytes_independently_verified": true,
+  "scope": "All four original exact-R2 documentary contracts and raw hashes passed. Subsequent evidence/apparatus documentation requires its own final-head check. No native or runtime publication claim."
+}

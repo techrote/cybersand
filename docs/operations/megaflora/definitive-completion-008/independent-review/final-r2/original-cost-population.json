@@ -1,0 +1,883 @@
+{
+  "archive_sha256": "708e64e6d91aa29bd85d28e15fb8e10a5e15987bae0c06d39e5b20133fad4e67",
+  "build_processes": 5,
+  "candidate_binary_raw_bytes_in_this_artifact": false,
+  "candidate_binary_scope": "Original producer build and execution identity receipt; this artifact retains the predecessor executable but not the candidate executable bytes",
+  "candidate_refusals": [
+    {
+      "cut_occurred": false,
+      "last_work_row": {
+        "active_blocks_after": "16",
+        "active_chunks_after": "3",
+        "active_chunks_before": "3",
+        "chunk_allocations": "0",
+        "deferred_events": "0",
+        "dirty_chunks": "82",
+        "moved_cells": "61",
+        "native_ns": "154834",
+        "observed_workers": "1",
+        "phase_0_jobs": "1",
+        "phase_1_jobs": "2",
+        "phase_2_jobs": "1",
+        "phase_3_jobs": "1",
+        "scheduled_cores": "5",
+        "temperature_field_allocations": "0",
+        "tick": "8191",
+        "visited_cells": "1703"
+      },
+      "original_assertion": "MEGAFLORA_SCALE_FAIL rested cut fixture has not reached sleep\n",
+      "process": {
+        "command": [
+          "/home/runner/work/cybersand/cybersand/build/megaflora002-objects/megaflora_scale",
+          "/home/runner/work/cybersand/cybersand/evidence/botanical-performance/comparisons/candidate/w1",
+          "--case",
+          "rested-cut-recovery-2048x1024",
+          "--workers",
+          "1",
+          "--seconds",
+          "600",
+          "--no-captures",
+          "--source-label",
+          "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11"
+        ],
+        "log_sha256": "4b76d8deeb10e9109f4d46c77bd58ffa1471bac00f6ae5535f81ff89255c7571",
+        "name": "compare-rested-cut-recovery-2048x1024-candidate-w1",
+        "returncode": 1,
+        "seconds": 31.257164775000035,
+        "timeout_seconds": 1200
+      }
+    },
+    {
+      "cut_occurred": false,
+      "last_work_row": {
+        "active_blocks_after": "16",
+        "active_chunks_after": "3",
+        "active_chunks_before": "3",
+        "chunk_allocations": "0",
+        "deferred_events": "0",
+        "dirty_chunks": "82",
+        "moved_cells": "61",
+        "native_ns": "159165",
+        "observed_workers": "1",
+        "phase_0_jobs": "1",
+        "phase_1_jobs": "2",
+        "phase_2_jobs": "1",
+        "phase_3_jobs": "1",
+        "scheduled_cores": "5",
+        "temperature_field_allocations": "0",
+        "tick": "8191",
+        "visited_cells": "1703"
+      },
+      "original_assertion": "MEGAFLORA_SCALE_FAIL rested cut fixture has not reached sleep\n",
+      "process": {
+        "command": [
+          "/home/runner/work/cybersand/cybersand/build/megaflora002-objects/megaflora_scale",
+          "/home/runner/work/cybersand/cybersand/evidence/botanical-performance/comparisons/candidate/w4",
+          "--case",
+          "rested-cut-recovery-2048x1024",
+          "--workers",
+          "4",
+          "--seconds",
+          "600",
+          "--no-captures",
+          "--source-label",
+          "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11"
+        ],
+        "log_sha256": "4b76d8deeb10e9109f4d46c77bd58ffa1471bac00f6ae5535f81ff89255c7571",
+        "name": "compare-rested-cut-recovery-2048x1024-candidate-w4",
+        "returncode": 1,
+        "seconds": 17.96139268799999,
+        "timeout_seconds": 1200
+      }
+    }
+  ],
+  "complete_native_processes": 40,
+  "cross_lineage_state_equality_claimed": false,
+  "exact_original_command_order_and_arguments": true,
+  "hardware": {
+    "affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+    "cpu_model_source": "/proc/cpuinfo:model name",
+    "frequency_or_contention_controlled": false,
+    "logical_cpus": 4,
+    "machine": "x86_64"
+  },
+  "historical_failures_relabelled": false,
+  "native_execution_repeated": false,
+  "native_processes": 42,
+  "non_rest_predecessor_pairs": [
+    {
+      "biological_counts": {
+        "candidate": {
+          "cut_cells": 0,
+          "final_flora": 6706,
+          "moved_cells": 390194,
+          "visited_cells": 7527062
+        },
+        "predecessor": {
+          "cut_cells": 0,
+          "final_flora": 3570,
+          "moved_cells": 313500,
+          "visited_cells": 3951897
+        }
+      },
+      "case": "isolated-2048x1024",
+      "phases": {
+        "active_window": {
+          "candidate": {
+            "maximum_active_blocks": 374,
+            "p50_ms": 0.547921,
+            "p95_ms": 0.894309,
+            "p99_ms": 0.929224,
+            "seconds": 1.073223694,
+            "semantic_ticks_per_second": 1908.2694609237728,
+            "ticks": 2048,
+            "visited_cells": 7527062
+          },
+          "candidate_over_predecessor_elapsed": 0.9548494536864318,
+          "candidate_over_predecessor_p99": 1.0109909239469843,
+          "predecessor": {
+            "maximum_active_blocks": 374,
+            "p50_ms": 0.522948,
+            "p95_ms": 0.890036,
+            "p99_ms": 0.919122,
+            "seconds": 1.123971627,
+            "semantic_ticks_per_second": 1822.1100522495663,
+            "ticks": 2048,
+            "visited_cells": 3951897
+          }
+        },
+        "all_window": {
+          "candidate": {
+            "maximum_active_blocks": 374,
+            "p50_ms": 0.547921,
+            "p95_ms": 0.894309,
+            "p99_ms": 0.929224,
+            "seconds": 1.073223694,
+            "semantic_ticks_per_second": 1908.2694609237728,
+            "ticks": 2048,
+            "visited_cells": 7527062
+          },
+          "candidate_over_predecessor_elapsed": 0.9548494536864318,
+          "candidate_over_predecessor_p99": 1.0109909239469843,
+          "predecessor": {
+            "maximum_active_blocks": 374,
+            "p50_ms": 0.522948,
+            "p95_ms": 0.890036,
+            "p99_ms": 0.919122,
+            "seconds": 1.123971627,
+            "semantic_ticks_per_second": 1822.1100522495663,
+            "ticks": 2048,
+            "visited_cells": 3951897
+          }
+        },
+        "rest_window": {
+          "candidate": {
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "seconds": 0,
+            "semantic_ticks_per_second": null,
+            "ticks": 0
+          },
+          "candidate_over_predecessor_elapsed": null,
+          "candidate_over_predecessor_p99": null,
+          "predecessor": {
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "seconds": 0,
+            "semantic_ticks_per_second": null,
+            "ticks": 0
+          }
+        }
+      },
+      "planned_ticks": 2048,
+      "recipe_sha256": "49f613d06a311b647b48185bfd408d62a20937028fcd7e7b41e85f675fe15b3e",
+      "workers": 1
+    },
+    {
+      "biological_counts": {
+        "candidate": {
+          "cut_cells": 0,
+          "final_flora": 6706,
+          "moved_cells": 390194,
+          "visited_cells": 7527062
+        },
+        "predecessor": {
+          "cut_cells": 0,
+          "final_flora": 3570,
+          "moved_cells": 313500,
+          "visited_cells": 3951897
+        }
+      },
+      "case": "isolated-2048x1024",
+      "phases": {
+        "active_window": {
+          "candidate": {
+            "maximum_active_blocks": 374,
+            "p50_ms": 0.551097,
+            "p95_ms": 0.895898,
+            "p99_ms": 0.930356,
+            "seconds": 1.073613904,
+            "semantic_ticks_per_second": 1907.5758914538053,
+            "ticks": 2048,
+            "visited_cells": 7527062
+          },
+          "candidate_over_predecessor_elapsed": 0.9426469477277718,
+          "candidate_over_predecessor_p99": 0.6114194421388074,
+          "predecessor": {
+            "maximum_active_blocks": 374,
+            "p50_ms": 0.524644,
+            "p95_ms": 0.900888,
+            "p99_ms": 1.521633,
+            "seconds": 1.138935321,
+            "semantic_ticks_per_second": 1798.1705916380129,
+            "ticks": 2048,
+            "visited_cells": 3951897
+          }
+        },
+        "all_window": {
+          "candidate": {
+            "maximum_active_blocks": 374,
+            "p50_ms": 0.551097,
+            "p95_ms": 0.895898,
+            "p99_ms": 0.930356,
+            "seconds": 1.073613904,
+            "semantic_ticks_per_second": 1907.5758914538053,
+            "ticks": 2048,
+            "visited_cells": 7527062
+          },
+          "candidate_over_predecessor_elapsed": 0.9426469477277718,
+          "candidate_over_predecessor_p99": 0.6114194421388074,
+          "predecessor": {
+            "maximum_active_blocks": 374,
+            "p50_ms": 0.524644,
+            "p95_ms": 0.900888,
+            "p99_ms": 1.521633,
+            "seconds": 1.138935321,
+            "semantic_ticks_per_second": 1798.1705916380129,
+            "ticks": 2048,
+            "visited_cells": 3951897
+          }
+        },
+        "rest_window": {
+          "candidate": {
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "seconds": 0,
+            "semantic_ticks_per_second": null,
+            "ticks": 0
+          },
+          "candidate_over_predecessor_elapsed": null,
+          "candidate_over_predecessor_p99": null,
+          "predecessor": {
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "seconds": 0,
+            "semantic_ticks_per_second": null,
+            "ticks": 0
+          }
+        }
+      },
+      "planned_ticks": 2048,
+      "recipe_sha256": "49f613d06a311b647b48185bfd408d62a20937028fcd7e7b41e85f675fe15b3e",
+      "workers": 4
+    },
+    {
+      "biological_counts": {
+        "candidate": {
+          "cut_cells": 0,
+          "final_flora": 80611,
+          "moved_cells": 4079684,
+          "visited_cells": 94306941
+        },
+        "predecessor": {
+          "cut_cells": 0,
+          "final_flora": 31356,
+          "moved_cells": 1578911,
+          "visited_cells": 29359524
+        }
+      },
+      "case": "grove-2048x1024",
+      "phases": {
+        "active_window": {
+          "candidate": {
+            "maximum_active_blocks": 460,
+            "p50_ms": 7.19937,
+            "p95_ms": 8.788215,
+            "p99_ms": 8.925115,
+            "seconds": 13.248269735,
+            "semantic_ticks_per_second": 154.58622453840007,
+            "ticks": 2048,
+            "visited_cells": 94306941
+          },
+          "candidate_over_predecessor_elapsed": 1.6883098644258185,
+          "candidate_over_predecessor_p99": 1.7116293600199601,
+          "predecessor": {
+            "maximum_active_blocks": 379,
+            "p50_ms": 4.0176,
+            "p95_ms": 5.024704,
+            "p99_ms": 5.214397,
+            "seconds": 7.847060551,
+            "semantic_ticks_per_second": 260.98944779252537,
+            "ticks": 2048,
+            "visited_cells": 29359524
+          }
+        },
+        "all_window": {
+          "candidate": {
+            "maximum_active_blocks": 460,
+            "p50_ms": 7.19937,
+            "p95_ms": 8.788215,
+            "p99_ms": 8.925115,
+            "seconds": 13.248269735,
+            "semantic_ticks_per_second": 154.58622453840007,
+            "ticks": 2048,
+            "visited_cells": 94306941
+          },
+          "candidate_over_predecessor_elapsed": 1.6883098644258185,
+          "candidate_over_predecessor_p99": 1.7116293600199601,
+          "predecessor": {
+            "maximum_active_blocks": 379,
+            "p50_ms": 4.0176,
+            "p95_ms": 5.024704,
+            "p99_ms": 5.214397,
+            "seconds": 7.847060551,
+            "semantic_ticks_per_second": 260.98944779252537,
+            "ticks": 2048,
+            "visited_cells": 29359524
+          }
+        },
+        "rest_window": {
+          "candidate": {
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "seconds": 0,
+            "semantic_ticks_per_second": null,
+            "ticks": 0
+          },
+          "candidate_over_predecessor_elapsed": null,
+          "candidate_over_predecessor_p99": null,
+          "predecessor": {
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "seconds": 0,
+            "semantic_ticks_per_second": null,
+            "ticks": 0
+          }
+        }
+      },
+      "planned_ticks": 2048,
+      "recipe_sha256": "87e5eb40177cea9284d76eca062a991ce0e30182317414ad0ddc5e365659f0a0",
+      "workers": 1
+    },
+    {
+      "biological_counts": {
+        "candidate": {
+          "cut_cells": 0,
+          "final_flora": 80611,
+          "moved_cells": 4079684,
+          "visited_cells": 94306941
+        },
+        "predecessor": {
+          "cut_cells": 0,
+          "final_flora": 31356,
+          "moved_cells": 1578911,
+          "visited_cells": 29359524
+        }
+      },
+      "case": "grove-2048x1024",
+      "phases": {
+        "active_window": {
+          "candidate": {
+            "maximum_active_blocks": 460,
+            "p50_ms": 3.997531,
+            "p95_ms": 4.587112,
+            "p99_ms": 4.750251,
+            "seconds": 7.132251576,
+            "semantic_ticks_per_second": 287.14634897225335,
+            "ticks": 2048,
+            "visited_cells": 94306941
+          },
+          "candidate_over_predecessor_elapsed": 1.5990913409986998,
+          "candidate_over_predecessor_p99": 1.5845097835807427,
+          "predecessor": {
+            "maximum_active_blocks": 379,
+            "p50_ms": 2.314827,
+            "p95_ms": 2.825795,
+            "p99_ms": 2.997931,
+            "seconds": 4.46019023,
+            "semantic_ticks_per_second": 459.17324024092125,
+            "ticks": 2048,
+            "visited_cells": 29359524
+          }
+        },
+        "all_window": {
+          "candidate": {
+            "maximum_active_blocks": 460,
+            "p50_ms": 3.997531,
+            "p95_ms": 4.587112,
+            "p99_ms": 4.750251,
+            "seconds": 7.132251576,
+            "semantic_ticks_per_second": 287.14634897225335,
+            "ticks": 2048,
+            "visited_cells": 94306941
+          },
+          "candidate_over_predecessor_elapsed": 1.5990913409986998,
+          "candidate_over_predecessor_p99": 1.5845097835807427,
+          "predecessor": {
+            "maximum_active_blocks": 379,
+            "p50_ms": 2.314827,
+            "p95_ms": 2.825795,
+            "p99_ms": 2.997931,
+            "seconds": 4.46019023,
+            "semantic_ticks_per_second": 459.17324024092125,
+            "ticks": 2048,
+            "visited_cells": 29359524
+          }
+        },
+        "rest_window": {
+          "candidate": {
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "seconds": 0,
+            "semantic_ticks_per_second": null,
+            "ticks": 0
+          },
+          "candidate_over_predecessor_elapsed": null,
+          "candidate_over_predecessor_p99": null,
+          "predecessor": {
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "seconds": 0,
+            "semantic_ticks_per_second": null,
+            "ticks": 0
+          }
+        }
+      },
+      "planned_ticks": 2048,
+      "recipe_sha256": "87e5eb40177cea9284d76eca062a991ce0e30182317414ad0ddc5e365659f0a0",
+      "workers": 4
+    },
+    {
+      "biological_counts": {
+        "candidate": {
+          "cut_cells": 0,
+          "final_flora": 335278,
+          "moved_cells": 8683244,
+          "visited_cells": 352040742
+        },
+        "predecessor": {
+          "cut_cells": 0,
+          "final_flora": 365599,
+          "moved_cells": 16506777,
+          "visited_cells": 439341852
+        }
+      },
+      "case": "wide-forest-8192x1024",
+      "phases": {
+        "active_window": {
+          "candidate": {
+            "maximum_active_blocks": 1340,
+            "p50_ms": 16.605545,
+            "p95_ms": 19.820718,
+            "p99_ms": 30.779925,
+            "seconds": 33.390484076,
+            "semantic_ticks_per_second": 61.334840050193705,
+            "ticks": 2048,
+            "visited_cells": 352040742
+          },
+          "candidate_over_predecessor_elapsed": 0.31159205903842385,
+          "candidate_over_predecessor_p99": 0.4528001609724676,
+          "predecessor": {
+            "maximum_active_blocks": 2227,
+            "p50_ms": 55.630393,
+            "p95_ms": 67.015059,
+            "p99_ms": 67.976842,
+            "seconds": 107.160895496,
+            "semantic_ticks_per_second": 19.111449102032243,
+            "ticks": 2048,
+            "visited_cells": 439341852
+          }
+        },
+        "all_window": {
+          "candidate": {
+            "maximum_active_blocks": 1340,
+            "p50_ms": 16.605545,
+            "p95_ms": 19.820718,
+            "p99_ms": 30.779925,
+            "seconds": 33.390484076,
+            "semantic_ticks_per_second": 61.334840050193705,
+            "ticks": 2048,
+            "visited_cells": 352040742
+          },
+          "candidate_over_predecessor_elapsed": 0.31159205903842385,
+          "candidate_over_predecessor_p99": 0.4528001609724676,
+          "predecessor": {
+            "maximum_active_blocks": 2227,
+            "p50_ms": 55.630393,
+            "p95_ms": 67.015059,
+            "p99_ms": 67.976842,
+            "seconds": 107.160895496,
+            "semantic_ticks_per_second": 19.111449102032243,
+            "ticks": 2048,
+            "visited_cells": 439341852
+          }
+        },
+        "rest_window": {
+          "candidate": {
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "seconds": 0,
+            "semantic_ticks_per_second": null,
+            "ticks": 0
+          },
+          "candidate_over_predecessor_elapsed": null,
+          "candidate_over_predecessor_p99": null,
+          "predecessor": {
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "seconds": 0,
+            "semantic_ticks_per_second": null,
+            "ticks": 0
+          }
+        }
+      },
+      "planned_ticks": 2048,
+      "recipe_sha256": "0650e45f1cec65e23d1642543902ebcc1bbab355fc98c8d62e9f55558cd3806b",
+      "workers": 1
+    },
+    {
+      "biological_counts": {
+        "candidate": {
+          "cut_cells": 0,
+          "final_flora": 335278,
+          "moved_cells": 8683244,
+          "visited_cells": 352040742
+        },
+        "predecessor": {
+          "cut_cells": 0,
+          "final_flora": 365599,
+          "moved_cells": 16506777,
+          "visited_cells": 439341852
+        }
+      },
+      "case": "wide-forest-8192x1024",
+      "phases": {
+        "active_window": {
+          "candidate": {
+            "maximum_active_blocks": 1340,
+            "p50_ms": 7.722931,
+            "p95_ms": 9.259058,
+            "p99_ms": 13.492471,
+            "seconds": 15.47013621,
+            "semantic_ticks_per_second": 132.38409618372714,
+            "ticks": 2048,
+            "visited_cells": 352040742
+          },
+          "candidate_over_predecessor_elapsed": 0.33189669415491535,
+          "candidate_over_predecessor_p99": 0.4531293937147586,
+          "predecessor": {
+            "maximum_active_blocks": 2227,
+            "p50_ms": 24.085323,
+            "p95_ms": 28.859557,
+            "p99_ms": 29.776199,
+            "seconds": 46.611299487,
+            "semantic_ticks_per_second": 43.93784388206538,
+            "ticks": 2048,
+            "visited_cells": 439341852
+          }
+        },
+        "all_window": {
+          "candidate": {
+            "maximum_active_blocks": 1340,
+            "p50_ms": 7.722931,
+            "p95_ms": 9.259058,
+            "p99_ms": 13.492471,
+            "seconds": 15.47013621,
+            "semantic_ticks_per_second": 132.38409618372714,
+            "ticks": 2048,
+            "visited_cells": 352040742
+          },
+          "candidate_over_predecessor_elapsed": 0.33189669415491535,
+          "candidate_over_predecessor_p99": 0.4531293937147586,
+          "predecessor": {
+            "maximum_active_blocks": 2227,
+            "p50_ms": 24.085323,
+            "p95_ms": 28.859557,
+            "p99_ms": 29.776199,
+            "seconds": 46.611299487,
+            "semantic_ticks_per_second": 43.93784388206538,
+            "ticks": 2048,
+            "visited_cells": 439341852
+          }
+        },
+        "rest_window": {
+          "candidate": {
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "seconds": 0,
+            "semantic_ticks_per_second": null,
+            "ticks": 0
+          },
+          "candidate_over_predecessor_elapsed": null,
+          "candidate_over_predecessor_p99": null,
+          "predecessor": {
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "seconds": 0,
+            "semantic_ticks_per_second": null,
+            "ticks": 0
+          }
+        }
+      },
+      "planned_ticks": 2048,
+      "recipe_sha256": "0650e45f1cec65e23d1642543902ebcc1bbab355fc98c8d62e9f55558cd3806b",
+      "workers": 4
+    }
+  ],
+  "numeric_admission_claimed": false,
+  "original_native_budget_seconds": 600,
+  "original_predecessor_rest_windows": [
+    {
+      "active_window": {
+        "maximum_active_blocks": 635,
+        "p50_ms": 9.004817,
+        "p95_ms": 15.990783,
+        "p99_ms": 16.27048,
+        "seconds": 32.337489092,
+        "semantic_ticks_per_second": 101.86319632388854,
+        "ticks": 3294,
+        "visited_cells": 141787427
+      },
+      "all_window": {
+        "maximum_active_blocks": 635,
+        "p50_ms": 0.003961,
+        "p95_ms": 14.80941,
+        "p99_ms": 15.991606,
+        "seconds": 32.432797908,
+        "semantic_ticks_per_second": 505.167640685069,
+        "ticks": 16384,
+        "visited_cells": 141787427
+      },
+      "path": "comparisons/predecessor/w1/rested-cut-recovery-2048x1024/summary.json",
+      "recipe_sha256": "e7bc61611d28a096f6f63e08641e9d5c75e1919bb34cc56b78fdaf852f1655fa",
+      "rest_window": {
+        "maximum_active_blocks": 0,
+        "p50_ms": 0.003953,
+        "p95_ms": 0.004037,
+        "p99_ms": 0.006066,
+        "seconds": 0.095308816,
+        "semantic_ticks_per_second": 137343.01347317125,
+        "ticks": 13090,
+        "visited_cells": 0
+      },
+      "summary": {
+        "active_chunk_capacity": 2048,
+        "active_core_capacity": 8192,
+        "activity_block_size": 32,
+        "block_sleeps_excluding_setup": null,
+        "block_wakes_excluding_setup": null,
+        "case": "rested-cut-recovery-2048x1024",
+        "cell_wakeups": null,
+        "completed_ticks": 16384,
+        "completed_window": true,
+        "configured_workers": 1,
+        "content_hash": "a41f1e8dcbd6bed6",
+        "cut_cells": 1411,
+        "disposition": "Draft-HOLD",
+        "dormant_cells": null,
+        "exact_water_conserved": true,
+        "final_active_blocks": 0,
+        "final_aerial_bounds": {
+          "height": 488,
+          "width": 2038,
+          "x": 9,
+          "y": 312
+        },
+        "final_bounds": {
+          "height": 520,
+          "width": 2038,
+          "x": 9,
+          "y": 312
+        },
+        "final_candidate_frontier_cells": 21,
+        "final_flora": 34530,
+        "final_flora_in_sleeping_blocks_when_all_sleep": 34530,
+        "final_funded_candidate_frontier_cells": 0,
+        "height": 1024,
+        "initial_flora": 62,
+        "late_native_seconds": 0.02679332,
+        "late_visited_cells": 0,
+        "late_window_ticks": 4096,
+        "max_active_blocks": 635,
+        "max_active_chunks": 58,
+        "max_tick_visits": 69073,
+        "maximum_chunk_count": 2048,
+        "moved_cells": 6965888,
+        "native_budget_seconds": 600,
+        "native_capture_only": true,
+        "native_seconds": 32.432797908,
+        "nominal_scale_tier": 0,
+        "observed_workers": 1,
+        "owned_storage_estimate_bytes": 105062000,
+        "owner_physical_acceptance": false,
+        "parallel_job_threshold": 8,
+        "physics_diagnostics_enabled": false,
+        "planned_ticks": 16384,
+        "pre_growth_owned_storage_estimate_bytes": 104930464,
+        "process_seconds": 32.902831421,
+        "resident_cell_bytes": 16941312,
+        "scheduling_core_size": 64,
+        "semantic_ticks_per_second": 505.167640685,
+        "source_label": "19f98ffbfe9d7c3d4678943a64269ac4a0f7d31d",
+        "specimen_empty_rows_above_seed": null,
+        "specimen_ground_y": null,
+        "specimen_seed_inclusive_upward_span": null,
+        "specimen_seed_x": null,
+        "specimen_seed_y": null,
+        "tick_max_ms": 17.486916,
+        "tick_p50_ms": 0.003961,
+        "tick_p95_ms": 14.80941,
+        "visited_cells": 141787427,
+        "width": 2048,
+        "zero_visit_ticks": 13090
+      },
+      "ticks_sha256": "f5604b522c041d9c7740b2a1851aea7716b408f04e7d683c73b5538a606266e3"
+    },
+    {
+      "active_window": {
+        "maximum_active_blocks": 635,
+        "p50_ms": 4.539991,
+        "p95_ms": 7.3094,
+        "p99_ms": 7.737662,
+        "seconds": 15.587124887,
+        "semantic_ticks_per_second": 211.32826123355613,
+        "ticks": 3294,
+        "visited_cells": 141787427
+      },
+      "all_window": {
+        "maximum_active_blocks": 635,
+        "p50_ms": 0.003883,
+        "p95_ms": 6.707782,
+        "p99_ms": 7.312596,
+        "seconds": 15.681352089,
+        "semantic_ticks_per_second": 1044.8078652282086,
+        "ticks": 16384,
+        "visited_cells": 141787427
+      },
+      "path": "comparisons/predecessor/w4/rested-cut-recovery-2048x1024/summary.json",
+      "recipe_sha256": "e7bc61611d28a096f6f63e08641e9d5c75e1919bb34cc56b78fdaf852f1655fa",
+      "rest_window": {
+        "maximum_active_blocks": 0,
+        "p50_ms": 0.003876,
+        "p95_ms": 0.003912,
+        "p99_ms": 0.006021,
+        "seconds": 0.094227202,
+        "semantic_ticks_per_second": 138919.5446979313,
+        "ticks": 13090,
+        "visited_cells": 0
+      },
+      "summary": {
+        "active_chunk_capacity": 2048,
+        "active_core_capacity": 8192,
+        "activity_block_size": 32,
+        "block_sleeps_excluding_setup": null,
+        "block_wakes_excluding_setup": null,
+        "case": "rested-cut-recovery-2048x1024",
+        "cell_wakeups": null,
+        "completed_ticks": 16384,
+        "completed_window": true,
+        "configured_workers": 4,
+        "content_hash": "a41f1e8dcbd6bed6",
+        "cut_cells": 1411,
+        "disposition": "Draft-HOLD",
+        "dormant_cells": null,
+        "exact_water_conserved": true,
+        "final_active_blocks": 0,
+        "final_aerial_bounds": {
+          "height": 488,
+          "width": 2038,
+          "x": 9,
+          "y": 312
+        },
+        "final_bounds": {
+          "height": 520,
+          "width": 2038,
+          "x": 9,
+          "y": 312
+        },
+        "final_candidate_frontier_cells": 21,
+        "final_flora": 34530,
+        "final_flora_in_sleeping_blocks_when_all_sleep": 34530,
+        "final_funded_candidate_frontier_cells": 0,
+        "height": 1024,
+        "initial_flora": 62,
+        "late_native_seconds": 0.026246402,
+        "late_visited_cells": 0,
+        "late_window_ticks": 4096,
+        "max_active_blocks": 635,
+        "max_active_chunks": 58,
+        "max_tick_visits": 69073,
+        "maximum_chunk_count": 2048,
+        "moved_cells": 6965888,
+        "native_budget_seconds": 600,
+        "native_capture_only": true,
+        "native_seconds": 15.681352089,
+        "nominal_scale_tier": 0,
+        "observed_workers": 4,
+        "owned_storage_estimate_bytes": 105062360,
+        "owner_physical_acceptance": false,
+        "parallel_job_threshold": 8,
+        "physics_diagnostics_enabled": false,
+        "planned_ticks": 16384,
+        "pre_growth_owned_storage_estimate_bytes": 104930824,
+        "process_seconds": 16.152317407,
+        "resident_cell_bytes": 16941312,
+        "scheduling_core_size": 64,
+        "semantic_ticks_per_second": 1044.80786523,
+        "source_label": "19f98ffbfe9d7c3d4678943a64269ac4a0f7d31d",
+        "specimen_empty_rows_above_seed": null,
+        "specimen_ground_y": null,
+        "specimen_seed_inclusive_upward_span": null,
+        "specimen_seed_x": null,
+        "specimen_seed_y": null,
+        "tick_max_ms": 9.703184,
+        "tick_p50_ms": 0.003883,
+        "tick_p95_ms": 6.707782,
+        "visited_cells": 141787427,
+        "width": 2048,
+        "zero_visit_ticks": 13090
+      },
+      "ticks_sha256": "fca0da9d95848597475057a44e0311f055fdaffd76d2956cd3c61b05bfe155f7"
+    }
+  ],
+  "original_status": "failed",
+  "original_wall_watchdog_seconds": 1200,
+  "parallel_scale_windows": 6,
+  "prior_independent_review_sha256": "a98334e2c3507d9abb78ec433eb21c822d072e772469d89215321d18ce7fcbf9",
+  "process_receipts": 47,
+  "reader_sha256": "5ffad387848b7871bfdc8befff07c63111c36874bb939de98962d84467cb5e97",
+  "scale_windows": 25,
+  "schema": "cybersand.megaflora-008.original-cost-population-review.v1",
+  "six_extent_windows": 18,
+  "source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+  "status": "COMPLETE-ORIGINAL-POPULATION-HISTORICAL-REFUSALS-RETAINED",
+  "wake_observer_matches_original_late_scale_content": true
+}

@@ -5,8 +5,14 @@ parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--repository',type=Path,required=True)
 parser.add_argument('--archive',type=Path,required=True)
 parser.add_argument('--output',type=Path,required=True)
+parser.add_argument('--source',required=True)
+parser.add_argument('--run-id',type=int,required=True)
+parser.add_argument('--job-id',type=int,required=True)
+parser.add_argument('--artifact-id',type=int,required=True)
 args=parser.parse_args()
 root=args.repository.resolve();sys.path.insert(0,str(root/'tools/material_convergence'));import ordinary_selected_008 as selected
+assert re.fullmatch('[0-9a-f]{40}',args.source)
+selected.replay.FINAL=args.source
 p=args.archive.resolve();prefix='selected-ordinary/'
 sha=lambda b:hashlib.sha256(b).hexdigest()
 with zipfile.ZipFile(p) as z:
@@ -27,6 +33,7 @@ with zipfile.ZipFile(p) as z:
  reduced=selected.reduce(raw,report);producer=json.loads(z.read(prefix+'summary.json'))
  assert all(producer[k]==v for k,v in reduced.items())
  builds=json.loads(z.read(prefix+'native-builds.json'));controller=json.loads(z.read(prefix+'controller-custody.json'))
+ assert (root/'tools/material_convergence/ordinary_selected_008.py').read_bytes()==selected.replay.git_bytes(controller['observer_commit'],'tools/material_convergence/ordinary_selected_008.py')
  for role,ref in [('control',selected.CONTROL),('candidate',selected.replay.FINAL)]:
   build=builds[role];source=build['source'];assert source['commit']==ref and source['dirty'] is False
   assert source['inputs']==selected.replay.custody.committed_inputs(root,ref)
@@ -41,6 +48,8 @@ with zipfile.ZipFile(p) as z:
  assert controller['source_commit']==selected.replay.FINAL
  process=json.loads(z.read(prefix+'execution.json'));assert process['returncode']==0 and sha(z.read(prefix+'execution.log'))==process['log_sha256']
  assert producer['report_sha256']==sha(z.read(prefix+'performance.json')) and producer['raw_runs_sha256']==sha(z.read(prefix+'performance.runs.jsonl')) and producer['controller_custody_sha256']==sha(z.read(prefix+'controller-custody.json'))
- result={'schema':'cybersand.megaflora008.independent-selected-ordinary-review.v1','status':reduced['status'],'source_commit':selected.replay.FINAL,'control_source':selected.CONTROL,'run_id':47624191452,'run_attempt':1,'job_id':146001813182,'artifact_id':15977139971,'archive_sha256':sha(p.read_bytes()),'archive_bytes':p.stat().st_size,'hardware':report['hardware'],'original_configuration':report['configuration'],'native_processes':len(raw),'original_intervals':sum(len(r['tick_ms']) for r in raw),'all_actual_sources_binaries_build_and_execution_logs_rehashed':True,'all_original_raw_intervals_and_percentiles_reduced':True,'producer_summary_reproduced':True,'groups':reduced['groups'],'worker_parity':reduced['worker_parity'],'adverse_population_raw_runs':[{k:r[k] for k in ('role','repeat','elapsed_ms','median_tick_ms','p95_tick_ms','p99_tick_ms','zero_work_ticks','visited_cells','moved_cells','scheduled_cores','observed_workers','wall_seconds_including_setup')} for r in raw if (r['scene'],r['side'],r['workers'])==('sparse_rest',2048,4)],'adverse_observation':'All six adverse-group processes measured4096 genuine zero-work ticks with zero visited/moved cells, zero scheduled cores and zero observed workers. This identifies the observed population but does not erase its numeric failure or establish a causal explanation.','original_legacy_gate_replaced':False,'unsupported_AMD_screening_credited':False,'physical_owner_acceptance':False}
+ unchanged=[g for g in reduced['groups'] if g['unchanged_default_workload']]
+ failed={(g['scene'],g['side'],g['workers']) for g in unchanged if not g['median_throughput_gate_pass'] or not g['tuple_identity_pass'] or g['tail_review_required']}
+ result={'schema':'cybersand.megaflora008.independent-selected-ordinary-review.v1','status':reduced['status'],'source_commit':selected.replay.FINAL,'control_source':selected.CONTROL,'run_id':args.run_id,'run_attempt':1,'job_id':args.job_id,'artifact_id':args.artifact_id,'archive_sha256':sha(p.read_bytes()),'archive_bytes':p.stat().st_size,'hardware':report['hardware'],'original_configuration':report['configuration'],'native_processes':len(raw),'original_intervals':sum(len(r['tick_ms']) for r in raw),'all_actual_sources_binaries_build_and_execution_logs_rehashed':True,'all_original_raw_intervals_and_percentiles_reduced':True,'producer_summary_reproduced':True,'groups':reduced['groups'],'worker_parity':reduced['worker_parity'],'minimum_observed_ordinary_retention':min(g['throughput_retention'] for g in unchanged),'maximum_observed_ordinary_p99_ratio':max(g['p99_tail_ratio'] for g in unchanged),'adverse_population_raw_runs':[{k:r[k] for k in ('scene','side','workers','role','repeat','elapsed_ms','median_tick_ms','p95_tick_ms','p99_tick_ms','zero_work_ticks','visited_cells','moved_cells','scheduled_cores','observed_workers','wall_seconds_including_setup')} for r in raw if (r['scene'],r['side'],r['workers']) in failed],'adverse_observation':'Every measured process in each failed original ordinary group is retained above. These observations neither erase a numeric failure nor establish its causal explanation.','original_legacy_gate_replaced':False,'unsupported_AMD_screening_credited':False,'physical_owner_acceptance':False}
  out=args.output;assert not out.exists();out.write_text(json.dumps(result,indent=2)+'\n')
  print(result['status'],result['native_processes'],result['original_intervals'],flush=True)

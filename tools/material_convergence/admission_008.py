@@ -38,6 +38,9 @@ EXTRA_REQUIREMENTS = (
 SUCCESSORS = frozenset(EXTRA_REQUIREMENTS[:3])
 PERFORMANCE_SUCCESSOR = 'prospective-predecessor-performance-contract'
 PERFORMANCE_PROTOCOL = 'MEGAFLORA-008-PROSPECTIVE-PREDECESSOR-COST-001'
+PERFORMANCE_COST_PHASES = ('full', 'active', 'rest', 'pre_damage', 'pre_damage_active',
+                           'matched_post_damage', 'matched_post_damage_active',
+                           'full_post_damage', 'full_post_damage_active', 'verified_quiet_pre_cut')
 PERFORMANCE_AUTHORITY = {
     'source': 'Owner message: MEGAFLORA-DEFINITIVE-COMPLETION-008, 6 December 2026, section 3',
     'instruction': 'Resolve the original largest forest 8192×1024 performance and predecessor-comparison obligations. Preserve original candidate deadlines, distinguish censored controls and retain separately registered extended control observations.',
@@ -91,6 +94,7 @@ def performance_contract_review(value):
         'original_native_processes': 42, 'original_scale_windows_complete': 25,
         'original_wake_observer_windows_complete': 1, 'original_complete_predecessor_pairs': 6,
         'original_predecessor_rested_windows_complete': 2,
+        'original_candidate_executable_evidence_scope': 'producer build and execution receipts; executable bytes not retained',
         'original_candidate_native_budget_seconds': 600, 'original_predecessor_native_budget_seconds': 600,
         'cost_control_source': '19f98ffbfe9d7c3d4678943a64269ac4a0f7d31d',
         'cost_workers': [1, 4], 'cost_full_updates': 49152, 'cost_fixed_cut_before_tick': 32768,
@@ -100,7 +104,7 @@ def performance_contract_review(value):
         'cost_is_observation_derived_protocol_b': False, 'cost_primary_timing_contains_literal_witness': False,
         'cost_all_growth_quiet_and_recovery_intervals_retained': True,
         'same_authored_recipe_and_requested_windows_verified': True,
-        'actual_source_binary_and_raw_input_custody_verified': True,
+        'cost_actual_source_binary_and_raw_input_custody_verified': True,
         'same_source_timing_witness_and_worker_semantics_exact': True,
         'all_unfavorable_cost_ratios_retained': True, 'new_predecessor_numeric_threshold': None,
         'other_original_failures_waived': False, 'biology_changed_for_qualification': False,
@@ -122,8 +126,8 @@ def performance_contract_review(value):
     require(isinstance(costs, list) and all(isinstance(r, dict) for r in costs)
             and [r.get('workers') for r in costs] == [1, 4], 'both actual predecessor cost populations are required')
     for row in costs:
-        require(isinstance(row.get('phases'), dict) and set(row['phases']) ==
-                {'full', 'matched_post_damage', 'full_post_damage'}, 'complete elapsed and recovery cost phases required')
+        require(isinstance(row.get('phases'), dict) and set(row['phases']) == set(PERFORMANCE_COST_PHASES),
+                'complete elapsed, active, quiet and recovery cost phases required')
         for phase in row['phases'].values():
             require(isinstance(phase, dict), 'reported cost phase must be an object')
             for key in ('candidate_over_predecessor_elapsed', 'candidate_over_predecessor_p99'):

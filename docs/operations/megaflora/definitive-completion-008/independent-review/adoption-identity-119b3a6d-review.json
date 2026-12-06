@@ -1,0 +1,113 @@
+{
+  "schema": "cybersand.megaflora008.independent-adoption-identity-review.v1",
+  "status": "PASS-IDENTITY-REVIEW-FINAL-EVIDENCE-PENDING",
+  "manifest_commit": "119b3a6dcebf54e68fb783774cb5b1d17ab6d696",
+  "manifest_tree": "2ed5d6ea6c96136ab955dfc1fd9c601cab22a97f",
+  "manifest_path": "docs/operations/megaflora/definitive-completion-008/cumulative-adoption-manifest.json",
+  "manifest_sha256": "9fe2afdfed31c53b4be930ada221ba8991b4c83e0b1eb79777fb0748d633aa81",
+  "selected_product_source": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+  "delivery_apparatus_source": "6beaa2f9245773607ae8abea9f7973a5f7e941de",
+  "product_identities": [
+    {
+      "path": "native",
+      "git_object": "33eb31b6b14a447859b04d8a519d162f2b3e69ee",
+      "same_in_frozen_product_delivery_apparatus_and_manifest_commit": true
+    },
+    {
+      "path": "native/src",
+      "git_object": "31811d85ae53669f6b9dc0d0dfb637dd4e07cc78",
+      "same_in_frozen_product_delivery_apparatus_and_manifest_commit": true
+    },
+    {
+      "path": "native/include",
+      "git_object": "d6c0d28bfcceec1ad2a049e1ba54b7387e7b802c",
+      "same_in_frozen_product_delivery_apparatus_and_manifest_commit": true
+    },
+    {
+      "path": "native/bench",
+      "git_object": "1a4e0b3ad70fd2e2f8e771f92e69e07aef32c000",
+      "same_in_frozen_product_delivery_apparatus_and_manifest_commit": true
+    },
+    {
+      "path": "godot",
+      "git_object": "0a11a32595990992c2868b86953bb8694ef4c484",
+      "same_in_frozen_product_delivery_apparatus_and_manifest_commit": true
+    },
+    {
+      "path": "godot/native_extension",
+      "git_object": "2e19d33c9511d8d7be941687610670594e318be4",
+      "same_in_frozen_product_delivery_apparatus_and_manifest_commit": true
+    },
+    {
+      "path": "godot/scripts",
+      "git_object": "f53c143ce8f0ec72a649e41ab515729f3f3988e9",
+      "same_in_frozen_product_delivery_apparatus_and_manifest_commit": true
+    },
+    {
+      "path": "godot/shaders",
+      "git_object": "ae3db137a477f229ad192138c89e33a296eaaf30",
+      "same_in_frozen_product_delivery_apparatus_and_manifest_commit": true
+    },
+    {
+      "path": "materials",
+      "git_object": "1496a462bd271e3e5cb7c2414f49022fc4c1258c",
+      "same_in_frozen_product_delivery_apparatus_and_manifest_commit": true
+    },
+    {
+      "path": "materials/catalogue",
+      "git_object": "97135e28cb7a08699c757105444081ea03873669",
+      "same_in_frozen_product_delivery_apparatus_and_manifest_commit": true
+    }
+  ],
+  "frozen_requests": [
+    {
+      "path": ".github/megaflora-008-qualification.json",
+      "source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+      "git_blob": "c4654b2acabb5a2c651683564b713a96708a5992",
+      "sha256": "37692be63619832952cab9013255b3eb5b0c395731541a45e183a92bdb653ed2",
+      "bytes": 1455,
+      "git_blob_and_sha256_verified": true
+    },
+    {
+      "path": ".github/megaflora-008-supplements.json",
+      "source_commit": "6beaa2f9245773607ae8abea9f7973a5f7e941de",
+      "git_blob": "8c87e9c994ae5d60b89fbe5d26bdc9e4809c2f51",
+      "sha256": "59f4ac567a75d34d33ec09748650a56589a1a33fe21b34bc50b7dc0f4f389371",
+      "bytes": 430,
+      "git_blob_and_sha256_verified": true
+    },
+    {
+      "path": ".github/megaflora-008-residency-observation.json",
+      "source_commit": "6beaa2f9245773607ae8abea9f7973a5f7e941de",
+      "git_blob": "bcded9b0394c9eefdde5dcc73d6e4753a4ed40da",
+      "sha256": "40e66393742c36e35fcdc33506dc0d8bc616c24728bf5338b56123148312ac29",
+      "bytes": 799,
+      "git_blob_and_sha256_verified": true
+    },
+    {
+      "path": ".github/qualification/megaflora_delivery_008_compact_request.json",
+      "source_commit": "6beaa2f9245773607ae8abea9f7973a5f7e941de",
+      "git_blob": "93a716d880004aaada98c6d4703d2bee0837b000",
+      "sha256": "1890059b30bd25eba5eb5d14b6ba9e57a6586243172de66262a76ad63d7fc299",
+      "bytes": 724,
+      "git_blob_and_sha256_verified": true
+    },
+    {
+      "path": ".github/qualification/megaflora_delivery_008_engineering_request.json",
+      "source_commit": "6beaa2f9245773607ae8abea9f7973a5f7e941de",
+      "git_blob": "9c59f3182a2b0a093d2d9e6d4c83bf64069d9611",
+      "sha256": "570fa4fe4f07ed2342508d6ee579255572ddb7a9744d2388f02cab290e7fcd1b",
+      "bytes": 1783,
+      "git_blob_and_sha256_verified": true
+    }
+  ],
+  "original_selected_native_source_equivalence_verified": true,
+  "rejected_ordinary_observation_matches_independent_raw_reduction": true,
+  "all_45_original_and_37_mandatory_identities_remain_required": true,
+  "additional_mandatory_requirements": 10,
+  "adoption_row_final_pass_credited": false,
+  "final_artifact_hashes_and_consumer_outcomes_still_required": true,
+  "final_source_technical_readiness_claimed": false,
+  "production_pointer_update_or_owner_acceptance_claimed": false,
+  "scope": "Validates immutable identity, request and scope consistency. The five live campaigns and final artifact/consumer hashes remain pending; this interim review cannot stand in for final cumulative-adoption admission."
+}

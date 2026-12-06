@@ -1,0 +1,15 @@
+{
+  "kind": "costs",
+  "prior_adapter_sha256": "635d3ba745237833ade6ebde291c38c4cae1a974f7773b956cc8169ecad72a8c",
+  "adapted_reader_sha256": "7079bf5a2e60684e11730fed4689af774822b0b25ffb65cdc1fb03e361bfc12c",
+  "identity_replacements": {
+    "a4c76d2b780c73363845674ff4fe8f8e96f9f733": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+    "15977328525": "15980530521",
+    "7a84ed00e4c1167fa9be1624abf21f895873c7d7167f6a9fa40f002c9bfe585c": "708e64e6d91aa29bd85d28e15fb8e10a5e15987bae0c06d39e5b20133fad4e67",
+    "14604729": "14732571",
+    "47623368733": "47628568126"
+  },
+  "scientific_checks_changed": false,
+  "member_population_changed": false,
+  "native_execution_repeated": false
+}
