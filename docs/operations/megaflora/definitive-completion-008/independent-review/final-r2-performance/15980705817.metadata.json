@@ -1,0 +1,20 @@
+{
+  "id": 15980705817,
+  "node_id": "MDg6QXJ0aWZhY3QxNTk4MDcwNTgxNw==",
+  "name": "megaflora-performance-001-matched-botanical-monument-512x512-7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11-47628568126-1",
+  "size_in_bytes": 3690539,
+  "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15980705817",
+  "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15980705817/zip",
+  "expired": false,
+  "digest": "sha256:7b392beb226f7cdad50165a288c00bc743dd37800a6344b880424575f2f28d2e",
+  "created_at": "2026-12-06T09:15:31Z",
+  "updated_at": "2026-12-06T09:15:31Z",
+  "expires_at": "2027-03-06T08:34:14Z",
+  "workflow_run": {
+    "id": 47628568126,
+    "repository_id": 1350077435,
+    "head_repository_id": 1350077435,
+    "head_branch": "integration/megaflora-definitive-completion-008",
+    "head_sha": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11"
+  }
+}

@@ -1,0 +1,423 @@
+{
+  "schema": "cybersand.megaflora008.independent-exact-artifact-review.v1",
+  "status": "passed",
+  "source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+  "control_commit": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+  "archive_sha256": "ce2a2f1f6b1f5fc12b3a37cda8a7cdf9f4eb58e07a3ab61bec69043938da85e0",
+  "archive_bytes": 102980891,
+  "report_member": "exact/report.json",
+  "report_sha256": "2cb8d09c07f139351dbc87b8f102476dcb3c3b32330582863de46369741d2590",
+  "reader_sha256": "11cefb28f72cce4aa01e0f3d7335860920edfe92c2f223a193ff36fe3d09c6cb",
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "sanitizers": false,
+  "full_matrix": true,
+  "native_processes": 80,
+  "source_comparisons": [
+    {
+      "case": "species-c128-w1",
+      "passed": true,
+      "observations": 274,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "species-c128-w2",
+      "passed": true,
+      "observations": 274,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "species-c128-w4",
+      "passed": true,
+      "observations": 274,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "species-c128-w6",
+      "passed": true,
+      "observations": 274,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "woody-c128-w1",
+      "passed": true,
+      "observations": 274,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "woody-c128-w2",
+      "passed": true,
+      "observations": 274,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "woody-c128-w4",
+      "passed": true,
+      "observations": 274,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "woody-c128-w6",
+      "passed": true,
+      "observations": 274,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "fungal-c128-w1",
+      "passed": true,
+      "observations": 274,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "fungal-c128-w2",
+      "passed": true,
+      "observations": 274,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "fungal-c128-w4",
+      "passed": true,
+      "observations": 274,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "fungal-c128-w6",
+      "passed": true,
+      "observations": 274,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "wetland-c128-w1",
+      "passed": true,
+      "observations": 274,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "wetland-c128-w2",
+      "passed": true,
+      "observations": 274,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "wetland-c128-w4",
+      "passed": true,
+      "observations": 274,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "wetland-c128-w6",
+      "passed": true,
+      "observations": 274,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "dormant-wake-c128-w1",
+      "passed": true,
+      "observations": 274,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "dormant-wake-c128-w2",
+      "passed": true,
+      "observations": 274,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "dormant-wake-c128-w4",
+      "passed": true,
+      "observations": 274,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "dormant-wake-c128-w6",
+      "passed": true,
+      "observations": 274,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "mixed-c128-w1",
+      "passed": true,
+      "observations": 274,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "mixed-c128-w2",
+      "passed": true,
+      "observations": 274,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "mixed-c128-w4",
+      "passed": true,
+      "observations": 274,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "mixed-c128-w6",
+      "passed": true,
+      "observations": 274,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "species-c32-w1",
+      "passed": true,
+      "observations": 274,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "species-c32-w2",
+      "passed": true,
+      "observations": 274,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "species-c32-w4",
+      "passed": true,
+      "observations": 274,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "species-c32-w6",
+      "passed": true,
+      "observations": 274,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "dormant-wake-c32-w1",
+      "passed": true,
+      "observations": 274,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "dormant-wake-c32-w2",
+      "passed": true,
+      "observations": 274,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "dormant-wake-c32-w4",
+      "passed": true,
+      "observations": 274,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "dormant-wake-c32-w6",
+      "passed": true,
+      "observations": 274,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "species-c48-w1",
+      "passed": true,
+      "observations": 274,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "species-c48-w2",
+      "passed": true,
+      "observations": 274,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "species-c48-w4",
+      "passed": true,
+      "observations": 274,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "species-c48-w6",
+      "passed": true,
+      "observations": 274,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "dormant-wake-c48-w1",
+      "passed": true,
+      "observations": 274,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "dormant-wake-c48-w2",
+      "passed": true,
+      "observations": 274,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "dormant-wake-c48-w4",
+      "passed": true,
+      "observations": 274,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "dormant-wake-c48-w6",
+      "passed": true,
+      "observations": 274,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    }
+  ],
+  "worker_comparisons": 60,
+  "actual_compiled_sources_binaries_and_logs_rehashed": true,
+  "all_original_snapshots_decompressed_rehashed_and_compared": true,
+  "native_execution_repeated": false,
+  "performance_admission_claimed": false,
+  "physical_owner_acceptance": false
+}

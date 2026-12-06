@@ -1,0 +1,189 @@
+{
+  "schema": "cybersand.megaflora008.retained-pixel-reader-failure.v1",
+  "workflow_status": "failed",
+  "run_id": 47637594973,
+  "job_id": 146044263527,
+  "artifact_id": 15982990384,
+  "artifact_sha256": "2e2a63427b1a69ab5fb5735a57780f5443d4992473747bd85adf27ced05e0bb4",
+  "source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+  "apparatus_commit": "1ed0a32dcd521c67a1a6cfdffe1c0e5e2bfc3e07",
+  "actual_process_result": "Original displayed material presentation test completed successfully; all19 raw pairs independently equal",
+  "failed_predicate": "Wrapper incorrectly required console-launcher SHA as OS.get_executable_path() child-engine SHA",
+  "console_launcher_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+  "actual_executed_gui_engine_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+  "engine_byte_custody_reference": "delivery-review/r2-policy0-compact-byte-custody.json",
+  "independent_original_pixels": {
+    "context": {
+      "backend": "opengl3_angle",
+      "cache_state": "",
+      "display_server": "Windows",
+      "engine_path": "D:/a/cybersand/cybersand/payload/Godot_v4.7-stable_win64.exe",
+      "engine_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+      "execution_policy": {
+        "ok": true,
+        "path": "res://tests/support/ci_execution_policy.json",
+        "scale": 1.0,
+        "schema_version": 1,
+        "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+        "watchdogs": {
+          "complex_fixture_seconds": 3600.0,
+          "diagnostic_capture_seconds": 30.0,
+          "godot_import_seconds": 1200.0,
+          "graphical_case_seconds": 1200.0,
+          "hosted_job_minutes": 180.0,
+          "main_ack_seconds": 600.0,
+          "operation_seconds": 300.0,
+          "terminate_grace_seconds": 10.0
+        }
+      },
+      "fixture": "res://tests/test_material_presentation_render.gd",
+      "fixture_sha256": "ab7ab3acd2f0f47892d6e786c77656525df1725f0ea0a3765631078247dd1ec2",
+      "godot": {
+        "build": "official",
+        "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+        "hex": 263936,
+        "major": 4,
+        "minor": 7,
+        "patch": 0,
+        "status": "stable",
+        "string": "4.7-stable (official)",
+        "timestamp": 0
+      },
+      "nonce": "9760e320de50571e82b2ae5e08edf101",
+      "platform": "Windows",
+      "process_id": 3868,
+      "schema": "palette-qualification-context-v1",
+      "shader": {
+        "source_bound": true,
+        "source_file_bound": true,
+        "source_file_sha256": "fff1610ec555e7a689292f1acc950cee3fbff53f3c9604619cd2099d3cbb8425",
+        "source_path": "res://shaders/material_palette.gdshader",
+        "source_sha256": "fff1610ec555e7a689292f1acc950cee3fbff53f3c9604619cd2099d3cbb8425",
+        "variant": "angle_bounded_crossfade",
+        "variant_sha256": "a5dc3488a5a3ebd1f9dec3ca7e1082f158254886e6e3a475d982ebba495d337a"
+      },
+      "source_revision": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+      "user_data_dir": "D:/a/cybersand/cybersand/evidence/private-00-pixels/profile/Godot/app_userdata/Cyber Sand Reference Sandbox",
+      "video_adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)"
+    },
+    "exact_raw_pairs": [
+      {
+        "reference": "ambient-fire-emission-0-reference.raw",
+        "bounded": "ambient-fire-emission-0-bounded.raw",
+        "sha256": "a4140ae735c09be90a41b7427fe7678ca8e519c3fb94637d8e060552e5cda730",
+        "bytes": 4608
+      },
+      {
+        "reference": "ambient-fire-emission-1-reference.raw",
+        "bounded": "ambient-fire-emission-1-bounded.raw",
+        "sha256": "162cb0eeabb416732f0598cc33276248929fc60b2b09feb148005371ec4fd26d",
+        "bytes": 4608
+      },
+      {
+        "reference": "ambient-fire-emission-2-reference.raw",
+        "bounded": "ambient-fire-emission-2-bounded.raw",
+        "sha256": "bcda81730943d6eec3cccd4667eeb9fec159035eef66f57023129f8c79485e3f",
+        "bytes": 4608
+      },
+      {
+        "reference": "ambient-fire-emission-3-reference.raw",
+        "bounded": "ambient-fire-emission-3-bounded.raw",
+        "sha256": "842b47f7f6a7c0e5291718a3a0438776f0390f9c0ff4fa1dbff64828e6a2f780",
+        "bytes": 4608
+      },
+      {
+        "reference": "ambient-fire-emission-4-reference.raw",
+        "bounded": "ambient-fire-emission-4-bounded.raw",
+        "sha256": "30d0e299f50b9e8d65e6220eff47e66435538e9beb2b94c93db1bc84d9a65ace",
+        "bytes": 4608
+      },
+      {
+        "reference": "ambient-fire-emission-5-reference.raw",
+        "bounded": "ambient-fire-emission-5-bounded.raw",
+        "sha256": "31bafe912b8355b87a708fe6603751af7ef4b9cd23b36ceff0ee10b340883ba9",
+        "bytes": 4608
+      },
+      {
+        "reference": "ambient-fire-emission-6-reference.raw",
+        "bounded": "ambient-fire-emission-6-bounded.raw",
+        "sha256": "145595dd32a7d253adff44ff09b851a919940e6097201bdd80495a5a151a200a",
+        "bytes": 4608
+      },
+      {
+        "reference": "ambient-fire-palette-0-reference.raw",
+        "bounded": "ambient-fire-palette-0-bounded.raw",
+        "sha256": "cca080b1bf4be07ddb4f7e295e3dfe8b3b8c6cfd365ce8924af9bbe80fcbd01b",
+        "bytes": 18432
+      },
+      {
+        "reference": "ambient-fire-palette-1-reference.raw",
+        "bounded": "ambient-fire-palette-1-bounded.raw",
+        "sha256": "abfa691c3a5a865030606d65f16d2c90aeab7461f593553a00409ba2cd464879",
+        "bytes": 18432
+      },
+      {
+        "reference": "ambient-fire-palette-2-reference.raw",
+        "bounded": "ambient-fire-palette-2-bounded.raw",
+        "sha256": "7a243069d9364e0b0b9ead48251b6c4486c39eb7d81914017b20dd89175bd7a3",
+        "bytes": 18432
+      },
+      {
+        "reference": "ambient-fire-palette-3-reference.raw",
+        "bounded": "ambient-fire-palette-3-bounded.raw",
+        "sha256": "165c7051eb1365a296dfd7e1f0f9106ae7e1ff41ad8ce84ff75517ceb29caba9",
+        "bytes": 18432
+      },
+      {
+        "reference": "ambient-fire-palette-4-reference.raw",
+        "bounded": "ambient-fire-palette-4-bounded.raw",
+        "sha256": "5713a8a282320951d666dec53ff5b84e0962f0680cf930c7fb0f1a8d0b862694",
+        "bytes": 18432
+      },
+      {
+        "reference": "ambient-fire-palette-5-reference.raw",
+        "bounded": "ambient-fire-palette-5-bounded.raw",
+        "sha256": "cca080b1bf4be07ddb4f7e295e3dfe8b3b8c6cfd365ce8924af9bbe80fcbd01b",
+        "bytes": 18432
+      },
+      {
+        "reference": "ambient-fire-palette-6-reference.raw",
+        "bounded": "ambient-fire-palette-6-bounded.raw",
+        "sha256": "d4b3e40ce1872a01ef40a3232f83fc63dc67df7c8b81e8800890417abe0baba4",
+        "bytes": 18432
+      },
+      {
+        "reference": "ambient-invalid-emission-proof-reference.raw",
+        "bounded": "ambient-invalid-emission-proof-bounded.raw",
+        "sha256": "bcda81730943d6eec3cccd4667eeb9fec159035eef66f57023129f8c79485e3f",
+        "bytes": 4608
+      },
+      {
+        "reference": "ambient-live-water-glow-reference.raw",
+        "bounded": "ambient-live-water-glow-bounded.raw",
+        "sha256": "2be0e73bc07cd03b5442191d17055aaf8b519e49709d043a832fa070f9ceee33",
+        "bytes": 4608
+      },
+      {
+        "reference": "ambient-retained-vapour-reference.raw",
+        "bounded": "ambient-retained-vapour-bounded.raw",
+        "sha256": "6dee7a441886fa8467d25428bd940dedcc6b044e406ec345b2291c6d7715794b",
+        "bytes": 18432
+      },
+      {
+        "reference": "ambient-world-edge-emission-reference.raw",
+        "bounded": "ambient-world-edge-emission-bounded.raw",
+        "sha256": "99aeef4dc668c8ab48b88a427af2caaf9f4a7ba69b94c87d6fa3c617f02542f8",
+        "bytes": 4608
+      },
+      {
+        "reference": "ambient-world-edge-palette-reference.raw",
+        "bounded": "ambient-world-edge-palette-bounded.raw",
+        "sha256": "c7dc32d29b30d6d47925aba6d27143ca7f2a8bf81e35b2b127b7116e21766b48",
+        "bytes": 18432
+      }
+    ]
+  },
+  "hdr_executed": false,
+  "whole_workflow_pass_claimed": false,
+  "portable_policy_selected": false
+}

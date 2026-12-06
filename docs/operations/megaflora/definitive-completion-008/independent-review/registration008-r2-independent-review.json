@@ -1,0 +1,19 @@
+{
+  "schema": "cybersand.megaflora008.independent-registration-review.v1",
+  "status": "passed",
+  "source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+  "source_tree": "8337bea4497d4e1b6f85be2099172ed579f6219b",
+  "run_id": 47628568126,
+  "run_attempt": 1,
+  "artifact_id": 15978777087,
+  "archive_sha256": "7ef7b1a5c0da6a84265ad77ddb965140d5f6f67d512d379a933a405d525e7d08",
+  "archive_bytes": 1412,
+  "request_sha256": "37692be63619832952cab9013255b3eb5b0c395731541a45e183a92bdb653ed2",
+  "original_requirements": 45,
+  "original_mandatory_requirements": 37,
+  "all_registered_product_inputs_authenticated": true,
+  "selected_native_input_identity_retained": true,
+  "qualification_population_results_inferred": false,
+  "production_publication_authorized": false,
+  "physical_owner_acceptance": false
+}

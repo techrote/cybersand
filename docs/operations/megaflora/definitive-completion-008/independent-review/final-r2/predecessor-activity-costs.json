@@ -1,0 +1,1064 @@
+{
+  "active_and_rest_partition": "Active iff visited_cells!=0 or active_blocks_after!=0; rest iff both are0, matching the original scale contract.",
+  "archive_sha256": "5c3ae533992a51e450c63a5d46d7bf360ea2e505e80a28676a0fc17dc82ce549",
+  "different_biological_active_tick_counts_preserved": true,
+  "existing_complete_and_recovery_reductions_reproduced": true,
+  "fixed_delayed_cut_is_protocol_b": false,
+  "groups": [
+    {
+      "phases": {
+        "active": {
+          "candidate_native_seconds": [
+            33.192221865,
+            33.165574693
+          ],
+          "candidate_over_predecessor_elapsed": 1.0343581530580608,
+          "candidate_over_predecessor_p99": 0.4327286591123409,
+          "candidate_ticks": [
+            8984,
+            8984
+          ],
+          "predecessor_native_seconds": [
+            32.06083525,
+            32.092762188
+          ],
+          "predecessor_ticks": [
+            3300,
+            3300
+          ]
+        },
+        "full": {
+          "candidate_native_seconds": [
+            33.219129917,
+            33.192670014
+          ],
+          "candidate_over_predecessor_elapsed": 1.0230418040632536,
+          "candidate_over_predecessor_p99": 0.43657480610272126,
+          "candidate_ticks": [
+            49152,
+            49152
+          ],
+          "predecessor_native_seconds": [
+            32.439969048,
+            32.476048721
+          ],
+          "predecessor_ticks": [
+            49152,
+            49152
+          ]
+        },
+        "full_post_damage": {
+          "candidate_native_seconds": [
+            2.086216685,
+            2.092634401
+          ],
+          "candidate_over_predecessor_elapsed": 0.7806592428892838,
+          "candidate_over_predecessor_p99": 0.6488044975822415,
+          "candidate_ticks": [
+            16385,
+            16385
+          ],
+          "predecessor_native_seconds": [
+            2.677141145,
+            2.675836001
+          ],
+          "predecessor_ticks": [
+            16385,
+            16385
+          ]
+        },
+        "full_post_damage_active": {
+          "candidate_native_seconds": [
+            2.075673211,
+            2.082045648
+          ],
+          "candidate_over_predecessor_elapsed": 0.8172992541834029,
+          "candidate_over_predecessor_p99": 0.7365959719907068,
+          "candidate_ticks": [
+            691,
+            691
+          ],
+          "predecessor_native_seconds": [
+            2.545206089,
+            2.541937742
+          ],
+          "predecessor_ticks": [
+            527,
+            527
+          ]
+        },
+        "matched_post_damage": {
+          "candidate_native_seconds": [
+            2.080726981,
+            2.087119882
+          ],
+          "candidate_over_predecessor_elapsed": 0.7985885669686924,
+          "candidate_over_predecessor_p99": 0.6519039305704756,
+          "candidate_ticks": [
+            8193,
+            8193
+          ],
+          "predecessor_native_seconds": [
+            2.610538647,
+            2.608477797
+          ],
+          "predecessor_ticks": [
+            8193,
+            8193
+          ]
+        },
+        "matched_post_damage_active": {
+          "candidate_native_seconds": [
+            2.075673211,
+            2.082045648
+          ],
+          "candidate_over_predecessor_elapsed": 0.8172992541834029,
+          "candidate_over_predecessor_p99": 0.7365959719907068,
+          "candidate_ticks": [
+            691,
+            691
+          ],
+          "predecessor_native_seconds": [
+            2.545206089,
+            2.541937742
+          ],
+          "predecessor_ticks": [
+            527,
+            527
+          ]
+        },
+        "pre_damage": {
+          "candidate_native_seconds": [
+            31.132913232,
+            31.100035613
+          ],
+          "candidate_over_predecessor_elapsed": 1.044824914814188,
+          "candidate_over_predecessor_p99": 0.43328031922148874,
+          "candidate_ticks": [
+            32767,
+            32767
+          ],
+          "predecessor_native_seconds": [
+            29.762827903,
+            29.80021272
+          ],
+          "predecessor_ticks": [
+            32767,
+            32767
+          ]
+        },
+        "pre_damage_active": {
+          "candidate_native_seconds": [
+            31.116548654,
+            31.083529045
+          ],
+          "candidate_over_predecessor_elapsed": 1.0530525179799965,
+          "candidate_over_predecessor_p99": 0.4271085626941102,
+          "candidate_ticks": [
+            8293,
+            8293
+          ],
+          "predecessor_native_seconds": [
+            29.515629161,
+            29.550824446
+          ],
+          "predecessor_ticks": [
+            2773,
+            2773
+          ]
+        },
+        "rest": {
+          "candidate_native_seconds": [
+            0.026908052,
+            0.027095321
+          ],
+          "candidate_over_predecessor_elapsed": 0.07083149649113961,
+          "candidate_over_predecessor_p99": 0.06414899120538024,
+          "candidate_ticks": [
+            40168,
+            40168
+          ],
+          "predecessor_native_seconds": [
+            0.379133798,
+            0.383286533
+          ],
+          "predecessor_ticks": [
+            45852,
+            45852
+          ]
+        },
+        "verified_quiet_pre_cut": {
+          "candidate_native_seconds": [
+            0.000172198,
+            0.000171996
+          ],
+          "candidate_over_predecessor_elapsed": 0.0825119946531679,
+          "candidate_over_predecessor_p99": 0.06796281360105276,
+          "candidate_ticks": [
+            256,
+            256
+          ],
+          "predecessor_native_seconds": [
+            0.00208717,
+            0.002084272
+          ],
+          "predecessor_ticks": [
+            256,
+            256
+          ]
+        }
+      },
+      "workers": 1
+    },
+    {
+      "phases": {
+        "active": {
+          "candidate_native_seconds": [
+            19.042399105,
+            18.914064327
+          ],
+          "candidate_over_predecessor_elapsed": 1.2125979554214124,
+          "candidate_over_predecessor_p99": 0.46471554355381944,
+          "candidate_ticks": [
+            8984,
+            8984
+          ],
+          "predecessor_native_seconds": [
+            15.632859453,
+            15.668911478
+          ],
+          "predecessor_ticks": [
+            3300,
+            3300
+          ]
+        },
+        "full": {
+          "candidate_native_seconds": [
+            19.0692691,
+            18.941025469
+          ],
+          "candidate_over_predecessor_elapsed": 1.1852073872341287,
+          "candidate_over_predecessor_p99": 0.4907076916722265,
+          "candidate_ticks": [
+            49152,
+            49152
+          ],
+          "predecessor_native_seconds": [
+            16.020875969,
+            16.049709296
+          ],
+          "predecessor_ticks": [
+            49152,
+            49152
+          ]
+        },
+        "full_post_damage": {
+          "candidate_native_seconds": [
+            1.2055396,
+            1.207698722
+          ],
+          "candidate_over_predecessor_elapsed": 0.7920256499203331,
+          "candidate_over_predecessor_p99": 0.6732332903611485,
+          "candidate_ticks": [
+            16385,
+            16385
+          ],
+          "predecessor_native_seconds": [
+            1.515691727,
+            1.531227678
+          ],
+          "predecessor_ticks": [
+            16385,
+            16385
+          ]
+        },
+        "full_post_damage_active": {
+          "candidate_native_seconds": [
+            1.195077873,
+            1.197216669
+          ],
+          "candidate_over_predecessor_elapsed": 0.8605828329977157,
+          "candidate_over_predecessor_p99": 0.7303440219296339,
+          "candidate_ticks": [
+            691,
+            691
+          ],
+          "predecessor_native_seconds": [
+            1.381691723,
+            1.398162174
+          ],
+          "predecessor_ticks": [
+            527,
+            527
+          ]
+        },
+        "matched_post_damage": {
+          "candidate_native_seconds": [
+            1.200069482,
+            1.202252565
+          ],
+          "candidate_over_predecessor_elapsed": 0.8248952735733545,
+          "candidate_over_predecessor_p99": 0.6713178433079418,
+          "candidate_ticks": [
+            8193,
+            8193
+          ],
+          "predecessor_native_seconds": [
+            1.448348042,
+            1.463927157
+          ],
+          "predecessor_ticks": [
+            8193,
+            8193
+          ]
+        },
+        "matched_post_damage_active": {
+          "candidate_native_seconds": [
+            1.195077873,
+            1.197216669
+          ],
+          "candidate_over_predecessor_elapsed": 0.8605828329977157,
+          "candidate_over_predecessor_p99": 0.7303440219296339,
+          "candidate_ticks": [
+            691,
+            691
+          ],
+          "predecessor_native_seconds": [
+            1.381691723,
+            1.398162174
+          ],
+          "predecessor_ticks": [
+            527,
+            527
+          ]
+        },
+        "pre_damage": {
+          "candidate_native_seconds": [
+            17.8637295,
+            17.733326747
+          ],
+          "candidate_over_predecessor_elapsed": 1.226483808720364,
+          "candidate_over_predecessor_p99": 0.48477250670318817,
+          "candidate_ticks": [
+            32767,
+            32767
+          ],
+          "predecessor_native_seconds": [
+            14.505184242,
+            14.518481618
+          ],
+          "predecessor_ticks": [
+            32767,
+            32767
+          ]
+        },
+        "pre_damage_active": {
+          "candidate_native_seconds": [
+            17.847321232,
+            17.716847658
+          ],
+          "candidate_over_predecessor_elapsed": 1.2469066804873308,
+          "candidate_over_predecessor_p99": 0.46119312265125406,
+          "candidate_ticks": [
+            8293,
+            8293
+          ],
+          "predecessor_native_seconds": [
+            14.25116773,
+            14.270749304
+          ],
+          "predecessor_ticks": [
+            2773,
+            2773
+          ]
+        },
+        "rest": {
+          "candidate_native_seconds": [
+            0.026869995,
+            0.026961142
+          ],
+          "candidate_over_predecessor_elapsed": 0.07001838365828388,
+          "candidate_over_predecessor_p99": 0.06721229201250821,
+          "candidate_ticks": [
+            40168,
+            40168
+          ],
+          "predecessor_native_seconds": [
+            0.388016516,
+            0.380797818
+          ],
+          "predecessor_ticks": [
+            45852,
+            45852
+          ]
+        },
+        "verified_quiet_pre_cut": {
+          "candidate_native_seconds": [
+            0.000174822,
+            0.000168302
+          ],
+          "candidate_over_predecessor_elapsed": 0.08220598502043865,
+          "candidate_over_predecessor_p99": 0.08965383119408792,
+          "candidate_ticks": [
+            256,
+            256
+          ],
+          "predecessor_native_seconds": [
+            0.002086386,
+            0.002087568
+          ],
+          "predecessor_ticks": [
+            256,
+            256
+          ]
+        }
+      },
+      "workers": 4
+    }
+  ],
+  "hardware": {
+    "affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+    "logical_cpus": 4,
+    "machine": "x86_64",
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39"
+  },
+  "native_execution_repeated": false,
+  "numeric_admission_claimed": false,
+  "prior_independent_review_sha256": "20240b749fd5c1c3e07fb7fe51a0d90fc2167581b25269345097189dd96980eb",
+  "reader_sha256": "b801250000c83cc6967db7683951266350ab905476ab7e4f1150b57cfe53ac4d",
+  "runs": [
+    {
+      "phases": {
+        "active": {
+          "moved_cells": 6966567,
+          "native_seconds": 32.06083525,
+          "p99_ms": 16.152694,
+          "ticks": 3300,
+          "visited_cells": 141875716
+        },
+        "full": {
+          "moved_cells": 6966567,
+          "native_seconds": 32.439969048,
+          "p99_ms": 15.357879,
+          "ticks": 49152,
+          "visited_cells": 141875716
+        },
+        "full_post_damage": {
+          "moved_cells": 2494690,
+          "native_seconds": 2.677141145,
+          "p99_ms": 6.366564,
+          "ticks": 16385,
+          "visited_cells": 17343643
+        },
+        "full_post_damage_active": {
+          "moved_cells": 2494690,
+          "native_seconds": 2.545206089,
+          "p99_ms": 10.331317,
+          "ticks": 527,
+          "visited_cells": 17343643
+        },
+        "matched_post_damage": {
+          "moved_cells": 2494690,
+          "native_seconds": 2.610538647,
+          "p99_ms": 7.323569,
+          "ticks": 8193,
+          "visited_cells": 17343643
+        },
+        "matched_post_damage_active": {
+          "moved_cells": 2494690,
+          "native_seconds": 2.545206089,
+          "p99_ms": 10.331317,
+          "ticks": 527,
+          "visited_cells": 17343643
+        },
+        "pre_damage": {
+          "moved_cells": 4471877,
+          "native_seconds": 29.762827903,
+          "p99_ms": 15.616616,
+          "ticks": 32767,
+          "visited_cells": 124532073
+        },
+        "pre_damage_active": {
+          "moved_cells": 4471877,
+          "native_seconds": 29.515629161,
+          "p99_ms": 16.16917,
+          "ticks": 2773,
+          "visited_cells": 124532073
+        },
+        "rest": {
+          "moved_cells": 0,
+          "native_seconds": 0.379133798,
+          "p99_ms": 0.013082,
+          "ticks": 45852,
+          "visited_cells": 0
+        },
+        "verified_quiet_pre_cut": {
+          "moved_cells": 0,
+          "native_seconds": 0.00208717,
+          "p99_ms": 0.017981,
+          "ticks": 256,
+          "visited_cells": 0
+        }
+      },
+      "raw_tick_sha256": "d5b6e6a9a97e6307ed9ff46d1ec4dfb76e1acde53f26f06b15a15a640c2c85ae",
+      "role": "control",
+      "sequence": 0,
+      "workers": 1
+    },
+    {
+      "phases": {
+        "active": {
+          "moved_cells": 9744177,
+          "native_seconds": 33.192221865,
+          "p99_ms": 6.986197,
+          "ticks": 8984,
+          "visited_cells": 411536521
+        },
+        "full": {
+          "moved_cells": 9744177,
+          "native_seconds": 33.219129917,
+          "p99_ms": 6.691871,
+          "ticks": 49152,
+          "visited_cells": 411536521
+        },
+        "full_post_damage": {
+          "moved_cells": 1865557,
+          "native_seconds": 2.086216685,
+          "p99_ms": 4.12644,
+          "ticks": 16385,
+          "visited_cells": 29794123
+        },
+        "full_post_damage_active": {
+          "moved_cells": 1865557,
+          "native_seconds": 2.075673211,
+          "p99_ms": 7.592889,
+          "ticks": 691,
+          "visited_cells": 29794123
+        },
+        "matched_post_damage": {
+          "moved_cells": 1865557,
+          "native_seconds": 2.080726981,
+          "p99_ms": 4.827361,
+          "ticks": 8193,
+          "visited_cells": 29794123
+        },
+        "matched_post_damage_active": {
+          "moved_cells": 1865557,
+          "native_seconds": 2.075673211,
+          "p99_ms": 7.592889,
+          "ticks": 691,
+          "visited_cells": 29794123
+        },
+        "pre_damage": {
+          "moved_cells": 7878620,
+          "native_seconds": 31.132913232,
+          "p99_ms": 6.75698,
+          "ticks": 32767,
+          "visited_cells": 381742398
+        },
+        "pre_damage_active": {
+          "moved_cells": 7878620,
+          "native_seconds": 31.116548654,
+          "p99_ms": 6.907142,
+          "ticks": 8293,
+          "visited_cells": 381742398
+        },
+        "rest": {
+          "moved_cells": 0,
+          "native_seconds": 0.026908052,
+          "p99_ms": 0.00087,
+          "ticks": 40168,
+          "visited_cells": 0
+        },
+        "verified_quiet_pre_cut": {
+          "moved_cells": 0,
+          "native_seconds": 0.000172198,
+          "p99_ms": 0.000694,
+          "ticks": 256,
+          "visited_cells": 0
+        }
+      },
+      "raw_tick_sha256": "1409179acdf706f0cbbb44c0fa365564ebbd82b1d2dfc5ba96f25560ce10de6e",
+      "role": "candidate",
+      "sequence": 1,
+      "workers": 1
+    },
+    {
+      "phases": {
+        "active": {
+          "moved_cells": 9744177,
+          "native_seconds": 33.165574693,
+          "p99_ms": 6.991432,
+          "ticks": 8984,
+          "visited_cells": 411536521
+        },
+        "full": {
+          "moved_cells": 9744177,
+          "native_seconds": 33.192670014,
+          "p99_ms": 6.718076,
+          "ticks": 49152,
+          "visited_cells": 411536521
+        },
+        "full_post_damage": {
+          "moved_cells": 1865557,
+          "native_seconds": 2.092634401,
+          "p99_ms": 4.147985,
+          "ticks": 16385,
+          "visited_cells": 29794123
+        },
+        "full_post_damage_active": {
+          "moved_cells": 1865557,
+          "native_seconds": 2.082045648,
+          "p99_ms": 7.670522,
+          "ticks": 691,
+          "visited_cells": 29794123
+        },
+        "matched_post_damage": {
+          "moved_cells": 1865557,
+          "native_seconds": 2.087119882,
+          "p99_ms": 4.837296,
+          "ticks": 8193,
+          "visited_cells": 29794123
+        },
+        "matched_post_damage_active": {
+          "moved_cells": 1865557,
+          "native_seconds": 2.082045648,
+          "p99_ms": 7.670522,
+          "ticks": 691,
+          "visited_cells": 29794123
+        },
+        "pre_damage": {
+          "moved_cells": 7878620,
+          "native_seconds": 31.100035613,
+          "p99_ms": 6.765668,
+          "ticks": 32767,
+          "visited_cells": 381742398
+        },
+        "pre_damage_active": {
+          "moved_cells": 7878620,
+          "native_seconds": 31.083529045,
+          "p99_ms": 6.905358,
+          "ticks": 8293,
+          "visited_cells": 381742398
+        },
+        "rest": {
+          "moved_cells": 0,
+          "native_seconds": 0.027095321,
+          "p99_ms": 0.000866,
+          "ticks": 40168,
+          "visited_cells": 0
+        },
+        "verified_quiet_pre_cut": {
+          "moved_cells": 0,
+          "native_seconds": 0.000171996,
+          "p99_ms": 0.000907,
+          "ticks": 256,
+          "visited_cells": 0
+        }
+      },
+      "raw_tick_sha256": "59c2fac4f8dfc2307e6b28285f9b83a20905155d86174354c0b860086db07c31",
+      "role": "candidate",
+      "sequence": 2,
+      "workers": 1
+    },
+    {
+      "phases": {
+        "active": {
+          "moved_cells": 6966567,
+          "native_seconds": 32.092762188,
+          "p99_ms": 16.148446,
+          "ticks": 3300,
+          "visited_cells": 141875716
+        },
+        "full": {
+          "moved_cells": 6966567,
+          "native_seconds": 32.476048721,
+          "p99_ms": 15.358385,
+          "ticks": 49152,
+          "visited_cells": 141875716
+        },
+        "full_post_damage": {
+          "moved_cells": 2494690,
+          "native_seconds": 2.675836001,
+          "p99_ms": 6.386777,
+          "ticks": 16385,
+          "visited_cells": 17343643
+        },
+        "full_post_damage_active": {
+          "moved_cells": 2494690,
+          "native_seconds": 2.541937742,
+          "p99_ms": 10.390234,
+          "ticks": 527,
+          "visited_cells": 17343643
+        },
+        "matched_post_damage": {
+          "moved_cells": 2494690,
+          "native_seconds": 2.608477797,
+          "p99_ms": 7.501709,
+          "ticks": 8193,
+          "visited_cells": 17343643
+        },
+        "matched_post_damage_active": {
+          "moved_cells": 2494690,
+          "native_seconds": 2.541937742,
+          "p99_ms": 10.390234,
+          "ticks": 527,
+          "visited_cells": 17343643
+        },
+        "pre_damage": {
+          "moved_cells": 4471877,
+          "native_seconds": 29.80021272,
+          "p99_ms": 15.593313,
+          "ticks": 32767,
+          "visited_cells": 124532073
+        },
+        "pre_damage_active": {
+          "moved_cells": 4471877,
+          "native_seconds": 29.550824446,
+          "p99_ms": 16.170383,
+          "ticks": 2773,
+          "visited_cells": 124532073
+        },
+        "rest": {
+          "moved_cells": 0,
+          "native_seconds": 0.383286533,
+          "p99_ms": 0.01398,
+          "ticks": 45852,
+          "visited_cells": 0
+        },
+        "verified_quiet_pre_cut": {
+          "moved_cells": 0,
+          "native_seconds": 0.002084272,
+          "p99_ms": 0.005576,
+          "ticks": 256,
+          "visited_cells": 0
+        }
+      },
+      "raw_tick_sha256": "e1f7ee8042433d0e4587ccfce6a5f6ea031b5edb5c615d4ac920bbd73b73b379",
+      "role": "control",
+      "sequence": 3,
+      "workers": 1
+    },
+    {
+      "phases": {
+        "active": {
+          "moved_cells": 6966567,
+          "native_seconds": 15.632859453,
+          "p99_ms": 7.825452,
+          "ticks": 3300,
+          "visited_cells": 141875716
+        },
+        "full": {
+          "moved_cells": 6966567,
+          "native_seconds": 16.020875969,
+          "p99_ms": 7.061989,
+          "ticks": 49152,
+          "visited_cells": 141875716
+        },
+        "full_post_damage": {
+          "moved_cells": 2494690,
+          "native_seconds": 1.515691727,
+          "p99_ms": 3.246394,
+          "ticks": 16385,
+          "visited_cells": 17343643
+        },
+        "full_post_damage_active": {
+          "moved_cells": 2494690,
+          "native_seconds": 1.381691723,
+          "p99_ms": 5.317981,
+          "ticks": 527,
+          "visited_cells": 17343643
+        },
+        "matched_post_damage": {
+          "moved_cells": 2494690,
+          "native_seconds": 1.448348042,
+          "p99_ms": 3.753808,
+          "ticks": 8193,
+          "visited_cells": 17343643
+        },
+        "matched_post_damage_active": {
+          "moved_cells": 2494690,
+          "native_seconds": 1.381691723,
+          "p99_ms": 5.317981,
+          "ticks": 527,
+          "visited_cells": 17343643
+        },
+        "pre_damage": {
+          "moved_cells": 4471877,
+          "native_seconds": 14.505184242,
+          "p99_ms": 7.201955,
+          "ticks": 32767,
+          "visited_cells": 124532073
+        },
+        "pre_damage_active": {
+          "moved_cells": 4471877,
+          "native_seconds": 14.25116773,
+          "p99_ms": 7.858954,
+          "ticks": 2773,
+          "visited_cells": 124532073
+        },
+        "rest": {
+          "moved_cells": 0,
+          "native_seconds": 0.388016516,
+          "p99_ms": 0.012438,
+          "ticks": 45852,
+          "visited_cells": 0
+        },
+        "verified_quiet_pre_cut": {
+          "moved_cells": 0,
+          "native_seconds": 0.002086386,
+          "p99_ms": 0.014858,
+          "ticks": 256,
+          "visited_cells": 0
+        }
+      },
+      "raw_tick_sha256": "75d2de0cb7a28ceeb6ceecdc48b10c254518bff7acc615a3a68f914c7701ec09",
+      "role": "control",
+      "sequence": 0,
+      "workers": 4
+    },
+    {
+      "phases": {
+        "active": {
+          "moved_cells": 9744177,
+          "native_seconds": 19.042399105,
+          "p99_ms": 3.640009,
+          "ticks": 8984,
+          "visited_cells": 411536521
+        },
+        "full": {
+          "moved_cells": 9744177,
+          "native_seconds": 19.0692691,
+          "p99_ms": 3.475751,
+          "ticks": 49152,
+          "visited_cells": 411536521
+        },
+        "full_post_damage": {
+          "moved_cells": 1865557,
+          "native_seconds": 1.2055396,
+          "p99_ms": 2.21989,
+          "ticks": 16385,
+          "visited_cells": 29794123
+        },
+        "full_post_damage_active": {
+          "moved_cells": 1865557,
+          "native_seconds": 1.195077873,
+          "p99_ms": 3.934435,
+          "ticks": 691,
+          "visited_cells": 29794123
+        },
+        "matched_post_damage": {
+          "moved_cells": 1865557,
+          "native_seconds": 1.200069482,
+          "p99_ms": 2.555863,
+          "ticks": 8193,
+          "visited_cells": 29794123
+        },
+        "matched_post_damage_active": {
+          "moved_cells": 1865557,
+          "native_seconds": 1.195077873,
+          "p99_ms": 3.934435,
+          "ticks": 691,
+          "visited_cells": 29794123
+        },
+        "pre_damage": {
+          "moved_cells": 7878620,
+          "native_seconds": 17.8637295,
+          "p99_ms": 3.51165,
+          "ticks": 32767,
+          "visited_cells": 381742398
+        },
+        "pre_damage_active": {
+          "moved_cells": 7878620,
+          "native_seconds": 17.847321232,
+          "p99_ms": 3.628087,
+          "ticks": 8293,
+          "visited_cells": 381742398
+        },
+        "rest": {
+          "moved_cells": 0,
+          "native_seconds": 0.026869995,
+          "p99_ms": 0.000871,
+          "ticks": 40168,
+          "visited_cells": 0
+        },
+        "verified_quiet_pre_cut": {
+          "moved_cells": 0,
+          "native_seconds": 0.000174822,
+          "p99_ms": 0.001005,
+          "ticks": 256,
+          "visited_cells": 0
+        }
+      },
+      "raw_tick_sha256": "1428692ecb1a740820868feccc8e6ea3d2f06b9123bfdccc0a9a11e881f0462a",
+      "role": "candidate",
+      "sequence": 1,
+      "workers": 4
+    },
+    {
+      "phases": {
+        "active": {
+          "moved_cells": 9744177,
+          "native_seconds": 18.914064327,
+          "p99_ms": 3.6295,
+          "ticks": 8984,
+          "visited_cells": 411536521
+        },
+        "full": {
+          "moved_cells": 9744177,
+          "native_seconds": 18.941025469,
+          "p99_ms": 3.462183,
+          "ticks": 49152,
+          "visited_cells": 411536521
+        },
+        "full_post_damage": {
+          "moved_cells": 1865557,
+          "native_seconds": 1.207698722,
+          "p99_ms": 2.212748,
+          "ticks": 16385,
+          "visited_cells": 29794123
+        },
+        "full_post_damage_active": {
+          "moved_cells": 1865557,
+          "native_seconds": 1.197216669,
+          "p99_ms": 3.843509,
+          "ticks": 691,
+          "visited_cells": 29794123
+        },
+        "matched_post_damage": {
+          "moved_cells": 1865557,
+          "native_seconds": 1.202252565,
+          "p99_ms": 2.554003,
+          "ticks": 8193,
+          "visited_cells": 29794123
+        },
+        "matched_post_damage_active": {
+          "moved_cells": 1865557,
+          "native_seconds": 1.197216669,
+          "p99_ms": 3.843509,
+          "ticks": 691,
+          "visited_cells": 29794123
+        },
+        "pre_damage": {
+          "moved_cells": 7878620,
+          "native_seconds": 17.733326747,
+          "p99_ms": 3.495405,
+          "ticks": 32767,
+          "visited_cells": 381742398
+        },
+        "pre_damage_active": {
+          "moved_cells": 7878620,
+          "native_seconds": 17.716847658,
+          "p99_ms": 3.618843,
+          "ticks": 8293,
+          "visited_cells": 381742398
+        },
+        "rest": {
+          "moved_cells": 0,
+          "native_seconds": 0.026961142,
+          "p99_ms": 0.00087,
+          "ticks": 40168,
+          "visited_cells": 0
+        },
+        "verified_quiet_pre_cut": {
+          "moved_cells": 0,
+          "native_seconds": 0.000168302,
+          "p99_ms": 0.000839,
+          "ticks": 256,
+          "visited_cells": 0
+        }
+      },
+      "raw_tick_sha256": "0519c991168513fe998a8334bea31e6dad8843f2e10b6100239c8215073dbcd5",
+      "role": "candidate",
+      "sequence": 2,
+      "workers": 4
+    },
+    {
+      "phases": {
+        "active": {
+          "moved_cells": 6966567,
+          "native_seconds": 15.668911478,
+          "p99_ms": 7.81747,
+          "ticks": 3300,
+          "visited_cells": 141875716
+        },
+        "full": {
+          "moved_cells": 6966567,
+          "native_seconds": 16.049709296,
+          "p99_ms": 7.07664,
+          "ticks": 49152,
+          "visited_cells": 141875716
+        },
+        "full_post_damage": {
+          "moved_cells": 2494690,
+          "native_seconds": 1.531227678,
+          "p99_ms": 3.33771,
+          "ticks": 16385,
+          "visited_cells": 17343643
+        },
+        "full_post_damage_active": {
+          "moved_cells": 2494690,
+          "native_seconds": 1.398162174,
+          "p99_ms": 5.331718,
+          "ticks": 527,
+          "visited_cells": 17343643
+        },
+        "matched_post_damage": {
+          "moved_cells": 2494690,
+          "native_seconds": 1.463927157,
+          "p99_ms": 3.857886,
+          "ticks": 8193,
+          "visited_cells": 17343643
+        },
+        "matched_post_damage_active": {
+          "moved_cells": 2494690,
+          "native_seconds": 1.398162174,
+          "p99_ms": 5.331718,
+          "ticks": 527,
+          "visited_cells": 17343643
+        },
+        "pre_damage": {
+          "moved_cells": 4471877,
+          "native_seconds": 14.518481618,
+          "p99_ms": 7.252361,
+          "ticks": 32767,
+          "visited_cells": 124532073
+        },
+        "pre_damage_active": {
+          "moved_cells": 4471877,
+          "native_seconds": 14.270749304,
+          "p99_ms": 7.854485,
+          "ticks": 2773,
+          "visited_cells": 124532073
+        },
+        "rest": {
+          "moved_cells": 0,
+          "native_seconds": 0.380797818,
+          "p99_ms": 0.013465,
+          "ticks": 45852,
+          "visited_cells": 0
+        },
+        "verified_quiet_pre_cut": {
+          "moved_cells": 0,
+          "native_seconds": 0.002087568,
+          "p99_ms": 0.00571,
+          "ticks": 256,
+          "visited_cells": 0
+        }
+      },
+      "raw_tick_sha256": "00f3307d2c1c2900742572083d2d929dfe968c7cc2154bb56f99c58a990f51c3",
+      "role": "control",
+      "sequence": 3,
+      "workers": 4
+    }
+  ],
+  "schema": "cybersand.megaflora-008.independent-predecessor-activity-costs.v1",
+  "source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+  "status": "COMPLETE-DERIVED-COST-OBSERVATIONS"
+}

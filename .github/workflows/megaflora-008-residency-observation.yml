@@ -1,0 +1,38 @@
+name: MEGAFLORA-008 registered process retirement observation
+on:
+  push:
+    branches: [integration/megaflora-definitive-completion-008]
+    paths: [.github/megaflora-008-residency-observation.json]
+permissions:
+  contents: read
+concurrency:
+  group: megaflora-008-residency-observation-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  residency-observation:
+    name: Original 112 World lifetimes with explicit process retirement accounting
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - name: Check immutable registration and negative observer controls
+        run: |
+          mkdir -p evidence
+          python3 tools/ci/check_ci_provider_policy.py > evidence/provider-policy.json
+          python3 -m unittest discover -s tools/material_convergence -p 'test_*residency_observation_008.py' -v > evidence/observer-controls.log 2>&1
+          python3 -m unittest discover -s tools/material_convergence -p test_scientific_replay_008.py -v > evidence/original-observer-controls.log 2>&1
+      - name: Execute source-free controls and all original residency populations
+        run: python3 tools/material_convergence/residency_observation_008.py --output evidence/residency
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: megaflora-008-residency-observation-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 90
+          compression-level: 6

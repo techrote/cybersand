@@ -1,0 +1,37 @@
+# Continuation B1 / L2 — 5 December 2026 UTC
+
+Experimental / Draft / HOLD. Control source: 5e8e6b2f80a40c41bad7323a9f3a13754389f167; prior #887 `382be4d1f4459edb1d66ae48d7010be0e64c6ec6`. Native checkpoint: 9a62f77fc43c784f2176967dce8297cb51107ec4. No production promotion.
+
+## Recovered original campaign
+
+Run [47510979262](https://github.com/techrote/cybersand/actions/runs/47510979262), attempt 1: 24/26 job successes, including three unsupported AMD screens. All 27 archive SHA-256 identities were verified against original Actions metadata. Raw gzip members were independently expanded and checked against their inventories. Direct ABBA: 16 groups, 64 processes; 14 complete groups, 2 historical early-cut refusals (8 processes). Older-control AMD mature recovery: 4 complete groups, 16 processes, retained independently. Each direct group retained identical work (excluding timing and actual participating workers), intermediate semantic censuses, authored recipe and events. Full machine-readable independent reduction is separately delivered to the owner.
+
+Original failed archives [15928692906](https://github.com/techrote/cybersand/actions/runs/47510979262/artifacts/15928692906) and [15928623705](https://github.com/techrote/cybersand/actions/runs/47510979262/artifacts/15928623705) independently establish eight identical native refusals, all at the original cut precondition. At tick 8191 all arms have 1703 visits, 61 moved sources, 3 active chunks, 16 active blocks, 5 scheduled cores. No cut event or completed recovery. Preserve the early scientific refusal. The separate 49152-tick, cut-at-32768 protocol removed 2670 cells and completed with 58227 flora and final content hash 28e225130487df24 at both worker counts; later maturity is not an original-contract pass.
+
+| Original direct comparison | Active throughput w1 | Active throughput w4 | Rest throughput w1 | Rest throughput w4 |
+|---|---:|---:|---:|---:|
+| Forest 512x512 | 1.0474 | 1.0449 | 1.1007 | 0.9933 |
+| Forest 1024x1024 | 1.0513 | 1.0447 | 0.9884 | 1.0097 |
+| Forest 2048x1024 | 1.0494 | 1.0341 | 0.9769 | 1.0263 |
+| Forest 4096x1024 | 1.0529 | 1.0236 | 0.9921 | 0.9940 |
+| Forest 8192x1024 | 1.0511 | 1.0282 | 1.0052 | 0.9987 |
+| Fungal 8192x1024 | 1.0574 | 0.9876 | 1.0958 | 1.0321 |
+| Later rested-cut 2048x1024 | 1.0361 | 1.0408 | 0.8295 | 1.1241 |
+
+Largest forest active p50/p95/p99 ratios: w1 0.960/0.945/0.945, w4 0.964/0.980/0.980. Preserve four-worker fungal adverse active p99 1.029 and single-worker later recovery rest p99 1.189. Ordinary Intel 8573C min retention .9904956116157254 and max p99 1.0083364048653065; actual AMD EPYC 7763 allocation four min .9858388479018267 and max p99 1.0530537464919683. Three Intel AMD screens are unsupported. Earlier #887 adverse cohorts remain binding; ordinary admission is not closed.
+
+Linux actual application artifact [15930595946](https://github.com/techrote/cybersand/actions/runs/47510979262/artifacts/15930595946) has 1092 successful checks and 10 before/after frames, and five exact-source seed populations grew to 413, 52626, 43199, 313550 and 540629 living cells respectively, at 2050, 2050, 2055, 2049 and 4098 ticks. Wetland WaterLily did not persist in its original sample; no all-species success claimed. Linux exact report: 40 source pairs and 60 worker parity comparisons. Windows MSVC exact: 16 source and 16 parity comparisons, mutation oracle passed. Native timing bundle [15928368898](https://github.com/techrote/cybersand/actions/runs/47510979262/artifacts/15928368898) built, not a graphical owner evaluator. Both native mutation/sanitizer jobs passed at original source.
+
+## B1 local native experiment
+
+Authenticated 102 native input files per original source directly from archive 15930131313. Local container UTC 17:58 initial telemetry: overlay 32GiB, ~30GiB available, 2,097,005 free inodes; /dev/shm 3GiB; RAM 5.8GiB visible, cgroup 4GiB hard, 4 CPU quota and 5 visible CPUs on AMD EPYC 9V74. Git, GCC14.2 and Clang available, Godot/GCC13 absent. Direct GitHub DNS failed. No earlier local checkout survived. At 18:10:47 UTC overlay used 440MiB, free ~30GiB; cgroup memory 621096960 bytes; shm 3GiB free. Local native builds and execution genuinely succeeded after recovering sources. A combined compile command reached its tool timeout; surviving binaries and remaining link were separately checked. Initial independent comparator used a wrong expected snapshot count (18 versus actual 22) and was corrected without changing the captured native files.
+
+Diagnostic-only 6-native-second forest prefix: 3293 of 32768 ticks, execution 5.776195452s of 6.001672062s, 31,964,754 cache hits, 25,147,577 literal botanical visits, 15,691,314 planner calls, 30,706,493 blocked growth attempts, 29,774 growth writes. Observer results identify kernel execution and blocked work, not an admission performance run.
+
+B1 routes Megaflora to a specialized function compiling the **same shared prelude and kernel fragments** under a constant RuleKernel. General dispatcher remains the literal verification path. Ordinary <= Foam dispatch remains first and unchanged. No catalogue, material, cell, support, RNG, quantity, proposal or scheduling-law change. No persistent bytes. Disable with CYBERSAND_DISABLE_BOTANICAL_SPECIALIZED_DISPATCH. Tested source blobs: world.cpp aff79574be65086eca551212804b66a2241ed861; world.hpp 738e6f428f0a8a8d59f763db3853096a6fe2720a. Source hashes match local compiled bytes.
+
+Local GCC14.2, -std=c++20 -O2 -pthread, pinned CPU1: 5 paired 832-tick woody, fungal, wetland, mixed and dormant-wake native tests; 110 matched canonical cell/CYPS snapshots and 345 trace rows equal. This is development coverage, not all hosted gates. Uninstrumented forest-512 original 32768 ticks, ABBA (control/specialized/specialized/control): active durations 20.664862469 / 19.215757086 / 19.169751151 / 19.947616587 seconds. 9005 active and 23763 rest ticks each, 226780225 visits, 4034499 moved, final flora 47847, content hash 611de37796636853. All raw semantic-work and census hashes identical. Active throughput +5.7687%; p50 -7.7593%, p95 -6.7371%, p99 -14.8301%. Worst individual active tick increases (30.552ms vs control maximum 10.432683ms); rest throughput retains 97.7125% and p99 improves ~6.9%. No selection on favorable samples alone. SHA256 control binary a6976d6a9dc06d8000c20e1ad36e52d1566478283ba7942d963e5f121eb1611c, B1 29d5706449eba6c7c8d154f654873daac7c11a9cb7e3200efc6b3c19f44c2660. Source match is native input scope, not claim of compilation of later application tree.
+
+## L2 and adoption
+
+Three additive seed-only landscapes (ancient riparian woodland, redwood ravine, epiphyte canyon). Five original #945 recipes retained; all 23 original botanical recipes untouched. Recipe validation and authored persistence round trip extended to eight; actual application gallery is expanded, with fresh Linux and Windows jobs and the independently retained later-rested-cut Workbench procedure. These three additions are not yet graphically qualified. The Windows native bundle remains build-only until actual consumer execution; no full portable graphical package claimed. New source comparison against #945 preserves prior #887 population, including adverse and incomplete runs. Hosted exact, mutation, timing, ordinary, and target application gates require fresh results. No automatic merge, Ready, publication or physical acceptance.

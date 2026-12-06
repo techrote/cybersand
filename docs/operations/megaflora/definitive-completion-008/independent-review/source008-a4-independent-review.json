@@ -1,0 +1,3175 @@
+{
+  "schema": "cybersand.megaflora008.independent-original-source-native-review.v1",
+  "status": "passed",
+  "source_commit": "a4c76d2b780c73363845674ff4fe8f8e96f9f733",
+  "source_tree": "c095370728d07a6645c0481560f3a5a883a66900",
+  "run_id": 47623368733,
+  "run_attempt": 1,
+  "job_id": 145999533953,
+  "artifact_id": 15978067125,
+  "archive_sha256": "87d11ea42cbca9e079101a41e05e88b9595d4129140c6a0085f42fc7aa169f8a",
+  "archive_bytes": 5821109,
+  "independent_reader_sha256": "eedbdbd1c90a23be5c840fb99bc09bf1ac34c9df01af8806d7f28a2355570f98",
+  "reader_dependencies": {
+    "tools/megaflora/qualify.py": "b5ff30bbdf6b3534f0c3307134f6919660b0deb2bdc49673ae28eabd861b98dc",
+    "tools/megaflora002/qualify.py": "bfe0830323557c2f3f612c83fe587e70d94bf800fda8b8f714529b82f32eb94b",
+    "tools/material_renaissance/qualification.py": "56e842915d2af66e7911d9435923f9099a1a7e166cf22fcfcc87c5e75152ce62",
+    "tools/material_renaissance_002/qualification.py": "60400ed2ccbcd985eaf134c518c017f0ebfe97202a106dfc1455bcbab3bbc13b",
+    "tools/megaflora_performance/compare.py": "fe9a247c0e5c749091eb093e9958779cb42ac7fc621c655872ca57803dece373",
+    "tools/megaflora_performance/delivery_contract.py": "8903358d8e7514c0ed90be4700b3fbf14502d42cea293268bf7e0e50977f0df0",
+    "tools/megaflora_performance/mutation_oracle.py": "c58eeb1e1e9f4648c32d761b7071865dfeb0cda2c79194753870b87940d1cf9d",
+    "tools/ci/run_material_audition_qualification.py": "b7624c2b3b28bf6102f822dd63374c5b47281e46916c72ef4d3c3f635acfc823",
+    "tools/lcb/liquid_run_receipt_contract.py": "ce54d83c2ba6d20aee96f4854437ab077859547ededec48df0f073a56f809964",
+    "native/include/cybersand/material.hpp": "573ddc76efc087bdc589126870b8bc5e251b3dbe59690b9cb75460877ab77dfc",
+    "native/include/cybersand/interaction_rules.hpp": "aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5",
+    "docs/reference/liquid-solver-capability-matrix.json": "67e719b04eef3befd465e3272ec48a2cac5e625259a5116972d2f27470dc6c5f"
+  },
+  "python_guard_tests": {
+    "evidence/botanical-delivery-guards.log": 23,
+    "evidence/botanical-performance-guards.log": 12,
+    "evidence/capability-guard-tests.log": 12,
+    "evidence/convergence-admission-tests.log": 197,
+    "evidence/current-catalogue-tests.log": 393,
+    "evidence/delivery-guards.log": 22,
+    "evidence/fallback-successor-guards.log": 6,
+    "evidence/gallery-delivery-guards.log": 42,
+    "evidence/gallery-performance-custody.log": 11,
+    "evidence/inertial-parameter-tests.log": 4,
+    "evidence/laboratory-successor-guards.log": 25,
+    "evidence/legacy-guard-tests.log": 41,
+    "evidence/liquid-receipt-guards.log": 4,
+    "evidence/materials-lab-source.log": 50,
+    "evidence/optimisation-apparatus-tests.log": 157,
+    "evidence/performance-guard-tests.log": 5,
+    "evidence/portable-clone-guards.log": 18,
+    "evidence/publication-guards.log": 22,
+    "evidence/texture-import-guards.log": 8,
+    "evidence/successor-guard-tests.log": 25
+  },
+  "core_native_tests": 192,
+  "renaissance_native_suites": [
+    {
+      "sanitizers": false,
+      "native_processes": 6,
+      "native_input_files": 132,
+      "binary_bytes_retained": false,
+      "binary_identity_scope": "authenticated producer build and execution receipts"
+    },
+    {
+      "sanitizers": true,
+      "native_processes": 6,
+      "native_input_files": 132,
+      "binary_bytes_retained": false,
+      "binary_identity_scope": "authenticated producer build and execution receipts"
+    }
+  ],
+  "botanical_native_tests": [
+    "test_megaflora_woody_planner",
+    "test_megaflora_colony_plans",
+    "test_megaflora_fungal_planner",
+    "test_megaflora",
+    "test_megaflora_woody",
+    "test_megaflora_colonies",
+    "test_megaflora_fungal",
+    "test_material_renaissance_living",
+    "material_renaissance002_living_tests",
+    "test_megaflora002_state",
+    "test_botanical_cache_mutations",
+    "test_botanical_cache_residency",
+    "test_botanical_noop_cache",
+    "test_material_convergence_prepared",
+    "test_workbench_extent",
+    "test_material_renaissance_quality",
+    "test_material_renaissance_exotic",
+    "test_material_renaissance_persistence",
+    "material_renaissance002_artistic_tests"
+  ],
+  "botanical_native_processes": 47,
+  "botanical_native_input_files": 305,
+  "botanical_unit_and_verified_read_executions": 20,
+  "botanical_native_captures_rehashed": 235,
+  "botanical_unit_binary_bytes_retained": false,
+  "botanical_unit_executable_identity_scope": "authenticated producer build and execution receipts",
+  "mutation_actual_sources_and_binary_bytes_rehashed": true,
+  "mutation_coverage": {
+    "checks": 33179,
+    "cache_hits": 3190392,
+    "certificates": 1783481,
+    "epoch_veto": {
+      "overlaps": 35885,
+      "scans": 34692,
+      "releases": 12463
+    },
+    "workers": [
+      {
+        "family": "phased",
+        "chunk": 18,
+        "configured": 1,
+        "observed": 1
+      },
+      {
+        "family": "phased",
+        "chunk": 18,
+        "configured": 2,
+        "observed": 2
+      },
+      {
+        "family": "phased",
+        "chunk": 18,
+        "configured": 4,
+        "observed": 4
+      },
+      {
+        "family": "phased",
+        "chunk": 18,
+        "configured": 6,
+        "observed": 5
+      },
+      {
+        "family": "phased",
+        "chunk": 32,
+        "configured": 1,
+        "observed": 1
+      },
+      {
+        "family": "phased",
+        "chunk": 32,
+        "configured": 2,
+        "observed": 2
+      },
+      {
+        "family": "phased",
+        "chunk": 32,
+        "configured": 4,
+        "observed": 4
+      },
+      {
+        "family": "phased",
+        "chunk": 32,
+        "configured": 6,
+        "observed": 5
+      },
+      {
+        "family": "phased",
+        "chunk": 48,
+        "configured": 1,
+        "observed": 1
+      },
+      {
+        "family": "phased",
+        "chunk": 48,
+        "configured": 2,
+        "observed": 2
+      },
+      {
+        "family": "phased",
+        "chunk": 48,
+        "configured": 4,
+        "observed": 4
+      },
+      {
+        "family": "phased",
+        "chunk": 48,
+        "configured": 6,
+        "observed": 5
+      },
+      {
+        "family": "phased",
+        "chunk": 128,
+        "configured": 1,
+        "observed": 1
+      },
+      {
+        "family": "phased",
+        "chunk": 128,
+        "configured": 2,
+        "observed": 2
+      },
+      {
+        "family": "phased",
+        "chunk": 128,
+        "configured": 4,
+        "observed": 4
+      },
+      {
+        "family": "phased",
+        "chunk": 128,
+        "configured": 6,
+        "observed": 5
+      },
+      {
+        "family": "serial",
+        "chunk": 48,
+        "configured": 1,
+        "observed": 0
+      },
+      {
+        "family": "wave",
+        "chunk": 128,
+        "configured": 1,
+        "observed": 1
+      },
+      {
+        "family": "wave",
+        "chunk": 128,
+        "configured": 4,
+        "observed": 4
+      }
+    ],
+    "wave_restore_support_claimed": false,
+    "configured_workers_are_not_actual_participation": true
+  },
+  "standalone_native_and_sanitizer_guards": {
+    "native-work-profile.log": {
+      "checks": 19603,
+      "log_sha256": "c0b7b04418658362eb4fc040cbd764d797051afab3163b4b10ea053eb147441d"
+    },
+    "epoch-certificate.log": {
+      "checks": 15924,
+      "log_sha256": "3e9eac654222db07624fcbbe598035a07512ec4a9db22004954345df474ca023"
+    },
+    "epoch-certificate-sanitized.log": {
+      "checks": 15924,
+      "log_sha256": "b4aa3c93fddca585b79c0762ca9d2f3abf562e8c0f3801f8f1ac34ab29eae64e"
+    },
+    "botanical-residency-sanitized.log": {
+      "checks": 972,
+      "log_sha256": "3bee417a9b850fbbf48a4c9a4e5896b90c863f969fb2fcd8f2a71fe55218bd66"
+    }
+  },
+  "native_liquid_receipt_pairs": 7,
+  "residency_asan_allocation_fault_scope": "ASan-intercepted allocation-fault subcases remain explicitly unsupported; normal native fault controls remain separate.",
+  "raw_member_inventory": {
+    "evidence/botanical-delivery-guards.log": {
+      "sha256": "1aa1deb3f7177026f21e0c1db6a8689f267637044040341377e7ef087de6a0fd",
+      "bytes": 122
+    },
+    "evidence/botanical-mutation-oracle/build/candidate/build.json": {
+      "sha256": "8c75b81f439a12b41ba829ed4462d329b7bd30d30f567ed4bd9ea6781caa972b",
+      "bytes": 18937
+    },
+    "evidence/botanical-mutation-oracle/build/candidate/link.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "evidence/botanical-mutation-oracle/build/candidate/botanical-mutation-oracle": {
+      "sha256": "7e67f0fad68f802db7ef3ddc0bef780e18a63b41f265ae501e8f73d49cabad1e",
+      "bytes": 1040640
+    },
+    "evidence/botanical-mutation-oracle/build/candidate/material_rules.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "evidence/botanical-mutation-oracle/build/candidate/material_rules.o": {
+      "sha256": "ff732ea091f123e3114cca077357bbeb2abfd649738c63fa5ad4853bc38c19e8",
+      "bytes": 43696
+    },
+    "evidence/botanical-mutation-oracle/build/candidate/scheduler_geometry.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "evidence/botanical-mutation-oracle/build/candidate/scheduler_geometry.o": {
+      "sha256": "a7001157794173d39633baabdad160bf3f7233b1013a9169ac39d8d9a1715fa6",
+      "bytes": 6040
+    },
+    "evidence/botanical-mutation-oracle/build/candidate/settled_world_discovery.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "evidence/botanical-mutation-oracle/build/candidate/settled_world_discovery.o": {
+      "sha256": "ae93ade3d274f7221b08d847de4e0a67ba3b16440d545750db036330b6e04ab0",
+      "bytes": 208704
+    },
+    "evidence/botanical-mutation-oracle/build/candidate/world.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "evidence/botanical-mutation-oracle/build/candidate/world.o": {
+      "sha256": "d9ddc3f586db1376d643eae250f0704581235097ccb50023bee48215ab3c9838",
+      "bytes": 1124392
+    },
+    "evidence/botanical-mutation-oracle/execution.log": {
+      "sha256": "83fd0bc252aca0131a230358016898ec14f5380a8e1280367d3ef70290186862",
+      "bytes": 3413
+    },
+    "evidence/botanical-mutation-oracle/report.json": {
+      "sha256": "a65bbe2892acf217d02eb01d7a4bcaf86dd7b2200bc917b0d6cef2bb9e7d0ead",
+      "bytes": 36288
+    },
+    "evidence/botanical-mutation-oracle/source-inputs.json": {
+      "sha256": "4d9c6e0753186e8746bd54d1ed4365a890ce864656038df2026ed117d78136c0",
+      "bytes": 12899
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/ballistic_water.hpp": {
+      "sha256": "a278129b53d3fe5d67f8fcfc73af6b40d5603fbdda32ddacef27a9460ae2d534",
+      "bytes": 8495
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/botanical_noop_cache.hpp": {
+      "sha256": "4c01cd94b23fee9f69a6f06aa606ea53a62f30e60b1a49e2bbb1d8b1513ee939",
+      "bytes": 3450
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/bounded_ordered_index.hpp": {
+      "sha256": "79105fd5fe6f3a7f1bda463984aec01b2d067400957c60f88e38db86cc180147",
+      "bytes": 7902
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/c_api.h": {
+      "sha256": "2b92b5b79176ffc92d9d7e67f0ee087cd7200586d9024caa4e8dc46b0b600b45",
+      "bytes": 14765
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/default_demo_recipe.hpp": {
+      "sha256": "1ca54bd4939c2e7e458279fbd928c700cf835be5f72772472f7f01e911c69df4",
+      "bytes": 2308
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/demo_snapshot.hpp": {
+      "sha256": "d0110a269002fcc001619bb363c9ca83ec36de4e45517eebe525f40a46ffbc8d",
+      "bytes": 6848
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/generation_grammar.hpp": {
+      "sha256": "c44524b7523b93f403fb5e8cf751040197e7689850c980fe21bb9dd8a8c922a0",
+      "bytes": 10120
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/generation_fields.hpp": {
+      "sha256": "e405c49a96e912ce07535c57fc42467849384eddb43d405718bbefa98356da79",
+      "bytes": 5486
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/generation_numeric.hpp": {
+      "sha256": "231fd8547985397103388d863297009aee8df944d3be453e6a88ca24ee18bb3a",
+      "bytes": 772
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/generation_planes.hpp": {
+      "sha256": "b0a2cf2c045664cff32818f0e3a6a36b64e95a61d52923091fe1201673968947",
+      "bytes": 10886
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/generation_spatial.hpp": {
+      "sha256": "8e02a001775915dc8d8fe9b79c0a1ffb65b51989ffd424a7b847d741a49065e2",
+      "bytes": 8745
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/generation_typed_fields.hpp": {
+      "sha256": "012dc286192086b134b1b0e21811aac25ca4cb62b20fd742895698c90d13f151",
+      "bytes": 7088
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/granular_contact_response.hpp": {
+      "sha256": "32877bbd6fc7eb85feabab5452250f4a318388cd7b5e7a64b93576123c7caedb",
+      "bytes": 9479
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/inertial_cellular.hpp": {
+      "sha256": "826af4e7b9c8d3d2ba0f7d7a6be98e4bbb7575bc12525fc6e7818f499a6c44f8",
+      "bytes": 7041
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/interaction_policy.hpp": {
+      "sha256": "d959a2ef74afee0f9c2f794ef5ee5362f1d8cfe6fc86a733acf2a17fec54d5ff",
+      "bytes": 536
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/interaction_rules.hpp": {
+      "sha256": "aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5",
+      "bytes": 73581
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/liquid_comparison.hpp": {
+      "sha256": "9212e0833cd5d2ff07ec37584a1579440991e87bcba7ee4aae88e4fc798e3105",
+      "bytes": 805
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/liquid_construction_refusal.hpp": {
+      "sha256": "542db1338fc6bb86abf8d7b5c9eda664a4f172e19c99c94c9ee0da737d9f0c61",
+      "bytes": 6455
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/liquid_policy_catalogue.hpp": {
+      "sha256": "643d682a17b33b3e698f4c75d037d111c07777109ad45e11bf57ece3293bfee5",
+      "bytes": 4188
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/liquid_run_receipt.hpp": {
+      "sha256": "0279b397afef4363122e67ffe3f4f543559b60d140232f7e188722c23498ac5c",
+      "bytes": 22826
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/liquid_run_receipt_native_capture.hpp": {
+      "sha256": "2c67c60aacb4ed160d69deef995f4d628fdc1714cdaadfadda80492b035901c2",
+      "bytes": 2537
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/liquid_solver_policy.hpp": {
+      "sha256": "c1f2e6b19ad57313eb1c5dd1a4ad56501140d4574f15b26463b4fb513a53827e",
+      "bytes": 36727
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/material.hpp": {
+      "sha256": "573ddc76efc087bdc589126870b8bc5e251b3dbe59690b9cb75460877ab77dfc",
+      "bytes": 43185
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/material_appearance.hpp": {
+      "sha256": "19fc28cfb6d3b3b613b0f969c32f6231f84654366e4847bc02c4dea6db63333e",
+      "bytes": 12588
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/material_audition.hpp": {
+      "sha256": "5377b662cb43788fa614f2097a09639717130648c371428969806fee2b2ea2a3",
+      "bytes": 4940
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/material_capabilities.hpp": {
+      "sha256": "30b9a2feea79f1cce96763064c41111f7fafe2311647185d8ff7660949963797",
+      "bytes": 1265
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/material_baseline.hpp": {
+      "sha256": "f30727779d12bdcf7dd00f7fb7dc126b2c4d69ad9f289e3c94d4cf65398bc345",
+      "bytes": 3708
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/material_rules.hpp": {
+      "sha256": "175b44abd8585b909cb1a85f31b0ba810cf2f7050898bf8b6006a8cc17577362",
+      "bytes": 1975
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/megaflora_colonies.hpp": {
+      "sha256": "4ec85227d49118dee5659be907062f0ebae6c61d5e85ac3bcadd0a63254e374b",
+      "bytes": 31500
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/megaflora.hpp": {
+      "sha256": "9320aa365363c8d3abb3b36da99f4496f077e17027afefd98f6cf7ccf3472be4",
+      "bytes": 6283
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/megaflora_fungal.hpp": {
+      "sha256": "e3cfbb8b2984504e535df343c815c7edf06b23290f14cf1d98afd8008bbae604",
+      "bytes": 20737
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/megaflora_woody.hpp": {
+      "sha256": "ba10bd1c14243b6cfaa59ddd562b6a7399bca52fa851303349c0ee6f8059f469",
+      "bytes": 18994
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/megaflora_work_census.hpp": {
+      "sha256": "0161b028a47038e08b8c9300486459977dced1f122ea0d2adfe297a16b59a558",
+      "bytes": 2722
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/native_work_profile.hpp": {
+      "sha256": "68257ed730aacf62a5fbab6b475ff2b1935db3c7b08ada173b609d8abfa24441",
+      "bytes": 1776
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/paint_fill_planner.hpp": {
+      "sha256": "ea2296d9cc3bfb57c506af4abcccef57bd92447e24ff4aa72aed33f1cf0f7cd1",
+      "bytes": 6844
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/persistent_area_continuation.hpp": {
+      "sha256": "a20d29b7dfb9c33d7b050e875ba5f6a25c7aabcedbf8658b512cf14e7d82e043",
+      "bytes": 6902
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/physics_diagnostics.hpp": {
+      "sha256": "f027346b04b12ca67a1d38d1e772ff3992ab0a1807f710ca4b709631dac7f0e4",
+      "bytes": 2320
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/precision_storage.hpp": {
+      "sha256": "7b7bbdfa6ac5618665b22cf619bbba64c03caeea997a24c94ebdff9902dd4266",
+      "bytes": 2800
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/prepared_setup_identity.hpp": {
+      "sha256": "fa148cf086d4f2aaa6ce67465eba5d3deea6ecc9f45095b8fda244defc1bcb8e",
+      "bytes": 5883
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/prepared_world.hpp": {
+      "sha256": "bf1fb2f551c54ab8818dcc6bb4486c0ecbf5997b98debd3b964e899bc159b8f2",
+      "bytes": 11887
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/pressure_flow.hpp": {
+      "sha256": "a01e3a6f8f95d52f6e370edacb29cc7408f5dc151b280acf7ad241b46e49627d",
+      "bytes": 7548
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/pressure_optimization.hpp": {
+      "sha256": "4ecc1609b07fd4ecbd50c752e11d8722c3353e3e6bbc17097c7a59967d9b6d33",
+      "bytes": 5647
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/pressure_setup_capacity.hpp": {
+      "sha256": "051e62b3fe90c0172c2399799136325d67b0a569fb885c6d9da6ee67fcb7f461",
+      "bytes": 5987
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/quantity_ledger.hpp": {
+      "sha256": "d8c6463c7cea7193e8257115f6eddee911cc85467d5f2ab9be830f6ee7756a79",
+      "bytes": 4047
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/render_snapshot.hpp": {
+      "sha256": "2b7cefd96ab65aced44d117682ca560f5530bf02fdb6ef4e21150c6ef9a456fb",
+      "bytes": 3429
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/scheduler_geometry.hpp": {
+      "sha256": "69ad265aa5cb9823131b46c533a511c71fe089c2f2e3cae3d9950086f6f51460",
+      "bytes": 2208
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/settled_discovery.hpp": {
+      "sha256": "e98d772de9ed42397da48b30dc20cd8527ef1100a71757cf0b8a0a6811b150c3",
+      "bytes": 18008
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/settled_regions.hpp": {
+      "sha256": "05577c38da9e7fa6f2bbf1e6d589ee104dba71a840974843ff582326900493a1",
+      "bytes": 222294
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/settled_world_discovery.hpp": {
+      "sha256": "ab71dc2e0e13b0cc580ba3ce981a321f36b7b83d7904dd899f8746fd0e8d7138",
+      "bytes": 13400
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/sha256.hpp": {
+      "sha256": "0dd46c3dd8d3222c659b6b602e0c798f3c22afc034a7f1587d6ca7bcb5b1fcf7",
+      "bytes": 5051
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/soliding_lifecycle.hpp": {
+      "sha256": "044335712b4bfcec62a239a57092f11bc5598cc1b9a2427ef0ddbaf1d1d214cd",
+      "bytes": 16339
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/transport_policy.hpp": {
+      "sha256": "5943ae6a9479813768d1a62f54895e468288fc19ccb9c2f4b29f4a13aa41dd29",
+      "bytes": 3861
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/water_cellular_yield.hpp": {
+      "sha256": "64166e69983a5373a5d61539126e813d7797a69b61abd2d314f723bedd4fdd85",
+      "bytes": 498
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/water_experiment_policy.hpp": {
+      "sha256": "60b6ef5e611ba39eb0d6220115eb2f0662bc58e02b56c0966a239e30ad57dfaf",
+      "bytes": 3527
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/water_normalization.hpp": {
+      "sha256": "30277aea0b8f82180f0a8e716cd5c6b2aeb75b1e7f7277b9bc2aecaaa7383864",
+      "bytes": 20042
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/wave_flow.hpp": {
+      "sha256": "4166f4622ce64ced588afc7bac8e4c6c52aa68134d4bc983e28a8cd56341200b",
+      "bytes": 12128
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/workbench_authoring_patch.hpp": {
+      "sha256": "ac2b359e9b4daba1d6ef57fa65e813475d247dddb49cc634b0104262f0517314",
+      "bytes": 7673
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/world.hpp": {
+      "sha256": "9944741399fab74528e3165bfff6672ad26226b3e75d1d6e1fccd7ca2e3e2af3",
+      "bytes": 54241
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/include/cybersand/world_generation.hpp": {
+      "sha256": "48df4a3434ea9253527c8df3a315c5b52909aedc7ca95d2c827d63ba3c4d8d4d",
+      "bytes": 15733
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/src/c_api.cpp": {
+      "sha256": "b5be05c36810bbb08268e81d1ecd093dd5970288a51346dd36ba3c6048dc1344",
+      "bytes": 27466
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/src/generation_architecture_classic.inc": {
+      "sha256": "ae2ce0a5540619d3d81dfb6f6d075d11c13822d36d8e2848047adcf238937c6a",
+      "bytes": 83427
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/src/generation_architecture_megablock.inc": {
+      "sha256": "d623a38d484c6b4a6d252c3404854a58f8297dfb7d5878bd226b5ac8b68da8b8",
+      "bytes": 5625
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/src/generation_architecture_metabolist.inc": {
+      "sha256": "82c8431eb007ff864b8b56408d63f7ec42afb2f02728f756b7e5d7aab5cf2101",
+      "bytes": 7044
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/src/generation_architecture_modules.inc": {
+      "sha256": "3bab22d7ab5430d083991c6dcfdafc2ae74fff64f57b042ccd04c4f4ba6fb732",
+      "bytes": 8824
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/src/generation_architecture_rosework.inc": {
+      "sha256": "9782c6c9b5e7f90a74f0282c467c2206c50ceac93211d5f34435665dd8ea3823",
+      "bytes": 7285
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/src/generation_fields.cpp": {
+      "sha256": "0f4139421792d9e17c069b542620356a2978a09f7254bc4f11c1b725729a4df3",
+      "bytes": 30092
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/src/generation_grammar.cpp": {
+      "sha256": "9c0367c885f1107c00cc143334c57b49617bb7b0e7a02f5373fdd4d4bdf40453",
+      "bytes": 78564
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/src/generation_interlaced_viaduct.inc": {
+      "sha256": "b5e48c47fced9c916b62334ba8805d5a3f291900d17d58f0c1c1c6c68c001986",
+      "bytes": 6030
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/src/generation_interlock_brutalism.inc": {
+      "sha256": "83ef2033d7ac84f77a16aae871c23144f841836f46210a0402c51f1c655cec03",
+      "bytes": 5675
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/src/generation_megablock_programme.hpp": {
+      "sha256": "578100da73227831b1da418bed63ef6e4931565cd56cc04971926aa73b3cb369",
+      "bytes": 2315
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/src/generation_planes.cpp": {
+      "sha256": "fde22fa3495dacefc779a6187dd954289c9e0fc4c5ba83036a036f42d537a7cb",
+      "bytes": 55771
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/src/generation_spatial.cpp": {
+      "sha256": "8f99e577b7bec07142daf7c0e273146991528cdc3a13e6bf2301f14a7f049961",
+      "bytes": 30074
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/src/generation_suspended_arcology.inc": {
+      "sha256": "e4210a8e9401621c8aa12c2781218dc77842dcaa4d50afcf05ca0b72aed12258",
+      "bytes": 6583
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/src/generation_typed_fields.cpp": {
+      "sha256": "c3d2c2767cd0a10af967e8c975f11cbad9761e2b819d013fc5f7cf91bd832f5d",
+      "bytes": 72601
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/src/material_renaissance002_artistic.inc": {
+      "sha256": "62471bf24efd1cc12c3de8c7b1a9bd19c894bb526efaa42495eda2e1cd94977a",
+      "bytes": 6918
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/src/material_renaissance_exotic.inc": {
+      "sha256": "2b487d4e9ead80329773b452f09ef1d4b154a43d002fc3e614bcaeaa9ede1ac8",
+      "bytes": 16063
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/src/material_renaissance002_living.inc": {
+      "sha256": "a5d057be069d25e5659dd85ff5bac18e3234d980739bca64bf366704a6666f85",
+      "bytes": 9962
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/src/material_rules.cpp": {
+      "sha256": "94928fa8f16010efaa3326750a3e951101e6905f3eafe8f99c0935ab33f0de8d",
+      "bytes": 6703
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/src/persistent_worker_pool.hpp": {
+      "sha256": "ec16a2b99c478444cdf3577cc7e18bafe9498a24e543ab401ead3c811119ea8c",
+      "bytes": 8789
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/src/render_snapshot_internal.hpp": {
+      "sha256": "c36e3b4f41db0f4ac96788a74f66b92407690dccc8609951428ec7b54c292998",
+      "bytes": 1549
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/src/render_snapshot.cpp": {
+      "sha256": "3239c4379f556f3a1e602d109b975e7d5522c3038dc7c9580e89a800c15f2f3c",
+      "bytes": 4659
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/src/scheduler_geometry.cpp": {
+      "sha256": "6ddfd5c5601a63edbcc1a8c430dcfe6332cbe54109c6b1d3763f933a6be38764",
+      "bytes": 3363
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/src/world.cpp": {
+      "sha256": "fd8b916ff3e73e703dac3c2898c430445142f76be801fd82a093bb583738a084",
+      "bytes": 278490
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/src/settled_world_discovery.cpp": {
+      "sha256": "5f56ab11ac22eb6af105f52a3abca4ef91a0db1d0046855793123fa941e728b6",
+      "bytes": 54297
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/src/world_ballistic.inc": {
+      "sha256": "081e0a2e9454658326ed847e7c87e8042b38839835c32b2cd0038855b59548dc",
+      "bytes": 43703
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/src/world_base_kernels.inc": {
+      "sha256": "27791b071532d55026a5ba647238e8b1e103ecacf215a0b3d90983abeedaf8d0",
+      "bytes": 33731
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/src/world_generation.cpp": {
+      "sha256": "9d9d6e672f689b5824ab8869232070aa2bef61cd8c42869cc41430bc2f67cb52",
+      "bytes": 123682
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/src/world_inertial.inc": {
+      "sha256": "51fa78b33df7ea5e7e468c670b348ae24a19fd41905e2e78d9e841fa99af1491",
+      "bytes": 23384
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/src/world_living_kernels.inc": {
+      "sha256": "1e0d4f83704da27334ef139815ab98c3c7acdbc6b6073d5c700c350c2276095a",
+      "bytes": 17079
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/src/world_material_audition.inc": {
+      "sha256": "d9651d0d651c0b4272be4530303e2cec13478438ae241c170c5a19d2cecfb2fd",
+      "bytes": 17287
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/src/world_megaflora.inc": {
+      "sha256": "925d55b62c488091fb0828e03da6e770b7e3758b813525e8116e065c06b9a5de",
+      "bytes": 22707
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/src/world_pair_reaction.inc": {
+      "sha256": "0aef8af2eb4ae09c1aea80fb2c0ac2102f3cca5ab2a887c1aa6ba9604128c9d5",
+      "bytes": 2196
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/src/world_pressure.inc": {
+      "sha256": "afebf3acd88b43405e3ab0f858beeb3d31dbc453c6c20a6f3dc86aad075caf04",
+      "bytes": 173618
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/src/world_pressure_cache.inc": {
+      "sha256": "9a90d1cae841fbb151658c4ed130d3f7b7fdb2bc883d2d2bfec54715476511b7",
+      "bytes": 25700
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/src/world_pressure_column_failure.inc": {
+      "sha256": "103cd884f1fd1ed6ca279be47aa6b8ba9f848f1c1205c632fa176c02e182a268",
+      "bytes": 3232
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/src/world_pressure_cache_state.inc": {
+      "sha256": "cf516d4d6d3363563c2273e29ee0ef2525654cf552031c74efb923ed4ac062b3",
+      "bytes": 9365
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/src/world_pressure_gas_cache.inc": {
+      "sha256": "a93ee3fbd9911a4eba673ce3f5af573f8df8c66fe7f0dce7053921ebd22b4962",
+      "bytes": 9799
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/src/world_pressure_state.inc": {
+      "sha256": "e7444b96c7e03cbd83b352707e55d999fb939859b41783f5bf51bb40b4d2caa2",
+      "bytes": 9621
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/src/world_quantity.inc": {
+      "sha256": "4ff7dd56d93d389cb3451dae82619edf0934d2bed5703ce673e1a5d95310d489",
+      "bytes": 26220
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/src/world_rule_prelude.inc": {
+      "sha256": "d3ddfa25d15377239c8ac8bfc7ab90f668a4728badfa9704ee110a3e1b588478",
+      "bytes": 4704
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/src/world_water_rule.inc": {
+      "sha256": "e47cd4e9c6afd995909f9cc3490e63020984ab6ba766defc98f930787fa2cd70",
+      "bytes": 551
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/src/world_wave.inc": {
+      "sha256": "9443422d31887449fa69a3f4a2a3c43c4971f892a533642b69e5ebbb5529661f",
+      "bytes": 114211
+    },
+    "evidence/botanical-mutation-oracle/sources/candidate/native/tests/test_botanical_cache_mutations.cpp": {
+      "sha256": "57fb8deb4dcdf2b1898c71651d5a271182206a060b9a4e32fcbe57415a8617b8",
+      "bytes": 20007
+    },
+    "evidence/botanical-native/build-material_rules.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "evidence/botanical-native/build-scheduler_geometry.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "evidence/botanical-native/build-settled_world_discovery.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "evidence/botanical-native/build-world.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "evidence/botanical-native/build-world-verified.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "evidence/botanical-native/link-material_renaissance002_artistic_tests.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "evidence/botanical-native/link-material_renaissance002_living_tests.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "evidence/botanical-native/link-megaflora-verified.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "evidence/botanical-native/link-megaflora_gallery.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "evidence/botanical-native/link-megaflora_scale.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "evidence/botanical-native/link-test_botanical_cache_mutations.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "evidence/botanical-native/link-test_botanical_cache_residency.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "evidence/botanical-native/link-test_botanical_noop_cache.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "evidence/botanical-native/link-test_material_convergence_prepared.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "evidence/botanical-native/link-test_material_renaissance_exotic.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "evidence/botanical-native/link-test_material_renaissance_living.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "evidence/botanical-native/link-test_material_renaissance_persistence.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "evidence/botanical-native/link-test_material_renaissance_quality.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "evidence/botanical-native/link-test_megaflora.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "evidence/botanical-native/link-test_megaflora002_state.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "evidence/botanical-native/link-test_megaflora_colony_plans.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "evidence/botanical-native/link-test_megaflora_fungal.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "evidence/botanical-native/link-test_megaflora_fungal_planner.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "evidence/botanical-native/link-test_megaflora_colonies.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "evidence/botanical-native/link-test_megaflora_woody.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "evidence/botanical-native/link-test_workbench_extent.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "evidence/botanical-native/material_renaissance002_living_tests/edge-weaver-000.png": {
+      "sha256": "1b4032f06b115aba4cc047f7fa8bf51a1acd393be224deb72150eddbfcde30b2",
+      "bytes": 804
+    },
+    "evidence/botanical-native/link-test_megaflora_woody_planner.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "evidence/botanical-native/material_renaissance002_living_tests/edge-weaver-000.ppm": {
+      "sha256": "ad8eb62aba4010f3136d36d4eada732a220f3bdae1076c3daa138cb3f770e8ee",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/material_renaissance002_living_tests/edge-weaver-160.png": {
+      "sha256": "5447774a8dc8d11942cde1c483d5776613b51a99f8b55272ac082237323bf0f9",
+      "bytes": 817
+    },
+    "evidence/botanical-native/material_renaissance002_living_tests/edge-weaver-160.ppm": {
+      "sha256": "d3835f123a71270b8b0565ef643b377cb8543d31785b1042fe2fff8fbb8ca387",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/material_renaissance002_living_tests/edge-weaver-400.png": {
+      "sha256": "d1295b30b4334db4dd0f2fb52745e94569e25583223aed1f78717aefc7166239",
+      "bytes": 820
+    },
+    "evidence/botanical-native/material_renaissance002_living_tests/edge-weaver-400.ppm": {
+      "sha256": "196180efc0ae2f2596ac0c9499169716905ee1073c5be973d901cf77f0bc327f",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/material_renaissance002_living_tests/edge-weaver-64.png": {
+      "sha256": "d9fa638419ea61994afebadc2b5c81ed1c2d591d319023377cae419a33d7c3f2",
+      "bytes": 815
+    },
+    "evidence/botanical-native/material_renaissance002_living_tests/edge-weaver-64.ppm": {
+      "sha256": "c66c526c0b7b9d6b17e5c6955ef8e7e945316382f1b6f9eabbc19892ef046278",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/material_renaissance002_living_tests/living-lab-composition-288.png": {
+      "sha256": "186c961d9ff7228f563e2f9027ff4daabcb440e6a6fbcc9005607883791bab6d",
+      "bytes": 3688
+    },
+    "evidence/botanical-native/material_renaissance002_living_tests/living-lab-composition-288.ppm": {
+      "sha256": "8dd65955c3ac4abb2663981c631e9a4db900f67d540ab54dcbbfbf6c54cb3528",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/material_renaissance002_living_tests/memory-gated-outline-160.ppm": {
+      "sha256": "16913e8e6186cb0db6cc15e3aeb7708bb3c5b3a52dae4f41503e526ba0e17fca",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/material_renaissance002_living_tests/memory-gated-outline-160.png": {
+      "sha256": "6026d7e733786a0a050d3a9dd150d8949ff0b3a4eb39118aff6c64eb886be6f1",
+      "bytes": 808
+    },
+    "evidence/botanical-native/material_renaissance002_living_tests/memory-mesh-32.png": {
+      "sha256": "dda07eb64a63e955463c93c68e6c203b989ea39815ef0536bb2835403728460d",
+      "bytes": 809
+    },
+    "evidence/botanical-native/material_renaissance002_living_tests/memory-mesh-32.ppm": {
+      "sha256": "54fb40aaaeed063f4c833d3e08333644d9487194767ce7ca5b8d18353c61de46",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/material_renaissance002_living_tests/memory-mesh-320.png": {
+      "sha256": "06874fb86d22614eb2717b26d32c18837a6412c1aad1b4ad2198b34719310373",
+      "bytes": 796
+    },
+    "evidence/botanical-native/material_renaissance002_living_tests/memory-mesh-320.ppm": {
+      "sha256": "183d0955ad6688d6aca822581fae7d77fc16dab0c30aca86c702ec53faf4d989",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/material_renaissance002_living_tests/memory-mesh-80.ppm": {
+      "sha256": "e43e8c0f00d453989f875207869583ca9a1d96fa67b3c8673123ff67c4e1e961",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/material_renaissance002_living_tests/memory-mesh-80.png": {
+      "sha256": "d00fc735d1e264dcac358506f8e075d904d7cd4c18b69a35e742a766e25c9624",
+      "bytes": 802
+    },
+    "evidence/botanical-native/material_renaissance002_living_tests/nutrient-vein-160.png": {
+      "sha256": "b81ff0bff11fabde8a28b480272cc33ec20f8222f4fd4b1fa957445ba9506065",
+      "bytes": 884
+    },
+    "evidence/botanical-native/material_renaissance002_living_tests/nutrient-vein-420.png": {
+      "sha256": "b1209158852e482b879c698796cf779a9ae3d029fab3510b8a021b637d2131ee",
+      "bytes": 899
+    },
+    "evidence/botanical-native/material_renaissance002_living_tests/nutrient-vein-160.ppm": {
+      "sha256": "6ce884da24e302614404342945500f11b00666b03f56c991dff80b2f05e04a5d",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/material_renaissance002_living_tests/nutrient-vein-420.ppm": {
+      "sha256": "12b4a6539a22c4924b9c87fb3121cf3940b52823d8b336e2dd9cb58e77e75ebf",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/material_renaissance002_living_tests/nutrient-vein-64.png": {
+      "sha256": "7e18b4f9465f15967045174ef77df0adbf9aacaf0a95b5f79527f6a58c46eb5d",
+      "bytes": 812
+    },
+    "evidence/botanical-native/material_renaissance002_living_tests/paid-memory-construction-000.png": {
+      "sha256": "5fefc6d25104d9d949f7890448c811109b5cba2b860d8895e2dceed31f0720e3",
+      "bytes": 881
+    },
+    "evidence/botanical-native/material_renaissance002_living_tests/nutrient-vein-64.ppm": {
+      "sha256": "65864c6d40f4fb8aa77ea7293cf26191c7fc0c3ed93445a726e56e3d80ff65e0",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/material_renaissance002_living_tests/paid-memory-construction-000.ppm": {
+      "sha256": "ee9eb7f26018ed8aa1a9566a4b88c2d2f0a02fffc35798f0448cc91c2079abc0",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/material_renaissance002_living_tests/paid-memory-construction-640.png": {
+      "sha256": "6e876175b88bee6036a8d48284af0bbcaa0ded96c0a2554a859581e7f721aa12",
+      "bytes": 896
+    },
+    "evidence/botanical-native/material_renaissance002_living_tests/paid-memory-construction-640.ppm": {
+      "sha256": "211112ee95a01d969fa039695de49d0c03219e32642c22b22ca4f02a4b124c4f",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/receipt.json": {
+      "sha256": "4345853b3af1a19ec12f0efd55011410072752f3516ebcafe15f13fa3f0bd258",
+      "bytes": 95285
+    },
+    "evidence/botanical-native/run-material_renaissance002_artistic_tests.log": {
+      "sha256": "a4f850c9dea15497320487cb5dd23449f022923101f2ca556e039f1dd0ca74c5",
+      "bytes": 589
+    },
+    "evidence/botanical-native/run-material_renaissance002_living_tests.log": {
+      "sha256": "00d6b4638f3d55609f39e98253b9239b4c48a35ab1a81031f744fe1403cd47e7",
+      "bytes": 688
+    },
+    "evidence/botanical-native/run-megaflora-verified.log": {
+      "sha256": "654ac7f597a638070310805568d636cd8a6b2b27a6501e10efb107fcb1eb4f3d",
+      "bytes": 3246
+    },
+    "evidence/botanical-native/run-test_botanical_cache_mutations.log": {
+      "sha256": "64f825518cd20011d5646d9e37db8596ed25c35b5b6503491f56c85e21e7c225",
+      "bytes": 3338
+    },
+    "evidence/botanical-native/run-test_botanical_cache_residency.log": {
+      "sha256": "827943c207eeeba121425401865d32737a4d3b4e66716c87cc2b58425f6ff6c4",
+      "bytes": 4307
+    },
+    "evidence/botanical-native/run-test_botanical_noop_cache.log": {
+      "sha256": "1c88e53af8448c9aefbd310d265f15d4939eb617331ddfb2ca9d1f3637366425",
+      "bytes": 68
+    },
+    "evidence/botanical-native/run-test_material_convergence_prepared.log": {
+      "sha256": "4fdc217895cb76d00de3ed567d96ec655e6749b809236883ebae99d67971615e",
+      "bytes": 499
+    },
+    "evidence/botanical-native/run-test_material_renaissance_exotic.log": {
+      "sha256": "256df3930b7aa8292b3828b13f4a77411dc5ef7b51a793fa8181b3fd1cd79411",
+      "bytes": 1289
+    },
+    "evidence/botanical-native/run-test_material_renaissance_living.log": {
+      "sha256": "7c21e4cd4c8f3221fc4bef140ab901efbd1721ca0ce19a4de93bf75928222493",
+      "bytes": 444
+    },
+    "evidence/botanical-native/run-test_material_renaissance_persistence.log": {
+      "sha256": "cd902edad6e7e4492c7d632489df13b66c4d981b2300f035cbbde522262e56ac",
+      "bytes": 609
+    },
+    "evidence/botanical-native/run-test_material_renaissance_quality.log": {
+      "sha256": "a8d87fe313f3e1d02251c345ef56a009d5e3cc1c9d263641402106767237f698",
+      "bytes": 87
+    },
+    "evidence/botanical-native/run-test_megaflora.log": {
+      "sha256": "654ac7f597a638070310805568d636cd8a6b2b27a6501e10efb107fcb1eb4f3d",
+      "bytes": 3246
+    },
+    "evidence/botanical-native/run-test_megaflora002_state.log": {
+      "sha256": "7b78ae42b458e3cb15c9bda12b15d0f96c002376fa01a272e8dd16a94237b16d",
+      "bytes": 65
+    },
+    "evidence/botanical-native/run-test_megaflora_colonies.log": {
+      "sha256": "44810382acdcbcc1479c01bf41403770668ef98d0ebd7de5001dca35da4b402b",
+      "bytes": 2874
+    },
+    "evidence/botanical-native/run-test_megaflora_colony_plans.log": {
+      "sha256": "d4aa40b121d0d4d4a3638459c8cbb37e5477c762302510ab0e4d59096d7c848e",
+      "bytes": 43
+    },
+    "evidence/botanical-native/run-test_megaflora_fungal.log": {
+      "sha256": "a228fd28032f81ece28701d9b2774a0aada4ead4f536551a0a7af8f2e6d2bec6",
+      "bytes": 3082
+    },
+    "evidence/botanical-native/run-test_megaflora_fungal_planner.log": {
+      "sha256": "949f689a6ed6b02019078069719ae9e5608e35ca763ddce5dd50727d6a1e918a",
+      "bytes": 45
+    },
+    "evidence/botanical-native/run-test_megaflora_woody.log": {
+      "sha256": "02aaff4e6ed7f7b5a187e97b8dcb6268e672fa2d0642471045982af3b52b7436",
+      "bytes": 4789
+    },
+    "evidence/botanical-native/run-test_megaflora_woody_planner.log": {
+      "sha256": "3c44fba8b9fe4efb67b3d6cf883b3358fc48b8b5b3dc6dace7c44b0b9ad56ef0",
+      "bytes": 44
+    },
+    "evidence/botanical-native/run-test_workbench_extent.log": {
+      "sha256": "945c63c69ad5a2391a3a4d74582a81be7da91688acdd14493dd413e619b1fe4d",
+      "bytes": 35
+    },
+    "evidence/botanical-native/test_material_renaissance_living/flora-150-tick128.png": {
+      "sha256": "3dd08c2291cbd69e47150a826484f031f695eca929ded8edc1986c544829941d",
+      "bytes": 918
+    },
+    "evidence/botanical-native/test_material_renaissance_living/flora-150-tick128.ppm": {
+      "sha256": "425716e0c6d087a1c57cf60c8bdc8dea124b77d12df2297388fd18e7179ff463",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_material_renaissance_living/flora-150-tick384.png": {
+      "sha256": "3dd08c2291cbd69e47150a826484f031f695eca929ded8edc1986c544829941d",
+      "bytes": 918
+    },
+    "evidence/botanical-native/test_material_renaissance_living/flora-150-tick384.ppm": {
+      "sha256": "425716e0c6d087a1c57cf60c8bdc8dea124b77d12df2297388fd18e7179ff463",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_material_renaissance_living/flora-151-tick128.png": {
+      "sha256": "393ab544d45c2dfdb03c48b6056e8f41f60e6ad354657b4d04b61c5b38b620fc",
+      "bytes": 883
+    },
+    "evidence/botanical-native/test_material_renaissance_living/flora-151-tick128.ppm": {
+      "sha256": "2d8d67e487136fcc632a14f3d45f0609baa17cd3ebf862a68de7a889ff467ba3",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_material_renaissance_living/flora-151-tick384.ppm": {
+      "sha256": "1ca043027f36696a8514dde33c691b693c5a601f2629487a1f90e35f65fec178",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_material_renaissance_living/flora-152-tick128.png": {
+      "sha256": "5fd032a0f73ed25737251ba30d558be1ad469775f3ee85d4026b1942a2b124a9",
+      "bytes": 805
+    },
+    "evidence/botanical-native/test_material_renaissance_living/flora-151-tick384.png": {
+      "sha256": "b9f479b53a9097e724adb50adb7406180d8fad7670361fce1ee32d10ab5cb66f",
+      "bytes": 915
+    },
+    "evidence/botanical-native/test_material_renaissance_living/flora-152-tick128.ppm": {
+      "sha256": "98869c35b148c9f426035b53cb93769a8631f9ddd9dbfb6814a140c51949e4f4",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_material_renaissance_living/flora-152-tick384.png": {
+      "sha256": "a9cd431832015b802702b9acec4ded2abaec698c1307453e614ca0fd8b37e1ac",
+      "bytes": 804
+    },
+    "evidence/botanical-native/test_material_renaissance_living/flora-153-tick128.png": {
+      "sha256": "3b796d77127bd9da3a3572a1499c3b57f08fd7cea0f30225844b22d9eb07a3c6",
+      "bytes": 842
+    },
+    "evidence/botanical-native/test_material_renaissance_living/flora-152-tick384.ppm": {
+      "sha256": "9ef5498933e0ec9b8d3ec85370ccebfc9d05b4d408aa023c1e3fc812407c2c66",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_material_renaissance_living/flora-153-tick128.ppm": {
+      "sha256": "35d01c25ed885ef0c6c9b733d01643405de4b0d1d05960d54ed1154a030236c7",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_material_renaissance_living/flora-153-tick384.png": {
+      "sha256": "72ff807fefa29b602ce4fe33c0d0675e4c3c6b0e34e9008b553bb9a675c4e2e8",
+      "bytes": 855
+    },
+    "evidence/botanical-native/test_material_renaissance_living/flora-153-tick384.ppm": {
+      "sha256": "8c5dd14e65826b5e8dd7ab17d524488c253b2b7534d57e6e271315c004025658",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_material_renaissance_living/flora-154-tick128.png": {
+      "sha256": "c7a903c361d3a60d3b69bc4c1bf031e7b8686caaeb99c0c998689de0a8eac07d",
+      "bytes": 922
+    },
+    "evidence/botanical-native/test_material_renaissance_living/flora-154-tick128.ppm": {
+      "sha256": "b19de2564db20265cef8c35e00d2d58d911a437b8b89f83ed0dcf028f63efd70",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_material_renaissance_living/flora-154-tick384.png": {
+      "sha256": "c7a903c361d3a60d3b69bc4c1bf031e7b8686caaeb99c0c998689de0a8eac07d",
+      "bytes": 922
+    },
+    "evidence/botanical-native/test_material_renaissance_living/flora-154-tick384.ppm": {
+      "sha256": "b19de2564db20265cef8c35e00d2d58d911a437b8b89f83ed0dcf028f63efd70",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_material_renaissance_living/flora-155-tick128.png": {
+      "sha256": "7dc9618687cd2258d97daa5af63a7ee17705d0ebae3a96efef06eaf319ea3196",
+      "bytes": 823
+    },
+    "evidence/botanical-native/test_material_renaissance_living/flora-155-tick128.ppm": {
+      "sha256": "8b29864741de32974b8662338312d56a03fe34836841981ae6e4e1500eb2e298",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_material_renaissance_living/flora-155-tick384.png": {
+      "sha256": "7dc9618687cd2258d97daa5af63a7ee17705d0ebae3a96efef06eaf319ea3196",
+      "bytes": 823
+    },
+    "evidence/botanical-native/test_material_renaissance_living/flora-155-tick384.ppm": {
+      "sha256": "8b29864741de32974b8662338312d56a03fe34836841981ae6e4e1500eb2e298",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_material_renaissance_persistence": {
+      "sha256": "3575953a5445d66435e0f18c87843fcf0ca6698547c880c1b364a8f1a757d3b9",
+      "bytes": 2107173
+    },
+    "evidence/botanical-native/test_material_renaissance_persistence.expected": {
+      "sha256": "ab09c4bb6b95109b4ea741f46f22066345ab5e6f2e4b90b5d6577b091b0d31d7",
+      "bytes": 2107152
+    },
+    "evidence/botanical-native/test_material_renaissance_persistence.json": {
+      "sha256": "0f605e82e2eed3a8f5012745a97e31efcdefbc0400252ecac0fcdb7c6a6bbfd1",
+      "bytes": 338
+    },
+    "evidence/botanical-native/test_megaflora/flora-167.png": {
+      "sha256": "9f5dc07b2f91b09bb403299eca10b6a411bc18f9299326372b69469d93090e04",
+      "bytes": 6751
+    },
+    "evidence/botanical-native/test_megaflora/flora-167.ppm": {
+      "sha256": "f62652c39e141cea5093f3593f29f2177d5cae4e85012f568081444888da1775",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_megaflora/flora-168.png": {
+      "sha256": "32dbb69c79ec97157cb46617a22cc5dcbf16cbb1fc09a317752d2dde7c2a1383",
+      "bytes": 6933
+    },
+    "evidence/botanical-native/test_megaflora/flora-168.ppm": {
+      "sha256": "ac5b212ba447d81d83723ddcd9fab088f979c35b4f8340babc981aedfbe1850e",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_megaflora/flora-169.png": {
+      "sha256": "923db033b33b0233528c57a23312d745671ec6d97a28bbbd562e021b9bc8f60f",
+      "bytes": 7220
+    },
+    "evidence/botanical-native/test_megaflora/flora-169.ppm": {
+      "sha256": "eade3164940df150e1fe78a198fb81ac1237e049c828793c5f4b79f5073cb346",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_megaflora/flora-170.png": {
+      "sha256": "fd70ca1f6c205a3e2449cf7ed4e7e4e740bc7d849e5fd932422cea1712ebe8c4",
+      "bytes": 6282
+    },
+    "evidence/botanical-native/test_megaflora/flora-170.ppm": {
+      "sha256": "b840bc575cc5176be7ceffb7297e7ab110ffd7885814c02bc2e74652adbe636a",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_megaflora/flora-171.png": {
+      "sha256": "e86f84ec572211a6fb01169a548c88bc961c7652748fecffa2c66c4d74860fe9",
+      "bytes": 13168
+    },
+    "evidence/botanical-native/test_megaflora/flora-171.ppm": {
+      "sha256": "8a99f733295820b4c0b8337f27eefe4e9428ef9865ac38c45bfcdd3da472a990",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_megaflora/flora-172.png": {
+      "sha256": "601b1cc368315ec9c5a684592d67b8438bfdb373268e2a30f97db9d65be3e4e1",
+      "bytes": 7606
+    },
+    "evidence/botanical-native/test_megaflora/flora-172.ppm": {
+      "sha256": "b3f818c09ccf0582d9a2ee0accb57489917ddc725f97c63a2befba7c424854ef",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_megaflora/flora-173.png": {
+      "sha256": "a2803b2195be7dab973b1f8f2e375116a19ffabc6ee7a41e5a619c48668111af",
+      "bytes": 7425
+    },
+    "evidence/botanical-native/test_megaflora/flora-173.ppm": {
+      "sha256": "9edfd2d1975cee7015a952fefbe1e7a67cb86ccad45c50692c936d3a00640c12",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_megaflora/flora-175.png": {
+      "sha256": "b9083764ba696fc55d712d7fab39743bbb3978c990b2066a42a7b5b6f6da6cd0",
+      "bytes": 9181
+    },
+    "evidence/botanical-native/test_megaflora/flora-174.png": {
+      "sha256": "7bddecb169932ea1908f93242618a900fef3df5db93b909b8ea395cf3e738aef",
+      "bytes": 1464
+    },
+    "evidence/botanical-native/test_megaflora/flora-174.ppm": {
+      "sha256": "77a8641a42acc43e3a0d9f27231e5723624df0e85d87d06d62e7572426fb7fb8",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_megaflora/flora-175.ppm": {
+      "sha256": "acc27e39974c6adde78747275cae801509b369d6a001e14b64856f1c99fe90c1",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_megaflora/flora-176.png": {
+      "sha256": "6ea209df46cf83aa26b4c5f428004d53565190ca8fb662736f7cfb5b037970c4",
+      "bytes": 1972
+    },
+    "evidence/botanical-native/test_megaflora/flora-176.ppm": {
+      "sha256": "f308450d1fe1f1ea96ae3d93798b4603bdf03bc2df9c463e82952122d639352e",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_megaflora/flora-177.png": {
+      "sha256": "b72f541ffaa00dc74d267ed2779d8aeb1cfb08e4e3ad0f2134b9c2763273e14f",
+      "bytes": 2159
+    },
+    "evidence/botanical-native/test_megaflora/flora-177.ppm": {
+      "sha256": "537c9954c65d9078deaad47776859fa5497abae12705e054cf113a8c786fb4ef",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_megaflora/flora-178.png": {
+      "sha256": "dc62fa4e477addbc0285088cf0e8f04528550cd5e341eb1433996f6f38543fc5",
+      "bytes": 908
+    },
+    "evidence/botanical-native/test_megaflora/flora-178.ppm": {
+      "sha256": "f21d8b70f6ab177b1cae5c5883c76b658e798b48a8810bd1521f0315d4ddcadf",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_megaflora/flora-179.png": {
+      "sha256": "0627b563193fb66968756c4bce1bd830b0b3db47b6ede5d9d489f986569e768f",
+      "bytes": 1170
+    },
+    "evidence/botanical-native/test_megaflora/flora-179.ppm": {
+      "sha256": "bbc8123bf982e4eca74928dd6ec71b992d2f0bb5aa59b2f12c8b99b0a08e6875",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_megaflora/flora-180.png": {
+      "sha256": "a5d01206a935240bd916ef4fcd4efca4004c2208036119b57ee5f69d8cbfc1a1",
+      "bytes": 12493
+    },
+    "evidence/botanical-native/test_megaflora/flora-180.ppm": {
+      "sha256": "6c41d6a872dff311a2f4098ec860894994c55812a9b3d32413c23aa54d421b7e",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_megaflora/flora-181.png": {
+      "sha256": "0bddc42e7afb1e565fcfdff8644f9005f9c9e5840e75baaea0c419776b201aa0",
+      "bytes": 4295
+    },
+    "evidence/botanical-native/test_megaflora/flora-181.ppm": {
+      "sha256": "d7a1def7b21ecd104f6bfa3900110b44efbd85453d762edcc14db5c653a8af96",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_megaflora/flora-182.png": {
+      "sha256": "363fa8e32e39ad256e34141498d7d9c3de9cf39946680c00d88945c5aa8b3e58",
+      "bytes": 1581
+    },
+    "evidence/botanical-native/test_megaflora/flora-182.ppm": {
+      "sha256": "cfca03997897753d2ceaf7452dc7554aaac37f06225bcdb7ab985e0b27019b88",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_megaflora/flora-183.png": {
+      "sha256": "950a28eba0f539bf900954542f76864b44615727cdabc67e91429151cb767e58",
+      "bytes": 4872
+    },
+    "evidence/botanical-native/test_megaflora/flora-183.ppm": {
+      "sha256": "7fd7f4f66d29b134ac9362470142d072bae84a2cb120a473003cab7fd3ef222d",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_megaflora/flora-184.png": {
+      "sha256": "aad75a106702479fa1a27fecaafe4dde73a79f096341b903a457cda258ad0bd0",
+      "bytes": 8238
+    },
+    "evidence/botanical-native/test_megaflora/flora-184.ppm": {
+      "sha256": "49582bc9d96c40b20a4e82c34aba00c593c3e65f90d4116754dadc5a138c80cc",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_megaflora/flora-185.png": {
+      "sha256": "b5c794157185179a9b72fbcb452205c991673587eb3d8495b51841da6c7c25fd",
+      "bytes": 6696
+    },
+    "evidence/botanical-native/test_megaflora/flora-185.ppm": {
+      "sha256": "f93bb4ffc6ea13d2cf5565ad484125beeac4bc917370f6c833ddc247b30d5a24",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_megaflora/flora-186.png": {
+      "sha256": "bdd1d64460dbba5e30e04aeab5cdd17fded1871f0030f91f1774a40e7a0a5c6f",
+      "bytes": 6764
+    },
+    "evidence/botanical-native/test_megaflora/flora-186.ppm": {
+      "sha256": "24f46a566f2b0d7289c3876e2a9e250216b708c28260e8756882e8ecabb8437a",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_megaflora/flora-187.png": {
+      "sha256": "d0fe35a151cef318adc4b910c5a0c20f96866d3e1f2e7735440d548c7f51f814",
+      "bytes": 14451
+    },
+    "evidence/botanical-native/test_megaflora/flora-188.png": {
+      "sha256": "d10c36f66585eea4135dc22a79e9d34088538315af3b367e60ef659f12b07a24",
+      "bytes": 7569
+    },
+    "evidence/botanical-native/test_megaflora/flora-188.ppm": {
+      "sha256": "1071adcbc22608838f99af2c592596d06729aac0ccd67b9e2cac49c0490e08f8",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_megaflora/flora-187.ppm": {
+      "sha256": "5c7c3a11ef25a0b5ac3a59fab70d36f305c65e3fbec54c4ddcb8300e29a84ef6",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_megaflora/flora-189.png": {
+      "sha256": "1755fde5db161c7993832f06e29ee8bfcaaabe01321069a8e3ecd99f82299434",
+      "bytes": 7035
+    },
+    "evidence/botanical-native/test_megaflora/flora-189.ppm": {
+      "sha256": "104a503a4b53b1fbdd16ab6fbcf8b7c0961d5b99f60e911ecc8b51b51c179d9e",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_megaflora/flora-190.png": {
+      "sha256": "aa9b7ba450fd2c4954cfab13d6bd00bcbf0a4010f8ffe7f436b8b3fbcd2a3d9a",
+      "bytes": 9922
+    },
+    "evidence/botanical-native/test_megaflora/flora-190.ppm": {
+      "sha256": "c79e62159658322475bf4a6074133ff976a1b17bd5e5560e893e648ed6e04416",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_megaflora/flora-191.png": {
+      "sha256": "a5a1d09b0464745d1a83949f70af9fb078d036d44ee3cf78e686d938ccd32d6d",
+      "bytes": 15125
+    },
+    "evidence/botanical-native/test_megaflora/flora-191.ppm": {
+      "sha256": "291bcfab18b0196556d122b6499f5ec2c57a81a5b008e95252c25aeccbf73463",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_megaflora/flora-192.png": {
+      "sha256": "b44a3a7371303696951f013a0b8d3f34e65d19c36ac09083e4289fbf30e42458",
+      "bytes": 1264
+    },
+    "evidence/botanical-native/test_megaflora/flora-192.ppm": {
+      "sha256": "c939359da52303256e202e95a7c45e9c718363cf57863e9d4150c178fc4b80b1",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_megaflora/flora-193.png": {
+      "sha256": "ef1b39c4099a39ea14f32f7a9156dc50e216a824dd3ce1250f140399369146cc",
+      "bytes": 2177
+    },
+    "evidence/botanical-native/test_megaflora/flora-193.ppm": {
+      "sha256": "2e812b36343f702110529ddb02eb10b9a94609da1588fd5f888cf2e7902a3284",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_megaflora/flora-194.png": {
+      "sha256": "46038cee98009801a1ec84b1f07198a51a04781a627d84269a7af82c09ca3c80",
+      "bytes": 2486
+    },
+    "evidence/botanical-native/test_megaflora/flora-194.ppm": {
+      "sha256": "1bf1f1428781f94857cc105ce335cd307cc4d33ca4fb7ba2ed8045270a5d5527",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_megaflora/flora-195.png": {
+      "sha256": "6e075fa40d561ab3e68c3da99b4763740fc0a192f51aaa6bda03a49945f32656",
+      "bytes": 4566
+    },
+    "evidence/botanical-native/test_megaflora/flora-195.ppm": {
+      "sha256": "fd2e11544a402f8e6a117ea16461f375de36173356f1c857af6f57c4b00d293d",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_megaflora/flora-196.png": {
+      "sha256": "92c6231acce486e166ce766e0ae6237a2ad017f846595f080678ba0d792f2a76",
+      "bytes": 1293
+    },
+    "evidence/botanical-native/test_megaflora/flora-196.ppm": {
+      "sha256": "7a8a9029cf9dd5f216ce85af1eef292c49ebda8a9c9f5e4cbc5072d7d628a869",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_megaflora/flora-197.png": {
+      "sha256": "6861e689aad1288b3e9554f76244fa8c2f0d5219d2cdb3b91bfbcf5847abbb58",
+      "bytes": 7615
+    },
+    "evidence/botanical-native/test_megaflora/flora-197.ppm": {
+      "sha256": "3eeb60f5d08b1711ce59f7ff17cd1f90a44c934fb94710c98018e2a7e2e3b81f",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_megaflora_colonies/bamboo-reed-128.png": {
+      "sha256": "d9855cd24e5ca9e256d0376968bb922137f4b0d217d63f0c7c57cc4cfcd1c203",
+      "bytes": 9758
+    },
+    "evidence/botanical-native/test_megaflora_colonies/bamboo-reed-128.ppm": {
+      "sha256": "88d8a988b936119431cc618cf08f11fcf2093af18c5b91df44fd103b0667e457",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_colonies/bamboo-reed-3072.png": {
+      "sha256": "bbff732a27576524ff8d48a5a58245b6b21f2391f3077de38fc694d5ce909eee",
+      "bytes": 37762
+    },
+    "evidence/botanical-native/test_megaflora_colonies/bamboo-reed-3072.ppm": {
+      "sha256": "6ac48e3bc58a818fb279da30fb9ef9881901e69216a7ce17af45010faecb7dfb",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_colonies/bamboo-reed-512.png": {
+      "sha256": "b36230ce759af6083f851c8e9122079aaeaf584385895151175a6a00cf54c41d",
+      "bytes": 27621
+    },
+    "evidence/botanical-native/test_megaflora_colonies/bamboo-reed-512.ppm": {
+      "sha256": "fb7081c68871a5ab4484536ddca76a2ee95513ddf21cf5ed1d577930cd77c6fc",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_colonies/bamboo-reed-start.png": {
+      "sha256": "8b3733a6def8cb91a57a74c47a24a94d0d38b1a81cc0d882fac6697bab5f2592",
+      "bytes": 1917
+    },
+    "evidence/botanical-native/test_megaflora_colonies/bamboo-reed-start.ppm": {
+      "sha256": "b529966b3e35a2af8e2377acce3647163031d3419eb40314f7d11bdb7e3ae0b4",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_colonies/dry-fern.png": {
+      "sha256": "a32513ae9b554620bd812ce9ece22947ae402d13cb543613aadc5752df52f78a",
+      "bytes": 778
+    },
+    "evidence/botanical-native/test_megaflora_colonies/dry-fern.ppm": {
+      "sha256": "96ed54382b58306fa95fe0f81383e273b296f7a07df548f67fb3de53c1b65273",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_megaflora_colonies/dry-reed.png": {
+      "sha256": "485e2deb0e33d2ac48bc7696b35f18ab7d5258ed006c72dcf2630b6784206dfc",
+      "bytes": 784
+    },
+    "evidence/botanical-native/test_megaflora_colonies/dry-reed.ppm": {
+      "sha256": "9b593fc5f6ed6204d6beb3c9e73972dfe7c1d7bcfae3015c612233e6d2a6da2a",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_megaflora_colonies/epiphyte-2048.png": {
+      "sha256": "83568d9845b51adb2ffffba96edf1c4cf9cb37c193b8478ce530a4c68ec8e9e3",
+      "bytes": 3409
+    },
+    "evidence/botanical-native/test_megaflora_colonies/epiphyte-2048.ppm": {
+      "sha256": "af5b5307abec763f6ff12067aa6ad3e63326482f6b12f4946eaa9d7bc496832b",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_colonies/epiphyte-cut.png": {
+      "sha256": "78b928b08c0774f8d55d5b8c2514ed72d8e20566676dba5f484e3783362d6de7",
+      "bytes": 3303
+    },
+    "evidence/botanical-native/test_megaflora_colonies/epiphyte-cut.ppm": {
+      "sha256": "b5b417f68627e04263ce63dea7d81991de5b6e403d408b1e5777c64d839cc9a4",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_colonies/epiphyte-humus-3072.png": {
+      "sha256": "0c3c5adf8d626947ade7c38e0f5217f4d5dc47035a389b24936972a2dbcba41d",
+      "bytes": 8669
+    },
+    "evidence/botanical-native/test_megaflora_colonies/epiphyte-humus-3072.ppm": {
+      "sha256": "f476fd412e4ec2ec369e68a87c1ef5dc45178a789ca52f1e22ff664bb9eb0db2",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_colonies/epiphyte-start.png": {
+      "sha256": "50062867af3d1c1cc51739f4bc5196aa2f06f092b8a9ebd7cd3e8fc5b402b704",
+      "bytes": 1931
+    },
+    "evidence/botanical-native/test_megaflora_colonies/epiphyte-start.ppm": {
+      "sha256": "cbadd9861a24ece0a67ea24155262914a3f0b50e0c272a32819111b1b343b383",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_colonies/fern-bracken-128.ppm": {
+      "sha256": "09e4132b4402d1263be31ff1b39199753e94811dac3f04a556efbb1142455131",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_colonies/fern-bracken-128.png": {
+      "sha256": "23110c17300e27679229a6288e2b118e95fc9adf0e7725c805b3ff6d4f9b27d1",
+      "bytes": 11655
+    },
+    "evidence/botanical-native/test_megaflora_colonies/fern-bracken-3072.png": {
+      "sha256": "72cb903d92211aaeba4e068e45701095022fd533d651576bc19da758ae428a37",
+      "bytes": 21021
+    },
+    "evidence/botanical-native/test_megaflora_colonies/fern-bracken-3072.ppm": {
+      "sha256": "a5a1cddacc41c5c50ea5b0a9810a45b45da2f16fb8b0b323d2c910a3cb61253a",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_colonies/fern-bracken-512.png": {
+      "sha256": "f7d38f26a6e00dcd8f8e80f846c41c1b3840f9de1b2e8ccc3241925c29dba90f",
+      "bytes": 20959
+    },
+    "evidence/botanical-native/test_megaflora_colonies/fern-bracken-512.ppm": {
+      "sha256": "2118fe1ff05424a3a79cf9a04b36a521614c68f68d2735279807457eeaa7fd4c",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_colonies/fern-bracken-start.png": {
+      "sha256": "c748e44b2a1b388db48390ed23da987300bc6cebcdcf9b799a2e4581decbbfd0",
+      "bytes": 1917
+    },
+    "evidence/botanical-native/test_megaflora_colonies/fern-bracken-start.ppm": {
+      "sha256": "73d676e27948261574bc24299fd41624408095133f520aa6488a47ac5ffc9a07",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_colonies/finite-waterfall.rects": {
+      "sha256": "1586c4d194845382bce1282620939cefcdf673b82beca58ebba6008caee9ab64",
+      "bytes": 243
+    },
+    "evidence/botanical-native/test_megaflora_colonies/grass-recovered.png": {
+      "sha256": "2cb41ed3e3dc6bbe643cf4f0b7fcf0fb7ea22d1c0a16398bc702071f808dcaa6",
+      "bytes": 1644
+    },
+    "evidence/botanical-native/test_megaflora_colonies/grass-recovered.ppm": {
+      "sha256": "5109e71205745ecdf960afaf6d9aeb1e6bf9e75c203ffe507c06d6648c309236",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_megaflora_colonies/grass-roots-erased.png": {
+      "sha256": "e555f2f26cd752838133ab00a2d672a3907e5f4799dd2b72991573039dea1360",
+      "bytes": 871
+    },
+    "evidence/botanical-native/test_megaflora_colonies/grass-roots-erased.ppm": {
+      "sha256": "891d7844bc624e1c81a50224d210a0bf66a2aca0de5977bd4cf7afd8fdbbeef3",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_megaflora_colonies/ground-173.ppm": {
+      "sha256": "74388be86a1ee3ff2a96376db1262bde6c5ddd05afa1369e84a2c0edab0b0279",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_megaflora_colonies/ground-173.png": {
+      "sha256": "a094c658d9b3628819a58cc6cd10b19075c4ef1e8407ffe0b64c0ef147a2486a",
+      "bytes": 7737
+    },
+    "evidence/botanical-native/test_megaflora_colonies/ground-175.png": {
+      "sha256": "ea8f2e265c02870752a3eb040a0d7f41f7f194f55cbd4386d88a0ad64b90fe9f",
+      "bytes": 9458
+    },
+    "evidence/botanical-native/test_megaflora_colonies/ground-175.ppm": {
+      "sha256": "e097d86267a748477db6292c1c84f07b53553ce2ae1029ccbe163f06aa6a7aaa",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_megaflora_colonies/ground-177.png": {
+      "sha256": "bc413cd3623828c66e5aa8926fe0038bb5922a112146f7a0b4b72e7193c1ba34",
+      "bytes": 2176
+    },
+    "evidence/botanical-native/test_megaflora_colonies/ground-177.ppm": {
+      "sha256": "be8ab20c5d19956a8d5cd2a181c11c87bbbce2a79d33e412422f01dbd6b2c4d9",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_megaflora_colonies/kelp-full-control.png": {
+      "sha256": "158a7584b4a4c8f5626b52d45bb3290b89fea916aeb6d7b2b0f4ca059420155c",
+      "bytes": 810
+    },
+    "evidence/botanical-native/test_megaflora_colonies/kelp-full-control.ppm": {
+      "sha256": "113e4ef01d97cd83c70f0d678831b6e95e2f12059da62d4672b6967c85834d37",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_megaflora_colonies/kelp-shallow-control.png": {
+      "sha256": "34d9f4cd2a28d6439a9a0467cbd4ad9af391b712409fb0a44e211deb1522b527",
+      "bytes": 863
+    },
+    "evidence/botanical-native/test_megaflora_colonies/kelp-shallow-control.ppm": {
+      "sha256": "de36a11449c47610111956167e0ee5b66b3d24c210e35eb250a9f8027d1637ca",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_megaflora_colonies/kelp-waterfall-before.png": {
+      "sha256": "ac59e3ca8483ff831afad04c5931bacb1d5b8889dee7cb23f3932b5e06963211",
+      "bytes": 2675
+    },
+    "evidence/botanical-native/test_megaflora_colonies/kelp-waterfall-before.ppm": {
+      "sha256": "bf9db1e3699662084bec48d3a7c9902c7574584d579b18f5d09afb9d59b09e87",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_colonies/kelp-waterfall-mature.png": {
+      "sha256": "b6ed78537bb2ff473550e3933969b01d1c47ff38721da00a8ac59164a60f7eb1",
+      "bytes": 23456
+    },
+    "evidence/botanical-native/test_megaflora_colonies/kelp-waterfall-mature.ppm": {
+      "sha256": "846d48147e9d3726693ee734aa038815af2c062b1ce7e79c74de9e9aeeeda75c",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_colonies/reed-recovered.png": {
+      "sha256": "cc330ebc7c15f8464c8721704c5ef88dff5a671042bbf2b5eb47e1f03ece6f08",
+      "bytes": 1964
+    },
+    "evidence/botanical-native/test_megaflora_colonies/reed-recovered.ppm": {
+      "sha256": "49500257a7f196ab0430bdd9e19c223926255fdd0b6b9593669f764239914b8c",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_megaflora_colonies/reed-roots-erased.png": {
+      "sha256": "bfbf703e1e1fb2d24e170aaf33c642a41d75b17df6635fafb591ebbf952cfdee",
+      "bytes": 883
+    },
+    "evidence/botanical-native/test_megaflora_colonies/reed-roots-erased.ppm": {
+      "sha256": "32673c23e3073ec2a1ed65e578a20d7195f7c7ec86e8b7a2123d5f8877c40612",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_megaflora_colonies/vine-after-cut.png": {
+      "sha256": "ce68c9483a48c1a7c47576e13aaa6c3251d7cb4bbeaa7b0042f3d968f8e9f2d9",
+      "bytes": 4267
+    },
+    "evidence/botanical-native/test_megaflora_colonies/vine-after-cut.ppm": {
+      "sha256": "d411b2137fd7a7404c685aa94774db3ce95ca1a3b11f8daf192fda7d44115754",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_megaflora_colonies/vine-before-cut.png": {
+      "sha256": "9d5bfb9beaf7ca38deb303383886bd7fb7ff79b42b344f72c6996de83d0a1bd9",
+      "bytes": 5069
+    },
+    "evidence/botanical-native/test_megaflora_colonies/vine-before-cut.ppm": {
+      "sha256": "04d482e80738d8a404c1e066b256ca510a02628425ae56d46c79dcf00f0b1b55",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_megaflora_colonies/vine-mature-8192.png": {
+      "sha256": "56cf251d522460579a7641228ac6d96d392855834de1c12abf28a7faee76d727",
+      "bytes": 6179
+    },
+    "evidence/botanical-native/test_megaflora_colonies/vine-mature-8192.ppm": {
+      "sha256": "4e6f2d6e692212f364a2d49fd97fd469db23d571ccd263b316ef4336c1dbd6aa",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_megaflora_colonies/water-lily-2048.png": {
+      "sha256": "a0bea4ec32949f76817a967debcf7109b54b91ec9a78293d946ca501cfde6b36",
+      "bytes": 2622
+    },
+    "evidence/botanical-native/test_megaflora_colonies/water-lily-2048.ppm": {
+      "sha256": "8b0aa7ba6e61913e326dbecdb9034ee88c73cdd2bd81402787d76341d06c7d45",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_colonies/water-lily-start.png": {
+      "sha256": "d6929a2cca832fd7a2643c8749fc741dbdeb21039ba407c7831e61b81ce3489a",
+      "bytes": 1957
+    },
+    "evidence/botanical-native/test_megaflora_colonies/water-lily-start.ppm": {
+      "sha256": "e698bfc297cb367135a2d9e18d79e4e75d229676cffda5d22f77cdcae97f2ed1",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_colonies/wet-fern.png": {
+      "sha256": "48fd5dfa909073a9d48c6050903d356a6084f7df7aa59bc613724d07e44d61e4",
+      "bytes": 1138
+    },
+    "evidence/botanical-native/test_megaflora_colonies/wet-fern.ppm": {
+      "sha256": "1e0cb5a98e0f557a08b28ebec6a7d05db78327de2f3ae38da11a706820bb65df",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_megaflora_colonies/wet-reed.ppm": {
+      "sha256": "3ea564b7fe86c429dde0b0c4b4ef01f400e7c946e835541575d558e25737a71f",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/test_megaflora_colonies/wet-reed.png": {
+      "sha256": "11a545190688bba1b3d446582f8f104c249cd1d3286ed97a37f91877d3c94fe4",
+      "bytes": 1957
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-180-tick0000.png": {
+      "sha256": "682ffffa50d7746816cb1fb1b1a3246143d03de7b2787e105743cab5b7171c64",
+      "bytes": 1909
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-180-tick0000.ppm": {
+      "sha256": "73fa4555384db5a064fcccbbf183509964391d765d2ef88f9d29869c4421a7e9",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-180-tick128.png": {
+      "sha256": "304cdd9e9c9f5a0a2fc97f0fc13f7ee75028d0c1549d559f8e5fa4d6dfcc32e3",
+      "bytes": 6466
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-180-tick128.ppm": {
+      "sha256": "44d95972054639eaaae885cdfc74f72aae5bfae8c0ae570412ba170e9bd1e424",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-180-tick1536.png": {
+      "sha256": "7a11ae5707cdbc235097540a9c706435d38837dfdb097c32ac6076833f15f90c",
+      "bytes": 31177
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-180-tick1536.ppm": {
+      "sha256": "adaf68bccd751823c627270e057b26492856b9c671a37ff9cf36b8f43882867f",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-180-tick4096.png": {
+      "sha256": "6e0000556036ecc255d1066dd3208bf12152b5b2df665cfa8b321dfdadb4e755",
+      "bytes": 31510
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-180-tick4096.ppm": {
+      "sha256": "65267b162ec812c2c08e69831c5cc54c07e2cb7a4fe57978b7bc8f3285717268",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-180-tick512.png": {
+      "sha256": "d18cc53673855ce1c0766affe7e27f542a112d35cd081186f4708bb124e90eeb",
+      "bytes": 20552
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-180-tick512.ppm": {
+      "sha256": "7de0550c600e5755236f833a36c1d4d37c88d68f3191ce2d65cdb789436c4745",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-181-tick0000.png": {
+      "sha256": "344f341be24efba4868269cb104a0eb894c888bd7926a645ec5c2419ed2e24f1",
+      "bytes": 1908
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-181-tick0000.ppm": {
+      "sha256": "8af38d4880b3c4fec4d042598270c89ce30dafe66bd218f214492542c5338eef",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-181-tick128.png": {
+      "sha256": "3a98fbb2e423b71ed0fb5a39e65ddbb57722da07307bcf41b7781539c7890d1c",
+      "bytes": 4442
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-181-tick128.ppm": {
+      "sha256": "c403cfba80d3f63d9e3f32b85a6f54f38d8cabc06d7f4a6cde74332f36db3a2d",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-181-tick1536.png": {
+      "sha256": "de2fa417f926059d61411ab3d84854a4034aa277093ecdcad8560fa524e4c06a",
+      "bytes": 9553
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-181-tick4096.png": {
+      "sha256": "eaf0100a525c434ffdb85b3e1b295448c439eac8555b458e846de355aec15b4f",
+      "bytes": 13034
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-181-tick1536.ppm": {
+      "sha256": "e38a5c0751f67f9ca60166c3a1e1a3209dd34d87b0c07bd7d0d2309a6a98d911",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-181-tick4096.ppm": {
+      "sha256": "6be15c064610e8acab3f9b2ab83650b9213c0d6259b00e58d129416d17d2209c",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-181-tick512.png": {
+      "sha256": "529e614c4d37690c042badc3bf7922809aea8d9aa76e509e29ddfc64621586e2",
+      "bytes": 5879
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-181-tick512.ppm": {
+      "sha256": "f5f2a229cc146ef620a1e63268a3b3c35868dbd9aa84ce76ea6754d86928b961",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-182-tick0000.png": {
+      "sha256": "19a7a10ecd440bca44f6dc20024058895a92e6842bcde652e72cb3a8a4a4fd6b",
+      "bytes": 1908
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-182-tick0000.ppm": {
+      "sha256": "42bc3ecb10e6e8f0cd497d5c05ff35eba984daa6986017b5e9623f7acc60f9eb",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-182-tick1536.png": {
+      "sha256": "53c33f054eacbf9d48d2dd9e51425f8181e8afb2c21306599d32c593bbe88734",
+      "bytes": 11636
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-182-tick1536.ppm": {
+      "sha256": "36b6e6e029fba2080e894c21e1f74c0158c025e459e66a9e438e630d78b9a749",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-182-tick128.png": {
+      "sha256": "f8f15975f834ba9f2bdc827b5f6abb9244ddc9fa0e94bf7a963636f9b3f896c9",
+      "bytes": 4486
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-182-tick128.ppm": {
+      "sha256": "b98b4246e3d919ee39fe63730866c41cb55fe0f1c9b1c0a491c5f42a48b718ab",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-182-tick4096.png": {
+      "sha256": "398fe93e93f9d2944626b836958b257f3acb505c8ebcf1fbd6299c75c2a41263",
+      "bytes": 14481
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-182-tick512.png": {
+      "sha256": "0d359b8998b5c1d1e6185ca6304109b0776818b26f6cd56d5acf7a5e4a3ed8e9",
+      "bytes": 7646
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-182-tick512.ppm": {
+      "sha256": "0824797b4e5a7a31bd4653221e8a5a198edeca05bd2d71aab1f5e2ee8f9fb235",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-182-tick4096.ppm": {
+      "sha256": "8d24e50ee3b75823c42260ab8fc79063c0784966fbfdf78366850b049a830406",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-183-tick0000.png": {
+      "sha256": "26814d29ea2ca4b40fe26b6f723bad9d8f3e4d91ef8275fe95b9a2838e2ce72f",
+      "bytes": 1908
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-183-tick128.png": {
+      "sha256": "f0e22536e17ee1dda2467f0dd0b202775c895f5d28a2ada9ff62c3f10be3aa7d",
+      "bytes": 3704
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-183-tick128.ppm": {
+      "sha256": "1fb85c8e3bb1f3f6eebbd62f665ed9a69dbe071b321d282263740680e1889b30",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-183-tick0000.ppm": {
+      "sha256": "376553a21ca327176f56e01f5b00b17d631a32e2cd4c5da2dedf2499c4448d61",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-183-tick1536.png": {
+      "sha256": "c95f720317419218ab133a619733b19b7e8e805288ccf3d824179ad5afac8d2b",
+      "bytes": 9394
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-183-tick4096.png": {
+      "sha256": "2f71a486af4eb3bc925e421483c2b2d1603555cfbf1b239cbe0c4b3be01d8878",
+      "bytes": 12231
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-183-tick1536.ppm": {
+      "sha256": "f8c77d6ae6aca14bd2b8c2933fdea5519c1880a1ee2c4e2e4b2ad1f5833f16ea",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-183-tick4096.ppm": {
+      "sha256": "6f760950a244b9f58f5beb056dd123dda29058d4d8c7bc4bc890b32bbffbb315",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-183-tick512.ppm": {
+      "sha256": "b3f76b726d171f9fa4c21c56d21f2e535cd8d436024377f42cde8feb0a7f5843",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-183-tick512.png": {
+      "sha256": "6fc50436493d02d7fa731eabac110d9cf04253f768ad6f339cd31338fca68542",
+      "bytes": 5657
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-184-tick0000.png": {
+      "sha256": "dfa5e180e23db9aa7fb90f1127ab02ca1a19ceb1f028f39960f1a36704177e34",
+      "bytes": 1908
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-184-tick0000.ppm": {
+      "sha256": "fb7e19254cfb163b755a1e7fb87a54b7cce77db03301c8aa7b67a8a6eb7f70dd",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-184-tick128.png": {
+      "sha256": "c7cd35fdc4c94711cca7de31523d60bd0e733734b7910ff78f86df62e02da17a",
+      "bytes": 5125
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-184-tick128.ppm": {
+      "sha256": "f4103e88a89cc8e02d716852f2592327df26e8c4efc82ffcb5c39ba8ce1ff278",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-184-tick1536.png": {
+      "sha256": "906f8f448dbbd0bdd04a3433b7f487ef7ad7766e08131b5bfa6905b4589e6fc6",
+      "bytes": 11422
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-184-tick1536.ppm": {
+      "sha256": "f16385f9f8f14f1c99fa07e640255111739c9d5769ceadbf2a75546d89c738b9",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-184-tick4096.png": {
+      "sha256": "906f8f448dbbd0bdd04a3433b7f487ef7ad7766e08131b5bfa6905b4589e6fc6",
+      "bytes": 11422
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-184-tick4096.ppm": {
+      "sha256": "f16385f9f8f14f1c99fa07e640255111739c9d5769ceadbf2a75546d89c738b9",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-184-tick512.ppm": {
+      "sha256": "a5d8659bda97f4872edf5cf6175ae11e95a03f9f396f83138885a756099dacf3",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-185-tick0000.png": {
+      "sha256": "753ca583b7eb18727010777ca6729f2956c26382dfb3ab0802fc7e001a3cc0ad",
+      "bytes": 1907
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-184-tick512.png": {
+      "sha256": "8ed87534c2f429da748d5dbefa6f535751cd87eb911bc2266721cba9a9e67fb0",
+      "bytes": 8749
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-185-tick0000.ppm": {
+      "sha256": "24a1816a82b38ce7aa5b65e24879e1da1e4356cc2f923f5d45f83102b016734b",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-185-tick128.png": {
+      "sha256": "cb686e33efc8417ff3d290e1654e00163cc314c955048fe8e1578f669ea01235",
+      "bytes": 4388
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-185-tick1536.png": {
+      "sha256": "4c97d896d1e37dcd0a64bfc885d1e3ce00d98be0b58c2f9f410bd0de9d18c642",
+      "bytes": 12284
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-185-tick128.ppm": {
+      "sha256": "aabc79fbda5bb2572a41a374f2fd99701fde4476efdefb6306e894720f0c035b",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-185-tick1536.ppm": {
+      "sha256": "a0e305e2ae3755605aef4502769c2853573138152b4165b17b20d9fd22002b88",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-185-tick4096.png": {
+      "sha256": "9e9114009770f29d85919aa515f4a064b9c6a48ebc720ae5d2840979447cc485",
+      "bytes": 14298
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-185-tick4096.ppm": {
+      "sha256": "20352eae112f3cd8eaf3409c4da70586fcd336acffeb015cb77629cfd9fb95c3",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-185-tick512.ppm": {
+      "sha256": "28dfc5bec0242be303b0860e9afae4165f3a00a7b5abc840bbd45b834cb8eb26",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-194-tick0000.png": {
+      "sha256": "bf8b2c9292d55d7da3e54be727ec83478899bf1de7f7a6d5e6a0d047c5782bad",
+      "bytes": 1908
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-194-tick0000.ppm": {
+      "sha256": "9da2e6bee0b422367b8c294e96deed263374d03e83844c16b81bdfd0ddc32aca",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-185-tick512.png": {
+      "sha256": "7167a4c84faa87afef4767845fd42067f5f58e6d277c2f9cd5de3996bc05cb1e",
+      "bytes": 8254
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-194-tick128.png": {
+      "sha256": "ec32bde3e11bbf87077cb03c355f252a171c73933311d0219a85cfaf9fcf6d62",
+      "bytes": 3737
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-194-tick128.ppm": {
+      "sha256": "50fecebbf66c2db51da276ab780c0e8e7c998e224e8463717cab3ae55e2bef2c",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-194-tick1536.png": {
+      "sha256": "ec32bde3e11bbf87077cb03c355f252a171c73933311d0219a85cfaf9fcf6d62",
+      "bytes": 3737
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-194-tick1536.ppm": {
+      "sha256": "50fecebbf66c2db51da276ab780c0e8e7c998e224e8463717cab3ae55e2bef2c",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-194-tick4096.png": {
+      "sha256": "ec32bde3e11bbf87077cb03c355f252a171c73933311d0219a85cfaf9fcf6d62",
+      "bytes": 3737
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-194-tick4096.ppm": {
+      "sha256": "50fecebbf66c2db51da276ab780c0e8e7c998e224e8463717cab3ae55e2bef2c",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-194-tick512.png": {
+      "sha256": "ec32bde3e11bbf87077cb03c355f252a171c73933311d0219a85cfaf9fcf6d62",
+      "bytes": 3737
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-194-tick512.ppm": {
+      "sha256": "50fecebbf66c2db51da276ab780c0e8e7c998e224e8463717cab3ae55e2bef2c",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-195-tick0000.png": {
+      "sha256": "c9232daf82661ff16a65918e92ec4f8c9353103a0d00e7d0b446c0c49f9fdcec",
+      "bytes": 1908
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-195-tick128.ppm": {
+      "sha256": "fbdb61fdd7d9eec04bda8bc0727b86c71ea418b2e8ad7cf83d84f3473ac6ec18",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-195-tick0000.ppm": {
+      "sha256": "43ee4da5ee160b47600339e6b3e8be2fecea5e25bc42510b5fba0da6fbbb614e",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-195-tick128.png": {
+      "sha256": "e72e4f1134b99495bccaaf2daaabc67622c0517c4ccedcde4d27eff7fe58bd15",
+      "bytes": 3694
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-195-tick1536.png": {
+      "sha256": "4ece7ba56db686ed23b85f42cbd866d86066b3c9b8b1428eeaf57dca3b4c53a8",
+      "bytes": 4672
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-195-tick1536.ppm": {
+      "sha256": "541af032c54a51ac2d6f5005aff4ff81d5451fa5bbd5c4e419698bbf3493064f",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-195-tick4096.png": {
+      "sha256": "4ece7ba56db686ed23b85f42cbd866d86066b3c9b8b1428eeaf57dca3b4c53a8",
+      "bytes": 4672
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-195-tick4096.ppm": {
+      "sha256": "541af032c54a51ac2d6f5005aff4ff81d5451fa5bbd5c4e419698bbf3493064f",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-195-tick512.png": {
+      "sha256": "f2545a48619204a508182d89b5e4e6d62aab35c015658e9fc01a13a4a9096f1e",
+      "bytes": 4664
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-195-tick512.ppm": {
+      "sha256": "7bb080aa61a7ba72ba91feca64ffea3ad9e424d44d7c0c044ab4e6bb8b9a3b2f",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-196-tick0000.png": {
+      "sha256": "f79a061b4c68fd72ada826d9a33855b15a3f7f26a3121f2f5e39434947839d56",
+      "bytes": 1908
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-196-tick0000.ppm": {
+      "sha256": "6a39038fc37ff1828cc8d2a23a666dc6353299970ffedad17bdd721176f05557",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-196-tick128.png": {
+      "sha256": "996400b082e6071eaf18bc6e843d72a50ca26a9ebf32491f9326b4d132d685db",
+      "bytes": 4061
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-196-tick128.ppm": {
+      "sha256": "9f3ba6e703652da9f449b4062377b47cc825e1e1a77e90f66eed1d17e1140d65",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-196-tick1536.png": {
+      "sha256": "f245bf4c290c9da9b0dba82c291151c55a160900a36e16f0cb0feb355eeec56a",
+      "bytes": 9003
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-196-tick1536.ppm": {
+      "sha256": "6f947219944380837dbcd967e4bf6d5e7da967cabb97dfbc849261de99aae8a0",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-196-tick4096.png": {
+      "sha256": "a1865874722852c2da33428579b51028d7a7aeae170e459606063fd6b115cbfd",
+      "bytes": 10512
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-196-tick4096.ppm": {
+      "sha256": "015ef85d1e7bcc39589f5000b75eede2670d86051e2adb3939fd82a3e48b3b74",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-196-tick512.png": {
+      "sha256": "aa994d9cb0f9b5a6d111c993e1018d09ef5086ed2e014a87daeb6f00190c2219",
+      "bytes": 5832
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-196-tick512.ppm": {
+      "sha256": "b72875d0ca733b30f6581405d98aa798578733f9f0ba0861386433505164fe08",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-197-tick0000.png": {
+      "sha256": "ca30c2f2b064567ccd5d4aff2cf7be60a672cdda1d9e66d628f4a508dbd47f68",
+      "bytes": 1907
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-197-tick0000.ppm": {
+      "sha256": "c8c988424af2439446153ff4b13edae991664029d759b0a561804184bcc52b53",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-197-tick128.png": {
+      "sha256": "f1360bbc12b713fa422e03e2bd7467f2677c486755ec930690c2f679af95acea",
+      "bytes": 5265
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-197-tick128.ppm": {
+      "sha256": "53c33d96142e5eba1fa032228bdedf9f4fde8a661e384b3dc1b03285109acba9",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-197-tick1536.png": {
+      "sha256": "72d5ffeb91e3684e533036457826d112b97a29106b5c55a0fa4f69a48074019a",
+      "bytes": 15001
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-197-tick1536.ppm": {
+      "sha256": "1f1fd1d75c95099bdb3e314dc25eb3372156b9ba23af30778c0484529098f5ac",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-197-tick4096.ppm": {
+      "sha256": "f78aaf324b825353f2f2fac22578e8165f720b6ef23f6729ed14f60c6d1174d8",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-197-tick4096.png": {
+      "sha256": "59dede4a70c2cc59b5176a2447e628cd643e78b35521bbc63a0d88db435244f5",
+      "bytes": 17852
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-197-tick512.png": {
+      "sha256": "101555ac73aeb58166173282676de3d9d9e614ed9c3c99b2d66efad65711f56c",
+      "bytes": 7958
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-197-tick512.ppm": {
+      "sha256": "841b87d4e6713536f2fdbd68a7355d79dce1c449faec37c9fa1f3a630a37e0c4",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-tower-before-severing-tick4096.png": {
+      "sha256": "eaf0100a525c434ffdb85b3e1b295448c439eac8555b458e846de355aec15b4f",
+      "bytes": 13034
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-tower-before-severing-tick4096.ppm": {
+      "sha256": "6be15c064610e8acab3f9b2ab83650b9213c0d6259b00e58d129416d17d2209c",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-tower-refed.png": {
+      "sha256": "875fccb1793e3771878870eb290cb16e2cb590e531f0e1b580b824fbc1acfd0f",
+      "bytes": 5120
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-tower-refed.ppm": {
+      "sha256": "6d12c8633dfb8175e7ffa7cbb4f2961e1c8aaa7f2440eadc198832acc7a892a4",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-tower-severed.ppm": {
+      "sha256": "d8f7f9a339bdccdd4f53be47c1ae637a75fbb16e50ec2cc9942f3816ca7249f3",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/fungal-tower-severed.png": {
+      "sha256": "0ebd2b108b77f05f724bb5b62500669edcd5789fad21c294d2a52b27e63e9a5c",
+      "bytes": 5089
+    },
+    "evidence/botanical-native/test_megaflora_fungal/myco-soil-2048.png": {
+      "sha256": "18893ac7414d7d158ac1dc7d347ac496736f8443bb25eaab5c0086247afe3a53",
+      "bytes": 109729
+    },
+    "evidence/botanical-native/test_megaflora_fungal/myco-soil-2048.ppm": {
+      "sha256": "9f868a22359027882772211ba44d7ee9ecb722155b214b67a96023b962705864",
+      "bytes": 6291473
+    },
+    "evidence/botanical-native/test_megaflora_fungal/myco-soil-512.png": {
+      "sha256": "e6c1f778f25d5f052517e8d7e0b7a23a3f092100c730736f2402ed4aa64d997b",
+      "bytes": 7005
+    },
+    "evidence/botanical-native/test_megaflora_fungal/myco-soil-512.ppm": {
+      "sha256": "2651498458581fc8d7b7fa099714aebf7bf58c3be924d5c9563ddb8b9aa07cb8",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/shelf-deadwood-left-tick4096.png": {
+      "sha256": "4f9f23fd540d37632c1610fe28c1ee3126e27108f4dcad8ff4896234d8677aff",
+      "bytes": 8110
+    },
+    "evidence/botanical-native/test_megaflora_fungal/shelf-deadwood-left-tick4096.ppm": {
+      "sha256": "c9f85eab72a506254005a3ff8ca6e937986ec1bc0ddb2bfefa55243aba0c0168",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_fungal/shelf-deadwood-right-tick4096.png": {
+      "sha256": "74df9fdb54ef0edcea96a179e53ee7e1f4c1ab3564f71270d0f9326a33b79abb",
+      "bytes": 7510
+    },
+    "evidence/botanical-native/test_megaflora_fungal/shelf-deadwood-right-tick4096.ppm": {
+      "sha256": "fdd5fb894c822b3d0069e889fbc497c315bc2f20f98a2d21cc811f2cb6a64575",
+      "bytes": 786447
+    },
+    "evidence/botanical-native/test_megaflora_woody/blue-conifer-growth-window.ppm": {
+      "sha256": "d2c284d8af473b7b7b3c11d1c38729f97274981a6ef886fb88a23c73d0b45b96",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/blue-conifer-growth-window.png": {
+      "sha256": "d19a0f619345fa37ca1881eeb9db010793742113f7ed9711617f9a0262bb38d0",
+      "bytes": 19141
+    },
+    "evidence/botanical-native/test_megaflora_woody/blue-conifer-seed.png": {
+      "sha256": "976545113276aa0c5ad1f707b5460cfef47a835d3c0ebf8fb816ddcff778f6c9",
+      "bytes": 2128
+    },
+    "evidence/botanical-native/test_megaflora_woody/blue-conifer-seed.ppm": {
+      "sha256": "45d9f2b0d66f045a7b6f9dd934add770247a16ea5bf2a205c2af545e51fdb3f9",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/blue-conifer-tick128.png": {
+      "sha256": "f1ba53d503f564593cda3d5ddf50a764ba92687efe35a818dd04ef179ce64049",
+      "bytes": 5547
+    },
+    "evidence/botanical-native/test_megaflora_woody/blue-conifer-tick128.ppm": {
+      "sha256": "03cd41900ac481537c70f896461ae59a6908f20a9d16af8ffff5d6f15aea0db7",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/blue-conifer-tick2048.png": {
+      "sha256": "abc89548249563ada7ccadd6ca769d0281a40f11af7dc20951753f9509d5cbfc",
+      "bytes": 13033
+    },
+    "evidence/botanical-native/test_megaflora_woody/blue-conifer-tick2048.ppm": {
+      "sha256": "2bc00651df72d62138d5594dd5f202b27fd141ba6aae3a8e1db67a0bf9396aae",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/blue-conifer-tick512.png": {
+      "sha256": "5d3aae28b1b8cc2568316fe61643d4794b8628e8882638868d88442a9f04ca96",
+      "bytes": 8429
+    },
+    "evidence/botanical-native/test_megaflora_woody/blue-conifer-tick512.ppm": {
+      "sha256": "affa64ba8200300d83c3683a1c5a87632f9fa172f83f652f0c3c9ce4697768fd",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-acid-spill-start.png": {
+      "sha256": "1917fbf16dffe11f20bff959b4b3664ca7dc0726a15d144ad6d8d1723cd84be7",
+      "bytes": 27024
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-acid-spill-start.ppm": {
+      "sha256": "e89eacae1426d35b53c0ec2aa8645d378f07e1136346734c03ffa21cb39cdf8c",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-acid-spill-tick1024.png": {
+      "sha256": "e6c03fa372d42a0c22b3c5f9299f4e4dc7ba4cb5bac64e3d6aa1d29df273e730",
+      "bytes": 23320
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-acid-spill-tick1024.ppm": {
+      "sha256": "5c64a20935833c1072774375a30f2165bb27f93868bd27ab3aad406cb01e6c8d",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-acid-spill-tick16.png": {
+      "sha256": "54736042dd1ae5f815176257ba03a9ef29a1ff8ef27d4b4d770d983ff67b3ab0",
+      "bytes": 26932
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-acid-spill-tick16.ppm": {
+      "sha256": "3e509ade150f644bcaebbf3a825b63eb3217671ea57e9b6bc56687585facf3d9",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-acid-spill-tick256.ppm": {
+      "sha256": "5c64a20935833c1072774375a30f2165bb27f93868bd27ab3aad406cb01e6c8d",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-acid-spill-tick64.png": {
+      "sha256": "42ce9849ba9152ea932d0573776dacefc33889db3bb8ea506e9f58b9b3a4c956",
+      "bytes": 25494
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-acid-spill-tick256.png": {
+      "sha256": "e6c03fa372d42a0c22b3c5f9299f4e4dc7ba4cb5bac64e3d6aa1d29df273e730",
+      "bytes": 23320
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-acid-spill-tick64.ppm": {
+      "sha256": "d1ac109a46516925649977224abba2b2a726540ae0989384d15667ae736b79f6",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-control-start.png": {
+      "sha256": "51167f23f886482773f65ff797a3fc56f62ad67c4452584d2527c21867d0f89c",
+      "bytes": 27013
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-control-start.ppm": {
+      "sha256": "08b303f3c068be75ee3e3c74fee38a03ad3fba0d442dd2fe55dc48cd40ec4a88",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-control-tick1024.png": {
+      "sha256": "51167f23f886482773f65ff797a3fc56f62ad67c4452584d2527c21867d0f89c",
+      "bytes": 27013
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-control-tick1024.ppm": {
+      "sha256": "08b303f3c068be75ee3e3c74fee38a03ad3fba0d442dd2fe55dc48cd40ec4a88",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-control-tick16.ppm": {
+      "sha256": "08b303f3c068be75ee3e3c74fee38a03ad3fba0d442dd2fe55dc48cd40ec4a88",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-control-tick256.png": {
+      "sha256": "51167f23f886482773f65ff797a3fc56f62ad67c4452584d2527c21867d0f89c",
+      "bytes": 27013
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-control-tick16.png": {
+      "sha256": "51167f23f886482773f65ff797a3fc56f62ad67c4452584d2527c21867d0f89c",
+      "bytes": 27013
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-control-tick256.ppm": {
+      "sha256": "08b303f3c068be75ee3e3c74fee38a03ad3fba0d442dd2fe55dc48cd40ec4a88",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-control-tick64.png": {
+      "sha256": "51167f23f886482773f65ff797a3fc56f62ad67c4452584d2527c21867d0f89c",
+      "bytes": 27013
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-control-tick64.ppm": {
+      "sha256": "08b303f3c068be75ee3e3c74fee38a03ad3fba0d442dd2fe55dc48cd40ec4a88",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-crown-fire-start.png": {
+      "sha256": "7cef168fb1c0e6da9a11fb7003daa83555657b369e45b81d03be2c0cdce41c18",
+      "bytes": 27027
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-crown-fire-start.ppm": {
+      "sha256": "3f8a7d942d174f0aec08c6f26a7c4b0aed7aa837920ff1742dd6e7e7d797840a",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-crown-fire-tick1024.png": {
+      "sha256": "17de81febf84dff309d5b255fe1c248f081630dde6e9189b32a9b5fae608f96b",
+      "bytes": 11991
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-crown-fire-tick1024.ppm": {
+      "sha256": "140832e9464c9b0d4d765ba1e4f23e6bdac3b9e3bfac8e7079810878fec318b6",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-crown-fire-tick16.png": {
+      "sha256": "bd1f57433a8e1da73a3655e2e4379cc47152d909712e2ee7e001693e9dd59cba",
+      "bytes": 26959
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-crown-fire-tick16.ppm": {
+      "sha256": "d94c3dfee65d242046a43f612bffc2d673478154c07dc3400a9334775aed3b61",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-crown-fire-tick256.png": {
+      "sha256": "b08a7426cb0fa2edcfb33a8babf62c3b7a8ebb0c228f69f69d582adf73759246",
+      "bytes": 21989
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-crown-fire-tick64.png": {
+      "sha256": "bdc90f412a5124a1bfdb57762637cdbfaead62fdcc97659d8e461e37b809f470",
+      "bytes": 26528
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-crown-fire-tick256.ppm": {
+      "sha256": "28838f108e0a57a64ad472bd294bb7169d2e0542c700c1370edf0b5c62c5ab0a",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-crown-fire-tick64.ppm": {
+      "sha256": "828217d1bd5cd1047a4e2cccd7ab6512944a11198c2354d85dd45a7f5c5a4e53",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-growth-window.png": {
+      "sha256": "4dd6238fe982ea9f1489b0e520b05c1d7834e5ebcf3dc4386ee6a788c8a01a7b",
+      "bytes": 18880
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-growth-window.ppm": {
+      "sha256": "9c6c0be18b9345baa81fbbe266aeff05243c3540a125d778ad9261acae42c76d",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-isolated-reserve-control-start.png": {
+      "sha256": "9bc60d4bdb5884e5acf4dc5e22988585d9f6142d5776d17538c65a2e85976349",
+      "bytes": 26908
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-isolated-reserve-control-start.ppm": {
+      "sha256": "756a20e280e21784de94c70c7557339f1d7188c484307ce6fb6d194071e1a439",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-isolated-reserve-control-tick1024.png": {
+      "sha256": "61590c87c9770f1d293615fbbe88e339d8e21101b246e24b2c032900968341df",
+      "bytes": 8784
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-isolated-reserve-control-tick1024.ppm": {
+      "sha256": "e5a14d92467e8128c43ff1f3f17be67dd41908e5d57d0937baea88d51ce63e50",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-isolated-reserve-control-tick16.png": {
+      "sha256": "0f2a56c3723a5b8e70848df6a7dd9a08f773e49ff2d31df39cf56d34218dad17",
+      "bytes": 13181
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-isolated-reserve-control-tick16.ppm": {
+      "sha256": "5622c0791aa036535dd8bb39f07dda84baf99c476e052ff0b668cafdbd118d84",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-isolated-reserve-control-tick256.png": {
+      "sha256": "522293409cc8c9e332c68851e48512604e483f568c2cee3bc29755b6b67d656b",
+      "bytes": 8935
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-isolated-reserve-control-tick256.ppm": {
+      "sha256": "3df45c03be09d11fad24e29ce6edc10ed42f1cfc6174df3dec0debae1a79721a",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-isolated-reserve-control-tick64.png": {
+      "sha256": "87c8525a5809407b1a29de50bb9306a31d3d38cff9898b0d99fe8784968acd79",
+      "bytes": 8638
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-isolated-reserve-control-tick64.ppm": {
+      "sha256": "64f791e58cec575f929a18b58c79a8c071223cde1e34f08b1c3ab181c48860d0",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-isolated-reserve-fire-start.png": {
+      "sha256": "d1fe84eb7d8398d8e398d4417571492f402fb00db0fa567e09d739f477d8606c",
+      "bytes": 26923
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-isolated-reserve-fire-start.ppm": {
+      "sha256": "7f4a88f67eb13d074fae2af2d53efdcd08d00f809a38d0a6a8bc3f4be122cee8",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-isolated-reserve-fire-tick1024.png": {
+      "sha256": "3d2799170bda374ab6777dac94963f3b15ffaff758db8e7faed820c4ead45282",
+      "bytes": 13343
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-isolated-reserve-fire-tick16.png": {
+      "sha256": "a4d1d2855fd7d11498f4bffd4573979ba16082fc2458b6b3538a6404032a9d2d",
+      "bytes": 13289
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-isolated-reserve-fire-tick16.ppm": {
+      "sha256": "5006f66d3aacd13b6ab3af3ef748886510bbda1daab02ae3022c03776ffb0de8",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-isolated-reserve-fire-tick256.png": {
+      "sha256": "d618393d034120099f9ced295aaf039155efe091c9cfdcf553ed02ba7ae10999",
+      "bytes": 14406
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-isolated-reserve-fire-tick1024.ppm": {
+      "sha256": "8bf8bcf1c11e161440fc335b94a2017794ab975a60f13e1c123ebbd362e8bfb0",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-isolated-reserve-fire-tick64.png": {
+      "sha256": "5028d5e5fa386d26a5859d48440a710fd0f235c0c45ca5b878b90942ed5c4dca",
+      "bytes": 9127
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-isolated-reserve-fire-tick256.ppm": {
+      "sha256": "efa0111495589e0d2bdb461b2f0ceba5d5e47350b491b306ea4762c3207af97d",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-isolated-reserve-fire-tick64.ppm": {
+      "sha256": "f7b209a77021155e1ac42acba965dc4f8646b90fc1456c4d45fab2d379e73030",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-mature-hazard-base.png": {
+      "sha256": "51167f23f886482773f65ff797a3fc56f62ad67c4452584d2527c21867d0f89c",
+      "bytes": 27013
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-mature-hazard-base.ppm": {
+      "sha256": "08b303f3c068be75ee3e3c74fee38a03ad3fba0d442dd2fe55dc48cd40ec4a88",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-regrowth.png": {
+      "sha256": "1db865cfb445d1da954e7c035c67d9d93f10e3c21461011834c4fbe4bdf86cb2",
+      "bytes": 9422
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-regrowth.ppm": {
+      "sha256": "42cf323f646cfcd8fbdd88bdebae3378dd9a1be3a6014a8d126dbce01332a932",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-seed.png": {
+      "sha256": "99896bb071410ed08e69deba509f9f3e37248c660c370898f25444f5dba42f89",
+      "bytes": 2130
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-seed.ppm": {
+      "sha256": "079a0d542199e7ec9517319cd57fac69217d0262074c3c202494de36f2f02273",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-severed.png": {
+      "sha256": "184c2b8e7afc31815fbe8df8dde3b5e04fbb7e23143d0dfe3ea47b54daa7f904",
+      "bytes": 9303
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-severed.ppm": {
+      "sha256": "fd6e1b5b592be3c0920cb0f31875576c41160df04fa7ef9959bc89cd14b5649c",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-tick128.png": {
+      "sha256": "3464601da3f9f9d1138434a91304c76242280434ff62021cb99eeca94f975c6e",
+      "bytes": 5625
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-tick128.ppm": {
+      "sha256": "7770dde348e1f7af76d1e2ac48edb656510d95e8aa9b992c4b97726c73c2f2cf",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-tick2048.png": {
+      "sha256": "1d0142081fcec139038516ac3970988cfe6828a30a1ab5dc414d5c587bbe2064",
+      "bytes": 14199
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-tick2048.ppm": {
+      "sha256": "284d69d3c7e9286ee1a0f4ca034f16e851ae600ca84ab68bb2c9134064cb6427",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-tick512.png": {
+      "sha256": "3139b60c7d40fe68b7fe8db4e3eabb44d086cf3264ee4cea86c85f792f83642d",
+      "bytes": 7487
+    },
+    "evidence/botanical-native/test_megaflora_woody/broad-oak-tick512.ppm": {
+      "sha256": "b42f5405e44317e70516c73aa6f4def003f1254227cbc43720838b6a2a11ae3a",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/drywood-tree-growth-window.png": {
+      "sha256": "448d2915a8d053b67a8c04f983181fb8e463969ff5a29281e031b7ff39c5b9ad",
+      "bytes": 10342
+    },
+    "evidence/botanical-native/test_megaflora_woody/drywood-tree-growth-window.ppm": {
+      "sha256": "7cd159ef434b1e3a7d9333d737c81d35556a952c1bdf009d533fe8ae06b22872",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/drywood-tree-seed.png": {
+      "sha256": "6deb73597cb9b28cf0cd8f95da1798543b853743c42a576892a5b621cbf23baa",
+      "bytes": 2129
+    },
+    "evidence/botanical-native/test_megaflora_woody/drywood-tree-seed.ppm": {
+      "sha256": "cbb8133a398ef9e22ae0c18487dc34f830722410dd0e7460b54bf9bab46019a2",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/drywood-tree-tick128.png": {
+      "sha256": "7073eaa7fe9f81839ec8a48bea486daebdd977a0d1fe448492bf718b522441be",
+      "bytes": 5585
+    },
+    "evidence/botanical-native/test_megaflora_woody/drywood-tree-tick128.ppm": {
+      "sha256": "735ee6b60bd661fd54650bdf0101113811185a65d593016e5bbd37c8a6c07cba",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/drywood-tree-tick2048.png": {
+      "sha256": "448d2915a8d053b67a8c04f983181fb8e463969ff5a29281e031b7ff39c5b9ad",
+      "bytes": 10342
+    },
+    "evidence/botanical-native/test_megaflora_woody/drywood-tree-tick2048.ppm": {
+      "sha256": "7cd159ef434b1e3a7d9333d737c81d35556a952c1bdf009d533fe8ae06b22872",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/drywood-tree-tick512.png": {
+      "sha256": "e1a0b1298afb9ecffd1a9b45ee47fb43f80f8d903cc15bdee84e97dbd5e202c7",
+      "bytes": 7514
+    },
+    "evidence/botanical-native/test_megaflora_woody/drywood-tree-tick512.ppm": {
+      "sha256": "f57ab27982a1f8d02ba83fedb5f5913ad2a738d6e476ea0ccd42a8a898b8c7fa",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/lattice-tree-growth-window.png": {
+      "sha256": "b1892e4dad4475987dc104420710f723e919247b858fb55629aa0cc050512f1e",
+      "bytes": 20015
+    },
+    "evidence/botanical-native/test_megaflora_woody/lattice-tree-growth-window.ppm": {
+      "sha256": "26052e52ca87f5463db58d771a0eefbfda0c0c950c7b18724aa8aa4ca55ec570",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/lattice-tree-seed.png": {
+      "sha256": "3715d5e206cc16b722539f76594f143d1dfbaa34198af706c67d92c746d4bbe0",
+      "bytes": 2129
+    },
+    "evidence/botanical-native/test_megaflora_woody/lattice-tree-seed.ppm": {
+      "sha256": "c8293a4bcfb055bbc3852fac4e03b310f9c17b11b53b8c89c1e23f828ec104ce",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/lattice-tree-tick128.png": {
+      "sha256": "344a56aa22dbb639cdce70694a6f252f0352cc958d3d0d9630b1e075eabcde91",
+      "bytes": 5474
+    },
+    "evidence/botanical-native/test_megaflora_woody/lattice-tree-tick128.ppm": {
+      "sha256": "3d600e55e48959aadb1ed745415f97a6211d2127558578b4a99dff5e43b6b77e",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/lattice-tree-tick2048.png": {
+      "sha256": "2f29621209253dc044b45f148c2205ffe65ebcf5663db06acb957c54f9564629",
+      "bytes": 14162
+    },
+    "evidence/botanical-native/test_megaflora_woody/lattice-tree-tick2048.ppm": {
+      "sha256": "935608e4fc5bf408c73904d48b67f5463ad30927a7d1eee94e85c712c0497cb0",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/lattice-tree-tick512.png": {
+      "sha256": "fdc07be63bc4354961069dc275a46eee2817f91993597bb983f1de44b8ffeaaa",
+      "bytes": 8253
+    },
+    "evidence/botanical-native/test_megaflora_woody/lattice-tree-tick512.ppm": {
+      "sha256": "35f84596c9c890436a2757f814a7322bb21152cb8485335c127ce1c93d4601b1",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/mangrove-tree-growth-window.png": {
+      "sha256": "ab9a7a9b38a62e2d5d20e9c2412873b6558052e6513f63ae78ee50c04b82a3c4",
+      "bytes": 31677
+    },
+    "evidence/botanical-native/test_megaflora_woody/mangrove-tree-growth-window.ppm": {
+      "sha256": "a776abf528718d8bfa21217a1f8be173109b494ee9bb63b1609cb8fa909b6433",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/mangrove-tree-seed.png": {
+      "sha256": "dedfe4549fa5c5aabb7708ec3ebdfb71c1379e50aa06414fab9a5dd282b187f9",
+      "bytes": 2129
+    },
+    "evidence/botanical-native/test_megaflora_woody/mangrove-tree-seed.ppm": {
+      "sha256": "3f328a8f3b08a2524106b92bd83bc52f295e87f59eef28be7774d230973685b3",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/mangrove-tree-tick128.png": {
+      "sha256": "60decc12f8478b94885e9079b7283c74f8938741588fdf6b369413172a6df35c",
+      "bytes": 9477
+    },
+    "evidence/botanical-native/test_megaflora_woody/mangrove-tree-tick128.ppm": {
+      "sha256": "e8f9ffcf16867d6dc289aaa2a83b923e456445c50e115d180ad34cc613829747",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/mangrove-tree-tick2048.png": {
+      "sha256": "cc394efea9690ff8766b9fa774f6f0afb3086fc4ee8a646c379704228e4b9148",
+      "bytes": 27564
+    },
+    "evidence/botanical-native/test_megaflora_woody/mangrove-tree-tick2048.ppm": {
+      "sha256": "45926926b47d8e3b06ed68f0367ec45e620880dc5326d561126d5619ee997745",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/mangrove-tree-tick512.png": {
+      "sha256": "c3e5bc8db0a79201951a648b192ab614eebcacea714b0d16a219a2e93472cf50",
+      "bytes": 15161
+    },
+    "evidence/botanical-native/test_megaflora_woody/mangrove-tree-tick512.ppm": {
+      "sha256": "c5a85b55b9827ea113408aaa4f49e87dbc2cea33cfda087fbe100301d3ba1ecd",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/spire-tree-growth-window.png": {
+      "sha256": "aff13d6c4a177c6c7c27597b14b3e871f21ced07633d6169cbc30c746a819fee",
+      "bytes": 22495
+    },
+    "evidence/botanical-native/test_megaflora_woody/spire-tree-growth-window.ppm": {
+      "sha256": "f3e982541b84860c5fe18ee16e1c36a3cf6b6f7bbfe280855cfcf30c48677b26",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/spire-tree-seed.png": {
+      "sha256": "143617606760d12fc3166133a330384b00dd387f7b8242f8fe8fd00f6258b613",
+      "bytes": 2128
+    },
+    "evidence/botanical-native/test_megaflora_woody/spire-tree-seed.ppm": {
+      "sha256": "59c26147a0f7874441a83e8cb99085f3023b05556af6bbae6f589448e8f75ea7",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/spire-tree-tick128.png": {
+      "sha256": "604bd39c1cd0941beb91d28a95864b073fdada19e43b92696cbf676d5310b2e9",
+      "bytes": 5563
+    },
+    "evidence/botanical-native/test_megaflora_woody/spire-tree-tick128.ppm": {
+      "sha256": "e3bf8596e8393f8b856757b9f8308cb09c4fbd9df6e5c698cb050397b5e9e24e",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/spire-tree-tick2048.png": {
+      "sha256": "377f59b4a0ca8abf426a108ed7b755069a169093ce8c2cc0cf6d66f3f3de5f49",
+      "bytes": 15852
+    },
+    "evidence/botanical-native/test_megaflora_woody/spire-tree-tick2048.ppm": {
+      "sha256": "617864796aad36512b20a4e6a122148d7a10aa8e9e5f63541ad2ae267fc98eae",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/test_megaflora_woody/spire-tree-tick512.png": {
+      "sha256": "0aaf0cf68b4f7f66b3936a3028814d2bf8566333b098de0ffeaa3fa94d9ea05a",
+      "bytes": 7522
+    },
+    "evidence/botanical-native/test_megaflora_woody/spire-tree-tick512.ppm": {
+      "sha256": "1c00c7307ee6a1d97f2ed0ad1f3a5d8b92a289683c63d9ef870d690d0a02147c",
+      "bytes": 589839
+    },
+    "evidence/botanical-native/verified-local-reads/flora-167.png": {
+      "sha256": "9f5dc07b2f91b09bb403299eca10b6a411bc18f9299326372b69469d93090e04",
+      "bytes": 6751
+    },
+    "evidence/botanical-native/verified-local-reads/flora-167.ppm": {
+      "sha256": "f62652c39e141cea5093f3593f29f2177d5cae4e85012f568081444888da1775",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/verified-local-reads/flora-168.png": {
+      "sha256": "32dbb69c79ec97157cb46617a22cc5dcbf16cbb1fc09a317752d2dde7c2a1383",
+      "bytes": 6933
+    },
+    "evidence/botanical-native/verified-local-reads/flora-168.ppm": {
+      "sha256": "ac5b212ba447d81d83723ddcd9fab088f979c35b4f8340babc981aedfbe1850e",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/verified-local-reads/flora-169.png": {
+      "sha256": "923db033b33b0233528c57a23312d745671ec6d97a28bbbd562e021b9bc8f60f",
+      "bytes": 7220
+    },
+    "evidence/botanical-native/verified-local-reads/flora-169.ppm": {
+      "sha256": "eade3164940df150e1fe78a198fb81ac1237e049c828793c5f4b79f5073cb346",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/verified-local-reads/flora-170.png": {
+      "sha256": "fd70ca1f6c205a3e2449cf7ed4e7e4e740bc7d849e5fd932422cea1712ebe8c4",
+      "bytes": 6282
+    },
+    "evidence/botanical-native/verified-local-reads/flora-170.ppm": {
+      "sha256": "b840bc575cc5176be7ceffb7297e7ab110ffd7885814c02bc2e74652adbe636a",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/verified-local-reads/flora-171.png": {
+      "sha256": "e86f84ec572211a6fb01169a548c88bc961c7652748fecffa2c66c4d74860fe9",
+      "bytes": 13168
+    },
+    "evidence/botanical-native/verified-local-reads/flora-171.ppm": {
+      "sha256": "8a99f733295820b4c0b8337f27eefe4e9428ef9865ac38c45bfcdd3da472a990",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/verified-local-reads/flora-172.png": {
+      "sha256": "601b1cc368315ec9c5a684592d67b8438bfdb373268e2a30f97db9d65be3e4e1",
+      "bytes": 7606
+    },
+    "evidence/botanical-native/verified-local-reads/flora-172.ppm": {
+      "sha256": "b3f818c09ccf0582d9a2ee0accb57489917ddc725f97c63a2befba7c424854ef",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/verified-local-reads/flora-173.png": {
+      "sha256": "a2803b2195be7dab973b1f8f2e375116a19ffabc6ee7a41e5a619c48668111af",
+      "bytes": 7425
+    },
+    "evidence/botanical-native/verified-local-reads/flora-173.ppm": {
+      "sha256": "9edfd2d1975cee7015a952fefbe1e7a67cb86ccad45c50692c936d3a00640c12",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/verified-local-reads/flora-174.png": {
+      "sha256": "7bddecb169932ea1908f93242618a900fef3df5db93b909b8ea395cf3e738aef",
+      "bytes": 1464
+    },
+    "evidence/botanical-native/verified-local-reads/flora-174.ppm": {
+      "sha256": "77a8641a42acc43e3a0d9f27231e5723624df0e85d87d06d62e7572426fb7fb8",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/verified-local-reads/flora-175.png": {
+      "sha256": "b9083764ba696fc55d712d7fab39743bbb3978c990b2066a42a7b5b6f6da6cd0",
+      "bytes": 9181
+    },
+    "evidence/botanical-native/verified-local-reads/flora-175.ppm": {
+      "sha256": "acc27e39974c6adde78747275cae801509b369d6a001e14b64856f1c99fe90c1",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/verified-local-reads/flora-176.png": {
+      "sha256": "6ea209df46cf83aa26b4c5f428004d53565190ca8fb662736f7cfb5b037970c4",
+      "bytes": 1972
+    },
+    "evidence/botanical-native/verified-local-reads/flora-176.ppm": {
+      "sha256": "f308450d1fe1f1ea96ae3d93798b4603bdf03bc2df9c463e82952122d639352e",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/verified-local-reads/flora-177.png": {
+      "sha256": "b72f541ffaa00dc74d267ed2779d8aeb1cfb08e4e3ad0f2134b9c2763273e14f",
+      "bytes": 2159
+    },
+    "evidence/botanical-native/verified-local-reads/flora-177.ppm": {
+      "sha256": "537c9954c65d9078deaad47776859fa5497abae12705e054cf113a8c786fb4ef",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/verified-local-reads/flora-178.png": {
+      "sha256": "dc62fa4e477addbc0285088cf0e8f04528550cd5e341eb1433996f6f38543fc5",
+      "bytes": 908
+    },
+    "evidence/botanical-native/verified-local-reads/flora-178.ppm": {
+      "sha256": "f21d8b70f6ab177b1cae5c5883c76b658e798b48a8810bd1521f0315d4ddcadf",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/verified-local-reads/flora-179.png": {
+      "sha256": "0627b563193fb66968756c4bce1bd830b0b3db47b6ede5d9d489f986569e768f",
+      "bytes": 1170
+    },
+    "evidence/botanical-native/verified-local-reads/flora-179.ppm": {
+      "sha256": "bbc8123bf982e4eca74928dd6ec71b992d2f0bb5aa59b2f12c8b99b0a08e6875",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/verified-local-reads/flora-180.png": {
+      "sha256": "a5d01206a935240bd916ef4fcd4efca4004c2208036119b57ee5f69d8cbfc1a1",
+      "bytes": 12493
+    },
+    "evidence/botanical-native/verified-local-reads/flora-180.ppm": {
+      "sha256": "6c41d6a872dff311a2f4098ec860894994c55812a9b3d32413c23aa54d421b7e",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/verified-local-reads/flora-181.png": {
+      "sha256": "0bddc42e7afb1e565fcfdff8644f9005f9c9e5840e75baaea0c419776b201aa0",
+      "bytes": 4295
+    },
+    "evidence/botanical-native/verified-local-reads/flora-181.ppm": {
+      "sha256": "d7a1def7b21ecd104f6bfa3900110b44efbd85453d762edcc14db5c653a8af96",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/verified-local-reads/flora-182.png": {
+      "sha256": "363fa8e32e39ad256e34141498d7d9c3de9cf39946680c00d88945c5aa8b3e58",
+      "bytes": 1581
+    },
+    "evidence/botanical-native/verified-local-reads/flora-183.png": {
+      "sha256": "950a28eba0f539bf900954542f76864b44615727cdabc67e91429151cb767e58",
+      "bytes": 4872
+    },
+    "evidence/botanical-native/verified-local-reads/flora-182.ppm": {
+      "sha256": "cfca03997897753d2ceaf7452dc7554aaac37f06225bcdb7ab985e0b27019b88",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/verified-local-reads/flora-183.ppm": {
+      "sha256": "7fd7f4f66d29b134ac9362470142d072bae84a2cb120a473003cab7fd3ef222d",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/verified-local-reads/flora-184.png": {
+      "sha256": "aad75a106702479fa1a27fecaafe4dde73a79f096341b903a457cda258ad0bd0",
+      "bytes": 8238
+    },
+    "evidence/botanical-native/verified-local-reads/flora-184.ppm": {
+      "sha256": "49582bc9d96c40b20a4e82c34aba00c593c3e65f90d4116754dadc5a138c80cc",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/verified-local-reads/flora-185.png": {
+      "sha256": "b5c794157185179a9b72fbcb452205c991673587eb3d8495b51841da6c7c25fd",
+      "bytes": 6696
+    },
+    "evidence/botanical-native/verified-local-reads/flora-185.ppm": {
+      "sha256": "f93bb4ffc6ea13d2cf5565ad484125beeac4bc917370f6c833ddc247b30d5a24",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/verified-local-reads/flora-186.png": {
+      "sha256": "bdd1d64460dbba5e30e04aeab5cdd17fded1871f0030f91f1774a40e7a0a5c6f",
+      "bytes": 6764
+    },
+    "evidence/botanical-native/verified-local-reads/flora-186.ppm": {
+      "sha256": "24f46a566f2b0d7289c3876e2a9e250216b708c28260e8756882e8ecabb8437a",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/verified-local-reads/flora-187.png": {
+      "sha256": "d0fe35a151cef318adc4b910c5a0c20f96866d3e1f2e7735440d548c7f51f814",
+      "bytes": 14451
+    },
+    "evidence/botanical-native/verified-local-reads/flora-188.png": {
+      "sha256": "d10c36f66585eea4135dc22a79e9d34088538315af3b367e60ef659f12b07a24",
+      "bytes": 7569
+    },
+    "evidence/botanical-native/verified-local-reads/flora-187.ppm": {
+      "sha256": "5c7c3a11ef25a0b5ac3a59fab70d36f305c65e3fbec54c4ddcb8300e29a84ef6",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/verified-local-reads/flora-188.ppm": {
+      "sha256": "1071adcbc22608838f99af2c592596d06729aac0ccd67b9e2cac49c0490e08f8",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/verified-local-reads/flora-189.png": {
+      "sha256": "1755fde5db161c7993832f06e29ee8bfcaaabe01321069a8e3ecd99f82299434",
+      "bytes": 7035
+    },
+    "evidence/botanical-native/verified-local-reads/flora-189.ppm": {
+      "sha256": "104a503a4b53b1fbdd16ab6fbcf8b7c0961d5b99f60e911ecc8b51b51c179d9e",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/verified-local-reads/flora-190.ppm": {
+      "sha256": "c79e62159658322475bf4a6074133ff976a1b17bd5e5560e893e648ed6e04416",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/verified-local-reads/flora-190.png": {
+      "sha256": "aa9b7ba450fd2c4954cfab13d6bd00bcbf0a4010f8ffe7f436b8b3fbcd2a3d9a",
+      "bytes": 9922
+    },
+    "evidence/botanical-native/verified-local-reads/flora-191.png": {
+      "sha256": "a5a1d09b0464745d1a83949f70af9fb078d036d44ee3cf78e686d938ccd32d6d",
+      "bytes": 15125
+    },
+    "evidence/botanical-native/verified-local-reads/flora-191.ppm": {
+      "sha256": "291bcfab18b0196556d122b6499f5ec2c57a81a5b008e95252c25aeccbf73463",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/verified-local-reads/flora-192.png": {
+      "sha256": "b44a3a7371303696951f013a0b8d3f34e65d19c36ac09083e4289fbf30e42458",
+      "bytes": 1264
+    },
+    "evidence/botanical-native/verified-local-reads/flora-192.ppm": {
+      "sha256": "c939359da52303256e202e95a7c45e9c718363cf57863e9d4150c178fc4b80b1",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/verified-local-reads/flora-193.png": {
+      "sha256": "ef1b39c4099a39ea14f32f7a9156dc50e216a824dd3ce1250f140399369146cc",
+      "bytes": 2177
+    },
+    "evidence/botanical-native/verified-local-reads/flora-193.ppm": {
+      "sha256": "2e812b36343f702110529ddb02eb10b9a94609da1588fd5f888cf2e7902a3284",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/verified-local-reads/flora-194.png": {
+      "sha256": "46038cee98009801a1ec84b1f07198a51a04781a627d84269a7af82c09ca3c80",
+      "bytes": 2486
+    },
+    "evidence/botanical-native/verified-local-reads/flora-194.ppm": {
+      "sha256": "1bf1f1428781f94857cc105ce335cd307cc4d33ca4fb7ba2ed8045270a5d5527",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/verified-local-reads/flora-195.png": {
+      "sha256": "6e075fa40d561ab3e68c3da99b4763740fc0a192f51aaa6bda03a49945f32656",
+      "bytes": 4566
+    },
+    "evidence/botanical-native/verified-local-reads/flora-195.ppm": {
+      "sha256": "fd2e11544a402f8e6a117ea16461f375de36173356f1c857af6f57c4b00d293d",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/verified-local-reads/flora-196.png": {
+      "sha256": "92c6231acce486e166ce766e0ae6237a2ad017f846595f080678ba0d792f2a76",
+      "bytes": 1293
+    },
+    "evidence/botanical-native/verified-local-reads/flora-196.ppm": {
+      "sha256": "7a8a9029cf9dd5f216ce85af1eef292c49ebda8a9c9f5e4cbc5072d7d628a869",
+      "bytes": 196623
+    },
+    "evidence/botanical-native/verified-local-reads/flora-197.png": {
+      "sha256": "6861e689aad1288b3e9554f76244fa8c2f0d5219d2cdb3b91bfbcf5847abbb58",
+      "bytes": 7615
+    },
+    "evidence/botanical-native/verified-local-reads/flora-197.ppm": {
+      "sha256": "3eeb60f5d08b1711ce59f7ff17cd1f90a44c934fb94710c98018e2a7e2e3b81f",
+      "bytes": 196623
+    },
+    "evidence/botanical-performance-guards.log": {
+      "sha256": "7c4ce78e536c0c2cdb85730c9c8381839f365b3a2b9d77c5cc9eaede9427b0df",
+      "bytes": 111
+    },
+    "evidence/botanical-residency-sanitized-build.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "evidence/botanical-residency-sanitized.log": {
+      "sha256": "3bee417a9b850fbbf48a4c9a4e5896b90c863f969fb2fcd8f2a71fe55218bd66",
+      "bytes": 2174
+    },
+    "evidence/capability-guard-tests.log": {
+      "sha256": "21ab842f007c5a87e6e1c2b69c96ec7b490cba390fe2593ebcf329e4e04de785",
+      "bytes": 99
+    },
+    "evidence/census-disabled.log": {
+      "sha256": "a55bb5f625bb7e0315f98f5489e2edddc3daf3050083b0c7312aa8d7c1adc915",
+      "bytes": 57
+    },
+    "evidence/census-enabled.log": {
+      "sha256": "c4ef3f3c9c4be5886d874d9def4e9932c912209a98c605e8d06de94b0d179aa1",
+      "bytes": 91
+    },
+    "evidence/compatibility.json": {
+      "sha256": "a940c097bedc0344e836f02332b32482d7f93320d926bae9006fc0f1a616a523",
+      "bytes": 52381
+    },
+    "evidence/convergence-admission-tests.log": {
+      "sha256": "ab33a527b85c9e6c67e26dd9d23b7d8c25fe7fbbcb573119881d8cbac6228d35",
+      "bytes": 247
+    },
+    "evidence/core-build.log": {
+      "sha256": "e4c3cc091d51dd1e71b8fb3ffe060eb18b51848dc1ddce2a8f61745b59a5eab6",
+      "bytes": 13798
+    },
+    "evidence/core-execution.log": {
+      "sha256": "753686d8302c4a56e9f9e44403e2a61f6b2101bd45bb34803e4bd31e0012deac",
+      "bytes": 16002
+    },
+    "evidence/current-catalogue-tests.log": {
+      "sha256": "10fab759516e2ce34a15ea4c3e28034411e009da414ff2e3fd709298dc0b8d02",
+      "bytes": 101
+    },
+    "evidence/delivery-guards.log": {
+      "sha256": "2fc29405cfd872c0b746ec2200b868fe5e82373d1c6cedc468f59fda3ae14a91",
+      "bytes": 121
+    },
+    "evidence/epoch-certificate-sanitized.log": {
+      "sha256": "b4aa3c93fddca585b79c0762ca9d2f3abf562e8c0f3801f8f1ac34ab29eae64e",
+      "bytes": 5112
+    },
+    "evidence/epoch-certificate.log": {
+      "sha256": "3e9eac654222db07624fcbbe598035a07512ec4a9db22004954345df474ca023",
+      "bytes": 3684
+    },
+    "evidence/fallback-successor-guards.log": {
+      "sha256": "a2172cd10a8ea7e0cc80df877cba720a8634934fdf484a8f31e072d12ee5fe7c",
+      "bytes": 97
+    },
+    "evidence/gallery-delivery-guards.log": {
+      "sha256": "1933b9759fbc91a7f4b3c8b105131e8a7dba649f93cc4f6eb7a362b6d24fa9df",
+      "bytes": 141
+    },
+    "evidence/gallery-performance-custody.log": {
+      "sha256": "12c1e2623b236a82960a5a9503856c5f2e5499db3a3ccb10c7a52f6725766a53",
+      "bytes": 110
+    },
+    "evidence/inertial-parameter-tests.log": {
+      "sha256": "e7fa6ae262083dcbbc56c89a6c777732f4a0905fea2c23e9aabb7c6b4b67e8c5",
+      "bytes": 97
+    },
+    "evidence/inertial-parameter-vectors.log": {
+      "sha256": "4fb0efa7faa4edaa85f48a4948483cbe5b13ab8823079124adf65fd76ea776d5",
+      "bytes": 35
+    },
+    "evidence/laboratory-successor-guards.log": {
+      "sha256": "c1615e6b112abfb61121c9bbe2f94dca5e8b52d626e2d33445690c9dde1a9504",
+      "bytes": 98
+    },
+    "evidence/legacy-guard-tests.log": {
+      "sha256": "137c6f09391665c530056b64e2604684b93d4c99d1f58e2236ab10e62b4f40d5",
+      "bytes": 99
+    },
+    "evidence/liquid-receipt-generations.log": {
+      "sha256": "3ad023744add1662fc0fd2a2aac2393f7d7cdd05f4af3ce71cbe0d4e7e5cd815",
+      "bytes": 81
+    },
+    "evidence/liquid-receipt-guards.log": {
+      "sha256": "119eb158af9c8a17b35e94789e871de6f57880473f2db9e480f799d8e7a49d2d",
+      "bytes": 102
+    },
+    "evidence/liquid-receipt-native-bytes.log": {
+      "sha256": "8b6f8b177fab1bb7dc3d9217de808d31b684e443101783250829af801a2f318a",
+      "bytes": 101
+    },
+    "evidence/liquid-receipts/caller_claims.bin": {
+      "sha256": "ce36a6614212dc4b4a496f95d2cf1666fd7fa7888cec8bd270ca49ec057d848f",
+      "bytes": 7061
+    },
+    "evidence/liquid-receipts/controlled_native_scope.bin": {
+      "sha256": "67912849cc7d1e151758fddc3b7ba61d198256ddcd04bc7b1de553f0fdd2aa51",
+      "bytes": 6902
+    },
+    "evidence/liquid-receipts/exploratory.bin": {
+      "sha256": "61de8b9d9846346cae776dc958ee69d27d7d4236390fb863ef58c5b9769bb804",
+      "bytes": 6902
+    },
+    "evidence/liquid-receipts/normalized_bound.bin": {
+      "sha256": "8aee9133a76999b330d1269a22f00ce4fb2d76f320cc12bd7d36d3f887a7e199",
+      "bytes": 7363
+    },
+    "evidence/liquid-receipts/pressure_state_extension.bin": {
+      "sha256": "58f101056b3b0ade07a7db4725a0a8b58e8e691facbb3ef2de882ae1727d7ee3",
+      "bytes": 6915
+    },
+    "evidence/liquid-receipts/refused_attempt.bin": {
+      "sha256": "2f32d832f274484416676e5a3bafd1f80403b09322b4f28e45f5501bc20305d5",
+      "bytes": 6961
+    },
+    "evidence/liquid-receipts/selected_region.bin": {
+      "sha256": "351843f292cf095060791a4a09c7f96fcc2b15aee37e92233b779bc1f28c6ae9",
+      "bytes": 6998
+    },
+    "evidence/materials-lab-source.log": {
+      "sha256": "dd2e6c7464e64b9c3ae3946ccce62ec3227cb39b5f1a9aa7bd6eaa68678b515e",
+      "bytes": 100
+    },
+    "evidence/native/material_renaissance002_artistic_tests.log": {
+      "sha256": "a4f850c9dea15497320487cb5dd23449f022923101f2ca556e039f1dd0ca74c5",
+      "bytes": 589
+    },
+    "evidence/native/material_renaissance002_artistic_tests.receipt.json": {
+      "sha256": "072279948393232c1ac3e190f02b8dee4bfe613e760f8c39b467d86b0ca1945c",
+      "bytes": 345
+    },
+    "evidence/native/material_renaissance002_living_tests.log": {
+      "sha256": "2008733237a0a3cf427587af38040209497bb2c7ac5c10d38f65bbcf3d494044",
+      "bytes": 688
+    },
+    "evidence/native/material_renaissance002_living_tests.receipt.json": {
+      "sha256": "72b53e4b4059c64007b83153fa343600a6cd9e8c4bbd8159660fbfa7f2fcd887",
+      "bytes": 343
+    },
+    "evidence/native/native-execution.json": {
+      "sha256": "36745e4f5a4bc6c870855e58702adcae4793eadec1f236a56f9d4ec50ad239f6",
+      "bytes": 5043
+    },
+    "evidence/native/test_material_renaissance_exotic.log": {
+      "sha256": "256df3930b7aa8292b3828b13f4a77411dc5ef7b51a793fa8181b3fd1cd79411",
+      "bytes": 1289
+    },
+    "evidence/native/test_material_renaissance_exotic.receipt.json": {
+      "sha256": "cb62b17bf87290ae9207ecdddfa6b433d87384f0e462db9574826de286c8e8c2",
+      "bytes": 339
+    },
+    "evidence/native/test_material_renaissance_living.log": {
+      "sha256": "7c21e4cd4c8f3221fc4bef140ab901efbd1721ca0ce19a4de93bf75928222493",
+      "bytes": 444
+    },
+    "evidence/native/test_material_renaissance_living.receipt.json": {
+      "sha256": "98c4b1da236891109f5026530b3fe51582a28c88fc5c5353297dd0b4fa57c7c2",
+      "bytes": 340
+    },
+    "evidence/native/test_material_renaissance_persistence.log": {
+      "sha256": "9c67bfb0ecfaaca89deba98e49d190fa78ed295286d3b75dc93f62051915aa0c",
+      "bytes": 609
+    },
+    "evidence/native/test_material_renaissance_persistence.receipt.json": {
+      "sha256": "d84ff35b24a92694485997d25dc4b14b72e801656b77ad013acb8740cc7a38f8",
+      "bytes": 344
+    },
+    "evidence/native/test_material_renaissance_quality.log": {
+      "sha256": "a8d87fe313f3e1d02251c345ef56a009d5e3cc1c9d263641402106767237f698",
+      "bytes": 87
+    },
+    "evidence/native/test_material_renaissance_quality.receipt.json": {
+      "sha256": "37692bfa5ae2159782c8b950c19c8704b87bd4231bf2cd58b0b3c322968afc22",
+      "bytes": 341
+    },
+    "evidence/native-work-profile.log": {
+      "sha256": "c0b7b04418658362eb4fc040cbd764d797051afab3163b4b10ea053eb147441d",
+      "bytes": 3021
+    },
+    "evidence/optimisation-apparatus-tests.log": {
+      "sha256": "465a29d2eb303135c9a340e65ffa9e61b31fec8e09af1f0f3c335a7702249972",
+      "bytes": 99
+    },
+    "evidence/performance-guard-tests.log": {
+      "sha256": "888a0c0ed615e57d32cf72be501b0c355f33b8613c81dfdaa99db33d7959487e",
+      "bytes": 103
+    },
+    "evidence/portable-clone-guards.log": {
+      "sha256": "965a9fc83349ba931caaccdd577dfd54335633aaf8b613a91be4d82543c45f5a",
+      "bytes": 185
+    },
+    "evidence/provider-policy.json": {
+      "sha256": "4e64d073155dc5a1655bf13eb2060b8f9930ba169e749c6ec486ba2248b1618f",
+      "bytes": 280
+    },
+    "evidence/publication-guards.log": {
+      "sha256": "7701e190ef895f9cf4977d6a8270004581af854828d771225de58e4823980f19",
+      "bytes": 121
+    },
+    "evidence/sanitized/material_renaissance002_artistic_tests.log": {
+      "sha256": "a4f850c9dea15497320487cb5dd23449f022923101f2ca556e039f1dd0ca74c5",
+      "bytes": 589
+    },
+    "evidence/sanitized/material_renaissance002_artistic_tests.receipt.json": {
+      "sha256": "38fb2d383d7dab17eb5bf12e1627d48df32676c6f61a0c89f38596b7f46f129d",
+      "bytes": 348
+    },
+    "evidence/sanitized/material_renaissance002_living_tests.log": {
+      "sha256": "570c867f4afb4cb9939a0fa51a6bbe6d3798953cb047cdb1c026d5d235ebf38f",
+      "bytes": 686
+    },
+    "evidence/sanitized/material_renaissance002_living_tests.receipt.json": {
+      "sha256": "5f4f005de3f6c4805198da869b8dd0d8e7efeea1aa11d74b0e582618bc4732f6",
+      "bytes": 345
+    },
+    "evidence/sanitized/native-execution.json": {
+      "sha256": "4dc4b21e85546dd029863efc1a4b742a92602873097e5753655a107b8ed0da99",
+      "bytes": 5060
+    },
+    "evidence/sanitized/test_material_renaissance_exotic.log": {
+      "sha256": "256df3930b7aa8292b3828b13f4a77411dc5ef7b51a793fa8181b3fd1cd79411",
+      "bytes": 1289
+    },
+    "evidence/sanitized/test_material_renaissance_exotic.receipt.json": {
+      "sha256": "f66ca82a5dcf8647013397c3ac641622d7392b1e4d63acf0eeac92a52a58b458",
+      "bytes": 343
+    },
+    "evidence/sanitized/test_material_renaissance_living.log": {
+      "sha256": "7c21e4cd4c8f3221fc4bef140ab901efbd1721ca0ce19a4de93bf75928222493",
+      "bytes": 444
+    },
+    "evidence/sanitized/test_material_renaissance_living.receipt.json": {
+      "sha256": "deef0f8dfeb3969958ae24b6ee87ac229602c85186d25cf4ac9328dc6011507c",
+      "bytes": 342
+    },
+    "evidence/sanitized/test_material_renaissance_persistence.log": {
+      "sha256": "8892cfbb90fdeb600ec920a4567865d89a437eebf91c422f3ed5dc684f6860b3",
+      "bytes": 609
+    },
+    "evidence/sanitized/test_material_renaissance_persistence.receipt.json": {
+      "sha256": "ec9dbb8ea7234546a631d08f66c69a98a8965b351453e8a935d76f50126d984e",
+      "bytes": 348
+    },
+    "evidence/sanitized/test_material_renaissance_quality.log": {
+      "sha256": "a8d87fe313f3e1d02251c345ef56a009d5e3cc1c9d263641402106767237f698",
+      "bytes": 87
+    },
+    "evidence/sanitized/test_material_renaissance_quality.receipt.json": {
+      "sha256": "34fb7f8134c8f2c38e3bbe05002425b0335b0dd307b569e5e3cdc1885fb6ed83",
+      "bytes": 343
+    },
+    "evidence/texture-import-guards.log": {
+      "sha256": "c57e833f026773c218c965cc8726b7bfb3b9b889adb427cb6bf285f303c799de",
+      "bytes": 106
+    },
+    "build/renaissance-native/material_renaissance002_artistic_tests.build.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "build/renaissance-native/material_renaissance002_artistic_tests.build.receipt.json": {
+      "sha256": "0b1d817adbe76f7612a2892a1a93af396155fc0af2135596beff369c0d81e23a",
+      "bytes": 944
+    },
+    "evidence/successor-guard-tests.log": {
+      "sha256": "88232df52c7d1c3e2dd1cda18f7f1ab4aadcdc323b5ffdfad675dbaf03028713",
+      "bytes": 98
+    },
+    "build/renaissance-native/material_renaissance002_living_tests.build.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "build/renaissance-native/material_renaissance002_living_tests.build.receipt.json": {
+      "sha256": "65e905604ab79ad971b70965cf008c9cbb41adaec0e21bddfce6604ab185b21b",
+      "bytes": 939
+    },
+    "build/renaissance-native/native-build.json": {
+      "sha256": "0e00c87498fda912c0e8989e5239644feaf0d9361642b09811cc13a7b7cdb730",
+      "bytes": 24843
+    },
+    "build/renaissance-native/test_material_renaissance_exotic.build.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "build/renaissance-native/test_material_renaissance_exotic.build.receipt.json": {
+      "sha256": "b34e53a94edf5ac31d8c457cec83c468d2480b80eb469b130ada35f919599c33",
+      "bytes": 932
+    },
+    "build/renaissance-native/test_material_renaissance_living.build.receipt.json": {
+      "sha256": "154b0665ec1015472fa3b356d7a1176b6f1dd997a1ea5e9e287b0f9fcd1676d5",
+      "bytes": 931
+    },
+    "build/renaissance-native/test_material_renaissance_living.build.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "build/renaissance-native/test_material_renaissance_persistence.build.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "build/renaissance-native/test_material_renaissance_persistence.build.receipt.json": {
+      "sha256": "4f2f0262874ccf024ee1cf51af4539a5745798a7b459ecfd93261e573b2195c2",
+      "bytes": 942
+    },
+    "build/renaissance-native/test_material_renaissance_quality.build.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "build/renaissance-native/test_material_renaissance_quality.build.receipt.json": {
+      "sha256": "eb4ed04b3bb192feef3ebf5da0f764c202bb74594fa332abc8f6b6f63fde7ad3",
+      "bytes": 868
+    },
+    "build/renaissance-sanitized/material_renaissance002_artistic_tests.build.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "build/renaissance-sanitized/material_renaissance002_living_tests.build.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "build/renaissance-sanitized/material_renaissance002_living_tests.build.receipt.json": {
+      "sha256": "1dc34763e75657e20ee9f4c8a425a4ccb469f4589a8bfb2362602737e932ed49",
+      "bytes": 1019
+    },
+    "build/renaissance-sanitized/material_renaissance002_artistic_tests.build.receipt.json": {
+      "sha256": "3f2da3a068ae041be9996a3b52c58a2f3f2b9f5045c152223aa7628c1721d53e",
+      "bytes": 1023
+    },
+    "build/renaissance-sanitized/native-build.json": {
+      "sha256": "db251e0238d20b44ea383b72a422be7804cdbee63dac1d09bfd897e38dad7e3b",
+      "bytes": 25429
+    },
+    "build/renaissance-sanitized/test_material_renaissance_exotic.build.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "build/renaissance-sanitized/test_material_renaissance_exotic.build.receipt.json": {
+      "sha256": "124fc5b0a0ef285216754cfd9c5d7ba8ed063f764c5ccb4bfe3cfe38995780da",
+      "bytes": 1012
+    },
+    "build/renaissance-sanitized/test_material_renaissance_living.build.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "build/renaissance-sanitized/test_material_renaissance_living.build.receipt.json": {
+      "sha256": "eb0948f71f0cfdfe24ec5406639a52cb2f33c2d87320ae5ebc4207e1e73ff688",
+      "bytes": 1012
+    },
+    "build/renaissance-sanitized/test_material_renaissance_persistence.build.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "build/renaissance-sanitized/test_material_renaissance_persistence.build.receipt.json": {
+      "sha256": "c7839d2b092ea44c4f6273e05beadb8cf88320439b1d59de6ee4ad75703107b5",
+      "bytes": 1022
+    },
+    "build/renaissance-sanitized/test_material_renaissance_quality.build.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "build/renaissance-sanitized/test_material_renaissance_quality.build.receipt.json": {
+      "sha256": "a0bdef3af9bd190868909f0c6c5b5781b2e8fbc90f422974c20b37ada9eb37b0",
+      "bytes": 947
+    }
+  },
+  "native_execution_repeated_by_reader": false,
+  "graphical_or_performance_admission_claimed": false,
+  "physical_owner_acceptance": false
+}

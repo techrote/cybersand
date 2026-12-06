@@ -1,0 +1,26 @@
+{
+  "mission": "MEGAFLORA-DEFINITIVE-COMPLETION-008",
+  "attempt": "restored-selected-complete-population-02",
+  "disposition": "Draft/HOLD",
+  "native_implementation_source": "0db67b88d675d4bf6b70853a65fdb4676806f456",
+  "selected_predecessor": "023fd847a904a1e05d549acd3de6c7178445145a",
+  "implementation_inputs": {
+    "native/include": "d6c0d28bfcceec1ad2a049e1ba54b7387e7b802c",
+    "native/src": "31811d85ae53669f6b9dc0d0dfb637dd4e07cc78",
+    "materials/catalogue": "97135e28cb7a08699c757105444081ea03873669",
+    "godot/scripts": "f53c143ce8f0ec72a649e41ab515729f3f3988e9",
+    "godot/project.godot": "3055b7976da5d9378d226805492554b75717a1a1"
+  },
+  "ordinary_median_floor": 0.95,
+  "ordinary_p99_ceiling": 1.1,
+  "original_largest_forest_candidate_seconds": 600,
+  "original_requirements": 45,
+  "original_mandatory": 37,
+  "prospective_contract_authority": "Current owner MEGAFLORA-DEFINITIVE-COMPLETION-008 mandate section 4; historical fixed-time failures remain failures.",
+  "direction_elision_selected": false,
+  "production_publication_authorised": false,
+  "physical_owner_acceptance": false,
+  "scope": "Restored selected native after rejecting ordinary bypass. Renew complete original and prospective applicable populations; retain every adverse historical outcome and separately registered extended control.",
+  "ordinary_bypass_selected": false,
+  "prior_rejected_qualification_source": "a4c76d2b780c73363845674ff4fe8f8e96f9f733"
+}

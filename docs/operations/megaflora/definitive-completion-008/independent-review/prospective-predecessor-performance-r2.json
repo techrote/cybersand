@@ -1,0 +1,535 @@
+{
+  "schema": "cybersand.megaflora008.prospective-predecessor-performance-join.v1",
+  "status": "passed",
+  "source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+  "source_tree": "8337bea4497d4e1b6f85be2099172ed579f6219b",
+  "original_requirement_status": "failed",
+  "original_workflow_relabelled_as_success": false,
+  "authority": {
+    "source": "Owner message: MEGAFLORA-DEFINITIVE-COMPLETION-008, 6 December 2026, section 3",
+    "instruction": "Resolve the original largest forest 8192\u00d71024 performance and predecessor-comparison obligations. Preserve original candidate deadlines, distinguish censored controls and retain separately registered extended control observations.",
+    "contract_disposition_instruction": "Where historical contract ambiguity remains, establish an explicit machine-readable disposition rather than silently replacing the requirement.",
+    "scope": "Only the fixed tick-8192 global-rest precondition inside the advisory predecessor-cost campaign receives a prospective disposition. Preserve its original FAIL and every original population. Require actual independently reduced predecessor costs and separately qualified A/B science. No throughput, tail, native deadline, largest-forest, worker, storage, graphical or publication requirement is waived.",
+    "original_timing_classification": "Sequential advisory native scale campaign; the registered 95% gate is separate.",
+    "original_predecessor_ratio_threshold": null,
+    "supersession_is_automatic_from_science_alone": false,
+    "fixed_tick_32768_supplement_is_protocol_b": false,
+    "fresh_owner_adjudication_required": false
+  },
+  "contract_review": {
+    "protocol": "MEGAFLORA-008-PROSPECTIVE-PREDECESSOR-COST-001",
+    "original_requirement_outcome": "FAIL",
+    "original_process_receipts": 47,
+    "original_native_processes": 42,
+    "original_scale_windows_complete": 25,
+    "original_wake_observer_windows_complete": 1,
+    "original_complete_predecessor_pairs": 6,
+    "original_predecessor_rested_windows_complete": 2,
+    "original_candidate_executable_evidence_scope": "producer build and execution receipts; executable bytes not retained",
+    "original_candidate_native_budget_seconds": 600,
+    "original_predecessor_native_budget_seconds": 600,
+    "cost_control_source": "19f98ffbfe9d7c3d4678943a64269ac4a0f7d31d",
+    "cost_workers": [
+      1,
+      4
+    ],
+    "cost_full_updates": 49152,
+    "cost_fixed_cut_before_tick": 32768,
+    "cost_matched_recovery_updates": 8193,
+    "cost_timing_processes": 8,
+    "cost_witness_processes": 4,
+    "literal_quiet_updates_per_witness": 256,
+    "cost_candidate_native_budget_seconds": 600,
+    "cost_predecessor_native_budget_seconds": 600,
+    "cost_cut_selection": "registered-fixed-delay",
+    "cost_is_observation_derived_protocol_b": false,
+    "cost_primary_timing_contains_literal_witness": false,
+    "cost_all_growth_quiet_and_recovery_intervals_retained": true,
+    "same_authored_recipe_and_requested_windows_verified": true,
+    "cost_actual_source_binary_and_raw_input_custody_verified": true,
+    "same_source_timing_witness_and_worker_semantics_exact": true,
+    "all_unfavorable_cost_ratios_retained": true,
+    "new_predecessor_numeric_threshold": null,
+    "other_original_failures_waived": false,
+    "biology_changed_for_qualification": false,
+    "original_fixed_time_refusals": [
+      {
+        "workers": 1,
+        "completed_updates": 8191,
+        "cut_events": 0,
+        "active_blocks_after": 16,
+        "message": "MEGAFLORA_SCALE_FAIL rested cut fixture has not reached sleep"
+      },
+      {
+        "workers": 4,
+        "completed_updates": 8191,
+        "cut_events": 0,
+        "active_blocks_after": 16,
+        "message": "MEGAFLORA_SCALE_FAIL rested cut fixture has not reached sleep"
+      }
+    ],
+    "reported_costs": [
+      {
+        "phases": {
+          "active": {
+            "candidate_native_seconds": [
+              33.192221865,
+              33.165574693
+            ],
+            "candidate_over_predecessor_elapsed": 1.0343581530580608,
+            "candidate_over_predecessor_p99": 0.4327286591123409,
+            "candidate_ticks": [
+              8984,
+              8984
+            ],
+            "predecessor_native_seconds": [
+              32.06083525,
+              32.092762188
+            ],
+            "predecessor_ticks": [
+              3300,
+              3300
+            ]
+          },
+          "full": {
+            "candidate_native_seconds": [
+              33.219129917,
+              33.192670014
+            ],
+            "candidate_over_predecessor_elapsed": 1.0230418040632536,
+            "candidate_over_predecessor_p99": 0.43657480610272126,
+            "candidate_ticks": [
+              49152,
+              49152
+            ],
+            "predecessor_native_seconds": [
+              32.439969048,
+              32.476048721
+            ],
+            "predecessor_ticks": [
+              49152,
+              49152
+            ]
+          },
+          "full_post_damage": {
+            "candidate_native_seconds": [
+              2.086216685,
+              2.092634401
+            ],
+            "candidate_over_predecessor_elapsed": 0.7806592428892838,
+            "candidate_over_predecessor_p99": 0.6488044975822415,
+            "candidate_ticks": [
+              16385,
+              16385
+            ],
+            "predecessor_native_seconds": [
+              2.677141145,
+              2.675836001
+            ],
+            "predecessor_ticks": [
+              16385,
+              16385
+            ]
+          },
+          "full_post_damage_active": {
+            "candidate_native_seconds": [
+              2.075673211,
+              2.082045648
+            ],
+            "candidate_over_predecessor_elapsed": 0.8172992541834029,
+            "candidate_over_predecessor_p99": 0.7365959719907068,
+            "candidate_ticks": [
+              691,
+              691
+            ],
+            "predecessor_native_seconds": [
+              2.545206089,
+              2.541937742
+            ],
+            "predecessor_ticks": [
+              527,
+              527
+            ]
+          },
+          "matched_post_damage": {
+            "candidate_native_seconds": [
+              2.080726981,
+              2.087119882
+            ],
+            "candidate_over_predecessor_elapsed": 0.7985885669686924,
+            "candidate_over_predecessor_p99": 0.6519039305704756,
+            "candidate_ticks": [
+              8193,
+              8193
+            ],
+            "predecessor_native_seconds": [
+              2.610538647,
+              2.608477797
+            ],
+            "predecessor_ticks": [
+              8193,
+              8193
+            ]
+          },
+          "matched_post_damage_active": {
+            "candidate_native_seconds": [
+              2.075673211,
+              2.082045648
+            ],
+            "candidate_over_predecessor_elapsed": 0.8172992541834029,
+            "candidate_over_predecessor_p99": 0.7365959719907068,
+            "candidate_ticks": [
+              691,
+              691
+            ],
+            "predecessor_native_seconds": [
+              2.545206089,
+              2.541937742
+            ],
+            "predecessor_ticks": [
+              527,
+              527
+            ]
+          },
+          "pre_damage": {
+            "candidate_native_seconds": [
+              31.132913232,
+              31.100035613
+            ],
+            "candidate_over_predecessor_elapsed": 1.044824914814188,
+            "candidate_over_predecessor_p99": 0.43328031922148874,
+            "candidate_ticks": [
+              32767,
+              32767
+            ],
+            "predecessor_native_seconds": [
+              29.762827903,
+              29.80021272
+            ],
+            "predecessor_ticks": [
+              32767,
+              32767
+            ]
+          },
+          "pre_damage_active": {
+            "candidate_native_seconds": [
+              31.116548654,
+              31.083529045
+            ],
+            "candidate_over_predecessor_elapsed": 1.0530525179799965,
+            "candidate_over_predecessor_p99": 0.4271085626941102,
+            "candidate_ticks": [
+              8293,
+              8293
+            ],
+            "predecessor_native_seconds": [
+              29.515629161,
+              29.550824446
+            ],
+            "predecessor_ticks": [
+              2773,
+              2773
+            ]
+          },
+          "rest": {
+            "candidate_native_seconds": [
+              0.026908052,
+              0.027095321
+            ],
+            "candidate_over_predecessor_elapsed": 0.07083149649113961,
+            "candidate_over_predecessor_p99": 0.06414899120538024,
+            "candidate_ticks": [
+              40168,
+              40168
+            ],
+            "predecessor_native_seconds": [
+              0.379133798,
+              0.383286533
+            ],
+            "predecessor_ticks": [
+              45852,
+              45852
+            ]
+          },
+          "verified_quiet_pre_cut": {
+            "candidate_native_seconds": [
+              0.000172198,
+              0.000171996
+            ],
+            "candidate_over_predecessor_elapsed": 0.0825119946531679,
+            "candidate_over_predecessor_p99": 0.06796281360105276,
+            "candidate_ticks": [
+              256,
+              256
+            ],
+            "predecessor_native_seconds": [
+              0.00208717,
+              0.002084272
+            ],
+            "predecessor_ticks": [
+              256,
+              256
+            ]
+          }
+        },
+        "workers": 1
+      },
+      {
+        "phases": {
+          "active": {
+            "candidate_native_seconds": [
+              19.042399105,
+              18.914064327
+            ],
+            "candidate_over_predecessor_elapsed": 1.2125979554214124,
+            "candidate_over_predecessor_p99": 0.46471554355381944,
+            "candidate_ticks": [
+              8984,
+              8984
+            ],
+            "predecessor_native_seconds": [
+              15.632859453,
+              15.668911478
+            ],
+            "predecessor_ticks": [
+              3300,
+              3300
+            ]
+          },
+          "full": {
+            "candidate_native_seconds": [
+              19.0692691,
+              18.941025469
+            ],
+            "candidate_over_predecessor_elapsed": 1.1852073872341287,
+            "candidate_over_predecessor_p99": 0.4907076916722265,
+            "candidate_ticks": [
+              49152,
+              49152
+            ],
+            "predecessor_native_seconds": [
+              16.020875969,
+              16.049709296
+            ],
+            "predecessor_ticks": [
+              49152,
+              49152
+            ]
+          },
+          "full_post_damage": {
+            "candidate_native_seconds": [
+              1.2055396,
+              1.207698722
+            ],
+            "candidate_over_predecessor_elapsed": 0.7920256499203331,
+            "candidate_over_predecessor_p99": 0.6732332903611485,
+            "candidate_ticks": [
+              16385,
+              16385
+            ],
+            "predecessor_native_seconds": [
+              1.515691727,
+              1.531227678
+            ],
+            "predecessor_ticks": [
+              16385,
+              16385
+            ]
+          },
+          "full_post_damage_active": {
+            "candidate_native_seconds": [
+              1.195077873,
+              1.197216669
+            ],
+            "candidate_over_predecessor_elapsed": 0.8605828329977157,
+            "candidate_over_predecessor_p99": 0.7303440219296339,
+            "candidate_ticks": [
+              691,
+              691
+            ],
+            "predecessor_native_seconds": [
+              1.381691723,
+              1.398162174
+            ],
+            "predecessor_ticks": [
+              527,
+              527
+            ]
+          },
+          "matched_post_damage": {
+            "candidate_native_seconds": [
+              1.200069482,
+              1.202252565
+            ],
+            "candidate_over_predecessor_elapsed": 0.8248952735733545,
+            "candidate_over_predecessor_p99": 0.6713178433079418,
+            "candidate_ticks": [
+              8193,
+              8193
+            ],
+            "predecessor_native_seconds": [
+              1.448348042,
+              1.463927157
+            ],
+            "predecessor_ticks": [
+              8193,
+              8193
+            ]
+          },
+          "matched_post_damage_active": {
+            "candidate_native_seconds": [
+              1.195077873,
+              1.197216669
+            ],
+            "candidate_over_predecessor_elapsed": 0.8605828329977157,
+            "candidate_over_predecessor_p99": 0.7303440219296339,
+            "candidate_ticks": [
+              691,
+              691
+            ],
+            "predecessor_native_seconds": [
+              1.381691723,
+              1.398162174
+            ],
+            "predecessor_ticks": [
+              527,
+              527
+            ]
+          },
+          "pre_damage": {
+            "candidate_native_seconds": [
+              17.8637295,
+              17.733326747
+            ],
+            "candidate_over_predecessor_elapsed": 1.226483808720364,
+            "candidate_over_predecessor_p99": 0.48477250670318817,
+            "candidate_ticks": [
+              32767,
+              32767
+            ],
+            "predecessor_native_seconds": [
+              14.505184242,
+              14.518481618
+            ],
+            "predecessor_ticks": [
+              32767,
+              32767
+            ]
+          },
+          "pre_damage_active": {
+            "candidate_native_seconds": [
+              17.847321232,
+              17.716847658
+            ],
+            "candidate_over_predecessor_elapsed": 1.2469066804873308,
+            "candidate_over_predecessor_p99": 0.46119312265125406,
+            "candidate_ticks": [
+              8293,
+              8293
+            ],
+            "predecessor_native_seconds": [
+              14.25116773,
+              14.270749304
+            ],
+            "predecessor_ticks": [
+              2773,
+              2773
+            ]
+          },
+          "rest": {
+            "candidate_native_seconds": [
+              0.026869995,
+              0.026961142
+            ],
+            "candidate_over_predecessor_elapsed": 0.07001838365828388,
+            "candidate_over_predecessor_p99": 0.06721229201250821,
+            "candidate_ticks": [
+              40168,
+              40168
+            ],
+            "predecessor_native_seconds": [
+              0.388016516,
+              0.380797818
+            ],
+            "predecessor_ticks": [
+              45852,
+              45852
+            ]
+          },
+          "verified_quiet_pre_cut": {
+            "candidate_native_seconds": [
+              0.000174822,
+              0.000168302
+            ],
+            "candidate_over_predecessor_elapsed": 0.08220598502043865,
+            "candidate_over_predecessor_p99": 0.08965383119408792,
+            "candidate_ticks": [
+              256,
+              256
+            ],
+            "predecessor_native_seconds": [
+              0.002086386,
+              0.002087568
+            ],
+            "predecessor_ticks": [
+              256,
+              256
+            ]
+          }
+        },
+        "workers": 4
+      }
+    ]
+  },
+  "independent_review_inputs": [
+    {
+      "path": "docs/operations/megaflora/definitive-completion-008/independent-review/final-r2/original-costs.json",
+      "review_commit": "8f8c680882663d67671fb85946b1a2eea706e433",
+      "sha256": "a98334e2c3507d9abb78ec433eb21c822d072e772469d89215321d18ce7fcbf9"
+    },
+    {
+      "path": "docs/operations/megaflora/definitive-completion-008/independent-review/final-r2/original-cost-population.json",
+      "review_commit": "8f8c680882663d67671fb85946b1a2eea706e433",
+      "sha256": "d41e4bb593955dcb015e18febafef63a18bc15e54a2547a6f746005da37ca24d"
+    },
+    {
+      "path": "docs/operations/megaflora/definitive-completion-008/independent-review/final-r2/predecessor-recovery.json",
+      "review_commit": "8f8c680882663d67671fb85946b1a2eea706e433",
+      "sha256": "20240b749fd5c1c3e07fb7fe51a0d90fc2167581b25269345097189dd96980eb"
+    },
+    {
+      "path": "docs/operations/megaflora/definitive-completion-008/independent-review/final-r2/predecessor-activity-costs.json",
+      "review_commit": "8f8c680882663d67671fb85946b1a2eea706e433",
+      "sha256": "492ff81bee2e722c465dffd5df3499a038d603867661404b11f59375e9fccbde"
+    },
+    {
+      "path": "docs/operations/megaflora/definitive-completion-008/independent-review/final-r2/15980530521.metadata.json",
+      "review_commit": "8f8c680882663d67671fb85946b1a2eea706e433",
+      "sha256": "e119696ef3a8360c29168b5d32faa4bfdb179585b79b3a3396d81b9904d8af10"
+    },
+    {
+      "path": "docs/operations/megaflora/definitive-completion-008/independent-review/final-r2/15978634463.metadata.json",
+      "review_commit": "8f8c680882663d67671fb85946b1a2eea706e433",
+      "sha256": "543cb815d730ecbf1023db74da28f1be0f1cba0b8e6775a9ebb5018df3c44489"
+    }
+  ],
+  "artifacts": [
+    {
+      "artifact_id": 15980530521,
+      "run_id": 47628568126,
+      "run_attempt": 1,
+      "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15980530521",
+      "sha256": "708e64e6d91aa29bd85d28e15fb8e10a5e15987bae0c06d39e5b20133fad4e67"
+    },
+    {
+      "artifact_id": 15978634463,
+      "run_id": 47628568126,
+      "run_attempt": 1,
+      "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15978634463",
+      "sha256": "5c3ae533992a51e450c63a5d46d7bf360ea2e505e80a28676a0fc17dc82ce549"
+    }
+  ],
+  "scientific_successors_required_separately": true,
+  "native_execution_repeated_by_join": false,
+  "physical_owner_acceptance": false
+}

@@ -1,0 +1,23 @@
+{
+  "actual_exception": "FileNotFoundError while importing physical_progress_watchdog through unchanged original fixture package helpers",
+  "artifacts": [],
+  "correction": "Full current checkout for original guard imports, plus separate shallow exact-R2 Git contract checkout for immutable adapter tests. No native rebuild or evidence replay.",
+  "job_id": 146044263346,
+  "job_log_normalized_LF_sha256": "d63d52d4512c89aa416409debd0fafc5d8c00bf19eaf19f505bb79dbbcd955da",
+  "local_reproduction": {
+    "full_current_checkout": "all7 adapter and13 producer-join tests pass",
+    "old_sparse_github_and_tools_population": "same missing policy exception reproduced",
+    "restored_actual_policy_dependency_with_immutable_R2_Git_contract": "all7 adapter tests pass"
+  },
+  "missing_input": "godot/tests/support/ci_execution_policy.json",
+  "native_or_graphical_process_executed": false,
+  "observer_tests_executed": false,
+  "original_input_join_tests_passed": 13,
+  "packaging_apparatus_commit": "1ed0a32dcd521c67a1a6cfdffe1c0e5e2bfc3e07",
+  "producer_executed": false,
+  "product_source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+  "schema": "cybersand.megaflora008.engineering-registration-failure.v1",
+  "status": "FAIL-RETAINED-APPARATUS-IMPORT",
+  "url": "https://github.com/techrote/cybersand/actions/runs/47637594955/job/146044263346",
+  "workflow_run": 47637594955
+}

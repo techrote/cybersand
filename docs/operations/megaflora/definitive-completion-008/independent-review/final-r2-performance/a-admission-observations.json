@@ -1,0 +1,1509 @@
+[
+  {
+    "evidence": [
+      {
+        "artifact_id": 15980530521,
+        "run_attempt": 1,
+        "run_id": 47628568126,
+        "sha256": "708e64e6d91aa29bd85d28e15fb8e10a5e15987bae0c06d39e5b20133fad4e67",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15980530521"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/final-r2/original-costs.json",
+        "sha256": "a98334e2c3507d9abb78ec433eb21c822d072e772469d89215321d18ce7fcbf9"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/final-r2/original-cost-population.json",
+        "sha256": "d41e4bb593955dcb015e18febafef63a18bc15e54a2547a6f746005da37ca24d"
+      }
+    ],
+    "executed_source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+    "id": "botanical-original-costs",
+    "independent_complete_input_review": true,
+    "original_candidate_executable_evidence_scope": "Original producer build and execution identity receipt; this artifact retains the predecessor executable but not the candidate executable bytes",
+    "reason": "All 47 original receipts and 42 native executions independently reduced: 25 scale windows, six complete non-rest predecessor pairs, both predecessor rest windows and the wake observer. Exactly the two candidate tick-8192 rest guards refuse after 8191 updates with 16 active blocks and no cut. Original FAIL remains; prospective performance has a separate disposition.",
+    "status": "failed"
+  },
+  {
+    "evidence": [
+      {
+        "artifact_id": 15980705817,
+        "run_attempt": 1,
+        "run_id": 47628568126,
+        "sha256": "7b392beb226f7cdad50165a288c00bc743dd37800a6344b880424575f2f28d2e",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15980705817"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/final-r2-performance/15980705817.review.json",
+        "sha256": "2bb6fa9a4b47f49906aed9f35f9902b709c6f835d9d86cd373aab61bc2f8ea19"
+      }
+    ],
+    "executed_source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+    "hardware": {
+      "affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "cpu_model": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+      "logical_cpus": 4,
+      "machine": "x86_64",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39"
+    },
+    "id": "matched-botanical-monument-512x512",
+    "independent_complete_input_review": true,
+    "original_binary_evidence_scope": "producer build and execution receipts; executable bytes not retained",
+    "reason": "All 16 original same-host ABBA processes at workers 1/2/4/6 complete the unchanged windows and budget. Exact per-tick work, recipes, censuses, events and final state agree; all phase ratios remain in the independent review.",
+    "registered_workers": [
+      1,
+      2,
+      4,
+      6
+    ],
+    "status": "passed"
+  },
+  {
+    "evidence": [
+      {
+        "artifact_id": 15980148445,
+        "run_attempt": 1,
+        "run_id": 47628568126,
+        "sha256": "1c84a465dcbd5c1b8abad86ffaded88d89050e73bb8d1cfc7002c5979b2c689f",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15980148445"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/final-r2-performance/15980148445.review.json",
+        "sha256": "a536912772e8ebe6153c77d65cb36865642b50ec51c7139d4f8420f4c148f6ef"
+      }
+    ],
+    "executed_source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+    "hardware": {
+      "affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+      "logical_cpus": 4,
+      "machine": "x86_64",
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39"
+    },
+    "id": "matched-botanical-forest-512x512",
+    "independent_complete_input_review": true,
+    "original_binary_evidence_scope": "producer build and execution receipts; executable bytes not retained",
+    "reason": "All 16 original same-host ABBA processes at workers 1/2/4/6 complete the unchanged windows and budget. Exact per-tick work, recipes, censuses, events and final state agree; all phase ratios remain in the independent review.",
+    "registered_workers": [
+      1,
+      2,
+      4,
+      6
+    ],
+    "status": "passed"
+  },
+  {
+    "evidence": [
+      {
+        "artifact_id": 15979154797,
+        "run_attempt": 1,
+        "run_id": 47628568126,
+        "sha256": "3c90451c31d940b91c013df732e9a78d482a4a4be445d825e9418570f1183e16",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15979154797"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/final-r2-performance/15979154797.review.json",
+        "sha256": "a808cb0fea80b23d0b72c9cac6aab26009f7ae05a5763de101df3ccbbc02ccc5"
+      }
+    ],
+    "executed_source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+    "hardware": {
+      "affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+      "logical_cpus": 4,
+      "machine": "x86_64",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39"
+    },
+    "id": "matched-botanical-fungal-512x512",
+    "independent_complete_input_review": true,
+    "original_binary_evidence_scope": "producer build and execution receipts; executable bytes not retained",
+    "reason": "All 16 original same-host ABBA processes at workers 1/2/4/6 complete the unchanged windows and budget. Exact per-tick work, recipes, censuses, events and final state agree; all phase ratios remain in the independent review.",
+    "registered_workers": [
+      1,
+      2,
+      4,
+      6
+    ],
+    "status": "passed"
+  },
+  {
+    "evidence": [
+      {
+        "artifact_id": 15982137237,
+        "run_attempt": 1,
+        "run_id": 47628568126,
+        "sha256": "e876242569daeb7afe71563fcc0c99ba3aee55c72ce21bd75e60c6acac81ec43",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15982137237"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/final-r2-performance/15982137237.review.json",
+        "sha256": "253e3453a42be6629652187d8f3743d5dc40cb4b91b523db5a02792a247966e4"
+      }
+    ],
+    "executed_source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+    "hardware": {
+      "affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "logical_cpus": 4,
+      "machine": "x86_64",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39"
+    },
+    "id": "matched-botanical-forest-2048x1024",
+    "independent_complete_input_review": true,
+    "original_binary_evidence_scope": "producer build and execution receipts; executable bytes not retained",
+    "reason": "All 16 original same-host ABBA processes at workers 1/2/4/6 complete the unchanged windows and budget. Exact per-tick work, recipes, censuses, events and final state agree; all phase ratios remain in the independent review.",
+    "registered_workers": [
+      1,
+      2,
+      4,
+      6
+    ],
+    "status": "passed"
+  },
+  {
+    "evidence": [
+      {
+        "artifact_id": 15983734739,
+        "run_attempt": 1,
+        "run_id": 47628568126,
+        "sha256": "6d5107c4e6b5f1c4c06fbae44c376474c9a4c0c7b521e5863a43c2f60deee82f",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15983734739"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/final-r2-performance/15983734739.review.json",
+        "sha256": "ff2b168a10875492235ed552447e39553a0af7d2dbc6d535927f1fecd8259bbd"
+      },
+      {
+        "artifact_id": 15981542132,
+        "run_attempt": 1,
+        "run_id": 47628568126,
+        "sha256": "1acdad09865947adab8d03791f7611e1cbbcdc1e4b37877d09f326bdedfd8628",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15981542132"
+      },
+      {
+        "artifact_id": 15980182922,
+        "run_attempt": 1,
+        "run_id": 47628568126,
+        "sha256": "2c700325b2e6e0cf6e2c7edc48d1fef5d754a71987794880c3f176f3dbf27f4e",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15980182922"
+      },
+      {
+        "artifact_id": 15980064517,
+        "run_attempt": 1,
+        "run_id": 47628568126,
+        "sha256": "cc63c805dfa6f4782e1b50569ee9ef2f2e8b37396d5dceaad66d309982984699",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15980064517"
+      },
+      {
+        "artifact_id": 15980897607,
+        "run_attempt": 1,
+        "run_id": 47628568126,
+        "sha256": "bf4ca250f67364f564caccd0c052fbc34e1df49282998a1831a8e12b03ae9782",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15980897607"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/final-r2-performance/forest-cohort-review.json",
+        "sha256": "758fe1e832f91513c1230e4f94ce9d76acb7e63fe4ccad5ef63b6f615fb94e54"
+      }
+    ],
+    "executed_source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+    "extended_control_contract_review": {
+      "all_actual_source_controller_and_raw_inputs_authenticated": true,
+      "all_host_provenance_and_unfavorable_ratios_retained": true,
+      "candidate_native_deadline_seconds": 600,
+      "candidate_source": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+      "case": "botanical-forest-8192x1024",
+      "complete_semantics_recipe_census_events_and_state_equal": true,
+      "control_source": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+      "extended_actual_binary_bytes_authenticated": true,
+      "extended_control_native_budget_seconds": 3600,
+      "extended_groups": [
+        {
+          "artifact_id": 15981542132,
+          "hardware": {
+            "affinity": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "logical_cpus": 4,
+            "machine": "x86_64",
+            "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39"
+          },
+          "reported_costs": {
+            "active": {
+              "candidate_native_seconds": [
+                474.202560887,
+                470.164049418
+              ],
+              "candidate_over_control_elapsed": 0.31412956769508765,
+              "candidate_over_control_p99": 0.3722271591050462,
+              "control_native_seconds": [
+                1502.956003518,
+                1503.340465911
+              ]
+            },
+            "full": {
+              "candidate_native_seconds": [
+                474.296275683,
+                470.253665346
+              ],
+              "candidate_over_control_elapsed": 0.3141190501542443,
+              "candidate_over_control_p99": 0.37213892907475477,
+              "control_native_seconds": [
+                1503.299132737,
+                1503.681630019
+              ]
+            },
+            "rest": {
+              "candidate_native_seconds": [
+                0.093714796,
+                0.089615928
+              ],
+              "candidate_over_control_elapsed": 0.2679124825076659,
+              "candidate_over_control_p99": 0.36860549069329246,
+              "control_native_seconds": [
+                0.343129219,
+                0.341164108
+              ]
+            }
+          },
+          "windows": [
+            {
+              "censored": false,
+              "completed_updates": 32768,
+              "native_seconds": 1503.299132737,
+              "process_returncode": 0,
+              "role": "control",
+              "sequence": 0,
+              "timed_out": false
+            },
+            {
+              "censored": false,
+              "completed_updates": 32768,
+              "native_seconds": 474.296275683,
+              "process_returncode": 0,
+              "role": "candidate",
+              "sequence": 1,
+              "timed_out": false
+            },
+            {
+              "censored": false,
+              "completed_updates": 32768,
+              "native_seconds": 470.253665346,
+              "process_returncode": 0,
+              "role": "candidate",
+              "sequence": 2,
+              "timed_out": false
+            },
+            {
+              "censored": false,
+              "completed_updates": 32768,
+              "native_seconds": 1503.681630019,
+              "process_returncode": 0,
+              "role": "control",
+              "sequence": 3,
+              "timed_out": false
+            }
+          ],
+          "workers": 1
+        },
+        {
+          "artifact_id": 15980182922,
+          "hardware": {
+            "affinity": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "logical_cpus": 4,
+            "machine": "x86_64",
+            "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39"
+          },
+          "reported_costs": {
+            "active": {
+              "candidate_native_seconds": [
+                182.061529236,
+                182.428637961
+              ],
+              "candidate_over_control_elapsed": 0.28861778420464773,
+              "candidate_over_control_p99": 0.3232172816675487,
+              "control_native_seconds": [
+                631.905694751,
+                630.976175822
+              ]
+            },
+            "full": {
+              "candidate_native_seconds": [
+                182.144948572,
+                182.511894875
+              ],
+              "candidate_over_control_elapsed": 0.288589281070915,
+              "candidate_over_control_p99": 0.3242911592860016,
+              "control_native_seconds": [
+                632.256636356,
+                631.327520664
+              ]
+            },
+            "rest": {
+              "candidate_native_seconds": [
+                0.083419336,
+                0.083256914
+              ],
+              "candidate_over_control_elapsed": 0.23733371292013558,
+              "candidate_over_control_p99": 0.33194962604872746,
+              "control_native_seconds": [
+                0.350941605,
+                0.351344842
+              ]
+            }
+          },
+          "windows": [
+            {
+              "censored": false,
+              "completed_updates": 32768,
+              "native_seconds": 632.256636356,
+              "process_returncode": 0,
+              "role": "control",
+              "sequence": 0,
+              "timed_out": false
+            },
+            {
+              "censored": false,
+              "completed_updates": 32768,
+              "native_seconds": 182.144948572,
+              "process_returncode": 0,
+              "role": "candidate",
+              "sequence": 1,
+              "timed_out": false
+            },
+            {
+              "censored": false,
+              "completed_updates": 32768,
+              "native_seconds": 182.511894875,
+              "process_returncode": 0,
+              "role": "candidate",
+              "sequence": 2,
+              "timed_out": false
+            },
+            {
+              "censored": false,
+              "completed_updates": 32768,
+              "native_seconds": 631.327520664,
+              "process_returncode": 0,
+              "role": "control",
+              "sequence": 3,
+              "timed_out": false
+            }
+          ],
+          "workers": 2
+        },
+        {
+          "artifact_id": 15980064517,
+          "hardware": {
+            "affinity": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+            "logical_cpus": 4,
+            "machine": "x86_64",
+            "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39"
+          },
+          "reported_costs": {
+            "active": {
+              "candidate_native_seconds": [
+                232.139253709,
+                231.292490796
+              ],
+              "candidate_over_control_elapsed": 0.2939667105114458,
+              "candidate_over_control_p99": 0.333368446795626,
+              "control_native_seconds": [
+                798.004860083,
+                778.472094395
+              ]
+            },
+            "full": {
+              "candidate_native_seconds": [
+                232.249039648,
+                231.403331827
+              ],
+              "candidate_over_control_elapsed": 0.2938735471330581,
+              "candidate_over_control_p99": 0.33306279622910845,
+              "control_native_seconds": [
+                798.628402142,
+                779.099079621
+              ]
+            },
+            "rest": {
+              "candidate_native_seconds": [
+                0.109785939,
+                0.110841031
+              ],
+              "candidate_over_control_elapsed": 0.17642715408644602,
+              "candidate_over_control_p99": 0.37471879286694104,
+              "control_native_seconds": [
+                0.623542059,
+                0.626985226
+              ]
+            }
+          },
+          "windows": [
+            {
+              "censored": false,
+              "completed_updates": 32768,
+              "native_seconds": 798.628402142,
+              "process_returncode": 0,
+              "role": "control",
+              "sequence": 0,
+              "timed_out": false
+            },
+            {
+              "censored": false,
+              "completed_updates": 32768,
+              "native_seconds": 232.249039648,
+              "process_returncode": 0,
+              "role": "candidate",
+              "sequence": 1,
+              "timed_out": false
+            },
+            {
+              "censored": false,
+              "completed_updates": 32768,
+              "native_seconds": 231.403331827,
+              "process_returncode": 0,
+              "role": "candidate",
+              "sequence": 2,
+              "timed_out": false
+            },
+            {
+              "censored": false,
+              "completed_updates": 32768,
+              "native_seconds": 779.099079621,
+              "process_returncode": 0,
+              "role": "control",
+              "sequence": 3,
+              "timed_out": false
+            }
+          ],
+          "workers": 4
+        },
+        {
+          "artifact_id": 15980897607,
+          "hardware": {
+            "affinity": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "logical_cpus": 4,
+            "machine": "x86_64",
+            "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39"
+          },
+          "reported_costs": {
+            "active": {
+              "candidate_native_seconds": [
+                164.09812951,
+                163.295205246
+              ],
+              "candidate_over_control_elapsed": 0.29569282584312157,
+              "candidate_over_control_p99": 0.33359075892472484,
+              "control_native_seconds": [
+                553.639507321,
+                553.568061285
+              ]
+            },
+            "full": {
+              "candidate_native_seconds": [
+                164.185907041,
+                163.38254342
+              ],
+              "candidate_over_control_elapsed": 0.29555318886775755,
+              "candidate_over_control_p99": 0.33466708121131367,
+              "control_native_seconds": [
+                554.215213069,
+                554.107968
+              ]
+            },
+            "rest": {
+              "candidate_native_seconds": [
+                0.087777531,
+                0.087338174
+              ],
+              "candidate_over_control_elapsed": 0.15696822221678605,
+              "candidate_over_control_p99": 0.32737440848907795,
+              "control_native_seconds": [
+                0.575705748,
+                0.539906715
+              ]
+            }
+          },
+          "windows": [
+            {
+              "censored": false,
+              "completed_updates": 32768,
+              "native_seconds": 554.215213069,
+              "process_returncode": 0,
+              "role": "control",
+              "sequence": 0,
+              "timed_out": false
+            },
+            {
+              "censored": false,
+              "completed_updates": 32768,
+              "native_seconds": 164.185907041,
+              "process_returncode": 0,
+              "role": "candidate",
+              "sequence": 1,
+              "timed_out": false
+            },
+            {
+              "censored": false,
+              "completed_updates": 32768,
+              "native_seconds": 163.38254342,
+              "process_returncode": 0,
+              "role": "candidate",
+              "sequence": 2,
+              "timed_out": false
+            },
+            {
+              "censored": false,
+              "completed_updates": 32768,
+              "native_seconds": 554.107968,
+              "process_returncode": 0,
+              "role": "control",
+              "sequence": 3,
+              "timed_out": false
+            }
+          ],
+          "workers": 6
+        }
+      ],
+      "extended_native_processes": 16,
+      "frozen_extended_reader_owner_adjudication_required": true,
+      "height": 1024,
+      "native_timer_or_biology_changed": false,
+      "new_relative_speedup_threshold": null,
+      "original_600_second_control_results_replaced": false,
+      "original_artifact_id": 15983734739,
+      "original_binary_evidence_scope": "producer build and execution receipts; executable bytes not retained",
+      "original_candidate_and_control_prefixes_linked_to_extended_signatures": true,
+      "original_censored_durations_used_as_completed_runtimes": false,
+      "original_native_budget_seconds": 600,
+      "original_native_processes": 16,
+      "original_requirement_outcome": "FAIL",
+      "original_windows": [
+        {
+          "censored": true,
+          "censoring_reason": "native-budget-exhausted",
+          "completed_updates": 4980,
+          "native_seconds": 600.144781807,
+          "process_returncode": 2,
+          "role": "control",
+          "sequence": 0,
+          "timed_out": false,
+          "workers": 1
+        },
+        {
+          "censored": false,
+          "censoring_reason": null,
+          "completed_updates": 32768,
+          "native_seconds": 484.380905316,
+          "process_returncode": 0,
+          "role": "candidate",
+          "sequence": 1,
+          "timed_out": false,
+          "workers": 1
+        },
+        {
+          "censored": false,
+          "censoring_reason": null,
+          "completed_updates": 32768,
+          "native_seconds": 476.518318386,
+          "process_returncode": 0,
+          "role": "candidate",
+          "sequence": 2,
+          "timed_out": false,
+          "workers": 1
+        },
+        {
+          "censored": true,
+          "censoring_reason": "native-budget-exhausted",
+          "completed_updates": 4960,
+          "native_seconds": 600.150105848,
+          "process_returncode": 2,
+          "role": "control",
+          "sequence": 3,
+          "timed_out": false,
+          "workers": 1
+        },
+        {
+          "censored": true,
+          "censoring_reason": "native-budget-exhausted",
+          "completed_updates": 11235,
+          "native_seconds": 600.007759486,
+          "process_returncode": 2,
+          "role": "control",
+          "sequence": 0,
+          "timed_out": false,
+          "workers": 2
+        },
+        {
+          "censored": false,
+          "censoring_reason": null,
+          "completed_updates": 32768,
+          "native_seconds": 230.67472203,
+          "process_returncode": 0,
+          "role": "candidate",
+          "sequence": 1,
+          "timed_out": false,
+          "workers": 2
+        },
+        {
+          "censored": false,
+          "censoring_reason": null,
+          "completed_updates": 32768,
+          "native_seconds": 244.482514072,
+          "process_returncode": 0,
+          "role": "candidate",
+          "sequence": 2,
+          "timed_out": false,
+          "workers": 2
+        },
+        {
+          "censored": true,
+          "censoring_reason": "native-budget-exhausted",
+          "completed_updates": 11030,
+          "native_seconds": 600.006040131,
+          "process_returncode": 2,
+          "role": "control",
+          "sequence": 3,
+          "timed_out": false,
+          "workers": 2
+        },
+        {
+          "censored": true,
+          "censoring_reason": "native-budget-exhausted",
+          "completed_updates": 17909,
+          "native_seconds": 600.005549132,
+          "process_returncode": 2,
+          "role": "control",
+          "sequence": 0,
+          "timed_out": false,
+          "workers": 4
+        },
+        {
+          "censored": false,
+          "censoring_reason": null,
+          "completed_updates": 32768,
+          "native_seconds": 189.902245701,
+          "process_returncode": 0,
+          "role": "candidate",
+          "sequence": 1,
+          "timed_out": false,
+          "workers": 4
+        },
+        {
+          "censored": false,
+          "censoring_reason": null,
+          "completed_updates": 32768,
+          "native_seconds": 193.484436964,
+          "process_returncode": 0,
+          "role": "candidate",
+          "sequence": 2,
+          "timed_out": false,
+          "workers": 4
+        },
+        {
+          "censored": true,
+          "censoring_reason": "native-budget-exhausted",
+          "completed_updates": 17810,
+          "native_seconds": 600.005888952,
+          "process_returncode": 2,
+          "role": "control",
+          "sequence": 3,
+          "timed_out": false,
+          "workers": 4
+        },
+        {
+          "censored": true,
+          "censoring_reason": "native-budget-exhausted",
+          "completed_updates": 17731,
+          "native_seconds": 600.015077821,
+          "process_returncode": 2,
+          "role": "control",
+          "sequence": 0,
+          "timed_out": false,
+          "workers": 6
+        },
+        {
+          "censored": false,
+          "censoring_reason": null,
+          "completed_updates": 32768,
+          "native_seconds": 193.958853379,
+          "process_returncode": 0,
+          "role": "candidate",
+          "sequence": 1,
+          "timed_out": false,
+          "workers": 6
+        },
+        {
+          "censored": false,
+          "censoring_reason": null,
+          "completed_updates": 32768,
+          "native_seconds": 189.588742611,
+          "process_returncode": 0,
+          "role": "candidate",
+          "sequence": 2,
+          "timed_out": false,
+          "workers": 6
+        },
+        {
+          "censored": true,
+          "censoring_reason": "native-budget-exhausted",
+          "completed_updates": 17883,
+          "native_seconds": 600.006337733,
+          "process_returncode": 2,
+          "role": "control",
+          "sequence": 3,
+          "timed_out": false,
+          "workers": 6
+        }
+      ],
+      "other_original_failures_waived": false,
+      "planned_updates": 32768,
+      "protocol": "MEGAFLORA-008-LARGEST-FOREST-EXTENDED-CONTROL-001",
+      "same_host_within_each_extended_abba": true,
+      "width": 8192,
+      "workers": [
+        1,
+        2,
+        4,
+        6
+      ]
+    },
+    "hardware": {
+      "affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+      "logical_cpus": 4,
+      "machine": "x86_64",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39"
+    },
+    "id": "matched-botanical-forest-8192x1024",
+    "independent_complete_input_review": true,
+    "original_binary_evidence_scope": "producer build and execution receipts; executable bytes not retained",
+    "reason": "Original final-source largest-forest ABBA remains FAIL with its actual control native-budget censoring. All 16 original and 16 separately registered extended windows are independently joined, preserving every candidate 600-second deadline and all source, host, full/active/rest cost and semantic evidence. The explicit prospective extended-control disposition is separate from the original failed workflow.",
+    "registered_workers": [
+      1,
+      2,
+      4,
+      6
+    ],
+    "status": "failed"
+  },
+  {
+    "evidence": [
+      {
+        "artifact_id": 15980193420,
+        "run_attempt": 1,
+        "run_id": 47628568126,
+        "sha256": "7d1da7d9c1000ebd4e35c1502100a7ec29dd85d960ec0ce4e15c975f8aedd2c2",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15980193420"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/final-r2-performance/15980193420.review.json",
+        "sha256": "8554ce667050a60ecfe902f6b8eb4420e5ff9e3979b7ffd3ff7f8cfe0d0f3e46"
+      }
+    ],
+    "executed_source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+    "hardware": {
+      "affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "cpu_model": "AMD EPYC 7763 64-Core Processor",
+      "logical_cpus": 4,
+      "machine": "x86_64",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39"
+    },
+    "id": "matched-botanical-fungal-8192x1024",
+    "independent_complete_input_review": true,
+    "original_binary_evidence_scope": "producer build and execution receipts; executable bytes not retained",
+    "reason": "All 16 original same-host ABBA processes at workers 1/2/4/6 complete the unchanged windows and budget. Exact per-tick work, recipes, censuses, events and final state agree; all phase ratios remain in the independent review.",
+    "registered_workers": [
+      1,
+      2,
+      4,
+      6
+    ],
+    "status": "passed"
+  },
+  {
+    "evidence": [
+      {
+        "artifact_id": 15980506242,
+        "run_attempt": 1,
+        "run_id": 47628568126,
+        "sha256": "1e4b726fda1d2b3b2570f92c81a98932b97d4a7c961b75d7c6ad00f1bdc77e10",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15980506242"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/final-r2-performance/15980506242.review.json",
+        "sha256": "0bb00ca89df335c086816dc050a02e05ba05aac0faad4e3b0e484f30b791f1b3"
+      }
+    ],
+    "executed_source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+    "hardware": {
+      "affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "cpu_model": "AMD EPYC 7763 64-Core Processor",
+      "logical_cpus": 4,
+      "machine": "x86_64",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39"
+    },
+    "id": "matched-botanical-rested-cut-recovery-2048x1024",
+    "independent_complete_input_review": true,
+    "original_binary_evidence_scope": "producer build and execution receipts; executable bytes not retained",
+    "reason": "All 16 original same-host ABBA processes at workers 1/2/4/6 complete the unchanged windows and budget. Exact per-tick work, recipes, censuses, events and final state agree; all phase ratios remain in the independent review.",
+    "registered_workers": [
+      1,
+      2,
+      4,
+      6
+    ],
+    "status": "passed"
+  },
+  {
+    "evidence": [
+      {
+        "artifact_id": 15980530521,
+        "run_attempt": 1,
+        "run_id": 47628568126,
+        "sha256": "708e64e6d91aa29bd85d28e15fb8e10a5e15987bae0c06d39e5b20133fad4e67",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15980530521"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/final-r2/original-costs.json",
+        "sha256": "a98334e2c3507d9abb78ec433eb21c822d072e772469d89215321d18ce7fcbf9"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/final-r2/original-cost-population.json",
+        "sha256": "d41e4bb593955dcb015e18febafef63a18bc15e54a2547a6f746005da37ca24d"
+      }
+    ],
+    "executed_source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+    "id": "original-largest-candidate-single-worker",
+    "independent_complete_input_review": true,
+    "reason": "The original final-source 8192x1024 forest completes all 32768 updates with one worker in 348.525152196 native seconds, under the unchanged 600-second budget; raw tick sums and original commands agree. CPU: Intel(R) Xeon(R) 6975P-C.",
+    "status": "passed"
+  },
+  {
+    "evidence": [
+      {
+        "artifact_id": 15979024127,
+        "run_attempt": 1,
+        "run_id": 47629145617,
+        "sha256": "1095498e7cb1f0887c0dcd936288c892179ea14defc672a4bca8dd15331973e9",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47629145617/artifacts/15979024127"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/final-r2/monumental.json",
+        "sha256": "77e780f4174648cb9acd935a02e1919fb456ca0bd8f25f31a01c43d2bf2990bc"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/final-r2/monumental-reader-rebinding.json",
+        "sha256": "227e686b84914c169f87c23e7d6b7b7addc18c070942d1d944c41f5ef34069ff"
+      }
+    ],
+    "executed_source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+    "id": "renewed-monumental-native-preservation",
+    "independent_complete_input_review": true,
+    "reason": "All ten original native processes complete: four woody specimens at 32768 updates and the 8192x1024 Megatransect at 16384 updates, under both sources. Full-byte review verifies 84 woody pairs/24 censuses and 21 Megatransect pairs/seven censuses, with exact source, observer, actual binaries and raw input custody.",
+    "status": "passed"
+  },
+  {
+    "evidence": [
+      {
+        "artifact_id": 15980570226,
+        "run_attempt": 1,
+        "run_id": 47629145617,
+        "sha256": "e759d5cdacebbbfbbf0ab3d7ba663db99d3043aff7c892e109c663d8739509f9",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47629145617/artifacts/15980570226"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/final-r2/largest-functional.json",
+        "sha256": "acc353b5d8fc44b6b56c727239b12a91e3885cbe5e2041c103180de56e0dfd84"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/final-r2/largest-functional-reader-rebinding.json",
+        "sha256": "8d9f6d0e3fcd8e252dda4d95d1c1f49042602c6a2591720aaea43e735af2e20c"
+      }
+    ],
+    "executed_source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+    "id": "largest-forest-literal-state-and-supported-restore",
+    "independent_complete_input_review": true,
+    "reason": "All 13 original checkpoints, 26 dense cell/CYPS pairs, 32768 semantic rows and 1312594694 logical bytes per role agree. Both sources restore the 50652298-byte save and continue 64 identical updates. This retains the separate 3600-second functional wall contract; no performance timing is claimed.",
+    "status": "passed"
+  },
+  {
+    "contract_review": {
+      "all_unfavorable_cost_ratios_retained": true,
+      "biology_changed_for_qualification": false,
+      "cost_actual_source_binary_and_raw_input_custody_verified": true,
+      "cost_all_growth_quiet_and_recovery_intervals_retained": true,
+      "cost_candidate_native_budget_seconds": 600,
+      "cost_control_source": "19f98ffbfe9d7c3d4678943a64269ac4a0f7d31d",
+      "cost_cut_selection": "registered-fixed-delay",
+      "cost_fixed_cut_before_tick": 32768,
+      "cost_full_updates": 49152,
+      "cost_is_observation_derived_protocol_b": false,
+      "cost_matched_recovery_updates": 8193,
+      "cost_predecessor_native_budget_seconds": 600,
+      "cost_primary_timing_contains_literal_witness": false,
+      "cost_timing_processes": 8,
+      "cost_witness_processes": 4,
+      "cost_workers": [
+        1,
+        4
+      ],
+      "literal_quiet_updates_per_witness": 256,
+      "new_predecessor_numeric_threshold": null,
+      "original_candidate_executable_evidence_scope": "producer build and execution receipts; executable bytes not retained",
+      "original_candidate_native_budget_seconds": 600,
+      "original_complete_predecessor_pairs": 6,
+      "original_fixed_time_refusals": [
+        {
+          "active_blocks_after": 16,
+          "completed_updates": 8191,
+          "cut_events": 0,
+          "message": "MEGAFLORA_SCALE_FAIL rested cut fixture has not reached sleep",
+          "workers": 1
+        },
+        {
+          "active_blocks_after": 16,
+          "completed_updates": 8191,
+          "cut_events": 0,
+          "message": "MEGAFLORA_SCALE_FAIL rested cut fixture has not reached sleep",
+          "workers": 4
+        }
+      ],
+      "original_native_processes": 42,
+      "original_predecessor_native_budget_seconds": 600,
+      "original_predecessor_rested_windows_complete": 2,
+      "original_process_receipts": 47,
+      "original_requirement_outcome": "FAIL",
+      "original_scale_windows_complete": 25,
+      "original_wake_observer_windows_complete": 1,
+      "other_original_failures_waived": false,
+      "protocol": "MEGAFLORA-008-PROSPECTIVE-PREDECESSOR-COST-001",
+      "reported_costs": [
+        {
+          "phases": {
+            "active": {
+              "candidate_native_seconds": [
+                33.192221865,
+                33.165574693
+              ],
+              "candidate_over_predecessor_elapsed": 1.0343581530580608,
+              "candidate_over_predecessor_p99": 0.4327286591123409,
+              "candidate_ticks": [
+                8984,
+                8984
+              ],
+              "predecessor_native_seconds": [
+                32.06083525,
+                32.092762188
+              ],
+              "predecessor_ticks": [
+                3300,
+                3300
+              ]
+            },
+            "full": {
+              "candidate_native_seconds": [
+                33.219129917,
+                33.192670014
+              ],
+              "candidate_over_predecessor_elapsed": 1.0230418040632536,
+              "candidate_over_predecessor_p99": 0.43657480610272126,
+              "candidate_ticks": [
+                49152,
+                49152
+              ],
+              "predecessor_native_seconds": [
+                32.439969048,
+                32.476048721
+              ],
+              "predecessor_ticks": [
+                49152,
+                49152
+              ]
+            },
+            "full_post_damage": {
+              "candidate_native_seconds": [
+                2.086216685,
+                2.092634401
+              ],
+              "candidate_over_predecessor_elapsed": 0.7806592428892838,
+              "candidate_over_predecessor_p99": 0.6488044975822415,
+              "candidate_ticks": [
+                16385,
+                16385
+              ],
+              "predecessor_native_seconds": [
+                2.677141145,
+                2.675836001
+              ],
+              "predecessor_ticks": [
+                16385,
+                16385
+              ]
+            },
+            "full_post_damage_active": {
+              "candidate_native_seconds": [
+                2.075673211,
+                2.082045648
+              ],
+              "candidate_over_predecessor_elapsed": 0.8172992541834029,
+              "candidate_over_predecessor_p99": 0.7365959719907068,
+              "candidate_ticks": [
+                691,
+                691
+              ],
+              "predecessor_native_seconds": [
+                2.545206089,
+                2.541937742
+              ],
+              "predecessor_ticks": [
+                527,
+                527
+              ]
+            },
+            "matched_post_damage": {
+              "candidate_native_seconds": [
+                2.080726981,
+                2.087119882
+              ],
+              "candidate_over_predecessor_elapsed": 0.7985885669686924,
+              "candidate_over_predecessor_p99": 0.6519039305704756,
+              "candidate_ticks": [
+                8193,
+                8193
+              ],
+              "predecessor_native_seconds": [
+                2.610538647,
+                2.608477797
+              ],
+              "predecessor_ticks": [
+                8193,
+                8193
+              ]
+            },
+            "matched_post_damage_active": {
+              "candidate_native_seconds": [
+                2.075673211,
+                2.082045648
+              ],
+              "candidate_over_predecessor_elapsed": 0.8172992541834029,
+              "candidate_over_predecessor_p99": 0.7365959719907068,
+              "candidate_ticks": [
+                691,
+                691
+              ],
+              "predecessor_native_seconds": [
+                2.545206089,
+                2.541937742
+              ],
+              "predecessor_ticks": [
+                527,
+                527
+              ]
+            },
+            "pre_damage": {
+              "candidate_native_seconds": [
+                31.132913232,
+                31.100035613
+              ],
+              "candidate_over_predecessor_elapsed": 1.044824914814188,
+              "candidate_over_predecessor_p99": 0.43328031922148874,
+              "candidate_ticks": [
+                32767,
+                32767
+              ],
+              "predecessor_native_seconds": [
+                29.762827903,
+                29.80021272
+              ],
+              "predecessor_ticks": [
+                32767,
+                32767
+              ]
+            },
+            "pre_damage_active": {
+              "candidate_native_seconds": [
+                31.116548654,
+                31.083529045
+              ],
+              "candidate_over_predecessor_elapsed": 1.0530525179799965,
+              "candidate_over_predecessor_p99": 0.4271085626941102,
+              "candidate_ticks": [
+                8293,
+                8293
+              ],
+              "predecessor_native_seconds": [
+                29.515629161,
+                29.550824446
+              ],
+              "predecessor_ticks": [
+                2773,
+                2773
+              ]
+            },
+            "rest": {
+              "candidate_native_seconds": [
+                0.026908052,
+                0.027095321
+              ],
+              "candidate_over_predecessor_elapsed": 0.07083149649113961,
+              "candidate_over_predecessor_p99": 0.06414899120538024,
+              "candidate_ticks": [
+                40168,
+                40168
+              ],
+              "predecessor_native_seconds": [
+                0.379133798,
+                0.383286533
+              ],
+              "predecessor_ticks": [
+                45852,
+                45852
+              ]
+            },
+            "verified_quiet_pre_cut": {
+              "candidate_native_seconds": [
+                0.000172198,
+                0.000171996
+              ],
+              "candidate_over_predecessor_elapsed": 0.0825119946531679,
+              "candidate_over_predecessor_p99": 0.06796281360105276,
+              "candidate_ticks": [
+                256,
+                256
+              ],
+              "predecessor_native_seconds": [
+                0.00208717,
+                0.002084272
+              ],
+              "predecessor_ticks": [
+                256,
+                256
+              ]
+            }
+          },
+          "workers": 1
+        },
+        {
+          "phases": {
+            "active": {
+              "candidate_native_seconds": [
+                19.042399105,
+                18.914064327
+              ],
+              "candidate_over_predecessor_elapsed": 1.2125979554214124,
+              "candidate_over_predecessor_p99": 0.46471554355381944,
+              "candidate_ticks": [
+                8984,
+                8984
+              ],
+              "predecessor_native_seconds": [
+                15.632859453,
+                15.668911478
+              ],
+              "predecessor_ticks": [
+                3300,
+                3300
+              ]
+            },
+            "full": {
+              "candidate_native_seconds": [
+                19.0692691,
+                18.941025469
+              ],
+              "candidate_over_predecessor_elapsed": 1.1852073872341287,
+              "candidate_over_predecessor_p99": 0.4907076916722265,
+              "candidate_ticks": [
+                49152,
+                49152
+              ],
+              "predecessor_native_seconds": [
+                16.020875969,
+                16.049709296
+              ],
+              "predecessor_ticks": [
+                49152,
+                49152
+              ]
+            },
+            "full_post_damage": {
+              "candidate_native_seconds": [
+                1.2055396,
+                1.207698722
+              ],
+              "candidate_over_predecessor_elapsed": 0.7920256499203331,
+              "candidate_over_predecessor_p99": 0.6732332903611485,
+              "candidate_ticks": [
+                16385,
+                16385
+              ],
+              "predecessor_native_seconds": [
+                1.515691727,
+                1.531227678
+              ],
+              "predecessor_ticks": [
+                16385,
+                16385
+              ]
+            },
+            "full_post_damage_active": {
+              "candidate_native_seconds": [
+                1.195077873,
+                1.197216669
+              ],
+              "candidate_over_predecessor_elapsed": 0.8605828329977157,
+              "candidate_over_predecessor_p99": 0.7303440219296339,
+              "candidate_ticks": [
+                691,
+                691
+              ],
+              "predecessor_native_seconds": [
+                1.381691723,
+                1.398162174
+              ],
+              "predecessor_ticks": [
+                527,
+                527
+              ]
+            },
+            "matched_post_damage": {
+              "candidate_native_seconds": [
+                1.200069482,
+                1.202252565
+              ],
+              "candidate_over_predecessor_elapsed": 0.8248952735733545,
+              "candidate_over_predecessor_p99": 0.6713178433079418,
+              "candidate_ticks": [
+                8193,
+                8193
+              ],
+              "predecessor_native_seconds": [
+                1.448348042,
+                1.463927157
+              ],
+              "predecessor_ticks": [
+                8193,
+                8193
+              ]
+            },
+            "matched_post_damage_active": {
+              "candidate_native_seconds": [
+                1.195077873,
+                1.197216669
+              ],
+              "candidate_over_predecessor_elapsed": 0.8605828329977157,
+              "candidate_over_predecessor_p99": 0.7303440219296339,
+              "candidate_ticks": [
+                691,
+                691
+              ],
+              "predecessor_native_seconds": [
+                1.381691723,
+                1.398162174
+              ],
+              "predecessor_ticks": [
+                527,
+                527
+              ]
+            },
+            "pre_damage": {
+              "candidate_native_seconds": [
+                17.8637295,
+                17.733326747
+              ],
+              "candidate_over_predecessor_elapsed": 1.226483808720364,
+              "candidate_over_predecessor_p99": 0.48477250670318817,
+              "candidate_ticks": [
+                32767,
+                32767
+              ],
+              "predecessor_native_seconds": [
+                14.505184242,
+                14.518481618
+              ],
+              "predecessor_ticks": [
+                32767,
+                32767
+              ]
+            },
+            "pre_damage_active": {
+              "candidate_native_seconds": [
+                17.847321232,
+                17.716847658
+              ],
+              "candidate_over_predecessor_elapsed": 1.2469066804873308,
+              "candidate_over_predecessor_p99": 0.46119312265125406,
+              "candidate_ticks": [
+                8293,
+                8293
+              ],
+              "predecessor_native_seconds": [
+                14.25116773,
+                14.270749304
+              ],
+              "predecessor_ticks": [
+                2773,
+                2773
+              ]
+            },
+            "rest": {
+              "candidate_native_seconds": [
+                0.026869995,
+                0.026961142
+              ],
+              "candidate_over_predecessor_elapsed": 0.07001838365828388,
+              "candidate_over_predecessor_p99": 0.06721229201250821,
+              "candidate_ticks": [
+                40168,
+                40168
+              ],
+              "predecessor_native_seconds": [
+                0.388016516,
+                0.380797818
+              ],
+              "predecessor_ticks": [
+                45852,
+                45852
+              ]
+            },
+            "verified_quiet_pre_cut": {
+              "candidate_native_seconds": [
+                0.000174822,
+                0.000168302
+              ],
+              "candidate_over_predecessor_elapsed": 0.08220598502043865,
+              "candidate_over_predecessor_p99": 0.08965383119408792,
+              "candidate_ticks": [
+                256,
+                256
+              ],
+              "predecessor_native_seconds": [
+                0.002086386,
+                0.002087568
+              ],
+              "predecessor_ticks": [
+                256,
+                256
+              ]
+            }
+          },
+          "workers": 4
+        }
+      ],
+      "same_authored_recipe_and_requested_windows_verified": true,
+      "same_source_timing_witness_and_worker_semantics_exact": true
+    },
+    "evidence": [
+      {
+        "artifact_id": 15980530521,
+        "run_attempt": 1,
+        "run_id": 47628568126,
+        "sha256": "708e64e6d91aa29bd85d28e15fb8e10a5e15987bae0c06d39e5b20133fad4e67",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15980530521"
+      },
+      {
+        "artifact_id": 15978634463,
+        "run_attempt": 1,
+        "run_id": 47628568126,
+        "sha256": "5c3ae533992a51e450c63a5d46d7bf360ea2e505e80a28676a0fc17dc82ce549",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15978634463"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/prospective-predecessor-performance-r2.json",
+        "sha256": "2f80df77cd468962065b1d7603fa00be9ae6078e73d6b04abf41025021c3ed77"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/final-r2/original-costs.json",
+        "review_commit": "8f8c680882663d67671fb85946b1a2eea706e433",
+        "sha256": "a98334e2c3507d9abb78ec433eb21c822d072e772469d89215321d18ce7fcbf9"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/final-r2/original-cost-population.json",
+        "review_commit": "8f8c680882663d67671fb85946b1a2eea706e433",
+        "sha256": "d41e4bb593955dcb015e18febafef63a18bc15e54a2547a6f746005da37ca24d"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/final-r2/predecessor-recovery.json",
+        "review_commit": "8f8c680882663d67671fb85946b1a2eea706e433",
+        "sha256": "20240b749fd5c1c3e07fb7fe51a0d90fc2167581b25269345097189dd96980eb"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/final-r2/predecessor-activity-costs.json",
+        "review_commit": "8f8c680882663d67671fb85946b1a2eea706e433",
+        "sha256": "492ff81bee2e722c465dffd5df3499a038d603867661404b11f59375e9fccbde"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/final-r2/15980530521.metadata.json",
+        "review_commit": "8f8c680882663d67671fb85946b1a2eea706e433",
+        "sha256": "e119696ef3a8360c29168b5d32faa4bfdb179585b79b3a3396d81b9904d8af10"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/final-r2/15978634463.metadata.json",
+        "review_commit": "8f8c680882663d67671fb85946b1a2eea706e433",
+        "sha256": "543cb815d730ecbf1023db74da28f1be0f1cba0b8e6775a9ebb5018df3c44489"
+      }
+    ],
+    "executed_source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+    "id": "prospective-predecessor-performance-contract",
+    "independent_complete_input_review": true,
+    "reason": "Authorized prospective performance joins the complete original population and preserved tick-8192 refusals with 12 complete delayed predecessor processes, four literal 256-update quiet witnesses, exact worker/witness semantics and all ten cost phases. Adverse growth/full costs remain visible. Fixed tick32768 timing is not scientific protocol B; independent A/B science remains mandatory.",
+    "status": "passed"
+  }
+]

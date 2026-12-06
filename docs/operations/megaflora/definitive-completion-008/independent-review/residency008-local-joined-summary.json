@@ -1,0 +1,14 @@
+{
+  "schema": "cybersand.megaflora008.local-joined-thread-observation.v1",
+  "status": "passed",
+  "native_implementation_linked": false,
+  "observations": 4096,
+  "threads_created_and_joined_per_observation": 4,
+  "initial_multiple_thread_observations": 52,
+  "all_final_stable_single_thread": true,
+  "maximum_stable_elapsed_ns": 5189977,
+  "raw_sha256": "11fa11e5e6e2bccc0783ca58b4ce2587b34e28daacc53b687255f675b38e226d",
+  "raw_bytes": 1272171,
+  "original_immediate_failure_erased": false,
+  "hosted_qualification_claimed": false
+}

@@ -1,0 +1,20 @@
+{
+  "id": 15980182922,
+  "node_id": "MDg6QXJ0aWZhY3QxNTk4MDE4MjkyMg==",
+  "name": "material-closure-004-extended-2-7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11-47628568126-1",
+  "size_in_bytes": 4730682,
+  "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15980182922",
+  "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15980182922/zip",
+  "expired": false,
+  "digest": "sha256:2c700325b2e6e0cf6e2c7edc48d1fef5d754a71987794880c3f176f3dbf27f4e",
+  "created_at": "2026-12-06T09:18:05Z",
+  "updated_at": "2026-12-06T09:18:05Z",
+  "expires_at": "2027-03-06T08:34:14Z",
+  "workflow_run": {
+    "id": 47628568126,
+    "repository_id": 1350077435,
+    "head_repository_id": 1350077435,
+    "head_branch": "integration/megaflora-definitive-completion-008",
+    "head_sha": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "cybersand.megaflora008.engineering-request.v1",
+  "repository": "techrote/cybersand",
+  "source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+  "run_id": 47628568126,
+  "attempt": 1,
+  "branch": "integration/megaflora-definitive-completion-008",
+  "workflow": ".github/workflows/megaflora-008-qualification.yml",
+  "required_jobs": {
+    "source": "Integrated botanical and retained material invariants",
+    "exact-optimizations": "Exact botanical trajectories, worker parity and sanitizers",
+    "windows-native": "MSVC native botanical and material regressions",
+    "windows-build": "Pinned Windows native cross-build",
+    "linux": "Native parity, sanitizers and Linux current-scene audition",
+    "windows-app": "Windows source-bound botanical application qualification",
+    "linux-legacy-app": "Linux original botanical landscape qualification",
+    "windows-legacy-app": "Windows original botanical landscape qualification"
+  },
+  "performance_job": "Registered baseline and candidate material performance",
+  "artifacts": {
+    "build": {
+      "name": "megaflora-performance-001-windows-build-7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11-47628568126-1"
+    },
+    "native": {
+      "name": "megaflora-performance-001-native-comparison-7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11-47628568126-1"
+    },
+    "application": {
+      "name": "megaflora-performance-001-windows-application-7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11-47628568126-1"
+    },
+    "legacy": {
+      "name": "megaflora-performance-001-windows-legacy-botanical-7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11-47628568126-1"
+    },
+    "performance": {
+      "name": "megaflora-performance-001-performance-7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11-47628568126-1",
+      "optional": true
+    }
+  }
+}

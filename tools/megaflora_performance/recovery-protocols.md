@@ -132,3 +132,64 @@ one/two-worker registration; `candidate_absolute_600_second_feasibility` reports
 whether every requested candidate process completed within the original bound.
 A complete developmental subset is not a complete required worker population,
 and neither field changes an original censored control into a historical pass.
+
+### Explicit 008 supplement for the complete original worker population
+
+Independent recovery of run `47229042816`, artifact `15792338455`, established
+that its original 600-second control windows were censored at **all four**
+registered worker counts: 1, 2, 4 and 6. All eight candidate windows completed
+within 600 native seconds. The closure-004 supplement above covers only 1/2
+workers and therefore cannot establish the missing 4/6-worker comparisons.
+
+`--population full-original-008` selects a distinct, source-bound adapter,
+`native/bench/megaflora_extended_controls_008.cpp`, with the explicit registered
+worker population `[1, 2, 4, 6]`. The original scale executable, closure-004
+adapter and default one/two-worker registration remain unchanged. Both source
+roles execute the identical original recipe and full 32,768-update horizon;
+the original candidate feasibility limit remains 600 native seconds. The
+3,600-second allowance supplies separately identified complete control
+observations and does not turn a historical censored result into a pass.
+
+```sh
+python3 tools/megaflora_performance/extended_controls.py \
+  --candidate-ref FULL_COMMIT --apparatus-ref COMMITTED_OBSERVER \
+  --population full-original-008 --workers 1 2 4 6 \
+  --output build/extended-controls-008 --compiler g++ --blocks 1
+```
+
+One worker group may be executed per hosted job. Each shard explicitly retains
+the complete required population, while `required_worker_population_complete`
+remains false until all four groups are present together. A cumulative admission
+join must authenticate the same candidate, control and apparatus inputs across
+all shards and require each group, full semantic work parity and the unchanged
+600-second candidate feasibility bound. The separate 008 registration, native
+contract and summary use the `cybersand.megaflora-008` namespace. Historical
+FAIL and the need for an explicit prospective admission disposition remain.
+## 008 delayed predecessor cost supplement
+
+`predecessor_recovery_008.py` compares the actual original `19f98ffbfe9d7c3d4678943a64269ac4a0f7d31d`
+predecessor with an immutable candidate. This is a separately registered delayed
+fixed-time experiment, **not scientific protocol B**. The historical candidate
+refusal at tick 8192 remains FAIL. The existing complete 49,152-update delayed
+experiment remains intact, with the cut before tick 32,768 and the original
+600-native-second deadline for both roles. The reducer additionally reports
+exactly 8,193 post-damage updates, ticks 32,768 through 40,960 inclusive.
+
+For workers 1 and 4, the timing arm uses each source's unchanged original scale
+loop in ABBA order. A separate observation arm must reproduce that source's
+entire semantic work ledger, census and final state. It verifies all 2,097,152
+stored tuples after each of the preceding 256 zero-work updates and retains
+literal identical quiet-start/pre-cut snapshots. No fixed timestamp is accepted
+as proof of maturity. Observer-bearing durations are excluded from the reported
+cost comparison. The seed recipe and cut rectangle are identical across roles;
+the predecessor and candidate have different biological laws and tissue counts,
+which remain visible. Cross-lineage state equality and a pure optimisation gain
+are not claimed. This advisory comparison creates no replacement performance
+threshold and does not automatically adjudicate a historical requirement.
+
+```sh
+python3 tools/megaflora_performance/predecessor_recovery_008.py \
+  --candidate-ref SOURCE --apparatus-ref APPARATUS --workers 1 4 --output EVIDENCE
+python3 tools/megaflora_performance/predecessor_recovery_008_review.py \
+  --report EVIDENCE/report.json --apparatus-ref APPARATUS --output REVIEW.json
+```

@@ -1,0 +1,20 @@
+{
+  "id": 15982137237,
+  "node_id": "MDg6QXJ0aWZhY3QxNTk4MjEzNzIzNw==",
+  "name": "megaflora-performance-001-matched-botanical-forest-2048x1024-7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11-47628568126-1",
+  "size_in_bytes": 13165362,
+  "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15982137237",
+  "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15982137237/zip",
+  "expired": false,
+  "digest": "sha256:e876242569daeb7afe71563fcc0c99ba3aee55c72ce21bd75e60c6acac81ec43",
+  "created_at": "2026-12-06T10:08:03Z",
+  "updated_at": "2026-12-06T10:08:03Z",
+  "expires_at": "2027-03-06T08:34:14Z",
+  "workflow_run": {
+    "id": 47628568126,
+    "repository_id": 1350077435,
+    "head_repository_id": 1350077435,
+    "head_branch": "integration/megaflora-definitive-completion-008",
+    "head_sha": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11"
+  }
+}

@@ -1,0 +1,44 @@
+name: MEGAFLORA-008 immutable engineering archive byte review
+'on':
+  push:
+    branches: [integration/megaflora-definitive-completion-008]
+    paths:
+      - .github/workflows/megaflora-008-archive-review.yml
+      - .github/qualification/megaflora_archive_review_008.py
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: megaflora-008-archive-review-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  review:
+    name: Inspect every original engineering byte without application execution
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        env:
+          GIT_LFS_SKIP_SMUDGE: '1'
+        with:
+          ref: 7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          path: apparatus
+          sparse-checkout: .github/qualification
+      - name: Read exact outer and inner archives, every payload member and complete source inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 apparatus/.github/qualification/megaflora_archive_review_008.py --checkout . --output review --temporary "$RUNNER_TEMP"
+      - name: Retain bounded raw source/runtime evidence and complete byte review
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: megaflora-008-engineering-byte-review-${{ github.sha }}-${{ github.run_attempt }}
+          path: review/
+          if-no-files-found: error
+          retention-days: 90

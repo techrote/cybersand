@@ -1,0 +1,1760 @@
+{
+  "apparatus_ref": "023fd847a904a1e05d549acd3de6c7178445145a",
+  "biological_lineage_established": false,
+  "candidate_source": "023fd847a904a1e05d549acd3de6c7178445145a",
+  "comparisons": [
+    {
+      "all_site_transitions_equal": true,
+      "complete_work_rows": 16384,
+      "kind": "source",
+      "left": [
+        "fixed-time-disturbance",
+        "control",
+        1
+      ],
+      "literal_pairs": [
+        {
+          "bytes": 12582950,
+          "name": "immediately-after-cut.cells",
+          "sha256": "8162600525fd7c08bd8ec913b15394423d1bb3620fede98b4227bd3b4eac4ad6"
+        },
+        {
+          "bytes": 12815626,
+          "name": "immediately-after-cut.cyps",
+          "sha256": "6073039794242b3d63788271006b4cb183f55c79a81051d91b98cb20847d4a48"
+        },
+        {
+          "bytes": 12582950,
+          "name": "pre-cut.cells",
+          "sha256": "8cbc24dc4c52aeca58e2eeb3819e3fb202b100cd1e1be52ef873f6c8f9adf4e4"
+        },
+        {
+          "bytes": 12815626,
+          "name": "pre-cut.cyps",
+          "sha256": "8e8e575da0340e54b0c5ab4a66f77ca39549d68e4a80bcbb26ec3f14415d291f"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-16384.cells",
+          "sha256": "5c827f951d7c3b8d2c5001bd564d2c0c5d99480c2d218fb9c82d5673a90f65a5"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-16384.cyps",
+          "sha256": "dfaaa11940a34c8f0c561d1cf1b06c6f2c42a03b1f7495252a284fe6b9a2bf21"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8191.cells",
+          "sha256": "8cbc24dc4c52aeca58e2eeb3819e3fb202b100cd1e1be52ef873f6c8f9adf4e4"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8191.cyps",
+          "sha256": "8e8e575da0340e54b0c5ab4a66f77ca39549d68e4a80bcbb26ec3f14415d291f"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8192.cells",
+          "sha256": "00bf0bcf525080da2c6b05f37d53733d61c6a0e096371d5db11f3b524110a33a"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8192.cyps",
+          "sha256": "eaf17c75966e81e964bee0c235f09d642629ecb384ead6a1215861a7f2da5bd9"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8293.cells",
+          "sha256": "e576a6b755974353d58f3b6f1b3551850d54235e351a59b91f9c0e0a772f8340"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8293.cyps",
+          "sha256": "738a07262c720e29cdd27574ddd0dbcbc947913aefbe44222d669a82b19ef848"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8294.cells",
+          "sha256": "1e87283c58840090567596933e46251bfe6c020316b13250609ddbbe2014137f"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8294.cyps",
+          "sha256": "732e5a0b66887094f6a64e0227d59421f1c3c2e17777ab5c7aaf39cae4d005b7"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8549.cells",
+          "sha256": "4697c9fb89c8445a1e0f2c47315d868404e8bf68d76ec1d04ef3e1f653e1be0d"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8549.cyps",
+          "sha256": "63b2f25bd7689ce037cac830af23cae236338a0493e0a28eeedc090d1a142d28"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8550.cells",
+          "sha256": "261e13d1823e875cc9480b6821a4bba4ef002013f39c203b29833a409c48db26"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8550.cyps",
+          "sha256": "fa2d69ea6e8dda39a87361561e0e0add3cb107c182d983c46f29376ff08bea9f"
+        }
+      ],
+      "right": [
+        "fixed-time-disturbance",
+        "candidate",
+        1
+      ]
+    },
+    {
+      "all_site_transitions_equal": true,
+      "complete_work_rows": 16384,
+      "kind": "source",
+      "left": [
+        "fixed-time-disturbance",
+        "control",
+        4
+      ],
+      "literal_pairs": [
+        {
+          "bytes": 12582950,
+          "name": "immediately-after-cut.cells",
+          "sha256": "8162600525fd7c08bd8ec913b15394423d1bb3620fede98b4227bd3b4eac4ad6"
+        },
+        {
+          "bytes": 12815626,
+          "name": "immediately-after-cut.cyps",
+          "sha256": "6073039794242b3d63788271006b4cb183f55c79a81051d91b98cb20847d4a48"
+        },
+        {
+          "bytes": 12582950,
+          "name": "pre-cut.cells",
+          "sha256": "8cbc24dc4c52aeca58e2eeb3819e3fb202b100cd1e1be52ef873f6c8f9adf4e4"
+        },
+        {
+          "bytes": 12815626,
+          "name": "pre-cut.cyps",
+          "sha256": "8e8e575da0340e54b0c5ab4a66f77ca39549d68e4a80bcbb26ec3f14415d291f"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-16384.cells",
+          "sha256": "5c827f951d7c3b8d2c5001bd564d2c0c5d99480c2d218fb9c82d5673a90f65a5"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-16384.cyps",
+          "sha256": "dfaaa11940a34c8f0c561d1cf1b06c6f2c42a03b1f7495252a284fe6b9a2bf21"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8191.cells",
+          "sha256": "8cbc24dc4c52aeca58e2eeb3819e3fb202b100cd1e1be52ef873f6c8f9adf4e4"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8191.cyps",
+          "sha256": "8e8e575da0340e54b0c5ab4a66f77ca39549d68e4a80bcbb26ec3f14415d291f"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8192.cells",
+          "sha256": "00bf0bcf525080da2c6b05f37d53733d61c6a0e096371d5db11f3b524110a33a"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8192.cyps",
+          "sha256": "eaf17c75966e81e964bee0c235f09d642629ecb384ead6a1215861a7f2da5bd9"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8293.cells",
+          "sha256": "e576a6b755974353d58f3b6f1b3551850d54235e351a59b91f9c0e0a772f8340"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8293.cyps",
+          "sha256": "738a07262c720e29cdd27574ddd0dbcbc947913aefbe44222d669a82b19ef848"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8294.cells",
+          "sha256": "1e87283c58840090567596933e46251bfe6c020316b13250609ddbbe2014137f"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8294.cyps",
+          "sha256": "732e5a0b66887094f6a64e0227d59421f1c3c2e17777ab5c7aaf39cae4d005b7"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8549.cells",
+          "sha256": "4697c9fb89c8445a1e0f2c47315d868404e8bf68d76ec1d04ef3e1f653e1be0d"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8549.cyps",
+          "sha256": "63b2f25bd7689ce037cac830af23cae236338a0493e0a28eeedc090d1a142d28"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8550.cells",
+          "sha256": "261e13d1823e875cc9480b6821a4bba4ef002013f39c203b29833a409c48db26"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8550.cyps",
+          "sha256": "fa2d69ea6e8dda39a87361561e0e0add3cb107c182d983c46f29376ff08bea9f"
+        }
+      ],
+      "right": [
+        "fixed-time-disturbance",
+        "candidate",
+        4
+      ]
+    },
+    {
+      "all_site_transitions_equal": true,
+      "complete_work_rows": 16384,
+      "kind": "workers",
+      "left": [
+        "fixed-time-disturbance",
+        "control",
+        1
+      ],
+      "literal_pairs": [
+        {
+          "bytes": 12582950,
+          "name": "immediately-after-cut.cells",
+          "sha256": "8162600525fd7c08bd8ec913b15394423d1bb3620fede98b4227bd3b4eac4ad6"
+        },
+        {
+          "bytes": 12815626,
+          "name": "immediately-after-cut.cyps",
+          "sha256": "6073039794242b3d63788271006b4cb183f55c79a81051d91b98cb20847d4a48"
+        },
+        {
+          "bytes": 12582950,
+          "name": "pre-cut.cells",
+          "sha256": "8cbc24dc4c52aeca58e2eeb3819e3fb202b100cd1e1be52ef873f6c8f9adf4e4"
+        },
+        {
+          "bytes": 12815626,
+          "name": "pre-cut.cyps",
+          "sha256": "8e8e575da0340e54b0c5ab4a66f77ca39549d68e4a80bcbb26ec3f14415d291f"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-16384.cells",
+          "sha256": "5c827f951d7c3b8d2c5001bd564d2c0c5d99480c2d218fb9c82d5673a90f65a5"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-16384.cyps",
+          "sha256": "dfaaa11940a34c8f0c561d1cf1b06c6f2c42a03b1f7495252a284fe6b9a2bf21"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8191.cells",
+          "sha256": "8cbc24dc4c52aeca58e2eeb3819e3fb202b100cd1e1be52ef873f6c8f9adf4e4"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8191.cyps",
+          "sha256": "8e8e575da0340e54b0c5ab4a66f77ca39549d68e4a80bcbb26ec3f14415d291f"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8192.cells",
+          "sha256": "00bf0bcf525080da2c6b05f37d53733d61c6a0e096371d5db11f3b524110a33a"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8192.cyps",
+          "sha256": "eaf17c75966e81e964bee0c235f09d642629ecb384ead6a1215861a7f2da5bd9"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8293.cells",
+          "sha256": "e576a6b755974353d58f3b6f1b3551850d54235e351a59b91f9c0e0a772f8340"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8293.cyps",
+          "sha256": "738a07262c720e29cdd27574ddd0dbcbc947913aefbe44222d669a82b19ef848"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8294.cells",
+          "sha256": "1e87283c58840090567596933e46251bfe6c020316b13250609ddbbe2014137f"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8294.cyps",
+          "sha256": "732e5a0b66887094f6a64e0227d59421f1c3c2e17777ab5c7aaf39cae4d005b7"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8549.cells",
+          "sha256": "4697c9fb89c8445a1e0f2c47315d868404e8bf68d76ec1d04ef3e1f653e1be0d"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8549.cyps",
+          "sha256": "63b2f25bd7689ce037cac830af23cae236338a0493e0a28eeedc090d1a142d28"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8550.cells",
+          "sha256": "261e13d1823e875cc9480b6821a4bba4ef002013f39c203b29833a409c48db26"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8550.cyps",
+          "sha256": "fa2d69ea6e8dda39a87361561e0e0add3cb107c182d983c46f29376ff08bea9f"
+        }
+      ],
+      "right": [
+        "fixed-time-disturbance",
+        "control",
+        4
+      ]
+    },
+    {
+      "all_site_transitions_equal": true,
+      "complete_work_rows": 16384,
+      "kind": "workers",
+      "left": [
+        "fixed-time-disturbance",
+        "candidate",
+        1
+      ],
+      "literal_pairs": [
+        {
+          "bytes": 12582950,
+          "name": "immediately-after-cut.cells",
+          "sha256": "8162600525fd7c08bd8ec913b15394423d1bb3620fede98b4227bd3b4eac4ad6"
+        },
+        {
+          "bytes": 12815626,
+          "name": "immediately-after-cut.cyps",
+          "sha256": "6073039794242b3d63788271006b4cb183f55c79a81051d91b98cb20847d4a48"
+        },
+        {
+          "bytes": 12582950,
+          "name": "pre-cut.cells",
+          "sha256": "8cbc24dc4c52aeca58e2eeb3819e3fb202b100cd1e1be52ef873f6c8f9adf4e4"
+        },
+        {
+          "bytes": 12815626,
+          "name": "pre-cut.cyps",
+          "sha256": "8e8e575da0340e54b0c5ab4a66f77ca39549d68e4a80bcbb26ec3f14415d291f"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-16384.cells",
+          "sha256": "5c827f951d7c3b8d2c5001bd564d2c0c5d99480c2d218fb9c82d5673a90f65a5"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-16384.cyps",
+          "sha256": "dfaaa11940a34c8f0c561d1cf1b06c6f2c42a03b1f7495252a284fe6b9a2bf21"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8191.cells",
+          "sha256": "8cbc24dc4c52aeca58e2eeb3819e3fb202b100cd1e1be52ef873f6c8f9adf4e4"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8191.cyps",
+          "sha256": "8e8e575da0340e54b0c5ab4a66f77ca39549d68e4a80bcbb26ec3f14415d291f"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8192.cells",
+          "sha256": "00bf0bcf525080da2c6b05f37d53733d61c6a0e096371d5db11f3b524110a33a"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8192.cyps",
+          "sha256": "eaf17c75966e81e964bee0c235f09d642629ecb384ead6a1215861a7f2da5bd9"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8293.cells",
+          "sha256": "e576a6b755974353d58f3b6f1b3551850d54235e351a59b91f9c0e0a772f8340"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8293.cyps",
+          "sha256": "738a07262c720e29cdd27574ddd0dbcbc947913aefbe44222d669a82b19ef848"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8294.cells",
+          "sha256": "1e87283c58840090567596933e46251bfe6c020316b13250609ddbbe2014137f"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8294.cyps",
+          "sha256": "732e5a0b66887094f6a64e0227d59421f1c3c2e17777ab5c7aaf39cae4d005b7"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8549.cells",
+          "sha256": "4697c9fb89c8445a1e0f2c47315d868404e8bf68d76ec1d04ef3e1f653e1be0d"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8549.cyps",
+          "sha256": "63b2f25bd7689ce037cac830af23cae236338a0493e0a28eeedc090d1a142d28"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8550.cells",
+          "sha256": "261e13d1823e875cc9480b6821a4bba4ef002013f39c203b29833a409c48db26"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8550.cyps",
+          "sha256": "fa2d69ea6e8dda39a87361561e0e0add3cb107c182d983c46f29376ff08bea9f"
+        }
+      ],
+      "right": [
+        "fixed-time-disturbance",
+        "candidate",
+        4
+      ]
+    },
+    {
+      "all_site_transitions_equal": true,
+      "complete_work_rows": 16742,
+      "kind": "source",
+      "left": [
+        "matched-post-damage",
+        "control",
+        1
+      ],
+      "literal_pairs": [
+        {
+          "bytes": 12582950,
+          "name": "immediately-after-cut.cells",
+          "sha256": "50bfdb7e1ead26e253203e8248ab2a3c42f71b6e335a0df294cdc06156006d09"
+        },
+        {
+          "bytes": 12815626,
+          "name": "immediately-after-cut.cyps",
+          "sha256": "411ff28f36a3cd4d8955628cc3ad69035a0c453ec2d12996aeea2932fd7ece8b"
+        },
+        {
+          "bytes": 12582950,
+          "name": "pre-cut.cells",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "name": "pre-cut.cyps",
+          "sha256": "78cd325f80c2f85eff1041ff7c427e440c9893d08be7f3af73c6b08484a318b4"
+        },
+        {
+          "bytes": 12582950,
+          "name": "quiet-start.cells",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "name": "quiet-start.cyps",
+          "sha256": "d6cefd69e3404055cefe1c6d5a53e963f33fbde50b1fd0b9e950adcc7cf8c037"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-16384.cells",
+          "sha256": "d3572386e96fa850e3c16256f164b1f080f62cd9d6a897b9a2b9364da27c7f56"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-16384.cyps",
+          "sha256": "ab33396532904a4302dfbda146d7bf54edbfe21d4a5c7f122f927171df8f9a21"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-16742.cells",
+          "sha256": "d3572386e96fa850e3c16256f164b1f080f62cd9d6a897b9a2b9364da27c7f56"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-16742.cyps",
+          "sha256": "6b639d2a94cfaf807a7b7a258083586da81f5e27a4d1f268c3814b874965200a"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8191.cells",
+          "sha256": "8cbc24dc4c52aeca58e2eeb3819e3fb202b100cd1e1be52ef873f6c8f9adf4e4"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8191.cyps",
+          "sha256": "8e8e575da0340e54b0c5ab4a66f77ca39549d68e4a80bcbb26ec3f14415d291f"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8192.cells",
+          "sha256": "eaa6e738ac577a943ae66abb959c7756dab91ec25efb17e01c91638378557817"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8192.cyps",
+          "sha256": "60c0b34405154bd1f8a4e736701f9b24541fccb8d5ad6a45811f15e0c6f1907a"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8293.cells",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8293.cyps",
+          "sha256": "8819e894752df5bee5cc58d9ec8b27b2d3ad0a50daeab7ab9bbec4e633d14013"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8294.cells",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8294.cyps",
+          "sha256": "d6cefd69e3404055cefe1c6d5a53e963f33fbde50b1fd0b9e950adcc7cf8c037"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8549.cells",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8549.cyps",
+          "sha256": "78cd325f80c2f85eff1041ff7c427e440c9893d08be7f3af73c6b08484a318b4"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8550.cells",
+          "sha256": "bede5cc77bbf2915ac9376a9602afa357864fc83679acd59430f316f17a5fa15"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8550.cyps",
+          "sha256": "57ecbd7d78c9df05a7cfe450de9c5e81c1399b0fb605c3f8829a7caeabc3160d"
+        }
+      ],
+      "right": [
+        "matched-post-damage",
+        "candidate",
+        1
+      ]
+    },
+    {
+      "all_site_transitions_equal": true,
+      "complete_work_rows": 16742,
+      "kind": "source",
+      "left": [
+        "matched-post-damage",
+        "control",
+        4
+      ],
+      "literal_pairs": [
+        {
+          "bytes": 12582950,
+          "name": "immediately-after-cut.cells",
+          "sha256": "50bfdb7e1ead26e253203e8248ab2a3c42f71b6e335a0df294cdc06156006d09"
+        },
+        {
+          "bytes": 12815626,
+          "name": "immediately-after-cut.cyps",
+          "sha256": "411ff28f36a3cd4d8955628cc3ad69035a0c453ec2d12996aeea2932fd7ece8b"
+        },
+        {
+          "bytes": 12582950,
+          "name": "pre-cut.cells",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "name": "pre-cut.cyps",
+          "sha256": "78cd325f80c2f85eff1041ff7c427e440c9893d08be7f3af73c6b08484a318b4"
+        },
+        {
+          "bytes": 12582950,
+          "name": "quiet-start.cells",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "name": "quiet-start.cyps",
+          "sha256": "d6cefd69e3404055cefe1c6d5a53e963f33fbde50b1fd0b9e950adcc7cf8c037"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-16384.cells",
+          "sha256": "d3572386e96fa850e3c16256f164b1f080f62cd9d6a897b9a2b9364da27c7f56"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-16384.cyps",
+          "sha256": "ab33396532904a4302dfbda146d7bf54edbfe21d4a5c7f122f927171df8f9a21"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-16742.cells",
+          "sha256": "d3572386e96fa850e3c16256f164b1f080f62cd9d6a897b9a2b9364da27c7f56"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-16742.cyps",
+          "sha256": "6b639d2a94cfaf807a7b7a258083586da81f5e27a4d1f268c3814b874965200a"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8191.cells",
+          "sha256": "8cbc24dc4c52aeca58e2eeb3819e3fb202b100cd1e1be52ef873f6c8f9adf4e4"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8191.cyps",
+          "sha256": "8e8e575da0340e54b0c5ab4a66f77ca39549d68e4a80bcbb26ec3f14415d291f"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8192.cells",
+          "sha256": "eaa6e738ac577a943ae66abb959c7756dab91ec25efb17e01c91638378557817"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8192.cyps",
+          "sha256": "60c0b34405154bd1f8a4e736701f9b24541fccb8d5ad6a45811f15e0c6f1907a"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8293.cells",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8293.cyps",
+          "sha256": "8819e894752df5bee5cc58d9ec8b27b2d3ad0a50daeab7ab9bbec4e633d14013"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8294.cells",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8294.cyps",
+          "sha256": "d6cefd69e3404055cefe1c6d5a53e963f33fbde50b1fd0b9e950adcc7cf8c037"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8549.cells",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8549.cyps",
+          "sha256": "78cd325f80c2f85eff1041ff7c427e440c9893d08be7f3af73c6b08484a318b4"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8550.cells",
+          "sha256": "bede5cc77bbf2915ac9376a9602afa357864fc83679acd59430f316f17a5fa15"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8550.cyps",
+          "sha256": "57ecbd7d78c9df05a7cfe450de9c5e81c1399b0fb605c3f8829a7caeabc3160d"
+        }
+      ],
+      "right": [
+        "matched-post-damage",
+        "candidate",
+        4
+      ]
+    },
+    {
+      "all_site_transitions_equal": true,
+      "complete_work_rows": 16742,
+      "kind": "workers",
+      "left": [
+        "matched-post-damage",
+        "control",
+        1
+      ],
+      "literal_pairs": [
+        {
+          "bytes": 12582950,
+          "name": "immediately-after-cut.cells",
+          "sha256": "50bfdb7e1ead26e253203e8248ab2a3c42f71b6e335a0df294cdc06156006d09"
+        },
+        {
+          "bytes": 12815626,
+          "name": "immediately-after-cut.cyps",
+          "sha256": "411ff28f36a3cd4d8955628cc3ad69035a0c453ec2d12996aeea2932fd7ece8b"
+        },
+        {
+          "bytes": 12582950,
+          "name": "pre-cut.cells",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "name": "pre-cut.cyps",
+          "sha256": "78cd325f80c2f85eff1041ff7c427e440c9893d08be7f3af73c6b08484a318b4"
+        },
+        {
+          "bytes": 12582950,
+          "name": "quiet-start.cells",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "name": "quiet-start.cyps",
+          "sha256": "d6cefd69e3404055cefe1c6d5a53e963f33fbde50b1fd0b9e950adcc7cf8c037"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-16384.cells",
+          "sha256": "d3572386e96fa850e3c16256f164b1f080f62cd9d6a897b9a2b9364da27c7f56"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-16384.cyps",
+          "sha256": "ab33396532904a4302dfbda146d7bf54edbfe21d4a5c7f122f927171df8f9a21"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-16742.cells",
+          "sha256": "d3572386e96fa850e3c16256f164b1f080f62cd9d6a897b9a2b9364da27c7f56"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-16742.cyps",
+          "sha256": "6b639d2a94cfaf807a7b7a258083586da81f5e27a4d1f268c3814b874965200a"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8191.cells",
+          "sha256": "8cbc24dc4c52aeca58e2eeb3819e3fb202b100cd1e1be52ef873f6c8f9adf4e4"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8191.cyps",
+          "sha256": "8e8e575da0340e54b0c5ab4a66f77ca39549d68e4a80bcbb26ec3f14415d291f"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8192.cells",
+          "sha256": "eaa6e738ac577a943ae66abb959c7756dab91ec25efb17e01c91638378557817"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8192.cyps",
+          "sha256": "60c0b34405154bd1f8a4e736701f9b24541fccb8d5ad6a45811f15e0c6f1907a"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8293.cells",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8293.cyps",
+          "sha256": "8819e894752df5bee5cc58d9ec8b27b2d3ad0a50daeab7ab9bbec4e633d14013"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8294.cells",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8294.cyps",
+          "sha256": "d6cefd69e3404055cefe1c6d5a53e963f33fbde50b1fd0b9e950adcc7cf8c037"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8549.cells",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8549.cyps",
+          "sha256": "78cd325f80c2f85eff1041ff7c427e440c9893d08be7f3af73c6b08484a318b4"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8550.cells",
+          "sha256": "bede5cc77bbf2915ac9376a9602afa357864fc83679acd59430f316f17a5fa15"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8550.cyps",
+          "sha256": "57ecbd7d78c9df05a7cfe450de9c5e81c1399b0fb605c3f8829a7caeabc3160d"
+        }
+      ],
+      "right": [
+        "matched-post-damage",
+        "control",
+        4
+      ]
+    },
+    {
+      "all_site_transitions_equal": true,
+      "complete_work_rows": 16742,
+      "kind": "workers",
+      "left": [
+        "matched-post-damage",
+        "candidate",
+        1
+      ],
+      "literal_pairs": [
+        {
+          "bytes": 12582950,
+          "name": "immediately-after-cut.cells",
+          "sha256": "50bfdb7e1ead26e253203e8248ab2a3c42f71b6e335a0df294cdc06156006d09"
+        },
+        {
+          "bytes": 12815626,
+          "name": "immediately-after-cut.cyps",
+          "sha256": "411ff28f36a3cd4d8955628cc3ad69035a0c453ec2d12996aeea2932fd7ece8b"
+        },
+        {
+          "bytes": 12582950,
+          "name": "pre-cut.cells",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "name": "pre-cut.cyps",
+          "sha256": "78cd325f80c2f85eff1041ff7c427e440c9893d08be7f3af73c6b08484a318b4"
+        },
+        {
+          "bytes": 12582950,
+          "name": "quiet-start.cells",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "name": "quiet-start.cyps",
+          "sha256": "d6cefd69e3404055cefe1c6d5a53e963f33fbde50b1fd0b9e950adcc7cf8c037"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-16384.cells",
+          "sha256": "d3572386e96fa850e3c16256f164b1f080f62cd9d6a897b9a2b9364da27c7f56"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-16384.cyps",
+          "sha256": "ab33396532904a4302dfbda146d7bf54edbfe21d4a5c7f122f927171df8f9a21"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-16742.cells",
+          "sha256": "d3572386e96fa850e3c16256f164b1f080f62cd9d6a897b9a2b9364da27c7f56"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-16742.cyps",
+          "sha256": "6b639d2a94cfaf807a7b7a258083586da81f5e27a4d1f268c3814b874965200a"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8191.cells",
+          "sha256": "8cbc24dc4c52aeca58e2eeb3819e3fb202b100cd1e1be52ef873f6c8f9adf4e4"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8191.cyps",
+          "sha256": "8e8e575da0340e54b0c5ab4a66f77ca39549d68e4a80bcbb26ec3f14415d291f"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8192.cells",
+          "sha256": "eaa6e738ac577a943ae66abb959c7756dab91ec25efb17e01c91638378557817"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8192.cyps",
+          "sha256": "60c0b34405154bd1f8a4e736701f9b24541fccb8d5ad6a45811f15e0c6f1907a"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8293.cells",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8293.cyps",
+          "sha256": "8819e894752df5bee5cc58d9ec8b27b2d3ad0a50daeab7ab9bbec4e633d14013"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8294.cells",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8294.cyps",
+          "sha256": "d6cefd69e3404055cefe1c6d5a53e963f33fbde50b1fd0b9e950adcc7cf8c037"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8549.cells",
+          "sha256": "e331d62bce3f5cc49273b00af6c938661d5fd83e5bd4c4916d6842e4073d1e10"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8549.cyps",
+          "sha256": "78cd325f80c2f85eff1041ff7c427e440c9893d08be7f3af73c6b08484a318b4"
+        },
+        {
+          "bytes": 12582950,
+          "name": "tick-8550.cells",
+          "sha256": "bede5cc77bbf2915ac9376a9602afa357864fc83679acd59430f316f17a5fa15"
+        },
+        {
+          "bytes": 12815626,
+          "name": "tick-8550.cyps",
+          "sha256": "57ecbd7d78c9df05a7cfe450de9c5e81c1399b0fb605c3f8829a7caeabc3160d"
+        }
+      ],
+      "right": [
+        "matched-post-damage",
+        "candidate",
+        4
+      ]
+    }
+  ],
+  "control_source": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+  "hardware": {
+    "affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+    "logical_cpus": 4,
+    "machine": "x86_64",
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39"
+  },
+  "historical_refusals": 4,
+  "literal_pairs": 160,
+  "observer_processes": 8,
+  "original_requirement_changed": false,
+  "original_requirement_outcomes": {
+    "botanical-original-costs": "FAIL",
+    "original-early-cut-rest-precondition": "FAIL"
+  },
+  "owner_adjudication_required": false,
+  "paid_repair_scope": "Native finite-resource laws unchanged; positional events are not reconciled kernel birth/debit events",
+  "physical_owner_acceptance": false,
+  "prospective_supersession_authorized": true,
+  "report_sha256": "a5d9e0cfe7325c7ee335d0fac9e8eab10dd4c5e87673a9c88c44489e13d3de11",
+  "required_worker_population_complete": true,
+  "results": [
+    {
+      "complete_site_ledger_rows": 8193,
+      "completed_ticks": 16384,
+      "cut_before_tick": 8192,
+      "endpoint_morphology": {
+        "erased_sites_with_parent_chain_to_anchor": 2006,
+        "flora_cells": 58246,
+        "new_flora_positions_outside_pre_cut_geometry": 631,
+        "original_flora_positions_unoccupied_at_endpoint": 73096,
+        "parent_chain_cycle_cells": 0,
+        "parent_chain_missing_cells": 0,
+        "parent_chain_to_anchor_cells": 58246,
+        "positional_persistence_is_not_continuous_survival": true,
+        "pre_cut_flora_cells": 130711,
+        "stored_flora_resource": 1215226,
+        "structural_scope": "Encoded current parent chain to an Anchor; environmental anchor support and lineage unasserted",
+        "uncut_preexisting_sites_with_flora": 55609,
+        "uncut_preexisting_sites_with_same_material_and_role": 55550
+      },
+      "erased_site_arrivals": 2065,
+      "erased_site_departures": 59,
+      "erased_sites_ever_occupied": 2065,
+      "erased_sites_occupied_at_end": 2006,
+      "erased_sites_same_material_role_at_end": 1821,
+      "final_consecutive_zero_work_rest_ticks": 7503,
+      "final_flora": 58246,
+      "final_stored_resource": 1215226,
+      "first_inactive_boundary": 8881,
+      "first_zero_work_rest_tick": 8882,
+      "historical_post_damage_updates": 8193,
+      "last_active_tick_after_cut": 8881,
+      "maturity_stored_tuple_equality": null,
+      "maximum_erased_sites_occupied": 2006,
+      "native_nanoseconds_with_observer_effects": 110930186116,
+      "original_requirement_changed": false,
+      "original_requirement_outcome": "FAIL",
+      "owner_adjudication_required": false,
+      "post_damage_updates": 8193,
+      "pre_cut_activity": {
+        "active_blocks_after": 16,
+        "active_chunks_after": 3,
+        "active_chunks_before": 3,
+        "chunk_allocations": 0,
+        "deferred_events": 0,
+        "dirty_chunks": 82,
+        "moved_cells": 61,
+        "native_ns": 476521,
+        "observed_workers": 1,
+        "phase_0_jobs": 1,
+        "phase_1_jobs": 2,
+        "phase_2_jobs": 1,
+        "phase_3_jobs": 1,
+        "scheduled_cores": 5,
+        "temperature_field_allocations": 0,
+        "tick": 8191,
+        "visited_cells": 1703
+      },
+      "pre_cut_morphology": {
+        "erased_sites_with_parent_chain_to_anchor": 2670,
+        "flora_cells": 130711,
+        "parent_chain_cycle_cells": 0,
+        "parent_chain_missing_cells": 0,
+        "parent_chain_to_anchor_cells": 130711,
+        "stored_flora_resource": 1351286,
+        "structural_scope": "Encoded current parent chain to an Anchor; environmental anchor support and lineage unasserted"
+      },
+      "protocol": "fixed-time-disturbance",
+      "qualifying_literal_updates": 0,
+      "qualifying_start_tick": 0,
+      "removed_flora_cells": 2670,
+      "resource_observations": {
+        "before_cut": {
+          "botanical_credit": 1351286,
+          "donor_credit_potential": 0,
+          "soil_credit_potential": 2678272,
+          "total_credited_potential": 4029558
+        },
+        "endpoint": {
+          "botanical_credit": 1215226,
+          "donor_credit_potential": 0,
+          "soil_credit_potential": 2678272,
+          "total_credited_potential": 3893498
+        },
+        "exact_cut_botanical_credit_removed": 10900,
+        "immediately_after_cut": {
+          "botanical_credit": 1340386,
+          "donor_credit_potential": 0,
+          "soil_credit_potential": 2678272,
+          "total_credited_potential": 4018658
+        },
+        "kernel_birth_debit_ledger_available": false,
+        "recovery_total_credited_potential_change": -125160
+      },
+      "role": "control",
+      "site_transition_rows": 4114,
+      "workers": 1
+    },
+    {
+      "complete_site_ledger_rows": 8193,
+      "completed_ticks": 16384,
+      "cut_before_tick": 8192,
+      "endpoint_morphology": {
+        "erased_sites_with_parent_chain_to_anchor": 2006,
+        "flora_cells": 58246,
+        "new_flora_positions_outside_pre_cut_geometry": 631,
+        "original_flora_positions_unoccupied_at_endpoint": 73096,
+        "parent_chain_cycle_cells": 0,
+        "parent_chain_missing_cells": 0,
+        "parent_chain_to_anchor_cells": 58246,
+        "positional_persistence_is_not_continuous_survival": true,
+        "pre_cut_flora_cells": 130711,
+        "stored_flora_resource": 1215226,
+        "structural_scope": "Encoded current parent chain to an Anchor; environmental anchor support and lineage unasserted",
+        "uncut_preexisting_sites_with_flora": 55609,
+        "uncut_preexisting_sites_with_same_material_and_role": 55550
+      },
+      "erased_site_arrivals": 2065,
+      "erased_site_departures": 59,
+      "erased_sites_ever_occupied": 2065,
+      "erased_sites_occupied_at_end": 2006,
+      "erased_sites_same_material_role_at_end": 1821,
+      "final_consecutive_zero_work_rest_ticks": 7503,
+      "final_flora": 58246,
+      "final_stored_resource": 1215226,
+      "first_inactive_boundary": 8881,
+      "first_zero_work_rest_tick": 8882,
+      "historical_post_damage_updates": 8193,
+      "last_active_tick_after_cut": 8881,
+      "maturity_stored_tuple_equality": null,
+      "maximum_erased_sites_occupied": 2006,
+      "native_nanoseconds_with_observer_effects": 33056407938,
+      "original_requirement_changed": false,
+      "original_requirement_outcome": "FAIL",
+      "owner_adjudication_required": false,
+      "post_damage_updates": 8193,
+      "pre_cut_activity": {
+        "active_blocks_after": 16,
+        "active_chunks_after": 3,
+        "active_chunks_before": 3,
+        "chunk_allocations": 0,
+        "deferred_events": 0,
+        "dirty_chunks": 82,
+        "moved_cells": 61,
+        "native_ns": 158529,
+        "observed_workers": 1,
+        "phase_0_jobs": 1,
+        "phase_1_jobs": 2,
+        "phase_2_jobs": 1,
+        "phase_3_jobs": 1,
+        "scheduled_cores": 5,
+        "temperature_field_allocations": 0,
+        "tick": 8191,
+        "visited_cells": 1703
+      },
+      "pre_cut_morphology": {
+        "erased_sites_with_parent_chain_to_anchor": 2670,
+        "flora_cells": 130711,
+        "parent_chain_cycle_cells": 0,
+        "parent_chain_missing_cells": 0,
+        "parent_chain_to_anchor_cells": 130711,
+        "stored_flora_resource": 1351286,
+        "structural_scope": "Encoded current parent chain to an Anchor; environmental anchor support and lineage unasserted"
+      },
+      "protocol": "fixed-time-disturbance",
+      "qualifying_literal_updates": 0,
+      "qualifying_start_tick": 0,
+      "removed_flora_cells": 2670,
+      "resource_observations": {
+        "before_cut": {
+          "botanical_credit": 1351286,
+          "donor_credit_potential": 0,
+          "soil_credit_potential": 2678272,
+          "total_credited_potential": 4029558
+        },
+        "endpoint": {
+          "botanical_credit": 1215226,
+          "donor_credit_potential": 0,
+          "soil_credit_potential": 2678272,
+          "total_credited_potential": 3893498
+        },
+        "exact_cut_botanical_credit_removed": 10900,
+        "immediately_after_cut": {
+          "botanical_credit": 1340386,
+          "donor_credit_potential": 0,
+          "soil_credit_potential": 2678272,
+          "total_credited_potential": 4018658
+        },
+        "kernel_birth_debit_ledger_available": false,
+        "recovery_total_credited_potential_change": -125160
+      },
+      "role": "candidate",
+      "site_transition_rows": 4114,
+      "workers": 1
+    },
+    {
+      "complete_site_ledger_rows": 8193,
+      "completed_ticks": 16384,
+      "cut_before_tick": 8192,
+      "endpoint_morphology": {
+        "erased_sites_with_parent_chain_to_anchor": 2006,
+        "flora_cells": 58246,
+        "new_flora_positions_outside_pre_cut_geometry": 631,
+        "original_flora_positions_unoccupied_at_endpoint": 73096,
+        "parent_chain_cycle_cells": 0,
+        "parent_chain_missing_cells": 0,
+        "parent_chain_to_anchor_cells": 58246,
+        "positional_persistence_is_not_continuous_survival": true,
+        "pre_cut_flora_cells": 130711,
+        "stored_flora_resource": 1215226,
+        "structural_scope": "Encoded current parent chain to an Anchor; environmental anchor support and lineage unasserted",
+        "uncut_preexisting_sites_with_flora": 55609,
+        "uncut_preexisting_sites_with_same_material_and_role": 55550
+      },
+      "erased_site_arrivals": 2065,
+      "erased_site_departures": 59,
+      "erased_sites_ever_occupied": 2065,
+      "erased_sites_occupied_at_end": 2006,
+      "erased_sites_same_material_role_at_end": 1821,
+      "final_consecutive_zero_work_rest_ticks": 7503,
+      "final_flora": 58246,
+      "final_stored_resource": 1215226,
+      "first_inactive_boundary": 8881,
+      "first_zero_work_rest_tick": 8882,
+      "historical_post_damage_updates": 8193,
+      "last_active_tick_after_cut": 8881,
+      "maturity_stored_tuple_equality": null,
+      "maximum_erased_sites_occupied": 2006,
+      "native_nanoseconds_with_observer_effects": 18827375425,
+      "original_requirement_changed": false,
+      "original_requirement_outcome": "FAIL",
+      "owner_adjudication_required": false,
+      "post_damage_updates": 8193,
+      "pre_cut_activity": {
+        "active_blocks_after": 16,
+        "active_chunks_after": 3,
+        "active_chunks_before": 3,
+        "chunk_allocations": 0,
+        "deferred_events": 0,
+        "dirty_chunks": 82,
+        "moved_cells": 61,
+        "native_ns": 155885,
+        "observed_workers": 1,
+        "phase_0_jobs": 1,
+        "phase_1_jobs": 2,
+        "phase_2_jobs": 1,
+        "phase_3_jobs": 1,
+        "scheduled_cores": 5,
+        "temperature_field_allocations": 0,
+        "tick": 8191,
+        "visited_cells": 1703
+      },
+      "pre_cut_morphology": {
+        "erased_sites_with_parent_chain_to_anchor": 2670,
+        "flora_cells": 130711,
+        "parent_chain_cycle_cells": 0,
+        "parent_chain_missing_cells": 0,
+        "parent_chain_to_anchor_cells": 130711,
+        "stored_flora_resource": 1351286,
+        "structural_scope": "Encoded current parent chain to an Anchor; environmental anchor support and lineage unasserted"
+      },
+      "protocol": "fixed-time-disturbance",
+      "qualifying_literal_updates": 0,
+      "qualifying_start_tick": 0,
+      "removed_flora_cells": 2670,
+      "resource_observations": {
+        "before_cut": {
+          "botanical_credit": 1351286,
+          "donor_credit_potential": 0,
+          "soil_credit_potential": 2678272,
+          "total_credited_potential": 4029558
+        },
+        "endpoint": {
+          "botanical_credit": 1215226,
+          "donor_credit_potential": 0,
+          "soil_credit_potential": 2678272,
+          "total_credited_potential": 3893498
+        },
+        "exact_cut_botanical_credit_removed": 10900,
+        "immediately_after_cut": {
+          "botanical_credit": 1340386,
+          "donor_credit_potential": 0,
+          "soil_credit_potential": 2678272,
+          "total_credited_potential": 4018658
+        },
+        "kernel_birth_debit_ledger_available": false,
+        "recovery_total_credited_potential_change": -125160
+      },
+      "role": "candidate",
+      "site_transition_rows": 4114,
+      "workers": 4
+    },
+    {
+      "complete_site_ledger_rows": 8193,
+      "completed_ticks": 16384,
+      "cut_before_tick": 8192,
+      "endpoint_morphology": {
+        "erased_sites_with_parent_chain_to_anchor": 2006,
+        "flora_cells": 58246,
+        "new_flora_positions_outside_pre_cut_geometry": 631,
+        "original_flora_positions_unoccupied_at_endpoint": 73096,
+        "parent_chain_cycle_cells": 0,
+        "parent_chain_missing_cells": 0,
+        "parent_chain_to_anchor_cells": 58246,
+        "positional_persistence_is_not_continuous_survival": true,
+        "pre_cut_flora_cells": 130711,
+        "stored_flora_resource": 1215226,
+        "structural_scope": "Encoded current parent chain to an Anchor; environmental anchor support and lineage unasserted",
+        "uncut_preexisting_sites_with_flora": 55609,
+        "uncut_preexisting_sites_with_same_material_and_role": 55550
+      },
+      "erased_site_arrivals": 2065,
+      "erased_site_departures": 59,
+      "erased_sites_ever_occupied": 2065,
+      "erased_sites_occupied_at_end": 2006,
+      "erased_sites_same_material_role_at_end": 1821,
+      "final_consecutive_zero_work_rest_ticks": 7503,
+      "final_flora": 58246,
+      "final_stored_resource": 1215226,
+      "first_inactive_boundary": 8881,
+      "first_zero_work_rest_tick": 8882,
+      "historical_post_damage_updates": 8193,
+      "last_active_tick_after_cut": 8881,
+      "maturity_stored_tuple_equality": null,
+      "maximum_erased_sites_occupied": 2006,
+      "native_nanoseconds_with_observer_effects": 57483635228,
+      "original_requirement_changed": false,
+      "original_requirement_outcome": "FAIL",
+      "owner_adjudication_required": false,
+      "post_damage_updates": 8193,
+      "pre_cut_activity": {
+        "active_blocks_after": 16,
+        "active_chunks_after": 3,
+        "active_chunks_before": 3,
+        "chunk_allocations": 0,
+        "deferred_events": 0,
+        "dirty_chunks": 82,
+        "moved_cells": 61,
+        "native_ns": 488533,
+        "observed_workers": 1,
+        "phase_0_jobs": 1,
+        "phase_1_jobs": 2,
+        "phase_2_jobs": 1,
+        "phase_3_jobs": 1,
+        "scheduled_cores": 5,
+        "temperature_field_allocations": 0,
+        "tick": 8191,
+        "visited_cells": 1703
+      },
+      "pre_cut_morphology": {
+        "erased_sites_with_parent_chain_to_anchor": 2670,
+        "flora_cells": 130711,
+        "parent_chain_cycle_cells": 0,
+        "parent_chain_missing_cells": 0,
+        "parent_chain_to_anchor_cells": 130711,
+        "stored_flora_resource": 1351286,
+        "structural_scope": "Encoded current parent chain to an Anchor; environmental anchor support and lineage unasserted"
+      },
+      "protocol": "fixed-time-disturbance",
+      "qualifying_literal_updates": 0,
+      "qualifying_start_tick": 0,
+      "removed_flora_cells": 2670,
+      "resource_observations": {
+        "before_cut": {
+          "botanical_credit": 1351286,
+          "donor_credit_potential": 0,
+          "soil_credit_potential": 2678272,
+          "total_credited_potential": 4029558
+        },
+        "endpoint": {
+          "botanical_credit": 1215226,
+          "donor_credit_potential": 0,
+          "soil_credit_potential": 2678272,
+          "total_credited_potential": 3893498
+        },
+        "exact_cut_botanical_credit_removed": 10900,
+        "immediately_after_cut": {
+          "botanical_credit": 1340386,
+          "donor_credit_potential": 0,
+          "soil_credit_potential": 2678272,
+          "total_credited_potential": 4018658
+        },
+        "kernel_birth_debit_ledger_available": false,
+        "recovery_total_credited_potential_change": -125160
+      },
+      "role": "control",
+      "site_transition_rows": 4114,
+      "workers": 4
+    },
+    {
+      "complete_site_ledger_rows": 8193,
+      "completed_ticks": 16742,
+      "cut_before_tick": 8550,
+      "endpoint_morphology": {
+        "erased_sites_with_parent_chain_to_anchor": 2010,
+        "flora_cells": 58255,
+        "new_flora_positions_outside_pre_cut_geometry": 636,
+        "original_flora_positions_unoccupied_at_endpoint": 73092,
+        "parent_chain_cycle_cells": 0,
+        "parent_chain_missing_cells": 0,
+        "parent_chain_to_anchor_cells": 58255,
+        "positional_persistence_is_not_continuous_survival": true,
+        "pre_cut_flora_cells": 130711,
+        "stored_flora_resource": 1215217,
+        "structural_scope": "Encoded current parent chain to an Anchor; environmental anchor support and lineage unasserted",
+        "uncut_preexisting_sites_with_flora": 55609,
+        "uncut_preexisting_sites_with_same_material_and_role": 55578
+      },
+      "erased_site_arrivals": 2069,
+      "erased_site_departures": 59,
+      "erased_sites_ever_occupied": 2069,
+      "erased_sites_occupied_at_end": 2010,
+      "erased_sites_same_material_role_at_end": 1827,
+      "final_consecutive_zero_work_rest_ticks": 7501,
+      "final_flora": 58255,
+      "final_stored_resource": 1215217,
+      "first_inactive_boundary": 8293,
+      "first_zero_work_rest_tick": 8294,
+      "historical_post_damage_updates": 8193,
+      "last_active_tick_after_cut": 9241,
+      "maturity_stored_tuple_equality": true,
+      "maximum_erased_sites_occupied": 2010,
+      "native_nanoseconds_with_observer_effects": 111877911238,
+      "original_requirement_changed": false,
+      "original_requirement_outcome": "FAIL",
+      "owner_adjudication_required": false,
+      "post_damage_updates": 8193,
+      "pre_cut_activity": {
+        "active_blocks_after": 0,
+        "active_chunks_after": 0,
+        "active_chunks_before": 0,
+        "chunk_allocations": 0,
+        "deferred_events": 0,
+        "dirty_chunks": 82,
+        "moved_cells": 0,
+        "native_ns": 19593,
+        "observed_workers": 0,
+        "phase_0_jobs": 0,
+        "phase_1_jobs": 0,
+        "phase_2_jobs": 0,
+        "phase_3_jobs": 0,
+        "scheduled_cores": 0,
+        "temperature_field_allocations": 0,
+        "tick": 8549,
+        "visited_cells": 0
+      },
+      "pre_cut_morphology": {
+        "erased_sites_with_parent_chain_to_anchor": 2670,
+        "flora_cells": 130711,
+        "parent_chain_cycle_cells": 0,
+        "parent_chain_missing_cells": 0,
+        "parent_chain_to_anchor_cells": 130711,
+        "stored_flora_resource": 1351259,
+        "structural_scope": "Encoded current parent chain to an Anchor; environmental anchor support and lineage unasserted"
+      },
+      "protocol": "matched-post-damage",
+      "qualifying_literal_updates": 256,
+      "qualifying_start_tick": 8294,
+      "removed_flora_cells": 2670,
+      "resource_observations": {
+        "before_cut": {
+          "botanical_credit": 1351259,
+          "donor_credit_potential": 0,
+          "soil_credit_potential": 2678272,
+          "total_credited_potential": 4029531
+        },
+        "endpoint": {
+          "botanical_credit": 1215217,
+          "donor_credit_potential": 0,
+          "soil_credit_potential": 2678272,
+          "total_credited_potential": 3893489
+        },
+        "exact_cut_botanical_credit_removed": 10900,
+        "immediately_after_cut": {
+          "botanical_credit": 1340359,
+          "donor_credit_potential": 0,
+          "soil_credit_potential": 2678272,
+          "total_credited_potential": 4018631
+        },
+        "kernel_birth_debit_ledger_available": false,
+        "recovery_total_credited_potential_change": -125142
+      },
+      "role": "control",
+      "site_transition_rows": 4061,
+      "workers": 1
+    },
+    {
+      "complete_site_ledger_rows": 8193,
+      "completed_ticks": 16742,
+      "cut_before_tick": 8550,
+      "endpoint_morphology": {
+        "erased_sites_with_parent_chain_to_anchor": 2010,
+        "flora_cells": 58255,
+        "new_flora_positions_outside_pre_cut_geometry": 636,
+        "original_flora_positions_unoccupied_at_endpoint": 73092,
+        "parent_chain_cycle_cells": 0,
+        "parent_chain_missing_cells": 0,
+        "parent_chain_to_anchor_cells": 58255,
+        "positional_persistence_is_not_continuous_survival": true,
+        "pre_cut_flora_cells": 130711,
+        "stored_flora_resource": 1215217,
+        "structural_scope": "Encoded current parent chain to an Anchor; environmental anchor support and lineage unasserted",
+        "uncut_preexisting_sites_with_flora": 55609,
+        "uncut_preexisting_sites_with_same_material_and_role": 55578
+      },
+      "erased_site_arrivals": 2069,
+      "erased_site_departures": 59,
+      "erased_sites_ever_occupied": 2069,
+      "erased_sites_occupied_at_end": 2010,
+      "erased_sites_same_material_role_at_end": 1827,
+      "final_consecutive_zero_work_rest_ticks": 7501,
+      "final_flora": 58255,
+      "final_stored_resource": 1215217,
+      "first_inactive_boundary": 8293,
+      "first_zero_work_rest_tick": 8294,
+      "historical_post_damage_updates": 8193,
+      "last_active_tick_after_cut": 9241,
+      "maturity_stored_tuple_equality": true,
+      "maximum_erased_sites_occupied": 2010,
+      "native_nanoseconds_with_observer_effects": 33199827064,
+      "original_requirement_changed": false,
+      "original_requirement_outcome": "FAIL",
+      "owner_adjudication_required": false,
+      "post_damage_updates": 8193,
+      "pre_cut_activity": {
+        "active_blocks_after": 0,
+        "active_chunks_after": 0,
+        "active_chunks_before": 0,
+        "chunk_allocations": 0,
+        "deferred_events": 0,
+        "dirty_chunks": 82,
+        "moved_cells": 0,
+        "native_ns": 15072,
+        "observed_workers": 0,
+        "phase_0_jobs": 0,
+        "phase_1_jobs": 0,
+        "phase_2_jobs": 0,
+        "phase_3_jobs": 0,
+        "scheduled_cores": 0,
+        "temperature_field_allocations": 0,
+        "tick": 8549,
+        "visited_cells": 0
+      },
+      "pre_cut_morphology": {
+        "erased_sites_with_parent_chain_to_anchor": 2670,
+        "flora_cells": 130711,
+        "parent_chain_cycle_cells": 0,
+        "parent_chain_missing_cells": 0,
+        "parent_chain_to_anchor_cells": 130711,
+        "stored_flora_resource": 1351259,
+        "structural_scope": "Encoded current parent chain to an Anchor; environmental anchor support and lineage unasserted"
+      },
+      "protocol": "matched-post-damage",
+      "qualifying_literal_updates": 256,
+      "qualifying_start_tick": 8294,
+      "removed_flora_cells": 2670,
+      "resource_observations": {
+        "before_cut": {
+          "botanical_credit": 1351259,
+          "donor_credit_potential": 0,
+          "soil_credit_potential": 2678272,
+          "total_credited_potential": 4029531
+        },
+        "endpoint": {
+          "botanical_credit": 1215217,
+          "donor_credit_potential": 0,
+          "soil_credit_potential": 2678272,
+          "total_credited_potential": 3893489
+        },
+        "exact_cut_botanical_credit_removed": 10900,
+        "immediately_after_cut": {
+          "botanical_credit": 1340359,
+          "donor_credit_potential": 0,
+          "soil_credit_potential": 2678272,
+          "total_credited_potential": 4018631
+        },
+        "kernel_birth_debit_ledger_available": false,
+        "recovery_total_credited_potential_change": -125142
+      },
+      "role": "candidate",
+      "site_transition_rows": 4061,
+      "workers": 1
+    },
+    {
+      "complete_site_ledger_rows": 8193,
+      "completed_ticks": 16742,
+      "cut_before_tick": 8550,
+      "endpoint_morphology": {
+        "erased_sites_with_parent_chain_to_anchor": 2010,
+        "flora_cells": 58255,
+        "new_flora_positions_outside_pre_cut_geometry": 636,
+        "original_flora_positions_unoccupied_at_endpoint": 73092,
+        "parent_chain_cycle_cells": 0,
+        "parent_chain_missing_cells": 0,
+        "parent_chain_to_anchor_cells": 58255,
+        "positional_persistence_is_not_continuous_survival": true,
+        "pre_cut_flora_cells": 130711,
+        "stored_flora_resource": 1215217,
+        "structural_scope": "Encoded current parent chain to an Anchor; environmental anchor support and lineage unasserted",
+        "uncut_preexisting_sites_with_flora": 55609,
+        "uncut_preexisting_sites_with_same_material_and_role": 55578
+      },
+      "erased_site_arrivals": 2069,
+      "erased_site_departures": 59,
+      "erased_sites_ever_occupied": 2069,
+      "erased_sites_occupied_at_end": 2010,
+      "erased_sites_same_material_role_at_end": 1827,
+      "final_consecutive_zero_work_rest_ticks": 7501,
+      "final_flora": 58255,
+      "final_stored_resource": 1215217,
+      "first_inactive_boundary": 8293,
+      "first_zero_work_rest_tick": 8294,
+      "historical_post_damage_updates": 8193,
+      "last_active_tick_after_cut": 9241,
+      "maturity_stored_tuple_equality": true,
+      "maximum_erased_sites_occupied": 2010,
+      "native_nanoseconds_with_observer_effects": 18895507016,
+      "original_requirement_changed": false,
+      "original_requirement_outcome": "FAIL",
+      "owner_adjudication_required": false,
+      "post_damage_updates": 8193,
+      "pre_cut_activity": {
+        "active_blocks_after": 0,
+        "active_chunks_after": 0,
+        "active_chunks_before": 0,
+        "chunk_allocations": 0,
+        "deferred_events": 0,
+        "dirty_chunks": 82,
+        "moved_cells": 0,
+        "native_ns": 15284,
+        "observed_workers": 0,
+        "phase_0_jobs": 0,
+        "phase_1_jobs": 0,
+        "phase_2_jobs": 0,
+        "phase_3_jobs": 0,
+        "scheduled_cores": 0,
+        "temperature_field_allocations": 0,
+        "tick": 8549,
+        "visited_cells": 0
+      },
+      "pre_cut_morphology": {
+        "erased_sites_with_parent_chain_to_anchor": 2670,
+        "flora_cells": 130711,
+        "parent_chain_cycle_cells": 0,
+        "parent_chain_missing_cells": 0,
+        "parent_chain_to_anchor_cells": 130711,
+        "stored_flora_resource": 1351259,
+        "structural_scope": "Encoded current parent chain to an Anchor; environmental anchor support and lineage unasserted"
+      },
+      "protocol": "matched-post-damage",
+      "qualifying_literal_updates": 256,
+      "qualifying_start_tick": 8294,
+      "removed_flora_cells": 2670,
+      "resource_observations": {
+        "before_cut": {
+          "botanical_credit": 1351259,
+          "donor_credit_potential": 0,
+          "soil_credit_potential": 2678272,
+          "total_credited_potential": 4029531
+        },
+        "endpoint": {
+          "botanical_credit": 1215217,
+          "donor_credit_potential": 0,
+          "soil_credit_potential": 2678272,
+          "total_credited_potential": 3893489
+        },
+        "exact_cut_botanical_credit_removed": 10900,
+        "immediately_after_cut": {
+          "botanical_credit": 1340359,
+          "donor_credit_potential": 0,
+          "soil_credit_potential": 2678272,
+          "total_credited_potential": 4018631
+        },
+        "kernel_birth_debit_ledger_available": false,
+        "recovery_total_credited_potential_change": -125142
+      },
+      "role": "candidate",
+      "site_transition_rows": 4061,
+      "workers": 4
+    },
+    {
+      "complete_site_ledger_rows": 8193,
+      "completed_ticks": 16742,
+      "cut_before_tick": 8550,
+      "endpoint_morphology": {
+        "erased_sites_with_parent_chain_to_anchor": 2010,
+        "flora_cells": 58255,
+        "new_flora_positions_outside_pre_cut_geometry": 636,
+        "original_flora_positions_unoccupied_at_endpoint": 73092,
+        "parent_chain_cycle_cells": 0,
+        "parent_chain_missing_cells": 0,
+        "parent_chain_to_anchor_cells": 58255,
+        "positional_persistence_is_not_continuous_survival": true,
+        "pre_cut_flora_cells": 130711,
+        "stored_flora_resource": 1215217,
+        "structural_scope": "Encoded current parent chain to an Anchor; environmental anchor support and lineage unasserted",
+        "uncut_preexisting_sites_with_flora": 55609,
+        "uncut_preexisting_sites_with_same_material_and_role": 55578
+      },
+      "erased_site_arrivals": 2069,
+      "erased_site_departures": 59,
+      "erased_sites_ever_occupied": 2069,
+      "erased_sites_occupied_at_end": 2010,
+      "erased_sites_same_material_role_at_end": 1827,
+      "final_consecutive_zero_work_rest_ticks": 7501,
+      "final_flora": 58255,
+      "final_stored_resource": 1215217,
+      "first_inactive_boundary": 8293,
+      "first_zero_work_rest_tick": 8294,
+      "historical_post_damage_updates": 8193,
+      "last_active_tick_after_cut": 9241,
+      "maturity_stored_tuple_equality": true,
+      "maximum_erased_sites_occupied": 2010,
+      "native_nanoseconds_with_observer_effects": 57380604340,
+      "original_requirement_changed": false,
+      "original_requirement_outcome": "FAIL",
+      "owner_adjudication_required": false,
+      "post_damage_updates": 8193,
+      "pre_cut_activity": {
+        "active_blocks_after": 0,
+        "active_chunks_after": 0,
+        "active_chunks_before": 0,
+        "chunk_allocations": 0,
+        "deferred_events": 0,
+        "dirty_chunks": 82,
+        "moved_cells": 0,
+        "native_ns": 14568,
+        "observed_workers": 0,
+        "phase_0_jobs": 0,
+        "phase_1_jobs": 0,
+        "phase_2_jobs": 0,
+        "phase_3_jobs": 0,
+        "scheduled_cores": 0,
+        "temperature_field_allocations": 0,
+        "tick": 8549,
+        "visited_cells": 0
+      },
+      "pre_cut_morphology": {
+        "erased_sites_with_parent_chain_to_anchor": 2670,
+        "flora_cells": 130711,
+        "parent_chain_cycle_cells": 0,
+        "parent_chain_missing_cells": 0,
+        "parent_chain_to_anchor_cells": 130711,
+        "stored_flora_resource": 1351259,
+        "structural_scope": "Encoded current parent chain to an Anchor; environmental anchor support and lineage unasserted"
+      },
+      "protocol": "matched-post-damage",
+      "qualifying_literal_updates": 256,
+      "qualifying_start_tick": 8294,
+      "removed_flora_cells": 2670,
+      "resource_observations": {
+        "before_cut": {
+          "botanical_credit": 1351259,
+          "donor_credit_potential": 0,
+          "soil_credit_potential": 2678272,
+          "total_credited_potential": 4029531
+        },
+        "endpoint": {
+          "botanical_credit": 1215217,
+          "donor_credit_potential": 0,
+          "soil_credit_potential": 2678272,
+          "total_credited_potential": 3893489
+        },
+        "exact_cut_botanical_credit_removed": 10900,
+        "immediately_after_cut": {
+          "botanical_credit": 1340359,
+          "donor_credit_potential": 0,
+          "soil_credit_potential": 2678272,
+          "total_credited_potential": 4018631
+        },
+        "kernel_birth_debit_ledger_available": false,
+        "recovery_total_credited_potential_change": -125142
+      },
+      "role": "control",
+      "site_transition_rows": 4061,
+      "workers": 4
+    }
+  ],
+  "reviewer_source_sha256": "55cb470e83fd73ea838970e93604bb1f3cac3abe9eecb0bd82f37dba92045d18",
+  "schema": "cybersand.megaflora-007.recovery-summary.v1",
+  "status": "PASS-SUCCESSORS-HISTORICAL-FAILURE-RETAINED",
+  "successor_requirements": {
+    "fixed-time-disturbance": "PASS",
+    "matched-post-damage": "PASS"
+  },
+  "timing_is_primary_performance_evidence": false,
+  "workers": [
+    1,
+    4
+  ]
+}

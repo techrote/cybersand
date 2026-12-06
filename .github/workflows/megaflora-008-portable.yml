@@ -1,0 +1,244 @@
+name: MEGAFLORA-008 portable evaluator recovery
+on:
+  push:
+    branches: [integration/megaflora-definitive-completion-008]
+    paths:
+      - '.github/qualification/megaflora_delivery_008_compact_request.json'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: megaflora-008-portable-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  registration:
+    name: Authenticate final source runtime and MSVC science producers
+    runs-on: ubuntu-24.04
+    timeout-minutes: 155
+    outputs:
+      source: ${{ steps.inputs.outputs.source }}
+      qualification_run: ${{ steps.inputs.outputs.qualification_run }}
+      artifact_build: ${{ steps.inputs.outputs.artifact_build }}
+      artifact_science: ${{ steps.inputs.outputs.artifact_science }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/qualification
+      - name: Verify immutable producer join guards
+        run: python3 .github/qualification/test_megaflora_delivery_008_engineering.py -v
+      - name: Wait only for exact source runtime and scientific payloads
+        id: inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/qualification/megaflora_delivery_008_engineering.py register --request .github/qualification/megaflora_delivery_008_compact_request.json --evidence registration --timeout-seconds 9000
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: megaflora-008-portable-registration-${{ github.sha }}-${{ github.run_attempt }}
+          path: registration/
+          if-no-files-found: error
+          retention-days: 90
+  producer:
+    needs: registration
+    runs-on: windows-2022
+    timeout-minutes: 120
+    env:
+      SOURCE: ${{ needs.registration.outputs.source }}
+      SCIENCE_APPARATUS: ${{ needs.registration.outputs.source }}
+    outputs:
+      archive_sha: ${{ steps.seal.outputs.archive_sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        env:
+          GIT_CONFIG_COUNT: '3'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
+          GIT_CONFIG_KEY_1: core.eol
+          GIT_CONFIG_VALUE_1: lf
+          GIT_CONFIG_KEY_2: core.longpaths
+          GIT_CONFIG_VALUE_2: 'true'
+        with:
+          ref: ${{ env.SOURCE }}
+          fetch-depth: 0
+          persist-credentials: false
+          path: source
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          path: apparatus
+          sparse-checkout: .github/qualification
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Reproduce frozen dependency and materialisation regressions
+        shell: pwsh
+        run: |
+          $env:MEGAFLORA_PACKAGE_TEST_CHECKOUT=(Resolve-Path source).Path
+          python apparatus/.github/qualification/test_megaflora_007_package.py -v
+          if ($LASTEXITCODE -ne 0) { throw 'Portable dependency regression failed' }
+          $tokens=$null
+          $parseErrors=$null
+          [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path apparatus/.github/qualification/megaflora_007_owner.ps1).Path,[ref]$tokens,[ref]$parseErrors) | Out-Null
+          if ($parseErrors.Count -ne 0) { throw ($parseErrors | Out-String) }
+      - name: Recover exact already-built source and MSVC comparison artifacts
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ needs.registration.outputs.qualification_run }}
+          artifact-ids: ${{ needs.registration.outputs.artifact_build }}
+          path: candidate
+          merge-multiple: true
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ needs.registration.outputs.qualification_run }}
+          artifact-ids: ${{ needs.registration.outputs.artifact_science }}
+          merge-multiple: true
+          path: recovered
+      - name: Authenticate application dependencies and record resource state
+        working-directory: source
+        shell: pwsh
+        run: |
+          git config --local core.longpaths true
+          git lfs install --local
+          # Authenticate the source-selected Windows override before fetching.
+          # Keep BOTH tracked LFS pointers immutable; package from git's store.
+          $dependency = python ../apparatus/.github/qualification/megaflora_007_package.py dependencies --checkout . --source $env:SOURCE
+          if ($LASTEXITCODE -ne 0) { throw 'Frozen Rapier dependency identity failed' }
+          $rapier = $dependency | ConvertFrom-Json
+          $include = "$($rapier.path),godot/tools/gentek_reciprocal.exe"
+          git lfs fetch origin $env:SOURCE "--include=$include" --exclude=''
+          if ($LASTEXITCODE -ne 0) { throw 'Frozen evaluator LFS object fetch failed' }
+          $archive = Join-Path $env:RUNNER_TEMP 'godot47.zip'
+          curl.exe -fL --retry 3 -o $archive 'https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip'
+          if ($LASTEXITCODE -ne 0) { throw 'Godot download failed' }
+          $expected = '41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9'
+          if ((Get-FileHash $archive -Algorithm SHA512).Hash.ToLowerInvariant() -ne $expected) { throw 'Godot archive identity failed' }
+          Expand-Archive $archive (Join-Path $env:RUNNER_TEMP 'godot47')
+          Get-CimInstance Win32_OperatingSystem | Select-Object FreePhysicalMemory,TotalVisibleMemorySize | ConvertTo-Json
+          Get-PSDrive -PSProvider FileSystem
+      - name: Reproduce actual witness filtering and JSON serialization
+        shell: pwsh
+        run: |
+          $testRoot=Join-Path $env:RUNNER_TEMP 'megaflora-witness-serialization'
+          New-Item -ItemType Directory $testRoot | Out-Null
+          '[application]' | Set-Content (Join-Path $testRoot 'project.godot')
+          Copy-Item apparatus/.github/qualification/megaflora_008_witnesses.gd $testRoot
+          Copy-Item apparatus/.github/qualification/test_megaflora_008_witnesses.gd $testRoot
+          & (Join-Path $env:RUNNER_TEMP 'godot47/Godot_v4.7-stable_win64_console.exe') --headless --path $testRoot --script res://test_megaflora_008_witnesses.gd
+          if ($LASTEXITCODE -ne 0) { throw 'Actual Godot witness serialization failed' }
+      - name: Stage engine notices and signed release redistributable
+        working-directory: source
+        shell: pwsh
+        run: |
+          $notices = Join-Path $env:RUNNER_TEMP 'notices'
+          New-Item -ItemType Directory $notices | Out-Null
+          foreach ($name in @('LICENSE.txt','COPYRIGHT.txt')) {
+            curl.exe -fL --retry 3 -o (Join-Path $notices $name) "https://raw.githubusercontent.com/godotengine/godot/5b4e0cb0f/$name"
+            if ($LASTEXITCODE -ne 0) { throw 'Godot notices download failed' }
+          }
+          $runtimeLicense = Join-Path $notices 'Microsoft-Visual-C-Runtime-LICENSE.docx'
+          $developerLicense = Join-Path $notices 'Microsoft-Visual-Studio-2022-LICENSE.docx'
+          curl.exe -fL --retry 3 -o $runtimeLicense 'https://visualstudio.microsoft.com/wp-content/uploads/2021/09/Visual-C-Runtime-2015-2022-License-1.docx'
+          if ($LASTEXITCODE -ne 0) { throw 'Microsoft runtime licence download failed' }
+          curl.exe -fL --retry 3 -o $developerLicense 'https://visualstudio.microsoft.com/wp-content/uploads/2021/11/Visual-Studio-2022-Enterprise-Professional-License-EN.docx'
+          if ($LASTEXITCODE -ne 0) { throw 'Microsoft redistribution licence download failed' }
+          ./tools/ci/stage_windows_vc_runtime.ps1 -Output (Join-Path $env:RUNNER_TEMP 'vc-runtime') -License $runtimeLicense -DeveloperLicense $developerLicense
+      - name: Assemble and seal frozen Draft payload
+        id: seal
+        shell: pwsh
+        run: |
+          python apparatus/.github/qualification/megaflora_007_package.py build --checkout source --candidate candidate --science recovered/science --engine (Join-Path $env:RUNNER_TEMP 'godot47') --notices (Join-Path $env:RUNNER_TEMP 'notices') --vc (Join-Path $env:RUNNER_TEMP 'vc-runtime') --output (Join-Path $env:RUNNER_TEMP 'Living Landscapes 008') --archive delivery/CyberSand-Living-Landscapes-008-Windows.zip --source $env:SOURCE --apparatus-source $env:GITHUB_SHA --science-apparatus-source $env:SCIENCE_APPARATUS
+          if ($LASTEXITCODE -ne 0) {throw 'Package construction failed'}
+          $id = Get-Content delivery/CyberSand-Living-Landscapes-008-Windows.identity.json -Raw | ConvertFrom-Json
+          "archive_sha=$($id.archive_sha256)" | Out-File -Append $env:GITHUB_OUTPUT
+      - name: Exercise shipped Windows PowerShell launcher before publication
+        shell: pwsh
+        run: |
+          $payload=Join-Path $env:RUNNER_TEMP 'Living Landscapes 008'
+          & cmd.exe /d /c ('call "'+(Join-Path $payload 'Verify Package.cmd')+'" < NUL') *> delivery/shipped-launcher-check.log
+          if ($LASTEXITCODE -ne 0) {throw 'Produced Windows launcher failed'}
+          python apparatus/.github/qualification/megaflora_007_package.py verify --output $payload --source $env:SOURCE
+          if ($LASTEXITCODE -ne 0) {throw 'Producer launcher changed immutable payload'}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: megaflora-008-portable-${{ github.sha }}-${{ github.run_attempt }}
+          path: delivery/
+          if-no-files-found: error
+          retention-days: 90
+  independent-consumer:
+    needs: [registration, producer]
+    runs-on: windows-2022
+    timeout-minutes: 330
+    env:
+      SOURCE: ${{ needs.registration.outputs.source }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: .github/qualification
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: megaflora-008-portable-${{ github.sha }}-${{ github.run_attempt }}
+          path: downloaded
+      - name: Verify immutable ZIP and execute freshly extracted graphical Workbench
+        shell: pwsh
+        env:
+          ARCHIVE_SHA: ${{ needs.producer.outputs.archive_sha }}
+        run: |
+          New-Item -ItemType Directory evidence -Force | Out-Null
+          [ordered]@{
+            os=Get-CimInstance Win32_OperatingSystem | Select-Object Caption,Version,BuildNumber,FreePhysicalMemory,TotalVisibleMemorySize
+            cpu=@(Get-CimInstance Win32_Processor | Select-Object Name,NumberOfCores,NumberOfLogicalProcessors,MaxClockSpeed)
+            display=@(Get-CimInstance Win32_VideoController | Select-Object Name,DriverVersion,VideoProcessor,CurrentHorizontalResolution,CurrentVerticalResolution)
+            processor_count=[Environment]::ProcessorCount
+            runner_arch=$env:RUNNER_ARCH
+            image_version=$env:ImageVersion
+            graphical_contract='Godot 4.7 Compatibility; opengl3_angle; native Workbench viewport retained in PNG/readback receipts; workers=1; original 600/1200 second deadlines'
+          } | ConvertTo-Json -Depth 6 > evidence/telemetry-entry.json
+          # The owner application deliberately removes development directories
+          # from its process PATH; retain the review interpreter by absolute path.
+          $consumerPython=(Get-Command python).Source
+          $archive=(Resolve-Path downloaded/CyberSand-Living-Landscapes-008-Windows.zip).Path
+          $extract=Join-Path $env:RUNNER_TEMP 'fresh extraction/Living Landscapes 008'
+          & $consumerPython .github/qualification/megaflora_007_package.py extract --archive $archive --output $extract --source $env:SOURCE --sha $env:ARCHIVE_SHA
+          if ($LASTEXITCODE -ne 0) {throw 'Fresh extraction verification failed'}
+          $e=(Resolve-Path evidence).Path
+          # Exercise the actual shipped compiler-free Windows entry point.
+          & cmd.exe /d /c ('call "'+(Join-Path $extract 'Verify Package.cmd')+'" < NUL') *> (Join-Path $e 'shipped-launcher.log')
+          if ($LASTEXITCODE -ne 0) {throw 'Shipped package verification launcher failed'}
+          $science=Join-Path $e 'fixed-time-candidate-w1'
+          & (Join-Path $extract 'native-comparison/candidate-recovery.exe') $science 1 $env:SOURCE fixed-time-disturbance *> (Join-Path $e 'native.log')
+          $native=$LASTEXITCODE
+          "native_exit=$native" | Set-Content (Join-Path $e 'native-exit.txt')
+          $application=0
+          $unrelated=Join-Path $env:RUNNER_TEMP ('unrelated-cwd-'+[Guid]::NewGuid().ToString('N'))
+          New-Item -ItemType Directory $unrelated | Out-Null
+          Push-Location $unrelated
+          try {
+            & (Join-Path $extract 'owner.ps1') -Mode Qualification -ExpectedSource $env:SOURCE -Evidence $e
+            if (-not $?) {$application=1}
+          } catch {
+            $_ | Out-String | Set-Content (Join-Path $e 'application-error.txt')
+            $application=1
+          } finally {
+            Pop-Location
+          }
+          & $consumerPython .github/qualification/megaflora_007_package.py verify --output $extract --source $env:SOURCE
+          if ($LASTEXITCODE -ne 0) {throw 'Extracted payload changed'}
+          if ((Get-FileHash $archive -Algorithm SHA256).Hash.ToLowerInvariant() -cne $env:ARCHIVE_SHA) {throw 'Original ZIP changed'}
+          Get-CimInstance Win32_OperatingSystem | Select-Object FreePhysicalMemory,TotalVisibleMemorySize | ConvertTo-Json > evidence/telemetry-exit.json
+          if ($native -ne 0 -or $application -ne 0) {throw 'Independent actual execution failed'}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: megaflora-008-portable-consumer-${{ github.sha }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 90

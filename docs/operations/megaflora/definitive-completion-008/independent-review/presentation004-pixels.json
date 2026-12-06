@@ -1,0 +1,259 @@
+{
+  "schema": "cybersand.megaflora008.pixels-independent-review.v1",
+  "status": "passed-original-pixels-and-HDR-only",
+  "source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+  "apparatus_commit": "5310e6d6827f3960442592ae814aa1bd55d6b507",
+  "artifact": {
+    "run_id": 47638485905,
+    "job_id": 146047135500,
+    "artifact_id": 15983021117,
+    "run_attempt": 1,
+    "url": "https://github.com/techrote/cybersand/actions/runs/47638485905/artifacts/15983021117",
+    "sha256": "df9ca30157593f8f59aa91aee48ebf1b8f808ce76f94d420266d3bc4b6036b48"
+  },
+  "review": {
+    "status": "passed",
+    "host": {
+      "cpu": {
+        "Name": "INTEL(R) XEON(R) PLATINUM 8573C",
+        "NumberOfCores": 2,
+        "NumberOfLogicalProcessors": 4
+      },
+      "cpu_receipt_sha256": "537091e9e367d22cc4f9ff16e34ed2b0bdcb5bf665b9f9940206beb6216facbc",
+      "report_sha256": "e1c5f5a2d1bd6b639a5a2ec2ff9830b66e4296396a0ad8fa37401a29c96c58a6"
+    },
+    "actual_renderer": {
+      "backend": "opengl3_angle",
+      "cache_state": "",
+      "display_server": "Windows",
+      "engine_path": "D:/a/cybersand/cybersand/payload/Godot_v4.7-stable_win64.exe",
+      "engine_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+      "execution_policy": {
+        "ok": true,
+        "path": "res://tests/support/ci_execution_policy.json",
+        "scale": 1.0,
+        "schema_version": 1,
+        "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+        "watchdogs": {
+          "complex_fixture_seconds": 3600.0,
+          "diagnostic_capture_seconds": 30.0,
+          "godot_import_seconds": 1200.0,
+          "graphical_case_seconds": 1200.0,
+          "hosted_job_minutes": 180.0,
+          "main_ack_seconds": 600.0,
+          "operation_seconds": 300.0,
+          "terminate_grace_seconds": 10.0
+        }
+      },
+      "fixture": "res://tests/test_material_presentation_render.gd",
+      "fixture_sha256": "ab7ab3acd2f0f47892d6e786c77656525df1725f0ea0a3765631078247dd1ec2",
+      "godot": {
+        "build": "official",
+        "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+        "hex": 263936,
+        "major": 4,
+        "minor": 7,
+        "patch": 0,
+        "status": "stable",
+        "string": "4.7-stable (official)",
+        "timestamp": 0
+      },
+      "nonce": "76d1b546773f30e66a669b7a161e2ff6",
+      "platform": "Windows",
+      "process_id": 6164,
+      "schema": "palette-qualification-context-v1",
+      "shader": {
+        "source_bound": true,
+        "source_file_bound": true,
+        "source_file_sha256": "fff1610ec555e7a689292f1acc950cee3fbff53f3c9604619cd2099d3cbb8425",
+        "source_path": "res://shaders/material_palette.gdshader",
+        "source_sha256": "fff1610ec555e7a689292f1acc950cee3fbff53f3c9604619cd2099d3cbb8425",
+        "variant": "angle_bounded_crossfade",
+        "variant_sha256": "a5dc3488a5a3ebd1f9dec3ca7e1082f158254886e6e3a475d982ebba495d337a"
+      },
+      "source_revision": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+      "user_data_dir": "D:/a/cybersand/cybersand/evidence/private-00-pixels/profile/Godot/app_userdata/Cyber Sand Reference Sandbox",
+      "video_adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)"
+    },
+    "original_exact_raw_pairs": [
+      {
+        "first": "evidence/00-pixels/pixels/ambient-fire-emission-0-reference.raw",
+        "second": "evidence/00-pixels/pixels/ambient-fire-emission-0-bounded.raw",
+        "bytes": 4608,
+        "sha256": "a4140ae735c09be90a41b7427fe7678ca8e519c3fb94637d8e060552e5cda730"
+      },
+      {
+        "first": "evidence/00-pixels/pixels/ambient-fire-emission-1-reference.raw",
+        "second": "evidence/00-pixels/pixels/ambient-fire-emission-1-bounded.raw",
+        "bytes": 4608,
+        "sha256": "162cb0eeabb416732f0598cc33276248929fc60b2b09feb148005371ec4fd26d"
+      },
+      {
+        "first": "evidence/00-pixels/pixels/ambient-fire-emission-2-reference.raw",
+        "second": "evidence/00-pixels/pixels/ambient-fire-emission-2-bounded.raw",
+        "bytes": 4608,
+        "sha256": "bcda81730943d6eec3cccd4667eeb9fec159035eef66f57023129f8c79485e3f"
+      },
+      {
+        "first": "evidence/00-pixels/pixels/ambient-fire-emission-3-reference.raw",
+        "second": "evidence/00-pixels/pixels/ambient-fire-emission-3-bounded.raw",
+        "bytes": 4608,
+        "sha256": "842b47f7f6a7c0e5291718a3a0438776f0390f9c0ff4fa1dbff64828e6a2f780"
+      },
+      {
+        "first": "evidence/00-pixels/pixels/ambient-fire-emission-4-reference.raw",
+        "second": "evidence/00-pixels/pixels/ambient-fire-emission-4-bounded.raw",
+        "bytes": 4608,
+        "sha256": "30d0e299f50b9e8d65e6220eff47e66435538e9beb2b94c93db1bc84d9a65ace"
+      },
+      {
+        "first": "evidence/00-pixels/pixels/ambient-fire-emission-5-reference.raw",
+        "second": "evidence/00-pixels/pixels/ambient-fire-emission-5-bounded.raw",
+        "bytes": 4608,
+        "sha256": "31bafe912b8355b87a708fe6603751af7ef4b9cd23b36ceff0ee10b340883ba9"
+      },
+      {
+        "first": "evidence/00-pixels/pixels/ambient-fire-emission-6-reference.raw",
+        "second": "evidence/00-pixels/pixels/ambient-fire-emission-6-bounded.raw",
+        "bytes": 4608,
+        "sha256": "145595dd32a7d253adff44ff09b851a919940e6097201bdd80495a5a151a200a"
+      },
+      {
+        "first": "evidence/00-pixels/pixels/ambient-fire-palette-0-reference.raw",
+        "second": "evidence/00-pixels/pixels/ambient-fire-palette-0-bounded.raw",
+        "bytes": 18432,
+        "sha256": "cca080b1bf4be07ddb4f7e295e3dfe8b3b8c6cfd365ce8924af9bbe80fcbd01b"
+      },
+      {
+        "first": "evidence/00-pixels/pixels/ambient-fire-palette-1-reference.raw",
+        "second": "evidence/00-pixels/pixels/ambient-fire-palette-1-bounded.raw",
+        "bytes": 18432,
+        "sha256": "abfa691c3a5a865030606d65f16d2c90aeab7461f593553a00409ba2cd464879"
+      },
+      {
+        "first": "evidence/00-pixels/pixels/ambient-fire-palette-2-reference.raw",
+        "second": "evidence/00-pixels/pixels/ambient-fire-palette-2-bounded.raw",
+        "bytes": 18432,
+        "sha256": "7a243069d9364e0b0b9ead48251b6c4486c39eb7d81914017b20dd89175bd7a3"
+      },
+      {
+        "first": "evidence/00-pixels/pixels/ambient-fire-palette-3-reference.raw",
+        "second": "evidence/00-pixels/pixels/ambient-fire-palette-3-bounded.raw",
+        "bytes": 18432,
+        "sha256": "165c7051eb1365a296dfd7e1f0f9106ae7e1ff41ad8ce84ff75517ceb29caba9"
+      },
+      {
+        "first": "evidence/00-pixels/pixels/ambient-fire-palette-4-reference.raw",
+        "second": "evidence/00-pixels/pixels/ambient-fire-palette-4-bounded.raw",
+        "bytes": 18432,
+        "sha256": "5713a8a282320951d666dec53ff5b84e0962f0680cf930c7fb0f1a8d0b862694"
+      },
+      {
+        "first": "evidence/00-pixels/pixels/ambient-fire-palette-5-reference.raw",
+        "second": "evidence/00-pixels/pixels/ambient-fire-palette-5-bounded.raw",
+        "bytes": 18432,
+        "sha256": "cca080b1bf4be07ddb4f7e295e3dfe8b3b8c6cfd365ce8924af9bbe80fcbd01b"
+      },
+      {
+        "first": "evidence/00-pixels/pixels/ambient-fire-palette-6-reference.raw",
+        "second": "evidence/00-pixels/pixels/ambient-fire-palette-6-bounded.raw",
+        "bytes": 18432,
+        "sha256": "d4b3e40ce1872a01ef40a3232f83fc63dc67df7c8b81e8800890417abe0baba4"
+      },
+      {
+        "first": "evidence/00-pixels/pixels/ambient-invalid-emission-proof-reference.raw",
+        "second": "evidence/00-pixels/pixels/ambient-invalid-emission-proof-bounded.raw",
+        "bytes": 4608,
+        "sha256": "bcda81730943d6eec3cccd4667eeb9fec159035eef66f57023129f8c79485e3f"
+      },
+      {
+        "first": "evidence/00-pixels/pixels/ambient-live-water-glow-reference.raw",
+        "second": "evidence/00-pixels/pixels/ambient-live-water-glow-bounded.raw",
+        "bytes": 4608,
+        "sha256": "2be0e73bc07cd03b5442191d17055aaf8b519e49709d043a832fa070f9ceee33"
+      },
+      {
+        "first": "evidence/00-pixels/pixels/ambient-retained-vapour-reference.raw",
+        "second": "evidence/00-pixels/pixels/ambient-retained-vapour-bounded.raw",
+        "bytes": 18432,
+        "sha256": "6dee7a441886fa8467d25428bd940dedcc6b044e406ec345b2291c6d7715794b"
+      },
+      {
+        "first": "evidence/00-pixels/pixels/ambient-world-edge-emission-reference.raw",
+        "second": "evidence/00-pixels/pixels/ambient-world-edge-emission-bounded.raw",
+        "bytes": 4608,
+        "sha256": "99aeef4dc668c8ab48b88a427af2caaf9f4a7ba69b94c87d6fa3c617f02542f8"
+      },
+      {
+        "first": "evidence/00-pixels/pixels/ambient-world-edge-palette-reference.raw",
+        "second": "evidence/00-pixels/pixels/ambient-world-edge-palette-bounded.raw",
+        "bytes": 18432,
+        "sha256": "c7dc32d29b30d6d47925aba6d27143ca7f2a8bf81e35b2b127b7116e21766b48"
+      }
+    ],
+    "lossless_observer_self_test": {
+      "differences": [],
+      "error": "",
+      "format": 11,
+      "ok": true,
+      "pixels": 10,
+      "scope": "lossless finite RGBA16F values through an RGBA8 transport"
+    },
+    "original_exact_hdr_pairs": [
+      {
+        "first": "evidence/00-pixels/glow/v0-p0.raw",
+        "second": "evidence/00-pixels/glow/v0-p1.raw",
+        "bytes": 14745600,
+        "sha256": "d22755df4578d45013f0efb74525e46e5972c7cd8dfd3d1534883c372a59ed71"
+      },
+      {
+        "first": "evidence/00-pixels/glow/v1-p0.raw",
+        "second": "evidence/00-pixels/glow/v1-p1.raw",
+        "bytes": 14745600,
+        "sha256": "ac130ae1f9c3249f93cbc4836f62bb282724b7b91c425ca630f7cce357ae5298"
+      },
+      {
+        "first": "evidence/00-pixels/glow/v2-p0.raw",
+        "second": "evidence/00-pixels/glow/v2-p1.raw",
+        "bytes": 14745600,
+        "sha256": "80d74a5fd5069c126f6b2f16aa6d6ea20d093155f954e98e4b08a620398b8fef"
+      },
+      {
+        "first": "evidence/00-pixels/glow/v3-p0.raw",
+        "second": "evidence/00-pixels/glow/v3-p1.raw",
+        "bytes": 14745600,
+        "sha256": "ab58e2d3ff34903871e1b017d51eb632792c28d6170ddc108e531ae61b2468ec"
+      },
+      {
+        "first": "evidence/00-pixels/glow/v4-p0.raw",
+        "second": "evidence/00-pixels/glow/v4-p1.raw",
+        "bytes": 14745600,
+        "sha256": "50d53675e92b207a50654b5f9920b4106dd28d7bfe0e75c2b0d6d441e5e24cf6"
+      },
+      {
+        "first": "evidence/00-pixels/glow/v5-p0.raw",
+        "second": "evidence/00-pixels/glow/v5-p1.raw",
+        "bytes": 14745600,
+        "sha256": "5840ca3ceaacb9636cc468de53068e0e9019e42c541e12fd9cf5b40841a81788"
+      },
+      {
+        "first": "evidence/00-pixels/glow/v6-p0.raw",
+        "second": "evidence/00-pixels/glow/v6-p1.raw",
+        "bytes": 14745600,
+        "sha256": "d22755df4578d45013f0efb74525e46e5972c7cd8dfd3d1534883c372a59ed71"
+      }
+    ],
+    "original_full_composite": {
+      "source_commit": "06ed43bea89822de729e16eee2386570d5a1ccee",
+      "path": "godot/shaders/glow_composite.gdshader",
+      "sha256": "b282d72045c51f4ce544d9dacf06268be0b59399dd8097dead531152409019ec"
+    },
+    "scope": "Nineteen original-format pairs and seven separate lossless HDR pairs; original-format images are not relabelled HDR."
+  },
+  "selected_policy": false,
+  "remaining_selection_requirements": [
+    "Complete original same-host Valley ABBA",
+    "Complete exact policy1 eight-scene portable consumer",
+    "Final source/payload/observer custody join"
+  ]
+}

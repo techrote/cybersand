@@ -1,0 +1,20 @@
+{
+  "id": 15980570226,
+  "node_id": "MDg6QXJ0aWZhY3QxNTk4MDU3MDIyNg==",
+  "name": "megaflora-008-largest-functional-6beaa2f9245773607ae8abea9f7973a5f7e941de-47629145617-1",
+  "size_in_bytes": 43607199,
+  "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15980570226",
+  "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15980570226/zip",
+  "expired": false,
+  "digest": "sha256:e759d5cdacebbbfbbf0ab3d7ba663db99d3043aff7c892e109c663d8739509f9",
+  "created_at": "2026-12-06T09:10:52Z",
+  "updated_at": "2026-12-06T09:10:52Z",
+  "expires_at": "2027-03-06T08:41:03Z",
+  "workflow_run": {
+    "id": 47629145617,
+    "repository_id": 1350077435,
+    "head_repository_id": 1350077435,
+    "head_branch": "integration/megaflora-definitive-completion-008",
+    "head_sha": "6beaa2f9245773607ae8abea9f7973a5f7e941de"
+  }
+}

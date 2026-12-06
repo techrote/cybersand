@@ -1,0 +1,183 @@
+{
+  "schema": "cybersand.megaflora008.independent-exact-artifact-review.v1",
+  "status": "passed",
+  "source_commit": "a4c76d2b780c73363845674ff4fe8f8e96f9f733",
+  "control_commit": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+  "archive_sha256": "3e7379512edbc2463140f776e748c40e2532eb9311b8d4f250d83a434a243f27",
+  "archive_bytes": 29842214,
+  "report_member": "evidence/exact/report.json",
+  "report_sha256": "1012971250369249e9217ba0b9091e0b189c254ad517d343137e9015ef61746f",
+  "reader_sha256": "11cefb28f72cce4aa01e0f3d7335860920edfe92c2f223a193ff36fe3d09c6cb",
+  "platform": "Windows-2022Server-10.0.20348-SP0",
+  "sanitizers": false,
+  "full_matrix": false,
+  "native_processes": 32,
+  "source_comparisons": [
+    {
+      "case": "species-c128-w1",
+      "passed": true,
+      "observations": 84,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "species-c128-w4",
+      "passed": true,
+      "observations": 84,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "woody-c128-w1",
+      "passed": true,
+      "observations": 84,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "woody-c128-w4",
+      "passed": true,
+      "observations": 84,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "fungal-c128-w1",
+      "passed": true,
+      "observations": 84,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "fungal-c128-w4",
+      "passed": true,
+      "observations": 84,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "wetland-c128-w1",
+      "passed": true,
+      "observations": 84,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "wetland-c128-w4",
+      "passed": true,
+      "observations": 84,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "dormant-wake-c128-w1",
+      "passed": true,
+      "observations": 84,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "dormant-wake-c128-w4",
+      "passed": true,
+      "observations": 84,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "mixed-c128-w1",
+      "passed": true,
+      "observations": 84,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "mixed-c128-w4",
+      "passed": true,
+      "observations": 84,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "species-c48-w1",
+      "passed": true,
+      "observations": 84,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "species-c48-w4",
+      "passed": true,
+      "observations": 84,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "dormant-wake-c48-w1",
+      "passed": true,
+      "observations": 84,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    },
+    {
+      "case": "dormant-wake-c48-w4",
+      "passed": true,
+      "observations": 84,
+      "snapshot_files": 27,
+      "semantic_mismatches": [],
+      "byte_mismatches": [],
+      "work_differences": [],
+      "equal_observed_work": true
+    }
+  ],
+  "worker_comparisons": 16,
+  "actual_compiled_sources_binaries_and_logs_rehashed": true,
+  "all_original_snapshots_decompressed_rehashed_and_compared": true,
+  "native_execution_repeated": false,
+  "performance_admission_claimed": false,
+  "physical_owner_acceptance": false
+}

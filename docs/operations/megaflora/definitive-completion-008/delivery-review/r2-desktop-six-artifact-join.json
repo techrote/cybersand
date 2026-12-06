@@ -1,0 +1,81 @@
+{
+  "artifacts": {
+    "linux-application": {
+      "bytes": 53962122,
+      "id": 15983710252,
+      "run_attempt": 1,
+      "run_id": 47628568126,
+      "sha256": "c80db5d4fe1e08cfb23699dd3d6b9161af4b76989c5afec04708efa37654ffd2",
+      "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15983710252"
+    },
+    "linux-build": {
+      "bytes": 2343506,
+      "id": 15979570878,
+      "run_attempt": 1,
+      "run_id": 47628568126,
+      "sha256": "6006628b601cdf1a7edd7a346ae651735dd91afc823ebaae2300ac622b38a659",
+      "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15979570878"
+    },
+    "linux-legacy": {
+      "bytes": 6390778,
+      "id": 15980840478,
+      "run_attempt": 1,
+      "run_id": 47628568126,
+      "sha256": "e7aecf59c34bb6c8b572a81d6f858874d709e4720271631b89d57f3a361b29c4",
+      "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15980840478"
+    },
+    "windows-application": {
+      "bytes": 44735317,
+      "id": 15983362063,
+      "run_attempt": 1,
+      "run_id": 47628568126,
+      "sha256": "ec23a3df3f58e7ab13693f16dec08c85a6c6a6a1ed37de1631dea532d56906d6",
+      "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15983362063"
+    },
+    "windows-build": {
+      "bytes": 11523177,
+      "id": 15978434952,
+      "run_attempt": 1,
+      "run_id": 47628568126,
+      "sha256": "f1521c6c6d0f1bd05ab48566654b21dc895ce6df505c3a80a230c3e540576cf7",
+      "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15978434952"
+    },
+    "windows-legacy": {
+      "bytes": 9635482,
+      "id": 15980325237,
+      "run_attempt": 1,
+      "run_id": 47628568126,
+      "sha256": "91bb0e9b95571bfb2774b0eb5dcf4255ac8f47e3564cf5e750881e34e3f50861",
+      "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15980325237"
+    }
+  },
+  "complete_execution_inputs_equal": 2990,
+  "complete_native_inputs_equal": 132,
+  "engine_scope": "Actual command-bound pinned engines; graphical pixels are not asserted byte-identical across Windows and Linux.",
+  "extracted_archive_execution_claimed": false,
+  "independent_reviews": {
+    "linux": {
+      "path": "docs/operations/megaflora/definitive-completion-008/delivery-review/r2-linux-current-desktop-review.json",
+      "sha256": "d690bf6902ade3f4b80ab702b16c5b03de7da28634536f9e3b9c87bccf5ca887"
+    },
+    "windows": {
+      "path": "docs/operations/megaflora/definitive-completion-008/delivery-review/r2-windows-current-desktop-review.json",
+      "sha256": "8cde92e569776eeccb693557a078b9a69a72711e5d08cc9c44e2a97ba26ccd10"
+    }
+  },
+  "physical_owner_acceptance": false,
+  "qualified_scopes": [
+    "both actual SO/DLL runtimes and complete source inputs",
+    "all23 original botanical landscapes on both actual displayed platforms",
+    "original40 plus exact8 Living audition frame population on both displays",
+    "all198 material slots on both original renderers",
+    "inherited Renaissance four-scene and six-scene gallery/RAMCACHE predicates",
+    "original32768 growth,257 literal quiet steps,exact cut,damage response,257 subsequent quiet steps,live editing,authored reopening and natural shutdown"
+  ],
+  "runtime_publication_eligible": false,
+  "schema": "cybersand.megaflora008.six-artifact-desktop-join.v1",
+  "source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+  "source_native_cross_platform_science_scope": "Separate native A/B scientific equality remains independently required; graphical runs have their own observed tick timing.",
+  "source_tree": "8337bea4497d4e1b6f85be2099172ed579f6219b",
+  "status": "PASS-SIX-ARTIFACT-DESKTOP-JOIN"
+}

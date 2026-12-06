@@ -1,0 +1,52 @@
+name: MEGAFLORA-008 final documentary and cumulative admission
+on:
+  push:
+    branches: [integration/megaflora-definitive-completion-008]
+    paths: ['.github/megaflora-008-final-admission.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: megaflora-008-final-admission-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  admission:
+    name: Exact final apparatus documents, evidence joins and Draft admission
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          lfs: false
+      - name: Authenticate the registered final adoption inputs
+        run: python3 tools/material_convergence/final_registration_008.py --output evidence/final-admission/registration.json
+      - name: Exercise final admission and immutable observer refusal guards
+        run: |
+          set -euo pipefail
+          {
+            python3 tools/material_convergence/test_admission_008.py -v
+            python3 tools/material_convergence/test_assemble_admission_008.py -v
+            python3 tools/material_convergence/test_final_registration_008.py -v
+            python3 -B tools/material_convergence/test_amd_coverage_008.py -v
+            python3 tools/material_convergence/test_presentation_review_008.py -v
+            python3 .github/qualification/test_megaflora_presentation_008_compare.py -v
+            python3 .github/qualification/test_megaflora_delivery_008_engineering.py -v
+            python3 .github/qualification/test_megaflora_delivery_008_observer.py -v
+            python3 tools/ci/test_material_audition_evidence.py -v
+            python3 tools/material_convergence/test_publication.py -v
+          } > evidence/final-admission/refusal-guards.log 2>&1
+      - name: Execute all original documentary contracts at this exact final head
+        run: python3 tools/material_convergence/documentation.py --source-sha "$GITHUB_SHA" --output evidence/final-admission/documentation/report.json
+      - name: Require the complete independently joined Draft-stage ledger
+        run: python3 tools/material_convergence/assemble_admission_008.py --output evidence/final-admission/complete-requirement-ledger.json --require-draft-complete
+      - name: Retain actual final source, document and admission outcomes
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: megaflora-008-final-admission-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/final-admission/
+          if-no-files-found: error
+          retention-days: 90

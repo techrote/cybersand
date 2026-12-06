@@ -1,0 +1,669 @@
+{
+  "platforms": {
+    "linux": {
+      "artifact_id": 15965659299,
+      "artifact_sha256": "f84525352a988c98f1c3d960238c8030d0a8de2ddbe502369a78f8008d7836ba",
+      "declared_CRLF_normalized_inputs": [
+        "tools/swarm45/fixtures/ui_process_q5/windows-create.process.json",
+        "tools/swarm45/fixtures/ui_process_q5/windows-create.stdout.txt",
+        "tools/swarm45/fixtures/ui_process_q5/windows-reopen.process.json",
+        "tools/swarm45/fixtures/ui_process_q5/windows-reopen.stdout.txt"
+      ],
+      "execution_inputs_verified": 2972,
+      "lanes": {
+        "frames": {
+          "checks": 1474,
+          "display": "X11",
+          "failures": [],
+          "frames_sha256_verified": 16,
+          "scenes": [
+            {
+              "actual_ticks": 2051,
+              "elapsed_seconds": 34.20396,
+              "original_deadline_passed": true,
+              "original_deadline_seconds": 600,
+              "scene": "megaflora006-wetland-succession",
+              "target_ticks": 2048
+            },
+            {
+              "actual_ticks": 2051,
+              "elapsed_seconds": 46.903052,
+              "original_deadline_passed": true,
+              "original_deadline_seconds": 600,
+              "scene": "megaflora006-alpine-conifers",
+              "target_ticks": 2048
+            },
+            {
+              "actual_ticks": 2049,
+              "elapsed_seconds": 62.715103,
+              "original_deadline_passed": true,
+              "original_deadline_seconds": 600,
+              "scene": "megaflora006-fungal-underworld",
+              "target_ticks": 2048
+            },
+            {
+              "actual_ticks": 2048,
+              "elapsed_seconds": 344.74311,
+              "original_deadline_passed": true,
+              "original_deadline_seconds": 600,
+              "scene": "megaflora006-mangrove-delta",
+              "target_ticks": 2048
+            },
+            {
+              "actual_ticks": 4096,
+              "elapsed_seconds": 821.267096,
+              "original_deadline_passed": true,
+              "original_deadline_seconds": 1200,
+              "scene": "megaflora006-redwood-valley",
+              "target_ticks": 4096
+            },
+            {
+              "actual_ticks": 2054,
+              "elapsed_seconds": 97.27923,
+              "original_deadline_passed": true,
+              "original_deadline_seconds": 600,
+              "scene": "megaflora006-riparian-woodland",
+              "target_ticks": 2048
+            },
+            {
+              "actual_ticks": 4097,
+              "elapsed_seconds": 408.490107,
+              "original_deadline_passed": true,
+              "original_deadline_seconds": 1200,
+              "scene": "megaflora006-redwood-ravine",
+              "target_ticks": 4096
+            },
+            {
+              "actual_ticks": 2048,
+              "elapsed_seconds": 149.344299,
+              "original_deadline_passed": true,
+              "original_deadline_seconds": 600,
+              "scene": "megaflora006-epiphyte-canyon",
+              "target_ticks": 2048
+            }
+          ],
+          "source_identity": {
+            "art_batch_executor.gd": "47c996f2ce60ca64024665fba959829d25972cd36a0a64c2eca64d1dcf035db8",
+            "art_batch_panel.gd": "be2e1862812790855ea8c4b79a11d03b60d64b5f4569a3d88f48160fa5d08e97",
+            "display": "X11",
+            "expected_native_sha256": "c53988f8fad536c7d8e34c02b53e50dc4718c5cdf7d49cf3db519047dcaa947d",
+            "godot": "4.7-stable (official)",
+            "living_landscapes_006_app_sha256": "356a4642dce48c5fe982637d8a050eed1debe804d8b67ebb2d4a6ee36372302f",
+            "living_landscapes_006_sha256": "86ecc511e89bc7fa7ab0193dee1454037420e961c7950495b1101ac8a98815ed",
+            "material_appearance_lut.gd": "99f4fc315141d3fdf2767207ab54cae3380abee832f2cba284211ca883038cee",
+            "material_renaissance_help.gd": "69d1d00abad4f7fff70dd9ae5a8a019087286dc6104171b2094b6585956ed446",
+            "megaflora_app_sha256": "633e9938a1c5d0c038e12c3cb5652901d8aa9640557ae1547de7fe300af056c8",
+            "megaflora_help.gd": "5bffc62815a6c97037c87f86c1464257a9b0a27bcef01bf8bf687ee5cdea0193",
+            "megaflora_starts.gd": "8f3e5e4a0cb48063aed91a5e34a98e4908e83069231bca6fb640798fe853d7ae",
+            "native_sha256": "c53988f8fad536c7d8e34c02b53e50dc4718c5cdf7d49cf3db519047dcaa947d",
+            "os": "Linux",
+            "shared_workbench.gd": "fd71700431487dd2b5c3539a52ed7f6a94832c125554e47a9975a5a1ddd6158a",
+            "simulation_worker.gd": "f147a132f331670bfb39dc51a784fd94f18e4b676ec2e216786ea99118c0c5b5",
+            "source_sha": "023fd847a904a1e05d549acd3de6c7178445145a",
+            "test_sha256": "a681dd564696d9677c17051c0df8ac6155f87347adf780735ea591c7b68d7599",
+            "workbench_material_audition_scenes.gd": "1f7a154f55af0e7e684154b313405c0b657bcb64e64ed0859fc98223a88215d6",
+            "workbench_paint_editor_controller.gd": "e96a9fb7b3c6b0fa9ba8c7de323a3aa19e6af671c81171b5217325ad765c20a5",
+            "workbench_paint_editor_executor.gd": "003f7bcff6ad5aaedbbd1657e006e8fb921d8d030def281652ce9468b27be4f4",
+            "workbench_paint_editor_history.gd": "dfcb3dcf7a4aa87911a3869041ef3c4eb3e1c6cf5ae6fe497c002debd65bd9d8",
+            "workbench_setup.gd": "d30f40e47eb4071c8fd2ff5622ccfa972285c774b63193f8cf0b47534682fe96"
+          }
+        },
+        "functional": {
+          "checks": 1897,
+          "display": "X11",
+          "failures": [],
+          "frames_sha256_verified": 16,
+          "scenes": [
+            {
+              "actual_ticks": 2054,
+              "authored_reopen_transition": {
+                "applied_request_serial": 5,
+                "native_tick": 0,
+                "previous_generation": 5,
+                "request_applied": true,
+                "request_serial": 5,
+                "scene": "megaflora006-wetland-succession-authored-reopen",
+                "world_generation": 6
+              },
+              "cut_scope": "Source-bound passing test assertions; per-scene cut receipt omitted by original capture-row filtering",
+              "elapsed_seconds": 34.242999,
+              "missing_serialized_007_fields": [
+                "ordinary_eraser_cut",
+                "authored_save_reopen",
+                "exact_live_continuation_claimed"
+              ],
+              "original_deadline_passed": true,
+              "original_deadline_seconds": 600,
+              "scene": "megaflora006-wetland-succession",
+              "target_ticks": 2048
+            },
+            {
+              "actual_ticks": 2050,
+              "authored_reopen_transition": {
+                "applied_request_serial": 7,
+                "native_tick": 0,
+                "previous_generation": 7,
+                "request_applied": true,
+                "request_serial": 7,
+                "scene": "megaflora006-alpine-conifers-authored-reopen",
+                "world_generation": 8
+              },
+              "cut_scope": "Source-bound passing test assertions; per-scene cut receipt omitted by original capture-row filtering",
+              "elapsed_seconds": 51.868989,
+              "missing_serialized_007_fields": [
+                "ordinary_eraser_cut",
+                "authored_save_reopen",
+                "exact_live_continuation_claimed"
+              ],
+              "original_deadline_passed": true,
+              "original_deadline_seconds": 600,
+              "scene": "megaflora006-alpine-conifers",
+              "target_ticks": 2048
+            },
+            {
+              "actual_ticks": 2051,
+              "authored_reopen_transition": {
+                "applied_request_serial": 9,
+                "native_tick": 0,
+                "previous_generation": 9,
+                "request_applied": true,
+                "request_serial": 9,
+                "scene": "megaflora006-fungal-underworld-authored-reopen",
+                "world_generation": 10
+              },
+              "cut_scope": "Source-bound passing test assertions; per-scene cut receipt omitted by original capture-row filtering",
+              "elapsed_seconds": 59.229273,
+              "missing_serialized_007_fields": [
+                "ordinary_eraser_cut",
+                "authored_save_reopen",
+                "exact_live_continuation_claimed"
+              ],
+              "original_deadline_passed": true,
+              "original_deadline_seconds": 600,
+              "scene": "megaflora006-fungal-underworld",
+              "target_ticks": 2048
+            },
+            {
+              "actual_ticks": 2048,
+              "authored_reopen_transition": {
+                "applied_request_serial": 11,
+                "native_tick": 0,
+                "previous_generation": 11,
+                "request_applied": true,
+                "request_serial": 11,
+                "scene": "megaflora006-mangrove-delta-authored-reopen",
+                "world_generation": 12
+              },
+              "cut_scope": "Source-bound passing test assertions; per-scene cut receipt omitted by original capture-row filtering",
+              "elapsed_seconds": 351.849835,
+              "missing_serialized_007_fields": [
+                "ordinary_eraser_cut",
+                "authored_save_reopen",
+                "exact_live_continuation_claimed"
+              ],
+              "original_deadline_passed": true,
+              "original_deadline_seconds": 600,
+              "scene": "megaflora006-mangrove-delta",
+              "target_ticks": 2048
+            },
+            {
+              "actual_ticks": 4096,
+              "authored_reopen_transition": {
+                "applied_request_serial": 13,
+                "native_tick": 0,
+                "previous_generation": 13,
+                "request_applied": true,
+                "request_serial": 13,
+                "scene": "megaflora006-redwood-valley-authored-reopen",
+                "world_generation": 14
+              },
+              "cut_scope": "Source-bound passing test assertions; per-scene cut receipt omitted by original capture-row filtering",
+              "elapsed_seconds": 784.582218,
+              "missing_serialized_007_fields": [
+                "ordinary_eraser_cut",
+                "authored_save_reopen",
+                "exact_live_continuation_claimed"
+              ],
+              "original_deadline_passed": true,
+              "original_deadline_seconds": 1200,
+              "scene": "megaflora006-redwood-valley",
+              "target_ticks": 4096
+            },
+            {
+              "actual_ticks": 2054,
+              "authored_reopen_transition": {
+                "applied_request_serial": 15,
+                "native_tick": 0,
+                "previous_generation": 15,
+                "request_applied": true,
+                "request_serial": 15,
+                "scene": "megaflora006-riparian-woodland-authored-reopen",
+                "world_generation": 16
+              },
+              "cut_scope": "Source-bound passing test assertions; per-scene cut receipt omitted by original capture-row filtering",
+              "elapsed_seconds": 103.03129,
+              "missing_serialized_007_fields": [
+                "ordinary_eraser_cut",
+                "authored_save_reopen",
+                "exact_live_continuation_claimed"
+              ],
+              "original_deadline_passed": true,
+              "original_deadline_seconds": 600,
+              "scene": "megaflora006-riparian-woodland",
+              "target_ticks": 2048
+            },
+            {
+              "actual_ticks": 4099,
+              "authored_reopen_transition": {
+                "applied_request_serial": 17,
+                "native_tick": 0,
+                "previous_generation": 17,
+                "request_applied": true,
+                "request_serial": 17,
+                "scene": "megaflora006-redwood-ravine-authored-reopen",
+                "world_generation": 18
+              },
+              "cut_scope": "Source-bound passing test assertions; per-scene cut receipt omitted by original capture-row filtering",
+              "elapsed_seconds": 395.515635,
+              "missing_serialized_007_fields": [
+                "ordinary_eraser_cut",
+                "authored_save_reopen",
+                "exact_live_continuation_claimed"
+              ],
+              "original_deadline_passed": true,
+              "original_deadline_seconds": 1200,
+              "scene": "megaflora006-redwood-ravine",
+              "target_ticks": 4096
+            },
+            {
+              "actual_ticks": 2053,
+              "authored_reopen_transition": {
+                "applied_request_serial": 19,
+                "native_tick": 0,
+                "previous_generation": 19,
+                "request_applied": true,
+                "request_serial": 19,
+                "scene": "megaflora006-epiphyte-canyon-authored-reopen",
+                "world_generation": 20
+              },
+              "cut_scope": "Source-bound passing test assertions; per-scene cut receipt omitted by original capture-row filtering",
+              "elapsed_seconds": 136.25236,
+              "missing_serialized_007_fields": [
+                "ordinary_eraser_cut",
+                "authored_save_reopen",
+                "exact_live_continuation_claimed"
+              ],
+              "original_deadline_passed": true,
+              "original_deadline_seconds": 600,
+              "scene": "megaflora006-epiphyte-canyon",
+              "target_ticks": 2048
+            }
+          ],
+          "source_identity": {
+            "art_batch_executor.gd": "47c996f2ce60ca64024665fba959829d25972cd36a0a64c2eca64d1dcf035db8",
+            "art_batch_panel.gd": "be2e1862812790855ea8c4b79a11d03b60d64b5f4569a3d88f48160fa5d08e97",
+            "display": "X11",
+            "expected_native_sha256": "c53988f8fad536c7d8e34c02b53e50dc4718c5cdf7d49cf3db519047dcaa947d",
+            "godot": "4.7-stable (official)",
+            "living_landscapes_006_app_sha256": "356a4642dce48c5fe982637d8a050eed1debe804d8b67ebb2d4a6ee36372302f",
+            "living_landscapes_006_sha256": "86ecc511e89bc7fa7ab0193dee1454037420e961c7950495b1101ac8a98815ed",
+            "living_landscapes_007_app_sha256": "7238e0f10075f5543d50844ea59f7e270abc15759ae6f35c416a79b2a86ca7c7",
+            "material_appearance_lut.gd": "99f4fc315141d3fdf2767207ab54cae3380abee832f2cba284211ca883038cee",
+            "material_renaissance_help.gd": "69d1d00abad4f7fff70dd9ae5a8a019087286dc6104171b2094b6585956ed446",
+            "megaflora_app_sha256": "633e9938a1c5d0c038e12c3cb5652901d8aa9640557ae1547de7fe300af056c8",
+            "megaflora_help.gd": "5bffc62815a6c97037c87f86c1464257a9b0a27bcef01bf8bf687ee5cdea0193",
+            "megaflora_starts.gd": "8f3e5e4a0cb48063aed91a5e34a98e4908e83069231bca6fb640798fe853d7ae",
+            "native_sha256": "c53988f8fad536c7d8e34c02b53e50dc4718c5cdf7d49cf3db519047dcaa947d",
+            "os": "Linux",
+            "shared_workbench.gd": "fd71700431487dd2b5c3539a52ed7f6a94832c125554e47a9975a5a1ddd6158a",
+            "simulation_worker.gd": "f147a132f331670bfb39dc51a784fd94f18e4b676ec2e216786ea99118c0c5b5",
+            "source_sha": "023fd847a904a1e05d549acd3de6c7178445145a",
+            "test_sha256": "a681dd564696d9677c17051c0df8ac6155f87347adf780735ea591c7b68d7599",
+            "workbench_material_audition_scenes.gd": "1f7a154f55af0e7e684154b313405c0b657bcb64e64ed0859fc98223a88215d6",
+            "workbench_paint_editor_controller.gd": "e96a9fb7b3c6b0fa9ba8c7de323a3aa19e6af671c81171b5217325ad765c20a5",
+            "workbench_paint_editor_executor.gd": "003f7bcff6ad5aaedbbd1657e006e8fb921d8d030def281652ce9468b27be4f4",
+            "workbench_paint_editor_history.gd": "dfcb3dcf7a4aa87911a3869041ef3c4eb3e1c6cf5ae6fe497c002debd65bd9d8",
+            "workbench_setup.gd": "d30f40e47eb4071c8fd2ff5622ccfa972285c774b63193f8cf0b47534682fe96"
+          }
+        }
+      },
+      "native_inputs_verified": 132,
+      "native_sha256": "c53988f8fad536c7d8e34c02b53e50dc4718c5cdf7d49cf3db519047dcaa947d",
+      "source_tree": "6c269e959195a6eed004c9f390bff117048b5d78"
+    },
+    "windows": {
+      "artifact_id": 15967402724,
+      "artifact_sha256": "f42cfa46bb17d5fc7b8ddb27a4651700ec753b672595a0a8998d5256e24182a2",
+      "declared_CRLF_normalized_inputs": [
+        "tools/swarm45/fixtures/ui_process_q5/windows-create.process.json",
+        "tools/swarm45/fixtures/ui_process_q5/windows-create.stdout.txt",
+        "tools/swarm45/fixtures/ui_process_q5/windows-reopen.process.json",
+        "tools/swarm45/fixtures/ui_process_q5/windows-reopen.stdout.txt"
+      ],
+      "execution_inputs_verified": 2972,
+      "lanes": {
+        "frames": {
+          "checks": 1474,
+          "display": "Windows",
+          "failures": [],
+          "frames_sha256_verified": 16,
+          "scenes": [
+            {
+              "actual_ticks": 2048,
+              "elapsed_seconds": 76.357654,
+              "original_deadline_passed": true,
+              "original_deadline_seconds": 600,
+              "scene": "megaflora006-wetland-succession",
+              "target_ticks": 2048
+            },
+            {
+              "actual_ticks": 2049,
+              "elapsed_seconds": 64.222166,
+              "original_deadline_passed": true,
+              "original_deadline_seconds": 600,
+              "scene": "megaflora006-alpine-conifers",
+              "target_ticks": 2048
+            },
+            {
+              "actual_ticks": 2052,
+              "elapsed_seconds": 83.317602,
+              "original_deadline_passed": true,
+              "original_deadline_seconds": 600,
+              "scene": "megaflora006-fungal-underworld",
+              "target_ticks": 2048
+            },
+            {
+              "actual_ticks": 2048,
+              "elapsed_seconds": 396.878223,
+              "original_deadline_passed": true,
+              "original_deadline_seconds": 600,
+              "scene": "megaflora006-mangrove-delta",
+              "target_ticks": 2048
+            },
+            {
+              "actual_ticks": 4097,
+              "elapsed_seconds": 952.258646,
+              "original_deadline_passed": true,
+              "original_deadline_seconds": 1200,
+              "scene": "megaflora006-redwood-valley",
+              "target_ticks": 4096
+            },
+            {
+              "actual_ticks": 2052,
+              "elapsed_seconds": 125.405994,
+              "original_deadline_passed": true,
+              "original_deadline_seconds": 600,
+              "scene": "megaflora006-riparian-woodland",
+              "target_ticks": 2048
+            },
+            {
+              "actual_ticks": 4098,
+              "elapsed_seconds": 454.012718,
+              "original_deadline_passed": true,
+              "original_deadline_seconds": 1200,
+              "scene": "megaflora006-redwood-ravine",
+              "target_ticks": 4096
+            },
+            {
+              "actual_ticks": 2052,
+              "elapsed_seconds": 176.767903,
+              "original_deadline_passed": true,
+              "original_deadline_seconds": 600,
+              "scene": "megaflora006-epiphyte-canyon",
+              "target_ticks": 2048
+            }
+          ],
+          "source_identity": {
+            "art_batch_executor.gd": "47c996f2ce60ca64024665fba959829d25972cd36a0a64c2eca64d1dcf035db8",
+            "art_batch_panel.gd": "be2e1862812790855ea8c4b79a11d03b60d64b5f4569a3d88f48160fa5d08e97",
+            "display": "Windows",
+            "expected_native_sha256": "0ebf7c518ce1feb1125d9136a0666237d4856ab01deb81c28b2964caea124154",
+            "godot": "4.7-stable (official)",
+            "living_landscapes_006_app_sha256": "356a4642dce48c5fe982637d8a050eed1debe804d8b67ebb2d4a6ee36372302f",
+            "living_landscapes_006_sha256": "86ecc511e89bc7fa7ab0193dee1454037420e961c7950495b1101ac8a98815ed",
+            "material_appearance_lut.gd": "99f4fc315141d3fdf2767207ab54cae3380abee832f2cba284211ca883038cee",
+            "material_renaissance_help.gd": "69d1d00abad4f7fff70dd9ae5a8a019087286dc6104171b2094b6585956ed446",
+            "megaflora_app_sha256": "633e9938a1c5d0c038e12c3cb5652901d8aa9640557ae1547de7fe300af056c8",
+            "megaflora_help.gd": "5bffc62815a6c97037c87f86c1464257a9b0a27bcef01bf8bf687ee5cdea0193",
+            "megaflora_starts.gd": "8f3e5e4a0cb48063aed91a5e34a98e4908e83069231bca6fb640798fe853d7ae",
+            "native_sha256": "0ebf7c518ce1feb1125d9136a0666237d4856ab01deb81c28b2964caea124154",
+            "os": "Windows",
+            "shared_workbench.gd": "fd71700431487dd2b5c3539a52ed7f6a94832c125554e47a9975a5a1ddd6158a",
+            "simulation_worker.gd": "f147a132f331670bfb39dc51a784fd94f18e4b676ec2e216786ea99118c0c5b5",
+            "source_sha": "023fd847a904a1e05d549acd3de6c7178445145a",
+            "test_sha256": "a681dd564696d9677c17051c0df8ac6155f87347adf780735ea591c7b68d7599",
+            "workbench_material_audition_scenes.gd": "1f7a154f55af0e7e684154b313405c0b657bcb64e64ed0859fc98223a88215d6",
+            "workbench_paint_editor_controller.gd": "e96a9fb7b3c6b0fa9ba8c7de323a3aa19e6af671c81171b5217325ad765c20a5",
+            "workbench_paint_editor_executor.gd": "003f7bcff6ad5aaedbbd1657e006e8fb921d8d030def281652ce9468b27be4f4",
+            "workbench_paint_editor_history.gd": "dfcb3dcf7a4aa87911a3869041ef3c4eb3e1c6cf5ae6fe497c002debd65bd9d8",
+            "workbench_setup.gd": "d30f40e47eb4071c8fd2ff5622ccfa972285c774b63193f8cf0b47534682fe96"
+          }
+        },
+        "functional": {
+          "checks": 1897,
+          "display": "Windows",
+          "failures": [],
+          "frames_sha256_verified": 16,
+          "scenes": [
+            {
+              "actual_ticks": 2053,
+              "authored_reopen_transition": {
+                "applied_request_serial": 5,
+                "native_tick": 0,
+                "previous_generation": 5,
+                "request_applied": true,
+                "request_serial": 5,
+                "scene": "megaflora006-wetland-succession-authored-reopen",
+                "world_generation": 6
+              },
+              "cut_scope": "Source-bound passing test assertions; per-scene cut receipt omitted by original capture-row filtering",
+              "elapsed_seconds": 70.836796,
+              "missing_serialized_007_fields": [
+                "ordinary_eraser_cut",
+                "authored_save_reopen",
+                "exact_live_continuation_claimed"
+              ],
+              "original_deadline_passed": true,
+              "original_deadline_seconds": 600,
+              "scene": "megaflora006-wetland-succession",
+              "target_ticks": 2048
+            },
+            {
+              "actual_ticks": 2054,
+              "authored_reopen_transition": {
+                "applied_request_serial": 7,
+                "native_tick": 0,
+                "previous_generation": 7,
+                "request_applied": true,
+                "request_serial": 7,
+                "scene": "megaflora006-alpine-conifers-authored-reopen",
+                "world_generation": 8
+              },
+              "cut_scope": "Source-bound passing test assertions; per-scene cut receipt omitted by original capture-row filtering",
+              "elapsed_seconds": 61.605195,
+              "missing_serialized_007_fields": [
+                "ordinary_eraser_cut",
+                "authored_save_reopen",
+                "exact_live_continuation_claimed"
+              ],
+              "original_deadline_passed": true,
+              "original_deadline_seconds": 600,
+              "scene": "megaflora006-alpine-conifers",
+              "target_ticks": 2048
+            },
+            {
+              "actual_ticks": 2051,
+              "authored_reopen_transition": {
+                "applied_request_serial": 9,
+                "native_tick": 0,
+                "previous_generation": 9,
+                "request_applied": true,
+                "request_serial": 9,
+                "scene": "megaflora006-fungal-underworld-authored-reopen",
+                "world_generation": 10
+              },
+              "cut_scope": "Source-bound passing test assertions; per-scene cut receipt omitted by original capture-row filtering",
+              "elapsed_seconds": 78.946884,
+              "missing_serialized_007_fields": [
+                "ordinary_eraser_cut",
+                "authored_save_reopen",
+                "exact_live_continuation_claimed"
+              ],
+              "original_deadline_passed": true,
+              "original_deadline_seconds": 600,
+              "scene": "megaflora006-fungal-underworld",
+              "target_ticks": 2048
+            },
+            {
+              "actual_ticks": 2049,
+              "authored_reopen_transition": {
+                "applied_request_serial": 11,
+                "native_tick": 0,
+                "previous_generation": 11,
+                "request_applied": true,
+                "request_serial": 11,
+                "scene": "megaflora006-mangrove-delta-authored-reopen",
+                "world_generation": 12
+              },
+              "cut_scope": "Source-bound passing test assertions; per-scene cut receipt omitted by original capture-row filtering",
+              "elapsed_seconds": 387.904187,
+              "missing_serialized_007_fields": [
+                "ordinary_eraser_cut",
+                "authored_save_reopen",
+                "exact_live_continuation_claimed"
+              ],
+              "original_deadline_passed": true,
+              "original_deadline_seconds": 600,
+              "scene": "megaflora006-mangrove-delta",
+              "target_ticks": 2048
+            },
+            {
+              "actual_ticks": 4098,
+              "authored_reopen_transition": {
+                "applied_request_serial": 13,
+                "native_tick": 0,
+                "previous_generation": 13,
+                "request_applied": true,
+                "request_serial": 13,
+                "scene": "megaflora006-redwood-valley-authored-reopen",
+                "world_generation": 14
+              },
+              "cut_scope": "Source-bound passing test assertions; per-scene cut receipt omitted by original capture-row filtering",
+              "elapsed_seconds": 952.715337,
+              "missing_serialized_007_fields": [
+                "ordinary_eraser_cut",
+                "authored_save_reopen",
+                "exact_live_continuation_claimed"
+              ],
+              "original_deadline_passed": true,
+              "original_deadline_seconds": 1200,
+              "scene": "megaflora006-redwood-valley",
+              "target_ticks": 4096
+            },
+            {
+              "actual_ticks": 2048,
+              "authored_reopen_transition": {
+                "applied_request_serial": 15,
+                "native_tick": 0,
+                "previous_generation": 15,
+                "request_applied": true,
+                "request_serial": 15,
+                "scene": "megaflora006-riparian-woodland-authored-reopen",
+                "world_generation": 16
+              },
+              "cut_scope": "Source-bound passing test assertions; per-scene cut receipt omitted by original capture-row filtering",
+              "elapsed_seconds": 127.500565,
+              "missing_serialized_007_fields": [
+                "ordinary_eraser_cut",
+                "authored_save_reopen",
+                "exact_live_continuation_claimed"
+              ],
+              "original_deadline_passed": true,
+              "original_deadline_seconds": 600,
+              "scene": "megaflora006-riparian-woodland",
+              "target_ticks": 2048
+            },
+            {
+              "actual_ticks": 4098,
+              "authored_reopen_transition": {
+                "applied_request_serial": 17,
+                "native_tick": 0,
+                "previous_generation": 17,
+                "request_applied": true,
+                "request_serial": 17,
+                "scene": "megaflora006-redwood-ravine-authored-reopen",
+                "world_generation": 18
+              },
+              "cut_scope": "Source-bound passing test assertions; per-scene cut receipt omitted by original capture-row filtering",
+              "elapsed_seconds": 463.82299,
+              "missing_serialized_007_fields": [
+                "ordinary_eraser_cut",
+                "authored_save_reopen",
+                "exact_live_continuation_claimed"
+              ],
+              "original_deadline_passed": true,
+              "original_deadline_seconds": 1200,
+              "scene": "megaflora006-redwood-ravine",
+              "target_ticks": 4096
+            },
+            {
+              "actual_ticks": 2050,
+              "authored_reopen_transition": {
+                "applied_request_serial": 19,
+                "native_tick": 0,
+                "previous_generation": 19,
+                "request_applied": true,
+                "request_serial": 19,
+                "scene": "megaflora006-epiphyte-canyon-authored-reopen",
+                "world_generation": 20
+              },
+              "cut_scope": "Source-bound passing test assertions; per-scene cut receipt omitted by original capture-row filtering",
+              "elapsed_seconds": 168.300251,
+              "missing_serialized_007_fields": [
+                "ordinary_eraser_cut",
+                "authored_save_reopen",
+                "exact_live_continuation_claimed"
+              ],
+              "original_deadline_passed": true,
+              "original_deadline_seconds": 600,
+              "scene": "megaflora006-epiphyte-canyon",
+              "target_ticks": 2048
+            }
+          ],
+          "source_identity": {
+            "art_batch_executor.gd": "47c996f2ce60ca64024665fba959829d25972cd36a0a64c2eca64d1dcf035db8",
+            "art_batch_panel.gd": "be2e1862812790855ea8c4b79a11d03b60d64b5f4569a3d88f48160fa5d08e97",
+            "display": "Windows",
+            "expected_native_sha256": "0ebf7c518ce1feb1125d9136a0666237d4856ab01deb81c28b2964caea124154",
+            "godot": "4.7-stable (official)",
+            "living_landscapes_006_app_sha256": "356a4642dce48c5fe982637d8a050eed1debe804d8b67ebb2d4a6ee36372302f",
+            "living_landscapes_006_sha256": "86ecc511e89bc7fa7ab0193dee1454037420e961c7950495b1101ac8a98815ed",
+            "living_landscapes_007_app_sha256": "7238e0f10075f5543d50844ea59f7e270abc15759ae6f35c416a79b2a86ca7c7",
+            "material_appearance_lut.gd": "99f4fc315141d3fdf2767207ab54cae3380abee832f2cba284211ca883038cee",
+            "material_renaissance_help.gd": "69d1d00abad4f7fff70dd9ae5a8a019087286dc6104171b2094b6585956ed446",
+            "megaflora_app_sha256": "633e9938a1c5d0c038e12c3cb5652901d8aa9640557ae1547de7fe300af056c8",
+            "megaflora_help.gd": "5bffc62815a6c97037c87f86c1464257a9b0a27bcef01bf8bf687ee5cdea0193",
+            "megaflora_starts.gd": "8f3e5e4a0cb48063aed91a5e34a98e4908e83069231bca6fb640798fe853d7ae",
+            "native_sha256": "0ebf7c518ce1feb1125d9136a0666237d4856ab01deb81c28b2964caea124154",
+            "os": "Windows",
+            "shared_workbench.gd": "fd71700431487dd2b5c3539a52ed7f6a94832c125554e47a9975a5a1ddd6158a",
+            "simulation_worker.gd": "f147a132f331670bfb39dc51a784fd94f18e4b676ec2e216786ea99118c0c5b5",
+            "source_sha": "023fd847a904a1e05d549acd3de6c7178445145a",
+            "test_sha256": "a681dd564696d9677c17051c0df8ac6155f87347adf780735ea591c7b68d7599",
+            "workbench_material_audition_scenes.gd": "1f7a154f55af0e7e684154b313405c0b657bcb64e64ed0859fc98223a88215d6",
+            "workbench_paint_editor_controller.gd": "e96a9fb7b3c6b0fa9ba8c7de323a3aa19e6af671c81171b5217325ad765c20a5",
+            "workbench_paint_editor_executor.gd": "003f7bcff6ad5aaedbbd1657e006e8fb921d8d030def281652ce9468b27be4f4",
+            "workbench_paint_editor_history.gd": "dfcb3dcf7a4aa87911a3869041ef3c4eb3e1c6cf5ae6fe497c002debd65bd9d8",
+            "workbench_setup.gd": "d30f40e47eb4071c8fd2ff5622ccfa972285c774b63193f8cf0b47534682fe96"
+          }
+        }
+      },
+      "native_inputs_verified": 132,
+      "native_sha256": "0ebf7c518ce1feb1125d9136a0666237d4856ab01deb81c28b2964caea124154",
+      "source_tree": "6c269e959195a6eed004c9f390bff117048b5d78"
+    }
+  },
+  "scope": "Independent frozen 023fd source/input/native/frame review of existing 007 workflow graphics; not new graphical execution, no physical owner acceptance",
+  "source": "023fd847a904a1e05d549acd3de6c7178445145a",
+  "workflow_run": 47589316245
+}

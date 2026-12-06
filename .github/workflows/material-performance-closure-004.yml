@@ -1677,6 +1677,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 240
     strategy:
+      max-parallel: 4
       fail-fast: false
       matrix:
         allocation: [1, 2, 3, 4]
@@ -1757,6 +1758,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 270
     strategy:
+      max-parallel: 8
       fail-fast: false
       matrix:
         workers: [1, 2]

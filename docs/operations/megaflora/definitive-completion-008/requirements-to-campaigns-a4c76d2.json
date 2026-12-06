@@ -1,0 +1,519 @@
+{
+  "schema": "cybersand.megaflora008.requirements-to-campaigns.v1",
+  "disposition": "Draft/HOLD",
+  "source_commit": "a4c76d2b780c73363845674ff4fe8f8e96f9f733",
+  "source_tree": "c095370728d07a6645c0481560f3a5a883a66900",
+  "original_register": {
+    "path": "docs/audits/material-renaissance-admission-closure-003/historical-admission-register.json",
+    "sha256": "17d0a3b0e697f7f0fce492d096761ed236e2ccb04b2153a97fc3bc7bd1aec5fd",
+    "requirements": 45,
+    "mandatory": 37
+  },
+  "campaigns": {
+    "main": {
+      "workflow": ".github/workflows/megaflora-008-qualification.yml",
+      "source_commit": "a4c76d2b780c73363845674ff4fe8f8e96f9f733",
+      "workflow_sha256": "9ceb8776f0555a7e5fc7fb01d4b0a2786ac039f2d799f1ea22d27de8db99b83d",
+      "run_id": 47623368733,
+      "run_attempt": 1,
+      "logical_jobs": 27
+    },
+    "supplements": {
+      "workflow": ".github/workflows/megaflora-008-supplements.yml",
+      "apparatus_commit": "2bc662059896cffb770d6d83b42a4a345386d4dd",
+      "native_source_commit": "a4c76d2b780c73363845674ff4fe8f8e96f9f733",
+      "workflow_sha256": "b1a68a1e8fbfb36e206a56d44c6a0a2d694d60370a9c3b2b6e8b700157815c69",
+      "run_id": 47624191452,
+      "run_attempt": 1,
+      "logical_jobs": 4
+    }
+  },
+  "mandatory_requirements": [
+    {
+      "id": "registration",
+      "required_for_hosted_admission": true,
+      "evidence_routes": [
+        "registration"
+      ],
+      "qualification_note": "All exact source, complete population, natural process and original validator predicates require retained independent evidence. Mapping alone supplies no pass."
+    },
+    {
+      "id": "native-materials",
+      "required_for_hosted_admission": true,
+      "evidence_routes": [
+        "source"
+      ],
+      "qualification_note": "All exact source, complete population, natural process and original validator predicates require retained independent evidence. Mapping alone supplies no pass."
+    },
+    {
+      "id": "material-retention",
+      "required_for_hosted_admission": true,
+      "evidence_routes": [
+        "performance",
+        "amd-renewal",
+        "supp:selected-ordinary-causal"
+      ],
+      "qualification_note": "Selected-baseline causal evidence is additional; legacy and supported AMD cohorts remain unchanged."
+    },
+    {
+      "id": "native-exactness",
+      "required_for_hosted_admission": true,
+      "evidence_routes": [
+        "exact-optimizations",
+        "source"
+      ],
+      "qualification_note": "All exact source, complete population, natural process and original validator predicates require retained independent evidence. Mapping alone supplies no pass."
+    },
+    {
+      "id": "windows-build",
+      "required_for_hosted_admission": true,
+      "evidence_routes": [
+        "windows-build"
+      ],
+      "qualification_note": "All exact source, complete population, natural process and original validator predicates require retained independent evidence. Mapping alone supplies no pass."
+    },
+    {
+      "id": "windows-msvc",
+      "required_for_hosted_admission": true,
+      "evidence_routes": [
+        "windows-native"
+      ],
+      "qualification_note": "All exact source, complete population, natural process and original validator predicates require retained independent evidence. Mapping alone supplies no pass."
+    },
+    {
+      "id": "linux-build",
+      "required_for_hosted_admission": true,
+      "evidence_routes": [
+        "linux-build"
+      ],
+      "qualification_note": "All exact source, complete population, natural process and original validator predicates require retained independent evidence. Mapping alone supplies no pass."
+    },
+    {
+      "id": "linux-application",
+      "required_for_hosted_admission": true,
+      "evidence_routes": [
+        "linux"
+      ],
+      "qualification_note": "All exact source, complete population, natural process and original validator predicates require retained independent evidence. Mapping alone supplies no pass."
+    },
+    {
+      "id": "windows-application",
+      "required_for_hosted_admission": true,
+      "evidence_routes": [
+        "windows-app"
+      ],
+      "qualification_note": "All exact source, complete population, natural process and original validator predicates require retained independent evidence. Mapping alone supplies no pass."
+    },
+    {
+      "id": "linux-legacy-application",
+      "required_for_hosted_admission": true,
+      "evidence_routes": [
+        "linux-legacy-app"
+      ],
+      "qualification_note": "All exact source, complete population, natural process and original validator predicates require retained independent evidence. Mapping alone supplies no pass."
+    },
+    {
+      "id": "windows-legacy-application",
+      "required_for_hosted_admission": true,
+      "evidence_routes": [
+        "windows-legacy-app"
+      ],
+      "qualification_note": "All exact source, complete population, natural process and original validator predicates require retained independent evidence. Mapping alone supplies no pass."
+    },
+    {
+      "id": "botanical-original-costs",
+      "required_for_hosted_admission": true,
+      "evidence_routes": [
+        "botanical-costs",
+        "predecessor-recovery-supplement"
+      ],
+      "qualification_note": "Retain original active/maturity/cost populations and deadlines. Delayed predecessor recovery is separate fixed-time evidence; no relabelling tick8192 and no cross-lineage biological parity claim."
+    },
+    {
+      "id": "windows-package",
+      "required_for_hosted_admission": true,
+      "evidence_routes": [
+        "external:exact-source portable producer and original payload custody"
+      ],
+      "qualification_note": "All exact source, complete population, natural process and original validator predicates require retained independent evidence. Mapping alone supplies no pass.",
+      "archive_scope": "separate source-matched engineering qualification archive, original inherited packager and consumers"
+    },
+    {
+      "id": "windows-assembly",
+      "required_for_hosted_admission": true,
+      "evidence_routes": [
+        "external:complete inherited relocated extraction predicates"
+      ],
+      "qualification_note": "Actual extracted40-frame audition, MR001/MR002 galleries+RAMCACHE, original13 botanical, isolated authoring and launcher; checkout producer evidence does not substitute.",
+      "archive_scope": "separate source-matched engineering qualification archive, original inherited packager and consumers"
+    },
+    {
+      "id": "windows-independent-extraction",
+      "required_for_hosted_admission": true,
+      "evidence_routes": [
+        "external:all six inherited independent commands and shipped launcher"
+      ],
+      "qualification_note": "All six inherited processes plus shipped launcher, same archive hash/native/engine, fresh spaced extraction, unrelated cwd and isolated profile; eight-only Living Landscapes does not substitute.",
+      "archive_scope": "separate source-matched engineering qualification archive, original inherited packager and consumers"
+    },
+    {
+      "id": "matched-botanical-monument-512x512",
+      "required_for_hosted_admission": true,
+      "evidence_routes": [
+        "matched-timing",
+        "review:exact original matrix case botanical-monument-512x512"
+      ],
+      "qualification_note": "All exact source, complete population, natural process and original validator predicates require retained independent evidence. Mapping alone supplies no pass."
+    },
+    {
+      "id": "matched-botanical-forest-512x512",
+      "required_for_hosted_admission": true,
+      "evidence_routes": [
+        "matched-timing",
+        "review:exact original matrix case botanical-forest-512x512"
+      ],
+      "qualification_note": "All exact source, complete population, natural process and original validator predicates require retained independent evidence. Mapping alone supplies no pass."
+    },
+    {
+      "id": "matched-botanical-fungal-512x512",
+      "required_for_hosted_admission": true,
+      "evidence_routes": [
+        "matched-timing",
+        "review:exact original matrix case botanical-fungal-512x512"
+      ],
+      "qualification_note": "All exact source, complete population, natural process and original validator predicates require retained independent evidence. Mapping alone supplies no pass."
+    },
+    {
+      "id": "matched-botanical-forest-2048x1024",
+      "required_for_hosted_admission": true,
+      "evidence_routes": [
+        "matched-timing",
+        "review:exact original matrix case botanical-forest-2048x1024"
+      ],
+      "qualification_note": "All exact source, complete population, natural process and original validator predicates require retained independent evidence. Mapping alone supplies no pass."
+    },
+    {
+      "id": "matched-botanical-forest-8192x1024",
+      "required_for_hosted_admission": true,
+      "evidence_routes": [
+        "matched-timing",
+        "review:exact original matrix case botanical-forest-8192x1024",
+        "extended-controls"
+      ],
+      "qualification_note": "All exact source, complete population, natural process and original validator predicates require retained independent evidence. Mapping alone supplies no pass."
+    },
+    {
+      "id": "matched-botanical-fungal-8192x1024",
+      "required_for_hosted_admission": true,
+      "evidence_routes": [
+        "matched-timing",
+        "review:exact original matrix case botanical-fungal-8192x1024"
+      ],
+      "qualification_note": "All exact source, complete population, natural process and original validator predicates require retained independent evidence. Mapping alone supplies no pass."
+    },
+    {
+      "id": "matched-botanical-rested-cut-recovery-2048x1024",
+      "required_for_hosted_admission": true,
+      "evidence_routes": [
+        "matched-timing",
+        "review:exact original matrix case botanical-rested-cut-recovery-2048x1024"
+      ],
+      "qualification_note": "All exact source, complete population, natural process and original validator predicates require retained independent evidence. Mapping alone supplies no pass."
+    },
+    {
+      "id": "ordinary-material-tail",
+      "required_for_hosted_admission": true,
+      "evidence_routes": [
+        "performance",
+        "amd-renewal",
+        "supp:selected-ordinary-causal",
+        "review:all original raw native intervals"
+      ],
+      "qualification_note": "Median >=0.95 and p95/p99 <=1.10; retain all supported adverse allocations. Screening jobs are not execution passes."
+    },
+    {
+      "id": "independent-linux-exact-byte-review",
+      "required_for_hosted_admission": true,
+      "evidence_routes": [
+        "exact-optimizations",
+        "review:complete exact and sanitizer artifact bytes"
+      ],
+      "qualification_note": "All exact source, complete population, natural process and original validator predicates require retained independent evidence. Mapping alone supplies no pass."
+    },
+    {
+      "id": "independent-msvc-native-byte-review",
+      "required_for_hosted_admission": true,
+      "evidence_routes": [
+        "windows-native",
+        "review:complete native exact and binary artifact bytes"
+      ],
+      "qualification_note": "All exact source, complete population, natural process and original validator predicates require retained independent evidence. Mapping alone supplies no pass."
+    },
+    {
+      "id": "original-largest-candidate-single-worker",
+      "required_for_hosted_admission": true,
+      "evidence_routes": [
+        "botanical-costs",
+        "matched-timing",
+        "review:original8192x1024 w1 32768tick candidate within600native seconds"
+      ],
+      "qualification_note": "All exact source, complete population, natural process and original validator predicates require retained independent evidence. Mapping alone supplies no pass."
+    },
+    {
+      "id": "original-early-cut-rest-precondition",
+      "required_for_hosted_admission": true,
+      "evidence_routes": [
+        "recovery-protocols",
+        "science-linux",
+        "science-windows",
+        "review:explicit current008 prospective A/B owner authority"
+      ],
+      "qualification_note": "Historical status remains failed. Only admission disposition may be satisfied by owner008-authorized prospective A/B successors; unrelated performance/predecessor contracts remain."
+    },
+    {
+      "id": "amd-mature-rest-coverage",
+      "required_for_hosted_admission": true,
+      "evidence_routes": [
+        "amd-renewal",
+        "review:actual supported CPU receipts and full1/2/4/6worker mature cohorts"
+      ],
+      "qualification_note": "All exact source, complete population, natural process and original validator predicates require retained independent evidence. Mapping alone supplies no pass."
+    },
+    {
+      "id": "renewed-monumental-native-preservation",
+      "required_for_hosted_admission": true,
+      "evidence_routes": [
+        "supp:monumental",
+        "review:all4 woody32768tick and full16384tick Megatransect literals"
+      ],
+      "qualification_note": "All exact source, complete population, natural process and original validator predicates require retained independent evidence. Mapping alone supplies no pass."
+    },
+    {
+      "id": "renewed-native-world-residency",
+      "required_for_hosted_admission": true,
+      "evidence_routes": [
+        "supp:residency",
+        "review:all112 World lifetimes, exact physical state and observed retirement"
+      ],
+      "qualification_note": "First008 attempt fails full-02-candidate generation3 immediate process_threads2; retain run47624191452 artifact15977331143. Cause investigation is separate, no pass inferred from zero live storage."
+    },
+    {
+      "id": "source-bound-desktop-runtime-custody",
+      "required_for_hosted_admission": true,
+      "evidence_routes": [
+        "linux-build",
+        "windows-build",
+        "review:complete source/native/application inputs and actual runtime bytes"
+      ],
+      "qualification_note": "All exact source, complete population, natural process and original validator predicates require retained independent evidence. Mapping alone supplies no pass."
+    },
+    {
+      "id": "final-runtime-lfs-publication",
+      "required_for_hosted_admission": true,
+      "evidence_routes": [
+        "blocked:explicit owner authorization absent",
+        "blocked:source-qualified runtime publication and LFS bindings"
+      ],
+      "qualification_note": "Mandatory original requirement remains blocked under explicit current no-production-pointer authorization. No demotion, implicit authorization, or runtime publication claim."
+    },
+    {
+      "id": "documentation-and-provenance",
+      "required_for_hosted_admission": true,
+      "evidence_routes": [
+        "documentation",
+        "review:final exact-source adoption and source-dependent receipts"
+      ],
+      "qualification_note": "All exact source, complete population, natural process and original validator predicates require retained independent evidence. Mapping alone supplies no pass."
+    },
+    {
+      "id": "independent-desktop-application-byte-review",
+      "required_for_hosted_admission": true,
+      "evidence_routes": [
+        "linux",
+        "windows-app",
+        "linux-legacy-app",
+        "windows-legacy-app",
+        "review:all23 originals and198 material slots both actual platforms"
+      ],
+      "qualification_note": "All exact source, complete population, natural process and original validator predicates require retained independent evidence. Mapping alone supplies no pass."
+    },
+    {
+      "id": "largest-forest-literal-state-and-supported-restore",
+      "required_for_hosted_admission": true,
+      "evidence_routes": [
+        "supp:largest",
+        "review:all13 literal checkpoints,32768 semantic rows,64 Restore continuation ticks"
+      ],
+      "qualification_note": "All exact source, complete population, natural process and original validator predicates require retained independent evidence. Mapping alone supplies no pass."
+    },
+    {
+      "id": "independent-sealed-owner-archive-byte-review",
+      "required_for_hosted_admission": true,
+      "evidence_routes": [
+        "review:complete sealed archive and all inherited plus008 extraction receipts"
+      ],
+      "qualification_note": "All exact source, complete population, natural process and original validator predicates require retained independent evidence. Mapping alone supplies no pass.",
+      "archive_scope": "separate source-matched engineering qualification archive, original inherited packager and consumers"
+    },
+    {
+      "id": "frozen-publication-source-contract",
+      "required_for_hosted_admission": true,
+      "evidence_routes": [
+        "review:raw package-member manifests before registered canonical source-ledger normalization"
+      ],
+      "qualification_note": "Corrected separately versioned raw/canonical validator is distinct from frozen6571 failure and from runtime publication.",
+      "archive_scope": "separate source-matched engineering qualification archive, original inherited packager and consumers"
+    }
+  ],
+  "optional_original_requirements": [
+    {
+      "id": "standard-draft-suppressed-pr-gates",
+      "required_for_hosted_admission": false,
+      "disposition": "retain original record; no pass inferred"
+    },
+    {
+      "id": "pre-reset-unpublished-raw-custody",
+      "required_for_hosted_admission": false,
+      "disposition": "retain original record; no pass inferred"
+    },
+    {
+      "id": "exact-live-wave-save-continuation",
+      "required_for_hosted_admission": false,
+      "disposition": "retain original record; no pass inferred"
+    },
+    {
+      "id": "cumulative-wasm-runtime-execution",
+      "required_for_hosted_admission": false,
+      "disposition": "retain original record; no pass inferred"
+    },
+    {
+      "id": "physical-owner-windows-acceptance",
+      "required_for_hosted_admission": false,
+      "disposition": "retain original record; no pass inferred"
+    },
+    {
+      "id": "independent-intel-tail-causal-byte-review",
+      "required_for_hosted_admission": false,
+      "disposition": "retain original record; no pass inferred"
+    },
+    {
+      "id": "restored-c9-unselected-evidence-custody",
+      "required_for_hosted_admission": false,
+      "disposition": "retain original record; no pass inferred"
+    },
+    {
+      "id": "final-largest-amd-candidate-window-completion",
+      "required_for_hosted_admission": false,
+      "disposition": "retain original record; no pass inferred"
+    }
+  ],
+  "additional008_obligations": {
+    "scientific-successor-a": [
+      "science-linux",
+      "science-windows"
+    ],
+    "scientific-successor-b": [
+      "science-linux",
+      "science-windows"
+    ],
+    "linux-windows-scientific-parity": [
+      "independent raw source-matched science byte join"
+    ],
+    "living-landscapes-linux-graphical": [
+      "living-landscapes-linux"
+    ],
+    "living-landscapes-windows-graphical": [
+      "living-landscapes-windows"
+    ],
+    "portable-windows-producer": [
+      "compact compiler-free008 owner evaluator producer"
+    ],
+    "portable-windows-independent-consumer": [
+      "same compact archive fresh-extraction eight-Living-Landscape graphical consumer"
+    ],
+    "cumulative-adoption-manifest": [
+      "final source-matched manifest"
+    ],
+    "source-dependent-reciprocal-consumers": [
+      "reciprocal-linux",
+      "reciprocal-windows-build",
+      "reciprocal-windows"
+    ]
+  },
+  "portable_extraction_contract": {
+    "authority_inputs": [
+      {
+        "path": "tools/material_convergence/publication.py",
+        "source_commit": "a4c76d2b780c73363845674ff4fe8f8e96f9f733",
+        "sha256": "0ae4c1d8cc5ee1c29aac76f2ffad99cdfd24fd0474a461951c4beb42694bce3b"
+      },
+      {
+        "path": "tools/megaflora_performance/package.py",
+        "source_commit": "a4c76d2b780c73363845674ff4fe8f8e96f9f733",
+        "sha256": "4e93a87ef043ec969b8f9c579fd4ebd79d8c8e3f164bcb540761b4a12ad77435"
+      },
+      {
+        "path": "tools/material_renaissance_002/package.py",
+        "source_commit": "a4c76d2b780c73363845674ff4fe8f8e96f9f733",
+        "sha256": "64eb73f5f3fd72a9a2796238bdd95c9e580c491896251c0d00edf6176fd31c47"
+      },
+      {
+        "path": "tools/package_material_audition_candidate.py",
+        "source_commit": "a4c76d2b780c73363845674ff4fe8f8e96f9f733",
+        "sha256": "3b4ad77d7f01da40b9404f27a09f296f6b3f5be68295a3d52fbbd5227ac1ebfe"
+      },
+      {
+        "path": "tools/material_renaissance_002/audition_contract.py",
+        "source_commit": "a4c76d2b780c73363845674ff4fe8f8e96f9f733",
+        "sha256": "fe4ecef2b7ce82b7a48f4cb8b9314a3d47ea1d7ca222346955024ea50dd87dca"
+      }
+    ],
+    "independent_process_watchdogs_seconds": {
+      "verify": 1200,
+      "diagnostics": 1200,
+      "botanical": 7800,
+      "legacy_botanical": 3000,
+      "native_comparison": 7800,
+      "mature_application": 4500
+    },
+    "independent_additional_predicates": [
+      "exact shipped launcher route/arguments with nonce native JSON/PNG and300s natural shutdown",
+      "raw package-member hash then only registered CRLF-to-LF canonical source-input rule",
+      "both exact source/runtime and qualification/runtime copies",
+      "bundled exact MSVC report and source-bound control/candidate comparison binaries",
+      "all3 native QUICK cases, ABBA, workers[1], original600native-second budgets and complete raw review",
+      "fresh Windows spaced extraction, unrelated cwd and isolated profile",
+      "exact engine/native/source/tree/candidate/package hashes",
+      "same immutable archive and complete manifest revalidated after execution"
+    ],
+    "relocated_additional_predicates": {
+      "audition_actual_graphical_frames": 40,
+      "audition_native_readback_json": true,
+      "audition_native_witness_families": [
+        "density",
+        "viscosity",
+        "reaction",
+        "owner-adversaries",
+        "ordinary-workbench",
+        "ordinary-demo"
+      ],
+      "renaissance001_scenes": 4,
+      "renaissance002_scenes": 6,
+      "ramcache_required": true,
+      "botanical_original_scenes": 13,
+      "isolated_authoring_watchdogs_seconds": {
+        "test_material_lab_ui": 1800,
+        "test_material_lab_world": 1800
+      },
+      "shipped_launcher_nonce_native_json_png_engine_log": true,
+      "launcher_watchdog_seconds": 300
+    },
+    "008_eight_living_landscapes": "additional displayed extraction obligation; cannot replace inherited populations",
+    "parallel_lane_join": "Require identical archive hash/bytes, source/tree, native, engine and package/candidate manifests; retain every original process and validator predicate; version join apparatus separately",
+    "archive_scope": "Original relocated and six-process independent predicates apply to the separate engineering archive. The compact compiler-free008 owner evaluator has separate producer, independent Living Landscapes execution and immutable-payload receipts. Both archives bind the same frozen application/native source; receipts are never mixed across archive hashes."
+  },
+  "all_original_requirements_accounted": true,
+  "mapping_is_execution_or_admission_evidence": false,
+  "runtime_publication_authorized": false,
+  "physical_owner_acceptance": false
+}

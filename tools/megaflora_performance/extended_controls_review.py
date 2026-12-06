@@ -26,16 +26,20 @@ def inspect(path, repository, apparatus_ref):
     report = json.loads(path.read_text())
     base = path.parent
     reg = report["registration"]
-    require(report["schema"] == "cybersand.material-closure-004.extended-controls-comparison.v1"
+    population = reg.get("population", protocol.ORIGINAL_POPULATION)
+    expected_workers = protocol.required_workers(population)
+    selected_apparatus = protocol.apparatus(population)
+    require(report["schema"] == protocol.schema("comparison", population)
             and report["status"] == "executed-pending-independent-review"
-            and report["control"] == protocol.CONTROL and reg == protocol.registration(reg["workers"], reg["blocks"])
-            and reg["workers"] in ([1], [2], [1, 2]) and reg["blocks"] in (1, 2), "extended registration differs")
+            and report["control"] == protocol.CONTROL
+            and reg == protocol.registration(reg["workers"], reg["blocks"], population)
+            and reg["blocks"] in (1, 2), "extended registration differs")
     controller = json.loads((base / "execution-inputs.json").read_text())
     require(controller["report_sha256"] == compare.digest(path) and controller["apparatus_ref"] == apparatus_ref,
             "extended controller identity differs")
     require(controller["candidate_source"] == report["candidate"] and controller["control_source"] == protocol.CONTROL,
             "extended controller source join differs")
-    expected_controller_inputs = {protocol.APPARATUS.as_posix(), "native/bench/megaflora_scale.cpp",
+    expected_controller_inputs = {selected_apparatus.as_posix(), "native/bench/megaflora_scale.cpp",
             *["tools/megaflora_performance/" + name for name in
               ("extended_controls.py", "extended_controls_review.py", "extended_window.py", "recovery_protocols.py",
                "maturity_witness.py", "compare.py", "timing.py")]}
@@ -47,7 +51,7 @@ def inspect(path, repository, apparatus_ref):
         require(len(raw) == entry["bytes"] and hashlib.sha256(raw).hexdigest() == entry["sha256"]
                 and raw == custody.git(repository, "show", apparatus_ref + ":" + entry["path"]), "controller bytes differ from committed observer")
     sources = report["source_inputs"]
-    app = protocol.APPARATUS.as_posix()
+    app = selected_apparatus.as_posix()
     original = "native/bench/megaflora_scale.cpp"
     app_sha = hashlib.sha256(custody.git(repository, "show", apparatus_ref + ":" + app)).hexdigest()
     parent = custody.git(repository, "show", protocol.CONTROL + ":" + original)
@@ -95,10 +99,14 @@ def inspect(path, repository, apparatus_ref):
             executable = base / "build" / role / Path(process["command"][0]).name
             require(compare.digest(executable) == report["builds"][role]["binary_sha256"], "native executable bytes differ")
             native_reg = json.loads((directory.parent / "supplementary-contract.json").read_text())
-            require(native_reg == {"schema": "cybersand.material-closure-004.extended-control.v1", "case": protocol.CASE,
+            namespace = "material-closure-004" if population == protocol.ORIGINAL_POPULATION else "megaflora-008"
+            expected_native_reg = {"schema": f"cybersand.{namespace}.extended-control.v1", "case": protocol.CASE,
                     "ticks": 32768, "workers": workers, "original_native_budget_seconds": 600,
                     "supplementary_native_budget_seconds": 3600, "original_requirement_changed": False,
-                    "owner_adjudication_required": True}, "native registration differs")
+                    "owner_adjudication_required": True}
+            if population == protocol.COMPLETE_POPULATION:
+                expected_native_reg["registered_workers"] = expected_workers
+            require(native_reg == expected_native_reg, "native registration differs")
             inventory = recovery_review.inventory(directory, "raw-inventory.json")
             require(set(inventory) == {"ticks.csv", "snapshots.jsonl", "events.jsonl"}, "original raw output population differs")
             result = extended_window.analyze_extended(directory)
@@ -134,14 +142,14 @@ def inspect(path, repository, apparatus_ref):
                        "candidate_absolute_600_second_feasibility": candidates_under_original_budget,
                        "comparison": comparison, "runs": descriptions})
     complete = all(g["comparison"]["qualified_comparison"] for g in groups)
-    return {"schema": "cybersand.material-closure-004.extended-controls-summary.v1",
+    return {"schema": protocol.schema("summary", population),
             "status": "PASS-SUPPLEMENT-ORIGINAL-CENSORING-RETAINED" if complete else "INCOMPLETE-ORIGINAL-CENSORING-RETAINED",
             "candidate_source": report["candidate"], "control_source": protocol.CONTROL,
             "reviewer_source_sha256": compare.digest(Path(__file__)),
             "apparatus_ref": apparatus_ref, "report_sha256": compare.digest(path), "hardware": report["hardware"],
             "registration": reg, "groups": groups, "completed_control_processes": complete_control,
             "completed_candidate_processes": complete_candidate, "all_extended_groups_complete": complete,
-            "required_worker_population_complete": reg["workers"] == [1, 2],
+            "required_worker_population_complete": reg["workers"] == expected_workers,
             "candidate_absolute_600_second_feasibility": all(
                 group["candidate_absolute_600_second_feasibility"] for group in groups),
             "original_requirement_identity": "matched-botanical-forest-8192x1024",

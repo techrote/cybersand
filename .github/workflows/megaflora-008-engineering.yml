@@ -1,0 +1,465 @@
+name: MEGAFLORA-008 inherited engineering delivery
+'on':
+  push:
+    branches:
+    - integration/megaflora-definitive-completion-008
+    paths:
+    - .github/workflows/megaflora-008-engineering.yml
+    - .github/qualification/megaflora_delivery_008_*
+    - .github/qualification/test_megaflora_delivery_008_*
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: megaflora-008-engineering-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  registration:
+    name: Authenticate completed original producer inputs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 185
+    outputs:
+      source: ${{ steps.inputs.outputs.source }}
+      qualification_run: ${{ steps.inputs.outputs.qualification_run }}
+      performance_conclusion: ${{ steps.inputs.outputs.performance_conclusion }}
+      artifact_build: ${{ steps.inputs.outputs.artifact_build }}
+      artifact_native: ${{ steps.inputs.outputs.artifact_native }}
+      artifact_application: ${{ steps.inputs.outputs.artifact_application }}
+      artifact_legacy: ${{ steps.inputs.outputs.artifact_legacy }}
+      artifact_performance: ${{ steps.inputs.outputs.artifact_performance }}
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        persist-credentials: false
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: 7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11
+        persist-credentials: false
+        path: frozen-contract
+        sparse-checkout: tools/material_renaissance_002/audition_contract.py
+        sparse-checkout-cone-mode: false
+        fetch-depth: 1
+    - name: Verify immutable input join guards
+      run: 'python3 .github/qualification/test_megaflora_delivery_008_engineering.py -v
+
+        python3 .github/qualification/test_megaflora_delivery_008_observer.py -v'
+      env:
+        MEGAFLORA_FROZEN_CONTRACT_CHECKOUT: ${{ github.workspace }}/frozen-contract
+    - name: Wait for complete qualified producers, without rebuilding source
+      id: inputs
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: python3 .github/qualification/megaflora_delivery_008_engineering.py register --request .github/qualification/megaflora_delivery_008_engineering_request.json
+        --evidence registration --timeout-seconds 10800
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: megaflora-008-engineering-registration-${{ github.sha }}-${{ github.run_attempt }}
+        path: registration/
+        if-no-files-found: error
+        retention-days: 90
+  producer:
+    name: Assemble CI engineering archive from existing qualified binaries
+    needs: registration
+    runs-on: windows-2022
+    timeout-minutes: 150
+    outputs:
+      artifact_attempt: ${{ steps.identity.outputs.attempt }}
+      archive_artifact_id: ${{ steps.owner_archive.outputs.artifact-id }}
+      archive_sha256: ${{ steps.seal.outputs.archive_sha256 }}
+    env:
+      CYBERSAND_LAB_CXX: C:\mingw64\bin\g++.exe
+      SOURCE: ${{ needs.registration.outputs.source }}
+      QUALIFICATION_RUN: ${{ needs.registration.outputs.qualification_run }}
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      env:
+        GIT_CONFIG_COUNT: '3'
+        GIT_CONFIG_KEY_0: core.autocrlf
+        GIT_CONFIG_VALUE_0: 'false'
+        GIT_CONFIG_KEY_1: core.eol
+        GIT_CONFIG_VALUE_1: lf
+        GIT_CONFIG_KEY_2: core.longpaths
+        GIT_CONFIG_VALUE_2: 'true'
+      with:
+        ref: ${{ env.SOURCE }}
+        fetch-depth: 0
+        persist-credentials: false
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: ${{ github.sha }}
+        persist-credentials: false
+        path: apparatus
+        sparse-checkout: .github/qualification
+    - name: Retain scoped long-path checkout support
+      shell: pwsh
+      run: 'git config --local core.longpaths true
+
+        if ($LASTEXITCODE -ne 0) { throw ''Git long-path configuration failed'' }
+
+        '
+    - name: Record target-OS artifact attempt
+      id: identity
+      shell: pwsh
+      run: '"attempt=$env:GITHUB_RUN_ATTEMPT" | Out-File -Append $env:GITHUB_OUTPUT'
+    - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      with:
+        python-version: '3.12'
+    - name: Stage separately registered exact48 engineering observer
+      shell: pwsh
+      run: 'python apparatus/.github/qualification/megaflora_delivery_008_observer.py prepare --checkout . --output (Join-Path
+        $env:RUNNER_TEMP ''megaflora008-observer-python'')
+
+        if ($LASTEXITCODE -ne 0) { throw ''Separate exact48 observer staging failed'' }
+
+        '
+    - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        github-token: ${{ github.token }}
+        run-id: ${{ env.QUALIFICATION_RUN }}
+        artifact-ids: ${{ needs.registration.outputs.artifact_build }}
+        merge-multiple: true
+        path: build/renaissance-windows
+    - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        github-token: ${{ github.token }}
+        run-id: ${{ env.QUALIFICATION_RUN }}
+        artifact-ids: ${{ needs.registration.outputs.artifact_native }}
+        merge-multiple: true
+        path: evidence/msvc-comparison
+    - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        github-token: ${{ github.token }}
+        run-id: ${{ env.QUALIFICATION_RUN }}
+        artifact-ids: ${{ needs.registration.outputs.artifact_application }}
+        merge-multiple: true
+        path: evidence/application
+    - name: Retain performance evidence even when its gate failed
+      uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        github-token: ${{ github.token }}
+        run-id: ${{ env.QUALIFICATION_RUN }}
+        artifact-ids: ${{ needs.registration.outputs.artifact_performance }}
+        merge-multiple: true
+        path: evidence/performance
+      if: needs.registration.outputs.artifact_performance != ''
+    - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        name: megaflora-008-engineering-registration-${{ github.sha }}-${{ github.run_attempt }}
+        path: evidence/registration
+    - name: Record explicit evaluator performance disposition
+      shell: pwsh
+      run: 'python apparatus/.github/qualification/megaflora_delivery_008_engineering.py performance-status --checkout . --inputs
+        evidence/registration/qualified-inputs.json --performance evidence/performance --output evidence/material-performance-status.json
+
+        if ($LASTEXITCODE -ne 0) { throw ''Original performance disposition failed'' }
+
+        '
+    - name: Authenticate Windows engine and install the source candidate
+      shell: pwsh
+      run: 'git lfs install --local
+
+        git lfs pull --include=''godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll'' --exclude=''''
+
+        if ($LASTEXITCODE -ne 0) { throw ''Rapier materialization failed'' }
+
+        python tools/material_renaissance_002/qualification.py verify --candidate build/renaissance-windows --platform windows
+
+        if ($LASTEXITCODE -ne 0) { throw ''Source candidate identity failed'' }
+
+        Copy-Item build/renaissance-windows/cybersand_native.windows.x86_64.dll godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll
+
+        $archive = Join-Path $env:RUNNER_TEMP ''godot47.zip''
+
+        curl.exe -fL --retry 3 -o $archive ''https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip''
+
+        if ($LASTEXITCODE -ne 0) { throw ''Godot download failed'' }
+
+        $expected = ''41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9''
+
+        if ((Get-FileHash $archive -Algorithm SHA512).Hash.ToLowerInvariant() -ne $expected) { throw ''Godot archive identity
+        failed'' }
+
+        Expand-Archive $archive (Join-Path $env:RUNNER_TEMP ''godot47'')
+
+        ''GODOT='' + (Join-Path $env:RUNNER_TEMP ''godot47/Godot_v4.7-stable_win64_console.exe'') | Out-File -Append $env:GITHUB_ENV
+
+        '
+    - name: Stage engine notices and signed release redistributable
+      shell: pwsh
+      run: "$notices = Join-Path $env:RUNNER_TEMP 'notices'\nNew-Item -ItemType Directory $notices | Out-Null\nforeach ($name\
+        \ in @('LICENSE.txt','COPYRIGHT.txt')) {\n  curl.exe -fL --retry 3 -o (Join-Path $notices $name) \"https://raw.githubusercontent.com/godotengine/godot/5b4e0cb0f/$name\"\
+        \n  if ($LASTEXITCODE -ne 0) { throw 'Godot notices download failed' }\n}\n$runtimeLicense = Join-Path $notices 'Microsoft-Visual-C-Runtime-LICENSE.docx'\n\
+        $developerLicense = Join-Path $notices 'Microsoft-Visual-Studio-2022-LICENSE.docx'\ncurl.exe -fL --retry 3 -o $runtimeLicense\
+        \ 'https://visualstudio.microsoft.com/wp-content/uploads/2021/09/Visual-C-Runtime-2015-2022-License-1.docx'\nif ($LASTEXITCODE\
+        \ -ne 0) { throw 'Microsoft runtime licence download failed' }\ncurl.exe -fL --retry 3 -o $developerLicense 'https://visualstudio.microsoft.com/wp-content/uploads/2021/11/Visual-Studio-2022-Enterprise-Professional-License-EN.docx'\n\
+        if ($LASTEXITCODE -ne 0) { throw 'Microsoft redistribution licence download failed' }\n./tools/ci/stage_windows_vc_runtime.ps1\
+        \ -Output (Join-Path $env:RUNNER_TEMP 'vc-runtime') -License $runtimeLicense -DeveloperLicense $developerLicense\n"
+    - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        github-token: ${{ github.token }}
+        run-id: ${{ env.QUALIFICATION_RUN }}
+        artifact-ids: ${{ needs.registration.outputs.artifact_legacy }}
+        merge-multiple: true
+        path: evidence/legacy-source
+    - name: Seal source-bound cumulative Windows evaluator
+      id: seal
+      shell: pwsh
+      run: '$package = Join-Path $env:RUNNER_TEMP ''megaflora-008-engineering''
+
+        $engine = Join-Path $env:RUNNER_TEMP ''godot47/Godot_v4.7-stable_win64.exe''
+
+        & $env:ENGINEERING_PYTHON -B tools/megaflora_performance/package.py build --candidate build/renaissance-windows --evidence
+        evidence/application/windows --botanical-evidence evidence/application/windows-botanical --application-evidence evidence/application/windows-performance-app
+        --legacy-evidence evidence/legacy-source/legacy-botanical --native-bundle evidence/msvc-comparison/portable-native
+        --exact-evidence evidence/msvc-comparison/exact/report.json --engine $engine --engine-notices (Join-Path $env:RUNNER_TEMP
+        ''notices'') --vc-runtime (Join-Path $env:RUNNER_TEMP ''vc-runtime'') --performance-status evidence/material-performance-status.json
+        --performance-evidence evidence/performance --output $package
+
+        if ($LASTEXITCODE -ne 0) { throw ''Evaluator assembly failed'' }
+
+        python apparatus/.github/qualification/megaflora_delivery_008_observer.py annotate --package $package
+
+
+        if ($LASTEXITCODE -ne 0) { throw ''Separate observer manifest binding failed'' }
+
+
+        & $env:ENGINEERING_PYTHON -B tools/megaflora_performance/package.py seal --output $package --archive delivery/CyberSand-Megaflora-Engineering-008-Windows.zip
+
+        if ($LASTEXITCODE -ne 0) { throw ''Evaluator sealing failed'' }
+
+        & $env:ENGINEERING_PYTHON -B tools/megaflora_performance/package.py verify --output $package
+
+        if ($LASTEXITCODE -ne 0) { throw ''Pristine evaluator verification failed'' }
+
+        $identity = Get-Content delivery/CyberSand-Megaflora-Engineering-008-Windows.identity.json -Raw | ConvertFrom-Json
+
+        "archive_sha256=$($identity.archive_sha256)" | Out-File -Append $env:GITHUB_OUTPUT
+
+        '
+    - name: Retain sealed Draft evaluator for independent consumers
+      id: owner_archive
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: megaflora-008-engineering-archive-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+        path: 'delivery/CyberSand-Megaflora-Engineering-008-Windows.zip
+
+          delivery/CyberSand-Megaflora-Engineering-008-Windows.identity.json
+
+          '
+        if-no-files-found: error
+        retention-days: 90
+    - name: Retain immutable package assembly evidence and failures
+      if: always()
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: megaflora-008-engineering-package-evidence-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+        path: evidence/
+        if-no-files-found: error
+        retention-days: 90
+  relocated:
+    name: Original relocated material/authoring engineering archive consumer
+    needs:
+    - registration
+    - producer
+    runs-on: windows-2022
+    timeout-minutes: 150
+    outputs:
+      artifact_attempt: ${{ steps.identity.outputs.attempt }}
+    env:
+      CYBERSAND_LAB_CXX: C:\mingw64\bin\g++.exe
+      SOURCE: ${{ needs.registration.outputs.source }}
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      env:
+        GIT_CONFIG_COUNT: '3'
+        GIT_CONFIG_KEY_0: core.autocrlf
+        GIT_CONFIG_VALUE_0: 'false'
+        GIT_CONFIG_KEY_1: core.eol
+        GIT_CONFIG_VALUE_1: lf
+        GIT_CONFIG_KEY_2: core.longpaths
+        GIT_CONFIG_VALUE_2: 'true'
+      with:
+        ref: ${{ env.SOURCE }}
+        fetch-depth: 0
+        persist-credentials: false
+    - name: Retain scoped long-path checkout support
+      shell: pwsh
+      run: 'git config --local core.longpaths true
+
+        if ($LASTEXITCODE -ne 0) { throw ''Git long-path configuration failed'' }
+
+        '
+    - name: Record target-OS artifact attempt
+      id: identity
+      shell: pwsh
+      run: '"attempt=$env:GITHUB_RUN_ATTEMPT" | Out-File -Append $env:GITHUB_OUTPUT'
+    - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      with:
+        python-version: '3.12'
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: ${{ github.sha }}
+        persist-credentials: false
+        path: apparatus
+        sparse-checkout: .github/qualification
+    - name: Stage separately registered exact48 engineering observer
+      shell: pwsh
+      run: 'python apparatus/.github/qualification/megaflora_delivery_008_observer.py prepare --checkout . --output (Join-Path
+        $env:RUNNER_TEMP ''megaflora008-observer-python'')
+
+        if ($LASTEXITCODE -ne 0) { throw ''Separate exact48 observer staging failed'' }
+
+        '
+    - name: Download the exact sealed owner artifact
+      uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        artifact-ids: ${{ needs.producer.outputs.archive_artifact_id }}
+        merge-multiple: true
+        path: downloaded
+    - name: Verify the immutable archive in a relocated directory
+      env:
+        EXPECTED_ARCHIVE_SHA256: ${{ needs.producer.outputs.archive_sha256 }}
+      shell: pwsh
+      run: '$archive = Resolve-Path downloaded/CyberSand-Megaflora-Engineering-008-Windows.zip
+
+        $identity = Get-Content downloaded/CyberSand-Megaflora-Engineering-008-Windows.identity.json -Raw | ConvertFrom-Json
+
+        if ($identity.source_commit -ne $env:SOURCE) { throw ''Downloaded archive has another source'' }
+
+        if ($identity.archive_sha256 -ne $env:EXPECTED_ARCHIVE_SHA256) { throw ''Downloaded identity differs from producer
+        output'' }
+
+        if ((Get-FileHash $archive -Algorithm SHA256).Hash.ToLowerInvariant() -ne $env:EXPECTED_ARCHIVE_SHA256) { throw ''Downloaded
+        archive digest differs'' }
+
+        if ((Get-Item $archive).Length -ne $identity.archive_bytes) { throw ''Downloaded archive size differs'' }
+
+        python apparatus/.github/qualification/megaflora_delivery_008_observer.py verify-archive --archive $archive --sha256
+        $env:EXPECTED_ARCHIVE_SHA256
+
+
+        if ($LASTEXITCODE -ne 0) { throw ''Exact48 downloaded observer custody failed'' }
+
+
+        & $env:ENGINEERING_PYTHON -B tools/megaflora_performance/package.py relocated --archive $archive --archive-sha256
+        $env:EXPECTED_ARCHIVE_SHA256 --source $env:SOURCE --evidence evidence/relocated-package
+
+        if ($LASTEXITCODE -ne 0) { throw ''Immutable archive relocated execution failed'' }
+
+        '
+    - name: Retain original relocated execution and failures
+      if: always()
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: megaflora-008-engineering-relocated-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+        path: evidence/
+        if-no-files-found: error
+        retention-days: 90
+  independent:
+    name: Original six-process independent engineering archive consumer
+    needs:
+    - registration
+    - producer
+    runs-on: windows-2022
+    timeout-minutes: 150
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      env:
+        GIT_CONFIG_COUNT: '3'
+        GIT_CONFIG_KEY_0: core.autocrlf
+        GIT_CONFIG_VALUE_0: 'false'
+        GIT_CONFIG_KEY_1: core.eol
+        GIT_CONFIG_VALUE_1: lf
+        GIT_CONFIG_KEY_2: core.longpaths
+        GIT_CONFIG_VALUE_2: 'true'
+      with:
+        ref: ${{ env.SOURCE }}
+        fetch-depth: 0
+        persist-credentials: false
+    - name: Retain scoped long-path checkout support
+      shell: pwsh
+      run: 'git config --local core.longpaths true
+
+        if ($LASTEXITCODE -ne 0) { throw ''Git long-path configuration failed'' }
+
+        '
+    - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      with:
+        python-version: '3.12'
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: ${{ github.sha }}
+        persist-credentials: false
+        path: apparatus
+        sparse-checkout: .github/qualification
+    - name: Stage separately registered exact48 engineering observer
+      shell: pwsh
+      run: 'python apparatus/.github/qualification/megaflora_delivery_008_observer.py prepare --checkout . --output (Join-Path
+        $env:RUNNER_TEMP ''megaflora008-observer-python'')
+
+        if ($LASTEXITCODE -ne 0) { throw ''Separate exact48 observer staging failed'' }
+
+        '
+    - name: Download the exact sealed owner artifact
+      uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        artifact-ids: ${{ needs.producer.outputs.archive_artifact_id }}
+        merge-multiple: true
+        path: downloaded
+    - name: Verify and execute the exact published archive from a new machine
+      env:
+        EXPECTED_ARCHIVE_SHA256: ${{ needs.producer.outputs.archive_sha256 }}
+      shell: pwsh
+      run: '$archive = Resolve-Path downloaded/CyberSand-Megaflora-Engineering-008-Windows.zip
+
+        $identity = Get-Content downloaded/CyberSand-Megaflora-Engineering-008-Windows.identity.json -Raw | ConvertFrom-Json
+
+        if ($identity.source_commit -ne $env:SOURCE) { throw ''Downloaded archive has another source'' }
+
+        if ($identity.archive_sha256 -ne $env:EXPECTED_ARCHIVE_SHA256) { throw ''Downloaded identity differs from producer
+        output'' }
+
+        if ((Get-FileHash $archive -Algorithm SHA256).Hash.ToLowerInvariant() -ne $env:EXPECTED_ARCHIVE_SHA256) { throw ''Downloaded
+        archive digest differs'' }
+
+        if ((Get-Item $archive).Length -ne $identity.archive_bytes) { throw ''Downloaded archive size differs'' }
+
+        python apparatus/.github/qualification/megaflora_delivery_008_observer.py verify-archive --archive $archive --sha256
+        $env:EXPECTED_ARCHIVE_SHA256
+
+
+        if ($LASTEXITCODE -ne 0) { throw ''Exact48 downloaded observer custody failed'' }
+
+
+        & $env:ENGINEERING_PYTHON -B tools/megaflora_performance/package.py independent --archive $archive --archive-sha256
+        $env:EXPECTED_ARCHIVE_SHA256 --source $env:SOURCE --evidence evidence/independent-windows
+
+        if ($LASTEXITCODE -ne 0) { throw ''Immutable archive independent execution failed'' }
+
+        '
+    - name: Replay complete publication consumer contract against the actual archive
+      env:
+        EXPECTED_ARCHIVE_SHA256: ${{ needs.producer.outputs.archive_sha256 }}
+      shell: pwsh
+      run: '& $env:ENGINEERING_PYTHON -B tools/material_convergence/delivery_review.py --source-sha $env:SOURCE --archive
+        downloaded/CyberSand-Megaflora-Engineering-008-Windows.zip --archive-sha256 $env:EXPECTED_ARCHIVE_SHA256 --evidence
+        evidence/independent-windows --output evidence/publication-consumer-review.json
+
+        if ($LASTEXITCODE -ne 0) { throw ''Complete publication consumer verification failed'' }
+
+        '
+    - name: Retain independent execution and original archive identity
+      if: always()
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: megaflora-008-engineering-independent-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+        path: 'evidence/
+
+          downloaded/*.identity.json
+
+          '
+        if-no-files-found: error
+        retention-days: 90
+    env:
+      SOURCE: ${{ needs.registration.outputs.source }}

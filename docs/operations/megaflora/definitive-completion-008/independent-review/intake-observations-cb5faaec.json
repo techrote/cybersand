@@ -1,0 +1,65 @@
+[
+  {
+    "id": "scientific-successor-a",
+    "status": "passed",
+    "reason": "Both original-time active disturbance and observation-derived mature disturbance independently pass source-bound Linux/MSVC raw review and the complete cross-platform semantic/snapshot join. Historical fixed-time rest fails remain retained.",
+    "executed_source_commit": "023fd847a904a1e05d549acd3de6c7178445145a",
+    "independent_complete_input_review": true,
+    "evidence": [
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/science-linux007-review.json",
+        "sha256": "b5e379f1c8b02345734dc576c1de957b466664b6fc6645874650f5c334d01bc2"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/science-windows007-review.json",
+        "sha256": "b7e669c5c438b7918c9104fcef0567336d8978417491d026c6695fcd102dd526"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/science-cross-platform-008.json",
+        "sha256": "d61c07ba4fb5078bab0efc50b0307988d12ab8f122a6085dd84bdd4f10e3de68"
+      }
+    ]
+  },
+  {
+    "id": "scientific-successor-b",
+    "status": "passed",
+    "reason": "Both original-time active disturbance and observation-derived mature disturbance independently pass source-bound Linux/MSVC raw review and the complete cross-platform semantic/snapshot join. Historical fixed-time rest fails remain retained.",
+    "executed_source_commit": "023fd847a904a1e05d549acd3de6c7178445145a",
+    "independent_complete_input_review": true,
+    "evidence": [
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/science-linux007-review.json",
+        "sha256": "b5e379f1c8b02345734dc576c1de957b466664b6fc6645874650f5c334d01bc2"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/science-windows007-review.json",
+        "sha256": "b7e669c5c438b7918c9104fcef0567336d8978417491d026c6695fcd102dd526"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/science-cross-platform-008.json",
+        "sha256": "d61c07ba4fb5078bab0efc50b0307988d12ab8f122a6085dd84bdd4f10e3de68"
+      }
+    ]
+  },
+  {
+    "id": "linux-windows-scientific-parity",
+    "status": "passed",
+    "reason": "Both original-time active disturbance and observation-derived mature disturbance independently pass source-bound Linux/MSVC raw review and the complete cross-platform semantic/snapshot join. Historical fixed-time rest fails remain retained.",
+    "executed_source_commit": "023fd847a904a1e05d549acd3de6c7178445145a",
+    "independent_complete_input_review": true,
+    "evidence": [
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/science-linux007-review.json",
+        "sha256": "b5e379f1c8b02345734dc576c1de957b466664b6fc6645874650f5c334d01bc2"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/science-windows007-review.json",
+        "sha256": "b7e669c5c438b7918c9104fcef0567336d8978417491d026c6695fcd102dd526"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/science-cross-platform-008.json",
+        "sha256": "d61c07ba4fb5078bab0efc50b0307988d12ab8f122a6085dd84bdd4f10e3de68"
+      }
+    ]
+  }
+]

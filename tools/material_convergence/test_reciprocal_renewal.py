@@ -173,6 +173,22 @@ class ReciprocalCustody(unittest.TestCase):
         self.fixture("windows")
         self.assertEqual(subject.verify(SOURCE, self.bundle, self.execution)["status"], "passed")
 
+    def test_008_route_preserves_complete_portable_consumer_custody(self):
+        report, result = self.fixture("windows")
+        for context in (report["build_context"], result["context"]):
+            context.update(branch=subject.MEGAFLORA_BRANCH, workflow=subject.MEGAFLORA_WORKFLOW)
+        subject.write(self.bundle / subject.MANIFEST, report)
+        result["build_manifest_sha256"] = subject.digest(self.bundle / subject.MANIFEST)
+        subject.write(self.execution / subject.EXECUTION, result)
+        subject.write(self.execution / "binding.json", subject.binding(report, subject.digest(self.execution / subject.EXECUTION)))
+        self.assertEqual("passed", subject.verify(SOURCE, self.bundle, self.execution)["status"])
+        # Both routes are allowed individually; their receipts cannot be joined.
+        result["context"].update(branch=subject.BRANCH, workflow=subject.WORKFLOW)
+        subject.write(self.execution / subject.EXECUTION, result)
+        subject.write(self.execution / "binding.json", subject.binding(report, subject.digest(self.execution / subject.EXECUTION)))
+        with self.assertRaisesRegex(ValueError, "producer join differs"):
+            subject.verify(SOURCE, self.bundle, self.execution)
+
     def test_portable_reader_rejects_wrong_binary_source_object_and_log(self):
         self.fixture("linux")
         for relative in ("payload/gentek_reciprocal", "objects/gentek_reciprocal", "objects/reciprocal.o",
@@ -247,6 +263,43 @@ class ReciprocalCustody(unittest.TestCase):
             if case == "mosaic dimensions": forged["input"]["mosaic"]["width"] = 1
             with self.subTest(case=case), self.assertRaises(ValueError):
                 subject.single_result(json.dumps(forged).encode(), SOURCE, self.definition)
+
+
+class ExactHostedRoutes(unittest.TestCase):
+    def environment(self, branch, workflow):
+        return {"GITHUB_REPOSITORY": "techrote/cybersand", "GITHUB_REF": "refs/heads/" + branch,
+                "GITHUB_WORKFLOW_REF": "techrote/cybersand/" + workflow + "@refs/heads/" + branch,
+                "GITHUB_SHA": SOURCE, "GITHUB_EVENT_NAME": "workflow_dispatch",
+                "GITHUB_RUN_ID": "123", "GITHUB_RUN_ATTEMPT": "1", "GITHUB_JOB": "fixture-only"}
+
+    def test_only_registered_exact_pairs_accept_for_both_reader_and_execution(self):
+        with patch.object(subject, "git", return_value=(SOURCE + "\n").encode()):
+            for branch, workflow in subject.HOSTED_ROUTES.items():
+                with self.subTest(branch=branch), patch.dict(subject.os.environ, self.environment(branch, workflow), clear=True):
+                    value = subject.context(SOURCE)
+                    subject.verify_context(value, SOURCE, value["host_os"])
+                    self.assertEqual((branch, workflow), (value["branch"], value["workflow"]))
+                    helpers = subject.build_helpers(workflow)
+                    self.assertEqual([workflow], [path for path in helpers if path.startswith(".github/workflows/")])
+
+    def test_mismatched_pairs_unregistered_branches_and_wrong_head_refuse(self):
+        pairs = ((subject.BRANCH, subject.MEGAFLORA_WORKFLOW),
+                 (subject.MEGAFLORA_BRANCH, subject.WORKFLOW),
+                 ("integration/unregistered", subject.MEGAFLORA_WORKFLOW))
+        with patch.object(subject, "git", return_value=(SOURCE + "\n").encode()):
+            for branch, workflow in pairs:
+                with self.subTest(branch=branch, workflow=workflow), patch.dict(subject.os.environ, self.environment(branch, workflow), clear=True):
+                    with self.assertRaisesRegex(ValueError, "exact-source hosted workflow"):
+                        subject.context(SOURCE)
+                    with self.assertRaisesRegex(ValueError, "hosted source/run/target context differs"):
+                        subject.verify_context({"repository": "techrote/cybersand", "branch": branch,
+                                                "workflow": workflow}, SOURCE, "Linux")
+        with patch.dict(subject.os.environ, self.environment(subject.MEGAFLORA_BRANCH, subject.MEGAFLORA_WORKFLOW), clear=True):
+            with patch.object(subject, "git", return_value=("b" * 40 + "\n").encode()):
+                with self.assertRaisesRegex(ValueError, "checkout differs"):
+                    subject.context(SOURCE)
+        with self.assertRaisesRegex(ValueError, "unregistered source-coherence workflow"):
+            subject.build_helpers(".github/workflows/unregistered.yml")
 
 
 if __name__ == "__main__":

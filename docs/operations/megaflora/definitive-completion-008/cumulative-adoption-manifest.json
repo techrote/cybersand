@@ -1,0 +1,389 @@
+{
+  "schema": "cybersand.megaflora-008.cumulative-adoption.v1",
+  "mission": "MEGAFLORA-DEFINITIVE-COMPLETION-008",
+  "target_programme": "CUMULATIVE-MECHANICAL-MATERIAL-CONVERGENCE-001",
+  "disposition": "Experimental / Draft / HOLD",
+  "repository": "https://github.com/techrote/cybersand",
+  "pull_request": 967,
+  "principal_pr": 945,
+  "material_dependency_pr": 887,
+  "programme_issue": 839,
+  "selected_product": {
+    "source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+    "source_tree": "8337bea4497d4e1b6f85be2099172ed579f6219b",
+    "implementation_restoration_commit": "0db67b88d675d4bf6b70853a65fdb4676806f456",
+    "frozen_predecessor": "023fd847a904a1e05d549acd3de6c7178445145a",
+    "strong_original_native_baseline": "5e8e6b2f80a40c41bad7323a9f3a13754389f167",
+    "product_git_trees": {
+      "native": "33eb31b6b14a447859b04d8a519d162f2b3e69ee",
+      "native/src": "31811d85ae53669f6b9dc0d0dfb637dd4e07cc78",
+      "native/include": "d6c0d28bfcceec1ad2a049e1ba54b7387e7b802c",
+      "native/bench": "1a4e0b3ad70fd2e2f8e771f92e69e07aef32c000",
+      "godot": "0a11a32595990992c2868b86953bb8694ef4c484",
+      "godot/native_extension": "2e19d33c9511d8d7be941687610670594e318be4",
+      "godot/scripts": "f53c143ce8f0ec72a649e41ab515729f3f3988e9",
+      "godot/shaders": "ae3db137a477f229ad192138c89e33a296eaaf30",
+      "materials": "1496a462bd271e3e5cb7c2414f49022fc4c1258c",
+      "materials/catalogue": "97135e28cb7a08699c757105444081ea03873669"
+    },
+    "current_delivery_apparatus": "1b84ac45be475572e7c76713e1c3ba939ef0daaa",
+    "delivery_apparatus_tree": "03470d9657e1e37e2a119f21a89e2064d8675469",
+    "native_or_application_rebuild_for_apparatus_only_repair": false,
+    "separately_versioned_apparatus": {
+      "compact_owner_package": "1b84ac45be475572e7c76713e1c3ba939ef0daaa",
+      "original_engineering_archive_exact48": "5310e6d6827f3960442592ae814aa1bd55d6b507",
+      "matched_presentation_abba": "1ed0a32dcd521c67a1a6cfdffe1c0e5e2bfc3e07",
+      "original_pixel_and_lossless_hdr_renewal": "5310e6d6827f3960442592ae814aa1bd55d6b507"
+    }
+  },
+  "retained_functionality": {
+    "material_slots": 198,
+    "botanical_species": 31,
+    "original_authored_landscapes": 23,
+    "additional_living_landscapes": 8,
+    "persistent_cell_bytes": 8,
+    "planning_radius": 1,
+    "presentation_rectangle_cap": 32768,
+    "exact_worker_count_equivalence_required": true,
+    "biology_modified_for_qualification": false
+  },
+  "selection": {
+    "selected": "Complete original selected native implementation; exact native source/header tree restoration. Delivery, provenance, observation and admission corrections are separately versioned.",
+    "ordinary_bypass": {
+      "selected": false,
+      "rejected_qualification_source": "a4c76d2b780c73363845674ff4fe8f8e96f9f733",
+      "causal_comparison_run": 47624191452,
+      "supported_cpu": "AMD EPYC 9V74",
+      "case": "sparse-rest 2048x2048 workers=4",
+      "median_retention": 0.907744213843,
+      "p99_ratio": 1.140513552068,
+      "artifact_id": 15977139971,
+      "artifact_sha256": "a996f35d4bdb6cfdadf4f2222177bac51e22d74bf8915dc5d42f4799c9f06657"
+    },
+    "unselected": [
+      "B1 dispatch",
+      "B2 dispatch",
+      "research/megaflora-007-direction-elision",
+      "local reaction-participant table diagnostic",
+      "local compact-cursor diagnostic"
+    ]
+  },
+  "unchanged_performance_limits": {
+    "ordinary_median_retention_floor": 0.95,
+    "ordinary_p99_ratio_ceiling": 1.1,
+    "original_largest_forest_candidate_native_seconds": 600,
+    "extended_control_observations_separately_registered": true,
+    "advisory_predecessor_numeric_ratio_threshold": null
+  },
+  "registered_runs": [
+    {
+      "id": 47628568126,
+      "url": "https://github.com/techrote/cybersand/actions/runs/47628568126",
+      "role": "complete original and prospective source qualification",
+      "executed_product_source": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+      "apparatus_source": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+      "independent_final_review": "Complete source-bound native,ordinary,science,all28 original matched botanical groups and all4 extended controls independently reduced. Original botanical fixed-rest and largest-control-censor failures remain failed with separate complete contract inputs. Both current desktops and Linux Living pass; original Windows Living timing fails and requires the exact qualified presentation superset.",
+      "actual_workflow_conclusion": "failure"
+    },
+    {
+      "id": 47629145617,
+      "url": "https://github.com/techrote/cybersand/actions/runs/47629145617",
+      "role": "original native preservation and extraction supplements",
+      "executed_product_source": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+      "apparatus_source": "6beaa2f9245773607ae8abea9f7973a5f7e941de",
+      "independent_final_review": "completed original native preservation and process-residency observations independently reduced; see r2-b-observations.json"
+    },
+    {
+      "id": 47629145604,
+      "url": "https://github.com/techrote/cybersand/actions/runs/47629145604",
+      "role": "separately registered bounded process retirement observation",
+      "executed_product_source": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+      "apparatus_source": "6beaa2f9245773607ae8abea9f7973a5f7e941de",
+      "independent_final_review": "passed independently; separately registered bounded process retirement observations do not erase the retained immediate-observer failure"
+    },
+    {
+      "id": 47629145593,
+      "url": "https://github.com/techrote/cybersand/actions/runs/47629145593",
+      "role": "retained default-policy compact producer and failed graphical consumer",
+      "executed_product_source": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+      "apparatus_source": "6beaa2f9245773607ae8abea9f7973a5f7e941de",
+      "independent_final_review": "producer byte custody passed; actual graphical consumer failed Valley original deadline at1315.862199seconds; retained"
+    },
+    {
+      "id": 47629145610,
+      "url": "https://github.com/techrote/cybersand/actions/runs/47629145610",
+      "role": "retained engineering packaging attempt before exact48 observer correction",
+      "executed_product_source": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+      "apparatus_source": "6beaa2f9245773607ae8abea9f7973a5f7e941de",
+      "independent_final_review": "no final engineering admission credit; successor47638485900 required"
+    },
+    {
+      "id": 47633057522,
+      "url": "https://github.com/techrote/cybersand/actions/runs/47633057522",
+      "role": "policy1 compact producer and complete fresh-extraction graphical consumer",
+      "executed_product_source": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+      "apparatus_source": "1b84ac45be475572e7c76713e1c3ba939ef0daaa",
+      "independent_final_review": "both actual jobs and independent payload/full-consumer reviews passed; selection awaits complete same-host ABBA"
+    },
+    {
+      "id": 47637594973,
+      "url": "https://github.com/techrote/cybersand/actions/runs/47637594973",
+      "role": "preserved matched presentation ABBA; earlier pixel-wrapper failure retained",
+      "executed_product_source": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+      "apparatus_source": "1ed0a32dcd521c67a1a6cfdffe1c0e5e2bfc3e07",
+      "independent_final_review": "ABBA running; original pixel raw pairs pass but wrapper failed actual GUI versus console engine identity; failed job remains failed"
+    },
+    {
+      "id": 47638485905,
+      "url": "https://github.com/techrote/cybersand/actions/runs/47638485905",
+      "role": "separate original-pixel and lossless-HDR proof renewal",
+      "executed_product_source": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+      "apparatus_source": "5310e6d6827f3960442592ae814aa1bd55d6b507",
+      "independent_final_review": "passed independently:19 original raw pairs,7 full1280x720 RGBAF pairs,10pixel/40component lossless self-test"
+    },
+    {
+      "id": 47638485900,
+      "url": "https://github.com/techrote/cybersand/actions/runs/47638485900",
+      "role": "exact48 original engineering archive producer and both original extraction consumers",
+      "executed_product_source": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+      "apparatus_source": "5310e6d6827f3960442592ae814aa1bd55d6b507",
+      "independent_final_review": "producer and complete hosted/bounded-local archive custody passed; both original extraction/application consumers remain running"
+    },
+    {
+      "id": 47642197313,
+      "url": "https://github.com/techrote/cybersand/actions/runs/47642197313",
+      "role": "independent read-only full engineering artifact inspection and bounded original-byte export",
+      "executed_product_source": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+      "apparatus_source": "68ee04fa5a96d58df61bd856b767a6ef3ec7c543",
+      "independent_final_review": "passed independently: all32199 original members authenticated in full hosted inspection;3250 exported original members and all2990 source/132 native inputs independently reread locally",
+      "native_or_application_execution": false
+    }
+  ],
+  "frozen_request_identity": {
+    ".github/megaflora-008-qualification.json": {
+      "source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+      "git_blob": "c4654b2acabb5a2c651683564b713a96708a5992",
+      "sha256": "37692be63619832952cab9013255b3eb5b0c395731541a45e183a92bdb653ed2"
+    },
+    ".github/megaflora-008-supplements.json": {
+      "source_commit": "6beaa2f9245773607ae8abea9f7973a5f7e941de",
+      "git_blob": "8c87e9c994ae5d60b89fbe5d26bdc9e4809c2f51",
+      "sha256": "59f4ac567a75d34d33ec09748650a56589a1a33fe21b34bc50b7dc0f4f389371"
+    },
+    ".github/megaflora-008-residency-observation.json": {
+      "source_commit": "6beaa2f9245773607ae8abea9f7973a5f7e941de",
+      "git_blob": "bcded9b0394c9eefdde5dcc73d6e4753a4ed40da",
+      "sha256": "40e66393742c36e35fcdc33506dc0d8bc616c24728bf5338b56123148312ac29"
+    },
+    ".github/qualification/megaflora_delivery_008_compact_request.json": {
+      "source_commit": "6beaa2f9245773607ae8abea9f7973a5f7e941de",
+      "git_blob": "93a716d880004aaada98c6d4703d2bee0837b000",
+      "sha256": "1890059b30bd25eba5eb5d14b6ba9e57a6586243172de66262a76ad63d7fc299"
+    },
+    ".github/qualification/megaflora_delivery_008_engineering_request.json": {
+      "source_commit": "6beaa2f9245773607ae8abea9f7973a5f7e941de",
+      "git_blob": "9c59f3182a2b0a093d2d9e6d4c83bf64069d9611",
+      "sha256": "570fa4fe4f07ed2342508d6ee579255572ddb7a9744d2388f02cab290e7fcd1b"
+    }
+  },
+  "required_admission": {
+    "original_requirement_identities": 45,
+    "original_mandatory_requirements": 37,
+    "additional_mandatory_requirements": 10,
+    "all_original_outcomes_retained": true,
+    "scientific_successor_a": "Original-time disturbance while genuinely active, equivalent geometry and matched recovery.",
+    "scientific_successor_b": "Observation-derived sustained maturity with 256 genuine quiet updates, equivalent disturbance and matched recovery.",
+    "fixed_delayed_predecessor_supplement_is_protocol_b": false,
+    "prospective_performance_contract": "MEGAFLORA-008-PROSPECTIVE-PREDECESSOR-COST-001",
+    "historical_tick8192_refusals_relabelled": false,
+    "original_red_workflows_relabelled_as_success": false,
+    "authoritative_ledger_status": "pending independent final-source reduction",
+    "original_and_extended_largest_forest": {
+      "original_candidate_windows_completed": 8,
+      "original_candidate_deadline_seconds": 600,
+      "original_actual_cpu": "AMD EPYC 9V74 80-Core Processor",
+      "original_control_censors_retained": 8,
+      "all_32_original_and_extended_ledgers_independently_joined": true,
+      "numeric_relative_threshold_invented": false,
+      "independent_review": "docs/operations/megaflora/definitive-completion-008/independent-review/final-r2-performance/forest-cohort-review.json",
+      "independent_review_sha256": "758fe1e832f91513c1230e4f94ce9d76acb7e63fe4ccad5ef63b6f615fb94e54"
+    }
+  },
+  "portable_payloads": {
+    "compact_owner_evaluator": {
+      "status": "full-consumer-passed-selection-pending-matched-abba",
+      "compiler_required": false,
+      "python_required": false,
+      "git_required": false,
+      "launchers": [
+        "Verify Package.cmd",
+        "Open Workbench.cmd",
+        "Run Scientific Recovery.cmd",
+        "Compare Native.cmd"
+      ],
+      "qualification": "Eight displayed Living Landscapes, meaningful editing/cutting/Undo, authored reopen followed by 128 actual native updates, all 31 authored recipes, fresh isolated profile and unrelated working directory, natural shutdown, immutable package integrity before and after.",
+      "immutable_assembly_status": "UNSELECTED-PENDING-QUALIFICATION",
+      "assembly_status_scope": "The sealed archive records its status at assembly. A later external immutable qualification/selection receipt must select these exact bytes; do not edit or repackage the tested payload to change that historical label.",
+      "producer_artifact": {
+        "artifact_id": 15980574373,
+        "job_id": 146029843249,
+        "run_attempt": 1,
+        "run_id": 47633057522,
+        "sha256": "48bc8bd916ed27b0727e50d270d2775e9c8eb5bce41bbb2bea87d967600856ef",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47633057522/artifacts/15980574373"
+      },
+      "consumer_artifact": {
+        "artifact_id": 15983342233,
+        "run_attempt": 1,
+        "run_id": 47633057522,
+        "sha256": "52a4a6ffc8d669978a2b05edb23577b261ac982cf3c28e5cdb29659dfd94b4cd",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47633057522/artifacts/15983342233"
+      },
+      "owner_download_url": "https://github.com/techrote/cybersand/actions/runs/47633057522/artifacts/15980574373",
+      "independent_byte_review": "docs/operations/megaflora/definitive-completion-008/delivery-review/r2-policy1-compact-byte-custody.json",
+      "independent_byte_review_sha256": "494de4f69a5c956d82d6a489e9436ebefac373b1edf7cc8330ecb88c1c799f07",
+      "independent_consumer_review": "docs/operations/megaflora/definitive-completion-008/delivery-review/r2-policy1-consumer-review.json",
+      "independent_consumer_review_sha256": "58ca80df6a77e3a547e676e74b604e0489ecfdcdd3111299f79117a89b891864",
+      "archive_filename": "CyberSand-Living-Landscapes-008-Windows.zip",
+      "archive_bytes": 111189454,
+      "archive_sha256": "e43fa496cbc7b6c97d0be17b0144154bdee23dfddf614b45a81e3cb013291ee6",
+      "manifest_sha256": "ede1a24b58e56884170a73e4da219df2d417ca8980da30d18bd77bee4c3d32f8",
+      "native_sha256": "f9e8bb36ef31be87a480fac106c476750591cda94fffa3ed91578c7ecf42032d",
+      "packaging_apparatus": "1b84ac45be475572e7c76713e1c3ba939ef0daaa",
+      "presentation_policy": "existing-absence-bounds-v1",
+      "engine_sha256": {
+        "Godot_v4.7-stable_win64.exe": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+        "Godot_v4.7-stable_win64_console.exe": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c"
+      }
+    },
+    "engineering_qualification_archive": {
+      "status": "producer-and-complete-archive-custody-passed-original-consumers-pending",
+      "owner_distribution_required": false,
+      "qualification": "Original six-process extraction contract, relocated material auditions and original 23 displayed botanical landscapes, toolchain-dependent authoring consumers and natural owner-launch shutdown.",
+      "may_substitute_for_compact_graphical_consumer": false,
+      "producer_artifact": {
+        "artifact_id": 15983403779,
+        "job_id": 146049979464,
+        "run_attempt": 1,
+        "run_id": 47638485900,
+        "sha256": "ff1bec270161ecc9477f4060e1e89c09f800ba42dc7aa3b139d2e5e968673a3e",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47638485900/artifacts/15983403779"
+      },
+      "independent_byte_proof_artifact": {
+        "artifact_id": 15984866283,
+        "job_id": 146058884660,
+        "run_attempt": 1,
+        "run_id": 47642197313,
+        "sha256": "eba0bba461d2343535099bf4c8735e93dfc56acaa6fba1a6711f4282f25875a2",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47642197313/artifacts/15984866283"
+      },
+      "archive_identity": {
+        "archive_bytes": 2965315985,
+        "archive_revalidation": {
+          "all_original_members_rehashed": true,
+          "archive_sha256": "e9aa5b56a6299bbe7af126a70c870302c80fde558db3b3b1557c6bb20cc5651c",
+          "package_manifest_sha256": "6049f1387caf2ed28b0c9332ae202bd40da9b2324e718823ad56d4db8bbc857f",
+          "payload_bytes": 4054728429,
+          "payload_files": 32199,
+          "schema": "cybersand.megaflora-performance.archive-revalidation.v1",
+          "source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+          "status": "passed"
+        },
+        "archive_sha256": "e9aa5b56a6299bbe7af126a70c870302c80fde558db3b3b1557c6bb20cc5651c",
+        "disposition": "Draft/HOLD",
+        "execution_status": "RELOCATED_AND_INDEPENDENT_EXECUTION_PENDING",
+        "package_manifest_sha256": "6049f1387caf2ed28b0c9332ae202bd40da9b2324e718823ad56d4db8bbc857f",
+        "physical_owner_acceptance": false,
+        "runtime_publication_eligible": false,
+        "source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11"
+      },
+      "complete_original_archive_downloaded_locally": false,
+      "complete_hosted_payload_files": 32199,
+      "original_members_independently_reread_locally": 3250,
+      "independent_byte_review": "docs/operations/megaflora/definitive-completion-008/delivery-review/r2-engineering-archive-byte-review.json",
+      "independent_byte_review_sha256": "09b8852cd803711d990752e7b310ed28f88fba47106e7385e3896539620e4e2b"
+    }
+  },
+  "cross_programme_coordination": {
+    "foundation_pr": 966,
+    "observed_foundation_source": "8a1c235842dc52fdd2929f631d81820d4d37348d",
+    "foundation_donor_selected_here": false,
+    "shared_paths_requiring_explicit_resolution": [
+      "godot/scripts/main.gd",
+      "godot/shaders/material_palette.gdshader",
+      "godot/shaders/material_emission.gdshader",
+      "godot/native_extension/cyber_native_cell_world.cpp",
+      "godot/native_extension/cyber_native_cell_world.hpp",
+      "tools/material_catalogue/botanical_optimizations.py",
+      "tools/material_catalogue/test_botanical_optimizations.py"
+    ],
+    "rule": "Preserve the complete 008 source transition chain and all material/biological semantics. Qualify any combined presentation source under the original graphical watchdogs and unchanged rectangle cap; do not relabel standalone evidence as combined-source evidence.",
+    "observed_foundation_at_utc": "2026-12-06T11:54:00Z",
+    "test_only_hdr_observer": {
+      "source_commit": "dacc837fe4a6d1b6a67661764c028ad91f24fd4f",
+      "path": "godot/tests/hdr_framebuffer_readback.gd",
+      "sha256": "4a9446afb5a48bd4f7a7a5a2a4e65693cb04ae2210c02f030446cb127f16d476",
+      "product_donor": false,
+      "original_full_13_sample_control_preserved": true
+    },
+    "previous_observed_foundation_source": "72cbe312f2dbb7b979719e94571031677084a03c",
+    "latest_foundation_delta": {
+      "from_commit": "72cbe312f2dbb7b979719e94571031677084a03c",
+      "to_commit": "8a1c235842dc52fdd2929f631d81820d4d37348d",
+      "product_paths_changed": [
+        "godot/scripts/main.gd",
+        "godot/tests/probe_foundation_palette_hotpath.gd"
+      ],
+      "native_and_material_trees_unchanged_from_previous_foundation_observation": true,
+      "source_review": "P5 delays the placeholder world submission until the requested Workbench world is installed, then requires the actual first requested-world draw for launcher readiness. It also isolates palette diagnostic smoke arms. These changes are not selected into Megaflora R2.",
+      "raw_main_sha256": "a516fd6333920f6f68829f0af493d4947dd42d4d8da6e0857c7e51c35f207bbf",
+      "foundation_source_independently_qualified_by_megaflora_008": false,
+      "combined_source_graphical_renewal_required": true
+    }
+  },
+  "downstream_adoption": {
+    "mode": "Full cumulative source adoption after the receiving programme authorizes integration; preserve #887 ancestry and #945 functionality.",
+    "source_selection_is_a_native_dispatch_redesign": false,
+    "product_input_identity_must_match_before_evidence_reuse": true,
+    "different_native_inputs_require_fresh_science_worker_and_performance_evidence": true,
+    "different_application_or_runtime_inputs_require_fresh_affected_graphical_and_runtime_evidence": true,
+    "apparatus_changes_must_have_separate_commits_and_hashes": true,
+    "selected_source_can_be_merged_automatically": false,
+    "presentation_configuration_contract": {
+      "proposed_policy": "existing-absence-bounds-v1",
+      "required_environment_if_selected": {
+        "CYBERSAND_WORKBENCH_EMPTY_EFFECTS": "1"
+      },
+      "mode_scope": [
+        "Open",
+        "Qualification"
+      ],
+      "selection_pending_complete_same_host_abba": true,
+      "default_off_graphical_failures_remain_failed": true,
+      "effects_disabled": false,
+      "rectangle_cap": 32768,
+      "reuse_rule": "A selected-policy graphical pass applies only to the exact source/runtime/dependencies plus sealed launcher policy. A downstream default-off launch or changed presentation input requires affected renewal."
+    }
+  },
+  "publication_and_acceptance": {
+    "ready_promotion_authorized": false,
+    "merge_authorized": false,
+    "production_runtime_pointer_update_authorized": false,
+    "production_runtime_pointer_update_performed": false,
+    "original_final_runtime_lfs_publication_requirement": "mandatory, intentionally not executed under current Draft/HOLD direction",
+    "candidate_runtime_provenance_is_production_publication": false,
+    "physical_owner_acceptance": false,
+    "owner_platform": {
+      "os": "Windows 11",
+      "cpu": "Ryzen 5 5600X",
+      "gpu": "NVIDIA TITAN RTX",
+      "resolution": "1920x1080",
+      "engine": "Godot 4.7 Compatibility"
+    },
+    "hosted_results_are_physical_owner_acceptance": false
+  },
+  "technical_readiness": {
+    "current_requested_draft_stage_requirements_satisfied": false,
+    "reason": "Final source-bound campaigns and independent reductions are still running; this manifest records immutable adoption identity and does not pre-credit their outcomes."
+  }
+}

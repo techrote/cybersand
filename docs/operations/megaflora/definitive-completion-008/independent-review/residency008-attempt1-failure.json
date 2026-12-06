@@ -1,0 +1,92 @@
+{
+  "schema": "cybersand.megaflora008.independent-residency-failure.v1",
+  "status": "failed",
+  "source_commit": "a4c76d2b780c73363845674ff4fe8f8e96f9f733",
+  "apparatus_commit": "2bc662059896cffb770d6d83b42a4a345386d4dd",
+  "run_id": 47624191452,
+  "run_attempt": 1,
+  "job_id": 146001813117,
+  "artifact_id": 15977331143,
+  "artifact_zip_sha256": "918027481d03881809fb647d61ab74db65b3a1e9d7d26727eb35d3cd20296afa",
+  "artifact_zip_bytes": 3063825,
+  "required_original_world_lifetimes": 112,
+  "observed_world_lifetimes": 80,
+  "complete_population_executed": false,
+  "raw_processes": [
+    {
+      "member": "residency/full-01-control/stdout.log",
+      "raw_sha256": "9d403eb0dd716e595a2612fd8a7cd0fc3ddeed81beb7c945414ee9e8449e648e",
+      "raw_rows": 65,
+      "world_lifetimes": 16,
+      "immediate_retirement_adverse_rows": [],
+      "all_destroyed_world_owned_storage_zero": true
+    },
+    {
+      "member": "residency/full-02-candidate/stdout.log",
+      "raw_sha256": "49505060aeb9cdc4c0b5df642918a99220e9f02626ede10a90ef37b67e2edef2",
+      "raw_rows": 65,
+      "world_lifetimes": 16,
+      "immediate_retirement_adverse_rows": [
+        {
+          "phase": "world-destroyed",
+          "generation": 3,
+          "botanical_chunks": 512,
+          "configured_workers": 4,
+          "observed_workers": 4,
+          "pid": 2388,
+          "rss_bytes": 73392128,
+          "pss_bytes": 70042624,
+          "private_clean_bytes": 0,
+          "private_dirty_bytes": 69505024,
+          "anonymous_bytes": 68751360,
+          "swap_bytes": 0,
+          "malloc_heap_in_use_bytes": 99248,
+          "malloc_free_arena_bytes": 68811856,
+          "malloc_mapped_bytes": 0,
+          "process_threads": 2,
+          "resident_chunks": 0,
+          "storage_estimate_bytes": 0,
+          "reservation_estimate_bytes": 0,
+          "physical_hash": "0000000000000000"
+        }
+      ],
+      "all_destroyed_world_owned_storage_zero": true
+    },
+    {
+      "member": "residency/sparse-01-control/stdout.log",
+      "raw_sha256": "2c170b255c9dc371fb3f11703188163df3e7c36cf8a2ba8dc64d86297a1fdb09",
+      "raw_rows": 49,
+      "world_lifetimes": 12,
+      "immediate_retirement_adverse_rows": [],
+      "all_destroyed_world_owned_storage_zero": true
+    },
+    {
+      "member": "residency/sparse-02-candidate/stdout.log",
+      "raw_sha256": "1cb78e74ab80db61bb8359fa262fcb978f8ea7d3872aab8611f613c58822a4ef",
+      "raw_rows": 49,
+      "world_lifetimes": 12,
+      "immediate_retirement_adverse_rows": [],
+      "all_destroyed_world_owned_storage_zero": true
+    },
+    {
+      "member": "residency/sparse-03-candidate/stdout.log",
+      "raw_sha256": "eba810ee5cad6f119a68c6bf46e5760b279712638d72ca140eccc9363528245d",
+      "raw_rows": 49,
+      "world_lifetimes": 12,
+      "immediate_retirement_adverse_rows": [],
+      "all_destroyed_world_owned_storage_zero": true
+    },
+    {
+      "member": "residency/sparse-04-control/stdout.log",
+      "raw_sha256": "108606055010eb71e0baf279cf997ec3b3a702bc0e5ad75ecc3021e90af47c1a",
+      "raw_rows": 49,
+      "world_lifetimes": 12,
+      "immediate_retirement_adverse_rows": [],
+      "all_destroyed_world_owned_storage_zero": true
+    }
+  ],
+  "cause_observation": "One immediate /proc/self/status sample reported two process threads after the candidate World destructor, despite zero mapped allocator bytes and zero live World storage. This is an actual original observer predicate failure. No surviving native worker or memory leak is established from this single process-wide sample.",
+  "interpretation": "Retain failure. Independently investigate C++ join versus kernel-visible task retirement before proposing a separately versioned observer. No original predicate is silently changed.",
+  "physical_owner_acceptance": false,
+  "disposition": "Draft/HOLD"
+}

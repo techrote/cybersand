@@ -1,0 +1,36 @@
+{
+  "artifact_id": 15976153968,
+  "artifact_sha256": "1476f7ab8fcc51b147d9f0357050dc69f52d89abfb5db2f812dee5f619360c83",
+  "declared_text_normalization": [
+    "tools/swarm45/fixtures/ui_process_q5/windows-create.process.json",
+    "tools/swarm45/fixtures/ui_process_q5/windows-create.stdout.txt",
+    "tools/swarm45/fixtures/ui_process_q5/windows-reopen.process.json",
+    "tools/swarm45/fixtures/ui_process_q5/windows-reopen.stdout.txt"
+  ],
+  "execution_inputs_verified": 2981,
+  "imports": [
+    "api-ms-win-crt-runtime-l1-1-0.dll",
+    "api-ms-win-crt-math-l1-1-0.dll",
+    "api-ms-win-crt-private-l1-1-0.dll",
+    "api-ms-win-crt-string-l1-1-0.dll",
+    "KERNEL32.dll",
+    "api-ms-win-crt-stdio-l1-1-0.dll",
+    "api-ms-win-crt-heap-l1-1-0.dll",
+    "api-ms-win-crt-convert-l1-1-0.dll",
+    "api-ms-win-crt-locale-l1-1-0.dll",
+    "api-ms-win-crt-time-l1-1-0.dll",
+    "api-ms-win-crt-multibyte-l1-1-0.dll",
+    "api-ms-win-crt-environment-l1-1-0.dll",
+    "api-ms-win-crt-filesystem-l1-1-0.dll"
+  ],
+  "native_bytes": 7061504,
+  "native_inputs_verified": 132,
+  "native_sha256": "eba55ff7ee3647fa0c950f58e85d453fc20a973895e87b8f37e7793350369dc0",
+  "physical_owner_acceptance": false,
+  "scope": "Build/runtime input custody only; actual Windows graphical and independent package consumers remain separate",
+  "source_commit": "a4c76d2b780c73363845674ff4fe8f8e96f9f733",
+  "source_tree": "c095370728d07a6645c0481560f3a5a883a66900",
+  "status": "PASS-IMMUTABLE-WINDOWS-RUNTIME-INPUT-CUSTODY",
+  "toolchain_sha256": "4db41ed8348e1bf016eeb46420ca3679e5ebda3f9b3958bd34ef79595b5c2a4e",
+  "workflow_run_id": 47623368733
+}

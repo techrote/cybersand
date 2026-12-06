@@ -1,0 +1,113 @@
+name: MEGAFLORA-008 bounded additional AMD ordinary coverage
+'on':
+  push:
+    branches: [integration/megaflora-definitive-completion-008]
+    paths: [.github/qualification/megaflora_008_amd_coverage_request.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: megaflora-008-amd-coverage-${{ github.sha }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+  CYBERSAND_CI_WATCHDOG_SCALE: '1'
+jobs:
+  registration:
+    name: Register the single four-allocation AMD supplement
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        path: apparatus
+        fetch-depth: 0
+        persist-credentials: false
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        path: frozen
+        ref: 7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11
+        fetch-depth: 0
+        persist-credentials: false
+    - name: Verify refusal guards and prospective source identities
+      working-directory: apparatus
+      run: |
+        python3 -B -m unittest discover -s tools/material_convergence -p test_amd_coverage_008.py
+        python3 -B tools/material_convergence/amd_coverage_008.py register --source-root ../frozen --output evidence/amd-coverage-registration
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: megaflora-008-amd-coverage-registration-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+        path: apparatus/evidence/amd-coverage-registration/
+        if-no-files-found: error
+        retention-days: 90
+  ordinary:
+    name: Additional ordinary AMD allocation ${{ matrix.allocation }}
+    needs: registration
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        allocation: [1, 2, 3, 4]
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        path: apparatus
+        fetch-depth: 0
+        persist-credentials: false
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        path: frozen
+        ref: 7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11
+        fetch-depth: 0
+        persist-credentials: false
+    - name: Retain actual host before any measured work
+      id: screen
+      working-directory: apparatus
+      run: python3 -B tools/material_convergence/amd_coverage_008.py screen --source-root ../frozen --allocation '${{ matrix.allocation }}' --output evidence/amd-coverage
+    - name: Execute the unchanged complete ordinary population on every AMD host
+      if: steps.screen.outputs.supported == 'true'
+      working-directory: apparatus
+      run: python3 -B tools/material_convergence/amd_coverage_008.py execute --source-root ../frozen --allocation '${{ matrix.allocation }}' --output evidence/amd-coverage
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: megaflora-008-amd-coverage-allocation-${{ matrix.allocation }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+        path: apparatus/evidence/amd-coverage/
+        if-no-files-found: error
+        retention-days: 90
+  coverage:
+    name: Retain all outcomes and explicit missing-model coverage
+    needs: [registration, ordinary]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        path: apparatus
+        fetch-depth: 0
+        persist-credentials: false
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        path: frozen
+        ref: 7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11
+        fetch-depth: 0
+        persist-credentials: false
+    - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        pattern: megaflora-008-amd-coverage-allocation-*-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+        path: allocations
+    - name: Independently reread original intervals and retain every allocation
+      working-directory: apparatus
+      run: python3 -B tools/material_convergence/amd_coverage_008.py collect --source-root ../frozen --input ../allocations --output evidence/amd-coverage-summary
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: megaflora-008-amd-coverage-summary-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+        path: apparatus/evidence/amd-coverage-summary/
+        if-no-files-found: error
+        retention-days: 90

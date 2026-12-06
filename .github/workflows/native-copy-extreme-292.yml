@@ -222,6 +222,10 @@ jobs:
     steps:
       - name: Checkout exact repaired candidate
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        env:
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: core.longpaths
+          GIT_CONFIG_VALUE_0: 'true'
         with:
           ref: ${{ env.SOURCE_SHA }}
           fetch-depth: 0

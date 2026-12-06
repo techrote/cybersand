@@ -1,0 +1,280 @@
+{
+  "archive_identity": {
+    "archive_bytes": 2965315985,
+    "archive_revalidation": {
+      "all_original_members_rehashed": true,
+      "archive_sha256": "e9aa5b56a6299bbe7af126a70c870302c80fde558db3b3b1557c6bb20cc5651c",
+      "package_manifest_sha256": "6049f1387caf2ed28b0c9332ae202bd40da9b2324e718823ad56d4db8bbc857f",
+      "payload_bytes": 4054728429,
+      "payload_files": 32199,
+      "schema": "cybersand.megaflora-performance.archive-revalidation.v1",
+      "source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+      "status": "passed"
+    },
+    "archive_sha256": "e9aa5b56a6299bbe7af126a70c870302c80fde558db3b3b1557c6bb20cc5651c",
+    "disposition": "Draft/HOLD",
+    "execution_status": "RELOCATED_AND_INDEPENDENT_EXECUTION_PENDING",
+    "package_manifest_sha256": "6049f1387caf2ed28b0c9332ae202bd40da9b2324e718823ad56d4db8bbc857f",
+    "physical_owner_acceptance": false,
+    "runtime_publication_eligible": false,
+    "source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11"
+  },
+  "artifact_bytes": 2956139522,
+  "artifact_id": 15983403779,
+  "artifact_sha256": "ff1bec270161ecc9477f4060e1e89c09f800ba42dc7aa3b139d2e5e968673a3e",
+  "artifact_url": "https://github.com/techrote/cybersand/actions/runs/47638485900/artifacts/15983403779",
+  "bounded_proof_artifact_id": 15984866283,
+  "bounded_proof_artifact_sha256": "eba0bba461d2343535099bf4c8735e93dfc56acaa6fba1a6711f4282f25875a2",
+  "complete_original_archive_downloaded_locally": false,
+  "complete_original_archive_inspected_on_independent_host": true,
+  "full_hosted_review_sha256": "394865093ff6e327c668314ecdc64c4a9142d1d36853ae0d21824c2d2f080a4b",
+  "job_id": 146049979464,
+  "local_byte_review": {
+    "path": "docs/operations/megaflora/definitive-completion-008/delivery-review/r2-engineering-archive-byte-review.json",
+    "sha256": "09b8852cd803711d990752e7b310ed28f88fba47106e7385e3896539620e4e2b"
+  },
+  "new_application_execution": false,
+  "original_producer_artifact_api": {
+    "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15983403779/zip",
+    "created_at": "2026-12-06T10:45:20Z",
+    "digest": "sha256:ff1bec270161ecc9477f4060e1e89c09f800ba42dc7aa3b139d2e5e968673a3e",
+    "expired": false,
+    "expires_at": "2027-03-06T10:26:51Z",
+    "id": 15983403779,
+    "name": "megaflora-008-engineering-archive-5310e6d6827f3960442592ae814aa1bd55d6b507-47638485900-1",
+    "node_id": "MDg6QXJ0aWZhY3QxNTk4MzQwMzc3OQ==",
+    "size_in_bytes": 2956139522,
+    "updated_at": "2026-12-06T10:45:20Z",
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15983403779",
+    "workflow_run": {
+      "head_branch": "integration/megaflora-definitive-completion-008",
+      "head_repository_id": 1350077435,
+      "head_sha": "5310e6d6827f3960442592ae814aa1bd55d6b507",
+      "id": 47638485900,
+      "repository_id": 1350077435
+    }
+  },
+  "original_producer_job_api": {
+    "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/146049979464",
+    "completed_at": "2026-12-06T10:45:29Z",
+    "conclusion": "success",
+    "created_at": "2026-12-06T10:36:46Z",
+    "head_branch": "integration/megaflora-definitive-completion-008",
+    "head_sha": "5310e6d6827f3960442592ae814aa1bd55d6b507",
+    "html_url": "https://github.com/techrote/cybersand/actions/runs/47638485900/job/146049979464",
+    "id": 146049979464,
+    "labels": [
+      "windows-2022"
+    ],
+    "name": "Assemble CI engineering archive from existing qualified binaries",
+    "node_id": "CR_kwDOUHiL-88AAAAiAUHUSA",
+    "run_attempt": 1,
+    "run_id": 47638485900,
+    "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/47638485900",
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions",
+    "runner_id": 1000198085,
+    "runner_name": "GitHub Actions 1000198085",
+    "started_at": "2026-12-06T10:36:48Z",
+    "status": "completed",
+    "steps": [
+      {
+        "completed_at": "2026-12-06T10:36:50Z",
+        "conclusion": "success",
+        "name": "Set up job",
+        "number": 1,
+        "started_at": "2026-12-06T10:36:49Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-06T10:37:32Z",
+        "conclusion": "success",
+        "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "number": 2,
+        "started_at": "2026-12-06T10:36:50Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-06T10:37:35Z",
+        "conclusion": "success",
+        "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "number": 3,
+        "started_at": "2026-12-06T10:37:32Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-06T10:37:35Z",
+        "conclusion": "success",
+        "name": "Retain scoped long-path checkout support",
+        "number": 4,
+        "started_at": "2026-12-06T10:37:35Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-06T10:37:36Z",
+        "conclusion": "success",
+        "name": "Record target-OS artifact attempt",
+        "number": 5,
+        "started_at": "2026-12-06T10:37:35Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-06T10:37:36Z",
+        "conclusion": "success",
+        "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+        "number": 6,
+        "started_at": "2026-12-06T10:37:36Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-06T10:37:42Z",
+        "conclusion": "success",
+        "name": "Stage separately registered exact48 engineering observer",
+        "number": 7,
+        "started_at": "2026-12-06T10:37:36Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-06T10:37:44Z",
+        "conclusion": "success",
+        "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+        "number": 8,
+        "started_at": "2026-12-06T10:37:42Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-06T10:37:45Z",
+        "conclusion": "success",
+        "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+        "number": 9,
+        "started_at": "2026-12-06T10:37:44Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-06T10:37:47Z",
+        "conclusion": "success",
+        "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+        "number": 10,
+        "started_at": "2026-12-06T10:37:45Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-06T10:37:48Z",
+        "conclusion": "success",
+        "name": "Retain performance evidence even when its gate failed",
+        "number": 11,
+        "started_at": "2026-12-06T10:37:47Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-06T10:37:49Z",
+        "conclusion": "success",
+        "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+        "number": 12,
+        "started_at": "2026-12-06T10:37:48Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-06T10:37:50Z",
+        "conclusion": "success",
+        "name": "Record explicit evaluator performance disposition",
+        "number": 13,
+        "started_at": "2026-12-06T10:37:49Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-06T10:37:55Z",
+        "conclusion": "success",
+        "name": "Authenticate Windows engine and install the source candidate",
+        "number": 14,
+        "started_at": "2026-12-06T10:37:50Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-06T10:37:57Z",
+        "conclusion": "success",
+        "name": "Stage engine notices and signed release redistributable",
+        "number": 15,
+        "started_at": "2026-12-06T10:37:55Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-06T10:37:58Z",
+        "conclusion": "success",
+        "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+        "number": 16,
+        "started_at": "2026-12-06T10:37:57Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-06T10:44:02Z",
+        "conclusion": "success",
+        "name": "Seal source-bound cumulative Windows evaluator",
+        "number": 17,
+        "started_at": "2026-12-06T10:37:58Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-06T10:45:20Z",
+        "conclusion": "success",
+        "name": "Retain sealed Draft evaluator for independent consumers",
+        "number": 18,
+        "started_at": "2026-12-06T10:44:02Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-06T10:45:24Z",
+        "conclusion": "success",
+        "name": "Retain immutable package assembly evidence and failures",
+        "number": 19,
+        "started_at": "2026-12-06T10:45:20Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-06T10:45:24Z",
+        "conclusion": "success",
+        "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+        "number": 36,
+        "started_at": "2026-12-06T10:45:24Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-06T10:45:25Z",
+        "conclusion": "success",
+        "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "number": 37,
+        "started_at": "2026-12-06T10:45:24Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-06T10:45:26Z",
+        "conclusion": "success",
+        "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "number": 38,
+        "started_at": "2026-12-06T10:45:25Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-06T10:45:26Z",
+        "conclusion": "success",
+        "name": "Complete job",
+        "number": 39,
+        "started_at": "2026-12-06T10:45:26Z",
+        "status": "completed"
+      }
+    ],
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/146049979464",
+    "workflow_name": "MEGAFLORA-008 inherited engineering delivery"
+  },
+  "physical_owner_acceptance": false,
+  "producer_apparatus_commit": "5310e6d6827f3960442592ae814aa1bd55d6b507",
+  "producer_artifact_api_sha256": "cd8dd870f016f202109035c6b9e3e2dbcdab2e3c61c2460c27d4401c17976561",
+  "producer_job_api_sha256": "05e402ba6649114a76548b40dac94452b3177b1496b325eb0106ccf65492bd6e",
+  "runtime_publication_performed": false,
+  "schema": "cybersand.megaflora008.engineering-producer-artifact-custody.v1",
+  "scope": "Derived by rereading the authenticated bounded export of the actual full hosted review and original producer artifact/job API receipts. The original outer artifact digest is exposed as a scalar for the final artifact/source registration join; prior byte-review files and their hashes are unchanged.",
+  "source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+  "source_tree": "8337bea4497d4e1b6f85be2099172ed579f6219b",
+  "status": "PASS-DERIVED-PRODUCER-ARTIFACT-CUSTODY",
+  "workflow_run": 47638485900
+}

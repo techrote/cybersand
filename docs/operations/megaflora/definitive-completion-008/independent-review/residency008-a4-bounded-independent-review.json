@@ -1,0 +1,86 @@
+{
+  "schema": "cybersand.megaflora008.independent-bounded-residency-review.v1",
+  "status": "passed",
+  "source_commit": "a4c76d2b780c73363845674ff4fe8f8e96f9f733",
+  "source_tree": "c095370728d07a6645c0481560f3a5a883a66900",
+  "apparatus_commit": "0db67b88d675d4bf6b70853a65fdb4676806f456",
+  "run_id": 47627836553,
+  "run_attempt": 1,
+  "artifact_id": 15978348870,
+  "archive_sha256": "627b7c51b24353fbe021c4bd4706d742fc6f6837123325d94ff2ff23f3bb905b",
+  "archive_bytes": 3147939,
+  "original_failure_preserved": {
+    "original_failure_run_id": 47624191452,
+    "original_failure_artifact_id": 15977331143,
+    "original_failure_artifact_sha256": "918027481d03881809fb647d61ab74db65b3a1e9d7d26727eb35d3cd20296afa"
+  },
+  "world_lifetimes": 112,
+  "retirement_sample_rows": 336,
+  "maximum_world_observation_ns": 1669077,
+  "original_immediate_adverse_samples": [],
+  "source_free_controls": {
+    "joined": {
+      "observations": 4096,
+      "initial_multiple_thread_observations": 31,
+      "maximum_observation_ns": 574538,
+      "actual_sample_rows": 12319,
+      "expected_natural_exit_code": 0,
+      "raw_sha256": "ad986dfc19001b4f74f2fb0d160e60aafb20b74c716d45f5fd10c466ef7f4038"
+    },
+    "live": {
+      "observations": 1,
+      "initial_multiple_thread_observations": 1,
+      "maximum_observation_ns": 100034888,
+      "actual_sample_rows": 600,
+      "expected_natural_exit_code": 1,
+      "raw_sha256": "eec44e453bc9d1b7a2f66189ddc8e9f856a289ecf0b01ef0691d610b94bbc5ac"
+    }
+  },
+  "cohorts": {
+    "sparse": {
+      "all_physical_hashes_equal": true,
+      "rss": {
+        "ordinary-resident": {
+          "median_process_rss_bytes": {
+            "control": 168886272.0,
+            "candidate": 160575488.0
+          },
+          "control_minus_candidate_rss_bytes": 8310784.0
+        },
+        "botanical-resident": {
+          "median_process_rss_bytes": {
+            "control": 168894464.0,
+            "candidate": 160577536.0
+          },
+          "control_minus_candidate_rss_bytes": 8316928.0
+        }
+      }
+    },
+    "full": {
+      "all_physical_hashes_equal": true,
+      "rss": {
+        "ordinary-resident": {
+          "median_process_rss_bytes": {
+            "control": 169183232.0,
+            "candidate": 160927744.0
+          },
+          "control_minus_candidate_rss_bytes": 8255488.0
+        },
+        "botanical-resident": {
+          "median_process_rss_bytes": {
+            "control": 169185280.0,
+            "candidate": 161896448.0
+          },
+          "control_minus_candidate_rss_bytes": 7288832.0
+        }
+      }
+    }
+  },
+  "all_original_actual_sources_binaries_commands_and_logs_authenticated": true,
+  "all_original_population_and_raw_thread_samples_independently_reduced": true,
+  "observer_interval_charged_to_original_process_watchdog": true,
+  "native_execution_repeated_by_reader": false,
+  "native_teardown_changed_by_observer": false,
+  "physical_owner_acceptance": false,
+  "native_performance_admission_claimed": false
+}

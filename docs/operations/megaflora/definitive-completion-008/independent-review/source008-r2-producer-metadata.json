@@ -1,0 +1,116 @@
+{
+  "schema": "cybersand.megaflora008.final-source-producer-metadata.v1",
+  "source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+  "run_id": 47628568126,
+  "run_attempt": 1,
+  "job": {
+    "id": 146015996100,
+    "run_id": 47628568126,
+    "workflow_name": "MEGAFLORA-008 complete source qualification",
+    "head_branch": "integration/megaflora-definitive-completion-008",
+    "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/47628568126",
+    "run_attempt": 1,
+    "node_id": "CR_kwDOUHiL-88AAAAh_ztIxA",
+    "head_sha": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/146015996100",
+    "html_url": "https://github.com/techrote/cybersand/actions/runs/47628568126/job/146015996100",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-06T08:35:50Z",
+    "started_at": "2026-12-06T08:53:04Z",
+    "completed_at": "2026-12-06T10:01:07Z",
+    "name": "Integrated botanical and retained material invariants",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-06T08:53:05Z",
+        "completed_at": "2026-12-06T08:53:06Z"
+      },
+      {
+        "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-06T08:53:06Z",
+        "completed_at": "2026-12-06T08:53:43Z"
+      },
+      {
+        "name": "Record source artifact attempt",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-06T08:53:43Z",
+        "completed_at": "2026-12-06T08:53:43Z"
+      },
+      {
+        "name": "Validate source and delivery contracts",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-06T08:53:43Z",
+        "completed_at": "2026-12-06T10:01:03Z"
+      },
+      {
+        "name": "Retain all native build and execution evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-06T10:01:03Z",
+        "completed_at": "2026-12-06T10:01:06Z"
+      },
+      {
+        "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10,
+        "started_at": "2026-12-06T10:01:06Z",
+        "completed_at": "2026-12-06T10:01:06Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11,
+        "started_at": "2026-12-06T10:01:06Z",
+        "completed_at": "2026-12-06T10:01:06Z"
+      }
+    ],
+    "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/146015996100",
+    "labels": [
+      "ubuntu-24.04"
+    ],
+    "runner_id": 1000197744,
+    "runner_name": "GitHub Actions 1000197744",
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions"
+  },
+  "artifact": {
+    "id": 15981717187,
+    "node_id": "MDg6QXJ0aWZhY3QxNTk4MTcxNzE4Nw==",
+    "name": "megaflora-performance-001-source-7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11-47628568126-1",
+    "size_in_bytes": 5820488,
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15981717187",
+    "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15981717187/zip",
+    "expired": false,
+    "digest": "sha256:5e3e6ed702b7a196753ca0b67b4390d48069cf15fd347e4893693fff8a1bbd20",
+    "created_at": "2026-12-06T10:01:06Z",
+    "updated_at": "2026-12-06T10:01:06Z",
+    "expires_at": "2027-03-06T08:34:14Z",
+    "workflow_run": {
+      "id": 47628568126,
+      "repository_id": 1350077435,
+      "head_repository_id": 1350077435,
+      "head_branch": "integration/megaflora-definitive-completion-008",
+      "head_sha": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11"
+    }
+  },
+  "metadata_source_urls": [
+    "https://api.github.com/repos/techrote/cybersand/actions/runs/47628568126/jobs?per_page=100",
+    "https://api.github.com/repos/techrote/cybersand/actions/runs/47628568126/artifacts?per_page=100"
+  ],
+  "status": "passed",
+  "scope": "Actual completed job metadata and exact source-bound artifact identity; raw payload qualification remains independently reported."
+}
