@@ -1,6 +1,7 @@
 """Executable custody, refusal and process-environment controls; no app qualification."""
 from contextlib import ExitStack, redirect_stdout
 from dataclasses import replace
+import copy
 import importlib.util
 import io
 import json
@@ -31,7 +32,102 @@ def document():
         ]}
 
 
+def prepared_receipt(frames=(5, 5, 5, 5, 4), native_present=True):
+    terrain = [{"phase": phase, "serial": serial, "frames": count}
+        for (phase, serial), count in zip(subject.PREPARED_TERRAIN_PHASES, frames)]
+    native = [{"phase": phase, "present": native_present} for phase in subject.PREPARED_NATIVE_PHASES]
+    by_terrain = {row["phase"]: row["frames"] for row in terrain}
+    by_native = {row["phase"]: int(row["present"]) for row in native}
+    phases = [{"id": phase, "fixed_assertions": fixed,
+        "native_phase_checks": by_native.get(phase, 0), "terrain_samples": by_terrain.get(phase, 0),
+        "assertions": fixed + by_native.get(phase, 0) + by_terrain.get(phase, 0)}
+        for phase, fixed in subject.PREPARED_PHASES]
+    return {"schema": "cybersand.prepared-admission-coverage.v1", "assertions": sum(row["assertions"] for row in phases),
+        "failures": 0, "phases": phases, "native_phase_checks": native, "terrain_samples": terrain}
+
+
+def prepared_text(receipt, total=None):
+    return ("PREPARED_ADMISSION_COVERAGE " + json.dumps(receipt) + "\n"
+        + "PREPARED_ADMISSION_DIAGNOSTICS: %d assertions; 0 failures\n" % (receipt["assertions"] if total is None else total))
+
+
 class PlanAndReadback(unittest.TestCase):
+    def test_prepared_coverage_retains_every_phase_with_variable_readiness_samples(self):
+        self.assertEqual(sum(fixed for _, fixed in subject.PREPARED_PHASES), 163)
+        self.assertEqual(len(subject.PREPARED_PHASES), 15)
+        self.assertEqual(len(subject.PREPARED_NATIVE_PHASES), 11)
+        self.assertEqual(len(subject.PREPARED_TERRAIN_PHASES), 5)
+        for frames, expected in (((5, 5, 5, 5, 4), 198), ((6, 5, 5, 5, 5), 200),
+                                 ((6, 6, 5, 5, 5), 201), ((1,) * 5, 179), ((60,) * 5, 474)):
+            with self.subTest(frames=frames):
+                receipt = prepared_receipt(frames)
+                result = subject.completion(worker("test_prepared_admission_diagnostics"), prepared_text(receipt), "a" * 40)
+                self.assertEqual(result["checks"], expected)
+                self.assertEqual(result["coverage"], receipt)
+        # The fixture retains its conditional diagnostics behavior, while this
+        # native qualification requires every approved-native observation.
+        absent = prepared_receipt((1,) * 5, False)
+        with self.assertRaisesRegex(ValueError, "Required native admission diagnostics"):
+            subject.prepared_completion(prepared_text(absent), "a" * 40)
+        one_absent = prepared_receipt()
+        one_absent["native_phase_checks"][0]["present"] = False
+        one_absent["phases"][1]["native_phase_checks"] = 0
+        one_absent["phases"][1]["assertions"] -= 1
+        one_absent["assertions"] -= 1
+        with self.assertRaisesRegex(ValueError, "Required native admission diagnostics"):
+            subject.prepared_completion(prepared_text(one_absent), "a" * 40)
+
+    def test_prepared_missing_or_fabricated_population_cannot_pass_on_total_alone(self):
+        mutations = {
+            "missing phase": lambda row: row["phases"].pop(),
+            "duplicate phase": lambda row: row["phases"].append(copy.deepcopy(row["phases"][-1])),
+            "wrong disposition": lambda row: row["phases"][2].update(id="worker-12-accepted"),
+            "reordered phase": lambda row: row["phases"].reverse(),
+            "reduced fixed population": lambda row: row["phases"][1].update(fixed_assertions=15, terrain_samples=6),
+            "boolean counter": lambda row: row["phases"][0].update(terrain_samples=False),
+            "fabricated phase total": lambda row: row["phases"][0].update(assertions=3),
+            "missing native observation": lambda row: row["native_phase_checks"].pop(),
+            "duplicate native observation": lambda row: row["native_phase_checks"].append(copy.deepcopy(row["native_phase_checks"][-1])),
+            "wrong native phase": lambda row: row["native_phase_checks"][0].update(phase="worker-start"),
+            "numeric native flag": lambda row: row["native_phase_checks"][0].update(present=1),
+            "native presence mismatch": lambda row: row["native_phase_checks"][0].update(present=False),
+            "missing terrain loop": lambda row: row["terrain_samples"].pop(),
+            "duplicate terrain loop": lambda row: row["terrain_samples"].append(copy.deepcopy(row["terrain_samples"][-1])),
+            "wrong terrain serial": lambda row: row["terrain_samples"][0].update(serial=12),
+            "zero terrain samples": lambda row: row["terrain_samples"][0].update(frames=0),
+            "unbounded terrain samples": lambda row: row["terrain_samples"][0].update(frames=61),
+            "boolean terrain samples": lambda row: row["terrain_samples"][0].update(frames=True),
+            "terrain sample mismatch": lambda row: row["terrain_samples"][0].update(frames=6),
+            "forged total": lambda row: row.update(assertions=200),
+            "failed assertions": lambda row: row.update(failures=1),
+        }
+        for label, mutate in mutations.items():
+            receipt = prepared_receipt()
+            mutate(receipt)
+            with self.subTest(label=label), self.assertRaises(ValueError):
+                subject.prepared_completion(prepared_text(receipt), "a" * 40)
+        receipt = prepared_receipt()
+        lines = prepared_text(receipt).splitlines()
+        for text in (lines[1], lines[0] + "\n" + prepared_text(receipt),
+                     prepared_text(receipt, 200), prepared_text(receipt).replace('"failures": 0', '"failures": 0, "failures": 0')):
+            with self.subTest(text=text[:120]), self.assertRaises(ValueError):
+                subject.prepared_completion(text, "a" * 40)
+
+    def test_art_capture_checks_remain_required_after_incomplete_local_probe(self):
+        case = worker("test_art_workflow_extension")
+        receipt = {"checks": 285, "failures": [], "display": "X11", "frames": list(subject.ART_WORKFLOW_FRAMES)}
+        self.assertEqual(subject.completion(case, "ART_WORKFLOW_EXTENSION_RESULT " + json.dumps(receipt), "a" * 40), receipt)
+        for count in (278, 284, 286):
+            with self.subTest(count=count), self.assertRaisesRegex(ValueError, "Incomplete original assertion"):
+                subject.completion(case, "ART_WORKFLOW_EXTENSION_RESULT " + json.dumps({**receipt, "checks": count}), "a" * 40)
+        for frames in (None, [], receipt["frames"][:-1], receipt["frames"] + [receipt["frames"][-1]],
+                       list(reversed(receipt["frames"])), ["unrelated.png", *receipt["frames"][1:]]):
+            with self.subTest(frames=frames), self.assertRaisesRegex(ValueError, "Art graphical capture population"):
+                subject.completion(case, "ART_WORKFLOW_EXTENSION_RESULT " + json.dumps({**receipt, "frames": frames}), "a" * 40)
+        for display in (None, "", "headless"):
+            with self.subTest(display=display), self.assertRaisesRegex(ValueError, "Art graphical population absent"):
+                subject.completion(case, "ART_WORKFLOW_EXTENSION_RESULT " + json.dumps({**receipt, "display": display}), "a" * 40)
+
     def test_complete_original_palette_population_is_required(self):
         case = worker("test_palette_shader_compile_bounds")
         record = {"assertions": 31, "failures": 0}
