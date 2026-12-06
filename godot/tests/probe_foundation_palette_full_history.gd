@@ -130,8 +130,11 @@ func run() -> void:
 		var expected: Dictionary = await reference_frames(sides, outputs)
 		cache.update(candidate.material, current, Vector2(WORLD), row.camera, Vector2(proof_output_size), not row.raster)
 		var state: Dictionary = cache.status()
-		check(state.side_active, "full sides must be active: " + str(state))
-		check(state.side_raster == row.raster, "expected side layout")
+		if float(row.blend) == 1.0:
+			check(not state.side_active and state.active == (not row.raster), "settled endpoint uses original cache/direct path")
+		else:
+			check(state.side_active, "full sides must be active: " + str(state))
+			check(state.side_raster == row.raster, "expected side layout")
 		if wide: check(state.side_size == Vector2i(2048, 2025), "full1080p row-wrap storage")
 		var before: int = Engine.get_frames_drawn()
 		candidate.viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
@@ -154,6 +157,7 @@ func run() -> void:
 		if not admissible(first_diff): retain_failure(str(row.name) + "-first", expected.Reference, first, first_diff)
 		if not admissible(steady_diff): retain_failure(str(row.name) + "-steady", expected.Reference, steady.image, steady_diff)
 		print("FOUNDATION_FULL_HISTORY_ROW ", JSON.stringify({"name": row.name,
+			"snapshot_blend": float(row.blend), "requested_raster": row.raster,
 			"first_draw": first_diff, "steady": steady_diff, "cache": state,
 			"adverse_control_differs": adverse, "candidate_natural_draw_delta": drawn,
 			"first_matches_steady": stable}))

@@ -45,8 +45,16 @@ def validate(raw, inputs, smoke, transparent, wide):
     require(all(admissible(row.get("first_draw", {})) and admissible(row.get("steady", {}))
                 and row.get("first_matches_steady") is True and row.get("adverse_control_differs") is True
                 and row.get("candidate_natural_draw_delta", 0) > 0
-                and row.get("cache", {}).get("side_active") is True
                 and row.get("cache", {}).get("shader_shared") is True for row in rows), "Strict visual, ordering or progression predicate failed")
+    require(sum(row.get("snapshot_blend") == 1.0 for row in rows) == (0 if smoke or wide else 12), "Endpoint population changed")
+    for row in rows:
+        state = row["cache"]
+        raster = row.get("requested_raster")
+        require(isinstance(raster, bool) and raster == row["name"].endswith("_raster"), "Raster intent mismatch")
+        if row.get("snapshot_blend") == 1.0:
+            require(state.get("side_active") is False and state.get("active") is (not raster), "Endpoint must use original cache/direct route")
+        else:
+            require(state.get("side_active") is True and state.get("side_raster") is raster, "Nonendpoint full history path missing")
     require(not wide or (footer.get("output_size") == [1920, 1080] and all(row["cache"].get("side_size") == "(2048, 2025)" for row in rows)), "Physical 1080p row-wrap proof missing")
     return {"summary": footer, "rows": rows}
 

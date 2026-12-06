@@ -47,7 +47,9 @@ func run() -> void:
 		configure(target, row)
 		cache.update(target.material, current, Vector2(WORLD), row.camera, Vector2(OUTPUT), not row.get("raster", false))
 		var state: Dictionary = cache.status()
-		check(state.side_active and state.shader_shared, "canonical shared program and full sides required")
+		check(state.shader_shared, "canonical shared program required")
+		check(not state.side_active if float(row.blend) == 1.0 else state.side_active,
+			"full sides only when history can be consumed")
 		var before: int = Engine.get_frames_drawn()
 		var submitted: int = Time.get_ticks_usec()
 		print("FOUNDATION_FULL_HISTORY_COLD_SUBMIT ", JSON.stringify({"name": row.name,

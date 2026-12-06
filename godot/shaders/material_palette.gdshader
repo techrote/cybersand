@@ -13,6 +13,8 @@ uniform float palette_cache_samples_per_cell = 2.0;
 // retain the original current publication in palette_cache_texture.
 uniform bool palette_side_write_enabled = false;
 uniform bool palette_side_read_enabled = false;
+uniform bool palette_side_previous_pass = false;
+uniform bool palette_side_prune_enabled = false;
 uniform sampler2D palette_side_current_texture : filter_nearest, repeat_disable;
 uniform sampler2D palette_side_previous_texture : filter_nearest, repeat_disable;
 uniform bool palette_side_raster = false;
@@ -3270,8 +3272,22 @@ void fragment() {
 	bool side_available = palette_side_read_enabled && !palette_side_write_enabled && inside_view
 		&& all(greaterThanEqual(side_pixel, vec2(0.0)))
 		&& all(lessThan(side_pixel, palette_side_logical_size_px));
+	bool finish_needed = true;
+	if (palette_side_write_enabled && palette_side_previous_pass && palette_side_prune_enabled) {
+		int current_stored_id = int(floor(textureLod(palette_cache_texture, world_uv, 0.0).r * 255.0 + 0.5));
+		// Only Water can project a stored identity into Empty. Keep its full
+		// previous finish; all other IDs retain the exact original predicate.
+		if (stored_material_id != 3 && current_stored_id != 3) {
+			finish_needed = current_stored_id != stored_material_id
+				&& (is_temporally_smoothed_material(current_stored_id)
+					|| is_temporally_smoothed_material(stored_material_id));
+		}
+	}
 	vec4 colour;
-	if (side_available) {
+	if (!finish_needed) {
+		// This value cannot be consumed by the unchanged final mix predicate.
+		colour = vec4(0.0);
+	} else if (side_available && !palette_side_raster) {
 		colour = material_side_colour(palette_side_current_texture, side_pixel);
 	} else {
 		colour = material_colour(inside_view ? material_id : 0,

@@ -41,8 +41,11 @@ func activate(arm: Dictionary, row: Dictionary) -> void:
 	arm.cache.update(arm.target.material, current, row.view, row.camera, Vector2(proof_output_size), true)
 	var state: Dictionary = arm.cache.status()
 	if arm.get("full_history_expected", false):
-		check(state.side_active and state.shader_shared, "full side pipeline must be active")
-		check(state.side_raster == (row.view.x > 1000.0), "expected grid/raster admission")
+		if float(row.blend) == 1.0:
+			check(not state.side_active and state.active == (row.view.x < 1000.0), "settled endpoint uses original cache/direct path")
+		else:
+			check(state.side_active and state.shader_shared, "full side pipeline must be active")
+			check(state.side_raster == (row.view.x > 1000.0), "expected grid/raster admission")
 	else:
 		check(state.active == (row.view.x < 1000.0), "frozen Q cache/direct admission")
 	arm.target.viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS

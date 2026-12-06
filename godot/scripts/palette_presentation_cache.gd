@@ -143,6 +143,11 @@ func update(final_material: ShaderMaterial, plane: Texture2D, logical_view: Vect
 	# select the known ANGLE variant on native OpenGL; no custom code is admitted.
 	var full_side_history: bool = source.shader != null and source.shader.code == \
 		ShaderSelector.palette_for_driver(CanonicalPalette, ShaderSelector.ANGLE_DRIVER_NAME).code
+	var blend_value: Variant = source.get_shader_parameter("snapshot_blend")
+	# At the exact endpoint the original fragment never reads previous colour.
+	# Keep its established combined-cache/direct path and quantization there.
+	if blend_value == null or float(blend_value) == 1.0:
+		full_side_history = false
 	if not reuse_grid and not full_side_history:
 		disable("direct_path_cheaper_or_capacity")
 		return
@@ -263,6 +268,10 @@ func _update_sides(plane: Texture2D, origin: Vector2, grid_size: Vector2i,
 		side.set_shader_parameter("palette_cache_write_enabled", false)
 		side.set_shader_parameter("palette_side_read_enabled", false)
 		side.set_shader_parameter("palette_side_write_enabled", true)
+		side.set_shader_parameter("palette_side_previous_pass", index == 1)
+		# The original current ID is read through palette_cache_texture. A
+		# nonstandard drawable/current binding retains the complete previous pass.
+		side.set_shader_parameter("palette_side_prune_enabled", plane == original_current)
 		side.set_shader_parameter("palette_side_raster", raster)
 		side.set_shader_parameter("palette_side_logical_size_px", Vector2(logical))
 		side.set_shader_parameter("palette_side_storage_size_px", Vector2(storage))
@@ -272,8 +281,11 @@ func _update_sides(plane: Texture2D, origin: Vector2, grid_size: Vector2i,
 		if _side_viewports[index].size != storage:
 			_side_viewports[index].size = storage
 			_side_drawables[index].size = Vector2(storage)
+		# At physical raster resolution, the final fragment evaluates current
+		# colour once. Its one material_colour call is shared with side writes.
+		var needed: bool = not raster if index == 0 else blend == null or float(blend) != 1.0
 		_side_viewports[index].render_target_update_mode = SubViewport.UPDATE_ALWAYS \
-			if index == 0 or blend == null or float(blend) != 1.0 else SubViewport.UPDATE_DISABLED
+			if needed else SubViewport.UPDATE_DISABLED
 	_sides_active = true
 	_side_raster = raster
 	_bind_sides(source, true)

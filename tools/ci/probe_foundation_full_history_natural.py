@@ -68,8 +68,11 @@ def validate(raw, inputs, smoke, variants):
             require(block.get("natural_draw_delta") == samples, "Natural draw progression incomplete")
             state = block.get("cache", {})
             if block["arm"] == "Candidate":
-                require(state.get("side_active") is True and state.get("shader_shared") is True
-                        and state.get("side_raster") is raster, "Candidate side path not admitted")
+                if endpoint:
+                    require(state.get("side_active") is False and state.get("active") is (not raster), "Candidate endpoint cache/direct path not admitted")
+                else:
+                    require(state.get("side_active") is True and state.get("shader_shared") is True
+                            and state.get("side_raster") is raster, "Candidate side path not admitted")
             else:
                 require(state.get("active") is (not raster), "Frozen Q cache/direct path not admitted")
             by_arm[block["arm"]].extend(times)

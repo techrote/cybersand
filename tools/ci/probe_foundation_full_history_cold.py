@@ -36,8 +36,11 @@ def validate(raw, inputs):
     require(footer.get("driver") == "opengl3_angle", "Actual ANGLE renderer required")
     require([row.get("name") for row in rows] == ["ordinary_architecture", "grid_history",
             "raster_history", "raster_live_program"], "Cold shader scene order changed")
-    require(all(row.get("natural_delta", 0) > 0 and row.get("cache", {}).get("side_active") is True and row.get("cache", {}).get("shader_shared") is True and row.get("finite") is True and len(row.get("frame_sha256", "")) == 64
+    require(all(row.get("natural_delta", 0) > 0 and row.get("cache", {}).get("shader_shared") is True and row.get("finite") is True and len(row.get("frame_sha256", "")) == 64
                 for row in rows), "Natural framebuffer progression missing")
+    require(rows[0]["cache"].get("side_active") is False and rows[0]["cache"].get("active") is True,
+            "Settled cold endpoint must use original combined cache")
+    require(all(row["cache"].get("side_active") is True for row in rows[1:]), "Nonendpoint full side history missing")
     require(rows[0]["frame_sha256"] != rows[1]["frame_sha256"] and rows[2]["frame_sha256"] != rows[3]["frame_sha256"],
             "Dynamic scene, history or live program control unchanged")
     return {"summary": footer, "rows": rows}
