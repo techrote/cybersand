@@ -49,6 +49,15 @@ The owner named the absorption system "ENDAMPEN". Four optional mechanisms were 
 - **Lava against wet Sand by Water: Water won easily.** Lava now dries the Sand it touches and stops wicking into it. Sand that touches Water stays wet.
 - **Floating temporary micro-platforms.** Cause: cohesion held any damp row. It now needs support within two grains, and bound grains on a surface no longer slide.
 
+**Seventh round (2026-12-06): floating diagonal planks fixed.** Grains counted each other as support, so a brushed diagonal damp plank floated. Damp cohesion now uses the ground-traced support distance from draft PR #963's Lattice primitive. It is stored in Sand `state_a` bits 10-15, which wetness writes preserve while the grain stays damp.
+- **How support is counted:**
+  - 0 on non-cohesive ground;
+  - the value below when resting on a cohesive grain;
+  - otherwise 1 + the best cohesive side or top neighbour.
+- **What holds:** a grain over a gap holds only within 2 of ground-traced support. Clusters without ground count upwards and fall, diagonal planks included. Beams standing on real ground, and two-cell ledges off a post, still hold.
+- **Kept elsewhere:** the owner-liked crumbling-beam look is preserved separately as #963's Cling sand.
+- **Regression:** `absorption mechanisms` now also seeds a floating 2-thick diagonal plank and requires it to fall. The core suite passes 197 tests.
+
 Note: in the cohesion band, damp Sand piles hold near-vertical faces, like sandcastles. Soaked Sand (above 230) is unaffected.
 
 **Controls.** In the Workbench, "Endampen ▾" next to "Wet Sand" holds a checkbox per mechanism; changes apply live. Launching with `--endampen-all` starts with all four on.

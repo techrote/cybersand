@@ -3583,6 +3583,10 @@ void test_absorption_mechanisms() {
         for (std::int64_t x = 70; x < 80; ++x)
             require(world.set_cell_state(x, 50, Material::Sand, absorption_state(0U, 128U), 0U),
                     "floating row setup failed");
+        for (std::int64_t i = 0; i < 10; ++i)  // floating 2-thick diagonal plank (owner bug)
+            for (std::int64_t dx = 0; dx < 2; ++dx)
+                require(world.set_cell_state(90 + i + dx, 30 + i, Material::Sand, absorption_state(0U, 128U), 0U),
+                        "floating plank setup failed");
         for (int tick = 0; tick < 60; ++tick) (void)world.tick();
         std::size_t held = 0, floating = 0;
         for (std::int64_t x = 41; x < 50; ++x)
@@ -3590,6 +3594,11 @@ void test_absorption_mechanisms() {
         for (std::int64_t x = 70; x < 80; ++x)
             if (world.stored_material(x, 50) == Material::Sand) ++floating;
         require(floating == 0, "a floating damp Sand row held");
+        std::size_t plank = 0;
+        for (std::int64_t y = 25; y < 45; ++y)
+            for (std::int64_t x = 85; x < 105; ++x)
+                if (world.stored_material(x, y) == Material::Sand) ++plank;
+        require(plank == 0, "a floating diagonal damp Sand plank held");
         if (cohesion) require(held == 7, "damp ledge did not overhang exactly two cells each side");
         else require(held <= 3, "Sand ledge overhung without cohesion");
     }

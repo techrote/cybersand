@@ -3715,17 +3715,42 @@ bool World::update_rule_kernel(RuleKernel kernel, Material source_material,
             const auto rests = [&](std::int64_t nx) {
                 return cursor.visible(nx, y + 1) != Material::Empty;
             };
+            // Ground-traced support (owner feedback: floating diagonal planks;
+            // the Lattice rule of draft PR #963). Support distance lives in
+            // state_a bits 10-15: 0 on non-cohesive ground, the value below
+            // when resting on a cohesive grain, else 1 + the best cohesive
+            // side or top neighbour. A cluster without ground counts up past
+            // the span and falls, diagonal beams included; grains standing on
+            // the ground through other grains keep holding.
+            constexpr unsigned kSupportShift = 10U;
+            constexpr std::uint16_t kSupportMask = 0xFC00U;
+            constexpr unsigned kSpan = 2U;
+            const auto cohesive_at = [&](std::int64_t nx, std::int64_t ny) {
+                if (cursor.visible(nx, ny) != material) return false;
+                const auto w = absorption_wetness(state_a(nx, ny));
+                return w >= damp->cohesion_min && w <= damp->cohesion_max;
+            };
+            const auto support_of = [&](std::int64_t nx, std::int64_t ny) {
+                return static_cast<unsigned>((state_a(nx, ny) & kSupportMask) >> kSupportShift);
+            };
+            unsigned support = 63U;
+            if (cohesive_at(x, y + 1)) support = support_of(x, y + 1);
+            else if (rests(x)) support = 0U;
+            for (const auto& [nx, ny] : std::array<std::pair<std::int64_t, std::int64_t>, 3>{{
+                     {x - 1, y}, {x + 1, y}, {x, y - 1}}})
+                if (cohesive_at(nx, ny)) support = std::min(support, support_of(nx, ny) + 1U);
+            support = std::min(support, 63U);
+            const auto current = state_a(x, y);
+            if (support != ((current & kSupportMask) >> kSupportShift)) {
+                (void)write_cell(x, y, material,
+                                 static_cast<std::uint16_t>((current & ~kSupportMask) | (support << kSupportShift)),
+                                 state_b(x, y), effects);
+                keep_cell_active(x, y, effects);
+            }
             if (rests(x)) {
                 cohesive = bound(x - 1) || bound(x + 1);
-            } else {
-                // Support (owner feedback): over a gap, a grain holds only if,
-                // within two bound grains sideways, one rests on something. So
-                // ledges overhang up to two cells and nothing floats.
-                for (const std::int64_t side : {std::int64_t{-1}, std::int64_t{1}}) {
-                    if (!bound(x + side)) continue;
-                    if (rests(x + side)) return false;
-                    if (bound(x + 2 * side) && rests(x + 2 * side)) return false;
-                }
+            } else if (support <= kSpan) {
+                return false;  // held: within two cells of ground-traced support
             }
         }
         if (damp != nullptr && !slurry && wetness >= damp->soaked_threshold &&
@@ -3750,6 +3775,11 @@ bool World::update_rule_kernel(RuleKernel kernel, Material source_material,
     // for powders with table rows while absorption is enabled.
     const auto update_absorption = [&]() {
         if (!sand_wetting_enabled_ || !absorbs_anything(material)) return;
+        // Wetness writes keep the cohesion support distance (state_a bits
+        // 10-15) while the grain stays damp; dry grains carry none.
+        const auto with_support = [&](std::uint16_t next) {
+            return next == 0U ? next : static_cast<std::uint16_t>(next | (state_a(x, y) & 0xFC00U));
+        };
         // Absorption (owner-approved round-3 wet Sand, generalised):
         // touching a profile's liquid sets wetness 255 for that slot.
         // Otherwise wetness is the dampest same-powder neighbour's
@@ -3778,7 +3808,7 @@ bool World::update_rule_kernel(RuleKernel kernel, Material source_material,
             // and stops wicking into this cell. Liquid contact still wins.
             if (wetness != 0U)
                 (void)write_cell(x, y, material,
-                                 absorption_state(own->slot, wetness > 8U ? static_cast<std::uint8_t>(wetness - 8U) : 0U),
+                                 with_support(absorption_state(own->slot, wetness > 8U ? static_cast<std::uint8_t>(wetness - 8U) : 0U)),
                                  state_b(x, y), effects);
             return;
         }
@@ -3808,7 +3838,7 @@ bool World::update_rule_kernel(RuleKernel kernel, Material source_material,
         if (target > wetness && profile != nullptr) {
             if (contact != nullptr ||
                 (deterministic_random(x, y, 214U) & ((1U << profile->wet_chance_log2) - 1U)) == 0U)
-                (void)write_cell(x, y, material, absorption_state(profile->slot, target),
+                (void)write_cell(x, y, material, with_support(absorption_state(profile->slot, target)),
                                  state_b(x, y), effects);
             else
                 keep_cell_active(x, y, effects);
@@ -3817,7 +3847,7 @@ bool World::update_rule_kernel(RuleKernel kernel, Material source_material,
                 const auto next = wetness > target + own->dry_step
                     ? static_cast<std::uint8_t>(wetness - own->dry_step) : target;
                 (void)write_cell(x, y, material,
-                                 absorption_state(next == target && profile != nullptr ? profile->slot : own->slot, next),
+                                 with_support(absorption_state(next == target && profile != nullptr ? profile->slot : own->slot, next)),
                                  state_b(x, y), effects);
             } else {
                 keep_cell_active(x, y, effects);
