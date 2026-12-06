@@ -143,3 +143,55 @@ hashes identify experiments and do not turn them into durable hosted
 qualification receipts. Hosted workflow artifact custody, final source
 selection, original population outcomes, source-matched runtime assembly,
 and physical owner acceptance are reported separately by the principal and C.
+
+## Subsequent live-endpoint emission candidate
+
+A separate successor reads the live intensity endpoints first. When both are
+zero, it avoids the unused curve and emission-program texture reads as well
+as their arithmetic. The guard uses actual sampled program data for every
+material; it does not assume botanical or other material IDs cannot emit.
+The selected `2fe8882d2` product checkpoint was left running while this
+successor was investigated.
+
+The successor shader SHA-256 is
+`6ad5101682fa0aa7ca6586c36422c7a8dfeaa72a4b49013049fa873a5d71f581`.
+It passed the 8-row smoke and the complete 44-row/16-case strict HDR matrix,
+including the previously sensitive live-neon edit. Its complete log is
+`emission-zero-endpoints-full.log`, SHA-256
+`7c45a04a2e090cbbfbbe4d357e954b7dfbddf46b2cb6799936b5096e4add9705`.
+That full correctness run remained contended and is not its performance
+comparison.
+
+After B's complete original mature witness naturally exited, the agents
+reserved a short interval with no other local Godot workload. Four short
+ABBA comparisons used the unchanged case definitions, 66 synchronized draw
+samples and 16 natural-frame intervals per arm. The successor comparison
+labelled its reference `Selected2fe`, not `F4`; both shader hashes are
+retained per row. It is a focused comparison, not another complete case
+population.
+
+| Reference → candidate | Case | Draw median, ms | Draw p95, ms | Natural interval median, ms | Natural interval p95, ms |
+| --- | --- | ---: | ---: | ---: | ---: |
+| F4 → selected 2fe | Quiet | 7.979 → 5.476 | 16.252 → 6.894 | 11.358 → 7.525 | 35.221 → 10.127 |
+| F4 → selected 2fe | Architecture | 6.729 → 5.500 | 9.562 → 13.983 | 8.025 → 6.662 | 10.296 → 14.992 |
+| Selected 2fe → endpoints | Quiet | 5.829 → 4.235 | 24.233 → 11.267 | 6.917 → 5.686 | 13.868 → 14.958 |
+| Selected 2fe → endpoints | Architecture | 6.085 → 4.332 | 17.667 → 5.838 | 7.372 → 8.137 | 16.044 → 13.298 |
+
+All frames were exact. The selected-reference quiet run's 86.199 ms draw
+outlier remains in the evidence. Draw medians support a reduction in this
+emission pass; natural-frame tails and the architectural natural-frame
+median are mixed. These observations do not establish sustained interactive
+performance or owner-platform FPS. Independent Windows compilation and
+source-bound qualification are required before selecting the successor.
+
+| Quiet comparison log | SHA-256 |
+| --- | --- |
+| `quiet-selected-quiet_default.log` | `685d5d19bd781d473ee15a0565b529ed18c28d3f9150bef9937e79a36fb51cf9` |
+| `quiet-selected-architecture_cold.log` | `b0760a2b8681d1e28edca45e75eedf9cfcea9de6ecf8645233200c756798a4c8` |
+| `quiet-successor-quiet_default.log` | `407a7f3ea74f675686d3815620cb9d91f611a53e606ba94f78a864fcbb755086` |
+| `quiet-successor-architecture_cold.log` | `b5699078db946cc99b34ed69640247215dc4481ee9cedcd0bd9ed622fa519775` |
+
+The temporary successor comparison probe differs from the committed emission
+probe only in reference environment-variable, arm and output-marker names;
+its SHA-256 is
+`803c689a8b648a63b0e57a4f15b275cffba15822d07bd14b338db28d15a380d8`.

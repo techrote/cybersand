@@ -3,6 +3,7 @@ extends Control
 const MaterialPublisher = preload("res://scripts/blit_material_publisher.gd")
 const FullImageRingPublisher = preload("res://scripts/full_image_ring_publisher.gd")
 const PalettePresentationCache = preload("res://scripts/palette_presentation_cache.gd")
+const PresentationParticleBounds = preload("res://scripts/presentation_particle_bounds.gd")
 const MaterialPublicationDeadline = preload("res://scripts/material_publication_deadline.gd")
 const MaterialPublicationSteps = preload("res://scripts/material_publication_steps.gd")
 const PixelCamera = preload("res://scripts/pixel_camera_transform.gd")
@@ -2012,6 +2013,7 @@ var _material_publication_last: Dictionary = {}
 var _material_pending_rectangles := PackedInt32Array()
 var _material_image_patch_usec: int = 0
 var _check_ambient_sources := OS.get_environment("CYBERSAND_WORKBENCH_EMPTY_EFFECTS") == "1"
+var _presentation_particle_bounds := PresentationParticleBounds.new()
 var _ambient_sources_absent := false
 var _ambient_source_bounds := Rect2i()
 var _ambient_bounds_valid := false
@@ -7906,6 +7908,11 @@ func _no_ambient_source(ids: Image) -> bool:
 
 
 func _reset_ambient_bounds(plane: Image) -> void:
+	# Atomic experimental submission selects its texture independently. Until
+	# that contract carries this value proof, retain its full particle shader.
+	# A presentation-only certificate cannot save work in a headless viewport.
+	_presentation_particle_bounds.reset(null if _workbench_submission_requested \
+		or DisplayServer.get_name() == "headless" else plane)
 	_ambient_source_bounds = Rect2i()
 	_ambient_sources_absent = false
 	_ambient_bounds_valid = _check_ambient_sources and shared_workbench != null and not _workbench_submission_requested \
@@ -7928,6 +7935,7 @@ func _reset_ambient_bounds(plane: Image) -> void:
 
 
 func _patch_ambient_bounds(plane: Image, area: Rect2i) -> void:
+	_presentation_particle_bounds.patch(plane, area)
 	if not _ambient_bounds_valid: return
 	# The old bound already contains every possible source in this patch.
 	if _ambient_source_bounds.has_area() and _ambient_source_bounds.encloses(area): return
@@ -8491,6 +8499,7 @@ func set_material_publication_mode(mode: String) -> bool:
 func update_shader_parameters() -> void:
 	if world_shader == null:
 		return
+	_presentation_particle_bounds.bind(world_shader)
 	world_shader.set_shader_parameter("ambient_sources_absent",_ambient_sources_absent)
 	var bounds := Vector4(_ambient_source_bounds.position.x, _ambient_source_bounds.position.y,
 		_ambient_source_bounds.end.x, _ambient_source_bounds.end.y)

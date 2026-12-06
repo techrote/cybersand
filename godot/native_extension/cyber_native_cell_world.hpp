@@ -48,6 +48,11 @@ public:
     // Short owner-thread polls; does not advance or access any World.
     static void precise_delay_usec(std::int64_t usec);
 
+    // Value-only classification of detached published pixels, with no World
+    // access or simulation work. Empty result means no usable certificate.
+    [[nodiscard]] static PackedInt32Array presentation_particle_bounds(
+        const PackedByteArray& cells, Vector2i extent, std::int64_t channels);
+
     [[nodiscard]] static Dictionary gameplay_water_options();
     bool reset_demo_world(bool gameplay_water = false);
     [[nodiscard]] Dictionary get_default_demo_identity() const;

@@ -5,6 +5,7 @@ const Appearance = preload("res://scripts/material_appearance_lut.gd")
 const Selector = preload("res://scripts/palette_shader_selector.gd")
 const Cache = preload("res://scripts/palette_presentation_cache.gd")
 const Palette = preload("res://shaders/material_palette.gdshader")
+const HdrReadback = preload("res://tests/hdr_framebuffer_readback.gd")
 const WORLD := Vector2i(176, 96)
 const OUTPUT := Vector2i(960, 540)
 var failures := 0
@@ -16,6 +17,7 @@ var program: ImageTexture
 var trail: ImageTexture
 var program_image: Image
 var lut_image: Image
+var hdr_readback = HdrReadback.new()
 
 func _initialize() -> void:
 	run.call_deferred()
@@ -127,12 +129,20 @@ func difference(direct: Image, cached: Image) -> Dictionary:
 	var max_linear := 0.0
 	var max_relative := 0.0
 	var max_alpha := 0.0
+	var bounds := Rect2i()
+	var first_difference: Dictionary = {}
 	if not exact:
 		for y: int in range(direct.get_height()):
 			for x: int in range(direct.get_width()):
 				var a: Color = direct.get_pixel(x, y)
 				var b: Color = cached.get_pixel(x, y)
-				if a != b: changed_pixels += 1
+				if a != b:
+					changed_pixels += 1
+					var point := Rect2i(x, y, 1, 1)
+					bounds = bounds.merge(point) if bounds.has_area() else point
+					if first_difference.is_empty():
+						first_difference = {"pixel": [x, y], "direct": [a.r, a.g, a.b, a.a],
+							"cached": [b.r, b.g, b.b, b.a]}
 				for channel: int in range(3):
 					var delta: float = absf(a[channel] - b[channel])
 					max_linear = maxf(max_linear, delta)
@@ -152,6 +162,8 @@ func difference(direct: Image, cached: Image) -> Dictionary:
 			max_u8 = maxi(max_u8, delta)
 			if delta != 0: changed_channels += 1
 	return {"valid": true, "exact": exact, "format": direct.get_format(),
+		"changed_bounds": [bounds.position.x, bounds.position.y, bounds.end.x, bounds.end.y],
+		"first_difference": first_difference,
 		"changed_pixels": changed_pixels, "max_linear_rgb": max_linear,
 		"max_relative_rgb": max_relative, "max_alpha": max_alpha,
 		"max_rgba8_code_delta": max_u8, "changed_rgba8_channels": changed_channels,
@@ -169,22 +181,53 @@ func capture(target: Dictionary, samples: int) -> Dictionary:
 		RenderingServer.force_draw(false)
 		RenderingServer.force_sync()
 		times.append(Time.get_ticks_usec() - began)
-	var image: Image = viewport.get_texture().get_image()
 	viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	var image: Image = await hdr_readback.read(viewport.get_texture(), viewport.size)
 	return {"image": image, "draw_sync_usec": times}
 
-func capture_first_pair(direct: Dictionary, cached: Dictionary) -> Dictionary:
+func capture_first_pair(direct: Dictionary, cached: Dictionary, name: String) -> Dictionary:
 	# Both targets observe the exact first draw following this row's changes.
 	# Warming two frames before this assertion would hide stale cache ordering.
 	direct.viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	cached.viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	await RenderingServer.frame_post_draw
 	RenderingServer.force_sync()
-	var metrics: Dictionary = difference(direct.viewport.get_texture().get_image(),
-		cached.viewport.get_texture().get_image())
+	# Freeze both first-draw targets before encoder passes. Additional encoder
+	# frames must not turn a stale first draw into a passing warmed comparison.
 	direct.viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	cached.viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	var direct_image: Image = await hdr_readback.read(direct.viewport.get_texture(), direct.viewport.size)
+	var cached_image: Image = await hdr_readback.read(cached.viewport.get_texture(), cached.viewport.size)
+	var metrics: Dictionary = difference(direct_image, cached_image)
+	if not admissible(metrics): retain_failure(name + "-first", direct_image, cached_image, metrics)
 	return metrics
+
+func retain_failure(name: String, direct: Image, cached: Image, metrics: Dictionary) -> void:
+	var directory := OS.get_environment("CYBERSAND_TEST_ARTIFACT_DIR")
+	if directory.is_empty(): return
+	directory = directory.path_join("palette-cache-frames")
+	check(DirAccess.make_dir_recursive_absolute(directory) == OK, "failure capture directory")
+	var metadata := {"case": name, "metrics": metrics.duplicate(true), "frames": {}}
+	for arm: String in ["direct", "cached"]:
+		var frame: Image = direct if arm == "direct" else cached
+		if frame == null or frame.is_empty(): continue
+		var stem := name + "-" + arm
+		var raw_path := directory.path_join(stem + ".image-data")
+		var raw := FileAccess.open(raw_path, FileAccess.WRITE)
+		check(raw != null, "failure raw capture")
+		if raw != null:
+			raw.store_buffer(frame.get_data())
+			raw.close()
+		var png: Image = frame.duplicate()
+		png.convert(Image.FORMAT_RGBA8)
+		check(png.save_png(directory.path_join(stem + ".png")) == OK, "failure PNG capture")
+		metadata.frames[arm] = {"width": frame.get_width(), "height": frame.get_height(),
+			"format": frame.get_format(), "sha256": digest(frame), "raw": raw_path}
+	var receipt := FileAccess.open(directory.path_join(name + ".json"), FileAccess.WRITE)
+	check(receipt != null, "failure capture receipt")
+	if receipt != null:
+		receipt.store_string(JSON.stringify(metadata, "  ") + "\n")
+		receipt.close()
 
 func admissible(metrics: Dictionary) -> bool:
 	return metrics.get("valid", false) \
@@ -195,6 +238,13 @@ func admissible(metrics: Dictionary) -> bool:
 func run() -> void:
 	if DisplayServer.get_name() == "headless":
 		check(false, "actual graphical renderer required")
+		quit(1)
+		return
+	hdr_readback.initialize(root)
+	var readback_control: Dictionary = await hdr_readback.self_test()
+	print("FOUNDATION_HDR_READBACK_CONTROL ", JSON.stringify(readback_control))
+	check(readback_control.ok, "lossless HDR readback round trip")
+	if not readback_control.ok:
 		quit(1)
 		return
 	var smoke: bool = "--foundation-cache-smoke" in OS.get_cmdline_user_args()
@@ -258,7 +308,7 @@ func run() -> void:
 		configure(cached, row)
 		cache.update(cached.material, current, row.get("view", Vector2(WORLD)),
 			row.get("camera", Vector2.ZERO), Vector2(OUTPUT), true)
-		var first_frame: Dictionary = await capture_first_pair(direct, cached)
+		var first_frame: Dictionary = await capture_first_pair(direct, cached, str(row.name))
 		check(admissible(first_frame), "first drawn frame differs: " + str(row.name))
 		cache.disable("direct_arm")
 		var samples: int = 1 if smoke else 17
@@ -268,6 +318,7 @@ func run() -> void:
 		check(cache.active == row.get("expect_cache", true), "unexpected cache selection: " + str(row.name))
 		var after: Dictionary = await capture(cached, samples)
 		var metrics: Dictionary = difference(before.image, after.image)
+		if not admissible(metrics): retain_failure(str(row.name) + "-steady", before.image, after.image, metrics)
 		metrics.merge({"name": row.name, "cache": cache.status(),
 			"first_draw_after_change": first_frame,
 			"direct_draw_sync_usec": before.draw_sync_usec,
@@ -286,5 +337,6 @@ func run() -> void:
 		"smoke_only": smoke, "renderer": RenderingServer.get_video_adapter_name(),
 		"driver": RenderingServer.get_current_rendering_driver_name(),
 		"shader_sha256": Palette.code.sha256_text(),
+		"readback": "lossless_rgba16f_via_packed_rgba8",
 		"scope": "Independent direct/cache framebuffer proof and synchronized draw timing; no owner FPS claim"}))
 	quit(0 if failures == 0 else 1)

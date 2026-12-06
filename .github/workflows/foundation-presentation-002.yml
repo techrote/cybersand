@@ -61,6 +61,7 @@ jobs:
             --expected-source "$GITHUB_SHA" --output build/foundation-palette \
             --standalone-palette --candidate-palette
       - name: Independently compare direct and cached first frames and steady draws
+        if: ${{ !cancelled() }}
         timeout-minutes: 15
         run: |
           python tools/ci/probe_foundation_display_split.py \
@@ -68,6 +69,7 @@ jobs:
             --expected-source "$GITHUB_SHA" --output build/foundation-cache \
             --cache-probe
       - name: Preserve exact emission output and live program behavior
+        if: ${{ !cancelled() }}
         timeout-minutes: 15
         run: |
           python tools/ci/probe_foundation_display_split.py \

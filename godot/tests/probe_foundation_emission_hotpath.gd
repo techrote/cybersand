@@ -2,9 +2,11 @@ extends SceneTree
 ## Exact live-LUT emission comparison against a frozen source on one renderer.
 const Appearance = preload("res://scripts/material_appearance_lut.gd")
 const Candidate = preload("res://shaders/material_emission.gdshader")
+const HdrReadback = preload("res://tests/hdr_framebuffer_readback.gd")
 const WORLD := Vector2i(1024, 576)
 const OUTPUT := Vector2i(512, 288)
 var failures := 0
+var hdr_readback = HdrReadback.new()
 
 func _initialize() -> void:
 	run.call_deferred()
@@ -64,8 +66,11 @@ func capture(value: Dictionary, samples: int) -> Dictionary:
 	value.viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	await RenderingServer.frame_post_draw
 	RenderingServer.force_sync()
-	var first: Image = value.viewport.get_texture().get_image()
+	# Freeze the actual first frame before the diagnostic encoder draws.
+	value.viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	var first: Image = await hdr_readback.read(value.viewport.get_texture(), value.viewport.size)
 	var first_hash: String = digest(first)
+	value.viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	var before: int = Engine.get_frames_drawn()
 	var times: Array[int] = []
 	for index: int in range(samples):
@@ -74,10 +79,12 @@ func capture(value: Dictionary, samples: int) -> Dictionary:
 		RenderingServer.force_sync()
 		times.append(Time.get_ticks_usec() - start)
 	var after: int = Engine.get_frames_drawn()
-	var frame: Image = value.viewport.get_texture().get_image()
+	value.viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	var frame: Image = await hdr_readback.read(value.viewport.get_texture(), value.viewport.size)
 	# Explicitly separate forced draw/sync samples from actual engine frames.
 	# force_draw() does not advance Engine.get_frames_drawn().
 	var frame_intervals: Array[int] = []
+	value.viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	var natural_before: int = Engine.get_frames_drawn()
 	var last_frame_usec: int = Time.get_ticks_usec()
 	for index: int in range(3 if samples == 1 else 8):
@@ -113,6 +120,13 @@ func run() -> void:
 	var path: String = OS.get_environment("CYBERSAND_FOUNDATION_F4_EMISSION")
 	if DisplayServer.get_name() == "headless" or path.is_empty() or not FileAccess.file_exists(path):
 		check(false, "display and frozen F4 emission shader required")
+		quit(1)
+		return
+	hdr_readback.initialize(root)
+	var readback_control: Dictionary = await hdr_readback.self_test()
+	print("FOUNDATION_HDR_READBACK_CONTROL ", JSON.stringify(readback_control))
+	check(readback_control.ok, "lossless HDR readback round trip")
+	if not readback_control.ok:
 		quit(1)
 		return
 	var reference := Shader.new()
@@ -192,5 +206,6 @@ func run() -> void:
 	print("FOUNDATION_EMISSION_HOTPATH ", JSON.stringify({"failures": failures, "rows": count,
 		"cases": cases.size(), "smoke_only": smoke, "renderer": RenderingServer.get_video_adapter_name(),
 		"driver": RenderingServer.get_current_rendering_driver_name(),
+		"readback": "lossless_rgba16f_via_packed_rgba8",
 		"scope": "Same-host exact framebuffer and synchronized emission draw; not owner FPS or whole-application qualification"}))
 	quit(0 if failures == 0 else 1)

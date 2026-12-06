@@ -1,14 +1,11 @@
 shader_type canvas_item;
-#ifdef CYBER_PALETTE_CACHE_PASS
-// Store raw linear colour and alpha. The final canvas performs blending once.
-render_mode unshaded, blend_disabled;
-#else
 render_mode unshaded;
-#endif
 
 // Reuse distinct world samples, preserving final screen mapping and effects.
 uniform sampler2D palette_cache_texture : filter_nearest, repeat_disable;
 uniform bool palette_cache_enabled = false;
+// Two opaque HDR texels retain raw RGB and alpha with the shared program.
+uniform bool palette_cache_write_enabled = false;
 uniform vec2 palette_cache_origin_px = vec2(0.0);
 uniform vec2 palette_cache_size_px = vec2(1.0);
 uniform float palette_cache_samples_per_cell = 2.0;
@@ -48,6 +45,11 @@ uniform vec4 rigid_body_colour : source_color = vec4(0.95, 0.12, 0.16, 1.0);
 uniform bool ambient_sources_absent = false;
 uniform bool ambient_bounds_valid = false;
 uniform vec4 ambient_source_bounds = vec4(0.0);
+// A separate certificate over immutable current R8/RG8 bytes. It certifies
+// only growth, sparks, embers, leaks and fumes, never live emission or vapour.
+uniform bool particle_sources_absent = false;
+uniform bool particle_bounds_valid = false;
+uniform vec4 particle_source_bounds = vec4(0.0);
 uniform sampler2D current_world_texture : filter_nearest, repeat_disable;
 uniform sampler2D previous_world_texture : filter_nearest, repeat_disable;
 uniform sampler2D material_lut : source_color, filter_nearest, repeat_disable;
@@ -3155,14 +3157,19 @@ vec4 material_colour(
 }
 
 void fragment() {
-#ifdef CYBER_PALETTE_CACHE_PASS
-	bool inside_view = true;
-	vec2 continuous_world_pixel = palette_cache_origin_px
-		+ (floor(UV * palette_cache_size_px) + vec2(0.5)) / palette_cache_samples_per_cell;
-#else
+	bool inside_view;
+	vec2 continuous_world_pixel;
+	vec2 cache_storage_pixel = vec2(0.0);
+	if (palette_cache_write_enabled) {
+		inside_view = true;
+		cache_storage_pixel = floor(UV * palette_cache_size_px * vec2(2.0, 1.0));
+		vec2 logical_sample = vec2(floor(cache_storage_pixel.x * 0.5), cache_storage_pixel.y);
+		continuous_world_pixel = palette_cache_origin_px
+			+ (logical_sample + vec2(0.5)) / palette_cache_samples_per_cell;
+	} else {
 	vec2 view_min = view_rect_uv.xy;
 	vec2 view_max = view_rect_uv.xy + view_rect_uv.zw;
-	bool inside_view = UV.x >= view_min.x && UV.y >= view_min.y
+	inside_view = UV.x >= view_min.x && UV.y >= view_min.y
 		&& UV.x < view_max.x && UV.y < view_max.y;
 	vec2 raw_fitted_uv = (UV - view_min) / max(view_rect_uv.zw, vec2(0.000001));
 	vec2 fitted_uv = clamp(
@@ -3173,7 +3180,7 @@ void fragment() {
 	// Select cells at the final raster. Retaining the exact snapped screen phase
 	// makes a one-pixel pan use identical arithmetic at the translated sample,
 	// even where fractional zoom places that sample on a world-cell boundary.
-	vec2 continuous_world_pixel = camera_origin_px + fitted_uv * view_size_px;
+	continuous_world_pixel = camera_origin_px + fitted_uv * view_size_px;
 	if (native_pixel_mapping_enabled) {
 		vec2 sample_position = floor(content_screen_origin + raw_fitted_uv * content_screen_size) + vec2(0.5);
 		// Clip in the same physical space as picking. UV roundoff at a fitted
@@ -3182,19 +3189,23 @@ void fragment() {
 			&& all(lessThan(sample_position, content_screen_origin + content_screen_size));
 		continuous_world_pixel = (sample_position - world_zero_screen) * world_units_per_screen_pixel;
 	}
-#endif
+	}
 	vec2 world_pixel = floor(continuous_world_pixel);
 	vec2 cell_fraction = fract(continuous_world_pixel);
-#ifndef CYBER_PALETTE_CACHE_PASS
-	vec2 cache_pixel = floor((continuous_world_pixel - palette_cache_origin_px)
-		* palette_cache_samples_per_cell);
-	bool cached = palette_cache_enabled && inside_view
+	// Reuse the direct path's exact cell/subcell classification. Subtracting
+	// the cache origin before floor can round a value just below an integer
+	// onto the next cell, producing a raster seam on ANGLE.
+	vec2 cache_pixel = (world_pixel - palette_cache_origin_px) * palette_cache_samples_per_cell
+		+ floor(cell_fraction * palette_cache_samples_per_cell);
+	bool cached = palette_cache_enabled && !palette_cache_write_enabled && inside_view
 		&& all(greaterThanEqual(cache_pixel, vec2(0.0)))
 		&& all(lessThan(cache_pixel, palette_cache_size_px));
 	if (cached) {
-		COLOR = texelFetch(palette_cache_texture, ivec2(cache_pixel), 0);
+		ivec2 storage_pixel = ivec2(cache_pixel) * ivec2(2, 1);
+		vec3 cached_rgb = texelFetch(palette_cache_texture, storage_pixel, 0).rgb;
+		float cached_alpha = texelFetch(palette_cache_texture, storage_pixel + ivec2(1, 0), 0).r;
+		COLOR = vec4(cached_rgb, cached_alpha);
 	} else {
-#endif
 	vec2 world_uv = (world_pixel + vec2(0.5)) / world_size_px;
 	vec2 cell_sample = texture(TEXTURE, world_uv).rg;
 	int stored_material_id = int(floor(cell_sample.r * 255.0 + 0.5));
@@ -3243,7 +3254,10 @@ void fragment() {
 		bool outside_sources = ambient_bounds_valid && (
 			any(lessThan(sample_origin, ambient_source_bounds.xy - vec2(9.0))) ||
 			any(greaterThanEqual(sample_origin, ambient_source_bounds.zw + vec2(9.0))));
-		if (ambient_sources_absent || outside_sources) {
+		bool outside_particles = particle_bounds_valid && (
+			any(lessThan(sample_origin, particle_source_bounds.xy - vec2(9.0))) ||
+			any(greaterThanEqual(sample_origin, particle_source_bounds.zw + vec2(9.0))));
+		if (ambient_sources_absent || outside_sources || particle_sources_absent || outside_particles) {
 			colour = apply_vapour_trail(colour, world_pixel);
 		} else {
 			colour = apply_ambient_particles(colour, world_pixel);
@@ -3276,8 +3290,13 @@ void fragment() {
 		colour = rigid_body_colour;
 	}
 
-	COLOR = colour;
-#ifndef CYBER_PALETTE_CACHE_PASS
+	if (palette_cache_write_enabled) {
+		// Alpha=1 stores the raw payload through the unchanged canvas blend.
+		// Separate alpha storage preserves transparent and HDR values.
+		COLOR = int(cache_storage_pixel.x) % 2 == 0
+			? vec4(colour.rgb, 1.0) : vec4(colour.a, 0.0, 0.0, 1.0);
+	} else {
+		COLOR = colour;
 	}
-#endif
+	}
 }

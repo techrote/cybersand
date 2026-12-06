@@ -24,7 +24,7 @@ headless checks, browser observations, and absent representative GPU profiling.
 
 ## Cumulative foundation presentation candidate
 
-**Experimental / Draft / HOLD:** [performance closure002](../audits/cumulative-foundation-performance-closure-002/README.md) retains full presentation while reusing repeated world-cell colours. Water coverage keeps four half-cell samples and the original final physical-pixel mapping. Raw HDR storage blends once; independent comparisons quantify intermediate half-float rounding. Wide views, custom shaders, capacity refusal and Web retain direct rendering. `CYBERSAND_PALETTE_CACHE=0` is the direct comparison control. Original cumulative, fresh-runtime, portable and physical-owner gates remain separate.
+**Experimental / Draft / HOLD:** [performance closure002](../audits/cumulative-foundation-performance-closure-002/README.md) retains full presentation while reusing repeated world-cell colours. Water coverage keeps four half-cell samples and the original final physical-pixel mapping. The cache and final raster share one compiled shader; paired opaque HDR texels retain raw RGB and alpha for the original final blend. Independent comparisons quantify intermediate half-float rounding. An immutable presentation-byte classifier bounds only particle sampling; vapour remains independent. Wide views, custom shaders, LDR destinations, capacity refusal and Web retain direct rendering. `CYBERSAND_PALETTE_CACHE=0` is the direct comparison control. Original cumulative, fresh-runtime, portable and physical-owner gates remain separate.
 
 ## Material Renaissance candidate
 

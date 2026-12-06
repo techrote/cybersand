@@ -480,12 +480,19 @@ jobs:
         run: |
           set -euo pipefail
           python tools/ci/probe_foundation_display_split.py --native-candidate build/windows-candidate --godot-archive "$RUNNER_TEMP/godot-windows.zip" --expected-source "$GITHUB_SHA" --output build/godot-regressions/foundation-diagnostics --candidate-palette
+      - name: Independently qualify actual native particle bounds and exact HDR frames
+        if: ${{ !cancelled() }}
+        timeout-minutes: 25
+        run: |
+          python tools/ci/probe_foundation_display_split.py --native-candidate build/windows-candidate --godot-archive "$RUNNER_TEMP/godot-windows.zip" --expected-source "$GITHUB_SHA" --output build/godot-regressions/foundation-particles --particle-probe
       - name: Retain separate diagnostic results
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: cumulative-foundation-diagnostic-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
-          path: build/godot-regressions/foundation-diagnostics/
+          path: |
+            build/godot-regressions/foundation-diagnostics/
+            build/godot-regressions/foundation-particles/
           if-no-files-found: error
           retention-days: 90
 
@@ -606,6 +613,7 @@ jobs:
     if: github.ref == 'refs/heads/integration/cumulative-foundation-performance-closure-002'
     strategy:
       fail-fast: false
+      max-parallel: 2
       matrix:
         case: [water, megaflora]
     name: original Windows ${{ matrix.case }} recovery

@@ -26,11 +26,12 @@ def stage_palette_project(output, cache_probe=False, emission_probe=False):
         "scripts/material_appearance_lut.gd", "scripts/palette_shader_selector.gd",
         "shaders/material_palette.gdshader",
     )
-    source_files += (("scripts/palette_presentation_cache.gd", "tests/probe_foundation_palette_prepass.gd")
+    source_files += (("scripts/palette_presentation_cache.gd", "tests/probe_foundation_palette_prepass.gd",
+                      "tests/hdr_framebuffer_readback.gd")
                      if cache_probe else ("tests/probe_foundation_palette_hotpath.gd",))
     if emission_probe:
         source_files = ("scripts/material_appearance_lut.gd", "shaders/material_emission.gdshader",
-                        "tests/probe_foundation_emission_hotpath.gd")
+                        "tests/probe_foundation_emission_hotpath.gd", "tests/hdr_framebuffer_readback.gd")
     inputs = {}
     for relative in source_files:
         source = ROOT / "godot" / relative
@@ -56,6 +57,13 @@ def palette_complete(directory, smoke, candidate_only=False):
             and rows[0].get("historical_f4_included") is not candidate_only
             and rows[0].get("rows") == (2 if smoke else (14 if candidate_only else 19)))
 
+def hdr_readback_control_complete(text):
+    marker = "FOUNDATION_HDR_READBACK_CONTROL "
+    controls = [json.loads(line[len(marker):]) for line in text.splitlines() if line.startswith(marker)]
+    return (len(controls) == 1 and controls[0].get("ok") is True
+            and controls[0].get("pixels") == 10 and controls[0].get("differences") == []
+            and controls[0].get("format") == 11 and controls[0].get("error") == "")
+
 def cache_complete(directory, smoke):
     text = (directory / "probe_foundation_palette_prepass.log").read_text(encoding="utf-8", errors="replace")
     marker = "FOUNDATION_PALETTE_PREPASS "
@@ -67,7 +75,9 @@ def cache_complete(directory, smoke):
         return (row.get("valid") is True and row.get("max_rgba8_code_delta", 256) <= 1
                 and row.get("max_relative_rgb", 1.0) <= 1.0 / 512.0
                 and row.get("max_alpha", 1.0) <= 1.0 / 1024.0)
-    return (len(footers) == 1 and footers[0].get("failures") == 0
+    return (hdr_readback_control_complete(text)
+            and len(footers) == 1 and footers[0].get("failures") == 0
+            and footers[0].get("readback") == "lossless_rgba16f_via_packed_rgba8"
             and footers[0].get("smoke_only") is smoke and footers[0].get("rows") == expected
             and len(rows) == expected and len({row.get("name") for row in rows}) == expected
             and all(admissible(row) and admissible(row.get("first_draw_after_change", {})) for row in rows))
@@ -85,7 +95,9 @@ def emission_complete(directory, smoke):
         expected_names += ["single_emitter_" + str(index) for index in range(4)]
         expected_names += ["live_conditions_" + str(index) for index in range(3)]
         expected_names += ["full_resolution_footprint", "world_edge_clamping"]
-    if not (len(footers) == 1 and footers[0].get("failures") == 0
+    if not (hdr_readback_control_complete(text)
+            and len(footers) == 1 and footers[0].get("failures") == 0
+            and footers[0].get("readback") == "lossless_rgba16f_via_packed_rgba8"
             and footers[0].get("smoke_only") is smoke and footers[0].get("cases") == len(expected_names)
             and footers[0].get("rows") == len(rows) == (8 if smoke else 44)
             and {row.get("name") for row in rows} == set(expected_names)):
@@ -95,12 +107,43 @@ def emission_complete(directory, smoke):
         order = ["F4", "Candidate", "Candidate", "F4"] if not smoke and name in interleaved else ["F4", "Candidate"]
         if [row.get("arm") for row in group] != order or len({row.get("sha256") for row in group}) != 1:
             return False
-        if not all(row.get("sha256") == row.get("first_draw_sha256")
+        if not all(row.get("sha256") == row.get("first_draw_sha256") and row.get("format") == 11
                    and row.get("natural_drawn_frame_delta", 0) > 0
                    and len(row.get("natural_frame_intervals_usec", [])) == (3 if smoke else 8)
                    and len(row.get("draw_sync_usec", [])) == (1 if smoke else 33) for row in group):
             return False
     return True
+
+def particle_complete(directory, smoke):
+    text = (directory / "probe_foundation_particle_bounds.log").read_text(encoding="utf-8", errors="replace")
+    marker, row_marker = "FOUNDATION_PARTICLE_BOUNDS ", "FOUNDATION_PARTICLE_BOUNDS_ROW "
+    footers = [json.loads(line[len(marker):]) for line in text.splitlines() if line.startswith(marker)]
+    rows = [json.loads(line[len(row_marker):]) for line in text.splitlines() if line.startswith(row_marker)]
+    names = ["botanical_no_sources", "active_sources", "below_fuel_threshold"]
+    fallback = {"unsupported_format_fallback", "outside_patch_fallback", "dynamic_control_disabled"}
+    if not smoke:
+        names += ["architecture_full_effects", "rocket_threshold", "fuel_below_threshold", "fuel_threshold",
+                  "live_program_and_history", "patch_source_added", "patch_source_erased", "unknown_boundary",
+                  "r8_missing_condition", "unsupported_format_fallback", "outside_patch_fallback",
+                  "dynamic_control_disabled"]
+    if not (hdr_readback_control_complete(text)
+            and len(footers) == 1 and footers[0].get("failures") == 0
+            and footers[0].get("readback") == "lossless_rgba16f_via_packed_rgba8"
+            and footers[0].get("smoke_only") is smoke and footers[0].get("rows") == len(rows) == len(names) * 2
+            and [(row.get("name"), row.get("cached")) for row in rows]
+                == [(name, cached) for cached in (False, True) for name in names]):
+        return False
+    def exact(row):
+        return (row.get("valid") is True and row.get("exact") is True and row.get("format") == 11
+                and row.get("changed_pixels") == 0 and row.get("max_linear_rgb") == 0
+                and row.get("max_relative_rgb") == 0 and row.get("max_alpha") == 0
+                and row.get("max_rgba8_code_delta") == 0
+                and isinstance(row.get("direct_sha256"), str) and len(row["direct_sha256"]) == 64
+                and row.get("direct_sha256") == row.get("cached_sha256"))
+    return all(exact(row) and exact(row.get("first_draw_after_change", {}))
+               and row.get("native_valid") is (row["name"] not in fallback)
+               and len(row.get("reference_draw_sync_usec", [])) == (1 if smoke else 9)
+               and len(row.get("certified_draw_sync_usec", [])) == (1 if smoke else 9) for row in rows)
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -114,20 +157,23 @@ def main():
     parser.add_argument("--candidate-palette", action="store_true", help="Qualify Foundation/F2/current including live zero-flair edits; historical F4 stays separately adverse")
     parser.add_argument("--cache-probe", action="store_true", help="Run the independent direct/cache proof in a standalone presentation project, first three smoke rows then all eighteen")
     parser.add_argument("--emission-probe", action="store_true", help="Run exact frozen-F4/current emission comparisons, first eight smoke rows then all forty-four")
+    parser.add_argument("--particle-probe", action="store_true", help="Run source-built native particle classification with six smoke and thirty full exact first/steady pixel pairs")
     args = parser.parse_args()
-    if sum((args.cache_probe, args.emission_probe, args.candidate_palette)) > 1:
-        parser.error("--cache-probe, --emission-probe and --candidate-palette are separate diagnostic populations")
+    if sum((args.cache_probe, args.emission_probe, args.candidate_palette, args.particle_probe)) > 1:
+        parser.error("Cache, emission, candidate palette and native particle probes are separate populations")
+    if args.particle_probe and args.standalone_palette:
+        parser.error("The particle probe requires the complete project and source-built native candidate")
     standalone = args.standalone_palette or args.cache_probe or args.emission_probe
     if not standalone and args.native_candidate is None:
         parser.error("--native-candidate is required unless --standalone-palette is selected")
-    palette_only = args.palette_only or standalone or args.smoke_only
+    palette_only = args.palette_only or standalone or args.smoke_only or args.particle_probe
     out = args.output.resolve()
     out.mkdir(parents=True, exist_ok=True)
     receipt = out / "diagnostics.json"
     report = {"scope":"Diagnostic only; no full qualification", "palette_only":palette_only,
               "standalone_palette":standalone, "smoke_only":args.smoke_only,
               "candidate_palette":args.candidate_palette, "cache_probe":args.cache_probe,
-              "emission_probe":args.emission_probe,
+              "emission_probe":args.emission_probe, "particle_probe":args.particle_probe,
               "status":"running","cases":[]}
     previous_runner_root = runner.ROOT
     def save():
@@ -145,7 +191,7 @@ def main():
             godot, report["godot_identity"] = windows.prepare_godot(args.godot_archive.resolve())
             before = windows.tested_inputs(ROOT)
             report["frozen_shaders"] = {}
-            frozen = () if args.cache_probe or args.emission_probe else (("ORIGINAL", FOUNDATION), ("F2", F2), ("F3", F3), ("F4", F4))
+            frozen = () if args.cache_probe or args.emission_probe or args.particle_probe else (("ORIGINAL", FOUNDATION), ("F2", F2), ("F3", F3), ("F4", F4))
             for label, rev in frozen:
                 path = out / (label.lower() + "-palette.gdshader")
                 path.write_bytes(windows.git(ROOT, "show", rev + ":godot/shaders/material_palette.gdshader"))
@@ -180,6 +226,8 @@ def main():
         diagnostic = "cache" if args.cache_probe else "palette"
         if args.emission_probe:
             probe_name, diagnostic = "probe_foundation_emission_hotpath", "emission"
+        elif args.particle_probe:
+            probe_name, diagnostic = "probe_foundation_particle_bounds", "particles"
         micro = runner.Case(probe_name,
                             ("--rendering-driver","opengl3_angle","--script","res://tests/" + probe_name + ".gd"),
                             1200, 30.0, True)
@@ -187,10 +235,14 @@ def main():
         smoke_flag = "--foundation-cache-smoke" if args.cache_probe else "--foundation-palette-smoke"
         if args.emission_probe:
             smoke_flag = "--foundation-emission-smoke"
+        elif args.particle_probe:
+            smoke_flag = "--foundation-particle-smoke"
         smoke = replace(micro, timeout=180, flags=(*micro.flags,"--",*user_args,smoke_flag))
         if user_args:
             micro = replace(micro, flags=(*micro.flags,"--",*user_args))
         def complete(directory, is_smoke):
+            if args.particle_probe:
+                return particle_complete(directory, is_smoke)
             if args.emission_probe:
                 return emission_complete(directory, is_smoke)
             return (cache_complete(directory, is_smoke) if args.cache_probe else

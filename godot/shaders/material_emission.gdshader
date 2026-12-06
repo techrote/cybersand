@@ -77,20 +77,21 @@ vec3 emission_at(vec2 world_pixel) {
 	int material_id = int(floor(cell.r * 255.0 + 0.5));
 	float condition = cell.g * condition_projection_enabled;
 	float program_v = (float(material_id) + 0.5) / 256.0;
-	vec4 curve_value = texture(material_program_lut, vec2(0.375, program_v));
 	vec4 alpha_emission = texture(material_program_lut, vec2(0.625, program_v));
-	vec4 emission_program = texture(material_program_lut, vec2(0.875, program_v));
-	float response = smoothstep(curve_value.x, curve_value.y, condition);
-	float intensity = mix(alpha_emission.z, alpha_emission.w, response);
-	// Zero live intensity/colour cannot contribute. Retain the original
-	// sampling and final multiplication order, while skipping only unused
-	// flair animation. The single return also keeps the FXC path bounded.
+	vec4 emission_program = vec4(0.0);
+	float intensity = 0.0;
 	float multiplier = 1.0;
-	if (intensity != 0.0 && any(notEqual(emission_program.rgb, vec3(0.0)))) {
-		int flair = int(floor(emission_program.a + 0.5));
-		multiplier = flair_emission_multiplier(flair, world_pixel);
-		if (material_id == 127) { // phosphor afterglow breathes slowly
-			multiplier *= 0.80 + 0.20 * sin(presentation_time() * 0.8 + world_pixel.x * 0.05);
+	if (any(notEqual(alpha_emission.zw, vec2(0.0)))) {
+		vec4 curve_value = texture(material_program_lut, vec2(0.375, program_v));
+		emission_program = texture(material_program_lut, vec2(0.875, program_v));
+		float response = smoothstep(curve_value.x, curve_value.y, condition);
+		intensity = mix(alpha_emission.z, alpha_emission.w, response);
+		if (intensity != 0.0 && any(notEqual(emission_program.rgb, vec3(0.0)))) {
+			int flair = int(floor(emission_program.a + 0.5));
+			multiplier = flair_emission_multiplier(flair, world_pixel);
+			if (material_id == 127) {
+				multiplier *= 0.80 + 0.20 * sin(presentation_time() * 0.8 + world_pixel.x * 0.05);
+			}
 		}
 	}
 	return emission_program.rgb * intensity * multiplier;
