@@ -2000,7 +2000,7 @@ void test_sandspiel_material_catalog() {
     }
 
     const auto descriptors = cybersand::MaterialRules::descriptors();
-    require(descriptors.size() == 168, "MaterialRules descriptor span has the wrong extent");
+    require(descriptors.size() == 172, "MaterialRules descriptor span has the wrong extent");
     cybersand_material_info info{};
     require(cybersand_material_get_info(static_cast<std::uint16_t>(Material::Lava), &info) == 1,
             "C API could not query imported material information");
@@ -2271,7 +2271,7 @@ void test_building_level_snapshot_round_trip() {
     }
 
     for (const std::int32_t invalid_id : {
-             -1, 10, 168, 255, 256, 65536,
+             -1, 10, 172, 255, 256, 65536,
              std::numeric_limits<std::int32_t>::min(),
              std::numeric_limits<std::int32_t>::max()}) {
         require(!cybersand::demo::valid_material(invalid_id),
@@ -2288,7 +2288,7 @@ void test_building_level_snapshot_round_trip() {
     // Put the bad value at the end so validation must inspect the entire
     // payload before a replacement World can be constructed.
     const auto last_cell = bytes.size() - cybersand::demo::kCellBytes;
-    for (const auto invalid_id : std::array<std::uint8_t, 3>{10U, 168U, 255U}) {
+    for (const auto invalid_id : std::array<std::uint8_t, 3>{10U, 172U, 255U}) {
         bytes[last_cell] = invalid_id;
         bool rejected = false;
         try {
@@ -4108,6 +4108,23 @@ void test_active_materials() {
             const auto n = extent(world, Material::MagmaVine, top, bottom);
             std::printf("magma=%d ", int(n));
             require(n >= 5, "magma vine did not grow through Lava");
+        }
+        {
+            World world = floor_world();
+            install(world);
+            world.set(30, 3, Material::HangingIvy);
+            world.set(60, 99, Material::Cactus);
+            world.set(80, 99, Material::Mushroom);
+            for (std::int64_t x = 95; x < 120; ++x) world.set(x, 99, Material::Sand);
+            world.set(107, 98, Material::DuneGrass);
+            for (int tick = 0; tick < 1500; ++tick) (void)world.tick();
+            const auto ivy = extent(world, Material::HangingIvy, top, bottom);
+            require(ivy >= 8 && bottom >= 12, "hanging ivy did not drape down");
+            const auto cactus = extent(world, Material::Cactus, top, bottom);
+            const auto shroom = extent(world, Material::Mushroom, top, bottom);
+            const auto grass = extent(world, Material::DuneGrass, top, bottom);
+            std::printf("ivy=%d cactus=%d shroom=%d grass=%d ", int(ivy), int(cactus), int(shroom), int(grass));
+            require(cactus >= 8 && shroom >= 10 && grass >= 3, "third plant set did not grow");
         }
     }
 }

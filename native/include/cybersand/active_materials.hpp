@@ -27,8 +27,8 @@ namespace cybersand {
     return set;
 }
 
-[[nodiscard]] constexpr std::array<BehaviourProfile, 36> active_material_profiles() noexcept {
-    std::array<BehaviourProfile, 36> rows{};
+[[nodiscard]] constexpr std::array<BehaviourProfile, 40> active_material_profiles() noexcept {
+    std::array<BehaviourProfile, 40> rows{};
 
     // Nanite swarm: flying flock drawn to Metal, scattering from heat.
     auto& nanite = rows[0];
@@ -339,6 +339,25 @@ namespace cybersand {
         auto& fan = grower(35, Material::SeaFan, {4, 0, 4, 3}, 2, 2);
         fan.grow_into.add(Material::Brine);
         fan.grow_into_empty = false;
+    }
+    // Third plant set.
+    // Hanging ivy: drapes down from where it is seeded, branching.
+    grower(36, Material::HangingIvy, {1, 4, 1, 0}, 2, 3);
+    // Cactus: a short upright stem with occasional arms.
+    grower(37, Material::Cactus, {1, 0, 1, 8}, 2, 4);
+    // Dune grass: short tufts that grow only on Sand.
+    {
+        auto& grass = grower(38, Material::DuneGrass, {2, 0, 2, 3}, 2, 2);
+        grass.grow_hug = true;
+        grass.hug_set.add(Material::Sand);
+        grass.crowd_max = 1;
+    }
+    // Mushroom: a stalk whose last 7 cells spread sideways into a cap.
+    {
+        auto& shroom = grower(39, Material::Mushroom, {0, 0, 0, 1}, 1, 1);
+        shroom.late_below = 7;
+        shroom.late_weights = {4, 0, 4, 0};
+        shroom.crowd_max = 2;
     }
 
     return rows;

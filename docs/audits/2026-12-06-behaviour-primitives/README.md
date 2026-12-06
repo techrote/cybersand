@@ -199,7 +199,17 @@ Design note: the first crowding rule counted the tip's own stem, so after one si
 | Shoot reed | straight up every update, unbranched, length 70 | reaches 70 cells high |
 | Sea fan | fan (4,0,4,3), only into Brine | 144 cells, within the pool |
 
-**Collection summary:** 36 provisional materials, IDs 132-167 (the Clump powders and Grow plants are listed above):
+### Ninth round: third plant set (IDs 168-171, existing Grow options only)
+| Material | Profile | Tested (one seed, 1,500 ticks) |
+|---|---|---|
+| Hanging ivy | 1,4,1,0; branch 1/8; seeded on a ceiling | 83 cells, draping down |
+| Cactus | 1,0,1,8; branch 1/16; length 18 | 19 cells |
+| Dune grass | 2,0,2,3; hugs Sand only; length 6 | 7-cell tuft on Sand |
+| Mushroom | straight up, then the last 7 cells spread sideways (cap); length 20 | 21 cells |
+
+The profile table is now full: 40 of 40.
+
+**Collection summary:** 40 provisional materials, IDs 132-171 (the Clump powders and Grow plants are listed above):
 - **Creatures:** nanite swarm, synth-ant, rust mite, firefighter drone, hunter wasp.
 - **Structure:** scaffold foam, brine coral.
 - **Circuits:** fuse wire, tripwire gel, pulsar moss, gate wax, wet-sense moss, arc coil.
