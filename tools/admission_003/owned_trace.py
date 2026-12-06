@@ -25,6 +25,8 @@ ALIASES = {'process': PROCESS, 'thread': THREAD, 'image': IMAGE, 'imageload': IM
 OPCODES = {'start': 1, 'end': 2, 'stop': 2, 'dcstart': 3, 'dcend': 4,
            'load': 10, 'unload': 2, 'cswitch': 36, 'sampleprofile': 46,
            'sampledprofile': 46, 'readythread': 50, 'stack': 32, 'stackwalk': 32}
+GENERIC_GUIDS = {'9e814aad-3204-11d2-9a82-006008a86939'}  # SystemTraceControlGuid
+GENERIC_NAMES = {'msnt_systemtrace'}
 MAX_ROWS = 750000
 MAX_BYTES = 128 * 1024**2
 
@@ -55,7 +57,11 @@ def instant(value):
 
 def events(path):
     """Streaming parser, including classic kernel-provider GUID events."""
-    parser = ET.iterparse(path, events=('start', 'end'))
+    with path.open('rb') as source:
+        yield from decoded_events(source)
+
+def decoded_events(source):
+    parser = ET.iterparse(source, events=('start', 'end'))
     _, root = next(parser)
     for action, element in parser:
         if action != 'end' or element.tag.rsplit('}', 1)[-1] != 'Event':
@@ -71,9 +77,17 @@ def events(path):
         if provider is not None and timing is not None:
             opcode = find('Opcode')
             identity = (provider.get('Guid') or '').strip().strip('{}').lower()
-            if identity not in (PROCESS, THREAD, IMAGE, PERF, STACK):
-                candidates = [provider.get('EventSourceName', ''), provider.get('Name', '')]
-                candidates += [node.text or node.get('Name', '') for node in element.findall('.//{*}Task')]
+            candidates = []
+            name = provider.get('Name', '').lower()
+            # A Task name is not provider authentication. Only the registered
+            # generic classic kernel identity may use its Task for classifying
+            # Process/Thread records. Unrelated explicit GUIDs stay unrelated.
+            if not identity or identity in GENERIC_GUIDS:
+                if name in ALIASES:
+                    candidates.append(name)
+                if name in GENERIC_NAMES or identity in GENERIC_GUIDS:
+                    candidates += [provider.get('EventSourceName', '')]
+                    candidates += [node.get('Name') or node.text or '' for node in element.findall('.//{*}Task')]
                 for candidate in candidates:
                     if candidate.lower() in ALIASES:
                         identity = ALIASES[candidate.lower()]
@@ -81,7 +95,7 @@ def events(path):
             if not re.fullmatch(r'[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}', identity):
                 shape = {'provider_attribute_names': sorted(provider.attrib),
                          'provider_name': re.sub(r'[^A-Za-z0-9 _./:{}-]', '?', provider.get('Name', ''))[:120],
-                         'task_names': [re.sub(r'[^A-Za-z0-9 _./:{}-]', '?', v)[:120] for v in candidates[2:]],
+                         'classification_names': [re.sub(r'[^A-Za-z0-9 _./:{}-]', '?', v)[:120] for v in candidates],
                          'payload_field_names': sorted(payload)}
                 raise ValueError('Unsupported provider identity layout: ' + json.dumps(shape))
             parsed_opcode = integer(opcode.text if opcode is not None else None)

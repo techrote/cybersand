@@ -79,6 +79,20 @@ class OwnedTraceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'Unsupported'):
             self.project([process(10,7,1),process(20,10,2),thread(20,30,2.1),ET.tostring(node,encoding='unicode'),sample(30,3.5)])
 
+    def test_unrelated_guid_or_name_cannot_borrow_process_task(self):
+        for explicit in (True,False):
+            node=ET.fromstring(process(99,10,3,'PRIVATE.exe'))
+            provider=node.find('./System/Provider');provider.attrib.clear()
+            provider.set('Name','UnrelatedProvider')
+            if explicit: provider.set('Guid','{11111111-2222-3333-4444-555555555555}')
+            ET.SubElement(node.find('./System'),'Task').text='Process'
+            rows=[process(10,7,1),ET.tostring(node,encoding='unicode'),thread(99,100,3.1),sample(100,3.5)]
+            if explicit:
+                result,projected=self.project(rows)
+                self.assertEqual([p['pid'] for p in result['owned_processes']],[10]);self.assertFalse(projected)
+            else:
+                with self.assertRaisesRegex(ValueError,'Unsupported provider'): self.project(rows)
+
     def test_reused_root_pid_is_not_descendant_authority(self):
         result, rows = self.project([process(10, 7, 1), process(10, 900, 4, 'PRIVATE.exe'),
             process(20, 10, 5, 'PRIVATE.exe'), thread(20, 30, 5.1), sample(30, 5.2)])
