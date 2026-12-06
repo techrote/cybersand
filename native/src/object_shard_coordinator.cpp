@@ -965,7 +965,12 @@ Outcome Coordinator::prepare_original_compact(Handle source,FragmentCandidate& c
     const auto domain=microfragment_domain();
     if (domain!=Outcome::Accepted) return domain;
     std::array<Rect,kMicrofragmentShapes> cover{};std::uint32_t count{};
-    const auto geometry=microfragment_detail::cover(candidate.capture,cover,count);
+    // Exact-original compact qualification must preserve the canonical
+    // full-body row decomposition, not merely the same occupied cell set.
+    // The general compact destination may use the transposed fallback when
+    // it is otherwise eligible, but that changes contact manifold geometry
+    // and therefore cannot claim matched coherent-body mechanics.
+    const auto geometry=microfragment_detail::row_run_cover(candidate.capture,cover,count);
     if (geometry!=Outcome::Accepted) return geometry;
     if (pending_conflict(config_.world_bounds) || !ingress_fences_.empty() || !exposures_.empty() ||
         !world_->transient_composition_current(accepted_composition_)) return Outcome::Fenced;
