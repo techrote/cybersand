@@ -168,6 +168,16 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Extracted package differs from manifest' }
           & (Join-Path $Installed 'Launch-PixelFlyers.ps1') -CheckOnly
           if ($LASTEXITCODE -ne 0) { throw 'Packaged launcher/import failed' }
+      # Publish a distinctly named verified test input even if a later gallery
+      # fails. It is not the final evaluator or an admission claim.
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: success() && github.ref == 'refs/heads/renaissance/pixelflyers-atmospheric-003'
+        with:
+          name: pixelflyers-windows-endurance-input-${{ github.sha }}
+          path: delivery/
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
       - name: Test the actual extracted Windows application
         shell: powershell
         run: |
@@ -255,7 +265,7 @@ jobs:
 
   renaissance-linux-endurance:
     needs: linux-qualification
-    if: github.ref == 'refs/heads/renaissance/pixelflyers-atmospheric-003'
+    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/renaissance/pixelflyers-atmospheric-003' && (needs.linux-qualification.result == 'success' || needs.linux-qualification.result == 'failure') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 80
     env:
@@ -305,7 +315,7 @@ jobs:
 
   renaissance-windows-endurance:
     needs: windows-evaluator
-    if: github.ref == 'refs/heads/renaissance/pixelflyers-atmospheric-003'
+    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/renaissance/pixelflyers-atmospheric-003' && (needs.windows-evaluator.result == 'success' || needs.windows-evaluator.result == 'failure') }}
     runs-on: windows-2022
     timeout-minutes: 80
     env:
@@ -324,9 +334,9 @@ jobs:
           python-version: '3.12'
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: pixelflyers-windows-evaluator-${{ github.sha }}
+          name: pixelflyers-windows-endurance-input-${{ github.sha }}
           path: delivery
-      - name: Extract and independently verify exact-source evaluator
+      - name: Extract and independently verify exact-source test package
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'

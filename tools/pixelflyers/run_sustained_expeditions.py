@@ -37,7 +37,8 @@ def main(args):
             with log.open("w", encoding="utf-8") as stream:
                 process = subprocess.run([str(engine), "--headless", "--path", str(project), "--script",
                     "res://tests/pixelflyers/test_sustained_expedition.gd", "--", "--pixelflyers",
-                    "--pixelflyers-route="+route], stdout=stream, stderr=subprocess.STDOUT, env=env, timeout=420)
+                    "--pixelflyers-route="+route] + (["--pixelflyers-stock-route"] if args.stock else []),
+                    stdout=stream, stderr=subprocess.STDOUT, env=env, timeout=420)
             row["exit_code"] = process.returncode
             text = log.read_text(encoding="utf-8", errors="replace")
             records = [json.loads(line[len(PREFIX):]) for line in text.splitlines() if line.startswith(PREFIX)]
@@ -71,4 +72,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("godot", "project", "output"):
         parser.add_argument("--"+key, type=Path, required=True)
+    parser.add_argument("--stock", action="store_true", help="Retain the original full-W/neutral-glide input sequence; original and strengthened predicates still apply")
     raise SystemExit(main(parser.parse_args()))

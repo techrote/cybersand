@@ -10,6 +10,9 @@ const TARGET_STEPS := 1200
 var route_result: Dictionary = {}
 var route_id := ""
 var route_status := "NOT_RUN"
+var guided := true
+var guide_keys := {}
+var guidance_target := {}
 
 func stats(values: Array) -> Dictionary:
 	if values.is_empty(): return {"samples":0}
@@ -24,6 +27,7 @@ func run() -> void:
 	root.gui_embed_subwindows = true
 	for argument: String in OS.get_cmdline_user_args():
 		if argument.begins_with("--pixelflyers-route="): route_id = argument.trim_prefix("--pixelflyers-route=")
+		if argument=="--pixelflyers-stock-route": guided = false
 	if check(ROUTES.has(route_id) or route_id=="boundary_witness","Known sustained route or focused witness") and await launcher():
 		if route_id=="boundary_witness": await boundary_witness()
 		else: await sustain()
@@ -46,6 +50,7 @@ func boundary_witness() -> void:
 	state.assistance = "manual"
 	candidate.selected = 1
 	candidate.next_id = 2
+	candidate.sandbox_capacity = {"version":1,"logical_limit":32,"body_limit":128,"proxy_limit":2048}
 	if not await pause(): return
 	var initial_epoch: int = host._physical_epoch
 	if not check(ui.apply(candidate),"author upper-airspace specimen"): return
@@ -85,7 +90,7 @@ func boundary_witness() -> void:
 	var completed: int = host.physical_actor_session.tick-start_tick if host.physical_actor_session!=null and host._physical_epoch==epoch else -1
 	var native_steps: int = host.latest_snapshot.tick_index-native_start
 	var clock_delta: float = ui.pixel_flight.weather.seconds-start_clock
-	var passed: bool = paused_ok and host._physical_epoch==epoch and host.physical_actor_session.get_instance_id()==session_id and completed>=180 \
+	var passed: bool = paused_ok and host.physical_actor_session!=null and host._physical_epoch==epoch and host.physical_actor_session.get_instance_id()==session_id and completed>=180 \
 		and exit_step>=0 and reentry_step>exit_step and native_steps>=completed-2 and last_reason.is_empty() \
 		and absf(clock_delta-completed/60.0)<0.0001
 	check(passed,"actual aircraft exits and re-enters finite World without losing owner or native progress")
@@ -93,6 +98,52 @@ func boundary_witness() -> void:
 	route_result = {"status":route_status,"scope":"Ballistic initial conditions, ordinary gravity; actual Rapier/native steps",
 		"physical_steps":completed,"native_steps":native_steps,"exit_step":exit_step,"reentry_step":reentry_step,
 		"minimum_y":min_y if is_finite(min_y) else null,"weather_seconds":clock_delta,"refusal":last_reason,"trace":trace}
+
+# This is an ordinary pilot sequence, not a new force model. A/D and W
+# are exactly the public keyboard controls. The stock full-W/neutral-glide
+# comparison is still executable via --pixelflyers-stock-route.
+func guide_key(code: Key, enabled: bool) -> void:
+	if bool(guide_keys.get(code,false))==enabled: return
+	guide_keys[code] = enabled
+	key(code,enabled)
+
+func guide(body: Dictionary, force: Dictionary, profile: Dictionary, extent: Vector2i, glide: bool) -> void:
+	if body.is_empty() or not bool(force.get("valid",false)): return
+	var position: Vector2 = body.position
+	var velocity: Vector2 = body.linear_velocity
+	var relative: Vector2 = velocity-Vector2(force.get("wind",Vector2.ZERO))
+	if not position.is_finite() or not relative.is_finite(): return
+	# Route-specific clearance corridors and sustainable speeds. These targets
+	# are commands to the real flight controls, not guaranteed trajectories.
+	var fraction: float = clampf(position.x/extent.x,0.0,1.0)
+	var height_fraction: float = float({"alpine_soaring":0.26,"mountain_wave":0.30,
+		"thermal_archipelago":0.48,"storm_corridor":0.42,"industrial_airlift":0.38}.get(route_id,0.35))
+	if route_id=="canyon_descent": height_fraction = lerpf(0.21,0.64,fraction)
+	var target_y: float = height_fraction*extent.y
+	var target_speed: float = float({"canyon_descent":320.0,"thermal_archipelago":300.0,
+		"industrial_airlift":310.0,"storm_corridor":220.0}.get(route_id,145.0))
+	var desired_vy: float = clampf((target_y-position.y)*0.55,-55.0,55.0)
+	# Invert the local attached-flow approximation to request a modest angle
+	# of attack for the needed lift; actual stall, damage, force caps, weather
+	# and actuator authority remain entirely in the aircraft implementation.
+	var speed: float = relative.length()
+	var qarea: float = 0.5*float(force.get("density",1.0))*speed*speed*float(profile.aero_scale)*float(profile.wing_area)
+	var lift_target: float = float(body.mass)*(float(profile.gravity)+clampf((velocity.y-desired_vy)*1.8,-100.0,100.0))
+	var alpha: float = clampf((lift_target/maxf(qarea,1.0)-float(profile.camber))/maxf(float(profile.lift_slope),0.1),-0.12,0.16)
+	# Avoid commanding greater incidence when a glider needs to recover speed.
+	if glide and speed<90.0: alpha = minf(alpha,0.035)
+	var target_angle: float = clampf(relative.angle()-0.03-alpha,-0.42,0.42) if speed>=45.0 else 0.02
+	var pitch: float = wrapf(target_angle-float(body.rotation),-PI,PI)-0.20*float(body.angular_velocity)
+	guide_key(KEY_A,pitch < -0.035)
+	guide_key(KEY_D,pitch > 0.035)
+	if not glide:
+		var throttle: bool = bool(guide_keys.get(KEY_W,false))
+		if velocity.x<target_speed-18.0 or speed<90.0: throttle = true
+		elif velocity.x>target_speed+10.0: throttle = false
+		guide_key(KEY_W,throttle)
+	guidance_target = {"target_y":target_y,"target_forward_speed":target_speed,"target_pitch":target_angle,
+		"target_vertical_speed":desired_vy,"thrust_key":bool(guide_keys.get(KEY_W,false)),
+		"pitch_up_key":bool(guide_keys.get(KEY_A,false)),"pitch_down_key":bool(guide_keys.get(KEY_D,false))}
 
 func sustain() -> void:
 	var model: String = ROUTES[route_id]
@@ -134,10 +185,20 @@ func sustain() -> void:
 	var last_progress: Dictionary = {}
 	var previous_progress_tick := -1
 	var last_refusal := ""
+	var stationary_steps := 0
+	var observed_intervals := 0
+	var stall_steps := 0
+	var lift_steps := 0
+	var sink_steps := 0
+	var tail_origin: Variant = null
+	var sampled_path_length := 0.0
+	var previous_position := origin
+	var minimum_authored_clearance := INF
+	var flight_profile: Dictionary = before.state.flight
 	var deadline := Time.get_ticks_msec()+240000
 	if host.paused and not check(ui.toggle_pause(),"Start actual expedition"): return
 	if not await physics_steps(3,"Expedition input rearm"): return
-	if not glide: key(KEY_W,true)
+	if not glide: guide_key(KEY_W,true)
 	while Time.get_ticks_msec()<deadline:
 		var now: int = Time.get_ticks_usec()
 		# Fixed ring: retain at most 8192 headless intervals, including late
@@ -155,9 +216,26 @@ func sustain() -> void:
 		last_tick = host.physical_actor_session.tick
 		last_refusal = str(host.tower_context.get("workbench_refusal",""))
 		if last_tick!=previous_progress_tick:
+			var interval: int = maxi(0,last_tick-maxi(previous_progress_tick,first_tick))
 			previous_progress_tick = last_tick
 			var latest_body: Dictionary = ui.body_state(ui.selected_id())
-			var latest_flight: Dictionary = ui.pixelflyers_snapshot().get("observation",{}).get("pixelflyers",{})
+			var slot: int = host.physical_actor_session.slot_for_instance(ui.selected_id())
+			var latest_flight: Dictionary = host.physical_actor_session._view(slot,false).get("pixelflyers",{})
+			var latest_force: Dictionary = latest_flight.get("forces",{})
+			if not latest_body.is_empty():
+				var current_position: Vector2 = latest_body.position
+				sampled_path_length += current_position.distance_to(previous_position)
+				previous_position = current_position
+				if last_tick-first_tick>=TARGET_STEPS-120 and tail_origin==null: tail_origin = current_position
+				observed_intervals += interval
+				if Vector2(latest_body.linear_velocity).length()<2.0: stationary_steps += interval
+				var stalled := false
+				for surface: Dictionary in latest_force.get("surfaces",[]): stalled = stalled or bool(surface.get("stalled",false))
+				if stalled: stall_steps += interval
+				var vertical_wind: float = Vector2(latest_force.get("wind",Vector2.ZERO)).y
+				if vertical_wind < -3.0: lift_steps += interval
+				if vertical_wind > 3.0: sink_steps += interval
+				if guided: guide(latest_body,latest_force,flight_profile,extent,glide)
 			last_progress = {"physical_tick":last_tick,"native_tick":host.latest_snapshot.tick_index,
 				"requested_sample":host._workbench_wait_sample,
 				"completed_sample":host.latest_snapshot.lab_context.get("workbench_completed_sample",-1),
@@ -199,11 +277,20 @@ func sustain() -> void:
 			samples.rapier_ms.append(float(host.physical_actor_session.bridge.last_step_time_ms()))
 			samples.aero_usec.append(float(force.get("aerodynamic_usec",0)))
 			samples.air_usec.append(float(air.get("sample_usec",0)))
+			# Clearance is from the exact authored hard-terrain rectangles, not
+			# a claim of a live native collision-distance query.
+			var clearance := INF
+			for rect: Array in ui.pixel_flight.environment.get("edits",[]):
+				if rect.size()==5 and int(rect[4]) in [58,13,7,28] and position.x>=float(rect[0]) and position.x<float(rect[0])+float(rect[2]):
+					clearance = minf(clearance,float(rect[1])-position.y)
+			if is_finite(clearance): minimum_authored_clearance = minf(minimum_authored_clearance,clearance)
 			trace.append({"step":last_tick-first_tick,"native_tick":host.latest_snapshot.tick_index,
 				"position":[position.x,position.y],"velocity":[velocity.x,velocity.y],"airspeed":force.airspeed,
 				"mass":body.mass,"angle":body.rotation,"wind":[Vector2(air.wind).x,Vector2(air.wind).y],
 				"weather_seconds":ui.pixel_flight.weather.seconds,"cargo_stock":last_cargo.stock,
-				"native_wet_area":hydro.get("wet_area",0.0),"material_revision":observation.structure.get("revision",-1)})
+				"native_wet_area":hydro.get("wet_area",0.0),"material_revision":observation.structure.get("revision",-1),
+				"guidance":guidance_target.duplicate(true),"held":observation.get("held",{}),
+				"authored_center_clearance":clearance if is_finite(clearance) else null})
 			next_sample = last_tick+30
 		if last_tick-first_tick>=TARGET_STEPS: break
 		await process_frame
@@ -226,7 +313,12 @@ func sustain() -> void:
 	var progress_ok: bool = forward>=float(extent.x)*0.10 and in_bounds*5>=trace.size()*4
 	var loaded_ok: bool = int(first_cargo.stock)==0 or loaded_samples>0
 	check(loaded_ok,"Loaded models retain observed cargo during flight")
-	route_status = "PASS" if continuity_ok and progress_ok and loaded_ok else ("INCONCLUSIVE" if continuity_ok and loaded_ok else "FAIL")
+	var tail_forward: float = previous_position.x-Vector2(tail_origin).x if tail_origin!=null else 0.0
+	# Add, never replace, the historical continuity/progress/cargo gates.
+	# Sample-weighted stationary time <=10% and genuine late forward travel.
+	var motion_ok: bool = observed_intervals>=TARGET_STEPS-3 and stationary_steps*10<=observed_intervals \
+		and tail_forward>=maxf(60.0,float(extent.x)*0.01)
+	route_status = "PASS" if continuity_ok and progress_ok and loaded_ok and motion_ok else ("INCONCLUSIVE" if continuity_ok and loaded_ok else "FAIL")
 	var timings: Dictionary = {}
 	for key_name: String in samples: timings[key_name] = stats(samples[key_name])
 	route_result = {"environment":route_id,"aircraft":model,"extent":[extent.x,extent.y],
@@ -238,9 +330,15 @@ func sustain() -> void:
 		"trace":trace,"maximum_observation_gap_steps":maximum_gap,"in_bounds_samples":in_bounds,
 		"cargo_before":first_cargo,"cargo_after":last_cargo,"loaded_samples":loaded_samples,"cargo_ledger_closed":ledger_ok,
 		"native_wet_samples":wet_samples,"landing_status":"NOT_RUN","delivery_status":"NOT_RUN",
+		"original_progress_predicate":progress_ok,"continuous_motion_predicate":motion_ok,
+		"pilot_sequence":"ordinary_closed_loop_keys" if guided else "historical_stock_keys",
+		"sample_weighted_intervals":observed_intervals,"sample_weighted_stationary_steps":stationary_steps,
+		"sample_weighted_stall_steps":stall_steps,"sample_weighted_lift_steps":lift_steps,"sample_weighted_sink_steps":sink_steps,
+		"sampled_path_length_cells":sampled_path_length,"last_120_steps_forward_cells":tail_forward,
+		"minimum_authored_center_clearance":minimum_authored_clearance if is_finite(minimum_authored_clearance) else null,
 		"godot_tracked_static_peak_bytes":static_peak,"timings":timings,
 		"progression_stop":progression_stop,"headless_frame_intervals_seen":frame_intervals_seen,"headless_frame_window":"latest bounded 8192 intervals",
-		"scope":"Stock launch and actual held inputs; optional stock attitude/glide assistance; no postlaunch relocation. "
+		"scope":"Stock launch and actual held inputs; optional stock attitude/glide assistance; no postlaunch relocation. Clearance is authored terrain proxy; step-weighted classifications use observed endpoints. "
 			+"Twenty semantic seconds requested. Progress and destination separate; native wet area is not qualified landing. "
 			+"Frame intervals are headless process cadence, not rendering FPS."}
 
