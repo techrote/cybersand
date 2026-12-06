@@ -161,7 +161,7 @@ Owner request: eight "plantlike" protomaterials on a theme similar to Frost bloo
   - `crowd_max`: limits same-material cells around a new cell, ignoring the tip's own stem, which gives fractal spacing;
   - `grow_hug`: the new cell must touch a surface;
   - `grow_into` / `grow_into_empty`: the growth medium. Water is rejected (ledger).
-- A tip blocked 16 times retires.
+- A tip with no open weighted direction goes **dormant**: it stops being scheduled and sleeps, and resumes when a neighbouring change wakes its block. Owner feedback: the first version retired a tip after 16 misses, so kelp or roots painted before their Brine or Sand arrived never grew. A regression now seeds both on a bare floor, adds the medium 300 ticks later, and checks they grow (34 kelp and 18 root cells).
 - Growers are dense (5,000), so powders and liquids cannot density-swap them out of place. Sand was pushing roots back up.
 - `kMaxBehaviourProfiles` is now 32, with 28 used.
 

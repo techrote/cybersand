@@ -138,7 +138,8 @@ struct BehaviourProfile {
     // Grow: a tip (state_b > 0, its remaining length; painted cells start
     // with the definition's initial_state_b) grows one cell into a weighted
     // random direction, the child inherits length - 1, and the parent
-    // becomes inert stem. state_a counts blocked attempts; 16 retire a tip.
+    // becomes inert stem. A tip with no open weighted direction goes dormant
+    // (sleeps) and resumes when its surroundings change.
     std::array<std::uint8_t, 4> grow_weights{1, 1, 1, 1};  // +x, down, -x, up
     std::uint8_t grow_chance_log2 = 2;
     std::uint8_t branch_chance_log2 = 0;  // a second child 1 growth in 2^n (0 = never)

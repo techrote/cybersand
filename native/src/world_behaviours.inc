@@ -94,8 +94,6 @@ bool World::update_behaviours(const BehaviourProfile& p, Material material, std:
     // --- Grow: plant-like tip growth ---------------------------------------
     if ((p.primitives & kBehaveGrow) != 0U) {
         if (b == 0U) return changed;  // inert stem: sleeps
-        keep_cell_active(x, y, effects);
-        if (!chance(260U, p.grow_chance_log2)) return changed;
         unsigned total = 0;
         for (const auto w : p.grow_weights) total += w;
         if (total == 0U) return changed;
@@ -129,14 +127,18 @@ bool World::update_behaviours(const BehaviourProfile& p, Material material, std:
             return 3U;
         };
         std::int64_t gx = 0, gy = 0;
+        // Dormant when no weighted direction is open (no medium yet, or boxed
+        // in): stop scheduling and sleep. Any change next to it (Brine or Sand
+        // arriving, a brush stroke) wakes the block and growth resumes. Owner
+        // feedback: tips used to retire after 16 misses, so seeds painted
+        // before their medium arrived never grew.
+        bool open = false;
+        for (unsigned d = 0; d < 4U && !open; ++d) open = p.grow_weights[d] != 0U && can_grow(d, gx, gy);
+        if (!open) return changed;
+        keep_cell_active(x, y, effects);
+        if (!chance(260U, p.grow_chance_log2)) return changed;
         const auto dir = pick(261U);
-        if (!can_grow(dir, gx, gy)) {
-            const auto fails = static_cast<unsigned>(a & 0xFFU) + 1U;
-            a = static_cast<std::uint16_t>((a & 0xFF00U) | std::min(fails, 255U));
-            if (fails >= 16U) b = 0U;  // boxed in: retire the tip
-            commit();
-            return changed;
-        }
+        if (!can_grow(dir, gx, gy)) return changed;  // try again next update
         const auto child_length = static_cast<std::uint8_t>(b - 1U);
         changed = write_cell(gx, gy, material, 0U, child_length, effects) || changed;
         if (p.branch_chance_log2 != 0U && child_length != 0U && chance(262U, p.branch_chance_log2)) {

@@ -4026,6 +4026,29 @@ void test_active_materials() {
             std::printf("kelp n=%d top=%d ", int(n), int(top));
             require(n >= 8 && top >= 70 && top < 95, "kelp did not rise within the Brine");
         }
+        // Seeds painted before their medium arrives wait, then grow (owner feedback).
+        {
+            World world = floor_world();
+            install(world);
+            world.set(60, 99, Material::BrineKelp);   // in air: no Brine yet
+            world.set(30, 99, Material::RootTendril);  // on bare floor: no Sand yet
+            for (int tick = 0; tick < 300; ++tick) (void)world.tick();
+            for (std::int64_t y = 80; y < 100; ++y) {
+                world.set(49, y, Material::Wall);
+                world.set(71, y, Material::Wall);
+                for (std::int64_t x = 50; x < 71; ++x)
+                    if (world.stored_material(x, y) == Material::Empty) world.set(x, y, Material::Brine);
+            }
+            for (std::int64_t y = 90; y < 99; ++y)
+                for (std::int64_t x = 20; x < 41; ++x)
+                    if (world.stored_material(x, y) == Material::Empty) world.set(x, y, Material::Sand);
+            for (int tick = 0; tick < 1500; ++tick) (void)world.tick();
+            const auto kelp = extent(world, Material::BrineKelp, top, bottom);
+            const auto roots = extent(world, Material::RootTendril, top, bottom);
+            std::printf("late kelp=%d roots=%d ", int(kelp), int(roots));
+            require(kelp >= 8, "kelp seeded before the Brine never grew");
+            require(roots >= 4, "roots seeded before the Sand never grew");
+        }
     }
 }
 
