@@ -270,19 +270,35 @@ TransferResult transfer_to_berm(Store& store, const TransferRequest& request,
         const auto tx = edge + static_cast<std::int64_t>(request.direction) * offset;
         bool found_support = false;
         std::int64_t ty = 0;
-        for (auto y = request.sy - request.height; y <= request.sy + request.height; ++y) {
-            const auto probe = inspect(tx, y);
+        if (request.required_deposit_y != 1'000'000'001) {
+            // A known rut surface was observed by the native owner. Verify its
+            // exact destination and support directly; scanning down from the
+            // maximum lift height can encounter a chassis overhead even when
+            // the actual parcel route lies entirely below it. Never search
+            // through that chassis or bypass the subsequent route checks.
+            ty = request.required_deposit_y;
+            if (ty < request.sy - request.height - 1 ||
+                ty >= request.sy + request.height) continue;
+            const auto berth = inspect(tx, ty);
+            const auto support = inspect(tx, ty + 1);
             if (exhausted) return finish(TransferOutcome::BudgetExhausted);
-            if (!probe.inside) continue;
-            if (probe.blocked) break;
-            if (probe.empty) continue;
-            if (probe.supported) {
-                ty = y - 1;
-                found_support = true;
+            found_support = berth.inside && !berth.blocked && berth.empty &&
+                support.inside && !support.blocked && !support.empty && support.supported;
+        } else {
+            for (auto y = request.sy - request.height; y <= request.sy + request.height; ++y) {
+                const auto probe = inspect(tx, y);
+                if (exhausted) return finish(TransferOutcome::BudgetExhausted);
+                if (!probe.inside) continue;
+                if (probe.blocked) break;
+                if (probe.empty) continue;
+                if (probe.supported) {
+                    ty = y - 1;
+                    found_support = true;
+                }
+                // A liquid or unsupported carrier cannot be searched through to
+                // invent a solid surface underneath it.
+                break;
             }
-            // A liquid or unsupported carrier cannot be searched through to
-            // invent a solid surface underneath it.
-            break;
         }
         if (!found_support || request.sy - ty > request.height ||
             request.sy - ty > request.maximum_deposit_rise ||

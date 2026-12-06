@@ -130,6 +130,12 @@ jobs:
           chmod +x "$engine"
           echo "GODOT_BIN=$engine" >> "$GITHUB_ENV"
           python3 tools/pixeltanks/qualify.py --godot "$engine" --candidate build/candidate-linux --output evidence/legacy --case mechanical_renaissance --case engineering_implements --case engineering_work_cycles --case mechanogenesis_soil_mobility --case mechanogenesis_frame_restore
+      - name: Recovered immutable loaded traffic and crest qualification
+        if: ${{ !cancelled() && env.GODOT_BIN != '' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/pixeltanks/run_loaded_traffic_gate.py --godot "$GODOT_BIN" --output evidence/original-loaded-traffic --source "$GITHUB_SHA"
       - name: Matched original and independent distributed pressure/berm controls and seven route attempts
         if: ${{ !cancelled() && env.GODOT_BIN != '' }}
         shell: bash

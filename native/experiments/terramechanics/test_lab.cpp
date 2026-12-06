@@ -499,20 +499,21 @@ void bearing_redistribution_fills_existing_ruts() {
     cfg.pressure_consolidation=true; cfg.gravity_bounded_berms=true;
     cfg.scan_up=2; cfg.scan_down=32; cfg.examination_budget=4096; cfg.move_budget=8;
     auto corrected_cfg=cfg; corrected_cfg.bearing_redistribution=true;
-    World old(world_config()), corrected(world_config()), masked(world_config());
-    for (auto* w:{&old,&corrected,&masked}) seed_bed(*w,cfg,Material::PackedEarth);
+    World old(world_config()), corrected(world_config()), masked(world_config()), roofed(world_config());
+    for (auto* w:{&old,&corrected,&masked,&roofed}) seed_bed(*w,cfg,Material::PackedEarth);
     const auto inventory=census(old,cfg.prepared_region);
     auto a=std::make_unique<terrain::TerrainLab>(old,cfg);
     auto b=std::make_unique<terrain::TerrainLab>(corrected,corrected_cfg);
     auto m=std::make_unique<terrain::TerrainLab>(masked,corrected_cfg);
+    auto roof=std::make_unique<terrain::TerrainLab>(roofed,corrected_cfg);
     terrain::Contact reference; reference.left=140;reference.width=32;
     reference.normal_load=1;reference.out_of_plane_width=6;
-    for (auto* owner:{a.get(),b.get(),m.get()}) {
+    for (auto* owner:{a.get(),b.get(),m.get(),roof.get()}) {
         const auto observed=owner->apply(reference,{4096,0});
         require(observed.supported_columns==32 && observed.removed_cells==0,
                 "actual unloaded datum of the bearing span");
     }
-    for (auto* w:{&old,&corrected,&masked}) {
+    for (auto* w:{&old,&corrected,&masked,&roofed}) {
         // A controlled pre-existing rut with all removed cells retained.
         for (int x=154;x<159;++x) for (int y=64;y<67;++y)
             require(w->relocate_stored_cell(x,y,100+x-154,63-(y-64)),"native rut preparation");
@@ -520,13 +521,21 @@ void bearing_redistribution_fills_existing_ruts() {
     masked.configure_transient_obstacles(cfg.prepared_region);
     for (int x=154;x<159;++x)
         require(masked.set_transient_obstacle(x,66,1),"occupancy across rut berths");
+    // Actual Mammoth traces have a chassis roof above the contact-level
+    // clearance. An observed rut below that roof remains a valid berth.
+    roofed.configure_transient_obstacles(cfg.prepared_region);
+    for (int x=140;x<172;++x) for (int y=46;y<=59;++y)
+        require(roofed.set_transient_obstacle(x,y,1),"overhead hull occupancy");
     terrain::Contact c; c.left=142;c.width=11;c.out_of_plane_width=6;
     c.normal_load=3000;c.slip_q8=-512;
     terrain::FleetBatch batch;batch.status=terrain::FleetStatus::Ok;batch.assembly_count=1;batch.count=2;
     auto other=c;other.left=161;other.normal_load=1;other.slip_q8=0;
     batch.contacts[0]={1,1,0,c};batch.contacts[1]={1,1,1,other};
     const auto x=terrain::apply_fleet(*a,batch,false),y=terrain::apply_fleet(*b,batch,false),
-               z=terrain::apply_fleet(*m,batch,false);
+               z=terrain::apply_fleet(*m,batch,false), h=terrain::apply_fleet(*roof,batch,false);
+    require(h.ok && h.bearing_redistribution_moves==y.bearing_redistribution_moves &&
+            h.bearing_redistribution_moves>0 && h.examined_cells<=terrain::kFleetBudget.examinations,
+            "known downhill berth below a real occupancy roof uses only its clear route");
     require(x.ok && y.ok && z.ok && y.removed_cells>0 && y.bearing_redistribution_moves>0,
         "real budgeted downhill relocation into existing rut");
     require(y.bearing_redistribution_moves<=y.removed_cells && z.bearing_redistribution_moves==0,
@@ -535,7 +544,7 @@ void bearing_redistribution_fills_existing_ruts() {
     for (int col=154;col<159;++col) for (int row=64;row<67;++row)
         filled+=corrected.stored_material(col,row)!=Material::Empty;
     require(filled==static_cast<int>(y.bearing_redistribution_moves),"measured rut volume improved");
-    for (auto* w:{&old,&corrected,&masked})
+    for (auto* w:{&old,&corrected,&masked,&roofed})
         require(census(*w,cfg.prepared_region)==inventory,"exact native tuple conservation");
     const auto state=b->save_state();std::string error;
     auto matching=std::make_unique<terrain::TerrainLab>(corrected,corrected_cfg);
@@ -559,7 +568,7 @@ void bearing_redistribution_fills_existing_ruts() {
         old_projection.contacts[0].contact.width==projection.contacts[0].contact.width,
         "extended stations protect transport span without fictitious bearing");
     std::cout<<"BEARING_REDISTRIBUTION_NATIVE "<<x.removed_cells<<' '<<y.removed_cells<<' '<<
-        y.bearing_redistribution_moves<<' '<<z.bearing_redistribution_moves<<' '<<filled<<'\n';
+        y.bearing_redistribution_moves<<' '<<z.bearing_redistribution_moves<<' '<<filled<<' '<<h.bearing_redistribution_moves<<'\n';
 }
 
 void bearing_repeated_sweep() {
