@@ -48,7 +48,23 @@ seven canvas presets, including **1024 high × 8192 wide** as a normal selection
 Selecting the principal canvas also selects Long Coast. Compact laboratories do
 not initialise the principal world. Press **P** after installation to play.
 Boating starts open a compact piloting view; **Authoring tools** restores the
-complete Workbench controls. Mouse-wheel zoom and the follow button remain available.
+complete Workbench controls. **Water Lab… is always available directly on the boating strip**, including in compact pilot view. Mouse-wheel zoom and the follow button remain available.
+
+### Ocean performance characterisation
+
+Open **Water Lab… → Solvers & scenes** to stage a Water law and native pool size.
+Use **Wave tuning → Rounds** to compare one round per tick against two, and
+**Transport & spray** to compare ballistic/spray settings. Use the native
+readback and both render FPS and completed simulation Hz on the boating strip;
+no faster setting is guaranteed. Apply solver / tuning uses the ordinary
+retained-world preparation, can reset face momentum/controller state and may
+refuse a conversion (including if a vessel owns Water). A refusal does not
+silently discard compartments or restart the voyage. Save before experimenting.
+
+**World / vessel… → Water law** selects the law for a new world. **Restart same
+scene with selected law…** explicitly confirms a fresh authored experiment at
+the current scene, canvas dimensions and primary vessel. It discards live
+voyage progress and edits only after confirmation; it is not a live solver swap.
 
 The supported presets, expressed height × width, are 512×512, legacy 512×768,
 512×2048, 1024×1024, 1024×2048, 1024×4096 and 1024×8192. General canvas authoring

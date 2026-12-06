@@ -250,7 +250,9 @@ func build(owner: Control, parent: Control, row_factory: Callable, jet_point: Ca
 	tuning.add_child(limitations)
 	_wave_notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_wave_notice.text = "Reset stages v2 defaults. Apply solver / tuning or Load / reset scene installs requested values."
-	tuning.add_child(_wave_notice)
+	# Keep staging/refusal feedback visible even when boating hides the main toolbar.
+	if embedded: status_surface.add_child(_wave_notice)
+	else: tuning.add_child(_wave_notice)
 	for group: Array in [["Motion / response",0,8],["Sleep / rest",8,14],["Transfer / capacity",14,18],["Bodies (Rapier actors)",18,20],["Wave shape",20,WAVE_SPINS.size()]]:
 		var heading := Label.new()
 		heading.text = group[0]

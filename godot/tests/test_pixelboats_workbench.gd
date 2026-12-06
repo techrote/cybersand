@@ -249,6 +249,15 @@ func _flotation_and_drive() -> bool:
 
 func _physics_lab() -> bool:
 	if not await _load("mechanical_basin"): return false
+	var water_button: Button = ui.pixelboats._water_button
+	var generation := int(host.last_uploaded_world_generation)
+	var before_tick := native_tick()
+	check(ui.pixelboats._pilot_view and water_button.is_visible_in_tree(),"Water Lab entry stays visible in the default boating view")
+	water_button.pressed.emit()
+	await process_frame
+	check(ui.water_lab.window.visible and ui.water_lab.tabs.current_tab==0,"boating Water Lab button opens solver and tuning controls directly")
+	check(host.paused and native_tick()==before_tick and int(host.last_uploaded_world_generation)==generation,"opening Water Lab neither advances a paused World nor replaces the owner")
+	ui.water_lab.window.hide()
 	var lab: RefCounted = ui.pixelboats.laboratory
 	var rig: Variant = ui.pixelboats.selected_rig()
 	var untouched: Dictionary = rig.pixelboat_state().parameters.duplicate(true)

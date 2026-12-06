@@ -67,6 +67,9 @@ var _metrics_identity := -1
 var _pilot_view := false
 var _hidden_authoring_rows: Array[Dictionary] = []
 var _view_button: Button
+var _water_button: Button
+var _solver_restart: ConfirmationDialog
+var _solver_restart_request: Dictionary = {}
 
 func mount(workbench: Control) -> void:
 	wb = workbench
@@ -80,6 +83,9 @@ func mount(workbench: Control) -> void:
 	wb._label(strip,"BOATING")
 	wb._button(strip,"Play / pause [P]",wb.toggle_pause)
 	wb._button(strip,"Step [.]",wb.step_once)
+	_water_button = wb._button(strip,"Water Lab…",open_water_lab)
+	_water_button.name = "BoatingWaterLab"
+	_water_button.tooltip_text = "Water law, native worker count, Wave rounds, sleep, transport and spray. Apply uses the ordinary retained World transaction."
 	wb._picker(strip,sea,Config.SEAS.map(func(v: Dictionary) -> String: return v.label),
 		func(index: int) -> void: change_sea(str(Config.SEAS[index].id)))
 	wb._picker(strip,feel,Config.FEELS.map(func(v: Dictionary) -> String: return v.label),
@@ -153,13 +159,20 @@ func _build_window() -> void:
 	body.add_child(operation_description)
 	_update_canvas_description()
 	row = wb._row(body)
+	wb._label(row,"Water law")
+	wb._picker(row,solver,Config.SOLVERS.map(func(v: Dictionary) -> String: return v.label))
+	wb._button(row,"Water Lab…",open_water_lab)
+	row = wb._row(body)
 	wb._button(row,"Create selected world",func() -> void:
 		_preferred_canvas = str(Canvas.PRESETS[canvas.selected].id)
 		_preferred_vessel = str(Boat.IDS[vessel.selected])
 		_save_preferences()
-		load_scene(str(Config.SCENES[scenario.selected].id),{},Canvas.extent(_preferred_canvas),StringName(_preferred_vessel)))
+		var settings := Config.defaults(str(Config.SCENES[scenario.selected].id))
+		settings.solver = str(Config.SOLVERS[solver.selected].id)
+		load_scene(str(settings.scene),settings,Canvas.extent(_preferred_canvas),StringName(_preferred_vessel)))
+	wb._button(row,"Restart same scene with selected law…",_confirm_solver_restart)
 	wb._button(row,"Restore scene start",func() -> void: wb.restore_start())
-	_caption(body,"Load replaces the canvas with a prepared authored start. Save your current work first. The inlet starts paused with the boat selected and piloted.")
+	_caption(body,"Create and Restart replace the canvas with a fresh authored start. Restart uses the current scene, canvas size and primary vessel, not the picker size/model. Save your current voyage first. For retained-world tuning, use Water Lab → Apply solver / tuning; custody checks may refuse a change.")
 	_caption(body,"Sea conditions · live native forcing",17)
 	row = wb._row(body)
 	wave_enabled.text = "Wave / current driver"
@@ -190,21 +203,54 @@ func _build_window() -> void:
 	wb._button(row,"Apply hull tuning",apply_hull_fields)
 	_caption(body,"Hull tuning uses the existing prepared replacement: live terrain and current poses are retained, controllers restart. More load changes draft and stability. No automatic self-righting is added. The Physics Lab controls persistent ballast, trim, flood valves and bilge pumping.")
 	_caption(body,"Water law comparison",17)
-	row = wb._row(body)
-	wb._picker(row,solver,Config.SOLVERS.map(func(v: Dictionary) -> String: return v.label))
-	wb._button(row,"Reload scene with selected law",func() -> void:
-		var settings := _settings()
-		settings.solver = str(Config.SOLVERS[solver.selected].id)
-		load_scene(str(settings.scene),settings))
-	wb._button(row,"Advanced Water Lab",func() -> void: close(); wb.water_lab.open())
-	_caption(body,"Reload compares the same authored geometry. The travelling-wave/current driver is available for Wave Flow; comparison laws use their own native transport. Ballistic Water remains an explicit scene option. This selection changes only this authored boating start.")
+	_caption(body,"Use the Water law picker above when creating or restarting an experiment. Wave forcing is available for Wave Flow; other laws use their own transport. For live spray, native worker count, Wave rounds and all advanced Water settings, use the Water Lab on the boating strip. No solver is guaranteed to be faster on every workload.")
 	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	status.text = _status
 	outer.add_child(status)
 	row = wb._row(outer)
 	wb._button(row,"Pilot and close",func() -> void: pilot_boat(); close())
 	wb._button(row,"Close",close)
-	_caption(outer,Boat.controls()+" P: play/pause. R: reset selected. F9: Physics Lab. Mouse: live Brush/Eraser.",12)
+	_caption(outer,Boat.controls()+" P: play/pause. R: reset selected. F9: Physics Lab. Water Lab: solver / tuning. Mouse: live Brush/Eraser.",12)
+	_solver_restart = ConfirmationDialog.new()
+	_solver_restart.hide()
+	_solver_restart.title = "Restart boating comparison?"
+	_solver_restart.ok_button_text = "Restart fresh scene"
+	window.add_child(_solver_restart)
+	_solver_restart.confirmed.connect(_restart_selected_solver)
+	_solver_restart.canceled.connect(func() -> void: _solver_restart_request.clear())
+
+func open_water_lab() -> void:
+	if wb == null: return
+	close()
+	wb.water_lab.select_tab(0)
+	wb.water_lab.open()
+
+func _confirm_solver_restart() -> void:
+	if wb == null: return
+	if not wb.applied.has(Config.KEY) or wb.applied.get("actors",[]).is_empty():
+		wb.refuse("Load an authored boating scene before restarting a solver comparison.")
+		return
+	if wb.busy() or pending():
+		wb.refuse("Wait for the current owner transaction before restarting a comparison.")
+		return
+	if solver.selected < 0 or solver.selected >= Config.SOLVERS.size(): return
+	var settings := _settings()
+	settings.solver = str(Config.SOLVERS[solver.selected].id)
+	var primary: Dictionary = wb.applied.actors[0]
+	_solver_restart_request = {"settings":settings,"extent":Setup.extent_of(wb.applied),
+		"model":StringName(str(primary.model)),"generation":int(wb.host.last_uploaded_world_generation)}
+	_solver_restart.dialog_text = "Restart %s with %s at the current canvas size and primary vessel?\nThis replaces evolved Water, actor state, cargo, machinery, edits and voyage progress with a fresh authored start. Save the voyage first if you need it." % [
+		Config.item(Config.SCENES,str(settings.scene)).label,Config.SOLVERS[solver.selected].label]
+	_solver_restart.popup_centered()
+
+func _restart_selected_solver() -> void:
+	var request := _solver_restart_request.duplicate(true)
+	_solver_restart_request.clear()
+	if wb == null or request.is_empty(): return
+	if wb.busy() or pending() or int(wb.host.last_uploaded_world_generation) != int(request.generation):
+		wb.refuse("The World changed while confirming the comparison. Nothing was restarted.")
+		return
+	load_scene(str(request.settings.scene),request.settings,request.extent,request.model)
 
 func open() -> void:
 	if wb == null: return
@@ -360,7 +406,7 @@ func installed() -> void:
 		set_pilot_view(true)
 		wb._name.text = "pixelboats-"+_installed_scene
 		pilot_boat.call_deferred()
-		wb.message = "%s ready · P to play. W/S thrust, A/D pitch, T tow, Z/Y winch, V bilge. F9 opens machinery and ballast. Brush / Eraser stay live." % Config.item(Config.SCENES,_installed_scene).label
+		wb.message = "%s ready · P to play. Water Lab opens solver and tuning. W/S thrust, A/D pitch, T tow, Z/Y winch, V bilge. F9 opens machinery and ballast. Brush / Eraser stay live." % Config.item(Config.SCENES,_installed_scene).label
 		if _installed_scene in MaritimeWorlds.ROUTES:
 			wb.message += "\n"+MaritimeWorlds.guidance(_installed_scene,wb.host.world_extent)
 		var admitted_actor: Dictionary = wb.actor(wb.applied,_first_boat())
@@ -551,6 +597,9 @@ func refresh(context: Dictionary) -> void:
 	metrics.text = "%s · %.1f cells/s · pitch %+.0f° · sim %.1f steps/s · render %.0f fps" % [
 		"Paused" if wb.host.paused else "W/S thrust · A/D pitch · T tow · Z/Y winch · F9 machinery",
 		velocity.x,rad_to_deg(wrapf(angle,-PI,PI)),0.0 if wb.host.paused else _steps_per_second,Engine.get_frames_per_second()]
+	var water: Dictionary = context.get("wave_flow",{})
+	metrics.text += " · Water %s · pool %d" % [wb._water_identity(context),int(water.get("workers_requested",0))]
+	if bool(water.get("enabled",false)): metrics.text += " · %d rounds/tick" % int(water.get("substeps",1))
 	var rig: Variant = selected_rig()
 	if rig != null:
 		var mechanics: Dictionary = rig.pixelboat_state()
