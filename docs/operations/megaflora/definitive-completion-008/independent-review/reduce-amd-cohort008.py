@@ -5,6 +5,7 @@ not transfer a source-specific result to a different implementation.
 """
 from __future__ import annotations
 import argparse
+import ast
 import hashlib
 import json
 import math
@@ -14,6 +15,7 @@ import statistics
 import subprocess
 import sys
 import tempfile
+from types import SimpleNamespace
 import zipfile
 
 
@@ -24,6 +26,35 @@ def require(value, message):
 
 def sha(data):
     return hashlib.sha256(data).hexdigest()
+
+
+def registered_mature_screen(publication_bytes, report, source):
+    """Execute only the exact frozen mature-screen function, without publication."""
+    tree = ast.parse(publication_bytes)
+    functions = [node for node in tree.body
+                 if isinstance(node, ast.FunctionDef) and node.name == 'mature_rest_screen']
+    require(len(functions) == 1, 'frozen mature-rest screen missing or ambiguous')
+    namespace = {'statistics': statistics, 'math': math, 're': re,
+                 'custody': SimpleNamespace(require=require)}
+    module = ast.Module(body=functions, type_ignores=[])
+    exec(compile(module, 'frozen-publication-mature-rest-screen', 'exec'), namespace)
+    result = namespace['mature_rest_screen']([report], source)
+    return {'publication_input_sha256': sha(publication_bytes),
+            'original_function_only_executed': True,
+            'runtime_publication_executed': False, 'result': result}
+
+
+def cohort_status(allocations):
+    """Preserve the original four-slot rule and actual four-CPU 7763 coverage."""
+    require([row['allocation'] for row in allocations] == [1, 2, 3, 4],
+            'complete original four-allocation cohort required')
+    adverse = sum(row['status'] == 'passed' and
+                  bool(re.search(r'\bEPYC\s+7763\b', row['host_screen']['hardware']['cpu_model'])) and
+                  row['host_screen']['hardware']['logical_cpus'] == 4 and
+                  len(row['host_screen']['hardware']['affinity']) == 4
+                  for row in allocations)
+    bad = any(row['status'] not in ('passed', 'unsupported-host-screen-only') for row in allocations)
+    return ('failed' if bad else ('passed' if adverse else 'incomplete')), adverse
 
 
 def check_intervals(rows, report):
@@ -73,6 +104,7 @@ def main():
         'tools/megaflora_performance/' + name + '.py' for name in ('compare', 'delivery_contract', 'review', 'timing', 'atlas')]
     for name in dependencies:
         require((root / name).read_bytes() == git_bytes(args.source, name), 'reader dependency differs from registered source: ' + name)
+    publication_bytes = git_bytes(args.source, 'tools/material_convergence/publication.py')
     source_tree = subprocess.check_output(['git', 'rev-parse', args.source + '^{tree}'], cwd=root).decode().strip()
     allocations = []
     for allocation, (archive, artifact_id, digest) in enumerate(zip(args.archives, args.artifact_ids, args.archive_digests), 1):
@@ -111,8 +143,11 @@ def main():
                       for scene in benchmark.UNCHANGED + benchmark.NEW for side in (512, 1024, 2048)]
             require(parity == report['candidate_worker_parity'], 'ordinary worker parity differs')
             unchanged = [g for g in groups if g['unchanged_default_workload']]
-            passed = (all(g['median_throughput_gate_pass'] and g['tuple_identity_pass'] and not g['tail_review_required'] for g in unchanged)
-                      and all(p['pass'] for p in parity) and all(g[role]['deterministic_repeat_digests'] for g in groups for role in ('baseline', 'candidate') if role in g))
+            hard_pass = (all(g['median_throughput_gate_pass'] and g['tuple_identity_pass'] for g in unchanged)
+                         and all(p['pass'] for p in parity) and all(g[role]['deterministic_repeat_digests'] for g in groups for role in ('baseline', 'candidate') if role in g))
+            require(report['mandatory_numeric_and_identity_gates_pass'] is hard_pass,
+                    'reported original enforced median/identity gate differs')
+            passed = hard_pass and not any(g['tail_review_required'] for g in unchanged)
             require(execution['ordinary_thresholds_passed'] is passed, 'reported ordinary admission differs')
             builds = json.loads(z.read('ordinary/native-builds.json'))
             sources = json.loads(z.read('ordinary/source-inputs.json'))
@@ -139,11 +174,20 @@ def main():
             require(sources['apparatus_sha256'] == sha(git_bytes(args.source, apparatus)) and sources['apparatus_path'] == apparatus, 'apparatus receipt differs')
             for name, local_name, limit in (('ordinary', 'ordinary/execution.log', 3600), ('mature', 'mature.log', 10800)):
                 process = execution['processes'][name]
-                require(process['returncode'] == 0 and not process.get('timed_out') and process['timeout_seconds'] == limit and sha(z.read(local_name)) == process['log_sha256'], 'controller process or original watchdog differs')
+                # The original --enforce driver naturally returns 1 on a
+                # complete failed median/identity population. Preserve that
+                # failed observation rather than refusing to read its bytes.
+                expected_exit = 1 if name == 'ordinary' and not hard_pass else 0
+                require(type(process['returncode']) is int and process['returncode'] == expected_exit
+                        and not process.get('timed_out') and process['timeout_seconds'] == limit
+                        and sha(z.read(local_name)) == process['log_sha256'],
+                        'controller process or original watchdog differs')
             item['ordinary'] = {'status': 'passed' if passed else 'failed', 'native_processes': len(raw), 'raw_intervals': sum(len(r['tick_ms']) for r in raw),
                                 'report_sha256': sha(z.read('ordinary/performance.json')), 'raw_runs_sha256': sha(z.read('ordinary/performance.runs.jsonl')),
                                 'groups': groups, 'candidate_worker_parity': parity, 'minimum_retention': min(g['throughput_retention'] for g in unchanged),
                                 'maximum_p95_ratio': max(g['p95_tail_ratio'] for g in unchanged), 'maximum_p99_ratio': max(g['p99_tail_ratio'] for g in unchanged),
+                                'original_enforced_median_identity_gate_pass': hard_pass,
+                                'original_controller_natural_exit_code': execution['processes']['ordinary']['returncode'],
                                 'all_actual_source_binary_compilation_and_execution_bytes_verified': True}
             with tempfile.TemporaryDirectory(prefix='megaflora008-amd-reader-') as td:
                 directory = Path(td)
@@ -186,11 +230,16 @@ def main():
                                   'report_sha256': sha(z.read('mature/report.json')), 'groups': mature_groups, 'worker_parity': reduced['worker_parity'],
                                   'all_actual_source_binary_compilation_execution_and_raw_ledger_bytes_verified': True,
                                   'original_600_second_native_budget': True, 'registered_95_percent_gate_evaluated': original['registered_95_percent_gate_evaluated']}
-            item['status'] = 'passed' if passed and original['status'] == 'passed' else 'failed'
-    result = {'schema': 'cybersand.megaflora008.independent-original-amd-cohort.v1', 'source_commit': args.source, 'source_tree': source_tree,
+                item['mature']['original_additional_rest_gate'] = registered_mature_screen(publication_bytes, reduced, args.source)
+            item['status'] = 'passed' if passed and original['status'] == 'passed' and item['mature']['original_additional_rest_gate']['result']['status'] == 'passed' else 'failed'
+            require(execution['status'] == ('completed' if passed and original['status'] == 'passed' else 'failed'),
+                    'producer completion status differs from actual original predicates')
+    status, adverse = cohort_status(allocations)
+    result = {'schema': 'cybersand.megaflora008.independent-original-amd-cohort.v2', 'source_commit': args.source, 'source_tree': source_tree,
+              'independent_reader_sha256': sha(Path(__file__).read_bytes()),
               'run_id': args.run_id, 'run_attempt': 1, 'allocations': allocations, 'all_four_allocations_accounted': True,
               'supported_allocation_count': sum(a['host_screen']['supported_host'] for a in allocations),
-              'status': 'passed' if any(a['host_screen']['supported_host'] for a in allocations) and all(a['status'] in ('passed', 'unsupported-host-screen-only') for a in allocations) else 'failed',
+              'status': status, 'original_adverse_7763_four_cpu_configurations_passed': adverse,
               'execution_repeated_by_reader': False, 'other_source_failures_erased': False, 'selected_baseline_causal_failure_erased': False,
               'performance_reusable_for_different_native_implementation': False, 'physical_owner_acceptance': False}
     require(not args.output.exists(), 'choose a fresh immutable output')

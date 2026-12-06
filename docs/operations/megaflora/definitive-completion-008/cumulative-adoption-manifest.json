@@ -160,7 +160,7 @@
       "launchers": [
         "Verify Package.cmd",
         "Open Workbench.cmd",
-        "Scientific Recovery.cmd",
+        "Run Scientific Recovery.cmd",
         "Compare Native.cmd"
       ],
       "qualification": "Eight displayed Living Landscapes, meaningful editing/cutting/Undo, authored reopen followed by 128 actual native updates, all 31 authored recipes, fresh isolated profile and unrelated working directory, natural shutdown, immutable package integrity before and after."

@@ -1,0 +1,527 @@
+[
+  {
+    "id": "registration",
+    "status": "passed",
+    "reason": "Exact R2 request, source/tree, five product input trees, selected native identity, all 45 original and 37 mandatory identities independently authenticated. Registration does not pass any population.",
+    "executed_source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+    "independent_complete_input_review": true,
+    "evidence": [
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/registration008-r2-independent-review.json",
+        "sha256": "3cfb5132ded4770a2acedf9d2168c76d59354fde9c086e0083b3414fc7eea334"
+      },
+      {
+        "artifact_id": 15978777087,
+        "run_id": 47628568126,
+        "run_attempt": 1,
+        "sha256": "7ef7b1a5c0da6a84265ad77ddb965140d5f6f67d512d379a933a405d525e7d08",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15978777087"
+      }
+    ]
+  },
+  {
+    "id": "native-materials",
+    "status": "incomplete",
+    "reason": "Exact R2 integrated native/material source job 146015996100 is still executing. Its complete source, original native suites, mutation and sanitizer receipts must finish and be independently reduced; no historical or separately scoped MSVC pass is substituted.",
+    "evidence": []
+  },
+  {
+    "id": "material-retention",
+    "status": "passed",
+    "reason": "All original 108-process ordinary populations pass at the final source on Intel and the required four-CPU AMD EPYC 7763 allocation; all raw intervals, exact tuples and worker equivalence independently reproduced. The same-native selected-baseline diagnostic also passes and remains additional evidence. All four AMD slots, including three unsupported Intel screens, are retained.",
+    "executed_source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+    "independent_complete_input_review": true,
+    "evidence": [
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/ordinary-performance-disposition-r2.json",
+        "sha256": "6efa7660fd595c96fef5fbc6558f46cf417336a274cf3fdeb4bebc915b1f2746"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/ordinary008-r2-legacy-independent-review.json",
+        "sha256": "d86cbc6e4de513b79b746a5a7debba23aecc4d8d782a8e18b05b360d17dda787"
+      },
+      {
+        "artifact_id": 15979503759,
+        "run_id": 47628568126,
+        "run_attempt": 1,
+        "sha256": "8269f7a7096acddc300aa0a0c7b278318a57bb0a21305b2c87026187ab10c557",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15979503759"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/ordinary008-r2-selected-independent-review.json",
+        "sha256": "61146961d580904650a318c625873b4a30609b9b1c6a6a98cc0b5d9600b40d27"
+      },
+      {
+        "artifact_id": 15979667143,
+        "run_id": 47629145617,
+        "run_attempt": 1,
+        "sha256": "76b458c61b4bd66d99d4bfd21c798a681618a1f0912477913b58d4fe64563196",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47629145617/artifacts/15979667143"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/amd008-r2-independent-review.json",
+        "sha256": "503943d106fc2d1aa99fd16677d2610db43e0d2c78a9e0a8cb927c5bf3723b62"
+      },
+      {
+        "artifact_id": 15979694656,
+        "run_id": 47628568126,
+        "run_attempt": 1,
+        "sha256": "9bf158b6485aad8fd490e49622c9b07d0191d70c069e89088ca4bfbc2656ab4b",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15979694656"
+      },
+      {
+        "artifact_id": 15979742944,
+        "run_id": 47628568126,
+        "run_attempt": 1,
+        "sha256": "04d46ead96cc79b9ae072e9ac9a56d14dc7abd659abdb1c9ef05cb447ab1e2a1",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15979742944"
+      },
+      {
+        "artifact_id": 15979677149,
+        "run_id": 47628568126,
+        "run_attempt": 1,
+        "sha256": "c690abe47c173bfa7a077649c7be148f3561ed9a727be3cf44b61e439e36e288",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15979677149"
+      },
+      {
+        "artifact_id": 15978808757,
+        "run_id": 47628568126,
+        "run_attempt": 1,
+        "sha256": "bdc7326060d33b48ade181c5617c10e928fde5075de5b789d591104ea41ad4ac",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15978808757"
+      }
+    ]
+  },
+  {
+    "id": "native-exactness",
+    "status": "incomplete",
+    "reason": "Fresh full Linux literal/sanitizer evidence independently passes: 80 normal plus 32 ASan/UBSan native processes, with all original retained snapshots/source/worker comparisons. The conservative full requirement mapping also awaits the independently reduced integrated source job; exact-artifact byte review is separately passed.",
+    "evidence": [
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/exact-linux008-r2-full-review.json",
+        "sha256": "9463cb4ec481fbe5b43af45035711275a9a1b75e0f4f6d9d3a107c0aaaf810c5"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/exact-linux008-r2-sanitizer-review.json",
+        "sha256": "4c09c1bb85d9ae4478f06aa7c9dde784f2a37fd3ed3ba19d2cfdd985f38ab7dd"
+      },
+      {
+        "artifact_id": 15978724046,
+        "run_id": 47628568126,
+        "run_attempt": 1,
+        "sha256": "ce2a2f1f6b1f5fc12b3a37cda8a7cdf9f4eb58e07a3ab61bec69043938da85e0",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15978724046"
+      }
+    ]
+  },
+  {
+    "id": "windows-msvc",
+    "status": "passed",
+    "reason": "Actual final-source MSVC execution independently passes all 19 native unit suites, complete mutation coverage and 32-process exact comparison. Compiled input manifests, build/execution logs and retained mutation/exact binary bytes are authenticated. Ordinary unit executable identities are retained receipts; those executable bytes were not included in the artifact.",
+    "executed_source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+    "independent_complete_input_review": true,
+    "evidence": [
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/msvc-native008-r2-guards-review.json",
+        "sha256": "1f32d63a3977d20b854687c1529b21cc2ab0ccafb73c9ce4ab91539adb3daf4d"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/exact-msvc008-r2-review.json",
+        "sha256": "ace62f3056fc0b1505bb9eefbbfa4af87eff9655e7e8478b98a58f2a46fdb4a1"
+      },
+      {
+        "artifact_id": 15979188538,
+        "run_id": 47628568126,
+        "run_attempt": 1,
+        "sha256": "46514dcb607cc03acd3b8a1f72c09e3e98ac010d9cf248f9b2d086ac2ef5c6a1",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15979188538"
+      }
+    ]
+  },
+  {
+    "id": "ordinary-material-tail",
+    "status": "passed",
+    "reason": "Unchanged original median floor 0.95 and p95/p99 ceiling 1.10 pass in complete final-source Intel and AMD populations. Final EPYC 7763 minimum retention is 0.9889751735745504, maximum p99 ratio 1.0544409356303075; the original adverse 512/four-worker liquid population is 0.9935988953639904 / 1.006527116383929. The retained 1.1119136211877647 failure, subsequent 7763/9V45/9V74 failures and rejected a4 diagnostic remain failures. This finite current-source renewal does not prove a causal fix or final-source ordinary-material tail performance on unmeasured 9V45/9V74 hosts.",
+    "executed_source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+    "independent_complete_input_review": true,
+    "evidence": [
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/ordinary-performance-disposition-r2.json",
+        "sha256": "6efa7660fd595c96fef5fbc6558f46cf417336a274cf3fdeb4bebc915b1f2746"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/ordinary008-r2-legacy-independent-review.json",
+        "sha256": "d86cbc6e4de513b79b746a5a7debba23aecc4d8d782a8e18b05b360d17dda787"
+      },
+      {
+        "artifact_id": 15979503759,
+        "run_id": 47628568126,
+        "run_attempt": 1,
+        "sha256": "8269f7a7096acddc300aa0a0c7b278318a57bb0a21305b2c87026187ab10c557",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15979503759"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/ordinary008-r2-selected-independent-review.json",
+        "sha256": "61146961d580904650a318c625873b4a30609b9b1c6a6a98cc0b5d9600b40d27"
+      },
+      {
+        "artifact_id": 15979667143,
+        "run_id": 47629145617,
+        "run_attempt": 1,
+        "sha256": "76b458c61b4bd66d99d4bfd21c798a681618a1f0912477913b58d4fe64563196",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47629145617/artifacts/15979667143"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/amd008-r2-independent-review.json",
+        "sha256": "503943d106fc2d1aa99fd16677d2610db43e0d2c78a9e0a8cb927c5bf3723b62"
+      },
+      {
+        "artifact_id": 15979694656,
+        "run_id": 47628568126,
+        "run_attempt": 1,
+        "sha256": "9bf158b6485aad8fd490e49622c9b07d0191d70c069e89088ca4bfbc2656ab4b",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15979694656"
+      },
+      {
+        "artifact_id": 15979742944,
+        "run_id": 47628568126,
+        "run_attempt": 1,
+        "sha256": "04d46ead96cc79b9ae072e9ac9a56d14dc7abd659abdb1c9ef05cb447ab1e2a1",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15979742944"
+      },
+      {
+        "artifact_id": 15979677149,
+        "run_id": 47628568126,
+        "run_attempt": 1,
+        "sha256": "c690abe47c173bfa7a077649c7be148f3561ed9a727be3cf44b61e439e36e288",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15979677149"
+      },
+      {
+        "artifact_id": 15978808757,
+        "run_id": 47628568126,
+        "run_attempt": 1,
+        "sha256": "bdc7326060d33b48ade181c5617c10e928fde5075de5b789d591104ea41ad4ac",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15978808757"
+      }
+    ]
+  },
+  {
+    "id": "independent-linux-exact-byte-review",
+    "status": "passed",
+    "reason": "All actual retained frozen source inputs, executable bytes, logs and literal dense/CYPS snapshot bytes independently rehashed and compared for the complete normal and sanitizer matrices; 40 normal source/60 worker comparisons plus 16 sanitizer source/16 worker comparisons pass.",
+    "executed_source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+    "independent_complete_input_review": true,
+    "evidence": [
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/exact-linux008-r2-full-review.json",
+        "sha256": "9463cb4ec481fbe5b43af45035711275a9a1b75e0f4f6d9d3a107c0aaaf810c5"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/exact-linux008-r2-sanitizer-review.json",
+        "sha256": "4c09c1bb85d9ae4478f06aa7c9dde784f2a37fd3ed3ba19d2cfdd985f38ab7dd"
+      },
+      {
+        "artifact_id": 15978724046,
+        "run_id": 47628568126,
+        "run_attempt": 1,
+        "sha256": "ce2a2f1f6b1f5fc12b3a37cda8a7cdf9f4eb58e07a3ab61bec69043938da85e0",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15978724046"
+      }
+    ]
+  },
+  {
+    "id": "independent-msvc-native-byte-review",
+    "status": "passed",
+    "reason": "Independent actual Windows raw-byte reduction authenticates frozen native inputs, all unit and mutation execution logs, the retained mutation executable and full exact-comparison executables/snapshots. Unit executable bytes are explicitly absent from this producer contract and are not claimed independently rehashed.",
+    "executed_source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+    "independent_complete_input_review": true,
+    "evidence": [
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/msvc-native008-r2-guards-review.json",
+        "sha256": "1f32d63a3977d20b854687c1529b21cc2ab0ccafb73c9ce4ab91539adb3daf4d"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/exact-msvc008-r2-review.json",
+        "sha256": "ace62f3056fc0b1505bb9eefbbfa4af87eff9655e7e8478b98a58f2a46fdb4a1"
+      },
+      {
+        "artifact_id": 15979188538,
+        "run_id": 47628568126,
+        "run_attempt": 1,
+        "sha256": "46514dcb607cc03acd3b8a1f72c09e3e98ac010d9cf248f9b2d086ac2ef5c6a1",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15979188538"
+      }
+    ]
+  },
+  {
+    "id": "original-early-cut-rest-precondition",
+    "status": "failed",
+    "reason": "Both final-source scientific producers retain all four original fixed-time global-rest refusals per platform. Tick-8192 activity is never relabelled quiet or passed. Current owner-authorized A/B and exact parity have separate rows and an explicit prospective disposition.",
+    "executed_source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+    "independent_complete_input_review": true,
+    "evidence": [
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/science-linux008-r2-independent-review.json",
+        "sha256": "b7de028ad80bfd041d643e4e4d7e3f3bf509db88afdeb1ab58225058461fef5c"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/science-windows008-r2-independent-review.json",
+        "sha256": "37ec4f58dd21b2f245fed1059accc49261642d623f73a6228f5e8f4809bb1b12"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/science-cross-platform008-r2-finalsource.json",
+        "sha256": "fdb2dc7f8ea5d5f6519e6ce8514f048c6fd09a48ee5a08066e2dfe8742e0d96e"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/science008-r2-source-custody.json",
+        "sha256": "4638b0c104f14b3859cb6267aacb6b1a278afacce2f76e0369c150c56e324512"
+      },
+      {
+        "artifact_id": 15979676531,
+        "run_id": 47628568126,
+        "run_attempt": 1,
+        "sha256": "d20ec0700597b8e4e2a7cc256f432601b780d152bf543cb74fa262bc17ccbdbd",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15979676531"
+      },
+      {
+        "artifact_id": 15979149213,
+        "run_id": 47628568126,
+        "run_attempt": 1,
+        "sha256": "6bdc29bdb1d04925fee6e4f3534a89188bbc7d6d278de9a7509cc86b08e6e7dd",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15979149213"
+      }
+    ],
+    "historical_failure_relabelled": false
+  },
+  {
+    "id": "amd-mature-rest-coverage",
+    "status": "passed",
+    "reason": "Actual four-CPU EPYC 7763 completes all sixteen original 49,152-update ABBA processes at configured workers 1/2/4/6 with all 786,432 raw semantic tick rows, actual sources/executables and worker/census/event parity independently checked. The exact frozen original additional ordinary-rest screen also passes all four profiles, including required one-worker retention 3.6122169170374137 against its unchanged 0.95 floor. Unsupported Intel allocations receive no AMD pass.",
+    "executed_source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+    "independent_complete_input_review": true,
+    "evidence": [
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/amd008-r2-independent-review.json",
+        "sha256": "503943d106fc2d1aa99fd16677d2610db43e0d2c78a9e0a8cb927c5bf3723b62"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/ordinary-performance-disposition-r2.json",
+        "sha256": "6efa7660fd595c96fef5fbc6558f46cf417336a274cf3fdeb4bebc915b1f2746"
+      },
+      {
+        "artifact_id": 15979694656,
+        "run_id": 47628568126,
+        "run_attempt": 1,
+        "sha256": "9bf158b6485aad8fd490e49622c9b07d0191d70c069e89088ca4bfbc2656ab4b",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15979694656"
+      },
+      {
+        "artifact_id": 15979742944,
+        "run_id": 47628568126,
+        "run_attempt": 1,
+        "sha256": "04d46ead96cc79b9ae072e9ac9a56d14dc7abd659abdb1c9ef05cb447ab1e2a1",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15979742944"
+      },
+      {
+        "artifact_id": 15979677149,
+        "run_id": 47628568126,
+        "run_attempt": 1,
+        "sha256": "c690abe47c173bfa7a077649c7be148f3561ed9a727be3cf44b61e439e36e288",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15979677149"
+      },
+      {
+        "artifact_id": 15978808757,
+        "run_id": 47628568126,
+        "run_attempt": 1,
+        "sha256": "bdc7326060d33b48ade181c5617c10e928fde5075de5b789d591104ea41ad4ac",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15978808757"
+      }
+    ]
+  },
+  {
+    "id": "renewed-native-world-residency",
+    "status": "passed",
+    "reason": "The full original 112-World-lifetime immediate-observer campaign independently passes at R2. Its separately registered bounded observer also passes all 112 lifetimes with all samples preserved; source-free joined-thread controls reproduce accounting lag, and the live-thread negative control naturally fails at the original 100 ms bound. All storage/hash/lifetime populations and watchdogs are unchanged. Earlier a4 immediate-sample failure remains failed.",
+    "executed_source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+    "independent_complete_input_review": true,
+    "evidence": [
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/residency008-r2-original-independent-review.json",
+        "sha256": "939a04836f4a68736f6be16f3b3546e7f62ee3ab87d9f7922b826b9967b9cce4"
+      },
+      {
+        "artifact_id": 15979690590,
+        "run_id": 47629145617,
+        "run_attempt": 1,
+        "sha256": "2905f28bf017bed67637f147349073e5d6f40bdfde993ab7ccf8c326e4988af0",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47629145617/artifacts/15979690590"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/residency008-r2-bounded-independent-review.json",
+        "sha256": "98f4dd21871ad4f72e04716c408de77b75fe8fc30d712448fb10d0becb966b18"
+      },
+      {
+        "artifact_id": 15978844127,
+        "run_id": 47629145604,
+        "run_attempt": 1,
+        "sha256": "9c842defa6b74f338f7f015d58e66e36eaa11e230b1fc773e419485dcbe82d56",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47629145604/artifacts/15978844127"
+      }
+    ]
+  },
+  {
+    "id": "scientific-successor-a",
+    "status": "passed",
+    "reason": "Actual original-time active disturbance before tick 8192 completes the full matched 8193-update recovery on both platforms and worker counts. Exact geometry, 2670 removed cells, 10900 removed botanical credit, recolonisation and literal endpoint/worker parity are independently reduced. Snapshot credited-potential accounting and encoded tissue/support validation retain their documented scope; continuous birth-debit or organism-lineage ledgers are not invented.",
+    "executed_source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+    "independent_complete_input_review": true,
+    "evidence": [
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/science-linux008-r2-independent-review.json",
+        "sha256": "b7de028ad80bfd041d643e4e4d7e3f3bf509db88afdeb1ab58225058461fef5c"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/science-windows008-r2-independent-review.json",
+        "sha256": "37ec4f58dd21b2f245fed1059accc49261642d623f73a6228f5e8f4809bb1b12"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/science-cross-platform008-r2-finalsource.json",
+        "sha256": "fdb2dc7f8ea5d5f6519e6ce8514f048c6fd09a48ee5a08066e2dfe8742e0d96e"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/science008-r2-source-custody.json",
+        "sha256": "4638b0c104f14b3859cb6267aacb6b1a278afacce2f76e0369c150c56e324512"
+      },
+      {
+        "artifact_id": 15979676531,
+        "run_id": 47628568126,
+        "run_attempt": 1,
+        "sha256": "d20ec0700597b8e4e2a7cc256f432601b780d152bf543cb74fa262bc17ccbdbd",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15979676531"
+      },
+      {
+        "artifact_id": 15979149213,
+        "run_id": 47628568126,
+        "run_attempt": 1,
+        "sha256": "6bdc29bdb1d04925fee6e4f3534a89188bbc7d6d278de9a7509cc86b08e6e7dd",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15979149213"
+      }
+    ]
+  },
+  {
+    "id": "scientific-successor-b",
+    "status": "passed",
+    "reason": "Both platforms independently observe 256 genuine literal quiet updates from 8294 through 8549, then intervene before tick 8550 and complete the unchanged 8193-update recovery. No maturity time was hardcoded; exact cut/accounting/recolonisation/tissue/support and worker parity pass. This is distinct from the separately registered fixed-32768 predecessor-cost supplement.",
+    "executed_source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+    "independent_complete_input_review": true,
+    "evidence": [
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/science-linux008-r2-independent-review.json",
+        "sha256": "b7de028ad80bfd041d643e4e4d7e3f3bf509db88afdeb1ab58225058461fef5c"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/science-windows008-r2-independent-review.json",
+        "sha256": "37ec4f58dd21b2f245fed1059accc49261642d623f73a6228f5e8f4809bb1b12"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/science-cross-platform008-r2-finalsource.json",
+        "sha256": "fdb2dc7f8ea5d5f6519e6ce8514f048c6fd09a48ee5a08066e2dfe8742e0d96e"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/science008-r2-source-custody.json",
+        "sha256": "4638b0c104f14b3859cb6267aacb6b1a278afacce2f76e0369c150c56e324512"
+      },
+      {
+        "artifact_id": 15979676531,
+        "run_id": 47628568126,
+        "run_attempt": 1,
+        "sha256": "d20ec0700597b8e4e2a7cc256f432601b780d152bf543cb74fa262bc17ccbdbd",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15979676531"
+      },
+      {
+        "artifact_id": 15979149213,
+        "run_id": 47628568126,
+        "run_attempt": 1,
+        "sha256": "6bdc29bdb1d04925fee6e4f3534a89188bbc7d6d278de9a7509cc86b08e6e7dd",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15979149213"
+      }
+    ]
+  },
+  {
+    "id": "linux-windows-scientific-parity",
+    "status": "passed",
+    "reason": "Fresh actual GCC/MSVC results agree on 132504 complete semantic tick rows, 160 byte-identical authoritative snapshot pairs, eight recipes, 100 biological snapshots and 1024 maturity-observation rows, with exact per-platform worker/source joins. All historical fixed-time rest refusals remain visible.",
+    "executed_source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+    "independent_complete_input_review": true,
+    "evidence": [
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/science-linux008-r2-independent-review.json",
+        "sha256": "b7de028ad80bfd041d643e4e4d7e3f3bf509db88afdeb1ab58225058461fef5c"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/science-windows008-r2-independent-review.json",
+        "sha256": "37ec4f58dd21b2f245fed1059accc49261642d623f73a6228f5e8f4809bb1b12"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/science-cross-platform008-r2-finalsource.json",
+        "sha256": "fdb2dc7f8ea5d5f6519e6ce8514f048c6fd09a48ee5a08066e2dfe8742e0d96e"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/science008-r2-source-custody.json",
+        "sha256": "4638b0c104f14b3859cb6267aacb6b1a278afacce2f76e0369c150c56e324512"
+      },
+      {
+        "artifact_id": 15979676531,
+        "run_id": 47628568126,
+        "run_attempt": 1,
+        "sha256": "d20ec0700597b8e4e2a7cc256f432601b780d152bf543cb74fa262bc17ccbdbd",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15979676531"
+      },
+      {
+        "artifact_id": 15979149213,
+        "run_id": 47628568126,
+        "run_attempt": 1,
+        "sha256": "6bdc29bdb1d04925fee6e4f3534a89188bbc7d6d278de9a7509cc86b08e6e7dd",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15979149213"
+      }
+    ]
+  },
+  {
+    "id": "source-dependent-reciprocal-consumers",
+    "status": "passed",
+    "reason": "Actual Linux and Windows each execute the eight original native test suites plus two deterministic CLI processes. All nine retained executable bytes, linked objects, frozen source/build/helper/compiler inputs and actual platform contexts independently authenticate to R2. This closes the original source-dependent consumers and makes no broader Reciprocal research claim.",
+    "executed_source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+    "independent_complete_input_review": true,
+    "evidence": [
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/reciprocal-linux008-r2-independent-review.json",
+        "sha256": "6beaba98c16b430c87b97faf7c2a848da59ad1679274965ff56b40aa8c73cf74"
+      },
+      {
+        "artifact_id": 15980046728,
+        "run_id": 47628568126,
+        "run_attempt": 1,
+        "sha256": "b035f04fbc42a34dce1003ffcc5790ac0e06addc3098ca5ce8a015e271b662e5",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15980046728"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/reciprocal-windows008-r2-independent-review.json",
+        "sha256": "23db48f071dffcdc1bc934dee4d32a30c1263710c9665d8b4cdc2099eb0dd852"
+      },
+      {
+        "artifact_id": 15978747856,
+        "run_id": 47628568126,
+        "run_attempt": 1,
+        "sha256": "de904b82f8f5622e2bcf61cc75dae1952f5e2b0c4014040940d344561a3b60c8",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15978747856"
+      },
+      {
+        "artifact_id": 15979036721,
+        "run_id": 47628568126,
+        "run_attempt": 1,
+        "sha256": "43fcc0cb94f369ea5c6898c7f78e643028fd52e41a60ae7f9788d528ab091af7",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15979036721"
+      }
+    ]
+  }
+]

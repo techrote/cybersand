@@ -1,6 +1,6 @@
 {
   "schema": "cybersand.megaflora008.presentation-registration.v1",
-  "request_nonce": "MEGAFLORA-008-PRESENTATION-ABBA-001",
+  "request_nonce": "MEGAFLORA-008-PRESENTATION-ABBA-002",
   "source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
   "native_runtime_sha256": "f9e8bb36ef31be87a480fac106c476750591cda94fffa3ed91578c7ecf42032d",
   "runtime_run": 47628568126,
@@ -57,5 +57,23 @@
       "run": 47623776811,
       "seconds": 1325.284222
     }
-  ]
+  ],
+  "sealed_payload": {
+    "source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+    "producer_run": 47629145593,
+    "producer_artifact": 15980266637,
+    "producer_artifact_sha256": "ec6ddda3b7ee5ab6ce1c9a0d556ba5e3622680fe0d41f222936e164bacb8c914",
+    "archive_sha256": "3f7a25504fcc545983b3d368f7bab7a8ac89074a689f6958edfd4e5785f51796",
+    "manifest_sha256": "ca7cfe08cbc745c8928416700cfcf245ab31fa5506abaf9bb94d90330bff56b3",
+    "rapier_sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+    "scope": "Reuse already sealed byte-authenticated engine/native/dependency/application payload; immutable source pointers remain untouched."
+  },
+  "bootstrap_renewal": {
+    "prior_run": 47633057525,
+    "prior_apparatus": "1b84ac45be475572e7c76713e1c3ba939ef0daaa",
+    "observed": "Both jobs stayed in the combined dependency setup step for over 25 minutes; equivalent completed main setup took seven seconds. No graphical experiment had begun at observation. Partial logs are unavailable while jobs run.",
+    "reason": "Use already qualified sealed payload instead of repeating engine/dependency acquisition. Split bounded source and archive verification steps for concrete failure attribution.",
+    "underlying_stall_cause_proven": false,
+    "measured_population_or_deadline_changed": false
+  }
 }

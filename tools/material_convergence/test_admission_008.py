@@ -48,6 +48,49 @@ def performance_observation():
     return row
 
 
+def forest_observation():
+    """Synthetic control-censoring fixture for negative admission controls."""
+    row = dict(passed(subject.FOREST_REQUIREMENT), status='failed')
+    row['evidence'] = [dict(url='https://github.com/techrote/cybersand/actions/artifacts/' + str(i),
+                            artifact_id=i, sha256='a' * 64) for i in range(1, 6)]
+    order = ['control', 'candidate', 'candidate', 'control']
+    original = [dict(workers=w, sequence=i, role=role, native_seconds=600.01 if role == 'control' else 120,
+                     completed_updates=20000 if role == 'control' else 32768,
+                     process_returncode=2 if role == 'control' else 0, timed_out=False,
+                     censored=role == 'control', censoring_reason='native-budget-exhausted' if role == 'control' else None)
+                for w in (1, 2, 4, 6) for i, role in enumerate(order)]
+    extended = [dict(workers=w, artifact_id=artifact, hardware={'cpu_model': 'synthetic host'},
+                     windows=[dict(sequence=i, role=role, native_seconds=900 if role == 'control' else 120,
+                                   completed_updates=32768, censored=False, process_returncode=0, timed_out=False)
+                              for i, role in enumerate(order)],
+                     reported_costs={phase: dict(candidate_over_control_elapsed=120 / 900 if phase == 'full' else 1.2,
+                                                candidate_over_control_p99=1.3)
+                                     for phase in ('full', 'active', 'rest')})
+                for w, artifact in zip((1, 2, 4, 6), range(2, 6))]
+    row['extended_control_contract_review'] = {
+        'protocol': subject.FOREST_PROTOCOL, 'candidate_source': SOURCE,
+        'control_source': '867b31fcb3bee9a7b092e74641e30053fe1bb27a',
+        'original_requirement_outcome': 'FAIL', 'case': 'botanical-forest-8192x1024',
+        'width': 8192, 'height': 1024, 'planned_updates': 32768, 'workers': [1, 2, 4, 6],
+        'original_native_budget_seconds': 600, 'extended_control_native_budget_seconds': 3600,
+        'candidate_native_deadline_seconds': 600, 'original_native_processes': 16,
+        'extended_native_processes': 16, 'same_host_within_each_extended_abba': True,
+        'all_actual_source_controller_and_raw_inputs_authenticated': True,
+        'original_binary_evidence_scope': 'producer build and execution receipts; executable bytes not retained',
+        'extended_actual_binary_bytes_authenticated': True,
+        'complete_semantics_recipe_census_events_and_state_equal': True,
+        'original_candidate_and_control_prefixes_linked_to_extended_signatures': True,
+        'original_censored_durations_used_as_completed_runtimes': False,
+        'original_600_second_control_results_replaced': False,
+        'frozen_extended_reader_owner_adjudication_required': True,
+        'all_host_provenance_and_unfavorable_ratios_retained': True,
+        'native_timer_or_biology_changed': False, 'new_relative_speedup_threshold': None,
+        'other_original_failures_waived': False, 'original_artifact_id': 1,
+        'original_windows': original, 'extended_groups': extended,
+    }
+    return row
+
+
 class Complete008Accounting(unittest.TestCase):
     def build(self, observations=(), **kwargs):
         return subject.build(subject.ROOT, SOURCE, observations, **kwargs)
@@ -196,6 +239,55 @@ class Complete008Accounting(unittest.TestCase):
         self.assertFalse(result['deferred_runtime_publication']['actual_publication_claimed'])
         self.assertFalse(result['deferred_runtime_publication']['candidate_runtime_evidence_prerequisites_satisfied'])
         self.assertFalse(result['current_requested_draft_stage_requirements_satisfied'])
+
+
+    def test_extended_all_worker_control_composite_keeps_original_failed(self):
+        result = self.build([forest_observation()])
+        row = next(r for r in result['requirements'] if r['id'] == subject.FOREST_REQUIREMENT)
+        self.assertEqual('failed', row['status'])
+        self.assertEqual('satisfied-by-authorized-extended-control-composite', row['admission_disposition'])
+        self.assertFalse(row['original_workflow_relabelled_as_success'])
+        self.assertNotIn(row['id'], result['blocking_requirements'])
+        self.assertIn('ordinary-material-tail', result['blocking_requirements'])
+        self.assertEqual(45, result['original_requirement_count'])
+        self.assertEqual(37, result['original_mandatory_requirement_count'])
+        self.assertEqual(10, result['additional_mandatory_requirement_count'])
+
+    def test_extended_control_omission_relabel_or_unauthenticated_artifact_refuses(self):
+        for mutation in ('missing-six', 'original-short', 'missing-artifact', 'relabelled', 'unreviewed', 'wrong-source',
+                         'invented-original-binary-custody', 'missing-extended-binary-custody',
+                         'boolean-worker', 'boolean-group-worker', 'boolean-original-worker', 'boolean-sequence'):
+            row = forest_observation(); contract = row['extended_control_contract_review']
+            if mutation == 'missing-six': contract['extended_groups'].pop()
+            if mutation == 'original-short': contract['original_windows'].pop()
+            if mutation == 'missing-artifact': row['evidence'].pop()
+            if mutation == 'relabelled': row['status'] = 'passed'
+            if mutation == 'unreviewed': row['independent_complete_input_review'] = False
+            if mutation == 'wrong-source': contract['candidate_source'] = FROZEN
+            if mutation == 'invented-original-binary-custody': contract['original_binary_evidence_scope'] = 'actual executable bytes rehashed'
+            if mutation == 'missing-extended-binary-custody': contract['extended_actual_binary_bytes_authenticated'] = False
+            if mutation == 'boolean-worker': contract['workers'][0] = True
+            if mutation == 'boolean-group-worker': contract['extended_groups'][0]['workers'] = True
+            if mutation == 'boolean-original-worker': contract['original_windows'][0]['workers'] = True
+            if mutation == 'boolean-sequence': contract['extended_groups'][0]['windows'][0]['sequence'] = False
+            with self.subTest(mutation=mutation), self.assertRaises(ValueError): self.build([row])
+
+
+    def test_extended_control_cannot_rescue_candidate_deadline_or_failed_native_process(self):
+        for mutation in ('original-candidate-late', 'extended-candidate-late', 'extended-control-late',
+                         'native-failure', 'wall-timeout', 'incomplete-extended', 'ratio-changed',
+                         'control-censoring-as-complete', 'invented-relative-gate'):
+            row = forest_observation(); contract = row['extended_control_contract_review']
+            if mutation == 'original-candidate-late': contract['original_windows'][1]['native_seconds'] = 601
+            if mutation == 'extended-candidate-late': contract['extended_groups'][0]['windows'][1]['native_seconds'] = 601
+            if mutation == 'extended-control-late': contract['extended_groups'][0]['windows'][0]['native_seconds'] = 3601
+            if mutation == 'native-failure': contract['original_windows'][0]['process_returncode'] = 1
+            if mutation == 'wall-timeout': contract['original_windows'][0]['timed_out'] = True
+            if mutation == 'incomplete-extended': contract['extended_groups'][0]['windows'][0]['completed_updates'] = 32767
+            if mutation == 'ratio-changed': contract['extended_groups'][0]['reported_costs']['full']['candidate_over_control_elapsed'] = 1
+            if mutation == 'control-censoring-as-complete': contract['original_censored_durations_used_as_completed_runtimes'] = True
+            if mutation == 'invented-relative-gate': contract['new_relative_speedup_threshold'] = .95
+            with self.subTest(mutation=mutation), self.assertRaises(ValueError): self.build([row])
 
 
 if __name__ == '__main__':

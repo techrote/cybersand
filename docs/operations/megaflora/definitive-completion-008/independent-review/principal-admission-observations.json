@@ -1,0 +1,83 @@
+[
+  {
+    "id": "documentation-and-provenance",
+    "status": "passed",
+    "executed_source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+    "independent_complete_input_review": true,
+    "reason": "All four original documentary contracts executed at exact frozen R2 and independently passed raw-log, companion-Git and artifact-byte checks. Final evidence/apparatus-head documentary verification remains separately required before handoff.",
+    "evidence": [
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/r2-documentation-review.json",
+        "sha256": "d3b0dac46d1f8a3779d2c9f7eee40863243f80468b28ef1ee965a1abcf2242f2"
+      },
+      {
+        "run_id": 47628568126,
+        "job_id": 146015996482,
+        "artifact_id": 15980426729,
+        "run_attempt": 1,
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15980426729",
+        "sha256": "21ea730c2a3439860da2b7bc3ee3f23e7ce8b00467e02a0df9dae7161e7d687b"
+      }
+    ]
+  },
+  {
+    "id": "cumulative-adoption-manifest",
+    "status": "incomplete",
+    "reason": "Immutable product/source/request identities have independent review; final payload selection and complete ledger are still pending actual remaining consumers.",
+    "evidence": []
+  },
+  {
+    "id": "final-runtime-lfs-publication",
+    "status": "incomplete",
+    "reason": "Original mandatory publication remains unexecuted under the explicit Draft/HOLD direction and prohibition on production pointer changes. Candidate runtime custody does not publish a production pointer.",
+    "evidence": []
+  },
+  {
+    "id": "standard-draft-suppressed-pr-gates",
+    "status": "skipped",
+    "reason": "Draft-suppressed standard PR jobs are not passes. Explicit original-source qualification, supplemental and delivery campaigns supply their separately scoped actual execution evidence.",
+    "evidence": []
+  },
+  {
+    "id": "pre-reset-unpublished-raw-custody",
+    "status": "invalid",
+    "reason": "The original unavailable raw supplements remain invalid. Surviving numbers cannot authenticate missing bytes; subsequent exact-source renewals do not recreate those observations.",
+    "evidence": []
+  },
+  {
+    "id": "exact-live-wave-save-continuation",
+    "status": "unsupported",
+    "reason": "Authored start plus edits is the supported Save/Reopen contract. Exact live Wave Flow continuation is not claimed.",
+    "evidence": []
+  },
+  {
+    "id": "cumulative-wasm-runtime-execution",
+    "status": "unsupported",
+    "reason": "This selected cumulative implementation is qualified through native desktop consumers. No cumulative browser/WASM execution or production pointer is claimed.",
+    "evidence": []
+  },
+  {
+    "id": "physical-owner-windows-acceptance",
+    "status": "incomplete",
+    "reason": "Hosted Windows execution does not establish acceptance on the physical Windows 11/Ryzen 5 5600X/TITAN RTX/1920x1080 owner machine.",
+    "evidence": []
+  },
+  {
+    "id": "independent-intel-tail-causal-byte-review",
+    "status": "skipped",
+    "reason": "The original specific three-archive/192-process causal-observer byte-review pass is preserved in historical_requirement. It is not replaced with the differently defined 108-process current-source comparisons and supplies no new AMD coverage.",
+    "evidence": []
+  },
+  {
+    "id": "restored-c9-unselected-evidence-custody",
+    "status": "skipped",
+    "reason": "The original restored rejected-c9 seven-file/95-member custody pass remains preserved in historical_requirement, with its exact prior tree and references. The old experiment remains unselected; no new R2 implementation outcome is inferred.",
+    "evidence": []
+  },
+  {
+    "id": "final-largest-amd-candidate-window-completion",
+    "status": "incomplete",
+    "reason": "The original eight-window EPYC 7763 achievement remains preserved in historical_requirement. Current-source complete forest populations retain their actual per-cohort CPU identities; no unmeasured all-AMD population is inferred.",
+    "evidence": []
+  }
+]

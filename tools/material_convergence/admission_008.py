@@ -38,6 +38,17 @@ EXTRA_REQUIREMENTS = (
 SUCCESSORS = frozenset(EXTRA_REQUIREMENTS[:3])
 PERFORMANCE_SUCCESSOR = 'prospective-predecessor-performance-contract'
 PERFORMANCE_PROTOCOL = 'MEGAFLORA-008-PROSPECTIVE-PREDECESSOR-COST-001'
+FOREST_REQUIREMENT = 'matched-botanical-forest-8192x1024'
+FOREST_PROTOCOL = 'MEGAFLORA-008-LARGEST-FOREST-EXTENDED-CONTROL-001'
+FOREST_AUTHORITY = {
+    'source': 'Owner message: MEGAFLORA-DEFINITIVE-COMPLETION-008, 6 December 2026, section 3',
+    'instruction': 'Resolve the original largest forest 8192×1024 performance and predecessor-comparison obligations. Preserve original candidate deadlines, distinguish censored controls and retain separately registered extended control observations.',
+    'scope': 'Only complete source-bound original and separately registered same-host extended ABBA observations can satisfy this composite. Original native-budget control censoring remains recorded; every candidate still has the original 600-second deadline. All four original worker populations remain mandatory.',
+    'old_004_assumption_that_only_workers_1_and_2_can_be_censored_reused': False,
+    'original_botanical_relative_speedup_threshold': None,
+    'frozen_reader_adjudication_flag_rewritten': False,
+    'current_008_direction_authorizes_separate_prospective_disposition': True,
+}
 PERFORMANCE_COST_PHASES = ('full', 'active', 'rest', 'pre_damage', 'pre_damage_active',
                            'matched_post_damage', 'matched_post_damage_active',
                            'full_post_damage', 'full_post_damage_active', 'verified_quiet_pre_cut')
@@ -136,6 +147,103 @@ def performance_contract_review(value):
                         'actual favorable and unfavorable predecessor ratios must be reported')
 
 
+def forest_control_review(value, source, evidence):
+    """Keep original censoring while admitting fully observed matched controls."""
+    require(isinstance(value, dict) and value.get('protocol') == FOREST_PROTOCOL,
+            'explicit largest-forest extended-control registration required')
+    exact = {
+        'candidate_source': source, 'control_source': '867b31fcb3bee9a7b092e74641e30053fe1bb27a',
+        'original_requirement_outcome': 'FAIL', 'case': 'botanical-forest-8192x1024',
+        'width': 8192, 'height': 1024, 'planned_updates': 32768, 'workers': [1, 2, 4, 6],
+        'original_native_budget_seconds': 600, 'extended_control_native_budget_seconds': 3600,
+        'candidate_native_deadline_seconds': 600, 'original_native_processes': 16,
+        'extended_native_processes': 16, 'same_host_within_each_extended_abba': True,
+        'all_actual_source_controller_and_raw_inputs_authenticated': True,
+        'original_binary_evidence_scope': 'producer build and execution receipts; executable bytes not retained',
+        'extended_actual_binary_bytes_authenticated': True,
+        'complete_semantics_recipe_census_events_and_state_equal': True,
+        'original_candidate_and_control_prefixes_linked_to_extended_signatures': True,
+        'original_censored_durations_used_as_completed_runtimes': False,
+        'original_600_second_control_results_replaced': False,
+        'frozen_extended_reader_owner_adjudication_required': True,
+        'all_host_provenance_and_unfavorable_ratios_retained': True,
+        'native_timer_or_biology_changed': False, 'new_relative_speedup_threshold': None,
+        'other_original_failures_waived': False,
+    }
+    for key, expected in exact.items():
+        observed = value.get(key)
+        require(key in value and type(observed) is type(expected) and observed == expected,
+                'largest-forest predicate differs: ' + key)
+    require(all(type(worker) is int for worker in value['workers']),
+            'largest-forest worker identities must be integers')
+    original_id = value.get('original_artifact_id')
+    groups = value.get('extended_groups', [])
+    require(type(original_id) is int and original_id > 0 and isinstance(groups, list)
+            and all(isinstance(g, dict) and type(g.get('workers')) is int for g in groups)
+            and [g.get('workers') for g in groups] == [1, 2, 4, 6],
+            'all four extended worker cohorts must be retained')
+    artifact_ids = [original_id] + [g.get('artifact_id') for g in groups]
+    require(all(type(i) is int and i > 0 for i in artifact_ids)
+            and len(set(artifact_ids)) == 5
+            and all(any(e.get('artifact_id') == i for e in evidence) for i in artifact_ids),
+            'original and all four extended artifacts require authenticated evidence')
+    order = ['control', 'candidate', 'candidate', 'control']
+    originals = value.get('original_windows', [])
+    require(isinstance(originals, list) and all(isinstance(r, dict)
+            and type(r.get('workers')) is int and type(r.get('sequence')) is int for r in originals)
+            and [(r.get('workers'), r.get('sequence'), r.get('role')) for r in originals] ==
+            [(w, i, role) for w in (1, 2, 4, 6) for i, role in enumerate(order)],
+            'complete original sixteen-window ABBA population required')
+    censored = 0
+    for row in originals:
+        seconds, ticks = row.get('native_seconds'), row.get('completed_updates')
+        require(type(seconds) in (int, float) and math.isfinite(seconds) and seconds > 0
+                and type(ticks) is int and 0 < ticks <= 32768
+                and type(row.get('process_returncode')) is int
+                and row.get('process_returncode') in (0, 2)
+                and row.get('timed_out') is False,
+                'original actual interval or natural process observation missing')
+        if row.get('censored') is True:
+            require(row['role'] == 'control' and ticks < 32768 and seconds >= 600
+                    and row.get('censoring_reason') == 'native-budget-exhausted'
+                    and row['process_returncode'] == 2,
+                    'only original native-budget control censoring can be supplemented')
+            censored += 1
+        else:
+            require(row.get('censored') is False and ticks == 32768 and seconds <= 600
+                    and row['process_returncode'] == 0,
+                    'every original candidate must complete within its unchanged deadline')
+    require(censored > 0, 'a failed original row needs its actual censored control observations')
+    for group in groups:
+        require(isinstance(group.get('hardware'), dict) and bool(group['hardware'])
+                and isinstance(group.get('windows'), list) and len(group['windows']) == 4
+                and all(isinstance(r, dict) and type(r.get('sequence')) is int for r in group['windows'])
+                and [(r.get('sequence'), r.get('role')) for r in group['windows']] == list(enumerate(order)),
+                'each extended cohort needs its same-host complete ABBA observation')
+        for row in group['windows']:
+            seconds = row.get('native_seconds')
+            require(type(seconds) in (int, float) and math.isfinite(seconds) and seconds > 0
+                    and seconds <= (600 if row['role'] == 'candidate' else 3600)
+                    and row.get('completed_updates') == 32768 and row.get('censored') is False
+                    and type(row.get('process_returncode')) is int and row.get('process_returncode') == 0
+                    and row.get('timed_out') is False,
+                    'extended controls must complete and candidates must retain the original deadline')
+        phases = group.get('reported_costs', {})
+        require(isinstance(phases, dict) and set(phases) == {'full', 'active', 'rest'},
+                'all full, active and resting extended costs must remain visible')
+        for phase in phases.values():
+            require(isinstance(phase, dict), 'extended phase costs must be an object')
+            for key in ('candidate_over_control_elapsed', 'candidate_over_control_p99'):
+                ratio = phase.get(key)
+                require(type(ratio) in (int, float) and math.isfinite(ratio) and ratio > 0,
+                        'retain actual favorable and unfavorable extended ratios')
+        elapsed = {role: sum(r['native_seconds'] for r in group['windows'] if r['role'] == role)
+                   for role in ('control', 'candidate')}
+        require(math.isclose(phases['full']['candidate_over_control_elapsed'],
+                             elapsed['candidate'] / elapsed['control'], rel_tol=1e-9),
+                'reported full extended ratio differs from actual paired elapsed observations')
+
+
 def git(repository, *args):
     return subprocess.check_output(['git', *args], cwd=repository)
 
@@ -196,6 +304,12 @@ def observation(repository, source, value):
         # Old failures remain in their own evidence population; they must not be
         # presented as newly executed source results after an implementation fix.
         row['source_binding'] = source_binding(repository, source, row)
+    if row['id'] == FOREST_REQUIREMENT and 'extended_control_contract_review' in row:
+        require(row['status'] == 'failed' and row.get('executed_source_commit') == source
+                and row.get('independent_complete_input_review') is True
+                and row.get('source_binding', {}).get('kind') == 'exact-source',
+                'original largest-forest failure must remain independently evidenced at the final source')
+        forest_control_review(row['extended_control_contract_review'], source, evidence)
     row['evaluated_source_commit'] = source
     return row
 
@@ -275,6 +389,12 @@ def build(repository, source, observed, historical_bytes=None, previous_bytes=No
             row['prospective_performance_protocol'] = PERFORMANCE_PROTOCOL
             row['historical_failure_relabelled'] = False
             row['original_workflow_relabelled_as_success'] = False
+        if original['id'] == FOREST_REQUIREMENT and 'extended_control_contract_review' in row:
+            row['admission_disposition'] = 'satisfied-by-authorized-extended-control-composite'
+            row['reason'] = 'Original largest-forest control censoring and the failed job remain unchanged. All sixteen original windows and all sixteen separately registered matched extended windows are authenticated; every candidate completes all 32768 updates within the original 600-second deadline.'
+            row['historical_failure_relabelled'] = False
+            row['original_workflow_relabelled_as_success'] = False
+            row['prospective_extended_control_protocol'] = FOREST_PROTOCOL
         if original['id'] == 'final-runtime-lfs-publication' and row['status'] != 'passed':
             row['publication_stage_disposition'] = 'not-executed-under-explicit-draft-hold-and-no-production-pointer-change-direction'
             row['original_mandatory_requirement_remains_unfinished'] = True
@@ -331,10 +451,11 @@ def build(repository, source, observed, historical_bytes=None, previous_bytes=No
         },
         'prospective_scientific_authority': deepcopy(AUTHORITY),
         'prospective_performance_authority': deepcopy(PERFORMANCE_AUTHORITY),
+        'prospective_largest_forest_authority': deepcopy(FOREST_AUTHORITY),
         'historical_outcomes_rewritten': False, 'physical_owner_acceptance': False,
         'production_runtime_publication_authorized': False, 'automatic_merge_authorized': False,
         'ready_promotion_authorized': False,
-        'scope': 'All original 45 requirements remain. Fixed-time global-rest science uses the authorised A/B disposition. The advisory predecessor-cost precondition has a separate explicitly registered performance disposition requiring all original populations and actual full-cost measurements; science alone cannot close it. No numeric performance, native deadline, graphical, portable or publication failure is waived.',
+        'scope': 'All original 45 requirements remain. Fixed-time global-rest science uses the authorised A/B disposition. The advisory predecessor-cost precondition requires its separate complete original/full-cost disposition; science alone cannot close it. Original largest-forest control censoring remains failed and can receive a separate authenticated all-worker extended-control composite while every candidate retains 600 seconds. No numeric performance, candidate deadline, graphical, portable or publication failure is waived.',
     }
 
 

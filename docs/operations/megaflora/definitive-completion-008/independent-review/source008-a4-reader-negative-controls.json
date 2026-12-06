@@ -1,0 +1,70 @@
+{
+  "schema": "cybersand.megaflora008.source-archive-negative-controls.v1",
+  "status": "passed",
+  "source_commit": "a4c76d2b780c73363845674ff4fe8f8e96f9f733",
+  "run_id": 47623368733,
+  "artifact_id": 15978067125,
+  "actual_archive_sha256": "87d11ea42cbca9e079101a41e05e88b9595d4129140c6a0085f42fc7aa169f8a",
+  "reader_sha256": "eedbdbd1c90a23be5c840fb99bc09bf1ac34c9df01af8806d7f28a2355570f98",
+  "control_apparatus_sha256": "a44118219ad6301be5c4f96b659e54622b6f6a952296676315f6dacf193affa0",
+  "tests": [
+    {
+      "case": "wrong-source",
+      "fixture_sha256": "4e30f9f789b682e8b98185d6817f04dc657197b46516617885db587a2b1096e5",
+      "returncode": 1,
+      "refusal": "ValueError: botanical source/input identity differs",
+      "pass_receipt_created": false
+    },
+    {
+      "case": "missing-native-process",
+      "fixture_sha256": "799c8a87c58baa8d97a5578a524a1786d96d11ecdaed30ff66ec47e51cf15da1",
+      "returncode": 1,
+      "refusal": "ValueError: botanical native population changed",
+      "pass_receipt_created": false
+    },
+    {
+      "case": "missing-native-log",
+      "fixture_sha256": "db55cea1d10d44488eae13b009e11abad71c9ecd2fa2ff345492323d21c51def",
+      "returncode": 1,
+      "refusal": "KeyError: \"There is no item named 'evidence/botanical-native/run-test_material_convergence_prepared.log' in the archive\"",
+      "pass_receipt_created": false
+    },
+    {
+      "case": "wrong-compiled-source",
+      "fixture_sha256": "e05d23794535115b0932760bdd86e4eb0188df55571e849179c6a7805aed5ad3",
+      "returncode": 1,
+      "refusal": "ValueError: Renaissance input/source identity differs",
+      "pass_receipt_created": false
+    },
+    {
+      "case": "wrong-core-population",
+      "fixture_sha256": "f0ef0bf4966418dec19ecb44358989f91cf6e8d21a8cf42b277d6fc4ae9150de",
+      "returncode": 1,
+      "refusal": "ValueError: full original core population incomplete",
+      "pass_receipt_created": false
+    },
+    {
+      "case": "changed-liquid-byte",
+      "fixture_sha256": "f4ea7c06b17133644a4927d34aa02bc92ca846190853a981ae668d7ace78b42c",
+      "returncode": 1,
+      "refusal": "ValueError: liquid native receipt bytes differ: controlled_native_scope",
+      "pass_receipt_created": false
+    },
+    {
+      "case": "forged-mutation-coverage",
+      "fixture_sha256": "1b22bf7a2ed4fed811e49511dc173da5a98b0e1688ea8b3f04e2b6bd45530f51",
+      "returncode": 1,
+      "refusal": "ValueError: mutation original coverage differs",
+      "pass_receipt_created": false
+    },
+    {
+      "case": "changed-mutation-binary",
+      "fixture_sha256": "b4e82a3ced59f2fa91392e61e5fbe79d7f96b1c7acd8366bfc56519424d3e8fb",
+      "returncode": 1,
+      "refusal": "ValueError: mutation executed binary differs",
+      "pass_receipt_created": false
+    }
+  ],
+  "native_execution_repeated": false,
+  "scope": "Every altered ZIP receives its own declared outer digest so the original interior source/population/byte checks must refuse it."
+}

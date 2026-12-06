@@ -187,9 +187,14 @@
     "status": "incomplete"
   },
   {
-    "evidence": [],
+    "evidence": [
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/delivery-review/r2-windows-living-original-step-failure.json",
+        "sha256": "f91c84165addbce9ac76dec0c1280a7131c5f2ffc241c2eaafb0154cd2b1a30d"
+      }
+    ],
     "id": "living-landscapes-windows-graphical",
-    "reason": "Exact R2 actual execution or independent complete reduction is pending; no queued/running job or prior-source pass is transferred.",
+    "reason": "The exact R2 Windows original graphical qualification step is completed/failure; its actual failed predicate awaits the raw artifact. The later008 functional continuation is running and cannot relabel that failure. A separately configured policy1 compact consumer is also running and remains unselected. No final graphical admission is granted.",
     "status": "incomplete"
   },
   {
@@ -204,18 +209,30 @@
         "run_id": 47629145593,
         "sha256": "ec6ddda3b7ee5ab6ce1c9a0d556ba5e3622680fe0d41f222936e164bacb8c914",
         "url": "https://github.com/techrote/cybersand/actions/runs/47629145593/artifacts/15980266637"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/delivery-review/r2-policy1-compact-byte-custody.json",
+        "sha256": "494de4f69a5c956d82d6a489e9436ebefac373b1edf7cc8330ecb88c1c799f07"
+      },
+      {
+        "artifact_id": 15980574373,
+        "job_id": 146029843249,
+        "run_attempt": 1,
+        "run_id": 47633057522,
+        "sha256": "48bc8bd916ed27b0727e50d270d2775e9c8eb5bce41bbb2bea87d967600856ef",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47633057522/artifacts/15980574373"
       }
     ],
     "executed_source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
     "id": "portable-windows-producer",
     "independent_complete_input_review": true,
-    "reason": "Actual final R2 compact policy0 producer and shipped Verify launcher passed. Independent complete byte review verifies2990 execution/132 native/1378 application inputs,1807 sealed payload files,exact runtime/engine/Rapier and separately materialized LFS objects,MSVC A/B source binding. Consumer remains a separate requirement; policy1 candidate remains unselected pending strict proof/full8 execution.",
+    "reason": "Actual R2 policy0 and separately registered policy1 compact producers and shipped Verify launchers passed. Independent complete byte reviews verify2990 execution/132 native/1378 application inputs,1807 sealed payload files,exact runtime/engine/Rapier/LFS and MSVC A/B binding. All1804 non-apparatus payload files are byte-identical between policies; candidate policy1 stays UNSELECTED pending strict graphical proof and its full8 consumer.",
     "status": "passed"
   },
   {
     "evidence": [],
     "id": "portable-windows-independent-consumer",
-    "reason": "Exact R2 policy0 fresh-extraction consumer146027158401 is executing; separately registered policy1 candidate47633057522 remains unselected pending strict pixels/same-hostABBA/full8 consumer. Earlier023 source Valley deadline failures remain retained.",
+    "reason": "Both exact R2 fresh-extraction consumers are executing:policy0 job146027158401/run47629145593;policy1 job146032332484/run47633057522. Policy1 remains unselected pending strict pixels/same-hostABBA/full8 execution. Earlier023 source Valley deadline failures remain retained.",
     "status": "incomplete"
   }
 ]

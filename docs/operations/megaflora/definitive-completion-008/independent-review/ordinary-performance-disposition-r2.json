@@ -1,0 +1,453 @@
+{
+  "schema": "cybersand.megaflora008.original-ordinary-performance-disposition.v1",
+  "source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+  "status": "passed-for-registered-current-source-populations",
+  "minimum_throughput_retention": 0.95,
+  "maximum_p95_and_p99_ratio": 1.1,
+  "current_original_ordinary": {
+    "review": {
+      "path": "docs/operations/megaflora/definitive-completion-008/independent-review/ordinary008-r2-legacy-independent-review.json",
+      "sha256": "d86cbc6e4de513b79b746a5a7debba23aecc4d8d782a8e18b05b360d17dda787"
+    },
+    "cpu": {
+      "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+      "logical_cpus": 4,
+      "machine": "x86_64",
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39"
+    },
+    "native_processes": 108,
+    "raw_intervals": 156672,
+    "minimum_observed_retention": 0.9979721708371245,
+    "maximum_observed_p99_ratio": 1.000667661302334,
+    "executable_evidence_scope": "Producer source/build/execution receipts and reported executable SHA256; original artifact does not retain executable bytes. The separately required actual AMD cohort retains both executables and full staged sources."
+  },
+  "current_amd": {
+    "review": {
+      "path": "docs/operations/megaflora/definitive-completion-008/independent-review/amd008-r2-independent-review.json",
+      "sha256": "503943d106fc2d1aa99fd16677d2610db43e0d2c78a9e0a8cb927c5bf3723b62"
+    },
+    "cpu": {
+      "affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "cpu_model": "AMD EPYC 7763 64-Core Processor",
+      "logical_cpus": 4,
+      "machine": "x86_64",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39"
+    },
+    "all_four_allocations_accounted": true,
+    "supported_allocations": [
+      1
+    ],
+    "unsupported_allocations": [
+      2,
+      3,
+      4
+    ],
+    "native_ordinary_processes": 108,
+    "ordinary_raw_intervals": 156672,
+    "minimum_observed_retention": 0.9889751735745504,
+    "maximum_observed_p99_ratio": 1.0544409356303075,
+    "original_adverse_512_w4_liquid_population": [
+      {
+        "scene": "active_liquids",
+        "side": 512,
+        "workers": 4,
+        "throughput_retention": 0.9935988953639904,
+        "p99_tail_ratio": 1.006527116383929
+      }
+    ],
+    "mature_native_processes": 16,
+    "mature_raw_ticks": 786432,
+    "original_additional_rest_gate": {
+      "publication_input_sha256": "0ae4c1d8cc5ee1c29aac76f2ffad99cdfd24fd0474a461951c4beb42694bce3b",
+      "original_function_only_executed": true,
+      "runtime_publication_executed": false,
+      "result": {
+        "schema": "cybersand.material-convergence.mature-rest-screen.v1",
+        "source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+        "status": "passed",
+        "minimum_median_retention": 0.95,
+        "required_amd_one_worker_mature_profiles": 1,
+        "eligible_amd_one_worker_mature_profiles": 1,
+        "profiles": [
+          {
+            "case": "botanical-rested-cut-recovery-2048x1024",
+            "workers": 1,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "amd": true,
+            "phase": "rest_nonwrap",
+            "report_sha256": "477b55a176b90df8d073ae132d45e829843116c9f717f21ff89b9f97bbe904f8",
+            "retention": 3.6122169170374137,
+            "control_ticks_per_second": [
+              192220.4906956606,
+              186903.63767703783
+            ],
+            "candidate_ticks_per_second": [
+              509403.5051865364,
+              860075.0849783891
+            ],
+            "status": "passed",
+            "reason": "Additional 95% median ordinary-rest throughput screen"
+          },
+          {
+            "case": "botanical-rested-cut-recovery-2048x1024",
+            "workers": 2,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "amd": true,
+            "phase": "rest_nonwrap",
+            "report_sha256": "477b55a176b90df8d073ae132d45e829843116c9f717f21ff89b9f97bbe904f8",
+            "retention": 4.529794779218395,
+            "control_ticks_per_second": [
+              190655.72245352887,
+              182747.14574910435
+            ],
+            "candidate_ticks_per_second": [
+              856554.3458909924,
+              834884.0170384698
+            ],
+            "status": "passed",
+            "reason": "Additional 95% median ordinary-rest throughput screen"
+          },
+          {
+            "case": "botanical-rested-cut-recovery-2048x1024",
+            "workers": 4,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "amd": true,
+            "phase": "rest_nonwrap",
+            "report_sha256": "477b55a176b90df8d073ae132d45e829843116c9f717f21ff89b9f97bbe904f8",
+            "retention": 3.943387954571667,
+            "control_ticks_per_second": [
+              189995.12663521123,
+              179525.79694976826
+            ],
+            "candidate_ticks_per_second": [
+              667569.0274733411,
+              789595.3315538643
+            ],
+            "status": "passed",
+            "reason": "Additional 95% median ordinary-rest throughput screen"
+          },
+          {
+            "case": "botanical-rested-cut-recovery-2048x1024",
+            "workers": 6,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "amd": true,
+            "phase": "rest_nonwrap",
+            "report_sha256": "477b55a176b90df8d073ae132d45e829843116c9f717f21ff89b9f97bbe904f8",
+            "retention": 3.46235061431846,
+            "control_ticks_per_second": [
+              189460.4089800133,
+              182959.25015853977
+            ],
+            "candidate_ticks_per_second": [
+              628347.5829559835,
+              661099.8526466573
+            ],
+            "status": "passed",
+            "reason": "Additional 95% median ordinary-rest throughput screen"
+          }
+        ],
+        "blocking_profiles": 0,
+        "physical_owner_acceptance": false,
+        "scope": "Additional mission mature-rest screen; original ordinary-material retention is unchanged"
+      }
+    },
+    "original_adverse_7763_four_cpu_configurations_passed": 1,
+    "actual_sources_and_binaries_rehashed": true
+  },
+  "selected_native_diagnostic": {
+    "review": {
+      "path": "docs/operations/megaflora/definitive-completion-008/independent-review/ordinary008-r2-selected-independent-review.json",
+      "sha256": "61146961d580904650a318c625873b4a30609b9b1c6a6a98cc0b5d9600b40d27"
+    },
+    "control_source": "5e8e6b2f80a40c41bad7323a9f3a13754389f167",
+    "same_production_native_bytes_as_final_source": true,
+    "minimum_retention": 0.9782424894395406,
+    "maximum_p99_ratio": 1.050380457819816,
+    "original_legacy_or_amd_requirement_replaced": false
+  },
+  "historical_failures": [
+    {
+      "source_commit": "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b",
+      "run_id": 47004333542,
+      "artifact_id": 15672553848,
+      "archive_sha256": "f5b587879908fd479c8ddd5738770a34a2ff70c008af3ec6b54fb93b24e13105",
+      "cpu": "AMD EPYC 7763",
+      "scene": "active_liquids",
+      "side": 512,
+      "workers": 4,
+      "throughput_retention": 0.9613279256808945,
+      "p99_ratio": 1.1119136211877647,
+      "evidence_scope": "retained original independent raw review and original immutable admission register",
+      "status": "failed",
+      "failure_relabelled": false,
+      "url": "https://github.com/techrote/cybersand/actions/runs/47004333542"
+    },
+    {
+      "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+      "run_id": 47066389080,
+      "artifact_id": 15701189590,
+      "archive_sha256": "10e47639604e2c402538a7dd70ef4e86c394d69d6e758d85842f35fe61828027",
+      "cpu": "AMD EPYC 7763",
+      "scene": "active_liquids",
+      "side": 512,
+      "workers": 4,
+      "throughput_retention": 0.9770993636741896,
+      "p99_ratio": 1.11289273209581,
+      "evidence_scope": "retained source-bound complete raw 003 population and independent review",
+      "status": "failed",
+      "failure_relabelled": false,
+      "url": "https://github.com/techrote/cybersand/actions/runs/47066389080"
+    },
+    {
+      "source_commit": "4c0d9ef37e4f3581e23f52cfd9abf458a3ad31aa",
+      "run_id": 47206857481,
+      "cpu": "AMD EPYC 9V45",
+      "scene": "active_liquids",
+      "side": 512,
+      "workers": 1,
+      "p99_ratio": 1.1949106114307428,
+      "evidence_scope": "Fresh 008 complete independent four-allocation cohort reduction: actual source/executable/build/command/log bytes, all ordinary intervals and all mature ABBA raw ledgers authenticated",
+      "status": "failed",
+      "failure_relabelled": false,
+      "url": "https://github.com/techrote/cybersand/actions/runs/47206857481",
+      "throughput_retention": 0.9759303365117435,
+      "artifact_id": 15776299663,
+      "archive_sha256": "2733a7b42c4660824a0337de767c7b6676f5a35490bfad489b2d90f7e7bdb053",
+      "allocation": 4
+    },
+    {
+      "source_commit": "4c0d9ef37e4f3581e23f52cfd9abf458a3ad31aa",
+      "run_id": 47206857481,
+      "cpu": "AMD EPYC 9V45",
+      "scene": "active_liquids",
+      "side": 1024,
+      "workers": 1,
+      "p99_ratio": 1.5214945958310606,
+      "evidence_scope": "Fresh 008 complete independent four-allocation cohort reduction: actual source/executable/build/command/log bytes, all ordinary intervals and all mature ABBA raw ledgers authenticated",
+      "status": "failed",
+      "failure_relabelled": false,
+      "url": "https://github.com/techrote/cybersand/actions/runs/47206857481",
+      "throughput_retention": 0.9704570841542987,
+      "artifact_id": 15776299663,
+      "archive_sha256": "2733a7b42c4660824a0337de767c7b6676f5a35490bfad489b2d90f7e7bdb053",
+      "allocation": 4
+    },
+    {
+      "source_commit": "3e9a3928802c29be9bbebff4b7866762908ffebb",
+      "run_id": 47217431855,
+      "cpu": "AMD EPYC 9V74",
+      "scene": "active_liquids",
+      "side": 512,
+      "workers": 4,
+      "throughput_retention": 0.9499123083002411,
+      "evidence_scope": "Fresh 008 complete independent four-allocation cohort reduction: actual source/executable/build/command/log bytes, all ordinary intervals and all mature ABBA raw ledgers authenticated",
+      "status": "failed",
+      "failure_relabelled": false,
+      "url": "https://github.com/techrote/cybersand/actions/runs/47217431855",
+      "p99_ratio": 1.0467492788020258,
+      "artifact_id": 15782874792,
+      "archive_sha256": "104ccc2436a6b7f4ab893a0f05785d7a3073cab2b8c966f9392a6b38141ac05a",
+      "allocation": 3
+    },
+    {
+      "source_commit": "382be4d1f4459edb1d66ae48d7010be0e64c6ec6",
+      "run_id": 47229042816,
+      "artifact_id": 15789400924,
+      "archive_sha256": "eb1ed4871d79c5044a38d613db82ebed52aa61a2dd1863de76b6da214d739fd9",
+      "cpu": "AMD EPYC 9V74",
+      "scene": "active_liquids",
+      "side": 2048,
+      "workers": 1,
+      "throughput_retention": 0.9861198230822508,
+      "p99_ratio": 1.1018455296819682,
+      "evidence_scope": "fresh 008 independent reduction of all 108 retained processes and 156672 raw intervals",
+      "status": "failed",
+      "failure_relabelled": false,
+      "url": "https://github.com/techrote/cybersand/actions/runs/47229042816"
+    },
+    {
+      "source_commit": "a4c76d2b780c73363845674ff4fe8f8e96f9f733",
+      "run_id": 47624191452,
+      "artifact_id": 15977139971,
+      "archive_sha256": "a996f35d4bdb6cfdadf4f2222177bac51e22d74bf8915dc5d42f4799c9f06657",
+      "cpu": "AMD EPYC 9V74",
+      "scene": "sparse_rest",
+      "side": 2048,
+      "workers": 4,
+      "throughput_retention": 0.9077442138429695,
+      "p99_ratio": 1.1405135520684737,
+      "evidence_scope": "fresh 008 selected-baseline causal comparison; early-return candidate rejected and reverted",
+      "status": "failed",
+      "failure_relabelled": false,
+      "url": "https://github.com/techrote/cybersand/actions/runs/47624191452"
+    }
+  ],
+  "historical_positive_same_cpu": {
+    "selected_native": "023fd847a904a1e05d549acd3de6c7178445145a",
+    "cpu": "AMD EPYC 7763",
+    "scene": "active_liquids",
+    "side": 512,
+    "workers": 4,
+    "throughput_retention": 0.9858388479018267,
+    "p99_ratio": 1.0068244090826448,
+    "historical_failures_erased": false
+  },
+  "source_identity_evidence": {
+    "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b": {
+      "native/include": "7440dbdc76c3174ce3cdabab9a8f22d09f0fea7c",
+      "native/src": "9d8c0ccbe1ea8c2bd475df2aeac52c14f4b0f207",
+      "native/bench/material_renaissance.cpp": "8abb849729fa6359b2550b468eab233fba3b03f2",
+      "tools/material_renaissance/benchmark.py": "42409230e1eab486b1dcb99230d1d191ffe1816a"
+    },
+    "58186571629d0eba0cd9616b14b04b60921c77a5": {
+      "native/include": "7440dbdc76c3174ce3cdabab9a8f22d09f0fea7c",
+      "native/src": "9d8c0ccbe1ea8c2bd475df2aeac52c14f4b0f207",
+      "native/bench/material_renaissance.cpp": "8abb849729fa6359b2550b468eab233fba3b03f2",
+      "tools/material_renaissance/benchmark.py": "42409230e1eab486b1dcb99230d1d191ffe1816a"
+    },
+    "4c0d9ef37e4f3581e23f52cfd9abf458a3ad31aa": {
+      "native/include": "d6c0d28bfcceec1ad2a049e1ba54b7387e7b802c",
+      "native/src": "f5e847d475469e224fabaf943e49086e178e2c4b",
+      "native/bench/material_renaissance.cpp": "8abb849729fa6359b2550b468eab233fba3b03f2",
+      "tools/material_renaissance/benchmark.py": "42409230e1eab486b1dcb99230d1d191ffe1816a"
+    },
+    "3e9a3928802c29be9bbebff4b7866762908ffebb": {
+      "native/include": "d6c0d28bfcceec1ad2a049e1ba54b7387e7b802c",
+      "native/src": "f5e847d475469e224fabaf943e49086e178e2c4b",
+      "native/bench/material_renaissance.cpp": "8abb849729fa6359b2550b468eab233fba3b03f2",
+      "tools/material_renaissance/benchmark.py": "42409230e1eab486b1dcb99230d1d191ffe1816a"
+    },
+    "382be4d1f4459edb1d66ae48d7010be0e64c6ec6": {
+      "native/include": "d6c0d28bfcceec1ad2a049e1ba54b7387e7b802c",
+      "native/src": "f5e847d475469e224fabaf943e49086e178e2c4b",
+      "native/bench/material_renaissance.cpp": "8abb849729fa6359b2550b468eab233fba3b03f2",
+      "tools/material_renaissance/benchmark.py": "42409230e1eab486b1dcb99230d1d191ffe1816a"
+    },
+    "5e8e6b2f80a40c41bad7323a9f3a13754389f167": {
+      "native/include": "d6c0d28bfcceec1ad2a049e1ba54b7387e7b802c",
+      "native/src": "31811d85ae53669f6b9dc0d0dfb637dd4e07cc78",
+      "native/bench/material_renaissance.cpp": "8abb849729fa6359b2550b468eab233fba3b03f2",
+      "tools/material_renaissance/benchmark.py": "42409230e1eab486b1dcb99230d1d191ffe1816a"
+    },
+    "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11": {
+      "native/include": "d6c0d28bfcceec1ad2a049e1ba54b7387e7b802c",
+      "native/src": "31811d85ae53669f6b9dc0d0dfb637dd4e07cc78",
+      "native/bench/material_renaissance.cpp": "8abb849729fa6359b2550b468eab233fba3b03f2",
+      "tools/material_renaissance/benchmark.py": "42409230e1eab486b1dcb99230d1d191ffe1816a"
+    }
+  },
+  "production_native_changes_to_final": {
+    "6571e79cfa9ff9ef5f3cad9bcda21b7aa28f318b": {
+      "changed_paths": [
+        "native/include/cybersand/megaflora_work_census.hpp",
+        "native/include/cybersand/world.hpp",
+        "native/src/world.cpp",
+        "native/src/world_base_kernels.inc",
+        "native/src/world_megaflora.inc",
+        "native/src/world_pair_reaction.inc",
+        "native/src/world_rule_prelude.inc",
+        "native/src/world_water_rule.inc"
+      ],
+      "patch_sha256": "48ef41836ad0518898d00e869d5fcb8e798fae2d4d00ed294c2c9a0704176e6e",
+      "patch_bytes": 100321,
+      "native_implementation_equal": false
+    },
+    "382be4d1f4459edb1d66ae48d7010be0e64c6ec6": {
+      "changed_paths": [
+        "native/src/world.cpp",
+        "native/src/world_megaflora.inc"
+      ],
+      "patch_sha256": "7e97e997fddfed0421c4a07b395e937403996999163e9f821a66ac6e471e688f",
+      "patch_bytes": 7425,
+      "native_implementation_equal": false
+    },
+    "5e8e6b2f80a40c41bad7323a9f3a13754389f167": {
+      "changed_paths": [],
+      "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_bytes": 0,
+      "native_implementation_equal": true
+    }
+  },
+  "retained_contract_inputs": [
+    {
+      "source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+      "path": "docs/audits/material-renaissance-admission-closure-003/ordinary-material-tail-investigation.md",
+      "git_blob": "c6825a9325e0c49baa28e41a184fc70bf900d1e8",
+      "sha256": "a994fba7605be21373be39a94b5c4de64cad5ce73450cbf1f2ac557bc874c305"
+    },
+    {
+      "source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+      "path": "docs/audits/material-renaissance-performance-closure-004/intake/qualification-apparatus-repair.md",
+      "git_blob": "26cb8d8acee99deb46c24985cf70c26a19bf6db1",
+      "sha256": "bc5f4304956aa5bbd6d4ff68b279aab732265b4ebd520fcb88ed98832370dfdf"
+    },
+    {
+      "source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+      "path": "tools/material_convergence/renewal.py",
+      "git_blob": "23dfb5a2fe9e2464efe6c783cf7093c0b9cf632c",
+      "sha256": "13b8a9362b86bc048742c7af0c0713e85caace25c8a6f593b393019656d5cf68"
+    },
+    {
+      "source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+      "path": "tools/material_convergence/amd_renewal.py",
+      "git_blob": "b4c09078815a270586c44272e93d8b0720d4fd54",
+      "sha256": "f890f72fb2cee3ea145176a944eca1b8dfdd0744434bafad3397b7ca17d1131b"
+    },
+    {
+      "source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+      "path": "tools/material_convergence/publication.py",
+      "git_blob": "a792834c8d1f003d48a8387fb0329b11a4c91b64",
+      "sha256": "0ae4c1d8cc5ee1c29aac76f2ffad99cdfd24fd0474a461951c4beb42694bce3b"
+    }
+  ],
+  "scope_disposition": {
+    "finite_registered_four_allocation_population": true,
+    "all_current_supported_outcomes_required": true,
+    "actual_original_7763_four_cpu_configuration_required": true,
+    "old_q_r_joint_rule": "The original apparatus-repair join requires exact complete native and measurement input equality and retains every supported Q/R failure. Q, R and final #887 share their production native trees. R2 is a distinct measured implementation, so no unchanged-native apparatus-only success is claimed.",
+    "q_r_final887_implementation_failures_relabelled": false,
+    "final_vs_887_accepted_native_changes": [
+      "botanical cache publication elision",
+      "radius-one planned-neighbor read reuse with invalidation on attempted writes"
+    ],
+    "those_changes_proven_causal_fixes_for_ordinary_tail": false,
+    "selected_native_7763_failure_known_in_reviewed_population": false,
+    "universal_amd_performance_claim": false,
+    "unmeasured_cpu_class_failures_assumed_resolved": false,
+    "host_noise_claimed_as_failure_cause": false,
+    "full_biological_and_ordinary_thresholds_changed": false,
+    "qualification_does_not_prove_physical_ryzen5600x_acceptance": true,
+    "final_source_unmeasured_ordinary_tail_cpu_classes": [
+      "AMD EPYC 9V45",
+      "AMD EPYC 9V74"
+    ],
+    "botanical_9v74_presence_is_ordinary_tail_coverage": false
+  },
+  "physical_owner_acceptance": false,
+  "complete_original_q_r_cohorts_independently_reduced": [
+    {
+      "path": "docs/operations/megaflora/definitive-completion-008/independent-review/amd004-q-retained-cohort-review.json",
+      "sha256": "a5e87f7fd89cbfb278ca167fa34079060b929dfd45749dcd764d1e456b1fd5ed",
+      "source_commit": "4c0d9ef37e4f3581e23f52cfd9abf458a3ad31aa",
+      "run_id": 47206857481,
+      "all_four_allocations_accounted": true,
+      "status": "failed",
+      "supported_allocations": 3
+    },
+    {
+      "path": "docs/operations/megaflora/definitive-completion-008/independent-review/amd004-r-retained-cohort-review.json",
+      "sha256": "5fa353fdc3df276370a1fdc3d81858d905f799beb11e3df4893c5707b249bff8",
+      "source_commit": "3e9a3928802c29be9bbebff4b7866762908ffebb",
+      "run_id": 47217431855,
+      "all_four_allocations_accounted": true,
+      "status": "failed",
+      "supported_allocations": 3
+    }
+  ],
+  "q_r_input_equality_policy_relabelled": false
+}

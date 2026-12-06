@@ -69,14 +69,39 @@ wide-forest and isolated windows also retain their complete native ledgers.
 The candidate executable's bytes are absent from the historical cost artifact;
 its original source/build/execution receipt is explicitly scoped as such. The
 predecessor executable bytes and complete inputs are present and authenticated.
-Other matched artifacts retain and authenticate both actual executables.
+The separate selected-baseline diagnostics and extended supplements retain both
+actual executables. Inherited original M2 matched artifacts retain the original
+source/build/execution receipts and executable SHA identities, without their
+actual executable bytes. The additional payload reader directly authenticated
+all 36 selected-diagnostic executables, their 36 identical portable copies and
+every staged native input; these custody scopes are distinct.
 
-The six completed original same-biology M2 families cover all workers 1/2/4/6.
-The original largest-forest family is still running at this snapshot. Separately
-registered extended controls have completed workers 2, 4 and 6; worker 1 is still
-running. Controls retain their registered 3,600-second allowance, while every
-candidate must complete under the original 600-second limit. These supplements
-do not relabel an originally censored observation as complete.
+At the initial retained checkpoint, six original M2 families and extended
+workers 2/4/6 had completed reduction. The
+[complete population checkpoint](independent-review/rejected-a4-final-population-completion.json)
+now independently accounts for all **28 original M2 groups**, all **18
+selected-baseline groups** and all **four extended worker cohorts**. The original
+largest timing job remains FAIL: its Intel 6975P-C controls naturally reach the
+600-second native boundary at workers 1 and 2. Workers 4 and 6 complete. Every
+original candidate completes all 32,768 updates within 600 seconds.
+
+| Workers | Original control outcome | Original candidate native seconds |
+|---|---|---|
+| 1 | Censored at updates 5,818 / 5,779 | 353.488021792 / 355.145686295 |
+| 2 | Censored at updates 16,661 / 16,805 | 192.578483091 / 190.726177584 |
+| 4 | Complete in 551.227270617 / 553.033553584 seconds | 167.289896871 / 168.543289573 |
+| 6 | Complete in 553.992899863 / 553.743073378 seconds | 165.689412157 / 165.014955968 |
+
+The separately registered extended controls all complete. The one-worker AMD
+7763 controls take 1,962.960749204 / 1,912.210286251 seconds and candidates
+566.095235985 / 549.908484434 seconds. Controls retain their 3,600-second allowance;
+all eight supplementary candidates remain within the original 600 seconds.
+The independent forest join rereads **all 32 original and extended raw ledgers**,
+verifies the actual first 600-second boundary of each censored control, and joins
+each complete supplementary ledger to its same-worker original candidate.
+Every complete recipe, census, event stream and final state also agrees across
+worker counts. Host identities and ratios remain separate. No censored runtime
+is imputed and no original failed job is rewritten as successful.
 
 ## Delayed predecessor recovery
 
@@ -155,6 +180,13 @@ contains all complete independent reductions, artifact metadata, raw member
 inventories, and the precise readers used. Its internal inventory and the joined
 review authenticate every member. This derived bundle is not represented as a
 replacement for the unchanged native evidence archives.
+
+The later [completion reduction bundle](independent-review/rejected-a4-population-completion-reductions.zip)
+adds the final original-largest and extended-one-worker receipts, the complete
+32-process forest join, selected-diagnostic payload authentication and exact
+original-cost population check. It preserves the first bundle unchanged. Its
+SHA-256 is `801707416005cc219c60e5c17bd0e8ce26bd4c27205e7dcb7cc8b23d620268ba`
+(192,719 bytes; 17 members including its complete internal inventory).
 
 The monumental/largest/cost readers retain the original scientific checks and
 populations from `cb5faaec`. Their binding table records only the explicit new

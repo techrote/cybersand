@@ -25,3 +25,9 @@ A separately sealed policy1 compact archive must also pass the complete eight-la
 ## Integration boundary
 
 The correction borrows only a test-only observation helper from CUMULATIVE-FOUNDATION-PERFORMANCE-CLOSURE-002. No candidate product shader, palette cache or Main changes from that programme are adopted. Its independent failures and selection remain separate. Final cumulative admission must identify the exact selected launcher/apparatus and archive hash, or retain this candidate as unselected with its actual failed observations.
+
+## Sealed-payload bootstrap renewal
+
+Registration `MEGAFLORA-008-PRESENTATION-ABBA-002` preserves the complete original experiment and deadlines. Both initial proof jobs in run 47633057525 remained in combined dependency setup for over 25 minutes, before any displayed experiment had begun at observation. The equivalent completed main-campaign setup took seven seconds. Running-job partial logs were unavailable, so the underlying stall cause is not asserted and the initial attempt remains uncredited.
+
+The renewed apparatus reuses the already sealed R2 policy0 owner archive, SHA-256 `3f7a25504fcc545983b3d368f7bab7a8ac89074a689f6958edfd4e5785f51796`, from producer artifact 15980266637. Its complete manifest and payload are verified before use. All ten frozen proof inputs were independently compared against that actual archive. Native DLL, engine, Rapier and the application are unchanged; the engine also loads the same shipped VC runtime as the independent portable consumer. Each arm still receives its own private project copy and fresh profile. Original tracked LFS pointers remain untouched throughout immutable source verification. Source and archive verification have separate five-minute setup bounds; no measured graphical watchdog changes. No native or application rebuild is performed. Any eventual outcome of the initial attempt remains separately recorded.

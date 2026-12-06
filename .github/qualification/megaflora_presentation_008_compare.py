@@ -157,12 +157,12 @@ def glow_proof(root, apparatus, project, private, evidence, flags, env):
 
 def main():
     parser = argparse.ArgumentParser()
-    for name in ('checkout', 'apparatus', 'engine', 'output'):
+    for name in ('checkout', 'apparatus', 'engine', 'payload', 'output'):
         parser.add_argument('--' + name, type=Path, required=True)
     parser.add_argument('--mode', choices=('pixels','abba'), required=True)
     args = parser.parse_args()
-    root, apparatus, engine, out = (getattr(args, name).resolve() for name in
-        ('checkout', 'apparatus', 'engine', 'output'))
+    root, apparatus, engine, payload, out = (getattr(args, name).resolve() for name in
+        ('checkout', 'apparatus', 'engine', 'payload', 'output'))
     out.mkdir(parents=True, exist_ok=False)
     request_path = apparatus / '.github/megaflora-008-presentation.json'
     request = json.loads(request_path.read_text())
@@ -174,11 +174,14 @@ def main():
     require(digest(engine) == ENGINE, 'engine payload differs')
     observer = request['lossless_observer']
     require(digest(apparatus / observer['apparatus_path']) == observer['sha256'], 'lossless observer differs')
-    runtime = root / 'godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll'
+    runtime = payload / 'godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll'
     require(digest(runtime) == NATIVE, 'native payload differs')
+    require(digest(payload / 'godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll') == request['sealed_payload']['rapier_sha256'], 'actual Rapier payload differs')
+    require(digest(payload / 'candidate-manifest.json') == request['sealed_payload']['manifest_sha256'], 'sealed package manifest differs')
     for name, expected in request['frozen_inputs_lf_sha256'].items():
         raw = (root / name).read_bytes().replace(b'\r\n', b'\n')
         require(hashlib.sha256(raw).hexdigest() == expected, 'input changed: ' + name)
+        require((payload / name).read_bytes().replace(b'\r\n', b'\n') == raw, 'actual packaged input differs: ' + name)
     report = {'schema': 'cybersand.megaflora008.presentation-abba.v1', 'request': request,
               'request_sha256': digest(request_path), 'source_commit': SOURCE,
               'native_sha256': NATIVE, 'engine_sha256': ENGINE,
@@ -192,7 +195,7 @@ def main():
         private = out / ('private-' + label)
         private.mkdir()
         for name in ('godot', 'examples', 'materials'):
-            shutil.copytree(root / name, private / name, ignore=shutil.ignore_patterns('.godot'))
+            shutil.copytree(payload / name, private / name, ignore=shutil.ignore_patterns('.godot'))
         project = private / 'godot'
         for name in ('megaflora_008_app.gd', 'megaflora_008_witnesses.gd'):
             target = 'test_living_landscapes_008_app.gd' if name.endswith('_app.gd') else name
