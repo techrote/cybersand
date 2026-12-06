@@ -1479,7 +1479,20 @@
           "cpu": "Intel Xeon 6975P-C",
           "artifact": 15991483758
         }
-      ]
+      ],
+      "windows_pixels": {
+        "run": 47661292976,
+        "job": 146119188257,
+        "artifact": 15993375824,
+        "archive_sha256": "ebae35171cc353695af5e52d6bac8a20c560e0770ea15ca770f7b58b529e65bf",
+        "candidate_runtime_sha256": "7987d25893a09c2d1c35cb1353bbc9d3063b92fbb0bf6e22a0347b11fc843f13",
+        "display": "Windows opengl3_angle Microsoft Basic Render Driver",
+        "engine": "Godot 4.7-stable",
+        "pixel_pairs_independently_byte_equal": 19,
+        "lossless_hdr_pairs_independently_byte_equal": 7,
+        "result": "PASS scoped pixel/HDR proof",
+        "deadline_abba": "still outstanding"
+      }
     },
     "native_isolation": "C runtime and 008 default renderer/engine/assets; original Valley full4096 tick ABBA both candidate<=1200 seconds and improved median; original failed 008 policy test retained; not portable admission",
     "ordinary_scope": "Fixed four allocations all retained; exact legacy full registered population plus selected 008 unchanged matrix; diagnostic barrier is nonproduction only",
