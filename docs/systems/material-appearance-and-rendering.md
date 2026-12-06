@@ -4,7 +4,7 @@ document-kind: contract
 canonical-for: [material-visual-projection, palette-program-appearance, render-upload-cost]
 status: Current
 scope: Native RG8 presentation, palette/program LUTs, shader flair, temporal smoothing, glow, and current GPU upload limitation
-last-reviewed: 2026-11-30
+last-reviewed: 2026-12-06
 related-documents: [material-visual-pattern-library.md, ../reference/material-effects-register.md, themed-construction-materials.md, materials-and-rule-kernels.md, ../architecture/rendering-and-gameplay-bridges.md, ../architecture/item-authored-material-programs.md]
 ---
 
@@ -21,6 +21,10 @@ This page owns appearance and cost semantics at the
 The [render bridge](../architecture/rendering-and-gameplay-bridges.md) owns payload
 lifetimes; the [evidence ledger](../reference/validation-evidence.md) distinguishes
 headless checks, browser observations, and absent representative GPU profiling.
+
+## Cumulative foundation presentation candidate
+
+**Experimental / Draft / HOLD:** [performance closure002](../audits/cumulative-foundation-performance-closure-002/README.md) retains full presentation while reusing repeated world-cell colours. Water coverage keeps four half-cell samples and the original final physical-pixel mapping. Raw HDR storage blends once; independent comparisons quantify intermediate half-float rounding. Wide views, custom shaders, capacity refusal and Web retain direct rendering. `CYBERSAND_PALETTE_CACHE=0` is the direct comparison control. Original cumulative, fresh-runtime, portable and physical-owner gates remain separate.
 
 ## Material Renaissance candidate
 

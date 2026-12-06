@@ -8,8 +8,10 @@ on:
       - 'godot/shaders/**'
       - 'godot/scripts/palette_presentation_cache.gd'
       - 'godot/tests/probe_foundation_palette_hotpath.gd'
-      - 'godot/tests/probe_foundation_palette_cache.gd'
+      - 'godot/tests/probe_foundation_palette_prepass.gd'
+      - 'godot/tests/probe_foundation_emission_hotpath.gd'
       - 'tools/ci/probe_foundation_display_split.py'
+      - '.github/foundation-full-002-request.json'
 
 permissions:
   contents: read
@@ -22,7 +24,7 @@ jobs:
   windows-palette:
     name: Pinned Windows ordinary palette comparison
     runs-on: windows-2022
-    timeout-minutes: 50
+    timeout-minutes: 85
     defaults:
       run:
         shell: bash
@@ -51,18 +53,35 @@ jobs:
           curl --fail --location --retry 3 --connect-timeout 60 --max-time 840 \
             --output "$RUNNER_TEMP/godot-windows.zip" \
             https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
-      - name: Smoke then matched original F2 F3 F4 candidate shader draws
+      - name: Smoke then corrected candidate equality against original and F2
         timeout-minutes: 30
         run: |
           python tools/ci/probe_foundation_display_split.py \
             --godot-archive "$RUNNER_TEMP/godot-windows.zip" \
             --expected-source "$GITHUB_SHA" --output build/foundation-palette \
-            --standalone-palette
+            --standalone-palette --candidate-palette
+      - name: Independently compare direct and cached first frames and steady draws
+        timeout-minutes: 15
+        run: |
+          python tools/ci/probe_foundation_display_split.py \
+            --godot-archive "$RUNNER_TEMP/godot-windows.zip" \
+            --expected-source "$GITHUB_SHA" --output build/foundation-cache \
+            --cache-probe
+      - name: Preserve exact emission output and live program behavior
+        timeout-minutes: 15
+        run: |
+          python tools/ci/probe_foundation_display_split.py \
+            --godot-archive "$RUNNER_TEMP/godot-windows.zip" \
+            --expected-source "$GITHUB_SHA" --output build/foundation-emission \
+            --emission-probe
       - name: Retain actual measurements and original failures
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: foundation-palette-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
-          path: build/foundation-palette/
+          path: |
+            build/foundation-palette/
+            build/foundation-cache/
+            build/foundation-emission/
           if-no-files-found: error
           retention-days: 90

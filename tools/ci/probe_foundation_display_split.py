@@ -18,17 +18,25 @@ F3 = "076af7700dfe68e250118196b445bdf61da00e60"
 F4 = "cd72696cf560958e88d12083ad8349548fe56699"
 ROOT = windows.ROOT
 
-def stage_palette_project(output):
-    """Four exact presentation inputs; no extension/native build is involved."""
+def stage_palette_project(output, cache_probe=False, emission_probe=False):
+    """Exact presentation inputs; no extension/native build is involved."""
     staged = output / "standalone-project"
     staged.mkdir()
     source_files = (
         "scripts/material_appearance_lut.gd", "scripts/palette_shader_selector.gd",
-        "shaders/material_palette.gdshader", "tests/probe_foundation_palette_hotpath.gd",
+        "shaders/material_palette.gdshader",
     )
+    source_files += (("scripts/palette_presentation_cache.gd", "tests/probe_foundation_palette_prepass.gd")
+                     if cache_probe else ("tests/probe_foundation_palette_hotpath.gd",))
+    if emission_probe:
+        source_files = ("scripts/material_appearance_lut.gd", "shaders/material_emission.gdshader",
+                        "tests/probe_foundation_emission_hotpath.gd")
     inputs = {}
     for relative in source_files:
         source = ROOT / "godot" / relative
+        original = windows.git(ROOT, "show", "HEAD:godot/" + relative)
+        if source.read_bytes() != original:
+            raise RuntimeError("Palette input differs from frozen source: " + relative)
         target = staged / "godot" / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, target)
@@ -39,12 +47,60 @@ def stage_palette_project(output):
         '[rendering]\nrenderer/rendering_method="gl_compatibility"\n', encoding="utf-8")
     return staged, inputs
 
-def palette_complete(directory, smoke):
+def palette_complete(directory, smoke, candidate_only=False):
     text = (directory / "probe_foundation_palette_hotpath.log").read_text(encoding="utf-8", errors="replace")
     marker = "FOUNDATION_PALETTE_HOTPATH "
     rows = [json.loads(line[len(marker):]) for line in text.splitlines() if line.startswith(marker)]
     return (len(rows) == 1 and rows[0].get("failures") == 0
-            and rows[0].get("smoke_only") is smoke and rows[0].get("rows") == (2 if smoke else 19))
+            and rows[0].get("smoke_only") is smoke and rows[0].get("candidate_only") is candidate_only
+            and rows[0].get("historical_f4_included") is not candidate_only
+            and rows[0].get("rows") == (2 if smoke else (14 if candidate_only else 19)))
+
+def cache_complete(directory, smoke):
+    text = (directory / "probe_foundation_palette_prepass.log").read_text(encoding="utf-8", errors="replace")
+    marker = "FOUNDATION_PALETTE_PREPASS "
+    row_marker = "FOUNDATION_PALETTE_PREPASS_ROW "
+    footers = [json.loads(line[len(marker):]) for line in text.splitlines() if line.startswith(marker)]
+    rows = [json.loads(line[len(row_marker):]) for line in text.splitlines() if line.startswith(row_marker)]
+    expected = 3 if smoke else 18
+    def admissible(row):
+        return (row.get("valid") is True and row.get("max_rgba8_code_delta", 256) <= 1
+                and row.get("max_relative_rgb", 1.0) <= 1.0 / 512.0
+                and row.get("max_alpha", 1.0) <= 1.0 / 1024.0)
+    return (len(footers) == 1 and footers[0].get("failures") == 0
+            and footers[0].get("smoke_only") is smoke and footers[0].get("rows") == expected
+            and len(rows) == expected and len({row.get("name") for row in rows}) == expected
+            and all(admissible(row) and admissible(row.get("first_draw_after_change", {})) for row in rows))
+
+def emission_complete(directory, smoke):
+    text = (directory / "probe_foundation_emission_hotpath.log").read_text(encoding="utf-8", errors="replace")
+    marker, row_marker = "FOUNDATION_EMISSION_HOTPATH ", "FOUNDATION_EMISSION_HOTPATH_ROW "
+    footers = [json.loads(line[len(marker):]) for line in text.splitlines() if line.startswith(marker)]
+    rows = [json.loads(line[len(row_marker):]) for line in text.splitlines() if line.startswith(row_marker)]
+    expected_names = ["quiet_default", "quiet_certificate", "architecture_cold", "catalogue"]
+    interleaved = {"quiet_default", "quiet_certificate", "architecture_cold",
+                   "quiet_live_emission", "quiet_live_zero_colour", "quiet_restored"}
+    if not smoke:
+        expected_names += ["quiet_live_emission", "quiet_live_zero_colour", "quiet_restored"]
+        expected_names += ["single_emitter_" + str(index) for index in range(4)]
+        expected_names += ["live_conditions_" + str(index) for index in range(3)]
+        expected_names += ["full_resolution_footprint", "world_edge_clamping"]
+    if not (len(footers) == 1 and footers[0].get("failures") == 0
+            and footers[0].get("smoke_only") is smoke and footers[0].get("cases") == len(expected_names)
+            and footers[0].get("rows") == len(rows) == (8 if smoke else 44)
+            and {row.get("name") for row in rows} == set(expected_names)):
+        return False
+    for name in expected_names:
+        group = [row for row in rows if row.get("name") == name]
+        order = ["F4", "Candidate", "Candidate", "F4"] if not smoke and name in interleaved else ["F4", "Candidate"]
+        if [row.get("arm") for row in group] != order or len({row.get("sha256") for row in group}) != 1:
+            return False
+        if not all(row.get("sha256") == row.get("first_draw_sha256")
+                   and row.get("natural_drawn_frame_delta", 0) > 0
+                   and len(row.get("natural_frame_intervals_usec", [])) == (3 if smoke else 8)
+                   and len(row.get("draw_sync_usec", [])) == (1 if smoke else 33) for row in group):
+            return False
+    return True
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -54,16 +110,24 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--palette-only", action="store_true", help="Skip both route diagnostic arms")
     parser.add_argument("--standalone-palette", action="store_true", help="Use a four-file presentation project without native runtime; implies --palette-only")
-    parser.add_argument("--smoke-only", action="store_true", help="Only two separately labelled graphical smoke arms; implies --palette-only")
+    parser.add_argument("--smoke-only", action="store_true", help="Only the short graphical smoke population; implies --palette-only")
+    parser.add_argument("--candidate-palette", action="store_true", help="Qualify Foundation/F2/current including live zero-flair edits; historical F4 stays separately adverse")
+    parser.add_argument("--cache-probe", action="store_true", help="Run the independent direct/cache proof in a standalone presentation project, first three smoke rows then all eighteen")
+    parser.add_argument("--emission-probe", action="store_true", help="Run exact frozen-F4/current emission comparisons, first eight smoke rows then all forty-four")
     args = parser.parse_args()
-    if not args.standalone_palette and args.native_candidate is None:
+    if sum((args.cache_probe, args.emission_probe, args.candidate_palette)) > 1:
+        parser.error("--cache-probe, --emission-probe and --candidate-palette are separate diagnostic populations")
+    standalone = args.standalone_palette or args.cache_probe or args.emission_probe
+    if not standalone and args.native_candidate is None:
         parser.error("--native-candidate is required unless --standalone-palette is selected")
-    palette_only = args.palette_only or args.standalone_palette or args.smoke_only
+    palette_only = args.palette_only or standalone or args.smoke_only
     out = args.output.resolve()
     out.mkdir(parents=True, exist_ok=True)
     receipt = out / "diagnostics.json"
     report = {"scope":"Diagnostic only; no full qualification", "palette_only":palette_only,
-              "standalone_palette":args.standalone_palette, "smoke_only":args.smoke_only,
+              "standalone_palette":standalone, "smoke_only":args.smoke_only,
+              "candidate_palette":args.candidate_palette, "cache_probe":args.cache_probe,
+              "emission_probe":args.emission_probe,
               "status":"running","cases":[]}
     previous_runner_root = runner.ROOT
     def save():
@@ -76,20 +140,29 @@ def main():
             if source != args.expected_source: raise RuntimeError("Source mismatch")
             report["source_commit"] = source
             report["source_tree"] = windows.git(ROOT, "rev-parse", "HEAD^{tree}").decode().strip()
-            if not args.standalone_palette:
+            if not standalone:
                 report.update(windows.verify_retained_runtime(ROOT, native_candidate=args.native_candidate.resolve()))
             godot, report["godot_identity"] = windows.prepare_godot(args.godot_archive.resolve())
             before = windows.tested_inputs(ROOT)
             report["frozen_shaders"] = {}
-            for label, rev in (("ORIGINAL", FOUNDATION), ("F2", F2), ("F3", F3), ("F4", F4)):
+            frozen = () if args.cache_probe or args.emission_probe else (("ORIGINAL", FOUNDATION), ("F2", F2), ("F3", F3), ("F4", F4))
+            for label, rev in frozen:
                 path = out / (label.lower() + "-palette.gdshader")
                 path.write_bytes(windows.git(ROOT, "show", rev + ":godot/shaders/material_palette.gdshader"))
                 os.environ["CYBERSAND_FOUNDATION_" + label + "_PALETTE"] = path.as_posix()
                 report["frozen_shaders"][label] = {"source_commit":rev, "sha256":runner.sha256(path)}
-            if args.standalone_palette:
-                runner.ROOT, report["standalone_inputs"] = stage_palette_project(out)
+            if args.emission_probe:
+                path = out / "f4-emission.gdshader"
+                path.write_bytes(windows.git(ROOT, "show", F4 + ":godot/shaders/material_emission.gdshader"))
+                os.environ["CYBERSAND_FOUNDATION_F4_EMISSION"] = path.as_posix()
+                os.environ["CYBERSAND_FOUNDATION_EMISSION_FRAME_OUTPUT"] = (out / "emission-frames").as_posix()
+                os.environ.pop("CYBERSAND_FOUNDATION_CANDIDATE_EMISSION", None)
+                os.environ.pop("CYBERSAND_FOUNDATION_EMISSION_CASE", None)
+                report["frozen_shaders"]["F4_emission"] = {"source_commit":F4, "sha256":runner.sha256(path)}
+            if standalone:
+                runner.ROOT, report["standalone_inputs"] = stage_palette_project(out, args.cache_probe, args.emission_probe)
         os.environ["CYBERSAND_SOURCE_REVISION"] = source
-        if not args.standalone_palette:
+        if not standalone:
             os.environ.update(runner.native_qualification_environment(report["cybersand_runtime"]["sha256"], source))
         os.environ["CYBERSAND_FOUNDATION_TIMING"] = "1"
         os.environ.pop("CYBERSAND_WORKBENCH_EMPTY_EFFECTS", None)
@@ -103,17 +176,32 @@ def main():
         imp = runner.Case("import", ("--editor","--quit"), execution_policy.watchdog_seconds("godot_import_seconds"), 3.0)
         _, bad = execute(imp, out/"import", "preflight")
         if bad: raise RuntimeError("Fresh import failed")
-        micro = runner.Case("probe_foundation_palette_hotpath",
-                            ("--rendering-driver","opengl3_angle","--script","res://tests/probe_foundation_palette_hotpath.gd"),
+        probe_name = "probe_foundation_palette_prepass" if args.cache_probe else "probe_foundation_palette_hotpath"
+        diagnostic = "cache" if args.cache_probe else "palette"
+        if args.emission_probe:
+            probe_name, diagnostic = "probe_foundation_emission_hotpath", "emission"
+        micro = runner.Case(probe_name,
+                            ("--rendering-driver","opengl3_angle","--script","res://tests/" + probe_name + ".gd"),
                             1200, 30.0, True)
-        smoke = replace(micro, timeout=180, flags=(*micro.flags,"--","--foundation-palette-smoke"))
-        _, bad = execute(smoke, out/"palette-smoke", "preflight")
-        if bad or not palette_complete(out/"palette-smoke", True):
-            raise RuntimeError("Palette smoke failed; full diagnostics were not started")
+        user_args = ("--foundation-palette-candidate",) if args.candidate_palette else ()
+        smoke_flag = "--foundation-cache-smoke" if args.cache_probe else "--foundation-palette-smoke"
+        if args.emission_probe:
+            smoke_flag = "--foundation-emission-smoke"
+        smoke = replace(micro, timeout=180, flags=(*micro.flags,"--",*user_args,smoke_flag))
+        if user_args:
+            micro = replace(micro, flags=(*micro.flags,"--",*user_args))
+        def complete(directory, is_smoke):
+            if args.emission_probe:
+                return emission_complete(directory, is_smoke)
+            return (cache_complete(directory, is_smoke) if args.cache_probe else
+                    palette_complete(directory, is_smoke, args.candidate_palette))
+        _, bad = execute(smoke, out/(diagnostic + "-smoke"), "preflight")
+        if bad or not complete(out/(diagnostic + "-smoke"), True):
+            raise RuntimeError(diagnostic + " smoke failed; full diagnostics were not started")
         if not args.smoke_only:
-            _, bad = execute(micro, out/"palette")
-            if bad or not palette_complete(out/"palette", False):
-                raise RuntimeError("Complete palette diagnostic failed")
+            _, bad = execute(micro, out/diagnostic)
+            if bad or not complete(out/diagnostic, False):
+                raise RuntimeError("Complete " + diagnostic + " diagnostic failed")
         if not palette_only:
             cases = windows.select_architecture_cases(runner.discover_cases(), "original")
             by_name = {case.name:case for case in cases}
@@ -135,7 +223,7 @@ def main():
             after = windows.tested_inputs(ROOT)
             report["source_drift"] = sorted(k for k in before.keys() | after.keys() if before.get(k) != after.get(k))
             if report["source_drift"]: raise RuntimeError("Source/runtime drift")
-            if args.standalone_palette:
+            if standalone:
                 report["standalone_source_drift"] = [p for p,h in report["standalone_inputs"].items()
                                                      if runner.sha256(runner.ROOT/"godot"/p) != h]
                 if report["standalone_source_drift"]: raise RuntimeError("Staged palette source drift")

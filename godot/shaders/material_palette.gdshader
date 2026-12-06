@@ -1,5 +1,17 @@
 shader_type canvas_item;
+#ifdef CYBER_PALETTE_CACHE_PASS
+// Store raw linear colour and alpha. The final canvas performs blending once.
+render_mode unshaded, blend_disabled;
+#else
 render_mode unshaded;
+#endif
+
+// Reuse distinct world samples, preserving final screen mapping and effects.
+uniform sampler2D palette_cache_texture : filter_nearest, repeat_disable;
+uniform bool palette_cache_enabled = false;
+uniform vec2 palette_cache_origin_px = vec2(0.0);
+uniform vec2 palette_cache_size_px = vec2(1.0);
+uniform float palette_cache_samples_per_cell = 2.0;
 
 // Rendering has its own view of the world. Panning changes only these uniforms;
 // it does not move or copy the cellular backing store.
@@ -3115,7 +3127,10 @@ vec4 material_colour(
 		if (structured) {
 			extent = region_extent(world_pixel, material_id, neighbours, previous_snapshot);
 		}
-		if (!building && flair != 0 && (!structured || structured_ordinary_flair(material_id, extent))) {
+		// These material families dispatch by ID before the legacy flair switch.
+		// Their zero flair is still a real finish (including mature Megaflora).
+		if (!building && (flair != 0 || local_finish_only)
+				&& (!structured || structured_ordinary_flair(material_id, extent))) {
 			colour = apply_material_flair(colour, material_id, flair, world_pixel, condition);
 		}
 		if (building) {
@@ -3140,6 +3155,11 @@ vec4 material_colour(
 }
 
 void fragment() {
+#ifdef CYBER_PALETTE_CACHE_PASS
+	bool inside_view = true;
+	vec2 continuous_world_pixel = palette_cache_origin_px
+		+ (floor(UV * palette_cache_size_px) + vec2(0.5)) / palette_cache_samples_per_cell;
+#else
 	vec2 view_min = view_rect_uv.xy;
 	vec2 view_max = view_rect_uv.xy + view_rect_uv.zw;
 	bool inside_view = UV.x >= view_min.x && UV.y >= view_min.y
@@ -3162,8 +3182,19 @@ void fragment() {
 			&& all(lessThan(sample_position, content_screen_origin + content_screen_size));
 		continuous_world_pixel = (sample_position - world_zero_screen) * world_units_per_screen_pixel;
 	}
+#endif
 	vec2 world_pixel = floor(continuous_world_pixel);
 	vec2 cell_fraction = fract(continuous_world_pixel);
+#ifndef CYBER_PALETTE_CACHE_PASS
+	vec2 cache_pixel = floor((continuous_world_pixel - palette_cache_origin_px)
+		* palette_cache_samples_per_cell);
+	bool cached = palette_cache_enabled && inside_view
+		&& all(greaterThanEqual(cache_pixel, vec2(0.0)))
+		&& all(lessThan(cache_pixel, palette_cache_size_px));
+	if (cached) {
+		COLOR = texelFetch(palette_cache_texture, ivec2(cache_pixel), 0);
+	} else {
+#endif
 	vec2 world_uv = (world_pixel + vec2(0.5)) / world_size_px;
 	vec2 cell_sample = texture(TEXTURE, world_uv).rg;
 	int stored_material_id = int(floor(cell_sample.r * 255.0 + 0.5));
@@ -3246,4 +3277,7 @@ void fragment() {
 	}
 
 	COLOR = colour;
+#ifndef CYBER_PALETTE_CACHE_PASS
+	}
+#endif
 }

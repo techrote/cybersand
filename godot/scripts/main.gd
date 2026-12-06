@@ -2,6 +2,7 @@ extends Control
 
 const MaterialPublisher = preload("res://scripts/blit_material_publisher.gd")
 const FullImageRingPublisher = preload("res://scripts/full_image_ring_publisher.gd")
+const PalettePresentationCache = preload("res://scripts/palette_presentation_cache.gd")
 const MaterialPublicationDeadline = preload("res://scripts/material_publication_deadline.gd")
 const MaterialPublicationSteps = preload("res://scripts/material_publication_steps.gd")
 const PixelCamera = preload("res://scripts/pixel_camera_transform.gd")
@@ -384,6 +385,9 @@ const MATERIAL_GROUP_FIRST_IDS: Array[int] = [
 @onready var status_label: Label = $Layout/Status
 @onready var course_timing_label: Label = $Layout/CourseTiming
 @onready var world_shader: ShaderMaterial = world_view.material as ShaderMaterial
+var _palette_presentation_cache = PalettePresentationCache.new()
+var _palette_cache_requested := not OS.has_feature("web") \
+	and OS.get_environment("CYBERSAND_PALETTE_CACHE") != "0"
 @onready var test_rigid_body_1: RigidBody2D = $RigidBodies/TestBody1
 @onready var test_rigid_body_2: RigidBody2D = $RigidBodies/TestBody2
 @onready var test_rigid_body_3: RigidBody2D = $RigidBodies/TestBody3
@@ -2267,7 +2271,12 @@ func _ready() -> void:
 			_workbench_submission_refusal = "engine_atomic_admission_unavailable"
 	_material_deadline.configure(_material_deadline_hz)
 	_configure_material_steps()
+	# Each Main owns its presentation bindings and optional render target.
+	world_shader = world_shader.duplicate() as ShaderMaterial
+	world_view.material = world_shader
 	world_shader.shader = CyberPaletteShader.for_current_renderer(world_shader.shader)
+	world_shader.set_shader_parameter("palette_cache_enabled", false)
+	_palette_presentation_cache.initialize(self)
 	# Consume before any early return, so a later unrelated scene cannot inherit
 	# an abandoned recovery. SceneTree retires old Main/_exit_tree before this
 	# fresh scene's _ready starts its worker. The envelope contains copied values.
@@ -2470,6 +2479,7 @@ func _notification(what: int) -> void:
 
 
 func _exit_tree() -> void:
+	_palette_presentation_cache.disable("owner_exit")
 	var mechanical_retirement_pending: bool = false
 	if workbench_mechanics != null:
 		# SceneTree.root is removing Main here. The component owns a sibling
@@ -8565,6 +8575,11 @@ func update_shader_parameters() -> void:
 			"rigid_body_rotation_%d" % body_index,
 			body_transform.get_rotation()
 		)
+	var cache_screen: Transform2D = _world_view_screen_transform()
+	var cache_display := content_rect.size * Vector2(absf(cache_screen.x.x), absf(cache_screen.y.y))
+	_palette_presentation_cache.update(world_shader, texture, Vector2(current_view_size),
+		presentation_camera_origin(), cache_display,
+		_palette_cache_requested and world_view.is_visible_in_tree())
 	if shared_workbench == null and showcase_presentation != null:
 		showcase_presentation.refresh()
 	if shared_workbench == null and blacksite_nine_presentation != null:
