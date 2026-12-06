@@ -14,6 +14,7 @@
 #error Botanical cache diagnostics require the botanical cache to be enabled.
 #endif
 
+#include "cybersand/behaviours.hpp"
 #include "cybersand/material.hpp"
 #include "cybersand/native_work_profile.hpp"
 #include "cybersand/physics_diagnostics.hpp"
@@ -68,6 +69,13 @@ struct WorldConfig {
     // PUBPRES recovery: execution-only, default-off actual-task completion.
     // Does not alter physical laws, task geometry, saves or physical hashes.
     bool pubpres_task_completion_barrier = false;
+    // Experimental configuration has one immutable shared owner. Construction,
+    // prepared replacement and clear retain it; CYPS explicitly refuses it.
+    bool sand_wetting_enabled = false;
+    // Wet state survives disabling; its owner cannot silently become ordinary CYPS.
+    bool absorption_state_owned = false;
+    std::uint8_t absorption_mechanisms = 0U;
+    std::shared_ptr<const std::vector<BehaviourProfile>> behaviour_profiles;
     std::size_t active_core_capacity = 4'096;
     std::size_t active_chunk_capacity = 4'096;
     std::size_t maximum_chunk_count = 4'096;
@@ -409,6 +417,18 @@ public:
     }
     void set_liquid_surface_adhesion_enabled(bool enabled) noexcept;
     [[nodiscard]] bool liquid_surface_adhesion_enabled() const noexcept;
+    // Wet Sand (opt-in, default off; 2026-12-05). Sand touching Water becomes
+    // soaked (state_a 255): it falls on alternate ticks (sinks slowly through
+    // liquid) and, while wet, slides sideways only 1 time in 16 (holds steep
+    // banks). Away from Water it dries in steps while its chunk is awake.
+    // Solver-agnostic: it reads neighbouring cells, whichever law moves Water.
+    bool set_sand_wetting_enabled(bool enabled) noexcept;
+    [[nodiscard]] bool sand_wetting_enabled() const noexcept;
+    // Optional absorption mechanisms (AbsorptionMechanism bits in
+    // cybersand/absorption.hpp); default none. They act only while
+    // absorption itself (set_sand_wetting_enabled) is on.
+    bool set_absorption_mechanisms(std::uint8_t mechanisms) noexcept;
+    [[nodiscard]] std::uint8_t absorption_mechanisms() const noexcept;
 
     // M4 opt-in value-only composition. Both sources supply a complete, strictly
     // increasing row-major list; the two body-ID namespaces must not overlap.
@@ -436,6 +456,19 @@ public:
     // composition receipt. Does not borrow the mask or its scratch storage.
     [[nodiscard]] bool transient_composition_current(
         const TransientCompositionReceipt& receipt) const noexcept;
+
+    // Composable behaviour primitives (cybersand/behaviours.hpp). Replaces the
+    // whole profile set; none by default. A profiled material runs its
+    // primitives instead of its rule kernel. Every ownership, bounds, Water,
+    // threading and occupied-state refusal is atomic; see the canonical
+    // material-behaviour-primitives contract for supported combinations.
+    bool set_behaviour_profiles(const BehaviourProfile* profiles, std::size_t count) noexcept;
+    [[nodiscard]] std::size_t behaviour_profile_count() const noexcept;
+    [[nodiscard]] bool has_material_primitives() const noexcept {
+        return config_.absorption_state_owned || sand_wetting_enabled_ ||
+            absorption_mechanisms_ != 0U || behaviour_profile_count_ != 0U;
+    }
+    [[nodiscard]] std::uint8_t render_visual_state(Material material, std::uint16_t a, std::uint8_t b) const noexcept;
 
     // Dynamic rigid bodies are represented by a transient collision field,
     // separate from authoritative material storage. The field is immutable
@@ -638,7 +671,8 @@ public:
     static constexpr std::uint32_t kPhysicalStateHashVersion = 2;
     // BW-001 ballistic Worlds report and emit version4 (IN or not).
     [[nodiscard]] std::uint32_t physical_state_hash_version() const noexcept {
-        return material_audition_changes_behavior() ? 7U
+        return has_material_primitives() ? 8U
+             : material_audition_changes_behavior() ? 7U
              : config_.wave_flow.enabled ? 6U
              : config_.pressure_gas_compartment_capacity == PressureFlowParameters::kAdmittedCompartmentCapacity ? 5U
              : config_.ballistic_water.enabled || inertial_parameters_.signed_vertical ? 4U
@@ -666,7 +700,7 @@ public:
     static constexpr std::uint32_t kPhysicalStateFormatVersion = 2;
     [[nodiscard]] std::uint32_t physical_state_format_version() const noexcept {
         // Zero explicitly means that exact physical continuation is unsupported.
-        return material_audition_changes_behavior() || config_.wave_flow.enabled ? 0U
+        return has_material_primitives() || material_audition_changes_behavior() || config_.wave_flow.enabled ? 0U
              : config_.pressure_gas_compartment_capacity == PressureFlowParameters::kAdmittedCompartmentCapacity ? 5U
              : config_.ballistic_water.enabled || inertial_parameters_.signed_vertical ? 4U
              : inertial_enabled_ ? 3U : 2U;
@@ -872,7 +906,18 @@ private:
     std::optional<CoreRange> selected_core_region_;
     std::optional<CoreRange> applied_core_region_;
     bool liquid_surface_adhesion_enabled_ = true;
+    bool sand_wetting_enabled_ = false;
+    std::uint8_t absorption_mechanisms_ = 0U;
     std::uint64_t tick_index_ = 0;
+    // Heap-owned (allocated by set_behaviour_profiles, never during a tick):
+    // inline storage pushed World past its 64 KiB stack-footprint budget.
+    std::shared_ptr<const std::vector<BehaviourProfile>> behaviour_profiles_;
+    std::size_t behaviour_profile_count_ = 0;
+    std::array<std::uint8_t, 256> behaviour_slots_ = [] {
+        std::array<std::uint8_t, 256> slots{};
+        slots.fill(kNoBehaviour);
+        return slots;
+    }();
     std::uint64_t completed_tick_index_ = 0;
     std::uint8_t update_epoch_ = 0;
     bool tick_in_progress_ = false;
@@ -996,6 +1041,12 @@ private:
     [[nodiscard]] bool update_base_rule_kernel(RuleKernel kernel, Material source_material,
                                                std::int64_t x, std::int64_t y,
                                                JobEffects* effects, const KernelReadCursor& cursor);
+    void invalidate_material_configuration() noexcept;
+    [[nodiscard]] std::uint16_t behaviour_initial_a(Material material) const noexcept;
+    [[nodiscard]] std::uint8_t behaviour_initial_b(Material material) const noexcept;
+    [[nodiscard]] bool update_behaviours(const BehaviourProfile& profile, Material material,
+                                         std::int64_t x, std::int64_t y, JobEffects* effects,
+                                         const KernelReadCursor& cursor);
     [[nodiscard]] bool update_rule_kernel(RuleKernel kernel, Material source_material,
                                           std::int64_t x, std::int64_t y,
                                           JobEffects* effects, const KernelReadCursor& cursor

@@ -2266,6 +2266,14 @@ std::uint64_t World::physical_state_hash_impl(Sink hash, std::optional<LiquidSta
     }
     for (const char c : std::string_view{"cybersand-physical-state"}) hash_byte(hash, static_cast<std::uint8_t>(c));
     hash_integer(hash, physical_state_hash_version());
+    if (has_material_primitives()) {
+        hash_integer(hash, static_cast<std::uint8_t>(sand_wetting_enabled_));
+        hash_integer(hash, static_cast<std::uint8_t>(config_.absorption_state_owned));
+        hash_integer(hash, absorption_mechanisms_);
+        hash_integer(hash, static_cast<std::uint64_t>(behaviour_profile_count_));
+        if (behaviour_profiles_) for (const auto& p : *behaviour_profiles_)
+            hash_integer(hash, behaviour_profile_fingerprint(p));
+    }
     // Version7 adds only effective nondefault material values. Profile names,
     // UI revision numbers and World tokens are not physical simulation state.
     if (material_audition_changes_behavior()) {
@@ -2610,6 +2618,8 @@ void refuse_state(const char* detail) {
 }  // namespace
 
 std::vector<std::uint8_t> World::save_physical_state() const {
+    if (has_material_primitives())
+        throw std::logic_error("experimental material configuration has no admitted CYPS continuation");
     if (material_audition_changes_behavior())
         throw std::logic_error("scene-local material audition profile is not supported by physical-state save; export the named profile separately");
     // wave_flow_v1 retained flux has no registered CYPS section: refuse rather
@@ -2819,6 +2829,9 @@ std::vector<std::uint8_t> World::save_physical_state() const {
 }
 
 std::unique_ptr<World> World::restore_physical_state(const WorldConfig& execution, std::span<const std::uint8_t> bytes) {
+    if (execution.sand_wetting_enabled || execution.absorption_state_owned || execution.absorption_mechanisms != 0U ||
+        (execution.behaviour_profiles && !execution.behaviour_profiles->empty()))
+        throw std::invalid_argument("CYPS cannot reinterpret an ordinary save under experimental material profiles");
     if (execution.wave_flow.enabled)
         throw std::invalid_argument("wave_flow_v1 physical-state restore is not admitted");
     if (bytes.size() < 8U + 32U) refuse_state("payload is too short");
