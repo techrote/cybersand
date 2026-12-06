@@ -972,19 +972,15 @@ jobs:
             --native-build build/rapier-production-app/candidates/native/native-candidate.json \
             --native-custody build/rapier-production-app/candidates/native/native-input-custody.json \
             --parent-budget build/readiness-parent-budget.json --output build/portfolio-readiness
-      - name: Preserve every original portfolio and readiness outcome
+      - name: Export authenticated public evidence and preserve original failures
+        if: always()
+        run: python tools/portfolio_convergence/export_evidence.py --build-root build --output build/portfolio-public --expected-source "$GITHUB_SHA"
+      - name: Preserve every original public portfolio and readiness outcome
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: portfolio-linux-${{ github.run_id }}-${{ github.run_attempt }}
-          path: |
-            build/portfolio-controls/
-            build/portfolio-readiness/
-            build/portfolio-parent-budget*
-            build/readiness-parent-budget*
-            build/rapier-production-app/engine.json
-            build/rapier-production-app/current-selection.json
-            build/rapier-production-app/lfs/
+          path: build/portfolio-public/
           if-no-files-found: error
           retention-days: 90
 
@@ -1123,18 +1119,14 @@ jobs:
             --native-build build/rapier-production-app/candidates/native/native-candidate.json \
             --native-custody build/rapier-production-app/candidates/native/native-input-custody.json \
             --parent-budget build/readiness-parent-budget.json --output build/portfolio-readiness
-      - name: Preserve every original portfolio and readiness outcome
+      - name: Export authenticated public evidence and preserve original failures
+        if: always()
+        run: python tools/portfolio_convergence/export_evidence.py --build-root build --output build/portfolio-public --expected-source "$GITHUB_SHA"
+      - name: Preserve every original public portfolio and readiness outcome
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: portfolio-windows-${{ github.run_id }}-${{ github.run_attempt }}
-          path: |
-            build/portfolio-controls/
-            build/portfolio-readiness/
-            build/portfolio-parent-budget*
-            build/readiness-parent-budget*
-            build/rapier-production-app/engine.json
-            build/rapier-production-app/current-selection.json
-            build/rapier-production-app/lfs/
+          path: build/portfolio-public/
           if-no-files-found: error
           retention-days: 90

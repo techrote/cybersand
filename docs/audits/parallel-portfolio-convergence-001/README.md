@@ -166,6 +166,48 @@ represent the prepared fixture's per-frame assertions; its additive phase/frame
 receipt preserves all assertions and enables exact bounded coverage accounting.
 The failed observations retain their original status.
 
+The subsequent published candidate `8b5208e7840aa5c48768f02f142a641e41702d8d`,
+tree `78d36e76460cf0e3146dec186c9f19cef167b36e`, passed all **15 strict focused
+readers** in the local development campaign, with natural exits and unchanged
+source/runtime inventories. Art passed 285 checks with seven frames; prepared
+admission passed 227 checks: 163 fixed, eleven native and 53 bounded readiness
+samples. Its hosted Linux portfolio step also passed all fifteen; the separate
+original readiness job failed and is not included in that success claim.
+
+Additional displayed Linux controls at that same published source executed the
+full ordinary 16,384-turn list (**312 checks**, 55.045 seconds), sparse-polygon
+native authoring (**151 checks**, 40.769 seconds, first visible progress at
+120 milliseconds), and the complete 31-case network registry (**569 checks**,
+74.040 seconds). Every process exited naturally with no failing assertions.
+These are development observations with the declared local compiler drift, not
+new Windows qualification. Historical differently sized paged-list and network
+registries, earlier Windows failures and their original deadlines remain
+separate obligations. The full network receipt records an outer-wrapper flush
+hash discrepancy; all twelve child-owned sealed files matched, and the final
+wrapper log is authenticated separately without editing its earlier hash.
+
+The first hosted run at `e0534a6b5330fb97b4b02368ba8b062c677de4a1` demonstrated
+three early Engine Lab successor captures: 9.365318, 9.303536 and 9.353859 seconds,
+below the existing 9.75-second acceptance floor for a ten-second request.
+Readiness had been accepted and cancelled timer deliveries were zero. Charging
+frame delta before admission is a hypothesis; the demonstrated defect is early
+completion. The corrective monotonic deadline begins at the actual first sample
+and retains request ownership and cancellation guards. It neither extends the
+original readiness watchdog nor changes the capture interval or assertion.
+At integrated local source `61653097a1ad7c312f3a7538b012ff4a1a4443fc`, the actual
+native fixture passed all 44 assertions with captures of 10.145842 and 10.038738
+seconds, zero cancelled deliveries and natural exit. The copied host fixture
+retains all 40 assertions and adds eight deadline controls, all passing. Fresh
+hosted repetitions remain required; the three earlier failures are retained.
+
+The finite public-evidence exporter passed eighteen focused controls, including
+the exact nested Rapier receipt and fresh native-source binding. Its real
+hosted-wrapper control authenticated SHA-256
+`6ae52d16f7f5227263fc187a7768673db9914ca18f3d023fb95306577d91474b` and preserved
+121 original files byte for byte, including six declared Engine Lab reports with
+their original `ok: false`. It excluded 489 other profile files. Export success
+does not change either failed campaign outcome or grant qualification.
+
 Two earlier worker runs failed because the fixture assumed an affected profile
 material existed in the demo. Native correctly accepted the empty-population
 change. The correction paints Stone through the real owner queue before testing

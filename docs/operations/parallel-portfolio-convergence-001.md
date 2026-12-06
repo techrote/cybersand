@@ -108,6 +108,19 @@ Displayed Art requires 285 checks and all seven ordered capture receipts. The or
 three session and three paint repetitions plus the 26-assertion lifecycle.
 Linux displayed runs use isolated 1920×1080 X11; software rendering is declared.
 
+The two added portfolio jobs export only the finite public evidence set through
+`tools/portfolio_convergence/export_evidence.py`. Raw outcomes remain unchanged,
+including failures. Generated profiles, settings, caches and keystores are
+excluded. An Engine Lab report inside a profile is retained only when the
+source-bound native result and phase context declare its exact path, owner,
+schema and SHA-256. An unknown nonprofile path refuses export while preserving
+known public evidence; a tested-source mismatch refuses attribution. Export
+success grants no application qualification. Original full-consumer jobs retain
+their separate evidence contracts. Windows acquisition ACL/Defender diagnostics
+are deliberately outside this public set: if produced, the exporter refuses that
+unknown file while retaining named acquisition logs and receipts. The failure
+remains a failure; private host diagnostics are not published to make it reviewable.
+
 The approved workflow builds native runtimes at the actual commit and seals
 complete input custody. Existing evaluator, independent archive, extracted
 registry and cold-portable consumers retain their original prerequisites.
