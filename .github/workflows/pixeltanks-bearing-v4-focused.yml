@@ -29,9 +29,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git diff --exit-code "$QUALIFIED_V4_SHA" "$${{ github.sha }}" -- native godot/native_extension godot/tests/pixeltanks/test_pressure_support_product_proofs.gd godot/tests/pixeltanks/test_pressure_support_shared_ground_diagnostic.gd
+          git diff --exit-code "$QUALIFIED_V4_SHA" "$GITHUB_SHA" -- native godot/native_extension godot/tests/pixeltanks/test_pressure_support_product_proofs.gd godot/tests/pixeltanks/test_pressure_support_shared_ground_diagnostic.gd
           mkdir -p evidence
-          echo "$${{ github.sha }}" > evidence/diagnostic-source.txt
+          echo "$GITHUB_SHA" > evidence/diagnostic-source.txt
           echo "$QUALIFIED_V4_SHA" > evidence/compiled-source.txt
       - name: Materialize exactly pinned Rapier physics backend
         shell: bash
@@ -51,7 +51,7 @@ jobs:
           set -euo pipefail
           python3 - <<'PY'
           import hashlib,json,os,pathlib,shutil
-          root=pathlib.Path(os.environ["${{ runner.temp }}"])/"v4-runtime"
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])/"v4-runtime"
           manifest=json.loads((root/"actor-candidate.json").read_text())
           assert manifest["source_commit"] == os.environ["QUALIFIED_V4_SHA"], "not exact frozen V4 source"
           binary=root/"libcybersand_native.linux.x86_64.so"
@@ -63,18 +63,18 @@ jobs:
           pathlib.Path("evidence/runtime-sha256.txt").write_text(manifest["sha256"]+"\n")
           print("PINNED_V4_SOURCE",manifest["source_commit"],"BINARY_SHA",manifest["sha256"],"BYTES",len(b))
           PY
-          mkdir -p "$${{ runner.temp }}/godot"
-          curl -fL --retry 3 -o "$${{ runner.temp }}/godot.zip" 'https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip'
-          echo "$GODOT_SHA256  $${{ runner.temp }}/godot.zip" | sha256sum --check --strict
-          unzip -q "$${{ runner.temp }}/godot.zip" -d "$${{ runner.temp }}/godot"
-          chmod +x "$${{ runner.temp }}/godot/Godot_v4.7-stable_linux.x86_64"
+          mkdir -p "$RUNNER_TEMP/godot"
+          curl -fL --retry 3 -o "$RUNNER_TEMP/godot.zip" 'https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip'
+          echo "$GODOT_SHA256  $RUNNER_TEMP/godot.zip" | sha256sum --check --strict
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
+          chmod +x "$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64"
       - name: Reproduce parked heavy and following heavy actual-engine physics
         shell: bash
         run: |
           set -euo pipefail
-          export MECHANOGENESIS_SOURCE_SHA="causal-current-$${{ github.sha }}-source-$QUALIFIED_V4_SHA"
+          export MECHANOGENESIS_SOURCE_SHA="causal-current-$GITHUB_SHA-source-$QUALIFIED_V4_SHA"
           export GODOT_SILENCE_ROOT_WARNING=1
-          timeout 900 "$${{ runner.temp }}/godot/Godot_v4.7-stable_linux.x86_64" --headless --path godot --script res://tests/pixeltanks/test_pressure_support_shared_ground_diagnostic.gd > evidence/shared-ground-v4.log 2>&1
+          timeout 900 "$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64" --headless --path godot --script res://tests/pixeltanks/test_pressure_support_shared_ground_diagnostic.gd > evidence/shared-ground-v4.log 2>&1
           grep '^PRESSURE_SUPPORT_SHARED_GROUND_DIAGNOSTIC ' evidence/shared-ground-v4.log | cut -c 1-20000
           if grep -E 'SCRIPT ERROR:|^ERROR:' evidence/shared-ground-v4.log; then exit 1; fi
       - name: Retain complete geometry and mechanical failures
