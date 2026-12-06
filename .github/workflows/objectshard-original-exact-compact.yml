@@ -5,6 +5,7 @@ on:
     paths:
       - 'native/include/cybersand/object_shard*.hpp'
       - 'native/src/object_shard*.cpp'
+      - 'native/src/object_shard*.inc'
       - 'godot/native_extension/cyber_native_cell_world.*'
       - 'godot/tests/test_object_shard_original_exact_compact.gd'
       - 'tools/objectshard_m5/synthesis_qualification/original_initial_compact_engine.py'
