@@ -25,6 +25,31 @@ Outcome Registry::credit_microfragment(const MicrofragmentInstallation& installa
     return Outcome::Accepted;
 }
 
+Outcome Registry::credit_original_compact(const MicrofragmentInstallation& installation) noexcept {
+    auto& hold=fragment_hold_;
+    if (hold.stage!=FragmentHoldStage::Reserved || hold.reservation!=installation.reservation ||
+        hold.reservation.destination!=FragmentDestination::Microfragment ||
+        hold.reservation.captured_tick!=0 || installation.observation.completed_tick!=0 ||
+        installation.observation.physics_step!=0 || hold.committed_atoms || hold.world_credited_atoms)
+        return Outcome::Stale;
+    const auto valid=validate_fragment_capture(hold.capture,0);
+    if (valid!=Outcome::Accepted) return valid;
+    auto* source=find(hold.capture.source);
+    if (!source || source->counts_.total()!=hold.capture.atoms.size() ||
+        source->counts_.structural!=hold.capture.atoms.size()) return Outcome::Invalid;
+    // The installed resource and native occupancy have already been validated.
+    // All remaining operations are noexcept. The detached whole-source
+    // retirement and compact credit share this exclusive owner frontier.
+    hold.committed_atoms=static_cast<std::uint32_t>(hold.capture.atoms.size());
+    hold.stage=FragmentHoldStage::Complete;
+    const auto credited=credit_microfragment(installation);
+    if (credited!=Outcome::Accepted) {
+        hold.stage=FragmentHoldStage::Reserved;hold.committed_atoms=0;return credited;
+    }
+    source->clear_inventory();source->phase_=Phase::Retired;
+    return Outcome::Accepted;
+}
+
 Outcome Coordinator::microfragment_domain() const {
     if (!attached_ || !world_) return Outcome::Unsupported;
     if (world_->has_failed() || world_->is_tick_in_progress() ||

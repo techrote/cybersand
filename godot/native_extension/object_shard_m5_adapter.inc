@@ -302,6 +302,47 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
     #include "object_shard_m5_micro_retirement.inc"
     #include "object_shard_m5_micro_split.inc"
     auto* node=Object::cast_to<RigidBody2D>(source_body);
+    if(operation=="original_debris_prepare"){
+        if(!diagnostic_fixture_||proof.tick!=0||mechanical_.physics_step!=0||object_shard_m5_||
+            proof.active_count||proof.copied_count||proof.promotion_pending||proof.paused||
+            !c.config().original_initial) return refuse("original_debris_fresh_fixture_required");
+        const auto& f=*c.config().original_initial;
+        // R5 debris is grid-centred, translational q256 motion. Never silently
+        // discard original rotation or spin. Preserve existing gravity.
+        if(f.angle!=0.0||f.omega!=0.0)return refuse("original_debris_rotation_unrepresentable");
+        m5_debris::Velocity v{};
+        if(!m5_debris::inherited_velocity(0,0,0,0,f.vx,f.vy,0,v))
+            return refuse("original_debris_velocity_domain");
+        std::vector<m5_debris::world_v2::Adoption> requests;requests.reserve(f.indices.size());
+        const auto w=c.config().world_bounds.width;
+        for(auto at:f.indices){
+            const int x=static_cast<int>(at%w),y=static_cast<int>(at/w);
+            const auto actual=c.inspect_world(x,y);
+            if(actual!=os::Payload{f.material,0,0,200}||world_->transient_obstacle_at(x,y))
+                return refuse("original_debris_actual_payload_or_occupancy");
+            const auto witness=world_->stored_mutation_witness(x,y);
+            if(!witness.available())return refuse("original_debris_witness_unavailable");
+            requests.push_back({{x,y},{actual.state_a,actual.temperature,
+                static_cast<std::uint8_t>(actual.material),actual.state_b},v,witness});
+        }
+        auto staged=std::make_unique<ObjectShardM5State>();
+        staged->debris=std::make_unique<m5_debris::world_v2::Lane>(*world_,proof.session,
+            extent_.x,extent_.y,ObjectShardM5State::debris_capacity,m5_debris::world_v2::Contact::finite);
+        const auto admitted=staged->debris->adopt_material_batch(world_->material_audition_world_id(),0,requests);
+        if(admitted!=m5_debris::Admission::accepted)return refuse("original_debris_adoption_refused");
+        // No Registry transfer occurred: the World already owns every atom.
+        // The motion lease does not own inventory or fabricate a schedule.
+        staged->phase=Phase::Complete;staged->dynamic=true;
+        staged->reservation.world_incarnation=proof.world_incarnation;
+        staged->owner_generation=generation;staged->native_generation=liquid_policy_session_generation_;
+        staged->motion_admitted=static_cast<std::uint32_t>(requests.size());
+        object_shard_m5_=std::move(staged);
+        auto d=object_shard_m5_status();d["ok"]=true;d["accepted"]=true;
+        d["initial_velocity_q"]=values({double(v.x),double(v.y)});
+        d["gravity_q_per_interval"]=m5_debris::gravity;d["q_scale"]=m5_debris::Q;
+        d["owns_material"]=false;d["scope"]="original authored World, separate R5 q256 law; no rigid schedule or angular equivalence";
+        return d;
+    }
     if(operation=="original_compact_prepare"){
         if(!diagnostic_fixture_||proof.tick!=0||mechanical_.physics_step!=0||object_shard_m5_)
             return refuse("original_compact_fresh_fixture_required");
