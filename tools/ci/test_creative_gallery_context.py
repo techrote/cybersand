@@ -36,7 +36,8 @@ class GalleryControls(unittest.TestCase):
         self.folder = tempfile.TemporaryDirectory()
         self.addCleanup(self.folder.cleanup)
         self.output = Path(self.folder.name)
-        original = runner.Case(subject.SCRIPT, ("--script", "res://tests/" + subject.SCRIPT + ".gd"), 1200, 7.0)
+        original = runner.Case(subject.SCRIPT, ("--script", "res://tests/" + subject.SCRIPT + ".gd"),
+                               subject.LINUX_TIMEOUT_SECONDS, 7.0)
         self.cases = subject.expand_cases([original])
         self.contexts = subject.prepare_contexts(self.cases, self.output)
         self.module = subject.contracts(ROOT)
@@ -90,7 +91,7 @@ class GalleryControls(unittest.TestCase):
         self.assertEqual(tuple(case.name for case in self.cases), (subject.AUTHOR, subject.REOPEN))
         for case in self.cases:
             self.assertTrue(case.requires_display)
-            self.assertEqual((case.timeout, case.weight), (1200, 7.0))
+            self.assertEqual((case.timeout, case.weight), (780, 7.0))
             self.assertNotIn("--workbench", case.flags)
             for platform in ("linux", "win32"):
                 # C's integration controls own actual registry membership.
@@ -102,6 +103,9 @@ class GalleryControls(unittest.TestCase):
                 self.assertNotIn("--headless", command)
                 self.assertIn("gl_compatibility", command)
                 self.assertIn("opengl3_angle" if platform == "win32" else "x11", command)
+        windows_case = runner.Case(subject.SCRIPT, self.cases[0].flags,
+                                   subject.WINDOWS_TIMEOUT_SECONDS, 7.0)
+        self.assertEqual([case.timeout for case in subject.expand_cases([windows_case])], [600, 600])
         other = runner.Case("unchanged", ("--script", "res://tests/unchanged.gd"), 50, 3)
         self.assertIs(subject.expand_cases([other])[0], other)
 

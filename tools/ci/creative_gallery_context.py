@@ -20,6 +20,10 @@ SCRIPTS = {"gallery": SCRIPT}
 AUTHOR, REOPEN = SCRIPT + "_author", SCRIPT + "_reopen"
 ROUTES = {AUTHOR: "author", REOPEN: "reopen"}
 GRAPHICAL_CASES = frozenset(ROUTES)
+# The broad discovery layer selects the intended target platform explicitly;
+# Windows shard planning may itself run on a Linux host.
+LINUX_TIMEOUT_SECONDS = 780
+WINDOWS_TIMEOUT_SECONDS = 600
 PAIRS = ((AUTHOR, REOPEN),)
 DEPENDENCIES = {REOPEN: (AUTHOR,)}
 APPLICATION = "Cyber Sand Reference Sandbox"
