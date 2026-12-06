@@ -236,7 +236,7 @@ zero failures, fixed 163 + native 11 + terrain 28**, with all 15 phases. That
 20.10-second natural exit used the authenticated P5 development native baseline
 and recorded fixture delta; it is fixture/reader development evidence, not
 qualification of the final union. Raw supplemental results are retained in
-`qualification/ci/prepared-reader-correction-001/`; earlier failures remain in
+`qualification/ci/prepared-reader-correction-002/` (the earlier `001` evidence is retained); earlier failures remain in
 the parent evidence packet. Fresh exact-source joined execution is still due.
 
 ## Reproduction and outstanding qualification
