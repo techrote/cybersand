@@ -1,0 +1,30 @@
+diff --git a/src/dynamics/joint/impulse_joint/impulse_joint_set.rs b/src/dynamics/joint/impulse_joint/impulse_joint_set.rs
+--- a/src/dynamics/joint/impulse_joint/impulse_joint_set.rs
++++ b/src/dynamics/joint/impulse_joint/impulse_joint_set.rs
+@@ -102,6 +102,11 @@
+         })
+     }
+ 
++    /// True if a serialized capture would omit pending island connectivity events.
++    pub fn has_pending_island_events(&self) -> bool {
++        !self.island_events.is_empty()
++    }
++
+     /// Returns how many joints are currently in this collection.
+     pub fn len(&self) -> usize {
+         self.joint_graph.graph.edges.len()
+diff --git a/src/dynamics/joint/multibody_joint/multibody_joint_set.rs b/src/dynamics/joint/multibody_joint/multibody_joint_set.rs
+--- a/src/dynamics/joint/multibody_joint/multibody_joint_set.rs
++++ b/src/dynamics/joint/multibody_joint/multibody_joint_set.rs
+@@ -89,6 +89,11 @@
+         }
+     }
+ 
++    /// True if a serialized capture would omit pending island chain events.
++    pub fn has_pending_island_events(&self) -> bool {
++        !self.island_chain_events.is_empty()
++    }
++
+     /// Iterates through all the multibody joints from this set.
+     pub fn iter(
+         &self,

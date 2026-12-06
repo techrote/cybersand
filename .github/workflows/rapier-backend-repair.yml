@@ -1,0 +1,235 @@
+name: Selected Rapier backend repair qualification
+
+on:
+  pull_request:
+    paths:
+      - 'research/rapier-backend-repair-001/**'
+      - '.github/workflows/rapier-backend-repair.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      linux_reuse: ${{ steps.reference.outputs.linux_reuse }}
+      windows_reuse: ${{ steps.reference.outputs.windows_reuse }}
+      linux_source: ${{ steps.reference.outputs.linux_source }}
+      windows_source: ${{ steps.reference.outputs.windows_source }}
+      reference_run: ${{ steps.reference.outputs.reference_run }}
+      reference_attempt: ${{ steps.reference.outputs.reference_attempt }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Choose exact reference or fresh compile
+        id: reference
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python research/rapier-backend-repair-001/reuse.py plan
+
+  linux:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        variant: [selected-control, shape-repair, ownership-repair, boundary-repair]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Prepare selected Rust and hash-pinned Godot
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "${{ needs.plan.outputs.linux_reuse }}" != 'true' ]; then
+            rustup toolchain install 1.98.0 --profile minimal
+            sudo apt-get update
+            sudo apt-get install --no-install-recommends --yes libclang-dev clang
+          fi
+          curl --fail --location --output "$RUNNER_TEMP/godot.zip" 'https://downloads.godotengine.org/?flavor=stable&platform=linux.64&slug=linux.x86_64.zip&version=4.7'
+          echo "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c  $RUNNER_TEMP/godot.zip" | sha256sum --check --strict
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
+          chmod +x "$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64"
+      - name: Build locked selected variant and exercise cooperative join
+        if: ${{ needs.plan.outputs.linux_reuse != 'true' }}
+        run: python research/rapier-backend-repair-001/build.py --variant ${{ matrix.variant }} --workspace "$RUNNER_TEMP/rapier" --output build/rapier-repair --godot "$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        if: ${{ needs.plan.outputs.linux_reuse == 'true' }}
+        with:
+          name: rapier-repair-linux-${{ matrix.variant }}-${{ needs.plan.outputs.reference_run }}-a${{ needs.plan.outputs.reference_attempt }}
+          path: build/reference
+          run-id: ${{ needs.plan.outputs.reference_run }}
+          github-token: ${{ github.token }}
+      - name: Verify exact reference build and recheck raw-core continuation
+        if: ${{ needs.plan.outputs.linux_reuse == 'true' }}
+        run: python research/rapier-backend-repair-001/reuse.py verify --input build/reference --output build/rapier-repair --godot "$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64" --platform linux --variant ${{ matrix.variant }}
+      - name: Execute original and extended RID lifecycle fixtures
+        if: ${{ always() && !cancelled() && hashFiles('build/rapier-repair/rapier-build.json') != '' }}
+        run: python research/rapier-backend-repair-001/run.py --godot "$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64" --library build/rapier-repair/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so --output build/rapier-repair-observations --label ${{ matrix.variant }} --library-origin source-build --expect ${{ matrix.variant }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: rapier-repair-linux-${{ matrix.variant }}-${{ github.run_id }}-a${{ github.run_attempt }}
+          path: |
+            build/rapier-repair/
+            build/rapier-repair-observations/
+          retention-days: 90
+          if-no-files-found: error
+
+  windows:
+    needs: plan
+    runs-on: windows-2022
+    timeout-minutes: 65
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        variant: [selected-control, shape-repair, ownership-repair, boundary-repair]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Prepare exact Rust and hash-verified Godot console
+        run: |
+          set -euo pipefail
+          if [ "${{ needs.plan.outputs.windows_reuse }}" != 'true' ]; then rustup toolchain install 1.98.0 --profile minimal; fi
+          curl --fail --location --output "$RUNNER_TEMP/godot.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+          python - <<'PY'
+          import os, sys
+          from pathlib import Path
+          sys.path.insert(0, 'tools/ci')
+          from run_windows_godot_regressions import prepare_godot
+          binary, identity = prepare_godot(Path(os.environ['RUNNER_TEMP']) / 'godot.zip')
+          print(identity)
+          with open(os.environ['GITHUB_ENV'], 'a') as output:
+              output.write('GODOT_BIN=' + str(binary) + '\n')
+          PY
+      - name: Build locked selected variant and exercise cooperative join
+        if: ${{ needs.plan.outputs.windows_reuse != 'true' }}
+        run: python research/rapier-backend-repair-001/build.py --variant ${{ matrix.variant }} --workspace "$RUNNER_TEMP/rapier" --output build/rapier-repair --godot "$GODOT_BIN"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        if: ${{ needs.plan.outputs.windows_reuse == 'true' }}
+        with:
+          name: rapier-repair-windows-${{ matrix.variant }}-${{ needs.plan.outputs.reference_run }}-a${{ needs.plan.outputs.reference_attempt }}
+          path: build/reference
+          run-id: ${{ needs.plan.outputs.reference_run }}
+          github-token: ${{ github.token }}
+      - name: Verify exact reference build and recheck raw-core continuation
+        if: ${{ needs.plan.outputs.windows_reuse == 'true' }}
+        run: python research/rapier-backend-repair-001/reuse.py verify --input build/reference --output build/rapier-repair --godot "$GODOT_BIN" --platform windows --variant ${{ matrix.variant }}
+      - name: Execute original and extended RID lifecycle fixtures
+        if: ${{ always() && !cancelled() && hashFiles('build/rapier-repair/rapier-build.json') != '' }}
+        run: python research/rapier-backend-repair-001/run.py --godot "$GODOT_BIN" --library build/rapier-repair/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll --output build/rapier-repair-observations --label ${{ matrix.variant }} --library-origin source-build --expect ${{ matrix.variant }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: rapier-repair-windows-${{ matrix.variant }}-${{ github.run_id }}-a${{ github.run_attempt }}
+          path: |
+            build/rapier-repair/
+            build/rapier-repair-observations/
+          retention-days: 90
+          if-no-files-found: error
+
+  coupled-linux:
+    needs: [plan, linux]
+    if: ${{ always() && !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 115
+    defaults:
+      run:
+        shell: bash
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      BUILD_SOURCE: ${{ needs.plan.outputs.linux_source }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 98e8bd06eca11b4ef47d6bad99cc9492c37f1d15
+          path: synthesis
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: rapier-repair-linux-*-${{ github.run_id }}-a${{ github.run_attempt }}
+          path: build/backend-pair
+      - name: Materialize pinned donor native runtime
+        working-directory: synthesis
+        run: |
+          python tools/ci/materialize_lfs.py --expected-source 98e8bd06eca11b4ef47d6bad99cc9492c37f1d15 --output "$RUNNER_TEMP/lfs-coupled" --include godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so
+          curl --fail --location --retry 3 --connect-timeout 60 --max-time 900 --output "$RUNNER_TEMP/godot-coupled.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+      - name: Same-host ABBA coupled comparison on unchanged synthesis source
+        run: python research/rapier-backend-repair-001/coupled.py --donor synthesis --godot-archive "$RUNNER_TEMP/godot-coupled.zip" --artifacts build/backend-pair --output build/coupled-qualification --expected-source "$BUILD_SOURCE"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: rapier-coupled-linux-${{ github.run_id }}-a${{ github.run_attempt }}
+          path: build/coupled-qualification/
+          if-no-files-found: warn
+          retention-days: 90
+
+  coupled-windows:
+    needs: [plan, windows]
+    if: ${{ always() && !cancelled() }}
+    runs-on: windows-2022
+    timeout-minutes: 115
+    defaults:
+      run:
+        shell: bash
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      BUILD_SOURCE: ${{ needs.plan.outputs.windows_source }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 98e8bd06eca11b4ef47d6bad99cc9492c37f1d15
+          path: synthesis
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: rapier-repair-windows-*-${{ github.run_id }}-a${{ github.run_attempt }}
+          path: build/backend-pair
+      - name: Materialize pinned donor native runtime
+        working-directory: synthesis
+        run: |
+          python tools/ci/materialize_lfs.py --expected-source 98e8bd06eca11b4ef47d6bad99cc9492c37f1d15 --output "$RUNNER_TEMP/lfs-coupled" --include godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll --include godot/tools/gentek_reciprocal.exe
+          curl --fail --location --retry 3 --connect-timeout 60 --max-time 900 --output "$RUNNER_TEMP/godot-coupled.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+      - name: Same-host ABBA coupled comparison on unchanged synthesis source
+        run: python research/rapier-backend-repair-001/coupled.py --donor synthesis --godot-archive "$RUNNER_TEMP/godot-coupled.zip" --artifacts build/backend-pair --output build/coupled-qualification --expected-source "$BUILD_SOURCE"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: rapier-coupled-windows-${{ github.run_id }}-a${{ github.run_attempt }}
+          path: build/coupled-qualification/
+          if-no-files-found: warn
+          retention-days: 90
