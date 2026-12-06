@@ -196,6 +196,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 tools/pixeltanks/resource_telemetry.py before-product-proofs > evidence/resources-before-product-proofs.json
+          # v2: product proof compares exact terrain-cell bytes across machinery retirement; physical hash also binds transient body masks.
           export MECHANOGENESIS_SOURCE_SHA="$GITHUB_SHA"
           export GODOT_SILENCE_ROOT_WARNING=1
           timeout 2400 "$GODOT_BIN" --headless --path godot --script res://tests/pixeltanks/test_pressure_support_product_proofs.gd > evidence/pressure-support-product-proofs.log 2>&1

@@ -303,12 +303,18 @@ func _prepared_case() -> Dictionary:
 	check(bool(equipment_after.get("accounting_verified",false)) and _material_count(runtime,SAND)==initial_count,
 		"physical grading preserves native material custody")
 	check(_equipment_hold(runtime,raised,120,ledger),"Grading Dozer raises blade before retirement")
-	var terrain_after_grading: String = runtime.world.get_physical_state_hash()
+	var prepared_snapshot: Dictionary = runtime.world.mechanical_terrain_snapshot(Vector2i.ZERO,EXTENT)
+	var terrain_after_grading: PackedByteArray = PackedByteArray(prepared_snapshot.get("cells",PackedByteArray())).duplicate()
+	check(bool(prepared_snapshot.get("ok",false)) and terrain_after_grading.size()==EXTENT.x*EXTENT.y,
+		"prepared native terrain cell image captured before machinery ownership changes")
 	var mammoth: Dictionary = Definitions.entry("mammoth","raycast_virtual")
 	check(runtime.spawn_vehicle(mammoth,Vector2(84,FLOOR-30)),"loaded Mammoth is physically spawned onto retained prepared World")
 	check(runtime.retire_vehicle(0),"Grading Dozer retires normally without replacing terrain")
 	check(runtime.fleet.size()==1 and str(runtime.config.vehicle)=="mammoth","prepared World continues with loaded Mammoth as sole selected machine")
-	check(runtime.world.get_physical_state_hash()==terrain_after_grading,"normal dozer retirement does not reconstruct prepared native terrain")
+	var retired_snapshot: Dictionary = runtime.world.mechanical_terrain_snapshot(Vector2i.ZERO,EXTENT)
+	check(bool(retired_snapshot.get("ok",false))
+		and PackedByteArray(retired_snapshot.get("cells",PackedByteArray()))==terrain_after_grading,
+		"normal dozer retirement preserves every prepared native terrain cell byte")
 	check(_hold(runtime,180,ledger),"prepared-site Mammoth settles")
 	var crossing: Dictionary = _drive(runtime,560.0,1500,0.45,ledger)
 	check(bool(crossing.reached),"loaded Mammoth traverses physically prepared deformable site")
