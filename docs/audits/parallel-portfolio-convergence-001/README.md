@@ -208,6 +208,39 @@ hosted-wrapper control authenticated SHA-256
 their original `ok: false`. It excluded 489 other profile files. Export success
 does not change either failed campaign outcome or grant qualification.
 
+Further 6 December review authenticated the failed e053 Windows portfolio
+wrapper `dc9b47ac2e49cfaa250c923ad29e4fa367fc107c2d9e71aab60b7d588f16c5e5`.
+Its fifteen processes exited naturally with zero assertions failed, but the
+prepared reader rejected 199 against its historical fixed 198. All three native
+Engine Lab sessions passed 45 Windows assertions; their focused custody receipts
+were nevertheless correctly refused because the process producer omitted
+`monotonic_seconds`, required by the independent budget verifier. The producer
+now samples that clock directly at its existing process/cleanup boundaries. No
+verifier or watchdog changes, clock substitution or historical backfill were
+made. Real-child producer-to-verifier controls supplement the original synthetic
+fixtures: 84 session/budget/verifier tests and three process-clock controls pass.
+
+That same Windows readiness campaign also has three actual deferred-paint
+failures: each reached only two assertions, failing both Workbench readiness and
+execution of all deferred terminal paths. Processes exited naturally after
+89.125, 94.016 and 93.688 seconds; their original 60-second predicate, rather than
+the 900-second process watchdog, failed. The separate 26-assertion lifecycle
+passed. The full-consumer artifact's graphical ordinary Workbench also failed
+its distinct 60-second installed predicate (14 checks, natural exit 1 after
+92.047 seconds); its complete headless 99-case registry plus import passed.
+Neither record identifies the failed readiness conjunct or establishes compiler
+causality. Their four downstream evaluator consumers were skipped, not passed.
+The pending foundation join remains separate from these observed failures.
+
+Published `1f338cd3ab716e794da938d037f2026bb5552f6e`, tree
+`9d37088512008ebcd96519459001f725b8c352f1`, passed the fifteen focused development
+controls again. Prepared coverage reconciled 201 checks: 163 fixed, eleven native
+and 27 bounded samples. Its 48 timer controls and actual 44-check native session
+passed; the latter captured 10.033450 and 10.017772 seconds with no retired timer
+delivery. Fresh pinned native builds for both platforms at that source passed,
+with 166 complete inputs authenticated. These source-specific results do not
+qualify the subsequent custody correction or the still-unjoined application.
+
 Two earlier worker runs failed because the fixture assumed an affected profile
 material existed in the demo. Native correctly accepted the empty-population
 change. The correction paints Stone through the real owner queue before testing

@@ -108,6 +108,14 @@ Displayed Art requires 285 checks and all seven ordered capture receipts. The or
 three session and three paint repetitions plus the 26-assertion lifecycle.
 Linux displayed runs use isolated 1920×1080 X11; software rendering is declared.
 
+Every canonical process now records its directly observed `monotonic_seconds`
+alongside the existing performance-clock duration. Parent admissions and their
+completed intervals use `time.monotonic`; the verifier still requires the
+same-clock measurement and rejects missing, reordered or unconsumed budget.
+The original process/watchdog boundaries and cleanup rules are unchanged.
+Historical receipts without that measurement remain refused; a later producer
+fix cannot reconstruct or backfill their missing custody.
+
 The two added portfolio jobs export only the finite public evidence set through
 `tools/portfolio_convergence/export_evidence.py`. Raw outcomes remain unchanged,
 including failures. Generated profiles, settings, caches and keystores are
