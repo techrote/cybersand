@@ -1,5 +1,5 @@
 name: PixelTanks distributed pressure and gravity-bounded berm differential
-# V4 qualification trigger: arbitrate track-bearing versus explicit equipment material ownership and qualify the converged profile.
+# V5 qualification trigger: qualify the minimal converged pressure+berm+bearing profile after full-footprint and tool-owner corrections.
 on:
   push:
     branches: [renaissance/pixeltanks-mechanical-002]
@@ -176,16 +176,14 @@ jobs:
           grep '^BEARING_TRAFFIC ' evidence/bearing-traffic.log
           test "$(find "$CYBERSAND_BEARING_EVIDENCE" -maxdepth 1 -name '*.json' | wc -l)" -eq 21
           if grep -E 'SCRIPT ERROR:|^ERROR:' evidence/bearing-traffic.log; then exit 1; fi
-      - name: Identical productive work-cycle inputs under selected bearing-all profile
+      - name: Identical productive work-cycle inputs under selected minimal bearing profile
         if: ${{ !cancelled() && env.GODOT_BIN != '' }}
         shell: bash
         run: |
           set -euo pipefail
           export MECHANOGENESIS_SOURCE_SHA="$GITHUB_SHA"
-          export CYBERSAND_ENGINEERING_CONSOLIDATED=1
           export CYBERSAND_ENGINEERING_PRESSURE=1
           export CYBERSAND_ENGINEERING_BERMS=1
-          export CYBERSAND_ENGINEERING_DISTRIBUTED=1
           export CYBERSAND_ENGINEERING_BEARING=1
           export CYBERSAND_ENGINEERING_CASE=
           export GODOT_SILENCE_ROOT_WARNING=1
