@@ -2419,6 +2419,9 @@ int water_oriented_mask(
 ) {
 	int samples = water_coverage_samples(condition_byte);
 	if (samples == 0) return 0;
+	// A full cell contains all four subcells for every gradient/orientation.
+	// Do not fetch four neighbours merely to permute an already-full mask.
+	if (samples == 4) return 15;
 
 	int gradient_x = sampled_water_condition_byte(
 		world_pixel + vec2(1.0, 0.0), previous_snapshot
@@ -3086,14 +3089,22 @@ vec4 material_colour(
 ) {
 	int flair;
 	vec4 colour = material_base_colour(material_id, condition, world_pixel, flair);
-	// One gather of the four neighbours (from the snapshot being shaded)
-	// feeds the structured fills, the volume/contact stage and the relief.
-	ivec4 neighbours = ivec4(
-		sampled_material_id(world_pixel + vec2(0.0, -1.0), previous_snapshot),
-		sampled_material_id(world_pixel + vec2(0.0, 1.0), previous_snapshot),
-		sampled_material_id(world_pixel + vec2(-1.0, 0.0), previous_snapshot),
-		sampled_material_id(world_pixel + vec2(1.0, 0.0), previous_snapshot)
-	);
+	// Renaissance finishes (including Megaflora) use only their own cell,
+	// world coordinate and live appearance program. None enters structured
+	// fills, neighbour relief or volume/contact. Keep their one ordinary-flair
+	// dispatch, without paying four unused neighbourhood fetches per fragment.
+	// Unknown/future IDs conservatively retain the original full path.
+	bool local_finish_only = material_id >= 132 && material_id <= 197;
+	ivec4 neighbours = ivec4(0);
+	if (!local_finish_only) {
+		// One gather from the snapshot being shaded feeds all neighbour users.
+		neighbours = ivec4(
+			sampled_material_id(world_pixel + vec2(0.0, -1.0), previous_snapshot),
+			sampled_material_id(world_pixel + vec2(0.0, 1.0), previous_snapshot),
+			sampled_material_id(world_pixel + vec2(-1.0, 0.0), previous_snapshot),
+			sampled_material_id(world_pixel + vec2(1.0, 0.0), previous_snapshot)
+		);
+	}
 	// A sampled Empty row with zero flair cannot use general finish work.
 	// Keep the live LUT, custom flair, and neighbour relief.
 	if (material_id != 0 || flair != 0) {
@@ -3117,12 +3128,15 @@ vec4 material_colour(
 			colour = apply_structured_fill(
 				colour, material_id, flair, world_pixel, neighbours, extent, condition);
 		}
-		if (material_id != 0) {
+		if (material_id != 0 && !local_finish_only) {
 			colour = apply_volume_and_contact(
 				colour, material_id, world_pixel, neighbours, previous_snapshot, condition);
 		}
 	}
-	return apply_neighbour_relief(colour, material_id, neighbours);
+	if (!local_finish_only) {
+		colour = apply_neighbour_relief(colour, material_id, neighbours);
+	}
+	return colour;
 }
 
 void fragment() {
@@ -3152,11 +3166,8 @@ void fragment() {
 	vec2 cell_fraction = fract(continuous_world_pixel);
 	vec2 world_uv = (world_pixel + vec2(0.5)) / world_size_px;
 	vec2 cell_sample = texture(TEXTURE, world_uv).rg;
-	vec2 previous_cell_sample = texture(previous_world_texture, world_uv).rg;
 	int stored_material_id = int(floor(cell_sample.r * 255.0 + 0.5));
-	int previous_stored_material_id = int(floor(previous_cell_sample.r * 255.0 + 0.5));
 	float condition = cell_sample.g;
-	float previous_condition = previous_cell_sample.g;
 	int material_id = displayed_material_id(
 		stored_material_id,
 		condition,
@@ -3164,31 +3175,35 @@ void fragment() {
 		cell_fraction,
 		false
 	);
-	int previous_material_id = displayed_material_id(
-		previous_stored_material_id,
-		previous_condition,
-		world_pixel,
-		cell_fraction,
-		true
-	);
 	vec4 colour = material_colour(inside_view ? material_id : 0,
 		inside_view ? condition : 0.0, world_pixel, false);
-	if (
-		inside_view && previous_material_id != material_id
-		&& (
-			is_temporally_smoothed_material(material_id)
-			|| is_temporally_smoothed_material(previous_material_id)
-		)
-	) {
+	// Once interpolation has reached its endpoint the previous publication
+	// cannot affect the result. Keep the transition path unchanged below it,
+	// including live condition/LUT edits and previous-side neighbourhood reads.
+	if (inside_view && snapshot_blend != 1.0) {
+		vec2 previous_cell_sample = texture(previous_world_texture, world_uv).rg;
+		int previous_stored_material_id = int(floor(previous_cell_sample.r * 255.0 + 0.5));
+		float previous_condition = previous_cell_sample.g;
+		int previous_material_id = displayed_material_id(
+			previous_stored_material_id,
+			previous_condition,
+			world_pixel,
+			cell_fraction,
+			true
+		);
+		if (previous_material_id != material_id && (
+				is_temporally_smoothed_material(material_id)
+				|| is_temporally_smoothed_material(previous_material_id))) {
 #ifdef CYBER_BOUNDED_CROSSFADE
-		// ANGLE only: fade from the base colour, so the full finish inlines once.
-		int previous_flair;
-		vec4 previous_colour = material_base_colour(
-			previous_material_id, previous_condition, world_pixel, previous_flair);
+			// ANGLE only: fade from the base colour, so the full finish inlines once.
+			int previous_flair;
+			vec4 previous_colour = material_base_colour(
+				previous_material_id, previous_condition, world_pixel, previous_flair);
 #else
-		vec4 previous_colour = material_colour(previous_material_id, previous_condition, world_pixel, true);
+			vec4 previous_colour = material_colour(previous_material_id, previous_condition, world_pixel, true);
 #endif
-		colour = mix(previous_colour, colour, snapshot_blend);
+			colour = mix(previous_colour, colour, snapshot_blend);
+		}
 	}
 	if (material_id == 0 && inside_view) {
 		// Growth, sparks, embers and fumes sample the current publication at

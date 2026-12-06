@@ -1,7 +1,7 @@
 name: Cumulative foundation focused Windows Architecture
 on:
   push:
-    branches: [preflight/cumulative-foundation-001]
+    branches: [preflight/cumulative-foundation-001, integration/cumulative-foundation-performance-closure-002]
     paths:
       - '.github/workflows/cumulative-foundation-001.yml'
       - 'tools/ci/run_windows_godot_regressions.py'

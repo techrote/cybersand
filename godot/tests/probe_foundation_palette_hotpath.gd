@@ -1,6 +1,7 @@
 extends SceneTree
 ## Fixed-time same-host synthetic draw; independent of original route admission.
 const Appearance = preload("res://scripts/material_appearance_lut.gd")
+const PaletteSelector = preload("res://scripts/palette_shader_selector.gd")
 const Palette = preload("res://shaders/material_palette.gdshader")
 const WORLD := Vector2i(320, 180)
 const OUTPUT := Vector2i(960, 540)
@@ -38,7 +39,7 @@ func fixture(variant: int, previous: bool = false) -> Image:
 
 func make_material(shader: Shader, current: ImageTexture, previous: ImageTexture, lut: ImageTexture, program: ImageTexture, variant: int) -> ShaderMaterial:
 	var value := ShaderMaterial.new()
-	value.shader = CyberPaletteShader.for_current_renderer(shader)
+	value.shader = PaletteSelector.for_current_renderer(shader)
 	value.set_shader_parameter("current_world_texture", current)
 	value.set_shader_parameter("previous_world_texture", previous)
 	value.set_shader_parameter("material_lut", lut)
@@ -53,13 +54,16 @@ func make_material(shader: Shader, current: ImageTexture, previous: ImageTexture
 	return value
 
 func run() -> void:
+	var smoke: bool = "--foundation-palette-smoke" in OS.get_cmdline_user_args()
+	var foundation: Shader = shader_from_env("CYBERSAND_FOUNDATION_ORIGINAL_PALETTE")
 	var f2: Shader = shader_from_env("CYBERSAND_FOUNDATION_F2_PALETTE")
 	var f3: Shader = shader_from_env("CYBERSAND_FOUNDATION_F3_PALETTE")
-	if DisplayServer.get_name() == "headless" or f2 == null or f3 == null:
+	var f4: Shader = shader_from_env("CYBERSAND_FOUNDATION_F4_PALETTE")
+	if DisplayServer.get_name() == "headless" or foundation == null or f2 == null or f3 == null or f4 == null:
 		check(false, "display and frozen shader inputs required")
 		quit(1)
 		return
-	var sources: Dictionary = {"F2": f2, "F3": f3, "F4": Palette}
+	var sources: Dictionary = {"Foundation": foundation, "F2": f2, "F3": f3, "F4": f4, "Candidate": Palette}
 	var viewport := SubViewport.new()
 	viewport.world_2d = World2D.new()
 	viewport.size = OUTPUT
@@ -77,7 +81,7 @@ func run() -> void:
 	var program_image: Image = Appearance.create_program_image()
 	var program: ImageTexture = ImageTexture.create_from_image(program_image)
 	var rows: int = 0
-	for variant: int in range(3):
+	for variant: int in range(1 if smoke else 3):
 		var current: ImageTexture = ImageTexture.create_from_image(fixture(variant))
 		var previous: ImageTexture = current if variant == 0 else ImageTexture.create_from_image(fixture(variant, true))
 		if variant == 2:
@@ -90,7 +94,12 @@ func run() -> void:
 		var materials: Dictionary = {}
 		for name: String in sources.keys():
 			materials[name] = make_material(sources[name], current, previous, lut, program, variant)
-		var order: Array[String] = ["F2", "F4", "F3", "F4", "F2"] if variant == 0 else ["F2", "F4"]
+		# Conditional expressions infer an untyped Array; assign its values.
+		var order: Array[String] = ["Foundation", "F2", "F4", "Candidate"]
+		if smoke:
+			order.assign(["F4", "Candidate"])
+		elif variant == 0:
+			order.assign(["Foundation", "Candidate", "F2", "Candidate", "F4", "Candidate", "F3", "Candidate", "F4", "F2", "Foundation"])
 		var reference: String = ""
 		for name: String in order:
 			drawable.material = materials[name]
@@ -99,7 +108,7 @@ func run() -> void:
 			RenderingServer.force_sync()
 			var times: Array[int] = []
 			var digest: String = ""
-			for draw: int in range(3):
+			for draw: int in range(1 if smoke else 3):
 				var began: int = Time.get_ticks_usec()
 				RenderingServer.force_draw(false)
 				RenderingServer.force_sync()
@@ -114,9 +123,10 @@ func run() -> void:
 				var sha: String = hash.finish().hex_encode()
 				if digest.is_empty(): digest = sha
 				check(digest == sha, "fixed-time bytes changed within arm")
-			if name == "F2" and reference.is_empty(): reference = digest
-			if name in ["F2", "F4"]: check(not digest.is_empty() and digest == reference, "F2/F4 exact framebuffer mismatch")
+			if reference.is_empty(): reference = digest
+			if name != "F3": check(not digest.is_empty() and digest == reference, "Frozen/candidate exact framebuffer mismatch: " + name)
 			rows += 1
 			print("FOUNDATION_PALETTE_HOTPATH_ROW ", JSON.stringify({"variant":variant,"arm":name,"usec":times,"frame_sha256":digest,"shader_sha256":materials[name].shader.code.sha256_text()}))
-	print("FOUNDATION_PALETTE_HOTPATH ", JSON.stringify({"failures":failures,"rows":rows,"renderer":RenderingServer.get_video_adapter_name(),"driver":RenderingServer.get_current_rendering_driver_name(),"scope":"Synthetic draw, sync and readback; not GPU-only or route qualification"}))
+	check(rows == (2 if smoke else 19), "complete diagnostic arm population")
+	print("FOUNDATION_PALETTE_HOTPATH ", JSON.stringify({"failures":failures,"rows":rows,"smoke_only":smoke,"renderer":RenderingServer.get_video_adapter_name(),"driver":RenderingServer.get_current_rendering_driver_name(),"scope":"Synthetic draw, sync and readback; not GPU-only or route qualification"}))
 	quit(0 if failures == 0 else 1)
