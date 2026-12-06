@@ -178,6 +178,8 @@ and [exact-source qualification and remaining acceptance](research/ambient-001/m
 
 ## Strata Theatre in ordinary Workbench
 
+Experimental successor, **Draft/HOLD**: [Strata Worldgen Renaissance 004](operations/strata-worldgen-renaissance-004.md) — seeded four-plane recipes, existing native GEN-007 district integration and outstanding graphical/platform qualification.
+
 **STRATA-THEATRE-003, owner-accepted for optional use,** adds the integrated [Strata Optics Lab](systems/strata-optics.md),
 eleven editable profiles and presentation-only depth, atmosphere and clarity controls.
 Use the [optical composition guide](operations/strata-optical-composition.md) and

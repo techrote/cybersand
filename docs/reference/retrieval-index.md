@@ -146,6 +146,8 @@ For independent native tiles, 2×2/4×4 operation, Stop/replay, P0–P3 controls
 
 ## Editable Strata layers in ordinary Workbench
 
+For **STRATA-WORLDGEN-RENAISSANCE-004 Draft/HOLD only**, use the [seeded environment candidate guide](../operations/strata-worldgen-renaissance-004.md). It describes proposed source additions and outstanding qualification, not accepted mainline behavior.
+
 For **STRATA-THEATRE-003 Draft/HOLD**, retrieve the [optical rendering and persistence contract](../systems/strata-optics.md),
 [composition guide](../operations/strata-optical-composition.md) and [owner walkthrough](../operations/strata-optics-evaluation.md).
 Optical depth is independent of native geometry; Play stays unprocessed, old documents open in Classic,
