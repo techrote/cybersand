@@ -112,6 +112,8 @@ public:
     // Editing callers must still check rigid_body_id_at before mutating a cell.
     [[nodiscard]] std::int64_t stored_material_at(std::int64_t x, std::int64_t y) const;
     [[nodiscard]] std::int64_t rigid_body_id_at(std::int64_t x, std::int64_t y) const;
+    // Exclusive Workbench owner only. A bounded, versioned value-in/value-out slice.
+    [[nodiscard]] Dictionary paint_authoring_slice_v1(const Dictionary& request);
     [[nodiscard]] bool box_collides(Vector2 origin, Vector2 size) const;
     [[nodiscard]] bool character_box_collides(Vector2 origin, Vector2 size, std::int64_t mode) const;
     [[nodiscard]] std::int64_t character_disturb_granular(

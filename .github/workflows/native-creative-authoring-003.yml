@@ -1,0 +1,698 @@
+name: NATIVE-CREATIVE-AUTHORING-003 exact-source qualification
+
+on:
+  push:
+    branches: [renaissance/native-creative-authoring-003, checkpoint/native-creative-authoring-003-real-owner-fences]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: native-creative-authoring-003-${{ github.ref }}
+  # Preserve an already-running immutable candidate; do not discard its build or evidence.
+  cancel-in-progress: false
+
+env:
+  GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+  LLVM_MINGW_URL: https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz
+  LLVM_MINGW_SHA256: cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65
+  RAPIER_WINDOWS_SHA256: b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7
+jobs:
+  world-row:
+    name: Actual native World row oracle and matched read microbenchmark
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+      - name: Source identity and available execution resources
+        run: |
+          set -euo pipefail
+          mkdir -p build/hotpath-row
+          git rev-parse HEAD | tee build/hotpath-row/source-sha.txt
+          g++-13 --version | tee build/hotpath-row/compiler.txt
+          lscpu > build/hotpath-row/cpu.txt
+          df -h . /dev/shm > build/hotpath-row/storage.txt
+          free -h > build/hotpath-row/memory.txt
+      - name: Compile matching non-LTO O3 native World benchmark
+        run: |
+          set -euo pipefail
+          g++-13 -std=c++20 -O3 -DNDEBUG -Wall -Wextra -Wpedantic -Wconversion -Wshadow -pthread -I native/include \
+            native/src/world.cpp native/src/material_rules.cpp native/src/scheduler_geometry.cpp native/src/settled_world_discovery.cpp \
+            native/bench/authoring_row.cpp -o build/hotpath-row/authoring-row \
+            2>&1 | tee build/hotpath-row/build.log
+          sha256sum build/hotpath-row/authoring-row | tee build/hotpath-row/executable.sha256
+      - name: Execute exact native row oracle and four balanced comparisons
+        run: |
+          set -euo pipefail
+          build/hotpath-row/authoring-row | tee build/hotpath-row/results.log
+          python3 - <<'PY'
+          import json,pathlib
+          root=pathlib.Path("build/hotpath-row")
+          lines=(root/"results.log").read_text().splitlines()
+          assert len([x for x in lines if x.startswith("AUTHORING_ROW_ORACLE_PASS ")])==1
+          rows=[json.loads(x.removeprefix("AUTHORING_ROW_BENCH ")) for x in lines if x.startswith("AUTHORING_ROW_BENCH ")]
+          assert len(rows)==4 and all(len(r["scalar_samples"])==len(r["span_samples"])==6 for r in rows),rows
+          (root/"summary.json").write_text(json.dumps(rows,indent=2)+"\n")
+          PY
+      - name: Retain native microbenchmark and oracle results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: creative-cumulative-world-${{ github.sha }}-${{ github.run_id }}
+          path: |
+            build/hotpath-row/*.txt
+            build/hotpath-row/*.sha256
+            build/hotpath-row/*.log
+            build/hotpath-row/*.json
+          retention-days: 90
+          if-no-files-found: warn
+  world-sanitized:
+    name: Native read differential under ASan and UBSan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+      - name: Sanitized actual World and row oracle
+        run: |
+          set -euo pipefail
+          mkdir -p build/hotpath-sanitized
+          git rev-parse HEAD | tee build/hotpath-sanitized/source-sha.txt
+          g++-13 -std=c++20 -O1 -g -pthread -fno-omit-frame-pointer -fsanitize=address,undefined -I native/include \
+            native/src/world.cpp native/src/material_rules.cpp native/src/scheduler_geometry.cpp native/src/settled_world_discovery.cpp \
+            native/bench/authoring_row.cpp -o build/hotpath-sanitized/authoring-row \
+            2>&1 | tee build/hotpath-sanitized/build.log
+          ASAN_OPTIONS=detect_leaks=1 UBSAN_OPTIONS=halt_on_error=1 \
+            build/hotpath-sanitized/authoring-row oracle-only 2>&1 | tee build/hotpath-sanitized/results.log
+          grep -q '^AUTHORING_ROW_ORACLE_PASS ' build/hotpath-sanitized/results.log
+      - name: Retain sanitizer logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: creative-cumulative-sanitized-${{ github.sha }}-${{ github.run_id }}
+          path: |
+            build/hotpath-sanitized/*.txt
+            build/hotpath-sanitized/*.log
+          retention-days: 90
+          if-no-files-found: warn
+  linux-native:
+    name: Compile exact-head GDExtension and qualify four authoring arms
+    if: github.repository == 'techrote/cybersand'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+      GODOT_URL: https://downloads.godotengine.org/?flavor=stable&platform=linux.64&slug=linux.x86_64.zip&version=4.7
+      GODOT_SHA256: 0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c
+      RAPIER_SHA256: 566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a
+      GODOT_SILENCE_ROOT_WARNING: '1'
+    steps:
+      - name: Checkout exact immutable experimental source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+      - name: Install actual Rapier and pin toolchain
+        run: |
+          set -euo pipefail
+          git lfs install --local
+          git lfs pull --include="godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so" --exclude=""
+          echo "$RAPIER_SHA256  godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so" | sha256sum --check --strict
+          python3 -m venv "$RUNNER_TEMP/scons"
+          "$RUNNER_TEMP/scons/bin/python" -m pip install --require-hashes -r tools/requirements-build.txt
+          "$RUNNER_TEMP/scons/bin/python" -c 'import SCons; assert SCons.__version__ == "4.10.1"'
+          mkdir -p "$RUNNER_TEMP/godot-cpp"
+          git -C "$RUNNER_TEMP/godot-cpp" init
+          git -C "$RUNNER_TEMP/godot-cpp" remote add origin https://github.com/godotengine/godot-cpp.git
+          timeout 15m git -C "$RUNNER_TEMP/godot-cpp" fetch --depth=1 origin "$GODOT_CPP_COMMIT"
+          git -C "$RUNNER_TEMP/godot-cpp" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/godot-cpp" rev-parse HEAD)" = "$GODOT_CPP_COMMIT"
+      - name: Compile the exact source-matched native Linux GDExtension
+        timeout-minutes: 55
+        env:
+          GODOT_CPP_ROOT: ${{ runner.temp }}/godot-cpp
+          SCONS_PYTHON: ${{ runner.temp }}/scons/bin/python
+          SCONS_JOBS: '2'
+          CYBERSAND_REAL_CXX: /usr/bin/g++-13
+          LINUX_CXX: /usr/bin/g++-13
+          CYBERSAND_NATIVE_OUTPUT: ${{ runner.temp }}/libcybersand_native.linux.x86_64.so
+        run: |
+          set -euo pipefail
+          mkdir -p build/creative-authoring
+          tools/build_pinned_godot_cpp.sh linux 2>&1 | tee build/creative-authoring/build-godot-cpp.log
+          tools/build_native_extension.sh 2>&1 | tee build/creative-authoring/build-cybersand.log
+          cp "$CYBERSAND_NATIVE_OUTPUT" godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so
+          file "$CYBERSAND_NATIVE_OUTPUT" | tee build/creative-authoring/native-type.txt
+          grep -q 'ELF 64-bit.*x86-64' build/creative-authoring/native-type.txt
+          sha256sum "$CYBERSAND_NATIVE_OUTPUT" | tee build/creative-authoring/native.sha256
+          git rev-parse HEAD | tee build/creative-authoring/source-sha.txt
+          git rev-parse HEAD^{tree} > build/creative-authoring/source-tree.txt
+          df -Pk . "$RUNNER_TEMP" /dev/shm > build/creative-authoring/build-storage.txt
+          df -Pi . "$RUNNER_TEMP" /dev/shm >> build/creative-authoring/build-storage.txt
+          free -m >> build/creative-authoring/build-storage.txt
+          nproc >> build/creative-authoring/build-storage.txt
+      - name: Install and import pinned Godot 4.7
+        timeout-minutes: 15
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --connect-timeout 60 --max-time 600 -o "$RUNNER_TEMP/godot.zip" "$GODOT_URL"
+          echo "$GODOT_SHA256  $RUNNER_TEMP/godot.zip" | sha256sum --check --strict
+          mkdir -p "$RUNNER_TEMP/godot"
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
+          GODOT_BIN="$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64"
+          chmod +x "$GODOT_BIN"
+          test "$("$GODOT_BIN" --version)" = "4.7.stable.official.5b4e0cb0f"
+          echo "GODOT_BIN=$GODOT_BIN" >> "$GITHUB_ENV"
+          bash tools/ci/check_native_creative_scripts.sh "$GODOT_BIN" build/creative-authoring/compile
+          bash tools/ci/prepare_linux_display.sh
+      - name: Compile direct native ABI benchmark
+        run: |
+          set -euo pipefail
+          timeout 120 "$GODOT_BIN" --headless --path godot --script res://tests/bench_native_authoring_hotpath_004.gd --check-only \
+            2>&1 | tee build/creative-authoring/abi-compile.log
+          if grep -Eq 'SCRIPT ERROR:|Parse Error:|Compile Error:' build/creative-authoring/abi-compile.log; then exit 1; fi
+      - name: Actual native ABI phase timings and exact source/dirty parity
+        timeout-minutes: 20
+        run: |
+          set -euo pipefail
+          index=0
+          for mode in 0 1 1 0 1 0 0 1; do
+            index=$((index+1))
+            export CYBERSAND_PAINT_HOTPATH_004="$mode"
+            export XDG_DATA_HOME="$PWD/build/creative-authoring/abi-user-$index"
+            mkdir -p "$XDG_DATA_HOME"
+            timeout 3m "$GODOT_BIN" --headless --path godot -s res://tests/bench_native_authoring_hotpath_004.gd \
+              2>&1 | tee "build/creative-authoring/abi-$index.log"
+          done
+          python3 tools/ci/summarize_native_authoring_hotpath_004.py build/creative-authoring abi
+      - name: Real native Workbench contracts and geometry, all four arms
+        timeout-minutes: 35
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          set -euo pipefail
+          for mode in 0 1 2 3; do
+            export XDG_DATA_HOME="$PWD/build/creative-authoring/contracts-user-$mode"
+            mkdir -p "$XDG_DATA_HOME"
+            export CYBERSAND_PAINT_NATIVE_SLICES=0
+            export CYBERSAND_PAINT_NATIVE_BURST=0
+            export CYBERSAND_PAINT_CONTRACT_GATES=1
+            export CYBERSAND_PAINT_HOTPATH_004=0
+            export CYBERSAND_PAINT_CONTRACT_SAME_CYCLE=0
+            if [ "$mode" -eq 3 ]; then export CYBERSAND_PAINT_HOTPATH_004=1; fi
+            if [ "$mode" -ge 1 ]; then export CYBERSAND_PAINT_NATIVE_SLICES=1; fi
+            if [ "$mode" -ge 2 ]; then export CYBERSAND_PAINT_NATIVE_BURST=1; fi
+            for test in test_paint_editor_native test_paint_editor_shapes; do
+              xvfb-run -a -s '-screen 0 1600x1000x24 -nolisten tcp' \
+                timeout 14m "$GODOT_BIN" --rendering-method gl_compatibility \
+                --display-driver x11 --audio-driver Dummy --path godot \
+                -s "res://tests/$test.gd" \
+                2>&1 | tee "build/creative-authoring/$test-$mode.log"
+              if grep -Eq 'SCRIPT ERROR:|Parse Error:|Compile Error:' "build/creative-authoring/$test-$mode.log"; then exit 1; fi
+            done
+          done
+          python3 - <<'PY'
+          import json, pathlib
+          root=pathlib.Path("build/creative-authoring")
+          def load_receipt(path,marker):
+              rows=[json.loads(x[len(marker):]) for x in path.read_text(errors="replace").splitlines() if x.startswith(marker)]
+              assert len(rows)==1,(path,len(rows))
+              return rows[0]
+          native=[load_receipt(root/f"test_paint_editor_native-{m}.log","PAINT_EDITOR_NATIVE ") for m in (0,1,2,3)]
+          assert all(r["failures"]==[] and r["checks"]>=168 and r["contract_gate_witnesses"]==2 for r in native),native
+          assert [r["native_burst"] for r in native]==[False,False,True,True],native
+          assert len({r["witness_sha256"] for r in native})==1,"native material witnesses diverged"
+          for m in (0,1,2,3):
+              log=root/f"test_paint_editor_shapes-{m}.log"
+              r=load_receipt(log,"PAINT_EDITOR_SHAPES ")
+              assert r["checks"]>=174 and not r["failures"],r
+          print("NATIVE_CREATIVE_CONTRACT_PARITY",native[0]["witness_sha256"])
+          PY
+      - name: Same-cycle next-slice fences and exact inverse recovery
+        timeout-minutes: 20
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          CYBERSAND_PAINT_NATIVE_SLICES: '1'
+          CYBERSAND_PAINT_NATIVE_BURST: '1'
+          CYBERSAND_PAINT_CONTRACT_GATES: '1'
+          CYBERSAND_PAINT_CONTRACT_SAME_CYCLE: '1'
+          CYBERSAND_PAINT_HOTPATH_004: '0'
+        run: |
+          set -euo pipefail
+          export XDG_DATA_HOME="$PWD/build/creative-authoring/diagnostic-user"
+          xvfb-run -a -s '-screen 0 1920x1080x24 -nolisten tcp' \
+            timeout 17m "$GODOT_BIN" --rendering-method gl_compatibility --display-driver x11 \
+            --audio-driver Dummy --path godot -s res://tests/test_paint_editor_native.gd \
+            2>&1 | tee build/creative-authoring/same-cycle.log
+          python3 - <<'PY'
+          import pathlib,json
+          p=pathlib.Path("build/creative-authoring/same-cycle.log")
+          lines=p.read_text(errors="replace").splitlines()
+          assert not any("SCRIPT ERROR:" in x for x in lines)
+          rows=[json.loads(x.removeprefix("PAINT_EDITOR_NATIVE ")) for x in lines if x.startswith("PAINT_EDITOR_NATIVE ")]
+          assert len(rows)==1 and not rows[0]["failures"],rows
+          w=rows[0]["same_cycle_witnesses"]
+          assert [r["mode"] for r in w]==["continue","stop","settings","authoring","policy","transition","stop"],w
+          assert all(r["diagnostic_timing_override"] and r["first_step"]==1 and r["second_step"]==2 and r["applied_before"]==4096 for r in w),w
+          assert w[0]["applied_after"]==8192 and w[0]["applied"]==16384 and w[0]["maximum_apply_steps_per_cycle"]>=2
+          assert all(2<=r["maximum_steps_per_cycle"]<=4 and r["fence_to_observed_receipt_usec"]>0 and len(r["applied_material_sha256"])==64 and len(r["restored_material_sha256"])==64 for r in w),w
+          assert len({r["restored_material_sha256"] for r in w})==1,w
+          assert all(r["applied_after"]==4096 and r["applied"]==4096 and r["receipt_status"]=="partial" for r in w[1:]),w
+          actual=rows[0]["real_owner_witnesses"]
+          assert [r["mode"] for r in actual]==["flatten_admission_and_adoption","world_replacement","protected_replacement"],actual
+          assert all(r["diagnostic"]["diagnostic_timing_override"] and r["diagnostic"]["first_step"]==1 and r["diagnostic"]["second_step"]==2 and r["diagnostic"]["applied_before"]==4096 for r in actual),actual
+          assert actual[0]["guards_ok"] and actual[0]["authoring_after"]>actual[0]["authoring_before"] and actual[0]["applied"]==16384 and actual[0]["diagnostic"]["applied_after"]==8192,actual
+          assert all(r["epoch_advanced"] and r["new_generation"]>r["old_generation"] and r["stale_refused"] and r["replacement_isolated"] and r["applied"]==4096 and r["diagnostic"]["applied_after"]==4096 and r["fence_to_observed_receipt_usec"]>0 for r in actual[1:]),actual
+          assert actual[2]["protection_pass"],actual
+          p.with_suffix(".json").write_text(json.dumps(rows[0],indent=2))
+          print("CREATIVE_SAME_CYCLE_PASS",len(w))
+          PY
+      - name: Preserve authored history, fresh-process reload and ordinary regressions
+        timeout-minutes: 40
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          CYBERSAND_PAINT_NATIVE_SLICES: '1'
+          CYBERSAND_PAINT_NATIVE_BURST: '1'
+          CYBERSAND_PAINT_CONTRACT_GATES: '0'
+        run: |
+          set -euo pipefail
+          export XDG_DATA_HOME="$PWD/build/creative-authoring/regression-user"
+          mkdir -p "$XDG_DATA_HOME"
+          run_case() {
+            xvfb-run -a -s '-screen 0 1920x1080x24 -nolisten tcp' \
+              timeout 12m "$GODOT_BIN" --rendering-method gl_compatibility --display-driver x11 \
+              --audio-driver Dummy --path godot -s "res://tests/$1.gd" 2>&1 | tee "build/creative-authoring/$2.log"
+            if grep -Eq 'SCRIPT ERROR:|Parse Error:|Compile Error:' "build/creative-authoring/$2.log"; then return 1; fi
+          }
+          run_case test_paint_editor_executor executor
+          run_case test_paint_editor_recovery recovery
+          run_case test_paint_editor_history history-author
+          CYBERSAND_PAINT_HISTORY_REOPEN=1 run_case test_paint_editor_history history-reopen
+          run_case test_paint_editor_workbench workbench-author
+          PAINT_REOPEN=1 run_case test_paint_editor_workbench workbench-reopen
+          run_case test_paint_editor_generated_workbench generated-author
+          PAINT_GENERATED_REOPEN=1 run_case test_paint_editor_generated_workbench generated-reopen
+          run_case test_workbench_canvas existing-canvas
+          run_case test_worldgen_workbench existing-generator
+      - name: Actual displayed procedural gallery, history and independent fresh-process reopen
+        timeout-minutes: 30
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          CYBERSAND_PAINT_NATIVE_SLICES: '1'
+          CYBERSAND_PAINT_NATIVE_BURST: '1'
+          CYBERSAND_PAINT_CONTRACT_GATES: '0'
+        run: |
+          set -euo pipefail
+          export XDG_DATA_HOME="$PWD/build/creative-authoring/gallery-user"
+          export CREATIVE_GALLERY_CAPTURE_DIR="$PWD/build/creative-authoring/gallery-images"
+          mkdir -p "$XDG_DATA_HOME" "$CREATIVE_GALLERY_CAPTURE_DIR"
+          for stage in author reopen; do
+            export CREATIVE_GALLERY_REOPEN=0
+            if [ "$stage" = reopen ]; then export CREATIVE_GALLERY_REOPEN=1; fi
+            xvfb-run -a -s '-screen 0 1920x1080x24 -nolisten tcp' \
+              timeout 13m "$GODOT_BIN" --rendering-method gl_compatibility --display-driver x11 \
+              --audio-driver Dummy --path godot -s res://tests/test_creative_procedural_gallery.gd \
+              2>&1 | tee "build/creative-authoring/gallery-$stage.log"
+          done
+          python3 - <<'PY'
+          import pathlib,json
+          root=pathlib.Path("build/creative-authoring")
+          for stage,n in [("author",18),("reopen",1)]:
+              lines=(root/f"gallery-{stage}.log").read_text(errors="replace").splitlines()
+              assert not any("SCRIPT ERROR:" in x for x in lines)
+              r=[json.loads(x.removeprefix("CREATIVE_GALLERY ")) for x in lines if x.startswith("CREATIVE_GALLERY ")]
+              assert len(r)==1 and not r[0]["failures"] and len(r[0]["specimens"])==n,r
+              (root/f"gallery-{stage}.json").write_text(json.dumps(r[0],indent=2))
+          print("CREATIVE_GALLERY_QUALIFICATION_PASS")
+          PY
+      - name: Balanced rendered full Fill trials with independent stored readback
+        timeout-minutes: 55
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          set -euo pipefail
+          # No qualification barriers in latency measurements.
+          export CYBERSAND_PAINT_CONTRACT_GATES=0
+          export CYBERSAND_PAINT_CONTRACT_SAME_CYCLE=0
+          export CYBERSAND_PAINT_PHASE_PROFILE=1
+          for scenario in 16k 65k 262k; do
+            index=0
+            # Balanced four-arm repetitions, four fresh processes per arm and size.
+            for arm in 0 1 2 3 3 2 1 0 1 0 3 2 2 3 0 1; do
+              index=$((index+1))
+              export CYBERSAND_PAINT_NATIVE_SLICES=0 CYBERSAND_PAINT_NATIVE_BURST=0 CYBERSAND_PAINT_HOTPATH_004=0
+              if [ "$arm" -ge 1 ]; then export CYBERSAND_PAINT_NATIVE_SLICES=1; fi
+              if [ "$arm" -ge 2 ]; then export CYBERSAND_PAINT_NATIVE_BURST=1; fi
+              if [ "$arm" -eq 3 ]; then export CYBERSAND_PAINT_HOTPATH_004=1; fi
+              export FILL_TOTAL_CASE="$scenario"
+              export XDG_DATA_HOME="$PWD/build/creative-authoring/user-$scenario-$index"
+              export FILL_TOTAL_CAPTURE_DIR="$PWD/build/creative-authoring/frames-$scenario-$index"
+              mkdir -p "$XDG_DATA_HOME"
+              xvfb-run -a -s '-screen 0 1920x1080x24 -nolisten tcp' \
+                timeout 5m "$GODOT_BIN" --rendering-method gl_compatibility \
+                --display-driver x11 --audio-driver Dummy --path godot \
+                -s res://tests/bench_native_creative_authoring.gd \
+                2>&1 | tee "build/creative-authoring/fill-$scenario-$index.log"
+              if grep -Eq 'SCRIPT ERROR:|Parse Error:|Compile Error:' "build/creative-authoring/fill-$scenario-$index.log"; then exit 1; fi
+            done
+          done
+          python3 tools/ci/summarize_native_creative_authoring.py build/creative-authoring
+      - name: Retain exact-source builds, measurements and failure witnesses
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-creative-authoring-003-${{ github.sha }}-${{ github.run_id }}
+          path: |
+            build/creative-authoring/*.log
+            build/creative-authoring/*.txt
+            build/creative-authoring/*.sha256
+            build/creative-authoring/*.json
+            build/creative-authoring/frames-*/
+            build/creative-authoring/compile/
+            build/creative-authoring/gallery-images/
+          retention-days: 90
+          if-no-files-found: warn
+  cross-build:
+    name: Pinned LLVM-MinGW x86_64 source-matched DLL
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Checkout exact candidate
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+      - name: Record source and stage toolchains
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/source-commit.txt
+          git rev-parse HEAD^{tree} > evidence/source-tree.txt
+          python3 tools/ci/check_ci_provider_policy.py > evidence/provider.json
+          python3 -m venv "$RUNNER_TEMP/scons"
+          "$RUNNER_TEMP/scons/bin/python" -m pip install --require-hashes -r tools/requirements-build.txt > evidence/scons.log 2>&1
+          "$RUNNER_TEMP/scons/bin/python" -c 'import SCons; assert SCons.__version__ == "4.10.1"'
+          mkdir -p "$RUNNER_TEMP/godot-cpp"
+          git -C "$RUNNER_TEMP/godot-cpp" init
+          git -C "$RUNNER_TEMP/godot-cpp" remote add origin https://github.com/godotengine/godot-cpp.git
+          timeout 600 git -C "$RUNNER_TEMP/godot-cpp" fetch --depth=1 origin "$GODOT_CPP_COMMIT" > evidence/godot-cpp-fetch.log 2>&1
+          git -C "$RUNNER_TEMP/godot-cpp" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/godot-cpp" rev-parse HEAD)" = "$GODOT_CPP_COMMIT"
+          timeout 1200 curl -fL --retry 3 -o "$RUNNER_TEMP/llvm-mingw.tar.xz" "$LLVM_MINGW_URL" > evidence/llvm-mingw-download.log 2>&1
+          echo "$LLVM_MINGW_SHA256  $RUNNER_TEMP/llvm-mingw.tar.xz" | sha256sum --check --strict
+          mkdir -p "$RUNNER_TEMP/llvm-mingw"
+          tar -xJf "$RUNNER_TEMP/llvm-mingw.tar.xz" -C "$RUNNER_TEMP/llvm-mingw" --strip-components=1
+          if test ! -e "$RUNNER_TEMP/llvm-mingw/bin/x86_64-w64-mingw32-gcc-ar"; then ln -s llvm-ar "$RUNNER_TEMP/llvm-mingw/bin/x86_64-w64-mingw32-gcc-ar"; fi
+      - name: Build the pinned Windows godot-cpp library and CyberSand GDExtension
+        env:
+          GODOT_CPP_ROOT: ${{ runner.temp }}/godot-cpp
+          SCONS_PYTHON: ${{ runner.temp }}/scons/bin/python
+          SCONS_JOBS: '2'
+          LLVM_MINGW_ROOT: ${{ runner.temp }}/llvm-mingw
+          WINDOWS_CXX: ${{ runner.temp }}/llvm-mingw/bin/x86_64-w64-mingw32-g++
+          CYBERSAND_NATIVE_OUTPUT: ${{ runner.temp }}/cybersand_native.windows.x86_64.dll
+        run: |
+          set -euo pipefail
+          if ! timeout 3600 bash tools/build_pinned_godot_cpp.sh windows > evidence/build-godot-cpp.log 2>&1; then
+            tail -120 evidence/build-godot-cpp.log
+            exit 1
+          fi
+          if ! timeout 3600 bash tools/build_native_extension_windows.sh > evidence/build-dll.log 2>&1; then
+            tail -160 evidence/build-dll.log
+            exit 1
+          fi
+          test -s "$CYBERSAND_NATIVE_OUTPUT"
+          file "$CYBERSAND_NATIVE_OUTPUT" > evidence/pe-file.txt
+          sha256sum "$CYBERSAND_NATIVE_OUTPUT" > evidence/native-dll.sha256
+          mkdir -p build/paint001-windows
+          cp "$CYBERSAND_NATIVE_OUTPUT" build/paint001-windows/
+          cp evidence/source-commit.txt build/paint001-windows/
+          cp evidence/native-dll.sha256 build/paint001-windows/
+          python3 tools/ci/native_candidate_identity.py build/paint001-windows --create
+      - name: Preserve Windows DLL for exact-head hosted process
+        if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: creative-cumulative-win-runtime-${{ github.run_id }}
+          path: build/paint001-windows/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Retain original build/toolchain errors and source identity
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: creative-cumulative-win-crossbuild-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: warn
+          retention-days: 90
+  windows-execution:
+    name: Windows actual native authoring, high-detail starts and fresh-process reopen
+    needs: cross-build
+    runs-on: windows-2022
+    timeout-minutes: 180
+    steps:
+      - name: Canonical checkout line endings
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - name: Checkout same exact production/test source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Download source-built candidate DLL from this run
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: creative-cumulative-win-runtime-${{ github.run_id }}
+          path: build/paint001-windows
+      - name: Install exact-source extension and pinned Rapier
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force evidence | Out-Null
+          git rev-parse HEAD | Set-Content evidence/source-commit.txt
+          $expected = Get-Content build/paint001-windows/source-commit.txt
+          if ((git rev-parse HEAD).Trim() -ne $expected.Trim()) { throw 'Source head differs from produced DLL' }
+          python tools/ci/native_candidate_identity.py build/paint001-windows
+          if ($LASTEXITCODE -ne 0) { throw 'Candidate provenance refused' }
+          $dll = 'build/paint001-windows/cybersand_native.windows.x86_64.dll'
+          if (!(Test-Path $dll)) { throw 'Candidate DLL is absent' }
+          $dest = 'godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll'
+          Copy-Item $dll $dest -Force
+          $sha = (Get-FileHash $dll -Algorithm SHA256).Hash.ToLowerInvariant()
+          $sha | Set-Content evidence/native-dll-sha256.txt
+          if (!(Select-String -Path 'build/paint001-windows/native-dll.sha256' -Pattern $sha -SimpleMatch)) { throw 'Candidate DLL hash mismatch' }
+          git lfs install --local
+          git lfs pull --include='godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll,godot/tools/gentek_reciprocal.exe' --exclude=''
+          $rapier = 'godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll'
+          if ((Get-FileHash $rapier -Algorithm SHA256).Hash.ToLowerInvariant() -ne $env:RAPIER_WINDOWS_SHA256) { throw 'Pinned Rapier DLL mismatch' }
+      - name: Fetch and authenticate official pinned Godot Windows 4.7
+        shell: pwsh
+        run: |
+          $url = 'https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip'
+          $zip = Join-Path $env:RUNNER_TEMP 'godot-win47.zip'
+          curl.exe -fL --retry 3 -o $zip $url
+          if ($LASTEXITCODE -ne 0) { throw 'Godot download failed' }
+          $expected = '41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9'
+          if ((Get-FileHash $zip -Algorithm SHA512).Hash.ToLowerInvariant() -ne $expected) { throw 'Pinned Godot SHA512 mismatch' }
+          $output = Join-Path $env:RUNNER_TEMP 'godot-win47'
+          Expand-Archive -Path $zip -DestinationPath $output
+          $exe = Join-Path $output 'Godot_v4.7-stable_win64_console.exe'
+          if (!(Test-Path $exe)) { throw 'Pinned Godot console executable absent' }
+          (& $exe --version) | Set-Content evidence/godot-version.txt
+          if (((Get-Content evidence/godot-version.txt) -join ' ') -notmatch '4.7.stable.official.5b4e0cb0f') { throw 'Godot version mismatch' }
+          'GODOT_EXE=' + $exe | Out-File -Append -FilePath $env:GITHUB_ENV
+      - name: Import and parse exact-head GDScript in real Windows Godot
+        shell: pwsh
+        run: |
+          & $env:GODOT_EXE --headless --path godot --editor --import *> evidence/import.log
+          if ($LASTEXITCODE -ne 0) {
+            Get-Content evidence/import.log -Tail 150
+            throw 'Windows Godot import refused'
+          }
+      - name: Execute native material and authored-start regression on exact DLL
+        shell: pwsh
+        run: |
+          function Invoke-Paint([string]$script, [string]$label) {
+            $stdout = "evidence/$label.stdout.log"
+            $stderr = "evidence/$label.stderr.log"
+            $args = @('--headless','--path','godot','--script',"res://tests/$script.gd")
+            $child = Start-Process -FilePath $env:GODOT_EXE -ArgumentList $args -PassThru -NoNewWindow -RedirectStandardOutput $stdout -RedirectStandardError $stderr
+            try {
+              if (!$child.WaitForExit(1800000)) {
+                Stop-Process -Id $child.Id -Force -ErrorAction SilentlyContinue
+                Get-Content $stdout -Tail 160 -ErrorAction SilentlyContinue
+                Get-Content $stderr -Tail 160 -ErrorAction SilentlyContinue
+                throw "PAINT $label exceeded 1800 seconds"
+              }
+              $child.Refresh()
+              if ($child.ExitCode -ne 0) {
+                Get-Content $stdout -Tail 160 -ErrorAction SilentlyContinue
+                Get-Content $stderr -Tail 160 -ErrorAction SilentlyContinue
+                throw "PAINT $label exited $($child.ExitCode)"
+              }
+              if (Select-String -Path $stdout,$stderr -Pattern 'SCRIPT ERROR:|Parse Error:|Failed to load script' -ErrorAction SilentlyContinue) {
+                throw "PAINT $label emitted a script/load failure"
+              }
+              if ($script.StartsWith('test_paint_editor_')) {
+                $lines = Select-String -Path $stdout,$stderr -Pattern 'PAINT_EDITOR_(SHAPES|NATIVE|EXECUTOR|HISTORY|WORKBENCH|GENERATED_WORKBENCH)|PAINT_EXECUTOR|PAINT_RECOVERY' -ErrorAction SilentlyContinue
+                if (!$lines) { throw "PAINT $label exited zero without paint completion evidence" }
+              }
+              Write-Host "Windows PAINT $label completed"
+            } finally {
+              if (!$child.HasExited) { Stop-Process -Id $child.Id -Force -ErrorAction SilentlyContinue }
+            }
+          }
+          $env:CYBERSAND_PAINT_NATIVE_SLICES='1'
+          $env:CYBERSAND_PAINT_NATIVE_BURST='1'
+          # Partial-cancellation fixture requires a deterministic first-write barrier.
+          # No timing override for these ordinary native contract runs.
+          $env:CYBERSAND_PAINT_CONTRACT_GATES='1'
+          $env:CYBERSAND_PAINT_CONTRACT_SAME_CYCLE='0'
+          Invoke-Paint 'test_paint_editor_shapes' 'geometry'
+          foreach ($n in @(1,4)) {
+            $env:PAINT_TEST_WORKERS = "$n"
+            Invoke-Paint 'test_paint_editor_native' "native-workers-$n"
+          }
+          Remove-Item Env:PAINT_TEST_WORKERS -ErrorAction SilentlyContinue
+          $env:CYBERSAND_PAINT_CONTRACT_GATES='0'
+          Invoke-Paint 'test_paint_editor_executor' 'executor'
+          Invoke-Paint 'test_paint_editor_recovery' 'recovery'
+          Remove-Item Env:CYBERSAND_PAINT_HISTORY_REOPEN -ErrorAction SilentlyContinue
+          Invoke-Paint 'test_paint_editor_history' 'history-author'
+          $env:CYBERSAND_PAINT_HISTORY_REOPEN = '1'
+          Invoke-Paint 'test_paint_editor_history' 'history-reopen'
+          Remove-Item Env:CYBERSAND_PAINT_HISTORY_REOPEN -ErrorAction SilentlyContinue
+          Remove-Item Env:PAINT_REOPEN -ErrorAction SilentlyContinue
+          Invoke-Paint 'test_paint_editor_workbench' 'workbench-author'
+          $env:PAINT_REOPEN = '1'
+          Invoke-Paint 'test_paint_editor_workbench' 'workbench-reopen'
+          Remove-Item Env:PAINT_REOPEN -ErrorAction SilentlyContinue
+          Remove-Item Env:PAINT_GENERATED_REOPEN -ErrorAction SilentlyContinue
+          Invoke-Paint 'test_paint_editor_generated_workbench' 'generated-author'
+          $env:PAINT_GENERATED_REOPEN = '1'
+          Invoke-Paint 'test_paint_editor_generated_workbench' 'generated-reopen'
+          Remove-Item Env:PAINT_GENERATED_REOPEN -ErrorAction SilentlyContinue
+          Invoke-Paint 'test_workbench_canvas' 'existing-canvas'
+          Invoke-Paint 'test_worldgen_workbench' 'existing-generator'
+          $env:CYBERSAND_PAINT_CONTRACT_GATES='1'
+          $env:CYBERSAND_PAINT_CONTRACT_SAME_CYCLE='1'
+          Invoke-Paint 'test_paint_editor_native' 'same-cycle'
+          $line=Get-Content evidence/same-cycle.stdout.log | Where-Object { $_ -match '^PAINT_EDITOR_NATIVE ' }
+          if (@($line).Count -ne 1) { throw 'Missing diagnostic receipt' }
+          $receipt=$line.Substring('PAINT_EDITOR_NATIVE '.Length) | ConvertFrom-Json
+          if (@($receipt.failures).Count -ne 0 -or @($receipt.same_cycle_witnesses).Count -ne 7) { throw 'Incomplete same-cycle diagnostic' }
+          $actual=@($receipt.real_owner_witnesses)
+          if ($actual.Count -ne 3 -or ($actual.mode -join ',') -ne 'flatten_admission_and_adoption,world_replacement,protected_replacement') { throw 'Missing actual owner-boundary witnesses' }
+          foreach ($row in $actual) {
+            $d=$row.diagnostic
+            if (!$d.diagnostic_timing_override -or $d.first_step -ne 1 -or $d.second_step -ne 2 -or $d.applied_before -ne 4096) { throw 'Actual boundary not exercised between same-cycle slices' }
+          }
+          if (!$actual[0].guards_ok -or $actual[0].authoring_after -le $actual[0].authoring_before -or $actual[0].applied -ne 16384 -or $actual[0].diagnostic.applied_after -ne 8192) { throw 'Actual flatten exclusion/adoption failed' }
+          foreach ($row in $actual[1..2]) {
+            if (!$row.epoch_advanced -or $row.new_generation -le $row.old_generation -or !$row.stale_refused -or !$row.replacement_isolated -or $row.applied -ne 4096 -or $row.diagnostic.applied_after -ne 4096 -or $row.fence_to_observed_receipt_usec -le 0) { throw 'Actual replacement isolation failed' }
+          }
+          if (!$actual[2].protection_pass) { throw 'Actual replacement protection failed' }
+          $receipt | ConvertTo-Json -Depth 50 | Set-Content -Encoding UTF8 evidence/same-cycle.json
+          $env:CYBERSAND_PAINT_CONTRACT_GATES='0'
+          $env:CYBERSAND_PAINT_CONTRACT_SAME_CYCLE='0'
+      - name: Stage official engine notices and signed redistributable
+        shell: pwsh
+        run: |
+          $deps=Join-Path $env:RUNNER_TEMP 'creative-dependencies'
+          & tools/pubpres_final/prepare_windows_dependencies.ps1 -Output $deps
+          if (!$?) { throw 'Licensed dependency stage failed' }
+          "CREATIVE_NOTICES=$(Join-Path $deps 'notices')" | Out-File -Append -FilePath $env:GITHUB_ENV
+          "CREATIVE_VC_STAGE=$(Join-Path $deps 'vc')" | Out-File -Append -FilePath $env:GITHUB_ENV
+      - name: Assemble verified source-built self-contained Windows evaluator
+        shell: pwsh
+        run: |
+          $engine=Join-Path (Split-Path -Parent $env:GODOT_EXE) 'Godot_v4.7-stable_win64.exe'
+          python tools/package_native_creative_authoring.py build --engine $engine --notices $env:CREATIVE_NOTICES --vc-runtime $env:CREATIVE_VC_STAGE --native-candidate build/paint001-windows --evidence evidence --output build/CyberSand-Creative-Workbench-003-Windows
+          if ($LASTEXITCODE -ne 0) { throw 'Packaging refused' }
+          python tools/package_native_creative_authoring.py verify --output build/CyberSand-Creative-Workbench-003-Windows
+          if ($LASTEXITCODE -ne 0) { throw 'Package verification refused' }
+      - name: Preserve experimental portable Windows ZIP
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: CyberSand-Creative-Workbench-003-Windows-${{ github.sha }}
+          path: |
+            build/CyberSand-Creative-Workbench-003-Windows.zip
+            build/CyberSand-Creative-Workbench-003-Windows.zip.sha256
+          if-no-files-found: error
+          retention-days: 90
+      - name: Preserve Windows native and persistence evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: creative-cumulative-windows-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: warn
+          retention-days: 90
+  extracted-windows:
+    name: Independent extracted ordinary Workbench and actual gallery reopen
+    needs: windows-execution
+    runs-on: windows-2022
+    timeout-minutes: 35
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: CyberSand-Creative-Workbench-003-Windows-${{ github.sha }}
+          path: candidate
+      - name: Verify immutable inner archive and launch from short and spaced paths
+        shell: pwsh
+        run: |
+          function Get-ArchiveSha256([string]$path) {
+            $hasher=[Security.Cryptography.SHA256]::Create()
+            try {
+              $stream=[IO.File]::OpenRead($path)
+              try { return ([BitConverter]::ToString($hasher.ComputeHash($stream))).Replace('-','').ToLowerInvariant() }
+              finally { $stream.Dispose() }
+            } finally { $hasher.Dispose() }
+          }
+          $zip=(Resolve-Path -LiteralPath 'candidate/CyberSand-Creative-Workbench-003-Windows.zip').Path
+          $expected=((Get-Content "$zip.sha256" -Raw).Trim() -split '\s+')[0]
+          if ($expected -notmatch '^[0-9a-f]{64}$' -or (Get-ArchiveSha256 $zip) -ne $expected) { throw 'Inner archive hash mismatch' }
+          $env:CREATIVE_OWNER_SMOKE_SECONDS='5'
+          $env:CREATIVE_RENDER_DRIVER='opengl3_angle'
+          $unrelated=Join-Path $env:RUNNER_TEMP 'creative-unrelated-cwd'
+          New-Item -ItemType Directory -Path $unrelated -Force | Out-Null
+          $errors=[System.Collections.Generic.List[string]]::new()
+          foreach ($name in @('CreativeOwner','Creative Owner Extracted')) {
+            $root=Join-Path $env:RUNNER_TEMP $name
+            try {
+              Expand-Archive -LiteralPath $zip -DestinationPath $root
+              Push-Location -LiteralPath $unrelated
+              try {
+                & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File (Join-Path $root 'Run-Creative-Evaluator.ps1') -Action Verify -ExpectedSource '${{ github.sha }}'
+                if ($LASTEXITCODE -ne 0) { throw 'Stock Windows PowerShell verification from unrelated CWD failed' }
+                foreach ($cmd in @('Verify Source and Runtime.cmd','Open Creative Workbench.cmd','Run Gallery Qualification.cmd','Verify Source and Runtime.cmd')) {
+                  & (Join-Path $root $cmd)
+                  if ($LASTEXITCODE -ne 0) { throw "Extracted $cmd failed ($LASTEXITCODE)" }
+                }
+              } finally { Pop-Location }
+              Write-Host "CREATIVE_EXTRACTED_OWNER_GALLERY_PASS ${{ github.sha }} path=$name (hosted ANGLE; not physical acceptance)"
+            } catch {
+              $errors.Add("$name : $_")
+              Write-Host "CREATIVE_EXTRACTED_FAILURE path=$name : $_"
+            } finally {
+              if ((Get-ArchiveSha256 $zip) -ne $expected) { throw 'Inner archive mutated during extracted evaluation' }
+            }
+          }
+          if ($errors.Count -ne 0) { throw ($errors -join '; ') }
+      - name: Retain extracted diagnostics including failure witnesses
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: creative-extracted-windows-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/Creative Owner Extracted/diagnostics/
+            ${{ runner.temp }}/Creative Owner Extracted/candidate-manifest.json
+            ${{ runner.temp }}/CreativeOwner/diagnostics/
+            ${{ runner.temp }}/CreativeOwner/candidate-manifest.json
+          if-no-files-found: warn
+          retention-days: 90

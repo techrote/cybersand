@@ -75,7 +75,7 @@ static func _finish(selected: Dictionary, state: Dictionary, extent: Vector2i) -
 
 # Bresenham centreline unioned with the exact integer-radius native disc lattice.
 # Radius zero is a one-cell line; every cell is submitted at most once.
-static func line(from_cell: Vector2i, to_cell: Vector2i, radius: int, extent: Vector2i, cell_limit: int = MAX_CELLS) -> Dictionary:
+static func line(from_cell: Vector2i, to_cell: Vector2i, radius: int, extent: Vector2i, cell_limit: int = MAX_CELLS, taper: bool = false) -> Dictionary:
 	if not _valid_cell_limit(cell_limit):
 		return _refuse("Operation cell budget must be between 1 and 262144.")
 	if not _valid_extent(extent):
@@ -101,10 +101,17 @@ static func line(from_cell: Vector2i, to_cell: Vector2i, radius: int, extent: Ve
 	var step_x: int = 1 if x < end_cell.x else -1
 	var step_y: int = 1 if y < end_cell.y else -1
 	var error: int = dx + dy
+	# A tapered drag is directed from full radius to a one-cell tip. The
+	# canonical centreline stays identical; only the integer disc radius varies.
+	var distance: int = maxi(absi(to_cell.x-from_cell.x), absi(to_cell.y-from_cell.y))
 	while true:
-		for offset_y: int in range(-radius, radius + 1):
-			for offset_x: int in range(-radius, radius + 1):
-				if offset_x * offset_x + offset_y * offset_y > radius * radius:
+		var brush_radius: int = radius
+		if taper and distance > 0:
+			var travelled: int = maxi(absi(x-from_cell.x), absi(y-from_cell.y))
+			brush_radius = int(radius * (distance-travelled) / distance)
+		for offset_y: int in range(-brush_radius, brush_radius + 1):
+			for offset_x: int in range(-brush_radius, brush_radius + 1):
+				if offset_x * offset_x + offset_y * offset_y > brush_radius * brush_radius:
 					continue
 				if not _include(selected, state, extent, x + offset_x, y + offset_y, cell_limit):
 					return _refuse("Line exceeds the %d-cell operation budget; shorten the line or reduce the radius." % cell_limit)
