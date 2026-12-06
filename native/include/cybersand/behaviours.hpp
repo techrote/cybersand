@@ -87,6 +87,11 @@ struct BehaviourProfile {
     std::uint8_t refractory = 4;         // updates spent recovering after a pulse
     MaterialSet signal_target{};         // an excited cell converts touching members ...
     Material signal_product = Material::Empty;  // ... into this (Empty = no output)
+    // A trigger or enable member that is itself a Signal material counts only
+    // while it is excited (circuits couple across materials); any other member
+    // counts by presence.
+    MaterialSet signal_enable{};         // non-empty: rest cells fire only while touching one
+    std::uint16_t autofire_period = 0;   // >0: rest cells self-fire every N ticks (clock)
 
     // Agents
     std::uint8_t move_chance_log2 = 0;   // move 1 update in 2^n (cadence; anti-jitter)
@@ -116,6 +121,7 @@ struct BehaviourProfile {
     // Replicate also grows into touching members of this set (default: Empty
     // only). Lets static colonies such as coral grow into a liquid.
     MaterialSet replicate_into{};
+    bool replicate_into_empty = true;    // false: grows only by replacing replicate_into
 };
 
 inline constexpr std::size_t kMaxBehaviourProfiles = 16;

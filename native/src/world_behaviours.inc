@@ -104,7 +104,8 @@ bool World::update_behaviours(const BehaviourProfile& p, Material material, std:
         for (unsigned i = 0; i < 4U; ++i) {
             const auto& s = kBehaviourStep[(start + i) & 3U];
             const auto live = get(x + s[0], y + s[1]);  // live re-check
-            if (live != Material::Empty && !behaviour_set_contains(p.replicate_into, live)) continue;
+            if (live == Material::Empty ? !p.replicate_into_empty
+                                        : !behaviour_set_contains(p.replicate_into, live)) continue;
             const auto half = static_cast<std::uint8_t>(energy / 2U);
             // Child gets half the energy and the opposite heading (spreads out).
             changed = write_cell(x + s[0], y + s[1], material,
@@ -123,12 +124,29 @@ bool World::update_behaviours(const BehaviourProfile& p, Material material, std:
     if ((p.primitives & kBehaveSignal) != 0U) {
         const std::uint8_t now = (tick_index_ & 1U) != 0U ? 2U : 1U;
         const std::uint8_t prev = now == 1U ? 2U : 1U;
+        // A touching member of `set` is "on": a Signal material only while it
+        // was excited last tick (same parity rule, so coupling is one cell per
+        // tick too); any other material by presence.
+        const auto touching_on = [&](const MaterialSet& set) {
+            if (set.empty()) return false;
+            for (const auto& s : kBehaviourStep) {
+                const auto m = cursor.visible(x + s[0], y + s[1]);
+                if (m == material || !behaviour_set_contains(set, m)) continue;
+                const auto slot = behaviour_slots_[static_cast<std::size_t>(m) & 0xFFU];
+                const bool signalling = slot != kNoBehaviour &&
+                    (behaviour_profiles_[slot].primitives & kBehaveSignal) != 0U;
+                if (!signalling || state_b(x + s[0], y + s[1]) == prev) return true;
+            }
+            return false;
+        };
         if (b == kSignalRest) {
-            bool fire = find_touching(p.signal_trigger, tx, ty);
+            bool fire = touching_on(p.signal_trigger) ||
+                        (p.autofire_period != 0U && tick_index_ % p.autofire_period == 0U);
             for (unsigned i = 0; !fire && i < 4U; ++i) {
                 const auto& s = kBehaviourStep[i];
                 fire = cursor.visible(x + s[0], y + s[1]) == material && state_b(x + s[0], y + s[1]) == prev;
             }
+            if (fire && !p.signal_enable.empty() && !touching_on(p.signal_enable)) fire = false;
             if (fire) b = now;
         } else if (signal_excited(b)) {
             if (b == now) b = 3U;  // excited two ticks: recover
@@ -139,7 +157,7 @@ bool World::update_behaviours(const BehaviourProfile& p, Material material, std:
             b = b >= static_cast<std::uint8_t>(2U + std::max<std::uint8_t>(p.refractory, 1U))
                     ? kSignalRest : static_cast<std::uint8_t>(b + 1U);
         }
-        if (b != kSignalRest) keep_cell_active(x, y, effects);
+        if (b != kSignalRest || p.autofire_period != 0U) keep_cell_active(x, y, effects);
     }
 
     // --- Lattice: supported structure --------------------------------------

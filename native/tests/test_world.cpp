@@ -2000,7 +2000,7 @@ void test_sandspiel_material_catalog() {
     }
 
     const auto descriptors = cybersand::MaterialRules::descriptors();
-    require(descriptors.size() == 140, "MaterialRules descriptor span has the wrong extent");
+    require(descriptors.size() == 144, "MaterialRules descriptor span has the wrong extent");
     cybersand_material_info info{};
     require(cybersand_material_get_info(static_cast<std::uint16_t>(Material::Lava), &info) == 1,
             "C API could not query imported material information");
@@ -2271,7 +2271,7 @@ void test_building_level_snapshot_round_trip() {
     }
 
     for (const std::int32_t invalid_id : {
-             -1, 10, 140, 255, 256, 65536,
+             -1, 10, 144, 255, 256, 65536,
              std::numeric_limits<std::int32_t>::min(),
              std::numeric_limits<std::int32_t>::max()}) {
         require(!cybersand::demo::valid_material(invalid_id),
@@ -2288,7 +2288,7 @@ void test_building_level_snapshot_round_trip() {
     // Put the bad value at the end so validation must inspect the entire
     // payload before a replacement World can be constructed.
     const auto last_cell = bytes.size() - cybersand::demo::kCellBytes;
-    for (const auto invalid_id : std::array<std::uint8_t, 3>{10U, 140U, 255U}) {
+    for (const auto invalid_id : std::array<std::uint8_t, 3>{10U, 144U, 255U}) {
         bytes[last_cell] = invalid_id;
         bool rejected = false;
         try {
@@ -3754,6 +3754,65 @@ void test_active_materials() {
                     int(count(world, Material::Brine)), int(count(world, Material::Salt)));
         require(agents(world, Material::BrineCoral) >= 8, "brine coral did not grow");
         require(count(world, Material::Brine) < 800 - 8, "coral drank no Brine");
+    }
+    // Pulsar moss drives a fuse wire (cross-material coupling) with no heat.
+    {
+        World world = floor_world();
+        install(world);
+        world.set(29, 99, Material::PulsarMoss);
+        for (std::int64_t x = 30; x <= 50; ++x) world.set(x, 99, Material::FuseWire);
+        world.set(51, 99, Material::Gunpowder);
+        world.set(52, 99, Material::Wall);
+        for (int tick = 0; tick < 100; ++tick) (void)world.tick();
+        require(world.stored_material(51, 99) != Material::Gunpowder, "pulsar did not drive the fuse");
+    }
+    // Hive comb hatches synth-ants on its clock.
+    {
+        World world = floor_world();
+        install(world);
+        for (std::int64_t x = 60; x < 64; ++x) world.set(x, 99, Material::HiveComb);
+        for (int tick = 0; tick < 250; ++tick) (void)world.tick();
+        require(count(world, Material::SynthAnt) > 0, "hive comb hatched nothing");
+    }
+    // Gate wax relays fuse pulses only while touching Metal.
+    for (const bool keyed : {true, false}) {
+        World world = floor_world();
+        install(world);
+        world.set(28, 99, Material::Wall);
+        world.set(29, 98, Material::Wall);
+        world.set(29, 99, Material::Lava);
+        for (std::int64_t x = 30; x <= 40; ++x) world.set(x, 99, Material::FuseWire);
+        for (std::int64_t x = 41; x <= 42; ++x) world.set(x, 99, Material::GateWax);
+        for (std::int64_t x = 43; x <= 55; ++x) world.set(x, 99, Material::FuseWire);
+        world.set(56, 99, Material::Gunpowder);
+        world.set(57, 99, Material::Wall);
+        if (keyed) {  // every gate cell must touch the key
+            world.set(41, 98, Material::Metal);
+            world.set(42, 98, Material::Metal);
+        }
+        for (int tick = 0; tick < 80; ++tick) (void)world.tick();
+        const bool lit = world.stored_material(56, 99) != Material::Gunpowder;
+        require(lit == keyed, keyed ? "keyed gate did not pass the pulse" : "unkeyed gate passed the pulse");
+    }
+    // Mycelium grows through a Wood log (never into air) and leaves Dust.
+    {
+        World world = floor_world();
+        install(world);
+        for (std::int64_t y = 94; y < 100; ++y)
+            for (std::int64_t x = 40; x < 70; ++x) world.set(x, y, Material::Wood);
+        world.set(40, 99, Material::Mycelium);
+        std::size_t peak = 0;
+        for (int tick = 0; tick < 3000; ++tick) {
+            (void)world.tick();
+            if (tick % 50 == 0) peak = std::max(peak, agents(world, Material::Mycelium));
+        }
+        std::size_t outside = 0;
+        for (std::int64_t y = 0; y < 94; ++y)
+            for (std::int64_t x = 0; x < 128; ++x)
+                if (world.stored_material(x, y) == Material::Mycelium) ++outside;
+        std::printf("mycelium peak=%d wood=%d dust=%d ", int(peak), int(count(world, Material::Wood)), int(count(world, Material::Dust)));
+        require(peak >= 10, "mycelium did not spread through the Wood");
+        require(outside == 0, "mycelium grew into air");
     }
 }
 

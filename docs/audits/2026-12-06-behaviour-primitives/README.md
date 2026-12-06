@@ -68,7 +68,7 @@ For example, "flee anything hot" is `repel.add_classes(kClassHot)`. It keeps wor
 - **Presentation (recommended for the integrator):** add active materials to `is_temporally_smoothed_material` in `material_palette.gdshader`, so moving agents cross-fade instead of popping.
 
 ## Provisional active materials (second round)
-Four new material IDs, 132-135 (four more in the third round, below), with flat colours and no art: `NaniteSwarm`, `SynthAnt`, `FuseWire` and `ScaffoldFoam`. Their profiles live in `native/include/cybersand/active_materials.hpp`.
+Four new material IDs, 132-135 (eight more in later rounds, below), with flat colours and no art: `NaniteSwarm`, `SynthAnt`, `FuseWire` and `ScaffoldFoam`. Their profiles live in `native/include/cybersand/active_materials.hpp`.
 - **Workbench:** launch with `--active-materials`. The GDExtension installs the profiles on the simulation thread before the next tick (`CyberNativeCellWorld.set_active_materials_enabled`). Without the flag the materials are inert placeholders.
 - **Brush list:** all four appear (checked on 2026-12-06 by probing `native_materials()` in the project copy). The Workbench launches cleanly, windowed, with gl_compatibility.
 
@@ -89,6 +89,23 @@ Four new material IDs, 132-135 (four more in the third round, below), with flat 
 | Brine coral | Lattice (span 3) + Metabolise (drinks Brine) + Replicate into Brine; starves to Sand | from one seed in a 40×20 Brine pool: a 234-cell reef after 3,000 ticks, and the pool drunk dry |
 
 The definition's `initial_state_a` is the starting energy of a painted metabolising material: 120 for the mite and coral, 200 for the drone.
+
+### Fourth round: circuit materials (IDs 140-143)
+Owner direction: Tripwire gel and Fuse wire, with the ants and mites, are the roots of a "computational matter" system. Complementary materials are wanted, without fixing that system's scope yet.
+
+**Signal coupling (primitive change).** A `signal_trigger` or `signal_enable` member that is itself a Signal material counts only while it was excited last tick, using the same parity rule. Any other member counts by presence.
+- Pulses therefore cross between circuit materials at one cell per tick.
+- `active_materials.hpp` gives every circuit material the shared `signal_materials()` set.
+- Also new: `autofire_period` (clock), `signal_enable` (gating) and `replicate_into_empty`.
+
+| Material | Profile | Tested behaviour |
+|---|---|---|
+| Pulsar moss | Signal; self-fires every 60 ticks; triggered by circuit materials | drives a 21-cell fuse wire into Gunpowder with no heat |
+| Hive comb | Signal; self-fires every 240 ticks; each pulse hatches synth-ants into empty cells beside it | a 4-cell comb hatches ants within 250 ticks |
+| Gate wax | Signal; relays pulses only while each gate cell touches Metal or a creature | fuse, then a 2-cell gate, then fuse: Gunpowder is lit only when Metal keys the gate |
+| Mycelium | Signal + Metabolise (Wood becomes Mycelium); starves slowly to Dust | digests a 30×6 Wood log into a 180-cell conductive network, never growing into air |
+
+Mycelium design note: eating Wood into Dust plus Replicate was tried first. It ate its own growth medium and stalled at 2-6 cells. Digesting Wood directly into more Mycelium spreads through the whole log.
 
 **Primitive changes in this round:**
 - `replicate_into` lets static colonies grow into a liquid.

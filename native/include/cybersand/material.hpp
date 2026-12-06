@@ -157,6 +157,10 @@ enum class Material : std::uint8_t {
     FirefighterDrone = 137,
     TripwireGel = 138,
     BrineCoral = 139,
+    PulsarMoss = 140,
+    HiveComb = 141,
+    GateWax = 142,
+    Mycelium = 143,
 };
 
 enum class MaterialState : std::uint8_t {
@@ -238,7 +242,7 @@ struct MaterialDefinition {
     std::uint8_t viscosity_index;
 };
 
-inline constexpr std::array<MaterialDefinition, 140> kMaterialDefinitions{{
+inline constexpr std::array<MaterialDefinition, 144> kMaterialDefinitions{{
     {"empty", MaterialState::Empty, 0, {8, 11, 18, 255}, false, true, true,
      RuleKernel::None, 0, 0, 0, DensityMotion::None, false, LateralFlowMode::None, 0},
     {"wall", MaterialState::Solid, 65'535, {82, 91, 106, 255}, false, true, true,
@@ -530,6 +534,14 @@ inline constexpr std::array<MaterialDefinition, 140> kMaterialDefinitions{{
      RuleKernel::None, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
     {"brine-coral", MaterialState::Solid, 1'300, {240, 130, 150, 255}, true, true, true,
      RuleKernel::None, 120, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"pulsar-moss", MaterialState::Solid, 900, {90, 120, 230, 255}, false, true, true,
+     RuleKernel::None, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"hive-comb", MaterialState::Solid, 950, {220, 170, 50, 255}, false, true, true,
+     RuleKernel::None, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"gate-wax", MaterialState::Solid, 950, {200, 200, 230, 255}, false, true, true,
+     RuleKernel::None, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"mycelium", MaterialState::Solid, 600, {225, 215, 240, 255}, false, true, true,
+     RuleKernel::None, 160, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
 }};
 
 [[nodiscard]] constexpr const MaterialDefinition& material_definition(Material material) noexcept {
@@ -543,7 +555,7 @@ inline constexpr std::array<MaterialDefinition, 140> kMaterialDefinitions{{
 
 inline constexpr Material kFirstBuildingMaterial = Material::PinePlanks;
 inline constexpr Material kLastBuildingMaterial = Material::HeatShieldTile;
-inline constexpr Material kLastMaterial = Material::BrineCoral;
+inline constexpr Material kLastMaterial = Material::Mycelium;
 static_assert(static_cast<std::size_t>(kLastMaterial) + 1U == kMaterialDefinitions.size());
 
 static_assert(sizeof(Material) == 1, "material identifiers must remain byte-sized");

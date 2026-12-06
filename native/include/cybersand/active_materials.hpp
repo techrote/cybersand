@@ -11,8 +11,23 @@
 
 namespace cybersand {
 
-[[nodiscard]] constexpr std::array<BehaviourProfile, 8> active_material_profiles() noexcept {
-    std::array<BehaviourProfile, 8> rows{};
+// Every Signal material couples to the others: an excited neighbour of any of
+// these triggers a pulse (circuits across materials).
+[[nodiscard]] constexpr MaterialSet signal_materials() noexcept {
+    MaterialSet set{};
+    set.add(Material::FuseWire).add(Material::TripwireGel).add(Material::PulsarMoss)
+        .add(Material::HiveComb).add(Material::GateWax).add(Material::Mycelium);
+    return set;
+}
+
+[[nodiscard]] constexpr MaterialSet with_signals(MaterialSet set) noexcept {
+    const auto signals = signal_materials();
+    for (std::size_t i = 0; i < set.bits.size(); ++i) set.bits[i] |= signals.bits[i];
+    return set;
+}
+
+[[nodiscard]] constexpr std::array<BehaviourProfile, 12> active_material_profiles() noexcept {
+    std::array<BehaviourProfile, 12> rows{};
 
     // Nanite swarm: flying flock drawn to Metal, scattering from heat.
     auto& nanite = rows[0];
@@ -46,7 +61,7 @@ namespace cybersand {
     auto& fuse = rows[2];
     fuse.material = Material::FuseWire;
     fuse.primitives = kBehaveSignal;
-    fuse.signal_trigger.add_classes(kClassHot);
+    fuse.signal_trigger = with_signals(MaterialSet{}.add_classes(kClassHot));
     fuse.signal_target.add(Material::Gunpowder).add_classes(kClassCombustible);
     fuse.signal_product = Material::Fire;
     fuse.refractory = 6;
@@ -91,7 +106,7 @@ namespace cybersand {
     auto& trip = rows[6];
     trip.material = Material::TripwireGel;
     trip.primitives = kBehaveSignal;
-    trip.signal_trigger.add_classes(kClassAgent);
+    trip.signal_trigger = with_signals(MaterialSet{}.add_classes(kClassAgent));
     trip.signal_target.add(Material::Gunpowder).add_classes(kClassCombustible);
     trip.signal_product = Material::Fire;
     trip.refractory = 10;
@@ -111,6 +126,50 @@ namespace cybersand {
     coral.remains = Material::Sand;
     coral.replicate_energy = 150;
     coral.replicate_into.add(Material::Brine);
+
+    // Pulsar moss: a clock. Every blob pulses every 60 ticks and drives any
+    // touching circuit material.
+    auto& pulsar = rows[8];
+    pulsar.material = Material::PulsarMoss;
+    pulsar.primitives = kBehaveSignal;
+    pulsar.autofire_period = 60;
+    pulsar.signal_trigger = signal_materials();
+    pulsar.refractory = 8;
+
+    // Hive comb: a spawner. Each pulse (its own slow clock or a circuit)
+    // hatches synth-ants into empty cells beside it.
+    auto& hive = rows[9];
+    hive.material = Material::HiveComb;
+    hive.primitives = kBehaveSignal;
+    hive.autofire_period = 240;
+    hive.signal_trigger = signal_materials();
+    hive.signal_target.add(Material::Empty);
+    hive.signal_product = Material::SynthAnt;
+    hive.refractory = 20;
+
+    // Gate wax: a switch. Each gate cell relays pulses only while it touches
+    // Metal or a creature (an AND gate with a moving or placeable key); keep
+    // gates short or lay the key along them.
+    auto& gate = rows[10];
+    gate.material = Material::GateWax;
+    gate.primitives = kBehaveSignal;
+    gate.signal_trigger = signal_materials();
+    gate.signal_enable.add(Material::Metal).add_classes(kClassAgent);
+    gate.refractory = 4;
+
+    // Mycelium: a living wire. It spreads only by digesting touching Wood into
+    // more mycelium (never into air), conducts pulses, and once the Wood is
+    // gone slowly starves to Dust. (Eat-to-Dust plus Replicate was tried: it
+    // ate its own growth medium and stalled.)
+    auto& myc = rows[11];
+    myc.material = Material::Mycelium;
+    myc.primitives = kBehaveSignal | kBehaveMetabolise;
+    myc.signal_trigger = with_signals(MaterialSet{}.add_classes(kClassHot));
+    myc.refractory = 6;
+    myc.food.add(Material::Wood);
+    myc.food_waste = Material::Mycelium;
+    myc.food_energy = 8;
+    myc.starve_chance_log2 = 7;
 
     return rows;
 }
