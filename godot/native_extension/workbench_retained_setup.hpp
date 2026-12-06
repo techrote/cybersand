@@ -26,6 +26,7 @@ inline bool workbench_same_authoring_physics(const cybersand::WorldConfig& sourc
     return source.worker_threads == target.worker_threads &&
         source.pressure_gas_compartment_capacity == target.pressure_gas_compartment_capacity &&
         source.workbench_parallel_pressure_heads == target.workbench_parallel_pressure_heads &&
+        source.pressure_bulk_transport == target.pressure_bulk_transport &&
         source.maximum_chunk_count == target.maximum_chunk_count &&
         source.active_chunk_capacity == target.active_chunk_capacity &&
         source.active_core_capacity == target.active_core_capacity &&

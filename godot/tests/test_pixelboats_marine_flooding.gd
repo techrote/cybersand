@@ -4,6 +4,17 @@ extends "res://tests/test_pixelboats_flooding.gd"
 # moving damage and depth control have separate actual Rapier witnesses.
 var records: Array[Dictionary]=[]
 
+func _step() -> void:
+	super._step()
+	var ledger: Dictionary=latest.get("transfer_ledger",{})
+	if ledger.is_empty():
+		_expect(false,"native machinery exposes its conservative mechanism ledger")
+		return
+	var incoming: int=int(ledger.legacy_ingress)+int(ledger.valve_ingress)+int(ledger.ballast_ingress)+int(ledger.breach_ingress)
+	var outgoing: int=int(ledger.legacy_discharge)+int(ledger.ballast_discharge)+int(ledger.bilge_discharge)+int(ledger.emergency_discharge)+int(ledger.breach_discharge)
+	_expect(incoming==int(latest.cumulative_ingress),"every ingress mechanism sums to authoritative custody")
+	_expect(outgoing==int(latest.cumulative_discharge),"every discharge mechanism sums to authoritative custody")
+
 func marine_defaults() -> Dictionary:
 	return {"version":2,"valve_mask":0,"bilge":false,"ingress_per_second":32.0,"bilge_per_second":64.0,
 		"breach_a":0.0,"breach_b":0.0,"breach_a_x":-22.0,"breach_a_y":3.0,"breach_b_x":22.0,"breach_b_y":3.0,
@@ -32,6 +43,18 @@ func fixture(pressure: bool) -> bool:
 func law_witness(pressure: bool) -> void:
 	_expect(fixture(pressure),"v2 marine fixture prepares selected Water law")
 	if initial_quantity<=0: return
+	var empty: Dictionary=world.get_pixelboat_flooding_state()
+	var malformed: Dictionary=empty.duplicate(true)
+	malformed.owners[0].transfer_ledger.ballast_ingress=1
+	_expect(not bool(world.restore_pixelboat_flooding_state(malformed).accepted),"contradictory per-mechanism custody refuses before adoption")
+	_expect(world.get_pixelboat_flooding_state()==empty,"refused mechanism ledger leaves both owners unchanged")
+	malformed=empty.duplicate(true)
+	malformed.owners[0].tank_credit=INF
+	_expect(not bool(world.restore_pixelboat_flooding_state(malformed).accepted),"nonfinite retained pump credit refuses")
+	var legacy: Dictionary=empty.duplicate(true)
+	legacy.owners[0].erase("transfer_ledger")
+	legacy.owners[0].erase("tank_credit")
+	_expect(bool(world.restore_pixelboat_flooding_state(legacy).accepted),"legacy exact cells migrate without inventing mechanism history")
 	_step()
 	_expect(int(latest.quantity)==0,"closed v2 tanks start dry")
 	flood.tank_fill=0.5
@@ -40,11 +63,19 @@ func law_witness(pressure: bool) -> void:
 	_expect(int(latest.quantity)==84*quantum,"target fill reaches exact owned Water quantity")
 	_expect(int(latest.compartment_quantities[0])==42*quantum and int(latest.compartment_quantities[1])==42*quantum,"level target divides between independent tanks")
 	var filled: Dictionary=latest.duplicate(true)
+	var external_before: int=_quantity()
+	# Both PF outlets are now deep in full Water. Trim must use the installed
+	# internal circuit, whose custody does not require exterior receiving room.
+	center.y=95
 	flood.tank_trim=1.0
 	for tick: int in 300: _step()
 	_expect(int(latest.quantity)==84*quantum,"trim retains exact target total")
 	_expect(int(latest.compartment_quantities[0])==0 and int(latest.compartment_quantities[1])==84*quantum,"controlled plumbing physically transfers loading forward")
 	_expect(float(latest.center_of_mass_local.x)>6.0,"actual owned cells determine forward center of mass")
+	_expect(_quantity()==external_before and latest.cumulative_ingress==filled.cumulative_ingress \
+		and latest.cumulative_discharge==filled.cumulative_discharge,"submerged trim moves no external Water")
+	_expect(int(latest.transfer_ledger.trim_transfer)==42*quantum,"internal pump ledger records the actual tank-to-tank quantity")
+	center.y=55
 	flood.emergency_blow=true
 	for tick: int in 240: _step()
 	_expect(int(latest.quantity)==0 and _quantity()==initial_quantity,"emergency pump returns every unit to the real exterior")

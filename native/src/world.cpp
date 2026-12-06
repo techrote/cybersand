@@ -198,6 +198,8 @@ struct World::PressureChunk {
     std::vector<std::uint32_t> visit;
     std::vector<std::int32_t> base_head;
     std::vector<std::uint8_t> rest_certificate;
+    // B2-only downward speed in sixteenths of a cell per tick.
+    std::vector<std::uint8_t> fall;
     std::size_t column_group = std::numeric_limits<std::size_t>::max();
     std::size_t row_group = std::numeric_limits<std::size_t>::max();
     ChunkCoord coordinate{};
@@ -674,6 +676,11 @@ World::World(WorldConfig config)
     inertial_parameters_ = inertial_parameters_for_policy(config_.liquid_solver_policy);
     inertial_parameters_.signed_vertical = config_.inertial_signed_vertical;
     const bool pressure_requested = policy_selects_pressure(config_.liquid_solver_policy);
+    if (config_.pressure_bulk_transport && (!pressure_requested || config_.wave_flow.enabled ||
+        config_.pressure_gas_compartment_capacity != PressureFlowParameters::kCompartmentCapacity ||
+        config_.activity_block_size <= 0 ||
+        (config_.chunk_size + config_.activity_block_size - 1) / config_.activity_block_size > 4))
+        throw std::invalid_argument("Maritime PF bulk requires PressureFlow Water, no Wave, C1024 and <=4x4 activity blocks");
     if (config_.pressure_gas_compartment_capacity != PressureFlowParameters::kCompartmentCapacity &&
         config_.pressure_gas_compartment_capacity != PressureFlowParameters::kAdmittedCompartmentCapacity)
         throw std::invalid_argument("unsupported pressure gas compartment capacity (1024 or 2048)");
@@ -844,6 +851,7 @@ World::World(WorldConfig config)
         wave_->tasks.reserve(config_.maximum_chunk_count * 2U);
         wave_->scratch.reserve(config_.maximum_chunk_count * 2U);
     }
+    if (config_.pressure_bulk_transport) reserve_pressure_bulk();
     initialize_settled_discovery();
 }
 
@@ -1683,6 +1691,7 @@ World::Chunk& World::ensure_chunk(ChunkCoord coord) {
         chunk->pressure = std::make_unique<PressureChunk>(chunk->cells.size(), pressure_->cache != nullptr,
             pressure_->cache != nullptr && pressure_->cache->dormant);
         chunk->pressure->coordinate = coord;
+        if (config_.pressure_bulk_transport) chunk->pressure->fall.assign(chunk->cells.size(), 0U);
         if (pressure_->cache != nullptr) pressure_->cache->cold();
     }
     if (inertial_enabled_) chunk->inertial = std::make_unique<std::vector<InertialSlot>>(chunk->cells.size());
@@ -1906,7 +1915,7 @@ bool World::rule_is_active(Material material, std::uint16_t state_a_value,
     if (!definition.current_rule_available) return false;
     const auto kernel = definition.kernel;
     // wave_flow_v1 owns Water motion in bulk; the per-cell kernel never runs.
-    if (kernel == RuleKernel::Water && wave_ != nullptr) return false;
+    if (kernel == RuleKernel::Water && (wave_ != nullptr || pressure_bulk_ != nullptr)) return false;
     switch (kernel) {
         case RuleKernel::None:
             return false;
@@ -1987,10 +1996,11 @@ bool World::write_cell(std::int64_t x, std::int64_t y, Material material,
     bool family_changed = false;
     if (chunk->pressure != nullptr && (external || reaction_product || before != material)) {
         const auto previous = chunk->pressure->cells[target.index];
+        const auto old_fall=chunk->pressure->fall.empty()?0:chunk->pressure->fall[target.index];
         reset_pressure_cell(*chunk, target.index, before, material, external, effects);
         const auto& current = chunk->pressure->cells[target.index];
         family_changed = previous.overfill != current.overfill || previous.flow != current.flow ||
-                         previous.gas != current.gas;
+                         previous.gas != current.gas || old_fall!=0;
     }
     if (chunk->inertial != nullptr && (external || reaction_product || before != material)) {
         const auto previous = (*chunk->inertial)[target.index];
@@ -2228,10 +2238,11 @@ void World::set_with_quantity_kind(std::int64_t x, std::int64_t y, Material mate
     bool family_changed = false;
     if (chunk.pressure != nullptr) {
         const auto previous = chunk.pressure->cells[target.index];
+        const auto old_fall=chunk.pressure->fall.empty()?0:chunk.pressure->fall[target.index];
         reset_pressure_cell(chunk, target.index, previous_material, material, true, nullptr);
         const auto& current = chunk.pressure->cells[target.index];
         family_changed = previous.overfill != current.overfill || previous.flow != current.flow ||
-                         previous.gas != current.gas;
+                         previous.gas != current.gas || old_fall!=0;
     }
     if (chunk.inertial != nullptr) {
         const auto previous = (*chunk.inertial)[target.index];
@@ -2360,6 +2371,13 @@ std::uint32_t World::exchange_water_quantity(std::int64_t x, std::int64_t y,
     carrier.overfill = next_overfill;
     carrier.flow = next_flow;
     carrier.gas = 0;
+    if (!chunk->pressure->fall.empty()) {
+        auto& fall=chunk->pressure->fall[target.index];
+        // Pump inflow has zero vertical carrier velocity. Quantity-weighted
+        // mixing rounds down, a bounded sub-quantum damping loss.
+        fall=next_quantity ? (deposit ? static_cast<std::uint8_t>(
+            static_cast<std::uint64_t>(fall)*old_quantity/next_quantity) : fall) : 0;
+    }
     if (chunk->granular_arrivals) (*chunk->granular_arrivals)[target.index] = 0;
     cell = Chunk::Cell::for_material(after);
     cell.set_state_a(next_visible);
@@ -3216,6 +3234,13 @@ void World::move_cell(std::int64_t from_x, std::int64_t from_y, std::int64_t to_
         auto& destination_state = destination.pressure->cells[destination_address.index];
         std::swap(source_state, destination_state);
         const auto source_after = swap ? destination_material : Material::Empty;
+        if (!source.pressure->fall.empty() && !destination.pressure->fall.empty()) {
+            auto& a=source.pressure->fall[source_address.index];
+            auto& b=destination.pressure->fall[destination_address.index];
+            std::swap(a,b);
+            if (source_material!=Material::Water) b=0;
+            if (source_after!=Material::Water) a=0;
+        }
         if (source_material != Material::Water) destination_state.overfill = 0, destination_state.flow = 0;
         if (source_material != Material::Empty) destination_state.gas = 0;
         if (source_after != Material::Water) source_state.overfill = 0, source_state.flow = 0;
@@ -4610,6 +4635,7 @@ void World::begin_tick(TickStats& stats) {
     // Serial, deterministic gas topology and head preparation. It may wake
     // sleeping blocks, so it precedes the active-chunk list for this tick.
     if (pressure_ != nullptr) prepare_pressure_tick();
+    if (pressure_bulk_ != nullptr) advance_pressure_bulk(stats);
     // Bulk strip-parallel Water rounds; they may wake blocks for other materials.
     if (wave_ != nullptr) advance_wave_flow(stats);
 
@@ -5748,6 +5774,7 @@ void World::copy_rgba(RectI64 region, std::span<std::uint8_t> destination, std::
 #include "world_pressure_cache.inc"
 #include "world_pressure_gas_cache.inc"
 #include "world_pressure.inc"
+#include "world_pressure_bulk.inc"
 #include "world_inertial.inc"
 #include "world_ballistic.inc"
 

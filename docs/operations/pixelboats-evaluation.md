@@ -23,7 +23,7 @@ extraction. Open **Open Pixelboats.cmd**. The launcher verifies the sealed paylo
 prepares a separate runnable copy for Godot's mutable imports and opens Pixelboats
 inside the ordinary shared Workbench. No development commands are required.
 
-The cumulative Hydrodynamic Renaissance-003 source adds four expedition
+The cumulative Maritime Renaissance candidate retains four expedition
 entries for newly sealed evaluators, each starting the ordinary Workbench at
 1024 high × 8192 wide with the associated physical vessel. These are fresh
 authored starts, not teleports or an assertion of completed route qualification.
@@ -197,6 +197,13 @@ Ordinary Workbench Save records an authored start. The native CYPS6 checkpoint
 additionally preserves Wave state, actuator phase and internal compartment cells.
 Live voyages currently require **Wave Flow**. PressureFlow, Current and Inertial
 Water remain playable comparisons but do not support this live-voyage format.
+**PF bulk (experimental)** is a separate comparison in **World / vessel**. It
+transports coherent Water columns and falling bodies of Water using pressure
+heads and a retained downward carrier. It supports the same conservative vessel
+tanks and physical hydrodynamic consumer; it does not use the Wave travelling
+driver and does not yet admit `.cyboat` voyages. Select it before creating a fresh
+authored world. Its native checkpoints have their own strict CYPS8 identity;
+they cannot silently change into Wave or ordinary PressureFlow.
 **Save voyage** pauses both owners and writes the live cellular state, compartment
 water, current physical transforms and velocities, ballast, trim, equipment and
 camera into a checksummed `.cyboat` file. **Open voyage** stages a replacement and

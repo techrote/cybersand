@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "mission": "PIXELBOATS-MARITIME-RENAISSANCE-004",
-  "checkpoint": 6,
+  "checkpoint": 7,
   "disposition": "Draft/HOLD pending owner physical Windows evaluation",
   "principal_canvas_height_width": [
     1024,
     8192
   ],
-  "purpose": "First cumulative maritime checkpoint: explicit distributed hull hydrodynamics and finite shaft power; one empirical Water force owner; actual cross-vessel towing and salvage constraints; conservative damage, tanks and depth control; four authored maritime operations; explicit PressureFlow adapter and bounded large repair; opt-in exact pressure compaction; historical voyage migration and wet two-vessel continuation. Retain all inherited source, expedition, graphical and extracted Windows populations. Draft/HOLD."
+  "purpose": "Cumulative maritime correction: preserve the Linux GLIBC 2.34 ABI floor; sustain generation-fenced rigid-pose publication; meter conservative internal tank trim with separate custody streams; admit authenticated PF bulk B2 and large PressureFlow repair through the actual World owner; retain Wave voyage migration and exact wet towing continuation. Four workers for fresh large maritime starts, exact optional cache-work avoidance, functional finite-power Lab controls and original cargo hydrodynamics. All inherited source, expedition, graphical and extracted Windows populations retained. Draft/HOLD; source-matched qualification required."
 }

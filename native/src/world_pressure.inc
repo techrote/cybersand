@@ -63,6 +63,8 @@ World::WorkbenchLiquidTransfer World::inherit_workbench_liquid_state(const World
     bool allow_conversion, bool normalize_water) {
     require_healthy();
     source.require_healthy();
+    if (config_.pressure_bulk_transport!=source.config_.pressure_bulk_transport)
+        throw std::invalid_argument("Changing the PF bulk law requires a fresh World");
     if (canvas.x != 0 || canvas.y != 0 || canvas.width < 1 || canvas.height < 1 ||
         canvas.width > setup::kMaximumFiniteSetupSide || canvas.height > setup::kMaximumFiniteSetupSide ||
         &source == this || tick_in_progress_ || source.tick_in_progress_ || tick_index_ != 0 ||
@@ -173,6 +175,9 @@ World::WorkbenchLiquidTransfer World::inherit_workbench_liquid_state(const World
                         transfer.preserved_overfill += from.overfill;
                     }
                     if (keep_gas && from.gas && destination) destination->pressure->cells[i].gas=from.gas;
+                    if (config_.pressure_bulk_transport && destination && material==Material::Water &&
+                        destination->cells[i].material_value()==Material::Water)
+                        destination->pressure->fall[i]=origin->pressure->fall[i];
                 }
             }
             if (!origin->inertial || !source.inertial_family(material)) continue;
@@ -363,6 +368,7 @@ void World::reset_pressure_cell(Chunk& chunk, std::size_t index, Material before
         }
     }
     state = {};
+    if (!chunk.pressure->fall.empty()) chunk.pressure->fall[index]=0;
     if (after == Material::Empty && !external) state.gas = kVacuumLabel;
 }
 
@@ -2281,6 +2287,7 @@ std::uint64_t World::physical_state_hash_impl(std::optional<LiquidStateProjectio
         // physical hash stream remains byte-for-byte unchanged for C1024.
         if (config_.pressure_gas_compartment_capacity != PressureFlowParameters::kCompartmentCapacity)
             hash_integer(hash, config_.pressure_gas_compartment_capacity);
+        if (config_.pressure_bulk_transport) hash_integer(hash,std::uint64_t{0x62756c6b2d747270ULL});
     }
     hash_integer(hash, static_cast<std::uint64_t>(pending_explosions_.size()));
     for (const auto& event : pending_explosions_) {
@@ -2369,6 +2376,8 @@ std::uint64_t World::physical_state_hash_impl(std::optional<LiquidStateProjectio
             hash_integer(hash, temperature);
             hash_integer(hash, side.overfill);
             hash_integer(hash, side.flow);
+            if (config_.pressure_bulk_transport && material==Material::Water)
+                hash_integer(hash,chunk->pressure->fall[index]);
             hash_integer(hash, side.gas);
             if (inertial_enabled_) {
                 hash_integer(hash,motion.vx); hash_integer(hash,motion.vy);
@@ -2588,7 +2597,8 @@ std::vector<std::uint8_t> World::save_physical_state() const {
                                           (physical_state_format_version() == 5U ? 8U : 0U) |
                                           (wave_ != nullptr ? 16U : 0U) |
                                           (wave_ != nullptr && granular_arrival_enabled_ ? 32U : 0U) |
-                                          (wave_ != nullptr && transient_obstacles_->granular_wrenches ? 64U : 0U)));
+                                          (wave_ != nullptr && transient_obstacles_->granular_wrenches ? 64U : 0U) |
+                                          (config_.pressure_bulk_transport ? 128U : 0U)));
         if (physical_state_format_version() == 5U) {
             out.put(PressureFlowParameters::kCapacityContractVersion);
             out.put(config_.pressure_gas_compartment_capacity);
@@ -2684,10 +2694,14 @@ std::vector<std::uint8_t> World::save_physical_state() const {
         if (chunk.temperatures != nullptr)
             for (const auto value : *chunk.temperatures) out.put(value);
         if (chunk.pressure != nullptr) {
-            for (const auto& side : chunk.pressure->cells) {
+            for (std::size_t index=0;index<chunk.pressure->cells.size();++index) {
+                const auto& side=chunk.pressure->cells[index];
                 out.put(side.overfill);
                 out.put(side.flow);
                 out.put(side.gas);
+                if (config_.pressure_bulk_transport)
+                    out.put(chunk.cells[index].material_value()==Material::Water
+                        ? chunk.pressure->fall[index] : std::uint8_t{0});
             }
         }
         if (chunk.inertial != nullptr) for (const auto& s:*chunk.inertial) {
@@ -2801,9 +2815,10 @@ std::unique_ptr<World> World::restore_physical_state(const WorldConfig& executio
     StateReader in(body);
     if (in.get<std::uint32_t>() != kPhysicalStateMagic) refuse_state("bad magic");
     const auto format=in.get<std::uint32_t>();
-    if (format != 2U && format != 3U && format != 4U && format != 5U && format != 6U)
+    if (format != 2U && format != 3U && format != 4U && format != 5U && format != 6U && format != 8U)
         refuse_state("unknown format version");
     if ((format == 6U) != execution.wave_flow.enabled) refuse_state("saved and requested Wave law disagree");
+    if ((format == 8U) != execution.pressure_bulk_transport) refuse_state("saved and requested PF bulk law disagree");
     // WorldConfig contains the fixed transport catalogue. Keep preparation's
     // copy off the caller/decoder stack (notably MSVC debug's 1 MiB default).
     auto config_owner = std::make_unique<WorldConfig>(execution);
@@ -2860,6 +2875,9 @@ std::unique_ptr<World> World::restore_physical_state(const WorldConfig& executio
             refuse_state("unknown CYPS5 extension set");
         if (format == 6U && ((extensions & ~114U) != 0U || (extensions & 16U) == 0U))
             refuse_state("unknown CYPS6 Wave extension set");
+        if (format == 8U && ((extensions & ~135U) != 0U || (extensions & 128U) == 0U ||
+            ((extensions & 4U) != 0U && (extensions & 1U) == 0U)))
+            refuse_state("unknown CYPS8 PF bulk extension set");
     }
     // A high-capacity state must never silently upgrade an ordinary receiving
     // World. CYPS2/3/4 are pinned to the historical C1024 contract.
@@ -3047,6 +3065,12 @@ std::unique_ptr<World> World::restore_physical_state(const WorldConfig& executio
                 side.gas = in.get<std::uint32_t>();
                 const auto& cell = chunk.cells[index];
                 const auto material = cell.material_value();
+                if (format==8U) {
+                    const auto fall=in.get<std::uint8_t>();
+                    if (fall>96U || (fall!=0U && material!=Material::Water))
+                        refuse_state("PF bulk fall speed outside its carrier domain");
+                    chunk.pressure->fall[index]=fall;
+                }
                 if (side.overfill != 0U && (material != Material::Water || cell.state_a_value() != maximum_water ||
                                             side.overfill > maximum_water))
                     refuse_state("overfill outside its invariant");

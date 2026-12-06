@@ -1,0 +1,58 @@
+{
+  "archive_bytes": 2320243,
+  "archive_sha256": "29e055d0eb128bf2dd2698c2180f29b3f4857fdea2a5d313bfebd9679853c972",
+  "artifact_id": 15977397496,
+  "artifact_url": "https://github.com/techrote/cybersand/actions/runs/47624755172/artifacts/15977397496",
+  "disposition": "Adverse candidate; no Windows runtime or engine/portable qualification produced; CP05 remains strongest fully qualified checkpoint",
+  "evaluator_contract_tests": 37,
+  "failure": "Linux ABI floor requires GLIBC2.35; retained gate requires2.34",
+  "job_id": 146003592904,
+  "native_bytes": 5849560,
+  "native_job": {
+    "archive_bytes": 14894,
+    "archive_sha256": "ec5909d2231c1d53b6ff56c24f183902706f803e49dafa1c8713b092aa8a5e3c",
+    "artifact_id": 15977828951,
+    "artifact_url": "https://github.com/techrote/cybersand/actions/runs/47624755172/artifacts/15977828951",
+    "conclusion": "success",
+    "job_id": 146003592620,
+    "original_logs_sha256": {
+      "build-native.log": "8ead99d832a54a80383de10932de4e5be9c1066173f97e2792830d3e3e43725f",
+      "hydromechanics-sanitizers.log": "1dcb8efc93e711949663bfa98de8782f4e13272e5a984d3b8ea790dc5002c359",
+      "hydromechanics.log": "1dcb8efc93e711949663bfa98de8782f4e13272e5a984d3b8ea790dc5002c359",
+      "native.log": "3e0b78e7e09e3a7f2568531b6861626300a0291c479fcc3ddf487f387396e446",
+      "pixelboat-compartments-sanitizers.log": "3f389efa7870f3e377585bba18fd24a7fd4ba4160db929603564eff98c255bd0",
+      "pixelboat-compartments.log": "3f389efa7870f3e377585bba18fd24a7fd4ba4160db929603564eff98c255bd0",
+      "water-contracts.log": "508ee8a5d0d3aef12b51e950106674d5ca9ae8dfc013511957ab4dd43ac92c6c",
+      "water-sanitizers.log": "c16d5fdaa548f22bb829e4b9eebbcc8e2e461a870b4416e789113da29be4f7f6"
+    },
+    "populations": {
+      "compartment_checks": 176811,
+      "compartment_sanitized_checks": 176811,
+      "marine_water_checks": 35995,
+      "marine_water_sanitized_checks": 35995,
+      "native_hydromechanics_checks": 2711,
+      "native_hydromechanics_sanitized_checks": 2711,
+      "original_native_tests": 192,
+      "prepared_move_checks": 168,
+      "prepared_move_native_ticks": 32,
+      "wave_body_boundary_scripted_waterline_crossings": 350,
+      "wave_body_boundary_ticks": 6000,
+      "wave_registered_tests": 38,
+      "wave_spill_registered_tests": 47
+    }
+  },
+  "native_sha256": "1d18ff6eb0796ff88fa581515d57bb8eb830b0b5571010c883a012de55abd8be",
+  "new_import": "hypot@GLIBC_2.35",
+  "next_action": "Replace new hypot call with bounded or scaled sqrt norm and repeat unchanged ABI and complete qualification gates",
+  "pinned_compiler": "GCC 13.3.0",
+  "pinned_linker": "GNU ld 2.42",
+  "run_url": "https://github.com/techrote/cybersand/actions/runs/47624755172",
+  "schema": "pixelboats-maritime-004-adverse-build-v1",
+  "source_commit": "bae26abed4174d16a15525339f071f82db986b3b",
+  "source_inventory_verified_against_git": {
+    "build_inputs": 1875,
+    "source_inputs": 124
+  },
+  "source_location": "native/include/cybersand/hydromechanics.hpp:147",
+  "source_tree": "c682931195b536c798aa6a75745ce238272a8a65"
+}

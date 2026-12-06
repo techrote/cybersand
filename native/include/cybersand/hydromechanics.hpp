@@ -23,6 +23,18 @@ inline Vec blend_water_velocity(Vec a, double wet_a, Vec b, double wet_b, double
     return total>0. ? a*(wa/total)+b*(wb/total) : Vec{};
 }
 
+// Equivalent capped two-component speed without importing the build host's
+// newer hypot symbol (the portable Linux runtime retains its GLIBC 2.34 floor).
+// Clamp before squaring and scale small components to preserve tiny speeds.
+inline double bounded_planing_speed(double forward, double entering, double maximum) {
+    forward=std::abs(forward); entering=std::abs(entering);
+    if (forward>=maximum || entering>=maximum) return maximum;
+    const double scale=std::max(forward,entering);
+    if (scale==0.) return 0.;
+    const double x=forward/scale,y=entering/scale;
+    return std::min(maximum,scale*std::sqrt(x*x+y*y));
+}
+
 // Version 1: cell-coordinate, displaced-volume hydrostatics and wet-surface
 // resistance. The adapter supplies bounded reconstructed water observations;
 // this pure wrench model neither owns nor modifies material or physics state.
@@ -144,7 +156,7 @@ struct Accumulator {
                 const double characteristic=std::sqrt(body.gravity*body.length);
                 const double t=std::clamp((speed/characteristic-.30)/.50,0.,1.);
                 const double activation=t*t*(3.-2.*t);
-                const double bounded_speed=std::min(std::hypot(speed,entering),4.*characteristic);
+                const double bounded_speed=bounded_planing_speed(speed,entering,4.*characteristic);
                 const double incidence=std::min(std::atan2(entering,speed),.5);
                 // Linear normal pressure of an ideal planar planing plate.
                 // The existing normal-drag term supplies the quadratic

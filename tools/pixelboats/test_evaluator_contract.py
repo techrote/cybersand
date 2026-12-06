@@ -12,6 +12,30 @@ import qualify
 import package
 
 
+def science_metrics():
+    """Synthetic parser fixtures, never represented as actual-engine evidence."""
+    metrics = {"force_population":[], "vessel_population":[]}
+    for vessel in qualify.MARITIME_HULLS:
+        metrics["force_population"].append({"vessel":vessel,"area":100,"maximum_displaced_hull_mass":2,
+            "dry_hull_mass":1,"restoring_gradient":-1,"timestep_force_error":0,"timestep_torque_error":0,
+            "curves":[{"speed":speed,"drag":speed,"dynamic_lift":0,"froude":0,"wet_area":50,
+                "resistance_scale":1,"capacity_scale":1} for speed in (0,12,24,48,72,96)]})
+        phase = {"mean_y":90,"mean_angle":0,"mean_vertical_velocity":0,"mean_absolute_spin":0,
+            "minimum_dissipation":0,"hull_mass":1,"inertia":100,"position":[100,90],
+            "velocity":[0,0],"center_of_mass_local":[0,0]}
+        metrics["vessel_population"].append({"vessel":vessel,"rest":dict(phase),
+            "loaded":dict(phase,hull_mass=2,inertia=110,mean_y=91),
+            "stern_trim":dict(phase,center_of_mass_local=[-1,0]),"bow_trim":dict(phase,center_of_mass_local=[1,0]),
+            "recovered":dict(phase),"driven":dict(phase,position=[110,90],velocity=[10,0]),
+            "coasting":dict(phase,velocity=[5,0]),
+            "paired_trim":[dict(phase,trim=-.6,mean_angle=-.02),dict(phase,trim=.6,mean_angle=.02)]})
+    return metrics
+
+
+def science_log(metrics, checks=667):
+    return "PIXELBOATS_MARITIME_SCIENCE_METRICS "+json.dumps(metrics)+f"\nPIXELBOATS_MARITIME_SCIENCE: {checks} checks, 0 failures\n"
+
+
 class QualificationEvidence(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
@@ -63,7 +87,7 @@ class QualificationEvidence(unittest.TestCase):
         marine_voyage = {"suite":"pixelboats_marine_voyage","passed":True,"completed":True,
             "fresh_process":True,"checks":34,"failures":[],"child_mode":False,"creation_only":False,
             "process_nonce":"5"*32,"source_revision":"a"*40,"native_sha256":"b"*64}
-        marine_voyage["child"] = {**marine_voyage,"checks":51,"child_mode":True,"process_nonce":"6"*32,
+        marine_voyage["child"] = {**marine_voyage,"checks":55,"child_mode":True,"process_nonce":"6"*32,
             "comparison":{"exact_world_bytes":True,"exact_world_hash":True,"exact_internal_cells":True,
                           "exact_internal_quantity":True,"continued_target_distance":2.0,"continued_peak_load":15.0}}
         text = {
@@ -92,6 +116,8 @@ class QualificationEvidence(unittest.TestCase):
             "test_pixelboats_water_driver": "PIXELBOATS_WATER_DRIVER: PASS (269 checks, 0 failures)\n",
             "test_pixelboats_hydromechanics": "PIXELBOATS_HYDROMECHANICS: 81 checks, 0 failures\n",
             "test_pixelboats_maritime_hydrodynamics": "PIXELBOATS_MARITIME_HYDRODYNAMICS: 791 checks, 0 failures\n",
+            "test_pixelboats_maritime_science": science_log(science_metrics()),
+            "test_pixelboats_pose_publication": "PIXELBOATS_POSE_PUBLICATION: 3800 checks, 0 failures\n",
             "test_pixelboats_towing": "PIXELBOATS_TOWING: 44 checks, 0 failures\n",
             "test_pixelboats_marine_voyage": "PIXELBOATS_MARINE_VOYAGE_RESULT "+json.dumps(marine_voyage)+"\n",
             "test_pixelboats_maritime_workbench": "PIXELBOATS_MARITIME_WORKBENCH_RESULT "+json.dumps({
@@ -100,7 +126,18 @@ class QualificationEvidence(unittest.TestCase):
                     {"route":route,"body_count":count,"peak_load":15.0,"target_before":[200.0,300.0],"target_after":[180.0,300.0]}
                     for route,count in (("cargo_route",12),("archipelago",11))]})+"\n",
             "test_pixelboats_marine_operations": "PIXELBOATS_MARINE_OPERATIONS: 8767 checks, 0 failures\n",
-            "test_pixelboats_marine_flooding": "PIXELBOATS_MARINE_FLOODING: 19360 checks, 0 failures\n",
+            "test_pixelboats_marine_flooding": "PIXELBOATS_MARINE_FLOODING: 24896 checks, 0 failures\n",
+            "test_pixelboats_pressure_bulk_flooding": "PIXELBOATS_PRESSURE_BULK_FLOODING: 12451 checks, 0 failures\n",
+            "test_pixelboats_pressure_bulk_mechanics": "PIXELBOATS_PRESSURE_BULK_MECHANICS: 481 checks, 0 failures\n",
+            "test_pixelboats_pressure_workbench": "PIXELBOATS_PRESSURE_WORKBENCH_RESULT "+json.dumps({
+                "suite":"pixelboats_pressure_workbench","passed":True,"completed":True,"checks":1834,"failures":[],
+                "source_revision":"a"*40,"native_sha256":"b"*64,"headless":True,
+                "profiles":[{"solver":solver,"extent":[8192,1024],"body_count":11,"completed":True,"camera_far":True,
+                    "physical_ticks":180,"native_ticks":179,"initial_water_cells":815130,"water_quantity":208066740,
+                    "rendered_fps":None,"start":[170.,580.],"finish":[230.,580.],
+                    "native_step_ms":{"p50":10.,"p95":15.,"p99":20.},"coupled_step_ms":{"p50":20.,"p95":25.,"p99":30.},
+                    "publication":[{"rectangles":12,"bytes":1000,"render_serial":i+2,"acknowledged_serial":i+1} for i in range(6)]}
+                    for solver in ("pressure","pressure_bulk")]})+"\n",
             "test_pixelboats_voyage_migration": "PIXELBOATS_VOYAGE_MIGRATION_RESULT "+json.dumps({
                 "suite":"pixelboats_voyage_migration","passed":True,"checks":58,"failures":[],
                 "legacy_file_sha256":"cefb35d809926460c9e4c5a518e4160d842e13a96cd98e6cdc771174f585632e",
@@ -138,10 +175,13 @@ class QualificationEvidence(unittest.TestCase):
     def test_maritime_populations_and_unique_success_are_required(self):
         for name, marker, minimum in (
             ("test_pixelboats_maritime_hydrodynamics", "PIXELBOATS_MARITIME_HYDRODYNAMICS", 791),
+            ("test_pixelboats_pose_publication", "PIXELBOATS_POSE_PUBLICATION", 3800),
             ("test_pixelboats_towing", "PIXELBOATS_TOWING", 44),
             ("test_pixelboats_render_pending", "PIXELBOATS_RENDER_PENDING", 65),
             ("test_pixelboats_marine_operations", "PIXELBOATS_MARINE_OPERATIONS", 8767),
-            ("test_pixelboats_marine_flooding", "PIXELBOATS_MARINE_FLOODING", 19360),
+            ("test_pixelboats_marine_flooding", "PIXELBOATS_MARINE_FLOODING", 24896),
+            ("test_pixelboats_pressure_bulk_flooding", "PIXELBOATS_PRESSURE_BULK_FLOODING", 12451),
+            ("test_pixelboats_pressure_bulk_mechanics", "PIXELBOATS_PRESSURE_BULK_MECHANICS", 481),
         ):
             footer = f"{marker}: {minimum} checks, 0 failures\n"
             self.assertEqual(qualify.completion(name, footer)["checks"], minimum)
@@ -159,9 +199,32 @@ class QualificationEvidence(unittest.TestCase):
             with self.subTest(field=key),self.assertRaises(ValueError):
                 qualify.completion("test_pixelboats_voyage_migration","PIXELBOATS_VOYAGE_MIGRATION_RESULT "+json.dumps(receipt)+"\n")
 
+    def test_science_requires_all_hulls_force_curves_and_actual_load_response(self):
+        base = science_metrics()
+        changes = [("force_population",base["force_population"][:-1]),
+            ("force_population",0,"vessel","pixelboat_skiff"),
+            ("force_population",0,"restoring_gradient",0),
+            ("force_population",0,"timestep_force_error",.002),
+            ("force_population",0,"curves",[]),
+            ("vessel_population",0,"loaded","hull_mass",1),
+            ("vessel_population",0,"driven","position",[100,90]),
+            ("vessel_population",0,"coasting","velocity",[10,0]),
+            ("vessel_population",0,"paired_trim",1,"mean_angle",-.02)]
+        for change in changes:
+            metrics = copy.deepcopy(base)
+            target = metrics
+            for key in change[:-2]: target = target[key]
+            target[change[-2]] = change[-1]
+            with self.subTest(change=change),self.assertRaises(ValueError):
+                qualify.completion("test_pixelboats_maritime_science",science_log(metrics))
+        for text in (science_log(base,666),science_log(base)*2,
+                     science_log(base).replace("0 failures","1 failures")):
+            with self.assertRaises(ValueError):
+                qualify.completion("test_pixelboats_maritime_science",text)
+
     def test_marine_voyage_requires_two_exact_continued_lifetimes(self):
         base = next(row["completion"] for row in self.report["results"] if row["name"] == "test_pixelboats_marine_voyage")
-        changes = [("checks", 33), ("completed", False), ("child", "checks", 50),
+        changes = [("checks", 33), ("completed", False), ("child", "checks", 54),
             ("child", "process_nonce", base["process_nonce"]), ("child", "native_sha256", "c"*64),
             ("child", "comparison", "exact_internal_cells", False),
             ("child", "comparison", "continued_target_distance", .5),
@@ -173,6 +236,17 @@ class QualificationEvidence(unittest.TestCase):
             target[change[-2]] = change[-1]
             with self.subTest(change=change), self.assertRaises(ValueError):
                 qualify.completion("test_pixelboats_marine_voyage", "PIXELBOATS_MARINE_VOYAGE_RESULT "+json.dumps(receipt)+"\n")
+
+    def test_pressure_consumers_require_complete_distinct_native_laws(self):
+        base = next(row["completion"] for row in self.report["results"] if row["name"] == "test_pixelboats_pressure_workbench")
+        for field,value in (("solver","wave"),("extent",[512,512]),("body_count",5),
+                            ("physical_ticks",179),("native_ticks",178),("camera_far",False),
+                            ("finish",[170.,580.]),("rendered_fps",60.),("water_quantity",1),
+                            ("publication",[]),("native_step_ms",{"p50":10,"p95":5,"p99":20})):
+            receipt = copy.deepcopy(base)
+            receipt["profiles"][0][field] = value
+            with self.subTest(field=field),self.assertRaises(ValueError):
+                qualify.completion("test_pixelboats_pressure_workbench", "PIXELBOATS_PRESSURE_WORKBENCH_RESULT "+json.dumps(receipt)+"\n")
 
     def test_authored_operations_require_real_rosters_and_motion(self):
         base = next(row["completion"] for row in self.report["results"] if row["name"] == "test_pixelboats_maritime_workbench")

@@ -109,6 +109,19 @@ struct Compartments {
         }
         return requested-amount;
     }
+    // One finite internal pump moves existing custody between the exact two
+    // reservoirs. Stage both sides; no World inventory or mass is introduced.
+    std::uint32_t transfer(std::size_t source,std::size_t target,
+            std::uint32_t limit,std::uint16_t quantum) {
+        if (source>=kCompartments || target>=kCompartments || source==target || !valid(quantum)) return 0;
+        const auto amount=static_cast<std::uint32_t>(std::min({static_cast<std::uint64_t>(limit),
+            quantity(source),room(target,quantum)}));
+        if (!amount) return 0;
+        auto staged=*this;
+        if (staged.drain(source,amount)!=amount || staged.receive(target,amount,quantum)!=amount) return 0;
+        cells=staged.cells;
+        return amount;
+    }
     // Actuated, distributed internal equalization manifold. Transfer at most
     // the caller's integer budget toward equal quantities; no external cell or
     // ingress/discharge ledger is touched. Stage both sides atomically. This
@@ -120,10 +133,7 @@ struct Compartments {
         const auto amount=static_cast<std::uint32_t>(std::min<std::uint64_t>(limit,difference/2U));
         if (!amount) return 0;
         const std::size_t source=aft>fore ? 0U : 1U;
-        auto staged=*this;
-        if (staged.drain(source,amount)!=amount || staged.receive(1U-source,amount,quantum)!=amount) return 0;
-        cells=staged.cells;
-        return amount;
+        return transfer(source,1U-source,amount,quantum);
     }
     void relax(double gx,double gy,std::uint16_t quantum,std::uint64_t tick) {
         if (!valid(quantum) || !std::isfinite(gx) || !std::isfinite(gy)) return;

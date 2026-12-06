@@ -420,8 +420,9 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
         config->ballistic_water = {};
         config->inertial_signed_vertical = false;
         config->wave_flow = {};
+        config->pressure_bulk_transport = false;
         for (const char* key : {"workbench_ballistic", "workbench_inertial_signed", "workbench_face_release",
-                                "workbench_wave_flow"}) {
+                                "workbench_wave_flow", "workbench_pressure_bulk"}) {
             if (!options.has(key)) continue;
             if (!workbench || options[key].get_type() != Variant::BOOL)
                 throw std::invalid_argument("Experimental Water options require the workbench and a boolean value");
@@ -431,6 +432,7 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
         config->ballistic_water.face_release = config->ballistic_water.enabled &&
             static_cast<bool>(options.get("workbench_face_release", false));
         config->wave_flow.enabled = options.get("workbench_wave_flow", false);
+        config->pressure_bulk_transport = options.get("workbench_pressure_bulk", false);
         if (config->wave_flow.enabled && config->transport_policy.configured) {
             if (!prepared_liquid_detail::is_workbench_baseline_transport(config->transport_policy))
                 throw std::invalid_argument("Workbench Wave Flow requires the exact Baseline transport profile; custom transport is not supported");

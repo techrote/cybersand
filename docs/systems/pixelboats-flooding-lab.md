@@ -111,8 +111,13 @@ fracture, and bilge recovery does not repair a breach.
 
 `tank_fill` selects a finite fraction of the shared 168-cell capacity; `tank_trim`
 distributes that requested total between the two reservoirs without changing its
-total. `tank_rate` bounds the actuator flow. The current external-port routing
-meters only accepted World transfers. Emergency blow selects a 64-cell/second
+total. `tank_rate` bounds one shared actuator budget. The pump first transfers
+existing inventory directly between the two real reservoirs. Only the net
+difference between requested and current total can require exterior intake or
+discharge. Re-trimming therefore works even with full PF cells around both
+exterior outlets. The two external branches share the remaining budget in
+proportion to their inventory error; one side does not arbitrarily fill first.
+Zero pump rate stops and clears outstanding demand credit. Emergency blow selects a 64-cell/second
 installed discharge path; it retains every quantity whose outlet is blocked.
 The explicit equalisation manifold remains independent. A damaged tank can keep
 admitting Water while its pump runs, with both directions booked.
@@ -180,6 +185,14 @@ Marine observations add breach severities, requested/actual fill, trim, actuator
 rate and emergency state. Local flow sampling is solver-specific: Wave provides
 retained horizontal face-flux estimates, PressureFlow uses its finite flow
 sidecar, and unavailable velocity components remain explicitly unobserved.
+
+`transfer_ledger` identifies valve intake, ballast intake/discharge, bilge,
+emergency discharge, breach ingress/discharge, internal trim transfer and the
+equalisation manifold. External mechanism sums must exactly match cumulative
+ingress/discharge; neither internal circuit enters those sums. Restoring an old
+checkpoint preserves its historical totals in explicit legacy fields instead
+of inventing a retrospective split. The shared fractional `tank_credit` and
+all per-mechanism counts survive the same prepared native save boundary.
 
 ## Persistence and lifecycle
 
@@ -315,6 +328,19 @@ two-vessel voyage passed 34 creator and 51 independent reopener checks. These
 counts identify populations, not owner-platform or cross-platform acceptance.
 The final selected source must rerun them after force-owner corrections and any
 later pump changes. Historical populations and adverse logs remain retained.
+
+Long submerged operation exposed float rotation-basis drift in the pinned
+Rapier transform. Previously the packet used that basis for proxy centers but
+published only its angle; native reconstruction eventually disagreed beyond its
+unchanged tolerance. The bridge now admits only the existing bounded rigid-basis
+contract, then uses one angle-and-origin transform for copied COM, proxies,
+display and response history. It never changes the PhysicsServer transform or
+momentum and still rejects scale, shear, reflections and nonfinite transforms.
+The targeted pose-publication fixture retains the original mismatch refusal and
+completed 3,780 actual steps, with exact Water custody, in a local diagnostic
+CP07-native run: 3,800 checks passed. Observed basis error reached 8.23e-6 and
+the old mixed-basis packet would have refused 489 frames. This is a publication
+representation correction, not a relaxed physical or native admission limit.
 
 Physical Windows quality, freely moving compound stress, save/reopen, sustained
 large-world traversal and a packaged evaluator remain independent integration

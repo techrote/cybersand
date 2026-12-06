@@ -10,7 +10,7 @@
 // adapter creates no Water state and never prepares or consumes a pressure head.
 namespace cybersand::marine_water {
 
-enum class Solver : std::uint8_t { Current, Wave, PressureFlow, Inertial };
+enum class Solver : std::uint8_t { Current, Wave, PressureFlow, Inertial, PressureBulk };
 
 struct Observation {
     double wet = 0.;
@@ -24,6 +24,7 @@ struct Observation {
 
 [[nodiscard]] inline Solver solver(const World& world) noexcept {
     if (world.wave_flow_enabled()) return Solver::Wave;
+    if (world.config().pressure_bulk_transport) return Solver::PressureBulk;
     if (world.pressure_flow_enabled()) return Solver::PressureFlow;
     if (world.inertial_family(Material::Water)) return Solver::Inertial;
     return Solver::Current;
@@ -33,6 +34,7 @@ struct Observation {
     switch (value) {
         case Solver::Wave: return "wave_flow_v1";
         case Solver::PressureFlow: return "pressure_flow_v1";
+        case Solver::PressureBulk: return "pressure_bulk_b2_maritime_v1";
         case Solver::Inertial: return "inertial_cellular_v1";
         default: return "freemass_v1";
     }
@@ -42,6 +44,7 @@ struct Observation {
     switch (value) {
         case Solver::Wave: return "wet-conditioned-horizontal-retained-face-flux-proxy";
         case Solver::PressureFlow: return "bounded-horizontal-pressure-carrier-flow";
+        case Solver::PressureBulk: return "pressure-horizontal-carrier-plus-bulk-downward-q16";
         case Solver::Inertial: return "cell-carrier-q16-velocity";
         default: return "unavailable-zero-reference";
     }
@@ -69,7 +72,7 @@ struct Observation {
     result.known = true;
     const auto mass = world.stored_state_a(x,y);
     result.quantity = mass;
-    if (result.solver == Solver::PressureFlow) result.quantity += world.pressure_cell(x,y).overfill;
+    if (world.pressure_flow_enabled()) result.quantity += world.pressure_cell(x,y).overfill;
     if (!result.quantum) return result;
     result.wet = world.whole_cell_water_enabled() ? 1. :
         std::clamp(static_cast<double>(mass)/result.quantum,0.,1.);
@@ -80,10 +83,11 @@ struct Observation {
             static_cast<double>(result.quantum)))*world.config().wave_flow.substeps/dt;
         result.vx = std::clamp(velocity,-2./dt,2./dt);
         result.flow_observed = true;
-    } else if (result.solver == Solver::PressureFlow) {
+    } else if (result.solver == Solver::PressureFlow || result.solver == Solver::PressureBulk) {
         const auto value = world.pressure_cell(x,y);
         result.vx = std::clamp(value.flow/(static_cast<double>(PressureFlowParameters::kFlowScale)*dt),-2./dt,2./dt);
         result.flow_observed = value.available;
+        if (result.solver==Solver::PressureBulk) result.vy=world.pressure_bulk_fall_speed(x,y)/(16.*dt);
     } else if (result.solver == Solver::Inertial) {
         const auto value = world.inertial_cell(x,y);
         if (value.available) {

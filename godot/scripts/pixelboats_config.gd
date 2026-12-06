@@ -43,6 +43,7 @@ const FEELS := [
 const SOLVERS := [
 	{"id":"wave","label":"Wave Flow + real spray","family":"freemass_v1","variant":"reference"},
 	{"id":"pressure","label":"PressureFlow (experimental marine adapter)","family":"pressure_flow_v1","variant":"cached_dormant"},
+	{"id":"pressure_bulk","label":"PF bulk (experimental)","family":"pressure_flow_v1","variant":"cached_dormant"},
 	{"id":"current","label":"Current Water comparison","family":"freemass_v1","variant":"reference"},
 	{"id":"inertial","label":"Inertial Water comparison","family":"inertial_cellular_v1","variant":"reference"},
 ]

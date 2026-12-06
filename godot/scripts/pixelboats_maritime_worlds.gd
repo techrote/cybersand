@@ -60,6 +60,8 @@ static func _boat(data: Dictionary, model: String, id: int, position: Vector2, p
 static func _cargo(data: Dictionary, id: int, position: Vector2, mass_multiplier: float = 2.6) -> void:
 	var actor := Setup.instance(Setup.BARREL,id,position)
 	actor.options.mass_multiplier = mass_multiplier
+	# Original salvage bodies share the geometry-based maritime Water law.
+	actor.options["hydromechanics"] = Maritime.hydro(&"reference_barrel")
 	data.actors.append(actor)
 
 static func rescue_x(size: Vector2i) -> int:

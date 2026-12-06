@@ -12,6 +12,29 @@ void expect(bool condition,const char* name) {
     if (!condition) {++failures; if (failures<20) std::cerr<<"FAIL "<<name<<'\n';}
 }
 bool near(double a,double b,double tolerance=1e-8) {return std::abs(a-b)<=tolerance;}
+void trim_pump_witnesses() {
+    using namespace cybersand::pixelboat;
+    std::mt19937 random(0x940004);
+    for (std::uint16_t quantum:{std::uint16_t{16},std::uint16_t{255}}) {
+        Compartments water;
+        water.receive(0,53U*quantum+1U,quantum);
+        water.receive(1,17U*quantum+3U,quantum);
+        const auto total=water.quantity();
+        for (unsigned tick=0;tick<2000;++tick) {
+            const std::size_t from=random()%2U,to=1U-from;
+            const auto budget=static_cast<std::uint32_t>(random()%(8U*quantum));
+            const auto expected=std::min({static_cast<std::uint64_t>(budget),water.quantity(from),water.room(to,quantum)});
+            expect(water.transfer(from,to,budget,quantum)==expected,"trim pump obeys source, receiver and actuator bounds");
+            expect(water.quantity()==total,"internal trim never changes total owned Water");
+            expect(water.valid(quantum),"internal trim preserves every cell capacity");
+        }
+        const auto before=water.cells;
+        expect(water.transfer(0,0,100,quantum)==0,"self pump refused");
+        expect(water.transfer(2,0,100,quantum)==0,"unknown source pump refused");
+        expect(water.transfer(0,2,100,quantum)==0,"unknown destination pump refused");
+        expect(water.transfer(0,1,100,0)==0 && water.cells==before,"malformed pump never mutates either tank");
+    }
+}
 // Frozen pre-optimization relaxation reference: exact state comparison, not
 // only total water conservation. The original sort and movement budget remain.
 void legacy_relax(cybersand::pixelboat::Compartments& target,double gx,double gy,std::uint16_t quantum,std::uint64_t tick) {
@@ -218,6 +241,7 @@ int main() {
     equivalence_witnesses();
     manifold_witnesses();
     marine_witnesses();
+    trim_pump_witnesses();
     std::cout<<"{\"suite\":\"pixelboat_compartments\",\"checks\":"<<checks
         <<",\"relaxation_ticks\":12600,\"transfer_cycles\":10000,\"failures\":"<<failures<<"}\n";
     return failures?1:0;

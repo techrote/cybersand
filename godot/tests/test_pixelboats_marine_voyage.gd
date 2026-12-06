@@ -42,7 +42,7 @@ func author_and_save() -> void:
 	key(KEY_Z,true)
 	if not await advance("held reel before capture",6): return
 	var destination:=OS.get_environment("CYBERSAND_PIXELBOATS_OUTPUT")
-	if destination.is_empty(): destination=OS.get_cache_dir().path_join("cybersand-marine-voyage-"+str(OS.get_process_id()))
+	if destination.is_empty(): destination=OS.get_cache_dir().path_join("cybersand-marine-voyage-"+process_nonce)
 	if not path.is_empty(): destination=path.get_base_dir()
 	DirAccess.make_dir_recursive_absolute(destination)
 	if path.is_empty(): path=destination.path_join("marine-voyage.cyboat")
@@ -77,7 +77,7 @@ func author_and_save() -> void:
 				var result: Variant=JSON.parse_string(line.trim_prefix("PIXELBOATS_MARINE_VOYAGE_RESULT "))
 				if result is Dictionary: child_result=result
 	fresh_process=bool(child_result.get("fresh_process",false))
-	check(fresh_process and bool(child_result.get("passed",false)) and int(child_result.get("checks",0))>=50,"independent process retains and continues real marine machinery")
+	check(fresh_process and bool(child_result.get("passed",false)) and int(child_result.get("checks",0))>=53,"independent process retains and continues real marine machinery")
 	marine_completed=not child_result.is_empty() and bool(child_result.get("completed",false))
 	if not failures.is_empty() or not marine_completed:
 		for chunk: Variant in output: print(str(chunk))
@@ -100,6 +100,13 @@ func reopen() -> void:
 	var session: Variant=host.physical_actor_session
 	check(host.paused and session.bodies().size()==expected.body_count,"reopened complete owner starts paused")
 	check(session._boat_towing.has_line(1) and session._boat_towing.lines[1].reel==0.0,"saved physical line restores while held reel is neutral")
+	var link: Dictionary=session._boat_towing.lines[1]
+	var source_body: RigidBody2D=session._rigs[session.slot_for_instance(1)]._parts[0]
+	var target_body: RigidBody2D=session._rigs[session.slot_for_instance(2)]._parts[0]
+	var source_pose: Transform2D=PhysicsServer2D.body_get_state(source_body.get_rid(),PhysicsServer2D.BODY_STATE_TRANSFORM)
+	var target_pose: Transform2D=PhysicsServer2D.body_get_state(target_body.get_rid(),PhysicsServer2D.BODY_STATE_TRANSFORM)
+	check(Vector2(link.source_point).distance_to(source_pose*Vector2(link.source_local))<0.001,"paused restored cable begins at the actual source fitting")
+	check(Vector2(link.target_point).distance_to(target_pose*Vector2(link.target_local))<0.001,"paused restored cable ends at the actual casualty fitting")
 	for instance: int in [1,2]:
 		var saved: Dictionary=packet.bodies[instance]
 		var restored: Dictionary=session.capture_workbench_assembly(instance)
@@ -125,6 +132,7 @@ func reopen() -> void:
 		var b: Dictionary=packet.capsule.flooding.owners[index]
 		comparison.exact_internal_cells=bool(comparison.exact_internal_cells) and a.cells==b.cells
 		check(a.cells==b.cells and a.cumulative_ingress==b.cumulative_ingress and a.cumulative_discharge==b.cumulative_discharge and a.breach_credit==b.breach_credit,"exact tank cells, fractional breach and custody ledger / "+str(index))
+		check(a.transfer_ledger==b.transfer_ledger and a.tank_credit==b.tank_credit,"exact per-mechanism custody and metered trim-pump state / "+str(index))
 	var length: float=session._boat_towing.observation(1).length
 	var before: Vector2=ui.body_state(2).position
 	if not check(ui.toggle_pause(),"Play independently reopened marine owners"): return

@@ -172,6 +172,20 @@ Result maritime_trial(Vec velocity,double omega,double angle,double fraction,
 }
 
 void maritime_witnesses() {
+    double maximum_speed_error=0.;
+    unsigned speed_population=0;
+    for (double x:{0.,1e-300,1e-100,1.,12.,72.,1e6,1e300})
+        for (double y:{0.,1e-300,1e-100,1.,12.,72.,1e6,1e300})
+            for (double cap:{1.,120.,2048.}) {
+                const double expected=std::min(std::hypot(x,y),cap);
+                const double actual=bounded_planing_speed(x,y,cap);
+                const double error=std::abs(actual-expected)/std::max(expected,1e-300);
+                check(std::isfinite(actual) && actual>=0. && actual<=cap && error<5e-15,
+                    "portable bounded speed matches hypot across zero, tiny and extreme finite inputs");
+                maximum_speed_error=std::max(maximum_speed_error,error);
+                ++speed_population;
+            }
+    std::cout<<"MARITIME_V2_PORTABLE_SPEED: cases="<<speed_population<<" maximum_relative_error="<<maximum_speed_error<<'\n';
     check(valid({true,.02,1.,1.,1.,2}) && !valid({true,.02,1.,1.,1.,3}),
         "only explicitly versioned hydro models are admitted");
     const auto dry=maritime_trial({90.,42.},1.2,-.2,0.);

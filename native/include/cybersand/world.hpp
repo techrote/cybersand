@@ -86,6 +86,9 @@ struct WorldConfig {
     // WAVE-MT-001 wave_flow_v1 (experimental): opt-in bulk strip-parallel Water
     // law. Disabled leaves every Current kernel, hash and format unchanged.
     WaveFlowConfig wave_flow{};
+    // Explicit maritime B2 law: conservative bulk transport driven by PF heads.
+    // Inertia, ballistic pour and approximate gas modes remain unadmitted.
+    bool pressure_bulk_transport = false;
 };
 
 struct WorkerPoolDiagnostics {
@@ -455,6 +458,8 @@ public:
     WorkbenchLiquidTransfer inherit_workbench_liquid_state(const World& source, RectI64 canvas,
         bool allow_conversion, bool normalize_water);
     [[nodiscard]] PressureCellState pressure_cell(std::int64_t x, std::int64_t y) const noexcept;
+    // B2 downward carrier speed, in sixteenths of a cell per tick.
+    [[nodiscard]] std::uint8_t pressure_bulk_fall_speed(std::int64_t x, std::int64_t y) const noexcept;
     // Copies the last pre-kernel derived head slot without preparing/allocating.
     // May be stale after transport/writes or unprepared after restore; no
     // freshness, authority or optimization-skip permission is implied.
@@ -535,6 +540,7 @@ public:
     // BW-001 ballistic Worlds report and emit version4 (IN or not).
     [[nodiscard]] std::uint32_t physical_state_hash_version() const noexcept {
         return material_audition_changes_behavior() ? 7U
+             : config_.pressure_bulk_transport ? 8U
              : config_.wave_flow.enabled ? 6U
              : config_.pressure_gas_compartment_capacity == PressureFlowParameters::kAdmittedCompartmentCapacity ? 5U
              : config_.ballistic_water.enabled || inertial_parameters_.signed_vertical ? 4U
@@ -561,6 +567,7 @@ public:
     [[nodiscard]] std::uint32_t physical_state_format_version() const noexcept {
         // Zero explicitly means that exact physical continuation is unsupported.
         return material_audition_changes_behavior() ? 0U
+             : config_.pressure_bulk_transport ? 8U
              : config_.wave_flow.enabled ? 6U
              : config_.pressure_gas_compartment_capacity == PressureFlowParameters::kAdmittedCompartmentCapacity ? 5U
              : config_.ballistic_water.enabled || inertial_parameters_.signed_vertical ? 4U
@@ -653,6 +660,11 @@ private:
     std::unique_ptr<soliding::SettledWorldDiscoveryCoordinator> settled_discovery_;
     std::unique_ptr<PressureState> pressure_;
     std::unique_ptr<WaveState> wave_;
+    struct PressureBulkState;
+    std::unique_ptr<PressureBulkState> pressure_bulk_;
+    void reserve_pressure_bulk();
+    void advance_pressure_bulk(TickStats& stats);
+    [[nodiscard]] bool pressure_bulk_falling(std::int64_t x, std::int64_t y) const noexcept;
     void validate_wave_flow_config() const;
     void advance_wave_flow(TickStats& stats);
     void advance_floating_oil();
@@ -664,6 +676,7 @@ private:
     void wake_wave_chunk(Chunk& chunk) noexcept;
     void reset_wave_cell(std::int64_t x, std::int64_t y) noexcept;
     void apply_wave_population(std::int64_t delta);
+    void apply_pressure_bulk_quantity(std::int64_t population, std::int64_t visible_to_overfill);
     void hash_wave_state(std::uint64_t& hash) const;
     void wave_write_mass(Chunk& chunk, std::size_t at, std::int32_t before, std::int32_t after,
                          WaveHalf& half) noexcept;

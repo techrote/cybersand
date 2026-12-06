@@ -382,3 +382,34 @@ invariance, delayed loading, real equipment topology and compound operation.
 A 1,800-step compound segment is 30 simulated seconds, not a long-duration soak.
 Headless Linux and diagnostic compiler results do not establish Windows
 performance or perceived quality. Owner physical evaluation remains the gate.
+
+The explicit maritime model has a separate
+[production-path fixture](../../godot/tests/test_pixelboats_maritime_hydrodynamics.gd)
+covering rough Water, sustained finite-power planing, entry, capsize, local-current
+sampling and the single Water-force owner. Its loaded and released-payload runs
+compare sustained speed, dynamic lift against the actual attached assembly's
+weight, sampled resistance work and the motor's finite-impulse energy bound.
+They preserve the inherited fixture's cases and do not infer global conservation
+from the motor's local work bound.
+
+The [nine-vessel scientific comparison](../../godot/tests/test_pixelboats_maritime_science.gd)
+uses every authored hull and its explicit maritime profile. Prescribed native
+observations measure full submerged displacement, small-angle hydrostatic
+restoring stiffness, six-point resistance/lift curves and force-duration scaling
+at 30, 60 and 120 Hz. That last comparison holds the observed Water field fixed;
+it does not claim convergence of evolving cellular trajectories at those rates.
+Separate free Rapier voyages measure loading, COM redistribution, bounded
+floating responses, powered passage and coasting while retaining body identity
+and exact Water quantity. They record actual assembly mass and estimated
+displaced assembly mass, rather than comparing hull buoyancy with hull mass
+while ignoring attached equipment.
+
+Mean attitudes for opposite solid-ballast trim settings are compared in paired
+20-second voyages with identical initial World state, using the final four
+seconds of each. The 0.01-radian acceptance criterion is a measurement threshold,
+not a controller target or a hull-specific handling rule. Consecutive loading
+phases remain in the continuous voyage but are not treated as independent trim
+experiments: their different Water and heave histories can reverse a short-window
+mean. Reported vertical positions refer to the hull origin, not an exact keel
+draft. Residual heave and reflected waves remain visible in the receipts; a
+bounded floating response is not a claim of static hydrostatic equilibrium.

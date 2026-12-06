@@ -23,9 +23,9 @@ import run_godot_regressions as runner
 import run_workbench_actor_qualification as custody
 
 FOCUSED = ("test_pixelboats_worker", "test_pixelboats_water_driver",
-           "test_pixelboats_hydromechanics", "test_pixelboats_maritime_hydrodynamics", "test_pixelboats_towing", "test_pixelboats_workbench",
+           "test_pixelboats_hydromechanics", "test_pixelboats_maritime_hydrodynamics", "test_pixelboats_maritime_science", "test_pixelboats_pose_publication", "test_pixelboats_towing", "test_pixelboats_workbench",
            "test_pixelboats_canvas_contract", "test_pixelboats_checkpoint",
-           "test_pixelboats_renaissance_contracts", "test_pixelboats_flooding", "test_pixelboats_marine_flooding", "test_pixelboats_marine_operations", "test_pixelboats_voyage_migration", "test_pixelboats_marine_voyage", "test_pixelboats_maritime_workbench",
+           "test_pixelboats_renaissance_contracts", "test_pixelboats_flooding", "test_pixelboats_marine_flooding", "test_pixelboats_pressure_bulk_flooding", "test_pixelboats_pressure_bulk_mechanics", "test_pixelboats_pressure_workbench", "test_pixelboats_marine_operations", "test_pixelboats_voyage_migration", "test_pixelboats_marine_voyage", "test_pixelboats_maritime_workbench",
            "test_pixelboats_renaissance_mechanics", "test_pixelboats_legacy_import", "test_pixelboats_cruise", "test_pixelboats_rectangle_sweep",
            "test_pixelboats_hydro_geometry", "test_pixelboats_actor_canvas",
            "test_pixelboats_large_world_native", "test_pixelboats_flooding_workbench",
@@ -47,6 +47,8 @@ PACKAGED_FOCUSED = tuple(name for name in FOCUSED if name not in
 
 VOYAGE_CASES = ("test_pixelboats_voyage", "test_pixelboats_voyage_principal")
 DISPLAY_CASES = ("test_pixelboats_large_world_display", "test_pixelboats_large_world_display_compact")
+MARITIME_HULLS = tuple("pixelboat_" + name for name in
+    ("motor", "skiff", "barge", "hydrocraft", "flood_test", "rescue", "tug", "survey", "platform"))
 
 def sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -62,6 +64,102 @@ def driver_identity() -> dict[str, str]:
 
 
 def completion(name: str, output: str) -> dict:
+    if name == "test_pixelboats_maritime_science":
+        found = re.findall(r"^PIXELBOATS_MARITIME_SCIENCE: (\d+) checks, 0 failures$", output, re.M)
+        prefix = "PIXELBOATS_MARITIME_SCIENCE_METRICS "
+        rows = [json.loads(line[len(prefix):]) for line in output.splitlines() if line.startswith(prefix)]
+        if len(found) != 1 or int(found[0]) < 667 or len(rows) != 1:
+            raise ValueError("Missing complete nine-vessel scientific population")
+        metrics = rows[0]
+        def finite(value):
+            return type(value) in (int, float) and math.isfinite(value)
+        def vector(value):
+            return isinstance(value, list) and len(value) == 2 and all(finite(n) for n in value)
+        for population in ("force_population", "vessel_population"):
+            if not isinstance(metrics.get(population), list) or tuple(row.get("vessel") for row in metrics[population]) != MARITIME_HULLS:
+                raise ValueError("Science must retain every authored hull in both actual populations")
+        for row in metrics["force_population"]:
+            if any(not finite(row.get(key)) for key in ("area", "maximum_displaced_hull_mass", "dry_hull_mass", "restoring_gradient", "timestep_force_error", "timestep_torque_error")) \
+                    or row["area"] <= 0 or row["dry_hull_mass"] <= 0 or row["restoring_gradient"] >= 0 \
+                    or not math.isclose(row["maximum_displaced_hull_mass"], row["area"]*.02, abs_tol=1e-8) \
+                    or not 0 <= row["timestep_force_error"] < .002 or not 0 <= row["timestep_torque_error"] < .002:
+                raise ValueError("Actual hull displacement, stiffness or prescribed-duration force comparison failed")
+            curves = row.get("curves", [])
+            if len(curves) != 6 or [item.get("speed") for item in curves] != [0,12,24,48,72,96]:
+                raise ValueError("Actual hull six-speed force curve is incomplete")
+            previous = 0.0
+            for item in curves:
+                if any(not finite(item.get(key)) for key in ("drag", "dynamic_lift", "froude", "wet_area", "resistance_scale", "capacity_scale")) \
+                        or item["drag"] < -.0001 or item["drag"] < previous-.001 or item["wet_area"] <= 0:
+                    raise ValueError("Hull resistance population is nonfinite or loses its monotone physical response")
+                previous = item["drag"]
+        for row in metrics["vessel_population"]:
+            phases = [row.get(key, {}) for key in ("rest", "loaded", "stern_trim", "bow_trim", "recovered", "driven", "coasting")]
+            paired = row.get("paired_trim", [])
+            if len(paired) != 2 or [item.get("trim") for item in paired] != [-.6,.6]:
+                raise ValueError("Fresh-World paired ballast observations are incomplete")
+            for phase in phases + paired:
+                if any(not finite(phase.get(key)) for key in ("mean_y", "mean_angle", "mean_vertical_velocity", "mean_absolute_spin", "minimum_dissipation", "hull_mass", "inertia")) \
+                        or any(not vector(phase.get(key)) for key in ("position", "velocity", "center_of_mass_local")):
+                    raise ValueError("Actual coupled hull observations are missing or nonfinite")
+            rest, loaded, stern, bow, recovered, driven, coasting = phases
+            if not 82 < rest["mean_y"] < 115 or abs(rest["mean_vertical_velocity"]) >= 4 or rest["mean_absolute_spin"] >= .6 \
+                    or abs(loaded["hull_mass"]-rest["hull_mass"]-1) >= .0001 or loaded["inertia"] <= rest["inertia"] \
+                    or loaded["mean_y"] <= rest["mean_y"]+.15 or bow["center_of_mass_local"][0] <= stern["center_of_mass_local"][0]+.1 \
+                    or driven["position"][0] <= recovered["position"][0]+5 or driven["velocity"][0] <= 2 \
+                    or abs(coasting["velocity"][0]) >= abs(driven["velocity"][0]) or coasting["minimum_dissipation"] < -.0001 \
+                    or paired[1]["mean_angle"] <= paired[0]["mean_angle"]+.01:
+                raise ValueError("Actual loading, trim, navigation or unpowered dissipation lost the scientific thresholds")
+        return {"checks":int(found[0]), "failures":0, "metrics":metrics}
+    if name == "test_pixelboats_pressure_workbench":
+        prefix = "PIXELBOATS_PRESSURE_WORKBENCH_RESULT "
+        rows = [json.loads(line[len(prefix):]) for line in output.splitlines() if line.startswith(prefix)]
+        if len(rows) != 1:
+            raise ValueError("Missing unique principal pressure consumer receipt")
+        row = rows[0]
+        profiles = row.get("profiles", [])
+        if row.get("suite") != "pixelboats_pressure_workbench" or row.get("passed") is not True \
+                or row.get("completed") is not True or row.get("failures") != [] \
+                or type(row.get("checks")) is not int or row["checks"] < 1800 or len(profiles) != 2:
+            raise ValueError("Both complete principal pressure consumer populations are required")
+        for value, solver in zip(profiles, ("pressure", "pressure_bulk")):
+            if value.get("solver") != solver or value.get("extent") != [8192,1024] or value.get("body_count") != 11 \
+                    or value.get("completed") is not True or value.get("camera_far") is not True \
+                    or type(value.get("physical_ticks")) is not int or value["physical_ticks"] < 180 \
+                    or type(value.get("native_ticks")) is not int or value["native_ticks"] < 179 \
+                    or type(value.get("initial_water_cells")) is not int or value["initial_water_cells"] <= 8192*20 \
+                    or type(value.get("water_quantity")) is not int or value["water_quantity"] <= 0 \
+                    or value.get("rendered_fps", -1) is not None:
+                raise ValueError("Pressure consumer lost real World, roster, Water or independent clock semantics")
+            points = [value.get(key) for key in ("start", "finish")]
+            if any(not isinstance(point,list) or len(point)!=2 or any(type(n) not in (int,float) or not math.isfinite(n) for n in point) for point in points) \
+                    or points[1][0]-points[0][0] <= 12:
+                raise ValueError("Principal pressure vessel did not physically progress")
+            for clock in ("native_step_ms", "coupled_step_ms"):
+                metrics = value.get(clock,{})
+                numbers = [metrics.get(key) for key in ("p50","p95","p99")]
+                if any(type(n) not in (int,float) or not math.isfinite(n) or n<0 for n in numbers) or numbers != sorted(numbers):
+                    raise ValueError("Pressure consumer clocks are missing or inconsistent")
+            publication = value.get("publication", [])
+            if len(publication) < 6 or any(any(type(item.get(key)) is not int for key in ("rectangles","bytes","render_serial","acknowledged_serial")) \
+                    or not 0 <= item["rectangles"] <= 32768 or item["bytes"] < 0 \
+                    or item["acknowledged_serial"] > item["render_serial"] for item in publication):
+                raise ValueError("Principal pressure publication or acknowledgement population is incomplete")
+        if profiles[0]["water_quantity"] != profiles[1]["water_quantity"]:
+            raise ValueError("Pressure comparison did not retain identical authored Water supply")
+        return row
+    if name == "test_pixelboats_pose_publication":
+        found = re.findall(r"^PIXELBOATS_POSE_PUBLICATION: (\d+) checks, 0 failures$", output, re.M)
+        if len(found) != 1 or int(found[0]) < 3800:
+            raise ValueError("Missing complete sustained rigid-pose publication and strict refusal population")
+        return {"checks": int(found[0]), "failures": 0}
+    if name in ("test_pixelboats_pressure_bulk_flooding", "test_pixelboats_pressure_bulk_mechanics"):
+        marker, minimum = {"test_pixelboats_pressure_bulk_flooding": ("PIXELBOATS_PRESSURE_BULK_FLOODING", 12451),
+                           "test_pixelboats_pressure_bulk_mechanics": ("PIXELBOATS_PRESSURE_BULK_MECHANICS", 481)}[name]
+        found = re.findall(r"^" + marker + r": (\d+) checks, 0 failures$", output, re.M)
+        if len(found) != 1 or int(found[0]) < minimum:
+            raise ValueError("Missing complete actual-engine B2 Water, machinery and physical vessel population")
+        return {"checks": int(found[0]), "failures": 0}
     if name == "test_pixelboats_maritime_workbench":
         prefix = "PIXELBOATS_MARITIME_WORKBENCH_RESULT "
         rows = [json.loads(line[len(prefix):]) for line in output.splitlines() if line.startswith(prefix)]
@@ -89,7 +187,7 @@ def completion(name: str, output: str) -> dict:
             raise ValueError("Missing unique independent marine voyage receipt")
         row = rows[0]
         child = row.get("child", {})
-        for value, minimum in ((row, 34), (child, 51)):
+        for value, minimum in ((row, 34), (child, 55)):
             if not isinstance(value, dict) or value.get("suite") != "pixelboats_marine_voyage" \
                     or any(value.get(key) is not True for key in ("passed", "completed", "fresh_process")) \
                     or value.get("failures") != [] or type(value.get("checks")) is not int or value["checks"] < minimum:
@@ -113,7 +211,7 @@ def completion(name: str, output: str) -> dict:
         return {"checks": int(found[0]), "failures": 0}
     if name == "test_pixelboats_marine_flooding":
         found = re.findall(r"^PIXELBOATS_MARINE_FLOODING: (\d+) checks, 0 failures$", output, re.M)
-        if len(found) != 1 or int(found[0]) < 19360:
+        if len(found) != 1 or int(found[0]) < 24896:
             raise ValueError("Missing complete Wave/PF ballast, damage and finite custody population")
         return {"checks": int(found[0]), "failures": 0}
     if name == "test_pixelboats_marine_operations":
@@ -384,12 +482,12 @@ def verify_report(path: Path, *, require_graphical: bool = False, required: tupl
             raise ValueError("Original process log contains runtime diagnostics")
         if completion(row["name"],output) != row.get("completion",{}):
             raise ValueError("Assertion receipt differs from original process log")
-        if row["name"] in ("test_pixelboats_cruise", "test_pixelboats_large_world", "test_pixelboats_voyage_migration", "test_pixelboats_marine_voyage", "test_pixelboats_maritime_workbench") + DISPLAY_CASES:
+        if row["name"] in ("test_pixelboats_cruise", "test_pixelboats_large_world", "test_pixelboats_voyage_migration", "test_pixelboats_marine_voyage", "test_pixelboats_maritime_workbench", "test_pixelboats_pressure_workbench") + DISPLAY_CASES:
             source = row["completion"].get("source_revision")
             if not isinstance(source, str) or not re.fullmatch(r"[0-9a-f]{40}", source) \
                     or source != report.get("source_commit"):
                 raise ValueError("Measured source differs from the qualification campaign")
-        if row["name"] in ("test_pixelboats_voyage_migration", "test_pixelboats_marine_voyage", "test_pixelboats_maritime_workbench") and row["completion"].get("native_sha256") != report.get("native_sha256"):
+        if row["name"] in ("test_pixelboats_voyage_migration", "test_pixelboats_marine_voyage", "test_pixelboats_maritime_workbench", "test_pixelboats_pressure_workbench") and row["completion"].get("native_sha256") != report.get("native_sha256"):
             raise ValueError("Voyage witness used another native runtime")
     for family in VOYAGE_CASES:
         if family in required: verify_voyage_chain(report, path.parent, family)
@@ -482,7 +580,7 @@ def main() -> int:
             if args.expedition and name == "test_pixelboats_large_world": flags += ("--","--expedition",args.expedition)
             if graphical and platform == "windows": flags += ("--rendering-driver","opengl3_angle")
             timeout = max(case.timeout, 2100) if name == "test_pixelboats_large_world" else \
-                (max(case.timeout, 1200) if name == "test_pixelboats_voyage_principal" else case.timeout)
+                (max(case.timeout, 1200) if name in ("test_pixelboats_voyage_principal", "test_pixelboats_maritime_science") else case.timeout)
             if name in VOYAGE_CASES:
                 voyage_path = (args.output / (name+"_create-data") / "wet-voyage.cyboat").resolve()
                 voyage_files[name+"_create"] = voyage_path

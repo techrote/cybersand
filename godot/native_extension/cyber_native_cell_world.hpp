@@ -320,6 +320,11 @@ private:
         std::array<Vector2,2> breach_points{};
         double tank_fill = -1, tank_trim = 0, tank_rate = 24;
     };
+    enum PixelboatTransfer : std::size_t {
+        kLegacyIngress,kLegacyDischarge,kValveIngress,kBallastIngress,kBallastDischarge,
+        kBilgeDischarge,kEmergencyDischarge,kBreachIngress,kBreachDischarge,
+        kTrimTransfer,kManifoldTransfer,kPixelboatTransferCount
+    };
     struct PixelboatFloodState {
         cybersand::pixelboat::Compartments water{};
         std::int64_t instance = 0;
@@ -328,6 +333,8 @@ private:
         std::uint32_t last_ingress = 0, last_discharge = 0;
         std::array<double,2> ingress_credit{}, bilge_credit{};
         std::array<double,2> breach_credit{};
+        std::array<std::uint64_t,kPixelboatTransferCount> transfer_ledger{};
+        double tank_credit=0;
         Vector2 incoming_momentum{};
         double last_dt = 1./60.;
         std::uint16_t quantum = 255;

@@ -514,6 +514,7 @@ void World::release_water_faces() {
                     }
                     const auto x = coord.x * size + lx, y = coord.y * size + ly;
                     if (obstacle_at(x, y) != 0U) continue;
+                    if (config_.pressure_bulk_transport && pressure_bulk_falling(x,y)) continue;
                     if ((tick_index_ + mix64(static_cast<std::uint64_t>(x) * 0x9e3779b97f4a7c15ULL)) % c.face_period != 0U)
                         continue;
                     // A vertical face: open beside this cell and beside the cell above it.

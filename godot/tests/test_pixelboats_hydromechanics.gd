@@ -37,7 +37,8 @@ func prepare(sample: Dictionary, wave: bool = true) -> bool:
 	for member: Dictionary in sample.bodies:
 		var offset: int=(int(member.first_proxy)-1)*17
 		var values: PackedFloat64Array=sample.states
-		generic.append_array(PackedFloat32Array([member.id,values[offset+12],values[offset+13],values[offset+3],
+		var center: Vector2=Vector2(values[offset+12],values[offset+13])-Vector2(member.get("hydromechanical_com_offset",Vector2.ZERO)).rotated(values[offset+3])
+		generic.append_array(PackedFloat32Array([member.id,center.x,center.y,values[offset+3],
 			values[offset+4],values[offset+5],values[offset+6],values[offset+7],values[offset+8],values[offset+9],values[offset+10]]))
 	var options := {"workbench_extent":SIZE,"workbench_response":"LA-SELECTIVE",
 		"workbench_sample":sample,"region":PackedInt32Array([0,0,SIZE.x,SIZE.y]),

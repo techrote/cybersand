@@ -242,6 +242,15 @@ func run() -> void:
 	set_meta("cybersand_pixelboats_start","mechanical_basin")
 	host=load("res://main.tscn").instantiate()
 	host.set_script(FocusHost)
+	# Qualification may compare the same complete scene under an explicit
+	# execution count. Production admission and all physical thresholds remain
+	# unchanged; omission exercises the ordinary scenario selection.
+	var worker_comparison := OS.get_environment("CYBERSAND_PIXELBOATS_QUALIFICATION_WORKERS")
+	if not worker_comparison.is_empty():
+		if not check(worker_comparison in ["1","4"],"explicit supported worker comparison"):
+			await finish()
+			return
+		host.workbench_water_options["workbench_worker_threads"] = int(worker_comparison)
 	root.add_child(host)
 	if not await until(func() -> bool: return host.shared_workbench!=null,"ordinary Workbench startup"):
 		finish()

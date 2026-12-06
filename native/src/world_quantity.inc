@@ -182,6 +182,14 @@ void World::apply_wave_population(std::int64_t delta) {
     cells = quantity_apply(cells, delta);
 }
 
+// B2 owns the same quantity ledger: only population and visible/overfill split change.
+void World::apply_pressure_bulk_quantity(std::int64_t population, std::int64_t visible_to_overfill) {
+    apply_wave_population(population);
+    if (visible_to_overfill == 0) return;
+    quantity_.water_visible = quantity_apply(quantity_.water_visible, -visible_to_overfill);
+    quantity_.water_overfill = quantity_apply(quantity_.water_overfill, visible_to_overfill);
+}
+
 void World::record_quantity_transition(Material before, std::uint16_t before_visible,
     std::uint16_t before_overfill, Material after, std::uint16_t after_visible,
     std::uint16_t after_overfill, JobEffects* effects, QuantityCause cause,

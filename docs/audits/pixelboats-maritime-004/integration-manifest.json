@@ -1,7 +1,7 @@
 {
   "schema": "pixelboats-maritime-integration-contract-v1",
   "mission": "PIXELBOATS-MARITIME-RENAISSANCE-004",
-  "checkpoint": 6,
+  "checkpoint": 7,
   "disposition": "Experimental / Draft / HOLD",
   "inherited_checkpoint": {
     "commit": "49bbb4b5eeeb67257dc59544782b0ff0c9004b36",
@@ -14,7 +14,8 @@
     "mechanical_owner": "ordinary physical actor session / pinned Rapier2D",
     "commands": "session epoch and body identity fenced",
     "observations": "completed native receipts; generation and revision fenced",
-    "water_ownership": "external World plus two per-vessel 14x6 reservoirs; explicit finite transfer"
+    "water_ownership": "external World plus two per-vessel 14x6 reservoirs; explicit finite transfer",
+    "rigid_publication": "canonical angle/origin sampling of bounded Rapier basis drift; actual body pose/momentum unchanged; genuine scale, shear and reflection refused"
   },
   "hydrodynamics": {
     "opt_in_model": "maritime-v2",
@@ -43,7 +44,8 @@
     "constraints": "finite unilateral equal-and-opposite force and COM torque with slack and breakaway",
     "flooding": "versioned submerged breaches, valves, bilge, shared Water ballast, trim, emergency discharge",
     "depth": "bounded integral governor meters actual tank Water; no vertical control force",
-    "damage": "exterior seal damage from actual contact impulse; no structural fracture"
+    "damage": "exterior seal damage from actual contact impulse; no structural fracture",
+    "tank_trim": "metered reservoir-to-reservoir transfer; single shared tank pump budget; explicit per-mechanism and migrated historical custody streams"
   },
   "compatibility": {
     "immutable_catalog_definition_hashes": "preserved",
@@ -65,13 +67,15 @@
       "wave-flow-v1",
       "current Water",
       "inertial Water",
-      "pressure-flow-v1"
+      "pressure-flow-v1",
+      "pressure_bulk_b2_maritime_v1"
     ],
     "voyage_carriers": [
       "Wave"
     ],
-    "pf_bulk": "successor under development; excluded from this checkpoint",
-    "pressure_repair": "explicit workbench_pressure_large_repair only; global 4Mi budget retained; admitted maritime PF selects 1<<28 budget and dense backoff"
+    "pf_bulk": "explicit authenticated B2 downward carrier and retained PF horizontal transport; no B1/inertia/pour/gas approximation; actual principal Workbench path qualified locally",
+    "pressure_repair": "explicit workbench_pressure_large_repair only; global 4Mi budget retained; admitted maritime PF selects 1<<28 budget and dense backoff",
+    "pf_voyage_boundary": "Wave-only application capsule remains strict; PF and B2 host mask custody require a versioned qualified successor"
   },
   "adopted_components": [
     {
@@ -120,12 +124,24 @@
       "original_scene_canvas_contracts": 199384,
       "historical_voyage_migration": 58,
       "maritime_hydrodynamics_and_power": 791,
-      "conservative_marine_flooding": 19360,
+      "conservative_marine_flooding": 24896,
       "depth_damage_sinking_refloating": 8767,
       "marine_voyage_creator": 34,
-      "marine_voyage_fresh_child": 51,
-      "authored_cargo_and_rescue": 63
-    }
+      "marine_voyage_fresh_child": 55,
+      "authored_cargo_and_rescue": 63,
+      "maritime_nine_hull_science": 667,
+      "canonical_pose_publication": 3800,
+      "pressure_bulk_flooding": 12451,
+      "pressure_bulk_mechanics": 481,
+      "principal_pressure_workbench": 1834
+    },
+    "combined_cp07_native": "0f4da543ccc927073d2c46ba4938801c443e5a2887dbe7d94abb4e7b6c300258",
+    "binding": "Individual local receipts retain their own exact native/source identities; these counts are not a claim that every population was rerun on one diagnostic binary. Hosted pinned full-source and extracted matrices remain authoritative.",
+    "graphical_receipts": "cp07-local-graphics.json",
+    "remaining_compound_work": [
+      "Original submerged cargo was physically lifted from y389.68 to327.01 with10565 units of winch work; receiving-cradle delivery fixture remains unqualified pending physical clearance.",
+      "Sustained submerged level-trim successor remains separate: a bounded exterior reconstruction issue spreads a five-cell trailing dry gap across hull rows."
+    ]
   },
   "required_delivery_evidence": [
     "exact-source Linux/Windows candidate runtimes",
@@ -144,5 +160,20 @@
     },
     "hosted_results_are_owner_performance": false
   },
-  "reversal": "Existing voyages retain explicit model and format. Remove optional new-profile selections to return new starts to legacy forces; no global policy migration. Do not discard wet owners or translate unknown voyage formats."
+  "reversal": "Existing voyages retain explicit model and format. Remove optional new-profile selections to return new starts to legacy forces; no global policy migration. Do not discard wet owners or translate unknown voyage formats.",
+  "performance": {
+    "fresh_large_maritime_workers": 4,
+    "minimum_canvas_cells": 1048576,
+    "explicit_worker_requests_and_voyages": "preserved",
+    "optional_whole_plane_content_comparison": "omitted only during active large maritime play; exact current/previous images and complete publication retained",
+    "exact_pressure_compaction_default": "off",
+    "exact_empty_effects_default": "off",
+    "isolated_llvmpipe_pair": {
+      "one_worker_fps": 11.255782601349,
+      "one_worker_coupled_hz": 4.10129730413526,
+      "four_worker_fps": 9.77952487253749,
+      "four_worker_coupled_hz": 7.30420944836825
+    },
+    "owner_target_status": "unresolved; no hardware-owner inference"
+  }
 }

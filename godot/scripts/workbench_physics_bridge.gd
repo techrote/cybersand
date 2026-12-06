@@ -11,6 +11,10 @@ const MAX_CORNER_TRAVEL: float = 0.5
 # jumps must wait for a sample of the new plant.
 const MAX_DYNAMIC_PROPERTY_FRACTION: float = 0.05
 const MAX_DYNAMIC_COM_TRAVEL: float = 0.25
+# Same dimensionless rigid-basis bound as presentation coherence. Rapier's
+# float rotation basis can accumulate a few ulps of scale during long motion;
+# the native packet represents rotation by angle and cannot encode that drift.
+const RIGID_BASIS_TOLERANCE: float = 0.0001
 const MAX_SESSION: int = 9007199254740991
 # Godot 4.7's static-variable script lifetime can retain unrelated preloaded
 # scripts or fault while retiring a stepped Rapier session. The main loop owns
@@ -133,6 +137,12 @@ func equipment_parts(actor_slot: int) -> Array:
 	return result
 
 
+static func admissible_rigid_basis(pose: Transform2D) -> bool:
+	return pose.is_finite() and absf(pose.x.length_squared()-1.0)<=RIGID_BASIS_TOLERANCE \
+		and absf(pose.y.length_squared()-1.0)<=RIGID_BASIS_TOLERANCE \
+		and absf(pose.x.dot(pose.y))<=RIGID_BASIS_TOLERANCE and pose.x.cross(pose.y)>0.0
+
+
 func pack_sample(drives: Array[bool]) -> Dictionary:
 	if OS.get_thread_caller_id() != OS.get_main_thread_id() or not _initialized or _session == 0 or drives.size() != _members.size(): return {}
 	var serial: int = (_serial + 1) % SAMPLE_SERIAL_LIMIT
@@ -145,7 +155,11 @@ func pack_sample(drives: Array[bool]) -> Dictionary:
 		var rid: RID = _body_rids[slot]
 		var direct := PhysicsServer2D.body_get_direct_state(rid)
 		if direct == null: return {}
-		var pose: Transform2D = direct.transform
+		var actual_pose: Transform2D = direct.transform
+		if not admissible_rigid_basis(actual_pose): return {}
+		# One canonical rigid sample supplies COM, proxies, display and response
+		# history. Never alter the authoritative PhysicsServer pose or momentum.
+		var pose:=Transform2D(actual_pose.get_rotation(),actual_pose.origin)
 		display_poses.append(pose)
 		var local_com: Vector2 = _bodies[slot].center_of_mass if _bodies[slot].center_of_mass_mode==RigidBody2D.CENTER_OF_MASS_MODE_CUSTOM else direct.center_of_mass_local
 		var com: Vector2 = pose * local_com

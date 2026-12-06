@@ -1,6 +1,9 @@
 // Included inside namespace godot. Only the exclusive native owner calls
 // transfers, once per semantic tick. Getters are pure copied observations.
 namespace {
+constexpr std::array<const char*,11> kPixelboatTransferKeys{{"legacy_ingress","legacy_discharge",
+    "valve_ingress","ballast_ingress","ballast_discharge","bilge_discharge","emergency_discharge",
+    "breach_ingress","breach_discharge","trim_transfer","manifold_transfer"}};
 bool pixelboat_number(const Dictionary& d,const char* key,double low,double high,double& out) {
     const Variant value=d.get(key,Variant());
     if (value.get_type()!=Variant::FLOAT && value.get_type()!=Variant::INT) return false;
@@ -82,7 +85,7 @@ void CyberNativeCellWorld::pixelboat_flooding_before_tick() {
         // Every transfer has one authoritative external write and one exact
         // reservoir receipt. Bounded searches are shared by valves, pumps and
         // damage; no controller can claim an unavailable amount of Water.
-        const auto intake=[&](std::size_t compartment,Vector2i point,std::uint32_t budget) {
+        const auto intake=[&](std::size_t compartment,Vector2i point,std::uint32_t budget,PixelboatTransfer stream) {
             std::uint32_t transferred=0;
             budget=static_cast<std::uint32_t>(std::min<std::uint64_t>(budget,state.water.room(compartment,quantum)));
             bool wet=false;
@@ -100,11 +103,12 @@ void CyberNativeCellWorld::pixelboat_flooding_before_tick() {
                 state.incoming_momentum+=incoming*static_cast<real_t>(amount);
                 budget-=amount;transferred+=amount;state.last_ingress+=amount;
                 state.cumulative_ingress+=amount;changed=true;
+                state.transfer_ledger[stream]+=amount;
             }
             if (!wet) ++state.dry_intakes;
             return transferred;
         };
-        const auto discharge=[&](std::size_t compartment,Vector2i point,std::uint32_t budget) {
+        const auto discharge=[&](std::size_t compartment,Vector2i point,std::uint32_t budget,PixelboatTransfer stream) {
             std::uint32_t transferred=0;
             budget=static_cast<std::uint32_t>(std::min<std::uint64_t>(budget,state.water.quantity(compartment)));
             bool outlet=false;
@@ -121,6 +125,7 @@ void CyberNativeCellWorld::pixelboat_flooding_before_tick() {
                 if (state.water.drain(compartment,amount)!=amount)
                     throw std::runtime_error("Pixelboat discharge quantity accounting failed");
                 budget-=amount;transferred+=amount;state.last_discharge+=amount;state.cumulative_discharge+=amount;
+                state.transfer_ledger[stream]+=amount;
                 changed=outlet=true;
             }
             if (budget && !outlet) ++state.blocked_outlets;
@@ -128,33 +133,72 @@ void CyberNativeCellWorld::pixelboat_flooding_before_tick() {
         };
         const bool controlled=owner.flood.marine && owner.flood.tank_fill>=0;
         const auto targets=cybersand::pixelboat::ballast_targets(owner.flood.tank_fill,owner.flood.tank_trim,quantum);
+        const bool target_pending=state.water.quantity(0)!=targets[0] || state.water.quantity(1)!=targets[1];
+        if (controlled && target_pending && owner.flood.tank_rate>0 && !owner.flood.bilge && !owner.flood.emergency_blow) {
+            // One installed pump has one total rate budget. Re-trim existing
+            // tank Water internally before exchanging only the net requested
+            // inventory with World. Full exterior PF cells cannot block this
+            // internal circuit or cause an artificial intake/discharge cycle.
+            state.tank_credit=std::min(2.*quantum,state.tank_credit+owner.flood.tank_rate*quantum*body.dt);
+            auto budget=static_cast<std::uint32_t>(state.tank_credit);
+            for (std::size_t from=0;from<2 && budget;++from) {
+                const std::size_t to=1U-from;
+                const auto source=state.water.quantity(from),destination=state.water.quantity(to);
+                if (source<=targets[from] || destination>=targets[to]) continue;
+                const auto amount=static_cast<std::uint32_t>(std::min({static_cast<std::uint64_t>(budget),
+                    source-targets[from],targets[to]-destination}));
+                const auto moved=state.water.transfer(from,to,amount,quantum);
+                state.transfer_ledger[kTrimTransfer]+=moved;
+                budget-=moved;state.tank_credit-=moved;
+            }
+            const auto target_total=targets[0]+targets[1];
+            for (std::size_t compartment=0;compartment<2 && budget;++compartment) {
+                const auto total=state.water.quantity(),quantity=state.water.quantity(compartment);
+                std::uint32_t moved=0;
+                if (total<target_total && quantity<targets[compartment]) {
+                    auto amount=static_cast<std::uint32_t>(std::min({static_cast<std::uint64_t>(budget),
+                        target_total-total,targets[compartment]-quantity}));
+                    const auto peer=state.water.quantity(1);
+                    if (compartment==0 && peer<targets[1]) {
+                        const auto need=targets[0]-quantity,other=targets[1]-peer;
+                        amount=static_cast<std::uint32_t>(std::min<std::uint64_t>(amount,
+                            static_cast<std::uint64_t>(budget)*need/(need+other)));
+                    }
+                    moved=intake(compartment,world_point(compartment==0?left-1.5:right+1.5,3.),amount,kBallastIngress);
+                } else if (total>target_total && quantity>targets[compartment]) {
+                    auto amount=static_cast<std::uint32_t>(std::min({static_cast<std::uint64_t>(budget),
+                        total-target_total,quantity-targets[compartment]}));
+                    const auto peer=state.water.quantity(1);
+                    if (compartment==0 && peer>targets[1]) {
+                        const auto excess=quantity-targets[0],other=peer-targets[1];
+                        amount=static_cast<std::uint32_t>(std::min<std::uint64_t>(amount,
+                            static_cast<std::uint64_t>(budget)*excess/(excess+other)));
+                    }
+                    moved=discharge(compartment,world_point(compartment==0?left-2.5:right+2.5,-9.),amount,kBallastDischarge);
+                }
+                budget-=moved;state.tank_credit-=moved;
+            }
+        } else state.tank_credit=0;
         for (std::size_t compartment=0;compartment<2;++compartment) {
             auto& credit=state.ingress_credit[compartment];
             const bool manual=(owner.flood.valve_mask&(1<<compartment))!=0;
-            const auto quantity=state.water.quantity(compartment);
-            const bool fill=controlled && !owner.flood.bilge && !owner.flood.emergency_blow && quantity<targets[compartment];
-            if (!manual && !fill) {credit=0;continue;}
-            const double rate=(manual?owner.flood.ingress_per_second:owner.flood.tank_rate)*.5;
+            if (!manual) {credit=0;continue;}
+            const double rate=owner.flood.ingress_per_second*.5;
             credit=std::min(2.*quantum,credit+rate*quantum*body.dt);
-            auto budget=static_cast<std::uint32_t>(credit);
-            if (!manual) budget=static_cast<std::uint32_t>(std::min<std::uint64_t>(budget,targets[compartment]-quantity));
+            const auto budget=static_cast<std::uint32_t>(credit);
             const auto point=world_point(compartment==0?left-1.5:right+1.5,3.);
-            credit-=intake(compartment,point,budget);
+            credit-=intake(compartment,point,budget,kValveIngress);
         }
         for (std::size_t compartment=0;compartment<2;++compartment) {
             auto& credit=state.bilge_credit[compartment];
             const auto quantity=state.water.quantity(compartment);
-            const bool trim_down=controlled && quantity>targets[compartment];
-            if (!owner.flood.bilge && !owner.flood.emergency_blow && !trim_down) {credit=0;continue;}
-            const double rate=(owner.flood.emergency_blow?64.:
-                owner.flood.bilge?owner.flood.bilge_per_second:owner.flood.tank_rate)*.5;
+            if (!owner.flood.bilge && !owner.flood.emergency_blow) {credit=0;continue;}
+            const double rate=(owner.flood.emergency_blow?64.:owner.flood.bilge_per_second)*.5;
             credit=std::min(2.*quantum,credit+rate*quantum*body.dt);
             auto budget=static_cast<std::uint32_t>(std::min<std::uint64_t>(
                 static_cast<std::uint32_t>(credit),quantity));
-            if (!owner.flood.bilge && !owner.flood.emergency_blow)
-                budget=static_cast<std::uint32_t>(std::min<std::uint64_t>(budget,quantity-targets[compartment]));
             const auto point=world_point(compartment==0?left-2.5:right+2.5,-9.);
-            credit-=discharge(compartment,point,budget);
+            credit-=discharge(compartment,point,budget,owner.flood.emergency_blow?kEmergencyDischarge:kBilgeDischarge);
         }
         if (owner.flood.marine) for (std::size_t compartment=0;compartment<2;++compartment) {
             auto& credit=state.breach_credit[compartment];
@@ -177,15 +221,15 @@ void CyberNativeCellWorld::pixelboat_flooding_before_tick() {
             const double rate=cybersand::pixelboat::breach_rate(owner.flood.breaches[compartment],external_head-internal_head);
             if (rate*credit<0) credit=0;
             credit=std::clamp(credit+rate*quantum*body.dt,-2.*quantum,2.*quantum);
-            if (credit>=1 && external_head>0) credit-=intake(compartment,point,static_cast<std::uint32_t>(credit));
-            else if (credit<= -1) credit+=discharge(compartment,point,static_cast<std::uint32_t>(-credit));
+            if (credit>=1 && external_head>0) credit-=intake(compartment,point,static_cast<std::uint32_t>(credit),kBreachIngress);
+            else if (credit<= -1) credit+=discharge(compartment,point,static_cast<std::uint32_t>(-credit),kBreachDischarge);
         }
         // Bit 2 opens the independent internal equalization manifold. Its
         // metered pump transfers only between the two existing local owners;
         // ingress/discharge counters and external World revision are unchanged.
         if ((owner.flood.valve_mask&4)!=0) {
             const auto budget=static_cast<std::uint32_t>(std::clamp(12.*quantum*body.dt,0.,static_cast<double>(quantum)));
-            state.water.equalize(quantum,budget);
+            state.transfer_ledger[kManifoldTransfer]+=state.water.equalize(quantum,budget);
         }
         state.water.relax(std::sin(body.rotation),std::cos(body.rotation),quantum,tick);
         ++state.revision;
@@ -225,6 +269,12 @@ Dictionary CyberNativeCellWorld::pixelboat_flood_result(std::size_t id) const {
     out["cumulative_discharge"]=static_cast<std::int64_t>(state.cumulative_discharge);
     out["ingress_total"]=static_cast<std::int64_t>(state.cumulative_ingress);
     out["discharge_total"]=static_cast<std::int64_t>(state.cumulative_discharge);
+    static_assert(kPixelboatTransferKeys.size()==kPixelboatTransferCount);
+    Dictionary ledger;ledger["version"]=1;
+    for (std::size_t i=0;i<kPixelboatTransferKeys.size();++i)
+        ledger[kPixelboatTransferKeys[i]]=static_cast<std::int64_t>(state.transfer_ledger[i]);
+    out["transfer_ledger"]=ledger;
+    out["tank_credit"]=state.tank_credit;
     out["water_density"]=owner.hydro.density;
     out["dry_intakes"]=static_cast<std::int64_t>(state.dry_intakes);out["blocked_outlets"]=static_cast<std::int64_t>(state.blocked_outlets);
     out["transfer_cells_per_second"]=(static_cast<double>(state.last_ingress)-state.last_discharge)/(quantum*state.last_dt);
@@ -330,6 +380,35 @@ bool CyberNativeCellWorld::restore_pixelboat_flooding_value(Workbench& target,co
         state.revision=static_cast<std::uint64_t>(revision);
         state.cumulative_ingress=static_cast<std::uint64_t>(added);
         state.cumulative_discharge=static_cast<std::uint64_t>(removed);
+        if (row.has("tank_credit") && !pixelboat_number(row,"tank_credit",0,2.*quantum,state.tank_credit)) return false;
+        if (row.has("transfer_ledger")) {
+            if (row["transfer_ledger"].get_type()!=Variant::DICTIONARY) return false;
+            const Dictionary ledger=row["transfer_ledger"];
+            if (pixelboat_integer(ledger,"version")!=1 || ledger.size()!=static_cast<std::int64_t>(kPixelboatTransferKeys.size()+1U)) return false;
+            for (std::size_t i=0;i<kPixelboatTransferKeys.size();++i) {
+                const auto count=pixelboat_integer(ledger,kPixelboatTransferKeys[i]);
+                if (count<0) return false;
+                state.transfer_ledger[i]=static_cast<std::uint64_t>(count);
+            }
+            // Subtraction avoids accepting an overflowing sum of individually
+            // valid counters. Internal circuits never enter the external sum.
+            auto remaining_in=state.cumulative_ingress,remaining_out=state.cumulative_discharge;
+            for (auto stream:{kLegacyIngress,kValveIngress,kBallastIngress,kBreachIngress}) {
+                if (state.transfer_ledger[stream]>remaining_in) return false;
+                remaining_in-=state.transfer_ledger[stream];
+            }
+            for (auto stream:{kLegacyDischarge,kBallastDischarge,kBilgeDischarge,kEmergencyDischarge,kBreachDischarge}) {
+                if (state.transfer_ledger[stream]>remaining_out) return false;
+                remaining_out-=state.transfer_ledger[stream];
+            }
+            if (remaining_in || remaining_out) return false;
+        } else {
+            // An old voyage never claimed a per-mechanism history. Preserve
+            // its exact known totals as legacy custody instead of inventing
+            // a retrospective split between pumps and breaches.
+            state.transfer_ledger[kLegacyIngress]=state.cumulative_ingress;
+            state.transfer_ledger[kLegacyDischarge]=state.cumulative_discharge;
+        }
         seen[id]=true;
     }
     if (pixelboat_integer(saved,"quantity")<0 || static_cast<std::uint64_t>(pixelboat_integer(saved,"quantity"))!=total) return false;

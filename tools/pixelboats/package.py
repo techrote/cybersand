@@ -51,7 +51,7 @@ def build(args) -> None:
             encoding="utf-8",newline="\r\n")
     manifest_path = args.output / "candidate-manifest.json"
     manifest = json.loads(manifest_path.read_text())
-    manifest.update(purpose="PIXELBOATS-RENAISSANCE-001 Windows owner evaluation; Draft/HOLD",
+    manifest.update(purpose="PIXELBOATS-MARITIME-RENAISSANCE-004 Windows owner evaluation; Draft/HOLD",
                     qualification_report_sha256=sha(args.qualification),owner_accepted=False,
                     entry_points=[name for name,mode,expedition in entries])
     manifest["files_sha256"] = {p.relative_to(args.output).as_posix():sha(p)

@@ -34,6 +34,8 @@ var laboratory := Laboratory.new()
 var fields: Dictionary = {}
 var marine_fields: Dictionary = {}
 var marine_enabled: CheckButton
+var finite_power: CheckButton
+var shaft_power: SpinBox
 var anchor_mode: OptionButton
 var valve: OptionButton
 var bilge: CheckButton
@@ -129,6 +131,14 @@ func _build() -> void:
 	var body := _tab(tabs,"Vessel")
 	_caption(body,"Weight controls change force; ballast and flooding change inertial mass.",16)
 	_fields(body,VESSEL_FIELDS)
+	row = _row(body)
+	finite_power = CheckButton.new()
+	finite_power.text = "Finite propeller power"
+	finite_power.toggled.connect(func(active: bool) -> void: shaft_power.editable = active)
+	row.add_child(finite_power)
+	shaft_power = SpinBox.new()
+	wb._spin(row,"Shaft rating / native power",shaft_power,1,250000,1,8800)
+	_caption(body,"Finite power limits the propeller's translational and rotational work at the actual wet fitting. The rating scales with Thrust ×, throttle and wetness. It leaves independent A/D pitch torque available. Existing voyages retain their original force law until this control is enabled.")
 	_caption(body,"Apply while paused or live. Accepted changes take effect at the next physical step. Neutral weight, Pump and Unweight are absolute vessel-gravity multipliers; holding both returns to the configured neutral weight. They preserve inertial mass. Hull angular damping is separate from held Brace.")
 	row = _row(body)
 	_button(row,"Apply vessel parameters",apply_fields)
@@ -295,6 +305,15 @@ func _sync_fields(force: bool = true) -> void:
 		# Store the displayed, possibly quantized value, not the raw runtime
 		# number. Otherwise an untouched rounded control would look like a draft.
 		_published_fields[key] = control.value
+	if _may_refresh_field("finite_power",finite_power.button_pressed,finite_power.has_focus(),replace_all):
+		finite_power.set_pressed_no_signal(float(values.get("shaft_power",0.0))>0.0)
+		_published_fields.finite_power = finite_power.button_pressed
+	if _may_refresh_field("shaft_power",shaft_power.value,shaft_power.get_line_edit().has_focus(),replace_all):
+		var model := StringName(str(owner.wb.actor(owner.wb.applied,selected).get("model",Boat.ID)))
+		var rating: float = float(values.get("shaft_power",0.0))
+		shaft_power.set_value_no_signal(rating if rating>0.0 else float(Boat.vessel_parameters(model).thrust)*40.0)
+		_published_fields.shaft_power = shaft_power.value
+	shaft_power.editable = finite_power.button_pressed
 	var marine_defaults := {"tank_fill":-1.0,"tank_trim":0.0,"tank_rate":24.0,"breach_a":0.0,"breach_b":0.0,"depth_target":0.0}
 	for key: String in marine_fields:
 		var control: SpinBox = marine_fields[key]
@@ -333,6 +352,10 @@ func apply_fields() -> void:
 		return
 	var values: Dictionary = {}
 	for key: String in fields: values[key] = fields[key].value
+	if finite_power.button_pressed:
+		values.shaft_power = shaft_power.value
+	elif rig.pixelboat_state().get("parameters",{}).has("shaft_power"):
+		values.shaft_power = 0.0
 	values.anchor_mode = "physical" if anchor_mode.selected == 1 else "laboratory"
 	values.valve_mask = valve.selected
 	values.bilge = bilge.button_pressed
@@ -396,6 +419,8 @@ func reset_defaults() -> void:
 	var rig: Variant = _rig()
 	if rig == null: return
 	var defaults: Dictionary = rig._definition.get("boat",Boat.boat_defaults()).duplicate(true)
+	if rig.pixelboat_state().get("parameters",{}).has("shaft_power"):
+		defaults.shaft_power = float(defaults.get("shaft_power",0.0))
 	defaults.merge({"valve_mask":0,"bilge":false,"ingress_per_second":12.0,"bilge_per_second":18.0},true)
 	if int(rig.pixelboat_state().get("flood_settings",{}).get("version",1))>=2:
 		defaults.merge({"tank_fill":-1.0,"tank_trim":0.0,"tank_rate":24.0,"depth_hold":false,"emergency_blow":false},true)

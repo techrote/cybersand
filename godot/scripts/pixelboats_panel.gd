@@ -410,10 +410,19 @@ func change_feel(id: String) -> bool:
 	var options := _profile_options(id,model)
 	var prior: Dictionary = wb.actor(wb.applied,_first_boat()).get("options",{}).get("hydromechanics",{})
 	if prior.get("model","") == "maritime-v2":
-		var chosen := Maritime.hydro(model)
+		var chosen := prior.duplicate(true)
 		chosen.drag = options.hydromechanics.drag
 		chosen.slam = options.hydromechanics.slam
 		options.hydromechanics = chosen
+		# A feel changes its declared mass, inertia, resistance and thrust.
+		# Preserve the actual equipment configuration, solid loading and finite
+		# power selection; a profile is not an implicit machinery reset.
+		var rig: Variant = selected_rig()
+		var retained: Dictionary = wb.actor(wb.applied,_first_boat()).get("options",{}).get("boat",{}).duplicate(true)
+		if rig != null: retained = rig.pixelboat_state().get("parameters",retained).duplicate(true)
+		var thrust_multiplier: float = options.boat.thrust_multiplier
+		options.boat.merge(retained,true)
+		options.boat.thrust_multiplier = thrust_multiplier
 	return _apply_options(options,id)
 
 func apply_hull_fields() -> bool:

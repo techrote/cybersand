@@ -127,6 +127,9 @@ func traverse() -> void:
 	measured_physical_ticks=physical_tick()-start_physical
 	performance={"frame_wall_ms":distribution(frame_wall_ms),"native_step_ms":distribution(native_step_ms),
 		"coupled_step_ms":distribution(coupled_step_ms),"upload_ms":distribution(upload_ms),
+		"workers_requested":host.microscenario_liquid_setup.get("workbench_worker_threads",1),
+		"workers_observed":host.latest_snapshot.lab_context.get("wave_flow",{}).get("workers_observed",-1),
+		"startup_and_edit_usec":begun_usec-started_ms*1000,
 		"semantic_steps_per_second":float(measured_native_ticks)*1000000.0/play_elapsed_usec,
 		"physical_steps_per_second":float(measured_physical_ticks)*1000000.0/play_elapsed_usec,
 		"pending_compact_enabled":host.simulation_worker._render_pending_compact,

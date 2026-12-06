@@ -2061,6 +2061,9 @@ bool CyberNativeCellWorld::diagnostic_reset(const Dictionary& options) {
         if (wave_substeps < 1 || wave_substeps > cybersand::WaveFlowParameters::kMaximumSubsteps)
             throw std::invalid_argument("wave_substeps outside 1..8");
         config.wave_flow.enabled = options.get("wave_flow", false);
+        if (options.has("pressure_bulk_transport") && options["pressure_bulk_transport"].get_type()!=Variant::BOOL)
+            throw std::invalid_argument("pressure_bulk_transport must be boolean");
+        config.pressure_bulk_transport=options.get("pressure_bulk_transport",false);
         config.wave_flow.substeps = static_cast<std::uint8_t>(wave_substeps);
         const auto wave_integer = [&options](const char* key, std::int32_t fallback) {
             if (!options.has(key)) return fallback;
@@ -2329,6 +2332,11 @@ Dictionary CyberNativeCellWorld::liquid_policy_receipt(
     result["admission"] = policy == cybersand::LiquidSolverPolicy{} ? "current_defaults_only"
                                                                     : "qualified_candidate";
     if (actual && actual->wave_flow_enabled()) result["admission"] = "experimental_wave_flow_v1";
+    if (actual && actual->config().pressure_bulk_transport) {
+        result["admission"]="experimental_pressure_bulk_b2_maritime_v1";
+        result["effective_water_solver"]="pressure_bulk_b2_maritime_v1";
+        result["pressure_bulk_transport"]=true;
+    }
     if (actual && actual->wave_flow_enabled()) {
         result["wave_flow_enabled"] = true;
         result["effective_water_solver"] = "wave_flow_v1";
@@ -2725,6 +2733,8 @@ Dictionary CyberNativeCellWorld::get_wave_flow_status() const try {
     const bool wave_spill = world_->wave_flow_enabled() && config.wave_flow.spill.enabled;
     construction["workbench_ballistic"] = world_->ballistic_water_enabled();
     construction["workbench_inertial_signed"] = world_->inertial_parameters().signed_vertical;
+    construction["workbench_pressure_bulk"] = config.pressure_bulk_transport;
+    construction["workbench_pressure_large_repair"] = config.pressure_optimization.head_repair_cell_budget > (4U<<20U);
     construction["workbench_face_release"] = config.ballistic_water.face_release;
     construction["workbench_fine_cores"] = config.scheduling_core_size == 32;
     construction["workbench_face_budget"] = static_cast<std::int64_t>(config.ballistic_water.face_budget);

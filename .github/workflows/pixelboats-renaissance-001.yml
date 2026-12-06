@@ -217,6 +217,7 @@ jobs:
           make CXX=g++-13 build/tests > evidence/build-native.log 2>&1
           timeout 3600 build/tests > evidence/native.log 2>&1
           make CXX=g++-13 wave-flow-test wave-spill-test wave-body-boundary-test workbench-canvas-test pixelboats-canvas-admission-test prepared-move-test wave-checkpoint-test marine-water-test > evidence/water-contracts.log 2>&1
+          make CXX=g++-13 marine-pressure-bulk-test > evidence/pressure-bulk.log 2>&1
           g++-13 -std=c++20 -O2 -Wall -Wextra -Werror -I native/include native/tests/test_pixelboat_compartments.cpp -o build/test_pixelboat_compartments
           build/test_pixelboat_compartments > evidence/pixelboat-compartments.log 2>&1
           g++-13 -std=c++20 -O2 -Wall -Wextra -Werror -I native/include native/tests/test_hydromechanics.cpp -o build/test_hydromechanics
@@ -226,6 +227,7 @@ jobs:
         run: |
           set -euo pipefail
           make CXX=g++-13 wave-flow-sanitize wave-body-boundary-sanitize prepared-move-sanitize wave-checkpoint-sanitize marine-water-sanitize > evidence/water-sanitizers.log 2>&1
+          make CXX=g++-13 marine-pressure-bulk-sanitize > evidence/pressure-bulk-sanitizers.log 2>&1
           g++-13 -std=c++20 -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -I native/include native/tests/test_hydromechanics.cpp -o build/test_hydromechanics_sanitized
           build/test_hydromechanics_sanitized > evidence/hydromechanics-sanitizers.log 2>&1
           g++-13 -std=c++20 -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -I native/include native/tests/test_pixelboat_compartments.cpp -o build/test_pixelboat_compartments_sanitized
