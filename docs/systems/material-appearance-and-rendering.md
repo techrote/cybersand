@@ -40,6 +40,25 @@ for the current draw. The
 [dynamic first-frame proof](../audits/cumulative-foundation-performance-closure-002/viewport-history-order.md)
 retains the former stale ordering as an adverse control.
 
+### Definitive admission 003 full-history candidate
+
+**Experimental / Draft/HOLD:** the
+[admission candidate](../audits/cumulative-foundation-definitive-admission-003/README.md)
+uses separate current/previous material-finish passes for admitted HDR views
+while snapshots blend, then retires those passes at the settled endpoint.
+Main explicitly disables them for hidden or startup-pending publications.
+Cache-off comparisons retain full history through the physical side raster;
+they do not disable the required previous-side finish.
+
+Each side retains two opaque RGBA16F texels per logical sample. RGB remains
+half-float; alpha's float32 bits occupy three exactly representable integer
+limbs in the existing second texel. This removes independent side-alpha
+quantization without adding targets or texels. The side capacity remains
+4,194,304 texels per target, at most 32 MiB each, with two targets. Existing
+custom/LDR/capacity refusal paths remain explicit. The original strict visual
+bounds and complete population remain mandatory; component qualification does
+not establish Main, portable or final-source admission.
+
 ## Material Renaissance candidate
 
 The [Draft/HOLD portfolio](material-renaissance.md) appends appearance for IDs
