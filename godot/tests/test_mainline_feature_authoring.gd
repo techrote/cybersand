@@ -206,9 +206,9 @@ func _gesture(tool: String, from: Vector2i, to: Vector2i, radius: int, material:
 	wb._brush.value = radius
 	var before_ids: PackedInt32Array = await _region_readback(REGION)
 	if not check(before_ids.size() == REGION.get_area(),label+" complete before-state"): return {}
-	var plan: Dictionary = Shapes.rectangle(from,to,true,Setup.extent_of(wb.applied)) if tool == "Rectangle" \
+	var plan: Dictionary = Shapes.rectangle(from,to,true,Setup.extent_of(wb.applied),262144) if tool == "Rectangle" \
 		else Shapes.line(from,to,radius,Setup.extent_of(wb.applied),262144,tool == "Taper Line")
-	if not check(plan.get("accepted",false),label+" bounded shape plan admitted"): return {}
+	if not check(plan.get("accepted",false),label+" bounded shape plan admitted: "+str(plan.get("error",""))): return {}
 	var wanted: PackedInt32Array = before_ids.duplicate()
 	var triples := PackedInt32Array()
 	var changed := {}
