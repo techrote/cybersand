@@ -117,13 +117,14 @@ func _choose(selector: OptionButton, index: int, label: String) -> bool:
 	popup.grab_focus()
 	await process_frame
 	var route := {"label":label,"wanted":index,"before":selector.selected,"focused_initial":popup.get_focused_item()}
-	_key(popup,KEY_HOME)
-	await process_frame
-	route.focused_home = popup.get_focused_item()
-	for step: int in index:
+	# The real popup may initially have no focused row (-1). Home is not a
+	# portable PopupMenu action; navigate the actual reported focus instead.
+	for step: int in range(selector.item_count + 1):
+		if popup.get_focused_item() == index: break
 		_key(popup,KEY_DOWN)
 		await process_frame
 	route.focused_down = popup.get_focused_item()
+	if not check(popup.get_focused_item() == index,label+" requested popup row reached"): return false
 	_key(popup,KEY_ENTER)
 	await process_frame
 	route.after = selector.selected
