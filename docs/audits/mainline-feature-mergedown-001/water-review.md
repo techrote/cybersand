@@ -10,6 +10,10 @@ related-documents: [../../operations/workbench-water-lab.md, ../../operations/wa
 
 # Water preservation and river attribution
 
+The subsequent [retained native paint selection correction](water-paint-selection-review.md)
+records the inherited Concrete-selection reset exposed by real Water Apply,
+its identical-fixture failing control, and affected-scope graphical renewal.
+
 **Experimental / Draft / HOLD.** This is preliminary development evidence on
 the provisional foundation `8a1c235842dc52fdd2929f631d81820d4d37348d`.
 The completed foundation must first be consumed from main, then the cumulative
