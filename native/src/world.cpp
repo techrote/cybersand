@@ -1965,51 +1965,61 @@ std::uint8_t World::deterministic_random(std::int64_t x, std::int64_t y,
 
 bool World::rule_is_active(Material material, std::uint16_t state_a_value,
                            std::uint8_t state_b_value) const noexcept {
-    const auto& definition = MaterialRules::descriptor(material);
-    if (!definition.current_rule_available) return false;
-    const auto kernel = definition.kernel;
-    // wave_flow_v1 owns Water motion in bulk; the per-cell kernel never runs.
-    if (kernel == RuleKernel::Water && wave_ != nullptr) return false;
-    switch (kernel) {
-        case RuleKernel::None:
-            return false;
-        case RuleKernel::Combustible:
-            return state_b_value != 0;
-        case RuleKernel::Metal:
-            return state_b_value != 0;
-        case RuleKernel::Plant:
-        case RuleKernel::Fungus:
-            return state_a_value != 0 || state_b_value != 0;
-        case RuleKernel::Sand:
-        case RuleKernel::Water:
-        case RuleKernel::Gas:
-        case RuleKernel::Cloner:
-        case RuleKernel::Fire:
-        case RuleKernel::Lava:
-        case RuleKernel::Ice:
-        case RuleKernel::Acid:
-        case RuleKernel::Stone:
-        case RuleKernel::Dust:
-        case RuleKernel::Mite:
-        case RuleKernel::Oil:
-        case RuleKernel::Rocket:
-        case RuleKernel::Seed:
-        case RuleKernel::YieldingLiquid:
-        case RuleKernel::Steam:
-        case RuleKernel::Gunpowder:
-        case RuleKernel::Coal:
-        case RuleKernel::Cement:
-        case RuleKernel::Spark:
-        case RuleKernel::MoltenGlass:
-        case RuleKernel::Foam:
-        case RuleKernel::RenaissanceExotic:
-        case RuleKernel::LivingPlant:
-        case RuleKernel::LivingSpore:
-        case RuleKernel::LivingCritter:
-        case RuleKernel::ArtisticMatter:
-        case RuleKernel::LivingLaboratory:
-        case RuleKernel::Megaflora:
-            return true;
+    // Immutable projection of the authoritative catalogue. Classifying activity
+    // does not depend on descriptor fields other than current_rule_available
+    // and kernel; those fields never change during a World's lifetime.
+    enum class Activity : std::uint8_t { Never, Always, StateB, EitherState, Water };
+    static constexpr auto activity = [] {
+        std::array<Activity, 256> result{};
+        for (std::size_t id = 0; id < result.size(); ++id) {
+            const auto& definition = material_definition(static_cast<Material>(id));
+            if (!definition.current_rule_available) continue;
+            switch (definition.kernel) {
+                case RuleKernel::None: break;
+                case RuleKernel::Water: result[id] = Activity::Water; break;
+                case RuleKernel::Combustible:
+                case RuleKernel::Metal: result[id] = Activity::StateB; break;
+                case RuleKernel::Plant:
+                case RuleKernel::Fungus: result[id] = Activity::EitherState; break;
+                case RuleKernel::Sand:
+                case RuleKernel::Gas:
+                case RuleKernel::Cloner:
+                case RuleKernel::Fire:
+                case RuleKernel::Lava:
+                case RuleKernel::Ice:
+                case RuleKernel::Acid:
+                case RuleKernel::Stone:
+                case RuleKernel::Dust:
+                case RuleKernel::Mite:
+                case RuleKernel::Oil:
+                case RuleKernel::Rocket:
+                case RuleKernel::Seed:
+                case RuleKernel::YieldingLiquid:
+                case RuleKernel::Steam:
+                case RuleKernel::Gunpowder:
+                case RuleKernel::Coal:
+                case RuleKernel::Cement:
+                case RuleKernel::Spark:
+                case RuleKernel::MoltenGlass:
+                case RuleKernel::Foam:
+                case RuleKernel::RenaissanceExotic:
+                case RuleKernel::LivingPlant:
+                case RuleKernel::LivingSpore:
+                case RuleKernel::LivingCritter:
+                case RuleKernel::ArtisticMatter:
+                case RuleKernel::LivingLaboratory:
+                case RuleKernel::Megaflora:
+                    result[id] = Activity::Always; break;
+            }
+        }
+        return result;
+    }();
+    switch (activity[static_cast<std::uint8_t>(material)]) {
+        case Activity::Never: return false;
+        case Activity::Always: return true;
+        case Activity::StateB: return state_b_value != 0;
+        case Activity::EitherState: return state_a_value != 0 || state_b_value != 0;
+        case Activity::Water: return wave_ == nullptr;
     }
     return false;
 }
@@ -3973,7 +3983,7 @@ bool World::update_cell(std::int64_t x, std::int64_t y, JobEffects* effects) {
     return changed;
 }
 
-void World::begin_tick(TickStats& stats) {
+bool World::begin_tick(TickStats& stats) {
 #if defined(CYBERSAND_BOTANICAL_NOOP_CACHE) && defined(CYBERSAND_BOTANICAL_NOOP_CENSUS)
     botanical_serial_cache_hits_ = botanical_serial_cache_certifications_ = 0;
     botanical_cache_invalidated_slots_ = 0;
@@ -4046,6 +4056,49 @@ void World::begin_tick(TickStats& stats) {
         if (outcome == soliding::DiscoveryOutcome::Accepted)
             reconcile_discovery_inclusion();
     }
+    // A fully certified resting world with no between-pass wake producer
+    // needs only one metadata traversal. Re-prove this at every tick, after
+    // epoch wrap, region application and deadline servicing. No persistent
+    // aggregate certificate, new invalidation path or per-cell storage.
+    // Retain the original path for pressure, Wave, ballistic water, discovery,
+    // deferred explosions, region transitions, or any uncertified chunk.
+#if !defined(CYBERSAND_NATIVE_WORK_PROFILE)
+    if (!coverage_transition && settled_discovery_ == nullptr &&
+        pressure_ == nullptr && wave_ == nullptr && !config_.ballistic_water.enabled &&
+        pending_explosions_.empty()
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+        && !botanical_serial_cache_requested_
+#endif
+    ) {
+        bool certified = true;
+        std::uint64_t dirty = 0;
+        for (const auto& [coord, chunk] : chunks_) {
+            (void)coord;
+            if (chunk->active || !chunk->resting_metadata_certified || chunk->changed_this_tick) {
+                certified = false;
+                break;
+            }
+#if defined(CYBERSAND_VERIFY_RESTING_METADATA_CERTIFICATE)
+            for (const auto& block : chunk->activity_blocks)
+                if (block.active || block.changed_this_tick || block.next_interaction_tick != 0)
+                    std::terminate();
+            if (chunk->quiet_ticks != config_.sleep_after_quiet_ticks) std::terminate();
+#endif
+            dirty += chunk->dirty;
+        }
+        if (certified) {
+            // Both calls retain their tick-boundary semantics (including the
+            // disabled ballistic diagnostic reset). Neither can wake a chunk
+            // under the guards above. Existing epochs, dirty flags and every
+            // chunk/block field already equal the original finish state.
+            apply_pending_explosions(stats);
+            advance_ballistic_water();
+            stats.dirty_chunks = dirty;
+            return true;
+        }
+    }
+#endif
+
     // Reuse the existing metadata pass, with no cell scan or region-sized
     // allocation. Coalesced/equivalent windows do not repeatedly wake blocks.
 #if defined(CYBERSAND_NATIVE_WORK_PROFILE)
@@ -4151,6 +4204,7 @@ void World::begin_tick(TickStats& stats) {
         }
     }
     stats.active_chunks_before = active_chunk_scratch_.size();
+    return false;
 }
 
 World::CoreRange World::block_core_range(ChunkCoord coord, std::size_t index) const noexcept {
@@ -4243,7 +4297,7 @@ void World::finish_tick(TickStats& stats) {
 
 TickStats World::tick_serial() {
     TickStats stats{};
-    begin_tick(stats);
+    if (begin_tick(stats)) return stats;
 #if defined(CYBERSAND_NATIVE_WORK_PROFILE)
     const auto execute_started = NativeProfileClock::now();
 #endif
@@ -4770,7 +4824,13 @@ void World::merge_job_effects(const JobEffects& effects) {
 
 TickStats World::tick_phased() {
     TickStats stats{};
-    begin_tick(stats);
+    if (begin_tick(stats)) {
+        active_core_scratch_.clear();
+        if (parallel_ == nullptr)
+            throw std::logic_error("phased scheduler scratch capacity is unavailable");
+        parallel_->phase_job_indices.clear();
+        return stats;
+    }
     {
 #if defined(CYBERSAND_NATIVE_WORK_PROFILE)
         NativePhaseTimer gather_timer(stats.native_work.gather_ns);

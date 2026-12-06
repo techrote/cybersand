@@ -1,0 +1,99 @@
+name: Megaflora 009 frozen-source original native supplements
+on:
+  push:
+    branches: [integration/megaflora-ordinary-hotpath-closure-009]
+    paths:
+      - '.github/megaflora-009-supplements.json'
+permissions:
+  contents: read
+concurrency:
+  group: megaflora-009-native-supplements-${{ github.sha }}
+  cancel-in-progress: false
+
+# An auxiliary observer branch builds the explicit frozen principal source.
+# No production source, original gate, budget, admission record or runtime ref
+# is changed. The largest literal job is functional evidence, never timing.
+jobs:
+  monumental:
+    name: Original four woody specimens and complete Megatransect
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - name: Check policy and frozen observer controls
+        run: |
+          mkdir -p evidence
+          python3 tools/ci/check_ci_provider_policy.py > evidence/provider-policy.json
+          python3 -m unittest discover -s tools/material_convergence -p test_scientific_replay_009.py -v > evidence/observer-controls.log 2>&1
+      - name: Execute original long-horizon monumental populations
+        run: |
+          python3 tools/material_convergence/scientific_replay_009.py --phase monumental --candidate-ref 5bc97d68d466b04d4f37a970859ef3190e3eb94e --request .github/megaflora-009-supplements.json --output evidence/monumental
+      - name: Retain complete source build execution and literal evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: megaflora-009-monumental-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 90
+
+  residency:
+    name: Original 112 repeated World lifetimes and process residency
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - name: Check policy and frozen observer controls
+        run: |
+          mkdir -p evidence
+          python3 tools/ci/check_ci_provider_policy.py > evidence/provider-policy.json
+          python3 -m unittest discover -s tools/material_convergence -p test_scientific_replay_009.py -v > evidence/observer-controls.log 2>&1
+      - name: Execute both original residency cohorts in ABBA order
+        run: |
+          python3 tools/material_convergence/scientific_replay_009.py --phase residency --candidate-ref 5bc97d68d466b04d4f37a970859ef3190e3eb94e --request .github/megaflora-009-supplements.json --output evidence/residency
+      - name: Retain complete process memory source build and execution evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: megaflora-009-residency-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 90
+
+  largest:
+    name: Original 32768-tick largest literal state and supported Restore
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - name: Check policy and frozen observer controls
+        run: |
+          mkdir -p evidence
+          python3 tools/ci/check_ci_provider_policy.py > evidence/provider-policy.json
+          python3 -m unittest discover -s tools/material_convergence -p test_scientific_replay_009.py -v > evidence/observer-controls.log 2>&1
+      - name: Execute both original full-window functional controls
+        run: |
+          python3 tools/material_convergence/scientific_replay_009.py --phase largest --candidate-ref 5bc97d68d466b04d4f37a970859ef3190e3eb94e --request .github/megaflora-009-supplements.json --output evidence/largest
+      - name: Retain complete raw literal source build and process evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: megaflora-009-largest-functional-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 90

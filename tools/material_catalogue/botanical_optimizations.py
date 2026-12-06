@@ -17,6 +17,7 @@ CONVERGENCE_MISSION = "MATERIAL-RENAISSANCE-CONVERGENCE-002"
 PERFORMANCE_CLOSURE_MISSION = "MATERIAL-RENAISSANCE-PERFORMANCE-CLOSURE-004"
 LIVING_LANDSCAPES_MISSION = "MEGAFLORA-LIVING-LANDSCAPES-PERFORMANCE-006"
 DEFINITIVE_COMPLETION_MISSION = "MEGAFLORA-DEFINITIVE-COMPLETION-008"
+ORDINARY_HOTPATH_CLOSURE_MISSION = "MEGAFLORA-ORDINARY-HOTPATH-CLOSURE-009"
 # Literal rule fragments introduced by the 004 computational boundary. Their
 # admission remains exclusive to that mission; historical scopes stay frozen.
 ORDINARY_DISPATCH_PATHS = frozenset((
@@ -60,9 +61,12 @@ MISSION_PATHS = {
     # Reviewed ordinary-path experiment and exact restoration only. No planner, rule fragment,
     # carrier, certificate representation or liquid source is reopened.
     DEFINITIVE_COMPLETION_MISSION: frozenset(("native/src/world.cpp",)),
+    # Owner-authorized exact C activity projection and certified resting path only.
+    ORDINARY_HOTPATH_CLOSURE_MISSION: frozenset(("native/src/world.cpp", "native/include/cybersand/world.hpp")),
 }
 MISSION_ORDER = {MISSION: 0, CONVERGENCE_MISSION: 1, PERFORMANCE_CLOSURE_MISSION: 2,
-                 LIVING_LANDSCAPES_MISSION: 3, DEFINITIVE_COMPLETION_MISSION: 4}
+                 LIVING_LANDSCAPES_MISSION: 3, DEFINITIVE_COMPLETION_MISSION: 4,
+                 ORDINARY_HOTPATH_CLOSURE_MISSION: 5}
 ABSENT = "0" * 64
 FIELDS = frozenset(("path", "source_commit", "from_lf_sha256", "to_lf_sha256", "record", "mission"))
 
@@ -129,6 +133,8 @@ TRANSITIONS: tuple[dict, ...] = (
     {'path': 'native/src/world_megaflora.inc', 'source_commit': 'a1aa5f6902ca32bbad5215862ee0f1a7a9681449', 'from_lf_sha256': 'e101034d3416dd35bd504633cd3e0ea807cfae5a3377120d5dc6b2ce96933f12', 'to_lf_sha256': '925d55b62c488091fb0828e03da6e770b7e3758b813525e8116e065c06b9a5de', 'record': 'docs/audits/2026-12-06-megaflora-006-tuple-reuse-source-transition.md', 'mission': 'MEGAFLORA-LIVING-LANDSCAPES-PERFORMANCE-006'},
     {'path': 'native/src/world.cpp', 'source_commit': '7552bae0908cddb8b9f4356c0107f200689d8b4b', 'from_lf_sha256': 'c3db5f26d2b31a36a2da1993d33b415f94bd061e998616d98118f4a62608a49e', 'to_lf_sha256': 'fd8b916ff3e73e703dac3c2898c430445142f76be801fd82a093bb583738a084', 'record': 'docs/audits/2026-12-06-megaflora-008-ordinary-bypass-source-transition.md', 'mission': 'MEGAFLORA-DEFINITIVE-COMPLETION-008'},
     {'path': 'native/src/world.cpp', 'source_commit': '0db67b88d675d4bf6b70853a65fdb4676806f456', 'from_lf_sha256': 'fd8b916ff3e73e703dac3c2898c430445142f76be801fd82a093bb583738a084', 'to_lf_sha256': 'c3db5f26d2b31a36a2da1993d33b415f94bd061e998616d98118f4a62608a49e', 'record': 'docs/audits/2026-12-06-megaflora-008-selected-native-restoration.md', 'mission': 'MEGAFLORA-DEFINITIVE-COMPLETION-008'},
+    {"path":"native/src/world.cpp","source_commit":"5bc97d68d466b04d4f37a970859ef3190e3eb94e","from_lf_sha256":"c3db5f26d2b31a36a2da1993d33b415f94bd061e998616d98118f4a62608a49e","to_lf_sha256":"fe0afd3bd28b9f3f223fb73ca8106f41e443d54276061b587c739b014acc12f2","record":"docs/audits/2026-12-06-megaflora-009-certified-rest-source-transition.md","mission":"MEGAFLORA-ORDINARY-HOTPATH-CLOSURE-009"},
+    {"path":"native/include/cybersand/world.hpp","source_commit":"5bc97d68d466b04d4f37a970859ef3190e3eb94e","from_lf_sha256":"9944741399fab74528e3165bfff6672ad26226b3e75d1d6e1fccd7ca2e3e2af3","to_lf_sha256":"636b4d39a24e3bc0a9bad75e94768c57f384bf86b8df4530e4fbd8511629e605","record":"docs/audits/2026-12-06-megaflora-009-certified-rest-source-transition.md","mission":"MEGAFLORA-ORDINARY-HOTPATH-CLOSURE-009"},
 )
 
 

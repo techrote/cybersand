@@ -28,7 +28,10 @@ BRANCH = "integration/material-renaissance-performance-closure-004"
 WORKFLOW = ".github/workflows/material-performance-closure-004.yml"
 MEGAFLORA_BRANCH = "integration/megaflora-definitive-completion-008"
 MEGAFLORA_WORKFLOW = ".github/workflows/megaflora-008-qualification.yml"
-HOSTED_ROUTES = {BRANCH: WORKFLOW, MEGAFLORA_BRANCH: MEGAFLORA_WORKFLOW}
+MEGAFLORA_009_BRANCH = "integration/megaflora-ordinary-hotpath-closure-009"
+MEGAFLORA_009_WORKFLOW = ".github/workflows/megaflora-009-apparatus-repair.yml"
+HOSTED_ROUTES = {BRANCH: WORKFLOW, MEGAFLORA_BRANCH: MEGAFLORA_WORKFLOW,
+                 MEGAFLORA_009_BRANCH: MEGAFLORA_009_WORKFLOW}
 QUALIFICATION = "MATERIAL-RENAISSANCE-PERFORMANCE-CLOSURE-004-RECIPROCAL-COHERENCE"
 GENERATOR_REFERENCE = "58186571629d0eba0cd9616b14b04b60921c77a5"
 DIRECTORY = "native/experiments/gentek_swarm"

@@ -1,0 +1,120 @@
+name: MEGAFLORA-009 bounded full ordinary renewal and phase diagnostics
+on:
+  push:
+    branches: [integration/megaflora-ordinary-hotpath-closure-009]
+    paths: [.github/workflows/megaflora-009-full-ordinary.yml]
+permissions:
+  contents: read
+concurrency:
+  group: megaflora-009-full-ordinary-${{ github.sha }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PRODUCT_SOURCE: '5bc97d68d466b04d4f37a970859ef3190e3eb94e'
+  SELECTED_SOURCE: '7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11'
+  LEGACY_SOURCE: '2e8d81dd9510657e537e52a6e9e493e9576bf89c'
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  ordinary:
+    name: Full original and selected-control ordinary renewal (allocation ${{ matrix.allocation }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        allocation: [1, 2, 3, 4]
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        fetch-depth: 0
+        persist-credentials: false
+    - name: Authenticate inputs and build all three roles with unchanged GCC13 flags
+      shell: bash
+      run: |
+        set -euxo pipefail
+        mkdir -p evidence/staged
+        git rev-parse HEAD > evidence/apparatus-source.txt
+        git rev-parse "$PRODUCT_SOURCE^{tree}" > evidence/product-tree.txt
+        lscpu > evidence/cpu.txt
+        grep Cpus_allowed_list /proc/self/status > evidence/affinity.txt
+        g++-13 --version > evidence/compiler.txt
+        sha256sum "$(command -v g++-13)" > evidence/compiler.sha256
+        git diff --exit-code "$SELECTED_SOURCE" "$PRODUCT_SOURCE" -- native/bench/material_renaissance.cpp tools/material_renaissance/benchmark.py
+        git diff --exit-code "$PRODUCT_SOURCE" HEAD -- native/src native/include native/bench/material_renaissance.cpp tools/material_renaissance/benchmark.py
+        git show "$SELECTED_SOURCE:native/bench/material_renaissance.cpp" > evidence/staged/material_renaissance.cpp
+        for role in legacy selected candidate; do
+          case "$role" in
+            legacy) ref="$LEGACY_SOURCE";;
+            selected) ref="$SELECTED_SOURCE";;
+            candidate) ref="$PRODUCT_SOURCE";;
+          esac
+          dir="$PWD/evidence/staged/$role"
+          mkdir -p "$dir"
+          git archive "$ref" native/include native/src | tar -xf - -C "$dir"
+          git rev-parse "$ref" > "evidence/$role-source.txt"
+          (cd "$dir"; find native -type f -print0 | sort -z | xargs -0 sha256sum) > "evidence/$role-inputs.sha256"
+          sources=()
+          for source in world.cpp material_rules.cpp scheduler_geometry.cpp settled_world_discovery.cpp; do
+            sources+=("$dir/native/src/$source")
+          done
+          cmd=(g++-13 -std=c++20 -O2 -pthread -I "$dir/native/include" "${sources[@]}" "$PWD/evidence/staged/material_renaissance.cpp" -o "$PWD/evidence/material-$role")
+          printf '%q ' "${cmd[@]}" > "evidence/$role-command.txt"
+          "${cmd[@]}" > "evidence/$role-build.log" 2>&1
+        done
+        sha256sum evidence/staged/material_renaissance.cpp tools/material_renaissance/benchmark.py evidence/material-* > evidence/probe-binaries.sha256
+
+    - name: Run the entire registered original population and unchanged selected-control matrix
+      shell: bash
+      run: |
+        set +e
+        python3 tools/material_renaissance/benchmark.py --baseline "$PWD/evidence/material-legacy" --candidate "$PWD/evidence/material-candidate" --candidate-source "$PRODUCT_SOURCE" --compiler-description 'g++-13 -std=c++20 -O2 -pthread; identical original apparatus' --output evidence/original.json --sizes 512 1024 2048 --workers 1 4 --repeats 3 --ticks 128 --sparse-ticks 4096 --warmup 32 --mature-warmup 1024 --seed 807 --enforce
+        original_rc=$?
+        python3 .github/qualification/megaflora_009_full_ordinary.py
+        selected_rc=$?
+        if [ "$original_rc" != 0 ] || [ "$selected_rc" != 0 ]; then exit 1; fi
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: megaflora-009-full-ordinary-${{ matrix.allocation }}-${{ github.run_id }}-${{ github.run_attempt }}
+        path: evidence/
+        if-no-files-found: error
+        retention-days: 90
+  profile:
+    name: Isolated existing task-completion barrier and phase diagnostic
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: ${{ github.sha }}
+        fetch-depth: 0
+        persist-credentials: false
+    - name: Build and measure diagnostic-only barrier variants
+      shell: bash
+      run: |
+        set -euxo pipefail
+        git diff --exit-code "$PRODUCT_SOURCE" HEAD -- native/src native/include native/bench tools/material_renaissance/benchmark.py
+        mkdir -p evidence/staged
+        lscpu > evidence/cpu.txt
+        grep Cpus_allowed_list /proc/self/status > evidence/affinity.txt
+        g++-13 --version > evidence/compiler.txt
+        git rev-parse "$PRODUCT_SOURCE^{tree}" > evidence/product-tree.txt
+        git show "$PRODUCT_SOURCE:native/bench/material_renaissance.cpp" > evidence/staged/material_renaissance.cpp
+        git show "$PRODUCT_SOURCE:native/bench/material_dispatch_profile.cpp" > evidence/staged/material_dispatch_profile.cpp
+        python3 .github/qualification/megaflora_009_phase_diagnostic.py --prepare
+        sources=(native/src/world.cpp native/src/material_rules.cpp native/src/scheduler_geometry.cpp native/src/settled_world_discovery.cpp)
+        for mode in original barrier; do
+          extra=()
+          if [ "$mode" = barrier ]; then extra=(-DMEGAFLORA009_DIAGNOSTIC_BARRIER); fi
+          g++-13 -std=c++20 -O2 -pthread -I native/include "${extra[@]}" "${sources[@]}" evidence/staged/material_renaissance.cpp -o "evidence/ordinary-$mode"
+          g++-13 -std=c++20 -O2 -pthread -DCYBERSAND_NATIVE_WORK_PROFILE -I native/include "${extra[@]}" "${sources[@]}" evidence/staged/material_dispatch_profile.cpp -o "evidence/profile-$mode"
+        done
+        sha256sum evidence/staged/* evidence/ordinary-* evidence/profile-* > evidence/diagnostic.sha256
+        python3 .github/qualification/megaflora_009_phase_diagnostic.py
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: megaflora-009-phase-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}
+        path: evidence/
+        if-no-files-found: error
+        retention-days: 90

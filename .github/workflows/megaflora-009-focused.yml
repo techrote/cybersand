@@ -1,0 +1,158 @@
+name: MEGAFLORA-009 focused certified-rest correction screen
+on:
+  push:
+    branches: [integration/megaflora-ordinary-hotpath-closure-009]
+    paths: [.github/workflows/megaflora-009-focused.yml]
+permissions:
+  contents: read
+concurrency:
+  group: megaflora-009-focused-${{ github.sha }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PRODUCT_SOURCE: '5bc97d68d466b04d4f37a970859ef3190e3eb94e'
+  SELECTED_SOURCE: '7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11'
+  LEGACY_SOURCE: '2e8d81dd9510657e537e52a6e9e493e9576bf89c'
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  ordinary:
+    name: Focused original ordinary cases (allocation ${{ matrix.allocation }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        allocation: [1, 2]
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        fetch-depth: 0
+        persist-credentials: false
+    - name: Authenticate inputs and build all three roles with unchanged GCC13 flags
+      shell: bash
+      run: |
+        set -euxo pipefail
+        mkdir -p evidence/staged
+        git rev-parse HEAD > evidence/apparatus-source.txt
+        git rev-parse "$PRODUCT_SOURCE^{tree}" > evidence/product-tree.txt
+        lscpu > evidence/cpu.txt
+        grep Cpus_allowed_list /proc/self/status > evidence/affinity.txt
+        g++-13 --version > evidence/compiler.txt
+        sha256sum "$(command -v g++-13)" > evidence/compiler.sha256
+        git diff --exit-code "$SELECTED_SOURCE" "$PRODUCT_SOURCE" -- native/bench/material_renaissance.cpp tools/material_renaissance/benchmark.py
+        git diff --exit-code "$PRODUCT_SOURCE" HEAD -- native/src native/include native/bench/material_renaissance.cpp tools/material_renaissance/benchmark.py
+        git show "$SELECTED_SOURCE:native/bench/material_renaissance.cpp" > evidence/staged/material_renaissance.cpp
+        for role in legacy selected candidate; do
+          case "$role" in
+            legacy) ref="$LEGACY_SOURCE";;
+            selected) ref="$SELECTED_SOURCE";;
+            candidate) ref="$PRODUCT_SOURCE";;
+          esac
+          dir="$PWD/evidence/staged/$role"
+          mkdir -p "$dir"
+          git archive "$ref" native/include native/src | tar -xf - -C "$dir"
+          git rev-parse "$ref" > "evidence/$role-source.txt"
+          (cd "$dir"; find native -type f -print0 | sort -z | xargs -0 sha256sum) > "evidence/$role-inputs.sha256"
+          sources=()
+          for source in world.cpp material_rules.cpp scheduler_geometry.cpp settled_world_discovery.cpp; do
+            sources+=("$dir/native/src/$source")
+          done
+          cmd=(g++-13 -std=c++20 -O2 -pthread -I "$dir/native/include" "${sources[@]}" "$PWD/evidence/staged/material_renaissance.cpp" -o "$PWD/evidence/material-$role")
+          printf '%q ' "${cmd[@]}" > "evidence/$role-command.txt"
+          "${cmd[@]}" > "evidence/$role-build.log" 2>&1
+        done
+        sha256sum evidence/staged/material_renaissance.cpp tools/material_renaissance/benchmark.py evidence/material-* > evidence/probe-binaries.sha256
+    - name: Execute fixed focused original population against both controls
+      shell: bash
+      run: |
+        python3 - <<'PY'
+        import argparse, json, os, pathlib, sys
+        sys.path.insert(0, "tools/material_renaissance")
+        import benchmark
+        root = pathlib.Path("evidence").resolve()
+        args = argparse.Namespace(warmup=32, mature_warmup=1024, ticks=128,
+                                  sparse_ticks=4096, seed=807, timeout=600.0)
+        cases = [("active_liquids", 512, 4), ("active_liquids", 2048, 4),
+                 ("sparse_rest", 2048, 4)]
+        report = {"scope": "focused screen only; not complete admission",
+                  "product_source": os.environ["PRODUCT_SOURCE"],
+                  "selected_source": os.environ["SELECTED_SOURCE"],
+                  "legacy_source": os.environ["LEGACY_SOURCE"],
+                  "cpu": benchmark.cpu_model(), "affinity": sorted(os.sched_getaffinity(0)),
+                  "cases": cases, "groups": [], "completed": False}
+        out = root / "focused.json"
+        benchmark.write_json(out, report)
+        with (root / "focused.runs.jsonl").open("x") as raw:
+            for scene, side, workers in cases:
+                for control in ("legacy", "selected"):
+                    rows = []
+                    for repeat in range(3):
+                        for role in (("baseline", "candidate") if repeat % 2 == 0 else ("candidate", "baseline")):
+                            binary = root / ("material-" + (control if role == "baseline" else "candidate"))
+                            row = benchmark.execute(binary, args, scene, side, workers)
+                            row.update(role=role, repeat=repeat, control=control)
+                            raw.write(json.dumps(row, sort_keys=True) + "\n")
+                            raw.flush()
+                            rows.append(row)
+                            print(scene, side, workers, control, role, repeat, row["ticks_per_second"], flush=True)
+                    reduced = benchmark.reduce_group(scene, side, workers, rows)
+                    reduced["control"] = control
+                    report["groups"].append(reduced)
+                    benchmark.write_json(out, report)
+        report["completed"] = True
+        report["focused_pass"] = all(g["median_throughput_gate_pass"] and g["tuple_identity_pass"]
+                                     and not g["tail_review_required"] for g in report["groups"])
+        benchmark.write_json(out, report)
+        print(json.dumps({"cpu": report["cpu"], "groups": report["groups"],
+                          "focused_pass": report["focused_pass"]}), flush=True)
+        raise SystemExit(0 if report["focused_pass"] else 1)
+        PY
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: megaflora-009-focused-${{ matrix.allocation }}-${{ github.run_id }}-${{ github.run_attempt }}
+        path: evidence/
+        if-no-files-found: error
+        retention-days: 90
+  semantics:
+    name: Resting-certificate and botanical differential guard
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        fetch-depth: 0
+        persist-credentials: false
+    - name: Run existing quick differential with independent resting-certificate guard
+      shell: bash
+      run: |
+        git diff --exit-code "$PRODUCT_SOURCE" HEAD -- native/src native/include
+        python3 tools/megaflora_performance/compare.py --control-ref "$SELECTED_SOURCE" --candidate-ref "$PRODUCT_SOURCE" --output evidence/exact --compiler g++-13 --quick --define CYBERSAND_VERIFY_RESTING_METADATA_CERTIFICATE --define CYBERSAND_VERIFY_LOCAL_NEIGHBOUR --define CYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE --define CYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: megaflora-009-quick-exact-${{ github.run_id }}-${{ github.run_attempt }}
+        path: evidence/
+        if-no-files-found: error
+        retention-days: 90
+  botanical:
+    name: Representative original botanical monument ABBA
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        fetch-depth: 0
+        persist-credentials: false
+    - name: Existing matched original botanical case, selected versus candidate
+      shell: bash
+      run: |
+        git diff --exit-code "$PRODUCT_SOURCE" HEAD -- native/src native/include
+        python3 tools/megaflora_performance/timing.py --control-ref "$SELECTED_SOURCE" --candidate-ref "$PRODUCT_SOURCE" --compiler g++-13 --case botanical-monument-512x512 --workers 4 --captures --output evidence/matched
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: megaflora-009-botanical-${{ github.run_id }}-${{ github.run_attempt }}
+        path: evidence/
+        if-no-files-found: error
+        retention-days: 90

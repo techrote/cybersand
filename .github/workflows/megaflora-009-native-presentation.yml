@@ -1,0 +1,132 @@
+name: MEGAFLORA-009 actual displayed C versus frozen 008 native isolation
+on:
+  push:
+    branches: [integration/megaflora-ordinary-hotpath-closure-009]
+    paths: ['.github/megaflora-009-native-presentation.json']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: megaflora-009-native-presentation-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  displayed:
+    name: Actual Windows ${{ matrix.mode }}
+    runs-on: windows-2022
+    timeout-minutes: 220
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        mode: [abba, pixels]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        env:
+          GIT_CONFIG_COUNT: '3'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
+          GIT_CONFIG_KEY_1: core.eol
+          GIT_CONFIG_VALUE_1: lf
+          GIT_CONFIG_KEY_2: core.longpaths
+          GIT_CONFIG_VALUE_2: 'true'
+        with:
+          ref: 7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11
+          fetch-depth: 0
+          persist-credentials: false
+          path: source
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          path: apparatus
+          sparse-checkout: .github
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        env:
+          GIT_CONFIG_COUNT: '3'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
+          GIT_CONFIG_KEY_1: core.eol
+          GIT_CONFIG_VALUE_1: lf
+          GIT_CONFIG_KEY_2: core.longpaths
+          GIT_CONFIG_VALUE_2: 'true'
+        with:
+          ref: 20cdee646301ae3f6b883a7a1b18a3218e0fc4ac
+          fetch-depth: 0
+          persist-credentials: false
+          path: candidate-source
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Check refusal guards before long displayed execution
+        shell: pwsh
+        run: |
+          python apparatus/.github/qualification/test_megaflora_presentation_008_compare.py -v
+          if ($LASTEXITCODE -ne 0) { throw 'Presentation reader guard failed' }
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47628568126
+          artifact-ids: 15978434952
+          merge-multiple: true
+          path: source/build/renaissance-windows
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47629145593
+          artifact-ids: 15980266637
+          merge-multiple: true
+          path: producer
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47660031339
+          artifact-ids: 15992840327
+          merge-multiple: true
+          path: candidate-source/build/renaissance-windows
+      - name: Authenticate immutable source with tracked LFS pointers preserved
+        timeout-minutes: 5
+        working-directory: source
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force ../host | Out-Null
+          python tools/material_renaissance_002/qualification.py verify --candidate build/renaissance-windows --platform windows *> ../host/source-verification.log
+          if ($LASTEXITCODE -ne 0) { throw 'Complete frozen native/application input identity failed' }
+      - name: Verify exact C producer, native identity and unchanged displayed assets
+        timeout-minutes: 5
+        working-directory: candidate-source
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          git diff --exit-code 5bc97d68d466b04d4f37a970859ef3190e3eb94e HEAD -- native godot examples materials
+          if ($LASTEXITCODE -ne 0) { throw 'C product differs from producer' }
+          git diff --exit-code 7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11 HEAD -- godot examples materials
+          if ($LASTEXITCODE -ne 0) { throw 'Display inputs changed, cannot isolate native implementation' }
+          python tools/material_renaissance_002/qualification.py verify --candidate build/renaissance-windows --platform windows *> ../host/candidate-verification.log
+          if ($LASTEXITCODE -ne 0) { throw 'C producer verification failed' }
+      - name: Reuse authenticated sealed engine and dependency bytes
+        timeout-minutes: 5
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          python apparatus/.github/qualification/megaflora_007_package.py extract --archive producer/CyberSand-Living-Landscapes-008-Windows.zip --output payload --source 7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11 --sha 3f7a25504fcc545983b3d368f7bab7a8ac89074a689f6958edfd4e5785f51796 *> host/payload-verification.log
+          if ($LASTEXITCODE -ne 0) { throw 'Immutable complete sealed payload verification failed' }
+      - name: Execute original actual-display predicates and registered matched population
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force host | Out-Null
+          Get-CimInstance Win32_Processor | Select-Object Name,NumberOfCores,NumberOfLogicalProcessors | ConvertTo-Json | Out-File host/cpu.json -Encoding utf8
+          Get-CimInstance Win32_VideoController | Select-Object Name,DriverVersion,CurrentHorizontalResolution,CurrentVerticalResolution | ConvertTo-Json | Out-File host/display.json -Encoding utf8
+          $engine = (Resolve-Path payload/Godot_v4.7-stable_win64_console.exe).Path
+          python apparatus/.github/qualification/megaflora_009_native_presentation.py --checkout source --candidate-checkout candidate-source --apparatus apparatus --engine $engine --payload payload --output evidence --mode ${{ matrix.mode }}
+          if ($LASTEXITCODE -ne 0) { throw 'Original presentation or deadline requirement failed' }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: megaflora-009-native-presentation-${{ matrix.mode }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            evidence/
+            host/
+          if-no-files-found: error
+          retention-days: 90

@@ -1,0 +1,293 @@
+# Original populations and thresholds are retained. Failed historical contracts remain failed.
+name: MEGAFLORA-009 C apparatus-only source and Reciprocal repair
+'on':
+  push:
+    branches:
+    - integration/megaflora-ordinary-hotpath-closure-009
+    paths:
+    - .github/megaflora-009-apparatus-repair.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: megaflora-009-apparatus-repair-${{ github.sha }}
+  cancel-in-progress: false
+env:
+  GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+  GODOT_SHA256: 0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c
+  LLVM_MINGW_SHA256: cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65
+  CYBERSAND_CI_WATCHDOG_SCALE: '1'
+  CONTROL: 5e8e6b2f80a40c41bad7323a9f3a13754389f167
+jobs:
+  registration:
+    name: Register complete original population and exact C product inputs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      run_native_timing: ${{ steps.identity.outputs.run_native_timing }}
+      artifact_attempt: ${{ steps.identity.outputs.attempt }}
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: ${{ github.sha }}
+        fetch-depth: 0
+        persist-credentials: false
+    - name: Authenticate original populations and source
+      id: identity
+      shell: bash
+      run: |
+        set -euo pipefail
+        mkdir -p evidence
+        python3 - <<'PY'
+        import hashlib, json, os, subprocess
+        from pathlib import Path
+        source = os.environ['GITHUB_SHA']
+        request_path = '.github/megaflora-009-apparatus-repair.json'
+        raw = subprocess.check_output(['git', 'show', f'{source}:{request_path}'])
+        assert raw == Path(request_path).read_bytes()
+        request = json.loads(raw)
+        assert subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip() == source
+        assert not subprocess.check_output(['git', 'status', '--porcelain', '--untracked-files=no'], text=True).strip()
+        assert request['ordinary_median_floor'] == 0.95 and request['ordinary_p99_ceiling'] == 1.10
+        assert request['original_largest_forest_candidate_seconds'] == 600
+        assert request['disposition'] == 'Draft/HOLD' and request['production_publication_authorised'] is False
+        product = request['native_implementation_source']
+        assert subprocess.check_output(['git', 'rev-parse', product + '^{tree}'], text=True).strip() == request['frozen_product_tree']
+        subprocess.run(['git', 'merge-base', '--is-ancestor', product, source], check=True)
+        assert request['original_windows_graphical_seconds'] == 1200 and request['protocol_b_actual_quiet_updates'] == 256
+        mapping = json.loads(subprocess.check_output(['git', 'show', f'{source}:docs/operations/megaflora/definitive-completion-008/requirements-to-campaigns-r2.json']))
+        assert len(mapping['additional008_obligations']) == request['additional_mandatory'] == 10
+        for path, identity in request['implementation_inputs'].items():
+            assert subprocess.check_output(['git', 'rev-parse', f'{product}:{path}'], text=True).strip() == identity, path
+            assert subprocess.check_output(['git', 'rev-parse', f'{source}:{path}'], text=True).strip() == identity, path
+        changed_tools = set(subprocess.check_output(['git', 'diff', '--name-only', product, source, '--', 'tools'], text=True).splitlines())
+        assert changed_tools == set(request['apparatus_changed_tools']), changed_tools
+        historical = json.loads(subprocess.check_output(['git', 'show', f'{source}:docs/audits/material-renaissance-admission-closure-003/historical-admission-register.json']))
+        requirements = historical['requirements']
+        assert len(requirements) == 45 and sum(bool(row['required_for_hosted_admission']) for row in requirements) == 37
+        receipt = {'source_commit': source, 'source_tree': subprocess.check_output(['git', 'rev-parse', f'{source}^{{tree}}'], text=True).strip(), 'run_id': os.environ['GITHUB_RUN_ID'], 'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'], 'request_sha256': hashlib.sha256(raw).hexdigest(), 'request': request}
+        Path('evidence/registration.json').write_text(json.dumps(receipt, indent=2) + '\n')
+        with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+            output.write('run_native_timing=true\n' + 'attempt=' + os.environ['GITHUB_RUN_ATTEMPT'] + '\n')
+        PY
+        python3 tools/ci/check_ci_provider_policy.py > evidence/provider-policy.json
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: megaflora-008-registration-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+        path: evidence/
+        if-no-files-found: error
+        retention-days: 90
+  source:
+    name: Integrated botanical and retained material invariants
+    needs: registration
+    if: (github.ref == 'refs/heads/integration/megaflora-ordinary-hotpath-closure-009')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    outputs:
+      artifact_attempt: ${{ steps.identity.outputs.attempt }}
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: ${{ github.sha }}
+        fetch-depth: 0
+        persist-credentials: false
+    - name: Record source artifact attempt
+      id: identity
+      shell: bash
+      run: echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+    - name: Validate source and delivery contracts
+      shell: bash
+      run: |
+        set -euo pipefail
+        mkdir -p evidence
+        python3 tools/ci/check_ci_provider_policy.py > evidence/provider-policy.json
+        # Reject source-route fixture errors before expensive native builds.
+        python3 -m unittest discover -s tools/material_convergence -p 'test_*.py' -q > evidence/convergence-admission-tests.log 2>&1
+        python3 tools/material_catalogue/compatibility.py --check > evidence/compatibility.json
+        python3 -m unittest discover -s tools/material_catalogue -p 'test_compatibility.py' -q > evidence/legacy-guard-tests.log 2>&1
+        python3 -m unittest discover -s tools/material_catalogue -p 'test_native_capability_guard.py' -q > evidence/capability-guard-tests.log 2>&1
+        python3 -m unittest discover -s tools/material_catalogue -p 'test_catalogue_successor.py' -q > evidence/successor-guard-tests.log 2>&1
+        python3 -m unittest discover -s tools/material_catalogue -p 'test_laboratory_successor.py' -q > evidence/laboratory-successor-guards.log 2>&1
+        python3 -m unittest discover -s tools/material_catalogue -p 'test_fallback_successor.py' -q > evidence/fallback-successor-guards.log 2>&1
+        python3 tools/material_renaissance_002/test_delivery.py > evidence/gallery-delivery-guards.log 2>&1
+        python3 tools/material_renaissance_002/test_performance_status.py > evidence/gallery-performance-custody.log 2>&1
+        python3 tools/lcb/inertial_parameter_contract.py --check > evidence/inertial-parameter-vectors.log 2>&1
+        python3 -m unittest discover -s tools/lcb -p 'test_inertial_parameter_contract.py' -q > evidence/inertial-parameter-tests.log 2>&1
+        python3 tools/lcb/liquid_run_receipt_contract.py --check > evidence/liquid-receipt-generations.log 2>&1
+        python3 tools/lcb/test_liquid_run_receipt_contract.py > evidence/liquid-receipt-guards.log 2>&1
+        python3 tools/material_renaissance/test_benchmark.py > evidence/performance-guard-tests.log 2>&1
+        python3 tools/material_renaissance/test_delivery.py > evidence/delivery-guards.log 2>&1
+        python3 tools/ci/test_materials_lab_package.py > evidence/portable-clone-guards.log 2>&1
+        python3 tools/ci/test_material_audition_texture_imports.py > evidence/texture-import-guards.log 2>&1
+        python3 tools/material_renaissance/test_publication.py > evidence/publication-guards.log 2>&1
+        CYBERSAND_LAB_CXX=/usr/bin/g++-13 python3 -m unittest discover -s tools/material_catalogue -p 'test_lab.py' -q > evidence/materials-lab-source.log 2>&1
+        make -j2 CXX=g++-13 build/tests > evidence/core-build.log 2>&1
+        CYBERSAND_LCB_RECEIPT_VECTOR_OUTPUT="$PWD/evidence/liquid-receipts" timeout 15m ./build/tests > evidence/core-execution.log 2>&1
+        python3 tools/lcb/liquid_run_receipt_contract.py --check --native-dir evidence/liquid-receipts > evidence/liquid-receipt-native-bytes.log 2>&1
+        python3 tools/material_renaissance_002/qualification.py native-build --platform linux --compiler /usr/bin/g++-13 --output build/renaissance-native
+        python3 tools/material_renaissance_002/qualification.py native-run --suite build/renaissance-native --evidence evidence/native
+        python3 tools/material_renaissance_002/qualification.py native-build --platform linux --compiler /usr/bin/g++-13 --output build/renaissance-sanitized --sanitizers
+        python3 tools/material_renaissance_002/qualification.py native-run --suite build/renaissance-sanitized --evidence evidence/sanitized
+        python3 -m unittest discover -s tools/material_catalogue -p 'test_*.py' -q > evidence/current-catalogue-tests.log 2>&1
+        python3 tools/megaflora002/test_qualification.py > evidence/botanical-delivery-guards.log 2>&1
+        python3 tools/megaflora002/test_performance.py > evidence/botanical-performance-guards.log 2>&1
+        python3 -m unittest discover -s tools/megaflora_performance -p 'test_*.py' -q > evidence/optimisation-apparatus-tests.log 2>&1
+        python3 tools/megaflora_performance/mutation_oracle.py --source-sha "$GITHUB_SHA" --compiler g++-13 --output evidence/botanical-mutation-oracle --timeout-seconds 1200
+        g++-13 -std=c++20 -O2 -pthread -I native/include native/tests/test_megaflora_work_census.cpp -o build/census-off
+        ./build/census-off > evidence/census-disabled.log
+        g++-13 -std=c++20 -O2 -pthread -DCYBERSAND_BOTANICAL_WORK_CENSUS -I native/include native/tests/test_megaflora_work_census.cpp -o build/census-on
+        ./build/census-on > evidence/census-enabled.log
+        make -j2 CXX=g++-13 native-work-profile-test > evidence/native-work-profile.log 2>&1
+        make -j2 CXX=g++-13 epoch-clear-certificate-test > evidence/epoch-certificate.log 2>&1
+        make -j2 CXX=g++-13 epoch-clear-certificate-sanitize > evidence/epoch-certificate-sanitized.log 2>&1
+        g++-13 -std=c++20 -O1 -g1 -pthread -fsanitize=address,undefined -fno-omit-frame-pointer -Inative/include native/src/world.cpp native/src/material_rules.cpp native/src/scheduler_geometry.cpp native/src/settled_world_discovery.cpp native/tests/test_botanical_cache_residency.cpp -o build/botanical-residency-sanitized > evidence/botanical-residency-sanitized-build.log 2>&1
+        ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1 ./build/botanical-residency-sanitized > evidence/botanical-residency-sanitized.log 2>&1
+        python3 tools/megaflora002/qualify.py --compiler g++-13 --verify-local-reads --output build/botanical-native --evidence evidence/botanical-native
+    - name: Retain all native build and execution evidence
+      if: always()
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: megaflora-performance-001-source-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+        path: |
+          evidence/
+          build/renaissance-native/*.json
+          build/renaissance-native/*.log
+          build/renaissance-sanitized/*.json
+          build/renaissance-sanitized/*.log
+        if-no-files-found: error
+        retention-days: 90
+  reciprocal-linux:
+    name: Existing Reciprocal Linux source-coherence qualification
+    needs: registration
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    outputs:
+      artifact_id: ${{ steps.artifact.outputs.artifact-id }}
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: ${{ github.sha }}
+        fetch-depth: 0
+        persist-credentials: false
+    - name: Rebuild the unchanged consumer and execute its eight native contracts
+      run: |
+        set -euo pipefail
+        python3 tools/material_convergence/reciprocal_renewal.py build --source-sha "$GITHUB_SHA" --platform linux --compiler /usr/bin/g++-13 --output build/reciprocal-linux
+        python3 tools/material_convergence/reciprocal_renewal.py execute --source-sha "$GITHUB_SHA" --bundle build/reciprocal-linux --output evidence/reciprocal-linux
+        python3 tools/material_convergence/reciprocal_renewal.py verify --source-sha "$GITHUB_SHA" --bundle build/reciprocal-linux --execution evidence/reciprocal-linux --output evidence/reciprocal-linux-review.json
+    - name: Retain complete Linux consumer custody
+      if: always()
+      id: artifact
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: material-closure-004-reciprocal-linux-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+        path: |
+          build/reciprocal-linux/
+          evidence/reciprocal-linux/
+          evidence/reciprocal-linux-review.json
+        include-hidden-files: true
+        if-no-files-found: error
+        retention-days: 90
+  reciprocal-windows-build:
+    name: Existing Reciprocal pinned Windows consumer build
+    needs: registration
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    outputs:
+      artifact_id: ${{ steps.artifact.outputs.artifact-id }}
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: ${{ github.sha }}
+        fetch-depth: 0
+        persist-credentials: false
+    - name: Acquire the unchanged pinned Windows compiler
+      run: |
+        set -euo pipefail
+        curl -fL --retry 3 --max-time 600 -o "$RUNNER_TEMP/llvm-mingw.tar.xz" https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz
+        echo "$LLVM_MINGW_SHA256  $RUNNER_TEMP/llvm-mingw.tar.xz" | sha256sum -c --strict
+        mkdir "$RUNNER_TEMP/llvm-mingw"
+        tar -xJf "$RUNNER_TEMP/llvm-mingw.tar.xz" -C "$RUNNER_TEMP/llvm-mingw" --strip-components=1
+    - name: Build only the existing CLI and eight native contracts
+      run: |
+        set -euo pipefail
+        python3 tools/material_convergence/reciprocal_renewal.py build --source-sha "$GITHUB_SHA" --platform windows --compiler "$RUNNER_TEMP/llvm-mingw/bin/x86_64-w64-mingw32-g++" --toolchain-archive "$RUNNER_TEMP/llvm-mingw.tar.xz" --output build/reciprocal-windows
+    - name: Retain exact Windows consumer for actual target-OS execution
+      if: always()
+      id: artifact
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: material-closure-004-reciprocal-windows-build-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt
+          }}
+        path: build/reciprocal-windows/
+        include-hidden-files: true
+        if-no-files-found: error
+        retention-days: 90
+  reciprocal-windows:
+    name: Existing Reciprocal actual Windows source-coherence qualification
+    needs:
+    - registration
+    - reciprocal-windows-build
+    runs-on: windows-2022
+    timeout-minutes: 60
+    outputs:
+      artifact_id: ${{ steps.artifact.outputs.artifact-id }}
+    steps:
+    - name: Preserve canonical source bytes
+      shell: pwsh
+      run: git config --global core.autocrlf false
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      env:
+        GIT_CONFIG_COUNT: '1'
+        GIT_CONFIG_KEY_0: core.longpaths
+        GIT_CONFIG_VALUE_0: 'true'
+      with:
+        ref: ${{ github.sha }}
+        fetch-depth: 0
+        persist-credentials: false
+    - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        artifact-ids: ${{ needs.reciprocal-windows-build.outputs.artifact_id }}
+        merge-multiple: true
+        path: build/reciprocal-windows
+    - name: Execute the actual Windows CLI and every existing native contract
+      shell: pwsh
+      run: |
+        $ErrorActionPreference = 'Stop'
+        python tools/material_convergence/reciprocal_renewal.py execute --source-sha $env:GITHUB_SHA --bundle build/reciprocal-windows --output evidence/reciprocal-windows
+        if ($LASTEXITCODE -ne 0) { throw 'Reciprocal actual Windows execution failed' }
+        python tools/material_convergence/reciprocal_renewal.py verify --source-sha $env:GITHUB_SHA --bundle build/reciprocal-windows --execution evidence/reciprocal-windows --output evidence/reciprocal-windows-review.json
+        if ($LASTEXITCODE -ne 0) { throw 'Reciprocal independent custody review failed' }
+    - name: Retain original Windows execution and binding
+      if: always()
+      id: artifact
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: material-closure-004-reciprocal-windows-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+        path: evidence/reciprocal-windows/
+        if-no-files-found: error
+        retention-days: 90
+  documentation:
+    name: Mandatory source-bound documentary consistency
+    needs: registration
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: ${{ github.sha }}
+        fetch-depth: 0
+        persist-credentials: false
+    - name: Check full documentary contracts independently of native execution
+      run: |
+        set -euo pipefail
+        mkdir -p evidence/documentation
+        python3 tools/material_convergence/documentation.py --source-sha "$GITHUB_SHA" --output evidence/documentation/preflight.json
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: megaflora-008-documentation-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+        path: evidence/documentation/
+        if-no-files-found: error
+        retention-days: 90
