@@ -1,12 +1,13 @@
 {
-  "mission": "PIXELTANKS-MECHANICAL-RENAISSANCE-002",
-  "campaign": "PIXELTANKS-MECHANICAL-RENAISSANCE-002-productive-cycles",
-  "predecessor_application": "a75947578d2f3127b1eef6538b440aa7ae5d13aa",
-  "predecessor_documentation": "737ac2629abcef9ede532cee4adff15fa3a1b5e5",
-  "disposition": "Draft/HOLD; no owner acceptance; no merge",
-  "scope": "Preserve all inherited native, application, seven-landscape, four-machine, source build, package and independent Windows extraction gates; add four productive machinery work cycles.",
-  "reason": "Requalify corrected heavy-haul departure roadbed and productive grading, bucket excavation/haul/placement, finite uphill winch assistance and loaded wet-basin recovery. Original cargo-route travel predicate unchanged.",
-  "failed_campaign": 47511448594,
-  "diagnostic_campaign": 47528334270,
-  "corrected_source": "1d654258c71c30cf59d0a9eac3877b241842f954"
+  "mission": "PIXELTANKS-PRESSURE-SUPPORT-COMPLETION-004",
+  "campaign": "PIXELTANKS-PRESSURE-SUPPORT-COMPLETION-004-windows-publication",
+  "principal_pr": 943,
+  "selected_mechanics": "finite_rate_pressure_v1 + gravity_bounded_berms_v1 + bearing_redistribution_v3",
+  "exact_qualified_native_source": "22f790a1d97a1c75483f98f4c6c55e9b257135cb",
+  "requested_parent": "b8b0454f9ba1700817ec079f1a05369d5f1cfe82",
+  "diagnostic_product_source": "17921edf3880b9f1013314b937e81c79c34a8eb0",
+  "product_diagnostic_run": 47599453181,
+  "disposition": "Experimental / Draft / HOLD; no owner acceptance; no merge; no default change",
+  "scope": "Build exact current-source Linux and Windows runtimes; run the inherited full qualification corpus plus pressure-support continuation, prepared grading traversal and stopped-load shared-lane traffic; seal a source-bound Windows evaluator; independently extract and execute the same corpus.",
+  "reason": "Principal immutable V3 traffic and loaded ascent are already exact-qualified. Product proof now passes on authenticated V3 runtime with exact conservation; require fresh current-source Windows packaging and independent extracted execution before executable publication."
 }

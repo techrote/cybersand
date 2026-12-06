@@ -72,6 +72,7 @@ MECHANOGENESIS = {
     "engineering_work_cycles": ("pixeltanks/test_engineering_work_cycles.gd", "ENGINEERING_WORK_CYCLES "),
     "mechanogenesis_expedition": ("pixeltanks/test_mechanogenesis_expedition.gd", "PIXELTANKS_MECHANOGENESIS_EXPEDITION "),
     "mechanogenesis_workshop": ("pixeltanks/test_mechanogenesis_workshop.gd", "PIXELTANKS_MECHANOGENESIS_WORKSHOP "),
+    "pressure_support_product": ("pixeltanks/test_pressure_support_product_proofs.gd", "PRESSURE_SUPPORT_PRODUCT_PROOFS "),
 }
 FOCUSED += tuple(MECHANOGENESIS)
 SCRIPTS.update({name: "res://tests/" + row[0] for name, row in MECHANOGENESIS.items()})
@@ -132,6 +133,31 @@ def completion(name: str, output: str) -> dict:
             cases = rows[0].get("cases", [])
             if len(cases) != 3 or {case.get("case") for case in cases} != required or rows[0].get("actual_native_rapier_ticks", 0) <= 0:
                 raise ValueError("Ordinary blade, independent lift and overload were not all exercised")
+        if name == "pressure_support_product":
+            evidence = rows[0].get("evidence", [])
+            required = {"bearing_continuation", "two_heavy_shared_ground", "prepared_vs_unprepared"}
+            if len(evidence) != 3 or {case.get("case") for case in evidence} != required or rows[0].get("semantic_steps", 0) <= 0:
+                raise ValueError("Incomplete pressure-support product population")
+            by_name = {case["case"]: case for case in evidence}
+            continuation = by_name["bearing_continuation"]
+            if not continuation.get("outbound", {}).get("reached") or not continuation.get("resumed", {}).get("reached"):
+                raise ValueError("Pressure-support continuation did not resume loaded mobility")
+            profile = continuation.get("profile", {})
+            if not all(profile.get(key) is True for key in ("pressure", "berms", "bearing")):
+                raise ValueError("Pressure-support continuation lost exact selected profile identity")
+            shared = by_name["two_heavy_shared_ground"]
+            if shared.get("sustained_hold_turns", 0) < 360 or shared.get("lead_remains_stopped_during_follower") is not True:
+                raise ValueError("Stopped heavy sustained-load observation is missing")
+            if not shared.get("lead_forward", {}).get("reached") or not shared.get("follower_forward", {}).get("reached") or not shared.get("follower_reverse", {}).get("reached"):
+                raise ValueError("Two-heavy shared native lane was not traversed in both directions")
+            if shared.get("initial_material") != shared.get("final_material"):
+                raise ValueError("Shared-ground Packed Earth census changed")
+            prepared = by_name["prepared_vs_unprepared"]
+            prepared_case = prepared.get("prepared", {})
+            if not prepared_case.get("crossing", {}).get("reached") or prepared_case.get("pushes", 0) < 32:
+                raise ValueError("Prepared-terrain loaded crossing lacks real grading or mobility")
+            if prepared_case.get("initial_material") != prepared_case.get("final_material") or prepared.get("grading_useful_by_crossing_steps") is not True:
+                raise ValueError("Prepared-terrain proof lacks conservative useful grading")
         return rows[0]
     return {}
 
