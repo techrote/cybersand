@@ -1,5 +1,5 @@
 name: PixelTanks distributed pressure and gravity-bounded berm differential
-# V6 qualification trigger: qualify minimal full-footprint bearing with per-assembly productive-material ownership.
+# V3 qualification trigger: allow conservative below-datum redistribution across the currently loaded station.
 on:
   push:
     branches: [renaissance/pixeltanks-mechanical-002]
@@ -176,7 +176,7 @@ jobs:
           grep '^BEARING_TRAFFIC ' evidence/bearing-traffic.log
           test "$(find "$CYBERSAND_BEARING_EVIDENCE" -maxdepth 1 -name '*.json' | wc -l)" -eq 21
           if grep -E 'SCRIPT ERROR:|^ERROR:' evidence/bearing-traffic.log; then exit 1; fi
-      - name: Identical productive work-cycle inputs under selected minimal bearing profile
+      - name: Identical productive work-cycle inputs under bearing redistribution
         if: ${{ !cancelled() && env.GODOT_BIN != '' }}
         shell: bash
         run: |

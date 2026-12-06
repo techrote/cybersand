@@ -73,27 +73,10 @@ Dictionary CyberNativeCellWorld::mechanical_terramechanics_step(
 }
 
 Dictionary CyberNativeCellWorld::mechanical_terramechanics_fleet_step(
-        const PackedFloat64Array& values, std::int64_t expected_tick, bool tools_idle) {
-    return mechanical_terramechanics_fleet_step_owner_mask(values,expected_tick,tools_idle,0);
-}
-
-Dictionary CyberNativeCellWorld::mechanical_terramechanics_fleet_step_owned(
-        const PackedFloat64Array& values, std::int64_t expected_tick, bool recovery_safe,
-        bool bearing_redistribution_allowed) {
-    return mechanical_terramechanics_fleet_step_owner_mask(values,expected_tick,recovery_safe,
-        bearing_redistribution_allowed ? 0 : 15);
-}
-
-Dictionary CyberNativeCellWorld::mechanical_terramechanics_fleet_step_owner_mask(
-        const PackedFloat64Array& values, std::int64_t expected_tick, bool recovery_safe,
-        std::int64_t bearing_material_owner_mask) try {
+        const PackedFloat64Array& values, std::int64_t expected_tick, bool tools_idle) try {
     namespace tm = cybersand::terramechanics;
     Dictionary result;
     result["ok"] = false;
-    if (bearing_material_owner_mask < 0 || bearing_material_owner_mask > 15) {
-        result["reason"]="invalid_bearing_material_owner_mask";
-        return result;
-    }
     result["metrics_complete"] = false;
     result["reason"] = "terramechanics_owner_required";
     if (!terramechanics_ready()) return result;
@@ -129,7 +112,7 @@ Dictionary CyberNativeCellWorld::mechanical_terramechanics_fleet_step_owner_mask
     // All identities, pairs and dimensions validate before native material work.
     // Distinct overlapping stations/machines execute in stable identity order.
     terramechanics_last_tick_=expected_tick;
-    const auto receipt=tm::apply_fleet(*terramechanics_,batch,recovery_safe,static_cast<std::uint32_t>(bearing_material_owner_mask));
+    const auto receipt=tm::apply_fleet(*terramechanics_,batch,tools_idle);
     if (receipt.removed_cells!=0) ++revision_;
     Array observations;
     for (std::size_t i=0;i<receipt.count;++i) {
@@ -197,8 +180,7 @@ Dictionary CyberNativeCellWorld::mechanical_terramechanics_fleet_step_owner_mask
     result["recovery_columns"]=static_cast<std::int64_t>(receipt.recovery.columns_visited);
     result["recovery_loaded_columns"]=static_cast<std::int64_t>(receipt.recovery.loaded_columns);
     result["recovery_deferred_ticks"]=static_cast<std::int64_t>(receipt.recovery.deferred_ticks);
-    result["tools_idle"]=recovery_safe;
-    result["bearing_material_owner_mask"]=bearing_material_owner_mask;
+    result["tools_idle"]=tools_idle;
     result["recovery_moved_cells"]=static_cast<std::int64_t>(receipt.recovery.moved_cells);
     result["recovery_examined_cells"]=static_cast<std::int64_t>(receipt.recovery.examined_cells);
     result["recovery_protection_violations"]=static_cast<std::int64_t>(receipt.recovery_protection_violations);
@@ -229,7 +211,7 @@ Dictionary CyberNativeCellWorld::mechanical_terramechanics_fleet_step_owner_mask
     if (terramechanics_->config().pressure_consolidation) result["pressure_profile"]="finite_rate_pressure_v1";
     if (terramechanics_->config().gravity_bounded_berms) result["berm_profile"]="gravity_bounded_berms_v1";
     if (terramechanics_->config().bearing_redistribution) {
-        result["bearing_redistribution_profile"]="bearing_redistribution_v6";
+        result["bearing_redistribution_profile"]="bearing_redistribution_v3";
         result["bearing_redistribution_moves"]=static_cast<std::int64_t>(receipt.bearing_redistribution_moves);
     }
     if (terramechanics_->config().distributed_pressure) {

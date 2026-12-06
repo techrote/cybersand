@@ -607,54 +607,6 @@ void bearing_redistribution_equalizes_inside_loaded_station() {
         result.bearing_redistribution_moves<<' '<<filled<<'\n';
 }
 
-void bearing_redistribution_defers_per_assembly_to_tool_owner() {
-    terrain::LabConfig cfg;
-    cfg.pressure_consolidation=true; cfg.gravity_bounded_berms=true;
-    cfg.bearing_redistribution=true;
-    cfg.scan_up=2; cfg.scan_down=32; cfg.examination_budget=4096; cfg.move_budget=8;
-    World allowed(world_config()), owned(world_config()), neighbour(world_config());
-    for (auto* w:{&allowed,&owned,&neighbour}) seed_bed(*w,cfg,Material::PackedEarth);
-    const auto inventory=census(allowed,cfg.prepared_region);
-    auto a=std::make_unique<terrain::TerrainLab>(allowed,cfg);
-    auto o=std::make_unique<terrain::TerrainLab>(owned,cfg);
-    auto n=std::make_unique<terrain::TerrainLab>(neighbour,cfg);
-    terrain::Contact reference; reference.left=140; reference.width=11;
-    reference.normal_load=1; reference.out_of_plane_width=6;
-    for (auto* lab:{a.get(),o.get(),n.get()}) {
-        const auto datum=lab->apply(reference,{4096,0});
-        require(datum.supported_columns==11 && datum.removed_cells==0,
-            "per-assembly ownership witness establishes exact loaded datum");
-    }
-    for (auto* w:{&allowed,&owned,&neighbour})
-        for (int x=145;x<148;++x) for (int y=64;y<67;++y)
-            require(w->relocate_stored_cell(x,y,100+x-145,63-(y-64)),
-                "per-assembly ownership witness prepares retained rut payload");
-    terrain::Contact contact=reference;contact.normal_load=3000;contact.slip_q8=-512;
-    terrain::FleetBatch first; first.status=terrain::FleetStatus::Ok;
-    first.assembly_count=1; first.count=1;
-    first.contacts[0]={1,1,0,contact,{140,150},true};
-    terrain::FleetBatch second=first; second.contacts[0].assembly=2;
-    const auto bearing=terrain::apply_fleet(*a,first,false,0U);
-    const auto tool_owned=terrain::apply_fleet(*o,first,false,1U);
-    const auto independent_neighbour=terrain::apply_fleet(*n,second,false,1U);
-    require(bearing.ok && tool_owned.ok && independent_neighbour.ok &&
-        bearing.bearing_redistribution_moves>0 &&
-        tool_owned.bearing_redistribution_moves==0 &&
-        independent_neighbour.bearing_redistribution_moves==bearing.bearing_redistribution_moves,
-        "tool ownership suppresses bearing only for the matching assembly");
-    require(tool_owned.removed_cells>0 && tool_owned.removed_cells<=terrain::kFleetBudget.moves &&
-        tool_owned.examined_cells<=terrain::kFleetBudget.examinations,
-        "tool-owned assembly retains ordinary conservative pressure/berm deformation");
-    require(census(allowed,cfg.prepared_region)==inventory &&
-        census(owned,cfg.prepared_region)==inventory &&
-        census(neighbour,cfg.prepared_region)==inventory,
-        "per-assembly bearing ownership preserves complete native payload");
-    std::cout<<"BEARING_OWNER_MASK_NATIVE "<<bearing.removed_cells<<' '<<
-        bearing.bearing_redistribution_moves<<' '<<tool_owned.removed_cells<<' '<<
-        tool_owned.bearing_redistribution_moves<<' '<<independent_neighbour.removed_cells<<' '<<
-        independent_neighbour.bearing_redistribution_moves<<'\n';
-}
-
 void bearing_repeated_sweep() {
     terrain::LabConfig cfg;
     cfg.pressure_consolidation=true;cfg.gravity_bounded_berms=true;
@@ -1630,7 +1582,6 @@ int main() {
         group("gravity-bounded berm relocation", gravity_bounded_berms_conserve_and_spread);
         group("whole footprint bearing redistribution", bearing_redistribution_fills_existing_ruts);
         group("intra-station full-footprint redistribution", bearing_redistribution_equalizes_inside_loaded_station);
-        group("per-assembly tool ownership priority", bearing_redistribution_defers_per_assembly_to_tool_owner);
         group("repeated full-footprint sweep", bearing_repeated_sweep);
         group("stationary load and 1000-step spinning bound", stationary_load_settles_and_spin_stays_local);
         group("matched native slip causality control", slip_causally_changes_native_geometry);
@@ -1657,7 +1608,7 @@ int main() {
             std::cerr << "terramechanics native lab: " << failed_groups << " integration groups failed\n";
             return 1;
         }
-        std::cout << "terramechanics native lab: 32 integration groups passed\n";
+        std::cout << "terramechanics native lab: 31 integration groups passed\n";
         return 0;
     } catch (const std::exception& error) {
         std::cerr << "terramechanics native lab failure: " << error.what() << '\n';

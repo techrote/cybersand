@@ -67,7 +67,7 @@ func _turn(runtime: Node,command: Dictionary,stats: Dictionary,experimental: boo
 	valid=valid and (str(r.get("soil_profile",""))=="consolidated_shear_v1")==experimental
 	valid=valid and (str(r.get("pressure_profile",""))=="finite_rate_pressure_v1")==pressure
 	valid=valid and (str(r.get("distributed_pressure_profile",""))=="distributed_pressure_v1")==distributed and (str(r.get("berm_profile",""))=="gravity_bounded_berms_v1")==berms
-	valid=valid and (str(r.get("bearing_redistribution_profile",""))=="bearing_redistribution_v6")==bearing
+	valid=valid and (str(r.get("bearing_redistribution_profile",""))=="bearing_redistribution_v3")==bearing
 	var redistributed: int=int(r.get("bearing_redistribution_moves",0))
 	valid=valid and redistributed>=0 and redistributed<=int(r.get("removed_cells",0))
 	stats["bearing_redistribution_moves"]=int(stats.get("bearing_redistribution_moves",0))+redistributed

@@ -172,10 +172,6 @@ public:
                                                           std::int64_t expected_tick, bool unloaded);
     [[nodiscard]] Dictionary mechanical_terramechanics_fleet_step(const PackedFloat64Array& rows,
         std::int64_t expected_tick, bool tools_idle);
-    [[nodiscard]] Dictionary mechanical_terramechanics_fleet_step_owned(const PackedFloat64Array& rows,
-        std::int64_t expected_tick, bool recovery_safe, bool bearing_redistribution_allowed);
-    [[nodiscard]] Dictionary mechanical_terramechanics_fleet_step_owner_mask(const PackedFloat64Array& rows,
-        std::int64_t expected_tick, bool recovery_safe, std::int64_t bearing_material_owner_mask);
     [[nodiscard]] PackedByteArray mechanical_terramechanics_save() const;
     [[nodiscard]] bool mechanical_terramechanics_restore(const PackedByteArray& bytes);
     [[nodiscard]] Dictionary mechanical_terrain_snapshot(Vector2i origin, Vector2i size) const;

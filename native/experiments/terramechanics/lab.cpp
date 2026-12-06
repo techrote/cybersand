@@ -154,7 +154,7 @@ std::uint64_t config_hash(const LabConfig& c) noexcept {
     if (c.pressure_consolidation) hash_number(h,0x3154455345525055ULL);
     if (c.distributed_pressure) hash_number(h,0x3154534944504d54ULL);
     if (c.gravity_bounded_berms) hash_number(h,0x314d524542564152ULL);
-    if (c.bearing_redistribution) hash_number(h,0x3654534944524142ULL); // v6 full-footprint + per-assembly material ownership
+    if (c.bearing_redistribution) hash_number(h,0x3354534944524142ULL); // v3 full-footprint equalization
     return h;
 }
 std::uint64_t native_checkpoint_binding(const World& world, const LabConfig& config) {
