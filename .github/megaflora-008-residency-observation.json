@@ -1,0 +1,18 @@
+{
+  "schema": "cybersand.megaflora008.residency-observation-request.v1",
+  "protocol": "MEGAFLORA-008-RESIDENCY-ACCOUNTING-OBSERVATION-001",
+  "candidate_ref": "a4c76d2b780c73363845674ff4fe8f8e96f9f733",
+  "control_ref": "ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c",
+  "retirement_budget_ns": 100000000,
+  "sample_spacing_ns": 100000,
+  "stable_samples_required": 3,
+  "joined_thread_control_iterations": 4096,
+  "world_lifetimes": 112,
+  "process_watchdog_seconds": 600,
+  "original_immediate_observer_failure_preserved": true,
+  "original_failure_run_id": 47624191452,
+  "original_failure_artifact_id": 15977331143,
+  "original_failure_artifact_sha256": "918027481d03881809fb647d61ab74db65b3a1e9d7d26727eb35d3cd20296afa",
+  "production_native_source_changed": false,
+  "disposition": "Draft/HOLD"
+}

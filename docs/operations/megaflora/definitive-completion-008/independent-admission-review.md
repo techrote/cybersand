@@ -22,13 +22,17 @@ convergence intake is not the complete admission population.
 
 `tools/material_convergence/admission_008.py` authenticates both immutable files,
 retains every original and subsequent verdict, refuses missing or demoted mandatory
-identities, and adds eight explicit Megaflora requirements: scientific protocols
+identities, and adds explicit Megaflora requirements: scientific protocols
 A/B, cross-platform scientific parity, Linux/Windows Living Landscapes, portable
-producer/independent consumer, and cumulative adoption manifest. A missing current
+producer/independent consumer, cumulative adoption manifest, and the existing
+source-dependent Reciprocal consumers on Linux and Windows. A missing current
 observation remains incomplete. Historical passes are not silently transferred.
 The generated [intake register](independent-review/intake-register-cb5faaec.json)
-contains all 45 originals and their 37 mandatory flags, plus those eight mandatory
-successor obligations. It intentionally does not claim a final programme pass.
+contains all 45 originals and their 37 mandatory flags, plus the initial eight
+mandatory successor obligations. The later complete-job audit adds the explicit
+joint Reciprocal consumer obligation; newly generated registers contain nine
+additional mandatory requirements. The earlier intake snapshot remains intact.
+Neither snapshot is a final programme pass.
 It also retains the complete 007 register at intake head `cb5faaec`, SHA256
 `d23fc6020bc60dada3b057a4cf32ef8bbe564432ee43c34558e4974c410d95a4`,
 with an explicit mapping into current requirement identities. Its original

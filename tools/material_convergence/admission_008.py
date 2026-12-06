@@ -31,6 +31,7 @@ EXTRA_REQUIREMENTS = (
     'linux-windows-scientific-parity', 'living-landscapes-linux-graphical',
     'living-landscapes-windows-graphical', 'portable-windows-producer',
     'portable-windows-independent-consumer', 'cumulative-adoption-manifest',
+    'source-dependent-reciprocal-consumers',
 )
 SUCCESSORS = frozenset(EXTRA_REQUIREMENTS[:3])
 NATIVE_PATHS = ('native/include', 'native/src')

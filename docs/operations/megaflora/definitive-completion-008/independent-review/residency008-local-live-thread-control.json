@@ -1,0 +1,2359 @@
+{
+  "schema": "cybersand.megaflora008.local-retirement-negative.v1",
+  "native_implementation_linked": false,
+  "actual_process_exit": 1,
+  "expected_negative_exit": 1,
+  "standalone_control_binary_sha256": "997ea082778a78e3e26be5cfadea4e9111a47805a6514bb5482286e411eb79b4",
+  "apparatus_sha256": "b56172dc40b0e776baad2aa56061e870415cf8acc55b91c2140258a0ea2b3d6a",
+  "raw_sha256": "9e9e5f5959e58b83f1eb97c398c53dea26087996f558f56c3070d99b7ff45856",
+  "observation": {
+    "control": "live-thread",
+    "initial_threads": 2,
+    "retirement_observation": {
+      "budget_ns": 100000000,
+      "sample_spacing_ns": 100000,
+      "stable_samples_required": 3,
+      "stable_single_thread": false,
+      "samples": [
+        {
+          "elapsed_ns": 92857,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 292821,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 475589,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 664307,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 831432,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 997987,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 1175328,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 1352949,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 1532172,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 1710284,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 1884520,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 2057424,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 2233643,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 2423732,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 2595896,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 2769811,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 2942585,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 3115469,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 3288363,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 3474797,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 3663685,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 3841727,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 4016133,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 4188035,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 4361721,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 4543288,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 4718475,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 4891409,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 5064504,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 5238950,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 5411794,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 5584638,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 5760226,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 5932479,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 6105053,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 6277106,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 6410131,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 6578489,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 6746546,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 6912660,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 7077682,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 7250316,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 7434647,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 7613329,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 7790460,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 7964055,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 8136328,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 8309302,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 8487654,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 8626879,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 8796508,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 8963143,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 9128246,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 10300288,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 10477969,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 10666997,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 10835665,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 11024823,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 11195113,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 11361828,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 11527201,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 11695989,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 11862414,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 12037191,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 12202804,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 12368978,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 12534031,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 12700475,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 12866690,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 13033675,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 13200330,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 13365422,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 13531116,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 13697561,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 13864185,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 14031081,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 14162584,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 14328458,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 14500320,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 14669709,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 14837225,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 15003510,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 15169854,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 15335618,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 15501081,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 15666905,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 15831176,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 15995017,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 16159048,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 16323139,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 16486099,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 16655297,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 16819849,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 16982799,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 17145598,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 17312533,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 17474561,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 17654155,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 17817345,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 17980285,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 18143845,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 18305733,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 18474942,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 18660464,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 18827460,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 18993574,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 19159197,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 19325111,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 19491155,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 19658061,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 19832006,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 20005651,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 20172256,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 20348465,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 20512366,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 20685881,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 20859066,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 21031840,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 21204213,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 21376566,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 21547658,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 21722234,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 21894217,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 22067772,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 22241147,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 22396706,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 22570491,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 22745468,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 22917341,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 23089253,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 23264060,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 23435242,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 23607054,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 23779848,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 23951991,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 24122191,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 24292161,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 24465466,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 24661123,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 24832435,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 25003416,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 25171774,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 25350647,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 25527146,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 25713560,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 25890380,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 26062883,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 26235036,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 26410514,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 26582276,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 26756102,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 26924690,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 27096602,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 27259962,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 27421950,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 27583878,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 27749061,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 27911850,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 28073217,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 28235386,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 28397354,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 28566332,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 28729822,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 28891350,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 29052667,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 29214204,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 29397884,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 29573893,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 29752395,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 29926721,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 30102490,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 30277407,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 30397854,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 30572110,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 30749671,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 30922194,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 31093756,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 31265689,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 31438844,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 31612539,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 31787566,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 31961542,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 32135798,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 32309203,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 32479884,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 32665827,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 32849467,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 33022822,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 33195325,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 33366927,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 33540763,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 33717032,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 33890857,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 34066065,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 34239069,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 34397242,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 34567672,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 34747917,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 34946238,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 35137169,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 35312346,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 35485080,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 35664754,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 35838780,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 36013958,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 36187633,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 36356261,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 36522104,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 36691053,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 36857567,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 37024222,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 37190777,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 37356150,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 37520171,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 37684893,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 37849575,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 38038954,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 38227100,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 38407195,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 38572989,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 38780834,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 38947639,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 39127814,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 39299566,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 39473372,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 39673476,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 39848954,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 39994257,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 40168694,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 40339845,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 40512359,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 40687756,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 40863435,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 41035808,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 41209753,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 41385221,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 41558947,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 41735937,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 41909822,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 42091199,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 42263873,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 42397359,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 42570143,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 42746652,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 42922330,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 43094463,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 43265775,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 43439340,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 43613566,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 43791918,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 43967025,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 44139869,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 44307496,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 44473229,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 44674615,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 44849502,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 45016558,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 45195090,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 45362867,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 45528510,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 45697528,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 45873808,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 46048735,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 46222670,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 46398679,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 46572745,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 46748964,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 46924472,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 47093540,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 47263580,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 47429374,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 47595107,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 47762213,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 47929499,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 48095863,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 48261236,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 48428432,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 48594376,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 48762162,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 48953404,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 49119658,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 49285542,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 49451245,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 49617159,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 49784595,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 49961745,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 50141460,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 50316196,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 50492155,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 50670006,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 50831033,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 51003877,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 51174838,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 51345289,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 51516230,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 51692409,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 51866675,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 52041542,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 52214336,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 52387621,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 52559053,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 52737846,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 52924600,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 53095762,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 53268956,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 53441470,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 53612962,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 53789441,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 53964719,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 54139776,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 54312690,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 54486355,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 54661793,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 54831132,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 55007982,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 55173435,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 55353029,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 55529268,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 55701391,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 55878902,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 56052587,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 56225701,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 56398365,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 56570298,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 56748289,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 56920963,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 57093226,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 57258479,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 57423652,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 57589796,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 57758354,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 57924989,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 58091934,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 58258449,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 58403442,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 58600211,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 58769930,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 58936926,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 59102960,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 59271277,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 59438423,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 59618848,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 59795748,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 59973339,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 60148005,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 60320679,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 60495146,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 60672777,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 60844910,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 61017042,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 61189566,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 61361308,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 61507443,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 61681899,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 61856626,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 62031113,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 62206220,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 62404411,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 62581712,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 62756509,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 62928141,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 63100795,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 63274520,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 63447695,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 63620469,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 63793433,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 63965385,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 64137138,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 64310292,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 64484328,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 64662069,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 64835024,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 65014397,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 65195073,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 65371172,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 65544656,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 65719994,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 65893699,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 66066644,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 66240149,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 66412572,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 66584785,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 66753934,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 66920138,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 67086573,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 67252607,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 67397810,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 67565176,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 67733814,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 67899778,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 68065271,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 68233038,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 68398401,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 68574179,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 68788794,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 68959315,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 69126411,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 69293907,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 69459170,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 69625304,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 69794092,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 69961548,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 70129475,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 70295879,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 70461953,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 70627577,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 70800811,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 70968167,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 71134872,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 71300606,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 71466049,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 71650480,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 71817175,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 71982288,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 72113350,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 72278062,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 72440922,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 72603931,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 72771347,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 72934407,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 73097827,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 73260105,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 73421673,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 73583581,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 73747662,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 73952643,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 74133779,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 74300855,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 74467610,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 74656868,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 74824034,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 74989036,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 75154129,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 75319412,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 75484324,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 75738137,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 75906635,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 76071697,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 76236630,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 76402624,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 76567626,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 76735663,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 76901927,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 77067521,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 77232834,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 77392138,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 77556810,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 77723755,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 77887886,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 78051987,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 78214827,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 78389363,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 78552823,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 78717445,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 78880545,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 79043444,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 79205503,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 79367971,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 79531031,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 79696735,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 79859954,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 80022233,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 80184301,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 80345999,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 80508187,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 80672689,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 80834527,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 80996795,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 81161638,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 81327121,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 81492003,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 81661172,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 81828958,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 81995463,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 82162258,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 82328352,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 82494607,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 82662734,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 82828608,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 82994882,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 83174185,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 83339639,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 83504761,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 83672838,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 83814777,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 83982033,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 84146865,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 84312258,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 84477351,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 84656264,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 84822197,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 84988151,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 85154436,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 85319498,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 85484901,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 85656744,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 85822928,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 85988732,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 86153805,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 86318887,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 86483880,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 86658566,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 86822487,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 86969804,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 87132343,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 87294761,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 87457891,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 87620119,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 87785182,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 87948312,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 88110400,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 88271917,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 88434686,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 88596654,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 88761527,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 88923825,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 89105733,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 89267811,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 89433174,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 89598537,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 89766934,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 89933179,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 90099373,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 90270685,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 90387176,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 90554361,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 90722639,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 90888563,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 91055268,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 91220931,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 91386895,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 91561341,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 91728797,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 91894901,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 92060875,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 92227100,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 92392753,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 92558006,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 92724841,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 92891506,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 93057600,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 93223574,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 93388586,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 93553859,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 93721536,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 93887189,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 94020585,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 94186179,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 94350961,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 94515092,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 94680124,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 94846589,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 95009609,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 95172708,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 95334897,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 95496564,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 95659233,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 95821632,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 95983941,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 96147521,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 96310050,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 96470926,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 96644992,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 96807171,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 96969409,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 97131848,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 97297671,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 97463495,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 97628207,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 97807511,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 97973845,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 98140380,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 98271102,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 98389606,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 98556001,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 98722756,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 98890062,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 99056006,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 99222260,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 99388074,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 99553968,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 99720002,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 99885425,
+          "threads": 2
+        },
+        {
+          "elapsed_ns": 100050227,
+          "threads": 2
+        }
+      ]
+    }
+  },
+  "status": "negative-control-failed-as-required",
+  "hosted_qualification_claimed": false
+}

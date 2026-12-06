@@ -24,8 +24,8 @@ class Complete008Accounting(unittest.TestCase):
         result = self.build()
         self.assertEqual(45, len(result['requirements']))
         self.assertEqual(37, sum(r['required_for_hosted_admission'] for r in result['requirements']))
-        self.assertEqual(8, len(result['additional_requirements']))
-        self.assertEqual(45, len(result['blocking_requirements']))
+        self.assertEqual(9, len(result['additional_requirements']))
+        self.assertEqual(46, len(result['blocking_requirements']))
         for row in result['requirements']:
             self.assertEqual(row['historical_requirement'],
                              row['previous_closure_requirement']['historical_requirement'])
@@ -90,6 +90,13 @@ class Complete008Accounting(unittest.TestCase):
     def test_modified_007_register_refuses(self):
         with self.assertRaisesRegex(ValueError, '007 admission register bytes changed'):
             self.build(adoption_bytes=b'{}')
+
+    def test_reciprocal_runtime_consumers_are_explicit_and_mandatory(self):
+        result = self.build()
+        row = next(r for r in result['additional_requirements']
+                   if r['id'] == 'source-dependent-reciprocal-consumers')
+        self.assertTrue(row['required_for_hosted_admission'])
+        self.assertIn(row['id'], result['blocking_requirements'])
 
 
 if __name__ == '__main__':

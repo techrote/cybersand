@@ -3894,19 +3894,6 @@ bool World::update_cell(std::int64_t x, std::int64_t y, JobEffects* effects) {
     if (transient_obstacle_at(x, y) != 0U) return false;
     const auto kernel = kMaterialKernels[static_cast<std::uint8_t>(material)];
     const KernelReadCursor cursor{*this, source_chunk, source_address, x, y};
-#if !defined(CYBERSAND_DISABLE_ORDINARY_DISPATCH) && !defined(CYBERSAND_DISABLE_ORDINARY_BOTANICAL_BYPASS)
-    // Ordinary kernels cannot create or consume botanical certificates. Keep
-    // their literal dispatcher and wake decision together, before the botanical
-    // evaluation frame and its post-dispatch certificate checks. The disable
-    // switch is a qualification-only control for this branch placement.
-    if (kernel <= RuleKernel::Foam) {
-        const bool changed = update_base_rule_kernel(kernel, material, x, y, effects, cursor);
-        if (source_chunk->cells[source_address.index].epoch_value() != update_epoch_) {
-            schedule_pending_reaction_wake(material, x, y, effects, cursor);
-        }
-        return changed;
-    }
-#endif
 #if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
     const bool botanical = kernel == RuleKernel::Megaflora;
     const bool cache_resident = botanical && !source_chunk->botanical_noop.empty();

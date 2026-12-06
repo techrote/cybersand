@@ -1,0 +1,38 @@
+{
+  "schema": "cybersand.megaflora008.final-science-custody.v1",
+  "source_commit": "a4c76d2b780c73363845674ff4fe8f8e96f9f733",
+  "apparatus_commit": "a4c76d2b780c73363845674ff4fe8f8e96f9f733",
+  "workflow_run_id": 47623368733,
+  "run_attempt": 1,
+  "source_dependent_evidence_renewed": true,
+  "independent_source_build_binary_and_controller_reduction": true,
+  "artifacts": [
+    {
+      "platform": "linux",
+      "artifact_id": 15977306396,
+      "archive_sha256": "feb323a24306bc3beb10aa459cb2a36bb7ce479a0be97a0c7f39980fc30f7862",
+      "review": "science-linux008-independent-review.json",
+      "review_sha256": "f384007c606cbee4603adefcfc68547594dafe706000ba6770335a03f201ca6b"
+    },
+    {
+      "platform": "windows",
+      "artifact_id": 15976454386,
+      "archive_sha256": "0ff78b96cb70d0245b0eee083c72901422ab64067f5fedd031507363ed753fd3",
+      "review": "science-windows008-independent-review.json",
+      "review_sha256": "7f48b9170aceb7eea02fe19e2465734455038d4db423701f4f3719c4d526d6f7"
+    }
+  ],
+  "historical_fixed_tick8192_requirement_status": "failed",
+  "prospective_admission_authority": "Current owner008 instruction section4 explicitly preserves protocols A and B; no claim that a missing historical007 owner statement was recovered.",
+  "review_scope_limitations": [
+    "Positional site events are not a reconciled kernel birth/debit ledger.",
+    "Current encoded parent relationships are checked; biological lineage is not independently established.",
+    "Native biological resource/tissue/support law tests provide separate evidence.",
+    "Science observer timings are not primary native performance evidence."
+  ],
+  "physical_owner_acceptance": false,
+  "cross_platform_review": {
+    "path": "science-cross-platform008-finalsource.json",
+    "sha256": "e2ba1736cd53fa8ecb2788f03e53af3dc586e7f395995ad78bcd93292e6a6c89"
+  }
+}
