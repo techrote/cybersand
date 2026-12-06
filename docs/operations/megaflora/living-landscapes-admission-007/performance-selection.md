@@ -52,6 +52,29 @@ B2 source `8825f6c9314ad5c772668dd1761018f9def6473b` restricts specialized dispa
 
 B2 reduces B1's earlier local fungal penalty, but it does so while retaining a fungal active regression and introducing an adverse forest tail. It is not cumulatively stronger than the baseline.
 
+## Same-hardware ordinary tail adjudication
+
+The historical Material Renaissance AMD EPYC 7763 failure remains immutable: active_liquids 512x512/four workers recorded p99 ratio **1.1119136211877647** above the 1.10 trigger, with all three candidate p99 repeats above all three controls. That observation remains historical FAIL.
+
+A later selected-baseline run provides a genuinely matched same-hardware repeat rather than a favourable-hardware substitution. Run 47510979262, artifact 15929979341, allocation 4 reports **AMD EPYC 7763 64-Core Processor**, four logical CPUs/affinity 0..3, supported_host=true, source `5e8e6b2f80a40c41bad7323a9f3a13754389f167`, and unchanged ordinary registration (three repeats, 512/1024/2048, one/four workers). The repeated active_liquids 512x512/four-worker result is:
+
+- throughput retention **0.9858388479018267**;
+- p95 ratio **1.032684913432483**;
+- p99 ratio **1.0068244090826448**;
+- exact setup/final tuple identity;
+- all three repeats deterministic.
+
+Across that same AMD allocation the minimum ordinary throughput retention is **0.9858388479018267** and maximum p99 ratio is **1.0530537464919683**. The registered numeric/identity gates pass and no tail review is requested. This is current passing evidence for the selected baseline on the previously adverse processor class; it does not relabel the earlier 1.111913621 failure.
+
+## Frozen-source native identity
+
+The selected baseline `5e8e6b2f80a40c41bad7323a9f3a13754389f167` and frozen Admission 007 implementation `023fd847a904a1e05d549acd3de6c7178445145a` have identical native implementation trees:
+
+- `native/include`: `d6c0d28bfcceec1ad2a049e1ba54b7387e7b802c`
+- `native/src`: `31811d85ae53669f6b9dc0d0dfb637dd4e07cc78`
+
+Their native bench trees differ only because Admission 007 adds qualification apparatus. Therefore the selected baseline's original ordinary, exactness and botanical timing populations are source-matched to the frozen native implementation rather than merely ancestry-adjacent.
+
 ## Remaining cost investigation
 
 The retained instrumented forest prefix observed 31,964,754 no-op cache hits, 25,147,577 literal botanical visits, 15,691,314 planner calls, 30,706,493 blocked growth attempts and 29,774 growth writes. The dominant avoidable-looking work remains repeated blocked proposals/planning rather than successful mutation.
