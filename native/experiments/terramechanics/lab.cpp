@@ -154,7 +154,7 @@ std::uint64_t config_hash(const LabConfig& c) noexcept {
     if (c.pressure_consolidation) hash_number(h,0x3154455345525055ULL);
     if (c.distributed_pressure) hash_number(h,0x3154534944504d54ULL);
     if (c.gravity_bounded_berms) hash_number(h,0x314d524542564152ULL);
-    if (c.bearing_redistribution) hash_number(h,0x3354534944524142ULL); // v3 full-footprint equalization
+    if (c.bearing_redistribution) hash_number(h,0x3854534944524142ULL); // experimental V8 bounded source-prefix proof
     return h;
 }
 std::uint64_t native_checkpoint_binding(const World& world, const LabConfig& config) {
@@ -489,6 +489,7 @@ Response TerrainLab::apply(const Contact& c, StepBudget limit, PressureFrame* fr
             if (c.pivot && c.slip_q8 < 0) direction = static_cast<std::int8_t>(-direction);
             TransferRequest request{s.surface.x, y, c.left, right, direction,
                                     config_.berm_margin, config_.lift_height};
+            request.reuse_source_clearance = config_.bearing_redistribution;
             request.search_start = static_cast<std::uint8_t>((sequence_ +
                 static_cast<std::uint64_t>(s.surface.x - c.left) + layer * 3U) % config_.berm_margin);
             // Keep the same route, occupancy, movement and examination bounds.

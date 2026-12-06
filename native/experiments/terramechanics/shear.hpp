@@ -145,6 +145,9 @@ struct TransferRequest {
     // Optional exact destination from a native surface observation. A stale
     // observation cannot authorize a different destination on the same column.
     std::int64_t required_deposit_y = 1'000'000'001;
+    // Experimental V8: reuse proven source-column clearance within this
+    // single exclusive, non-mutating search. Never cache across relocations.
+    bool reuse_source_clearance = false;
 };
 
 struct TransferBudget {
@@ -198,8 +201,9 @@ inline bool valid_transfer_request(const TransferRequest& request) noexcept {
 // A berth must be Empty, unmasked and immediately above supported material.
 // The entire up/across/down route is checked before one conservative relocation.
 // This is bounded parcel redistribution, not a ballistic particle simulation.
-// Every examined location (including out-of-bounds and repeated route checks)
-// consumes the shared budget. Failure never removes the source.
+// Every actual examination (including out-of-bounds) consumes the shared
+// budget. A V8 source-prefix proof may eliminate redundant reads during one
+// search. Failure never removes the source.
 template <class Store>
 TransferResult transfer_to_berm(Store& store, const TransferRequest& request,
                                 TransferBudget& budget) {
@@ -250,9 +254,29 @@ TransferResult transfer_to_berm(Store& store, const TransferRequest& request,
         const auto probe = inspect(x, y);
         return probe.inside && !probe.blocked && probe.empty;
     };
+    // All lift routes share a monotone vertical source prefix. No store
+    // mutation is permitted until a complete route succeeds and returns.
+    // Retain the first obstruction as well as the verified clear prefix:
+    // every higher lift necessarily crosses the same obstruction.
+    std::int64_t source_clear_lift = 0;
+    bool source_prefix_blocked = false;
     const auto route_clear = [&](std::int64_t tx, std::int64_t ty, std::int64_t clearance) {
-        for (auto y = request.sy - 1; y >= clearance; --y) {
-            if (!empty_at(request.sx, y)) return false;
+        if (request.reuse_source_clearance) {
+            const auto lift = request.sy - clearance;
+            if (lift > source_clear_lift) {
+                if (source_prefix_blocked) return false;
+                while (source_clear_lift < lift) {
+                    if (!empty_at(request.sx, request.sy - source_clear_lift - 1)) {
+                        if (!exhausted) source_prefix_blocked = true;
+                        return false;
+                    }
+                    ++source_clear_lift;
+                }
+            }
+        } else {
+            for (auto y = request.sy - 1; y >= clearance; --y) {
+                if (!empty_at(request.sx, y)) return false;
+            }
         }
         const std::int64_t step = tx > request.sx ? 1 : -1;
         for (auto x = request.sx + step;; x += step) {
@@ -317,6 +341,8 @@ TransferResult transfer_to_berm(Store& store, const TransferRequest& request,
                 return finish(TransferOutcome::Moved);
             }
             if (exhausted) return finish(TransferOutcome::BudgetExhausted);
+            if (request.reuse_source_clearance && source_prefix_blocked &&
+                lift > source_clear_lift) break;
         }
     }
     return finish(TransferOutcome::NoBerth);

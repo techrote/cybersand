@@ -405,6 +405,66 @@ void known_berth_under_overhead_mask() {
             "direct verified downhill berth uses only its clear low route and preserves tuple");
 }
 
+void cached_source_clearance_under_stationary_hull() {
+    Grid initial;
+    initial.ground();
+    initial.at(40,20).mask=true;
+    for (int y=21;y<=23;++y) initial.at(48,y).mask=true;
+    auto request=source();
+    request.search_start=7; // blocked distant berth before nearer legal one
+    auto original=initial, candidate=initial;
+    terrain::TransferBudget a{4096,1}, b{4096,1};
+    const auto legacy=terrain::transfer_to_berm(original,request,a);
+    request.reuse_source_clearance=true;
+    const auto optimized=terrain::transfer_to_berm(candidate,request,b);
+    require(legacy.outcome==terrain::TransferOutcome::Moved &&
+            optimized.outcome==legacy.outcome && optimized.dx==legacy.dx &&
+            optimized.dy==legacy.dy && candidate.cells==original.cells &&
+            candidate.populations()==initial.populations(), "same first legal berth and full tuple census");
+    require(optimized.examined_cells<legacy.examined_cells &&
+            candidate.examination_calls==optimized.examined_cells,
+            "actual source prefix inspection savings, not uncounted reads");
+    const auto limited=optimized.examined_cells;
+    auto tight_old=initial, tight_new=initial;
+    terrain::TransferBudget c{limited,1}, d{limited,1};
+    request.reuse_source_clearance=false;
+    const auto old_limited=terrain::transfer_to_berm(tight_old,request,c);
+    request.reuse_source_clearance=true;
+    const auto new_limited=terrain::transfer_to_berm(tight_new,request,d);
+    require(old_limited.outcome==terrain::TransferOutcome::BudgetExhausted &&
+            tight_old.cells==initial.cells && new_limited.outcome==terrain::TransferOutcome::Moved &&
+            tight_new.cells==candidate.cells && d.moves_remaining==0,
+            "bounded witness: legal relocation recovered without extra budget");
+    std::cout << "V8_SOURCE_PREFIX_WITNESS " << legacy.examined_cells << ' '
+              << optimized.examined_cells << ' ' << optimized.dx << ' ' << optimized.dy << '\n';
+    // Broad deterministic parity with ample budgets, across variable roofs,
+    // obstacles, lift heights, signed direction and known/unknown berths.
+    std::uint32_t state=0x41ab23cdU;
+    auto random=[&]() { state=1664525U*state+1013904223U; return state; };
+    for (int i=0;i<2048;++i) {
+        Grid first; first.ground();
+        for (int j=0;j<36;++j) {
+            const auto x=static_cast<int>(random()%35U)+23;
+            const auto y=static_cast<int>(random()%18U)+6;
+            first.at(x,y).mask=true;
+        }
+        auto second=first;
+        auto r=source(40,24,(i&1)?-1:1);
+        r.height=static_cast<std::uint8_t>(1+random()%16U);
+        r.search_start=static_cast<std::uint8_t>(random()%r.margin);
+        if (i%3==0) r.required_deposit_y=23;
+        terrain::TransferBudget e{65536,1}, f{65536,1};
+        const auto x=terrain::transfer_to_berm(first,r,e);
+        r.reuse_source_clearance=true;
+        const auto y=terrain::transfer_to_berm(second,r,f);
+        require(x.outcome==y.outcome && x.dx==y.dx && x.dy==y.dy && first.cells==second.cells &&
+                x.removed_cells==y.removed_cells && y.examined_cells<=x.examined_cells &&
+                second.examination_calls==y.examined_cells,
+                "V8 randomized ample-budget exact route/census parity");
+    }
+    std::cout << "V8_SOURCE_PREFIX_PARITY 2048\n";
+}
+
 void deterministic_spinning_with_bounded_examinations() {
     Grid first;
     first.ground();
@@ -444,8 +504,9 @@ int main() {
         batch_validation_and_pivot();
         bounded_cyclic_berth_preference();
         known_berth_under_overhead_mask();
+        cached_source_clearance_under_stationary_hull();
         deterministic_spinning_with_bounded_examinations();
-        std::cout << "terramechanics shear: 12 groups passed; 20000 dose steps and 4096 deterministic transfers\n";
+        std::cout << "terramechanics shear: 13 groups passed; 20000 dose steps and 4096 deterministic transfers\n";
         return 0;
     } catch (const std::exception& error) {
         std::cerr << "terramechanics shear failure: " << error.what() << '\n';
