@@ -2,7 +2,7 @@
   "schema": "cybersand.rapier-production.runtime-selection.v1",
   "disposition": "Draft/HOLD",
   "owner_physical_acceptance": false,
-  "scope": "Cumulative Production Admission Closure 001 selects exact source-matched native builds at 934d2c302cf5bbbe4a84b49a8c732884aecc5f91 from producer 47323908455, attempt 1. All five original Linux normal, ASan/UBSan, Windows MSVC and Linux/Windows extension-build jobs passed. Complete compiled and build inputs must independently match the application source. This native successor separates committed full projected edit custody from native support/transport masking and preserves accepted custody after refused proposals; the original T 99-case edit-refusal failure remains retained. The selected backend remains addon 0.35.2/core 0.35.1 with the deferred-BVH correction at ec375537. Historical scientific/performance failures, independent graphical extraction, runtime publication and physical owner acceptance remain separate; Draft/HOLD and defaults are unchanged.",
+  "scope": "Admission003 selects original native artifacts from producer47687302652 attempt1 at3667199f026de6f446e0f52b10c2fce029181936. Both native jobs passed and complete compiled/build input custody matches this source. The early producer retains its failed cold-portable gate. Fresh source-selected application qualification, publication, final-source gates and owner acceptance remain separate.",
   "platforms": {
     "linux": {
       "backend": {
@@ -14,12 +14,12 @@
         "manifest_member": "backend/rapier-build.json"
       },
       "native": {
-        "source": "934d2c302cf5bbbe4a84b49a8c732884aecc5f91",
-        "run_id": 47323908455,
-        "artifact_id": 15834728603,
-        "zip_sha256": "016a0548cf5fd020da48e7cef92af0cfe89dfa636bd4589713a516602e018520",
-        "artifact_name": "rapier-production-native-linux-47323908455-1",
-        "manifest_member": "native-candidate.json"
+        "artifact_id": 16004091345,
+        "artifact_name": "cumulative-runtime-native-linux-47687302652-1",
+        "manifest_member": "native-candidate.json",
+        "run_id": 47687302652,
+        "source": "3667199f026de6f446e0f52b10c2fce029181936",
+        "zip_sha256": "861497acc37635ca7ca097d5d3e57fd724338c95d4a9c87a5ee965bab6f2f1fa"
       }
     },
     "windows": {
@@ -32,12 +32,12 @@
         "manifest_member": "backend/rapier-build.json"
       },
       "native": {
-        "source": "934d2c302cf5bbbe4a84b49a8c732884aecc5f91",
-        "run_id": 47323908455,
-        "artifact_id": 15835122719,
-        "zip_sha256": "212370bb19d952d244564266b6fe38fae6bf655bca307a30f31b4429275a15bb",
-        "artifact_name": "rapier-production-native-windows-47323908455-1",
-        "manifest_member": "native-candidate.json"
+        "artifact_id": 16004161160,
+        "artifact_name": "cumulative-runtime-native-windows-47687302652-1",
+        "manifest_member": "native-candidate.json",
+        "run_id": 47687302652,
+        "source": "3667199f026de6f446e0f52b10c2fce029181936",
+        "zip_sha256": "52be551cfe88e1d9a67efb4c6025206b39fa5a35d2f407a48bd5ddc754850fcf"
       }
     }
   },
