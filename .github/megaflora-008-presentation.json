@@ -1,0 +1,61 @@
+{
+  "schema": "cybersand.megaflora008.presentation-registration.v1",
+  "request_nonce": "MEGAFLORA-008-PRESENTATION-ABBA-001",
+  "source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+  "native_runtime_sha256": "f9e8bb36ef31be87a480fac106c476750591cda94fffa3ed91578c7ecf42032d",
+  "runtime_run": 47628568126,
+  "runtime_artifact": 15978434952,
+  "order": [
+    "control",
+    "candidate",
+    "candidate",
+    "control"
+  ],
+  "control_flag": "0",
+  "candidate_flag": "1",
+  "selector": "CYBERSAND_WORKBENCH_EMPTY_EFFECTS",
+  "semantic_ticks": 4096,
+  "original_deadline_seconds": 1200,
+  "functional_process_cap_seconds": 2400,
+  "post_reopen_ticks": 128,
+  "post_reopen_watchdog_seconds": 120,
+  "native_or_application_source_changes": false,
+  "production_pointer_changes": false,
+  "pixel_proof": "All nineteen original raw pairs plus seven old-full-composite versus current composite exact HDR pairs with live LUT/retained effects",
+  "lossless_observer": {
+    "source_commit": "dacc837fe4a6d1b6a67661764c028ad91f24fd4f",
+    "source_path": "godot/tests/hdr_framebuffer_readback.gd",
+    "apparatus_path": ".github/qualification/megaflora_presentation_008_hdr_readback.gd",
+    "sha256": "4a9446afb5a48bd4f7a7a5a2a4e65693cb04ae2210c02f030446cb127f16d476",
+    "scope": "Test-only lossless sampling; fresh actual renderer self-test required"
+  },
+  "old_full_composite": {
+    "source_commit": "06ed43bea89822de729e16eee2386570d5a1ccee",
+    "path": "godot/shaders/glow_composite.gdshader",
+    "sha256": "b282d72045c51f4ce544d9dacf06268be0b59399dd8097dead531152409019ec"
+  },
+  "frozen_inputs_lf_sha256": {
+    "godot/tests/test_material_presentation_render.gd": "ab7ab3acd2f0f47892d6e786c77656525df1725f0ea0a3765631078247dd1ec2",
+    "godot/tests/palette_qualification_context.gd": "7b25363ed12d693ec2a25afc964933854013dcd95b22f260e6a61459988baee5",
+    "godot/tests/verify_workbench_glow_composite.gd": "8f59f1ed3efe08c1095fda7823b6d7044caf68c842c3715804112a66e81896d5",
+    "godot/tests/test_living_landscapes_006_app.gd": "356a4642dce48c5fe982637d8a050eed1debe804d8b67ebb2d4a6ee36372302f",
+    "godot/tests/test_living_landscapes_007_app.gd": "7238e0f10075f5543d50844ea59f7e270abc15759ae6f35c416a79b2a86ca7c7",
+    "godot/scripts/main.gd": "4152e1f04ba31907cbf41b8684009602e07961611c46f0ea78738f26a8eaa9fa",
+    "godot/shaders/material_palette.gdshader": "fff1610ec555e7a689292f1acc950cee3fbff53f3c9604619cd2099d3cbb8425",
+    "godot/shaders/material_emission.gdshader": "3e1336f5d1b9d39f93dd9465ad24d01cbf7d97d43697c927c118111e9d01e369",
+    "godot/shaders/material_vapour_trail.gdshader": "a823c6d8b0561c769006e8bd0aa873725d5e919abeeddedff5f1c8ee54314aa3",
+    "godot/shaders/glow_composite.gdshader": "3bf74ea8efbfa90469da2885f8953f3c33d4293e33ad1b8a1ac41b844821a208"
+  },
+  "independent_full_eight_scene_consumer_required": true,
+  "selection": "UNSELECTED until exact pixels, same-host improvement, both candidate original deadlines and complete independent candidate portable pass",
+  "historical_failed_deadlines_preserved": [
+    {
+      "run": 47621597590,
+      "seconds": 1319.837998
+    },
+    {
+      "run": 47623776811,
+      "seconds": 1325.284222
+    }
+  ]
+}

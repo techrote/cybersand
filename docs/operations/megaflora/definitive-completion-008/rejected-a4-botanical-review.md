@@ -99,6 +99,27 @@ a 1,411-cell cut, 34,530 final flora and 487,814 resource units. No cross-lineag
 state equality or optimisation-only speedup is claimed. The original tick-8192
 refusal remains failed; adjudication of any replacement obligation is separate.
 
+The additional [active/rest reduction](independent-review/rejected-a4-predecessor-activity-costs.json)
+reads the eight pure-timing ledgers again and exactly reproduces every previously
+reported full and recovery reduction before separating activity. It introduces
+no new native execution, excludes the literal-witness timings, and retains both
+complete ABBA samples. Active and rest use the original predicates; they are not
+inferred from the last quarter of a run.
+
+| Workers | All active updates: elapsed ratio | All rest updates: elapsed ratio | Verified 256 quiet updates: elapsed ratio | Pre-damage 32,767 updates: elapsed ratio |
+| --- | --- | --- | --- | --- |
+| 1 | 0.977721515036 | 0.169620546295 | 0.185415336097 | 0.989229575399 |
+| 4 | 1.178313257142 | 0.161602760507 | 0.172712928639 | 1.196928197298 |
+
+Every ratio is modern/predecessor elapsed time. The different biological laws
+produce 8,984 versus 3,300 active updates and 40,168 versus 45,852 rest updates;
+the all-active and all-rest ratios therefore compare each product's actual
+population, not identical cell work. The verified quiet interval contains the
+same 256 updates in both roles. The adverse four-worker growth costs remain
+visible alongside the reduced quiet and recovery costs. The independently
+checked [reader](independent-review/readers/predecessor-activity-review.py)
+retains the exact per-arm values and all p99 ratios.
+
 ## Complete monumental and literal renewal
 
 [Mandatory native supplements](https://github.com/techrote/cybersand/actions/runs/47624191452)

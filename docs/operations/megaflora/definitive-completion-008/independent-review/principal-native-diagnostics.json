@@ -1,0 +1,417 @@
+{
+  "schema": "cybersand.megaflora008.principal-native-diagnostics.v1",
+  "disposition": "all unselected; development observations only",
+  "baseline_source": "023fd847a904a1e05d549acd3de6c7178445145a",
+  "compiler": "GCC 14.2, -std=c++20 -O2 -pthread",
+  "registered_admission_compiler": "GCC 13; these observations are not that admission population",
+  "measured_population": {
+    "scenes": [
+      "active_liquids",
+      "sparse_rest"
+    ],
+    "sides": [
+      512,
+      1024,
+      2048
+    ],
+    "workers": [
+      1,
+      4
+    ],
+    "repeats_per_arm": 3,
+    "alternating_order": [
+      "baseline",
+      "candidate",
+      "candidate",
+      "baseline",
+      "baseline",
+      "candidate"
+    ],
+    "active_ticks": 128,
+    "sparse_ticks": 4096,
+    "active_warmup": 32,
+    "mature_warmup": 1024,
+    "per_process_timeout_seconds": 600
+  },
+  "host_scope": "Shared development host. Participating native comparisons honored the same benchmark lock, but unrelated activity and temporal drift were not excluded. All adverse observations retained; no noise waiver or admission pass.",
+  "cases": [
+    {
+      "name": "ordinary-bypass",
+      "selected": false,
+      "completed": true,
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "scope": "development-only GCC14; selected baseline versus source-bound ordinary bypass; not registered GCC13 admission",
+      "processes": 72,
+      "groups": [
+        {
+          "scene": "active_liquids",
+          "side": 512,
+          "workers": 1,
+          "throughput_retention": 1.0343750869096648,
+          "p95_tail_ratio": 0.9698463965508325,
+          "p99_tail_ratio": 1.0366260868254724,
+          "tuple_identity_pass": true
+        },
+        {
+          "scene": "active_liquids",
+          "side": 512,
+          "workers": 4,
+          "throughput_retention": 1.1489196715908128,
+          "p95_tail_ratio": 0.7788101871702033,
+          "p99_tail_ratio": 0.8335288388753979,
+          "tuple_identity_pass": true
+        },
+        {
+          "scene": "active_liquids",
+          "side": 1024,
+          "workers": 1,
+          "throughput_retention": 1.05865559595752,
+          "p95_tail_ratio": 0.941053651390316,
+          "p99_tail_ratio": 0.8324960345170668,
+          "tuple_identity_pass": true
+        },
+        {
+          "scene": "active_liquids",
+          "side": 1024,
+          "workers": 4,
+          "throughput_retention": 1.0816644250882477,
+          "p95_tail_ratio": 1.020674571886595,
+          "p99_tail_ratio": 0.7439477045284861,
+          "tuple_identity_pass": true
+        },
+        {
+          "scene": "active_liquids",
+          "side": 2048,
+          "workers": 1,
+          "throughput_retention": 0.8399498091468356,
+          "p95_tail_ratio": 0.9285287949614885,
+          "p99_tail_ratio": 1.1431844106598967,
+          "tuple_identity_pass": true
+        },
+        {
+          "scene": "active_liquids",
+          "side": 2048,
+          "workers": 4,
+          "throughput_retention": 0.8779952404500115,
+          "p95_tail_ratio": 1.171293132233458,
+          "p99_tail_ratio": 1.215682813288007,
+          "tuple_identity_pass": true
+        },
+        {
+          "scene": "sparse_rest",
+          "side": 512,
+          "workers": 1,
+          "throughput_retention": 0.8317937987930355,
+          "p95_tail_ratio": 1.322314049586777,
+          "p99_tail_ratio": 1.7880794701986753,
+          "tuple_identity_pass": true
+        },
+        {
+          "scene": "sparse_rest",
+          "side": 512,
+          "workers": 4,
+          "throughput_retention": 1.0091095595498993,
+          "p95_tail_ratio": 1.0,
+          "p99_tail_ratio": 1.0,
+          "tuple_identity_pass": true
+        },
+        {
+          "scene": "sparse_rest",
+          "side": 1024,
+          "workers": 1,
+          "throughput_retention": 1.0864815736897906,
+          "p95_tail_ratio": 0.971875,
+          "p99_tail_ratio": 0.8264642082429501,
+          "tuple_identity_pass": true
+        },
+        {
+          "scene": "sparse_rest",
+          "side": 1024,
+          "workers": 4,
+          "throughput_retention": 1.0498089560587411,
+          "p95_tail_ratio": 0.9722991689750693,
+          "p99_tail_ratio": 1.0433839479392624,
+          "tuple_identity_pass": true
+        },
+        {
+          "scene": "sparse_rest",
+          "side": 2048,
+          "workers": 1,
+          "throughput_retention": 0.9326794948512143,
+          "p95_tail_ratio": 1.0048272357723578,
+          "p99_tail_ratio": 1.1488991888760138,
+          "tuple_identity_pass": true
+        },
+        {
+          "scene": "sparse_rest",
+          "side": 2048,
+          "workers": 4,
+          "throughput_retention": 0.876256355724359,
+          "p95_tail_ratio": 1.1305291723202173,
+          "p99_tail_ratio": 1.3582146979607541,
+          "tuple_identity_pass": true
+        }
+      ],
+      "minimum_retention": 0.8317937987930355,
+      "maximum_p99_ratio": 1.7880794701986753,
+      "all_final_tuples_exact": true,
+      "native_source_sha256": "fd8b916ff3e73e703dac3c2898c430445142f76be801fd82a093bb583738a084",
+      "raw_sha256": "db592265c9049360cc1a3084d4f1b862076786633f87ede01d69a4a838a3510f"
+    },
+    {
+      "name": "reaction-wake-inline",
+      "selected": false,
+      "completed": true,
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "scope": "development-only GCC14; selected baseline versus exact same-table reaction-wake predicate; not registered GCC13 admission",
+      "processes": 72,
+      "groups": [
+        {
+          "scene": "active_liquids",
+          "side": 512,
+          "workers": 1,
+          "throughput_retention": 1.0909820045210603,
+          "p95_tail_ratio": 1.0221150068562759,
+          "p99_tail_ratio": 1.0893549461246799,
+          "tuple_identity_pass": true
+        },
+        {
+          "scene": "active_liquids",
+          "side": 512,
+          "workers": 4,
+          "throughput_retention": 0.8718609986723319,
+          "p95_tail_ratio": 1.0756014411812453,
+          "p99_tail_ratio": 1.2348819174078431,
+          "tuple_identity_pass": true
+        },
+        {
+          "scene": "active_liquids",
+          "side": 1024,
+          "workers": 1,
+          "throughput_retention": 1.042102241043483,
+          "p95_tail_ratio": 0.9053254738329513,
+          "p99_tail_ratio": 0.8206971882446706,
+          "tuple_identity_pass": true
+        },
+        {
+          "scene": "active_liquids",
+          "side": 1024,
+          "workers": 4,
+          "throughput_retention": 1.0348233701743672,
+          "p95_tail_ratio": 0.9880344245315698,
+          "p99_tail_ratio": 1.0677915621781335,
+          "tuple_identity_pass": true
+        },
+        {
+          "scene": "active_liquids",
+          "side": 2048,
+          "workers": 1,
+          "throughput_retention": 1.0641653956985884,
+          "p95_tail_ratio": 0.9569697549044252,
+          "p99_tail_ratio": 0.878530212493531,
+          "tuple_identity_pass": true
+        },
+        {
+          "scene": "active_liquids",
+          "side": 2048,
+          "workers": 4,
+          "throughput_retention": 1.0066327754604778,
+          "p95_tail_ratio": 0.9871213619283375,
+          "p99_tail_ratio": 1.383131951577827,
+          "tuple_identity_pass": true
+        },
+        {
+          "scene": "sparse_rest",
+          "side": 512,
+          "workers": 1,
+          "throughput_retention": 0.8042876205838162,
+          "p95_tail_ratio": 1.322314049586777,
+          "p99_tail_ratio": 1.743801652892562,
+          "tuple_identity_pass": true
+        },
+        {
+          "scene": "sparse_rest",
+          "side": 512,
+          "workers": 4,
+          "throughput_retention": 1.0984637738194991,
+          "p95_tail_ratio": 1.0,
+          "p99_tail_ratio": 1.0,
+          "tuple_identity_pass": true
+        },
+        {
+          "scene": "sparse_rest",
+          "side": 1024,
+          "workers": 1,
+          "throughput_retention": 0.9349936240951983,
+          "p95_tail_ratio": 1.0610932475884243,
+          "p99_tail_ratio": 1.093939393939394,
+          "tuple_identity_pass": true
+        },
+        {
+          "scene": "sparse_rest",
+          "side": 1024,
+          "workers": 4,
+          "throughput_retention": 0.945731906609099,
+          "p95_tail_ratio": 1.0311526479750779,
+          "p99_tail_ratio": 1.0,
+          "tuple_identity_pass": true
+        },
+        {
+          "scene": "sparse_rest",
+          "side": 2048,
+          "workers": 1,
+          "throughput_retention": 1.0970971750132288,
+          "p95_tail_ratio": 0.9474412171507607,
+          "p99_tail_ratio": 0.86972183309986,
+          "tuple_identity_pass": true
+        },
+        {
+          "scene": "sparse_rest",
+          "side": 2048,
+          "workers": 4,
+          "throughput_retention": 0.9435829493648376,
+          "p95_tail_ratio": 1.0085281980742777,
+          "p99_tail_ratio": 1.0041692724619553,
+          "tuple_identity_pass": true
+        }
+      ],
+      "minimum_retention": 0.8042876205838162,
+      "maximum_p99_ratio": 1.743801652892562,
+      "all_final_tuples_exact": true,
+      "native_source_sha256": "fa7dc31769209e50524795ee6a41d4cbd338cfcd61f2c3030f330ce42fbb5327",
+      "raw_sha256": "8fc45bfea8431a708771ba2fd99908a30655598928a2bfd0106008a776f5772a"
+    },
+    {
+      "name": "compact-cursor",
+      "selected": false,
+      "completed": true,
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "scope": "development-only GCC14; selected baseline versus compact stack-only cursor; not registered GCC13 admission",
+      "processes": 72,
+      "groups": [
+        {
+          "scene": "active_liquids",
+          "side": 512,
+          "workers": 1,
+          "throughput_retention": 1.1088356850418601,
+          "p95_tail_ratio": 0.7920019077820122,
+          "p99_tail_ratio": 1.5268601489851987,
+          "tuple_identity_pass": true
+        },
+        {
+          "scene": "active_liquids",
+          "side": 512,
+          "workers": 4,
+          "throughput_retention": 0.9971144391918011,
+          "p95_tail_ratio": 0.9859744019807515,
+          "p99_tail_ratio": 0.9743051978725421,
+          "tuple_identity_pass": true
+        },
+        {
+          "scene": "active_liquids",
+          "side": 1024,
+          "workers": 1,
+          "throughput_retention": 1.049346239246766,
+          "p95_tail_ratio": 0.8498964716574333,
+          "p99_tail_ratio": 0.8237017156665634,
+          "tuple_identity_pass": true
+        },
+        {
+          "scene": "active_liquids",
+          "side": 1024,
+          "workers": 4,
+          "throughput_retention": 0.9091288470424939,
+          "p95_tail_ratio": 1.119360405102809,
+          "p99_tail_ratio": 0.9866016355870054,
+          "tuple_identity_pass": true
+        },
+        {
+          "scene": "active_liquids",
+          "side": 2048,
+          "workers": 1,
+          "throughput_retention": 1.0738118147261766,
+          "p95_tail_ratio": 0.9373833442602263,
+          "p99_tail_ratio": 0.964999359480249,
+          "tuple_identity_pass": true
+        },
+        {
+          "scene": "active_liquids",
+          "side": 2048,
+          "workers": 4,
+          "throughput_retention": 1.1976400660595443,
+          "p95_tail_ratio": 0.9330619046112214,
+          "p99_tail_ratio": 0.9013794927534003,
+          "tuple_identity_pass": true
+        },
+        {
+          "scene": "sparse_rest",
+          "side": 512,
+          "workers": 1,
+          "throughput_retention": 0.9591237641159397,
+          "p95_tail_ratio": 0.8581560283687942,
+          "p99_tail_ratio": 0.9411764705882353,
+          "tuple_identity_pass": true
+        },
+        {
+          "scene": "sparse_rest",
+          "side": 512,
+          "workers": 4,
+          "throughput_retention": 0.7262160559617027,
+          "p95_tail_ratio": 1.6528925619834711,
+          "p99_tail_ratio": 1.390728476821192,
+          "tuple_identity_pass": true
+        },
+        {
+          "scene": "sparse_rest",
+          "side": 1024,
+          "workers": 1,
+          "throughput_retention": 1.2474482848382846,
+          "p95_tail_ratio": 0.9441176470588235,
+          "p99_tail_ratio": 0.9512195121951219,
+          "tuple_identity_pass": true
+        },
+        {
+          "scene": "sparse_rest",
+          "side": 1024,
+          "workers": 4,
+          "throughput_retention": 0.7980967615742997,
+          "p95_tail_ratio": 1.0289389067524115,
+          "p99_tail_ratio": 1.0554016620498614,
+          "tuple_identity_pass": true
+        },
+        {
+          "scene": "sparse_rest",
+          "side": 2048,
+          "workers": 1,
+          "throughput_retention": 1.0771214055751648,
+          "p95_tail_ratio": 0.9727468969239071,
+          "p99_tail_ratio": 0.48986735445836405,
+          "tuple_identity_pass": true
+        },
+        {
+          "scene": "sparse_rest",
+          "side": 2048,
+          "workers": 4,
+          "throughput_retention": 0.6167107574961883,
+          "p95_tail_ratio": 1.306950354609929,
+          "p99_tail_ratio": 0.8968948361640076,
+          "tuple_identity_pass": true
+        }
+      ],
+      "minimum_retention": 0.6167107574961883,
+      "maximum_p99_ratio": 1.5268601489851987,
+      "all_final_tuples_exact": true,
+      "native_source_sha256": "6447511c60f0182fb4f0ade96fb5813f3a314d36070b4a323a6e4886bf720fc4",
+      "raw_sha256": "de03785075dbee08d584b8b3ff5580b11a078f9c712907a66b94b2caf5d6a920"
+    }
+  ],
+  "interpretation": "No fallback established a complete conservative improvement. The provisional ordinary bypass was later independently rejected by the supported hosted selected-baseline ordinary failure. The restored original native implementation remains selected.",
+  "archive": {
+    "path": "docs/operations/megaflora/definitive-completion-008/independent-review/principal-native-diagnostics.zip",
+    "size": 448163,
+    "sha256": "f1add557cd161789737933eb2e5c4105b9e27c49c00b5a07b5c1e69800b4b8d7",
+    "member_count": 16,
+    "native_binaries_included": false,
+    "member_integrity_reread": true
+  }
+}
