@@ -3,7 +3,7 @@
 import argparse, hashlib, json, math, os, shutil, subprocess, sys
 from collections import Counter
 from pathlib import Path
-from original_initial_precommit import fixtures, require, sha, canonical
+from original_initial_precommit import fixtures, require, sha, canonical, scientific_mass_properties, scientific_mass_property_negative_controls
 import build_and_run as campaign
 from original_motion_campaign import execute_stream
 ROOT=campaign.ROOT
@@ -95,6 +95,7 @@ def reduce_compact(terminal,f,digest):
     require(atoms(status)==expected,"Exact original compact inventory mismatch")
     require(initial["inventory"]["complete_material_counts"]==r["initial_inventory"]["complete_material_counts"] and not initial["inventory"]["coherent_atoms"] and not initial["inventory"]["held_atoms"],"Full-to-compact custody mismatch")
     ph=initial["physical"];source=r["physical"]
+    scientific=scientific_mass_properties(ph,list(expected),f["initial_com_world"])
     checks={"native_schedule":True,"zero_frontier":True,"exclusive_custody":True,"geometry":micro["physical"].get("verified") is True,
             "actual_source_retired":True,"actual_rigid_resource":ph["mode"]==2 and ph["layer"]==ph["mask"]==1,
             "mass":ph["mass"]==f["occupied_cells"],"inertia":near(ph["inertia"],source["inertia"]) and near(ph["inertia"],sum((x+.5-sum(p[0]+.5 for p in expected)/len(expected))**2+(y+.5-sum(p[1]+.5 for p in expected)/len(expected))**2+1/6 for x,y in expected)),
@@ -102,16 +103,21 @@ def reduce_compact(terminal,f,digest):
             "motion":all(near(x,y) for x,y in zip(ph["velocity"],f["velocity_cells_s"]+[f["omega_rad_s"]])) and near(ph["pose"][2],f["angle_rad"]),
             "gravity":near(ph["gravity_scale"]*r["project_default_gravity"],f["gravity_cells_s2"][1]),
             "destination_definition":f["blocked_deposition_cell"] is None}
+    historical_all=all(checks.values())
+    scientific_checks=dict(checks);scientific_checks["inertia"]=scientific["pass"] and ph["inertia"]==source["inertia"]
+    scientific_all=all(scientific_checks.values())
     clock=all(s["tick"]==i and s["step"]==i*f["segments_per_interval"] and s["interval"]==i and s["full_count"]==0 for i,s in enumerate(r["rows"],1))
     custody=all(s["inventory"]["complete_material_counts"]==initial["inventory"]["complete_material_counts"] and atoms(s["status"])==expected for s in r["rows"])
-    out.update(initial="PASS" if all(checks.values()) else "FAIL",checks=checks,clock_check=clock,custody_check=custody)
+    out.update(initial="PASS" if scientific_all else "FAIL",checks=checks,historical_checks=dict(checks),
+               historical_all_checks=historical_all,scientific_mass_properties=scientific,
+               scientific_checks=scientific_checks,clock_check=clock,custody_check=custody)
     if r["execution"]=="COMPLETED":require(len(r["rows"])==f["native_intervals"],"Truncated compact trajectory")
     if terminal["full"]:
         full=terminal["full"];reduced=reduce_full(full,f,digest)
         equality=sum(all(a["physical"][key]==b["physical"][key] for key in ("pose","velocity","world_com")) for a,b in zip(r["rows"],full["rows"]) if "physical" in a and "physical" in b)
         out["same_runtime_full"]=reduced
         out["equal_exported_motion_samples"]=equality
-        out["full_compact_pair"] = ("COMPLETE_INITIAL_CLOCK_CUSTODY_PASS" if all(checks.values()) and clock and custody and r["execution"]=="COMPLETED" and reduced["full_lane_qualification"]=="INITIAL_AND_COMPLETED_CUSTODY_CLOCKS_PASS" else "NOT_QUALIFIED")
+        out["full_compact_pair"] = ("COMPLETE_INITIAL_CLOCK_CUSTODY_PASS" if scientific_all and clock and custody and r["execution"]=="COMPLETED" and reduced["full_lane_qualification"]=="INITIAL_AND_COMPLETED_CUSTODY_CLOCKS_PASS" else "NOT_QUALIFIED")
     return out
 
 def main():
@@ -140,6 +146,8 @@ def main():
     require(sha(target)==native["runtime_sha256"],"Native overlay mismatch")
     runtime={"source":identity["commit"],"tree":identity["tree"],"native_sha256":native["runtime_sha256"],"native_manifest_sha256":sha(manifest),"engine":engine,"rapier_sha256":rapier["sha256"],"selected_rapier":campaign.qualify.selected_rapier(),"script_sha256":sha(ROOT/SCRIPT),"runner_sha256":sha(Path(__file__)),"historical_reducer_sha256":sha(ROOT/"tools/preflight/objectshard_original_population.py")}
     write(out/"runtime.json",runtime);write(out/"source.json",identity)
+    controls=scientific_mass_property_negative_controls()
+    write(out/"scientific-mass-property-controls.json",controls)
     cohort=fixtures()
     selected=[(f,d) for i,(f,d) in enumerate(cohort) if (f["case_id"] in a.case_id if a.case_id else i%a.shard_count==a.shard_index)]
     require(not a.case_id or len(selected)==len(set(a.case_id)),"Unknown/duplicate requested case")

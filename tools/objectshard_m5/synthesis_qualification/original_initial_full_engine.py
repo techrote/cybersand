@@ -3,7 +3,7 @@
 import argparse, hashlib, json, math, os, shutil, subprocess, sys
 from collections import Counter
 from pathlib import Path
-from original_initial_precommit import fixtures, require, sha, canonical
+from original_initial_precommit import fixtures, require, sha, canonical, scientific_mass_properties, scientific_mass_property_negative_controls
 import build_and_run as campaign
 from original_motion_campaign import execute_stream
 ROOT=campaign.ROOT
@@ -61,10 +61,19 @@ def reduce_full(record,f,digest):
     except (KeyError,ValueError,TypeError):
         checks["actual_hard_terrain_cover"]=False
     checks["original_destination_definition"]=f["blocked_deposition_cell"] is None
-    result["all_observed_initial_fields_match"]=all(checks.values())
-    result["full_initial_state"]="PASS" if all(checks.values()) else "FAIL_OR_NOT_PREPARED"
+    scientific=scientific_mass_properties(ph,[(a["x"],a["y"]) for a in f["cells"]],f["initial_com_world"])
+    historical_all=all(checks.values())
+    scientific_checks=dict(checks)
+    scientific_checks["unit_square_inertia"]=scientific["pass"]
+    scientific_all=all(scientific_checks.values())
+    result["historical_initial_field_checks"]=dict(checks)
+    result["historical_all_observed_initial_fields_match"]=historical_all
+    result["scientific_mass_properties"]=scientific
+    result["scientific_initial_field_checks"]=scientific_checks
+    result["all_observed_initial_fields_match"]=scientific_all
+    result["full_initial_state"]="PASS" if scientific_all else "FAIL_OR_NOT_PREPARED"
     result["full_trajectory"]="COMPLETED" if record["execution"]=="COMPLETED" and result["clock_check"] and result["complete_census"] else record["execution"]
-    result["full_lane_qualification"]="INITIAL_AND_COMPLETED_CUSTODY_CLOCKS_PASS" if all(checks.values()) and result["full_trajectory"]=="COMPLETED" else "NOT_QUALIFIED"
+    result["full_lane_qualification"]="INITIAL_AND_COMPLETED_CUSTODY_CLOCKS_PASS" if scientific_all and result["full_trajectory"]=="COMPLETED" else "NOT_QUALIFIED"
     result["gravity_observation"]={"mechanical":ph.get("gravity_scale",0)*record.get("project_default_gravity",0),"original":f["gravity_cells_s2"][1]}
     result["original_matched_execution"]="NOT_RUN"
     result["qualification"]="FULL LANE ONLY. No compact/native matched initialization, equivalence, or complete original-domain acceptance credit."
@@ -96,6 +105,8 @@ def main():
     require(sha(target)==native["runtime_sha256"],"Native overlay mismatch")
     runtime={"source":identity["commit"],"tree":identity["tree"],"native_sha256":native["runtime_sha256"],"native_manifest_sha256":sha(manifest),"engine":engine,"rapier_sha256":rapier["sha256"],"selected_rapier":campaign.qualify.selected_rapier(),"script_sha256":sha(ROOT/SCRIPT),"runner_sha256":sha(Path(__file__)),"historical_reducer_sha256":sha(ROOT/"tools/preflight/objectshard_original_population.py")}
     write(out/"runtime.json",runtime);write(out/"source.json",identity)
+    controls=scientific_mass_property_negative_controls()
+    write(out/"scientific-mass-property-controls.json",controls)
     cohort=fixtures()
     selected=[(f,d) for i,(f,d) in enumerate(cohort) if (f["case_id"] in a.case_id if a.case_id else i%a.shard_count==a.shard_index)]
     require(not a.case_id or len(selected)==len(set(a.case_id)),"Unknown/duplicate requested case")

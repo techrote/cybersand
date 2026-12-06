@@ -2,8 +2,9 @@
 """Execute all 405 real native precommit preparations and independently reduce.
 No engine acknowledgements or matched trajectory credit.
 """
-import argparse, hashlib, importlib.util, json, math, subprocess, sys
+import argparse, hashlib, importlib.util, json, math, struct, subprocess, sys
 from collections import Counter
+from fractions import Fraction
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(ROOT/"tools/objectshard_m5/synthesis_qualification"))
@@ -14,6 +15,72 @@ def canonical(x):
     return json.dumps(x,sort_keys=True,separators=(",",":")).encode()
 def sha(p):
     with Path(p).open("rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
+
+def f32(value):
+    return struct.unpack("<f",struct.pack("<f",float(value)))[0]
+
+def ulp32(value):
+    value=abs(float(value))
+    if value==0.0:return 2.0**-149
+    _,exponent=math.frexp(value)
+    return 2.0**max(exponent-24,-149)
+
+def scientific_mass_properties(physical,points,expected_world_com=None):
+    """Independent scalar contract: exact lattice mechanics -> binary32 backend."""
+    pts=list(points)
+    require(bool(pts),"Mass-property population")
+    n=len(pts)
+    cx=sum((Fraction(2*x+1,2) for x,y in pts),Fraction())
+    cy=sum((Fraction(2*y+1,2) for x,y in pts),Fraction())
+    inertia=sum(((Fraction(2*x+1,2)-cx)**2+(Fraction(2*y+1,2)-cy)**2+Fraction(1,6)
+                 for x,y in pts),Fraction())
+    expected_i=f32(inertia)
+    expected_inv_mass=f32(Fraction(1,n))
+    expected_inv_i=f32(1.0/expected_i)
+    observed_i=physical.get("inertia")
+    observed_inv_mass=physical.get("effective_inverse_mass")
+    observed_inv_i=physical.get("effective_inverse_inertia")
+    inertia_exact=isinstance(observed_i,(int,float)) and math.isfinite(observed_i) and float(observed_i)==expected_i
+    inv_mass_ok=isinstance(observed_inv_mass,(int,float)) and math.isfinite(observed_inv_mass) and abs(float(observed_inv_mass)-expected_inv_mass)<=2*ulp32(expected_inv_mass)
+    inv_i_ok=isinstance(observed_inv_i,(int,float)) and math.isfinite(observed_inv_i) and abs(float(observed_inv_i)-expected_inv_i)<=2*ulp32(expected_inv_i)
+    mass_ok=physical.get("mass")==n
+    com_report=None;com_ok=True
+    if expected_world_com is not None:
+        observed=physical.get("world_com",[])
+        scale=max([1.0]+[abs(float(v)) for v in expected_world_com])
+        # A transformed COM uses a handful of binary32 scalar operations plus
+        # trigonometric readback. Bound accumulated first-order roundoff; this
+        # is independent of the observed error and is not fitted to the corpus.
+        bound=16.0*(2.0**-23)*scale
+        errors=[abs(float(a)-float(b)) for a,b in zip(observed,expected_world_com)] if len(observed)==2 else [math.inf,math.inf]
+        com_ok=len(errors)==2 and max(errors)<=bound
+        com_report={"observed":observed,"expected":expected_world_com,"absolute_error":errors,"forward_error_bound":bound,"pass":com_ok}
+    return {
+        "scalar":"IEEE-754 binary32 backend contract",
+        "exact_rational_inertia":[inertia.numerator,inertia.denominator],
+        "correctly_rounded_inertia":expected_i,
+        "observed_inertia":observed_i,
+        "inertia_exact_binary32":inertia_exact,
+        "expected_inverse_mass":expected_inv_mass,
+        "observed_inverse_mass":observed_inv_mass,
+        "inverse_mass_within_2ulp":inv_mass_ok,
+        "expected_inverse_inertia":expected_inv_i,
+        "observed_inverse_inertia":observed_inv_i,
+        "inverse_inertia_within_2ulp":inv_i_ok,
+        "world_com":com_report,
+        "pass":mass_ok and inertia_exact and inv_mass_ok and inv_i_ok and com_ok,
+    }
+
+def scientific_mass_property_negative_controls():
+    points=[(0,0),(1,0)]
+    exact_i=f32(Fraction(7,6))
+    base={"mass":2,"inertia":exact_i,"effective_inverse_mass":f32(.5),
+          "effective_inverse_inertia":f32(1.0/exact_i),"world_com":[1.0,.5]}
+    require(scientific_mass_properties(base,points,[1.0,.5])["pass"],"Scientific mass-property positive control")
+    for key,value in (("mass",3),("inertia",f32(exact_i+1.0)),("effective_inverse_inertia",0.0)):
+        bad=dict(base);bad[key]=value
+        require(not scientific_mass_properties(bad,points,[1.0,.5])["pass"],"Scientific mass-property negative control "+key)
+    return {"incorrect_mass":"REJECTED","incorrect_inertia":"REJECTED","incorrect_inverse_inertia":"REJECTED"}
 def fixtures():
     rows=register()["cases"]
     spec=importlib.util.spec_from_file_location("frozen_original",FIXTURE)
