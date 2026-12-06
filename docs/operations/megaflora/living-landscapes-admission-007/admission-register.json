@@ -1,0 +1,66 @@
+{
+  "schema": "cybersand.megaflora-007.admission-register.v1",
+  "disposition": "Draft/HOLD",
+  "authorization": {
+    "owner": "prospective replacement authorised in mission 007",
+    "historical_requirement": "original-early-cut-rest-precondition",
+    "historical_status": "FAIL",
+    "prospective_status": "SUPERSEDED",
+    "historical_executable": "native/bench/megaflora_scale.cpp",
+    "historical_blob": "7fb023437c85beb422122c1d4604771c3e3cf411",
+    "historical_evidence": "https://github.com/techrote/cybersand/actions/runs/47552595270",
+    "donor": "fb1af694fff8c2756925ac7328abaad68025dde3"
+  },
+  "successors": {
+    "A": {
+      "id": "fixed-time-disturbance",
+      "status": "PENDING_EXECUTION",
+      "cut_before_update": 8192,
+      "final_update": 16384,
+      "post_damage_updates": 8193,
+      "pre_cut_rest_required": false
+    },
+    "B": {
+      "id": "matched-post-damage",
+      "status": "PENDING_EXECUTION",
+      "quiet_updates": 256,
+      "max_maturity_update": 16384,
+      "cut": "immediately before next update",
+      "post_damage_updates": 8193,
+      "quiet_predicate": [
+        "visited_cells == 0",
+        "active_blocks_after == 0",
+        "all authoritative stored tuples equal before and after each qualifying update"
+      ]
+    }
+  },
+  "geometry": [
+    256,
+    789,
+    1536,
+    3
+  ],
+  "recipe_sha256": "e7bc61611d28a096f6f63e08641e9d5c75e1919bb34cc56b78fdaf852f1655fa",
+  "required_workers": [
+    1,
+    4
+  ],
+  "runner": "tools/megaflora_performance/admission_007.py",
+  "reader": "tools/megaflora_performance/admission_007_review.py",
+  "native_selection": {
+    "selected_for_further_qualification": "5e8e6b2f80a40c41bad7323a9f3a13754389f167",
+    "status": "PROVISIONAL_FALLBACK_NOT_PRODUCTION_QUALIFIED",
+    "reason": "B1 local fungal regression and hosted forest rest degradation; B2 forest tail; retained original adverse populations",
+    "B1": "642c1e7d6ab7079338d4d3d4bc62993864257358",
+    "B2": "8825f6c9314ad5c772668dd1761018f9def6473b"
+  },
+  "unrelated_gates": {
+    "status": "UNCHANGED_NOT_WAIVED",
+    "ordinary_median_retention": 0.95,
+    "ordinary_p99_ceiling": 1.1,
+    "windows_graphical": "FAIL_AT_A50E9AAD",
+    "portable_windows": "NOT_DELIVERED",
+    "physical_owner_acceptance": false
+  },
+  "historical_register": "docs/audits/material-renaissance-admission-closure-003/historical-admission-register.json"
+}

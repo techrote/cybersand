@@ -1,0 +1,5 @@
+arm,cut_tick,precut_blocks,precut_visits,precut_moves,precut_flora,precut_energy,removed,removed_energy,post_updates,first_post_quiet,last_post_active,peak_reoccupied,final_reoccupied,ever_reoccupied,final_flora,final_energy,precut_total_potential,postcut_total_potential,final_total_potential,final_content_hash,final_physical_hash
+early-active-negative-control,8192,16,1703,61,130711,1351286,2670,10900,8193,8882,8881,2006,2006,2065,58246,1215226,4029558,4018658,3893498,68406e1e50d4cf06,7a8b148c5b4eeac8
+earliest-original-guard,8294,0,1286,0,130711,1351259,2670,10900,8193,8986,8985,2007,2007,2066,58225,1215247,4029531,4018631,3893519,e19c3d87a05da541,8e66aad217cce750
+first-zero-work,8295,0,0,0,130711,1351259,2670,10900,8193,8936,8935,1968,1967,2026,58640,1214827,4029531,4018631,3893099,9a4dc03ec29afae4,c3a49337173de3b8
+sustained-256-quiet,8550,0,0,0,130711,1351259,2670,10900,8193,9242,9241,2010,2010,2069,58255,1215217,4029531,4018631,3893489,75e66f723d8c37ff,b6a109e3b3e2e2d7
