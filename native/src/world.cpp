@@ -1963,74 +1963,65 @@ std::uint8_t World::deterministic_random(std::int64_t x, std::int64_t y,
         0xffU);
 }
 
-namespace {
-// Immutable activity classification derived from the authoritative catalogue;
-// the state registers need only be read for the state-dependent kernels.
-enum class Activity : std::uint8_t { Never, Always, StateB, EitherState, Water };
-constexpr auto kActivity = [] {
-    std::array<Activity, 256> result{};
-    for (std::size_t id = 0; id < result.size(); ++id) {
-        const auto& definition = material_definition(static_cast<Material>(id));
-        if (!definition.current_rule_available) continue;
-        switch (definition.kernel) {
-            case RuleKernel::None: break;
-            case RuleKernel::Water: result[id] = Activity::Water; break;
-            case RuleKernel::Combustible:
-            case RuleKernel::Metal: result[id] = Activity::StateB; break;
-            case RuleKernel::Plant:
-            case RuleKernel::Fungus: result[id] = Activity::EitherState; break;
-            case RuleKernel::Sand:
-            case RuleKernel::Gas:
-            case RuleKernel::Cloner:
-            case RuleKernel::Fire:
-            case RuleKernel::Lava:
-            case RuleKernel::Ice:
-            case RuleKernel::Acid:
-            case RuleKernel::Stone:
-            case RuleKernel::Dust:
-            case RuleKernel::Mite:
-            case RuleKernel::Oil:
-            case RuleKernel::Rocket:
-            case RuleKernel::Seed:
-            case RuleKernel::YieldingLiquid:
-            case RuleKernel::Steam:
-            case RuleKernel::Gunpowder:
-            case RuleKernel::Coal:
-            case RuleKernel::Cement:
-            case RuleKernel::Spark:
-            case RuleKernel::MoltenGlass:
-            case RuleKernel::Foam:
-            case RuleKernel::RenaissanceExotic:
-            case RuleKernel::LivingPlant:
-            case RuleKernel::LivingSpore:
-            case RuleKernel::LivingCritter:
-            case RuleKernel::ArtisticMatter:
-            case RuleKernel::LivingLaboratory:
-            case RuleKernel::Megaflora:
-                result[id] = Activity::Always; break;
-        }
-    }
-    return result;
-}();
-}  // namespace
-
 bool World::rule_is_active(Material material, std::uint16_t state_a_value,
                            std::uint8_t state_b_value) const noexcept {
-    const auto mode = kActivity[static_cast<std::uint8_t>(material)];
-    if (mode == Activity::Never || mode == Activity::Always)
-        return mode == Activity::Always;
-    if (mode == Activity::Water) return wave_ == nullptr;
-    if (mode == Activity::StateB) return state_b_value != 0;
-    return state_a_value != 0 || state_b_value != 0;
-}
-
-inline bool World::rule_is_active(const detail::PrecisionStorage& cell) const noexcept {
-    const auto mode = kActivity[static_cast<std::uint8_t>(cell.material_value())];
-    if (mode == Activity::Never || mode == Activity::Always)
-        return mode == Activity::Always;
-    if (mode == Activity::Water) return wave_ == nullptr;
-    if (mode == Activity::StateB) return cell.state_b_value() != 0;
-    return cell.state_a_value() != 0 || cell.state_b_value() != 0;
+    // Immutable projection of the authoritative catalogue. Classifying activity
+    // does not depend on descriptor fields other than current_rule_available
+    // and kernel; those fields never change during a World's lifetime.
+    enum class Activity : std::uint8_t { Never, Always, StateB, EitherState, Water };
+    static constexpr auto activity = [] {
+        std::array<Activity, 256> result{};
+        for (std::size_t id = 0; id < result.size(); ++id) {
+            const auto& definition = material_definition(static_cast<Material>(id));
+            if (!definition.current_rule_available) continue;
+            switch (definition.kernel) {
+                case RuleKernel::None: break;
+                case RuleKernel::Water: result[id] = Activity::Water; break;
+                case RuleKernel::Combustible:
+                case RuleKernel::Metal: result[id] = Activity::StateB; break;
+                case RuleKernel::Plant:
+                case RuleKernel::Fungus: result[id] = Activity::EitherState; break;
+                case RuleKernel::Sand:
+                case RuleKernel::Gas:
+                case RuleKernel::Cloner:
+                case RuleKernel::Fire:
+                case RuleKernel::Lava:
+                case RuleKernel::Ice:
+                case RuleKernel::Acid:
+                case RuleKernel::Stone:
+                case RuleKernel::Dust:
+                case RuleKernel::Mite:
+                case RuleKernel::Oil:
+                case RuleKernel::Rocket:
+                case RuleKernel::Seed:
+                case RuleKernel::YieldingLiquid:
+                case RuleKernel::Steam:
+                case RuleKernel::Gunpowder:
+                case RuleKernel::Coal:
+                case RuleKernel::Cement:
+                case RuleKernel::Spark:
+                case RuleKernel::MoltenGlass:
+                case RuleKernel::Foam:
+                case RuleKernel::RenaissanceExotic:
+                case RuleKernel::LivingPlant:
+                case RuleKernel::LivingSpore:
+                case RuleKernel::LivingCritter:
+                case RuleKernel::ArtisticMatter:
+                case RuleKernel::LivingLaboratory:
+                case RuleKernel::Megaflora:
+                    result[id] = Activity::Always; break;
+            }
+        }
+        return result;
+    }();
+    switch (activity[static_cast<std::uint8_t>(material)]) {
+        case Activity::Never: return false;
+        case Activity::Always: return true;
+        case Activity::StateB: return state_b_value != 0;
+        case Activity::EitherState: return state_a_value != 0 || state_b_value != 0;
+        case Activity::Water: return wave_ == nullptr;
+    }
+    return false;
 }
 
 bool World::write_cell(std::int64_t x, std::int64_t y, Material material,
@@ -4331,7 +4322,7 @@ TickStats World::tick_serial() {
                 ++stats.native_work.scanned_cells;
 #endif
                 if (cell.epoch_value() == update_epoch_ ||
-                    !rule_is_active(cell)) {
+                    !rule_is_active(cell.material_value(), cell.state_a_value(), cell.state_b_value())) {
                     continue;
                 }
                 ++stats.visited_cells;
@@ -4438,7 +4429,7 @@ void World::scan_rect(CellRect rect, TickStats& stats, JobEffects* effects) {
                 ++stats.native_work.scanned_cells;
 #endif
                 if (cell.epoch_value() == update_epoch_ ||
-                    !rule_is_active(cell)) {
+                    !rule_is_active(cell.material_value(), cell.state_a_value(), cell.state_b_value())) {
                     continue;
                 }
                 ++stats.visited_cells;
@@ -4465,7 +4456,7 @@ void World::scan_rect(CellRect rect, TickStats& stats, JobEffects* effects) {
             ++stats.native_work.scanned_cells;
 #endif
             if (cell.epoch_value() == update_epoch_ ||
-                !rule_is_active(cell)) {
+                !rule_is_active(cell.material_value(), cell.state_a_value(), cell.state_b_value())) {
                 continue;
             }
             ++stats.visited_cells;
