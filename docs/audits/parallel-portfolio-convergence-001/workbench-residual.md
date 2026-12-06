@@ -216,3 +216,49 @@ Narrow #939/#944 application/packaging corrections become source-superseded afte
 parent integration. Historical evidence, unclosed broader gates and remaining
 Art residuals remain substantive. No PR/branch is closed, deleted, promoted
 Ready or merged by this lane.
+
+## Follow-up: source-derived prepared-admission coverage
+
+Final-source readback exposed an apparatus assumption: the earlier observed
+198 assertions were treated as a fixed acceptance count. The unchanged fixture
+also produced 200 and 201, with natural exit zero and no assertion failures.
+Its five terrain preparations deliberately check the frozen physical owner
+after **every** sampled physics frame, stopping when ready within the original
+60-frame bound. Their assertion count depends on actual progress. Eleven
+admission observations also retain their original conditional native-lap checks.
+Those successful process results do not erase the strict reader rejections.
+
+The fixture now adds `PREPARED_ADMISSION_COVERAGE` beside its unchanged legacy
+footer. It records actual counter deltas for 15 uniquely named phases, five
+ordered request-serial/frame-count rows, and eleven native-lap presence rows.
+No original assertion, predicate, workload, deadline or early-exit rule is
+removed. The independent CI reader checks each phase's exact fixed count,
+the original one-through-60 terrain sample bounds, optional native-check
+presence, and the equation:
+
+`total assertions = 163 fixed assertions + sampled terrain frames + observed native-lap checks`.
+
+This preserves the scientific and lifecycle checks while permitting their
+actual bounded repetition. Accepting an arbitrary total range was rejected
+because it could hide a missing fixed phase or a duplicate successful phase.
+The additive fixture instrumentation and its reader can be removed together;
+they change no production owner or simulation behavior.
+
+Focused Linux development execution retained all 163 fixed assertions,
+11 native-lap checks and 28 terrain samples (serials 11, 14, 15, 16 and 17:
+6, 5, 6, 5 and 6). It reported **202 assertions, zero failures**, natural
+exit zero in 20.10 seconds under the unchanged 3,940-second canonical outer
+allowance. Exact fixture SHA-256 was
+`2bb93b44cd8fb09b6b088bbf7313b8145a4c9b600af11c2a4a6f605bdce0b91e`.
+The execution receipt binds lane `b5980731` plus its recorded local patch,
+the same authenticated P5 development native and selected Rapier described
+above, and fresh XDG directories. This is focused fixture validation, not
+joined-native or Windows qualification. Its separate evidence directory is
+`test_prepared_admission_diagnostics-headless-coverage-1`; the prior frozen
+public evidence index and SHA-256 manifest remain unchanged.
+
+The same final-source audit found that a local Art invocation omitted both
+capture-directory environment variables, yielding 278 checks and no frames.
+Seven original capture assertions therefore did not execute. Keep the required
+285-check displayed population, supply a fresh capture directory, and rerun;
+do not classify the missing graphical evidence as a legitimate count variant.
