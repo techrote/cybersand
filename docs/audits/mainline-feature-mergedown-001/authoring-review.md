@@ -1,0 +1,173 @@
+# Native Creative Authoring cumulative review
+
+Disposition: **Experimental / Draft / HOLD**. This source reconciliation and
+development record does not establish final admission or physical acceptance.
+The provisional base is frozen foundation
+`8a1c235842dc52fdd2929f631d81820d4d37348d`. Consume the completed corrective
+foundation from main before final combined-source Linux, Windows and portable
+evaluator qualification.
+
+## Authenticated donor and retained evidence
+
+GitHub authenticated [#949](https://github.com/techrote/cybersand/pull/949) at
+`7fe1c1c20c7dab08f81397cd5e6d6b8ba43091f9`, tree
+`6512d96a1c4a3531d3970180354e9a2814b3b0f7`, parent
+`666f9b184ba6bea4a372587ffc683c4dc8e460d7`. Its 28 changed paths are imported
+through an ancestry-preserving merge. The donor remains open/Draft;
+incorporation does not retire it or establish accepted mainline status.
+
+[Run 47550392354](https://github.com/techrote/cybersand/actions/runs/47550392354)
+identifies the exact selected commit and completed successfully on
+2026-12-05 at 18:25:24 UTC. All six jobs completed successfully:
+
+| Retained execution | Job ID | Scope |
+|---|---:|---|
+| Native row oracle | 145772802148 | Native stored-material differential and matched read benchmark |
+| ASan/UBSan | 145772801629 | Native row oracle under sanitizers |
+| Windows native build | 145772801921 | Pinned LLVM-MinGW source-matched DLL |
+| Linux application | 145772802106 | Four authoring arms, native/geometry/history/owner boundaries, displayed gallery and rendered Fill |
+| Windows application/package | 145774411329 | Native contracts, high-detail starts, fresh-process reopen and evaluator assembly |
+| Independent extracted application | 145775313370 | Ordinary Workbench/gallery/reopen in short and spaced paths |
+
+Retained artifacts include Linux evidence `15947016341` (SHA-256
+`6e2af7eba3b1ca4e3e2bcdd48ae7e5b74c6b613e58ad549418c81040506e6e88`),
+Windows evidence `15946281416`, extracted evidence `15946397984`, and the donor
+Windows evaluator `15946191771` (outer SHA-256
+`b0c18fe304f7cc021934a3c4707ab57ec125c300e1cd5f6ef37cb2254797708f`).
+These donor bytes do not qualify the cumulative application.
+
+The selected Linux log contains four ordinary native contract runs of 168
+checks and four geometry runs of 174 checks, all successful. Its diagnostic
+owner-boundary run records 425 checks, seven same-cycle witnesses and additional
+actual owner-event witnesses. Injected context/timing controls remain diagnostic.
+Displayed procedural gallery author/reopen record 238/46 checks and 18/1 visible
+specimens. History author/reopen record 1,884/1,920 checks. Original populations
+and negative controls remain in the retained donor workflow.
+
+## Source reconciliation and preserved contracts
+
+Native source adds `World::copy_stored_authoring_row` and the bound
+`CyberNativeCellWorld::paint_authoring_slice_v1`. Mutation retains radius-zero
+`emit_disc`, flags zero and exact immediate stored-material confirmation. No
+direct-grid mutation or revision coalescing is introduced.
+
+`SimulationWorker` retains exclusive editing authority.
+`_paint_step_context_locked` refreshes generation, revision, semantic tick,
+authoring identity, permissions, settings and transitions before every extra
+native slice. Burst retains four steps, 4,096 cells per step and its soft 6 ms
+budget. A single admitted native step is not preemptible. The 262,144-cell
+operation and 32,768-rectangle bounds are unchanged.
+`CYBERSAND_PAINT_NATIVE_SLICES=1` and `CYBERSAND_PAINT_NATIVE_BURST=1` remain
+explicit opt-ins; unset retains scalar. `CYBERSAND_PAINT_HOTPATH_004=1` remains
+separately identifiable and is not promoted.
+
+The foundation/authoring reconciliation deliberately retains:
+
+- `inspect_material_census` alongside the new native authoring binding.
+- Pointer-boundary `world_cell_from_pointer_position` calls rather than the
+  foundation's older literal-coordinate path.
+- Art-context progress retirement before invoking callbacks.
+- The paused read-only capture drain, which services an existing admitted
+  capture through the same executor without admitting more edits or owners.
+- Stale body-response retirement and the fresh-observation contract. Painting
+  changes revision; preparing the same body sample again violates freshness.
+- Both cancellation families. With the first-write barrier, exactly 4,096 cells
+  and cancellation are required. Without that barrier, completion may precede
+  observed Stop. Both paths verify the full stored prefix and untouched tail,
+  then exact inverse recovery. Both diagnostic receipts remain in output.
+
+The inherited foundation mechanical-custody path remains intact. This mission
+adds no mechanical owner or competing World.
+
+## Capability and accessibility inventory
+
+The selected donor contains **21 tools**, not only Taper Line. Preserve exact
+names, original indices and routes:
+
+| Ordinary route | Capabilities |
+|---|---|
+| Original selector indices 0–7 | Brush, Eraser, Line, Rectangle, Outline, Select, Fill, Paste |
+| Appended creative tools | Taper Line, Curve, Mirror Line, Gradient, Texture, Pattern, Contour, Flip H, Flip V, Rotate 90, Repeat Stamp, Gallery Stamp, Replace Material |
+| Material/radius controls | Native material choice, radius 0–24, live Brush/Eraser, paused construction tools |
+| `Creative…` popup | Secondary material, Seed, Scale/repeat count, Curve bend, eight gallery specimens, four session stamp slots, Store copy, Recall copy, Done |
+| History row | Copy, Paste, Undo, Redo, Cancel, existing shortcuts and source-fenced recovery |
+| Authored start row | Name, Save start, Load start, Flatten/Bake and existing refusal behavior |
+| Workspace quick actions | Shelf restore, Stop/Cancel, camera/navigation; no separate replacement editor |
+
+Session stamps carry values only and share the existing 262,144-cell budget;
+recall requests fresh native admission. Saved authored starts preserve material
+construction, not physical runtime continuation or the Undo stack.
+
+## New cumulative interaction witness
+
+[`test_mainline_feature_authoring.gd`](../../../godot/tests/test_mainline_feature_authoring.gd)
+adds A/D/F coverage without reducing retained donor populations. It requires a
+graphical display and records engine, renderer, adapter, process, source
+commit/tree and native-library hash. It uses actual `Viewport.push_input` GUI
+routing without a focus override. Hosted GUI execution is not physical OS input
+or owner-machine acceptance.
+
+The `author` phase inventories instantiated controls, opens/closes Creative,
+collapses/restores the shelf, then performs ordinary editing/history before
+Strata. It installs seeded Industrial Valley, checks three static decorative
+Worlds plus borrowed Play, performs an exact 16,384-cell edit and Taper Line,
+compares the actual drawn taper mask with application, independently reads the
+entire relevant native region, requires visible changed pixels from those
+authoritative cells, and uses actual Undo/Redo/Save controls. Complete four-plane
+native hashes are retained separately from the authored save.
+
+The `reopen` phase requires the same source/arm, unchanged save bytes and a new
+process identity. It loads through the ordinary control, independently verifies
+all four material planes, continues Taper Line/history, then advances the native
+World. Both phases request ordinary teardown and verify decorative owner
+retirement. External process exit/deadline enforcement remains a runner gate.
+
+Run both phases for `scalar`, `native-single` and `native-burst`, each in a
+separate isolated user profile, using:
+
+```text
+CYBERSAND_SOURCE_REVISION=<actual 40-character commit>
+CYBERSAND_SOURCE_TREE=<actual 40-character tree>
+FEATURE_AUTHORING_ARM=scalar|native-single|native-burst
+FEATURE_AUTHORING_PHASE=author|reopen
+FEATURE_AUTHORING_EVIDENCE=<phase-specific writable evidence directory>
+CYBERSAND_PAINT_NATIVE_SLICES=0|1
+CYBERSAND_PAINT_NATIVE_BURST=0|1
+CYBERSAND_PAINT_CONTRACT_GATES=0
+CYBERSAND_PAINT_CONTRACT_SAME_CYCLE=0
+```
+
+Require the scalar phase for ordinary-default coverage; accelerated phases
+must show actual native slice calls. Retain receipts, stdout/stderr, exit codes
+and screenshots. Reject script errors, missing receipts, timeouts and skips.
+Instrumented functional latency is not a matched throughput benchmark or a
+substitute for the original 16k/65k/262k campaign.
+
+## Performance and adverse evidence
+
+Selected donor run 47550392354 reports these rendered Fill medians on hosted
+Linux llvmpipe; they are not cumulative or owner GPU measurements:
+
+| Cells | Scalar ms | Native-single ms | Native-burst ms | Native-span-burst ms |
+|---:|---:|---:|---:|---:|
+| 16,384 | 448.195 | 431.4125 | 271.2875 | 270.2625 |
+| 65,536 | 1,046.582 | 1,029.506 | 443.214 | 440.5565 |
+| 262,144 | 3,640.124 | 3,618.419 | 1,192.5305 | 1,196.742 |
+
+Span is approximately 0.353% slower than burst at 262k here. Preserve the older
+independent 4.15% regression and its distinct framebuffer protocol as well.
+Native row-read microbenchmarks cannot establish whole-application gain. The
+foundation's paused capture scheduling changes the combined comparison;
+historical medians cannot be relabelled as current-source results.
+
+## Development execution status
+
+Initial specialist `--check-only` encountered Git LFS pointer libraries and
+invalid ELF headers despite exit zero. It is **not a syntax or application
+PASS**. The parent subsequently supplied a freshly compiled cumulative Linux
+library, SHA-256
+`e00e5dd377ebb6fe05bb5471ca91dcb62a9807c74f81d1cfacd9fed08eed4329`,
+authenticated Rapier and pinned Godot 4.7. Local GCC 14.2 differs from the final
+pinned CI toolchain, so resulting executions are development evidence only.
+Final admission remains held for accepted corrected foundation and renewed
+combined-source platform/package gates.
