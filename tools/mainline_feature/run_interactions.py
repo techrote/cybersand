@@ -276,6 +276,8 @@ def authoring_receipt(receipt, footer, phase, arm, source, runtime, evidence, pr
                 and profile.get("staging_preserved_world") is True
                 and profile.get("canvas_input_restored") is True
                 and profile.get("post_lab_input_route") == "canvas_first_no_tool_reselection"
+                and profile.get("canvas_selection") == {"tool_index": 8, "material": 31, "radius": 4,
+                                                       "authored_material": 31, "authored_radius": 4}
                 and profile.get("policy_customization") == {"family": "pressure_flow_v1", "variant": "cached", "selector_index": 3}
                 and profile.get("persistent") == saved.get("water_policy"), "Applied Water profile is absent from the saved-policy witness")
         before, _status, _options = water_contract.observed_water(profile.get("native_before"), expected_variant="cached_dormant")
@@ -304,7 +306,8 @@ def authoring_receipt(receipt, footer, phase, arm, source, runtime, evidence, pr
 def water_persistence_inventory(inventory):
     scope = inventory.get("persistence_scope")
     require(isinstance(scope, str) and all(text in scope for text in (
-        "Wave selection/tuning/spill", "native workers", "PF gas/bulk/pour/inertia",
+        "Wave/tuning/spill", "native workers", "PF 2048/Fast PF gas/bulk/pour/inertia",
+        "including PF gas on/off", "Ballistic Water/Face release/IN signed/Fine cores",
         "live spray", "session-only; reapply after reopening", "applied material law",
         "rule radius", "starting normalization", "FreeMass files use this session's Wave selection.")),
         "Water authored-save scope is absent or obscures session-only controls")

@@ -222,6 +222,9 @@ its unclipped compact-window geometry at 1024×768, and the augmented 239 scalar
 or 242 accelerated assertions. Missing scope text, clipped or malformed
 geometry, and the older reduced population are refused. All pre-existing Water
 predicates remain required.
+The notice predicate distinguishes saved PF gas on/off inside the policy
+envelope from session-only PF 2048 capacity and Fast PF gas cadence controls.
+It must not falsely classify the saved gas flag as session-only.
 
 Independent review found that the initial consumer admitted arbitrary changes
 to existing import descriptors. This followup removes that allowance. Both the

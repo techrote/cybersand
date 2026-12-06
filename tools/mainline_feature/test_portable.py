@@ -421,17 +421,19 @@ class PortableControls(unittest.TestCase):
 
     @staticmethod
     def water_inventory_scope():
-        return {"persistence_scope": "Water scope: Wave selection/tuning/spill, native workers, "
-                "PF gas/bulk/pour/inertia, other transport settings and live spray are session-only; "
-                "reapply after reopening. Authored saves store the applied material law, rule radius "
-                "and starting normalization. FreeMass files use this session's Wave selection.",
+        return {"persistence_scope": "Water scope: authored saves store the applied material law "
+                "(including PF gas on/off), rule radius and starting normalization. Wave/tuning/spill, "
+                "native workers, PF 2048/Fast PF gas/bulk/pour/inertia, "
+                "Ballistic Water/Face release/IN signed/Fine cores and live spray are session-only; "
+                "reapply after reopening. FreeMass files use this session's Wave selection.",
                 "compact_persistence_scope": {"desktop": [1024, 768], "window": "(942, 706)",
                                              "notice": "[P: (12.0, 613.0), S: (918.0, 81.0)]"}}
 
     def test_water_persistence_scope_requires_explicit_session_boundary(self):
         inventory = self.water_inventory_scope()
         run_interactions.water_persistence_inventory(inventory)
-        for missing in ("Wave selection/tuning/spill", "native workers", "PF gas/bulk/pour/inertia",
+        for missing in ("Wave/tuning/spill", "native workers", "PF 2048/Fast PF gas/bulk/pour/inertia",
+                        "including PF gas on/off", "Ballistic Water/Face release/IN signed/Fine cores",
                         "live spray", "session-only; reapply after reopening", "applied material law",
                         "rule radius", "starting normalization", "FreeMass files use this session's Wave selection."):
             altered = copy.deepcopy(inventory)

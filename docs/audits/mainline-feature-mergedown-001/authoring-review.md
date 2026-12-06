@@ -281,3 +281,12 @@ representation check, not the persistence format or expected native policy.
 The failed attempt remains separate adverse evidence; it is not a completed
 six-process qualification. Parent review also removed an indirect focus repair
 from the post-Lab path by bypassing its tool popup entirely.
+
+The next attempt at `59772a939b40be13249f5e3db5c54709606b45f0` passed
+primary readiness but stopped on the new preselected-material assertion.
+Earlier fixtures used `paint_editor.select_material`, which deliberately does
+not update `applied.material`; native policy Apply restores the authored
+selection. The focused witness now chooses its pre-Lab material through the
+ordinary dropdown and verifies both the editor and authored selection before
+opening the Lab. It still performs no selector or focus operation after Close.
+The failed attempt remains visible and contributes no completed A/D/F result.
