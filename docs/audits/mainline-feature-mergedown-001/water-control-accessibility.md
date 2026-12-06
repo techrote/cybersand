@@ -274,3 +274,13 @@ Specialist A owns the supported PF-policy
 apply/save/fresh-reopen extension to F; it must compare actual native envelope,
 policy hash and radius without claiming that session construction tuning was
 serialized.
+
+Specialist A's independent review found that the first notice grouped **PF gas
+on/off** too broadly with session construction controls. The flag is encoded by
+`liquid_policy_with_pressure_gas()` in the applied policy envelope and therefore
+is saved. The correction names the session controls precisely: **PF 2048**
+capacity, **Fast PF gas** cadence/recheck, bulk/pour/inertia, and the other named
+construction switches. Both guides and the shared visible notice now distinguish
+these from saved PF gas on/off and inertial damping. The earlier exact-source
+receipt retains the original wording as adverse review evidence; the corrected
+notice requires its own affected graphical renewal.

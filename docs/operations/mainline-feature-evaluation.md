@@ -155,13 +155,15 @@ No global Water solver or universal performance winner is selected here.
 In **Paint & save**, give the authored start a name, then **Save start [Ctrl+S]**.
 Close through the normal application exit, launch a fresh process, select the
 same authored name and choose **Load start**. Verify the material planes, applied
-per-material solver policy, rule radius, starting normalization, continued
+per-material solver policy (including PF gas on/off), rule radius, starting normalization, continued
 editing and simulation. Save start retains supported authored state; it does not
 save evolved physical continuation or the session Undo stack.
 
 **Water construction tuning is session-only.** Save start does not store the
-Wave selection/tuning/spill, native worker request, PF gas/bulk/pour/inertia,
-other transport settings or live spray. Record these settings, then explicitly
+Wave selection/tuning/spill, native worker request, PF 2048/Fast PF gas/bulk/pour/inertia,
+Ballistic Water/Face release/IN signed/Fine cores or live spray. PF gas on/off
+is a saved policy parameter; PF 2048 capacity and Fast PF gas cadence/recheck
+are separate session controls. Record session settings, then explicitly
 stage and apply them again in Water Lab after reopening. A saved non-FreeMass
 material law takes effect on load; a FreeMass-carrier file uses the session's
 Wave selection, including the existing defaults of a fresh launch. Check the

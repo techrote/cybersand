@@ -13,7 +13,7 @@ var persistence_note: Label
 
 # Setup v2 stores the applied material policy, not this session's construction
 # controls. Keep the same boundary visible in the Lab and ordinary Save/Load.
-const AUTHORED_WATER_SCOPE := "Water scope: Wave selection/tuning/spill, native workers, PF gas/bulk/pour/inertia, other transport settings and live spray are session-only; reapply after reopening. Authored saves store the applied material law, rule radius and starting normalization. FreeMass files use this session's Wave selection."
+const AUTHORED_WATER_SCOPE := "Water scope: authored saves store the applied material law (including PF gas on/off), rule radius and starting normalization. Wave/tuning/spill, native workers, PF 2048/Fast PF gas/bulk/pour/inertia, Ballistic Water/Face release/IN signed/Fine cores and live spray are session-only; reapply after reopening. FreeMass files use this session's Wave selection."
 
 const GROUPS := [
 	["solvers","Solvers & scenes","Choose a Water law, a repeatable authored scene and the native pool size. A request is not active until native acknowledges Apply."],
