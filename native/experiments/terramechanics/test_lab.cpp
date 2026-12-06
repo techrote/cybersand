@@ -367,6 +367,133 @@ void pressure_consolidation_rejects_impulse_excavation() {
         <<" "<<cm<<" "<<maximum_depth(candidate_world,c)<<'\n';
 }
 
+void distributed_pressure_uses_one_column_dose() {
+    terrain::LabConfig cfg;
+    cfg.pressure_consolidation=true; cfg.distributed_pressure=true;
+    World single(world_config()), split(world_config()), partial(world_config());
+    for (auto* w:{&single,&split,&partial}) seed_bed(*w,cfg,Material::PackedEarth);
+    auto a=std::make_unique<terrain::TerrainLab>(single,cfg);
+    auto b=std::make_unique<terrain::TerrainLab>(split,cfg);
+    auto d=std::make_unique<terrain::TerrainLab>(partial,cfg);
+    const auto inventory=census(single,cfg.prepared_region);
+    terrain::Contact full; full.width=8; full.out_of_plane_width=2;
+    full.normal_load=3200; full.velocity_q8=0; full.slip_q8=0;
+    auto half=full; half.normal_load=1600;
+    terrain::FleetBatch one, two;
+    one.status=two.status=terrain::FleetStatus::Ok;
+    one.assembly_count=two.assembly_count=1; one.count=1; two.count=2;
+    one.contacts[0]={1,1,0,full}; two.contacts[0]={1,1,0,half}; two.contacts[1]={1,1,1,half};
+    const auto x=terrain::apply_fleet(*a,one,false), y=terrain::apply_fleet(*b,two,false);
+    require(x.ok && y.ok && x.pressure_frame_complete && y.pressure_frame_complete,
+            "complete matched fleet pressure snapshots");
+    require(x.pressure_supported_load_q8==3200*256ULL &&
+            y.pressure_supported_load_q8==x.pressure_supported_load_q8 &&
+            y.pressure_distributed_load_q8==y.pressure_supported_load_q8,
+            "all measured loads distributed without loss or duplication");
+    require(y.pressure_merged_contributions==8 && y.pressure_ambiguous_columns==0 &&
+            y.pressure_stale_samples==0,"coincident columns share one pressure history dose");
+    require(x.contacts[0].pressure_q8==200*256U &&
+            y.contacts[0].pressure_q8==x.contacts[0].pressure_q8 &&
+            y.contacts[1].pressure_q8==x.contacts[0].pressure_q8,
+            "overlap sums intensity without adding fictitious bearing area");
+    require(x.contacts[0].compaction_q8==y.contacts[0].compaction_q8 &&
+            y.contacts[1].compaction_q8==x.contacts[0].compaction_q8,
+            "coincident split station does not double elapsed consolidation");
+    require(x.removed_cells==y.removed_cells &&
+            positions(single,cfg.prepared_region)==positions(split,cfg.prepared_region),
+            "matched impulse leaves identical actual native geometry");
+    two.contacts[1].contact.left+=4;
+    const auto z=terrain::apply_fleet(*d,two,false);
+    require(z.ok && z.pressure_frame_complete && z.pressure_merged_contributions==4 &&
+            z.pressure_distributed_load_q8==z.pressure_supported_load_q8 &&
+            z.contacts[0].pressure_q8==150*256U && z.contacts[1].pressure_q8==150*256U,
+            "partial overlap concentrates load only where physically shared");
+    require(y.examined_cells<=terrain::kFleetBudget.examinations &&
+            y.contacts[0].examined_cells<=cfg.examination_budget &&
+            y.contacts[1].examined_cells<=cfg.examination_budget,
+            "prepass is charged to existing examination limits");
+    for (int tick=0;tick<32;++tick) {
+        const auto q=terrain::apply_fleet(*d,two,false);
+        require(q.ok && q.removed_cells==q.deposited_cells &&
+            q.examined_cells<=terrain::kFleetBudget.examinations &&
+            q.removed_cells<=terrain::kFleetBudget.moves,"bounded repeated overlapping traffic");
+    }
+    require(census(single,cfg.prepared_region)==inventory &&
+            census(split,cfg.prepared_region)==inventory &&
+            census(partial,cfg.prepared_region)==inventory,"all overlap variants conserve actual soil");
+    const auto bytes=d->save_state(); std::string error;
+    auto matching=std::make_unique<terrain::TerrainLab>(partial,cfg);
+    require(matching->restore_state(bytes,error) && matching->state_hash()==d->state_hash(),
+            "distributed pressure exact checkpoint");
+    auto wrong_cfg=cfg; wrong_cfg.distributed_pressure=false;
+    auto wrong=std::make_unique<terrain::TerrainLab>(partial,wrong_cfg);
+    require(!wrong->restore_state(bytes,error),"reject different distributed profile");
+    terrain::PressureFrame refused;
+    const auto hash=d->state_hash();
+    require(!d->prepare_pressure_frame({&full,1},{1,0},refused) &&
+            refused.total_examinations<=1 && !refused.complete && d->state_hash()==hash,
+            "incomplete prepass cannot mutate history or exceed quota");
+    std::cout<<"DISTRIBUTED_PRESSURE_NATIVE "<<x.contacts[0].pressure_q8<<' '<<
+        y.contacts[0].compaction_q8<<' '<<y.contacts[1].compaction_q8<<' '<<
+        y.pressure_merged_contributions<<' '<<z.pressure_merged_contributions<<' '<<
+        y.pressure_supported_load_q8<<' '<<y.pressure_distributed_load_q8<<'\n';
+}
+
+void gravity_bounded_berms_conserve_and_spread() {
+    terrain::LabConfig legacy_cfg, candidate_cfg;
+    legacy_cfg.pressure_consolidation=candidate_cfg.pressure_consolidation=true;
+    legacy_cfg.scan_up=candidate_cfg.scan_up=2;
+    legacy_cfg.scan_down=candidate_cfg.scan_down=32;
+    legacy_cfg.examination_budget=candidate_cfg.examination_budget=4096;
+    legacy_cfg.move_budget=candidate_cfg.move_budget=8;
+    candidate_cfg.gravity_bounded_berms=true;
+    World legacy(world_config()),candidate(world_config());
+    for (auto* w:{&legacy,&candidate}) {
+        seed_bed(*w,legacy_cfg,Material::PackedEarth);
+        w->configure_transient_obstacles(legacy_cfg.prepared_region);
+        for (std::int64_t x=130;x<190;++x)
+            for (std::int64_t y=30;y<52;++y)
+                require(w->set_transient_obstacle(x,y,1),"finite hull occupancy");
+    }
+    auto a=std::make_unique<terrain::TerrainLab>(legacy,legacy_cfg);
+    auto b=std::make_unique<terrain::TerrainLab>(candidate,candidate_cfg);
+    const auto inventory=census(legacy,legacy_cfg.prepared_region);
+    terrain::FleetBatch batch; batch.status=terrain::FleetStatus::Ok;
+    batch.assembly_count=1; batch.count=4;
+    std::array<int,4> xs{{132,147,161,176}};
+    for (std::size_t i=0;i<xs.size();++i) {
+        terrain::Contact c; c.left=xs[i]; c.width=11; c.out_of_plane_width=6;
+        c.normal_load=14387;c.velocity_q8=0;c.slip_q8=0;
+        batch.contacts[i]={1,1,static_cast<std::uint32_t>(i),c};
+    }
+    std::uint32_t lm=0,cm=0;
+    for (int t=0;t<8;++t) {
+        const auto x=terrain::apply_fleet(*a,batch,false),y=terrain::apply_fleet(*b,batch,false);
+        require(x.ok && y.ok && y.removed_cells==y.deposited_cells &&
+            y.examined_cells<=terrain::kFleetBudget.examinations &&
+            y.removed_cells<=terrain::kFleetBudget.moves,"conservative bounded actual relocation");
+        lm+=x.removed_cells;cm+=y.removed_cells;
+    }
+    const auto height=[&](const World& w){
+        int peak=0;
+        for (std::int64_t x=100;x<221;++x) for (int y=32;y<64;++y)
+            if (w.stored_material(x,y)!=Material::Empty) { peak=std::max(peak,64-y);break; }
+        return peak;
+    };
+    const int lh=height(legacy),ch=height(candidate);
+    require(cm>0 && lh>ch && ch<=soil_profile(terrain::TerrainClass::Clay).repose_drop,
+            "spread actual excavated soil without building tall hard spikes");
+    require(census(legacy,legacy_cfg.prepared_region)==inventory &&
+        census(candidate,candidate_cfg.prepared_region)==inventory,"whole payload conservation");
+    const auto state=b->save_state();std::string error;
+    auto matching=std::make_unique<terrain::TerrainLab>(candidate,candidate_cfg);
+    require(matching->restore_state(state,error) && matching->state_hash()==b->state_hash(),
+        "berm profile checkpoint equality");
+    auto wrong=std::make_unique<terrain::TerrainLab>(candidate,legacy_cfg);
+    require(!wrong->restore_state(state,error),"berm profile domain separation");
+    std::cout<<"GRAVITY_BERM_NATIVE "<<lm<<' '<<cm<<' '<<lh<<' '<<ch<<'\n';
+}
+
 void stationary_load_settles_and_spin_stays_local() {
     terrain::LabConfig config;
     World pressure_world(world_config());
@@ -1286,6 +1413,8 @@ int main() {
         group("footprint and repeated-pass memory", narrow_wide_and_repeated_passes);
         group("compaction-dependent repeated native shear", compacted_bed_resists_repeated_shear);
         group("finite-rate irreversible pressure settlement", pressure_consolidation_rejects_impulse_excavation);
+        group("distributed pressure conserves load and duration", distributed_pressure_uses_one_column_dose);
+        group("gravity-bounded berm relocation", gravity_bounded_berms_conserve_and_spread);
         group("stationary load and 1000-step spinning bound", stationary_load_settles_and_spin_stays_local);
         group("matched native slip causality control", slip_causally_changes_native_geometry);
         group("invalid zero tiny and extreme contacts", invalid_zero_tiny_and_extreme_contacts);
@@ -1311,7 +1440,7 @@ int main() {
             std::cerr << "terramechanics native lab: " << failed_groups << " integration groups failed\n";
             return 1;
         }
-        std::cout << "terramechanics native lab: 26 integration groups passed\n";
+        std::cout << "terramechanics native lab: 28 integration groups passed\n";
         return 0;
     } catch (const std::exception& error) {
         std::cerr << "terramechanics native lab failure: " << error.what() << '\n';

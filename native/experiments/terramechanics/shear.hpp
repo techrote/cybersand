@@ -138,6 +138,10 @@ struct TransferRequest {
     // Bounded cyclic berth preference. The caller may rotate this between
     // sources/steps to distribute displaced matter within the same margin.
     std::uint8_t search_start = 0;
+    // Limit net upward relocation, independently of route clearance. The
+    // default preserves the original transport law. A clearance lift may be
+    // needed to cross existing geometry, but is not a licence to stack soil.
+    std::uint8_t maximum_deposit_rise = 32;
 };
 
 struct TransferBudget {
@@ -177,7 +181,7 @@ inline bool valid_transfer_request(const TransferRequest& request) noexcept {
            (request.direction == -1 || request.direction == 1) &&
            request.margin >= 1U && request.margin <= 32U &&
            request.height >= 1U && request.height <= 32U &&
-           request.search_start < request.margin;
+           request.search_start < request.margin && request.maximum_deposit_rise <= 32;
 }
 
 // Exclusive owner, between native ticks. Store must provide:
@@ -277,7 +281,8 @@ TransferResult transfer_to_berm(Store& store, const TransferRequest& request,
             // invent a solid surface underneath it.
             break;
         }
-        if (!found_support || request.sy - ty > request.height) continue;
+        if (!found_support || request.sy - ty > request.height ||
+            request.sy - ty > request.maximum_deposit_rise) continue;
         const auto first_lift = std::max<std::int64_t>(1, request.sy - ty);
         for (auto lift = first_lift; lift <= request.height; ++lift) {
             if (route_clear(tx, ty, request.sy - lift)) {

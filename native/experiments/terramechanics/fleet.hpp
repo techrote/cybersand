@@ -123,11 +123,14 @@ struct FleetObservation {
     std::uint32_t resistance_q8=0, sinkage_q8=0, compaction_q8=0;
     bool metrics_complete=false, work_limited=false, history_limited=false;
     std::uint32_t pressure_moves=0, shear_moves=0, max_sinkage_q8=0;
-    std::uint32_t pressure_requested_cells=0;
+    std::uint32_t pressure_requested_cells=0, pressure_stale_samples=0;
 };
 struct FleetResponse {
     bool ok=false, metrics_complete=false, work_limited=false, history_limited=false;
     bool recovery_applied=false;
+    bool pressure_frame_complete=false;
+    std::uint32_t pressure_frame_examinations=0, pressure_merged_contributions=0, pressure_ambiguous_columns=0, pressure_stale_samples=0;
+    std::uint64_t pressure_supported_load_q8=0, pressure_distributed_load_q8=0;
     std::uint32_t examined_cells=0, removed_cells=0, deposited_cells=0, lost_cells=0;
     std::uint32_t recovery_protection_violations=0;
     std::size_t count=0;
@@ -139,20 +142,36 @@ struct FleetResponse {
 // fleet size. Fixed fair quotas prevent an early assembly exhausting later
 // machines' entire turn. Unused quota can be consumed later in the same turn;
 // no work or unloaded-time debt is carried to a future turn.
-[[nodiscard]] inline FleetResponse apply_fleet(TerrainLab& lab, const FleetBatch& batch,
-                                              bool tools_idle) {
+[[nodiscard]] inline FleetResponse apply_fleet_impl(TerrainLab& lab, const FleetBatch& batch,
+                                              bool tools_idle, PressureFrame* frame) {
     FleetResponse out;
     if (batch.status != FleetStatus::Ok || batch.count > kFleetContacts) return out;
     out.metrics_complete = batch.count != 0;
     auto remaining = kFleetBudget;
+    if (frame) {
+        out.pressure_frame_complete=frame->complete;
+        out.pressure_frame_examinations=frame->total_examinations;
+        out.pressure_merged_contributions=frame->merged_contributions;
+        out.pressure_ambiguous_columns=frame->ambiguous_columns;
+        out.pressure_supported_load_q8=frame->supported_load_q8;
+        out.pressure_distributed_load_q8=frame->distributed_load_q8;
+        out.examined_cells=frame->total_examinations;
+        if (!frame->complete || frame->total_examinations>remaining.examinations) {
+            out.metrics_complete=false; out.work_limited=true; return out;
+        }
+        remaining.examinations-=frame->total_examinations;
+        out.metrics_complete=out.metrics_complete && frame->ambiguous_columns==0;
+    }
     std::array<RectI64,kFleetContacts> loaded{};
     for (std::size_t i=0;i<batch.count;++i) {
         const auto& request = batch.contacts[i];
         const auto& c = request.contact;
         loaded[i] = protected_footprint(c,lab.config());
         const auto left = static_cast<std::uint32_t>(batch.count-i);
-        const StepBudget quota{remaining.examinations/left,remaining.moves/left};
-        const auto q = lab.apply(c,quota);
+        const auto prepass=frame ? frame->examinations[i] : 0U;
+        const StepBudget quota{std::min(remaining.examinations/left,
+            lab.config().examination_budget-prepass),remaining.moves/left};
+        const auto q = lab.apply(c,quota,frame,i);
         remaining.examinations -= q.examined_cells;
         remaining.moves -= q.removed_cells;
         out.examined_cells += q.examined_cells;
@@ -161,13 +180,14 @@ struct FleetResponse {
         out.lost_cells += q.lost_cells;
         out.work_limited = out.work_limited || q.work_limited;
         out.history_limited = out.history_limited || q.history_limited;
+        out.pressure_stale_samples+=q.pressure_stale_samples;
         out.metrics_complete = out.metrics_complete && q.metrics_complete &&
             q.outcome == ContactOutcome::Applied;
-        out.contacts[out.count++] = {request,q.outcome,q.supported_columns,q.examined_cells,
+        out.contacts[out.count++] = {request,q.outcome,q.supported_columns,q.examined_cells+prepass,
             q.removed_cells,q.deposited_cells,q.pressure_q8,q.support_q8,q.traction_q8,
             q.traction_capacity_q8,q.resistance_q8,q.mean_sinkage_q8,q.mean_compaction_q8,
             q.metrics_complete,q.work_limited,q.history_limited,
-            q.pressure_moves,q.shear_moves,q.max_sinkage_q8,q.pressure_requested_cells};
+            q.pressure_moves,q.shear_moves,q.max_sinkage_q8,q.pressure_requested_cells,q.pressure_stale_samples};
     }
     if (tools_idle && remaining.examinations != 0) {
         out.recovery = lab.recover_unloaded(1,64,{loaded.data(),batch.count},remaining);
@@ -195,6 +215,23 @@ struct FleetResponse {
         out.examined_cells <= kFleetBudget.examinations && out.removed_cells <= kFleetBudget.moves &&
         out.recovery_protection_violations==0 && out.recovery.move_count==out.recovery.moved_cells;
     return out;
+}
+
+// Keep default-mode scratch and prepass entirely out of the legacy hot path.
+[[nodiscard]] inline FleetResponse apply_distributed_fleet(TerrainLab& lab,
+        const FleetBatch& batch,bool tools_idle) {
+    static_assert(kFleetContacts==PressureFrame::kContacts);
+    PressureFrame frame;
+    std::array<Contact,kFleetContacts> contacts{};
+    if (batch.status!=FleetStatus::Ok || batch.count>kFleetContacts) return {};
+    for (std::size_t i=0;i<batch.count;++i) contacts[i]=batch.contacts[i].contact;
+    lab.prepare_pressure_frame({contacts.data(),batch.count},kFleetBudget,frame);
+    return apply_fleet_impl(lab,batch,tools_idle,&frame);
+}
+[[nodiscard]] inline FleetResponse apply_fleet(TerrainLab& lab, const FleetBatch& batch,
+                                              bool tools_idle) {
+    if (lab.config().distributed_pressure) return apply_distributed_fleet(lab,batch,tools_idle);
+    return apply_fleet_impl(lab,batch,tools_idle,nullptr);
 }
 
 } // namespace cybersand::terramechanics

@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <limits>
 #include <stdexcept>
+#include <tuple>
 
 namespace cybersand::terramechanics {
 namespace {
@@ -151,6 +152,8 @@ std::uint64_t config_hash(const LabConfig& c) noexcept {
     // Experimental mode is domain-separated and cannot consume legacy soil.
     if (c.consolidated_shear) hash_number(h,0x31524548534e4f43ULL);
     if (c.pressure_consolidation) hash_number(h,0x3154455345525055ULL);
+    if (c.distributed_pressure) hash_number(h,0x3154534944504d54ULL);
+    if (c.gravity_bounded_berms) hash_number(h,0x314d524542564152ULL);
     return h;
 }
 std::uint64_t native_checkpoint_binding(const World& world, const LabConfig& config) {
@@ -225,6 +228,94 @@ Response TerrainLab::apply(const Contact& c) {
     return apply(c, {config_.examination_budget, config_.move_budget});
 }
 Response TerrainLab::apply(const Contact& c, StepBudget limit) {
+    return apply(c,limit,nullptr,0);
+}
+
+bool TerrainLab::prepare_pressure_frame(std::span<const Contact> contacts, StepBudget limit,
+                                        PressureFrame& frame) {
+    frame.group_for.fill(PressureFrame::kMissing);
+    if (!ready() || contacts.size()>PressureFrame::kContacts) return false;
+    NativeStore store{world_,config_.prepared_region};
+    auto remaining=limit.examinations;
+    for (std::size_t index=0;index<contacts.size();++index) {
+        const auto& c=contacts[index];
+        if (c.left < -coordinate_limit || c.left > coordinate_limit ||
+            c.surface_y < -coordinate_limit || c.surface_y > coordinate_limit ||
+            c.width == 0 || c.width > PressureFrame::kWidth || c.out_of_plane_width == 0 ||
+            c.out_of_plane_width > 32 || std::uint32_t{c.width}*c.out_of_plane_width > 4096 ||
+            c.normal_load > 1'000'000 || c.duration_q8 > 256 ||
+            c.velocity_q8 < -16384 || c.velocity_q8 > 16384 ||
+            c.slip_q8 < -16384 || c.slip_q8 > 16384 ||
+            !inside(config_.prepared_region,c.left,c.surface_y) ||
+            !inside(config_.prepared_region,c.left+c.width-1,c.surface_y)) return false;
+        if (!c.normal_load || !c.duration_q8) continue;
+        const auto quota=std::min(config_.examination_budget,
+            remaining/static_cast<std::uint32_t>(contacts.size()-index));
+        TransferBudget budget{quota,0};
+        std::array<Surface,PressureFrame::kWidth> samples{};
+        std::size_t count=0;
+        for (std::uint32_t offset=0;offset<c.width && budget.examinations_remaining;++offset) {
+            const auto s=surface(store,config_,c.left+offset,c.surface_y,budget);
+            if (s.found) samples[count++]=s;
+        }
+        const auto used=quota-budget.examinations_remaining;
+        remaining-=used; frame.examinations[index]=used; frame.total_examinations+=used;
+        if (!budget.examinations_remaining) return false; // no partially sampled load admission
+        if (!count) continue;
+        const auto load_q8=std::uint64_t{c.normal_load}*kPressureOneQ8;
+        frame.supported_load_q8+=load_q8;
+        for (std::size_t n=0;n<count;++n) {
+            const auto& s=samples[n];
+            // Prefix differences distribute every Q8 load unit exactly, even
+            // when a station's actual supported count does not divide load.
+            const auto share=load_q8*(n+1)/count-load_q8*n/count;
+            const auto slot=index*PressureFrame::kWidth+static_cast<std::size_t>(s.x-c.left);
+            frame.entries[frame.count++]={s.x,s.y,share,c.out_of_plane_width,c.duration_q8,
+                static_cast<std::uint16_t>(slot),s.material,s.terrain,false,false};
+        }
+    }
+    const auto less=[](const PressureFrame::Entry& a,const PressureFrame::Entry& b) {
+        return std::tie(a.x,a.y,a.material,a.terrain,a.slot)<std::tie(b.x,b.y,b.material,b.terrain,b.slot);
+    };
+    std::sort(frame.entries.begin(),frame.entries.begin()+static_cast<std::ptrdiff_t>(frame.count),less);
+    for (std::size_t start=0;start<frame.count;) {
+        std::size_t end=start+1;
+        while (end<frame.count && frame.entries[end].x==frame.entries[start].x) ++end;
+        auto& root=frame.entries[start];
+        bool ambiguous=false;
+        for (auto i=start+1;i<end;++i) {
+            const auto& e=frame.entries[i];
+            ambiguous=ambiguous || e.y!=root.y || e.material!=root.material ||
+                e.terrain!=root.terrain || e.duration!=root.duration;
+        }
+        if (ambiguous) {
+            ++frame.ambiguous_columns;
+            for (auto i=start;i<end;++i) {
+                auto& e=frame.entries[i]; e.ambiguous=true;
+                frame.group_for[e.slot]=static_cast<std::uint16_t>(i);
+                frame.distributed_load_q8+=e.load_q8;
+            }
+        } else {
+            frame.group_for[root.slot]=static_cast<std::uint16_t>(start);
+            for (auto i=start+1;i<end;++i) {
+                const auto& e=frame.entries[i]; root.load_q8+=e.load_q8;
+                // No out-of-plane offset exists in this side-profile wire;
+                // conservatively use the widest actual footprint, not summed
+                // overlapping area or invented lateral support.
+                root.width=std::max(root.width,e.width);
+                frame.group_for[e.slot]=static_cast<std::uint16_t>(start);
+                ++frame.merged_contributions;
+            }
+            frame.distributed_load_q8+=root.load_q8;
+        }
+        start=end;
+    }
+    frame.complete=frame.supported_load_q8==frame.distributed_load_q8;
+    return frame.complete;
+}
+
+Response TerrainLab::apply(const Contact& c, StepBudget limit, PressureFrame* frame,
+                           std::size_t frame_contact) {
     Response result;
     const auto examination_limit = std::min(config_.examination_budget, limit.examinations);
     const auto move_limit = std::min<std::uint32_t>(config_.move_budget, limit.moves);
@@ -295,8 +386,31 @@ Response TerrainLab::apply(const Contact& c, StepBudget limit) {
             : std::uint16_t{256};
         const auto depth = static_cast<std::uint32_t>(std::clamp<std::int64_t>(
             s.y - h->soil.reference_y, 0, 32)) * 256U;
-        const PressureInput pressure_input{c.normal_load, area, depth, h->soil.compaction_q8,
+        PressureInput pressure_input{c.normal_load, area, depth, h->soil.compaction_q8,
             c.duration_q8, h->soil.compaction_residual};
+        bool advance_pressure=true;
+        if (frame) {
+            auto* shared=frame->lookup(frame_contact,static_cast<std::size_t>(s.x-c.left));
+            if (!shared) {
+                advance_pressure=false; ++result.pressure_stale_samples;
+                result.metrics_complete=false;
+            } else if (shared->ambiguous) {
+                // Existing x-keyed history cannot distinguish layered surfaces.
+                // Preserve the established per-contact law, flag the limitation.
+                result.metrics_complete=false;
+            } else {
+                const auto intensity=(shared->load_q8+shared->width-1U)/shared->width;
+                pressure_input.aggregate_pressure_q8=static_cast<std::uint32_t>(
+                    std::min<std::uint64_t>(intensity,std::numeric_limits<std::uint32_t>::max()));
+                advance_pressure=!shared->claimed;
+                if (advance_pressure && (shared->y!=s.y || shared->material!=s.material || shared->terrain!=s.terrain)) {
+                    advance_pressure=false; ++result.pressure_stale_samples;
+                    result.metrics_complete=false;
+                }
+                shared->claimed=true;
+            }
+            if (!advance_pressure) pressure_input.duration_q8=0;
+        }
         const auto law = pressure_law(p, s.terrain);
         const auto pr = config_.pressure_consolidation
             ? evaluate_consolidating_pressure(law, pressure_input)
@@ -304,14 +418,18 @@ Response TerrainLab::apply(const Contact& c, StepBudget limit) {
         if (!pr.valid) { sample.blocked = true; continue; }
         result.constitutive_clamped = result.constitutive_clamped || pr.clamped;
         result.depth_limited = result.depth_limited || pr.sinkage_limited;
-        h->soil.compaction_q8 = pr.compaction_next_q8;
-        h->soil.compaction_residual = pr.compaction_residual;
+        if (advance_pressure) {
+            h->soil.compaction_q8 = pr.compaction_next_q8;
+            h->soil.compaction_residual = pr.compaction_residual;
+        }
         sum_pressure += pr.pressure_q8; sum_support += pr.support_q8;
-        const auto remaining = pr.target_sinkage_q8 > depth ? pr.target_sinkage_q8 - depth : 0U;
-        const auto credit = std::min<std::uint32_t>(remaining,
-            pr.additional_sinkage_q8 + h->pressure_residual_q8);
-        sample.pressure_requests = credit / 256U;
-        h->pressure_residual_q8 = static_cast<std::uint16_t>(credit % 256U);
+        if (advance_pressure) {
+            const auto remaining = pr.target_sinkage_q8 > depth ? pr.target_sinkage_q8 - depth : 0U;
+            const auto credit = std::min<std::uint32_t>(remaining,
+                pr.additional_sinkage_q8 + h->pressure_residual_q8);
+            sample.pressure_requests = credit / 256U;
+            h->pressure_residual_q8 = static_cast<std::uint16_t>(credit % 256U);
+        }
         auto sh = evaluate_shear({c.normal_load, area, c.slip_q8, c.velocity_q8,
                                  c.duration_q8, static_cast<std::uint16_t>(move_limit), erosion_scale}, shear_law(p), h->shear);
         if (!sh.valid) { sample.blocked = true; continue; }
@@ -362,6 +480,12 @@ Response TerrainLab::apply(const Contact& c, StepBudget limit) {
                                     config_.berm_margin, config_.lift_height};
             request.search_start = static_cast<std::uint8_t>((sequence_ +
                 static_cast<std::uint64_t>(s.surface.x - c.left) + layer * 3U) % config_.berm_margin);
+            // Keep the same route, occupancy, movement and examination bounds.
+            // Use the existing material repose scale as an admissible local
+            // uplift of displaced matter, not a new propulsion/work source.
+            // Search other legal berths rather than stacking a hard spike.
+            if (config_.gravity_bounded_berms)
+                request.maximum_deposit_rise=soil_profile(s.surface.terrain).repose_drop;
             const auto moved = transfer_to_berm(store, request, budget);
             if (moved.outcome != TransferOutcome::Moved) {
                 s.blocked = true; ++result.refused_moves;

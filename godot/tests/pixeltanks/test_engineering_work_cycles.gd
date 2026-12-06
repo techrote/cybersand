@@ -49,6 +49,8 @@ func _fresh(id: String, wet: bool=false)->Node:
 	var settings: Dictionary={"vehicle":id,"architecture":"raycast_virtual","environment":"open_sandbox","extent":EXTENT,"workers":2}
 	if OS.get_environment("CYBERSAND_ENGINEERING_CONSOLIDATED")=="1": settings["consolidated_shear"]=true
 	if OS.get_environment("CYBERSAND_ENGINEERING_PRESSURE")=="1": settings["pressure_consolidation"]=true
+	if OS.get_environment("CYBERSAND_ENGINEERING_BERMS")=="1": settings["gravity_bounded_berms"]=true
+	if OS.get_environment("CYBERSAND_ENGINEERING_DISTRIBUTED")=="1": settings["distributed_pressure"]=true
 	check(runtime.configure(settings),id+" actual runtime admission")
 	if not runtime.active():return runtime
 	check(runtime.world.diagnostic_fill_rect(Vector2i.ZERO,EXTENT,0),"constructor clears default site")

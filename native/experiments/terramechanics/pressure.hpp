@@ -37,6 +37,9 @@ struct PressureInput {
     std::uint32_t compaction_q8 = 0;
     std::uint32_t duration_q8 = kPressureOneQ8;
     std::uint16_t compaction_residual = 0;
+    // Native fleet snapshot may supply an aggregated, already projected intensity.
+    // Zero retains the original load/area calculation. No external wire override.
+    std::uint32_t aggregate_pressure_q8 = 0;
 };
 
 struct PressureResponse {
@@ -97,8 +100,9 @@ struct PressureResponse {
     // Absent contact never becomes one fictitious supported cell.
     if (area == 0 || load == 0) return result;
 
-    const std::uint64_t raw_pressure =
-        (std::uint64_t{load} * kPressureOneQ8 + area - 1U) / area;
+    const std::uint64_t raw_pressure = input.aggregate_pressure_q8 != 0
+        ? input.aggregate_pressure_q8
+        : (std::uint64_t{load} * kPressureOneQ8 + area - 1U) / area;
     if (raw_pressure > kMaximumPressureQ8) result.clamped = true;
     result.pressure_q8 = static_cast<std::uint32_t>(
         std::min(raw_pressure, std::uint64_t{kMaximumPressureQ8}));
