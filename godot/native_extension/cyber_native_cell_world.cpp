@@ -4,6 +4,7 @@
 #include "cybersand/hard_surface_rectangles.hpp"
 
 #include "cybersand/material_rules.hpp"
+#include "cybersand/behaviour_evaluation_profiles.hpp"
 #include "cybersand/default_demo_recipe.hpp"
 
 #include <godot_cpp/core/class_db.hpp>
@@ -72,6 +73,29 @@ CyberNativeCellWorld::CyberNativeCellWorld(bool gameplay_water) {
 
 Ref<CyberNativeCellWorld> CyberNativeCellWorld::create_gameplay_world() {
     return Ref<CyberNativeCellWorld>(memnew(CyberNativeCellWorld(true)));
+}
+
+CyberNativeCellWorld::CyberNativeCellWorld(bool gameplay_water, bool wetting,
+    std::uint8_t mechanisms, bool profiles) {
+    create_world();
+    if (has_failed()) return;
+    const auto rows = cybersand::behaviour_evaluation_profiles();
+    if (!world_->set_sand_wetting_enabled(wetting) ||
+        !world_->set_absorption_mechanisms(mechanisms) ||
+        !world_->set_behaviour_profiles(profiles ? rows.data() : nullptr, profiles ? rows.size() : 0U)) {
+        record_native_failure("experimental material startup", "native configuration refused before demo construction");
+        return;
+    }
+    if (!reset_demo_world(gameplay_water))
+        record_native_failure("experimental material startup", "native demo construction refused");
+}
+
+Ref<CyberNativeCellWorld> CyberNativeCellWorld::create_material_primitives_world(
+    bool gameplay_water, bool wetting, int mechanisms, bool profiles) {
+    if (mechanisms < 0 || mechanisms > 15) return {};
+    Ref<CyberNativeCellWorld> candidate(memnew(CyberNativeCellWorld(
+        gameplay_water, wetting, static_cast<std::uint8_t>(mechanisms), profiles)));
+    return candidate->has_failed() ? Ref<CyberNativeCellWorld>{} : candidate;
 }
 
 CyberNativeCellWorld::~CyberNativeCellWorld() = default;
@@ -191,6 +215,9 @@ void CyberNativeCellWorld::_bind_methods() {
                                 &CyberNativeCellWorld::precise_delay_usec);
     ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("create_gameplay_world"),
                                 &CyberNativeCellWorld::create_gameplay_world);
+    ClassDB::bind_static_method("CyberNativeCellWorld",
+        D_METHOD("create_material_primitives_world", "gameplay_water", "wetting", "mechanisms", "profiles"),
+        &CyberNativeCellWorld::create_material_primitives_world);
     ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("gameplay_water_options"),
                                 &CyberNativeCellWorld::gameplay_water_options);
     ClassDB::bind_method(D_METHOD("reset_demo_world", "gameplay_water"),
@@ -276,6 +303,20 @@ void CyberNativeCellWorld::_bind_methods() {
                          &CyberNativeCellWorld::get_cadence_lod_enabled);
     ClassDB::bind_method(D_METHOD("set_liquid_surface_adhesion_enabled", "enabled"),
                          &CyberNativeCellWorld::set_liquid_surface_adhesion_enabled);
+    ClassDB::bind_method(D_METHOD("set_sand_wetting_enabled", "enabled"),
+                         &CyberNativeCellWorld::set_sand_wetting_enabled);
+    ClassDB::bind_method(D_METHOD("get_sand_wetting_enabled"),
+                         &CyberNativeCellWorld::get_sand_wetting_enabled);
+    ClassDB::bind_method(D_METHOD("set_absorption_mechanisms", "mechanisms"),
+                         &CyberNativeCellWorld::set_absorption_mechanisms);
+    ClassDB::bind_method(D_METHOD("get_absorption_mechanisms"),
+                         &CyberNativeCellWorld::get_absorption_mechanisms);
+    ClassDB::bind_method(D_METHOD("set_behaviour_primitives_enabled", "enabled"),
+                         &CyberNativeCellWorld::set_behaviour_primitives_enabled);
+    ClassDB::bind_method(D_METHOD("get_behaviour_primitives_enabled"),
+                         &CyberNativeCellWorld::get_behaviour_primitives_enabled);
+    ClassDB::bind_method(D_METHOD("get_material_primitives_configuration"),
+                         &CyberNativeCellWorld::get_material_primitives_configuration);
     ClassDB::bind_method(D_METHOD("get_liquid_surface_adhesion_enabled"),
                          &CyberNativeCellWorld::get_liquid_surface_adhesion_enabled);
 
@@ -2247,6 +2288,52 @@ bool CyberNativeCellWorld::get_cadence_lod_enabled() const {
     return cadence_lod_enabled_;
 }
 
+bool CyberNativeCellWorld::set_sand_wetting_enabled(bool enabled) {
+    if (has_failed() || mechanical_mutation_fenced() || !world_->set_sand_wetting_enabled(enabled)) return false;
+    ++revision_; render_snapshot_full_refresh_required_ = true;
+    return true;
+}
+
+bool CyberNativeCellWorld::get_sand_wetting_enabled() const {
+    return world_ != nullptr && world_->sand_wetting_enabled();
+}
+
+bool CyberNativeCellWorld::set_absorption_mechanisms(int mechanisms) {
+    if (has_failed() || mechanical_mutation_fenced() || mechanisms < 0 || mechanisms > 15 ||
+        !world_->set_absorption_mechanisms(static_cast<std::uint8_t>(mechanisms))) return false;
+    ++revision_; render_snapshot_full_refresh_required_ = true;
+    return true;
+}
+
+int CyberNativeCellWorld::get_absorption_mechanisms() const {
+    return world_ == nullptr ? 0 : world_->absorption_mechanisms();
+}
+
+bool CyberNativeCellWorld::set_behaviour_primitives_enabled(bool enabled) {
+    if (has_failed() || mechanical_mutation_fenced()) return false;
+    const auto rows = cybersand::behaviour_evaluation_profiles();
+    if (!world_->set_behaviour_profiles(enabled ? rows.data() : nullptr, enabled ? rows.size() : 0U)) return false;
+    ++revision_; render_snapshot_full_refresh_required_ = true;
+    return true;
+}
+
+bool CyberNativeCellWorld::get_behaviour_primitives_enabled() const {
+    return world_ != nullptr && world_->behaviour_profile_count() != 0U;
+}
+
+Dictionary CyberNativeCellWorld::get_material_primitives_configuration() const {
+    Dictionary result;
+    result["ok"] = !has_failed();
+    result["sand_wetting_enabled"] = get_sand_wetting_enabled();
+    result["absorption_mechanisms"] = get_absorption_mechanisms();
+    result["absorption_state_owned"] = world_ != nullptr && world_->config().absorption_state_owned;
+    result["behaviour_primitives_enabled"] = get_behaviour_primitives_enabled();
+    result["profile_count"] = world_ == nullptr ? 0 : static_cast<std::int64_t>(world_->behaviour_profile_count());
+    result["physical_continuation_supported"] = world_ != nullptr && world_->physical_state_format_version() != 0U;
+    result["profile_set"] = get_behaviour_primitives_enabled() ? "portfolio-evaluation-v1" : "none";
+    return result;
+}
+
 void CyberNativeCellWorld::set_liquid_surface_adhesion_enabled(bool enabled) try {
     if (has_failed()) return;
     liquid_surface_adhesion_enabled_ = enabled;
@@ -2377,6 +2464,12 @@ bool CyberNativeCellWorld::diagnostic_reset(const Dictionary& options) {
         const auto density = gain("density_limit", 1.6);
         if (density < 0.05 || cap <= 0) return false;
         cybersand::WorldConfig config;
+        if (world_ != nullptr) {
+            config.sand_wetting_enabled = world_->config().sand_wetting_enabled;
+            config.absorption_state_owned = world_->config().absorption_state_owned;
+            config.absorption_mechanisms = world_->config().absorption_mechanisms;
+            config.behaviour_profiles = world_->config().behaviour_profiles;
+        }
         config.pubpres_task_completion_barrier = pubpres_task_completion_barrier_;
         const auto extent_value = options.get("extent", Vector2i{kWorldWidth, kWorldHeight});
         if (extent_value.get_type() != Variant::VECTOR2I)

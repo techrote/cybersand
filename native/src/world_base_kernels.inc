@@ -4,6 +4,7 @@
             return false;
 
         case RuleKernel::Sand:
+            update_absorption();
             return fall_as_powder();
 
         case RuleKernel::Water:
@@ -123,7 +124,8 @@
         }
 
         case RuleKernel::Gunpowder:
-            if (lifecycle_due && find_neighbour([](Material candidate, auto, auto) {
+            update_absorption();
+            if (lifecycle_due && !absorption_quenched(material, x, y) && find_neighbour([](Material candidate, auto, auto) {
                     return is_hot(candidate);
                 })) {
                 return write_kernel_cell(x, y, Material::Fire, 64, 0, effects);
@@ -355,14 +357,15 @@
             return try_move(material, x, y, x, y + 1, true, effects);
 
         case RuleKernel::Dust:
-            if (contact_chemistry_due && find_neighbour([](Material candidate, auto, auto) {
+            update_absorption();
+            if (contact_chemistry_due && !absorption_quenched(material, x, y) &&
+                find_neighbour([](Material candidate, auto, auto) {
                     return is_hot(candidate);
                 })) {
                 return write_kernel_cell(x, y, Material::Fire, 40, 0, effects);
             }
-            if (try_move(material, x, y, x, y + 1, true, effects)) return true;
-            if (try_move(material, x, y, x + direction, y + 1, true, effects)) return true;
-            return try_move(material, x, y, x - direction, y + 1, true, effects);
+            // Same moves as before (fall_as_powder adds only absorption effects).
+            return fall_as_powder();
 
         case RuleKernel::Oil: {
             auto burn = state_b(x, y);

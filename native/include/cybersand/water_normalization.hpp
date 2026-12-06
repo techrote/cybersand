@@ -256,7 +256,8 @@ public:
     const std::optional<Receipt>& normalization_receipt() const noexcept { return receipt_; }
     static std::variant<PreparedSetup, Refusal> prepare(
         const FinalSetupInput& input, WaterQuantityRegime regime, NormalizationOptIn opt_in,
-        PreparationLimits limits = {}) {
+        PreparationLimits limits = {},
+        const std::array<bool, 256>* wide_state_materials = nullptr) {
         const auto refuse = [](RefusalCode code, std::string detail,
                                std::optional<std::uint16_t> material = std::nullopt) {
             return std::variant<PreparedSetup, Refusal>{Refusal{code, material, std::move(detail)}};
@@ -314,7 +315,8 @@ public:
             // Botanical state_a already carries finite low-byte resource and
             // high-byte development. Retained preparation preserves both;
             // other non-Water materials keep their existing byte contract.
-            } else if (cell.state_a > 255U && !megaflora::is_flora(cell.material)) {
+            } else if (cell.state_a > 255U && !megaflora::is_flora(cell.material) &&
+                       (wide_state_materials == nullptr || !(*wide_state_materials)[material])) {
                 return refuse(RefusalCode::MalformedPolicy, "final setup non-Water state_a exceeds byte domain", material);
             }
         }

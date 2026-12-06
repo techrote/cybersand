@@ -41,6 +41,8 @@ public:
     static constexpr std::int32_t kResultStride = 9;
     explicit CyberNativeCellWorld(bool gameplay_water = false);
     [[nodiscard]] static Ref<CyberNativeCellWorld> create_gameplay_world();
+    [[nodiscard]] static Ref<CyberNativeCellWorld> create_material_primitives_world(
+        bool gameplay_water, bool wetting, int mechanisms, bool profiles);
     ~CyberNativeCellWorld() override;
 
     [[nodiscard]] static std::int64_t auto_worker_threads(std::int64_t logical_threads);
@@ -130,6 +132,15 @@ public:
     void set_cadence_lod_enabled(bool enabled);
     [[nodiscard]] bool get_cadence_lod_enabled() const;
     void set_liquid_surface_adhesion_enabled(bool enabled);
+    // Native-owned opt-in settings; WorldConfig preserves replacement custody.
+    bool set_sand_wetting_enabled(bool enabled);
+    [[nodiscard]] bool get_sand_wetting_enabled() const;
+    // Optional absorption mechanisms; invalid masks refuse without changing state.
+    bool set_absorption_mechanisms(int mechanisms);
+    [[nodiscard]] int get_absorption_mechanisms() const;
+    bool set_behaviour_primitives_enabled(bool enabled);
+    [[nodiscard]] bool get_behaviour_primitives_enabled() const;
+    [[nodiscard]] Dictionary get_material_primitives_configuration() const;
     [[nodiscard]] bool get_liquid_surface_adhesion_enabled() const;
 
     [[nodiscard]] std::int64_t get_revision() const;
@@ -221,6 +232,7 @@ protected:
     static void _bind_methods();
 
 private:
+    CyberNativeCellWorld(bool gameplay_water, bool wetting, std::uint8_t mechanisms, bool profiles);
     // The demo adapter exchanges owned byte arrays, never native pointers.
     // Both adapters must be called by the same exclusive tick-boundary owner.
     friend class CyberDemoBridge;
