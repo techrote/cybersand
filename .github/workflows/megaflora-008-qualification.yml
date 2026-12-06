@@ -1096,44 +1096,6 @@ jobs:
         path: evidence/documentation/
         if-no-files-found: error
         retention-days: 90
-  selected-baseline-timing:
-    name: Selected-baseline ABBA ${{ matrix.case }} w${{ matrix.workers }}
-    runs-on: ubuntu-24.04
-    timeout-minutes: 120
-    strategy:
-      max-parallel: 8
-      fail-fast: false
-      matrix:
-        case:
-        - botanical-forest-512x512
-        - botanical-forest-1024x1024
-        - botanical-forest-2048x1024
-        - botanical-forest-4096x1024
-        - botanical-forest-8192x1024
-        - botanical-fungal-512x512
-        - botanical-fungal-1024x1024
-        - botanical-fungal-8192x1024
-        - botanical-rested-cut-recovery-2048x1024
-        workers:
-        - 1
-        - 4
-    steps:
-    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      with:
-        ref: ${{ github.sha }}
-        fetch-depth: 0
-        persist-credentials: false
-    - name: Original uninstrumented comparison
-      run: python3 tools/megaflora_performance/timing.py --control-ref "$CONTROL" --candidate-ref "$GITHUB_SHA" --compiler
-        g++-13 --case '${{ matrix.case }}' --workers '${{ matrix.workers }}' --blocks 1 --output evidence/matched
-    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-      if: always()
-      with:
-        name: megaflora-008-selected-${{ matrix.case }}-w${{ matrix.workers }}-${{ github.sha }}-${{ github.run_attempt }}
-        path: evidence/
-        if-no-files-found: error
-        retention-days: 90
-    needs: registration
   science-linux:
     runs-on: ubuntu-24.04
     timeout-minutes: 300
