@@ -134,6 +134,58 @@ package precedes the additional 008 post-reopen witness described above; neither
 its producer success nor the older graphical source results qualifies that new
 apparatus before actual execution.
 
+## Complete authored landscape retention
+
+The immutable payload contains all original authored providers and tests. The
+final owner Qualification additionally executes the source-bound
+`test_megaflora_starts.gd` (ten original recipes) and
+`test_megaflora002_starts.gd` (thirteen subsequent original recipes), followed by
+`test_living_landscapes_006.gd` (eight Living Landscapes). All three independent
+process exit codes gate acceptance. The thirteen-start consumer uses the actual
+native policy, verifies wide-canvas authored Save/reopen, and keeps the 32,768
+rectangle budget. Recipe-domain preservation of all 31 starts is recorded
+separately from the eight displayed application witnesses. It does not claim
+fresh graphical execution of the original 23 starts.
+
+## Retargeting a subsequently qualified native source
+
+The portable producer can consume a newly qualified source without rebuilding it.
+Change `SOURCE` to the full frozen source commit, select its completed Windows
+candidate build artifact, and select its completed MSVC science artifact. The
+candidate manifest must bind the same source commit/tree and complete native and
+application input maps. Keep the science artifact's original `science/` layout,
+including `report.json`, `summary.json`, successor binaries and the original
+historical-control bundle. Set `SCIENCE_APPARATUS` to the exact apparatus commit
+recorded by those science reports; it may differ from the packaging apparatus
+commit. Both science reports must name the new source and that science apparatus.
+Original historical refusals remain required in the report. The final package
+apparatus is versioned separately and supplies its own 008 graphical overlay and
+witness-helper hashes. A prior source's native DLL or scientific report cannot
+qualify a later native implementation merely because packaging succeeds.
+
+The input artifact run IDs and artifact IDs must come from completed producer
+outputs. Source-dependent graphical/native admission still requires renewed
+evidence for the selected implementation, and the resulting portable archive
+must pass its independent fresh extraction consumer.
+
+## Shipped Windows launcher failure and repair
+
+[Run 47623368653](https://github.com/techrote/cybersand/actions/runs/47623368653)
+passed its producer but the fresh consumer stopped before native or graphical
+execution. Its actual shipped `Verify Package.cmd` invokes Windows PowerShell;
+that child process could not resolve `Get-FileHash`. The complete failure log is
+retained in artifact `15975749237`, SHA-256
+`6cb36c9081c116c35a1b7ed15f67550aaed92c3e2cd955fe87bf30ec0598aee4`.
+This is an actual launcher compatibility failure, not a successful consumer.
+
+The owner verifier now computes the same complete payload SHA-256 inventory with
+streaming .NET cryptography, avoiding a dependency on the caller's PowerShell
+module search path. The producer also executes the actual shipped command file
+with Windows PowerShell before publication and rechecks immutable payload bytes.
+The independent consumer retains the same fresh-extraction launcher check.
+Neither correction changes the frozen native/application source or its dependency
+identities. Hosted execution must establish the repaired launcher result.
+
 Run the focused checks with:
 
 ```sh

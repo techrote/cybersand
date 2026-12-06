@@ -7,13 +7,26 @@ $ErrorActionPreference='Stop'
 $package=$PSScriptRoot
 $m=Get-Content -LiteralPath (Join-Path $package 'candidate-manifest.json') -Raw | ConvertFrom-Json
 if ($m.source_commit -cne $ExpectedSource -or $m.disposition -cne 'Draft/HOLD') {throw 'Source or disposition mismatch'}
+function Get-PayloadSHA256([string]$Path) {
+ # The shipped launcher uses Windows PowerShell. A caller may supply a
+ # PowerShell Core module path where Get-FileHash cannot be auto-loaded.
+ # SHA-256 remains a streaming framework operation, independent of modules.
+ $stream=[System.IO.File]::OpenRead($Path)
+ $algorithm=[System.Security.Cryptography.SHA256]::Create()
+ try {
+  return [System.BitConverter]::ToString($algorithm.ComputeHash($stream)).Replace('-','').ToLowerInvariant()
+ } finally {
+  $algorithm.Dispose()
+  $stream.Dispose()
+ }
+}
 function Verify-Package {
  $expected=@($m.files_sha256.PSObject.Properties.Name)
  $actual=@(Get-ChildItem -LiteralPath $package -Recurse -File | ForEach-Object {$_.FullName.Substring($package.Length+1).Replace('\','/')} | Where-Object {$_ -cne 'candidate-manifest.json'})
  if ($actual.Count -ne $expected.Count -or @(Compare-Object $expected $actual -CaseSensitive).Count -ne 0) {throw 'Inventory differs'}
  foreach ($p in $m.files_sha256.PSObject.Properties) {
   $f=Join-Path $package $p.Name
-  if ((Get-FileHash -LiteralPath $f -Algorithm SHA256).Hash.ToLowerInvariant() -cne $p.Value) {throw "Payload changed: $($p.Name)"}
+  if ((Get-PayloadSHA256 $f) -cne $p.Value) {throw "Payload changed: $($p.Name)"}
  }
 }
 Verify-Package
@@ -66,8 +79,21 @@ if ($Mode -eq 'Open') {
 }
 New-Item -ItemType Directory -Force $Evidence | Out-Null
 $results=[ordered]@{}
+# Retain the original ten and thirteen authored starts as explicit source-
+# matched recipe consumers. These short checks are separate from the eight
+# displayed Living Landscapes; their exit codes cannot imply graphical renewal.
+& $engine --headless --audio-driver Dummy --path $project --script res://tests/test_megaflora_starts.gd *> (Join-Path $Evidence 'recipes-original-10.log')
+$results.recipes_original_10=$LASTEXITCODE
+& $engine --headless --audio-driver Dummy --path $project --script res://tests/test_megaflora002_starts.gd *> (Join-Path $Evidence 'recipes-original-13.log')
+$results.recipes_original_13=$LASTEXITCODE
 & $engine --headless --audio-driver Dummy --path $project --script res://tests/test_living_landscapes_006.gd *> (Join-Path $Evidence 'recipes.log')
 $results.recipes=$LASTEXITCODE
+$results.authored_recipe_population=[ordered]@{
+ original_001=10
+ original_002=13
+ living_landscapes_006=8
+ scope='31 authored recipe consumers; displayed native evolution is the separate eight-landscape application result'
+}
 # 007 inherits the complete 006 application witness for all eight starts, then
 # adds live cut/undo and authored save/reopen. The historical 006 hosted
 # deadline failure remains retained evidence; do not execute the whole campaign
@@ -126,4 +152,4 @@ $results | ConvertTo-Json | Set-Content (Join-Path $Evidence 'execution.json')
 Verify-Package
 # Historical annotations retain their failures without becoming executable
 # exit codes. Only the actual current process/reduction results gate this run.
-if ($results.recipes -ne 0 -or $results["app_$test"] -ne 0 -or $results.original_deadlines -ne 0) {throw 'One or more independent graphical/recipe gates failed'}
+if ($results.recipes_original_10 -ne 0 -or $results.recipes_original_13 -ne 0 -or $results.recipes -ne 0 -or $results["app_$test"] -ne 0 -or $results.original_deadlines -ne 0) {throw 'One or more independent graphical/recipe gates failed'}

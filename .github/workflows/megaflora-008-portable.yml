@@ -127,6 +127,14 @@ jobs:
           if ($LASTEXITCODE -ne 0) {throw 'Package construction failed'}
           $id = Get-Content delivery/CyberSand-Living-Landscapes-008-Windows.identity.json -Raw | ConvertFrom-Json
           "archive_sha=$($id.archive_sha256)" | Out-File -Append $env:GITHUB_OUTPUT
+      - name: Exercise shipped Windows PowerShell launcher before publication
+        shell: pwsh
+        run: |
+          $payload=Join-Path $env:RUNNER_TEMP 'Living Landscapes 008'
+          & cmd.exe /d /c ('call "'+(Join-Path $payload 'Verify Package.cmd')+'" < NUL') *> delivery/shipped-launcher-check.log
+          if ($LASTEXITCODE -ne 0) {throw 'Produced Windows launcher failed'}
+          python apparatus/.github/qualification/megaflora_007_package.py verify --output $payload --source $env:SOURCE
+          if ($LASTEXITCODE -ne 0) {throw 'Producer launcher changed immutable payload'}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: megaflora-008-portable-${{ github.sha }}-${{ github.run_attempt }}
