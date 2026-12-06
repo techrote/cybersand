@@ -1,6 +1,6 @@
 {
   "schema": "cybersand.megaflora008.presentation-registration.v1",
-  "request_nonce": "MEGAFLORA-008-PRESENTATION-ABBA-002",
+  "request_nonce": "MEGAFLORA-008-PRESENTATION-ABBA-003",
   "source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
   "native_runtime_sha256": "f9e8bb36ef31be87a480fac106c476750591cda94fffa3ed91578c7ecf42032d",
   "runtime_run": 47628568126,
@@ -75,5 +75,14 @@
     "reason": "Use already qualified sealed payload instead of repeating engine/dependency acquisition. Split bounded source and archive verification steps for concrete failure attribution.",
     "underlying_stall_cause_proven": false,
     "measured_population_or_deadline_changed": false
+  },
+  "apparatus_failure_preserved": {
+    "run": 47636906453,
+    "jobs": [
+      146042102353,
+      146042102628
+    ],
+    "failure": "KeyError SystemRoot after successful complete source and payload verification, before any displayed experiment",
+    "correction": "Normalize Windows case-insensitive environment names when copying to an ordinary Python dict; original source, inputs, experiments and deadlines unchanged"
   }
 }

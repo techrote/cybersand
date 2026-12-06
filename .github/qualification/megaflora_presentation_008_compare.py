@@ -92,8 +92,12 @@ def review_pixels(log, folder):
 
 
 def clean_environment(profile, flag):
-    env = {k: v for k, v in os.environ.items() if not k.startswith(('CYBERSAND_', 'MEGAFLORA_'))}
-    system = Path(env['SystemRoot'])
+    # Windows environment names are case-insensitive; os.environ exposes them
+    # uppercase, while a plain copied dict no longer performs that lookup.
+    env = {k.upper(): v for k, v in os.environ.items()
+           if not k.upper().startswith(('CYBERSAND_', 'MEGAFLORA_'))}
+    require(bool(env.get('SYSTEMROOT')), 'actual Windows system directory missing')
+    system = Path(env['SYSTEMROOT'])
     env['PATH'] = os.pathsep.join(map(str, (system / 'System32', system,
         system / 'System32/Wbem', system / 'System32/WindowsPowerShell/v1.0')))
     env.update(APPDATA=str(profile), LOCALAPPDATA=str(profile),

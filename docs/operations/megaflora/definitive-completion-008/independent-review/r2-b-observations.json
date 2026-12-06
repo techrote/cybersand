@@ -21,9 +21,32 @@
   },
   {
     "id": "native-materials",
-    "status": "incomplete",
-    "reason": "Exact R2 integrated native/material source job 146015996100 is still executing. Its complete source, original native suites, mutation and sanitizer receipts must finish and be independently reduced; no historical or separately scoped MSVC pass is substituted.",
-    "evidence": []
+    "status": "passed",
+    "reason": "Actual final-source integrated Linux job completed successfully. Independent raw reduction authenticates all 1094 Python guard tests across twenty suites, 192 core tests, both six-test Renaissance native/sanitizer suites, nineteen botanical units plus verified-neighbor execution, all 47 botanical build/link/run receipts, 33179 mutation checks, original census/work-profile/epoch/residency sanitizer controls, 235 native captures and seven full native liquid-receipt pairs. Eight altered-archive controls refuse at their intended boundaries. Unit executable custody remains the original producer-receipt scope; actual mutation and exact-matrix binary bytes are independently rehashed in their respective rows.",
+    "evidence": [
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/source008-r2-independent-review.json",
+        "sha256": "813b22921118a92f7c46ac37f0b2d2bca0e354e590af0c6acc534c0cc9e639f4"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/source008-r2-reader-negative-controls.json",
+        "sha256": "09fd2824e000f981572a34d271bab29c44e942fafc30e5de1a6993e816b3380e"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/source008-r2-producer-metadata.json",
+        "sha256": "2148f9657934a289e1889da3ab9056c9659540808780e2db3cc6842050cfc7fc"
+      },
+      {
+        "artifact_id": 15981717187,
+        "run_id": 47628568126,
+        "run_attempt": 1,
+        "job_id": 146015996100,
+        "sha256": "5e3e6ed702b7a196753ca0b67b4390d48069cf15fd347e4893693fff8a1bbd20",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15981717187"
+      }
+    ],
+    "executed_source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+    "independent_complete_input_review": true
   },
   {
     "id": "material-retention",
@@ -94,8 +117,8 @@
   },
   {
     "id": "native-exactness",
-    "status": "incomplete",
-    "reason": "Fresh full Linux literal/sanitizer evidence independently passes: 80 normal plus 32 ASan/UBSan native processes, with all original retained snapshots/source/worker comparisons. The conservative full requirement mapping also awaits the independently reduced integrated source job; exact-artifact byte review is separately passed.",
+    "status": "passed",
+    "reason": "Complete fresh R2 normal and ASan/UBSan literal matrices pass, with 80 normal and 32 sanitized native processes, all source/worker dense and CYPS byte comparisons, actual compiler inputs/executables/logs, and the now independently reduced complete integrated source/native suite. Both original evidence routes in the conservative requirement mapping are complete.",
     "evidence": [
       {
         "path": "docs/operations/megaflora/definitive-completion-008/independent-review/exact-linux008-r2-full-review.json",
@@ -111,8 +134,30 @@
         "run_attempt": 1,
         "sha256": "ce2a2f1f6b1f5fc12b3a37cda8a7cdf9f4eb58e07a3ab61bec69043938da85e0",
         "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15978724046"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/source008-r2-independent-review.json",
+        "sha256": "813b22921118a92f7c46ac37f0b2d2bca0e354e590af0c6acc534c0cc9e639f4"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/source008-r2-reader-negative-controls.json",
+        "sha256": "09fd2824e000f981572a34d271bab29c44e942fafc30e5de1a6993e816b3380e"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/source008-r2-producer-metadata.json",
+        "sha256": "2148f9657934a289e1889da3ab9056c9659540808780e2db3cc6842050cfc7fc"
+      },
+      {
+        "artifact_id": 15981717187,
+        "run_id": 47628568126,
+        "run_attempt": 1,
+        "job_id": 146015996100,
+        "sha256": "5e3e6ed702b7a196753ca0b67b4390d48069cf15fd347e4893693fff8a1bbd20",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15981717187"
       }
-    ]
+    ],
+    "executed_source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+    "independent_complete_input_review": true
   },
   {
     "id": "windows-msvc",

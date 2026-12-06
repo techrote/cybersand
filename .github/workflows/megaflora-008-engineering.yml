@@ -31,9 +31,13 @@ jobs:
     - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       with:
         persist-credentials: false
-        sparse-checkout: .github/qualification
+        sparse-checkout: '.github/qualification
+
+          tools'
     - name: Verify immutable input join guards
-      run: python3 .github/qualification/test_megaflora_delivery_008_engineering.py -v
+      run: 'python3 .github/qualification/test_megaflora_delivery_008_engineering.py -v
+
+        python3 .github/qualification/test_megaflora_delivery_008_observer.py -v'
     - name: Wait for complete qualified producers, without rebuilding source
       id: inputs
       env:
@@ -94,6 +98,14 @@ jobs:
     - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
       with:
         python-version: '3.12'
+    - name: Stage separately registered exact48 engineering observer
+      shell: pwsh
+      run: 'python apparatus/.github/qualification/megaflora_delivery_008_observer.py prepare --checkout . --output (Join-Path
+        $env:RUNNER_TEMP ''megaflora008-observer-python'')
+
+        if ($LASTEXITCODE -ne 0) { throw ''Separate exact48 observer staging failed'' }
+
+        '
     - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
       with:
         github-token: ${{ github.token }}
@@ -190,8 +202,8 @@ jobs:
 
         $engine = Join-Path $env:RUNNER_TEMP ''godot47/Godot_v4.7-stable_win64.exe''
 
-        python tools/megaflora_performance/package.py build --candidate build/renaissance-windows --evidence evidence/application/windows
-        --botanical-evidence evidence/application/windows-botanical --application-evidence evidence/application/windows-performance-app
+        & $env:ENGINEERING_PYTHON -B tools/megaflora_performance/package.py build --candidate build/renaissance-windows --evidence
+        evidence/application/windows --botanical-evidence evidence/application/windows-botanical --application-evidence evidence/application/windows-performance-app
         --legacy-evidence evidence/legacy-source/legacy-botanical --native-bundle evidence/msvc-comparison/portable-native
         --exact-evidence evidence/msvc-comparison/exact/report.json --engine $engine --engine-notices (Join-Path $env:RUNNER_TEMP
         ''notices'') --vc-runtime (Join-Path $env:RUNNER_TEMP ''vc-runtime'') --performance-status evidence/material-performance-status.json
@@ -199,11 +211,17 @@ jobs:
 
         if ($LASTEXITCODE -ne 0) { throw ''Evaluator assembly failed'' }
 
-        python tools/megaflora_performance/package.py seal --output $package --archive delivery/CyberSand-Megaflora-Engineering-008-Windows.zip
+        python apparatus/.github/qualification/megaflora_delivery_008_observer.py annotate --package $package
+
+
+        if ($LASTEXITCODE -ne 0) { throw ''Separate observer manifest binding failed'' }
+
+
+        & $env:ENGINEERING_PYTHON -B tools/megaflora_performance/package.py seal --output $package --archive delivery/CyberSand-Megaflora-Engineering-008-Windows.zip
 
         if ($LASTEXITCODE -ne 0) { throw ''Evaluator sealing failed'' }
 
-        python tools/megaflora_performance/package.py verify --output $package
+        & $env:ENGINEERING_PYTHON -B tools/megaflora_performance/package.py verify --output $package
 
         if ($LASTEXITCODE -ne 0) { throw ''Pristine evaluator verification failed'' }
 
@@ -272,6 +290,20 @@ jobs:
     - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
       with:
         python-version: '3.12'
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: ${{ github.sha }}
+        persist-credentials: false
+        path: apparatus
+        sparse-checkout: .github/qualification
+    - name: Stage separately registered exact48 engineering observer
+      shell: pwsh
+      run: 'python apparatus/.github/qualification/megaflora_delivery_008_observer.py prepare --checkout . --output (Join-Path
+        $env:RUNNER_TEMP ''megaflora008-observer-python'')
+
+        if ($LASTEXITCODE -ne 0) { throw ''Separate exact48 observer staging failed'' }
+
+        '
     - name: Download the exact sealed owner artifact
       uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
       with:
@@ -296,8 +328,15 @@ jobs:
 
         if ((Get-Item $archive).Length -ne $identity.archive_bytes) { throw ''Downloaded archive size differs'' }
 
-        python -B tools/megaflora_performance/package.py relocated --archive $archive --archive-sha256 $env:EXPECTED_ARCHIVE_SHA256
-        --source $env:SOURCE --evidence evidence/relocated-package
+        python apparatus/.github/qualification/megaflora_delivery_008_observer.py verify-archive --archive $archive --sha256
+        $env:EXPECTED_ARCHIVE_SHA256
+
+
+        if ($LASTEXITCODE -ne 0) { throw ''Exact48 downloaded observer custody failed'' }
+
+
+        & $env:ENGINEERING_PYTHON -B tools/megaflora_performance/package.py relocated --archive $archive --archive-sha256
+        $env:EXPECTED_ARCHIVE_SHA256 --source $env:SOURCE --evidence evidence/relocated-package
 
         if ($LASTEXITCODE -ne 0) { throw ''Immutable archive relocated execution failed'' }
 
@@ -341,6 +380,20 @@ jobs:
     - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
       with:
         python-version: '3.12'
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: ${{ github.sha }}
+        persist-credentials: false
+        path: apparatus
+        sparse-checkout: .github/qualification
+    - name: Stage separately registered exact48 engineering observer
+      shell: pwsh
+      run: 'python apparatus/.github/qualification/megaflora_delivery_008_observer.py prepare --checkout . --output (Join-Path
+        $env:RUNNER_TEMP ''megaflora008-observer-python'')
+
+        if ($LASTEXITCODE -ne 0) { throw ''Separate exact48 observer staging failed'' }
+
+        '
     - name: Download the exact sealed owner artifact
       uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
       with:
@@ -365,8 +418,15 @@ jobs:
 
         if ((Get-Item $archive).Length -ne $identity.archive_bytes) { throw ''Downloaded archive size differs'' }
 
-        python -B tools/megaflora_performance/package.py independent --archive $archive --archive-sha256 $env:EXPECTED_ARCHIVE_SHA256
-        --source $env:SOURCE --evidence evidence/independent-windows
+        python apparatus/.github/qualification/megaflora_delivery_008_observer.py verify-archive --archive $archive --sha256
+        $env:EXPECTED_ARCHIVE_SHA256
+
+
+        if ($LASTEXITCODE -ne 0) { throw ''Exact48 downloaded observer custody failed'' }
+
+
+        & $env:ENGINEERING_PYTHON -B tools/megaflora_performance/package.py independent --archive $archive --archive-sha256
+        $env:EXPECTED_ARCHIVE_SHA256 --source $env:SOURCE --evidence evidence/independent-windows
 
         if ($LASTEXITCODE -ne 0) { throw ''Immutable archive independent execution failed'' }
 
@@ -375,8 +435,9 @@ jobs:
       env:
         EXPECTED_ARCHIVE_SHA256: ${{ needs.producer.outputs.archive_sha256 }}
       shell: pwsh
-      run: 'python -B tools/material_convergence/delivery_review.py --source-sha $env:SOURCE --archive downloaded/CyberSand-Megaflora-Engineering-008-Windows.zip
-        --archive-sha256 $env:EXPECTED_ARCHIVE_SHA256 --evidence evidence/independent-windows --output evidence/publication-consumer-review.json
+      run: '& $env:ENGINEERING_PYTHON -B tools/material_convergence/delivery_review.py --source-sha $env:SOURCE --archive
+        downloaded/CyberSand-Megaflora-Engineering-008-Windows.zip --archive-sha256 $env:EXPECTED_ARCHIVE_SHA256 --evidence
+        evidence/independent-windows --output evidence/publication-consumer-review.json
 
         if ($LASTEXITCODE -ne 0) { throw ''Complete publication consumer verification failed'' }
 

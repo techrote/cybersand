@@ -20,6 +20,7 @@ jobs:
     timeout-minutes: 220
     strategy:
       fail-fast: false
+      max-parallel: 2
       matrix:
         mode: [abba, pixels]
     steps:

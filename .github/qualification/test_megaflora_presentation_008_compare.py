@@ -2,9 +2,23 @@ import importlib.util
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 spec=importlib.util.spec_from_file_location('presentation',Path(__file__).with_name('megaflora_presentation_008_compare.py'))
 m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 class RefusalGuards(unittest.TestCase):
+    def test_windows_environment_case_and_inherited_selectors(self):
+        for key in ('SYSTEMROOT', 'SystemRoot'):
+            with self.subTest(key=key), patch.dict(m.os.environ, {
+                    key: 'C:/Windows', 'Path': 'compiler/bin',
+                    'CyBeRsAnD_UNREGISTERED': '1', 'Megaflora_UNREGISTERED': '1'}, clear=True):
+                value=m.clean_environment(Path('private-profile'),1)
+                self.assertEqual(value['SYSTEMROOT'],'C:/Windows')
+                self.assertNotIn('compiler/bin',value['PATH'])
+                self.assertNotIn('CYBERSAND_UNREGISTERED',value)
+                self.assertNotIn('MEGAFLORA_UNREGISTERED',value)
+                self.assertEqual(value['CYBERSAND_WORKBENCH_EMPTY_EFFECTS'],'1')
+        with patch.dict(m.os.environ,{},clear=True),self.assertRaisesRegex(ValueError,'system directory missing'):
+            m.clean_environment(Path('private-profile'),1)
     def fixture(self):
         return {'ok':True,'native_backend':True,'display':'Windows','failures':[],
             'source_identity':{'source_sha':m.SOURCE,'native_sha256':m.NATIVE,'expected_native_sha256':m.NATIVE},

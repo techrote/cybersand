@@ -1,0 +1,413 @@
+{
+  "actual_frames": [
+    {
+      "file": "current-scene-density.png",
+      "height": 689,
+      "name": "current-scene-density",
+      "sha256": "3b738dda78cc827be3be0093ca69a8056a200db5c4a8aa15f8574b47bff744a2",
+      "width": 1008
+    },
+    {
+      "file": "density-sorter.png",
+      "height": 900,
+      "name": "density-sorter",
+      "sha256": "3f3280bf8ff980a99807632c4a4c8f6e8b8585f0d7b0bb204df2c481b8be308a",
+      "width": 1600
+    },
+    {
+      "file": "viscosity-channel.png",
+      "height": 900,
+      "name": "viscosity-channel",
+      "sha256": "d7045f910a27bb9ddf8ddd704d0a0c514e74a7e341aebea678011432c8b4aa8e",
+      "width": 1600
+    },
+    {
+      "file": "reaction-contact.png",
+      "height": 900,
+      "name": "reaction-contact",
+      "sha256": "30443bc9f30b5c9712da31627e2d9590d78ef3be05a653da44635c7da97d6766",
+      "width": 1600
+    },
+    {
+      "file": "industrial-loop.png",
+      "height": 900,
+      "name": "industrial-loop",
+      "sha256": "68d7c8d6dee21fecc84eb4c472586d0c38f968613284ad9a7538ee6f2521860f",
+      "width": 1600
+    },
+    {
+      "file": "material-industrial-bench.png",
+      "height": 900,
+      "name": "material-industrial-bench",
+      "sha256": "f0b80a6e2be710f2b886de8b93addca0a92b91a0a057e378a9f84c0ea695e0b8",
+      "width": 1600
+    },
+    {
+      "file": "material-programmable-garden.png",
+      "height": 900,
+      "name": "material-programmable-garden",
+      "sha256": "dda3e4f2df45afca4894f54ec8340281b1053d8135c05f180e37345a627a98d3",
+      "width": 1600
+    },
+    {
+      "file": "material-living-terrarium.png",
+      "height": 900,
+      "name": "material-living-terrarium",
+      "sha256": "3cfc09bca57b65072e0d58ac439a756ebae057fe5438f952bf378885cf7a0c9c",
+      "width": 1600
+    },
+    {
+      "file": "material-mixed-playground.png",
+      "height": 900,
+      "name": "material-mixed-playground",
+      "sha256": "d583f05648559bb8d1fca4858a4bedd6f9a151ee2994776b33ee6b9af7594f01",
+      "width": 1600
+    },
+    {
+      "file": "mr002-capillary-orchard.png",
+      "height": 900,
+      "name": "mr002-capillary-orchard",
+      "sha256": "df2b8c08fcca055debf5be11d119972feb2be1817083a20abaee257faa771e60",
+      "width": 1600
+    },
+    {
+      "file": "mr002-crystal-garden.png",
+      "height": 900,
+      "name": "mr002-crystal-garden",
+      "sha256": "ff68c7744015f93900542a60021b08b3ccf3754ffd09c138457502aaba4be088",
+      "width": 1600
+    },
+    {
+      "file": "mr002-foam-foundry.png",
+      "height": 900,
+      "name": "mr002-foam-foundry",
+      "sha256": "ee027b51dbd0bd9942b561c119fa172a9c69326dcfcc04d834cbba4314e72b20",
+      "width": 1600
+    },
+    {
+      "file": "mr002-boundary-atelier.png",
+      "height": 900,
+      "name": "mr002-boundary-atelier",
+      "sha256": "441b25f8ea4b0155e5445bbae2a77870c5b6fb67f201debcc3874bd6830fdb31",
+      "width": 1600
+    },
+    {
+      "file": "mr002-nutrient-conservatory.png",
+      "height": 900,
+      "name": "mr002-nutrient-conservatory",
+      "sha256": "5cfaa6d34c724e630481cd80e91c6aed4fdf995cd1169572cccc1cf69a1efe86",
+      "width": 1600
+    },
+    {
+      "file": "mr002-remembering-arbor.png",
+      "height": 900,
+      "name": "mr002-remembering-arbor",
+      "sha256": "c52dbf9b76836438940e42ae7b24330fb24582b75a0f912e474251ddc8f2c7d9",
+      "width": 1600
+    },
+    {
+      "file": "megaflora-young-woodland.png",
+      "height": 900,
+      "name": "megaflora-young-woodland",
+      "sha256": "c2a1d170c3c83b5be948a6a319e1aaef2cf8370d04e9541182227b7c1673daa8",
+      "width": 1600
+    },
+    {
+      "file": "megaflora-forest-succession.png",
+      "height": 900,
+      "name": "megaflora-forest-succession",
+      "sha256": "eee13515e2c1c84d6eb8e3d8002ce9136e9ed44a62fe568e85178893dfa652e3",
+      "width": 1600
+    },
+    {
+      "file": "megaflora-scrubland.png",
+      "height": 900,
+      "name": "megaflora-scrubland",
+      "sha256": "08cbd8409ed8e3b9a5aa8aa7e706d34e611e4b52c328638028de663797b9d26b",
+      "width": 1600
+    },
+    {
+      "file": "megaflora-reed-marsh.png",
+      "height": 900,
+      "name": "megaflora-reed-marsh",
+      "sha256": "7b51890e5542804c7d663560e5fcbde005bfe551f73f82db209441cdc4ac319f",
+      "width": 1600
+    },
+    {
+      "file": "megaflora-mangrove-bank.png",
+      "height": 900,
+      "name": "megaflora-mangrove-bank",
+      "sha256": "9cea8792f676d0e71897b4474f1d3c0d48ca470b7dbf326f2a0947408385bc39",
+      "width": 1600
+    },
+    {
+      "file": "megaflora-kelp-forest.png",
+      "height": 900,
+      "name": "megaflora-kelp-forest",
+      "sha256": "0aa5ea22490964597c92c0cf2815c63fc546d5d83b5d52823b108f32daed2197",
+      "width": 1600
+    },
+    {
+      "file": "megaflora-fungal-cavern.png",
+      "height": 900,
+      "name": "megaflora-fungal-cavern",
+      "sha256": "aa87c268a6f5570ae5ded092760b77b49a22fe85136a2980201f1f39d8faf61e",
+      "width": 1600
+    },
+    {
+      "file": "megaflora-alien-garden.png",
+      "height": 900,
+      "name": "megaflora-alien-garden",
+      "sha256": "e8b6f5bd7d6091bfea3d8ed0ee6131b7af11ef5bf5f2b06730394b169a66beee",
+      "width": 1600
+    },
+    {
+      "file": "megaflora-burned-landscape.png",
+      "height": 900,
+      "name": "megaflora-burned-landscape",
+      "sha256": "a45fa2ef93a5544958372c1616211cefddbb1e2bc9c5f8be15a3f5326a644259",
+      "width": 1600
+    },
+    {
+      "file": "megaflora-recovering-landscape.png",
+      "height": 900,
+      "name": "megaflora-recovering-landscape",
+      "sha256": "e5d146eb612e3301c6d6396da7b8308481048aea76e09713316b69b0087a7b3e",
+      "width": 1600
+    },
+    {
+      "file": "megaflora002-redwood-forest.png",
+      "height": 900,
+      "name": "megaflora002-redwood-forest",
+      "sha256": "cf2701329a5117b9939d54784db6b235cd5d07d7003caf56a9bed04829799f83",
+      "width": 1600
+    },
+    {
+      "file": "megaflora002-tree-sanctuary.png",
+      "height": 900,
+      "name": "megaflora002-tree-sanctuary",
+      "sha256": "9045876ac8ef9e0e9e9d715458b63c91b962b9edf74aaadd0d6a22c340e21179",
+      "width": 1600
+    },
+    {
+      "file": "megaflora002-temperate-woodland.png",
+      "height": 900,
+      "name": "megaflora002-temperate-woodland",
+      "sha256": "fbc27b4426106e6e3229fef58633ab1c30bf04aa1c1e3ebea8bf95bfe40c1b9e",
+      "width": 1600
+    },
+    {
+      "file": "megaflora002-tropical-megaforest.png",
+      "height": 900,
+      "name": "megaflora002-tropical-megaforest",
+      "sha256": "8c1c97465453e690643ddba729cf3ead43546cc58e31bb8ada8a054ee1399395",
+      "width": 1600
+    },
+    {
+      "file": "megaflora002-prehistoric-understory.png",
+      "height": 900,
+      "name": "megaflora002-prehistoric-understory",
+      "sha256": "68b465ed63e1fb9dce9e24f35439c128586e1da6498463325f67207305ff5adf",
+      "width": 1600
+    },
+    {
+      "file": "megaflora002-overgrown-cloister.png",
+      "height": 900,
+      "name": "megaflora002-overgrown-cloister",
+      "sha256": "97aca0cb5edf9f2382a8a445ba27f86d53d45430b951c3a45cf5d551bedd4cb2",
+      "width": 1600
+    },
+    {
+      "file": "megaflora002-wetland-mosaic.png",
+      "height": 900,
+      "name": "megaflora002-wetland-mosaic",
+      "sha256": "df18797be0198270b68e49ed59015fd1ed69f8454fa9964e12019015922a2cb8",
+      "width": 1600
+    },
+    {
+      "file": "megaflora002-shoreline-kelp.png",
+      "height": 900,
+      "name": "megaflora002-shoreline-kelp",
+      "sha256": "1e619b3a795f33787e01d4fa29073dc14ee7249b2438246efc963638a5085eba",
+      "width": 1600
+    },
+    {
+      "file": "megaflora002-fungal-undercity.png",
+      "height": 900,
+      "name": "megaflora002-fungal-undercity",
+      "sha256": "bd8d47129a5486ef7b70d587bc22e8f288102d43ce829e4ac10be01e5b082c84",
+      "width": 1600
+    },
+    {
+      "file": "megaflora002-alien-biosphere.png",
+      "height": 900,
+      "name": "megaflora002-alien-biosphere",
+      "sha256": "3e18d510019afa02b0a489516f8820d8f2e3179c197962f388e1a659a56f99f4",
+      "width": 1600
+    },
+    {
+      "file": "megaflora002-lantern-grotto.png",
+      "height": 900,
+      "name": "megaflora002-lantern-grotto",
+      "sha256": "859d81860ce20d9dfdcde6a4cc2694f542aaedc72d0df30a3ff65e7d3d54eeb7",
+      "width": 1600
+    },
+    {
+      "file": "megaflora002-megatransect.png",
+      "height": 900,
+      "name": "megaflora002-megatransect",
+      "sha256": "6e540234a88317ba16db5cda5fdcd87fc112655258d4faff8966f5a1f06d537a",
+      "width": 1600
+    },
+    {
+      "file": "megaflora002-recovery-nursery.png",
+      "height": 900,
+      "name": "megaflora002-recovery-nursery",
+      "sha256": "b74b50d59302156c0df49e024e4637d9c71547ccfd3123db889ed5ec3429c53c",
+      "width": 1600
+    },
+    {
+      "file": "megaflora006-wetland-succession.png",
+      "height": 900,
+      "name": "megaflora006-wetland-succession",
+      "sha256": "86c2175771f59ff74f527c5587963ba38709ec8122b9c446ae737f695c5c1022",
+      "width": 1600
+    },
+    {
+      "file": "megaflora006-alpine-conifers.png",
+      "height": 900,
+      "name": "megaflora006-alpine-conifers",
+      "sha256": "1a855c4864432a677278d0047292b566987287b26c39959b1a3860268045583d",
+      "width": 1600
+    },
+    {
+      "file": "megaflora006-fungal-underworld.png",
+      "height": 900,
+      "name": "megaflora006-fungal-underworld",
+      "sha256": "baf96e8bf9468e6151663822ab6e5d96cf137ef71ec58c4d87852781f0fec02b",
+      "width": 1600
+    },
+    {
+      "file": "megaflora006-mangrove-delta.png",
+      "height": 900,
+      "name": "megaflora006-mangrove-delta",
+      "sha256": "77d60f0db5adba5c7c895c7fb5b13f73afc6970b576b68e39f334aff011201e5",
+      "width": 1600
+    },
+    {
+      "file": "megaflora006-redwood-valley.png",
+      "height": 900,
+      "name": "megaflora006-redwood-valley",
+      "sha256": "b6f2e8db34fadeb597000aeeee8c559f3de47a90515fe65704512e9d1217a0e4",
+      "width": 1600
+    },
+    {
+      "file": "megaflora006-riparian-woodland.png",
+      "height": 900,
+      "name": "megaflora006-riparian-woodland",
+      "sha256": "63724499d7402fc4efaf9f8f73a62a730ab457067f6759264f30f296415f8e12",
+      "width": 1600
+    },
+    {
+      "file": "megaflora006-redwood-ravine.png",
+      "height": 900,
+      "name": "megaflora006-redwood-ravine",
+      "sha256": "7e4e3425e5b1f8f27d439e997b730a184ea3193f7ef81e9a035c2f59adc8e036",
+      "width": 1600
+    },
+    {
+      "file": "megaflora006-epiphyte-canyon.png",
+      "height": 900,
+      "name": "megaflora006-epiphyte-canyon",
+      "sha256": "281c314a9a55540fd1eadb93340df23657d08c95586ae0c0ea1ab44a14461044",
+      "width": 1600
+    },
+    {
+      "file": "current-scene-1000x650.png",
+      "height": 650,
+      "name": "current-scene-1000x650",
+      "sha256": "50f3aa99bb304e36b51d96ff320cfece18d0aeeb94d0cf6d15235f26c40ab9c7",
+      "width": 1000
+    },
+    {
+      "file": "current-scene-1280x720.png",
+      "height": 720,
+      "name": "current-scene-1280x720",
+      "sha256": "db10abfdc649247c3989d2c794964cdeb94add5aea4632e91513333a4e6059cb",
+      "width": 1280
+    }
+  ],
+  "actual_native_witness_families": [
+    "density",
+    "ordinary-demo",
+    "ordinary-workbench",
+    "owner-adversaries",
+    "reaction",
+    "viscosity"
+  ],
+  "actual_process_count": 10,
+  "added_living_names": [
+    "megaflora006-wetland-succession",
+    "megaflora006-alpine-conifers",
+    "megaflora006-fungal-underworld",
+    "megaflora006-mangrove-delta",
+    "megaflora006-redwood-valley",
+    "megaflora006-riparian-woodland",
+    "megaflora006-redwood-ravine",
+    "megaflora006-epiphyte-canyon"
+  ],
+  "all_original_receipts_logs_pixel_hashes_and_dimensions_revalidated": true,
+  "application_evidence_mutated": false,
+  "artifact_id": 15981492644,
+  "artifact_sha256": "1cd307656407118b2c622ba731e48343aa14c76c3088d005531104ae9ac68d8f",
+  "final_R2_package_or_consumer_admission": false,
+  "native_sha256": "eba55ff7ee3647fa0c950f58e85d453fc20a973895e87b8f37e7793350369dc0",
+  "new_execution_claimed": false,
+  "original_contract_sha256": "fe4ecef2b7ce82b7a48f4cb8b9314a3d47ea1d7ca222346955024ea50dd87dca",
+  "original_extension": [
+    "material-industrial-bench",
+    "material-programmable-garden",
+    "material-living-terrarium",
+    "material-mixed-playground",
+    "mr002-capillary-orchard",
+    "mr002-crystal-garden",
+    "mr002-foam-foundry",
+    "mr002-boundary-atelier",
+    "mr002-nutrient-conservatory",
+    "mr002-remembering-arbor",
+    "megaflora-young-woodland",
+    "megaflora-forest-succession",
+    "megaflora-scrubland",
+    "megaflora-reed-marsh",
+    "megaflora-mangrove-bank",
+    "megaflora-kelp-forest",
+    "megaflora-fungal-cavern",
+    "megaflora-alien-garden",
+    "megaflora-burned-landscape",
+    "megaflora-recovering-landscape",
+    "megaflora002-redwood-forest",
+    "megaflora002-tree-sanctuary",
+    "megaflora002-temperate-woodland",
+    "megaflora002-tropical-megaforest",
+    "megaflora002-prehistoric-understory",
+    "megaflora002-overgrown-cloister",
+    "megaflora002-wetland-mosaic",
+    "megaflora002-shoreline-kelp",
+    "megaflora002-fungal-undercity",
+    "megaflora002-alien-biosphere",
+    "megaflora002-lantern-grotto",
+    "megaflora002-megatransect",
+    "megaflora002-recovery-nursery"
+  ],
+  "original_failure": "Current-scene graphical framebuffer evidence is incomplete",
+  "original_validator_sha256": "3b4ad77d7f01da40b9404f27a09f296f6b3f5be68295a3d52fbbd5227ac1ebfe",
+  "producer_job_id": 146035970186,
+  "product_source_commit": "a4c76d2b780c73363845674ff4fe8f8e96f9f733",
+  "rejected_native_candidate": true,
+  "runtime_artifact_id": 15976153968,
+  "runtime_artifact_sha256": "1476f7ab8fcc51b147d9f0357050dc69f52d89abfb5db2f812dee5f619360c83",
+  "schema": "cybersand.megaflora008.engineering-observer-regression.v1",
+  "scope": "Read-only reproduction over actual immutable failed engineering checkpoint bytes. Original40 exact matcher refuses actual48; finite40+8 matcher passes all unchanged original predicates. No rejected native selection or final source transfer.",
+  "status": "PASS-EXACT48-OBSERVER-REGRESSION-ONLY",
+  "workflow_run": 47627836516
+}
