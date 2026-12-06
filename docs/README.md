@@ -925,3 +925,7 @@ source-bound Windows ZIP, sidecar and PowerShell launcher. Native feasibility,
 a qualified foreign joint, Windows graphical qualification and physical owner
 NVIDIA acceptance are separate results. Programme #704 remains Draft/HOLD;
 SWARM-004/005 historical receipts and controls retain their original scope.
+
+## Cumulative feature evaluator (Draft/HOLD)
+
+The [five-feature owner guide](operations/mainline-feature-evaluation.md) explains the ordinary integrated Workbench, explicit native authoring, seventeen Strata environments and configurable Water Lab. Its [source and qualification record](audits/mainline-feature-mergedown-001/README.md) preserves the provisional foundation barrier, donor identities, controls, adverse results and remaining Windows delivery gates. This candidate is not accepted mainline.

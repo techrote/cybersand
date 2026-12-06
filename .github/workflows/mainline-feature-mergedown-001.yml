@@ -1,0 +1,366 @@
+name: Mainline feature mergedown source-bound candidate
+on:
+  push:
+    branches: [integration/mainline-feature-mergedown-001]
+    paths:
+      - '.github/workflows/mainline-feature-mergedown-001.yml'
+      - 'godot/**'
+      - 'native/**'
+      - 'third_party/**'
+      - 'tools/mainline_feature/**'
+      - 'tools/mainline_feature_mergedown/**'
+      - 'tools/package_mainline_feature.py'
+      - 'docs/operations/mainline-feature-evaluation.md'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: mainline-feature-mergedown-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  GODOT_SILENCE_ROOT_WARNING: '1'
+  PYTHONUTF8: '1'
+jobs:
+  source:
+    name: Authenticated five-source union and documentation controls
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+      - name: Authenticate selected ancestry and foundation disposition
+        run: |
+          set -euo pipefail
+          mkdir -p build/mainline/source
+          git fetch origin main
+          python tools/mainline_feature/verify_source.py --json build/mainline/source/selection.json
+          python - <<'PY'
+          import json,subprocess
+          from pathlib import Path
+          d=json.loads(Path('docs/audits/mainline-feature-mergedown-001/source-selection.json').read_text())
+          if d['foundation_admission']['final_qualification_allowed']:
+              subprocess.run(['python','tools/mainline_feature/verify_source.py','--final','--json','build/mainline/source/final-foundation.json'],check=True)
+          else:
+              Path('build/mainline/source/PROVISIONAL-HOLD.txt').write_text('Development execution only. Corrected foundation has not been consumed from accepted main. Final gates remain required.\n')
+          PY
+      - name: Retain original portfolio and documentation controls
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tools/portfolio -p 'test_*.py' -v
+          python tools/ci/check_docs.py
+          python tools/ci/check_ci_provider_policy.py
+          python tools/docs/retrieval_eval.py --output build/mainline/source/retrieval.json
+          python tools/docs/retrieval_eval.py --queries docs/reference/retrieval-questions-map-authoring.json --output build/mainline/source/map-retrieval.json
+          python tools/docs/retrieval_eval.py --queries docs/reference/retrieval-questions-backlog-register.json --output build/mainline/source/portfolio-retrieval.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mainline-feature-source-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/mainline/source/
+          retention-days: 90
+          if-no-files-found: error
+  native-build:
+    name: Pinned fresh native build (${{ matrix.target }})
+    needs: source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    strategy:
+      max-parallel: 2
+      fail-fast: false
+      matrix:
+        target: [linux, windows]
+    env:
+      GODOT_CPP_ROOT: ${{ runner.temp }}/godot-cpp
+      SCONS_PYTHON: ${{ runner.temp }}/scons/bin/python
+      SCONS_JOBS: '2'
+      CYBERSAND_REAL_CXX: /usr/bin/g++-13
+      LINUX_CXX: /usr/bin/g++-13
+      LLVM_MINGW_ROOT: ${{ runner.temp }}/llvm-mingw
+      WINDOWS_CXX: ${{ runner.temp }}/llvm-mingw/bin/x86_64-w64-mingw32-g++
+      TARGET: ${{ matrix.target }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+      - name: Recover exact existing pinned dependencies
+        run: bash tools/water_dynamics/prepare_dependencies.sh "$TARGET"
+      - name: Compile all actual cumulative native inputs
+        run: |
+          set -euo pipefail
+          mkdir -p build/mainline/runtime
+          timeout 45m bash tools/build_pinned_godot_cpp.sh "$TARGET" 2>&1 | tee build/mainline/runtime/godot-cpp-build.log
+          if test "$TARGET" = linux; then
+            export CYBERSAND_NATIVE_OUTPUT="$PWD/build/mainline/runtime/libcybersand_native.linux.x86_64.so"
+            timeout 40m bash tools/build_native_extension.sh 2>&1 | tee build/mainline/runtime/native-build.log
+            compiler="$LINUX_CXX"
+          else
+            export CYBERSAND_NATIVE_OUTPUT="$PWD/build/mainline/runtime/cybersand_native.windows.x86_64.dll"
+            timeout 40m bash tools/build_native_extension_windows.sh 2>&1 | tee build/mainline/runtime/native-build.log
+            compiler="$WINDOWS_CXX"
+          fi
+          python tools/mainline_feature/runtime_identity.py create --target "$TARGET" --directory build/mainline/runtime --compiler "$compiler" --godot-cpp "$GODOT_CPP_ROOT"
+          python tools/mainline_feature/runtime_identity.py verify --target "$TARGET" --directory build/mainline/runtime
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mainline-feature-runtime-${{ matrix.target }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/mainline/runtime/
+          retention-days: 90
+          if-no-files-found: error
+  native-oracles:
+    name: Actual native differential (${{ matrix.mode }})
+    needs: source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      max-parallel: 2
+      fail-fast: false
+      matrix:
+        mode: [optimized, asan-ubsan]
+    env:
+      MODE: ${{ matrix.mode }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+      - name: Compile and execute retained complete authoring oracle
+        run: |
+          set -euo pipefail
+          mkdir -p build/mainline/oracle
+          git rev-parse HEAD HEAD^{tree} > build/mainline/oracle/source.txt
+          flags=(-O3 -DNDEBUG -Wall -Wextra -Wpedantic -Wconversion -Wshadow)
+          if test "$MODE" = asan-ubsan; then flags=(-O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined); fi
+          g++-13 -std=c++20 -pthread "${flags[@]}" -I native/include native/src/world.cpp native/src/material_rules.cpp native/src/scheduler_geometry.cpp native/src/settled_world_discovery.cpp native/bench/authoring_row.cpp -o build/mainline/oracle/authoring-row 2>&1 | tee build/mainline/oracle/build.log
+          if test "$MODE" = asan-ubsan; then
+            ASAN_OPTIONS=detect_leaks=1 UBSAN_OPTIONS=halt_on_error=1 build/mainline/oracle/authoring-row oracle-only 2>&1 | tee build/mainline/oracle/results.log
+          else
+            build/mainline/oracle/authoring-row 2>&1 | tee build/mainline/oracle/results.log
+          fi
+          python - <<'PYCODE'
+          import json,os
+          from pathlib import Path
+          lines=Path('build/mainline/oracle/results.log').read_text().splitlines()
+          assert len([s for s in lines if s.startswith('AUTHORING_ROW_ORACLE_PASS ')])==1
+          if os.environ['MODE']=='optimized':
+              rows=[json.loads(s.removeprefix('AUTHORING_ROW_BENCH ')) for s in lines if s.startswith('AUTHORING_ROW_BENCH ')]
+              assert len(rows)==4 and all(len(r['scalar_samples'])==len(r['span_samples'])==6 for r in rows)
+          PYCODE
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mainline-feature-oracle-${{ matrix.mode }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/mainline/oracle/
+          retention-days: 90
+          if-no-files-found: error
+  interaction-linux:
+    name: Ten actual graphical cumulative processes (linux)
+    needs: [source, native-build]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    defaults:
+      run:
+        shell: bash
+    env:
+      TARGET: linux
+    steps:
+      - name: Preserve exact line endings and support long paths
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: mainline-feature-runtime-linux-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/mainline/runtime
+      - name: Verify candidate and materialize actual foundation Rapier
+        run: |
+          set -euo pipefail
+          python tools/mainline_feature/runtime_identity.py verify --target "$TARGET" --directory build/mainline/runtime
+          if test "$TARGET" = linux; then
+            native=libcybersand_native.linux.x86_64.so
+            rapier=godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so
+          else
+            native=cybersand_native.windows.x86_64.dll
+            rapier=godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll
+          fi
+          python tools/ci/materialize_lfs.py --expected-source "$GITHUB_SHA" --include "$rapier" --output build/mainline/lfs
+          cp "build/mainline/runtime/$native" "godot/addons/cybersand_native/bin/$native"
+      - name: Prepare exact foundation official Godot 4.7
+        run: |
+          set -euo pipefail
+          if test "$TARGET" = linux; then
+            curl --fail --location --retry 3 --connect-timeout 60 --max-time 600 -o "$RUNNER_TEMP/godot-linux.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+            echo "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c  $RUNNER_TEMP/godot-linux.zip" | sha256sum --check --strict
+            unzip -tq "$RUNNER_TEMP/godot-linux.zip"
+            unzip -q "$RUNNER_TEMP/godot-linux.zip" -d "$RUNNER_TEMP/godot-linux"
+            chmod +x "$RUNNER_TEMP/godot-linux/Godot_v4.7-stable_linux.x86_64"
+            echo "GODOT_BIN=$RUNNER_TEMP/godot-linux/Godot_v4.7-stable_linux.x86_64" >> "$GITHUB_ENV"
+            bash tools/ci/prepare_linux_display.sh
+          else
+            curl --fail --location --retry 3 --connect-timeout 60 --max-time 600 -o "$RUNNER_TEMP/godot-windows.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+            python - <<'PY'
+          import os,sys
+          from pathlib import Path
+          sys.path.insert(0,'tools/ci')
+          from run_windows_godot_regressions import prepare_godot
+          binary,identity=prepare_godot(Path(os.environ['RUNNER_TEMP'])/'godot-windows.zip')
+          with open(os.environ['GITHUB_ENV'],'a',encoding='utf-8') as out: out.write('GODOT_BIN='+str(binary)+'\n')
+          print(identity)
+          PY
+          fi
+      - name: Import native extension and compile cumulative scripts
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os,subprocess
+          from pathlib import Path
+          out=Path('build/mainline/import');out.mkdir(parents=True)
+          scripts=['scripts/main.gd','tests/test_mainline_feature_authoring.gd','tests/test_mainline_feature_water.gd','tests/test_mainline_feature_strata_controls.gd']
+          cases=[('import',['--editor','--import'])]+[(Path(s).stem,['--script','res://'+s,'--check-only']) for s in scripts]
+          for name,flags in cases:
+              log=out/(name+'.log')
+              with log.open('w',encoding='utf-8') as stream:
+                  p=subprocess.run([os.environ['GODOT_BIN'],'--headless','--audio-driver','Dummy','--path','godot',*flags],stdout=stream,stderr=subprocess.STDOUT,timeout=1200)
+              text=log.read_text(encoding='utf-8',errors='replace')
+              print(name,p.returncode)
+              if p.returncode or any(v in text for v in ('SCRIPT ERROR:','Parse Error:','Compile Error:','ERROR:')):
+                  print(text);raise SystemExit(1)
+          PY
+      - name: Execute every graphical interaction witness with natural shutdown
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          set -euo pipefail
+          if test "$TARGET" = linux; then
+            xvfb-run -a --server-args="-screen 0 1920x1080x24 -nolisten tcp" python tools/mainline_feature/run_interactions.py --godot "$GODOT_BIN" --native-provenance build/mainline/runtime/runtime-identity.json --output build/mainline/interactions
+          else
+            python tools/mainline_feature/run_interactions.py --godot "$GODOT_BIN" --native-provenance build/mainline/runtime/runtime-identity.json --output build/mainline/interactions
+          fi
+      - name: Retain source-bound logs, captures, observations and refusals
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mainline-feature-interactions-linux-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/mainline/interactions/
+            build/mainline/import/
+            build/mainline/lfs/
+            build/mainline/runtime/*.json
+          retention-days: 90
+          if-no-files-found: error
+  interaction-windows:
+    name: Ten actual graphical cumulative processes (windows)
+    needs: [source, native-build]
+    runs-on: windows-2022
+    timeout-minutes: 300
+    defaults:
+      run:
+        shell: bash
+    env:
+      TARGET: windows
+    steps:
+      - name: Preserve exact line endings and support long paths
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: mainline-feature-runtime-windows-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/mainline/runtime
+      - name: Verify candidate and materialize actual foundation Rapier
+        run: |
+          set -euo pipefail
+          python tools/mainline_feature/runtime_identity.py verify --target "$TARGET" --directory build/mainline/runtime
+          if test "$TARGET" = linux; then
+            native=libcybersand_native.linux.x86_64.so
+            rapier=godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so
+          else
+            native=cybersand_native.windows.x86_64.dll
+            rapier=godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll
+          fi
+          python tools/ci/materialize_lfs.py --expected-source "$GITHUB_SHA" --include "$rapier" --output build/mainline/lfs
+          cp "build/mainline/runtime/$native" "godot/addons/cybersand_native/bin/$native"
+      - name: Prepare exact foundation official Godot 4.7
+        run: |
+          set -euo pipefail
+          if test "$TARGET" = linux; then
+            curl --fail --location --retry 3 --connect-timeout 60 --max-time 600 -o "$RUNNER_TEMP/godot-linux.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+            echo "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c  $RUNNER_TEMP/godot-linux.zip" | sha256sum --check --strict
+            unzip -tq "$RUNNER_TEMP/godot-linux.zip"
+            unzip -q "$RUNNER_TEMP/godot-linux.zip" -d "$RUNNER_TEMP/godot-linux"
+            chmod +x "$RUNNER_TEMP/godot-linux/Godot_v4.7-stable_linux.x86_64"
+            echo "GODOT_BIN=$RUNNER_TEMP/godot-linux/Godot_v4.7-stable_linux.x86_64" >> "$GITHUB_ENV"
+            bash tools/ci/prepare_linux_display.sh
+          else
+            curl --fail --location --retry 3 --connect-timeout 60 --max-time 600 -o "$RUNNER_TEMP/godot-windows.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+            python - <<'PY'
+          import os,sys
+          from pathlib import Path
+          sys.path.insert(0,'tools/ci')
+          from run_windows_godot_regressions import prepare_godot
+          binary,identity=prepare_godot(Path(os.environ['RUNNER_TEMP'])/'godot-windows.zip')
+          with open(os.environ['GITHUB_ENV'],'a',encoding='utf-8') as out: out.write('GODOT_BIN='+str(binary)+'\n')
+          print(identity)
+          PY
+          fi
+      - name: Import native extension and compile cumulative scripts
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os,subprocess
+          from pathlib import Path
+          out=Path('build/mainline/import');out.mkdir(parents=True)
+          scripts=['scripts/main.gd','tests/test_mainline_feature_authoring.gd','tests/test_mainline_feature_water.gd','tests/test_mainline_feature_strata_controls.gd']
+          cases=[('import',['--editor','--import'])]+[(Path(s).stem,['--script','res://'+s,'--check-only']) for s in scripts]
+          for name,flags in cases:
+              log=out/(name+'.log')
+              with log.open('w',encoding='utf-8') as stream:
+                  p=subprocess.run([os.environ['GODOT_BIN'],'--headless','--audio-driver','Dummy','--path','godot',*flags],stdout=stream,stderr=subprocess.STDOUT,timeout=1200)
+              text=log.read_text(encoding='utf-8',errors='replace')
+              print(name,p.returncode)
+              if p.returncode or any(v in text for v in ('SCRIPT ERROR:','Parse Error:','Compile Error:','ERROR:')):
+                  print(text);raise SystemExit(1)
+          PY
+      - name: Execute every graphical interaction witness with natural shutdown
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          set -euo pipefail
+          if test "$TARGET" = linux; then
+            xvfb-run -a --server-args="-screen 0 1920x1080x24 -nolisten tcp" python tools/mainline_feature/run_interactions.py --godot "$GODOT_BIN" --native-provenance build/mainline/runtime/runtime-identity.json --output build/mainline/interactions
+          else
+            python tools/mainline_feature/run_interactions.py --godot "$GODOT_BIN" --native-provenance build/mainline/runtime/runtime-identity.json --output build/mainline/interactions
+          fi
+      - name: Retain source-bound logs, captures, observations and refusals
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mainline-feature-interactions-windows-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/mainline/interactions/
+            build/mainline/import/
+            build/mainline/lfs/
+            build/mainline/runtime/*.json
+          retention-days: 90
+          if-no-files-found: error

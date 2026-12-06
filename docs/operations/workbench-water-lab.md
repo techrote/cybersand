@@ -4,7 +4,7 @@ status: Current
 document-kind: guide
 canonical-for: [workbench-water-lab-controls]
 scope: Water Lab controls, existing Wave behavior and candidate PF renaissance construction overrides
-last-reviewed: 2026-12-04
+last-reviewed: 2026-12-06
 related-documents: [wave-flow-evaluation.md, ../architecture/wave-flow-v1.md, ../architecture/pressure-optimization.md, ../reference/configuration-reference.md]
 ---
 
@@ -18,12 +18,14 @@ it deliberately does **not** add another Water solver or native authority.
 
 ## Entry and navigation
 
+In the cumulative candidate, the retained foundation shelf exposes **Tools & settings → Water Lab…**. If the shelf is hidden, use **Controls** or **Ctrl+F1**; **Commands / Ctrl+K** also finds the action. This relocation preserves the existing Lab and its callbacks.
+
 The Workbench has **one** permanent **Water Lab…** entry in the top toolbar.
 Open it to access a resizable, scrollable, non-modal five-tab Water Lab:
 
 | Tab | Controls |
 |---|---|
-| Solvers & scenes | One Water-law selector for FreeMass, Wave Flow, PressureFlow reference/cached/dormant and Inertial; four authored comparison scenes and pool workers |
+| Solvers & scenes | One Water-law selector for FreeMass, Wave Flow, PressureFlow reference/cached/dormant and Inertial; fifteen authored comparison scenes, eleven staged profiles and pool workers |
 | Wave tuning | Bounded Wave controls, Body push (Water force on Rapier actors), presets, Reset, Revert and native values |
 | Transport & spray | Ballistic, IN signed, face release and tuning, PF gas/capacity, Fast PF gas, PF bulk/pour/inertia, fine cores, impact spray, jet tuning |
 | Equipment | Valves, drains, nozzles, aiming, pumps, supply, placement and built-in equipment starts |
@@ -90,13 +92,13 @@ selected spike correction, measurements and accepted performance trade-offs.
 
 The Solvers & scenes tab adds a **Stage Water profile** action and eleven matched
 Water experiments. Select a profile, Stage, then Apply or Load / reset. Scene
-load is destructive to the current authored canvas; save first. Profile choices
+load is destructive to the current authored canvas; save first. In the cumulative candidate, Load / reset requires explicit confirmation naming the selected scene and replacement of canvas, history and Strata layers. Cancel preserves the current World; a changed native generation refuses stale confirmation. Staging and refusal feedback stays visible below all five tabs. Profile choices
 are requests, not active-native acknowledgements. PF profiles retain the existing
 shared gas policy; compare like gas settings. Standard PF uses cached/dormant
 PressureFlow with bulk disabled; the owner reference uses bulk, pour 8 and inertia.
 The pour rate now exposes the admitted 0–32 range. Wave Fast Lip reproduces the
 #922 parameter point (3 rounds, coast 256, throw 512, 1024 releases); balanced
-lip (2 rounds, coast 128, throw 384, 512 releases) is an unqualified candidate.
+lip (2 rounds, coast 128, throw 384, 512 releases) is included in the selected qualified donor product `54f5c626`. Donor qualification does not qualify the cumulative Draft/HOLD implementation.
 High-rate Wave spill uses a bounded 32768-slot pool; ordinary gameplay Wave and
 all launch defaults are unchanged. A profile does not modify worker count,
 other material assignments, or introduce a new simulation owner.

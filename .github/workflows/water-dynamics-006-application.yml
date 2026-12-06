@@ -71,6 +71,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 65
     strategy:
+      max-parallel: 2
       fail-fast: false
       matrix:
         scene: [regressions, lip-006, gorge-006, reservoir-006, spillway-006, floodplain-006, coast-006, river-006, cavern-006, oil-006, mountain-006, canal-006]

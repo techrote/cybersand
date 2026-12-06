@@ -80,6 +80,10 @@ the unchanged frozen evaluation set.
 
 The [production runbook](../operations/rapier-production-convergence.md) owns source/runtime selection, mandatory qualification, explicit limitations and physical owner acceptance. The [owned-session contract](../architecture/rapier-owned-physics-sessions.md) owns command, completed observation, native response and reconstruction semantics. [Completion questions](retrieval-questions-rapier-completion.json) are additive to the unchanged frozen evaluation set; original negative evidence remains separately attributed.
 
+## Cumulative feature evaluation (Draft/HOLD)
+
+Retrieve [the cumulative owner guide](../operations/mainline-feature-evaluation.md) for ordinary control routes, Taper Line and acceleration selectors, Strata generation, Water laws/profiles and actual-rate measurement. Retrieve [the integration record](../audits/mainline-feature-mergedown-001/README.md) for exact donor/foundation identity and qualification limits; hosted development results are not owner admission.
+
 ## Polished native map authoring
 
 For composition, circulation and source-backed material exhibits, use [design and materials](../operations/map-authoring-design-and-materials.md). For four-world ownership, bounded programmes and camera/input transforms, use [native integration](../operations/map-authoring-native-layers-and-programmes.md). The [walkthrough](../operations/map-authoring-walkthrough.md) connects those stages to [source-bound validation and owner acceptance](../operations/map-authoring-validation-and-acceptance.md). The [ten focused questions](retrieval-questions-map-authoring.json) are additive to the unchanged frozen and supplementary fixtures.

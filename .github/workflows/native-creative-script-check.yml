@@ -10,7 +10,7 @@ permissions:
 
 concurrency:
   group: native-creative-script-check-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   compile:

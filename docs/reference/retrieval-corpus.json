@@ -266,7 +266,9 @@
     "operations/map-authoring-design-and-materials.md",
     "operations/map-authoring-native-layers-and-programmes.md",
     "operations/map-authoring-validation-and-acceptance.md",
-    "tools/backlog-register.md"
+    "tools/backlog-register.md",
+    "operations/water-dynamics-evaluation.md",
+    "operations/mainline-feature-evaluation.md"
   ],
   "navigation": [
     "README.md",
