@@ -78,19 +78,24 @@ jobs:
       matrix:
         target: [linux, windows]
     env:
-      GODOT_CPP_ROOT: ${{ runner.temp }}/godot-cpp
-      SCONS_PYTHON: ${{ runner.temp }}/scons/bin/python
       SCONS_JOBS: '2'
       CYBERSAND_REAL_CXX: /usr/bin/g++-13
       LINUX_CXX: /usr/bin/g++-13
-      LLVM_MINGW_ROOT: ${{ runner.temp }}/llvm-mingw
-      WINDOWS_CXX: ${{ runner.temp }}/llvm-mingw/bin/x86_64-w64-mingw32-g++
       TARGET: ${{ matrix.target }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: ${{ github.sha }}
           lfs: false
+      - name: Set pinned build paths on the runner
+        run: |
+          set -euo pipefail
+          printf '%s\n' \
+            "GODOT_CPP_ROOT=$RUNNER_TEMP/godot-cpp" \
+            "SCONS_PYTHON=$RUNNER_TEMP/scons/bin/python" \
+            "LLVM_MINGW_ROOT=$RUNNER_TEMP/llvm-mingw" \
+            "WINDOWS_CXX=$RUNNER_TEMP/llvm-mingw/bin/x86_64-w64-mingw32-g++" \
+            >> "$GITHUB_ENV"
       - name: Recover exact existing pinned dependencies
         run: bash tools/water_dynamics/prepare_dependencies.sh "$TARGET"
       - name: Compile all actual cumulative native inputs
