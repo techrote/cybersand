@@ -55,6 +55,7 @@ public:
     [[nodiscard]] Dictionary mechanical_owner_retire(const Dictionary& request);
     [[nodiscard]] Dictionary mechanical_interval_begin(const Dictionary& request);
     [[nodiscard]] Dictionary mechanical_segment_prepare(const Dictionary& request);
+    [[nodiscard]] Dictionary mechanical_segment_constrain(const Dictionary& identity, const Array& poses);
     [[nodiscard]] Dictionary mechanical_segment_commit(const Dictionary& identity,
         const Array& poses, const Dictionary& workbench_sample = Dictionary());
     [[nodiscard]] Dictionary mechanical_interval_complete(const Dictionary& request);
@@ -228,7 +229,7 @@ private:
     friend class CyberDemoBridge;
 
     enum class MechanicalPhase : std::uint8_t {
-        Idle, Ready, Prepared, AwaitingNativeTick, Complete, Cancelled, Partial, Held, Retired
+        Idle, Ready, Prepared, Constraint, AwaitingNativeTick, Complete, Cancelled, Partial, Held, Retired
     };
     struct MechanicalMaterialOwner {
         std::uint64_t session{}, id{}, generation{}, material_revision{}, geometry_revision{};

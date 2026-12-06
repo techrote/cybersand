@@ -5,7 +5,7 @@ extends "res://scripts/rapier_owned_session.gd"
 # status. There is deliberately no public caller-attestation/ACK entry point.
 const MAX_SEGMENTS: int = 16
 const NATIVE_METHODS: Array[String] = ["mechanical_interval_begin", "mechanical_segment_prepare",
-	"mechanical_segment_commit", "mechanical_interval_complete", "mechanical_interval_cancel",
+	"mechanical_segment_commit", "mechanical_segment_constrain", "mechanical_interval_complete", "mechanical_interval_cancel",
 	"mechanical_interval_status", "get_liquid_policy_session_generation", "mechanical_owner_bind", "mechanical_owner_retire"]
 
 var _native_world: Object
@@ -257,7 +257,16 @@ func _advance_segment(full_evidence: bool) -> Dictionary:
 	var receipt: Dictionary = _native_world.call("mechanical_segment_commit", _prepared_identity, payload.poses, payload.workbench_sample)
 	_last_native_receipt = receipt
 	if not receipt.get("accepted", false):
-		return _interval_quarantine("native_commit_" + str(receipt.get("reason", "refused")))
+		var continuation: Dictionary = {}
+		if receipt.get("recoverable", false) and receipt.get("reason", "") == "native_motion_constraint_required":
+			continuation = _recover_native_motion_constraint(receipt, payload, observation)
+		if not continuation.get("accepted", false):
+			return _interval_quarantine("native_commit_" + str(receipt.get("reason", "refused")))
+		receipt = continuation.get("native_receipt", {})
+		observation = continuation.get("observation", observation)
+		_last_native_receipt = receipt
+		if not receipt.get("accepted", false):
+			return _interval_quarantine("native_constraint_" + str(receipt.get("reason", "refused")))
 	var native_after: Dictionary = _native_world.call("mechanical_interval_status", false)
 	if (not _valid_native_identity(receipt.get("identity", {}), _completed_segments - 1, _manual_step_count)
 			or not _valid_native_identity(native_after.get("identity", {}))
@@ -275,6 +284,10 @@ func _advance_segment(full_evidence: bool) -> Dictionary:
 			"native_consumed_delta": _native_consumed_delta}
 	return {"accepted": true, "reason": "segment_completed", "observation": observation,
 		"native_receipt": receipt.duplicate(true), "status": interval_status()}
+
+
+func _recover_native_motion_constraint(_receipt: Dictionary, _payload: Dictionary, _observation: Dictionary) -> Dictionary:
+	return {}
 
 
 func _native_segment_payload(_observation: Dictionary) -> Dictionary:

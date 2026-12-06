@@ -40,7 +40,7 @@ bool CyberNativeCellWorld::mechanical_mutation_fenced() const noexcept {
     if (object_shard_m5_ && (object_shard_m5_->pending() ||
         (object_shard_m5_->debris && object_shard_m5_->debris->active()!=0))) return true;
     if (shard_owner() && shard_lab_->coordinator_->microfragment_active()) return true;
-    return mechanical_.phase == MechanicalPhase::Prepared ||
+    return mechanical_.phase == MechanicalPhase::Prepared || mechanical_.phase == MechanicalPhase::Constraint ||
         mechanical_.phase == MechanicalPhase::AwaitingNativeTick ||
         mechanical_.phase == MechanicalPhase::Partial || mechanical_.phase == MechanicalPhase::Held;
 }
@@ -176,6 +176,7 @@ Dictionary CyberNativeCellWorld::mechanical_interval_status(bool include_readbac
     case MechanicalPhase::Idle: break;
     case MechanicalPhase::Ready: phase = "ready"; break;
     case MechanicalPhase::Prepared: phase = "prepared"; break;
+    case MechanicalPhase::Constraint: phase = "constraint"; break;
     case MechanicalPhase::AwaitingNativeTick: phase = "awaiting_native_tick"; break;
     case MechanicalPhase::Complete: phase = "complete"; break;
     case MechanicalPhase::Cancelled: phase = "cancelled"; break;
@@ -208,7 +209,7 @@ Dictionary CyberNativeCellWorld::mechanical_interval_status(bool include_readbac
     // Internal scalar-frontier checks do not consume a second cohort export.
     // Authoritative commit still takes its own independent fresh readback.
     // Adverse held/partial/retired states always retain complete diagnostics.
-    if (include_readback || mechanical_.phase == MechanicalPhase::Held ||
+    if (include_readback || mechanical_.phase == MechanicalPhase::Constraint || mechanical_.phase == MechanicalPhase::Held ||
         mechanical_.phase == MechanicalPhase::Partial || mechanical_.phase == MechanicalPhase::Retired)
         out["readback"] = mechanical_readback();
     else out["observation_scope"] = "native-interval-frontier";
@@ -490,6 +491,20 @@ Dictionary CyberNativeCellWorld::mechanical_segment_commit(const Dictionary& ide
         if (!native_result.get("ok", false) || !native_result.get("applied", false) ||
             !native_result.get("pose_echo_complete", false) ||
             static_cast<std::int64_t>(native_result.get("semantic_tick", -1)) != static_cast<std::int64_t>(mechanical_.native_tick)) {
+            const Dictionary diagnostic=native_result.get("motion_diagnostic",Dictionary());
+            const bool recoverable=diagnostic.get("recoverable",false) &&
+                diagnostic.get("stage",String())=="protected_motion_claim" &&
+                diagnostic.get("predicate",String())=="live_native_motion_claim" &&
+                diagnostic.get("precommit_refusal",false) && diagnostic.get("poses_restored",false) &&
+                !diagnostic.get("material_committed",true) && !diagnostic.get("occupancy_committed",true);
+            if (recoverable) {
+                mechanical_.phase=MechanicalPhase::Constraint;
+                auto pending=mechanical_result(false,"native_motion_constraint_required");
+                pending["recoverable"]=true;
+                pending["identity"]=mechanical_identity(false);
+                pending["native_result"]=native_result.duplicate(true);
+                return pending;
+            }
             auto failed = mechanical_hold("native_material_motion_refused");
             failed["native_result"] = native_result.duplicate(true);
             return failed;
@@ -529,6 +544,62 @@ Dictionary CyberNativeCellWorld::mechanical_segment_commit(const Dictionary& ide
     mechanical_.internal_operation = false;
     record_native_failure("native mechanical segment commit", "unknown native exception");
     return mechanical_hold("native_segment_exception");
+}
+
+Dictionary CyberNativeCellWorld::mechanical_segment_constrain(
+        const Dictionary& identity, const Array& poses) try {
+    using namespace mechanical_interval_detail;
+    if (!mechanical_owner() || mechanical_.phase!=MechanicalPhase::Constraint ||
+        !same_dictionary(identity,mechanical_identity(false)))
+        return mechanical_result(false,"native_constraint_identity");
+    if (!mechanical_world_matches() ||
+        poses.size()>static_cast<std::int64_t>(cybersand::object_shard::OwnerReadback::kBodySlots))
+        return mechanical_hold("native_constraint_frontier");
+    const auto before=mechanical_readback();
+    if (revision_!=mechanical_.prepared_revision ||
+        static_cast<std::uint64_t>(static_cast<std::int64_t>(before["material_revision"]))!=mechanical_.prepared_material_revision ||
+        Array(before["cohort"])!=mechanical_.prepared_cohort)
+        return mechanical_hold("native_constraint_native_frontier_changed");
+    if (!shard_owner()) return mechanical_hold("native_constraint_requires_shard_owner");
+    const auto& diagnostic=shard_lab_->coordinator_->motion_diagnostic();
+    if (!diagnostic.valid || !diagnostic.recoverable ||
+        std::string_view(diagnostic.stage)!="protected_motion_claim" ||
+        std::string_view(diagnostic.predicate)!="live_native_motion_claim" ||
+        !object_shard_m5_ || !object_shard_m5_->debris ||
+        !object_shard_m5_->debris->has_motion_claim({
+            static_cast<int>(diagnostic.source_x),static_cast<int>(diagnostic.source_y)}))
+        return mechanical_hold("native_constraint_claim_changed");
+    mechanical_.internal_operation=true;
+    Dictionary native_result=shard_lab_->constrain_motion(poses,"previous_native_pose",Array());
+    mechanical_.internal_operation=false;
+    const auto material_after=shard_lab_->coordinator_->world_material_revision();
+    mechanical_.material_effects_committed=mechanical_.material_effects_committed ||
+        material_after!=mechanical_.prepared_material_revision;
+    if (!native_result.get("ok",false) || !native_result.get("applied",false) ||
+        !native_result.get("pose_echo_complete",false) ||
+        static_cast<std::int64_t>(native_result.get("semantic_tick",-1))!=static_cast<std::int64_t>(mechanical_.native_tick)) {
+        auto failed=mechanical_hold("native_motion_constraint_refused");
+        failed["native_result"]=native_result.duplicate(true);
+        return failed;
+    }
+    mechanical_.occupancy_committed=true;
+    ++mechanical_.committed_native_operations;
+    ++mechanical_.completed_segments;
+    mechanical_.phase=mechanical_.completed_segments==mechanical_.segment_count
+        ? MechanicalPhase::AwaitingNativeTick : MechanicalPhase::Ready;
+    auto result=mechanical_result(true,"native_segment_constrained");
+    result["identity"]=identity.duplicate(true);
+    result["native_result"]=native_result;
+    result["constraint_applied"]=true;
+    return result;
+} catch (const std::exception& error) {
+    mechanical_.internal_operation=false;
+    record_native_failure("native mechanical contact continuation",error.what());
+    return mechanical_hold("native_constraint_exception");
+} catch (...) {
+    mechanical_.internal_operation=false;
+    record_native_failure("native mechanical contact continuation","unknown native exception");
+    return mechanical_hold("native_constraint_exception");
 }
 
 Dictionary CyberNativeCellWorld::mechanical_interval_complete(const Dictionary& request) {

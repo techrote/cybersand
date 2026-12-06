@@ -117,6 +117,8 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("mechanical_segment_prepare", "request"), &CyberNativeCellWorld::mechanical_segment_prepare);
     ClassDB::bind_method(D_METHOD("mechanical_segment_commit", "identity", "poses", "workbench_sample"),
         &CyberNativeCellWorld::mechanical_segment_commit, DEFVAL(Dictionary()));
+    ClassDB::bind_method(D_METHOD("mechanical_segment_constrain", "identity", "poses"),
+        &CyberNativeCellWorld::mechanical_segment_constrain);
     ClassDB::bind_method(D_METHOD("mechanical_interval_complete", "request"), &CyberNativeCellWorld::mechanical_interval_complete);
     ClassDB::bind_method(D_METHOD("mechanical_interval_cancel", "request"), &CyberNativeCellWorld::mechanical_interval_cancel);
     ClassDB::bind_method(D_METHOD("mechanical_interval_status", "include_readback"), &CyberNativeCellWorld::mechanical_interval_status, DEFVAL(true));
