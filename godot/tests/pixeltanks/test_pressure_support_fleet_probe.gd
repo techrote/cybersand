@@ -155,7 +155,7 @@ func _trial(with_peer: bool) -> void:
 		if not runtime.spawn_vehicle(peer,Vector2(700,FLOOR-30)):
 			invalid.append("stationary peer spawn: "+runtime.last_error)
 		else:
-			runtime.select_vehicle(int(runtime.fleet[0].id))
+			runtime.select_vehicle(0)
 	if not _hold(runtime,180,samples,"settle"):
 		runtime.close();runtime.free();await process_frame
 		return
