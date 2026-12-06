@@ -190,6 +190,18 @@ jobs:
           timeout 1200 "$GODOT_BIN" --headless --path godot --script res://tests/pixeltanks/test_engineering_work_cycles.gd > evidence/bearing-work-cycles.log 2>&1
           grep '^ENGINEERING_WORK_CYCLES ' evidence/bearing-work-cycles.log
           if grep -E 'SCRIPT ERROR:|^ERROR:' evidence/bearing-work-cycles.log; then exit 1; fi
+      - name: Selected bearing continuation and product-level disturbed-ground proofs
+        if: ${{ !cancelled() && env.GODOT_BIN != '' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/pixeltanks/resource_telemetry.py before-product-proofs > evidence/resources-before-product-proofs.json
+          export MECHANOGENESIS_SOURCE_SHA="$GITHUB_SHA"
+          export GODOT_SILENCE_ROOT_WARNING=1
+          timeout 2400 "$GODOT_BIN" --headless --path godot --script res://tests/pixeltanks/test_pressure_support_product_proofs.gd > evidence/pressure-support-product-proofs.log 2>&1
+          grep '^PRESSURE_SUPPORT_PRODUCT_PROOFS ' evidence/pressure-support-product-proofs.log
+          if grep -E 'SCRIPT ERROR:|^ERROR:' evidence/pressure-support-product-proofs.log; then exit 1; fi
+          python3 tools/pixeltanks/resource_telemetry.py after-product-proofs > evidence/resources-after-product-proofs.json
       - name: Record handoff and failures
         if: always()
         run: python3 tools/pixeltanks/resource_telemetry.py handoff > evidence/resources-handoff.json
