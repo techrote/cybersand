@@ -57,7 +57,7 @@ class PlanAndReadback(unittest.TestCase):
     def test_matching_default_and_enabled_receipts_are_distinct(self):
         for enabled in (False, True):
             case = replace(worker(), flags=(*worker().flags, "--", *subject.OPT_IN)) if enabled else worker()
-            record = {"checks": 72, "failures": [], "startup_wet": enabled, "startup_mask": 15 if enabled else 0,
+            record = {"checks": 74, "failures": [], "startup_wet": enabled, "startup_mask": 15 if enabled else 0,
                       "startup_profiles": enabled, "workers": 2}
             text = "MATERIAL_PRIMITIVES_WORKER_RESULT " + json.dumps(record) + "\n"
             self.assertEqual(subject.completion(case, text, "a" * 40), record)
@@ -70,7 +70,7 @@ class PlanAndReadback(unittest.TestCase):
             with self.assertRaises(ValueError):
                 subject.completion(case, text + text, "a" * 40)
             with self.assertRaises(ValueError):
-                subject.completion(case, text.replace('"checks": 72', '"checks": 72, "checks": 72'), "a" * 40)
+                subject.completion(case, text.replace('"checks": 74', '"checks": 74, "checks": 74'), "a" * 40)
 
 
 class RepositoryControls(unittest.TestCase):
@@ -156,7 +156,7 @@ elif name=="test_material_primitives_worker":
     enabled="--sand-wetting" in sys.argv
     if not enabled:
         print("ERROR: deliberate earlier application failure");sys.exit(1)
-    print("MATERIAL_PRIMITIVES_WORKER_RESULT "+json.dumps({"checks":72,"failures":[],"startup_wet":True,"startup_mask":15,"startup_profiles":True,"workers":2}))
+    print("MATERIAL_PRIMITIVES_WORKER_RESULT "+json.dumps({"checks":74,"failures":[],"startup_wet":True,"startup_mask":15,"startup_profiles":True,"workers":2}))
 ''')
         native_file, rapier_file = self.outer / "native.so", self.outer / "rapier.so"
         native_file.write_bytes(b"synthetic native")

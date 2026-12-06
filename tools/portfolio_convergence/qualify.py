@@ -206,7 +206,7 @@ def completion(case, text, source):
             loads_json(tails[0])
         record = sessions.completion(text, marker, expected_source=source)
         enabled = "--sand-wetting" in case.flags
-        admission.require(record.get("checks") == 72
+        admission.require(record.get("checks") == 74
             and record.get("startup_wet") is enabled and record.get("startup_profiles") is enabled
             and type(record.get("startup_mask")) is int and record["startup_mask"] == (15 if enabled else 0)
             and type(record.get("workers")) is int and record["workers"] == 2,
