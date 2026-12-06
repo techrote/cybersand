@@ -33,6 +33,10 @@ mandatory successor obligations. The later complete-job audit adds the explicit
 joint Reciprocal consumer obligation; newly generated registers contain nine
 additional mandatory requirements. The earlier intake snapshot remains intact.
 Neither snapshot is a final programme pass.
+The later [explicit 008 performance disposition](prospective-performance-disposition.md)
+adds a tenth mandatory observation for actual predecessor costs. It preserves the
+original failed cost job and requires separately complete measured costs and A/B
+science; scientific parity alone still cannot satisfy it.
 It also retains the complete 007 register at intake head `cb5faaec`, SHA256
 `d23fc6020bc60dada3b057a4cf32ef8bbe564432ee43c34558e4974c410d95a4`,
 with an explicit mapping into current requirement identities. Its original

@@ -1,0 +1,194 @@
+{
+  "actual_preserved_failure": {
+    "cause": "The M1-valid fixed-time inactive precondition is not met by accepted expanded M2 biology. This is a semantic precondition refusal, not a comparative timing-ratio failure.",
+    "cut_event_written": false,
+    "exact_log": "MEGAFLORA_SCALE_FAIL rested cut fixture has not reached sleep\n",
+    "failed_case_workers": [
+      1,
+      4
+    ],
+    "final_summary_written": false,
+    "historical_lineage": "M1 source 19f98 reaches first zero-work rest at 2774 and passes; M2 source 867b31 and the selected successor first reach zero-work rest at 8294 and refuse before 8192, as recorded in the retained closure003 scientific lineage.",
+    "last_active_blocks_after": 16,
+    "last_moved_cells": 61,
+    "process_returncode": 1,
+    "recorded_ticks": 8191
+  },
+  "fresh_rejected_a4_review": {
+    "artifact_id": 15977328525,
+    "completed_result_reductions": 40,
+    "not_final_restored_source_admission": true,
+    "only_failures_match_original_rest_case": true,
+    "original_status": "failed",
+    "process_logs_authenticated": 47,
+    "sha256": "7a84ed00e4c1167fa9be1624abf21f895873c7d7167f6a9fa40f002c9bfe585c",
+    "workflow_run_id": 47623368733
+  },
+  "historical_requirement_status": "failed",
+  "original_classification": "Advisory native timing; registered95% acceptance gate remains separate",
+  "original_job_name": "Botanical active growth, maturity and predecessor comparison",
+  "original_predecessor": "19f98ffbfe9d7c3d4678943a64269ac4a0f7d31d",
+  "original_predicates": {
+    "candidate_native_seconds_per_process": 600,
+    "complete_scale_extent_family_windows": 18,
+    "complete_scale_windows": 25,
+    "complete_worker_content_parity": true,
+    "exact_water_conserved": true,
+    "full_process_population_must_succeed": true,
+    "ordinary95_percent_gate_is_separate": true,
+    "original_pair_cases": [
+      "isolated-2048x1024",
+      "grove-2048x1024",
+      "wide-forest-8192x1024",
+      "rested-cut-recovery-2048x1024"
+    ],
+    "predecessor_p99_ratio_ceiling": null,
+    "predecessor_pair_workers": [
+      1,
+      4
+    ],
+    "predecessor_throughput_ratio_floor": null,
+    "process_wall_seconds": 1200,
+    "requested_supported_save_restore_continuation_ticks": 64,
+    "required_extents": [
+      "512x512",
+      "1024x512",
+      "1024x1024",
+      "2048x1024",
+      "4096x1024",
+      "8192x1024"
+    ],
+    "required_families": [
+      "monument",
+      "forest",
+      "fungal"
+    ],
+    "same_authored_recipe_and_requested_ticks_across_predecessor_pair": true,
+    "same_compiler_and_compile_flags": true,
+    "wake_observer_content_equal": true,
+    "world_failure_refused": true
+  },
+  "original_requirement_id": "botanical-original-costs",
+  "original_rest_case": {
+    "authored_recipe_sha256": "e7bc61611d28a096f6f63e08641e9d5c75e1919bb34cc56b78fdaf852f1655fa",
+    "damage_rectangle": [
+      256,
+      789,
+      1536,
+      3
+    ],
+    "height": 1024,
+    "intervention_before_tick": 8192,
+    "intervention_guard": "latest.active_blocks_after == 0",
+    "name": "rested-cut-recovery-2048x1024",
+    "planned_ticks": 16384,
+    "post_mutation_update_rows_inclusive": 8193,
+    "width": 2048
+  },
+  "physical_owner_acceptance": false,
+  "production_publication_authorized": false,
+  "prospective_008_cost_disposition_required_predicates": {
+    "M1_vs_modern_pure_timing_under_A_or_B_claimed": false,
+    "all25_scale_windows_complete": true,
+    "all_native_durations_and_unfavorable_comparative_ratios_required": true,
+    "all_original_process_outcomes_and_ledgers_preserved": true,
+    "all_six_non_rest_predecessor_pairs_complete": true,
+    "authority": "Current owner008 mandate authorises explicit machine-readable disposition where historical contract ambiguity remains; the principal adopted this scoped prospective performance disposition. Earlier007 scientific authority alone does not cover costs.",
+    "complete_final_source_delayed_cost_registration_required": true,
+    "fixed_delayed_cut_relabelled_as_B": false,
+    "fresh_final_restored_source_execution_pending": true,
+    "full_work_and_literal_witness_equivalence_within_each_source_required": true,
+    "numeric_predecessor_ratio_waiver_needed": false,
+    "only_allowed_original_failures": [
+      "compare-rested-cut-recovery-2048x1024-candidate-w1",
+      "compare-rested-cut-recovery-2048x1024-candidate-w4"
+    ],
+    "original_botanical_cost_requirement_status_remains": "failed",
+    "original_m1_rest_predecessor_runs_preserved": true,
+    "original_native_candidate_deadlines_preserved": true,
+    "separate_original_time_A_and_observation_derived_B_scientific_admission_required": true
+  },
+  "required_for_hosted_admission": true,
+  "schema": "cybersand.megaflora-008.original-botanical-cost-contract-recovery.v1",
+  "separate_008_cost_registration": {
+    "adverse_whole_window_ratios_retained": true,
+    "candidate_native_deadline_seconds": 600,
+    "cross_lineage_state_equality_claimed": false,
+    "exact_recovery_update_rows": 8193,
+    "historical_failures_relabelled": false,
+    "intervention_before_tick": 32768,
+    "literal_quiet_updates_verified": 256,
+    "observation_derived_protocol_B_claimed": false,
+    "processes": 12,
+    "pure_timing_order": [
+      "control",
+      "candidate",
+      "candidate",
+      "control"
+    ],
+    "pure_timing_separate_from_literal_witness": true,
+    "same_recipe_and_cut_geometry": true,
+    "schema": "cybersand.megaflora-008.predecessor-recovery-registration.v1",
+    "whole_window_ticks": 49152,
+    "witness_order": [
+      "control",
+      "candidate"
+    ],
+    "workers": [
+      1,
+      4
+    ]
+  },
+  "source_inputs": [
+    {
+      "bytes": 8825,
+      "commit": "3c5e95ca71f5b4276e2607979ae6d11378b51a32",
+      "path": "tools/megaflora002/performance.py",
+      "sha256": "5589a87ff8f25f7e6176abd5621b3364aaa25537e2dfb90e6e7580bfb3c0b9c9",
+      "url": "https://github.com/techrote/cybersand/blob/3c5e95ca71f5b4276e2607979ae6d11378b51a32/tools/megaflora002/performance.py"
+    },
+    {
+      "bytes": 10357,
+      "commit": "5e8e6b2f80a40c41bad7323a9f3a13754389f167",
+      "path": "tools/megaflora002/performance.py",
+      "sha256": "b3b15caa085e7cbcd0a5d086c21dd5e5c45d0336c659eaf924f9dd6f68969f97",
+      "url": "https://github.com/techrote/cybersand/blob/5e8e6b2f80a40c41bad7323a9f3a13754389f167/tools/megaflora002/performance.py"
+    },
+    {
+      "bytes": 32176,
+      "commit": "5e8e6b2f80a40c41bad7323a9f3a13754389f167",
+      "path": "native/bench/megaflora_scale.cpp",
+      "sha256": "c67ef016aa2474f53a66c606816de9505355a437674690ffe49988889dc0320c",
+      "url": "https://github.com/techrote/cybersand/blob/5e8e6b2f80a40c41bad7323a9f3a13754389f167/native/bench/megaflora_scale.cpp"
+    },
+    {
+      "bytes": 28690,
+      "commit": "19f98ffbfe9d7c3d4678943a64269ac4a0f7d31d",
+      "path": "native/bench/megaflora_scale.cpp",
+      "sha256": "aeca8c71e59227813eff24c206ceb0406d6c1a755a09d20865c8a584d29bb6e8",
+      "url": "https://github.com/techrote/cybersand/blob/19f98ffbfe9d7c3d4678943a64269ac4a0f7d31d/native/bench/megaflora_scale.cpp"
+    },
+    {
+      "bytes": 10170,
+      "commit": "cb5faaec72ac93fe2afe8d0c8cda84f3988b829f",
+      "path": "docs/audits/material-renaissance-admission-closure-003/botanical-original-costs.md",
+      "sha256": "0c84ca755bebba3da78cd732a71298c30e76235b703d58cf5475e824e8aa92bd",
+      "url": "https://github.com/techrote/cybersand/blob/cb5faaec72ac93fe2afe8d0c8cda84f3988b829f/docs/audits/material-renaissance-admission-closure-003/botanical-original-costs.md"
+    },
+    {
+      "bytes": 10468,
+      "commit": "cb5faaec72ac93fe2afe8d0c8cda84f3988b829f",
+      "path": "docs/audits/material-renaissance-admission-closure-003/early-cut-scientific-adjudication.md",
+      "sha256": "97d0680ed99ecad677ee9d0431eb18608f4ba7247ce160f9f6ff4ed30703097d",
+      "url": "https://github.com/techrote/cybersand/blob/cb5faaec72ac93fe2afe8d0c8cda84f3988b829f/docs/audits/material-renaissance-admission-closure-003/early-cut-scientific-adjudication.md"
+    },
+    {
+      "bytes": 65037,
+      "commit": "cb5faaec72ac93fe2afe8d0c8cda84f3988b829f",
+      "path": "docs/audits/material-renaissance-admission-closure-003/historical-admission-register.json",
+      "sha256": "17d0a3b0e697f7f0fce492d096761ed236e2ccb04b2153a97fc3bc7bd1aec5fd",
+      "url": "https://github.com/techrote/cybersand/blob/cb5faaec72ac93fe2afe8d0c8cda84f3988b829f/docs/audits/material-renaissance-admission-closure-003/historical-admission-register.json"
+    }
+  ],
+  "status": "CONTRACT-RECOVERED-ORIGINAL-FAILURE-PRESERVED"
+}

@@ -1,0 +1,220 @@
+{
+  "schema": "cybersand.megaflora-008.cumulative-adoption.v1",
+  "mission": "MEGAFLORA-DEFINITIVE-COMPLETION-008",
+  "target_programme": "CUMULATIVE-MECHANICAL-MATERIAL-CONVERGENCE-001",
+  "disposition": "Experimental / Draft / HOLD",
+  "repository": "https://github.com/techrote/cybersand",
+  "pull_request": 967,
+  "principal_pr": 945,
+  "material_dependency_pr": 887,
+  "programme_issue": 839,
+  "selected_product": {
+    "source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+    "source_tree": "8337bea4497d4e1b6f85be2099172ed579f6219b",
+    "implementation_restoration_commit": "0db67b88d675d4bf6b70853a65fdb4676806f456",
+    "frozen_predecessor": "023fd847a904a1e05d549acd3de6c7178445145a",
+    "strong_original_native_baseline": "5e8e6b2f80a40c41bad7323a9f3a13754389f167",
+    "product_git_trees": {
+      "native": "33eb31b6b14a447859b04d8a519d162f2b3e69ee",
+      "native/src": "31811d85ae53669f6b9dc0d0dfb637dd4e07cc78",
+      "native/include": "d6c0d28bfcceec1ad2a049e1ba54b7387e7b802c",
+      "native/bench": "1a4e0b3ad70fd2e2f8e771f92e69e07aef32c000",
+      "godot": "0a11a32595990992c2868b86953bb8694ef4c484",
+      "godot/native_extension": "2e19d33c9511d8d7be941687610670594e318be4",
+      "godot/scripts": "f53c143ce8f0ec72a649e41ab515729f3f3988e9",
+      "godot/shaders": "ae3db137a477f229ad192138c89e33a296eaaf30",
+      "materials": "1496a462bd271e3e5cb7c2414f49022fc4c1258c",
+      "materials/catalogue": "97135e28cb7a08699c757105444081ea03873669"
+    },
+    "current_delivery_apparatus": "6beaa2f9245773607ae8abea9f7973a5f7e941de",
+    "delivery_apparatus_tree": "9687e3c3e4f0e03700a7985f982d3d8cb8d048e4",
+    "native_or_application_rebuild_for_apparatus_only_repair": false
+  },
+  "retained_functionality": {
+    "material_slots": 198,
+    "botanical_species": 31,
+    "original_authored_landscapes": 23,
+    "additional_living_landscapes": 8,
+    "persistent_cell_bytes": 8,
+    "planning_radius": 1,
+    "presentation_rectangle_cap": 32768,
+    "exact_worker_count_equivalence_required": true,
+    "biology_modified_for_qualification": false
+  },
+  "selection": {
+    "selected": "Complete original selected native implementation; exact native source/header tree restoration. Delivery, provenance, observation and admission corrections are separately versioned.",
+    "ordinary_bypass": {
+      "selected": false,
+      "rejected_qualification_source": "a4c76d2b780c73363845674ff4fe8f8e96f9f733",
+      "causal_comparison_run": 47624191452,
+      "supported_cpu": "AMD EPYC 9V74",
+      "case": "sparse-rest 2048x2048 workers=4",
+      "median_retention": 0.907744213843,
+      "p99_ratio": 1.140513552068,
+      "artifact_id": 15977139971,
+      "artifact_sha256": "a996f35d4bdb6cfdadf4f2222177bac51e22d74bf8915dc5d42f4799c9f06657"
+    },
+    "unselected": [
+      "B1 dispatch",
+      "B2 dispatch",
+      "research/megaflora-007-direction-elision",
+      "local reaction-participant table diagnostic",
+      "local compact-cursor diagnostic"
+    ]
+  },
+  "unchanged_performance_limits": {
+    "ordinary_median_retention_floor": 0.95,
+    "ordinary_p99_ratio_ceiling": 1.1,
+    "original_largest_forest_candidate_native_seconds": 600,
+    "extended_control_observations_separately_registered": true,
+    "advisory_predecessor_numeric_ratio_threshold": null
+  },
+  "registered_runs": [
+    {
+      "id": 47628568126,
+      "url": "https://github.com/techrote/cybersand/actions/runs/47628568126",
+      "role": "complete original and prospective source qualification",
+      "executed_product_source": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+      "apparatus_source": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+      "independent_final_review": "pending"
+    },
+    {
+      "id": 47629145617,
+      "url": "https://github.com/techrote/cybersand/actions/runs/47629145617",
+      "role": "original native preservation and extraction supplements",
+      "executed_product_source": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+      "apparatus_source": "6beaa2f9245773607ae8abea9f7973a5f7e941de",
+      "independent_final_review": "pending"
+    },
+    {
+      "id": 47629145604,
+      "url": "https://github.com/techrote/cybersand/actions/runs/47629145604",
+      "role": "separately registered bounded process retirement observation",
+      "executed_product_source": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+      "apparatus_source": "6beaa2f9245773607ae8abea9f7973a5f7e941de",
+      "independent_final_review": "pending"
+    },
+    {
+      "id": 47629145593,
+      "url": "https://github.com/techrote/cybersand/actions/runs/47629145593",
+      "role": "compact compiler-free Windows producer and fresh graphical consumer",
+      "executed_product_source": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+      "apparatus_source": "6beaa2f9245773607ae8abea9f7973a5f7e941de",
+      "independent_final_review": "pending"
+    },
+    {
+      "id": 47629145610,
+      "url": "https://github.com/techrote/cybersand/actions/runs/47629145610",
+      "role": "inherited engineering archive and original independent consumers",
+      "executed_product_source": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+      "apparatus_source": "6beaa2f9245773607ae8abea9f7973a5f7e941de",
+      "independent_final_review": "pending"
+    }
+  ],
+  "frozen_request_identity": {
+    ".github/megaflora-008-qualification.json": {
+      "source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+      "git_blob": "c4654b2acabb5a2c651683564b713a96708a5992",
+      "sha256": "37692be63619832952cab9013255b3eb5b0c395731541a45e183a92bdb653ed2"
+    },
+    ".github/megaflora-008-supplements.json": {
+      "source_commit": "6beaa2f9245773607ae8abea9f7973a5f7e941de",
+      "git_blob": "8c87e9c994ae5d60b89fbe5d26bdc9e4809c2f51",
+      "sha256": "59f4ac567a75d34d33ec09748650a56589a1a33fe21b34bc50b7dc0f4f389371"
+    },
+    ".github/megaflora-008-residency-observation.json": {
+      "source_commit": "6beaa2f9245773607ae8abea9f7973a5f7e941de",
+      "git_blob": "bcded9b0394c9eefdde5dcc73d6e4753a4ed40da",
+      "sha256": "40e66393742c36e35fcdc33506dc0d8bc616c24728bf5338b56123148312ac29"
+    },
+    ".github/qualification/megaflora_delivery_008_compact_request.json": {
+      "source_commit": "6beaa2f9245773607ae8abea9f7973a5f7e941de",
+      "git_blob": "93a716d880004aaada98c6d4703d2bee0837b000",
+      "sha256": "1890059b30bd25eba5eb5d14b6ba9e57a6586243172de66262a76ad63d7fc299"
+    },
+    ".github/qualification/megaflora_delivery_008_engineering_request.json": {
+      "source_commit": "6beaa2f9245773607ae8abea9f7973a5f7e941de",
+      "git_blob": "9c59f3182a2b0a093d2d9e6d4c83bf64069d9611",
+      "sha256": "570fa4fe4f07ed2342508d6ee579255572ddb7a9744d2388f02cab290e7fcd1b"
+    }
+  },
+  "required_admission": {
+    "original_requirement_identities": 45,
+    "original_mandatory_requirements": 37,
+    "additional_mandatory_requirements": 10,
+    "all_original_outcomes_retained": true,
+    "scientific_successor_a": "Original-time disturbance while genuinely active, equivalent geometry and matched recovery.",
+    "scientific_successor_b": "Observation-derived sustained maturity with 256 genuine quiet updates, equivalent disturbance and matched recovery.",
+    "fixed_delayed_predecessor_supplement_is_protocol_b": false,
+    "prospective_performance_contract": "MEGAFLORA-008-PROSPECTIVE-PREDECESSOR-COST-001",
+    "historical_tick8192_refusals_relabelled": false,
+    "original_red_workflows_relabelled_as_success": false,
+    "authoritative_ledger_status": "pending independent final-source reduction"
+  },
+  "portable_payloads": {
+    "compact_owner_evaluator": {
+      "status": "pending final producer and independent consumer",
+      "compiler_required": false,
+      "python_required": false,
+      "git_required": false,
+      "launchers": [
+        "Verify Package.cmd",
+        "Open Workbench.cmd",
+        "Scientific Recovery.cmd",
+        "Compare Native.cmd"
+      ],
+      "qualification": "Eight displayed Living Landscapes, meaningful editing/cutting/Undo, authored reopen followed by 128 actual native updates, all 31 authored recipes, fresh isolated profile and unrelated working directory, natural shutdown, immutable package integrity before and after."
+    },
+    "engineering_qualification_archive": {
+      "status": "pending final producer and original consumers",
+      "owner_distribution_required": false,
+      "qualification": "Original six-process extraction contract, relocated material auditions and original 23 displayed botanical landscapes, toolchain-dependent authoring consumers and natural owner-launch shutdown.",
+      "may_substitute_for_compact_graphical_consumer": false
+    }
+  },
+  "cross_programme_coordination": {
+    "foundation_pr": 966,
+    "observed_foundation_source": "dacc837fe4a6d1b6a67661764c028ad91f24fd4f",
+    "foundation_donor_selected_here": false,
+    "shared_paths_requiring_explicit_resolution": [
+      "godot/scripts/main.gd",
+      "godot/shaders/material_palette.gdshader",
+      "godot/shaders/material_emission.gdshader",
+      "godot/native_extension/cyber_native_cell_world.cpp",
+      "godot/native_extension/cyber_native_cell_world.hpp",
+      "tools/material_catalogue/botanical_optimizations.py",
+      "tools/material_catalogue/test_botanical_optimizations.py"
+    ],
+    "rule": "Preserve the complete 008 source transition chain and all material/biological semantics. Qualify any combined presentation source under the original graphical watchdogs and unchanged rectangle cap; do not relabel standalone evidence as combined-source evidence."
+  },
+  "downstream_adoption": {
+    "mode": "Full cumulative source adoption after the receiving programme authorizes integration; preserve #887 ancestry and #945 functionality.",
+    "source_selection_is_a_native_dispatch_redesign": false,
+    "product_input_identity_must_match_before_evidence_reuse": true,
+    "different_native_inputs_require_fresh_science_worker_and_performance_evidence": true,
+    "different_application_or_runtime_inputs_require_fresh_affected_graphical_and_runtime_evidence": true,
+    "apparatus_changes_must_have_separate_commits_and_hashes": true,
+    "selected_source_can_be_merged_automatically": false
+  },
+  "publication_and_acceptance": {
+    "ready_promotion_authorized": false,
+    "merge_authorized": false,
+    "production_runtime_pointer_update_authorized": false,
+    "production_runtime_pointer_update_performed": false,
+    "original_final_runtime_lfs_publication_requirement": "mandatory, intentionally not executed under current Draft/HOLD direction",
+    "candidate_runtime_provenance_is_production_publication": false,
+    "physical_owner_acceptance": false,
+    "owner_platform": {
+      "os": "Windows 11",
+      "cpu": "Ryzen 5 5600X",
+      "gpu": "NVIDIA TITAN RTX",
+      "resolution": "1920x1080",
+      "engine": "Godot 4.7 Compatibility"
+    },
+    "hosted_results_are_physical_owner_acceptance": false
+  },
+  "technical_readiness": {
+    "current_requested_draft_stage_requirements_satisfied": false,
+    "reason": "Final source-bound campaigns and independent reductions are still running; this manifest records immutable adoption identity and does not pre-credit their outcomes."
+  }
+}

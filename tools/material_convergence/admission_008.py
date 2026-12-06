@@ -13,6 +13,7 @@ from collections import Counter
 from copy import deepcopy
 import hashlib
 import json
+import math
 from pathlib import Path
 import re
 import subprocess
@@ -32,8 +33,22 @@ EXTRA_REQUIREMENTS = (
     'living-landscapes-windows-graphical', 'portable-windows-producer',
     'portable-windows-independent-consumer', 'cumulative-adoption-manifest',
     'source-dependent-reciprocal-consumers',
+    'prospective-predecessor-performance-contract',
 )
 SUCCESSORS = frozenset(EXTRA_REQUIREMENTS[:3])
+PERFORMANCE_SUCCESSOR = 'prospective-predecessor-performance-contract'
+PERFORMANCE_PROTOCOL = 'MEGAFLORA-008-PROSPECTIVE-PREDECESSOR-COST-001'
+PERFORMANCE_AUTHORITY = {
+    'source': 'Owner message: MEGAFLORA-DEFINITIVE-COMPLETION-008, 6 December 2026, section 3',
+    'instruction': 'Resolve the original largest forest 8192×1024 performance and predecessor-comparison obligations. Preserve original candidate deadlines, distinguish censored controls and retain separately registered extended control observations.',
+    'contract_disposition_instruction': 'Where historical contract ambiguity remains, establish an explicit machine-readable disposition rather than silently replacing the requirement.',
+    'scope': 'Only the fixed tick-8192 global-rest precondition inside the advisory predecessor-cost campaign receives a prospective disposition. Preserve its original FAIL and every original population. Require actual independently reduced predecessor costs and separately qualified A/B science. No throughput, tail, native deadline, largest-forest, worker, storage, graphical or publication requirement is waived.',
+    'original_timing_classification': 'Sequential advisory native scale campaign; the registered 95% gate is separate.',
+    'original_predecessor_ratio_threshold': None,
+    'supersession_is_automatic_from_science_alone': False,
+    'fixed_tick_32768_supplement_is_protocol_b': False,
+    'fresh_owner_adjudication_required': False,
+}
 NATIVE_PATHS = ('native/include', 'native/src')
 SCIENCE_PATHS = NATIVE_PATHS + (
     'native/bench/megaflora_scale.cpp',
@@ -60,6 +75,61 @@ AUTHORITY = {
 def require(condition, message):
     if not condition:
         raise ValueError('Megaflora 008 admission: ' + message)
+
+
+def performance_contract_review(value):
+    """Join actual full-cost evidence without relabelling the red original job.
+
+    The independent raw reducers supply the observations; this admission join
+    verifies complete populations and keeps fixed delayed timing separate from
+    observation-derived scientific protocol B.
+    """
+    require(isinstance(value, dict) and value.get('protocol') == PERFORMANCE_PROTOCOL,
+            'explicit prospective predecessor cost registration required')
+    exact = {
+        'original_requirement_outcome': 'FAIL', 'original_process_receipts': 47,
+        'original_native_processes': 42, 'original_scale_windows_complete': 25,
+        'original_wake_observer_windows_complete': 1, 'original_complete_predecessor_pairs': 6,
+        'original_predecessor_rested_windows_complete': 2,
+        'original_candidate_native_budget_seconds': 600, 'original_predecessor_native_budget_seconds': 600,
+        'cost_control_source': '19f98ffbfe9d7c3d4678943a64269ac4a0f7d31d',
+        'cost_workers': [1, 4], 'cost_full_updates': 49152, 'cost_fixed_cut_before_tick': 32768,
+        'cost_matched_recovery_updates': 8193, 'cost_timing_processes': 8, 'cost_witness_processes': 4,
+        'literal_quiet_updates_per_witness': 256, 'cost_candidate_native_budget_seconds': 600,
+        'cost_predecessor_native_budget_seconds': 600, 'cost_cut_selection': 'registered-fixed-delay',
+        'cost_is_observation_derived_protocol_b': False, 'cost_primary_timing_contains_literal_witness': False,
+        'cost_all_growth_quiet_and_recovery_intervals_retained': True,
+        'same_authored_recipe_and_requested_windows_verified': True,
+        'actual_source_binary_and_raw_input_custody_verified': True,
+        'same_source_timing_witness_and_worker_semantics_exact': True,
+        'all_unfavorable_cost_ratios_retained': True, 'new_predecessor_numeric_threshold': None,
+        'other_original_failures_waived': False, 'biology_changed_for_qualification': False,
+    }
+    for key, expected in exact.items():
+        observed = value.get(key)
+        require(key in value and type(observed) is type(expected) and observed == expected,
+                'prospective predecessor cost predicate differs: ' + key)
+    refusals = value.get('original_fixed_time_refusals', [])
+    require(isinstance(refusals, list) and all(isinstance(r, dict) for r in refusals)
+            and [r.get('workers') for r in refusals] == [1, 4],
+            'both original predecessor refusals must remain')
+    for refusal in refusals:
+        require(refusal.get('completed_updates') == 8191 and refusal.get('cut_events') == 0
+                and type(refusal.get('active_blocks_after')) is int and refusal['active_blocks_after'] > 0
+                and refusal.get('message') == 'MEGAFLORA_SCALE_FAIL rested cut fixture has not reached sleep',
+                'only the actual fixed-time rest refusal can receive this disposition')
+    costs = value.get('reported_costs', [])
+    require(isinstance(costs, list) and all(isinstance(r, dict) for r in costs)
+            and [r.get('workers') for r in costs] == [1, 4], 'both actual predecessor cost populations are required')
+    for row in costs:
+        require(isinstance(row.get('phases'), dict) and set(row['phases']) ==
+                {'full', 'matched_post_damage', 'full_post_damage'}, 'complete elapsed and recovery cost phases required')
+        for phase in row['phases'].values():
+            require(isinstance(phase, dict), 'reported cost phase must be an object')
+            for key in ('candidate_over_predecessor_elapsed', 'candidate_over_predecessor_p99'):
+                ratio = phase.get(key)
+                require(type(ratio) in (int, float) and math.isfinite(ratio) and ratio > 0,
+                        'actual favorable and unfavorable predecessor ratios must be reported')
 
 
 def git(repository, *args):
@@ -101,13 +171,23 @@ def observation(repository, source, value):
     require(isinstance(row.get('reason'), str) and row['reason'], 'actual finding reason required')
     evidence = row.get('evidence', [])
     require(isinstance(evidence, list), 'evidence must be a list')
-    if row['status'] == 'passed':
-        require(evidence, 'a pass requires explicit independently reviewed evidence')
+    executed_failure = row['status'] == 'failed' and row.get('executed_source_commit') is not None
+    if row['status'] == 'passed' or executed_failure:
+        require(evidence, 'a pass or executed failure requires explicit independently reviewed evidence')
         for item in evidence:
             require(isinstance(item, dict) and isinstance(item.get('sha256'), str)
                     and re.fullmatch(r'[0-9a-f]{64}', item['sha256'])
-                    and (item.get('url') or item.get('path')), 'evidence identity or digest missing')
+                    and any(isinstance(item.get(key), str) and item[key].strip() for key in ('url', 'path')),
+                    'evidence identity or digest missing')
+            for key in ('artifact_id', 'run_id', 'run_attempt', 'job_id'):
+                require(key not in item or type(item[key]) is int and item[key] > 0,
+                        'evidence execution identity invalid: ' + key)
+    if row['status'] == 'passed':
         row['source_binding'] = source_binding(repository, source, row)
+        if row['id'] == PERFORMANCE_SUCCESSOR:
+            require(row.get('independent_complete_input_review') is True,
+                    'prospective performance admission needs independent complete input review')
+            performance_contract_review(row.get('contract_review'))
     elif row.get('executed_source_commit') is not None:
         # Old failures remain in their own evidence population; they must not be
         # presented as newly executed source results after an implementation fix.
@@ -164,6 +244,7 @@ def build(repository, source, observed, historical_bytes=None, previous_bytes=No
     extras = [dict(current(identity), required_for_hosted_admission=True)
               for identity in EXTRA_REQUIREMENTS]
     successors_complete = all(current(identity)['status'] == 'passed' for identity in SUCCESSORS)
+    performance_complete = successors_complete and current(PERFORMANCE_SUCCESSOR)['status'] == 'passed'
     rows = []
     for original in originals:
         require(prior[original['id']]['historical_requirement'] == original,
@@ -178,9 +259,36 @@ def build(repository, source, observed, historical_bytes=None, previous_bytes=No
             row['reason'] = 'Original fixed-time global-rest requirement remains FAIL; current-source A/B and cross-platform parity separately satisfy the owner-preserved prospective contract.'
             row['prospective_successor_ids'] = sorted(SUCCESSORS)
             row['historical_failure_relabelled'] = False
+        if original['id'] == 'botanical-original-costs' and performance_complete:
+            require(row['status'] == 'failed' and row.get('executed_source_commit') == source
+                    and row.get('independent_complete_input_review') is True
+                    and row.get('source_binding', {}).get('kind') == 'exact-source'
+                    and bool(row.get('evidence')),
+                    'actual final-source original cost failure must remain independently evidenced')
+            row['admission_disposition'] = 'satisfied-by-authorized-prospective-performance-contract'
+            row['reason'] = 'Original complete cost campaign remains FAIL only at its recorded fixed-time rest precondition. The explicitly registered 008 performance disposition separately requires complete original populations, actual full-cost predecessor measurements and independently qualified scientific A/B maturity.'
+            row['prospective_performance_successor_id'] = PERFORMANCE_SUCCESSOR
+            row['prospective_performance_protocol'] = PERFORMANCE_PROTOCOL
+            row['historical_failure_relabelled'] = False
+            row['original_workflow_relabelled_as_success'] = False
+        if original['id'] == 'final-runtime-lfs-publication' and row['status'] != 'passed':
+            row['publication_stage_disposition'] = 'not-executed-under-explicit-draft-hold-and-no-production-pointer-change-direction'
+            row['original_mandatory_requirement_remains_unfinished'] = True
+            row['implementation_regression_claimed'] = False
+            row['runtime_publication_authorized'] = False
         rows.append(row)
     blocked = [r['id'] for r in rows if r['required_for_hosted_admission'] and r['admission_disposition'] == 'unresolved']
     blocked += [r['id'] for r in extras if r['status'] != 'passed']
+    current_stage_blocked = [identity for identity in blocked if identity != 'final-runtime-lfs-publication']
+    runtime_ids = ('windows-build', 'linux-build', 'windows-msvc', 'native-exactness',
+                   'source-bound-desktop-runtime-custody', 'linux-application', 'windows-application',
+                   'linux-legacy-application', 'windows-legacy-application', 'windows-package',
+                   'windows-assembly', 'windows-independent-extraction',
+                   'independent-desktop-application-byte-review', 'independent-sealed-owner-archive-byte-review',
+                   'frozen-publication-source-contract', 'source-dependent-reciprocal-consumers',
+                   'portable-windows-producer', 'portable-windows-independent-consumer',
+                   'living-landscapes-linux-graphical', 'living-landscapes-windows-graphical')
+    runtime_rows = {identity: current(identity)['status'] for identity in runtime_ids}
     return {
         'schema': SCHEMA, 'mission': 'MEGAFLORA-DEFINITIVE-COMPLETION-008',
         'source_commit': source, 'source_tree': git(repository, 'rev-parse', source + '^{tree}').decode().strip(),
@@ -204,11 +312,25 @@ def build(repository, source, observed, historical_bytes=None, previous_bytes=No
         },
         'status_counts': dict(sorted(Counter(r['status'] for r in rows + extras).items())),
         'blocking_requirements': blocked, 'mandatory_requirements_satisfied': not blocked,
+        'current_requested_draft_stage_blocking_requirements': current_stage_blocked,
+        'current_requested_draft_stage_requirements_satisfied': not current_stage_blocked,
+        'deferred_runtime_publication': {
+            'original_requirement_id': 'final-runtime-lfs-publication',
+            'required_for_original_hosted_admission': True,
+            'current_instruction': 'Do not merge, mark Ready, alter production runtime pointers without authorisation or claim physical owner acceptance.',
+            'actual_publication_claimed': current('final-runtime-lfs-publication')['status'] == 'passed',
+            'authorized_by_current_mandate': False,
+            'candidate_runtime_evidence_prerequisites': runtime_rows,
+            'candidate_runtime_evidence_prerequisites_satisfied': all(v == 'passed' for v in runtime_rows.values()),
+            'candidate_evidence_is_runtime_pointer_publication': False,
+            'other_admission_blockers_remain_separate': True,
+        },
         'prospective_scientific_authority': deepcopy(AUTHORITY),
+        'prospective_performance_authority': deepcopy(PERFORMANCE_AUTHORITY),
         'historical_outcomes_rewritten': False, 'physical_owner_acceptance': False,
         'production_runtime_publication_authorized': False, 'automatic_merge_authorized': False,
         'ready_promotion_authorized': False,
-        'scope': 'All original 45 requirements remain. Only fixed-time global-rest prospective admission can use the authorised A/B successor disposition. Scientific parity cannot close original botanical costs, predecessor comparison, ordinary latency, graphical or portable delivery.',
+        'scope': 'All original 45 requirements remain. Fixed-time global-rest science uses the authorised A/B disposition. The advisory predecessor-cost precondition has a separate explicitly registered performance disposition requiring all original populations and actual full-cost measurements; science alone cannot close it. No numeric performance, native deadline, graphical, portable or publication failure is waived.',
     }
 
 
