@@ -36,7 +36,8 @@ func configure(owner: Node2D,tuning: Dictionary,water_density: float=0.02) -> bo
 	if settings.is_empty(): return false
 	equipment=Equipment.new()
 	equipment.configure(rig,settings)
-	for key: String in ["initial_breach_a","initial_breach_b","initial_tank_fill","initial_tank_trim"]:
+	for key: String in ["initial_breach_a","initial_breach_b","initial_breach_a_x","initial_breach_a_y",
+		"initial_breach_b_x","initial_breach_b_y","initial_tank_fill","initial_tank_trim"]:
 		if not settings.has(key): continue
 		if int(flood_settings.version)==1: flood_settings=_marine_settings(flood_settings)
 		flood_settings[key.trim_prefix("initial_")]=settings[key]

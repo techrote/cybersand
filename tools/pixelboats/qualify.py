@@ -22,10 +22,10 @@ import execution_policy
 import run_godot_regressions as runner
 import run_workbench_actor_qualification as custody
 
-FOCUSED = ("test_pixelboats_worker", "test_pixelboats_water_driver", "test_pixelboats_lab_campaign", "test_pixelboats_harbour_rescue",
+FOCUSED = ("test_pixelboats_worker", "test_pixelboats_water_driver", "test_pixelboats_lab_campaign", "test_pixelboats_harbour_rescue", "test_pixelboats_reef_recovery",
            "test_pixelboats_hydromechanics", "test_pixelboats_maritime_hydrodynamics", "test_pixelboats_maritime_science", "test_pixelboats_pose_publication", "test_pixelboats_towing", "test_pixelboats_workbench",
            "test_pixelboats_canvas_contract", "test_pixelboats_checkpoint", "test_pixelboats_pressure_checkpoint", "test_pixelboats_pressure_voyage",
-           "test_pixelboats_renaissance_contracts", "test_pixelboats_flooding", "test_pixelboats_marine_flooding", "test_pixelboats_pressure_bulk_flooding", "test_pixelboats_pressure_bulk_mechanics", "test_pixelboats_pressure_workbench", "test_pixelboats_marine_operations", "test_pixelboats_trench_navigation", "test_pixelboats_submerged_navigation", "test_pixelboats_trench_workbench", "test_pixelboats_voyage_dialog", "test_pixelboats_voyage_migration", "test_pixelboats_marine_voyage", "test_pixelboats_maritime_workbench", "test_pixelboats_maritime_equipment",
+           "test_pixelboats_renaissance_contracts", "test_pixelboats_flooding", "test_pixelboats_marine_flooding", "test_pixelboats_breach_aperture", "test_pixelboats_breach_head", "test_pixelboats_pressure_bulk_flooding", "test_pixelboats_pressure_bulk_mechanics", "test_pixelboats_pressure_workbench", "test_pixelboats_marine_operations", "test_pixelboats_trench_navigation", "test_pixelboats_submerged_navigation", "test_pixelboats_trench_workbench", "test_pixelboats_voyage_dialog", "test_pixelboats_voyage_migration", "test_pixelboats_marine_voyage", "test_pixelboats_maritime_workbench", "test_pixelboats_maritime_equipment",
            "test_pixelboats_renaissance_mechanics", "test_pixelboats_legacy_import", "test_pixelboats_cruise", "test_pixelboats_rectangle_sweep",
            "test_pixelboats_hydro_geometry", "test_pixelboats_hydro_cavities", "test_pixelboats_actor_canvas",
            "test_pixelboats_large_world_native", "test_pixelboats_flooding_workbench",
@@ -67,6 +67,178 @@ def driver_identity() -> dict[str, str]:
 
 
 def completion(name: str, output: str) -> dict:
+    if name == "test_pixelboats_reef_recovery":
+        prefix="PIXELBOATS_REEF_RECOVERY_RESULT "
+        rows=[json.loads(line[len(prefix):]) for line in output.splitlines() if line.startswith(prefix)]
+        footers=re.findall(r"^PIXELBOATS_REEF_RECOVERY: (\d+) checks, 0 failures$",output,re.M)
+        if len(rows)!=1 or len(footers)!=1:
+            raise ValueError("Unique complete actual Reef grounding and refloating receipts are required")
+        row=rows[0];operation=row.get("operation",{})
+        # 21 direct recovery assertions, four fixed phase-closure checks and one finish check.
+        # Snapshot custody checks and inherited host assertions add a variable population.
+        if row.get("suite")!="pixelboats_reef_recovery" or row.get("passed") is not True or row.get("failures")!=[] \
+                or type(row.get("checks")) is not int or row["checks"]<26 or row["checks"]!=int(footers[0]) \
+                or row.get("headless") is not True or row.get("rendered_fps") is not None \
+                or not re.fullmatch(r"[0-9a-f]{40}",str(row.get("source_revision",""))) \
+                or not re.fullmatch(r"[0-9a-f]{64}",str(row.get("native_sha256",""))) \
+                or operation.get("scene")!="reef_passage" or operation.get("extent")!=[1024,512] or operation.get("sea")!=297 \
+                or any(operation.get(key) is not True for key in ("completed","exact_water","original_roster","ordinary_f9_controls")) \
+                or operation.get("water_quantity")!=15035310 or operation.get("final_water_quantity")!=15035310:
+            raise ValueError("Original authored Reef, ordinary engineering and exact whole-World custody must complete")
+        ids=operation.get("original_body_ids",[])
+        if not isinstance(ids,list) or len(ids)!=11 or any(type(n) is not int or n<=0 for n in ids) \
+                or len(set(ids))!=11 or operation.get("final_body_ids")!=ids:
+            raise ValueError("All eleven original physical body identities must survive recovery")
+        def finite(value):return type(value) in (int,float) and math.isfinite(value)
+        def point(value):return isinstance(value,list) and len(value)==2 and all(finite(n) for n in value)
+        initial=operation.get("initial_casualty",{});settings=initial.get("flood_settings",{})
+        if initial.get("body_count")!=5 or initial.get("water_mass")!=0 or initial.get("gravity_multiplier")!=1 \
+                or initial.get("parameters",{}).get("ballast")!=3 or initial.get("parameters",{}).get("thrust_multiplier")!=0 \
+                or settings.get("breach_a")!=0 or settings.get("breach_b")!=.45 \
+                or settings.get("breach_b_x")!=23 or settings.get("breach_b_y")!=-4.5 \
+                or operation.get("aperture_local")!=[23,-4.5] or not finite(operation.get("aperture_geometry_clearance")) \
+                or operation["aperture_geometry_clearance"]<=1:
+            raise ValueError("The original passive dry casualty must flood through its real exposed authored aperture")
+        for cargo in (operation.get("initial_cargo",{}),operation.get("final_cargo",{})):
+            if cargo.get("instance_id")!=3 or cargo.get("model")!="reference_barrel" or not finite(cargo.get("mass")) \
+                    or abs(cargo["mass"]-2.6)>1e-5 or not point(cargo.get("position")) or cargo["position"][1]<=317:
+                raise ValueError("The same dense original salvage body must remain physical and submerged")
+        phases=operation.get("phases",[])
+        if not isinstance(phases,list) or len(phases)!=2:
+            raise ValueError("Both complete grounding and ordinary repair/refloating phases are required")
+        for phase,label in zip(phases,("damaged flooding and grounding","repair, bilge and physical refloating")):
+            if phase.get("label")!=label or phase.get("requested_ticks")!=1200 \
+                    or any(type(phase.get(key)) is not int or phase[key]<minimum for key,minimum in
+                        (("physical_ticks",1200),("native_ticks",1199),("settled_observations",300),("observed_native_completions",1))) \
+                    or phase.get("exact_water") is not True or phase.get("water_quantity")!=15035310 \
+                    or type(phase.get("terrain_contact_frames")) is not int or not 0<=phase["terrain_contact_frames"]<=phase["settled_observations"] \
+                    or any(not finite(phase.get(key)) for key in ("settled_mean_y","settled_mean_speed","peak_terrain_contact_impulse","maximum_water_mass")):
+                raise ValueError("Every original1200-tick phase and late300 physical observations must retain exact Water")
+            body=phase.get("body",{});machinery=phase.get("machinery",{});parameters=machinery.get("parameters",{})
+            if body.get("instance_id")!=2 or body.get("model")!="pixelboat_skiff" or body.get("controller")!={} \
+                    or body.get("force_limit")!=0 or not point(body.get("position")) or not point(body.get("linear_velocity")) \
+                    or machinery.get("body_count")!=5 or machinery.get("gravity_multiplier")!=1 \
+                    or parameters.get("ballast")!=3 or parameters.get("thrust_multiplier")!=0 \
+                    or not finite(machinery.get("water_mass")) or machinery["water_mass"]<0 \
+                    or not finite(machinery.get("attached_mass")):
+                raise ValueError("The same passive Skiff must retain its real ballast and ordinary gravity through both phases")
+        grounded,recovered=phases;repaired=recovered["machinery"].get("flood_settings",{})
+        if grounded["machinery"]["water_mass"]<=.9 or grounded["machinery"]["attached_mass"]<=7.932 \
+                or grounded["settled_mean_y"]<=313 or grounded["terrain_contact_frames"]<=30 \
+                or recovered["machinery"]["water_mass"]>=.01 or recovered["settled_mean_y"]>=grounded["settled_mean_y"]-10 \
+                or recovered["settled_mean_y"]>=309 or recovered["terrain_contact_frames"]>=10 \
+                or repaired.get("bilge") is not True or repaired.get("breach_a")!=0 or repaired.get("breach_b")!=0:
+            raise ValueError("Actual flooding must ground the vessel; ordinary repair and bilge must remove its owned Water and physically refloat it")
+        return row
+    if name == "test_pixelboats_breach_head":
+        prefix="PIXELBOATS_BREACH_HEAD_RESULT "
+        rows=[json.loads(line[len(prefix):]) for line in output.splitlines() if line.startswith(prefix)]
+        footers=re.findall(r"^PIXELBOATS_BREACH_HEAD: (\d+) checks, 0 failures$",output,re.M)
+        if len(rows)!=1 or len(footers)!=1:
+            raise ValueError("Unique complete observed breach-head receipts are required")
+        row=rows[0]
+        if row.get("suite")!="pixelboats_breach_head" or any(row.get(key) is not True for key in ("passed","completed")) \
+                or type(row.get("failures")) is not int or row["failures"]!=0 \
+                or type(row.get("checks")) is not int or row["checks"]<23054 or row["checks"]!=int(footers[0]) \
+                or not re.fullmatch(r"[0-9a-f]{40}",str(row.get("source_revision",""))) \
+                or not re.fullmatch(r"[0-9a-f]{64}",str(row.get("native_sha256",""))):
+            raise ValueError("All 23054 bounded-head assertions must complete on the measured source and native runtime")
+        kinds=("opening_partial","interior_partial","partial_column","air_gap","isolated_partial","empty_opening","full_capped")
+        expected=[(solver,kind) for solver in ("wave_flow_v1","pressure_flow_v1","pressure_bulk_b2_maritime_v1") for kind in kinds]
+        records=row.get("records",[])
+        if not isinstance(records,list) or len(records)!=len(expected):
+            raise ValueError("All seven observed Water-column cases for all three solvers are required")
+        def finite(value):return type(value) in (int,float) and math.isfinite(value)
+        for record,(solver,kind) in zip(records,expected):
+            if record.get("solver")!=solver or record.get("observed_solver")!=solver or record.get("case")!=kind \
+                    or record.get("exact_water") is not True or type(record.get("ticks")) is not int or record["ticks"]!=121 \
+                    or type(record.get("quantity_per_cell")) is not int or record["quantity_per_cell"]!=255:
+                raise ValueError("A head fixture changed its actual solver, original quantum or complete physical schedule")
+            quantum=record["quantity_per_cell"];column=record.get("column",[]);cells=record.get("internal_cells",[])
+            if not isinstance(column,list) or len(column)!=21 or not isinstance(cells,list) or len(cells)!=168 \
+                    or any(type(n) is not int or not 0<=n<=quantum for n in cells) or sum(cells)!=42*quantum:
+                raise ValueError("Actual complete exterior column and all internal half-tank cells are required")
+            head=0.;stopped=False
+            for depth,cell in enumerate(column):
+                amount=quantum
+                if (kind=="opening_partial" and depth==0) or (kind=="interior_partial" and depth==7) \
+                        or (kind=="partial_column" and depth<16) or (kind in ("air_gap","isolated_partial") and depth==0):amount=128
+                if (kind=="air_gap" and depth==1) or (kind=="isolated_partial" and depth>0) \
+                        or (kind=="empty_opening" and depth==0):amount=0
+                if cell.get("depth")!=depth or type(cell.get("quantity")) is not int or cell["quantity"]!=amount \
+                        or cell.get("material")!=(3 if amount else 0) or cell.get("mask")!=0 \
+                        or not finite(cell.get("wet")) or abs(cell["wet"]-amount/quantum)>1e-12:
+                    raise ValueError("A prescribed real partial Water column, genuine Empty boundary or cap control changed")
+                if depth>=16 or cell["material"]!=3 or cell["mask"]!=0 or cell["wet"]<=0:stopped=True
+                if not stopped:head+=cell["wet"]
+            surfaces=[(index//14-2.5)+.5-amount/quantum for index,amount in enumerate(cells[:84]) if amount>0]
+            internal=min(32.,max(0.,3.-min(surfaces))) if surfaces else 0.
+            difference=head-internal
+            expected_budget=math.copysign(32.*math.sqrt(min(16.,abs(difference))/16.)*quantum/60.,difference) if difference else 0.
+            for key,value in (("external_head",head),("internal_head",internal),("expected_budget",expected_budget)):
+                if not finite(record.get(key)) or abs(record[key]-value)>1e-6:
+                    raise ValueError("Breach head and signed orifice budget must derive only from the actual retained Water cells")
+            for key in ("entered","discharged","quantity_before","quantity_after","external_after","total"):
+                if type(record.get(key)) is not int or record[key]<0:
+                    raise ValueError("Breach transfers and custody quantities must be exact nonnegative integers")
+            if record["quantity_before"]!=sum(cells) or record["quantity_after"]!=record["quantity_before"]+record["entered"]-record["discharged"] \
+                    or record["external_after"]+record["quantity_after"]!=record["total"]:
+                raise ValueError("The observed head step changed or duplicated conservative Water custody")
+            before=record.get("breach_credit_before");after=record.get("breach_credit_after")
+            accounted=record["entered"]-record["discharged"]+after-before if finite(before) and finite(after) else float("nan")
+            if before!=0 or not finite(after) or abs(after)>=1 or not finite(record.get("accounted_budget")) \
+                    or not finite(accounted) or abs(accounted-record["accounted_budget"])>1e-6 or abs(accounted-expected_budget)>1e-6:
+                raise ValueError("Every fractional breach budget must be retained and agree with the real integer transfer")
+            if (kind in kinds[:3]+("full_capped",) and not (record["entered"]>0 and record["discharged"]==0)) \
+                    or (kind in ("air_gap","isolated_partial","empty_opening") and not (record["discharged"]>0 and record["entered"]==0)):
+                raise ValueError("Connected Water ingress and genuine air discharge must retain their opposite physical signs")
+        return row
+    if name == "test_pixelboats_breach_aperture":
+        prefix="PIXELBOATS_BREACH_APERTURE_RESULT "
+        rows=[json.loads(line[len(prefix):]) for line in output.splitlines() if line.startswith(prefix)]
+        footers=re.findall(r"^PIXELBOATS_BREACH_APERTURE: (\d+) checks, 0 failures$",output,re.M)
+        if len(rows)!=1 or len(footers)!=1:
+            raise ValueError("Unique complete passive-aperture receipts are required")
+        row=rows[0]
+        if row.get("suite")!="pixelboats_breach_aperture" or any(row.get(k) is not True for k in ("passed","completed")) \
+                or type(row.get("failures")) is not int or row["failures"]!=0 \
+                or type(row.get("checks")) is not int or row["checks"]<18057 or row["checks"]!=int(footers[0]) \
+                or not re.fullmatch(r"[0-9a-f]{40}",str(row.get("source_revision",""))) \
+                or not re.fullmatch(r"[0-9a-f]{64}",str(row.get("native_sha256",""))):
+            raise ValueError("All 18057 source-bound aperture assertions must complete on the measured native runtime")
+        records=row.get("records",[])
+        expected=[(solver,obstruction) for solver in ("wave_flow_v1","pressure_flow_v1","pressure_bulk_b2_maritime_v1")
+                  for obstruction in ("mask","solid","outside")]
+        if not isinstance(records,list) or len(records)!=len(expected):
+            raise ValueError("All nine Wave, PF and PF bulk blocked-opening populations are required")
+        incoming=("legacy_ingress","valve_ingress","ballast_ingress","breach_ingress")
+        outgoing=("legacy_discharge","ballast_discharge","bilge_discharge","emergency_discharge","breach_discharge")
+        ledger_keys=set(incoming+outgoing+("manifold_transfer","trim_transfer"))
+        for record,(solver,obstruction) in zip(records,expected):
+            if record.get("solver")!=solver or record.get("observed_solver")!=solver or record.get("obstruction")!=obstruction \
+                    or record.get("exact_water") is not True or type(record.get("ticks")) is not int or record["ticks"]!=222:
+                raise ValueError("An aperture fixture omitted its actual solver, obstruction or complete physical schedule")
+            values=("quantity_per_cell","owned_before","blocked_quantity","air_quantity","water_quantity", "external_before","blocked_external","external","total")
+            if any(type(record.get(key)) is not int or record[key]<0 for key in values) \
+                    or record["quantity_per_cell"]<=0 or record["owned_before"]!=84*record["quantity_per_cell"] \
+                    or record["blocked_quantity"]!=record["owned_before"] \
+                    or record["blocked_external"]!=record["external_before"] \
+                    or record["external_before"]+record["owned_before"]!=record["total"] \
+                    or record["external"]+record["water_quantity"]!=record["total"] \
+                    or not record["air_quantity"]<record["owned_before"] or not record["water_quantity"]>record["air_quantity"]:
+                raise ValueError("A blocked breach exchanged Water, or genuine air discharge and submerged ingress did not occur")
+            ledgers=[record.get(key,{}) for key in ("before_ledger","blocked_ledger","air_ledger","water_ledger")]
+            for ledger,quantity in zip(ledgers,(record["owned_before"],record["blocked_quantity"],record["air_quantity"],record["water_quantity"])):
+                if not isinstance(ledger,dict) or set(ledger)!=ledger_keys|{"version"} or ledger.get("version")!=1 \
+                        or any(type(ledger.get(key)) is not int or ledger[key]<0 for key in ledger_keys) \
+                        or sum(ledger[key] for key in incoming)-sum(ledger[key] for key in outgoing)!=quantity:
+                    raise ValueError("Every aperture mechanism ledger must account for the exact owned quantity")
+            before,blocked,air,water=ledgers
+            if blocked!=before or air["breach_discharge"]<=blocked["breach_discharge"] \
+                    or air["breach_ingress"]!=blocked["breach_ingress"] \
+                    or water["breach_ingress"]<=air["breach_ingress"] or water["breach_discharge"]!=air["breach_discharge"]:
+                raise ValueError("Blocked, actual air and submerged aperture states must retain their distinct passive-flow laws")
+        return row
     if name == "test_pixelboats_voyage_dialog":
         prefix="PIXELBOATS_VOYAGE_DIALOG_RESULT "
         rows=[json.loads(line[len(prefix):]) for line in output.splitlines() if line.startswith(prefix)]
@@ -497,10 +669,10 @@ def completion(name: str, output: str) -> dict:
             raise ValueError("Missing unique independent marine voyage receipt")
         row = rows[0]
         child = row.get("child", {})
-        for value, minimum in ((row, 37), (child, 56)):
+        for value, minimum in ((row, 39), (child, 57)):
             count=value.get("checks") if isinstance(value,dict) else None
             # Godot JSON parses numbers as doubles; an embedded child receipt
-            # emits e.g. 56.0. Require an exact finite integer at the same floor.
+            # emits e.g. 57.0. Require an exact finite integer at the same floor.
             count_ok=type(count) is int or (value is child and type(count) is float and
                 math.isfinite(count) and count.is_integer() and abs(count)<=2**53)
             if not isinstance(value, dict) or value.get("suite") != "pixelboats_marine_voyage" \
@@ -797,12 +969,12 @@ def verify_report(path: Path, *, require_graphical: bool = False, required: tupl
             raise ValueError("Original process log contains runtime diagnostics")
         if completion(row["name"],output) != row.get("completion",{}):
             raise ValueError("Assertion receipt differs from original process log")
-        if row["name"] in ("test_pixelboats_cruise", "test_pixelboats_large_world", "test_pixelboats_voyage_migration", "test_pixelboats_marine_voyage", "test_pixelboats_maritime_workbench", "test_pixelboats_maritime_equipment", "test_pixelboats_pressure_workbench", "test_pixelboats_pressure_voyage", "test_pixelboats_lab_campaign", "test_pixelboats_harbour_rescue", "test_pixelboats_trench_workbench", "test_pixelboats_voyage_dialog") + DISPLAY_CASES:
+        if row["name"] in ("test_pixelboats_cruise", "test_pixelboats_large_world", "test_pixelboats_voyage_migration", "test_pixelboats_marine_voyage", "test_pixelboats_maritime_workbench", "test_pixelboats_maritime_equipment", "test_pixelboats_pressure_workbench", "test_pixelboats_pressure_voyage", "test_pixelboats_lab_campaign", "test_pixelboats_harbour_rescue", "test_pixelboats_trench_workbench", "test_pixelboats_voyage_dialog", "test_pixelboats_breach_aperture", "test_pixelboats_breach_head", "test_pixelboats_reef_recovery") + DISPLAY_CASES:
             source = row["completion"].get("source_revision")
             if not isinstance(source, str) or not re.fullmatch(r"[0-9a-f]{40}", source) \
                     or source != report.get("source_commit"):
                 raise ValueError("Measured source differs from the qualification campaign")
-        if row["name"] in ("test_pixelboats_voyage_migration", "test_pixelboats_marine_voyage", "test_pixelboats_maritime_workbench", "test_pixelboats_maritime_equipment", "test_pixelboats_pressure_workbench", "test_pixelboats_pressure_voyage", "test_pixelboats_lab_campaign", "test_pixelboats_harbour_rescue", "test_pixelboats_trench_workbench", "test_pixelboats_voyage_dialog") and row["completion"].get("native_sha256") != report.get("native_sha256"):
+        if row["name"] in ("test_pixelboats_voyage_migration", "test_pixelboats_marine_voyage", "test_pixelboats_maritime_workbench", "test_pixelboats_maritime_equipment", "test_pixelboats_pressure_workbench", "test_pixelboats_pressure_voyage", "test_pixelboats_lab_campaign", "test_pixelboats_harbour_rescue", "test_pixelboats_trench_workbench", "test_pixelboats_voyage_dialog", "test_pixelboats_breach_aperture", "test_pixelboats_breach_head", "test_pixelboats_reef_recovery") and row["completion"].get("native_sha256") != report.get("native_sha256"):
             raise ValueError("Voyage witness used another native runtime")
     for family in VOYAGE_CASES:
         if family in required: verify_voyage_chain(report, path.parent, family)

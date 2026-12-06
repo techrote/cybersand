@@ -93,8 +93,16 @@ static func apply(id: String, data: Dictionary, size: Vector2i, sea: int) -> voi
 		"reef_passage":
 			var x := rescue_x(size)
 			_box(data,size,x-48,sea+38,96,10,LIMESTONE)
-			_boat(data,"pixelboat_skiff",2,Vector2(x,sea+25),{"ballast":1.5,"initial_breach_b":0.45})
-			_cargo(data,3,Vector2(mini(x+96,size.x-32),sea+32),1.5)
+			# The damaged skiff must actually settle on the shelf: 4.07 dry
+			# assembly + 3 solid ballast + up to 1.68 in the breached tank
+			# exceeds its 7.932 full displacement. Pumping restores reserve.
+			# The exposed fore plate sample sits outside the bow and above its
+			# carried anchor, retaining an observed vertical Water-head column.
+			_boat(data,"pixelboat_skiff",2,Vector2(x,sea+25),{"ballast":3.0,"initial_breach_b":0.45,
+				"initial_breach_b_x":23.0,"initial_breach_b_y":-4.5})
+			# This original salvage body is negatively buoyant (2.24 displaced
+			# mass). A floating 1.5 load obstructed the one-plane sailing lane.
+			_cargo(data,3,Vector2(mini(x+96,size.x-32),sea+32),2.6)
 		"cargo_route":
 			var x := rescue_x(size)
 			_boat(data,"pixelboat_barge",2,Vector2(x,sea-3),{})

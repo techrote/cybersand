@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "date_utc": "2026-12-06",
+  "source": "294c5069420b3e986ccc6ac63b39de9e2ea0f621",
+  "tree": "cd3e8a5a2571e2aa7b49645755ed55fc48487303",
+  "native_sha256": "f432cc378cb7b32abed80badf4eb9453ab5dd6ebf5f67aca7cc0551a27b26125",
+  "native_source": "0dc08f448",
+  "native_tree": "2b97a1dd7428b791ace354cba389c93fd160070d",
+  "native_provenance": "Local diagnostic GCC14.2/ld2.44 build; pinned hosted compiler qualification remains separate. Native/build input diff from0dc08f448 to294c50694 is empty.",
+  "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+  "workers": 4,
+  "world": [
+    8192,
+    1024
+  ],
+  "command": "CYBERSAND_PIXELBOATS_QUALIFICATION_WORKERS=4 timeout 1200 Godot --headless --path godot --script res://tests/test_pixelboats_reef_head_diagnostic.gd -- --expedition reef_passage",
+  "exit": 0,
+  "qualification_scope": "Original full-size scene and pilot,3600 completed steps. Establishes physical separation past the original casualty; does not establish the full7984 destination or24000-step/1800000ms expedition gate.",
+  "files": [
+    {
+      "path": "reef-main-head-port-cp10.json.gz",
+      "bytes": 343691,
+      "sha256": "109af2dcd97b24cad140184bdbf83f9c92e2a94a455ebff7f50267704bfbdf16",
+      "uncompressed_bytes": 2675050,
+      "uncompressed_sha256": "cc39d7ad5732ef5566e394c33a4de7be0de81c8b9003bc524d79a6cbbd9e0efa"
+    },
+    {
+      "path": "reef-main-head-port-cp10.log.gz",
+      "bytes": 1116,
+      "sha256": "9675729f660fd164022a97577fb27d37cb9f15f344fca40f89a4047318db1322",
+      "uncompressed_bytes": 2316,
+      "uncompressed_sha256": "54606fb035f0f6ca4b7f725d6b9bb4a95af79dbb299cb97b6c1aa8f7117fb397"
+    },
+    {
+      "path": "reef-main-head-port-cp10-aborted-source-conflict.log.gz",
+      "bytes": 457,
+      "sha256": "7f5e0299c81eabb9fd19bcad178eb66df5a2fca2109cabf65c1bb9959221f758",
+      "uncompressed_bytes": 765,
+      "uncompressed_sha256": "218fb46ea162be5a78b73206b0dab2a9f38730f0074f650d4b1bbd4ca1cc7503"
+    },
+    {
+      "path": "full-reef-readback.gd",
+      "original_path": "godot/tests/test_pixelboats_reef_head_diagnostic.gd",
+      "bytes": 12400,
+      "sha256": "17adf4366840c7aed08832ae8ec2f03485faa0ce93d5888616267887a1be8eed"
+    }
+  ],
+  "interrupted_setup_attempt": {
+    "exit": 130,
+    "selected": false,
+    "reason": "A compact-test prototype was absent at the cherry-pick base. The complete final fixture was retained, the conflict committed, and the early source-conflict process interrupted before restarting with a clean exact-source identity. Its raw log is retained separately; no success claim or qualification population is derived from it."
+  }
+}

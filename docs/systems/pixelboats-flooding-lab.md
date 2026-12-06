@@ -109,13 +109,31 @@ simultaneous equal ingress and discharge, rather than only net final mass.
 Renaissance-004 adds an explicit version-2 marine configuration. Each compartment
 has a persistent breach severity and a hull-local opening. Its external head is
 measured through contiguous real Water above that opening, with a 16-cell
-ceiling. A dry opening cannot draw Water from a different wet part of the hull.
+ceiling. Each observed positive occupied fraction contributes to that head;
+a partially filled cell does not terminate the column when actual Water
+continues above it. Empty, zero wet occupancy, a mask, a solid or an unavailable
+coordinate still ends the observation. A blocked exact aperture closes both
+passive flow directions: unknown exterior pressure cannot become an air drain
+through adjacent receiving cells. A dry opening cannot draw Water from a
+different wet part of the hull.
 The internal head comes from the actual occupied reservoir cells projected along
 gravity. The signed head difference drives a bounded square-root conductance:
 maximum 32 full cells/second per fully damaged opening. Flow reverses when
 internal head exceeds external head, provided actual receiving capacity exists.
 This is a finite orifice approximation, without trapped-air pressure or resolved
 interior velocity.
+
+Authored scenarios may supply bounded `initial_breach_a_x/y` and
+`initial_breach_b_x/y` coordinates in the existing boat profile. They initialize
+the same persistent v2 hull-local openings; they neither seed Water nor change
+the saved reservoir format. Missing fields keep the existing opening defaults.
+Both the authoring values and evolved live openings survive voyage capture and
+independent-process reopening. The Reef casualty uses a fore-plate opening
+clear of its carried anchor, actual solid ballast and its original negatively
+buoyant salvage object. The 1024×512 Main witness qualifies actual breach
+filling, seabed contact, F9 repair and bilge-driven refloating over unchanged
+1,200-tick phases, with the same eleven bodies and exact all-owner Water.
+The large continuous Reef route has its own independent qualification.
 
 When enabled, damage consumes completed Rapier contact impulses from other bodies
 or terrain. Own carried equipment contacts are excluded. An impulse above

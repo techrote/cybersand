@@ -233,6 +233,10 @@ on a fresh world when comparing hulls or loading; resetting equipment alone
 does not restore the surrounding Water or a damaged vessel.
 Unavailable measurements remain unavailable. Render FPS and cellular semantic
 steps per second are separate quantities.
+The lift and resistance plots describe the selected main hull. Attached payload,
+anchor and drogue bodies have their own actual Water forces, and another vessel
+or cargo body can add contact load. Compare those loads before interpreting a
+difference between propeller thrust and the hull-only resistance reading.
 
 Flooding transfers real native Water into two finite local compartments.
 External removal precedes local acceptance; bilge discharge is limited by

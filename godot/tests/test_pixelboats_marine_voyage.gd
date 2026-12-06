@@ -17,7 +17,7 @@ func author_and_save() -> void:
 	var casualty:=Setup.instance("pixelboat_motor",2,Vector2(160,sea-10))
 	source.control.source="human"
 	casualty.control.source="passive"
-	source.options["boat"]={"thrust_multiplier":1.0,"throttle_slew":2.4,"ballast":1.9,"trim":-0.7,"initial_tank_fill":0.2}
+	source.options["boat"]={"thrust_multiplier":1.0,"throttle_slew":2.4,"ballast":1.9,"trim":-0.7,"initial_tank_fill":0.2,"initial_breach_b_x":13.25,"initial_breach_b_y":-4.5}
 	casualty.options["boat"]={"thrust_multiplier":0.0,"throttle_slew":2.4,"initial_breach_a":0.3,"initial_tank_fill":0.3,"initial_tank_trim":0.4}
 	for actor: Dictionary in [source,casualty]: actor.options["hydromechanics"]=Maritime.hydro(StringName(actor.model))
 	candidate.actors=[source,casualty]
@@ -63,6 +63,8 @@ func author_and_save() -> void:
 	check(int(packet.capsule.flooding.quantity)>0,"actual native Water is owned by saved tanks")
 	check(packet.bodies[1].boat.flood_settings.depth_hold and packet.bodies[2].boat.flood_settings.breach_a==0.3,"depth mode and casualty damage saved")
 	check(packet.bodies[1].boat.parameters.get("level_trim",false),"configured tank trim machinery survives voyage capture")
+	check(packet.bodies[1].boat.parameters.initial_breach_b_x==13.25 and packet.bodies[1].boat.parameters.initial_breach_b_y==-4.5,"optional authored breach coordinates survive the profile snapshot")
+	check(packet.bodies[1].boat.flood_settings.breach_b==0.0 and packet.bodies[1].boat.flood_settings.breach_b_x==13.25 and packet.bodies[1].boat.flood_settings.breach_b_y==-4.5,"closed authored aperture keeps its exact real local coordinates")
 	check(packet.bodies[1].boat.equipment.tow.state=="attached","physical cable joins source voyage state")
 	var expected: Dictionary={"pid":OS.get_process_id(),"nonce":process_nonce,"native":native_sha256,
 		"source":source_revision,"voyage":FileAccess.get_sha256(path),"native_tick":packet.capsule.completed_tick,
@@ -108,6 +110,7 @@ func reopen() -> void:
 	rig=ui.pixelboats.selected_rig()
 	var session: Variant=host.physical_actor_session
 	check(rig._boat_runtime.settings.get("level_trim",false),"independent lifetime restores the configured finite trim governor")
+	check(rig.pixelboat_state().parameters.initial_breach_b_x==13.25 and rig.pixelboat_state().flood_settings.breach_b_x==13.25 and rig.pixelboat_state().flood_settings.breach_b_y==-4.5,"independent lifetime restores authored and live aperture coordinates")
 	check(host.paused and session.bodies().size()==expected.body_count,"reopened complete owner starts paused")
 	check(session._boat_towing.has_line(1) and session._boat_towing.lines[1].reel==0.0,"saved physical line restores while held reel is neutral")
 	var link: Dictionary=session._boat_towing.lines[1]

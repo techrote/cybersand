@@ -1,6 +1,7 @@
 """Adversarial custody tests: evidence, engine completion and sealed extraction."""
 import copy
 import json
+import math
 from pathlib import Path
 import tempfile
 from types import SimpleNamespace
@@ -34,6 +35,210 @@ def science_metrics():
 
 def science_log(metrics, checks=667):
     return "PIXELBOATS_MARITIME_SCIENCE_METRICS "+json.dumps(metrics)+f"\nPIXELBOATS_MARITIME_SCIENCE: {checks} checks, 0 failures\n"
+
+
+def aperture_receipt():
+    """Synthetic parser records; actual native logs are retained separately."""
+    base={key:0 for key in ("legacy_ingress","valve_ingress","ballast_ingress","breach_ingress", "legacy_discharge","ballast_discharge","bilge_discharge","emergency_discharge","breach_discharge","manifold_transfer","trim_transfer")}
+    base.update(version=1,ballast_ingress=21420)
+    records=[]
+    for solver in ("wave_flow_v1","pressure_flow_v1","pressure_bulk_b2_maritime_v1"):
+        for obstruction in ("mask","solid","outside"):
+            air=dict(base,breach_discharge=4768);water=dict(air,breach_ingress=3304)
+            records.append({"solver":solver,"observed_solver":solver,"obstruction":obstruction,
+                "ticks":222,"exact_water":True,"quantity_per_cell":255,"owned_before":21420,"blocked_quantity":21420,
+                "air_quantity":16652,"water_quantity":19956,"external_before":5095410,"blocked_external":5095410,
+                "external":5096874,"total":5116830,"before_ledger":dict(base),"blocked_ledger":dict(base),
+                "air_ledger":air,"water_ledger":water})
+    return {"suite":"pixelboats_breach_aperture","passed":True,"completed":True,"checks":18057,"failures":0,
+        "source_revision":"a"*40,"native_sha256":"b"*64,"records":records}
+
+
+def aperture_log(receipt):
+    return "PIXELBOATS_BREACH_APERTURE_RESULT "+json.dumps(receipt)+f"\nPIXELBOATS_BREACH_APERTURE: {receipt['checks']} checks, 0 failures\n"
+
+
+def breach_head_receipt():
+    """Synthetic parser controls with an exactly half-full, three-cell-deep tank."""
+    records=[];partial=128/255
+    heads={"opening_partial":15+partial,"interior_partial":15+partial,"partial_column":16*partial,
+           "air_gap":partial,"isolated_partial":partial,"empty_opening":0.,"full_capped":16.}
+    for solver in ("wave_flow_v1","pressure_flow_v1","pressure_bulk_b2_maritime_v1"):
+        for kind,head in heads.items():
+            amounts=[255]*21
+            if kind=="opening_partial":amounts[0]=128
+            elif kind=="interior_partial":amounts[7]=128
+            elif kind=="partial_column":amounts[:16]=[128]*16
+            elif kind=="air_gap":amounts[:2]=[128,0]
+            elif kind=="isolated_partial":amounts=[128]+[0]*20
+            elif kind=="empty_opening":amounts[0]=0
+            difference=head-3.;budget=math.copysign(32.*math.sqrt(min(16.,abs(difference))/16.)*255/60.,difference)
+            entered=int(max(budget,0));discharged=int(max(-budget,0));after=10710+entered-discharged
+            records.append({"solver":solver,"observed_solver":solver,"case":kind,"quantity_per_cell":255,"ticks":121,
+                "internal_cells":[0]*42+[255]*42+[0]*84,"column":[{"depth":d,"material":3 if n else 0,"mask":0,"quantity":n,"wet":n/255} for d,n in enumerate(amounts)],
+                "external_head":head,"internal_head":3.,"expected_budget":budget,"accounted_budget":budget,
+                "entered":entered,"discharged":discharged,"quantity_before":10710,"quantity_after":after,
+                "breach_credit_before":0.,"breach_credit_after":budget-entered+discharged,
+                "external_after":5000000-after,"total":5000000,"exact_water":True})
+    return {"suite":"pixelboats_breach_head","passed":True,"completed":True,"checks":23054,"failures":0,
+        "source_revision":"a"*40,"native_sha256":"b"*64,"records":records}
+
+
+def breach_head_log(receipt):
+    return "PIXELBOATS_BREACH_HEAD_RESULT "+json.dumps(receipt)+f"\nPIXELBOATS_BREACH_HEAD: {receipt['checks']} checks, 0 failures\n"
+
+
+def reef_recovery_receipt():
+    """Synthetic parser controls; these identities are never voyage evidence."""
+    return {'checks': 26,
+     'failures': [],
+     'headless': True,
+     'native_sha256': 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb',
+     'operation': {'aperture_geometry_clearance': 2.10060501098633,
+                   'aperture_local': [23.0, -4.5],
+                   'completed': True,
+                   'exact_water': True,
+                   'extent': [1024, 512],
+                   'final_body_ids': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+                   'final_cargo': {'controller': {},
+                                   'force_limit': 0.0,
+                                   'instance_id': 3,
+                                   'linear_velocity': [0.155064851045609, 0.215091302990913],
+                                   'mass': 2.59999990463257,
+                                   'model': 'reference_barrel',
+                                   'position': [416.809936523438, 320.998229980469]},
+                   'final_water_quantity': 15035310,
+                   'initial_cargo': {'controller': {},
+                                     'force_limit': 0.0,
+                                     'instance_id': 3,
+                                     'linear_velocity': [0.0, 0.0],
+                                     'mass': 2.59999990463257,
+                                     'model': 'reference_barrel',
+                                     'position': [416.0, 329.0]},
+                   'initial_casualty': {'attached_mass': 7.06999980658293,
+                                        'body_count': 5,
+                                        'flood_settings': {'bilge': False,
+                                                           'bilge_per_second': 18.0,
+                                                           'breach_a': 0.0,
+                                                           'breach_a_x': -19.8006076812744,
+                                                           'breach_a_y': 3.0,
+                                                           'breach_b': 0.45,
+                                                           'breach_b_x': 23.0,
+                                                           'breach_b_y': -4.5,
+                                                           'damage_enabled': True,
+                                                           'depth_hold': False,
+                                                           'depth_target': 0.0,
+                                                           'emergency_blow': False,
+                                                           'ingress_per_second': 12.0,
+                                                           'tank_fill': -1.0,
+                                                           'tank_rate': 24.0,
+                                                           'tank_trim': 0.0,
+                                                           'valve_mask': 0,
+                                                           'version': 2},
+                                        'gravity_multiplier': 1.0,
+                                        'parameters': {'ballast': 3.0, 'thrust_multiplier': 0.0},
+                                        'water_mass': 0.0},
+                   'ordinary_f9_controls': True,
+                   'original_body_ids': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+                   'original_roster': True,
+                   'phases': [{'body': {'controller': {},
+                                        'force_limit': 0.0,
+                                        'instance_id': 2,
+                                        'linear_velocity': [0.200896069407463, 0.312798678874969],
+                                        'mass': 6.88000011444092,
+                                        'model': 'pixelboat_skiff',
+                                        'position': [301.780090332031, 318.566375732422]},
+                               'exact_water': True,
+                               'label': 'damaged flooding and grounding',
+                               'machinery': {'attached_mass': 8.75000011175871,
+                                             'body_count': 5,
+                                             'flood_settings': {'bilge': False,
+                                                                'bilge_per_second': 18.0,
+                                                                'breach_a': 0.0,
+                                                                'breach_a_x': -19.8006076812744,
+                                                                'breach_a_y': 3.0,
+                                                                'breach_b': 0.45,
+                                                                'breach_b_x': 23.0,
+                                                                'breach_b_y': -4.5,
+                                                                'damage_enabled': True,
+                                                                'depth_hold': False,
+                                                                'depth_target': 0.0,
+                                                                'emergency_blow': False,
+                                                                'ingress_per_second': 12.0,
+                                                                'tank_fill': -1.0,
+                                                                'tank_rate': 24.0,
+                                                                'tank_trim': 0.0,
+                                                                'valve_mask': 0,
+                                                                'version': 2},
+                                             'gravity_multiplier': 1.0,
+                                             'parameters': {'ballast': 3.0, 'thrust_multiplier': 0.0},
+                                             'water_mass': 1.68},
+                               'maximum_water_mass': 1.68,
+                               'native_ticks': 1200,
+                               'observed_native_completions': 1200,
+                               'peak_terrain_contact_impulse': 114.451160430908,
+                               'physical_ticks': 1200,
+                               'requested_ticks': 1200,
+                               'settled_mean_speed': 1.43326955676079,
+                               'settled_mean_y': 318.107737528483,
+                               'settled_observations': 300,
+                               'terrain_contact_frames': 300,
+                               'water_quantity': 15035310},
+                              {'body': {'controller': {},
+                                        'force_limit': 0.0,
+                                        'instance_id': 2,
+                                        'linear_velocity': [1.02281212806702, -5.09528493881226],
+                                        'mass': 5.19999980926514,
+                                        'model': 'pixelboat_skiff',
+                                        'position': [302.154418945312, 307.092895507812]},
+                               'exact_water': True,
+                               'label': 'repair, bilge and physical refloating',
+                               'machinery': {'attached_mass': 7.06999980658293,
+                                             'body_count': 5,
+                                             'flood_settings': {'bilge': True,
+                                                                'bilge_per_second': 64.0,
+                                                                'breach_a': 0.0,
+                                                                'breach_a_x': -19.8006076812744,
+                                                                'breach_a_y': 3.0,
+                                                                'breach_b': 0.0,
+                                                                'breach_b_x': 23.0,
+                                                                'breach_b_y': -4.5,
+                                                                'damage_enabled': True,
+                                                                'depth_hold': False,
+                                                                'depth_target': 0.0,
+                                                                'emergency_blow': False,
+                                                                'ingress_per_second': 12.0,
+                                                                'tank_fill': -1.0,
+                                                                'tank_rate': 24.0,
+                                                                'tank_trim': 0.0,
+                                                                'valve_mask': 0,
+                                                                'version': 2},
+                                             'gravity_multiplier': 1.0,
+                                             'parameters': {'ballast': 3.0, 'thrust_multiplier': 0.0},
+                                             'water_mass': 0.0},
+                               'maximum_water_mass': 1.68,
+                               'native_ticks': 1201,
+                               'observed_native_completions': 1201,
+                               'peak_terrain_contact_impulse': 4.07725477218628,
+                               'physical_ticks': 1200,
+                               'requested_ticks': 1200,
+                               'settled_mean_speed': 3.81283291806777,
+                               'settled_mean_y': 306.822555338542,
+                               'settled_observations': 300,
+                               'terrain_contact_frames': 0,
+                               'water_quantity': 15035310}],
+                   'scene': 'reef_passage',
+                   'sea': 297,
+                   'water_quantity': 15035310},
+     'passed': True,
+     'platform': 'Linux',
+     'rendered_fps': None,
+     'source_revision': 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+     'suite': 'pixelboats_reef_recovery'}
+
+
+def reef_recovery_log(receipt):
+    return "PIXELBOATS_REEF_RECOVERY_RESULT "+json.dumps(receipt)+f"\nPIXELBOATS_REEF_RECOVERY: {receipt['checks']} checks, 0 failures\n"
 
 
 class QualificationEvidence(unittest.TestCase):
@@ -85,9 +290,9 @@ class QualificationEvidence(unittest.TestCase):
         compact_graphical = copy.deepcopy(graphical)
         compact_graphical["performance"]["pending_compact_enabled"] = True
         marine_voyage = {"suite":"pixelboats_marine_voyage","passed":True,"completed":True,
-            "fresh_process":True,"checks":37,"failures":[],"child_mode":False,"creation_only":False,
+            "fresh_process":True,"checks":39,"failures":[],"child_mode":False,"creation_only":False,
             "process_nonce":"5"*32,"source_revision":"a"*40,"native_sha256":"b"*64}
-        marine_voyage["child"] = {**marine_voyage,"checks":56.0,"child_mode":True,"process_nonce":"6"*32,
+        marine_voyage["child"] = {**marine_voyage,"checks":57.0,"child_mode":True,"process_nonce":"6"*32,
             "comparison":{"exact_world_bytes":True,"exact_world_hash":True,"exact_internal_cells":True,
                           "exact_internal_quantity":True,"continued_target_distance":2.0,"continued_peak_load":15.0}}
         pressure_voyage={"suite":"pixelboats_pressure_voyage","passed":True,"completed":True,"checks":202,
@@ -219,6 +424,9 @@ class QualificationEvidence(unittest.TestCase):
             "test_pixelboats_trench_navigation": "PIXELBOATS_SUBMERGED_NAVIGATION: 6506 checks, 0 failures\nPIXELBOATS_SUBMERGED_NAVIGATION_METRICS "+json.dumps(trench_metrics)+"\n",
             "test_pixelboats_submerged_navigation": "PIXELBOATS_SUBMERGED_NAVIGATION: 6506 checks, 0 failures\nPIXELBOATS_SUBMERGED_NAVIGATION_METRICS "+json.dumps({"pixelboat_survey":trench_metrics["pixelboat_tug"]})+"\n",
             "test_pixelboats_marine_flooding": "PIXELBOATS_MARINE_FLOODING: 24896 checks, 0 failures\n",
+            "test_pixelboats_breach_aperture": aperture_log(aperture_receipt()),
+            "test_pixelboats_breach_head": breach_head_log(breach_head_receipt()),
+            "test_pixelboats_reef_recovery": reef_recovery_log(reef_recovery_receipt()),
             "test_pixelboats_pressure_bulk_flooding": "PIXELBOATS_PRESSURE_BULK_FLOODING: 12451 checks, 0 failures\n",
             "test_pixelboats_pressure_bulk_mechanics": "PIXELBOATS_PRESSURE_BULK_MECHANICS: 481 checks, 0 failures\n",
             "test_pixelboats_pressure_workbench": "PIXELBOATS_PRESSURE_WORKBENCH_RESULT "+json.dumps({
@@ -600,6 +808,102 @@ class QualificationEvidence(unittest.TestCase):
             receipt[field] = False
             with self.subTest(field=field), self.assertRaises(ValueError):
                 qualify.completion("test_pixelboats_large_world","PIXELBOATS_LARGE_WORLD_RESULT "+json.dumps(receipt)+"\n")
+
+    def test_breach_aperture_requires_complete_actual_solver_population_and_conservative_mechanisms(self):
+        base=aperture_receipt()
+        mutations=(("checks",18056),("checks",True),("failures",False),("completed",False),
+                   ("records",base["records"][:-1]),("records",base["records"]+[base["records"][0]]),
+                   ("source_revision","short"),("native_sha256",""),
+                   ("records",0,"observed_solver","pressure_flow_v1"),("records",8,"obstruction","solid"),
+                   ("records",0,"ticks",221),("records",0,"quantity_per_cell",0),
+                   ("records",0,"blocked_quantity",21419),("records",0,"blocked_external",5095411),
+                   ("records",0,"exact_water",False),("records",0,"air_quantity",21420),
+                   ("records",0,"water_quantity",16652),("records",0,"external",0),
+                   ("records",0,"before_ledger",{}),("records",0,"blocked_ledger","breach_discharge",1),
+                   ("records",0,"air_ledger","breach_discharge",0),("records",0,"water_ledger","breach_ingress",0))
+        for change in mutations:
+            receipt=copy.deepcopy(base);target=receipt
+            for key in change[:-2]:target=target[key]
+            target[change[-2]]=change[-1]
+            with self.subTest(change=change),self.assertRaises(ValueError):
+                qualify.completion("test_pixelboats_breach_aperture",aperture_log(receipt))
+        with self.assertRaises(ValueError):
+            qualify.completion("test_pixelboats_breach_aperture",aperture_log(base)*2)
+
+    def test_breach_aperture_receipt_must_match_campaign_source_and_native(self):
+        baseline=copy.deepcopy(self.report)
+        for field,value in (("source_revision","c"*40),("native_sha256","d"*64)):
+            self.report=copy.deepcopy(baseline)
+            row=next(row for row in self.report["results"] if row["name"]=="test_pixelboats_breach_aperture")
+            receipt=copy.deepcopy(row["completion"]);receipt[field]=value
+            output=aperture_log(receipt);log=self.root/row["log"];log.write_text(output)
+            row.update(completion=qualify.completion(row["name"],output),log_sha256=qualify.sha(log))
+            with self.subTest(field=field):self.refused()
+
+    def test_breach_head_requires_observed_partial_columns_true_air_boundaries_and_budget_custody(self):
+        base=breach_head_receipt()
+        mutations=(("checks",23053),("checks",True),("failures",False),("completed",False),
+                   ("records",base["records"][:-1]),("records",base["records"]+[base["records"][0]]),
+                   ("source_revision","short"),("native_sha256",""),("records",0,"observed_solver","other"),
+                   ("records",0,"ticks",120),("records",0,"quantity_per_cell",1024),
+                   ("records",0,"internal_cells",[0]*168),("records",0,"column",base["records"][0]["column"][:16]),
+                   ("records",0,"column",0,"quantity",255),("records",0,"column",0,"wet",1.),
+                   ("records",3,"external_head",15.),("records",0,"internal_head",0.),
+                   ("records",0,"expected_budget",0.),("records",0,"accounted_budget",0.),
+                   ("records",0,"breach_credit_after",0.),("records",0,"entered",0),
+                   ("records",0,"quantity_after",10710),("records",0,"external_after",0),
+                   ("records",0,"exact_water",False),("records",0,"breach_credit_before",1.))
+        for change in mutations:
+            receipt=copy.deepcopy(base);target=receipt
+            for key in change[:-2]:target=target[key]
+            target[change[-2]]=change[-1]
+            with self.subTest(change=change),self.assertRaises(ValueError):
+                qualify.completion("test_pixelboats_breach_head",breach_head_log(receipt))
+        with self.assertRaises(ValueError):
+            qualify.completion("test_pixelboats_breach_head",breach_head_log(base)*2)
+
+    def test_breach_head_receipt_must_match_campaign_source_and_native(self):
+        baseline=copy.deepcopy(self.report)
+        for field,value in (("source_revision","c"*40),("native_sha256","d"*64)):
+            self.report=copy.deepcopy(baseline)
+            row=next(row for row in self.report["results"] if row["name"]=="test_pixelboats_breach_head")
+            receipt=copy.deepcopy(row["completion"]);receipt[field]=value
+            output=breach_head_log(receipt);log=self.root/row["log"];log.write_text(output)
+            row.update(completion=qualify.completion(row["name"],output),log_sha256=qualify.sha(log))
+            with self.subTest(field=field):self.refused()
+
+    def test_reef_recovery_requires_original_phases_and_physical_custody(self):
+        base=reef_recovery_receipt()
+        changes=(("checks",25),("source_revision","short"),("operation","final_body_ids",list(range(2,13))),
+            ("operation","ordinary_f9_controls",False),("operation","final_water_quantity",1),
+            ("operation","aperture_geometry_clearance",1.),("operation","initial_casualty","water_mass",1.),
+            ("operation","initial_casualty","parameters","thrust_multiplier",1.),("operation","final_cargo","mass",1.5),
+            ("operation","phases",0,"physical_ticks",1199),("operation","phases",0,"settled_observations",299),
+            ("operation","phases",0,"terrain_contact_frames",30),("operation","phases",0,"settled_mean_y",313.),
+            ("operation","phases",0,"machinery","water_mass",.9),("operation","phases",0,"machinery","attached_mass",7.932),
+            ("operation","phases",1,"machinery","parameters","ballast",0.),("operation","phases",1,"machinery","gravity_multiplier",.2),
+            ("operation","phases",1,"body","instance_id",4),("operation","phases",1,"body","force_limit",100.),
+            ("operation","phases",1,"settled_mean_y",309.),("operation","phases",1,"terrain_contact_frames",10),
+            ("operation","phases",1,"machinery","water_mass",.01),("operation","phases",1,"machinery","flood_settings","bilge",False))
+        for change in changes:
+            receipt=copy.deepcopy(base);target=receipt
+            for key in change[:-2]:target=target[key]
+            target[change[-2]]=change[-1]
+            with self.subTest(change=change),self.assertRaises(ValueError):
+                qualify.completion("test_pixelboats_reef_recovery",reef_recovery_log(receipt))
+
+    def test_reef_source_identity_and_extended_marine_populations_are_required(self):
+        baseline=copy.deepcopy(self.report)
+        for field,value in (("source_revision","c"*40),("native_sha256","d"*64)):
+            self.report=copy.deepcopy(baseline);row=next(r for r in self.report["results"] if r["name"]=="test_pixelboats_reef_recovery")
+            receipt=copy.deepcopy(row["completion"]);receipt[field]=value;output=reef_recovery_log(receipt)
+            log=self.root/row["log"];log.write_text(output);row.update(completion=qualify.completion(row["name"],output),log_sha256=qualify.sha(log))
+            with self.subTest(field=field):self.refused()
+        marine=next(r["completion"] for r in baseline["results"] if r["name"]=="test_pixelboats_marine_voyage")
+        for child,count in ((False,38),(True,56.)):
+            receipt=copy.deepcopy(marine);(receipt["child"] if child else receipt)["checks"]=count
+            with self.subTest(child=child),self.assertRaises(ValueError):
+                qualify.completion("test_pixelboats_marine_voyage","PIXELBOATS_MARINE_VOYAGE_RESULT "+json.dumps(receipt)+"\n")
 
     def test_package_application_skips_only_duplicate_long_campaigns(self):
         self.assertEqual(set(qualify.FOCUSED)-set(qualify.PACKAGED_FOCUSED),

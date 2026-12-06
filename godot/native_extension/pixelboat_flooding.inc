@@ -205,6 +205,14 @@ void CyberNativeCellWorld::pixelboat_flooding_before_tick() {
             if (owner.flood.breaches[compartment]<=0) {credit=0;continue;}
             const auto local=owner.flood.breach_points[compartment];
             const auto point=world_point(local.x,local.y);
+            // A body mask, solid boundary or unavailable coordinate closes
+            // this exact aperture. Unknown exterior pressure is not air:
+            // neither direction may bypass the obstruction via nearby cells.
+            if (!in_bounds(point.x,point.y) ||
+                !cybersand::marine_water::observe(*world_,point.x,point.y,body.dt).known) {
+                credit=0;
+                continue;
+            }
             // Vertical free-surface head is measured through contiguous real
             // Water, with a finite sixteen-cell ceiling. A dry breach cannot
             // draw sea Water merely because another part of the hull is wet.
@@ -213,8 +221,11 @@ void CyberNativeCellWorld::pixelboat_flooding_before_tick() {
                 if (!in_bounds(point.x,point.y-depth) || world_->transient_obstacle_at(point.x,point.y-depth) ||
                     world_->stored_material(point.x,point.y-depth)!=cybersand::Material::Water) break;
                 const double occupied=cybersand::marine_water::observe(*world_,point.x,point.y-depth,body.dt).wet;
+                // A partial cell inside a continuous Water column is not an
+                // observed free surface. Integrate its actual fraction and
+                // keep looking; only a real dry/unknown boundary ends head.
+                if (occupied<=0.) break;
                 external_head+=occupied;
-                if (occupied<1.) break;
             }
             const double internal_head=state.water.head_at(compartment,local.x,local.y,
                 std::sin(body.rotation),std::cos(body.rotation),quantum);

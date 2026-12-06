@@ -1,0 +1,873 @@
+{
+  "audited_utc": "2026-12-06T10:26:07.504147Z",
+  "interpretation": [
+    "Windows source44processes all naturalexit0, but official matrix fails on child55.0 transport and2/3graphical publication observations versus unchanged minimum4. Ten camera captures do not replace that missing population.",
+    "Linux Reef naturally exits1 at the original1800second deadline, with19585physicalsteps and furthestx4588.52; original target7984 and stepcap24000 remain unchanged.",
+    "Linux Cargo completes its original route naturally with unchanged12body roster.",
+    "Root andA subsequently traced the Reef resistance to physically floating authored casualty/cargo being pushed by the Survey. Any corrected authoring must receive a new exact-source campaign.",
+    "No CP07portable artifact was sealed and extracted dependent jobs did not execute. Remaining Windows route results require a later artifact audit."
+  ],
+  "records": [
+    {
+      "adverse": [
+        {
+          "name": "test_pixelboats_marine_voyage",
+          "natural_returncode": 0,
+          "original_parser_error": "Marine voyage did not complete both actual process lifetimes"
+        },
+        {
+          "actual_ticks": [
+            [
+              2,
+              0
+            ],
+            [
+              122,
+              119
+            ]
+          ],
+          "checks": 305,
+          "name": "test_pixelboats_large_world_display",
+          "native_ticks": 198,
+          "natural_returncode": 0,
+          "original_parser_error": "Missing actual moving maritime publication history",
+          "physical_ticks": 198,
+          "publication_rows": 2,
+          "raw_passed": true,
+          "render_fps": 1.93418706777995,
+          "required_publication_rows": 4,
+          "views": 10
+        },
+        {
+          "actual_ticks": [
+            [
+              3,
+              0
+            ],
+            [
+              93,
+              90
+            ],
+            [
+              123,
+              120
+            ]
+          ],
+          "checks": 311,
+          "name": "test_pixelboats_large_world_display_compact",
+          "native_ticks": 196,
+          "natural_returncode": 0,
+          "original_parser_error": "Missing actual moving maritime publication history",
+          "physical_ticks": 197,
+          "publication_rows": 3,
+          "raw_passed": true,
+          "render_fps": 1.97226671926045,
+          "required_publication_rows": 4,
+          "views": 10
+        }
+      ],
+      "artifact": {
+        "bytes": 30842388,
+        "id": 15980719202,
+        "path": "15980719202.zip",
+        "sha256": "8d0b2df96d5ec4502594c4f79819695174c794a8996f891395aa2a01248cda64"
+      },
+      "logs": [
+        {
+          "log": {
+            "bytes": 75338,
+            "path": "15980719202/windows/import.log",
+            "sha256": "9aa0ddee996ea546075d8bdf6994ca5bbf3a7bc908d8f9050e624bd69ff9933e"
+          },
+          "name": "import",
+          "natural_completion": true,
+          "official_status": "passed",
+          "returncode": 0,
+          "seconds": 11.652
+        },
+        {
+          "log": {
+            "bytes": 266,
+            "path": "15980719202/windows/test_pixelboats_worker.log",
+            "sha256": "abd754e0d6f8f6f48e967aeeb44f364a196ff974384893cba599803fbdc78e69"
+          },
+          "name": "test_pixelboats_worker",
+          "natural_completion": true,
+          "official_status": "passed",
+          "returncode": 0,
+          "seconds": 1.871
+        },
+        {
+          "log": {
+            "bytes": 1265,
+            "path": "15980719202/windows/test_pixelboats_water_driver.log",
+            "sha256": "0a8bcdaeca08cd946fa3b55c9f641c9dd1035a8f3a084efa7417cb5c14fafd67"
+          },
+          "name": "test_pixelboats_water_driver",
+          "natural_completion": true,
+          "official_status": "passed",
+          "returncode": 0,
+          "seconds": 0.467
+        },
+        {
+          "log": {
+            "bytes": 21894,
+            "path": "15980719202/windows/test_pixelboats_hydromechanics.log",
+            "sha256": "70185fdcb39f3f2681e164e627e66596f1cb6c7c453368658b381f1ec88195fd"
+          },
+          "name": "test_pixelboats_hydromechanics",
+          "natural_completion": true,
+          "official_status": "passed",
+          "returncode": 0,
+          "seconds": 17.85
+        },
+        {
+          "log": {
+            "bytes": 29807,
+            "path": "15980719202/windows/test_pixelboats_maritime_hydrodynamics.log",
+            "sha256": "c38b9777c50b36e4fdf1a095a38711b74f3cdf3d940c6f8458703d1993cdc553"
+          },
+          "name": "test_pixelboats_maritime_hydrodynamics",
+          "natural_completion": true,
+          "official_status": "passed",
+          "returncode": 0,
+          "seconds": 40.884
+        },
+        {
+          "log": {
+            "bytes": 58609,
+            "path": "15980719202/windows/test_pixelboats_maritime_science.log",
+            "sha256": "d0652507e31a3de8ae41b08525ef15869a6889294eba856f16c008cab35b7538"
+          },
+          "name": "test_pixelboats_maritime_science",
+          "natural_completion": true,
+          "official_status": "passed",
+          "returncode": 0,
+          "seconds": 308.149
+        },
+        {
+          "log": {
+            "bytes": 533,
+            "path": "15980719202/windows/test_pixelboats_pose_publication.log",
+            "sha256": "6072218d93264c1893b7f4d6377fe1cceaca45a596bdfc0b9988e491a278eebb"
+          },
+          "name": "test_pixelboats_pose_publication",
+          "natural_completion": true,
+          "official_status": "passed",
+          "returncode": 0,
+          "seconds": 19.429
+        },
+        {
+          "log": {
+            "bytes": 1821,
+            "path": "15980719202/windows/test_pixelboats_towing.log",
+            "sha256": "73d7ee9775d57f78f7311ba5700ce51835dcf7ecb506c4780aa14d7f8ae74cbe"
+          },
+          "name": "test_pixelboats_towing",
+          "natural_completion": true,
+          "official_status": "passed",
+          "returncode": 0,
+          "seconds": 5.106
+        },
+        {
+          "log": {
+            "bytes": 352443,
+            "path": "15980719202/windows/test_pixelboats_workbench.log",
+            "sha256": "55cef158dbb6e1bd8639f7b876cb3f8d32d3cf021dd2ccaf9b332bae6da85c46"
+          },
+          "name": "test_pixelboats_workbench",
+          "natural_completion": true,
+          "official_status": "passed",
+          "returncode": 0,
+          "seconds": 395.522
+        },
+        {
+          "log": {
+            "bytes": 262,
+            "path": "15980719202/windows/test_pixelboats_canvas_contract.log",
+            "sha256": "e2e82e4e0de4a5f31fd81d4cb4f1dbeceb9f5f0d105f4c21b02c1c9f34af8d93"
+          },
+          "name": "test_pixelboats_canvas_contract",
+          "natural_completion": true,
+          "official_status": "passed",
+          "returncode": 0,
+          "seconds": 0.651
+        },
+        {
+          "log": {
+            "bytes": 448,
+            "path": "15980719202/windows/test_pixelboats_checkpoint.log",
+            "sha256": "bd5e7c08205ff494876d1072dca63f49b454f8e3d23d61e781fddbe1967d07a0"
+          },
+          "name": "test_pixelboats_checkpoint",
+          "natural_completion": true,
+          "official_status": "passed",
+          "returncode": 0,
+          "seconds": 6.223
+        },
+        {
+          "log": {
+            "bytes": 342,
+            "path": "15980719202/windows/test_pixelboats_renaissance_contracts.log",
+            "sha256": "2135519f65ed3ae96e865d6520146cfd77d559d5a6c78e7affe60e6c4a68a6c3"
+          },
+          "name": "test_pixelboats_renaissance_contracts",
+          "natural_completion": true,
+          "official_status": "passed",
+          "returncode": 0,
+          "seconds": 1.297
+        },
+        {
+          "log": {
+            "bytes": 511,
+            "path": "15980719202/windows/test_pixelboats_flooding.log",
+            "sha256": "df8ebf78ec6954a096efb3b47eab561519d9920067f2f41577d08df76b42ee46"
+          },
+          "name": "test_pixelboats_flooding",
+          "natural_completion": true,
+          "official_status": "passed",
+          "returncode": 0,
+          "seconds": 3.435
+        },
+        {
+          "log": {
+            "bytes": 8794,
+            "path": "15980719202/windows/test_pixelboats_marine_flooding.log",
+            "sha256": "dc751a014b7604e429417c49d757e0ef03c68dfe397b9912682f7966e98d07ab"
+          },
+          "name": "test_pixelboats_marine_flooding",
+          "natural_completion": true,
+          "official_status": "passed",
+          "returncode": 0,
+          "seconds": 10.963
+        },
+        {
+          "log": {
+            "bytes": 4618,
+            "path": "15980719202/windows/test_pixelboats_pressure_bulk_flooding.log",
+            "sha256": "4b8ef7cd4e99ee26c07afececbdc0426c689ba6753e6a793bb6a9f051100988f"
+          },
+          "name": "test_pixelboats_pressure_bulk_flooding",
+          "natural_completion": true,
+          "official_status": "passed",
+          "returncode": 0,
+          "seconds": 6.5
+        },
+        {
+          "log": {
+            "bytes": 1442,
+            "path": "15980719202/windows/test_pixelboats_pressure_bulk_mechanics.log",
+            "sha256": "a8051683119e12ca57d3e69b2a20b3b20d44e958dfe70d38e9c068b5b04cc642"
+          },
+          "name": "test_pixelboats_pressure_bulk_mechanics",
+          "natural_completion": true,
+          "official_status": "passed",
+          "returncode": 0,
+          "seconds": 20.721
+        },
+        {
+          "log": {
+            "bytes": 5554,
+            "path": "15980719202/windows/test_pixelboats_pressure_workbench.log",
+            "sha256": "630031b25031a6a4497638870ffcc0495797f481a49c6509e5f3566b10cde2a5"
+          },
+          "name": "test_pixelboats_pressure_workbench",
+          "natural_completion": true,
+          "official_status": "passed",
+          "returncode": 0,
+          "seconds": 69.406
+        },
+        {
+          "log": {
+            "bytes": 95113,
+            "path": "15980719202/windows/test_pixelboats_marine_operations.log",
+            "sha256": "6a4e9c14fc1a8389b03d399bf6b0aa0d34c2f22eab9600f95cc24de8b25a572f"
+          },
+          "name": "test_pixelboats_marine_operations",
+          "natural_completion": true,
+          "official_status": "passed",
+          "returncode": 0,
+          "seconds": 44.033
+        },
+        {
+          "log": {
+            "bytes": 1313,
+            "path": "15980719202/windows/test_pixelboats_voyage_migration.log",
+            "sha256": "ac83ccbf98571e753ed712fe07056a780bbf59875bdb8e363585b95e4cba0632"
+          },
+          "name": "test_pixelboats_voyage_migration",
+          "natural_completion": true,
+          "official_status": "passed",
+          "returncode": 0,
+          "seconds": 7.624
+        },
+        {
+          "log": {
+            "bytes": 40773,
+            "path": "15980719202/windows/test_pixelboats_marine_voyage.log",
+            "sha256": "88767f5c96ff212fab4ed172a760519f843177849b4d84585918fda267f67a44"
+          },
+          "name": "test_pixelboats_marine_voyage",
+          "natural_completion": true,
+          "official_status": "failed",
+          "returncode": 0,
+          "seconds": 20.914
+        },
+        {
+          "log": {
+            "bytes": 2498,
+            "path": "15980719202/windows/test_pixelboats_maritime_workbench.log",
+            "sha256": "af06778b2ad3304837d1d5a2477182b0a123d5fc545d1a73960af3f928f61482"
+          },
+          "name": "test_pixelboats_maritime_workbench",
+          "natural_completion": true,
+          "official_status": "passed",
+          "returncode": 0,
+          "seconds": 72.458
+        },
+        {
+          "log": {
+            "bytes": 27433,
+            "path": "15980719202/windows/test_pixelboats_renaissance_mechanics.log",
+            "sha256": "59a4885c0b5cdfe5ea13ed959e2478ba80bb61988a24c59ff7a3eaf339deb909"
+          },
+          "name": "test_pixelboats_renaissance_mechanics",
+          "natural_completion": true,
+          "official_status": "passed",
+          "returncode": 0,
+          "seconds": 45.234
+        },
+        {
+          "log": {
+            "bytes": 344,
+            "path": "15980719202/windows/test_pixelboats_legacy_import.log",
+            "sha256": "f0717177779cbc35d23ec2176b404f4b7826ad7ceea4259534462b8674104415"
+          },
+          "name": "test_pixelboats_legacy_import",
+          "natural_completion": true,
+          "official_status": "passed",
+          "returncode": 0,
+          "seconds": 1.233
+        },
+        {
+          "log": {
+            "bytes": 17591,
+            "path": "15980719202/windows/test_pixelboats_cruise.log",
+            "sha256": "bc5a8462a26e618040292edb257d62e3e3189353b498ad46c134e46dc7f959cb"
+          },
+          "name": "test_pixelboats_cruise",
+          "natural_completion": true,
+          "official_status": "passed",
+          "returncode": 0,
+          "seconds": 33.17
+        },
+        {
+          "log": {
+            "bytes": 2182,
+            "path": "15980719202/windows/test_pixelboats_rectangle_sweep.log",
+            "sha256": "9f113536e345f6db316338f4b1d216429afb9852f691407cd94c9769a61c82d0"
+          },
+          "name": "test_pixelboats_rectangle_sweep",
+          "natural_completion": true,
+          "official_status": "passed",
+          "returncode": 0,
+          "seconds": 2.975
+        },
+        {
+          "log": {
+            "bytes": 5247,
+            "path": "15980719202/windows/test_pixelboats_hydro_geometry.log",
+            "sha256": "e1099b049fb00d0330f7e04e91050a3473ce10133129896cf8f30541e586e863"
+          },
+          "name": "test_pixelboats_hydro_geometry",
+          "natural_completion": true,
+          "official_status": "passed",
+          "returncode": 0,
+          "seconds": 1.765
+        },
+        {
+          "log": {
+            "bytes": 341,
+            "path": "15980719202/windows/test_pixelboats_actor_canvas.log",
+            "sha256": "b985c6fa1640ec54dd66327d941e519022cc4657d77c3d811c7c107f21c7c410"
+          },
+          "name": "test_pixelboats_actor_canvas",
+          "natural_completion": true,
+          "official_status": "passed",
+          "returncode": 0,
+          "seconds": 1.3
+        },
+        {
+          "log": {
+            "bytes": 8763,
+            "path": "15980719202/windows/test_pixelboats_large_world_native.log",
+            "sha256": "2dfb05f2aeed38d252004d8dc4e33a7066be05a038fca83935aa380dd5cabd11"
+          },
+          "name": "test_pixelboats_large_world_native",
+          "natural_completion": true,
+          "official_status": "passed",
+          "returncode": 0,
+          "seconds": 35.707
+        },
+        {
+          "log": {
+            "bytes": 34717,
+            "path": "15980719202/windows/test_pixelboats_flooding_workbench.log",
+            "sha256": "56d32a1b2a18351b1561213542e76cd89efe664f886917bf892f88bf01f86c14"
+          },
+          "name": "test_pixelboats_flooding_workbench",
+          "natural_completion": true,
+          "official_status": "passed",
+          "returncode": 0,
+          "seconds": 25.982
+        },
+        {
+          "log": {
+            "bytes": 24889,
+            "path": "15980719202/windows/test_pixelboats_voyage_create.log",
+            "sha256": "5c82ddbe317b40467059ea6ee5b743397f9c34da8920599d8ccfc3420c4cfb16"
+          },
+          "name": "test_pixelboats_voyage_create",
+          "natural_completion": true,
+          "official_status": "passed",
+          "returncode": 0,
+          "seconds": 12.457
+        },
+        {
+          "log": {
+            "bytes": 8130,
+            "path": "15980719202/windows/test_pixelboats_voyage.log",
+            "sha256": "2e063bc67eedf55c211b59c3a8202872eebe28a35158f5deb8b15508eee3126b"
+          },
+          "name": "test_pixelboats_voyage",
+          "natural_completion": true,
+          "official_status": "passed",
+          "returncode": 0,
+          "seconds": 9.294
+        },
+        {
+          "log": {
+            "bytes": 24929,
+            "path": "15980719202/windows/test_pixelboats_voyage_principal_create.log",
+            "sha256": "9034723e2210617b87f2ed4cedb24d812cc590ce2469f268e592201df2f8e70a"
+          },
+          "name": "test_pixelboats_voyage_principal_create",
+          "natural_completion": true,
+          "official_status": "passed",
+          "returncode": 0,
+          "seconds": 34.093
+        },
+        {
+          "log": {
+            "bytes": 8162,
+            "path": "15980719202/windows/test_pixelboats_voyage_principal.log",
+            "sha256": "7cfa81837335f23779e90b32ae30fe0faa04920bdc9752e0e0a21cd83454d4c3"
+          },
+          "name": "test_pixelboats_voyage_principal",
+          "natural_completion": true,
+          "official_status": "passed",
+          "returncode": 0,
+          "seconds": 26.373
+        },
+        {
+          "log": {
+            "bytes": 274,
+            "path": "15980719202/windows/test_pixelboats_render_pending.log",
+            "sha256": "dd1be5b4cb9d93a229b8503893cdd70c6b1da6e70991764f80408d31e04120a8"
+          },
+          "name": "test_pixelboats_render_pending",
+          "natural_completion": true,
+          "official_status": "passed",
+          "returncode": 0,
+          "seconds": 2.045
+        },
+        {
+          "log": {
+            "bytes": 38635,
+            "path": "15980719202/windows/test_pixelboats_large_world_display.log",
+            "sha256": "29fd0c07c5799c2590c471fa6e7d0576502040a0d920482ca92171ca655dc9bd"
+          },
+          "name": "test_pixelboats_large_world_display",
+          "natural_completion": true,
+          "official_status": "failed",
+          "returncode": 0,
+          "seconds": 148.762
+        },
+        {
+          "log": {
+            "bytes": 46038,
+            "path": "15980719202/windows/test_pixelboats_large_world_display_compact.log",
+            "sha256": "fec1c7f23dff8d443322197d155053104a3d236f3bbd8ce448cbf9d9ca638be0"
+          },
+          "name": "test_pixelboats_large_world_display_compact",
+          "natural_completion": true,
+          "official_status": "failed",
+          "returncode": 0,
+          "seconds": 155.313
+        },
+        {
+          "log": {
+            "bytes": 34653,
+            "path": "15980719202/windows/test_pixelboats_large_world.log",
+            "sha256": "bd168e1d017b378f06798ee34914d4135e1043dc151997e58f8bfa8435b57148"
+          },
+          "name": "test_pixelboats_large_world",
+          "natural_completion": true,
+          "official_status": "passed",
+          "returncode": 0,
+          "seconds": 1168.584
+        },
+        {
+          "log": {
+            "bytes": 302,
+            "path": "15980719202/windows/test_workbench_actor_catalog.log",
+            "sha256": "e875bfb6747127a7f50c72e7d2de8e83c3916367ced48e8bc3765c6fe9bc13bc"
+          },
+          "name": "test_workbench_actor_catalog",
+          "natural_completion": true,
+          "official_status": "passed",
+          "returncode": 0,
+          "seconds": 0.927
+        },
+        {
+          "log": {
+            "bytes": 1469,
+            "path": "15980719202/windows/test_workbench_input.log",
+            "sha256": "22e459d824bdbfe9a23a824790875e1eb8987fcf22627804b7995b704ea51521"
+          },
+          "name": "test_workbench_input",
+          "natural_completion": true,
+          "official_status": "passed",
+          "returncode": 0,
+          "seconds": 7.809
+        },
+        {
+          "log": {
+            "bytes": 10387,
+            "path": "15980719202/windows/test_workbench_physics_play.log",
+            "sha256": "4b7557c8e36234e570d6ad28652f91bc2ca0f1d845ab6309a10d96ead1a46027"
+          },
+          "name": "test_workbench_physics_play",
+          "natural_completion": true,
+          "official_status": "passed",
+          "returncode": 0,
+          "seconds": 24.124
+        },
+        {
+          "log": {
+            "bytes": 76611,
+            "path": "15980719202/windows/test_workbench_wave.log",
+            "sha256": "ecea1115f63580b341796acb0c34bd430d5e21eea31835b872a60faf7dae5a3a"
+          },
+          "name": "test_workbench_wave",
+          "natural_completion": true,
+          "official_status": "passed",
+          "returncode": 0,
+          "seconds": 22.013
+        },
+        {
+          "log": {
+            "bytes": 482,
+            "path": "15980719202/windows/test_workbench_wave_spill.log",
+            "sha256": "51ff3f62bb87a1aa0e3a37ea3905b834b579c3f44c6e09659e967a63f0c06d1b"
+          },
+          "name": "test_workbench_wave_spill",
+          "natural_completion": true,
+          "official_status": "passed",
+          "returncode": 0,
+          "seconds": 9.481
+        },
+        {
+          "log": {
+            "bytes": 1206,
+            "path": "15980719202/windows/test_workbench_water_composition_native.log",
+            "sha256": "c962f4048cd223d84c9a2c1f6a168407b9bbc554d9d774109e0013e16eac37ce"
+          },
+          "name": "test_workbench_water_composition_native",
+          "natural_completion": true,
+          "official_status": "passed",
+          "returncode": 0,
+          "seconds": 89.141
+        },
+        {
+          "log": {
+            "bytes": 540,
+            "path": "15980719202/windows/test_workbench_actor_composition_native.log",
+            "sha256": "04d91c576062f0224b8bd9d1ed2318f821437f93b00ede521baaf48409652f8c"
+          },
+          "name": "test_workbench_actor_composition_native",
+          "natural_completion": true,
+          "official_status": "passed",
+          "returncode": 0,
+          "seconds": 2.972
+        }
+      ],
+      "native_sha256": "17eeccf9006525cbe6fdb5f33360de5a2f251389b25edc3d6b5bdc3597478e7d",
+      "official_status": "failed",
+      "platform": "windows",
+      "report": {
+        "bytes": 1502294,
+        "path": "15980719202/windows/qualification.json",
+        "sha256": "6e138daa08eda74b431831e0424c5db8bac356579060fd0be6908a3b2dd72f3d"
+      },
+      "trajectory": {
+        "completion": {
+          "checks": 67818,
+          "destination_x": 7984,
+          "extent": [
+            8192,
+            1024
+          ],
+          "failures": [],
+          "far_edge_paint_acknowledged": true,
+          "final_counts": {
+            "actors": 1,
+            "bodies": 5,
+            "joints": 8
+          },
+          "final_memory": {
+            "godot_static_bytes": 228625853
+          },
+          "first_x": 168.000549316406,
+          "furthest_x": 7984.44091796875,
+          "initial_counts": {
+            "actors": 1,
+            "bodies": 5,
+            "joints": 8
+          },
+          "initial_memory": {
+            "godot_static_bytes": 203787127
+          },
+          "neutral_input_rearmed": true,
+          "passed": true,
+          "physical_ticks": 16919,
+          "pilot_control_acknowledged": true,
+          "route": "long_coast",
+          "semantic_steps_per_second": 14.6019897891025,
+          "semantic_ticks": 16918,
+          "source_revision": "9397b156095702dd283d6ab80e0510997ff19fe7",
+          "vessel": "pixelboat_motor"
+        },
+        "crossings_count": 123,
+        "file": {
+          "bytes": 4259852,
+          "path": "15980719202/windows/test_pixelboats_large_world-data/pixelboats-large-world.json",
+          "sha256": "8b1ba99273fd0cfb50acc7135d72b6a548b0a87baf241ca5ccef54c8562bdf4d"
+        },
+        "last30": {
+          "begin_x": 7573.9873046875,
+          "end_x": 7984.44091796875,
+          "maximum_abs_pitch": 0.30546960234642,
+          "mean_vx": 28.1036668141683
+        },
+        "maximum_region_jump": 1,
+        "sample_count": 564
+      }
+    },
+    {
+      "adverse": [
+        {
+          "name": "test_pixelboats_large_world",
+          "natural_returncode": 1,
+          "original_parser_error": "Principal traversal or live far-edge authoring incomplete"
+        }
+      ],
+      "artifact": {
+        "bytes": 592394,
+        "id": 15981408438,
+        "path": "15981408438.zip",
+        "sha256": "0476544abda2ee76e0bd8b2d3e8974a84b31258e94e31f0228416f53689013ab"
+      },
+      "logs": [
+        {
+          "log": {
+            "bytes": 74120,
+            "path": "15981408438/expedition/import.log",
+            "sha256": "52d980c5c737c00783e6f76a273cb4b92cb1855d81b6bd844639a59361f04edd"
+          },
+          "name": "import",
+          "natural_completion": true,
+          "official_status": "passed",
+          "returncode": 0,
+          "seconds": 8.704
+        },
+        {
+          "log": {
+            "bytes": 37459,
+            "path": "15981408438/expedition/test_pixelboats_large_world.log",
+            "sha256": "5968d8d903eb2626c78a19559e63d5cd7c1785bf564a1f1e541b78e13398277a"
+          },
+          "name": "test_pixelboats_large_world",
+          "natural_completion": true,
+          "official_status": "failed",
+          "returncode": 1,
+          "seconds": 1803.103
+        }
+      ],
+      "native_sha256": "72b331ab53a8d81985f3c8925a56034e837958e3b6b3b30ed356cd70938ede4c",
+      "official_status": "failed",
+      "platform": "linux",
+      "report": {
+        "bytes": 252933,
+        "path": "15981408438/expedition/qualification.json",
+        "sha256": "cca2e807a364c7d082c428cf6284e109746e651cf3e7de15abb2443225fcbcf7"
+      },
+      "trajectory": {
+        "completion": {
+          "checks": 78430,
+          "destination_x": 7984,
+          "extent": [
+            8192,
+            1024
+          ],
+          "failures": [
+            "physical traversal reaches distant harbour"
+          ],
+          "far_edge_paint_acknowledged": true,
+          "final_counts": {
+            "actors": 3,
+            "bodies": 11,
+            "joints": 16
+          },
+          "final_memory": {
+            "godot_static_bytes": 230507055
+          },
+          "first_x": 168.0,
+          "furthest_x": 4588.52099609375,
+          "initial_counts": {
+            "actors": 3,
+            "bodies": 11,
+            "joints": 16
+          },
+          "initial_memory": {
+            "godot_static_bytes": 203340637
+          },
+          "neutral_input_rearmed": true,
+          "passed": false,
+          "physical_ticks": 19585,
+          "pilot_control_acknowledged": true,
+          "route": "reef_passage",
+          "semantic_steps_per_second": 10.9282555514479,
+          "semantic_ticks": 19585,
+          "source_revision": "9397b156095702dd283d6ab80e0510997ff19fe7",
+          "vessel": "pixelboat_survey"
+        },
+        "crossings_count": 70,
+        "file": {
+          "bytes": 5259799,
+          "path": "15981408438/expedition/test_pixelboats_large_world-data/pixelboats-large-world.json",
+          "sha256": "6d09eb4db13cea74595f340d1c3fa92c31e3faffcf3c970c6873b456da72df58"
+        },
+        "last30": {
+          "begin_x": 4371.28564453125,
+          "end_x": 4581.91357421875,
+          "maximum_abs_pitch": 0.225675538182259,
+          "mean_vx": 14.35474101702372
+        },
+        "maximum_region_jump": 1,
+        "sample_count": 652
+      }
+    },
+    {
+      "adverse": [],
+      "artifact": {
+        "bytes": 580020,
+        "id": 15981850713,
+        "path": "15981850713.zip",
+        "sha256": "cdd887cb801c7bed1121932b0a0ce0e463adbaa464db006371380650605344b8"
+      },
+      "logs": [
+        {
+          "log": {
+            "bytes": 74120,
+            "path": "15981850713/expedition/import.log",
+            "sha256": "52d980c5c737c00783e6f76a273cb4b92cb1855d81b6bd844639a59361f04edd"
+          },
+          "name": "import",
+          "natural_completion": true,
+          "official_status": "passed",
+          "returncode": 0,
+          "seconds": 9.046
+        },
+        {
+          "log": {
+            "bytes": 38493,
+            "path": "15981850713/expedition/test_pixelboats_large_world.log",
+            "sha256": "1e6b954082ef5a2eda72f21a55101835f9dd7e5d8f619cf6f432df6d5cd5b322"
+          },
+          "name": "test_pixelboats_large_world",
+          "natural_completion": true,
+          "official_status": "passed",
+          "returncode": 0,
+          "seconds": 1431.399
+        }
+      ],
+      "native_sha256": "72b331ab53a8d81985f3c8925a56034e837958e3b6b3b30ed356cd70938ede4c",
+      "official_status": "passed",
+      "platform": "linux",
+      "report": {
+        "bytes": 289517,
+        "path": "15981850713/expedition/qualification.json",
+        "sha256": "abd4a3e7afaa68e025a316a7ebb5f381d74f383d1dcd0f8907d640b9d8e9f31f"
+      },
+      "trajectory": {
+        "completion": {
+          "checks": 75827,
+          "destination_x": 7984,
+          "extent": [
+            8192,
+            1024
+          ],
+          "failures": [],
+          "far_edge_paint_acknowledged": true,
+          "final_counts": {
+            "actors": 4,
+            "bodies": 12,
+            "joints": 16
+          },
+          "final_memory": {
+            "godot_static_bytes": 230973971
+          },
+          "first_x": 168.000015258789,
+          "furthest_x": 7984.1884765625,
+          "initial_counts": {
+            "actors": 4,
+            "bodies": 12,
+            "joints": 16
+          },
+          "initial_memory": {
+            "godot_static_bytes": 187025229
+          },
+          "neutral_input_rearmed": true,
+          "passed": true,
+          "physical_ticks": 18921,
+          "pilot_control_acknowledged": true,
+          "route": "cargo_route",
+          "semantic_steps_per_second": 13.2977958728693,
+          "semantic_ticks": 18921,
+          "source_revision": "9397b156095702dd283d6ab80e0510997ff19fe7",
+          "vessel": "pixelboat_platform"
+        },
+        "crossings_count": 123,
+        "file": {
+          "bytes": 5083160,
+          "path": "15981850713/expedition/test_pixelboats_large_world-data/pixelboats-large-world.json",
+          "sha256": "ced31426801d17fa16cad4244497ddecbcf2c21a9384134e87dff0f3009ec2b9"
+        },
+        "last30": {
+          "begin_x": 7646.73828125,
+          "end_x": 7977.20703125,
+          "maximum_abs_pitch": 0.300990045070648,
+          "mean_vx": 22.836553359031686
+        },
+        "maximum_region_jump": 1,
+        "sample_count": 630
+      }
+    }
+  ],
+  "run": 47628696409,
+  "schema": "pixelboats-cp07-followup-independent-v1",
+  "source_commit": "9397b156095702dd283d6ab80e0510997ff19fe7",
+  "source_tree": "a429b93a26728a1b3e4f0e9570cbb147b936b27a",
+  "status": "adverse_retained_no_checkpoint_promotion"
+}

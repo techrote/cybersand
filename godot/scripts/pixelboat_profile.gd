@@ -32,6 +32,10 @@ const NUMERIC_LIMITS := {
 	"reel_speed":Vector2(1,80),
 	"initial_breach_a":Vector2(0,1),
 	"initial_breach_b":Vector2(0,1),
+	"initial_breach_a_x":Vector2(-64,64),
+	"initial_breach_a_y":Vector2(-64,64),
+	"initial_breach_b_x":Vector2(-64,64),
+	"initial_breach_b_y":Vector2(-64,64),
 	"initial_tank_fill":Vector2(0,1),
 	"initial_tank_trim":Vector2(-1,1),
 	"shaft_power":Vector2(0,250000)

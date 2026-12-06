@@ -8,8 +8,8 @@ const Plot = preload("res://scripts/pixelboats_plot.gd")
 const Overlay = preload("res://scripts/pixelboats_overlay.gd")
 const WindowPolicy = preload("res://scripts/workbench_lab_window_policy.gd")
 const PLOT_FIELDS := [["y","Vertical position / cells"],["attitude","Pitch / radians"],["vx","Horizontal velocity / cells per second"],
-	["mass","Actual loaded hull mass"],["buoyancy_force_estimate","Hydrostatic lift / native force"],["planing_force_estimate","Planing force / magnitude"],
-	["drag_force_estimate","Water resistance / magnitude"],["water_a","Aft compartment / quantity"],["water_b","Fore compartment / quantity"],
+	["mass","Actual loaded hull mass"],["buoyancy_force_estimate","Hull hydrostatic lift / native force"],["planing_force_estimate","Hull planing force / magnitude"],
+	["drag_force_estimate","Hull Water resistance / magnitude"],["water_a","Aft compartment / quantity"],["water_b","Fore compartment / quantity"],
 	["tank_actual_fill","Actual tank fill / fraction"],["anchor_load","Anchor load / native force"],["tow_load","Tow tension / native force"],
 	["propulsive_power","Propulsive power / Water frame"],["shaft_power_limit","Available shaft power"]]
 const VESSEL_FIELDS: Array = [
@@ -630,9 +630,10 @@ func refresh(context: Dictionary) -> void:
 	var hydro_reading: Dictionary = state.get("hydro",{})
 	lines.append("Wet-supported hull fraction: "+_value(hydro_reading.get("immersion")))
 	lines.append("Displaced wet area / cells squared: "+_value(hydro_reading.get("wet_area")))
-	for pair: Array in [["buoyancy_impulse","Hydrostatic force estimate"],["planing_impulse","Planing force estimate"],["resistance_impulse","Water resistance estimate"]]:
+	for pair: Array in [["buoyancy_impulse","Hull hydrostatic force estimate"],["planing_impulse","Hull planing force estimate"],["resistance_impulse","Hull Water resistance estimate"]]:
 		var measured: Variant = hydro_reading.get(str(pair[0]))
 		lines.append(str(pair[1])+": "+_value(measured/float(state.physics_delta) if measured is Vector2 and float(state.physics_delta)>0.0 else null))
+	lines.append("Hull force estimates exclude the additional Water resistance of attached gear and contact loads from other bodies.")
 	var flood_reading: Dictionary = state.get("flooding",{})
 	lines.append("Aft / fore compartment Water quanta: "+_value(flood_reading.get("compartment_quantities")))
 	lines.append("Tank actual / requested fill: "+_value(flood_reading.get("tank_actual_fill"))+" / "+_value(flood_reading.get("tank_fill")))

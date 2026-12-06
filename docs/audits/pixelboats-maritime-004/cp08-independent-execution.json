@@ -1,0 +1,492 @@
+{
+  "adverse": "Windows Archipelago again missed the unchanged1800-second in-fixture deadline despite continued valid physical travel. Windows Trench and both Linux legs completed. Source/portable qualification is not yet complete.",
+  "audit_time_utc": "2026-12-06T10:47:57Z",
+  "expeditions": [
+    {
+      "candidate_identical_to_independently_authenticated_runtime": true,
+      "committed_crlf_worktree_rules": [
+        "tools/pixelboats/launch.ps1"
+      ],
+      "digest": "sha256:a4f2932afa329a9915940d7ba614e47ed731053ec9325d7b8e76b814fbeaf48e",
+      "exact_driver_inputs": 8,
+      "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "id": 15983335044,
+      "name": "pixelboats-expedition-linux-coastal_trench-5aa111e23bc50752e4edd08764562264191a5de7-47635054449-1",
+      "native_sha256": "0421d0f2626dd5d3143d92121f7ec1b8f2a3c0e3532b77cdfe496bd2537bf213",
+      "observations": {
+        "checks": 63991,
+        "destination_x": 7984,
+        "elapsed_usec": 1249181145,
+        "extent": [
+          8192,
+          1024
+        ],
+        "failures": [],
+        "far_edge_paint_acknowledged": true,
+        "final_counts": {
+          "actors": 3,
+          "bodies": 7,
+          "joints": 8
+        },
+        "first_x": 167.999984741211,
+        "furthest_x": 7984.40283203125,
+        "headless": true,
+        "initial_counts": {
+          "actors": 3,
+          "bodies": 7,
+          "joints": 8
+        },
+        "neutral_input_rearmed": true,
+        "passed": true,
+        "physical_ticks": 15962,
+        "pilot_control_acknowledged": true,
+        "semantic_steps_per_second": 12.7787711685322,
+        "semantic_ticks": 15963,
+        "vessel": "pixelboat_tug"
+      },
+      "platform": "linux",
+      "processes": [
+        {
+          "diagnostic_error": false,
+          "name": "import",
+          "natural_returncode": 0,
+          "original_engine_diagnostics": [],
+          "original_validator_error": null,
+          "raw_log_sha256": "0a2b560d41e32410222463172c8ec3180b94639bf4b2a127a737602c9bd61c7e",
+          "seconds": 11.084,
+          "status": "passed",
+          "watchdog_seconds": 1200.0
+        },
+        {
+          "diagnostic_error": false,
+          "name": "test_pixelboats_large_world",
+          "natural_returncode": 0,
+          "original_engine_diagnostics": [],
+          "original_validator_error": null,
+          "raw_log_sha256": "0512d121c5a91ee1cde3e2d5b021c8e273139cf06d7c4f053e2b63ff5957ae05",
+          "seconds": 1257.853,
+          "status": "passed",
+          "watchdog_seconds": 2100
+        }
+      ],
+      "qualification_sha256": "b180b990008d2ce2c93b99efa5a676300b4be6a3c0944e1845da9e19b6907636",
+      "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+      "route": "coastal_trench",
+      "run": 47635054449,
+      "size": 551205,
+      "source": "5aa111e23bc50752e4edd08764562264191a5de7",
+      "status": "passed",
+      "trajectory_sha256": "b776bf0dd7df2dd854530059962b1cf56ae00024b4f34e8a0abf683e4538c2a3",
+      "url": "https://github.com/techrote/cybersand/actions/runs/47635054449/artifacts/15983335044"
+    },
+    {
+      "candidate_identical_to_independently_authenticated_runtime": true,
+      "committed_crlf_worktree_rules": [
+        "tools/pixelboats/launch.ps1"
+      ],
+      "digest": "sha256:a112d7e209fe2269eaa9b2afba593bcd8a16b055ab6eb5e3d7e09357a9f8e18e",
+      "exact_driver_inputs": 8,
+      "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "id": 15982792403,
+      "name": "pixelboats-expedition-linux-archipelago-5aa111e23bc50752e4edd08764562264191a5de7-47635054449-1",
+      "native_sha256": "0421d0f2626dd5d3143d92121f7ec1b8f2a3c0e3532b77cdfe496bd2537bf213",
+      "observations": {
+        "checks": 71839,
+        "destination_x": 7984,
+        "elapsed_usec": 1158141915,
+        "extent": [
+          8192,
+          1024
+        ],
+        "failures": [],
+        "far_edge_paint_acknowledged": true,
+        "final_counts": {
+          "actors": 3,
+          "bodies": 11,
+          "joints": 16
+        },
+        "first_x": 168.000015258789,
+        "furthest_x": 7984.12646484375,
+        "headless": true,
+        "initial_counts": {
+          "actors": 3,
+          "bodies": 11,
+          "joints": 16
+        },
+        "neutral_input_rearmed": true,
+        "passed": true,
+        "physical_ticks": 17924,
+        "pilot_control_acknowledged": true,
+        "semantic_steps_per_second": 15.477377830678,
+        "semantic_ticks": 17925,
+        "vessel": "pixelboat_rescue"
+      },
+      "platform": "linux",
+      "processes": [
+        {
+          "diagnostic_error": false,
+          "name": "import",
+          "natural_returncode": 0,
+          "original_engine_diagnostics": [],
+          "original_validator_error": null,
+          "raw_log_sha256": "0a2b560d41e32410222463172c8ec3180b94639bf4b2a127a737602c9bd61c7e",
+          "seconds": 7.134,
+          "status": "passed",
+          "watchdog_seconds": 1200.0
+        },
+        {
+          "diagnostic_error": false,
+          "name": "test_pixelboats_large_world",
+          "natural_returncode": 0,
+          "original_engine_diagnostics": [],
+          "original_validator_error": null,
+          "raw_log_sha256": "94b04947fba10c7f97a325bc7ac12d72d6ba0a1a570a382a50476002969fda29",
+          "seconds": 1166.162,
+          "status": "passed",
+          "watchdog_seconds": 2100
+        }
+      ],
+      "qualification_sha256": "35b42a5a1e34dd92a11d9a62e21a261fa2c6aac144b93c85eb8e1d0efcb9fd39",
+      "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+      "route": "archipelago",
+      "run": 47635054449,
+      "size": 576290,
+      "source": "5aa111e23bc50752e4edd08764562264191a5de7",
+      "status": "passed",
+      "trajectory_sha256": "c02cf161ae37dc38b6b2db1fbe1d49151101df95937435de71a6b45e589190b0",
+      "url": "https://github.com/techrote/cybersand/actions/runs/47635054449/artifacts/15982792403"
+    },
+    {
+      "candidate_identical_to_independently_authenticated_runtime": true,
+      "committed_crlf_worktree_rules": [
+        "tools/pixelboats/launch.ps1"
+      ],
+      "digest": "sha256:9817be11367553aff65e9420194f88bd5570b107ab66b306366d8ba167a4317f",
+      "exact_driver_inputs": 8,
+      "godot_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+      "id": 15982314437,
+      "name": "pixelboats-expedition-windows-coastal_trench-5aa111e23bc50752e4edd08764562264191a5de7-47635054449-1",
+      "native_sha256": "0a81e0eab3a611857667768eab42f52598008cc87465783820252b40e7dbb410",
+      "observations": {
+        "checks": 63763,
+        "destination_x": 7984,
+        "elapsed_usec": 1563387273,
+        "extent": [
+          8192,
+          1024
+        ],
+        "failures": [],
+        "far_edge_paint_acknowledged": true,
+        "final_counts": {
+          "actors": 3,
+          "bodies": 7,
+          "joints": 8
+        },
+        "first_x": 167.999984741211,
+        "furthest_x": 7984.11767578125,
+        "headless": true,
+        "initial_counts": {
+          "actors": 3,
+          "bodies": 7,
+          "joints": 8
+        },
+        "neutral_input_rearmed": true,
+        "passed": true,
+        "physical_ticks": 15905,
+        "pilot_control_acknowledged": true,
+        "semantic_steps_per_second": 10.1734229737458,
+        "semantic_ticks": 15905,
+        "vessel": "pixelboat_tug"
+      },
+      "platform": "windows",
+      "processes": [
+        {
+          "diagnostic_error": false,
+          "name": "import",
+          "natural_returncode": 0,
+          "original_engine_diagnostics": [],
+          "original_validator_error": null,
+          "raw_log_sha256": "28c2b78a57d7fd9956e198a6531a26a4358cfa2deaff07dff50455891baf5a30",
+          "seconds": 13.957,
+          "status": "passed",
+          "watchdog_seconds": 1200.0
+        },
+        {
+          "diagnostic_error": false,
+          "name": "test_pixelboats_large_world",
+          "natural_returncode": 0,
+          "original_engine_diagnostics": [],
+          "original_validator_error": null,
+          "raw_log_sha256": "32be0c61c64e02c62ecb4d6926887c8874a31d7565837664a9c8dbaf1461785f",
+          "seconds": 1576.018,
+          "status": "passed",
+          "watchdog_seconds": 2100
+        }
+      ],
+      "qualification_sha256": "4e61ef169e90b53fa7681642cdcd0c8f268397a4d8d24c013b4e71c07b72644b",
+      "rapier_sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+      "route": "coastal_trench",
+      "run": 47635054449,
+      "size": 3803791,
+      "source": "5aa111e23bc50752e4edd08764562264191a5de7",
+      "status": "passed",
+      "trajectory_sha256": "5abf0895b5cbbd63df477172b54658926d996ecc9cb1bd79cfc3bd1bfd7ba913",
+      "url": "https://github.com/techrote/cybersand/actions/runs/47635054449/artifacts/15982314437"
+    },
+    {
+      "candidate_identical_to_independently_authenticated_runtime": true,
+      "committed_crlf_worktree_rules": [
+        "tools/pixelboats/launch.ps1"
+      ],
+      "digest": "sha256:18498301eb359dcbd869e40cf12cdbe42bab30c234ccdb406b8ea1724c8a4a71",
+      "exact_driver_inputs": 8,
+      "godot_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+      "id": 15983566525,
+      "name": "pixelboats-expedition-windows-archipelago-5aa111e23bc50752e4edd08764562264191a5de7-47635054449-1",
+      "native_sha256": "0a81e0eab3a611857667768eab42f52598008cc87465783820252b40e7dbb410",
+      "observations": {
+        "checks": 73811,
+        "destination_x": 7984,
+        "elapsed_usec": 1791056752,
+        "extent": [
+          8192,
+          1024
+        ],
+        "failures": [
+          "physical traversal reaches distant harbour"
+        ],
+        "far_edge_paint_acknowledged": true,
+        "final_counts": {
+          "actors": 3,
+          "bodies": 11,
+          "joints": 16
+        },
+        "first_x": 168.000015258789,
+        "furthest_x": 7808.1591796875,
+        "headless": true,
+        "initial_counts": {
+          "actors": 3,
+          "bodies": 11,
+          "joints": 16
+        },
+        "neutral_input_rearmed": true,
+        "passed": false,
+        "physical_ticks": 18417,
+        "pilot_control_acknowledged": true,
+        "semantic_steps_per_second": 10.2827562440076,
+        "semantic_ticks": 18417,
+        "vessel": "pixelboat_rescue"
+      },
+      "platform": "windows",
+      "processes": [
+        {
+          "diagnostic_error": false,
+          "name": "import",
+          "natural_returncode": 0,
+          "original_engine_diagnostics": [],
+          "original_validator_error": null,
+          "raw_log_sha256": "28c2b78a57d7fd9956e198a6531a26a4358cfa2deaff07dff50455891baf5a30",
+          "seconds": 13.724,
+          "status": "passed",
+          "watchdog_seconds": 1200.0
+        },
+        {
+          "diagnostic_error": true,
+          "name": "test_pixelboats_large_world",
+          "natural_returncode": 1,
+          "original_engine_diagnostics": [
+            "ERROR: PIXELBOATS LONG COAST: physical traversal reaches distant harbour"
+          ],
+          "original_validator_error": "Principal traversal or live far-edge authoring incomplete",
+          "raw_log_sha256": "d3a1886390675de85c0c378b25eaa469c8ab5fd7c9f38fe061d029cbbb5bff6a",
+          "seconds": 1804.101,
+          "status": "failed",
+          "watchdog_seconds": 2100
+        }
+      ],
+      "qualification_sha256": "a95a394832c8657eb3536305fdca582b023e5aa4871f87a24779d583b59a7495",
+      "rapier_sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+      "route": "archipelago",
+      "run": 47635054449,
+      "size": 3837073,
+      "source": "5aa111e23bc50752e4edd08764562264191a5de7",
+      "status": "failed",
+      "trajectory_sha256": "f435ae600bcc6e6fd06a30b04fe06a76121d2527a39a99586707ec90000bfe18",
+      "url": "https://github.com/techrote/cybersand/actions/runs/47635054449/artifacts/15983566525"
+    }
+  ],
+  "jobs_at_snapshot": [
+    {
+      "conclusion": "success",
+      "id": 146036153968,
+      "name": "Water, hydromechanics and ownership regressions",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "id": 146036154227,
+      "name": "Build and attest identical native runtimes",
+      "status": "completed"
+    },
+    {
+      "conclusion": null,
+      "id": 146039830975,
+      "name": "Graphical Linux boating and source regressions",
+      "status": "in_progress"
+    },
+    {
+      "conclusion": null,
+      "id": 146039831042,
+      "name": "Windows boating and sealed owner evaluator",
+      "status": "in_progress"
+    },
+    {
+      "conclusion": null,
+      "id": 146039831054,
+      "name": "Continuous Linux expedition (reef_passage)",
+      "status": "in_progress"
+    },
+    {
+      "conclusion": "success",
+      "id": 146039831066,
+      "name": "Continuous Linux expedition (coastal_trench)",
+      "status": "completed"
+    },
+    {
+      "conclusion": null,
+      "id": 146039831074,
+      "name": "Continuous Windows expedition (reef_passage)",
+      "status": "in_progress"
+    },
+    {
+      "conclusion": null,
+      "id": 146039831110,
+      "name": "Continuous Linux expedition (cargo_route)",
+      "status": "in_progress"
+    },
+    {
+      "conclusion": "failure",
+      "id": 146039831118,
+      "name": "Continuous Windows expedition (archipelago)",
+      "status": "completed"
+    },
+    {
+      "conclusion": null,
+      "id": 146039831155,
+      "name": "Continuous Windows expedition (cargo_route)",
+      "status": "in_progress"
+    },
+    {
+      "conclusion": "success",
+      "id": 146039831156,
+      "name": "Continuous Windows expedition (coastal_trench)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "id": 146039831192,
+      "name": "Continuous Linux expedition (archipelago)",
+      "status": "completed"
+    }
+  ],
+  "native": {
+    "artifact": {
+      "digest": "sha256:146c4618198473f880e3ae455ba9510b55b708b2f4295223576a375708ac9074",
+      "id": 15982339886,
+      "name": "pixelboats-native-5aa111e23bc50752e4edd08764562264191a5de7-47635054449-1",
+      "run": 47635054449,
+      "size": 20637,
+      "source": "5aa111e23bc50752e4edd08764562264191a5de7"
+    },
+    "logs": [
+      {
+        "bytes": 15612,
+        "gzip_sha256": "75845a0bf3bdb88237c9a6d7c75ad1748bead9375091274a96c733c6c4bf96b7",
+        "name": "build-native.log",
+        "sha256": "5d50d5c4cc002bca79844775212bc90670f81ae9ed190d16841d80cbf8d793a8"
+      },
+      {
+        "bytes": 929,
+        "gzip_sha256": "ae5b3887c55fa4cc8bd43057add72ac275d00abb509b5759874b7a7997ad7351",
+        "name": "hydromechanics-sanitizers.log",
+        "sha256": "b276335377972876e56f0011c15cab4c47a2104af92a34375d2147ea92eff75d"
+      },
+      {
+        "bytes": 929,
+        "gzip_sha256": "ae5b3887c55fa4cc8bd43057add72ac275d00abb509b5759874b7a7997ad7351",
+        "name": "hydromechanics.log",
+        "sha256": "b276335377972876e56f0011c15cab4c47a2104af92a34375d2147ea92eff75d"
+      },
+      {
+        "bytes": 14704,
+        "gzip_sha256": "c60b6c4342eccbe532e981e30a5299a04afdb217332af007a6f1f41db001423d",
+        "name": "native.log",
+        "sha256": "616e00c477fbfc7916dc0495a8be14c43af5f797f9aa2896c1f0a62727755c7e"
+      },
+      {
+        "bytes": 113,
+        "gzip_sha256": "878d55080a601486d32a3dca105eed68e2ea8e2c825479f0063941834d9b26fd",
+        "name": "pixelboat-compartments-sanitizers.log",
+        "sha256": "ca812665346c21a9577f0827d94b3d137dcef4a4cf2dc508517d5c5231b01d3a"
+      },
+      {
+        "bytes": 113,
+        "gzip_sha256": "878d55080a601486d32a3dca105eed68e2ea8e2c825479f0063941834d9b26fd",
+        "name": "pixelboat-compartments.log",
+        "sha256": "ca812665346c21a9577f0827d94b3d137dcef4a4cf2dc508517d5c5231b01d3a"
+      },
+      {
+        "bytes": 8862,
+        "gzip_sha256": "a9feb07d6bf4bb0b50ae162db76419264ffa8a4ead3faa43638dcc4863d04ee0",
+        "name": "pressure-bulk-sanitizers.log",
+        "sha256": "2cc935c5be6023d0ceed12665caa0bdfbe663e2eacca64e95ba26b34858888cd"
+      },
+      {
+        "bytes": 5261,
+        "gzip_sha256": "658b879d378c7dcc3abc2fdef2077d9a7b077dcdbb3b1c1decace75f5c83a35c",
+        "name": "pressure-bulk.log",
+        "sha256": "e1b00ae4fdbf526749e2ee9b2cfb9c31b9a72e136f175ab411f6b384a711866d"
+      },
+      {
+        "bytes": 41937,
+        "gzip_sha256": "90a80592f35030b16642008e4aba1ada807e274fcc77304a4c449213786b532d",
+        "name": "water-contracts.log",
+        "sha256": "06fd73b5ed704783013699675c519a6077f9894400e738506630d326fe24c8b6"
+      },
+      {
+        "bytes": 43200,
+        "gzip_sha256": "7f3851b4281f7aeaa5d03ea73d9553e9569f67651ca6a892ac39f12d692e1f07",
+        "name": "water-sanitizers.log",
+        "sha256": "f57b7f4ed2e25d73fea09d5383665c445c7c5f8b53adb5db23f807971fcadf18"
+      },
+      {
+        "bytes": 25054,
+        "gzip_sha256": "ba72df6187dec78cf6f2406ef83d232d02c8c708be16c1b5c9378d441fdfc537",
+        "name": "native-job.log",
+        "sha256": "e135747cacf889f002b21a33e5af6e804e8c775ae236a722a08a7ea3c2acd2df"
+      }
+    ],
+    "population": {
+      "body_boundary_scripted_crossings": 350,
+      "body_boundary_ticks": 6000,
+      "canvas_presets": 7,
+      "checkpoint_continuations": 4,
+      "compartments": 188819,
+      "hydromechanics": 2903,
+      "marine_water": 36177,
+      "original_native_tests": 192,
+      "prepared_move_actual_ticks": 32,
+      "prepared_move_checks": 168,
+      "pressure_bulk": 100541,
+      "wave_flow": 38,
+      "wave_spill": 47
+    },
+    "sanitizer_diagnostics": false,
+    "source_checkout_verified_in_full_job_log": true
+  },
+  "run": 47635054449,
+  "schema": "cybersand-pixelboats-independent-campaign-followup-v1",
+  "scope": "Independent artifact extraction, exact driver and candidate binding, raw-log hashes and original immutable validators; no owner-platform acceptance.",
+  "source": "5aa111e23bc50752e4edd08764562264191a5de7",
+  "tree": "ea606d357f60253d08230564f231bf7891f0aba6"
+}

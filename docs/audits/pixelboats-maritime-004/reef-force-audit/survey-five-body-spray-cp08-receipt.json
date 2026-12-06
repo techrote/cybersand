@@ -1,0 +1,133 @@
+{
+  "kind": "bounded-production-diagnostic-not-original-expedition-replacement",
+  "source": "5aa111e23bc50752e4edd08764562264191a5de7",
+  "native_sha256": "3f475ef1d5f5e61a9774adb9247cc066da471919aae0b96e1f4725c0eba7f04d",
+  "runtime": "Godot4.7/Rapier0.35.2 pinned Linux; diagnostic native compiler drift",
+  "test_sha256": "f480fa40faf46e334c66f8afcd1e63fedca0c4f128e14f0083ce1e08c21b6fc7",
+  "log_sha256": "247a099932a237e716fdf1e0bbba1963e94cdebe689faedbc9854ba43d3cf50d",
+  "checks": 4813,
+  "failures": 0,
+  "semantics": "Two fresh2048x256 Worlds, Survey with its four actual attached gear bodies,2400coupled ticks each; force averages of last1200ticks; full throttle/Brace/heading torque/Kick pilot; ordinary ballistic spray settings except explicit paired spray enable. Local basin, not full Reef bathymetry/roster. Force values in game mechanical units, no dimensional SI calibration claimed.",
+  "cases": [
+    {
+      "spray_enabled": false,
+      "mean_count": 1200,
+      "means": {
+        "installed_x": 162.265435350562,
+        "kick_x": 14.6508239746094,
+        "momentum_x": 0.547720593480238,
+        "native_x": -174.824889100393,
+        "parts": [
+          {
+            "applied_x": -67.9601419329643,
+            "flow_x": 1.25003040894653,
+            "nonhydro_x": 0.0,
+            "resistance_x": -67.9601419329643,
+            "wet_fraction": 0.450228184908807
+          },
+          {
+            "applied_x": -29.293769214948,
+            "flow_x": 1.14310427204395,
+            "nonhydro_x": 0.0,
+            "resistance_x": -29.293769214948,
+            "wet_fraction": 0.934611941299408
+          },
+          {
+            "applied_x": -32.5293422245979,
+            "flow_x": 0.296065816474729,
+            "nonhydro_x": 0.0,
+            "resistance_x": -32.5293422245979,
+            "wet_fraction": 0.95473104955053
+          },
+          {
+            "applied_x": -30.6325983039538,
+            "flow_x": 0.733419999555917,
+            "nonhydro_x": 0.0,
+            "resistance_x": -30.6325983039538,
+            "wet_fraction": 0.918392786291401
+          },
+          {
+            "applied_x": -14.4090373979959,
+            "flow_x": 1.14493107987102,
+            "nonhydro_x": 0.0,
+            "resistance_x": -14.4090373979959,
+            "wet_fraction": 0.366185563019388
+          }
+        ],
+        "residual_x": -1.54364997098843,
+        "velocity_x": 24.0803097931544,
+        "wetness": 0.774838416848222
+      },
+      "contacts_in_sampled_late_frames": 0,
+      "largest_sampled_residual_x": 2.16035461425781,
+      "invalid_force_owner_rows": 0,
+      "water_ledger": {
+        "ballistic": 0,
+        "expected": 81151200,
+        "overfill": 0,
+        "total": 81151200,
+        "visible": 81151200
+      }
+    },
+    {
+      "spray_enabled": true,
+      "mean_count": 1200,
+      "means": {
+        "installed_x": 123.120211273432,
+        "kick_x": 14.5022914632161,
+        "momentum_x": 0.972846112039794,
+        "native_x": -135.320550820033,
+        "parts": [
+          {
+            "applied_x": -59.505843193531,
+            "flow_x": 1.99205573685778,
+            "nonhydro_x": 0.397383755223479,
+            "resistance_x": -59.9032270169258,
+            "wet_fraction": 0.496303416510424
+          },
+          {
+            "applied_x": -21.792368251284,
+            "flow_x": 1.95602568123296,
+            "nonhydro_x": 0.000278965179174217,
+            "resistance_x": -21.7926472034057,
+            "wet_fraction": 0.68874735805535
+          },
+          {
+            "applied_x": -23.6569056367874,
+            "flow_x": 1.19237644698859,
+            "nonhydro_x": -0.00277938297348252,
+            "resistance_x": -23.654126256307,
+            "wet_fraction": 0.948544110032284
+          },
+          {
+            "applied_x": -23.5048257549604,
+            "flow_x": 0.614606229519704,
+            "nonhydro_x": 0.0771907495087362,
+            "resistance_x": -23.5820164974531,
+            "wet_fraction": 0.955402189546544
+          },
+          {
+            "applied_x": -6.86060814249193,
+            "flow_x": 0.365231042489759,
+            "nonhydro_x": 0.000129130235982302,
+            "resistance_x": -6.86073727525945,
+            "wet_fraction": 0.124248484859894
+          }
+        ],
+        "residual_x": -1.32910623679558,
+        "velocity_x": 20.7315888293584,
+        "wetness": 0.592718228031954
+      },
+      "contacts_in_sampled_late_frames": 0,
+      "largest_sampled_residual_x": 2.09953308105469,
+      "invalid_force_owner_rows": 0,
+      "water_ledger": {
+        "ballistic": 8405,
+        "expected": 81151200,
+        "overfill": 0,
+        "total": 81151200,
+        "visible": 81142795
+      }
+    }
+  ]
+}
