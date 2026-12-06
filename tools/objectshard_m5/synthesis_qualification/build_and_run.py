@@ -89,7 +89,8 @@ SCOPES = ["Makefile", "native/include", "native/src", "native/tests", "native/be
           "godot/third_party/rapier2d.lock.json", "tools/ci/native_candidate_identity.py",
           "tools/rapier_production/native_runtime.py", "tools/rapier_production/run_msvc.py",
           "tools/rapier_synthesis/qualify.py", ".github/workflows/objectshard-m5-synthesis.yml",
-          ".github/workflows/objectshard-m5-renaissance.yml", ".github/workflows/objectshard-m5-renaissance-002.yml"]
+          ".github/workflows/objectshard-m5-renaissance.yml", ".github/workflows/objectshard-m5-renaissance-002.yml",
+          ".github/workflows/objectshard-definitive-completion-004.yml"]
 WORLD = ["native/src/world.cpp", "native/src/material_rules.cpp",
          "native/src/scheduler_geometry.cpp", "native/src/settled_world_discovery.cpp"]
 OBJECT = WORLD + ["native/src/object_shard.cpp", "native/src/object_shard_coordinator.cpp"]
