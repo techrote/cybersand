@@ -18,6 +18,13 @@ THREAD = '3d6fa8d1-fe05-11d0-9dda-00c04fd7ba7c'
 IMAGE = '2cb15d1d-5fc1-11d2-abe1-00a0c911f518'
 PERF = 'ce1dbfb4-137e-4da6-87b0-3f59aa102cbc'
 STACK = 'def2fe46-7bd6-4b80-bd94-f57fe20d0ce3'
+ALIASES = {'process': PROCESS, 'thread': THREAD, 'image': IMAGE, 'imageload': IMAGE,
+           'perfinfo': PERF, 'sampledprofile': PERF, 'stackwalk': STACK,
+           'eventtrace': '68fdd900-4a3e-11d1-84f4-0000f80464e3',
+           'systemconfig': '01853a65-418f-4f36-aefc-dc0f1d2fd235'}
+OPCODES = {'start': 1, 'end': 2, 'stop': 2, 'dcstart': 3, 'dcend': 4,
+           'load': 10, 'unload': 2, 'cswitch': 36, 'sampleprofile': 46,
+           'sampledprofile': 46, 'readythread': 50, 'stack': 32, 'stackwalk': 32}
 MAX_ROWS = 750000
 MAX_BYTES = 128 * 1024**2
 
@@ -57,17 +64,33 @@ def events(path):
             return element.find('.//{*}' + name)
         provider, timing, execution = find('Provider'), find('TimeCreated'), find('Execution')
         payload = {}
-        for data in element.findall('.//{*}EventData/{*}Data'):
-            payload[data.get('Name', '')] = ''.join(data.itertext()).strip()
+        for data in element.findall('.//{*}EventData/*'):
+            payload[data.get('Name', data.tag.rsplit('}', 1)[-1])] = ' '.join(data.itertext()).strip()
         if provider is None or timing is None:
             raise ValueError('Unsupported event provider/timestamp layout')
         if provider is not None and timing is not None:
             opcode = find('Opcode')
-            identity = (provider.get('Guid') or provider.get('Name') or '').strip('{}').lower()
+            identity = (provider.get('Guid') or '').strip().strip('{}').lower()
+            if identity not in (PROCESS, THREAD, IMAGE, PERF, STACK):
+                candidates = [provider.get('EventSourceName', ''), provider.get('Name', '')]
+                candidates += [node.text or node.get('Name', '') for node in element.findall('.//{*}Task')]
+                for candidate in candidates:
+                    if candidate.lower() in ALIASES:
+                        identity = ALIASES[candidate.lower()]
+                        break
             if not re.fullmatch(r'[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}', identity):
-                raise ValueError('Unsupported provider identity layout')
+                shape = {'provider_attribute_names': sorted(provider.attrib),
+                         'provider_name': re.sub(r'[^A-Za-z0-9 _./:{}-]', '?', provider.get('Name', ''))[:120],
+                         'task_names': [re.sub(r'[^A-Za-z0-9 _./:{}-]', '?', v)[:120] for v in candidates[2:]],
+                         'payload_field_names': sorted(payload)}
+                raise ValueError('Unsupported provider identity layout: ' + json.dumps(shape))
+            parsed_opcode = integer(opcode.text if opcode is not None else None)
+            if parsed_opcode < 0 and opcode is not None:
+                parsed_opcode = OPCODES.get((opcode.text or '').lower(), -1)
+            if parsed_opcode < 0:
+                raise ValueError('Unsupported event opcode layout')
             yield {'provider': identity,
-                'opcode': integer(opcode.text if opcode is not None else None),
+                'opcode': parsed_opcode,
                 'time': instant(timing.get('SystemTime')), 'data': payload,
                 'pid': integer(execution.get('ProcessID')) if execution is not None else -1,
                 'tid': integer(execution.get('ThreadID')) if execution is not None else -1}

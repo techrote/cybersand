@@ -236,7 +236,7 @@ def main():
         trace = private / 'startup.etl'
         if trace.is_file() and tracerpt and 'original_launcher_process' in record:
             xml = private / 'events.xml'
-            record['tracerpt'] = command([tracerpt, trace, '-o', xml, '-of', 'XML', '-summary', private / 'summary.txt', '-y'], 240)
+            record['tracerpt'] = command([tracerpt, trace, '-o', xml, '-of', 'XML', '-summary', private / 'summary.txt', '-lr', '-y'], 240)
             summary = private / 'summary.txt'
             raw = summary.read_bytes() if summary.exists() else b''
             text = raw.decode('utf-16' if raw.startswith((b'\xff\xfe', b'\xfe\xff')) else 'utf-8', errors='replace')

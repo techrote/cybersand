@@ -59,6 +59,26 @@ class OwnedTraceTests(unittest.TestCase):
             sample(30, 2.5), thread(900, 30, 3), sample(30, 3.5)])
         self.assertEqual(result['event_counts']['sample'], 1)
 
+    def test_classic_named_provider_task_opcode_and_payload_layout(self):
+        def classic(row, name, opcode):
+            node=ET.fromstring(row); provider=node.find('./System/Provider')
+            provider.attrib.clear(); provider.set('Name', 'MSNT_SystemTrace')
+            ET.SubElement(node.find('./System'), 'Task').text=name
+            node.find('./System/Opcode').text=opcode
+            return ET.tostring(node,encoding='unicode')
+        header=ET.fromstring(event(trace.PROCESS,0,0,BufferSize=1024))
+        provider=header.find('./System/Provider');provider.attrib.clear();provider.set('Name','EventTrace')
+        result,rows=self.project([ET.tostring(header,encoding='unicode'),classic(process(10,7,1),'Process','Start'),
+            classic(process(20,10,2),'Process','Start'),classic(thread(20,30,2.1),'Thread','Start'),
+            classic(sample(30,2.5),'PerfInfo','SampleProfile')])
+        self.assertEqual(result['event_counts']['sample'],1)
+
+    def test_unsupported_named_nonroot_lifecycle_still_fails_closed(self):
+        node=ET.fromstring(event(trace.THREAD,1,3,Process_ID=900,Thread_ID=30))
+        provider=node.find('./System/Provider');provider.attrib.clear();provider.set('Name','Thread')
+        with self.assertRaisesRegex(ValueError,'Unsupported'):
+            self.project([process(10,7,1),process(20,10,2),thread(20,30,2.1),ET.tostring(node,encoding='unicode'),sample(30,3.5)])
+
     def test_reused_root_pid_is_not_descendant_authority(self):
         result, rows = self.project([process(10, 7, 1), process(10, 900, 4, 'PRIVATE.exe'),
             process(20, 10, 5, 'PRIVATE.exe'), thread(20, 30, 5.1), sample(30, 5.2)])
