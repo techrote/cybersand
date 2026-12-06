@@ -267,8 +267,12 @@ func install_physics(transaction: int, reservation_generation: int) -> Dictionar
 	if not _geometry_matches(slot):
 		return _quarantine("reserved_geometry_changed")
 	var rid: RID = slot.rid
-	PhysicsServer2D.body_set_mode(rid,PhysicsServer2D.BODY_MODE_RIGID)
+	# Preserve the validated out-of-space reservation frontier, but mirror the
+	# full coherent-body activation order at the commit boundary: insert the
+	# collision-disabled static body first, then make it dynamic, then enable
+	# collisions. This avoids inserting an already-rigid body into the solver.
 	PhysicsServer2D.body_set_space(rid,_space)
+	PhysicsServer2D.body_set_mode(rid,PhysicsServer2D.BODY_MODE_RIGID)
 	PhysicsServer2D.body_set_collision_layer(rid,1)
 	PhysicsServer2D.body_set_collision_mask(rid,1)
 	PhysicsServer2D.body_set_state(rid,PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY,slot.velocity)
