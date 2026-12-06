@@ -1,6 +1,6 @@
-"""Register the existing ten-process cumulative protocol in the broad suites.
+"""Register the ten-process protocol and retained-selection control in broad suites.
 
-Expand the three graphical fixtures into their original arms/phases, retain
+Expand the four graphical fixtures into their original arms/phases, retain
 ordered author/reopen pairs, and reuse the dedicated campaign's strict reducers.
 """
 from __future__ import annotations
@@ -41,7 +41,7 @@ def expand_cases(cases):
             continue
         for name, (route_kind, _arm, _phase) in ROUTES.items():
             if route_kind == kind:
-                flags = case.flags + (("--", "--workbench") if kind == "authoring" else ())
+                flags = case.flags + (("--", "--workbench") if kind in ("authoring", "selection") else ())
                 # Observed Linux cases took roughly 35–101s. This provisional
                 # 120s scheduling hint is not a Windows result or a watchdog.
                 expanded.append(replace(case, name=name, flags=flags, requires_display=True,

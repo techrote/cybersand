@@ -30,7 +30,7 @@ class RegistrationTests(unittest.TestCase):
                 self.assertNotIn("--headless", command)
                 self.assertIn("gl_compatibility", command)
                 self.assertIn("opengl3_angle" if platform == "win32" else "x11", command)
-            self.assertEqual("--workbench" in case.flags, subject.ROUTES[case.name][0] == "authoring")
+            self.assertEqual("--workbench" in case.flags, subject.ROUTES[case.name][0] in ("authoring", "selection"))
 
     def test_author_reopen_pairs_cannot_split_or_reverse(self):
         shards, _ = runner.build_shard_plan(self.cases, 7)

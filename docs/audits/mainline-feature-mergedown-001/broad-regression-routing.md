@@ -89,3 +89,9 @@ toolchains, deadlines and custody reducers remain unchanged. This explicit
 owner-authorized route executes the full workflows while PR #970 remains Draft;
 it does not count the separate skipped Draft-PR runs as successful qualification.
 The new route is not evidence that the resulting execution has passed.
+
+The supplemental retained-selection case explicitly supplies `--workbench`,
+matching the actual 69-check controlled reproduction. A second independent
+review caught its omitted launch flag before publication; the adapter now uses
+the primary launch for both authoring and selection, while preserving the
+original Water and Strata fixture entry points. The seven routing controls pass.
