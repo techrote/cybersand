@@ -1,10 +1,9 @@
 {
-  "checkpoint": "P4Q original complete population with current-frame vapour ordering",
-  "implementation_commit": "dacc837fe4a6d1b6a67661764c028ad91f24fd4f",
-  "implementation_tree": "de8c0bcda5f4049b16e5871cad48ed4593810902",
-  "purpose": "Execute the unchanged historical 104-job cumulative campaign plus independent focused graphics, source-matched runtimes and portable cold-readiness gates",
-  "preliminary_evidence": "P4 Windows palette14/cache18/sampling24/emission44 passed with same-host cache benefit; local actual-vapour first-frame12 passed with former ordering adverse11/12. Main ordering and original scrolling control are corrected in this source. Broader application, natural tail performance and portable gates remain separate",
+  "checkpoint": "P5 startup publication and isolated palette diagnostic",
+  "application_parent_commit": "d00f03f8bfa3d4990d19ee26f94a0b34847c9795",
+  "application_parent_tree": "18008ae1b16e076680704c794e6f30caf94fa920",
+  "purpose": "Repeat the unchanged historical 104-job cumulative population, independent Architecture repetitions, original Water/Mature, presentation, exact-source runtime and portable gates on this commit.",
   "disposition": "Experimental / Draft / HOLD",
-  "source": "Every new receipt must identify workflow github.sha; implementation identity is a comparison anchor only",
-  "requested_utc": "2026-12-06T08:55:00Z"
+  "source": "Every receipt must identify workflow github.sha; parent identities are comparison anchors only. No earlier receipt qualifies this source.",
+  "requested_utc": "2026-12-06T11:05:00Z"
 }

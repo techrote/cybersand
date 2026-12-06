@@ -53,14 +53,50 @@ def stage_palette_project(output, cache_probe=False, emission_probe=False, sampl
         '[rendering]\nrenderer/rendering_method="gl_compatibility"\n', encoding="utf-8")
     return staged, inputs
 
-def palette_complete(directory, smoke, candidate_only=False):
+def palette_complete(directory, smoke, candidate_only=False, smoke_arm=""):
     text = (directory / "probe_foundation_palette_hotpath.log").read_text(encoding="utf-8", errors="replace")
     marker = "FOUNDATION_PALETTE_HOTPATH "
     rows = [json.loads(line[len(marker):]) for line in text.splitlines() if line.startswith(marker)]
     return (len(rows) == 1 and rows[0].get("failures") == 0
             and rows[0].get("smoke_only") is smoke and rows[0].get("candidate_only") is candidate_only
             and rows[0].get("historical_f4_included") is not candidate_only
-            and rows[0].get("rows") == (2 if smoke else (14 if candidate_only else 19)))
+            and rows[0].get("smoke_arm", "") == smoke_arm
+            and rows[0].get("rows") == (1 if smoke_arm else (2 if smoke else (14 if candidate_only else 19))))
+
+
+def palette_smoke_arm(directory, arm, candidate_only, shader_sha256):
+    """Authenticate one isolated arm; equality is checked across both processes."""
+    if not palette_complete(directory, True, candidate_only, arm):
+        raise RuntimeError("Incomplete isolated palette smoke: " + arm)
+    raw = (directory / "probe_foundation_palette_hotpath.log").read_text(encoding="utf-8", errors="replace")
+    marker = "FOUNDATION_PALETTE_HOTPATH_ROW "
+    rows = [json.loads(line[len(marker):]) for line in raw.splitlines() if line.startswith(marker)]
+    footer_marker = "FOUNDATION_PALETTE_HOTPATH "
+    footer = next(json.loads(line[len(footer_marker):]) for line in raw.splitlines() if line.startswith(footer_marker))
+    if len(rows) != 1:
+        raise RuntimeError("Isolated palette smoke must retain exactly one row: " + arm)
+    row = rows[0]
+    if not (row.get("arm") == arm and row.get("variant") == 0
+            and row.get("shader_sha256") == shader_sha256
+            and row.get("frame_format") == 11 and row.get("frame_size") == "(960, 540)"
+            and footer.get("driver") == "opengl3_angle"
+            and len(row.get("usec", [])) == 1 and isinstance(row["usec"][0], int) and row["usec"][0] > 0):
+        raise RuntimeError("Isolated palette smoke source, population or framebuffer differs: " + arm)
+    frame = directory / "probe_foundation_palette_hotpath-artifacts" / ("variant-0-" + arm + ".bin")
+    if not (frame.is_file() and frame.stat().st_size == 960 * 540 * 16
+            and runner.sha256(frame) == row.get("frame_sha256")):
+        raise RuntimeError("Isolated palette smoke framebuffer custody failed: " + arm)
+    return row
+
+
+def palette_smoke_pair(rows):
+    if not (len(rows) == 2 and rows[0].get("arm") in {"F2", "F4"} and rows[1].get("arm") == "Candidate"
+            and all(rows[0].get(key) == rows[1].get(key) for key in
+                    ("variant", "frame_format", "frame_size", "frame_sha256"))
+            and isinstance(rows[0].get("frame_sha256"), str) and len(rows[0]["frame_sha256"]) == 64):
+        raise RuntimeError("Isolated reference/candidate palette smoke framebuffers differ")
+    return {"arms": [row["arm"] for row in rows], "frame_sha256": rows[0]["frame_sha256"],
+            "frame_format": rows[0]["frame_format"], "frame_size": rows[0]["frame_size"], "exact": True}
 
 def hdr_readback_control_complete(text):
     marker = "FOUNDATION_HDR_READBACK_CONTROL "
@@ -356,9 +392,38 @@ def main():
                 return emission_complete(directory, is_smoke)
             return (cache_complete(directory, is_smoke) if args.cache_probe else
                     palette_complete(directory, is_smoke, args.candidate_palette))
-        _, bad = execute(smoke, out/(diagnostic + "-smoke"), "preflight")
-        if bad or not complete(out/(diagnostic + "-smoke"), True):
-            raise RuntimeError(diagnostic + " smoke failed; full diagnostics were not started")
+        if diagnostic == "palette":
+            # Compilation is preparation work. Give each original smoke arm its
+            # own unchanged 180-second process deadline, then require the same
+            # fixed-time pixel equality before the unchanged 1200-second matrix.
+            reference_arm = "F2" if args.candidate_palette else "F4"
+            smoke_rows = []
+            report["palette_smoke_protocol"] = {
+                "arms": [reference_arm, "Candidate"], "process_timeout_seconds": 180,
+                "fresh_process_per_arm": True, "isolated_profile_per_arm": True,
+                "shared_project_import": True, "cold_driver_cache_guaranteed": False,
+                "full_matrix_timeout_seconds": 1200,
+            }
+            for arm in (reference_arm, "Candidate"):
+                directory = out / ("palette-smoke-" + arm.lower())
+                profile = directory / "profile"
+                profile.mkdir(parents=True)
+                env = dict(os.environ)
+                env.update({key: str(profile.resolve()) for key in
+                            ("APPDATA", "LOCALAPPDATA", "XDG_DATA_HOME", "XDG_CONFIG_HOME")})
+                arm_case = replace(smoke, flags=(*smoke.flags, "--foundation-palette-smoke-arm=" + arm))
+                _, bad = execute(arm_case, directory, "preflight", env=env)
+                if bad:
+                    raise RuntimeError("Isolated palette smoke failed: " + arm + "; full diagnostics were not started")
+                shader = ROOT / "godot/shaders/material_palette.gdshader" if arm == "Candidate" else out / (arm.lower() + "-palette.gdshader")
+                variant_hash = hashlib.sha256(b"#define CYBER_BOUNDED_CROSSFADE\n" + shader.read_bytes()).hexdigest()
+                smoke_rows.append(palette_smoke_arm(directory, arm, args.candidate_palette, variant_hash))
+            report["palette_smoke_comparison"] = palette_smoke_pair(smoke_rows)
+            save()
+        else:
+            _, bad = execute(smoke, out/(diagnostic + "-smoke"), "preflight")
+            if bad or not complete(out/(diagnostic + "-smoke"), True):
+                raise RuntimeError(diagnostic + " smoke failed; full diagnostics were not started")
         if not args.smoke_only:
             _, bad = execute(micro, out/diagnostic)
             if bad or not complete(out/diagnostic, False):

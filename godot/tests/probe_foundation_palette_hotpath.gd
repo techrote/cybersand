@@ -56,6 +56,16 @@ func make_material(shader: Shader, current: ImageTexture, previous: ImageTexture
 func run() -> void:
 	var smoke: bool = "--foundation-palette-smoke" in OS.get_cmdline_user_args()
 	var candidate_only: bool = "--foundation-palette-candidate" in OS.get_cmdline_user_args()
+	var smoke_arm: String = ""
+	for argument: String in OS.get_cmdline_user_args():
+		if argument.begins_with("--foundation-palette-smoke-arm="):
+			check(smoke_arm.is_empty(), "one isolated smoke arm required")
+			smoke_arm = argument.trim_prefix("--foundation-palette-smoke-arm=")
+	if not smoke_arm.is_empty():
+		check(smoke and smoke_arm in ["F2" if candidate_only else "F4", "Candidate"], "isolated arm is smoke-only")
+	if failures != 0:
+		quit(1)
+		return
 	var foundation: Shader = shader_from_env("CYBERSAND_FOUNDATION_ORIGINAL_PALETTE")
 	var f2: Shader = shader_from_env("CYBERSAND_FOUNDATION_F2_PALETTE")
 	var f3: Shader = shader_from_env("CYBERSAND_FOUNDATION_F3_PALETTE")
@@ -102,11 +112,17 @@ func run() -> void:
 		drawable.texture = current
 		var materials: Dictionary = {}
 		for name: String in sources.keys():
+			# An isolated smoke process must submit only its selected shader.
+			# The driver compares the two retained framebuffers before the full run.
+			if not smoke_arm.is_empty() and name != smoke_arm:
+				continue
 			materials[name] = make_material(sources[name], current, previous, lut, program, variant)
 		# Conditional expressions infer an untyped Array; assign its values.
 		var order: Array[String] = ["Foundation", "F2", "F4", "Candidate"]
 		if smoke:
-			if candidate_only:
+			if not smoke_arm.is_empty():
+				order.assign([smoke_arm])
+			elif candidate_only:
 				order.assign(["F2", "Candidate"])
 			else:
 				order.assign(["F4", "Candidate"])
@@ -158,6 +174,6 @@ func run() -> void:
 				check(last_frame.save_png(frame_path + ".png") == OK, "framebuffer preview evidence")
 			rows += 1
 			print("FOUNDATION_PALETTE_HOTPATH_ROW ", JSON.stringify({"variant":variant,"arm":name,"usec":times,"frame_sha256":digest,"frame_path":frame_path,"frame_format":last_frame.get_format() if last_frame != null else -1,"frame_size":last_frame.get_size() if last_frame != null else Vector2i.ZERO,"shader_sha256":materials[name].shader.code.sha256_text()}))
-	check(rows == (2 if smoke else (14 if candidate_only else 19)), "complete diagnostic arm population")
-	print("FOUNDATION_PALETTE_HOTPATH ", JSON.stringify({"failures":failures,"rows":rows,"smoke_only":smoke,"candidate_only":candidate_only,"historical_f4_included":not candidate_only,"renderer":RenderingServer.get_video_adapter_name(),"driver":RenderingServer.get_current_rendering_driver_name(),"scope":"Synthetic draw, sync and readback; not GPU-only or route qualification"}))
+	check(rows == (1 if not smoke_arm.is_empty() else (2 if smoke else (14 if candidate_only else 19))), "complete diagnostic arm population")
+	print("FOUNDATION_PALETTE_HOTPATH ", JSON.stringify({"failures":failures,"rows":rows,"smoke_only":smoke,"smoke_arm":smoke_arm,"candidate_only":candidate_only,"historical_f4_included":not candidate_only,"renderer":RenderingServer.get_video_adapter_name(),"driver":RenderingServer.get_current_rendering_driver_name(),"scope":"Synthetic draw, sync and readback; not GPU-only or route qualification"}))
 	quit(0 if failures == 0 else 1)
