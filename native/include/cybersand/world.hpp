@@ -772,7 +772,9 @@ private:
     std::optional<CoreRange> applied_core_region_;
     bool liquid_surface_adhesion_enabled_ = true;
     std::uint64_t tick_index_ = 0;
-    std::array<BehaviourProfile, kMaxBehaviourProfiles> behaviour_profiles_{};
+    // Heap-owned (allocated by set_behaviour_profiles, never during a tick):
+    // inline storage pushed World past its 64 KiB stack-footprint budget.
+    std::vector<BehaviourProfile> behaviour_profiles_;
     std::size_t behaviour_profile_count_ = 0;
     std::array<std::uint8_t, 256> behaviour_slots_ = [] {
         std::array<std::uint8_t, 256> slots{};

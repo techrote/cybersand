@@ -27,8 +27,8 @@ namespace cybersand {
     return set;
 }
 
-[[nodiscard]] constexpr std::array<BehaviourProfile, 28> active_material_profiles() noexcept {
-    std::array<BehaviourProfile, 28> rows{};
+[[nodiscard]] constexpr std::array<BehaviourProfile, 36> active_material_profiles() noexcept {
+    std::array<BehaviourProfile, 36> rows{};
 
     // Nanite swarm: flying flock drawn to Metal, scattering from heat.
     auto& nanite = rows[0];
@@ -296,6 +296,50 @@ namespace cybersand {
     grower(26, Material::Stalactite, {0, 1, 0, 0}, 3, 0);
     // Mold bloom: grows out in every direction into a small rosette.
     grower(27, Material::MoldBloom, {1, 1, 1, 1}, 1, 1).crowd_max = 1;
+
+    // Second plant set.
+    // Weeping willow: grows up, then its last 20 cells droop down and out.
+    {
+        auto& willow = grower(28, Material::WeepingWillow, {2, 0, 2, 6}, 2, 3);
+        willow.late_below = 20;
+        willow.late_weights = {2, 5, 2, 0};
+    }
+    // Firework bloom: a burst of branches whose tips are Gunpowder buds.
+    {
+        auto& bloom = grower(29, Material::FireworkBloom, {2, 0, 2, 5}, 1, 1);
+        bloom.grow_end = Material::Gunpowder;
+    }
+    // Magma vine: grows only through Lava (a heat-loving kelp).
+    {
+        auto& magma = grower(30, Material::MagmaVine, {2, 1, 2, 3}, 2, 3);
+        magma.grow_into.add(Material::Lava);
+        magma.grow_into_empty = false;
+    }
+    // Strangler fig: grows only through Wood, hollowing trees from inside.
+    {
+        auto& fig = grower(31, Material::StranglerFig, {2, 2, 2, 3}, 2, 3);
+        fig.grow_into.add(Material::Wood);
+        fig.grow_into_empty = false;
+    }
+    // Frost fern: feathery frost that creeps only along Ice.
+    {
+        auto& fern = grower(32, Material::FrostFern, {3, 2, 3, 2}, 2, 2);
+        fern.grow_hug = true;
+        fern.hug_set.add(Material::Ice);
+    }
+    // Seed-pod tree: its branch tips drop game Seeds, which sprout Plants.
+    {
+        auto& pod = grower(33, Material::SeedPodTree, {2, 0, 2, 5}, 2, 2);
+        pod.grow_end = Material::Seed;
+    }
+    // Shoot reed: shoots straight up, fast, unbranched.
+    grower(34, Material::ShootReed, {0, 0, 0, 1}, 0, 0);
+    // Sea fan: a flat fan spreading sideways and up through Brine.
+    {
+        auto& fan = grower(35, Material::SeaFan, {4, 0, 4, 3}, 2, 2);
+        fan.grow_into.add(Material::Brine);
+        fan.grow_into_empty = false;
+    }
 
     return rows;
 }

@@ -147,9 +147,15 @@ struct BehaviourProfile {
     bool grow_hug = false;                // new cells must touch a non-empty non-self cell
     MaterialSet grow_into{};              // also grows by replacing these
     bool grow_into_empty = true;
+    // Once remaining length <= late_below (0 = never), use late_weights
+    // instead (e.g. grow up, then droop like a willow).
+    std::uint8_t late_below = 0;
+    std::array<std::uint8_t, 4> late_weights{0, 1, 0, 0};
+    Material grow_end = Material::Empty;  // last cell of a branch becomes this (fruit, buds); Empty = plant
+    MaterialSet hug_set{};                // non-empty: grow_hug only counts these surfaces
 };
 
-inline constexpr std::size_t kMaxBehaviourProfiles = 32;
+inline constexpr std::size_t kMaxBehaviourProfiles = 40;
 inline constexpr std::uint8_t kNoBehaviour = 0xFFU;
 
 // State helpers (see the ownership table above).

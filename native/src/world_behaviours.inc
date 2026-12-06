@@ -39,7 +39,7 @@ bool World::set_behaviour_profiles(const BehaviourProfile* profiles, std::size_t
         if ((p.primitives & kBehaveSignal) != 0U && (p.primitives & kBehaveLattice) != 0U) return false;
         if ((p.primitives & kBehaveClump) != 0U && p.primitives != kBehaveClump) return false;
         if ((p.primitives & kBehaveGrow) != 0U && p.primitives != kBehaveGrow) return false;
-        if (behaviour_set_contains(p.grow_into, Material::Water)) return false;
+        if (behaviour_set_contains(p.grow_into, Material::Water) || p.grow_end == Material::Water) return false;
         // Water quantity is ledger-accounted: no row may create or destroy it.
         if (p.food_waste == Material::Water || p.signal_product == Material::Water ||
             p.remains == Material::Water || p.carry == Material::Water ||
@@ -48,7 +48,11 @@ bool World::set_behaviour_profiles(const BehaviourProfile* profiles, std::size_t
             behaviour_set_contains(p.signal_target, Material::Water)) return false;
         slots[id] = static_cast<std::uint8_t>(i);
     }
-    for (std::size_t i = 0; i < count; ++i) behaviour_profiles_[i] = profiles[i];
+    try {
+        behaviour_profiles_.assign(profiles, profiles + count);
+    } catch (...) {
+        return false;  // allocation refused: keep the previous profile set
+    }
     behaviour_profile_count_ = count;
     behaviour_slots_ = slots;
     return true;
@@ -94,8 +98,9 @@ bool World::update_behaviours(const BehaviourProfile& p, Material material, std:
     // --- Grow: plant-like tip growth ---------------------------------------
     if ((p.primitives & kBehaveGrow) != 0U) {
         if (b == 0U) return changed;  // inert stem: sleeps
+        const auto& weights = (p.late_below != 0U && b <= p.late_below) ? p.late_weights : p.grow_weights;
         unsigned total = 0;
-        for (const auto w : p.grow_weights) total += w;
+        for (const auto w : weights) total += w;
         if (total == 0U) return changed;
         const auto can_grow = [&](unsigned dir, std::int64_t& gx, std::int64_t& gy) {
             gx = x + kBehaviourStep[dir][0];
@@ -114,15 +119,16 @@ bool World::update_behaviours(const BehaviourProfile& p, Material material, std:
                     const bool own_stem = nx >= x - 1 && nx <= x + 1 && ny >= y - 1 && ny <= y + 1;
                     if (m == material && !own_stem) ++crowd;
                     else if (m != Material::Empty && !behaviour_set_contains(p.grow_into, m) &&
-                             (ox == 0 || oy == 0)) hugs = true;
+                             (ox == 0 || oy == 0) &&
+                             (p.hug_set.empty() || behaviour_set_contains(p.hug_set, m))) hugs = true;
                 }
             return crowd <= p.crowd_max && (!p.grow_hug || hugs);
         };
         const auto pick = [&](std::uint32_t stream) {
             auto r = deterministic_random(x, y, stream) % total;
             for (unsigned dir = 0; dir < 4U; ++dir) {
-                if (r < p.grow_weights[dir]) return dir;
-                r -= p.grow_weights[dir];
+                if (r < weights[dir]) return dir;
+                r -= weights[dir];
             }
             return 3U;
         };
@@ -133,19 +139,23 @@ bool World::update_behaviours(const BehaviourProfile& p, Material material, std:
         // feedback: tips used to retire after 16 misses, so seeds painted
         // before their medium arrived never grew.
         bool open = false;
-        for (unsigned d = 0; d < 4U && !open; ++d) open = p.grow_weights[d] != 0U && can_grow(d, gx, gy);
+        for (unsigned d = 0; d < 4U && !open; ++d) open = weights[d] != 0U && can_grow(d, gx, gy);
         if (!open) return changed;
         keep_cell_active(x, y, effects);
         if (!chance(260U, p.grow_chance_log2)) return changed;
         const auto dir = pick(261U);
         if (!can_grow(dir, gx, gy)) return changed;  // try again next update
         const auto child_length = static_cast<std::uint8_t>(b - 1U);
-        changed = write_cell(gx, gy, material, 0U, child_length, effects) || changed;
+        // A branch's last cell may be a different material (fruit, buds).
+        const auto grow_child = [&](std::int64_t cx, std::int64_t cy) {
+            if (child_length == 0U && p.grow_end != Material::Empty) return make(cx, cy, p.grow_end);
+            return write_cell(cx, cy, material, 0U, child_length, effects);
+        };
+        changed = grow_child(gx, gy) || changed;
         if (p.branch_chance_log2 != 0U && child_length != 0U && chance(262U, p.branch_chance_log2)) {
             const auto other = pick(263U);
             std::int64_t bx = 0, by = 0;
-            if (other != dir && can_grow(other, bx, by))
-                changed = write_cell(bx, by, material, 0U, child_length, effects) || changed;
+            if (other != dir && can_grow(other, bx, by)) changed = grow_child(bx, by) || changed;
         }
         a = 0U;
         b = 0U;  // the parent becomes stem

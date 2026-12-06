@@ -177,6 +177,14 @@ enum class Material : std::uint8_t {
     QuartzNeedle = 157,
     Stalactite = 158,
     MoldBloom = 159,
+    WeepingWillow = 160,
+    FireworkBloom = 161,
+    MagmaVine = 162,
+    StranglerFig = 163,
+    FrostFern = 164,
+    SeedPodTree = 165,
+    ShootReed = 166,
+    SeaFan = 167,
 };
 
 enum class MaterialState : std::uint8_t {
@@ -258,7 +266,7 @@ struct MaterialDefinition {
     std::uint8_t viscosity_index;
 };
 
-inline constexpr std::array<MaterialDefinition, 160> kMaterialDefinitions{{
+inline constexpr std::array<MaterialDefinition, 168> kMaterialDefinitions{{
     {"empty", MaterialState::Empty, 0, {8, 11, 18, 255}, false, true, true,
      RuleKernel::None, 0, 0, 0, DensityMotion::None, false, LateralFlowMode::None, 0},
     {"wall", MaterialState::Solid, 65'535, {82, 91, 106, 255}, false, true, true,
@@ -595,6 +603,22 @@ inline constexpr std::array<MaterialDefinition, 160> kMaterialDefinitions{{
      RuleKernel::None, 0, 24, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
     {"mold-bloom", MaterialState::Solid, 5'000, {190, 220, 200, 255}, false, true, true,
      RuleKernel::None, 0, 10, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"weeping-willow", MaterialState::Solid, 5'000, {120, 150, 70, 255}, false, true, true,
+     RuleKernel::None, 0, 40, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"firework-bloom", MaterialState::Solid, 5'000, {200, 60, 120, 255}, false, true, true,
+     RuleKernel::None, 0, 22, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"magma-vine", MaterialState::Solid, 5'000, {60, 30, 25, 255}, false, true, true,
+     RuleKernel::None, 0, 40, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"strangler-fig", MaterialState::Solid, 5'000, {130, 110, 60, 255}, false, true, true,
+     RuleKernel::None, 0, 60, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"frost-fern", MaterialState::Solid, 5'000, {200, 235, 250, 255}, false, true, true,
+     RuleKernel::None, 0, 40, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"seed-pod-tree", MaterialState::Solid, 5'000, {100, 130, 60, 255}, false, true, true,
+     RuleKernel::None, 0, 26, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"shoot-reed", MaterialState::Solid, 5'000, {150, 190, 80, 255}, false, true, true,
+     RuleKernel::None, 0, 70, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"sea-fan", MaterialState::Solid, 5'000, {230, 110, 80, 255}, false, true, true,
+     RuleKernel::None, 0, 40, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
 }};
 
 [[nodiscard]] constexpr const MaterialDefinition& material_definition(Material material) noexcept {
@@ -608,7 +632,7 @@ inline constexpr std::array<MaterialDefinition, 160> kMaterialDefinitions{{
 
 inline constexpr Material kFirstBuildingMaterial = Material::PinePlanks;
 inline constexpr Material kLastBuildingMaterial = Material::HeatShieldTile;
-inline constexpr Material kLastMaterial = Material::MoldBloom;
+inline constexpr Material kLastMaterial = Material::SeaFan;
 static_assert(static_cast<std::size_t>(kLastMaterial) + 1U == kMaterialDefinitions.size());
 
 static_assert(sizeof(Material) == 1, "material identifiers must remain byte-sized");

@@ -178,7 +178,28 @@ Owner request: eight "plantlike" protomaterials on a theme similar to Frost bloo
 
 Design note: the first crowding rule counted the tip's own stem, so after one sideways step the old stem sat diagonal and blocked every turn. Roots crept sideways only (7 cells). Ignoring cells touching the tip fixed it.
 
-**Collection summary:** 28 provisional materials, IDs 132-159 (the Clump powders and Grow plants are listed above):
+### Eighth round: second plant set (IDs 160-167)
+**New Grow options:**
+- `late_below` / `late_weights`: the direction bias changes for a branch's final cells, for example up and then droop.
+- `grow_end`: the last cell of a branch becomes another material, such as fruit or buds.
+- `hug_set`: hugging counts only those surfaces.
+
+**Behaviour table storage.** `kMaxBehaviourProfiles` is 40, and 36 are used. Profiles are now heap-owned: `std::vector`, assigned only in `set_behaviour_profiles`, never during a tick, and an allocation failure keeps the previous set. Inline storage had pushed `sizeof(World)` past the 64 KiB stack-footprint guard (66,912 bytes).
+
+`Bamboo` already exists as a building material, so the fast straight grower is named **Shoot reed**.
+
+| Material | Profile | Tested behaviour (one seed) |
+|---|---|---|
+| Weeping willow | up (2,0,2,6), then its last 20 cells droop (2,5,2,0); branch 1/8 | 82 cells |
+| Firework bloom | up, branching 1/2; branch tips are Gunpowder buds | grows Gunpowder buds |
+| Magma vine | only into Lava | 63 cells within 600 ticks in a Lava pool |
+| Strangler fig | only into Wood | 141 cells, staying inside the Wood block |
+| Frost fern | hugs Ice only | 40 cells along an Ice wall |
+| Seed-pod tree | branch tips are game Seeds (which sprout Plant) | Seeds or Plant appear |
+| Shoot reed | straight up every update, unbranched, length 70 | reaches 70 cells high |
+| Sea fan | fan (4,0,4,3), only into Brine | 144 cells, within the pool |
+
+**Collection summary:** 36 provisional materials, IDs 132-167 (the Clump powders and Grow plants are listed above):
 - **Creatures:** nanite swarm, synth-ant, rust mite, firefighter drone, hunter wasp.
 - **Structure:** scaffold foam, brine coral.
 - **Circuits:** fuse wire, tripwire gel, pulsar moss, gate wax, wet-sense moss, arc coil.
