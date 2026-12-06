@@ -4,6 +4,11 @@ The owner requested completion through mainline merge on 6 December 2026.
 Correctness, watchdog, runtime provenance and graphical gates remain mandatory.
 The candidate remains Draft/HOLD until applicable qualification completes.
 
+The [palette source registration](palette-source-admission.md) authenticates only
+the exact retained palette bytes. Its separately named, one-path compatibility
+mission grants no execution PASS and requires a fresh application/provenance
+frontier after the registration changes land.
+
 Frozen P5: `8a1c235842dc52fdd2929f631d81820d4d37348d`.
 PR #966 is stacked on #958, #932 and #930; final admission must reach main
 with reviewed history preserved.

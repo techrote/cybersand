@@ -161,6 +161,14 @@ updates the record.
 of the tool's own checkout, so a candidate still at baseline bytes for a moved
 path fails once that path has an entry.
 
+Schema-5's separate botanical-optimization chain also has the palette-only
+`CUMULATIVE-FOUNDATION-DEFINITIVE-ADMISSION-003` mission. Its
+[exact source record](../audits/cumulative-foundation-definitive-admission-003/palette-source-admission.md)
+connects the previously admitted P4 palette to the retained corrective
+implementation without widening older mission scopes or changing the lock.
+This admits source bytes only. Registration changes lie outside the eight-path
+runtime publication frontier and require fresh application/provenance evidence.
+
 For #354, the [Phase A correction memo](../audits/2026-11-04-mat354-correction-admission.md)
 identifies protected `native/src/world.cpp` as the prospective deadline edit.
 Investigation changes only separate tests/tooling/docs. Any production repair
