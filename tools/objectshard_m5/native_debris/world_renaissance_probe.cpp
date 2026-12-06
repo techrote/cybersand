@@ -357,9 +357,9 @@ void corrected_gravity_ballistic(){
     for(unsigned workers:{1U,4U}) for(unsigned segments:{1U,4U,16U}){
         cybersand::WorldConfig config;config.worker_threads=workers;
         World world(config);setup(world);
-        const auto expected_inventory=inventory(world);
-        check(world.set_cell_state(8,8,Material::RedBrick,0,0),"corrected gravity source");
+        world.set(8,8,Material::RedBrick);
         world.set_temperature(8,8,200);
+        const auto expected_inventory=inventory(world);
         Lane lane(world,700+workers*20+segments,64,64,1,Contact::finite,
             PeerSupport::provisional,RestSupport::completed_hard_below,
             GravityLaw::original_60_residual);
@@ -396,7 +396,7 @@ void corrected_gravity_ballistic(){
     // Historical q9 remains an explicit control and is intentionally different.
     cybersand::WorldConfig config;config.worker_threads=1;
     World world(config);setup(world);
-    check(world.set_cell_state(8,8,Material::RedBrick,0,0),"historical gravity source");
+    world.set(8,8,Material::RedBrick);
     world.set_temperature(8,8,200);
     Lane historical(world,799,64,64,1,Contact::finite);
     check(historical.admit({8,8},{0,0})==Admission::accepted,"historical gravity admission");
