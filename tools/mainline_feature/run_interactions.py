@@ -277,12 +277,18 @@ def authoring_receipt(receipt, footer, phase, arm, source, runtime, evidence, pr
         require(len(material_routes) == 2 and all(row.get("mouse_route") == "global_input"
                 and row.get("after") == row.get("wanted") and row.get("popup_visible") is False for row in material_routes),
                 "Ordinary material dropdown must apply both real selections before Water Lab")
+        selection = profile.get("pre_lab_selection", {})
+        require(isinstance(selection, dict) and selection.get("tool_index") == 8
+                and selection.get("material") == 31 and selection.get("picker_material") == 31
+                and selection.get("radius") == 4 and selection.get("authored_radius") == 4
+                and type(selection.get("authored_material")) is int
+                and selection["authored_material"] in (2, 14, 29, 13, 19, 23, 25, 26, 27, 3, 58, 0, 8, 16, 12, 7, 9, 28),
+                "Pre-Lab native paint selection or the legacy authored selector boundary is absent")
         require(profile.get("index") == 1 and profile.get("label") == "PF standard · calm reservoirs"
                 and profile.get("staging_preserved_world") is True
                 and profile.get("canvas_input_restored") is True
                 and profile.get("post_lab_input_route") == "canvas_first_no_tool_reselection"
-                and profile.get("canvas_selection") == {"tool_index": 8, "material": 31, "radius": 4,
-                                                       "authored_material": 31, "authored_radius": 4}
+                and profile.get("canvas_selection") == selection
                 and profile.get("policy_customization") == {"family": "pressure_flow_v1", "variant": "cached", "selector_index": 3}
                 and profile.get("persistent") == saved.get("water_policy"), "Applied Water profile is absent from the saved-policy witness")
         before, _status, _options = water_contract.observed_water(profile.get("native_before"), expected_variant="cached_dormant")

@@ -213,10 +213,11 @@ func _gesture(tool: String, from: Vector2i, to: Vector2i, radius: int, material:
 		# The first input after closing Water Lab must reach the canvas directly.
 		# A tool popup or focus repair here would conceal a stranded-input defect.
 		record.water_profile.canvas_selection = {"tool_index":editor.tools.selected,
-			"material":editor.material_id,"radius":int(wb._brush.value),
+			"material":editor.material_id,"picker_material":wb._material.get_selected_id(),"radius":int(wb._brush.value),
 			"authored_material":int(wb.applied.material),"authored_radius":int(wb.applied.brush)}
 		if not check(editor.tools.selected == CREATIVE_TOOLS.find(tool) and editor.material_id == material
-			and int(wb._brush.value) == radius,label+" retains the pre-Lab tool/material/radius without reselection"): return {}
+			and wb._material.get_selected_id() == material and int(wb._brush.value) == radius,
+			label+" retains the pre-Lab tool/material/radius without reselection"): return {}
 	else:
 		if not await _choose(editor.tools,CREATIVE_TOOLS.find(tool),label+" tool"): return {}
 		editor.select_material(material)
@@ -523,16 +524,23 @@ func _author() -> void:
 	if not failures.is_empty(): return
 	# Configure the next canvas gesture before entering Water Lab. Its first
 	# post-close input must not touch a selector or change focus indirectly.
-	# The ordinary material picker also updates applied.material; the direct
-	# editor helper used for earlier fixtures intentionally does not do that.
+	# Native Concrete is admitted by the ordinary palette but absent from the
+	# legacy authored material selector. Preserve that field honestly while
+	# requiring the acknowledged retained-cell Apply to keep the paint choice.
+	var legacy_material: int = int(wb.applied.material)
 	if not await _choose(wb._material,wb._material.get_item_index(40),"Pre-Lab ordinary material change",true): return
 	if not await _choose(wb._material,wb._material.get_item_index(31),"Pre-Lab authored paint material",true): return
 	wb._brush.value = 4
-	if not check(editor.material_id == 31 and int(wb.applied.material) == 31
+	if not check(editor.material_id == 31 and wb._material.get_selected_id() == 31
+		and 31 not in Setup.MATERIALS and int(wb.applied.material) == legacy_material
 		and int(wb._brush.value) == 4 and int(wb.applied.brush) == 4,
-		"ordinary pre-Lab material/radius selection updates both the editor and authored state"): return
+		"ordinary native material/radius selection preserves the legacy authored material boundary"): return
+	var pre_lab_selection := {"tool_index":editor.tools.selected,"material":editor.material_id,
+		"picker_material":wb._material.get_selected_id(),"radius":int(wb._brush.value),
+		"authored_material":legacy_material,"authored_radius":int(wb.applied.brush)}
 	var water_policy: Dictionary = await _apply_saved_water_profile()
 	if water_policy.is_empty(): return
+	record.water_profile.pre_lab_selection = pre_lab_selection
 	check(await _complete_hashes() == hashes,"native profile Apply preserves all four exact authored material planes")
 	if not failures.is_empty(): return
 	var after_lab := await _gesture("Taper Line",Vector2i(85,78),Vector2i(174,78),4,31,"post-water-lab-taper",true)
