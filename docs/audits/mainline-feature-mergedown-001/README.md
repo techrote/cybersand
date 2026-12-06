@@ -99,7 +99,11 @@ limits are explicit in the inventories. No global solver/default is selected.
 These are distinct source-bound observations, **not one final-source PASS**.
 Specialist records contain exact worktree commits/trees, native input hashes,
 runtime digests and raw-log/capture hashes. The parent reruns the combined
-population after integrating their changes.
+population after integrating their changes. The first parent run passed eight
+processes before ENOSPC interrupted the ninth and evidence writing; it is a
+failed incomplete campaign, not a partial PASS. See [the adverse receipt](parent-graphical-adverse.json)
+and [original failed process log](parent-disk-failure.txt). Only a complete renewed
+population may satisfy this gate.
 
 | Development observation | Actual result | Limit |
 | --- | --- | --- |
@@ -123,6 +127,13 @@ Its original development ledger covers152native source/header inputs plus the
 extension README. Actual compiler GCC14.2 is drift from production GCC13.3;
 these results do not qualify the pinned release toolchain. Godot is exact
 `4.7.stable.official.5b4e0cb0f`; Linux graphics use llvmpipe, not the owner's GPU.
+
+The independent portable tools and downloader have 46 executed custody controls.
+Their source is implemented, not evidence of an assembled Windows product. The
+portable consumer independently downloads the original outer ZIP by exact artifact
+ID and provider digest, then requires both short and spaced paths: twenty graphical
+interaction processes plus two ordinary launches. Single-path success is explicitly
+scoped; only the combined reducer can declare the complete portable population.
 
 The cumulative workflow builds fresh Linux/Windows candidates, authenticates the
 actual committed Rapier selection rather than historical donor hashes, retains

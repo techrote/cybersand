@@ -11,6 +11,8 @@ on:
       - 'tools/mainline_feature_mergedown/**'
       - 'tools/package_mainline_feature.py'
       - 'docs/operations/mainline-feature-evaluation.md'
+      - 'docs/audits/mainline-feature-mergedown-001/source-selection.json'
+      - 'tools/ci/**'
   workflow_dispatch:
 permissions:
   contents: read
@@ -51,8 +53,10 @@ jobs:
         run: |
           set -euo pipefail
           python -m unittest discover -s tools/portfolio -p 'test_*.py' -v
+          python -m unittest discover -s tools/mainline_feature -p 'test_*.py' -v
           python tools/ci/check_docs.py
           python tools/ci/check_ci_provider_policy.py
+          python tools/ci/check_ci_scheduling_policy.py --output build/mainline/source/scheduling.json > build/mainline/source/scheduling.log
           python tools/docs/retrieval_eval.py --output build/mainline/source/retrieval.json
           python tools/docs/retrieval_eval.py --queries docs/reference/retrieval-questions-map-authoring.json --output build/mainline/source/map-retrieval.json
           python tools/docs/retrieval_eval.py --queries docs/reference/retrieval-questions-backlog-register.json --output build/mainline/source/portfolio-retrieval.json
@@ -105,6 +109,10 @@ jobs:
           fi
           python tools/mainline_feature/runtime_identity.py create --target "$TARGET" --directory build/mainline/runtime --compiler "$compiler" --godot-cpp "$GODOT_CPP_ROOT"
           python tools/mainline_feature/runtime_identity.py verify --target "$TARGET" --directory build/mainline/runtime
+          if test "$TARGET" = windows; then
+            python -m pip download --require-hashes --no-deps -r tools/requirements-build.txt --dest "$RUNNER_TEMP/wheels"
+            python tools/package_mainline_feature.py attest-build --native-candidate build/mainline/runtime --llvm-mingw-archive "$RUNNER_TEMP/llvm-mingw.tar.xz" --scons-wheel "$RUNNER_TEMP/wheels/scons-4.10.1-py3-none-any.whl" --scons-python "$SCONS_PYTHON" --godot-cpp-log build/mainline/runtime/godot-cpp-build.log --extension-log build/mainline/runtime/native-build.log
+          fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -162,7 +170,7 @@ jobs:
     name: Ten actual graphical cumulative processes (linux)
     needs: [source, native-build]
     runs-on: ubuntu-24.04
-    timeout-minutes: 300
+    timeout-minutes: 360
     defaults:
       run:
         shell: bash
@@ -233,7 +241,7 @@ jobs:
           for name,flags in cases:
               log=out/(name+'.log')
               with log.open('w',encoding='utf-8') as stream:
-                  p=subprocess.run([os.environ['GODOT_BIN'],'--headless','--audio-driver','Dummy','--path','godot',*flags],stdout=stream,stderr=subprocess.STDOUT,timeout=1200)
+                  p=subprocess.run([os.environ['GODOT_BIN'],'--headless','--audio-driver','Dummy','--path','godot',*flags],stdout=stream,stderr=subprocess.STDOUT,timeout=1200 if name=='import' else 240)
               text=log.read_text(encoding='utf-8',errors='replace')
               print(name,p.returncode)
               if p.returncode or any(v in text for v in ('SCRIPT ERROR:','Parse Error:','Compile Error:','ERROR:')):
@@ -265,7 +273,7 @@ jobs:
     name: Ten actual graphical cumulative processes (windows)
     needs: [source, native-build]
     runs-on: windows-2022
-    timeout-minutes: 300
+    timeout-minutes: 360
     defaults:
       run:
         shell: bash
@@ -336,7 +344,7 @@ jobs:
           for name,flags in cases:
               log=out/(name+'.log')
               with log.open('w',encoding='utf-8') as stream:
-                  p=subprocess.run([os.environ['GODOT_BIN'],'--headless','--audio-driver','Dummy','--path','godot',*flags],stdout=stream,stderr=subprocess.STDOUT,timeout=1200)
+                  p=subprocess.run([os.environ['GODOT_BIN'],'--headless','--audio-driver','Dummy','--path','godot',*flags],stdout=stream,stderr=subprocess.STDOUT,timeout=1200 if name=='import' else 240)
               text=log.read_text(encoding='utf-8',errors='replace')
               print(name,p.returncode)
               if p.returncode or any(v in text for v in ('SCRIPT ERROR:','Parse Error:','Compile Error:','ERROR:')):
@@ -362,5 +370,158 @@ jobs:
             build/mainline/import/
             build/mainline/lfs/
             build/mainline/runtime/*.json
+          retention-days: 90
+          if-no-files-found: error
+  package:
+    name: Assemble cumulative Windows evaluator from the tested source
+    needs: [interaction-linux, interaction-windows, native-oracles]
+    runs-on: windows-2022
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: pwsh
+    outputs:
+      artifact-id: ${{ steps.portable.outputs.artifact-id }}
+      artifact-digest: ${{ steps.portable.outputs.artifact-digest }}
+    steps:
+      - name: Preserve exact source line endings
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: mainline-feature-runtime-windows-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/mainline/runtime
+      - name: Authenticate source-built DLL and committed Windows dependencies
+        run: |
+          python tools/mainline_feature/runtime_identity.py verify --target windows --directory build/mainline/runtime
+          if ($LASTEXITCODE -ne 0) { throw 'Native candidate custody failed' }
+          python tools/ci/materialize_lfs.py --expected-source $env:GITHUB_SHA --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll --include godot/tools/gentek_reciprocal.exe --output build/mainline/package-lfs
+          if ($LASTEXITCODE -ne 0) { throw 'Selected Windows dependency materialization failed' }
+      - name: Recover pinned engine and app-local licensed dependencies
+        run: |
+          $archive=Join-Path $env:RUNNER_TEMP 'godot-windows.zip'
+          curl.exe --fail --location --retry 3 --connect-timeout 30 --max-time 600 --output $archive 'https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip'
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned engine acquisition failed' }
+          $notices=Join-Path $env:RUNNER_TEMP 'godot-notices'
+          New-Item -ItemType Directory -Force $notices | Out-Null
+          foreach($name in @('LICENSE.txt','COPYRIGHT.txt')) {
+            curl.exe --fail --location --retry 3 --max-time 180 --output (Join-Path $notices $name) "https://raw.githubusercontent.com/godotengine/godot/5b4e0cb0f/$name"
+            if ($LASTEXITCODE -ne 0) { throw 'Pinned engine notice acquisition failed' }
+          }
+          $runtimeLicense=Join-Path $env:RUNNER_TEMP 'Microsoft-Visual-C-Runtime-LICENSE.docx'
+          $developerLicense=Join-Path $env:RUNNER_TEMP 'Microsoft-Visual-Studio-2022-LICENSE.docx'
+          curl.exe --fail --location --retry 3 --max-time 180 --output $runtimeLicense 'https://visualstudio.microsoft.com/wp-content/uploads/2021/09/Visual-C-Runtime-2015-2022-License-1.docx'
+          if ($LASTEXITCODE -ne 0) { throw 'Runtime notice acquisition failed' }
+          curl.exe --fail --location --retry 3 --max-time 180 --output $developerLicense 'https://visualstudio.microsoft.com/wp-content/uploads/2021/11/Visual-Studio-2022-Enterprise-Professional-License-EN.docx'
+          if ($LASTEXITCODE -ne 0) { throw 'Redistribution notice acquisition failed' }
+          & tools/ci/stage_windows_vc_runtime.ps1 -Output "$env:RUNNER_TEMP/vc-runtime" -License $runtimeLicense -DeveloperLicense $developerLicense
+          if ($LASTEXITCODE -ne 0) { throw 'App-local runtime authentication failed' }
+      - name: Build and verify complete immutable evaluator
+        run: |
+          python tools/package_mainline_feature.py build --native-candidate build/mainline/runtime --engine-selection foundation-official --engine-archive "$env:RUNNER_TEMP/godot-windows.zip" --engine-notices "$env:RUNNER_TEMP/godot-notices" --vc-runtime "$env:RUNNER_TEMP/vc-runtime" --output "$env:RUNNER_TEMP/mainline-feature-payload" --archive build/mainline/delivery/CyberSand-Mainline-Feature-DRAFT.zip
+          if ($LASTEXITCODE -ne 0) { throw 'Cumulative evaluator assembly failed' }
+      - name: Publish exact experimental bytes for independent execution
+        id: portable
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mainline-feature-portable-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/mainline/delivery/
+          retention-days: 90
+          if-no-files-found: error
+  extracted:
+    name: Independent downloaded evaluator (${{ matrix.pathmode }} path)
+    needs: package
+    runs-on: windows-2022
+    timeout-minutes: 360
+    strategy:
+      max-parallel: 2
+      fail-fast: false
+      matrix:
+        pathmode: [short, spaced]
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Preserve exact verifier source
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Authenticate the original published outer archive
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          FEATURE_ARTIFACT_ID: ${{ needs.package.outputs.artifact-id }}
+          FEATURE_ARTIFACT_DIGEST: ${{ needs.package.outputs.artifact-digest }}
+        run: |
+          python tools/mainline_feature/download_evaluator.py --artifact-id $env:FEATURE_ARTIFACT_ID --expected-name "mainline-feature-portable-$env:GITHUB_SHA-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT" --expected-run $env:GITHUB_RUN_ID --expected-source $env:GITHUB_SHA --expected-digest $env:FEATURE_ARTIFACT_DIGEST --output build/mainline/download
+          if ($LASTEXITCODE -ne 0) { throw 'Published outer archive authentication failed' }
+      - name: Verify pristine extraction and actual ordinary plus A-F execution
+        env:
+          FEATURE_ARTIFACT_DIGEST: ${{ needs.package.outputs.artifact-digest }}
+          FEATURE_PATH_MODE: ${{ matrix.pathmode }}
+        run: |
+          $tree=(git rev-parse 'HEAD^{tree}').Trim()
+          if ($LASTEXITCODE -ne 0) { throw 'Source tree authentication failed' }
+          $digest=$env:FEATURE_ARTIFACT_DIGEST -replace '^sha256:',''
+          python tools/mainline_feature/qualify_portable.py --artifact-archive build/mainline/download/published-artifact.zip --artifact-sha256 $digest --inner-member CyberSand-Mainline-Feature-DRAFT.zip --assembly-member CyberSand-Mainline-Feature-DRAFT.assembly.json --expected-source $env:GITHUB_SHA --expected-tree $tree --output build/mainline/extracted --short-root C:\cs-mf --spaced-root 'C:\CyberSand Feature Evaluation' --path-mode $env:FEATURE_PATH_MODE
+          if ($LASTEXITCODE -ne 0) { throw 'Independent extracted application execution failed' }
+      - name: Retain complete independent execution evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mainline-feature-extracted-${{ matrix.pathmode }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/mainline/extracted/
+            build/mainline/download/download.json
+          retention-days: 90
+          if-no-files-found: error
+  portable-reduction:
+    name: Require both complete independent extraction populations
+    needs: [package, extracted]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: mainline-feature-extracted-*-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/mainline/downloaded-extractions
+      - name: Join exact-source short and spaced results without population loss
+        env:
+          FEATURE_ARTIFACT_DIGEST: ${{ needs.package.outputs.artifact-digest }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os,subprocess
+          from pathlib import Path
+          root=Path('build/mainline/downloaded-extractions')
+          reports={mode:list(root.glob('mainline-feature-extracted-'+mode+'-*/**/qualification.json')) for mode in ('short','spaced')}
+          assert all(len(value)==1 for value in reports.values()), reports
+          tree=subprocess.check_output(['git','rev-parse','HEAD^{tree}'],text=True).strip()
+          subprocess.run(['python','tools/mainline_feature/qualify_portable.py','reduce','--short-report',str(reports['short'][0]),'--spaced-report',str(reports['spaced'][0]),'--expected-source',os.environ['GITHUB_SHA'],'--expected-tree',tree,'--artifact-sha256',os.environ['FEATURE_ARTIFACT_DIGEST'].removeprefix('sha256:'),'--output','build/mainline/portable-reduction.json'],check=True)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mainline-feature-portable-reduction-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/mainline/portable-reduction.json
           retention-days: 90
           if-no-files-found: error

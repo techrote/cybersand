@@ -72,7 +72,7 @@ def verify(selection: dict, *, final: bool = False, main_ref: str = "origin/main
         require(admission.get("status") == "accepted-on-main", "Corrected foundation has not been recorded as accepted on main")
         accepted = admission.get("accepted_commit")
         require(isinstance(accepted, str) and bool(re.fullmatch(r"[0-9a-f]{40}", accepted)), "Missing exact accepted foundation commit")
-        require(accepted != selection["provisional_foundation"]["commit"], "Frozen provisional foundation cannot qualify itself")
+        require(not ancestor(accepted, selection["provisional_foundation"]["commit"]), "An unchanged or older foundation cannot qualify the corrected candidate")
         require(git("rev-parse", accepted + "^{tree}") == admission.get("accepted_tree"), "Accepted foundation tree mismatch")
         require(ancestor(accepted, main), "Corrected foundation is not present on refreshed main")
         require(ancestor(main, head), "Cumulative candidate has not consumed refreshed accepted main")

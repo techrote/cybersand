@@ -21,7 +21,7 @@ for current status and exact identities.
 ## Launch and find the ordinary controls
 
 Extract the published cumulative ZIP into a writable folder. Use its primary
-**CyberSand** launcher to enter the ordinary Workbench. The evaluator includes
+**Open CyberSand.cmd** launcher to enter the ordinary Workbench. The evaluator includes
 its engine, native DLL and app-local dependencies; evaluation requires no
 compiler, Git, Python or separate Godot installation. The package manifest
 identifies actual source, runtimes and enabled launch policies. Until that exact
@@ -60,7 +60,7 @@ authored start and edit population:
 | Native-single | 1 | unset or 0 |
 | Native-burst | 1 | 1 |
 
-The evaluator provides explicit comparison launchers. These selectors are
+**Open Native Single.cmd** and **Open Native Burst.cmd** provide explicit comparisons. These selectors are
 process policies, not silent profile changes. Native slices remain bounded to
 4,096 cells, operations to 262,144; burst retains four steps and its soft 6 ms
 budget. An admitted step finishes safely before Stop takes effect. Editing

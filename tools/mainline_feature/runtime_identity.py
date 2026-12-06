@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -17,6 +18,18 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 def cmd(*args):
     return subprocess.check_output(args, text=True, stderr=subprocess.STDOUT, timeout=60).strip()
+def validate_build_fields(record, target):
+    compiler, cpp = record.get('compiler', {}), record.get('godot_cpp', {})
+    pinned_version = '13.3.0' if target == 'linux' else '23.1.0'
+    if (not isinstance(compiler, dict) or not isinstance(cpp, dict)
+            or not isinstance(compiler.get('path'), str) or not compiler['path']
+            or pinned_version not in str(compiler.get('version', ''))
+            or not re.fullmatch(r'[0-9a-f]{64}', str(compiler.get('sha256', '')))
+            or cpp.get('commit') != CPP
+            or cpp.get('static_library') != 'libgodot-cpp.' + target + '.template_debug.x86_64.a'
+            or not re.fullmatch(r'[0-9a-f]{64}', str(cpp.get('static_library_sha256', '')))):
+        raise ValueError('Incomplete or unpinned compiler/godot-cpp custody')
+
 def run(args):
     commit, tree, inputs = native.source(ROOT)
     binary = args.directory / NAMES[args.target]
@@ -50,6 +63,7 @@ def run(args):
         result = json.loads(receipt.read_text(encoding='utf-8'))
         if any(result.get(k) != v for k,v in expected.items()) or result.get('godot_cpp', {}).get('commit') != CPP:
             raise ValueError('Native candidate identity mismatch')
+        validate_build_fields(result, args.target)
         if args.target == 'windows':
             native.verify(ROOT, args.directory)
     print(json.dumps({k: result[k] for k in ('schema', 'source_commit', 'source_tree', 'target', 'sha256', 'size')}, indent=2))
