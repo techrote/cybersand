@@ -90,6 +90,18 @@ func _run() -> void:
 		"reselecting the ANGLE palette must not stack a second define")
 	_expect(CyberPaletteShader.palette_for_driver(bounded, "opengl3") == palette,
 		"native OpenGL must resolve a selected palette back to its source")
+	# The compiler loop carries a fixed vertex literal, rather than an editable
+	# uniform that could omit octaves or turn bounded work into an arbitrary loop.
+	var uniform_names: Array[StringName] = []
+	for info: Dictionary in bounded.get_shader_uniform_list():
+		uniform_names.append(StringName(info.get("name", "")))
+	_expect(uniform_names.has(&"world_size_px") and not uniform_names.has(&"palette_fbm_octaves"),
+		"ANGLE compile trip count must not become a mutable shader uniform")
+	_expect(_body(code, "void vertex(").contains("palette_fbm_octaves = 3;")
+		and code.count("palette_fbm_octaves =") == 1,
+		"only the vertex literal three may supply the octave count")
+	_expect(_body(code, "float fbm3(").contains("octave < palette_fbm_octaves"),
+		"ANGLE octave work must retain its fixed vertex-bound loop")
 
 
 	var identity: Dictionary = CyberPaletteShader.provenance(bounded)

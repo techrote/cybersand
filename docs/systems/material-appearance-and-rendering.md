@@ -34,6 +34,13 @@ CanvasItem texture keeps its original sampling. The
 record the pinned ANGLE source and its retry caveat; Windows performance remains
 an execution gate rather than a consequence inferred from the shader text.
 
+The [ADMISSION-003 compile-graph checkpoint](../audits/cumulative-foundation-performance-closure-002/angle-compile-graph-admission-003.md)
+guards shared building-cell/swirl calls and a vertex-literal three-octave loop
+with the existing ANGLE selection. Native OpenGL retains its old effective
+source. A preliminary physical-ANGLE diagnostic returns the installed world
+within49s; original numerical, portable90s/60s, mature1200s and exact-source gates
+remain independently required. Experimental / Draft / HOLD continues.
+
 The palette cache is initialized after both production vapour-history targets.
 Godot's sibling viewport order then lets the cache sample the history generated
 for the current draw. The

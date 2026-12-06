@@ -4,7 +4,7 @@ status: Current
 document-kind: navigation
 scope: Entry routes and authority rules for the focused documentation hierarchy
 canonical-for: []
-last-reviewed: 2026-12-05
+last-reviewed: 2026-12-06
 related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.md, operations/documentation-maintenance.md, operations/microscenarios-programme.md, operations/development-claims-remediation-programme.md, operations/water-hybrid-pressure-extension-programme.md, operations/atlas-agent-runner.md, architecture/pressure-optimization.md]
 ---
 
@@ -48,6 +48,10 @@ source, Windows extraction and owner acceptance remain separately recorded.
 ## Cumulative presentation performance closure
 
 [Foundation performance closure002](audits/cumulative-foundation-performance-closure-002/README.md) is the Draft/HOLD corrective successor to #958. Implementation, focused rendering, full cumulative and portable qualification remain distinct.
+
+The [ADMISSION-003 ANGLE compile-graph checkpoint](audits/cumulative-foundation-performance-closure-002/angle-compile-graph-admission-003.md)
+records the bounded shader correction, positive compiler attribution and
+preliminary owner result while preserving all original admission gates and HOLD.
 
 ## Cumulative native performance foundation
 
