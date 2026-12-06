@@ -125,6 +125,22 @@ class OptimizationCustody(unittest.TestCase):
         mislabelled = self.successor_entry(mission=optimization.MISSION)
         self.refuse([self.entry, successor, mislabelled])
 
+    def test_definitive_completion_only_admits_exact_world_source(self):
+        successor = self.successor_entry(mission=optimization.DEFINITIVE_COMPLETION_MISSION)
+        result = self.check([self.entry, successor])
+        self.assertEqual(result["mission"], optimization.DEFINITIVE_COMPLETION_MISSION)
+        self.assertFalse(result["runtime_execution"])
+        self.refuse([self.entry, {**successor, "to_lf_sha256": "0" * 64}])
+        self.assertEqual(optimization.MISSION_PATHS[optimization.DEFINITIVE_COMPLETION_MISSION],
+                         frozenset((self.path,)))
+
+    def test_definitive_completion_cannot_admit_other_paths_or_reopen_prior_mission(self):
+        successor = self.successor_entry(mission=optimization.DEFINITIVE_COMPLETION_MISSION)
+        wrong_path = self.successor_entry(self.header, mission=optimization.DEFINITIVE_COMPLETION_MISSION)
+        self.refuse([self.entry, successor, wrong_path])
+        older_mission = self.successor_entry(mission=optimization.LIVING_LANDSCAPES_MISSION)
+        self.refuse([self.entry, successor, older_mission])
+
     def test_performance_closure_admits_exact_existing_census_header_transition(self):
         original_census = self.added_header()
         convergence = self.successor_entry()

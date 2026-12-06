@@ -1,0 +1,307 @@
+{
+  "control": "cb5faaec72ac93fe2afe8d0c8cda84f3988b829f",
+  "control_native_implementation": {
+    "native/include": "d6c0d28bfcceec1ad2a049e1ba54b7387e7b802c",
+    "native/src": "31811d85ae53669f6b9dc0d0dfb637dd4e07cc78"
+  },
+  "direction_elision_candidate": "60f692ad1b74c49efe442c8fd9738ad4c1e6939a",
+  "direction_elision_selection": "UNSELECTED",
+  "direction_reason": "Reported donor gains were not reproduced on two original complete sensitive populations; retain adverse observations. Full population qualification is absent.",
+  "limitations": [
+    "One same-host ABBA block per population and variant; shared host showed substantial drift.",
+    "Exactness is authenticated within each source comparison; this is not cross-platform scientific renewal.",
+    "Timings do not replace the original M2 source baseline, ordinary material population, largest forest, recovery or graphical obligations."
+  ],
+  "ordinary_candidate_local": "4c92bf87eda2d86642bd4a11c96b9757737fa8c1",
+  "ordinary_candidate_native_implementation": {
+    "native/include": "d6c0d28bfcceec1ad2a049e1ba54b7387e7b802c",
+    "native/src": "e5acf8a9b79a0f682ea18f0fcf8bbd2b2ea6e1e8"
+  },
+  "ordinary_candidate_public": "7552bae0908cddb8b9f4356c0107f200689d8b4b",
+  "ordinary_candidate_selection_scope": "Supports final hosted qualification; two diagnostic groups do not close the full inherited population.",
+  "ordinary_local_public_implementation_equal": true,
+  "original_945_source": "5e8e6b2f80a40c41bad7323a9f3a13754389f167",
+  "records": [
+    {
+      "active_candidate_over_control_median_p99": 0.9242123022305442,
+      "active_candidate_over_control_throughput": 0.9947610470690148,
+      "case": "botanical-forest-512x512",
+      "controller_report_sha256": "b8ed40f451d449b83ca9ec8385d6af4af35ce5cb1d744ddfe87a4ecb7afb7692",
+      "equal_visited_work": true,
+      "hardware": {
+        "affinity": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+        "logical_cpus": 9,
+        "machine": "x86_64",
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+      },
+      "observations": [
+        {
+          "active_native_seconds": 24.669195979,
+          "completed_ticks": 32768,
+          "content_hash": "611de37796636853",
+          "native_seconds": 24.672554716,
+          "recipe_sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+          "rest_native_seconds": 0.003358737,
+          "role": "control",
+          "sequence": 0
+        },
+        {
+          "active_native_seconds": 25.59493234,
+          "completed_ticks": 32768,
+          "content_hash": "611de37796636853",
+          "native_seconds": 25.598234293,
+          "recipe_sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+          "rest_native_seconds": 0.003301953,
+          "role": "candidate",
+          "sequence": 1
+        },
+        {
+          "active_native_seconds": 24.897251071,
+          "completed_ticks": 32768,
+          "content_hash": "611de37796636853",
+          "native_seconds": 24.900592371,
+          "recipe_sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+          "rest_native_seconds": 0.0033413,
+          "role": "candidate",
+          "sequence": 2
+        },
+        {
+          "active_native_seconds": 25.564840307,
+          "completed_ticks": 32768,
+          "content_hash": "611de37796636853",
+          "native_seconds": 25.568400751,
+          "recipe_sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+          "rest_native_seconds": 0.003560444,
+          "role": "control",
+          "sequence": 3
+        }
+      ],
+      "qualified_local_comparison": true,
+      "variant": "direction-elision",
+      "workers": 1
+    },
+    {
+      "active_candidate_over_control_median_p99": 1.035333057625458,
+      "active_candidate_over_control_throughput": 0.9888741997332513,
+      "case": "botanical-fungal-8192x1024",
+      "controller_report_sha256": "9e61a1fc9c0347cb1ce5ae6fbe19b5b39005d97b02eff7c12c8d76c92c381f66",
+      "equal_visited_work": true,
+      "hardware": {
+        "affinity": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+        "logical_cpus": 9,
+        "machine": "x86_64",
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+      },
+      "observations": [
+        {
+          "active_native_seconds": 26.822659361,
+          "completed_ticks": 8192,
+          "content_hash": "f78943b6dab3b65f",
+          "native_seconds": 26.926232429,
+          "recipe_sha256": "2404ed69c88b8ca3f4d2721630e8178e56fbb97f96dde5e9ac58c14f8957765e",
+          "rest_native_seconds": 0.103573068,
+          "role": "control",
+          "sequence": 0
+        },
+        {
+          "active_native_seconds": 28.757658266,
+          "completed_ticks": 8192,
+          "content_hash": "f78943b6dab3b65f",
+          "native_seconds": 28.81072928,
+          "recipe_sha256": "2404ed69c88b8ca3f4d2721630e8178e56fbb97f96dde5e9ac58c14f8957765e",
+          "rest_native_seconds": 0.053071014,
+          "role": "candidate",
+          "sequence": 1
+        },
+        {
+          "active_native_seconds": 33.794575715,
+          "completed_ticks": 8192,
+          "content_hash": "f78943b6dab3b65f",
+          "native_seconds": 33.840732983,
+          "recipe_sha256": "2404ed69c88b8ca3f4d2721630e8178e56fbb97f96dde5e9ac58c14f8957765e",
+          "rest_native_seconds": 0.046157268,
+          "role": "candidate",
+          "sequence": 2
+        },
+        {
+          "active_native_seconds": 35.963281169,
+          "completed_ticks": 8192,
+          "content_hash": "f78943b6dab3b65f",
+          "native_seconds": 36.011719884,
+          "recipe_sha256": "2404ed69c88b8ca3f4d2721630e8178e56fbb97f96dde5e9ac58c14f8957765e",
+          "rest_native_seconds": 0.048438715,
+          "role": "control",
+          "sequence": 3
+        }
+      ],
+      "qualified_local_comparison": true,
+      "variant": "direction-elision",
+      "workers": 4
+    },
+    {
+      "active_candidate_over_control_median_p99": 0.9868477945790778,
+      "active_candidate_over_control_throughput": 1.0605827865241044,
+      "case": "botanical-forest-512x512",
+      "controller_report_sha256": "944b541ab1701be96046f5270570323d7c465c1e899a8015bfd603acad1279ce",
+      "equal_visited_work": true,
+      "hardware": {
+        "affinity": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+        "logical_cpus": 9,
+        "machine": "x86_64",
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+      },
+      "observations": [
+        {
+          "active_native_seconds": 24.997509426,
+          "completed_ticks": 32768,
+          "content_hash": "611de37796636853",
+          "native_seconds": 25.002451172,
+          "recipe_sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+          "rest_native_seconds": 0.004941746,
+          "role": "control",
+          "sequence": 0
+        },
+        {
+          "active_native_seconds": 22.619422237,
+          "completed_ticks": 32768,
+          "content_hash": "611de37796636853",
+          "native_seconds": 22.622937811,
+          "recipe_sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+          "rest_native_seconds": 0.003515574,
+          "role": "candidate",
+          "sequence": 1
+        },
+        {
+          "active_native_seconds": 25.349251133,
+          "completed_ticks": 32768,
+          "content_hash": "611de37796636853",
+          "native_seconds": 25.353878123,
+          "recipe_sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+          "rest_native_seconds": 0.00462699,
+          "role": "candidate",
+          "sequence": 2
+        },
+        {
+          "active_native_seconds": 25.72285054,
+          "completed_ticks": 32768,
+          "content_hash": "611de37796636853",
+          "native_seconds": 25.727033765,
+          "recipe_sha256": "96ca1e20cd2e13f4aa920369faa6b7d0825360c8b094e915b1d7eab139af3381",
+          "rest_native_seconds": 0.004183225,
+          "role": "control",
+          "sequence": 3
+        }
+      ],
+      "qualified_local_comparison": true,
+      "variant": "ordinary-early-return",
+      "workers": 1
+    },
+    {
+      "active_candidate_over_control_median_p99": 0.859676410941339,
+      "active_candidate_over_control_throughput": 0.9864161152138892,
+      "case": "botanical-fungal-8192x1024",
+      "controller_report_sha256": "c609ddcab14dc77a0ced82508d5ebaa0f57ce011fbd8b7f9f5563969f6c314df",
+      "equal_visited_work": true,
+      "hardware": {
+        "affinity": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+        "logical_cpus": 9,
+        "machine": "x86_64",
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+      },
+      "observations": [
+        {
+          "active_native_seconds": 12.235377285,
+          "completed_ticks": 8192,
+          "content_hash": "f78943b6dab3b65f",
+          "native_seconds": 12.278573928,
+          "recipe_sha256": "2404ed69c88b8ca3f4d2721630e8178e56fbb97f96dde5e9ac58c14f8957765e",
+          "rest_native_seconds": 0.043196643,
+          "role": "control",
+          "sequence": 0
+        },
+        {
+          "active_native_seconds": 11.882374759,
+          "completed_ticks": 8192,
+          "content_hash": "f78943b6dab3b65f",
+          "native_seconds": 11.922069723,
+          "recipe_sha256": "2404ed69c88b8ca3f4d2721630e8178e56fbb97f96dde5e9ac58c14f8957765e",
+          "rest_native_seconds": 0.039694964,
+          "role": "candidate",
+          "sequence": 1
+        },
+        {
+          "active_native_seconds": 13.971078602,
+          "completed_ticks": 8192,
+          "content_hash": "f78943b6dab3b65f",
+          "native_seconds": 14.013464479,
+          "recipe_sha256": "2404ed69c88b8ca3f4d2721630e8178e56fbb97f96dde5e9ac58c14f8957765e",
+          "rest_native_seconds": 0.042385877,
+          "role": "candidate",
+          "sequence": 2
+        },
+        {
+          "active_native_seconds": 13.132132079,
+          "completed_ticks": 8192,
+          "content_hash": "f78943b6dab3b65f",
+          "native_seconds": 13.173136668,
+          "recipe_sha256": "2404ed69c88b8ca3f4d2721630e8178e56fbb97f96dde5e9ac58c14f8957765e",
+          "rest_native_seconds": 0.041004589,
+          "role": "control",
+          "sequence": 3
+        }
+      ],
+      "qualified_local_comparison": true,
+      "variant": "ordinary-early-return",
+      "workers": 4
+    }
+  ],
+  "schema": "cybersand.megaflora-008.local-botanical-selection.v1",
+  "scientific_review": "Source/binary/recipe/census/event/final-state and every semantic tick were independently checked with the existing review.py. The diagnostic selected control replaced delivery_contract.BASE only in a temporary reducer process; no admission controller was changed.",
+  "scope": "LOCAL-DIAGNOSTIC-NOT-ADMISSION",
+  "selected_007_source": "023fd847a904a1e05d549acd3de6c7178445145a",
+  "selected_native_implementation_equal": true
+}

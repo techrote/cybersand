@@ -92,6 +92,16 @@ jobs:
           Expand-Archive $archive (Join-Path $env:RUNNER_TEMP 'godot47')
           Get-CimInstance Win32_OperatingSystem | Select-Object FreePhysicalMemory,TotalVisibleMemorySize | ConvertTo-Json
           Get-PSDrive -PSProvider FileSystem
+      - name: Reproduce actual witness filtering and JSON serialization
+        shell: pwsh
+        run: |
+          $testRoot=Join-Path $env:RUNNER_TEMP 'megaflora-witness-serialization'
+          New-Item -ItemType Directory $testRoot | Out-Null
+          '[application]' | Set-Content (Join-Path $testRoot 'project.godot')
+          Copy-Item apparatus/.github/qualification/megaflora_008_witnesses.gd $testRoot
+          Copy-Item apparatus/.github/qualification/test_megaflora_008_witnesses.gd $testRoot
+          & (Join-Path $env:RUNNER_TEMP 'godot47/Godot_v4.7-stable_win64_console.exe') --headless --path $testRoot --script res://test_megaflora_008_witnesses.gd
+          if ($LASTEXITCODE -ne 0) { throw 'Actual Godot witness serialization failed' }
       - name: Stage engine notices and signed release redistributable
         working-directory: source
         shell: pwsh
@@ -151,6 +161,9 @@ jobs:
           python .github/qualification/megaflora_007_package.py extract --archive $archive --output $extract --source $env:SOURCE --sha $env:ARCHIVE_SHA
           if ($LASTEXITCODE -ne 0) {throw 'Fresh extraction verification failed'}
           $e=(Resolve-Path evidence).Path
+          # Exercise the actual shipped compiler-free Windows entry point.
+          & cmd.exe /d /c ('call "'+(Join-Path $extract 'Verify Package.cmd')+'" < NUL') *> (Join-Path $e 'shipped-launcher.log')
+          if ($LASTEXITCODE -ne 0) {throw 'Shipped package verification launcher failed'}
           $science=Join-Path $e 'fixed-time-candidate-w1'
           & (Join-Path $extract 'native-comparison/candidate-recovery.exe') $science 1 $env:SOURCE fixed-time-disturbance *> (Join-Path $e 'native.log')
           $native=$LASTEXITCODE

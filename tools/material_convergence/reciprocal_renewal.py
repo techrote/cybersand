@@ -26,6 +26,9 @@ import time
 ROOT = Path(__file__).resolve().parents[2]
 BRANCH = "integration/material-renaissance-performance-closure-004"
 WORKFLOW = ".github/workflows/material-performance-closure-004.yml"
+MEGAFLORA_BRANCH = "integration/megaflora-definitive-completion-008"
+MEGAFLORA_WORKFLOW = ".github/workflows/megaflora-008-qualification.yml"
+HOSTED_ROUTES = {BRANCH: WORKFLOW, MEGAFLORA_BRANCH: MEGAFLORA_WORKFLOW}
 QUALIFICATION = "MATERIAL-RENAISSANCE-PERFORMANCE-CLOSURE-004-RECIPROCAL-COHERENCE"
 GENERATOR_REFERENCE = "58186571629d0eba0cd9616b14b04b60921c77a5"
 DIRECTORY = "native/experiments/gentek_swarm"
@@ -118,7 +121,12 @@ def git(*arguments):
     return subprocess.check_output(["git", "-C", str(ROOT), *arguments], timeout=120)
 
 
-def source_identity(source, stage=None):
+def build_helpers(workflow):
+    require(workflow in HOSTED_ROUTES.values(), "unregistered source-coherence workflow")
+    return (*BUILD_HELPERS[:-1], workflow)
+
+
+def source_identity(source, stage=None, workflow=WORKFLOW):
     require(SHA.fullmatch(source), "full frozen source required")
     names = git("ls-tree", "-r", "--name-only", source, "--", "native/include", DIRECTORY).decode().splitlines()
     compiled = sorted(name for name in names if name.startswith("native/include/") or
@@ -126,7 +134,7 @@ def source_identity(source, stage=None):
     compiled.append("native/src/generation_spatial.cpp")
     require(MAKEFILE in compiled and len(compiled) > 20, "complete original make/source inventory absent")
     inputs, helpers, content = {}, {}, {}
-    for name in [*compiled, *BUILD_HELPERS]:
+    for name in [*compiled, *build_helpers(workflow)]:
         raw = git("show", source + ":" + name)
         require((ROOT / name).is_file() and (ROOT / name).read_bytes().replace(b"\r\n", b"\n") == raw,
                 "working source differs from frozen input: " + name)
@@ -154,23 +162,25 @@ def source_identity(source, stage=None):
 
 
 def context(source):
+    branch = os.environ.get("GITHUB_REF", "").removeprefix("refs/heads/")
+    workflow = HOSTED_ROUTES.get(branch)
     require(os.environ.get("GITHUB_REPOSITORY") == "techrote/cybersand" and
-            os.environ.get("GITHUB_REF") == "refs/heads/" + BRANCH and
-            os.environ.get("GITHUB_WORKFLOW_REF") == "techrote/cybersand/" + WORKFLOW + "@refs/heads/" + BRANCH and
+            workflow is not None and os.environ.get("GITHUB_REF") == "refs/heads/" + branch and
+            os.environ.get("GITHUB_WORKFLOW_REF") == "techrote/cybersand/" + workflow + "@refs/heads/" + branch and
             os.environ.get("GITHUB_SHA") == source and os.environ.get("GITHUB_EVENT_NAME") in ("push", "workflow_dispatch"),
             "renewal must execute in its own exact-source hosted workflow")
     run, attempt = os.environ.get("GITHUB_RUN_ID", ""), os.environ.get("GITHUB_RUN_ATTEMPT", "")
     require(run.isdecimal() and int(run) > 0 and attempt.isdecimal() and int(attempt) > 0,
             "hosted producer run and attempt required")
     require(git("rev-parse", "HEAD").decode().strip() == source, "hosted checkout differs from frozen source")
-    return {"repository": "techrote/cybersand", "branch": BRANCH, "workflow": WORKFLOW,
+    return {"repository": "techrote/cybersand", "branch": branch, "workflow": workflow,
             "run_id": int(run), "run_attempt": int(attempt), "source_commit": source,
             "job": os.environ.get("GITHUB_JOB"), "host_os": host_platform.system(), "machine": host_platform.machine()}
 
 
 def verify_context(value, source, system):
-    require(value.get("repository") == "techrote/cybersand" and value.get("branch") == BRANCH and
-            value.get("workflow") == WORKFLOW and value.get("source_commit") == source and
+    require(value.get("repository") == "techrote/cybersand" and value.get("branch") in HOSTED_ROUTES and
+            value.get("workflow") == HOSTED_ROUTES[value["branch"]] and value.get("source_commit") == source and
             value.get("host_os") == system and value.get("machine", "").lower() in ("x86_64", "amd64") and
             all(type(value.get(key)) is int and value[key] > 0 for key in ("run_id", "run_attempt")) and
             isinstance(value.get("job"), str) and bool(value["job"]), "hosted source/run/target context differs")
@@ -268,7 +278,7 @@ def build(source, target, compiler, output, toolchain_archive=None):
     output.mkdir(parents=True)
     logs, payload, stage, objects = (output / name for name in ("logs", "payload", "sources", "objects"))
     logs.mkdir(); payload.mkdir()
-    identity = source_identity(source, stage)
+    identity = source_identity(source, stage, build_context["workflow"])
     compiler = Path(shutil.which(str(compiler)) or str(compiler)).absolute()
     require(compiler.is_file(), "explicit target compiler absent")
     toolchain = {"compiler_path": str(compiler), "compiler_binary_sha256": sha(compiler.read_bytes())}
@@ -318,7 +328,7 @@ def build(source, target, compiler, output, toolchain_archive=None):
             report["processes"]["linux-floor"] = process([objdump, "-T", payload / report["cli"]], ROOT, logs / "linux-floor.log", 60)
             require(success(report["processes"]["linux-floor"]), "Linux CLI symbol inspection failed")
             report["linux_floor"] = floor.symbol_versions((logs / "linux-floor.log").read_text())
-        require(identity == source_identity(source) and compiler.read_bytes() and
+        require(identity == source_identity(source, workflow=build_context["workflow"]) and compiler.read_bytes() and
                 sha(compiler.read_bytes()) == toolchain["compiler_binary_sha256"], "source or compiler changed during build")
         report["status"] = "built-not-executed"
     except BaseException as error:
@@ -347,7 +357,7 @@ def verify_build(bundle, source):
     target = report["platform"]
     require(target in ("linux", "windows"), "CLI build target invalid")
     verify_context(report["build_context"], source, "Linux")
-    identity = source_identity(source)
+    identity = source_identity(source, workflow=report["build_context"]["workflow"])
     require(all(report.get(key) == value for key, value in identity.items()), "CLI source definition changed")
     for name, expected in identity["source_inputs_sha256"].items() | identity["build_inputs_sha256"].items():
         require(digest(bundle / "sources" / name) == expected, "retained compiled/controller input changed: " + name)
@@ -442,6 +452,7 @@ def execute(source, bundle, output):
     require(host_platform.machine().lower() in ("x86_64", "amd64") and report["platform"] == target and
             host_platform.system() == {"linux": "Linux", "windows": "Windows"}[target], "actual target-OS execution required")
     require(report["build_context"]["run_id"] == consumer["run_id"] and
+            all(report["build_context"][key] == consumer[key] for key in ("branch", "workflow")) and
             0 < report["build_context"]["run_attempt"] <= consumer["run_attempt"], "consumer belongs to another producer run")
     output.mkdir(parents=True)
     result = {"schema": "cybersand.material-closure-004.reciprocal-execution.v1", "status": "running",
@@ -495,6 +506,7 @@ def verify(source, bundle, execution):
     consumer = result["context"]
     verify_context(consumer, source, {"linux": "Linux", "windows": "Windows"}[target])
     require(consumer["run_id"] == build_report["build_context"]["run_id"]
+            and all(consumer[key] == build_report["build_context"][key] for key in ("branch", "workflow"))
             and 0 < build_report["build_context"]["run_attempt"] <= consumer["run_attempt"], "actual target OS or producer join differs")
     path_type = PureWindowsPath if target == "windows" else PurePosixPath
     actual_bundle, actual_execution = path_type(result["bundle_directory"]), path_type(result["execution_directory"])

@@ -63,6 +63,77 @@ LFS receipt disagreement, pointer preservation, missing objects and corrupt obje
 Windows PowerShell syntax and complete producer/consumer execution remain hosted
 requirements; no local Windows or graphical execution is claimed at this checkpoint.
 
+## Post-reopen continuation apparatus
+
+The separately manifested `megaflora_008_app.gd` inherits the complete frozen 007
+graphical witness. After each ordinary authored Save/reopen it verifies that the
+actual native population is the authored seed start, resumes ordinary Workbench
+Play for at least 128 real native updates within a separately registered 120-second
+watchdog, pauses at an acknowledged native boundary, and captures both complete
+material censuses. At least one botanical species count must change; no monotonic
+growth assumption is imposed. These are reopened seed starts, not mature-world or
+exact live-state continuation claims. The original eight displayed before/after
+pairs, original Play tick populations and original deadlines remain required.
+
+The package manifest gives this additional apparatus its own source commit and
+SHA-256. The compiler-free launcher independently checks that identity, the actual
+tick interval and the per-species census differences. The frozen application and
+native source are unchanged. Local syntax-only parsing completed successfully on
+the installed Godot 4.7.2; its unmaterialised local extensions did not execute.
+This is not target Godot 4.7 runtime qualification and does not replace the required
+fresh hosted graphical consumer.
+
+The final package labels and sibling run-profile directory identify mission 008.
+The shipped Windows command launchers apply their script-execution option only to
+their own child PowerShell process; no persistent machine setting is changed.
+The final consumer additionally executes the shipped `Verify Package.cmd` entry
+point with closed input and retains its actual exit status before running the
+graphical qualification.
+
+## Retained witness serialization defect
+
+Independent inspection of both original 007 graphical archives found that every
+exported landscape row lacks `ordinary_eraser_cut` and `authored_save_reopen`,
+despite successful execution of the pinned 007 assertions. The exact cause is
+`capture()` appending non-scene rows to the shared `witnesses` array: 007 attaches
+its receipt to `witnesses[-1]`, then the base exporter filters out rows without a
+scene identity. The original native generation-qualified authored-reopen receipts
+remain serialized in `authored_transitions`. Missing fields are not invented.
+
+The first 008 baseline reader incorrectly required those absent per-scene fields.
+Keep its eventual original reduction outcome and actual raw execution distinct;
+any corrected review must authenticate the completed consumer artifact before
+crediting source-bound assertions and the eight surviving reopen receipts. It must
+not relabel the failed original workflow or rerun unchanged graphical work merely
+to repair a reader.
+
+The final 008 overlay now binds the actual completed cut receipt to the unique
+scene index before additional census captures occur. Post-reopen evolution also
+uses that stable scene index. Both receipts consequently survive actual JSON
+filtering. A small GDScript regression executes the mixed capture/scene layout,
+JSON round-trip and later census appends; it checks the retained cell geometry,
+Undo, reopen, evolution and refusal of ambiguous/missing/foreign scene receipts.
+All nine checks passed on local Godot 4.7.2. The producer separately runs the same
+serialization regression with the pinned official Windows Godot 4.7 before
+packaging; these unit checks are not native biological or graphical admission.
+
+## First hosted recovery checkpoint
+
+[Run 47621597590](https://github.com/techrote/cybersand/actions/runs/47621597590),
+public apparatus `03932418bc2b9cc29f68c31ff3eb5093136c6ab0`, passed producer job
+`145993688335`, including all eight focused regressions and PowerShell parsing.
+It reused the exact native and scientific input artifacts and sealed a 102,422,646
+byte evaluator ZIP, SHA-256
+`3a2855ca2aad36cc0a80eba09b2849f14e854acbe22946aea82840565d8ca95e`.
+The candidate manifest SHA-256 is
+`54aacff4e6c0960357368da9ebee21832890bb440e15fe6359d73df7d0984cef`.
+The enclosing Actions artifact is `15975578221`, SHA-256
+`4075c8712322219c26770ac8386f8243b9b8e78782ca4e608a7abcfe43026cbe`.
+Its independent consumer was still executing at this checkpoint. This baseline
+package precedes the additional 008 post-reopen witness described above; neither
+its producer success nor the older graphical source results qualifies that new
+apparatus before actual execution.
+
 Run the focused checks with:
 
 ```sh

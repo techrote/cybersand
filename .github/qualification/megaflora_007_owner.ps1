@@ -18,7 +18,7 @@ function Verify-Package {
 }
 Verify-Package
 if ($Mode -eq 'Verify') {Write-Output 'Payload verified; Draft/HOLD';exit 0}
-$runRoot=Join-Path (Split-Path -Parent $package) ('CyberSand-007-runs-'+$ExpectedSource.Substring(0,12))
+$runRoot=Join-Path (Split-Path -Parent $package) ('CyberSand-008-runs-'+$ExpectedSource.Substring(0,12))
 $run=Join-Path $runRoot ([Guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $run -Force | Out-Null
 if ($Mode -in @('Science','Compare')) {
@@ -72,7 +72,7 @@ $results.recipes=$LASTEXITCODE
 # adds live cut/undo and authored save/reopen. The historical 006 hosted
 # deadline failure remains retained evidence; do not execute the whole campaign
 # twice or turn that historical throughput watchdog into a second functional gate.
-$test='007'
+$test=if ($m.graphical_apparatus) {'008'} else {'007'}
 $env:MEGAFLORA_APP_EVIDENCE_DIR=Join-Path $Evidence "frames-$test"
 New-Item -ItemType Directory -Force $env:MEGAFLORA_APP_EVIDENCE_DIR | Out-Null
 & $engine --audio-driver Dummy --rendering-method gl_compatibility --rendering-driver opengl3_angle --max-fps 30 --path $project --script "res://tests/test_living_landscapes_$($test)_app.gd" *> (Join-Path $Evidence "app-$test.log")
@@ -85,6 +85,10 @@ try {
  $observed=Get-Content -LiteralPath (Join-Path $env:MEGAFLORA_APP_EVIDENCE_DIR 'megaflora-app-readback.json') -Raw | ConvertFrom-Json
  if (-not $observed.ok -or -not $observed.native_backend -or $observed.display -eq 'headless' -or $observed.failures.Count -ne 0) {throw 'Actual graphical Workbench did not pass'}
  if ($observed.source_identity.source_sha -cne $ExpectedSource -or $observed.source_identity.native_sha256 -cne $m.native_sha256) {throw 'Graphical source/runtime identity differs'}
+ $retainedTest='godot/tests/test_living_landscapes_007_app.gd'
+ if ($observed.source_identity.living_landscapes_007_app_sha256 -cne $m.files_sha256.PSObject.Properties[$retainedTest].Value) {throw 'Retained cut/Undo/reopen assertion source differs'}
+ if ($m.graphical_apparatus -and $observed.source_identity.living_landscapes_008_app_sha256 -cne $m.graphical_apparatus.sha256) {throw 'Additional graphical apparatus identity differs'}
+ if ($m.graphical_apparatus -and $observed.source_identity.living_landscapes_008_witnesses_sha256 -cne $m.graphical_apparatus.witness_helper_sha256) {throw 'Graphical witness helper identity differs'}
  $rows=@($observed.workbench_frame_observations)
  $scenes=@($observed.landscapes)
  if ($rows.Count -ne 8 -or $scenes.Count -ne 8 -or $observed.frames.Count -ne 8 -or $observed.comparison_frames.Count -ne 8) {throw 'Incomplete eight-landscape graphical population'}
@@ -96,7 +100,23 @@ try {
   if (-not $row.completed_window -or $row.target_semantic_ticks -ne $ticks -or $row.semantic_ticks -lt $ticks -or $row.historical_deadline_seconds -ne $deadline -or $row.elapsed_seconds -gt $deadline -or -not $row.historical_deadline_passed) {throw "Original graphical deadline failed: $($row.scene)"}
  }
  foreach ($scene in $scenes) {
-  if (-not $scene.ordinary_workbench -or -not $scene.authored_save_reopen -or -not $scene.ordinary_eraser_cut.undo_restored_material -or $scene.ordinary_eraser_cut.after_material -ne 0) {throw 'Incomplete cut/Undo/authored-reopen witness'}
+  if (-not $scene.ordinary_workbench) {throw 'Landscape did not execute in ordinary Workbench'}
+  $reopens=@($observed.authored_transitions | Where-Object {$_.scene -ceq ($scene.scene+'-authored-reopen')})
+  if ($reopens.Count -ne 1 -or -not $reopens[0].request_applied -or $reopens[0].request_serial -le 0 -or $reopens[0].request_serial -ne $reopens[0].applied_request_serial -or $reopens[0].world_generation -le $scene.world_generation -or $reopens[0].native_tick -ne 0) {throw 'Missing exact native authored-reopen receipt'}
+  if ($m.graphical_apparatus) {
+   if (-not $scene.authored_save_reopen -or -not $scene.ordinary_eraser_cut.undo_restored_material -or $scene.ordinary_eraser_cut.after_material -ne 0) {throw 'Incomplete serialized cut/Undo/authored-reopen witness'}
+   $reopen=$scene.post_reopen_evolution
+   $evolved=$false
+   for ($material=167;$material -le 197;$material++) {
+    if ($reopen.counts_before.counts[$material] -ne $reopen.counts_after.counts[$material]) {$evolved=$true}
+   }
+   if ($reopen.native_backend -cne 'CyberNativeCellWorld' -or $reopen.world_generation -ne $reopens[0].world_generation -or $reopen.requested_ticks -ne $m.graphical_apparatus.post_reopen_ticks -or ($reopen.last_tick-$reopen.first_tick) -lt $m.graphical_apparatus.post_reopen_ticks -or $reopen.elapsed_seconds -gt $m.graphical_apparatus.post_reopen_watchdog_seconds -or $reopen.counts_before.megaflora_cells -gt $scene.seed_edits -or -not $evolved -or -not $reopen.biological_population_changed -or $reopen.exact_live_state_continuation_claimed) {throw 'Incomplete native biological evolution after authored reopen'}
+  }
+ }
+ if (-not $m.graphical_apparatus) {
+  # Retained007 executes cut/Undo assertions and records all eight native
+  # reopens, but writes cut metadata on non-scene capture rows omitted from JSON.
+  $results.cut_receipt_scope='007 source-bound assertions passed; per-scene cut metadata not serialized'
  }
  $results.original_deadlines=0
 } catch {

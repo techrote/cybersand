@@ -165,3 +165,31 @@ all shards and require each group, full semantic work parity and the unchanged
 600-second candidate feasibility bound. The separate 008 registration, native
 contract and summary use the `cybersand.megaflora-008` namespace. Historical
 FAIL and the need for an explicit prospective admission disposition remain.
+## 008 delayed predecessor cost supplement
+
+`predecessor_recovery_008.py` compares the actual original `19f98ffbfe9d7c3d4678943a64269ac4a0f7d31d`
+predecessor with an immutable candidate. This is a separately registered delayed
+fixed-time experiment, **not scientific protocol B**. The historical candidate
+refusal at tick 8192 remains FAIL. The existing complete 49,152-update delayed
+experiment remains intact, with the cut before tick 32,768 and the original
+600-native-second deadline for both roles. The reducer additionally reports
+exactly 8,193 post-damage updates, ticks 32,768 through 40,960 inclusive.
+
+For workers 1 and 4, the timing arm uses each source's unchanged original scale
+loop in ABBA order. A separate observation arm must reproduce that source's
+entire semantic work ledger, census and final state. It verifies all 2,097,152
+stored tuples after each of the preceding 256 zero-work updates and retains
+literal identical quiet-start/pre-cut snapshots. No fixed timestamp is accepted
+as proof of maturity. Observer-bearing durations are excluded from the reported
+cost comparison. The seed recipe and cut rectangle are identical across roles;
+the predecessor and candidate have different biological laws and tissue counts,
+which remain visible. Cross-lineage state equality and a pure optimisation gain
+are not claimed. This advisory comparison creates no replacement performance
+threshold and does not automatically adjudicate a historical requirement.
+
+```sh
+python3 tools/megaflora_performance/predecessor_recovery_008.py \
+  --candidate-ref SOURCE --apparatus-ref APPARATUS --workers 1 4 --output EVIDENCE
+python3 tools/megaflora_performance/predecessor_recovery_008_review.py \
+  --report EVIDENCE/report.json --apparatus-ref APPARATUS --output REVIEW.json
+```
