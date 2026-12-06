@@ -433,7 +433,8 @@ def inspect(path, repository, apparatus_ref):
                 "original refusal evidence missing or changed")
         require(process["command"][2:] == ["--case", maturity_witness.CASE, "--workers", str(workers), "--seconds", "600",
                 "--source-label", sources[role]["commit"], "--no-captures"], "historical executable arguments changed")
-        require(compare.digest(directory / "seed-recipe.rects") == protocol.RECIPE_SHA256, "historical recipe changed")
+        recipe = protocol.recipe_identity(directory / "seed-recipe.rects")
+        require(run["recipe_identity"] == recipe and run["recipe_sha256"] == recipe["raw_sha256"], "historical recipe custody changed")
         originals[role, workers] = rows
     expected_runs = [(mode, role, workers) for mode in protocol.PROTOCOLS for role, workers in expected_originals]
     require([(r["protocol"], r["role"], r["workers"]) for r in report["runs"]] == expected_runs, "supplementary process population differs")
@@ -447,7 +448,7 @@ def inspect(path, repository, apparatus_ref):
                 and process["command"][0] == linked_output(report["builds"][role]), "native process custody differs")
         require(run["result"]["source_label"] == sources[role]["commit"] and run["result"]["protocol"] == mode
                 and run["result"]["configured_workers"] == workers, "native result identity differs")
-        require(compare.digest(base / run["directory"] / "seed-recipe.rects") == protocol.RECIPE_SHA256, "supplementary recipe changed")
+        require(protocol.recipe_identity(base / run["directory"] / "seed-recipe.rects") == run["recipe_identity"], "supplementary recipe custody changed")
         runs[mode, role, workers] = inspect_run(base, run, originals[role, workers])
     comparisons = []
     for mode in protocol.PROTOCOLS:

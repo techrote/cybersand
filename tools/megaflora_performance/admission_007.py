@@ -35,6 +35,21 @@ def require(condition, message):
         raise ValueError("recovery protocols: " + message)
 
 
+# The historical executable uses a text-mode stream. Preserve its original raw
+# bytes, but authenticate the two exact platform serialisations of the recipe.
+RECIPE_CRLF_SHA256 = "c41d7f55c2335560f8857256840ef43da60e51f7083f1dc5e3d1c3d4be29770b"
+
+
+def recipe_identity(path):
+    raw = path.read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
+    canonical = hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest()
+    require(digest in (RECIPE_SHA256, RECIPE_CRLF_SHA256) and canonical == RECIPE_SHA256,
+            "historical recipe differs beyond exact platform newline serialization")
+    return {"raw_sha256": digest, "canonical_sha256": canonical, "bytes": len(raw),
+            "encoding": "CRLF" if digest == RECIPE_CRLF_SHA256 else "LF"}
+
+
 def registration(workers):
     return {
         "schema": "cybersand.megaflora-007.recovery-registration.v1",
@@ -53,6 +68,7 @@ def registration(workers):
         "maturity_cut_watchdog_tick": 16384,
         "maturity_state_witness": "Literal stored tuples must agree across every qualifying update and at pre-cut",
         "cut_rectangle": [256, 789, 1536, 3], "recipe_sha256": RECIPE_SHA256,
+        "accepted_raw_recipe_sha256": [RECIPE_SHA256, RECIPE_CRLF_SHA256],
         "workers": workers, "original_requirement_changed": False,
         "owner_adjudication_required": False, "organism_lineage_claimed": False,
         "timing_is_primary_performance_evidence": False,
@@ -155,7 +171,10 @@ def main():
         originals, manifest = maturity_witness.run_original(output / "original-portable", output, candidate, args.workers)
         report.update(original_observations=originals,
                       original_bundle_manifest_sha256=compare.digest(output / "original-portable/manifest.json"))
-        require(all(row["recipe_sha256"] == RECIPE_SHA256 for row in originals), "historical recipe changed")
+        for row in originals:
+            recipe = output / "original" / f"{row['role']}-w{row['workers']}" / maturity_witness.CASE / "seed-recipe.rects"
+            row["recipe_identity"] = recipe_identity(recipe)
+            require(row["recipe_sha256"] == row["recipe_identity"]["raw_sha256"], "historical raw recipe custody changed")
         for mode in PROTOCOLS:
             for workers in args.workers:
                 order = ("control", "candidate") if workers == 1 else ("candidate", "control")
@@ -171,6 +190,7 @@ def main():
                     compare.write(output / "report.json", report)
                     require(process["returncode"] == 0, "supplementary native execution failed; original retained")
                     run["result"] = json.loads((destination / "recovery.json").read_text())
+                    run["recipe_identity"] = recipe_identity(destination / "seed-recipe.rects")
                     compare.seal(destination)
                     timing.seal(destination)
                     compare.write(output / "report.json", report)
