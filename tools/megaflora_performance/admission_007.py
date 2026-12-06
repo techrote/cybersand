@@ -75,7 +75,7 @@ def retain_controller(output, candidate, apparatus_ref, paths):
     return result
 
 
-def build_pair(output, candidate, compiler, apparatus=APPARATUS, binary_name="recovery-admission-007", link_original=True):
+def build_pair(output, candidate, compiler, apparatus=APPARATUS, binary_name="recovery-admission-007", link_original=True, static_runtime=False):
     sources = compare.stage_sources(output, CONTROL, compare.ROOT, compare.ROOT / apparatus,
                                     candidate_ref=candidate, apparatus_path=apparatus)
     original = (compare.ROOT / ORIGINAL).read_bytes()
@@ -88,7 +88,7 @@ def build_pair(output, candidate, compiler, apparatus=APPARATUS, binary_name="re
         stage = output / "sources" / role
         (stage / ORIGINAL).write_bytes(original)
         binary, build = compare.build(output, role, compiler, False, [], sources[role],
-                                      apparatus=apparatus, binary_name=binary_name)
+                                      apparatus=apparatus, binary_name=binary_name, static_runtime=static_runtime)
         build["additional_apparatus_inputs"] = {ORIGINAL.as_posix(): original_sha}
         binaries[role], builds[role] = binary, build
         require(compare.digest(stage / ORIGINAL) == original_sha, "historical apparatus changed during compilation")
@@ -124,6 +124,7 @@ def main():
     parser.add_argument("--compiler", default="g++")
     parser.add_argument("--workers", type=int, nargs="+", choices=(1, 4), default=[1, 4])
     parser.add_argument("--build-only", action="store_true")
+    parser.add_argument("--static-runtime", action="store_true")
     args = parser.parse_args()
     output = args.output.resolve()
     require(not output.exists(), "output must be new")
@@ -145,7 +146,7 @@ def main():
               "physical_owner_acceptance": False, "runs": []}
     compare.write(output / "report.json", report)
     try:
-        binaries, builds, sources, dependencies = build_pair(output, candidate, compiler)
+        binaries, builds, sources, dependencies = build_pair(output, candidate, compiler, static_runtime=args.static_runtime)
         report.update(builds=builds, source_inputs=sources, additional_apparatus_inputs=dependencies)
         compare.write(output / "report.json", report)
         if args.build_only:
