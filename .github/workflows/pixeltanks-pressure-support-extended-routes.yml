@@ -1,0 +1,97 @@
+name: PixelTanks pressure-support extended route diagnostic
+# Long-route observation only. Exact-qualified V3 native runtime; refuses native/GDExtension drift.
+on:
+  push:
+    branches: [renaissance/pixeltanks-mechanical-002]
+    paths:
+      - 'godot/tests/pixeltanks/test_pressure_support_extended_routes.gd'
+      - '.github/workflows/pixeltanks-pressure-support-extended-routes.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: pixeltanks-pressure-support-extended-routes-\${{ github.ref }}
+  cancel-in-progress: true
+env:
+  QUALIFIED_V3_SHA: 22f790a1d97a1c75483f98f4c6c55e9b257135cb
+  GODOT_SHA256: 0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c
+jobs:
+  route:
+    name: Extended \${{ matrix.route }}
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        route: [mountain_excavation, cargo_route]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: \${{ github.sha }}
+          fetch-depth: 0
+      - name: Refuse diagnostic if native/GDExtension inputs differ from exact-qualified V3
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --exit-code "$QUALIFIED_V3_SHA" "$GITHUB_SHA" -- native godot/native_extension
+      - name: Materialize pinned Rapier runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          git lfs pull --include='godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so' --exclude=''
+          file godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so
+          test "$(stat -c %s godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so)" -gt 100000000
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: pixeltanks-distributed-berm-linux-runtime-22f790a1d97a1c75483f98f4c6c55e9b257135cb
+          run-id: 47593953856
+          github-token: \${{ github.token }}
+          path: \${{ runner.temp }}/v3-runtime
+      - name: Install exact V3 native bytes and pinned Godot 4.7
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,shutil
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])/"v3-runtime"
+          manifest=json.loads((root/"actor-candidate.json").read_text())
+          assert manifest["source_commit"]=="22f790a1d97a1c75483f98f4c6c55e9b257135cb"
+          binary=root/"libcybersand_native.linux.x86_64.so"
+          data=binary.read_bytes()
+          assert data.startswith(b"\x7fELF")
+          assert hashlib.sha256(data).hexdigest()==manifest["sha256"]
+          dst=pathlib.Path("godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so")
+          dst.parent.mkdir(parents=True,exist_ok=True)
+          shutil.copyfile(binary,dst)
+          print("EXTENDED_ROUTE_NATIVE",manifest["source_commit"],manifest["sha256"],len(data))
+          PY
+          mkdir -p "$RUNNER_TEMP/godot"
+          curl -fL --retry 3 -o "$RUNNER_TEMP/godot.zip" 'https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip'
+          echo "$GODOT_SHA256  $RUNNER_TEMP/godot.zip" | sha256sum --check --strict
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
+          chmod +x "$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64"
+      - name: Execute selected-profile extended route
+        shell: bash
+        env:
+          CYBERSAND_EXTENDED_ROUTE: \${{ matrix.route }}
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          export MECHANOGENESIS_SOURCE_SHA="diagnostic-current-gd-$GITHUB_SHA-v3-native-$QUALIFIED_V3_SHA"
+          export GODOT_SILENCE_ROOT_WARNING=1
+          python3 tools/pixeltanks/resource_telemetry.py before-extended-route > evidence/resources-before.json
+          timeout 2400 "$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64" --headless --path godot --script res://tests/pixeltanks/test_pressure_support_extended_routes.gd > evidence/extended-route.log 2>&1
+          grep -E '^PRESSURE_SUPPORT_EXTENDED_ROUTE(_CASE)? ' evidence/extended-route.log
+          if grep -E 'SCRIPT ERROR:|^ERROR:' evidence/extended-route.log; then exit 1; fi
+          python3 tools/pixeltanks/resource_telemetry.py after-extended-route > evidence/resources-after.json
+      - name: Retain route evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pixeltanks-pressure-support-extended-\${{ matrix.route }}-\${{ github.sha }}
+          path: evidence/
+          if-no-files-found: warn
+          retention-days: 30
