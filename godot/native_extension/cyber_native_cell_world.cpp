@@ -117,6 +117,8 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("mechanical_segment_prepare", "request"), &CyberNativeCellWorld::mechanical_segment_prepare);
     ClassDB::bind_method(D_METHOD("mechanical_segment_commit", "identity", "poses", "workbench_sample"),
         &CyberNativeCellWorld::mechanical_segment_commit, DEFVAL(Dictionary()));
+    ClassDB::bind_method(D_METHOD("mechanical_segment_constrain", "identity", "poses"),
+        &CyberNativeCellWorld::mechanical_segment_constrain);
     ClassDB::bind_method(D_METHOD("mechanical_interval_complete", "request"), &CyberNativeCellWorld::mechanical_interval_complete);
     ClassDB::bind_method(D_METHOD("mechanical_interval_cancel", "request"), &CyberNativeCellWorld::mechanical_interval_cancel);
     ClassDB::bind_method(D_METHOD("mechanical_interval_status", "include_readback"), &CyberNativeCellWorld::mechanical_interval_status, DEFVAL(true));
@@ -177,6 +179,8 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("simulation_tick"),
                          &CyberNativeCellWorld::simulation_tick);
     ClassDB::bind_method(D_METHOD("object_shard_attach", "bounds"), &CyberNativeCellWorld::object_shard_attach);
+    ClassDB::bind_method(D_METHOD("object_shard_attach_original_fixture", "bounds", "origin", "cells", "material",
+        "angle", "vx", "vy", "omega"), &CyberNativeCellWorld::object_shard_attach_original_fixture);
     ClassDB::bind_method(D_METHOD("object_shard_status"), &CyberNativeCellWorld::object_shard_status);
     ClassDB::bind_method(D_METHOD("object_shard_snapshot", "include_world", "full_evidence"), &CyberNativeCellWorld::object_shard_snapshot, DEFVAL(true), DEFVAL(true));
     ClassDB::bind_method(D_METHOD("object_shard_workbench_action", "request"), &CyberNativeCellWorld::object_shard_workbench_action);
@@ -587,6 +591,33 @@ bool CyberNativeCellWorld::object_shard_retire() {
 }
 
 Dictionary CyberNativeCellWorld::object_shard_attach(Rect2i bounds) {
+    return object_shard_attach_impl(bounds,std::nullopt);
+}
+
+Dictionary CyberNativeCellWorld::object_shard_attach_original_fixture(Rect2i bounds, Vector2i origin,
+        const Array& cells, std::int64_t material, double angle, double vx, double vy, double omega) {
+    Dictionary refused;refused["ok"]=false;refused["outcome"]="OriginalFixtureAttachmentRefused";
+    if (!diagnostic_fixture_ || !world_ || world_->completed_tick_index()!=0 ||
+        !Thread::is_main_thread() || bounds!=Rect2i(0,0,192,128) || extent_!=Vector2i(192,128) ||
+        origin!=Vector2i(64,32) || cells.is_empty() || cells.size()>64 ||
+        (material!=7 && material!=43 && material!=62))
+        return refused;
+    cybersand::object_shard::OriginalInitialFixture fixture;
+    fixture.origin_x=origin.x; fixture.origin_y=origin.y;
+    fixture.material=static_cast<cybersand::Material>(material);
+    fixture.angle=angle;fixture.vx=vx;fixture.vy=vy;fixture.omega=omega;
+    fixture.indices.reserve(static_cast<std::size_t>(cells.size()));
+    for (std::int64_t i=0;i<cells.size();++i) {
+        if (cells[i].get_type()!=Variant::VECTOR2I) return refused;
+        const Vector2i point=cells[i];
+        if (point.x<0 || point.x>=64 || point.y<0 || point.y>=64) return refused;
+        fixture.indices.push_back(static_cast<std::uint32_t>((origin.y+point.y)*192+origin.x+point.x));
+    }
+    return object_shard_attach_impl(bounds,std::move(fixture));
+}
+
+Dictionary CyberNativeCellWorld::object_shard_attach_impl(Rect2i bounds,
+        std::optional<cybersand::object_shard::OriginalInitialFixture> original) {
     Dictionary refused;
     refused["ok"] = false;
     refused["outcome"] = "SameWorldAttachmentRefused";
@@ -602,7 +633,7 @@ Dictionary CyberNativeCellWorld::object_shard_attach(Rect2i bounds) {
         static_cast<std::int64_t>(bounds.size.x) * bounds.size.y > 1048576 ||
         bounds.position.x < 0 || bounds.position.y < 0 ||
         bounds.get_end().x > extent_.x || bounds.get_end().y > extent_.y ||
-        world_->completed_tick_index() == 0)
+        (world_->completed_tick_index() == 0 && !original))
         return refused;
     try {
         for (const auto& body:current_bodies_)
@@ -621,6 +652,7 @@ Dictionary CyberNativeCellWorld::object_shard_attach(Rect2i bounds) {
         config.limits.max_area=16384;
         config.limits.max_total_area=static_cast<std::uint32_t>(std::min<std::size_t>(65536,config.world_bounds.area()));
         config.limits.max_shapes=512;
+        config.original_initial=std::move(original);
         shard_gcr_mask_.assign(static_cast<std::size_t>(extent_.x)*extent_.y,0);
         shard_gcr_cells_.reserve(shard_gcr_mask_.size());
         Ref<CyberObjectShardLab> pending = Ref<CyberObjectShardLab>(memnew(CyberObjectShardLab));

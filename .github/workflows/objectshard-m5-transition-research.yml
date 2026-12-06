@@ -1,9 +1,10 @@
 name: ObjectShard M5 transition research controls
 on:
   push:
-    branches: [research/objectshard-m5-representation-transitions-lab-001, research/objectshard-m5-transition-integration-002]
+    branches: [research/objectshard-m5-representation-transitions-lab-001, research/objectshard-m5-transition-integration-002, preflight/objectshard-original-scientific-population-002]
     paths:
       - 'tools/objectshard_m5/representation_transitions/**'
+      - 'tools/objectshard_m5/native_debris/**'
       - 'native/include/cybersand/object_shard*.hpp'
       - 'native/src/object_shard*.cpp'
       - 'native/tests/test_object_shard_coordinator.cpp'
@@ -93,6 +94,25 @@ jobs:
           fi
           make -j2 "$target"
           ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1 UBSAN_OPTIONS=halt_on_error=1 "./$target"
+  linux-corrected-native-debris:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Corrected native debris ballistic, worker and segment controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD HEAD^{tree}
+          g++-13 -std=c++20 -O2 -Wall -Wextra -Wpedantic -I native/include \
+            tools/objectshard_m5/native_debris/world_renaissance_probe.cpp \
+            native/src/world.cpp native/src/material_rules.cpp native/src/scheduler_geometry.cpp \
+            native/src/settled_world_discovery.cpp native/src/object_shard.cpp native/src/object_shard_coordinator.cpp \
+            -o /tmp/m5-native-renaissance
+          /tmp/m5-native-renaissance
+
   windows-msvc:
     runs-on: windows-2022
     timeout-minutes: 15

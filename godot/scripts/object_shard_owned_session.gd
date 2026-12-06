@@ -231,6 +231,92 @@ func run_material_interval(segment_count: int = 4, commands: Array[Dictionary] =
 	return completed
 
 
+func _recover_native_motion_constraint(receipt: Dictionary, payload: Dictionary, observation: Dictionary) -> Dictionary:
+	var native_result: Dictionary = receipt.get("native_result", {})
+	var diagnostic: Dictionary = native_result.get("motion_diagnostic", {})
+	if (not diagnostic.get("recoverable", false)
+			or diagnostic.get("stage", "") != "protected_motion_claim"
+			or diagnostic.get("predicate", "") != "live_native_motion_claim"):
+		return {}
+	var before: Dictionary = diagnostic.get("before", {})
+	var owner_id: int = int(before.get("id", 0))
+	if owner_id <= 0 or not _material_bodies.has(owner_id) or not _logical_slots.has(owner_id):
+		return {"accepted": false, "reason": "constraint_owner"}
+	var record: Dictionary = _material_bodies[owner_id]
+	if not record.get("active", false) or not is_instance_valid(record.node):
+		return {"accepted": false, "reason": "constraint_body"}
+	var slot: int = int(_logical_slots[owner_id])
+	if slot < 0 or slot >= _body_rids.size():
+		return {"accepted": false, "reason": "constraint_slot"}
+	var rid: RID = _body_rids[slot]
+	if record.node.get_rid() != rid:
+		return {"accepted": false, "reason": "constraint_rid"}
+	var target := Transform2D(float(before.get("rotation", 0.0)),
+		Vector2(float(before.get("x", 0.0)), float(before.get("y", 0.0))))
+	# This is a contact constraint on the selected backend, not a native-only
+	# pose rewrite: correct the actual RID, zero rebound velocity, then read the
+	# selected backend state back before asking native custody to continue.
+	PhysicsServer2D.body_set_state(rid, PhysicsServer2D.BODY_STATE_TRANSFORM, target)
+	PhysicsServer2D.body_set_state(rid, PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY, Vector2.ZERO)
+	PhysicsServer2D.body_set_state(rid, PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY, 0.0)
+	PhysicsServer2D.body_set_state(rid, PhysicsServer2D.BODY_STATE_SLEEPING, false)
+	var actual_pose: Transform2D = PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_TRANSFORM)
+	var actual_linear: Vector2 = PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
+	var actual_angular: float = float(PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY))
+	var actual_sleeping: bool = bool(PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_SLEEPING))
+	if ((actual_pose.origin - target.origin).length() > 1.0e-5
+			or absf(wrapf(actual_pose.get_rotation() - target.get_rotation(), -PI, PI)) > 1.0e-5
+			or not actual_linear.is_equal_approx(Vector2.ZERO)
+			or not is_zero_approx(actual_angular) or actual_sleeping):
+		return {"accepted": false, "reason": "constraint_selected_backend_readback"}
+	var poses: Array = payload.get("poses", []).duplicate(true)
+	if poses.is_empty():
+		return {"accepted": false, "reason": "constraint_roster"}
+	_material_pose_serial += 1
+	var found: bool = false
+	for pose: Dictionary in poses:
+		pose["pose_serial"] = _material_pose_serial
+		if int(pose.get("id", 0)) == owner_id:
+			pose["x"] = actual_pose.origin.x
+			pose["y"] = actual_pose.origin.y
+			pose["rotation"] = float(before.rotation)
+			pose["vx"] = actual_linear.x
+			pose["vy"] = actual_linear.y
+			pose["angular_velocity"] = actual_angular
+			pose["sleeping"] = actual_sleeping
+			found = true
+	if not found:
+		return {"accepted": false, "reason": "constraint_roster_owner"}
+	# Keep the selected-session completed snapshot and unwrapped-angle tracker
+	# aligned with the actual corrective readback before any later segment.
+	_transforms[slot] = actual_pose
+	_linear_velocities[slot] = actual_linear
+	_angular_velocities[slot] = actual_angular
+	_sleeping[slot] = actual_sleeping
+	record.rotation = float(before.rotation)
+	record.wrapped_rotation = actual_pose.get_rotation()
+	_material_bodies[owner_id] = record
+	var corrected: Dictionary = observation.duplicate(true)
+	var states: PackedFloat64Array = corrected.get("states", PackedFloat64Array()).duplicate()
+	if states.size() != corrected.get("body_ids", PackedInt64Array()).size() * 10:
+		return {"accepted": false, "reason": "constraint_observation"}
+	var offset: int = slot * 10
+	states[offset] = actual_pose.origin.x
+	states[offset + 1] = actual_pose.origin.y
+	states[offset + 2] = actual_pose.get_rotation()
+	states[offset + 3] = actual_linear.x
+	states[offset + 4] = actual_linear.y
+	states[offset + 5] = actual_angular
+	states[offset + 9] = 1.0 if actual_sleeping else 0.0
+	corrected["states"] = states
+	_publication["states"] = states.duplicate()
+	var constrained: Dictionary = _native_world.call("mechanical_segment_constrain",
+		receipt.get("identity", {}), poses)
+	return {"accepted": bool(constrained.get("accepted", false)),
+		"reason": str(constrained.get("reason", "constraint_refused")),
+		"native_receipt": constrained, "observation": corrected}
+
+
 func _native_segment_payload(observation: Dictionary) -> Dictionary:
 	var poses: Array = []
 	if (int(observation.get("generation",0)) != _generation

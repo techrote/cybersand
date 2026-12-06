@@ -25,6 +25,31 @@ Outcome Registry::credit_microfragment(const MicrofragmentInstallation& installa
     return Outcome::Accepted;
 }
 
+Outcome Registry::credit_original_compact(const MicrofragmentInstallation& installation) noexcept {
+    auto& hold=fragment_hold_;
+    if (hold.stage!=FragmentHoldStage::Reserved || hold.reservation!=installation.reservation ||
+        hold.reservation.destination!=FragmentDestination::Microfragment ||
+        hold.reservation.captured_tick!=0 || installation.observation.completed_tick!=0 ||
+        installation.observation.physics_step!=0 || hold.committed_atoms || hold.world_credited_atoms)
+        return Outcome::Stale;
+    const auto valid=validate_fragment_capture(hold.capture,0);
+    if (valid!=Outcome::Accepted) return valid;
+    auto* source=find(hold.capture.source);
+    if (!source || source->counts_.total()!=hold.capture.atoms.size() ||
+        source->counts_.structural!=hold.capture.atoms.size()) return Outcome::Invalid;
+    // The installed resource and native occupancy have already been validated.
+    // All remaining operations are noexcept. The detached whole-source
+    // retirement and compact credit share this exclusive owner frontier.
+    hold.committed_atoms=static_cast<std::uint32_t>(hold.capture.atoms.size());
+    hold.stage=FragmentHoldStage::Complete;
+    const auto credited=credit_microfragment(installation);
+    if (credited!=Outcome::Accepted) {
+        hold.stage=FragmentHoldStage::Reserved;hold.committed_atoms=0;return credited;
+    }
+    source->clear_inventory();source->phase_=Phase::Retired;
+    return Outcome::Accepted;
+}
+
 Outcome Coordinator::microfragment_domain() const {
     if (!attached_ || !world_) return Outcome::Unsupported;
     if (world_->has_failed() || world_->is_tick_in_progress() ||
@@ -377,16 +402,50 @@ Result Coordinator::accept_motion_with_micro(std::span<const PoseSample> poses,
         const auto& observation=*ordered[slot];const auto& before=micro.observation;
         if (!microfragment_detail::finite(observation))
             return retain_failure("nonfinite actual compact observation; complete inventory retained");
-        const auto translation=std::hypot(observation.x-before.x,observation.y-before.y);
-        const auto rotation=std::abs(std::remainder(observation.rotation-before.rotation,6.283185307179586));
-        double radius=0.;
-        for (const auto& atom:micro.capture.atoms)
-            radius=std::max(radius,std::hypot(
-                static_cast<double>(atom.local_index%micro.capture.bounds.width)+.5,
-                static_cast<double>(atom.local_index/micro.capture.bounds.width)+.5)+.7071067811865476);
-        if (translation>config_.max_translation_per_step || rotation>.25 ||
-            translation+radius*rotation>config_.max_translation_per_step)
-            return retain_failure("actual compact motion outside admitted envelope; time is not rolled back");
+        // Compact and full coherent bodies share one physical motion envelope.
+        // Measure translation at the authenticated material COM and derive the
+        // same occupied/contact-ring radius used by contact::motion_domain().
+        // The previous storage-origin + radius*rotation <= max_translation
+        // predicate was both representation-specific and too strict: legitimate
+        // collision response could consume a Rapier segment and then be refused.
+        const auto compact_domain=[&]() noexcept {
+            contact::MotionDomain domain{};
+            const auto& capture=micro.capture;
+            const auto& bounds=capture.bounds;
+            const auto& mass=capture.mass;
+            if (!bounds.width || !bounds.height || capture.atoms.empty() ||
+                !std::isfinite(mass.mass) || mass.mass<=0 ||
+                !std::isfinite(mass.com_x) || !std::isfinite(mass.com_y) ||
+                mass.com_x<0 || mass.com_y<0 ||
+                mass.com_x>bounds.width || mass.com_y>bounds.height) return domain;
+            std::size_t min_x=bounds.width,min_y=bounds.height,max_x=0,max_y=0;
+            for (const auto& atom:capture.atoms) {
+                if (atom.local_index>=bounds.area()) return contact::MotionDomain{};
+                const auto x=static_cast<std::size_t>(atom.local_index%bounds.width);
+                const auto y=static_cast<std::size_t>(atom.local_index/bounds.width);
+                min_x=std::min(min_x,x);min_y=std::min(min_y,y);
+                max_x=std::max(max_x,x);max_y=std::max(max_y,y);
+            }
+            const auto low_x=static_cast<double>(min_x ? min_x-1 : 0);
+            const auto low_y=static_cast<double>(min_y ? min_y-1 : 0);
+            const auto high_x=static_cast<double>(std::min<std::size_t>(bounds.width,max_x+2));
+            const auto high_y=static_cast<double>(std::min<std::size_t>(bounds.height,max_y+2));
+            const auto dx=std::max(std::abs(low_x-mass.com_x),std::abs(high_x-mass.com_x));
+            const auto dy=std::max(std::abs(low_y-mass.com_y),std::abs(high_y-mass.com_y));
+            const auto radius=contact::magnitude(dx,dy);
+            const auto rotation_radius=contact::magnitude(high_x-low_x,high_y-low_y);
+            domain={{mass.com_x,mass.com_y},radius,rotation_radius,
+                std::isfinite(radius) && radius>0 && std::isfinite(rotation_radius) && rotation_radius>0};
+            return domain;
+        }();
+        const auto compact_envelope=contact::motion_envelope(compact_domain,
+            config_.max_translation_per_step,config_.max_rotation_per_step);
+        const auto compact_sweep=contact::plan_sweep(
+            {before.x,before.y,before.rotation},
+            {observation.x,observation.y,observation.rotation},
+            compact_domain,compact_envelope);
+        if (compact_sweep.outcome!=Outcome::Accepted)
+            return retain_failure("actual compact motion outside shared coherent-body envelope; time is not rolled back");
         if (build_microfragment_mask(micro.capture,observation,slot)!=Outcome::Accepted)
             return retain_failure("actual compact occupied projection refused; complete inventory retained");
     }

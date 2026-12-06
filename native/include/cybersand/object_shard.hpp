@@ -360,6 +360,12 @@ public:
 
 private:
     friend class Coordinator;
+    // Only explicit scientific creation before World debit or reservation.
+    [[nodiscard]] Outcome seed_original_structural(Handle handle, std::size_t index, Payload value) noexcept;
+    // Bounded whole-component capture/credit, only invoked by the explicit
+    // original tick-zero Coordinator transaction.
+    [[nodiscard]] Outcome capture_original_whole(Handle handle, FragmentCapture& result);
+    [[nodiscard]] Outcome credit_original_compact(const MicrofragmentInstallation& installation) noexcept;
     // Only the exclusive Coordinator and the legacy rigid wrapper may stage
     // their own fresh capture. External copies confer no transfer authority.
     [[nodiscard]] Outcome stage_fragment(const FragmentCapture& capture,

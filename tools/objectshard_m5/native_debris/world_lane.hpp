@@ -19,6 +19,10 @@ enum class PeerSupport { provisional, immediate_deposit_control };
 // A side or ceiling contact is not evidence of native rest. Preserve the
 // historical retire-on-contact approximation as a separately named control.
 enum class RestSupport { completed_hard_below, immediate_contact_control };
+// Historical q9 remains the production/control default. The scientific
+// original-60 candidate uses an exact rational 64/15 q256 increment per 60 Hz
+// interval, carried by a bounded residual instead of systematic truncation.
+enum class GravityLaw { historical_q9, original_60_residual };
 inline int floor_q(int q) noexcept { return q >= 0 ? q/Q : -((-q+Q-1)/Q); }
 inline Pos floor_cell(Pos p) noexcept { return {floor_q(p.x),floor_q(p.y)}; }
 // Strict positive overlap: boundary-only tangency is not penetration.
@@ -66,6 +70,11 @@ struct Stats {
     std::uint64_t witnessed_refreshes{},preserved_claims{},managed_edit_boundaries{};
     std::uint64_t unsupported_contacts{},qualified_support_contacts{},withdrawn_support_contacts{};
 };
+struct MotionClaim {
+    std::uint64_t serial{};
+    Pos position{};
+    Cell cell{};
+};
 struct Observation {
     std::uint64_t world{},session{},lane_generation{},completed_tick{};
     std::vector<Piece> motion; // value-only; never material credit
@@ -85,6 +94,8 @@ class Lane {
     Contact contact_;
     PeerSupport peer_support_;
     RestSupport rest_support_;
+    GravityLaw gravity_law_;
+    std::uint8_t gravity_residual_{};
     std::uint64_t tick_,revision_,serial_{};
     std::vector<Piece> live_,published_;
     using Witness=cybersand::World::StoredMutationWitness;
@@ -214,9 +225,11 @@ class Lane {
 public:
     Lane(cybersand::World& w,std::uint64_t session,int width,int height,std::size_t cap,Contact contact,
             PeerSupport peer_support=PeerSupport::provisional,
-            RestSupport rest_support=RestSupport::completed_hard_below):
+            RestSupport rest_support=RestSupport::completed_hard_below,
+            GravityLaw gravity_law=GravityLaw::historical_q9):
         w_(w),world_(w.material_audition_world_id()),session_(session),generation_(next_generation()),width_(width),height_(height),
-        cap_(cap),contact_(contact),peer_support_(peer_support),rest_support_(rest_support),tick_(w.completed_tick_index()),revision_(w.hard_surface_revision()){
+        cap_(cap),contact_(contact),peer_support_(peer_support),rest_support_(rest_support),gravity_law_(gravity_law),
+        tick_(w.completed_tick_index()),revision_(w.hard_surface_revision()){
         if(!world_||!session||width<1||height<1||width>4096||height>4096||cap>65536||
             w.has_failed()||w.is_tick_in_progress())throw std::invalid_argument("World lane envelope");
         live_.reserve(cap);published_.reserve(cap);claims_.reserve(cap);
@@ -229,7 +242,19 @@ public:
         if(std::this_thread::get_id()!=owner_thread_||!inside(position))return true;
         return claims_.contains(key(position));
     }
+    std::size_t copy_motion_claims(std::span<MotionClaim> output)const noexcept {
+        if(std::this_thread::get_id()!=owner_thread_||held_||output.size()<live_.size())
+            return std::numeric_limits<std::size_t>::max();
+        std::size_t count=0;
+        for(const auto& piece:live_)
+            output[count++]={piece.id,floor_cell(piece.q),piece.cell};
+        return count;
+    }
     const Stats& stats()const noexcept{return stats_;}
+    GravityLaw gravity_law()const noexcept{return gravity_law_;}
+    unsigned gravity_residual()const noexcept{return gravity_residual_;}
+    unsigned gravity_numerator()const noexcept{return gravity_law_==GravityLaw::original_60_residual ? 64U : unsigned(gravity);}
+    unsigned gravity_denominator()const noexcept{return gravity_law_==GravityLaw::original_60_residual ? 15U : 1U;}
     std::size_t storage_lower_bound()const noexcept {
         return (live_.capacity()+published_.capacity())*sizeof(Piece)+
             claims_.bucket_count()*sizeof(void*)+claims_.size()*(sizeof(std::uint64_t)+sizeof(Witness));
@@ -349,11 +374,17 @@ public:
         try{
             if(stats_.updates+live_.size()>1'000'000'000ULL){held_=true;revoke_all();return false;}
             auto start=Clock::now();prune(false);
+            int gravity_delta=gravity;
+            if(gravity_law_==GravityLaw::original_60_residual){
+                const unsigned accumulated=unsigned(gravity_residual_)+64U;
+                gravity_delta=static_cast<int>(accumulated/15U);
+                gravity_residual_=static_cast<std::uint8_t>(accumulated%15U);
+            }
             for(auto& p:live_){
                 const Pos origin=p.q,source=floor_cell(p.q);
-                ++stats_.updates;const int accelerated=p.v.y+gravity;
+                ++stats_.updates;const int accelerated=p.v.y+gravity_delta;
                 p.v.y=std::min(accelerated,speed_cap);
-                stats_.gravity_y+=gravity;stats_.clamp_y+=p.v.y-accelerated;
+                stats_.gravity_y+=gravity_delta;stats_.clamp_y+=p.v.y-accelerated;
                 Pos dest=source;bool hit=false,active_peer=false;
                 for(unsigned s=1;s<=segments&&!hit;++s){
                     const Pos target{origin.x+p.v.x*int(s)/int(segments),origin.y+p.v.y*int(s)/int(segments)};

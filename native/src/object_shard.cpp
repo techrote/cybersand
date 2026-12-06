@@ -478,6 +478,26 @@ Outcome Registry::prepare(Bounds bounds, std::uint64_t tick, Handle& result) {
     return Outcome::Accepted;
 }
 
+Outcome Registry::seed_original_structural(Handle handle, std::size_t index, Payload value) noexcept {
+    auto* shard=find(handle);
+    if (!shard || shard->phase_!=Phase::Prepared || shard->authoritative_ ||
+        shard->captured_tick_!=0 || index>=shard->area() || shard->occupied(index) ||
+        shard->schedule_[index].incarnation!=1 || shard->schedule_[index].birth_tick!=0 ||
+        shard->payload(index).material!=Material::Empty)
+        return Outcome::Fenced;
+    if ((static_cast<unsigned>(value.material)!=7 && static_cast<unsigned>(value.material)!=43 &&
+         static_cast<unsigned>(value.material)!=62) || value.state_a!=0 || value.state_b!=0 || value.temperature!=200)
+        return Outcome::Unsupported;
+    const auto admitted=shard->validate_cell_write(index,value,Role::Structural,0);
+    if (admitted!=Outcome::Accepted) return admitted;
+    // Empty slots own no material identity. The existing incrementing write
+    // creates incarnation 1; no active or occupied identity is rewritten.
+    shard->schedule_[index].incarnation=0;
+    const auto result=shard->set_cell(index,value,Role::Structural,0);
+    if (result!=Outcome::Accepted) shard->schedule_[index].incarnation=1;
+    return result;
+}
+
 Outcome Registry::finish_preparation(Handle handle) noexcept {
     auto* shard = find(handle);
     if (!shard) return Outcome::Stale;
@@ -612,6 +632,43 @@ Outcome Registry::prepare_fragment(Handle parent_handle, std::uint64_t tick, Han
     const auto captured=capture_fragment(parent_handle,tick,capture);
     if (captured!=Outcome::Accepted) return captured;
     return stage_fragment(capture,tick,child_handle);
+}
+
+Outcome Registry::capture_original_whole(Handle handle,FragmentCapture& result) {
+    result={};
+    const auto* s=find(handle);
+    if (!s || s->captured_tick()!=0 || s->phase()!=Phase::Active || !s->owns_inventory() ||
+        s->geometry_dirty() || s->applied_physics_revision()!=s->geometry().revision ||
+        s->geometry().islands!=1 || s->counts().total()!=s->counts().structural ||
+        !s->counts().structural || s->counts().structural>kMicrofragmentAtoms)
+        return Outcome::Unsupported;
+    FragmentCapture c;
+    c.source=handle;c.source_bounds=c.bounds=s->bounds();
+    c.world_incarnation=s->world_incarnation();c.captured_tick=0;
+    c.material_revision=s->material_revision();c.topology_revision=s->topology_revision();
+    c.geometry_revision=s->geometry().revision;c.mask_digest=s->geometry().mask_digest;
+    c.shape_digest=s->geometry().shape_digest;c.payload_digest=s->payload_digest();c.mass=s->geometry().mass;
+    try {
+        c.atoms.reserve(s->counts().structural);
+        for (std::uint32_t i=0;i<s->area();++i) if (s->occupied(i)) {
+            const auto k=s->schedule(i);
+            if (k.incarnation!=1 || k.birth_tick!=0 || k.next_due_tick!=1 ||
+                s->role(i)!=Role::Structural) return Outcome::Unsupported;
+            if (!c.component_root) c.component_root=i+1;
+            c.atoms.push_back({i,i,s->payload(i),s->role(i),k});
+        }
+    } catch (const std::bad_alloc&) {return Outcome::Capacity;}
+    c.component_digest=kHashOffset;hash_value(c.component_digest,c.component_root);
+    for (const auto& a:c.atoms) {
+        auto& h=c.component_digest;
+        hash_value(h,a.source_index);hash_value(h,a.local_index);
+        hash_value(h,static_cast<std::uint8_t>(a.payload.material));
+        hash_value(h,a.payload.state_a);hash_value(h,a.payload.state_b);
+        hash_value(h,static_cast<std::uint16_t>(a.payload.temperature));
+        hash_value(h,static_cast<std::uint8_t>(a.role));
+        hash_value(h,a.schedule.incarnation);hash_value(h,a.schedule.birth_tick);hash_value(h,a.schedule.next_due_tick);
+    }
+    result=std::move(c);return Outcome::Accepted;
 }
 
 Outcome Registry::validate_fragment_capture(const FragmentCapture& capture, std::uint64_t tick) const noexcept {

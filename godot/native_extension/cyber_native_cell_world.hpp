@@ -55,6 +55,7 @@ public:
     [[nodiscard]] Dictionary mechanical_owner_retire(const Dictionary& request);
     [[nodiscard]] Dictionary mechanical_interval_begin(const Dictionary& request);
     [[nodiscard]] Dictionary mechanical_segment_prepare(const Dictionary& request);
+    [[nodiscard]] Dictionary mechanical_segment_constrain(const Dictionary& identity, const Array& poses);
     [[nodiscard]] Dictionary mechanical_segment_commit(const Dictionary& identity,
         const Array& poses, const Dictionary& workbench_sample = Dictionary());
     [[nodiscard]] Dictionary mechanical_interval_complete(const Dictionary& request);
@@ -62,6 +63,8 @@ public:
     [[nodiscard]] Dictionary mechanical_interval_status(bool include_readback = true) const;
     // Optional same-World native operations, worker exclusive and value-only.
     [[nodiscard]] Dictionary object_shard_attach(Rect2i bounds);
+    [[nodiscard]] Dictionary object_shard_attach_original_fixture(Rect2i bounds, Vector2i origin,
+        const Array& cells, std::int64_t material, double angle, double vx, double vy, double omega);
     [[nodiscard]] Dictionary object_shard_status() const;
     [[nodiscard]] Dictionary object_shard_snapshot(bool include_world = true, bool full_evidence = true);
     [[nodiscard]] Dictionary object_shard_workbench_action(const Dictionary& request);
@@ -219,12 +222,14 @@ protected:
     static void _bind_methods();
 
 private:
+    [[nodiscard]] Dictionary object_shard_attach_impl(Rect2i bounds,
+        std::optional<cybersand::object_shard::OriginalInitialFixture> original);
     // The demo adapter exchanges owned byte arrays, never native pointers.
     // Both adapters must be called by the same exclusive tick-boundary owner.
     friend class CyberDemoBridge;
 
     enum class MechanicalPhase : std::uint8_t {
-        Idle, Ready, Prepared, AwaitingNativeTick, Complete, Cancelled, Partial, Held, Retired
+        Idle, Ready, Prepared, Constraint, AwaitingNativeTick, Complete, Cancelled, Partial, Held, Retired
     };
     struct MechanicalMaterialOwner {
         std::uint64_t session{}, id{}, generation{}, material_revision{}, geometry_revision{};
@@ -315,6 +320,7 @@ private:
     std::unique_ptr<ObjectShardM5State> object_shard_m5_;
     // Internal actual selected-owner readback; never bound as a caller receipt API.
     [[nodiscard]] Dictionary object_shard_m5_accept_motion(const Array& poses);
+    [[nodiscard]] bool object_shard_m5_publish_motion_claims();
     std::thread::id shard_owner_thread_{};
     bool shard_quarantined_{};
     std::vector<std::uint16_t> shard_gcr_mask_;

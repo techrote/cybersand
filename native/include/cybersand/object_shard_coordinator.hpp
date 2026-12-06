@@ -5,6 +5,7 @@
 #include "cybersand/world.hpp"
 #include <array>
 #include <memory>
+#include <optional>
 #include <span>
 #include <vector>
 
@@ -12,6 +13,13 @@ namespace cybersand::object_shard {
 
 // One exclusive native owner, deliberately independent of Workbench/streaming.
 // RIDs never enter this API; main supplies generation-bound value receipts.
+// Isolated scientific initial condition, not a live transfer or pose command.
+struct OriginalInitialFixture {
+    std::vector<std::uint32_t> indices;
+    Material material{Material::Empty};
+    std::int64_t origin_x{}, origin_y{};
+    double angle{}, vx{}, vy{}, omega{};
+};
 struct Config {
     Bounds world_bounds{0, 0, 192, 128};
     Limits limits{};
@@ -28,6 +36,8 @@ struct Config {
     // Attached World displacement has a global candidate-work limit, in
     // addition to its finite radius and preallocated relocation inventory.
     std::uint32_t relocation_probe_budget{1'048'576};
+    // Absent for ordinary production attachments and standalone Labs.
+    std::optional<OriginalInitialFixture> original_initial;
 };
 struct PoseSample {
     Handle shard{};
@@ -58,6 +68,17 @@ struct FragmentPhysicalReceipt {
 enum class MotionConstraintPolicy : std::uint8_t {
     PreviousNativePose, StaticTerrainMonotoneUpward, PreviousNativePoseGroup
 };
+// Native motion custody is not ordinary immutable collision occupancy. A live
+// claim protects one authoritative World carrier until its owner advances or
+// revokes that claim; coherent motion may contact it but must not silently
+// subsume it into the derived rigid mask.
+struct ProtectedMotionClaim {
+    std::int64_t x{}, y{};
+    Payload payload{};
+    std::uint64_t serial{};
+    bool operator==(const ProtectedMotionClaim&) const = default;
+};
+inline constexpr std::size_t kProtectedMotionClaimCapacity = 4096;
 // Last motion-call evidence only. Fixed-size values and literal predicates keep
 // refusal diagnosis bounded; this is not a replay checkpoint or a permission to
 // repeat physical time. A precommit refusal permits an explicit physical contact
@@ -344,6 +365,10 @@ public:
     // No raw World, node or RID aliases cross this API.
     [[nodiscard]] Result set_immutable_occupancy(
         std::span<const World::TransientCompositionCell> cells);
+    // Ordered, detached value claims from an owner-local native motion lane.
+    // This does not alter transient composition or material ownership.
+    [[nodiscard]] Result set_protected_motion_claims(
+        std::span<const ProtectedMotionClaim> claims);
     ~Coordinator();
     Coordinator(const Coordinator&) = delete;
     Coordinator& operator=(const Coordinator&) = delete;
@@ -412,6 +437,8 @@ public:
     // Experimental single-slot dry compact destination. Actual engine adapters
     // construct these value receipts from owner-observed raw resources.
     [[nodiscard]] Outcome prepare_microfragment_hold(Handle parent, FragmentReservation& result);
+    [[nodiscard]] Outcome prepare_original_compact(Handle source, FragmentCandidate& candidate, FragmentReservation& result);
+    [[nodiscard]] Outcome admit_original_compact(const MicrofragmentInstallation& installation, const FragmentPhysicalReceipt& frozen);
     [[nodiscard]] Outcome admit_microfragment(const MicrofragmentInstallation& installation);
     [[nodiscard]] Result accept_motion_with_micro(std::span<const PoseSample> poses,
         const MicrofragmentObservation& observation);
@@ -506,6 +533,7 @@ private:
     std::vector<World::TransientCompositionCell> immutable_occupancy_;
     std::vector<World::TransientCompositionCell> immutable_occupancy_backup_;
     std::vector<World::TransientCompositionCell> shard_occupancy_;
+    std::vector<ProtectedMotionClaim> protected_motion_claims_;
     std::vector<World::TransientCompositionCell> micro_occupancy_, micro_composed_immutable_;
     std::array<std::vector<World::TransientCompositionCell>,kMicrofragmentSlots> micro_slot_occupancy_;
     bool micro_cohort_dispatch_{}, micro_edit_dispatch_{};
