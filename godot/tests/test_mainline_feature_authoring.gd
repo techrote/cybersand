@@ -294,6 +294,20 @@ func _history(pair: Dictionary, label: String) -> void:
 	check(await _region_readback(REGION) == pair.after,label+" Redo restores all relevant native cells")
 
 
+func _complete_hashes() -> Dictionary:
+	var presentation: Dictionary = strata.document().presentation.duplicate(true)
+	if presentation.solo == "play":
+		for layer: String in ["scripted","effects","background"]:
+			var refusal: Dictionary = strata.layer_owner.capture_region(layer,Rect2i(0,0,1,1))
+			check(not refusal.get("ok",false) and str(refusal.get("error","")).contains("solo-filtered"),
+				"solo-filtered "+layer+" capture remains explicitly refused")
+	if not check(strata.set_presentation({"enabled":true,"mode":"stack","solo":""}),
+		"all material planes visibly admitted for independent capture"): return {}
+	var hashes: Dictionary = await all_native_hashes()
+	check(strata.set_presentation(presentation),"independent capture restores the reviewed presentation")
+	return hashes
+
+
 func _inventory() -> void:
 	var tools: Array[String] = []
 	for index: int in editor.tools.item_count: tools.append(editor.tools.get_item_text(index))
@@ -348,7 +362,8 @@ func _author() -> void:
 	await _history(taper,"Strata taper")
 	record.witness_A = {"scene":"industrial-valley","seed":41001,"large_cells":16384,
 		"taper_preview_and_native_readback":true,"history":true}
-	var hashes: Dictionary = await all_native_hashes()
+	var hashes: Dictionary = await _complete_hashes()
+	if not failures.is_empty(): return
 	if not await _name_save(save_name): return
 	if not await _click(_button(wb,"Save start [Ctrl+S]"),"Save complete layered authored start"): return
 	check(FileAccess.file_exists(Setup._path(save_name)),"ordinary save writes the authored composition")
@@ -372,7 +387,7 @@ func _reopen() -> void:
 	if not await _click(_button(wb,"Load start"),"Load complete layered authored start"): return
 	strata = wb.ensure_strata()
 	if not await until(func() -> bool: return _edit_idle() and strata.has_document(),"fresh-process four-plane native admission",180000): return
-	check(await all_native_hashes() == witness.hashes,"fresh process restores exact native material planes")
+	check(await _complete_hashes() == witness.hashes,"fresh process restores exact native material planes")
 	wb._set_view(Vector2.ZERO,Vector2i(512,288))
 	await process_frame
 	var continued := await _gesture("Taper Line",Vector2i(85,171),Vector2i(174,171),4,31,"reopened-taper")
