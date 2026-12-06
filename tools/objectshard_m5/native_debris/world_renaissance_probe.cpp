@@ -353,6 +353,63 @@ void contact_support_case(unsigned geometry,Material material,Contact contact,Re
         <<"],\"gravity_impulse_q\":"<<final.stats.gravity_y<<",\"vertical_clamp_q\":"<<final.stats.clamp_y
         <<",\"general_rigid_ccd\":false}\n";
 }
+void corrected_gravity_ballistic(){
+    for(unsigned workers:{1U,4U}) for(unsigned segments:{1U,4U,16U}){
+        cybersand::WorldConfig config;config.worker_threads=workers;
+        World world(config);setup(world);
+        const auto expected_inventory=inventory(world);
+        check(world.set_cell_state(8,8,Material::RedBrick,0,0),"corrected gravity source");
+        world.set_temperature(8,8,200);
+        Lane lane(world,700+workers*20+segments,64,64,1,Contact::finite,
+            PeerSupport::provisional,RestSupport::completed_hard_below,
+            GravityLaw::original_60_residual);
+        check(lane.admit({8,8},{0,0})==Admission::accepted,"corrected gravity admission");
+        std::array<unsigned,2> crossings{};unsigned crossing_count=0;int last_y=8;
+        for(unsigned interval_index=1;interval_index<=15;++interval_index){
+            interval(world,lane,segments);
+            const auto observation=lane.completed();
+            validate_claims(world,observation);
+            check(observation.motion.size()==1,"corrected gravity live ballistic claim");
+            const auto at=floor_cell(observation.motion.front().q);
+            if(at.y!=last_y){
+                check(at.y==last_y+1&&crossing_count<crossings.size(),"corrected gravity monotone cell crossing");
+                crossings[crossing_count++]=interval_index;last_y=at.y;
+            }
+            check(lane.gravity_residual()==(64U*interval_index)%15U,"corrected gravity bounded rational residual");
+            check(observation.stats.contact_y==0&&observation.stats.clamp_y==0&&observation.stats.revoked_y==0,
+                "corrected gravity unobstructed momentum controls");
+        }
+        const auto final=lane.completed();
+        check(final.motion.size()==1&&final.motion.front().v.y==64,
+            "corrected gravity exact 15-interval velocity");
+        check(final.stats.gravity_y==64&&lane.gravity_residual()==0,
+            "corrected gravity exact mean acceleration");
+        check(crossing_count==2&&crossings[0]==8&&crossings[1]==14&&last_y==10,
+            "corrected gravity q256 subcell crossing schedule");
+        check(inventory(world)==expected_inventory,"corrected gravity conservative native inventory");
+        std::cout<<"{\"case\":\"renaissance-native-corrected-gravity\",\"status\":\"PASS\","
+            <<"\"workers_requested\":"<<workers<<",\"segments\":"<<segments
+            <<",\"intervals\":15,\"gravity_q\":\"64/15\",\"final_velocity_q\":64,"
+            <<"\"final_residual\":0,\"cell_crossings\":[8,14],\"final_cell_y\":10,"
+            <<"\"contact_impulse_q\":0,\"clamp_impulse_q\":0,\"revoked_impulse_q\":0}\n";
+    }
+    // Historical q9 remains an explicit control and is intentionally different.
+    cybersand::WorldConfig config;config.worker_threads=1;
+    World world(config);setup(world);
+    check(world.set_cell_state(8,8,Material::RedBrick,0,0),"historical gravity source");
+    world.set_temperature(8,8,200);
+    Lane historical(world,799,64,64,1,Contact::finite);
+    check(historical.admit({8,8},{0,0})==Admission::accepted,"historical gravity admission");
+    for(unsigned i=0;i<15;++i)interval(world,historical,4);
+    const auto control=historical.completed();
+    check(control.motion.size()==1&&control.motion.front().v.y==135&&
+        control.stats.gravity_y==135&&floor_cell(control.motion.front().q).y==12,
+        "historical q9 control identity");
+    std::cout<<"{\"case\":\"renaissance-native-historical-gravity-control\",\"status\":\"PASS\","
+        <<"\"intervals\":15,\"gravity_q_per_interval\":9,\"final_velocity_q\":135,"
+        <<"\"final_cell_y\":12}\n";
+}
+
 void completed_support_withdrawal(){
     World world;setup(world);world.set(8,17,Material::RedBrick);world.set(8,18,Material::Wall);
     os::Coordinator coordinator(world,configuration());
@@ -396,7 +453,7 @@ int main(){
             for(unsigned geometry:{2U,3U})
                 for(auto rest:{RestSupport::immediate_contact_control,RestSupport::completed_hard_below})
                     contact_support_case(geometry,Material::RedBrick,contact,rest);
-        completed_support_withdrawal();
+        corrected_gravity_ballistic();completed_support_withdrawal();
         std::cout<<"{\"case\":\"renaissance-native-owner-total\",\"status\":\"PASS\",\"checks\":"<<checks<<"}\n";
     }catch(const std::exception& e){std::cerr<<"RENAISSANCE_NATIVE_FAILURE: "<<e.what()<<'\n';return 1;}
 }
