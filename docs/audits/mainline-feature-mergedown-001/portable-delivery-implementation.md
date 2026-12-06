@@ -1,7 +1,7 @@
 # Cumulative portable delivery implementation
 
 Disposition: **Experimental / Draft / HOLD**. The assembler and independent
-consumer are implemented. Local qualification covers Python syntax and thirty-four
+consumer are implemented. Local qualification covers Python syntax and thirty-six
 bounded custody controls only. **No Windows executable, delivered archive,
 PowerShell launch, or extracted application campaign was executed by this
 specialist.** Actual source-matched Windows construction and execution remain
@@ -198,7 +198,7 @@ Executed locally:
     PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tools/mainline_feature -p test_portable.py -v
     git diff --check
 
-All thirty-four custody controls passed. They cover real ZIP round-trip/CRC hashing,
+All thirty-six custody controls passed. They cover real ZIP round-trip/CRC hashing,
 unexpected files, wrong hashes, case aliases, unsafe Windows member names,
 linked members, refusing an existing extraction destination, exact generated
 import metadata, changes to authored import settings and UIDs, redirected
@@ -239,3 +239,35 @@ Windows assembler and actual launcher; authenticated published-artifact
 download; both complete extracted populations; post-run immutable integrity;
 and physical owner evaluation. Preserve Draft/HOLD until those gates and the
 owner's admission decision are satisfied.
+
+## Extracted-launch failure and required Windows correction gate
+
+[Run 47700488330](https://github.com/techrote/cybersand/actions/runs/47700488330)
+at `cf85f9e0a02474321cc60316ad3192adf31cf46f` reached Windows application
+execution and evaluator assembly, but both independent extraction jobs failed
+before Godot. Their launcher logs contain “The network path was not found.”
+The qualifier passed a manually double-quoted CMD command as one element of a
+Python argument list. Python then escaped its inner quotes under C argv rules,
+which CMD does not interpret as intended.
+
+The qualifier now passes the complete CMD command line as a string to the
+existing owned-process runner. Its paths are quoted once for CMD; the exact
+delivered Open CyberSand.cmd remains the entry, including its import and normal
+application launch. The producer's unchanged CMD bytes are factored into
+`windows_launcher_cmd` so a Windows control executes the same template.
+This repair changes no native binary, engine policy, application default or
+portable population.
+
+Before package qualification, execute the actual Windows-only control:
+
+    python tools/mainline_feature/test_windows_launcher.py --output build/mainline/windows-cmd-control --short-root C:\cs-mf-cmd-control --spaced-root "C:\CyberSand CMD Control"
+
+Both roots and the output directory must be new. The control invokes the real
+CMD template in each path from an unrelated working directory, checks the
+PowerShell target's received source, mode, action and exact path arguments, and
+requires natural exit through the retained owned-process gate. It also
+reproduces the old malformed command as a required negative control in each
+path. Its small PowerShell target records argument forwarding; it does not
+pretend to execute Godot. The separate complete extracted application gates
+remain mandatory. On Linux this control reports unsupported and exits 2.
+The local construction assertions and syntax checks are not Windows proof.

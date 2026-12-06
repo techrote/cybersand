@@ -348,6 +348,17 @@ def documentation_inputs():
     return [name for name in names if name.endswith(".md") and str(PurePosixPath(name).parent) in parents] + ["docs/README.md"]
 
 
+def windows_launcher_cmd(source_commit, mode):
+    """Exact delivered CMD entry, also exercised by the Windows path control."""
+    require(HEX40.fullmatch(source_commit) and mode in ("scalar", "native-single", "native-burst"),
+            "Invalid launcher source or authoring mode")
+    return ('@echo off\nsetlocal\n'
+        '"%SystemRoot%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoLogo -NoProfile -ExecutionPolicy Bypass '
+        '-File "%~dp0Run-CyberSand.ps1" -ExpectedSource ' + source_commit + ' -Mode ' + mode + ' %*\n'
+        'set "feature_exit=%errorlevel%"\nif not "%feature_exit%"=="0" echo CyberSand failed. See adjacent CyberSand-Runs diagnostics.\n'
+        'exit /b %feature_exit%\n')
+
+
 def build(args):
     require(os.name == "nt", "Assembler must verify the actual Windows runtime on Windows")
     require(args.engine_selection == "foundation-official", "Select the authenticated foundation engine explicitly")
@@ -400,11 +411,8 @@ def build(args):
     (args.output / "Run-CyberSand.ps1").write_text(LAUNCHER, encoding="utf-8", newline="\r\n")
     modes = {"Open CyberSand.cmd": "scalar", "Open Native Single.cmd": "native-single", "Open Native Burst.cmd": "native-burst"}
     for name, mode in modes.items():
-        (args.output / name).write_text('@echo off\nsetlocal\n'
-            '"%SystemRoot%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoLogo -NoProfile -ExecutionPolicy Bypass '
-            '-File "%~dp0Run-CyberSand.ps1" -ExpectedSource ' + source["source_commit"] + ' -Mode ' + mode + ' %*\n'
-            'set "feature_exit=%errorlevel%"\nif not "%feature_exit%"=="0" echo CyberSand failed. See adjacent CyberSand-Runs diagnostics.\n'
-            'exit /b %feature_exit%\n', encoding="utf-8", newline="\r\n")
+        (args.output / name).write_text(windows_launcher_cmd(source["source_commit"], mode),
+                                       encoding="utf-8", newline="\r\n")
     identity = {"schema": SCHEMA, "disposition": "Experimental / Draft / HOLD", "source_commit": source["source_commit"],
         "source_tree": source["source_tree"], "native_sha256": source["sha256"], "native_source_inputs": source["source_inputs"],
         "native_build_provenance": {"path": BUILD_PROOF, "sha256": sha(args.output / BUILD_PROOF)},

@@ -37,6 +37,22 @@ def fingerprint(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
+def launcher_command(launcher, evidence, *, command_processor=None):
+    """Supply CMD's complete command line without a second C argv escaping pass.
+
+    Passing an already double-quoted /C string as a list element made Python
+    escape those quotes using C argv rules, which cmd.exe does not implement.
+    The delivered CMD remains the entry point, with its exact normal arguments.
+    """
+    processor = command_processor or os.environ.get("ComSpec", "cmd.exe")
+    for path in (processor, launcher, evidence):
+        value = str(path)
+        package.require(value and not any(character in value for character in ('"', "\r", "\n", "\0", "%", "!")),
+                        "Launcher path contains unsupported CMD expansion or quote characters")
+    return ('"' + str(processor) + '" /d /s /c ""' + str(launcher)
+            + '" -Action Smoke -EvidenceRoot "' + str(evidence) + '""')
+
+
 def process(command, folder, *, cwd, env, timeout):
     """Reuse the existing owned Windows job/process-tree timeout contract."""
     sys.path.insert(0, str(ROOT / "tools/pubpres_playability_build"))
@@ -45,7 +61,8 @@ def process(command, folder, *, cwd, env, timeout):
     log = folder / "process.log"
     with log.open("wb") as output:
         code, timed_out = bounded_process(command, cwd=cwd, env=env, stdout=output, timeout=timeout)
-    record = {"command": [str(part) for part in command], "cwd": str(cwd), "exit_code": code,
+    record = {"command": command if isinstance(command, str) else [str(part) for part in command],
+              "cwd": str(cwd), "exit_code": code,
               "timed_out": timed_out, "log_sha256": package.sha(log), "natural_exit": code == 0 and not timed_out}
     package.write(folder / "process.json", record)
     package.require(record["natural_exit"], "Process failed, timed out or retained children: " + str(folder))
@@ -202,10 +219,9 @@ def run(args):
             launcher_evidence = evidence / "ordinary-launch"
             # Invoke the exact delivered CMD entry point, with its own import,
             # normal --workbench defaults, actual drawn readiness and natural exit.
-            cmd = '""' + str(sealed / identity["primary_launcher"]) + '" -Action Smoke -EvidenceRoot "' + str(launcher_evidence) + '""'
             env = os.environ.copy()
             env["PYTHONDONTWRITEBYTECODE"] = "1"
-            process([os.environ.get("ComSpec", "cmd.exe"), "/d", "/s", "/c", cmd], evidence / "launcher-process",
+            process(launcher_command(sealed / identity["primary_launcher"], launcher_evidence), evidence / "launcher-process",
                     cwd=unrelated, env=env, timeout=1200)
             launch = read(launcher_evidence / "launch.json")
             verify_launch(launch, args.expected_source, args.expected_tree, identity["native_sha256"])

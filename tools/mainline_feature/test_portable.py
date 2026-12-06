@@ -419,6 +419,29 @@ class PortableControls(unittest.TestCase):
         with self.assertRaises(ValueError):
             water_contract.saved_policy(saved, self.native_water_observation(), expected_variant="cached")
 
+    def test_windows_launcher_command_has_one_cmd_quoting_pass(self):
+        launcher = r"C:\CyberSand Feature Evaluation\Open CyberSand.cmd"
+        evidence = r"D:\evidence\spaced path execution\ordinary-launch"
+        command = qualify_portable.launcher_command(launcher, evidence, command_processor=r"C:\Windows\System32\cmd.exe")
+        self.assertEqual(command, r'"C:\Windows\System32\cmd.exe" /d /s /c ""C:\CyberSand Feature Evaluation\Open CyberSand.cmd" -Action Smoke -EvidenceRoot "D:\evidence\spaced path execution\ordinary-launch""')
+        self.assertNotIn(r'\"', command)
+        # This is a construction control, not Windows execution. The separate
+        # test_windows_launcher.py executes this exact path through the real CMD.
+        for path in ('C:\\bad"path', "C:\\bad\npath", "C:\\%EXPANSION%\\candidate", "C:\\!EXPANSION!\\candidate"):
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                qualify_portable.launcher_command(path, evidence, command_processor="cmd.exe")
+
+    def test_delivered_cmd_template_retains_exact_existing_forwarding(self):
+        expected = ('@echo off\nsetlocal\n'
+            '"%SystemRoot%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoLogo -NoProfile -ExecutionPolicy Bypass '
+            '-File "%~dp0Run-CyberSand.ps1" -ExpectedSource ' + "a" * 40 + ' -Mode scalar %*\n'
+            'set "feature_exit=%errorlevel%"\nif not "%feature_exit%"=="0" echo CyberSand failed. See adjacent CyberSand-Runs diagnostics.\n'
+            'exit /b %feature_exit%\n')
+        self.assertEqual(package.windows_launcher_cmd("a" * 40, "scalar"), expected)
+        for source, mode in (("short", "scalar"), ("a" * 40, "unapproved-default")):
+            with self.subTest(source=source, mode=mode), self.assertRaises(ValueError):
+                package.windows_launcher_cmd(source, mode)
+
     @staticmethod
     def water_inventory_scope():
         return {"persistence_scope": "Water scope: authored saves store the applied material law "
