@@ -1,0 +1,10 @@
+{
+  "checkpoint": "P3 original complete population",
+  "implementation_commit": "fdcf4f6ae761a148efed41cd722ab8d75d6922cd",
+  "implementation_tree": "19aa83cd8fced64e3f1de892d3562cb16d1d7de4",
+  "purpose": "Execute the unchanged historical 104-job cumulative campaign plus independent focused graphics, source-matched runtimes and portable cold-readiness gates",
+  "preliminary_evidence": "P3 Windows candidate palette and lossless cache smoke/full passed; broader application, tail performance and portable gates remain open",
+  "disposition": "Experimental / Draft / HOLD",
+  "source": "Every new receipt must identify workflow github.sha; implementation identity is a comparison anchor only",
+  "requested_utc": "2026-12-06T08:10:00Z"
+}
