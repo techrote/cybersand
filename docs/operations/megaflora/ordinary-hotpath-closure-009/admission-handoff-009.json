@@ -39,7 +39,8 @@
       "note": "Original scoped source evidence retained; no full current-source qualifying evidence established.",
       "evidence_routes": [
         "registration"
-      ]
+      ],
+      "renewal_note": "PASS scoped to main and repaired exact-C registration; product identity retained."
     },
     {
       "id": "native-materials",
@@ -82,7 +83,8 @@
       "note": "Original scoped source evidence retained; no full current-source qualifying evidence established.",
       "evidence_routes": [
         "windows-build"
-      ]
+      ],
+      "renewal_note": "Pinned build job PASS; independently matched artifact ZIP SHA and manifest runtime DLL hash. Full downstream admission incomplete."
     },
     {
       "id": "windows-msvc",
@@ -92,7 +94,8 @@
       "note": "Original scoped source evidence retained; no full current-source qualifying evidence established.",
       "evidence_routes": [
         "windows-native"
-      ]
+      ],
+      "renewal_note": "Original MSVC job reported PASS; independent raw byte review pending."
     },
     {
       "id": "linux-build",
@@ -102,7 +105,8 @@
       "note": "Original scoped source evidence retained; no full current-source qualifying evidence established.",
       "evidence_routes": [
         "linux-build"
-      ]
+      ],
+      "renewal_note": "Pinned build job PASS; independently matched artifact ZIP SHA and manifest runtime SO hash. Full downstream admission incomplete."
     },
     {
       "id": "linux-application",
@@ -389,7 +393,8 @@
       "evidence_routes": [
         "documentation",
         "review:final exact-source adoption and source-dependent receipts"
-      ]
+      ],
+      "renewal_note": "Repaired documentary job PASS; final adoption manifest remains pending."
     },
     {
       "id": "standard-draft-suppressed-pr-gates",
@@ -508,7 +513,8 @@
       "evidence_routes": [
         "science-linux",
         "science-windows"
-      ]
+      ],
+      "renewal_note": "Linux exact-source 160 literal pair population includes both protocols; verified raw files and tick coverage. Windows and cross-platform join remain outstanding."
     },
     {
       "id": "scientific-successor-b",
@@ -518,7 +524,8 @@
       "evidence_routes": [
         "science-linux",
         "science-windows"
-      ]
+      ],
+      "renewal_note": "Linux protocol B passed; raw zero visited/moved 256 quiet updates verified 8294..8549 for both roles and worker counts; Windows and parity remain outstanding."
     },
     {
       "id": "linux-windows-scientific-parity",
@@ -583,7 +590,8 @@
         "reciprocal-linux",
         "reciprocal-windows-build",
         "reciprocal-windows"
-      ]
+      ],
+      "renewal_note": "Repaired route passed Linux, pinned Windows build and actual Windows execution; original infrastructure failures retained. Independent raw receipt review outstanding."
     },
     {
       "id": "prospective-predecessor-performance-contract",
@@ -1042,5 +1050,439 @@
   ],
   "merge_authorized": false,
   "physical_owner_acceptance": false,
-  "runtime_publication_authorized": false
+  "runtime_publication_authorized": false,
+  "renewal_checkpoint": {
+    "scope": "Owner-directed extended C qualification; no promotion. Observed workflow status only; not final admission or aggregate pass.",
+    "product_commit": "5bc97d68d466b04d4f37a970859ef3190e3eb94e",
+    "product_tree": "e48799bd7d288e7c827ad194402e9562ce032abe",
+    "campaigns": [
+      {
+        "id": 47660031339,
+        "jobs": [
+          {
+            "id": 146115222414,
+            "name": "Register complete original population and exact C product inputs",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 146115458361,
+            "name": "Botanical active growth, maturity and predecessor comparison",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 146115458363,
+            "name": "Integrated botanical and retained material invariants",
+            "status": "completed",
+            "conclusion": "failure"
+          },
+          {
+            "id": 146115458379,
+            "name": "Registered baseline and candidate material performance",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 146115458385,
+            "name": "Pinned Windows native cross-build",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 146115458424,
+            "name": "Source-bound Linux runtime for cumulative botanical applications",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 146115458438,
+            "name": "Mandatory source-bound documentary consistency",
+            "status": "completed",
+            "conclusion": "failure"
+          },
+          {
+            "id": 146115458448,
+            "name": "MSVC native botanical and material regressions",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 146115458457,
+            "name": "Existing Reciprocal pinned Windows consumer build",
+            "status": "completed",
+            "conclusion": "failure"
+          },
+          {
+            "id": 146115458461,
+            "name": "Historical, maturity-conditioned and matched post-damage protocols",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 146115458469,
+            "name": "science-windows",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 146115458539,
+            "name": "Separately registered extended largest-forest control 2 workers",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 146115458543,
+            "name": "Registered full predecessor recovery and literal quiet-state witness",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 146115458550,
+            "name": "Source-bound AMD ordinary and mature-rest renewal 4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 146115458551,
+            "name": "Supplemental exact-source maturity and independently reread cut witness",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 146115458552,
+            "name": "Exact botanical trajectories, worker parity and sanitizers",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 146115458555,
+            "name": "Separately registered extended largest-forest control 6 workers",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 146115458573,
+            "name": "Existing Reciprocal Linux source-coherence qualification",
+            "status": "completed",
+            "conclusion": "failure"
+          },
+          {
+            "id": 146115458574,
+            "name": "Source-bound AMD ordinary and mature-rest renewal 1",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 146115458591,
+            "name": "Separately registered extended largest-forest control 1 workers",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 146115458599,
+            "name": "Source-bound AMD ordinary and mature-rest renewal 2",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 146115458606,
+            "name": "science-linux",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 146115458617,
+            "name": "Separately registered extended largest-forest control 4 workers",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 146115458638,
+            "name": "Matched ABBA botanical-forest-2048x1024",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 146115458652,
+            "name": "Matched ABBA botanical-forest-8192x1024",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 146115458658,
+            "name": "Matched ABBA botanical-fungal-8192x1024",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 146115458659,
+            "name": "Source-bound AMD ordinary and mature-rest renewal 3",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 146115458677,
+            "name": "Matched ABBA botanical-fungal-512x512",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 146115458704,
+            "name": "Matched ABBA botanical-monument-512x512",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 146115458731,
+            "name": "Matched ABBA botanical-forest-512x512",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 146115458735,
+            "name": "Matched ABBA botanical-rested-cut-recovery-2048x1024",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 146115813267,
+            "name": "Existing Reciprocal actual Windows source-coherence qualification",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "id": 146117741518,
+            "name": "Windows original botanical landscape qualification",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 146117741621,
+            "name": "Source-bound Windows Living Landscapes Workbench",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 146117741624,
+            "name": "Windows source-bound botanical application qualification",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 146118542073,
+            "name": "living-landscapes-linux",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 146118542116,
+            "name": "Native parity, sanitizers and Linux current-scene audition",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 146118542236,
+            "name": "Linux original botanical landscape qualification",
+            "status": "in_progress",
+            "conclusion": null
+          }
+        ]
+      },
+      {
+        "id": 47660662811,
+        "jobs": [
+          {
+            "id": 146117197574,
+            "name": "Register complete original population and exact C product inputs",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 146117461046,
+            "name": "Existing Reciprocal pinned Windows consumer build",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 146117461053,
+            "name": "Existing Reciprocal Linux source-coherence qualification",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 146117461077,
+            "name": "Mandatory source-bound documentary consistency",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 146117461147,
+            "name": "Integrated botanical and retained material invariants",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 146118408552,
+            "name": "Existing Reciprocal actual Windows source-coherence qualification",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "id": 47661141448,
+        "jobs": [
+          {
+            "id": 146118730887,
+            "name": "Isolated existing task-completion barrier and phase diagnostic",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 146118731140,
+            "name": "Full original and selected-control ordinary renewal (allocation 3)",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 146118731169,
+            "name": "Full original and selected-control ordinary renewal (allocation 1)",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 146118731183,
+            "name": "Full original and selected-control ordinary renewal (allocation 2)",
+            "status": "queued",
+            "conclusion": null
+          },
+          {
+            "id": 146118731213,
+            "name": "Full original and selected-control ordinary renewal (allocation 4)",
+            "status": "queued",
+            "conclusion": null
+          }
+        ]
+      },
+      {
+        "id": 47661292976,
+        "jobs": [
+          {
+            "id": 146119188086,
+            "name": "Actual Windows abba",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 146119188257,
+            "name": "Actual Windows pixels",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "id": 47661488541,
+        "jobs": [
+          {
+            "id": 146119796123,
+            "name": "Original 32768-tick largest literal state and supported Restore",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 146119796413,
+            "name": "Original 112 repeated World lifetimes and process residency",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 146119796444,
+            "name": "Original four woody specimens and complete Megatransect",
+            "status": "queued",
+            "conclusion": null
+          }
+        ]
+      }
+    ],
+    "apparatus_commits": {
+      "main": "20cdee646301ae3f6b883a7a1b18a3218e0fc4ac",
+      "repair": "eb5bcdecda9c949ab8c2ed3ab02e553737951cf9",
+      "ordinary": "9b9605110ac4367085abc75f5ffb08801e97b711",
+      "presentation": "e25f3213f6299bd59eda6ae48f027898c849e8ce",
+      "supplements": "ac117d221fc8ecde78dca4c22e03464cb1adff6c"
+    },
+    "infrastructure_failures_retained": [
+      146115458363,
+      146115458438,
+      146115458457,
+      146115458573
+    ],
+    "repair_scope": "Exact two-file transition; explicit source-bound Reciprocal route; documentary corpus entry. Healthy original jobs not restarted.",
+    "artifact_byte_checks": {
+      "windows_build": {
+        "artifact": 15992840327,
+        "archive_sha256": "3e67e00caaa6a680b8880292a8b88a4cdb9b88912aab1ee2f5e1f76f4deb4488",
+        "runtime_sha256": "7987d25893a09c2d1c35cb1353bbc9d3063b92fbb0bf6e22a0347b11fc843f13",
+        "manifest_runtime_hash_matches": true
+      },
+      "linux_build": {
+        "artifact": 15993030277,
+        "archive_sha256": "9db2c2a29f1f3669518f7c3f97ebb5ceac025b1852b2b06753568212e730d6d8",
+        "runtime_sha256": "87dc64e9a9336486352211ed2331ecbf1d0f605bce04eafd0d1b8f55ac66d53a",
+        "manifest_runtime_hash_matches": true
+      },
+      "linux_science": {
+        "artifact": 15992915740,
+        "archive_sha256": "f3530b06a680a235c889e113bd856c7b57b67725698ea457ce0afb60cdbbe25f",
+        "report_sha256": "92ab1d66f80c6fa17c2c302dce6d79344696e4ff274e08333deffbea2e5ac96d",
+        "cpu": "AMD EPYC 9V45",
+        "literal_pair_hash_checks": 160,
+        "unique_raw_members_checked": 160,
+        "all_eight_raw_tick_series_complete": true,
+        "quiet_update_interval": [
+          8294,
+          8549
+        ],
+        "quiet_updates_per_role_worker": 256,
+        "quiet_zero_visited_and_moved_verified": true,
+        "successor_a": "PASS Linux",
+        "successor_b": "PASS Linux",
+        "historical_refusals": 4,
+        "full_cross_platform_gate": "INCOMPLETE at reviewed checkpoint"
+      },
+      "predecessor_recovery": {
+        "artifact": 15992164410,
+        "archive_sha256": "c798b29719cddc1d879fad47a85f36380883d41ac4ff6d8f02facea08ee40295",
+        "producer_summary_processes": 12,
+        "producer_timing_processes": 8,
+        "reported_candidate_over_predecessor_full_elapsed": {
+          "w1": 0.8658161179669212,
+          "w4": 1.020710975991177
+        },
+        "scope": "Archive hash and producer summary reviewed; not complete independent original predecessor cost gate."
+      },
+      "unsupported_amd_screens": [
+        {
+          "allocation": 2,
+          "cpu": "Intel Xeon 6975P-C",
+          "artifact": 15991564489
+        },
+        {
+          "allocation": 3,
+          "cpu": "Intel Xeon Platinum 8573C",
+          "artifact": 15992162762
+        },
+        {
+          "allocation": 4,
+          "cpu": "Intel Xeon 6975P-C",
+          "artifact": 15991483758
+        }
+      ]
+    },
+    "native_isolation": "C runtime and 008 default renderer/engine/assets; original Valley full4096 tick ABBA both candidate<=1200 seconds and improved median; original failed 008 policy test retained; not portable admission",
+    "ordinary_scope": "Fixed four allocations all retained; exact legacy full registered population plus selected 008 unchanged matrix; diagnostic barrier is nonproduction only",
+    "remaining": "No aggregate promotion. Need complete native/ordinary actual CPU evidence, scientific Windows and raw cross-platform parity, full forest and supplement outcomes, displayed deadline and source-bound packaging/fresh extraction."
+  }
 }
