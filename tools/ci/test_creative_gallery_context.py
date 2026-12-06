@@ -96,7 +96,8 @@ class GalleryControls(unittest.TestCase):
                 # C's integration controls own actual registry membership.
                 # This focused control checks command construction once the
                 # declared graphical case is admitted by that shared registry.
-                with mock.patch.object(runner.architecture_context, "windows_applicable", return_value=True):
+                with mock.patch.object(runner.architecture_context, "GRAPHICAL_CASES",
+                                       runner.architecture_context.GRAPHICAL_CASES | subject.GRAPHICAL_CASES):
                     command = runner.case_command("godot", case, platform)
                 self.assertNotIn("--headless", command)
                 self.assertIn("gl_compatibility", command)
