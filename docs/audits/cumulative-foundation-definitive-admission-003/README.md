@@ -20,4 +20,10 @@ This supplies the source-selected evidence required by the unchanged
 [publication verifier](../../../tools/rapier_production/PUBLICATION.md).
 Publication remains restricted to its eight library/provenance paths.
 Committed-checkout execution and final-source admission remain separate.
-This preparation checkpoint claims no repaired implementation or final pass.
+Full, focused Architecture and presentation campaigns permit explicit dispatch
+of a sealed publication head. This avoids changing a request file after
+application qualification, which would exceed the eight-path publication
+frontier. Focused branch restrictions and all populations/timeouts remain.
+
+Dated liquid, numerical and emission records describe implemented fixes and
+component proofs. Main, portable and final-source admission remain pending.

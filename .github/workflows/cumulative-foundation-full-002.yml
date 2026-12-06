@@ -3,6 +3,7 @@ name: Cumulative foundation original complete population
 # No Ready promotion, publication, committed runtime changes or release.
 # Reuse unchanged complete native/GDExtension campaigns on this branch only.
 on:
+  workflow_dispatch:
   push:
     branches: [integration/cumulative-foundation-performance-closure-002]
     paths:

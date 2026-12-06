@@ -1,5 +1,6 @@
 name: Cumulative foundation focused Windows Architecture
 on:
+  workflow_dispatch:
   push:
     branches: [preflight/cumulative-foundation-001, integration/cumulative-foundation-performance-closure-002]
     paths:
