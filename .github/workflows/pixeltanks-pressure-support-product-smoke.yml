@@ -7,6 +7,7 @@ on:
     branches: [renaissance/pixeltanks-mechanical-002]
     paths:
       - 'godot/tests/pixeltanks/test_pressure_support_product_proofs.gd'
+      - 'godot/tests/pixeltanks/test_pressure_support_fleet_probe.gd'
       - '.github/workflows/pixeltanks-pressure-support-product-smoke.yml'
   workflow_dispatch:
 permissions:
