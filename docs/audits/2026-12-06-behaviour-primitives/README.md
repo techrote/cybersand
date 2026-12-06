@@ -1,0 +1,93 @@
+# Composable material behaviour primitives: prototype record, 2026-12-06
+
+Status: **experimental and opt-in.** No profiles are installed by default, so every existing rule, fixture and determinism check is unchanged.
+
+The owner asked for this ahead of a material-addition pass that will include many "active" materials, such as nanobots and synth-insects. The goal is engine mechanisms, not finished materials. New materials should compose a small set of reusable primitives instead of each needing a hand-written kernel. Their interactions should be expressed against material **classes**, so adding a material does not need a pairwise rule for every other material.
+
+This PR deliberately contains no new materials, shaders or Godot wiring. Those are integration work, left to the material-addition pass.
+
+## Source
+- Header: `native/include/cybersand/behaviours.hpp`. It holds `BehaviourProfile`, `MaterialSet` and `MaterialClass`, the primitive bits, and the per-cell state layout.
+- Implementation: `native/src/world_behaviours.inc`, included by `world.cpp`. It holds `World::set_behaviour_profiles` and `World::update_behaviours`.
+- Hooks:
+  - `World::update_cell` runs a profiled material's primitives **instead of** its rule kernel.
+  - `World::rule_is_active` keeps profiled materials scheduled.
+- Tests: `native/tests/test_world.cpp`, the five `behaviour …` cases. The core suite passes 198 tests on Windows with LLVM-MinGW clang 23.1.0, -O1.
+
+## How a material uses it
+A `BehaviourProfile` row names a material, the primitive bits it uses, and the parameters for each primitive.
+
+Roles such as `food`, `attract`, `repel`, `deposit_at`, `signal_trigger` and `signal_target` are `MaterialSet`s. A set matches explicit materials and/or whole classes: hot (Fire, Lava, Spark, MoltenGlass), liquid, powder, solid, gas, agent and combustible.
+
+For example, "flee anything hot" is `repel.add_classes(kClassHot)`. It keeps working for every hot material added later.
+
+`World::set_behaviour_profiles(rows, n)` installs up to 16 rows at once. It refuses, and changes nothing, if:
+- a material appears twice;
+- a row's material is Empty;
+- a row combines Signal and Lattice, which both own `state_b`.
+
+## Primitives
+
+| Primitive | Mechanism | Bounded work per update |
+|---|---|---|
+| **Lattice** | Support distance in `state_b`:<br>• 0 when resting on a non-lattice cell;<br>• the cell below's value when standing on lattice;<br>• otherwise 1 + the best side or top neighbour.<br>Cells beyond `span` fall. A cluster without ground counts upwards until it passes `span` and falls, so nothing floats. Diagonal beams fall too, which fixes the "floating plank" seen in the ENDAMPEN cohesion test. Towers on ground stand at any height; cantilevers reach `span` cells. | 4 reads |
+| **Signal** | Excitable medium: rest, then excited, then refractory. An excited cell holds one of two values by tick parity for two ticks. A resting neighbour therefore reads "excited last tick" whatever the scan order, so pulses travel **exactly one cell per tick in every direction**. There is no scan-order streaking or skipping, which would read as strobing.<br>Triggers: any `signal_trigger` member touching the cell.<br>Output: an excited cell converts a touching `signal_target` member into `signal_product`, for example a fuse lighting Gunpowder. | 4 reads + 1 write |
+| **Wander** | Persistent heading with a random turn 1 update in 2^`turn_chance_log2`. | — |
+| **Seek** | `probes` random straight-line samples up to `sense_radius`. On a `repel` hit, turn away; on an `attract` hit, turn toward. | `probes` reads |
+| **Align** | Adopt the majority heading of same-material neighbours (flocking bands). | 8 reads |
+| **Carry** | Pick up one grain of `carry`. Put it down beside a `deposit_at` member, in an empty cell that rests on something. A pickup or drop uses that update's move. Grains are conserved: the test checks grains on the ground plus grains carried, every tick. | 4–8 reads |
+| **Metabolise** | Eat a touching `food` member, which becomes `food_waste`, and gain `food_energy`. Lose 1 energy 1 update in 2^`starve_chance_log2`; at 0 the agent becomes `remains`. | 4 reads |
+| **Replicate** | At `replicate_energy`, write a child into an empty 4-neighbour. The parent and child split the energy, and the child takes the opposite heading. | 4 reads |
+
+**Agent movement:**
+- **Crawlers** (the default) need a non-empty 4-neighbour. Without one they fall. They can step up a one-cell ledge.
+- **Fliers** ignore gravity and surfaces.
+- **Pace:** moves happen 1 update in 2^`move_chance_log2`.
+- **Blocked:** an agent turns the same way each time (wall-following) instead of flip-flopping.
+
+**Bounded growth:** replication costs energy and energy comes only from food, so a colony is bounded by its food and then starves (tested). There is deliberately no global population counter. Other rules can destroy cells without telling the counter, so it would drift.
+
+**Live re-check:** every write that creates or consumes material first re-checks the live cell with `get()`. The kernel read cursor can lag a cell another agent changed this tick.
+
+## Per-cell state of a profiled material
+| Bits | Use |
+|---|---|
+| `state_a` 0–7 | energy (Metabolise, Replicate) |
+| `state_a` 8–9 | heading: +x, +y, −x, −y |
+| `state_a` 10 | carrying |
+| `state_a` 11 | blocked last move (wall-following direction) |
+| `state_b` | Signal phase, or Lattice support distance |
+
+## Flicker and strobing mitigations (by design)
+- **Signal:** the two-tick parity scheme gives isotropic, one-cell-per-tick pulses. Excited cells stay lit for two ticks, so a pulse is never a single-frame flash.
+- **Agents:**
+  - The `move_chance_log2` cadence and heading persistence stop jitter from moving every tick.
+  - Wall-following stops oscillation at obstacles.
+  - Pickups and drops do not also move.
+- **Lattice:** there is no slide jitter, because held cells do not move at all.
+- **Presentation (recommended for the integrator):** add active materials to `is_temporally_smoothed_material` in `material_palette.gdshader`, so moving agents cross-fade instead of popping.
+
+## Example recipes for the material pass
+Each is one profile row plus a material definition, appearance and catalogue entry.
+- **Nanite swarm:** Wander + Seek (`attract` Metal, `repel` hot) + Align, flying, `move_chance_log2` 1.
+- **Grey-goo-safe nanite colony:** Metabolise (food Metal, waste Rust) + Replicate + Wander. Bounded by available Metal; starved units become Dust.
+- **Synth-ants:** Wander + Carry (carry Sand, deposit_at Sand) on surfaces. Gives emergent mound-building from scattered grains.
+- **Termite bots:** Metabolise (food Wood, waste Empty) + Wander. Tunnels through Wood, starves without it.
+- **Fuse or nerve wire:** Signal (trigger the hot class or Spark; target Gunpowder, product Fire). Also suits detonation chains and "the swarm wakes up" triggers.
+- **Self-assembling scaffold:** Lattice with span 4–8. Bridges and cantilevers that never float.
+- **Fire-fleeing swarm:** Wander + Seek (`repel` hot class) + Align.
+- **Repair nanites:** Metabolise (food Rust, waste Metal). They turn Rust back into Metal while fed. Nothing else is needed.
+
+## Not yet (candidates for further primitives)
+- **Pheromone/trail field:** agents leave a short-lived marker that others Seek, giving ant trails. It needs a marker material or a sparse side field.
+- **Dry-sensitive:** dangerous when dry. It fits the ENDAMPEN absorption table (draft PR #955) as a reverse-quench mechanism.
+- **Signal-driven agents:** pulses switch agents between Wander and Seek modes, or trigger Replicate.
+- **Timers, phase-change and swelling:** swelling would consume real liquid quantity, which needs quantity-ledger accounting.
+- **Mixed Signal and Lattice:** today they cannot share `state_b`. A future layout could pack a 4-bit support distance and a 4-bit phase.
+
+## Integration notes
+- **Agent edges:** agents can walk off the reserved simulation region and vanish, like any moved cell. The tests use a closed box.
+- **Mite as a stand-in:** the tests use Mite and Paste only as stand-in materials. Profiling a legacy material replaces its kernel, so production rows should use new materials.
+- **Profile owner:** profiles are World runtime configuration. A level or preset will need an owner: catalogue data, the GDExtension adapter and save/replay.
+- **Determinism:** all randomness is `deterministic_random(x, y, tick, stream)`. Behaviour depends on scan order no more than existing kernels do.
+- **Catalogue:** expect material catalogue and documentation-index updates when real materials are added.

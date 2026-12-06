@@ -3442,6 +3442,174 @@ void test_int000_sparse_schema_shadow_equivalence() {
 }
 
 
+namespace behaviour_tests {
+using cybersand::BehaviourProfile;
+using cybersand::MaterialSet;
+
+World floor_world() {
+    World world;
+    world.reserve_region({0, 0, 128, 128});
+    // A closed box: agents that walk off the reserved region would vanish.
+    for (std::int64_t x = 0; x < 128; ++x) {
+        world.set(x, 100, Material::Wall);
+        world.set(x, 2, Material::Wall);
+    }
+    for (std::int64_t y = 2; y <= 100; ++y) {
+        world.set(2, y, Material::Wall);
+        world.set(125, y, Material::Wall);
+    }
+    return world;
+}
+
+std::size_t count(const World& world, Material m, std::int64_t y0 = 0, std::int64_t y1 = 128) {
+    std::size_t n = 0;
+    for (std::int64_t y = y0; y < y1; ++y)
+        for (std::int64_t x = 0; x < 128; ++x)
+            if (world.stored_material(x, y) == m) ++n;
+    return n;
+}
+}  // namespace behaviour_tests
+
+void test_behaviour_profiles_validate() {
+    using namespace behaviour_tests;
+    World world = floor_world();
+    BehaviourProfile bad{};
+    bad.material = Material::Sand;
+    bad.primitives = cybersand::kBehaveSignal | cybersand::kBehaveLattice;
+    require(!world.set_behaviour_profiles(&bad, 1), "Signal+Lattice row accepted");
+    std::array<BehaviourProfile, 2> dup{};
+    dup[0].material = dup[1].material = Material::Sand;
+    require(!world.set_behaviour_profiles(dup.data(), 2), "duplicate material accepted");
+    require(world.behaviour_profile_count() == 0, "rejected profiles were installed");
+}
+
+void test_behaviour_lattice_support() {
+    using namespace behaviour_tests;
+    World world = floor_world();
+    BehaviourProfile lattice{};
+    lattice.material = Material::Sand;
+    lattice.primitives = cybersand::kBehaveLattice;
+    lattice.span = 3;
+    require(world.set_behaviour_profiles(&lattice, 1), "lattice profile rejected");
+    for (std::int64_t y = 61; y < 100; ++y) world.set(45, y, Material::Wall);
+    for (std::int64_t x = 45; x < 53; ++x) world.set(x, 60, Material::Sand);       // cantilever
+    for (std::int64_t y = 80; y < 100; ++y) world.set(20, y, Material::Sand);      // tower
+    for (std::int64_t i = 0; i < 8; ++i) {                                         // floating
+        world.set(80 + i, 30 + i, Material::Sand);                                 // diagonal beam
+        world.set(81 + i, 30 + i, Material::Sand);
+    }
+    for (int tick = 0; tick < 150; ++tick) (void)world.tick();
+    std::size_t beam = 0;
+    for (std::int64_t x = 45; x < 53; ++x)
+        if (world.stored_material(x, 60) == Material::Sand) ++beam;
+    require(beam == 4, "lattice cantilever did not hold exactly span+1 cells");
+    require(count(world, Material::Sand, 80, 100) >= 20, "grounded lattice tower fell");
+    require(count(world, Material::Sand, 25, 45) == 0, "floating diagonal lattice did not fall");
+}
+
+void test_behaviour_signal_relay() {
+    using namespace behaviour_tests;
+    World world = floor_world();
+    BehaviourProfile wire{};
+    wire.material = Material::Paste;
+    wire.primitives = cybersand::kBehaveSignal;
+    wire.signal_trigger.add(Material::Stone);
+    wire.signal_target.add(Material::Gunpowder);
+    wire.signal_product = Material::Fire;
+    require(world.set_behaviour_profiles(&wire, 1), "signal profile rejected");
+    for (std::int64_t x = 20; x <= 60; ++x) world.set(x, 50, Material::Paste);
+    world.set(19, 50, Material::Stone);
+    world.set(19, 51, Material::Wall);
+    for (std::int64_t x = 60; x <= 62; ++x) world.set(x, 51, Material::Wall);  // Gunpowder must not slide off
+    world.set(62, 50, Material::Wall);
+    world.set(61, 50, Material::Gunpowder);
+    for (int tick = 0; tick < 30; ++tick) (void)world.tick();
+    require(world.stored_material(61, 50) == Material::Gunpowder, "pulse outran one cell per tick");
+    for (int tick = 0; tick < 30; ++tick) (void)world.tick();
+    require(world.stored_material(61, 50) != Material::Gunpowder, "pulse did not reach the far end");
+    require(count(world, Material::Paste) == 41, "signal medium changed material");
+}
+
+void test_behaviour_carry_conserves_grains() {
+    using namespace behaviour_tests;
+    World world = floor_world();
+    BehaviourProfile ant{};
+    ant.material = Material::Mite;
+    ant.primitives = cybersand::kBehaveWander | cybersand::kBehaveCarry;
+    ant.carry = Material::Sand;
+    ant.deposit_at.add(Material::Sand);
+    ant.move_chance_log2 = 1;
+    require(world.set_behaviour_profiles(&ant, 1), "carry profile rejected");
+    for (std::int64_t x = 10; x < 120; x += 4) world.set(x, 99, Material::Sand);
+    for (std::int64_t x = 12; x < 120; x += 12) world.set(x, 99, Material::Mite);
+    const auto grains = count(world, Material::Sand);
+    std::size_t carrying_max = 0;
+    for (int tick = 0; tick < 1500; ++tick) {
+        (void)world.tick();
+        std::size_t carried = 0;
+        for (std::int64_t y = 0; y < 128; ++y)
+            for (std::int64_t x = 0; x < 128; ++x)
+                if (world.stored_material(x, y) == Material::Mite &&
+                    cybersand::behaviour_carrying(world.stored_state_a(x, y))) ++carried;
+        carrying_max = std::max(carrying_max, carried);
+        require(count(world, Material::Sand) + carried == grains, "carry created or destroyed grains");
+    }
+    require(carrying_max > 0, "no agent ever picked up a grain");
+}
+
+void test_behaviour_seek_flee_and_lifecycle() {
+    using namespace behaviour_tests;
+    // Flee: flying agents beside Lava (class Hot) move away from it.
+    {
+        World world = floor_world();
+        BehaviourProfile drone{};
+        drone.material = Material::Mite;
+        drone.primitives = cybersand::kBehaveWander | cybersand::kBehaveSeek;
+        drone.flies = true;
+        drone.repel.add_classes(cybersand::kClassHot);
+        drone.sense_radius = 12;
+        drone.probes = 4;
+        require(world.set_behaviour_profiles(&drone, 1), "seek profile rejected");
+        for (std::int64_t y = 40; y < 100; ++y) world.set(30, y, Material::Wall);
+        for (std::int64_t y = 40; y < 100; ++y) world.set(28, y, Material::Wall);
+        for (std::int64_t y = 41; y < 100; ++y) world.set(29, y, Material::Lava);
+        for (std::int64_t y = 50; y < 90; y += 4) world.set(34, y, Material::Mite);
+        for (int tick = 0; tick < 400; ++tick) (void)world.tick();
+        std::size_t near = 0, total = 0;
+        for (std::int64_t y = 0; y < 128; ++y)
+            for (std::int64_t x = 0; x < 128; ++x)
+                if (world.stored_material(x, y) == Material::Mite) {
+                    ++total;
+                    if (x < 40) ++near;
+                }
+        require(total == 10, "flying agents were lost");
+        require(near <= 2, "agents did not flee the hot wall");
+    }
+    // Metabolise + Replicate: a colony grows on Wood, eats it, then starves.
+    {
+        World world = floor_world();
+        BehaviourProfile grub{};
+        grub.material = Material::Mite;
+        grub.primitives = cybersand::kBehaveWander | cybersand::kBehaveMetabolise | cybersand::kBehaveReplicate;
+        grub.food.add(Material::Wood);
+        grub.starve_chance_log2 = 1;
+        require(world.set_behaviour_profiles(&grub, 1), "lifecycle profile rejected");
+        for (std::int64_t y = 90; y < 100; ++y)
+            for (std::int64_t x = 50; x < 60; ++x) world.set(x, y, Material::Wood);
+        require(world.set_cell_state(55, 89, Material::Mite, cybersand::behaviour_state(120U, 0U, false), 0U),
+                "grub setup failed");
+        std::size_t peak = 0;
+        for (int tick = 0; tick < 4000; ++tick) {
+            (void)world.tick();
+            if (tick % 50 == 0) peak = std::max(peak, count(world, Material::Mite));
+        }
+        require(peak >= 3, "colony never replicated");
+        require(count(world, Material::Wood) < 100, "colony ate nothing");
+        require(count(world, Material::Mite) == 0 || count(world, Material::Wood) > 0,
+                "colony outlived its food");
+    }
+}
+
 void test_serialized_relocation_preserves_payload() {
     World world;
     world.reserve_region({0, 0, 128, 128});
@@ -4205,6 +4373,11 @@ int main(int argc, char** argv) {
         {"Water experiment worker parity", test_water_experiment_policy_worker_parity},
         {"default Water experiment state-hash correspondence", test_water_experiment_default_state_hash_correspondence},
         {"optional temperature movement", test_optional_temperature_moves_across_chunk},
+        {"behaviour profiles validate", test_behaviour_profiles_validate},
+        {"behaviour lattice support", test_behaviour_lattice_support},
+        {"behaviour signal relay", test_behaviour_signal_relay},
+        {"behaviour carry conserves grains", test_behaviour_carry_conserves_grains},
+        {"behaviour seek/flee and life cycle", test_behaviour_seek_flee_and_lifecycle},
         {"serialized relocation preserves payload", test_serialized_relocation_preserves_payload},
         {"preallocated hot path", test_preallocated_tick_has_no_owned_allocations},
         {"chunk capacity", test_chunk_capacity_fails_explicitly},

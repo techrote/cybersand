@@ -1,0 +1,259 @@
+// Composable material behaviour primitives (cybersand/behaviours.hpp).
+// Every write that creates or consumes material re-checks the live cell with
+// get(): the kernel read cursor can lag a cell another agent changed this tick,
+// and a blind write there would destroy it (seen as a carry-grain leak).
+// Included by world.cpp after KernelReadCursor; opt-in via
+// World::set_behaviour_profiles. Bounded work per cell: at most the
+// 4-neighbourhood, a 3x3 heading count and `probes` distant reads.
+
+namespace {
+
+[[nodiscard]] bool behaviour_set_contains(const MaterialSet& set, Material m) noexcept {
+    const auto id = static_cast<unsigned>(m);
+    if (id < 256U && ((set.bits[id >> 6U] >> (id & 63U)) & 1U) != 0U) return true;
+    if (set.classes == 0U || m == Material::Empty) return false;
+    const auto state = MaterialRules::descriptor(m).state;
+    return ((set.classes & kClassHot) != 0U && is_hot(m)) ||
+           ((set.classes & kClassLiquid) != 0U && state == MaterialState::Liquid) ||
+           ((set.classes & kClassPowder) != 0U && state == MaterialState::Powder) ||
+           ((set.classes & kClassSolid) != 0U && state == MaterialState::Solid) ||
+           ((set.classes & kClassGas) != 0U && state == MaterialState::Gas) ||
+           ((set.classes & kClassAgent) != 0U && state == MaterialState::Agent) ||
+           ((set.classes & kClassCombustible) != 0U && is_combustible(m));
+}
+
+constexpr std::array<std::array<std::int64_t, 2>, 4> kBehaviourStep{{{1, 0}, {0, 1}, {-1, 0}, {0, -1}}};
+
+}  // namespace
+
+bool World::set_behaviour_profiles(const BehaviourProfile* profiles, std::size_t count) noexcept {
+    if (count > kMaxBehaviourProfiles || (count != 0U && profiles == nullptr)) return false;
+    std::array<std::uint8_t, 256> slots{};
+    slots.fill(kNoBehaviour);
+    for (std::size_t i = 0; i < count; ++i) {
+        const auto& p = profiles[i];
+        const auto id = static_cast<std::size_t>(p.material);
+        if (p.material == Material::Empty || id >= kMaterialDefinitions.size() ||
+            slots[id] != kNoBehaviour) return false;
+        // Signal and Lattice both own state_b.
+        if ((p.primitives & kBehaveSignal) != 0U && (p.primitives & kBehaveLattice) != 0U) return false;
+        slots[id] = static_cast<std::uint8_t>(i);
+    }
+    for (std::size_t i = 0; i < count; ++i) behaviour_profiles_[i] = profiles[i];
+    behaviour_profile_count_ = count;
+    behaviour_slots_ = slots;
+    return true;
+}
+
+std::size_t World::behaviour_profile_count() const noexcept { return behaviour_profile_count_; }
+
+bool World::update_behaviours(const BehaviourProfile& p, Material material, std::int64_t x,
+                              std::int64_t y, JobEffects* effects, const KernelReadCursor& cursor) {
+    auto a = state_a(x, y);
+    auto b = state_b(x, y);
+    bool changed = false;
+    const auto chance = [&](std::uint32_t stream, std::uint8_t log2) {
+        return log2 == 0U || (deterministic_random(x, y, stream) & ((1U << (log2 & 7U)) - 1U)) == 0U;
+    };
+    // First 4-neighbour (random start) whose material is in `set`.
+    const auto find_touching = [&](const MaterialSet& set, std::int64_t& ox, std::int64_t& oy) {
+        if (set.empty()) return false;
+        const auto start = deterministic_random(x, y, 230U);
+        for (unsigned i = 0; i < 4U; ++i) {
+            const auto& s = kBehaviourStep[(start + i) & 3U];
+            if (behaviour_set_contains(set, cursor.visible(x + s[0], y + s[1]))) {
+                ox = x + s[0];
+                oy = y + s[1];
+                return true;
+            }
+        }
+        return false;
+    };
+    const auto make = [&](std::int64_t tx, std::int64_t ty, Material product) {
+        const auto& d = MaterialRules::descriptor(product);
+        return write_cell(tx, ty, product, d.initial_state_a, d.initial_state_b, effects);
+    };
+    const auto commit = [&]() {
+        if (a != state_a(x, y) || b != state_b(x, y))
+            changed = write_cell(x, y, material, a, b, effects) || changed;
+    };
+    std::int64_t tx = 0, ty = 0;
+
+    // --- Life cycle: Metabolise, Replicate -------------------------------
+    auto energy = behaviour_energy(a);
+    if ((p.primitives & kBehaveMetabolise) != 0U) {
+        if (find_touching(p.food, tx, ty) && behaviour_set_contains(p.food, get(tx, ty)) && chance(231U, 1U)) {
+            changed = make(tx, ty, p.food_waste) || changed;
+            energy = static_cast<std::uint8_t>(std::min<unsigned>(255U, energy + p.food_energy));
+        } else if (chance(232U, p.starve_chance_log2)) {
+            if (energy <= 1U) return make(x, y, p.remains) || changed;  // starved
+            --energy;
+        }
+    }
+    if ((p.primitives & kBehaveReplicate) != 0U && energy >= p.replicate_energy) {
+        const auto start = deterministic_random(x, y, 233U);
+        for (unsigned i = 0; i < 4U; ++i) {
+            const auto& s = kBehaviourStep[(start + i) & 3U];
+            if (cursor.visible(x + s[0], y + s[1]) != Material::Empty ||
+                get(x + s[0], y + s[1]) != Material::Empty) continue;  // live re-check
+            const auto half = static_cast<std::uint8_t>(energy / 2U);
+            // Child gets half the energy and the opposite heading (spreads out).
+            changed = write_cell(x + s[0], y + s[1], material,
+                                 behaviour_state(half, static_cast<std::uint8_t>((behaviour_heading(a) + 2U) & 3U), false),
+                                 0U, effects) || changed;
+            energy = static_cast<std::uint8_t>(energy - half);
+            break;
+        }
+    }
+    a = static_cast<std::uint16_t>((a & 0xFF00U) | energy);
+
+    // --- Signal: excitable medium ----------------------------------------
+    // Excited cells hold one of two values by tick parity and stay excited for
+    // two ticks, so a resting cell reads "excited last tick" whatever the scan
+    // order: pulses advance exactly one cell per tick in every direction.
+    if ((p.primitives & kBehaveSignal) != 0U) {
+        const std::uint8_t now = (tick_index_ & 1U) != 0U ? 2U : 1U;
+        const std::uint8_t prev = now == 1U ? 2U : 1U;
+        if (b == kSignalRest) {
+            bool fire = find_touching(p.signal_trigger, tx, ty);
+            for (unsigned i = 0; !fire && i < 4U; ++i) {
+                const auto& s = kBehaviourStep[i];
+                fire = cursor.visible(x + s[0], y + s[1]) == material && state_b(x + s[0], y + s[1]) == prev;
+            }
+            if (fire) b = now;
+        } else if (signal_excited(b)) {
+            if (b == now) b = 3U;  // excited two ticks: recover
+            if (p.signal_product != Material::Empty && find_touching(p.signal_target, tx, ty) &&
+                behaviour_set_contains(p.signal_target, get(tx, ty)))
+                changed = make(tx, ty, p.signal_product) || changed;
+        } else {
+            b = b >= static_cast<std::uint8_t>(2U + std::max<std::uint8_t>(p.refractory, 1U))
+                    ? kSignalRest : static_cast<std::uint8_t>(b + 1U);
+        }
+        if (b != kSignalRest) keep_cell_active(x, y, effects);
+    }
+
+    // --- Lattice: supported structure --------------------------------------
+    // Support distance: 0 on non-lattice ground, the cell below's value when
+    // standing on lattice, else 1 + the best side/top lattice neighbour. A
+    // cluster without ground counts up past `span` and falls (no floating).
+    if ((p.primitives & kBehaveLattice) != 0U) {
+        const auto below = cursor.visible(x, y + 1);
+        unsigned support = 255U;
+        if (below != Material::Empty && below != material) support = 0U;
+        else if (below == material) support = state_b(x, y + 1);
+        for (unsigned i = 0; i < 4U; ++i) {
+            const auto& s = kBehaviourStep[i];
+            if (s[1] == 1) continue;  // below handled above
+            if (cursor.visible(x + s[0], y + s[1]) == material)
+                support = std::min<unsigned>(support, state_b(x + s[0], y + s[1]) + 1U);
+        }
+        b = static_cast<std::uint8_t>(std::min<unsigned>(support, 255U));
+        const bool support_changed = b != state_b(x, y);
+        commit();
+        if (support_changed || b > p.span) keep_cell_active(x, y, effects);
+        if (b > p.span) {
+            if (try_move(material, x, y, x, y + 1, true, effects)) return true;
+            const auto d = deterministic_direction(x, y);
+            if (try_move(material, x, y, x + d, y + 1, true, effects)) return true;
+        }
+        return changed;
+    }
+
+    // --- Agents: Wander, Seek, Align, Carry -----------------------------------
+    const std::uint16_t agent_bits = kBehaveWander | kBehaveSeek | kBehaveAlign | kBehaveCarry;
+    if ((p.primitives & agent_bits) == 0U) {
+        commit();
+        return changed;
+    }
+    keep_cell_active(x, y, effects);  // agents stay scheduled; cost scales with agents
+    auto heading = behaviour_heading(a);
+    bool carrying = behaviour_carrying(a);
+    const bool stuck = (a & (1U << 11U)) != 0U;
+    // Crawlers need a non-empty 4-neighbour; otherwise they fall.
+    const auto surface_at = [&](std::int64_t cx, std::int64_t cy) {
+        for (const auto& s : kBehaviourStep) {
+            const auto m = cursor.visible(cx + s[0], cy + s[1]);
+            if (m != Material::Empty && !(cx + s[0] == x && cy + s[1] == y)) return true;
+        }
+        return false;
+    };
+    if (!p.flies && !surface_at(x, y)) {
+        a = behaviour_state(energy, heading, carrying);
+        commit();
+        return try_move(material, x, y, x, y + 1, true, effects) || changed;
+    }
+    bool acted = false;  // a pickup or drop uses this update's move
+    if ((p.primitives & kBehaveCarry) != 0U && p.carry != Material::Empty) {
+        if (!carrying) {
+            MaterialSet carry_set{};
+            carry_set.add(p.carry);
+            if (find_touching(carry_set, tx, ty) && get(tx, ty) == p.carry &&
+                chance(234U, p.pickup_chance_log2)) {
+                changed = write_cell(tx, ty, Material::Empty, 0U, 0U, effects) || changed;
+                carrying = true;
+                acted = true;
+            }
+        } else if (find_touching(p.deposit_at, tx, ty)) {
+            // Drop into an empty 4-neighbour that rests on something.
+            for (const auto& s : kBehaviourStep) {
+                if (s[1] == -1) continue;  // never onto its own back
+                const auto dx = x + s[0], dy = y + s[1];
+                if (cursor.visible(dx, dy) == Material::Empty && get(dx, dy) == Material::Empty &&
+                    cursor.visible(dx, dy + 1) != Material::Empty) {
+                    changed = make(dx, dy, p.carry) || changed;
+                    carrying = false;
+                    acted = true;
+                    break;
+                }
+            }
+        }
+    }
+    if ((p.primitives & kBehaveAlign) != 0U && chance(235U, 1U)) {
+        std::array<unsigned, 4> votes{};
+        for (std::int64_t oy = -1; oy <= 1; ++oy)
+            for (std::int64_t ox = -1; ox <= 1; ++ox)
+                if ((ox != 0 || oy != 0) && cursor.visible(x + ox, y + oy) == material)
+                    ++votes[behaviour_heading(state_a(x + ox, y + oy))];
+        unsigned best = heading;
+        for (unsigned h = 0; h < 4U; ++h)
+            if (votes[h] > votes[best]) best = h;
+        heading = static_cast<std::uint8_t>(best);
+    }
+    if ((p.primitives & kBehaveSeek) != 0U) {
+        for (unsigned probe = 0; probe < p.probes; ++probe) {
+            const auto r = deterministic_random(x, y, 236U + probe);
+            const unsigned d = r & 3U;
+            const auto dist = static_cast<std::int64_t>(1U + ((r >> 2U) % std::max<unsigned>(p.sense_radius, 1U)));
+            const auto seen = cursor.visible(x + kBehaviourStep[d][0] * dist, y + kBehaviourStep[d][1] * dist);
+            if (behaviour_set_contains(p.repel, seen)) { heading = static_cast<std::uint8_t>((d + 2U) & 3U); break; }
+            if (behaviour_set_contains(p.attract, seen)) { heading = static_cast<std::uint8_t>(d); break; }
+        }
+    }
+    if ((p.primitives & kBehaveWander) != 0U && chance(240U, p.turn_chance_log2))
+        heading = static_cast<std::uint8_t>((heading + ((deterministic_random(x, y, 241U) & 1U) != 0U ? 1U : 3U)) & 3U);
+
+    bool now_stuck = false;
+    std::int64_t mx = x, my = y;
+    if (!acted && chance(242U, p.move_chance_log2)) {
+        const auto& s = kBehaviourStep[heading];
+        const auto nx = x + s[0], ny = y + s[1];
+        if (cursor.visible(nx, ny) == Material::Empty && (p.flies || surface_at(nx, ny))) {
+            mx = nx;
+            my = ny;
+        } else if (!p.flies && s[1] == 0 && cursor.visible(x, y - 1) == Material::Empty &&
+                   cursor.visible(nx, ny - 1) == Material::Empty) {
+            mx = nx;  // step up over a one-cell ledge
+            my = ny - 1;
+        } else {
+            // Blocked: turn consistently (wall-following) rather than
+            // flip-flopping, which reads as flicker.
+            heading = static_cast<std::uint8_t>((heading + (stuck ? 3U : 1U)) & 3U);
+            now_stuck = true;
+        }
+    }
+    a = behaviour_state(energy, heading, carrying, now_stuck);
+    commit();
+    if (mx != x || my != y) changed = try_move(material, x, y, mx, my, false, effects) || changed;
+    return changed;
+}
