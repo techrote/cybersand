@@ -31,14 +31,20 @@ func _input_point(viewport: Viewport, point: Vector2) -> Vector2:
 	return point
 
 
-func _mouse(viewport: Viewport, point: Vector2, pressed: bool) -> void:
+func _mouse(viewport: Viewport, point: Vector2, pressed: bool, global_state: bool = false) -> void:
 	var event := InputEventMouseButton.new()
 	event.position = _input_point(viewport,point)
 	event.global_position = event.position
 	event.button_index = MOUSE_BUTTON_LEFT
 	event.button_mask = MOUSE_BUTTON_MASK_LEFT if pressed else 0
 	event.pressed = pressed
-	_input_viewport(viewport).push_input(event,true)
+	if global_state:
+		# A long material popup overlaps its opener. Godot's opening-release
+		# guard reads global Input state, which Viewport.push_input does not set.
+		event.window_id = root.get_window_id()
+		Input.parse_input_event(event)
+	else:
+		_input_viewport(viewport).push_input(event,true)
 
 
 func _motion(viewport: Viewport, point: Vector2, relative: Vector2 = Vector2.ZERO, held: bool = false) -> void:
@@ -71,12 +77,12 @@ func _button(node: Node, caption: String) -> BaseButton:
 	return null
 
 
-func _raw_click(control: Control) -> void:
+func _raw_click(control: Control, global_mouse: bool = false) -> void:
 	var point: Vector2 = control.get_global_transform_with_canvas() * (control.size * 0.5)
 	_motion(control.get_viewport(),point)
-	_mouse(control.get_viewport(),point,true)
+	_mouse(control.get_viewport(),point,true,global_mouse)
 	await process_frame
-	_mouse(control.get_viewport(),point,false)
+	_mouse(control.get_viewport(),point,false,global_mouse)
 	await process_frame
 
 
@@ -98,7 +104,7 @@ func _reveal(control: Control) -> void:
 	await process_frame
 
 
-func _click(control: Control, label: String) -> bool:
+func _click(control: Control, label: String, global_mouse: bool = false) -> bool:
 	if not check(is_instance_valid(control),label+" exists"): return false
 	await _reveal(control)
 	if not check(control.is_visible_in_tree() and control.size.x > 0 and control.size.y > 0,
@@ -106,17 +112,18 @@ func _click(control: Control, label: String) -> bool:
 	if control is BaseButton and not check(not control.disabled,label+" is enabled"): return false
 	control_rows.append({"label":label,"path":str(control.get_path()),
 		"rect":str(control.get_global_rect()),"window":control.get_window().title})
-	await _raw_click(control)
+	await _raw_click(control,global_mouse)
 	return true
 
 
-func _choose(selector: OptionButton, index: int, label: String) -> bool:
-	if not await _click(selector,label): return false
+func _choose(selector: OptionButton, index: int, label: String, global_mouse: bool = false) -> bool:
+	if not await _click(selector,label,global_mouse): return false
 	var popup: PopupMenu = selector.get_popup()
 	if not check(popup.visible,label+" actual popup opens"): return false
 	popup.grab_focus()
 	await process_frame
-	var route := {"label":label,"wanted":index,"before":selector.selected,"focused_initial":popup.get_focused_item()}
+	var route := {"label":label,"wanted":index,"before":selector.selected,"focused_initial":popup.get_focused_item(),
+		"mouse_route":"global_input" if global_mouse else "viewport"}
 	# The real popup may initially have no focused row (-1). Home is not a
 	# portable PopupMenu action; navigate the actual reported focus instead.
 	for step: int in range(selector.item_count + 1):
@@ -518,8 +525,8 @@ func _author() -> void:
 	# post-close input must not touch a selector or change focus indirectly.
 	# The ordinary material picker also updates applied.material; the direct
 	# editor helper used for earlier fixtures intentionally does not do that.
-	if not await _choose(wb._material,wb._material.get_item_index(40),"Pre-Lab ordinary material change"): return
-	if not await _choose(wb._material,wb._material.get_item_index(31),"Pre-Lab authored paint material"): return
+	if not await _choose(wb._material,wb._material.get_item_index(40),"Pre-Lab ordinary material change",true): return
+	if not await _choose(wb._material,wb._material.get_item_index(31),"Pre-Lab authored paint material",true): return
 	wb._brush.value = 4
 	if not check(editor.material_id == 31 and int(wb.applied.material) == 31
 		and int(wb._brush.value) == 4 and int(wb.applied.brush) == 4,

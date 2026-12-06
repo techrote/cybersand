@@ -272,6 +272,11 @@ def authoring_receipt(receipt, footer, phase, arm, source, runtime, evidence, pr
                 and saved.get("process_id") == receipt.get("process_id") and HEX64.fullmatch(str(saved.get("save_sha256", ""))),
                 "No source-bound authored save")
         profile = receipt.get("water_profile", {})
+        material_routes = [row for row in receipt.get("option_routes", []) if row.get("label") in (
+            "Pre-Lab ordinary material change", "Pre-Lab authored paint material")]
+        require(len(material_routes) == 2 and all(row.get("mouse_route") == "global_input"
+                and row.get("after") == row.get("wanted") and row.get("popup_visible") is False for row in material_routes),
+                "Ordinary material dropdown must apply both real selections before Water Lab")
         require(profile.get("index") == 1 and profile.get("label") == "PF standard · calm reservoirs"
                 and profile.get("staging_preserved_world") is True
                 and profile.get("canvas_input_restored") is True

@@ -104,7 +104,8 @@ construction, not physical runtime continuation or the Undo stack.
 adds A/D/F coverage without reducing retained donor populations. It requires a
 graphical display and records engine, renderer, adapter, process, source
 commit/tree and native-library hash. It uses actual `Viewport.push_input` GUI
-routing without a focus override. Hosted GUI execution is not physical OS input
+routing, with global `Input.parse_input_event` for the material dropdown's
+opening-click guard. Hosted GUI execution is not physical OS input
 or owner-machine acceptance.
 
 Both phases now launch with the actual primary user argument `--workbench`.
@@ -290,3 +291,17 @@ selection. The focused witness now chooses its pre-Lab material through the
 ordinary dropdown and verifies both the editor and authored selection before
 opening the Lab. It still performs no selector or focus operation after Close.
 The failed attempt remains visible and contributes no completed A/D/F result.
+
+The third attempt at `0aab76dec75978a683959810a54a7d8f35bc120e` stopped
+when its new material-popup click selected a row on release. Focused graphical
+diagnostics showed the visible 258×26 control at (304,72), unobscured within the
+shelf, and its long popup extending to (304,0,266,1080). Direct viewport input
+left the global mouse mask at zero, so the popup lacked its opening-click
+guard. The same events through global Input produced mask 1 on press and 0 on
+release, retained the selected row and kept the menu open. The pinned
+[Godot 4.7 PopupMenu implementation](https://github.com/godotengine/godot/blob/4.7-stable/scene/gui/popup_menu.cpp)
+reads this global mask in its post-popup notification and uses it to guard the
+opening release. Only the material-picker mouse route changes in the fixture.
+Both actual dropdown selections remain required; the post-Lab gesture still
+begins directly on the canvas without a selector or focus action. No application
+dropdown, layout, native policy or default is changed by this correction.
