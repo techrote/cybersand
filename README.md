@@ -70,9 +70,9 @@ The existing showcases and test environments are both creative specimens and lab
 | **Blacksite Nine** | A continuous industrial complex of nine interconnected districts, from fortified laboratories to flooded underground machinery. [Guide](docs/operations/blacksite-nine-demo.md) |
 | **Neon Reliquary and the city below** | A machine cathedral, dense homes, technological sewers and a drowned industrial landscape. [Guide](docs/operations/neon-reliquary-demo.md) |
 | **Deepworks** | A layered exhibition of material reactions, architectural specimens and physical experiments across sixteen districts. [Guide](docs/operations/deepworks-exhibition.md) |
-| **Player Playground** | Mechanical and material-based locomotion experiments, including stunt vehicles, acrobatics, flight and steerable native materials. [Guide](docs/systems/player-control-playground.md) |
+| **Player Playground** | Mechanical and material-based locomotion experiments, including stunt vehicles, acrobatics, flight and steerable native materials. Launcher or `--player-playground`; `--player=acrobat` selects that preset. [Guide](docs/systems/player-control-playground.md) |
 | **Thunderbowl** | Actor-controller, manoeuvre and experimental policy test environments. [Guide](docs/systems/thunderbowl-control-reference.md) |
-| **Semantic Depth** | Procedurally generated places with related Play, rear, atmosphere and far projections. [Guide](docs/operations/semantic-depth-authoring.md) |
+| **Semantic Depth** | Procedurally generated places with related Play, rear, atmosphere and far projections. Launcher or `--semantic-depth`. [Guide](docs/operations/semantic-depth-authoring.md) |
 
 ![Neon Reliquary — an elaborate machine cathedral rendered in CyberSand](docs/images/neon-reliquary/overview.png)
 
@@ -133,6 +133,16 @@ records:
 | Reciprocal Gentek construction | [Consolidated source/delivery record](docs/operations/swarm456-unified-mainline.md) and [owner acceptance guide](docs/operations/swarm456-owner-acceptance.md). Existing controls remain opt-in; old evaluator results keep their original identity. |
 | World Art | [Unified pipeline](docs/tools/art-pipeline-unification.md), [viewer/capture](docs/tools/world-art-preview.md) and [source-specific evaluator](docs/tools/world-art-evaluation.md); art dimensions and native playable World limits differ. |
 | Behaviour and complete-game authoring | [Logic Workshop metastudy #801](https://github.com/techrote/cybersand/issues/801) remains research. General logic modules, scenario/interface authoring and a complete ISDGE remain planned directions. |
+| Presentation and physical playability | [PUBPRES evaluation](docs/operations/pubpres-playability-evaluation.md), [physical successor](docs/operations/pubpres-playability-final-001.md) and the [PLAY ownership ledger #305](https://github.com/techrote/cybersand/issues/305) retain their source-specific experiments, original negative controls and outstanding physical acceptance. |
+
+The Material Renaissance predecessor's sparse-rest performance failure and later
+botanical hosted failures remain in their original records. A later candidate,
+different host or owner-hardware success does not erase those outcomes. Follow
+the [canonical MicroScenarios programme graph](docs/operations/microscenarios-programme.md)
+for dependency order; issue numbers do not define the join order. The accepted
+[liquid preparation and receipt contract](docs/architecture/liquid-prepared-setup-and-receipts.md)
+keeps whole-cell Water, exact accounting and physical-state custody distinct from
+unfinished application, UX and Web work.
 
 The active parallel portfolio candidate reconciles CI/backlog work, opt-in wet
 Sand/material primitives and Workbench residuals. Its final qualification depends
@@ -165,6 +175,11 @@ From the feature launcher, choose a showcase or Shared Workbench. **F2** returns
 to the launcher and closes the current session. **F5** opens the articulated actor
 selector where supported. Existing painting, configuration, history and Save/Reopen
 controls remain available; shortcuts vary by host and feature, so follow its guide.
+**F11** opens Neon Reliquary, **Shift+F11** opens Blacksite Nine, and
+`--deepworks` opens the paused exhibition. Their guides retain camera, reset,
+layer, painting and authored-map controls. **Player Playground** uses **1–7**,
+**Tab**, **R**, **P** and **F** for preset, cycle, restart, pause and camera control;
+physical controller and human-feel acceptance remain separate from headless tests.
 
 Ordinary desktop launch fits an otherwise off-screen window to one usable monitor
 once. It leaves ordinary resizing and explicit evaluation geometry under caller
@@ -187,6 +202,7 @@ it is not complete deterministic replay capture.
 - [Local build and validation](docs/operations/local-build-and-validation.md) — pinned tools, runtimes and platform distinctions.
 - [Product intent](docs/reference/product-intent-and-priorities.md) · [Status and roadmap](docs/reference/status-and-roadmap.md) — direction and outstanding decisions.
 - [Validation evidence](docs/reference/validation-evidence.md) — dated, source-specific results and limitations.
+- [Source checkpoint and recovery](docs/operations/source-checkpoint-and-recovery.md) · [Current and historical validation](docs/operations/current-and-historical-validation.md) — retained M11 integrity and old checkpoint identities, separate from the current source/runtime and admission state.
 
 The repository contains extensive historical research, experiments, qualification evidence and retained negative results. Historical records are not current implementation instructions. Source, current contracts, owner decisions and exact qualification evidence serve different roles.
 

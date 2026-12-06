@@ -1,0 +1,21 @@
+{
+  "schema": "cybersand.portfolio-focused-cases.v1",
+  "scope": "Provisional source convergence only; original full consumers and six repeated readiness cases remain separate prerequisites.",
+  "cases": [
+    {"case": "test_window_placement", "label": "window-geometry", "extra_user_args": []},
+    {"case": "test_play_ui005_session_selection", "label": "session-selection-graphical", "extra_user_args": []},
+    {"case": "test_live_scenario_receipts", "label": "scenario-receipts", "extra_user_args": []},
+    {"case": "test_live_scenario_adoption", "label": "scenario-native-adoption", "extra_user_args": []},
+    {"case": "test_microscenario_workbench_lifecycle", "label": "scenario-lifecycle", "extra_user_args": [], "graphical": true},
+    {"case": "test_art_response_preparation", "label": "art-response-preparation", "extra_user_args": [], "graphical": true},
+    {"case": "test_art_workflow_extension", "label": "art-workflow-graphical", "extra_user_args": [], "graphical": true},
+    {"case": "test_liquid_physical_transaction", "label": "liquid-resource-order", "extra_user_args": []},
+    {"case": "test_prepared_admission_diagnostics", "label": "prepared-admission", "extra_user_args": []},
+    {"case": "test_workbench_failure_recovery", "label": "workbench-failure-recovery", "extra_user_args": []},
+    {"case": "test_material_primitive_configuration", "label": "material-configuration", "extra_user_args": []},
+    {"case": "test_material_primitive_render", "label": "material-opt-in-rendering", "extra_user_args": []},
+    {"case": "test_palette_shader_compile_bounds", "label": "palette-compile-bounds", "extra_user_args": []},
+    {"case": "test_material_primitives_worker", "label": "material-worker-default", "extra_user_args": []},
+    {"case": "test_material_primitives_worker", "label": "material-worker-all-opt-in", "extra_user_args": ["--sand-wetting", "--endampen-all", "--material-primitives"]}
+  ]
+}
