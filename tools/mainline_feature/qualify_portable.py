@@ -13,6 +13,7 @@ import importlib
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -22,6 +23,7 @@ sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 import package_mainline_feature as package
+from strata_generated_imports import DESCRIPTORS
 
 
 def read(path):
@@ -47,26 +49,47 @@ def process(command, folder, *, cwd, env, timeout):
     package.write(folder / "process.json", record)
     package.require(record["natural_exit"], "Process failed, timed out or retained children: " + str(folder))
     text = log.read_text(encoding="utf-8", errors="replace")
-    package.require(not any(marker in text for marker in ("SCRIPT ERROR:", "Parse Error:", "Compile Error:", "Failed to load script")),
-                    "Script failure in actual portable process: " + str(log))
+    package.require(not any(marker in text for marker in ("ERROR:", "Parse Error:", "Compile Error:", "Failed to load script")),
+                    "Engine or script failure in actual portable process: " + str(log))
     return record
 
 
+def generated_descriptor(root, name, before):
+    """Recognize only the six reviewed Godot 4.7 Strata texture descriptors.
+
+    The package ledger supplies committed-image custody without requiring Git
+    in the extracted evaluator. Only each new descriptor's random UID and line
+    endings may vary; settings, importer, source and cache destination are pinned.
+    """
+    expected = DESCRIPTORS.get(name)
+    if expected is None or before.get(name.removesuffix(".import")) != expected[0]:
+        return False
+    path = root / name
+    if not 1 <= path.stat().st_size <= 4096:
+        return False
+    data = path.read_bytes().replace(b"\r\n", b"\n")
+    normalized, count = re.subn(rb'^uid="uid://[a-z0-9]{1,20}"\n', b"", data, flags=re.MULTILINE)
+    return count == 1 and hashlib.sha256(normalized).hexdigest() == expected[1]
+
+
 def verify_import_delta(root, before):
-    """Import may generate Godot metadata, never replace executable/source data."""
+    """Preserve delivered settings and admit only reviewed generated metadata."""
     after = package.files(root, omit_manifest=False, omit_cache=True)
     for name, digest in before.items():
         package.require(name in after, "Import removed a delivered file: " + name)
         if after[name] != digest:
-            package.require(name.startswith("godot/") and name.endswith(".import"),
+            # The committed archive is canonical LF. An existing descriptor
+            # may acquire CRLF, but every authored setting and UID must remain
+            # byte-exact after this one known, reversible normalization.
+            descriptor = name.startswith("godot/") and name.endswith(".import")
+            package.require(descriptor and hashlib.sha256((root / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest() == digest,
                             "Import changed an immutable source/runtime file: " + name)
     for name in set(after) - set(before):
         path = root / name
         uid = name.startswith("godot/") and name.endswith((".gd.uid", ".gdshader.uid", ".gdextension.uid")) and name[:-4] in before
         if uid:
-            import re
             uid = path.stat().st_size <= 64 and re.fullmatch(rb"uid://[a-z0-9]{1,20}\r?\n?", path.read_bytes()) is not None
-        descriptor = name.startswith("godot/") and name.endswith(".import") and name[:-7] in before
+        descriptor = name.endswith(".import") and generated_descriptor(root, name, before)
         package.require(uid or descriptor, "Import created an unregistered execution file: " + name)
     return after
 

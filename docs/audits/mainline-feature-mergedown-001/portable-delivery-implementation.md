@@ -1,7 +1,7 @@
 # Cumulative portable delivery implementation
 
 Disposition: **Experimental / Draft / HOLD**. The assembler and independent
-consumer are implemented. Local qualification covers Python syntax and eleven
+consumer are implemented. Local qualification covers Python syntax and twenty
 bounded custody controls only. **No Windows executable, delivered archive,
 PowerShell launch, or extracted application campaign was executed by this
 specialist.** Actual source-matched Windows construction and execution remain
@@ -56,6 +56,10 @@ application source, native inputs, assets, generation recipes, relevant
 documentation, qualification helpers and dependency locks. Existing materialized
 Windows Rapier and reciprocal-generator LFS identities are checked by the
 retained stager. The app-local VC runtime and licences retain their verification.
+The retained VC stager returns the DLL SHA-256 string, which is checked against
+the staged DLL before entering vc_runtime_sha256. Build logs already written to
+their final candidate paths are retained without copying a file over itself;
+their attested size and hash are checked before and after retention.
 
 A package-local native observation manifest keeps the existing Water/host
 runtime identity route available. Its native source and file hash derive
@@ -120,8 +124,13 @@ from an unrelated working directory. The application must report an installed,
 actually drawn ordinary World and exit naturally.
 
 The consumer authenticates the byte-identical private runtime created by that
-launcher, allowing only Godot's import cache, imported descriptors and valid
-generated UIDs. It then freezes the resulting source/runtime inventory and
+launcher, allowing only Godot's import cache, valid generated UIDs, and the six
+exact reviewed Strata texture descriptors. Those descriptors bind the committed
+source-image hash and every import setting and resource path; only a newly
+generated UID and CRLF/LF spelling may vary. Existing delivered descriptors
+retain their authored settings and UIDs exactly, allowing only line-ending
+normalization against the canonical archived bytes. Arbitrary changed or new
+descriptors are refused. The consumer then freezes the resulting inventory and
 calls the shared run_interactions.run_population with a mandatory verifier
 before and after every process. All ten A–F graphical processes run for each
 extraction, preserving the original populations and strict reducer thresholds.
@@ -143,12 +152,23 @@ Executed locally:
     PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tools/mainline_feature -p test_portable.py -v
     git diff --check
 
-All eleven custody controls passed. They cover real ZIP round-trip/CRC hashing,
+All twenty custody controls passed. They cover real ZIP round-trip/CRC hashing,
 unexpected files, wrong hashes, case aliases, unsafe Windows member names,
-linked members, refusing an existing extraction destination, bounded import
-metadata, source/runtime replacement, invalid UIDs and wrong-source/toolchain
-records. These controls make no claim about native execution, graphical behavior
-or PowerShell parsing on Windows.
+linked members, refusing an existing extraction destination, exact generated
+import metadata, changes to authored import settings and UIDs, redirected
+resources, invalid or duplicated generated UIDs, unreviewed descriptors, changed
+source artwork, source/runtime replacement and wrong-source/toolchain records.
+They also exercise same-path build-log retention, changed-log refusal, the
+retained VC stager's actual digest return and mutation refusal, and actual
+naturally exiting subprocesses with clean and deliberately erroneous logs.
+
+Independent review found that the initial consumer admitted arbitrary changes
+to existing import descriptors. This followup removes that allowance. Both the
+delivered launcher and independent process reducer also reject every generic
+ERROR: line, retaining the existing run_case error policy even when a process
+exits zero. The launcher's userdata path uses a task-specific variable, avoiding
+PowerShell's automatic PROFILE variable. These controls make no claim about
+native execution, graphical behavior or PowerShell parsing on Windows.
 
 Outstanding execution is precise: production cross-build plus attestation;
 Windows assembler and actual launcher; authenticated published-artifact

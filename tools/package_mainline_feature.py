@@ -167,6 +167,21 @@ def runtime_view(source):
                 observation_scope="Native file and declared source only; mapped module and executed script binding remain unverified")
 
 
+def retain_build_log(source, destination, expected):
+    """Retain the attested bytes, including logs already at their final path."""
+    source, destination = Path(source), Path(destination)
+    regular(source.resolve())
+    require(sha(source) == expected["sha256"] and source.stat().st_size == expected["bytes"],
+            "Build log changed before retention: " + str(source))
+    if source.resolve() != destination.resolve():
+        if destination.exists():
+            regular(destination.absolute())
+        shutil.copyfile(source, destination)
+    regular(destination.resolve())
+    require(sha(destination) == expected["sha256"] and destination.stat().st_size == expected["bytes"],
+            "Retained build log differs: " + str(destination))
+
+
 def attest_build(args):
     require(os.environ.get("CYBERSAND_ALLOW_TOOLCHAIN_DRIFT", "0") == "0"
             and os.environ.get("CYBERSAND_DRY_RUN", "0") == "0", "Distribution refuses toolchain drift or dry run")
@@ -234,7 +249,7 @@ def attest_build(args):
     validate_build(source, runtime, receipt)
     require(not (args.native_candidate / BUILD_RECEIPT).exists(), "Build attestation already exists")
     for label, path in logs.items():
-        shutil.copyfile(path, args.native_candidate / (label + "-build.log"))
+        retain_build_log(path, args.native_candidate / (label + "-build.log"), receipt["build_logs"][label])
     write(args.native_candidate / BUILD_RECEIPT, receipt)
     print("MAINLINE_FEATURE_BUILD_ATTESTED " + json.dumps({"source_commit": source["source_commit"],
           "native_sha256": source["sha256"], "receipt_sha256": sha(args.native_candidate / BUILD_RECEIPT)}))
@@ -371,6 +386,8 @@ def build(args):
     for name in GODOT_NOTICES:
         shutil.copyfile(args.engine_notices / name, args.output / ("Godot-" + name))
     vc = retained.stage_vc_runtime(args.vc_runtime, args.output)
+    require(isinstance(vc, str) and HEX64.fullmatch(vc) and vc == sha(args.output / "vcruntime140.dll"),
+            "VC runtime stager did not return the staged DLL SHA-256")
     proof = args.output / "provenance"
     proof.mkdir()
     for name in (native.NAME, "runtime-identity.json", BUILD_RECEIPT, "godot-cpp-build.log", "extension-build.log"):
@@ -481,10 +498,10 @@ $env:CYBERSAND_SOURCE_REVISION=$ExpectedSource; $env:CYBERSAND_SOURCE_TREE=$mani
 $env:CYBERSAND_PAINT_NATIVE_SLICES=if ($Mode -eq 'scalar') {'0'} else {'1'}
 $env:CYBERSAND_PAINT_NATIVE_BURST=if ($Mode -eq 'native-burst') {'1'} else {'0'}
 $env:CYBERSAND_PAINT_HOTPATH_004='0'; $env:CYBERSAND_PAINT_CONTRACT_GATES='0'; $env:CYBERSAND_PAINT_CONTRACT_SAME_CYCLE='0'
-$profileBase=if ($Action -eq 'Smoke') { Join-Path $run 'userdata' } else { Join-Path $runBase 'userdata' }
+$featureUserdataBase=if ($Action -eq 'Smoke') { Join-Path $run 'userdata' } else { Join-Path $runBase 'userdata' }
 foreach ($variable in @('APPDATA','LOCALAPPDATA')) {
- $profile=Join-Path $profileBase $variable; [IO.Directory]::CreateDirectory($profile) | Out-Null
- [Environment]::SetEnvironmentVariable($variable,$profile,'Process')
+ $featureUserdataPath=Join-Path $featureUserdataBase $variable; [IO.Directory]::CreateDirectory($featureUserdataPath) | Out-Null
+ [Environment]::SetEnvironmentVariable($variable,$featureUserdataPath,'Process')
 }
 $engine=Join-Path $runtime $manifest.engine.console
 $project=Join-Path $runtime 'godot'
@@ -509,7 +526,7 @@ function Invoke-Godot([string]$label,[string[]]$arguments,[int]$seconds) {
   if ($started -and !$p.HasExited) { & taskkill.exe /PID $p.Id /T /F | Out-Null; $null=$p.WaitForExit(10000) }
   $out.Dispose(); $err.Dispose(); $p.Dispose()
  }
- if (Select-String -LiteralPath (Join-Path $run ($label+'.stdout.log')),(Join-Path $run ($label+'.stderr.log')) -Pattern 'SCRIPT ERROR:|Parse Error:|Compile Error:|Failed to load script' -Quiet) { throw "Script failure: $label" }
+ if (Select-String -LiteralPath (Join-Path $run ($label+'.stdout.log')),(Join-Path $run ($label+'.stderr.log')) -Pattern 'ERROR:|Parse Error:|Compile Error:|Failed to load script' -Quiet) { throw "Engine or script failure: $label" }
 }
 $success=$false
 try {

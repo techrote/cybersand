@@ -2,8 +2,10 @@
 from __future__ import annotations
 
 import copy
+import os
 from pathlib import Path
 import stat
+import struct
 import sys
 import tempfile
 import unittest
@@ -14,6 +16,50 @@ sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import package_mainline_feature as package
 import qualify_portable
+
+GENERATED_TEXTURE = """[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://abc123"
+path="res://.godot/imported/alpha-cutout.png-e55300f0a143bde734085e86b9d9e06e.ctex"
+metadata={
+"vram_texture": false
+}
+
+[deps]
+
+source_file="res://data/strata2/imports/alpha-cutout.png"
+dest_files=["res://.godot/imported/alpha-cutout.png-e55300f0a143bde734085e86b9d9e06e.ctex"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/uastc_level=0
+compress/rdo_quality_loss=0.0
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=false
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/channel_remap/red=0
+process/channel_remap/green=1
+process/channel_remap/blue=2
+process/channel_remap/alpha=3
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1
+"""
+TEXTURE = "godot/data/strata2/imports/alpha-cutout.png"
+AUTHORED_IMPORT = "godot/addons/godot-rapier2d/Radial2D.svg.import"
 
 
 class PortableControls(unittest.TestCase):
@@ -78,20 +124,72 @@ class PortableControls(unittest.TestCase):
         root = self.root / "runtime"
         (root / "godot").mkdir(parents=True)
         (root / "godot/a.gd").write_text("extends Node\n")
-        (root / "godot/image.png").write_bytes(b"image")
-        (root / "godot/image.png.import").write_text("authored descriptor")
+        for name in (TEXTURE, AUTHORED_IMPORT, AUTHORED_IMPORT.removesuffix(".import")):
+            path = root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes((ROOT / name).read_bytes())
         before = package.files(root, omit_manifest=False)
         return root, before
 
     def test_import_metadata_is_bounded(self):
         root, before = self.imported_fixture()
         (root / "godot/a.gd.uid").write_text("uid://abc123\n")
-        (root / "godot/image.png.import").write_text("regenerated descriptor")
+        authored = root / AUTHORED_IMPORT
+        authored.write_bytes(authored.read_bytes().replace(b"\n", b"\r\n"))
+        (root / (TEXTURE + ".import")).write_bytes(GENERATED_TEXTURE.replace("\n", "\r\n").encode())
         (root / "godot/.godot").mkdir()
         (root / "godot/.godot/cache").write_bytes(b"runtime cache")
         after = qualify_portable.verify_import_delta(root, before)
         self.assertIn("godot/a.gd.uid", after)
+        self.assertIn(TEXTURE + ".import", after)
         self.assertNotIn("godot/.godot/cache", after)
+
+    def test_authored_import_settings_and_uid_cannot_change(self):
+        root, before = self.imported_fixture()
+        path = root / AUTHORED_IMPORT
+        original = path.read_bytes()
+        for replacement in (b"regenerated descriptor",
+                            original.replace(b"compress/mode=0", b"compress/mode=1"),
+                            original.replace(b"uid://cho3shol3rky2", b"uid://replacement"),
+                            original.replace(b"res://addons/", b"res://different/")):
+            with self.subTest(replacement=replacement[:40]):
+                path.write_bytes(replacement)
+                with self.assertRaisesRegex(ValueError, "immutable source"):
+                    qualify_portable.verify_import_delta(root, before)
+
+    def test_generated_import_cannot_change_settings_or_redirect_resources(self):
+        root, before = self.imported_fixture()
+        path = root / (TEXTURE + ".import")
+        replacements = (
+            "arbitrary descriptor",
+            GENERATED_TEXTURE.replace("compress/mode=0", "compress/mode=1"),
+            GENERATED_TEXTURE.replace('source_file="res://data/', 'source_file="res://other/'),
+            GENERATED_TEXTURE.replace('path="res://.godot/imported/', 'path="res://scripts/'),
+            GENERATED_TEXTURE.replace('uid="uid://abc123"', 'uid="invalid"'),
+            GENERATED_TEXTURE.replace('uid="uid://abc123"', 'uid="uid://abc123"\nuid="uid://duplicate"'),
+            GENERATED_TEXTURE + 'script="res://extra.gd"\n',
+        )
+        for replacement in replacements:
+            with self.subTest(replacement=replacement[:40]):
+                path.write_text(replacement)
+                with self.assertRaisesRegex(ValueError, "unregistered execution"):
+                    qualify_portable.verify_import_delta(root, before)
+
+    def test_unreviewed_new_import_descriptor_refused(self):
+        root, before = self.imported_fixture()
+        (root / "godot/other.png").write_bytes((root / TEXTURE).read_bytes())
+        before = package.files(root, omit_manifest=False)
+        (root / "godot/other.png.import").write_text(GENERATED_TEXTURE)
+        with self.assertRaisesRegex(ValueError, "unregistered execution"):
+            qualify_portable.verify_import_delta(root, before)
+
+    def test_generated_import_requires_pinned_source_artwork(self):
+        root, before = self.imported_fixture()
+        (root / TEXTURE).write_bytes(b"changed image")
+        before = package.files(root, omit_manifest=False)
+        (root / (TEXTURE + ".import")).write_text(GENERATED_TEXTURE)
+        with self.assertRaisesRegex(ValueError, "unregistered execution"):
+            qualify_portable.verify_import_delta(root, before)
 
     def test_import_source_replacement_refused(self):
         root, before = self.imported_fixture()
@@ -110,6 +208,73 @@ class PortableControls(unittest.TestCase):
         (root / "godot/a.gd.uid").write_text("not a generated UID")
         with self.assertRaisesRegex(ValueError, "unregistered execution"):
             qualify_portable.verify_import_delta(root, before)
+
+    def test_build_log_retention_copies_and_accepts_same_resolved_path(self):
+        source = self.root / "producer.log"
+        source.write_text("Pinned godot-cpp windows build command: actual retained output\n")
+        expected = {"sha256": package.sha(source), "bytes": source.stat().st_size}
+        candidate = self.root / "candidate"
+        candidate.mkdir()
+        target = candidate / "godot-cpp-build.log"
+        package.retain_build_log(source, target, expected)
+        package.retain_build_log(target.parent / "." / target.name, target, expected)
+        self.assertEqual(package.sha(target), expected["sha256"])
+        self.assertEqual(target.stat().st_size, expected["bytes"])
+
+    def test_changed_attested_build_log_refused_before_copy(self):
+        source = self.root / "producer.log"
+        source.write_text("original build output\n")
+        expected = {"sha256": package.sha(source), "bytes": source.stat().st_size}
+        source.write_text("changed build output\n")
+        target = self.root / "godot-cpp-build.log"
+        with self.assertRaisesRegex(ValueError, "changed before retention"):
+            package.retain_build_log(source, target, expected)
+        self.assertFalse(target.exists())
+        with self.assertRaisesRegex(ValueError, "changed before retention"):
+            package.retain_build_log(source, source, expected)
+
+    def test_zero_exit_engine_errors_are_refused(self):
+        for index, message in enumerate(("ERROR: native engine failure", "SCRIPT ERROR: script failure",
+                                         "Parse Error: parse failure", "Compile Error: compile failure",
+                                         "Failed to load script resource")):
+            folder = self.root / ("error-" + str(index))
+            with self.subTest(message=message), self.assertRaisesRegex(ValueError, "Engine or script failure"):
+                qualify_portable.process([sys.executable, "-c", "print(" + repr(message) + ")"], folder,
+                                         cwd=self.root, env=os.environ.copy(), timeout=10)
+            record = package.read(folder / "process.json")
+            self.assertEqual(record["exit_code"], 0)
+            self.assertTrue(record["natural_exit"])
+            self.assertFalse(record["timed_out"])
+
+    def test_clean_natural_process_is_accepted(self):
+        record = qualify_portable.process([sys.executable, "-c", "print('ordinary completion')"], self.root / "clean",
+                                          cwd=self.root, env=os.environ.copy(), timeout=10)
+        self.assertTrue(record["natural_exit"])
+
+    def test_vc_runtime_stager_returns_exact_dll_digest_and_refuses_mutation(self):
+        source, target = self.root / "vc", self.root / "package"
+        source.mkdir()
+        target.mkdir()
+        fixture = bytearray(70)
+        fixture[:2] = b"MZ"
+        struct.pack_into("<I", fixture, 0x3C, 64)
+        fixture[64:] = b"PE\0\0\x64\x86"
+        (source / "vcruntime140.dll").write_bytes(fixture)
+        for name in package.retained.VC_RUNTIME_FILES - {"vcruntime140.dll"}:
+            (source / name).write_bytes(b"licence custody fixture")
+        package.write(source / "vc-runtime-provenance.json", {
+            "schema": 1, "files_sha256": {name: package.sha(source / name) for name in package.retained.VC_RUNTIME_FILES}})
+        digest = package.retained.stage_vc_runtime(source, target)
+        self.assertIsInstance(digest, str)
+        self.assertRegex(digest, r"^[0-9a-f]{64}$")
+        self.assertEqual(digest, package.sha(target / "vcruntime140.dll"))
+        self.assertEqual(digest, package.retained.verify_vc_runtime(target)["files_sha256"]["vcruntime140.dll"])
+        (target / "vcruntime140.dll").write_bytes(fixture + b"unattested")
+        with self.assertRaisesRegex(ValueError, "hash mismatch"):
+            package.retained.verify_vc_runtime(target)
+        (source / "vcruntime140.dll").write_bytes(fixture + b"unattested")
+        with self.assertRaisesRegex(ValueError, "hash mismatch"):
+            package.retained.stage_vc_runtime(source, self.root / "rejected")
 
     def test_exact_source_and_production_pins_required(self):
         pins = package.locked_dependencies()
