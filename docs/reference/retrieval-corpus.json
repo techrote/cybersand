@@ -261,7 +261,11 @@
     "operations/strata-optics-evaluation.md",
     "architecture/rapier-owned-physics-sessions.md",
     "operations/rapier-adversarial-lab.md",
-    "operations/rapier-production-convergence.md"
+    "operations/rapier-production-convergence.md",
+    "operations/map-authoring-walkthrough.md",
+    "operations/map-authoring-design-and-materials.md",
+    "operations/map-authoring-native-layers-and-programmes.md",
+    "operations/map-authoring-validation-and-acceptance.md"
   ],
   "navigation": [
     "README.md",
