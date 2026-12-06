@@ -1,0 +1,46 @@
+name: Admission 003 immutable B startup diagnostic
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/admission-003-hosted-startup-diagnostic]
+    paths:
+      - .github/workflows/admission-003-hosted-startup-diagnostic.yml
+      - tools/admission_003/**
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: admission-003-startup-diagnostic-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  observe-immutable-B:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check diagnostic helpers and hosted provider policy
+        run: |
+          python -B -m unittest discover -s tools/admission_003 -p 'test_*.py'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B tools/ci/check_ci_provider_policy.py
+      - name: Observe original B no-argument Workbench with bounded installed tracing
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONUTF8: '1'
+        run: |
+          python -B tools/admission_003/hosted_startup.py --private "$env:RUNNER_TEMP/admission-003-private-trace" --output build/admission-003-startup/public
+      - name: Preserve only filtered owned observations and generated shader caches
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: admission-003-immutable-B-startup-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/admission-003-startup/public/
+          if-no-files-found: error
+          retention-days: 30

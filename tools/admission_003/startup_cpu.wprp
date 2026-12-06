@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- No network, file, registry, heap, GPU or broad GeneralProfile providers. -->
+<WindowsPerformanceRecorder Version="1.0" Author="CyberSand diagnostic">
+  <Profiles>
+    <SystemCollector Id="Collector" Name="CyberSand startup CPU">
+      <BufferSize Value="1024" />
+      <Buffers Value="128" />
+    </SystemCollector>
+    <SystemProvider Id="CPU">
+      <Keywords>
+        <Keyword Value="ProcessThread" />
+        <Keyword Value="Loader" />
+        <Keyword Value="SampledProfile" />
+        <Keyword Value="CSwitch" />
+        <Keyword Value="ReadyThread" />
+      </Keywords>
+      <Stacks>
+        <Stack Value="SampledProfile" />
+        <Stack Value="CSwitch" />
+      </Stacks>
+    </SystemProvider>
+    <Profile Id="CyberSandCPU.Verbose.File" Name="CyberSandCPU" Description="Bounded startup CPU only" LoggingMode="File" DetailLevel="Verbose">
+      <Collectors><SystemCollectorId Value="Collector"><SystemProviderId Value="CPU" /></SystemCollectorId></Collectors>
+    </Profile>
+    <Profile Id="CyberSandCPU.Verbose.Memory" Name="CyberSandCPU" Description="Bounded startup CPU only" LoggingMode="Memory" DetailLevel="Verbose">
+      <Collectors><SystemCollectorId Value="Collector"><SystemProviderId Value="CPU" /></SystemCollectorId></Collectors>
+    </Profile>
+  </Profiles>
+</WindowsPerformanceRecorder>
