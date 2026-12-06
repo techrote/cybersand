@@ -51,13 +51,23 @@ Cache-off comparisons retain full history through the physical side raster;
 they do not disable the required previous-side finish.
 
 Each side retains two opaque RGBA16F texels per logical sample. RGB remains
-half-float; alpha's float32 bits occupy three exactly representable integer
+half-float, explicitly rounded to nearest-even before side-target storage;
+alpha's float32 bits occupy three exactly representable integer
 limbs in the existing second texel. This removes independent side-alpha
 quantization without adding targets or texels. The side capacity remains
 4,194,304 texels per target, at most 32 MiB each, with two targets. Existing
 custom/LDR/capacity refusal paths remain explicit. The original strict visual
 bounds and complete population remain mandatory; component qualification does
 not establish Main, portable or final-source admission.
+
+The same corrective candidate restores canonical per-sample emission
+arithmetic. The P5 per-sample zero-endpoint conditional is withdrawn: it
+reproduced a 23-pixel byte-equality failure on the physical NVIDIA ANGLE path.
+The whole-quad source/live-LUT zero-emission certificate remains, and all five
+named nearest-filtered emission reads use explicit level zero. The
+[dated emission comparison](../audits/cumulative-foundation-definitive-admission-003/2026-12-06-emission-equivalence.md)
+records unchanged smoke/full proofs and the additional lookup-cost tradeoff;
+Main and final-source qualification remain separate.
 
 ## Material Renaissance candidate
 
