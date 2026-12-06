@@ -135,6 +135,9 @@ def runtime_identity(root: Path, godot: Path, provenance: Path, native_paths, en
     native_hash = manifest.get("sha256") if candidate else manifest.get("native_sha256")
     require(HEX64.fullmatch(str(native_hash)), "Native build digest missing")
     if candidate:
+        require(manifest["source_commit"] == git(root, "rev-parse", "HEAD").decode().strip()
+                and manifest["source_tree"] == git(root, "rev-parse", "HEAD^{tree}").decode().strip(),
+                "Candidate provenance must identify the exact repository commit and tree")
         require(manifest.get("target") == target and manifest.get("artifact") == native
                 and type(manifest.get("size")) is int and manifest["size"] > 0,
                 "Candidate must explicitly identify platform, artifact and size")
@@ -228,7 +231,9 @@ def authoring_receipt(receipt, footer, phase, arm, source, runtime, evidence, pr
             and receipt.get("arm") == arm, "Wrong authoring population identity")
     require(receipt.get("source_revision") == source["source_commit"] and receipt.get("source_tree") == source["source_tree"]
             and receipt.get("native_sha256") == runtime["native_sha256"], "Wrong-source authoring receipt")
+    minimum_checks = 552 if phase == "author" else 453
     require(receipt.get("completed") is True and receipt.get("failures") == [] and positive(receipt.get("checks"))
+            and receipt["checks"] >= minimum_checks
             and receipt.get("natural_teardown_observed") is True, "Incomplete authoring or teardown")
     require(receipt.get("display") in ("X11", "Wayland", "Windows") and receipt.get("window") == [1920, 1080]
             and receipt.get("renderer") in ("opengl3", "opengl3_angle"), "Authoring did not execute Compatibility graphics")
@@ -274,8 +279,10 @@ def water_receipt(receipt, footer, arm, source, runtime, evidence) -> dict:
     require(receipt.get("schema") == "mainline-feature-water-v1" and receipt.get("source") == source["source_commit"]
             and receipt.get("tree") == source["source_tree"] and receipt.get("native_sha256") == runtime["native_sha256"],
             "Wrong-source Water receipt")
+    minimum_assertions = 213 if arm == "scalar" else 216
     require(receipt.get("display") in ("X11", "Wayland", "Windows") and type(receipt.get("failures")) is int
-            and receipt["failures"] == 0 and positive(receipt.get("assertions")), "Water graphical execution failed")
+            and receipt["failures"] == 0 and positive(receipt.get("assertions"))
+            and receipt["assertions"] >= minimum_assertions, "Water graphical execution failed or population reduced")
     expected = {"E_inventory", "B_native_water_paint", "B", "E_confirmation", "C_native_erase", "C_native_terrain", "C"}
     witnesses = receipt.get("witnesses", {})
     require(set(witnesses) == expected and set(footer.get("witnesses", [])) == expected
@@ -309,7 +316,7 @@ def strata_receipt(receipt, footer, source, evidence) -> dict:
             and receipt.get("scene") == "mainline-feature-strata-controls" and receipt.get("phase") == "interaction",
             "Wrong-source Strata receipt")
     require(receipt.get("completed") is True and receipt.get("failures") == [] and positive(receipt.get("checks"))
-            and not receipt.get("timeouts"), "Strata interaction did not complete")
+            and receipt["checks"] >= 482 and not receipt.get("timeouts"), "Strata interaction did not complete")
     require(all(footer.get(key) == receipt.get(key) for key in ("checks", "failures", "scene", "phase")),
             "Strata persisted receipt and footer disagree")
     require(receipt.get("display_server") in ("X11", "Wayland", "Windows")
