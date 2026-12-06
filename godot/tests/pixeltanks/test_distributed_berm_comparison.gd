@@ -22,10 +22,10 @@ func _run()->void:
 	var child_count: int=root.get_child_count()
 	# Pressure-only is evaluated before the combined experiment. The historical
 	# legacy/V1 controls and unchanged original predicates remain visible.
-	var variants: Array=[["legacy",false,false,false,false],["shear",true,false,false,false],["pressure",false,true,false,false],["pressure_shear",true,true,false,false],["berm",false,false,false,true],["pressure_berm",false,true,false,true],["pressure_distributed",false,true,true,false],["pressure_distributed_berm",false,true,true,true],["all",true,true,true,true]]
+	var variants: Array=[["legacy",false,false,false,false],["shear",true,false,false,false],["pressure",false,true,false,false],["pressure_shear",true,true,false,false],["berm",false,false,false,true],["pressure_berm",false,true,false,true],["pressure_distributed",false,true,true,false],["pressure_distributed_berm",false,true,true,true],["all",true,true,true,true],["bearing",false,true,false,true,true],["bearing_all",true,true,true,true,true]]
 	for spec: Array in variants:
 		for apron: bool in [false,true]:
-			await _matched(str(spec[0])+("_apron" if apron else "_unapron"),bool(spec[1]),bool(spec[2]),apron,bool(spec[3]),bool(spec[4]))
+			await _matched(str(spec[0])+("_apron" if apron else "_unapron"),bool(spec[1]),bool(spec[2]),apron,bool(spec[3]),bool(spec[4]),bool(spec[5]) if spec.size()>5 else false)
 	check(rows.size()==variants.size()*2,"all matched physical comparisons")
 	if rows.size()==variants.size()*2:
 		check(float(rows[0].travel)<=5.0,"retained original adverse forward predicate")
@@ -37,6 +37,10 @@ func _run()->void:
 		for i: int in range(Engineering.IDS.size()):
 			await _route(Engineering.IDS[i],Engineering.RECOMMENDED[i])
 		check(route_rows.size()==7,"seven actual continuous pressure and berm travel investigations")
+		if OS.get_environment("CYBERSAND_BEARING_ROUTES")=="1":
+			for i: int in range(Engineering.IDS.size()):
+				await _route(Engineering.IDS[i],Engineering.RECOMMENDED[i],true)
+			check(route_rows.size()==14,"seven additional bearing candidate route investigations")
 	check(root.get_child_count()==child_count,"all investigation owners retired")
 	print("BERM_COMPARISON "+JSON.stringify({"checks":checks,"failures":failures,"source":OS.get_environment("MECHANOGENESIS_SOURCE_SHA"),"cases":rows,"routes":route_rows,"coupled_steps":coupled_steps,"scope":"diagnostic; original predicates unchanged; waypoint is not full expedition; negative variants retained","owner_physically_qualified":false}))
 	quit(0 if failures.is_empty() else 1)
@@ -52,7 +56,7 @@ func _native_count(runtime: Node,material: int)->int:
 			total+=PackedByteArray(crop.get("cells",PackedByteArray())).count(material)
 	return total
 
-func _turn(runtime: Node,command: Dictionary,stats: Dictionary,experimental: bool,pressure: bool,distributed: bool,berms: bool)->bool:
+func _turn(runtime: Node,command: Dictionary,stats: Dictionary,experimental: bool,pressure: bool,distributed: bool,berms: bool,bearing: bool=false)->bool:
 	var previous: int=runtime.tick
 	var physical: int=runtime.bridge.manual_step_count()
 	var state: Dictionary=runtime.step(command,true)
@@ -63,6 +67,10 @@ func _turn(runtime: Node,command: Dictionary,stats: Dictionary,experimental: boo
 	valid=valid and (str(r.get("soil_profile",""))=="consolidated_shear_v1")==experimental
 	valid=valid and (str(r.get("pressure_profile",""))=="finite_rate_pressure_v1")==pressure
 	valid=valid and (str(r.get("distributed_pressure_profile",""))=="distributed_pressure_v1")==distributed and (str(r.get("berm_profile",""))=="gravity_bounded_berms_v1")==berms
+	valid=valid and (str(r.get("bearing_redistribution_profile",""))=="bearing_redistribution_v1")==bearing
+	var redistributed: int=int(r.get("bearing_redistribution_moves",0))
+	valid=valid and redistributed>=0 and redistributed<=int(r.get("removed_cells",0))
+	stats["bearing_redistribution_moves"]=int(stats.get("bearing_redistribution_moves",0))+redistributed
 	if distributed:
 		valid=valid and bool(r.get("pressure_frame_complete",false)) and int(r.get("pressure_supported_load_q8",-1))==int(r.get("pressure_distributed_load_q8",-2))
 		stats.overlap_doses_merged=int(stats.overlap_doses_merged)+int(r.get("pressure_merged_contributions",0))
@@ -109,9 +117,9 @@ func _turn(runtime: Node,command: Dictionary,stats: Dictionary,experimental: boo
 func _stats()->Dictionary:
 	return {"turns":0,"moves":0,"pressure_requested":0,"pressure_moves":0,"overlap_doses_merged":0,"ambiguous_columns":0,"stale_samples":0,"prepass_examinations":0,"shear_moves":0,"recovery_moves":0,"peak_examined":0,"peak_queries":0,"supported_turns":0,"sum_slip":0.0,"peak_sinkage_q8":0,"peak_compaction_q8":0,"peak_pressure_q8":0}
 
-func _matched(label: String,experimental: bool,pressure: bool,apron: bool,distributed: bool,berms: bool)->void:
+func _matched(label: String,experimental: bool,pressure: bool,apron: bool,distributed: bool,berms: bool,bearing: bool=false)->void:
 	var runtime: Node=Runtime.new();root.add_child(runtime)
-	var configured: bool=runtime.configure({"vehicle":"mammoth","architecture":"raycast_virtual","environment":"cargo_route","extent":EXTENT,"workers":4,"consolidated_shear":experimental,"pressure_consolidation":pressure,"distributed_pressure":distributed,"gravity_bounded_berms":berms})
+	var configured: bool=runtime.configure({"vehicle":"mammoth","architecture":"raycast_virtual","environment":"cargo_route","extent":EXTENT,"workers":4,"consolidated_shear":experimental,"pressure_consolidation":pressure,"distributed_pressure":distributed,"gravity_bounded_berms":berms,"bearing_redistribution":bearing})
 	check(configured,label+" runtime admission")
 	if not configured:runtime.free();return
 	var initial: Vector2=runtime.observation().position
@@ -130,7 +138,7 @@ func _matched(label: String,experimental: bool,pressure: bool,apron: bool,distri
 	for turn: int in range(240):
 		var braking: bool=turn<60 or turn>=210
 		var assist: bool=turn>=90 and turn<210
-		if not _turn(runtime,{"drive":0.0 if braking else .45,"brake":braking,"terrain_assist":assist},stats,experimental,pressure,distributed,berms):break
+		if not _turn(runtime,{"drive":0.0 if braking else .45,"brake":braking,"terrain_assist":assist},stats,experimental,pressure,distributed,berms,bearing):break
 		var observed: Dictionary=runtime.observation()
 		var v: Dictionary=observed.vehicle
 		var body: PhysicsDirectBodyState2D=PhysicsServer2D.body_get_direct_state(runtime.vehicle.chassis_body().get_rid())
@@ -165,20 +173,20 @@ func _matched(label: String,experimental: bool,pressure: bool,apron: bool,distri
 	print("BERM_TRIAL "+JSON.stringify({"case":label,"travel":travel,"travel_pass":travel>5.0,"stats":stats}))
 	if (experimental or pressure or distributed or berms) and runtime.tick==240:
 		var saved: Dictionary=runtime.capture_state()
-		check(bool(saved.get("ok",false)) and saved.get("consolidated_shear",false)==experimental and saved.get("pressure_consolidation",false)==pressure and saved.get("distributed_pressure",false)==distributed and saved.get("gravity_bounded_berms",false)==berms,label+" explicit profile in continuation")
+		check(bool(saved.get("ok",false)) and saved.get("consolidated_shear",false)==experimental and saved.get("pressure_consolidation",false)==pressure and saved.get("distributed_pressure",false)==distributed and saved.get("gravity_bounded_berms",false)==berms and saved.get("bearing_redistribution",false)==bearing,label+" explicit profile in continuation")
 		if bool(saved.get("ok",false)):
 			var wrong: Dictionary=saved.duplicate(true)
-			wrong.erase("gravity_bounded_berms" if berms else ("distributed_pressure" if distributed else ("pressure_consolidation" if pressure else "consolidated_shear")))
+			wrong.erase("bearing_redistribution" if bearing else ("gravity_bounded_berms" if berms else ("distributed_pressure" if distributed else ("pressure_consolidation" if pressure else "consolidated_shear"))))
 			check(not runtime.restore_state(wrong) and runtime.active() and runtime.tick==240,label+" mismatched profile refuses without adopting")
 			check(runtime.restore_state(saved),label+" same-profile restoration")
 			if runtime.active():
 				check(runtime.world.mechanical_terramechanics_save()==saved.terramechanics,label+" exact native soil checkpoint")
 	runtime.close();runtime.free();await process_frame
 
-func _route(id: String,extent: Vector2i)->void:
+func _route(id: String,extent: Vector2i,bearing: bool=false)->void:
 	var runtime: Node=Runtime.new();root.add_child(runtime)
 	var model: String="amphibian" if id in ["swamp_recovery","floodplain_works"] else ("mammoth" if id=="cargo_route" else "scout")
-	var admitted: bool=runtime.configure({"vehicle":model,"architecture":"raycast_virtual","environment":id,"extent":extent,"workers":4,"consolidated_shear":false,"pressure_consolidation":true,"gravity_bounded_berms":true})
+	var admitted: bool=runtime.configure({"vehicle":model,"architecture":"raycast_virtual","environment":id,"extent":extent,"workers":4,"consolidated_shear":false,"pressure_consolidation":true,"gravity_bounded_berms":true,"bearing_redistribution":bearing})
 	check(admitted,id+" continuous route admission")
 	if not admitted:runtime.free();return
 	var initial: Vector2=runtime.observation().position
@@ -189,7 +197,7 @@ func _route(id: String,extent: Vector2i)->void:
 	var trace: Array[Dictionary]=[]
 	var started: int=Time.get_ticks_usec()
 	for turn: int in range(6000):
-		if not _turn(runtime,{"drive":0.0 if turn<120 else .8,"brake":turn<120,"terrain_assist":true},stats,false,true,false,true):break
+		if not _turn(runtime,{"drive":0.0 if turn<120 else .8,"brake":turn<120,"terrain_assist":true},stats,false,true,false,true,bearing):break
 		var position: Vector2=runtime.observation(false).position
 		farthest=maxf(farthest,position.x);max_rise=maxf(max_rise,initial.y-position.y)
 		if turn%120==0:
@@ -198,6 +206,6 @@ func _route(id: String,extent: Vector2i)->void:
 			await process_frame
 		if position.x>=goal:break
 	var final: Dictionary=runtime.observation()
-	route_rows.append({"case":id,"vehicle":model,"extent":extent,"start":initial,"final":final.position,"goal_x":goal,"reached":float(Vector2(final.position).x)>=goal,"farthest_x":farthest,"travel":float(Vector2(final.position).x)-initial.x,"rise":max_rise,"stats":stats,"trace":trace,"elapsed_ms":(Time.get_ticks_usec()-started)/1000.0,"metrics":final.metrics})
-	print("BERM_ROUTE "+JSON.stringify({"case":id,"travel":route_rows[-1].travel,"reached":route_rows[-1].reached,"stats":stats}))
+	route_rows.append({"case":id,"profile":"bearing" if bearing else "pressure_berm","vehicle":model,"extent":extent,"start":initial,"final":final.position,"goal_x":goal,"reached":float(Vector2(final.position).x)>=goal,"farthest_x":farthest,"travel":float(Vector2(final.position).x)-initial.x,"rise":max_rise,"stats":stats,"trace":trace,"elapsed_ms":(Time.get_ticks_usec()-started)/1000.0,"metrics":final.metrics})
+	print("BERM_ROUTE "+JSON.stringify({"case":id,"profile":"bearing" if bearing else "pressure_berm","travel":route_rows[-1].travel,"reached":route_rows[-1].reached,"stats":stats}))
 	runtime.close();runtime.free();await process_frame

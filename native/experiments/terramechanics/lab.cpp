@@ -154,6 +154,7 @@ std::uint64_t config_hash(const LabConfig& c) noexcept {
     if (c.pressure_consolidation) hash_number(h,0x3154455345525055ULL);
     if (c.distributed_pressure) hash_number(h,0x3154534944504d54ULL);
     if (c.gravity_bounded_berms) hash_number(h,0x314d524542564152ULL);
+    if (c.bearing_redistribution) hash_number(h,0x3154534944524142ULL);
     return h;
 }
 std::uint64_t native_checkpoint_binding(const World& world, const LabConfig& config) {
@@ -224,6 +225,16 @@ TerrainLab::History* TerrainLab::history(std::int64_t x, Response& result) {
     result.history_limited = true;
     return nullptr;
 }
+const TerrainLab::History* TerrainLab::existing_history(std::int64_t x) const noexcept {
+    const auto first=bucket(x,histories_.size());
+    for (std::size_t n=0;n<kHistoryProbeLimit;++n) {
+        const auto& h=histories_[(first+n)&(histories_.size()-1U)];
+        if (!h.occupied) return nullptr;
+        if (h.x==x) return &h;
+    }
+    return nullptr;
+}
+
 Response TerrainLab::apply(const Contact& c) {
     return apply(c, {config_.examination_budget, config_.move_budget});
 }
@@ -315,7 +326,7 @@ bool TerrainLab::prepare_pressure_frame(std::span<const Contact> contacts, StepB
 }
 
 Response TerrainLab::apply(const Contact& c, StepBudget limit, PressureFrame* frame,
-                           std::size_t frame_contact) {
+                           std::size_t frame_contact, const TransportFootprint* footprint) {
     Response result;
     const auto examination_limit = std::min(config_.examination_budget, limit.examinations);
     const auto move_limit = std::min<std::uint32_t>(config_.move_budget, limit.moves);
@@ -486,7 +497,54 @@ Response TerrainLab::apply(const Contact& c, StepBudget limit, PressureFrame* fr
             // Search other legal berths rather than stacking a hard spike.
             if (config_.gravity_bounded_berms)
                 request.maximum_deposit_rise=soil_profile(s.surface.terrain).repose_drop;
-            const auto moved = transfer_to_berm(store, request, budget);
+            TransferResult moved;
+            bool redistributed=false;
+            if (config_.bearing_redistribution && footprint &&
+                footprint->left<=c.left && footprint->right>=right &&
+                footprint->right-footprint->left<128) {
+                // Only an existing pressure/shear request can move a parcel.
+                // Prefer a known depressed same-material surface outside this
+                // station, but within the actual assembly's transport span.
+                // A >=2-cell top-to-top drop strictly reduces local relief;
+                // moving one parcel cannot merely invert a one-cell step.
+                // Search nearest first in the work direction. Pressure can
+                // spread both ways; longitudinal shear retains its direction.
+                for (int side=0;side<(shear?1:2) && !redistributed && budget.examinations_remaining;++side) {
+                    const auto dir=side==0?direction:-direction;
+                    for (std::int64_t d=1;d<=config_.berm_margin && budget.examinations_remaining;++d) {
+                        const auto tx=s.surface.x+dir*d;
+                        if (tx<footprint->left || tx>footprint->right) break;
+                        if (tx>=c.left && tx<=right) continue;
+                        const auto* target=existing_history(tx);
+                        if (!target || !target->soil.valid || target->soil.native_material!=s.surface.material ||
+                            target->soil.terrain!=s.surface.terrain ||
+                            target->soil.reference_y-y>config_.lift_height ||
+                            y-target->soil.reference_y>config_.lift_height) continue;
+                        const auto observed=surface(store,config_,tx,target->soil.reference_y,budget);
+                        if (!observed.found || observed.material!=s.surface.material ||
+                            observed.terrain!=s.surface.terrain || observed.y<=target->soil.reference_y ||
+                            observed.y-y<2 || observed.y-y>config_.lift_height) continue;
+                        auto local=request;
+                        local.direction=static_cast<std::int8_t>(dir);
+                        local.left=dir>0?s.surface.x:tx+1;
+                        local.right=dir>0?tx-1:s.surface.x;
+                        local.margin=1; local.search_start=0;
+                        local.maximum_deposit_rise=0;
+                        local.required_deposit_y=observed.y-1;
+                        moved=transfer_to_berm(store,local,budget);
+                        if (moved.outcome==TransferOutcome::Moved) { redistributed=true; break; }
+                        if (moved.outcome==TransferOutcome::BudgetExhausted) break;
+                    }
+                }
+                // No internal berm building between two loaded stations.
+                // Preserve the same work and route limits for exterior soil.
+                request.left=footprint->left; request.right=footprint->right;
+                if (!shear && !c.pivot)
+                    request.direction=s.surface.x<request.left+(request.right-request.left+1)/2?-1:1;
+                request.maximum_deposit_rise=soil_profile(s.surface.terrain).repose_drop;
+            }
+            if (!redistributed) moved=transfer_to_berm(store, request, budget);
+            if (redistributed) ++result.bearing_redistribution_moves;
             if (moved.outcome != TransferOutcome::Moved) {
                 s.blocked = true; ++result.refused_moves;
                 if (moved.outcome == TransferOutcome::BudgetExhausted) result.work_limited = true;

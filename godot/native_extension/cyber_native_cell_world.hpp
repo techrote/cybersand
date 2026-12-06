@@ -167,6 +167,7 @@ public:
     [[nodiscard]] bool mechanical_terramechanics_configure_profile(Vector2i origin, Vector2i size, bool consolidated_shear);
     [[nodiscard]] bool mechanical_terramechanics_configure_experiment(Vector2i origin, Vector2i size, bool consolidated_shear, bool pressure_consolidation);
     [[nodiscard]] bool mechanical_terramechanics_configure_pressure_profiles(Vector2i origin, Vector2i size, bool consolidated_shear, bool pressure_consolidation, bool distributed_pressure, bool gravity_bounded_berms);
+    [[nodiscard]] bool mechanical_terramechanics_configure_bearing_profile(Vector2i origin, Vector2i size, bool consolidated_shear, bool pressure_consolidation, bool distributed_pressure, bool gravity_bounded_berms, bool bearing_redistribution);
     [[nodiscard]] Dictionary mechanical_terramechanics_step(const PackedFloat64Array& rows,
                                                           std::int64_t expected_tick, bool unloaded);
     [[nodiscard]] Dictionary mechanical_terramechanics_fleet_step(const PackedFloat64Array& rows,

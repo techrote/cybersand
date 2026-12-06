@@ -138,6 +138,7 @@ jobs:
           python3 tools/pixeltanks/resource_telemetry.py before-execution > evidence/resources-before-execution.json
           export MECHANOGENESIS_SOURCE_SHA="$GITHUB_SHA"
           export CYBERSAND_BERM_ROUTES=1
+          export CYBERSAND_BEARING_ROUTES=1
           export GODOT_SILENCE_ROOT_WARNING=1
           timeout 1800 "$GODOT_BIN" --headless --path godot --script res://tests/pixeltanks/test_distributed_berm_comparison.gd > evidence/berm-comparison.log 2>&1
           grep -E '^BERM_(TRIAL|ROUTE) ' evidence/berm-comparison.log
@@ -155,6 +156,33 @@ jobs:
           timeout 1200 "$GODOT_BIN" --headless --path godot --script res://tests/pixeltanks/test_engineering_work_cycles.gd > evidence/berm-work-cycles.log 2>&1
           grep '^ENGINEERING_WORK_CYCLES ' evidence/berm-work-cycles.log
           if grep -E 'SCRIPT ERROR:|^ERROR:' evidence/berm-work-cycles.log; then exit 1; fi
+      - name: Reconstructed loaded grade and repeated traffic, matched prior and bearing profiles
+        if: ${{ !cancelled() && env.GODOT_BIN != '' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          export MECHANOGENESIS_SOURCE_SHA="$GITHUB_SHA"
+          export CYBERSAND_BEARING_EVIDENCE="$GITHUB_WORKSPACE/evidence/bearing-traffic"
+          export GODOT_SILENCE_ROOT_WARNING=1
+          mkdir -p "$CYBERSAND_BEARING_EVIDENCE"
+          timeout 1800 "$GODOT_BIN" --headless --path godot --script res://tests/pixeltanks/test_bearing_traffic_comparison.gd > evidence/bearing-traffic.log 2>&1
+          grep '^BEARING_TRAFFIC ' evidence/bearing-traffic.log
+          test "$(find "$CYBERSAND_BEARING_EVIDENCE" -maxdepth 1 -name '*.json' | wc -l)" -eq 21
+          if grep -E 'SCRIPT ERROR:|^ERROR:' evidence/bearing-traffic.log; then exit 1; fi
+      - name: Identical productive work-cycle inputs under bearing redistribution
+        if: ${{ !cancelled() && env.GODOT_BIN != '' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          export MECHANOGENESIS_SOURCE_SHA="$GITHUB_SHA"
+          export CYBERSAND_ENGINEERING_PRESSURE=1
+          export CYBERSAND_ENGINEERING_BERMS=1
+          export CYBERSAND_ENGINEERING_BEARING=1
+          export CYBERSAND_ENGINEERING_CASE=
+          export GODOT_SILENCE_ROOT_WARNING=1
+          timeout 1200 "$GODOT_BIN" --headless --path godot --script res://tests/pixeltanks/test_engineering_work_cycles.gd > evidence/bearing-work-cycles.log 2>&1
+          grep '^ENGINEERING_WORK_CYCLES ' evidence/bearing-work-cycles.log
+          if grep -E 'SCRIPT ERROR:|^ERROR:' evidence/bearing-work-cycles.log; then exit 1; fi
       - name: Record handoff and failures
         if: always()
         run: python3 tools/pixeltanks/resource_telemetry.py handoff > evidence/resources-handoff.json

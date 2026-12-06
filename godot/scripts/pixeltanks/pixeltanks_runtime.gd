@@ -86,7 +86,9 @@ func _advance_equipment(apparatus: Node2D, controls: Dictionary, delta: float) -
 func _terramechanics_region(_layout: Dictionary, extent: Vector2i) -> Rect2i:
 	return Rect2i(Vector2i.ZERO,extent)
 
-func _configure_soil(owner: Object, region: Rect2i, consolidated: bool, pressure: bool = false, distributed: bool = false, berms: bool = false) -> bool:
+func _configure_soil(owner: Object, region: Rect2i, consolidated: bool, pressure: bool = false, distributed: bool = false, berms: bool = false, bearing: bool = false) -> bool:
+	if bearing:
+		return owner.has_method("mechanical_terramechanics_configure_bearing_profile") and owner.mechanical_terramechanics_configure_bearing_profile(region.position,region.size,consolidated,pressure,distributed,berms,true)
 	if distributed or berms:
 		return owner.has_method("mechanical_terramechanics_configure_pressure_profiles") and owner.mechanical_terramechanics_configure_pressure_profiles(region.position,region.size,consolidated,pressure,distributed,berms)
 	if pressure:
@@ -113,12 +115,14 @@ func configure(value: Dictionary) -> bool:
 	if not value.get("distributed_pressure",false) is bool or not value.get("gravity_bounded_berms",false) is bool: return _refuse("Invalid distributed pressure or berm profile selection.")
 	var distributed: bool = bool(value.get("distributed_pressure",false))
 	var berms: bool = bool(value.get("gravity_bounded_berms",false))
+	if not value.get("bearing_redistribution",false) is bool: return _refuse("Invalid bearing redistribution profile selection.")
+	var bearing: bool = bool(value.get("bearing_redistribution",false))
 	if not extent is Vector2i or not Worlds.valid_extent(extent): return _refuse("Unsupported canvas.")
 	var definition: Dictionary = Definitions.entry(model,architecture)
 	if value.get("definition") is Dictionary: definition = value.definition.duplicate(true)
 	var problem: String = Definitions.validate(definition)
 	if not problem.is_empty(): return _refuse(problem)
-	if (consolidated or pressure or distributed or berms) and str(definition.track_architecture)!="raycast_virtual": return _refuse("Experimental soil requires selected virtual tracks.")
+	if (consolidated or pressure or distributed or berms or bearing) and str(definition.track_architecture)!="raycast_virtual": return _refuse("Experimental soil requires selected virtual tracks.")
 	var layout: Dictionary = Worlds.definition(env_id,extent)
 	if layout.is_empty(): return _refuse("Unknown environment.")
 	if not ClassDB.class_exists(&"CyberNativeCellWorld") or not ClassDB.class_exists(&"RapierPhysicsServer2D"):
@@ -136,7 +140,7 @@ func configure(value: Dictionary) -> bool:
 		if not next_world.has_method("mechanical_terramechanics_configure"):
 			return _refuse("Raycast specimen requires the source-built Terramechanics runtime.")
 		var region: Rect2i = _terramechanics_region(layout,extent)
-		if not _configure_soil(next_world,region,consolidated,pressure,distributed,berms):
+		if not _configure_soil(next_world,region,consolidated,pressure,distributed,berms,bearing):
 			return _refuse("Bounded native Terramechanics owner refused.")
 	var next_viewport := SubViewport.new()
 	next_viewport.name = "PixelTanksWorld"
@@ -858,6 +862,7 @@ func capture_state() -> Dictionary:
 		if bool(config.get("pressure_consolidation",false)): state["pressure_consolidation"] = true
 		if bool(config.get("distributed_pressure",false)): state["distributed_pressure"] = true
 		if bool(config.get("gravity_bounded_berms",false)): state["gravity_bounded_berms"] = true
+		if bool(config.get("bearing_redistribution",false)): state["bearing_redistribution"] = true
 	return state
 
 static func _continuation_fleet_identity(state: Dictionary) -> Dictionary:
@@ -944,6 +949,8 @@ func restore_state(state: Dictionary) -> bool:
 	var restored_view: Rect2i = state.get("view",Rect2i(0,0,512,288))
 	var definition: Dictionary = state.definition
 	var raycast: bool = str(definition.get("track_architecture","")) == "raycast_virtual"
+	if not state.get("bearing_redistribution",false) is bool or (bool(state.get("bearing_redistribution",false)) and not raycast):
+		return _refuse("Invalid saved bearing redistribution profile.")
 	if not state.get("distributed_pressure",false) is bool or not state.get("gravity_bounded_berms",false) is bool or ((bool(state.get("distributed_pressure",false)) or bool(state.get("gravity_bounded_berms",false))) and not raycast):
 		return _refuse("Invalid saved distributed pressure or berm profile; running workshop retained.")
 	if not state.get("pressure_consolidation",false) is bool or (bool(state.get("pressure_consolidation",false)) and not raycast):
@@ -965,6 +972,7 @@ func restore_state(state: Dictionary) -> bool:
 	if bool(state.get("pressure_consolidation",false)): settings["pressure_consolidation"] = true
 	if bool(state.get("distributed_pressure",false)): settings["distributed_pressure"] = true
 	if bool(state.get("gravity_bounded_berms",false)): settings["gravity_bounded_berms"] = true
+	if bool(state.get("bearing_redistribution",false)): settings["bearing_redistribution"] = true
 	if not candidate.configure(settings):
 		last_error = candidate.last_error
 		candidate.free()
@@ -983,7 +991,7 @@ func restore_state(state: Dictionary) -> bool:
 	if admitted and raycast:
 		stage = "paired native soil continuation"
 		var region: Rect2i = _terramechanics_region(candidate.environment,state.extent)
-		admitted = _configure_soil(candidate.world,region,bool(state.get("consolidated_shear",false)),bool(state.get("pressure_consolidation",false)),bool(state.get("distributed_pressure",false)),bool(state.get("gravity_bounded_berms",false)))
+		admitted = _configure_soil(candidate.world,region,bool(state.get("consolidated_shear",false)),bool(state.get("pressure_consolidation",false)),bool(state.get("distributed_pressure",false)),bool(state.get("gravity_bounded_berms",false)),bool(state.get("bearing_redistribution",false)))
 		if admitted: admitted = candidate.world.mechanical_terramechanics_restore(state.terramechanics)
 	if admitted:
 		stage = "vehicle bodies and detached payload"

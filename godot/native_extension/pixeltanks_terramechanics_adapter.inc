@@ -15,7 +15,10 @@ bool CyberNativeCellWorld::mechanical_terramechanics_configure_profile(Vector2i 
 bool CyberNativeCellWorld::mechanical_terramechanics_configure_experiment(Vector2i origin, Vector2i size, bool consolidated_shear, bool pressure_consolidation) {
     return mechanical_terramechanics_configure_pressure_profiles(origin,size,consolidated_shear,pressure_consolidation,false,false);
 }
-bool CyberNativeCellWorld::mechanical_terramechanics_configure_pressure_profiles(Vector2i origin, Vector2i size, bool consolidated_shear, bool pressure_consolidation, bool distributed_pressure, bool gravity_bounded_berms) try {
+bool CyberNativeCellWorld::mechanical_terramechanics_configure_pressure_profiles(Vector2i origin, Vector2i size, bool consolidated_shear, bool pressure_consolidation, bool distributed_pressure, bool gravity_bounded_berms) {
+    return mechanical_terramechanics_configure_bearing_profile(origin,size,consolidated_shear,pressure_consolidation,distributed_pressure,gravity_bounded_berms,false);
+}
+bool CyberNativeCellWorld::mechanical_terramechanics_configure_bearing_profile(Vector2i origin, Vector2i size, bool consolidated_shear, bool pressure_consolidation, bool distributed_pressure, bool gravity_bounded_berms, bool bearing_redistribution) try {
     if (!mechanical_terrain_ || !world_ || world_->has_failed() || world_->is_tick_in_progress() ||
         terramechanics_ready() || size.x < 1 || size.y < 1 ||
         static_cast<std::int64_t>(size.x) * size.y > 8'388'608 ||
@@ -33,6 +36,7 @@ bool CyberNativeCellWorld::mechanical_terramechanics_configure_pressure_profiles
     cfg.pressure_consolidation = pressure_consolidation;
     cfg.distributed_pressure = distributed_pressure;
     cfg.gravity_bounded_berms = gravity_bounded_berms;
+    cfg.bearing_redistribution = bearing_redistribution;
     // Per-contact maxima; the fleet owner shares 24576 examinations / 48 moves.
     // Start near the actual probe so the search does not cross the hull.
     cfg.examination_budget = 4096;
@@ -99,7 +103,7 @@ Dictionary CyberNativeCellWorld::mechanical_terramechanics_fleet_step(
     }
     constexpr double load_scale=8.0; // authored, not SI calibration
     const auto batch=tm::project_fleet_contacts({rows.data(),count},
-        terramechanics_->config().prepared_region,load_scale);
+        terramechanics_->config().prepared_region,load_scale,terramechanics_->config().bearing_redistribution);
     if (batch.status!=tm::FleetStatus::Ok) {
         result["reason"]=String(tm::fleet_status_name(batch.status));
         result["projection_status"]=static_cast<int>(batch.projection_status);
@@ -133,6 +137,14 @@ Dictionary CyberNativeCellWorld::mechanical_terramechanics_fleet_step(
         row["pressure_moves"]=static_cast<std::int64_t>(q.pressure_moves);
         row["pressure_requested_cells"]=static_cast<std::int64_t>(q.pressure_requested_cells);
         row["pressure_stale_samples"]=static_cast<std::int64_t>(q.pressure_stale_samples);
+        if (terramechanics_->config().bearing_redistribution) {
+            row["bearing_redistribution_moves"]=static_cast<std::int64_t>(q.bearing_redistribution_moves);
+            row["transport_span_valid"]=q.source.transport_valid;
+            if (q.source.transport_valid) {
+                row["transport_left"]=q.source.transport.left;
+                row["transport_right"]=q.source.transport.right;
+            }
+        }
         row["shear_moves"]=static_cast<std::int64_t>(q.shear_moves);
         row["max_sinkage_q8"]=static_cast<std::int64_t>(q.max_sinkage_q8);
         row["supported_columns"]=static_cast<std::int64_t>(q.supported_columns);
@@ -198,6 +210,10 @@ Dictionary CyberNativeCellWorld::mechanical_terramechanics_fleet_step(
     if (terramechanics_->config().consolidated_shear) result["soil_profile"]="consolidated_shear_v1";
     if (terramechanics_->config().pressure_consolidation) result["pressure_profile"]="finite_rate_pressure_v1";
     if (terramechanics_->config().gravity_bounded_berms) result["berm_profile"]="gravity_bounded_berms_v1";
+    if (terramechanics_->config().bearing_redistribution) {
+        result["bearing_redistribution_profile"]="bearing_redistribution_v1";
+        result["bearing_redistribution_moves"]=static_cast<std::int64_t>(receipt.bearing_redistribution_moves);
+    }
     if (terramechanics_->config().distributed_pressure) {
         result["distributed_pressure_profile"]="distributed_pressure_v1";
         result["pressure_frame_complete"]=receipt.pressure_frame_complete;

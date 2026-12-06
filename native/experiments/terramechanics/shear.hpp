@@ -142,6 +142,9 @@ struct TransferRequest {
     // default preserves the original transport law. A clearance lift may be
     // needed to cross existing geometry, but is not a licence to stack soil.
     std::uint8_t maximum_deposit_rise = 32;
+    // Optional exact destination from a native surface observation. A stale
+    // observation cannot authorize a different destination on the same column.
+    std::int64_t required_deposit_y = 1'000'000'001;
 };
 
 struct TransferBudget {
@@ -282,7 +285,9 @@ TransferResult transfer_to_berm(Store& store, const TransferRequest& request,
             break;
         }
         if (!found_support || request.sy - ty > request.height ||
-            request.sy - ty > request.maximum_deposit_rise) continue;
+            request.sy - ty > request.maximum_deposit_rise ||
+            (request.required_deposit_y != 1'000'000'001 &&
+             request.required_deposit_y != ty)) continue;
         const auto first_lift = std::max<std::int64_t>(1, request.sy - ty);
         for (auto lift = first_lift; lift <= request.height; ++lift) {
             if (route_clear(tx, ty, request.sy - lift)) {
