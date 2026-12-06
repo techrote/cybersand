@@ -3700,18 +3700,33 @@ bool World::update_rule_kernel(RuleKernel kernel, Material source_material,
         }
         const bool slurry = damp != nullptr && wetness >= damp->soaked_threshold &&
             absorption_mechanism_on(damp, absorption_mechanisms_, kAbsorbSlurry);
+        bool cohesive = false;
         if (absorption_mechanism_on(damp, absorption_mechanisms_, kAbsorbCohesion) &&
-            wetness >= damp->cohesion_min && wetness <= damp->cohesion_max &&
-            cursor.visible(x, y + 1) == Material::Empty) {
+            wetness >= damp->cohesion_min && wetness <= damp->cohesion_max) {
             // Cohesion: damp grains bound to a damp same-powder neighbour at
-            // the side hold over a gap (overhangs, arches). Leaving the band
-            // (drying out or soaking through) releases them; that is the crumble.
+            // the side neither slide nor fall into a gap below (overhangs,
+            // arches). Leaving the band (drying out or soaking through)
+            // releases them; that is the crumble.
             const auto bound = [&](std::int64_t nx) {
                 if (cursor.visible(nx, y) != material) return false;
                 const auto w = absorption_wetness(state_a(nx, y));
                 return w >= damp->cohesion_min && w <= damp->cohesion_max;
             };
-            if (bound(x - 1) || bound(x + 1)) return false;
+            const auto rests = [&](std::int64_t nx) {
+                return cursor.visible(nx, y + 1) != Material::Empty;
+            };
+            if (rests(x)) {
+                cohesive = bound(x - 1) || bound(x + 1);
+            } else {
+                // Support (owner feedback): over a gap, a grain holds only if,
+                // within two bound grains sideways, one rests on something. So
+                // ledges overhang up to two cells and nothing floats.
+                for (const std::int64_t side : {std::int64_t{-1}, std::int64_t{1}}) {
+                    if (!bound(x + side)) continue;
+                    if (rests(x + side)) return false;
+                    if (bound(x + 2 * side) && rests(x + 2 * side)) return false;
+                }
+            }
         }
         if (damp != nullptr && !slurry && wetness >= damp->soaked_threshold &&
             (deterministic_random(x, y, 212U) & 1U) != 0U) return false;
@@ -3724,6 +3739,7 @@ bool World::update_rule_kernel(RuleKernel kernel, Material source_material,
                 try_move(material, x, y, x + direction, y, true, effects)) return true;
             return false;
         }
+        if (cohesive) return false;
         if (damp != nullptr &&
             (deterministic_random(x, y, 211U) & ((1U << damp->slide_chance_log2) - 1U)) != 0U)
             return false;
@@ -3754,13 +3770,16 @@ bool World::update_rule_kernel(RuleKernel kernel, Material source_material,
         const auto wetness = absorption_wetness(current);
         const auto* own = wetness != 0U
             ? absorption_profile_for_slot(material, absorption_slot(current)) : nullptr;
-        if (wetness != 0U &&
-            absorption_mechanism_on(own, absorption_mechanisms_, kAbsorbHeatDrying) &&
+        if (contact == nullptr &&
+            absorption_mechanism_on(own != nullptr ? own : absorption_profile_for_slot(material, 0U),
+                                    absorption_mechanisms_, kAbsorbHeatDrying) &&
             find_neighbour([](Material candidate, auto, auto) { return is_hot(candidate); })) {
-            // Heat drying: hot neighbours drive the moisture out fast.
-            (void)write_cell(x, y, material,
-                             absorption_state(own->slot, wetness > 48U ? static_cast<std::uint8_t>(wetness - 48U) : 0U),
-                             state_b(x, y), effects);
+            // Heat drying: a hot neighbour drives moisture out (8 per update)
+            // and stops wicking into this cell. Liquid contact still wins.
+            if (wetness != 0U)
+                (void)write_cell(x, y, material,
+                                 absorption_state(own->slot, wetness > 8U ? static_cast<std::uint8_t>(wetness - 8U) : 0U),
+                                 state_b(x, y), effects);
             return;
         }
         const AbsorptionProfile* profile = contact;
@@ -3827,6 +3846,9 @@ bool World::update_rule_kernel(RuleKernel kernel, Material source_material,
             const auto [target_x, target_y] = neighbour(start + step);
             const auto target = cursor.visible(target_x, target_y);
             if (!may_pair_react(material, target)) continue;
+            // ENDAMPEN quench: hot contact reactions skip damp-enough powder.
+            if ((is_hot(material) && absorption_quenched(target, target_x, target_y)) ||
+                (is_hot(target) && absorption_quenched(material, x, y))) continue;
             const auto reaction =
                 material_audition_pair_reaction(material, target, probability_roll);
             if (!reaction.has_value()) continue;

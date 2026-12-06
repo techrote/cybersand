@@ -32,9 +32,9 @@ The owner named the absorption system "ENDAMPEN". Four optional mechanisms were 
 
 | Bit | Mechanism | What it does | Exemplar row |
 |---|---|---|---|
-| 1 | Damp cohesion | A grain whose wetness is inside its row's band, with a same-powder neighbour in the band at its side, does not fall into a gap below. Overhangs and arches hold until they dry out of the band or soak above it; that is the crumble. | Sand + Water, band 48-230 |
-| 2 | Heat drying | A Fire, Lava, Spark or MoltenGlass neighbour removes 48 wetness per update. | all rows |
-| 4 | Damp quench | Wetness at or above the row's threshold refuses ignition, from the powder's own kernel and from Fire's `ignite`. | Gunpowder + Water and Dust + Water, threshold 96 |
+| 1 | Damp cohesion | A grain whose wetness is inside its row's band, bound to a same-powder neighbour in the band at its side, does not slide. Over a gap, it holds only if one of the next two bound grains sideways rests on something, so ledges overhang by up to two cells and nothing floats. Leaving the band (drying out or soaking through) releases grains; that is the crumble. | Sand + Water, band 48-230 |
+| 2 | Heat drying | A Fire, Lava, Spark or MoltenGlass neighbour removes 8 wetness per update and blocks wicking into that cell. A cell touching the liquid is immune, so the liquid wins at direct contact. | all rows |
+| 4 | Damp quench | Wetness at or above the row's threshold refuses ignition from the powder's own kernel, from Fire's `ignite`, and from hot pair-contact reactions such as `int.pair.fire-gunpowder.ignite.v1`. | Gunpowder + Water and Dust + Water, threshold 96 |
 | 8 | Mud slurry | Soaked powder (at or above `soaked_threshold`) no longer clumps or sinks slowly. It slumps diagonally and spreads sideways on half of its updates. | Dust + Water, threshold 160 |
 
 **New rows:** Gunpowder + Water (dull, cool tint) and Dust + Water (brown mud tint). Dust's own fall moves were replaced with the identical `fall_as_powder`, so Dust is unchanged with absorption off. Dust and Gunpowder now project `state_a` as their visual byte; it is 0 unless absorption writes it.
@@ -44,6 +44,13 @@ The owner named the absorption system "ENDAMPEN". Four optional mechanisms were 
 - Dust is lighter than Water, so mud forms on the surface or beside pools, not under them.
 - Heat drying makes no Steam. As before, no liquid quantity is consumed.
 
+**Owner test, sixth round (2026-12-06).** Canvas: `setup-wet-test.json` in the owner's Workbench user data, not committed. Three findings, now fixed:
+- **Soaked, nearly submerged Gunpowder flared instantly.** Cause: the generic Fire+Gunpowder pair reaction bypassed quench, and heat drying at 48 per update dried grains in four updates. Fix: quench vetoes hot pair reactions, heat drying is 8 per update, and grains touching liquid are immune.
+- **Lava against wet Sand by Water: Water won easily.** Lava now dries the Sand it touches and stops wicking into it. Sand that touches Water stays wet.
+- **Floating temporary micro-platforms.** Cause: cohesion held any damp row. It now needs support within two grains, and bound grains on a surface no longer slide.
+
+Note: in the cohesion band, damp Sand piles hold near-vertical faces, like sandcastles. Soaked Sand (above 230) is unaffected.
+
 **Controls.** In the Workbench, "Endampen ▾" next to "Wet Sand" holds a checkbox per mechanism; changes apply live. Launching with `--endampen-all` starts with all four on.
 
 **Evidence.** `test_absorption_mechanisms` covers:
@@ -52,7 +59,7 @@ The owner named the absorption system "ENDAMPEN". Four optional mechanisms were 
 - a floating damp Sand ledge holding with cohesion and falling without;
 - a soaked Dust column slumping wider with slurry.
 
-The core suite passes: 197 tests. The Workbench launches without script or shader errors, headless and windowed (gl_compatibility).
+The core suite passes: 197 tests (sixth round: the ledge, floating-row and submerged-Gunpowder cases were added). The Workbench launches without script or shader errors, headless and windowed (gl_compatibility).
 
 ## Behaviour
 - **Soaking.** Sand with a Water cell above, below, left or right becomes soaked (`state_a` = 255) when it updates.

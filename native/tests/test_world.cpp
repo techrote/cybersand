@@ -3563,24 +3563,51 @@ void test_absorption_mechanisms() {
                     "quench setup failed");
         world.set(54, 99, Material::Wall);
         world.set(49, 99, Material::Lava);
-        for (int tick = 0; tick < 200; ++tick) (void)world.tick();
+        world.set(48, 99, Material::Wall); // keep the Lava in place
+        world.set(49, 98, Material::Wall);
+        for (int tick = 0; tick < 400; ++tick) (void)world.tick();
         const bool kept = world.stored_material(50, 99) == Material::Gunpowder;
         if (mechanisms == cybersand::kAbsorbQuench) require(kept, "damp Gunpowder ignited despite quench");
         else require(!kept, "Gunpowder failed to ignite once dry or unquenched");
     }
-    // Cohesion: a floating damp Sand ledge holds; with it off, it falls.
+    // Cohesion: a damp Sand ledge on a Wall post overhangs by two cells and
+    // no more; a floating damp row falls (no floating platforms).
     for (const bool cohesion : {true, false}) {
         World world;
         bed(world, cohesion ? cybersand::kAbsorbCohesion : 0U);
-        for (std::int64_t x = 40; x < 60; ++x)
+        for (std::int64_t y = 61; y < 100; ++y)
+            for (std::int64_t x = 44; x <= 46; ++x) world.set(x, y, Material::Wall);
+        for (std::int64_t x = 41; x < 50; ++x)
             require(world.set_cell_state(x, 60, Material::Sand, absorption_state(0U, 128U), 0U),
                     "cohesion setup failed");
+        for (std::int64_t x = 70; x < 80; ++x)
+            require(world.set_cell_state(x, 50, Material::Sand, absorption_state(0U, 128U), 0U),
+                    "floating row setup failed");
         for (int tick = 0; tick < 60; ++tick) (void)world.tick();
-        std::size_t held = 0;
-        for (std::int64_t x = 40; x < 60; ++x)
+        std::size_t held = 0, floating = 0;
+        for (std::int64_t x = 41; x < 50; ++x)
             if (world.stored_material(x, 60) == Material::Sand) ++held;
-        if (cohesion) require(held == 20, "damp Sand ledge did not hold with cohesion");
-        else require(held == 0, "Sand ledge held without cohesion");
+        for (std::int64_t x = 70; x < 80; ++x)
+            if (world.stored_material(x, 50) == Material::Sand) ++floating;
+        require(floating == 0, "a floating damp Sand row held");
+        if (cohesion) require(held == 7, "damp ledge did not overhang exactly two cells each side");
+        else require(held <= 3, "Sand ledge overhung without cohesion");
+    }
+    // Quench also covers the generic Fire+Gunpowder contact reaction, and
+    // Gunpowder touching Water cannot be heat-dried.
+    {
+        World world;
+        bed(world, cybersand::kAbsorbQuench | cybersand::kAbsorbHeatDrying);
+        for (std::int64_t x = 50; x < 54; ++x)
+            require(world.set_cell_state(x, 99, Material::Gunpowder, absorption_state(0U, 255U), 0U),
+                    "submerged quench setup failed");
+        for (std::int64_t x = 50; x < 54; ++x) world.set(x, 98, Material::Water);
+        world.set(54, 99, Material::Wall);
+        world.set(49, 99, Material::Fire);
+        world.set(49, 98, Material::Wall);
+        for (int tick = 0; tick < 200; ++tick) (void)world.tick();
+        require(world.stored_material(51, 99) == Material::Gunpowder,
+                "Gunpowder touching Water ignited");
     }
     // Slurry: a soaked Dust column slumps wider than a damp-clumping one.
     std::array<std::size_t, 2> width{};
