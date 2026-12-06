@@ -83,6 +83,10 @@ public:
     [[nodiscard]] bool get_simulation_window_enabled() const;
     void set_cadence_lod_enabled(bool enabled);
     [[nodiscard]] bool get_cadence_lod_enabled() const;
+    // Provisional active materials (cybersand/active_materials.hpp); applied
+    // before each tick, so rebuilt Worlds keep the choice.
+    void set_active_materials_enabled(bool enabled);
+    [[nodiscard]] bool get_active_materials_enabled() const;
     void set_liquid_surface_adhesion_enabled(bool enabled);
     [[nodiscard]] bool get_liquid_surface_adhesion_enabled() const;
 
@@ -405,6 +409,7 @@ private:
     double simulation_time_ms_ = 0.0;
     bool simulation_window_enabled_ = true;
     bool cadence_lod_enabled_ = true;
+    bool active_materials_enabled_ = false;
     bool liquid_surface_adhesion_enabled_ = true;
     bool render_snapshot_full_refresh_required_ = true;
 

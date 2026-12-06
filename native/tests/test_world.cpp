@@ -1,3 +1,4 @@
+#include "cybersand/active_materials.hpp"
 #include "cybersand/c_api.h"
 #include "cybersand/demo_snapshot.hpp"
 #include "cybersand/interaction_rules.hpp"
@@ -1999,7 +2000,7 @@ void test_sandspiel_material_catalog() {
     }
 
     const auto descriptors = cybersand::MaterialRules::descriptors();
-    require(descriptors.size() == 132, "MaterialRules descriptor span has the wrong extent");
+    require(descriptors.size() == 172, "MaterialRules descriptor span has the wrong extent");
     cybersand_material_info info{};
     require(cybersand_material_get_info(static_cast<std::uint16_t>(Material::Lava), &info) == 1,
             "C API could not query imported material information");
@@ -2067,7 +2068,7 @@ void test_themed_combustibles_reuse_bounded_kernel() {
 
 void test_building_material_catalog() {
     for (std::uint16_t id = static_cast<std::uint16_t>(cybersand::kFirstBuildingMaterial);
-         id < cybersand::kMaterialDefinitions.size(); ++id) {
+         id <= static_cast<std::uint16_t>(cybersand::kLastBuildingMaterial); ++id) {
         const auto material = static_cast<Material>(id);
         const auto& definition = cybersand::material_definition(material);
         require(cybersand::valid_material(id) && definition.valid && !definition.name.empty(),
@@ -2270,7 +2271,7 @@ void test_building_level_snapshot_round_trip() {
     }
 
     for (const std::int32_t invalid_id : {
-             -1, 10, 132, 255, 256, 65536,
+             -1, 10, 172, 255, 256, 65536,
              std::numeric_limits<std::int32_t>::min(),
              std::numeric_limits<std::int32_t>::max()}) {
         require(!cybersand::demo::valid_material(invalid_id),
@@ -2287,7 +2288,7 @@ void test_building_level_snapshot_round_trip() {
     // Put the bad value at the end so validation must inspect the entire
     // payload before a replacement World can be constructed.
     const auto last_cell = bytes.size() - cybersand::demo::kCellBytes;
-    for (const auto invalid_id : std::array<std::uint8_t, 3>{10U, 132U, 255U}) {
+    for (const auto invalid_id : std::array<std::uint8_t, 3>{10U, 172U, 255U}) {
         bytes[last_cell] = invalid_id;
         bool rejected = false;
         try {
@@ -3442,6 +3443,700 @@ void test_int000_sparse_schema_shadow_equivalence() {
 }
 
 
+namespace behaviour_tests {
+using cybersand::BehaviourProfile;
+using cybersand::MaterialSet;
+
+World floor_world() {
+    World world;
+    world.reserve_region({0, 0, 128, 128});
+    // A closed box: agents that walk off the reserved region would vanish.
+    for (std::int64_t x = 0; x < 128; ++x) {
+        world.set(x, 100, Material::Wall);
+        world.set(x, 2, Material::Wall);
+    }
+    for (std::int64_t y = 2; y <= 100; ++y) {
+        world.set(2, y, Material::Wall);
+        world.set(125, y, Material::Wall);
+    }
+    return world;
+}
+
+std::size_t count(const World& world, Material m, std::int64_t y0 = 0, std::int64_t y1 = 128) {
+    std::size_t n = 0;
+    for (std::int64_t y = y0; y < y1; ++y)
+        for (std::int64_t x = 0; x < 128; ++x)
+            if (world.stored_material(x, y) == m) ++n;
+    return n;
+}
+}  // namespace behaviour_tests
+
+void test_behaviour_profiles_validate() {
+    using namespace behaviour_tests;
+    World world = floor_world();
+    BehaviourProfile bad{};
+    bad.material = Material::Sand;
+    bad.primitives = cybersand::kBehaveSignal | cybersand::kBehaveLattice;
+    require(!world.set_behaviour_profiles(&bad, 1), "Signal+Lattice row accepted");
+    std::array<BehaviourProfile, 2> dup{};
+    dup[0].material = dup[1].material = Material::Sand;
+    require(!world.set_behaviour_profiles(dup.data(), 2), "duplicate material accepted");
+    BehaviourProfile drinker{};
+    drinker.material = Material::Mite;
+    drinker.food.add_classes(cybersand::kClassLiquid);  // would destroy Water
+    require(!world.set_behaviour_profiles(&drinker, 1), "Water-consuming row accepted");
+    require(world.behaviour_profile_count() == 0, "rejected profiles were installed");
+}
+
+void test_behaviour_lattice_support() {
+    using namespace behaviour_tests;
+    World world = floor_world();
+    BehaviourProfile lattice{};
+    lattice.material = Material::Sand;
+    lattice.primitives = cybersand::kBehaveLattice;
+    lattice.span = 3;
+    require(world.set_behaviour_profiles(&lattice, 1), "lattice profile rejected");
+    for (std::int64_t y = 61; y < 100; ++y) world.set(45, y, Material::Wall);
+    for (std::int64_t x = 45; x < 53; ++x) world.set(x, 60, Material::Sand);       // cantilever
+    for (std::int64_t y = 80; y < 100; ++y) world.set(20, y, Material::Sand);      // tower
+    for (std::int64_t i = 0; i < 8; ++i) {                                         // floating
+        world.set(80 + i, 30 + i, Material::Sand);                                 // diagonal beam
+        world.set(81 + i, 30 + i, Material::Sand);
+    }
+    for (int tick = 0; tick < 150; ++tick) (void)world.tick();
+    std::size_t beam = 0;
+    for (std::int64_t x = 45; x < 53; ++x)
+        if (world.stored_material(x, 60) == Material::Sand) ++beam;
+    require(beam == 4, "lattice cantilever did not hold exactly span+1 cells");
+    require(count(world, Material::Sand, 80, 100) >= 20, "grounded lattice tower fell");
+    require(count(world, Material::Sand, 25, 45) == 0, "floating diagonal lattice did not fall");
+}
+
+void test_behaviour_signal_relay() {
+    using namespace behaviour_tests;
+    World world = floor_world();
+    BehaviourProfile wire{};
+    wire.material = Material::Paste;
+    wire.primitives = cybersand::kBehaveSignal;
+    wire.signal_trigger.add(Material::Stone);
+    wire.signal_target.add(Material::Gunpowder);
+    wire.signal_product = Material::Fire;
+    require(world.set_behaviour_profiles(&wire, 1), "signal profile rejected");
+    for (std::int64_t x = 20; x <= 60; ++x) world.set(x, 50, Material::Paste);
+    world.set(19, 50, Material::Stone);
+    world.set(19, 51, Material::Wall);
+    for (std::int64_t x = 60; x <= 62; ++x) world.set(x, 51, Material::Wall);  // Gunpowder must not slide off
+    world.set(62, 50, Material::Wall);
+    world.set(61, 50, Material::Gunpowder);
+    for (int tick = 0; tick < 30; ++tick) (void)world.tick();
+    require(world.stored_material(61, 50) == Material::Gunpowder, "pulse outran one cell per tick");
+    for (int tick = 0; tick < 30; ++tick) (void)world.tick();
+    require(world.stored_material(61, 50) != Material::Gunpowder, "pulse did not reach the far end");
+    require(count(world, Material::Paste) == 41, "signal medium changed material");
+}
+
+void test_behaviour_carry_conserves_grains() {
+    using namespace behaviour_tests;
+    World world = floor_world();
+    BehaviourProfile ant{};
+    ant.material = Material::Mite;
+    ant.primitives = cybersand::kBehaveWander | cybersand::kBehaveCarry;
+    ant.carry = Material::Sand;
+    ant.deposit_at.add(Material::Sand);
+    ant.move_chance_log2 = 1;
+    require(world.set_behaviour_profiles(&ant, 1), "carry profile rejected");
+    for (std::int64_t x = 10; x < 120; x += 4) world.set(x, 99, Material::Sand);
+    for (std::int64_t x = 12; x < 120; x += 12) world.set(x, 99, Material::Mite);
+    const auto grains = count(world, Material::Sand);
+    std::size_t carrying_max = 0;
+    for (int tick = 0; tick < 1500; ++tick) {
+        (void)world.tick();
+        std::size_t carried = 0;
+        for (std::int64_t y = 0; y < 128; ++y)
+            for (std::int64_t x = 0; x < 128; ++x)
+                if (world.stored_material(x, y) == Material::Mite &&
+                    cybersand::behaviour_carrying(world.stored_state_a(x, y))) ++carried;
+        carrying_max = std::max(carrying_max, carried);
+        require(count(world, Material::Sand) + carried == grains, "carry created or destroyed grains");
+    }
+    require(carrying_max > 0, "no agent ever picked up a grain");
+}
+
+void test_behaviour_seek_flee_and_lifecycle() {
+    using namespace behaviour_tests;
+    // Flee: flying agents beside Lava (class Hot) move away from it.
+    {
+        World world = floor_world();
+        BehaviourProfile drone{};
+        drone.material = Material::Mite;
+        drone.primitives = cybersand::kBehaveWander | cybersand::kBehaveSeek;
+        drone.flies = true;
+        drone.repel.add_classes(cybersand::kClassHot);
+        drone.sense_radius = 12;
+        drone.probes = 4;
+        require(world.set_behaviour_profiles(&drone, 1), "seek profile rejected");
+        for (std::int64_t y = 40; y < 100; ++y) world.set(30, y, Material::Wall);
+        for (std::int64_t y = 40; y < 100; ++y) world.set(28, y, Material::Wall);
+        for (std::int64_t y = 41; y < 100; ++y) world.set(29, y, Material::Lava);
+        for (std::int64_t y = 50; y < 90; y += 4) world.set(34, y, Material::Mite);
+        for (int tick = 0; tick < 400; ++tick) (void)world.tick();
+        std::size_t near = 0, total = 0;
+        for (std::int64_t y = 0; y < 128; ++y)
+            for (std::int64_t x = 0; x < 128; ++x)
+                if (world.stored_material(x, y) == Material::Mite) {
+                    ++total;
+                    if (x < 40) ++near;
+                }
+        require(total == 10, "flying agents were lost");
+        require(near <= 2, "agents did not flee the hot wall");
+    }
+    // Metabolise + Replicate: a colony grows on Wood, eats it, then starves.
+    {
+        World world = floor_world();
+        BehaviourProfile grub{};
+        grub.material = Material::Mite;
+        grub.primitives = cybersand::kBehaveWander | cybersand::kBehaveMetabolise | cybersand::kBehaveReplicate;
+        grub.food.add(Material::Wood);
+        grub.starve_chance_log2 = 1;
+        require(world.set_behaviour_profiles(&grub, 1), "lifecycle profile rejected");
+        for (std::int64_t y = 90; y < 100; ++y)
+            for (std::int64_t x = 50; x < 60; ++x) world.set(x, y, Material::Wood);
+        require(world.set_cell_state(55, 89, Material::Mite, cybersand::behaviour_state(120U, 0U, false), 0U),
+                "grub setup failed");
+        std::size_t peak = 0;
+        for (int tick = 0; tick < 4000; ++tick) {
+            (void)world.tick();
+            if (tick % 50 == 0) peak = std::max(peak, count(world, Material::Mite));
+        }
+        require(peak >= 3, "colony never replicated");
+        require(count(world, Material::Wood) < 100, "colony ate nothing");
+        require(count(world, Material::Mite) == 0 || count(world, Material::Wood) > 0,
+                "colony outlived its food");
+    }
+}
+
+void test_active_materials() {
+    using namespace behaviour_tests;
+    const auto rows = cybersand::active_material_profiles();
+    const auto install = [&](World& world) {
+        require(world.set_behaviour_profiles(rows.data(), rows.size()), "active material profiles rejected");
+    };
+    // Fuse wire: Lava at one end lights Gunpowder at the far end.
+    {
+        World world = floor_world();
+        install(world);
+        for (std::int64_t x = 30; x <= 70; ++x) world.set(x, 99, Material::FuseWire);
+        world.set(29, 99, Material::Lava);
+        world.set(28, 99, Material::Wall);
+        world.set(29, 98, Material::Wall);
+        world.set(71, 99, Material::Gunpowder);
+        world.set(72, 99, Material::Wall);
+        for (int tick = 0; tick < 80; ++tick) (void)world.tick();
+        require(world.stored_material(71, 99) != Material::Gunpowder, "fuse wire did not light the Gunpowder");
+        require(count(world, Material::FuseWire) == 41, "fuse wire was consumed");
+    }
+    // Scaffold foam: a cantilever from a post reaches 6 cells, no further.
+    {
+        World world = floor_world();
+        install(world);
+        for (std::int64_t y = 61; y < 100; ++y) world.set(40, y, Material::Wall);
+        for (std::int64_t x = 40; x < 52; ++x) world.set(x, 60, Material::ScaffoldFoam);
+        for (int tick = 0; tick < 150; ++tick) (void)world.tick();
+        std::size_t held = 0;
+        for (std::int64_t x = 40; x < 52; ++x)
+            if (world.stored_material(x, 60) == Material::ScaffoldFoam) ++held;
+        require(held == 7, "scaffold foam cantilever is not post + 6 cells");
+    }
+    // Nanite swarm: drawn toward a Metal block.
+    {
+        World world = floor_world();
+        install(world);
+        for (std::int64_t y = 40; y < 50; ++y)
+            for (std::int64_t x = 100; x < 110; ++x) world.set(x, y, Material::Metal);
+        for (std::int64_t y = 30; y < 60; y += 3)
+            for (std::int64_t x = 60; x < 70; x += 3) world.set(x, y, Material::NaniteSwarm);
+        const auto swarm = count(world, Material::NaniteSwarm);
+        for (int tick = 0; tick < 600; ++tick) (void)world.tick();
+        std::size_t near = 0;
+        for (std::int64_t y = 0; y < 128; ++y)
+            for (std::int64_t x = 85; x < 125; ++x)
+                if (world.stored_material(x, y) == Material::NaniteSwarm) ++near;
+        std::printf("nanite near=%d of %d ", int(near), int(swarm));
+        require(count(world, Material::NaniteSwarm) == swarm, "nanites were lost");
+        require(near * 2 >= swarm, "nanite swarm was not drawn to Metal");
+    }
+    // Synth-ants: scattered single Sand grains end up clumped.
+    {
+        World world = floor_world();
+        install(world);
+        for (std::int64_t x = 8; x < 120; x += 3) world.set(x, 99, Material::Sand);
+        for (std::int64_t x = 10; x < 120; x += 10) world.set(x, 98, Material::SynthAnt);
+        const auto clumped = [&]() {
+            std::size_t n = 0;
+            for (std::int64_t y = 0; y < 100; ++y)
+                for (std::int64_t x = 0; x < 128; ++x)
+                    if (world.stored_material(x, y) == Material::Sand &&
+                        (world.stored_material(x + 1, y) == Material::Sand || world.stored_material(x - 1, y) == Material::Sand ||
+                         world.stored_material(x, y + 1) == Material::Sand || world.stored_material(x, y - 1) == Material::Sand)) ++n;
+            return n;
+        };
+        const auto before = clumped();
+        for (int tick = 0; tick < 3000; ++tick) (void)world.tick();
+        std::size_t carried = 0;
+        for (std::int64_t y = 0; y < 128; ++y)
+            for (std::int64_t x = 0; x < 128; ++x)
+                if (world.stored_material(x, y) == Material::SynthAnt &&
+                    cybersand::behaviour_carrying(world.stored_state_a(x, y))) ++carried;
+        std::printf("ants clumped before=%d after=%d sand=%d ants=%d carried=%d ", int(before), int(clumped()),
+                    int(count(world, Material::Sand)), int(count(world, Material::SynthAnt)), int(carried));
+        require(clumped() >= before + 10, "synth-ants did not gather Sand");
+    }
+    const auto agents = [](const World& world, Material m) { return behaviour_tests::count(world, m); };
+    // Rust mites: a Rust heap becomes partly Metal; the colony grows, then
+    // with no Rust left it starves away.
+    {
+        World world = floor_world();
+        install(world);
+        for (std::int64_t y = 92; y < 100; ++y)
+            for (std::int64_t x = 50; x < 58; ++x) world.set(x, y, Material::Rust);
+        world.set(54, 91, Material::RustMite);
+        std::size_t peak = 0;
+        for (int tick = 0; tick < 6000; ++tick) {
+            (void)world.tick();
+            if (tick % 50 == 0) peak = std::max(peak, agents(world, Material::RustMite));
+        }
+        std::printf("rustmite peak=%d metal=%d rust=%d left=%d ", int(peak), int(count(world, Material::Metal)),
+                    int(count(world, Material::Rust)), int(agents(world, Material::RustMite)));
+        require(peak >= 3, "rust mites never multiplied");
+        require(count(world, Material::Metal) >= 10, "rust mites restored no Metal");
+    }
+    // Firefighter drone: snuffs a touching Fire and gains energy.
+    {
+        World world = floor_world();
+        install(world);
+        world.set(60, 60, Material::FirefighterDrone);
+        world.set(61, 60, Material::Fire);
+        const auto before = cybersand::behaviour_energy(world.stored_state_a(60, 60));
+        bool fed = false;
+        for (int tick = 0; tick < 8 && !fed; ++tick) {
+            (void)world.tick();
+            for (std::int64_t y = 50; y < 70; ++y)
+                for (std::int64_t x = 50; x < 70; ++x)
+                    if (world.stored_material(x, y) == Material::FirefighterDrone &&
+                        cybersand::behaviour_energy(world.stored_state_a(x, y)) > before) fed = true;
+        }
+        require(fed, "firefighter drone did not feed on Fire");
+    }
+    // Tripwire gel: an agent touching one end lights Gunpowder at the other.
+    for (const bool tripped : {true, false}) {
+        World world = floor_world();
+        install(world);
+        for (std::int64_t x = 30; x <= 60; ++x) world.set(x, 99, Material::TripwireGel);
+        world.set(61, 99, Material::Gunpowder);
+        world.set(62, 99, Material::Wall);
+        if (tripped) world.set(30, 98, Material::SynthAnt);
+        for (int tick = 0; tick < 60; ++tick) (void)world.tick();
+        const bool lit = world.stored_material(61, 99) != Material::Gunpowder;
+        require(lit == tripped, tripped ? "tripwire did not fire" : "tripwire fired with nothing touching it");
+    }
+    // Brine coral: grows into a Brine pool and freshens it.
+    {
+        World world = floor_world();
+        install(world);
+        for (std::int64_t y = 80; y < 100; ++y) {
+            world.set(39, y, Material::Wall);
+            world.set(80, y, Material::Wall);
+            for (std::int64_t x = 40; x < 80; ++x) world.set(x, y, Material::Brine);
+        }
+        world.set(60, 99, Material::BrineCoral);
+        for (int tick = 0; tick < 3000; ++tick) (void)world.tick();
+        std::printf("coral=%d brine=%d salt=%d ", int(agents(world, Material::BrineCoral)),
+                    int(count(world, Material::Brine)), int(count(world, Material::Salt)));
+        require(agents(world, Material::BrineCoral) >= 8, "brine coral did not grow");
+        require(count(world, Material::Brine) < 800 - 8, "coral drank no Brine");
+    }
+    // Pulsar moss drives a fuse wire (cross-material coupling) with no heat.
+    {
+        World world = floor_world();
+        install(world);
+        world.set(29, 99, Material::PulsarMoss);
+        for (std::int64_t x = 30; x <= 50; ++x) world.set(x, 99, Material::FuseWire);
+        world.set(51, 99, Material::Gunpowder);
+        world.set(52, 99, Material::Wall);
+        for (int tick = 0; tick < 100; ++tick) (void)world.tick();
+        require(world.stored_material(51, 99) != Material::Gunpowder, "pulsar did not drive the fuse");
+    }
+    // Hive comb hatches synth-ants on its clock.
+    {
+        World world = floor_world();
+        install(world);
+        for (std::int64_t x = 60; x < 64; ++x) world.set(x, 99, Material::HiveComb);
+        for (int tick = 0; tick < 250; ++tick) (void)world.tick();
+        require(count(world, Material::SynthAnt) > 0, "hive comb hatched nothing");
+    }
+    // Gate wax relays fuse pulses only while touching Metal.
+    for (const bool keyed : {true, false}) {
+        World world = floor_world();
+        install(world);
+        world.set(28, 99, Material::Wall);
+        world.set(29, 98, Material::Wall);
+        world.set(29, 99, Material::Lava);
+        for (std::int64_t x = 30; x <= 40; ++x) world.set(x, 99, Material::FuseWire);
+        for (std::int64_t x = 41; x <= 42; ++x) world.set(x, 99, Material::GateWax);
+        for (std::int64_t x = 43; x <= 55; ++x) world.set(x, 99, Material::FuseWire);
+        world.set(56, 99, Material::Gunpowder);
+        world.set(57, 99, Material::Wall);
+        if (keyed) {  // every gate cell must touch the key
+            world.set(41, 98, Material::Metal);
+            world.set(42, 98, Material::Metal);
+        }
+        for (int tick = 0; tick < 80; ++tick) (void)world.tick();
+        const bool lit = world.stored_material(56, 99) != Material::Gunpowder;
+        require(lit == keyed, keyed ? "keyed gate did not pass the pulse" : "unkeyed gate passed the pulse");
+    }
+    // Mycelium grows through a Wood log (never into air) and leaves Dust.
+    {
+        World world = floor_world();
+        install(world);
+        for (std::int64_t y = 94; y < 100; ++y)
+            for (std::int64_t x = 40; x < 70; ++x) world.set(x, y, Material::Wood);
+        world.set(40, 99, Material::Mycelium);
+        std::size_t peak = 0;
+        for (int tick = 0; tick < 3000; ++tick) {
+            (void)world.tick();
+            if (tick % 50 == 0) peak = std::max(peak, agents(world, Material::Mycelium));
+        }
+        std::size_t outside = 0;
+        for (std::int64_t y = 0; y < 94; ++y)
+            for (std::int64_t x = 0; x < 128; ++x)
+                if (world.stored_material(x, y) == Material::Mycelium) ++outside;
+        std::printf("mycelium peak=%d wood=%d dust=%d ", int(peak), int(count(world, Material::Wood)), int(count(world, Material::Dust)));
+        require(peak >= 10, "mycelium did not spread through the Wood");
+        require(outside == 0, "mycelium grew into air");
+    }
+    // Hunter wasps eat other creatures, never each other.
+    {
+        World world = floor_world();
+        install(world);
+        for (std::int64_t x = 20; x < 110; x += 6) world.set(x, 99, Material::SynthAnt);
+        world.set(60, 70, Material::HunterWasp);
+        world.set(62, 70, Material::HunterWasp);
+        const auto prey = agents(world, Material::SynthAnt);
+        std::size_t wasp_peak = 0;
+        for (int tick = 0; tick < 3000; ++tick) {
+            (void)world.tick();
+            if (tick % 50 == 0) wasp_peak = std::max(wasp_peak, agents(world, Material::HunterWasp));
+        }
+        std::printf("wasp peak=%d prey %d->%d ", int(wasp_peak), int(prey), int(agents(world, Material::SynthAnt)));
+        require(agents(world, Material::SynthAnt) < prey, "hunter wasps caught nothing");
+    }
+    // Wet-sense moss: Water touching one end fires the fuse at the other.
+    for (const bool wet : {true, false}) {
+        World world = floor_world();
+        install(world);
+        world.set(28, 99, Material::Wall);
+        world.set(29, 98, Material::Wall);
+        world.set(29, 99, wet ? Material::Water : Material::Stone);
+        for (std::int64_t x = 30; x <= 33; ++x) world.set(x, 99, Material::WetSenseMoss);
+        for (std::int64_t x = 34; x <= 50; ++x) world.set(x, 99, Material::FuseWire);
+        world.set(51, 99, Material::Gunpowder);
+        world.set(52, 99, Material::Wall);
+        for (int tick = 0; tick < 80; ++tick) (void)world.tick();
+        const bool lit = world.stored_material(51, 99) != Material::Gunpowder;
+        require(lit == wet, wet ? "wet-sense moss ignored Water" : "dry wet-sense moss fired");
+    }
+    // Extruder node builds Scaffold foam when pulsed by pulsar moss.
+    {
+        World world = floor_world();
+        install(world);
+        world.set(60, 99, Material::PulsarMoss);
+        world.set(61, 99, Material::ExtruderNode);
+        for (int tick = 0; tick < 100; ++tick) (void)world.tick();
+        require(count(world, Material::ScaffoldFoam) > 0, "extruder built nothing");
+    }
+    // Arc coil throws Sparks across a one-cell gap into fuse wire.
+    {
+        World world = floor_world();
+        install(world);
+        world.set(29, 99, Material::PulsarMoss);
+        world.set(30, 99, Material::ArcCoil);
+        for (std::int64_t x = 32; x <= 45; ++x) world.set(x, 99, Material::FuseWire);  // gap at x=31
+        world.set(46, 99, Material::Gunpowder);
+        world.set(47, 99, Material::Wall);
+        for (int tick = 0; tick < 120; ++tick) (void)world.tick();
+        require(world.stored_material(46, 99) != Material::Gunpowder, "arc coil did not bridge the gap");
+    }
+    // Cling sand: a diagonal staircase beam stands; a lone floating row falls.
+    {
+        World world = floor_world();
+        install(world);
+        for (std::int64_t i = 0; i < 20; ++i) {  // 2-thick beam rising from the floor
+            world.set(40 + i, 99 - i, Material::ClingSand);
+            world.set(41 + i, 99 - i, Material::ClingSand);
+        }
+        world.set(90, 50, Material::ClingSand);
+        for (int tick = 0; tick < 200; ++tick) {
+            (void)world.tick();
+        }
+        std::size_t standing = 0;
+        for (std::int64_t i = 0; i < 20; ++i)
+            standing += (world.stored_material(40 + i, 99 - i) == Material::ClingSand) +
+                        (world.stored_material(41 + i, 99 - i) == Material::ClingSand);
+        std::size_t left = 0;
+        for (std::int64_t i = 0; i < 20; ++i) left += world.stored_material(40 + i, 99 - i) == Material::ClingSand;
+        std::printf("cling beam=%d/40 left=%d floor=%d ", int(standing), int(left), int(count(world, Material::ClingSand, 95, 100)));
+        require(standing >= 30, "cling sand beam collapsed");
+        require(world.stored_material(90, 50) != Material::ClingSand, "lone cling grain floated");
+    }
+    // Magnet grit: scattered grains gather into lumps.
+    {
+        World world = floor_world();
+        install(world);
+        for (std::int64_t x = 10; x < 120; x += 3) world.set(x, 99, Material::MagnetGrit);
+        std::size_t lonely_before = 0, lonely_after = 0;
+        const auto lonely = [&]() {
+            std::size_t n = 0;
+            for (std::int64_t y = 0; y < 100; ++y)
+                for (std::int64_t x = 0; x < 128; ++x)
+                    if (world.stored_material(x, y) == Material::MagnetGrit &&
+                        world.stored_material(x - 1, y) != Material::MagnetGrit &&
+                        world.stored_material(x + 1, y) != Material::MagnetGrit &&
+                        world.stored_material(x, y - 1) != Material::MagnetGrit &&
+                        world.stored_material(x, y + 1) != Material::MagnetGrit) ++n;
+            return n;
+        };
+        lonely_before = lonely();
+        for (int tick = 0; tick < 2000; ++tick) (void)world.tick();
+        lonely_after = lonely();
+        std::printf("grit lonely %d->%d ", int(lonely_before), int(lonely_after));
+        require(lonely_after * 2 < lonely_before, "magnet grit did not gather");
+    }
+    // Magnet grit: two painted lumps pull together (owner: painted grit sat still).
+    {
+        World world = floor_world();
+        install(world);
+        for (std::int64_t y = 96; y < 100; ++y) {
+            for (std::int64_t x = 40; x < 44; ++x) world.set(x, y, Material::MagnetGrit);
+            for (std::int64_t x = 52; x < 56; ++x) world.set(x, y, Material::MagnetGrit);
+        }
+        for (int tick = 0; tick < 1500; ++tick) (void)world.tick();
+        std::size_t gap = 0;
+        for (std::int64_t x = 44; x < 52; ++x)
+            if (world.stored_material(x, 99) == Material::Empty) ++gap;
+        std::printf("grit gap=%d ", int(gap));
+        require(gap < 4, "painted magnet grit lumps did not pull together");
+    }
+    // Tar pellet: sticks to a wall side and to a ceiling.
+    {
+        World world = floor_world();
+        install(world);
+        for (std::int64_t y = 40; y < 100; ++y) world.set(60, y, Material::Wall);
+        world.set(61, 50, Material::TarPellet);
+        world.set(30, 3, Material::TarPellet);  // under the box ceiling (y = 2)
+        for (int tick = 0; tick < 100; ++tick) (void)world.tick();
+        require(world.stored_material(61, 50) == Material::TarPellet, "tar did not stick to the wall");
+        require(world.stored_material(30, 3) == Material::TarPellet, "tar did not stick to the ceiling");
+    }
+    // Frost bloom: falling grains freeze into a tree taller than one cell.
+    {
+        World world = floor_world();
+        install(world);
+        for (int wave = 0; wave < 12; ++wave) {
+            for (std::int64_t x = 50; x < 78; x += 2) world.set(x, 20, Material::FrostBloom);
+            for (int tick = 0; tick < 120; ++tick) (void)world.tick();
+        }
+        std::int64_t top = 100;
+        for (std::int64_t y = 0; y < 100; ++y)
+            for (std::int64_t x = 0; x < 128; ++x)
+                if (world.stored_material(x, y) == Material::FrostBloom && (world.stored_state_b(x, y) & 1U) != 0U)
+                    top = std::min(top, y);
+        std::printf("frost top=%d count=%d ", int(top), int(count(world, Material::FrostBloom)));
+        require(top < 95, "frost bloom did not grow upward");
+    }
+    // Plant-like growth: each seed grows, in its own direction and medium.
+    {
+        const auto extent = [](const World& world, Material m, std::int64_t& top, std::int64_t& bottom) {
+            std::size_t n = 0;
+            top = 1000;
+            bottom = -1;
+            for (std::int64_t y = 0; y < 128; ++y)
+                for (std::int64_t x = 0; x < 128; ++x)
+                    if (world.stored_material(x, y) == m) {
+                        ++n;
+                        top = std::min(top, y);
+                        bottom = std::max(bottom, y);
+                    }
+            return n;
+        };
+        std::int64_t top = 0, bottom = 0;
+        // Upward growers on the floor.
+        for (const auto m : {Material::BrambleTree, Material::QuartzNeedle, Material::VineCreeper}) {
+            World world = floor_world();
+            install(world);
+            world.set(60, 99, m);
+            if (m == Material::VineCreeper)
+                for (std::int64_t y = 60; y < 100; ++y) world.set(61, y, Material::Wall);
+            for (int tick = 0; tick < 1500; ++tick) (void)world.tick();
+            const auto n = extent(world, m, top, bottom);
+            std::printf("grow %d n=%d top=%d ", int(m), int(n), int(top));
+            require(n >= 8 && top <= 92, "an upward grower did not grow up");
+        }
+        // Spreaders.
+        for (const auto m : {Material::LichenCrust, Material::MoldBloom}) {
+            World world = floor_world();
+            install(world);
+            world.set(60, 99, m);
+            for (int tick = 0; tick < 1500; ++tick) (void)world.tick();
+            const auto n = extent(world, m, top, bottom);
+            std::printf("grow %d n=%d ", int(m), int(n));
+            require(n >= 6, "a spreading grower did not spread");
+        }
+        // Stalactite from the ceiling (y = 2) grows down.
+        {
+            World world = floor_world();
+            install(world);
+            world.set(60, 3, Material::Stalactite);
+            for (int tick = 0; tick < 1500; ++tick) (void)world.tick();
+            const auto n = extent(world, Material::Stalactite, top, bottom);
+            require(n >= 10 && bottom >= 12, "stalactite did not hang down");
+        }
+        // Roots stay inside Sand; kelp stays inside Brine.
+        {
+            World world = floor_world();
+            install(world);
+            for (std::int64_t y = 80; y < 100; ++y)
+                for (std::int64_t x = 3; x < 125; ++x) world.set(x, y, Material::Sand);
+            world.set(60, 80, Material::RootTendril);
+            for (int tick = 0; tick < 1500; ++tick) (void)world.tick();
+            const auto n = extent(world, Material::RootTendril, top, bottom);
+            std::printf("roots n=%d top=%d bottom=%d ", int(n), int(top), int(bottom));
+            require(n >= 8 && top >= 80 && bottom > 85, "roots did not grow down through Sand only");
+        }
+        {
+            World world = floor_world();
+            install(world);
+            for (std::int64_t y = 70; y < 100; ++y) {
+                world.set(39, y, Material::Wall);
+                world.set(80, y, Material::Wall);
+                for (std::int64_t x = 40; x < 80; ++x) world.set(x, y, Material::Brine);
+            }
+            world.set(60, 99, Material::BrineKelp);
+            for (int tick = 0; tick < 1500; ++tick) (void)world.tick();
+            const auto n = extent(world, Material::BrineKelp, top, bottom);
+            std::printf("kelp n=%d top=%d ", int(n), int(top));
+            require(n >= 8 && top >= 70 && top < 95, "kelp did not rise within the Brine");
+        }
+        // Seeds painted before their medium arrives wait, then grow (owner feedback).
+        {
+            World world = floor_world();
+            install(world);
+            world.set(60, 99, Material::BrineKelp);   // in air: no Brine yet
+            world.set(30, 99, Material::RootTendril);  // on bare floor: no Sand yet
+            for (int tick = 0; tick < 300; ++tick) (void)world.tick();
+            for (std::int64_t y = 80; y < 100; ++y) {
+                world.set(49, y, Material::Wall);
+                world.set(71, y, Material::Wall);
+                for (std::int64_t x = 50; x < 71; ++x)
+                    if (world.stored_material(x, y) == Material::Empty) world.set(x, y, Material::Brine);
+            }
+            for (std::int64_t y = 90; y < 99; ++y)
+                for (std::int64_t x = 20; x < 41; ++x)
+                    if (world.stored_material(x, y) == Material::Empty) world.set(x, y, Material::Sand);
+            for (int tick = 0; tick < 1500; ++tick) (void)world.tick();
+            const auto kelp = extent(world, Material::BrineKelp, top, bottom);
+            const auto roots = extent(world, Material::RootTendril, top, bottom);
+            std::printf("late kelp=%d roots=%d ", int(kelp), int(roots));
+            require(kelp >= 8, "kelp seeded before the Brine never grew");
+            require(roots >= 4, "roots seeded before the Sand never grew");
+        }
+        // Second plant set: each in its own setting.
+        const auto pool = [](World& world, Material fill, std::int64_t top_y) {
+            for (std::int64_t y = top_y; y < 100; ++y) {
+                world.set(39, y, Material::Wall);
+                world.set(81, y, Material::Wall);
+                for (std::int64_t x = 40; x < 81; ++x) world.set(x, y, fill);
+            }
+        };
+        {
+            World world = floor_world();
+            install(world);
+            world.set(60, 99, Material::WeepingWillow);
+            world.set(30, 99, Material::ShootReed);
+            world.set(95, 99, Material::FireworkBloom);
+            world.set(110, 99, Material::SeedPodTree);
+            for (int tick = 0; tick < 1500; ++tick) (void)world.tick();
+            const auto willow = extent(world, Material::WeepingWillow, top, bottom);
+            std::printf("willow=%d ", int(willow));
+            require(willow >= 15, "willow did not grow");
+            (void)extent(world, Material::ShootReed, top, bottom);
+            std::printf("reed top=%d ", int(top));
+            require(top <= 40, "shoot reed did not shoot up");
+            require(count(world, Material::Gunpowder) > 0, "firework bloom grew no Gunpowder buds");
+            require(count(world, Material::Seed) + count(world, Material::Plant) > 0, "seed-pod tree dropped no Seeds");
+        }
+        {
+            World world = floor_world();
+            install(world);
+            pool(world, Material::Brine, 70);
+            world.set(60, 99, Material::SeaFan);
+            for (int tick = 0; tick < 1500; ++tick) (void)world.tick();
+            const auto n = extent(world, Material::SeaFan, top, bottom);
+            std::printf("fan=%d top=%d ", int(n), int(top));
+            require(n >= 8 && top >= 70, "sea fan did not spread within the Brine");
+        }
+        {
+            World world = floor_world();
+            install(world);
+            for (std::int64_t y = 80; y < 100; ++y)
+                for (std::int64_t x = 40; x < 80; ++x) world.set(x, y, Material::Wood);
+            world.set(60, 99, Material::StranglerFig);
+            for (std::int64_t y = 60; y < 100; ++y) world.set(100, y, Material::Ice);
+            world.set(101, 99, Material::FrostFern);
+            for (int tick = 0; tick < 1500; ++tick) (void)world.tick();
+            const auto fig = extent(world, Material::StranglerFig, top, bottom);
+            require(fig >= 8 && top >= 80, "strangler fig did not grow through the Wood only");
+            const auto fern = extent(world, Material::FrostFern, top, bottom);
+            std::printf("fig=%d fern=%d ", int(fig), int(fern));
+            require(fern >= 5, "frost fern did not creep along the Ice");
+        }
+        {
+            World world = floor_world();
+            install(world);
+            pool(world, Material::Lava, 80);
+            world.set(60, 99, Material::MagmaVine);
+            for (int tick = 0; tick < 600; ++tick) (void)world.tick();
+            const auto n = extent(world, Material::MagmaVine, top, bottom);
+            std::printf("magma=%d ", int(n));
+            require(n >= 5, "magma vine did not grow through Lava");
+        }
+        {
+            World world = floor_world();
+            install(world);
+            world.set(30, 3, Material::HangingIvy);
+            world.set(60, 99, Material::Cactus);
+            world.set(80, 99, Material::Mushroom);
+            for (std::int64_t x = 95; x < 120; ++x) world.set(x, 99, Material::Sand);
+            world.set(107, 98, Material::DuneGrass);
+            for (int tick = 0; tick < 1500; ++tick) (void)world.tick();
+            const auto ivy = extent(world, Material::HangingIvy, top, bottom);
+            require(ivy >= 8 && bottom >= 12, "hanging ivy did not drape down");
+            const auto cactus = extent(world, Material::Cactus, top, bottom);
+            const auto shroom = extent(world, Material::Mushroom, top, bottom);
+            const auto grass = extent(world, Material::DuneGrass, top, bottom);
+            std::printf("ivy=%d cactus=%d shroom=%d grass=%d ", int(ivy), int(cactus), int(shroom), int(grass));
+            require(cactus >= 8 && shroom >= 16 && grass >= 6, "third plant set did not grow");
+            // Mushroom cap droops: some cap cells sit below the cap's top row.
+            (void)extent(world, Material::Mushroom, top, bottom);
+            std::size_t below_top = 0;
+            for (std::int64_t y = top + 2; y < 99; ++y)
+                for (std::int64_t x = 70; x < 91; ++x)
+                    if (x != 80 && world.stored_material(x, y) == Material::Mushroom) ++below_top;
+            std::printf("cap-droop=%d ", int(below_top));
+            require(below_top >= 2, "mushroom cap did not droop");
+        }
+    }
+}
+
 void test_serialized_relocation_preserves_payload() {
     World world;
     world.reserve_region({0, 0, 128, 128});
@@ -4205,6 +4900,12 @@ int main(int argc, char** argv) {
         {"Water experiment worker parity", test_water_experiment_policy_worker_parity},
         {"default Water experiment state-hash correspondence", test_water_experiment_default_state_hash_correspondence},
         {"optional temperature movement", test_optional_temperature_moves_across_chunk},
+        {"behaviour profiles validate", test_behaviour_profiles_validate},
+        {"behaviour lattice support", test_behaviour_lattice_support},
+        {"behaviour signal relay", test_behaviour_signal_relay},
+        {"behaviour carry conserves grains", test_behaviour_carry_conserves_grains},
+        {"behaviour seek/flee and life cycle", test_behaviour_seek_flee_and_lifecycle},
+        {"provisional active materials", test_active_materials},
         {"serialized relocation preserves payload", test_serialized_relocation_preserves_payload},
         {"preallocated hot path", test_preallocated_tick_has_no_owned_allocations},
         {"chunk capacity", test_chunk_capacity_fails_explicitly},

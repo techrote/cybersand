@@ -1925,6 +1925,9 @@ std::uint8_t World::deterministic_random(std::int64_t x, std::int64_t y,
 
 bool World::rule_is_active(Material material, std::uint16_t state_a_value,
                            std::uint8_t state_b_value) const noexcept {
+    // Behaviour-profiled materials always run their primitives.
+    if (behaviour_profile_count_ != 0U &&
+        behaviour_slots_[static_cast<std::size_t>(material) & 0xFFU] != kNoBehaviour) return true;
     const auto& definition = MaterialRules::descriptor(material);
     if (!definition.current_rule_available) return false;
     const auto kernel = definition.kernel;
@@ -4433,6 +4436,8 @@ void World::schedule_pending_reaction_wake(Material material, std::int64_t x,
     }
 }
 
+#include "world_behaviours.inc"
+
 bool World::update_cell(std::int64_t x, std::int64_t y, JobEffects* effects) {
     const auto source_address = address(x, y);
     auto* source_chunk = find_chunk(source_address.chunk);
@@ -4448,6 +4453,11 @@ bool World::update_cell(std::int64_t x, std::int64_t y, JobEffects* effects) {
     if (obstacle_at(x, y) != 0U) return false;
     const auto& definition = MaterialRules::descriptor(material);
     const KernelReadCursor cursor{*this, source_chunk, source_address, x, y};
+    if (behaviour_profile_count_ != 0U) {
+        const auto slot = behaviour_slots_[static_cast<std::size_t>(material) & 0xFFU];
+        if (slot != kNoBehaviour)
+            return update_behaviours(behaviour_profiles_[slot], material, x, y, effects, cursor);
+    }
     const bool changed = update_rule_kernel(definition.kernel, material, x, y, effects, cursor);
     // Source writes/motion already keep their block active. A neighbour-only
     // success can leave this source unchanged, so the kernel result alone is

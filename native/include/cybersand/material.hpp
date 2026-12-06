@@ -146,6 +146,49 @@ enum class Material : std::uint8_t {
     SolarPanel = 129,
     CarbonFibre = 130,
     HeatShieldTile = 131,
+    // Provisional active materials (2026-12-06, draft PR #963). They run
+    // composable behaviour primitives (behaviours.hpp) when the World has
+    // kActiveMaterialProfiles installed; without profiles they are inert.
+    NaniteSwarm = 132,
+    SynthAnt = 133,
+    FuseWire = 134,
+    ScaffoldFoam = 135,
+    RustMite = 136,
+    FirefighterDrone = 137,
+    TripwireGel = 138,
+    BrineCoral = 139,
+    PulsarMoss = 140,
+    HiveComb = 141,
+    GateWax = 142,
+    Mycelium = 143,
+    HunterWasp = 144,
+    WetSenseMoss = 145,
+    ExtruderNode = 146,
+    ArcCoil = 147,
+    ClingSand = 148,
+    MagnetGrit = 149,
+    TarPellet = 150,
+    FrostBloom = 151,
+    VineCreeper = 152,
+    BrambleTree = 153,
+    RootTendril = 154,
+    BrineKelp = 155,
+    LichenCrust = 156,
+    QuartzNeedle = 157,
+    Stalactite = 158,
+    MoldBloom = 159,
+    WeepingWillow = 160,
+    FireworkBloom = 161,
+    MagmaVine = 162,
+    StranglerFig = 163,
+    FrostFern = 164,
+    SeedPodTree = 165,
+    ShootReed = 166,
+    SeaFan = 167,
+    HangingIvy = 168,
+    Cactus = 169,
+    DuneGrass = 170,
+    Mushroom = 171,
 };
 
 enum class MaterialState : std::uint8_t {
@@ -227,7 +270,7 @@ struct MaterialDefinition {
     std::uint8_t viscosity_index;
 };
 
-inline constexpr std::array<MaterialDefinition, 132> kMaterialDefinitions{{
+inline constexpr std::array<MaterialDefinition, 172> kMaterialDefinitions{{
     {"empty", MaterialState::Empty, 0, {8, 11, 18, 255}, false, true, true,
      RuleKernel::None, 0, 0, 0, DensityMotion::None, false, LateralFlowMode::None, 0},
     {"wall", MaterialState::Solid, 65'535, {82, 91, 106, 255}, false, true, true,
@@ -502,6 +545,92 @@ inline constexpr std::array<MaterialDefinition, 132> kMaterialDefinitions{{
      RuleKernel::None, 0, 0, 0, DensityMotion::None, false, LateralFlowMode::None, 0},
     {"heat-shield-tile", MaterialState::Solid, 300, {26, 26, 29, 255}, false, true, true,
      RuleKernel::None, 0, 0, 0, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"nanite-swarm", MaterialState::Agent, 400, {120, 230, 220, 255}, true, true, true,
+     RuleKernel::None, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"synth-ant", MaterialState::Agent, 900, {200, 90, 40, 255}, true, true, true,
+     RuleKernel::None, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"fuse-wire", MaterialState::Solid, 3'000, {190, 170, 60, 255}, false, true, true,
+     RuleKernel::None, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"scaffold-foam", MaterialState::Solid, 150, {225, 225, 205, 255}, true, true, true,
+     RuleKernel::None, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    // initial_state_a is the starting energy for metabolising materials.
+    {"rust-mite", MaterialState::Agent, 800, {150, 60, 50, 255}, true, true, true,
+     RuleKernel::None, 120, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"firefighter-drone", MaterialState::Agent, 300, {235, 235, 250, 255}, true, true, true,
+     RuleKernel::None, 200, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"tripwire-gel", MaterialState::Solid, 1'100, {110, 200, 90, 255}, false, true, true,
+     RuleKernel::None, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"brine-coral", MaterialState::Solid, 1'300, {240, 130, 150, 255}, true, true, true,
+     RuleKernel::None, 120, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"pulsar-moss", MaterialState::Solid, 900, {90, 120, 230, 255}, false, true, true,
+     RuleKernel::None, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"hive-comb", MaterialState::Solid, 950, {220, 170, 50, 255}, false, true, true,
+     RuleKernel::None, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"gate-wax", MaterialState::Solid, 950, {200, 200, 230, 255}, false, true, true,
+     RuleKernel::None, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"mycelium", MaterialState::Solid, 600, {225, 215, 240, 255}, false, true, true,
+     RuleKernel::None, 160, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"hunter-wasp", MaterialState::Agent, 350, {250, 200, 20, 255}, true, true, true,
+     RuleKernel::None, 150, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"wet-sense-moss", MaterialState::Solid, 900, {60, 170, 160, 255}, false, true, true,
+     RuleKernel::None, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"extruder-node", MaterialState::Solid, 2'000, {170, 170, 150, 255}, false, true, true,
+     RuleKernel::None, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"arc-coil", MaterialState::Solid, 4'000, {200, 120, 255, 255}, false, true, true,
+     RuleKernel::None, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    // Clump materials are movable "solids" so generic powder handling leaves
+    // their motion to the Clump primitive (as Powder, staircase beams were
+    // toppled outside the behaviour code).
+    {"cling-sand", MaterialState::Solid, 1'700, {150, 120, 70, 255}, true, true, true,
+     RuleKernel::None, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"magnet-grit", MaterialState::Solid, 4'000, {80, 80, 95, 255}, true, true, true,
+     RuleKernel::None, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"tar-pellet", MaterialState::Solid, 1'200, {35, 30, 28, 255}, true, true, true,
+     RuleKernel::None, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"frost-bloom", MaterialState::Solid, 300, {215, 240, 255, 255}, true, true, true,
+     RuleKernel::None, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    // Grow materials: initial_state_b is a painted seed's growth length. They
+    // are dense so powders and liquids cannot density-swap them out of place.
+    {"vine-creeper", MaterialState::Solid, 5'000, {60, 140, 50, 255}, false, true, true,
+     RuleKernel::None, 0, 80, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"bramble-tree", MaterialState::Solid, 5'000, {110, 80, 60, 255}, false, true, true,
+     RuleKernel::None, 0, 28, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"root-tendril", MaterialState::Solid, 5'000, {170, 140, 100, 255}, false, true, true,
+     RuleKernel::None, 0, 40, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"brine-kelp", MaterialState::Solid, 5'000, {60, 110, 70, 255}, false, true, true,
+     RuleKernel::None, 0, 60, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"lichen-crust", MaterialState::Solid, 5'000, {160, 180, 120, 255}, false, true, true,
+     RuleKernel::None, 0, 50, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"quartz-needle", MaterialState::Solid, 5'000, {230, 220, 245, 255}, false, true, true,
+     RuleKernel::None, 0, 30, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"stalactite", MaterialState::Solid, 5'000, {185, 175, 160, 255}, false, true, true,
+     RuleKernel::None, 0, 24, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"mold-bloom", MaterialState::Solid, 5'000, {190, 220, 200, 255}, false, true, true,
+     RuleKernel::None, 0, 10, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"weeping-willow", MaterialState::Solid, 5'000, {120, 150, 70, 255}, false, true, true,
+     RuleKernel::None, 0, 40, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"firework-bloom", MaterialState::Solid, 5'000, {200, 60, 120, 255}, false, true, true,
+     RuleKernel::None, 0, 22, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"magma-vine", MaterialState::Solid, 5'000, {60, 30, 25, 255}, false, true, true,
+     RuleKernel::None, 0, 40, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"strangler-fig", MaterialState::Solid, 5'000, {130, 110, 60, 255}, false, true, true,
+     RuleKernel::None, 0, 60, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"frost-fern", MaterialState::Solid, 5'000, {200, 235, 250, 255}, false, true, true,
+     RuleKernel::None, 0, 40, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"seed-pod-tree", MaterialState::Solid, 5'000, {100, 130, 60, 255}, false, true, true,
+     RuleKernel::None, 0, 26, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"shoot-reed", MaterialState::Solid, 5'000, {150, 190, 80, 255}, false, true, true,
+     RuleKernel::None, 0, 70, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"sea-fan", MaterialState::Solid, 5'000, {230, 110, 80, 255}, false, true, true,
+     RuleKernel::None, 0, 40, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"hanging-ivy", MaterialState::Solid, 5'000, {70, 130, 60, 255}, false, true, true,
+     RuleKernel::None, 0, 40, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"cactus", MaterialState::Solid, 5'000, {90, 150, 80, 255}, false, true, true,
+     RuleKernel::None, 0, 18, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"dune-grass", MaterialState::Solid, 5'000, {170, 190, 90, 255}, false, true, true,
+     RuleKernel::None, 0, 10, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"mushroom", MaterialState::Solid, 5'000, {200, 120, 100, 255}, false, true, true,
+     RuleKernel::None, 0, 26, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
 }};
 
 [[nodiscard]] constexpr const MaterialDefinition& material_definition(Material material) noexcept {
@@ -514,7 +643,8 @@ inline constexpr std::array<MaterialDefinition, 132> kMaterialDefinitions{{
 }
 
 inline constexpr Material kFirstBuildingMaterial = Material::PinePlanks;
-inline constexpr Material kLastMaterial = Material::HeatShieldTile;
+inline constexpr Material kLastBuildingMaterial = Material::HeatShieldTile;
+inline constexpr Material kLastMaterial = Material::Mushroom;
 static_assert(static_cast<std::size_t>(kLastMaterial) + 1U == kMaterialDefinitions.size());
 
 static_assert(sizeof(Material) == 1, "material identifiers must remain byte-sized");

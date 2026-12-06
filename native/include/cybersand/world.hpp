@@ -1,5 +1,6 @@
 #pragma once
 
+#include "cybersand/behaviours.hpp"
 #include "cybersand/material.hpp"
 #include "cybersand/physics_diagnostics.hpp"
 #include "cybersand/interaction_policy.hpp"
@@ -371,6 +372,14 @@ public:
     }
     void set_liquid_surface_adhesion_enabled(bool enabled) noexcept;
     [[nodiscard]] bool liquid_surface_adhesion_enabled() const noexcept;
+
+    // Composable behaviour primitives (cybersand/behaviours.hpp). Replaces the
+    // whole profile set; none by default. A profiled material runs its
+    // primitives instead of its rule kernel. Returns false (and changes
+    // nothing) for more than kMaxBehaviourProfiles rows, a duplicate or Empty
+    // material, or a row combining Signal and Lattice.
+    bool set_behaviour_profiles(const BehaviourProfile* profiles, std::size_t count) noexcept;
+    [[nodiscard]] std::size_t behaviour_profile_count() const noexcept;
 
     // Dynamic rigid bodies are represented by a transient collision field,
     // separate from authoritative material storage. The field is immutable
@@ -763,6 +772,15 @@ private:
     std::optional<CoreRange> applied_core_region_;
     bool liquid_surface_adhesion_enabled_ = true;
     std::uint64_t tick_index_ = 0;
+    // Heap-owned (allocated by set_behaviour_profiles, never during a tick):
+    // inline storage pushed World past its 64 KiB stack-footprint budget.
+    std::vector<BehaviourProfile> behaviour_profiles_;
+    std::size_t behaviour_profile_count_ = 0;
+    std::array<std::uint8_t, 256> behaviour_slots_ = [] {
+        std::array<std::uint8_t, 256> slots{};
+        slots.fill(kNoBehaviour);
+        return slots;
+    }();
     std::uint64_t completed_tick_index_ = 0;
     std::uint8_t update_epoch_ = 0;
     bool tick_in_progress_ = false;
@@ -870,6 +888,9 @@ private:
     void merge_pressure_effects(const JobEffects& effects) noexcept;
     [[nodiscard]] bool rule_is_active(Material material, std::uint16_t state_a_value,
                                       std::uint8_t state_b_value) const noexcept;
+    [[nodiscard]] bool update_behaviours(const BehaviourProfile& profile, Material material,
+                                         std::int64_t x, std::int64_t y, JobEffects* effects,
+                                         const KernelReadCursor& cursor);
     [[nodiscard]] bool update_rule_kernel(RuleKernel kernel, Material source_material,
                                           std::int64_t x, std::int64_t y,
                                           JobEffects* effects, const KernelReadCursor& cursor);

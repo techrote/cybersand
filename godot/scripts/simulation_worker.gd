@@ -573,6 +573,10 @@ static func apply_world_execution_settings(world: Object, scenario_owns_interest
 		world.simulation_window_enabled = window_enabled
 	world.cadence_lod_enabled = cadence_enabled
 	world.set_liquid_surface_adhesion_enabled(adhesion_enabled)
+	# Provisional active materials (nanite swarm, synth-ant, fuse wire, scaffold
+	# foam; draft PR #963). Inert unless launched with --active-materials.
+	if world.has_method(&"set_active_materials_enabled"):
+		world.set_active_materials_enabled(OS.get_cmdline_user_args().has("--active-materials"))
 	world.set_interest_center(interest_center)
 	if not scenario_owns_interest:
 		world.set_simulation_window(view_origin, view_size, horizontal_buffer, vertical_buffer)
