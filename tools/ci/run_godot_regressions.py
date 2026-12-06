@@ -919,6 +919,10 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
         command.extend(restart_context.prepare(case.name, env, restart_writer))
     print(f"Running {case.name}, timeout {case.timeout}s: {command}", flush=True)
     started = time.perf_counter()
+    # Parent admission uses this clock, whose resolution may differ from
+    # perf_counter on supported Windows Python versions. Observe both clocks
+    # directly; a wall-time report cannot reconstruct missing parent custody.
+    started_monotonic = time.monotonic()
     timed_out = False
     returncode = None
     launch_error = None
@@ -1081,6 +1085,7 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
             launch_error = str(error)
             log.write(f"\nLAUNCH ERROR: {launch_error}\n")
     elapsed = time.perf_counter() - started
+    elapsed_monotonic = time.monotonic() - started_monotonic
     output = log_path.read_text(encoding="utf-8", errors="replace")
     print(output, end="", flush=True)
     diagnostic_error = case_diagnostic_error(case.name, output, returncode)
@@ -1128,6 +1133,7 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
         "role": role,
         "status": status,
         "seconds": round(timeout_observed if timeout_observed is not None else elapsed, 3),
+        "monotonic_seconds": round(elapsed_monotonic, 3),
         "diagnostic_seconds": round(elapsed - timeout_observed, 3) if timeout_observed is not None else 0.0,
         "timeout_seconds": case.timeout,
         "timeout_kind": timeout_kind,

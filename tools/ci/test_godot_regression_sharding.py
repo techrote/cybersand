@@ -11,6 +11,7 @@ import socket
 import sys
 import tempfile
 import time
+from types import SimpleNamespace
 import unittest
 from urllib.parse import urlsplit
 from unittest import mock
@@ -133,6 +134,23 @@ class ArtDurabilityDiagnosticTests(unittest.TestCase):
 
 
 class EngineProfileIsolationTests(unittest.TestCase):
+    def test_process_receipt_observes_monotonic_clock_independently(self):
+        # Run a real child through the canonical producer, while giving only
+        # this module a distinct synthetic monotonic-clock observation. The
+        # process watchdog retains its real perf_counter clock throughout.
+        observed_monotonic = mock.Mock(side_effect=(1000.0, 1000.625))
+        clock = SimpleNamespace(perf_counter=time.perf_counter, monotonic=observed_monotonic)
+        with tempfile.TemporaryDirectory() as directory, redirect_stdout(io.StringIO()), \
+                mock.patch.object(subject, "time", clock), \
+                mock.patch.object(subject, "case_command", return_value=[sys.executable, "-c", "print('timing custody child')"]):
+            record, failed = subject.run_case("unused", subject.Case("clock-custody", (), 5, 1), Path(directory), "case")
+        self.assertFalse(failed)
+        self.assertTrue(record["natural_completion"])
+        self.assertEqual(record["monotonic_seconds"], 0.625)
+        self.assertEqual(observed_monotonic.call_count, 2)
+        self.assertGreaterEqual(record["seconds"], 0)
+        self.assertEqual(record["timeout_seconds"], 5)
+
     def test_import_and_ordinary_children_never_use_inherited_owner_profiles(self):
         with tempfile.TemporaryDirectory() as directory, redirect_stdout(io.StringIO()):
             root = Path(directory)

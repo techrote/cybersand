@@ -280,6 +280,41 @@ caches, configuration, keystores and traffic logs do not belong in public
 evidence. Other author/reopen populations need their own registered witnesses;
 a profile-wide JSON or extension glob cannot establish that scope.
 
+## Hosted session-budget producer correction (2026-12-06)
+
+The original Windows readiness artifact at
+`e0534a6b5330fb97b4b02368ba8b062c677de4a1` contains three naturally successful
+Engine Lab sessions, each with 45 assertions and zero failures. Their focus
+reader nevertheless correctly refused missing parent-budget custody: both
+import and session process receipts lacked `monotonic_seconds`, which the
+strict independent verifier already required. The canonical process producer
+only emitted its separate `perf_counter` wall-time measurement. Existing
+synthetic verifier fixtures supplied the missing field themselves and therefore
+did not expose the producer/consumer mismatch.
+
+The correction directly samples `time.monotonic` at the canonical runner's
+existing process/cleanup boundaries and emits that elapsed observation beside
+the unchanged wall-time measurement. Parent admission, readback, cleanup,
+terminal reserve and original process watchdogs remain unchanged. No verifier
+predicate was removed, and no historical receipt receives a reconstructed or
+substituted clock value. Those original focus refusals remain incomplete
+qualification evidence despite successful application assertions.
+
+New regressions execute real Python children through the canonical producer for
+import and both session phases, then independently reconcile their actual
+receipts against the parent clock. Missing admission or measurement, zero parent
+consumption and reordered intervals are refused. A separate child control proves
+the monotonic observation is independent of the performance clock. **84 session,
+budget and verifier tests plus three process-profile/clock controls passed**.
+These 87 controls qualify the apparatus correction; they execute no Godot or
+native workload. Raw retained test output and source/receipt checksums are in
+`qualification/ci/process-monotonic-custody-001/`.
+
+The three independent Windows paint/readiness failures at their original
+60-second predicates remain product failures and are unaffected by this custody
+correction. Fresh joined-source execution of all six repeated readiness runs
+and the distinct lifecycle case is still required.
+
 ## Reproduction and outstanding qualification
 
 ```sh

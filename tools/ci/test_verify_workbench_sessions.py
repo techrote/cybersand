@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Synthetic receipt controls; no deliberately invalid application state."""
 import copy
+from contextlib import redirect_stdout
 import hashlib
+import io
 import json
 from pathlib import Path
 import sys
@@ -252,6 +254,64 @@ class CampaignTests(unittest.TestCase):
         self.document["results"][0]["process"]["seconds"] = 1.006
         self.document["summary"] = subject.sessions.summarize(self.document)
         self.verify()
+
+    def test_actual_process_receipts_reconcile_every_parent_stage(self):
+        # The former synthetic receipts already contained monotonic_seconds,
+        # hiding a missing field in the real producer. Execute ordinary Python
+        # children through that producer for import and both session phases;
+        # this is an apparatus control, never a Godot/application qualification.
+        runner = subject.sessions.regressions
+        budget = subject.sessions.parent_budget.scheduling.ExecutionBudget()
+        self.document["parent_budget"] = {
+            "identity": {"scope": "local-policy-envelope", "hosted_job_deadline_claimed": False},
+            "started_monotonic": budget.started, "execution": budget.metadata()}
+        admission = subject.sessions.admit_process(budget, 1200, self.document, [],
+                                                   "source-and-runtime-identity", readback=False)
+        self.document["identity_admission"] = admission
+        self.document["identity_budget_interval"] = subject.sessions.complete_parent_stage(budget, admission)
+        stages = [("import", self.folder / "preflight", False, None)] + [
+            (row["evidence_directory"], self.folder / row["evidence_directory"], True, row)
+            for row in self.document["results"]]
+        command = [sys.executable, "-c", "import time; time.sleep(0.025); print('actual producer timing receipt')"]
+        with mock.patch.object(runner, "case_command", return_value=command), redirect_stdout(io.StringIO()):
+            for stage, directory, readback, row in stages:
+                admission = subject.sessions.admit_process(budget, 1200, self.document, [], stage, readback=readback)
+                name = "import" if row is None else row["case"]
+                record, failed = runner.run_case("unused", runner.Case(name, (), 1200, 1), directory, "case")
+                self.assertFalse(failed)
+                self.assertTrue(record["natural_completion"])
+                self.assertGreater(record["monotonic_seconds"], 0)
+                interval = subject.sessions.complete_parent_stage(budget, admission)
+                if row is None:
+                    self.document.update(preflight=record, preflight_admission=admission, preflight_budget_interval=interval)
+                else:
+                    row.update(process=record, budget_admission=admission, parent_budget_interval=interval)
+        self.document["finalization_budget"] = {"remaining_seconds": budget.remaining(),
+                                                 "required_seconds": budget.terminal_reserve}
+        subject.verify_budget(self.folder, self.document)
+        original = copy.deepcopy(self.document)
+        for location in ("preflight", 0, 1):
+            missing = copy.deepcopy(original)
+            process = missing["preflight"] if location == "preflight" else missing["results"][location]["process"]
+            process.pop("monotonic_seconds")
+            # A valid perf_counter wall measurement cannot fill missing custody.
+            self.assertIn("seconds", process)
+            with self.subTest(missing_clock=location), self.assertRaisesRegex(ValueError, "process admission"):
+                subject.verify_budget(self.folder, missing)
+        missing = copy.deepcopy(original)
+        missing["results"][0].pop("budget_admission")
+        with self.assertRaisesRegex(ValueError, "process admission"):
+            subject.verify_budget(self.folder, missing)
+        shortened = copy.deepcopy(original)
+        row = shortened["results"][0]
+        row["parent_budget_interval"]["completed_remaining_seconds"] = row["budget_admission"]["remaining_seconds"]
+        with self.assertRaisesRegex(ValueError, "completed interval"):
+            subject.verify_budget(self.folder, shortened)
+        reordered = copy.deepcopy(original)
+        row = reordered["results"][1]
+        row["budget_admission"]["remaining_seconds"] = reordered["results"][0]["budget_admission"]["remaining_seconds"] + 1.0
+        with self.assertRaisesRegex(ValueError, "Parent-budget admission"):
+            subject.verify_budget(self.folder, reordered)
 
     def test_long_actual_child_cannot_claim_zero_parent_consumption(self):
         row = self.document["results"][0]
