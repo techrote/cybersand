@@ -275,6 +275,7 @@ def authoring_receipt(receipt, footer, phase, arm, source, runtime, evidence, pr
         require(profile.get("index") == 1 and profile.get("label") == "PF standard · calm reservoirs"
                 and profile.get("staging_preserved_world") is True
                 and profile.get("canvas_input_restored") is True
+                and profile.get("post_lab_input_route") == "canvas_first_no_tool_reselection"
                 and profile.get("policy_customization") == {"family": "pressure_flow_v1", "variant": "cached", "selector_index": 3}
                 and profile.get("persistent") == saved.get("water_policy"), "Applied Water profile is absent from the saved-policy witness")
         before, _status, _options = water_contract.observed_water(profile.get("native_before"), expected_variant="cached_dormant")
@@ -300,11 +301,34 @@ def authoring_receipt(receipt, footer, phase, arm, source, runtime, evidence, pr
     return captures
 
 
+def water_persistence_inventory(inventory):
+    scope = inventory.get("persistence_scope")
+    require(isinstance(scope, str) and all(text in scope for text in (
+        "Wave selection/tuning/spill", "native workers", "PF gas/bulk/pour/inertia",
+        "live spray", "session-only; reapply after reopening", "applied material law",
+        "rule radius", "starting normalization", "FreeMass files use this session's Wave selection.")),
+        "Water authored-save scope is absent or obscures session-only controls")
+    compact = inventory.get("compact_persistence_scope")
+    require(isinstance(compact, dict) and compact.get("desktop") == [1024, 768],
+            "Compact Water persistence scope was not exercised at 1024 by 768")
+    window = re.fullmatch(r"\(([0-9]+), ([0-9]+)\)", str(compact.get("window", "")))
+    coordinate = r"(-?[0-9]+(?:\.[0-9]+)?)"
+    notice = re.fullmatch(r"\[P: \(" + coordinate + ", " + coordinate + r"\), S: \(" +
+                          coordinate + ", " + coordinate + r"\)\]", str(compact.get("notice", "")))
+    require(window is not None and notice is not None, "Compact Water geometry is missing or malformed")
+    width, height = (int(value) for value in window.groups())
+    x, y, notice_width, notice_height = (float(value) for value in notice.groups())
+    require(0 < width <= 1024 and 0 < height <= 768 and x >= 0 and y >= 0
+            and notice_width > 0 and notice_height > 0
+            and x + notice_width <= width and y + notice_height <= height,
+            "Compact Water persistence notice is clipped or outside its admitted window")
+
+
 def water_receipt(receipt, footer, arm, source, runtime, evidence) -> dict:
     require(receipt.get("schema") == "mainline-feature-water-v1" and receipt.get("source") == source["source_commit"]
             and receipt.get("tree") == source["source_tree"] and receipt.get("native_sha256") == runtime["native_sha256"],
             "Wrong-source Water receipt")
-    minimum_assertions = 213 if arm == "scalar" else 216
+    minimum_assertions = 239 if arm == "scalar" else 242
     require(receipt.get("display") in ("X11", "Wayland", "Windows") and type(receipt.get("failures")) is int
             and receipt["failures"] == 0 and positive(receipt.get("assertions"))
             and receipt["assertions"] >= minimum_assertions, "Water graphical execution failed or population reduced")
@@ -315,6 +339,7 @@ def water_receipt(receipt, footer, arm, source, runtime, evidence) -> dict:
             and footer.get("failures") == 0 and footer.get("assertions") == receipt["assertions"],
             "Incomplete Water population or inconsistent footer")
     inventory = witnesses["E_inventory"]
+    water_persistence_inventory(inventory)
     require(all(inventory.get(key) == value for key, value in
                 {"tabs": 5, "new_scenes": 11, "legacy_scenes": 4, "profiles": 11}.items()), "Water controls were lost")
     require(witnesses["E_confirmation"].get("cancel_preserved") is True

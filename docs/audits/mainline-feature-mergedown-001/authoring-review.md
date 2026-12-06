@@ -127,7 +127,9 @@ same-family customization deliberately changes the saved policy from the
 primary entry's cached-dormant policy. Staging must preserve the live owner;
 Apply must produce the changed native envelope/hash, PF standard construction
 settings, and unchanged four-plane material hashes. After closing Water Lab,
-a real Taper gesture plus Undo/Redo must work without a forced focus repair.
+a real Taper gesture plus Undo/Redo must work without a forced focus repair or
+tool reselection. The tool, material and radius are set before entering Water
+Lab; the first post-close input goes directly to the canvas.
 The final four-plane hashes include this additional 382-cell stroke.
 
 Actual GUI actions cover the tool menu, Creative open/close, shelf controls,
@@ -266,3 +268,16 @@ four-plane authored starts without a deliberately changed Water policy.
 Those receipts remain unchanged and retain this narrower scope. The augmented
 primary-policy, Water-policy persistence and post-Lab focus population requires
 fresh execution; historical PASS results cannot satisfy its new predicates.
+
+The first augmented attempt at `d8c372e96dea936b364665d5cf26e1c6bd3e8c64`
+passed ordinary primary readiness and the 1,427-check scalar author process,
+then correctly failed its fresh-reopen process. Its native envelope/hash/radius,
+authored normalization and all four material hashes matched, but direct
+GDScript Dictionary equality rejected JSON-decoded floating-point words against
+native integers. A pinned Godot control reproduced that representation mismatch.
+The followup compares each numeric value exactly and rejects fractional and
+nonnumeric words, wrong radius and wrong policy hash. This changes the test
+representation check, not the persistence format or expected native policy.
+The failed attempt remains separate adverse evidence; it is not a completed
+six-process qualification. Parent review also removed an indirect focus repair
+from the post-Lab path by bypassing its tool popup entirely.

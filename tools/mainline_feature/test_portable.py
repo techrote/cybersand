@@ -17,6 +17,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import package_mainline_feature as package
 import qualify_portable
+import run_interactions
 import water_contract
 
 GENERATED_TEXTURE = """[remap]
@@ -417,6 +418,39 @@ class PortableControls(unittest.TestCase):
                 water_contract.saved_policy(altered, observation, expected_variant="cached")
         with self.assertRaises(ValueError):
             water_contract.saved_policy(saved, self.native_water_observation(), expected_variant="cached")
+
+    @staticmethod
+    def water_inventory_scope():
+        return {"persistence_scope": "Water scope: Wave selection/tuning/spill, native workers, "
+                "PF gas/bulk/pour/inertia, other transport settings and live spray are session-only; "
+                "reapply after reopening. Authored saves store the applied material law, rule radius "
+                "and starting normalization. FreeMass files use this session's Wave selection.",
+                "compact_persistence_scope": {"desktop": [1024, 768], "window": "(942, 706)",
+                                             "notice": "[P: (12.0, 613.0), S: (918.0, 81.0)]"}}
+
+    def test_water_persistence_scope_requires_explicit_session_boundary(self):
+        inventory = self.water_inventory_scope()
+        run_interactions.water_persistence_inventory(inventory)
+        for missing in ("Wave selection/tuning/spill", "native workers", "PF gas/bulk/pour/inertia",
+                        "live spray", "session-only; reapply after reopening", "applied material law",
+                        "rule radius", "starting normalization", "FreeMass files use this session's Wave selection."):
+            altered = copy.deepcopy(inventory)
+            altered["persistence_scope"] = altered["persistence_scope"].replace(missing, "")
+            with self.subTest(missing=missing), self.assertRaises(RuntimeError):
+                run_interactions.water_persistence_inventory(altered)
+
+    def test_water_persistence_scope_requires_unclipped_compact_geometry(self):
+        for field, value in (("desktop", [1920, 1080]), ("window", "(1200, 706)"),
+                             ("window", "(942, 800)"), ("window", "unknown"),
+                             ("notice", "[P: (12.0, 680.0), S: (918.0, 81.0)]"),
+                             ("notice", "[P: (-1.0, 613.0), S: (918.0, 81.0)]"),
+                             ("notice", "[P: (12.0, 613.0), S: (918.0, 0.0)]"),
+                             ("notice", "[P: (12.0, 613.0), S: (NaN, 81.0)]"),
+                             ("notice", None)):
+            inventory = self.water_inventory_scope()
+            inventory["compact_persistence_scope"][field] = value
+            with self.subTest(field=field, value=value), self.assertRaises(RuntimeError):
+                run_interactions.water_persistence_inventory(inventory)
 
     def test_path_modes_retain_both_complete_extractions(self):
         short, spaced = self.root / "short", self.root / "spaced path"

@@ -1,7 +1,7 @@
 # Cumulative portable delivery implementation
 
 Disposition: **Experimental / Draft / HOLD**. The assembler and independent
-consumer are implemented. Local qualification covers Python syntax and thirty-two
+consumer are implemented. Local qualification covers Python syntax and thirty-four
 bounded custody controls only. **No Windows executable, delivered archive,
 PowerShell launch, or extracted application campaign was executed by this
 specialist.** Actual source-matched Windows construction and execution remain
@@ -198,7 +198,7 @@ Executed locally:
     PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tools/mainline_feature -p test_portable.py -v
     git diff --check
 
-All thirty-two custody controls passed. They cover real ZIP round-trip/CRC hashing,
+All thirty-four custody controls passed. They cover real ZIP round-trip/CRC hashing,
 unexpected files, wrong hashes, case aliases, unsafe Windows member names,
 linked members, refusing an existing extraction destination, exact generated
 import metadata, changes to authored import settings and UIDs, redirected
@@ -217,6 +217,11 @@ missing or altered construction defaults, and mismatched saved policy identity.
 They allow session-only construction tuning to differ after reopening while
 requiring exact saved native policy readback. These are reducer controls, not
 substitutes for the augmented actual graphical witness.
+The shared Water reducer also requires the visible session-persistence notice,
+its unclipped compact-window geometry at 1024×768, and the augmented 239 scalar
+or 242 accelerated assertions. Missing scope text, clipped or malformed
+geometry, and the older reduced population are refused. All pre-existing Water
+predicates remain required.
 
 Independent review found that the initial consumer admitted arbitrary changes
 to existing import descriptors. This followup removes that allowance. Both the

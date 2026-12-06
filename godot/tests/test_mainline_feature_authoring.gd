@@ -200,10 +200,17 @@ func _changed_pixels(before: Image, after: Image, changed: Dictionary,
 	return count
 
 
-func _gesture(tool: String, from: Vector2i, to: Vector2i, radius: int, material: int, label: String) -> Dictionary:
-	if not await _choose(editor.tools,CREATIVE_TOOLS.find(tool),label+" tool"): return {}
-	editor.select_material(material)
-	wb._brush.value = radius
+func _gesture(tool: String, from: Vector2i, to: Vector2i, radius: int, material: int, label: String,
+		use_existing_selection: bool = false) -> Dictionary:
+	if use_existing_selection:
+		# The first input after closing Water Lab must reach the canvas directly.
+		# A tool popup or focus repair here would conceal a stranded-input defect.
+		if not check(editor.tools.selected == CREATIVE_TOOLS.find(tool) and editor.material_id == material
+			and int(wb._brush.value) == radius,label+" retains the pre-Lab tool/material/radius without reselection"): return {}
+	else:
+		if not await _choose(editor.tools,CREATIVE_TOOLS.find(tool),label+" tool"): return {}
+		editor.select_material(material)
+		wb._brush.value = radius
 	var before_ids: PackedInt32Array = await _region_readback(REGION)
 	if not check(before_ids.size() == REGION.get_area(),label+" complete before-state"): return {}
 	var plan: Dictionary = Shapes.rectangle(from,to,true,Setup.extent_of(wb.applied),262144) if tool == "Rectangle" \
@@ -369,6 +376,21 @@ func _primary_defaults() -> bool:
 		and int(options.get("pressure_bulk_ballistic_pour",-1)) == 8 and options.get("pressure_bulk_inertia",false) == true
 		and options.get("workbench_ballistic",false) == true,
 		"accepted primary native PF bulk, pour 8, inertia and ballistic defaults are actually applied")
+	var identity := _policy_identity(observation)
+	var decoded: Dictionary = JSON.parse_string(JSON.stringify(identity))
+	check(saved_policy_matches(decoded,identity),"JSON numeric representation preserves exact native policy identity")
+	var fractional: Dictionary = decoded.duplicate(true)
+	fractional.envelope[0] = float(fractional.envelope[0]) + 0.5
+	check(not saved_policy_matches(fractional,identity),"fractional policy word is refused without truncation")
+	var nonnumeric: Dictionary = decoded.duplicate(true)
+	nonnumeric.envelope[0] = str(nonnumeric.envelope[0])
+	check(not saved_policy_matches(nonnumeric,identity),"nonnumeric policy word is refused without coercion")
+	var wrong_radius: Dictionary = decoded.duplicate(true)
+	wrong_radius.rule_radius = float(wrong_radius.rule_radius) + 0.5
+	check(not saved_policy_matches(wrong_radius,identity),"fractional saved radius is refused")
+	var wrong_hash: Dictionary = decoded.duplicate(true)
+	wrong_hash.policy_hash = "wrong"
+	check(not saved_policy_matches(wrong_hash,identity),"different saved policy hash is refused")
 	return failures.is_empty()
 
 
@@ -376,6 +398,24 @@ func _policy_identity(observation: Dictionary) -> Dictionary:
 	var policy: Dictionary = observation.get("policy",{})
 	return {"envelope":Array(policy.get("envelope",[])),"policy_hash":str(policy.get("policy_hash","")),
 		"rule_radius":int(policy.get("maximum_rule_radius",0)),"normalize":bool(wb.applied.normalize)}
+
+
+static func saved_policy_matches(saved: Dictionary, applied: Dictionary) -> bool:
+	# Godot JSON decodes numbers as float; Array/Dictionary equality treats
+	# those differently from native int32 values. Compare every exact number,
+	# rejecting fractional, missing, nonnumeric or differently sized content.
+	var words: Variant = saved.get("envelope")
+	var expected: Variant = applied.get("envelope")
+	if not words is Array or not expected is Array or words.is_empty() or words.size() != expected.size():
+		return false
+	for index: int in words.size():
+		if typeof(words[index]) not in [TYPE_INT,TYPE_FLOAT] \
+			or typeof(expected[index]) != TYPE_INT or float(words[index]) != float(expected[index]):
+			return false
+	var radius: Variant = saved.get("rule_radius")
+	return typeof(radius) in [TYPE_INT,TYPE_FLOAT] and float(radius) == float(applied.rule_radius) \
+		and typeof(saved.get("normalize")) == TYPE_BOOL and saved.normalize == applied.normalize \
+		and typeof(saved.get("policy_hash")) == TYPE_STRING and saved.policy_hash == applied.policy_hash
 
 
 func _apply_saved_water_profile() -> Dictionary:
@@ -471,15 +511,19 @@ func _author() -> void:
 		"taper_preview_and_native_readback":true,"history":true}
 	var hashes: Dictionary = await _complete_hashes()
 	if not failures.is_empty(): return
+	# Configure the next canvas gesture before entering Water Lab. Its first
+	# post-close input must not touch a selector or change focus indirectly.
+	wb._brush.value = 4
 	var water_policy: Dictionary = await _apply_saved_water_profile()
 	if water_policy.is_empty(): return
 	check(await _complete_hashes() == hashes,"native profile Apply preserves all four exact authored material planes")
 	if not failures.is_empty(): return
-	var after_lab := await _gesture("Taper Line",Vector2i(85,78),Vector2i(174,78),4,31,"post-water-lab-taper")
+	var after_lab := await _gesture("Taper Line",Vector2i(85,78),Vector2i(174,78),4,31,"post-water-lab-taper",true)
 	if after_lab.is_empty(): return
 	await _history(after_lab,"Post Water Lab taper")
 	if not failures.is_empty(): return
 	record.water_profile.canvas_input_restored = true
+	record.water_profile.post_lab_input_route = "canvas_first_no_tool_reselection"
 	hashes = await _complete_hashes()
 	if not failures.is_empty(): return
 	if not await _name_save(save_name): return
@@ -510,7 +554,7 @@ func _reopen() -> void:
 	var reopened_water: Dictionary = _native_water()
 	if not _check_pressure_policy(reopened_water,"Fresh reopened policy","cached"): return
 	var water_policy := _policy_identity(reopened_water)
-	check(witness.get("water_policy",{}) == water_policy
+	check(saved_policy_matches(witness.get("water_policy",{}),water_policy)
 		and Array(wb.applied.liquid_policy) == water_policy.envelope,
 		"fresh process restores exact native policy envelope/hash/radius and authored normalization")
 	wb._set_view(Vector2.ZERO,Vector2i(512,288))
