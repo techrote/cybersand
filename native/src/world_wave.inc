@@ -146,6 +146,10 @@ struct World::WaveState {
     // Keep the original region for dry/clean classification so this elides
     // only lookups known to return zero, without changing derived state.
     RectI64 occupied_mask_bounds{};
+    // Sparse, widely separated body masks: one inclusive local-Y span per
+    // occupied-bounds column. Empty columns use first > last. Owner-built,
+    // immutable during worker dispatch, and bounded to 8192 columns.
+    std::vector<std::array<std::int64_t, 2>> occupied_column_y;
     // Hybrid release. `launch` and `final_round` are tick-local; `launch_backoff`
     // is carried state: the tick after a refused or deferred launch spills natively.
     bool launch = false, final_round = false, launch_backoff = false;
@@ -686,7 +690,23 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
             }
         }
         if (masked_column && lx >= occupied_first_x && lx < occupied_last_x) {
-            for (auto r = occupied_first; r < occupied_last; ++r) {
+            auto probe_first = occupied_first, probe_last = occupied_last;
+            if (!state.occupied_column_y.empty()) {
+                const auto global_x = origin_x + lx;
+                const auto column = static_cast<std::uint64_t>(global_x) -
+                                    static_cast<std::uint64_t>(state.occupied_mask_bounds.x);
+                const auto& span = state.occupied_column_y[static_cast<std::size_t>(column)];
+                if (span[0] > span[1]) probe_first = probe_last = 0;
+                else {
+                    const auto clipped = wave_clip_mask_axis(origin_y, rows, mask.y + span[0], span[1] - span[0] + 1);
+                    probe_first = clipped[0];
+                    probe_last = clipped[1];
+                }
+            }
+            // Identical ascending row order and exact obstacle IDs. This only
+            // removes lookups proven zero; dry/clean and derived certificates
+            // deliberately retain their original allocated-mask predicates.
+            for (auto r = probe_first; r < probe_last; ++r) {
                 const auto body = obstacle_at(origin_x + lx, origin_y + r);
                 if (body == 0U) continue;
                 // Water resting on a body presses it down (the existing contract).
@@ -1617,6 +1637,7 @@ void World::advance_wave_flow(TickStats& stats) {
         }
     state.mask_present = !transient_obstacles_->occupied_indices.empty();
     state.occupied_mask_bounds = {};
+    state.occupied_column_y.clear();
     if (state.mask_present) {
         const auto& mask = transient_obstacles_->region;
         const auto mask_width = static_cast<std::size_t>(mask.width);
@@ -1635,6 +1656,22 @@ void World::advance_wave_flow(TickStats& stats) {
             mask.y + static_cast<std::int64_t>(min_y),
             static_cast<std::int64_t>(max_x - min_x + 1U),
             static_cast<std::int64_t>(max_y - min_y + 1U)};
+        // The bounding-box product fits size_t: it is contained in the
+        // already admitted, addressable mask allocation. Dense/short masks
+        // retain the original scan; only sparse wide masks build spans.
+        const auto bound_width = max_x - min_x + 1U;
+        const auto bound_height = max_y - min_y + 1U;
+        if (bound_width >= 64U && bound_width <= 8192U &&
+            transient_obstacles_->occupied_indices.size() <= bound_width * bound_height / 4U) {
+            state.occupied_column_y.assign(bound_width,
+                std::array<std::int64_t, 2>{mask.height, -1});
+            for (const auto index : transient_obstacles_->occupied_indices) {
+                auto& span = state.occupied_column_y[index % mask_width - min_x];
+                const auto y = static_cast<std::int64_t>(index / mask_width);
+                span[0] = std::min(span[0], y);
+                span[1] = std::max(span[1], y);
+            }
+        }
     }
     diagnostics.prepare_nanoseconds += elapsed(started);
     diagnostics.last_falling_units = diagnostics.last_falling_cells = 0;
