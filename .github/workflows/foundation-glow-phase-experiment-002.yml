@@ -1,0 +1,48 @@
+name: Isolated glow interpolation phase experiment
+on:
+  push:
+    branches: [research/foundation-glow-phase-002]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: foundation-glow-phase-${{ github.run_id }}
+  cancel-in-progress: false
+jobs:
+  windows-glow:
+    runs-on: windows-2022
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONUTF8: '1'
+      GODOT_SILENCE_ROOT_WARNING: '1'
+    steps:
+      - name: Preserve source bytes and repository paths
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Compare unchanged glow stencil and interpolation reuse
+        run: |
+          curl --fail --location --retry 3 --connect-timeout 60 --max-time 840 \
+            --output "$RUNNER_TEMP/godot-windows.zip" \
+            https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+          python tools/ci/probe_foundation_glow.py --godot-archive "$RUNNER_TEMP/godot-windows.zip" \
+            --expected-source "$GITHUB_SHA" --output build/glow-experiment
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: glow-phase-experiment-${{ github.sha }}-${{ github.run_id }}
+          path: build/glow-experiment/
+          if-no-files-found: error
+          retention-days: 90

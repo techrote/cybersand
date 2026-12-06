@@ -17,6 +17,7 @@ var _shader: Shader
 var _code := ""
 var _uniforms: Array[StringName] = []
 var _emission: SubViewport
+var _filter_phase: ImageTexture
 
 func initialize(owner: Node, emission: SubViewport) -> void:
 	destination = owner.get_viewport()
@@ -39,6 +40,11 @@ func initialize(owner: Node, emission: SubViewport) -> void:
 	viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	owner.add_child(viewport)
 	material = ShaderMaterial.new()
+	var phase := Image.create(2, 2, false, Image.FORMAT_RGBAH)
+	for y: int in range(2):
+		for x: int in range(2):
+			phase.set_pixel(x, y, Color(float(x), float(y), 0.0, 1.0))
+	_filter_phase = ImageTexture.create_from_image(phase)
 	drawable = TextureRect.new()
 	drawable.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	drawable.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
@@ -99,6 +105,7 @@ func update(final_material: ShaderMaterial, emission: SubViewport,
 		drawable.size = Vector2(size)
 	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	source.set_shader_parameter("glow_cache_texture", viewport.get_texture())
+	source.set_shader_parameter("glow_filter_phase_texture", _filter_phase)
 	source.set_shader_parameter("glow_cache_size_px", Vector2(size))
 	source.set_shader_parameter("glow_cache_write_enabled", false)
 	source.set_shader_parameter("glow_cache_enabled", true)
