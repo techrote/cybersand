@@ -14,6 +14,7 @@ namespace godot {
 struct ObjectShardM5State {
     enum class Phase { Idle, Prepared, Debited, Geometry, Placement, PartialCredit, Credited, Complete, Cancelled, Quarantined };
     static constexpr std::size_t debris_capacity = 4096;
+    static_assert(debris_capacity <= cybersand::object_shard::kProtectedMotionClaimCapacity);
     Phase phase{Phase::Idle};
     cybersand::object_shard::FragmentCandidate candidate;
     cybersand::object_shard::FragmentReservation reservation{};

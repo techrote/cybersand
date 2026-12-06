@@ -357,6 +357,7 @@ void corrected_gravity_ballistic(){
     for(unsigned workers:{1U,4U}) for(unsigned segments:{1U,4U,16U}){
         cybersand::WorldConfig config;config.worker_threads=workers;
         World world(config);setup(world);
+        os::Coordinator coordinator(world,configuration());
         world.set(8,8,Material::RedBrick);
         world.set_temperature(8,8,200);
         const auto expected_inventory=inventory(world);
@@ -396,6 +397,7 @@ void corrected_gravity_ballistic(){
     // Historical q9 remains an explicit control and is intentionally different.
     cybersand::WorldConfig config;config.worker_threads=1;
     World world(config);setup(world);
+    os::Coordinator coordinator(world,configuration());
     world.set(8,8,Material::RedBrick);
     world.set_temperature(8,8,200);
     Lane historical(world,799,64,64,1,Contact::finite);

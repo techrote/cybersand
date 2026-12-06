@@ -175,6 +175,7 @@ Coordinator::Coordinator(Config config, World* owner_world)
     fire_opportunities_.resize(area);
     ingress_fences_.reserve(config_.limits.max_total_area);
     ingress_fences_backup_.reserve(config_.limits.max_total_area);
+    protected_motion_claims_.reserve(kProtectedMotionClaimCapacity);
     if (attached_) {
         motion_contacts_.exposures.reserve(config_.exposure_capacity);
         motion_contacts_.fences.reserve(config_.limits.max_total_area);
@@ -243,7 +244,6 @@ void Coordinator::initialize_attached_world(World& owner) {
     immutable_occupancy_.reserve(owner.transient_occupancy_capacity());
     immutable_occupancy_backup_.reserve(owner.transient_occupancy_capacity());
     shard_occupancy_.reserve(std::min<std::size_t>(region.area(), config_.limits.max_total_area * 4U));
-    protected_motion_claims_.reserve(config_.limits.max_total_area);
     proposed_indices_.reserve(shard_occupancy_.capacity());
     vacated_destinations_.reserve(shard_occupancy_.capacity());
     reserved_destination_indices_.reserve(relocations_.capacity());

@@ -78,6 +78,7 @@ struct ProtectedMotionClaim {
     std::uint64_t serial{};
     bool operator==(const ProtectedMotionClaim&) const = default;
 };
+inline constexpr std::size_t kProtectedMotionClaimCapacity = 4096;
 // Last motion-call evidence only. Fixed-size values and literal predicates keep
 // refusal diagnosis bounded; this is not a replay checkpoint or a permission to
 // repeat physical time. A precommit refusal permits an explicit physical contact
