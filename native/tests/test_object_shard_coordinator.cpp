@@ -2496,7 +2496,12 @@ void m4_sparse_overlap_scratch_matches_dense_pockets_and_refused_plans() {
 }
 
 void m5_protected_motion_claim_contact_is_recoverable_and_generation_safe() {
-    Coordinator c(small_config());
+    WorldConfig wc;wc.chunk_size=32;wc.activity_block_size=16;wc.scheduling_core_size=32;
+    wc.backend=SimulationBackend::SerialInPlace;wc.worker_threads=1;wc.maximum_chunk_count=128;
+    World world(wc);const RectI64 domain{0,0,128,96};
+    world.reserve_region({-32,-32,192,160});world.reserve_temperature_region({-32,-32,192,160});
+    world.set_simulation_region(domain);world.configure_transient_obstacles(domain,true);(void)world.tick();
+    Coordinator c(world,small_config());
     make_supported(c);erase_support(c);
     const auto prepared=discover(c);CHECK(prepared.outcome==Outcome::Accepted);
     if(prepared.outcome!=Outcome::Accepted || !activate(c,prepared.shard)) return;
