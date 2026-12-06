@@ -72,7 +72,18 @@ class OwnedTraceTests(unittest.TestCase):
 
     def test_wrong_observer_root_and_missing_layout_fail_closed(self):
         for rows in ([process(10, 900, 1)], [event(trace.PROCESS, 1, 1, ProcessId=10)]):
-            with self.assertRaisesRegex(ValueError, 'exactly one'): self.project(rows)
+            with self.assertRaises(ValueError): self.project(rows)
+
+    def test_malformed_nonroot_reuse_denies_export_before_output_creation(self):
+        for malformed in (event(trace.PROCESS, 1, 3, Process_ID=20, Parent_ID=900, ImageFileName='PRIVATE.exe'),
+                          event(trace.THREAD, 1, 3, Process_ID=900, Thread_ID=30)):
+            with tempfile.TemporaryDirectory() as temp:
+                xml, out = Path(temp) / 'private.xml', Path(temp) / 'owned.gz'
+                rows = [process(10, 7, 1), process(20, 10, 2), thread(20, 30, 2.1), malformed, sample(30, 3.5)]
+                xml.write_text('<Events>'+''.join(rows)+'</Events>', encoding='utf-8')
+                with self.assertRaisesRegex(ValueError, 'Unsupported'):
+                    trace.project(xml, out, 10, 7, 0, 10, trace.loss_counters('Events Lost: 0'))
+                self.assertFalse(out.exists())
 
     def test_cache_bounds_exclude_unowned_and_oversize(self):
         with tempfile.TemporaryDirectory() as temp:

@@ -59,9 +59,14 @@ def events(path):
         payload = {}
         for data in element.findall('.//{*}EventData/{*}Data'):
             payload[data.get('Name', '')] = ''.join(data.itertext()).strip()
+        if provider is None or timing is None:
+            raise ValueError('Unsupported event provider/timestamp layout')
         if provider is not None and timing is not None:
             opcode = find('Opcode')
-            yield {'provider': (provider.get('Guid') or provider.get('Name') or '').strip('{}').lower(),
+            identity = (provider.get('Guid') or provider.get('Name') or '').strip('{}').lower()
+            if not re.fullmatch(r'[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}', identity):
+                raise ValueError('Unsupported provider identity layout')
+            yield {'provider': identity,
                 'opcode': integer(opcode.text if opcode is not None else None),
                 'time': instant(timing.get('SystemTime')), 'data': payload,
                 'pid': integer(execution.get('ProcessID')) if execution is not None else -1,
@@ -79,8 +84,13 @@ def discover(xml, root_pid, observer_pid, begin, end):
         data, time, opcode = event['data'], event['time'], event['opcode']
         if event['provider'] == PROCESS:
             pid = integer(data.get('ProcessId', data.get('ProcessID')))
+            if opcode in (1, 2, 3, 4) and pid < 0:
+                raise ValueError('Unsupported process lifecycle ID layout')
             if opcode == 1:
-                processes.append({'pid': pid, 'parent': integer(data.get('ParentId', data.get('ParentID'))),
+                parent = integer(data.get('ParentId', data.get('ParentID')))
+                if parent < 0 or not data.get('ImageFileName'):
+                    raise ValueError('Unsupported process creation layout')
+                processes.append({'pid': pid, 'parent': parent,
                     'start': time, 'end': end + 10, 'key': data.get('UniqueProcessKey', ''),
                     'image': PureWindowsPath(data.get('ImageFileName', '')).name})
             elif opcode == 2:
@@ -90,6 +100,8 @@ def discover(xml, root_pid, observer_pid, begin, end):
         elif event['provider'] == THREAD:
             tid = integer(data.get('TThreadId', data.get('ThreadId', data.get('ThreadID'))))
             pid = integer(data.get('ProcessId', data.get('ProcessID')))
+            if opcode in (1, 2, 3, 4) and (pid < 0 or tid < 0):
+                raise ValueError('Unsupported thread lifecycle ID layout')
             if opcode in (1, 3):
                 threads.append({'tid': tid, 'pid': pid, 'start': time, 'end': end + 10})
             elif opcode == 2:
