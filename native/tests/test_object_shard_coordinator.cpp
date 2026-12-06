@@ -2500,8 +2500,8 @@ void m5_protected_motion_claim_contact_is_recoverable_and_generation_safe() {
     make_supported(c);erase_support(c);
     const auto prepared=discover(c);CHECK(prepared.outcome==Outcome::Accepted);
     if(prepared.outcome!=Outcome::Accepted || !activate(c,prepared.shard)) return;
-    const Payload first{Material::Sand,301,91,-471};
-    const Payload second{Material::Sand,302,91,-471};
+    const Payload first{Material::RedBrick,0,0,200};
+    const Payload second{Material::RedBrick,0,0,200};
     CHECK(c.edit(34,30,first).outcome==Outcome::Accepted);
     CHECK(c.edit(34,31,second).outcome==Outcome::Accepted);
     std::array<ProtectedMotionClaim,2> claims{{{34,30,first,101},{34,31,second,102}}};
