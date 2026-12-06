@@ -84,6 +84,13 @@ The [production runbook](../operations/rapier-production-convergence.md) owns so
 
 For composition, circulation and source-backed material exhibits, use [design and materials](../operations/map-authoring-design-and-materials.md). For four-world ownership, bounded programmes and camera/input transforms, use [native integration](../operations/map-authoring-native-layers-and-programmes.md). The [walkthrough](../operations/map-authoring-walkthrough.md) connects those stages to [source-bound validation and owner acceptance](../operations/map-authoring-validation-and-acceptance.md). The [ten focused questions](retrieval-questions-map-authoring.json) are additive to the unchanged frozen and supplementary fixtures.
 
+## Backlog review and conditional retirement
+
+Use the [source-bound portfolio guide](../tools/backlog-register.md) for complete
+pagination, exact-head reviews, applicable gate evidence and failure/artifact
+custody. [Focused questions](retrieval-questions-backlog-register.json) supplement
+the unchanged frozen sets. Branch-target metadata is not scientific execution order.
+
 ## PUBPRES mainline convergence and ordinary Workbench
 
 The [current convergence runbook](../operations/pubpres-mainline-convergence.md)

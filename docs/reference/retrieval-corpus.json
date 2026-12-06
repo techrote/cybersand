@@ -265,7 +265,8 @@
     "operations/map-authoring-walkthrough.md",
     "operations/map-authoring-design-and-materials.md",
     "operations/map-authoring-native-layers-and-programmes.md",
-    "operations/map-authoring-validation-and-acceptance.md"
+    "operations/map-authoring-validation-and-acceptance.md",
+    "tools/backlog-register.md"
   ],
   "navigation": [
     "README.md",
