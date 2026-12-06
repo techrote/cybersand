@@ -942,6 +942,105 @@ Outcome Coordinator::inspect_fragment(Handle parent_handle, FragmentCandidate& r
     return Outcome::Accepted;
 }
 
+Outcome Coordinator::prepare_original_compact(Handle source,FragmentCandidate& candidate,FragmentReservation& result) {
+    result={};candidate={};
+    if (!attached_ || !world_ || !config_.original_initial || world_->completed_tick_index()!=0 ||
+        world_->is_tick_in_progress() || world_->has_failed() || paused() || owner_tick_admitted_ ||
+        microfragment_active() || m4_owner_readback().active_count!=1 || next_transaction_==UINT64_MAX)
+        return Outcome::Fenced;
+    const auto* physical=body(source);
+    if (!physical || !physical->has_body || physical->geometry_pending || physical->pose.pose_serial!=0)
+        return Outcome::Stale;
+    const auto captured=registry_.capture_original_whole(source,candidate.capture);
+    if (captured!=Outcome::Accepted) return captured;
+    const auto& fixture=*config_.original_initial;
+    if (candidate.capture.atoms.size()!=fixture.indices.size()) return Outcome::Stale;
+    for (const auto& a:candidate.capture.atoms) {
+        const auto x=candidate.capture.bounds.x+a.local_index%candidate.capture.bounds.width;
+        const auto y=candidate.capture.bounds.y+a.local_index/candidate.capture.bounds.width;
+        const auto at=static_cast<std::uint32_t>(y*config_.world_bounds.width+x);
+        if (std::find(fixture.indices.begin(),fixture.indices.end(),at)==fixture.indices.end() ||
+            a.payload!=Payload{fixture.material,0,0,200}) return Outcome::Stale;
+    }
+    const auto domain=microfragment_domain();
+    if (domain!=Outcome::Accepted) return domain;
+    std::array<Rect,kMicrofragmentShapes> cover{};std::uint32_t count{};
+    const auto geometry=microfragment_detail::cover(candidate.capture,cover,count);
+    if (geometry!=Outcome::Accepted) return geometry;
+    if (pending_conflict(config_.world_bounds) || !ingress_fences_.empty() || !exposures_.empty() ||
+        !world_->transient_composition_current(accepted_composition_)) return Outcome::Fenced;
+    candidate.parent_pose=physical->pose;candidate.proposed_pose=physical->pose;
+    candidate.parent_mass=candidate.capture.mass;
+    candidate.watch_incarnation=world_->object_shard_mutations_->incarnation();
+    candidate.watch_revision=world_->object_shard_mutations_->revision();
+    candidate.composition=accepted_composition_;
+    micro_slot_occupancy_[0].reserve(kMicrofragmentAtoms*9U);
+    micro_occupancy_.reserve(kMicrofragmentTotalAtoms*9U);
+    micro_composed_immutable_.reserve(immutable_occupancy_.capacity());
+    const auto reserved=registry_.reserve_fragment_hold(FragmentCapture(candidate.capture),next_transaction_,
+        candidate.composition.revision,candidate.composition.world_token,result,FragmentDestination::Microfragment);
+    if (reserved!=Outcome::Accepted) return reserved;
+    ++next_transaction_;
+    fragment_hold_barrier_={};fragment_hold_barrier_.source_pose=physical->pose;
+    fragment_hold_barrier_.destination_pose=physical->pose;fragment_hold_barrier_.composition=candidate.composition;
+    fragment_hold_barrier_.watch_incarnation=candidate.watch_incarnation;
+    fragment_hold_barrier_.watch_revision=candidate.watch_revision;
+    return Outcome::Accepted;
+}
+
+Outcome Coordinator::admit_original_compact(const MicrofragmentInstallation& installation,const FragmentPhysicalReceipt& frozen) {
+    const auto& hold=registry_.fragment_hold_;
+    const auto& barrier=fragment_hold_barrier_;
+    const auto& o=installation.observation;
+    const auto& r=installation.reservation;
+    if (!config_.original_initial || !attached_ || !world_ || quarantined_ || world_->has_failed() ||
+        world_->is_tick_in_progress() || world_->completed_tick_index()!=0 || owner_tick_admitted_ ||
+        hold.stage!=FragmentHoldStage::Reserved || hold.reservation!=r || r.micro_slot!=0 ||
+        r.destination!=FragmentDestination::Microfragment || frozen.reservation!=r ||
+        frozen.kind!=FragmentPhysicalKind::SourceFrozen || frozen.completed_tick!=0 || !frozen.resource_id ||
+        frozen.pose!=barrier.source_pose || o.completed_tick!=0 || o.physics_step!=0 ||
+        world_->object_shard_mutations_->incarnation()!=barrier.watch_incarnation ||
+        world_->object_shard_mutations_->revision()!=barrier.watch_revision ||
+        !world_->transient_composition_current(barrier.composition)) return Outcome::Stale;
+    auto* physical=body(r.source);const auto* parent=registry_.find(r.source);
+    if (!physical || !physical->has_body || physical->geometry_pending || physical->pose!=frozen.pose ||
+        !parent || parent->payload_digest()!=frozen.payload_digest ||
+        parent->geometry().mask_digest!=frozen.mask_digest || parent->geometry().shape_digest!=frozen.shape_digest ||
+        registry_.validate_fragment_capture(hold.capture,0)!=Outcome::Accepted) return Outcome::Stale;
+    if (!o.resource.resource_id || !o.resource.space_id || !o.resource.owner_generation ||
+        o.resource.resource_id==frozen.resource_id || o.resource.destination_generation!=r.generation ||
+        o.transaction!=r.transaction || o.reservation_generation!=r.generation ||
+        o.component_digest!=hold.capture.component_digest || o.geometry_revision!=kMicrofragmentGeometryRevision ||
+        !o.pose_serial || !microfragment_detail::finite(o) ||
+        !microfragment_detail::exact_geometry(hold.capture,installation)) return Outcome::Invalid;
+    const auto& pose=barrier.destination_pose;
+    if (!microfragment_detail::close(o.x,pose.x) || !microfragment_detail::close(o.y,pose.y) ||
+        !microfragment_detail::close(std::remainder(o.rotation-pose.rotation,6.283185307179586),0.) ||
+        !microfragment_detail::close(o.vx,pose.vx) || !microfragment_detail::close(o.vy,pose.vy) ||
+        !microfragment_detail::close(o.angular_velocity,pose.angular_velocity)) return Outcome::Stale;
+    const auto domain=microfragment_domain();if (domain!=Outcome::Accepted) return domain;
+    const auto projected=build_microfragment_mask(hold.capture,o,0);
+    if (projected!=Outcome::Accepted) return projected;
+    // The source has been independently observed detached; the replacement
+    // raw RID is installed but not authoritative. Recompose once, not a tick.
+    physical->has_body=false;
+    const auto mask=rebuild_mask(false);
+    if (mask!=Outcome::Accepted) {
+        physical->has_body=true;
+        if (mask==Outcome::Quarantined) {quarantined_=true;return mask;}
+        micro_slot_occupancy_[0].clear();(void)merge_microfragment_occupancy();
+        return mask;
+    }
+    const auto credited=registry_.credit_original_compact(installation);
+    if (credited!=Outcome::Accepted) {
+        // A mask has committed: hold the real source inventory and destination
+        // resource, never replay or manufacture a successful transfer.
+        quarantined_=true;return Outcome::Quarantined;
+    }
+    *physical={};fragment_hold_barrier_={};
+    return Outcome::Accepted;
+}
+
 Outcome Coordinator::prepare_fragment_hold(Handle parent_handle,FragmentReservation& result) {
     return prepare_grid_fragment_hold(parent_handle,result,FragmentDestination::ReferenceHold);
 }

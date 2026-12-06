@@ -422,6 +422,8 @@ public:
     // Experimental single-slot dry compact destination. Actual engine adapters
     // construct these value receipts from owner-observed raw resources.
     [[nodiscard]] Outcome prepare_microfragment_hold(Handle parent, FragmentReservation& result);
+    [[nodiscard]] Outcome prepare_original_compact(Handle source, FragmentCandidate& candidate, FragmentReservation& result);
+    [[nodiscard]] Outcome admit_original_compact(const MicrofragmentInstallation& installation, const FragmentPhysicalReceipt& frozen);
     [[nodiscard]] Outcome admit_microfragment(const MicrofragmentInstallation& installation);
     [[nodiscard]] Result accept_motion_with_micro(std::span<const PoseSample> poses,
         const MicrofragmentObservation& observation);

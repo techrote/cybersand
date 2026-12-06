@@ -634,6 +634,68 @@ Outcome Registry::prepare_fragment(Handle parent_handle, std::uint64_t tick, Han
     return stage_fragment(capture,tick,child_handle);
 }
 
+Outcome Registry::capture_original_whole(Handle handle,FragmentCapture& result) {
+    result={};
+    const auto* s=find(handle);
+    if (!s || s->captured_tick()!=0 || s->phase()!=Phase::Active || !s->owns_inventory() ||
+        s->geometry_dirty() || s->applied_physics_revision()!=s->geometry().revision ||
+        s->geometry().islands!=1 || s->counts().total()!=s->counts().structural ||
+        !s->counts().structural || s->counts().structural>kMicrofragmentAtoms)
+        return Outcome::Unsupported;
+    FragmentCapture c;
+    c.source=handle;c.source_bounds=c.bounds=s->bounds();
+    c.world_incarnation=s->world_incarnation();c.captured_tick=0;
+    c.material_revision=s->material_revision();c.topology_revision=s->topology_revision();
+    c.geometry_revision=s->geometry().revision;c.mask_digest=s->geometry().mask_digest;
+    c.shape_digest=s->geometry().shape_digest;c.payload_digest=s->payload_digest();c.mass=s->geometry().mass;
+    try {
+        c.atoms.reserve(s->counts().structural);
+        for (std::uint32_t i=0;i<s->area();++i) if (s->occupied(i)) {
+            const auto k=s->schedule(i);
+            if (k.incarnation!=1 || k.birth_tick!=0 || k.next_due_tick!=1 ||
+                s->role(i)!=Role::Structural) return Outcome::Unsupported;
+            if (!c.component_root) c.component_root=i+1;
+            c.atoms.push_back({i,i,s->payload(i),s->role(i),k});
+        }
+    } catch (const std::bad_alloc&) {return Outcome::Capacity;}
+    c.component_digest=kHashOffset;hash_value(c.component_digest,c.component_root);
+    for (const auto& a:c.atoms) {
+        auto& h=c.component_digest;
+        hash_value(h,a.source_index);hash_value(h,a.local_index);
+        hash_value(h,static_cast<std::uint8_t>(a.payload.material));
+        hash_value(h,a.payload.state_a);hash_value(h,a.payload.state_b);
+        hash_value(h,static_cast<std::uint16_t>(a.payload.temperature));
+        hash_value(h,static_cast<std::uint8_t>(a.role));
+        hash_value(h,a.schedule.incarnation);hash_value(h,a.schedule.birth_tick);hash_value(h,a.schedule.next_due_tick);
+    }
+    result=std::move(c);return Outcome::Accepted;
+}
+
+Outcome Registry::credit_original_compact(const MicrofragmentInstallation& installation) noexcept {
+    auto& hold=fragment_hold_;
+    if (hold.stage!=FragmentHoldStage::Reserved || hold.reservation!=installation.reservation ||
+        hold.reservation.destination!=FragmentDestination::Microfragment ||
+        hold.reservation.captured_tick!=0 || installation.observation.completed_tick!=0 ||
+        installation.observation.physics_step!=0 || hold.committed_atoms || hold.world_credited_atoms)
+        return Outcome::Stale;
+    const auto valid=validate_fragment_capture(hold.capture,0);
+    if (valid!=Outcome::Accepted) return valid;
+    auto* source=find(hold.capture.source);
+    if (!source || source->counts_.total()!=hold.capture.atoms.size() ||
+        source->counts_.structural!=hold.capture.atoms.size()) return Outcome::Invalid;
+    // The installed resource and native occupancy have already been validated.
+    // All remaining operations are noexcept. The detached whole-source
+    // retirement and compact credit share this exclusive owner frontier.
+    hold.committed_atoms=static_cast<std::uint32_t>(hold.capture.atoms.size());
+    hold.stage=FragmentHoldStage::Complete;
+    const auto credited=credit_microfragment(installation);
+    if (credited!=Outcome::Accepted) {
+        hold.stage=FragmentHoldStage::Reserved;hold.committed_atoms=0;return credited;
+    }
+    source->clear_inventory();source->phase_=Phase::Retired;
+    return Outcome::Accepted;
+}
+
 Outcome Registry::validate_fragment_capture(const FragmentCapture& capture, std::uint64_t tick) const noexcept {
     const auto* parent=find(capture.source);
     if (!parent || capture.world_incarnation!=world_incarnation_ ||

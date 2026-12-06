@@ -302,6 +302,66 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
     #include "object_shard_m5_micro_retirement.inc"
     #include "object_shard_m5_micro_split.inc"
     auto* node=Object::cast_to<RigidBody2D>(source_body);
+    if(operation=="original_compact_prepare"){
+        if(!diagnostic_fixture_||proof.tick!=0||mechanical_.physics_step!=0||object_shard_m5_)
+            return refuse("original_compact_fresh_fixture_required");
+        std::uint64_t id{},source_generation{};
+        if(!mechanical_interval_detail::integer(identity,"id",id,true)||
+            !mechanical_interval_detail::integer(identity,"generation",source_generation,true))
+            return refuse("original_compact_identity");
+        const os::Handle handle{proof.session,id,source_generation};
+        const auto* source=c.registry().find(handle);
+        if(!source||!node||!node->is_inside_tree()||node->get_world_2d().is_null())
+            return refuse("original_compact_actual_source");
+        const RID space=node->get_world_2d()->get_space();
+        const os::BodyView* current=nullptr;
+        for(std::size_t i=0;i<proof.copied_count;++i)if(proof.bodies[i].shard==handle)current=&proof.bodies[i];
+        if(!current)return refuse("original_compact_source_pose");
+        auto physical=body(node,*source,current->pose,false,space);
+        if(!bool(physical.get("verified",false)))return refuse("original_compact_source_readback");
+        if(!compose_shard_with_workbench_occupancy())return refuse("original_compact_composition");
+        auto staged=std::make_unique<ObjectShardM5State>();
+        const auto prepared=c.prepare_original_compact(handle,staged->candidate,staged->reservation);
+        if(prepared!=os::Outcome::Accepted)return outcome(prepared);
+        staged->phase=Phase::Prepared;staged->micro_destination=true;
+        staged->source_object=node->get_instance_id();staged->source_resource=node->get_rid().get_id();
+        staged->native_generation=liquid_policy_session_generation_;staged->owner_generation=generation;
+        staged->space=space;staged->source_before=inventory(*source);staged->physical_before=physical;
+        object_shard_m5_=std::move(staged);
+        auto d=object_shard_m5_status();d["ok"]=true;d["accepted"]=true;return d;
+    }
+    if(operation=="original_compact_commit"){
+        if(!diagnostic_fixture_||proof.tick!=0||mechanical_.physics_step!=0||!object_shard_m5_)
+            return refuse("original_compact_frontier");
+        auto& s=*object_shard_m5_;std::uint64_t tx{};
+        if(s.phase!=Phase::Prepared||!s.micro_destination||!s.micro_resource.is_valid()||
+            !mechanical_interval_detail::integer(identity,"transaction",tx,true)||tx!=s.reservation.transaction||
+            s.owner_generation!=generation||s.native_generation!=liquid_policy_session_generation_||
+            !node||node->get_instance_id()!=s.source_object||node->get_rid().get_id()!=s.source_resource)
+            return refuse("original_compact_transaction");
+        const auto* source=c.registry().find(s.reservation.source);
+        if(!source)return refuse("original_compact_source_missing");
+        const auto frozen=body(node,*source,s.candidate.parent_pose,true,s.space);
+        if(!bool(frozen.get("verified",false)))return refuse("original_compact_source_detached_readback");
+        os::MicrofragmentInstallation installed;Dictionary physical;
+        if(!micro_body(s.micro_resource,s.candidate.capture,s.space,true,installed,physical))
+            return refuse("original_compact_actual_installation");
+        installed.reservation=s.reservation;auto& p=installed.observation;
+        p.resource={s.micro_resource.get_id(),s.space.get_id(),generation,s.reservation.generation};
+        p.transaction=tx;p.reservation_generation=s.reservation.generation;
+        p.component_digest=s.candidate.capture.component_digest;p.geometry_revision=os::kMicrofragmentGeometryRevision;
+        p.completed_tick=0;p.physics_step=0;p.pose_serial=++s.micro_pose_serial;
+        const os::FragmentPhysicalReceipt receipt{s.reservation,os::FragmentPhysicalKind::SourceFrozen,
+            s.source_resource,0,source->payload_digest(),source->geometry().mask_digest,source->geometry().shape_digest,
+            s.candidate.parent_pose};
+        const auto admitted=c.admit_original_compact(installed,receipt);
+        if(admitted!=os::Outcome::Accepted){s.phase=Phase::Quarantined;return outcome(admitted);}
+        auto& resource=s.micro_resources[s.reservation.micro_slot];
+        resource.resource=s.micro_resource;resource.transaction=tx;
+        resource.destination_generation=s.reservation.generation;resource.installation=physical;
+        s.micro_resource=RID();s.micro_installation=physical;s.physical_frozen=frozen;s.phase=Phase::Complete;++revision_;
+        auto d=object_shard_m5_status();d["ok"]=true;d["accepted"]=true;return d;
+    }
     if(operation=="inspect"||operation=="prepare"||operation=="prepare_micro"){
         if(object_shard_m5_&&object_shard_m5_->pending())return refuse("transfer_pending");
         if(operation!="inspect"&&object_shard_m5_&&object_shard_m5_->debris&&
