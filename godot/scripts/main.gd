@@ -8671,9 +8671,14 @@ func update_shader_parameters() -> void:
 		)
 	var cache_screen: Transform2D = _world_view_screen_transform()
 	var cache_display := content_rect.size * Vector2(absf(cache_screen.x.x), absf(cache_screen.y.y))
-	_palette_presentation_cache.update(world_shader, texture, Vector2(current_view_size),
-		presentation_camera_origin(), cache_display,
-		_palette_cache_requested and world_view.is_visible_in_tree() and not _initial_workbench_presentation_pending)
+	# Cache-off still renders full previous-material history through physical
+	# side passes. Hidden and not-yet-installed worlds must retire those passes,
+	# not request an uncached presentation of the placeholder publication.
+	if not world_view.is_visible_in_tree() or _initial_workbench_presentation_pending:
+		_palette_presentation_cache.disable("world_not_presented")
+	else:
+		_palette_presentation_cache.update(world_shader, texture, Vector2(current_view_size),
+			presentation_camera_origin(), cache_display, _palette_cache_requested)
 	if shared_workbench == null and showcase_presentation != null:
 		showcase_presentation.refresh()
 	if shared_workbench == null and blacksite_nine_presentation != null:

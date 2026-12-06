@@ -9,6 +9,18 @@ uniform bool palette_cache_write_enabled = false;
 uniform vec2 palette_cache_origin_px = vec2(0.0);
 uniform vec2 palette_cache_size_px = vec2(1.0);
 uniform float palette_cache_samples_per_cell = 2.0;
+// Side materials bind their own publication to TEXTURE/current/previous and
+// retain the original current publication in palette_cache_texture.
+uniform bool palette_side_write_enabled = false;
+uniform bool palette_side_read_enabled = false;
+uniform bool palette_side_previous_pass = false;
+uniform bool palette_side_prune_enabled = false;
+uniform sampler2D palette_side_current_texture : filter_nearest, repeat_disable;
+uniform sampler2D palette_side_previous_texture : filter_nearest, repeat_disable;
+uniform bool palette_side_raster = false;
+uniform vec2 palette_side_raster_size_px = vec2(1.0);
+uniform vec2 palette_side_logical_size_px = vec2(1.0);
+uniform vec2 palette_side_storage_size_px = vec2(2.0, 1.0);
 
 // Rendering has its own view of the world. Panning changes only these uniforms;
 // it does not move or copy the cellular backing store.
@@ -183,6 +195,16 @@ vec2 corrosion_field(vec2 pixel, float up_bias) {
 	float coverage = clamp(smoothstep(0.42, 0.66, blotch) + spill * 0.8, 0.0, 1.0);
 	float deep = smoothstep(0.62, 0.82, blotch) * smoothstep(0.45, 0.75, value_noise(pixel / 2.2));
 	return vec2(coverage, deep);
+}
+
+vec2 reference_current_cell(vec2 world_uv) {
+	if (palette_side_write_enabled) return textureLod(palette_cache_texture, world_uv, 0.0).rg;
+	return textureLod(current_world_texture, world_uv, 0.0).rg;
+}
+
+int reference_current_material_id(vec2 pixel) {
+	vec2 clamped_pixel = clamp(floor(pixel), vec2(0.0), world_size_px - vec2(1.0));
+	return int(floor(reference_current_cell((clamped_pixel + vec2(0.5)) / world_size_px).r * 255.0 + 0.5));
 }
 
 int sampled_material_id(vec2 pixel, bool previous_snapshot) {
@@ -2157,7 +2179,7 @@ vec4 apply_material_flair(
 
 vec2 sampled_cell(vec2 pixel) {
 	vec2 clamped_pixel = clamp(floor(pixel), vec2(0.0), world_size_px - vec2(1.0));
-	return textureLod(current_world_texture, (clamped_pixel + vec2(0.5)) / world_size_px, 0.0).rg;
+	return reference_current_cell((clamped_pixel + vec2(0.5)) / world_size_px);
 }
 
 int cell_material(vec2 cell) {
@@ -2202,7 +2224,7 @@ vec4 apply_growth_decor(vec4 colour, vec2 pixel) {
 		float level = 0.0;
 		for (int k = 0; k <= 5; k++) {
 			if (k == 0 && dx == 0.0) continue;
-			int id = sampled_material_id(vec2(centre, pixel.y + float(k)), false);
+			int id = reference_current_material_id(vec2(centre, pixel.y + float(k)));
 			if (id != 0) {
 				host = k == 0 ? -1 : id;
 				level = float(k);
@@ -2255,7 +2277,7 @@ vec4 apply_growth_decor(vec4 colour, vec2 pixel) {
 		float reach = 2.0 + floor(cheap_hash(vec2(pixel.x, 311.0)) * 4.0);
 		for (int k = 1; k <= 5; k++) {
 			if (float(k) > reach) break;
-			int id = sampled_material_id(pixel - vec2(0.0, float(k)), false);
+			int id = reference_current_material_id(pixel - vec2(0.0, float(k)));
 			if (id == 0) continue;
 			if (is_plant_host(id)) {
 				float leaf = step(0.5, mod(pixel.y + pixel.x, 3.0));
@@ -2907,7 +2929,7 @@ vec4 apply_structured_fill(
 
 	if (material_id == 9) { // Ice: frosted top, icicles hanging from open undersides
 		if (top_open) colour.rgb = mix(colour.rgb, vec3(0.92, 0.97, 1.0), 0.55);
-		if (extent.y < 2.5 && bottom_open || extent.y < 2.5 && is_open_cell(sampled_material_id(pixel + vec2(0.0, extent.y + 1.0), false))) {
+		if (extent.y < 2.5 && bottom_open || extent.y < 2.5 && is_open_cell(reference_current_material_id(pixel + vec2(0.0, extent.y + 1.0)))) {
 			float icicle = cheap_hash(vec2(pixel.x, 71.0));
 			float reach = 1.0 + icicle * 2.5;
 			if (extent.y + 0.5 < 3.0 - reach) colour.a = 0.0;
@@ -3156,11 +3178,35 @@ vec4 material_colour(
 	return colour;
 }
 
+vec4 material_side_colour(sampler2D side_texture, vec2 logical_pixel) {
+	int first = (int(logical_pixel.y) * int(palette_side_logical_size_px.x) + int(logical_pixel.x)) * 2;
+	int width = int(palette_side_storage_size_px.x);
+	ivec2 storage = ivec2(first % width, first / width);
+	return vec4(texelFetch(side_texture, storage, 0).rgb,
+		texelFetch(side_texture, storage + ivec2(1, 0), 0).r);
+}
+
 void fragment() {
 	bool inside_view;
 	vec2 continuous_world_pixel;
 	vec2 cache_storage_pixel = vec2(0.0);
-	if (palette_cache_write_enabled) {
+	vec2 side_storage_pixel = vec2(0.0);
+	vec2 side_raster_sample = vec2(0.0);
+	if (palette_side_write_enabled) {
+		side_storage_pixel = floor(UV * palette_side_storage_size_px);
+		int linear_sample = (int(side_storage_pixel.y) * int(palette_side_storage_size_px.x) + int(side_storage_pixel.x)) / 2;
+		vec2 logical_sample = vec2(float(linear_sample % int(palette_side_logical_size_px.x)),
+			float(linear_sample / int(palette_side_logical_size_px.x)));
+		inside_view = linear_sample < int(palette_side_logical_size_px.x * palette_side_logical_size_px.y);
+		if (palette_side_raster) {
+			side_raster_sample = floor(content_screen_origin) + logical_sample + vec2(0.5);
+			inside_view = inside_view && all(greaterThanEqual(side_raster_sample, content_screen_origin))
+				&& all(lessThan(side_raster_sample, content_screen_origin + content_screen_size));
+			continuous_world_pixel = (side_raster_sample - world_zero_screen) * world_units_per_screen_pixel;
+		} else {
+			continuous_world_pixel = palette_cache_origin_px + (logical_sample + vec2(0.5)) / palette_cache_samples_per_cell;
+		}
+	} else if (palette_cache_write_enabled) {
 		inside_view = true;
 		cache_storage_pixel = floor(UV * palette_cache_size_px * vec2(2.0, 1.0));
 		vec2 logical_sample = vec2(floor(cache_storage_pixel.x * 0.5), cache_storage_pixel.y);
@@ -3183,6 +3229,7 @@ void fragment() {
 	continuous_world_pixel = camera_origin_px + fitted_uv * view_size_px;
 	if (native_pixel_mapping_enabled) {
 		vec2 sample_position = floor(content_screen_origin + raw_fitted_uv * content_screen_size) + vec2(0.5);
+		side_raster_sample = sample_position;
 		// Clip in the same physical space as picking. UV roundoff at a fitted
 		// half-pixel edge must not drop the first column or leak the last row.
 		inside_view = all(greaterThanEqual(sample_position, content_screen_origin))
@@ -3202,7 +3249,7 @@ void fragment() {
 	// samplers below use explicit level zero because none enable mip filtering.
 	vec2 world_uv = (world_pixel + vec2(0.5)) / world_size_px;
 	vec2 cell_sample = texture(TEXTURE, world_uv).rg;
-	bool cached = palette_cache_enabled && !palette_cache_write_enabled && inside_view
+	bool cached = palette_cache_enabled && !palette_cache_write_enabled && !palette_side_write_enabled && inside_view
 		&& all(greaterThanEqual(cache_pixel, vec2(0.0)))
 		&& all(lessThan(cache_pixel, palette_cache_size_px));
 	if (cached) {
@@ -3220,12 +3267,36 @@ void fragment() {
 		cell_fraction,
 		false
 	);
-	vec4 colour = material_colour(inside_view ? material_id : 0,
-		inside_view ? condition : 0.0, world_pixel, false);
+	vec2 side_pixel = palette_side_raster
+		? floor(side_raster_sample) - floor(content_screen_origin) : cache_pixel;
+	bool side_available = palette_side_read_enabled && !palette_side_write_enabled && inside_view
+		&& all(greaterThanEqual(side_pixel, vec2(0.0)))
+		&& all(lessThan(side_pixel, palette_side_logical_size_px));
+	bool finish_needed = true;
+	if (palette_side_write_enabled && palette_side_previous_pass && palette_side_prune_enabled) {
+		int current_stored_id = int(floor(textureLod(palette_cache_texture, world_uv, 0.0).r * 255.0 + 0.5));
+		// Only Water can project a stored identity into Empty. Keep its full
+		// previous finish; all other IDs retain the exact original predicate.
+		if (stored_material_id != 3 && current_stored_id != 3) {
+			finish_needed = current_stored_id != stored_material_id
+				&& (is_temporally_smoothed_material(current_stored_id)
+					|| is_temporally_smoothed_material(stored_material_id));
+		}
+	}
+	vec4 colour;
+	if (!finish_needed) {
+		// This value cannot be consumed by the unchanged final mix predicate.
+		colour = vec4(0.0);
+	} else if (side_available && !palette_side_raster) {
+		colour = material_side_colour(palette_side_current_texture, side_pixel);
+	} else {
+		colour = material_colour(inside_view ? material_id : 0,
+			inside_view ? condition : 0.0, world_pixel, false);
+	}
 	// Once interpolation has reached its endpoint the previous publication
 	// cannot affect the result. Keep the transition path unchanged below it,
 	// including live condition/LUT edits and previous-side neighbourhood reads.
-	if (inside_view && snapshot_blend != 1.0) {
+	if (!palette_side_write_enabled && inside_view && snapshot_blend != 1.0) {
 		vec2 previous_cell_sample = textureLod(previous_world_texture, world_uv, 0.0).rg;
 		int previous_stored_material_id = int(floor(previous_cell_sample.r * 255.0 + 0.5));
 		float previous_condition = previous_cell_sample.g;
@@ -3239,17 +3310,24 @@ void fragment() {
 		if (previous_material_id != material_id && (
 				is_temporally_smoothed_material(material_id)
 				|| is_temporally_smoothed_material(previous_material_id))) {
+			vec4 previous_colour;
+			if (side_available) {
+				previous_colour = material_side_colour(palette_side_previous_texture, side_pixel);
+			} else {
 #ifdef CYBER_BOUNDED_CROSSFADE
 			// ANGLE only: fade from the base colour, so the full finish inlines once.
 			int previous_flair;
-			vec4 previous_colour = material_base_colour(
+			previous_colour = material_base_colour(
 				previous_material_id, previous_condition, world_pixel, previous_flair);
 #else
-			vec4 previous_colour = material_colour(previous_material_id, previous_condition, world_pixel, true);
+			previous_colour = material_colour(previous_material_id, previous_condition, world_pixel, true);
 #endif
+			}
+
 			colour = mix(previous_colour, colour, snapshot_blend);
 		}
 	}
+	if (!palette_side_write_enabled) {
 	if (material_id == 0 && inside_view) {
 		// Growth, sparks, embers and fumes sample the current publication at
 		// most nine cells away. Vapour can outlive the originating material.
@@ -3293,7 +3371,11 @@ void fragment() {
 		colour = rigid_body_colour;
 	}
 
-	if (palette_cache_write_enabled) {
+	}
+	if (palette_side_write_enabled) {
+		COLOR = int(side_storage_pixel.x) % 2 == 0
+			? vec4(colour.rgb, 1.0) : vec4(colour.a, 0.0, 0.0, 1.0);
+	} else if (palette_cache_write_enabled) {
 		// Alpha=1 stores the raw payload through the unchanged canvas blend.
 		// Separate alpha storage preserves transparent and HDR values.
 		COLOR = int(cache_storage_pixel.x) % 2 == 0
