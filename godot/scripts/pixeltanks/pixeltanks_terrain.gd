@@ -199,7 +199,10 @@ func apply_raycast_fleet(members: Array[Dictionary], expected_tick: int, tools_i
 				1.0 if loaded else 0.0,1.0 if soil else 0.0,1.0 if bool(row.dynamic_support) else 0.0,
 				point.x,point.y,clampf(tangent.x,-1.0,1.0),footprint.x,footprint.y,
 				load,float(row.relative_speed),float(row.belt_speed)]))
-	_terramechanics_receipt = native_world.mechanical_terramechanics_fleet_step(values,expected_tick,recovery_safe)
+	if native_world.has_method("mechanical_terramechanics_fleet_step_owned"):
+		_terramechanics_receipt = native_world.mechanical_terramechanics_fleet_step_owned(values,expected_tick,recovery_safe,tools_idle)
+	else:
+		_terramechanics_receipt = native_world.mechanical_terramechanics_fleet_step(values,expected_tick,recovery_safe)
 	if bool(_terramechanics_receipt.get("ok",false)):
 		_track_relocated += int(_terramechanics_receipt.get("removed_cells",0))
 	return _terramechanics_receipt.duplicate(true)

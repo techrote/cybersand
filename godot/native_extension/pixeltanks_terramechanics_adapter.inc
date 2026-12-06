@@ -73,7 +73,13 @@ Dictionary CyberNativeCellWorld::mechanical_terramechanics_step(
 }
 
 Dictionary CyberNativeCellWorld::mechanical_terramechanics_fleet_step(
-        const PackedFloat64Array& values, std::int64_t expected_tick, bool tools_idle) try {
+        const PackedFloat64Array& values, std::int64_t expected_tick, bool tools_idle) {
+    return mechanical_terramechanics_fleet_step_owned(values,expected_tick,tools_idle,true);
+}
+
+Dictionary CyberNativeCellWorld::mechanical_terramechanics_fleet_step_owned(
+        const PackedFloat64Array& values, std::int64_t expected_tick, bool recovery_safe,
+        bool bearing_redistribution_allowed) try {
     namespace tm = cybersand::terramechanics;
     Dictionary result;
     result["ok"] = false;
@@ -112,7 +118,7 @@ Dictionary CyberNativeCellWorld::mechanical_terramechanics_fleet_step(
     // All identities, pairs and dimensions validate before native material work.
     // Distinct overlapping stations/machines execute in stable identity order.
     terramechanics_last_tick_=expected_tick;
-    const auto receipt=tm::apply_fleet(*terramechanics_,batch,tools_idle);
+    const auto receipt=tm::apply_fleet(*terramechanics_,batch,recovery_safe,bearing_redistribution_allowed);
     if (receipt.removed_cells!=0) ++revision_;
     Array observations;
     for (std::size_t i=0;i<receipt.count;++i) {
@@ -180,7 +186,8 @@ Dictionary CyberNativeCellWorld::mechanical_terramechanics_fleet_step(
     result["recovery_columns"]=static_cast<std::int64_t>(receipt.recovery.columns_visited);
     result["recovery_loaded_columns"]=static_cast<std::int64_t>(receipt.recovery.loaded_columns);
     result["recovery_deferred_ticks"]=static_cast<std::int64_t>(receipt.recovery.deferred_ticks);
-    result["tools_idle"]=tools_idle;
+    result["tools_idle"]=recovery_safe;
+    result["bearing_redistribution_allowed"]=bearing_redistribution_allowed;
     result["recovery_moved_cells"]=static_cast<std::int64_t>(receipt.recovery.moved_cells);
     result["recovery_examined_cells"]=static_cast<std::int64_t>(receipt.recovery.examined_cells);
     result["recovery_protection_violations"]=static_cast<std::int64_t>(receipt.recovery_protection_violations);
@@ -211,7 +218,7 @@ Dictionary CyberNativeCellWorld::mechanical_terramechanics_fleet_step(
     if (terramechanics_->config().pressure_consolidation) result["pressure_profile"]="finite_rate_pressure_v1";
     if (terramechanics_->config().gravity_bounded_berms) result["berm_profile"]="gravity_bounded_berms_v1";
     if (terramechanics_->config().bearing_redistribution) {
-        result["bearing_redistribution_profile"]="bearing_redistribution_v3";
+        result["bearing_redistribution_profile"]="bearing_redistribution_v4";
         result["bearing_redistribution_moves"]=static_cast<std::int64_t>(receipt.bearing_redistribution_moves);
     }
     if (terramechanics_->config().distributed_pressure) {

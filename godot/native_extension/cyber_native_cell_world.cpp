@@ -118,6 +118,7 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("mechanical_terramechanics_configure_bearing_profile","origin","size","consolidated_shear","pressure_consolidation","distributed_pressure","gravity_bounded_berms","bearing_redistribution"), &CyberNativeCellWorld::mechanical_terramechanics_configure_bearing_profile);
     ClassDB::bind_method(D_METHOD("mechanical_terramechanics_step","rows","expected_tick","unloaded"), &CyberNativeCellWorld::mechanical_terramechanics_step);
     ClassDB::bind_method(D_METHOD("mechanical_terramechanics_fleet_step","rows","expected_tick","tools_idle"), &CyberNativeCellWorld::mechanical_terramechanics_fleet_step);
+    ClassDB::bind_method(D_METHOD("mechanical_terramechanics_fleet_step_owned","rows","expected_tick","recovery_safe","bearing_redistribution_allowed"), &CyberNativeCellWorld::mechanical_terramechanics_fleet_step_owned);
     ClassDB::bind_method(D_METHOD("mechanical_terramechanics_save"), &CyberNativeCellWorld::mechanical_terramechanics_save);
     ClassDB::bind_method(D_METHOD("mechanical_terramechanics_restore","bytes"), &CyberNativeCellWorld::mechanical_terramechanics_restore);
     ClassDB::bind_method(D_METHOD("mechanical_terrain_snapshot","origin","size"), &CyberNativeCellWorld::mechanical_terrain_snapshot);

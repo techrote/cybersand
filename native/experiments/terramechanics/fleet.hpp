@@ -164,7 +164,8 @@ struct FleetResponse {
 // machines' entire turn. Unused quota can be consumed later in the same turn;
 // no work or unloaded-time debt is carried to a future turn.
 [[nodiscard]] inline FleetResponse apply_fleet_impl(TerrainLab& lab, const FleetBatch& batch,
-                                              bool tools_idle, PressureFrame* frame) {
+                                              bool tools_idle, PressureFrame* frame,
+                                              bool bearing_redistribution_allowed) {
     FleetResponse out;
     if (batch.status != FleetStatus::Ok || batch.count > kFleetContacts) return out;
     out.metrics_complete = batch.count != 0;
@@ -194,7 +195,7 @@ struct FleetResponse {
             lab.config().examination_budget-prepass),remaining.moves/left};
         TransportFootprint footprint{c.left,c.left+c.width-1};
         const TransportFootprint* transport=nullptr;
-        if (lab.config().bearing_redistribution) {
+        if (lab.config().bearing_redistribution && bearing_redistribution_allowed) {
             // A same-generation assembly can have separate support islands.
             // Refuse an oversized or vertically unrelated envelope rather
             // than invent an extended station or cross a distant level.
@@ -265,19 +266,21 @@ struct FleetResponse {
 
 // Keep default-mode scratch and prepass entirely out of the legacy hot path.
 [[nodiscard]] inline FleetResponse apply_distributed_fleet(TerrainLab& lab,
-        const FleetBatch& batch,bool tools_idle) {
+        const FleetBatch& batch,bool tools_idle,bool bearing_redistribution_allowed) {
     static_assert(kFleetContacts==PressureFrame::kContacts);
     PressureFrame frame;
     std::array<Contact,kFleetContacts> contacts{};
     if (batch.status!=FleetStatus::Ok || batch.count>kFleetContacts) return {};
     for (std::size_t i=0;i<batch.count;++i) contacts[i]=batch.contacts[i].contact;
     lab.prepare_pressure_frame({contacts.data(),batch.count},kFleetBudget,frame);
-    return apply_fleet_impl(lab,batch,tools_idle,&frame);
+    return apply_fleet_impl(lab,batch,tools_idle,&frame,bearing_redistribution_allowed);
 }
 [[nodiscard]] inline FleetResponse apply_fleet(TerrainLab& lab, const FleetBatch& batch,
-                                              bool tools_idle) {
-    if (lab.config().distributed_pressure) return apply_distributed_fleet(lab,batch,tools_idle);
-    return apply_fleet_impl(lab,batch,tools_idle,nullptr);
+                                              bool tools_idle,
+                                              bool bearing_redistribution_allowed=true) {
+    if (lab.config().distributed_pressure)
+        return apply_distributed_fleet(lab,batch,tools_idle,bearing_redistribution_allowed);
+    return apply_fleet_impl(lab,batch,tools_idle,nullptr,bearing_redistribution_allowed);
 }
 
 } // namespace cybersand::terramechanics

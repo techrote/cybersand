@@ -607,6 +607,47 @@ void bearing_redistribution_equalizes_inside_loaded_station() {
         result.bearing_redistribution_moves<<' '<<filled<<'\n';
 }
 
+void bearing_redistribution_defers_to_explicit_tool_owner() {
+    terrain::LabConfig cfg;
+    cfg.pressure_consolidation=true; cfg.gravity_bounded_berms=true;
+    cfg.bearing_redistribution=true;
+    cfg.scan_up=2; cfg.scan_down=32; cfg.examination_budget=4096; cfg.move_budget=8;
+    World allowed(world_config()), deferred(world_config());
+    for (auto* w:{&allowed,&deferred}) seed_bed(*w,cfg,Material::PackedEarth);
+    const auto inventory=census(allowed,cfg.prepared_region);
+    auto a=std::make_unique<terrain::TerrainLab>(allowed,cfg);
+    auto d=std::make_unique<terrain::TerrainLab>(deferred,cfg);
+    terrain::Contact reference; reference.left=140; reference.width=11;
+    reference.normal_load=1; reference.out_of_plane_width=6;
+    for (auto* lab:{a.get(),d.get()}) {
+        const auto datum=lab->apply(reference,{4096,0});
+        require(datum.supported_columns==11 && datum.removed_cells==0,
+            "tool-priority witness establishes exact loaded datum");
+    }
+    for (auto* w:{&allowed,&deferred})
+        for (int x=145;x<148;++x) for (int y=64;y<67;++y)
+            require(w->relocate_stored_cell(x,y,100+x-145,63-(y-64)),
+                "tool-priority witness prepares retained rut payload");
+    terrain::Contact contact=reference;contact.normal_load=3000;contact.slip_q8=-512;
+    terrain::FleetBatch batch; batch.status=terrain::FleetStatus::Ok;
+    batch.assembly_count=1; batch.count=1;
+    batch.contacts[0]={1,1,0,contact,{140,150},true};
+    const auto bearing=terrain::apply_fleet(*a,batch,false,true);
+    const auto tool_owned=terrain::apply_fleet(*d,batch,false,false);
+    require(bearing.ok && tool_owned.ok && bearing.bearing_redistribution_moves>0 &&
+        tool_owned.bearing_redistribution_moves==0,
+        "explicit equipment transaction suppresses only track bearing redistribution");
+    require(tool_owned.removed_cells>0 && tool_owned.removed_cells<=terrain::kFleetBudget.moves &&
+        tool_owned.examined_cells<=terrain::kFleetBudget.examinations,
+        "tool-owned tick retains ordinary conservative pressure/berm deformation");
+    require(census(allowed,cfg.prepared_region)==inventory &&
+        census(deferred,cfg.prepared_region)==inventory,
+        "tool-priority bearing ownership preserves complete native payload");
+    std::cout<<"BEARING_TOOL_PRIORITY_NATIVE "<<bearing.removed_cells<<' '<<
+        bearing.bearing_redistribution_moves<<' '<<tool_owned.removed_cells<<' '<<
+        tool_owned.bearing_redistribution_moves<<'\n';
+}
+
 void bearing_repeated_sweep() {
     terrain::LabConfig cfg;
     cfg.pressure_consolidation=true;cfg.gravity_bounded_berms=true;
@@ -1582,6 +1623,7 @@ int main() {
         group("gravity-bounded berm relocation", gravity_bounded_berms_conserve_and_spread);
         group("whole footprint bearing redistribution", bearing_redistribution_fills_existing_ruts);
         group("intra-station full-footprint redistribution", bearing_redistribution_equalizes_inside_loaded_station);
+        group("explicit tool ownership priority", bearing_redistribution_defers_to_explicit_tool_owner);
         group("repeated full-footprint sweep", bearing_repeated_sweep);
         group("stationary load and 1000-step spinning bound", stationary_load_settles_and_spin_stays_local);
         group("matched native slip causality control", slip_causally_changes_native_geometry);
@@ -1608,7 +1650,7 @@ int main() {
             std::cerr << "terramechanics native lab: " << failed_groups << " integration groups failed\n";
             return 1;
         }
-        std::cout << "terramechanics native lab: 31 integration groups passed\n";
+        std::cout << "terramechanics native lab: 32 integration groups passed\n";
         return 0;
     } catch (const std::exception& error) {
         std::cerr << "terramechanics native lab failure: " << error.what() << '\n';

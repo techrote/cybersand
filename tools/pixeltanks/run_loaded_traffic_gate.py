@@ -18,7 +18,7 @@ PROFILES = {
 }
 CASES = ("packed_earth", "dry_sand", "wet_sand", "loaded_grade")
 FLAGS = ("CONSOLIDATED", "PRESSURE", "BERMS", "DISTRIBUTED", "BEARING")
-PRIMARY = "bearing"
+PRIMARY = "bearing_all"
 
 def main():
     p = argparse.ArgumentParser()
