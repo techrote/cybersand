@@ -70,11 +70,12 @@ func _summarize(runtime: Node, soil: Dictionary, label: String) -> Dictionary:
 		a.slip_abs_sum = int(a.slip_abs_sum)+absi(int(row.get("slip_q8",0)))
 		assemblies[key]=a
 	var fleet: Array = []
-	for member: Dictionary in runtime.fleet:
+	for member_index: int in range(runtime.fleet.size()):
+		var member: Dictionary = runtime.fleet[member_index]
 		var observation: Dictionary = member.vehicle.observation()
 		fleet.append({
 			"id":member.id,
-			"selected":int(member.id)==runtime.selected_vehicle,
+			"selected":member_index==runtime.selected_vehicle,
 			"position":observation.get("position",Vector2.ZERO),
 			"velocity":observation.get("velocity",Vector2.ZERO),
 			"rotation":observation.get("rotation",0.0),
@@ -171,9 +172,73 @@ func _trial(with_peer: bool) -> void:
 	runtime.free()
 	await process_frame
 
+
+func _single_spawn_x84() -> void:
+	var runtime: Node = _fresh()
+	if not runtime.active():
+		runtime.free()
+		return
+	var samples: Array = []
+	var mammoth: Dictionary = Definitions.entry("mammoth","raycast_virtual")
+	if not runtime.spawn_vehicle(mammoth,Vector2(84,FLOOR-30)):
+		invalid.append("x84 Mammoth spawn: "+runtime.last_error)
+	elif not runtime.retire_vehicle(0):
+		invalid.append("x84 default Mammoth retirement: "+runtime.last_error)
+	else:
+		_hold(runtime,180,samples,"x84-settle")
+		var movement: Dictionary = _drive(runtime,360.0,2400,samples,"x84-drive")
+		results.append({
+			"case":"single_mammoth_spawn_x84",
+			"movement":movement,
+			"samples":samples,
+			"metrics":runtime.observation().get("metrics",{}),
+			"fleet_size":runtime.fleet.size(),
+		})
+	runtime.close()
+	runtime.free()
+	await process_frame
+
+func _sustained_and_following() -> void:
+	var runtime: Node = _fresh()
+	if not runtime.active():
+		runtime.free()
+		return
+	var samples: Array = []
+	_hold(runtime,180,samples,"lead-settle")
+	var lead_forward: Dictionary = _drive(runtime,520.0,2800,samples,"lead-forward")
+	_hold(runtime,360,samples,"lead-static")
+	var lead_clear_probe: Dictionary = _drive(runtime,620.0,1200,samples,"lead-clear-probe")
+	# The clear probe is diagnostic only: return the lead to braking at its
+	# achieved position, then place the follower on the actual earlier lane.
+	_hold(runtime,30,samples,"lead-rebrake")
+	var mammoth: Dictionary = Definitions.entry("mammoth","raycast_virtual")
+	var follower_forward: Dictionary = {}
+	var follower_reverse: Dictionary = {}
+	if not runtime.spawn_vehicle(mammoth,Vector2(160,FLOOR-30)):
+		invalid.append("following Mammoth x160 spawn: "+runtime.last_error)
+	else:
+		_hold(runtime,180,samples,"follower-settle")
+		follower_forward = _drive(runtime,430.0,2800,samples,"follower-forward")
+		follower_reverse = _drive(runtime,180.0,2600,samples,"follower-reverse")
+	results.append({
+		"case":"sustained_lead_and_following_shared_lane",
+		"lead_forward":lead_forward,
+		"lead_clear_probe":lead_clear_probe,
+		"follower_forward":follower_forward,
+		"follower_reverse":follower_reverse,
+		"samples":samples,
+		"metrics":runtime.observation().get("metrics",{}),
+		"fleet_size":runtime.fleet.size(),
+	})
+	runtime.close()
+	runtime.free()
+	await process_frame
+
 func _run() -> void:
 	await _trial(false)
 	await _trial(true)
+	await _single_spawn_x84()
+	await _sustained_and_following()
 	print("FLEET_BEARING_PROBE "+JSON.stringify({
 		"schema":1,
 		"source":OS.get_environment("MECHANOGENESIS_SOURCE_SHA"),
