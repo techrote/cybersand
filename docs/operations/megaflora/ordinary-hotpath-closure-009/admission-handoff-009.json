@@ -269,7 +269,7 @@
       "required_for_hosted_admission": true,
       "historical_status": "failed",
       "current_009_status": "FAIL",
-      "note": "Original supported Xeon6973P-C 2048/w4 p99 1.101725374012879; prior EPYC7763 adverse retained; A/B/C/D focused adverse rows retained.",
+      "note": "Original supported Xeon6973P-C 2048/w4 p99 1.101725374012879; prior EPYC7763 adverse retained; A/B/C/D focused adverse rows retained. C GCC13 hosted both focused allocations PASS, including actual 9V74; original 6973P-C and full matrix outstanding; local adverse retained.",
       "evidence_routes": [
         "performance",
         "amd-renewal",
@@ -837,7 +837,165 @@
         "digest": "sha256:0a3d1b3f34d17990a40c00a9792d21d1a7711586772ddb759fdfb28b162461eb"
       }
     ],
-    "scope": "focused only; workflow status is not independent raw reduction or admission"
+    "scope": "Independent ordinary raw reduction verified; focused only, not complete admission. Quick exact and botanical scoped report outcomes verified, not full scientific re-reduction.",
+    "independent_ordinary_review": {
+      "raw_processes": 72,
+      "measured_intervals": 104448,
+      "all_original_reductions_identical": true,
+      "all_setup_final_tuples_match": true,
+      "downloaded_artifact_hashes_match": true,
+      "staged_source_and_binary_manifest_hashes_match": true,
+      "apparatus_benchmark_py_sha256_recorded": "453dbb5ef3da7feaed8f78e618745192ade9950c998d6d7c9ecb11dfac22c877",
+      "compiler": "GCC 13.3.0",
+      "product_commit": "5bc97d68d466b04d4f37a970859ef3190e3eb94e",
+      "product_tree": "e48799bd7d288e7c827ad194402e9562ce032abe",
+      "columns": [
+        "scene",
+        "side",
+        "workers",
+        "control",
+        "throughput_retention_rounded_7dp",
+        "p95_ratio_rounded_7dp",
+        "p99_ratio_rounded_7dp"
+      ],
+      "allocations": [
+        {
+          "cpu": "Intel Xeon 6975P-C",
+          "artifact": 15991435926,
+          "rows": [
+            [
+              "active_liquids",
+              512,
+              4,
+              "legacy",
+              1.0596807,
+              0.8895981,
+              0.8496181
+            ],
+            [
+              "active_liquids",
+              512,
+              4,
+              "selected",
+              1.0147883,
+              1.0147261,
+              1.020678
+            ],
+            [
+              "active_liquids",
+              2048,
+              4,
+              "legacy",
+              1.0560604,
+              0.9495269,
+              0.9531606
+            ],
+            [
+              "active_liquids",
+              2048,
+              4,
+              "selected",
+              1.055378,
+              0.9504878,
+              0.9529971
+            ],
+            [
+              "sparse_rest",
+              2048,
+              4,
+              "legacy",
+              10.9411407,
+              0.1052905,
+              0.0580923
+            ],
+            [
+              "sparse_rest",
+              2048,
+              4,
+              "selected",
+              2.1676661,
+              0.3510239,
+              0.3255629
+            ]
+          ]
+        },
+        {
+          "cpu": "AMD EPYC 9V74",
+          "artifact": 15991825001,
+          "rows": [
+            [
+              "active_liquids",
+              512,
+              4,
+              "legacy",
+              1.0314867,
+              0.9933863,
+              0.9970589
+            ],
+            [
+              "active_liquids",
+              512,
+              4,
+              "selected",
+              1.0665511,
+              0.9356494,
+              0.9562044
+            ],
+            [
+              "active_liquids",
+              2048,
+              4,
+              "legacy",
+              1.0288056,
+              0.9769861,
+              0.9767233
+            ],
+            [
+              "active_liquids",
+              2048,
+              4,
+              "selected",
+              1.0523557,
+              0.9494913,
+              0.9182461
+            ],
+            [
+              "sparse_rest",
+              2048,
+              4,
+              "legacy",
+              8.6988549,
+              0.1317854,
+              0.0804285
+            ],
+            [
+              "sparse_rest",
+              2048,
+              4,
+              "selected",
+              2.5220732,
+              0.3514279,
+              0.2788798
+            ]
+          ]
+        }
+      ],
+      "scope": "Actual 9V74 focused PASS; 6975P-C focused PASS is not substitute for original 6973P-C. Local GCC14 C adverse selected-control active2048 p99 retained. Full original matrix and target CPU coverage incomplete."
+    },
+    "quick_exact": {
+      "status": "PASS",
+      "source_comparisons": 16,
+      "worker_parity_comparisons": 16,
+      "scope": "reported scoped outcome"
+    },
+    "botanical": {
+      "status": "PASS",
+      "case": "botanical-monument-512x512",
+      "workers": 4,
+      "equal_visited_work": true,
+      "qualified_comparison": true,
+      "scope": "reported representative ABBA outcome"
+    }
   },
   "transition_witness": {
     "status": "PASS",
