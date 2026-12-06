@@ -138,7 +138,7 @@ bool World::update_behaviours(const BehaviourProfile& p, Material material, std:
                 keep_cell_active(x, y, effects);
                 if (!rare(250U, p.crumble_chance_log2)) return changed;
             }
-        } else if (p.clump_reach != 0U && (same(x - 1, y) || same(x + 1, y) ||
+        } else if (p.clump_reach != 0U && p.gather_radius == 0U && (same(x - 1, y) || same(x + 1, y) ||
                                           (p.clump_any && (filled(x - 1, y) || filled(x + 1, y))))) {
             // Bound grains on a surface do not slide (they crumble instead),
             // or beams would slip apart diagonally.
@@ -146,20 +146,24 @@ bool World::update_behaviours(const BehaviourProfile& p, Material material, std:
             keep_cell_active(x, y, effects);
             if (!rare(250U, p.crumble_chance_log2)) return changed;
         } else if (p.gather_radius != 0U) {
-            // Gather: a resting grain with fewer than two same 4-neighbours
-            // creeps one cell toward a sensed same grain on its level.
+            // Gather (owner feedback: painted grit sat still): any resting
+            // grain short of three same 4-neighbours (edge or loner) probes
+            // twice in the surrounding square and creeps one cell toward a
+            // sensed same grain across an open gap.
             unsigned mates = 0;
             for (const auto& s : kBehaviourStep) mates += same(x + s[0], y + s[1]) ? 1U : 0U;
-            if (mates < 2U) {
+            if (mates < 3U) {
                 keep_cell_active(x, y, effects);
-                if (chance(253U, 2U)) {
-                    const auto radius = static_cast<std::int64_t>(p.gather_radius);
-                    const auto ox = static_cast<std::int64_t>(deterministic_random(x, y, 254U) % (2 * radius + 1)) - radius;
-                    if ((ox > 1 || ox < -1) && same(x + ox, y)) {
-                        const std::int64_t step = ox > 0 ? 1 : -1;
-                        if (!filled(x + step, y) && filled(x + step, y + 1) &&
-                            try_move(material, x, y, x + step, y, false, effects)) return true;
-                    }
+                const auto radius = static_cast<std::int64_t>(p.gather_radius);
+                for (unsigned probe = 0; probe < 2U && chance(253U, 1U); ++probe) {
+                    const auto ox = static_cast<std::int64_t>(deterministic_random(x, y, 254U + 2U * probe) % (2 * radius + 1)) - radius;
+                    const auto oy = static_cast<std::int64_t>(deterministic_random(x, y, 255U + 2U * probe) % (2 * radius + 1)) - radius;
+                    if ((ox > -2 && ox < 2) || !same(x + ox, y + oy)) continue;
+                    // Only close a real gap: the next cell that way must be
+                    // empty (a grain's own lump behind it does not count).
+                    const std::int64_t step = ox > 0 ? 1 : -1;
+                    if (!filled(x + step, y) && filled(x + step, y + 1) &&
+                        try_move(material, x, y, x + step, y, false, effects)) return true;
                 }
             }
         }

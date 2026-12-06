@@ -3911,6 +3911,21 @@ void test_active_materials() {
         std::printf("grit lonely %d->%d ", int(lonely_before), int(lonely_after));
         require(lonely_after * 2 < lonely_before, "magnet grit did not gather");
     }
+    // Magnet grit: two painted lumps pull together (owner: painted grit sat still).
+    {
+        World world = floor_world();
+        install(world);
+        for (std::int64_t y = 96; y < 100; ++y) {
+            for (std::int64_t x = 40; x < 44; ++x) world.set(x, y, Material::MagnetGrit);
+            for (std::int64_t x = 52; x < 56; ++x) world.set(x, y, Material::MagnetGrit);
+        }
+        for (int tick = 0; tick < 1500; ++tick) (void)world.tick();
+        std::size_t gap = 0;
+        for (std::int64_t x = 44; x < 52; ++x)
+            if (world.stored_material(x, 99) == Material::Empty) ++gap;
+        std::printf("grit gap=%d ", int(gap));
+        require(gap < 4, "painted magnet grit lumps did not pull together");
+    }
     // Tar pellet: sticks to a wall side and to a ceiling.
     {
         World world = floor_world();

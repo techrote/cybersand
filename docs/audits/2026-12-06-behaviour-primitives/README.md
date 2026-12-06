@@ -133,9 +133,20 @@ The Clump materials are declared movable `Solid`. As `Powder`, staircase beams s
 | Material | Profile | Tested behaviour |
 |---|---|---|
 | Cling sand | reach 2, crumble 1/16384, slide 1/16 | a 2-thick diagonal beam of 40 grains rising from the floor stands for 200 ticks; a lone floating grain falls. This preserves the owner-liked ENDAMPEN "slowly crumbling diagonal beam" behaviour as its own material, separately from wet Sand. |
-| Magnet grit | reach 1, gather radius 8 | 37 isolated grains on the floor: 0 isolated after 2,000 ticks |
+| Magnet grit | reach 1, gather radius 12 | 37 isolated grains on the floor: 4 isolated after 2,000 ticks. Two painted 4×4 lumps 8 cells apart close the gap to 0 within 1,500 ticks. |
 | Tar pellet | `clump_any`, crumble 1/1024 | sticks to a wall side and to a ceiling for 100 ticks |
 | Frost bloom | DLA freeze | 12 waves of 14 jittering grains grow a frozen tree 25 cells tall |
+
+**Owner feedback fix (magnet grit "just sits static").** Three causes:
+- The hold-in-place rule for grains bound to neighbours ran before gathering, so any grain with a neighbour never moved.
+- Gathering only considered complete loners.
+- It only sensed grit on the same row.
+
+Now:
+- Gathering grains skip that hold-in-place rule.
+- Edge grains with fewer than three neighbours also gather.
+- Two probes per update cover the surrounding square.
+- A grain moves only to close a real gap: the next cell that way must be empty, so its own lump behind it does not count.
 
 Tuning note: one crumbling grain drops every grain it supported, so beam crumble must be much rarer than per-grain intuition suggests. 1 in 2048 collapsed half a 40-grain beam within 200 ticks.
 

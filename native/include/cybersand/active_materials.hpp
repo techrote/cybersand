@@ -237,7 +237,7 @@ namespace cybersand {
     grit.material = Material::MagnetGrit;
     grit.primitives = kBehaveClump;
     grit.clump_reach = 1;
-    grit.gather_radius = 8;
+    grit.gather_radius = 12;
     grit.clump_slide_log2 = 2;
 
     // Tar pellets: stick to walls, ceilings and each other, and drip off
