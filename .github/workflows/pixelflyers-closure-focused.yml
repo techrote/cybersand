@@ -1,0 +1,101 @@
+name: PixelFlyers closure focused A/B
+on:
+  push:
+    branches: [renaissance/pixelflyers-atmospheric-003-endurance-fix]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  focused-linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      GODOT_SILENCE_ROOT_WARNING: '1'
+      PYTHONUTF8: '1'
+      CYBERSAND_SOURCE_REVISION: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: pixelflyers-linux-runtime
+          github-token: ${{ github.token }}
+          run-id: 47551955840
+          path: build/reused-runtime
+      - name: Linux pinned historical runtime and focused actual-engine A/B
+        shell: bash
+        run: |
+          set -euo pipefail
+          git lfs install --local
+          git lfs pull --include='godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so' --exclude=''
+          cp build/reused-runtime/libcybersand_native.linux.x86_64.so godot/addons/cybersand_native/bin/
+          curl --fail --location --retry 3 --max-time 600 --output "$RUNNER_TEMP/godot-linux.zip" 'https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip'
+          echo "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c  $RUNNER_TEMP/godot-linux.zip" | sha256sum --check --strict
+          unzip -q "$RUNNER_TEMP/godot-linux.zip" -d "$RUNNER_TEMP/godot-linux"
+          python3 tools/pixelflyers/compare_closure_witnesses.py --godot "$RUNNER_TEMP/godot-linux/Godot_v4.7-stable_linux.x86_64" --project godot --native-manifest build/reused-runtime/runtime-provenance.json --output build/focused-closure
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: pixelflyers-closure-focused-linux-${{ github.sha }}
+          path: build/focused-closure/
+          if-no-files-found: warn
+          retention-days: 90
+  focused-windows:
+    runs-on: windows-2022
+    timeout-minutes: 40
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      GODOT_SILENCE_ROOT_WARNING: '1'
+      PYTHONUTF8: '1'
+      CYBERSAND_SOURCE_REVISION: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: pixelflyers-windows-runtime
+          github-token: ${{ github.token }}
+          run-id: 47551955840
+          path: build/reused-runtime
+      - name: Windows pinned historical runtime and repeated rendered fragment A/B
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          git lfs install --local
+          git lfs pull --include='godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll,godot/tools/gentek_reciprocal.exe' --exclude=''
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned dependency materialization failed' }
+          Copy-Item build/reused-runtime/cybersand_native.windows.x86_64.dll godot/addons/cybersand_native/bin/
+          $Archive = Join-Path $env:RUNNER_TEMP 'pxf-godot.zip'
+          curl.exe --fail --location --retry 3 --max-time 600 --output $Archive 'https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip'
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned engine download failed' }
+          $EngineRoot = Join-Path $env:RUNNER_TEMP 'pxf-engine'
+          Expand-Archive -LiteralPath $Archive -DestinationPath $EngineRoot
+          $Engines = @(Get-ChildItem -LiteralPath $EngineRoot -Filter 'Godot_v4.7-stable_win64_console.exe' -Recurse)
+          if ($Engines.Count -ne 1) { throw 'Unexpected Godot launcher inventory' }
+          python tools/pixelflyers/compare_closure_witnesses.py --godot $Engines[0].FullName --project godot --native-manifest build/reused-runtime/runtime-provenance.json --output build/focused-closure
+          if ($LASTEXITCODE -ne 0) { throw 'Focused actual-engine A/B gate incomplete' }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: pixelflyers-closure-focused-windows-${{ github.sha }}
+          path: build/focused-closure/
+          if-no-files-found: warn
+          retention-days: 90

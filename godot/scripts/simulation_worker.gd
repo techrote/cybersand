@@ -1927,9 +1927,12 @@ func queue_workbench_equipment(request: Dictionary) -> bool:
 	_mutex.unlock()
 	return ok
 
-# A body entering unsimulated space stops the session. The arriving pose is
-# retained for inspection and a prepared reposition/reset starts a new epoch.
-static func _workbench_sample_inside(states: PackedFloat64Array, extent: Vector2i) -> bool:
+# Ordinary equipment keeps the finite-canvas stop contract. Live material
+# aircraft (including coherent fragments) may cross into empty airspace.
+# Native World remains finite and clips raster coverage; its normal identity,
+# finite coordinate, swept motion and geometry checks still apply.
+static func _workbench_sample_inside(states: PackedFloat64Array, extent: Vector2i,
+		members: Array = []) -> bool:
 	for offset: int in range(0,states.size(),CyberRigidBodyCoupling.GCR_INPUT_STRIDE):
 		if offset + CyberRigidBodyCoupling.GCR_INPUT_STRIDE > states.size(): return false
 		var center := Vector2(states[offset+1],states[offset+2])
@@ -1937,7 +1940,22 @@ static func _workbench_sample_inside(states: PackedFloat64Array, extent: Vector2
 		var half := Vector2(states[offset+4],states[offset+5])*0.5
 		var projected := Vector2(absf(cos(angle))*half.x+absf(sin(angle))*half.y,
 			absf(sin(angle))*half.x+absf(cos(angle))*half.y)
-		if not Rect2(Vector2.ZERO,Vector2(extent)).encloses(Rect2(center-projected,2.0*projected)): return false
+		if Rect2(Vector2.ZERO,Vector2(extent)).encloses(Rect2(center-projected,2.0*projected)): continue
+		# Only the production bridge's material-geometry roster can opt in.
+		# Do not admit malformed/non-finite samples or change ordinary proxies.
+		if not center.is_finite() or not projected.is_finite() or not is_finite(angle) \
+				or absf(center.x)>1000000.0 or absf(center.y)>1000000.0 \
+				or half.x<=0.0 or half.y<=0.0: return false
+		var id: float = states[offset]
+		if not is_finite(id) or id<1.0 or id>32768.0 or id!=floorf(id): return false
+		var aircraft := false
+		for member: Dictionary in members:
+			var first: int = int(member.get("first_proxy",0))
+			var count: int = int(member.get("count",0))
+			if first>0 and count>0 and id>=first and id<first+count:
+				aircraft = member.get("material_geometry",false)==true
+				break
+		if not aircraft: return false
 	return true
 
 # Private owner builds immutable display poses from the *consumed* mask
@@ -3959,7 +3977,7 @@ func _worker_loop() -> void:
 				if _workbench_refusal.is_empty() and (_workbench_result.is_empty() or not local_paused):
 					var prepare_started_usec: int = Time.get_ticks_usec() if trace_physics else 0
 					var pre_coupling_revision: int = int(_world.revision) if _independent_coupling else -1
-					if not _workbench_sample_inside(sample.states,_workbench_extent):
+					if not _workbench_sample_inside(sample.states,_workbench_extent,sample.bodies):
 						_workbench_refusal = "A body reached the finite canvas edge. Move, reset or remove it while paused."
 					elif not _world.prepare_workbench_coupling(sample.states,sample.geometry,sample.bodies,
 						sample.session,sample.epoch,not local_paused):

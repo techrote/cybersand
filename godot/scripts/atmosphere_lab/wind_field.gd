@@ -10,7 +10,7 @@ const MAX_AUTHORED: int = 32
 const MAX_DYNAMIC: int = 32
 const MAX_VELOCITY: float = 320.0
 const MAX_TICK: int = 2147483647
-const KINDS: Array[String] = ["gust", "thermal", "downdraft", "vortex", "ridge", "valley", "canopy", "sea_breeze"]
+const KINDS: Array[String] = ["gust", "thermal", "downdraft", "vortex", "ridge", "valley", "canopy", "sea_breeze", "mountain_wave"]
 var last_error: String = ""
 var _config: Dictionary = default_config()
 var _dynamic: Array[Dictionary] = []
@@ -137,21 +137,25 @@ func sample(position: Vector2, tick: int) -> Dictionary:
 			"velocity": Vector2.ZERO, "wind": Vector2.ZERO, "vertical_flow": 0.0,
 			"density": 0.0, "turbulence": 0.0, "turbulence_vector": Vector2.ZERO,
 			"temperature_proxy": 0.0, "humidity_proxy": 0.0}
-	var air_velocity: Vector2 = _velocity(position, tick)
+	var turbulent: Vector2 = turbulence_velocity(position, tick)
+	var air_velocity: Vector2 = _velocity_with_turbulence(position, tick, turbulent)
 	var altitude: float = float(_config.reference_y) - float(position.y)
 	var temperature: float = float(_config.temperature_proxy) - float(_config.temperature_lapse) * altitude / 1024.0
 	var humidity: float = float(_config.humidity_proxy)
 	for primitive: Dictionary in _authored_runtime:
+		# Momentum-only primitives cannot affect the scalar receipt.
+		if float(primitive.temperature_delta) == 0.0 and float(primitive.humidity_delta) == 0.0: continue
 		var weight: float = _source_weight(primitive, position, tick)
 		temperature += float(primitive.temperature_delta) * weight
 		humidity += float(primitive.humidity_delta) * weight
 	for primitive: Dictionary in _dynamic_runtime:
+		# Momentum-only primitives cannot affect the scalar receipt.
+		if float(primitive.temperature_delta) == 0.0 and float(primitive.humidity_delta) == 0.0: continue
 		var weight: float = _source_weight(primitive, position, tick)
 		temperature += float(primitive.temperature_delta) * weight
 		humidity += float(primitive.humidity_delta) * weight
 	var density: float = clampf(float(_config.density) * exp(clampf(-altitude / float(_config.density_scale_height), -80.0, 8.0)),
 		float(_config.minimum_density), 4.0)
-	var turbulent: Vector2 = turbulence_velocity(position, tick)
 	return {"valid": true, "reason": "", "velocity": air_velocity, "wind": air_velocity,
 		"vertical_flow": -float(air_velocity.y), "density": density,
 		"turbulence": clampf(turbulent.length() / 80.0, 0.0, 1.0),
@@ -202,9 +206,13 @@ func source_descriptors() -> Array[Dictionary]:
 
 
 func _velocity(position: Vector2, tick: int) -> Vector2:
+	return _velocity_with_turbulence(position, tick, turbulence_velocity(position, tick))
+
+
+func _velocity_with_turbulence(position: Vector2, tick: int, turbulent: Vector2) -> Vector2:
 	var altitude: float = float(_config.reference_y) - float(position.y)
 	var prevailing: Vector2 = _prevailing + _shear * clampf(altitude / 1024.0, -4.0, 4.0)
-	var result: Vector2 = prevailing + turbulence_velocity(position, tick)
+	var result: Vector2 = prevailing + turbulent
 	for primitive: Dictionary in _authored_runtime:
 		_primitive_visits += 1
 		result += _primitive_velocity(primitive, position, tick, prevailing)
@@ -245,6 +253,9 @@ func _primitive_velocity(primitive: Dictionary, position: Vector2, tick: int, pr
 			var lee_center := Vector2(float(center.x) + signf(prevailing.x) * float(radius.x) * 0.6, float(center.y) - float(radius.y) * 0.44528)
 			var lee: Vector2 = _vortex(position - lee_center, radius * Vector2(0.42, 0.38), strength * 0.28 * signf(prevailing.x))
 			return (Vector2(0.0, deflection) + lee * profile * smoothstep(0.0, float(radius.y) * 0.05, above)) * envelope
+		"mountain_wave":
+			# Compact authored lift/sink; no solved stratification or terrain phase.
+			return Vector2(0.0,-strength * sin(normalized.x * TAU) * weight * signf(prevailing.x))
 		"valley":
 			# Side-view corridor speed-up, not three-dimensional valley flow.
 			return Vector2(signf(prevailing.x) * strength * weight, 0.0)
