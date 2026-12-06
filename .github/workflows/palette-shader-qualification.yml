@@ -20,6 +20,7 @@ on:
       - 'third_party/**'
       - 'tools/play/*palette*.py'
       - 'tools/ci/*.py'
+      - 'tools/mainline_feature/runtime_identity.py'
       - '.github/workflows/palette-shader-qualification.yml'
   push:
     branches: [main, qualification/ci-renaissance-palette-001]
@@ -40,11 +41,24 @@ on:
       - 'tools/ci/materialize_lfs.py'
       - 'tools/ci/lfs_runtime_artifact.py'
       - 'tools/ci/godot_timeout_diagnostics.py'
+      - 'tools/mainline_feature/runtime_identity.py'
       - '.github/workflows/palette-shader-qualification.yml'
   workflow_dispatch:
+    inputs:
+      native_candidate_run_id:
+        description: 'Optional exact mainline-feature build run at this source; empty retains committed runtimes'
+        required: false
+        type: string
+        default: ''
+      native_candidate_attempt:
+        description: 'Exact attempt of the explicitly selected native build run'
+        required: false
+        type: string
+        default: '1'
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: palette-shader-${{ github.event.pull_request.head.sha || github.sha }}
@@ -54,6 +68,8 @@ env:
   PALETTE_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
   GODOT_SILENCE_ROOT_WARNING: '1'
   PYTHONUTF8: '1'
+  PALETTE_NATIVE_RUN_ID: ${{ inputs.native_candidate_run_id || '' }}
+  PALETTE_NATIVE_ATTEMPT: ${{ inputs.native_candidate_attempt || '1' }}
 
 jobs:
   plan:
@@ -89,7 +105,13 @@ jobs:
           mkdir -p build/palette-shader-plan
           test "$(git rev-parse HEAD)" = "$PALETTE_SOURCE_SHA"
           python tools/ci/check_ci_provider_policy.py | tee build/palette-shader-plan/provider.json
-          python tools/play/run_palette_shader_qualification.py --plan-json > build/palette-shader-plan/plan.json
+          candidate=()
+          if test -n "$PALETTE_NATIVE_RUN_ID"; then
+            [[ "$PALETTE_NATIVE_RUN_ID" =~ ^[1-9][0-9]*$ ]]
+            [[ "$PALETTE_NATIVE_ATTEMPT" =~ ^[1-9][0-9]*$ ]]
+            candidate=(--candidate-plan)
+          fi
+          python tools/play/run_palette_shader_qualification.py --plan-json "${candidate[@]}" > build/palette-shader-plan/plan.json
           python - <<'PYTHON'
           import json, os
           from pathlib import Path
@@ -167,6 +189,15 @@ jobs:
         with:
           name: palette-lfs-runtime-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/palette-lfs-runtime
+      - name: Download explicitly selected Linux native candidate
+        if: env.PALETTE_NATIVE_RUN_ID != ''
+        timeout-minutes: ${{ matrix.metadata_step_minutes }}
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: mainline-feature-runtime-linux-${{ env.PALETTE_SOURCE_SHA }}-${{ env.PALETTE_NATIVE_RUN_ID }}-${{ env.PALETTE_NATIVE_ATTEMPT }}
+          run-id: ${{ env.PALETTE_NATIVE_RUN_ID }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/palette-native/linux
       - name: Materialize source-pinned dependencies and run portable adverse controls
         timeout-minutes: ${{ matrix.dependency_minutes }}
         run: |
@@ -180,19 +211,27 @@ jobs:
         timeout-minutes: ${{ matrix.suite_minutes }}
         run: |
           set -euo pipefail
+          candidate=()
+          if test -n "$PALETTE_NATIVE_RUN_ID"; then
+            candidate=(--native-candidate "$RUNNER_TEMP/palette-native/linux" --native-candidate-run-id "$PALETTE_NATIVE_RUN_ID" --native-candidate-attempt "$PALETTE_NATIVE_ATTEMPT")
+          fi
           xvfb-run --auto-servernum --server-args='-screen 0 1920x1080x24 -nolisten tcp' \
             python tools/play/run_palette_shader_qualification.py --group "$PALETTE_GROUP" --shard-index "$PALETTE_SHARD" \
             --expected-source-sha "$PALETTE_SOURCE_SHA" --godot-archive "$RUNNER_TEMP/palette-godot.zip" \
-            --output "$EVIDENCE_DIR/qualification" 2>&1 | tee "$EVIDENCE_DIR/execution.log"
+            --output "$EVIDENCE_DIR/qualification" "${candidate[@]}" 2>&1 | tee "$EVIDENCE_DIR/execution.log"
       - name: Independently reread retained source, pixels and cache lineage
         if: always()
         timeout-minutes: ${{ matrix.readback_minutes }}
         run: |
           set -euo pipefail
           mkdir -p "$EVIDENCE_DIR"
+          candidate=()
+          if test -n "$PALETTE_NATIVE_RUN_ID"; then
+            candidate=(--native-candidate "$RUNNER_TEMP/palette-native/linux" --native-candidate-run-id "$PALETTE_NATIVE_RUN_ID" --native-candidate-attempt "$PALETTE_NATIVE_ATTEMPT")
+          fi
           python tools/play/run_palette_shader_qualification.py --verify-only \
             --expected-source-sha "$PALETTE_SOURCE_SHA" --output "$EVIDENCE_DIR/qualification" \
-            2>&1 | tee "$EVIDENCE_DIR/offline-readback.log"
+            "${candidate[@]}" 2>&1 | tee "$EVIDENCE_DIR/offline-readback.log"
       - name: Preserve every original success, failure, raw frame and managed cache
         if: always()
         timeout-minutes: ${{ matrix.metadata_step_minutes }}
@@ -244,6 +283,15 @@ jobs:
         with:
           name: palette-lfs-runtime-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/palette-lfs-runtime
+      - name: Download explicitly selected Windows native candidate
+        if: env.PALETTE_NATIVE_RUN_ID != ''
+        timeout-minutes: ${{ matrix.metadata_step_minutes }}
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: mainline-feature-runtime-windows-${{ env.PALETTE_SOURCE_SHA }}-${{ env.PALETTE_NATIVE_RUN_ID }}-${{ env.PALETTE_NATIVE_ATTEMPT }}
+          run-id: ${{ env.PALETTE_NATIVE_RUN_ID }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/palette-native/windows
       - name: Materialize source-pinned dependencies and run portable adverse controls
         timeout-minutes: ${{ matrix.dependency_minutes }}
         run: |
@@ -257,18 +305,26 @@ jobs:
         timeout-minutes: ${{ matrix.suite_minutes }}
         run: |
           set -euo pipefail
+          candidate=()
+          if test -n "$PALETTE_NATIVE_RUN_ID"; then
+            candidate=(--native-candidate "$RUNNER_TEMP/palette-native/windows" --native-candidate-run-id "$PALETTE_NATIVE_RUN_ID" --native-candidate-attempt "$PALETTE_NATIVE_ATTEMPT")
+          fi
           python tools/play/run_palette_shader_qualification.py --group "$PALETTE_GROUP" --shard-index "$PALETTE_SHARD" \
             --expected-source-sha "$PALETTE_SOURCE_SHA" --godot-archive "$RUNNER_TEMP/palette-godot.zip" \
-            --output "$EVIDENCE_DIR/qualification" 2>&1 | tee "$EVIDENCE_DIR/execution.log"
+            --output "$EVIDENCE_DIR/qualification" "${candidate[@]}" 2>&1 | tee "$EVIDENCE_DIR/execution.log"
       - name: Independently reread retained source, pixels and cache lineage
         if: always()
         timeout-minutes: ${{ matrix.readback_minutes }}
         run: |
           set -euo pipefail
           mkdir -p "$EVIDENCE_DIR"
+          candidate=()
+          if test -n "$PALETTE_NATIVE_RUN_ID"; then
+            candidate=(--native-candidate "$RUNNER_TEMP/palette-native/windows" --native-candidate-run-id "$PALETTE_NATIVE_RUN_ID" --native-candidate-attempt "$PALETTE_NATIVE_ATTEMPT")
+          fi
           python tools/play/run_palette_shader_qualification.py --verify-only \
             --expected-source-sha "$PALETTE_SOURCE_SHA" --output "$EVIDENCE_DIR/qualification" \
-            2>&1 | tee "$EVIDENCE_DIR/offline-readback.log"
+            "${candidate[@]}" 2>&1 | tee "$EVIDENCE_DIR/offline-readback.log"
       - name: Preserve every original success, failure, raw frame and managed cache
         if: always()
         timeout-minutes: ${{ matrix.metadata_step_minutes }}
@@ -309,6 +365,24 @@ jobs:
           pattern: palette-shader-cohort-*-${{ github.run_id }}-${{ github.run_attempt }}
           path: build/palette-shader-originals/
           merge-multiple: false
+      - name: Independently retrieve selected Linux candidate
+        if: env.PALETTE_NATIVE_RUN_ID != ''
+        timeout-minutes: ${{ fromJSON(needs.plan.outputs.reducer).metadata_step_minutes }}
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: mainline-feature-runtime-linux-${{ env.PALETTE_SOURCE_SHA }}-${{ env.PALETTE_NATIVE_RUN_ID }}-${{ env.PALETTE_NATIVE_ATTEMPT }}
+          run-id: ${{ env.PALETTE_NATIVE_RUN_ID }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/palette-native/linux
+      - name: Independently retrieve selected Windows candidate
+        if: env.PALETTE_NATIVE_RUN_ID != ''
+        timeout-minutes: ${{ fromJSON(needs.plan.outputs.reducer).metadata_step_minutes }}
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: mainline-feature-runtime-windows-${{ env.PALETTE_SOURCE_SHA }}-${{ env.PALETTE_NATIVE_RUN_ID }}-${{ env.PALETTE_NATIVE_ATTEMPT }}
+          run-id: ${{ env.PALETTE_NATIVE_RUN_ID }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/palette-native/windows
       - name: Prepare the independently pinned pixel readers
         if: always()
         timeout-minutes: ${{ fromJSON(needs.plan.outputs.reducer).dependency_minutes }}
@@ -324,9 +398,13 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p build/palette-shader-readback
+          candidate=()
+          if test -n "$PALETTE_NATIVE_RUN_ID"; then
+            candidate=(--native-candidates "$RUNNER_TEMP/palette-native" --native-candidate-run-id "$PALETTE_NATIVE_RUN_ID" --native-candidate-attempt "$PALETTE_NATIVE_ATTEMPT")
+          fi
           python tools/play/run_palette_shader_qualification.py --verify-suite \
             --expected-source-sha "$PALETTE_SOURCE_SHA" --output build/palette-shader-originals \
-            2>&1 | tee build/palette-shader-readback/suite-readback.log
+            "${candidate[@]}" 2>&1 | tee build/palette-shader-readback/suite-readback.log
       - name: Preserve the final independent verdict, including missing or failed cohorts
         if: always()
         timeout-minutes: ${{ fromJSON(needs.plan.outputs.reducer).metadata_step_minutes }}
