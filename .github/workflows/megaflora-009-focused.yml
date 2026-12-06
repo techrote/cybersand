@@ -1,4 +1,4 @@
-name: MEGAFLORA-009 focused native correction screen
+name: MEGAFLORA-009 focused certified-rest correction screen
 on:
   push:
     branches: [integration/megaflora-ordinary-hotpath-closure-009]
@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 env:
   GIT_LFS_SKIP_SMUDGE: '1'
-  PRODUCT_SOURCE: '0d700126ff3080465510011c59dd3c5a85cb3448'
+  PRODUCT_SOURCE: '5bc97d68d466b04d4f37a970859ef3190e3eb94e'
   SELECTED_SOURCE: '7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11'
   LEGACY_SOURCE: '2e8d81dd9510657e537e52a6e9e493e9576bf89c'
   PYTHONDONTWRITEBYTECODE: '1'
@@ -115,7 +115,7 @@ jobs:
         if-no-files-found: error
         retention-days: 90
   semantics:
-    name: Source-location and botanical differential guard
+    name: Resting-certificate and botanical differential guard
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -123,11 +123,11 @@ jobs:
       with:
         fetch-depth: 0
         persist-credentials: false
-    - name: Run existing quick differential with independent source-location guard
+    - name: Run existing quick differential with independent resting-certificate guard
       shell: bash
       run: |
         git diff --exit-code "$PRODUCT_SOURCE" HEAD -- native/src native/include
-        python3 tools/megaflora_performance/compare.py --control-ref "$SELECTED_SOURCE" --candidate-ref "$PRODUCT_SOURCE" --output evidence/exact --compiler g++-13 --quick --define CYBERSAND_VERIFY_LOCAL_NEIGHBOUR --define CYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE --define CYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE
+        python3 tools/megaflora_performance/compare.py --control-ref "$SELECTED_SOURCE" --candidate-ref "$PRODUCT_SOURCE" --output evidence/exact --compiler g++-13 --quick --define CYBERSAND_VERIFY_RESTING_METADATA_CERTIFICATE --define CYBERSAND_VERIFY_LOCAL_NEIGHBOUR --define CYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE --define CYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE
     - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
       if: always()
       with:
