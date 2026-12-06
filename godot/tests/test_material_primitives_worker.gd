@@ -147,6 +147,13 @@ func _run() -> void:
 	check(not a.queue_material_primitives_configuration("wetting",true,generation - 1).accepted,"stale World generation refuses")
 	check(not a.queue_material_primitives_configuration("unknown",true,generation).accepted,"unknown configuration operation refuses")
 	check(not a.queue_material_primitives_configuration("wetting",1,generation).accepted,"boolean options refuse integer coercion")
+	# The ordinary demo has no evaluation-profile materials. Install one using
+	# the real owner queue before asking native occupancy to refuse a change.
+	check(a.queue_emit_disc(32,32,0,CyberCellWorld.STONE),"affected profile material is admitted through the native brush queue")
+	var paint_deadline := Time.get_ticks_msec()+10000
+	while a.paint_state().legacy_busy and Time.get_ticks_msec()<paint_deadline:
+		await process_frame
+	check(not a.paint_state().legacy_busy,"affected material brush completes before profile reconfiguration")
 	var profile_request: Dictionary = a.queue_material_primitives_configuration("profiles",not expected_profiles,generation)
 	check(profile_request.get("accepted",false),"profile request receives owner admission before native occupancy decision")
 	changed = await await_receipt(a,int(profile_request.get("sequence",-1)))
