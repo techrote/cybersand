@@ -1,0 +1,6 @@
+........................................................
+----------------------------------------------------------------------
+Ran 56 tests in 2.776s
+
+OK
+{"status": "verified", "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "archive_sha256": "a6362e32403181a9181237ea67a8ffe8301a7025895d63c0c204e9e27248b985", "path": "/tmp/tmpfpujmylc/extracted"}

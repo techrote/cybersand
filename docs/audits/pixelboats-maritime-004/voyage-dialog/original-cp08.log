@@ -1,0 +1,7 @@
+Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)
+Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org
+
+[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2[39m[0m
+PIXELBOATS_SCENE_READY {"boat":1,"height":512,"model":"pixelboat_motor","paused":true,"scene":"mechanical_basin","width":512,"world_generation":1}
+PIXELBOATS_DIALOG_PATH {"current_dir":"/workspace/scratch/96f682dd0298/maritime-b/godot","current_path":"/workspace/scratch/96f682dd0298/maritime-b/godot/pixelboats-voyage.cyboat","documents":"","globalized_dir":"/workspace/scratch/96f682dd0298/maritime-b/godot","native_sha256":"3f475ef1d5f5e61a9774adb9247cc066da471919aae0b96e1f4725c0eba7f04d","project":"/workspace/scratch/96f682dd0298/maritime-b/godot/","saving":true,"source":"5aa111e23bc50752e4edd08764562264191a5de7","user_data":"/home/agent/.local/share/godot/app_userdata/Cyber Sand Reference Sandbox","visible":true}
+PIXELBOATS_DIALOG_PATH {"current_dir":"/workspace/scratch/96f682dd0298/maritime-b/godot","current_path":"/workspace/scratch/96f682dd0298/maritime-b/godot/","documents":"","globalized_dir":"/workspace/scratch/96f682dd0298/maritime-b/godot","native_sha256":"3f475ef1d5f5e61a9774adb9247cc066da471919aae0b96e1f4725c0eba7f04d","project":"/workspace/scratch/96f682dd0298/maritime-b/godot/","saving":false,"source":"5aa111e23bc50752e4edd08764562264191a5de7","user_data":"/home/agent/.local/share/godot/app_userdata/Cyber Sand Reference Sandbox","visible":true}

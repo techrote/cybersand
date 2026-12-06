@@ -1,0 +1,225 @@
+{
+  "compiler": "Authenticated hostedGCC13.3/ld2.42",
+  "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "godot_version": "4.7.stable.official.5b4e0cb0f",
+  "legacy_cp05_voyage_sha256": "cefb35d809926460c9e4c5a518e4160d842e13a96cd98e6cdc771174f585632e",
+  "native_artifact_id": 15981534438,
+  "native_sha256": "0421d0f2626dd5d3143d92121f7ec1b8f2a3c0e3532b77cdfe496bd2537bf213",
+  "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+  "rows": [
+    {
+      "committed_log": "test_pixelboats_pressure_checkpoint.log.gz",
+      "completion": {
+        "checks": 663,
+        "failures": 0
+      },
+      "compressed_sha256": "bc078a6ea4afeb705ae9a9312f34f4231ae9296090f9538d4beb3d603ad2f0f6",
+      "log_bytes": 276,
+      "log_sha256": "b8f8ecb39c644f489d9281dd82c6980a9223ec787b39c941f27f4d38f493849f",
+      "name": "test_pixelboats_pressure_checkpoint",
+      "natural_exit": 0,
+      "source_revision": "5aa111e23bc50752e4edd08764562264191a5de7"
+    },
+    {
+      "committed_log": "test_pixelboats_pressure_voyage.log.gz",
+      "completion": {
+        "checks": 202,
+        "completed": true,
+        "elapsed_usec": 66213656,
+        "failures": [],
+        "native_sha256": "0421d0f2626dd5d3143d92121f7ec1b8f2a3c0e3532b77cdfe496bd2537bf213",
+        "passed": true,
+        "profiles": [
+          {
+            "checks": 40.0,
+            "child": {
+              "checks": 60.0,
+              "child": {},
+              "child_mode": true,
+              "comparison": {
+                "conserved_continuation": true,
+                "continued_peak_load": 1518.55790850993,
+                "continued_target_distance": 34.278076171875,
+                "exact_host_masks": true,
+                "exact_internal_cells": true,
+                "exact_internal_quantity": true,
+                "exact_water_options": true,
+                "exact_world_bytes": true,
+                "exact_world_hash": true,
+                "restored_native_tick": 321.0,
+                "saved_native_tick": 321.0
+              },
+              "completed": true,
+              "creation_only": false,
+              "elapsed_usec": 9106589.0,
+              "failures": [],
+              "fresh_process": true,
+              "headless": true,
+              "native_sha256": "0421d0f2626dd5d3143d92121f7ec1b8f2a3c0e3532b77cdfe496bd2537bf213",
+              "passed": true,
+              "path": "/tmp/pixelboats-cp08-pinned-independent/test_pixelboats_pressure_voyage-data/pressure-voyage.cyboat",
+              "pid": 306.0,
+              "process_nonce": "91c597a2f513b84aefab9238411b997f",
+              "raw_phases": {
+                "canonical_json_sha256": "0e1f1ace42ab764f2ed6e97bbc34965309f79db15978febc4bd679135546dbe9",
+                "keys": 1,
+                "retained_in": "corresponding original compressed process log"
+              },
+              "solver": "pressure",
+              "source_revision": "5aa111e23bc50752e4edd08764562264191a5de7",
+              "suite": "pixelboats_pressure_voyage_profile"
+            },
+            "child_mode": false,
+            "comparison": {},
+            "completed": true,
+            "creation_only": false,
+            "elapsed_usec": 28947850.0,
+            "failures": [],
+            "fresh_process": true,
+            "headless": true,
+            "native_sha256": "0421d0f2626dd5d3143d92121f7ec1b8f2a3c0e3532b77cdfe496bd2537bf213",
+            "passed": true,
+            "path": "/tmp/pixelboats-cp08-pinned-independent/test_pixelboats_pressure_voyage-data/pressure-voyage.cyboat",
+            "pid": 117.0,
+            "process_nonce": "e909c2b35ea55c9dfa7b4091a3175526",
+            "raw_phases": {
+              "canonical_json_sha256": "571c5fcf658ce0dd7f593ed71ff4208e136c05d3755716b7abf1eabf18c45e5b",
+              "keys": 5,
+              "retained_in": "corresponding original compressed process log"
+            },
+            "solver": "pressure",
+            "source_revision": "5aa111e23bc50752e4edd08764562264191a5de7",
+            "suite": "pixelboats_pressure_voyage_profile"
+          },
+          {
+            "checks": 40.0,
+            "child": {
+              "checks": 60.0,
+              "child": {},
+              "child_mode": true,
+              "comparison": {
+                "conserved_continuation": true,
+                "continued_peak_load": 1663.05420464437,
+                "continued_target_distance": 35.2828559875488,
+                "exact_host_masks": true,
+                "exact_internal_cells": true,
+                "exact_internal_quantity": true,
+                "exact_water_options": true,
+                "exact_world_bytes": true,
+                "exact_world_hash": true,
+                "restored_native_tick": 321.0,
+                "saved_native_tick": 321.0
+              },
+              "completed": true,
+              "creation_only": false,
+              "elapsed_usec": 9312729.0,
+              "failures": [],
+              "fresh_process": true,
+              "headless": true,
+              "native_sha256": "0421d0f2626dd5d3143d92121f7ec1b8f2a3c0e3532b77cdfe496bd2537bf213",
+              "passed": true,
+              "path": "/tmp/pixelboats-cp08-pinned-independent/test_pixelboats_pressure_voyage-data/pressure_bulk-voyage.cyboat",
+              "pid": 688.0,
+              "process_nonce": "7680e374958f1fb73434e170fc987900",
+              "raw_phases": {
+                "canonical_json_sha256": "5d1489948492cff11ccade156f39d3d2de5662aaa666dc1cd310e092c2823eff",
+                "keys": 1,
+                "retained_in": "corresponding original compressed process log"
+              },
+              "solver": "pressure_bulk",
+              "source_revision": "5aa111e23bc50752e4edd08764562264191a5de7",
+              "suite": "pixelboats_pressure_voyage_profile"
+            },
+            "child_mode": false,
+            "comparison": {},
+            "completed": true,
+            "creation_only": false,
+            "elapsed_usec": 31698668.0,
+            "failures": [],
+            "fresh_process": true,
+            "headless": true,
+            "native_sha256": "0421d0f2626dd5d3143d92121f7ec1b8f2a3c0e3532b77cdfe496bd2537bf213",
+            "passed": true,
+            "path": "/tmp/pixelboats-cp08-pinned-independent/test_pixelboats_pressure_voyage-data/pressure_bulk-voyage.cyboat",
+            "pid": 499.0,
+            "process_nonce": "e0b22d829b5e91d37545fe9e948ae9a9",
+            "raw_phases": {
+              "canonical_json_sha256": "d52dcd9f177174e15fde08dfe716a158c721028304b3b6a1b46841e2546894b4",
+              "keys": 5,
+              "retained_in": "corresponding original compressed process log"
+            },
+            "solver": "pressure_bulk",
+            "source_revision": "5aa111e23bc50752e4edd08764562264191a5de7",
+            "suite": "pixelboats_pressure_voyage_profile"
+          }
+        ],
+        "source_revision": "5aa111e23bc50752e4edd08764562264191a5de7",
+        "suite": "pixelboats_pressure_voyage"
+      },
+      "compressed_sha256": "f897db0e0848c40c3426b5c8ba96d300361d94528cca3bf95fb63eb493db2107",
+      "log_bytes": 81935,
+      "log_sha256": "ce7f87ca7cd9cf6bc6e37287432f66c654aad152098f659c8bafca6a61423e55",
+      "name": "test_pixelboats_pressure_voyage",
+      "natural_exit": 0,
+      "source_revision": "5aa111e23bc50752e4edd08764562264191a5de7"
+    },
+    {
+      "committed_log": "test_pixelboats_voyage_migration.log.gz",
+      "completion": {
+        "checks": 58,
+        "compartments_equal": true,
+        "continued": true,
+        "elapsed_usec": 5316638,
+        "external_bytes_equal": true,
+        "failures": [],
+        "legacy_file_sha256": "cefb35d809926460c9e4c5a518e4160d842e13a96cd98e6cdc771174f585632e",
+        "legacy_source": "/tmp/pixelboats-cp05-voyages/linux-wet-voyage.cyboat",
+        "native_sha256": "0421d0f2626dd5d3143d92121f7ec1b8f2a3c0e3532b77cdfe496bd2537bf213",
+        "passed": true,
+        "pid": 880,
+        "platform": "Linux",
+        "process_nonce": "6a096bfd592ac3db0b21d805d4a05175",
+        "source_revision": "5aa111e23bc50752e4edd08764562264191a5de7",
+        "suite": "pixelboats_voyage_migration"
+      },
+      "compressed_sha256": "07afcbce7479625c88baf28a9e6f5f226a0402c3948e0fb3c17c79ae2630d913",
+      "log_bytes": 1300,
+      "log_sha256": "8fe702cd74c7983968b5db91e2233ec9230db1cc78b5796c4af215868b72e293",
+      "name": "test_pixelboats_voyage_migration",
+      "natural_exit": 0,
+      "source_revision": "5aa111e23bc50752e4edd08764562264191a5de7"
+    }
+  ],
+  "run": 47635054449,
+  "schema": "pixelboats-cp08-pinned-independent-v1",
+  "scope": "Independent Linux execution of the actual authenticated hosted binary with exact5aa scripts, after archive, native, source/build input and ABI authentication. All663/202/58populations retained. This does not qualify the pending Windows/portable jobs or repair CP08graphical observation scheduling.",
+  "source_commit": "5aa111e23bc50752e4edd08764562264191a5de7",
+  "source_tree": "ea606d357f60253d08230564f231bf7891f0aba6",
+  "voyage_files": [
+    {
+      "bytes": 9657748,
+      "path": "test_pixelboats_pressure_voyage-data/pressure-voyage.cyboat",
+      "sha256": "873b6709d9f2f755c6e8c180c022c9f53443f7b084fc2f2e366c431cf1fb24d1"
+    },
+    {
+      "bytes": 9657744,
+      "path": "test_pixelboats_pressure_voyage-data/pressure-voyage.cyboat.reopened.cyboat",
+      "sha256": "e1172fd6ed6cc0776c6cedfee1dd4e03aafd7d5dd87fe5ec4c9070190d8c8d78"
+    },
+    {
+      "bytes": 10249664,
+      "path": "test_pixelboats_pressure_voyage-data/pressure_bulk-voyage.cyboat",
+      "sha256": "c1836593264f89fb86f4dde9adcae94e054c5bbad16b7471ec95ba1e9881e70f"
+    },
+    {
+      "bytes": 10249660,
+      "path": "test_pixelboats_pressure_voyage-data/pressure_bulk-voyage.cyboat.reopened.cyboat",
+      "sha256": "6b4a44d856eae20dbcaa2940bf3daff346e9713da34744a3089f3883b84b9beb"
+    },
+    {
+      "bytes": 10073600,
+      "path": "test_pixelboats_voyage_migration-data/migrated-cp05-v2.cyboat",
+      "sha256": "70dd3697ea6f867e91e8720580633d92da0bfac97fff6a67dc7d90d450340c80"
+    }
+  ]
+}

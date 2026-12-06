@@ -61,7 +61,7 @@ bool World::replay_pressure_gas_region(std::int64_t x, std::int64_t y,
         const auto mx = coord.x * config_.chunk_size + static_cast<std::int64_t>(member.cell_index % size);
         const auto my = coord.y * config_.chunk_size + static_cast<std::int64_t>(member.cell_index / size);
         if (chunk->cells[member.cell_index].material_value() != Material::Empty ||
-            chunk->pressure->cells[member.cell_index].gas != label || transient_obstacle_at(mx, my) != 0U ||
+            chunk->pressure->cells[member.cell_index].gas != label || obstacle_at(mx, my) != 0U ||
             (chunk->pressure->visit[member.cell_index] & 0xFFFF0000U) == stamp)
             return stale();
         contains_seed = contains_seed || (coord == at.chunk && member.cell_index == at.index);

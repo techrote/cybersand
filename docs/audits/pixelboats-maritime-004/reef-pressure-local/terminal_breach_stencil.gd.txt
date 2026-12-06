@@ -1,0 +1,36 @@
+extends "res://tests/test_pixelboats_reef_recovery.gd"
+
+func run() -> void:
+	if not await make_host(): quit(1);return
+	if not ui.pixelboats.load_scene("reef_passage",{},Vector2i(1024,512),&"pixelboat_survey"): quit(2);return
+	if not await until(installed,"authored Reef installed"): quit(3);return
+	var session: Node2D=host.physical_actor_session
+	casualty=session._rigs[session.slot_for_instance(2)]
+	for body: RigidBody2D in session.bodies(): actor_rids.append(body.get_rid())
+	conserved_quantity=quantity(host.latest_snapshot)
+	recovery={"phases":[]}
+	ui.toggle_pause()
+	await phase("terminal native-owner breach inspection",1200)
+	ui.toggle_pause()
+	host.set_physics_process(false)
+	host.simulation_worker.stop_worker()
+	var world: Object=host.simulation_worker._world
+	var packet: Dictionary=world.workbench_coupling_results()
+	var row: Dictionary={}
+	var owner_id: int=session.bridge._members[session.bridge.actor_body_index(session.slot_for_instance(2))].instance_id
+	for entry: Dictionary in packet.get("rows",[]):
+		if int(entry.get("instance_id",0))==owner_id and entry.has("flooding"): row=entry
+	var sample: Dictionary=session.bridge.sampled_pose(2,int(row.get("sample",-1)))
+	var actual: Transform2D=PhysicsServer2D.body_get_state(casualty._parts[0].get_rid(),PhysicsServer2D.BODY_STATE_TRANSFORM)
+	var pose: Transform2D=sample.get("pose",actual)
+	var flood: Dictionary=casualty.pixelboat_state().flood_settings
+	var aperture: Vector2=pose*Vector2(flood.breach_b_x,flood.breach_b_y)
+	var stencil: Array=[]
+	for y: int in range(floori(aperture.y)-20,floori(aperture.y)+3):
+		for x: int in range(floori(aperture.x)-2,floori(aperture.x)+3):
+			var cell: Dictionary=world.inspect_wave_flow_cell(Vector2i(x,y))
+			stencil.append({"x":x,"y":y,"mask":world.rigid_body_id_at(x,y),"cell":cell})
+	print("REEF_BREACH_STENCIL ",JSON.stringify(Catalog._json_value({"joined_owner":true,"native_tick":world.get_tick_index(),"physical_tick":physics_tick(),"source":source_revision,"native":native_sha256,"packet_sample_tick":packet.get("sample_tick",-1),"owner_id":owner_id,"sample_pose_found":not sample.is_empty(),"row":row,"sampled":sample,"actual":actual,"aperture":aperture,"stencil":stencil})))
+	await release_host()
+	print("REEF_BREACH_STENCIL: completed terminal inspection")
+	quit(0)

@@ -1,0 +1,175 @@
+{
+  "all_input_bytes_match_exact_git_tree": true,
+  "archive_receipts": [
+    {
+      "bytes": 2366801,
+      "id": 15981534438,
+      "path": "15981534438.zip",
+      "sha256": "6116e2c4245a8aef350cd64937b6657a09927a840af4ae6fe924cedeca55f996"
+    },
+    {
+      "bytes": 2703702,
+      "id": 15982291043,
+      "path": "15982291043.zip",
+      "sha256": "d0cc2d58c89c33f0fe070ffc282081c1af239b9eea49f04b9b21496466a2f22a"
+    },
+    {
+      "bytes": 2391691,
+      "id": 15981902350,
+      "path": "15981902350.zip",
+      "sha256": "ad4025d5b8d3b052904f1c804397fa7033924ce53385b5bd6b0952eb8696d752"
+    }
+  ],
+  "audited_utc": "2026-12-06T10:10:01.643972Z",
+  "build_inputs": 1890,
+  "github_commit_independently_fetched": true,
+  "job": 146036154227,
+  "limitations": [
+    "Build provenance is authenticated, not target-platform gameplay or portable qualification.",
+    "CP08 still has an inherited graphical exact-modulo observation defect identified independently from CP07Windows; a separate successor fixture is being qualified without changing this source.",
+    "CP07Reef and WindowsArchipelago deadline failures remain adverse evidence; CP08expeditions use unchanged populations and thresholds.",
+    "The strongest fully qualified portable fallback remains independently authenticated CP05 until a complete successor qualifies."
+  ],
+  "linux_abi": {
+    "bundle_floor": "2.34",
+    "hypot_imported": false,
+    "observed_extension_glibc_max": "2.33",
+    "original_log": "Linux runtime floor passed: GLIBC_2.34 bundle (CyberSand GLIBC_2.33, GLIBCXX_3.4.30, CXXABI_1.3.9; Rapier2D GLIBC_2.34)",
+    "unchanged_floor_passed": true
+  },
+  "linux_windows_input_manifests_identical": true,
+  "original_build_logs": [
+    {
+      "bytes": 59960,
+      "path": "15981902350/evidence/build-linux-godot-cpp.log",
+      "sha256": "be1750259afedb80b6d0423603b4663d449d2fcba0cb66c5158bbc93b2abccae"
+    },
+    {
+      "bytes": 22456,
+      "path": "15981902350/evidence/build-linux-native.log",
+      "sha256": "84c2e973e216e5f26653a2ed4d0c319166dd2704b526732039ec5ce4a8fc75e0"
+    },
+    {
+      "bytes": 59964,
+      "path": "15981902350/evidence/build-windows-godot-cpp.log",
+      "sha256": "448ef3f7b3633becc58dc0c08a6acb56d9d5bf7b705ab4e03201eb309890a0ac"
+    },
+    {
+      "bytes": 1953,
+      "path": "15981902350/evidence/build-windows-native.log",
+      "sha256": "fc724f381858568e06309f09795d481def1612d7b81b2640378fa27d3cad66d3"
+    },
+    {
+      "bytes": 74584,
+      "path": "15981902350/evidence/early-import.log",
+      "sha256": "0a2b560d41e32410222463172c8ec3180b94639bf4b2a127a737602c9bd61c7e"
+    },
+    {
+      "bytes": 14144,
+      "path": "15981902350/evidence/early-parse.log",
+      "sha256": "8da5aab6140745145b346619452c7eef8a8c18d19e3dd42c9295e6ef7d38c007"
+    },
+    {
+      "bytes": 353,
+      "path": "15981902350/evidence/evaluator-contract.log",
+      "sha256": "e6b41adc2fc59c4b713c6f887e55c4f9665e6f840c0071479c0fb847feaf3aea"
+    },
+    {
+      "bytes": 122,
+      "path": "15981902350/evidence/godot-cpp-fetch.log",
+      "sha256": "ffeb049084b225c9efc2479e4d9ecddb9a26afee6042a6bcb9b298143b28a0b2"
+    },
+    {
+      "bytes": 397,
+      "path": "15981902350/evidence/godot-download.log",
+      "sha256": "4d7af420d1a8e49be67092f2724d18570d1b3ac0a512119e42d4de737e42248e"
+    },
+    {
+      "bytes": 120,
+      "path": "15981902350/evidence/linux-abi-floor.log",
+      "sha256": "4ffe4701650ea55c729c88d89ed92ef01dfb620c95d2c70bec295b457c2d2d3e"
+    },
+    {
+      "bytes": 530,
+      "path": "15981902350/evidence/linux-toolchain.txt",
+      "sha256": "9287ae420e009122544b9d080d930e28be1c69e4af079524fa616c3340548363"
+    },
+    {
+      "bytes": 397,
+      "path": "15981902350/evidence/llvm-download.log",
+      "sha256": "d2c172474c9b2264d0253f73cb61a006189a0063bc4e173660995ca00e5ccae4"
+    },
+    {
+      "bytes": 280,
+      "path": "15981902350/evidence/provider.json",
+      "sha256": "4e64d073155dc5a1655bf13eb2060b8f9930ba169e749c6ec486ba2248b1618f"
+    },
+    {
+      "bytes": 359,
+      "path": "15981902350/evidence/scons.log",
+      "sha256": "c681e2c2a755c98e54294721da6b2af9b9c217e22c7146d9fa5c3cc28e172803"
+    },
+    {
+      "bytes": 41,
+      "path": "15981902350/evidence/source-commit.txt",
+      "sha256": "9b599055c25a61ce2ef52d891da48d032973fa150f3c2cb0eef622e3238fef62"
+    },
+    {
+      "bytes": 41,
+      "path": "15981902350/evidence/source-tree.txt",
+      "sha256": "b2b8505583f8d2635969d69534cd037ff522c7b052bb749e1c56a59e43bab3c7"
+    },
+    {
+      "bytes": 295,
+      "path": "15981902350/evidence/windows-toolchain.txt",
+      "sha256": "5e3329b7077d5d2e86b9c5fbd00b85dc8c189d927b997c57451eb91614ebb13f"
+    }
+  ],
+  "run": 47635054449,
+  "run_url": "https://github.com/techrote/cybersand/actions/runs/47635054449",
+  "runtimes": [
+    {
+      "build_inputs": 1890,
+      "manifest": {
+        "bytes": 243214,
+        "path": "15981534438/actor-candidate.json",
+        "sha256": "49f00efd135b92c104a9eb62ddb303a4847c6689da90d27b72f731ff59e95c30"
+      },
+      "native": {
+        "bytes": 5969568,
+        "path": "15981534438/libcybersand_native.linux.x86_64.so",
+        "sha256": "0421d0f2626dd5d3143d92121f7ec1b8f2a3c0e3532b77cdfe496bd2537bf213"
+      },
+      "platform": "linux",
+      "source_inputs": 125,
+      "toolchain": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\nGNU ld (GNU Binutils for Ubuntu) 2.42\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or (at your option) a later version.\nThis program has absolutely no warranty.\n"
+    },
+    {
+      "build_inputs": 1890,
+      "manifest": {
+        "bytes": 242976,
+        "path": "15982291043/actor-candidate.json",
+        "sha256": "4b13a6cfaf1a4329de8b5d7eaf99dea9c1b8b3da03b21a5554da6e82af692fc6"
+      },
+      "native": {
+        "bytes": 7184896,
+        "path": "15982291043/cybersand_native.windows.x86_64.dll",
+        "sha256": "0a81e0eab3a611857667768eab42f52598008cc87465783820252b40e7dbb410"
+      },
+      "platform": "windows",
+      "provenance": {
+        "bytes": 15600,
+        "path": "15982291043/candidate-provenance.json",
+        "sha256": "891bfccc999ed51632ae1a122eddf3de501c57b89d33b1f2de21aeb33c1e4d8a"
+      },
+      "source_inputs": 125,
+      "toolchain": "clang version 23.1.0 (https://github.com/llvm/llvm-project.git ea7d852a70e8bdfaf601d6626a760f9771b2c4b4)\nTarget: x86_64-w64-windows-gnu\nThread model: posix\nInstalledDir: /home/runner/work/_temp/llvm-mingw/bin\nConfiguration file: /home/runner/work/_temp/llvm-mingw/bin/x86_64-w64-windows-gnu.cfg\n"
+    }
+  ],
+  "schema": "pixelboats-cp08-independent-build-v1",
+  "source_commit": "5aa111e23bc50752e4edd08764562264191a5de7",
+  "source_inputs": 125,
+  "source_tree": "ea606d357f60253d08230564f231bf7891f0aba6",
+  "status": "pinned_linux_windows_builds_authenticated_execution_pending",
+  "unique_git_inputs": 2015
+}

@@ -33,6 +33,10 @@ def build(args) -> None:
     selector = args.output / "tools/pubpres_mainline/common.py"
     selector.parent.mkdir(parents=True,exist_ok=True)
     selector.write_bytes(subprocess.check_output(["git","show","HEAD:tools/pubpres_mainline/common.py"],cwd=ROOT))
+    # The shared sealer retains its generic appendix. This consumer supplies
+    # its own exact committed owner route before the complete payload is hashed.
+    (args.output / "OWNER-ACCEPTANCE.md").write_bytes(subprocess.check_output(
+        ["git","show","HEAD:docs/operations/pixelboats-physical-owner-acceptance.md"],cwd=ROOT))
     entries = (("Open Pixelboats.cmd","Boat",""),("Open Shared Workbench.cmd","Workbench",""),
                ("Open Workbench.cmd","Workbench",""),("Verify and Open Workbench.cmd","Workbench",""),
                ("Open Rocky Archipelago.cmd","Boat","archipelago"),
@@ -51,7 +55,7 @@ def build(args) -> None:
             encoding="utf-8",newline="\r\n")
     manifest_path = args.output / "candidate-manifest.json"
     manifest = json.loads(manifest_path.read_text())
-    manifest.update(purpose="PIXELBOATS-RENAISSANCE-001 Windows owner evaluation; Draft/HOLD",
+    manifest.update(purpose="PIXELBOATS-MARITIME-RENAISSANCE-004 Windows owner evaluation; Draft/HOLD",
                     qualification_report_sha256=sha(args.qualification),owner_accepted=False,
                     entry_points=[name for name,mode,expedition in entries])
     manifest["files_sha256"] = {p.relative_to(args.output).as_posix():sha(p)

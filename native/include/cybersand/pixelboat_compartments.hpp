@@ -17,6 +17,31 @@ inline constexpr std::size_t kCellCount = kCompartments * kCompartmentCells;
 
 struct MassProperties { double mass = 0, x = 0, y = 0, inertia = 0; };
 
+// The two watertight spaces are shared ballast/flood tanks. Target control
+// moves existing external Water into these exact reservoirs; it neither
+// changes their geometric capacity nor introduces a second Water inventory.
+inline std::array<std::uint64_t,kCompartments> ballast_targets(
+        double fill,double trim,std::uint16_t quantum) {
+    std::array<std::uint64_t,kCompartments> out{};
+    if (!quantum || !std::isfinite(fill) || !std::isfinite(trim) || fill<0 || fill>1 || trim< -1 || trim>1) return out;
+    const auto capacity=kCompartmentCells*static_cast<std::uint64_t>(quantum);
+    const auto total=static_cast<std::uint64_t>(std::llround(fill*2.*static_cast<double>(capacity)));
+    const auto half=static_cast<double>(total)*.5;
+    const auto room=std::min(half,static_cast<double>(capacity)-half);
+    out[0]=static_cast<std::uint64_t>(std::llround(half-trim*room));
+    out[1]=total-out[0];
+    return out;
+}
+
+// A bounded orifice law in the game's cell units. The 32-cell/s ceiling is
+// explicit numerical admission, not a calibrated discharge coefficient.
+// Positive head admits Water; negative head permits real exterior discharge.
+inline double breach_rate(double severity,double head) {
+    if (!std::isfinite(severity) || !std::isfinite(head) || severity<=0) return 0;
+    return std::copysign(32.*std::clamp(severity,0.,1.)*
+        std::sqrt(std::min(16.,std::abs(head))/16.),head);
+}
+
 struct Compartments {
     std::array<std::uint16_t,kCellCount> cells{};
 
@@ -43,6 +68,22 @@ struct Compartments {
         return compartment < kCompartments && valid(quantum)
             ? kCompartmentCells * static_cast<std::uint64_t>(quantum) - quantity(compartment) : 0;
     }
+    [[nodiscard]] double head_at(std::size_t compartment,double x,double y,
+            double gx,double gy,std::uint16_t quantum) const {
+        if (compartment>=kCompartments || !valid(quantum) || !std::isfinite(x) ||
+            !std::isfinite(y) || !std::isfinite(gx) || !std::isfinite(gy)) return 0;
+        double surface=INFINITY;
+        const auto first=compartment*kCompartmentCells;
+        const double cell_height=std::abs(gx)+std::abs(gy);
+        for (std::size_t i=first;i<first+kCompartmentCells;++i) {
+            if (!cells[i]) continue;
+            // The occupied fraction lies at the lower potential side of the
+            // unit cell. Relaxation owns redistribution; this getter is pure.
+            const double fraction=static_cast<double>(cells[i])/quantum;
+            surface=std::min(surface,gx*local_x(i)+gy*local_y(i)+(.5-fraction)*cell_height);
+        }
+        return std::isfinite(surface)?std::clamp(gx*x+gy*y-surface,0.,32.):0.;
+    }
     // Intake enters at the outer bottom corner. A successful caller must first
     // remove exactly the returned quantity from its external Water authority.
     std::uint32_t receive(std::size_t compartment,std::uint32_t amount,std::uint16_t quantum) {
@@ -68,6 +109,19 @@ struct Compartments {
         }
         return requested-amount;
     }
+    // One finite internal pump moves existing custody between the exact two
+    // reservoirs. Stage both sides; no World inventory or mass is introduced.
+    std::uint32_t transfer(std::size_t source,std::size_t target,
+            std::uint32_t limit,std::uint16_t quantum) {
+        if (source>=kCompartments || target>=kCompartments || source==target || !valid(quantum)) return 0;
+        const auto amount=static_cast<std::uint32_t>(std::min({static_cast<std::uint64_t>(limit),
+            quantity(source),room(target,quantum)}));
+        if (!amount) return 0;
+        auto staged=*this;
+        if (staged.drain(source,amount)!=amount || staged.receive(target,amount,quantum)!=amount) return 0;
+        cells=staged.cells;
+        return amount;
+    }
     // Actuated, distributed internal equalization manifold. Transfer at most
     // the caller's integer budget toward equal quantities; no external cell or
     // ingress/discharge ledger is touched. Stage both sides atomically. This
@@ -79,10 +133,7 @@ struct Compartments {
         const auto amount=static_cast<std::uint32_t>(std::min<std::uint64_t>(limit,difference/2U));
         if (!amount) return 0;
         const std::size_t source=aft>fore ? 0U : 1U;
-        auto staged=*this;
-        if (staged.drain(source,amount)!=amount || staged.receive(1U-source,amount,quantum)!=amount) return 0;
-        cells=staged.cells;
-        return amount;
+        return transfer(source,1U-source,amount,quantum);
     }
     void relax(double gx,double gy,std::uint16_t quantum,std::uint64_t tick) {
         if (!valid(quantum) || !std::isfinite(gx) || !std::isfinite(gy)) return;

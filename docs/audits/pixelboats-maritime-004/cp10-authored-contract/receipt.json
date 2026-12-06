@@ -1,0 +1,58 @@
+{
+  "source": "7e1514dea72e4d133c6e89d63627986c5f99e8ea",
+  "native_sha256": "f432cc378cb7b32abed80badf4eb9453ab5dd6ebf5f67aca7cc0551a27b26125",
+  "exit": 0,
+  "seconds": 113.96087572000033,
+  "sha256": "6e75a306d1c2dcfdcf5278c1184548efafdb372f1a3f3cb112b38a9d24c7e590",
+  "diagnostics": false,
+  "completion": {
+    "checks": 63,
+    "completed": true,
+    "elapsed_usec": 110394031,
+    "failures": [],
+    "headless": true,
+    "native_sha256": "f432cc378cb7b32abed80badf4eb9453ab5dd6ebf5f67aca7cc0551a27b26125",
+    "operations": [
+      {
+        "body_count": 12,
+        "native_tick": 1034,
+        "peak_load": 337.933262092012,
+        "physical_ticks": 1034,
+        "route": "cargo_route",
+        "target_after": [
+          302.877075195312,
+          301.890411376953
+        ],
+        "target_before": [
+          371.881225585938,
+          299.1552734375
+        ],
+        "target_water_mass": 0.0
+      },
+      {
+        "body_count": 11,
+        "native_tick": 1279,
+        "peak_load": 311.742259352853,
+        "physical_ticks": 1279,
+        "route": "archipelago",
+        "target_after": [
+          280.702880859375,
+          299.000396728516
+        ],
+        "target_before": [
+          361.190704345703,
+          299.603973388672
+        ],
+        "target_water_mass": 0.102745098039216
+      }
+    ],
+    "passed": true,
+    "platform": "Linux",
+    "source_revision": "7e1514dea72e4d133c6e89d63627986c5f99e8ea",
+    "suite": "pixelboats_maritime_workbench"
+  },
+  "raw_gzip": {
+    "path": "docs/audits/pixelboats-maritime-004/cp10-authored-contract/maritime-workbench.log.gz",
+    "sha256": "5807e934ff8cd61fee1a2bdcf2a5a8370b6dcb6fae9c05834a7feae1c85fd5f5"
+  }
+}

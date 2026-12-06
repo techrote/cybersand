@@ -1,0 +1,132 @@
+Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)
+Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org
+
+[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2[39m[0m
+ERROR: obstructed exact aperture retains all tank Water / mask
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _expect (res://tests/test_pixelboats_flooding.gd:18)
+       [1] aperture_witness (res://tests/test_pixelboats_breach_aperture.gd:33)
+       [2] _initialize (res://tests/test_pixelboats_breach_aperture.gd:56)
+ERROR: obstructed aperture does not exchange through adjacent air / mask
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _expect (res://tests/test_pixelboats_flooding.gd:18)
+       [1] aperture_witness (res://tests/test_pixelboats_breach_aperture.gd:34)
+       [2] _initialize (res://tests/test_pixelboats_breach_aperture.gd:56)
+ERROR: blocked passive ledger remains unchanged / mask
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _expect (res://tests/test_pixelboats_flooding.gd:18)
+       [1] aperture_witness (res://tests/test_pixelboats_breach_aperture.gd:35)
+       [2] _initialize (res://tests/test_pixelboats_breach_aperture.gd:56)
+ERROR: actual submerged Water aperture still admits conservative ingress
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _expect (res://tests/test_pixelboats_flooding.gd:18)
+       [1] aperture_witness (res://tests/test_pixelboats_breach_aperture.gd:45)
+       [2] _initialize (res://tests/test_pixelboats_breach_aperture.gd:56)
+ERROR: obstructed exact aperture retains all tank Water / solid
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _expect (res://tests/test_pixelboats_flooding.gd:18)
+       [1] aperture_witness (res://tests/test_pixelboats_breach_aperture.gd:33)
+       [2] _initialize (res://tests/test_pixelboats_breach_aperture.gd:56)
+ERROR: obstructed aperture does not exchange through adjacent air / solid
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _expect (res://tests/test_pixelboats_flooding.gd:18)
+       [1] aperture_witness (res://tests/test_pixelboats_breach_aperture.gd:34)
+       [2] _initialize (res://tests/test_pixelboats_breach_aperture.gd:56)
+ERROR: blocked passive ledger remains unchanged / solid
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _expect (res://tests/test_pixelboats_flooding.gd:18)
+       [1] aperture_witness (res://tests/test_pixelboats_breach_aperture.gd:35)
+       [2] _initialize (res://tests/test_pixelboats_breach_aperture.gd:56)
+ERROR: actual submerged Water aperture still admits conservative ingress
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _expect (res://tests/test_pixelboats_flooding.gd:18)
+       [1] aperture_witness (res://tests/test_pixelboats_breach_aperture.gd:45)
+       [2] _initialize (res://tests/test_pixelboats_breach_aperture.gd:56)
+ERROR: obstructed exact aperture retains all tank Water / outside
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _expect (res://tests/test_pixelboats_flooding.gd:18)
+       [1] aperture_witness (res://tests/test_pixelboats_breach_aperture.gd:33)
+       [2] _initialize (res://tests/test_pixelboats_breach_aperture.gd:56)
+ERROR: obstructed aperture does not exchange through adjacent air / outside
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _expect (res://tests/test_pixelboats_flooding.gd:18)
+       [1] aperture_witness (res://tests/test_pixelboats_breach_aperture.gd:34)
+       [2] _initialize (res://tests/test_pixelboats_breach_aperture.gd:56)
+ERROR: blocked passive ledger remains unchanged / outside
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _expect (res://tests/test_pixelboats_flooding.gd:18)
+       [1] aperture_witness (res://tests/test_pixelboats_breach_aperture.gd:35)
+       [2] _initialize (res://tests/test_pixelboats_breach_aperture.gd:56)
+ERROR: actual submerged Water aperture still admits conservative ingress
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _expect (res://tests/test_pixelboats_flooding.gd:18)
+       [1] aperture_witness (res://tests/test_pixelboats_breach_aperture.gd:45)
+       [2] _initialize (res://tests/test_pixelboats_breach_aperture.gd:56)
+ERROR: obstructed exact aperture retains all tank Water / mask
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _expect (res://tests/test_pixelboats_flooding.gd:18)
+       [1] aperture_witness (res://tests/test_pixelboats_breach_aperture.gd:33)
+       [2] _initialize (res://tests/test_pixelboats_breach_aperture.gd:56)
+ERROR: obstructed aperture does not exchange through adjacent air / mask
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _expect (res://tests/test_pixelboats_flooding.gd:18)
+       [1] aperture_witness (res://tests/test_pixelboats_breach_aperture.gd:34)
+       [2] _initialize (res://tests/test_pixelboats_breach_aperture.gd:56)
+ERROR: blocked passive ledger remains unchanged / mask
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _expect (res://tests/test_pixelboats_flooding.gd:18)
+       [1] aperture_witness (res://tests/test_pixelboats_breach_aperture.gd:35)
+       [2] _initialize (res://tests/test_pixelboats_breach_aperture.gd:56)
+ERROR: obstructed exact aperture retains all tank Water / solid
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _expect (res://tests/test_pixelboats_flooding.gd:18)
+       [1] aperture_witness (res://tests/test_pixelboats_breach_aperture.gd:33)
+       [2] _initialize (res://tests/test_pixelboats_breach_aperture.gd:56)
+ERROR: obstructed aperture does not exchange through adjacent air / solid
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _expect (res://tests/test_pixelboats_flooding.gd:18)
+       [1] aperture_witness (res://tests/test_pixelboats_breach_aperture.gd:34)
+       [2] _initialize (res://tests/test_pixelboats_breach_aperture.gd:56)
+ERROR: blocked passive ledger remains unchanged / solid
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _expect (res://tests/test_pixelboats_flooding.gd:18)
+       [1] aperture_witness (res://tests/test_pixelboats_breach_aperture.gd:35)
+       [2] _initialize (res://tests/test_pixelboats_breach_aperture.gd:56)
+ERROR: obstructed exact aperture retains all tank Water / outside
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _expect (res://tests/test_pixelboats_flooding.gd:18)
+       [1] aperture_witness (res://tests/test_pixelboats_breach_aperture.gd:33)
+       [2] _initialize (res://tests/test_pixelboats_breach_aperture.gd:56)
+ERROR: obstructed aperture does not exchange through adjacent air / outside
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _expect (res://tests/test_pixelboats_flooding.gd:18)
+       [1] aperture_witness (res://tests/test_pixelboats_breach_aperture.gd:34)
+       [2] _initialize (res://tests/test_pixelboats_breach_aperture.gd:56)
+ERROR: blocked passive ledger remains unchanged / outside
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _expect (res://tests/test_pixelboats_flooding.gd:18)
+       [1] aperture_witness (res://tests/test_pixelboats_breach_aperture.gd:35)
+       [2] _initialize (res://tests/test_pixelboats_breach_aperture.gd:56)
+PIXELBOATS_BREACH_APERTURE_RESULT {"checks":12034,"completed":true,"failures":21,"passed":false,"records":[{"air_quantity":15765,"blocked_ledger":{"ballast_discharge":0,"ballast_ingress":21420,"bilge_discharge":0,"breach_discharge":996,"breach_ingress":0,"emergency_discharge":0,"legacy_discharge":0,"legacy_ingress":0,"manifold_transfer":0,"trim_transfer":0,"valve_ingress":0,"version":1},"blocked_quantity":20424,"exact_water":true,"external":5102775,"obstruction":"mask","owned_before":21420,"solver":"wave_flow_v1","ticks":222,"total":5116830,"water_quantity":14055},{"air_quantity":15765,"blocked_ledger":{"ballast_discharge":0,"ballast_ingress":21420,"bilge_discharge":0,"breach_discharge":996,"breach_ingress":0,"emergency_discharge":0,"legacy_discharge":0,"legacy_ingress":0,"manifold_transfer":0,"trim_transfer":0,"valve_ingress":0,"version":1},"blocked_quantity":20424,"exact_water":true,"external":5102794,"obstruction":"solid","owned_before":21420,"solver":"wave_flow_v1","ticks":222,"total":5116830,"water_quantity":14036},{"air_quantity":15765,"blocked_ledger":{"ballast_discharge":0,"ballast_ingress":21420,"bilge_discharge":0,"breach_discharge":996,"breach_ingress":0,"emergency_discharge":0,"legacy_discharge":0,"legacy_ingress":0,"manifold_transfer":0,"trim_transfer":0,"valve_ingress":0,"version":1},"blocked_quantity":20424,"exact_water":true,"external":5102804,"obstruction":"outside","owned_before":21420,"solver":"wave_flow_v1","ticks":222,"total":5116830,"water_quantity":14026},{"air_quantity":15765,"blocked_ledger":{"ballast_discharge":0,"ballast_ingress":21420,"bilge_discharge":0,"breach_discharge":996,"breach_ingress":0,"emergency_discharge":0,"legacy_discharge":0,"legacy_ingress":0,"manifold_transfer":0,"trim_transfer":0,"valve_ingress":0,"version":1},"blocked_quantity":20424,"exact_water":true,"external":5099154,"obstruction":"mask","owned_before":21420,"solver":"pressure_flow_v1","ticks":222,"total":5116830,"water_quantity":17676},{"air_quantity":15765,"blocked_ledger":{"ballast_discharge":0,"ballast_ingress":21420,"bilge_discharge":0,"breach_discharge":996,"breach_ingress":0,"emergency_discharge":0,"legacy_discharge":0,"legacy_ingress":0,"manifold_transfer":0,"trim_transfer":0,"valve_ingress":0,"version":1},"blocked_quantity":20424,"exact_water":true,"external":5099154,"obstruction":"solid","owned_before":21420,"solver":"pressure_flow_v1","ticks":222,"total":5116830,"water_quantity":17676},{"air_quantity":15765,"blocked_ledger":{"ballast_discharge":0,"ballast_ingress":21420,"bilge_discharge":0,"breach_discharge":996,"breach_ingress":0,"emergency_discharge":0,"legacy_discharge":0,"legacy_ingress":0,"manifold_transfer":0,"trim_transfer":0,"valve_ingress":0,"version":1},"blocked_quantity":20424,"exact_water":true,"external":5099160,"obstruction":"outside","owned_before":21420,"solver":"pressure_flow_v1","ticks":222,"total":5116830,"water_quantity":17670}],"scope":"prescribed native Water owners; freely moving Reef recovery is qualified separately","source_revision":"eca95c91e-aperture-witness-local","suite":"pixelboats_breach_aperture"}
+PIXELBOATS_BREACH_APERTURE: 12034 checks, 21 failures

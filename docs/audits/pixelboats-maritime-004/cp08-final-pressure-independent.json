@@ -1,0 +1,145 @@
+{
+  "compiler": "GCC 14.2 development diagnostic; not the release pin",
+  "final_native_scope": "whole-hull-submerged bounded observed support; surface paths preserve the prior qualified sampler",
+  "fixture_inputs": {
+    "godot/tests/test_pixelboats_pressure_checkpoint.gd": "37f8e7c95223dd5376756a0247fea2c128b11b15a82b0b89fb9a6b23d62df3b5",
+    "godot/tests/test_pixelboats_pressure_voyage.gd": "fae21be9a55347a19a394ab90c24d1be16522062a5957bd643ab1fc1837654b7",
+    "godot/tests/test_pixelboats_voyage_migration.gd": "cab24083da5d27649955092a8ddf28778f8e3a4179cae1ed2aa467bfd4f9a8ad"
+  },
+  "historical_adverse_retained": "docs/audits/pixelboats-maritime-004/pressure-voyage-local.json",
+  "limitations": [
+    "Local Linux diagnostic build; hosted pinned Linux and Windows campaign still required.",
+    "No owner hardware performance or physical acceptance inferred.",
+    "Restoration compares exact saved native state and real physical continuation; does not promise future Rapier trajectory identity.",
+    "All source tests retain original Wave checkpoint and authenticated CP05 migration pathways."
+  ],
+  "native_bytes": 5875984,
+  "native_sha256": "3f475ef1d5f5e61a9774adb9247cc066da471919aae0b96e1f4725c0eba7f04d",
+  "pinned_godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "pinned_godot_version": "4.7.stable.official.5b4e0cb0f",
+  "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+  "schema": "pixelboats-cumulative-pressure-voyage-independent-v1",
+  "source_commit": "56bc3a1a234bf7b74db8aba0e2df3d9f824a1a29",
+  "source_tree": "16cec17cdb52464ba94e0bf743a571cf2bebf1ce",
+  "status": "local_diagnostic_pass",
+  "supersedes_local_checkpoint": "cp08-pressure-cumulative-independent.json",
+  "tests": [
+    {
+      "checks": 663,
+      "diagnostic_errors": 0,
+      "fixture": "test_pixelboats_pressure_checkpoint",
+      "log_bytes": 276,
+      "log_sha256": "b8f8ecb39c644f489d9281dd82c6980a9223ec787b39c941f27f4d38f493849f",
+      "natural_exit_code": 0
+    },
+    {
+      "checks": 202,
+      "completed": true,
+      "diagnostic_errors": 0,
+      "failures": [],
+      "fixture": "test_pixelboats_pressure_voyage",
+      "log_bytes": 81848,
+      "log_sha256": "726f3eec516422a346b2213c56e4395519adda471358f66ca0a6b539e0c03fc9",
+      "native_sha256": "3f475ef1d5f5e61a9774adb9247cc066da471919aae0b96e1f4725c0eba7f04d",
+      "natural_exit_code": 0,
+      "passed": true,
+      "profiles": [
+        {
+          "comparison": {
+            "conserved_continuation": true,
+            "continued_peak_load": 1518.55790850993,
+            "continued_target_distance": 34.278076171875,
+            "exact_host_masks": true,
+            "exact_internal_cells": true,
+            "exact_internal_quantity": true,
+            "exact_water_options": true,
+            "exact_world_bytes": true,
+            "exact_world_hash": true,
+            "restored_native_tick": 321.0,
+            "saved_native_tick": 321.0
+          },
+          "creator_checks": 40.0,
+          "creator_nonce": "962ed66d67ce2332253b298f871e041e",
+          "fresh_process": true,
+          "reopener_checks": 60.0,
+          "reopener_nonce": "0e18c3def30b55c393c61f9cae8a8b21",
+          "solver": "pressure"
+        },
+        {
+          "comparison": {
+            "conserved_continuation": true,
+            "continued_peak_load": 1663.05420464437,
+            "continued_target_distance": 35.2828559875488,
+            "exact_host_masks": true,
+            "exact_internal_cells": true,
+            "exact_internal_quantity": true,
+            "exact_water_options": true,
+            "exact_world_bytes": true,
+            "exact_world_hash": true,
+            "restored_native_tick": 321.0,
+            "saved_native_tick": 321.0
+          },
+          "creator_checks": 40.0,
+          "creator_nonce": "ec1e311c3cb28938c65625674e63f911",
+          "fresh_process": true,
+          "reopener_checks": 60.0,
+          "reopener_nonce": "e6c32f0ca17ffe481b9d448038e7bb03",
+          "solver": "pressure_bulk"
+        }
+      ],
+      "source_revision": "56bc3a1a234bf7b74db8aba0e2df3d9f824a1a29",
+      "suite": "pixelboats_pressure_voyage"
+    },
+    {
+      "diagnostic_errors": 0,
+      "fixture": "test_pixelboats_voyage_migration",
+      "log_bytes": 1276,
+      "log_sha256": "f712b4cfc84cf914563f51fc8b7e906e159837e9badee6bed0ea2eaf813b0eec",
+      "natural_exit_code": 0,
+      "receipt": {
+        "checks": 58,
+        "compartments_equal": true,
+        "continued": true,
+        "elapsed_usec": 6689547,
+        "external_bytes_equal": true,
+        "failures": [],
+        "legacy_file_sha256": "cefb35d809926460c9e4c5a518e4160d842e13a96cd98e6cdc771174f585632e",
+        "legacy_source": "/tmp/pixelboats-cp05-voyages/linux-wet-voyage.cyboat",
+        "native_sha256": "3f475ef1d5f5e61a9774adb9247cc066da471919aae0b96e1f4725c0eba7f04d",
+        "passed": true,
+        "pid": 7,
+        "platform": "Linux",
+        "process_nonce": "25b3e9c0295b3cfecb3f802c62f137d9",
+        "source_revision": "56bc3a1a234bf7b74db8aba0e2df3d9f824a1a29",
+        "suite": "pixelboats_voyage_migration"
+      }
+    }
+  ],
+  "voyages": [
+    {
+      "bytes": 9657748,
+      "path": "pressure_voyage/pressure-voyage.cyboat",
+      "sha256": "b7a5024e8831558ba5564c705330c2db07e03729e9c8c7116d61cee3b8bddefd"
+    },
+    {
+      "bytes": 9657744,
+      "path": "pressure_voyage/pressure-voyage.cyboat.reopened.cyboat",
+      "sha256": "039560ad0a6eca13e44d46b3b7c8eda3ff37cf8175190d5525b3193b3b805b02"
+    },
+    {
+      "bytes": 10249664,
+      "path": "pressure_voyage/pressure_bulk-voyage.cyboat",
+      "sha256": "074167b84ccb47316b1b139c0ef2cdd1c3e6d7e017eb2c5d6c05a0c2b5eee6c5"
+    },
+    {
+      "bytes": 10249660,
+      "path": "pressure_voyage/pressure_bulk-voyage.cyboat.reopened.cyboat",
+      "sha256": "c7a06f89f248f6c0776ffb98d60f06e58f5b3c3a8cd5fb1659582ef94b99671d"
+    },
+    {
+      "bytes": 10073600,
+      "path": "voyage_migration/migrated-cp05-v2.cyboat",
+      "sha256": "386d2e5c4355affec268bfe390c1b38fba9f24f4c50ce460b72519645392c43f"
+    }
+  ]
+}

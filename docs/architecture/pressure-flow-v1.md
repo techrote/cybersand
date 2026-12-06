@@ -30,6 +30,15 @@ Pressure caching/dormancy must be measured against pressure reference, including
 complete native tick preparation and fallback cost. Their measured ratios are
 source/workload specific, not an additional solver-family ranking.
 
+The experimental maritime [PF bulk B2 adapter](../systems/pixelboats-water-adapters.md)
+uses a distinct transport law with the same pressure preparation and quantity
+owner. Its explicit `pressure_bulk_transport` option is false by default; it
+has downward carrier state and hash8/CYPS8. Ordinary PF formats and trajectories
+retain the contracts below. B2 does not promise PF-exact trajectories. The
+separate [versioned maritime voyage contract](../systems/pixelboats-water-adapters.md#solver-specific-voyages)
+adds explicit host-mask custody to the raw native stream; other application
+owners do not inherit that admission.
+
 **Historical reference and variant admission checkpoints:**
 
 **Current on main** since [PR #245](https://github.com/techrote/cybersand/pull/245)

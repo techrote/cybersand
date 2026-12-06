@@ -1,0 +1,181 @@
+{
+  "artifact_id": 15984569188,
+  "authentic_cp05_voyage_sha256": "cefb35d809926460c9e4c5a518e4160d842e13a96cd98e6cdc771174f585632e",
+  "candidate_manifest_sha256": "62ef9d430a9349aefb485cf3449d0a9b8c45a5ee7133c8b4d70cc0090ecb7c9d",
+  "completed": true,
+  "development": false,
+  "driver_input_count": 8,
+  "four_independent_process_nonces": [
+    "e2615abff5c22b314181112ceea83cc8",
+    "3ea17e1a88401022e1f673f4b02ab709",
+    "b72318c5858b159f8d07c6cf973615d7",
+    "d2316376fbbf4af4709387429d808deb"
+  ],
+  "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "native_sha256": "fccac0acf2ad4e85dcf3d3d7180ec0915af57d4511d5540c8533b1f86501874f",
+  "natural_launcher_exit": 0,
+  "no_owner_platform_acceptance": true,
+  "pressure_profiles": [
+    "pressure",
+    "pressure_bulk"
+  ],
+  "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+  "raw_files": [
+    {
+      "bytes": 620912,
+      "gzip_sha256": "92fcf5248c53862ea9bf3128653791ed1ac09d625ce0d5ad554bfe9701557a9f",
+      "name": "qualification.json",
+      "sha256": "efe559b5b64bc554395db3b48734dbea0e5723b31bf910da3b92c1a13acb9f27"
+    },
+    {
+      "bytes": 4274,
+      "gzip_sha256": "0109032b94b94feab2f8b4f91ba72e724bdc2edf06796a3d58c47187aeff9994",
+      "name": "import.log",
+      "sha256": "078e3d0c37d076c13d5d3215e9bb4658a34c9670e0297354d2fae48842f91340"
+    },
+    {
+      "bytes": 12947,
+      "gzip_sha256": "a0201a52323c7e6cd7716c9d7108f2aea816585f63db2c5f8e812946c8dcf36d",
+      "name": "test_pixelboats_breach_aperture.log",
+      "sha256": "34013b21c08b3e461175535e861c98a8aaf70f99979066a621cc6f3908a055bd"
+    },
+    {
+      "bytes": 46614,
+      "gzip_sha256": "201410568d33cd80eede8b58761338646a035a15efe54906a819379af928dc81",
+      "name": "test_pixelboats_breach_head.log",
+      "sha256": "177c477fef26f982a2dd7900d6e428809db36b44f26dd245a105cdfb63bca4ef"
+    },
+    {
+      "bytes": 276,
+      "gzip_sha256": "bc078a6ea4afeb705ae9a9312f34f4231ae9296090f9538d4beb3d603ad2f0f6",
+      "name": "test_pixelboats_pressure_checkpoint.log",
+      "sha256": "b8f8ecb39c644f489d9281dd82c6980a9223ec787b39c941f27f4d38f493849f"
+    },
+    {
+      "bytes": 82051,
+      "gzip_sha256": "7799e8984f0b7c0cdbbefda9b020ffe92a2f6880a537af39db06f92df424bcdd",
+      "name": "test_pixelboats_pressure_voyage.log",
+      "sha256": "78b98dbc41305c459951485dc5ffb75dd3c0554de599876e599394f371a0cf3d"
+    },
+    {
+      "bytes": 1300,
+      "gzip_sha256": "66ec1353a44d0dd58412a2b09e155cbdb23ac35e47867ef2c655e32d45652ce5",
+      "name": "test_pixelboats_voyage_migration.log",
+      "sha256": "c444d141876c6f39f645d1bee023747051064f4426ab35e96ca9b6531938c339"
+    },
+    {
+      "bytes": 1390,
+      "gzip_sha256": "64ba0a0fe893afebf9474e09c0a9f5963c0be6b6c5ef2da8a7dd77492309c1e6",
+      "name": "pixelboats-c-cp10-hosted-pressure-launch.log",
+      "sha256": "5b72d53c47d3a66bc4fa2c094732cf1bffeb7a1fabcadd874f08f90d66783151"
+    },
+    {
+      "bytes": 149145,
+      "gzip_sha256": "83946cd05fec637dfdb46c4fe6ed636d3d2dd84f21df82b234e8f6cf0347b547",
+      "name": "pixelboats-c-cp10-hosted-pressure-second-launch.log",
+      "sha256": "396ed73f0549762a592438a6132ba64d614bbab10b9895d7757a0981faf22927"
+    }
+  ],
+  "results": [
+    {
+      "checks": null,
+      "log_sha256": "078e3d0c37d076c13d5d3215e9bb4658a34c9670e0297354d2fae48842f91340",
+      "name": "import",
+      "natural_completion": true,
+      "returncode": 0,
+      "seconds": 6.535,
+      "status": "passed",
+      "timeout_seconds": 1200.0
+    },
+    {
+      "checks": 663,
+      "log_sha256": "b8f8ecb39c644f489d9281dd82c6980a9223ec787b39c941f27f4d38f493849f",
+      "name": "test_pixelboats_pressure_checkpoint",
+      "natural_completion": true,
+      "returncode": 0,
+      "seconds": 20.092,
+      "status": "passed",
+      "timeout_seconds": 1200.0
+    },
+    {
+      "checks": 202,
+      "log_sha256": "78b98dbc41305c459951485dc5ffb75dd3c0554de599876e599394f371a0cf3d",
+      "name": "test_pixelboats_pressure_voyage",
+      "natural_completion": true,
+      "returncode": 0,
+      "seconds": 70.298,
+      "status": "passed",
+      "timeout_seconds": 1200.0
+    },
+    {
+      "checks": 58,
+      "log_sha256": "c444d141876c6f39f645d1bee023747051064f4426ab35e96ca9b6531938c339",
+      "name": "test_pixelboats_voyage_migration",
+      "natural_completion": true,
+      "returncode": 0,
+      "seconds": 10.064,
+      "status": "passed",
+      "timeout_seconds": 1200.0
+    },
+    {
+      "checks": 18057,
+      "log_sha256": "34013b21c08b3e461175535e861c98a8aaf70f99979066a621cc6f3908a055bd",
+      "name": "test_pixelboats_breach_aperture",
+      "natural_completion": true,
+      "returncode": 0,
+      "seconds": 12.066,
+      "status": "passed",
+      "timeout_seconds": 1200.0
+    },
+    {
+      "checks": 23054,
+      "log_sha256": "177c477fef26f982a2dd7900d6e428809db36b44f26dd245a105cdfb63bca4ef",
+      "name": "test_pixelboats_breach_head",
+      "natural_completion": true,
+      "returncode": 0,
+      "seconds": 16.352,
+      "status": "passed",
+      "timeout_seconds": 1200.0
+    }
+  ],
+  "retained_invocation_error": "The first launcher invocation supplied the manifest file where a candidate directory was required. It stopped before creating any engine population; its unmodified error log remains attached. The second invocation used the documented directory and completed naturally.",
+  "run": 47642228860,
+  "saved_pressure_voyage_artifacts": [
+    {
+      "bytes": 10249196,
+      "path": "/tmp/pixelboats-c-cp10-hosted-pressure/test_pixelboats_pressure_voyage-data/pressure_bulk-voyage.cyboat.reopened.cyboat",
+      "sha256": "9f93e9c208eb8ca69a4147d3d9cfce55d6b18d65cc8fa717233852ef92646e4a"
+    },
+    {
+      "bytes": 412,
+      "path": "/tmp/pixelboats-c-cp10-hosted-pressure/test_pixelboats_pressure_voyage-data/pressure_bulk-voyage.cyboat.witness",
+      "sha256": "aa4218072be239999aca30eeb509dd8e2c20bf45ff1cb059749d04d1554c7b9f"
+    },
+    {
+      "bytes": 10249200,
+      "path": "/tmp/pixelboats-c-cp10-hosted-pressure/test_pixelboats_pressure_voyage-data/pressure_bulk-voyage.cyboat",
+      "sha256": "94703abd671f2c49a54c4999eb84e1aae66130f354db931ad47156c00cf07be5"
+    },
+    {
+      "bytes": 9656948,
+      "path": "/tmp/pixelboats-c-cp10-hosted-pressure/test_pixelboats_pressure_voyage-data/pressure-voyage.cyboat.reopened.cyboat",
+      "sha256": "a09e41557283bfa323ccadfe5abb6df7553a6274d9e565ae99ecfa302a7de158"
+    },
+    {
+      "bytes": 412,
+      "path": "/tmp/pixelboats-c-cp10-hosted-pressure/test_pixelboats_pressure_voyage-data/pressure-voyage.cyboat.witness",
+      "sha256": "7cf92fa29dc44fa16e392d44718fb4880dd7dbdde2fdd964a229508ea92d923c"
+    },
+    {
+      "bytes": 9656952,
+      "path": "/tmp/pixelboats-c-cp10-hosted-pressure/test_pixelboats_pressure_voyage-data/pressure-voyage.cyboat",
+      "sha256": "91ef109046884c1516db7addbc861803c528d7a5d6a8e9489d0f002f898858d7"
+    }
+  ],
+  "schema": 1,
+  "scope": "Five selected actual-engine mechanical/persistence populations on the authenticated CP10 pinned Linux extension; not full campaign acceptance",
+  "source": "670855ce1442411cce0728fd4e4634bc682529c6",
+  "source_candidate_all_inputs_bound": true,
+  "strict_original_validators_replayed": true,
+  "tree": "41e364d9c8efafce715404f853b1b7b5b479ae95"
+}

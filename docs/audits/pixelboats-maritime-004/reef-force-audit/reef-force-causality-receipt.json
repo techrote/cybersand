@@ -1,0 +1,140 @@
+{
+  "kind": "Reef-force-causality-and-authoring-adverse",
+  "baseline": {
+    "source": "5aa111e23bc50752e4edd08764562264191a5de7",
+    "native_sha256": "3f475ef1d5f5e61a9774adb9247cc066da471919aae0b96e1f4725c0eba7f04d",
+    "checks": 3610,
+    "failures": [
+      "diagnostic observes each real completed Main transaction"
+    ],
+    "counts": {
+      "actors": 3,
+      "bodies": 11,
+      "joints": 16
+    },
+    "furthest_x": 1316.42163085938,
+    "physical_ticks": 3600,
+    "mean_count": 1199,
+    "means": {
+      "gear_resistance_x": -30.1633908830152,
+      "hull_resistance_x": -24.2309578478684,
+      "kick_x": 12.480420899252,
+      "momentum_rate_x": -0.265458114274325,
+      "native_x": -54.2704237605056,
+      "propulsion_x": 132.385132650965,
+      "residual_x": -90.8605877926093,
+      "velocity_x": 14.4945814639355,
+      "wetness": 0.634522232579438
+    },
+    "raw_json_sha256": "8a3f026b6996c65da436eb0e4d35bf578646a6c9b967c748f5640657a2e33df6",
+    "raw_log_sha256": "f056ca34a7b5821743c5f2f4140b78ab855967e90e5e7360cbca0bd9f79106bd",
+    "late_sample_frames": 41,
+    "late_frames_with_actual_contacts": 41,
+    "observation_limit": "One render frame skipped a completed transaction; original diagnostic failure retained. Contact causality is directly observed, but the late mean ledger is not claimed exact to every physical tick."
+  },
+  "loading_only_candidate": {
+    "source": "45f7b91278fd5c17d88c920fef58ca43be01e483",
+    "native_sha256": "3f475ef1d5f5e61a9774adb9247cc066da471919aae0b96e1f4725c0eba7f04d",
+    "checks": 14887,
+    "failures": [],
+    "counts": {
+      "actors": 3,
+      "bodies": 11,
+      "joints": 16
+    },
+    "furthest_x": 1200.099609375,
+    "physical_ticks": 3600,
+    "mean_count": 1201,
+    "means": {
+      "contact_count": 4.65195670274771,
+      "gear_resistance_x": -32.9831766892382,
+      "hull_resistance_x": -15.4994948979321,
+      "kick_x": 12.5773470431541,
+      "momentum_rate_x": -0.28833063714808,
+      "native_x": -48.4267779494032,
+      "propulsion_x": 103.971877234632,
+      "residual_x": -68.410777205333,
+      "velocity_x": 12.1769472165072,
+      "wetness": 0.49552351979741
+    },
+    "raw_json_sha256": "cec18464fe792767c1e92661d0cc0f505217d8d6f44a41b3e8cb9c3d625f2697",
+    "raw_log_sha256": "a795bb0322998aefa73e98fa044e4fb186cf5073bae45a684039a476587f6381",
+    "late_sample_frames": 41,
+    "late_frames_with_actual_contacts": 41,
+    "tree": "56c8c72cbf9216d026dc4bf08805d897369111df",
+    "water_checks": 5636,
+    "exact_total_water": 124925010,
+    "behavioral_selection": "REJECTED as a sufficient navigation correction: casualty remains in physical contact and progress is worse; no acceptance criterion relaxed",
+    "casualty_max_sampled_water_mass": 0.170039215686275,
+    "last_other_bodies": [
+      {
+        "actor": 1,
+        "contacts": 0,
+        "mass": 5.36329412460327,
+        "position": [
+          1211.77478027344,
+          609.107360839844
+        ]
+      },
+      {
+        "actor": 1,
+        "contacts": 3,
+        "mass": 0.5,
+        "position": [
+          1213.19226074219,
+          598.325073242188
+        ]
+      },
+      {
+        "actor": 1,
+        "contacts": 0,
+        "mass": 0.5,
+        "position": [
+          1201.88232421875,
+          604.318115234375
+        ]
+      },
+      {
+        "actor": 1,
+        "contacts": 0,
+        "mass": 0.75,
+        "position": [
+          1189.51525878906,
+          618.568969726562
+        ]
+      },
+      {
+        "actor": 1,
+        "contacts": 2,
+        "mass": 0.119999997317791,
+        "position": [
+          1230.51049804688,
+          596.841125488281
+        ]
+      },
+      {
+        "actor": 2,
+        "contacts": 2,
+        "mass": 2.59999990463257,
+        "position": [
+          926.987854003906,
+          628.999816894531
+        ]
+      }
+    ]
+  },
+  "capacity_calculation": {
+    "water_density": 0.02,
+    "skiff_full_hull_displacement": 6.732,
+    "skiff_full_gear_displacement": 1.2,
+    "skiff_dry_assembly": 4.07,
+    "one_compartment_max_water_mass": 1.68,
+    "stock_max_assembly_mass": 7.25,
+    "candidate_max_assembly_mass": 8.75,
+    "candidate_pumped_mass": 7.07,
+    "barrel_full_displacement": 2.24,
+    "stock_barrel_mass": 1.5,
+    "candidate_barrel_mass": 2.6
+  },
+  "unselected_native_issue": "A transient-obstructed exact breach cell currently becomes external_head0, but negative head can discharge through nearby unmasked cells. Root and B were notified; this audit contains no native fix."
+}

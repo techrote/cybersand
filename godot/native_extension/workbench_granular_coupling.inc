@@ -54,10 +54,17 @@ bool CyberNativeCellWorld::parse_workbench_sample(WorkbenchSample& next, const W
             if (row["hydromechanics"].get_type()!=Variant::DICTIONARY ||
                 row.get("hydromechanical_probe",Variant()).get_type()!=Variant::VECTOR2) return false;
             const Dictionary hydro=row["hydromechanics"];
-            if ((hydro.size()!=3 && (hydro.size()!=4 || !hydro.has("planing"))) ||
+            if (hydro.size()!=3+static_cast<int>(hydro.has("planing"))+static_cast<int>(hydro.has("model")) ||
                 !hydro.has("density") || !hydro.has("drag") || !hydro.has("slam")) return false;
+            unsigned model_version=1;
+            if (hydro.has("model")) {
+                if (hydro["model"].get_type()!=Variant::STRING) return false;
+                const String model=hydro["model"];
+                if (model=="maritime-v2") model_version=2;
+                else if (model!="wet-surface-v1") return false;
+            }
             next_owner.hydro={true,number(hydro,"density"),number(hydro,"drag"),number(hydro,"slam"),
-                hydro.has("planing")?number(hydro,"planing"):0.};
+                hydro.has("planing")?number(hydro,"planing"):0.,model_version};
             next_owner.hydro_probe=row["hydromechanical_probe"];
             if (row.has("hydromechanical_com_offset")) {
                 if (row["hydromechanical_com_offset"].get_type()!=Variant::VECTOR2) return false;
@@ -315,7 +322,9 @@ Dictionary CyberNativeCellWorld::workbench_body_result(std::size_t id) const {
     using cybersand::gcr::Vec;
     using cybersand::gcr::length;
     const double gain=contact_gain_/1000.;
+    const bool maritime_water=owner.hydro.enabled && owner.hydro.model_version==2;
     Vec legacy{}, correction{};
+    Vec excluded_water_overlap{}, excluded_water_contacts{};
     std::int64_t gx_sum=0, gy_sum=0, ax_sum=0, ay_sum=0, event_moment=0, arrival_moment=0;
     double legacy_moment=0, legacy_cost=0, area=0, radius=0;
     std::int64_t arrivals=0, missing=0, misaligned=0, contacts=0, displaced=0, unresolved=0;
@@ -328,8 +337,12 @@ Dictionary CyberNativeCellWorld::workbench_body_result(std::size_t id) const {
         const auto& obs=observations_[proxy];
         const auto gx=world_->transient_granular_impulse_x(proxy), gy=world_->transient_granular_impulse_y(proxy);
         const auto ax=world_->transient_arrival_impulse_x(proxy), ay=world_->transient_arrival_impulse_y(proxy);
-        const Vec contributing{obs.impulse.x+(static_cast<double>(world_->transient_contact_impulse_x(proxy))-gx)*gain,
-                               obs.impulse.y+(static_cast<double>(world_->transient_contact_impulse_y(proxy))-gy)*gain};
+        const auto wx=maritime_water ? world_->transient_water_contact_impulse_x(proxy) : 0;
+        const auto wy=maritime_water ? world_->transient_water_contact_impulse_y(proxy) : 0;
+        const Vec contributing{obs.impulse.x+(static_cast<double>(world_->transient_contact_impulse_x(proxy))-gx-wx)*gain,
+                               obs.impulse.y+(static_cast<double>(world_->transient_contact_impulse_y(proxy))-gy-wy)*gain};
+        excluded_water_overlap=excluded_water_overlap+Vec{obs.water_overlap_excluded.x,obs.water_overlap_excluded.y};
+        excluded_water_contacts=excluded_water_contacts+Vec{wx*gain,wy*gain};
         legacy=legacy+contributing;
         legacy_cost+=length(contributing);
         if (owner.count>1) legacy_moment+=cybersand::gcr::cross({b.center.x-body.com.x,b.center.y-body.com.y},contributing);
@@ -383,9 +396,11 @@ Dictionary CyberNativeCellWorld::workbench_body_result(std::size_t id) const {
     Vec impulse=legacy*legacy_scale+event+passive.impulse;
     if (single) {
         const auto proxy=static_cast<std::uint16_t>(owner.first);
+        const auto wx=maritime_water ? world_->transient_water_contact_impulse_x(proxy) : 0;
+        const auto wy=maritime_water ? world_->transient_water_contact_impulse_y(proxy) : 0;
         Vector2 legacy32=observations_[proxy].impulse+sampled_vec(
-            (static_cast<double>(world_->transient_contact_impulse_x(proxy))-gx_sum)*gain,
-            (static_cast<double>(world_->transient_contact_impulse_y(proxy))-gy_sum)*gain);
+            (static_cast<double>(world_->transient_contact_impulse_x(proxy))-gx_sum-wx)*gain,
+            (static_cast<double>(world_->transient_contact_impulse_y(proxy))-gy_sum-wy)*gain);
         if (legacy32.length()>impulse_cap_) legacy32=legacy32.normalized()*impulse_cap_;
         const auto combined=legacy32+sampled_vec(event.x,event.y)+sampled_vec(passive.impulse.x,passive.impulse.y);
         impulse={combined.x,combined.y};
@@ -419,6 +434,11 @@ Dictionary CyberNativeCellWorld::workbench_body_result(std::size_t id) const {
     row["passive_impulse"]=sampled_vec(passive.impulse.x,passive.impulse.y); row["passive_torque"]=passive.torque;
     row["passivity_rejected"]=passive.passive_rejected; row["nodes"]=passive.nodes;
     if (owner.hydro.enabled) row["hydromechanics"]=hydro;
+    if (maritime_water) {
+        row["water_force_policy"]="distributed-maritime-v2-plus-booked-parcel-momentum";
+        row["legacy_water_overlap_excluded"]=sampled_vec(excluded_water_overlap.x,excluded_water_overlap.y);
+        row["legacy_water_contacts_excluded"]=sampled_vec(excluded_water_contacts.x,excluded_water_contacts.y);
+    }
     if (owner.flood.enabled) row["flooding"]=pixelboat_flood_result(id);
     return row;
 }

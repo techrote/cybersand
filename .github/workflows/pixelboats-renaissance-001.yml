@@ -1,7 +1,7 @@
 name: PIXELBOATS-RENAISSANCE source-bound evaluation
 on:
   push:
-    branches: [integration/pixelboats-renaissance-001, renaissance/pixelboats-hydrodynamic-002]
+    branches: [integration/pixelboats-renaissance-001, renaissance/pixelboats-hydrodynamic-002, renaissance/pixelboats-maritime-004]
     paths:
       - '.github/workflows/pixelboats-renaissance-001.yml'
       - 'tools/pixelboats/renaissance-request.json'
@@ -24,7 +24,7 @@ env:
 jobs:
   runtimes:
     name: Build and attest identical native runtimes
-    if: github.ref == 'refs/heads/integration/pixelboats-renaissance-001' || github.ref == 'refs/heads/renaissance/pixelboats-hydrodynamic-002'
+    if: github.ref == 'refs/heads/integration/pixelboats-renaissance-001' || (github.ref == 'refs/heads/renaissance/pixelboats-hydrodynamic-002' || github.ref == 'refs/heads/renaissance/pixelboats-maritime-004')
     runs-on: ubuntu-24.04
     timeout-minutes: 110
     env:
@@ -174,6 +174,10 @@ jobs:
           chmod +x "$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64"
           echo "GODOT_BIN=$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64" >> "$GITHUB_ENV"
           bash tools/ci/prepare_linux_display.sh > evidence/display-setup.log 2>&1
+      - name: Authenticate historical CP05 migration voyage
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/pixelboats/fetch_cp05_voyage.py --github-env
       - name: Execute ordinary Workbench boating and representative regressions
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
@@ -197,7 +201,7 @@ jobs:
 
   native:
     name: Water, hydromechanics and ownership regressions
-    if: github.ref == 'refs/heads/integration/pixelboats-renaissance-001' || github.ref == 'refs/heads/renaissance/pixelboats-hydrodynamic-002'
+    if: github.ref == 'refs/heads/integration/pixelboats-renaissance-001' || (github.ref == 'refs/heads/renaissance/pixelboats-hydrodynamic-002' || github.ref == 'refs/heads/renaissance/pixelboats-maritime-004')
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
@@ -212,7 +216,8 @@ jobs:
           mkdir -p evidence
           make CXX=g++-13 build/tests > evidence/build-native.log 2>&1
           timeout 3600 build/tests > evidence/native.log 2>&1
-          make CXX=g++-13 wave-flow-test wave-spill-test wave-body-boundary-test workbench-canvas-test pixelboats-canvas-admission-test prepared-move-test wave-checkpoint-test > evidence/water-contracts.log 2>&1
+          make CXX=g++-13 wave-flow-test wave-spill-test wave-body-boundary-test workbench-canvas-test pixelboats-canvas-admission-test prepared-move-test wave-checkpoint-test marine-water-test > evidence/water-contracts.log 2>&1
+          make CXX=g++-13 marine-pressure-bulk-test > evidence/pressure-bulk.log 2>&1
           g++-13 -std=c++20 -O2 -Wall -Wextra -Werror -I native/include native/tests/test_pixelboat_compartments.cpp -o build/test_pixelboat_compartments
           build/test_pixelboat_compartments > evidence/pixelboat-compartments.log 2>&1
           g++-13 -std=c++20 -O2 -Wall -Wextra -Werror -I native/include native/tests/test_hydromechanics.cpp -o build/test_hydromechanics
@@ -221,7 +226,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          make CXX=g++-13 wave-flow-sanitize wave-body-boundary-sanitize prepared-move-sanitize wave-checkpoint-sanitize > evidence/water-sanitizers.log 2>&1
+          make CXX=g++-13 wave-flow-sanitize wave-body-boundary-sanitize prepared-move-sanitize wave-checkpoint-sanitize marine-water-sanitize > evidence/water-sanitizers.log 2>&1
+          make CXX=g++-13 marine-pressure-bulk-sanitize > evidence/pressure-bulk-sanitizers.log 2>&1
           g++-13 -std=c++20 -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -I native/include native/tests/test_hydromechanics.cpp -o build/test_hydromechanics_sanitized
           build/test_hydromechanics_sanitized > evidence/hydromechanics-sanitizers.log 2>&1
           g++-13 -std=c++20 -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -I native/include native/tests/test_pixelboat_compartments.cpp -o build/test_pixelboat_compartments_sanitized
@@ -280,6 +286,10 @@ jobs:
           $output = Join-Path $env:RUNNER_TEMP 'godot-win47'
           Expand-Archive -Path $zip -DestinationPath $output
           'GODOT_EXE=' + (Join-Path $output 'Godot_v4.7-stable_win64_console.exe') | Out-File -Append -FilePath $env:GITHUB_ENV
+      - name: Authenticate historical CP05 migration voyage
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/pixelboats/fetch_cp05_voyage.py --github-env
       - name: Execute Windows source-bound boating and regressions
         shell: pwsh
         run: |
@@ -368,6 +378,10 @@ jobs:
             & (Join-Path $env:PIXELBOATS_PACKAGE 'Open Pixelboats.cmd') -ExpectedManifestSha256 $pin -SmokeTest *> "evidence/owner-launch-$attempt.log"
             if ($LASTEXITCODE -ne 0 -or -not (Select-String -Path "evidence/owner-launch-$attempt.log" -SimpleMatch 'PIXELBOATS OWNER LAUNCH COMPLETE: Boat')) { throw "Actual owner launch $attempt failed" }
           }
+      - name: Authenticate historical CP05 migration voyage
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/pixelboats/fetch_cp05_voyage.py --github-env
       - name: Execute extracted application, input, rendering and save/reopen
         shell: pwsh
         run: |
@@ -413,7 +427,7 @@ jobs:
   expeditions_linux:
     name: Continuous Linux expedition (${{ matrix.route }})
     needs: runtimes
-    if: ${{ !cancelled() && github.ref == 'refs/heads/renaissance/pixelboats-hydrodynamic-002' && needs.runtimes.outputs.linux_candidate_ready == 'success' }}
+    if: ${{ !cancelled() && (github.ref == 'refs/heads/renaissance/pixelboats-hydrodynamic-002' || github.ref == 'refs/heads/renaissance/pixelboats-maritime-004') && needs.runtimes.outputs.linux_candidate_ready == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 70
     strategy:
@@ -467,7 +481,7 @@ jobs:
   expeditions_windows:
     name: Continuous Windows expedition (${{ matrix.route }})
     needs: runtimes
-    if: ${{ !cancelled() && github.ref == 'refs/heads/renaissance/pixelboats-hydrodynamic-002' && needs.runtimes.outputs.windows_candidate_ready == 'success' }}
+    if: ${{ !cancelled() && (github.ref == 'refs/heads/renaissance/pixelboats-hydrodynamic-002' || github.ref == 'refs/heads/renaissance/pixelboats-maritime-004') && needs.runtimes.outputs.windows_candidate_ready == 'success' }}
     runs-on: windows-2022
     timeout-minutes: 70
     strategy:
@@ -532,7 +546,7 @@ jobs:
   expedition_entries:
     name: Independently extracted expedition entry (${{ matrix.route }})
     needs: [runtimes, windows]
-    if: ${{ !cancelled() && github.ref == 'refs/heads/renaissance/pixelboats-hydrodynamic-002' && needs.windows.result == 'success' }}
+    if: ${{ !cancelled() && (github.ref == 'refs/heads/renaissance/pixelboats-hydrodynamic-002' || github.ref == 'refs/heads/renaissance/pixelboats-maritime-004') && needs.windows.result == 'success' }}
     runs-on: windows-2022
     timeout-minutes: 40
     strategy:

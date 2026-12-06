@@ -2,6 +2,7 @@
 
 #include "cybersand/material_rules.hpp"
 #include "cybersand/default_demo_recipe.hpp"
+#include "cybersand/marine_water.hpp"
 
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/classes/project_settings.hpp>
@@ -862,6 +863,9 @@ void CyberNativeCellWorld::reconcile_overlap(std::int32_t cell_index,
     const auto y = cell_index / extent_.x;
     const auto material = world_->stored_material(x, y);
     auto& observation = observations_[body_id];
+    const bool maritime_water = workbench_ && material == cybersand::Material::Water &&
+        workbench_->sample.owners[workbench_->sample.owner_of[body_id]].hydro.enabled &&
+        workbench_->sample.owners[workbench_->sample.owner_of[body_id]].hydro.model_version == 2;
     ++observation.contacts;
 
     double penetration = 0.5;
@@ -892,12 +896,13 @@ void CyberNativeCellWorld::reconcile_overlap(std::int32_t cell_index,
     // Measured before the cell can leave as a parcel.
     const auto push = water_push_scale(material, x, y);
     if (material == cybersand::Material::Water && try_water_spray(body, body_id, x, y, outward, target)) {
-        // WCX/BW-001: the displaced Water left as a parcel. The body receives the
-        // same displacement reaction as an ordinary relocation.
+        // Actual launch recoil is booked inside try_water_spray. This extra
+        // fixed cell-count reaction belongs to the legacy approximation.
         ++observation.displaced;
         const auto impulse = -outward * displacement_gain_ * density_scale(material) * push;
         if (body_diagnostics_) (*body_diagnostics_)[body_id].displacement += impulse;
-        record_impulse(body_id, impulse);
+        if (maritime_water) observation.water_overlap_excluded += impulse;
+        else record_impulse(body_id, impulse);
         ++revision_;
         return;
     }
@@ -906,15 +911,19 @@ void CyberNativeCellWorld::reconcile_overlap(std::int32_t cell_index,
         ++observation.unresolved;
         const auto impulse = -outward * displacement_gain_ * push;
         if (body_diagnostics_) (*body_diagnostics_)[body_id].displacement += impulse;
-        if (!workbench_ || !cybersand::MaterialRules::supports_granular_load(material))
-            record_impulse(body_id, impulse);
+        if (!workbench_ || !cybersand::MaterialRules::supports_granular_load(material)) {
+            if (maritime_water) observation.water_overlap_excluded += impulse;
+            else record_impulse(body_id, impulse);
+        }
         return;
     }
     ++observation.displaced;
     const auto impulse = -outward * displacement_gain_ * density_scale(material) * push;
     if (body_diagnostics_) (*body_diagnostics_)[body_id].displacement += impulse;
-    if (!workbench_ || !cybersand::MaterialRules::supports_granular_load(material))
-        record_impulse(body_id, impulse);
+    if (!workbench_ || !cybersand::MaterialRules::supports_granular_load(material)) {
+        if (maritime_water) observation.water_overlap_excluded += impulse;
+        else record_impulse(body_id, impulse);
+    }
     ++revision_;
 }
 
@@ -2052,6 +2061,9 @@ bool CyberNativeCellWorld::diagnostic_reset(const Dictionary& options) {
         if (wave_substeps < 1 || wave_substeps > cybersand::WaveFlowParameters::kMaximumSubsteps)
             throw std::invalid_argument("wave_substeps outside 1..8");
         config.wave_flow.enabled = options.get("wave_flow", false);
+        if (options.has("pressure_bulk_transport") && options["pressure_bulk_transport"].get_type()!=Variant::BOOL)
+            throw std::invalid_argument("pressure_bulk_transport must be boolean");
+        config.pressure_bulk_transport=options.get("pressure_bulk_transport",false);
         config.wave_flow.substeps = static_cast<std::uint8_t>(wave_substeps);
         const auto wave_integer = [&options](const char* key, std::int32_t fallback) {
             if (!options.has(key)) return fallback;
@@ -2320,6 +2332,11 @@ Dictionary CyberNativeCellWorld::liquid_policy_receipt(
     result["admission"] = policy == cybersand::LiquidSolverPolicy{} ? "current_defaults_only"
                                                                     : "qualified_candidate";
     if (actual && actual->wave_flow_enabled()) result["admission"] = "experimental_wave_flow_v1";
+    if (actual && actual->config().pressure_bulk_transport) {
+        result["admission"]="experimental_pressure_bulk_b2_maritime_v1";
+        result["effective_water_solver"]="pressure_bulk_b2_maritime_v1";
+        result["pressure_bulk_transport"]=true;
+    }
     if (actual && actual->wave_flow_enabled()) {
         result["wave_flow_enabled"] = true;
         result["effective_water_solver"] = "wave_flow_v1";
@@ -2716,6 +2733,9 @@ Dictionary CyberNativeCellWorld::get_wave_flow_status() const try {
     const bool wave_spill = world_->wave_flow_enabled() && config.wave_flow.spill.enabled;
     construction["workbench_ballistic"] = world_->ballistic_water_enabled();
     construction["workbench_inertial_signed"] = world_->inertial_parameters().signed_vertical;
+    construction["workbench_pressure_bulk"] = config.pressure_bulk_transport;
+    construction["workbench_pressure_voyages"] = workbench_ && workbench_->pressure_voyages;
+    construction["workbench_pressure_large_repair"] = config.pressure_optimization.head_repair_cell_budget > (4U<<20U);
     construction["workbench_face_release"] = config.ballistic_water.face_release;
     construction["workbench_fine_cores"] = config.scheduling_core_size == 32;
     construction["workbench_face_budget"] = static_cast<std::int64_t>(config.ballistic_water.face_budget);
@@ -2838,8 +2858,11 @@ Dictionary CyberNativeCellWorld::get_wave_flow_status() const try {
     out["physical_save_supported"] = world_->physical_state_format_version()!=0U &&
         !config.settled_discovery_enabled;
     out["legacy_owner_save_supported"] = !world_->wave_flow_enabled();
-    out["pixelboats_checkpoint_supported"] = workbench_ != nullptr && world_->wave_flow_enabled() &&
-        world_->physical_state_format_version()==6U && !world_->has_failed();
+    out["pixelboats_checkpoint_supported"] = workbench_ != nullptr && !world_->has_failed() &&
+        ((world_->wave_flow_enabled() && world_->physical_state_format_version()==6U) ||
+         (workbench_->pressure_voyages && world_->pressure_flow_enabled() && !world_->wave_flow_enabled() &&
+          config.pressure_gas_compartment_capacity==1024 &&
+          (world_->physical_state_format_version()==4U || world_->physical_state_format_version()==8U)));
     out["extent"] = extent_;
     return out;
 } catch (const std::exception& error) {

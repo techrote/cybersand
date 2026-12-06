@@ -86,6 +86,9 @@ struct WorldConfig {
     // WAVE-MT-001 wave_flow_v1 (experimental): opt-in bulk strip-parallel Water
     // law. Disabled leaves every Current kernel, hash and format unchanged.
     WaveFlowConfig wave_flow{};
+    // Explicit maritime B2 law: conservative bulk transport driven by PF heads.
+    // Inertia, ballistic pour and approximate gas modes remain unadmitted.
+    bool pressure_bulk_transport = false;
 };
 
 struct WorkerPoolDiagnostics {
@@ -296,6 +299,16 @@ public:
     [[nodiscard]] bool set_cell_state(std::int64_t x, std::int64_t y, Material material,
                                       std::uint16_t state_a_value,
                                       std::uint8_t state_b_value);
+    // Exclusive serialized owner, between ticks: finite World/reservoir Water
+    // exchange. Only the returned quantity changes custody. Refuses foreign,
+    // masked, nonresident and out-of-region cells. PF overfill is included in
+    // withdrawal; discharge fills visible capacity without creating overfill.
+    // pressure_flow is incoming horizontal velocity in PF's 1/1024 cell/tick
+    // units. Other solvers retain their existing external-write momentum law.
+    [[nodiscard]] std::uint32_t withdraw_water_quantity(std::int64_t x, std::int64_t y,
+                                                        std::uint32_t budget);
+    [[nodiscard]] std::uint32_t deposit_water_quantity(std::int64_t x, std::int64_t y,
+        std::uint32_t budget, std::int16_t pressure_flow = 0);
     void set_temperature(std::int64_t x, std::int64_t y, std::int16_t temperature);
     void paint_disc(std::int64_t centre_x, std::int64_t centre_y, std::int32_t radius, Material material);
     void reserve_region(RectI64 region);
@@ -324,6 +337,18 @@ public:
     // Full reservation is a construction-time option for a bounded authored
     // workspace. A sweeping mask can touch each cell of its domain at most once.
     void configure_transient_obstacles(RectI64 region, bool reserve_full_occupancy = false);
+    // Value-only adjunct for versioned host-owned PF voyages. CYPS4/CYPS8
+    // deliberately do not encode host masks. Capture is between completed
+    // ticks; restore is restricted to an unexposed PF World with no mask domain.
+    // Restoration installs exact custody without waking cells or invalidating
+    // the restored pressure/gas state. Ordinary moving masks use set/clear.
+    struct TransientObstacleCheckpoint {
+        RectI64 region{};
+        bool granular_wrenches = false;
+        std::vector<std::pair<std::uint64_t,std::uint16_t>> occupied;
+    };
+    [[nodiscard]] TransientObstacleCheckpoint capture_transient_obstacles_checkpoint() const;
+    void restore_transient_obstacles_checkpoint(const TransientObstacleCheckpoint& saved);
     [[nodiscard]] std::size_t transient_occupancy_capacity() const noexcept;
     void clear_transient_obstacles();
     [[nodiscard]] bool set_transient_obstacle(std::int64_t x, std::int64_t y,
@@ -340,6 +365,11 @@ public:
     [[nodiscard]] std::uint64_t transient_contact_count(std::uint16_t body_id) const noexcept;
     [[nodiscard]] std::int64_t transient_contact_impulse_x(std::uint16_t body_id) const noexcept;
     [[nodiscard]] std::int64_t transient_contact_impulse_y(std::uint16_t body_id) const noexcept;
+    // Water's partition of the legacy direction/density contact heuristic.
+    // This is not measured fluid momentum. Consumers may replace this force
+    // without changing material motion, counts, or other material responses.
+    [[nodiscard]] std::int64_t transient_water_contact_impulse_x(std::uint16_t body_id) const noexcept;
+    [[nodiscard]] std::int64_t transient_water_contact_impulse_y(std::uint16_t body_id) const noexcept;
     // BW-001: momentum (quantity * q256 velocity) parcels delivered to a body
     // since the last contact-observation reset. Serialized owner reads only.
     [[nodiscard]] std::int64_t transient_ballistic_impulse_x(std::uint16_t body_id) const noexcept;
@@ -440,6 +470,8 @@ public:
     WorkbenchLiquidTransfer inherit_workbench_liquid_state(const World& source, RectI64 canvas,
         bool allow_conversion, bool normalize_water);
     [[nodiscard]] PressureCellState pressure_cell(std::int64_t x, std::int64_t y) const noexcept;
+    // B2 downward carrier speed, in sixteenths of a cell per tick.
+    [[nodiscard]] std::uint8_t pressure_bulk_fall_speed(std::int64_t x, std::int64_t y) const noexcept;
     // Copies the last pre-kernel derived head slot without preparing/allocating.
     // May be stale after transport/writes or unprepared after restore; no
     // freshness, authority or optimization-skip permission is implied.
@@ -520,6 +552,7 @@ public:
     // BW-001 ballistic Worlds report and emit version4 (IN or not).
     [[nodiscard]] std::uint32_t physical_state_hash_version() const noexcept {
         return material_audition_changes_behavior() ? 7U
+             : config_.pressure_bulk_transport ? 8U
              : config_.wave_flow.enabled ? 6U
              : config_.pressure_gas_compartment_capacity == PressureFlowParameters::kAdmittedCompartmentCapacity ? 5U
              : config_.ballistic_water.enabled || inertial_parameters_.signed_vertical ? 4U
@@ -546,6 +579,7 @@ public:
     [[nodiscard]] std::uint32_t physical_state_format_version() const noexcept {
         // Zero explicitly means that exact physical continuation is unsupported.
         return material_audition_changes_behavior() ? 0U
+             : config_.pressure_bulk_transport ? 8U
              : config_.wave_flow.enabled ? 6U
              : config_.pressure_gas_compartment_capacity == PressureFlowParameters::kAdmittedCompartmentCapacity ? 5U
              : config_.ballistic_water.enabled || inertial_parameters_.signed_vertical ? 4U
@@ -577,6 +611,8 @@ public:
     void copy_hard_surface_bits(RectI64 region, std::span<std::uint64_t> destination) const;
 
 private:
+    [[nodiscard]] std::uint32_t exchange_water_quantity(std::int64_t x, std::int64_t y,
+        std::uint32_t budget, bool deposit, std::int16_t incoming_flow);
     [[nodiscard]] std::uint64_t physical_state_hash_impl(
         std::optional<LiquidStateProjection> projection) const;
     friend class PreparedWorldBuilder;
@@ -636,6 +672,11 @@ private:
     std::unique_ptr<soliding::SettledWorldDiscoveryCoordinator> settled_discovery_;
     std::unique_ptr<PressureState> pressure_;
     std::unique_ptr<WaveState> wave_;
+    struct PressureBulkState;
+    std::unique_ptr<PressureBulkState> pressure_bulk_;
+    void reserve_pressure_bulk();
+    void advance_pressure_bulk(TickStats& stats);
+    [[nodiscard]] bool pressure_bulk_falling(std::int64_t x, std::int64_t y) const noexcept;
     void validate_wave_flow_config() const;
     void advance_wave_flow(TickStats& stats);
     void advance_floating_oil();
@@ -647,6 +688,7 @@ private:
     void wake_wave_chunk(Chunk& chunk) noexcept;
     void reset_wave_cell(std::int64_t x, std::int64_t y) noexcept;
     void apply_wave_population(std::int64_t delta);
+    void apply_pressure_bulk_quantity(std::int64_t population, std::int64_t visible_to_overfill);
     void hash_wave_state(std::uint64_t& hash) const;
     void wave_write_mass(Chunk& chunk, std::size_t at, std::int32_t before, std::int32_t after,
                          WaveHalf& half) noexcept;
@@ -717,9 +759,15 @@ private:
     // when storage geometry cannot be represented by aligned 64x64 tile bits.
     bool hard_surface_full_refresh_required_ = true;
 
+    // Hot cell-lookup path (PF renaissance O2): defined inline in world.cpp,
+    // the only translation unit that uses them. The directory miss path and
+    // the public stored_material/transient_obstacle_at stay out of line.
     [[nodiscard]] Address address(std::int64_t x, std::int64_t y) const noexcept;
     [[nodiscard]] Chunk* find_chunk(ChunkCoord coord) noexcept;
     [[nodiscard]] const Chunk* find_chunk(ChunkCoord coord) const noexcept;
+    [[nodiscard]] const Chunk* find_chunk_outside_directory(ChunkCoord coord) const noexcept;
+    [[nodiscard]] Material material_at(std::int64_t x, std::int64_t y) const noexcept;
+    [[nodiscard]] std::uint16_t obstacle_at(std::int64_t x, std::int64_t y) const noexcept;
     [[nodiscard]] Chunk& ensure_chunk(ChunkCoord coord);
     void ensure_temperature_field(Chunk& chunk);
     void apply_pending_explosions(TickStats& stats);

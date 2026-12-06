@@ -1,0 +1,119 @@
+{
+  "schema": "pixelboats-voyage-dialog-local-v1",
+  "recorded_utc": "2026-12-06",
+  "disposition": "Experimental / Draft / HOLD",
+  "platform": "Linux local actual Main/Workbench; pinned Godot4.7 and Rapier0.35.2; diagnostic GCC14 native, not hosted pinned qualification",
+  "original_source": "5aa111e23bc50752e4edd08764562264191a5de7",
+  "corrected_source": "9cae161e964422179baeb0b7c910f836565d44c6",
+  "corrected_tree": "57e24a0ce145f4fc4757dd748f38498d128bc5b2",
+  "native": {
+    "source": "56bc3a1a234bf7b74db8aba0e2df3d9f824a1a29",
+    "tree": "16cec17cdb52464ba94e0bf743a571cf2bebf1ce",
+    "sha256": "3f475ef1d5f5e61a9774adb9247cc066da471919aae0b96e1f4725c0eba7f04d"
+  },
+  "raw_logs": {
+    "original-cp08": {
+      "path": "docs/audits/pixelboats-maritime-004/voyage-dialog/original-cp08.log",
+      "sha256": "1ee00e819f1657daaa1c088bf5f50bc05a6ea5650c7e6d9db8127be55d31955c",
+      "bytes": 1499
+    },
+    "persistent-default-cp09": {
+      "path": "docs/audits/pixelboats-maritime-004/voyage-dialog/persistent-default-cp09.log",
+      "sha256": "ad05ef8f90a75e931297fd4d5c3858b132c87c375211dc811d495f38b5e0232e",
+      "bytes": 2982
+    }
+  },
+  "original_dialogs": [
+    {
+      "current_dir": "/workspace/scratch/96f682dd0298/maritime-b/godot",
+      "current_path": "/workspace/scratch/96f682dd0298/maritime-b/godot/pixelboats-voyage.cyboat",
+      "documents": "",
+      "globalized_dir": "/workspace/scratch/96f682dd0298/maritime-b/godot",
+      "native_sha256": "3f475ef1d5f5e61a9774adb9247cc066da471919aae0b96e1f4725c0eba7f04d",
+      "project": "/workspace/scratch/96f682dd0298/maritime-b/godot/",
+      "saving": true,
+      "source": "5aa111e23bc50752e4edd08764562264191a5de7",
+      "user_data": "/home/agent/.local/share/godot/app_userdata/Cyber Sand Reference Sandbox",
+      "visible": true
+    },
+    {
+      "current_dir": "/workspace/scratch/96f682dd0298/maritime-b/godot",
+      "current_path": "/workspace/scratch/96f682dd0298/maritime-b/godot/",
+      "documents": "",
+      "globalized_dir": "/workspace/scratch/96f682dd0298/maritime-b/godot",
+      "native_sha256": "3f475ef1d5f5e61a9774adb9247cc066da471919aae0b96e1f4725c0eba7f04d",
+      "project": "/workspace/scratch/96f682dd0298/maritime-b/godot/",
+      "saving": false,
+      "source": "5aa111e23bc50752e4edd08764562264191a5de7",
+      "user_data": "/home/agent/.local/share/godot/app_userdata/Cyber Sand Reference Sandbox",
+      "visible": true
+    }
+  ],
+  "original_exit_code": 0,
+  "corrected_result": {
+    "checks": 41,
+    "completed": true,
+    "dialog": {
+      "dialogs": [
+        {
+          "current_path": "/home/agent/.local/share/godot/app_userdata/Cyber Sand Reference Sandbox/pixelboats-voyage.cyboat",
+          "directory": "/home/agent/.local/share/godot/app_userdata/Cyber Sand Reference Sandbox",
+          "label": "fresh Save voyage",
+          "saving": true
+        },
+        {
+          "current_path": "/home/agent/.local/share/godot/app_userdata/Cyber Sand Reference Sandbox/",
+          "directory": "/home/agent/.local/share/godot/app_userdata/Cyber Sand Reference Sandbox",
+          "label": "fresh Open voyage",
+          "saving": false
+        },
+        {
+          "current_path": "/home/agent/.local/share/godot/app_userdata/Cyber Sand Reference Sandbox/pixelboats/dialog-46bbcf1e1b86fe712e6719cddda455e0/pixelboats-voyage.cyboat",
+          "directory": "/home/agent/.local/share/godot/app_userdata/Cyber Sand Reference Sandbox/pixelboats/dialog-46bbcf1e1b86fe712e6719cddda455e0",
+          "label": "Save after user navigation",
+          "saving": true
+        },
+        {
+          "current_path": "/home/agent/.local/share/godot/app_userdata/Cyber Sand Reference Sandbox/",
+          "directory": "/home/agent/.local/share/godot/app_userdata/Cyber Sand Reference Sandbox",
+          "label": "Open in a new application owner",
+          "saving": false
+        }
+      ],
+      "documents": "",
+      "initial_directory": "/home/agent/.local/share/godot/app_userdata/Cyber Sand Reference Sandbox",
+      "legacy_unconfigured_directory": "/workspace/scratch/96f682dd0298/maritime-b/godot",
+      "project": "/workspace/scratch/96f682dd0298/maritime-b/godot/",
+      "restored": true,
+      "saved_native_tick": 0,
+      "saved_sha256": "e4ec71f4c7a3d4fe3d264ca64e6f2f8c4564f103254b0de86945d3e7198fbd2f",
+      "selected_file": "/home/agent/.local/share/godot/app_userdata/Cyber Sand Reference Sandbox/pixelboats/dialog-46bbcf1e1b86fe712e6719cddda455e0/my retained voyage.cyboat",
+      "user_data": "/home/agent/.local/share/godot/app_userdata/Cyber Sand Reference Sandbox",
+      "uses_documents": false
+    },
+    "failures": [],
+    "fresh_process": false,
+    "headless": true,
+    "native_sha256": "3f475ef1d5f5e61a9774adb9247cc066da471919aae0b96e1f4725c0eba7f04d",
+    "passed": true,
+    "platform": "Linux",
+    "source_revision": "9cae161e9",
+    "suite": "pixelboats_voyage_dialog"
+  },
+  "corrected_exit_code": 0,
+  "observed_hazard": "Both original ordinary dialogs initially select the application project; the Windows portable launcher creates this project inside a temporary runtime and deletes that runtime after clean exit.",
+  "correction": "Initial dialogs choose an existing Documents folder, otherwise persistent user data. Explicit file selections and current-owner last-used directories are preserved. No voyage format, physics, launcher or chosen file path is rewritten.",
+  "qualified_locally": [
+    "actual persistent user-data fallback",
+    "same-owner last-used directory",
+    "custom filename and path kept",
+    "actual native/physical voyage save",
+    "file remains after owner teardown",
+    "ordinary dialog reopen into real five-body paused owner"
+  ],
+  "remaining": [
+    "Windows Documents branch and extracted evaluator remain hosted gates",
+    "two ordinary Main owner lifetimes in one process; inherited separate-process voyage remains separately mandatory",
+    "CP08 source remains immutable; this source correction is a proposed successor"
+  ]
+}

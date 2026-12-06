@@ -1,0 +1,334 @@
+{
+  "schema": "pixelboats-maritime-integration-contract-v1",
+  "mission": "PIXELBOATS-MARITIME-RENAISSANCE-004",
+  "checkpoint": 11,
+  "disposition": "Experimental / Draft / HOLD",
+  "inherited_checkpoint": {
+    "commit": "49bbb4b5eeeb67257dc59544782b0ff0c9004b36",
+    "tree": "4528583d1d1430bded929afdc8abcd45b8631255",
+    "run": "https://github.com/techrote/cybersand/actions/runs/47553140215",
+    "authentication": "cp05-independent-authentication.json"
+  },
+  "authority": {
+    "world": "one native World",
+    "mechanical_owner": "ordinary physical actor session / pinned Rapier2D",
+    "commands": "session epoch and body identity fenced",
+    "observations": "completed native receipts; generation and revision fenced",
+    "water_ownership": "External authoritative native World plus independently owned two 14x6 reservoirs per vessel; finite ingress/discharge/trim and per-mechanism custody ledger",
+    "rigid_publication": "canonical angle/origin sampling of bounded Rapier basis drift; actual body pose/momentum unchanged; genuine scale, shear and reflection refused"
+  },
+  "hydrodynamics": {
+    "opt_in_model": "maritime-v2",
+    "legacy_model": "wet-surface-v1 unchanged",
+    "water_force_owner": "distributed maritime hydrodynamics; exclude only legacy empirical Water overlap and attempted-cell-contact impulses",
+    "retained_momentum_paths": [
+      "booked spray recoil",
+      "ballistic impacts",
+      "non-Water contacts",
+      "granular and hard-surface coupling"
+    ],
+    "propulsion": "optional finite shaft rating; positive isolated impulse work bound includes mass and stern pitch torque",
+    "limits": [
+      "planar numerical approximation",
+      "no resolved CFD",
+      "no exact global cellular fluid momentum conservation"
+    ],
+    "submerged_support": "Opt-in maritime-v2 only after actual Water spans the complete hull-top row (bounded256cells) and three eight-cell overhead columns. Enclosed depleted exterior samples use fixed radius-three observed occupancy with nonnegative monotone weights and actual missing-volume deficit. Same-owner roof can close a pocket; foreign/unknown cells remain unknown. Surface-piercing hulls retain prior sampling; no Water mutation or support above observed maximum."
+  },
+  "machinery": {
+    "tow_lines": 8,
+    "casting_radius_cells": 96,
+    "line_length_cells": [
+      4,
+      300
+    ],
+    "constraints": "finite unilateral equal-and-opposite force and COM torque with slack and breakaway",
+    "flooding": "versioned submerged breaches, valves, bilge, shared Water ballast, trim, emergency discharge",
+    "depth": "bounded integral governor meters actual tank Water; no vertical control force",
+    "damage": "exterior seal damage from actual contact impulse; no structural fracture",
+    "tank_trim": "metered reservoir-to-reservoir transfer; single shared tank pump budget; explicit per-mechanism and migrated historical custody streams",
+    "level_trim": "Explicit optional governor moves existing tank Water fore/aft through the shared finite pump; geometry-derived solid ballast position for new Trench starts; no automatic pitch force",
+    "passive_breach_observation": "Exact aperture must be known and in bounds; body masks, solid and unknown openings close both directions. Sum actual wet fractions through at most sixteen contiguous positive Water cells; actual Empty, obstruction or zero occupancy ends head. Partial interior Water is not assumed to be a free surface.",
+    "authored_breach_coordinates": "Optional initial_breach_a/b_x/y bounded to +/-64 local cells; existing defaults retained; exact profile and live values survive separate-process voyages.",
+    "reef_casualty": "Original Skiff4.07 dry+3solid ballast+1.68actual Water exceeds7.932 displacement; exposed fore port(23,-4.5). Original cargo2.6 exceeds2.24 displacement. Actual compact flooding grounds and repair/bilge refloats original11body roster."
+  },
+  "compatibility": {
+    "immutable_catalog_definition_hashes": "preserved",
+    "vessels": 9,
+    "scenes": 16,
+    "canvas_presets": 7,
+    "principal_width_height": [
+      8192,
+      1024
+    ],
+    "lab_schedules": 11,
+    "rectangle_cap": 32768,
+    "global_solver_defaults": "unchanged",
+    "rapier_version": "unchanged",
+    "production_runtime_pointers": "unchanged"
+  },
+  "water_adapters": {
+    "live": [
+      "wave-flow-v1",
+      "current Water",
+      "inertial Water",
+      "pressure-flow-v1",
+      "pressure_bulk_b2_maritime_v1"
+    ],
+    "voyage_carriers": [
+      "Wave",
+      "pressure-flow-v1",
+      "pressure_bulk_b2_maritime_v1"
+    ],
+    "pf_bulk": "explicit authenticated B2 downward carrier and retained PF horizontal transport; no B1/inertia/pour/gas approximation; actual principal Workbench path qualified locally",
+    "pressure_repair": "explicit workbench_pressure_large_repair only; global 4Mi budget retained; admitted maritime PF selects 1<<28 budget and dense backoff",
+    "pf_voyage_boundary": "Explicit pixelboats-pressure-voyage-v1 / native capsule2; unchanged CYPS4 and B2 CYPS8 native formats; exact sparse host-mask custody, owner roster and pressure law/gas capacity; distinct fresh generation fences. Current/IN voyages remain refused."
+  },
+  "adopted_components": [
+    {
+      "donor_pr": 920,
+      "commit": "e8e60a5f0",
+      "component": "exact hot cell lookup",
+      "qualification_limit": "new-host principal quiet pair neutral/adverse; no new performance claim"
+    },
+    {
+      "donor_pr": 920,
+      "commit": "b2daf62bf",
+      "component": "dense pressure repair/backoff isolated behind explicit maritime budget"
+    },
+    {
+      "donor_pr": 948,
+      "commit": "6829f9e",
+      "component": "Exact pending-presentation compaction triggered only by publication byte/rectangle budget pressure; independent of liquid solver",
+      "default": "disabled"
+    }
+  ],
+  "voyage": {
+    "envelope": "pixelboats-voyage-v2",
+    "migration": "authenticated Wave v1 retains exact external bytes, compartment cells and original physical states",
+    "retained": [
+      "damage",
+      "valves",
+      "Water tanks",
+      "depth integral",
+      "solid ballast",
+      "cargo identities",
+      "attachments",
+      "winches",
+      "camera",
+      "navigation progress",
+      "tank pump credit",
+      "per-mechanism Water custody streams",
+      "optional level-trim mode",
+      "solver-specific host masks"
+    ],
+    "reopen_input": "held controls neutral; fresh owner epoch",
+    "solver_envelopes": {
+      "Wave": "pixelboats-voyage-v2 with explicit authenticated v1 migration",
+      "PressureFlow / PF bulk": "pixelboats-pressure-voyage-v1; native capsule2 with mask custody; no cross-solver trajectory or migration equivalence"
+    }
+  },
+  "local_evidence": {
+    "status": "diagnostic; pinned engine/Rapier but GCC14.2 differs from hosted GCC13.3",
+    "native_after_water_force_fix": "c47d59266c4b5f3497add70dfdfac53725b3c9994095206ba0b7518ce7f56cf0",
+    "native_with_explicit_pressure_repair": "c50e88af35c05ab13b81362f6b951d1b94ba879ff300d29d8b3f6421c9c222c7",
+    "completed_populations": {
+      "original_hydromechanics": 143,
+      "original_geometry": 43,
+      "original_workbench": 267,
+      "original_scene_canvas_contracts": 199384,
+      "historical_voyage_migration": 58,
+      "maritime_hydrodynamics_and_power": 791,
+      "conservative_marine_flooding": 24896,
+      "depth_damage_sinking_refloating": 8767,
+      "marine_voyage_creator": 37,
+      "marine_voyage_fresh_child": 56,
+      "authored_cargo_and_rescue": 63,
+      "maritime_nine_hull_science": 667,
+      "canonical_pose_publication": 3800,
+      "pressure_bulk_flooding": 12451,
+      "pressure_bulk_mechanics": 481,
+      "principal_pressure_workbench": 1834,
+      "cargo_lift_transport_cradle_release": 33,
+      "all_original_lab_schedules": 22207,
+      "rough_water_harbour_rescue": 6923,
+      "pressure_voyage_four_process_lifetimes": 202,
+      "pressure_checkpoint_custody": 663,
+      "monotone_exterior_support_controls": 565,
+      "all_original_lab_schedules_selected_native": 22203,
+      "trench_tug_submerged_navigation": 6506,
+      "survey_submerged_navigation": 6506,
+      "authored_trench_exact_loading": 5734,
+      "evaluator_contract": 56,
+      "blocked_aperture_three_solvers": 18057,
+      "actual_head_three_solvers": 23054,
+      "reef_actual_grounding_refloating": 2428,
+      "authored_aperture_voyage_creator": 39,
+      "authored_aperture_voyage_fresh_child": 57,
+      "rough_water_harbour_rescue_head_correction": 6971,
+      "sustained_nine_hull_science": 811
+    },
+    "combined_cp07_native": "0f4da543ccc927073d2c46ba4938801c443e5a2887dbe7d94abb4e7b6c300258",
+    "binding": "Individual local receipts retain their own exact native/source identities; these counts are not a claim that every population was rerun on one diagnostic binary. Hosted pinned full-source and extracted matrices remain authoritative.",
+    "graphical_receipts": "cp07-local-graphics.json",
+    "remaining_compound_work": [
+      "Synthetic exact-cell-boundary overhang retains a localized172/192wet-area alias; all162fractional-pose/angle observations of the nine authored hulls pass.",
+      "CP08WindowsArchipelago reached7808.159 versus7984 at unchanged1800seconddeadline; all original successor source, eight expedition and extracted Windows populations remain required.",
+      "Actual compact authored Trench diving is demonstrated; complete8192wide underwater crossing and extended full-route salvage remain separate acceptance targets.",
+      "Owner-platform60FPS/60Hz and extended physical owner acceptance remain unresolved."
+    ],
+    "combined_cp08_first_native": "66e2f9802f4f1d6f806a6d114618df2f3139125ddac8e5a9271723db46fef81e",
+    "interactive_receipts": "cp08-interactive-local.json",
+    "pressure_cumulative_independent": "cp08-pressure-cumulative-independent.json",
+    "machinery_receipts": "marine-machinery-local.json",
+    "combined_cp08_selected_native": "3f475ef1d5f5e61a9774adb9247cc066da471919aae0b96e1f4725c0eba7f04d",
+    "pressure_final_independent": "cp08-final-pressure-independent.json",
+    "hydrodynamics_receipts": "cp08-hydrodynamics-local.json",
+    "hydrodynamics_figure": "cp08-hydrodynamics-final.png",
+    "authored_trench": "Complete5734check ordinary compact World voyage, exact raw loading retained by both F9 edits;1800/1200/1800/900 matched native and physical phase ticks;174.247cells submerged travel,0.982653minimum immersion,7original bodies and41633340Waterquanta; empty-tank recovery.",
+    "combined_cp10_head_native": "f432cc378cb7b32abed80badf4eb9453ab5dd6ebf5f67aca7cc0551a27b26125",
+    "cp10_regressions": "cp10-head-regression/receipt.json",
+    "cp10_reef_pressure": "reef-pressure-local/README.md",
+    "cp10_persistence": "cp10-persistence-local/receipt.json",
+    "cp10_head_independent": "cp10-head-independent/receipt.json",
+    "cp10_regional_reef": "Full8192x1024,3600actualsteps,14877checks0failures;last1201stepsmeanvx24.7427 versus14.4946baseline,zero lateplayercontacts,originalSkiff/cargo retained,5631matchedWater totals124925010. Complete harbour deadline remains separate.",
+    "cp10_actual_source_reef": "cp10-reef-independent/receipt.json",
+    "cp10_regional_reef_evidence": "reef-recovery-qualified/README.md",
+    "cp10_pinned_marine_operations": "cp10-hosted-marine-operations/receipt.json",
+    "cp10_pinned_pressure": "cp10-pinned-pressure-independent/receipt.json"
+  },
+  "required_delivery_evidence": [
+    "exact-source Linux/Windows candidate runtimes",
+    "all inherited source qualification processes",
+    "eight continuous expedition jobs",
+    "complete fresh extracted Windows package campaign",
+    "four independently extracted expedition entry jobs",
+    "full and exact compact graphical witnesses"
+  ],
+  "owner_acceptance": {
+    "status": "pending",
+    "platform": "Windows 11 / Ryzen 5 5600X / TITAN RTX / 1920x1080 / Godot 4.7 Compatibility",
+    "targets": {
+      "presentation_fps": 60,
+      "semantic_hz": 60
+    },
+    "hosted_results_are_owner_performance": false
+  },
+  "reversal": "Existing voyages retain explicit model and format. Remove optional new-profile selections to return new starts to legacy forces; no global policy migration. Do not discard wet owners or translate unknown voyage formats.",
+  "performance": {
+    "fresh_large_maritime_workers": 4,
+    "minimum_canvas_cells": 1048576,
+    "explicit_worker_requests_and_voyages": "preserved",
+    "optional_whole_plane_content_comparison": "omitted only during active large maritime play; exact current/previous images and complete publication retained",
+    "exact_pressure_compaction_default": "off",
+    "exact_empty_effects_default": "off",
+    "isolated_llvmpipe_pair": {
+      "one_worker_fps": 11.255782601349,
+      "one_worker_coupled_hz": 4.10129730413526,
+      "four_worker_fps": 9.77952487253749,
+      "four_worker_coupled_hz": 7.30420944836825
+    },
+    "owner_target_status": "unresolved; no hardware-owner inference"
+  },
+  "laboratory": {
+    "schedules": 11,
+    "original_durations_ticks": [
+      900,
+      1200,
+      720,
+      720,
+      480,
+      1020,
+      600,
+      900,
+      1800,
+      1560,
+      1080
+    ],
+    "active_recording": "Each completed physical step from the ordinary mechanical owner plus its accepted native snapshot; no additional physical actuation",
+    "history_capacity": 900,
+    "water_record": "External, owned and combined Water quantity in each retained record",
+    "csv": "Original column prefix retained; explicit session export",
+    "unmodified_fields": "Applying a separate edit preserves exact live parameters, including geometry-derived ballast/trim, shaft rating and active pump demands; displayed rounding does not alter loading."
+  },
+  "qualification_state": {
+    "CP05": "Independently authenticated strongest fully qualified baseline: all17 hosted jobs and extracted portable evaluator.",
+    "CP06": "Retained Linux ABI adverse: GLIBC2.35 hypot import; no portable candidate acceptance.",
+    "CP07": "Pinned Linux/Windows ABI builds and complete native/sanitizer populations independently pass. Full Linux source matrix: all44 engine processes natural0; one marine-voyage integral-float count parser refusal. Windows graphical processes physically pass but exact-modulo observation scheduling retains only2/3 publication observations and fails unchanged minimum4. LinuxReef and WindowsArchipelago retain unchanged1800second arrival failures; full actual trajectories remain independently recorded. No weakened thresholds or fully-qualified promotion.",
+    "CP08": "Final failed campaign: six of twelve executed jobs pass; four of eight full expeditions pass. Linux source52/53 and Windows51/53 processes pass. Original short-window Barge/Platform loading failures retained; Windows compact graphical play179/180 native ticks retained. No sealed portable or successor promotion.",
+    "CP09": "Final failed campaign: six of twelve executed jobs pass; four of eight full expeditions pass. Both source matrices53/54 processes pass, each retaining its unchanged CP08 short-window science failure. Both full/compact graphical witnesses and actual Windows voyage dialog pass. Reef/Cargo route deadlines remain adverse; no sealed portable.",
+    "CP10": "Pinned Linux/Windows builds independently match2019source inputs. Native192,hydro2903,compartments188819,Water36177,bulk100541 and all sanitizers pass. Exact published source with pinned Linux binary separately passes pressure663,voyages202,CP05migration58,aperture18057,head23054,actual Reef2428 and rough-water rescue6974. Four full8192route passes authenticated so far; complete source, route and extracted matrices remain required.",
+    "CP11": "Qualification-only successor of CP10 production source. All CP05 focused/regression cases and execution policies retained. Newmission science uses fixed60second matched loading arms; original phases and all old4second results remain explicit. Complete113940step population passes811checks for all9hulls on diagnostic and independently downloaded pinned Linux runtime, byte-identical rawlogs. Pinned process natural0 in992.451305104seconds against unchanged1200seconddeadline. Sixteen shorter windows remain adverse. Independent56test validator checks all270windows and exact custody. Full selected-source cross-platform and extracted campaigns remain required."
+  },
+  "frozen_cp08": {
+    "commit": "5aa111e23bc50752e4edd08764562264191a5de7",
+    "tree": "ea606d357f60253d08230564f231bf7891f0aba6",
+    "run": "https://github.com/techrote/cybersand/actions/runs/47635054449",
+    "native_inputs": "unchanged by CP09 safe-save and observation-scheduling corrections",
+    "exact_source_hydrodynamics": "cp08-hydrodynamics-exact-source.json",
+    "selected_native_rescue": "cp08-harbour-rescue-selected.json"
+  },
+  "voyage_dialog": {
+    "default": "existing Documents directory; persistent user data fallback",
+    "custom_path": "owner navigation and selected filename retained unchanged",
+    "qualified_local": "actual Main/FileDialog41 checks; owner teardown/reopen; unchanged saved bytes and five-body roster",
+    "evidence": "voyage-dialog-local.json",
+    "windows": "CP09 exact Windows source process passes41checks; independently extracted successor still required."
+  },
+  "presentation_sampling": {
+    "law": "First actual completed observation at or after each30step boundary; play finishes only after both native and physical clocks advance at least180steps; no interpolation.",
+    "retained_requirements": "minimum4 publication observations; original180step duration, deadlines,ten actual image/native comparisons and32768rectangle cap",
+    "capped_regression": "2FPS functional arm; not performance benchmark",
+    "cp11_capped_regression": "Actual2FPS full477/0 and compact495/0, both180native and180physical play steps, six real publication observations and twenty independently checked image/native views; functional, not performance evidence.",
+    "cp11_evidence": "cp11-graphical-clock/receipt.json"
+  },
+  "frozen_cp09": {
+    "commit": "fd5024b24a96737cc0835e2db9349196e123c7f2",
+    "tree": "e84c14e39beeffd9653908d3bd2b2a1544319c01",
+    "run": "https://github.com/techrote/cybersand/actions/runs/47637202970",
+    "build_audit": "cp09-independent-build.json"
+  },
+  "frozen_cp10": {
+    "commit": "670855ce1442411cce0728fd4e4634bc682529c6",
+    "tree": "41e364d9c8efafce715404f853b1b7b5b479ae95",
+    "run": "https://github.com/techrote/cybersand/actions/runs/47642228860",
+    "linux_native_sha256": "fccac0acf2ad4e85dcf3d3d7180ec0915af57d4511d5540c8533b1f86501874f",
+    "windows_native_sha256": "19d0e5248b1e4d752cd91ecb49adb932fb37811641f7dc433d4c40efa80f7fe3",
+    "build_audit": "cp10-independent-build.json",
+    "execution_audit": "cp10-independent-execution.json",
+    "production_changes_in_cp11": false
+  },
+  "science_instrument": {
+    "introduced_after_cp05": true,
+    "inherited_population_proof": "cp11-instrument-contract/population-retention.json",
+    "retained_named_phases": {
+      "rest": 720,
+      "loaded": 480,
+      "stern_trim": 480,
+      "bow_trim": 480,
+      "recovered": 360,
+      "driven": 180,
+      "coasting": 360
+    },
+    "paired_trim_ticks": [
+      1200,
+      1200
+    ],
+    "matched_loading_arms_per_hull": 2,
+    "steps_per_arm": 3600,
+    "seconds_per_arm": 60,
+    "all_temporal_windows": 270,
+    "threshold_cells": 0.15,
+    "process_deadline_seconds": 1200,
+    "selection": "Every observation in both prescribed fresh Worlds; no favorable window selection",
+    "diagnostic_receipt": "sustained-loading-local/receipt.json",
+    "checks": 811,
+    "failures": 0,
+    "retained_temporal_adverse_windows": 16,
+    "independent_validator_contract_tests": 56,
+    "pinned_linux_seconds": 992.451305104,
+    "pinned_linux_returncode": 0,
+    "pinned_cross_platform_status": "Linux independent selected-case pass; complete selected-source Linux/Windows/extracted campaigns pending",
+    "pinned_linux_receipt": "pinned-sustained-loading/receipt.json"
+  }
+}

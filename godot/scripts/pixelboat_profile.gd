@@ -29,7 +29,16 @@ const NUMERIC_LIMITS := {
 	"tether_max_force":Vector2(50,12000),
 	"break_threshold":Vector2(0,20000),
 	"drogue_drag":Vector2(0,60),
-	"reel_speed":Vector2(1,80)
+	"reel_speed":Vector2(1,80),
+	"initial_breach_a":Vector2(0,1),
+	"initial_breach_b":Vector2(0,1),
+	"initial_breach_a_x":Vector2(-64,64),
+	"initial_breach_a_y":Vector2(-64,64),
+	"initial_breach_b_x":Vector2(-64,64),
+	"initial_breach_b_y":Vector2(-64,64),
+	"initial_tank_fill":Vector2(0,1),
+	"initial_tank_trim":Vector2(-1,1),
+	"shaft_power":Vector2(0,250000)
 }
 
 
@@ -60,6 +69,8 @@ static func validate_boat(value: Variant) -> String:
 	for key: Variant in value:
 		if key=="anchor_mode":
 			if value[key] not in ["laboratory","physical"]: return "Unknown anchor mode."
+		elif key=="level_trim":
+			if not value[key] is bool: return "Tank level trim must be an explicit switch."
 		elif not NUMERIC_LIMITS.has(key): return "Unknown boat tuning field: "+str(key)
 		elif not _range(value[key],NUMERIC_LIMITS[key].x,NUMERIC_LIMITS[key].y): return "Boat parameter outside bounded range: "+str(key)
 	return ""
@@ -72,11 +83,14 @@ static func resolved_tuning(value: Dictionary) -> Dictionary:
 
 
 static func validate_hydro(value: Variant) -> String:
-	if not value is Dictionary or (value.size()!=3 and (value.size()!=4 or not value.has("planing"))) or not value.has_all(["density","drag","slam"]):
+	if not value is Dictionary or not value.has_all(["density","drag","slam"]):
 		return "Water-body tuning requires density, drag and entry resistance."
+	if value.size()!=3+int(value.has("planing"))+int(value.has("model")):
+		return "Unknown Water-body tuning field."
 	if not _range(value.density,0.002,0.08) or not _range(value.drag,0.0,4.0) or not _range(value.slam,0.0,4.0):
 		return "Water density must be 0.002–0.08; drag and entry resistance must be 0–4."
 	if value.has("planing") and not _range(value.planing,0.0,1.0): return "Planing correction must be 0–1."
+	if value.has("model") and (not value.model is String or value.model not in ["wet-surface-v1","maritime-v2"]): return "Unknown hydromechanical model."
 	return ""
 
 

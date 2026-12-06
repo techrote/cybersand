@@ -13,6 +13,50 @@ var offscreen_native_ticks := 0
 var offscreen_physical_ticks := 0
 var counts_stable := false
 var owners_retired := false
+var frame_wall_ms: Array[float] = []
+var native_step_ms: Array[float] = []
+var coupled_step_ms: Array[float] = []
+var upload_ms: Array[float] = []
+var publication_trace: Array[Dictionary] = []
+var performance: Dictionary = {}
+var measured_native_ticks := 0
+var measured_physical_ticks := 0
+var _metric_frame := -1
+var _metric_time := 0
+var _metric_native := -1
+var _metric_physical := -1
+var _metric_physical_time := 0
+var _metric_uploaded := -1
+
+func distribution(values: Array[float]) -> Dictionary:
+	if values.is_empty(): return {"count":0}
+	var sorted := values.duplicate()
+	sorted.sort()
+	var total := 0.0
+	for value: float in sorted: total+=value
+	return {"count":sorted.size(),"mean":total/sorted.size(),"p50":sorted[ceili(sorted.size()*0.5)-1],
+		"p95":sorted[ceili(sorted.size()*0.95)-1],"p99":sorted[ceili(sorted.size()*0.99)-1],"maximum":sorted[-1]}
+
+func sample_performance() -> void:
+	var now := Time.get_ticks_usec()
+	var drawn := Engine.get_frames_drawn()
+	if drawn!=_metric_frame:
+		if _metric_time>0 and frame_wall_ms.size()<16384: frame_wall_ms.append(float(now-_metric_time)/1000.0)
+		_metric_frame=drawn
+		_metric_time=now
+	var snapshot: CyberSimulationSnapshot=host.latest_snapshot
+	if snapshot.tick_index!=_metric_native:
+		_metric_native=snapshot.tick_index
+		native_step_ms.append(snapshot.simulation_time_ms)
+	var physical := physical_tick()
+	if physical!=_metric_physical:
+		if _metric_physical_time>0:
+			coupled_step_ms.append(float(now-_metric_physical_time)/1000.0/maxi(1,physical-_metric_physical))
+		_metric_physical=physical
+		_metric_physical_time=now
+	if host.last_uploaded_revision!=_metric_uploaded:
+		_metric_uploaded=host.last_uploaded_revision
+		upload_ms.append(host.upload_time_ms)
 
 func run() -> void:
 	if not check(DisplayServer.get_name()!="headless","actual graphical renderer required"):
@@ -35,7 +79,12 @@ func traverse() -> void:
 	key(KEY_W,true)
 	key(KEY_SHIFT,true)
 	var previous_tick := -1
-	while physical_tick()-start_physical<DISPLAY_TICKS and Time.get_ticks_msec()<started_ms+WALL_LIMIT_MS:
+	var next_publication_tick := 0
+	# Rapier completion and the copied native snapshot can become visible on
+	# different rendered frames. Close the live play interval only after both
+	# actual clocks have advanced; keep the original wall deadline unchanged.
+	while (physical_tick()-start_physical<DISPLAY_TICKS or native_tick()-start_native<DISPLAY_TICKS) and Time.get_ticks_msec()<started_ms+WALL_LIMIT_MS:
+		sample_performance()
 		if host.simulation_worker.has_failed():
 			check(false,"healthy native owner during graphical piloting")
 			break
@@ -59,7 +108,21 @@ func traverse() -> void:
 		var heading := wrapf(float(body.get("rotation",0.0)),-PI,PI)+0.18*float(body.get("angular_velocity",0.0))
 		key(KEY_A,heading>0.045)
 		key(KEY_D,heading< -0.045)
-		if (tick-start_physical)%30==0:
+		# A slow rendered frame can observe several completed physical steps.
+		# Keep the first real observation after each boundary, without requiring
+		# the displayed step to be exactly divisible by thirty.
+		if tick-start_physical>=next_publication_tick:
+			next_publication_tick=(floori(float(tick-start_physical)/30.0)+1)*30
+			var snapshot: CyberSimulationSnapshot=host.latest_snapshot
+			publication_trace.append({"frame":Engine.get_frames_drawn(),"snapshot_serial":snapshot.serial,
+				"native_tick":snapshot.tick_index,"render_tick":snapshot.render_tick_index,"physical_tick":tick,
+				"world_generation":snapshot.render_world_generation,"world_revision":snapshot.world_revision,
+				"render_serial":snapshot.render_snapshot_serial,"acknowledged_serial":snapshot.render_acknowledged_serial,
+				"rectangles":snapshot.render_patch_rectangles.size()/6,"bytes":snapshot.render_patch_cells.size(),
+				"pending_rectangles":snapshot.render_pending_patch_count,"pending_bytes":snapshot.render_pending_patch_bytes,
+				"full_refresh":snapshot.render_full_refresh,"camera_origin":host.camera_origin,
+				"water":snapshot.lab_context.get("wave_flow",{}),"body":body,
+				"publication":host.material_publication_status()})
 			motion_samples.append({"native_tick":native_tick(),"physical_tick":tick,"position":position,
 				"velocity":velocity,"throttle":boat.get("throttle",0.0),"wetness":boat.get("wetness",0.0),
 				"frame_ms":host.frame_time_ms,"upload_ms":host.upload_time_ms,
@@ -68,6 +131,21 @@ func traverse() -> void:
 	release_keys()
 	play_elapsed_usec=maxi(1,Time.get_ticks_usec()-begun_usec)
 	play_rendered_frames=Engine.get_frames_drawn()-first_frame
+	measured_native_ticks=native_tick()-start_native
+	measured_physical_ticks=physical_tick()-start_physical
+	performance={"frame_wall_ms":distribution(frame_wall_ms),"native_step_ms":distribution(native_step_ms),
+		"coupled_step_ms":distribution(coupled_step_ms),"upload_ms":distribution(upload_ms),
+		"play_native_ticks":measured_native_ticks,"play_physical_ticks":measured_physical_ticks,
+		"workers_requested":host.microscenario_liquid_setup.get("workbench_worker_threads",1),
+		"workers_observed":host.latest_snapshot.lab_context.get("wave_flow",{}).get("workers_observed",-1),
+		"startup_and_edit_usec":begun_usec-started_ms*1000,
+		"semantic_steps_per_second":float(measured_native_ticks)*1000000.0/play_elapsed_usec,
+		"physical_steps_per_second":float(measured_physical_ticks)*1000000.0/play_elapsed_usec,
+		"pending_compact_enabled":host.simulation_worker._render_pending_compact,
+		"pending_compactions":host.simulation_worker._render_pending_compactions,
+		"pending_removed_rectangles":host.simulation_worker._render_pending_removed_rectangles,
+		"pending_compaction_usec":host.simulation_worker._render_pending_compaction_usec,
+		"timing_scope":"observed production play; hosted renderer; no owner GPU inference"}
 	check(physical_tick()-start_physical>=DISPLAY_TICKS,"180 actual physical ticks during graphical piloting")
 	check(native_tick()-start_native>=DISPLAY_TICKS-1,"179 actual native ticks during graphical piloting")
 	check(pilot_control_acknowledged,"actual thrust and Brace observed")
@@ -185,6 +263,7 @@ func finish() -> void:
 		"views":views,"distinct_view_hashes":view_hashes.size(),"counts_stable":counts_stable,
 		"initial_counts":initial_counts,"final_counts":final_counts,"owners_retired":owners_retired,
 		"initial_memory":initial_memory,"final_memory":final_memory,"motion_samples":motion_samples,
+		"performance":performance,"publication_trace":publication_trace,
 		"physical_windows_qualification":"pending","full_route_qualified_by_this_fixture":false}
 	var encoded: Dictionary=Catalog._json_value(result)
 	var output := OS.get_environment("CYBERSAND_PIXELBOATS_OUTPUT")

@@ -3,12 +3,12 @@ extends RefCounted
 # Vessel controls share the ordinary Workbench input lease and cancellation.
 # Momentary gravity modifiers are sampled states; equipment uses queued edges.
 const HELD: Array[String] = ["pump","unweight","brace","recover"]
-const EDGES: Array[String] = ["anchor","ballast","kick","drop","drogue","bilge"]
-const BUTTONS: Array[String] = ["pump","unweight","brace","anchor","ballast","kick","drop","drogue","bilge","recover"]
+const EDGES: Array[String] = ["anchor","ballast","kick","drop","drogue","bilge","tow"]
+const BUTTONS: Array[String] = ["pump","unweight","brace","anchor","ballast","kick","drop","drogue","bilge","recover","tow"]
 const BINDINGS: Dictionary = {"pump":KEY_CTRL,"unweight":KEY_SPACE,"brace":KEY_SHIFT,
-	"anchor":KEY_X,"ballast":KEY_B,"kick":KEY_F,"drop":KEY_G,"drogue":KEY_C,"bilge":KEY_V,"recover":KEY_H}
+	"anchor":KEY_X,"ballast":KEY_B,"kick":KEY_F,"drop":KEY_G,"drogue":KEY_C,"bilge":KEY_V,"recover":KEY_H,"tow":KEY_T}
 const KEYS: Array[int] = [KEY_W,KEY_A,KEY_S,KEY_D,KEY_UP,KEY_LEFT,KEY_DOWN,KEY_RIGHT,
-	KEY_Q,KEY_E,KEY_CTRL,KEY_SPACE,KEY_SHIFT,KEY_X,KEY_B,KEY_F,KEY_G,KEY_C,KEY_V,KEY_H]
+	KEY_Q,KEY_E,KEY_CTRL,KEY_SPACE,KEY_SHIFT,KEY_X,KEY_B,KEY_F,KEY_G,KEY_C,KEY_V,KEY_H,KEY_T,KEY_Z,KEY_Y]
 
 static func normalized(value: Variant) -> Dictionary:
 	if not value is Dictionary: return {}
@@ -40,7 +40,9 @@ static func from_state(keys: Dictionary, base: Dictionary = {}) -> Dictionary:
 	result.primary = false
 	result.secondary = false
 	result.auxiliary = false
-	result.reel = 0.0
+	# X keeps its established anchor binding. Ctrl+Z / Ctrl+Y still belong to
+	# Workbench history; sample() suppresses every vessel actuator for the chord.
+	result.reel = float(bool(keys.get(KEY_Y,false)))-float(bool(keys.get(KEY_Z,false)))
 	result.boat = boat
 	return result
 

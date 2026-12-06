@@ -11,6 +11,10 @@ const MAX_CORNER_TRAVEL: float = 0.5
 # jumps must wait for a sample of the new plant.
 const MAX_DYNAMIC_PROPERTY_FRACTION: float = 0.05
 const MAX_DYNAMIC_COM_TRAVEL: float = 0.25
+# Same dimensionless rigid-basis bound as presentation coherence. Rapier's
+# float rotation basis can accumulate a few ulps of scale during long motion;
+# the native packet represents rotation by angle and cannot encode that drift.
+const RIGID_BASIS_TOLERANCE: float = 0.0001
 const MAX_SESSION: int = 9007199254740991
 # Godot 4.7's static-variable script lifetime can retain unrelated preloaded
 # scripts or fault while retiring a stepped Rapier session. The main loop owns
@@ -68,7 +72,8 @@ func configure_instances(definitions: Array, rigs: Array, epoch: int) -> Error:
 			if hydro != null:
 				if not BoatProfile.validate_hydro(hydro).is_empty(): return ERR_INVALID_DATA
 				_members[-1]["hydromechanics"]=hydro.duplicate(true)
-				if part!=0: _members[-1].hydromechanics.erase("planing")
+				if part!=0:
+					_members[-1].hydromechanics.erase("planing")
 				_members[-1]["hydromechanical_probe"]=Vector2(physical_definition.get("propulsor_mount",Vector2.ZERO)) if part==0 else Vector2.ZERO
 				if part==0 and StringName(str(physical_definition.id)) in BoatProfile.IDS: _members[-1]["dynamic_mass"]=true
 			_hydro_rigs.append(rigs[actor_slot] if hydro!=null else null)
@@ -132,6 +137,12 @@ func equipment_parts(actor_slot: int) -> Array:
 	return result
 
 
+static func admissible_rigid_basis(pose: Transform2D) -> bool:
+	return pose.is_finite() and absf(pose.x.length_squared()-1.0)<=RIGID_BASIS_TOLERANCE \
+		and absf(pose.y.length_squared()-1.0)<=RIGID_BASIS_TOLERANCE \
+		and absf(pose.x.dot(pose.y))<=RIGID_BASIS_TOLERANCE and pose.x.cross(pose.y)>0.0
+
+
 func pack_sample(drives: Array[bool]) -> Dictionary:
 	if OS.get_thread_caller_id() != OS.get_main_thread_id() or not _initialized or _session == 0 or drives.size() != _members.size(): return {}
 	var serial: int = (_serial + 1) % SAMPLE_SERIAL_LIMIT
@@ -144,7 +155,11 @@ func pack_sample(drives: Array[bool]) -> Dictionary:
 		var rid: RID = _body_rids[slot]
 		var direct := PhysicsServer2D.body_get_direct_state(rid)
 		if direct == null: return {}
-		var pose: Transform2D = direct.transform
+		var actual_pose: Transform2D = direct.transform
+		if not admissible_rigid_basis(actual_pose): return {}
+		# One canonical rigid sample supplies COM, proxies, display and response
+		# history. Never alter the authoritative PhysicsServer pose or momentum.
+		var pose:=Transform2D(actual_pose.get_rotation(),actual_pose.origin)
 		display_poses.append(pose)
 		var local_com: Vector2 = _bodies[slot].center_of_mass if _bodies[slot].center_of_mass_mode==RigidBody2D.CENTER_OF_MASS_MODE_CUSTOM else direct.center_of_mass_local
 		var com: Vector2 = pose * local_com
@@ -231,17 +246,26 @@ func apply_packet(snapshot_serial: int, packet: Dictionary) -> int:
 		if row.get("instance_id") != member.instance_id or row.get("generation") != member.generation or row.get("budget") != member.budget: return _refuse("identity")
 		if member.has("hydromechanics"):
 			var hydro: Variant=row.get("hydromechanics")
-			if not hydro is Dictionary or hydro.get("version")!=1 or hydro.get("model")!="displaced-volume/wet-surface-v1": return _refuse("hydromechanics")
+			var model: String=str(member.hydromechanics.get("model","wet-surface-v1"))
+			if not hydro is Dictionary or hydro.get("version")!=1 or hydro.get("model")!="displaced-volume/"+model: return _refuse("hydromechanics")
 			for key: String in ["wet_area","area","wetted_surface","propulsor_wetness","capacity_scale","resistance_scale","torque"]:
 				if not (hydro.get(key) is int or hydro.get(key) is float) or not is_finite(float(hydro[key])): return _refuse("hydromechanics")
 			if float(hydro.propulsor_wetness)<0.0 or float(hydro.propulsor_wetness)>1.0+0.000000001 \
 				or float(hydro.wet_area)<0.0 or float(hydro.wet_area)>float(hydro.area)+0.00001: return _refuse("hydromechanics")
 			for key: String in ["impulse","buoyancy_impulse","resistance_impulse","mean_flow"]:
 				if not hydro.get(key) is Vector2 or not Vector2(hydro[key]).is_finite(): return _refuse("hydromechanics")
+			if hydro.has("propulsor_flow") and (not hydro.propulsor_flow is Vector2 or not Vector2(hydro.propulsor_flow).is_finite()): return _refuse("hydromechanics")
 			if member.hydromechanics.has("planing"):
 				if not hydro.get("planing_impulse") is Vector2 or not Vector2(hydro.planing_impulse).is_finite(): return _refuse("hydromechanics_planing")
 				if not (hydro.get("planing_torque") is float or hydro.get("planing_torque") is int) or not is_finite(float(hydro.planing_torque)): return _refuse("hydromechanics_planing")
 				if not (hydro.get("planing_coefficient") is float or hydro.get("planing_coefficient") is int) or not is_equal_approx(float(hydro.planing_coefficient),float(member.hydromechanics.planing)): return _refuse("hydromechanics_planing")
+			if model=="maritime-v2":
+				for key: String in ["entry_torque","immersion","hull_length","hull_depth","froude_number","sampled_water_work","resistance_energy_change","resistance_dissipation"]:
+					if not (hydro.get(key) is int or hydro.get(key) is float) or not is_finite(float(hydro[key])): return _refuse("hydromechanics_maritime")
+				for key: String in ["entry_impulse","wave_resistance_impulse","center_of_buoyancy"]:
+					if not hydro.get(key) is Vector2 or not Vector2(hydro[key]).is_finite(): return _refuse("hydromechanics_maritime")
+				if float(hydro.immersion)<0.0 or float(hydro.immersion)>1.0 or float(hydro.froude_number)<0.0 \
+					or float(hydro.hull_length)<=0.0 or float(hydro.hull_depth)<=0.0: return _refuse("hydromechanics_maritime")
 		elif row.has("hydromechanics"):
 			return _refuse("hydromechanics")
 		if row.has("flooding"):

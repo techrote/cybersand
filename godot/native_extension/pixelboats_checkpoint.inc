@@ -2,13 +2,33 @@
 // No mutable World handle escapes. All restoration work precedes adoption.
 namespace {
 constexpr std::int64_t kPixelboatsCheckpointMaximumBytes = 512LL*1024*1024;
+String pixelboats_mask_digest(const cybersand::World::TransientObstacleCheckpoint& masks,
+    const PackedInt64Array& roster) {
+    std::vector<std::uint8_t> bytes(57+masks.occupied.size()*10+static_cast<std::size_t>(roster.size())*8);
+    std::size_t cursor=0;
+    const auto integer=[&](std::uint64_t value,unsigned count=8) {
+        for (unsigned i=0;i<count;++i) bytes[cursor++]=static_cast<std::uint8_t>(value>>(8*i));
+    };
+    integer(1); integer(masks.region.x);integer(masks.region.y);
+    integer(masks.region.width);integer(masks.region.height);integer(masks.granular_wrenches,1);
+    integer(masks.occupied.size());
+    for (const auto [index,id] : masks.occupied) {integer(index);integer(id,2);}
+    integer(roster.size());
+    for (std::int64_t i=0;i<roster.size();++i) integer(roster[i]);
+    return String(cybersand::Sha256::hex(cybersand::Sha256::of(bytes)).c_str());
+}
 }
 Dictionary CyberNativeCellWorld::capture_pixelboats_checkpoint() const {
     Dictionary result; result["ok"]=false;
     const auto started=std::chrono::steady_clock::now();
     try {
-        if (!world_ || has_failed() || !workbench_ || !world_->wave_flow_enabled())
-            throw std::invalid_argument("Pixelboats checkpoint requires a healthy native Wave Workbench");
+        if (!world_ || has_failed() || !workbench_)
+            throw std::invalid_argument("Pixelboats checkpoint requires a healthy native Workbench");
+        const bool pressure=!world_->wave_flow_enabled() && workbench_->pressure_voyages &&
+            world_->pressure_flow_enabled() && world_->config().pressure_gas_compartment_capacity==1024 &&
+            (world_->physical_state_format_version()==4U || world_->physical_state_format_version()==8U);
+        if (!world_->wave_flow_enabled() && !pressure)
+            throw std::invalid_argument("Pixelboats checkpoint requires Wave or explicitly admitted versioned pressure voyages");
         if (world_->tick_index()!=world_->completed_tick_index())
             throw std::invalid_argument("Pixelboats checkpoint requires a completed native tick");
         const auto bytes=world_->save_physical_state();
@@ -18,7 +38,7 @@ Dictionary CyberNativeCellWorld::capture_pixelboats_checkpoint() const {
         if (payload.resize(static_cast<std::int64_t>(bytes.size()))!=OK) throw std::bad_alloc();
         std::copy(bytes.begin(),bytes.end(),payload.ptrw());
         Dictionary capsule;
-        capsule["schema"]=1; capsule["extent"]=extent_; capsule["bytes"]=payload;
+        capsule["schema"]=pressure ? 2 : 1; capsule["extent"]=extent_; capsule["bytes"]=payload;
         capsule["workbench_response"]=workbench_->response;
         capsule["sha256"]=String(cybersand::Sha256::hex(cybersand::Sha256::of(bytes)).c_str());
         capsule["physical_hash"]=get_physical_state_hash();
@@ -33,6 +53,29 @@ Dictionary CyberNativeCellWorld::capture_pixelboats_checkpoint() const {
         capsule["simulation_window_enabled"]=simulation_window_enabled_;
         capsule["cadence_lod_enabled"]=cadence_lod_enabled_;
         capsule["liquid_surface_adhesion_enabled"]=liquid_surface_adhesion_enabled_;
+        if (pressure) {
+            const auto masks=world_->capture_transient_obstacles_checkpoint();
+            PackedInt64Array occupied,roster;
+            if (occupied.resize(static_cast<std::int64_t>(masks.occupied.size()*2))!=OK) throw std::bad_alloc();
+            for (std::size_t i=0;i<masks.occupied.size();++i) {
+                occupied.set(static_cast<std::int64_t>(i*2),static_cast<std::int64_t>(masks.occupied[i].first));
+                occupied.set(static_cast<std::int64_t>(i*2+1),masks.occupied[i].second);
+            }
+            for (std::size_t id=1;id<workbench_->sample.proxies.size();++id) {
+                if (!workbench_->sample.proxies[id].valid) continue;
+                roster.push_back(static_cast<std::int64_t>(id));
+                roster.push_back(workbench_->sample.owners[workbench_->sample.owner_of[id]].instance);
+            }
+            Dictionary host_masks;
+            host_masks["schema"]=1;
+            host_masks["region"]=Rect2i(masks.region.x,masks.region.y,masks.region.width,masks.region.height);
+            host_masks["granular_wrenches"]=masks.granular_wrenches;
+            host_masks["occupied"]=occupied;host_masks["roster"]=roster;
+            host_masks["sha256"]=pixelboats_mask_digest(masks,roster);
+            capsule["host_masks"]=host_masks;
+            capsule["pressure_law"]=world_->config().pressure_bulk_transport ? "pressure_bulk_b2_maritime_v1" : "pressure_flow_v1";
+            capsule["pressure_gas_capacity"]=1024;
+        }
         if (has_failed()) throw std::runtime_error("Checkpoint adjunct capture failed");
         result["capsule"]=capsule; result["ok"]=true; result["error"]=String();
         result["capture_usec"]=std::chrono::duration_cast<std::chrono::microseconds>(
@@ -44,7 +87,9 @@ Dictionary CyberNativeCellWorld::capture_pixelboats_checkpoint() const {
     return result;
 }
 void CyberNativeCellWorld::stage_pixelboats_checkpoint(PendingLiquidWorld& pending,const Dictionary& saved) {
-    if (saved.get("schema",Variant())!=Variant(1) || saved.get("extent",Variant())!=Variant(pending.extent) ||
+    const bool pressure=saved.get("schema",Variant())==Variant(2);
+    const auto format=pressure && pending.world->config().pressure_bulk_transport ? 8 : pressure ? 4 : 6;
+    if ((!pressure && saved.get("schema",Variant())!=Variant(1)) || saved.get("extent",Variant())!=Variant(pending.extent) ||
         saved.get("bytes",Variant()).get_type()!=Variant::PACKED_BYTE_ARRAY ||
         saved.get("sha256",Variant()).get_type()!=Variant::STRING ||
         saved.get("physical_hash",Variant()).get_type()!=Variant::STRING ||
@@ -52,9 +97,15 @@ void CyberNativeCellWorld::stage_pixelboats_checkpoint(PendingLiquidWorld& pendi
         saved.get("water_driver",Variant()).get_type()!=Variant::DICTIONARY ||
         saved.get("flooding",Variant()).get_type()!=Variant::DICTIONARY ||
         saved.get("driver_last_tick",Variant()).get_type()!=Variant::INT ||
-        saved.get("physical_format_version",Variant())!=Variant(6) ||
-        saved.get("physical_hash_version",Variant())!=Variant(6) || !pending.workbench)
+        saved.get("physical_format_version",Variant())!=Variant(format) ||
+        saved.get("physical_hash_version",Variant())!=Variant(format) || !pending.workbench)
         throw std::invalid_argument("Incomplete or incompatible Pixelboats checkpoint capsule");
+    if (pressure && (!pending.workbench->pressure_voyages || !pending.world->pressure_flow_enabled() ||
+        pending.world->wave_flow_enabled() || saved.get("pressure_gas_capacity",Variant())!=Variant(1024) ||
+        saved.get("pressure_law",Variant())!=Variant(pending.world->config().pressure_bulk_transport
+            ? "pressure_bulk_b2_maritime_v1" : "pressure_flow_v1") ||
+        saved.get("host_masks",Variant()).get_type()!=Variant::DICTIONARY))
+        throw std::invalid_argument("Pressure voyage law or host mask admission differs");
     if (saved.get("workbench_response",Variant()) != Variant(pending.workbench->response))
         throw std::invalid_argument("Pixelboats checkpoint contact response differs from its vessel setup");
     const PackedByteArray payload=saved["bytes"];
@@ -72,8 +123,46 @@ void CyberNativeCellWorld::stage_pixelboats_checkpoint(PendingLiquidWorld& pendi
     if (restored->config().wave_flow!=execution->wave_flow ||
         restored->config().water_experiment_policy!=execution->water_experiment_policy ||
         restored->config().ballistic_water!=execution->ballistic_water ||
+        restored->config().pressure_bulk_transport!=execution->pressure_bulk_transport ||
+        restored->config().pressure_gas_compartment_capacity!=execution->pressure_gas_compartment_capacity ||
         restored->liquid_solver_policy().policy_hash()!=execution->liquid_solver_policy.policy_hash())
         throw std::invalid_argument("Checkpoint Water law differs from its saved requested setup");
+    if (pressure) {
+        const Dictionary value=saved["host_masks"];
+        if (value.get("schema",Variant())!=Variant(1) ||
+            value.get("region",Variant())!=Variant(Rect2i(Vector2i(),pending.extent)) ||
+            value.get("granular_wrenches",Variant())!=Variant(true) ||
+            value.get("occupied",Variant()).get_type()!=Variant::PACKED_INT64_ARRAY ||
+            value.get("roster",Variant()).get_type()!=Variant::PACKED_INT64_ARRAY ||
+            value.get("sha256",Variant()).get_type()!=Variant::STRING)
+            throw std::invalid_argument("Incomplete pressure host-mask custody");
+        const PackedInt64Array occupied=value["occupied"],roster=value["roster"];
+        if (occupied.size()%2!=0 || occupied.size()>2LL*pending.extent.x*pending.extent.y ||
+            roster.size()%2!=0 || roster.size()>2LL*cybersand::World::kMaximumTransientBodies)
+            throw std::invalid_argument("Pressure host-mask population exceeds bounds");
+        std::int64_t cursor=0;
+        for (std::size_t id=1;id<pending.workbench->sample.proxies.size();++id) {
+            if (!pending.workbench->sample.proxies[id].valid) continue;
+            if (cursor+1>=roster.size() || roster[cursor]!=static_cast<std::int64_t>(id) ||
+                roster[cursor+1]!=pending.workbench->sample.owners[pending.workbench->sample.owner_of[id]].instance)
+                throw std::invalid_argument("Pressure mask roster differs from its new generation-fenced owner");
+            cursor+=2;
+        }
+        if (cursor!=roster.size()) throw std::invalid_argument("Pressure mask roster contains foreign bodies");
+        cybersand::World::TransientObstacleCheckpoint masks;
+        masks.region={0,0,pending.extent.x,pending.extent.y};masks.granular_wrenches=true;
+        masks.occupied.reserve(static_cast<std::size_t>(occupied.size()/2));
+        for (std::int64_t i=0;i<occupied.size();i+=2) {
+            const auto index=occupied[i],id=occupied[i+1];
+            if (index<0 || id<=0 || id>cybersand::World::kMaximumTransientBodies ||
+                !pending.workbench->sample.proxies[static_cast<std::size_t>(id)].valid)
+                throw std::invalid_argument("Pressure mask cell references an absent physical body");
+            masks.occupied.emplace_back(static_cast<std::uint64_t>(index),static_cast<std::uint16_t>(id));
+        }
+        if (pixelboats_mask_digest(masks,roster)!=String(value["sha256"]))
+            throw std::invalid_argument("Pressure host-mask custody SHA-256 mismatch");
+        restored->restore_transient_obstacles_checkpoint(masks);
+    }
     const auto region=restored->simulation_region();
     if (!region || region->x!=0 || region->y!=0 || region->width!=pending.extent.x ||
         region->height!=pending.extent.y || saved.get("cadence_lod_enabled",Variant())!=Variant(false) ||
@@ -99,6 +188,8 @@ void CyberNativeCellWorld::stage_pixelboats_checkpoint(PendingLiquidWorld& pendi
         throw std::invalid_argument("Checkpoint Water driver settings are incomplete");
     auto& state=pending.checkpoint_driver;
     state.settings.enabled=settings["enabled"]; state.settings.region=settings["region"];
+    if (pressure && state.settings.enabled)
+        throw std::invalid_argument("Pressure voyages cannot restore a Wave actuator");
     const auto period=static_cast<std::int64_t>(settings["period_ticks"]);
     const auto phase=static_cast<std::int64_t>(driver["phase_ticks"]);
     const auto last_tick=static_cast<std::int64_t>(saved["driver_last_tick"]);

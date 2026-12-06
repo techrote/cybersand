@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "date_utc": "2026-12-06",
+  "disposition": "historical diagnostic; Draft/HOLD; neither authoring candidate selected",
+  "native_sha256": "3f475ef1d5f5e61a9774adb9247cc066da471919aae0b96e1f4725c0eba7f04d",
+  "native_source": "56bc3a1a234bf7b74db8aba0e2df3d9f824a1a29",
+  "native_tree": "16cec17cdb52464ba94e0bf743a571cf2bebf1ce",
+  "native_provenance": "Local diagnostic build with explicitly admitted host compiler drift; not a pinned hosted or owner Windows claim. Native/build inputs unchanged through 45f7b9127.",
+  "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+  "engine": "Godot 4.7.stable.official.5b4e0cb0f, Linux x86_64; Rapier 0.35.2 pinned",
+  "files": [
+    {
+      "path": "survey-five-body-spray-cp08.log.gz",
+      "bytes": 166796,
+      "sha256": "89942e6f4d2f1d69d9ea00b5a19d37d76d87a6ab907b6bdf1287088058151821",
+      "uncompressed_bytes": 1439681,
+      "uncompressed_sha256": "247a099932a237e716fdf1e0bbba1963e94cdebe689faedbc9854ba43d3cf50d",
+      "origin": "/tmp/pixelboats-hydro-native/science/survey-five-body-spray-cp08.log",
+      "compression": "gzip level9 mtime0"
+    },
+    {
+      "path": "reef-main-five-body-cp08.log.gz",
+      "bytes": 10171,
+      "sha256": "6ecd2c65e0007cb94c0dec32814ac714c00acad11cf22da515119ddae792c674",
+      "uncompressed_bytes": 37570,
+      "uncompressed_sha256": "f056ca34a7b5821743c5f2f4140b78ab855967e90e5e7360cbca0bd9f79106bd",
+      "origin": "/tmp/pixelboats-hydro-native/science/reef-main-five-body-cp08.log",
+      "compression": "gzip level9 mtime0"
+    },
+    {
+      "path": "reef-main-five-body-cp08.json.gz",
+      "bytes": 117891,
+      "sha256": "936303b5cd125e70bceda6c0fe0bd4e7004de1ba816b9deec7d89eb2d8d1a2d7",
+      "uncompressed_bytes": 755108,
+      "uncompressed_sha256": "8a3f026b6996c65da436eb0e4d35bf578646a6c9b967c748f5640657a2e33df6",
+      "origin": "/tmp/pixelboats-hydro-native/science/reef-main-five-body-cp08.json",
+      "compression": "gzip level9 mtime0"
+    },
+    {
+      "path": "reef-main-corrected-cp10.log.gz",
+      "bytes": 1129,
+      "sha256": "c9e6e2eb54b51baf3bc2cbe493aed377ff4c2688096725c8fbf087d9800e02a6",
+      "uncompressed_bytes": 2329,
+      "uncompressed_sha256": "a795bb0322998aefa73e98fa044e4fb186cf5073bae45a684039a476587f6381",
+      "origin": "/tmp/pixelboats-hydro-native/science/reef-main-corrected-cp10.log",
+      "compression": "gzip level9 mtime0"
+    },
+    {
+      "path": "reef-main-corrected-cp10.json.gz",
+      "bytes": 359753,
+      "sha256": "9cbd66ed22a0854185f5c3c7a1bb0eef9a9f6c3537f9b00b7b9c7fd91d8d8d13",
+      "uncompressed_bytes": 2684467,
+      "uncompressed_sha256": "cec18464fe792767c1e92661d0cc0f505217d8d6f44a41b3e8cb9c3d625f2697",
+      "origin": "/tmp/pixelboats-hydro-native/science/reef-main-corrected-cp10.json",
+      "compression": "gzip level9 mtime0"
+    },
+    {
+      "path": "survey-five-body-spray-cp08-receipt.json",
+      "bytes": 4728,
+      "sha256": "f296c80113c55a99f55dd76ed685ff584b3312a2d9786d5a2017e95bd3fd204c",
+      "uncompressed_bytes": 4728,
+      "uncompressed_sha256": "f296c80113c55a99f55dd76ed685ff584b3312a2d9786d5a2017e95bd3fd204c",
+      "origin": "/tmp/pixelboats-hydro-native/science/survey-five-body-spray-cp08-receipt.json",
+      "compression": "none"
+    },
+    {
+      "path": "reef-force-causality-receipt.json",
+      "bytes": 4525,
+      "sha256": "3ea5bc9e7855104b23646df441ed80d2db29d02a9195b0d476b832f5db8e3c90",
+      "uncompressed_bytes": 4525,
+      "uncompressed_sha256": "3ea5bc9e7855104b23646df441ed80d2db29d02a9195b0d476b832f5db8e3c90",
+      "origin": "/tmp/pixelboats-hydro-native/science/reef-force-causality-receipt.json",
+      "compression": "none"
+    },
+    {
+      "path": "survey-five-body-spray.gd",
+      "bytes": 7644,
+      "sha256": "f480fa40faf46e334c66f8afcd1e63fedca0c4f128e14f0083ce1e08c21b6fc7",
+      "uncompressed_bytes": 7644,
+      "uncompressed_sha256": "f480fa40faf46e334c66f8afcd1e63fedca0c4f128e14f0083ce1e08c21b6fc7",
+      "origin": "godot/tests/test_pixelboats_survey_force_diagnostic.gd",
+      "compression": "none"
+    },
+    {
+      "path": "reef-baseline.gd",
+      "bytes": 5981,
+      "sha256": "52f6e26706a9690ebeadefaff07984a8cf59dddfdc888da0d70cb387e9c8c702",
+      "uncompressed_bytes": 5981,
+      "uncompressed_sha256": "52f6e26706a9690ebeadefaff07984a8cf59dddfdc888da0d70cb387e9c8c702",
+      "origin": "godot/tests/test_pixelboats_reef_force_diagnostic.gd",
+      "compression": "none"
+    },
+    {
+      "path": "reef-loading-candidate.gd",
+      "bytes": 12400,
+      "sha256": "9779bcd0dcddb61d20afa936e9c9cf5125bd0a988a0dfa92bf1811e56f8d4f8f",
+      "uncompressed_bytes": 12400,
+      "uncompressed_sha256": "9779bcd0dcddb61d20afa936e9c9cf5125bd0a988a0dfa92bf1811e56f8d4f8f",
+      "origin": "godot/tests/test_pixelboats_reef_corrected_diagnostic.gd",
+      "compression": "none"
+    }
+  ],
+  "runs": [
+    {
+      "name": "matched-single-vessel-spray",
+      "source": "5aa111e23bc50752e4edd08764562264191a5de7",
+      "tree": "ea606d357f60253d08230564f231bf7891f0aba6",
+      "wrapper": "survey-five-body-spray.gd",
+      "command": "timeout 1200 Godot --headless --path godot --script res://tests/test_pixelboats_survey_force_diagnostic.gd",
+      "world": [
+        2048,
+        256
+      ],
+      "workers": 1,
+      "steps": 4800,
+      "checks": 4813,
+      "failures": 0,
+      "exit": 0,
+      "qualification_scope": "Matched local basin and force closure; not the full Reef expedition."
+    },
+    {
+      "name": "original-full-Reef-diagnostic",
+      "source": "5aa111e23bc50752e4edd08764562264191a5de7",
+      "tree": "ea606d357f60253d08230564f231bf7891f0aba6",
+      "wrapper": "reef-baseline.gd",
+      "command": "CYBERSAND_PIXELBOATS_QUALIFICATION_WORKERS=4 timeout 1200 Godot --headless --path godot --script res://tests/test_pixelboats_reef_force_diagnostic.gd -- --expedition reef_passage",
+      "world": [
+        8192,
+        1024
+      ],
+      "workers": 4,
+      "steps": 3600,
+      "checks": 3610,
+      "failures": 1,
+      "exit": 1,
+      "qualification_scope": "One missed render-frame observation is retained. Direct contact causality is established; exact every-step force closure is not claimed."
+    },
+    {
+      "name": "two-value-loading-candidate",
+      "source": "45f7b91278fd5c17d88c920fef58ca43be01e483",
+      "tree": "56c8c72cbf9216d026dc4bf08805d897369111df",
+      "wrapper": "reef-loading-candidate.gd",
+      "command": "CYBERSAND_PIXELBOATS_QUALIFICATION_WORKERS=4 timeout 1200 Godot --headless --path godot --script res://tests/test_pixelboats_reef_corrected_diagnostic.gd -- --expedition reef_passage",
+      "world": [
+        8192,
+        1024
+      ],
+      "workers": 4,
+      "steps": 3600,
+      "checks": 14887,
+      "failures": 0,
+      "exit": 0,
+      "water_snapshots": 5636,
+      "qualification_scope": "All readback and Water checks pass, but the intended navigation/grounded-casualty remedy fails behaviorally. Progress is worse and real Skiff contacts remain. Unselected."
+    }
+  ]
+}

@@ -46,6 +46,10 @@ func _draw() -> void:
 		if impulse is Vector2 and impulse.is_finite() and dt > 0.0:
 			_line(center,center+(impulse/dt*0.025).limit_length(100.0),Color("#74dbc8"),2.0)
 	if options.tethers:
+		var tow: Dictionary = state.get("tow",{})
+		if tow.get("state","") == "attached" and tow.get("source_point") is Vector2 and tow.get("target_point") is Vector2:
+			var colour := Color("#edab64") if float(tow.get("load",0.0)) > 200.0 else Color("#8bcfbe")
+			_line(tow.source_point,tow.target_point,colour,2.0)
 		var anchor_state := str(state.get("anchor_state","stowed"))
 		var anchor_attachment: Variant = state.get("anchor_attachment")
 		var drogue_attachment: Variant = state.get("drogue_attachment")

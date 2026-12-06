@@ -1,0 +1,366 @@
+{
+  "completion": {
+    "checks": 6500,
+    "elapsed_usec": 75048369,
+    "failures": [],
+    "headless": true,
+    "native_sha256": "3f475ef1d5f5e61a9774adb9247cc066da471919aae0b96e1f4725c0eba7f04d",
+    "operation": {
+      "attached_line": {
+        "angular_residual": 0.0,
+        "brake_work": 0.0,
+        "breaks": 0,
+        "force": [
+          0.0,
+          0.0
+        ],
+        "length": 23.0554828643799,
+        "load": 0.0,
+        "power": 0.0,
+        "raw_load": 0.0,
+        "reason": "",
+        "source_fitting": "bow",
+        "source_point": [
+          338.962524414062,
+          294.859039306641
+        ],
+        "source_torque": 0.0,
+        "state": "attached",
+        "target_instance": 2,
+        "target_part": 0,
+        "target_point": [
+          345.823516845703,
+          272.538665771484
+        ],
+        "target_torque": 0.0,
+        "winch_work": 0.0
+      },
+      "begin_native_tick": 119,
+      "begin_physical_tick": 120,
+      "begin_usec": 12073780,
+      "body_count": 11,
+      "casualty_before": [
+        359.420288085938,
+        292.943450927734
+      ],
+      "casualty_instance": 2,
+      "casualty_model": "pixelboat_survey",
+      "casualty_y_max": 307.052368164062,
+      "casualty_y_min": 290.515045166016,
+      "changed_faces": 1981574,
+      "completed": true,
+      "coupled_step_ms": {
+        "p50": 27.863,
+        "p95": 35.946,
+        "p99": 59.082
+      },
+      "coupled_steps_per_second": 34.2938225499188,
+      "damaged_casualty": true,
+      "driver_active": true,
+      "elapsed_usec": 66746715,
+      "exact_water": true,
+      "final_body_ids": [
+        347288381409,
+        347523262449,
+        347590371317,
+        347657480185,
+        347724589053,
+        348395677724,
+        348630558762,
+        348697667630,
+        348764776498,
+        348831885366,
+        349486196820
+      ],
+      "final_casualty": {
+        "angular_velocity": -0.455265820026398,
+        "budget": 20.0,
+        "control_generation": 2,
+        "controller": {},
+        "definition_hash": "",
+        "force_limit": 0.0,
+        "gravity": 155.999992787838,
+        "inertia": 504.249084472656,
+        "instance_id": 2,
+        "linear_velocity": [
+          -0.926438093185425,
+          -1.54594385623932
+        ],
+        "mass": 3.20000004768372,
+        "model": "pixelboat_survey",
+        "position": [
+          202.142990112305,
+          296.251983642578
+        ],
+        "retained_parts": [
+          {
+            "angular_velocity": -0.455265820026398,
+            "linear_velocity": [
+              -0.926438093185425,
+              -1.54594385623932
+            ],
+            "position": [
+              202.142990112305,
+              296.251983642578
+            ],
+            "rotation": 0.210828736424446
+          },
+          {
+            "angular_velocity": -0.457195788621902,
+            "linear_velocity": [
+              1.00145375728607,
+              3.50002264976501
+            ],
+            "position": [
+              192.099029541016,
+              301.033752441406
+            ],
+            "rotation": 0.210814461112022
+          },
+          {
+            "angular_velocity": -0.46679151058197,
+            "linear_velocity": [
+              2.73870706558228,
+              -4.50843334197998
+            ],
+            "position": [
+              209.622314453125,
+              304.783782958984
+            ],
+            "rotation": 0.210859745740891
+          },
+          {
+            "angular_velocity": -0.475815713405609,
+            "linear_velocity": [
+              2.76633501052856,
+              -15.9424276351929
+            ],
+            "position": [
+              234.804931640625,
+              304.85546875
+            ],
+            "rotation": 0.210789293050766
+          },
+          {
+            "angular_velocity": -0.451282471418381,
+            "linear_velocity": [
+              -3.47356367111206,
+              12.948935508728
+            ],
+            "position": [
+              171.283203125,
+              291.261138916016
+            ],
+            "rotation": 0.210841670632362
+          }
+        ],
+        "rotation": 0.210828736424446,
+        "torque_limit": 0.0
+      },
+      "final_casualty_body": 348395677724,
+      "final_line": {
+        "angular_residual": 0.0,
+        "brake_work": 7262.80335667852,
+        "breaks": 0,
+        "force": [
+          0.0,
+          0.0
+        ],
+        "length": 17.0554828643799,
+        "load": 0.0,
+        "power": 0.0,
+        "raw_load": 0.0,
+        "reason": "",
+        "source_fitting": "bow",
+        "source_point": [
+          164.629318237305,
+          304.406127929688
+        ],
+        "source_torque": 0.0,
+        "state": "released",
+        "target_instance": 2,
+        "target_part": 0,
+        "target_point": [
+          178.603378295898,
+          289.686401367188
+        ],
+        "target_torque": 0.0,
+        "winch_work": 15822.0607754623
+      },
+      "final_position": [
+        202.236831665039,
+        296.439117431641
+      ],
+      "final_tug": {
+        "angular_velocity": -0.252093374729156,
+        "budget": 20.0,
+        "control_generation": 14,
+        "controller": {},
+        "definition_hash": "",
+        "force_limit": 0.0,
+        "gravity": 155.999992787838,
+        "inertia": 959.335144042969,
+        "instance_id": 1,
+        "linear_velocity": [
+          2.63411355018616,
+          7.93089723587036
+        ],
+        "mass": 6.19999980926514,
+        "model": "pixelboat_tug",
+        "position": [
+          148.041427612305,
+          301.548828125
+        ],
+        "retained_parts": [
+          {
+            "angular_velocity": -0.252093374729156,
+            "linear_velocity": [
+              2.63411355018616,
+              7.93089723587036
+            ],
+            "position": [
+              148.041427612305,
+              301.548828125
+            ],
+            "rotation": 0.384404927492142
+          },
+          {
+            "angular_velocity": -0.252165228128433,
+            "linear_velocity": [
+              5.23580646514893,
+              10.9597463607788
+            ],
+            "position": [
+              136.045608520508,
+              311.881164550781
+            ],
+            "rotation": 0.384400278329849
+          },
+          {
+            "angular_velocity": -0.255466103553772,
+            "linear_velocity": [
+              6.63493537902832,
+              7.52190732955933
+            ],
+            "position": [
+              149.691390991211,
+              317.401245117188
+            ],
+            "rotation": 0.384400993585587
+          },
+          {
+            "angular_velocity": -0.252939522266388,
+            "linear_velocity": [
+              6.02758646011353,
+              1.76552999019623
+            ],
+            "position": [
+              172.504379272461,
+              314.979614257812
+            ],
+            "rotation": 0.384396731853485
+          },
+          {
+            "angular_velocity": -0.252469718456268,
+            "linear_velocity": [
+              0.967947542667389,
+              14.2352714538574
+            ],
+            "position": [
+              123.038475036621,
+              294.969177246094
+            ],
+            "rotation": 0.384413361549377
+          }
+        ],
+        "rotation": 0.384404927492142,
+        "torque_limit": 0.0
+      },
+      "final_water_mass": 0.0,
+      "final_water_quantity": 25348530,
+      "harbour_arrival": [
+        189.977508544922,
+        297.666625976562
+      ],
+      "line_required": false,
+      "measured_phases": [
+        {
+          "label": "finite rescue winch takes up slack",
+          "native_ticks": 45,
+          "physical_ticks": 45,
+          "requested": 45
+        },
+        {
+          "label": "operator pays out usable towing clearance",
+          "native_ticks": 30,
+          "physical_ticks": 30,
+          "requested": 30
+        },
+        {
+          "label": "real bilge and rough-water harbour recovery",
+          "native_ticks": 1200,
+          "physical_ticks": 1200,
+          "requested": 1200
+        },
+        {
+          "label": "neutral rearm after engineering selection",
+          "native_ticks": 3,
+          "physical_ticks": 3,
+          "requested": 3
+        }
+      ],
+      "native_step_ms": {
+        "p50": 8.476677,
+        "p95": 12.723067,
+        "p99": 17.871838
+      },
+      "native_ticks": 2290,
+      "original_body_ids": [
+        347288381409,
+        347523262449,
+        347590371317,
+        347657480185,
+        347724589053,
+        348395677724,
+        348630558762,
+        348697667630,
+        348764776498,
+        348831885366,
+        349486196820
+      ],
+      "original_casualty_body": 348395677724,
+      "original_roster": true,
+      "peak_load": 1661.8877366321,
+      "physical_ticks": 2289,
+      "pump_start_water": 0.232627450980392,
+      "sampled_native_completions": 2286,
+      "sea": 297,
+      "source_y_max": 311.048370361328,
+      "source_y_min": 289.898803710938,
+      "tow_ticks": 623,
+      "unpowered_casualty": true,
+      "water_before": 0.257647058823529,
+      "water_quantity": 25348530
+    },
+    "passed": true,
+    "platform": "Linux",
+    "rendered_fps": null,
+    "source_revision": "df26d75cdc9a4eeeefa21795361a5136b99b0511",
+    "suite": "pixelboats_harbour_rescue"
+  },
+  "identity": {
+    "exit_code": 0,
+    "native_sha256": "3f475ef1d5f5e61a9774adb9247cc066da471919aae0b96e1f4725c0eba7f04d",
+    "runtime_equivalent_source": "5aa111e23bc50752e4edd08764562264191a5de7",
+    "scope": "local diagnostic selected native; not pinned compiler or owner hardware",
+    "source_revision": "df26d75cdc9a4eeeefa21795361a5136b99b0511"
+  },
+  "log": {
+    "bytes": 17002,
+    "path": "docs/audits/pixelboats-maritime-004/cp08-harbour-rescue-selected.log",
+    "sha256": "d60ccf81263c75f548b85436cd1c3026d172dbce19690f24746f522913faafa5"
+  },
+  "qualification": "local diagnostic; pinned and owner acceptance remain independent",
+  "schema": "pixelboats-maritime-selected-rescue-v1",
+  "strict_completion_parser": "tools/pixelboats/qualify.py at frozen5aa; unchanged27structural requirements and45/30/1200/3phase durations"
+}

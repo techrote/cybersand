@@ -814,7 +814,7 @@ func workbench_restart(candidate: Dictionary) -> bool:
 	var construction_keys: Array = FACE_TUNING + WAVE_TUNING + WAVE_SPILL_SWITCHES + WAVE_SPILL_TUNING + [
 		"workbench_wave_flow","workbench_ballistic","workbench_face_release",
 		"workbench_inertial_signed","workbench_fine_cores","workbench_worker_threads",
-		"pressure_gas_compartment_capacity"]
+		"pressure_gas_compartment_capacity","workbench_pressure_large_repair","workbench_pressure_bulk","workbench_pressure_voyages"]
 	for key: String in construction_keys:
 		if microscenario_liquid_setup.has(key): accepted_water[key] = microscenario_liquid_setup[key]
 	_reload_failed_playable_scene.call_deferred({"workbench":candidate.duplicate(true),
@@ -976,14 +976,26 @@ func workbench_apply(candidate: Dictionary, actors: Array, rectangles: Array, ex
 	# advanced-law comparisons retain their existing ownership and staging.
 	if not preserve_cells and pixelboat_checkpoint.is_empty() and candidate.get("pixelboats") is Dictionary:
 		water_options = water_options.duplicate(true)
+		# Large maritime canvases use the qualified deterministic four-worker
+		# path. This is a fresh scenario choice, never a global solver default
+		# or an override of an explicit request or saved voyage configuration.
+		if extent.x*extent.y >= 1048576 and not water_options.has("workbench_worker_threads"):
+			water_options["workbench_worker_threads"] = 4
 		water_options["workbench_wave_flow"] = str(candidate.pixelboats.solver) == "wave"
 		water_options["workbench_ballistic"] = true
 		water_options["workbench_face_release"] = false
 		water_options["workbench_inertial_signed"] = false
+		water_options["workbench_pressure_bulk"] = str(candidate.pixelboats.solver) == "pressure_bulk"
+		if str(candidate.pixelboats.solver) in ["pressure","pressure_bulk"]:
+			water_options["workbench_pressure_large_repair"]=true
+			water_options["workbench_pressure_voyages"]=true
+		else:
+			water_options.erase("workbench_pressure_large_repair")
+			water_options.erase("workbench_pressure_voyages")
 		if bool(water_options.workbench_wave_flow): water_options["workbench_wave_substeps"] = 2
 	# Preserve present values until native validation. Silently dropping a wrong
 	# type would falsely report that a different/default configuration applied.
-	for key: String in ["workbench_ballistic","workbench_inertial_signed","workbench_face_release","workbench_fine_cores","workbench_wave_flow"]:
+	for key: String in ["workbench_ballistic","workbench_inertial_signed","workbench_face_release","workbench_fine_cores","workbench_wave_flow","workbench_pressure_large_repair","workbench_pressure_bulk","workbench_pressure_voyages"]:
 		if water_options.has(key):
 			if not water_options[key] is bool:
 				microscenario_error = key+" must be boolean; the running World is unchanged."
@@ -2717,6 +2729,8 @@ func _complete_physics_callback(_delta: float, single_step: bool,
 				else:
 					_capture_workbench_water_dependencies(physics_snapshot)
 				_record_completed_playable_course_step()
+				if shared_workbench != null and physics_snapshot != null and shared_workbench.has_method("record_pixelboat_experiment_step"):
+					shared_workbench.record_pixelboat_experiment_step(physics_snapshot)
 				_cadence_rapier_completed(cadence_step_started_usec,cadence_step_completed_usec,physics_snapshot)
 	_publish_physical_body_state()
 	if _pubpres_trace_enabled:
@@ -7108,7 +7122,7 @@ func _publish_workbench_keyboard() -> void:
 			aim = (world_position_from_local_point(pointer,true)-pose.origin).normalized()
 	if aim.length_squared() < 0.0001: aim = Vector2.RIGHT
 	action.aim = aim
-	action.reel = 0.0 if is_boat else float(_workbench_key(KEY_X))-float(_workbench_key(KEY_Z))
+	if not is_boat: action.reel = float(_workbench_key(KEY_X))-float(_workbench_key(KEY_Z))
 	var tool := _workbench_key(KEY_M)
 	var alternate := _workbench_key(KEY_ALT)
 	var drop := _workbench_key(KEY_N)
@@ -7987,7 +8001,13 @@ func finish_texture_upload(world_revision: int, start_usec: int) -> void:
 	# an optional cache hit can exhaust the guard before the pilot is examined.
 	# A new identity is conservative even for identical bytes. Bounds proven
 	# unchanged by the actual patches still carry their own local certificate.
-	var compare_full_contents := not _flight_pacing or paused or shared_workbench == null \
+	# Maritime play needs the exact current/previous images, but an optional
+	# identity cache need not compare every offscreen byte on each Water tick.
+	# Keep the complete images and all uploads; minting a new identity merely
+	# declines a cache hit and cannot certify unexamined material as unchanged.
+	var maritime_owner := shared_workbench != null and shared_workbench.has_method("pilot_id") \
+		and shared_workbench.applied.get("pixelboats") is Dictionary
+	var compare_full_contents := not (_flight_pacing or maritime_owner) or paused or shared_workbench == null \
 		or physical_actor_session == null or next_shape.x * next_shape.y <= PRESENTATION_FRAME_SCAN_BUDGET
 	# Both immutable images already exist for bounded contact crops. On the
 	# large active path the optional byte arrays would retain/release another

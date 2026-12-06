@@ -1,0 +1,371 @@
+{
+  "adverse_compiler": "authenticated hosted CP08 GCC13.3 / GNU ld2.42",
+  "compiled_native_inputs_equal": true,
+  "corrected_compiler": "diagnostic GCC14.2 / GNU ld2.44; not the pinned hosted runtime",
+  "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "interpretation": [
+    "Exact aperture obstruction caused every old-runtime fixture to lose 996 owned Water quanta through adjacent air. This is a custody exchange defect, not Water loss from the total conservative ledger.",
+    "The corrected runtime preserves blocked quantity and mechanism ledgers while actual air discharge and submerged ingress continue.",
+    "The first metadata attempt correctly failed strict admission because ordinary PF exposes its applied Water assignment rather than the optional Wave/B2 override field. The physical 18057 population passed; the corrected receipt reads that actual native assignment.",
+    "quantity_per_cell is recorded from the live internal custody owner; these prescribed fixtures use255. It is not silently relabeled to PF face capacity."
+  ],
+  "native_change_from_cp08": [
+    "godot/native_extension/pixelboat_flooding.inc"
+  ],
+  "native_source": "916c1a1c2db66eb3de2ced2028e8067212da1f6a",
+  "population": {
+    "checks": 18057,
+    "evaluator_contract_tests": 49,
+    "fixtures": 9,
+    "source_and_extracted_mandatory": true,
+    "ticks_per_fixture": 222,
+    "unchanged_original_assertions": true
+  },
+  "results": [
+    {
+      "checks": 18057,
+      "failures": 0,
+      "gzip_sha256": "1be91a3fe45cddd4291c001e0dbd8b55f5aadd0fdb0ef6b78749cea0408fd544",
+      "label": "corrected",
+      "native_sha256": "9624dc78d04723c1df1db47efc6252c7bdbf93d302a682a7c2cb01baeae9b89e",
+      "natural_returncode": 0,
+      "raw_log_sha256": "620a587ce82e858156791e1ef5a5775b6bcfe73515dd935561245a05d31fd476",
+      "records": [
+        {
+          "air_discharge": 4768,
+          "blocked_loss": 0,
+          "exact_water": true,
+          "observed_solver": "wave_flow_v1",
+          "obstruction": "mask",
+          "quantity_per_cell": 255,
+          "solver": "wave_flow_v1",
+          "submerged_ingress": 3304,
+          "ticks": 222
+        },
+        {
+          "air_discharge": 4768,
+          "blocked_loss": 0,
+          "exact_water": true,
+          "observed_solver": "wave_flow_v1",
+          "obstruction": "solid",
+          "quantity_per_cell": 255,
+          "solver": "wave_flow_v1",
+          "submerged_ingress": 3304,
+          "ticks": 222
+        },
+        {
+          "air_discharge": 4768,
+          "blocked_loss": 0,
+          "exact_water": true,
+          "observed_solver": "wave_flow_v1",
+          "obstruction": "outside",
+          "quantity_per_cell": 255,
+          "solver": "wave_flow_v1",
+          "submerged_ingress": 3304,
+          "ticks": 222
+        },
+        {
+          "air_discharge": 4768,
+          "blocked_loss": 0,
+          "exact_water": true,
+          "observed_solver": "pressure_flow_v1",
+          "obstruction": "mask",
+          "quantity_per_cell": 255,
+          "solver": "pressure_flow_v1",
+          "submerged_ingress": 3304,
+          "ticks": 222
+        },
+        {
+          "air_discharge": 4768,
+          "blocked_loss": 0,
+          "exact_water": true,
+          "observed_solver": "pressure_flow_v1",
+          "obstruction": "solid",
+          "quantity_per_cell": 255,
+          "solver": "pressure_flow_v1",
+          "submerged_ingress": 3304,
+          "ticks": 222
+        },
+        {
+          "air_discharge": 4768,
+          "blocked_loss": 0,
+          "exact_water": true,
+          "observed_solver": "pressure_flow_v1",
+          "obstruction": "outside",
+          "quantity_per_cell": 255,
+          "solver": "pressure_flow_v1",
+          "submerged_ingress": 3304,
+          "ticks": 222
+        },
+        {
+          "air_discharge": 4768,
+          "blocked_loss": 0,
+          "exact_water": true,
+          "observed_solver": "pressure_bulk_b2_maritime_v1",
+          "obstruction": "mask",
+          "quantity_per_cell": 255,
+          "solver": "pressure_bulk_b2_maritime_v1",
+          "submerged_ingress": 3304,
+          "ticks": 222
+        },
+        {
+          "air_discharge": 4768,
+          "blocked_loss": 0,
+          "exact_water": true,
+          "observed_solver": "pressure_bulk_b2_maritime_v1",
+          "obstruction": "solid",
+          "quantity_per_cell": 255,
+          "solver": "pressure_bulk_b2_maritime_v1",
+          "submerged_ingress": 3304,
+          "ticks": 222
+        },
+        {
+          "air_discharge": 4768,
+          "blocked_loss": 0,
+          "exact_water": true,
+          "observed_solver": "pressure_bulk_b2_maritime_v1",
+          "obstruction": "outside",
+          "quantity_per_cell": 255,
+          "solver": "pressure_bulk_b2_maritime_v1",
+          "submerged_ingress": 3304,
+          "ticks": 222
+        }
+      ],
+      "retained_log": "corrected.log.gz",
+      "source": "0087161b82b77a1fa054dfaa43b2bb1767771c1c",
+      "validator_accepted": true,
+      "validator_error": null
+    },
+    {
+      "checks": 18057,
+      "failures": 27,
+      "gzip_sha256": "1f3a5cdb6b0ba7a038329bc9c06c1974f23ffacd491a1542646165b575b64097",
+      "label": "hosted_cp08_adverse",
+      "native_sha256": "0421d0f2626dd5d3143d92121f7ec1b8f2a3c0e3532b77cdfe496bd2537bf213",
+      "natural_returncode": 1,
+      "raw_log_sha256": "486b597327581b2031deb3730bc8f62f905af3ca56d14c238e54c65d2ccf1f12",
+      "records": [
+        {
+          "air_discharge": 5655,
+          "blocked_loss": 996,
+          "exact_water": true,
+          "observed_solver": "wave_flow_v1",
+          "obstruction": "mask",
+          "quantity_per_cell": 255,
+          "solver": "wave_flow_v1",
+          "submerged_ingress": 3350,
+          "ticks": 222
+        },
+        {
+          "air_discharge": 5655,
+          "blocked_loss": 996,
+          "exact_water": true,
+          "observed_solver": "wave_flow_v1",
+          "obstruction": "solid",
+          "quantity_per_cell": 255,
+          "solver": "wave_flow_v1",
+          "submerged_ingress": 3350,
+          "ticks": 222
+        },
+        {
+          "air_discharge": 5655,
+          "blocked_loss": 996,
+          "exact_water": true,
+          "observed_solver": "wave_flow_v1",
+          "obstruction": "outside",
+          "quantity_per_cell": 255,
+          "solver": "wave_flow_v1",
+          "submerged_ingress": 3350,
+          "ticks": 222
+        },
+        {
+          "air_discharge": 5655,
+          "blocked_loss": 996,
+          "exact_water": true,
+          "observed_solver": "pressure_flow_v1",
+          "obstruction": "mask",
+          "quantity_per_cell": 255,
+          "solver": "pressure_flow_v1",
+          "submerged_ingress": 3350,
+          "ticks": 222
+        },
+        {
+          "air_discharge": 5655,
+          "blocked_loss": 996,
+          "exact_water": true,
+          "observed_solver": "pressure_flow_v1",
+          "obstruction": "solid",
+          "quantity_per_cell": 255,
+          "solver": "pressure_flow_v1",
+          "submerged_ingress": 3350,
+          "ticks": 222
+        },
+        {
+          "air_discharge": 5655,
+          "blocked_loss": 996,
+          "exact_water": true,
+          "observed_solver": "pressure_flow_v1",
+          "obstruction": "outside",
+          "quantity_per_cell": 255,
+          "solver": "pressure_flow_v1",
+          "submerged_ingress": 3350,
+          "ticks": 222
+        },
+        {
+          "air_discharge": 5655,
+          "blocked_loss": 996,
+          "exact_water": true,
+          "observed_solver": "pressure_bulk_b2_maritime_v1",
+          "obstruction": "mask",
+          "quantity_per_cell": 255,
+          "solver": "pressure_bulk_b2_maritime_v1",
+          "submerged_ingress": 3350,
+          "ticks": 222
+        },
+        {
+          "air_discharge": 5655,
+          "blocked_loss": 996,
+          "exact_water": true,
+          "observed_solver": "pressure_bulk_b2_maritime_v1",
+          "obstruction": "solid",
+          "quantity_per_cell": 255,
+          "solver": "pressure_bulk_b2_maritime_v1",
+          "submerged_ingress": 3350,
+          "ticks": 222
+        },
+        {
+          "air_discharge": 5655,
+          "blocked_loss": 996,
+          "exact_water": true,
+          "observed_solver": "pressure_bulk_b2_maritime_v1",
+          "obstruction": "outside",
+          "quantity_per_cell": 255,
+          "solver": "pressure_bulk_b2_maritime_v1",
+          "submerged_ingress": 3350,
+          "ticks": 222
+        }
+      ],
+      "retained_log": "hosted_cp08_adverse.log.gz",
+      "source": "0087161b82b77a1fa054dfaa43b2bb1767771c1c",
+      "validator_accepted": false,
+      "validator_error": "Unique complete passive-aperture receipts are required"
+    },
+    {
+      "checks": 18057,
+      "failures": 0,
+      "gzip_sha256": "30d689cc9801f51182386c66ae838550fbe09203e936921c19f9abd3fc7d790b",
+      "label": "receipt_override_field_adverse",
+      "native_sha256": "9624dc78d04723c1df1db47efc6252c7bdbf93d302a682a7c2cb01baeae9b89e",
+      "natural_returncode": 0,
+      "raw_log_sha256": "a6068b10ffb70de44e4cd0cdb7fab0314f8ef55cc40bdd532b632b5c661170d7",
+      "records": [
+        {
+          "air_discharge": 4768,
+          "blocked_loss": 0,
+          "exact_water": true,
+          "observed_solver": "wave_flow_v1",
+          "obstruction": "mask",
+          "quantity_per_cell": 255,
+          "solver": "wave_flow_v1",
+          "submerged_ingress": 3304,
+          "ticks": 222
+        },
+        {
+          "air_discharge": 4768,
+          "blocked_loss": 0,
+          "exact_water": true,
+          "observed_solver": "wave_flow_v1",
+          "obstruction": "solid",
+          "quantity_per_cell": 255,
+          "solver": "wave_flow_v1",
+          "submerged_ingress": 3304,
+          "ticks": 222
+        },
+        {
+          "air_discharge": 4768,
+          "blocked_loss": 0,
+          "exact_water": true,
+          "observed_solver": "wave_flow_v1",
+          "obstruction": "outside",
+          "quantity_per_cell": 255,
+          "solver": "wave_flow_v1",
+          "submerged_ingress": 3304,
+          "ticks": 222
+        },
+        {
+          "air_discharge": 4768,
+          "blocked_loss": 0,
+          "exact_water": true,
+          "observed_solver": "",
+          "obstruction": "mask",
+          "quantity_per_cell": 255,
+          "solver": "pressure_flow_v1",
+          "submerged_ingress": 3304,
+          "ticks": 222
+        },
+        {
+          "air_discharge": 4768,
+          "blocked_loss": 0,
+          "exact_water": true,
+          "observed_solver": "",
+          "obstruction": "solid",
+          "quantity_per_cell": 255,
+          "solver": "pressure_flow_v1",
+          "submerged_ingress": 3304,
+          "ticks": 222
+        },
+        {
+          "air_discharge": 4768,
+          "blocked_loss": 0,
+          "exact_water": true,
+          "observed_solver": "",
+          "obstruction": "outside",
+          "quantity_per_cell": 255,
+          "solver": "pressure_flow_v1",
+          "submerged_ingress": 3304,
+          "ticks": 222
+        },
+        {
+          "air_discharge": 4768,
+          "blocked_loss": 0,
+          "exact_water": true,
+          "observed_solver": "pressure_bulk_b2_maritime_v1",
+          "obstruction": "mask",
+          "quantity_per_cell": 255,
+          "solver": "pressure_bulk_b2_maritime_v1",
+          "submerged_ingress": 3304,
+          "ticks": 222
+        },
+        {
+          "air_discharge": 4768,
+          "blocked_loss": 0,
+          "exact_water": true,
+          "observed_solver": "pressure_bulk_b2_maritime_v1",
+          "obstruction": "solid",
+          "quantity_per_cell": 255,
+          "solver": "pressure_bulk_b2_maritime_v1",
+          "submerged_ingress": 3304,
+          "ticks": 222
+        },
+        {
+          "air_discharge": 4768,
+          "blocked_loss": 0,
+          "exact_water": true,
+          "observed_solver": "pressure_bulk_b2_maritime_v1",
+          "obstruction": "outside",
+          "quantity_per_cell": 255,
+          "solver": "pressure_bulk_b2_maritime_v1",
+          "submerged_ingress": 3304,
+          "ticks": 222
+        }
+      ],
+      "retained_log": "receipt_override_field_adverse.log.gz",
+      "source": "f044f6716d90dea337dc5447010eda75088f6f5e",
+      "validator_accepted": false,
+      "validator_error": "An aperture fixture omitted its actual solver, obstruction or complete physical schedule"
+    }
+  ],
+  "schema": "cybersand-pixelboats-aperture-independent-v1",
+  "scope": "Prescribed native Water owners; actual freely moving grounded-casualty recovery and hosted CP10 qualification remain separate gates.",
+  "source": "0087161b82b77a1fa054dfaa43b2bb1767771c1c"
+}

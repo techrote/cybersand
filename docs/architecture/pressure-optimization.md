@@ -153,11 +153,22 @@ allocator overhead, shared engine storage and process RSS; they are not a
 complete World memory figure. C64-E8 and the default Cell carrier remain intact.
 
 The native optimization identity retains encoding version 1 and its domain,
-then hashes six little-endian u64 words: **execution version 4**, variant 1/2,
+then hashes six little-endian u64 words: **execution version 5**, variant 1/2,
 and the four requested budgets in table order. This distinguishes execution
 semantics from the pressure physical parameters. Reference has no optimization
 extension identity. Cache contents, timing counters and certificates are derived,
 not serialized physical authority; save/restore rebuilds them conservatively.
+
+Execution 5 selectively adopts the accepted PressureFlow renaissance dense-repair
+rule. Repairs estimated at or below 4,194,304 cells retain the previous choice.
+Above that floor, dirty columns covering at least three quarters of the index
+use complete reference preparation, apart from an admitted fresh-index warm-up.
+A dense tick immediately after warm-up backs subsequent warm-ups off for 8 to
+256 ticks. Sparse work stays cached. This changes derived execution, not the
+Water law, physical hashes or quantity ledger. The global repair budget remains
+4,194,304. The explicit Workbench option `workbench_pressure_large_repair=true`
+requires PressureFlow Water and admits a 268,435,456-cell budget, recorded in
+the execution identity. An absent or false option keeps the global default.
 
 The full physical hash still distinguishes the applied family/variant policy.
 Requested optimization budgets and their execution identity are bound separately

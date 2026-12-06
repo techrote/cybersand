@@ -1,0 +1,8 @@
+Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)
+Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org
+
+[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2[39m[0m
+PIXELBOATS_SCENE_READY {"boat":1,"height":512,"model":"pixelboat_motor","paused":true,"scene":"mechanical_basin","width":512,"world_generation":1}
+PIXELBOATS_VOYAGE_RESTORED {"actors":1,"extent":"(512, 512)","native_tick":333,"status":"restored"}
+PIXELBOATS_VOYAGE_SAVED {"actors":1,"bytes":10073600,"elapsed_usec":450942,"native_tick":333,"path":"/tmp/pixelboats-b-cp10-persistence/test_pixelboats_voyage_migration/migrated-cp05-v2.cyboat","physical_tick":0,"status":"saved"}
+PIXELBOATS_VOYAGE_MIGRATION_RESULT {"checks":58,"compartments_equal":true,"continued":true,"elapsed_usec":8406988,"external_bytes_equal":true,"failures":[],"legacy_file_sha256":"cefb35d809926460c9e4c5a518e4160d842e13a96cd98e6cdc771174f585632e","legacy_source":"/tmp/pixelboats-cp05-voyages/linux-wet-voyage.cyboat","native_sha256":"f432cc378cb7b32abed80badf4eb9453ab5dd6ebf5f67aca7cc0551a27b26125","passed":true,"pid":848,"platform":"Linux","process_nonce":"e3d26b843e7a0466a3220d0c2458ac58","source_revision":"31c1d54484d606fd74aa74703d7e29171ec25f21","suite":"pixelboats_voyage_migration"}

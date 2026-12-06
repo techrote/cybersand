@@ -1,0 +1,1872 @@
+{
+  "schema": "pixelboats-marine-machinery-local-v1",
+  "recorded_utc": "2026-12-06",
+  "disposition": "Experimental / Draft / HOLD",
+  "scope": "Local diagnostic actual-engine evidence; not hosted pinned runtime qualification or owner physical acceptance.",
+  "platform": {
+    "system": "Linux x86_64",
+    "godot": "4.7.stable.official.5b4e0cb0f",
+    "rapier": "0.35.2",
+    "rendering": "headless",
+    "native_compiler": "host GCC 14 diagnostic drift; pinned hosted compiler qualification remains separate"
+  },
+  "source_attestation": {
+    "note": "Voyage/rescue logs retain the literal local label 292191b18-b-level. This is not a Git SHA. The script commits below fix the tested script contents after local iteration; native build identity is recorded separately. These receipts do not replace a frozen exact-source campaign.",
+    "all_source_changes_are_reversible": true
+  },
+  "acceptance": {
+    "owner_windows11_gpu": false,
+    "rendered_fps": null,
+    "full_source_matched_hosted_campaign": "root/C responsibility",
+    "navigation_thresholds_unchanged": true
+  },
+  "runs": [
+    {
+      "id": "fresh-process-marine-voyage",
+      "passed": true,
+      "completed": true,
+      "exit_code": 0,
+      "matching_script_commit": "2ceaf0dd3b0567fe01b1a887ec4ba4d8d9fc11ed",
+      "matching_script_tree": "bfecf18613b719ecf98a1ac940d33aeadcbc59c4",
+      "native": {
+        "source": "292191b18f2795532e1f8d90d97859b29d4c00fe",
+        "tree": "fbd700aab9653300ad0beab7f88f65f41bb324e0",
+        "sha256": "66e2f9802f4f1d6f806a6d114618df2f3139125ddac8e5a9271723db46fef81e"
+      },
+      "raw_log": {
+        "path": "docs/audits/pixelboats-maritime-004/marine-machinery/marine-voyage-cp08.log",
+        "sha256": "2f1fc9a8b40f16d1b502b97634adf8ca79a27b988ef266127cbca6e38f9c742a",
+        "bytes": 41020
+      },
+      "creator_checks": 37,
+      "reopener_checks": 56.0,
+      "fresh_process": true,
+      "comparison": {
+        "continued_peak_load": 1251.16890009021,
+        "continued_target_distance": 38.7984466552734,
+        "exact_internal_cells": true,
+        "exact_internal_quantity": true,
+        "exact_world_bytes": true,
+        "exact_world_hash": true,
+        "restored_native_tick": 321.0,
+        "saved_native_tick": 321.0
+      },
+      "saved_voyage_sha256": "c92e4fcf45b61d867850e3234100e6fa5685de71d1a40446247cca7569102954",
+      "guarantees": [
+        "exact external native bytes/hash",
+        "exact compartment cells and integer quantities",
+        "same ten physical bodies and momenta at reopening",
+        "actual configured optional trim mode from ordinary Flooding tab",
+        "saved damage/depth integral/pump credit/per-mechanism ledger",
+        "real paused local cable fittings",
+        "held reel neutralized",
+        "same unpowered casualty physically continues under finite tension"
+      ]
+    },
+    {
+      "id": "authored-rough-harbour-rescue",
+      "passed": true,
+      "completed": true,
+      "exit_code": 0,
+      "matching_script_commit": "bf59e4644c6eca8c101ec18755759d40d57256b1",
+      "matching_script_tree": "a873997289522da2527680941fbb81d1c6eece7a",
+      "native": {
+        "source": "292191b18f2795532e1f8d90d97859b29d4c00fe",
+        "tree": "fbd700aab9653300ad0beab7f88f65f41bb324e0",
+        "sha256": "66e2f9802f4f1d6f806a6d114618df2f3139125ddac8e5a9271723db46fef81e"
+      },
+      "raw_log": {
+        "path": "docs/audits/pixelboats-maritime-004/marine-machinery/harbour-rescue-cp08.log",
+        "sha256": "c94a347ca29fa793c3d0c312b132133d12e011acc1d9f5aed14a4abb25ea41c8",
+        "bytes": 16897
+      },
+      "checks": 6923,
+      "operation": {
+        "attached_line": {
+          "angular_residual": 0.0,
+          "brake_work": 0.0,
+          "breaks": 0,
+          "force": [
+            0.0,
+            0.0
+          ],
+          "length": 16.9513969421387,
+          "load": 0.0,
+          "power": 0.0,
+          "raw_load": 0.0,
+          "reason": "",
+          "source_fitting": "bow",
+          "source_point": [
+            339.325317382812,
+            293.607971191406
+          ],
+          "source_torque": 0.0,
+          "state": "attached",
+          "target_instance": 2,
+          "target_part": 0,
+          "target_point": [
+            356.221862792969,
+            292.298522949219
+          ],
+          "target_torque": 0.0,
+          "winch_work": 0.0
+        },
+        "begin_native_tick": 120,
+        "begin_physical_tick": 120,
+        "begin_usec": 10759796,
+        "body_count": 11,
+        "casualty_before": [
+          380.109039306641,
+          299.477508544922
+        ],
+        "casualty_instance": 2,
+        "casualty_model": "pixelboat_survey",
+        "casualty_y_max": 310.042053222656,
+        "casualty_y_min": 290.858306884766,
+        "changed_faces": 2096423,
+        "completed": true,
+        "coupled_step_ms": {
+          "p50": 32.36,
+          "p95": 44.772,
+          "p99": 119.209
+        },
+        "coupled_steps_per_second": 30.9392757283894,
+        "damaged_casualty": true,
+        "driver_active": true,
+        "elapsed_usec": 78411661,
+        "exact_water": true,
+        "final_body_ids": [
+          347472930787,
+          347707811826,
+          347774920694,
+          347842029562,
+          347909138430,
+          348580227101,
+          348815108139,
+          348882217007,
+          348949325875,
+          349016434743,
+          349670746197
+        ],
+        "final_casualty": {
+          "angular_velocity": -0.392077654600143,
+          "budget": 20.0,
+          "control_generation": 2,
+          "controller": {},
+          "definition_hash": "",
+          "force_limit": 0.0,
+          "gravity": 155.999992787838,
+          "inertia": 504.249084472656,
+          "instance_id": 2,
+          "linear_velocity": [
+            -3.58922982215881,
+            6.62685585021973
+          ],
+          "mass": 3.20000004768372,
+          "model": "pixelboat_survey",
+          "position": [
+            203.717788696289,
+            299.166595458984
+          ],
+          "retained_parts": [
+            {
+              "angular_velocity": -0.392077654600143,
+              "linear_velocity": [
+                -3.58922982215881,
+                6.62685585021973
+              ],
+              "position": [
+                203.717788696289,
+                299.166595458984
+              ],
+              "rotation": 0.52230042219162
+            },
+            {
+              "angular_velocity": -0.394120544195175,
+              "linear_velocity": [
+                -3.33991146087646,
+                11.2777309417725
+              ],
+              "position": [
+                192.691711425781,
+                300.640228271484
+              ],
+              "rotation": 0.522275626659393
+            },
+            {
+              "angular_velocity": -0.403602689504623,
+              "linear_velocity": [
+                0.206966832280159,
+                5.156418800354
+              ],
+              "position": [
+                208.222579956055,
+                309.579956054688
+              ],
+              "rotation": 0.522359013557434
+            },
+            {
+              "angular_velocity": -0.419016242027283,
+              "linear_velocity": [
+                3.226811170578,
+                -4.1888222694397
+              ],
+              "position": [
+                232.171524047852,
+                317.36572265625
+              ],
+              "rotation": 0.522231757640839
+            },
+            {
+              "angular_velocity": -0.385191470384598,
+              "linear_velocity": [
+                -9.49781894683838,
+                17.8350009918213
+              ],
+              "position": [
+                175.872375488281,
+                284.958618164062
+              ],
+              "rotation": 0.522312879562378
+            }
+          ],
+          "rotation": 0.52230042219162,
+          "torque_limit": 0.0
+        },
+        "final_casualty_body": 348580227101,
+        "final_line": {
+          "angular_residual": 0.0,
+          "brake_work": 5156.29387215013,
+          "breaks": 0,
+          "force": [
+            0.0,
+            0.0
+          ],
+          "length": 16.0,
+          "load": 0.0,
+          "power": 0.0,
+          "raw_load": 0.0,
+          "reason": "",
+          "source_fitting": "bow",
+          "source_point": [
+            169.747741699219,
+            299.806549072266
+          ],
+          "source_torque": 0.0,
+          "state": "released",
+          "target_instance": 2,
+          "target_part": 0,
+          "target_point": [
+            183.426422119141,
+            285.398071289062
+          ],
+          "target_torque": 0.0,
+          "winch_work": 5286.7223909609
+        },
+        "final_position": [
+          204.027786254883,
+          298.713439941406
+        ],
+        "final_tug": {
+          "angular_velocity": -0.117379873991013,
+          "budget": 20.0,
+          "control_generation": 14,
+          "controller": {},
+          "definition_hash": "",
+          "force_limit": 0.0,
+          "gravity": 155.999992787838,
+          "inertia": 959.335144042969,
+          "instance_id": 1,
+          "linear_velocity": [
+            2.64005732536316,
+            12.5938348770142
+          ],
+          "mass": 6.19999980926514,
+          "model": "pixelboat_tug",
+          "position": [
+            152.896514892578,
+            299.073028564453
+          ],
+          "retained_parts": [
+            {
+              "angular_velocity": -0.117379873991013,
+              "linear_velocity": [
+                2.64005732536316,
+                12.5938348770142
+              ],
+              "position": [
+                152.896514892578,
+                299.073028564453
+              ],
+              "rotation": 0.276902318000793
+            },
+            {
+              "angular_velocity": -0.117526285350323,
+              "linear_velocity": [
+                3.99500250816345,
+                13.8650884628296
+              ],
+              "position": [
+                142.078552246094,
+                310.6328125
+              ],
+              "rotation": 0.276910901069641
+            },
+            {
+              "angular_velocity": -0.118766956031322,
+              "linear_velocity": [
+                4.47127962112427,
+                12.2033348083496
+              ],
+              "position": [
+                156.237838745117,
+                314.656890869141
+              ],
+              "rotation": 0.276900738477707
+            },
+            {
+              "angular_velocity": -0.118444107472897,
+              "linear_velocity": [
+                3.90118980407715,
+                9.56992530822754
+              ],
+              "position": [
+                178.659286499023,
+                309.801483154297
+              ],
+              "rotation": 0.276891201734543
+            },
+            {
+              "angular_velocity": -0.117360711097717,
+              "linear_velocity": [
+                2.18544626235962,
+                15.595606803894
+              ],
+              "position": [
+                127.331939697266,
+                295.214080810547
+              ],
+              "rotation": 0.276908904314041
+            }
+          ],
+          "rotation": 0.276902318000793,
+          "torque_limit": 0.0
+        },
+        "final_water_mass": 0.0,
+        "final_water_quantity": 25348530,
+        "harbour_arrival": [
+          189.825576782227,
+          301.359130859375
+        ],
+        "line_required": false,
+        "measured_phases": [
+          {
+            "label": "finite rescue winch takes up slack",
+            "native_ticks": 44,
+            "physical_ticks": 45,
+            "requested": 45
+          },
+          {
+            "label": "operator pays out usable towing clearance",
+            "native_ticks": 31,
+            "physical_ticks": 30,
+            "requested": 30
+          },
+          {
+            "label": "real bilge and rough-water harbour recovery",
+            "native_ticks": 1200,
+            "physical_ticks": 1200,
+            "requested": 1200
+          },
+          {
+            "label": "neutral rearm after engineering selection",
+            "native_ticks": 3,
+            "physical_ticks": 3,
+            "requested": 3
+          }
+        ],
+        "native_step_ms": {
+          "p50": 10.000935,
+          "p95": 17.349829,
+          "p99": 30.090272
+        },
+        "native_ticks": 2425,
+        "original_body_ids": [
+          347472930787,
+          347707811826,
+          347774920694,
+          347842029562,
+          347909138430,
+          348580227101,
+          348815108139,
+          348882217007,
+          348949325875,
+          349016434743,
+          349670746197
+        ],
+        "original_casualty_body": 348580227101,
+        "original_roster": true,
+        "peak_load": 1312.64590818377,
+        "physical_ticks": 2426,
+        "pump_start_water": 0.229490196078431,
+        "sampled_native_completions": 2422,
+        "sea": 297,
+        "source_y_max": 312.29931640625,
+        "source_y_min": 291.386474609375,
+        "tow_ticks": 775,
+        "unpowered_casualty": true,
+        "water_before": 0.264470588235294,
+        "water_quantity": 25348530
+      },
+      "interpretation": "Actual 1024x512 Archipelago, original Tug/Survey/cargo roster, rough-inlet driver. Ordinary T/Z/Y and W/S/Shift/A/D input, casualty F9 repair/bilge. No body pose, velocity or successful arrival assignment. Timings are contended headless host diagnostics, not owner-GPU performance."
+    },
+    {
+      "id": "submerged-navigation-cp07-baseline",
+      "passed": false,
+      "completed": true,
+      "checks": 6506,
+      "failures": 2,
+      "exit_code": 1,
+      "test_source_lineage": "44c4e8970eece571f79d7253b60d4820ae85789f",
+      "test_file_sha256": "0e6826ae94b863dc075bdecf022bde38f25e7537e08bcd3938c6e5f94f5178df",
+      "native": {
+        "source": "661c7d966ab32c190b7061e5ac40b6488d71a0ce",
+        "tree": "993aa98c326148d149d20078241b05b767904240",
+        "sha256": "0f4da543ccc927073d2c46ba4938801c443e5a2887dbe7d94abb4e7b6c300258"
+      },
+      "raw_log": {
+        "path": "docs/audits/pixelboats-maritime-004/marine-machinery/submerged-cp07-baseline.log",
+        "sha256": "ea7f3d3f60663ac8335a61d19f0334e285f44d8c5a0cee715d19462010cbc2b5",
+        "bytes": 93145
+      },
+      "exact_worst_water_snapshot": {
+        "path": "docs/audits/pixelboats-maritime-004/marine-machinery/submerged-cp07-baseline-snapshot.json.gz",
+        "sha256": "714303653f6c56a48ce37630888de69f072219f12cb465ea653e3fda1ab5819e",
+        "bytes": 4526,
+        "compression": "gzip",
+        "uncompressed_sha256": "b57b2208513e914e60a3b14eb0fcd75e21195af95831c095b7338cee643c1f27",
+        "uncompressed_bytes": 103502
+      },
+      "metrics": {
+        "start": [
+          119.94702911377,
+          157.250015258789
+        ],
+        "finish": [
+          337.094604492188,
+          155.634475708008
+        ],
+        "minimum_y": 155.386077880859,
+        "maximum_y": 157.244110107422,
+        "minimum_immersion": 0.706061372558466,
+        "maximum_pitch": 0.0975233018398285,
+        "maximum_speed": 11.9309816360474,
+        "largest_pump_budget": 510,
+        "horizontal_travel": 217.14757537841803,
+        "phase_windows": {
+          "deep": {
+            "mean": 158.241603393555,
+            "minimum": 157.250015258789,
+            "maximum": 159.452651977539,
+            "max_speed": 0.670551955699921
+          },
+          "ascent": {
+            "mean": 111.989464085897,
+            "minimum": 111.440414428711,
+            "maximum": 112.977798461914,
+            "max_speed": 1.6789847612381
+          },
+          "recovered": {
+            "mean": 97.2125717163086,
+            "minimum": 92.5587005615234,
+            "maximum": 100.75952911377,
+            "max_speed": 13.9700765609741
+          }
+        }
+      },
+      "failed_labels": [
+        "travel remains genuinely submerged under ballast depth control",
+        "same vessel ascends through real tank discharge"
+      ],
+      "fixed_criteria": {
+        "powered_ticks": 1200,
+        "throttle": 0.35,
+        "horizontal_travel_min_cells": 120,
+        "minimum_y_exclusive": 128,
+        "maximum_y_exclusive": 180,
+        "minimum_hydro_immersion_exclusive": 0.9,
+        "maximum_abs_pitch_rad": 0.65,
+        "ascent_target_y": 120,
+        "ascent_mean_tolerance_exclusive": 8,
+        "ascent_ticks": 1200
+      },
+      "claim_boundary": "Continuously traversed a deep finite subsystem basin with real depth/trim tanks. This is not an actual authored Coastal Trench World witness, and the complete navigation criteria did not pass."
+    },
+    {
+      "id": "submerged-navigation-bounded-depletion",
+      "passed": false,
+      "completed": true,
+      "checks": 6506,
+      "failures": 1,
+      "exit_code": 1,
+      "test_source_lineage": "44c4e8970eece571f79d7253b60d4820ae85789f",
+      "test_file_sha256": "0e6826ae94b863dc075bdecf022bde38f25e7537e08bcd3938c6e5f94f5178df",
+      "native": {
+        "source": "1c32e9cfef90b54513c7e8a4c91e3accf7332e7f",
+        "tree": "e24697f27790d1f6f7d201fb0adbb408a9721b49",
+        "sha256": "07c35648d95e7bf5c8a959be0c9b9b3634a78836bca6a138b825b86ccdedde34"
+      },
+      "raw_log": {
+        "path": "docs/audits/pixelboats-maritime-004/marine-machinery/submerged-bounded-depletion.log",
+        "sha256": "e65350a31d004507a509106ad3ba9779245f84943ceac92bceac1b6b73f18c99",
+        "bytes": 94327
+      },
+      "exact_worst_water_snapshot": {
+        "path": "docs/audits/pixelboats-maritime-004/marine-machinery/submerged-bounded-depletion-snapshot.json.gz",
+        "sha256": "5a48265470a4091cbbe19854cf77b1c285ed6555bfc314c0984f72923ac1b8f5",
+        "bytes": 4661,
+        "compression": "gzip",
+        "uncompressed_sha256": "30b4c1ac3480bb748929a3626f55173effd6f0a6812329fd4495b85811973671",
+        "uncompressed_bytes": 103345
+      },
+      "metrics": {
+        "start": [
+          132.228759765625,
+          157.741088867188
+        ],
+        "finish": [
+          351.256988525391,
+          154.879135131836
+        ],
+        "minimum_y": 154.879135131836,
+        "maximum_y": 157.735641479492,
+        "minimum_immersion": 0.8714300057847,
+        "maximum_pitch": 0.0981394648551941,
+        "maximum_speed": 11.9460096359253,
+        "largest_pump_budget": 510,
+        "horizontal_travel": 219.02822875976602,
+        "phase_windows": {
+          "deep": {
+            "mean": 158.572663421631,
+            "minimum": 157.741088867188,
+            "maximum": 159.459625244141,
+            "max_speed": 0.709672272205353
+          },
+          "ascent": {
+            "mean": 112.051564483643,
+            "minimum": 111.376602172852,
+            "maximum": 113.152755737305,
+            "max_speed": 1.89115869998932
+          },
+          "recovered": {
+            "mean": 95.2450301106771,
+            "minimum": 93.6568222045898,
+            "maximum": 97.0741500854492,
+            "max_speed": 7.34069156646729
+          }
+        }
+      },
+      "failed_labels": [
+        "travel remains genuinely submerged under ballast depth control"
+      ],
+      "fixed_criteria": {
+        "powered_ticks": 1200,
+        "throttle": 0.35,
+        "horizontal_travel_min_cells": 120,
+        "minimum_y_exclusive": 128,
+        "maximum_y_exclusive": 180,
+        "minimum_hydro_immersion_exclusive": 0.9,
+        "maximum_abs_pitch_rad": 0.65,
+        "ascent_target_y": 120,
+        "ascent_mean_tolerance_exclusive": 8,
+        "ascent_ticks": 1200
+      },
+      "claim_boundary": "Continuously traversed a deep finite subsystem basin with real depth/trim tanks. This is not an actual authored Coastal Trench World witness, and the complete navigation criteria did not pass."
+    },
+    {
+      "id": "submerged-navigation-observed-envelope",
+      "passed": false,
+      "completed": true,
+      "checks": 6506,
+      "failures": 1,
+      "exit_code": 1,
+      "test_source_lineage": "44c4e8970eece571f79d7253b60d4820ae85789f",
+      "test_file_sha256": "0e6826ae94b863dc075bdecf022bde38f25e7537e08bcd3938c6e5f94f5178df",
+      "native": {
+        "source": "109e0d97f3a43c517856ed7f82d1d0f2f275bb2c",
+        "tree": "69ac73c6dcb55d5b70232724d326f15df50633f0",
+        "sha256": "a76071360ed1e182a876764e7313be664324b2d616a08a557e15d4964b0584e2"
+      },
+      "raw_log": {
+        "path": "docs/audits/pixelboats-maritime-004/marine-machinery/submerged-observed-envelope.log",
+        "sha256": "7106f7df1c569623baec049621b4c8f72eb361d2906368495ebf62ea14f6bb15",
+        "bytes": 94668
+      },
+      "exact_worst_water_snapshot": {
+        "path": "docs/audits/pixelboats-maritime-004/marine-machinery/submerged-observed-envelope-snapshot.json.gz",
+        "sha256": "88166ddd05a598c3a6c756d628e8c81b1efbd391381ef44effb6b58bb2808eb4",
+        "bytes": 4754,
+        "compression": "gzip",
+        "uncompressed_sha256": "e36ae3463fb50e7f0f71576aa50952ba054aa64b5b848e0fbdf3c6c4dd0f99f4",
+        "uncompressed_bytes": 103649
+      },
+      "metrics": {
+        "start": [
+          118.620124816895,
+          157.967803955078
+        ],
+        "finish": [
+          336.701843261719,
+          154.922943115234
+        ],
+        "minimum_y": 154.922943115234,
+        "maximum_y": 157.96174621582,
+        "minimum_immersion": 0.879802753676411,
+        "maximum_pitch": 0.0996309071779251,
+        "maximum_speed": 11.9140214920044,
+        "largest_pump_budget": 510,
+        "horizontal_travel": 218.081718444824,
+        "phase_windows": {
+          "deep": {
+            "mean": 158.962344055176,
+            "minimum": 157.967803955078,
+            "maximum": 160.000091552734,
+            "max_speed": 0.612518727779388
+          },
+          "ascent": {
+            "mean": 112.166843414307,
+            "minimum": 111.255226135254,
+            "maximum": 113.427543640137,
+            "max_speed": 2.44013833999634
+          },
+          "recovered": {
+            "mean": 95.1648929341634,
+            "minimum": 93.0737915039062,
+            "maximum": 97.6320419311523,
+            "max_speed": 8.49245929718018
+          }
+        }
+      },
+      "failed_labels": [
+        "travel remains genuinely submerged under ballast depth control"
+      ],
+      "fixed_criteria": {
+        "powered_ticks": 1200,
+        "throttle": 0.35,
+        "horizontal_travel_min_cells": 120,
+        "minimum_y_exclusive": 128,
+        "maximum_y_exclusive": 180,
+        "minimum_hydro_immersion_exclusive": 0.9,
+        "maximum_abs_pitch_rad": 0.65,
+        "ascent_target_y": 120,
+        "ascent_mean_tolerance_exclusive": 8,
+        "ascent_ticks": 1200
+      },
+      "claim_boundary": "Continuously traversed a deep finite subsystem basin with real depth/trim tanks. This is not an actual authored Coastal Trench World witness, and the complete navigation criteria did not pass."
+    },
+    {
+      "id": "submerged-navigation-observed-envelope-both",
+      "passed": false,
+      "completed": true,
+      "checks": 13010,
+      "failures": 1,
+      "exit_code": 1,
+      "command_arguments": [
+        "--include-tug"
+      ],
+      "test_source_lineage": "44c4e8970eece571f79d7253b60d4820ae85789f",
+      "test_file_sha256": "0e6826ae94b863dc075bdecf022bde38f25e7537e08bcd3938c6e5f94f5178df",
+      "native": {
+        "source": "109e0d97f3a43c517856ed7f82d1d0f2f275bb2c",
+        "tree": "69ac73c6dcb55d5b70232724d326f15df50633f0",
+        "sha256": "a76071360ed1e182a876764e7313be664324b2d616a08a557e15d4964b0584e2"
+      },
+      "raw_log": {
+        "path": "docs/audits/pixelboats-maritime-004/marine-machinery/submerged-observed-envelope-both.log",
+        "sha256": "4ce5873458a35c178cea94dfdc06c99b0980639e1e13c8b3892e869ae22a8216",
+        "bytes": 186496
+      },
+      "vessels": {
+        "pixelboat_survey": {
+          "ballast": 2.0,
+          "trim": -0.953783729998891,
+          "start": [
+            118.620124816895,
+            157.967803955078
+          ],
+          "finish": [
+            336.701843261719,
+            154.922943115234
+          ],
+          "minimum_y": 154.922943115234,
+          "maximum_y": 157.96174621582,
+          "minimum_immersion": 0.879802753676411,
+          "maximum_pitch": 0.0996309071779251,
+          "maximum_speed": 11.9140214920044,
+          "largest_pump_budget": 510,
+          "horizontal_travel": 218.081718444824,
+          "phase_windows": {
+            "deep": {
+              "mean": 158.962344055176,
+              "minimum": 157.967803955078,
+              "maximum": 160.000091552734,
+              "max_speed": 0.612518727779388
+            },
+            "ascent": {
+              "mean": 112.166843414307,
+              "minimum": 111.255226135254,
+              "maximum": 113.427543640137,
+              "max_speed": 2.44013833999634
+            },
+            "recovered": {
+              "mean": 95.1648929341634,
+              "minimum": 93.0737915039062,
+              "maximum": 97.6320419311523,
+              "max_speed": 8.49245929718018
+            }
+          },
+          "all_physical_bounds_pass": false,
+          "emergency_final_water_mass": 0.0,
+          "exact_worst_water_snapshot": {
+            "path": "docs/audits/pixelboats-maritime-004/marine-machinery/submerged-observed-envelope-both-pixelboat_survey-snapshot.json.gz",
+            "sha256": "88166ddd05a598c3a6c756d628e8c81b1efbd391381ef44effb6b58bb2808eb4",
+            "bytes": 4754,
+            "compression": "gzip",
+            "uncompressed_sha256": "e36ae3463fb50e7f0f71576aa50952ba054aa64b5b848e0fbdf3c6c4dd0f99f4",
+            "uncompressed_bytes": 103649
+          }
+        },
+        "pixelboat_tug": {
+          "ballast": 3.57780030317306,
+          "trim": -0.533167740890955,
+          "start": [
+            125.009407043457,
+            157.288726806641
+          ],
+          "finish": [
+            442.285797119141,
+            154.227584838867
+          ],
+          "minimum_y": 153.657867431641,
+          "maximum_y": 157.282638549805,
+          "minimum_immersion": 0.915809382293853,
+          "maximum_pitch": 0.401148229837418,
+          "maximum_speed": 17.3567352294922,
+          "largest_pump_budget": 377,
+          "horizontal_travel": 317.27639007568405,
+          "phase_windows": {
+            "deep": {
+              "mean": 158.272104034424,
+              "minimum": 157.288726806641,
+              "maximum": 159.399017333984,
+              "max_speed": 0.654215753078461
+            },
+            "ascent": {
+              "mean": 112.376863632202,
+              "minimum": 111.749755859375,
+              "maximum": 113.328491210938,
+              "max_speed": 1.49348115921021
+            },
+            "recovered": {
+              "mean": 100.627900314331,
+              "minimum": 88.9671478271484,
+              "maximum": 106.701667785645,
+              "max_speed": 25.5726470947266
+            }
+          },
+          "all_physical_bounds_pass": true,
+          "emergency_final_water_mass": 0.0,
+          "exact_worst_water_snapshot": {
+            "path": "docs/audits/pixelboats-maritime-004/marine-machinery/submerged-observed-envelope-both-pixelboat_tug-snapshot.json.gz",
+            "sha256": "6ce12ed3c350a1b8133e9d0fcd2f492983f93226b59e659bd94142a25886b9df",
+            "bytes": 5203,
+            "compression": "gzip",
+            "uncompressed_sha256": "0bf65130a34f9bc16beedf7cd8a354007988a925c7f5ca12d7f07a8ee4735a94",
+            "uncompressed_bytes": 101729
+          }
+        }
+      },
+      "fixed_criteria": {
+        "powered_ticks": 1200,
+        "throttle": 0.35,
+        "horizontal_travel_min_cells": 120,
+        "minimum_y_exclusive": 128,
+        "maximum_y_exclusive": 180,
+        "minimum_hydro_immersion_exclusive": 0.9,
+        "maximum_abs_pitch_rad": 0.65,
+        "ascent_target_y": 120,
+        "ascent_mean_tolerance_exclusive": 8,
+        "ascent_ticks": 1200
+      },
+      "claim_boundary": "Complete two-vessel population retains one Survey failure. Tug meets every unchanged physical bound within this actual-engine subsystem basin. This does not yet demonstrate the authored Coastal Trench World."
+    },
+    {
+      "id": "trench-tug-navigation-selected-cp08",
+      "passed": true,
+      "completed": true,
+      "checks": 6506,
+      "failures": 0,
+      "exit_code": 0,
+      "matching_script_commit": "ecedb19ee7c8b4a876bcce84c2eb23e10ce5fa31",
+      "matching_script_tree": "64ae49e538d0fb4ee994c9be489af98ccc5e0eca",
+      "test_entrypoint": "godot/tests/test_pixelboats_trench_navigation.gd",
+      "wrapper_commit": "1a3f75c2b2dd0bffd240d00aa3df3ccf437ace93",
+      "native": {
+        "source": "56bc3a1a234bf7b74db8aba0e2df3d9f824a1a29",
+        "tree": "16cec17cdb52464ba94e0bf743a571cf2bebf1ce",
+        "sha256": "3f475ef1d5f5e61a9774adb9247cc066da471919aae0b96e1f4725c0eba7f04d"
+      },
+      "raw_log": {
+        "path": "docs/audits/pixelboats-maritime-004/marine-machinery/trench-tug-navigation-selected-cp08.log",
+        "sha256": "d4d4d3faf4275dc926b4e437f5ded2aa0833c5ba1b793dc3d2e5753fc47c2e77",
+        "bytes": 92738
+      },
+      "exact_worst_water_snapshot": {
+        "path": "docs/audits/pixelboats-maritime-004/marine-machinery/trench-tug-navigation-selected-cp08-snapshot.json.gz",
+        "sha256": "486f3906cc7d3abcdb477b1684502c8e3ad66a41871028ac13551a6b9f1d1595",
+        "bytes": 4838,
+        "compression": "gzip",
+        "uncompressed_sha256": "4a10d417281010ef400e8311ff6f7661985284d331302689da1a8a472b96aa10",
+        "uncompressed_bytes": 101655
+      },
+      "metrics": {
+        "ballast": 3.57780030317306,
+        "trim": -0.533167740890955,
+        "start": [
+          133.135498046875,
+          157.607437133789
+        ],
+        "finish": [
+          449.044982910156,
+          151.762069702148
+        ],
+        "minimum_y": 151.382141113281,
+        "maximum_y": 157.601165771484,
+        "minimum_immersion": 0.957210873217189,
+        "maximum_pitch": 0.441229552030563,
+        "maximum_speed": 17.2773399353027,
+        "largest_pump_budget": 246,
+        "horizontal_travel": 315.909484863281,
+        "phase_windows": {
+          "deep": {
+            "mean": 158.616769765218,
+            "minimum": 157.607437133789,
+            "maximum": 159.692657470703,
+            "max_speed": 0.604072988033295
+          },
+          "ascent": {
+            "mean": 112.68634455363,
+            "minimum": 111.90544128418,
+            "maximum": 113.996994018555,
+            "max_speed": 1.91878914833069
+          },
+          "recovered": {
+            "mean": 102.822471822103,
+            "minimum": 92.4976119995117,
+            "maximum": 109.989112854004,
+            "max_speed": 19.1237106323242
+          }
+        },
+        "emergency_final_water_mass": 0.0
+      },
+      "fixed_criteria": {
+        "powered_ticks": 1200,
+        "throttle": 0.35,
+        "horizontal_travel_min_cells": 120,
+        "minimum_y_exclusive": 128,
+        "maximum_y_exclusive": 180,
+        "minimum_hydro_immersion_exclusive": 0.9,
+        "maximum_abs_pitch_rad": 0.65,
+        "ascent_target_y": 120,
+        "ascent_mean_tolerance_exclusive": 8,
+        "ascent_ticks": 1200
+      },
+      "claim_boundary": "Explicit thin Tug selector, otherwise the complete unchanged 6506-check subsystem witness. Default Survey and full both-vessel tests remain present with their adverse history. This passing bounded-basin result does not claim authored Trench World traversal."
+    },
+    {
+      "id": "survey-navigation-selected-cp08",
+      "passed": true,
+      "completed": true,
+      "checks": 6506,
+      "failures": 0,
+      "exit_code": 0,
+      "matching_script_commit": "7f82fd8a5a7ab0decab8c8d274559049a409af99",
+      "matching_script_tree": "2d1d838adb5bf60c2759fde8ce607d25a75e4173",
+      "test_entrypoint": "godot/tests/test_pixelboats_submerged_navigation.gd",
+      "native": {
+        "source": "56bc3a1a234bf7b74db8aba0e2df3d9f824a1a29",
+        "tree": "16cec17cdb52464ba94e0bf743a571cf2bebf1ce",
+        "sha256": "3f475ef1d5f5e61a9774adb9247cc066da471919aae0b96e1f4725c0eba7f04d"
+      },
+      "raw_log": {
+        "path": "docs/audits/pixelboats-maritime-004/marine-machinery/survey-navigation-selected-cp08.log",
+        "sha256": "69778ac527a107c9fba9f7adb920a3e0e91bbbca4ca6cb379bbb041e854562bd",
+        "bytes": 94837
+      },
+      "exact_worst_water_snapshot": {
+        "path": "docs/audits/pixelboats-maritime-004/marine-machinery/survey-navigation-selected-cp08-snapshot.json.gz",
+        "sha256": "8bc52c7f2268cafcd84548c23030058a91e5537bce344cbf8250cb71339c3537",
+        "bytes": 5241,
+        "compression": "gzip",
+        "uncompressed_sha256": "332400268dad17f97aee03083c6ae5b7dd9b2ed67f5bb21f8157ac9d237da2b5",
+        "uncompressed_bytes": 103402
+      },
+      "metrics": {
+        "ballast": 2.0,
+        "trim": -0.953783729998891,
+        "start": [
+          118.094451904297,
+          158.218521118164
+        ],
+        "finish": [
+          335.987701416016,
+          154.731628417969
+        ],
+        "minimum_y": 154.677185058594,
+        "maximum_y": 158.211685180664,
+        "minimum_immersion": 0.966464046209017,
+        "maximum_pitch": 0.120387360453606,
+        "maximum_speed": 11.9064111709595,
+        "largest_pump_budget": 212,
+        "horizontal_travel": 217.89324951171903,
+        "phase_windows": {
+          "deep": {
+            "mean": 159.349293467204,
+            "minimum": 158.218521118164,
+            "maximum": 160.577529907227,
+            "max_speed": 0.610847651958466
+          },
+          "ascent": {
+            "mean": 112.037246119181,
+            "minimum": 111.300682067871,
+            "maximum": 113.098808288574,
+            "max_speed": 1.5076493024826
+          },
+          "recovered": {
+            "mean": 95.5678981781006,
+            "minimum": 93.7429351806641,
+            "maximum": 98.9246368408203,
+            "max_speed": 10.7560234069824
+          }
+        },
+        "emergency_final_water_mass": 0.0
+      },
+      "fixed_criteria": {
+        "powered_ticks": 1200,
+        "throttle": 0.35,
+        "horizontal_travel_min_cells": 120,
+        "minimum_y_exclusive": 128,
+        "maximum_y_exclusive": 180,
+        "minimum_hydro_immersion_exclusive": 0.9,
+        "maximum_abs_pitch_rad": 0.65,
+        "ascent_target_y": 120,
+        "ascent_mean_tolerance_exclusive": 8,
+        "ascent_ticks": 1200
+      },
+      "claim_boundary": "Original default Survey6506 population, original .35 throttle/1200 powered ticks/>.9 immersion and all other thresholds. Final observed same-owner bow-roof enclosure resolves earlier unsupported interpolation without changing test criteria. Earlier failed runs remain retained."
+    },
+    {
+      "id": "authored-trench-original-ui",
+      "passed": true,
+      "completed": true,
+      "checks": 5720,
+      "failures": [],
+      "exit_code": 0,
+      "matching_script_commit": "ecedb19ee7c8b4a876bcce84c2eb23e10ce5fa31",
+      "matching_script_tree": "64ae49e538d0fb4ee994c9be489af98ccc5e0eca",
+      "test_entrypoint": "godot/tests/test_pixelboats_trench_workbench.gd",
+      "native": {
+        "source": "56bc3a1a234bf7b74db8aba0e2df3d9f824a1a29",
+        "tree": "16cec17cdb52464ba94e0bf743a571cf2bebf1ce",
+        "sha256": "3f475ef1d5f5e61a9774adb9247cc066da471919aae0b96e1f4725c0eba7f04d"
+      },
+      "raw_log": {
+        "path": "docs/audits/pixelboats-maritime-004/marine-machinery/authored-trench-original-ui.log",
+        "sha256": "b80d359b558006d252233c1a5f6f2d96390e71a3bcae12c895b99d19b985ed89",
+        "bytes": 27820
+      },
+      "voyage": {
+        "scene": "coastal_trench",
+        "sea": 297,
+        "extent": [
+          1024,
+          512
+        ],
+        "body_count": 7,
+        "water_quantity": 41633340,
+        "travel": {
+          "finish": [
+            313.548522949219,
+            342.480010986328
+          ],
+          "horizontal_cells": 159.734741210938,
+          "start": [
+            153.813781738281,
+            347.335601806641
+          ]
+        },
+        "original_roster": true,
+        "final_water_quantity": 41633340,
+        "completed": true,
+        "initial_parameters": {
+          "anchor_mode": "physical",
+          "anchor_offset_x": 0.0,
+          "anchor_offset_y": 0.0,
+          "angular_damping": 0.04,
+          "ballast": 3.57780030317306,
+          "base_gravity_multiplier": 1.0,
+          "brace_damping": 3.5,
+          "break_threshold": 5000.0,
+          "drogue_drag": 8.0,
+          "gravity_ramp": 10.0,
+          "initial_breach_a": 0.0,
+          "initial_tank_fill": 0.0,
+          "kick_cooldown": 0.8,
+          "kick_impulse": 42.0,
+          "level_trim": true,
+          "pump_multiplier": 2.5,
+          "reel_speed": 24.0,
+          "shaft_power": 19200.0,
+          "steering_torque": 6400.0,
+          "tether_damping": 28.0,
+          "tether_length": 36.0,
+          "tether_max_force": 3500.0,
+          "tether_slack": 4.0,
+          "tether_stiffness": 180.0,
+          "throttle_slew": 2.4,
+          "thrust_multiplier": 1.0,
+          "trim": -0.533167740890955,
+          "unweight_multiplier": 0.2
+        },
+        "phases": [
+          {
+            "label": "descent and depth hold",
+            "requested_ticks": 1800,
+            "physical_ticks": 1800,
+            "native_ticks": 1801,
+            "elapsed_usec": 53647423,
+            "minimum_y": 307.248596191406,
+            "maximum_y": 355.137176513672,
+            "mean_y": 348.384388326009,
+            "minimum_immersion": 0.691178828206139,
+            "maximum_pitch": 0.426684439182281,
+            "final_water_mass": 1.83317647058824,
+            "actual_parameters": {
+              "anchor_mode": "physical",
+              "anchor_offset_x": 0.0,
+              "anchor_offset_y": 0.0,
+              "angular_damping": 0.04,
+              "ballast": 3.6,
+              "base_gravity_multiplier": 1.0,
+              "brace_damping": 3.5,
+              "break_threshold": 5000.0,
+              "drogue_drag": 8.0,
+              "gravity_ramp": 10.0,
+              "initial_breach_a": 0.0,
+              "initial_tank_fill": 0.0,
+              "kick_cooldown": 0.8,
+              "kick_impulse": 42.0,
+              "level_trim": true,
+              "pump_multiplier": 2.5,
+              "reel_speed": 24.0,
+              "shaft_power": 19200.0,
+              "steering_torque": 6400.0,
+              "tether_damping": 28.0,
+              "tether_length": 36.0,
+              "tether_max_force": 3500.0,
+              "tether_slack": 4.0,
+              "tether_stiffness": 180.0,
+              "throttle_slew": 2.4,
+              "thrust_multiplier": 0.35,
+              "trim": -0.55,
+              "unweight_multiplier": 0.2
+            }
+          },
+          {
+            "label": "continuous submerged propulsion",
+            "requested_ticks": 1200,
+            "physical_ticks": 1200,
+            "native_ticks": 1200,
+            "elapsed_usec": 35471022,
+            "minimum_y": 340.545959472656,
+            "maximum_y": 347.329040527344,
+            "mean_y": 341.820620727539,
+            "minimum_immersion": 0.982105757511519,
+            "maximum_pitch": 0.348923832178116,
+            "final_water_mass": 2.17505882352941,
+            "actual_parameters": {
+              "anchor_mode": "physical",
+              "anchor_offset_x": 0.0,
+              "anchor_offset_y": 0.0,
+              "angular_damping": 0.04,
+              "ballast": 3.6,
+              "base_gravity_multiplier": 1.0,
+              "brace_damping": 3.5,
+              "break_threshold": 5000.0,
+              "drogue_drag": 8.0,
+              "gravity_ramp": 10.0,
+              "initial_breach_a": 0.0,
+              "initial_tank_fill": 0.0,
+              "kick_cooldown": 0.8,
+              "kick_impulse": 42.0,
+              "level_trim": true,
+              "pump_multiplier": 2.5,
+              "reel_speed": 24.0,
+              "shaft_power": 19200.0,
+              "steering_torque": 6400.0,
+              "tether_damping": 28.0,
+              "tether_length": 36.0,
+              "tether_max_force": 3500.0,
+              "tether_slack": 4.0,
+              "tether_stiffness": 180.0,
+              "throttle_slew": 2.4,
+              "thrust_multiplier": 0.35,
+              "trim": -0.55,
+              "unweight_multiplier": 0.2
+            }
+          },
+          {
+            "label": "controlled ascent",
+            "requested_ticks": 1800,
+            "physical_ticks": 1800,
+            "native_ticks": 1801,
+            "elapsed_usec": 51592955,
+            "minimum_y": 315.897552490234,
+            "maximum_y": 342.860076904297,
+            "mean_y": 319.589601135254,
+            "minimum_immersion": 0.826892630842635,
+            "maximum_pitch": 0.131874427199364,
+            "final_water_mass": 1.71749019607843,
+            "actual_parameters": {
+              "anchor_mode": "physical",
+              "anchor_offset_x": 0.0,
+              "anchor_offset_y": 0.0,
+              "angular_damping": 0.04,
+              "ballast": 3.6,
+              "base_gravity_multiplier": 1.0,
+              "brace_damping": 3.5,
+              "break_threshold": 5000.0,
+              "drogue_drag": 8.0,
+              "gravity_ramp": 10.0,
+              "initial_breach_a": 0.0,
+              "initial_tank_fill": 0.0,
+              "kick_cooldown": 0.8,
+              "kick_impulse": 42.0,
+              "level_trim": true,
+              "pump_multiplier": 2.5,
+              "reel_speed": 24.0,
+              "shaft_power": 19200.0,
+              "steering_torque": 6400.0,
+              "tether_damping": 28.0,
+              "tether_length": 36.0,
+              "tether_max_force": 3500.0,
+              "tether_slack": 4.0,
+              "tether_stiffness": 180.0,
+              "throttle_slew": 2.4,
+              "thrust_multiplier": 0.35,
+              "trim": -0.55,
+              "unweight_multiplier": 0.2
+            }
+          },
+          {
+            "label": "emergency surface recovery",
+            "requested_ticks": 900,
+            "physical_ticks": 900,
+            "native_ticks": 900,
+            "elapsed_usec": 23440100,
+            "minimum_y": 303.659057617188,
+            "maximum_y": 319.706634521484,
+            "mean_y": 311.890643473852,
+            "minimum_immersion": 0.214021005218826,
+            "maximum_pitch": 0.300279647111893,
+            "final_water_mass": 0.0,
+            "actual_parameters": {
+              "anchor_mode": "physical",
+              "anchor_offset_x": 0.0,
+              "anchor_offset_y": 0.0,
+              "angular_damping": 0.04,
+              "ballast": 3.6,
+              "base_gravity_multiplier": 1.0,
+              "brace_damping": 3.5,
+              "break_threshold": 5000.0,
+              "drogue_drag": 8.0,
+              "gravity_ramp": 10.0,
+              "initial_breach_a": 0.0,
+              "initial_tank_fill": 0.0,
+              "kick_cooldown": 0.8,
+              "kick_impulse": 42.0,
+              "level_trim": true,
+              "pump_multiplier": 2.5,
+              "reel_speed": 24.0,
+              "shaft_power": 19200.0,
+              "steering_torque": 6400.0,
+              "tether_damping": 28.0,
+              "tether_length": 36.0,
+              "tether_max_force": 3500.0,
+              "tether_slack": 4.0,
+              "tether_stiffness": 180.0,
+              "throttle_slew": 2.4,
+              "thrust_multiplier": 0.35,
+              "trim": -0.55,
+              "unweight_multiplier": 0.2
+            }
+          }
+        ]
+      },
+      "claim_boundary": "Actual authored1024x512 Coastal Trench and original seven-body roster. F9 tank controls and keyboard propulsion cover the measured underwater reach, controlled ascent and emergency recovery. This is not a full8192x1024 expedition or owner-GPU result.",
+      "retained_ui_adverse": "The then-current F9 Apply also rounded untouched ballast3.5778003 to3.6 and trim-0.5331677 to-0.55 through displayed control steps. These runs record that actual resulting loading. Root subsequently fixed changed-field-only application in045475408/caf7ae8bc; its exact-loading rerun is recorded separately when complete."
+    },
+    {
+      "id": "authored-trench-phase-receipts",
+      "passed": true,
+      "completed": true,
+      "checks": 5730,
+      "failures": [],
+      "exit_code": 0,
+      "matching_script_commit": "7f82fd8a5a7ab0decab8c8d274559049a409af99",
+      "matching_script_tree": "2d1d838adb5bf60c2759fde8ce607d25a75e4173",
+      "test_entrypoint": "godot/tests/test_pixelboats_trench_workbench.gd",
+      "native": {
+        "source": "56bc3a1a234bf7b74db8aba0e2df3d9f824a1a29",
+        "tree": "16cec17cdb52464ba94e0bf743a571cf2bebf1ce",
+        "sha256": "3f475ef1d5f5e61a9774adb9247cc066da471919aae0b96e1f4725c0eba7f04d"
+      },
+      "raw_log": {
+        "path": "docs/audits/pixelboats-maritime-004/marine-machinery/authored-trench-phase-receipts.log",
+        "sha256": "546d0073e3e3f768d00869f9509380731242f51b0a1bb3ce544638bbd0a3fdcd",
+        "bytes": 28456
+      },
+      "voyage": {
+        "scene": "coastal_trench",
+        "sea": 297,
+        "extent": [
+          1024,
+          512
+        ],
+        "body_count": 7,
+        "water_quantity": 41633340,
+        "travel": {
+          "finish": [
+            313.548522949219,
+            342.480010986328
+          ],
+          "horizontal_cells": 159.734741210938,
+          "start": [
+            153.813781738281,
+            347.335601806641
+          ]
+        },
+        "original_roster": true,
+        "final_water_quantity": 41633340,
+        "completed": true,
+        "initial_parameters": {
+          "anchor_mode": "physical",
+          "anchor_offset_x": 0.0,
+          "anchor_offset_y": 0.0,
+          "angular_damping": 0.04,
+          "ballast": 3.57780030317306,
+          "base_gravity_multiplier": 1.0,
+          "brace_damping": 3.5,
+          "break_threshold": 5000.0,
+          "drogue_drag": 8.0,
+          "gravity_ramp": 10.0,
+          "initial_breach_a": 0.0,
+          "initial_tank_fill": 0.0,
+          "kick_cooldown": 0.8,
+          "kick_impulse": 42.0,
+          "level_trim": true,
+          "pump_multiplier": 2.5,
+          "reel_speed": 24.0,
+          "shaft_power": 19200.0,
+          "steering_torque": 6400.0,
+          "tether_damping": 28.0,
+          "tether_length": 36.0,
+          "tether_max_force": 3500.0,
+          "tether_slack": 4.0,
+          "tether_stiffness": 180.0,
+          "throttle_slew": 2.4,
+          "thrust_multiplier": 1.0,
+          "trim": -0.533167740890955,
+          "unweight_multiplier": 0.2
+        },
+        "original_body_ids": [
+          347707811811,
+          347942692849,
+          348009801717,
+          348076910585,
+          348144019453,
+          348798330907,
+          349150652459
+        ],
+        "final_body_ids": [
+          347707811811,
+          347942692849,
+          348009801717,
+          348076910585,
+          348144019453,
+          348798330907,
+          349150652459
+        ],
+        "final_water_mass": 0.0,
+        "exact_water": true,
+        "ordinary_f9_controls": true,
+        "phases": [
+          {
+            "label": "descent and depth hold",
+            "requested_ticks": 1800,
+            "physical_ticks": 1800,
+            "native_ticks": 1800,
+            "elapsed_usec": 80118144,
+            "minimum_y": 307.084442138672,
+            "maximum_y": 355.137176513672,
+            "mean_y": 348.384388326009,
+            "minimum_immersion": 0.691178828206139,
+            "maximum_pitch": 0.426684439182281,
+            "final_water_mass": 1.83317647058824,
+            "actual_parameters": {
+              "anchor_mode": "physical",
+              "anchor_offset_x": 0.0,
+              "anchor_offset_y": 0.0,
+              "angular_damping": 0.04,
+              "ballast": 3.6,
+              "base_gravity_multiplier": 1.0,
+              "brace_damping": 3.5,
+              "break_threshold": 5000.0,
+              "drogue_drag": 8.0,
+              "gravity_ramp": 10.0,
+              "initial_breach_a": 0.0,
+              "initial_tank_fill": 0.0,
+              "kick_cooldown": 0.8,
+              "kick_impulse": 42.0,
+              "level_trim": true,
+              "pump_multiplier": 2.5,
+              "reel_speed": 24.0,
+              "shaft_power": 19200.0,
+              "steering_torque": 6400.0,
+              "tether_damping": 28.0,
+              "tether_length": 36.0,
+              "tether_max_force": 3500.0,
+              "tether_slack": 4.0,
+              "tether_stiffness": 180.0,
+              "throttle_slew": 2.4,
+              "thrust_multiplier": 0.35,
+              "trim": -0.55,
+              "unweight_multiplier": 0.2
+            },
+            "exact_water": true,
+            "final_water_quantity": 41633340,
+            "observed_native_completions": 1801
+          },
+          {
+            "label": "continuous submerged propulsion",
+            "requested_ticks": 1200,
+            "physical_ticks": 1200,
+            "native_ticks": 1201,
+            "elapsed_usec": 51833409,
+            "minimum_y": 340.545959472656,
+            "maximum_y": 347.329040527344,
+            "mean_y": 341.820080403101,
+            "minimum_immersion": 0.982105757511519,
+            "maximum_pitch": 0.348923832178116,
+            "final_water_mass": 2.17505882352941,
+            "actual_parameters": {
+              "anchor_mode": "physical",
+              "anchor_offset_x": 0.0,
+              "anchor_offset_y": 0.0,
+              "angular_damping": 0.04,
+              "ballast": 3.6,
+              "base_gravity_multiplier": 1.0,
+              "brace_damping": 3.5,
+              "break_threshold": 5000.0,
+              "drogue_drag": 8.0,
+              "gravity_ramp": 10.0,
+              "initial_breach_a": 0.0,
+              "initial_tank_fill": 0.0,
+              "kick_cooldown": 0.8,
+              "kick_impulse": 42.0,
+              "level_trim": true,
+              "pump_multiplier": 2.5,
+              "reel_speed": 24.0,
+              "shaft_power": 19200.0,
+              "steering_torque": 6400.0,
+              "tether_damping": 28.0,
+              "tether_length": 36.0,
+              "tether_max_force": 3500.0,
+              "tether_slack": 4.0,
+              "tether_stiffness": 180.0,
+              "throttle_slew": 2.4,
+              "thrust_multiplier": 0.35,
+              "trim": -0.55,
+              "unweight_multiplier": 0.2
+            },
+            "exact_water": true,
+            "final_water_quantity": 41633340,
+            "observed_native_completions": 1200
+          },
+          {
+            "label": "controlled ascent",
+            "requested_ticks": 1800,
+            "physical_ticks": 1800,
+            "native_ticks": 1801,
+            "elapsed_usec": 74446277,
+            "minimum_y": 315.897552490234,
+            "maximum_y": 342.860076904297,
+            "mean_y": 319.590500745486,
+            "minimum_immersion": 0.826892630842635,
+            "maximum_pitch": 0.131874427199364,
+            "final_water_mass": 1.71749019607843,
+            "actual_parameters": {
+              "anchor_mode": "physical",
+              "anchor_offset_x": 0.0,
+              "anchor_offset_y": 0.0,
+              "angular_damping": 0.04,
+              "ballast": 3.6,
+              "base_gravity_multiplier": 1.0,
+              "brace_damping": 3.5,
+              "break_threshold": 5000.0,
+              "drogue_drag": 8.0,
+              "gravity_ramp": 10.0,
+              "initial_breach_a": 0.0,
+              "initial_tank_fill": 0.0,
+              "kick_cooldown": 0.8,
+              "kick_impulse": 42.0,
+              "level_trim": true,
+              "pump_multiplier": 2.5,
+              "reel_speed": 24.0,
+              "shaft_power": 19200.0,
+              "steering_torque": 6400.0,
+              "tether_damping": 28.0,
+              "tether_length": 36.0,
+              "tether_max_force": 3500.0,
+              "tether_slack": 4.0,
+              "tether_stiffness": 180.0,
+              "throttle_slew": 2.4,
+              "thrust_multiplier": 0.35,
+              "trim": -0.55,
+              "unweight_multiplier": 0.2
+            },
+            "exact_water": true,
+            "final_water_quantity": 41633340,
+            "observed_native_completions": 1799
+          },
+          {
+            "label": "emergency surface recovery",
+            "requested_ticks": 900,
+            "physical_ticks": 900,
+            "native_ticks": 901,
+            "elapsed_usec": 37096785,
+            "minimum_y": 303.659057617188,
+            "maximum_y": 319.706634521484,
+            "mean_y": 311.913111775716,
+            "minimum_immersion": 0.214021005218826,
+            "maximum_pitch": 0.300279647111893,
+            "final_water_mass": 0.0,
+            "actual_parameters": {
+              "anchor_mode": "physical",
+              "anchor_offset_x": 0.0,
+              "anchor_offset_y": 0.0,
+              "angular_damping": 0.04,
+              "ballast": 3.6,
+              "base_gravity_multiplier": 1.0,
+              "brace_damping": 3.5,
+              "break_threshold": 5000.0,
+              "drogue_drag": 8.0,
+              "gravity_ramp": 10.0,
+              "initial_breach_a": 0.0,
+              "initial_tank_fill": 0.0,
+              "kick_cooldown": 0.8,
+              "kick_impulse": 42.0,
+              "level_trim": true,
+              "pump_multiplier": 2.5,
+              "reel_speed": 24.0,
+              "shaft_power": 19200.0,
+              "steering_torque": 6400.0,
+              "tether_damping": 28.0,
+              "tether_length": 36.0,
+              "tether_max_force": 3500.0,
+              "tether_slack": 4.0,
+              "tether_stiffness": 180.0,
+              "throttle_slew": 2.4,
+              "thrust_multiplier": 0.35,
+              "trim": -0.55,
+              "unweight_multiplier": 0.2
+            },
+            "exact_water": true,
+            "final_water_quantity": 41633340,
+            "observed_native_completions": 902
+          }
+        ]
+      },
+      "claim_boundary": "Actual authored1024x512 Coastal Trench and original seven-body roster. F9 tank controls and keyboard propulsion cover the measured underwater reach, controlled ascent and emergency recovery. This is not a full8192x1024 expedition or owner-GPU result.",
+      "retained_ui_adverse": "The then-current F9 Apply also rounded untouched ballast3.5778003 to3.6 and trim-0.5331677 to-0.55 through displayed control steps. These runs record that actual resulting loading. Root subsequently fixed changed-field-only application in045475408/caf7ae8bc; its exact-loading rerun is recorded separately when complete."
+    },
+    {
+      "id": "authored-trench-exact-loading",
+      "passed": true,
+      "completed": true,
+      "checks": 5734,
+      "failures": [],
+      "exit_code": 0,
+      "matching_script_commit": "093ac9890b9f850a0d2e87b82e62f79d974df911",
+      "matching_script_tree": "2b33bef7a01151cbc02d846815c253f6bb29d8ee",
+      "test_entrypoint": "godot/tests/test_pixelboats_trench_workbench.gd",
+      "native": {
+        "source": "56bc3a1a234bf7b74db8aba0e2df3d9f824a1a29",
+        "tree": "16cec17cdb52464ba94e0bf743a571cf2bebf1ce",
+        "sha256": "3f475ef1d5f5e61a9774adb9247cc066da471919aae0b96e1f4725c0eba7f04d"
+      },
+      "raw_log": {
+        "path": "docs/audits/pixelboats-maritime-004/marine-machinery/authored-trench-exact-loading.log",
+        "sha256": "49a9648f4358075149da9d9f4d523a41463eb3af0ba97a8d86dd05c9a2cc28a0",
+        "bytes": 29183
+      },
+      "voyage": {
+        "scene": "coastal_trench",
+        "sea": 297,
+        "extent": [
+          1024,
+          512
+        ],
+        "body_count": 7,
+        "water_quantity": 41633340,
+        "travel": {
+          "finish": [
+            313.555236816406,
+            342.457946777344
+          ],
+          "horizontal_cells": 174.247161865234,
+          "start": [
+            139.308074951172,
+            347.340270996094
+          ]
+        },
+        "original_roster": true,
+        "final_water_quantity": 41633340,
+        "completed": true,
+        "initial_parameters": {
+          "anchor_mode": "physical",
+          "anchor_offset_x": 0.0,
+          "anchor_offset_y": 0.0,
+          "angular_damping": 0.04,
+          "ballast": 3.57780030317306,
+          "base_gravity_multiplier": 1.0,
+          "brace_damping": 3.5,
+          "break_threshold": 5000.0,
+          "drogue_drag": 8.0,
+          "gravity_ramp": 10.0,
+          "initial_breach_a": 0.0,
+          "initial_tank_fill": 0.0,
+          "kick_cooldown": 0.8,
+          "kick_impulse": 42.0,
+          "level_trim": true,
+          "pump_multiplier": 2.5,
+          "reel_speed": 24.0,
+          "shaft_power": 19200.0,
+          "steering_torque": 6400.0,
+          "tether_damping": 28.0,
+          "tether_length": 36.0,
+          "tether_max_force": 3500.0,
+          "tether_slack": 4.0,
+          "tether_stiffness": 180.0,
+          "throttle_slew": 2.4,
+          "thrust_multiplier": 1.0,
+          "trim": -0.533167740890955,
+          "unweight_multiplier": 0.2
+        },
+        "loading_receipts": [
+          {
+            "after": {
+              "ballast": 3.57780030317306,
+              "shaft_power": 19200.0,
+              "trim": -0.533167740890955
+            },
+            "before": {
+              "ballast": 3.57780030317306,
+              "shaft_power": 19200.0,
+              "trim": -0.533167740890955
+            },
+            "target": 345.0,
+            "unchanged": true
+          },
+          {
+            "after": {
+              "ballast": 3.57780030317306,
+              "shaft_power": 19200.0,
+              "trim": -0.533167740890955
+            },
+            "before": {
+              "ballast": 3.57780030317306,
+              "shaft_power": 19200.0,
+              "trim": -0.533167740890955
+            },
+            "target": 317.0,
+            "unchanged": true
+          }
+        ],
+        "original_body_ids": [
+          347707811811,
+          347942692849,
+          348009801717,
+          348076910585,
+          348144019453,
+          348798330907,
+          349150652459
+        ],
+        "final_body_ids": [
+          347707811811,
+          347942692849,
+          348009801717,
+          348076910585,
+          348144019453,
+          348798330907,
+          349150652459
+        ],
+        "final_water_mass": 0.0,
+        "exact_water": true,
+        "ordinary_f9_controls": true,
+        "phases": [
+          {
+            "label": "descent and depth hold",
+            "requested_ticks": 1800,
+            "physical_ticks": 1800,
+            "native_ticks": 1800,
+            "elapsed_usec": 72552224,
+            "minimum_y": 307.083862304688,
+            "maximum_y": 354.923950195312,
+            "mean_y": 348.356862284342,
+            "minimum_immersion": 0.691178877180129,
+            "maximum_pitch": 0.439109325408936,
+            "exact_water": true,
+            "final_water_quantity": 41633340,
+            "observed_native_completions": 1801,
+            "final_water_mass": 1.85513725490196,
+            "actual_parameters": {
+              "anchor_mode": "physical",
+              "anchor_offset_x": 0.0,
+              "anchor_offset_y": 0.0,
+              "angular_damping": 0.04,
+              "ballast": 3.57780030317306,
+              "base_gravity_multiplier": 1.0,
+              "brace_damping": 3.5,
+              "break_threshold": 5000.0,
+              "drogue_drag": 8.0,
+              "gravity_ramp": 10.0,
+              "initial_breach_a": 0.0,
+              "initial_tank_fill": 0.0,
+              "kick_cooldown": 0.8,
+              "kick_impulse": 42.0,
+              "level_trim": true,
+              "pump_multiplier": 2.5,
+              "reel_speed": 24.0,
+              "shaft_power": 19200.0,
+              "steering_torque": 6400.0,
+              "tether_damping": 28.0,
+              "tether_length": 36.0,
+              "tether_max_force": 3500.0,
+              "tether_slack": 4.0,
+              "tether_stiffness": 180.0,
+              "throttle_slew": 2.4,
+              "thrust_multiplier": 0.35,
+              "trim": -0.533167740890955,
+              "unweight_multiplier": 0.2
+            }
+          },
+          {
+            "label": "continuous submerged propulsion",
+            "requested_ticks": 1200,
+            "physical_ticks": 1200,
+            "native_ticks": 1200,
+            "elapsed_usec": 52122228,
+            "minimum_y": 340.679748535156,
+            "maximum_y": 347.334197998047,
+            "mean_y": 341.975758972168,
+            "minimum_immersion": 0.982653267073452,
+            "maximum_pitch": 0.307187974452972,
+            "exact_water": true,
+            "final_water_quantity": 41633340,
+            "observed_native_completions": 1200,
+            "final_water_mass": 2.20196078431373,
+            "actual_parameters": {
+              "anchor_mode": "physical",
+              "anchor_offset_x": 0.0,
+              "anchor_offset_y": 0.0,
+              "angular_damping": 0.04,
+              "ballast": 3.57780030317306,
+              "base_gravity_multiplier": 1.0,
+              "brace_damping": 3.5,
+              "break_threshold": 5000.0,
+              "drogue_drag": 8.0,
+              "gravity_ramp": 10.0,
+              "initial_breach_a": 0.0,
+              "initial_tank_fill": 0.0,
+              "kick_cooldown": 0.8,
+              "kick_impulse": 42.0,
+              "level_trim": true,
+              "pump_multiplier": 2.5,
+              "reel_speed": 24.0,
+              "shaft_power": 19200.0,
+              "steering_torque": 6400.0,
+              "tether_damping": 28.0,
+              "tether_length": 36.0,
+              "tether_max_force": 3500.0,
+              "tether_slack": 4.0,
+              "tether_stiffness": 180.0,
+              "throttle_slew": 2.4,
+              "thrust_multiplier": 0.35,
+              "trim": -0.533167740890955,
+              "unweight_multiplier": 0.2
+            }
+          },
+          {
+            "label": "controlled ascent",
+            "requested_ticks": 1800,
+            "physical_ticks": 1800,
+            "native_ticks": 1800,
+            "elapsed_usec": 81283630,
+            "minimum_y": 316.707672119141,
+            "maximum_y": 342.740844726562,
+            "mean_y": 317.414562174479,
+            "minimum_immersion": 0.845726437094942,
+            "maximum_pitch": 0.145137831568718,
+            "exact_water": true,
+            "final_water_quantity": 41633340,
+            "observed_native_completions": 1800,
+            "final_water_mass": 1.57945098039216,
+            "actual_parameters": {
+              "anchor_mode": "physical",
+              "anchor_offset_x": 0.0,
+              "anchor_offset_y": 0.0,
+              "angular_damping": 0.04,
+              "ballast": 3.57780030317306,
+              "base_gravity_multiplier": 1.0,
+              "brace_damping": 3.5,
+              "break_threshold": 5000.0,
+              "drogue_drag": 8.0,
+              "gravity_ramp": 10.0,
+              "initial_breach_a": 0.0,
+              "initial_tank_fill": 0.0,
+              "kick_cooldown": 0.8,
+              "kick_impulse": 42.0,
+              "level_trim": true,
+              "pump_multiplier": 2.5,
+              "reel_speed": 24.0,
+              "shaft_power": 19200.0,
+              "steering_torque": 6400.0,
+              "tether_damping": 28.0,
+              "tether_length": 36.0,
+              "tether_max_force": 3500.0,
+              "tether_slack": 4.0,
+              "tether_stiffness": 180.0,
+              "throttle_slew": 2.4,
+              "thrust_multiplier": 0.35,
+              "trim": -0.533167740890955,
+              "unweight_multiplier": 0.2
+            }
+          },
+          {
+            "label": "emergency surface recovery",
+            "requested_ticks": 900,
+            "physical_ticks": 900,
+            "native_ticks": 900,
+            "elapsed_usec": 40648519,
+            "minimum_y": 305.170257568359,
+            "maximum_y": 320.015441894531,
+            "mean_y": 312.592431030273,
+            "minimum_immersion": 0.330234629932425,
+            "maximum_pitch": 0.444213807582855,
+            "exact_water": true,
+            "final_water_quantity": 41633340,
+            "observed_native_completions": 899,
+            "final_water_mass": 0.0,
+            "actual_parameters": {
+              "anchor_mode": "physical",
+              "anchor_offset_x": 0.0,
+              "anchor_offset_y": 0.0,
+              "angular_damping": 0.04,
+              "ballast": 3.57780030317306,
+              "base_gravity_multiplier": 1.0,
+              "brace_damping": 3.5,
+              "break_threshold": 5000.0,
+              "drogue_drag": 8.0,
+              "gravity_ramp": 10.0,
+              "initial_breach_a": 0.0,
+              "initial_tank_fill": 0.0,
+              "kick_cooldown": 0.8,
+              "kick_impulse": 42.0,
+              "level_trim": true,
+              "pump_multiplier": 2.5,
+              "reel_speed": 24.0,
+              "shaft_power": 19200.0,
+              "steering_torque": 6400.0,
+              "tether_damping": 28.0,
+              "tether_length": 36.0,
+              "tether_max_force": 3500.0,
+              "tether_slack": 4.0,
+              "tether_stiffness": 180.0,
+              "throttle_slew": 2.4,
+              "thrust_multiplier": 0.35,
+              "trim": -0.533167740890955,
+              "unweight_multiplier": 0.2
+            }
+          }
+        ]
+      },
+      "ui_precision_fix": [
+        "045475408",
+        "caf7ae8bc"
+      ],
+      "claim_boundary": "Complete actual authored1024x512 Trench on exact retained geometry-derived loading, all original durations and physical thresholds. No pose, velocity, Water or success is assigned. Seven original body IDs and complete Water close at every reported phase. Full largest-canvas traversal and owner-GPU acceptance remain separate."
+    },
+    {
+      "id": "fresh-process-marine-voyage-selected-cp08",
+      "passed": true,
+      "completed": true,
+      "exit_code": 0,
+      "matching_script_commit": "8a625298de98506f5e3bc249ad786464d5699e6c",
+      "matching_script_tree": "0b55de50ee180d6cd601e13ae0abb7cc673454d3",
+      "native": {
+        "source": "56bc3a1a234bf7b74db8aba0e2df3d9f824a1a29",
+        "tree": "16cec17cdb52464ba94e0bf743a571cf2bebf1ce",
+        "sha256": "3f475ef1d5f5e61a9774adb9247cc066da471919aae0b96e1f4725c0eba7f04d"
+      },
+      "raw_log": {
+        "path": "docs/audits/pixelboats-maritime-004/marine-machinery/marine-voyage-selected-cp08.log",
+        "sha256": "3b061de3f852a8e22338364690d5206fd45780555f06ad0e1bf800689055d38d",
+        "bytes": 40991
+      },
+      "creator_checks": 37,
+      "reopener_checks": 56.0,
+      "fresh_process": true,
+      "comparison": {
+        "continued_peak_load": 1512.31287335241,
+        "continued_target_distance": 40.8720741271973,
+        "exact_internal_cells": true,
+        "exact_internal_quantity": true,
+        "exact_world_bytes": true,
+        "exact_world_hash": true,
+        "restored_native_tick": 321.0,
+        "saved_native_tick": 321.0
+      },
+      "saved_voyage_sha256": "79978a92d4f7787650173f05ed216fb7349d2e91f238e7e6ee14a99b7c77e7dd",
+      "guarantees": [
+        "exact external native bytes/hash",
+        "exact compartment cells and integer quantities",
+        "same ten physical bodies and momenta at reopening",
+        "actual configured optional trim mode from ordinary Flooding tab",
+        "saved damage/depth integral/pump credit/per-mechanism ledger",
+        "real paused local cable fittings",
+        "held reel neutralized",
+        "same unpowered casualty physically continues under finite tension"
+      ],
+      "saved_voyage_retained": true,
+      "claim_boundary": "Local diagnostic selected-native repeat; pinned hosted and portable delivery qualification is recorded independently."
+    }
+  ],
+  "remaining_limits": [
+    "Both original Survey and explicit Trench Tug now pass their complete unchanged6506 subsystem populations on cumulative native3f475. All prior Survey failures are retained. Actual authored Trench local voyages also pass; full8192x1024 travel and owner physical acceptance remain separate.",
+    "The optional finite trim governor cannot right an empty or saturated tank, guarantee capsize recovery, or overcome deficient displacement.",
+    "Deep PF discharge can remain blocked by full exterior cells. Pressure voyage qualification does not establish deep PF neutral navigation.",
+    "Hydraulic actuator efficiency and an onboard finite energy store are not modeled.",
+    "Full pinned Linux/Windows source and portable qualification plus owner physical acceptance remain separate."
+  ]
+}

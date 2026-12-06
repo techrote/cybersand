@@ -33,7 +33,11 @@ static func draw_owned_water(canvas: CanvasItem, flooding: Dictionary, hull_pose
 				var polygon := PackedVector2Array()
 				for corner: Vector2 in [Vector2(left,bottom-fraction),Vector2(left+1,bottom-fraction),Vector2(left+1,bottom),Vector2(left,bottom)]:
 					polygon.append(world_to_screen.call(hull_pose*corner))
-				canvas.draw_colored_polygon(polygon,Color(0.12,0.67,1.0,0.90))
+				# This is always an affine four-corner cell rectangle. Submit the
+				# quad directly: a one-byte wet fraction can be thinner than the
+				# general polygon triangulator's epsilon after camera projection.
+				# Its true projected area is retained, including subpixel amounts.
+				canvas.draw_primitive(polygon,PackedColorArray([Color(0.12,0.67,1.0,0.90)]),PackedVector2Array())
 				drawn+=1
 		if show_boundaries:
 			var left := origin.x+compartment*COLUMNS

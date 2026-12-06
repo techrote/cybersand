@@ -206,6 +206,7 @@ void World::rebuild_pressure_index() {
     for (std::size_t i = 0; i < cache.columns.size(); ++i) cache.mark(true, i, 0, config_.chunk_size - 1);
     for (std::size_t i = 0; i < cache.rows.size(); ++i) cache.mark(false, i, 0, config_.chunk_size - 1);
     ++pressure_->optimization.index_rebuilds;
+    cache.fresh_index = true;
 }
 
 void World::invalidate_pressure_certificates(ChunkCoord coord, std::int32_t min_x, std::int32_t min_y,
@@ -339,7 +340,7 @@ std::int64_t World::pressure_lateral_gradient(std::int64_t x, std::int64_t y) co
         ? static_cast<std::int64_t>(self.cells[at.index].state_a_value()) + self.pressure->cells[at.index].overfill
         : static_cast<std::int64_t>(head)) + stiffness * self.pressure->cells[at.index].overfill;
     const auto sample = [&](std::int64_t nx) -> std::optional<std::int64_t> {
-        if (transient_obstacle_at(nx,y) != 0U) return std::nullopt;
+        if (obstacle_at(nx,y) != 0U) return std::nullopt;
         const auto target = address(nx,y); const auto* chunk = find_chunk(target.chunk);
         if (chunk == nullptr) return 0;
         const auto material = chunk->cells[target.index].material_value();
@@ -409,9 +410,9 @@ bool World::pressure_motion_is_noop(std::int64_t x, std::int64_t y, JobEffects* 
         // Failed gravity/diagonal probes report actual body contacts. Keep those
         // probes whenever a current or newly approached mask is in the stencil.
         for (std::int32_t dy=-2;dy<=2;++dy) for(std::int32_t dx=-2;dx<=2;++dx)
-            if (transient_obstacle_at(x+dx,y+dy)!=0U) return false;
+            if (obstacle_at(x+dx,y+dy)!=0U) return false;
         const auto blocked = [&](std::int64_t tx, std::int64_t ty) {
-            const auto material=stored_material(tx,ty);
+            const auto material=material_at(tx,ty);
             if (MaterialRules::is_hard_surface(material)) return true;
             if (material!=Material::Water) return false;
             return stored_state_a(tx,ty)==maximum;

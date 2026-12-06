@@ -16,6 +16,7 @@
 #include <godot_cpp/variant/packed_byte_array.hpp>
 #include <godot_cpp/variant/packed_float32_array.hpp>
 #include <godot_cpp/variant/packed_int32_array.hpp>
+#include <godot_cpp/variant/packed_int64_array.hpp>
 #include <godot_cpp/variant/string.hpp>
 #include <godot_cpp/variant/vector2.hpp>
 #include <godot_cpp/variant/vector2i.hpp>
@@ -208,6 +209,7 @@ private:
 
     struct BodyObservation {
         Vector2 impulse{};
+        Vector2 water_overlap_excluded{};
         Vector2 bearing{};
         Vector2 correction{};
         std::uint64_t contacts = 0;
@@ -314,6 +316,15 @@ private:
         bool enabled = false, bilge = false;
         std::int32_t valve_mask = 0;
         double ingress_per_second = 8, bilge_per_second = 12;
+        bool marine = false, emergency_blow = false, damage_enabled = false;
+        std::array<double,2> breaches{};
+        std::array<Vector2,2> breach_points{};
+        double tank_fill = -1, tank_trim = 0, tank_rate = 24;
+    };
+    enum PixelboatTransfer : std::size_t {
+        kLegacyIngress,kLegacyDischarge,kValveIngress,kBallastIngress,kBallastDischarge,
+        kBilgeDischarge,kEmergencyDischarge,kBreachIngress,kBreachDischarge,
+        kTrimTransfer,kManifoldTransfer,kPixelboatTransferCount
     };
     struct PixelboatFloodState {
         cybersand::pixelboat::Compartments water{};
@@ -322,6 +333,9 @@ private:
         std::uint64_t cumulative_ingress = 0, cumulative_discharge = 0;
         std::uint32_t last_ingress = 0, last_discharge = 0;
         std::array<double,2> ingress_credit{}, bilge_credit{};
+        std::array<double,2> breach_credit{};
+        std::array<std::uint64_t,kPixelboatTransferCount> transfer_ledger{};
+        double tank_credit=0;
         Vector2 incoming_momentum{};
         double last_dt = 1./60.;
         std::uint16_t quantum = 255;
@@ -347,6 +361,7 @@ private:
     };
     struct Workbench {
         String response;
+        bool pressure_voyages = false;
         WorkbenchSample sample;
         // Reused heap-owned parse destination: no population-sized stack frame
         // or allocation during an ordinary physical publication.

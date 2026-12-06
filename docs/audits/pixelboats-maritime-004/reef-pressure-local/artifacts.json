@@ -1,0 +1,208 @@
+{
+  "scope": "Local diagnostic; not owner hardware or hosted pinned qualification. All adverse criteria retained.",
+  "source_commits": {
+    "blocked_aperture": "cc18b080c",
+    "head": "2fb3e1f33",
+    "head_fixture": "54f93d488",
+    "optional_coordinates_and_voyage": "08b841608",
+    "exposed_reef_and_clearance": "6a9f90137",
+    "base_reef_witness": "eca95c91e",
+    "root_loading": "45f7b9127"
+  },
+  "native_builds": {
+    "previous_selected": "3f475ef1d5f5e61a9774adb9247cc066da471919aae0b96e1f4725c0eba7f04d",
+    "blocked_only": "9624dc78d04723c1df1db47efc6252c7bdbf93d302a682a7c2cb01baeae9b89e",
+    "corrected_head": "f432cc378cb7b32abed80badf4eb9453ab5dd6ebf5f67aca7cc0551a27b26125",
+    "corrected_native_source": "0dc08f448522c1af5ac104312ece6938adfbffdf",
+    "corrected_native_tree": "2b97a1dd7428b791ace354cba389c93fd160070d"
+  },
+  "working_source_identity": "Corrected native tests used54f93d488. Actual Reef and voyage receipts additionally name local authored-coordinate deltas subsequently committed unchanged as08b841608 and6a9f90137. These are diagnostic source provenance, not a hosted exact-package claim.",
+  "artifacts": [
+    {
+      "file": "docs/audits/pixelboats-maritime-004/reef-pressure-local/pixelboats-b-reef-recovery-cp10.log",
+      "sha256": "c33d886ae1650ecc2da36d9aaa35c21b31418c75608c1b53c9fc45b92f446177",
+      "bytes": 31418,
+      "result": {
+        "checks": 2423,
+        "failures": [
+          "actual breach Water exceeds full-assembly displacement capacity",
+          "flooded original Skiff remains grounded below the surface route",
+          "original casualty physically rises clear of grounding and refloats",
+          "complete actual Reef grounding and recovery"
+        ],
+        "passed": false,
+        "native_sha256": "3f475ef1d5f5e61a9774adb9247cc066da471919aae0b96e1f4725c0eba7f04d",
+        "source_revision": "8df2035f7-reef-witness-local"
+      }
+    },
+    {
+      "file": "docs/audits/pixelboats-maritime-004/reef-pressure-local/pixelboats-b-reef-recovery-guard-cp10.log",
+      "sha256": "d349124da3e9608fcadeb5ae798bb199c03b51850d6d76847c94f029807f755f",
+      "bytes": 31261,
+      "result": {
+        "checks": 2425,
+        "failures": [
+          "actual breach Water exceeds full-assembly displacement capacity",
+          "flooded original Skiff remains grounded below the surface route",
+          "original casualty physically rises clear of grounding and refloats",
+          "complete actual Reef grounding and recovery"
+        ],
+        "passed": false,
+        "native_sha256": "9624dc78d04723c1df1db47efc6252c7bdbf93d302a682a7c2cb01baeae9b89e",
+        "source_revision": "345a53f39"
+      }
+    },
+    {
+      "file": "docs/audits/pixelboats-maritime-004/reef-pressure-local/pixelboats-b-reef-recovery-exposed-cp10.log",
+      "sha256": "42e62f0685f0e7bdc11feb745dda59e7a38ef136747b3220d6b526e170352237",
+      "bytes": 32005,
+      "result": {
+        "checks": 2430,
+        "failures": [
+          "actual breach Water exceeds full-assembly displacement capacity",
+          "flooded original Skiff remains grounded below the surface route",
+          "original casualty physically rises clear of grounding and refloats",
+          "complete actual Reef grounding and recovery"
+        ],
+        "passed": false,
+        "native_sha256": "9624dc78d04723c1df1db47efc6252c7bdbf93d302a682a7c2cb01baeae9b89e",
+        "source_revision": "345a53f39-exposed-fore-plate-local"
+      }
+    },
+    {
+      "file": "docs/audits/pixelboats-maritime-004/reef-pressure-local/pixelboats-b-reef-breach-stencil-exact-cp10.log",
+      "sha256": "f4a1f987e9017bbe09cd12ce70b992f0667a440b7a23ff37e2868ec339096fd5",
+      "bytes": 26590,
+      "result": {
+        "joined_owner": true,
+        "sample_pose_found": true,
+        "native_tick": 1201,
+        "physical_tick": 1200,
+        "owner_id": 6,
+        "sampled": {
+          "epoch": 2,
+          "pose": "[X: (0.616007, 0.78774), Y: (-0.78774, 0.616007), O: (318.1823, 308.5712)]",
+          "sample": 1202,
+          "session": 2
+        },
+        "aperture": [
+          335.895355224609,
+          323.917236328125
+        ],
+        "native": "9624dc78d04723c1df1db47efc6252c7bdbf93d302a682a7c2cb01baeae9b89e",
+        "source": "345a53f39-exposed-terminal-stencil-v2"
+      }
+    },
+    {
+      "file": "docs/audits/pixelboats-maritime-004/reef-pressure-local/pixelboats-b-aperture-original-cp09.log",
+      "sha256": "cdb4ff45fd088df87a6e3e87fa90a2f006104abd893fe0a3b7bd137d16237115",
+      "bytes": 11586,
+      "result": {
+        "checks": 12034,
+        "failures": 21,
+        "passed": false,
+        "completed": true,
+        "source_revision": "eca95c91e-aperture-witness-local"
+      }
+    },
+    {
+      "file": "docs/audits/pixelboats-maritime-004/reef-pressure-local/pixelboats-b-aperture-original-deep-cp09.log",
+      "sha256": "7c2fc59e48cd9c9d090bf2c4e4090c603930a4197a52ea4be319329bf5ddd469",
+      "bytes": 10391,
+      "result": {
+        "checks": 12034,
+        "failures": 18,
+        "passed": false,
+        "completed": true,
+        "source_revision": "cc18b080c-deep-positive-control"
+      }
+    },
+    {
+      "file": "docs/audits/pixelboats-maritime-004/reef-pressure-local/pixelboats-b-aperture-original-nine-cp09.log",
+      "sha256": "2f2d7859072a77ace2aa01b34cd0c5af4ce070ebb3b2e59362bc4c25c9a2e9bc",
+      "bytes": 13767,
+      "result": {
+        "checks": 18057,
+        "failures": 27,
+        "passed": false,
+        "completed": true,
+        "source_revision": "345a53f39"
+      }
+    },
+    {
+      "file": "docs/audits/pixelboats-maritime-004/reef-pressure-local/pixelboats-b-aperture-corrected-cp10.log",
+      "sha256": "59177aead86e4f3a6d512fb7b00b20e82dcd2183902cbc5c346593adbc61275b",
+      "bytes": 4772,
+      "result": {
+        "checks": 18057,
+        "failures": 0,
+        "passed": true,
+        "completed": true,
+        "source_revision": "345a53f39"
+      }
+    },
+    {
+      "file": "docs/audits/pixelboats-maritime-004/reef-pressure-local/pixelboats-b-breach-head-original-cp10.log",
+      "sha256": "78ed8784fc3e13ffd1e39a3fd68b9759bf0baa9b62bca2ab6625da41e688296b",
+      "bytes": 39793,
+      "result": {
+        "checks": 23054,
+        "failures": 15,
+        "passed": false,
+        "completed": true,
+        "native_sha256": "9624dc78d04723c1df1db47efc6252c7bdbf93d302a682a7c2cb01baeae9b89e",
+        "source_revision": "2fb3e1f33-head-fixture-baseline"
+      }
+    },
+    {
+      "file": "docs/audits/pixelboats-maritime-004/reef-pressure-local/pixelboats-b-breach-head-corrected-cp10.log",
+      "sha256": "6a92c84f02704f75a8325844e95e59ca830964c74d67dff0e250502fbf9aef06",
+      "bytes": 33840,
+      "result": {
+        "checks": 23054,
+        "failures": 0,
+        "passed": true,
+        "completed": true,
+        "native_sha256": "f432cc378cb7b32abed80badf4eb9453ab5dd6ebf5f67aca7cc0551a27b26125",
+        "source_revision": "54f93d488"
+      }
+    },
+    {
+      "file": "docs/audits/pixelboats-maritime-004/reef-pressure-local/pixelboats-b-aperture-head-cp10.log",
+      "sha256": "8e2a3a422ea0d4c6f3b5878574bfb463b160738c1ff15e48beff64fe9d56fa9d",
+      "bytes": 4772,
+      "result": {
+        "checks": 18057,
+        "failures": 0,
+        "passed": true,
+        "completed": true,
+        "source_revision": "54f93d488"
+      }
+    },
+    {
+      "file": "docs/audits/pixelboats-maritime-004/reef-pressure-local/pixelboats-b-reef-recovery-head-cp10.log",
+      "sha256": "6bdc09d83fb6092c40b293f47b968c4be0fb3ef9a40ac0d1ec5952db3394d65a",
+      "bytes": 30212,
+      "result": {
+        "checks": 2428,
+        "failures": [],
+        "passed": true,
+        "native_sha256": "f432cc378cb7b32abed80badf4eb9453ab5dd6ebf5f67aca7cc0551a27b26125",
+        "source_revision": "54f93d488-exposed-fore-plate-local"
+      }
+    },
+    {
+      "file": "docs/audits/pixelboats-maritime-004/reef-pressure-local/pixelboats-b-authored-aperture-voyage-cp10.log",
+      "sha256": "d5d72f9fe73edf633817b47f841b3765e2f8d12940cfc977fd55dafcaa19532c",
+      "bytes": 41275,
+      "result": {
+        "checks": 39,
+        "failures": [],
+        "passed": true,
+        "completed": true,
+        "native_sha256": "f432cc378cb7b32abed80badf4eb9453ab5dd6ebf5f67aca7cc0551a27b26125",
+        "source_revision": "54f93d488-authored-aperture-local"
+      }
+    }
+  ]
+}

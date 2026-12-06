@@ -12,6 +12,29 @@ void expect(bool condition,const char* name) {
     if (!condition) {++failures; if (failures<20) std::cerr<<"FAIL "<<name<<'\n';}
 }
 bool near(double a,double b,double tolerance=1e-8) {return std::abs(a-b)<=tolerance;}
+void trim_pump_witnesses() {
+    using namespace cybersand::pixelboat;
+    std::mt19937 random(0x940004);
+    for (std::uint16_t quantum:{std::uint16_t{16},std::uint16_t{255}}) {
+        Compartments water;
+        water.receive(0,53U*quantum+1U,quantum);
+        water.receive(1,17U*quantum+3U,quantum);
+        const auto total=water.quantity();
+        for (unsigned tick=0;tick<2000;++tick) {
+            const std::size_t from=random()%2U,to=1U-from;
+            const auto budget=static_cast<std::uint32_t>(random()%(8U*quantum));
+            const auto expected=std::min({static_cast<std::uint64_t>(budget),water.quantity(from),water.room(to,quantum)});
+            expect(water.transfer(from,to,budget,quantum)==expected,"trim pump obeys source, receiver and actuator bounds");
+            expect(water.quantity()==total,"internal trim never changes total owned Water");
+            expect(water.valid(quantum),"internal trim preserves every cell capacity");
+        }
+        const auto before=water.cells;
+        expect(water.transfer(0,0,100,quantum)==0,"self pump refused");
+        expect(water.transfer(2,0,100,quantum)==0,"unknown source pump refused");
+        expect(water.transfer(0,2,100,quantum)==0,"unknown destination pump refused");
+        expect(water.transfer(0,1,100,0)==0 && water.cells==before,"malformed pump never mutates either tank");
+    }
+}
 // Frozen pre-optimization relaxation reference: exact state comparison, not
 // only total water conservation. The original sort and movement budget remain.
 void legacy_relax(cybersand::pixelboat::Compartments& target,double gx,double gy,std::uint16_t quantum,std::uint64_t tick) {
@@ -130,6 +153,37 @@ void manifold_witnesses() {
     }
 }
 
+void marine_witnesses() {
+    using namespace cybersand::pixelboat;
+    for (const std::uint16_t q:{1U,255U,4095U,65535U}) {
+        for (unsigned percent=0;percent<=100;++percent) for (int trim=-10;trim<=10;++trim) {
+            const auto target=ballast_targets(percent*.01,trim*.1,q);
+            const auto neutral=ballast_targets(percent*.01,0,q);
+            expect(target[0]+target[1]==neutral[0]+neutral[1],"trim preserves exact target Water inventory");
+            expect(target[0]<=84ULL*q && target[1]<=84ULL*q,"controlled targets stay inside both real tanks");
+            expect(trim<=0 || target[1]>=target[0],"positive trim places Water forward");
+        }
+    }
+    expect(ballast_targets(-1,0,255)==std::array<std::uint64_t,2>{},"dormant target has no demand");
+    expect(ballast_targets(NAN,0,255)==std::array<std::uint64_t,2>{},"nonfinite target rejected");
+    Compartments tank;
+    expect(tank.head_at(0,-7,3,0,1,255)==0,"dry tank has no outward head");
+    tank.receive(0,84U*255U,255);
+    expect(near(tank.head_at(0,-7,3,0,1,255),6),"full upright tank head follows its actual six-cell geometry");
+    expect(near(tank.head_at(0,-7,-3,0,-1,255),6),"capsized full tank head reverses with gravity");
+    expect(tank.head_at(1,7,3,0,1,255)==0,"isolated empty fore tank has no fictitious stern pressure");
+    const auto retained=tank.cells;
+    for (int n=0;n<720;++n) {
+        const double angle=n*.017453292519943295;
+        const auto head=tank.head_at(0,-7,3,std::sin(angle),std::cos(angle),255);
+        expect(std::isfinite(head) && head>=0 && head<=32,"arbitrary-orientation head remains bounded");
+    }
+    expect(tank.cells==retained,"pressure sampling never redistributes Water");
+    expect(breach_rate(0,100)==0 && breach_rate(1,0)==0,"sealed or balanced breach has zero demand");
+    expect(near(breach_rate(.5,16),16) && near(breach_rate(.5,-16),-16),"pressure reversal reverses bounded breach direction");
+    expect(breach_rate(1,4)>breach_rate(1,1) && breach_rate(1,100)==32,"orifice demand grows with head and respects fixed ceiling");
+    expect(breach_rate(NAN,2)==0 && breach_rate(1,NAN)==0,"nonfinite breach input cannot actuate");
+}
 }
 int main() {
     using namespace cybersand::pixelboat;
@@ -186,6 +240,8 @@ int main() {
     expect(tank.mass_properties(q,std::numeric_limits<double>::infinity()).mass==0,"invalid density rejected");
     equivalence_witnesses();
     manifold_witnesses();
+    marine_witnesses();
+    trim_pump_witnesses();
     std::cout<<"{\"suite\":\"pixelboat_compartments\",\"checks\":"<<checks
         <<",\"relaxation_ticks\":12600,\"transfer_cycles\":10000,\"failures\":"<<failures<<"}\n";
     return failures?1:0;
