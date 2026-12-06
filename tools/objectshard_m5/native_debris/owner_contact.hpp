@@ -92,8 +92,12 @@ inline bool unit_square_intersects(Pos from_q,Pos to_q,Pos obstacle)noexcept {
         std::max(from_q.x,to_q.x)>low_x&&std::min(from_q.x,to_q.x)<high_x;
     return unit_square_contact(from_q,to_q,obstacle).intersects;
 }
-template<class Blocked,class Mask>
-ObservedFiniteHit observed_finite_prefix(Pos from,Pos to,Blocked&& blocked,Mask&& mask){
+struct PrefixInvariantCell {
+    constexpr bool operator()(Pos)const noexcept{return true;}
+};
+template<class Blocked,class Mask,class Invariant=PrefixInvariantCell>
+ObservedFiniteHit observed_finite_prefix(Pos from,Pos to,Blocked&& blocked,Mask&& mask,
+        Invariant&& invariant=Invariant{}){
     const int dx=to.x-from.x,dy=to.y-from.y;
     const int count=std::max(std::abs(dx),std::abs(dy));
     Pos last=from;const auto begin=centre(from);
@@ -104,19 +108,18 @@ ObservedFiniteHit observed_finite_prefix(Pos from,Pos to,Blocked&& blocked,Mask&
     for(int i=1;i<=count;++i){
         const Pos next{from.x+nearest(dx*i,count),from.y+nearest(dy*i,count)};
         const auto end=centre(next);MaskSweepContact first{};bool found=false;
-        // An axis prefix adds exactly one positive-area carrier. Unmasked
-        // native occupancy and peer-path misses are fixed during this call.
-        // An ignored owner mask is endpoint-specific, so encountering one
-        // restores the complete original prefix scan for subsequent steps.
+        // Cache prior axis-prefix cells only while their occupancy decisions
+        // are endpoint-invariant. Ignored masks and moving-peer paths require
+        // the complete prefix to be reconsidered at every later endpoint.
         if(axis_clear){
-            if(i==1&&(blocked(from,end)||mask(from)))axis_clear=false;
+            if(i==1&&(blocked(from,end)||mask(from)||!invariant(from)))axis_clear=false;
             else {
                 if(blocked(next,end)){
                     auto contact=unit_square_contact(begin,end,next);
                     contact.mask_id=mask(next);
                     return {{last,true},contact,begin,end};
                 }
-                axis_clear=mask(next)==0;
+                axis_clear=mask(next)==0&&invariant(next);
                 last=next;continue;
             }
         }

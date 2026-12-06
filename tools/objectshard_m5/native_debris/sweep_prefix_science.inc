@@ -58,6 +58,21 @@ void sweep_prefix_science() {
                 ++observations;
             }
         }
+    for(const Pos direction:std::array<Pos,4>{{{1,0},{-1,0},{0,1},{0,-1}}}){
+        const Pos from{10,10},to{10+4*direction.x,10+4*direction.y},peer{10+direction.x,10+direction.y};
+        auto offset=[&](Pos p){return direction.x?(p.x-10)*direction.x:(p.y-10)*direction.y;};
+        auto blocked=[&](Pos cell,Pos end){return cell==peer&&offset(floor_cell(end))>2;};
+        auto mask=[](Pos){return std::uint16_t{};};
+        const auto expected=reference_prefix(from,to,blocked,mask);
+        const auto actual=observed_finite_prefix(from,to,blocked,mask,[&](Pos cell){return cell!=peer;});
+        check(actual.hit.last==expected.hit.last&&actual.hit.blocked==expected.hit.blocked&&
+            actual.contact.entry==expected.contact.entry&&actual.contact.blocker==expected.contact.blocker,
+            "unmasked moving peer permission belongs to each candidate endpoint");
+        const auto invalid=observed_finite_prefix(from,to,blocked,mask);
+        check(invalid.hit.last!=expected.hit.last||invalid.hit.blocked!=expected.hit.blocked,
+            "independent oracle rejects incorrect invariant-peer declaration");
+        ++observations;
+    }
     std::cout<<"{\"case\":\"definitive004-prefix-query-equivalence-v1\",\"observations\":"
         <<observations<<",\"status\":\"PASS\"}\n";
 }

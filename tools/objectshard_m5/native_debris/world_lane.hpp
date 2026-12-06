@@ -869,13 +869,13 @@ public:
                     const Pos target=uses_peer_mechanics()?prepared_pieces_[piece_index].target:
                         Pos{origin.x+p.v.x*int(segment)/int(placement_segments),
                             origin.y+displacement_y*int(segment)/int(placement_segments)};
-                    auto obstacle=[&](Pos cell){
+                    auto obstacle=[&](Pos cell,Pos endpoint){
                         const bool occupied=blocked(cell,source);
                         if(occupied&&inside(cell)&&cell!=source){
                             const auto peer=claims_.find(key(cell));
                             if(peer!=claims_.end()){
                                 if(uses_peer_mechanics()&&!masked(cell)&&
-                                    completed_peer_path_miss(piece_index,peer->second.index,target)){
+                                    completed_peer_path_miss(piece_index,peer->second.index,endpoint)){
                                     ++stats_.peer_path_misses;return false;
                                 }
                                 active_peer=true;
@@ -905,10 +905,11 @@ public:
                                             }
                                     }
                                 }
-                                return obstacle(cell);
+                                return obstacle(cell,end_q);
                             };
                             const auto observed=observed_finite_prefix(floor_cell(p.q),floor_cell(target),
-                                observed_obstacle,[&](Pos cell){return inside(cell)?w_.transient_obstacle_at(cell.x,cell.y):std::uint16_t{};});
+                                observed_obstacle,[&](Pos cell){return inside(cell)?w_.transient_obstacle_at(cell.x,cell.y):std::uint16_t{};},
+                                [&](Pos cell){return !uses_peer_mechanics()||cell==source||!inside(cell)||!claims_.contains(key(cell));});
                             result=observed.hit;
                             peer_contact=observed.contact;
                             if(!result.blocked||!observed.contact.mask_id||!owner_contact_resolver_)break;
@@ -954,8 +955,10 @@ public:
                             // its still-authoritative protected destination.
                             ++stats_.owner_contact_holds;return defer();
                         }
-                    }else result=contact_==Contact::finite?
-                        finite_prefix(floor_cell(p.q),floor_cell(target),obstacle):sweep(p.q,target,obstacle);
+                    }else {
+                        auto blocked_at_target=[&](Pos cell){return obstacle(cell,target);};
+                        result=contact_==Contact::finite?finite_prefix(floor_cell(p.q),floor_cell(target),blocked_at_target):sweep(p.q,target,blocked_at_target);
+                    }
                     dest=result.last;hit=result.blocked;
                     if(!inside(floor_cell(target))&&!hit)hit=true;
                     p.q=hit?centre(dest):target;
