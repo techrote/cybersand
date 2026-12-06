@@ -1965,51 +1965,61 @@ std::uint8_t World::deterministic_random(std::int64_t x, std::int64_t y,
 
 bool World::rule_is_active(Material material, std::uint16_t state_a_value,
                            std::uint8_t state_b_value) const noexcept {
-    const auto& definition = MaterialRules::descriptor(material);
-    if (!definition.current_rule_available) return false;
-    const auto kernel = definition.kernel;
-    // wave_flow_v1 owns Water motion in bulk; the per-cell kernel never runs.
-    if (kernel == RuleKernel::Water && wave_ != nullptr) return false;
-    switch (kernel) {
-        case RuleKernel::None:
-            return false;
-        case RuleKernel::Combustible:
-            return state_b_value != 0;
-        case RuleKernel::Metal:
-            return state_b_value != 0;
-        case RuleKernel::Plant:
-        case RuleKernel::Fungus:
-            return state_a_value != 0 || state_b_value != 0;
-        case RuleKernel::Sand:
-        case RuleKernel::Water:
-        case RuleKernel::Gas:
-        case RuleKernel::Cloner:
-        case RuleKernel::Fire:
-        case RuleKernel::Lava:
-        case RuleKernel::Ice:
-        case RuleKernel::Acid:
-        case RuleKernel::Stone:
-        case RuleKernel::Dust:
-        case RuleKernel::Mite:
-        case RuleKernel::Oil:
-        case RuleKernel::Rocket:
-        case RuleKernel::Seed:
-        case RuleKernel::YieldingLiquid:
-        case RuleKernel::Steam:
-        case RuleKernel::Gunpowder:
-        case RuleKernel::Coal:
-        case RuleKernel::Cement:
-        case RuleKernel::Spark:
-        case RuleKernel::MoltenGlass:
-        case RuleKernel::Foam:
-        case RuleKernel::RenaissanceExotic:
-        case RuleKernel::LivingPlant:
-        case RuleKernel::LivingSpore:
-        case RuleKernel::LivingCritter:
-        case RuleKernel::ArtisticMatter:
-        case RuleKernel::LivingLaboratory:
-        case RuleKernel::Megaflora:
-            return true;
+    // Immutable projection of the authoritative catalogue. Classifying activity
+    // does not depend on descriptor fields other than current_rule_available
+    // and kernel; those fields never change during a World's lifetime.
+    enum class Activity : std::uint8_t { Never, Always, StateB, EitherState, Water };
+    static constexpr auto activity = [] {
+        std::array<Activity, 256> result{};
+        for (std::size_t id = 0; id < result.size(); ++id) {
+            const auto& definition = material_definition(static_cast<Material>(id));
+            if (!definition.current_rule_available) continue;
+            switch (definition.kernel) {
+                case RuleKernel::None: break;
+                case RuleKernel::Water: result[id] = Activity::Water; break;
+                case RuleKernel::Combustible:
+                case RuleKernel::Metal: result[id] = Activity::StateB; break;
+                case RuleKernel::Plant:
+                case RuleKernel::Fungus: result[id] = Activity::EitherState; break;
+                case RuleKernel::Sand:
+                case RuleKernel::Gas:
+                case RuleKernel::Cloner:
+                case RuleKernel::Fire:
+                case RuleKernel::Lava:
+                case RuleKernel::Ice:
+                case RuleKernel::Acid:
+                case RuleKernel::Stone:
+                case RuleKernel::Dust:
+                case RuleKernel::Mite:
+                case RuleKernel::Oil:
+                case RuleKernel::Rocket:
+                case RuleKernel::Seed:
+                case RuleKernel::YieldingLiquid:
+                case RuleKernel::Steam:
+                case RuleKernel::Gunpowder:
+                case RuleKernel::Coal:
+                case RuleKernel::Cement:
+                case RuleKernel::Spark:
+                case RuleKernel::MoltenGlass:
+                case RuleKernel::Foam:
+                case RuleKernel::RenaissanceExotic:
+                case RuleKernel::LivingPlant:
+                case RuleKernel::LivingSpore:
+                case RuleKernel::LivingCritter:
+                case RuleKernel::ArtisticMatter:
+                case RuleKernel::LivingLaboratory:
+                case RuleKernel::Megaflora:
+                    result[id] = Activity::Always; break;
+            }
+        }
+        return result;
+    }();
+    switch (activity[static_cast<std::uint8_t>(material)]) {
+        case Activity::Never: return false;
+        case Activity::Always: return true;
+        case Activity::StateB: return state_b_value != 0;
+        case Activity::EitherState: return state_a_value != 0 || state_b_value != 0;
+        case Activity::Water: return wave_ == nullptr;
     }
     return false;
 }
@@ -3879,20 +3889,9 @@ bool World::botanical_cacheable(const KernelReadCursor& cursor, Material materia
 }
 #endif
 
-bool World::update_cell(std::int64_t x, std::int64_t y,
-                        const Address& source_address, Chunk* source_chunk,
-                        JobEffects* effects) {
-    // All three scan paths already resolved the authoritative source cell.
-    // Reuse that location only for this visit: never cache mutable cell values.
-    // The same chunk pointer was held by the enclosing scan before this change.
-#if defined(CYBERSAND_VERIFY_LOCAL_NEIGHBOUR)
-    const auto expected = address(x, y);
-    if (!(source_address.chunk == expected.chunk) ||
-        source_address.local_x != expected.local_x ||
-        source_address.local_y != expected.local_y ||
-        source_address.index != expected.index ||
-        source_chunk != find_chunk(expected.chunk)) std::terminate();
-#endif
+bool World::update_cell(std::int64_t x, std::int64_t y, JobEffects* effects) {
+    const auto source_address = address(x, y);
+    auto* source_chunk = find_chunk(source_address.chunk);
     if (source_chunk == nullptr ||
         source_chunk->cells[source_address.index].epoch_value() == update_epoch_) {
         return false;
@@ -4288,7 +4287,7 @@ TickStats World::tick_serial() {
 #endif
                 const auto world_x = coord.x * config_.chunk_size + local_x;
                 const auto world_y = coord.y * config_.chunk_size + local_y;
-                if (update_cell(world_x, world_y, Address{coord, local_x, local_y, index}, chunk)) {
+                if (update_cell(world_x, world_y)) {
                     ++stats.moved_cells;
                 }
             }
@@ -4394,9 +4393,7 @@ void World::scan_rect(CellRect rect, TickStats& stats, JobEffects* effects) {
                 stats.native_work.botanical_visits += megaflora::is_flora(cell.material_value());
 #endif
                 const auto world_x = first_address.chunk.x * config_.chunk_size + local_x;
-                if (update_cell(world_x, world_y,
-                                Address{first_address.chunk, local_x, local_y, index},
-                                chunk, effects)) ++stats.moved_cells;
+                if (update_cell(world_x, world_y, effects)) ++stats.moved_cells;
             }
         }
         return;
@@ -4422,7 +4419,7 @@ void World::scan_rect(CellRect rect, TickStats& stats, JobEffects* effects) {
 #if defined(CYBERSAND_NATIVE_WORK_PROFILE)
             stats.native_work.botanical_visits += megaflora::is_flora(cell.material_value());
 #endif
-            if (update_cell(world_x, world_y, source, chunk, effects)) ++stats.moved_cells;
+            if (update_cell(world_x, world_y, effects)) ++stats.moved_cells;
         }
     }
 }
@@ -4794,6 +4791,18 @@ TickStats World::tick_phased() {
     if (parallel_ == nullptr || parallel_->results.size() < active_core_scratch_.size()) {
         throw std::logic_error("phased scheduler scratch capacity is unavailable");
     }
+
+    // No scheduled cores means no phase job, preparation, worker dispatch or
+    // effect to merge. Still retain the scratch-capacity guard above, clear the
+    // prior phase's indices and execute the entire finish/retirement pass.
+    // Instrumented builds retain the original empty-phase timer observations.
+#if !defined(CYBERSAND_NATIVE_WORK_PROFILE)
+    if (active_core_scratch_.empty()) {
+        parallel_->phase_job_indices.clear();
+        finish_tick(stats);
+        return stats;
+    }
+#endif
 
     const auto first_phase = static_cast<std::uint8_t>(tick_index_ % SchedulerGeometry::kPhaseCount);
     for (std::uint8_t pass = 0; pass < SchedulerGeometry::kPhaseCount; ++pass) {

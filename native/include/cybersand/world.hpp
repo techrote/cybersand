@@ -780,9 +780,7 @@ private:
         std::int32_t direction, bool swap, JobEffects* effects);
     [[nodiscard]] bool try_move(Material material, std::int64_t x, std::int64_t y, std::int64_t target_x,
                                 std::int64_t target_y, bool allow_swap, JobEffects* effects);
-    [[nodiscard]] bool update_cell(std::int64_t x, std::int64_t y,
-                                   const Address& source_address, Chunk* source_chunk,
-                                   JobEffects* effects = nullptr);
+    [[nodiscard]] bool update_cell(std::int64_t x, std::int64_t y, JobEffects* effects = nullptr);
     [[nodiscard]] bool update_water(std::int64_t x, std::int64_t y, JobEffects* effects);
     [[nodiscard]] bool update_water_cellular_yield(std::int64_t x, std::int64_t y, JobEffects* effects);
     [[nodiscard]] bool update_water_pressure(std::int64_t x, std::int64_t y, JobEffects* effects);
