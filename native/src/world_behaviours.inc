@@ -67,7 +67,10 @@ bool World::update_behaviours(const BehaviourProfile& p, Material material, std:
         const auto start = deterministic_random(x, y, 230U);
         for (unsigned i = 0; i < 4U; ++i) {
             const auto& s = kBehaviourStep[(start + i) & 3U];
-            if (behaviour_set_contains(set, cursor.visible(x + s[0], y + s[1]))) {
+            const auto m = cursor.visible(x + s[0], y + s[1]);
+            // Roles never target the material itself (no cannibal predators;
+            // same-material signal relay is handled separately).
+            if (m != material && behaviour_set_contains(set, m)) {
                 ox = x + s[0];
                 oy = y + s[1];
                 return true;
@@ -268,6 +271,7 @@ bool World::update_behaviours(const BehaviourProfile& p, Material material, std:
             const auto oy = static_cast<std::int64_t>(deterministic_random(x, y, 237U + 2U * probe) % (2 * radius + 1)) - radius;
             if (ox == 0 && oy == 0) continue;
             const auto seen = cursor.visible(x + ox, y + oy);
+            if (seen == material) continue;
             const bool away = behaviour_set_contains(p.repel, seen);
             if (!away && !behaviour_set_contains(p.attract, seen)) continue;
             const auto toward = static_cast<std::uint8_t>(

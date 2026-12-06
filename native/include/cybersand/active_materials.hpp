@@ -16,7 +16,8 @@ namespace cybersand {
 [[nodiscard]] constexpr MaterialSet signal_materials() noexcept {
     MaterialSet set{};
     set.add(Material::FuseWire).add(Material::TripwireGel).add(Material::PulsarMoss)
-        .add(Material::HiveComb).add(Material::GateWax).add(Material::Mycelium);
+        .add(Material::HiveComb).add(Material::GateWax).add(Material::Mycelium)
+        .add(Material::WetSenseMoss).add(Material::ExtruderNode).add(Material::ArcCoil);
     return set;
 }
 
@@ -26,8 +27,8 @@ namespace cybersand {
     return set;
 }
 
-[[nodiscard]] constexpr std::array<BehaviourProfile, 12> active_material_profiles() noexcept {
-    std::array<BehaviourProfile, 12> rows{};
+[[nodiscard]] constexpr std::array<BehaviourProfile, 16> active_material_profiles() noexcept {
+    std::array<BehaviourProfile, 16> rows{};
 
     // Nanite swarm: flying flock drawn to Metal, scattering from heat.
     auto& nanite = rows[0];
@@ -170,6 +171,54 @@ namespace cybersand {
     myc.food_waste = Material::Mycelium;
     myc.food_energy = 8;
     myc.starve_chance_log2 = 7;
+
+    // Hunter wasp: a flying predator. It hunts any other creature (agent
+    // class), multiplies while prey lasts and starves to Dust without it,
+    // giving predator-prey cycles with ants, mites, nanites and drones.
+    auto& wasp = rows[12];
+    wasp.material = Material::HunterWasp;
+    wasp.primitives = kBehaveWander | kBehaveSeek | kBehaveMetabolise | kBehaveReplicate;
+    wasp.flies = true;
+    wasp.attract.add_classes(kClassAgent);
+    wasp.repel.add_classes(kClassHot);
+    wasp.sense_radius = 12;
+    wasp.probes = 3;
+    wasp.food.add_classes(kClassAgent);
+    wasp.food_waste = Material::Empty;
+    wasp.food_energy = 60;
+    wasp.starve_chance_log2 = 3;
+    wasp.replicate_energy = 230;
+    wasp.move_chance_log2 = 1;
+
+    // Wet-sense moss: a flood sensor. Any liquid touching it sends a pulse
+    // into the circuit.
+    auto& wet = rows[13];
+    wet.material = Material::WetSenseMoss;
+    wet.primitives = kBehaveSignal;
+    wet.signal_trigger = with_signals(MaterialSet{}.add_classes(kClassLiquid));
+    wet.refractory = 12;
+
+    // Extruder node: each pulse extrudes Scaffold foam into the empty cells
+    // around it, so circuits can build (and, with foam's support rule, the
+    // builds stay physical).
+    auto& extruder = rows[14];
+    extruder.material = Material::ExtruderNode;
+    extruder.primitives = kBehaveSignal;
+    extruder.signal_trigger = signal_materials();
+    extruder.signal_target.add(Material::Empty);
+    extruder.signal_product = Material::ScaffoldFoam;
+    extruder.refractory = 10;
+
+    // Arc coil: each pulse throws Sparks into the empty cells around it.
+    // Sparks are hot, so they jump a pulse across a small gap to fuse wire,
+    // light Gunpowder or ignite fuel: wireless links and igniters.
+    auto& arc = rows[15];
+    arc.material = Material::ArcCoil;
+    arc.primitives = kBehaveSignal;
+    arc.signal_trigger = signal_materials();
+    arc.signal_target.add(Material::Empty);
+    arc.signal_product = Material::Spark;
+    arc.refractory = 16;
 
     return rows;
 }

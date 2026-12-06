@@ -2000,7 +2000,7 @@ void test_sandspiel_material_catalog() {
     }
 
     const auto descriptors = cybersand::MaterialRules::descriptors();
-    require(descriptors.size() == 144, "MaterialRules descriptor span has the wrong extent");
+    require(descriptors.size() == 148, "MaterialRules descriptor span has the wrong extent");
     cybersand_material_info info{};
     require(cybersand_material_get_info(static_cast<std::uint16_t>(Material::Lava), &info) == 1,
             "C API could not query imported material information");
@@ -2271,7 +2271,7 @@ void test_building_level_snapshot_round_trip() {
     }
 
     for (const std::int32_t invalid_id : {
-             -1, 10, 144, 255, 256, 65536,
+             -1, 10, 148, 255, 256, 65536,
              std::numeric_limits<std::int32_t>::min(),
              std::numeric_limits<std::int32_t>::max()}) {
         require(!cybersand::demo::valid_material(invalid_id),
@@ -2288,7 +2288,7 @@ void test_building_level_snapshot_round_trip() {
     // Put the bad value at the end so validation must inspect the entire
     // payload before a replacement World can be constructed.
     const auto last_cell = bytes.size() - cybersand::demo::kCellBytes;
-    for (const auto invalid_id : std::array<std::uint8_t, 3>{10U, 144U, 255U}) {
+    for (const auto invalid_id : std::array<std::uint8_t, 3>{10U, 148U, 255U}) {
         bytes[last_cell] = invalid_id;
         bool rejected = false;
         try {
@@ -3813,6 +3813,58 @@ void test_active_materials() {
         std::printf("mycelium peak=%d wood=%d dust=%d ", int(peak), int(count(world, Material::Wood)), int(count(world, Material::Dust)));
         require(peak >= 10, "mycelium did not spread through the Wood");
         require(outside == 0, "mycelium grew into air");
+    }
+    // Hunter wasps eat other creatures, never each other.
+    {
+        World world = floor_world();
+        install(world);
+        for (std::int64_t x = 20; x < 110; x += 6) world.set(x, 99, Material::SynthAnt);
+        world.set(60, 70, Material::HunterWasp);
+        world.set(62, 70, Material::HunterWasp);
+        const auto prey = agents(world, Material::SynthAnt);
+        std::size_t wasp_peak = 0;
+        for (int tick = 0; tick < 3000; ++tick) {
+            (void)world.tick();
+            if (tick % 50 == 0) wasp_peak = std::max(wasp_peak, agents(world, Material::HunterWasp));
+        }
+        std::printf("wasp peak=%d prey %d->%d ", int(wasp_peak), int(prey), int(agents(world, Material::SynthAnt)));
+        require(agents(world, Material::SynthAnt) < prey, "hunter wasps caught nothing");
+    }
+    // Wet-sense moss: Water touching one end fires the fuse at the other.
+    for (const bool wet : {true, false}) {
+        World world = floor_world();
+        install(world);
+        world.set(28, 99, Material::Wall);
+        world.set(29, 98, Material::Wall);
+        world.set(29, 99, wet ? Material::Water : Material::Stone);
+        for (std::int64_t x = 30; x <= 33; ++x) world.set(x, 99, Material::WetSenseMoss);
+        for (std::int64_t x = 34; x <= 50; ++x) world.set(x, 99, Material::FuseWire);
+        world.set(51, 99, Material::Gunpowder);
+        world.set(52, 99, Material::Wall);
+        for (int tick = 0; tick < 80; ++tick) (void)world.tick();
+        const bool lit = world.stored_material(51, 99) != Material::Gunpowder;
+        require(lit == wet, wet ? "wet-sense moss ignored Water" : "dry wet-sense moss fired");
+    }
+    // Extruder node builds Scaffold foam when pulsed by pulsar moss.
+    {
+        World world = floor_world();
+        install(world);
+        world.set(60, 99, Material::PulsarMoss);
+        world.set(61, 99, Material::ExtruderNode);
+        for (int tick = 0; tick < 100; ++tick) (void)world.tick();
+        require(count(world, Material::ScaffoldFoam) > 0, "extruder built nothing");
+    }
+    // Arc coil throws Sparks across a one-cell gap into fuse wire.
+    {
+        World world = floor_world();
+        install(world);
+        world.set(29, 99, Material::PulsarMoss);
+        world.set(30, 99, Material::ArcCoil);
+        for (std::int64_t x = 32; x <= 45; ++x) world.set(x, 99, Material::FuseWire);  // gap at x=31
+        world.set(46, 99, Material::Gunpowder);
+        world.set(47, 99, Material::Wall);
+        for (int tick = 0; tick < 120; ++tick) (void)world.tick();
+        require(world.stored_material(46, 99) != Material::Gunpowder, "arc coil did not bridge the gap");
     }
 }
 

@@ -68,7 +68,7 @@ For example, "flee anything hot" is `repel.add_classes(kClassHot)`. It keeps wor
 - **Presentation (recommended for the integrator):** add active materials to `is_temporally_smoothed_material` in `material_palette.gdshader`, so moving agents cross-fade instead of popping.
 
 ## Provisional active materials (second round)
-Four new material IDs, 132-135 (eight more in later rounds, below), with flat colours and no art: `NaniteSwarm`, `SynthAnt`, `FuseWire` and `ScaffoldFoam`. Their profiles live in `native/include/cybersand/active_materials.hpp`.
+Four new material IDs, 132-135 (twelve more in later rounds, below), with flat colours and no art: `NaniteSwarm`, `SynthAnt`, `FuseWire` and `ScaffoldFoam`. Their profiles live in `native/include/cybersand/active_materials.hpp`.
 - **Workbench:** launch with `--active-materials`. The GDExtension installs the profiles on the simulation thread before the next tick (`CyberNativeCellWorld.set_active_materials_enabled`). Without the flag the materials are inert placeholders.
 - **Brush list:** all four appear (checked on 2026-12-06 by probing `native_materials()` in the project copy). The Workbench launches cleanly, windowed, with gl_compatibility.
 
@@ -106,6 +106,23 @@ Owner direction: Tripwire gel and Fuse wire, with the ants and mites, are the ro
 | Mycelium | Signal + Metabolise (Wood becomes Mycelium); starves slowly to Dust | digests a 30×6 Wood log into a 180-cell conductive network, never growing into air |
 
 Mycelium design note: eating Wood into Dust plus Replicate was tried first. It ate its own growth medium and stalled at 2-6 cells. Digesting Wood directly into more Mycelium spreads through the whole log.
+
+### Fifth round: completing the initial collection (IDs 144-147)
+Primitive change: roles never target the material itself. `find_touching` and Seek skip same-material cells, so a predator whose food is "any agent" is not cannibalistic; same-material signal relay is handled separately. The profile table is now full: 16 of `kMaxBehaviourProfiles`.
+
+| Material | Profile | Tested behaviour |
+|---|---|---|
+| Hunter wasp | flies; Wander + Seek (attract agent class, repel hot) + Metabolise (eats any other creature) + Replicate; starves to Dust | 2 wasps among 15 synth-ants: the wasps peaked at 4 and the ants fell to 8 in 3,000 ticks |
+| Wet-sense moss | Signal triggered by any liquid (or circuit) | Water at one end fires fuse wire into Gunpowder; Stone there does not |
+| Extruder node | Signal; each pulse extrudes Scaffold foam into empty neighbours | pulsar moss → extruder builds foam |
+| Arc coil | Signal; each pulse throws Sparks into empty neighbours | pulsar moss → arc coil → one-cell gap → fuse wire → Gunpowder lit |
+
+**Collection summary:** 16 provisional materials, IDs 132-147:
+- **Creatures:** nanite swarm, synth-ant, rust mite, firefighter drone, hunter wasp.
+- **Structure:** scaffold foam, brine coral.
+- **Circuits:** fuse wire, tripwire gel, pulsar moss, gate wax, wet-sense moss, arc coil.
+- **Circuit effectors:** hive comb, extruder node.
+- **Living wire:** mycelium.
 
 **Primitive changes in this round:**
 - `replicate_into` lets static colonies grow into a liquid.
