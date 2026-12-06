@@ -2502,9 +2502,9 @@ void m5_protected_motion_claim_contact_is_recoverable_and_generation_safe() {
     if(prepared.outcome!=Outcome::Accepted || !activate(c,prepared.shard)) return;
     const Payload first{Material::Sand,301,91,-471};
     const Payload second{Material::Sand,302,91,-471};
-    CHECK(c.edit(33,30,first).outcome==Outcome::Accepted);
-    CHECK(c.edit(33,31,second).outcome==Outcome::Accepted);
-    std::array<ProtectedMotionClaim,2> claims{{{33,30,first,101},{33,31,second,102}}};
+    CHECK(c.edit(34,30,first).outcome==Outcome::Accepted);
+    CHECK(c.edit(34,31,second).outcome==Outcome::Accepted);
+    std::array<ProtectedMotionClaim,2> claims{{{34,30,first,101},{34,31,second,102}}};
     auto stale=claims;++stale[0].payload.state_a;
     CHECK(c.set_protected_motion_claims(stale).outcome==Outcome::Stale);
     auto unordered=claims;std::swap(unordered[0],unordered[1]);
@@ -2513,7 +2513,7 @@ void m5_protected_motion_claim_contact_is_recoverable_and_generation_safe() {
     const auto native_before=c.snapshot().bodies[0].pose;
     auto attempted=next_poses(c);CHECK(attempted.size()==1);
     if(attempted.size()!=1)return;
-    attempted[0].x+=1.0;
+    attempted[0].x+=2.0;
     const auto refused=c.accept_motion(attempted);
     CHECK(refused.outcome==Outcome::DestinationUnavailable);
     const auto diagnostic=c.motion_diagnostic();
@@ -2521,19 +2521,19 @@ void m5_protected_motion_claim_contact_is_recoverable_and_generation_safe() {
         diagnostic.occupancy_unchanged && !diagnostic.material_committed && !diagnostic.occupancy_committed &&
         std::string_view(diagnostic.stage)=="protected_motion_claim" &&
         std::string_view(diagnostic.predicate)=="live_native_motion_claim");
-    CHECK(diagnostic.source_x==33 && diagnostic.source_y==30);
-    CHECK(c.inspect_world(33,30)==first && c.inspect_world(33,31)==second);
+    CHECK(diagnostic.source_x==34 && diagnostic.source_y==30);
+    CHECK(c.inspect_world(34,30)==first && c.inspect_world(34,31)==second);
     std::vector<PoseSample> corrected{native_before};
     corrected[0].pose_serial=attempted[0].pose_serial+1;
     corrected[0].vx=0;corrected[0].vy=0;corrected[0].angular_velocity=0;corrected[0].sleeping=false;
     CHECK(c.constrain_motion(corrected).outcome==Outcome::Accepted);
     CHECK(!c.motion_diagnostic().valid);
-    CHECK(c.inspect_world(33,30)==first && c.inspect_world(33,31)==second);
+    CHECK(c.inspect_world(34,30)==first && c.inspect_world(34,31)==second);
     CHECK(c.set_protected_motion_claims({}).outcome==Outcome::Accepted);
     check_population_balance(c);
     std::printf("M5_PROTECTED_MOTION_CLAIM {\"stale_payload\":\"REJECTED\","
         "\"unordered_claims\":\"REJECTED\",\"simultaneous_contacts\":2,"
-        "\"selected_contact\":[33,30],\"precommit\":true,"
+        "\"selected_contact\":[34,30],\"precommit\":true,"
         "\"material_committed\":false,\"occupancy_committed\":false,"
         "\"constraint\":\"Accepted\",\"material_preserved\":true}\n");
 }
