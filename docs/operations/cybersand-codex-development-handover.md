@@ -4,11 +4,16 @@ status: Current
 document-kind: guide
 scope: Short onboarding sequence and checkpoint protocol; product intent, source identity and contracts have canonical homes
 canonical-for: [development-onboarding]
-last-reviewed: 2026-12-05
+last-reviewed: 2026-12-06
 related-documents: [source-checkpoint-and-recovery.md, ../reference/product-intent-and-priorities.md, ../reference/status-and-roadmap.md, microscenarios-programme.md, development-claims-remediation-programme.md, water-hybrid-pressure-extension-programme.md, github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
 # Development handover
+
+## Parallel portfolio convergence — 2026-12-06, Draft/HOLD
+
+Continue `codex/parallel-portfolio-convergence-001` through [Draft #971](https://github.com/techrote/cybersand/pull/971). The [portfolio guide](parallel-portfolio-convergence-001.md) owns source/build/qualification and bounded Windows packets; [CI custody](parallel-portfolio-ci-001.md), [material compact state](../systems/material-behaviour-primitives.md) and [Workbench residuals](../audits/parallel-portfolio-convergence-001/workbench-residual.md) retain separate ownership. Preserve external #966/#970 and selected #947 pin. Freeze product/docs/build inputs before final qualification; late results belong in PR metadata and authenticated external receipts.
+
 
 ## PressureFlow production reconciliation — 2026-12-04
 

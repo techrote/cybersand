@@ -2,12 +2,13 @@ name: Cumulative runtime delivery preflight (candidate only)
 
 on:
   push:
-    branches: [integration/cumulative-foundation-performance-closure-002, research/foundation-workbench-startup-002]
+    branches: [integration/cumulative-foundation-performance-closure-002, research/foundation-workbench-startup-002, codex/parallel-portfolio-convergence-001]
     paths:
       - '.github/workflows/cumulative-runtime-delivery-001.yml'
       - 'tools/cumulative_runtime_preflight/**'
       - '.github/foundation-runtime-002-request.json'
       - '.github/foundation-full-002-request.json'
+      - '.github/parallel-portfolio-001-request.json'
   workflow_dispatch:
 
 permissions:
@@ -845,3 +846,283 @@ jobs:
             !build/foundation-portable-readback/review/fresh physics ZIP with spaces/
           retention-days: 90
           if-no-files-found: error
+
+  linux-portfolio:
+    needs: native-build
+    runs-on: ubuntu-24.04
+    # Separate original 180m allocation; no inherited gate or deadline is replaced.
+    timeout-minutes: 180
+    if: github.ref_name == 'codex/parallel-portfolio-convergence-001'
+    env:
+      XDG_CONFIG_HOME: ${{ runner.temp }}/portfolio-linux/config
+      XDG_DATA_HOME: ${{ runner.temp }}/portfolio-linux/data
+      XDG_CACHE_HOME: ${{ runner.temp }}/portfolio-linux/cache
+      APPDATA: ${{ runner.temp }}/portfolio-linux/appdata
+      LOCALAPPDATA: ${{ runner.temp }}/portfolio-linux/localappdata
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve exact source line endings
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Prepare verified pinned engine and hosted renderer
+        id: engine
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends --yes xvfb xauth libgl1-mesa-dri libglx-mesa0 mesa-vulkan-drivers
+          curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/godot.zip" 'https://downloads.godotengine.org/?flavor=stable&platform=linux.64&slug=linux.x86_64.zip&version=4.7'
+          python - <<'PYENGINE'
+          import json, os, sys
+          from pathlib import Path
+          sys.path.insert(0, 'tools/rapier_synthesis')
+          from qualify import prepare_engine
+          binary, identity = prepare_engine(Path(os.environ['RUNNER_TEMP']) / 'godot.zip')
+          output = Path('build/rapier-production-app').resolve()
+          output.mkdir(parents=True, exist_ok=True)
+          (output / 'engine.json').write_text(json.dumps(identity, indent=2) + '\n')
+          selection = json.loads(Path('tools/cumulative_mechanical/runtime-selection.json').read_text())
+          with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as env:
+              env.write('GODOT_BIN=' + str(binary) + '\n')
+              env.write('BACKEND_BUILD_SOURCE=' + selection['platforms']['linux']['backend']['source'] + '\n')
+              env.write('CYBERSAND_PRODUCTION_CAPTURE=' + str(output / 'graphical-images') + '\n')
+              env.write('CYBERSAND_CUMULATIVE_CAPTURE=' + str(output / 'cumulative-images') + '\n')
+          PYENGINE
+      - name: Materialize exact retained Linux references and ordinary application tool
+        id: lfs
+        run: |
+          python tools/ci/materialize_lfs.py --expected-source "$GITHUB_SHA" --output build/rapier-production-app/lfs \
+            --include godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so \
+            --include godot/tools/gentek_reciprocal
+          chmod +x godot/tools/gentek_reciprocal
+      - name: Prepare ordinary documentation companions for candidate execution
+        run: python tools/ci/prepare_documentation_companions.py --output build/rapier-production-app/documentation-companions.json
+      - name: Verify process memory sampling and handle lifetime on this host
+        id: process_memory
+        run: python -m unittest discover -s tools/rapier_mechanical_consumers -p 'test_process_memory*.py'
+      - name: Fetch exact original backend and native archives
+        id: candidates
+        # Candidate execution precedes publication. The original production
+        # workflow retains its strict committed-runtime publication gates.
+        if: always() && steps.engine.outcome == 'success' && steps.lfs.outcome == 'success'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python tools/cumulative_runtime_preflight/custody.py select --platform linux --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --output build/rapier-production-app/current-selection.json
+          python tools/rapier_production/fetch_builds.py --selection build/rapier-production-app/current-selection.json --platform linux --output build/rapier-production-app/candidates
+          python tools/cumulative_runtime_preflight/custody.py verify --record build/rapier-production-app/candidates/native/native-input-custody.json --manifest build/rapier-production-app/candidates/native/native-candidate.json --platform linux
+      - name: Materialize authenticated fresh native payload for original readiness apparatus
+        id: live_native
+        if: always() && steps.candidates.outcome == 'success'
+        run: |
+          python - <<'PYINSTALL'
+          import shutil, sys
+          from pathlib import Path
+          sys.path.insert(0,'tools/rapier_production')
+          import native_runtime
+          root=Path.cwd()
+          target='windows' if sys.platform=='win32' else 'linux'
+          checked=native_runtime.verify(root,root/'build/rapier-production-app/candidates/native/native-candidate.json',target)
+          shutil.copy2(checked['library'],root/'godot'/checked['runtime_path'])
+          PYINSTALL
+      - name: Observe original hosted parent budget before fixed portfolio controls
+        id: portfolio_budget
+        if: always() && steps.live_native.outcome == 'success'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python tools/ci/workbench_session_budget.py --parent-minutes 180 --output build/portfolio-parent-budget.json
+      - name: Run complete fixed portfolio control manifest
+        id: portfolio
+        if: always() && steps.portfolio_budget.outcome == 'success' && steps.engine.outcome == 'success'
+        run: |
+          xvfb-run -a -s '-screen 0 1920x1080x24' python tools/portfolio_convergence/qualify.py --godot "$GODOT_BIN" --expected-source "$GITHUB_SHA" \
+            --native-build build/rapier-production-app/candidates/native/native-candidate.json \
+            --native-custody build/rapier-production-app/candidates/native/native-input-custody.json \
+            --rapier-build build/rapier-production-app/candidates/backend/backend/rapier-build.json \
+            --expected-build-source "$BACKEND_BUILD_SOURCE" --parent-budget build/portfolio-parent-budget.json \
+            --output build/portfolio-controls
+      - name: Observe remaining original hosted parent budget before readiness repetitions
+        id: readiness_budget
+        if: always() && steps.live_native.outcome == 'success'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python tools/ci/workbench_session_budget.py --parent-minutes 180 --output build/readiness-parent-budget.json
+      - name: Replay original six readiness runs and distinct 26-assertion lifecycle
+        id: readiness
+        if: always() && steps.readiness_budget.outcome == 'success' && steps.engine.outcome == 'success'
+        run: |
+          xvfb-run -a -s '-screen 0 1920x1080x24' python tools/ci/run_workbench_readiness_focus.py --engine "$GODOT_BIN" --expected-source "$GITHUB_SHA" \
+            --native-build build/rapier-production-app/candidates/native/native-candidate.json \
+            --native-custody build/rapier-production-app/candidates/native/native-input-custody.json \
+            --parent-budget build/readiness-parent-budget.json --output build/portfolio-readiness
+      - name: Preserve every original portfolio and readiness outcome
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: portfolio-linux-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/portfolio-controls/
+            build/portfolio-readiness/
+            build/portfolio-parent-budget*
+            build/readiness-parent-budget*
+            build/rapier-production-app/engine.json
+            build/rapier-production-app/current-selection.json
+            build/rapier-production-app/lfs/
+          if-no-files-found: error
+          retention-days: 90
+
+  windows-portfolio:
+    needs: native-build
+    runs-on: windows-2022
+    # Separate original 180m allocation; no inherited gate or deadline is replaced.
+    timeout-minutes: 180
+    if: github.ref_name == 'codex/parallel-portfolio-convergence-001'
+    env:
+      XDG_CONFIG_HOME: ${{ runner.temp }}/portfolio-windows/config
+      XDG_DATA_HOME: ${{ runner.temp }}/portfolio-windows/data
+      XDG_CACHE_HOME: ${{ runner.temp }}/portfolio-windows/cache
+      APPDATA: ${{ runner.temp }}/portfolio-windows/appdata
+      LOCALAPPDATA: ${{ runner.temp }}/portfolio-windows/localappdata
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve exact source line endings
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Prepare verified pinned Windows engine
+        id: engine
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/godot.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+          python - <<'PYENGINE'
+          import json, os, sys
+          from pathlib import Path
+          sys.path.insert(0, 'tools/rapier_synthesis')
+          from qualify import prepare_engine
+          binary, identity = prepare_engine(Path(os.environ['RUNNER_TEMP']) / 'godot.zip')
+          output = Path('build/rapier-production-app').resolve()
+          output.mkdir(parents=True, exist_ok=True)
+          (output / 'engine.json').write_text(json.dumps(identity, indent=2) + '\n')
+          selection = json.loads(Path('tools/cumulative_mechanical/runtime-selection.json').read_text())
+          with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as env:
+              env.write('GODOT_BIN=' + str(binary) + '\n')
+              env.write('BACKEND_BUILD_SOURCE=' + selection['platforms']['windows']['backend']['source'] + '\n')
+              env.write('CYBERSAND_PRODUCTION_CAPTURE=' + str(output / 'graphical-images') + '\n')
+              env.write('CYBERSAND_CUMULATIVE_CAPTURE=' + str(output / 'cumulative-images') + '\n')
+          PYENGINE
+      - name: Materialize exact retained Windows references and ordinary application tool
+        id: lfs
+        run: |
+          python tools/ci/materialize_lfs.py --expected-source "$GITHUB_SHA" --output build/rapier-production-app/lfs \
+            --include godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll \
+            --include godot/tools/gentek_reciprocal.exe
+      - name: Preserve original Windows acquisition failure diagnostics
+        if: failure() && steps.lfs.outcome == 'failure'
+        shell: pwsh
+        run: |
+          $target = Join-Path $env:GITHUB_WORKSPACE 'godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll'
+          $record = @{ path = $target; exists = (Test-Path -LiteralPath $target); lfs = (& git lfs version) }
+          $file = Get-Item -LiteralPath $target -Force -ErrorAction SilentlyContinue
+          if ($file) { $record.file = @{ length = $file.Length; attributes = "$($file.Attributes)"; link = $file.LinkType } }
+          try { $record.directory_acl = (Get-Acl -LiteralPath (Split-Path $target)).Sddl } catch { $record.acl_error = "$($_.Exception.Message)" }
+          try {
+            $record.protection_events = @(Get-WinEvent -FilterHashtable @{LogName='Microsoft-Windows-Windows Defender/Operational'; StartTime=(Get-Date).AddHours(-1)} -ErrorAction Stop |
+              Where-Object { $_.Message -like '*cybersand*' } | Select-Object TimeCreated, Id, Message)
+          } catch { $record.protection_query_error = "$($_.Exception.Message)" }
+          $record | ConvertTo-Json -Depth 6 | Set-Content -Encoding utf8 build/rapier-production-app/lfs/windows-diagnostics.json
+      - name: Prepare ordinary documentation companions for candidate execution
+        run: python tools/ci/prepare_documentation_companions.py --output build/rapier-production-app/documentation-companions.json
+      - name: Verify process memory sampling and handle lifetime on this host
+        id: process_memory
+        run: python -m unittest discover -s tools/rapier_mechanical_consumers -p 'test_process_memory*.py'
+      - name: Fetch exact original backend and native archives
+        id: candidates
+        # This workflow qualifies candidates; committed publication remains a separate strict gate.
+        if: always() && steps.engine.outcome == 'success' && steps.lfs.outcome == 'success'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python tools/cumulative_runtime_preflight/custody.py select --platform windows --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --output build/rapier-production-app/current-selection.json
+          python tools/rapier_production/fetch_builds.py --selection build/rapier-production-app/current-selection.json --platform windows --output build/rapier-production-app/candidates
+          python tools/cumulative_runtime_preflight/custody.py verify --record build/rapier-production-app/candidates/native/native-input-custody.json --manifest build/rapier-production-app/candidates/native/native-candidate.json --platform windows
+      - name: Materialize authenticated fresh native payload for original readiness apparatus
+        id: live_native
+        if: always() && steps.candidates.outcome == 'success'
+        run: |
+          python - <<'PYINSTALL'
+          import shutil, sys
+          from pathlib import Path
+          sys.path.insert(0,'tools/rapier_production')
+          import native_runtime
+          root=Path.cwd()
+          target='windows' if sys.platform=='win32' else 'linux'
+          checked=native_runtime.verify(root,root/'build/rapier-production-app/candidates/native/native-candidate.json',target)
+          shutil.copy2(checked['library'],root/'godot'/checked['runtime_path'])
+          PYINSTALL
+      - name: Observe original hosted parent budget before fixed portfolio controls
+        id: portfolio_budget
+        if: always() && steps.live_native.outcome == 'success'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python tools/ci/workbench_session_budget.py --parent-minutes 180 --output build/portfolio-parent-budget.json
+      - name: Run complete fixed portfolio control manifest
+        id: portfolio
+        if: always() && steps.portfolio_budget.outcome == 'success' && steps.engine.outcome == 'success'
+        run: |
+          python tools/portfolio_convergence/qualify.py --godot "$GODOT_BIN" --expected-source "$GITHUB_SHA" \
+            --native-build build/rapier-production-app/candidates/native/native-candidate.json \
+            --native-custody build/rapier-production-app/candidates/native/native-input-custody.json \
+            --rapier-build build/rapier-production-app/candidates/backend/backend/rapier-build.json \
+            --expected-build-source "$BACKEND_BUILD_SOURCE" --parent-budget build/portfolio-parent-budget.json \
+            --output build/portfolio-controls
+      - name: Observe remaining original hosted parent budget before readiness repetitions
+        id: readiness_budget
+        if: always() && steps.live_native.outcome == 'success'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python tools/ci/workbench_session_budget.py --parent-minutes 180 --output build/readiness-parent-budget.json
+      - name: Replay original six readiness runs and distinct 26-assertion lifecycle
+        id: readiness
+        if: always() && steps.readiness_budget.outcome == 'success' && steps.engine.outcome == 'success'
+        run: |
+          python tools/ci/run_workbench_readiness_focus.py --engine "$GODOT_BIN" --expected-source "$GITHUB_SHA" \
+            --native-build build/rapier-production-app/candidates/native/native-candidate.json \
+            --native-custody build/rapier-production-app/candidates/native/native-input-custody.json \
+            --parent-budget build/readiness-parent-budget.json --output build/portfolio-readiness
+      - name: Preserve every original portfolio and readiness outcome
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: portfolio-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/portfolio-controls/
+            build/portfolio-readiness/
+            build/portfolio-parent-budget*
+            build/readiness-parent-budget*
+            build/rapier-production-app/engine.json
+            build/rapier-production-app/current-selection.json
+            build/rapier-production-app/lfs/
+          if-no-files-found: error
+          retention-days: 90

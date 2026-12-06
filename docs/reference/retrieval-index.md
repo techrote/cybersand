@@ -4,11 +4,16 @@ status: Current
 document-kind: navigation
 scope: Question-to-canonical-document routes; detailed answers belong to the linked contracts
 canonical-for: []
-last-reviewed: 2026-12-02
+last-reviewed: 2026-12-06
 related-documents: [../README.md, retrieval-corpus.json, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/atlas-agent-runner.md, ../architecture/pressure-optimization.md]
 ---
 
 # Retrieval question index
+
+## Parallel portfolio convergence — 2026-12-06, Draft/HOLD
+
+For pending admission, runtime and Windows obligations use the [portfolio guide](../operations/parallel-portfolio-convergence-001.md). For default-off wetness, signals, support, cargo and life lanes use [material primitives](../systems/material-behaviour-primitives.md). For preserved graphical assertions and geometry use [CI convergence](../operations/parallel-portfolio-ci-001.md). Scenario receipts retain their [canonical contract](../architecture/liquid-prepared-setup-and-receipts.md).
+
 
 ## Cumulative admission recovery 002 — Draft/HOLD
 

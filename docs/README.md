@@ -4,11 +4,16 @@ status: Current
 document-kind: navigation
 scope: Entry routes and authority rules for the focused documentation hierarchy
 canonical-for: []
-last-reviewed: 2026-12-05
+last-reviewed: 2026-12-06
 related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.md, operations/documentation-maintenance.md, operations/microscenarios-programme.md, operations/development-claims-remediation-programme.md, operations/water-hybrid-pressure-extension-programme.md, operations/atlas-agent-runner.md, architecture/pressure-optimization.md]
 ---
 
 # CyberSand documentation
+
+## Parallel portfolio convergence — 2026-12-06, Draft/HOLD
+
+[Portfolio join and qualification](operations/parallel-portfolio-convergence-001.md), [CI/backlog](operations/parallel-portfolio-ci-001.md), [material state](systems/material-behaviour-primitives.md) and [Workbench residuals](audits/parallel-portfolio-convergence-001/workbench-residual.md) separate current source, historical evidence and pending final admission.
+
 
 ## PressureFlow renaissance admission — 2026-12-04
 

@@ -1,7 +1,8 @@
 # Parallel portfolio convergence 001
 
-**Experimental / Draft / HOLD. Source convergence is in progress; final external
-join and admission qualification are pending.**
+**Experimental / Draft / HOLD. Provisional source convergence complete; final
+join pending.** Focused Linux controls passed; hosted, complete joined and
+physical admission claims remain separate.
 
 This dated record belongs to the 6 December 2026 cloud/Linux mission. It does
 not authorize a mainline merge, Ready transition, runtime-pointer publication,
@@ -63,8 +64,9 @@ available hosted Windows qualification.
 
 ## Initial source findings
 
-- All 106 selected #936 paths are already represented in P5; 93 are identical
-  and 13 retain later cumulative changes. The CI lane preserves those changes.
+- All 106 selected #936 paths are represented in P5; 94 are identical and 12
+  retain later changes. The intake's 93/13 count was a counting error corrected
+  by independent byte/mode comparison. The newer cumulative files are preserved.
 - P5 still lacks the selected deterministic input and window-placement fixes.
   Its session-selection fixture is classified headless, omitting five graphical
   assertions; displayed coverage is a necessary corrective change.
@@ -75,3 +77,119 @@ available hosted Windows qualification.
 
 These are source-inspection findings. Subsequent lane commits and the final
 ledger supply actual runtime results; no pass is inferred here.
+
+## Implemented residuals and retirement boundaries
+
+| Donor | Source disposition | Remaining obligation |
+| --- | --- | --- |
+| #936 | Useful source already incorporated: 94 identical and 12 newer paths retained. Added isolation and strict focused custody without old-file replacement. | Original complete CI populations, failed attempts and aggregate prerequisites need joined qualification. |
+| #918 | Same-frame press/release fix; all 40 original assertion expressions retained; displayed 95 checks include five graphical. | Source fix superseded here; Windows/final qualification remains. |
+| #919 | Bounded first-launch placement, usable rectangles, Web/explicit geometry guards; 14 original plus 18 new geometry controls. | Source scope superseded; physical DPI/multi-monitor evidence remains. |
+| #802 | Durable engine/ISDGE introduction reconciled with newer launch routes, licensing, active ownership and qualification limits. | Documentation scope superseded; planned/research product claims remain incomplete. |
+| #955 | Selected absorption and four optional mechanisms, wet movement/sleep corrections, default-off native/configuration wiring. | Prototype source integrated; unsupported experimental persistence refuses; joined Windows/rendering gates remain. |
+| #963 | All ten mechanisms on existing IDs, declared state lanes, bounded reads, immutable profiles and conserving writes. | Forty appended catalogue materials/presets excluded by mandate: whole donor remains substantive. |
+| #944 | Art human-authoring fence, retained newer launcher behavior and bounded owner/credential-fenced response publication. | Historical delivery package does not qualify new evaluator/writer/portable populations. |
+| #939 | Revision-scoped receipts, native generation adoption, refusal/supersession/Stop and original readiness apparatus. | Original six repetitions plus lifecycle and full consumers remain independent gates. |
+
+No donor is automatically closed or deleted. The
+[Workbench ledger](workbench-residual.md) separately authenticates later Art
+correction `ca3379903fdc181523c099ed7670182b55815b54`; it is not silently substituted
+for selected #944. The [CI guide](../../operations/parallel-portfolio-ci-001.md)
+and [material contract](../../systems/material-behaviour-primitives.md) retain
+source comparisons, state ownership and remaining scope.
+
+## Associated historical qualification
+
+[Exact-head GitHub metadata](donor-qualification-metadata.json) was reread on
+6 December. Counts below are whole-run conclusions, not job totals or fresh
+union execution. Skips and failures do not become passes.
+
+| Selected pin | Success | Failure | Skipped | Qualification boundary |
+| --- | ---: | ---: | ---: | --- |
+| #936 | 4 | 0 | 3 | Synthetic custody/Art success does not cover skipped production/graphics. |
+| #918 | 3 | 0 | 2 | Does not prove the five missing graphical assertions. |
+| #919 | 3 | 0 | 2 | Does not prove physical monitors. |
+| #802 | 4 | 0 | 0 | README donor only; cumulative source needs its own gates. |
+| #955 | 6 | 2 | 5 | Art and documentation failures retained; cause not relabelled. |
+| #963 | 3 | 3 | 5 | Art, documentation and Windows native failures retained. |
+| #944 | 5 | 0 | 3 | Historical delivery run 47510902982 belongs to its own source. |
+| #939 | 5 | 0 | 3 | Historical readiness run 47509634601 belongs to its own source. |
+
+## Actual provisional Linux evidence
+
+Native commit `92da74d050e181d7a2e09ea5ff3e09a41243f43b` passed **215/215** cases,
+retaining every one of **198** P5 cases and adding **17**. **50,793** physical
+hashes matched the literal oracle with zero differences; natural exit 0 in
+172.78 seconds. Combined opt-in controls exercised actual 1/2/4 workers. An
+identical witness separately linked to P5 and the integrated extension matched
+state, physical and RG8 render hashes at ticks 1/16/64 with workers 1/4.
+
+Integrated extension SHA-256:
+`37d1086b2ebc04e44eaea728cedac13e3b885b3adfeedadc12f9c83fe603eabf`.
+All **166** complete native/build inputs were unchanged during compilation.
+Build-start source was `26e3bed3ed860e9e5b6f4965027b32da3be57e68`; history advanced
+only outside those inputs to `9277a3495a6903c4c6a2b1d431f44392bb74a869`.
+GCC 14.2/binutils 2.44 drift makes this development evidence, not release provenance.
+
+At combined product source `2ba8c58ce26f7816c7a54207cccef788e345f125`, tree
+`2e73b8450f8e1a53cbd1ab113e2857bfc2e4f8fb`, **15/15 fixed arms** passed with
+natural exit 0, zero engine errors and unchanged staged source inventories:
+
+| Control | Actual completion |
+| --- | --- |
+| Geometry / displayed session selection | 32 / 95 assertions; includes five graphical checks. |
+| Scenario receipt / adoption / displayed lifecycle | 80 / 13 / 26 assertions. |
+| Displayed Art response / workflow | 99 / 285 checks. |
+| Liquid transaction / prepared admission | 119 / 198 assertions. |
+| Failure recovery | Successful terminal record with empty failure list. |
+| Native material configuration | 27 assertions. |
+| Material rendering / palette compile bounds | Natural drawn-frame absorption/crossfade witnesses / 31 assertions. |
+| Default-off / all-opt-in workers | 74 checks each: queued authoring, paused application, receipt capacity, generations and Stop. |
+
+Exact official Godot 4.7 binary:
+`f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75`.
+Selected Rapier:
+`e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e`.
+Every engine subprocess used isolated application/config/data/cache roots.
+Display used X11/llvmpipe and 1920×1080 application controls. The inherited
+48×24 material unit-pixel fixture proves no full application cold-start predicate.
+
+Two earlier worker runs failed because the fixture assumed an affected profile
+material existed in the demo. Native correctly accepted the empty-population
+change. The correction paints Stone through the real owner queue before testing
+refusal; no assertion was dropped. Earlier failed compiler/harness attempts and
+both worker failures remain in the raw evidence, without an infrastructure label.
+
+Independent merge review preserved ten exact P5 readiness/submission functions
+and seven scenario-receipt functions. It also caught and corrected missing Linux
+display setup, wrong readiness subset verification, omitted Windows ANGLE routing,
+unenforced palette count and final-cohort runtime drift. Actual union apparatus:
+canonical runner **121 tests with one legitimate Windows-only skip**, session/
+budget readers **83**, readiness **5**, portfolio **6**, shared profile guards **14**.
+
+Canonical documentation checks pass. Historical M11 verifies 18 records and 28
+source hashes without rewriting their audited revision. The strict current
+repository check **fails with 62 native source-input rebuild mismatches and no
+other errors**: retained published runtime provenance predates cumulative native
+inputs. Source-matched development execution does not turn that publication gate
+into a pass. All runtime pointer/provenance files remain untouched. Frozen and
+additive lexical retrieval results are retained separately with their actual
+misses; a successful checker exit is not perfect retrieval or answer accuracy.
+
+## Frozen qualification and next join
+
+The [canonical packet](../../operations/parallel-portfolio-convergence-001.md)
+contains fresh native/Windows and bounded physical-owner execution routes.
+Latest observed foundation is `491539f7b4050cbb05ddb40689df9ef522338a52`, tree
+`e206d4b0dc748f23a54c5fc82df7dd02f9942603`; five-feature PR #970 is
+`cf85f9e0a02474321cc60316ad3192adf31cf46f`, tree
+`cb6348a0ba57096b4b4c944cbfb7a763169ecd65`. Both still record pending admission;
+accepted main remains `05e8049054bc3b7ef8c87a809ffd1c57fcba972e`.
+
+Hosted/extracted Windows, complete joined qualification, retained scientific
+gates and physical-owner checks remain pending at this freeze. Later actual
+receipts belong in Draft PR metadata and delivered evidence without mutating
+source inputs mid-campaign. Original P5 97 success / 4 failure / 3 legitimate
+skip accounting and both aggregate rejections remain supplied historical context,
+not fresh observations here. The separate physical mature-Megaflora pass does
+not waive hosted gates.

@@ -1,8 +1,11 @@
 {
   "version": 1,
-  "reviewed": "2026-12-04",
+  "reviewed": "2026-12-06",
   "scope": "Explicit current-answer corpus; status and scope must accompany every chunk. Historical records are separately routed, never silently mixed into current answers.",
   "documents": [
+    "systems/material-behaviour-primitives.md",
+    "operations/parallel-portfolio-ci-001.md",
+    "operations/parallel-portfolio-convergence-001.md",
     "operations/cumulative-mechanical-owner-evaluation.md",
     "architecture/workbench-mechanical-material.md",
     "architecture/cumulative-workbench-mechanics.md",

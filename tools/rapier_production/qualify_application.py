@@ -225,7 +225,8 @@ def main():
         report['native_source'] = native_build if native_build else qualify.native_sources()
         godot = args.godot.resolve(strict=True)
         report['runtime_admission'] = admission.verify_build(ROOT, args.rapier_build, args.expected_build_source, godot)
-        report['engine'] = {'sha256': admission.digest(godot), 'version': subprocess.check_output([str(godot), '--version'], text=True).strip()}
+        with qualify.isolated_engine_profile() as env:
+            report['engine'] = {'sha256': admission.digest(godot), 'version': subprocess.check_output([str(godot), '--version'], env=env, text=True).strip()}
         selected = set(args.cases.split(',')) if args.cases else {row[0] for row in CASES}
         admission.require(selected and selected <= {row[0] for row in CASES}, 'Unknown or empty application case selection')
         plan = [row for row in CASES if row[0] in selected]

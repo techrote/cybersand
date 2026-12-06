@@ -1396,3 +1396,15 @@ these declared logical charges.
 `CyberSimulationWorker.MAX_PENDING_BRUSH_COMMANDS` admits eight pending disc commands and eight pending explicit-footprint commands, each footprint containing at most 4,096 cells. A full queue refuses admission; bulk apparatus must wait for acknowledged publication before sending another batch. This bound also applies to retained desktop scene tools. The Blacksite integration test submits its seam and nine room probes in two acknowledged batches.
 
 The main loop owns the workbench's monotonically increasing session identity, from 1 through 9,007,199,254,740,991. Closing/reconstructing a bridge does not recycle its ID; exhaustion refuses configuration. Only the main thread allocates IDs, and the metadata stores one integer rather than a script/resource reference. Response history retains two samples, permitting age at most one and corner travel at most 0.5 cells. Rendering retains its independently copied publication pose; test census copies do not extend response admission. See the [resulting-source qualification](../audits/2026-11-04-workbench394-ready-validation.md).
+
+## Opt-in portfolio material configuration
+
+Default: wetting false, mechanism mask 0, no profiles. Application arguments
+`--sand-wetting`, `--endampen-all` (mask 15 only), `--material-primitives` (seven
+existing-ID evaluation profiles) require explicit opt-in. The compact Material
+options menu shows native acknowledgments. One pending request and 16 unacknowledged
+terminal receipts bound the mailbox; scenario receipts separately retain 32.
+Stale generation, authoring/lease conflicts, compact-state collisions or occupied
+profile changes refuse without resetting state. Experimental CYSD1/CYPS refuses.
+See [state ownership](../systems/material-behaviour-primitives.md) and the
+[configuration protocol](../operations/parallel-portfolio-convergence-001.md#controls-and-native-ownership).

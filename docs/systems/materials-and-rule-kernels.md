@@ -4,11 +4,16 @@ document-kind: contract
 canonical-for: [material-runtime-model, material-kernel-cadence, reactive-material-families]
 status: Current
 scope: Native material identity, descriptors, mutable state, kernel execution, current interactions, and extension boundaries
-last-reviewed: 2026-11-30
+last-reviewed: 2026-12-06
 related-documents: [themed-construction-materials.md, material-appearance-and-rendering.md, water-design.md, smoke-heat-pressure-roadmap.md, ../research/sandspiel-performance-and-material-port.md]
 ---
 
 # Materials and rule kernels
+
+## Parallel portfolio convergence — 2026-12-06, Draft/HOLD
+
+The [material behaviour contract](material-behaviour-primitives.md) owns experimental default-off absorption and ten composable mechanisms. Existing IDs, Water laws, protected read bounds and default-off state/render streams remain. Compact-state collisions, occupied profile reinterpretation and unrepresented saves refuse atomically.
+
 
 **Current:** native materials use immutable compiled descriptors and bounded
 kernel families inside World. They do not own per-material threads or objects.
