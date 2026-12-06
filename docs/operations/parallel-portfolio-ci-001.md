@@ -204,6 +204,36 @@ assertion, raw log and distinct corrected attempt remain. This is a demonstrated
 harness expectation error, not a placement defect. These deliberately short
 launch controls do not qualify cold startup or installed-world readiness.
 
+## Completion-reader correction after provisional execution
+
+Review of the published `e0534a6b5330fb97b4b02368ba8b062c677de4a1`
+development cohort retained two incomplete reader results despite natural
+engine exits. The local Art probe omitted `CYBERSAND_TEST_ARTIFACT_DIR`, so
+its seven original image-write assertions did not execute: 278 is incomplete
+against the required 285. The canonical runner already sets that directory;
+the strict 285-assertion displayed predicate remains unchanged. A fresh capture
+attempt is required and does not erase the incomplete probe.
+
+Prepared-admission diagnostics legitimately executes one original assertion per
+sampled physics frame in five loops bounded at 60 frames, plus eleven original
+conditional native-timing assertions. A fixed total of 198 was therefore a
+reader defect. The additive coverage receipt preserves all original assertions
+and deadlines and records their actual execution across 15 ordered phases.
+The reader now requires every phase's exact fixed population (163 altogether),
+all eleven native-field presence observations, all five bounded terrain-loop
+sample counts, and agreement of every phase sum with the legacy completion
+total. Neither a relaxed threshold nor an unverified count range is accepted.
+
+Nine focused apparatus tests passed, including variable complete totals and
+missing, duplicated, reordered, reduced and fabricated coverage refusals. The
+reader also accepted the Workbench lane's actual fresh receipt: **202 assertions,
+zero failures, fixed 163 + native 11 + terrain 28**, with all 15 phases. That
+20.10-second natural exit used the authenticated P5 development native baseline
+and recorded fixture delta; it is fixture/reader development evidence, not
+qualification of the final union. Raw supplemental results are retained in
+`qualification/ci/prepared-reader-correction-001/`; earlier failures remain in
+the parent evidence packet. Fresh exact-source joined execution is still due.
+
 ## Reproduction and outstanding qualification
 
 ```sh

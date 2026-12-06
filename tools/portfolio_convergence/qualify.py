@@ -47,10 +47,24 @@ READERS = {
     "test_art_response_preparation": ("ART_RESPONSE_PREPARATION_RESULT", 99),
     "test_art_workflow_extension": ("ART_WORKFLOW_EXTENSION_RESULT", 285),
     "test_liquid_physical_transaction": ("LIQUID_PHYSICAL_TRANSACTION:", 119),
-    "test_prepared_admission_diagnostics": ("PREPARED_ADMISSION_DIAGNOSTICS:", 198),
     "test_palette_shader_compile_bounds": ("PALETTE_COMPILE_BOUNDS_RESULT", 31),
 }
 OPT_IN = ("--sand-wetting", "--endampen-all", "--material-primitives")
+PREPARED_PHASES = (
+    ("worker-start", 2), ("worker-11-accepted", 16),
+    ("worker-12-main_refusal", 10), ("worker-13-superseded", 9),
+    ("worker-14-accepted", 16), ("worker-15-commit_refused", 11),
+    ("worker-16-accepted", 16), ("worker-17-accepted", 16),
+    ("worker-receipts", 4), ("worker-stop", 3),
+    ("desktop-1-water", 14), ("desktop-2-tower", 1),
+    ("desktop-3-water", 14), ("desktop-4-ordinary", 17), ("desktop-5-water", 14),
+)
+PREPARED_NATIVE_PHASES = tuple(phase for phase, _ in PREPARED_PHASES[1:8]) + (
+    "desktop-1-water", "desktop-3-water", "desktop-4-ordinary", "desktop-5-water")
+PREPARED_TERRAIN_PHASES = (
+    ("worker-11-accepted", 11), ("worker-14-accepted", 14),
+    ("worker-15-commit_refused", 15), ("worker-16-accepted", 16), ("worker-17-accepted", 17),
+)
 
 
 def write(path, record):
@@ -173,7 +187,61 @@ def staged_commands(project):
         runner.case_command = original
 
 
+def prepared_completion(text, source):
+    """Bind every original phase while retaining its variable readiness samples.
+
+    The fixture has 163 unconditional assertions, one original conditional
+    native-timing assertion per admission, and one assertion per sampled physics
+    frame in five bounded terrain loops. A fixed total cannot qualify that
+    population: verify actual phase counters and reconcile both receipts.
+    """
+    legacy = sessions.completion(text, "PREPARED_ADMISSION_DIAGNOSTICS:", expected_source=source)
+    marker = "PREPARED_ADMISSION_COVERAGE "
+    records = [loads_json(line[len(marker):]) for line in text.splitlines() if line.startswith(marker)]
+    admission.require(len(records) == 1 and isinstance(records[0], dict),
+                      "Missing or duplicated prepared-admission coverage")
+    receipt = records[0]
+    admission.require(set(receipt) == {"schema", "assertions", "failures", "phases", "native_phase_checks", "terrain_samples"}
+        and receipt["schema"] == "cybersand.prepared-admission-coverage.v1"
+        and type(receipt["assertions"]) is int and type(receipt["failures"]) is int and receipt["failures"] == 0,
+        "Invalid prepared-admission coverage receipt")
+    phases, native, terrain = receipt["phases"], receipt["native_phase_checks"], receipt["terrain_samples"]
+    admission.require(isinstance(phases, list) and all(isinstance(row, dict) for row in phases)
+        and [row.get("id") for row in phases] == [phase for phase, _ in PREPARED_PHASES],
+        "Incomplete original prepared-admission phases")
+    admission.require(isinstance(native, list) and all(isinstance(row, dict) for row in native)
+        and [row.get("phase") for row in native] == list(PREPARED_NATIVE_PHASES),
+        "Incomplete original native-phase observations")
+    native_counts = {}
+    for row in native:
+        admission.require(set(row) == {"phase", "present"} and type(row["present"]) is bool,
+                          "Invalid native-phase observation")
+        native_counts[row["phase"]] = int(row["present"])
+    admission.require(isinstance(terrain, list) and all(isinstance(row, dict) for row in terrain)
+        and [(row.get("phase"), row.get("serial")) for row in terrain] == list(PREPARED_TERRAIN_PHASES),
+        "Incomplete original terrain sampling phases")
+    terrain_counts = {}
+    for row in terrain:
+        admission.require(set(row) == {"phase", "serial", "frames"} and type(row["serial"]) is int
+            and type(row["frames"]) is int and 1 <= row["frames"] <= 60,
+            "Terrain samples exceed their original bounded workload")
+        terrain_counts[row["phase"]] = row["frames"]
+    for row, (phase, fixed) in zip(phases, PREPARED_PHASES):
+        admission.require(set(row) == {"id", "assertions", "fixed_assertions", "native_phase_checks", "terrain_samples"}
+            and all(type(row[key]) is int for key in ("assertions", "fixed_assertions", "native_phase_checks", "terrain_samples"))
+            and row["fixed_assertions"] == fixed
+            and row["native_phase_checks"] == native_counts.get(phase, 0)
+            and row["terrain_samples"] == terrain_counts.get(phase, 0)
+            and row["assertions"] == fixed + native_counts.get(phase, 0) + terrain_counts.get(phase, 0),
+            "Incomplete original prepared-admission assertion population: " + phase)
+    admission.require(receipt["assertions"] == sum(row["assertions"] for row in phases) == legacy["checks"],
+                      "Prepared-admission coverage and completion totals differ")
+    return {**legacy, "coverage": receipt}
+
+
 def completion(case, text, source):
+    if case.name == "test_prepared_admission_diagnostics":
+        return prepared_completion(text, source)
     if case.name in READERS:
         marker, expected = READERS[case.name]
         # Reuse the existing Workbench completion reader, first rejecting JSON
