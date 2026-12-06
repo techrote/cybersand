@@ -223,7 +223,9 @@ Dictionary CyberNativeCellWorld::object_shard_m5_readback(bool full,bool include
         M5_SIGNED(launch_x);M5_SIGNED(launch_y);M5_SIGNED(gravity_y);M5_SIGNED(clamp_y);
         M5_SIGNED(contact_x);M5_SIGNED(contact_y);M5_SIGNED(revoked_x);M5_SIGNED(revoked_y);
 #undef M5_SIGNED
-        stats["gravity_law"]=s.debris->gravity_law()==m5_debris::world_v2::GravityLaw::original_60_residual
+        const bool ballistic=s.debris->gravity_law()==m5_debris::world_v2::GravityLaw::original_60_ballistic;
+        stats["gravity_law"]=ballistic ? "original_60_ballistic" :
+            s.debris->gravity_law()==m5_debris::world_v2::GravityLaw::original_60_residual
             ? "original_60_residual" : "historical_q9";
         stats["gravity_numerator"]=int(s.debris->gravity_numerator());
         stats["gravity_denominator"]=int(s.debris->gravity_denominator());
@@ -233,11 +235,16 @@ Dictionary CyberNativeCellWorld::object_shard_m5_readback(bool full,bool include
         d["motion_storage_lower_bound"]=number(s.debris->storage_lower_bound());
         d["motion_held"]=s.debris->held();
         if(include_motion) try{
-            const auto observation=s.debris->completed();Array motion;
+            const auto observation=s.debris->completed(ballistic);Array motion;
             for(const auto& p:observation.motion){
                 Dictionary item;const auto cell=m5_debris::world_v2::floor_cell(p.q);
                 item["position"]=values({double(cell.x),double(cell.y)});
                 item["material"]=p.cell.material;item["velocity_q"]=values({double(p.v.x),double(p.v.y)});
+                if(ballistic){
+                    item["subcell_position_q"]=values({double(p.q.x),double(p.q.y)});
+                    item["velocity_residual"]=int(p.residual.velocity);
+                    item["position_residual"]=int(p.residual.position);
+                }
                 item["serial"]=number(p.id);motion.push_back(item);
             }
             d["motion"]=motion;d["motion_frontier"]=number(observation.completed_tick);
@@ -307,7 +314,8 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
     #include "object_shard_m5_micro_retirement.inc"
     #include "object_shard_m5_micro_split.inc"
     auto* node=Object::cast_to<RigidBody2D>(source_body);
-    const bool corrected_original_debris=operation=="original_debris_prepare_corrected";
+    const bool ballistic_original_debris=operation=="original_debris_prepare_ballistic";
+    const bool corrected_original_debris=operation=="original_debris_prepare_corrected"||ballistic_original_debris;
     if(operation=="original_debris_prepare"||corrected_original_debris){
         if(!diagnostic_fixture_||proof.tick!=0||mechanical_.physics_step!=0||object_shard_m5_||
             proof.active_count||proof.copied_count||proof.promotion_pending||proof.paused||
@@ -337,6 +345,7 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
         staged->debris=std::make_unique<m5_debris::world_v2::Lane>(*world_,proof.session,
             extent_.x,extent_.y,ObjectShardM5State::debris_capacity,m5_debris::world_v2::Contact::finite,
             m5_debris::world_v2::PeerSupport::provisional,m5_debris::world_v2::RestSupport::completed_hard_below,
+            ballistic_original_debris ? m5_debris::world_v2::GravityLaw::original_60_ballistic :
             corrected_original_debris ? m5_debris::world_v2::GravityLaw::original_60_residual
                                       : m5_debris::world_v2::GravityLaw::historical_q9);
         const auto admitted=staged->debris->adopt_material_batch(world_->material_audition_world_id(),0,requests);
@@ -350,13 +359,15 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
         object_shard_m5_=std::move(staged);
         auto d=object_shard_m5_status();d["ok"]=true;d["accepted"]=true;
         d["initial_velocity_q"]=values({double(v.x),double(v.y)});
-        d["gravity_law"]=corrected_original_debris ? "original_60_residual" : "historical_q9";
+        d["gravity_law"]=ballistic_original_debris ? "original_60_ballistic" : corrected_original_debris ? "original_60_residual" : "historical_q9";
         d["gravity_q_numerator"]=corrected_original_debris ? 64 : m5_debris::gravity;
         d["gravity_q_denominator"]=corrected_original_debris ? 15 : 1;
         d["gravity_q_per_interval"]=corrected_original_debris ? 64.0/15.0 : double(m5_debris::gravity);
         d["gravity_cells_s2"]=corrected_original_debris ? 60.0 : double(m5_debris::gravity)*60.0*60.0/m5_debris::Q;
         d["q_scale"]=m5_debris::Q;d["owns_material"]=false;
-        d["scope"]=corrected_original_debris
+        d["scope"]=ballistic_original_debris
+            ? "original authored World; exact per-particle rational ballistic displacement in free flight; snapped native material custody; no rigid angular equivalence"
+            : corrected_original_debris
             ? "original authored World, corrected translational q256 law; exact 60 cells/s2 mean acceleration, bounded residual; no rigid angular equivalence"
             : "original authored World, historical R5 q256 control law; no rigid schedule or angular equivalence";
         return d;

@@ -5,6 +5,7 @@ on:
     paths:
       - 'native/tests/test_object_shard_original_debris_population.cpp'
       - 'tools/objectshard_m5/native_debris/*.hpp'
+      - 'godot/native_extension/object_shard_m5_adapter.inc'
       - 'tools/objectshard_m5/synthesis_qualification/original_debris_native_population.py'
       - '.github/workflows/objectshard-original-debris-native.yml'
   workflow_dispatch:

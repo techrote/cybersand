@@ -1,7 +1,7 @@
 name: ObjectShard original native debris corrected-law qualification
 on:
   push:
-    branches: [preflight/objectshard-original-scientific-population-002]
+    branches: [preflight/objectshard-original-scientific-population-002, research/objectshard-original-rational-ballistic-003]
     paths:
       - 'native/include/cybersand/object_shard*.hpp'
       - 'native/src/object_shard*.cpp'
@@ -96,10 +96,12 @@ jobs:
             'https://downloads.godotengine.org/?flavor=stable&platform=linux.64&slug=linux.x86_64.zip&version=4.7'
       - name: Actual native debris original authored World and distinct law
         run: |
+          extra=()
+          if [[ "$GITHUB_REF_NAME" == research/objectshard-original-rational-ballistic-003 ]]; then extra+=(--ballistic); fi
           python tools/objectshard_m5/synthesis_qualification/original_initial_debris_engine.py \
             --native-manifest build/m5-synthesis/linux-native/native-candidate.json \
             --godot-archive "$RUNNER_TEMP/godot.zip" --shard-count 16 --shard-index ${{ matrix.shard }} \
-            --output "$RUNNER_TEMP/original-debris"
+            --output "$RUNNER_TEMP/original-debris" "${extra[@]}"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
