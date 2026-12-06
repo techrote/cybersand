@@ -1,0 +1,92 @@
+{
+  "schema": "cybersand.megaflora.007.direction-elision.local-abba.v1",
+  "disposition": "EXPERIMENTAL_ONLY_NOT_ADMITTED",
+  "source_commit": "8c7d362b3cad6ab856e480d442f77feb2b5bac10",
+  "control_native_sha": "5e8e6b2f80a40c41bad7323a9f3a13754389f167",
+  "candidate_native_change": "native/src/world_rule_prelude.inc: defer deterministic_direction only for RuleKernel::Megaflora",
+  "candidate_prelude_lf_sha256": "b75e9da8111333c48f427bc5ece6e997c1f8840b0c3bbe61626a9c0386f5b234",
+  "compiler": "g++ 14.2 -O2 -std=c++20 -pthread",
+  "order": [
+    "control",
+    "candidate",
+    "candidate",
+    "control"
+  ],
+  "populations": [
+    {
+      "case": "botanical-forest-512x512",
+      "workers": 1,
+      "completed_updates": 32768,
+      "control_active_seconds": [
+        20.694414717,
+        19.738407737
+      ],
+      "candidate_active_seconds": [
+        19.601786137,
+        19.54875185
+      ],
+      "throughput_ratio": 1.0324648898123259,
+      "per_tick_work_sha256": "47f70b249c0c41eaeab8f11cf3a260ae6e3257b781f11a48394830fd2f39f152"
+    },
+    {
+      "case": "botanical-forest-512x512",
+      "workers": 4,
+      "completed_updates": 32768,
+      "control_active_seconds": [
+        13.986452491,
+        14.735768121
+      ],
+      "candidate_active_seconds": [
+        13.447155766,
+        13.715666219
+      ],
+      "throughput_ratio": 1.0571010520970598,
+      "per_tick_work_sha256": "47f70b249c0c41eaeab8f11cf3a260ae6e3257b781f11a48394830fd2f39f152"
+    },
+    {
+      "case": "botanical-fungal-8192x1024",
+      "workers": 1,
+      "completed_updates": 8192,
+      "control_active_seconds": [
+        26.418013525,
+        24.471260293
+      ],
+      "candidate_active_seconds": [
+        24.12253962,
+        25.981628341
+      ],
+      "throughput_ratio": 1.0156253916572977,
+      "per_tick_work_sha256": "c3d97a0a87d31c4333053d806eb439245ff784c302ba0db5594f8e09653ff0ce"
+    },
+    {
+      "case": "botanical-fungal-8192x1024",
+      "workers": 4,
+      "completed_updates": 8192,
+      "control_active_seconds": [
+        8.183288465,
+        8.420940243
+      ],
+      "candidate_active_seconds": [
+        7.645067474,
+        7.97766298
+      ],
+      "throughput_ratio": 1.0629570554645067,
+      "per_tick_work_sha256": "c3d97a0a87d31c4333053d806eb439245ff784c302ba0db5594f8e09653ff0ce"
+    }
+  ],
+  "checks": {
+    "entire_per_tick_semantic_work_equal": true,
+    "all_seed_recipes_byte_equal": true,
+    "all_snapshot_jsonl_byte_equal": true,
+    "all_event_jsonl_byte_equal": true,
+    "all_non_timing_summary_fields_equal": true,
+    "actual_worker_count_was_not_used_as_a_semantic_equivalence_key": true
+  },
+  "limitations": [
+    "Local single-host matched GCC evidence; no hosted multi-host qualification",
+    "Ordinary-material original populations including 95% retention / 1.10 p99 ceiling not executed",
+    "No source-pinned Windows MSVC experiment or actual Workbench GUI",
+    "No historical original failure changed",
+    "Do not merge, promote, publish or substitute this research native source"
+  ]
+}
