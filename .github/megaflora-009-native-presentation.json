@@ -1,0 +1,33 @@
+{
+  "schema": "cybersand.megaflora009.native-presentation-isolation.v1",
+  "scope": "Supplemental actual displayed frozen 008 versus retained C. Native-only intervention; no renderer transplant; not eight-scene package admission.",
+  "control_source": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+  "candidate_product": "5bc97d68d466b04d4f37a970859ef3190e3eb94e",
+  "candidate_producer": "20cdee646301ae3f6b883a7a1b18a3218e0fc4ac",
+  "candidate_artifact": {
+    "run": 47660031339,
+    "id": 15992840327,
+    "digest": "sha256:3e67e00caaa6a680b8880292a8b88a4cdb9b88912aab1ee2f5e1f76f4deb4488"
+  },
+  "order": [
+    "control",
+    "candidate",
+    "candidate",
+    "control"
+  ],
+  "semantic_ticks": 4096,
+  "deadline_seconds": 1200,
+  "process_cap_seconds": 2400,
+  "post_reopen_ticks": 128,
+  "post_reopen_watchdog_seconds": 120,
+  "certificate_flag": 0,
+  "previous_failed_policy_run": 47637594973,
+  "foundation_failed_runs": [
+    47641769461,
+    47641769550,
+    47641769466
+  ],
+  "production_pointer_changes": false,
+  "owner_acceptance": false,
+  "selection": "HOLD"
+}
