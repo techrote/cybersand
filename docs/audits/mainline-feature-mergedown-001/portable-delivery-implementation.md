@@ -1,7 +1,7 @@
 # Cumulative portable delivery implementation
 
 Disposition: **Experimental / Draft / HOLD**. The assembler and independent
-consumer are implemented. Local qualification covers Python syntax and twenty-eight
+consumer are implemented. Local qualification covers Python syntax and thirty-two
 bounded custody controls only. **No Windows executable, delivered archive,
 PowerShell launch, or extracted application campaign was executed by this
 specialist.** Actual source-matched Windows construction and execution remain
@@ -38,6 +38,15 @@ payload under the adjacent CyberSand-Runs directory. Hosted smoke uses isolated
 userdata, Compatibility/ANGLE and the application's actual drawn-World
 readiness receipt; ordinary owner launching retains Compatibility driver
 selection for the physical host.
+
+The readiness receipt now includes policy and construction observations copied
+by the native worker from the same authoritative World. Hosted ordinary smoke
+requires the actual primary `--workbench` PressureFlow cached-dormant policy,
+radius 2, native bulk transport, pour 8, inertia and ballistic enabled, and
+Wave disabled. Both the delivered launcher and independent reducer check this
+readback; staged fields or requested options are insufficient. The owner Open
+route records the observation without imposing this fresh-profile smoke
+predicate on an owner's persistent userdata.
 
 ## Runtime source custody
 
@@ -121,7 +130,8 @@ Both extraction destinations and the output directory must be absent. The
 consumer verifies every outer member, the inner archive, its manifest and the
 entire pristine payload. It invokes the actual delivered primary CMD launcher
 from an unrelated working directory. The application must report an installed,
-actually drawn ordinary World and exit naturally.
+actually drawn ordinary World, its actual native primary configuration, and
+exit naturally.
 
 The consumer authenticates the byte-identical private runtime created by that
 launcher, allowing only Godot's import cache, valid generated UIDs, and the six
@@ -188,7 +198,7 @@ Executed locally:
     PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tools/mainline_feature -p test_portable.py -v
     git diff --check
 
-All twenty-eight custody controls passed. They cover real ZIP round-trip/CRC hashing,
+All thirty-two custody controls passed. They cover real ZIP round-trip/CRC hashing,
 unexpected files, wrong hashes, case aliases, unsafe Windows member names,
 linked members, refusing an existing extraction destination, exact generated
 import metadata, changes to authored import settings and UIDs, redirected
@@ -201,6 +211,12 @@ Additional split-path controls exercise path selection, exact full-population
 reduction, missing/duplicate/extra arms, every joined source/runtime/archive
 identity, incomplete or overclaimed reports, immutable-payload failure, failed
 ordinary readiness, and actual reducer CLI success/failure with input hashes.
+Native-observation controls additionally reject wrong primary arguments,
+different observed owners, requested-only settings, wrong Water laws/variants,
+missing or altered construction defaults, and mismatched saved policy identity.
+They allow session-only construction tuning to differ after reopening while
+requiring exact saved native policy readback. These are reducer controls, not
+substitutes for the augmented actual graphical witness.
 
 Independent review found that the initial consumer admitted arbitrary changes
 to existing import descriptors. This followup removes that allowance. Both the

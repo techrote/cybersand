@@ -17,6 +17,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import package_mainline_feature as package
 import qualify_portable
+import water_contract
 
 GENERATED_TEXTURE = """[remap]
 
@@ -315,7 +316,9 @@ class PortableControls(unittest.TestCase):
                       "source_commit": identity["source_commit"], "source_tree": identity["source_tree"],
                       "native_sha256": identity["native_sha256"],
                       "ready": {"ok": True, "workbench_installed": True, "first_requested_world_drawn": True,
-                                "scene_path": "res://main.tscn", "source": identity["source_commit"]}}
+                                "scene_path": "res://main.tscn", "source": identity["source_commit"],
+                                "world_generation": 2, "launch_arguments": ["--workbench"],
+                                "native_water": self.native_water_observation()}}
             reports[label] = dict(identity, schema="mainline-feature-portable-qualification-v1", status="scope-passed",
                 completed=True, path_mode=label, requested_paths=[label], portable_qualification_complete=False,
                 expected_graphical_interaction_processes=10, expected_ordinary_launcher_processes=1,
@@ -329,6 +332,91 @@ class PortableControls(unittest.TestCase):
 
     def reduce_fixture(self, reports):
         return qualify_portable.reduce_reports(reports, expected_source="a" * 40, expected_tree="b" * 40, artifact_sha256="c" * 64)
+
+    @staticmethod
+    def native_water_observation():
+        return {"schema": "mainline-feature-native-water-observation-v1",
+                "world_generation": 2, "snapshot_serial": 4, "native_tick": 0,
+                "policy": {"session_generation": 3, "envelope": [1, 2, 3], "policy_hash": "4" * 64,
+                           "maximum_rule_radius": 2,
+                           "assignments": [{"material": 3, "applied_family": "pressure_flow_v1",
+                                            "applied_variant": "cached_dormant"}]},
+                "status": {"session_generation": 3, "healthy": True, "enabled": False,
+                           "construction_options": {"pressure_bulk_transport": True,
+                                                    "pressure_bulk_ballistic_pour": 8,
+                                                    "pressure_bulk_inertia": True,
+                                                    "workbench_ballistic": True}}}
+
+    @classmethod
+    def customized_standard_observation(cls):
+        observation = cls.native_water_observation()
+        observation["policy"]["envelope"] = [1, 2, 4]
+        observation["policy"]["policy_hash"] = "5" * 64
+        observation["policy"]["assignments"][0]["applied_variant"] = "cached"
+        observation["status"]["construction_options"] = {
+            "pressure_bulk_transport": False, "pressure_bulk_ballistic_pour": 0,
+            "pressure_bulk_inertia": False, "workbench_ballistic": False}
+        return observation
+
+    def test_primary_launch_requires_actual_native_defaults(self):
+        water_contract.primary_defaults(self.native_water_observation())
+        changes = (
+            (("status", "enabled"), True), (("status", "healthy"), False),
+            (("status", "session_generation"), 4), (("policy", "maximum_rule_radius"), 3),
+            (("status", "construction_options", "pressure_bulk_transport"), False),
+            (("status", "construction_options", "pressure_bulk_ballistic_pour"), 0),
+            (("status", "construction_options", "pressure_bulk_inertia"), False),
+            (("status", "construction_options", "workbench_ballistic"), False),
+            (("policy", "assignments", 0, "applied_family"), "freemass_v1"),
+            (("policy", "assignments", 0, "applied_variant"), "cached"))
+        for keys, value in changes:
+            observed = self.native_water_observation()
+            target = observed
+            for key in keys[:-1]:
+                target = target[key]
+            target[keys[-1]] = value
+            with self.subTest(keys=keys), self.assertRaises(ValueError):
+                water_contract.primary_defaults(observed)
+        observed = self.native_water_observation()
+        observed["requested_options"] = observed["status"].pop("construction_options")
+        with self.assertRaisesRegex(ValueError, "actual native construction"):
+            water_contract.primary_defaults(observed)
+
+    def test_launch_readiness_requires_primary_policy_and_same_owner(self):
+        for field, value in (("native_water", None), ("launch_arguments", []),
+                             ("launch_arguments", ["--workbench", "--other"]), ("world_generation", 9)):
+            reports = self.path_reports()
+            reports["short"]["extractions"][0]["ordinary_launch"]["ready"][field] = value
+            with self.subTest(field=field, value=value), self.assertRaises(ValueError):
+                self.reduce_fixture(reports)
+
+    def test_customized_pf_standard_requires_actual_native_application(self):
+        observation = self.customized_standard_observation()
+        water_contract.standard_profile(observation, expected_variant="cached")
+        for variant in ("cached_dormant", "reference"):
+            altered = copy.deepcopy(observation)
+            altered["policy"]["assignments"][0]["applied_variant"] = variant
+            with self.subTest(variant=variant), self.assertRaises(ValueError):
+                water_contract.standard_profile(altered, expected_variant="cached")
+        observation["status"]["construction_options"] = self.native_water_observation()["status"]["construction_options"]
+        with self.assertRaisesRegex(ValueError, "not actually applied"):
+            water_contract.standard_profile(observation, expected_variant="cached")
+
+    def test_saved_policy_binds_changed_policy_but_excludes_session_tuning(self):
+        observation = self.customized_standard_observation()
+        saved = {"envelope": [1, 2, 4], "policy_hash": "5" * 64, "rule_radius": 2, "normalize": False}
+        water_contract.saved_policy(saved, observation, expected_variant="cached")
+        # Setup v2 persists the policy but deliberately does not serialize
+        # workbench_water_options. Different construction settings are honest.
+        observation["status"]["construction_options"] = self.native_water_observation()["status"]["construction_options"]
+        water_contract.saved_policy(saved, observation, expected_variant="cached")
+        for field, value in (("envelope", [1, 2, 3]), ("policy_hash", "4" * 64),
+                             ("rule_radius", 3), ("normalize", "false")):
+            altered = dict(saved, **{field: value})
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                water_contract.saved_policy(altered, observation, expected_variant="cached")
+        with self.assertRaises(ValueError):
+            water_contract.saved_policy(saved, self.native_water_observation(), expected_variant="cached")
 
     def test_path_modes_retain_both_complete_extractions(self):
         short, spaced = self.root / "short", self.root / "spaced path"

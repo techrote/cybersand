@@ -2743,6 +2743,17 @@ func _launcher_ready_progress(phase: String, immediate: bool = false) -> void:
 		"paused":paused,"error":microscenario_error,"ready_frames":_launcher_ready_frames}))
 
 
+func _launcher_native_water_observation() -> Dictionary:
+	# The worker already copied both observations from its one authoritative
+	# World into this snapshot. Do not substitute staged Workbench controls.
+	if latest_snapshot == null: return {}
+	return {"schema":"mainline-feature-native-water-observation-v1",
+		"world_generation":latest_snapshot.render_world_generation,
+		"snapshot_serial":latest_snapshot.serial,"native_tick":latest_snapshot.tick_index,
+		"policy":latest_snapshot.lab_context.get("liquid_solver_policy",{}).duplicate(true),
+		"status":latest_snapshot.lab_context.get("wave_flow",{}).duplicate(true)}
+
+
 func _write_launcher_ready_receipt() -> void:
 	_launcher_ready_progress("awaiting_installed_world")
 	if _initial_workbench_presentation_pending or _initial_workbench_draw_pending:
@@ -2774,6 +2785,8 @@ func _write_launcher_ready_receipt() -> void:
 	var receipt := {"ok":true,"source":OS.get_environment("CYBERSAND_SOURCE_REVISION"),
 		"executable_path":OS.get_executable_path(), "project_path":ProjectSettings.globalize_path("res://"),
 		"scene_path":scene_file_path,
+		"launch_arguments":Array(OS.get_cmdline_user_args()),
+		"native_water":_launcher_native_water_observation(),
 		"production_owned_requested":OS.get_cmdline_user_args().has("--rapier-production-owned"),
 		"first_requested_world_drawn":_initial_workbench_world_drawn,
 		"first_requested_world_draw_generation":_initial_workbench_draw_generation,

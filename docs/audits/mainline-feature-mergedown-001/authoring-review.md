@@ -107,6 +107,12 @@ commit/tree and native-library hash. It uses actual `Viewport.push_input` GUI
 routing without a focus override. Hosted GUI execution is not physical OS input
 or owner-machine acceptance.
 
+Both phases now launch with the actual primary user argument `--workbench`.
+Before any Load or edit, the worker-published native observation must identify
+PressureFlow `cached_dormant`, radius 2, bulk transport, pour 8, inertia and
+ballistic enabled, with Wave disabled. Requested or staged controls cannot
+satisfy this predicate. The scalar arm retains the ordinary authoring default.
+
 The `author` phase inventories instantiated controls, opens/closes Creative,
 collapses/restores the shelf, then performs ordinary editing/history before
 Strata. It installs seeded Industrial Valley, checks three static decorative
@@ -114,10 +120,19 @@ Worlds plus borrowed Play, performs an exact 16,384-cell edit and Taper Line,
 compares the actual drawn taper mask with application, independently reads the
 entire relevant native region, requires visible changed pixels from those
 authoritative cells, and uses actual Undo/Redo/Save controls. Complete four-plane
-native hashes are retained separately from the authored save.
+native hashes are retained separately from the authored save. It then opens
+Water Lab through the ordinary interface, stages **PF standard · calm
+reservoirs**, and explicitly selects **PressureFlow · cached**. This admitted
+same-family customization deliberately changes the saved policy from the
+primary entry's cached-dormant policy. Staging must preserve the live owner;
+Apply must produce the changed native envelope/hash, PF standard construction
+settings, and unchanged four-plane material hashes. After closing Water Lab,
+a real Taper gesture plus Undo/Redo must work without a forced focus repair.
+The final four-plane hashes include this additional 382-cell stroke.
 
 Actual GUI actions cover the tool menu, Creative open/close, shelf controls,
-mouse drag, Undo/Redo, authored name input, Save/Load and Play/Pause. Material
+mouse drag, Undo/Redo, Water Lab open/close, profile staging, solver selection,
+native Apply, authored name input, Save/Load and Play/Pause. Material
 and radius fixture selection and seeded environment installation use retained
 controller/control APIs. This witness does not claim manual execution of every
 secondary Creative field or replace the separate Strata generation UI witness.
@@ -127,7 +142,8 @@ restores the reviewed presentation. It does not bypass visibility guards.
 
 The `reopen` phase requires the same source/arm, unchanged save bytes and a new
 process identity. It loads through the ordinary control, independently verifies
-all four material planes, continues Taper Line/history, then advances the native
+all four material planes and the changed native policy envelope/hash/radius,
+continues Taper Line/history, then advances the native
 World. Both phases request ordinary teardown and verify decorative owner
 retirement. External process exit/deadline enforcement remains a runner gate.
 
@@ -144,6 +160,7 @@ CYBERSAND_PAINT_NATIVE_SLICES=0|1
 CYBERSAND_PAINT_NATIVE_BURST=0|1
 CYBERSAND_PAINT_CONTRACT_GATES=0
 CYBERSAND_PAINT_CONTRACT_SAME_CYCLE=0
+godot --path godot --script res://tests/test_mainline_feature_authoring.gd -- --workbench
 ```
 
 Require the scalar phase for ordinary-default coverage; accelerated phases
@@ -157,13 +174,20 @@ The receipt marker is `MAINLINE_FEATURE_AUTHORING `; each phase also writes
 Require exactly one matching receipt, `completed=true`, no failures, natural
 teardown, no script errors and external natural exit zero within 480 seconds.
 The author phase applies 1,024 ordinary Rectangle cells, 29 Eraser cells,
-16,384 Strata Rectangle cells and 595 Taper cells; reopen applies 382 Taper cells.
+16,384 Strata Rectangle cells, 595 Strata Taper cells, and 382 Taper cells after
+Water Lab closes; reopen applies 382 Taper cells.
 Every edit must preserve exact independent native readback and at least eight
 authoritative changed framebuffer samples. Source/tree/native hash and arm must
 match between phases. An isolated profile is shared only by its author/reopen
 pair. Run both children from the same process supervisor so separate local PID
 namespaces cannot give two different application processes the same apparent
 PID. The witness explicitly rejects a reused process identity.
+
+The saved-policy receipt describes supported Setup v2 persistence: native
+liquid-policy envelope, rule radius and authored normalization. It explicitly
+does not claim serialization of `workbench_water_options`, physical liquid
+continuation or the Undo stack. PF standard is identified as the base profile
+with an explicit cached-variant customization, not as an unchanged preset.
 
 ## Performance and adverse evidence
 
@@ -194,7 +218,7 @@ pinned CI toolchain, so resulting executions are development evidence only.
 Final admission remains held for accepted corrected foundation and renewed
 combined-source platform/package gates.
 
-The complete local graphical population passed at specialist commit
+The original local graphical population passed at specialist commit
 `dd58150618c63a87f242714c3cea3f1709f6292a`, tree
 `eb27fef015bce70b2a25a46f4eb4ba522272555e`. The source-bound compact
 [development evidence](authoring-development-evidence.json) includes all 153
@@ -232,3 +256,13 @@ planes. Each was corrected in the witness while preserving product limits,
 visibility refusals and expected behavior. No authoring production correction
 was needed for the exercised integration paths. The successful six-process run
 uses one committed test revision; failed attempts are not combined into a PASS.
+
+Independent parent review found two limits in that historical evidence and
+the later `f300866c83f5cb6dbc3ab7fd9c8d8be0aae83967` parent campaign. The
+authoring scripts did not pass `--workbench`, so their legacy witness covered
+ordinary controls and scalar editing under the no-flag policy, not the actual
+primary entry's PressureFlow defaults. Their persistence witness covered
+four-plane authored starts without a deliberately changed Water policy.
+Those receipts remain unchanged and retain this narrower scope. The augmented
+primary-policy, Water-policy persistence and post-Lab focus population requires
+fresh execution; historical PASS results cannot satisfy its new predicates.

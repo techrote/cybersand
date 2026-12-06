@@ -17,6 +17,8 @@ import struct
 import subprocess
 import sys
 
+import water_contract
+
 ROOT = Path(__file__).resolve().parents[2]
 ARMS = ("scalar", "native-single", "native-burst")
 PLAN = tuple(("authoring", arm, phase) for arm in ARMS for phase in ("author", "reopen")) + \
@@ -237,10 +239,14 @@ def authoring_receipt(receipt, footer, phase, arm, source, runtime, evidence, pr
             and receipt.get("natural_teardown_observed") is True, "Incomplete authoring or teardown")
     require(receipt.get("display") in ("X11", "Wayland", "Windows") and receipt.get("window") == [1920, 1080]
             and receipt.get("renderer") in ("opengl3", "opengl3_angle"), "Authoring did not execute Compatibility graphics")
+    primary = receipt.get("primary_launch", {})
+    require(primary.get("arguments") == ["--workbench"], "Authoring did not use the actual primary entry policy")
+    water_contract.primary_defaults(primary.get("native_water"))
     teardown = receipt.get("teardown", {})
     require(teardown.get("native_world_count") == 0 and teardown.get("pending_native_world_count") == 0,
             "Authoring decorative owners did not retire")
-    expected = ({"legacy-workbench": 1024, "legacy-eraser": 29, "strata-16384": 16384, "strata-taper": 595}
+    expected = ({"legacy-workbench": 1024, "legacy-eraser": 29, "strata-16384": 16384, "strata-taper": 595,
+                 "post-water-lab-taper": 382}
                 if phase == "author" else {"reopened-taper": 382})
     edits = receipt.get("edits", [])
     require(len(edits) == len(expected) and {row.get("label") for row in edits} == set(expected), "Incomplete edit population")
@@ -257,21 +263,40 @@ def authoring_receipt(receipt, footer, phase, arm, source, runtime, evidence, pr
         require(witness.get("large_cells") == 16384 and witness.get("taper_preview_and_native_readback") is True
                 and witness.get("history") is True, "Witness A is incomplete")
         legacy = receipt.get("witness_D", {})
-        require(legacy.get("completed") is True and legacy.get("scalar_defaults_covered") == (arm == "scalar"),
+        require(legacy.get("completed") is True and legacy.get("scalar_defaults_covered") == (arm == "scalar")
+                and legacy.get("primary_defaults_checked") is True,
                 "Witness D ordinary defaults not covered")
         saved = receipt.get("authored_save", {})
         plane_hashes(saved.get("hashes"))
         require(saved.get("source_revision") == source["source_commit"] and saved.get("arm") == arm
                 and saved.get("process_id") == receipt.get("process_id") and HEX64.fullmatch(str(saved.get("save_sha256", ""))),
                 "No source-bound authored save")
+        profile = receipt.get("water_profile", {})
+        require(profile.get("index") == 1 and profile.get("label") == "PF standard · calm reservoirs"
+                and profile.get("staging_preserved_world") is True
+                and profile.get("canvas_input_restored") is True
+                and profile.get("policy_customization") == {"family": "pressure_flow_v1", "variant": "cached", "selector_index": 3}
+                and profile.get("persistent") == saved.get("water_policy"), "Applied Water profile is absent from the saved-policy witness")
+        before, _status, _options = water_contract.observed_water(profile.get("native_before"), expected_variant="cached_dormant")
+        water_contract.standard_profile(profile.get("native_applied"), expected_variant="cached")
+        water_contract.saved_policy(saved.get("water_policy"), profile.get("native_applied"), expected_variant="cached")
+        after = profile["native_applied"]["policy"]
+        require(before["envelope"] != after["envelope"] and before["policy_hash"] != after["policy_hash"],
+                "Saved Water policy never changed from the fresh-process default")
     else:
         require(prior is not None, "Fresh reopen has no successful author process")
         witness = receipt.get("witness_F", {})
         plane_hashes(witness.get("exact_four_plane_hashes"))
         require(witness.get("fresh_process") is True and receipt.get("process_id") != prior.get("process_id")
                 and witness.get("exact_four_plane_hashes") == prior["authored_save"]["hashes"]
-                and witness.get("continued_edit") is True and positive(witness.get("continued_native_tick")),
+                and witness.get("continued_edit") is True and positive(witness.get("continued_native_tick"))
+                and type(witness.get("before_continuation_tick")) is int
+                and witness["continued_native_tick"] > witness["before_continuation_tick"],
                 "Witness F lacks fresh-process exact persistence, editing or actual progression")
+        require(witness.get("water_policy") == prior["authored_save"].get("water_policy")
+                and witness.get("session_construction_settings_persisted") is False,
+                "Witness F must preserve the supported policy without claiming session tuning persistence")
+        water_contract.saved_policy(witness.get("water_policy"), witness.get("native_water"), expected_variant="cached")
     return captures
 
 
@@ -408,6 +433,8 @@ def run_population(*, root: Path, godot: Path, output: Path, source: dict,
                        FEATURE_AUTHORING_PHASE=phase, FEATURE_AUTHORING_ARM=arm, FEATURE_AUTHORING_EVIDENCE=str(evidence),
                        STRATA_EVIDENCE=str(evidence), STRATA_REPORT=str(evidence / "strata-controls.json"))
             flags = ("--script", "res://" + SCRIPTS[kind].removeprefix("godot/"))
+            if kind == "authoring":
+                flags += ("--", "--workbench")
             if sys.platform == "win32":
                 flags = ("--rendering-driver", "opengl3_angle", *flags)
             allowance = max(480 if kind == "authoring" else 600, policy.watchdog_seconds("graphical_case_seconds"))

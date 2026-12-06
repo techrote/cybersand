@@ -541,6 +541,22 @@ try {
  Invoke-Godot 'ordinary-workbench' $arguments $(if ($Action -eq 'Smoke') {600} else {0})
  $ready=Get-Content -LiteralPath (Join-Path $run 'ordinary-ready.json') -Raw -Encoding UTF8 | ConvertFrom-Json
  if (!$ready.ok -or !$ready.workbench_installed -or !$ready.first_requested_world_drawn -or $ready.source -cne $ExpectedSource) { throw 'Ordinary Workbench did not visibly install its authoritative World' }
+ if ($Action -eq 'Smoke') {
+  $observed=$ready.native_water
+  $policy=$observed.policy; $waterStatus=$observed.status; $construction=$waterStatus.construction_options
+  $assignments=@($policy.assignments | Where-Object { $_.material -eq 3 })
+  if ($ready.launch_arguments.Count -ne 1 -or $ready.launch_arguments[0] -cne '--workbench' -or
+      $observed.schema -cne 'mainline-feature-native-water-observation-v1' -or
+      $observed.world_generation -ne $ready.world_generation -or $observed.snapshot_serial -le 0 -or
+      $policy.session_generation -le 0 -or $policy.session_generation -ne $waterStatus.session_generation -or
+      $waterStatus.healthy -ne $true -or $waterStatus.enabled -ne $false -or
+      $assignments.Count -ne 1 -or $assignments[0].applied_family -cne 'pressure_flow_v1' -or
+      $assignments[0].applied_variant -cne 'cached_dormant' -or $policy.maximum_rule_radius -ne 2 -or
+      $construction.pressure_bulk_transport -ne $true -or $construction.pressure_bulk_ballistic_pour -ne 8 -or
+      $construction.pressure_bulk_inertia -ne $true -or $construction.workbench_ballistic -ne $true) {
+   throw 'Actual primary --workbench native Water defaults differ from the accepted foundation'
+  }
+ }
  Verify $root
  @{schema='mainline-feature-owner-launch-v1';source_commit=$ExpectedSource;source_tree=$manifest.source_tree;native_sha256=$manifest.native_sha256;
    mode=$Mode;action=$Action;natural_exit=$true;payload_unchanged=$true;ready=$ready;run=$run} |

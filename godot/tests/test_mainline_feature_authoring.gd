@@ -334,6 +334,113 @@ func _inventory() -> void:
 	record.ordinary_execution = {"arm":arm,"scalar_default_process":arm == "scalar"}
 
 
+func _native_water() -> Dictionary:
+	return host._launcher_native_water_observation()
+
+
+func _check_pressure_policy(observation: Dictionary, label: String, variant: String = "cached_dormant") -> bool:
+	var policy: Dictionary = observation.get("policy",{})
+	var status: Dictionary = observation.get("status",{})
+	var water: Array = []
+	for assignment: Dictionary in policy.get("assignments",[]):
+		if int(assignment.get("material",-1)) == Setup.WATER: water.append(assignment)
+	check(int(observation.get("world_generation",-1)) == int(host.simulation_worker.paint_state().generation)
+		and int(observation.get("snapshot_serial",0)) > 0,label+" observed current published native owner")
+	check(int(policy.get("session_generation",0)) > 0
+		and int(policy.get("session_generation",0)) == int(status.get("session_generation",-1))
+		and status.get("healthy",false) == true,label+" policy/configuration share one healthy native session")
+	check(water.size() == 1 and water[0].get("applied_family","") == "pressure_flow_v1"
+		and water[0].get("applied_variant","") == variant
+		and status.get("enabled",true) == false,label+" actual PressureFlow "+variant+" with Wave off")
+	check(not policy.get("envelope",[]).is_empty() and str(policy.get("policy_hash","")).length() == 64
+		and int(policy.get("maximum_rule_radius",0)) == int(wb.applied.rule_radius),
+		label+" actual policy envelope/hash/radius agree with the authored state")
+	return failures.is_empty()
+
+
+func _primary_defaults() -> bool:
+	var observation := _native_water()
+	record.primary_launch = {"arguments":Array(OS.get_cmdline_user_args()),"native_water":observation}
+	if not check(OS.get_cmdline_user_args() == PackedStringArray(["--workbench"]),
+		"authoring uses the actual primary --workbench entry policy"): return false
+	if not _check_pressure_policy(observation,"Primary launch"): return false
+	var options: Dictionary = observation.status.get("construction_options",{})
+	check(int(observation.policy.maximum_rule_radius) == 2 and options.get("pressure_bulk_transport",false) == true
+		and int(options.get("pressure_bulk_ballistic_pour",-1)) == 8 and options.get("pressure_bulk_inertia",false) == true
+		and options.get("workbench_ballistic",false) == true,
+		"accepted primary native PF bulk, pour 8, inertia and ballistic defaults are actually applied")
+	return failures.is_empty()
+
+
+func _policy_identity(observation: Dictionary) -> Dictionary:
+	var policy: Dictionary = observation.get("policy",{})
+	return {"envelope":Array(policy.get("envelope",[])),"policy_hash":str(policy.get("policy_hash","")),
+		"rule_radius":int(policy.get("maximum_rule_radius",0)),"normalize":bool(wb.applied.normalize)}
+
+
+func _apply_saved_water_profile() -> Dictionary:
+	if not await _click(_button(wb,"Water Lab…"),"Open Water Lab for saved policy"): return {}
+	var lab: Window = wb.water_lab.window
+	if not check(lab.visible,"actual Water Lab window opens"): return {}
+	var tabs: TabContainer = wb.water_lab.tabs
+	if tabs.current_tab != 0:
+		var bar: TabBar = tabs.get_tab_bar()
+		var point: Vector2 = bar.get_global_transform_with_canvas() * bar.get_tab_rect(0).get_center()
+		_mouse(bar.get_viewport(),point,true)
+		_mouse(bar.get_viewport(),point,false)
+		await process_frame
+	if not check(tabs.current_tab == 0 and tabs.get_current_tab_control().is_visible_in_tree(),
+		"Solvers & scenes is the visible native configuration page"): return {}
+	var picker: OptionButton = wb.water_spray._profile_picker
+	if not check(picker.get_item_text(1) == "PF standard · calm reservoirs","selected supported PF standard profile exists"): return {}
+	if not await _choose(picker,1,"PF standard profile"): return {}
+	var before: Dictionary = _native_water()
+	if not _check_pressure_policy(before,"Pre-profile native policy"): return {}
+	var generation: int = host.simulation_worker.paint_state().generation
+	var worker_id: int = host.simulation_worker.get_instance_id()
+	if not await _click(_button(lab,"Stage Water profile"),"Stage supported PF standard profile"): return {}
+	# The primary entry already uses cached_dormant. Explicitly customize the
+	# staged profile with an admitted same-family variant so persistence must
+	# restore a changed policy, not merely repeat the fresh-process default.
+	var solver: OptionButton = wb.water_spray._studio_solver
+	if not check(solver.get_item_text(3) == "PressureFlow · cached","admitted cached variant is directly accessible"): return {}
+	if not await _choose(solver,3,"Customize PF standard with cached policy"): return {}
+	check(Array(wb._liquids.requested_policy) != Array(before.policy.envelope),
+		"customized staged policy actually differs from the native baseline")
+	var staged: Dictionary = _native_water()
+	check(int(host.simulation_worker.paint_state().generation) == generation
+		and staged.get("policy",{}) == before.get("policy",{})
+		and staged.get("status",{}).get("construction_options",{}) == before.get("status",{}).get("construction_options",{}),
+		"profile staging leaves the actual native owner, policy and construction settings unchanged")
+	if not await _click(_button(lab,"Apply solver / tuning"),"Apply PF standard tuning with explicit cached variant"): return {}
+	if not await until(func() -> bool: return _edit_idle() and _published() \
+		and int(host.simulation_worker.paint_state().generation) != generation,
+		"supported PF profile receives actual retained-cell native replacement",180000): return {}
+	var applied: Dictionary = _native_water()
+	if not _check_pressure_policy(applied,"Applied customized PF standard","cached"): return {}
+	check(Array(applied.policy.envelope) != Array(before.policy.envelope)
+		and applied.policy.policy_hash != before.policy.policy_hash,
+		"applied native policy envelope and hash differ from the pre-profile baseline")
+	var options: Dictionary = applied.status.get("construction_options",{})
+	check(options.get("pressure_bulk_transport",true) == false
+		and int(options.get("pressure_bulk_ballistic_pour",-1)) == 0
+		and options.get("pressure_bulk_inertia",true) == false and options.get("workbench_ballistic",true) == false,
+		"PF standard tuning with cached variant is applied natively, not merely selected or staged")
+	check(host.simulation_worker.get_instance_id() == worker_id and strata.has_document(),
+		"Water profile application retains the worker and layered authored document")
+	var persistent := _policy_identity(applied)
+	check(Array(wb.applied.liquid_policy) == persistent.envelope,
+		"authored save policy matches the actual native policy envelope")
+	record.water_profile = {"index":1,"label":picker.get_item_text(1),"staging_preserved_world":true,
+		"policy_customization":{"family":"pressure_flow_v1","variant":"cached","selector_index":3},
+		"native_before":before,"native_applied":applied,"persistent":persistent,
+		"persistence_scope":"liquid policy, rule radius and normalization; session construction tuning is not serialized"}
+	if not await _click(_button(lab,"Close Water Lab"),"Close Water Lab after native Apply"): return {}
+	check(not lab.visible,"Water Lab closes without stranding authoring input")
+	await process_frame
+	return persistent if failures.is_empty() else {}
+
+
 func _author() -> void:
 	if not check(not FileAccess.file_exists(Setup._path(save_name)),"pristine authored save path"): return
 	await _inventory()
@@ -344,7 +451,7 @@ func _author() -> void:
 	var erased := await _gesture("Eraser",Vector2i(111,111),Vector2i(111,111),3,0,"legacy-eraser")
 	await _history(erased,"Legacy Eraser")
 	record.witness_D = {"scope":"ordinary Workbench controls, GUI input, exact paint/history before any Strata use",
-		"scalar_defaults_covered":arm == "scalar","completed":not ordinary.is_empty()}
+		"scalar_defaults_covered":arm == "scalar","primary_defaults_checked":true,"completed":not ordinary.is_empty()}
 	strata = wb.ensure_strata()
 	var before_generation: int = host.simulation_worker.paint_state().generation
 	if not check(strata.load_demo("industrial-valley",41001),"selected seeded Strata environment submitted"): return
@@ -364,11 +471,23 @@ func _author() -> void:
 		"taper_preview_and_native_readback":true,"history":true}
 	var hashes: Dictionary = await _complete_hashes()
 	if not failures.is_empty(): return
+	var water_policy: Dictionary = await _apply_saved_water_profile()
+	if water_policy.is_empty(): return
+	check(await _complete_hashes() == hashes,"native profile Apply preserves all four exact authored material planes")
+	if not failures.is_empty(): return
+	var after_lab := await _gesture("Taper Line",Vector2i(85,78),Vector2i(174,78),4,31,"post-water-lab-taper")
+	if after_lab.is_empty(): return
+	await _history(after_lab,"Post Water Lab taper")
+	if not failures.is_empty(): return
+	record.water_profile.canvas_input_restored = true
+	hashes = await _complete_hashes()
+	if not failures.is_empty(): return
 	if not await _name_save(save_name): return
 	if not await _click(_button(wb,"Save start [Ctrl+S]"),"Save complete layered authored start"): return
 	check(FileAccess.file_exists(Setup._path(save_name)),"ordinary save writes the authored composition")
 	var witness := {"schema":"mainline-feature-authoring-save-v1","source_revision":record.source_revision,
-		"process_id":OS.get_process_id(),"arm":arm,"hashes":hashes,"save_sha256":FileAccess.get_sha256(Setup._path(save_name))}
+		"process_id":OS.get_process_id(),"arm":arm,"hashes":hashes,"water_policy":water_policy,
+		"save_sha256":FileAccess.get_sha256(Setup._path(save_name))}
 	var file := FileAccess.open(witness_path,FileAccess.WRITE)
 	if check(file != null,"independent native persistence witness can be written"):
 		file.store_string(JSON.stringify(witness,"\t")+"\n")
@@ -386,8 +505,14 @@ func _reopen() -> void:
 	if not await _name_save(save_name): return
 	if not await _click(_button(wb,"Load start"),"Load complete layered authored start"): return
 	strata = wb.ensure_strata()
-	if not await until(func() -> bool: return _edit_idle() and strata.has_document(),"fresh-process four-plane native admission",180000): return
+	if not await until(func() -> bool: return _edit_idle() and _published() and strata.has_document(),"fresh-process four-plane native admission",180000): return
 	check(await _complete_hashes() == witness.hashes,"fresh process restores exact native material planes")
+	var reopened_water: Dictionary = _native_water()
+	if not _check_pressure_policy(reopened_water,"Fresh reopened policy","cached"): return
+	var water_policy := _policy_identity(reopened_water)
+	check(witness.get("water_policy",{}) == water_policy
+		and Array(wb.applied.liquid_policy) == water_policy.envelope,
+		"fresh process restores exact native policy envelope/hash/radius and authored normalization")
 	wb._set_view(Vector2.ZERO,Vector2i(512,288))
 	await process_frame
 	var continued := await _gesture("Taper Line",Vector2i(85,171),Vector2i(174,171),4,31,"reopened-taper")
@@ -400,7 +525,9 @@ func _reopen() -> void:
 		await until(func() -> bool: return bool(host.simulation_worker.paint_state().paused),"native pause acknowledged")
 	record.witness_F = {"fresh_process":true,"exact_four_plane_hashes":witness.hashes,
 		"continued_edit":not continued.is_empty(),"continued_native_tick":host.simulation_worker.paint_state().tick,
-		"persistence_scope":"supported authored start; runtime physical continuation and Undo stack are not serialized"}
+		"before_continuation_tick":tick,"water_policy":water_policy,"native_water":reopened_water,
+		"session_construction_settings_persisted":false,
+		"persistence_scope":"supported authored start and native liquid policy/radius; session construction tuning, physical continuation and Undo stack are not serialized"}
 
 
 func run() -> void:
@@ -437,8 +564,9 @@ func run() -> void:
 	if await until(_edit_idle,"ordinary cumulative native Workbench startup",180000):
 		root.grab_focus()
 		await process_frame
-		if phase == "author": await _author()
-		else: await _reopen()
+		if await until(_published,"primary native state actually published") and _primary_defaults():
+			if phase == "author": await _author()
+			else: await _reopen()
 	finish()
 
 

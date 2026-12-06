@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 import package_mainline_feature as package
 from strata_generated_imports import DESCRIPTORS
+import water_contract
 
 
 def read(path):
@@ -139,6 +140,12 @@ def verify_launch(launch, source, tree, native):
     package.require(isinstance(ready, dict) and ready.get("ok") is True and ready.get("workbench_installed") is True
                     and ready.get("first_requested_world_drawn") is True and ready.get("scene_path") == "res://main.tscn",
                     "Ordinary launch did not visibly install the actual Workbench")
+    package.require(ready.get("source") == source and ready.get("launch_arguments") == ["--workbench"],
+                    "Ordinary launch did not use the actual primary entry point")
+    observed = ready.get("native_water")
+    water_contract.primary_defaults(observed)
+    package.require(observed["world_generation"] == ready.get("world_generation"),
+                    "Ordinary policy readback belongs to another rendered owner")
 
 
 def run(args):
