@@ -20,6 +20,7 @@ var _capture_scripted: bool = false
 var _capture_serial: int = 0
 var _capture_kind: String = ""
 var _capture_timer: Timer
+var _capture_deadline_usec: int = 0
 var _capture_owner: Dictionary = {}
 var _capture_before: Dictionary = {}
 var _capture_settings: Dictionary = {}
@@ -414,6 +415,7 @@ func _begin_capture(kind: String, scripted: bool) -> void:
 	_capture_timer.process_mode = Node.PROCESS_MODE_ALWAYS
 	_capture_timer.timeout.connect(_capture_timeout.bind(_capture_serial))
 	add_child(_capture_timer)
+	_capture_deadline_usec = Time.get_ticks_usec() + int(BENCH_SECONDS * 1000000.0)
 	_capture_timer.start(BENCH_SECONDS)
 	set_process(true)
 
@@ -425,6 +427,7 @@ func _retire_capture() -> void:
 		_capture_timer.stop()
 		_capture_timer.queue_free()
 	_capture_timer = null
+	_capture_deadline_usec = 0
 	if _capture_scripted and is_instance_valid(host):
 		host.engine_lab_set_scripted_input(false)
 	_capture_scripted = false
@@ -440,7 +443,15 @@ func _capture_timeout(serial: int) -> void:
 	if not _capturing or serial != _capture_serial: return
 	if not _capture_matches_session():
 		cancel_capture("Workbench paused, changed owner or started a replacement.")
-	elif _capture_kind == "trace":
+		return
+	# A Timer created during a frame can consume that frame's elapsed delta,
+	# including time before this request began. It is only a wake-up source:
+	# the request's monotonic deadline decides whether the interval is complete.
+	var remaining_usec: int = _capture_deadline_usec - Time.get_ticks_usec()
+	if remaining_usec > 0:
+		_capture_timer.start(float(remaining_usec) / 1000000.0)
+		return
+	if _capture_kind == "trace":
 		finish_pose_trace()
 	else:
 		_finish_benchmark()
@@ -468,6 +479,7 @@ func start_benchmark(scripted: bool) -> void:
 	_begin_capture("benchmark", scripted)
 	_status.text = "Recording ten seconds..."
 	_capture_before = _sample()
+	_capture_deadline_usec = int(_capture_before.time_usec) + int(BENCH_SECONDS * 1000000.0)
 	_capture_settings = configuration()
 
 func _finish_benchmark() -> void:

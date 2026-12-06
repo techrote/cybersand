@@ -239,6 +239,47 @@ qualification of the final union. Raw supplemental results are retained in
 `qualification/ci/prepared-reader-correction-002/` (the earlier `001` evidence is retained); earlier failures remain in
 the parent evidence packet. Fresh exact-source joined execution is still due.
 
+## Hosted Engine Lab interval correction
+
+The first hosted Linux readiness attempt at
+`e0534a6b5330fb97b4b02368ba8b062c677de4a1` retained three genuine session
+failures. Each executed all 44 original assertions, exited naturally with code
+1, and failed only the successor benchmark's minimum elapsed interval. Both
+Workbench readiness predicates succeeded within their original 90 seconds.
+The successor reports measured 9.365318, 9.303536 and 9.353859 seconds while
+observing 556, 554 and 556 native ticks. Cancelled requests delivered no timeout.
+This is an early-completion defect, not an infrastructure or readiness failure.
+
+The production Timer was the sole completion authority although the report
+measured a separate monotonic sample interval. The correction retains the same
+request-owned Timer and original ten-second duration, adds a deadline bound to
+the actual counter sample, and rearms an early callback for only the remaining
+interval. Existing serial, owner and cancellation checks run first. Retirement
+clears the deadline; explicit trace Stop remains available. Frame-delta charging
+before a Timer's mid-frame admission is the suspected trigger, while acceptance
+of an early callback is directly demonstrated and corrected. The original
+9.75-second assertion tolerance and 90-second readiness wait are unchanged.
+
+The exact pinned engine passed **48 copied-host Timer assertions**, preserving
+all original 40 and adding eight early-callback, cancellation, successor and
+trace controls. Natural exit 0 took 0.469 seconds under the unchanged 1200-second
+case watchdog. Synthetic cleanup controls still compress their own fixture
+clock; the independent native session fixture retains the full production
+interval and all 44 original assertions. Fresh native displayed execution is
+required separately. Raw source deltas, hashes and isolated-profile receipt are
+in `qualification/ci/engine-lab-deadline-001/`.
+
+The hosted artifact's SHA-256 is
+`6ae52d16f7f5227263fc187a7768673db9914ca18f3d023fb95306577d91474b`.
+Its 610 entries included 495 profile files: 461 shader caches, seven Godot logs,
+six editor caches, six editor settings, six generated debug keystores, six
+declared Engine Lab JSON reports and three Art traffic logs. Public export must
+retain the six reports through their recorded path/hash/schema bindings, plus
+the explicit engine logs, phase receipts, captures and parent budgets. Generated
+caches, configuration, keystores and traffic logs do not belong in public
+evidence. Other author/reopen populations need their own registered witnesses;
+a profile-wide JSON or extension glob cannot establish that scope.
+
 ## Reproduction and outstanding qualification
 
 ```sh
