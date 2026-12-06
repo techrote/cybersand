@@ -1128,6 +1128,10 @@
       "reason": "Source-specific experimental Megaflora 006/007 evidence and admission notes. Retrieve explicitly from PR #945; retain historical failures, frozen source identities, adverse observations, and Draft/HOLD. Exclusion from default answer corpus is not an admission waiver."
     },
     {
+      "path": "operations/megaflora/living-landscapes-admission-007/adoption-handoff.md",
+      "reason": "Frozen source-specific Megaflora 007 downstream adoption contract for Material Renaissance, cumulative mechanical/material convergence and Web–Desktop integration. Preserve Draft/HOLD, explicit pending delivery gates, historical failures and exact frozen source identities."
+    },
+    {
       "path": "operations/megaflora/living-landscapes-admission-007/windows-recipe-serialization.md",
       "reason": "Source-specific experimental Megaflora 006/007 evidence and admission notes. Retrieve explicitly from PR #945; retain historical failures, frozen source identities, adverse observations, and Draft/HOLD. Exclusion from default answer corpus is not an admission waiver."
     },
