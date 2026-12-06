@@ -1,10 +1,10 @@
 {
   "mission": "PIXELTANKS-PRESSURE-SUPPORT-COMPLETION-004",
-  "campaign": "PIXELTANKS-PRESSURE-SUPPORT-COMPLETION-004-v4-matched-publication",
+  "campaign": "PIXELTANKS-PRESSURE-SUPPORT-COMPLETION-004-v4-strict-restart-publication",
   "principal_pr": 943,
   "selected_mechanics": "finite_rate_pressure_v1 + gravity_bounded_berms_v1 + bearing_redistribution_v4",
-  "requested_parent": "d7185d494a6d43dd5ff9e8af43c8d56a12495f5b",
+  "requested_parent": "27595024e200898742512ac5514aec152a056b38",
   "disposition": "Experimental / Draft / HOLD; no owner acceptance; no merge; no default change",
-  "scope": "Qualify V4 from exact current source. Require original immutable loaded traffic and crest, complete regressions, matched prepared-vs-unprepared grading traversal, stopped-load shared-lane traffic, fresh Linux/Windows runtimes, sealed Windows evaluator and independent extracted execution.",
+  "scope": "Qualify V4 from exact current source. Require original immutable loaded traffic and crest, complete regressions, matched prepared-vs-unprepared grading traversal, stopped-load shared-lane traffic, fresh Linux/Windows runtimes, sealed Windows evaluator and independent extracted execution. Restored strict x760 held-load departure and x540/x140 follower population is mandatory in source and extracted qualification; selected-bearing work-cycle and original departure/waypoint gates are included in the sealed report; original traffic/crest runs on both Windows source and extracted bytes.",
   "reason": "V4 changes compiled terramechanics and continuation fingerprint, so no V3 runtime/evaluator qualification transfers. The prepared-terrain control is also corrected to identical initial terrain/history and identical x=84 Mammoth placement before grading benefit may be claimed."
 }

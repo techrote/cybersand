@@ -9,6 +9,7 @@ on:
       - 'native/experiments/terramechanics/test_lab.cpp'
       - 'godot/native_extension/pixeltanks_terramechanics_adapter.inc'
       - 'godot/tests/pixeltanks/test_pressure_support_product_proofs.gd'
+      - 'godot/tests/pixeltanks/test_pressure_support_strict_restart.gd'
   workflow_dispatch:
 permissions:
   contents: read
@@ -218,6 +219,20 @@ jobs:
           grep '^PRESSURE_SUPPORT_PRODUCT_PROOFS ' evidence/pressure-support-product-proofs.log
           if grep -E 'SCRIPT ERROR:|^ERROR:' evidence/pressure-support-product-proofs.log; then exit 1; fi
           python3 tools/pixeltanks/resource_telemetry.py after-product-proofs > evidence/resources-after-product-proofs.json
+      - name: Strict original held-load restart and following traversal
+        if: ${{ !cancelled() && env.GODOT_BIN != '' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          export MECHANOGENESIS_SOURCE_SHA="$GITHUB_SHA"
+          export GODOT_SILENCE_ROOT_WARNING=1
+          set +e
+          timeout 900 "$GODOT_BIN" --headless --path godot --script res://tests/pixeltanks/test_pressure_support_strict_restart.gd > evidence/strict-restart.log 2>&1
+          rc=$?
+          set -e
+          grep '^STRICT_RESTART_RESULT ' evidence/strict-restart.log | cut -c 1-20000 || true
+          if grep -E 'SCRIPT ERROR:|^ERROR:' evidence/strict-restart.log; then exit 1; fi
+          exit "$rc"
       - name: Record handoff and failures
         if: always()
         run: python3 tools/pixeltanks/resource_telemetry.py handoff > evidence/resources-handoff.json
