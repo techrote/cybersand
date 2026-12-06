@@ -20,16 +20,46 @@ import timing
 APPARATUS = Path("native/bench/megaflora_extended_controls.cpp")
 CASE = "botanical-forest-8192x1024"
 CONTROL = recovery_protocols.CONTROL
+ORIGINAL_POPULATION = "low-workers-004"
+COMPLETE_POPULATION = "full-original-008"
 
 
-def registration(workers, blocks):
-    return {"schema": "cybersand.material-closure-004.extended-controls-registration.v1",
+def required_workers(population):
+    if population == ORIGINAL_POPULATION:
+        return [1, 2]
+    if population == COMPLETE_POPULATION:
+        return [1, 2, 4, 6]
+    raise ValueError("Unknown extended worker population")
+
+
+def apparatus(population):
+    required_workers(population)
+    return (APPARATUS if population == ORIGINAL_POPULATION else
+            Path("native/bench/megaflora_extended_controls_008.cpp"))
+
+
+def schema(kind, population):
+    required_workers(population)
+    namespace = "material-closure-004" if population == ORIGINAL_POPULATION else "megaflora-008"
+    return f"cybersand.{namespace}.extended-controls-{kind}.v1"
+
+
+def registration(workers, blocks, population=ORIGINAL_POPULATION):
+    required = required_workers(population)
+    if not workers or workers != sorted(set(workers)) or not set(workers) <= set(required):
+        raise ValueError("Workers must be an ordered unique subset of the registered population")
+    if blocks not in (1, 2):
+        raise ValueError("Extended observations require one or two balanced ABBA blocks")
+    result = {"schema": schema("registration", population),
             "case": CASE, "width": 8192, "height": 1024, "ticks": 32768, "workers": workers,
             "blocks": blocks, "first_order": ["control", "candidate", "candidate", "control"],
             "alternate_blocks": True, "original_native_budget_seconds": 600,
             "supplementary_native_budget_seconds": 3600, "wall_watchdog_seconds": 4200,
             "candidate_feasibility_native_seconds": 600, "native_timer_changed": False,
             "original_requirement_changed": False, "owner_adjudication_required": True}
+    if population == COMPLETE_POPULATION:
+        result.update(population=population, registered_workers=required)
+    return result
 
 
 def main():
@@ -38,35 +68,39 @@ def main():
     parser.add_argument("--apparatus-ref", default="HEAD")
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--compiler", default="g++")
-    parser.add_argument("--workers", type=int, nargs="+", choices=(1, 2), default=[1, 2])
+    parser.add_argument("--population", choices=(ORIGINAL_POPULATION, COMPLETE_POPULATION),
+                        default=ORIGINAL_POPULATION)
+    parser.add_argument("--workers", type=int, nargs="+", choices=(1, 2, 4, 6))
     parser.add_argument("--blocks", type=int, choices=(1, 2), default=1)
     args = parser.parse_args()
     require = recovery_protocols.require
     output = args.output.resolve()
     require(not output.exists(), "extended output must be new")
-    require(args.workers in ([1], [2], [1, 2]), "workers must be unique and ordered")
+    workers_requested = args.workers or required_workers(args.population)
+    reg = registration(workers_requested, args.blocks, args.population)
+    selected_apparatus = apparatus(args.population)
     candidate = compare.git("rev-parse", args.candidate_ref + "^{commit}")
     apparatus_ref = compare.git("rev-parse", args.apparatus_ref + "^{commit}")
     compiler = shutil.which(args.compiler)
     require(compiler is not None, "extended compiler absent")
     output.mkdir(parents=True)
-    paths = [APPARATUS, recovery_protocols.ORIGINAL,
+    paths = [selected_apparatus, recovery_protocols.ORIGINAL,
              *[Path("tools/megaflora_performance") / name for name in
                ("extended_controls.py", "extended_controls_review.py", "extended_window.py", "recovery_protocols.py",
                 "maturity_witness.py", "compare.py", "timing.py")]]
     controller = recovery_protocols.retain_controller(output, candidate, apparatus_ref, paths)
-    report = {"schema": "cybersand.material-closure-004.extended-controls-comparison.v1", "status": "running",
+    report = {"schema": schema("comparison", args.population), "status": "running",
               "candidate": candidate, "control": CONTROL, "apparatus_ref": apparatus_ref,
-              "hardware": timing.cpu(), "registration": registration(args.workers, args.blocks),
+              "hardware": timing.cpu(), "registration": reg,
               "original_requirement_changed": False, "owner_adjudication_required": True, "groups": []}
     compare.write(output / "report.json", report)
     exit_status = 0
     try:
         binaries, builds, sources, dependencies = recovery_protocols.build_pair(
-            output, candidate, compiler, APPARATUS, "extended-controls", link_original=False)
+            output, candidate, compiler, selected_apparatus, "extended-controls", link_original=False)
         report.update(builds=builds, source_inputs=sources, additional_apparatus_inputs=dependencies)
         compare.write(output / "report.json", report)
-        for workers in args.workers:
+        for workers in workers_requested:
             group = {"workers": workers, "runs": []}
             report["groups"].append(group)
             for block in range(args.blocks):

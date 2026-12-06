@@ -12,7 +12,7 @@ import csv
 import gzip
 import hashlib
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 import struct
 
 import compare
@@ -31,6 +31,22 @@ DX, DY = (0, 1, 1, 1, 0, -1, -1, -1), (-1, -1, 0, 1, 1, 1, 0, -1)
 def require(condition, message):
     if not condition:
         raise ValueError("recovery independent review: " + message)
+
+
+def recorded_path(value):
+    """Parse producer receipt paths without adopting the review host's flavour.
+
+    These paths identify already retained files; they are never followed as
+    filesystem destinations. Windows compiler receipts must remain replayable
+    by a Linux reviewer, and POSIX receipts by a Windows reviewer.
+    """
+    require(isinstance(value, str) and value and "\0" not in value,
+            "invalid recorded process path")
+    windows = PureWindowsPath(value)
+    path = windows if windows.drive or "\\" in value else PurePosixPath(value)
+    require(path.name and path.name not in (".", "..") and ".." not in path.parts,
+            "ambiguous recorded process path")
+    return path
 
 
 def is_flora(material):
@@ -409,8 +425,8 @@ def inspect(path, repository, apparatus_ref):
         for receipt, logs in ((build, base / "build" / role),
                               (original_manifest["builds"][role], base / "original-build-logs" / role)):
             for process in receipt["processes"]:
-                require(compare.digest(logs / Path(process["log"]).name) == process["log_sha256"], "compiler process log changed")
-        binary = base / "build" / role / Path(report["runs"][0]["process"]["command"][0]).name
+                require(compare.digest(logs / recorded_path(process["log"]).name) == process["log_sha256"], "compiler process log changed")
+        binary = base / "build" / role / recorded_path(report["runs"][0]["process"]["command"][0]).name
         require(compare.digest(binary) == build["binary_sha256"], "executed observer binary changed")
     for key in ("compiler", "flags", "sanitizers", "static_msvc_runtime"):
         require(report["builds"]["control"][key] == report["builds"]["candidate"][key], "paired compiler configuration differs")
@@ -423,8 +439,8 @@ def inspect(path, repository, apparatus_ref):
         rows, _, events = science_review.ledger(directory, 8191, workers)
         process = run["process"]
         expected_binary = original_manifest["binaries"][role]["file"]
-        require(Path(process["command"][0]).name == expected_binary
-                and Path(process["command"][0]).parent.name == "original-portable", "historical process selects another bundle")
+        require(recorded_path(process["command"][0]).name == expected_binary
+                and recorded_path(process["command"][0]).parent.name == "original-portable", "historical process selects another bundle")
         log = base / f"original-{role}-w{workers}.log"
         require(process["returncode"] == 1 and not process.get("timed_out", False) and not events
                 and not (directory / "summary.json").exists() and log.read_text().strip() ==

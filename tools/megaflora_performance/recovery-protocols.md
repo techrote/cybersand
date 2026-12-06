@@ -132,3 +132,36 @@ one/two-worker registration; `candidate_absolute_600_second_feasibility` reports
 whether every requested candidate process completed within the original bound.
 A complete developmental subset is not a complete required worker population,
 and neither field changes an original censored control into a historical pass.
+
+### Explicit 008 supplement for the complete original worker population
+
+Independent recovery of run `47229042816`, artifact `15792338455`, established
+that its original 600-second control windows were censored at **all four**
+registered worker counts: 1, 2, 4 and 6. All eight candidate windows completed
+within 600 native seconds. The closure-004 supplement above covers only 1/2
+workers and therefore cannot establish the missing 4/6-worker comparisons.
+
+`--population full-original-008` selects a distinct, source-bound adapter,
+`native/bench/megaflora_extended_controls_008.cpp`, with the explicit registered
+worker population `[1, 2, 4, 6]`. The original scale executable, closure-004
+adapter and default one/two-worker registration remain unchanged. Both source
+roles execute the identical original recipe and full 32,768-update horizon;
+the original candidate feasibility limit remains 600 native seconds. The
+3,600-second allowance supplies separately identified complete control
+observations and does not turn a historical censored result into a pass.
+
+```sh
+python3 tools/megaflora_performance/extended_controls.py \
+  --candidate-ref FULL_COMMIT --apparatus-ref COMMITTED_OBSERVER \
+  --population full-original-008 --workers 1 2 4 6 \
+  --output build/extended-controls-008 --compiler g++ --blocks 1
+```
+
+One worker group may be executed per hosted job. Each shard explicitly retains
+the complete required population, while `required_worker_population_complete`
+remains false until all four groups are present together. A cumulative admission
+join must authenticate the same candidate, control and apparatus inputs across
+all shards and require each group, full semantic work parity and the unchanged
+600-second candidate feasibility bound. The separate 008 registration, native
+contract and summary use the `cybersand.megaflora-008` namespace. Historical
+FAIL and the need for an explicit prospective admission disposition remain.
