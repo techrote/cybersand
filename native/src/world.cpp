@@ -3879,9 +3879,20 @@ bool World::botanical_cacheable(const KernelReadCursor& cursor, Material materia
 }
 #endif
 
-bool World::update_cell(std::int64_t x, std::int64_t y, JobEffects* effects) {
-    const auto source_address = address(x, y);
-    auto* source_chunk = find_chunk(source_address.chunk);
+bool World::update_cell(std::int64_t x, std::int64_t y,
+                        const Address& source_address, Chunk* source_chunk,
+                        JobEffects* effects) {
+    // All three scan paths already resolved the authoritative source cell.
+    // Reuse that location only for this visit: never cache mutable cell values.
+    // The same chunk pointer was held by the enclosing scan before this change.
+#if defined(CYBERSAND_VERIFY_LOCAL_NEIGHBOUR)
+    const auto expected = address(x, y);
+    if (!(source_address.chunk == expected.chunk) ||
+        source_address.local_x != expected.local_x ||
+        source_address.local_y != expected.local_y ||
+        source_address.index != expected.index ||
+        source_chunk != find_chunk(expected.chunk)) std::terminate();
+#endif
     if (source_chunk == nullptr ||
         source_chunk->cells[source_address.index].epoch_value() == update_epoch_) {
         return false;
@@ -4277,7 +4288,7 @@ TickStats World::tick_serial() {
 #endif
                 const auto world_x = coord.x * config_.chunk_size + local_x;
                 const auto world_y = coord.y * config_.chunk_size + local_y;
-                if (update_cell(world_x, world_y)) {
+                if (update_cell(world_x, world_y, Address{coord, local_x, local_y, index}, chunk)) {
                     ++stats.moved_cells;
                 }
             }
@@ -4383,7 +4394,9 @@ void World::scan_rect(CellRect rect, TickStats& stats, JobEffects* effects) {
                 stats.native_work.botanical_visits += megaflora::is_flora(cell.material_value());
 #endif
                 const auto world_x = first_address.chunk.x * config_.chunk_size + local_x;
-                if (update_cell(world_x, world_y, effects)) ++stats.moved_cells;
+                if (update_cell(world_x, world_y,
+                                Address{first_address.chunk, local_x, local_y, index},
+                                chunk, effects)) ++stats.moved_cells;
             }
         }
         return;
@@ -4409,7 +4422,7 @@ void World::scan_rect(CellRect rect, TickStats& stats, JobEffects* effects) {
 #if defined(CYBERSAND_NATIVE_WORK_PROFILE)
             stats.native_work.botanical_visits += megaflora::is_flora(cell.material_value());
 #endif
-            if (update_cell(world_x, world_y, effects)) ++stats.moved_cells;
+            if (update_cell(world_x, world_y, source, chunk, effects)) ++stats.moved_cells;
         }
     }
 }
