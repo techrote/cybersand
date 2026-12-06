@@ -22,6 +22,8 @@ Extract the complete Windows ZIP into a new folder with ordinary Windows
 extraction. Open **Open Pixelboats.cmd**. The launcher verifies the sealed payload,
 prepares a separate runnable copy for Godot's mutable imports and opens Pixelboats
 inside the ordinary shared Workbench. No development commands are required.
+The package's **READ-ME.md** contains this guide. **Open Shared Workbench.cmd**
+opens the general authoring workspace through the same verified launcher.
 
 The cumulative Maritime Renaissance candidate retains four expedition
 entries for newly sealed evaluators, each starting the ordinary Workbench at
@@ -78,6 +80,7 @@ measured owner-hardware performance.
 | Pause / resume | P |
 | Single physical step | Period or Physics Lab |
 | Reset selected vessel | R or Boating strip |
+| Inspect next / previous actor | Tab / Shift+Tab |
 
 Pump and Unweight together request the configured neutral effective weight (1× by default).
 Pump and Unweight settings are absolute targets; the Lab's neutral-gravity setting
@@ -92,6 +95,14 @@ Workbench shortcut meanings. This preserves the existing authoring controls;
 Ctrl+W and Ctrl+Down remain ordinary forward/reverse Pump combinations. Release
 all held controls after a focus or ownership change to rearm the pilot.
 
+In a multi-vessel world, **Authoring tools → Instance** chooses the actor inspected
+by F9; Tab and Shift+Tab also cycle that selection. Inspection preserves the
+current pilot. To repair a casualty while keeping the tug's helm, select the
+casualty, open **F9 → Flooding**, apply its controls, then close the Lab with its
+window close button. **Pilot / follow boat** and the Lab's **Pilot and close**
+button deliberately transfer the pilot to the selected vessel. Select the tug
+again before inspecting its own tow line. Release held keys after each change.
+
 The default laboratory anchor is a unilateral spring/damper tether to a world
 point. Physical mode deploys a real equipment body. Drogue drag depends on its
 wet native observation and relative velocity. There are two payloads; released
@@ -104,6 +115,14 @@ lab, valve bit 4 (internal equalization) transfers Water between isolated hull
 compartments without changing external Water ownership or total vessel mass.
 These features require their own source-matched receipts; prior checkpoints
 do not qualify them.
+
+**F9 → Vessel → Finite propeller power** enables the bounded shaft-power model;
+set **Shaft rating / native power**, then **Apply vessel parameters**. Maritime
+starts already carry a rating. The rating limits the propeller's work using its
+actual Water-relative motion and wetness, while A/D pitch torque remains a
+separate actuator. It is a power limit, not a fuel gauge. Existing voyages retain
+their configured force law. **Measurements** exposes wetness, available shaft
+power and the power-limited thrust fraction for comparisons.
 
 ## Recommended maritime operations
 
@@ -134,8 +153,8 @@ is within casting range. Winch it clear of the seabed, carry it above the
 receiving cradle's side wall, then release the cable and let it settle. A load
 held directly beneath the stern can obstruct the propeller's actual Water
 contact. The propulsion warning and Lab wetness reading distinguish that
-condition from an exhausted shaft rating. Pay out and reposition the vessel
-when the load blocks the propeller.
+condition from reaching the configured shaft-power limit. Pay out and reposition
+the vessel when the load blocks the propeller.
 
 **F9 → Flooding** separates solid ballast from Water tanks. Target fill is a
 fraction from 0 to 1; -1 leaves manual valves and bilge in control. Tank trim
@@ -241,6 +260,14 @@ water, current physical transforms and velocities, ballast, trim, equipment and
 camera into a checksummed `.cyboat` file. **Open voyage** stages a replacement and
 opens it paused. Held manoeuvre controls restart neutral. Deployed tethers and
 detached payloads reconstruct from their saved configuration and body poses.
+The voyage chooser starts in **Documents** when that folder exists, otherwise
+in the application's persistent user-data folder. It remembers your chosen
+directory for the current session and preserves custom filenames. Keep voyages
+in a persistent folder: the portable launcher removes its temporary application
+copy after a clean exit. Reopen a retained `.cyboat` through the Boating strip's
+**Open voyage**.
+Experiment CSV exports use the persistent user-data folder automatically; the
+Lab reports the full exported path.
 Version 2 also retains damage, tank settings and cross-vessel tow endpoints.
 Known original Wave version-1 voyages migrate explicitly without changing their
 native World bytes, body state or compartment cells. Unknown versions and

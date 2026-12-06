@@ -19,6 +19,7 @@ var started_usec := 0
 var save_path := ""
 var restoring: Dictionary = {}
 var last_report: Dictionary = {}
+var _dialog_directory := ""
 
 func bind(panel: RefCounted) -> void:
 	owner = panel
@@ -41,20 +42,43 @@ func choose_save() -> void:
 func choose_open() -> void:
 	_choose(false)
 
+func _initial_dialog_directory() -> String:
+	if not _dialog_directory.is_empty() and DirAccess.dir_exists_absolute(_dialog_directory):
+		return _dialog_directory
+	# The portable evaluator's project is an isolated temporary copy, removed
+	# on a clean exit. Never offer that project as the implicit save location.
+	var documents := OS.get_system_dir(OS.SYSTEM_DIR_DOCUMENTS)
+	if not documents.is_empty() and DirAccess.dir_exists_absolute(documents): return documents
+	var persistent := OS.get_user_data_dir()
+	if persistent.is_empty(): return ""
+	if not DirAccess.dir_exists_absolute(persistent) and DirAccess.make_dir_recursive_absolute(persistent)!=OK:
+		return ""
+	return persistent
+
 func _choose(saving: bool) -> void:
 	if owner == null or owner.wb.busy() or owner.pending(): return
 	owner.close()
 	owner.wb._cancel()
+	if is_instance_valid(dialog):
+		var selected_directory := ProjectSettings.globalize_path(dialog.current_dir)
+		if DirAccess.dir_exists_absolute(selected_directory): _dialog_directory=selected_directory
+	var initial_directory := _initial_dialog_directory()
+	if initial_directory.is_empty():
+		owner.wb.refuse("No persistent voyage folder is available.")
+		return
 	if is_instance_valid(dialog): dialog.queue_free()
 	dialog = FileDialog.new()
 	dialog.access = FileDialog.ACCESS_FILESYSTEM
 	dialog.file_mode = FileDialog.FILE_MODE_SAVE_FILE if saving else FileDialog.FILE_MODE_OPEN_FILE
 	dialog.filters = PackedStringArray(["*.cyboat ; Pixelboats live voyage"])
 	dialog.title = "Save live voyage" if saving else "Open live voyage"
+	dialog.current_dir = initial_directory
 	dialog.current_file = "pixelboats-voyage.cyboat" if saving else ""
 	WindowPolicy.configure(dialog,owner.wb.get_window(),Vector2i(920,640),Vector2i(620,420))
 	owner.wb.add_child(dialog)
 	dialog.file_selected.connect(func(path: String) -> void:
+		var selected_directory := path.get_base_dir()
+		if DirAccess.dir_exists_absolute(selected_directory): _dialog_directory=selected_directory
 		if saving: request_save(path)
 		else: request_open(path))
 	WindowPolicy.open(dialog)

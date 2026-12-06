@@ -33,6 +33,10 @@ def build(args) -> None:
     selector = args.output / "tools/pubpres_mainline/common.py"
     selector.parent.mkdir(parents=True,exist_ok=True)
     selector.write_bytes(subprocess.check_output(["git","show","HEAD:tools/pubpres_mainline/common.py"],cwd=ROOT))
+    # The shared sealer retains its generic appendix. This consumer supplies
+    # its own exact committed owner route before the complete payload is hashed.
+    (args.output / "OWNER-ACCEPTANCE.md").write_bytes(subprocess.check_output(
+        ["git","show","HEAD:docs/operations/pixelboats-physical-owner-acceptance.md"],cwd=ROOT))
     entries = (("Open Pixelboats.cmd","Boat",""),("Open Shared Workbench.cmd","Workbench",""),
                ("Open Workbench.cmd","Workbench",""),("Verify and Open Workbench.cmd","Workbench",""),
                ("Open Rocky Archipelago.cmd","Boat","archipelago"),

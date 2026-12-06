@@ -1,0 +1,63 @@
+{
+  "base_cp08": "5aa111e23bc50752e4edd08764562264191a5de7",
+  "godot": "4.7.stable.official.5b4e0cb0f",
+  "native_compiler": "LocalGCC14.2/ld2.44 diagnostic build; pinned hosted exact-source build remains qualification gate",
+  "native_sha256": "3f475ef1d5f5e61a9774adb9247cc066da471919aae0b96e1f4725c0eba7f04d",
+  "native_source": "56bc3a1a234bf7b74db8aba0e2df3d9f824a1a29",
+  "rapier": "0.35.2",
+  "raw_files": [
+    {
+      "gzip_sha256": "764fd4a05012e356bb2642b8f7842f683e336fccdaf586ed16e5e19fa797c407",
+      "path": "slow-display.log.gz",
+      "raw_bytes": 68346,
+      "raw_sha256": "944c5631a84c2a51981789173d3d76c3f7057d3894449e9fc01379b5f0547fac"
+    },
+    {
+      "gzip_sha256": "027561467ae575f9a026b609db95f881e90927a06aab81ae1ea1beba981cb5ee",
+      "path": "slow-display.json.gz",
+      "raw_bytes": 85809,
+      "raw_sha256": "b45323065ed1131f461f419945eb0d6d1303f788add47b58a52202035ac40738"
+    },
+    {
+      "gzip_sha256": "aed8f8be355306c1de66afd2c67e8e45dceea81a407872884f3d3e5d4deb5d83",
+      "path": "voyage-dialog.log.gz",
+      "raw_bytes": 3289,
+      "raw_sha256": "cfa528a6731228259e442a3cf35e1ba47fb45a7269594255ee8011b9b42f7577"
+    }
+  ],
+  "retained_adverse": {
+    "artifact": 15980719202,
+    "cause": "Exact modulo observation schedule can miss completed-step milestones between slow graphical frames.",
+    "compact_publication_rows": 3,
+    "cp07_windows_run": 47628696409,
+    "full_publication_rows": 2,
+    "official_result": "failed; natural exit0 and ten views do not satisfy missing trace population",
+    "required_rows": 4
+  },
+  "schema": "pixelboats-cp09-owner-regressions-v1",
+  "slow_display": {
+    "actual_publication_rows": 6,
+    "checks": 475,
+    "measured_fps": 2.00028876896046,
+    "native_ticks": 193,
+    "natural_exit": 0,
+    "observed_source": "5282c05b9d83a3c93255158d81e62a8ede3f9066",
+    "physical_ticks": 193,
+    "render_cap_fps": 2,
+    "runtime_errors": false,
+    "scope": "Actual Compatibility/llvmpipe functional scheduling check under deliberately capped2FPS. Not a throughput benchmark. Independent Windows successor remains final closure.",
+    "unchanged_minimum_rows": 4,
+    "verified_views": 10
+  },
+  "voyage_dialog": {
+    "checks": 41,
+    "fresh_process": false,
+    "natural_exit": 0,
+    "observed_source": "bb83eb3bcda99daf43aaeb2106555c913fb7fee0",
+    "restored": true,
+    "runtime_errors": false,
+    "scope": "Actual Main/FileDialog save into persistent userdata fallback, custom folder and filename, owner teardown and new-owner reopen; selected voyage bytes remain exact. The local host lacks Documents; Windows Documents branch is not yet demonstrated.",
+    "strict_completion_parser_passed": true,
+    "uses_documents": false
+  }
+}

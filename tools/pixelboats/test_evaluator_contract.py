@@ -155,6 +155,17 @@ class QualificationEvidence(unittest.TestCase):
                 "minimum_y":low,"maximum_y":high,"mean_y":mean,
                 "minimum_immersion":immersion,"maximum_pitch":.4,"body":{"instance_id":1,"model":"pixelboat_tug","position":[313.,mean]},
                 "machinery":{"gravity_multiplier":1.,"water_mass":water}})
+        voyage_dialog={"suite":"pixelboats_voyage_dialog","passed":True,"completed":True,"checks":41,"failures":[],
+            "source_revision":"a"*40,"native_sha256":"b"*64,"platform":"Linux","headless":True,"fresh_process":False,
+            "dialog":{"project":"/temporary/project/godot/","legacy_unconfigured_directory":"/temporary/project/godot",
+                "documents":"","user_data":"/persistent/profile","initial_directory":"/persistent/profile","uses_documents":False,
+                "selected_file":"/persistent/profile/pixelboats/dialog-"+"c"*32+"/my retained voyage.cyboat",
+                "saved_sha256":"d"*64,"saved_native_tick":0,"restored":True,"dialogs":[]}}
+        for label,saving,directory in (("fresh Save voyage",True,"/persistent/profile"),("fresh Open voyage",False,"/persistent/profile"),
+                ("Save after user navigation",True,"/persistent/profile/pixelboats/dialog-"+"c"*32),
+                ("Open in a new application owner",False,"/persistent/profile")):
+            voyage_dialog["dialog"]["dialogs"].append({"label":label,"saving":saving,"directory":directory,
+                "current_path":directory+("/pixelboats-voyage.cyboat" if saving else "/")})
         text = {
             "test_pixelboats_legacy_import": "PIXELBOATS_LEGACY_IMPORT PASS checks=34 actual_physics_ticks=12 source_commit=99a28299703b94bb4403b27c2cfcd88852e134f1\n",
             "test_pixelboats_cruise": "PIXELBOATS_CRUISE_RESULT "+json.dumps(cruise)+"\n",
@@ -203,6 +214,7 @@ class QualificationEvidence(unittest.TestCase):
                     {"route":route,"body_count":count,"peak_load":15.0,"target_before":[200.0,300.0],"target_after":[180.0,300.0]}
                     for route,count in (("cargo_route",12),("archipelago",11))]})+"\n",
             "test_pixelboats_marine_operations": "PIXELBOATS_MARINE_OPERATIONS: 8767 checks, 0 failures\n",
+            "test_pixelboats_voyage_dialog": "PIXELBOATS_VOYAGE_DIALOG_RESULT "+json.dumps(voyage_dialog)+"\nPIXELBOATS_VOYAGE_DIALOG: 41 checks, 0 failures\n",
             "test_pixelboats_trench_workbench": "PIXELBOATS_TRENCH_WORKBENCH_RESULT "+json.dumps(trench_workbench)+"\n",
             "test_pixelboats_trench_navigation": "PIXELBOATS_SUBMERGED_NAVIGATION: 6506 checks, 0 failures\nPIXELBOATS_SUBMERGED_NAVIGATION_METRICS "+json.dumps(trench_metrics)+"\n",
             "test_pixelboats_submerged_navigation": "PIXELBOATS_SUBMERGED_NAVIGATION: 6506 checks, 0 failures\nPIXELBOATS_SUBMERGED_NAVIGATION_METRICS "+json.dumps({"pixelboat_survey":trench_metrics["pixelboat_tug"]})+"\n",
@@ -400,6 +412,22 @@ class QualificationEvidence(unittest.TestCase):
         receipt=copy.deepcopy(base);receipt["pixelboat_survey"]["minimum_immersion"]=.8798
         with self.assertRaises(ValueError):
             qualify.completion("test_pixelboats_submerged_navigation","PIXELBOATS_SUBMERGED_NAVIGATION: 6506 checks, 0 failures\nPIXELBOATS_SUBMERGED_NAVIGATION_METRICS "+json.dumps(receipt)+"\n")
+
+    def test_ordinary_voyage_dialog_requires_durable_exact_paths_and_completed_restore(self):
+        base=next(row["completion"] for row in self.report["results"] if row["name"]=="test_pixelboats_voyage_dialog")
+        for change in (("checks",40),("source_revision","a"*39),("native_sha256","b"*63),("fresh_process",True),
+                       ("dialog","restored",False),("dialog","saved_sha256","d"*63),("dialog","saved_native_tick",-1),
+                       ("dialog","uses_documents",True),("dialog","initial_directory","/temporary/project/godot"),
+                       ("dialog","selected_file","/temporary/project/godot/my retained voyage.cyboat"),
+                       ("dialog","selected_file","/persistent/profile/../project/my retained voyage.cyboat"),
+                       ("dialog","dialogs",[]),("dialog","dialogs",2,"directory","/persistent/profile"),
+                       ("dialog","dialogs",0,"current_path","/persistent/profile/renamed.cyboat"),
+                       ("dialog","dialogs",3,"saving",True)):
+            receipt=copy.deepcopy(base);target=receipt
+            for key in change[:-2]:target=target[key]
+            target[change[-2]]=change[-1]
+            with self.subTest(change=change),self.assertRaises(ValueError):
+                qualify.completion("test_pixelboats_voyage_dialog","PIXELBOATS_VOYAGE_DIALOG_RESULT "+json.dumps(receipt)+"\nPIXELBOATS_VOYAGE_DIALOG: 41 checks, 0 failures\n")
 
     def test_authored_trench_requires_all_original_phases_body_ids_and_water(self):
         base=next(row["completion"] for row in self.report["results"] if row["name"]=="test_pixelboats_trench_workbench")

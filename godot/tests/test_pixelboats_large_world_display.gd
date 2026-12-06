@@ -79,6 +79,7 @@ func traverse() -> void:
 	key(KEY_W,true)
 	key(KEY_SHIFT,true)
 	var previous_tick := -1
+	var next_publication_tick := 0
 	while physical_tick()-start_physical<DISPLAY_TICKS and Time.get_ticks_msec()<started_ms+WALL_LIMIT_MS:
 		sample_performance()
 		if host.simulation_worker.has_failed():
@@ -104,7 +105,11 @@ func traverse() -> void:
 		var heading := wrapf(float(body.get("rotation",0.0)),-PI,PI)+0.18*float(body.get("angular_velocity",0.0))
 		key(KEY_A,heading>0.045)
 		key(KEY_D,heading< -0.045)
-		if (tick-start_physical)%30==0:
+		# A slow rendered frame can observe several completed physical steps.
+		# Keep the first real observation after each boundary, without requiring
+		# the displayed step to be exactly divisible by thirty.
+		if tick-start_physical>=next_publication_tick:
+			next_publication_tick=(floori(float(tick-start_physical)/30.0)+1)*30
 			var snapshot: CyberSimulationSnapshot=host.latest_snapshot
 			publication_trace.append({"frame":Engine.get_frames_drawn(),"snapshot_serial":snapshot.serial,
 				"native_tick":snapshot.tick_index,"render_tick":snapshot.render_tick_index,"physical_tick":tick,

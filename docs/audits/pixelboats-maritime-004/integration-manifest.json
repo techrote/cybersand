@@ -1,7 +1,7 @@
 {
   "schema": "pixelboats-maritime-integration-contract-v1",
   "mission": "PIXELBOATS-MARITIME-RENAISSANCE-004",
-  "checkpoint": 8,
+  "checkpoint": 9,
   "disposition": "Experimental / Draft / HOLD",
   "inherited_checkpoint": {
     "commit": "49bbb4b5eeeb67257dc59544782b0ff0c9004b36",
@@ -234,7 +234,28 @@
   "qualification_state": {
     "CP05": "Independently authenticated strongest fully qualified baseline: all17 hosted jobs and extracted portable evaluator.",
     "CP06": "Retained Linux ABI adverse: GLIBC2.35 hypot import; no portable candidate acceptance.",
-    "CP07": "Pinned Linux/Windows ABI builds and complete native/sanitizer populations independently pass. LinuxTrench16184steps/123regioncrossings passes. WindowsArchipelago retains deadline failure (furthest7789<7984 at1800s); LinuxArchipelago passes narrowly. Full source and other jobs remain recorded independently; childJSONintegral-float parser defect is corrected inCP08 without lowering prior55floor.",
-    "CP08": "Frozen cumulative native and application candidate. Local565geometry,791maritime,667nine-hull,Survey6506,Tug6506,authoredTrench5734,cargo33,all11Lab22203,PF663/202andCP05migration58 pass, with exact individual source/native receipts and retained adverse evidence. Pinned Linux/Windows full-source and extracted portable campaign is required before stronger checkpoint acceptance."
+    "CP07": "Pinned Linux/Windows ABI builds and complete native/sanitizer populations independently pass. Full Linux source matrix: all44 engine processes natural0; one marine-voyage integral-float count parser refusal. Windows graphical processes physically pass but exact-modulo observation scheduling retains only2/3 publication observations and fails unchanged minimum4. LinuxReef and WindowsArchipelago retain unchanged1800second arrival failures; full actual trajectories remain independently recorded. No weakened thresholds or fully-qualified promotion.",
+    "CP08": "Frozen source5aa111e23/treeea606d35, run47635054449. Exact published-source local565geometry,791maritime and667nine-hull logs reproduce byte-for-byte. Selected-native6500-check actual harbour rescue passes strict structural/phase/custody gate; earlier6923-check rescue remains recorded separately. Survey6506,Tug6506,authoredTrench5734,cargo33,all11Lab22203,PF663/202andCP05migration58 pass with individual identities. Pinned cross-platform campaign remains independently audited; no owner acceptance claim.",
+    "CP09": "Narrow successor fixes genuine low-frame-rate observation loss and unsafe default voyage directory; retains CP08 native/mechanical implementation, source-matched compiler recipes and original full populations. Actual2FPS capped graphical regression475checks with6real observations and10native-matched views; actual Main/FileDialog41checks with saved bytes surviving teardown/reopen. Independent pinned source and extracted Windows campaign required."
+  },
+  "frozen_cp08": {
+    "commit": "5aa111e23bc50752e4edd08764562264191a5de7",
+    "tree": "ea606d357f60253d08230564f231bf7891f0aba6",
+    "run": "https://github.com/techrote/cybersand/actions/runs/47635054449",
+    "native_inputs": "unchanged by CP09 safe-save and observation-scheduling corrections",
+    "exact_source_hydrodynamics": "cp08-hydrodynamics-exact-source.json",
+    "selected_native_rescue": "cp08-harbour-rescue-selected.json"
+  },
+  "voyage_dialog": {
+    "default": "existing Documents directory; persistent user data fallback",
+    "custom_path": "owner navigation and selected filename retained unchanged",
+    "qualified_local": "actual Main/FileDialog41 checks; owner teardown/reopen; unchanged saved bytes and five-body roster",
+    "evidence": "voyage-dialog-local.json",
+    "windows": "pending independently extracted hosted process"
+  },
+  "presentation_sampling": {
+    "law": "first actual completed observation at or after each30step boundary; no interpolation",
+    "retained_requirements": "minimum4 publication observations; original180step duration, deadlines,ten actual image/native comparisons and32768rectangle cap",
+    "capped_regression": "2FPS functional arm; not performance benchmark"
   }
 }

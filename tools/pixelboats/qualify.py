@@ -25,7 +25,7 @@ import run_workbench_actor_qualification as custody
 FOCUSED = ("test_pixelboats_worker", "test_pixelboats_water_driver", "test_pixelboats_lab_campaign", "test_pixelboats_harbour_rescue",
            "test_pixelboats_hydromechanics", "test_pixelboats_maritime_hydrodynamics", "test_pixelboats_maritime_science", "test_pixelboats_pose_publication", "test_pixelboats_towing", "test_pixelboats_workbench",
            "test_pixelboats_canvas_contract", "test_pixelboats_checkpoint", "test_pixelboats_pressure_checkpoint", "test_pixelboats_pressure_voyage",
-           "test_pixelboats_renaissance_contracts", "test_pixelboats_flooding", "test_pixelboats_marine_flooding", "test_pixelboats_pressure_bulk_flooding", "test_pixelboats_pressure_bulk_mechanics", "test_pixelboats_pressure_workbench", "test_pixelboats_marine_operations", "test_pixelboats_trench_navigation", "test_pixelboats_submerged_navigation", "test_pixelboats_trench_workbench", "test_pixelboats_voyage_migration", "test_pixelboats_marine_voyage", "test_pixelboats_maritime_workbench", "test_pixelboats_maritime_equipment",
+           "test_pixelboats_renaissance_contracts", "test_pixelboats_flooding", "test_pixelboats_marine_flooding", "test_pixelboats_pressure_bulk_flooding", "test_pixelboats_pressure_bulk_mechanics", "test_pixelboats_pressure_workbench", "test_pixelboats_marine_operations", "test_pixelboats_trench_navigation", "test_pixelboats_submerged_navigation", "test_pixelboats_trench_workbench", "test_pixelboats_voyage_dialog", "test_pixelboats_voyage_migration", "test_pixelboats_marine_voyage", "test_pixelboats_maritime_workbench", "test_pixelboats_maritime_equipment",
            "test_pixelboats_renaissance_mechanics", "test_pixelboats_legacy_import", "test_pixelboats_cruise", "test_pixelboats_rectangle_sweep",
            "test_pixelboats_hydro_geometry", "test_pixelboats_hydro_cavities", "test_pixelboats_actor_canvas",
            "test_pixelboats_large_world_native", "test_pixelboats_flooding_workbench",
@@ -67,6 +67,47 @@ def driver_identity() -> dict[str, str]:
 
 
 def completion(name: str, output: str) -> dict:
+    if name == "test_pixelboats_voyage_dialog":
+        prefix="PIXELBOATS_VOYAGE_DIALOG_RESULT "
+        rows=[json.loads(line[len(prefix):]) for line in output.splitlines() if line.startswith(prefix)]
+        footers=re.findall(r"^PIXELBOATS_VOYAGE_DIALOG: (\d+) checks, 0 failures$",output,re.M)
+        if len(rows)!=1 or len(footers)!=1:
+            raise ValueError("Unique complete ordinary voyage-dialog receipts are required")
+        row=rows[0];dialog=row.get("dialog",{})
+        if row.get("suite")!="pixelboats_voyage_dialog" or any(row.get(k) is not True for k in ("passed","completed")) \
+                or row.get("failures")!=[] or type(row.get("checks")) is not int or row["checks"]<41 \
+                or int(footers[0])!=row["checks"] or row.get("fresh_process") is not False or dialog.get("restored") is not True \
+                or not re.fullmatch(r"[0-9a-f]{40}",str(row.get("source_revision",""))) \
+                or not re.fullmatch(r"[0-9a-f]{64}",str(row.get("native_sha256",""))) \
+                or not re.fullmatch(r"[0-9a-f]{64}",str(dialog.get("saved_sha256",""))) \
+                or type(dialog.get("saved_native_tick")) is not int or dialog["saved_native_tick"]<0 \
+                or type(dialog.get("uses_documents")) is not bool:
+            raise ValueError("Voyage chooser must preserve a real saved file through owner teardown and restoration")
+        def path(value):
+            if not isinstance(value,str):return None
+            value=value.replace("\\","/").rstrip("/")
+            if not re.match(r"^(?:/|[A-Za-z]:/)",value) or ".." in value.split("/"):return None
+            return value.lower() if row.get("platform")=="Windows" else value
+        project=path(dialog.get("project"));initial=path(dialog.get("initial_directory"))
+        userdata=path(dialog.get("user_data"));selected=path(dialog.get("selected_file"))
+        documents=path(dialog.get("documents"))
+        if any(value is None for value in (project,initial,userdata,selected)) \
+                or path(dialog.get("legacy_unconfigured_directory"))!=project \
+                or initial!=(documents if dialog["uses_documents"] else userdata) \
+                or initial==project or initial.startswith(project+"/") \
+                or not selected.startswith(userdata+"/pixelboats/dialog-") \
+                or not selected.endswith("/my retained voyage.cyboat"):
+            raise ValueError("Implicit voyage paths must be durable and the custom selected path must survive unchanged")
+        chosen=selected.rsplit("/",1)[0];dialogs=dialog.get("dialogs",[])
+        expected=(("fresh Save voyage",True,initial),("fresh Open voyage",False,initial),
+                  ("Save after user navigation",True,chosen),("Open in a new application owner",False,initial))
+        if not isinstance(dialogs,list) or len(dialogs)!=4:
+            raise ValueError("All four actual Save/Open chooser lifetimes are required")
+        for observed,(label,saving,directory) in zip(dialogs,expected):
+            if observed.get("label")!=label or observed.get("saving") is not saving or path(observed.get("directory"))!=directory \
+                    or (saving and path(observed.get("current_path"))!=directory+"/pixelboats-voyage.cyboat"):
+                raise ValueError("An ordinary voyage dialog changed its directory, operation or selected filename")
+        return row
     if name == "test_pixelboats_trench_workbench":
         prefix="PIXELBOATS_TRENCH_WORKBENCH_RESULT "
         rows=[json.loads(line[len(prefix):]) for line in output.splitlines() if line.startswith(prefix)]
@@ -756,12 +797,12 @@ def verify_report(path: Path, *, require_graphical: bool = False, required: tupl
             raise ValueError("Original process log contains runtime diagnostics")
         if completion(row["name"],output) != row.get("completion",{}):
             raise ValueError("Assertion receipt differs from original process log")
-        if row["name"] in ("test_pixelboats_cruise", "test_pixelboats_large_world", "test_pixelboats_voyage_migration", "test_pixelboats_marine_voyage", "test_pixelboats_maritime_workbench", "test_pixelboats_maritime_equipment", "test_pixelboats_pressure_workbench", "test_pixelboats_pressure_voyage", "test_pixelboats_lab_campaign", "test_pixelboats_harbour_rescue", "test_pixelboats_trench_workbench") + DISPLAY_CASES:
+        if row["name"] in ("test_pixelboats_cruise", "test_pixelboats_large_world", "test_pixelboats_voyage_migration", "test_pixelboats_marine_voyage", "test_pixelboats_maritime_workbench", "test_pixelboats_maritime_equipment", "test_pixelboats_pressure_workbench", "test_pixelboats_pressure_voyage", "test_pixelboats_lab_campaign", "test_pixelboats_harbour_rescue", "test_pixelboats_trench_workbench", "test_pixelboats_voyage_dialog") + DISPLAY_CASES:
             source = row["completion"].get("source_revision")
             if not isinstance(source, str) or not re.fullmatch(r"[0-9a-f]{40}", source) \
                     or source != report.get("source_commit"):
                 raise ValueError("Measured source differs from the qualification campaign")
-        if row["name"] in ("test_pixelboats_voyage_migration", "test_pixelboats_marine_voyage", "test_pixelboats_maritime_workbench", "test_pixelboats_maritime_equipment", "test_pixelboats_pressure_workbench", "test_pixelboats_pressure_voyage", "test_pixelboats_lab_campaign", "test_pixelboats_harbour_rescue", "test_pixelboats_trench_workbench") and row["completion"].get("native_sha256") != report.get("native_sha256"):
+        if row["name"] in ("test_pixelboats_voyage_migration", "test_pixelboats_marine_voyage", "test_pixelboats_maritime_workbench", "test_pixelboats_maritime_equipment", "test_pixelboats_pressure_workbench", "test_pixelboats_pressure_voyage", "test_pixelboats_lab_campaign", "test_pixelboats_harbour_rescue", "test_pixelboats_trench_workbench", "test_pixelboats_voyage_dialog") and row["completion"].get("native_sha256") != report.get("native_sha256"):
             raise ValueError("Voyage witness used another native runtime")
     for family in VOYAGE_CASES:
         if family in required: verify_voyage_chain(report, path.parent, family)

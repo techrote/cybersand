@@ -1,0 +1,49 @@
+{
+  "schema": "pixelboats-maritime-hydrodynamics-exact-cp08-v1",
+  "runtime_source_commit": "5aa111e23bc50752e4edd08764562264191a5de7",
+  "runtime_source_tree": "ea606d357f60253d08230564f231bf7891f0aba6",
+  "native_sha256": "3f475ef1d5f5e61a9774adb9247cc066da471919aae0b96e1f4725c0eba7f04d",
+  "native_build_commit": "56bc3a1a234bf7b74db8aba0e2df3d9f824a1a29",
+  "native_input_diff_to_runtime_commit": "",
+  "pinned_engine": "Godot4.7stable5b4e0cb0f",
+  "pinned_rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+  "compiler_scope": "Diagnostic GCC14.2/ld2.44; pinned hosted exact-source build remains separate certificate.",
+  "scope": "All tracked test and runtime scripts exactly match publishedCP08. Native/build input files are byte-identical between native build commit and published runtime commit. Only the two installed runtime binaries differ from their tracked LFS pointers. Untracked diagnostic scripts were not loaded by these cases.",
+  "functional_not_performance": true,
+  "cases": [
+    {
+      "case": "cavities",
+      "checks": 565,
+      "failures": 0,
+      "exit_code": 0,
+      "log": "/tmp/pixelboats-hydro-native/science/exact-cp08-cavities.log",
+      "sha256": "e4a61fd291dc7b765b54bc7bd9316d2fedadfc39630e229ce98062135ee7ce28",
+      "bytes": 41708,
+      "complete_log_identical_to_previous_selected_native": true,
+      "all_metrics_identical": true
+    },
+    {
+      "case": "maritime",
+      "checks": 791,
+      "failures": 0,
+      "exit_code": 0,
+      "log": "/tmp/pixelboats-hydro-native/science/exact-cp08-maritime.log",
+      "sha256": "c8718c0fff677a8250185121426afea4bc4fc6829dfc4788486903b8857483a9",
+      "bytes": 30240,
+      "complete_log_identical_to_previous_selected_native": true,
+      "all_metrics_identical": true
+    },
+    {
+      "case": "science",
+      "checks": 667,
+      "failures": 0,
+      "exit_code": 0,
+      "log": "/tmp/pixelboats-hydro-native/science/exact-cp08-science.log",
+      "sha256": "75f2429b605c3226f53edb490e314c8514353f7c1baaecc86594ca3d6a3d27a1",
+      "bytes": 58561,
+      "complete_log_identical_to_previous_selected_native": true,
+      "all_metrics_identical": true
+    }
+  ],
+  "original_detailed_receipt_sha256": "bf47205dcbf269499d3ddd40ebe09e24d64d7885d943473d4db963c2ded0f2a5"
+}

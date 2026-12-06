@@ -1,0 +1,927 @@
+{
+  "application_blob_equivalence": {
+    "byte_identical": true,
+    "entries": 2141,
+    "git_ls_tree_sha256": "8f731892c2deadf66d46596b8fa8c5908259f120827535771586ff7d70293127",
+    "paths": [
+      "godot",
+      "native",
+      "tools/pixelboats",
+      "tools/ci"
+    ]
+  },
+  "interpretation": [
+    "All four admitted observations completed naturally with clean logs, actual body movement, exact Water, stable rosters, native-matched pictures and owner retirement.",
+    "The initial1-vessel and repeated1-vessel timings differ materially. Single-run population timing is not a reliable linear scaling curve or a causal proof of improvement on this shared host.",
+    "Reference column stage dominates the recorded Wave phase duration. Column slots1 does not mean globally serial execution: column tasks dispatch across the observed4-worker pool.",
+    "Native stage counters measure wall calls including scheduling/dispatch. Presentation and semantic clocks are separately recorded. Neither reaches60 on this host.",
+    "Godot static allocator memory is observed; processRSS was unavailable to this runtime. Startup includes ordinary initial scene construction and full roster authoring/edit acknowledgement.",
+    "All image hashes were verified against the40 locally retained PNG files. Raw compact JSON/logs and exact temporary wrappers are versioned here; PNGs remain at the recorded local evidence paths.",
+    "No measured identity is rewritten to the later publication squash. Application and native source blob equivalence are recorded independently."
+  ],
+  "native": {
+    "compiler": "GCC14.2/ld2.44 diagnostic drift; hosted pinnedGCC13.3/ld2.42 remains production qualification",
+    "sha256": "3f475ef1d5f5e61a9774adb9247cc066da471919aae0b96e1f4725c0eba7f04d",
+    "source": "56bc3a1a234bf7b74db8aba0e2df3d9f824a1a29",
+    "source_blob_entries": 328,
+    "source_blobs_identical_to_cp08": true,
+    "source_paths": [
+      "native",
+      "godot/native_extension",
+      "tools/build_native_extension.sh",
+      "tools/build_native_extension_windows.sh",
+      "tools/build_pinned_godot_cpp.sh"
+    ]
+  },
+  "observed_source": "dd90b57d044b3fec7ced1af153b2f2078ed20d93",
+  "observed_tree": "8b47abfdceed520707f8413afc29d1c7632a773f",
+  "published_cp08_source": "5aa111e23bc50752e4edd08764562264191a5de7",
+  "published_cp08_tree": "ea606d357f60253d08230564f231bf7891f0aba6",
+  "rows": [
+    {
+      "arm": "1",
+      "checks": 493,
+      "distinct_view_hashes": 10,
+      "failures": [],
+      "final_counts": {
+        "actors": 1,
+        "bodies": 5,
+        "joints": 8
+      },
+      "final_memory": {
+        "godot_static_bytes": 300433118
+      },
+      "first_x": 168.000549316406,
+      "furthest_x": 228.202667236328,
+      "image_files": [
+        {
+          "bytes": 884616,
+          "path": "/tmp/pixelboats-cp08-population-1/principal-view-00.png",
+          "sha256": "86763a0db4cf1c9a733584da30716daf153ebb332967393034c42c1ce822c8c4"
+        },
+        {
+          "bytes": 866129,
+          "path": "/tmp/pixelboats-cp08-population-1/principal-view-01.png",
+          "sha256": "6c998e680b613a39e9fc02da91079838be0e11707b6358ee538a1dae7fa8a2dc"
+        },
+        {
+          "bytes": 869042,
+          "path": "/tmp/pixelboats-cp08-population-1/principal-view-02.png",
+          "sha256": "8eb6f55a796309fdb7343d2b57c8875fb179412d1d91f7966d5ff5cee5b9fe34"
+        },
+        {
+          "bytes": 870716,
+          "path": "/tmp/pixelboats-cp08-population-1/principal-view-03.png",
+          "sha256": "e15189b0dcae9e273acbd1deff9e1bce68d632f9eaae669908574c7f375694e6"
+        },
+        {
+          "bytes": 886733,
+          "path": "/tmp/pixelboats-cp08-population-1/principal-view-04.png",
+          "sha256": "84e024b0a19da891c3bc525c9834bca4c27c0c690e3da68e1bb9dbd3777020ab"
+        },
+        {
+          "bytes": 878843,
+          "path": "/tmp/pixelboats-cp08-population-1/principal-view-05.png",
+          "sha256": "10d29e627181f671d5c5dfe8bd78518fefdf3a33db3f0ade03ea690c3d4d818b"
+        },
+        {
+          "bytes": 882192,
+          "path": "/tmp/pixelboats-cp08-population-1/principal-view-06.png",
+          "sha256": "bf68fca124c2cfb9d250ce4e09fc4b3cce9517103ed39fb89099acdafb4de99d"
+        },
+        {
+          "bytes": 885084,
+          "path": "/tmp/pixelboats-cp08-population-1/principal-view-07.png",
+          "sha256": "8f16127c0707b5457a6668885bb4a7772f251565e2af4bef7a025dfac5c7f9b7"
+        },
+        {
+          "bytes": 868796,
+          "path": "/tmp/pixelboats-cp08-population-1/principal-view-08.png",
+          "sha256": "7106ff4bed62b245fa7d9f0f100bc131caa209a4966f96a9ad7c34cd72e4ce44"
+        },
+        {
+          "bytes": 880609,
+          "path": "/tmp/pixelboats-cp08-population-1/principal-view-09.png",
+          "sha256": "9d86611cf071e184c89eed55b1f6c20789660daf7f11d41a1efde8074dc53fb2"
+        }
+      ],
+      "initial_counts": {
+        "actors": 1,
+        "bodies": 5,
+        "joints": 8
+      },
+      "initial_memory": {
+        "godot_static_bytes": 278752674
+      },
+      "measured_play_render_fps": 5.219274710458,
+      "native_ticks": 193,
+      "natural_exit": 0,
+      "offscreen_native_ticks": 11,
+      "offscreen_physical_ticks": 12,
+      "passed": true,
+      "performance": {
+        "body_motion_cells": [
+          66.2207870483398,
+          64.1798782348633,
+          64.4035415649414,
+          66.4159469604492,
+          65.5952224731445
+        ],
+        "coupled_step_ms": {
+          "count": 168,
+          "maximum": 492.111,
+          "mean": 209.720083333333,
+          "p50": 192.647,
+          "p95": 367.645,
+          "p99": 453.257
+        },
+        "final_water_quantity": 225278475,
+        "frame_wall_ms": {
+          "count": 190,
+          "maximum": 414.874,
+          "mean": 191.7664,
+          "p50": 186.286,
+          "p95": 280.987,
+          "p99": 318.679
+        },
+        "initial_water_quantity": 225278475,
+        "initial_x_spacing_cells": 256.0,
+        "native_sha256": "3f475ef1d5f5e61a9774adb9247cc066da471919aae0b96e1f4725c0eba7f04d",
+        "native_step_ms": {
+          "count": 168,
+          "maximum": 313.999161,
+          "mean": 130.284533035714,
+          "p50": 161.317225,
+          "p95": 260.270723,
+          "p99": 287.410304
+        },
+        "pending_compact_enabled": false,
+        "pending_compaction_usec": 0,
+        "pending_compactions": 0,
+        "pending_removed_rectangles": 0,
+        "physical_steps_per_second": 4.91868820880859,
+        "population": 1,
+        "population_scope": "homogeneous complete Motor vessels; original human pilot plus passive floating assemblies",
+        "semantic_steps_per_second": 4.91868820880859,
+        "startup_and_edit_usec": 29025032,
+        "timing_scope": "observed production play; hosted renderer; no owner GPU inference",
+        "upload_ms": {
+          "count": 168,
+          "maximum": 24.611,
+          "mean": 8.07355357142857,
+          "p50": 6.571,
+          "p95": 18.995,
+          "p99": 24.436
+        },
+        "water_solver": "wave",
+        "workers_observed": 4,
+        "workers_requested": 4,
+        "wrapper_sha256": "a7dc0fc11c0b55916781c68f293d17b4083879ea33f95b0c3c62057826255d01"
+      },
+      "physical_ticks": 192,
+      "population": 1,
+      "publication_sample_range": {
+        "maximum_ack_lag": 1,
+        "maximum_bytes": 260960,
+        "maximum_rectangles": 33,
+        "minimum_rectangles": 0,
+        "rectangle_cap": 32768,
+        "samples": 6
+      },
+      "raw_log": {
+        "gzip_bytes": 9231,
+        "gzip_sha256": "ad39aa9cf2786642d8c64acc596e692c8ef84a0454f028b3c0bb3244deeb164f",
+        "path": "population-1.log.gz",
+        "raw_bytes": 70305,
+        "raw_sha256": "e86903c552d32979a88ff2f437211f66e89b8b588afb3ce740285b22bbbd2c17"
+      },
+      "raw_receipt": {
+        "gzip_bytes": 9428,
+        "gzip_sha256": "7ede8d27116d71f25bdca7ebda6b9d8e58ed0969a283e2487af228e187bc70b4",
+        "path": "population-1.json.gz",
+        "raw_bytes": 88331,
+        "raw_sha256": "8834c83a02b9e8f1e0e3dfbe7b670dc93f0971d81a04cd0941aa5f1f035320dc"
+      },
+      "views": 10,
+      "wave_stage_interval": {
+        "column_slots": 1,
+        "experimental_column_tiles": false,
+        "first_native_tick": 0,
+        "last_native_tick": 150,
+        "mean_ms_per_wave_tick": {
+          "apply_ns": 22.879573206666667,
+          "column_ns": 72.89136932666666,
+          "flux_ns": 38.76656864666667,
+          "launch_ns": 0.1042247,
+          "merge_ns": 0.20079043333333332,
+          "prepare_ns": 0.6055520733333334
+        },
+        "scope": "Difference of existing cumulative wall-clock stage counters; includes dispatch/wait, not exclusive CPU time or GPU completion.",
+        "storage_bytes": 144496040,
+        "wave_ticks": 150
+      }
+    },
+    {
+      "arm": "4",
+      "checks": 526,
+      "distinct_view_hashes": 10,
+      "failures": [],
+      "final_counts": {
+        "actors": 4,
+        "bodies": 20,
+        "joints": 32
+      },
+      "final_memory": {
+        "godot_static_bytes": 305264563
+      },
+      "first_x": 168.000549316406,
+      "furthest_x": 228.245819091797,
+      "image_files": [
+        {
+          "bytes": 897245,
+          "path": "/tmp/pixelboats-cp08-population-4/principal-view-00.png",
+          "sha256": "1dff3ba0b5c0a0027c57a8adff4059c78e73d0a7b70af2f3d7023d9c9d9e501f"
+        },
+        {
+          "bytes": 873476,
+          "path": "/tmp/pixelboats-cp08-population-4/principal-view-01.png",
+          "sha256": "a022dfb771e80e5971f741b3624bfaca50ec3b5d776eb50bb332e7af32177394"
+        },
+        {
+          "bytes": 869722,
+          "path": "/tmp/pixelboats-cp08-population-4/principal-view-02.png",
+          "sha256": "dc18c4d8a281b20ac50e41b0a15adde8531697a37218ce8dda607763ac412aed"
+        },
+        {
+          "bytes": 870782,
+          "path": "/tmp/pixelboats-cp08-population-4/principal-view-03.png",
+          "sha256": "358ddd8629031e39af940f5d5bc9f54ea3a928836690552a3596f2ee9b9b772e"
+        },
+        {
+          "bytes": 886779,
+          "path": "/tmp/pixelboats-cp08-population-4/principal-view-04.png",
+          "sha256": "c82ac173243e4700d3a7a628c6f2df11bb7d77750ce4ef9c429e7d30b3920816"
+        },
+        {
+          "bytes": 879391,
+          "path": "/tmp/pixelboats-cp08-population-4/principal-view-05.png",
+          "sha256": "48145183ed458a477af24ece7bd459bf436917a5d9431ae713d0952f4548fb40"
+        },
+        {
+          "bytes": 882334,
+          "path": "/tmp/pixelboats-cp08-population-4/principal-view-06.png",
+          "sha256": "df3435886c7f2a315b343f6a8f7087e1cd05ee1ec0cf19f8e6fae97d1d34f1b3"
+        },
+        {
+          "bytes": 884839,
+          "path": "/tmp/pixelboats-cp08-population-4/principal-view-07.png",
+          "sha256": "202d9ec66aa956be3e73934b55a8107d16335738095c1fe541f84df7e85bcbb3"
+        },
+        {
+          "bytes": 868891,
+          "path": "/tmp/pixelboats-cp08-population-4/principal-view-08.png",
+          "sha256": "bc0a61bd185b929c036d68eacec00ec790d9faf5e827a3112bc0a4fd696991f6"
+        },
+        {
+          "bytes": 880744,
+          "path": "/tmp/pixelboats-cp08-population-4/principal-view-09.png",
+          "sha256": "71ef70f544a783ae77244b4c0c610f634a0748ee40e13139325089d199043112"
+        }
+      ],
+      "initial_counts": {
+        "actors": 4,
+        "bodies": 20,
+        "joints": 32
+      },
+      "initial_memory": {
+        "godot_static_bytes": 281113625
+      },
+      "measured_play_render_fps": 8.67733560119549,
+      "native_ticks": 193,
+      "natural_exit": 0,
+      "offscreen_native_ticks": 11,
+      "offscreen_physical_ticks": 12,
+      "passed": true,
+      "performance": {
+        "body_motion_cells": [
+          66.5185546875,
+          64.4384078979492,
+          64.6083984375,
+          66.6148910522461,
+          65.9824066162109,
+          11.9458351135254,
+          12.0091114044189,
+          14.231593132019,
+          16.9709014892578,
+          8.53091335296631,
+          8.32813930511475,
+          8.64425563812256,
+          10.3308000564575,
+          12.4589099884033,
+          6.03631734848022,
+          9.9725284576416,
+          10.2758073806763,
+          11.4467248916626,
+          12.751576423645,
+          8.30255222320557
+        ],
+        "coupled_step_ms": {
+          "count": 177,
+          "maximum": 715.463,
+          "mean": 158.466525423729,
+          "p50": 140.737,
+          "p95": 288.037,
+          "p99": 517.198
+        },
+        "final_water_quantity": 225278475,
+        "frame_wall_ms": {
+          "count": 249,
+          "maximum": 715.463,
+          "mean": 114.311514056225,
+          "p50": 97.957,
+          "p95": 239.143,
+          "p99": 457.58
+        },
+        "initial_water_quantity": 225278475,
+        "initial_x_spacing_cells": 256.0,
+        "native_sha256": "3f475ef1d5f5e61a9774adb9247cc066da471919aae0b96e1f4725c0eba7f04d",
+        "native_step_ms": {
+          "count": 178,
+          "maximum": 436.041569,
+          "mean": 92.6005319887641,
+          "p50": 101.176173,
+          "p95": 180.968068,
+          "p99": 274.124766
+        },
+        "pending_compact_enabled": false,
+        "pending_compaction_usec": 0,
+        "pending_compactions": 0,
+        "pending_removed_rectangles": 0,
+        "physical_steps_per_second": 6.24768163286075,
+        "population": 4,
+        "population_scope": "homogeneous complete Motor vessels; original human pilot plus passive floating assemblies",
+        "semantic_steps_per_second": 6.24768163286075,
+        "startup_and_edit_usec": 21818836,
+        "timing_scope": "observed production play; hosted renderer; no owner GPU inference",
+        "upload_ms": {
+          "count": 178,
+          "maximum": 102.525,
+          "mean": 5.9696404494382,
+          "p50": 3.953,
+          "p95": 11.284,
+          "p99": 55.985
+        },
+        "water_solver": "wave",
+        "workers_observed": 4,
+        "workers_requested": 4,
+        "wrapper_sha256": "a7dc0fc11c0b55916781c68f293d17b4083879ea33f95b0c3c62057826255d01"
+      },
+      "physical_ticks": 192,
+      "population": 4,
+      "publication_sample_range": {
+        "maximum_ack_lag": 1,
+        "maximum_bytes": 219968,
+        "maximum_rectangles": 27,
+        "minimum_rectangles": 0,
+        "rectangle_cap": 32768,
+        "samples": 6
+      },
+      "raw_log": {
+        "gzip_bytes": 9441,
+        "gzip_sha256": "606ff5911f30ef012afabf3c578e6f53a5f33ff62f7ac562d3f3a30908949665",
+        "path": "population-4.log.gz",
+        "raw_bytes": 70575,
+        "raw_sha256": "3a36301a66f8aa1578a89dc357ba93e98181c16dac4b6e338323b41425f5936b"
+      },
+      "raw_receipt": {
+        "gzip_bytes": 9653,
+        "gzip_sha256": "58fdddcdab177ab0c5ad4bbcbcbfe15eba27db801f6b3dd766a74fce9fced295",
+        "path": "population-4.json.gz",
+        "raw_bytes": 88661,
+        "raw_sha256": "db1bc8a200a10e60722b964e2969dc21a0cf57800c131f7a5dc8b55d79cb1e45"
+      },
+      "views": 10,
+      "wave_stage_interval": {
+        "column_slots": 1,
+        "experimental_column_tiles": false,
+        "first_native_tick": 0,
+        "last_native_tick": 150,
+        "mean_ms_per_wave_tick": {
+          "apply_ns": 14.4738903,
+          "column_ns": 51.666078586666664,
+          "flux_ns": 32.19959456666667,
+          "launch_ns": 0.09061534666666667,
+          "merge_ns": 0.39361502000000004,
+          "prepare_ns": 0.8791528666666667
+        },
+        "scope": "Difference of existing cumulative wall-clock stage counters; includes dispatch/wait, not exclusive CPU time or GPU completion.",
+        "storage_bytes": 144496040,
+        "wave_ticks": 150
+      }
+    },
+    {
+      "arm": "9",
+      "checks": 17,
+      "distinct_view_hashes": 0,
+      "failures": [
+        "ordinary authored complete-vessel roster admitted",
+        "all-owner Water conserved across population observation"
+      ],
+      "final_counts": {
+        "actors": 1,
+        "bodies": 5,
+        "joints": 8
+      },
+      "final_memory": {
+        "godot_static_bytes": 278000686
+      },
+      "first_x": 0.0,
+      "furthest_x": 0.0,
+      "image_files": [],
+      "initial_counts": {},
+      "initial_memory": {},
+      "interpretation": "The temporary wrapper requested9 actors against the ordinary default logical limit8. Admission correctly refused before simulation. The subsequent uninitialized-water sentinel assertion is a wrapper consequence, not an observed Water-loss event. Wrapperv2 authors the existing capacity field using catalogue budgets; no production limit or physical assertion changed.",
+      "measured_play_render_fps": 0.0,
+      "native_ticks": 0,
+      "natural_exit": 1,
+      "offscreen_native_ticks": 0,
+      "offscreen_physical_ticks": 0,
+      "passed": false,
+      "performance": {
+        "body_motion_cells": [],
+        "final_water_quantity": 225278475,
+        "initial_water_quantity": -1,
+        "initial_x_spacing_cells": 256.0,
+        "native_sha256": "3f475ef1d5f5e61a9774adb9247cc066da471919aae0b96e1f4725c0eba7f04d",
+        "population": 9,
+        "population_scope": "homogeneous complete Motor vessels; original human pilot plus passive floating assemblies",
+        "water_solver": "wave",
+        "wrapper_sha256": "a7dc0fc11c0b55916781c68f293d17b4083879ea33f95b0c3c62057826255d01"
+      },
+      "physical_ticks": 0,
+      "population": 9,
+      "raw_log": {
+        "gzip_bytes": 1534,
+        "gzip_sha256": "bd743b9efa64972da79edd78f7c8bbc811411a84da603d78667da5452ff0ea25",
+        "path": "population-9.log.gz",
+        "raw_bytes": 3226,
+        "raw_sha256": "c139dcf035a7cd6feadddcc85f96ec92ffdb43f8aa4cbfddb56f8b98b7adc75c"
+      },
+      "raw_receipt": {
+        "gzip_bytes": 854,
+        "gzip_sha256": "9f6dd0b2ec2059836159fbb273da8c45de4ed96609da13a955fd53ab6b71a769",
+        "path": "population-9.json.gz",
+        "raw_bytes": 1647,
+        "raw_sha256": "8322ad42db0a219f3df10904d1a564c63bb04c1f111751c74d2f16e704e232ab"
+      },
+      "views": 0
+    },
+    {
+      "arm": "1-repeat",
+      "checks": 511,
+      "distinct_view_hashes": 10,
+      "failures": [],
+      "final_counts": {
+        "actors": 1,
+        "bodies": 5,
+        "joints": 8
+      },
+      "final_memory": {
+        "godot_static_bytes": 300842800
+      },
+      "first_x": 168.000549316406,
+      "furthest_x": 228.281478881836,
+      "image_files": [
+        {
+          "bytes": 884570,
+          "path": "/tmp/pixelboats-cp08-population-1-repeat/principal-view-00.png",
+          "sha256": "63a08b0c957c1c8b0c1f4231d85d4276e679f4b47f77fedf7add7f29db396f24"
+        },
+        {
+          "bytes": 866838,
+          "path": "/tmp/pixelboats-cp08-population-1-repeat/principal-view-01.png",
+          "sha256": "7e26061380becc5953d59ba0b9556886b69905b671d22186cbf2f3ab13accfef"
+        },
+        {
+          "bytes": 869317,
+          "path": "/tmp/pixelboats-cp08-population-1-repeat/principal-view-02.png",
+          "sha256": "73824ef3cc1eb2e7afa9becd4cd7bd26f4db58464d9b9709367f4ccbcd2af6e5"
+        },
+        {
+          "bytes": 870235,
+          "path": "/tmp/pixelboats-cp08-population-1-repeat/principal-view-03.png",
+          "sha256": "5c2b70c8709d3832f2d9a2d4f5118ac46af302947d046224c988727708c022b3"
+        },
+        {
+          "bytes": 886621,
+          "path": "/tmp/pixelboats-cp08-population-1-repeat/principal-view-04.png",
+          "sha256": "0b9a1fbab367c7d1113c4d5b7181340ec9ac5ccf48e97ca37f4b9f13a547ba41"
+        },
+        {
+          "bytes": 879475,
+          "path": "/tmp/pixelboats-cp08-population-1-repeat/principal-view-05.png",
+          "sha256": "ee298bcc7eb98cce62e1410b9647f633bca6332e57e45ef3ccc4e37b6a5523d2"
+        },
+        {
+          "bytes": 882019,
+          "path": "/tmp/pixelboats-cp08-population-1-repeat/principal-view-06.png",
+          "sha256": "ac032ca1e0bb1481efc71185deec4e246ed910ee418ef77551217126ec29b38f"
+        },
+        {
+          "bytes": 884656,
+          "path": "/tmp/pixelboats-cp08-population-1-repeat/principal-view-07.png",
+          "sha256": "42aa917e4bb7db78a29aee3d181008bc47d76ca0b536167bce7e54d354d0b27d"
+        },
+        {
+          "bytes": 868483,
+          "path": "/tmp/pixelboats-cp08-population-1-repeat/principal-view-08.png",
+          "sha256": "1f091a1d5f5bc9d0d6727bf576e0e0ee35b0fa1f874925faab84a8b9d1b60aef"
+        },
+        {
+          "bytes": 879868,
+          "path": "/tmp/pixelboats-cp08-population-1-repeat/principal-view-09.png",
+          "sha256": "c373c03f836fd5e2e11f1534cb94d5a13d0b88fdc1ba8895fea6081722820cd2"
+        }
+      ],
+      "initial_counts": {
+        "actors": 1,
+        "bodies": 5,
+        "joints": 8
+      },
+      "initial_memory": {
+        "godot_static_bytes": 278752862
+      },
+      "measured_play_render_fps": 10.374344020299,
+      "native_ticks": 193,
+      "natural_exit": 0,
+      "offscreen_native_ticks": 11,
+      "offscreen_physical_ticks": 12,
+      "passed": true,
+      "performance": {
+        "body_motion_cells": [
+          66.3793258666992,
+          64.1922988891602,
+          64.3915481567383,
+          66.5317687988281,
+          65.7937927246094
+        ],
+        "coupled_step_ms": {
+          "count": 177,
+          "maximum": 305.363,
+          "mean": 138.346367231638,
+          "p50": 123.588,
+          "p95": 217.125,
+          "p99": 275.567
+        },
+        "final_water_quantity": 225278475,
+        "frame_wall_ms": {
+          "count": 255,
+          "maximum": 271.082,
+          "mean": 96.4326392156862,
+          "p50": 90.6,
+          "p95": 129.493,
+          "p99": 225.798
+        },
+        "initial_water_quantity": 225278475,
+        "initial_x_spacing_cells": 256.0,
+        "native_sha256": "3f475ef1d5f5e61a9774adb9247cc066da471919aae0b96e1f4725c0eba7f04d",
+        "native_step_ms": {
+          "count": 178,
+          "maximum": 245.179199,
+          "mean": 88.9444599213483,
+          "p50": 115.060268,
+          "p95": 179.27762,
+          "p99": 232.237392
+        },
+        "pending_compact_enabled": false,
+        "pending_compaction_usec": 0,
+        "pending_compactions": 0,
+        "pending_removed_rectangles": 0,
+        "physical_steps_per_second": 7.29446063927275,
+        "population": 1,
+        "population_scope": "homogeneous complete Motor vessels; original human pilot plus passive floating assemblies",
+        "semantic_steps_per_second": 7.29446063927275,
+        "startup_and_edit_usec": 23059521,
+        "timing_scope": "observed production play; hosted renderer; no owner GPU inference",
+        "upload_ms": {
+          "count": 178,
+          "maximum": 26.539,
+          "mean": 4.17165168539326,
+          "p50": 3.693,
+          "p95": 6.07,
+          "p99": 23.812
+        },
+        "water_solver": "wave",
+        "workers_observed": 4,
+        "workers_requested": 4,
+        "wrapper_sha256": "a7dc0fc11c0b55916781c68f293d17b4083879ea33f95b0c3c62057826255d01"
+      },
+      "physical_ticks": 192,
+      "population": 1,
+      "publication_sample_range": {
+        "maximum_ack_lag": 1,
+        "maximum_bytes": 143982,
+        "maximum_rectangles": 18,
+        "minimum_rectangles": 0,
+        "rectangle_cap": 32768,
+        "samples": 6
+      },
+      "raw_log": {
+        "gzip_bytes": 9221,
+        "gzip_sha256": "50ceb67404bec6a5b0475009d64f5e5cab4c8ed54aa5e308911d6094413fe586",
+        "path": "population-1-repeat.log.gz",
+        "raw_bytes": 70256,
+        "raw_sha256": "8ad9fc7429f66a9651a0d5b2ea2db15b255f0c077834b736190cb881bdba9538"
+      },
+      "raw_receipt": {
+        "gzip_bytes": 9393,
+        "gzip_sha256": "ec1b42e78447630c44b7bbea63166988299f284624af0a8c9a01c87040360fba",
+        "path": "population-1-repeat.json.gz",
+        "raw_bytes": 88282,
+        "raw_sha256": "a1c4d75133f2a99f5eb8e41819b64cf9aed7003e362cbac75dce23cf1d694c75"
+      },
+      "views": 10,
+      "wave_stage_interval": {
+        "column_slots": 1,
+        "experimental_column_tiles": false,
+        "first_native_tick": 0,
+        "last_native_tick": 150,
+        "mean_ms_per_wave_tick": {
+          "apply_ns": 15.597488279999999,
+          "column_ns": 51.04594513333333,
+          "flux_ns": 31.262337199999997,
+          "launch_ns": 0.04073762,
+          "merge_ns": 0.08828848,
+          "prepare_ns": 0.5007075733333333
+        },
+        "scope": "Difference of existing cumulative wall-clock stage counters; includes dispatch/wait, not exclusive CPU time or GPU completion.",
+        "storage_bytes": 144496040,
+        "wave_ticks": 150
+      }
+    },
+    {
+      "arm": "9-capacity",
+      "checks": 555,
+      "distinct_view_hashes": 10,
+      "failures": [],
+      "final_counts": {
+        "actors": 9,
+        "bodies": 45,
+        "joints": 72
+      },
+      "final_memory": {
+        "godot_static_bytes": 313467639
+      },
+      "first_x": 168.000549316406,
+      "furthest_x": 226.835205078125,
+      "image_files": [
+        {
+          "bytes": 897786,
+          "path": "/tmp/pixelboats-cp08-population-9-capacity/principal-view-00.png",
+          "sha256": "419053ed5a6018c47de71db2d298d7cce5f3db2b237e35ccdc69bf60d3ba1fcd"
+        },
+        {
+          "bytes": 882236,
+          "path": "/tmp/pixelboats-cp08-population-9-capacity/principal-view-01.png",
+          "sha256": "50b4af9270a0c94752c57685dda34095462fcff0bc2dcfcc38ace70610432d98"
+        },
+        {
+          "bytes": 883365,
+          "path": "/tmp/pixelboats-cp08-population-9-capacity/principal-view-02.png",
+          "sha256": "c15f82dd892a2adac460708d5fddf23dd84ce294d742e9d3f4d2508356efd364"
+        },
+        {
+          "bytes": 870301,
+          "path": "/tmp/pixelboats-cp08-population-9-capacity/principal-view-03.png",
+          "sha256": "fb3310201a38fa3d557cb33c858282296f3b16069800a6cfdd10371f2584c741"
+        },
+        {
+          "bytes": 886498,
+          "path": "/tmp/pixelboats-cp08-population-9-capacity/principal-view-04.png",
+          "sha256": "8878ca1e42450e0425d7207a3c7afd9b3d2d0507738c7595804dd179f20c30b1"
+        },
+        {
+          "bytes": 879095,
+          "path": "/tmp/pixelboats-cp08-population-9-capacity/principal-view-05.png",
+          "sha256": "cf745492f203e7c45af657d385a4f1536c053bbdfa50b7b7aad5a84475bf1d47"
+        },
+        {
+          "bytes": 882072,
+          "path": "/tmp/pixelboats-cp08-population-9-capacity/principal-view-06.png",
+          "sha256": "a2e58d2f2e6c3675660519e07ea66cc8e36bda7f0bdd6c5fbef596b78310522b"
+        },
+        {
+          "bytes": 884600,
+          "path": "/tmp/pixelboats-cp08-population-9-capacity/principal-view-07.png",
+          "sha256": "1fa85e132996db27e9109b8b9a69bc75e8c0c06e91fa9b388c7521d16a25604f"
+        },
+        {
+          "bytes": 868800,
+          "path": "/tmp/pixelboats-cp08-population-9-capacity/principal-view-08.png",
+          "sha256": "5823cb6addb6c29395cb20b82ef5a03186e271a4e11571817797bcb02cfc730e"
+        },
+        {
+          "bytes": 880386,
+          "path": "/tmp/pixelboats-cp08-population-9-capacity/principal-view-09.png",
+          "sha256": "002515534c47552adf62fbbc65bc3b696972ede192f8fb7241ed9bce21eb635d"
+        }
+      ],
+      "initial_counts": {
+        "actors": 9,
+        "bodies": 45,
+        "joints": 72
+      },
+      "initial_memory": {
+        "godot_static_bytes": 284989049
+      },
+      "measured_play_render_fps": 8.67479331362018,
+      "native_ticks": 193,
+      "natural_exit": 0,
+      "offscreen_native_ticks": 11,
+      "offscreen_physical_ticks": 12,
+      "passed": true,
+      "performance": {
+        "authored_capacity": {
+          "body_limit": 64,
+          "logical_limit": 9,
+          "proxy_limit": 90,
+          "version": 1
+        },
+        "body_motion_cells": [
+          65.1108932495117,
+          62.7745704650879,
+          62.9597854614258,
+          65.2495040893555,
+          64.5567779541016,
+          15.4622259140015,
+          15.4759559631348,
+          15.5690746307373,
+          15.653003692627,
+          15.3141460418701,
+          11.8295564651489,
+          11.8398809432983,
+          11.9300327301025,
+          12.0136060714722,
+          11.6856355667114,
+          8.12006187438965,
+          8.57322692871094,
+          10.1312217712402,
+          12.096568107605,
+          6.16028547286987,
+          11.5973243713379,
+          11.7791337966919,
+          12.2605276107788,
+          12.6799440383911,
+          10.8874835968018,
+          8.51880550384521,
+          9.01009941101074,
+          10.4660205841064,
+          12.2555284500122,
+          6.69787740707397,
+          9.70815467834473,
+          9.90758609771729,
+          12.188307762146,
+          15.1267862319946,
+          6.45771837234497,
+          9.83694648742676,
+          10.0257568359375,
+          10.9641084671021,
+          11.9752378463745,
+          8.43443489074707,
+          12.2328681945801,
+          12.3326225280762,
+          13.1996974945068,
+          14.1154642105103,
+          10.8782863616943
+        ],
+        "coupled_step_ms": {
+          "count": 179,
+          "maximum": 361.084,
+          "mean": 162.371061452514,
+          "p50": 136.894,
+          "p95": 246.337,
+          "p99": 344.528
+        },
+        "final_water_quantity": 225278475,
+        "frame_wall_ms": {
+          "count": 252,
+          "maximum": 361.084,
+          "mean": 115.335,
+          "p50": 110.362,
+          "p95": 156.977,
+          "p99": 278.59
+        },
+        "initial_water_quantity": 225278475,
+        "initial_x_spacing_cells": 256.0,
+        "native_sha256": "3f475ef1d5f5e61a9774adb9247cc066da471919aae0b96e1f4725c0eba7f04d",
+        "native_step_ms": {
+          "count": 180,
+          "maximum": 194.437363,
+          "mean": 95.0032741222222,
+          "p50": 72.168931,
+          "p95": 172.94675,
+          "p99": 184.806236
+        },
+        "pending_compact_enabled": false,
+        "pending_compaction_usec": 0,
+        "pending_compactions": 0,
+        "pending_removed_rectangles": 0,
+        "physical_steps_per_second": 6.17178970929499,
+        "population": 9,
+        "population_scope": "homogeneous complete Motor vessels; original human pilot plus passive floating assemblies",
+        "semantic_steps_per_second": 6.17178970929499,
+        "startup_and_edit_usec": 22296716,
+        "timing_scope": "observed production play; hosted renderer; no owner GPU inference",
+        "upload_ms": {
+          "count": 180,
+          "maximum": 23.919,
+          "mean": 6.5763,
+          "p50": 5.581,
+          "p95": 11.235,
+          "p99": 18.172
+        },
+        "water_solver": "wave",
+        "workers_observed": 4,
+        "workers_requested": 4,
+        "wrapper_sha256": "6c3a48e4af87afefe0173d5f9c10b97b195262d3a452dae1dff7765d8765a4eb"
+      },
+      "physical_ticks": 192,
+      "population": 9,
+      "publication_sample_range": {
+        "maximum_ack_lag": 1,
+        "maximum_bytes": 348186,
+        "maximum_rectangles": 39,
+        "minimum_rectangles": 0,
+        "rectangle_cap": 32768,
+        "samples": 6
+      },
+      "raw_log": {
+        "gzip_bytes": 9754,
+        "gzip_sha256": "3a15e7aa280fd460c5a14c062b06ccee96132772829838a59c72df236a5397a9",
+        "path": "population-9-capacity.log.gz",
+        "raw_bytes": 71203,
+        "raw_sha256": "3a2e3fac1a65241a04803a141b947b465752f2f93ed516c4949e61f83dbad11a"
+      },
+      "raw_receipt": {
+        "gzip_bytes": 10003,
+        "gzip_sha256": "fc6842ec29b8cc5c92f714e8e05f06af2b8a3f256d986304a65a6e2e04d38864",
+        "path": "population-9-capacity.json.gz",
+        "raw_bytes": 89416,
+        "raw_sha256": "8d7ef125aacf8a94699ebfae837c73918a505eace50a2e25bed5485f49013be6"
+      },
+      "views": 10,
+      "wave_stage_interval": {
+        "column_slots": 1,
+        "experimental_column_tiles": false,
+        "first_native_tick": 0,
+        "last_native_tick": 150,
+        "mean_ms_per_wave_tick": {
+          "apply_ns": 16.302073046666667,
+          "column_ns": 53.20002542,
+          "flux_ns": 30.144727253333333,
+          "launch_ns": 0.07041666,
+          "merge_ns": 0.12208073333333334,
+          "prepare_ns": 0.5881388133333334
+        },
+        "scope": "Difference of existing cumulative wall-clock stage counters; includes dispatch/wait, not exclusive CPU time or GPU completion.",
+        "storage_bytes": 144496040,
+        "wave_ticks": 150
+      }
+    }
+  ],
+  "runtime": {
+    "environment": "Team coordinated quiet execution on a shared Linux host; no owner GPU inference",
+    "godot": "4.7.stable.official.5b4e0cb0f",
+    "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "rapier": "0.35.2",
+    "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+    "renderer": "Godot Compatibility/OpenGL3, Mesa25.0.7 llvmpipeLLVM19.1.7, private authenticatedXvfb1920x1080",
+    "window_utc": "2026-12-06T09:46:00Z/2026-12-06T09:52:00Z"
+  },
+  "schema": "pixelboats-maritime-004-population-graphical-v1",
+  "scope": {
+    "duration": "180 physical play steps, followed by10 paused native/material-matched graphical views and12 offscreen physical steps",
+    "extent": [
+      8192,
+      1024
+    ],
+    "presentation": "Default full publication; adaptive and budget-pressure pending compaction disabled;32768rectangle cap retained",
+    "roster": "One human-controlled Motor vessel plus passive complete Motor assemblies,256cell initial spacing; actual5-body8-joint rosters",
+    "simulation": "Whole original Long Coast, Wave evolution and all offscreen bodies remain active",
+    "waves": "Identical original Wave profile; diagnostic column-probe flag enabled in every arm before host initialization"
+  },
+  "wrappers": [
+    {
+      "path": "wrapper-v1.gd",
+      "sha256": "a7dc0fc11c0b55916781c68f293d17b4083879ea33f95b0c3c62057826255d01"
+    },
+    {
+      "path": "wrapper-v2.gd",
+      "sha256": "6c3a48e4af87afefe0173d5f9c10b97b195262d3a452dae1dff7765d8765a4eb"
+    },
+    {
+      "path": "launch-private-display.py",
+      "sha256": "b1e8692d6630b51d8ef20ebf2c89365ee7ed15a15c60e9c9ad93341f404282e6"
+    }
+  ]
+}

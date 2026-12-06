@@ -185,8 +185,8 @@ Survey then passed all 6,506 checks on cumulative native source `56bc3a1a2`:
 pitch 0.1204 radians, controlled ascent and emergency recovery with empty tanks.
 The tank settings, throttle, durations and acceptance thresholds are unchanged.
 
-The same unchanged trial also completes for the Tug with every physical bound
-passing: 317.28 cells in 20 powered seconds, minimum immersion 0.9158, world Y
+The earlier envelope-only trial also completed for the Tug with every physical
+bound passing: 317.28 cells in 20 powered seconds, minimum immersion 0.9158, world Y
 153.66–157.28, maximum pitch 0.4012 radians, then controlled ascent and emergency
 surfacing with empty tanks. It uses 3.5778 solid ballast mass at trim -0.5332,
 the actual geometry-derived Trench loading. The combined two-vessel run has
@@ -218,7 +218,12 @@ raw results retain that actual loading. Lab Apply now sends changed controls
 while preserving untouched exact runtime values, including geometry-derived
 ballast, trim, shaft rating and live tank demands; the first explicit marine
 enable still sends its complete version-2 configuration. The authored witness
-checks exact loading before and after both F9 depth edits.
+checks exact loading before and after both F9 depth edits. Its corrected run
+passes 5,734 checks with unchanged ballast 3.5778003, trim -0.5331677 and shaft
+rating 19,200. It travels 174.25 cells with minimum powered immersion 0.9827,
+holds the ascent target 317 at mean Y 317.41, and recovers with zero tank Water.
+Both native and physical phase clocks retain exactly 1,800/1,200/1,800/900 ticks;
+all seven body identities and 41,633,340 Water quanta remain exact.
 
 ## Contracts
 
