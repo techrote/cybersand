@@ -15,6 +15,7 @@ BASE_SOURCE = "867b31fcb3bee9a7b092e74641e30053fe1bb27a"
 MISSION = "MEGAFLORA-PERFORMANCE-001"
 CONVERGENCE_MISSION = "MATERIAL-RENAISSANCE-CONVERGENCE-002"
 PERFORMANCE_CLOSURE_MISSION = "MATERIAL-RENAISSANCE-PERFORMANCE-CLOSURE-004"
+LIVING_LANDSCAPES_MISSION = "MEGAFLORA-LIVING-LANDSCAPES-PERFORMANCE-006"
 # Literal rule fragments introduced by the 004 computational boundary. Their
 # admission remains exclusive to that mission; historical scopes stay frozen.
 ORDINARY_DISPATCH_PATHS = frozenset((
@@ -53,8 +54,11 @@ MISSION_PATHS = {
     # independent final-source execution are still mandatory for every byte.
     PERFORMANCE_CLOSURE_MISSION: frozenset(("native/src/world.cpp", "native/include/cybersand/world.hpp",
                                          "native/include/cybersand/megaflora_work_census.hpp")) | ORDINARY_DISPATCH_PATHS,
+    # Exact original #945 tuple-reuse/publication-elision inputs only.
+    LIVING_LANDSCAPES_MISSION: frozenset(("native/src/world.cpp", "native/src/world_megaflora.inc")),
 }
-MISSION_ORDER = {MISSION: 0, CONVERGENCE_MISSION: 1, PERFORMANCE_CLOSURE_MISSION: 2}
+MISSION_ORDER = {MISSION: 0, CONVERGENCE_MISSION: 1, PERFORMANCE_CLOSURE_MISSION: 2,
+                 LIVING_LANDSCAPES_MISSION: 3}
 ABSENT = "0" * 64
 FIELDS = frozenset(("path", "source_commit", "from_lf_sha256", "to_lf_sha256", "record", "mission"))
 
@@ -117,6 +121,8 @@ TRANSITIONS: tuple[dict, ...] = (
     {'path': 'native/src/world_pair_reaction.inc', 'source_commit': 'abdc119f935d2a0f36bbd5cb9b28710cada12366', 'from_lf_sha256': '0000000000000000000000000000000000000000000000000000000000000000', 'to_lf_sha256': '0aef8af2eb4ae09c1aea80fb2c0ac2102f3cca5ab2a887c1aa6ba9604128c9d5', 'record': 'docs/audits/material-renaissance-performance-closure-004/exact-source-admission.md', 'mission': 'MATERIAL-RENAISSANCE-PERFORMANCE-CLOSURE-004'},
     {'path': 'native/src/world_rule_prelude.inc', 'source_commit': 'abdc119f935d2a0f36bbd5cb9b28710cada12366', 'from_lf_sha256': '0000000000000000000000000000000000000000000000000000000000000000', 'to_lf_sha256': 'd3ddfa25d15377239c8ac8bfc7ab90f668a4728badfa9704ee110a3e1b588478', 'record': 'docs/audits/material-renaissance-performance-closure-004/exact-source-admission.md', 'mission': 'MATERIAL-RENAISSANCE-PERFORMANCE-CLOSURE-004'},
     {'path': 'native/src/world_water_rule.inc', 'source_commit': 'abdc119f935d2a0f36bbd5cb9b28710cada12366', 'from_lf_sha256': '0000000000000000000000000000000000000000000000000000000000000000', 'to_lf_sha256': 'e47cd4e9c6afd995909f9cc3490e63020984ab6ba766defc98f930787fa2cd70', 'record': 'docs/audits/material-renaissance-performance-closure-004/exact-source-admission.md', 'mission': 'MATERIAL-RENAISSANCE-PERFORMANCE-CLOSURE-004'},
+    {'path': 'native/src/world.cpp', 'source_commit': 'a1aa5f6902ca32bbad5215862ee0f1a7a9681449', 'from_lf_sha256': '360505adfb17e2c665076008872df7770befae647fddf9c382ae070206a3cb8a', 'to_lf_sha256': 'c3db5f26d2b31a36a2da1993d33b415f94bd061e998616d98118f4a62608a49e', 'record': 'docs/audits/2026-12-06-megaflora-006-tuple-reuse-source-transition.md', 'mission': 'MEGAFLORA-LIVING-LANDSCAPES-PERFORMANCE-006'},
+    {'path': 'native/src/world_megaflora.inc', 'source_commit': 'a1aa5f6902ca32bbad5215862ee0f1a7a9681449', 'from_lf_sha256': 'e101034d3416dd35bd504633cd3e0ea807cfae5a3377120d5dc6b2ce96933f12', 'to_lf_sha256': '925d55b62c488091fb0828e03da6e770b7e3758b813525e8116e065c06b9a5de', 'record': 'docs/audits/2026-12-06-megaflora-006-tuple-reuse-source-transition.md', 'mission': 'MEGAFLORA-LIVING-LANDSCAPES-PERFORMANCE-006'},
 )
 
 
