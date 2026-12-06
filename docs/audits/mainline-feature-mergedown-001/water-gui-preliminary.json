@@ -1,6 +1,6 @@
 {
   "schema": "mainline-feature-water-graphical-preliminary-v1",
-  "scope": "Actual X11 Compatibility GUI with source-matched cumulative native DLL counterpart; no final Windows, pinned compiler, physical owner or performance acceptance. Natural process exit codes independently observed after each run.",
+  "scope": "Actual X11 Compatibility GUI with source-matched cumulative Linux native library; no final Windows, pinned compiler, physical owner or performance acceptance. Natural process exit codes independently observed after each run.",
   "executions": [
     {
       "run": "gui-burst-dev1",

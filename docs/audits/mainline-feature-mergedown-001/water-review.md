@@ -117,6 +117,16 @@ routing errors (PopupMenu initially has no keyboard focus); both
 No assertion or physical predicate was weakened to resolve them.
 The witness now navigates the observed focus through ordinary Down/Enter events.
 
+The retained graphical Wave regression then passed **716 assertions and all 17
+required captures**, with natural exit 0 at correction commit
+`ae92d7c2120dca424e9f7370aef11acbb5cdd8ff`. It loaded every one of the fifteen
+Water starts through the confirmed UI path, applied native tuning, ran actual
+native progression, switched to PressureFlow and checked the ordinary controls
+at 1024 × 768 and 1280 × 720. The selected gallery structural test also exited 0
+with no errors. See [the retained regression receipt](water-retained-regressions.json)
+and [raw graphical output](water-retained-wave-render.txt). The gallery's
+headless result is only structural validation; it is not graphical evidence.
+
 Run each mode in a fresh user-data directory and actual display:
 
 ```sh
@@ -191,7 +201,8 @@ python tools/mainline_feature_mergedown/run_water_material_causes.py \
 ```
 
 The diagnostic includes the retained benchmark helpers by renaming its unused
-`main`; GCC reports the resulting helper's pre-existing implicit-return warning.
+`main`; GCC reports an implicit-return warning in that renamed helper (the
+original executable's `main` legally permits the implicit return).
 The diagnostic's own entry point has explicit success/failure returns. No
 production warning suppression, physics change or quantity tolerance is added.
 
