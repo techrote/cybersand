@@ -60,6 +60,7 @@ func native_tick() -> int:
 		"foundation_material_consumption_usec": host._foundation_material_usec,
 		"foundation_shader_parameter_usec": host._foundation_shader_usec,
 		"foundation_timing_enabled": host._foundation_timing,
+		"foundation_physics_hold_counts": host._foundation_hold_counts.duplicate(),
 		"ambient_proof_enabled": host._check_ambient_sources,
 		"ambient_sources_absent": host._ambient_sources_absent,
 		"ambient_bounds_valid": host._ambient_bounds_valid,
