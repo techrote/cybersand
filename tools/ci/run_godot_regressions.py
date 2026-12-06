@@ -27,6 +27,7 @@ import godot_scheduling as scheduling
 import run_art_local_close
 import _architecture_campaign_context as architecture_context
 import workbench_restart_context as restart_context
+import mainline_feature_context
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_UNKNOWN_WEIGHT_SECONDS = scheduling.UNKNOWN_SECONDS
@@ -35,7 +36,9 @@ DEFAULT_UNKNOWN_WEIGHT_SECONDS = scheduling.UNKNOWN_SECONDS
 INPUT_SCOPES = ("tools/material_catalogue", "materials/catalogue", "tools/ci/run_art_local_close.py",
                 "tools/ci/_architecture_campaign_context.py", "tools/pubpres_mainline/common.py",
                 "tools/ci/workbench_restart_context.py", "tools/wb_ergonomics/qualification_maintenance.py",
-                "tools/wb_ergonomics/common.py", "tools/ci/windows_process_reader.py")
+                "tools/wb_ergonomics/common.py", "tools/ci/windows_process_reader.py",
+                "tools/ci/mainline_feature_context.py", "tools/mainline_feature",
+                "tools/ci/strata_generated_imports.py")
 
 
 def tested_inputs(root: Path, *, timeout: float | None = None) -> dict[str, str]:
@@ -263,7 +266,8 @@ PERSISTENT_PROFILE_CASES = frozenset({
 
 
 def _case_requires_display(name: str) -> bool:
-    return name.endswith("_render") or name in architecture_context.GRAPHICAL_CASES
+    return (name.endswith("_render") or name in architecture_context.GRAPHICAL_CASES
+            or name in mainline_feature_context.SCRIPTS.values())
 
 
 def discover_cases(root: Path = ROOT) -> list[Case]:
@@ -281,6 +285,7 @@ def discover_cases(root: Path = ROOT) -> list[Case]:
         )
         for p in sorted((root / "godot/tests").glob("test_*.gd"))
     ]
+    cases = mainline_feature_context.expand_cases(cases)
     cases += [
         Case(
             name,
@@ -825,6 +830,11 @@ def context_case_kwargs(case: Case, contexts: dict, results: list[dict]) -> dict
     if restart_context.registered(case.name):
         kwargs["restart_writer"] = next((row for row in results
             if row.get("name") == restart_context.writer_name(case.name) and row.get("role") == "case"), None)
+    if mainline_feature_context.registered(case.name):
+        kwargs["observe_process_tree"] = True
+        dependencies = mainline_feature_context.DEPENDENCIES.get(case.name, ())
+        kwargs["mainline_writer"] = next((row for row in results
+            if row.get("name") in dependencies and row.get("role") == "case"), None)
     return kwargs
 
 
@@ -832,6 +842,7 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
              env: dict[str, str] | None = None,
              failed_context_producers: tuple[str, ...] = (),
              restart_writer: dict | None = None,
+             mainline_writer: dict | None = None,
              observe_process_tree: bool = False) -> tuple[dict, bool]:
     log_path = output_dir / (case.name + ".log")
     snapshot_path = output_dir / (case.name + ".timeout-diagnostics.txt")
@@ -903,6 +914,10 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
     process_env["CYBERSAND_TEST_ARTIFACT_DIR"] = str(
         (output_dir / (case.name + "-artifacts")).resolve()
     )
+    mainline_before = None
+    if mainline_feature_context.registered(case.name):
+        observe_process_tree = True
+        mainline_before = mainline_feature_context.begin(case.name, process_env, output_dir, ROOT)
     if case.name in {"test_megaflora_app", "test_megaflora002_app",
                      "test_megaflora_performance_app", "test_material_convergence_legacy_app"}:
         # Their source/native pins have already been admitted by the external
@@ -1109,6 +1124,15 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
             status = record["status"] = "failed"
             record["restart_error"] = f"{type(error).__name__}: {error}"
             print(record["restart_error"], flush=True)
+    if not failed and mainline_before is not None:
+        try:
+            record["mainline_feature"] = mainline_feature_context.capture(
+                case.name, record, output_dir, ROOT, mainline_before, mainline_writer)
+        except (OSError, RuntimeError, ValueError, KeyError, TypeError) as error:
+            failed = True
+            status = record["status"] = "failed"
+            record["mainline_feature_error"] = f"{type(error).__name__}: {error}"
+            print(record["mainline_feature_error"], flush=True)
     contract = case_readback_contract(case)
     if not failed and contract is not None:
         # The engine footer is necessary but insufficient for this adversarial
@@ -1251,6 +1275,7 @@ def execute(args, timing: dict, budget: scheduling.ExecutionBudget) -> int:
 
     results = timing["results"]
     contexts = architecture_context.prepare_contexts(assigned, args.output)
+    mainline_feature_context.bind_suite_identity(contexts, identity)
     timing["identity"] = identity
     write_json(args.output / "timings.json", timing)
 

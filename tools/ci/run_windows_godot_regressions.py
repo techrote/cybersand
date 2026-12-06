@@ -41,6 +41,7 @@ INPUT_SCOPES = (
     "tools/ci/workbench_restart_context.py", "tools/wb_ergonomics/qualification_maintenance.py",
     "tools/wb_ergonomics/common.py",
     "tools/ci/windows_process_reader.py",
+    "tools/ci/mainline_feature_context.py", "tools/mainline_feature", "tools/ci/strata_generated_imports.py",
     "tools/ci/native_candidate_identity.py", "tools/ci/materialize_lfs.py", "tools/ci/lfs_runtime_artifact.py",
     "tools/ci/godot_process_monitor.py", "tools/ci/physical_progress_watchdog.py",
     "tools/ci/execution_policy.py", "tools/ci/execution_telemetry.py",
@@ -270,6 +271,7 @@ def execute_cases(godot: str, output: Path, report: dict, cases: list[runner.Cas
     assigned = plan_cases(report, cases, shard_count=shard_count, shard_index=shard_index)
     report["execution_budget"] = budget.metadata()
     contexts = runner.architecture_context.prepare_contexts(assigned, output)
+    runner.mainline_feature_context.bind_suite_identity(contexts, report)
 
     def run(case: runner.Case, role: str) -> bool:
         record, failed = runner.run_case(godot, case, output, role,

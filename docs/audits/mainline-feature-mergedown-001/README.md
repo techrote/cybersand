@@ -159,6 +159,18 @@ It has no Draft-skip path. It is an additional combined-source campaign, not a
 replacement for all original native, application, Strata17-install/reopen,
 Water sustained, palette, history, performance and portability populations.
 
+The [broad regression routing correction](broad-regression-routing.md) registers
+the same complete ten-process protocol in the existing Linux/Windows discovered
+suite. It preserves every other fixture, pairs fresh-process persistence correctly
+and binds each child to the suite's authenticated source/runtime identities.
+The [retained runtime hash correction](retained-runtime-hash-correction.md) fixes
+four stale donor-workflow expectations to match the explicitly selected foundation;
+it changes no runtime pointer, population or dependency selection.
+
+The [complete retained Water application record](water-retained-application-qualification.md)
+preserves all 121 scene/profile observations on published `cf85f9e0`, including
+individual river quantity decreases and the separate corrected-notice execution.
+
 The parent's independent process receipts and subsequent CI run/artifact IDs
 must be added to this ledger as observed. A source modification requires its
 appropriate affected-scope renewal; unrelated revisions cannot be summed into

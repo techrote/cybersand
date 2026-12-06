@@ -54,6 +54,9 @@ jobs:
           set -euo pipefail
           python -m unittest discover -s tools/portfolio -p 'test_*.py' -v
           python -m unittest discover -s tools/mainline_feature -p 'test_*.py' -v
+          python tools/ci/test_mainline_feature_context.py
+          python tools/ci/test_godot_regression_sharding.py
+          python tools/ci/test_windows_godot_regressions.py
           python tools/ci/check_docs.py
           python tools/ci/check_ci_provider_policy.py
           python tools/ci/check_ci_scheduling_policy.py --output build/mainline/source/scheduling.json > build/mainline/source/scheduling.log

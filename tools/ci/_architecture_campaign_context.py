@@ -5,6 +5,7 @@ This does not add cases, reducers, fallback inputs or a general dependency syste
 """
 
 from pathlib import Path
+import mainline_feature_context
 
 
 COMPONENTS = (
@@ -98,7 +99,7 @@ FULL_IMAGE_HISTORY_SLOTS = {
 PUBPRES_STOCK_GRAPHICAL_CASES = WORKBENCH_WATER_GRAPHICAL_CASES | frozenset(FULL_IMAGE_HISTORY_SLOTS) | {
     "test_workbench_presentation_submission", "test_material_staging_reachability",
 }
-GRAPHICAL_CASES = PUBPRES_STOCK_GRAPHICAL_CASES | frozenset({
+GRAPHICAL_CASES = PUBPRES_STOCK_GRAPHICAL_CASES | mainline_feature_context.GRAPHICAL_CASES | frozenset({
     "test_architecture_stage_render", "test_native_module_catalogue_render",
     "test_architecture_flagships_render", "test_architecture_gameplay",
     "test_architecture_gameplay_reopen", "test_architecture_collaborative_ui",
@@ -127,6 +128,7 @@ def scheduling_units(cases):
             raise RuntimeError("Incomplete Architecture context component; missing=" + str(sorted(set(names) - present)))
         for name in names:
             registered[name] = names
+    registered.update(mainline_feature_context.group_members(cases))
     units = []
     seen = set()
     for case in cases:
@@ -143,13 +145,13 @@ def prepare_contexts(cases, output: Path) -> dict[str, dict[str, str]]:
     scheduling_units(cases)  # Refuse a missing producer before creating context.
     selected = {case.name for case in cases}
     active = [(component, names, paths) for component, names, paths in COMPONENTS if selected.intersection(names)]
+    contexts = mainline_feature_context.prepare_contexts(cases, output)
     if not active:
-        return {}
+        return contexts
     root = output.resolve() / "architecture-context"
     # A reused shard directory must never let a failed producer consume an old
     # successful run's manifests or authored starts.
     root.mkdir(exist_ok=False)
-    contexts = {}
     for component, names, paths in active:
         profile = root / "userdata" / component
         overrides = {name: str(root / relative) for name, relative in paths.items()}
@@ -176,4 +178,5 @@ def prepare_contexts(cases, output: Path) -> dict[str, dict[str, str]]:
 
 def failed_dependencies(name: str, results: list[dict]) -> list[str]:
     statuses = {row["name"]: row.get("status") for row in results if row.get("role") == "case"}
-    return [producer for producer in DEPENDENCIES.get(name, ()) if statuses.get(producer) != "passed"]
+    return ([producer for producer in DEPENDENCIES.get(name, ()) if statuses.get(producer) != "passed"]
+            + mainline_feature_context.failed_dependencies(name, results))

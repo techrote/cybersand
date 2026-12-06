@@ -161,6 +161,7 @@ jobs:
           python3 tools/ci/test_execution_telemetry.py
           python3 tools/ci/test_job_performance.py
           python3 tools/ci/test_godot_job_plan.py
+          python3 tools/ci/test_mainline_feature_context.py
           python3 tools/ci/test_godot_attempt_custody.py
           python3 tools/ci/test_download_godot_custody.py
           python3 tools/ci/test_godot_scheduling.py
