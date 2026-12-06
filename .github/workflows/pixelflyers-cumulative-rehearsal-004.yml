@@ -1,0 +1,53 @@
+name: PixelFlyers 004 cumulative adoption dry-run
+on:
+  push:
+    branches: [preflight/pixelflyers-closure-004-cumulative]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rehearsal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      FOUNDATION: '314b2a2e54d49d75c189fbb5701ff5dabdc65fc8'
+      DONOR: '9d65055d4f515b40e05c8f0c385404a5360da72d'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - name: Exact-source read-only merge-tree rehearsal (no ref or index changes)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/pixelflyers-adoption
+          out=build/pixelflyers-adoption
+          { date -u; df -h . /dev/shm; df -i .; free -m; nproc; git --version; } > "$out/resources.txt"
+          git cat-file -e "$FOUNDATION^{commit}"
+          git cat-file -e "$DONOR^{commit}"
+          base="$(git merge-base "$FOUNDATION" "$DONOR")"
+          printf 'foundation=%s\ndonor=%s\nmerge_base=%s\n' "$FOUNDATION" "$DONOR" "$base" | tee "$out/identities.txt"
+          git diff --name-only "$base" "$FOUNDATION" | LC_ALL=C sort -u > "$out/foundation-files.txt"
+          git diff --name-only "$base" "$DONOR" | LC_ALL=C sort -u > "$out/donor-files.txt"
+          comm -12 "$out/foundation-files.txt" "$out/donor-files.txt" > "$out/shared-files.txt"
+          set +e
+          git merge-tree --write-tree --messages "$FOUNDATION" "$DONOR" > "$out/merge-tree.txt" 2> "$out/merge-tree.stderr.txt"
+          status=$?
+          set -e
+          printf '%s\n' "$status" > "$out/merge-tree.exit-code.txt"
+          echo "Shared paths: $(wc -l < "$out/shared-files.txt")"
+          grep '^CONFLICT' "$out/merge-tree.txt" || true
+          echo "Dry-run merge-tree status: $status (no production refs modified)"
+          git diff --exit-code
+          git diff --cached --exit-code
+          exit "$status"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: pixelflyers-004-adoption-rehearsal
+          path: build/pixelflyers-adoption/
+          if-no-files-found: error
+          retention-days: 90
