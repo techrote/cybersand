@@ -1,0 +1,179 @@
+#!/usr/bin/env python3
+"""Source-bound draft ordinary Workbench evaluator, plus native comparison.
+The original admission failures travel in the manifest. No admission claim
+is inferred from construction or successful extraction."""
+import argparse
+import hashlib
+import json
+from pathlib import Path, PurePosixPath
+import re
+import shutil
+import subprocess
+import tarfile
+import tempfile
+import zipfile
+
+NATIVE = "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll"
+RAPIER = "godot/addons/godot_rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll"
+MANIFEST = "candidate-manifest.json"
+ENGINE = "Godot_v4.7-stable_win64"
+MISSION = "MEGAFLORA-LIVING-LANDSCAPES-ADMISSION-CLOSURE-007"
+
+def need(test, why):
+    if not test:
+        raise ValueError(why)
+
+def digest(p):
+    with p.open("rb") as f:
+        return hashlib.file_digest(f, "sha256").hexdigest()
+
+def read(p):
+    return json.loads(p.read_text(encoding="utf-8-sig"))
+
+def write(p, value):
+    p.write_text(json.dumps(value, indent=2, sort_keys=True)+"\n", encoding="utf-8")
+
+def safe(name):
+    p = PurePosixPath(name)
+    need(str(p) == name and p.parts and not p.is_absolute()
+         and all(x not in (".", "..") and not x.endswith((".", " "))
+                 and not re.match(r"(?i)^(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(\.|$)", x) for x in p.parts)
+         and not re.search(r'[\\:\x00-\x1f\x7f<>"|?*]', name), "unsafe member: "+name)
+
+def inventory(root):
+    result = {}
+    for p in sorted(root.rglob("*")):
+        need(not p.is_symlink(), "link in package")
+        if p.is_file() and p != root / MANIFEST:
+            name = p.relative_to(root).as_posix()
+            safe(name)
+            result[name] = digest(p)
+    need(len({n.casefold() for n in result}) == len(result), "case-colliding members")
+    return result
+
+def verify(root, source):
+    m = read(root / MANIFEST)
+    need(m["source_commit"] == source and m["mission"] == MISSION and m["disposition"] == "Draft/HOLD", "source/disposition mismatch")
+    need(m["files_sha256"] == inventory(root), "package inventory mismatch")
+    need(digest(root / NATIVE) == m["native_sha256"], "native digest mismatch")
+    need(m["physical_owner_acceptance"] is False and m["runtime_publication_eligible"] is False, "inadmissible promotion")
+    return m
+
+def git(root, *args):
+    return subprocess.check_output(["git", "-C", str(root), *args])
+
+def copy_lfs(src, p, out, source):
+    pointer = git(src, "show", source+":"+p).decode("ascii")
+    oid = re.search(r"(?m)^oid sha256:([0-9a-f]{64})$", pointer)
+    size = re.search(r"(?m)^size (\d+)$", pointer)
+    need(oid and size and digest(src/p) == oid[1] and (src/p).stat().st_size == int(size[1]), "LFS materialization mismatch: "+p)
+    target = out/p
+    target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(src/p, target)
+
+def build(a):
+    src, out, candidate, science = map(Path, (a.checkout, a.output, a.candidate, a.science))
+    src, out, candidate, science = (p.resolve() for p in (src,out,candidate,science))
+    need(git(src,"rev-parse","HEAD").decode().strip()==a.source,"frozen source mismatch")
+    subprocess.run(["python", "tools/material_renaissance_002/qualification.py", "verify", "--candidate", str(candidate), "--platform", "windows"],cwd=src,check=True)
+    c = read(candidate/"material-audition-candidate.json")
+    need(c["source_commit"]==a.source and c["source_tree"]==git(src,"rev-parse","HEAD^{tree}").decode().strip(), "candidate provenance differs")
+    need(digest(candidate/Path(NATIVE).name)==c["native_sha256"],"candidate DLL differs")
+    r = read(science/"report.json")
+    need(r["candidate"]==a.source and r["apparatus_ref"]==a.source and r["status"]=="failed-original-failure-retained", "unexpected recovered science build")
+    old = read(science/"original-portable/manifest.json")
+    need(old["source_inputs"]["candidate"]["commit"]==a.source and old["source_inputs"]["control"]["commit"]==r["control"],"comparison identity differs")
+    out.mkdir(parents=True, exist_ok=False)
+    with tempfile.TemporaryDirectory() as tmp:
+        tar = Path(tmp)/"source.tar"
+        with tar.open("wb") as f:
+            subprocess.run(["git","-C",str(src),"archive","--format=tar",a.source,"godot","materials","examples/worldgen","THIRD_PARTY_NOTICES.md","LICENSE_STATUS.md","third_party","native/include","native/src","native/bench/megaflora_scale.cpp","native/bench/megaflora_recovery_admission_007.cpp","docs/operations/megaflora/living-landscapes-admission-007"],stdout=f,check=True)
+        with tarfile.open(tar) as z:
+            for member in z:
+                if member.isdir():
+                    continue
+                name=member.name
+                safe(name)
+                need(member.isfile(),"nonregular tracked source")
+                if "/bin/" in name or name in ("godot/tools/gentek_reciprocal","godot/tools/gentek_reciprocal.exe"):
+                    continue
+                target=out/name
+                if name=="godot/addons/cybersand_native/runtime-provenance.json":
+                    target=target.with_name("retained-runtime-provenance.reference.json")
+                target.parent.mkdir(parents=True,exist_ok=True)
+                with z.extractfile(member) as f, target.open("xb") as o:
+                    shutil.copyfileobj(f,o)
+    (out/NATIVE).parent.mkdir(parents=True,exist_ok=True)
+    shutil.copyfile(candidate/Path(NATIVE).name,out/NATIVE)
+    copy_lfs(src,RAPIER,out,a.source)
+    copy_lfs(src,"godot/tools/gentek_reciprocal.exe",out,a.source)
+    shutil.copytree(candidate,out/"qualification/candidate")
+    n=out/"native-comparison"
+    n.mkdir()
+    shutil.copytree(science/"original-portable",n/"historical")
+    for role in ("control","candidate"):
+        row=old["binaries"][role]
+        need(digest(n/"historical"/row["file"])==row["sha256"]==old["builds"][role]["binary_sha256"],"historical binary differs")
+        b=science/"build"/role/"recovery-admission-007.exe"
+        need(digest(b)==r["builds"][role]["binary_sha256"],"scientific executable differs")
+        shutil.copyfile(b,n/(role+"-recovery.exe"))
+    for name in ("report.json","execution-inputs.json","original-bundle-manifest.json"):
+        shutil.copyfile(science/name,n/name)
+    write(n/"source-labels.json",{"control":r["control"],"candidate":a.source})
+    for name in (ENGINE+".exe",ENGINE+"_console.exe"):
+        shutil.copyfile(Path(a.engine)/name,out/name)
+    for name in ("LICENSE.txt","COPYRIGHT.txt"):
+        shutil.copyfile(Path(a.notices)/name,out/("Godot-"+name))
+    for p in Path(a.vc).iterdir():
+        need(p.is_file(),"unexpected runtime member")
+        shutil.copyfile(p,out/p.name)
+    write(out/"source-built-candidate-provenance.json",{"source_commit":a.source,"source_tree":c["source_tree"],"sha256":c["native_sha256"],"original_material_candidate":"qualification/candidate/material-audition-candidate.json","original_material_candidate_sha256":digest(candidate/"material-audition-candidate.json")})
+    shutil.copyfile(Path(__file__).with_name("megaflora_007_owner.ps1"),out/"owner.ps1")
+    for name,mode in (("Open Workbench","Open"),("Verify Package","Verify"),("Run Scientific Recovery","Science"),("Compare Native","Compare")):
+        (out/(name+".cmd")).write_bytes(('@echo off\r\nsetlocal\r\ncd /d "%~dp0"\r\npowershell.exe -NoLogo -NoProfile -File "%~dp0owner.ps1" -Mode '+mode+' -ExpectedSource '+a.source+'\r\nset "result=%errorlevel%"\r\npause\r\nexit /b %result%\r\n').encode("ascii"))
+    (out/"READ-ME.md").write_text("# CyberSand Living Landscapes 007 — Draft/HOLD\n\nExtract the entire ZIP. Run Verify Package.cmd, then Open Workbench.cmd. All authored gallery sources are retained (23 original + eight additions); graphical qualification remains pending. Private copies and a persistent sibling profile hold edits/saves; the delivered payload stays unchanged. Authored-start reopening is not exact live-state continuation.\n\nRun Scientific Recovery.cmd for both prospective protocols, one and four workers, control and candidate. Compare Native.cmd runs the unchanged historical scale executable on a non-refusal benchmark. Results are raw observations, not automatic admission passes. The original tick-8192 global-rest failure remains FAIL. The previous Windows graphical deadline failed; the previous Windows scientific attempt failed recipe serialization preflight. This is an evaluation package, not a production runtime. No compiler, Python or Git is needed for ordinary Workbench or bundled native experiments.\n",encoding="utf-8")
+    write(out/MANIFEST,{"mission":MISSION,"schema":1,"source_commit":a.source,"source_tree":c["source_tree"],"native_sha256":c["native_sha256"],"godot_version":"4.7-stable","disposition":"Draft/HOLD","owner_acceptance":"HOLD","physical_owner_acceptance":False,"runtime_publication_eligible":False,"historical_global_rest":"FAIL; prospectively superseded only","windows_science_attempt":"FAIL; exact CRLF recipe preflight","windows_graphical_deadline":"FAIL at prior source; current pending","execution_status":"FRESH_EXTRACTION_PENDING","authored_starts_expected":31,"files_sha256":inventory(out)})
+    verify(out,a.source)
+    archive=Path(a.archive)
+    archive.parent.mkdir(parents=True,exist_ok=True)
+    with zipfile.ZipFile(archive,"x",compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
+        for p in sorted(out.rglob("*")):
+            if p.is_file():
+                z.write(p,p.relative_to(out).as_posix())
+    identity={"archive_sha256":digest(archive),"archive_bytes":archive.stat().st_size,"source_commit":a.source,"manifest_sha256":digest(out/MANIFEST)}
+    write(archive.with_suffix(".identity.json"),identity)
+    verify(out,a.source)
+    print(json.dumps(identity))
+
+def extract(a):
+    archive, out=Path(a.archive),Path(a.output)
+    need(digest(archive)==a.sha,"archive hash mismatch")
+    with zipfile.ZipFile(archive) as z:
+        names=[i.filename for i in z.infolist()]
+        for i in z.infolist():
+            safe(i.filename)
+            need(not i.is_dir() and (i.external_attr>>16)&0o170000 != 0o120000,"nonregular ZIP member")
+        need(len(set(n.casefold() for n in names))==len(names),"duplicate archive member")
+        m=json.loads(z.read(MANIFEST))
+        need(m["source_commit"]==a.source and set(names)==set(m["files_sha256"])|{MANIFEST},"archive inventory/source mismatch")
+        out.mkdir(parents=True,exist_ok=False)
+        for name in names:
+            p=out/name
+            p.parent.mkdir(parents=True,exist_ok=True)
+            with z.open(name) as f,p.open("xb") as o: shutil.copyfileobj(f,o)
+    verify(out,a.source)
+    need(digest(archive)==a.sha,"archive changed")
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser()
+    s=p.add_subparsers(dest="mode",required=True)
+    b=s.add_parser("build")
+    for k in ("checkout","candidate","science","engine","notices","vc","output","archive","source"): b.add_argument("--"+k,required=True)
+    e=s.add_parser("extract")
+    for k in ("archive","output","source","sha"): e.add_argument("--"+k,required=True)
+    v=s.add_parser("verify")
+    for k in ("output","source"): v.add_argument("--"+k,required=True)
+    a=p.parse_args()
+    if a.mode=="build": build(a)
+    elif a.mode=="extract": extract(a)
+    else: verify(Path(a.output),a.source)
