@@ -185,7 +185,8 @@ class OptimizationCustody(unittest.TestCase):
         self.assertFalse(result["runtime_execution"])
         for mission, paths in optimization.MISSION_PATHS.items():
             if mission not in (optimization.ADMISSION_CLOSURE_MISSION,
-                               optimization.FOUNDATION_PERFORMANCE_CLOSURE_MISSION):
+                               optimization.FOUNDATION_PERFORMANCE_CLOSURE_MISSION,
+                               optimization.FOUNDATION_DEFINITIVE_ADMISSION_MISSION):
                 self.assertNotIn(self.shader, paths)
             if mission != optimization.ADMISSION_CLOSURE_MISSION:
                 self.refuse([self.entry, {**shader, "mission": mission}])
@@ -223,6 +224,89 @@ class OptimizationCustody(unittest.TestCase):
         shader = self.successor_entry(self.shader, mission=mission)
         old = self.successor_entry(self.header, mission=optimization.LIQUID_PREFLIGHT_MISSION)
         self.refuse([self.entry, shader, old])
+
+    def test_definitive_admission_authenticates_only_exact_retained_palette_without_execution_claim(self):
+        mission = optimization.FOUNDATION_DEFINITIVE_ADMISSION_MISSION
+        self.assertEqual(optimization.MISSION_PATHS[mission], frozenset((self.shader,)))
+        self.assertGreater(optimization.MISSION_ORDER[mission],
+                           optimization.MISSION_ORDER[optimization.FOUNDATION_PERFORMANCE_CLOSURE_MISSION])
+        shader = self.successor_entry(self.shader, mission=mission)
+        entries = [self.entry, shader]
+        result = self.check(entries)
+        self.assertEqual(result["source_commit"], shader["source_commit"])
+        self.assertEqual(result["mission"], mission)
+        self.assertEqual(result["disposition"], "Draft/HOLD")
+        self.assertFalse(result["runtime_execution"])
+        for field in ("from_lf_sha256", "to_lf_sha256"):
+            with self.subTest(field=field):
+                self.refuse([self.entry, {**shader, field: "0" * 64}])
+        self.refuse([self.entry, {**shader, "source_commit": shader["source_commit"][:12]}])
+        self.write(self.shader, b"later unregistered palette bytes\n")
+        with self.assertRaisesRegex(guard.CompatibilityError, "unreviewed source-byte drift"):
+            self.check(entries)
+
+    def test_definitive_admission_cannot_register_native_or_material_laws(self):
+        mission = optimization.FOUNDATION_DEFINITIVE_ADMISSION_MISSION
+        for name in (self.path, self.header, self.wave, self.storage, self.catalogue):
+            with self.subTest(name=name):
+                self.assertNotIn(name, optimization.MISSION_PATHS[mission])
+                entry = self.successor_entry(name, mission=mission)
+                with self.assertRaisesRegex(guard.CompatibilityError, "path is outside"):
+                    self.check([self.entry, entry])
+
+    def test_definitive_admission_cannot_resume_any_older_mission(self):
+        shader = self.successor_entry(self.shader,
+            mission=optimization.FOUNDATION_DEFINITIVE_ADMISSION_MISSION)
+        previous = self.successor_entry(self.shader,
+            mission=optimization.FOUNDATION_PERFORMANCE_CLOSURE_MISSION)
+        with self.assertRaisesRegex(guard.CompatibilityError, "earlier mission cannot resume"):
+            self.check([self.entry, shader, previous])
+        for mission in optimization.MISSION_ORDER:
+            if mission == optimization.FOUNDATION_DEFINITIVE_ADMISSION_MISSION:
+                continue
+            name = self.path if self.path in optimization.MISSION_PATHS[mission] else self.shader
+            # Scope checks precede ordering; choose an explicitly admitted path
+            # so this assertion proves that the old programme cannot resume.
+            old = {**previous, "path": name, "mission": mission}
+            with self.subTest(mission=mission):
+                with self.assertRaisesRegex(guard.CompatibilityError, "earlier mission cannot resume"):
+                    self.check([self.entry, shader, old])
+
+    def test_definitive_admission_requires_its_own_committed_mission_facts(self):
+        mission = optimization.FOUNDATION_DEFINITIVE_ADMISSION_MISSION
+        shader = self.successor_entry(self.shader, mission=mission)
+        for other in ("unregistered programme", optimization.FOUNDATION_PERFORMANCE_CLOSURE_MISSION):
+            with self.subTest(mission=other):
+                self.refuse([self.entry, {**shader, "mission": other}])
+        record = self.root / shader["record"]
+        self.write(shader["record"], record.read_bytes().replace(mission.encode(),
+            optimization.FOUNDATION_PERFORMANCE_CLOSURE_MISSION.encode()))
+        self.commit("mislabelled definitive admission record")
+        with self.assertRaisesRegex(guard.CompatibilityError, "record omits"):
+            self.check([self.entry, shader])
+
+    def test_definitive_admission_rejects_same_bytes_outside_retained_ancestry(self):
+        shader = self.successor_entry(self.shader,
+            mission=optimization.FOUNDATION_DEFINITIVE_ADMISSION_MISSION)
+        target = (self.root / self.shader).read_bytes()
+        reviewed = self.git("rev-parse", "HEAD")
+        self.git("checkout", "--quiet", "-b", "unrelated-palette", self.base)
+        self.write(self.shader, target)
+        unrelated = self.commit("identical palette on unrelated branch")
+        self.git("checkout", "--quiet", reviewed)
+        with self.assertRaisesRegex(guard.CompatibilityError, "outside ordered retained ancestry"):
+            self.check([self.entry, {**shader, "source_commit": unrelated}])
+
+    def test_definitive_admission_preserves_lf_normalization_without_accepting_new_bytes(self):
+        shader = self.successor_entry(self.shader,
+            mission=optimization.FOUNDATION_DEFINITIVE_ADMISSION_MISSION)
+        entries = [self.entry, shader]
+        target = (self.root / self.shader).read_bytes()
+        self.write(self.shader, target.replace(b"\n", b"\r\n"))
+        self.assertEqual(self.check(entries)["source_commit"], shader["source_commit"])
+        self.write(self.shader, target + b"\r")
+        with self.assertRaisesRegex(guard.CompatibilityError, "unreviewed source-byte drift"):
+            self.check(entries)
 
     def test_cumulative_wave_registration_cannot_erase_a_bad_historical_wave_transition(self):
         bad_legacy = self.successor_entry(self.wave, mission=optimization.MISSION)

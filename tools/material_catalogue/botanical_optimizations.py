@@ -23,6 +23,7 @@ MECHANICAL_CONVERGENCE_MISSION = "CUMULATIVE-MECHANICAL-RECONCILIATION-001"
 ADMISSION_CLOSURE_MISSION = "CUMULATIVE-PRODUCTION-ADMISSION-CLOSURE-001"
 LIQUID_PREFLIGHT_MISSION = "CUMULATIVE-LIQUID-NATIVE-RECONCILIATION-PREFLIGHT-001"
 FOUNDATION_PERFORMANCE_CLOSURE_MISSION = "CUMULATIVE-FOUNDATION-PERFORMANCE-CLOSURE-002"
+FOUNDATION_DEFINITIVE_ADMISSION_MISSION = "CUMULATIVE-FOUNDATION-DEFINITIVE-ADMISSION-003"
 # This single new path belongs exclusively to the accepted-liquid source join.
 LIQUID_PREFLIGHT_ONLY_PATHS = frozenset(("native/src/world_inertial.inc",))
 # Renderer source admission is exclusive to this later programme. It cannot
@@ -81,11 +82,13 @@ MISSION_PATHS = {
         "native/src/world_inertial.inc",
     )),
     FOUNDATION_PERFORMANCE_CLOSURE_MISSION: PALETTE_ADMISSION_PATHS,
+    FOUNDATION_DEFINITIVE_ADMISSION_MISSION: PALETTE_ADMISSION_PATHS,
 }
 MISSION_ORDER = {MISSION: 0, CONVERGENCE_MISSION: 1, PERFORMANCE_CLOSURE_MISSION: 2,
                  NATIVE_CONVERGENCE_MISSION: 3, MECHANICAL_CONVERGENCE_MISSION: 4,
                  ADMISSION_CLOSURE_MISSION: 5, LIQUID_PREFLIGHT_MISSION: 6,
-                 FOUNDATION_PERFORMANCE_CLOSURE_MISSION: 7}
+                 FOUNDATION_PERFORMANCE_CLOSURE_MISSION: 7,
+                 FOUNDATION_DEFINITIVE_ADMISSION_MISSION: 8}
 ABSENT = "0" * 64
 FIELDS = frozenset(("path", "source_commit", "from_lf_sha256", "to_lf_sha256", "record", "mission"))
 
@@ -256,6 +259,18 @@ TRANSITIONS += (
      "to_lf_sha256": "03a49d5316f232281b479da516aba544826e03e5cc2d5f8176229984e6f7500f",
      "record": "docs/audits/cumulative-foundation-performance-closure-002/palette-source-admission.md",
      "mission": FOUNDATION_PERFORMANCE_CLOSURE_MISSION},
+)
+
+
+# Source-only admission of the retained corrective palette. This separate
+# ordered mission cannot resume or expand any earlier computation scope.
+TRANSITIONS += (
+    {"path": "godot/shaders/material_palette.gdshader",
+     "source_commit": "02ce8dbbd5996c22be295660efce4f3036aa6ea0",
+     "from_lf_sha256": "03a49d5316f232281b479da516aba544826e03e5cc2d5f8176229984e6f7500f",
+     "to_lf_sha256": "67ace26cc55a8840b6d38b1325efac5798a0dba2ea68c9076921d31fd9f08ed1",
+     "record": "docs/audits/cumulative-foundation-definitive-admission-003/palette-source-admission.md",
+     "mission": FOUNDATION_DEFINITIVE_ADMISSION_MISSION},
 )
 
 

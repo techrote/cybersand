@@ -68,6 +68,11 @@ requires fresh source-bound application and provenance qualification, together
 with every applicable original numerical, graphical, portable and watchdog gate.
 No earlier failure is erased by this source-only admission. Draft/HOLD remains.
 
+A later corrective palette commit requires another connected, exact retained
+transition and its own reviewed source record. This record's `02ce8dbbd` bytes
+remain historical; an uncommitted candidate or another shader hash cannot inherit
+this admission.
+
 ## Validation route
 
 Use the unchanged shadow checker/compiler and focused compatibility suites on
@@ -89,3 +94,23 @@ The adversarial additions must preserve the original tests and reject new-missio
 native/descriptor scope, disconnected or wrong source bytes, nonancestor commits,
 wrong mission or record facts and later unregistered drift. A successful shadow
 check remains source custody, not simulation or portable acceptance.
+
+## Local source-check checkpoint, 2026-12-06
+
+The actual compatibility checker accepts all 62 connected transitions and the
+50-input optimization inventory, ending at the exact corrective palette above.
+It explicitly returns `runtime_execution: false` and `Draft/HOLD`. The unchanged
+shadow compiler, documentation, historical M11 and materialized repository
+identity checks pass. Frozen and challenge retrieval evaluations complete using
+UTF-8 output; their ranking results are not semantic acceptance.
+
+The optimization custody suite executes 41 tests: all six new adversarial tests
+and 34 prior tests pass. The remaining unchanged prior test errors before guard
+execution because this Windows session cannot create its symlink (`WinError
+1314`). No skip, elevated setting, weakened assertion or guard bypass is added;
+the intended Linux gate remains required. An optional Python-only compiler suite
+has 47 passes and one unchanged JSON-diagnostic expectation failure on local
+CPython 3.13.16; its separate C++ probe is deferred during owner graphical
+qualification. The general compatibility and original botanical-successor
+suites are still running at this committed checkpoint and receive no PASS here.
+No engine, native parity build or graphical acceptance runs for this registration.
