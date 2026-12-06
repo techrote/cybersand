@@ -3178,6 +3178,43 @@ vec4 material_colour(
 	return colour;
 }
 
+// Make side RGB conversion deterministic before the canvas output/target path.
+// A half-representable result cannot acquire another downward conversion there.
+float material_side_rgb_component(float scalar) {
+	uint bits = floatBitsToUint(scalar);
+	uint magnitude = bits & uint(0x7fffffff);
+	if (magnitude < uint(0x38800000)) {
+		// Binary16 subnormals have uniform spacing 2^-24. Keep ties even and
+		// preserve signed zero without depending on a driver's half conversion.
+		uint integer = uint(0);
+		if (magnitude >= uint(0x33000000)) {
+			uint shift = uint(126) - (magnitude >> uint(23));
+			uint significand = (magnitude & uint(0x7fffff)) | uint(0x800000);
+			integer = significand >> shift;
+			uint remainder = significand & ((uint(1) << shift) - uint(1));
+			uint halfway = uint(1) << (shift - uint(1));
+			if (remainder > halfway || (remainder == halfway && (integer & uint(1)) != uint(0))) {
+				integer += uint(1);
+			}
+		}
+		// Moving the float32 exponent is exact; a decimal scale literal could
+		// itself round below 2^-24 before a truncating target conversion.
+		uint rounded = integer == uint(0) ? uint(0)
+			: floatBitsToUint(float(integer)) - (uint(24) << uint(23));
+		bits = rounded | (bits & uint(0x80000000));
+	} else if (magnitude < uint(0x7f800000)) {
+		// A normal half keeps ten mantissa bits. Retain exact ties-even while
+		// carrying into the exponent at a binade boundary.
+		bits = (bits + uint(4095) + ((bits >> uint(13)) & uint(1))) & ~uint(8191);
+	}
+	return uintBitsToFloat(bits);
+}
+
+vec3 material_side_rgb_payload(vec3 colour) {
+	return vec3(material_side_rgb_component(colour.r),
+		material_side_rgb_component(colour.g), material_side_rgb_component(colour.b));
+}
+
 // Preserve alpha exactly across the side target. Independent half rounding of
 // straight RGB and alpha compounds when the final canvas premultiplies them.
 // Integer limbs up to 2047 are exact in RGBA16F; the second texel already has
@@ -3389,7 +3426,7 @@ void fragment() {
 	}
 	if (palette_side_write_enabled) {
 		COLOR = int(side_storage_pixel.x) % 2 == 0
-			? vec4(colour.rgb, 1.0) : vec4(material_side_alpha_payload(colour.a), 1.0);
+			? vec4(material_side_rgb_payload(colour.rgb), 1.0) : vec4(material_side_alpha_payload(colour.a), 1.0);
 	} else if (palette_cache_write_enabled) {
 		// Alpha=1 stores the raw payload through the unchanged canvas blend.
 		// Separate alpha storage preserves transparent and HDR values.
