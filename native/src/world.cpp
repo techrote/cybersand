@@ -3983,7 +3983,7 @@ bool World::update_cell(std::int64_t x, std::int64_t y, JobEffects* effects) {
     return changed;
 }
 
-void World::begin_tick(TickStats& stats) {
+bool World::begin_tick(TickStats& stats) {
 #if defined(CYBERSAND_BOTANICAL_NOOP_CACHE) && defined(CYBERSAND_BOTANICAL_NOOP_CENSUS)
     botanical_serial_cache_hits_ = botanical_serial_cache_certifications_ = 0;
     botanical_cache_invalidated_slots_ = 0;
@@ -4056,6 +4056,49 @@ void World::begin_tick(TickStats& stats) {
         if (outcome == soliding::DiscoveryOutcome::Accepted)
             reconcile_discovery_inclusion();
     }
+    // A fully certified resting world with no between-pass wake producer
+    // needs only one metadata traversal. Re-prove this at every tick, after
+    // epoch wrap, region application and deadline servicing. No persistent
+    // aggregate certificate, new invalidation path or per-cell storage.
+    // Retain the original path for pressure, Wave, ballistic water, discovery,
+    // deferred explosions, region transitions, or any uncertified chunk.
+#if !defined(CYBERSAND_NATIVE_WORK_PROFILE)
+    if (!coverage_transition && settled_discovery_ == nullptr &&
+        pressure_ == nullptr && wave_ == nullptr && !config_.ballistic_water.enabled &&
+        pending_explosions_.empty()
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+        && !botanical_serial_cache_requested_
+#endif
+    ) {
+        bool certified = true;
+        std::uint64_t dirty = 0;
+        for (const auto& [coord, chunk] : chunks_) {
+            (void)coord;
+            if (chunk->active || !chunk->resting_metadata_certified || chunk->changed_this_tick) {
+                certified = false;
+                break;
+            }
+#if defined(CYBERSAND_VERIFY_RESTING_METADATA_CERTIFICATE)
+            for (const auto& block : chunk->activity_blocks)
+                if (block.active || block.changed_this_tick || block.next_interaction_tick != 0)
+                    std::terminate();
+            if (chunk->quiet_ticks != config_.sleep_after_quiet_ticks) std::terminate();
+#endif
+            dirty += chunk->dirty;
+        }
+        if (certified) {
+            // Both calls retain their tick-boundary semantics (including the
+            // disabled ballistic diagnostic reset). Neither can wake a chunk
+            // under the guards above. Existing epochs, dirty flags and every
+            // chunk/block field already equal the original finish state.
+            apply_pending_explosions(stats);
+            advance_ballistic_water();
+            stats.dirty_chunks = dirty;
+            return true;
+        }
+    }
+#endif
+
     // Reuse the existing metadata pass, with no cell scan or region-sized
     // allocation. Coalesced/equivalent windows do not repeatedly wake blocks.
 #if defined(CYBERSAND_NATIVE_WORK_PROFILE)
@@ -4161,6 +4204,7 @@ void World::begin_tick(TickStats& stats) {
         }
     }
     stats.active_chunks_before = active_chunk_scratch_.size();
+    return false;
 }
 
 World::CoreRange World::block_core_range(ChunkCoord coord, std::size_t index) const noexcept {
@@ -4253,7 +4297,7 @@ void World::finish_tick(TickStats& stats) {
 
 TickStats World::tick_serial() {
     TickStats stats{};
-    begin_tick(stats);
+    if (begin_tick(stats)) return stats;
 #if defined(CYBERSAND_NATIVE_WORK_PROFILE)
     const auto execute_started = NativeProfileClock::now();
 #endif
@@ -4780,7 +4824,13 @@ void World::merge_job_effects(const JobEffects& effects) {
 
 TickStats World::tick_phased() {
     TickStats stats{};
-    begin_tick(stats);
+    if (begin_tick(stats)) {
+        active_core_scratch_.clear();
+        if (parallel_ == nullptr)
+            throw std::logic_error("phased scheduler scratch capacity is unavailable");
+        parallel_->phase_job_indices.clear();
+        return stats;
+    }
     {
 #if defined(CYBERSAND_NATIVE_WORK_PROFILE)
         NativePhaseTimer gather_timer(stats.native_work.gather_ns);
@@ -4791,18 +4841,6 @@ TickStats World::tick_phased() {
     if (parallel_ == nullptr || parallel_->results.size() < active_core_scratch_.size()) {
         throw std::logic_error("phased scheduler scratch capacity is unavailable");
     }
-
-    // No scheduled cores means no phase job, preparation, worker dispatch or
-    // effect to merge. Still retain the scratch-capacity guard above, clear the
-    // prior phase's indices and execute the entire finish/retirement pass.
-    // Instrumented builds retain the original empty-phase timer observations.
-#if !defined(CYBERSAND_NATIVE_WORK_PROFILE)
-    if (active_core_scratch_.empty()) {
-        parallel_->phase_job_indices.clear();
-        finish_tick(stats);
-        return stats;
-    }
-#endif
 
     const auto first_phase = static_cast<std::uint8_t>(tick_index_ % SchedulerGeometry::kPhaseCount);
     for (std::uint8_t pass = 0; pass < SchedulerGeometry::kPhaseCount; ++pass) {

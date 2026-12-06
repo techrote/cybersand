@@ -853,7 +853,8 @@ private:
                                   std::int64_t delta_x, std::int64_t delta_y,
                                   std::int64_t source_x, std::int64_t source_y) noexcept;
     [[nodiscard]] std::int32_t deterministic_direction(std::int64_t x, std::int64_t y) const noexcept;
-    void begin_tick(TickStats& stats);
+    // True when the certified resting tick is already fully retired.
+    [[nodiscard]] bool begin_tick(TickStats& stats);
     void require_healthy() const;
     void finish_tick(TickStats& stats);
     [[nodiscard]] TickStats tick_serial();
