@@ -79,3 +79,13 @@ frozen cumulative source. The separate ten-process campaign's prior Linux and
 Windows success does not silently qualify a new runner revision. Final admission
 still requires the corrected foundation from accepted main and its resulting
 source-bound Linux, Windows and portable campaigns.
+
+## Draft integration execution route
+
+The accepted Native and GDExtension workflows now also accept pushes to the exact
+`integration/mainline-feature-mergedown-001` branch. Their previous push branches,
+PR Draft policy, complete native families, discovered Godot cases, pinned
+toolchains, deadlines and custody reducers remain unchanged. This explicit
+owner-authorized route executes the full workflows while PR #970 remains Draft;
+it does not count the separate skipped Draft-PR runs as successful qualification.
+The new route is not evidence that the resulting execution has passed.

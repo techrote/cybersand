@@ -63,10 +63,15 @@ stays below every tab. The retained Wave regression now requires all fifteen
 scene captures plus its two original additional captures, correcting a hardcoded
 six-capture expectation without dropping any population or predicate.
 
-Authoring required no further production correction in exercised cumulative
-paths. Its witness checks actual visible cell changes and exact readback, not
-merely early command acceptance. Failed harness iterations remain recorded;
-product protection, capacity and capture refusal rules were not weakened.
+The [retained paint-selection correction](water-paint-selection-review.md)
+preserves the native-admitted editor material during acknowledged retained-cell
+Water Apply. Previously, Concrete 31 silently reverted to the separate legacy
+authored selection, Sand 2. An identical graphical fixture fails before the
+13-line product correction and passes all 69 checks afterward; fresh Restore and
+Load retain their original authored-selection semantics. Authoring witnesses
+check actual visible cell changes and exact readback, not merely early command
+acceptance. Failed harness iterations remain recorded; product protection,
+capacity and capture refusal rules were not weakened.
 
 Imported donor workflows also conflicted with the foundation scheduling gate: three Water matrices lacked explicit parallel bounds and the early authoring compile workflow could cancel a requested manual run. The integration adds max-parallel2 and disables that cancellation; populations, deadlines and physical predicates stay unchanged.
 
@@ -119,8 +124,15 @@ PressureFlow startup bundle, and its four-plane reopen does not first apply and
 verify a changed persisted liquid-policy envelope. Session Water construction
 tuning is outside the existing authored codec, but Save success did not make
 that omission explicit. Narrow native-default assertions, policy-persistence
-checks and Save/Load scope notices are being added; their affected execution
-remains required. This result does not close those gaps or final admission.
+checks and Save/Load scope notices are now implemented. A subsequent specialist
+renewal passed seven actual processes: ordinary primary startup and all three
+author/fresh-reopen pairs, with 5,727 authoring checks. It verifies changed native
+policy persistence, retained Concrete 31, canvas-first Taper input after closing
+Water Lab and continued native progression. The complete source-bound evidence,
+including four failed earlier attempts, is retained in
+[the primary-policy record](authoring-primary-policy-evidence.json). These are
+separate revisions; the corrected cumulative source still requires its own
+complete parent and hosted renewal.
 
 | Development observation | Actual result | Limit |
 | --- | --- | --- |
@@ -145,8 +157,10 @@ extension README. Actual compiler GCC14.2 is drift from production GCC13.3;
 these results do not qualify the pinned release toolchain. Godot is exact
 `4.7.stable.official.5b4e0cb0f`; Linux graphics use llvmpipe, not the owner's GPU.
 
-The independent portable tools and downloader have 46 executed custody controls.
-Their source is implemented, not evidence of an assembled Windows product. The
+The independent portable tools and downloader have 54 executed custody controls.
+The additional actual Windows CMD forwarding control requires short and spaced
+paths plus a failing reproduction of the malformed original invocation; Linux
+execution is unsupported and is not counted as Windows qualification. The
 portable consumer independently downloads the original outer ZIP by exact artifact
 ID and provider digest, then requires both short and spaced paths: twenty graphical
 interaction processes plus two ordinary launches. Single-path success is explicitly
@@ -160,12 +174,17 @@ replacement for all original native, application, Strata17-install/reopen,
 Water sustained, palette, history, performance and portability populations.
 
 The [broad regression routing correction](broad-regression-routing.md) registers
-the same complete ten-process protocol in the existing Linux/Windows discovered
-suite. It preserves every other fixture, pairs fresh-process persistence correctly
+the same complete ten-process protocol plus the supplemental 69-check native
+selection regression in the existing Linux/Windows discovered suite. It
+preserves every other fixture, pairs fresh-process persistence correctly
 and binds each child to the suite's authenticated source/runtime identities.
 The [retained runtime hash correction](retained-runtime-hash-correction.md) fixes
 four stale donor-workflow expectations to match the explicitly selected foundation;
-it changes no runtime pointer, population or dependency selection.
+it changes no runtime pointer, population or dependency selection. The
+[palette candidate-custody route](palette-candidate-custody.md) preserves all 19
+cases across six cohorts while explicitly authenticating source-built candidates
+and requiring independently supplied artifacts during readback. Its 154 portable
+controls passed; graphical palette execution remains separately required.
 
 The [complete retained Water application record](water-retained-application-qualification.md)
 preserves all 121 scene/profile observations on published `cf85f9e0`, including
@@ -188,7 +207,8 @@ assembly produced an actual source-matched 2,766-file payload and portable archi
 logs, assembly and downloaded-evidence hashes are retained in
 [the failed delivery custody record](hosted-cf85-failure/custody.json).
 The combined portable reducer was skipped and is not a pass. The CMD invocation
-requires correction and actual Windows renewal; this archive is assembled,
+is now corrected to preserve Windows command-shell quoting and the exact delivered
+entry point. It requires actual Windows renewal; this historical archive is assembled,
 not independently execution-qualified. Later source changes are not covered by
 the historical graphical successes. The final foundation prerequisite remains false.
 
