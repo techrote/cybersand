@@ -134,3 +134,15 @@ checks. [Persistence](cp10-persistence-local/receipt.json) retains 663 pressure
 checkpoint, 202 PF/B2 fresh-process voyage and 58 authentic CP05 migration checks.
 Authored breach coordinates survive 39 creator/57 reopener marine-voyage checks.
 These are diagnostic GCC14.2 results until separately qualified on pinned builds.
+
+## CP11 qualification correction and exact CP10 runtime evidence
+
+CP11 leaves CP10 production native and gameplay source unchanged. The [population proof](cp11-instrument-contract/population-retention.json) retains all twenty CP05 focused cases, seven regressions, execution policies and eleven Lab schedules. The changed nine-hull science instrument was introduced during this mission, after CP05.
+
+The [sustained loading record](sustained-loading-local/README.md) contains every original phase, its adverse four-second comparison, and both prescribed sixty-second fresh-World arms for all nine hulls. The same +0.15-cell threshold is applied to the complete interval. All 270 temporal windows and 64,800 checks of each custody dimension remain visible. The complete diagnostic population passes 811 checks over 113,940 coupled steps; sixteen shorter paired windows remain adverse. No production force tuning was used for this instrument correction. The independent validator passes 56 contract tests. The [independently downloaded pinned Linux runtime](pinned-sustained-loading/README.md) reproduces the complete log byte-for-byte, natural exit zero in 992.451305104 seconds against the unchanged 1,200-second deadline. Complete selected-source cross-platform acceptance remains separate.
+
+The [graphical clock regression](cp11-graphical-clock/receipt.json) requires both original 180-step clocks before ending actual play. With presentation deliberately capped at 2 FPS, full and compact arms pass 477 and 495 checks, retaining six real publication rows each and twenty checked native/image views. These are functional observations, not performance measurements.
+
+[CP10 build authentication](cp10-independent-build.json) binds both pinned runtimes to 2,019 exact source inputs. [Native and route evidence](cp10-independent-execution.json) records all original native and sanitizer populations plus completed full-route observations. [Independent pinned pressure qualification](cp10-pinned-pressure-independent/receipt.json) and [actual Reef and rough-water recovery](cp10-hosted-marine-operations/README.md) exercise published CP10 source with the independently downloaded Linux runtime. These selected passes do not imply a complete campaign pass.
+
+CP08 and CP09 are closed failed campaigns, with six of twelve executed jobs passing in each. Their complete source failures and all eight route outcomes are retained in their independent ledgers. Neither produced a sealed portable evaluator. CP05 remains the strongest fully qualified fallback until a successor completes every required source, continuous-route and extracted-package gate.

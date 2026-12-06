@@ -7,6 +7,17 @@ extends "res://tests/test_pixelboats_maritime_hydrodynamics.gd"
 const Maritime = preload("res://scripts/pixelboat_maritime_profile.gd")
 var initial_solid_ballast: float=0.0
 var initial_trim: float=0.0
+# Fixed before this population, from the retained 15,600-step CP08 diagnostic.
+# Every four-second window remains visible; none is selected for acceptance.
+const LOADING_ARM_STEPS: int=3600
+const LOADING_WINDOW_STEPS: int=240
+var loading_water: String=""
+var loading_bodies: Array[RID]=[]
+var loading_masses: Array[float]=[]
+var loading_observations: int=0
+var loading_water_errors: int=0
+var loading_identity_errors: int=0
+var loading_mass_errors: int=0
 
 
 func actor(mass: float = 1.0, position: Vector2 = Vector2(104,86), angle: float = 0.0) -> Dictionary:
@@ -88,7 +99,7 @@ func force_population() -> void:
 			"restoring_gradient":restoring_gradient,"curves":curve,"timestep_force_error":force_error,"timestep_torque_error":torque_error})
 
 
-func measure_phase(count: int, thrust: float = 0.0) -> Dictionary:
+func measure_phase(count: int, thrust: float = 0.0, audit_loading: bool = false) -> Dictionary:
 	var sum_y: float=0.0
 	var sum_angle: float=0.0
 	var sum_vy: float=0.0
@@ -101,6 +112,14 @@ func measure_phase(count: int, thrust: float = 0.0) -> Dictionary:
 	var count_average: int=mini(count,240)
 	for tick: int in count:
 		if not step_boat(thrust): return {}
+		if audit_loading:
+			loading_observations+=1
+			if world.get_wave_flow_status().water_quantity!=loading_water: loading_water_errors+=1
+			var parts: Array=session._rigs[0]._parts
+			if parts.size()!=loading_bodies.size(): loading_identity_errors+=1
+			for part: int in mini(parts.size(),loading_bodies.size()):
+				if parts[part].get_rid()!=loading_bodies[part]: loading_identity_errors+=1
+				if absf(float(parts[part].mass)-loading_masses[part])>0.0001: loading_mass_errors+=1
 		var observation: Dictionary=session.observation(0)
 		minimum_dissipation=minf(minimum_dissipation,float(observation.hydromechanics.resistance_dissipation))
 		if tick>=count-count_average:
@@ -114,7 +133,7 @@ func measure_phase(count: int, thrust: float = 0.0) -> Dictionary:
 			minimum_y=minf(minimum_y,Vector2(observation.position).y)
 			maximum_y=maxf(maximum_y,Vector2(observation.position).y)
 	var finish: Dictionary=session.observation(0)
-	return {"mean_y":sum_y/count_average,"mean_angle":sum_angle/count_average,"mean_vertical_velocity":sum_vy/count_average,
+	return {"ticks":count,"samples":count_average,"mean_y":sum_y/count_average,"mean_angle":sum_angle/count_average,"mean_vertical_velocity":sum_vy/count_average,
 		"mean_displaced_assembly_mass":sum_displaced_mass/count_average,"mean_hull_wet_area":sum_hull_wet_area/count_average,
 		"mean_absolute_spin":sum_omega/count_average,"minimum_y":minimum_y,"maximum_y":maximum_y,
 		"minimum_dissipation":minimum_dissipation,"position":finish.position,"velocity":finish.velocity,
@@ -143,7 +162,14 @@ func vessel_population() -> void:
 		var loaded: Dictionary=measure_phase(480)
 		if loaded.is_empty(): return
 		check(absf(float(loaded.hull_mass)-float(rest.hull_mass)-1.0)<0.0001 and float(loaded.inertia)>float(rest.inertia),"loading changes actual hull mass and inertia: "+str(vessel))
-		check(float(loaded.mean_y)>float(rest.mean_y)+0.15,"additional real loading increases mean hull-origin depth: "+str(vessel))
+		# This new CP07 instrument mistook sequential four-second observations
+		# for equilibrium. Keep every phase and its original criterion outcome;
+		# loading acceptance uses the fixed full-minute matched arms below.
+		var short_loading: Dictionary={"difference":float(loaded.mean_y)-float(rest.mean_y),"threshold":0.15,
+			"passed":float(loaded.mean_y)>float(rest.mean_y)+0.15,"dry_ticks":720,"loaded_ticks":480,"averaging_ticks":240,
+			"dry_mean_y":rest.mean_y,"loaded_mean_y":loaded.mean_y,
+			"disposition":"retained phase-sensitive short-window observation; no equilibrium claim"}
+		print("PIXELBOATS_MARITIME_SHORT_WINDOW_OBSERVATION ",str(vessel)," ",JSON.stringify(short_loading))
 		check(session._rigs[0].set_pixelboat_parameters({"trim":-0.6}),"stern ballast position is physically admitted: "+str(vessel))
 		var stern: Dictionary=measure_phase(480)
 		if stern.is_empty(): return
@@ -179,7 +205,83 @@ func vessel_population() -> void:
 			check(world.get_wave_flow_status().water_quantity==paired_water,"paired loading voyage preserves actual Water: "+str(vessel))
 		check(float(paired_trim[1].mean_angle)>float(paired_trim[0].mean_angle)+0.01,"paired fresh-World fore/aft loading changes physical mean trim by at least 0.01 rad: "+str(vessel))
 		metrics.vessel_population.append({"vessel":str(vessel),"rest":rest,"loaded":loaded,"stern_trim":stern,"bow_trim":bow,
-			"recovered":recovered,"driven":driven,"coasting":coasting,"paired_trim":paired_trim})
+			"recovered":recovered,"driven":driven,"coasting":coasting,"paired_trim":paired_trim,"short_window_loading":short_loading})
+
+
+func sustained_loading_arm(load: float) -> Dictionary:
+	initial_solid_ballast=load
+	initial_trim=0.0
+	if not start_boat(1.0,Vector2(104,86)): return {}
+	loading_water=world.get_wave_flow_status().water_quantity
+	loading_bodies.clear();loading_masses.clear()
+	for body: RigidBody2D in session._rigs[0]._parts:
+		loading_bodies.append(body.get_rid());loading_masses.append(body.mass)
+	loading_observations=0;loading_water_errors=0;loading_identity_errors=0;loading_mass_errors=0
+	var first_tick: int=session.tick
+	var first_physics_step: int=session.bridge.manual_step_count()
+	var first_seconds: float=float(session.observation(0).simulation_time_seconds)
+	var windows: Array[Dictionary]=[]
+	var sums: Dictionary={"mean_y":0.0,"mean_angle":0.0,"mean_vertical_velocity":0.0,"mean_absolute_spin":0.0,
+		"mean_displaced_assembly_mass":0.0,"mean_hull_wet_area":0.0}
+	var minimum_y: float=INF
+	var maximum_y: float=-INF
+	for index: int in range(15):
+		var window: Dictionary=measure_phase(LOADING_WINDOW_STEPS,0.0,true)
+		if window.is_empty(): return {}
+		window["first_tick"]=index*LOADING_WINDOW_STEPS
+		windows.append(window)
+		for key: String in sums: sums[key]+=float(window[key])*LOADING_WINDOW_STEPS
+		minimum_y=minf(minimum_y,float(window.minimum_y));maximum_y=maxf(maximum_y,float(window.maximum_y))
+	for key: String in sums: sums[key]/=LOADING_ARM_STEPS
+	var finish: Dictionary=session.observation(0)
+	var physical_steps: int=session.bridge.manual_step_count()-first_physics_step
+	var seconds: float=float(finish.simulation_time_seconds)-first_seconds
+	check(loading_observations==LOADING_ARM_STEPS and session.tick-first_tick==LOADING_ARM_STEPS and physical_steps==LOADING_ARM_STEPS and absf(seconds-60.0)<0.000001,
+		"matched loading arm completes all 3600 native/Rapier steps and sixty semantic seconds: "+str(selected_vessel))
+	check(loading_water_errors==0 and loading_identity_errors==0,"every sustained loading step retains exact Water and original body identities: "+str(selected_vessel))
+	check(loading_mass_errors==0,"every sustained loading step retains actual installed mass: "+str(selected_vessel))
+	var ids_before: Array[int]=[]
+	var ids_after: Array[int]=[]
+	var masses_after: Array[float]=[]
+	for rid: RID in loading_bodies: ids_before.append(rid.get_id())
+	for body: RigidBody2D in session._rigs[0]._parts: ids_after.append(body.get_rid().get_id());masses_after.append(body.mass)
+	sums.merge({"ballast":load,"ticks":session.tick-first_tick,"samples":loading_observations,"physics_ticks":physical_steps,"seconds":seconds,
+		"windows":windows,"window_steps":LOADING_WINDOW_STEPS,"minimum_y":minimum_y,"maximum_y":maximum_y,
+		"hull_mass":finish.boat.hull_mass,"assembly_mass":finish.boat.attached_mass,"inertia":finish.boat.inertia,
+		"center_of_mass_local":finish.boat.center_of_mass_local,"body_ids_before":ids_before,"body_ids_after":ids_after,
+		"body_masses_before":loading_masses.duplicate(),"body_masses_after":masses_after,
+		"water_checks":loading_observations,"identity_checks":loading_observations,"mass_checks":loading_observations,
+		"water_before":loading_water,"water_after":world.get_wave_flow_status().water_quantity,
+		"water_errors":loading_water_errors,"identity_errors":loading_identity_errors,"mass_errors":loading_mass_errors},true)
+	return sums
+
+
+func sustained_loading_population() -> void:
+	metrics.loading_protocol={"version":2,"steps":LOADING_ARM_STEPS,"seconds":60.0,"window_steps":LOADING_WINDOW_STEPS,
+		"threshold_cells":0.15,"selection":"all 3600 observations in both matched fresh Worlds; no favorable window selection"}
+	for vessel_index: int in range(Boat.IDS.size()):
+		var vessel: StringName=Boat.IDS[vessel_index]
+		selected_vessel=vessel
+		var dry: Dictionary=sustained_loading_arm(0.0)
+		if dry.is_empty(): return
+		var loaded: Dictionary=sustained_loading_arm(1.0)
+		if loaded.is_empty(): return
+		check(absf(float(loaded.assembly_mass)-float(dry.assembly_mass)-1.0)<0.0001 and absf(float(loaded.hull_mass)-float(dry.hull_mass)-1.0)<0.0001 and float(loaded.inertia)>float(dry.inertia),
+			"matched sustained loading adds exactly one real mass unit and actual inertia: "+str(vessel))
+		var delta: float=float(loaded.mean_y)-float(dry.mean_y)
+		check(delta>0.15,"additional real loading increases whole-sixty-second mean hull-origin depth by at least 0.15 cells: "+str(vessel))
+		check(float(loaded.mean_displaced_assembly_mass)>float(dry.mean_displaced_assembly_mass),"sustained real loading increases actual mean displaced Water mass: "+str(vessel))
+		var differences: Array[Dictionary]=[]
+		for index: int in range(dry.windows.size()):
+			var difference: float=float(loaded.windows[index].mean_y)-float(dry.windows[index].mean_y)
+			differences.append({"first_tick":dry.windows[index].first_tick,"ticks":LOADING_WINDOW_STEPS,
+				"difference":difference,"short_window_criterion_passed":difference>0.15})
+		var result: Dictionary={"vessel":str(vessel),"difference":delta,"threshold":0.15,"passed":delta>0.15,
+			"displaced_mass_difference":float(loaded.mean_displaced_assembly_mass)-float(dry.mean_displaced_assembly_mass),
+			"temporal_window_differences":differences}
+		metrics.vessel_population[vessel_index]["sustained_loading"]=[dry,loaded]
+		metrics.vessel_population[vessel_index]["sustained_loading_result"]=result
+		print("PIXELBOATS_MARITIME_SUSTAINED_LOADING ",JSON.stringify(plain(result)))
 
 
 func run() -> void:
@@ -190,6 +292,7 @@ func run() -> void:
 	maritime_extent=Vector2i(768,256)
 	force_population()
 	if failures==0: vessel_population()
+	if metrics.get("vessel_population",[]).size()==Boat.IDS.size(): sustained_loading_population()
 	if session!=null:
 		session.close()
 		session.free()

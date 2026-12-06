@@ -1,7 +1,7 @@
 {
   "schema": "pixelboats-maritime-integration-contract-v1",
   "mission": "PIXELBOATS-MARITIME-RENAISSANCE-004",
-  "checkpoint": 10,
+  "checkpoint": 11,
   "disposition": "Experimental / Draft / HOLD",
   "inherited_checkpoint": {
     "commit": "49bbb4b5eeeb67257dc59544782b0ff0c9004b36",
@@ -159,13 +159,14 @@
       "trench_tug_submerged_navigation": 6506,
       "survey_submerged_navigation": 6506,
       "authored_trench_exact_loading": 5734,
-      "evaluator_contract": 53,
+      "evaluator_contract": 56,
       "blocked_aperture_three_solvers": 18057,
       "actual_head_three_solvers": 23054,
       "reef_actual_grounding_refloating": 2428,
       "authored_aperture_voyage_creator": 39,
       "authored_aperture_voyage_fresh_child": 57,
-      "rough_water_harbour_rescue_head_correction": 6971
+      "rough_water_harbour_rescue_head_correction": 6971,
+      "sustained_nine_hull_science": 811
     },
     "combined_cp07_native": "0f4da543ccc927073d2c46ba4938801c443e5a2887dbe7d94abb4e7b6c300258",
     "binding": "Individual local receipts retain their own exact native/source identities; these counts are not a claim that every population was rerun on one diagnostic binary. Hosted pinned full-source and extracted matrices remain authoritative.",
@@ -192,7 +193,9 @@
     "cp10_head_independent": "cp10-head-independent/receipt.json",
     "cp10_regional_reef": "Full8192x1024,3600actualsteps,14877checks0failures;last1201stepsmeanvx24.7427 versus14.4946baseline,zero lateplayercontacts,originalSkiff/cargo retained,5631matchedWater totals124925010. Complete harbour deadline remains separate.",
     "cp10_actual_source_reef": "cp10-reef-independent/receipt.json",
-    "cp10_regional_reef_evidence": "reef-recovery-qualified/README.md"
+    "cp10_regional_reef_evidence": "reef-recovery-qualified/README.md",
+    "cp10_pinned_marine_operations": "cp10-hosted-marine-operations/receipt.json",
+    "cp10_pinned_pressure": "cp10-pinned-pressure-independent/receipt.json"
   },
   "required_delivery_evidence": [
     "exact-source Linux/Windows candidate runtimes",
@@ -252,9 +255,10 @@
     "CP05": "Independently authenticated strongest fully qualified baseline: all17 hosted jobs and extracted portable evaluator.",
     "CP06": "Retained Linux ABI adverse: GLIBC2.35 hypot import; no portable candidate acceptance.",
     "CP07": "Pinned Linux/Windows ABI builds and complete native/sanitizer populations independently pass. Full Linux source matrix: all44 engine processes natural0; one marine-voyage integral-float count parser refusal. Windows graphical processes physically pass but exact-modulo observation scheduling retains only2/3 publication observations and fails unchanged minimum4. LinuxReef and WindowsArchipelago retain unchanged1800second arrival failures; full actual trajectories remain independently recorded. No weakened thresholds or fully-qualified promotion.",
-    "CP08": "Frozen source5aa111e23/treeea606d35, run47635054449. Exact published-source local565geometry,791maritime and667nine-hull logs reproduce byte-for-byte. Selected-native6500-check actual harbour rescue passes strict structural/phase/custody gate; earlier6923-check rescue remains recorded separately. Survey6506,Tug6506,authoredTrench5734,cargo33,all11Lab22203,PF663/202andCP05migration58 pass with individual identities. Pinned cross-platform campaign remains independently audited; no owner acceptance claim.",
-    "CP09": "Narrow successor fixes genuine low-frame-rate observation loss and unsafe default voyage directory; retains CP08 native/mechanical implementation, source-matched compiler recipes and original full populations. Actual2FPS capped graphical regression475checks with6real observations and10native-matched views; actual Main/FileDialog41checks with saved bytes surviving teardown/reopen. Independent pinned source and extracted Windows campaign required.",
-    "CP10": "Blocked aperture and fractional head corrections pass independent9+21controls on diagnostic f432. Actual compact Reef1200+1200tick grounding and refloating pass2428checks; inherited flooding24896,operations8767,rough-water rescue6971 and authored-coordinate voyage39/57 pass. Fresh pinned builds and complete original campaign remain required."
+    "CP08": "Final failed campaign: six of twelve executed jobs pass; four of eight full expeditions pass. Linux source52/53 and Windows51/53 processes pass. Original short-window Barge/Platform loading failures retained; Windows compact graphical play179/180 native ticks retained. No sealed portable or successor promotion.",
+    "CP09": "Final failed campaign: six of twelve executed jobs pass; four of eight full expeditions pass. Both source matrices53/54 processes pass, each retaining its unchanged CP08 short-window science failure. Both full/compact graphical witnesses and actual Windows voyage dialog pass. Reef/Cargo route deadlines remain adverse; no sealed portable.",
+    "CP10": "Pinned Linux/Windows builds independently match2019source inputs. Native192,hydro2903,compartments188819,Water36177,bulk100541 and all sanitizers pass. Exact published source with pinned Linux binary separately passes pressure663,voyages202,CP05migration58,aperture18057,head23054,actual Reef2428 and rough-water rescue6974. Four full8192route passes authenticated so far; complete source, route and extracted matrices remain required.",
+    "CP11": "Qualification-only successor of CP10 production source. All CP05 focused/regression cases and execution policies retained. Newmission science uses fixed60second matched loading arms; original phases and all old4second results remain explicit. Complete113940step population passes811checks for all9hulls on diagnostic and independently downloaded pinned Linux runtime, byte-identical rawlogs. Pinned process natural0 in992.451305104seconds against unchanged1200seconddeadline. Sixteen shorter windows remain adverse. Independent56test validator checks all270windows and exact custody. Full selected-source cross-platform and extracted campaigns remain required."
   },
   "frozen_cp08": {
     "commit": "5aa111e23bc50752e4edd08764562264191a5de7",
@@ -269,17 +273,62 @@
     "custom_path": "owner navigation and selected filename retained unchanged",
     "qualified_local": "actual Main/FileDialog41 checks; owner teardown/reopen; unchanged saved bytes and five-body roster",
     "evidence": "voyage-dialog-local.json",
-    "windows": "pending independently extracted hosted process"
+    "windows": "CP09 exact Windows source process passes41checks; independently extracted successor still required."
   },
   "presentation_sampling": {
-    "law": "first actual completed observation at or after each30step boundary; no interpolation",
+    "law": "First actual completed observation at or after each30step boundary; play finishes only after both native and physical clocks advance at least180steps; no interpolation.",
     "retained_requirements": "minimum4 publication observations; original180step duration, deadlines,ten actual image/native comparisons and32768rectangle cap",
-    "capped_regression": "2FPS functional arm; not performance benchmark"
+    "capped_regression": "2FPS functional arm; not performance benchmark",
+    "cp11_capped_regression": "Actual2FPS full477/0 and compact495/0, both180native and180physical play steps, six real publication observations and twenty independently checked image/native views; functional, not performance evidence.",
+    "cp11_evidence": "cp11-graphical-clock/receipt.json"
   },
   "frozen_cp09": {
     "commit": "fd5024b24a96737cc0835e2db9349196e123c7f2",
     "tree": "e84c14e39beeffd9653908d3bd2b2a1544319c01",
     "run": "https://github.com/techrote/cybersand/actions/runs/47637202970",
     "build_audit": "cp09-independent-build.json"
+  },
+  "frozen_cp10": {
+    "commit": "670855ce1442411cce0728fd4e4634bc682529c6",
+    "tree": "41e364d9c8efafce715404f853b1b7b5b479ae95",
+    "run": "https://github.com/techrote/cybersand/actions/runs/47642228860",
+    "linux_native_sha256": "fccac0acf2ad4e85dcf3d3d7180ec0915af57d4511d5540c8533b1f86501874f",
+    "windows_native_sha256": "19d0e5248b1e4d752cd91ecb49adb932fb37811641f7dc433d4c40efa80f7fe3",
+    "build_audit": "cp10-independent-build.json",
+    "execution_audit": "cp10-independent-execution.json",
+    "production_changes_in_cp11": false
+  },
+  "science_instrument": {
+    "introduced_after_cp05": true,
+    "inherited_population_proof": "cp11-instrument-contract/population-retention.json",
+    "retained_named_phases": {
+      "rest": 720,
+      "loaded": 480,
+      "stern_trim": 480,
+      "bow_trim": 480,
+      "recovered": 360,
+      "driven": 180,
+      "coasting": 360
+    },
+    "paired_trim_ticks": [
+      1200,
+      1200
+    ],
+    "matched_loading_arms_per_hull": 2,
+    "steps_per_arm": 3600,
+    "seconds_per_arm": 60,
+    "all_temporal_windows": 270,
+    "threshold_cells": 0.15,
+    "process_deadline_seconds": 1200,
+    "selection": "Every observation in both prescribed fresh Worlds; no favorable window selection",
+    "diagnostic_receipt": "sustained-loading-local/receipt.json",
+    "checks": 811,
+    "failures": 0,
+    "retained_temporal_adverse_windows": 16,
+    "independent_validator_contract_tests": 56,
+    "pinned_linux_seconds": 992.451305104,
+    "pinned_linux_returncode": 0,
+    "pinned_cross_platform_status": "Linux independent selected-case pass; complete selected-source Linux/Windows/extracted campaigns pending",
+    "pinned_linux_receipt": "pinned-sustained-loading/receipt.json"
   }
 }

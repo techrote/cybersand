@@ -21,6 +21,7 @@ sys.path.insert(0, str(ROOT / "tools/ci"))
 import execution_policy
 import run_godot_regressions as runner
 import run_workbench_actor_qualification as custody
+from sustained_science import verify_sustained_loading
 
 FOCUSED = ("test_pixelboats_worker", "test_pixelboats_water_driver", "test_pixelboats_lab_campaign", "test_pixelboats_harbour_rescue", "test_pixelboats_reef_recovery",
            "test_pixelboats_hydromechanics", "test_pixelboats_maritime_hydrodynamics", "test_pixelboats_maritime_science", "test_pixelboats_pose_publication", "test_pixelboats_towing", "test_pixelboats_workbench",
@@ -587,11 +588,12 @@ def completion(name: str, output: str) -> dict:
             rest, loaded, stern, bow, recovered, driven, coasting = phases
             if not 82 < rest["mean_y"] < 115 or abs(rest["mean_vertical_velocity"]) >= 4 or rest["mean_absolute_spin"] >= .6 \
                     or abs(loaded["hull_mass"]-rest["hull_mass"]-1) >= .0001 or loaded["inertia"] <= rest["inertia"] \
-                    or loaded["mean_y"] <= rest["mean_y"]+.15 or bow["center_of_mass_local"][0] <= stern["center_of_mass_local"][0]+.1 \
+                    or bow["center_of_mass_local"][0] <= stern["center_of_mass_local"][0]+.1 \
                     or driven["position"][0] <= recovered["position"][0]+5 or driven["velocity"][0] <= 2 \
                     or abs(coasting["velocity"][0]) >= abs(driven["velocity"][0]) or coasting["minimum_dissipation"] < -.0001 \
                     or paired[1]["mean_angle"] <= paired[0]["mean_angle"]+.01:
                 raise ValueError("Actual loading, trim, navigation or unpowered dissipation lost the scientific thresholds")
+            verify_sustained_loading(row, metrics.get("loading_protocol"))
         return {"checks":int(found[0]), "failures":0, "metrics":metrics}
     if name == "test_pixelboats_pressure_workbench":
         prefix = "PIXELBOATS_PRESSURE_WORKBENCH_RESULT "
@@ -873,6 +875,9 @@ def completion(name: str, output: str) -> dict:
         performance = row.get("performance", {})
         if performance.get("pending_compact_enabled") is not name.endswith("_compact"):
             raise ValueError("Graphical consumer used another pending-publication policy")
+        if any(type(performance.get(clock)) is not int or performance[clock]<180
+               for clock in ("play_native_ticks","play_physical_ticks")):
+            raise ValueError("Both actual play clocks must complete before the rendered piloting interval closes")
         for clock in ("frame_wall_ms", "native_step_ms", "coupled_step_ms", "upload_ms"):
             values = performance.get(clock, {})
             if type(values.get("count")) is not int or values["count"] < 1 \

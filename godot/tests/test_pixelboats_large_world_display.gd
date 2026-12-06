@@ -80,7 +80,10 @@ func traverse() -> void:
 	key(KEY_SHIFT,true)
 	var previous_tick := -1
 	var next_publication_tick := 0
-	while physical_tick()-start_physical<DISPLAY_TICKS and Time.get_ticks_msec()<started_ms+WALL_LIMIT_MS:
+	# Rapier completion and the copied native snapshot can become visible on
+	# different rendered frames. Close the live play interval only after both
+	# actual clocks have advanced; keep the original wall deadline unchanged.
+	while (physical_tick()-start_physical<DISPLAY_TICKS or native_tick()-start_native<DISPLAY_TICKS) and Time.get_ticks_msec()<started_ms+WALL_LIMIT_MS:
 		sample_performance()
 		if host.simulation_worker.has_failed():
 			check(false,"healthy native owner during graphical piloting")
@@ -132,6 +135,7 @@ func traverse() -> void:
 	measured_physical_ticks=physical_tick()-start_physical
 	performance={"frame_wall_ms":distribution(frame_wall_ms),"native_step_ms":distribution(native_step_ms),
 		"coupled_step_ms":distribution(coupled_step_ms),"upload_ms":distribution(upload_ms),
+		"play_native_ticks":measured_native_ticks,"play_physical_ticks":measured_physical_ticks,
 		"workers_requested":host.microscenario_liquid_setup.get("workbench_worker_threads",1),
 		"workers_observed":host.latest_snapshot.lab_context.get("wave_flow",{}).get("workers_observed",-1),
 		"startup_and_edit_usec":begun_usec-started_ms*1000,

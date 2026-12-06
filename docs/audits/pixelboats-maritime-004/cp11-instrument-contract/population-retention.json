@@ -1,0 +1,63 @@
+{
+  "baseline": "49bbb4b5eeeb67257dc59544782b0ff0c9004b36",
+  "inherited": {
+    "FOCUSED": [
+      "test_pixelboats_worker",
+      "test_pixelboats_water_driver",
+      "test_pixelboats_hydromechanics",
+      "test_pixelboats_workbench",
+      "test_pixelboats_canvas_contract",
+      "test_pixelboats_checkpoint",
+      "test_pixelboats_renaissance_contracts",
+      "test_pixelboats_flooding",
+      "test_pixelboats_renaissance_mechanics",
+      "test_pixelboats_legacy_import",
+      "test_pixelboats_cruise",
+      "test_pixelboats_rectangle_sweep",
+      "test_pixelboats_hydro_geometry",
+      "test_pixelboats_actor_canvas",
+      "test_pixelboats_large_world_native",
+      "test_pixelboats_flooding_workbench",
+      "test_pixelboats_voyage",
+      "test_pixelboats_voyage_principal",
+      "test_pixelboats_large_world_display",
+      "test_pixelboats_large_world"
+    ],
+    "REGRESSIONS": [
+      "test_workbench_actor_catalog",
+      "test_workbench_input",
+      "test_workbench_physics_play",
+      "test_workbench_wave",
+      "test_workbench_wave_spill",
+      "test_workbench_water_composition_native",
+      "test_workbench_actor_composition_native"
+    ]
+  },
+  "retained": {
+    "FOCUSED": true,
+    "REGRESSIONS": true
+  },
+  "new_science_existed_in_cp05": false,
+  "policies": {
+    "tools/ci/execution_policy.py": {
+      "identical": true,
+      "sha256": "7bf7c89f51b8edc6c14e9b600a843c6b56f4806c902b09058912a32c881b63d6"
+    },
+    "godot/tests/support/ci_execution_policy.json": {
+      "identical": true,
+      "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc"
+    }
+  },
+  "candidate_local_source": "f12cc64f700b5c5063f65e96f38923b80d68690d",
+  "production_base": "670855ce1442411cce0728fd4e4634bc682529c6",
+  "production_native_and_gameplay_unchanged_from_cp10": true,
+  "non_audit_changes": [
+    "godot/tests/test_pixelboats_large_world_display.gd",
+    "godot/tests/test_pixelboats_maritime_science.gd",
+    "tools/pixelboats/qualify.py",
+    "tools/pixelboats/sustained_science.py",
+    "tools/pixelboats/test_evaluator_contract.py"
+  ],
+  "contract_tests": 56,
+  "contract_log_sha256": "20e3cbd1d9db62c60aac7c0ef1b12828e17223c3d64ee6f389df6e44c613fce6"
+}

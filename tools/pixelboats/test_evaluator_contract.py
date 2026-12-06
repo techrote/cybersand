@@ -15,7 +15,9 @@ import package
 
 def science_metrics():
     """Synthetic parser fixtures, never represented as actual-engine evidence."""
-    metrics = {"force_population":[], "vessel_population":[]}
+    metrics = {"force_population":[], "vessel_population":[],"loading_protocol":{
+        "version":2,"steps":3600,"seconds":60,"window_steps":240,"threshold_cells":.15,
+        "selection":"all 3600 observations in both matched fresh Worlds; no favorable window selection"}}
     for vessel in qualify.MARITIME_HULLS:
         metrics["force_population"].append({"vessel":vessel,"area":100,"maximum_displaced_hull_mass":2,
             "dry_hull_mass":1,"restoring_gradient":-1,"timestep_force_error":0,"timestep_torque_error":0,
@@ -30,6 +32,21 @@ def science_metrics():
             "recovered":dict(phase),"driven":dict(phase,position=[110,90],velocity=[10,0]),
             "coasting":dict(phase,velocity=[5,0]),
             "paired_trim":[dict(phase,trim=-.6,mean_angle=-.02),dict(phase,trim=.6,mean_angle=.02)]})
+    for row in metrics["vessel_population"]:
+        for name,ticks in zip(("rest","loaded","stern_trim","bow_trim","recovered","driven","coasting"),(720,480,480,480,360,180,360)):
+            row[name].update(ticks=ticks,samples=min(ticks,240))
+        for phase in row["paired_trim"]: phase.update(ticks=1200,samples=240)
+        row["short_window_loading"]={"difference":1,"threshold":.15,"passed":True,"dry_ticks":720,"loaded_ticks":480,"averaging_ticks":240,"dry_mean_y":90,"loaded_mean_y":91,"disposition":"retained original observation"}
+        row["sustained_loading"]=[]
+        for ballast in (0,1):
+            ids=list(range(10,15));masses=[1+ballast,1,1,1,1]
+            arm={k:3600 for k in ("ticks","samples","physics_ticks","water_checks","identity_checks","mass_checks")}
+            arm.update(ballast=ballast,seconds=60,water_errors=0,identity_errors=0,mass_errors=0,water_before="100000",water_after="100000",body_ids_before=ids,body_ids_after=ids[:],body_masses_before=masses,body_masses_after=masses[:],mean_y=90+ballast,mean_displaced_assembly_mass=5+ballast,hull_mass=1+ballast,assembly_mass=5+ballast,inertia=100+10*ballast)
+            arm["windows"]=[dict(first_tick=i*240,ticks=240,samples=240,mean_y=90+ballast,mean_displaced_assembly_mass=5+ballast) for i in range(15)]
+            row["sustained_loading"].append(arm)
+        row["sustained_loading_result"]={"vessel":row["vessel"],"difference":1,"threshold":.15,
+            "passed":True,"displaced_mass_difference":1,"temporal_window_differences":[
+                dict(first_tick=i*240,ticks=240,difference=1,short_window_criterion_passed=True) for i in range(15)]}
     return metrics
 
 
@@ -282,7 +299,7 @@ class QualificationEvidence(unittest.TestCase):
         principal = {"passed":True,"checks":100,"failures":[],"extent":[8192,1024],"semantic_ticks":4000,
             "physical_ticks":4000,"furthest_x":7984,"far_edge_paint_acknowledged":True,"headless":True,
             "neutral_input_rearmed":True,"pilot_control_acknowledged":True,"source_revision":"a"*40}
-        graphical["performance"] = {"pending_compact_enabled":False, **{clock:{"count":180,
+        graphical["performance"] = {"pending_compact_enabled":False,"play_native_ticks":180,"play_physical_ticks":180, **{clock:{"count":180,
             "mean":25.0,"p50":24.0,"p95":28.0,"p99":29.0,"maximum":30.0}
             for clock in ("frame_wall_ms","native_step_ms","coupled_step_ms","upload_ms")}}
         graphical["publication_trace"] = [{"rectangles":128,"bytes":4096,"render_serial":i+2,
@@ -523,6 +540,47 @@ class QualificationEvidence(unittest.TestCase):
                      science_log(base).replace("0 failures","1 failures")):
             with self.assertRaises(ValueError):
                 qualify.completion("test_pixelboats_maritime_science",text)
+
+    def test_sustained_science_requires_complete_windows_and_actual_custody(self):
+        changes=[("sustained_loading",[]),("rest","ticks",719),
+            ("sustained_loading_result","difference",0),("sustained_loading_result","passed",False),
+            ("sustained_loading_result","temporal_window_differences",[]),
+            ("sustained_loading_result","temporal_window_differences",0,"short_window_criterion_passed",False),
+            ("short_window_loading","passed",False),("short_window_loading","difference",0),
+            ("sustained_loading",0,"ticks",3599),("sustained_loading",0,"water_checks",3599),
+            ("sustained_loading",0,"water_after","99999"),("sustained_loading",0,"identity_errors",1),
+            ("sustained_loading",0,"body_ids_after",[1,2,3,4,5]),("sustained_loading",0,"mass_errors",1),
+            ("sustained_loading",0,"assembly_mass",99),("sustained_loading",0,"windows",[]),
+            ("sustained_loading",0,"windows",0,"first_tick",1),
+            ("sustained_loading",0,"windows",0,"mean_y",float("nan")),("sustained_loading",1,"mean_y",90.15)]
+        for change in changes:
+            metrics=science_metrics();target=metrics["vessel_population"][0]
+            for key in change[:-2]: target=target[key]
+            target[change[-2]]=change[-1]
+            with self.subTest(change=change),self.assertRaises(ValueError):
+                qualify.completion("test_pixelboats_maritime_science",science_log(metrics))
+
+    def test_sustained_science_preserves_the_fixed_depth_and_exposure_thresholds(self):
+        metrics=science_metrics();row=metrics["vessel_population"][0]
+        row["sustained_loading"][1]["mean_y"]=90.15
+        for window in row["sustained_loading"][1]["windows"]: window["mean_y"]=90.15
+        row["sustained_loading_result"]["difference"]=.15
+        with self.assertRaises(ValueError):
+            qualify.completion("test_pixelboats_maritime_science",science_log(metrics))
+        for key,value in (("steps",3599),("window_steps",239),("threshold_cells",.14),("selection","favorable windows")):
+            metrics=science_metrics();metrics["loading_protocol"][key]=value
+            with self.subTest(field=key),self.assertRaises(ValueError):
+                qualify.completion("test_pixelboats_maritime_science",science_log(metrics))
+
+    def test_science_retains_truthful_adverse_short_windows(self):
+        metrics=science_metrics();row=metrics["vessel_population"][0]
+        row["loaded"]["mean_y"]=89.5
+        row["short_window_loading"].update(difference=-.5,passed=False,loaded_mean_y=89.5)
+        accepted=qualify.completion("test_pixelboats_maritime_science",science_log(metrics))
+        self.assertIs(accepted["metrics"]["vessel_population"][0]["short_window_loading"]["passed"],False)
+        row["short_window_loading"]["passed"]=True
+        with self.assertRaises(ValueError):
+            qualify.completion("test_pixelboats_maritime_science",science_log(metrics))
 
     def test_marine_voyage_requires_two_exact_continued_lifetimes(self):
         base = next(row["completion"] for row in self.report["results"] if row["name"] == "test_pixelboats_marine_voyage")
@@ -790,7 +848,7 @@ class QualificationEvidence(unittest.TestCase):
 
     def test_maritime_graphics_require_finite_clocks_and_valid_acknowledgements(self):
         base = next(row["completion"] for row in self.report["results"] if row["name"] == "test_pixelboats_large_world_display")
-        for field,value in (("frame_wall_ms",{}),("native_step_ms",{"count":0}),("pending_compact_enabled",True)):
+        for field,value in (("frame_wall_ms",{}),("native_step_ms",{"count":0}),("pending_compact_enabled",True), ("play_native_ticks",178),("play_native_ticks",179),("play_native_ticks",180.0),("play_physical_ticks",179)):
             receipt = copy.deepcopy(base)
             receipt["performance"][field] = value
             with self.subTest(field=field),self.assertRaises(ValueError):

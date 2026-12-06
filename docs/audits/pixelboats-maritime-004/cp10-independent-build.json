@@ -1,0 +1,178 @@
+{
+  "actual_pinned_dependency_download_checks_passed": true,
+  "all_unique_git_inputs_checked": 2019,
+  "artifact_archives": [
+    {
+      "bytes": 2366945,
+      "id": 15984569188,
+      "sha256": "1b54d1fb03c4a9ec510de61221d5a0240e499a478c8f5bb129ebc1ce377efa15",
+      "url": "https://github.com/techrote/cybersand/actions/runs/47642228860/artifacts/15984569188"
+    },
+    {
+      "bytes": 2704013,
+      "id": 15984419770,
+      "sha256": "3b09e211ce17163c431418a356c76417d7ba863e87a35d3a3662bb67fb5b9878",
+      "url": "https://github.com/techrote/cybersand/actions/runs/47642228860/artifacts/15984419770"
+    },
+    {
+      "bytes": 2391887,
+      "id": 15984818491,
+      "sha256": "bcd65d13c1281488b039696d185258843fafbfb822d434b5797b387c4e1ec2e3",
+      "url": "https://github.com/techrote/cybersand/actions/runs/47642228860/artifacts/15984818491"
+    }
+  ],
+  "artifacts": [
+    {
+      "artifact_id": 15984569188,
+      "binary_path": "/tmp/pixelboats-cp10-evidence/15984569188/libcybersand_native.linux.x86_64.so",
+      "bytes": 5969568,
+      "manifest_sha256": "62ef9d430a9349aefb485cf3449d0a9b8c45a5ee7133c8b4d70cc0090ecb7c9d",
+      "platform": "linux",
+      "sha256": "fccac0acf2ad4e85dcf3d3d7180ec0915af57d4511d5540c8533b1f86501874f",
+      "toolchain": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\nGNU ld (GNU Binutils for Ubuntu) 2.42\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or (at your option) a later version.\nThis program has absolutely no warranty.\n"
+    },
+    {
+      "artifact_id": 15984419770,
+      "binary_path": "/tmp/pixelboats-cp10-evidence/15984419770/cybersand_native.windows.x86_64.dll",
+      "bytes": 7185408,
+      "manifest_sha256": "a846c499092ed58f807a6f841c78ee973183dce83961018c6333c0bad4cebbb9",
+      "platform": "windows",
+      "sha256": "19d0e5248b1e4d752cd91ecb49adb932fb37811641f7dc433d4c40efa80f7fe3",
+      "toolchain": "clang version 23.1.0 (https://github.com/llvm/llvm-project.git ea7d852a70e8bdfaf601d6626a760f9771b2c4b4)\nTarget: x86_64-w64-windows-gnu\nThread model: posix\nInstalledDir: /home/runner/work/_temp/llvm-mingw/bin\nConfiguration file: /home/runner/work/_temp/llvm-mingw/bin/x86_64-w64-windows-gnu.cfg\n"
+    }
+  ],
+  "audit_utc": "2026-12-06T11:27:59.894936+00:00",
+  "both_platform_input_maps_identical": true,
+  "build_input_count": 1894,
+  "early_contract_tests": 53,
+  "early_script_parse_complete": true,
+  "execution_scope": "binary/source/build admission only; actual-engine and campaign results remain separate",
+  "limitations": [
+    "Fresh exact-source pinned build admission only; full source and portable acceptance remain pending.",
+    "CP10 corrects blocked apertures and contiguous fractional Water head. The original source, expedition and extracted populations remain mandatory.",
+    "CP08 Linux Barge and Windows Platform science failures remain adverse. No threshold, duration or population changed in CP10."
+  ],
+  "linux_abi": "Linux runtime floor passed: GLIBC_2.34 bundle (CyberSand GLIBC_2.33, GLIBCXX_3.4.30, CXXABI_1.3.9; Rapier2D GLIBC_2.34)",
+  "max_imported_glibc": "2.33",
+  "native_input_changes_from_cp09": [
+    "godot/native_extension/pixelboat_flooding.inc"
+  ],
+  "native_input_count": 125,
+  "original_build_logs": [
+    {
+      "bytes": 59960,
+      "gzip_sha256": "5e1e6b7992555a13fc983601225e0756bebb5cea8e8837d9ef142f42cbdcb690",
+      "name": "build-linux-godot-cpp.log",
+      "sha256": "04475e818d52f781c8dda26e38fa4859e79d0ffe4fecebe111176a1deefedf60"
+    },
+    {
+      "bytes": 22456,
+      "gzip_sha256": "b8a19a19ef37f56054addd0c385d07d273204697014b6167acb1cb5c2625972c",
+      "name": "build-linux-native.log",
+      "sha256": "9dccacdbadccc4db021dab1afc59b0a767afc2f3bfce635942d2edea282627b8"
+    },
+    {
+      "bytes": 59964,
+      "gzip_sha256": "7c3789dd9f6941bed5c9862b20672faf0fedc0a7be272010dd3d4d9865145731",
+      "name": "build-windows-godot-cpp.log",
+      "sha256": "448ef3f7b3633becc58dc0c08a6acb56d9d5bf7b705ab4e03201eb309890a0ac"
+    },
+    {
+      "bytes": 1953,
+      "gzip_sha256": "edcd08cc4efef36b7b3d2a4a3e0f200a68a70fae573aa4c6469a067caa8a2368",
+      "name": "build-windows-native.log",
+      "sha256": "d8526a75e8813433b4ab6aaecf2fb1e1b60ffc847485b89ea3ec0ed46ad257bc"
+    },
+    {
+      "bytes": 74816,
+      "gzip_sha256": "892aafe4852c6da1f393cb245727470ba412ac48f50387ea518db9c84d14f799",
+      "name": "early-import.log",
+      "sha256": "2c95673d69d4dbed854c2b5f0718708e97548d402475b6a249a7d994ac5e4906"
+    },
+    {
+      "bytes": 15028,
+      "gzip_sha256": "a386c122f17546878b2a3e6207e89178b809e19011cf293247f26c33ae815f72",
+      "name": "early-parse.log",
+      "sha256": "bd96db7f2b05ae1b13349b67269a494ca76ce65f083cc0f556900807322f7472"
+    },
+    {
+      "bytes": 360,
+      "gzip_sha256": "c5752b90f512396ba8b3f91239fc8983111f8a393c38f0bea0a73e638ad23c15",
+      "name": "evaluator-contract.log",
+      "sha256": "1646393f03b6090fa876f313d5a8119d8a093ec325332e5a65e362a200e08683"
+    },
+    {
+      "bytes": 122,
+      "gzip_sha256": "69a91e40cf2c214fbb60b7ed63dcde3ed0d769ac4b80f1e14dba46a67ac0ee3f",
+      "name": "godot-cpp-fetch.log",
+      "sha256": "ffeb049084b225c9efc2479e4d9ecddb9a26afee6042a6bcb9b298143b28a0b2"
+    },
+    {
+      "bytes": 476,
+      "gzip_sha256": "c0aa0b9acf025e05a2561d901a92ee3c885745e24a7ae27cdfefd294bc630c1a",
+      "name": "godot-download.log",
+      "sha256": "13fd71a78804761a7e30bc6d7b35d6cbd1ff828ed2a362910ceba3438462765c"
+    },
+    {
+      "bytes": 120,
+      "gzip_sha256": "1c6dc69a22a6e994fbd06a541090ac4493300237e7752308ba93cc8b6cf13fc3",
+      "name": "linux-abi-floor.log",
+      "sha256": "4ffe4701650ea55c729c88d89ed92ef01dfb620c95d2c70bec295b457c2d2d3e"
+    },
+    {
+      "bytes": 530,
+      "gzip_sha256": "20b577190f7ca6c02b9c30f6bdd3509db4f9a3b314386203784e4699aa9fcd3f",
+      "name": "linux-toolchain.txt",
+      "sha256": "9287ae420e009122544b9d080d930e28be1c69e4af079524fa616c3340548363"
+    },
+    {
+      "bytes": 397,
+      "gzip_sha256": "e35e0f6e25ae754abca518c631745b46d81790527737f48ba407d779eb86860e",
+      "name": "llvm-download.log",
+      "sha256": "9914ed170435617b2c3d76e003ee417422f7678b058feab150e72a2c58a07751"
+    },
+    {
+      "bytes": 280,
+      "gzip_sha256": "22577ad3c0e5a670dde468a0f352ea10e69ec48ba539accb1520cba82610ae98",
+      "name": "provider.json",
+      "sha256": "4e64d073155dc5a1655bf13eb2060b8f9930ba169e749c6ec486ba2248b1618f"
+    },
+    {
+      "bytes": 358,
+      "gzip_sha256": "3a92fb85dbba500c769e2a7ae047bb04b09ac1efbab35fa039f74d8f9d871b0a",
+      "name": "scons.log",
+      "sha256": "5eada33e08a1a95ff4bc9ad7cd85a2c2cee16386eb353aebdc7fca911a3ef0db"
+    },
+    {
+      "bytes": 41,
+      "gzip_sha256": "18e8aadf710987d8f745689c8702ef678c9d9a3de6a9042e367742276c945acb",
+      "name": "source-commit.txt",
+      "sha256": "62bcd0459d441289127c03b36475430779350f7b3685c52fffb6d807520d791c"
+    },
+    {
+      "bytes": 41,
+      "gzip_sha256": "733ef8b8ec7a4f164d5e26fae622540134007713814a9623cae4ef4243ad9fc5",
+      "name": "source-tree.txt",
+      "sha256": "e899407169a3179ab98e0b15e664e80cb21d64cee5f83cc45c3ad47c8de023f8"
+    },
+    {
+      "bytes": 295,
+      "gzip_sha256": "e9d32528c2a0a78a15fbe73c4d0bcaf2c0e8e4c1b15a9f6f18d0aeddfdde173a",
+      "name": "windows-toolchain.txt",
+      "sha256": "5e3329b7077d5d2e86b9c5fbd00b85dc8c189d927b997c57451eb91614ebb13f"
+    },
+    {
+      "bytes": 207418,
+      "gzip_sha256": "e19a0eacde3d9aaa56c06ad7d8efa10a6914256d7dfc63ca260d110f61e02a23",
+      "name": "build-job.log",
+      "sha256": "6cd61642b21db8ae6e5a207a8b40753f89ae20bd91557f6c1e856a6e752c2886"
+    }
+  ],
+  "pinned_build_complete": true,
+  "run_id": 47642228860,
+  "schema": "cybersand-pixelboats-independent-build-v1",
+  "source_commit": "670855ce1442411cce0728fd4e4634bc682529c6",
+  "source_tree": "41e364d9c8efafce715404f853b1b7b5b479ae95",
+  "unchanged_glibc_floor": "2.34",
+  "undefined_hypot": false
+}
