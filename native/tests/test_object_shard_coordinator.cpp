@@ -3416,6 +3416,14 @@ void m5_full_roster_reference_hold_preserves_inventory() {
     check_population_balance(c);
     std::printf("M5_NATIVE_PLACEMENT credited_atoms=%zu roster=16 actual_world_ticks=2 terrain_receipts=SYNTHETIC\n",
         candidate.capture.atoms.size());
+    std::printf("M5_OBSTRUCTED_DEPOSITION_V2 {\"schema\":\"cybersand.objectshard.obstructed-deposition.v2\","
+        "\"ok\":true,\"blocker_material\":\"RedBrick\",\"insertion\":\"Coordinator::edit\","
+        "\"insertion_frontier\":\"hold_complete_before_placement_prepare\","
+        "\"blocked_outcome\":\"DestinationUnavailable\",\"source_held_atoms\":%zu,"
+        "\"world_ticks_while_held\":1,\"removal\":\"Coordinator::edit Empty\","
+        "\"placement\":\"Accepted\",\"terrain_ack\":\"Accepted\","
+        "\"physical_receipts\":\"SYNTHETIC\",\"exact_original_credit\":false}\n",
+        candidate.capture.atoms.size());
 }
 
 void m4_fragmentation_is_exact_staged_and_conserves_rigid_velocity() {
