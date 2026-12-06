@@ -184,8 +184,10 @@ class OptimizationCustody(unittest.TestCase):
         self.assertEqual(result["mission"], optimization.ADMISSION_CLOSURE_MISSION)
         self.assertFalse(result["runtime_execution"])
         for mission, paths in optimization.MISSION_PATHS.items():
-            if mission != optimization.ADMISSION_CLOSURE_MISSION:
+            if mission not in (optimization.ADMISSION_CLOSURE_MISSION,
+                               optimization.FOUNDATION_PERFORMANCE_CLOSURE_MISSION):
                 self.assertNotIn(self.shader, paths)
+            if mission != optimization.ADMISSION_CLOSURE_MISSION:
                 self.refuse([self.entry, {**shader, "mission": mission}])
         self.assertEqual(optimization.MISSION_PATHS[optimization.ADMISSION_CLOSURE_MISSION],
                          frozenset((self.shader,)))
@@ -200,6 +202,26 @@ class OptimizationCustody(unittest.TestCase):
             self.assertNotIn(name, optimization.MISSION_PATHS[optimization.ADMISSION_CLOSURE_MISSION])
         shader = self.successor_entry(self.shader, mission=optimization.ADMISSION_CLOSURE_MISSION)
         old = self.successor_entry(mission=optimization.MECHANICAL_CONVERGENCE_MISSION)
+        self.refuse([self.entry, shader, old])
+
+    def test_foundation_presentation_admits_only_its_exact_retained_shader(self):
+        mission = optimization.FOUNDATION_PERFORMANCE_CLOSURE_MISSION
+        self.assertEqual(optimization.MISSION_PATHS[mission], frozenset((self.shader,)))
+        shader = self.successor_entry(self.shader, mission=mission)
+        entries = [self.entry, shader]
+        result = self.check(entries)
+        self.assertEqual(result["mission"], mission)
+        self.assertFalse(result["runtime_execution"])
+        self.refuse([self.entry, {**shader, "from_lf_sha256": "0" * 64}])
+        self.refuse([self.entry, {**shader, "to_lf_sha256": "0" * 64}])
+        self.write(self.shader, b"unreviewed presentation successor\n")
+        self.refuse(entries)
+
+    def test_foundation_presentation_cannot_admit_native_laws_or_resume_old_missions(self):
+        mission = optimization.FOUNDATION_PERFORMANCE_CLOSURE_MISSION
+        self.refuse([{**self.entry, "mission": mission}])
+        shader = self.successor_entry(self.shader, mission=mission)
+        old = self.successor_entry(self.header, mission=optimization.LIQUID_PREFLIGHT_MISSION)
         self.refuse([self.entry, shader, old])
 
     def test_cumulative_wave_registration_cannot_erase_a_bad_historical_wave_transition(self):

@@ -22,6 +22,7 @@ NATIVE_CONVERGENCE_MISSION = "CUMULATIVE-PRODUCTION-CONVERGENCE-COMPLETION-002"
 MECHANICAL_CONVERGENCE_MISSION = "CUMULATIVE-MECHANICAL-RECONCILIATION-001"
 ADMISSION_CLOSURE_MISSION = "CUMULATIVE-PRODUCTION-ADMISSION-CLOSURE-001"
 LIQUID_PREFLIGHT_MISSION = "CUMULATIVE-LIQUID-NATIVE-RECONCILIATION-PREFLIGHT-001"
+FOUNDATION_PERFORMANCE_CLOSURE_MISSION = "CUMULATIVE-FOUNDATION-PERFORMANCE-CLOSURE-002"
 # This single new path belongs exclusively to the accepted-liquid source join.
 LIQUID_PREFLIGHT_ONLY_PATHS = frozenset(("native/src/world_inertial.inc",))
 # Renderer source admission is exclusive to this later programme. It cannot
@@ -79,10 +80,12 @@ MISSION_PATHS = {
         "native/src/world_wave.inc",
         "native/src/world_inertial.inc",
     )),
+    FOUNDATION_PERFORMANCE_CLOSURE_MISSION: PALETTE_ADMISSION_PATHS,
 }
 MISSION_ORDER = {MISSION: 0, CONVERGENCE_MISSION: 1, PERFORMANCE_CLOSURE_MISSION: 2,
                  NATIVE_CONVERGENCE_MISSION: 3, MECHANICAL_CONVERGENCE_MISSION: 4,
-                 ADMISSION_CLOSURE_MISSION: 5, LIQUID_PREFLIGHT_MISSION: 6}
+                 ADMISSION_CLOSURE_MISSION: 5, LIQUID_PREFLIGHT_MISSION: 6,
+                 FOUNDATION_PERFORMANCE_CLOSURE_MISSION: 7}
 ABSENT = "0" * 64
 FIELDS = frozenset(("path", "source_commit", "from_lf_sha256", "to_lf_sha256", "record", "mission"))
 
@@ -235,6 +238,24 @@ TRANSITIONS += (
      "to_lf_sha256": "1f45bca862309f5892ebd3416358fce5b8d7967f9448bf1593e25dacaa65a231",
      "record": "docs/audits/cumulative-liquid-native-reconciliation-preflight-001/C2B-PROTECTED-SOURCE.md",
      "mission": LIQUID_PREFLIGHT_MISSION},
+)
+
+
+# Exact retained presentation correction; this does not admit runtime results,
+# earlier rejected experiments, other shader paths, or future working-tree bytes.
+TRANSITIONS += (
+    {"path": "godot/shaders/material_palette.gdshader",
+     "source_commit": "fdcf4f6ae761a148efed41cd722ab8d75d6922cd",
+     "from_lf_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32",
+     "to_lf_sha256": "d1e8e7d7a4a28ed600d89d10b4e8350d93d6710fa8c1ba8234e4c8856d2d6a2b",
+     "record": "docs/audits/cumulative-foundation-performance-closure-002/palette-source-admission.md",
+     "mission": FOUNDATION_PERFORMANCE_CLOSURE_MISSION},
+    {"path": "godot/shaders/material_palette.gdshader",
+     "source_commit": "dacc837fe4a6d1b6a67661764c028ad91f24fd4f",
+     "from_lf_sha256": "d1e8e7d7a4a28ed600d89d10b4e8350d93d6710fa8c1ba8234e4c8856d2d6a2b",
+     "to_lf_sha256": "03a49d5316f232281b479da516aba544826e03e5cc2d5f8176229984e6f7500f",
+     "record": "docs/audits/cumulative-foundation-performance-closure-002/palette-source-admission.md",
+     "mission": FOUNDATION_PERFORMANCE_CLOSURE_MISSION},
 )
 
 

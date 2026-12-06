@@ -140,7 +140,8 @@ def inventory(root):
 
 def source_custody():
     result = qualify.source_custody(True)
-    scopes = ('tools/rapier_production', 'tools/rapier_production_extracted', 'tools/rapier_mechanical_consumers',
+    scopes = ('tools/cumulative_runtime_preflight', '.github/workflows/cumulative-runtime-delivery-001.yml',
+              'tools/rapier_production', 'tools/rapier_production_extracted', 'tools/rapier_mechanical_consumers',
               'tools/rapier_consumer_contracts', 'tools/cumulative_mechanical', 'research/rapier-backend-repair-001',
               '.github/workflows/cumulative-mechanical-001.yml',
               '.github/workflows/mechanical-consumer-candidate.yml',

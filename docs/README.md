@@ -45,6 +45,10 @@ individual-stage native preview and approval.
 The #780/#784 integration prerequisites are complete; this successor's actual
 source, Windows extraction and owner acceptance remain separately recorded.
 
+## Cumulative presentation performance closure
+
+[Foundation performance closure002](audits/cumulative-foundation-performance-closure-002/README.md) is the Draft/HOLD corrective successor to #958. Implementation, focused rendering, full cumulative and portable qualification remain distinct.
+
 ## Cumulative native performance foundation
 
 [MAINLINE-CONVERGENCE-002 owner evaluation](operations/mainline-convergence-owner.md)

@@ -1,5 +1,6 @@
 #include "cyber_native_cell_world.hpp"
 #include "worker_poll_wait.hpp"
+#include "presentation_particle_bounds.hpp"
 #include "cybersand/hard_surface_rectangles.hpp"
 
 #include "cybersand/material_rules.hpp"
@@ -75,6 +76,22 @@ Ref<CyberNativeCellWorld> CyberNativeCellWorld::create_gameplay_world() {
 
 CyberNativeCellWorld::~CyberNativeCellWorld() = default;
 
+PackedInt32Array CyberNativeCellWorld::presentation_particle_bounds(
+    const PackedByteArray& cells, Vector2i extent, std::int64_t channels) {
+    const auto bounds = cybersand::presentation::particle_bounds(
+        std::span<const std::uint8_t>(cells.ptr(), static_cast<std::size_t>(cells.size())),
+        extent.x, extent.y, channels);
+    PackedInt32Array result;
+    if (!bounds.valid) return result;
+    result.resize(4);
+    auto* values = result.ptrw();
+    values[0] = bounds.left;
+    values[1] = bounds.top;
+    values[2] = bounds.right;
+    values[3] = bounds.bottom;
+    return result;
+}
+
 void CyberNativeCellWorld::record_native_failure(const char* operation, const char* detail) const noexcept {
     if (world_) world_->quarantine_external_coupling();
     if (workbench_) workbench_->valid = false;
@@ -111,6 +128,9 @@ Dictionary CyberNativeCellWorld::native_failure_status() const {
 }
 
 void CyberNativeCellWorld::_bind_methods() {
+    ClassDB::bind_static_method("CyberNativeCellWorld",
+        D_METHOD("presentation_particle_bounds", "cells", "extent", "channels"),
+        &CyberNativeCellWorld::presentation_particle_bounds);
     ClassDB::bind_method(D_METHOD("mechanical_owner_bind", "request"), &CyberNativeCellWorld::mechanical_owner_bind);
     ClassDB::bind_method(D_METHOD("mechanical_owner_retire", "request"), &CyberNativeCellWorld::mechanical_owner_retire);
     ClassDB::bind_method(D_METHOD("mechanical_interval_begin", "request"), &CyberNativeCellWorld::mechanical_interval_begin);

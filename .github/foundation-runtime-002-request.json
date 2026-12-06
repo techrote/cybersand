@@ -1,0 +1,7 @@
+{
+  "checkpoint": "P4",
+  "purpose": "Fresh pinned runtimes and compiler-free portable evaluator for explicit base-level palette sampling, retaining the full production presentation contract",
+  "disposition": "Experimental / Draft / HOLD",
+  "source": "workflow github.sha; do not reuse earlier source receipts",
+  "requested_utc": "2026-12-06T08:34:00Z"
+}

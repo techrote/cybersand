@@ -19,6 +19,7 @@ uniform vec4 ambient_source_bounds = vec4(0.0);
 uniform float sample_radius_px : hint_range(1.0, 12.0, 0.5) = 4.0;
 // Shared with the palette pass; negative keeps the engine TIME.
 uniform float presentation_time_override = -1.0;
+varying flat float neutral_rows_have_zero_emission;
 
 float presentation_time() {
 	return presentation_time_override >= 0.0 ? presentation_time_override : TIME;
@@ -76,15 +77,22 @@ vec3 emission_at(vec2 world_pixel) {
 	int material_id = int(floor(cell.r * 255.0 + 0.5));
 	float condition = cell.g * condition_projection_enabled;
 	float program_v = (float(material_id) + 0.5) / 256.0;
-	vec4 curve_value = texture(material_program_lut, vec2(0.375, program_v));
 	vec4 alpha_emission = texture(material_program_lut, vec2(0.625, program_v));
-	vec4 emission_program = texture(material_program_lut, vec2(0.875, program_v));
-	float response = smoothstep(curve_value.x, curve_value.y, condition);
-	float intensity = mix(alpha_emission.z, alpha_emission.w, response);
-	int flair = int(floor(emission_program.a + 0.5));
-	float multiplier = flair_emission_multiplier(flair, world_pixel);
-	if (material_id == 127) { // phosphor afterglow breathes slowly
-		multiplier *= 0.80 + 0.20 * sin(presentation_time() * 0.8 + world_pixel.x * 0.05);
+	vec4 emission_program = vec4(0.0);
+	float intensity = 0.0;
+	float multiplier = 1.0;
+	if (any(notEqual(alpha_emission.zw, vec2(0.0)))) {
+		vec4 curve_value = texture(material_program_lut, vec2(0.375, program_v));
+		emission_program = texture(material_program_lut, vec2(0.875, program_v));
+		float response = smoothstep(curve_value.x, curve_value.y, condition);
+		intensity = mix(alpha_emission.z, alpha_emission.w, response);
+		if (intensity != 0.0 && any(notEqual(emission_program.rgb, vec3(0.0)))) {
+			int flair = int(floor(emission_program.a + 0.5));
+			multiplier = flair_emission_multiplier(flair, world_pixel);
+			if (material_id == 127) {
+				multiplier *= 0.80 + 0.20 * sin(presentation_time() * 0.8 + world_pixel.x * 0.05);
+			}
+		}
 	}
 	return emission_program.rgb * intensity * multiplier;
 }
@@ -92,6 +100,15 @@ vec3 emission_at(vec2 world_pixel) {
 bool zero_emission_endpoints(float material_id) {
 	vec2 endpoints = texture(material_program_lut, vec2(0.625, (material_id + 0.5) / 256.0)).zw;
 	return all(equal(endpoints, vec2(0.0)));
+}
+
+void vertex() {
+	// The four-ID source certificate is uniform over the quad. Preserve the
+	// original live-LUT check, once per vertex instead of once per fragment.
+	// In-place program texture edits remain visible on the next actual draw.
+	neutral_rows_have_zero_emission = float(zero_emission_endpoints(0.0)
+		&& zero_emission_endpoints(2.0) && zero_emission_endpoints(3.0)
+		&& zero_emission_endpoints(58.0));
 }
 
 void fragment() {
@@ -102,8 +119,7 @@ void fragment() {
 	bool outside_sources = ambient_bounds_valid && (
 		any(lessThan(sample_origin, ambient_source_bounds.xy - reach)) ||
 		any(greaterThanEqual(sample_origin, ambient_source_bounds.zw + reach)));
-	if ((ambient_sources_absent || outside_sources) && zero_emission_endpoints(0.0) && zero_emission_endpoints(2.0)
-			&& zero_emission_endpoints(3.0) && zero_emission_endpoints(58.0)) {
+	if ((ambient_sources_absent || outside_sources) && neutral_rows_have_zero_emission > 0.5) {
 		COLOR = vec4(0.0);
 	} else {
 		float radius = sample_radius_px;

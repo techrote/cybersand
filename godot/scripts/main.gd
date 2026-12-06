@@ -2,6 +2,8 @@ extends Control
 
 const MaterialPublisher = preload("res://scripts/blit_material_publisher.gd")
 const FullImageRingPublisher = preload("res://scripts/full_image_ring_publisher.gd")
+const PalettePresentationCache = preload("res://scripts/palette_presentation_cache.gd")
+const PresentationParticleBounds = preload("res://scripts/presentation_particle_bounds.gd")
 const MaterialPublicationDeadline = preload("res://scripts/material_publication_deadline.gd")
 const MaterialPublicationSteps = preload("res://scripts/material_publication_steps.gd")
 const PixelCamera = preload("res://scripts/pixel_camera_transform.gd")
@@ -384,6 +386,9 @@ const MATERIAL_GROUP_FIRST_IDS: Array[int] = [
 @onready var status_label: Label = $Layout/Status
 @onready var course_timing_label: Label = $Layout/CourseTiming
 @onready var world_shader: ShaderMaterial = world_view.material as ShaderMaterial
+var _palette_presentation_cache = PalettePresentationCache.new()
+var _palette_cache_requested := not OS.has_feature("web") \
+	and OS.get_environment("CYBERSAND_PALETTE_CACHE") != "0"
 @onready var test_rigid_body_1: RigidBody2D = $RigidBodies/TestBody1
 @onready var test_rigid_body_2: RigidBody2D = $RigidBodies/TestBody2
 @onready var test_rigid_body_3: RigidBody2D = $RigidBodies/TestBody3
@@ -1381,7 +1386,7 @@ func _microscenario_installed(definition: Dictionary) -> void:
 			world_extent = extent
 			image = Image.create_empty(extent.x,extent.y,false,render_image_format)
 			create_render_textures()
-			world_view.texture = texture
+			world_view.texture = null if _initial_workbench_presentation_pending else texture
 			configure_material_textures(world_shader)
 		shared_workbench.installed(pending_microscenario_apply.workbench)
 		if pending_microscenario_apply.has("persistent_authoring"):
@@ -2008,6 +2013,7 @@ var _material_publication_last: Dictionary = {}
 var _material_pending_rectangles := PackedInt32Array()
 var _material_image_patch_usec: int = 0
 var _check_ambient_sources := OS.get_environment("CYBERSAND_WORKBENCH_EMPTY_EFFECTS") == "1"
+var _presentation_particle_bounds := PresentationParticleBounds.new()
 var _ambient_sources_absent := false
 var _ambient_source_bounds := Rect2i()
 var _ambient_bounds_valid := false
@@ -2239,6 +2245,12 @@ func apply_player_environment_profile(candidate: Dictionary) -> void:
 
 
 func _ready() -> void:
+	# The generic laboratory image is not the requested Workbench world. Keep
+	# its TextureRect in layout, but do not submit that placeholder material to
+	# the driver before the requested native world has actually been installed.
+	_initial_workbench_presentation_pending = DisplayServer.get_name() != "headless" \
+		and get_tree().get_meta("cybersand_feature", "") == "shared_workbench" \
+		and not _workbench_submission_requested
 	_launcher_ready_progress("main_ready_begin",true)
 	if not _launcher_ready_receipt.is_empty():
 		RenderingServer.frame_pre_draw.connect(func() -> void: _launcher_ready_progress("first_render_submission",true),CONNECT_ONE_SHOT)
@@ -2267,7 +2279,11 @@ func _ready() -> void:
 			_workbench_submission_refusal = "engine_atomic_admission_unavailable"
 	_material_deadline.configure(_material_deadline_hz)
 	_configure_material_steps()
+	# Each Main owns its presentation bindings and optional render target.
+	world_shader = world_shader.duplicate() as ShaderMaterial
+	world_view.material = world_shader
 	world_shader.shader = CyberPaletteShader.for_current_renderer(world_shader.shader)
+	world_shader.set_shader_parameter("palette_cache_enabled", false)
 	# Consume before any early return, so a later unrelated scene cannot inherit
 	# an abandoned recovery. SceneTree retires old Main/_exit_tree before this
 	# fresh scene's _ready starts its worker. The envelope contains copied values.
@@ -2408,7 +2424,7 @@ func _ready() -> void:
 	_launcher_ready_progress("render_textures_created",true)
 	material_appearance_lut = CyberMaterialAppearanceLut.create_texture()
 	material_appearance_program = CyberMaterialAppearanceLut.create_program_texture()
-	world_view.texture = texture
+	world_view.texture = null if _initial_workbench_presentation_pending else texture
 	configure_material_textures(world_shader)
 	world_shader.set_shader_parameter("material_lut", material_appearance_lut)
 	world_shader.set_shader_parameter("material_program_lut", material_appearance_program)
@@ -2420,6 +2436,10 @@ func _ready() -> void:
 		)
 	)
 	setup_glow_pipeline()
+	# Godot renders sibling SubViewports in activation order. The palette
+	# samples the vapour target selected for this draw, so its cache must be
+	# created after both history targets, before the final root canvas.
+	_palette_presentation_cache.initialize(self)
 	snapshot_blend_start_usec = Time.get_ticks_usec()
 	if latest_snapshot != null and initial_render_uploaded:
 		last_uploaded_render_snapshot_serial = latest_snapshot.render_snapshot_serial
@@ -2440,6 +2460,16 @@ func _ready() -> void:
 	if feature == "shared_workbench":
 		shared_workbench = load("res://scripts/shared_workbench.gd").new()
 		shared_workbench.setup(self,recovery.get("workbench",{}),recovery.get("workbench_sources",{}))
+		if _initial_workbench_presentation_pending:
+			_initial_workbench_label = Label.new()
+			_initial_workbench_label.name = "OpeningWorkbench"
+			_initial_workbench_label.text = "Opening Workbench…"
+			_initial_workbench_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			_initial_workbench_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			_initial_workbench_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			world_view.add_child(_initial_workbench_label)
+			_initial_workbench_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+			_palette_presentation_cache.disable("awaiting_requested_workbench")
 		_launcher_ready_progress("workbench_requested",true)
 		# These legacy launchers are normally hidden behind the Workbench. If a
 		# caller reveals either, refresh its text and enabled state immediately.
@@ -2470,6 +2500,7 @@ func _notification(what: int) -> void:
 
 
 func _exit_tree() -> void:
+	_palette_presentation_cache.disable("owner_exit")
 	var mechanical_retirement_pending: bool = false
 	if workbench_mechanics != null:
 		# SceneTree.root is removing Main here. The component owns a sibling
@@ -2514,6 +2545,11 @@ func _exit_tree() -> void:
 
 
 var _publication_detail_trace: bool = OS.get_environment("CYBERSAND_DIAG_COMMON_OBSERVER") != "1"
+var _initial_workbench_presentation_pending := false
+var _initial_workbench_draw_pending := false
+var _initial_workbench_world_drawn := false
+var _initial_workbench_draw_generation: int = -1
+var _initial_workbench_label: Label
 var _launcher_ready_receipt: String = OS.get_environment("CYBERSAND_LAUNCH_READY_RECEIPT")
 var _launcher_ready_frames: int = 0
 var _launcher_ready_progress_count: int = 0
@@ -2606,6 +2642,7 @@ func _process(delta: float) -> void:
 			_present_physical_actor_overlay({})
 	if _flight_pacing: _service_held_flight_callback()
 	update_worker_frame_state()
+	_advance_initial_workbench_presentation()
 	var foundation_shader_start: int = Time.get_ticks_usec() if _foundation_timing else 0
 	if not workbench_presentation_submission_enabled(): update_shader_parameters()
 	if _foundation_timing: _foundation_shader_usec = Time.get_ticks_usec() - foundation_shader_start
@@ -2626,6 +2663,61 @@ func _process(delta: float) -> void:
 	if _pubpres_trace_enabled:
 		_pubpres_packet_observed("main_process_exit", causal_started_usec, null, {})
 	if _foundation_timing: _foundation_process_usec = Time.get_ticks_usec() - foundation_start
+
+
+func _initial_workbench_world_installed() -> bool:
+	if shared_workbench == null or shared_workbench.applied.is_empty() \
+		or not pending_microscenario_apply.is_empty() or _pending_physical_candidate != null \
+		or worker_start_error != OK or rapier_start_error != OK \
+		or latest_snapshot == null or latest_snapshot.simulation_failed \
+		or not _workbench_frame_error.is_empty() \
+		or last_uploaded_revision < 0 or last_uploaded_world_generation < 0 \
+		or last_uploaded_world_generation != latest_snapshot.render_world_generation \
+		or rapier_bridge.pending_hard_surface_chunks() != 0:
+		return false
+	var physics_required: bool = shared_workbench.applied.get("actors", []).size() > 0
+	return physics_required == (physical_actor_session != null) and (not physics_required \
+		or (rapier_bridge.is_initialized() and _actor_reset_receipt == 0 and _physical_terrain_ready))
+
+
+func _advance_initial_workbench_presentation() -> void:
+	if not _initial_workbench_presentation_pending: return
+	if not _initial_workbench_world_installed():
+		if is_instance_valid(_initial_workbench_label) and (simulation_worker.has_failed() \
+			or not microscenario_error.is_empty() or not _workbench_frame_error.is_empty() \
+			or worker_start_error != OK or rapier_start_error != OK):
+			_initial_workbench_label.text = "Workbench could not be opened. See the message above."
+		return
+	_initial_workbench_presentation_pending = false
+	_initial_workbench_draw_pending = true
+	world_view.texture = texture
+	set_glow_enabled(glow_enabled)
+	if is_instance_valid(_initial_workbench_label): _initial_workbench_label.queue_free()
+	# These hooks observe the real first requested-world draw. An earlier UI
+	# draw cannot satisfy installed-launcher readiness or shorten its deadline.
+	RenderingServer.frame_pre_draw.connect(_initial_workbench_frame_submitted)
+	RenderingServer.frame_post_draw.connect(_initial_workbench_frame_returned)
+
+
+func _initial_workbench_frame_submitted() -> void:
+	_initial_workbench_draw_generation = -1
+	if _initial_workbench_draw_pending and _initial_workbench_world_installed() \
+		and world_view.texture == texture and world_view.is_visible_in_tree() \
+		and world_view.size.x > 0.0 and world_view.size.y > 0.0:
+		_initial_workbench_draw_generation = last_uploaded_world_generation
+		_launcher_ready_progress("first_requested_world_submission", true)
+
+
+func _initial_workbench_frame_returned() -> void:
+	if not _initial_workbench_draw_pending or not _initial_workbench_world_installed() \
+		or _initial_workbench_draw_generation != last_uploaded_world_generation \
+		or world_view.texture != texture or not world_view.is_visible_in_tree():
+		return
+	_initial_workbench_world_drawn = true
+	_initial_workbench_draw_pending = false
+	_launcher_ready_progress("first_requested_world_return", true)
+	RenderingServer.frame_pre_draw.disconnect(_initial_workbench_frame_submitted)
+	RenderingServer.frame_post_draw.disconnect(_initial_workbench_frame_returned)
 
 
 # Opt-in installed-launcher qualification. Ordinary sessions never enter this
@@ -2653,6 +2745,9 @@ func _launcher_ready_progress(phase: String, immediate: bool = false) -> void:
 
 func _write_launcher_ready_receipt() -> void:
 	_launcher_ready_progress("awaiting_installed_world")
+	if _initial_workbench_presentation_pending or _initial_workbench_draw_pending:
+		_launcher_ready_frames = 0
+		return
 	if shared_workbench == null or shared_workbench.applied.is_empty() \
 		or not pending_microscenario_apply.is_empty() or _pending_physical_candidate != null \
 		or worker_start_error != OK or rapier_start_error != OK \
@@ -2680,6 +2775,8 @@ func _write_launcher_ready_receipt() -> void:
 		"executable_path":OS.get_executable_path(), "project_path":ProjectSettings.globalize_path("res://"),
 		"scene_path":scene_file_path,
 		"production_owned_requested":OS.get_cmdline_user_args().has("--rapier-production-owned"),
+		"first_requested_world_drawn":_initial_workbench_world_drawn,
+		"first_requested_world_draw_generation":_initial_workbench_draw_generation,
 		"workbench_installed":true,"world_generation":last_uploaded_world_generation,
 		"uploaded_revision":last_uploaded_revision,"snapshot_serial":latest_snapshot.serial,
 		"native_tick":latest_snapshot.tick_index,"pending_hard_chunks":0,
@@ -7896,6 +7993,11 @@ func _no_ambient_source(ids: Image) -> bool:
 
 
 func _reset_ambient_bounds(plane: Image) -> void:
+	# Atomic experimental submission selects its texture independently. Until
+	# that contract carries this value proof, retain its full particle shader.
+	# A presentation-only certificate cannot save work in a headless viewport.
+	_presentation_particle_bounds.reset(null if _workbench_submission_requested \
+		or DisplayServer.get_name() == "headless" else plane)
 	_ambient_source_bounds = Rect2i()
 	_ambient_sources_absent = false
 	_ambient_bounds_valid = _check_ambient_sources and shared_workbench != null and not _workbench_submission_requested \
@@ -7918,6 +8020,7 @@ func _reset_ambient_bounds(plane: Image) -> void:
 
 
 func _patch_ambient_bounds(plane: Image, area: Rect2i) -> void:
+	_presentation_particle_bounds.patch(plane, area)
 	if not _ambient_bounds_valid: return
 	# The old bound already contains every possible source in this patch.
 	if _ambient_source_bounds.has_area() and _ambient_source_bounds.encloses(area): return
@@ -8437,7 +8540,7 @@ func configure_material_textures(shader: ShaderMaterial, single: bool = false) -
 
 
 func _bind_material_texture_consumers() -> void:
-	if world_view != null: world_view.texture = texture
+	if world_view != null: world_view.texture = null if _initial_workbench_presentation_pending else texture
 	configure_material_textures(world_shader)
 	configure_material_textures(glow_source_shader, true)
 	for shader: ShaderMaterial in vapour_trail_shaders:
@@ -8481,6 +8584,7 @@ func set_material_publication_mode(mode: String) -> bool:
 func update_shader_parameters() -> void:
 	if world_shader == null:
 		return
+	_presentation_particle_bounds.bind(world_shader)
 	world_shader.set_shader_parameter("ambient_sources_absent",_ambient_sources_absent)
 	var bounds := Vector4(_ambient_source_bounds.position.x, _ambient_source_bounds.position.y,
 		_ambient_source_bounds.end.x, _ambient_source_bounds.end.y)
@@ -8565,6 +8669,11 @@ func update_shader_parameters() -> void:
 			"rigid_body_rotation_%d" % body_index,
 			body_transform.get_rotation()
 		)
+	var cache_screen: Transform2D = _world_view_screen_transform()
+	var cache_display := content_rect.size * Vector2(absf(cache_screen.x.x), absf(cache_screen.y.y))
+	_palette_presentation_cache.update(world_shader, texture, Vector2(current_view_size),
+		presentation_camera_origin(), cache_display,
+		_palette_cache_requested and world_view.is_visible_in_tree() and not _initial_workbench_presentation_pending)
 	if shared_workbench == null and showcase_presentation != null:
 		showcase_presentation.refresh()
 	if shared_workbench == null and blacksite_nine_presentation != null:
@@ -8808,10 +8917,10 @@ func setup_glow_pipeline() -> void:
 func set_glow_enabled(enabled: bool) -> void:
 	glow_enabled = enabled
 	if glow_overlay != null:
-		glow_overlay.visible = enabled
+		glow_overlay.visible = enabled and not _initial_workbench_presentation_pending
 	if glow_viewport != null:
 		glow_viewport.render_target_update_mode = (
-			SubViewport.UPDATE_ALWAYS if enabled else SubViewport.UPDATE_DISABLED
+			SubViewport.UPDATE_ALWAYS if enabled and not _initial_workbench_presentation_pending else SubViewport.UPDATE_DISABLED
 		)
 
 
