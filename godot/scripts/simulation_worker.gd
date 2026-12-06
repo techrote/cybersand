@@ -28,6 +28,7 @@ const PhysicalUsables = preload("res://scripts/physical_usable_runtime.gd")
 const PaintEditorExecutor = preload("res://scripts/workbench_paint_editor_executor.gd")
 const PersistentWorkerProtocol = preload("res://scripts/persistent_area_worker_protocol.gd")
 const MaterialAuditionMailbox = preload("res://scripts/material_audition_mailbox.gd")
+const MaterialPrimitivesMailbox = preload("res://scripts/material_primitives_mailbox.gd")
 const SIMULATION_HZ: float = 60.0
 const FIXED_TIMESTEP: float = 1.0 / SIMULATION_HZ
 const TICK_INTERVAL_USEC: int = 16667
@@ -49,6 +50,7 @@ const RENDER_CADENCE_TRACE_CAPACITY: int = 16384
 var _thread: Thread = Thread.new()
 var _mutex: Mutex = Mutex.new()
 var _material_audition := MaterialAuditionMailbox.new() # All access under _mutex.
+var _material_primitives := MaterialPrimitivesMailbox.new() # Instance-scoped; all access under _mutex.
 var _native_worker_request: int = int(ProjectSettings.get_setting("cybersand/native_worker_threads", 0))
 # The Linux test build uses the compiled native phased backend. Unsupported
 # platforms retain the script world as a functional compatibility fallback.
@@ -1509,10 +1511,122 @@ func _sample_worker_participation(now_usec: int) -> Dictionary:
 
 func _create_world():
 	if ClassDB.class_exists(&"CyberNativeCellWorld"):
-		var native_world: Object = ClassDB.class_call_static(&"CyberNativeCellWorld",&"create_gameplay_world") if _gameplay_water else ClassDB.instantiate(&"CyberNativeCellWorld")
+		var args := OS.get_cmdline_user_args()
+		var wetting := args.has("--sand-wetting")
+		var mechanisms := 15 if args.has("--endampen-all") else 0
+		var profiles := args.has("--material-primitives")
+		var opt_in := wetting or mechanisms != 0 or profiles
+		var factory := &"create_material_primitives_world"
+		var available := ClassDB.class_has_method(&"CyberNativeCellWorld",factory)
+		var startup_refusal := ""
+		var native_world: Object
+		if opt_in and available:
+			# Configuration precedes the first cell construction. Never clear a
+			# populated World merely to make a compact-state profile admissible.
+			native_world = ClassDB.class_call_static(&"CyberNativeCellWorld",factory,
+				_gameplay_water,wetting,mechanisms,profiles)
+			if native_world == null:
+				startup_refusal = "Native construction refused the requested material configuration."
+				native_world = ClassDB.class_call_static(&"CyberNativeCellWorld",&"create_gameplay_world") if _gameplay_water else ClassDB.instantiate(&"CyberNativeCellWorld")
+		else:
+			native_world = ClassDB.class_call_static(&"CyberNativeCellWorld",&"create_gameplay_world") if _gameplay_water else ClassDB.instantiate(&"CyberNativeCellWorld")
 		if native_world != null:
+			if native_world.has_method(&"get_material_primitives_configuration"):
+				_material_primitives.observe(native_world.get_material_primitives_configuration(),_world_generation)
+			if opt_in and not available:
+				startup_refusal = "This native build does not support the requested material configuration."
+			if not startup_refusal.is_empty():
+				_material_primitives.startup_refusal = startup_refusal
 			return native_world
+	if OS.get_cmdline_user_args().has("--sand-wetting") or OS.get_cmdline_user_args().has("--endampen-all") \
+			or OS.get_cmdline_user_args().has("--material-primitives"):
+		_material_primitives.startup_refusal = "Native material experiments require a matching native runtime."
 	return CyberCellWorld.new()
+
+
+func _material_primitives_refusal_locked() -> String:
+	if not _running: return "The native owner is stopped."
+	if _mechanical_lease_active or _mechanical_replacement_required:
+		return "Replace the mechanically owned session before changing native material options."
+	if _persistent_lease or _persistent_mode:
+		return "Native material options are unavailable during persistent-area ownership."
+	if _simulation_failed: return "The native World failed; recover it before changing material options."
+	if not _material_primitives.configuration.get("ok",false) \
+			or _material_primitives.observed_generation != _world_generation:
+		return "This native owner has no healthy material-configuration interface."
+	if _reset_requested or not _lab_request.is_empty() or _world_change_inflight \
+			or not _prepared_physical_publication.is_empty():
+		return "Wait for the pending native World replacement."
+	if _paint_holds_slot_locked() or _art_holds_slot_locked() or _legacy_edits_pending_locked() \
+			or _material_capture_holds_slot_locked():
+		return "Wait for the current native authoring transaction."
+	return ""
+
+
+func queue_material_primitives_configuration(kind: String, value: Variant,
+		expected_generation: int) -> Dictionary:
+	_mutex.lock()
+	var answer: Dictionary = _material_primitives.submit(kind,value,expected_generation,
+		_world_generation,_material_primitives_refusal_locked())
+	_mutex.unlock()
+	return answer
+
+
+func get_material_primitives_configuration() -> Dictionary:
+	_mutex.lock()
+	var answer: Dictionary = _material_primitives.snapshot(_world_generation)
+	answer["available"] = _material_primitives_refusal_locked().is_empty()
+	_mutex.unlock()
+	return answer
+
+
+func acknowledge_material_primitives_configuration(request_sequence: int) -> bool:
+	_mutex.lock()
+	var answer: bool = _material_primitives.acknowledge(request_sequence)
+	_mutex.unlock()
+	return answer
+
+
+func _refresh_material_primitives_configuration_locked() -> void:
+	# Exclusive owner only (or constructor before thread start). An observed
+	# generation belongs to this actual getter, never to a cached UI relabel.
+	if _mechanical_lease_active or _persistent_lease: return
+	if _material_primitives.observed_generation == _world_generation \
+			and _material_primitives.observed_failed == _simulation_failed: return
+	var observed: Dictionary = _world.get_material_primitives_configuration() \
+		if _world.has_method(&"get_material_primitives_configuration") else {"ok":false}
+	_material_primitives.observe(observed,_world_generation,_simulation_failed)
+
+
+func _consume_material_primitives_request() -> void:
+	# Runs on the exclusive owner even when paused. Holding its mutex makes
+	# generation validation, one bounded native setter and its receipt atomic
+	# against Stop and newly admitted replacement requests.
+	_mutex.lock()
+	_refresh_material_primitives_configuration_locked()
+	if _material_primitives.pending.is_empty():
+		_mutex.unlock()
+		return
+	var request: Dictionary = _material_primitives.pending
+	var refusal := _material_primitives_refusal_locked()
+	if refusal.is_empty() and int(request.generation) != _world_generation:
+		refusal = "The native World was replaced before this option could apply."
+	if not refusal.is_empty():
+		_material_primitives.refuse(refusal)
+		_mutex.unlock()
+		return
+	var accepted := false
+	if refusal.is_empty():
+		match str(request.kind):
+			"wetting": accepted = _world.set_sand_wetting_enabled(bool(request.value))
+			"mechanisms": accepted = _world.set_absorption_mechanisms(int(request.value))
+			"profiles": accepted = _world.set_behaviour_primitives_enabled(bool(request.value))
+		if not accepted:
+			refusal = "Native state ownership refused this option; the prior configuration is retained."
+	var observed: Dictionary = _world.get_material_primitives_configuration() \
+		if _world.has_method(&"get_material_primitives_configuration") else {"ok":false}
+	_material_primitives.finish("applied" if accepted else "refused",observed,_world_generation,refusal)
+	_mutex.unlock()
 
 
 func _configure_sampled_character(
@@ -1549,6 +1663,8 @@ func _activate_sampled_character(
 
 
 func _mechanical_admission_error_locked(expected_generation: int) -> String:
+	if not _material_primitives.pending.is_empty():
+		return "Wait for the native material-configuration receipt before transferring ownership."
 	if _mechanical_lease_active or _mechanical_replacement_required:
 		return "This native owner already transferred mechanical custody; replace the session."
 	if not _running or _workbench_extent == Vector2i.ZERO:
@@ -1798,6 +1914,7 @@ func start_worker(spawn_position: Vector2) -> Error:
 
 func stop_worker() -> void:
 	_mutex.lock()
+	_material_primitives.stop(_world_generation)
 	_mechanical_lease_active = false
 	_mechanical_lease_generation = -1
 	_running = false
@@ -2917,6 +3034,7 @@ func persistent_request(request: Dictionary) -> Dictionary:
 	var reason := ""
 	var retryable := false
 	if _mechanical_lease_active: reason = "Coherent material and mechanical state cannot be captured by the native-only area format."
+	elif not _material_primitives.pending.is_empty(): reason = "Wait for the native material-configuration receipt before persistent ownership."
 	elif not _running: reason = "Native owner stopped."
 	elif not _persistent_request.is_empty(): reason = "A persistent owner request is outstanding."
 	elif _persistent_lease and operation != _persistent_operation_id: reason = "Stale persistent operation identity."
@@ -3975,6 +4093,7 @@ func _worker_loop() -> void:
 			_persistent_retire_candidate()
 			_retire_prepared_physical_liquid()
 			return
+		_consume_material_primitives_request()
 		if persistent_holding:
 			OS.delay_usec(1000)
 			next_tick_usec = Time.get_ticks_usec()
@@ -4776,6 +4895,9 @@ func _publish_snapshot(
 	if _simulation_failed:
 		_publish_failure_snapshot()
 		return
+	_mutex.lock()
+	_refresh_material_primitives_configuration_locked()
+	_mutex.unlock()
 	# One boolean per publication: no diagnostic dictionary work on ordinary ticks.
 	var commit_publication: bool = _commit_publication_pending
 	if commit_publication: _commit_marks["worker_snapshot_started_at_usec"] = Time.get_ticks_usec()
@@ -5232,6 +5354,9 @@ func has_failed() -> bool:
 
 
 func _publish_failure_snapshot(owner_error: String = "") -> void:
+	_mutex.lock()
+	_refresh_material_primitives_configuration_locked()
+	_mutex.unlock()
 	_actor_session.set_suspended(true)
 	# Copy the last valid publication, never partial cells/character/body results.
 	# The previous snapshot and its packed payloads remain immutable.
