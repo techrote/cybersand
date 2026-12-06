@@ -1,0 +1,207 @@
+name: PixelFlyers 004 diagnostic sustained routes (reused runtime)
+on:
+  push:
+    branches: [preflight/pixelflyers-closure-004-routes]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  soaring:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      GODOT_SILENCE_ROOT_WARNING: '1'
+      PYTHONUTF8: '1'
+      CYBERSAND_SOURCE_REVISION: '9d65055d4f515b40e05c8f0c385404a5360da72d'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: '9d65055d4f515b40e05c8f0c385404a5360da72d'
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: pixelflyers-linux-runtime
+          github-token: ${{ github.token }}
+          run-id: 47551955840
+          path: build/reused-runtime
+      - name: Materialize exact pinned runtime and engine
+        shell: bash
+        run: |
+          set -euo pipefail
+          git lfs install --local
+          git lfs pull --include='godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so' --exclude=''
+          cp build/reused-runtime/libcybersand_native.linux.x86_64.so godot/addons/cybersand_native/bin/
+          curl --fail --location --retry 3 --max-time 600 --output "$RUNNER_TEMP/godot-linux.zip" 'https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip'
+          echo "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c  $RUNNER_TEMP/godot-linux.zip" | sha256sum --check --strict
+          unzip -q "$RUNNER_TEMP/godot-linux.zip" -d "$RUNNER_TEMP/godot-linux"
+          "$RUNNER_TEMP/godot-linux/Godot_v4.7-stable_linux.x86_64" --headless --path godot --editor --quit > build/reused-runtime/import.log 2>&1
+      - name: Verify source inputs and execute original sustained-route gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          PYTHONPATH=tools/pixelflyers python3 - <<'PY'
+          import argparse, json, os
+          from pathlib import Path
+          from compare_closure_witnesses import PINNED, OPTIMIZED, committed, canonical, sha, git, need
+          from run_aerogenesis_gallery import identities
+          import run_sustained_expeditions as runner
+          project = Path("godot").resolve()
+          engine = Path(os.environ["RUNNER_TEMP"])/"godot-linux/Godot_v4.7-stable_linux.x86_64"
+          head = git("rev-parse", "HEAD").decode().strip()
+          need(head == os.environ["CYBERSAND_SOURCE_REVISION"], "Checkout source mismatch")
+          manifest = json.loads(Path("build/reused-runtime/runtime-provenance.json").read_text())
+          runtime, rapier, engine_sha = PINNED["posix"]
+          idn = identities(engine, project)
+          need(manifest["source_commit"] == OPTIMIZED and manifest["sha256"] == runtime and idn["native_sha256"] == runtime and idn["rapier_sha256"] == rapier and idn["launcher_sha256"] == engine_sha, "Historical native runtime provenance")
+          for group in ("source_inputs", "builder_inputs"):
+              for path, expected in manifest[group].items():
+                  need(sha(canonical(committed(head, path))) == expected, "Changed native input: "+path)
+          need(not git("diff", "--name-only", OPTIMIZED, head, "--", "native", "godot/native_extension"), "Native roster mismatch")
+          runner.CASES = ("alpine_soaring", "mountain_wave")
+          raise SystemExit(runner.main(argparse.Namespace(godot=engine, project=project, output=Path("build/diagnostic-routes"), stock=False)))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: pixelflyers-004-diagnostic-soaring
+          path: |
+            build/diagnostic-routes/
+            build/reused-runtime/import.log
+          if-no-files-found: warn
+          retention-days: 90
+  canyon-storm:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      GODOT_SILENCE_ROOT_WARNING: '1'
+      PYTHONUTF8: '1'
+      CYBERSAND_SOURCE_REVISION: '9d65055d4f515b40e05c8f0c385404a5360da72d'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: '9d65055d4f515b40e05c8f0c385404a5360da72d'
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: pixelflyers-linux-runtime
+          github-token: ${{ github.token }}
+          run-id: 47551955840
+          path: build/reused-runtime
+      - name: Materialize exact pinned runtime and engine
+        shell: bash
+        run: |
+          set -euo pipefail
+          git lfs install --local
+          git lfs pull --include='godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so' --exclude=''
+          cp build/reused-runtime/libcybersand_native.linux.x86_64.so godot/addons/cybersand_native/bin/
+          curl --fail --location --retry 3 --max-time 600 --output "$RUNNER_TEMP/godot-linux.zip" 'https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip'
+          echo "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c  $RUNNER_TEMP/godot-linux.zip" | sha256sum --check --strict
+          unzip -q "$RUNNER_TEMP/godot-linux.zip" -d "$RUNNER_TEMP/godot-linux"
+          "$RUNNER_TEMP/godot-linux/Godot_v4.7-stable_linux.x86_64" --headless --path godot --editor --quit > build/reused-runtime/import.log 2>&1
+      - name: Verify source inputs and execute original sustained-route gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          PYTHONPATH=tools/pixelflyers python3 - <<'PY'
+          import argparse, json, os
+          from pathlib import Path
+          from compare_closure_witnesses import PINNED, OPTIMIZED, committed, canonical, sha, git, need
+          from run_aerogenesis_gallery import identities
+          import run_sustained_expeditions as runner
+          project = Path("godot").resolve()
+          engine = Path(os.environ["RUNNER_TEMP"])/"godot-linux/Godot_v4.7-stable_linux.x86_64"
+          head = git("rev-parse", "HEAD").decode().strip()
+          need(head == os.environ["CYBERSAND_SOURCE_REVISION"], "Checkout source mismatch")
+          manifest = json.loads(Path("build/reused-runtime/runtime-provenance.json").read_text())
+          runtime, rapier, engine_sha = PINNED["posix"]
+          idn = identities(engine, project)
+          need(manifest["source_commit"] == OPTIMIZED and manifest["sha256"] == runtime and idn["native_sha256"] == runtime and idn["rapier_sha256"] == rapier and idn["launcher_sha256"] == engine_sha, "Historical native runtime provenance")
+          for group in ("source_inputs", "builder_inputs"):
+              for path, expected in manifest[group].items():
+                  need(sha(canonical(committed(head, path))) == expected, "Changed native input: "+path)
+          need(not git("diff", "--name-only", OPTIMIZED, head, "--", "native", "godot/native_extension"), "Native roster mismatch")
+          runner.CASES = ("canyon_descent", "storm_corridor")
+          raise SystemExit(runner.main(argparse.Namespace(godot=engine, project=project, output=Path("build/diagnostic-routes"), stock=False)))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: pixelflyers-004-diagnostic-canyon-storm
+          path: |
+            build/diagnostic-routes/
+            build/reused-runtime/import.log
+          if-no-files-found: warn
+          retention-days: 90
+  cargo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      GODOT_SILENCE_ROOT_WARNING: '1'
+      PYTHONUTF8: '1'
+      CYBERSAND_SOURCE_REVISION: '9d65055d4f515b40e05c8f0c385404a5360da72d'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: '9d65055d4f515b40e05c8f0c385404a5360da72d'
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: pixelflyers-linux-runtime
+          github-token: ${{ github.token }}
+          run-id: 47551955840
+          path: build/reused-runtime
+      - name: Materialize exact pinned runtime and engine
+        shell: bash
+        run: |
+          set -euo pipefail
+          git lfs install --local
+          git lfs pull --include='godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so' --exclude=''
+          cp build/reused-runtime/libcybersand_native.linux.x86_64.so godot/addons/cybersand_native/bin/
+          curl --fail --location --retry 3 --max-time 600 --output "$RUNNER_TEMP/godot-linux.zip" 'https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip'
+          echo "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c  $RUNNER_TEMP/godot-linux.zip" | sha256sum --check --strict
+          unzip -q "$RUNNER_TEMP/godot-linux.zip" -d "$RUNNER_TEMP/godot-linux"
+          "$RUNNER_TEMP/godot-linux/Godot_v4.7-stable_linux.x86_64" --headless --path godot --editor --quit > build/reused-runtime/import.log 2>&1
+      - name: Verify source inputs and execute original sustained-route gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          PYTHONPATH=tools/pixelflyers python3 - <<'PY'
+          import argparse, json, os
+          from pathlib import Path
+          from compare_closure_witnesses import PINNED, OPTIMIZED, committed, canonical, sha, git, need
+          from run_aerogenesis_gallery import identities
+          import run_sustained_expeditions as runner
+          project = Path("godot").resolve()
+          engine = Path(os.environ["RUNNER_TEMP"])/"godot-linux/Godot_v4.7-stable_linux.x86_64"
+          head = git("rev-parse", "HEAD").decode().strip()
+          need(head == os.environ["CYBERSAND_SOURCE_REVISION"], "Checkout source mismatch")
+          manifest = json.loads(Path("build/reused-runtime/runtime-provenance.json").read_text())
+          runtime, rapier, engine_sha = PINNED["posix"]
+          idn = identities(engine, project)
+          need(manifest["source_commit"] == OPTIMIZED and manifest["sha256"] == runtime and idn["native_sha256"] == runtime and idn["rapier_sha256"] == rapier and idn["launcher_sha256"] == engine_sha, "Historical native runtime provenance")
+          for group in ("source_inputs", "builder_inputs"):
+              for path, expected in manifest[group].items():
+                  need(sha(canonical(committed(head, path))) == expected, "Changed native input: "+path)
+          need(not git("diff", "--name-only", OPTIMIZED, head, "--", "native", "godot/native_extension"), "Native roster mismatch")
+          runner.CASES = ("thermal_archipelago", "industrial_airlift")
+          raise SystemExit(runner.main(argparse.Namespace(godot=engine, project=project, output=Path("build/diagnostic-routes"), stock=False)))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: pixelflyers-004-diagnostic-cargo
+          path: |
+            build/diagnostic-routes/
+            build/reused-runtime/import.log
+          if-no-files-found: warn
+          retention-days: 90
