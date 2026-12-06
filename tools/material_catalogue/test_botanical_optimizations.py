@@ -141,6 +141,24 @@ class OptimizationCustody(unittest.TestCase):
         older_mission = self.successor_entry(mission=optimization.LIVING_LANDSCAPES_MISSION)
         self.refuse([self.entry, successor, older_mission])
 
+    def test_009_only_admits_exact_world_pair_after_008(self):
+        prior = self.successor_entry(mission=optimization.DEFINITIVE_COMPLETION_MISSION)
+        world = self.successor_entry(mission=optimization.ORDINARY_HOTPATH_CLOSURE_MISSION)
+        header = self.successor_entry(self.header, mission=optimization.ORDINARY_HOTPATH_CLOSURE_MISSION)
+        entries = [self.entry, prior, world, header]
+        result = self.check(entries)
+        self.assertEqual(result["mission"], optimization.ORDINARY_HOTPATH_CLOSURE_MISSION)
+        self.assertEqual(result["source_commit"], header["source_commit"])
+        self.assertFalse(result["runtime_execution"])
+        self.assertEqual(optimization.MISSION_PATHS[optimization.ORDINARY_HOTPATH_CLOSURE_MISSION],
+                         frozenset((self.path, self.header)))
+        for name in (self.wave, self.storage, self.catalogue, "native/src/world_megaflora.inc"):
+            self.assertNotIn(name, optimization.MISSION_PATHS[optimization.ORDINARY_HOTPATH_CLOSURE_MISSION])
+        self.refuse([*entries[:-1], {**header, "to_lf_sha256": "0" * 64}])
+        self.refuse([*entries[:-1], {**header, "mission": optimization.DEFINITIVE_COMPLETION_MISSION}])
+        self.write(self.header, b"unreviewed 009 drift\n")
+        self.refuse(entries)
+
     def test_performance_closure_admits_exact_existing_census_header_transition(self):
         original_census = self.added_header()
         convergence = self.successor_entry()

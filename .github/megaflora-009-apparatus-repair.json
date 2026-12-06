@@ -1,0 +1,37 @@
+{
+  "mission": "MEGAFLORA-ORDINARY-HOTPATH-CLOSURE-009",
+  "attempt": "retained-C-apparatus-only-repair-01",
+  "disposition": "Draft/HOLD",
+  "native_implementation_source": "5bc97d68d466b04d4f37a970859ef3190e3eb94e",
+  "selected_predecessor": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+  "implementation_inputs": {
+    ".gitattributes": "7499a07a31f4f5fffe5e400fd3bdb86cf5c49c7d",
+    "Makefile": "5d383e8b5379f933aaad639d73e56dd05c6c207f",
+    "fixtures": "0d092551e93f91a6292722ca52d0d909d9dd2e81",
+    "godot": "0a11a32595990992c2868b86953bb8694ef4c484",
+    "materials": "1496a462bd271e3e5cb7c2414f49022fc4c1258c",
+    "native": "ddd46d7f3aa8baf15f4a5df7bdcd8a3abafaab3b",
+    "third_party": "0cfbe984989521f5d690ddabb6045d6f332e03fc"
+  },
+  "ordinary_median_floor": 0.95,
+  "ordinary_p99_ceiling": 1.1,
+  "original_largest_forest_candidate_seconds": 600,
+  "original_requirements": 45,
+  "original_mandatory": 37,
+  "prospective_contract_authority": "Retain existing owner-authorized 007 A/B and 008 prospective cost and extended-control contracts; original failed observations remain FAIL.",
+  "direction_elision_selected": false,
+  "production_publication_authorised": false,
+  "physical_owner_acceptance": false,
+  "scope": "Correct three observed infrastructure failures only; all healthy run47660031339 jobs continue, no product change or promotion.",
+  "ordinary_bypass_selected": false,
+  "prior_rejected_qualification_source": "a4c76d2b780c73363845674ff4fe8f8e96f9f733",
+  "frozen_product_tree": "e48799bd7d288e7c827ad194402e9562ce032abe",
+  "additional_mandatory": 10,
+  "original_windows_graphical_seconds": 1200,
+  "protocol_b_actual_quiet_updates": 256,
+  "apparatus_changed_tools": [
+    "tools/material_catalogue/botanical_optimizations.py",
+    "tools/material_catalogue/test_botanical_optimizations.py",
+    "tools/material_convergence/reciprocal_renewal.py"
+  ]
+}
