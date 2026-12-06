@@ -156,6 +156,10 @@ func control_inventory() -> bool:
 		if not await choose_tab(index): return false
 		expect(spray._wave_status.is_visible_in_tree() and spray._wave_notice.is_visible_in_tree(),
 			"applied status and refusal feedback visible on every Water tab")
+		var scope: Label = bench.water_lab.persistence_note
+		expect(scope.is_visible_in_tree() and Rect2(Vector2.ZERO,Vector2(lab().size)).encloses(scope.get_global_rect())
+			and scope.text.contains("session-only") and scope.text.contains("applied material law"),
+			"authored-save scope is visible without clipping on every Water tab")
 		expect(button("Apply solver / tuning",lab()) != null,"Apply remains available on every Water tab")
 		expect(Rect2(Vector2.ZERO,Vector2(root.size)).encloses(Rect2(Vector2(lab().position),Vector2(lab().size))),
 			"Water Lab fits 1920 by 1080")
@@ -173,9 +177,25 @@ func control_inventory() -> bool:
 		"refused profile preserves authoritative and staged state")
 	expect(spray._wave_notice.text.contains("available Water profile") and spray._wave_notice.is_visible_in_tree(),
 		"profile refusal explains its reason on the originating tab")
+	if not await close_lab(): return false
+	root.size = Vector2i(1024,768)
+	for frame: int in 4: await process_frame
+	if not await open_lab(0): return false
+	var compact_note: Label = bench.water_lab.persistence_note
+	var compact_bounds := Rect2(Vector2.ZERO,Vector2(lab().size))
+	expect(Rect2(Vector2.ZERO,Vector2(root.size)).encloses(Rect2(Vector2(lab().position),Vector2(lab().size)))
+		and compact_bounds.encloses(compact_note.get_global_rect())
+		and compact_bounds.encloses(button("Apply solver / tuning",lab()).get_global_rect()),
+		"compact desktop retains the complete persistence scope and real Apply action")
+	var compact_scope := {"desktop":[1024,768],"window":str(lab().size),"notice":str(compact_note.get_global_rect())}
+	if not await close_lab(): return false
+	root.size = Vector2i(1920,1080)
+	for frame: int in 4: await process_frame
+	if not await open_lab(0): return false
 	witnesses.E_inventory = {"tabs":5,"new_scenes":11,"legacy_scenes":4,"profiles":11,
 		"wave_parameters":spray._wave_fields.size(),"spill_parameters":spray._spill_fields.size(),
-		"requested_workers":spray._worker_threads.value,"native":native().duplicate(true)}
+		"requested_workers":spray._worker_threads.value,"native":native().duplicate(true),
+		"persistence_scope":bench.water_lab.persistence_note.text,"compact_persistence_scope":compact_scope}
 	await save_capture("E-solver-controls",false)
 	return await close_lab()
 

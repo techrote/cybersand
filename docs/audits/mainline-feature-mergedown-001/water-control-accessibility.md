@@ -226,3 +226,40 @@ development executions. Final combined-source Windows/Linux qualification,
 original per-control populations, portable extraction, fresh-process persistence
 and physical owner acceptance retain their own gates. This inventory adds no
 architecture, default change or UI redesign and retires no original evidence.
+
+## Follow-up: authored save and Water configuration
+
+The parent challenged whether witness F covered applied Water configuration.
+Inspection at cumulative checkpoint `49649d365d2b129e124f22f27566685f8b508992`
+found an inherited, documented persistence boundary whose ordinary UI wording
+was incomplete. `workbench_setup.gd` strictly serializes the applied
+`liquid_policy`, `rule_radius` and starting `normalize` fields. Layered saves
+embed that same Play setup. `main.gd` keeps `workbench_water_options` outside
+that schema: Wave selection/tuning/spill, native workers, PF construction
+controls, other transport settings and live spray are not authored-save fields.
+Same-process Restore and failed-owner recovery can carry accepted construction
+settings in memory; this does not establish fresh-process file persistence.
+
+The older tower's `water_lab_save_profile()` stores the Water Feel contract's
+eight precision/coherence/rest/render/interface/scenario/seed fields. It is not
+a serializer for Workbench Water Lab tuning or the Advanced per-material editor.
+The applied per-material policy is already part of the ordinary authored save.
+Retained generated-map tests compare reopened policy envelopes, and the native
+Wave test explicitly refuses unsupported physical continuation export. Neither
+substitutes for an applied-policy cross-feature fresh-process witness.
+
+The bounded correction adds a shared scope notice to Water Lab and actual
+Save/Load feedback, including a load-status receipt only after the existing
+request serial acknowledges. Refusal clears the notice with the existing owner
+transaction; no new owner or native policy is introduced. The authored codec,
+defaults, supported saves, generation fences and physical-save refusals remain
+unchanged. The earlier byte-identity table describes its named historical
+revisions; `workbench_water_lab.gd` now additionally presents this notice.
+
+The Water graphical witness now checks that the complete notice and Apply
+remain visible on every tab and at a 1024×768 desktop, then restores 1920×1080
+for the original four captures. Qualification of this correction is recorded
+separately after execution. Specialist A owns the supported PF-policy
+apply/save/fresh-reopen extension to F; it must compare actual native envelope,
+policy hash and radius without claiming that session construction tuning was
+serialized.

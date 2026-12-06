@@ -221,7 +221,13 @@ Open Shared Workbench, enter **water-ramp** in the setup name field, press **Loa
 
 The gameplay profile runs **two rounds per tick**, with Gain 32, Deep gain 32, Floor gain 1024, flux smoothing 16, Coast 32, Empty pour shift 2 and Feed head limit 255. **Floor gain** adds horizontal momentum to the first few rows of a shallow front over continuous, level solid ground. **Gain** drives the general Water response and **Deep gain** controls the restoring force in a pool. **Feed head limit** bounds how strongly pool feed can persist against a rising Water level. Water can still run up a slope on impact. See the [measured ramp and flat-floor comparisons](../audits/2026-11-19-wave-water-ramp-003.md). To reduce frame cost, stage **Rounds** at 1 and Apply.
 
-The ordinary v2 setup records the material policy. It has no field for the Wave selection. A baseline-carrier file such as the ramp uses the session's current selection. A saved alternate Water law takes effect on load. The Water Lab shows the accepted solver after the replacement completes.
+The ordinary v2 authored setup records the **applied per-material solver policy**, rule radius and starting normalization. This includes the admitted Water family and its policy parameters; for example, a saved PressureFlow assignment takes effect on load. Strata saves embed the same authored Play setup alongside the three decorative planes. Staged choices that have not been applied are not saved.
+
+The setup has no fields for **Wave selection or tuning, spill settings, native worker requests, PF gas/bulk/pour/inertia, other transport switches or live spray**. These are session settings. A FreeMass-carrier file such as the ramp uses the current session's Wave selection; a fresh process starts with the launch entry point's existing defaults. Reopening a canvas therefore does not restore a Fast Lip, Balanced Lip or custom construction configuration. Record those settings and explicitly stage/apply them again after reopening. Inspect the actual native values before resuming a comparison. Save and Load report this scope in the ordinary Workbench, and Water Lab keeps it visible below every tab. The inherited **Wave Flow · default** selector label does not override the explicit `--workbench` PressureFlow launch described above.
+
+The older experiment tower's **Save Water policy** is a separate Water Feel profile: precision, coherence, rest policy, rendering/interface, scenario and seed. It does not save the Workbench's per-material assignment editor or any of the session settings listed above. The Workbench's applied per-material assignment is saved by **Save start** itself.
+
+Save start remains available for these supported authored recipes. It does not capture a physical Wave continuation; the native physical-state export retains its explicit refusal of unsupported retained Wave state.
 
 ## Try the Waterwall 002 candidate
 

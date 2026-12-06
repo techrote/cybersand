@@ -75,6 +75,9 @@ var _roster := OptionButton.new()
 var _actor_action: String = ""
 var _liquid_action := false
 var _pending_request_serial := 0
+# Presentation receipt only: do not announce a loaded start until its existing
+# owner transaction acknowledges. Failure clears this alongside that request.
+var _authored_load_notice_serial := 0
 var _instances := OptionButton.new()
 var _material := OptionButton.new()
 var _response := OptionButton.new()
@@ -387,6 +390,8 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	row.add_child(_name)
 	var save_start_button := _button(row,"Save start [Ctrl+S]",save_setup)
 	var load_start_button := _button(row,"Load start",load_setup)
+	save_start_button.tooltip_text = water_lab.AUTHORED_WATER_SCOPE
+	load_start_button.tooltip_text = water_lab.AUTHORED_WATER_SCOPE
 	add_child(_generated_dialog)
 	_generated_dialog.mount(self)
 	paint_editor = PaintEditor.new()
@@ -1207,7 +1212,8 @@ func install_generated_start(candidate: Dictionary, packet: Dictionary) -> bool:
 	# Explicit dialog confirmation is the only replacement path. No partial
 	# native writes occur before the owner's acknowledged prepared commit.
 	if not apply(candidate,false,0,false,false,packet): return false
-	message = "Installing verified GEN-007 terrain…"
+	_authored_load_feedback(true)
+	message = "Installing verified GEN-007 terrain… " + water_lab.AUTHORED_WATER_SCOPE
 	return true
 
 func new_canvas() -> bool:
@@ -1275,6 +1281,9 @@ func load_material_audition_demo(scene_id: String) -> Dictionary:
 	return {"ok":true,"status":"pending","scene_id":scene_id}
 
 func installed(candidate: Dictionary) -> void:
+	var authored_load: bool = _authored_load_notice_serial > 0 \
+		and _authored_load_notice_serial == int(host.pending_microscenario_apply.get("serial",0))
+	_authored_load_notice_serial = 0
 	if host._owner_gameplay != null:
 		host._owner_gameplay.spawn_phase("owner_installed",0,
 			{"actor_count":candidate.actors.size(),"selected_actor":candidate.selected,
@@ -1431,6 +1440,9 @@ func installed(candidate: Dictionary) -> void:
 		_select_camera_mode(2)
 		set_camera(2)
 		message = "Ambient scene ready. Play, paint Oil or Water nearby, inspect decisions, and edit Behaviour profile. Save stores the authored profile; runtime timers restart on reopen."
+	if authored_load:
+		message = "Loaded authored start · %s. Applied Water: %s. %s" % [
+			_name.text,_water_identity(host.tower_context),water_lab.AUTHORED_WATER_SCOPE]
 	if is_instance_valid(_actor_panel): _actor_panel.refresh(true)
 	if reciprocal_panel != null: reciprocal_panel.native_installed(candidate)
 	if not OS.get_environment("MAT_AUDITION_LAUNCHER_RECEIPT").is_empty():
@@ -1790,7 +1802,9 @@ func save_setup() -> bool:
 		if not error.is_empty(): return refuse(error)
 	if reciprocal_panel != null:
 		var evidence_error: String = reciprocal_panel.save_evidence(_name.text)
-		if not evidence_error.is_empty(): message=evidence_error;return true
+		if not evidence_error.is_empty():
+			message = evidence_error + ". " + water_lab.AUTHORED_WATER_SCOPE
+			return true
 	if not layered:
 		message = ("Saved flattened material start · " if not _material_baseline.is_empty() else "Saved generated starting map · " if not _generated_active.is_empty()
 			else "Saved starting setup · ") + _name.text
@@ -1802,6 +1816,13 @@ func save_setup() -> bool:
 		var material_state: Dictionary = material_audition.material_audition_state()
 		if material_state.get("changes_behavior",false):
 			message += ". Material audition profile is separate: save it in Materials Lab and reapply after loading."
+	message += ". " + water_lab.AUTHORED_WATER_SCOPE
+	return true
+
+func _authored_load_feedback(accepted: bool) -> bool:
+	if not accepted: return false
+	_authored_load_notice_serial = int(host.pending_microscenario_apply.get("serial",0))
+	message = "Opening authored start. " + water_lab.AUTHORED_WATER_SCOPE
 	return true
 
 func load_setup() -> bool:
@@ -1810,30 +1831,30 @@ func load_setup() -> bool:
 	if layered.has("error"): return refuse(layered.error)
 	if layered.get("layered",false):
 		if host.simulation_worker.has_failed(): return refuse("Restart the application before loading into a fresh native owner.")
-		return ensure_strata().load_document(layered)
+		return _authored_load_feedback(ensure_strata().load_document(layered))
 	var flattened := MaterialBaseline.read_named(_name.text)
 	if flattened.has("error"): return refuse(flattened.error)
 	if flattened.get("flattened",false):
 		if host.simulation_worker.has_failed(): return refuse("Restart the application before loading into a fresh native owner.")
-		return apply(flattened.setup,false,0,false,false,{},flattened.baseline)
+		return _authored_load_feedback(apply(flattened.setup,false,0,false,false,{},flattened.baseline))
 	var generated := GeneratedMaps.read_named(_name.text)
 	if generated.has("error"): return refuse(generated.error)
 	if generated.get("generated",false):
 		_generated_dialog.open_saved(generated.setup,generated.generation)
-		return true
+		return _authored_load_feedback(true)
 	var result := Setup.read_named(_name.text)
 	# Until the owner saves their own file of the name, "my-canvas" opens the
 	# built-in water evaluation start, "bench-canvas" the whole-engine
 	# benchmark and "stress-canvas" the heavy-activity stress start. A saved
 	# file of the name always wins.
 	if _name.text in Setup.EQUIPMENT_LABELS and not FileAccess.file_exists(Setup._path(_name.text)):
-		return load_equipment_start(_name.text)
+		return _authored_load_feedback(load_equipment_start(_name.text))
 	if (_name.text in Setup.BUILTIN_LABELS or _name.text in Setup.ACTOR_LABELS) and not FileAccess.file_exists(Setup._path(_name.text)):
 		if _liquids == null or _liquids.bridge == null: return refuse("Native policy interface unavailable.")
 		result = {"setup":Setup.builtin(_name.text,_liquids.bridge.default_liquid_policy())}
 	if result.has("error"): return refuse(result.error)
-	if host.simulation_worker.has_failed(): return host.workbench_restart(result.setup)
-	return apply(result.setup)
+	if host.simulation_worker.has_failed(): return _authored_load_feedback(host.workbench_restart(result.setup))
+	return _authored_load_feedback(apply(result.setup))
 
 func art_authoring_state() -> Dictionary:
 	var layer_guard := strata_play_edit_reason()
@@ -2304,6 +2325,7 @@ func _process(_delta: float) -> void:
 	if _pending_request_serial > 0 and host.pending_microscenario_apply.is_empty():
 		if is_instance_valid(strata): strata.play_apply_failed()
 		_pending_request_serial = 0
+		_authored_load_notice_serial = 0
 		_pending_generated.clear()
 		_pending_material_baseline.clear()
 		_pending_retain_generated = false

@@ -28,6 +28,16 @@ identifies actual source, runtimes and enabled launch policies. Until that exact
 package passes independent execution, packaging support is not a claim of a
 qualified Windows distribution.
 
+The primary launcher supplies **`--workbench`** and retains the foundation's
+PressureFlow Water **`cached_dormant`** selection with **PF bulk enabled, Bulk
+ballistic pour 8 and PF bulk inertia enabled**; Wave is off. This is an existing
+entry-point configuration, not a new mergedown default. The inherited selector
+label **Wave Flow · default** describes the older Wave entry point; it is not
+the primary launch's active law. Read **Applied** and the native values in Water
+Lab to identify the actual configuration. To compare Wave, stage **Gameplay
+Wave**, **Wave Fast Lip** or **Wave balanced lip**, then use the admitted Apply
+or explicitly confirmed fresh-scene route.
+
 At the top, **Play / Pause [P]**, **Step [.]**, **View**, zoom, **Focus** and
 **Stop / Cancel** remain available. **Controls** or **Ctrl+F1** restores the
 control shelf. Its tabs are **Paint & save**, **Actors & sources**, and
@@ -144,9 +154,21 @@ No global Water solver or universal performance winner is selected here.
 
 In **Paint & save**, give the authored start a name, then **Save start [Ctrl+S]**.
 Close through the normal application exit, launch a fresh process, select the
-same authored name and choose **Load start**. Verify the material planes, settings,
-continued editing and simulation. Save start retains supported authored state;
-it does not save evolved physical continuation or the session Undo stack.
+same authored name and choose **Load start**. Verify the material planes, applied
+per-material solver policy, rule radius, starting normalization, continued
+editing and simulation. Save start retains supported authored state; it does not
+save evolved physical continuation or the session Undo stack.
+
+**Water construction tuning is session-only.** Save start does not store the
+Wave selection/tuning/spill, native worker request, PF gas/bulk/pour/inertia,
+other transport settings or live spray. Record these settings, then explicitly
+stage and apply them again in Water Lab after reopening. A saved non-FreeMass
+material law takes effect on load; a FreeMass-carrier file uses the session's
+Wave selection, including the existing defaults of a fresh launch. Check the
+applied native readback before running. The older experiment tower's **Save
+Water policy** stores a different Water Feel precision/scenario profile and
+does not save Workbench tuning.
+
 Persistent-area/Strata combinations without an admitted codec remain refused.
 
 When reporting a defect, include the package manifest and archive SHA-256,
