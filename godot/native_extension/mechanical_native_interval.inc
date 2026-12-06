@@ -477,6 +477,10 @@ Dictionary CyberNativeCellWorld::mechanical_segment_commit(const Dictionary& ide
         return mechanical_hold("native_workbench_sample_required");
     }
     if (shard_owner()) {
+        if (!object_shard_m5_publish_motion_claims()) {
+            mechanical_.internal_operation = false;
+            return mechanical_hold("native_motion_claim_frontier");
+        }
         native_result = shard_lab_->coordinator_->microfragment_active()
             ? object_shard_m5_accept_motion(poses) : object_shard_accept_motion(poses);
         mechanical_.internal_operation = false;

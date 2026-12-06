@@ -705,6 +705,28 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
     Dictionary d;d["ok"]=false;d["accepted"]=false;d["reason"]="m5_exception_committed_state_retained";return d;
 }
 
+bool CyberNativeCellWorld::object_shard_m5_publish_motion_claims() {
+    if (!shard_owner()) return false;
+    auto& coordinator=*shard_lab_->coordinator_;
+    if (!object_shard_m5_ || !object_shard_m5_->debris)
+        return coordinator.set_protected_motion_claims({}).outcome==cybersand::object_shard::Outcome::Accepted;
+    auto& state=*object_shard_m5_;
+    const auto count=state.debris->copy_motion_claims(state.debris_claim_scratch);
+    if (count==std::numeric_limits<std::size_t>::max()) return false;
+    for (std::size_t i=0;i<count;++i) {
+        const auto& source=state.debris_claim_scratch[i];
+        state.protected_claim_scratch[i]={
+            source.position.x,source.position.y,
+            {static_cast<cybersand::Material>(source.cell.material),source.cell.a,source.cell.b,source.cell.temperature},
+            source.serial};
+    }
+    auto claims=std::span(state.protected_claim_scratch.data(),count);
+    std::sort(claims.begin(),claims.end(),[](const auto& a,const auto& b) {
+        return std::pair{a.y,a.x}<std::pair{b.y,b.x};
+    });
+    return coordinator.set_protected_motion_claims(claims).outcome==cybersand::object_shard::Outcome::Accepted;
+}
+
 Dictionary CyberNativeCellWorld::object_shard_m5_accept_motion(const Array& poses) {
     using namespace m5_bridge;
     if(!Thread::is_main_thread()||!mechanical_owner()||!mechanical_.internal_operation||

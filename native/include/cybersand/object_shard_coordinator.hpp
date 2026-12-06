@@ -68,6 +68,16 @@ struct FragmentPhysicalReceipt {
 enum class MotionConstraintPolicy : std::uint8_t {
     PreviousNativePose, StaticTerrainMonotoneUpward, PreviousNativePoseGroup
 };
+// Native motion custody is not ordinary immutable collision occupancy. A live
+// claim protects one authoritative World carrier until its owner advances or
+// revokes that claim; coherent motion may contact it but must not silently
+// subsume it into the derived rigid mask.
+struct ProtectedMotionClaim {
+    std::int64_t x{}, y{};
+    Payload payload{};
+    std::uint64_t serial{};
+    bool operator==(const ProtectedMotionClaim&) const = default;
+};
 // Last motion-call evidence only. Fixed-size values and literal predicates keep
 // refusal diagnosis bounded; this is not a replay checkpoint or a permission to
 // repeat physical time. A precommit refusal permits an explicit physical contact
@@ -354,6 +364,10 @@ public:
     // No raw World, node or RID aliases cross this API.
     [[nodiscard]] Result set_immutable_occupancy(
         std::span<const World::TransientCompositionCell> cells);
+    // Ordered, detached value claims from an owner-local native motion lane.
+    // This does not alter transient composition or material ownership.
+    [[nodiscard]] Result set_protected_motion_claims(
+        std::span<const ProtectedMotionClaim> claims);
     ~Coordinator();
     Coordinator(const Coordinator&) = delete;
     Coordinator& operator=(const Coordinator&) = delete;
@@ -518,6 +532,7 @@ private:
     std::vector<World::TransientCompositionCell> immutable_occupancy_;
     std::vector<World::TransientCompositionCell> immutable_occupancy_backup_;
     std::vector<World::TransientCompositionCell> shard_occupancy_;
+    std::vector<ProtectedMotionClaim> protected_motion_claims_;
     std::vector<World::TransientCompositionCell> micro_occupancy_, micro_composed_immutable_;
     std::array<std::vector<World::TransientCompositionCell>,kMicrofragmentSlots> micro_slot_occupancy_;
     bool micro_cohort_dispatch_{}, micro_edit_dispatch_{};

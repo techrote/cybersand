@@ -243,6 +243,7 @@ void Coordinator::initialize_attached_world(World& owner) {
     immutable_occupancy_.reserve(owner.transient_occupancy_capacity());
     immutable_occupancy_backup_.reserve(owner.transient_occupancy_capacity());
     shard_occupancy_.reserve(std::min<std::size_t>(region.area(), config_.limits.max_total_area * 4U));
+    protected_motion_claims_.reserve(config_.limits.max_total_area);
     proposed_indices_.reserve(shard_occupancy_.capacity());
     vacated_destinations_.reserve(shard_occupancy_.capacity());
     reserved_destination_indices_.reserve(relocations_.capacity());
@@ -2222,10 +2223,13 @@ Outcome Coordinator::rebuild_mask(bool capture_contact) {
     }
     const auto result=reconcile_overlap();
     if (result!=Outcome::Accepted && result!=Outcome::Quarantined) {
-        if (attached_ && capture_contact && motion_diagnostic_.precommit_refusal &&
-            std::string_view(motion_diagnostic_.stage)=="displacement_plan" &&
-            (std::string_view(motion_diagnostic_.predicate)=="no_destination_within_radius" ||
-             std::string_view(motion_diagnostic_.predicate)=="relocation_probe_budget")) {
+        const auto stage=std::string_view(motion_diagnostic_.stage);
+        const auto predicate=std::string_view(motion_diagnostic_.predicate);
+        const bool recoverable_contact=
+            (stage=="displacement_plan" &&
+                (predicate=="no_destination_within_radius" || predicate=="relocation_probe_budget")) ||
+            (stage=="protected_motion_claim" && predicate=="live_native_motion_claim");
+        if (attached_ && capture_contact && motion_diagnostic_.precommit_refusal && recoverable_contact) {
             // Capture before rollback, but grant no continuation until
             // accept_motion has also proved unchanged World/composition/tick.
             motion_contacts_.exposures.assign(exposures_.begin()+static_cast<std::ptrdiff_t>(exposure_start),exposures_.end());
@@ -2346,6 +2350,12 @@ Outcome Coordinator::reconcile_overlap() {
         const auto at=attached_ ? static_cast<std::size_t>(proposed_indices_[entry]) : entry;
         if (!proposed_mask_[at]) continue;
         const auto x=wb.x+static_cast<std::int64_t>(at%wb.width),y=wb.y+static_cast<std::int64_t>(at/wb.width);
+        const auto claim=std::lower_bound(protected_motion_claims_.begin(),protected_motion_claims_.end(),
+            std::pair{y,x},[](const ProtectedMotionClaim& a,const auto& key) {
+                return std::pair{a.y,a.x}<key;
+            });
+        if (claim!=protected_motion_claims_.end() && claim->x==x && claim->y==y)
+            return reject(Outcome::DestinationUnavailable,"protected_motion_claim","live_native_motion_claim",at,true);
         const auto payload=inspect_world(x,y);
         if (payload.material==Material::Empty || MaterialRules::is_hard_surface(payload.material)) continue;
         if (relocations_.size()==relocations_.capacity())
@@ -2593,11 +2603,17 @@ Result Coordinator::accept_motion(std::span<const PoseSample> poses) {
         motion_diagnostic_.contact_rolled_back && motion_diagnostic_.poses_restored &&
         !motion_diagnostic_.composition_attempted && !motion_diagnostic_.material_committed &&
         !motion_diagnostic_.occupancy_committed && accepted!=Outcome::Quarantined;
+    const auto diagnostic_stage=std::string_view(motion_diagnostic_.stage);
+    const auto diagnostic_predicate=std::string_view(motion_diagnostic_.predicate);
+    const bool recoverable_contact=
+        (diagnostic_stage=="displacement_plan" &&
+            (diagnostic_predicate=="no_destination_within_radius" ||
+             diagnostic_predicate=="relocation_probe_budget")) ||
+        (diagnostic_stage=="protected_motion_claim" &&
+            diagnostic_predicate=="live_native_motion_claim");
     motion_diagnostic_.recoverable=motion_diagnostic_.precommit_refusal &&
         motion_diagnostic_.valid && motion_diagnostic_.occupancy_unchanged &&
-        std::string_view(motion_diagnostic_.stage)=="displacement_plan" &&
-        (std::string_view(motion_diagnostic_.predicate)=="no_destination_within_radius" ||
-         std::string_view(motion_diagnostic_.predicate)=="relocation_probe_budget") &&
+        recoverable_contact &&
         motion_diagnostic_.material_revision_before==motion_diagnostic_.material_revision_after &&
         motion_diagnostic_.semantic_tick_before==motion_diagnostic_.semantic_tick_after;
     if (accepted==Outcome::Accepted && continuing) {
@@ -2799,6 +2815,25 @@ Result Coordinator::after_owner_world_tick(std::span<const PoseSample> poses) {
     } catch (...) {
         return quarantine({}, "owner post-tick shard service failed");
     }
+    return finish({});
+}
+
+Result Coordinator::set_protected_motion_claims(
+    std::span<const ProtectedMotionClaim> claims) {
+    if (!attached_) return finish({Outcome::Unsupported});
+    if (paused() || world_->has_failed() || world_->is_tick_in_progress())
+        return finish({Outcome::Fenced});
+    if (claims.size()>protected_motion_claims_.capacity())
+        return finish({Outcome::Capacity});
+    for (std::size_t i=0;i<claims.size();++i) {
+        const auto& claim=claims[i];
+        if (!claim.serial || !resident(claim.x,claim.y) ||
+            inspect_world(claim.x,claim.y)!=claim.payload ||
+            (i && std::pair{claims[i-1].y,claims[i-1].x}>=std::pair{claim.y,claim.x}))
+            return finish({Outcome::Stale,{},0,Phase::Suspended,
+                "native motion claims must be current, unique and row-major ordered"});
+    }
+    protected_motion_claims_.assign(claims.begin(),claims.end());
     return finish({});
 }
 

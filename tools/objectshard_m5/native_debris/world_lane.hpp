@@ -70,6 +70,11 @@ struct Stats {
     std::uint64_t witnessed_refreshes{},preserved_claims{},managed_edit_boundaries{};
     std::uint64_t unsupported_contacts{},qualified_support_contacts{},withdrawn_support_contacts{};
 };
+struct MotionClaim {
+    std::uint64_t serial{};
+    Pos position{};
+    Cell cell{};
+};
 struct Observation {
     std::uint64_t world{},session{},lane_generation{},completed_tick{};
     std::vector<Piece> motion; // value-only; never material credit
@@ -236,6 +241,14 @@ public:
     bool has_motion_claim(Pos position)const noexcept {
         if(std::this_thread::get_id()!=owner_thread_||!inside(position))return true;
         return claims_.contains(key(position));
+    }
+    std::size_t copy_motion_claims(std::span<MotionClaim> output)const noexcept {
+        if(std::this_thread::get_id()!=owner_thread_||held_||output.size()<live_.size())
+            return std::numeric_limits<std::size_t>::max();
+        std::size_t count=0;
+        for(const auto& piece:live_)
+            output[count++]={piece.id,floor_cell(piece.q),piece.cell};
+        return count;
     }
     const Stats& stats()const noexcept{return stats_;}
     GravityLaw gravity_law()const noexcept{return gravity_law_;}
