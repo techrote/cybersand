@@ -15,6 +15,13 @@ const DECOY_AT_USEC: int = 7
 var assertions: int = 0
 var failures: int = 0
 var desktop: Control
+var coverage_phases: Array[Dictionary] = []
+var coverage_native_checks: Array[Dictionary] = []
+var coverage_terrain_samples: Array[Dictionary] = []
+var _coverage_phase: Dictionary = {}
+var _coverage_start_assertions: int = 0
+var _coverage_current_native: int = 0
+var _coverage_current_terrain: int = 0
 
 # Refuses one ready commit in the worker's commit callback before it calls
 # commit_liquid_world: refusal lifecycle, not native guard execution.
@@ -35,6 +42,23 @@ func expect(value: bool, message: String) -> void:
 	if not value:
 		failures += 1
 		push_error("PREPARED_ADMISSION_DIAGNOSTICS: " + message)
+
+func begin_coverage_phase(id: String) -> void:
+	finish_coverage_phase()
+	_coverage_phase = {"id":id}
+	_coverage_start_assertions = assertions
+	_coverage_current_native = 0
+	_coverage_current_terrain = 0
+
+func finish_coverage_phase() -> void:
+	if _coverage_phase.is_empty(): return
+	var observed: int = assertions - _coverage_start_assertions
+	_coverage_phase["assertions"] = observed
+	_coverage_phase["native_phase_checks"] = _coverage_current_native
+	_coverage_phase["terrain_samples"] = _coverage_current_terrain
+	_coverage_phase["fixed_assertions"] = observed - _coverage_current_native - _coverage_current_terrain
+	coverage_phases.append(_coverage_phase)
+	_coverage_phase = {}
 
 func wait_for(predicate: Callable) -> bool:
 	var deadline: int = Time.get_ticks_msec()+Watchdogs.milliseconds("operation_seconds")
@@ -86,7 +110,9 @@ func admission_ok(publication: Dictionary, label: String, after_usec: int) -> vo
 	var nested := 0
 	for name: String in ["setup","install","capture","ledger"]:
 		nested += int(marks.get("native_builder_%s_duration_usec" % name,0))
+	coverage_native_checks.append({"phase":_coverage_phase.id,"present":marks.has("native_total_duration_usec")})
 	if marks.has("native_total_duration_usec"):
+		_coverage_current_native += 1
 		expect(top <= int(marks.native_total_duration_usec) and nested <= int(marks.get("native_builder_duration_usec",0))
 			and int(marks.get("native_instrumentation_overhead_duration_nsec",-1)) >= 0,
 			label + ": native phases are disjoint, nested builder parts fit their lap, overhead is reported")
@@ -132,10 +158,20 @@ func commit_ok(marks: Dictionary, token: int, label: String) -> void:
 func run() -> void:
 	await worker_loop()
 	await desktop_hosts()
+	finish_coverage_phase()
 	print("PREPARED_ADMISSION_DIAGNOSTICS: %d assertions; %d failures" % [assertions,failures])
+	# Original assertions remain intact. Terrain readiness samples a variable
+	# number of physics frames; its count cannot be replaced by one earlier run.
+	# The independent reader verifies each fixed phase and the exact bounded
+	# sample/native-check equation against this actual execution's legacy footer.
+	print("PREPARED_ADMISSION_COVERAGE ", JSON.stringify({
+		"schema":"cybersand.prepared-admission-coverage.v1", "assertions":assertions, "failures":failures,
+		"phases":coverage_phases, "native_phase_checks":coverage_native_checks,
+		"terrain_samples":coverage_terrain_samples}))
 	quit(1 if failures > 0 else 0)
 
 func worker_loop() -> void:
+	begin_coverage_phase("worker-start")
 	var bridge: Variant = ClassDB.instantiate(&"CyberDemoBridge")
 	var policy: PackedInt32Array = bridge.default_liquid_policy()
 	var initial: Dictionary = Contract.parse(FileAccess.get_file_as_string(DAM))
@@ -164,6 +200,7 @@ func worker_loop() -> void:
 	# commit_refused, accepted (observer on), accepted (observer off), cancelled (stop).
 	for disposition: String in ["accepted","main_refusal","superseded","accepted","commit_refused","accepted","accepted"]:
 		serial += 1;epoch += 1
+		begin_coverage_phase("worker-%d-%s" % [serial,disposition])
 		var candidate = new_candidate(host,epoch,rows)
 		var rows_before: int = rows.size()
 		worker.queue_lab(physical_command(definition,policy,serial,candidate))
@@ -182,11 +219,15 @@ func worker_loop() -> void:
 		else:
 			candidate.observe_worker_admission(publication.worker_admission_diagnostics)
 			expect(candidate.install_terrain(publication.terrain),"serial %d terrain stages" % serial)
+			var sampled_frames: int = 0
 			for _frame: int in range(60):
 				await physics_frame
+				sampled_frames += 1
+				_coverage_current_terrain += 1
 				expect(candidate.verify_physics_frame() and candidate.prepare_terrain_budget(128,4000),
 					"serial %d frozen owner stays exact" % serial)
 				if candidate.ready(): break
+			coverage_terrain_samples.append({"phase":_coverage_phase.id,"serial":serial,"frames":sampled_frames})
 			if disposition == "commit_refused": worker.refuse_commit_token = token
 			# Readiness accepts the identity without its diagnostics.
 			var identity: Dictionary = publication.duplicate(true)
@@ -225,12 +266,14 @@ func worker_loop() -> void:
 			candidate.close()
 		var bounded: bool = worker._admission_marks.size() <= 12 and published.size() <= 40
 		expect(bounded,"serial %d: observation state stays bounded across repeated admissions" % serial)
+	begin_coverage_phase("worker-receipts")
 	for receipt: Dictionary in receipts:
 		var clean := true
 		for key: Variant in receipt:
 			clean = clean and not str(key).ends_with("_at_usec") and not str(key).ends_with("_duration_usec") and not str(key).ends_with("_id")
 		expect(clean,"authoritative receipts never contain diagnostic observations")
 	# Cancellation: stop while a preparation is pending.
+	begin_coverage_phase("worker-stop")
 	serial += 1;epoch += 1
 	var cancelled = new_candidate(host,epoch,rows)
 	worker.queue_lab(physical_command(definition,policy,serial,cancelled))
@@ -254,7 +297,10 @@ func desktop_hosts() -> void:
 	var seen_tokens: Array[int] = []
 	var latest := {}
 	var previous_usec := 0
+	var step_index: int = 0
 	for step: String in ["water","tower","water","ordinary","water"]:
+		step_index += 1
+		begin_coverage_phase("desktop-%d-%s" % [step_index,step])
 		if step == "tower":
 			desktop.tower_reset()
 			expect(await wait_for(func() -> bool: return desktop.pending_water_exit.is_empty() and not desktop._liquid_water_active),
