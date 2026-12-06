@@ -86,13 +86,31 @@ candidate during readback, or silently drop a producer expectation.
 
 ## Workflow wiring and retained evidence
 
-The existing `palette-shader-qualification.yml` manual dispatch has two optional
+The existing `palette-shader-qualification.yml` manual dispatch and reusable
+`workflow_call` entry point have the same two optional
 inputs: `native_candidate_run_id` and `native_candidate_attempt` (default `1`).
 Leave the run ID empty for the original retained route. Supply a cumulative
 build run at the workflow's exact source for candidate mode. Each consumer and
 the independent reader downloads the exact named platform artifact:
 
 `mainline-feature-runtime-PLATFORM-SOURCE-RUN-ATTEMPT`.
+
+The cumulative workflow can call the same six cohorts after its existing
+`native-build` dependency without creating another build authority:
+
+```yaml
+palette-retained:
+  needs: [source, native-build]
+  uses: ./.github/workflows/palette-shader-qualification.yml
+  with:
+    native_candidate_run_id: ${{ github.run_id }}
+    native_candidate_attempt: ${{ github.run_attempt }}
+```
+
+This entry point leaves manual dispatch and ordinary retained-runtime triggers
+unchanged. The caller must permit the existing `contents: read` and
+`actions: read` token scopes. All source and artifact verification remains in
+the called workflow and original runner.
 
 The workflow downloads those artifacts independently in the reader job; it does
 not use a cohort's retained copy as its expected build authority. Each cohort
@@ -129,7 +147,9 @@ mode: 154 control executions. This is Linux execution of portable custody
 controls, including synthetic Windows-format fixtures; it is not Windows
 application execution. The adjacent `palette-candidate-controls.json` binds the
 tested implementation bytes and retained local log digests. `actionlint` was
-not available, so no actionlint result is claimed.
+not available for that original control run. The subsequent reusable-entry
+change passed actionlint 1.7.12; its separately source-bound validation is in
+`strata-candidate-controls.json`.
 
 Required next execution: build the final cumulative candidate with the pinned
 native toolchains, dispatch the unchanged six-cohort palette population with

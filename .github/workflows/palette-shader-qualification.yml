@@ -55,6 +55,18 @@ on:
         required: false
         type: string
         default: '1'
+  workflow_call:
+    inputs:
+      native_candidate_run_id:
+        description: 'Exact mainline-feature native build run at the calling source'
+        required: false
+        type: string
+        default: ''
+      native_candidate_attempt:
+        description: 'Exact attempt of the explicitly selected native build run'
+        required: false
+        type: string
+        default: '1'
 
 permissions:
   contents: read

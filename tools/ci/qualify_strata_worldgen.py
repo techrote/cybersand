@@ -43,6 +43,8 @@ def main():
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--scenes", nargs="+", choices=SCENES + NATIVE_SCENES, required=True)
     parser.add_argument("--native-expansion", action="store_true")
+    parser.add_argument("--native-candidate", type=Path,
+                        help="Explicit same-source pinned native candidate directory; original donor route remains unchanged")
     args = parser.parse_args()
     require(len(set(args.scenes)) == len(args.scenes), "Duplicate scene")
     expected = NATIVE_SCENES if args.native_expansion else SCENES
@@ -57,18 +59,28 @@ def main():
     report = {"schema": "strata-worldgen-campaign-v1", "source_commit": source,
               "source_tree": tree, "godot_sha256": sha(args.godot.resolve()),
               "scenes": {}, "processes": [], "errors": []}
+    custody = None
 
     def persist():
         (output / "campaign.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 
     def run(label, flags, env):
+        if custody is not None:
+            custody.checkpoint("before:" + label)
         result = metrics.execute(command + flags, output / label, env, 600)
         report["processes"].append({"label": label, **result})
         persist()
+        if custody is not None:
+            custody.checkpoint("after:" + label)
         require(result["status"] == "passed", label + ": process failed")
         return result
 
     try:
+        if args.native_candidate is not None:
+            from strata_worldgen_candidate import CandidateCustody
+            custody = CandidateCustody(ROOT, args.godot, args.native_candidate, output, source, tree)
+            report["candidate_custody"] = custody.receipt
+            persist()
         env = case_environment(output / "bootstrap-userdata")
         run("import-project", ["--headless", "--editor", "--quit"], env)
         script = "test_strata_native_districts" if args.native_expansion else "test_strata_worldgen"
