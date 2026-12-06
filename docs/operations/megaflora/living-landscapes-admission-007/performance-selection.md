@@ -52,6 +52,19 @@ B2 source `8825f6c9314ad5c772668dd1761018f9def6473b` restricts specialized dispa
 
 B2 reduces B1's earlier local fungal penalty, but it does so while retaining a fungal active regression and introducing an adverse forest tail. It is not cumulatively stronger than the baseline.
 
+## Selected-baseline large-world population
+
+The selected baseline's original run 47510979262 remains the principal large-world timing population, and is source-matched to frozen 023fd847 by the native tree identities above. The retained 8192x1024 groups all report equal visited work and qualified matched comparisons:
+
+| Population | Workers | Active throughput | Rest throughput | Disposition |
+|---|---:|---:|---:|---|
+| Forest 8192x1024 | 1 | 1.051119 | 1.005226 | PASS |
+| Forest 8192x1024 | 4 | 1.028169 | 0.998703 | PASS |
+| Fungal 8192x1024 | 1 | 1.057422 | 1.095788 | PASS |
+| Fungal 8192x1024 | 4 | **0.987615** | 1.032065 | PASS with adverse active observation retained |
+
+For the largest forest, retained active latency ratios are approximately p50/p95/p99 0.960/0.945/0.945 at one worker and 0.964/0.980/0.980 at four workers. The fungal four-worker active retention below unity remains an adverse observation even though the matched group completed and exact work is preserved.
+
 ## Same-hardware ordinary tail adjudication
 
 The historical Material Renaissance AMD EPYC 7763 failure remains immutable: active_liquids 512x512/four workers recorded p99 ratio **1.1119136211877647** above the 1.10 trigger, with all three candidate p99 repeats above all three controls. That observation remains historical FAIL.
