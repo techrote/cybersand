@@ -2495,6 +2495,49 @@ void m4_sparse_overlap_scratch_matches_dense_pockets_and_refused_plans() {
     }
 }
 
+void m5_protected_motion_claim_contact_is_recoverable_and_generation_safe() {
+    Coordinator c(small_config());
+    make_supported(c);erase_support(c);
+    const auto prepared=discover(c);CHECK(prepared.outcome==Outcome::Accepted);
+    if(prepared.outcome!=Outcome::Accepted || !activate(c,prepared.shard)) return;
+    const Payload first{Material::Sand,301,91,-471};
+    const Payload second{Material::Sand,302,91,-471};
+    CHECK(c.edit(33,30,first).outcome==Outcome::Accepted);
+    CHECK(c.edit(33,31,second).outcome==Outcome::Accepted);
+    std::array<ProtectedMotionClaim,2> claims{{{33,30,first,101},{33,31,second,102}}};
+    auto stale=claims;++stale[0].payload.state_a;
+    CHECK(c.set_protected_motion_claims(stale).outcome==Outcome::Stale);
+    auto unordered=claims;std::swap(unordered[0],unordered[1]);
+    CHECK(c.set_protected_motion_claims(unordered).outcome==Outcome::Stale);
+    CHECK(c.set_protected_motion_claims(claims).outcome==Outcome::Accepted);
+    const auto native_before=c.snapshot().bodies[0].pose;
+    auto attempted=next_poses(c);CHECK(attempted.size()==1);
+    if(attempted.size()!=1)return;
+    attempted[0].x+=1.0;
+    const auto refused=c.accept_motion(attempted);
+    CHECK(refused.outcome==Outcome::DestinationUnavailable);
+    const auto diagnostic=c.motion_diagnostic();
+    CHECK(diagnostic.valid && diagnostic.recoverable && diagnostic.precommit_refusal &&
+        diagnostic.occupancy_unchanged && !diagnostic.material_committed && !diagnostic.occupancy_committed &&
+        std::string_view(diagnostic.stage)=="protected_motion_claim" &&
+        std::string_view(diagnostic.predicate)=="live_native_motion_claim");
+    CHECK(diagnostic.source_x==33 && diagnostic.source_y==30);
+    CHECK(c.inspect_world(33,30)==first && c.inspect_world(33,31)==second);
+    std::vector<PoseSample> corrected{native_before};
+    corrected[0].pose_serial=attempted[0].pose_serial+1;
+    corrected[0].vx=0;corrected[0].vy=0;corrected[0].angular_velocity=0;corrected[0].sleeping=false;
+    CHECK(c.constrain_motion(corrected).outcome==Outcome::Accepted);
+    CHECK(!c.motion_diagnostic().valid);
+    CHECK(c.inspect_world(33,30)==first && c.inspect_world(33,31)==second);
+    CHECK(c.set_protected_motion_claims({}).outcome==Outcome::Accepted);
+    check_population_balance(c);
+    std::printf("M5_PROTECTED_MOTION_CLAIM {\"stale_payload\":\"REJECTED\","
+        "\"unordered_claims\":\"REJECTED\",\"simultaneous_contacts\":2,"
+        "\"selected_contact\":[33,30],\"precommit\":true,"
+        "\"material_committed\":false,\"occupancy_committed\":false,"
+        "\"constraint\":\"Accepted\",\"material_preserved\":true}\n");
+}
+
 void m4_reabsorption_scratch_cannot_change_later_material_displacement() {
     // Reabsorption shares destination scratch with displacement. A refused
     // partial plan, cancelled plan and completed return/re-promotion must all
@@ -4336,6 +4379,7 @@ int main() {
     m4_world_batch_is_witnessed_deduplicated_and_owner_protected();
     small_low_inertia_fragment_accepts_bounded_actual_segment();
     m4_sparse_overlap_scratch_matches_dense_pockets_and_refused_plans();
+    m5_protected_motion_claim_contact_is_recoverable_and_generation_safe();
     m4_reabsorption_scratch_cannot_change_later_material_displacement();
     m4_attached_displacement_crosses_original_mixed_pool_with_exact_inventory();
     m4_displacement_radius_and_work_refuse_before_any_material_move();
