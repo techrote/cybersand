@@ -10,6 +10,16 @@ related-documents: [source-checkpoint-and-recovery.md, ../reference/product-inte
 
 # Development handover
 
+## Cumulative foundation definitive admission 003 — 2026-12-06
+
+The owner requested completion through merge of the cumulative foundation.
+The [admission record](../audits/cumulative-foundation-definitive-admission-003/README.md)
+tracks the liquid crash, ANGLE cold startup, strict full-history numerical
+correction and source-matched runtime publication. Preserve original gates,
+failures, selected physics laws and runtime pins. Keep Draft/HOLD until actual
+final-source qualification completes; earlier Draft documentation checks skip
+committed-runtime provenance and cannot establish Ready admission.
+
 ## PressureFlow production reconciliation — 2026-12-04
 
 The owner authorized admission of [#920](https://github.com/techrote/cybersand/pull/920)

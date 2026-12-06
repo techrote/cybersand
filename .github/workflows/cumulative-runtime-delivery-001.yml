@@ -9,6 +9,12 @@ on:
       - '.github/foundation-runtime-002-request.json'
       - '.github/foundation-full-002-request.json'
   workflow_dispatch:
+    inputs:
+      use_committed_selection:
+        description: Qualify the explicitly committed runtime selection for publication (no fresh producer)
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
@@ -22,11 +28,13 @@ env:
   GIT_LFS_SKIP_SMUDGE: '1'
   PYTHONUTF8: '1'
   GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+  USE_COMMITTED_SELECTION: ${{ github.event_name == 'workflow_dispatch' && inputs.use_committed_selection }}
   LLVM_MINGW_URL: https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz
   LLVM_MINGW_SHA256: cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65
 
 jobs:
   native-build:
+    if: ${{ github.event_name != 'workflow_dispatch' || !inputs.use_committed_selection }}
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     strategy:
@@ -126,6 +134,7 @@ jobs:
 
   linux:
     needs: native-build
+    if: ${{ !cancelled() && (needs.native-build.result == 'success' || (github.event_name == 'workflow_dispatch' && inputs.use_committed_selection && needs.native-build.result == 'skipped')) }}
     runs-on: ubuntu-24.04
     # 210m explicit campaigns + 30m cold-process bounds + 45m setup/readback/artifacts; 15m headroom.
     timeout-minutes: 300
@@ -189,7 +198,11 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          python tools/cumulative_runtime_preflight/custody.py select --platform linux --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --output build/rapier-production-app/current-selection.json
+          if test "$USE_COMMITTED_SELECTION" = true; then
+            cp tools/cumulative_mechanical/runtime-selection.json build/rapier-production-app/current-selection.json
+          else
+            python tools/cumulative_runtime_preflight/custody.py select --platform linux --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --output build/rapier-production-app/current-selection.json
+          fi
           python tools/rapier_production/fetch_builds.py --selection build/rapier-production-app/current-selection.json --platform linux --output build/rapier-production-app/candidates
           python tools/cumulative_runtime_preflight/custody.py verify --record build/rapier-production-app/candidates/native/native-input-custody.json --manifest build/rapier-production-app/candidates/native/native-candidate.json --platform linux
       - name: Run complete cumulative actual-engine application registry
@@ -305,6 +318,7 @@ jobs:
 
   windows-original-retained-water:
     needs: native-build
+    if: ${{ !cancelled() && (needs.native-build.result == 'success' || (github.event_name == 'workflow_dispatch' && inputs.use_committed_selection && needs.native-build.result == 'skipped')) }}
     runs-on: windows-2022
     # Original 1200-second case, unchanged 90-second startup assertion, plus acquisition/import.
     timeout-minutes: 45
@@ -378,7 +392,11 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          python tools/cumulative_runtime_preflight/custody.py select --platform windows --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --output build/rapier-production-app/current-selection.json
+          if test "$USE_COMMITTED_SELECTION" = true; then
+            cp tools/cumulative_mechanical/runtime-selection.json build/rapier-production-app/current-selection.json
+          else
+            python tools/cumulative_runtime_preflight/custody.py select --platform windows --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --output build/rapier-production-app/current-selection.json
+          fi
           python tools/rapier_production/fetch_builds.py --selection build/rapier-production-app/current-selection.json --platform windows --output build/rapier-production-app/candidates
           python tools/cumulative_runtime_preflight/custody.py verify --record build/rapier-production-app/candidates/native/native-input-custody.json --manifest build/rapier-production-app/candidates/native/native-candidate.json --platform windows
       - name: Replay the complete original retained-water hold witness
@@ -463,6 +481,7 @@ jobs:
 
   windows:
     needs: native-build
+    if: ${{ !cancelled() && (needs.native-build.result == 'success' || (github.event_name == 'workflow_dispatch' && inputs.use_committed_selection && needs.native-build.result == 'skipped')) }}
     runs-on: windows-2022
     # 210m explicit campaigns + 30m cold-process bounds + 45m setup/readback/artifacts; 15m headroom.
     timeout-minutes: 300
@@ -538,7 +557,11 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          python tools/cumulative_runtime_preflight/custody.py select --platform windows --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --output build/rapier-production-app/current-selection.json
+          if test "$USE_COMMITTED_SELECTION" = true; then
+            cp tools/cumulative_mechanical/runtime-selection.json build/rapier-production-app/current-selection.json
+          else
+            python tools/cumulative_runtime_preflight/custody.py select --platform windows --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --output build/rapier-production-app/current-selection.json
+          fi
           python tools/rapier_production/fetch_builds.py --selection build/rapier-production-app/current-selection.json --platform windows --output build/rapier-production-app/candidates
           python tools/cumulative_runtime_preflight/custody.py verify --record build/rapier-production-app/candidates/native/native-input-custody.json --manifest build/rapier-production-app/candidates/native/native-candidate.json --platform windows
       - name: Run complete cumulative actual-engine application registry
