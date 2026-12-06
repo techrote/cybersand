@@ -2000,7 +2000,7 @@ void test_sandspiel_material_catalog() {
     }
 
     const auto descriptors = cybersand::MaterialRules::descriptors();
-    require(descriptors.size() == 152, "MaterialRules descriptor span has the wrong extent");
+    require(descriptors.size() == 160, "MaterialRules descriptor span has the wrong extent");
     cybersand_material_info info{};
     require(cybersand_material_get_info(static_cast<std::uint16_t>(Material::Lava), &info) == 1,
             "C API could not query imported material information");
@@ -2271,7 +2271,7 @@ void test_building_level_snapshot_round_trip() {
     }
 
     for (const std::int32_t invalid_id : {
-             -1, 10, 152, 255, 256, 65536,
+             -1, 10, 160, 255, 256, 65536,
              std::numeric_limits<std::int32_t>::min(),
              std::numeric_limits<std::int32_t>::max()}) {
         require(!cybersand::demo::valid_material(invalid_id),
@@ -2288,7 +2288,7 @@ void test_building_level_snapshot_round_trip() {
     // Put the bad value at the end so validation must inspect the entire
     // payload before a replacement World can be constructed.
     const auto last_cell = bytes.size() - cybersand::demo::kCellBytes;
-    for (const auto invalid_id : std::array<std::uint8_t, 3>{10U, 152U, 255U}) {
+    for (const auto invalid_id : std::array<std::uint8_t, 3>{10U, 160U, 255U}) {
         bytes[last_cell] = invalid_id;
         bool rejected = false;
         try {
@@ -3952,6 +3952,80 @@ void test_active_materials() {
                     top = std::min(top, y);
         std::printf("frost top=%d count=%d ", int(top), int(count(world, Material::FrostBloom)));
         require(top < 95, "frost bloom did not grow upward");
+    }
+    // Plant-like growth: each seed grows, in its own direction and medium.
+    {
+        const auto extent = [](const World& world, Material m, std::int64_t& top, std::int64_t& bottom) {
+            std::size_t n = 0;
+            top = 1000;
+            bottom = -1;
+            for (std::int64_t y = 0; y < 128; ++y)
+                for (std::int64_t x = 0; x < 128; ++x)
+                    if (world.stored_material(x, y) == m) {
+                        ++n;
+                        top = std::min(top, y);
+                        bottom = std::max(bottom, y);
+                    }
+            return n;
+        };
+        std::int64_t top = 0, bottom = 0;
+        // Upward growers on the floor.
+        for (const auto m : {Material::BrambleTree, Material::QuartzNeedle, Material::VineCreeper}) {
+            World world = floor_world();
+            install(world);
+            world.set(60, 99, m);
+            if (m == Material::VineCreeper)
+                for (std::int64_t y = 60; y < 100; ++y) world.set(61, y, Material::Wall);
+            for (int tick = 0; tick < 1500; ++tick) (void)world.tick();
+            const auto n = extent(world, m, top, bottom);
+            std::printf("grow %d n=%d top=%d ", int(m), int(n), int(top));
+            require(n >= 8 && top <= 92, "an upward grower did not grow up");
+        }
+        // Spreaders.
+        for (const auto m : {Material::LichenCrust, Material::MoldBloom}) {
+            World world = floor_world();
+            install(world);
+            world.set(60, 99, m);
+            for (int tick = 0; tick < 1500; ++tick) (void)world.tick();
+            const auto n = extent(world, m, top, bottom);
+            std::printf("grow %d n=%d ", int(m), int(n));
+            require(n >= 6, "a spreading grower did not spread");
+        }
+        // Stalactite from the ceiling (y = 2) grows down.
+        {
+            World world = floor_world();
+            install(world);
+            world.set(60, 3, Material::Stalactite);
+            for (int tick = 0; tick < 1500; ++tick) (void)world.tick();
+            const auto n = extent(world, Material::Stalactite, top, bottom);
+            require(n >= 10 && bottom >= 12, "stalactite did not hang down");
+        }
+        // Roots stay inside Sand; kelp stays inside Brine.
+        {
+            World world = floor_world();
+            install(world);
+            for (std::int64_t y = 80; y < 100; ++y)
+                for (std::int64_t x = 3; x < 125; ++x) world.set(x, y, Material::Sand);
+            world.set(60, 80, Material::RootTendril);
+            for (int tick = 0; tick < 1500; ++tick) (void)world.tick();
+            const auto n = extent(world, Material::RootTendril, top, bottom);
+            std::printf("roots n=%d top=%d bottom=%d ", int(n), int(top), int(bottom));
+            require(n >= 8 && top >= 80 && bottom > 85, "roots did not grow down through Sand only");
+        }
+        {
+            World world = floor_world();
+            install(world);
+            for (std::int64_t y = 70; y < 100; ++y) {
+                world.set(39, y, Material::Wall);
+                world.set(80, y, Material::Wall);
+                for (std::int64_t x = 40; x < 80; ++x) world.set(x, y, Material::Brine);
+            }
+            world.set(60, 99, Material::BrineKelp);
+            for (int tick = 0; tick < 1500; ++tick) (void)world.tick();
+            const auto n = extent(world, Material::BrineKelp, top, bottom);
+            std::printf("kelp n=%d top=%d ", int(n), int(top));
+            require(n >= 8 && top >= 70 && top < 95, "kelp did not rise within the Brine");
+        }
     }
 }
 

@@ -38,6 +38,8 @@ bool World::set_behaviour_profiles(const BehaviourProfile* profiles, std::size_t
         // Signal and Lattice both own state_b; Clump runs alone.
         if ((p.primitives & kBehaveSignal) != 0U && (p.primitives & kBehaveLattice) != 0U) return false;
         if ((p.primitives & kBehaveClump) != 0U && p.primitives != kBehaveClump) return false;
+        if ((p.primitives & kBehaveGrow) != 0U && p.primitives != kBehaveGrow) return false;
+        if (behaviour_set_contains(p.grow_into, Material::Water)) return false;
         // Water quantity is ledger-accounted: no row may create or destroy it.
         if (p.food_waste == Material::Water || p.signal_product == Material::Water ||
             p.remains == Material::Water || p.carry == Material::Water ||
@@ -88,6 +90,66 @@ bool World::update_behaviours(const BehaviourProfile& p, Material material, std:
             changed = write_cell(x, y, material, a, b, effects) || changed;
     };
     std::int64_t tx = 0, ty = 0;
+
+    // --- Grow: plant-like tip growth ---------------------------------------
+    if ((p.primitives & kBehaveGrow) != 0U) {
+        if (b == 0U) return changed;  // inert stem: sleeps
+        keep_cell_active(x, y, effects);
+        if (!chance(260U, p.grow_chance_log2)) return changed;
+        unsigned total = 0;
+        for (const auto w : p.grow_weights) total += w;
+        if (total == 0U) return changed;
+        const auto can_grow = [&](unsigned dir, std::int64_t& gx, std::int64_t& gy) {
+            gx = x + kBehaviourStep[dir][0];
+            gy = y + kBehaviourStep[dir][1];
+            const auto live = get(gx, gy);
+            if (live == Material::Empty ? !p.grow_into_empty : !behaviour_set_contains(p.grow_into, live))
+                return false;
+            unsigned crowd = 0;
+            bool hugs = false;
+            for (std::int64_t oy = -1; oy <= 1; ++oy)
+                for (std::int64_t ox = -1; ox <= 1; ++ox) {
+                    if (ox == 0 && oy == 0) continue;
+                    const auto m = cursor.visible(gx + ox, gy + oy);
+                    // The tip's own stem (cells touching the tip) is not crowding.
+                    const auto nx = gx + ox, ny = gy + oy;
+                    const bool own_stem = nx >= x - 1 && nx <= x + 1 && ny >= y - 1 && ny <= y + 1;
+                    if (m == material && !own_stem) ++crowd;
+                    else if (m != Material::Empty && !behaviour_set_contains(p.grow_into, m) &&
+                             (ox == 0 || oy == 0)) hugs = true;
+                }
+            return crowd <= p.crowd_max && (!p.grow_hug || hugs);
+        };
+        const auto pick = [&](std::uint32_t stream) {
+            auto r = deterministic_random(x, y, stream) % total;
+            for (unsigned dir = 0; dir < 4U; ++dir) {
+                if (r < p.grow_weights[dir]) return dir;
+                r -= p.grow_weights[dir];
+            }
+            return 3U;
+        };
+        std::int64_t gx = 0, gy = 0;
+        const auto dir = pick(261U);
+        if (!can_grow(dir, gx, gy)) {
+            const auto fails = static_cast<unsigned>(a & 0xFFU) + 1U;
+            a = static_cast<std::uint16_t>((a & 0xFF00U) | std::min(fails, 255U));
+            if (fails >= 16U) b = 0U;  // boxed in: retire the tip
+            commit();
+            return changed;
+        }
+        const auto child_length = static_cast<std::uint8_t>(b - 1U);
+        changed = write_cell(gx, gy, material, 0U, child_length, effects) || changed;
+        if (p.branch_chance_log2 != 0U && child_length != 0U && chance(262U, p.branch_chance_log2)) {
+            const auto other = pick(263U);
+            std::int64_t bx = 0, by = 0;
+            if (other != dir && can_grow(other, bx, by))
+                changed = write_cell(bx, by, material, 0U, child_length, effects) || changed;
+        }
+        a = 0U;
+        b = 0U;  // the parent becomes stem
+        commit();
+        return changed;
+    }
 
     // --- Clump: self-clumping powder --------------------------------------
     if ((p.primitives & kBehaveClump) != 0U) {

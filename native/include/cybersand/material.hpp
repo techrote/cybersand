@@ -169,6 +169,14 @@ enum class Material : std::uint8_t {
     MagnetGrit = 149,
     TarPellet = 150,
     FrostBloom = 151,
+    VineCreeper = 152,
+    BrambleTree = 153,
+    RootTendril = 154,
+    BrineKelp = 155,
+    LichenCrust = 156,
+    QuartzNeedle = 157,
+    Stalactite = 158,
+    MoldBloom = 159,
 };
 
 enum class MaterialState : std::uint8_t {
@@ -250,7 +258,7 @@ struct MaterialDefinition {
     std::uint8_t viscosity_index;
 };
 
-inline constexpr std::array<MaterialDefinition, 152> kMaterialDefinitions{{
+inline constexpr std::array<MaterialDefinition, 160> kMaterialDefinitions{{
     {"empty", MaterialState::Empty, 0, {8, 11, 18, 255}, false, true, true,
      RuleKernel::None, 0, 0, 0, DensityMotion::None, false, LateralFlowMode::None, 0},
     {"wall", MaterialState::Solid, 65'535, {82, 91, 106, 255}, false, true, true,
@@ -569,6 +577,24 @@ inline constexpr std::array<MaterialDefinition, 152> kMaterialDefinitions{{
      RuleKernel::None, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
     {"frost-bloom", MaterialState::Solid, 300, {215, 240, 255, 255}, true, true, true,
      RuleKernel::None, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    // Grow materials: initial_state_b is a painted seed's growth length. They
+    // are dense so powders and liquids cannot density-swap them out of place.
+    {"vine-creeper", MaterialState::Solid, 5'000, {60, 140, 50, 255}, false, true, true,
+     RuleKernel::None, 0, 80, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"bramble-tree", MaterialState::Solid, 5'000, {110, 80, 60, 255}, false, true, true,
+     RuleKernel::None, 0, 28, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"root-tendril", MaterialState::Solid, 5'000, {170, 140, 100, 255}, false, true, true,
+     RuleKernel::None, 0, 40, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"brine-kelp", MaterialState::Solid, 5'000, {60, 110, 70, 255}, false, true, true,
+     RuleKernel::None, 0, 60, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"lichen-crust", MaterialState::Solid, 5'000, {160, 180, 120, 255}, false, true, true,
+     RuleKernel::None, 0, 50, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"quartz-needle", MaterialState::Solid, 5'000, {230, 220, 245, 255}, false, true, true,
+     RuleKernel::None, 0, 30, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"stalactite", MaterialState::Solid, 5'000, {185, 175, 160, 255}, false, true, true,
+     RuleKernel::None, 0, 24, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"mold-bloom", MaterialState::Solid, 5'000, {190, 220, 200, 255}, false, true, true,
+     RuleKernel::None, 0, 10, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
 }};
 
 [[nodiscard]] constexpr const MaterialDefinition& material_definition(Material material) noexcept {
@@ -582,7 +608,7 @@ inline constexpr std::array<MaterialDefinition, 152> kMaterialDefinitions{{
 
 inline constexpr Material kFirstBuildingMaterial = Material::PinePlanks;
 inline constexpr Material kLastBuildingMaterial = Material::HeatShieldTile;
-inline constexpr Material kLastMaterial = Material::FrostBloom;
+inline constexpr Material kLastMaterial = Material::MoldBloom;
 static_assert(static_cast<std::size_t>(kLastMaterial) + 1U == kMaterialDefinitions.size());
 
 static_assert(sizeof(Material) == 1, "material identifiers must remain byte-sized");

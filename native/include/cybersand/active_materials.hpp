@@ -27,8 +27,8 @@ namespace cybersand {
     return set;
 }
 
-[[nodiscard]] constexpr std::array<BehaviourProfile, 20> active_material_profiles() noexcept {
-    std::array<BehaviourProfile, 20> rows{};
+[[nodiscard]] constexpr std::array<BehaviourProfile, 28> active_material_profiles() noexcept {
+    std::array<BehaviourProfile, 28> rows{};
 
     // Nanite swarm: flying flock drawn to Metal, scattering from heat.
     auto& nanite = rows[0];
@@ -256,6 +256,46 @@ namespace cybersand {
     frost.material = Material::FrostBloom;
     frost.primitives = kBehaveClump;
     frost.clump_freeze = true;
+
+    // Plant-like growth (Grow primitive). Weights are {+x, down, -x, up}.
+    const auto grower = [&](std::size_t i, Material m, std::array<std::uint8_t, 4> weights,
+                            std::uint8_t chance_log2, std::uint8_t branch_log2) -> BehaviourProfile& {
+        auto& row = rows[i];
+        row.material = m;
+        row.primitives = kBehaveGrow;
+        row.grow_weights = weights;
+        row.grow_chance_log2 = chance_log2;
+        row.branch_chance_log2 = branch_log2;
+        return row;
+    };
+    // Vine creeper: climbs and creeps along surfaces (must touch something).
+    grower(20, Material::VineCreeper, {3, 1, 3, 4}, 2, 4).grow_hug = true;
+    // Bramble tree: grows upward and branches often into a small tree.
+    grower(21, Material::BrambleTree, {2, 0, 2, 6}, 2, 2);
+    // Root tendril: spreads downward through Sand and Dust only.
+    {
+        auto& root = grower(22, Material::RootTendril, {1, 5, 1, 0}, 2, 3);
+        root.grow_into.add(Material::Sand).add(Material::Dust);
+        root.grow_into_empty = false;
+    }
+    // Brine kelp: rises through Brine and stops at the surface.
+    {
+        auto& kelp = grower(23, Material::BrineKelp, {1, 0, 1, 8}, 1, 5);
+        kelp.grow_into.add(Material::Brine);
+        kelp.grow_into_empty = false;
+    }
+    // Lichen crust: a thin crust spreading over surfaces.
+    {
+        auto& lichen = grower(24, Material::LichenCrust, {4, 1, 4, 1}, 3, 2);
+        lichen.grow_hug = true;
+        lichen.crowd_max = 1;
+    }
+    // Quartz needle: grows almost straight up, with rare side steps.
+    grower(25, Material::QuartzNeedle, {1, 0, 1, 12}, 1, 4);
+    // Stalactite: hangs straight down from where it is seeded (a ceiling).
+    grower(26, Material::Stalactite, {0, 1, 0, 0}, 3, 0);
+    // Mold bloom: grows out in every direction into a small rosette.
+    grower(27, Material::MoldBloom, {1, 1, 1, 1}, 1, 1).crowd_max = 1;
 
     return rows;
 }

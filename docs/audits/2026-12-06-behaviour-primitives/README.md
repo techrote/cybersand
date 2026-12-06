@@ -150,7 +150,35 @@ Now:
 
 Tuning note: one crumbling grain drops every grain it supported, so beam crumble must be much rarer than per-grain intuition suggests. 1 in 2048 collapsed half a 40-grain beam within 200 ticks.
 
-**Collection summary:** 20 provisional materials, IDs 132-151 (the four Clump powders are listed above):
+### Seventh round: plant-like growers (IDs 152-159)
+Owner request: eight "plantlike" protomaterials on a theme similar to Frost bloom.
+
+**New `Grow` primitive.** It runs alone.
+- A tip is a cell with `state_b` > 0, its remaining length. Painted seeds start with the definition's `initial_state_b`.
+- A tip grows one cell in a weighted random direction (`grow_weights`, ordered +x, down, −x, up). The child inherits length − 1, and the parent becomes inert stem, which sleeps.
+- Options:
+  - `branch_chance_log2`: a second child;
+  - `crowd_max`: limits same-material cells around a new cell, ignoring the tip's own stem, which gives fractal spacing;
+  - `grow_hug`: the new cell must touch a surface;
+  - `grow_into` / `grow_into_empty`: the growth medium. Water is rejected (ledger).
+- A tip blocked 16 times retires.
+- Growers are dense (5,000), so powders and liquids cannot density-swap them out of place. Sand was pushing roots back up.
+- `kMaxBehaviourProfiles` is now 32, with 28 used.
+
+| Material | Profile (weights +x, down, −x, up; branch) | Tested behaviour (1,500 ticks, one seed) |
+|---|---|---|
+| Vine creeper | 3,1,3,4; branch 1/16; must touch a surface | climbs a wall: 107 cells, 50 high |
+| Bramble tree | 2,0,2,6; branch 1/4 | 118-cell tree, 22 high |
+| Root tendril | 1,5,1,0; branch 1/8; only into Sand or Dust | 38 cells, reaching the bottom of a 20-deep Sand bed and never leaving it |
+| Brine kelp | 1,0,1,8; branch 1/32; only into Brine | 45 cells, topping out exactly at the Brine surface |
+| Lichen crust | 4,1,4,1; branch 1/4; must touch a surface; crowd 1 | 89-cell crust |
+| Quartz needle | 1,0,1,12; branch 1/16 | 45 cells, 27 high |
+| Stalactite | down only; no branch | hangs down from a ceiling seed (at least 10 cells) |
+| Mold bloom | 1,1,1,1; branch 1/2; crowd 1; length 10 | 17-cell rosette |
+
+Design note: the first crowding rule counted the tip's own stem, so after one sideways step the old stem sat diagonal and blocked every turn. Roots crept sideways only (7 cells). Ignoring cells touching the tip fixed it.
+
+**Collection summary:** 28 provisional materials, IDs 132-159 (the Clump powders and Grow plants are listed above):
 - **Creatures:** nanite swarm, synth-ant, rust mite, firefighter drone, hunter wasp.
 - **Structure:** scaffold foam, brine coral.
 - **Circuits:** fuse wire, tripwire gel, pulsar moss, gate wax, wet-sense moss, arc coil.

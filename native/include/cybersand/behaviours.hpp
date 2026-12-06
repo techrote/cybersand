@@ -76,6 +76,7 @@ enum BehaviourPrimitive : std::uint16_t {
     kBehaveReplicate = 1U << 7U,   // spend energy to copy itself into empty space
     // Granular
     kBehaveClump = 1U << 8U,       // self-clumping powder (hold, crumble, gather, stick, freeze)
+    kBehaveGrow = 1U << 9U,        // plant-like tip growth (static; state_b = remaining length)
 };
 
 struct BehaviourProfile {
@@ -133,9 +134,21 @@ struct BehaviourProfile {
     bool clump_any = false;              // also sticks to any non-empty side or ceiling (tar)
     std::uint8_t gather_radius = 0;      // >0: resting loose grains creep toward same grains
     bool clump_freeze = false;           // diffusion-limited aggregation: freeze on touching the frozen cluster
+
+    // Grow: a tip (state_b > 0, its remaining length; painted cells start
+    // with the definition's initial_state_b) grows one cell into a weighted
+    // random direction, the child inherits length - 1, and the parent
+    // becomes inert stem. state_a counts blocked attempts; 16 retire a tip.
+    std::array<std::uint8_t, 4> grow_weights{1, 1, 1, 1};  // +x, down, -x, up
+    std::uint8_t grow_chance_log2 = 2;
+    std::uint8_t branch_chance_log2 = 0;  // a second child 1 growth in 2^n (0 = never)
+    std::uint8_t crowd_max = 0;           // max same 8-neighbours of a new cell beyond the tip's own stem
+    bool grow_hug = false;                // new cells must touch a non-empty non-self cell
+    MaterialSet grow_into{};              // also grows by replacing these
+    bool grow_into_empty = true;
 };
 
-inline constexpr std::size_t kMaxBehaviourProfiles = 24;
+inline constexpr std::size_t kMaxBehaviourProfiles = 32;
 inline constexpr std::uint8_t kNoBehaviour = 0xFFU;
 
 // State helpers (see the ownership table above).
