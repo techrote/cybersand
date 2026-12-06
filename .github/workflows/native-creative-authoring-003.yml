@@ -2,7 +2,7 @@ name: NATIVE-CREATIVE-AUTHORING-003 exact-source qualification
 
 on:
   push:
-    branches: [renaissance/native-creative-authoring-003, checkpoint/native-creative-authoring-003-real-owner-fences]
+    branches: [renaissance/native-creative-authoring-003, checkpoint/native-creative-authoring-003-real-owner-fences, integration/mainline-feature-mergedown-001]
   workflow_dispatch:
 
 permissions:
