@@ -3,7 +3,7 @@
 import argparse, hashlib, json, math, os, shutil, subprocess, sys
 from collections import Counter
 from pathlib import Path
-from original_initial_precommit import fixtures, require, sha, canonical, scientific_mass_properties, scientific_mass_property_negative_controls
+from original_initial_precommit import fixtures, require, sha, canonical, scientific_mass_properties, scientific_motion, scientific_mass_property_negative_controls
 import build_and_run as campaign
 from original_motion_campaign import execute_stream
 ROOT=campaign.ROOT
@@ -61,10 +61,25 @@ def reduce_full(record,f,digest):
     except (KeyError,ValueError,TypeError):
         checks["actual_hard_terrain_cover"]=False
     checks["original_destination_definition"]=f["blocked_deposition_cell"] is None
-    result["all_observed_initial_fields_match"]=all(checks.values())
-    result["full_initial_state"]="PASS" if all(checks.values()) else "FAIL_OR_NOT_PREPARED"
+    scientific=scientific_mass_properties(ph,[(a["x"],a["y"]) for a in f["cells"]],f["initial_com_world"])
+    motion=scientific_motion(ph,f["velocity_cells_s"]+[f["omega_rad_s"]],f["angle_rad"])
+    historical_all=all(checks.values())
+    scientific_checks=dict(checks)
+    scientific_checks["unit_square_inertia"]=scientific["inertia_exact_binary32"]
+    scientific_checks["initial_world_com"]=scientific["world_com"]["pass"]
+    scientific_checks["initial_motion"]=motion["pass"]
+    scientific_checks["effective_inverse_mass"]=scientific["inverse_mass_within_2ulp"]
+    scientific_checks["effective_inverse_inertia"]=scientific["inverse_inertia_within_2ulp"]
+    scientific_all=all(scientific_checks.values())
+    result["historical_initial_field_checks"]=dict(checks)
+    result["historical_all_observed_initial_fields_match"]=historical_all
+    result["scientific_mass_properties"]=scientific
+    result["scientific_motion"]=motion
+    result["scientific_initial_field_checks"]=scientific_checks
+    result["all_observed_initial_fields_match"]=scientific_all
+    result["full_initial_state"]="PASS" if scientific_all else "FAIL_OR_NOT_PREPARED"
     result["full_trajectory"]="COMPLETED" if record["execution"]=="COMPLETED" and result["clock_check"] and result["complete_census"] else record["execution"]
-    result["full_lane_qualification"]="INITIAL_AND_COMPLETED_CUSTODY_CLOCKS_PASS" if all(checks.values()) and result["full_trajectory"]=="COMPLETED" else "NOT_QUALIFIED"
+    result["full_lane_qualification"]="INITIAL_AND_COMPLETED_CUSTODY_CLOCKS_PASS" if scientific_all and result["full_trajectory"]=="COMPLETED" else "NOT_QUALIFIED"
     result["gravity_observation"]={"mechanical":ph.get("gravity_scale",0)*record.get("project_default_gravity",0),"original":f["gravity_cells_s2"][1]}
     result["original_matched_execution"]="NOT_RUN"
     result["qualification"]="FULL LANE ONLY. No compact/native matched initialization, equivalence, or complete original-domain acceptance credit."
@@ -96,6 +111,12 @@ def reduce_compact(terminal,f,digest):
     require(initial["inventory"]["complete_material_counts"]==r["initial_inventory"]["complete_material_counts"] and not initial["inventory"]["coherent_atoms"] and not initial["inventory"]["held_atoms"],"Full-to-compact custody mismatch")
     ph=initial["physical"];source=r["physical"]
     scientific=scientific_mass_properties(ph,list(expected),f["initial_com_world"])
+    motion=scientific_motion(ph,f["velocity_cells_s"]+[f["omega_rad_s"]],f["angle_rad"])
+    contract=r.get("compact_preparation",{})
+    contract_ok=(contract.get("material_domain")=="inert_redbrick_structural_only" and
+                 contract.get("schedule_policy")=="captured_lineage_frozen_no_semantic_processor" and
+                 contract.get("semantic_material_processor") is False and
+                 contract.get("schedule_equivalence")=="not_required_while_compact")
     checks={"native_schedule":True,"zero_frontier":True,"exclusive_custody":True,"geometry":micro["physical"].get("verified") is True,
             "actual_source_retired":True,"actual_rigid_resource":ph["mode"]==2 and ph["layer"]==ph["mask"]==1,
             "mass":ph["mass"]==f["occupied_cells"],"inertia":near(ph["inertia"],source["inertia"]) and near(ph["inertia"],sum((x+.5-sum(p[0]+.5 for p in expected)/len(expected))**2+(y+.5-sum(p[1]+.5 for p in expected)/len(expected))**2+1/6 for x,y in expected)),
@@ -104,13 +125,24 @@ def reduce_compact(terminal,f,digest):
             "gravity":near(ph["gravity_scale"]*r["project_default_gravity"],f["gravity_cells_s2"][1]),
             "destination_definition":f["blocked_deposition_cell"] is None}
     historical_all=all(checks.values())
-    scientific_checks=dict(checks);scientific_checks["inertia"]=scientific["pass"] and ph["inertia"]==source["inertia"]
+    scientific_checks=dict(checks)
+    scientific_checks["inertia"]=scientific["inertia_exact_binary32"] and ph["inertia"]==source["inertia"]
+    scientific_checks["com"]=scientific["world_com"]["pass"]
+    scientific_checks["motion"]=motion["pass"]
+    scientific_checks["effective_inverse_mass"]=scientific["inverse_mass_within_2ulp"]
+    scientific_checks["effective_inverse_inertia"]=scientific["inverse_inertia_within_2ulp"]
+    scientific_checks["representation_contract"]=contract_ok
     scientific_all=all(scientific_checks.values())
     clock=all(s["tick"]==i and s["step"]==i*f["segments_per_interval"] and s["interval"]==i and s["full_count"]==0 for i,s in enumerate(r["rows"],1))
     custody=all(s["inventory"]["complete_material_counts"]==initial["inventory"]["complete_material_counts"] and atoms(s["status"])==expected for s in r["rows"])
     out.update(initial="PASS" if scientific_all else "FAIL",checks=checks,historical_checks=dict(checks),
-               historical_all_checks=historical_all,scientific_mass_properties=scientific,
-               scientific_checks=scientific_checks,clock_check=clock,custody_check=custody)
+               historical_all_checks=historical_all,scientific_mass_properties=scientific,scientific_motion=motion,
+               scientific_checks=scientific_checks,clock_check=clock,custody_check=custody,
+               representation_contract={"material_domain":contract.get("material_domain"),
+                   "schedule_policy":contract.get("schedule_policy"),
+                   "semantic_material_processor":contract.get("semantic_material_processor"),
+                   "schedule_equivalence":contract.get("schedule_equivalence"),
+                   "adjudication":"Frozen due values are lineage while compact; semantic material processing is excluded by admission. Wood, SteelPlate, granular and reactive domains retain a non-compact representation."})
     if r["execution"]=="COMPLETED":require(len(r["rows"])==f["native_intervals"],"Truncated compact trajectory")
     if terminal["full"]:
         full=terminal["full"];reduced=reduce_full(full,f,digest)

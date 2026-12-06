@@ -3,7 +3,7 @@
 import argparse, hashlib, json, math, os, shutil, subprocess, sys
 from collections import Counter
 from pathlib import Path
-from original_initial_precommit import fixtures, require, sha, canonical, scientific_mass_properties, scientific_mass_property_negative_controls
+from original_initial_precommit import fixtures, require, sha, canonical, scientific_mass_properties, scientific_motion, scientific_mass_property_negative_controls
 import build_and_run as campaign
 from original_motion_campaign import execute_stream
 ROOT=campaign.ROOT
@@ -62,13 +62,19 @@ def reduce_full(record,f,digest):
         checks["actual_hard_terrain_cover"]=False
     checks["original_destination_definition"]=f["blocked_deposition_cell"] is None
     scientific=scientific_mass_properties(ph,[(a["x"],a["y"]) for a in f["cells"]],f["initial_com_world"])
+    motion=scientific_motion(ph,f["velocity_cells_s"]+[f["omega_rad_s"]],f["angle_rad"])
     historical_all=all(checks.values())
     scientific_checks=dict(checks)
-    scientific_checks["unit_square_inertia"]=scientific["pass"]
+    scientific_checks["unit_square_inertia"]=scientific["inertia_exact_binary32"]
+    scientific_checks["initial_world_com"]=scientific["world_com"]["pass"]
+    scientific_checks["initial_motion"]=motion["pass"]
+    scientific_checks["effective_inverse_mass"]=scientific["inverse_mass_within_2ulp"]
+    scientific_checks["effective_inverse_inertia"]=scientific["inverse_inertia_within_2ulp"]
     scientific_all=all(scientific_checks.values())
     result["historical_initial_field_checks"]=dict(checks)
     result["historical_all_observed_initial_fields_match"]=historical_all
     result["scientific_mass_properties"]=scientific
+    result["scientific_motion"]=motion
     result["scientific_initial_field_checks"]=scientific_checks
     result["all_observed_initial_fields_match"]=scientific_all
     result["full_initial_state"]="PASS" if scientific_all else "FAIL_OR_NOT_PREPARED"

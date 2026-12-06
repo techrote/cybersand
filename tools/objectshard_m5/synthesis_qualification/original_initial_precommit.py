@@ -30,8 +30,8 @@ def scientific_mass_properties(physical,points,expected_world_com=None):
     pts=list(points)
     require(bool(pts),"Mass-property population")
     n=len(pts)
-    cx=sum((Fraction(2*x+1,2) for x,y in pts),Fraction())
-    cy=sum((Fraction(2*y+1,2) for x,y in pts),Fraction())
+    cx=sum((Fraction(2*x+1,2) for x,y in pts),Fraction())/n
+    cy=sum((Fraction(2*y+1,2) for x,y in pts),Fraction())/n
     inertia=sum(((Fraction(2*x+1,2)-cx)**2+(Fraction(2*y+1,2)-cy)**2+Fraction(1,6)
                  for x,y in pts),Fraction())
     expected_i=f32(inertia)
@@ -70,6 +70,26 @@ def scientific_mass_properties(physical,points,expected_world_com=None):
         "world_com":com_report,
         "pass":mass_ok and inertia_exact and inv_mass_ok and inv_i_ok and com_ok,
     }
+
+def scientific_motion(physical,expected_velocity,expected_angle):
+    observed=list(physical.get("velocity",[]))
+    expected=[f32(v) for v in expected_velocity]
+    rows=[]
+    for index,want in enumerate(expected):
+        got=float(observed[index]) if index<len(observed) and isinstance(observed[index],(int,float)) else math.nan
+        bound=4.0*ulp32(want)
+        rows.append({"observed":got,"correctly_rounded":want,
+                     "absolute_error":abs(got-want) if math.isfinite(got) else math.inf,
+                     "forward_error_bound":bound,
+                     "pass":math.isfinite(got) and abs(got-want)<=bound})
+    pose=physical.get("pose",[])
+    angle_got=pose[2] if len(pose)>=3 else None
+    angle_want=f32(expected_angle);angle_bound=4.0*ulp32(angle_want)
+    angle_ok=isinstance(angle_got,(int,float)) and math.isfinite(angle_got) and abs(float(angle_got)-angle_want)<=angle_bound
+    return {"scalar":"IEEE-754 binary32 backend contract","velocity":rows,
+            "angle":{"observed":angle_got,"correctly_rounded":angle_want,
+                     "forward_error_bound":angle_bound,"pass":angle_ok},
+            "pass":all(r["pass"] for r in rows) and angle_ok}
 
 def scientific_mass_property_negative_controls():
     points=[(0,0),(1,0)]

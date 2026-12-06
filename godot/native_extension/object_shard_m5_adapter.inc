@@ -387,7 +387,12 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
         staged->native_generation=liquid_policy_session_generation_;staged->owner_generation=generation;
         staged->space=space;staged->source_before=inventory(*source);staged->physical_before=physical;
         object_shard_m5_=std::move(staged);
-        auto d=object_shard_m5_status();d["ok"]=true;d["accepted"]=true;return d;
+        auto d=object_shard_m5_status();d["ok"]=true;d["accepted"]=true;
+        d["material_domain"]="inert_redbrick_structural_only";
+        d["schedule_policy"]="captured_lineage_frozen_no_semantic_processor";
+        d["semantic_material_processor"]=false;
+        d["schedule_equivalence"]="not_required_while_compact";
+        return d;
     }
     if(operation=="original_compact_commit"){
         if(!diagnostic_fixture_||proof.tick!=0||mechanical_.physics_step!=0||!object_shard_m5_)
@@ -419,7 +424,12 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
         resource.resource=s.micro_resource;resource.transaction=tx;
         resource.destination_generation=s.reservation.generation;resource.installation=physical;
         s.micro_resource=RID();s.micro_installation=physical;s.physical_frozen=frozen;s.phase=Phase::Complete;++revision_;
-        auto d=object_shard_m5_status();d["ok"]=true;d["accepted"]=true;return d;
+        auto d=object_shard_m5_status();d["ok"]=true;d["accepted"]=true;
+        d["material_domain"]="inert_redbrick_structural_only";
+        d["schedule_policy"]="captured_lineage_frozen_no_semantic_processor";
+        d["semantic_material_processor"]=false;
+        d["schedule_equivalence"]="not_required_while_compact";
+        return d;
     }
     if(operation=="inspect"||operation=="prepare"||operation=="prepare_micro"){
         if(object_shard_m5_&&object_shard_m5_->pending())return refuse("transfer_pending");
