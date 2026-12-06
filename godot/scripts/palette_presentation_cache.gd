@@ -7,6 +7,9 @@ const CanonicalPalette = preload("res://shaders/material_palette.gdshader")
 const ShaderSelector = preload("res://scripts/palette_shader_selector.gd")
 const MAX_SIDE := 2048
 const MAX_TEXELS := 1048576
+# Full-resolution side transport: at most two 32 MiB RGBA16F targets.
+# The physical raster, authoritative world and rectangle budgets are unchanged.
+const MAX_SIDE_TEXELS := 4194304
 
 var viewport: SubViewport
 var drawable: TextureRect
@@ -17,6 +20,12 @@ var _shader_source: Shader
 var _shader_code := ""
 var _uniforms: Array[StringName] = []
 var _logical_size := Vector2i()
+var _side_viewports: Array[SubViewport] = []
+var _side_drawables: Array[TextureRect] = []
+var _side_materials: Array[ShaderMaterial] = []
+var _side_white: ImageTexture
+var _sides_active := false
+var _side_raster := false
 var active := false
 var reason := "not_initialized"
 
@@ -26,6 +35,30 @@ func initialize(owner: Node) -> void:
 	if DisplayServer.get_name() == "headless":
 		reason = "headless"
 		return
+	# Sibling activation order is the dependency order: production vapour,
+	# current/previous material sides, combined cache, then the root canvas.
+	var white := Image.create(1, 1, false, Image.FORMAT_RGBA8)
+	white.fill(Color.WHITE)
+	_side_white = ImageTexture.create_from_image(white)
+	for name: String in ["CurrentMaterialFinish", "PreviousMaterialFinish"]:
+		var target := SubViewport.new()
+		target.name = name
+		target.disable_3d = true
+		target.transparent_bg = true
+		target.use_hdr_2d = true
+		target.world_2d = World2D.new()
+		target.render_target_update_mode = SubViewport.UPDATE_DISABLED
+		owner.add_child(target)
+		var side_material := ShaderMaterial.new()
+		var side_drawable := TextureRect.new()
+		side_drawable.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		side_drawable.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		side_drawable.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		side_drawable.material = side_material
+		target.add_child(side_drawable)
+		_side_viewports.append(target)
+		_side_drawables.append(side_drawable)
+		_side_materials.append(side_material)
 	viewport = SubViewport.new()
 	viewport.name = "MaterialPaletteCache"
 	viewport.disable_3d = true
@@ -49,6 +82,9 @@ func disable(why: String) -> void:
 	reason = why
 	if source != null:
 		source.set_shader_parameter("palette_cache_enabled", false)
+		source.set_shader_parameter("palette_side_read_enabled", false)
+		source.set_shader_parameter("palette_side_write_enabled", false)
+	_disable_sides()
 	if is_instance_valid(viewport):
 		viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
 
@@ -57,17 +93,20 @@ func _bind_shader() -> bool:
 	# Custom shader code may introduce continuous coordinates or other inputs.
 	# Only the canonical palette and its selected backend variant have the
 	# reviewed cell/subcell invariance. Other consumers keep direct rendering.
-	if source.shader == null or source.shader.code != ShaderSelector.for_current_renderer(CanonicalPalette).code:
+	if source.shader == null or (source.shader.code != CanonicalPalette.code \
+			and source.shader.code != ShaderSelector.palette_for_driver(CanonicalPalette, ShaderSelector.ANGLE_DRIVER_NAME).code):
 		return false
 	if _shader_source != source.shader or _shader_code != source.shader.code:
 		_shader_source = source.shader
 		_shader_code = source.shader.code
 		# Share the heavy selected program; uniforms and targets remain per Main.
 		material.shader = source.shader
+		for side: ShaderMaterial in _side_materials: side.shader = source.shader
 		_uniforms.clear()
 		for info: Dictionary in source.shader.get_shader_uniform_list():
 			var name := StringName(info.get("name", ""))
-			if not str(name).is_empty() and not str(name).begins_with("palette_cache_"):
+			if not str(name).is_empty() and not str(name).begins_with("palette_cache_") \
+					and not str(name).begins_with("palette_side_"):
 				_uniforms.append(name)
 	return true
 
@@ -76,8 +115,10 @@ func update(final_material: ShaderMaterial, plane: Texture2D, logical_view: Vect
 		camera: Vector2, display_pixels: Vector2, requested: bool = true) -> void:
 	if source != final_material and source != null:
 		source.set_shader_parameter("palette_cache_enabled", false)
+		source.set_shader_parameter("palette_side_read_enabled", false)
+		source.set_shader_parameter("palette_side_write_enabled", false)
 	source = final_material
-	if not requested or source == null or plane == null or not is_instance_valid(viewport):
+	if source == null or plane == null or not is_instance_valid(viewport):
 		disable("disabled_or_unavailable")
 		return
 	# Main enables HDR after constructing this helper. Check the live destination
@@ -96,19 +137,49 @@ func update(final_material: ShaderMaterial, plane: Texture2D, logical_view: Vect
 	var size := Vector2i((end - origin) * float(samples))
 	var storage_size := Vector2i(size.x * 2, size.y)
 	var texels: int = storage_size.x * storage_size.y
-	# Wide zoom uses the original direct shader. Storage is bounded separately
-	# from the world extent, material capacity and physical rectangle capacity.
-	if storage_size.x > MAX_SIDE or storage_size.y > MAX_SIDE or texels > MAX_TEXELS \
-			or float(texels) >= display_pixels.x * display_pixels.y * 0.75:
+	var reuse_grid: bool = requested and storage_size.x <= MAX_SIDE and storage_size.y <= MAX_SIDE \
+		and texels <= MAX_TEXELS and float(texels) < display_pixels.x * display_pixels.y * 0.75
+	# Follow the actual admitted program. Standalone consumers may explicitly
+	# select the known ANGLE variant on native OpenGL; no custom code is admitted.
+	var full_side_history: bool = source.shader != null and source.shader.code == \
+		ShaderSelector.palette_for_driver(CanonicalPalette, ShaderSelector.ANGLE_DRIVER_NAME).code
+	if not reuse_grid and not full_side_history:
 		disable("direct_path_cheaper_or_capacity")
 		return
 	if not _bind_shader():
 		disable("shader_not_cache_compatible")
 		return
+	if full_side_history:
+		if not _update_sides(plane, origin, size, samples, not reuse_grid):
+			disable("side_transport_unavailable")
+			return
+		# Resolve the full sides at the physical raster. Writing their blend into
+		# another half-float target introduces a third quantization and exceeded
+		# the established HDR bound in the controlled grid-side experiment.
+		viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
+		source.set_shader_parameter("palette_cache_enabled", false)
+		source.set_shader_parameter("palette_cache_write_enabled", false)
+		source.set_shader_parameter("palette_cache_origin_px", origin)
+		source.set_shader_parameter("palette_cache_size_px", Vector2(size))
+		source.set_shader_parameter("palette_cache_samples_per_cell", float(samples))
+		_logical_size = size
+		active = reuse_grid
+		reason = "full_history_world_samples_reused" if reuse_grid else "full_history_at_physical_samples"
+		return
+	else:
+		_disable_sides()
+	if not reuse_grid:
+		viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
+		source.set_shader_parameter("palette_cache_enabled", false)
+		source.set_shader_parameter("palette_cache_write_enabled", false)
+		active = false
+		reason = "full_history_at_physical_samples"
+		return
 	# Copy live values, including replacement textures, in-place LUT edits and
 	# parameters cleared to shader defaults. No CPU framebuffer reads.
 	for name: StringName in _uniforms:
 		material.set_shader_parameter(name, source.get_shader_parameter(name))
+	_bind_sides(material, full_side_history)
 	material.set_shader_parameter("palette_cache_enabled", false)
 	material.set_shader_parameter("palette_cache_write_enabled", true)
 	material.set_shader_parameter("palette_cache_origin_px", origin)
@@ -134,4 +205,76 @@ func status() -> Dictionary:
 	return {"active": active, "reason": reason,
 		"size": viewport.size if is_instance_valid(viewport) else Vector2i.ZERO,
 		"logical_size": _logical_size, "shader_shared": material != null and source != null and material.shader == source.shader,
-		"scope": "world-cell shading reuse; final physical raster and sampling preserved"}
+		"side_active": _sides_active, "side_raster": _side_raster,
+		"side_size": _side_viewports[0].size if not _side_viewports.is_empty() else Vector2i.ZERO,
+		"scope": "world-cell shading reuse or full physical side samples; no raster reduction"}
+
+
+func _disable_sides() -> void:
+	_sides_active = false
+	if source != null: source.set_shader_parameter("palette_side_read_enabled", false)
+	if material != null: material.set_shader_parameter("palette_side_read_enabled", false)
+	for target: SubViewport in _side_viewports:
+		if is_instance_valid(target): target.render_target_update_mode = SubViewport.UPDATE_DISABLED
+
+
+func _bind_sides(destination: ShaderMaterial, enabled: bool) -> void:
+	destination.set_shader_parameter("palette_side_write_enabled", false)
+	destination.set_shader_parameter("palette_side_read_enabled", enabled)
+	if not enabled: return
+	for name: StringName in [&"palette_side_raster", &"palette_side_logical_size_px", &"palette_side_storage_size_px"]:
+		destination.set_shader_parameter(name, _side_materials[0].get_shader_parameter(name))
+	destination.set_shader_parameter("palette_side_current_texture", _side_viewports[0].get_texture())
+	destination.set_shader_parameter("palette_side_previous_texture", _side_viewports[1].get_texture())
+
+
+func _update_sides(plane: Texture2D, origin: Vector2, grid_size: Vector2i,
+		samples: int, raster: bool) -> bool:
+	if _side_viewports.size() != 2: return false
+	var logical := grid_size
+	if raster:
+		var mapped: Variant = source.get_shader_parameter("native_pixel_mapping_enabled")
+		var screen_origin: Variant = source.get_shader_parameter("content_screen_origin")
+		var screen_size: Variant = source.get_shader_parameter("content_screen_size")
+		if mapped != true or not screen_origin is Vector2 or not screen_size is Vector2:
+			return false
+		logical = Vector2i((screen_origin + screen_size).ceil() - screen_origin.floor())
+	if logical.x <= 0 or logical.y <= 0: return false
+	var cells: int = logical.x * logical.y
+	if cells > MAX_SIDE_TEXELS / 2: return false
+	var width: int = mini(logical.x * 2, MAX_SIDE)
+	var storage := Vector2i(width, ceili(float(cells * 2) / float(width)))
+	if storage.y > MAX_SIDE or storage.x * storage.y > MAX_SIDE_TEXELS: return false
+	var previous: Variant = source.get_shader_parameter("previous_world_texture")
+	var original_current: Variant = source.get_shader_parameter("current_world_texture")
+	var blend: Variant = source.get_shader_parameter("snapshot_blend")
+	for index: int in range(2):
+		var side: ShaderMaterial = _side_materials[index]
+		for name: StringName in _uniforms: side.set_shader_parameter(name, source.get_shader_parameter(name))
+		var side_plane: Texture2D = plane if index == 0 else (previous as Texture2D)
+		_side_drawables[index].texture = side_plane if side_plane != null else _side_white
+		# Relative finish reads select this publication. Literal-current reads
+		# keep a distinct alias to the current publication, including the old
+		# canonical Ice path and sampled_cell helpers.
+		side.set_shader_parameter("current_world_texture", original_current if index == 0 else previous)
+		side.set_shader_parameter("previous_world_texture", previous)
+		side.set_shader_parameter("palette_cache_texture", original_current)
+		side.set_shader_parameter("palette_cache_enabled", false)
+		side.set_shader_parameter("palette_cache_write_enabled", false)
+		side.set_shader_parameter("palette_side_read_enabled", false)
+		side.set_shader_parameter("palette_side_write_enabled", true)
+		side.set_shader_parameter("palette_side_raster", raster)
+		side.set_shader_parameter("palette_side_logical_size_px", Vector2(logical))
+		side.set_shader_parameter("palette_side_storage_size_px", Vector2(storage))
+		side.set_shader_parameter("palette_cache_origin_px", origin)
+		side.set_shader_parameter("palette_cache_size_px", Vector2(grid_size))
+		side.set_shader_parameter("palette_cache_samples_per_cell", float(samples))
+		if _side_viewports[index].size != storage:
+			_side_viewports[index].size = storage
+			_side_drawables[index].size = Vector2(storage)
+		_side_viewports[index].render_target_update_mode = SubViewport.UPDATE_ALWAYS \
+			if index == 0 or blend == null or float(blend) != 1.0 else SubViewport.UPDATE_DISABLED
+	_sides_active = true
+	_side_raster = raster
+	_bind_sides(source, true)
+	return true
