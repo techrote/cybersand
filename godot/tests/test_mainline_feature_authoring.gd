@@ -19,23 +19,35 @@ var control_rows: Array[Dictionary] = []
 var _finished := false
 
 
+func _input_viewport(viewport: Viewport) -> Viewport:
+	# Embedded windows receive OS events through their actual root surface.
+	# Direct child-viewport dispatch bypasses that window routing in Godot.
+	return root if viewport is Window and viewport != root and viewport.is_embedded() else viewport
+
+
+func _input_point(viewport: Viewport, point: Vector2) -> Vector2:
+	if _input_viewport(viewport) == root and viewport != root:
+		return root.get_screen_transform().affine_inverse() * viewport.get_screen_transform() * point
+	return point
+
+
 func _mouse(viewport: Viewport, point: Vector2, pressed: bool) -> void:
 	var event := InputEventMouseButton.new()
-	event.position = point
-	event.global_position = point
+	event.position = _input_point(viewport,point)
+	event.global_position = event.position
 	event.button_index = MOUSE_BUTTON_LEFT
 	event.button_mask = MOUSE_BUTTON_MASK_LEFT if pressed else 0
 	event.pressed = pressed
-	viewport.push_input(event,true)
+	_input_viewport(viewport).push_input(event,true)
 
 
 func _motion(viewport: Viewport, point: Vector2, relative: Vector2 = Vector2.ZERO, held: bool = false) -> void:
 	var event := InputEventMouseMotion.new()
-	event.position = point
-	event.global_position = point
+	event.position = _input_point(viewport,point)
+	event.global_position = event.position
 	event.relative = relative
 	event.button_mask = MOUSE_BUTTON_MASK_LEFT if held else 0
-	viewport.push_input(event,true)
+	_input_viewport(viewport).push_input(event,true)
 
 
 func _key(viewport: Viewport, code: Key, ctrl: bool = false, unicode_value: int = 0) -> void:
@@ -45,10 +57,10 @@ func _key(viewport: Viewport, code: Key, ctrl: bool = false, unicode_value: int 
 	event.unicode = unicode_value
 	event.ctrl_pressed = ctrl
 	event.pressed = true
-	viewport.push_input(event,true)
+	_input_viewport(viewport).push_input(event,true)
 	event = event.duplicate()
 	event.pressed = false
-	viewport.push_input(event,true)
+	_input_viewport(viewport).push_input(event,true)
 
 
 func _button(node: Node, caption: String) -> BaseButton:
