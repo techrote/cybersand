@@ -80,7 +80,15 @@ def build(a):
     need(c["source_commit"]==a.source and c["source_tree"]==git(src,"rev-parse","HEAD^{tree}").decode().strip(), "candidate provenance differs")
     need(digest(candidate/Path(NATIVE).name)==c["native_sha256"],"candidate DLL differs")
     r = read(science/"report.json")
-    need(r["candidate"]==a.source and r["apparatus_ref"]==a.source and r["status"]=="failed-original-failure-retained", "unexpected recovered science build")
+    s = read(science/"summary.json")
+    need(r["candidate"]==a.source and r["apparatus_ref"]==a.apparatus_source
+         and r["status"]=="executed-pending-independent-review", "unexpected recovered science build")
+    need(s["status"]=="PASS-SUCCESSORS-HISTORICAL-FAILURE-RETAINED"
+         and s["candidate_source"]==a.source and s["apparatus_ref"]==a.apparatus_source
+         and s["successor_requirements"]=={"fixed-time-disturbance":"PASS","matched-post-damage":"PASS"}
+         and s["historical_refusals"]==4
+         and s["original_requirement_outcomes"]=={"botanical-original-costs":"FAIL","original-early-cut-rest-precondition":"FAIL"},
+         "scientific successor review differs")
     old = read(science/"original-portable/manifest.json")
     need(old["source_inputs"]["candidate"]["commit"]==a.source and old["source_inputs"]["control"]["commit"]==r["control"],"comparison identity differs")
     out.mkdir(parents=True, exist_ok=False)
@@ -117,7 +125,7 @@ def build(a):
         b=science/"build"/role/"recovery-admission-007.exe"
         need(digest(b)==r["builds"][role]["binary_sha256"],"scientific executable differs")
         shutil.copyfile(b,n/(role+"-recovery.exe"))
-    for name in ("report.json","execution-inputs.json","original-bundle-manifest.json"):
+    for name in ("report.json","summary.json","execution-inputs.json","original-bundle-manifest.json"):
         shutil.copyfile(science/name,n/name)
     write(n/"source-labels.json",{"control":r["control"],"candidate":a.source})
     for name in (ENGINE+".exe",ENGINE+"_console.exe"):
@@ -131,8 +139,8 @@ def build(a):
     shutil.copyfile(Path(__file__).with_name("megaflora_007_owner.ps1"),out/"owner.ps1")
     for name,mode in (("Open Workbench","Open"),("Verify Package","Verify"),("Run Scientific Recovery","Science"),("Compare Native","Compare")):
         (out/(name+".cmd")).write_bytes(('@echo off\r\nsetlocal\r\ncd /d "%~dp0"\r\npowershell.exe -NoLogo -NoProfile -File "%~dp0owner.ps1" -Mode '+mode+' -ExpectedSource '+a.source+'\r\nset "result=%errorlevel%"\r\npause\r\nexit /b %result%\r\n').encode("ascii"))
-    (out/"READ-ME.md").write_text("# CyberSand Living Landscapes 007 — Draft/HOLD\n\nExtract the entire ZIP. Run Verify Package.cmd, then Open Workbench.cmd. All authored gallery sources are retained (23 original + eight additions); graphical qualification remains pending. Private copies and a persistent sibling profile hold edits/saves; the delivered payload stays unchanged. Authored-start reopening is not exact live-state continuation.\n\nRun Scientific Recovery.cmd for both prospective protocols, one and four workers, control and candidate. Compare Native.cmd runs the unchanged historical scale executable on a non-refusal benchmark. Results are raw observations, not automatic admission passes. The original tick-8192 global-rest failure remains FAIL. The previous Windows graphical deadline failed; the previous Windows scientific attempt failed recipe serialization preflight. This is an evaluation package, not a production runtime. No compiler, Python or Git is needed for ordinary Workbench or bundled native experiments.\n",encoding="utf-8")
-    write(out/MANIFEST,{"mission":MISSION,"schema":1,"source_commit":a.source,"source_tree":c["source_tree"],"native_sha256":c["native_sha256"],"godot_version":"4.7-stable","disposition":"Draft/HOLD","owner_acceptance":"HOLD","physical_owner_acceptance":False,"runtime_publication_eligible":False,"historical_global_rest":"FAIL; prospectively superseded only","windows_science_attempt":"FAIL; exact CRLF recipe preflight","windows_graphical_deadline":"FAIL at prior source; current pending","execution_status":"FRESH_EXTRACTION_PENDING","authored_starts_expected":31,"files_sha256":inventory(out)})
+    (out/"READ-ME.md").write_text("# CyberSand Living Landscapes 007 — Draft/HOLD\n\nExtract the entire ZIP. Run Verify Package.cmd, then Open Workbench.cmd. All authored gallery sources are retained (23 original + eight additions); graphical qualification remains pending. Private copies and a persistent sibling profile hold edits/saves; the delivered payload stays unchanged. Authored-start reopening is not exact live-state continuation.\n\nRun Scientific Recovery.cmd for both prospective protocols, one and four workers, control and candidate. Compare Native.cmd runs the unchanged historical scale executable on a non-refusal benchmark. Results are raw observations, not automatic admission passes. The original tick-8192 global-rest failure remains FAIL. Frozen-source MSVC successor science passed independent review; the earlier Windows CRLF recipe-serialization preflight failure remains retained historical evidence. The previous Windows graphical deadline failure also remains historical evidence until this archive's independent fresh-extraction consumer completes. This is an evaluation package, not a production runtime. No compiler, Python or Git is needed for ordinary Workbench or bundled native experiments.\n",encoding="utf-8")
+    write(out/MANIFEST,{"mission":MISSION,"schema":1,"source_commit":a.source,"source_tree":c["source_tree"],"native_sha256":c["native_sha256"],"godot_version":"4.7-stable","disposition":"Draft/HOLD","owner_acceptance":"HOLD","physical_owner_acceptance":False,"runtime_publication_eligible":False,"historical_global_rest":"FAIL; prospectively superseded only","windows_science_attempt":"PASS at frozen candidate; prior exact-CRLF preflight failure retained","windows_science_apparatus":a.apparatus_source,"windows_graphical_deadline":"FAIL at prior source; current fresh-extraction consumer pending","execution_status":"FRESH_EXTRACTION_PENDING","authored_starts_expected":31,"files_sha256":inventory(out)})
     verify(out,a.source)
     archive=Path(a.archive)
     archive.parent.mkdir(parents=True,exist_ok=True)
@@ -168,7 +176,7 @@ if __name__=="__main__":
     p=argparse.ArgumentParser()
     s=p.add_subparsers(dest="mode",required=True)
     b=s.add_parser("build")
-    for k in ("checkout","candidate","science","engine","notices","vc","output","archive","source"): b.add_argument("--"+k,required=True)
+    for k in ("checkout","candidate","science","engine","notices","vc","output","archive","source","apparatus-source"): b.add_argument("--"+k,required=True)
     e=s.add_parser("extract")
     for k in ("archive","output","source","sha"): e.add_argument("--"+k,required=True)
     v=s.add_parser("verify")
