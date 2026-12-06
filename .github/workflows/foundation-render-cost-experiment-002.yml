@@ -1,0 +1,125 @@
+name: Isolated P4 render pass and glow experiments
+on:
+  push:
+    branches: [research/foundation-render-cost-002]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: foundation-render-cost-${{ github.run_id }}
+  cancel-in-progress: false
+jobs:
+  windows-render-times:
+    runs-on: windows-2022
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONUTF8: '1'
+      GODOT_SILENCE_ROOT_WARNING: '1'
+      FOUNDATION_INSTRUMENT_SOURCE: ${{ github.sha }}
+      CYBERSAND_LAB_CXX: 'C:\mingw64\bin\g++.exe'
+    steps:
+      - name: Preserve source bytes and repository paths
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: instrument
+          lfs: false
+          persist-credentials: false
+      - name: Check out unchanged P4 application
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: dacc837fe4a6d1b6a67661764c028ad91f24fd4f
+          path: application
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Download P4 source-built native artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: '15978537192'
+          run-id: '47628420068'
+          github-token: ${{ github.token }}
+          merge-multiple: true
+          path: application/build/windows-candidate
+      - name: Download P4 Rapier custody artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: '15978871349'
+          run-id: '47628420068'
+          github-token: ${{ github.token }}
+          merge-multiple: true
+          path: application/build/windows-lfs-runtime
+      - name: Authenticate P4 runtimes and add separately identified instrument
+        working-directory: application
+        run: |
+          python tools/ci/lfs_runtime_artifact.py install --root . \
+            --expected-source dacc837fe4a6d1b6a67661764c028ad91f24fd4f --run-id 47628420068 --attempt 1 \
+            --artifact build/windows-lfs-runtime --allowance-seconds 300 \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll \
+            --output build/render-times/acquisition.json
+          python tools/ci/native_candidate_identity.py build/windows-candidate
+          cp build/windows-candidate/cybersand_native.windows.x86_64.dll godot/addons/cybersand_native/bin/
+          cp ../instrument/godot/tests/probe_foundation_main_render_times.gd godot/tests/
+          cp ../instrument/tools/ci/probe_foundation_render_times.py tools/ci/
+      - name: Download pinned Godot and measure actual Main render passes
+        working-directory: application
+        run: |
+          curl --fail --location --retry 3 --connect-timeout 60 --max-time 840 \
+            --output "$RUNNER_TEMP/godot-windows.zip" \
+            https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+          python tools/ci/probe_foundation_render_times.py --native-candidate build/windows-candidate \
+            --godot-archive "$RUNNER_TEMP/godot-windows.zip" \
+            --expected-source dacc837fe4a6d1b6a67661764c028ad91f24fd4f --output build/render-times
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: p4-render-timestamps-${{ github.sha }}-${{ github.run_id }}
+          path: application/build/render-times/
+          if-no-files-found: error
+          retention-days: 90
+  windows-glow:
+    runs-on: windows-2022
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONUTF8: '1'
+      GODOT_SILENCE_ROOT_WARNING: '1'
+    steps:
+      - name: Preserve source bytes and repository paths
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Compare unchanged glow stencil and interpolation reuse
+        run: |
+          curl --fail --location --retry 3 --connect-timeout 60 --max-time 840 \
+            --output "$RUNNER_TEMP/godot-windows.zip" \
+            https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+          python tools/ci/probe_foundation_glow.py --godot-archive "$RUNNER_TEMP/godot-windows.zip" \
+            --expected-source "$GITHUB_SHA" --output build/glow-experiment
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: glow-stencil-experiment-${{ github.sha }}-${{ github.run_id }}
+          path: build/glow-experiment/
+          if-no-files-found: error
+          retention-days: 90

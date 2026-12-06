@@ -10,6 +10,12 @@ uniform vec2 source_uv_offset = vec2(0.0);
 uniform vec2 source_uv_scale = vec2(1.0);
 uniform bool ambient_sources_absent = false;
 uniform sampler2D material_program_lut : filter_nearest, repeat_disable;
+// The original half-texel stencil is bilinear between these world-grid knots.
+// Store the complete stencil, including its hot core, before final reprojection.
+uniform bool glow_cache_enabled = false;
+uniform bool glow_cache_write_enabled = false;
+uniform sampler2D glow_cache_texture : filter_linear, repeat_disable;
+uniform vec2 glow_cache_size_px = vec2(1.0);
 varying flat float zero_source;
 
 bool zero_emission_endpoints(int material_id) {
@@ -24,10 +30,21 @@ void vertex() {
 }
 
 void fragment() {
-	if (zero_source > 0.5) {
+	if (glow_cache_enabled && !glow_cache_write_enabled) {
+		vec2 source_uv = source_uv_offset + UV * source_uv_scale;
+		vec2 sample_uv = (source_uv * (glow_cache_size_px - vec2(19.0))
+			+ vec2(9.5)) / glow_cache_size_px;
+		COLOR = vec4(texture(glow_cache_texture, sample_uv).rgb, 1.0);
+	} else if (zero_source > 0.5) {
 		COLOR = vec4(0.0, 0.0, 0.0, 1.0);
 	} else {
 		vec2 source_uv = source_uv_offset + UV * source_uv_scale;
+		if (glow_cache_write_enabled) {
+			// Nine half-texel guards include every clamp transition of the
+			// original four-texel halo. Beyond them every source read is clamped.
+			source_uv = (floor(UV * glow_cache_size_px) - vec2(9.0))
+				/ (glow_cache_size_px - vec2(19.0));
+		}
 		vec2 near_offset = TEXTURE_PIXEL_SIZE * 1.5;
 		vec2 far_offset = TEXTURE_PIXEL_SIZE * 4.0;
 		vec3 centre = texture(TEXTURE, source_uv).rgb;
