@@ -1,7 +1,9 @@
 # Definitive admission 003: exact palette source registration
 
-**Mission:** CUMULATIVE-FOUNDATION-DEFINITIVE-ADMISSION-003  
-**Disposition:** Draft/HOLD  
+**Mission:** CUMULATIVE-FOUNDATION-DEFINITIVE-ADMISSION-003
+
+**Disposition:** Draft/HOLD
+
 **Scope:** one existing palette source path; source custody only.
 
 This record authenticates an already committed implementation. The registration
