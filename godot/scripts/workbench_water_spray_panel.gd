@@ -34,6 +34,9 @@ var _spray_scroll := ScrollContainer.new()
 var _wave_window := Window.new()
 var _spray_window := Window.new()
 var _scene_picker := OptionButton.new()
+var _profile_picker: OptionButton
+var _comparison_confirmation: ConfirmationDialog
+var _pending_comparison: Dictionary = {}
 var _non_wave_options: Dictionary = {}
 var _non_wave_policy := PackedInt32Array()
 var _inertial_signed_preference := false
@@ -221,12 +224,12 @@ func build(owner: Control, parent: Control, row_factory: Callable, jet_point: Ca
 
 	if embedded:
 		row = row_factory.call(solver_surface)
-		var profile := OptionButton.new()
-		for entry: Array in WATER_PROFILES: profile.add_item(str(entry[0]))
-		profile.select(0)
-		profile.tooltip_text = "Explicit comparison profiles; select then Stage. Native Apply or Load is still required. PF gas policy is retained."
-		row.add_child(profile)
-		_button(row,"Stage Water profile",func() -> void: stage_water_profile(profile.selected))
+		_profile_picker = OptionButton.new()
+		for entry: Array in WATER_PROFILES: _profile_picker.add_item(str(entry[0]))
+		_profile_picker.select(0)
+		_profile_picker.tooltip_text = "Explicit comparison profiles; select then Stage. Native Apply or Load is still required. PF gas policy is retained."
+		row.add_child(_profile_picker)
+		_button(row,"Stage Water profile",func() -> void: stage_water_profile(_profile_picker.selected))
 	row = row_factory.call(solver_surface)
 	var scene_label := Label.new()
 	scene_label.text = "Water comparison"
@@ -235,7 +238,16 @@ func build(owner: Control, parent: Control, row_factory: Callable, jet_point: Ca
 		_scene_picker.add_item(str(scene.label))
 	_scene_picker.tooltip_text = "Ordinary editable starts. Load / reset replaces the canvas and applies the requested solver/tuning. Save your authored start first if needed."
 	row.add_child(_scene_picker)
-	_button(row,"Load / reset scene",_load_comparison)
+	_button(row,"Load / reset scene",_request_comparison)
+	_comparison_confirmation = ConfirmationDialog.new()
+	_comparison_confirmation.title = "Replace canvas with Water scene?"
+	_comparison_confirmation.ok_button_text = "Load / reset scene"
+	_comparison_confirmation.transient = true
+	_comparison_confirmation.exclusive = true
+	_comparison_confirmation.force_native = false
+	parent.add_child(_comparison_confirmation)
+	_comparison_confirmation.confirmed.connect(_confirm_comparison)
+	_comparison_confirmation.canceled.connect(func() -> void: _pending_comparison.clear())
 	var workers_label := Label.new()
 	workers_label.text = "Pool workers"
 	row.add_child(workers_label)
@@ -277,7 +289,9 @@ func build(owner: Control, parent: Control, row_factory: Callable, jet_point: Ca
 	tuning.add_child(limitations)
 	_wave_notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_wave_notice.text = "Reset stages v2 defaults. Apply solver / tuning or Load / reset scene installs requested values."
-	tuning.add_child(_wave_notice)
+	# Profile/solver actions originate on other tabs. Their refusal or staging
+	# reason must remain visible there, beside the authoritative native status.
+	(status_surface if embedded else tuning).add_child(_wave_notice)
 	for group: Array in [["Motion / response",0,8],["Sleep / rest",8,14],["Transfer / capacity",14,18],["Bodies (Rapier actors)",18,20],["Wave shape",20,WAVE_SPINS.size()]]:
 		var heading := Label.new()
 		heading.text = group[0]
@@ -658,11 +672,49 @@ func _revert_wave() -> void:
 	_fallback_message = "Requested solver, workers and Wave values restored from native readback. Native World unchanged."
 	_wave_notice.text = _fallback_message
 
+func _comparison_refused(reason: String) -> bool:
+	_fallback_message = reason
+	_wave_notice.text = reason
+	return false
+
+func _request_comparison() -> bool:
+	var index := _scene_picker.selected
+	if index < 0 or index >= ComparisonScenes.SCENES.size():
+		return _comparison_refused("Choose a Water comparison scene before Load / reset.")
+	if _workbench == null or _workbench.applied.is_empty() or _workbench.busy() \
+			or not host.pending_microscenario_apply.is_empty():
+		return _comparison_refused("Wait for the current owner transaction before replacing the canvas.")
+	var scene: Dictionary = ComparisonScenes.SCENES[index]
+	var state: Dictionary = host.simulation_worker.paint_state()
+	if int(state.get("generation",-1)) < 0:
+		return _comparison_refused("An acknowledged native World is required before replacing the canvas.")
+	_pending_comparison = {"id":str(scene.id),"generation":int(state.get("generation",-1))}
+	_comparison_confirmation.dialog_text = "Load %s?\nThe current authored canvas, its editing history and any Strata layers will be replaced.\nThe selected Water solver and staged tuning will be applied. Save your start first if needed." % str(scene.label)
+	_comparison_confirmation.popup_centered_clamped(Vector2i(640,230),0.9)
+	return true
+
+func _confirm_comparison() -> void:
+	var request := _pending_comparison.duplicate()
+	_pending_comparison.clear()
+	if request.is_empty(): return
+	var state: Dictionary = host.simulation_worker.paint_state()
+	if int(state.get("generation",-1)) != int(request.generation):
+		_comparison_refused("The native World changed while confirmation was open. Review the current canvas and choose Load / reset again.")
+		return
+	_install_comparison(str(request.id))
+
+# The programme-level load remains available to source-bound qualification;
+# ordinary UI replacement must use the explicit confirmation route above.
 func _load_comparison() -> bool:
 	var index := _scene_picker.selected
-	if index < 0 or index >= ComparisonScenes.SCENES.size(): return false
-	var scene: Dictionary = ComparisonScenes.SCENES[index]
-	if not _workbench.load_water_comparison(str(scene.id)):
+	if index < 0 or index >= ComparisonScenes.SCENES.size():
+		return _comparison_refused("Choose a Water comparison scene before Load / reset.")
+	return _install_comparison(str(ComparisonScenes.SCENES[index].id))
+
+func _install_comparison(scene_id: String) -> bool:
+	var scene := ComparisonScenes.description(scene_id)
+	if scene.is_empty(): return _comparison_refused("The selected Water comparison scene is unavailable.")
+	if not _workbench.load_water_comparison(scene_id):
 		_fallback_message = str(_workbench.message)
 		_wave_notice.text = _fallback_message
 		return false
@@ -831,7 +883,10 @@ func _set_pf_pour_rate(rate: int) -> void:
 # Stage an entire profile rather than depending on the previous transport toggle history.
 # Gas policy, worker pool, other liquid assignments and authored cells are not replaced.
 func stage_water_profile(index: int) -> bool:
-	if index < 0 or index >= WATER_PROFILES.size() or not host.pending_microscenario_apply.is_empty(): return false
+	if index < 0 or index >= WATER_PROFILES.size():
+		return _comparison_refused("Choose an available Water profile before staging.")
+	if not host.pending_microscenario_apply.is_empty():
+		return _comparison_refused("Wait for the current solver application before staging a Water profile.")
 	var entry: Array = WATER_PROFILES[index]
 	if bool(entry[1]):
 		if not _option_on("workbench_wave_flow"): _set_wave(true)
