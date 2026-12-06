@@ -1,0 +1,198 @@
+{
+  "disposition": "Draft/HOLD",
+  "platforms": {
+    "linux": {
+      "backend_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+      "host_contention_controlled": false,
+      "independent_readback": {
+        "aggregate": {
+          "admitted_profiles": 38,
+          "minimum_profile": "w1-vehicle",
+          "minimum_ratio": 0.8450017913919995,
+          "profile_ratio_distribution": {
+            "count": 38,
+            "max": 1.000479743889511,
+            "median": 0.9506811752886466,
+            "p95": 0.9866812291589542,
+            "p99": 0.9982728817978179
+          },
+          "profiles_below_0_95": {
+            "w1-cold_6": 0.9463390423273458,
+            "w1-fragments_cold": 0.9360063397396667,
+            "w1-fragments_settled": 0.9307466234951981,
+            "w1-population_1": 0.9440488024097271,
+            "w1-population_12": 0.9440671612248147,
+            "w1-population_3": 0.8831657942953023,
+            "w1-terrain_removal": 0.9354179440537014,
+            "w1-vehicle": 0.8450017913919995,
+            "w4-articulated": 0.9425014683704739,
+            "w4-cold_6": 0.9370689981869611,
+            "w4-fragments_cold": 0.9337951682519348,
+            "w4-fragments_settled": 0.9355758122096602,
+            "w4-population_1": 0.9300052420090472,
+            "w4-population_3": 0.9252145472611214,
+            "w4-population_6": 0.9348103622111369,
+            "w4-terrain_removal": 0.9347534803300622,
+            "w4-vehicle": 0.8715586709667622
+          }
+        },
+        "all_mechanical_steps": 73920,
+        "all_native_ticks": 73920,
+        "all_original_observations_exact": true,
+        "apparatus_source": "162fec06b38c161f2645dc31ca45386136eaed99",
+        "disposition": "Draft/HOLD",
+        "execution_valid": true,
+        "measured_ticks": 54720,
+        "performance_equivalence_claim": false,
+        "physical_counts": {
+          "pass": 304
+        },
+        "physical_owner_acceptance": false,
+        "processes": 304,
+        "reader_controls": [
+          {
+            "control": "omit_sample",
+            "detected": true,
+            "refusal": "Malformed or nonfinite workload timing samples",
+            "scope": "Synthetic reader corruption; not a separate physical process"
+          },
+          {
+            "control": "omit_observation",
+            "detected": true,
+            "refusal": "Incomplete physical observation coverage",
+            "scope": "Synthetic reader corruption; not a separate physical process"
+          },
+          {
+            "control": "wrong_native_workers",
+            "detected": true,
+            "refusal": "Workload executed a different configuration",
+            "scope": "Synthetic reader corruption; not a separate physical process"
+          },
+          {
+            "control": "false_throughput",
+            "detected": true,
+            "refusal": "Claimed throughput or latency distribution differs from original samples",
+            "scope": "Synthetic reader corruption; not a separate physical process"
+          },
+          {
+            "control": "duplicate_terminal",
+            "detected": true,
+            "refusal": "Missing or duplicate workload terminal marker",
+            "scope": "Synthetic reader corruption; not a separate physical process"
+          }
+        ],
+        "reported_physical_checks": 250584,
+        "schema": "cybersand.mechanical-005.owned-legacy-readback.v1",
+        "source": "162fec06b38c161f2645dc31ca45386136eaed99",
+        "summary_sha256": "43cddca15d1906dab8ee661d6ab04187e25b1006b99db15bc829f81add17335d"
+      },
+      "matches_original_hosted_readback": true,
+      "native_sha256": "9c3a95481ffaf603d42d747cdbb4fba06087b76560bdb561b0764f74d00bee8d",
+      "ordering": "interleaved ABBA",
+      "original_summary_sha256": "43cddca15d1906dab8ee661d6ab04187e25b1006b99db15bc829f81add17335d"
+    },
+    "windows": {
+      "backend_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
+      "host_contention_controlled": false,
+      "independent_readback": {
+        "aggregate": {
+          "admitted_profiles": 38,
+          "minimum_profile": "w1-vehicle",
+          "minimum_ratio": 0.7892476025164239,
+          "profile_ratio_distribution": {
+            "count": 38,
+            "max": 1.0003351941518772,
+            "median": 0.928092829315834,
+            "p95": 0.9794327764633933,
+            "p99": 0.9961933493786546
+          },
+          "profiles_below_0_95": {
+            "w1-articulated": 0.9318731191676709,
+            "w1-breakup": 0.9129025123996087,
+            "w1-cold_6": 0.918167079863465,
+            "w1-fragments_cold": 0.9111108080499488,
+            "w1-fragments_settled": 0.895292548010458,
+            "w1-population_1": 0.8876950693217404,
+            "w1-population_12": 0.8964021519154615,
+            "w1-population_3": 0.9166891977004245,
+            "w1-population_6": 0.9063826794384762,
+            "w1-terrain_removal": 0.857172696074822,
+            "w1-vehicle": 0.7892476025164239,
+            "w1-wide_world": 0.930458273466057,
+            "w4-articulated": 0.9277801706786357,
+            "w4-breakup": 0.9400339730251014,
+            "w4-cold_6": 0.9126058986389658,
+            "w4-fragments_cold": 0.9284054879530323,
+            "w4-fragments_settled": 0.8995682031450384,
+            "w4-population_1": 0.869433839533217,
+            "w4-population_12": 0.8982789654467804,
+            "w4-population_3": 0.8886396435812405,
+            "w4-population_32": 0.9447774171482505,
+            "w4-population_6": 0.8628445912560565,
+            "w4-terrain_removal": 0.8654931501462069,
+            "w4-vehicle": 0.8152253791961241,
+            "w4-wide_world": 0.9321284165364049
+          }
+        },
+        "all_mechanical_steps": 73920,
+        "all_native_ticks": 73920,
+        "all_original_observations_exact": true,
+        "apparatus_source": "162fec06b38c161f2645dc31ca45386136eaed99",
+        "disposition": "Draft/HOLD",
+        "execution_valid": true,
+        "measured_ticks": 54720,
+        "performance_equivalence_claim": false,
+        "physical_counts": {
+          "pass": 304
+        },
+        "physical_owner_acceptance": false,
+        "processes": 304,
+        "reader_controls": [
+          {
+            "control": "omit_sample",
+            "detected": true,
+            "refusal": "Malformed or nonfinite workload timing samples",
+            "scope": "Synthetic reader corruption; not a separate physical process"
+          },
+          {
+            "control": "omit_observation",
+            "detected": true,
+            "refusal": "Incomplete physical observation coverage",
+            "scope": "Synthetic reader corruption; not a separate physical process"
+          },
+          {
+            "control": "wrong_native_workers",
+            "detected": true,
+            "refusal": "Workload executed a different configuration",
+            "scope": "Synthetic reader corruption; not a separate physical process"
+          },
+          {
+            "control": "false_throughput",
+            "detected": true,
+            "refusal": "Claimed throughput or latency distribution differs from original samples",
+            "scope": "Synthetic reader corruption; not a separate physical process"
+          },
+          {
+            "control": "duplicate_terminal",
+            "detected": true,
+            "refusal": "Missing or duplicate workload terminal marker",
+            "scope": "Synthetic reader corruption; not a separate physical process"
+          }
+        ],
+        "reported_physical_checks": 250584,
+        "schema": "cybersand.mechanical-005.owned-legacy-readback.v1",
+        "source": "162fec06b38c161f2645dc31ca45386136eaed99",
+        "summary_sha256": "adef51f3c920818218cf1e580d1494ac922773495bd8ff262eddb2d29ef40a3f"
+      },
+      "matches_original_hosted_readback": true,
+      "native_sha256": "31604dd7be5dd157e287fa7f66b6aa9188736b9bf259c82271f920987c1a2159",
+      "ordering": "interleaved ABBA",
+      "original_summary_sha256": "adef51f3c920818218cf1e580d1494ac922773495bd8ff262eddb2d29ef40a3f"
+    }
+  },
+  "run_attempt": 1,
+  "run_id": 47319071240,
+  "schema": "cybersand.cumulative-admission.frozen-T-owned-legacy-readback.v1",
+  "scope": "Independent rerun of unchanged original readback across 304 original processes per platform. Performance-equivalence remains false; these hosted executions are not a matched cross-source comparison and do not close the inherited CCD population.",
+  "source": "162fec06b38c161f2645dc31ca45386136eaed99"
+}

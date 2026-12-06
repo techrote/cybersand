@@ -7,6 +7,7 @@ const NAMES: Array[String] = ["Play · actors and collision", "Rear architecture
 const DEMOS: Array[String] = ["industrial-assembly", "arcology", "cavern"]
 const AuthoringPanel = preload("res://scripts/depth/workbench_strata_authoring_panel.gd")
 const OpticsPanel = preload("res://scripts/depth/workbench_strata_optics_panel.gd")
+const DistrictPanel = preload("res://scripts/depth/workbench_strata_district_panel.gd")
 var controller: Node
 var _syncing: bool = false
 var _active := OptionButton.new()
@@ -29,6 +30,10 @@ var _authoring: Node
 var _optics: Node
 var _demo_ids: Array[String] = []
 var _scene_description := Label.new()
+var _scene_seed := SpinBox.new()
+var _demo_seeds: Array[int] = []
+var _load_confirmation := ConfirmationDialog.new()
+var _pending_scene_load: Dictionary = {}
 
 func mount(mediator: Node) -> void:
 	controller = mediator
@@ -106,19 +111,44 @@ func mount(mediator: Node) -> void:
 			catalogue.append({"id":DEMOS[i],"label":["Industrial assembly hall", "Science-fiction arcology", "Organic / industrial cavern"][i],"description":"Native four-plane reference scene, 1024 × 768."})
 	for entry: Dictionary in catalogue:
 		_demo_ids.append(str(entry.get("id", "")))
+		_demo_seeds.append(int(entry.get("seed", -1)))
 		_demo.add_item(str(entry.get("label", entry.get("name", entry.get("id", "Scene")))))
 		_demo.set_item_metadata(_demo.item_count - 1, str(entry.get("description", "")))
 	scene_rows.add_child(_demo)
 	_scene_description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	scene_rows.add_child(_scene_description)
-	_demo.item_selected.connect(func(index: int) -> void: _scene_description.text = str(_demo.get_item_metadata(index)))
-	if _demo.item_count > 0: _scene_description.text = str(_demo.get_item_metadata(0))
+	var seed_row := HBoxContainer.new()
+	var seed_label := Label.new()
+	seed_label.text = "Procedural seed"
+	seed_row.add_child(seed_label)
+	_scene_seed.min_value = 0
+	_scene_seed.max_value = 2147483647
+	_scene_seed.step = 1
+	_scene_seed.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	seed_row.add_child(_scene_seed)
+	scene_rows.add_child(seed_row)
+	_demo.item_selected.connect(func(index: int) -> void:
+		_scene_description.text = str(_demo.get_item_metadata(index))
+		seed_row.visible = _demo_seeds[index] >= 0
+		if seed_row.visible: _scene_seed.set_value_no_signal(_demo_seeds[index]))
+	seed_row.visible = _demo.item_count > 0 and _demo_seeds[0] >= 0
+	if _demo.item_count > 0:
+		_scene_description.text = str(_demo.get_item_metadata(0))
+		if seed_row.visible: _scene_seed.set_value_no_signal(_demo_seeds[0])
 	var demo_button := Button.new()
 	demo_button.text = "Load selected example…"
 	demo_button.tooltip_text = "Loads a new authored scene, including its play layout and actor. Save your current scene first."
-	demo_button.pressed.connect(func() -> void:
-		if controller != null and _demo.selected >= 0 and _demo.selected < _demo_ids.size(): controller.call("load_demo", _demo_ids[_demo.selected]))
+	demo_button.pressed.connect(_request_scene_load)
 	scene_rows.add_child(demo_button)
+	_load_confirmation.name = "StrataSceneReplacementConfirmation"
+	_load_confirmation.title = "Replace authored scene?"
+	_load_confirmation.dialog_autowrap = true
+	_load_confirmation.ok_button_text = "Replace authored scene"
+	_load_confirmation.transient = true
+	_load_confirmation.exclusive = true
+	add_child(_load_confirmation)
+	_load_confirmation.confirmed.connect(_confirm_scene_load)
+	_load_confirmation.canceled.connect(func() -> void: _pending_scene_load.clear())
 	_button(scene_rows, "Fit loaded scene", "fit_scene")
 	var scene_note := Label.new()
 	scene_note.text = "Loading replaces the authored scene through the ordinary Workbench. Save existing work first. Stack / Flat and atmosphere switches preserve the current Play World; a complete scene load deliberately installs a new authored start."
@@ -128,11 +158,35 @@ func mount(mediator: Node) -> void:
 	_optics = OpticsPanel.new()
 	add_child(_optics)
 	_optics.mount(controller,_tabs)
+	if controller != null and controller.has_method("native_worldgen_catalogue"):
+		var districts: Node = DistrictPanel.new()
+		add_child(districts)
+		districts.mount(controller,_tabs)
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_status.add_theme_color_override("font_color", Color("cad5e0"))
 	outer.add_child(_status)
 	if controller != null and controller.has_method("document"):
 		refresh(controller.call("document"))
+
+func _request_scene_load() -> void:
+	if not is_instance_valid(controller) or _demo.selected < 0 or _demo.selected >= _demo_ids.size(): return
+	_pending_scene_load = {"id":_demo_ids[_demo.selected],
+		"seed":int(_scene_seed.value) if _demo_seeds[_demo.selected] >= 0 else -1,
+		"fence":controller.replacement_fence()}
+	_load_confirmation.dialog_text = "Replace the current authored scene with %s?\nUnsaved edits and live progression will be replaced.\nSave start first to retain authored work; it does not save evolved simulation." % _demo.get_item_text(_demo.selected)
+	_load_confirmation.popup_centered_clamped(Vector2i(640,220),0.9)
+	_load_confirmation.get_cancel_button().grab_focus()
+
+
+func _confirm_scene_load() -> void:
+	var request: Dictionary = _pending_scene_load.duplicate()
+	_pending_scene_load.clear()
+	if request.is_empty() or not is_instance_valid(controller): return
+	if str(request.fence) != controller.replacement_fence():
+		controller._refuse("The current authored scene or Play owner changed while confirmation was open. Review the selection again.")
+		return
+	controller.load_demo(str(request.id),int(request.seed))
+
 
 func refresh(document: Dictionary, status: String = "") -> void:
 	if document.is_empty():

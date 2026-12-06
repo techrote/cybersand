@@ -57,6 +57,22 @@ func _run() -> void:
 	expect(clipped.get("accepted", false) and clipped.get("count", 0) == 6 and clipped.get("clipped", false),
 		"clipped boundary disc never targets off-world cells")
 
+	var taper_a := Vector2i(840, 90)
+	var taper_b := Vector2i(860, 90)
+	var taper: Dictionary = Shapes.line(taper_a,taper_b,4,extent,4096,true)
+	var reverse_taper: Dictionary = Shapes.line(taper_b,taper_a,4,extent,4096,true)
+	var straight: Dictionary = Shapes.line(taper_a,taper_b,4,extent,4096)
+	expect(taper.accepted and reverse_taper.accepted and taper.count < straight.count,
+		"tapered line is bounded and narrower than constant-radius line")
+	expect(taper.cells != reverse_taper.cells and taper.count == reverse_taper.count,
+		"taper has directed wide base and narrow tip")
+	var taper_points := {}
+	for i: int in range(0,taper.cells.size(),2):
+		taper_points[Vector2i(taper.cells[i],taper.cells[i+1])] = true
+	expect(taper_points.has(taper_a+Vector2i(0,4)) and taper_points.has(taper_b)
+		and not taper_points.has(taper_b+Vector2i(0,1)), "exact taper base and tip")
+	expect(not Shapes.line(taper_a,taper_b,4,extent,10,true).accepted,
+		"taper refuses without partial result at capacity")
 	var filled: Dictionary = Shapes.rectangle(Vector2i(800, 80), Vector2i(803, 82), true, extent)
 	expect(filled.get("accepted", false) and filled.get("count", 0) == 12, "inclusive filled rectangle")
 	expect(filled.get("cells", PackedInt32Array()) == Shapes.rectangle(
@@ -203,7 +219,7 @@ func _run() -> void:
 		reserved_materials, extent).get("accepted", true),
 		"native material slot 10 is reserved, even when outside the connected component")
 	var unknown_materials := pocket_materials.duplicate()
-	unknown_materials[0] = 132
+	unknown_materials[0] = 198
 	expect(not Shapes.fill_connected(
 		Vector2i(903, 303), Vector2i(900, 300), Vector2i(7, 7),
 		unknown_materials, extent).get("accepted", true),
@@ -252,6 +268,11 @@ func _run() -> void:
 		PackedInt32Array([7,7]), Vector2i(100,100), Vector2i(200,200), extent)
 	expect(dedup_multi.get("accepted", false) and dedup_multi.get("count", 0) == 1,
 		"duplicate identical source cells and material IDs coalesce")
+	var flora_multi: Dictionary = Shapes.stamp_materials(
+		multi_source, PackedInt32Array([7,0,167,185]),
+		Vector2i(100,100), Vector2i(200,200), extent)
+	expect(flora_multi.get("accepted", false) and flora_multi.get("groups", []).size() == 4,
+		"both Megaflora boundary IDs remain distinct valid stencil materials")
 	expect(not Shapes.stamp_materials(
 		PackedInt32Array([100,100,100,100]),
 		PackedInt32Array([7,2]), Vector2i(100,100), Vector2i(200,200), extent
@@ -269,9 +290,9 @@ func _run() -> void:
 		Vector2i(100,100), Vector2i(200,200), extent
 	).get("accepted", true), "reserved native slot 10 refuses multi-material paste")
 	expect(not Shapes.stamp_materials(
-		multi_source, PackedInt32Array([7,0,132,2]),
+		multi_source, PackedInt32Array([7,0,198,2]),
 		Vector2i(100,100), Vector2i(200,200), extent
-	).get("accepted", true), "unknown native material ID 132 refuses multi-material paste")
+	).get("accepted", true), "unknown native material ID 198 refuses multi-material paste")
 	expect(not Shapes.stamp_materials(
 		multi_source, PackedInt32Array([7,0,256,2]),
 		Vector2i(100,100), Vector2i(200,200), extent

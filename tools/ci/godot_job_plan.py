@@ -18,6 +18,7 @@ def case_allowance(case: runner.Case) -> float:
 
 
 def plan(cases: list[runner.Case], *, platform: str) -> dict:
+    cases = runner.platform_cases(cases, platform)
     values = policy.identity()["watchdogs"]
     job_seconds = values["godot_job_minutes"] * 60
     execution_seconds = scheduling.execution_seconds()
@@ -34,9 +35,20 @@ def plan(cases: list[runner.Case], *, platform: str) -> dict:
         raise ValueError("Scheduling weights must be finite and positive")
     if max(case.weight for case in cases) > available:
         raise ValueError("An estimated case exceeds the hosted execution boundary")
+    runner.validate_shard_plan(cases, [cases])
+    units = runner.architecture_context.scheduling_units(cases)
+    largest_unit = max(sum(case.weight for case in unit) for unit in units)
+    if largest_unit > available:
+        raise ValueError("An estimated indivisible unit exceeds the hosted execution boundary")
+    # No fan-out can execute an indivisible producer/reopen component faster
+    # than its own expected work. Counting that tail as several 300s jobs adds
+    # setup/import jobs without splitting it. Preserve its full estimate, but
+    # use the unavoidable unit cost as the lower bound on the target makespan.
+    # Case capacity and the independent full-watchdog admission still apply.
+    target = max(scheduling.TARGET_CASE_SECONDS, largest_unit)
     maximum = min(len(cases), 256)
     minimum = min(maximum, max(1,
-        math.ceil(sum(case.weight for case in cases) / scheduling.TARGET_CASE_SECONDS),
+        math.ceil(sum(case.weight for case in cases) / target),
         math.ceil(len(cases) / scheduling.MAX_CASES_PER_SHARD)))
     for count in range(minimum, maximum + 1):
         try:
@@ -61,6 +73,8 @@ def plan(cases: list[runner.Case], *, platform: str) -> dict:
         "execution_minutes": math.ceil(execution_seconds / 60),
         "expected_case_seconds": sum(estimates),
         "expected_critical_shard_seconds": max(estimates),
+        "largest_unit_estimate_seconds": largest_unit,
+        "planning_target_seconds": target,
         "aggregate_admission": "Reserve full next-case ceiling and final metadata; unstarted cases fail incomplete",
         "matrix": {"shard": list(range(count))},
         "shards": [{"index": index, "case_budget_seconds": budgets[index],

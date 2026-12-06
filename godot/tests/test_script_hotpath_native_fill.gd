@@ -79,8 +79,39 @@ func run() -> void:
 	case("negative material", Vector2i(2, 2), Vector2i.ZERO,
 		Vector2i(64, 64), special, Vector2i(512, 512))
 	special[4095] = 132
-	case("out of range material", Vector2i(2, 2), Vector2i.ZERO,
+	# The predecessor's first out-of-range ID is now admitted FuelGas. Retain
+	# that exact sample as a catalogue-transition control and add today's refusal.
+	case("admitted FuelGas outside seed component", Vector2i(2, 2), Vector2i.ZERO,
 		Vector2i(64, 64), special, Vector2i(512, 512))
+	for invalid_id: int in [198,255,256,65536,2147483647,-2147483648]:
+		special[4095] = invalid_id
+		case("out of range material %d" % invalid_id, Vector2i(2, 2), Vector2i.ZERO,
+			Vector2i(64, 64), special, Vector2i(512, 512))
+	# Check each admitted native identity independently of the script/native
+	# differential comparison, including Empty and every new botanical tissue.
+	for material_id: int in range(198):
+		if material_id == 10: continue
+		var isolated := grid(3,3,2 if material_id == 1 else 1)
+		isolated[4] = material_id
+		var direct: Dictionary = native.fill_connected(Vector2i.ONE,Vector2i.ZERO,
+			Vector2i(3,3),isolated,Vector2i(512,512),1)
+		check(not direct.has("error") and direct.get("count",0)==1 and
+			direct.get("source_material_id",-1)==material_id and
+			direct.get("cells",PackedInt32Array())==PackedInt32Array([1,1]),
+			"exact native catalogue identity %d" % material_id)
+		case("catalogue %d" % material_id,Vector2i.ONE,Vector2i.ZERO,
+			Vector2i(3,3),isolated,Vector2i(512,512),1)
+	var large_sample := grid(3,3,1)
+	large_sample[4] = 197
+	for canvas: Vector2i in [Vector2i(2048,2048),Vector2i(4096,2048),
+		Vector2i(8192,1024),Vector2i(1024,8192)]:
+		case("admitted canvas %s" % canvas,canvas-Vector2i(2,2),
+			canvas-Vector2i(3,3),Vector2i(3,3),large_sample,canvas,1)
+	for canvas: Vector2i in [Vector2i(8192,1088),Vector2i(1088,8192),
+		Vector2i(4096,2112),Vector2i(8192,8192),Vector2i(8256,512),
+		Vector2i(512,8256),Vector2i(8191,512),Vector2i(512,8191)]:
+		case("refused canvas %s" % canvas,Vector2i.ONE,Vector2i.ZERO,
+			Vector2i(3,3),large_sample,canvas,1)
 	case("unread edges", Vector2i(32, 32), Vector2i(16, 16),
 		Vector2i(64, 64), grid(64, 64, 3), Vector2i(512, 512))
 	var bordered := grid(128, 128, 1)

@@ -1,0 +1,57 @@
+{
+  "schema": "cybersand.material-closure.owner-adjudication-proposal.v1",
+  "implementation_source": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "status": "proposed-not-adopted",
+  "original_requirement_status_unchanged": true,
+  "owner_approval_received": false,
+  "automatic_publication_authorized": false,
+  "proposals": [
+    {
+      "original_requirement_ids": [
+        "botanical-original-costs",
+        "original-early-cut-rest-precondition"
+      ],
+      "original_disposition": "failed",
+      "historical_fixture": "rested-cut-recovery-2048x1024; seed 0; BroadOak; 16,384 total ticks; cut before 8,192; preceding active_blocks_after must equal 0",
+      "historical_interpretation": "The predicate held for the original Megaflora I registration but fails for both unchanged Megaflora II control 867b31fc and selected 6571 biology. The original fixture was not always invalid.",
+      "proposed_successor": "rested-cut-256-consecutive-zero-work-2048x1024",
+      "preserved_contract": [
+        "original authored recipe and materials",
+        "unchanged native biological laws and finite resources",
+        "original cut operation",
+        "16,384 total semantic ticks",
+        "one and four requested workers",
+        "complete literal cell/CYPS and semantic-work equivalence",
+        "original absolute native performance budget remains a separate requirement"
+      ],
+      "explicit_difference": "Cut after tick 8,192 at the first opportunity following 256 consecutive native zero-work resting ticks, rather than requiring rest before the fixed tick 8,192 cut.",
+      "observed_prior_source_cut_before_tick": 8550,
+      "interpretation_limit": "Operational native rest is not a universal biological maturity or regeneration claim. Positional recolonisation in this earlier rested-cut fixture does not erase zero regrowth in the separate 32,768-cut/49,152-total fixture. The instrumented observer does not qualify an uninstrumented performance successor.",
+      "final_source_witness": "Principal run 47066389080: separately registered maturity supplement; complete result pending."
+    },
+    {
+      "original_requirement_ids": [
+        "matched-botanical-forest-8192x1024"
+      ],
+      "original_disposition": "failed",
+      "preserved_contract": [
+        "8,192 by 1,024 cells",
+        "32,768 semantic ticks",
+        "exact historical control 867b31fc",
+        "unchanged candidate 600-native-second absolute budget",
+        "complete exact functional equivalence",
+        "original failed timed-control windows"
+      ],
+      "proposed_successor": "Separately register a longer control-completion allowance while keeping the candidate 600-native-second requirement unchanged, and require complete same-window timing plus functional equivalence.",
+      "explicit_difference": "Control comparison duration is separately extended; this is a new performance contract, not a pass under the original 600-second matched gate.",
+      "supplementary_existing_evidence": [
+        "exact common completed prefixes",
+        "conditional nonextrapolated lower bounds",
+        "complete untimed functional witness"
+      ],
+      "interpretation_limit": "Censored bounds and equal prefixes do not supply actual full-window speedups. Any complete long-budget timing retains its own compiler, processor, scheduling and source identities.",
+      "final_source_witness": "Original largest matched campaign and separate functional renewal; actual final receipts pending."
+    }
+  ],
+  "ordinary_material_tail": "The separate unresolved EPYC 7763 p99 requirement is not waived by either proposal."
+}

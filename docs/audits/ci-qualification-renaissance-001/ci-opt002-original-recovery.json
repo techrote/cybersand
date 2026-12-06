@@ -1,0 +1,60 @@
+{
+  "schema": "ci-renaissance-ci-opt002-original-recovery-v1",
+  "pr": 708,
+  "run_id": 44903909709,
+  "attempt": 1,
+  "api_head": "11e23b392b63dfb15ea0916c90ca8d9361d3406b",
+  "actual_execution_commit": "8973470c9ed9b9ca6f467d0ac193994f91390a56",
+  "actual_execution_tree": "b764e2d058506a48162bde1474dce72e2a62299d",
+  "original_job_id": 136845338558,
+  "original_job_conclusion": "success",
+  "complete_job_count": 1,
+  "complete_artifact_count": 1,
+  "artifact": {
+    "id": 14707132041,
+    "node_id": "MDg6QXJ0aWZhY3QxNDcwNzEzMjA0MQ==",
+    "name": "ci-opt-002-fast-44903909709-1",
+    "size_in_bytes": 5144,
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/14707132041",
+    "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/14707132041/zip",
+    "expired": false,
+    "digest": "sha256:da80d52477dff1a2b85e638c904eba8f1fdab3da894b1b3e33ce3b279f0aef7a",
+    "created_at": "2026-11-21T12:26:46Z",
+    "updated_at": "2026-11-21T12:26:46Z",
+    "expires_at": "2026-12-21T12:26:45Z",
+    "workflow_run": {
+      "id": 44903909709,
+      "repository_id": 1350077435,
+      "head_repository_id": 1350077435,
+      "head_branch": "ci/ci-opt-002-finisher-20261121",
+      "head_sha": "11e23b392b63dfb15ea0916c90ca8d9361d3406b"
+    }
+  },
+  "artifact_members": {
+    "ci_opt_runtime_preflight.py": {
+      "bytes": 7071,
+      "sha256": "1ce044cf9587198fe2b1622074dff25f30e5378f095ced161a7011d5f2bb2cd8"
+    },
+    "ci_opt_run_audit.py": {
+      "bytes": 6462,
+      "sha256": "bc769a6f092f15895b3d9c2348f40f4c9db08eaac111f277328e043b9949ab01"
+    }
+  },
+  "original_job_log": {
+    "bytes": 25744,
+    "sha256": "f36826291348bdadea30622692d6f0cf238b0fe0319d201ccc8c424972a8ba20"
+  },
+  "observed_controls": {
+    "ci_opt_tests": 24,
+    "scheduling_tests": 10,
+    "workflows_checked": 93,
+    "pinned_actionlint_passed": true
+  },
+  "scope": "Fast source/cost-accounting/scheduling controls only. Artifact retains two source files; qualification output is preserved in original job log. No native/graphical/Windows behavioural execution or matched performance result.",
+  "disposition": "PERFORMANCE HOLD; historical unmerged donor architecture only",
+  "findings": [
+    "The API head is the PR head; the actual execution was its merge with base 16dd1e225ed974789c8b1fbc46718a06b1f61fc8. Both identities are retained.",
+    "Two archived Python source files are not a benchmark packet; no speedup can be inferred from the green fast-contract workflow.",
+    "The main mission does not import the shared-Godot acquisition design without current-source correctness and transfer-cost measurements."
+  ]
+}

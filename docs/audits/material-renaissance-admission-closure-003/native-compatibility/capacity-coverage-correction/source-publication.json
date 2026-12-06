@@ -1,0 +1,17 @@
+{
+  "schema": "cybersand.material-closure-003.source-publication.v1",
+  "local_executed_commit": "8bb3277b448bc67047dc078bbb8f4ba8f81c0218",
+  "published_commit": "7c998af0472c33bc70ae8823d8d1a30dfcddcd32",
+  "tree": "7a7a5b29d2ad98682170406e670b60e37fb0fb09",
+  "ordered_parents": [
+    "b2ef00fe3edc56726d612bb6f924bdc10927ad40"
+  ],
+  "branch": "compatibility/material-native-admission-closure-003",
+  "previous_branch_lease": "b2ef00fe3edc56726d612bb6f924bdc10927ad40",
+  "only_changed_path": "native/tests/test_pressure_setup_capacity.cpp",
+  "git_fetched_commit_and_tree_verified": true,
+  "full_tree_identity_equal": true,
+  "production_native_inputs_changed": false,
+  "published_url": "https://github.com/techrote/cybersand/commit/7c998af0472c33bc70ae8823d8d1a30dfcddcd32",
+  "public_commit_is_new_authorship_alias_not_new_execution": true
+}

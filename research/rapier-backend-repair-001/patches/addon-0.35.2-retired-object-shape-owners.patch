@@ -1,0 +1,20 @@
+diff --git a/src/servers/rapier_physics_server_impl.rs b/src/servers/rapier_physics_server_impl.rs
+--- a/src/servers/rapier_physics_server_impl.rs
++++ b/src/servers/rapier_physics_server_impl.rs
+@@ -2582,8 +2582,16 @@
+                 &mut physics_data.physics_engine,
+                 &mut physics_data.spaces,
+                 &mut physics_data.ids,
+             );
++            // Space detachment retains logical shape attachments. Permanent RID
++            // retirement must release their resource-owner references as well.
++            let owner = body.get_base().get_id();
++            for attached in &body.get_base().state.shapes {
++                if let Some(shape) = physics_data.shapes.get_mut(&get_id_rid(attached.id, &physics_data.ids)) {
++                    shape.get_mut_base().remove_owner(owner);
++                }
++            }
+             remove_id_rid(body.get_base().get_id(), &mut physics_data.ids);
+         } else if let Some(mut space) = physics_data.spaces.remove(&rid) {
+             let space_handle = space.get_state().get_id();
+             remove_id_rid(space.get_state().get_id(), &mut physics_data.ids);

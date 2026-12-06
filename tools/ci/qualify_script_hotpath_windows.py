@@ -25,7 +25,7 @@ GODOT_ARCHIVE_SHA512 = (
     "41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e"
     "6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9"
 )
-RAPIER_SHA256 = "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7"
+RAPIER_SHA256 = "8bf9958cee3d5eeaa57ed7ffce3f49f45f0dfd425f33acb06d44a8952dce46bf"
 NATIVE = Path("godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll")
 RAPIER = Path("godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll")
 SCRIPTS = {

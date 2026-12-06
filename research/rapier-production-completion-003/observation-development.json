@@ -1,0 +1,118 @@
+{
+  "schema": "cybersand.rapier-completion.observation-development.v1",
+  "base": "d95db7c36ece51126450d808ea800e7fa751ff2f",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "engine": {
+    "version": "4.7.stable.official.5b4e0cb0f",
+    "archive_sha256": "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c",
+    "binary_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75"
+  },
+  "disposition": "Draft/HOLD",
+  "owner_physical_acceptance": false,
+  "source_scope": "base plus exact local executable files listed below; fresh committed-source hosted qualification remains required",
+  "inputs": {
+    "godot/scripts/rapier_owned_session.gd": "ec0b4aab29231e2b247e738a71e4b5ac48c8abf6be623cc3f8d1710284237072",
+    "godot/scripts/rapier_physics_bridge.gd": "025415f048c57a6ececeb4cf27be0fc1f6df968a4e78826c70c8f3abd3d2992b",
+    "godot/tests/test_rapier_observation_demand.gd": "32676cd928174dff46fceb75282f6e321a9e02dd888d1e9bb2070f4223769469",
+    "godot/tests/test_rapier_publication_frontier.gd": "f620f6abbda50d4c6a8088cbe5379d523e6879d6634d05b446c5da885870ed8c"
+  },
+  "runs": [
+    {
+      "log": "publication-frontier.log",
+      "sha256": "d5d7b9abf983ef926d577aec12f24b5b0f05d1101ed16b1fa11ab4037c8479f4",
+      "terminals": [
+        {
+          "marker": "RAPIER_PUBLICATION_FRONTIER",
+          "ok": true,
+          "checks": 321,
+          "failures": []
+        }
+      ],
+      "scope": "corrected snapshot development execution"
+    },
+    {
+      "log": "observation-demand.log",
+      "sha256": "505db82ad4f614ac64e6f06d4b84b59ff853b27fe5baf429f2c375cd4460aa91",
+      "terminals": [
+        {
+          "marker": "RAPIER_OBSERVATION_DEMAND",
+          "ok": false,
+          "checks": 236,
+          "failures": [
+            "first delayed read preserves initialization frontier after cache mutation",
+            "delayed observation reads completed values after active and sleeping edits",
+            "older returned observation retains its frontier"
+          ]
+        }
+      ],
+      "scope": "rejected aliasing development attempt"
+    },
+    {
+      "log": "observation-demand-copied.log",
+      "sha256": "937fa8ee2309df7813d025aef650e823d477eb7bd75b096e313b702bc8022620",
+      "terminals": [
+        {
+          "marker": "RAPIER_OBSERVATION_DEMAND",
+          "ok": true,
+          "checks": 236,
+          "failures": []
+        }
+      ],
+      "scope": "corrected snapshot development execution"
+    },
+    {
+      "log": "test_rapier_owned_session.gd.log",
+      "sha256": "bfeaec4232b76a50fa38118168077f2e0d3cf58ba39afe63dc6af865a9d02585",
+      "terminals": [
+        {
+          "marker": "RAPIER_OWNED_SESSION_TEST",
+          "ok": true,
+          "checks": 78,
+          "failures": []
+        }
+      ],
+      "scope": "corrected snapshot development execution"
+    },
+    {
+      "log": "test_rapier_production_delivery.gd.log",
+      "sha256": "bf64cd2521afbb9b4ef7d55a0258a2b5c0df81c96329b8eb06ea7f6cc793d48e",
+      "terminals": [
+        {
+          "marker": "PRODUCTION_DELIVERY",
+          "ok": true,
+          "checks": 113,
+          "failures": []
+        }
+      ],
+      "scope": "corrected snapshot development execution"
+    },
+    {
+      "log": "test_rapier_reconstruction_frontiers.gd.log",
+      "sha256": "6d7e00831a1b41c2857b04c3fadf9b8f0fae6fb030eb6587925024cb097731b7",
+      "terminals": [
+        {
+          "marker": "RAPIER_RECONSTRUCTION_FRONTIERS",
+          "ok": true,
+          "checks": 109,
+          "failures": []
+        }
+      ],
+      "scope": "corrected snapshot development execution"
+    },
+    {
+      "log": "test_rapier_semantic_reconstruction.gd.log",
+      "sha256": "8ee1cb4bfe7159b8c63f5fb22a6a8473c0492732298de4b7ae6c65c41fa32ff0",
+      "terminals": [
+        {
+          "marker": "RAPIER_SEMANTIC_RECONSTRUCTION_TEST",
+          "ok": true,
+          "checks": 2356,
+          "failures": []
+        }
+      ],
+      "scope": "corrected snapshot development execution"
+    }
+  ],
+  "rejected_approach": "Assigning packed arrays directly aliases later bridge-cache writes; explicit duplicate is required. Three delayed-read assertions failed in the first attempt.",
+  "performance": "Not yet measured; include actual observation cost at every cadence."
+}

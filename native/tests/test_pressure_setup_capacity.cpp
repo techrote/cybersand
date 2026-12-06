@@ -180,22 +180,24 @@ void default_recipe_and_nonpressure() {
 }
 
 void c2048_capacity_contract() {
+    // Keep independent large World fixtures off the bounded MSVC debug stack.
+    // Their lifetimes, policies, limits and every original assertion are unchanged.
     // No silent opt-in: a high budget is legal only with gas-enabled PF Water.
     {
         auto invalid = std::make_unique<WorldConfig>();
         invalid->pressure_gas_compartment_capacity = 2048;
         bool refused = false;
-        try { World candidate(*invalid); } catch (const std::invalid_argument&) { refused = true; }
+        try { auto candidate = std::make_unique<World>(*invalid); } catch (const std::invalid_argument&) { refused = true; }
         expect(refused, "non-pressure World silently admitted C2048");
         auto disabled = config(3, 0, false);
         disabled->pressure_gas_compartment_capacity = 2048;
         refused = false;
-        try { World candidate(*disabled); } catch (const std::invalid_argument&) { refused = true; }
+        try { auto candidate = std::make_unique<World>(*disabled); } catch (const std::invalid_argument&) { refused = true; }
         expect(refused, "gas-disabled PF silently admitted C2048");
         auto unsupported = config();
         unsupported->pressure_gas_compartment_capacity = 2049;
         refused = false;
-        try { World candidate(*unsupported); } catch (const std::invalid_argument&) { refused = true; }
+        try { auto candidate = std::make_unique<World>(*unsupported); } catch (const std::invalid_argument&) { refused = true; }
         expect(refused, "unsupported C2049 profile did not fail closed");
     }
     const auto high_config = []() {
@@ -243,7 +245,8 @@ void c2048_capacity_contract() {
         refused = std::string(e.what()).find("gas capacity profile mismatch") != std::string::npos;
     }
     expect(refused, "C1024 receiver silently imported C2048 CYPS5");
-    World old(*ordinary);
+    auto old_owner = std::make_unique<World>(*ordinary);
+    World& old = *old_owner;
     const auto old_save = old.save_physical_state();
     expect(old.physical_state_format_version() == 2 && old.physical_state_hash_version() == 2,
            "ordinary C1024 physical identity drifted");
@@ -271,7 +274,10 @@ void c2048_capacity_contract() {
     // Native receipt identity is extended *only* for the opt-in capacity.
     setup::SetupDescriptor descriptor;
     descriptor.domain = {0, 0, 8, 8};
-    World low_receipt(*ordinary), high_receipt(*cfg);
+    auto low_receipt_owner = std::make_unique<World>(*ordinary);
+    World& low_receipt = *low_receipt_owner;
+    auto high_receipt_owner = std::make_unique<World>(*cfg);
+    World& high_receipt = *high_receipt_owner;
     const auto before = receipt::capture_native_facts(low_receipt, descriptor);
     const auto after = receipt::capture_native_facts(high_receipt, descriptor);
     receipt::encoding::Writer default_bytes, raised_bytes;
@@ -287,7 +293,8 @@ void c2048_capacity_contract() {
     for (int variant = 0; variant < 3; ++variant) {
         auto variant_config = config(3, variant);
         variant_config->pressure_gas_compartment_capacity = 2048;
-        World demo_world(*variant_config);
+        auto demo_world_owner = std::make_unique<World>(*variant_config);
+        World& demo_world = *demo_world_owner;
         demo::visit_default_demo_recipe([&](auto x, auto y, auto material) { demo_world.set(x, y, material); });
         demo_world.configure_transient_obstacles({0, 0, demo::kWidth, demo::kHeight});
         expect(demo_world.set_transient_obstacle(124, 92, 1), "default C2048 mask not installed");
@@ -304,7 +311,10 @@ void c2048_capacity_contract() {
 void test_pressure_setup_capacity() {
     // The workbench widens only prepared finite extent. The ordinary construction
     // default still refuses >1024, and the compartment ceiling remains independent.
-    World large(*config());
+    // Each fixture keeps the same ownership lifetime without placing the large
+    // native World object on the Windows test runner's 1 MiB main-thread stack.
+    auto large_owner = std::make_unique<World>(*config());
+    World& large = *large_owner;
     large.set(1740,1620,Material::Water);
     const setup::SetupDomain canvas{0,0,2048,2048};
     expect(PreparedWorldBuilder::validate_initial_pressure_capacity(large,canvas).has_value(),
@@ -313,6 +323,13 @@ void test_pressure_setup_capacity() {
            "2048 workbench census refused a distant vented Water cell");
     expect(PreparedWorldBuilder::validate_initial_pressure_capacity(large,{0,0,2049,2048},2048).has_value(),
            "workbench allowed a census outside its finite limit");
+    for (const auto oversized : {setup::SetupDomain{0,0,8192,1088},
+                                setup::SetupDomain{0,0,8192,8192}}) {
+        const auto refusal = PreparedWorldBuilder::validate_initial_pressure_capacity(large,oversized,8192);
+        expect(refusal && refusal->policy_refusal() &&
+               refusal->policy_refusal()->code == LiquidPolicyRefusalCode::MalformedPolicy,
+               "wide pressure census bypassed the absolute finite area budget");
+    }
 
     exact_capacity(); atmospheric_rules(); actual_masks(); default_recipe_and_nonpressure();
     c2048_capacity_contract();

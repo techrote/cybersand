@@ -1,0 +1,103 @@
+{
+  "build_sha256": "896b2d6cc10cf56c35fab354dc4d282f1aef03a8ed3577dff93d382df27a901e",
+  "files_sha256": {
+    "material_renaissance002_artistic_tests.log": "a4f850c9dea15497320487cb5dd23449f022923101f2ca556e039f1dd0ca74c5",
+    "material_renaissance002_artistic_tests.receipt.json": "db121e786e56c6b89a8d5b4691ae2e3d1dd172a0e4bc64c805982f433d46f747",
+    "material_renaissance002_living_tests.log": "0e0f697f847c10d77df18c4d5fb7206f3435697778e111ea9d6d96f796def264",
+    "material_renaissance002_living_tests.receipt.json": "d1c45d48c197551af19cfad23fa7fbce3ad976c9f7118210042aa48bf7034636",
+    "test_material_renaissance_exotic.log": "256df3930b7aa8292b3828b13f4a77411dc5ef7b51a793fa8181b3fd1cd79411",
+    "test_material_renaissance_exotic.receipt.json": "19962c60db74f994c9fee95f88edba3cab1563c95d233d4868c79e83a5d6287e",
+    "test_material_renaissance_living.log": "7c21e4cd4c8f3221fc4bef140ab901efbd1721ca0ce19a4de93bf75928222493",
+    "test_material_renaissance_living.receipt.json": "079f20d7736f012619a4308c10f6990459dad520b3c247c7d9bba6e348e64a38",
+    "test_material_renaissance_persistence.log": "8892cfbb90fdeb600ec920a4567865d89a437eebf91c422f3ed5dc684f6860b3",
+    "test_material_renaissance_persistence.receipt.json": "74cbc41814810f1a7b3d853d2276bdf3ca7afa04c78967c81795fb9a7eb8cce1",
+    "test_material_renaissance_quality.log": "a8d87fe313f3e1d02251c345ef56a009d5e3cc1c9d263641402106767237f698",
+    "test_material_renaissance_quality.receipt.json": "1f11e383b266113aaabb2c908c2f74aa802cd318a968ecf02f0b290c7e8faa42"
+  },
+  "platform": "linux",
+  "platform_detail": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "schema": "cybersand.material-renaissance.native-execution",
+  "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "source_tree": "ded21457c3c6dbdee19a1c0c52032825272bafb5",
+  "status": "passed",
+  "tests": [
+    {
+      "binary_sha256": "42d5dd4a9dad07151d52c3259a4251ef07f82699bab96d7cdb69af4754e30426",
+      "command": [
+        "/home/runner/work/cybersand/cybersand/build/renaissance-sanitized/test_material_renaissance_quality"
+      ],
+      "elapsed_seconds": 3.9255937980001363,
+      "exit_code": 0,
+      "log_sha256": "a8d87fe313f3e1d02251c345ef56a009d5e3cc1c9d263641402106767237f698",
+      "name": "test_material_renaissance_quality",
+      "process_id": 62920,
+      "status": "passed",
+      "timeout_seconds": 1200
+    },
+    {
+      "binary_sha256": "8a77fdb2f659c0f86c00b6f43aabba490448073801adb2d5992e98471cad49dd",
+      "command": [
+        "/home/runner/work/cybersand/cybersand/build/renaissance-sanitized/test_material_renaissance_exotic"
+      ],
+      "elapsed_seconds": 11.29282715599993,
+      "exit_code": 0,
+      "log_sha256": "256df3930b7aa8292b3828b13f4a77411dc5ef7b51a793fa8181b3fd1cd79411",
+      "name": "test_material_renaissance_exotic",
+      "process_id": 62927,
+      "status": "passed",
+      "timeout_seconds": 1200
+    },
+    {
+      "binary_sha256": "33ff2aa9f9250dde8f45efd77b776d3c9753eb06d558cb8450486ae95460ffe0",
+      "command": [
+        "/home/runner/work/cybersand/cybersand/build/renaissance-sanitized/test_material_renaissance_living"
+      ],
+      "elapsed_seconds": 9.790669537999975,
+      "exit_code": 0,
+      "log_sha256": "7c21e4cd4c8f3221fc4bef140ab901efbd1721ca0ce19a4de93bf75928222493",
+      "name": "test_material_renaissance_living",
+      "process_id": 63049,
+      "status": "passed",
+      "timeout_seconds": 1200
+    },
+    {
+      "binary_sha256": "2b71527f2696a16dcbbe6856a7eb2e440a44210cc9759b3a449e43d1a887f6f2",
+      "command": [
+        "/home/runner/work/cybersand/cybersand/build/renaissance-sanitized/test_material_renaissance_persistence"
+      ],
+      "elapsed_seconds": 13.3505793920001,
+      "exit_code": 0,
+      "log_sha256": "8892cfbb90fdeb600ec920a4567865d89a437eebf91c422f3ed5dc684f6860b3",
+      "name": "test_material_renaissance_persistence",
+      "process_id": 63068,
+      "status": "passed",
+      "timeout_seconds": 1200
+    },
+    {
+      "binary_sha256": "2d46158177d444e4f4127f3dc20ca51f465c957426862e7e55a5d96e028d8df6",
+      "command": [
+        "/home/runner/work/cybersand/cybersand/build/renaissance-sanitized/material_renaissance002_artistic_tests"
+      ],
+      "elapsed_seconds": 17.64085308199992,
+      "exit_code": 0,
+      "log_sha256": "a4f850c9dea15497320487cb5dd23449f022923101f2ca556e039f1dd0ca74c5",
+      "name": "material_renaissance002_artistic_tests",
+      "process_id": 63097,
+      "status": "passed",
+      "timeout_seconds": 1200
+    },
+    {
+      "binary_sha256": "54d0a8bfcae3f213c7039756fa427ec1f7b043187fa7b1c3fa19de99c528dd24",
+      "command": [
+        "/home/runner/work/cybersand/cybersand/build/renaissance-sanitized/material_renaissance002_living_tests"
+      ],
+      "elapsed_seconds": 9.2908796480001,
+      "exit_code": 0,
+      "log_sha256": "0e0f697f847c10d77df18c4d5fb7206f3435697778e111ea9d6d96f796def264",
+      "name": "material_renaissance002_living_tests",
+      "process_id": 63120,
+      "status": "passed",
+      "timeout_seconds": 1200
+    }
+  ]
+}

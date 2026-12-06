@@ -40,6 +40,10 @@ ROUTINE_PREFIXES = {
 RUN_ISOLATED_CAMPAIGNS = {
     "physical-timeout-stress.yml", "play-busy001a-pool.yml",
     "play-busy001b-host.yml", "play-desktop-packet.yml", "play-life009.yml",
+    "cumulative-production-published-runtime.yml",
+    "cumulative-recovery-application-diagnostics.yml",
+    "cumulative-recovery-capture-qualification.yml",
+    "cumulative-delivery-provenance-003.yml",
 }
 
 

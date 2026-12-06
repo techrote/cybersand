@@ -4,7 +4,7 @@ status: Current
 document-kind: guide
 canonical-for: [workbench-water-lab-controls]
 scope: Water Lab controls, existing Wave behavior and candidate PF renaissance construction overrides
-last-reviewed: 2026-12-04
+last-reviewed: 2026-12-06
 related-documents: [wave-flow-evaluation.md, ../architecture/wave-flow-v1.md, ../architecture/pressure-optimization.md, ../reference/configuration-reference.md]
 ---
 
@@ -18,12 +18,14 @@ it deliberately does **not** add another Water solver or native authority.
 
 ## Entry and navigation
 
+In the cumulative candidate, the retained foundation shelf exposes **Tools & settings → Water Lab…**. If the shelf is hidden, use **Controls** or **Ctrl+F1**; **Commands / Ctrl+K** also finds the action. This relocation preserves the existing Lab and its callbacks.
+
 The Workbench has **one** permanent **Water Lab…** entry in the top toolbar.
 Open it to access a resizable, scrollable, non-modal five-tab Water Lab:
 
 | Tab | Controls |
 |---|---|
-| Solvers & scenes | One Water-law selector for FreeMass, Wave Flow, PressureFlow reference/cached/dormant and Inertial; four authored comparison scenes and pool workers |
+| Solvers & scenes | One Water-law selector for FreeMass, Wave Flow, PressureFlow reference/cached/dormant and Inertial; fifteen authored comparison scenes, eleven staged profiles and pool workers |
 | Wave tuning | Bounded Wave controls, Body push (Water force on Rapier actors), presets, Reset, Revert and native values |
 | Transport & spray | Ballistic, IN signed, face release and tuning, PF gas/capacity, Fast PF gas, PF bulk/pour/inertia, fine cores, impact spray, jet tuning |
 | Equipment | Valves, drains, nozzles, aiming, pumps, supply, placement and built-in equipment starts |
@@ -85,6 +87,26 @@ and the [source-backed solver contract](../architecture/pressure-optimization.md
 for the supported domain and preserved limitations. The
 [original investigation](../audits/2026-12-03-pf-renaissance-001.md) retains the
 selected spike correction, measurements and accepted performance trade-offs.
+
+## Water Dynamics 006 (experimental)
+
+The Solvers & scenes tab adds a **Stage Water profile** action and eleven matched
+Water experiments. Select a profile, Stage, then Apply or Load / reset. Scene
+load is destructive to the current authored canvas; save first. In the cumulative candidate, Load / reset requires explicit confirmation naming the selected scene and replacement of canvas, history and Strata layers. Cancel preserves the current World; a changed native generation refuses stale confirmation. Staging and refusal feedback stays visible below all five tabs. Profile choices
+are requests, not active-native acknowledgements. PF profiles retain the existing
+shared gas policy; compare like gas settings. Standard PF uses cached/dormant
+PressureFlow with bulk disabled; the owner reference uses bulk, pour 8 and inertia.
+The pour rate now exposes the admitted 0–32 range. Wave Fast Lip reproduces the
+#922 parameter point (3 rounds, coast 256, throw 512, 1024 releases); balanced
+lip (2 rounds, coast 128, throw 384, 512 releases) is included in the selected qualified donor product `54f5c626`. Donor qualification does not qualify the cumulative Draft/HOLD implementation.
+High-rate Wave spill uses a bounded 32768-slot pool; ordinary gameplay Wave and
+all launch defaults are unchanged. A profile does not modify worker count,
+other material assignments, or introduce a new simulation owner.
+
+Measured short-run comparison: [native campaign reduction](../audits/water-dynamics-006/campaign-47511385100.md). Balanced Lip increases drainage over Gameplay Wave with modest median cost in these fixtures; high-inertia PF has the fastest drawdown but is costly in dense canals. Neither is a new default.
+
+See [the experimental campaign](../audits/water-dynamics-006/README.md) for
+reproduction commands and outstanding admission evidence.
 
 ## Body push (Water force on actors)
 
@@ -199,7 +221,13 @@ Open Shared Workbench, enter **water-ramp** in the setup name field, press **Loa
 
 The gameplay profile runs **two rounds per tick**, with Gain 32, Deep gain 32, Floor gain 1024, flux smoothing 16, Coast 32, Empty pour shift 2 and Feed head limit 255. **Floor gain** adds horizontal momentum to the first few rows of a shallow front over continuous, level solid ground. **Gain** drives the general Water response and **Deep gain** controls the restoring force in a pool. **Feed head limit** bounds how strongly pool feed can persist against a rising Water level. Water can still run up a slope on impact. See the [measured ramp and flat-floor comparisons](../audits/2026-11-19-wave-water-ramp-003.md). To reduce frame cost, stage **Rounds** at 1 and Apply.
 
-The ordinary v2 setup records the material policy. It has no field for the Wave selection. A baseline-carrier file such as the ramp uses the session's current selection. A saved alternate Water law takes effect on load. The Water Lab shows the accepted solver after the replacement completes.
+The ordinary v2 authored setup records the **applied per-material solver policy**, rule radius and starting normalization. This includes the admitted Water family and its policy parameters, including **PF gas on/off** and inertial damping; for example, a saved PressureFlow assignment takes effect on load. Strata saves embed the same authored Play setup alongside the three decorative planes. Staged choices that have not been applied are not saved.
+
+The setup has no fields for **Wave selection or tuning, spill settings, native worker requests, PF 2048/Fast PF gas/bulk/pour/inertia, Ballistic Water/Face release/IN signed/Fine cores or live spray**. These are session settings. PF 2048 and Fast PF gas control construction capacity and cadence/recheck; they are distinct from the saved policy's PF gas on/off switch. A FreeMass-carrier file such as the ramp uses the current session's Wave selection; a fresh process starts with the launch entry point's existing defaults. Reopening a canvas therefore does not restore a Fast Lip, Balanced Lip or custom construction configuration. Record those settings and explicitly stage/apply them again after reopening. Inspect the actual native values before resuming a comparison. Save and Load report this scope in the ordinary Workbench, and Water Lab keeps it visible below every tab. The inherited **Wave Flow · default** selector label does not override the explicit `--workbench` PressureFlow launch described above.
+
+The older experiment tower's **Save Water policy** is a separate Water Feel profile: precision, coherence, rest policy, rendering/interface, scenario and seed. It does not save the Workbench's per-material assignment editor or any of the session settings listed above. The Workbench's applied per-material assignment is saved by **Save start** itself.
+
+Save start remains available for these supported authored recipes. It does not capture a physical Wave continuation; the native physical-state export retains its explicit refusal of unsupported retained Wave state.
 
 ## Try the Waterwall 002 candidate
 

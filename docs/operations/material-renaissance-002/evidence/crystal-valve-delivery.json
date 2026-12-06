@@ -1,0 +1,101 @@
+{
+  "schema": "cybersand.mr002.crystal-valve.object-delivery.v1",
+  "note": "Objects only. Root owns commits/refs. Native runtime and integration qualification head are unchanged.",
+  "isolated_experiment_branch": "experiment/material-renaissance-002-crystal-valve",
+  "presets_and_load_instructions": [
+    {
+      "path": "fixtures/material_renaissance002/artistic/crystal-valve/setups/setup-mr002-valve-narrow-unseeded.json",
+      "git_blob": "5fea6527bcb1c8d68d5d85ebc4d52c6a14f4caef",
+      "label": "mr002-valve-narrow-unseeded"
+    },
+    {
+      "path": "fixtures/material_renaissance002/artistic/crystal-valve/setups/setup-mr002-valve-narrow-seeded.json",
+      "git_blob": "7f4b678e3ba7ffdcb981d226f0acad69acec935a",
+      "label": "mr002-valve-narrow-seeded"
+    },
+    {
+      "path": "fixtures/material_renaissance002/artistic/crystal-valve/setups/setup-mr002-valve-wide-unseeded.json",
+      "git_blob": "2d5c7e49cbf5674bccfccbac54cd383a7cd38860",
+      "label": "mr002-valve-wide-unseeded"
+    },
+    {
+      "path": "fixtures/material_renaissance002/artistic/crystal-valve/setups/setup-mr002-valve-wide-seeded.json",
+      "git_blob": "1d4dd5e0a21934287e1f0a19c4afa1cfcfbe1f25",
+      "label": "mr002-valve-wide-seeded"
+    },
+    {
+      "path": "fixtures/material_renaissance002/artistic/crystal-valve/setups/setup-mr002-valve-narrow-presealed.json",
+      "git_blob": "76131c1176923e7b099611c8c3a9c3fe18f21fea",
+      "label": "mr002-valve-narrow-presealed"
+    },
+    {
+      "path": "fixtures/material_renaissance002/artistic/crystal-valve/README.md",
+      "git_blob": "94ef66431be04feb9c4c920b17b7201adff50e29"
+    },
+    {
+      "path": "fixtures/material_renaissance002/artistic/crystal-valve/setup-validation.json",
+      "git_blob": "91307a4edf13c42945b91b6fd8e03d599a55b638"
+    }
+  ],
+  "native_diagnostic_visuals": [
+    {
+      "path": "docs/operations/material-renaissance-002/evidence/crystal-valve-wide-seeded-0000-native.png",
+      "git_blob": "3bbaa0594e1ad92f99f7506699c50b61114b0d1d",
+      "sha256": "40f7760e7eb3246136fde5cadce0dce68df078ae8a287ff984de8f732bccc9bb",
+      "bytes": 2753,
+      "width": 512,
+      "height": 512,
+      "artifact_member": "evidence/crystal-valve/wide-seeded/1/tick-0.png",
+      "arm": "wide-seeded",
+      "tick": 0,
+      "kind": "actual native material-ID state rendered with exact MaterialRules::descriptor RGB; not a Godot framebuffer",
+      "frozen_native_source": "76d8433f4cb49c8ea0702c97638c51df51d185d1",
+      "experiment_commit": "a88ea0241b38f6455b565b4010c6cba8244579b8",
+      "run_id": 46554635112,
+      "artifact_id": 15442397657,
+      "artifact_sha256": "ad71971ed0f14f75665abef379a63333c35edf6298b93c400f6b0ca48aabc9ec"
+    },
+    {
+      "path": "docs/operations/material-renaissance-002/evidence/crystal-valve-wide-seeded-1024-native.png",
+      "git_blob": "96354f12b42d8e35ac8d7c4ee8f08c72c4c786ab",
+      "sha256": "f48d3869e6952e4737f8b2671bbf1d92afea87b904b4cf92cb0309707ec9b387",
+      "bytes": 4313,
+      "width": 512,
+      "height": 512,
+      "artifact_member": "evidence/crystal-valve/wide-seeded/1/tick-1024.png",
+      "arm": "wide-seeded",
+      "tick": 1024,
+      "kind": "actual native material-ID state rendered with exact MaterialRules::descriptor RGB; not a Godot framebuffer",
+      "frozen_native_source": "76d8433f4cb49c8ea0702c97638c51df51d185d1",
+      "experiment_commit": "a88ea0241b38f6455b565b4010c6cba8244579b8",
+      "run_id": 46554635112,
+      "artifact_id": 15442397657,
+      "artifact_sha256": "ad71971ed0f14f75665abef379a63333c35edf6298b93c400f6b0ca48aabc9ec"
+    },
+    {
+      "path": "docs/operations/material-renaissance-002/evidence/crystal-valve-wide-unseeded-1024-native.png",
+      "git_blob": "e5412bf5a9d4671dbc392ea01bc644adeebf8a15",
+      "sha256": "dc16cad11226ca25194b8ff5a9d7b9722b07c897357a417562247acf608cf571",
+      "bytes": 3258,
+      "width": 512,
+      "height": 512,
+      "artifact_member": "evidence/crystal-valve/wide-unseeded/1/tick-1024.png",
+      "arm": "wide-unseeded",
+      "tick": 1024,
+      "kind": "actual native material-ID state rendered with exact MaterialRules::descriptor RGB; not a Godot framebuffer",
+      "frozen_native_source": "76d8433f4cb49c8ea0702c97638c51df51d185d1",
+      "experiment_commit": "a88ea0241b38f6455b565b4010c6cba8244579b8",
+      "run_id": 46554635112,
+      "artifact_id": 15442397657,
+      "artifact_sha256": "ad71971ed0f14f75665abef379a63333c35edf6298b93c400f6b0ca48aabc9ec"
+    },
+    {
+      "path": "docs/operations/material-renaissance-002/evidence/crystal-valve-native-frames.json",
+      "git_blob": "869909b475f05ff10a5183e102f39008ecca22a4"
+    }
+  ],
+  "validation_scope": "Exact ordinary Setup-v2 root/schema review and byte-for-byte comparison of all five 512x512 initial material planes to both hosted native repeats; actual Workbench load remains unexecuted.",
+  "owner_load_route": "Normal Windows APPDATA/Godot/app_userdata/Cyber Sand Reference Sandbox/workbench/setup-<label>.json; Paint starting-map name field and Load start; no application source edits.",
+  "supersedes_delivery_blob": "be6341b657a9f06e705859674c5b827cc4ff24ed",
+  "policy_correction": "Copied actual source76d ordinary saved70-word native default envelope verbatim; obsolete[1] was shape-only and would be refused by native admission. Original published6431 commit retained; full exported presets remain Workbench-load-unexecuted."
+}

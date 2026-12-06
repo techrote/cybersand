@@ -1,0 +1,140 @@
+{
+  "schema": "water-broad-graphical-routing-controls-v1",
+  "scope": "Python routing, receipt and source-custody controls; not current-source Godot execution or Windows/owner qualification",
+  "status": "passed",
+  "input_base_commit": "e756090d0c0b2d8fa8b40d60c916c223cc7e7035",
+  "source_inputs_sha256": {
+    "tools/ci/_architecture_campaign_context.py": "9d1f4b157c2bd534356db890d1271301cc49ff67cf383002cea6186cd944f9b2",
+    "tools/ci/run_godot_regressions.py": "14bb9819de0381768313e796b053f482995757823be7ed9173e61235fbe453f9",
+    "tools/ci/run_windows_godot_regressions.py": "3af1b9f5c81aad3fac4406248323f02b12163d5c5976cfb9fa20eb2179dc068b",
+    "tools/ci/godot_job_plan.py": "ad3e83fdd4700fab76dee74d42e1bfea2645cad32f0337652d74581417918151",
+    "tools/ci/verify_windows_godot_shards.py": "74af1d275665ef6148d7851d09b854a33a93c68c1c4034d1f52d8da9287eb62a",
+    "tools/ci/test_verify_windows_godot_shards.py": "0b09fcd328d4b9fe5fc960b428feb3a45c5d484f5547c49d9f832ea652d45be8",
+    "tools/ci/water_dynamics_context.py": "5982e0b862717b49474df5e4e06bdae0baa1ba6f04fd6328004dde1f35c27071",
+    "tools/ci/test_water_dynamics_context.py": "be9b1b87523ab38ff7e56bc434f9b89b5c4b13015d550057de817191c140c407",
+    "tools/ci/creative_gallery_context.py": "4ae6a7e985e22653d2e16e63f5e5ac6f1ce4468a7a0a89bba65d5b594606b534",
+    "tools/ci/test_creative_gallery_context.py": "94ab5dec101932dcb96bf304b3af5c59d04d617f9dbfc13b3ec887e357129be3",
+    "tools/water_dynamics/application_contract.py": "e158c3070e9daf5ca5ac2d9e5271136908ba2bca10b01ac3c9c3b6b65a582193",
+    "tools/water_dynamics/run_application.py": "ca1a4702debaaa39bca46b3dd60adced47f923c25348f05c9594c9091bf1b1e0"
+  },
+  "runs": [
+    {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "test_water_dynamics_context",
+        "test_creative_gallery_context",
+        "-v"
+      ],
+      "environment": {
+        "PYTHONPATH": "tools/ci"
+      },
+      "returncode": 0,
+      "tests_ran": 27,
+      "passed": 27,
+      "skipped": 0,
+      "skip_reason": null,
+      "seconds": 4.674,
+      "log": "broad-context-controls.log",
+      "log_sha256": "86b9535d5a69a89a1608a69030e04e4bb60b8ca5a7bcd9025161cc2866e69da5"
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "test_godot_regression_sharding",
+        "test_windows_godot_regressions",
+        "test_godot_job_plan",
+        "test_verify_windows_godot_shards",
+        "test_godot_attempt_custody",
+        "-v"
+      ],
+      "environment": {
+        "PYTHONPATH": "tools/ci"
+      },
+      "returncode": 0,
+      "tests_ran": 237,
+      "passed": 236,
+      "skipped": 1,
+      "skip_reason": "actual Windows process/thread observation",
+      "seconds": 19.303,
+      "log": "broad-runner-controls.log",
+      "log_sha256": "2084c93b57ac3b6a15d3847fa06996f0c22ab5b8886ff420b8a456d17aa02059"
+    }
+  ],
+  "retained_failed_control": {
+    "status": "failed",
+    "returncode": 1,
+    "log": "broad-runner-controls-windows-call-expectation-failed.log",
+    "log_sha256": "fb56ddd8be7623850d017ef7532c4d333d4985ff8324334aa34af05ed7dd0cf7",
+    "diagnostic": "FAIL: test_exact_checkout_derives_inventory_and_lfs_without_binary (test_verify_windows_godot_shards.SourceContractTests.test_exact_checkout_derives_inventory_and_lfs_without_binary)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/scratch/dcb732bf28af/feature-water/tools/ci/test_verify_windows_godot_shards.py\", line 669, in test_exact_checkout_derives_inventory_and_lfs_without_binary\n    self.runner.discover_cases.assert_called_once_with(self.root)\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py\", line 961, in assert_called_once_with\n    return self.assert_called_with(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py\", line 949, in assert_called_with\n    raise AssertionError(_error_message()) from cause\nAssertionError: expected call not found.\nExpected: mock(PosixPath('/tmp/tmp6xpk6gqg'))\n  Actual: mock(PosixPath('/tmp/tmp6xpk6gqg'), platform='windows')\n\n----------------------------------------------------------------------\nRan 237 tests in 20.336s\n\nFAILED (failures=1, skipped=1)\n",
+    "correction": "The Windows source verifier now explicitly requests the Windows target; the existing mock assertion now requires platform=\"windows\". No execution/receipt threshold was relaxed."
+  },
+  "superseded_controls": [
+    {
+      "log": "broad-context-controls-prior-gallery-watchdog.log",
+      "sha256": "05d467bc95b09fb9ecbb3f499ae457bcfa6bf12f3b204bc4b3bd4a2b09798f13",
+      "scope": "Earlier controls before original per-platform Creative Gallery watchdog correction; not final evidence"
+    },
+    {
+      "log": "broad-runner-controls-prior-gallery-watchdog.log",
+      "sha256": "333dbff56b1bf93276ca525627853966090d0766884dfca55129cbf488637060",
+      "scope": "Earlier controls before original per-platform Creative Gallery watchdog correction; not final evidence"
+    }
+  ],
+  "donor_fixtures": {
+    "godot/tests/test_water_dynamics_graphical.gd": {
+      "selected_source": "54f5c6262127045820db8b59e403685b62487d77",
+      "sha256": "6f2a4a7478535c963c6d2b496c4025c14a202355beffa0092f2226b982bba73a",
+      "byte_identical": true
+    },
+    "godot/tests/test_water_dynamics_profiles.gd": {
+      "selected_source": "54f5c6262127045820db8b59e403685b62487d77",
+      "sha256": "4d3f52bf7ef20d28eff49bae295d679f58fee050acbe73417f53de2af2086345",
+      "byte_identical": true
+    }
+  },
+  "historical_actual_gui_replay": {
+    "ledger": "water-broad-graphical-replay.json",
+    "sha256": "28e12591b47cefd2bcbf3d225ac8301b86e0905cbe247788e62569f160b4311e",
+    "source": "cf85f9e0a02474321cc60316ad3192adf31cf46f",
+    "scenes": 11,
+    "profiles": 121,
+    "captures": 121,
+    "status": "passed",
+    "new_application_execution": false
+  },
+  "policy_controls": [
+    {
+      "log": "broad-provider-policy.log",
+      "sha256": "4e64d073155dc5a1655bf13eb2060b8f9930ba169e749c6ec486ba2248b1618f",
+      "reported_errors": [],
+      "returncode": 0
+    },
+    {
+      "log": "broad-scheduling-policy.log",
+      "sha256": "906c08e21f406f77e8a4ce43a5702a3dd51099c6bb0fbed724f29d9ad7f836ea",
+      "reported_errors": [],
+      "returncode": 0
+    }
+  ],
+  "new_document_references": {
+    "path": "docs/audits/mainline-feature-mergedown-001/water-broad-graphical-routing.md",
+    "references": [
+      "water-broad-graphical-controls.json",
+      "water-broad-graphical-replay.json",
+      "water-review.md"
+    ],
+    "all_resolve": true
+  },
+  "accepted_documentation_check": {
+    "command": [
+      "python",
+      "tools/ci/check_docs.py"
+    ],
+    "returncode": 0,
+    "log_sha256": "a399b5de5a3a2efaa7e09365c2c2a568c413681d0345088ed8067f19cf612fcf"
+  }
+}

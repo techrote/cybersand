@@ -1,0 +1,5 @@
+MEGAFLORA_COLONY dry-reed cells=1 stored_energy=224 aerial_width=1 aerial_height=1 roots=0 stems=0 branches=0 foliage=0 water=0
+MEGAFLORA_COLONY wet-reed cells=688 stored_energy=22321 aerial_width=9 aerial_height=88 roots=356 stems=35 branches=44 foliage=70 water=255
+MEGAFLORA_COLONY dry-fern cells=1 stored_energy=224 aerial_width=1 aerial_height=1 roots=0 stems=0 branches=0 foliage=0 water=0
+MEGAFLORA_COLONY wet-fern cells=122 stored_energy=103 aerial_width=35 aerial_height=4 roots=3 stems=0 branches=34 foliage=84 water=64770
+MEGAFLORA_COLONIES PASS checks=19

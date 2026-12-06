@@ -1,0 +1,111 @@
+{
+  "schema": "cybersand-rapier-synthesis-delivery-negative/v1",
+  "source_commit": "e4a9b6e901f546a441ef5fa258e95a06e4571261",
+  "artifact": {
+    "id": 15442697072,
+    "bytes": 98583359,
+    "sha256": "f7bbabbe84b3750f3761dca0213367bfcb27aaac3c60a4a9c564fe467ca92f21",
+    "url": "https://github.com/techrote/cybersand/actions/runs/46553187333/artifacts/15442697072"
+  },
+  "package_zip_sha256": "e4e5f5b7c69a70ec8db2df458b38cbde5a5ca0b20040e70ffebe7d06eed42630",
+  "workflow_run": 46553187333,
+  "owner_windows_job": 142321560804,
+  "receipt_extraction": {
+    "workflow_source": "f3b3b4c3a9b2c8cddbf638fb06aa42f8da00e199",
+    "run": 46555325302,
+    "job": 142328804318,
+    "artifact_sha256_verified": true,
+    "zip_integrity_verified": true,
+    "scope": "Retained JSON and bounded log tail extracted read-only; no rerun or substitution of the original process"
+  },
+  "physics_qualification": "passed; owner, evaluator, reconstruction and workload comparisons",
+  "package_qualification": "failed because the ordinary default launch emitted WASAPI errors",
+  "default_owner_process": {
+    "command": [
+      "C:\\Windows\\system32\\cmd.exe",
+      "/d",
+      "/c",
+      "D:\\a\\_temp\\fresh physics ZIP with spaces\\Open Physics Workshop.cmd"
+    ],
+    "cwd": "D:\\a\\_temp\\unrelated physics working directory",
+    "diagnostics": [
+      "ERROR: Condition \"hr != ((HRESULT)0x00000000)\" is true. Returning: ERR_CANT_OPEN",
+      "ERROR: WASAPI: init_output_device error."
+    ],
+    "joined": true,
+    "log_sha256": "8e9ebeaea1acf0ea38840c41832b9a097a0489e0d2afee03276008f2cfdeaea1",
+    "mode": "actual no-argument owner CMD",
+    "ok": false,
+    "owner_physical_acceptance": false,
+    "pid": 2516,
+    "ready_report": {
+      "bodies": 32,
+      "display": "Windows",
+      "engine": "4.7-stable (official)",
+      "executable_path": "D:/a/_temp/fresh physics ZIP with spaces/Godot_v4.7-stable_win64.exe",
+      "ok": true,
+      "platform": "Windows",
+      "project_path": "D:/a/_temp/fresh physics ZIP with spaces/godot/",
+      "renderer": "gl_compatibility",
+      "scene": "res://rapier_synthesis.tscn",
+      "scene_path": "res://rapier_synthesis.tscn"
+    },
+    "returncode": 0,
+    "scope": "Hosted default-window launch/WM_CLOSE; owner Windows 11 GPU evaluation remains pending",
+    "seconds": 8.202999999999975,
+    "timed_out": false,
+    "timeout_seconds": 90,
+    "unsupported_renderer_reported": false,
+    "wm_close": [
+      {
+        "message": "WM_CLOSE",
+        "pid": 7204,
+        "window": 327830
+      }
+    ]
+  },
+  "graphical_smoke": {
+    "process": {
+      "command": [
+        "C:\\Windows\\system32\\cmd.exe",
+        "/d",
+        "/c",
+        "D:\\a\\_temp\\fresh physics ZIP with spaces\\Open Physics Workshop.cmd",
+        "-Smoke",
+        "-GraphicalSmoke"
+      ],
+      "cwd": "D:\\a\\_temp\\unrelated physics working directory",
+      "diagnostics": [],
+      "joined": true,
+      "label": "fresh-zip-graphical-launch",
+      "log_sha256": "b8517e23400bb8243939f5cd244694d85a7026a27009a742d5513be3fa224150",
+      "marker_present": true,
+      "pid": 1096,
+      "returncode": 0,
+      "seconds": 14.202999999999975,
+      "status": "pass",
+      "terminal_report": {
+        "engine": "4.7-stable (official)",
+        "executable_path": "D:/a/_temp/fresh physics ZIP with spaces/Godot_v4.7-stable_win64.exe",
+        "failures": [],
+        "ok": true,
+        "platform": "Windows",
+        "project_path": "D:/a/_temp/fresh physics ZIP with spaces/godot/",
+        "replacements": 1,
+        "scene_transition": "actual FeatureNavigation return_to_launcher",
+        "schema": "cybersand-rapier-synthesis-workshop/v1",
+        "stale_refusals": 1,
+        "steps": 240
+      },
+      "timeout_seconds": 120
+    },
+    "qualified": true,
+    "scope": "Hosted compatibility-renderer smoke; no owner GPU acceptance",
+    "unsupported_renderer_reported": false
+  },
+  "diagnosis": "Default launch omitted the Dummy audio setting already used by smoke paths. WASAPI initialization failed on this hosted runner and Godot fell back to Dummy. The intended extracted project reached READY, its own window received WM_CLOSE, and its process joined with exit 0. Strict diagnostics correctly refused qualification.",
+  "correction": "Use --audio-driver Dummy for the silent evaluator's ordinary default launch as well. Keep diagnostic failure, scene/path identity, window close, process join, all artifact refusal controls and exact trace requirements unchanged.",
+  "architecture_changed": false,
+  "owner_physical_acceptance": false,
+  "source_note": "This negative belongs to e4a9b6e9 and remains a failed delivery qualification even if a later source passes."
+}

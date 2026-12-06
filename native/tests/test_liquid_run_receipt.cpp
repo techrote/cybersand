@@ -10,6 +10,16 @@ using namespace cybersand::receipt;
 using namespace cybersand::setup;
 static_assert(!std::is_constructible_v<NativeFacts, NativeFactValues>, "setup data must not construct native facts");
 namespace {
+#include "liquid_run_receipt_megaflora002_vectors.inc"
+namespace megaflora_archive {
+#include "liquid_run_receipt_megaflora_vectors.inc"
+}
+namespace laboratory_archive {
+#include "liquid_run_receipt_renaissance002_vectors.inc"
+}
+namespace renaissance_archive {
+#include "liquid_run_receipt_renaissance_vectors.inc"
+}
 std::size_t assertions = 0;
 void expect(bool ok, const char* message) { ++assertions; if (!ok) throw std::runtime_error(message); }
 template<class Call> void refuses(Call call) {
@@ -20,13 +30,37 @@ template<class Value> auto boxed(Value&& value) { return std::make_unique<std::d
 SetupDescriptor descriptor() { SetupDescriptor d; d.seed = 7; d.domain = {0,0,8,8}; return d; }
 void save(const std::filesystem::path& directory, const char* name, const ReceiptEncoding& r,
           const NativeFacts& facts) {
-    static constexpr std::pair<std::string_view,std::string_view> expected[] = {
+    static constexpr std::pair<std::string_view,std::string_view> historical[] = {
 #include "liquid_run_receipt_vectors.inc"
     };
-    const auto found=std::find_if(std::begin(expected),std::end(expected),
+    const auto found=std::find_if(std::begin(kMegaflora002ReceiptVectors),std::end(kMegaflora002ReceiptVectors),
         [name](const auto& value){return value.first==name;});
-    expect(found!=std::end(expected),"unregistered independent receipt vector");
-    expect(Sha256::hex(r.receipt_hash())==found->second,"native receipt differs from independent frozen byte oracle");
+    const auto megaflora=std::find_if(std::begin(megaflora_archive::kMegafloraReceiptVectors),
+        std::end(megaflora_archive::kMegafloraReceiptVectors),
+        [name](const auto& value){return value.first==name;});
+    const auto laboratory=std::find_if(std::begin(laboratory_archive::kLaboratoryReceiptVectors),
+        std::end(laboratory_archive::kLaboratoryReceiptVectors),
+        [name](const auto& value){return value.first==name;});
+    const auto predecessor=std::find_if(std::begin(renaissance_archive::kRenaissanceReceiptVectors),
+        std::end(renaissance_archive::kRenaissanceReceiptVectors),
+        [name](const auto& value){return value.first==name;});
+    const auto prior=std::find_if(std::begin(historical),std::end(historical),
+        [name](const auto& value){return value.first==name;});
+    expect(found!=std::end(kMegaflora002ReceiptVectors) && prior!=std::end(historical) &&
+           megaflora!=std::end(megaflora_archive::kMegafloraReceiptVectors) &&
+           laboratory!=std::end(laboratory_archive::kLaboratoryReceiptVectors) &&
+           predecessor!=std::end(renaissance_archive::kRenaissanceReceiptVectors),
+           "unregistered current or historical independent receipt vector");
+    expect(Sha256::hex(r.receipt_hash())==found->second,
+           "native receipt differs from the independent current-source byte oracle");
+    expect(Sha256::hex(r.receipt_hash())!=prior->second,
+           "current source silently reattested a historical receipt identity");
+    expect(Sha256::hex(r.receipt_hash())!=predecessor->second,
+           "current source silently reattested the #813 receipt identity");
+    expect(Sha256::hex(r.receipt_hash())!=laboratory->second,
+           "current source silently reattested the #823 receipt identity");
+    expect(Sha256::hex(r.receipt_hash())!=megaflora->second,
+           "current source silently reattested the MEGAFLORA-001 receipt identity");
     if (directory.empty()) return;
     const auto path = directory / (std::string(name) + ".bin");
     std::ofstream out(path, std::ios::binary);
@@ -114,6 +148,73 @@ void prepared_world_transactions() {
     }
     expect(live->physical_state_hash()==retained_hash,"prepared candidate work changed retained live World");
 }
+void prepared_payload_full_scan_guards() {
+    normalization::FinalSetupInput input;
+    input.setup = descriptor();
+    input.cells = {{1,1,Material::Water,255,0,200}, {2,1,Material::Sand,17,23,444},
+                   {7,7,Material::Empty,0,0,-99}, {0,0,Material::Empty,0,0,200}};
+    auto normalized = boxed(normalization::PreparedSetup::prepare(input,
+        normalization::WaterQuantityRegime::Fractional, normalization::NormalizationOptIn::None));
+    expect(std::holds_alternative<normalization::PreparedSetup>(*normalized), "capture guard setup refused");
+    const auto& prepared = std::get<normalization::PreparedSetup>(*normalized);
+    expect(prepared.final_cells().size() == 3, "capture guard canonical count fixture is wrong");
+    auto config = std::make_unique<WorldConfig>();
+    const auto fresh = [&] {
+        auto result = boxed(PreparedWorldBuilder::prepare(*config, input,
+            normalization::NormalizationOptIn::None));
+        expect(std::holds_alternative<PreparedWorld>(*result), "capture guard World construction refused");
+        return std::get<PreparedWorld>(*result).take_world();
+    };
+    auto reference = fresh();
+    expect(capture_prepared_native_payload(*reference, prepared) == prepared.native_payload_hash() &&
+           capture_prepared_native_payload(*reference, prepared) == capture_native_payload(*reference, input.setup),
+           "single-pass payload differs from immutable bytes or independent two-pass capture");
+    const auto count_refuses = [&](auto mutate) {
+        auto world = fresh(); mutate(*world);
+        bool rejected = false;
+        try { (void)capture_prepared_native_payload(*world, prepared); }
+        catch (const std::logic_error& error) {
+            rejected = std::string_view(error.what()) ==
+                "prepared World canonical cell count differs from immutable setup";
+        }
+        expect(rejected, "single-pass payload accepted a missing or extra canonical cell");
+    };
+    count_refuses([](World& world) { world.set(6,6,Material::Wall); });
+    count_refuses([](World& world) { world.set(1,1,Material::Empty); });
+    count_refuses([](World& world) { world.set_temperature(0,0,201); });
+    count_refuses([](World& world) { world.set_temperature(7,7,200); });
+    const auto digest_rejects = [&](auto mutate) {
+        auto world = fresh(); mutate(*world);
+        const auto actual = capture_prepared_native_payload(*world, prepared);
+        expect(actual == capture_native_payload(*world, input.setup),
+               "single-pass changed payload differs from independent two-pass capture");
+        expect(actual != prepared.native_payload_hash(),
+               "prepared digest guard accepted changed actual cells with equal canonical count");
+    };
+    digest_rejects([](World& world) { (void)world.set_cell_state(2,1,Material::Sand,18,23); });
+    digest_rejects([](World& world) { world.set_temperature(2,1,445); });
+    digest_rejects([](World& world) { world.set(2,1,Material::Stone); });
+    digest_rejects([](World& world) {
+        world.set(1,1,Material::Empty); world.set(6,6,Material::Water);
+    });
+    reference->configure_transient_obstacles({0,0,8,8});
+    (void)reference->set_transient_obstacle(2,1,1);
+    expect(capture_prepared_native_payload(*reference, prepared) == prepared.native_payload_hash(),
+           "single-pass capture inspected visible mask state instead of stored authority");
+    input.cells.clear();
+    auto empty_setup = boxed(normalization::PreparedSetup::prepare(input,
+        normalization::WaterQuantityRegime::Fractional, normalization::NormalizationOptIn::None));
+    expect(std::holds_alternative<normalization::PreparedSetup>(*empty_setup), "empty capture setup refused");
+    const auto& empty = std::get<normalization::PreparedSetup>(*empty_setup);
+    auto empty_result = boxed(PreparedWorldBuilder::prepare(*config, input,
+        normalization::NormalizationOptIn::None));
+    expect(std::holds_alternative<PreparedWorld>(*empty_result), "empty capture World construction refused");
+    auto empty_world = std::get<PreparedWorld>(*empty_result).take_world();
+    expect(capture_prepared_native_payload(*empty_world, empty) == empty.native_payload_hash() &&
+           capture_prepared_native_payload(*empty_world, empty) == capture_native_payload(*empty_world, input.setup),
+           "single-pass empty payload differs");
+}
+
 }
 void test_liquid_run_receipt_native_identity() {
     assertions = 0;
@@ -122,6 +223,26 @@ void test_liquid_run_receipt_native_identity() {
     if (!output.empty()) std::filesystem::create_directories(output);
     const auto setup = descriptor(); auto empty_owner = std::make_unique<World>(); auto& empty = *empty_owner; const auto native_owner = boxed(capture_native_facts(empty, setup)); const auto& native = *native_owner;
     const auto request = LiquidSolverPolicy::default_request();
+    expect(request.size()==70 && request[19]==16,
+           "Megaflora receipt did not retain all sixteen liquid assignments");
+    expect(empty.config().transport_policy.horizontal.size()==81 && TransportPolicy::packed_size==39529,
+           "receipt successor changed the historical transport schema");
+    const auto historical_policy=LiquidSolverPolicy::decode(std::span<const std::int32_t>(kHistoricalReceiptDefaultRequest));
+    expect(!historical_policy.accepted() &&
+           historical_policy.refusal.code==LiquidPolicyRefusalCode::StaleCapabilityMatrix,
+           "historical source envelope was silently admitted as a current-source policy");
+    const auto predecessor_policy=LiquidSolverPolicy::decode(std::span<const std::int32_t>(kRenaissanceReceiptDefaultRequest));
+    expect(!predecessor_policy.accepted() &&
+           predecessor_policy.refusal.code==LiquidPolicyRefusalCode::StaleCapabilityMatrix,
+           "#813 source envelope was silently admitted as a current-source policy");
+    const auto laboratory_policy=LiquidSolverPolicy::decode(std::span<const std::int32_t>(kLaboratoryReceiptDefaultRequest));
+    expect(!laboratory_policy.accepted() &&
+           laboratory_policy.refusal.code==LiquidPolicyRefusalCode::StaleCapabilityMatrix,
+           "#823 source envelope was silently admitted as a current-source policy");
+    const auto megaflora_policy=LiquidSolverPolicy::decode(std::span<const std::int32_t>(kMegafloraReceiptDefaultRequest));
+    expect(!megaflora_policy.accepted() &&
+           megaflora_policy.refusal.code==LiquidPolicyRefusalCode::StaleCapabilityMatrix,
+           "MEGAFLORA-001 source envelope was silently admitted as a current-source policy");
     const auto apply = [&](const NativeFacts& n, RunIntent mode, const HostExecution& execution,
                            const ProvenanceClaims& claims) {
         return build_applied_run_receipt(n, setup, request, mode, PlaneActivity::Active, execution, claims, 1);
@@ -248,5 +369,6 @@ void test_liquid_run_receipt_native_identity() {
                       again.canonical_bytes().begin(),again.canonical_bytes().end()),
            "failed attempts changed the applied receipt");
     prepared_world_transactions();
+    prepared_payload_full_scan_guards();
     std::cout << assertions << " receipt assertions passed; host fields remain explicitly qualified\n";
 }

@@ -1,0 +1,21 @@
+{
+  "schema": "cybersand.cumulative-admission.original-policy-failure.v1",
+  "run": 47272344481,
+  "attempt": 1,
+  "job": 144837731290,
+  "original_log": "/workspace/scratch/b768da0f1685/c_windows_evidence/policy-original.log",
+  "original_log_sha256": "7101a91b044c3b14e887e52a96f7a89886d70c8ca6ce7f128e100d474de7a313",
+  "assertion": "test_every_workflow_is_inventoried_and_valid (__main__.SchedulingPolicyTests.test_every_workflow_is_inventoried_and_valid)",
+  "assertion_source": "tools/ci/test_ci_scheduling_policy.py",
+  "assertion_line": 59,
+  "original_errors": [
+    "cumulative-mechanical-001.yml/mature-biology-capacity-linux: matrix requires an explicit max-parallel",
+    "cumulative-mechanical-001.yml/mature-biology-capacity-windows: matrix requires an explicit max-parallel",
+    "cumulative-mechanical-full.yml/botanical-development-comparison: matrix requires an explicit max-parallel",
+    "material-performance-closure-004.yml/amd-renewal: matrix requires an explicit max-parallel",
+    "material-performance-closure-004.yml/extended-controls: matrix requires an explicit max-parallel"
+  ],
+  "original_process_exit": 1,
+  "dependent_upload_failure": "No files were found with the provided path: workspace/source/build/ci-workflow-inventory.json. No artifacts will be uploaded.",
+  "classification": "FAIL: missing explicit matrix scheduling declarations; inventory upload failed downstream because prior command stopped before inventory generation. Original requirements and populations retained."
+}

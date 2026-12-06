@@ -9,6 +9,11 @@ var window: Window
 var tabs: TabContainer
 var pages: Dictionary = {}
 var _workbench: Control
+var persistence_note: Label
+
+# Setup v2 stores the applied material policy, not this session's construction
+# controls. Keep the same boundary visible in the Lab and ordinary Save/Load.
+const AUTHORED_WATER_SCOPE := "Water scope: authored saves store the applied material law (including PF gas on/off), rule radius and starting normalization. Wave/tuning/spill, native workers, PF 2048/Fast PF gas/bulk/pour/inertia, Ballistic Water/Face release/IN signed/Fine cores and live spray are session-only; reapply after reopening. FreeMass files use this session's Wave selection."
 
 const GROUPS := [
 	["solvers","Solvers & scenes","Choose a Water law, a repeatable authored scene and the native pool size. A request is not active until native acknowledges Apply."],
@@ -96,10 +101,11 @@ func build(workbench: Control) -> void:
 	_button(actions,"Apply solver / tuning",func() -> void: workbench.water_spray._apply_wave())
 	_button(actions,"Restore native Wave values",func() -> void: workbench.water_spray._revert_wave())
 	_button(actions,"Close Water Lab",window.hide)
-	var note := Label.new()
-	note.text = "Apply may rebuild the native World. Comparison Load replaces the authored canvas; save it first. Wave reconfiguration resets face momentum."
-	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	root.add_child(note)
+	persistence_note = Label.new()
+	persistence_note.name = "PersistenceScope"
+	persistence_note.text = "Apply may rebuild the native World. Comparison Load replaces the authored canvas; save it first. Wave reconfiguration resets face momentum.\n" + AUTHORED_WATER_SCOPE
+	persistence_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	root.add_child(persistence_note)
 
 func _button(parent: Control, label: String, action: Callable) -> Button:
 	var control := Button.new()

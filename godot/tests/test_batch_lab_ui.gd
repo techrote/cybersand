@@ -8,6 +8,7 @@ var captures: Array[Dictionary] = []
 var timings := {}
 var directory := ""
 var panel: Window
+var rendering_during_native_work := false
 
 
 func _initialize() -> void:
@@ -26,6 +27,7 @@ func settle(seconds := 180.0, wait_render := true) -> bool:
 	var deadline := Time.get_ticks_msec() + int(seconds * 1000.0)
 	while Time.get_ticks_msec() < deadline:
 		var working: bool = panel._active()
+		if panel._rendering and panel.controller.is_running(): rendering_during_native_work = true
 		if not working and (not wait_render or (not panel._rendering and panel._render_queue.is_empty())):
 			await process_frame
 			panel.refresh()
@@ -68,6 +70,7 @@ func run() -> void:
 	var start := Time.get_ticks_msec()
 	panel.start_grid()
 	check(await settle(), "2x2 execution and shader captures settle")
+	check(not rendering_during_native_work, "material preview waits until native capture and commit owners retire")
 	timings.grid_2x2_ms = Time.get_ticks_msec() - start
 	for index: int in 4:
 		var tile: Dictionary = panel.controller.tiles[index]
@@ -80,6 +83,7 @@ func run() -> void:
 	start = Time.get_ticks_msec()
 	panel.start_grid()
 	check(await settle(300.0), "all sixteen independent native attempts and shader captures settle")
+	check(not rendering_during_native_work, "larger grid preserves native deadlines while material previews wait")
 	timings.grid_4x4_ms = Time.get_ticks_msec() - start
 	var attempt_ids := {}
 	for index: int in 16:

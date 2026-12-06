@@ -2,6 +2,8 @@ extends Control
 
 const MaterialPublisher = preload("res://scripts/blit_material_publisher.gd")
 const FullImageRingPublisher = preload("res://scripts/full_image_ring_publisher.gd")
+const PalettePresentationCache = preload("res://scripts/palette_presentation_cache.gd")
+const PresentationParticleBounds = preload("res://scripts/presentation_particle_bounds.gd")
 const MaterialPublicationDeadline = preload("res://scripts/material_publication_deadline.gd")
 const MaterialPublicationSteps = preload("res://scripts/material_publication_steps.gd")
 const PixelCamera = preload("res://scripts/pixel_camera_transform.gd")
@@ -25,6 +27,7 @@ const PlayerCourse = preload("res://scripts/player_playground_course.gd")
 const PlayableCourseLap = preload("res://scripts/playable_course_lap.gd")
 const PlayableCourseOverlay = preload("res://scripts/playable_course_overlay.gd")
 const SnapshotPublicationCounter = preload("res://scripts/snapshot_publication_counter.gd")
+const CaptureFileTransaction = preload("res://scripts/workbench_file_transaction.gd")
 const FACE_TUNING := ["workbench_face_budget","workbench_face_speed","workbench_face_period","workbench_face_min_height"]
 const WAVE_TUNING := [
 	"workbench_wave_substeps","workbench_wave_active_rows","workbench_wave_gain",
@@ -49,6 +52,7 @@ const PLAYABLE_RECOVERY_META: StringName = &"cybersand_playable_recovery"
 var playable_session_panel: PopupPanel
 var playable_session_options: Dictionary = DEFAULT_PLAYABLE_OPTIONS.duplicate()
 var _playable_recovery_queued: bool = false
+var _playable_recovery_epoch: int = 0
 var _playable_recovery_cancelled: bool = false
 var _playable_recovery_error: String = ""
 const PreparedPhysical = preload("res://scripts/prepared_physical_session.gd")
@@ -67,7 +71,12 @@ var physical_trial_arm: String = ""
 var physical_trial_input = PhysicalTrial.new()
 var physical_rig_id: StringName = &""
 var physical_actor_session: CyberPhysicalActorSession
+const PHYSICS_RETIREMENT_META: StringName = &"_cybersand_physics_retirement_custody_v1"
+var _physics_retirements: Array[RefCounted] = []
 var physical_actor_overlay: CyberPhysicalActorOverlay
+var production_physics_turn: Dictionary = {}
+var _production_physics_owner: int = 0
+var _production_physics_fault: String = ""
 # The evaluator can finish scheduled fixed steps as native samples become ready.
 # No worker touches a RID. At most four recent callbacks are retained and the
 # ordinary transaction still consumes exactly one new native result per step.
@@ -91,6 +100,7 @@ var _workbench_same_frame = WorkbenchSameFrameContinuation.new()
 var _workbench_same_frame_requested: bool = OS.get_environment("CYBERSAND_DIAG_SAME_FRAME_CONTINUATION") == "1"
 var _workbench_same_frame_enabled: bool = _workbench_same_frame_requested and not _workbench_native_rendezvous_enabled
 var shared_workbench: Control
+var workbench_mechanics: Node
 # Opt-in physical presentation trace. Empty and inactive in normal operation.
 var workbench_pose_trace = WorkbenchPoseTrace.new()
 var _owner_gameplay: OwnerGameplay
@@ -376,6 +386,9 @@ const MATERIAL_GROUP_FIRST_IDS: Array[int] = [
 @onready var status_label: Label = $Layout/Status
 @onready var course_timing_label: Label = $Layout/CourseTiming
 @onready var world_shader: ShaderMaterial = world_view.material as ShaderMaterial
+var _palette_presentation_cache = PalettePresentationCache.new()
+var _palette_cache_requested := not OS.has_feature("web") \
+	and OS.get_environment("CYBERSAND_PALETTE_CACHE") != "0"
 @onready var test_rigid_body_1: RigidBody2D = $RigidBodies/TestBody1
 @onready var test_rigid_body_2: RigidBody2D = $RigidBodies/TestBody2
 @onready var test_rigid_body_3: RigidBody2D = $RigidBodies/TestBody3
@@ -407,6 +420,7 @@ var pending_water_apply: Dictionary = {}
 var pending_water_exit: Dictionary = {}
 var _water_exit_request_serial: int = 0
 var water_policy_available: bool = true
+var water_policy_save_status: String = ""
 
 var brush_shape: String = "circle"
 var brush_size_px: int = 9
@@ -522,11 +536,11 @@ func _apply_prepared_liquid_default(policy: PackedInt32Array, normalize_water: b
 			positions.append(test_rigid_body_spawn(index,false));rotations.append(test_rigid_body_rotation(index))
 		var templates: Array[RigidBody2D] = [test_rigid_body_1,test_rigid_body_2,test_rigid_body_3]
 		if not staged.prepare_reference(self,templates,TEST_RIGID_BODY_SIZE,positions,rotations):
-			microscenario_error = staged.last_error;staged.close();return false
+			microscenario_error = staged.last_error;_retire_prepared_candidate(staged);return false
 	if staged == null:
 		return false
 	if not staged.pose_unchanged():
-		microscenario_error = staged.last_error;staged.close()
+		microscenario_error = staged.last_error;_retire_prepared_candidate(staged)
 		return false
 	var origin: Vector2 = clamped_camera_origin(CHARACTER_SPAWN+CyberSampledCharacter.BODY_SIZE*0.5-Vector2(current_view_size)*0.5)
 	var owner: Dictionary = {"view_origin":Vector2i(origin.floor()),"view_size":current_view_size,
@@ -592,7 +606,7 @@ func _prepare_trial_candidate(arm: String, spawn: Vector2, retain_motion: bool) 
 			PhysicalTrial.body_size(arm),Vector2.ZERO,0,template.mass,0)
 	var staged: RefCounted = _prepared_trial_factory.call() if _prepared_trial_factory.is_valid() else PreparedTrialBody.new()
 	if not staged.prepare_trial(self,template,arm,_physical_epoch+1,states):
-		microscenario_error=staged.last_error;staged.close();return null
+		microscenario_error=staged.last_error;_retire_prepared_candidate(staged);return null
 	return staged
 
 func _trial_source_binding() -> Dictionary:
@@ -673,7 +687,7 @@ func _apply_prepared_liquid_water(policy: PackedInt32Array, normalize_water: boo
 		var templates: Array[RigidBody2D] = [test_rigid_body_1,test_rigid_body_2,test_rigid_body_3]
 		if not staged.prepare_reference(self,templates,TEST_RIGID_BODY_SIZE):
 			microscenario_error = staged.last_error
-			staged.close()
+			_retire_prepared_candidate(staged)
 			return false
 		_pending_physical_candidate = staged
 		_prepared_physical_identity = {};_prepared_physical_ready_sent = false
@@ -773,14 +787,52 @@ func _queue_failed_playable_restart() -> void:
 			"render_snapshot_hz_index":render_snapshot_hz_index, "render_snapshot_hz":render_snapshot_hz,
 			"player_environment_profile":active_player_environment_profile.duplicate(true)}}
 	_playable_recovery_queued = true
+	_playable_recovery_epoch += 1
 	_playable_recovery_error = ""
 	paused = true
 	cancel_playable_course_input()
-	_reload_failed_playable_scene.call_deferred(request)
+	_reload_failed_playable_scene.call_deferred(request,_playable_recovery_epoch)
 
 
-func workbench_restart(candidate: Dictionary) -> bool:
-	if shared_workbench == null or not simulation_worker.has_failed(): return false
+func workbench_mechanical_active() -> bool:
+	return workbench_mechanics != null and workbench_mechanics.owns_world()
+
+
+func workbench_mechanical_replacement_required() -> bool:
+	return workbench_mechanics != null and bool(simulation_worker.workbench_mechanical_status().get("replacement_required",false))
+
+
+func workbench_navigation_refused() -> void:
+	# A refused scene request leaves Main alive. Old deferred recovery remains
+	# fenced by its request epoch, but a new explicit Restore must be usable.
+	if not is_inside_tree() or get_tree().current_scene != self or _playable_recovery_queued: return
+	_playable_recovery_cancelled = false
+	if workbench_mechanical_replacement_required(): paused = true
+
+
+func retire_workbench_mechanics_before_exit() -> bool:
+	if not workbench_mechanical_active(): return true
+	var result: Dictionary = workbench_mechanics.shutdown()
+	if result.get("closed",false): return true
+	microscenario_error = "Mechanical retirement is not complete. The World is retained; retry Restore start or the confirmed exit after the current segment."
+	if shared_workbench != null: shared_workbench.refuse(microscenario_error)
+	return false
+
+
+func open_workbench_mechanics() -> void:
+	if shared_workbench == null: return
+	if workbench_mechanics == null:
+		workbench_mechanics = load("res://scripts/workbench_mechanical_controller.gd").new()
+		workbench_mechanics.name = "CumulativeWorkbenchMechanics"
+		add_child(workbench_mechanics)
+		workbench_mechanics.bind(self,shared_workbench)
+	workbench_mechanics.open_panel()
+
+
+func workbench_restart(candidate: Dictionary, generated_packet: Dictionary = {},
+		material_baseline: Dictionary = {}) -> bool:
+	if shared_workbench == null or (not simulation_worker.has_failed() and not workbench_mechanical_active() \
+		and not workbench_mechanical_replacement_required()): return false
 	if _playable_recovery_queued or _playable_recovery_cancelled or not is_inside_tree() or get_tree().current_scene != self:
 		microscenario_error = "A scene change is already pending."
 		return false
@@ -801,6 +853,7 @@ func workbench_restart(candidate: Dictionary) -> bool:
 	# replacement. Carry only the checked authored setup across teardown and
 	# let fresh Main create its own worker before constructing this setup.
 	_playable_recovery_queued = true
+	_playable_recovery_epoch += 1
 	_playable_recovery_error = ""
 	paused = true
 	cancel_playable_course_input()
@@ -816,23 +869,29 @@ func workbench_restart(candidate: Dictionary) -> bool:
 	for key: String in construction_keys:
 		if microscenario_liquid_setup.has(key): accepted_water[key] = microscenario_liquid_setup[key]
 	_reload_failed_playable_scene.call_deferred({"workbench":candidate.duplicate(true),
-		"workbench_water_options":accepted_water})
+		"workbench_water_options":accepted_water,
+		"workbench_sources":{"generated_packet":generated_packet.duplicate(true),
+			"material_baseline":material_baseline.duplicate(true)}},_playable_recovery_epoch)
 	return true
 
 func cancel_playable_session_recovery() -> void:
 	# Navigation owns the user's latest intent. Fence a still-deferred restart
 	# and discard an envelope whose pending replacement has not entered yet.
+	_playable_recovery_epoch += 1
 	_playable_recovery_cancelled = true
 	_playable_recovery_queued = false
 	if is_inside_tree() and get_tree().has_meta(PLAYABLE_RECOVERY_META):
 		get_tree().remove_meta(PLAYABLE_RECOVERY_META)
 
 
-func _reload_failed_playable_scene(request: Dictionary) -> void:
+func _reload_failed_playable_scene(request: Dictionary, request_epoch: int) -> void:
 	# F2/another scene transition can win before this deferred request. Never
 	# leave a recovery envelope for an unrelated future launch in that case.
-	if _playable_recovery_cancelled or not _playable_recovery_queued \
+	if request_epoch != _playable_recovery_epoch or _playable_recovery_cancelled or not _playable_recovery_queued \
 		or not is_inside_tree() or get_tree().current_scene != self: return
+	if not retire_workbench_mechanics_before_exit():
+		_playable_recovery_queued = false
+		return
 	var tree: SceneTree = get_tree()
 	tree.set_meta(PLAYABLE_RECOVERY_META, request.duplicate(true))
 	var error: Error = tree.reload_current_scene()
@@ -1213,7 +1272,10 @@ func _apply_microscenario_definition(definition: Dictionary, mode: String, actor
 			if _owner_gameplay != null and staged is PreparedPhysical:
 				staged.diagnostic_observer = _owner_gameplay.spawn_phase.bind(_microscenario_request_serial+1,self)
 			if not staged.prepare(self,definitions,_physical_epoch+1):
-				microscenario_error = staged.last_error;staged.close();return false
+				microscenario_error = staged.last_error
+				staged.close()
+				_retain_physics_custody(staged.retirement_custody())
+				return false
 		# Signal connection and all rig/equipment/space construction precede the
 		# native preparation. The exact same graph survives successful adoption.
 		if staged.owner_kind()=="articulated": staged.session.input_cancelled.connect(_on_physical_actor_input_cancelled)
@@ -1324,7 +1386,7 @@ func _microscenario_installed(definition: Dictionary) -> void:
 			world_extent = extent
 			image = Image.create_empty(extent.x,extent.y,false,render_image_format)
 			create_render_textures()
-			world_view.texture = texture
+			world_view.texture = null if _initial_workbench_presentation_pending else texture
 			configure_material_textures(world_shader)
 		shared_workbench.installed(pending_microscenario_apply.workbench)
 		if pending_microscenario_apply.has("persistent_authoring"):
@@ -1490,10 +1552,20 @@ func water_lab_reset() -> void:
 func water_lab_save_profile() -> bool:
 	if (not water_policy_available or not water_policy_resolved.get("ok",false)
 		or not water_blind_set.is_empty()
-		or not water_active_blind_label.is_empty()): return false
-	var file: FileAccess=FileAccess.open(WATER_POLICY_PATH,FileAccess.WRITE)
-	if file==null: return false
-	file.store_string(str(water_policy_resolved.canonical_json)+"\n")
+		or not water_active_blind_label.is_empty()):
+		water_policy_save_status="Water policy save refused: no validated unblinded policy is available."
+		return false
+	var encoded: String=str(water_policy_resolved.get("canonical_json",""))+"\n"
+	var checked: Dictionary=CyberWaterExperimentProfiles.parse_profile(encoded)
+	if not checked.get("ok",false):
+		water_policy_save_status="Water policy save refused: "+str(checked.get("error","invalid policy"))
+		return false
+	var saved := CaptureFileTransaction.write_text(WATER_POLICY_PATH,encoded,
+		CyberWaterExperimentProfiles.MAX_PROFILE_BYTES)
+	if not saved.ok:
+		water_policy_save_status="Water policy save: "+str(saved.error)
+		return false
+	water_policy_save_status="Water policy saved to "+WATER_POLICY_PATH
 	return true
 
 func _water_blind_application_allowed(result: Dictionary, blind_label: String) -> bool:
@@ -1750,7 +1822,8 @@ func water_runtime_identity() -> Dictionary:
 	var path: String=(
 		"res://addons/cybersand_native/runtime-provenance.web.json"
 		if OS.has_feature("web")
-		else "res://addons/cybersand_native/runtime-provenance.json")
+		else ("res://addons/cybersand_native/runtime-provenance.linux.json"
+			if OS.get_name() == "Linux" else "res://addons/cybersand_native/runtime-provenance.json"))
 	var result: Dictionary={"platform":OS.get_name(),
 		"godot":Engine.get_version_info().get("string","unknown"),"manifest":path}
 	if not FileAccess.file_exists(path):
@@ -1940,10 +2013,17 @@ var _material_publication_last: Dictionary = {}
 var _material_pending_rectangles := PackedInt32Array()
 var _material_image_patch_usec: int = 0
 var _check_ambient_sources := OS.get_environment("CYBERSAND_WORKBENCH_EMPTY_EFFECTS") == "1"
+var _presentation_particle_bounds := PresentationParticleBounds.new()
 var _ambient_sources_absent := false
 var _ambient_source_bounds := Rect2i()
 var _ambient_bounds_valid := false
 var _vapour_history_possible := false
+# Opt-in, read-only per-callback accounting. No scheduler or render waits.
+var _foundation_timing := OS.get_environment("CYBERSAND_FOUNDATION_TIMING") == "1"
+var _foundation_process_usec: int = 0
+var _foundation_material_usec: int = 0
+var _foundation_shader_usec: int = 0
+var _foundation_hold_counts: Dictionary = {}
 
 var material_appearance_lut: ImageTexture
 var material_appearance_program: ImageTexture
@@ -2165,6 +2245,16 @@ func apply_player_environment_profile(candidate: Dictionary) -> void:
 
 
 func _ready() -> void:
+	# The generic laboratory image is not the requested Workbench world. Keep
+	# its TextureRect in layout, but do not submit that placeholder material to
+	# the driver before the requested native world has actually been installed.
+	_initial_workbench_presentation_pending = DisplayServer.get_name() != "headless" \
+		and get_tree().get_meta("cybersand_feature", "") == "shared_workbench" \
+		and not _workbench_submission_requested
+	_launcher_ready_progress("main_ready_begin",true)
+	if not _launcher_ready_receipt.is_empty():
+		RenderingServer.frame_pre_draw.connect(func() -> void: _launcher_ready_progress("first_render_submission",true),CONNECT_ONE_SHOT)
+		RenderingServer.frame_post_draw.connect(func() -> void: _launcher_ready_progress("first_render_return",true),CONNECT_ONE_SHOT)
 	if _flight_pacing:
 		simulation_worker.workbench_sample_completed.connect(_service_held_flight_callback, CONNECT_DEFERRED)
 		RenderingServer.frame_post_draw.connect(_service_held_flight_callback)
@@ -2189,7 +2279,11 @@ func _ready() -> void:
 			_workbench_submission_refusal = "engine_atomic_admission_unavailable"
 	_material_deadline.configure(_material_deadline_hz)
 	_configure_material_steps()
+	# Each Main owns its presentation bindings and optional render target.
+	world_shader = world_shader.duplicate() as ShaderMaterial
+	world_view.material = world_shader
 	world_shader.shader = CyberPaletteShader.for_current_renderer(world_shader.shader)
+	world_shader.set_shader_parameter("palette_cache_enabled", false)
 	# Consume before any early return, so a later unrelated scene cannot inherit
 	# an abandoned recovery. SceneTree retires old Main/_exit_tree before this
 	# fresh scene's _ready starts its worker. The envelope contains copied values.
@@ -2268,6 +2362,11 @@ func _ready() -> void:
 	var body_sizes: PackedVector2Array = PackedVector2Array()
 	body_sizes.resize(rigid_bodies.size())
 	body_sizes.fill(TEST_RIGID_BODY_SIZE)
+	# The scene has just constructed these reference bodies. Publish their
+	# authored sleep choice before adapter acquisition; the backend's initial
+	# active-list cache is not yet a completed observation of that choice.
+	for body: RigidBody2D in rigid_bodies:
+		PhysicsServer2D.body_set_state(body.get_rid(), PhysicsServer2D.BODY_STATE_SLEEPING, body.sleeping)
 	rapier_start_error = rapier_bridge.initialize(
 		get_viewport().world_2d.space,
 		rigid_bodies,
@@ -2276,6 +2375,7 @@ func _ready() -> void:
 	if rapier_start_error != OK:
 		for body: RigidBody2D in rigid_bodies:
 			body.freeze = true
+	_launcher_ready_progress("reference_owner_initialized",true)
 	camera_origin = clamped_camera_origin(character_centre() - Vector2(current_view_size) * 0.5)
 	# Pacing is fixed before the worker starts; the worker refuses later changes.
 	lockstep_coupling_enabled = (lockstep_coupling_requested()
@@ -2285,6 +2385,7 @@ func _ready() -> void:
 	_publish_physical_body_state()
 	simulation_worker.set_render_snapshot_hz(render_snapshot_hz)
 	worker_start_error = simulation_worker.start_worker(CHARACTER_SPAWN)
+	_launcher_ready_progress("native_worker_started",true)
 	if worker_start_error != OK:
 		for body: RigidBody2D in rigid_bodies:
 			body.freeze = true
@@ -2320,9 +2421,10 @@ func _ready() -> void:
 			latest_snapshot.render_channels
 		)
 	create_render_textures()
+	_launcher_ready_progress("render_textures_created",true)
 	material_appearance_lut = CyberMaterialAppearanceLut.create_texture()
 	material_appearance_program = CyberMaterialAppearanceLut.create_program_texture()
-	world_view.texture = texture
+	world_view.texture = null if _initial_workbench_presentation_pending else texture
 	configure_material_textures(world_shader)
 	world_shader.set_shader_parameter("material_lut", material_appearance_lut)
 	world_shader.set_shader_parameter("material_program_lut", material_appearance_program)
@@ -2334,6 +2436,10 @@ func _ready() -> void:
 		)
 	)
 	setup_glow_pipeline()
+	# Godot renders sibling SubViewports in activation order. The palette
+	# samples the vapour target selected for this draw, so its cache must be
+	# created after both history targets, before the final root canvas.
+	_palette_presentation_cache.initialize(self)
 	snapshot_blend_start_usec = Time.get_ticks_usec()
 	if latest_snapshot != null and initial_render_uploaded:
 		last_uploaded_render_snapshot_serial = latest_snapshot.render_snapshot_serial
@@ -2346,13 +2452,25 @@ func _ready() -> void:
 		reject_render_snapshot(latest_snapshot)
 	update_shader_parameters()
 	update_status()
+	_launcher_ready_progress("presentation_initialized",true)
 	if recovery.has("selection"):
 		_restore_failed_playable_selection.call_deferred(recovery)
 		return
 	var feature: String = str(get_tree().get_meta("cybersand_feature", ""))
 	if feature == "shared_workbench":
 		shared_workbench = load("res://scripts/shared_workbench.gd").new()
-		shared_workbench.setup(self,recovery.get("workbench",{}))
+		shared_workbench.setup(self,recovery.get("workbench",{}),recovery.get("workbench_sources",{}))
+		if _initial_workbench_presentation_pending:
+			_initial_workbench_label = Label.new()
+			_initial_workbench_label.name = "OpeningWorkbench"
+			_initial_workbench_label.text = "Opening Workbench…"
+			_initial_workbench_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			_initial_workbench_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			_initial_workbench_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			world_view.add_child(_initial_workbench_label)
+			_initial_workbench_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+			_palette_presentation_cache.disable("awaiting_requested_workbench")
+		_launcher_ready_progress("workbench_requested",true)
 		# These legacy launchers are normally hidden behind the Workbench. If a
 		# caller reveals either, refresh its text and enabled state immediately.
 		actor_prototype_button.visibility_changed.connect(refresh_actor_prototypes)
@@ -2382,6 +2500,17 @@ func _notification(what: int) -> void:
 
 
 func _exit_tree() -> void:
+	_palette_presentation_cache.disable("owner_exit")
+	var mechanical_retirement_pending: bool = false
+	if workbench_mechanics != null:
+		# SceneTree.root is removing Main here. The component owns a sibling
+		# viewport, whose deletion must wait until that parent operation ends.
+		var retirement: Dictionary = workbench_mechanics.shutdown(true)
+		if not retirement.get("closed",false):
+			var custody: RefCounted = workbench_mechanics.retirement_custody()
+			if custody != null:
+				_retain_physics_custody(custody)
+				mechanical_retirement_pending = true
 	if _owner_gameplay != null:
 		RenderingServer.frame_post_draw.disconnect(_owner_gameplay.draw)
 		_owner_gameplay.close()
@@ -2399,15 +2528,37 @@ func _exit_tree() -> void:
 	_close_pending_physical_candidate()
 	_close_prepared_reference_bodies()
 	_close_physical_actors()
-	simulation_worker.stop_worker()
+	if not mechanical_retirement_pending: simulation_worker.stop_worker()
 	rapier_bridge.shutdown()
+	_retry_physics_retirements()
+	if not _physics_retirements.is_empty():
+		# Preserve exact resource/World custody across replacement of Main itself.
+		# Persistent refusal remains a failed shutdown with nonzero final rows.
+		get_tree().set_meta(PHYSICS_RETIREMENT_META,_physics_retirements.duplicate())
+		var manually_pending: bool = false
+		for custody: RefCounted in _physics_retirements:
+			var row: Dictionary = custody.rows()
+			var expected_deferred: bool = row.get("automatic_retirement_retry",false) and row.get("receipt",{}).get("deferred",false)
+			manually_pending = manually_pending or not expected_deferred
+		if manually_pending:
+			push_error("Physical resource retirement remains pending: " + JSON.stringify(physics_retirement_rows()))
 
 
 var _publication_detail_trace: bool = OS.get_environment("CYBERSAND_DIAG_COMMON_OBSERVER") != "1"
+var _initial_workbench_presentation_pending := false
+var _initial_workbench_draw_pending := false
+var _initial_workbench_world_drawn := false
+var _initial_workbench_draw_generation: int = -1
+var _initial_workbench_label: Label
 var _launcher_ready_receipt: String = OS.get_environment("CYBERSAND_LAUNCH_READY_RECEIPT")
 var _launcher_ready_frames: int = 0
+var _launcher_ready_progress_count: int = 0
+var _launcher_ready_progress_next_msec: int = 0
 
 func _process(delta: float) -> void:
+	var foundation_start: int = Time.get_ticks_usec() if _foundation_timing else 0
+	_retry_physics_retirements()
+	if workbench_mechanics != null: workbench_mechanics.process_owner()
 	var callback_started_usec: int = Time.get_ticks_usec() if workbench_pose_trace.active and _publication_detail_trace else 0
 	var causal_started_usec: int = Time.get_ticks_usec() if _pubpres_trace_enabled else 0
 	if _pubpres_trace_enabled:
@@ -2430,12 +2581,14 @@ func _process(delta: float) -> void:
 			_pubpres_terrain_budget(32, 1000, "process", null)
 		else:
 			rapier_bridge.process_hard_surface_collider_budget(32, 1000)
+	var foundation_material_start: int = Time.get_ticks_usec() if _foundation_timing else 0
 	var material_started_usec: int = Time.get_ticks_usec() if _pubpres_trace_enabled else 0
 	consume_worker_snapshot()
 	# A paused World may publish no newer mailbox. An already offered material
 	# packet still drains at its fixed deadline on every ordinary process turn.
 	_drain_material_deadline()
 	_drain_material_steps()
+	if _foundation_timing: _foundation_material_usec = Time.get_ticks_usec() - foundation_material_start
 	if _pubpres_trace_enabled:
 		_pubpres_packet_observed("material_consumption", material_started_usec, latest_snapshot,
 			{"uploaded_serial":last_uploaded_render_snapshot_serial, "ack_serial":_engine_lab_last_ack_serial})
@@ -2450,7 +2603,7 @@ func _process(delta: float) -> void:
 	sync_player_presentation_position()
 	_update_playable_course_progress()
 	refresh_player_representation_button()
-	if shared_workbench == null or physical_actor_session == null:
+	if not workbench_mechanical_active() and (shared_workbench == null or physical_actor_session == null):
 		hard_surface_rebuild_cooldown = maxf(0.0, hard_surface_rebuild_cooldown - delta)
 		if hard_surface_rebuild_cooldown <= 0.0:
 			sync_hard_surface_colliders()
@@ -2489,7 +2642,10 @@ func _process(delta: float) -> void:
 			_present_physical_actor_overlay({})
 	if _flight_pacing: _service_held_flight_callback()
 	update_worker_frame_state()
+	_advance_initial_workbench_presentation()
+	var foundation_shader_start: int = Time.get_ticks_usec() if _foundation_timing else 0
 	if not workbench_presentation_submission_enabled(): update_shader_parameters()
+	if _foundation_timing: _foundation_shader_usec = Time.get_ticks_usec() - foundation_shader_start
 	_workbench_mapping_locked = false
 
 	status_accumulator += delta
@@ -2506,11 +2662,103 @@ func _process(delta: float) -> void:
 	if not _launcher_ready_receipt.is_empty(): _write_launcher_ready_receipt()
 	if _pubpres_trace_enabled:
 		_pubpres_packet_observed("main_process_exit", causal_started_usec, null, {})
+	if _foundation_timing: _foundation_process_usec = Time.get_ticks_usec() - foundation_start
+
+
+func _initial_workbench_world_installed() -> bool:
+	if shared_workbench == null or shared_workbench.applied.is_empty() \
+		or not pending_microscenario_apply.is_empty() or _pending_physical_candidate != null \
+		or worker_start_error != OK or rapier_start_error != OK \
+		or latest_snapshot == null or latest_snapshot.simulation_failed \
+		or not _workbench_frame_error.is_empty() \
+		or last_uploaded_revision < 0 or last_uploaded_world_generation < 0 \
+		or last_uploaded_world_generation != latest_snapshot.render_world_generation \
+		or rapier_bridge.pending_hard_surface_chunks() != 0:
+		return false
+	var physics_required: bool = shared_workbench.applied.get("actors", []).size() > 0
+	return physics_required == (physical_actor_session != null) and (not physics_required \
+		or (rapier_bridge.is_initialized() and _actor_reset_receipt == 0 and _physical_terrain_ready))
+
+
+func _advance_initial_workbench_presentation() -> void:
+	if not _initial_workbench_presentation_pending: return
+	if not _initial_workbench_world_installed():
+		if is_instance_valid(_initial_workbench_label) and (simulation_worker.has_failed() \
+			or not microscenario_error.is_empty() or not _workbench_frame_error.is_empty() \
+			or worker_start_error != OK or rapier_start_error != OK):
+			_initial_workbench_label.text = "Workbench could not be opened. See the message above."
+		return
+	_initial_workbench_presentation_pending = false
+	_initial_workbench_draw_pending = true
+	world_view.texture = texture
+	set_glow_enabled(glow_enabled)
+	if is_instance_valid(_initial_workbench_label): _initial_workbench_label.queue_free()
+	# These hooks observe the real first requested-world draw. An earlier UI
+	# draw cannot satisfy installed-launcher readiness or shorten its deadline.
+	RenderingServer.frame_pre_draw.connect(_initial_workbench_frame_submitted)
+	RenderingServer.frame_post_draw.connect(_initial_workbench_frame_returned)
+
+
+func _initial_workbench_frame_submitted() -> void:
+	_initial_workbench_draw_generation = -1
+	if _initial_workbench_draw_pending and _initial_workbench_world_installed() \
+		and world_view.texture == texture and world_view.is_visible_in_tree() \
+		and world_view.size.x > 0.0 and world_view.size.y > 0.0:
+		_initial_workbench_draw_generation = last_uploaded_world_generation
+		_launcher_ready_progress("first_requested_world_submission", true)
+
+
+func _initial_workbench_frame_returned() -> void:
+	if not _initial_workbench_draw_pending or not _initial_workbench_world_installed() \
+		or _initial_workbench_draw_generation != last_uploaded_world_generation \
+		or world_view.texture != texture or not world_view.is_visible_in_tree():
+		return
+	_initial_workbench_world_drawn = true
+	_initial_workbench_draw_pending = false
+	_launcher_ready_progress("first_requested_world_return", true)
+	RenderingServer.frame_pre_draw.disconnect(_initial_workbench_frame_submitted)
+	RenderingServer.frame_post_draw.disconnect(_initial_workbench_frame_returned)
 
 
 # Opt-in installed-launcher qualification. Ordinary sessions never enter this
 # path. A loaded extension banner alone does not prove Workbench installation.
+func _launcher_ready_progress(phase: String, immediate: bool = false) -> void:
+	if _launcher_ready_receipt.is_empty() or _launcher_ready_progress_count >= 16: return
+	var now: int = Time.get_ticks_msec()
+	if not immediate and now < _launcher_ready_progress_next_msec: return
+	_launcher_ready_progress_count += 1
+	_launcher_ready_progress_next_msec = now + 5000
+	# Bounded diagnostics for the original strict readiness deadline. These
+	# copied counters never admit the launch or modify native/physical state.
+	print("WORKBENCH_LAUNCH_PROGRESS ",JSON.stringify({"phase":phase,"elapsed_msec":now,
+		"scene_path":scene_file_path,"worker_start_error":worker_start_error,"rapier_start_error":rapier_start_error,
+		"workbench_exists":shared_workbench != null,"workbench_installed":shared_workbench != null and not shared_workbench.applied.is_empty(),
+		"pending_apply":not pending_microscenario_apply.is_empty(),"pending_physical":_pending_physical_candidate != null,
+		"worker_failed":simulation_worker.has_failed(),"snapshot_serial":latest_snapshot.serial if latest_snapshot != null else -1,
+		"snapshot_failed":latest_snapshot.simulation_failed if latest_snapshot != null else false,
+		"snapshot_world_generation":latest_snapshot.render_world_generation if latest_snapshot != null else -1,
+		"uploaded_world_generation":last_uploaded_world_generation,"uploaded_revision":last_uploaded_revision,
+		"pending_hard_chunks":rapier_bridge.pending_hard_surface_chunks(),"physical_owner":physical_actor_session != null,
+		"actor_reset_receipt":_actor_reset_receipt,"physical_terrain_ready":_physical_terrain_ready,
+		"paused":paused,"error":microscenario_error,"ready_frames":_launcher_ready_frames}))
+
+
+func _launcher_native_water_observation() -> Dictionary:
+	# The worker already copied both observations from its one authoritative
+	# World into this snapshot. Do not substitute staged Workbench controls.
+	if latest_snapshot == null: return {}
+	return {"schema":"mainline-feature-native-water-observation-v1",
+		"world_generation":latest_snapshot.render_world_generation,
+		"snapshot_serial":latest_snapshot.serial,"native_tick":latest_snapshot.tick_index,
+		"policy":latest_snapshot.lab_context.get("liquid_solver_policy",{}).duplicate(true),
+		"status":latest_snapshot.lab_context.get("wave_flow",{}).duplicate(true)}
+
+
 func _write_launcher_ready_receipt() -> void:
+	_launcher_ready_progress("awaiting_installed_world")
+	if _initial_workbench_presentation_pending or _initial_workbench_draw_pending:
+		_launcher_ready_frames = 0
+		return
 	if shared_workbench == null or shared_workbench.applied.is_empty() \
 		or not pending_microscenario_apply.is_empty() or _pending_physical_candidate != null \
 		or worker_start_error != OK or rapier_start_error != OK \
@@ -2534,7 +2782,14 @@ func _write_launcher_ready_receipt() -> void:
 		return
 	_launcher_ready_frames += 1
 	if _launcher_ready_frames < 2: return
-	var receipt := {"source":OS.get_environment("CYBERSAND_SOURCE_REVISION"),
+	var receipt := {"ok":true,"source":OS.get_environment("CYBERSAND_SOURCE_REVISION"),
+		"executable_path":OS.get_executable_path(), "project_path":ProjectSettings.globalize_path("res://"),
+		"scene_path":scene_file_path,
+		"launch_arguments":Array(OS.get_cmdline_user_args()),
+		"native_water":_launcher_native_water_observation(),
+		"production_owned_requested":OS.get_cmdline_user_args().has("--rapier-production-owned"),
+		"first_requested_world_drawn":_initial_workbench_world_drawn,
+		"first_requested_world_draw_generation":_initial_workbench_draw_generation,
 		"workbench_installed":true,"world_generation":last_uploaded_world_generation,
 		"uploaded_revision":last_uploaded_revision,"snapshot_serial":latest_snapshot.serial,
 		"native_tick":latest_snapshot.tick_index,"pending_hard_chunks":0,
@@ -2556,6 +2811,10 @@ func _write_launcher_ready_receipt() -> void:
 
 
 func _physics_process(_delta: float) -> void:
+	if workbench_mechanical_active():
+		workbench_mechanics.physics_tick()
+		return
+	if workbench_mechanical_replacement_required(): return
 	if _flight_pacing: _service_held_flight_callback()
 	if _pubpres_trace_enabled:
 		_pubpres_packet_observed("physics_callback_entry", Time.get_ticks_usec(), null,
@@ -2599,6 +2858,9 @@ func _physics_process(_delta: float) -> void:
 		if paused and not single_step:
 			_workbench_wait_sample = -1
 			_cadence_physics_hold("paused",physics_snapshot)
+			return
+		if _refresh_retired_workbench_sample(physics_snapshot):
+			_cadence_physics_hold("retired_native_response",physics_snapshot)
 			return
 		# A single step can restart a previously unpublished paused frame.
 		if engine_lab_wait_native_sample and _workbench_wait_sample >= 0 and physics_snapshot.lab_context.get("workbench_completed_sample",-1) != _workbench_wait_sample and not single_step:
@@ -2644,9 +2906,60 @@ func _physics_process(_delta: float) -> void:
 	_complete_physics_callback(_delta, single_step, physics_snapshot)
 
 
+func _refresh_retired_workbench_sample(snapshot: CyberSimulationSnapshot) -> bool:
+	if snapshot == null: return false
+	var receipt: Variant = snapshot.lab_context.get("workbench_retired_response")
+	if not receipt is Dictionary or receipt.is_empty(): return false
+	# Refresh an outstanding observation only. Pause/cancellation and every
+	# ordinary owner-replacement fence retain their existing authority.
+	if OS.get_thread_caller_id() != OS.get_main_thread_id() or paused \
+		or shared_workbench == null or physical_actor_session == null \
+		or not physical_actor_session.active() or physical_actor_session._suspended \
+		or not physical_actor_session.bridge is WorkbenchBridge \
+		or physical_actor_session.bridge != rapier_bridge or not rapier_bridge.is_initialized() \
+		or _workbench_wait_sample < 0 or not _workbench_frame_error.is_empty() \
+		or _pending_physical_candidate != null or _actor_reset_receipt != 0 \
+		or not pending_microscenario_apply.is_empty() or worker_start_error != OK \
+		or not _physical_terrain_ready or latest_snapshot == null or snapshot.simulation_failed \
+		or not str(snapshot.lab_context.get("workbench_refusal","")).is_empty(): return false
+	for key: String in ["session","epoch","world_generation","sample","prepared_revision","retired_revision"]:
+		if not receipt.get(key) is int: return false
+	if receipt.get("status") != "fresh_observation_required" \
+		or receipt.session != physical_actor_session.bridge._session \
+		or receipt.epoch != _body_owner_epoch() or receipt.epoch != snapshot.rigid_body_epoch \
+		or receipt.world_generation != snapshot.physics_world_generation \
+		or receipt.world_generation != latest_snapshot.physics_world_generation \
+		or receipt.sample != _workbench_wait_sample or receipt.sample != physical_actor_session.bridge._serial \
+		or receipt.prepared_revision > receipt.retired_revision \
+		or receipt.retired_revision > snapshot.simulation_world_revision \
+		or not simulation_worker.workbench_retired_sample_current(receipt): return false
+	# Packing reads current RIDs through the existing physical owner and normal
+	# equipment/effect admission. It neither advances Rapier nor reuses forces.
+	_clear_held_flight()
+	_workbench_same_frame.discard()
+	_publish_physical_body_state()
+	return true
+
+
 # The same sole Main owner completes a callback using its original admission
 # and manual Rapier transaction. The continuation never calls _physics_process,
 # publishes fresh keyboard/usable input, installs terrain or starts rendezvous.
+func _production_physics_admission() -> Dictionary:
+	if not _production_physics_fault.is_empty():
+		return {"accepted": false, "reason": _production_physics_fault}
+	var owned_bridge: WorkbenchBridge = rapier_bridge as WorkbenchBridge
+	if owned_bridge == null or not owned_bridge.production_owner_active():
+		return {"accepted": false, "reason": "owned_bridge_unavailable"}
+	var admission: Dictionary = owned_bridge.can_advance()
+	if bool(admission.get("accepted", false)) and physical_actor_session != null:
+		return physical_actor_session.can_prepare_physics_turn(rapier_bridge.fixed_delta())
+	return admission
+
+
+func _advance_production_physics() -> void:
+	rapier_bridge.step()
+
+
 func _complete_physics_callback(_delta: float, single_step: bool,
 		physics_snapshot: CyberSimulationSnapshot) -> void:
 	if paused or simulation_worker.has_failed():
@@ -2675,6 +2988,19 @@ func _complete_physics_callback(_delta: float, single_step: bool,
 				return # Skip this physics frame: no step and no new publication.
 			elif fenced_snapshot != null:
 				physics_snapshot = fenced_snapshot
+		var owned_turn: bool = rapier_bridge is WorkbenchBridge and rapier_bridge.production_owner_active()
+		if owned_turn:
+			if _production_physics_owner != rapier_bridge.get_instance_id():
+				_production_physics_owner = rapier_bridge.get_instance_id()
+				_production_physics_fault = ""
+			var admission: Dictionary = _production_physics_admission()
+			if not bool(admission.get("accepted", false)):
+				production_physics_turn = {"accepted": false, "phase": "preflight",
+					"reason": admission.get("reason", "unavailable"),
+					"manual_step": rapier_bridge.manual_step_count()}
+				_cadence_physics_hold("owned_turn_preflight", physics_snapshot)
+				return
+		var manual_step_before: int = rapier_bridge.manual_step_count()
 		var cadence_step_started_usec: int = Time.get_ticks_usec() if workbench_pose_trace.active else 0
 		if _pubpres_trace_enabled and shared_workbench != null and physical_actor_session != null:
 			_pubpres_packet_observed("transaction_entry", Time.get_ticks_usec(), physics_snapshot,
@@ -2690,7 +3016,24 @@ func _complete_physics_callback(_delta: float, single_step: bool,
 			physical_actor_session.advance(rapier_bridge.fixed_delta())
 		else:
 			apply_barrel_player_control(_delta)
-		rapier_bridge.step()
+		if owned_turn:
+			_advance_production_physics()
+		else:
+			rapier_bridge.step()
+		if owned_turn:
+			var completed: bool = rapier_bridge.is_initialized() and rapier_bridge.manual_step_count() == manual_step_before + 1
+			production_physics_turn = {"accepted": completed,
+				"phase": "completed" if completed else "quarantined",
+				"reason": "stepped" if completed else "physical_step_not_completed",
+				"manual_step_before": manual_step_before, "manual_step": rapier_bridge.manual_step_count(),
+				"outcome": rapier_bridge.outcome()}
+			if not completed:
+				# A partly mutated turn cannot be retried; retain it for inspection.
+				_production_physics_fault = "physical_step_not_completed"
+				paused = true
+				microscenario_error = "Owned physics turn did not complete; replace the World to recover"
+				if physical_actor_session != null: physical_actor_session.set_suspended(true)
+				return
 		if physical_actor_session != null:
 			var before_completed_tick: int = physical_actor_session.tick
 			physical_actor_session.complete_step()
@@ -2989,7 +3332,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if shared_workbench != null:
-		if event is InputEventKey and event.pressed and not event.echo and not get_viewport().gui_get_focus_owner() is LineEdit:
+		var focused: Control = get_viewport().gui_get_focus_owner()
+		if event is InputEventKey and event.pressed and not event.echo \
+				and not (event.ctrl_pressed or event.alt_pressed or event.meta_pressed or event.shift_pressed) \
+				and not (focused is LineEdit or focused is TextEdit) and not shared_workbench.modal_input_blocked():
 			match event.keycode:
 				KEY_P,KEY_ESCAPE: shared_workbench.toggle_pause()
 				KEY_R: shared_workbench.reset_selected()
@@ -5282,6 +5628,8 @@ func _cadence_frame_post_draw() -> void:
 
 
 func _cadence_physics_hold(reason: String, snapshot: CyberSimulationSnapshot = null) -> void:
+	if _foundation_timing:
+		_foundation_hold_counts[reason] = int(_foundation_hold_counts.get(reason, 0)) + 1
 	if _owner_gameplay != null and (physical_actor_session == null or rapier_bridge is WorkbenchBridge):
 		_owner_gameplay.physics_hold(self,reason,snapshot)
 	if not workbench_pose_trace.active: return
@@ -6050,6 +6398,7 @@ func _workbench_terrain_installed(snapshot: CyberSimulationSnapshot) -> bool:
 
 
 func sync_hard_surface_colliders(snapshot: CyberSimulationSnapshot = null) -> void:
+	if workbench_mechanical_active(): return
 	var started_usec: int = Time.get_ticks_usec() if _pubpres_trace_enabled else 0
 	if snapshot == null: snapshot = latest_snapshot
 	if (
@@ -6242,9 +6591,51 @@ func physical_actor_definitions(model_id: StringName, producer: StringName, demo
 
 
 func _close_pending_physical_candidate() -> void:
-	if _pending_physical_candidate != null: _pending_physical_candidate.close()
+	if _pending_physical_candidate != null:
+		if _pending_physical_candidate.owner_kind() == "articulated":
+			_retain_physics_retirement(_pending_physical_candidate.session)
+		_retire_prepared_candidate(_pending_physical_candidate)
 	_pending_physical_candidate = null
 	_prepared_physical_identity = {};_prepared_physical_ready_sent = false
+
+
+func _retire_prepared_candidate(candidate: RefCounted) -> void:
+	# A refusal can occur before a candidate reaches the pending/adopted fields.
+	# Preserve the same resource/World custody for that local owner as well.
+	if candidate == null: return
+	candidate.close()
+	_retain_physics_custody(candidate.retirement_custody())
+
+
+func _retain_physics_retirement(session: CyberPhysicalActorSession) -> void:
+	if session == null: return
+	session.close()
+	_retain_physics_custody(session.retirement_custody())
+
+
+func _retain_physics_custody(custody: RefCounted) -> void:
+	if custody != null and not bool(custody.rows().get("complete",false)) \
+			and not _physics_retirements.has(custody):
+		_physics_retirements.append(custody)
+
+
+func _retry_physics_retirements() -> void:
+	# The existing main-thread process retries independent resource releases;
+	# this does not admit commands, publish a physical step or advance a World.
+	if get_tree().has_meta(PHYSICS_RETIREMENT_META):
+		for custody: RefCounted in get_tree().get_meta(PHYSICS_RETIREMENT_META):
+			if not _physics_retirements.has(custody): _physics_retirements.append(custody)
+		get_tree().remove_meta(PHYSICS_RETIREMENT_META)
+	var pending: Array[RefCounted] = []
+	for custody: RefCounted in _physics_retirements:
+		if not bool(custody.retry().get("complete",false)): pending.append(custody)
+	_physics_retirements = pending
+
+
+func physics_retirement_rows() -> Array[Dictionary]:
+	var rows: Array[Dictionary] = []
+	for custody: RefCounted in _physics_retirements: rows.append(custody.rows())
+	return rows
 
 func _advance_prepared_physical_candidate() -> void:
 	if _pending_physical_candidate == null or _prepared_physical_ready_sent: return
@@ -6262,12 +6653,21 @@ func _advance_prepared_physical_candidate() -> void:
 			simulation_worker.complete_prepared_physical_liquid(_prepared_physical_identity,false,"initial body identity changed")
 			_prepared_physical_ready_sent = true
 			return
+		if _pending_physical_candidate.has_method(&"observe_worker_admission"):
+			_pending_physical_candidate.observe_worker_admission(publication.get("worker_admission_diagnostics",{}))
 		if not _pending_physical_candidate.install_terrain(publication.terrain):
 			simulation_worker.complete_prepared_physical_liquid(_prepared_physical_identity,false,_pending_physical_candidate.last_error)
 			_prepared_physical_ready_sent = true
 			return
+	# A prepared Workbench owner holds physics frozen until its terrain is
+	# installed, as in lock-step: spend the same bounded larger per-frame
+	# budget rather than idling across several rendered frames.
+	var workbench_owner: bool = str(pending_microscenario_apply.get("definition",{}).get("id","")) \
+		== CyberMicroScenarioContract.WORKBENCH_ID
 	if not _pending_physical_candidate.verify_physics_frame() \
-		or not _pending_physical_candidate.prepare_terrain_budget(HARD_SURFACE_CHUNKS_PER_FRAME,HARD_SURFACE_FRAME_BUDGET_USEC):
+		or not _pending_physical_candidate.prepare_terrain_budget(
+			WORKBENCH_HARD_SURFACE_CHUNKS_PER_FRAME if workbench_owner else HARD_SURFACE_CHUNKS_PER_FRAME,
+			WORKBENCH_HARD_SURFACE_FRAME_BUDGET_USEC if workbench_owner else HARD_SURFACE_FRAME_BUDGET_USEC):
 		simulation_worker.complete_prepared_physical_liquid(_prepared_physical_identity,false,
 			_pending_physical_candidate.last_error)
 		_prepared_physical_ready_sent = true
@@ -6281,6 +6681,9 @@ func _adopt_prepared_physical_candidate() -> void:
 	# Retire the old owner only after native and worker state accepted this graph.
 	var accepted: RefCounted = _pending_physical_candidate
 	_pending_physical_candidate = null
+	if accepted.has_method(&"observe_worker_commit"):
+		accepted.observe_worker_commit(simulation_worker.prepared_physical_commit_marks(),
+			int(_prepared_physical_identity.get("token",0)))
 	_close_physical_actors()
 	_close_prepared_reference_bodies()
 	for body: RigidBody2D in [test_rigid_body_1,test_rigid_body_2,test_rigid_body_3]:
@@ -6329,7 +6732,11 @@ func _adopt_prepared_physical_candidate() -> void:
 func _close_prepared_reference_bodies() -> void:
 	if _accepted_reference_candidate == null: return
 	if _accepted_reference_candidate.owner_kind()=="trial_body": simulation_worker.set_physical_actor_epoch(0)
-	_accepted_reference_candidate.close()
+	_retire_prepared_candidate(_accepted_reference_candidate)
+	if rapier_bridge == _accepted_reference_candidate.physics_bridge():
+		# A later application cannot reacquire a bridge whose old World still
+		# belongs to an explicitly retained raw-resource retirement.
+		rapier_bridge = CyberRapierPhysicsBridge.new()
 	_accepted_reference_candidate = null
 	rigid_bodies.clear()
 	last_hard_surface_revision = -1
@@ -6371,6 +6778,9 @@ func _activate_articulated_actor_rigs(spawn: Vector2) -> bool:
 
 
 func _close_physical_actors() -> void:
+	_production_physics_owner = 0
+	_production_physics_fault = ""
+	production_physics_turn = {}
 	_workbench_submission_notification_pending = false
 	if _workbench_submission != null: _workbench_submission.retire("physical_owner_closed")
 	_material_deadline.cancel("physical_owner_closed")
@@ -6400,11 +6810,11 @@ func _close_physical_actors() -> void:
 	if physical_actor_session == null:
 		return
 	simulation_worker.set_physical_actor_epoch(0)
+	_retain_physics_retirement(physical_actor_session)
 	if _accepted_physical_candidate != null:
 		_accepted_physical_candidate.close()
 		_accepted_physical_candidate = null
 	else:
-		physical_actor_session.close()
 		physical_actor_session.free()
 	physical_actor_session = null
 	rigid_bodies.clear()
@@ -6444,6 +6854,7 @@ func _record_workbench_presentation_sample(sample: Dictionary) -> void:
 
 
 func _publish_physical_body_state() -> void:
+	if workbench_mechanical_active(): return
 	if shared_workbench != null and microscenario_definition.get("id","") == CyberMicroScenarioContract.WORKBENCH_ID:
 		if physical_actor_session != null:
 			var sample: Dictionary = physical_actor_session.pack_workbench_sample()
@@ -7069,7 +7480,7 @@ func _publish_workbench_keyboard() -> void:
 	var aim: Vector2 = Vector2(observed.get("aim",Vector2.RIGHT))
 	var pointer := world_view.get_local_mouse_position()
 	var frame := workbench_presentation_frame
-	if world_cell_from_local_point(pointer,true).x >= 0 and shared_workbench._submitted_pick_frame_valid(frame):
+	if world_cell_from_pointer_position(pointer,true).x >= 0 and shared_workbench._submitted_pick_frame_valid(frame):
 		var root_body: int = physical_actor_session.bridge.actor_body_index(slot)
 		var pose: Variant = frame.poses.get(root_body)
 		if pose is Transform2D:
@@ -7320,10 +7731,26 @@ func _world_view_pointer_screen_position(local: Vector2, screen: Transform2D) ->
 
 func world_cell_from_local_point(local: Vector2, use_submitted_mapping: bool = false) -> Vector2i:
 	if not local.is_finite(): return Vector2i(-1, -1)
+	var screen: Transform2D = _world_view_screen_transform()
+	# A supplied fractional local coordinate is literal geometry. It need not
+	# originate at an integer OS mouse pixel, so preserve its containing pixel.
+	return _world_cell_from_screen_point(screen * local, screen, use_submitted_mapping)
+
+
+func world_cell_from_pointer_position(local: Vector2, use_submitted_mapping: bool = false) -> Vector2i:
+	if not local.is_finite(): return Vector2i(-1, -1)
+	var screen: Transform2D = _world_view_screen_transform()
+	# Native mouse input has already crossed Godot's viewport/Control inverses.
+	# Retain its bounded integer-pixel round-trip repair only at that boundary.
+	return _world_cell_from_screen_point(_world_view_pointer_screen_position(local, screen),
+		screen, use_submitted_mapping)
+
+
+func _world_cell_from_screen_point(physical: Vector2, input_screen: Transform2D,
+		use_submitted_mapping: bool) -> Vector2i:
 	if workbench_presentation_submission_enabled() and not workbench_presentation_frame.has("camera_mapping"):
 		return Vector2i(-1,-1)
 	var content: Rect2 = view_content_rect()
-	var input_screen: Transform2D = _world_view_screen_transform()
 	var screen: Transform2D = input_screen
 	var mapping: Transform2D = presentation_camera_screen_transform()
 	if (use_submitted_mapping or workbench_presentation_submission_enabled()) \
@@ -7335,7 +7762,7 @@ func world_cell_from_local_point(local: Vector2, use_submitted_mapping: bool = f
 		mapping = workbench_presentation_frame.camera_mapping
 	# The content bound belongs to the submitted image; event-local coordinates
 	# belong to the current transform. Keep those two mappings distinct.
-	var sample_position := _world_view_pointer_screen_position(local, input_screen).floor() + Vector2(0.5, 0.5)
+	var sample_position := physical.floor() + Vector2(0.5, 0.5)
 	if not PixelCamera.content_contains_screen_sample(sample_position, content, screen): return Vector2i(-1, -1)
 	var cell := Vector2i(PixelCamera.screen_to_world(sample_position, mapping).floor())
 	return cell if Rect2i(Vector2i.ZERO, world_extent).has_point(cell) else Vector2i(-1, -1)
@@ -7444,7 +7871,7 @@ func update_brush_preview() -> void:
 	):
 		brush_preview.visible = false
 		return
-	var world_cell: Vector2i = world_cell_from_local_point(
+	var world_cell: Vector2i = world_cell_from_pointer_position(
 		world_view.get_local_mouse_position()
 	)
 	var points: PackedVector2Array = brush_outline_points(world_cell)
@@ -7515,7 +7942,7 @@ func handle_painting() -> void:
 	if actor_prototype_panel != null and actor_prototype_panel.visible: return
 	if microscenario_panel != null and microscenario_panel.modal_open(): return
 	if tower_profile_panel != null and tower_profile_panel.visible: return
-	var world_cell: Vector2i = world_cell_from_local_point(
+	var world_cell: Vector2i = world_cell_from_pointer_position(
 		world_view.get_local_mouse_position()
 	)
 	if world_cell.x < 0:
@@ -7579,6 +8006,11 @@ func _no_ambient_source(ids: Image) -> bool:
 
 
 func _reset_ambient_bounds(plane: Image) -> void:
+	# Atomic experimental submission selects its texture independently. Until
+	# that contract carries this value proof, retain its full particle shader.
+	# A presentation-only certificate cannot save work in a headless viewport.
+	_presentation_particle_bounds.reset(null if _workbench_submission_requested \
+		or DisplayServer.get_name() == "headless" else plane)
 	_ambient_source_bounds = Rect2i()
 	_ambient_sources_absent = false
 	_ambient_bounds_valid = _check_ambient_sources and shared_workbench != null and not _workbench_submission_requested \
@@ -7601,6 +8033,7 @@ func _reset_ambient_bounds(plane: Image) -> void:
 
 
 func _patch_ambient_bounds(plane: Image, area: Rect2i) -> void:
+	_presentation_particle_bounds.patch(plane, area)
 	if not _ambient_bounds_valid: return
 	# The old bound already contains every possible source in this patch.
 	if _ambient_source_bounds.has_area() and _ambient_source_bounds.encloses(area): return
@@ -8120,7 +8553,7 @@ func configure_material_textures(shader: ShaderMaterial, single: bool = false) -
 
 
 func _bind_material_texture_consumers() -> void:
-	if world_view != null: world_view.texture = texture
+	if world_view != null: world_view.texture = null if _initial_workbench_presentation_pending else texture
 	configure_material_textures(world_shader)
 	configure_material_textures(glow_source_shader, true)
 	for shader: ShaderMaterial in vapour_trail_shaders:
@@ -8164,6 +8597,7 @@ func set_material_publication_mode(mode: String) -> bool:
 func update_shader_parameters() -> void:
 	if world_shader == null:
 		return
+	_presentation_particle_bounds.bind(world_shader)
 	world_shader.set_shader_parameter("ambient_sources_absent",_ambient_sources_absent)
 	var bounds := Vector4(_ambient_source_bounds.position.x, _ambient_source_bounds.position.y,
 		_ambient_source_bounds.end.x, _ambient_source_bounds.end.y)
@@ -8248,6 +8682,11 @@ func update_shader_parameters() -> void:
 			"rigid_body_rotation_%d" % body_index,
 			body_transform.get_rotation()
 		)
+	var cache_screen: Transform2D = _world_view_screen_transform()
+	var cache_display := content_rect.size * Vector2(absf(cache_screen.x.x), absf(cache_screen.y.y))
+	_palette_presentation_cache.update(world_shader, texture, Vector2(current_view_size),
+		presentation_camera_origin(), cache_display,
+		_palette_cache_requested and world_view.is_visible_in_tree() and not _initial_workbench_presentation_pending)
 	if shared_workbench == null and showcase_presentation != null:
 		showcase_presentation.refresh()
 	if shared_workbench == null and blacksite_nine_presentation != null:
@@ -8491,10 +8930,10 @@ func setup_glow_pipeline() -> void:
 func set_glow_enabled(enabled: bool) -> void:
 	glow_enabled = enabled
 	if glow_overlay != null:
-		glow_overlay.visible = enabled
+		glow_overlay.visible = enabled and not _initial_workbench_presentation_pending
 	if glow_viewport != null:
 		glow_viewport.render_target_update_mode = (
-			SubViewport.UPDATE_ALWAYS if enabled else SubViewport.UPDATE_DISABLED
+			SubViewport.UPDATE_ALWAYS if enabled and not _initial_workbench_presentation_pending else SubViewport.UPDATE_DISABLED
 		)
 
 
@@ -8818,6 +9257,8 @@ func material_name(material_id: int) -> String:
 		CyberCellWorld.LED_WHITE:
 			return "LED white"
 		_:
-			if material_id >= CyberCellWorld.FIRST_BUILDING_MATERIAL and material_id <= CyberCellWorld.LAST_MATERIAL:
+			if material_id >= CyberCellWorld.FIRST_BUILDING_MATERIAL and material_id <= CyberCellWorld.LAST_BUILDING_MATERIAL:
 				return CyberCellWorld.BUILDING_MATERIAL_NAMES[material_id - CyberCellWorld.FIRST_BUILDING_MATERIAL]
+			if material_id >= CyberCellWorld.FIRST_RENAISSANCE_MATERIAL and material_id <= CyberCellWorld.LAST_MATERIAL:
+				return CyberCellWorld.RENAISSANCE_MATERIAL_NAMES[material_id - CyberCellWorld.FIRST_RENAISSANCE_MATERIAL]
 			return "material-%d" % material_id

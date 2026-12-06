@@ -1,0 +1,141 @@
+{
+  "schema": "cybersand.cumulative-mechanical.supporting-intake.v1",
+  "scope": "Authenticated GitHub PR identities only; not an assertion of imported source or qualification.",
+  "programmes": [
+    {
+      "pr": 797,
+      "url": "https://github.com/techrote/cybersand/pull/797",
+      "title": "[Draft/HOLD] ObjectShard M4 resilience and source-bound Windows evaluation",
+      "branch": "integration/objectshard-m4-convergence-20261129",
+      "head": "5b24b77d59fca3893a20defb04e50022a4dd036a",
+      "base": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "updated": "2026-12-02T00:37:12Z",
+      "draft": true
+    },
+    {
+      "pr": 850,
+      "url": "https://github.com/techrote/cybersand/pull/850",
+      "title": "[Draft/HOLD] ObjectShard M4 Chemistry 001 \u2014 native Acid ownership continuity",
+      "branch": "fix/objectshard-m4-chemistry-001",
+      "head": "58fd48665d9af24c09a448087f8ab44a20047f3c",
+      "base": "bd00a3f9565815027477b959856a250280bd449f",
+      "updated": "2026-12-02T00:41:47Z",
+      "draft": true
+    },
+    {
+      "pr": 852,
+      "url": "https://github.com/techrote/cybersand/pull/852",
+      "title": "[Draft/HOLD] OBJECTSHARD-M4-DYNAMICS-001 \u2014 independent lifecycle and population controls",
+      "branch": "fix/objectshard-m4-dynamics-001",
+      "head": "9698891ebf902cbacf8adff538f3752b347084d0",
+      "base": "bd00a3f9565815027477b959856a250280bd449f",
+      "updated": "2026-12-02T00:08:16Z",
+      "draft": true
+    },
+    {
+      "pr": 856,
+      "url": "https://github.com/techrote/cybersand/pull/856",
+      "title": "RAPIER-BACKEND-REPAIR-001: selected 0.35.2 ownership, query, CCD and capture corrections [Draft/HOLD]",
+      "branch": "fix/rapier-backend-repair-001",
+      "head": "9a34a2041fe9dd3b0f72eb8a0c7fc2df5458f520",
+      "base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "updated": "2026-12-02T02:08:37Z",
+      "draft": true
+    },
+    {
+      "pr": 858,
+      "url": "https://github.com/techrote/cybersand/pull/858",
+      "title": "[Draft/HOLD] RAPIER-JOINT-MACHINERY-001 \u2014 actuators, transmission, impact, native work and scaling laboratory",
+      "branch": "research/rapier-joint-machinery-001",
+      "head": "dc6ddb39eab889b654915554e05e80f66926aa25",
+      "base": "d21ebc4fcaa43fc83298b4ef7549246d12fe913c",
+      "updated": "2026-12-02T01:30:14Z",
+      "draft": true
+    },
+    {
+      "pr": 862,
+      "url": "https://github.com/techrote/cybersand/pull/862",
+      "title": "MEGAFLORA-002 Botanical Renaissance [Draft/HOLD]",
+      "branch": "renaissance/megaflora-002",
+      "head": "11eb95e20485de7d21f4e31d1b15292af630c1c5",
+      "base": "16a333b2544a03347e428602854a86bd004f97c3",
+      "updated": "2026-12-02T07:20:20Z",
+      "draft": true
+    },
+    {
+      "pr": 864,
+      "url": "https://github.com/techrote/cybersand/pull/864",
+      "title": "MEGAFLORA-PERFORMANCE-001 \u2014 exact botanical computation and mature-world scheduling [Draft/HOLD]",
+      "branch": "research/megaflora-performance-001",
+      "head": "bb6134be20232ea3754ba0879decb312113aa7f5",
+      "base": "11eb95e20485de7d21f4e31d1b15292af630c1c5",
+      "updated": "2026-12-02T10:43:49Z",
+      "draft": true
+    },
+    {
+      "pr": 876,
+      "url": "https://github.com/techrote/cybersand/pull/876",
+      "title": "[Draft/HOLD] MATERIAL-RENAISSANCE-ADMISSION-CLOSURE-003 \u2014 cumulative ecosystem qualification",
+      "branch": "integration/material-renaissance-convergence-002",
+      "head": "58186571629d0eba0cd9616b14b04b60921c77a5",
+      "base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "updated": "2026-12-03T13:17:10Z",
+      "draft": true
+    },
+    {
+      "pr": 816,
+      "url": "https://github.com/techrote/cybersand/pull/816",
+      "title": "[Draft/HOLD] PIXELBOATS-RENAISSANCE-001 \u2014 large worlds, hydromechanics and Physics Lab",
+      "branch": "integration/pixelboats-renaissance-001",
+      "head": "e8fc96ad5ad2a585f0994c245be7c3b2c46e9da6",
+      "base": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "updated": "2026-12-01T05:16:53Z",
+      "draft": true
+    },
+    {
+      "pr": 860,
+      "url": "https://github.com/techrote/cybersand/pull/860",
+      "title": "PIXELTANKS-MECHANOGENESIS-001 \u2014 playable environmental machinery [Draft/HOLD]",
+      "branch": "integration/pixeltanks-mechanogenesis-001",
+      "head": "737ac2629abcef9ede532cee4adff15fa3a1b5e5",
+      "base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "updated": "2026-12-02T06:31:13Z",
+      "draft": true
+    },
+    {
+      "pr": 861,
+      "url": "https://github.com/techrote/cybersand/pull/861",
+      "title": "PIXELFLYERS-AEROGENESIS-002 \u2014 shared atmosphere, cellular flight and progressive destruction [DRAFT/HOLD]",
+      "branch": "integration/pixelflyers-aerogenesis-002",
+      "head": "e78ee70b03696f8a9e49b1afb11f7ac25b20463a",
+      "base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "updated": "2026-12-02T05:18:51Z",
+      "draft": true
+    },
+    {
+      "pr": 891,
+      "url": "https://github.com/techrote/cybersand/pull/891",
+      "title": "[Draft/HOLD] ENVIRONMENTAL-VEHICLE-CONVERGENCE-PREFLIGHT-001 \u2014 mixed segmented consumer substrate",
+      "branch": "preflight/environmental-vehicle-convergence-001",
+      "head": "acccbdfc9294c61c40e3f0721081fd17bb3ee3d8",
+      "base": "d52688eb2e49079019db66ac81abf7cedc80ed3e",
+      "updated": "2026-12-04T00:23:23Z",
+      "draft": true
+    },
+    {
+      "pr": 888,
+      "url": "https://github.com/techrote/cybersand/pull/888",
+      "title": "SALVA-HYBRID-HYDROMECHANICS-GENESIS-001 \u2014 experimental particle liquids and exchange",
+      "branch": "research/salva-hybrid-hydromechanics-genesis-001",
+      "head": "4385f1e16f613d5e1930ac7b32f3848f93ff27f5",
+      "base": "44a31859e10d270505d17a78d099d6088328581c",
+      "updated": "2026-12-03T23:41:15Z",
+      "draft": true
+    }
+  ],
+  "observation_window_utc": {
+    "date": "2026-12-04",
+    "start_approximate": "03:18",
+    "end_approximate": "03:23"
+  }
+}

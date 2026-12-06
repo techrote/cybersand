@@ -31,6 +31,11 @@ CANONICAL_PROGRAM = zlib.decompress(base64.b64decode(
     'eNrtmL9v00AUx2/OzFAkdEohQW6jVDiOU/+4S6+oEFoaknTOwHQzcyYvzJ0tFiR2zx6tm++PIHPn7jzHThWjyI9ihJA4v8XWR9/zu2/ee7mEkIeLPcT+ax9n9bw9r+ditr2j/c+h8i0mTyq8oucQuV7Zyk5O5YnyxQKefGUTRrsx6B2e83wN50x6SS+awfNQvlQ+7To+YYvy/dTWrOUkL8jF7vqU043eCZ1QinSkjrJZff4Zsj/Mv+8LhGPri2b+t2/ArQHtSq/wxyp57qB+RQ+jK8KW4b0nPUIOnoEzvOTj+EKfEyZukPwQ/hXJ7yPiT7TLA+Vzlo4q+vmfqs/f9Hde1N+nsv7k1t8B4XLQeQ533jrIK44exi5hccnTUezqQI/byP7F9e7+73zrsf5dNqw/6L8E+g5yJ/IY8i/6b6CZcx6fkSFB9NGUsEmYnILmOPaVP9noaR8cEdCz/Ur/edCXTLkV/bzZfGrMRUOOrf8a5WwF9XX3U33BROSJc9CB+caejFbWbUC79x5htyW3hprr4ZcOeYOs/xbhE4S/Q/j7hvqGPML0l80+P6y/yBUyHxfNOOZvhPl//Yj5s299hGcIJ9NmXFS4VX6/tXqtHu2nIz2Mpuh8qs8fy+8Dkh/CowpPIXK+DJch7TtiPc4q/BvElkci6Wm2nxfnG5gJR1W+gticr1zlar4ePxVkVj9fsoXh/zmv7w/DDTe85Plc3pxv7Twk/E79u+/nAQ+K87kcKNthsf+v+4f+/2C44YYbbrjhhhtuuOGGG2644Yb/Av8BLU5WzA=='))
 
 
+# Independently frozen expanded rows only; legacy rows and neutral tail remain
+# reconstructed from the untouched original fixture above.
+CUMULATIVE_PROGRAM = (CANONICAL_PROGRAM[:132 * 32] + zlib.decompress(base64.b64decode(
+    'eJzVk79PwkAUx99AGJgdHEzDIIYIiO215N71rjiYMBmF2YHpZuZObv4FDt1M3LuZMJqb+SPwj+huGxp6rdVaSUTulpd88r73fT8OYHv49m7P1V0Wt1DhlLfIV7wsv61zWzC/wOdT4L4tzwgaHYLAZcqVCSIkx6dvN9/rP2j6zQviLlO+HAXOiq289rSGv1/wtabfoBMkPKKF+jJ/1gKL9a8r/M0ruN6fxolgIDZcsnAIHhln9T8NXgeSrdJ8ScmYoDKr+qPrN0cR7fIJ5vzX6M/fcWUqU1pBEs/KuN/3+/Gc7HtX503riHUL+s9afY+u+MTbs5/zwF3E+5FweR6SQEQ0HNbJL/2ft4YjLWMANJk/cAPzHK6zMHIC/sISbnTiDbAkI5j7PyOg76m+4YAXUf8ye1/GmQqz/QGbCPC0l+L8BUYp922FkktrP/PflYe9sBc4BCX9n/4OnVf1d1e+7/oOndfp/wf2ada+')) + CANONICAL_PROGRAM[198 * 32:])
+
 def shader(variant='angle_bounded_crossfade'):
     return {'variant': variant, 'source_bound': True, 'source_file_bound': True,
             'source_path': 'res://shaders/material_palette.gdshader',
@@ -54,8 +59,8 @@ def capture(directory, label, values):
             'png_sha256': c.sha(png), 'size': [values.shape[1], values.shape[0]], 'format': 15}
 
 
-def program_inputs(directory):
-    canonical = np.frombuffer(CANONICAL_PROGRAM, '<f2').reshape(256, 4, 4)
+def program_inputs(directory, canonical_bytes=CANONICAL_PROGRAM, registration='legacy-132'):
+    canonical = np.frombuffer(canonical_bytes, '<f2').reshape(256, 4, 4)
     edited = canonical.copy()
     for row in range(256):
         edited[row, 0] = (0, 1, 0, .5)
@@ -78,7 +83,7 @@ def program_inputs(directory):
         return {'role': role, 'binding_before': copy.deepcopy(texture), 'binding_after': copy.deepcopy(texture),
                 'requested_usec': begin, 'readback_usec': begin + 1,
                 'capture': capture(directory, 'program_' + role, scalar_image(values))}
-    return {'schema': 'palette-program-gpu-inputs-v1', 'scalar_count': 4096, 'flair_scale': 64,
+    return {'schema': 'palette-program-gpu-inputs-v1', 'registration': registration, 'scalar_count': 4096, 'flair_scale': 64,
             'canonical': cpu('canonical', canonical), 'edited': cpu('edited', edited),
             'probe_shader_sha256': c.PROGRAM_PROBE_SHA256,
             'production_bindings': [{'draw_index': i, 'before': copy.deepcopy(bound), 'after': copy.deepcopy(bound)}
@@ -178,10 +183,15 @@ class InventoryAndIdentity(unittest.TestCase):
             block = workflow.split('\n  ' + job + ':\n', 1)[1].split('\n  ' + following + ':\n', 1)[0]
             actual_metadata = len(re.findall(r'timeout-minutes: \$\{\{ matrix.metadata_step_minutes \}\}', block))
             self.assertIn('name: palette-lfs-runtime-${{ github.run_id }}-${{ github.run_attempt }}', block)
+            self.assertEqual(block.count("if: env.PALETTE_NATIVE_RUN_ID != ''"), 1)
             for row in c.hosted_plan()['include']:
                 if row['platform'] == platform:
-                    self.assertEqual(row['metadata_steps'], actual_metadata + 1,
+                    self.assertEqual(row['metadata_steps'], actual_metadata,
                                      'Retain every real metadata step and the existing scheduling reserve')
+            for row in c.hosted_plan(native_candidate=True)['include']:
+                if row['platform'] == platform:
+                    self.assertEqual(row['metadata_steps'], actual_metadata + 1,
+                                     'Explicit candidate mode reserves its additional artifact download')
         plan = workflow.split('\n  plan:\n', 1)[1].split('\n  linux:\n', 1)[0]
         parent = int(re.search(r'^    timeout-minutes: (\d+)$', plan, re.M).group(1))
         steps = sum(int(value) for value in re.findall(r'^        timeout-minutes: (\d+)$', plan, re.M))
@@ -356,6 +366,33 @@ class PixelReadback(unittest.TestCase):
     def test_complete_independent_half_precision_oracle_passes(self):
         value = self.check()
         self.assertEqual((value['frames'], value['material_slots'], value['retained_images']), (9, 132, 24))
+
+    def test_cumulative_suffix_registration_preserves_original_132_rows(self):
+        self.assertEqual(CUMULATIVE_PROGRAM[:132 * 32], CANONICAL_PROGRAM[:132 * 32])
+        self.assertEqual(CUMULATIVE_PROGRAM[198 * 32:], CANONICAL_PROGRAM[198 * 32:])
+        changed = {row for row in range(256)
+                   if CUMULATIVE_PROGRAM[row * 32:(row + 1) * 32] != CANONICAL_PROGRAM[row * 32:(row + 1) * 32]}
+        self.assertEqual(changed, set(range(132, 198)))
+        self.result['program_inputs'] = program_inputs(self.directory, CUMULATIVE_PROGRAM, 'cumulative-198')
+        value = self.check()['program_inputs']
+        self.assertEqual(value['canonical_sha256'], c.PROGRAM_REGISTRATIONS['cumulative-198'])
+        for wrong in ('legacy-132', 'unregistered', None, []):
+            self.result['program_inputs']['registration'] = wrong
+            with self.subTest(registration=wrong), self.assertRaises(ValueError): self.check()
+        self.result['program_inputs']['registration'] = 'cumulative-198'
+        path = self.directory / 'program_canonical.rgba16f'
+        mutated = bytearray(path.read_bytes()); mutated[132 * 32] ^= 1; path.write_bytes(mutated)
+        self.result['program_inputs']['canonical']['sha256'] = c.sha(path)
+        with self.assertRaisesRegex(ValueError, 'independent byte registration'): self.check()
+
+    def test_cross_backend_cannot_mix_program_registrations(self):
+        other = self.directory / 'angle'; other.mkdir(); right = oracle(other)
+        right['backend'] = 'opengl3_angle'
+        right['program_inputs'] = program_inputs(other, CUMULATIVE_PROGRAM, 'cumulative-198')
+        self.check(); c.verify_oracle(right, other, {'shader_hashes': HASHES})
+        c.write(self.directory / 'crossfade.json', self.result); c.write(other / 'crossfade.json', right)
+        with self.assertRaisesRegex(ValueError, 'program registrations differ'):
+            c.compare_bounded_backends(self.directory, other)
 
     def test_registered_cpu_program_has_positive_outgoing_conditions(self):
         zero, full = c.reference_pixels(0), c.reference_pixels(255)

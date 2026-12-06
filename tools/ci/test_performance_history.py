@@ -2,11 +2,14 @@
 from copy import deepcopy
 from datetime import datetime, timedelta, timezone
 import hashlib
+import http.client
 import io
 import json
 import os
 from pathlib import Path
 import stat
+import socket
+import ssl
 import tempfile
 import unittest
 from unittest import mock
@@ -309,6 +312,19 @@ class HistoryTransportControls(unittest.TestCase):
             self.assertEqual(receipt["status"], "unavailable")
             self.assertEqual(len(receipt["unavailable"]), 1)
 
+    def test_history_keeps_sanitized_retry_observations_on_success_and_failure(self):
+        for failed in (False, True):
+            with self.subTest(failed=failed):
+                api = self.client()
+                api.read_retries = [{"reason": "HTTP 503", "delay_seconds": 1.0}]
+                if failed:
+                    api.json.side_effect = urllib.error.HTTPError("https://secret.invalid/?sig=private",
+                                                                 503, "fixture-secret", {}, None)
+                _, receipt = subject.collect_history("owner/repo", None, 10, token="test", client=api)
+                self.assertEqual(receipt["read_retries"], api.read_retries)
+                self.assertNotIn("private", json.dumps(receipt))
+                self.assertNotIn("fixture-secret", json.dumps(receipt))
+
     def test_last_ten_matching_artifacts_are_selected_without_crediting_unrelated_names(self):
         api = mock.Mock()
         def row(run):
@@ -344,6 +360,220 @@ class HistoryTransportControls(unittest.TestCase):
         first, second = [call.args[0] for call in api.opener.open.call_args_list]
         self.assertEqual(first.get_header("Authorization"), "Bearer test-only-secret")
         self.assertIsNone(second.get_header("Authorization"))
+
+
+class ReadAllowanceControls(unittest.TestCase):
+    def test_invalid_allowance_refused_before_client_setup(self):
+        invalid = {"nan": float("nan"), "infinity": float("inf"),
+                   "negative-infinity": float("-inf"), "zero": 0, "negative": -1,
+                   "true": True, "false": False, "text": "20", "list": [],
+                   "object": {}, "unrepresentable-integer": 10 ** 1000}
+        for label, value in invalid.items():
+            with self.subTest(allowance=label), \
+                    mock.patch.object(subject.urllib.request, "build_opener") as opener:
+                with self.assertRaisesRegex(ValueError, "finite positive"):
+                    subject.GitHub("fixture-secret", timeout=value)
+                opener.assert_not_called()
+
+    def test_default_and_positive_allowances_keep_one_deadline(self):
+        with mock.patch.object(subject.time, "monotonic", return_value=100), \
+                mock.patch.object(subject.execution_policy, "watchdog_seconds", return_value=60) as policy:
+            self.assertEqual(subject.GitHub("fixture-secret").until, 160)
+            policy.assert_called_once_with("operation_seconds")
+            policy.reset_mock()
+            self.assertEqual(subject.GitHub("fixture-secret", timeout=20).until, 120)
+            self.assertEqual(subject.GitHub("fixture-secret", timeout=0.125).until, 100.125)
+            policy.assert_not_called()
+
+
+class ReadRetryControls(unittest.TestCase):
+    def setUp(self):
+        self.now = 100.0
+        self.clock = mock.patch.object(subject.time, "monotonic", side_effect=lambda: self.now)
+        self.sleep = mock.patch.object(subject.time, "sleep", side_effect=self.advance)
+        self.clock.start()
+        self.sleep_mock = self.sleep.start()
+        self.addCleanup(self.clock.stop)
+        self.addCleanup(self.sleep.stop)
+        self.api = subject.GitHub("fixture-secret", timeout=20)
+        self.api.opener = mock.Mock()
+        self.path = "/repos/owner/repo/actions/runs/123/jobs?filter=all&per_page=100&page=1"
+
+    def advance(self, seconds):
+        self.now += seconds
+
+    def response(self, data=b'{"jobs": []}', length=None):
+        response = mock.MagicMock()
+        response.headers = {} if length is None else {"Content-Length": str(length)}
+        response.__enter__.return_value = response
+        response.read.side_effect = [data, b""]
+        return response
+
+    def http_error(self, code, headers=None):
+        return urllib.error.HTTPError("https://storage.invalid/?sig=private", code,
+            "fixture", headers or {}, None)
+
+    def test_transient_get_retries_same_request_within_original_allowance(self):
+        self.api.opener.open.side_effect = [self.http_error(503), self.response()]
+        deadline = self.api.until
+        self.assertEqual(self.api.json(self.path), {"jobs": []})
+        self.assertEqual(self.api.until, deadline)
+        self.assertEqual(self.api.read_retries, [{"reason": "HTTP 503", "delay_seconds": 1.0}])
+        requests = [call.args[0] for call in self.api.opener.open.call_args_list]
+        self.assertEqual([r.full_url for r in requests], ["https://api.github.com" + self.path] * 2)
+        self.assertTrue(all(r.get_method() == "GET" for r in requests))
+        self.assertTrue(all(r.get_header("Authorization") == "Bearer fixture-secret" for r in requests))
+        self.assertEqual([call.kwargs["timeout"] for call in self.api.opener.open.call_args_list], [20, 19])
+
+    def test_repeated_transient_failure_exhausts_two_retries(self):
+        self.api.opener.open.side_effect = [self.http_error(502) for _ in range(3)]
+        with self.assertRaises(urllib.error.HTTPError):
+            self.api.request(self.path)
+        self.assertEqual(self.api.opener.open.call_count, 3)
+        self.assertEqual(self.sleep_mock.call_args_list, [mock.call(1.0), mock.call(2.0)])
+        self.assertEqual(self.now, 103)
+
+    def test_permanent_http_failures_are_never_retried(self):
+        for code in (400, 401, 403, 404, 410, 422):
+            with self.subTest(code=code):
+                self.api.opener.open.reset_mock()
+                self.api.opener.open.side_effect = self.http_error(code, {"Retry-After": "1"})
+                with self.assertRaises(urllib.error.HTTPError):
+                    self.api.request(self.path)
+                self.assertEqual(self.api.opener.open.call_count, 1)
+        self.sleep_mock.assert_not_called()
+
+    def test_socket_reset_timeout_and_temporary_dns_failure_retry(self):
+        errors = (ConnectionResetError("fixture"), TimeoutError("fixture"),
+                  urllib.error.URLError(socket.gaierror(socket.EAI_AGAIN, "fixture")),
+                  http.client.RemoteDisconnected("fixture"))
+        for error in errors:
+            with self.subTest(error=type(error).__name__):
+                self.api.opener.open.side_effect = [error, self.response()]
+                self.assertEqual(self.api.json(self.path), {"jobs": []})
+
+    def test_tls_and_nontransient_dns_errors_are_not_retried(self):
+        errors = (urllib.error.URLError(ssl.SSLCertVerificationError("fixture")),
+                  urllib.error.URLError(socket.gaierror(socket.EAI_NONAME, "fixture")),
+                  urllib.error.URLError("unclassified network failure"))
+        for error in errors:
+            with self.subTest(error=repr(error)):
+                self.api.opener.open.reset_mock()
+                self.api.opener.open.side_effect = error
+                with self.assertRaises(urllib.error.URLError):
+                    self.api.request(self.path)
+                self.assertEqual(self.api.opener.open.call_count, 1)
+        self.sleep_mock.assert_not_called()
+
+    def test_retry_after_is_honoured_but_never_extends_deadline(self):
+        self.api.opener.open.side_effect = [self.http_error(429, {"Retry-After": "4"}), self.response()]
+        self.assertEqual(self.api.json(self.path), {"jobs": []})
+        self.assertEqual(self.now, 104)
+        self.assertEqual(self.api.until, 120)
+        self.api.opener.open.reset_mock()
+        self.api.opener.open.side_effect = self.http_error(503, {"Retry-After": "16"})
+        with self.assertRaises(urllib.error.HTTPError):
+            self.api.request(self.path)
+        self.assertEqual(self.api.opener.open.call_count, 1)
+        self.assertEqual(self.now, 104)
+
+    def test_retry_after_http_date_and_invalid_or_excessive_delays(self):
+        with mock.patch.object(subject.time, "time", return_value=0):
+            self.assertEqual(subject.GitHub._retry_delay(self.http_error(503,
+                {"Retry-After": "Thu, 01 Jan 1970 00:00:04 GMT"}), 0), 4)
+        for value in ("31", "-1", "nan", "inf", "not-a-date", "9" * 400):
+            with self.subTest(value=value):
+                self.assertIsNone(subject.GitHub._retry_delay(self.http_error(503, {"Retry-After": value}), 0))
+
+    def test_shared_deadline_survives_separate_json_calls(self):
+        self.api.until = 102
+        self.api.opener.open.side_effect = [self.http_error(503), self.response(), self.http_error(503)]
+        self.assertEqual(self.api.json(self.path), {"jobs": []})
+        with self.assertRaises(urllib.error.HTTPError):
+            self.api.json(self.path + "2")
+        self.assertEqual(self.api.opener.open.call_count, 3)
+        self.assertEqual(self.now, 101)
+        self.assertEqual(self.api.until, 102)
+
+    def test_exhausted_deadline_does_not_open_or_sleep(self):
+        self.now = self.api.until
+        with self.assertRaises(TimeoutError):
+            self.api.request(self.path)
+        self.api.opener.open.assert_not_called()
+        self.sleep_mock.assert_not_called()
+
+    def test_read_returning_data_or_eof_at_deadline_never_succeeds(self):
+        for final_chunk in (b"late", b""):
+            with self.subTest(final_chunk=final_chunk):
+                self.now = 100
+                self.api.opener.open.reset_mock()
+                response = self.response()
+                calls = []
+                def read(_):
+                    calls.append(True)
+                    if len(calls) == 1:
+                        return b"earlier"
+                    self.now = self.api.until
+                    return final_chunk
+                response.read.side_effect = read
+                self.api.opener.open.side_effect = [response]
+                with self.assertRaisesRegex(TimeoutError, "allowance exhausted"):
+                    self.api.request(self.path)
+                self.assertEqual(self.api.opener.open.call_count, 1)
+                response.__exit__.assert_called_once()
+        self.sleep_mock.assert_not_called()
+
+    def test_partial_response_is_discarded_before_exact_get_restarts(self):
+        partial = self.response(b"partial")
+        partial.read.side_effect = [b"partial", http.client.IncompleteRead(b"private", 4)]
+        self.api.opener.open.side_effect = [partial, self.response(b"complete", length=8)]
+        self.assertEqual(self.api.request(self.path), b"complete")
+        partial.__exit__.assert_called_once()
+        self.assertNotIn("private", json.dumps(self.api.read_retries))
+
+    def test_early_eof_with_declared_length_retries_then_fails_closed(self):
+        self.api.opener.open.side_effect = [self.response(b"short", length=10) for _ in range(3)]
+        with self.assertRaises(http.client.IncompleteRead):
+            self.api.request(self.path)
+        self.assertEqual(self.api.opener.open.call_count, 3)
+
+    def test_invalid_json_and_excessive_payload_do_not_retry(self):
+        self.api.opener.open.side_effect = [self.response(b'{"a": 1, "a": 2}')]
+        with self.assertRaisesRegex(ValueError, "duplicate JSON"):
+            self.api.json(self.path)
+        self.assertEqual(self.api.opener.open.call_count, 1)
+        self.api.opener.open.reset_mock()
+        self.api.opener.open.side_effect = [self.response(b"123456")]
+        with self.assertRaisesRegex(ValueError, "byte bound"):
+            self.api.request(self.path, limit=5)
+        self.assertEqual(self.api.opener.open.call_count, 1)
+        self.sleep_mock.assert_not_called()
+
+    def test_retry_reacquires_redirect_without_forwarding_token(self):
+        def redirect(signature):
+            return self.http_error(302, {"Location": "https://storage.invalid/signed?sig=" + signature})
+        self.api.opener.open.side_effect = [redirect("first"), self.http_error(503),
+                                           redirect("second"), self.response(b"archive")]
+        self.assertEqual(self.api.request(self.path), b"archive")
+        requests = [call.args[0] for call in self.api.opener.open.call_args_list]
+        self.assertEqual([r.get_header("Authorization") for r in requests],
+                         ["Bearer fixture-secret", None, "Bearer fixture-secret", None])
+        self.assertEqual(requests[0].full_url, requests[2].full_url)
+        observations = json.dumps(self.api.read_retries)
+        self.assertNotIn("signed", observations)
+        self.assertNotIn("fixture-secret", observations)
+
+    def test_unsafe_redirect_and_excessive_redirects_still_fail(self):
+        for url in ("http://storage.invalid/payload", "https://user:secret@storage.invalid/payload",
+                    "https://storage.invalid:8443/payload"):
+            with self.subTest(url=url):
+                self.api.opener.open.side_effect = self.http_error(302, {"Location": url})
+                with self.assertRaisesRegex(ValueError, "unsafe artifact redirect"):
+                    self.api.request(self.path)
+        self.api.opener.open.side_effect = self.http_error(302, {"Location": "https://storage.invalid/payload"})
+        with self.assertRaisesRegex(ValueError, "too many artifact redirects"):
+            self.api.request(self.path)
+        self.sleep_mock.assert_not_called()
 
 
 class CollectorControls(unittest.TestCase):

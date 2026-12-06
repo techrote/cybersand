@@ -1,0 +1,41 @@
+--- a/native/src/material_renaissance002_living.inc
++++ b/native/src/material_renaissance002_living.inc
+@@ -178,19 +178,25 @@
+                 static_cast<std::uint16_t>(resource - donation - 1U), route, effects);
+         }
+ 
+-        const auto heading = static_cast<unsigned>(route & 3U);
+-        constexpr std::array<unsigned, 3> turns{{0, 1, 3}};
+-        for (const auto turn : turns) {
+-            const auto next = (heading + turn) & 3U;
+-            const auto nx = x + pipe[next].x, ny = y + pipe[next].y;
+-            if (cursor.visible(nx, ny) != material || state_a(nx, ny) != 0U) continue;
+-            if (!contact_chemistry_due) return wait();
+-            // A packet spends one unit per hop. Reverse travel is excluded;
+-            // loops can circulate only until that finite resource is exhausted.
+-            if (!write_kernel_cell(nx, ny, material,
+-                    static_cast<std::uint16_t>(resource - 1U),
+-                    static_cast<std::uint8_t>(128U | next), effects)) return false;
+-            (void)write_kernel_cell(x, y, material, 0U, route, effects);
++        // Rejected local-diffusion prototype: preserve finite potential, but
++        // divide a charge toward the lowest cardinal neighbor instead of moving
++        // a directed packet. Each exchange dissipates one resource unit.
++        std::optional<std::pair<std::int64_t, std::int64_t>> target;
++        unsigned lowest = resource;
++        for (const auto offset : pipe) {
++            const auto nx = x + offset.x, ny = y + offset.y;
++            if (cursor.visible(nx, ny) == material && state_a(nx, ny) + 1U < lowest) {
++                lowest = state_a(nx, ny);
++                target = std::pair{nx, ny};
++            }
++        }
++        if (target) {
++            if (!contact_chemistry_due) return wait();
++            const auto amount = static_cast<std::uint16_t>((resource - lowest) / 2U);
++            if (!write_kernel_cell(target->first, target->second, material,
++                    static_cast<std::uint16_t>(lowest + amount), 0U, effects)) return false;
++            (void)write_kernel_cell(x, y, material,
++                static_cast<std::uint16_t>(resource - amount - 1U), route, effects);
+             return true;
+         }
+         return false; // Occupied/dead-end packet sleeps; neighbor writes wake it.

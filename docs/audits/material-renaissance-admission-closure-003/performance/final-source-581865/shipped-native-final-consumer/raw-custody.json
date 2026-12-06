@@ -1,0 +1,432 @@
+{
+  "actual_shipped_members": "../../../independent-delivery-review/final-581865/owner-byte-observer/original-output/native-comparison/",
+  "archive_bytes": 1057168,
+  "archive_sha256": "d5948b4008238fe90670ba6870fb6c14dd19e3bea8c49e298b234b8ae050c706",
+  "complete_consumer_custody": "../../../independent-delivery-review/final-581865/full-independent/original-archive-parts.json",
+  "complete_delivery_evidence_commit": "5b4d4997eb1ef899d47a1a25686726341e0aa052",
+  "context_members": 7,
+  "members": {
+    "evidence/independent-windows/diagnostics.log": {
+      "bytes": 115,
+      "sha256": "6e2496f6aba2ddf66064d8f9238d647aa5e9afba1e935674d3dd95b16b47f6dc"
+    },
+    "evidence/independent-windows/diagnostics.receipt.json": {
+      "bytes": 517,
+      "sha256": "59dbd764a9ad64b3840d4e0b5eae3f5f340c833d4e674c892a1d435666c54fab"
+    },
+    "evidence/independent-windows/independent-execution.json": {
+      "bytes": 7045,
+      "sha256": "bba143207c37a4491386e044aa0ea469ddc5014f2edb76fd4da0050fe3e10d5e"
+    },
+    "evidence/independent-windows/native-comparison.log": {
+      "bytes": 1020,
+      "sha256": "a38185e4c0e28282bb7e2c17dfee03983e3d56be92fee9c99a39c9d7b05d6106"
+    },
+    "evidence/independent-windows/native-comparison.receipt.json": {
+      "bytes": 539,
+      "sha256": "30b6b58a8b451a556c3cf2a09329eab07b2ce0d19fe67fff09e9a73ca087858f"
+    },
+    "evidence/independent-windows/native-comparison/botanical-forest-512x512-w1-0-control.log": {
+      "bytes": 2116,
+      "sha256": "b133ff3d1691c35c13f502dc2eb835d473a92257ac192a11866838ee7ee7b0ef"
+    },
+    "evidence/independent-windows/native-comparison/botanical-forest-512x512-w1-1-candidate.log": {
+      "bytes": 2113,
+      "sha256": "d56a8a9be37b1728438f35be736fa13ff49b9f1f0946ce716f791b760148cd50"
+    },
+    "evidence/independent-windows/native-comparison/botanical-forest-512x512-w1-2-candidate.log": {
+      "bytes": 2113,
+      "sha256": "75614ff929c2cac626a64cee8376ae1814f720d2ba18bc219cd11aab9d4021e6"
+    },
+    "evidence/independent-windows/native-comparison/botanical-forest-512x512-w1-3-control.log": {
+      "bytes": 2116,
+      "sha256": "b926cbd287ec383916c37840f444d7b335c6671781f94bc637ff41ddd640d69c"
+    },
+    "evidence/independent-windows/native-comparison/botanical-fungal-512x512-w1-0-control.log": {
+      "bytes": 2101,
+      "sha256": "6ff2766f0b0877d6a24c2fc4e51427f1cf9194acf6d61cf1f03ffbb62ef82140"
+    },
+    "evidence/independent-windows/native-comparison/botanical-fungal-512x512-w1-1-candidate.log": {
+      "bytes": 2100,
+      "sha256": "fd874ec00f08f79410e5387a78c9bc780859e5c915ca2901781d6c88c327e6bb"
+    },
+    "evidence/independent-windows/native-comparison/botanical-fungal-512x512-w1-2-candidate.log": {
+      "bytes": 2102,
+      "sha256": "0446a3cb834a0df9d4206596a135038196a426f2a674b3320edce07c2351e3e7"
+    },
+    "evidence/independent-windows/native-comparison/botanical-fungal-512x512-w1-3-control.log": {
+      "bytes": 2101,
+      "sha256": "a6b2e25c38042ae73a5f399ae65f60f36834aedd0eeff32f16abff7ff6267833"
+    },
+    "evidence/independent-windows/native-comparison/botanical-monument-512x512-w1-0-control.log": {
+      "bytes": 2120,
+      "sha256": "fdc11c73a2ea8524a1afa3bb2f83de0dcb59d44ebe3815d53023c86a72d658b6"
+    },
+    "evidence/independent-windows/native-comparison/botanical-monument-512x512-w1-1-candidate.log": {
+      "bytes": 2118,
+      "sha256": "60439d72f87783b346e3b73753308e72af657a306b10979395b6d35bcc3a3e64"
+    },
+    "evidence/independent-windows/native-comparison/botanical-monument-512x512-w1-2-candidate.log": {
+      "bytes": 2118,
+      "sha256": "d1a94171e5204850ae35690d3292ceb63e8ed8421eb04cf39be2f6a5ccb21c02"
+    },
+    "evidence/independent-windows/native-comparison/botanical-monument-512x512-w1-3-control.log": {
+      "bytes": 2119,
+      "sha256": "dfa64d86bbc4395aa5443d988d0af1934a306df3662e8d53f21614c031465de8"
+    },
+    "evidence/independent-windows/native-comparison/report.json": {
+      "bytes": 656579,
+      "sha256": "8d0dc35ccf6efcb401940c5b5344c3bfe7f167327af3e89aff1fc90dc400dfe5"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-forest-512x512-w1/0-control/botanical-forest-512x512/events.jsonl.gz": {
+      "bytes": 20,
+      "sha256": "9e72928e7a01615b4cf090daa617b4ca9d68531748f887f323f695eb4ca3ef63"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-forest-512x512-w1/0-control/botanical-forest-512x512/raw-inventory.json": {
+      "bytes": 825,
+      "sha256": "5a424aab57ef7dfabd7694a589a7808da586730527e889e6cabc76786383010c"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-forest-512x512-w1/0-control/botanical-forest-512x512/seed-recipe.rects": {
+      "bytes": 757,
+      "sha256": "b3fd357eb9ffa4e1c538153a95b96ef51beab1c1c7e3c097bed22f37367104f5"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-forest-512x512-w1/0-control/botanical-forest-512x512/snapshots.jsonl.gz": {
+      "bytes": 1605,
+      "sha256": "7bb4bd2d12c0bb90907fe567e7e2a59c6f87750d22e8b8d74af23165ec247d24"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-forest-512x512-w1/0-control/botanical-forest-512x512/summary.json": {
+      "bytes": 2019,
+      "sha256": "4cd52a2bcdc6958b7dfdfcafd8afc3c3b3a3438ad95a2eacbad8e950db8adc26"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-forest-512x512-w1/0-control/botanical-forest-512x512/ticks.csv.gz": {
+      "bytes": 166156,
+      "sha256": "d94cb835ebbb85f3ca1a734683fd5db25b01f5487af50a65dde38bf1e04dfed9"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-forest-512x512-w1/0-control/measurement-contract.txt": {
+      "bytes": 2780,
+      "sha256": "319856e57abc63cfa6c667ebd256a9a050a5d161d4471a3473891daea73dc46d"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-forest-512x512-w1/1-candidate/botanical-forest-512x512/events.jsonl.gz": {
+      "bytes": 20,
+      "sha256": "9e72928e7a01615b4cf090daa617b4ca9d68531748f887f323f695eb4ca3ef63"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-forest-512x512-w1/1-candidate/botanical-forest-512x512/raw-inventory.json": {
+      "bytes": 825,
+      "sha256": "fe106da8ab8e3e40de53503e81ed431e0bad1431e047f92cbe238636941c21dd"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-forest-512x512-w1/1-candidate/botanical-forest-512x512/seed-recipe.rects": {
+      "bytes": 757,
+      "sha256": "b3fd357eb9ffa4e1c538153a95b96ef51beab1c1c7e3c097bed22f37367104f5"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-forest-512x512-w1/1-candidate/botanical-forest-512x512/snapshots.jsonl.gz": {
+      "bytes": 1612,
+      "sha256": "daf361272d845a4fc4753d86e6bdbbb6d2326b577bc27a9968d25ced258541c5"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-forest-512x512-w1/1-candidate/botanical-forest-512x512/summary.json": {
+      "bytes": 2015,
+      "sha256": "bc531928517d4c5eac1f90504ebe2b0d6026476171d5987f5ca6fac9ea7f3576"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-forest-512x512-w1/1-candidate/botanical-forest-512x512/ticks.csv.gz": {
+      "bytes": 159432,
+      "sha256": "06af6699bf04bf2eea126fbd2237f3c27acbb845504b8e25d0440a7fb281564d"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-forest-512x512-w1/1-candidate/measurement-contract.txt": {
+      "bytes": 2780,
+      "sha256": "01a7fa4ff1146943302e1103f3040aaccb41364a54dce4febd350be746257671"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-forest-512x512-w1/2-candidate/botanical-forest-512x512/events.jsonl.gz": {
+      "bytes": 20,
+      "sha256": "9e72928e7a01615b4cf090daa617b4ca9d68531748f887f323f695eb4ca3ef63"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-forest-512x512-w1/2-candidate/botanical-forest-512x512/raw-inventory.json": {
+      "bytes": 825,
+      "sha256": "d5594a1cedc1b624abf3da924551d54e88d72c38f02823693bf3022444a067a2"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-forest-512x512-w1/2-candidate/botanical-forest-512x512/seed-recipe.rects": {
+      "bytes": 757,
+      "sha256": "b3fd357eb9ffa4e1c538153a95b96ef51beab1c1c7e3c097bed22f37367104f5"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-forest-512x512-w1/2-candidate/botanical-forest-512x512/snapshots.jsonl.gz": {
+      "bytes": 1612,
+      "sha256": "daf361272d845a4fc4753d86e6bdbbb6d2326b577bc27a9968d25ced258541c5"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-forest-512x512-w1/2-candidate/botanical-forest-512x512/summary.json": {
+      "bytes": 2015,
+      "sha256": "4b473930624287babfdf0e61c2e8a493a3c86a60efad81a963b4274d3669fced"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-forest-512x512-w1/2-candidate/botanical-forest-512x512/ticks.csv.gz": {
+      "bytes": 159745,
+      "sha256": "6f63d31c9fd890ca6f2ae9f887a87a4091324dd10b2906bf1b954696433126d4"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-forest-512x512-w1/2-candidate/measurement-contract.txt": {
+      "bytes": 2780,
+      "sha256": "01a7fa4ff1146943302e1103f3040aaccb41364a54dce4febd350be746257671"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-forest-512x512-w1/3-control/botanical-forest-512x512/events.jsonl.gz": {
+      "bytes": 20,
+      "sha256": "9e72928e7a01615b4cf090daa617b4ca9d68531748f887f323f695eb4ca3ef63"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-forest-512x512-w1/3-control/botanical-forest-512x512/raw-inventory.json": {
+      "bytes": 825,
+      "sha256": "709173346a88e0b1953b3e48167876e84c8ce325e6132298f8dfaae1066f64d9"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-forest-512x512-w1/3-control/botanical-forest-512x512/seed-recipe.rects": {
+      "bytes": 757,
+      "sha256": "b3fd357eb9ffa4e1c538153a95b96ef51beab1c1c7e3c097bed22f37367104f5"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-forest-512x512-w1/3-control/botanical-forest-512x512/snapshots.jsonl.gz": {
+      "bytes": 1605,
+      "sha256": "7bb4bd2d12c0bb90907fe567e7e2a59c6f87750d22e8b8d74af23165ec247d24"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-forest-512x512-w1/3-control/botanical-forest-512x512/summary.json": {
+      "bytes": 2018,
+      "sha256": "b995e3022bf42b3bbfd10595a48b0552968a7eca8d47b4e702627c0115125ffe"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-forest-512x512-w1/3-control/botanical-forest-512x512/ticks.csv.gz": {
+      "bytes": 166666,
+      "sha256": "c56f419a5ce97744bfb522c72c021de8b4d27ce7311109f1d5037350d4c38231"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-forest-512x512-w1/3-control/measurement-contract.txt": {
+      "bytes": 2780,
+      "sha256": "319856e57abc63cfa6c667ebd256a9a050a5d161d4471a3473891daea73dc46d"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-fungal-512x512-w1/0-control/botanical-fungal-512x512/events.jsonl.gz": {
+      "bytes": 20,
+      "sha256": "9e72928e7a01615b4cf090daa617b4ca9d68531748f887f323f695eb4ca3ef63"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-fungal-512x512-w1/0-control/botanical-fungal-512x512/raw-inventory.json": {
+      "bytes": 824,
+      "sha256": "fcd10d495e65d769d8babce40b2d5ee60f4ee373f8470ebd0898d0edc4c127ed"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-fungal-512x512-w1/0-control/botanical-fungal-512x512/seed-recipe.rects": {
+      "bytes": 654,
+      "sha256": "ee1ab915744b6125b8d26760369037a87e710757c117bb4b3dc251adb77cb8bc"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-fungal-512x512-w1/0-control/botanical-fungal-512x512/snapshots.jsonl.gz": {
+      "bytes": 1229,
+      "sha256": "72fa52355f52c1d3e02f0774efe02e91c4004dff9aa7fabc5f7563619ce96076"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-fungal-512x512-w1/0-control/botanical-fungal-512x512/summary.json": {
+      "bytes": 2003,
+      "sha256": "fb43145e6d59952d47e6815888891e19f617fb1be6794f555b0a510ece48a1ae"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-fungal-512x512-w1/0-control/botanical-fungal-512x512/ticks.csv.gz": {
+      "bytes": 35985,
+      "sha256": "9f2a35d73f54a3bc7aac8cc9ee66d8e99352cfb82d71dbdd744c815127649bdd"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-fungal-512x512-w1/0-control/measurement-contract.txt": {
+      "bytes": 2780,
+      "sha256": "319856e57abc63cfa6c667ebd256a9a050a5d161d4471a3473891daea73dc46d"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-fungal-512x512-w1/1-candidate/botanical-fungal-512x512/events.jsonl.gz": {
+      "bytes": 20,
+      "sha256": "9e72928e7a01615b4cf090daa617b4ca9d68531748f887f323f695eb4ca3ef63"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-fungal-512x512-w1/1-candidate/botanical-fungal-512x512/raw-inventory.json": {
+      "bytes": 824,
+      "sha256": "137867be1209b3c71304c58e3e90db56a56655dd632329cba9feea5e497b6fe6"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-fungal-512x512-w1/1-candidate/botanical-fungal-512x512/seed-recipe.rects": {
+      "bytes": 654,
+      "sha256": "ee1ab915744b6125b8d26760369037a87e710757c117bb4b3dc251adb77cb8bc"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-fungal-512x512-w1/1-candidate/botanical-fungal-512x512/snapshots.jsonl.gz": {
+      "bytes": 1241,
+      "sha256": "5febe973380c3c8fc4e347704862212cde76c43eb15da8e4cb66777c44482b17"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-fungal-512x512-w1/1-candidate/botanical-fungal-512x512/summary.json": {
+      "bytes": 2002,
+      "sha256": "65246fa498d343eed7e090be83d18aae566ce48509b764d1f440ac2d351b92b7"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-fungal-512x512-w1/1-candidate/botanical-fungal-512x512/ticks.csv.gz": {
+      "bytes": 35221,
+      "sha256": "d7de399ca1bff3c9b723747a04318b915d99879f50a6827471c27977c6653759"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-fungal-512x512-w1/1-candidate/measurement-contract.txt": {
+      "bytes": 2780,
+      "sha256": "01a7fa4ff1146943302e1103f3040aaccb41364a54dce4febd350be746257671"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-fungal-512x512-w1/2-candidate/botanical-fungal-512x512/events.jsonl.gz": {
+      "bytes": 20,
+      "sha256": "9e72928e7a01615b4cf090daa617b4ca9d68531748f887f323f695eb4ca3ef63"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-fungal-512x512-w1/2-candidate/botanical-fungal-512x512/raw-inventory.json": {
+      "bytes": 824,
+      "sha256": "8a8bf9c54a9d07eb52fb230b59a4e9fabaa44808afd5aa35076dbde43b89a34a"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-fungal-512x512-w1/2-candidate/botanical-fungal-512x512/seed-recipe.rects": {
+      "bytes": 654,
+      "sha256": "ee1ab915744b6125b8d26760369037a87e710757c117bb4b3dc251adb77cb8bc"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-fungal-512x512-w1/2-candidate/botanical-fungal-512x512/snapshots.jsonl.gz": {
+      "bytes": 1241,
+      "sha256": "5febe973380c3c8fc4e347704862212cde76c43eb15da8e4cb66777c44482b17"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-fungal-512x512-w1/2-candidate/botanical-fungal-512x512/summary.json": {
+      "bytes": 2004,
+      "sha256": "b8d3ddaae3992665cb0394146b191d46f1ccfe464c048d7138e9ebd09f64e864"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-fungal-512x512-w1/2-candidate/botanical-fungal-512x512/ticks.csv.gz": {
+      "bytes": 34916,
+      "sha256": "b42ed27077d591e056bb6ef6509e9104f37d6e62dcfc76c2003d7a11b4170f60"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-fungal-512x512-w1/2-candidate/measurement-contract.txt": {
+      "bytes": 2780,
+      "sha256": "01a7fa4ff1146943302e1103f3040aaccb41364a54dce4febd350be746257671"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-fungal-512x512-w1/3-control/botanical-fungal-512x512/events.jsonl.gz": {
+      "bytes": 20,
+      "sha256": "9e72928e7a01615b4cf090daa617b4ca9d68531748f887f323f695eb4ca3ef63"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-fungal-512x512-w1/3-control/botanical-fungal-512x512/raw-inventory.json": {
+      "bytes": 824,
+      "sha256": "a95aed595a1156f0d5b541887c8a906cd763888dcfd024d9949a307ba651729d"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-fungal-512x512-w1/3-control/botanical-fungal-512x512/seed-recipe.rects": {
+      "bytes": 654,
+      "sha256": "ee1ab915744b6125b8d26760369037a87e710757c117bb4b3dc251adb77cb8bc"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-fungal-512x512-w1/3-control/botanical-fungal-512x512/snapshots.jsonl.gz": {
+      "bytes": 1229,
+      "sha256": "72fa52355f52c1d3e02f0774efe02e91c4004dff9aa7fabc5f7563619ce96076"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-fungal-512x512-w1/3-control/botanical-fungal-512x512/summary.json": {
+      "bytes": 2004,
+      "sha256": "947b3d02e9f17c8e15b4ad27ef6a72eb156702add1f3a267ab4b7e5f8add0827"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-fungal-512x512-w1/3-control/botanical-fungal-512x512/ticks.csv.gz": {
+      "bytes": 35971,
+      "sha256": "ffdc0154fae95917721d5eae0dfe72c2d9e102341030d0ac8692ae967b89f991"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-fungal-512x512-w1/3-control/measurement-contract.txt": {
+      "bytes": 2780,
+      "sha256": "319856e57abc63cfa6c667ebd256a9a050a5d161d4471a3473891daea73dc46d"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-monument-512x512-w1/0-control/botanical-monument-512x512/events.jsonl.gz": {
+      "bytes": 20,
+      "sha256": "9e72928e7a01615b4cf090daa617b4ca9d68531748f887f323f695eb4ca3ef63"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-monument-512x512-w1/0-control/botanical-monument-512x512/raw-inventory.json": {
+      "bytes": 825,
+      "sha256": "aaf71055f173d6a50b081f923a0fecb811afca7c560e84c186aec896d3e81081"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-monument-512x512-w1/0-control/botanical-monument-512x512/seed-recipe.rects": {
+      "bytes": 638,
+      "sha256": "1e4300c8ae503ceb81aa51c2298f0175ee8aacb76a39e7e2e83dc39a22cced19"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-monument-512x512-w1/0-control/botanical-monument-512x512/snapshots.jsonl.gz": {
+      "bytes": 1232,
+      "sha256": "3783ea03b0e11864ff578a19a03ee887324945c3ede63be3dcbcda32ac06a435"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-monument-512x512-w1/0-control/botanical-monument-512x512/summary.json": {
+      "bytes": 2022,
+      "sha256": "5a57ad819888f88fadb372bd6ea9857ad7462227360f9aef0b278bf63d073a44"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-monument-512x512-w1/0-control/botanical-monument-512x512/ticks.csv.gz": {
+      "bytes": 161061,
+      "sha256": "cdb222e7f20b1ba2c11ff35d35cd2e95c7aa915fd8c47f02c5d3285a6cf9e5e8"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-monument-512x512-w1/0-control/measurement-contract.txt": {
+      "bytes": 2780,
+      "sha256": "319856e57abc63cfa6c667ebd256a9a050a5d161d4471a3473891daea73dc46d"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-monument-512x512-w1/1-candidate/botanical-monument-512x512/events.jsonl.gz": {
+      "bytes": 20,
+      "sha256": "9e72928e7a01615b4cf090daa617b4ca9d68531748f887f323f695eb4ca3ef63"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-monument-512x512-w1/1-candidate/botanical-monument-512x512/raw-inventory.json": {
+      "bytes": 825,
+      "sha256": "2a6f00e267987defaca1d603fc885137fc91197d3b0836050744c2593563f1c6"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-monument-512x512-w1/1-candidate/botanical-monument-512x512/seed-recipe.rects": {
+      "bytes": 638,
+      "sha256": "1e4300c8ae503ceb81aa51c2298f0175ee8aacb76a39e7e2e83dc39a22cced19"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-monument-512x512-w1/1-candidate/botanical-monument-512x512/snapshots.jsonl.gz": {
+      "bytes": 1246,
+      "sha256": "fc4c2e2f683715dfc1f9ae3b56b8ee7f50996ea9fb0620e153a9edf313b90c38"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-monument-512x512-w1/1-candidate/botanical-monument-512x512/summary.json": {
+      "bytes": 2019,
+      "sha256": "d247835a97dabfceaac9e15e31710e9af54ef3510c4bab506098197d4b01d87e"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-monument-512x512-w1/1-candidate/botanical-monument-512x512/ticks.csv.gz": {
+      "bytes": 157801,
+      "sha256": "9aca9ee308ea59d4374513bb95e23be5b85aaf7d880187b7933a31a7f3dd7e1a"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-monument-512x512-w1/1-candidate/measurement-contract.txt": {
+      "bytes": 2780,
+      "sha256": "01a7fa4ff1146943302e1103f3040aaccb41364a54dce4febd350be746257671"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-monument-512x512-w1/2-candidate/botanical-monument-512x512/events.jsonl.gz": {
+      "bytes": 20,
+      "sha256": "9e72928e7a01615b4cf090daa617b4ca9d68531748f887f323f695eb4ca3ef63"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-monument-512x512-w1/2-candidate/botanical-monument-512x512/raw-inventory.json": {
+      "bytes": 825,
+      "sha256": "4823d1d7f13a0bba4bddb61939b3cd35de1af46e27da511ab4f40ded26a48f36"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-monument-512x512-w1/2-candidate/botanical-monument-512x512/seed-recipe.rects": {
+      "bytes": 638,
+      "sha256": "1e4300c8ae503ceb81aa51c2298f0175ee8aacb76a39e7e2e83dc39a22cced19"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-monument-512x512-w1/2-candidate/botanical-monument-512x512/snapshots.jsonl.gz": {
+      "bytes": 1246,
+      "sha256": "fc4c2e2f683715dfc1f9ae3b56b8ee7f50996ea9fb0620e153a9edf313b90c38"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-monument-512x512-w1/2-candidate/botanical-monument-512x512/summary.json": {
+      "bytes": 2020,
+      "sha256": "d1811d3b7e5004cd9f1b790cad523fd5c2f0433af9ebfaed379513ceb6dbdf01"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-monument-512x512-w1/2-candidate/botanical-monument-512x512/ticks.csv.gz": {
+      "bytes": 157102,
+      "sha256": "d9ea2f852162e010bc4dd554d855aa35eb14efe250e80239a115e9c41cf5b8d0"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-monument-512x512-w1/2-candidate/measurement-contract.txt": {
+      "bytes": 2780,
+      "sha256": "01a7fa4ff1146943302e1103f3040aaccb41364a54dce4febd350be746257671"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-monument-512x512-w1/3-control/botanical-monument-512x512/events.jsonl.gz": {
+      "bytes": 20,
+      "sha256": "9e72928e7a01615b4cf090daa617b4ca9d68531748f887f323f695eb4ca3ef63"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-monument-512x512-w1/3-control/botanical-monument-512x512/raw-inventory.json": {
+      "bytes": 825,
+      "sha256": "c5f4eb198d12c5051653e3a90c02da60d1c7663fa1fe6c43662bdd12b939830e"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-monument-512x512-w1/3-control/botanical-monument-512x512/seed-recipe.rects": {
+      "bytes": 638,
+      "sha256": "1e4300c8ae503ceb81aa51c2298f0175ee8aacb76a39e7e2e83dc39a22cced19"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-monument-512x512-w1/3-control/botanical-monument-512x512/snapshots.jsonl.gz": {
+      "bytes": 1232,
+      "sha256": "3783ea03b0e11864ff578a19a03ee887324945c3ede63be3dcbcda32ac06a435"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-monument-512x512-w1/3-control/botanical-monument-512x512/summary.json": {
+      "bytes": 2022,
+      "sha256": "e3d96ac49a72758cf5e59d1e4c94685531b6780618807dc39a62703b437c9de1"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-monument-512x512-w1/3-control/botanical-monument-512x512/ticks.csv.gz": {
+      "bytes": 162453,
+      "sha256": "b9e2a458ae45fe8dee4d8d5474a309944ef595349efa2a7e4ed1598fbcaedb8b"
+    },
+    "evidence/independent-windows/native-comparison/runs/botanical-monument-512x512-w1/3-control/measurement-contract.txt": {
+      "bytes": 2780,
+      "sha256": "319856e57abc63cfa6c667ebd256a9a050a5d161d4471a3473891daea73dc46d"
+    },
+    "evidence/independent-windows/owner-diagnostics/diagnostics.json": {
+      "bytes": 1085,
+      "sha256": "adbbc891d7801b525ba90cb7c8a3e98236a57063e17c278a374169c30a716b51"
+    },
+    "evidence/publication-consumer-review.json": {
+      "bytes": 1388,
+      "sha256": "3f07c9aa692ee8ee3a19def4ba96fb090f21e238f387d66ea1d3cfa901d7e9d3"
+    }
+  },
+  "original_consumer_artifact_id": 15716342504,
+  "original_consumer_zip_bytes": 32931763,
+  "original_consumer_zip_sha256": "527fe643f4d6c4c4c25f33efc8c42ea3fc5eb18d3cebafb43e1cbe437062e51b",
+  "raw_native_members": 97,
+  "schema": "cybersand.material-closure-003.shipped-native-raw-slice.v1",
+  "scope": "Lossless native subset only. Complete original consumer ZIP and all actual shipped binary bytes are separately retained by the production-delivery lane. This subset is not an evaluator archive."
+}

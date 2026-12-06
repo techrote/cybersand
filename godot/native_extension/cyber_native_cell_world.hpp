@@ -1,6 +1,7 @@
 #pragma once
 
 #include "cybersand/render_snapshot.hpp"
+#include "cyber_object_shard_lab.hpp"
 #include "cybersand/world.hpp"
 #include "cybersand/prepared_world.hpp"
 #include "cybersand/granular_contact_response.hpp"
@@ -16,10 +17,15 @@
 #include <godot_cpp/variant/string.hpp>
 #include <godot_cpp/variant/vector2.hpp>
 #include <godot_cpp/variant/vector2i.hpp>
+#include <godot_cpp/variant/rect2i.hpp>
 
+#include <algorithm>
 #include <array>
+#include <optional>
+#include <span>
 #include <cstdint>
 #include <memory>
+#include <thread>
 #include <vector>
 
 namespace godot {
@@ -39,11 +45,51 @@ public:
 
     [[nodiscard]] static std::int64_t auto_worker_threads(std::int64_t logical_threads);
     [[nodiscard]] static std::int64_t logical_processor_count();
+    // Short owner-thread polls; does not advance or access any World.
+    static void precise_delay_usec(std::int64_t usec);
+
+    // Value-only classification of detached published pixels, with no World
+    // access or simulation work. Empty result means no usable certificate.
+    [[nodiscard]] static PackedInt32Array presentation_particle_bounds(
+        const PackedByteArray& cells, Vector2i extent, std::int64_t channels);
 
     [[nodiscard]] static Dictionary gameplay_water_options();
     bool reset_demo_world(bool gameplay_water = false);
     [[nodiscard]] Dictionary get_default_demo_identity() const;
     [[nodiscard]] bool simulation_tick();
+    // One native-issued bounded interval; the caller remains the exclusive
+    // native owner. Every returned value is detached from native authority.
+    [[nodiscard]] Dictionary mechanical_owner_bind(const Dictionary& request);
+    [[nodiscard]] Dictionary mechanical_owner_retire(const Dictionary& request);
+    [[nodiscard]] Dictionary mechanical_interval_begin(const Dictionary& request);
+    [[nodiscard]] Dictionary mechanical_segment_prepare(const Dictionary& request);
+    [[nodiscard]] Dictionary mechanical_segment_commit(const Dictionary& identity,
+        const Array& poses, const Dictionary& workbench_sample = Dictionary());
+    [[nodiscard]] Dictionary mechanical_interval_complete(const Dictionary& request);
+    [[nodiscard]] Dictionary mechanical_interval_cancel(const Dictionary& request);
+    [[nodiscard]] Dictionary mechanical_interval_status() const;
+    // Optional same-World native operations, worker exclusive and value-only.
+    [[nodiscard]] Dictionary object_shard_attach(Rect2i bounds);
+    [[nodiscard]] Dictionary object_shard_status() const;
+    [[nodiscard]] Dictionary object_shard_snapshot(bool include_world = true);
+    [[nodiscard]] Dictionary object_shard_workbench_action(const Dictionary& request);
+    // Worker-only native edits and exact payload inspections in this SAME World.
+    [[nodiscard]] Dictionary object_shard_edit_cell(Vector2i cell, std::int64_t material,
+        std::int64_t state_a, std::int64_t state_b, std::int64_t temperature);
+    [[nodiscard]] Dictionary object_shard_inspect_cell(Vector2i cell) const;
+    [[nodiscard]] Dictionary object_shard_prepare_next();
+    [[nodiscard]] Dictionary object_shard_cancel_precommit(const Dictionary& request);
+    [[nodiscard]] Dictionary object_shard_acknowledge(const Dictionary& receipt);
+    [[nodiscard]] Dictionary object_shard_accept_motion(const Array& poses);
+    [[nodiscard]] Dictionary object_shard_constrain_motion(const Array& poses, const String& policy,
+        const Array& owner_ids = Array());
+    [[nodiscard]] Dictionary object_shard_accept_workbench_motion(const Array& poses,
+        const PackedFloat64Array& states, const PackedFloat64Array& geometry, const Array& bodies,
+        std::int64_t session, std::int64_t epoch);
+    [[nodiscard]] Dictionary object_shard_erase_shard(const Dictionary& receipt);
+    [[nodiscard]] Dictionary object_shard_ignite_shard(std::int64_t id,
+        std::int64_t generation, std::int64_t cell);
+    [[nodiscard]] bool object_shard_retire();
     [[nodiscard]] bool has_failed() const;
     [[nodiscard]] std::int64_t get_attempted_tick_index() const;
     void emit_disc(std::int64_t centre_x, std::int64_t centre_y,
@@ -66,6 +112,8 @@ public:
     // Editing callers must still check rigid_body_id_at before mutating a cell.
     [[nodiscard]] std::int64_t stored_material_at(std::int64_t x, std::int64_t y) const;
     [[nodiscard]] std::int64_t rigid_body_id_at(std::int64_t x, std::int64_t y) const;
+    // Exclusive Workbench owner only. A bounded, versioned value-in/value-out slice.
+    [[nodiscard]] Dictionary paint_authoring_slice_v1(const Dictionary& request);
     [[nodiscard]] bool box_collides(Vector2 origin, Vector2 size) const;
     [[nodiscard]] bool character_box_collides(Vector2 origin, Vector2 size, std::int64_t mode) const;
     [[nodiscard]] std::int64_t character_disturb_granular(
@@ -132,6 +180,7 @@ public:
     bool water_experiment_erase_rect(Vector2i origin, Vector2i size);
     [[nodiscard]] Dictionary water_experiment_observation(
         Vector2i origin, Vector2i size) const;
+    [[nodiscard]] Dictionary inspect_material_census(std::int64_t maximum_cells) const;
     // LCB-001 pressure_flow_v1 (#200) inspection. Serialized owner-only reads of
     // immutable values; nothing exposes live World storage.
     [[nodiscard]] String get_physical_state_hash() const;
@@ -178,6 +227,40 @@ private:
     // Both adapters must be called by the same exclusive tick-boundary owner.
     friend class CyberDemoBridge;
 
+    enum class MechanicalPhase : std::uint8_t {
+        Idle, Ready, Prepared, AwaitingNativeTick, Complete, Cancelled, Partial, Held, Retired
+    };
+    struct MechanicalMaterialOwner {
+        std::uint64_t session{}, id{}, generation{}, material_revision{}, geometry_revision{};
+    };
+    struct MechanicalInterval {
+        MechanicalPhase phase{MechanicalPhase::Idle};
+        std::thread::id owner{};
+        std::uint64_t lease_sequence{}, native_lease{}, interval_id{}, generation{};
+        std::uint64_t native_generation{}, shard_session{}, world_incarnation{}, native_tick{};
+        std::uint64_t initial_physics_step{}, physics_step{}, prepared_revision{}, prepared_material_revision{};
+        std::uint64_t initial_revision{}, initial_material_revision{};
+        std::array<MechanicalMaterialOwner, cybersand::object_shard::kMaximumShards> initial_material_owners{};
+        std::size_t initial_material_owner_count{};
+        std::uint32_t segment_count{}, completed_segments{}, committed_native_operations{};
+        double interval_delta{}, consumed_delta{}, prepared_delta{};
+        bool bound{}, material_effects_committed{}, occupancy_committed{}, internal_operation{}, committing_tick{};
+        bool material_frontier_recorded{};
+        Array prepared_cohort;
+        String fault;
+    };
+    MechanicalInterval mechanical_{};
+    [[nodiscard]] bool mechanical_mutation_fenced() const noexcept;
+    [[nodiscard]] bool mechanical_owner() const noexcept;
+    [[nodiscard]] bool mechanical_world_matches() const;
+    [[nodiscard]] bool mechanical_capture_material_frontier();
+    [[nodiscard]] bool mechanical_material_changed() const;
+    [[nodiscard]] bool mechanical_base_matches(const Dictionary& request) const;
+    [[nodiscard]] Dictionary mechanical_identity(bool prepared) const;
+    [[nodiscard]] Dictionary mechanical_readback() const;
+    [[nodiscard]] Dictionary mechanical_result(bool accepted, const char* reason) const;
+    [[nodiscard]] Dictionary mechanical_hold(const char* reason);
+
     struct BodyState {
         std::uint16_t id = 0;
         Vector2 center{};
@@ -196,6 +279,10 @@ private:
 
     struct BodyObservation {
         Vector2 impulse{};
+        // Angular impulse about this occupancy proxy's sampled world centre,
+        // in linear-impulse units times one native cell. Workbench combines
+        // it with the proxy-to-coherent-COM moment exactly once.
+        double impulse_moment = 0.0;
         Vector2 bearing{};
         Vector2 correction{};
         std::uint64_t contacts = 0;
@@ -226,6 +313,23 @@ private:
     [[nodiscard]] double water_push_scale(cybersand::Material material, std::int32_t x, std::int32_t y) const;
 
     std::unique_ptr<cybersand::World> world_;
+    // Destroy before any World replacement. Never owns or ticks another World.
+    Ref<CyberObjectShardLab> shard_lab_;
+    std::thread::id shard_owner_thread_{};
+    bool shard_quarantined_{};
+    std::vector<std::uint16_t> shard_gcr_mask_;
+    std::vector<cybersand::World::TransientCompositionCell> shard_gcr_cells_;
+    [[nodiscard]] bool shard_owner() const noexcept {
+        return world_ && shard_lab_.is_valid() && shard_lab_->coordinator_ &&
+            shard_lab_->coordinator_->same_world_attached(*world_) &&
+            std::this_thread::get_id() == shard_owner_thread_;
+    }
+    [[nodiscard]] bool shard_retains_inventory() const noexcept {
+        return shard_lab_.is_valid() && shard_lab_->coordinator_ &&
+            !shard_lab_->coordinator_->can_detach();
+    }
+    void retire_shard_for_world_replacement() noexcept;
+    [[nodiscard]] bool compose_shard_with_workbench_occupancy();
     std::unique_ptr<cybersand::RenderSnapshotExchange> render_exchange_;
     // Captured once by the external owner during adapter construction. Native
     // pool tasks never access ProjectSettings or any Godot object.
@@ -234,6 +338,11 @@ private:
     cybersand::TickStats last_stats_{};
     BodyStates current_bodies_{};
     BodyStates previous_bodies_{};
+    // Inclusive highest valid ID, not population count: sparse authored IDs
+    // remain valid. Every replacement/reset updates these together with storage.
+    std::size_t current_body_high_water_ = 0;
+    std::size_t previous_body_high_water_ = 0;
+    std::size_t observation_high_water_ = 0;
     std::array<BodyObservation, cybersand::World::kMaximumTransientBodies + 1U> observations_{};
     std::vector<std::int32_t> raster_indices_;
     mutable PackedByteArray render_cells_;
@@ -280,6 +389,7 @@ private:
         std::int32_t first = 0, count = 0;
         double budget = 20, gravity = 0;
         bool external_drive = false;
+        Vector2 local_com{};
     };
     struct WorkbenchSample {
         BodyStates proxies{};
@@ -287,6 +397,28 @@ private:
         std::array<WorkbenchBody,kWorkbenchBodies + 1> owners{};
         std::array<std::uint16_t,cybersand::World::kMaximumTransientBodies + 1> owner_of{};
         std::int64_t session = 0, epoch = 0;
+        // Bounds include every slot touched during a partial parse. Failed
+        // admission must be cleared before retry just like a successful roster.
+        std::size_t proxy_high_water = 0, owner_high_water = 0;
+        void clear_active() noexcept {
+            std::fill_n(proxies.begin(), proxy_high_water + 1, BodyState{});
+            std::fill_n(geometry.begin(), proxy_high_water + 1, std::array<double,4>{});
+            std::fill_n(owner_of.begin(), proxy_high_water + 1, std::uint16_t{});
+            std::fill_n(owners.begin(), owner_high_water + 1, WorkbenchBody{});
+            proxy_high_water = owner_high_water = 0;
+            session = epoch = 0;
+        }
+        void assign_active(const WorkbenchSample& other) noexcept {
+            const auto proxy_count = std::max(proxy_high_water, other.proxy_high_water) + 1;
+            const auto owner_count = std::max(owner_high_water, other.owner_high_water) + 1;
+            std::copy_n(other.proxies.begin(), proxy_count, proxies.begin());
+            std::copy_n(other.geometry.begin(), proxy_count, geometry.begin());
+            std::copy_n(other.owner_of.begin(), proxy_count, owner_of.begin());
+            std::copy_n(other.owners.begin(), owner_count, owners.begin());
+            proxy_high_water = other.proxy_high_water;
+            owner_high_water = other.owner_high_water;
+            session = other.session; epoch = other.epoch;
+        }
     };
     struct Workbench {
         String response;
@@ -355,10 +487,15 @@ private:
         String source_checkpoint_sha256;
         std::uint64_t source_checkpoint_tick = 0;
         bool continuation = false, continuation_dirty = false;
+        // physical_state_hash() of the private candidate, captured once in
+        // its facts after the last construction write. Pending Worlds are only
+        // read (const) until commit or discard. Unset for continuations.
+        std::optional<std::uint64_t> candidate_physical_hash;
         BodyStates initial_bodies{};
         PackedFloat32Array initial_body_input;
         String initial_body_digest, workbench_initial_digest;
         std::uint64_t token = 0, retained_generation = 0, retained_revision = 0, retained_hash = 0;
+        bool retains_cells = false;
         Vector2i origin{}, size{};
         bool cadence = false, adhesion = true, window = true;
         bool reset_demo_coupling = false;
@@ -416,13 +553,21 @@ private:
     void refresh_simulation_region();
     void refresh_render_cells() const;
     void clear_observations();
-    static void parse_body_state_values(BodyStates& out, const PackedFloat32Array& states, bool strict);
+    void reset_body_states() noexcept;
+    void replace_body_states(const BodyStates& states,
+        std::size_t high_water_bound = cybersand::World::kMaximumTransientBodies) noexcept;
+    void retain_previous_body_states() noexcept;
+    static std::size_t parse_body_state_values(BodyStates& out, const PackedFloat32Array& states,
+        bool strict, std::size_t clear_high_water = cybersand::World::kMaximumTransientBodies);
     [[nodiscard]] static PackedInt32Array hard_surface_chunks_from_cells(const PackedByteArray& cells, Vector2i extent);
+    // The same packed tiles from World::copy_hard_surface_bits rows.
+    [[nodiscard]] static PackedInt32Array hard_surface_chunks_from_rows(std::span<const std::uint64_t> rows, Vector2i extent);
     // Diagnostic: the chunk packet rebuilt in full from the display projection.
     [[nodiscard]] PackedInt32Array diagnostic_full_hard_surface_chunk_rectangles() const;
     [[nodiscard]] Dictionary diagnostic_hard_surface_packet_stats() const;
     static void rasterize_transform_in(cybersand::World& world, Vector2i extent, std::vector<std::int32_t>* indices,
-        std::uint16_t body_id, Vector2 center, double rotation, Vector2 half_size);
+        std::uint16_t body_id, Vector2 center, double rotation, Vector2 half_size,
+        std::vector<std::uint16_t>* staging_mask = nullptr);
     void parse_body_states(const PackedFloat32Array& states);
     void rasterize_body(const BodyState& body);
     void rasterize_body_sweep(const BodyState& body, const BodyState& previous);
@@ -447,7 +592,7 @@ private:
                                                 std::int32_t target_x,
                                                 std::int32_t target_y,
                                                 std::uint16_t source_body_id) const;
-    void record_impulse(std::uint16_t body_id, Vector2 impulse);
+    void record_impulse_at(std::uint16_t body_id, Vector2 impulse, Vector2 world_point);
     [[nodiscard]] static std::int32_t symmetric_probe_offset(std::int32_t index);
     [[nodiscard]] bool in_bounds(std::int64_t x, std::int64_t y) const;
 };

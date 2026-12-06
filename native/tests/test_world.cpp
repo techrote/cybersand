@@ -1,4 +1,6 @@
 #include "cybersand/c_api.h"
+#include "cybersand/bit_rows.hpp"
+#include "cybersand/hard_surface_rectangles.hpp"
 #include "cybersand/demo_snapshot.hpp"
 #include "cybersand/interaction_rules.hpp"
 #include "cybersand/material_appearance.hpp"
@@ -11,14 +13,17 @@
 #include <atomic>
 #include <cmath>
 #include <cstdint>
+#include <cstdio>
 #include <exception>
 #include <iostream>
+#include <iterator>
 #include <limits>
 #include <memory>
 #include <stdexcept>
 #include <string_view>
 #include <thread>
 #include <tuple>
+#include <unordered_map>
 #include <utility>
 #include <vector>
 
@@ -1999,7 +2004,7 @@ void test_sandspiel_material_catalog() {
     }
 
     const auto descriptors = cybersand::MaterialRules::descriptors();
-    require(descriptors.size() == 132, "MaterialRules descriptor span has the wrong extent");
+    require(descriptors.size() == 198, "MaterialRules descriptor span has the wrong extent");
     cybersand_material_info info{};
     require(cybersand_material_get_info(static_cast<std::uint16_t>(Material::Lava), &info) == 1,
             "C API could not query imported material information");
@@ -2007,6 +2012,19 @@ void test_sandspiel_material_catalog() {
             "C API material status is incorrect");
     require(cybersand_material_get_info(10, &info) == 0,
             "C API accepted the reserved material identifier");
+    for (std::uint16_t id = 132; id <= 197; ++id) {
+        require(cybersand_material_get_info(id, &info) == 1 && info.id == id &&
+                    info.current_rule_available == 1,
+                "C API failed to preserve an appended Renaissance or botanical identity");
+        if (id >= 167) {
+            const auto& definition = descriptors[id];
+            require(definition.kernel == cybersand::RuleKernel::Megaflora &&
+                        definition.maximum_write_radius == 1,
+                    "botanical descriptor changed its bounded cellular kernel");
+        }
+    }
+    require(cybersand_material_get_info(198, &info) == 0,
+            "C API admitted the isolated authoring identity into production");
 }
 
 void test_themed_static_material_catalog() {
@@ -2067,7 +2085,7 @@ void test_themed_combustibles_reuse_bounded_kernel() {
 
 void test_building_material_catalog() {
     for (std::uint16_t id = static_cast<std::uint16_t>(cybersand::kFirstBuildingMaterial);
-         id < cybersand::kMaterialDefinitions.size(); ++id) {
+         id <= static_cast<std::uint16_t>(Material::HeatShieldTile); ++id) {
         const auto material = static_cast<Material>(id);
         const auto& definition = cybersand::material_definition(material);
         require(cybersand::valid_material(id) && definition.valid && !definition.name.empty(),
@@ -2235,22 +2253,24 @@ void test_building_inert_controls_stay_inert() {
 
 void test_building_level_snapshot_round_trip() {
     // Exercise the actual CYSD1 constructor and payload boundary. In particular,
-    // the new IDs cross both the old maximum of 80 and the signed-byte boundary.
+    // the building, Renaissance and botanical IDs cross the old maxima 80/131/166
+    // and signed-byte boundary. This legacy level carrier uses byte-sized state;
+    // full botanical developmental continuation has separate physical-state tests.
     std::vector<std::int32_t> rectangles;
-    for (std::int32_t id = 81; id <= 131; ++id) {
+    for (std::int32_t id = 81; id <= 197; ++id) {
         rectangles.insert(rectangles.end(), {id - 81, 8, 1, 1, id});
     }
     WorldConfig config;
     auto original = cybersand::demo::construct(config, rectangles);
-    for (std::int32_t id = 81; id <= 131; ++id) {
+    for (std::int32_t id = 81; id <= 197; ++id) {
         const auto material = static_cast<Material>(id);
         const auto x = id - 81;
         require(original->stored_material(x, 8) == material,
-                "CYSD1 constructor rejected or truncated a building material");
+                "CYSD1 constructor rejected or truncated an appended material");
         // Compact burn/condition bytes and negative/positive temperature must
         // survive saving even when a material's presentation ignores them.
         require(original->set_cell_state(x, 8, material, 7U, 91U),
-                "building snapshot fixture could not set compact condition");
+                "extended catalogue snapshot fixture could not set compact condition");
         original->set_temperature(x, 8, static_cast<std::int16_t>(id % 2 ? -321 : 654));
     }
     std::vector<std::uint8_t> bytes(cybersand::demo::kPayloadBytes);
@@ -2259,18 +2279,18 @@ void test_building_level_snapshot_round_trip() {
     auto restored = cybersand::demo::reconstruct(config, bytes);
     std::vector<std::uint8_t> copied(cybersand::demo::kPayloadBytes);
     cybersand::demo::copy_level(*restored, copied);
-    require(copied == bytes, "CYSD1 building level did not round-trip byte-exactly");
-    for (std::int32_t id = 81; id <= 131; ++id) {
+    require(copied == bytes, "CYSD1 extended catalogue level did not round-trip byte-exactly");
+    for (std::int32_t id = 81; id <= 197; ++id) {
         const auto x = id - 81;
         require(restored->stored_material(x, 8) == static_cast<Material>(id) &&
                     restored->stored_state_a(x, 8) == 7U &&
                     restored->stored_state_b(x, 8) == 91U &&
                     restored->temperature(x, 8) == (id % 2 ? -321 : 654),
-                "CYSD1 building level lost material, condition or temperature");
+                "CYSD1 extended catalogue level lost material, condition or temperature");
     }
 
     for (const std::int32_t invalid_id : {
-             -1, 10, 132, 255, 256, 65536,
+             -1, 10, 198, 255, 256, 65536,
              std::numeric_limits<std::int32_t>::min(),
              std::numeric_limits<std::int32_t>::max()}) {
         require(!cybersand::demo::valid_material(invalid_id),
@@ -2287,7 +2307,7 @@ void test_building_level_snapshot_round_trip() {
     // Put the bad value at the end so validation must inspect the entire
     // payload before a replacement World can be constructed.
     const auto last_cell = bytes.size() - cybersand::demo::kCellBytes;
-    for (const auto invalid_id : std::array<std::uint8_t, 3>{10U, 132U, 255U}) {
+    for (const auto invalid_id : std::array<std::uint8_t, 3>{10U, 198U, 255U}) {
         bytes[last_cell] = invalid_id;
         bool rejected = false;
         try {
@@ -3825,6 +3845,259 @@ void test_hard_surface_bits_match_projection() {
     require(refused, "non-multiple-of-64 hard-surface region accepted");
 }
 
+// Verbatim reference of the original byte-projection rectangle builder
+// (CyberNativeCellWorld::hard_surface_chunks_from_cells before the bit core).
+static std::vector<std::int32_t> reference_hard_surface_chunks(const std::vector<std::uint8_t>& cells,
+                                                               std::int32_t width, std::int32_t height) {
+    struct Rectangle { std::int32_t x = 0, y = 0, width = 0, height = 0; };
+    constexpr std::int32_t chunk_size = 64;
+    const auto columns = width / chunk_size, rows = height / chunk_size, count = columns * rows;
+    const auto key_of = [](std::int32_t x, std::int32_t w) {
+        return (static_cast<std::uint64_t>(static_cast<std::uint32_t>(x)) << 32U) | static_cast<std::uint32_t>(w);
+    };
+    std::vector<std::vector<Rectangle>> chunks(static_cast<std::size_t>(count));
+    for (std::int32_t cy = 0; cy < rows; ++cy) for (std::int32_t cx = 0; cx < columns; ++cx) {
+        auto& completed = chunks[static_cast<std::size_t>(cy * columns + cx)];
+        std::unordered_map<std::uint64_t, Rectangle> active, next;
+        for (auto y = cy * chunk_size; y < (cy + 1) * chunk_size; ++y) {
+            next.clear();
+            auto x = cx * chunk_size;
+            const auto end = x + chunk_size;
+            while (x < end) {
+                while (x < end && !cybersand::MaterialRules::is_hard_surface(static_cast<Material>(cells[y * width + x]))) ++x;
+                if (x >= end) break;
+                const auto first = x;
+                while (x < end && cybersand::MaterialRules::is_hard_surface(static_cast<Material>(cells[y * width + x]))) ++x;
+                const auto key = key_of(first, x - first);
+                const auto previous = active.find(key);
+                next.emplace(key, previous == active.end() ? Rectangle{first, y, x - first, 1}
+                    : Rectangle{previous->second.x, previous->second.y, previous->second.width, previous->second.height + 1});
+            }
+            for (const auto& [key, rectangle] : active) if (!next.contains(key)) completed.push_back(rectangle);
+            active.swap(next);
+        }
+        for (const auto& [key, rectangle] : active) completed.push_back(rectangle);
+        std::sort(completed.begin(), completed.end(), [](const Rectangle& l, const Rectangle& r) {
+            if (l.y != r.y) return l.y < r.y;
+            if (l.x != r.x) return l.x < r.x;
+            if (l.height != r.height) return l.height < r.height;
+            return l.width < r.width;
+        });
+    }
+    std::vector<std::int32_t> packed{count};
+    std::size_t total = 0;
+    for (const auto& c : chunks) total += c.size();
+    packed.resize(static_cast<std::size_t>(count + 2) + total * 4U);
+    auto cursor = static_cast<std::size_t>(count + 2);
+    for (std::size_t i = 0; i < chunks.size(); ++i) {
+        packed[1U + i] = static_cast<std::int32_t>(cursor);
+        for (const auto& r : chunks[i]) { packed[cursor++] = r.x; packed[cursor++] = r.y; packed[cursor++] = r.width; packed[cursor++] = r.height; }
+    }
+    packed[1U + chunks.size()] = static_cast<std::int32_t>(cursor);
+    return packed;
+}
+
+// copy_hard_surface_bits places every bit through bit_rows::position; this
+// exercises that production arithmetic at and beyond 2^32 without a
+// multi-gigabyte destination.
+void test_hard_surface_bit_positions_beyond_32_bits() {
+    using cybersand::bit_rows::position;
+    const std::int64_t two32 = std::int64_t{1} << 32;
+    const std::int64_t offsets[] = {0, 1, 63, 64, 65, two32 - 65, two32 - 64, two32 - 1, two32, two32 + 1,
+                                    two32 + 63, two32 + 64, two32 + 127, 3 * two32 + 5, (std::int64_t{1} << 37) - 1};
+    std::size_t narrowed_divergences = 0;
+    for (const auto offset : offsets) {
+        const auto at = position(offset);
+        const auto exact = static_cast<std::uint64_t>(offset);
+        require(static_cast<std::uint64_t>(at.word) == exact / 64U && at.bit == exact % 64U,
+                "hard-surface bit position differs from exact 64-bit word/bit");
+        // The original arithmetic narrowed the offset to size_t first.
+        const auto narrowed = static_cast<std::size_t>(offset);
+        if (static_cast<std::uint64_t>(narrowed / 64U) != exact / 64U) ++narrowed_divergences;
+    }
+    if (sizeof(std::size_t) < sizeof(std::uint64_t))
+        require(narrowed_divergences == 7U, "original narrowed bit arithmetic must diverge for every offset >= 2^32 here");
+    else
+        require(narrowed_divergences == 0U, "64-bit hosts cannot observe the narrowing defect");
+    std::printf("[info] bit-row positions: %zu-bit size_t; original narrowed arithmetic wrong for %zu of %zu offsets\n",
+                sizeof(std::size_t) * 8U, narrowed_divergences, std::size(offsets));
+}
+
+void test_hard_surface_bits_boundaries() {
+    WorldConfig config{};
+    config.worker_threads = 1;
+    World world(config);
+    // Hard cells straddle chunk seams on both sides of zero (chunk 128).
+    world.reserve_region({-256, -256, 512, 512});
+    std::uint8_t hard = 0;
+    for (unsigned id = 1; id < 256U && hard == 0U; ++id)
+        if (cybersand::MaterialRules::is_hard_surface(static_cast<Material>(id))) hard = static_cast<std::uint8_t>(id);
+    require(hard != 0U, "fixture has a hard-surface material");
+    for (std::int64_t y = -200; y < 200; ++y)
+        for (std::int64_t x = -250; x < 250; ++x)
+            if ((x * 3 + y * 5 + 1000) % 7 < 3 || x == -129 || x == -128 || x == 127 || x == 128 || y == -1 || y == 0)
+                world.set(x, y, static_cast<Material>(hard));
+    const cybersand::RectI64 region{-192, -130, 448, 260}; // crosses four chunk columns and both signs
+    std::vector<std::uint64_t> bits(static_cast<std::size_t>(region.width / 64 * region.height), ~std::uint64_t{0});
+    world.copy_hard_surface_bits(region, bits);
+    for (std::int64_t y = 0; y < region.height; ++y)
+        for (std::int64_t x = 0; x < region.width; ++x) {
+            const bool expected = cybersand::MaterialRules::is_hard_surface(world.stored_material(region.x + x, region.y + y));
+            const auto word = bits[static_cast<std::size_t>(y * (region.width / 64) + x / 64)];
+            require(((word >> (x % 64)) & 1U) == (expected ? 1U : 0U), "cross-chunk/negative hard-surface bit differs");
+        }
+
+    // Sentinel no-partial-write: every refusal precedes any destination word.
+    constexpr std::uint64_t sentinel = 0xA5A5A5A5A5A5A5A5ULL;
+    std::vector<std::uint64_t> guard(16, sentinel);
+    const auto untouched = [&] { return std::all_of(guard.begin(), guard.end(), [](std::uint64_t v) { return v == sentinel; }); };
+    const auto refuses = [&](cybersand::RectI64 r, std::size_t size, const char* message) {
+        bool refused = false;
+        try { world.copy_hard_surface_bits(r, std::span<std::uint64_t>{guard.data(), size}); }
+        catch (const std::logic_error&) { refused = true; }
+        catch (const std::overflow_error&) { refused = true; }
+        require(refused && untouched(), message);
+    };
+    constexpr auto kMax = std::numeric_limits<std::int64_t>::max();
+    constexpr auto kMin = std::numeric_limits<std::int64_t>::min();
+    refuses({0, 0, 0, 1}, 16, "zero hard-surface width accepted or written");
+    refuses({0, 0, -64, 1}, 16, "negative hard-surface width accepted or written");
+    refuses({0, 0, 64, 0}, 16, "zero hard-surface height accepted or written");
+    refuses({0, 0, 64, -1}, 16, "negative hard-surface height accepted or written");
+    refuses({0, 0, 100, 1}, 16, "non-multiple-of-64 hard-surface width accepted or written");
+    refuses({0, 0, 63, 1}, 16, "sub-word hard-surface width accepted or written");
+    // Word count 2^32 truncates to zero on 32-bit size_t (then divides by it).
+    refuses({0, 0, std::int64_t{64} << 32, 1}, 16, "word count truncating on 32-bit accepted or written");
+    refuses({0, 0, 64, (std::int64_t{1} << 32) + 1}, 16, "height exceeding 32-bit size_t accepted or written");
+    refuses({0, 0, 128, 8}, 15, "undersized hard-surface destination accepted or written");
+    refuses({0, 0, std::int64_t{64} << 31, std::int64_t{1} << 34}, 16, "overflowing hard-surface product accepted or written");
+    refuses({kMax - 62, 0, 64, 1}, 16, "last included x beyond int64 accepted or written");
+    refuses({0, kMax, 64, 2}, 16, "last included y beyond int64 accepted or written");
+    refuses({kMax, kMax, 64, 1}, 16, "maximal x origin with full word accepted or written");
+    require(untouched(), "refusals left the destination untouched");
+
+    // Boundary regions whose exclusive end is not representable succeed.
+    std::vector<std::uint64_t> edge(2, sentinel);
+    world.copy_hard_surface_bits({kMax - 63, kMax - 1, 64, 2}, edge);
+    require(edge[0] == 0U && edge[1] == 0U, "maximal representable region reads non-resident Empty");
+    edge.assign(2, sentinel);
+    world.copy_hard_surface_bits({kMin, kMin, 128, 1}, edge);
+    require(edge[0] == 0U && edge[1] == 0U, "minimal coordinate region reads non-resident Empty");
+    std::vector<std::uint64_t> exact(16, sentinel);
+    world.copy_hard_surface_bits({-128, -1, 128, 8}, exact); // exact capacity, crosses x/y zero
+    for (std::int64_t y = 0; y < 8; ++y)
+        for (std::int64_t x = 0; x < 128; ++x) {
+            const bool expected = cybersand::MaterialRules::is_hard_surface(world.stored_material(-128 + x, -1 + y));
+            require(((exact[static_cast<std::size_t>(y * 2 + x / 64)] >> (x % 64)) & 1U) == (expected ? 1U : 0U),
+                    "exact-capacity hard-surface bits differ");
+        }
+}
+
+void test_copy_stored_cells_matches_per_cell_reads() {
+    WorldConfig config{};
+    config.worker_threads = 1;
+    World world(config);
+    world.reserve_region({0, 0, 256, 128});
+    world.reserve_temperature_region({0, 0, 256, 128});
+    for (std::int64_t y = 0; y < 128; ++y)
+        for (std::int64_t x = 0; x < 256; ++x) {
+            const auto id = static_cast<std::uint8_t>((x * 5 + y * 11) % 132);
+            if (id == 10) continue;
+            const auto material = static_cast<Material>(id);
+            if (material == Material::Water)
+                require(world.set_cell_state(x, y, Material::Water, static_cast<std::uint16_t>(1 + (x + y) % 200), 3),
+                        "fractional Water accepted");
+            else
+                world.set(x, y, material);
+            if ((x + 3 * y) % 17 == 0) world.set_temperature(x, y, static_cast<std::int16_t>(-40 + (x % 90)));
+        }
+    const cybersand::RectI64 region{-64, -32, 384, 192}; // non-resident chunks on every side
+    std::vector<World::StoredCellValue> values(static_cast<std::size_t>(region.width * region.height));
+    world.copy_stored_cells(region, values);
+    std::size_t nonambient = 0;
+    for (std::int64_t y = 0; y < region.height; ++y)
+        for (std::int64_t x = 0; x < region.width; ++x) {
+            const auto wx = region.x + x, wy = region.y + y;
+            const auto& value = values[static_cast<std::size_t>(y * region.width + x)];
+            require(value.material == world.stored_material(wx, wy) && value.state_a == world.stored_state_a(wx, wy) &&
+                        value.state_b == world.stored_state_b(wx, wy) && value.temperature == world.stored_temperature(wx, wy),
+                    "bulk stored lanes differ from per-cell stored reads");
+            nonambient += value.temperature != config.ambient_temperature ? 1U : 0U;
+        }
+    require(nonambient > 0U, "fixture must contain non-ambient temperatures");
+    // Boundary and no-partial-write controls: every refusal precedes any write.
+    const World::StoredCellValue sentinel{Material::Sand, 0xBEEF, 0xAB, -123};
+    std::vector<World::StoredCellValue> guard(64, sentinel);
+    const auto untouched = [&] {
+        return std::all_of(guard.begin(), guard.end(), [&](const auto& v) {
+            return v.material == sentinel.material && v.state_a == sentinel.state_a &&
+                   v.state_b == sentinel.state_b && v.temperature == sentinel.temperature; });
+    };
+    const auto refuses = [&](cybersand::RectI64 region, std::size_t size, const char* message) {
+        bool refused = false;
+        try { world.copy_stored_cells(region, std::span<World::StoredCellValue>{guard.data(), size}); }
+        catch (const std::logic_error&) { refused = true; }
+        catch (const std::overflow_error&) { refused = true; }
+        require(refused && untouched(), message);
+    };
+    constexpr auto kMax = std::numeric_limits<std::int64_t>::max();
+    refuses({0, 0, 8, 8}, 63, "undersized stored-cell destination accepted or partially written");
+    refuses({0, 0, -1, 8}, 64, "negative stored-cell width accepted or partially written");
+    refuses({0, 0, 8, -1}, 64, "negative stored-cell height accepted or partially written");
+    refuses({kMax, 0, 2, 1}, 64, "stored-cell x overflow accepted or partially written");
+    refuses({0, kMax, 1, 2}, 64, "stored-cell y overflow accepted or partially written");
+    // Extents whose product exceeds any destination (and, on 32-bit/WASM,
+    // exceed size_t itself) must refuse instead of truncating or dividing by zero.
+    refuses({0, 0, kMax / 2, 4}, 64, "unrepresentable stored-cell width accepted or partially written");
+    refuses({0, 0, 4, kMax / 2}, 64, "unrepresentable stored-cell height accepted or partially written");
+    refuses({0, 0, std::int64_t{1} << 32, std::int64_t{1} << 32}, 64, "overflowing stored-cell product accepted");
+    world.copy_stored_cells({0, 0, 0, 8}, std::span<World::StoredCellValue>{guard.data(), 0});
+    world.copy_stored_cells({0, 0, 8, 0}, std::span<World::StoredCellValue>{});
+    require(untouched(), "empty stored-cell region wrote cells");
+    world.copy_stored_cells({0, 0, 8, 8}, guard); // exact-size boundary succeeds
+    require(guard[63].material == world.stored_material(7, 7) && guard[0].material == world.stored_material(0, 0),
+            "exact-size stored-cell destination was not filled");
+}
+
+void test_hard_surface_rectangles_match_reference() {
+    std::uint32_t seed = 12345U;
+    const auto next = [&] { seed = seed * 1664525U + 1013904223U; return seed >> 8U; };
+    std::uint8_t hard = 0;
+    for (unsigned id = 1; id < 256U && hard == 0U; ++id)
+        if (cybersand::MaterialRules::is_hard_surface(static_cast<Material>(id))) hard = static_cast<std::uint8_t>(id);
+    const std::uint8_t soft = static_cast<std::uint8_t>(Material::Water);
+    require(hard != 0U && !cybersand::MaterialRules::is_hard_surface(Material::Water), "fixture materials classify as expected");
+    for (int pattern = 0; pattern < 9; ++pattern) {
+        const std::int32_t width = pattern % 3 == 0 ? 64 : (pattern % 3 == 1 ? 192 : 256), height = pattern < 6 ? 128 : 192;
+        std::vector<std::uint8_t> cells(static_cast<std::size_t>(width * height));
+        for (std::int32_t y = 0; y < height; ++y) for (std::int32_t x = 0; x < width; ++x) {
+            bool solid = false;
+            switch (pattern) {
+                case 0: solid = true; break;                               // full words
+                case 1: solid = false; break;                              // empty
+                case 2: solid = ((x + y) & 1) != 0; break;                 // checkerboard
+                case 3: solid = (next() % 100) < 50; break;                // noise
+                case 4: solid = (next() % 100) < 92; break;                // dense noise
+                case 5: solid = (x / 7 + y / 5) % 3 != 0; break;           // aligned runs, width changes
+                case 6: solid = x % 64 == 63 || x % 64 == 0; break;        // tile-edge bits
+                case 7: solid = (y / 9) % 2 == 0 && x % 64 >= (y % 64); break; // staircase
+                default: solid = (next() % 100) < 8; break;                // sparse noise
+            }
+            cells[static_cast<std::size_t>(y * width + x)] = solid ? hard : (next() % 4 == 0 ? soft : 0U);
+        }
+        std::vector<std::uint64_t> bits(static_cast<std::size_t>(width / 64 * height), 0U);
+        for (std::int32_t y = 0; y < height; ++y) for (std::int32_t x = 0; x < width; ++x)
+            if (cybersand::MaterialRules::is_hard_surface(static_cast<Material>(cells[static_cast<std::size_t>(y * width + x)])))
+                bits[static_cast<std::size_t>(y * (width / 64) + x / 64)] |= std::uint64_t{1} << (x % 64);
+        require(cybersand::hard_surface::chunk_rectangles(bits, width, height) ==
+                    reference_hard_surface_chunks(cells, width, height),
+                "bit-scan collider rectangles differ from the original projection builder");
+    }
+    bool refused = false;
+    try { (void)cybersand::hard_surface::chunk_rectangles({}, 100, 64); } catch (const std::invalid_argument&) { refused = true; }
+    require(refused, "non-multiple-of-64 terrain extent accepted");
+}
+
 // Collider invalidation is a separate consumer from render dirtiness. The
 // default 128x128 storage geometry maps to fixed 64x64 tile coordinates, keeps
 // ABA mutations dirty, and falls back explicitly for non-aligned storage.
@@ -4155,6 +4428,7 @@ void test_water_normalization_canonical_vectors();
 void test_liquid_run_receipt_native_identity();
 void test_liquid_construction_refusal_native_issuance();
 void test_quantity_ledger();
+void test_physical_hash_oracle();
 
 int main(int argc, char** argv) {
     struct Test {
@@ -4331,6 +4605,7 @@ int main(int argc, char** argv) {
         {"LCB-001 native run receipt identity", test_liquid_run_receipt_native_identity},
         {"LCB-001 native-issued construction refusals", test_liquid_construction_refusal_native_issuance},
         {"LCB-001 native quantity ledger", test_quantity_ledger},
+        {"WB800-06A exact zero-run physical hash oracle", test_physical_hash_oracle},
         {"BW-001 ballistic Water defaults unchanged", test_ballistic_water_defaults_unchanged},
         {"BW-001 ballistic Water upward arc and return", test_ballistic_water_upward_arc_and_return},
         {"BW-001 ballistic Water ceiling wall no tunnel", test_ballistic_water_ceiling_wall_no_tunnel},
@@ -4352,6 +4627,10 @@ int main(int argc, char** argv) {
         {"Pair reaction tables match the authored resolver", test_pair_reaction_tables_match_resolver},
         {"Active-core capacity counts distinct cores", test_active_core_capacity_counts_distinct_cores},
         {"Hard-surface bits match the display projection", test_hard_surface_bits_match_projection},
+        {"Hard-surface collider rectangles match the original builder", test_hard_surface_rectangles_match_reference},
+        {"Bulk stored cell lanes match per-cell stored reads", test_copy_stored_cells_matches_per_cell_reads},
+        {"Hard-surface bits respect host and coordinate boundaries", test_hard_surface_bits_boundaries},
+        {"Hard-surface bit positions stay exact beyond 2^32", test_hard_surface_bit_positions_beyond_32_bits},
         {"Hard-surface invalidation is independent and tile exact", test_hard_surface_invalidation_tracking},
         {"Hard-surface invalidation matches across worker counts", test_hard_surface_parallel_invalidation_parity},
         {"LCB-002 PressureFlow pocket sealed from open air is atmospheric", test_pressure_seal_from_open_is_atmospheric},

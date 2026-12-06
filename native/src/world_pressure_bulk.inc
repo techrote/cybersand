@@ -1658,6 +1658,14 @@ void World::advance_pressure_bulk(TickStats& stats) {
         }
         // Neighbouring Water and other materials react to what arrived or left.
         const auto origin_x = slot.coord.x * size, origin_y = slot.coord.y * size;
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+        // B2 mutates authoritative cells inside its worker passes. As with
+        // Wave, invalidate radius-one botanical certificates for the complete
+        // changed box after joining all workers, before cellular jobs begin.
+        // Edge activity wakes alone do not cover interior changed cells.
+        invalidate_botanical_noops(origin_x + min_x, origin_y + min_y,
+                                  origin_x + max_x, origin_y + max_y);
+#endif
         if (min_x == 0 || min_y == 0 || max_x == size - 1 || max_y == size - 1) {
             // Walk the touched perimeter one activity block at a time (as
             // wave_flow does) so neighbouring chunks along an edge wake too.

@@ -1,0 +1,112 @@
+{
+  "schema": "ci-renaissance-worldgen-compiler-recovery-v1",
+  "run_id": 44959131042,
+  "run_attempt": 1,
+  "pairs": [
+    {
+      "artifact_id": 14729210780,
+      "target": "worldgen-test",
+      "arms": [
+        {
+          "arm": "baseline",
+          "source": {
+            "commit": "846fe0533b3170e7b01f690518da49fc40cc24d1",
+            "tree": "1232a6e825561ce8b5cd125e1bad7fa6aa7e1590",
+            "tracked_status": "",
+            "makefile_sha256": "abe1920b1a89b1444ada36e97c9e81f7a0657f06f447845294aa18aca122baf9"
+          },
+          "elapsed_seconds": 235.386536687,
+          "compiler_commands": 28,
+          "objects": 12,
+          "binaries": 16,
+          "test_executions": 16,
+          "compiler_active_union_seconds": 103.982178739,
+          "all_test_seconds": 131.023901744,
+          "showcase_loop_seconds": 121.321706775,
+          "showcase_maximum_child_rss_kib": 21672,
+          "raw_command_receipts": 69,
+          "compiler_version": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+        },
+        {
+          "arm": "candidate",
+          "source": {
+            "commit": "506dfc8c343c5d24fe26e89a9542cf985c52853e",
+            "tree": "71500851801b166188c27141e3b89f2f8e8b3fe1",
+            "tracked_status": "",
+            "makefile_sha256": "f1373f3df2f3259803b9213d37863ed59e97900affe8ece72241c36ae7874222"
+          },
+          "elapsed_seconds": 228.906390859,
+          "compiler_commands": 28,
+          "objects": 12,
+          "binaries": 16,
+          "test_executions": 16,
+          "compiler_active_union_seconds": 106.675753366,
+          "all_test_seconds": 130.953018224,
+          "showcase_loop_seconds": 121.337654596,
+          "showcase_maximum_child_rss_kib": 21816,
+          "raw_command_receipts": 78,
+          "compiler_version": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+        }
+      ],
+      "exact_compiler_and_test_commands_equal": true,
+      "saved_seconds": 6.480145827999991,
+      "saved_percent": 2.7529806586248475
+    },
+    {
+      "artifact_id": 14730460793,
+      "target": "worldgen-sanitize",
+      "arms": [
+        {
+          "arm": "baseline",
+          "source": {
+            "commit": "846fe0533b3170e7b01f690518da49fc40cc24d1",
+            "tree": "1232a6e825561ce8b5cd125e1bad7fa6aa7e1590",
+            "tracked_status": "",
+            "makefile_sha256": "abe1920b1a89b1444ada36e97c9e81f7a0657f06f447845294aa18aca122baf9"
+          },
+          "elapsed_seconds": 1180.636647558,
+          "compiler_commands": 28,
+          "objects": 12,
+          "binaries": 16,
+          "test_executions": 16,
+          "compiler_active_union_seconds": 233.664841728,
+          "all_test_seconds": 946.586847519,
+          "showcase_loop_seconds": 876.034119217,
+          "showcase_maximum_child_rss_kib": 556980,
+          "raw_command_receipts": 69,
+          "compiler_version": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+        },
+        {
+          "arm": "candidate",
+          "source": {
+            "commit": "506dfc8c343c5d24fe26e89a9542cf985c52853e",
+            "tree": "71500851801b166188c27141e3b89f2f8e8b3fe1",
+            "tracked_status": "",
+            "makefile_sha256": "f1373f3df2f3259803b9213d37863ed59e97900affe8ece72241c36ae7874222"
+          },
+          "elapsed_seconds": 1172.141136654,
+          "compiler_commands": 28,
+          "objects": 12,
+          "binaries": 16,
+          "test_executions": 16,
+          "compiler_active_union_seconds": 245.187713146,
+          "all_test_seconds": 949.474416886,
+          "showcase_loop_seconds": 879.987867225,
+          "showcase_maximum_child_rss_kib": 555948,
+          "raw_command_receipts": 78,
+          "compiler_version": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+        }
+      ],
+      "exact_compiler_and_test_commands_equal": true,
+      "saved_seconds": 8.495510903999957,
+      "saved_percent": 0.7195703200956759
+    }
+  ],
+  "scope": "Independent reading of original source-bound profiles and every raw command receipt",
+  "combined": {
+    "baseline_seconds": 1416.023184245,
+    "candidate_seconds": 1401.0475275130002,
+    "saved_seconds": 14.975656731999834,
+    "saved_percent": 1.0575855606477662
+  }
+}

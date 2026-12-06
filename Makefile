@@ -15,8 +15,40 @@ GENERATION_OPT_THREADED_OBJECTS := $(patsubst native/src/%.cpp,$(BUILD_DIR)/worl
 GENERATION_SAN_OBJECTS := $(patsubst native/src/%.cpp,$(BUILD_DIR)/worldgen-objects/sanitized/%.o,$(GENERATION_SOURCES))
 GENERATION_SAN_THREADED_OBJECTS := $(patsubst native/src/%.cpp,$(BUILD_DIR)/worldgen-objects/sanitized-threaded/%.o,$(GENERATION_SOURCES))
 CORE_HEADERS := $(wildcard native/include/cybersand/*.hpp native/include/cybersand/*.h native/src/*.hpp native/src/*.inc)
-TEST_SOURCES := native/tests/test_lcb_inertial.cpp native/tests/test_water_inertial.cpp native/tests/test_world.cpp native/tests/test_liquid_solver_policy.cpp native/tests/test_lcb_pressure.cpp native/tests/test_pressure_moving_mask.cpp native/tests/test_pf_renaissance.cpp native/tests/test_pressure_setup_capacity.cpp native/tests/test_water_cellular_yield.cpp native/tests/test_water_normalization.cpp native/tests/test_liquid_run_receipt.cpp native/tests/test_liquid_construction_refusal.cpp native/tests/test_quantity_ledger.cpp native/tests/test_ballistic_water.cpp native/tests/test_workbench_pressure_heads.cpp
+OBJECTSHARD_SOURCES := $(SIMULATION_SOURCES) native/src/object_shard.cpp native/src/object_shard_coordinator.cpp
+OBJECTSHARD_OBJECTS := $(patsubst native/src/%.cpp,$(BUILD_DIR)/objectshard-objects/%.o,$(OBJECTSHARD_SOURCES))
+OBJECTSHARD_SAN_OBJECTS := $(patsubst native/src/%.cpp,$(BUILD_DIR)/objectshard-objects/sanitized/%.o,$(OBJECTSHARD_SOURCES))
+OBJECTSHARD_TESTS := storage contact chemistry coordinator admission external_fire material_census
+OBJECTSHARD_BINARIES := $(addprefix $(BUILD_DIR)/test_object_shard_,$(OBJECTSHARD_TESTS))
+OBJECTSHARD_SANITIZED := $(addsuffix _sanitized,$(OBJECTSHARD_BINARIES))
+
+$(BUILD_DIR)/objectshard-objects/%.o: native/src/%.cpp $(CORE_HEADERS)
+	mkdir -p $(@D)
+	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread -c $< -o $@
+
+$(OBJECTSHARD_BINARIES): $(BUILD_DIR)/test_object_shard_%: native/tests/test_object_shard_%.cpp $(OBJECTSHARD_OBJECTS) $(CORE_HEADERS)
+	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread $< $(OBJECTSHARD_OBJECTS) -o $@
+
+.PHONY: objectshard-test
+objectshard-test: $(addprefix $(BUILD_DIR)/test_object_shard_,$(OBJECTSHARD_TESTS))
+	@status=0; for name in $(OBJECTSHARD_TESTS); do ./$(BUILD_DIR)/test_object_shard_$$name || status=1; done; exit $$status
+
+$(BUILD_DIR)/objectshard-objects/sanitized/%.o: native/src/%.cpp $(CORE_HEADERS)
+	mkdir -p $(@D)
+	$(CXX) $(COMMON_FLAGS) -O1 -g -pthread -fsanitize=address,undefined -fno-omit-frame-pointer -c $< -o $@
+
+$(OBJECTSHARD_SANITIZED): $(BUILD_DIR)/test_object_shard_%_sanitized: native/tests/test_object_shard_%.cpp $(OBJECTSHARD_SAN_OBJECTS) $(CORE_HEADERS)
+	$(CXX) $(COMMON_FLAGS) -O1 -g -pthread -fsanitize=address,undefined -fno-omit-frame-pointer $< $(OBJECTSHARD_SAN_OBJECTS) -o $@
+
+.PHONY: objectshard-sanitize
+objectshard-sanitize: $(addsuffix _sanitized,$(addprefix $(BUILD_DIR)/test_object_shard_,$(OBJECTSHARD_TESTS)))
+	@status=0; for name in $(OBJECTSHARD_TESTS); do ./$(BUILD_DIR)/test_object_shard_$${name}_sanitized || status=1; done; exit $$status
+
+TEST_SOURCES := native/tests/test_lcb_inertial.cpp native/tests/test_water_inertial.cpp native/tests/test_world.cpp native/tests/test_liquid_solver_policy.cpp native/tests/test_lcb_pressure.cpp native/tests/test_pressure_moving_mask.cpp native/tests/test_pf_renaissance.cpp native/tests/test_pressure_setup_capacity.cpp native/tests/test_water_cellular_yield.cpp native/tests/test_water_normalization.cpp native/tests/test_liquid_run_receipt.cpp native/tests/test_liquid_construction_refusal.cpp native/tests/test_quantity_ledger.cpp native/tests/test_physical_hash_oracle.cpp native/tests/test_ballistic_water.cpp native/tests/test_workbench_pressure_heads.cpp
 TEST_HEADERS := $(wildcard native/tests/*.inc native/tests/*.hpp)
+# WB800-06A: the main native test binaries compare every production physical
+# hash with the retained per-byte oracle and abort on any difference.
+PHYSICAL_HASH_ORACLE_FLAGS := -DCYBERSAND_PHYSICAL_HASH_ORACLE
 # Soliding's six core-linked fixtures share only exact-configuration objects.
 # No compiled artifacts or previous test outcomes are restored between CI jobs.
 SOLIDING_NORMAL_OBJECTS := $(patsubst native/src/%.cpp,$(BUILD_DIR)/soliding-objects/normal/%.o,$(CORE_SOURCES))
@@ -34,10 +66,23 @@ $(BUILD_DIR):
 	mkdir -p $(BUILD_DIR)
 
 $(BUILD_DIR)/tests: $(CORE_SOURCES) $(CORE_HEADERS) $(TEST_SOURCES) $(TEST_HEADERS) | $(BUILD_DIR)
-	$(CXX) $(COMMON_FLAGS) $(DEBUG_FLAGS) $(CORE_SOURCES) $(TEST_SOURCES) -o $@
+	$(CXX) $(COMMON_FLAGS) $(DEBUG_FLAGS) $(PHYSICAL_HASH_ORACLE_FLAGS) $(CORE_SOURCES) $(TEST_SOURCES) -o $@
 
 $(BUILD_DIR)/benchmark: $(SIMULATION_SOURCES) $(CORE_HEADERS) $(BENCH_SOURCES) | $(BUILD_DIR)
 	$(CXX) $(COMMON_FLAGS) $(RELEASE_FLAGS) $(SIMULATION_SOURCES) $(BENCH_SOURCES) -o $@
+
+# Explicit bounded lifecycle apparatus; source identity must be supplied by the
+# caller for a source-pinned campaign. No benchmark runs as a side effect of build.
+WORLD_LIFECYCLE_SOURCE ?= unspecified
+WORLD_LIFECYCLE_LIBS ?=
+ifeq ($(OS),Windows_NT)
+WORLD_LIFECYCLE_LIBS += -lpsapi
+endif
+.PHONY: world-lifecycle-benchmark
+$(BUILD_DIR)/world_lifecycle: $(SIMULATION_SOURCES) native/src/render_snapshot.cpp $(CORE_HEADERS) native/bench/world_lifecycle.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O3 -DNDEBUG -pthread -DCYBERSAND_BENCH_SOURCE=\"$(WORLD_LIFECYCLE_SOURCE)\" $(SIMULATION_SOURCES) native/src/render_snapshot.cpp native/bench/world_lifecycle.cpp $(WORLD_LIFECYCLE_LIBS) -o $@
+
+world-lifecycle-benchmark: $(BUILD_DIR)/world_lifecycle
 
 # Match the runtime's -O3 build without cross-translation-unit LTO. The test-only
 # literal oracle remains independent from the production chunk-run function.
@@ -48,7 +93,65 @@ $(BUILD_DIR)/libcybersand.so: $(CORE_SOURCES) $(CORE_HEADERS) | $(BUILD_DIR)
 	$(CXX) $(COMMON_FLAGS) $(RELEASE_FLAGS) -DCYBERSAND_BUILD_SHARED -fPIC -shared $(CORE_SOURCES) -o $@
 
 $(BUILD_DIR)/tests_sanitized: $(CORE_SOURCES) $(CORE_HEADERS) $(TEST_SOURCES) $(TEST_HEADERS) | $(BUILD_DIR)
-	$(CXX) $(COMMON_FLAGS) -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined $(CORE_SOURCES) $(TEST_SOURCES) -o $@
+	$(CXX) $(COMMON_FLAGS) -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined $(PHYSICAL_HASH_ORACLE_FLAGS) $(CORE_SOURCES) $(TEST_SOURCES) -o $@
+
+# MEGAFLORA-PERFORMANCE-001: exact compact-epoch wrap, edit and restore coverage.
+# The verification macro scans every skipped chunk at wrap; production omits it.
+$(BUILD_DIR)/test_epoch_clear_certificate: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/tests/test_epoch_clear_certificate.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread -DCYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE $(SIMULATION_SOURCES) native/tests/test_epoch_clear_certificate.cpp -o $@
+
+$(BUILD_DIR)/test_epoch_clear_certificate_sanitized: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/tests/test_epoch_clear_certificate.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O1 -g -pthread -fno-omit-frame-pointer -fsanitize=address,undefined -DCYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE $(SIMULATION_SOURCES) native/tests/test_epoch_clear_certificate.cpp -o $@
+
+.PHONY: epoch-clear-certificate-test epoch-clear-certificate-sanitize
+epoch-clear-certificate-test: $(BUILD_DIR)/test_epoch_clear_certificate
+	./$(BUILD_DIR)/test_epoch_clear_certificate
+
+epoch-clear-certificate-sanitize: $(BUILD_DIR)/test_epoch_clear_certificate_sanitized
+	./$(BUILD_DIR)/test_epoch_clear_certificate_sanitized
+
+# Cumulative moving masks retain literal epoch and botanical dependency oracles.
+CUMULATIVE_MECHANICAL_VERIFY := -DCYBERSAND_EPOCH_CLEAR_VERIFY -DCYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE \
+	-DCYBERSAND_NATIVE_WORK_PROFILE -DCYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE -DCYBERSAND_BOTANICAL_NOOP_CENSUS
+$(BUILD_DIR)/test_cumulative_mechanical_native: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/tests/test_cumulative_mechanical_native.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread $(CUMULATIVE_MECHANICAL_VERIFY) $(SIMULATION_SOURCES) native/tests/test_cumulative_mechanical_native.cpp -o $@
+
+$(BUILD_DIR)/test_cumulative_mechanical_native_sanitized: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/tests/test_cumulative_mechanical_native.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O1 -g -pthread -fno-omit-frame-pointer -fsanitize=address,undefined $(CUMULATIVE_MECHANICAL_VERIFY) $(SIMULATION_SOURCES) native/tests/test_cumulative_mechanical_native.cpp -o $@
+
+.PHONY: cumulative-mechanical-test cumulative-mechanical-sanitize
+cumulative-mechanical-test: $(BUILD_DIR)/test_cumulative_mechanical_native
+	./$(BUILD_DIR)/test_cumulative_mechanical_native
+
+cumulative-mechanical-sanitize: $(BUILD_DIR)/test_cumulative_mechanical_native_sanitized
+	./$(BUILD_DIR)/test_cumulative_mechanical_native_sanitized
+
+# Exact endpoint-bit invalidation, packed-byte ownership and optional allocation
+# refusal. The runtime mutation/trajectory oracles qualify integration separately.
+$(BUILD_DIR)/test_botanical_noop_cache: native/include/cybersand/botanical_noop_cache.hpp native/tests/test_botanical_noop_cache.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O2 -g native/tests/test_botanical_noop_cache.cpp -o $@
+
+$(BUILD_DIR)/test_botanical_noop_cache_sanitized: native/include/cybersand/botanical_noop_cache.hpp native/tests/test_botanical_noop_cache.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined native/tests/test_botanical_noop_cache.cpp -o $@
+
+.PHONY: botanical-noop-storage-test botanical-noop-storage-sanitize
+botanical-noop-storage-test: $(BUILD_DIR)/test_botanical_noop_cache
+	"$(BUILD_DIR)/test_botanical_noop_cache"
+
+botanical-noop-storage-sanitize: $(BUILD_DIR)/test_botanical_noop_cache_sanitized
+	UBSAN_OPTIONS=halt_on_error=1 "$(BUILD_DIR)/test_botanical_noop_cache_sanitized"
+
+# Optional native phase/work observations; never enabled by ordinary builds.
+# Every translation unit uses the same define because TickStats gains fields.
+$(BUILD_DIR)/megaflora_work_profile: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/bench/megaflora_scale_profile.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O2 -DNDEBUG -pthread -DCYBERSAND_NATIVE_WORK_PROFILE $(SIMULATION_SOURCES) native/bench/megaflora_scale_profile.cpp -o $@
+
+$(BUILD_DIR)/test_native_work_profile: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/tests/test_native_work_profile.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread -DCYBERSAND_NATIVE_WORK_PROFILE $(SIMULATION_SOURCES) native/tests/test_native_work_profile.cpp -o $@
+
+.PHONY: native-work-profile-test
+native-work-profile-test: $(BUILD_DIR)/test_native_work_profile
+	./$(BUILD_DIR)/test_native_work_profile
 
 # WAVE-MT-001 wave_flow_v1: standalone regressions (own main; not part of TEST_SOURCES).
 # PUBPRES actual-task context retirement uses the production private pool class.
@@ -89,10 +192,10 @@ task-completion-world-sanitize: $(BUILD_DIR)/test_task_completion_world_sanitize
 .PHONY: wave-flow-test wave-flow-sanitize wave-flow-thread-sanitize wave-mt-matrix
 
 $(BUILD_DIR)/test_wave_flow: $(CORE_SOURCES) $(CORE_HEADERS) native/tests/test_wave_flow.cpp | $(BUILD_DIR)
-	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread $(CORE_SOURCES) native/tests/test_wave_flow.cpp -o $@
+	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread $(PHYSICAL_HASH_ORACLE_FLAGS) $(CORE_SOURCES) native/tests/test_wave_flow.cpp -o $@
 
 $(BUILD_DIR)/test_wave_flow_sanitized: $(CORE_SOURCES) $(CORE_HEADERS) native/tests/test_wave_flow.cpp | $(BUILD_DIR)
-	$(CXX) $(COMMON_FLAGS) -O1 -g -pthread -fno-omit-frame-pointer -fsanitize=address,undefined $(CORE_SOURCES) native/tests/test_wave_flow.cpp -o $@
+	$(CXX) $(COMMON_FLAGS) -O1 -g -pthread -fno-omit-frame-pointer -fsanitize=address,undefined $(PHYSICAL_HASH_ORACLE_FLAGS) $(CORE_SOURCES) native/tests/test_wave_flow.cpp -o $@
 
 $(BUILD_DIR)/test_wave_flow_tsan: $(CORE_SOURCES) $(CORE_HEADERS) native/tests/test_wave_flow.cpp | $(BUILD_DIR)
 	$(CXX) $(COMMON_FLAGS) -O1 -g -pthread -fno-omit-frame-pointer -fsanitize=thread $(CORE_SOURCES) native/tests/test_wave_flow.cpp -o $@
@@ -134,10 +237,10 @@ wave-empty-derived-sanitize: $(BUILD_DIR)/test_wave_empty_derived_sanitized
 .PHONY: wave-spill-test wave-spill-sanitize wave-spill-thread-sanitize wave-waterwall
 
 $(BUILD_DIR)/test_wave_spill: $(CORE_SOURCES) $(CORE_HEADERS) native/tests/test_wave_spill.cpp | $(BUILD_DIR)
-	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread $(CORE_SOURCES) native/tests/test_wave_spill.cpp -o $@
+	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread $(PHYSICAL_HASH_ORACLE_FLAGS) $(CORE_SOURCES) native/tests/test_wave_spill.cpp -o $@
 
 $(BUILD_DIR)/test_wave_spill_sanitized: $(CORE_SOURCES) $(CORE_HEADERS) native/tests/test_wave_spill.cpp | $(BUILD_DIR)
-	$(CXX) $(COMMON_FLAGS) -O1 -g -pthread -fno-omit-frame-pointer -fsanitize=address,undefined $(CORE_SOURCES) native/tests/test_wave_spill.cpp -o $@
+	$(CXX) $(COMMON_FLAGS) -O1 -g -pthread -fno-omit-frame-pointer -fsanitize=address,undefined $(PHYSICAL_HASH_ORACLE_FLAGS) $(CORE_SOURCES) native/tests/test_wave_spill.cpp -o $@
 
 $(BUILD_DIR)/test_wave_spill_tsan: $(CORE_SOURCES) $(CORE_HEADERS) native/tests/test_wave_spill.cpp | $(BUILD_DIR)
 	$(CXX) $(COMMON_FLAGS) -O1 -g -pthread -fno-omit-frame-pointer -fsanitize=thread $(CORE_SOURCES) native/tests/test_wave_spill.cpp -o $@
@@ -181,12 +284,16 @@ wave-body-boundary-thread-sanitize: $(BUILD_DIR)/test_wave_body_boundary_tsan
 .PHONY: material-baseline-test material-baseline-sanitize
 
 # GEN-006 opt-in full-area continuation; no default native law changes.
-.PHONY: persistent-area-test persistent-area-sanitize
+RESIDENT_VERIFY_FLAGS := -DCYBERSAND_VERIFY_ACTIVITY_SUMMARIES -DCYBERSAND_VERIFY_RESIDENT_ORDER
+.PHONY: persistent-area-test persistent-area-sanitize persistent-area-thread-sanitize
 $(BUILD_DIR)/test_persistent_area_continuation: $(SIMULATION_SOURCES) native/src/render_snapshot.cpp $(CORE_HEADERS) native/tests/test_persistent_area_continuation.cpp | $(BUILD_DIR)
-	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread $(SIMULATION_SOURCES) native/src/render_snapshot.cpp native/tests/test_persistent_area_continuation.cpp -o $@
+	$(CXX) $(COMMON_FLAGS) $(RESIDENT_VERIFY_FLAGS) -O2 -g -pthread $(SIMULATION_SOURCES) native/src/render_snapshot.cpp native/tests/test_persistent_area_continuation.cpp -o $@
 
 $(BUILD_DIR)/test_persistent_area_continuation_sanitized: $(SIMULATION_SOURCES) native/src/render_snapshot.cpp $(CORE_HEADERS) native/tests/test_persistent_area_continuation.cpp | $(BUILD_DIR)
-	$(CXX) $(COMMON_FLAGS) -O1 -g -pthread -fno-omit-frame-pointer -fsanitize=address,undefined $(SIMULATION_SOURCES) native/src/render_snapshot.cpp native/tests/test_persistent_area_continuation.cpp -o $@
+	$(CXX) $(COMMON_FLAGS) $(RESIDENT_VERIFY_FLAGS) -O1 -g -pthread -fno-omit-frame-pointer -fsanitize=address,undefined $(SIMULATION_SOURCES) native/src/render_snapshot.cpp native/tests/test_persistent_area_continuation.cpp -o $@
+
+$(BUILD_DIR)/test_persistent_area_continuation_tsan: $(SIMULATION_SOURCES) native/src/render_snapshot.cpp $(CORE_HEADERS) native/tests/test_persistent_area_continuation.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) $(RESIDENT_VERIFY_FLAGS) -O1 -g -pthread -fno-omit-frame-pointer -fsanitize=thread $(SIMULATION_SOURCES) native/src/render_snapshot.cpp native/tests/test_persistent_area_continuation.cpp -o $@
 
 persistent-area-test: $(BUILD_DIR)/test_persistent_area_continuation
 	./$(BUILD_DIR)/test_persistent_area_continuation
@@ -194,18 +301,27 @@ persistent-area-test: $(BUILD_DIR)/test_persistent_area_continuation
 persistent-area-sanitize: $(BUILD_DIR)/test_persistent_area_continuation_sanitized
 	UBSAN_OPTIONS=halt_on_error=1 ./$(BUILD_DIR)/test_persistent_area_continuation_sanitized
 
-.PHONY: persistent-area-residency-test persistent-area-residency-sanitize
+persistent-area-thread-sanitize: $(BUILD_DIR)/test_persistent_area_continuation_tsan
+	TSAN_OPTIONS=halt_on_error=1 ./$(BUILD_DIR)/test_persistent_area_continuation_tsan
+
+.PHONY: persistent-area-residency-test persistent-area-residency-sanitize persistent-area-residency-thread-sanitize
 $(BUILD_DIR)/test_persistent_area_residency_lifetime: $(SIMULATION_SOURCES) native/src/render_snapshot.cpp $(CORE_HEADERS) native/tests/test_persistent_area_residency_lifetime.cpp | $(BUILD_DIR)
-	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread $(SIMULATION_SOURCES) native/src/render_snapshot.cpp native/tests/test_persistent_area_residency_lifetime.cpp -o $@
+	$(CXX) $(COMMON_FLAGS) $(RESIDENT_VERIFY_FLAGS) -O2 -g -pthread $(SIMULATION_SOURCES) native/src/render_snapshot.cpp native/tests/test_persistent_area_residency_lifetime.cpp -o $@
 
 $(BUILD_DIR)/test_persistent_area_residency_lifetime_sanitized: $(SIMULATION_SOURCES) native/src/render_snapshot.cpp $(CORE_HEADERS) native/tests/test_persistent_area_residency_lifetime.cpp | $(BUILD_DIR)
-	$(CXX) $(COMMON_FLAGS) -O1 -g -pthread -fno-omit-frame-pointer -fsanitize=address,undefined $(SIMULATION_SOURCES) native/src/render_snapshot.cpp native/tests/test_persistent_area_residency_lifetime.cpp -o $@
+	$(CXX) $(COMMON_FLAGS) $(RESIDENT_VERIFY_FLAGS) -O1 -g -pthread -fno-omit-frame-pointer -fsanitize=address,undefined $(SIMULATION_SOURCES) native/src/render_snapshot.cpp native/tests/test_persistent_area_residency_lifetime.cpp -o $@
+
+$(BUILD_DIR)/test_persistent_area_residency_lifetime_tsan: $(SIMULATION_SOURCES) native/src/render_snapshot.cpp $(CORE_HEADERS) native/tests/test_persistent_area_residency_lifetime.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) $(RESIDENT_VERIFY_FLAGS) -O1 -g -pthread -fno-omit-frame-pointer -fsanitize=thread $(SIMULATION_SOURCES) native/src/render_snapshot.cpp native/tests/test_persistent_area_residency_lifetime.cpp -o $@
 
 persistent-area-residency-test: $(BUILD_DIR)/test_persistent_area_residency_lifetime
 	./$(BUILD_DIR)/test_persistent_area_residency_lifetime
 
 persistent-area-residency-sanitize: $(BUILD_DIR)/test_persistent_area_residency_lifetime_sanitized
 	UBSAN_OPTIONS=halt_on_error=1 ./$(BUILD_DIR)/test_persistent_area_residency_lifetime_sanitized
+
+persistent-area-residency-thread-sanitize: $(BUILD_DIR)/test_persistent_area_residency_lifetime_tsan
+	TSAN_OPTIONS=halt_on_error=1 ./$(BUILD_DIR)/test_persistent_area_residency_lifetime_tsan
 
 # MAT-AUDITION-LIVE-001: scene-local profile transactions and actual consumers.
 .PHONY: material-audition-test material-audition-sanitize material-audition-thread-sanitize
@@ -227,6 +343,24 @@ material-audition-sanitize: $(BUILD_DIR)/test_material_audition_sanitized
 
 material-audition-thread-sanitize: $(BUILD_DIR)/test_material_audition_tsan
 	TSAN_OPTIONS=halt_on_error=1 ./$(BUILD_DIR)/test_material_audition_tsan
+
+# Focused bounded-material suites, each retaining its own native entry point.
+RENAISSANCE_TESTS := quality exotic living persistence
+RENAISSANCE_BINARIES := $(addprefix $(BUILD_DIR)/test_material_renaissance_,$(RENAISSANCE_TESTS))
+RENAISSANCE_SANITIZED := $(addsuffix _sanitized,$(RENAISSANCE_BINARIES))
+.PHONY: material-renaissance-test material-renaissance-sanitize
+
+$(RENAISSANCE_BINARIES): $(BUILD_DIR)/test_material_renaissance_%: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/tests/test_material_renaissance_%.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread $(SIMULATION_SOURCES) native/tests/test_material_renaissance_$*.cpp -o $@
+
+$(RENAISSANCE_SANITIZED): $(BUILD_DIR)/test_material_renaissance_%_sanitized: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/tests/test_material_renaissance_%.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O1 -g -pthread -fno-omit-frame-pointer -fsanitize=address,undefined $(SIMULATION_SOURCES) native/tests/test_material_renaissance_$*.cpp -o $@
+
+material-renaissance-test: $(RENAISSANCE_BINARIES)
+	@set -e; for binary in $(RENAISSANCE_BINARIES); do ./$$binary; done
+
+material-renaissance-sanitize: $(RENAISSANCE_SANITIZED)
+	@set -e; for binary in $(RENAISSANCE_SANITIZED); do UBSAN_OPTIONS=halt_on_error=1 ./$$binary; done
 
 $(BUILD_DIR)/test_material_baseline: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/tests/test_material_baseline.cpp | $(BUILD_DIR)
 	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread $(SIMULATION_SOURCES) native/tests/test_material_baseline.cpp -o $@
@@ -290,7 +424,7 @@ physics-characterisation-sanitize: $(BUILD_DIR)/physics_characterisation_sanitiz
 	python3 tools/physics/test_characterisation_cli.py --executable $< --output $(BUILD_DIR)/physics-cli-validation/sanitized
 
 $(BUILD_DIR)/tests_tsan: $(CORE_SOURCES) $(CORE_HEADERS) $(TEST_SOURCES) $(TEST_HEADERS) | $(BUILD_DIR)
-	$(CXX) $(COMMON_FLAGS) -O1 -g -fno-omit-frame-pointer -fsanitize=thread $(CORE_SOURCES) $(TEST_SOURCES) -o $@
+	$(CXX) $(COMMON_FLAGS) -O1 -g -fno-omit-frame-pointer -fsanitize=thread $(PHYSICAL_HASH_ORACLE_FLAGS) $(CORE_SOURCES) $(TEST_SOURCES) -o $@
 
 .PHONY: soliding-configuration-force
 soliding-configuration-force:
@@ -532,7 +666,19 @@ clean:
 		test_generation_grammar test_generation_grammar_sanitized \
 		test_generation_planes test_generation_planes_sanitized test_paint_fill_planner)
 	rm -f $(GENTEK_SHOWCASE_TEST_BINS) $(GENTEK_SHOWCASE_SANITIZED_BINS)
-	rm -rf $(BUILD_DIR)/worldgen-objects $(BUILD_DIR)/soliding-objects
+	rm -f $(addprefix $(BUILD_DIR)/, \
+		world_lifecycle test_persistent_area_continuation_tsan test_persistent_area_residency_lifetime_tsan \
+		test_worker_poll_wait test_worker_poll_wait_win32 test_worker_poll_wait_sanitized \
+		test_worker_poll_wait_win32_sanitized test_worker_poll_wait_tsan test_worker_poll_wait_win32_tsan \
+		worker_poll_wait_benchmark test_epoch_wrap test_epoch_wrap_sanitized test_epoch_wrap_tsan \
+		test_wave_mask_extremes test_wave_mask_extremes_sanitized test_wave_mask_extremes_tsan)
+	rm -f $(RENAISSANCE_BINARIES) $(RENAISSANCE_SANITIZED)
+	rm -f $(OBJECTSHARD_BINARIES) $(OBJECTSHARD_SANITIZED)
+	rm -f $(addprefix $(BUILD_DIR)/, megaflora_work_profile test_native_work_profile \
+		test_botanical_noop_cache test_botanical_noop_cache_sanitized \
+		test_epoch_clear_certificate test_epoch_clear_certificate_sanitized \
+		test_cumulative_mechanical_native test_cumulative_mechanical_native_sanitized)
+	rm -rf $(BUILD_DIR)/worldgen-objects $(BUILD_DIR)/soliding-objects $(BUILD_DIR)/objectshard-objects
 
 $(BUILD_DIR)/test_generation_typed: $(BUILD_DIR)/worldgen-objects/normal-threaded/generation_typed_fields.o $(BUILD_DIR)/worldgen-objects/normal-threaded/generation_spatial.o $(CORE_HEADERS) native/tests/test_generation_typed.cpp | $(BUILD_DIR)
 	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread -Werror $(BUILD_DIR)/worldgen-objects/normal-threaded/generation_typed_fields.o $(BUILD_DIR)/worldgen-objects/normal-threaded/generation_spatial.o native/tests/test_generation_typed.cpp -o $@
@@ -637,9 +783,53 @@ worldgen-test: gentek-showcases-test
 worldgen-sanitize: gentek-showcases-sanitize
 
 # SCRIPT-HOTPATH-001: isolated pure-C++ kernel qualification (no Godot required).
-$(BUILD_DIR)/test_paint_fill_planner: native/tests/test_paint_fill_planner.cpp native/include/cybersand/paint_fill_planner.hpp | $(BUILD_DIR)
+$(BUILD_DIR)/test_paint_fill_planner: native/tests/test_paint_fill_planner.cpp native/include/cybersand/paint_fill_planner.hpp native/include/cybersand/material.hpp | $(BUILD_DIR)
 	$(CXX) $(COMMON_FLAGS) -O2 -g -Werror $< -o $@
 
 .PHONY: script-hotpath-native-test
 script-hotpath-native-test: $(BUILD_DIR)/test_paint_fill_planner
 	./$(BUILD_DIR)/test_paint_fill_planner
+
+# Short desktop owner polls: execute the production helper without Godot. The
+# Win32 stub fixture is Linux-only and qualifies error paths, not kernel timing.
+WORKER_POLL_HEADER := godot/native_extension/worker_poll_wait.hpp
+WORKER_POLL_STUB := native/tests/support/worker_poll_win32/windows.h
+WORKER_POLL_STUB_FLAGS := -Inative/tests/support/worker_poll_win32
+.PHONY: worker-poll-test worker-poll-failure-test worker-poll-sanitize worker-poll-thread-sanitize
+
+$(BUILD_DIR)/test_worker_poll_wait: native/tests/test_worker_poll_wait.cpp $(WORKER_POLL_HEADER) | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O2 -g -Werror -pthread $< -o $@
+
+$(BUILD_DIR)/test_worker_poll_wait_win32: native/tests/test_worker_poll_wait_win32.cpp $(WORKER_POLL_HEADER) $(WORKER_POLL_STUB) | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) $(WORKER_POLL_STUB_FLAGS) -O2 -g -Werror -pthread $< -o $@
+
+$(BUILD_DIR)/test_worker_poll_wait_sanitized: native/tests/test_worker_poll_wait.cpp $(WORKER_POLL_HEADER) | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O1 -g -pthread -fno-omit-frame-pointer -fsanitize=address,undefined $< -o $@
+
+$(BUILD_DIR)/test_worker_poll_wait_win32_sanitized: native/tests/test_worker_poll_wait_win32.cpp $(WORKER_POLL_HEADER) $(WORKER_POLL_STUB) | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) $(WORKER_POLL_STUB_FLAGS) -O1 -g -pthread -fno-omit-frame-pointer -fsanitize=address,undefined $< -o $@
+
+$(BUILD_DIR)/test_worker_poll_wait_tsan: native/tests/test_worker_poll_wait.cpp $(WORKER_POLL_HEADER) | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O1 -g -pthread -fno-omit-frame-pointer -fsanitize=thread $< -o $@
+
+$(BUILD_DIR)/test_worker_poll_wait_win32_tsan: native/tests/test_worker_poll_wait_win32.cpp $(WORKER_POLL_HEADER) $(WORKER_POLL_STUB) | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) $(WORKER_POLL_STUB_FLAGS) -O1 -g -pthread -fno-omit-frame-pointer -fsanitize=thread $< -o $@
+
+worker-poll-test: $(BUILD_DIR)/test_worker_poll_wait
+	./$(BUILD_DIR)/test_worker_poll_wait
+
+worker-poll-failure-test: $(BUILD_DIR)/test_worker_poll_wait_win32
+	./$(BUILD_DIR)/test_worker_poll_wait_win32
+
+worker-poll-sanitize: $(BUILD_DIR)/test_worker_poll_wait_sanitized $(BUILD_DIR)/test_worker_poll_wait_win32_sanitized
+	UBSAN_OPTIONS=halt_on_error=1 ./$(BUILD_DIR)/test_worker_poll_wait_sanitized
+	UBSAN_OPTIONS=halt_on_error=1 ./$(BUILD_DIR)/test_worker_poll_wait_win32_sanitized
+
+worker-poll-thread-sanitize: $(BUILD_DIR)/test_worker_poll_wait_tsan $(BUILD_DIR)/test_worker_poll_wait_win32_tsan
+	TSAN_OPTIONS=halt_on_error=1 ./$(BUILD_DIR)/test_worker_poll_wait_tsan
+	TSAN_OPTIONS=halt_on_error=1 ./$(BUILD_DIR)/test_worker_poll_wait_win32_tsan
+# Focused derived-state optimization regressions (standalone main functions).
+include native/tests/simulation_optimizations.mk
+
+$(BUILD_DIR)/worker_poll_wait_benchmark: native/bench/worker_poll_wait.cpp $(WORKER_POLL_HEADER) | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O2 -g -Werror -pthread $< -o $@

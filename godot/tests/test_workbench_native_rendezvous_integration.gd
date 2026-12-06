@@ -46,18 +46,18 @@ func stalled_completion(combined: bool) -> void:
 	await super.stalled_completion(combined)
 	if observations.size() == before or rendezvous_recorders.is_empty(): return
 	var mode: String = "combined" if combined else "early"
-	var held: Dictionary = worker.status()
-	var completion: CyberSimulationSnapshot = held.completion
-	var full: CyberSimulationSnapshot = held.full
-	if full == null or (not combined and completion == null): return # Base fixture records the failure.
+	# The base fixture also executes a repeated-response publication afterwards.
+	# Bind this analysis to the original injected hold, never that later status.
+	var held: Dictionary = observations[before]
+	if not held.has("full_handoff_usec") or (not combined and int(held.completed_sample) < 0): return
 	# Combined mode has no early completion for this turn. The retained
 	# completion can belong to an earlier turn and carries no early clock.
 	# Time waits at the injected packing hold, and observe the candidate
 	# admission from its actual handoff in early mode.
-	var held_started_usec: int = held.held_started_usec
-	var hold_released_usec: int = held.released_usec
+	var held_started_usec: int = held.hold_started_usec
+	var hold_released_usec: int = held.hold_released_usec
 	check(held_started_usec > 0 and held_started_usec < hold_released_usec \
-		and hold_released_usec <= full.worker_handoff_usec,
+		and hold_released_usec <= int(held.full_handoff_usec),
 		mode + " measures a real held interval before the full handoff")
 	var recorder: RecordedRendezvous = rendezvous_recorders.back()
 	var waits: Array = recorder.waits.filter(func(row: Dictionary) -> bool:
@@ -67,23 +67,23 @@ func stalled_completion(combined: bool) -> void:
 	check(waits.any(func(row: Dictionary) -> bool: return row.status == "timeout" \
 		and int(row.sleeps) > 0 and int(row.polls) > 0),
 		mode + " actual Main exhausts a bounded wait while native authority is unavailable")
-	var admission_start_usec: int = held_started_usec if combined else completion.physics_handoff_usec
+	var admission_start_usec: int = held_started_usec if combined else int(held.physics_handoff_usec)
 	var admissions: Array = host.admissions.filter(func(row: Dictionary) -> bool:
 		return int(row.time_usec) >= admission_start_usec \
 			and int(row.time_usec) <= hold_released_usec)
 	check(admissions.size() == (0 if combined else 1),
 		mode + " no additional physical completion is fabricated by expired waits")
 	if not combined and admissions.size() == 1:
-		check(admissions[0].completed_sample == completion.lab_context.workbench_completed_sample \
+		check(admissions[0].completed_sample == held.completed_sample \
 			and admissions[0].pending_chunks == 0 \
 			and admissions[0].required_revision == admissions[0].installed_revision,
 			"early admission retains exact sample and complete required native terrain")
 	observations.append({"mode":mode + "-rendezvous", "real_catchup_waits":waits.size(),
 		"waits":waits, "physical_admissions_during_hold":admissions.size(),
-		"completion_sample":full.lab_context.workbench_completed_sample,
+		"completion_sample":held.full_completed_sample,
 		"held_started_usec":held_started_usec,"hold_released_usec":hold_released_usec,
-		"physics_handoff_usec":completion.physics_handoff_usec if not combined else 0,
-		"full_handoff_usec":full.worker_handoff_usec,
+		"physics_handoff_usec":held.physics_handoff_usec if not combined else 0,
+		"full_handoff_usec":held.full_handoff_usec,
 		"scope":"Actual engine callbacks; unchanged1/60 manual Rapier step; held native owner cannot produce the next sample."})
 
 

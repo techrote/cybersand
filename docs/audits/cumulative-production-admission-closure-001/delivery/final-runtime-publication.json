@@ -1,0 +1,141 @@
+{
+  "all_eight_prepared_blobs_match_published_tree": true,
+  "allowed_paths": [
+    "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+    "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+    "godot/addons/cybersand_native/runtime-provenance.json",
+    "godot/addons/cybersand_native/runtime-provenance.linux.json",
+    "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+    "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+    "godot/addons/godot-rapier2d/runtime-provenance.linux.json",
+    "godot/addons/godot-rapier2d/runtime-provenance.windows.json"
+  ],
+  "changed_paths": [
+    "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+    "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+    "godot/addons/cybersand_native/runtime-provenance.json",
+    "godot/addons/cybersand_native/runtime-provenance.linux.json",
+    "godot/addons/godot-rapier2d/runtime-provenance.linux.json",
+    "godot/addons/godot-rapier2d/runtime-provenance.windows.json"
+  ],
+  "committed_runtime_execution_run": 47332635060,
+  "disposition": "Draft/HOLD",
+  "execution_pending": true,
+  "manifest_rows": [
+    {
+      "bytes": 2391081,
+      "git_blob_sha1": "52b9c884f0cffe911aeab6b7f31ef05f876b24ab",
+      "repository_path": "godot/addons/cybersand_native/runtime-provenance.linux.json",
+      "sha256": "fccd7f98b016f5ede60d9e11a9142f3f2c4221c8015745ae7ca231d4e1b2293b",
+      "strict_manifest_verification": {
+        "application_qualification_matches_current": true,
+        "build_source": "934d2c302cf5bbbe4a84b49a8c732884aecc5f91",
+        "disposition": "Draft/HOLD",
+        "kind": "native",
+        "materialization": "review-only; installed runtime not changed",
+        "owner_physical_acceptance": false,
+        "platform": "linux",
+        "qualified_application_source": "9c80df0d4db2a2ce9b74885b5ee097030e82531f",
+        "sha256": "8c251a300a9fd2d8d483dc629273a4cb32e4a31dc248d2e8159bb174c5292a22"
+      }
+    },
+    {
+      "bytes": 2431247,
+      "git_blob_sha1": "4cf3f560611a46fc023a8bc43a7547edbb03114f",
+      "repository_path": "godot/addons/godot-rapier2d/runtime-provenance.linux.json",
+      "sha256": "812e5e788d6049d3b048c2ed40e56c3537889bc398a4304ae23725c08de7438d",
+      "strict_manifest_verification": {
+        "application_qualification_matches_current": true,
+        "build_source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+        "disposition": "Draft/HOLD",
+        "kind": "backend",
+        "materialization": "review-only; installed runtime not changed",
+        "owner_physical_acceptance": false,
+        "platform": "linux",
+        "qualified_application_source": "9c80df0d4db2a2ce9b74885b5ee097030e82531f",
+        "sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e"
+      }
+    },
+    {
+      "bytes": 2394096,
+      "git_blob_sha1": "68b659b227b2c0429be770cc0fd4666ef260c296",
+      "repository_path": "godot/addons/cybersand_native/runtime-provenance.json",
+      "sha256": "c62aaab54145d2cb1d7d5cb82c1eaccfb521e8333ecfd519e20790b41ef485ba",
+      "strict_manifest_verification": {
+        "application_qualification_matches_current": true,
+        "build_source": "934d2c302cf5bbbe4a84b49a8c732884aecc5f91",
+        "disposition": "Draft/HOLD",
+        "kind": "native",
+        "materialization": "review-only; installed runtime not changed",
+        "owner_physical_acceptance": false,
+        "platform": "windows",
+        "qualified_application_source": "9c80df0d4db2a2ce9b74885b5ee097030e82531f",
+        "sha256": "caa4a06bdd7eaa6b885363cb5fcf6ca76336b937920e818156ddb8d6bf088fe4"
+      }
+    },
+    {
+      "bytes": 2434563,
+      "git_blob_sha1": "ecadd338571decf840c907bdb1aa6d57e2436672",
+      "repository_path": "godot/addons/godot-rapier2d/runtime-provenance.windows.json",
+      "sha256": "e269ffaf642d4801a7b9cd62e18ec696f53c659a6df20c3de1e4830353e853cb",
+      "strict_manifest_verification": {
+        "application_qualification_matches_current": true,
+        "build_source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+        "disposition": "Draft/HOLD",
+        "kind": "backend",
+        "materialization": "review-only; installed runtime not changed",
+        "owner_physical_acceptance": false,
+        "platform": "windows",
+        "qualified_application_source": "9c80df0d4db2a2ce9b74885b5ee097030e82531f",
+        "sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22"
+      }
+    },
+    {
+      "bytes": 132,
+      "git_blob_sha1": "1c0dff67dafd935b612a940b70018341889b1ee5",
+      "repository_path": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+      "sha256": "61a5919a9bc51f7758ed8027f8f0aa21c752077c68b7651954a2f9ed7c493abb"
+    },
+    {
+      "bytes": 134,
+      "git_blob_sha1": "2ce64981f722dbbed2f9abebfb7046699a30df23",
+      "repository_path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+      "sha256": "f7e6a97f600bf04f6dd2abfc8e797af811026c9b10dbb4a4a805b03b0ae9e75f"
+    },
+    {
+      "bytes": 132,
+      "git_blob_sha1": "0b55e6d42cdd392556835dd2fa4320c29f453791",
+      "repository_path": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+      "sha256": "bd04d11687f421da90d92e0e2f846d754e59346c843e10baaed9d4d44a36fd76"
+    },
+    {
+      "bytes": 132,
+      "git_blob_sha1": "7c8f4a4b4e584d7c413c869404bf8191768aff7c",
+      "repository_path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+      "sha256": "60ad36628be7dcd6a50c8abd9d3277c38203339b9ac227c151508353691540a0"
+    }
+  ],
+  "ok": true,
+  "owner_physical_acceptance": false,
+  "parent_qualified_application": "9c80df0d4db2a2ce9b74885b5ee097030e82531f",
+  "publication_frontier": {
+    "allowed_files": [
+      "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+      "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+      "godot/addons/cybersand_native/runtime-provenance.json",
+      "godot/addons/cybersand_native/runtime-provenance.linux.json",
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+      "godot/addons/godot-rapier2d/runtime-provenance.linux.json",
+      "godot/addons/godot-rapier2d/runtime-provenance.windows.json"
+    ],
+    "qualified_source": "9c80df0d4db2a2ce9b74885b5ee097030e82531f",
+    "source": "8e1b46056fdbf30cfc9b2b74c1791f80ab24ecc8",
+    "tree": "60054427e7f9d228dc77caedeb188ba4bd48a420"
+  },
+  "published_source": "8e1b46056fdbf30cfc9b2b74c1791f80ab24ecc8",
+  "published_tree": "60054427e7f9d228dc77caedeb188ba4bd48a420",
+  "schema": "cybersand.cumulative-admission.published-runtime-independent-readback.v1",
+  "scope": "Independent exact published-tree/manifest/source-lease verification. Actual materialized committed-runtime execution belongs to the separate recorded hosted workflow.",
+  "source_lease_preserved": true
+}

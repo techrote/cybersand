@@ -9,7 +9,7 @@ from pathlib import Path
 
 from execution_policy import identity
 
-PHYSICS_INVOCATIONS = 154
+PHYSICS_INVOCATIONS = 158
 PHYSICS_DISPATCH_WORKERS = 8
 MAX_HOSTED_JOB_MINUTES = 360
 

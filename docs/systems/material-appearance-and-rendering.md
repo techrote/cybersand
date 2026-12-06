@@ -4,7 +4,7 @@ document-kind: contract
 canonical-for: [material-visual-projection, palette-program-appearance, render-upload-cost]
 status: Current
 scope: Native RG8 presentation, palette/program LUTs, shader flair, temporal smoothing, glow, and current GPU upload limitation
-last-reviewed: 2026-10-19
+last-reviewed: 2026-12-06
 related-documents: [material-visual-pattern-library.md, ../reference/material-effects-register.md, themed-construction-materials.md, materials-and-rule-kernels.md, ../architecture/rendering-and-gameplay-bridges.md, ../architecture/item-authored-material-programs.md]
 ---
 
@@ -21,6 +21,37 @@ This page owns appearance and cost semantics at the
 The [render bridge](../architecture/rendering-and-gameplay-bridges.md) owns payload
 lifetimes; the [evidence ledger](../reference/validation-evidence.md) distinguishes
 headless checks, browser observations, and absent representative GPU profiling.
+
+## Cumulative foundation presentation candidate
+
+**Experimental / Draft / HOLD:** [performance closure002](../audits/cumulative-foundation-performance-closure-002/README.md) retains full presentation while reusing repeated world-cell colours. Water coverage keeps four half-cell samples and the original final physical-pixel mapping. The cache and final raster share one compiled shader; paired opaque HDR texels retain raw RGB and alpha for the original final blend. Independent comparisons quantify intermediate half-float rounding. An immutable presentation-byte classifier bounds only particle sampling; vapour remains independent. Wide views, custom shaders, LDR destinations, capacity refusal and Web retain direct rendering. `CYBERSAND_PALETTE_CACHE=0` is the direct comparison control. Original cumulative, fresh-runtime, portable and physical-owner gates remain separate.
+
+The P4 candidate uses explicit level-zero sampling for the palette's named,
+non-mipmapped textures. This preserves their filtering while removing implicit
+gradient requirements from guarded particle and growth loops. The built-in
+CanvasItem texture keeps its original sampling. The
+[compiler mechanism and exact visual controls](../audits/cumulative-foundation-performance-closure-002/explicit-level-zero-sampling.md)
+record the pinned ANGLE source and its retry caveat; Windows performance remains
+an execution gate rather than a consequence inferred from the shader text.
+
+The palette cache is initialized after both production vapour-history targets.
+Godot's sibling viewport order then lets the cache sample the history generated
+for the current draw. The
+[dynamic first-frame proof](../audits/cumulative-foundation-performance-closure-002/viewport-history-order.md)
+retains the former stale ordering as an adverse control.
+
+## Material Renaissance candidate
+
+The [Draft/HOLD portfolio](material-renaissance.md) appends appearance for IDs
+132–160 without altering the first132 palette/program rows. Dedicated shader
+branches make persistent Fuel Gas visible at condition0, distinguish Resin
+and cured amber, show charge and signal/refractory phases, and give six flora
+and four critters recognisable color and silhouettes. Living orientation bit7
+is not treated as burn brightness; fungal stalk/cap and bloom accents use
+their actual compact-state encodings. Windows shader helpers retain a single
+exit for FXC compatibility. LUT and source checks are separate from actual
+graphical frame review and physical GPU qualification. No new cell appearance
+field, per-cell object, flair registry or simulation authority is introduced.
 
 ## Current visual projection
 
@@ -257,9 +288,14 @@ No second mutable world image is introduced by shader neighbor sampling.
 Two RG8 textures alternate on accepted snapshots. The shader may evaluate
 previous and current material appearance during transitions. Only pixels whose
 displayed material changes and where either side is temporally smoothed are
-crossfaded. **Current since 2026-10-18:** each side's neighbour relief reads its
+crossfaded. In the canonical full shader, each side's neighbour relief reads its
 own snapshot (same four reads), so `snapshot_blend` 0 and 1 reproduce the
-previous and current snapshot alone for those pixels. The emission pass reads
+previous and current snapshot alone for those pixels. The inherited F4 ANGLE
+bounded variant uses only the previous side's base colour to avoid a second
+large material-finish expansion in that compiler. P4 preserves that variant's
+pixels exactly; it does not yet restore the omitted previous-side finishes.
+Full cross-backend transition equivalence therefore remains an open gate.
+The emission pass reads
 only the latest snapshot; halo changes are not crossfaded. **Current desktop
 default:** publication targets 60 Hz; `H` cycles the retained 30/45/60 Hz
 presentation modes. The desktop simulation remains independently fixed at 60 Hz;

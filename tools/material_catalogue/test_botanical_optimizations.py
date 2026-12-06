@@ -1,0 +1,365 @@
+"""Adversarial custody tests for exact botanical optimisation transitions."""
+from __future__ import annotations
+
+import copy
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import compatibility as guard
+import botanical_optimizations as optimization
+
+
+class OptimizationCustody(unittest.TestCase):
+    def git(self, *args):
+        return subprocess.check_output(["git", "-c", "user.name=fixture", "-c",
+            "user.email=fixture@example.invalid", *args], cwd=self.root,
+            stderr=subprocess.STDOUT, text=True).strip()
+
+    def write(self, name, data):
+        path = self.root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+
+    def commit(self, message):
+        self.git("add", ".")
+        self.git("commit", "--quiet", "-m", message)
+        return self.git("rev-parse", "HEAD")
+
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory(prefix="botanical-optimization-guard-")
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.git("init", "--quiet")
+        self.path = "native/src/world.cpp"
+        self.header = "native/include/cybersand/world.hpp"
+        self.storage = "native/include/cybersand/precision_storage.hpp"
+        self.catalogue = "materials/catalogue/catalogue.json"
+        self.wave = "native/src/world_wave.inc"
+        self.shader = "godot/shaders/material_palette.gdshader"
+        self.before = {self.path: b"original scheduling\n", self.header: b"original World metadata\n",
+                       self.storage: b"eight-byte cell\n", self.catalogue: b"unchanged descriptor rows\n",
+                       self.wave: b"original Wave laws\n", self.shader: b"original material presentation\n"}
+        for name, data in self.before.items():
+            self.write(name, data)
+        self.base = self.commit("frozen botanical control")
+        self.route = {"source_commit": self.base,
+                      "inputs_lf_sha256": {name: guard.sha(data) for name, data in self.before.items()
+                                           if name != self.header}}
+        patched = patch.object(optimization, "BASE_SOURCE", self.base)
+        patched.start()
+        self.addCleanup(patched.stop)
+        self.write(self.path, b"reviewed equivalent scheduling\n")
+        self.source = self.commit("exact scheduling candidate")
+        self.entry = {"path": self.path, "source_commit": self.source,
+                      "from_lf_sha256": guard.sha(self.before[self.path]),
+                      "to_lf_sha256": guard.sha((self.root / self.path).read_bytes()),
+                      "record": "docs/audits/fixture-optimization.md", "mission": optimization.MISSION}
+        self.write(self.entry["record"], ("\n".join([optimization.MISSION, "Draft/HOLD", self.base,
+            self.path, self.entry["from_lf_sha256"], self.entry["to_lf_sha256"], self.source]) + "\n").encode())
+        self.commit("reviewed exact source registration")
+
+    def check(self, entries=None):
+        return optimization.admitted(self.root, self.root, self.route, guard,
+                                     transitions=[self.entry] if entries is None else entries)
+
+    def refuse(self, entries=None):
+        with self.assertRaises(guard.CompatibilityError):
+            self.check(entries)
+
+    def test_authenticates_exact_committed_chain_without_execution_claim(self):
+        result = self.check()
+        self.assertEqual(result["source_commit"], self.source)
+        self.assertEqual(result["mission"], optimization.MISSION)
+        self.assertEqual(result["input_count"], len(self.before))
+        self.assertFalse(result["runtime_execution"])
+
+    def successor_entry(self, path=None, mission=optimization.CONVERGENCE_MISSION):
+        path = path or self.path
+        before = (self.root / path).read_bytes()
+        self.write(path, before + b"further reviewed coordinator implementation\n")
+        commit = self.commit("cumulative exact source")
+        entry = {"path": path, "source_commit": commit,
+                 "from_lf_sha256": guard.sha(before),
+                 "to_lf_sha256": guard.sha((self.root / path).read_bytes()),
+                 "record": "docs/audits/cumulative-" + commit + ".md", "mission": mission}
+        self.write(entry["record"], ("\n".join([mission, "Draft/HOLD", self.base,
+            path, entry["from_lf_sha256"], entry["to_lf_sha256"], commit]) + "\n").encode())
+        self.commit("cumulative exact source registration")
+        return entry
+
+    def test_convergence_continues_exact_legacy_chain(self):
+        successor = self.successor_entry()
+        header = self.successor_entry(self.header)
+        entries = [self.entry, successor, header]
+        result = self.check(entries)
+        self.assertEqual(result["source_commit"], header["source_commit"])
+        self.assertEqual(result["mission"], optimization.CONVERGENCE_MISSION)
+        self.assertEqual(result["transitions"], entries)
+        self.assertEqual(result["transitions"][0]["mission"], optimization.MISSION)
+        self.assertFalse(result["runtime_execution"])
+
+    def test_convergence_cannot_reopen_other_legacy_paths(self):
+        successor = self.successor_entry(self.wave)
+        self.refuse([self.entry, successor])
+
+    def test_convergence_record_must_name_its_own_mission(self):
+        successor = self.successor_entry()
+        record = self.root / successor["record"]
+        self.write(successor["record"], record.read_bytes().replace(
+            optimization.CONVERGENCE_MISSION.encode(), optimization.MISSION.encode()))
+        self.commit("mislabelled review")
+        self.refuse([self.entry, successor])
+
+    def test_convergence_preserves_exact_hash_and_commit_requirements(self):
+        successor = self.successor_entry()
+        self.refuse([self.entry, {**successor, "from_lf_sha256": "0" * 64}])
+        self.refuse([self.entry, {**successor, "to_lf_sha256": "0" * 64}])
+        self.refuse([self.entry, {**successor, "source_commit": successor["source_commit"][:12]}])
+        self.write(self.path, b"unreviewed cumulative drift\n")
+        self.refuse([self.entry, successor])
+
+    def test_legacy_mission_cannot_resume_after_convergence(self):
+        successor = self.successor_entry()
+        mislabelled = self.successor_entry(mission=optimization.MISSION)
+        self.refuse([self.entry, successor, mislabelled])
+
+    def test_performance_closure_admits_exact_existing_census_header_transition(self):
+        original_census = self.added_header()
+        convergence = self.successor_entry()
+        updated_census = self.successor_entry(original_census["path"],
+                                              mission=optimization.PERFORMANCE_CLOSURE_MISSION)
+        entries = [self.entry, original_census, convergence, updated_census]
+        result = self.check(entries)
+        self.assertEqual(result["mission"], optimization.PERFORMANCE_CLOSURE_MISSION)
+        self.assertFalse(result["runtime_execution"])
+        self.refuse([*entries[:-1], {**updated_census, "from_lf_sha256": "0" * 64}])
+        self.write(original_census["path"], b"unregistered replacement observer\n")
+        self.refuse(entries)
+
+    def test_performance_closure_does_not_reopen_wave_or_cache_representation(self):
+        cache = self.added_header("native/include/cybersand/botanical_noop_cache.hpp",
+                                  optimization.CONVERGENCE_MISSION)
+        updated_cache = self.successor_entry(cache["path"],
+                                            mission=optimization.PERFORMANCE_CLOSURE_MISSION)
+        self.refuse([self.entry, cache, updated_cache])
+        for name in (self.wave, self.storage, self.catalogue,
+                     "native/include/cybersand/megaflora.hpp",
+                     "native/src/world_megaflora.inc"):
+            self.assertNotIn(name, optimization.MISSION_PATHS[optimization.PERFORMANCE_CLOSURE_MISSION])
+
+    def test_old_missions_cannot_resume_after_performance_closure(self):
+        closure = self.successor_entry(mission=optimization.PERFORMANCE_CLOSURE_MISSION)
+        previous = self.successor_entry(self.header, mission=optimization.CONVERGENCE_MISSION)
+        self.refuse([self.entry, closure, previous])
+        self.refuse([self.entry, closure, {**previous, "mission": optimization.MISSION}])
+
+    def test_no_transition_cannot_accept_changed_source(self):
+        self.refuse([])
+
+    def test_cumulative_missions_require_exact_ordered_bytes_without_broadening_old_scopes(self):
+        native = self.successor_entry(mission=optimization.NATIVE_CONVERGENCE_MISSION)
+        mechanical = self.successor_entry(self.header, mission=optimization.MECHANICAL_CONVERGENCE_MISSION)
+        entries = [self.entry, native, mechanical]
+        result = self.check(entries)
+        self.assertEqual(result["mission"], optimization.MECHANICAL_CONVERGENCE_MISSION)
+        self.assertFalse(result["runtime_execution"])
+        self.refuse([self.entry, native, {**mechanical, "to_lf_sha256": "0" * 64}])
+        for mission in (optimization.MISSION, optimization.CONVERGENCE_MISSION,
+                        optimization.PERFORMANCE_CLOSURE_MISSION):
+            self.assertTrue(optimization.CUMULATIVE_ONLY_PATHS.isdisjoint(optimization.MISSION_PATHS[mission]))
+        self.assertNotIn(self.wave, optimization.MISSION_PATHS[optimization.MECHANICAL_CONVERGENCE_MISSION])
+        for name in (self.storage, self.catalogue, "native/include/cybersand/megaflora.hpp"):
+            self.assertNotIn(name, optimization.MISSION_PATHS[optimization.NATIVE_CONVERGENCE_MISSION])
+            self.assertNotIn(name, optimization.MISSION_PATHS[optimization.MECHANICAL_CONVERGENCE_MISSION])
+        prior_mission = self.successor_entry(mission=optimization.NATIVE_CONVERGENCE_MISSION)
+        self.refuse([*entries, prior_mission])
+
+    def test_admission_shader_route_is_exact_and_preserves_previous_mission_scopes(self):
+        shader = self.successor_entry(self.shader, mission=optimization.ADMISSION_CLOSURE_MISSION)
+        entries = [self.entry, shader]
+        result = self.check(entries)
+        self.assertEqual(result["mission"], optimization.ADMISSION_CLOSURE_MISSION)
+        self.assertFalse(result["runtime_execution"])
+        for mission, paths in optimization.MISSION_PATHS.items():
+            if mission not in (optimization.ADMISSION_CLOSURE_MISSION,
+                               optimization.FOUNDATION_PERFORMANCE_CLOSURE_MISSION):
+                self.assertNotIn(self.shader, paths)
+            if mission != optimization.ADMISSION_CLOSURE_MISSION:
+                self.refuse([self.entry, {**shader, "mission": mission}])
+        self.assertEqual(optimization.MISSION_PATHS[optimization.ADMISSION_CLOSURE_MISSION],
+                         frozenset((self.shader,)))
+        self.refuse([self.entry, {**shader, "from_lf_sha256": "0" * 64}])
+        self.refuse([self.entry, {**shader, "to_lf_sha256": "0" * 64}])
+        self.write(self.shader, b"unreviewed visual law change\n")
+        self.refuse(entries)
+
+    def test_admission_cannot_change_native_laws_or_resume_an_older_mission(self):
+        self.refuse([{**self.entry, "mission": optimization.ADMISSION_CLOSURE_MISSION}])
+        for name in (self.path, self.header, self.wave, self.storage, self.catalogue):
+            self.assertNotIn(name, optimization.MISSION_PATHS[optimization.ADMISSION_CLOSURE_MISSION])
+        shader = self.successor_entry(self.shader, mission=optimization.ADMISSION_CLOSURE_MISSION)
+        old = self.successor_entry(mission=optimization.MECHANICAL_CONVERGENCE_MISSION)
+        self.refuse([self.entry, shader, old])
+
+    def test_foundation_presentation_admits_only_its_exact_retained_shader(self):
+        mission = optimization.FOUNDATION_PERFORMANCE_CLOSURE_MISSION
+        self.assertEqual(optimization.MISSION_PATHS[mission], frozenset((self.shader,)))
+        shader = self.successor_entry(self.shader, mission=mission)
+        entries = [self.entry, shader]
+        result = self.check(entries)
+        self.assertEqual(result["mission"], mission)
+        self.assertFalse(result["runtime_execution"])
+        self.refuse([self.entry, {**shader, "from_lf_sha256": "0" * 64}])
+        self.refuse([self.entry, {**shader, "to_lf_sha256": "0" * 64}])
+        self.write(self.shader, b"unreviewed presentation successor\n")
+        self.refuse(entries)
+
+    def test_foundation_presentation_cannot_admit_native_laws_or_resume_old_missions(self):
+        mission = optimization.FOUNDATION_PERFORMANCE_CLOSURE_MISSION
+        self.refuse([{**self.entry, "mission": mission}])
+        shader = self.successor_entry(self.shader, mission=mission)
+        old = self.successor_entry(self.header, mission=optimization.LIQUID_PREFLIGHT_MISSION)
+        self.refuse([self.entry, shader, old])
+
+    def test_cumulative_wave_registration_cannot_erase_a_bad_historical_wave_transition(self):
+        bad_legacy = self.successor_entry(self.wave, mission=optimization.MISSION)
+        native = self.successor_entry(mission=optimization.NATIVE_CONVERGENCE_MISSION)
+        self.refuse([self.entry, bad_legacy, native])
+
+    def test_cumulative_wave_uses_separate_exact_scope_and_refuses_unregistered_drift(self):
+        native = self.successor_entry(self.wave, mission=optimization.NATIVE_CONVERGENCE_MISSION)
+        self.assertEqual(self.check([self.entry, native])["source_commit"], native["source_commit"])
+        self.write(self.wave, b"unregistered Wave mutation\n")
+        self.refuse([self.entry, native])
+
+    def test_uncommitted_candidate_drift_refused(self):
+        self.write(self.path, b"same filename, different source\n")
+        self.refuse()
+
+    def test_storage_and_catalogue_are_immutable(self):
+        for name in (self.storage, self.catalogue, self.wave):
+            with self.subTest(name=name):
+                self.write(name, b"unapproved identity or carrier change\n")
+                self.refuse()
+                self.write(name, self.before[name])
+
+    def test_header_metadata_cannot_escape_registration(self):
+        self.write(self.header, b"different persistent data layout\n")
+        self.refuse()
+
+    def test_illegal_transition_paths_refused(self):
+        for name in (self.storage, self.catalogue, "native/src/world_wave.inc", "../world.cpp"):
+            with self.subTest(name=name):
+                entry = {**self.entry, "path": name}
+                self.refuse([entry])
+
+    def test_wrong_from_digest_or_forged_target_refused(self):
+        for field in ("from_lf_sha256", "to_lf_sha256"):
+            self.refuse([{**self.entry, field: "0" * 64}])
+
+    def test_abbreviated_commit_and_nonancestor_refused(self):
+        self.refuse([{**self.entry, "source_commit": self.source[:12]}])
+        self.refuse([{**self.entry, "source_commit": self.base}])
+
+    def test_uncommitted_or_incomplete_review_refused(self):
+        self.refuse([{**self.entry, "record": "docs/audits/missing-review.md"}])
+        self.write(self.entry["record"], b"This review omits the exact implementation.\n")
+        self.commit("incomplete review")
+        self.refuse()
+
+    def test_mission_and_field_inventory_are_closed(self):
+        self.refuse([{**self.entry, "mission": "different programme"}])
+        self.refuse([{**self.entry, "automatic_accept": True}])
+        entry = copy.deepcopy(self.entry)
+        del entry["record"]
+        self.refuse([entry])
+
+    def test_regular_input_required(self):
+        path = self.root / self.path
+        original = path.with_name("copy.cpp")
+        path.rename(original)
+        path.symlink_to(original.name)
+        self.refuse()
+
+    def test_repeated_or_disconnected_chain_refused(self):
+        self.refuse([self.entry, self.entry])
+
+    def added_header(self, name="native/include/cybersand/megaflora_work_census.hpp",
+                     mission=optimization.MISSION):
+        self.write(name, b"optional bounded diagnostic counters\n")
+        commit = self.commit("new optional instrumentation input")
+        entry = {**self.entry, "path": name, "source_commit": commit,
+                 "from_lf_sha256": optimization.ABSENT,
+                 "to_lf_sha256": guard.sha((self.root / name).read_bytes()),
+                 "record": "docs/audits/fixture-added-input.md", "mission": mission}
+        self.write(entry["record"], ("\n".join([mission, "Draft/HOLD", self.base,
+            name, entry["from_lf_sha256"], entry["to_lf_sha256"], commit]) + "\n").encode())
+        self.commit("bind new instrumentation input")
+        return entry
+
+    def test_added_header_requires_explicit_committed_admission(self):
+        entry = self.added_header()
+        self.refuse()
+        result = self.check([self.entry, entry])
+        self.assertEqual(result["input_count"], len(self.before) + 1)
+        self.assertIn(entry["path"], result["sources"])
+
+    def test_added_header_only_drift_is_refused(self):
+        entry = self.added_header()
+        self.write(entry["path"], b"unreviewed replacement of included diagnostic header\n")
+        self.refuse([self.entry, entry])
+
+    def test_added_header_wrong_absence_or_repeated_addition_is_refused(self):
+        entry = self.added_header()
+        self.refuse([self.entry, {**entry, "from_lf_sha256": "1" * 64}])
+        self.refuse([self.entry, entry, entry])
+
+    def test_compact_cache_header_requires_exact_convergence_admission(self):
+        entry = self.added_header("native/include/cybersand/botanical_noop_cache.hpp",
+                                  optimization.CONVERGENCE_MISSION)
+        self.refuse()
+        value = self.check([self.entry, entry])
+        self.assertEqual(value["mission"], optimization.CONVERGENCE_MISSION)
+        self.assertIn(entry["path"], value["sources"])
+        self.refuse([self.entry, {**entry, "mission": optimization.MISSION}])
+        self.refuse([self.entry, {**entry, "from_lf_sha256": "1" * 64}])
+        self.write(entry["path"], b"unreviewed compact cache\n")
+        self.refuse([self.entry, entry])
+
+
+class WavePublicationBoundary(unittest.TestCase):
+    def setUp(self):
+        root = Path(__file__).resolve().parents[2]
+        name = "native/src/world_wave.inc"
+        self.original = subprocess.check_output(["git", "show", optimization.BASE_SOURCE + ":" + name], cwd=root)
+        # This predicate belongs to the original botanical transition. The
+        # later cumulative Wave directory implementation has its own exact
+        # source admission and must not be treated as that old one-line edit.
+        self.candidate = subprocess.check_output(["git", "show",
+            "26ba0c255afd4d41de4c2cb9d94543e49ad6e3c1:" + name], cwd=root)
+        self.cumulative = (root / name).read_bytes()
+
+    def test_only_reviewed_coordinator_invalidation_is_admitted(self):
+        self.assertTrue(optimization.wave_invalidation_only(self.original, self.candidate))
+        self.assertTrue(optimization.wave_invalidation_only(self.original, self.candidate.replace(b"\n", b"\r\n")))
+
+    def test_unrelated_law_byte_or_unguarded_invalidation_is_refused(self):
+        for candidate in (self.candidate + b"\n// unrelated Wave change\n",
+                          self.candidate.replace(b"invalidate_botanical_noops(", b"different_operation(", 1),
+                          self.candidate.replace(b"#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)\n", b"", 1)):
+            with self.subTest(candidate=candidate[-40:]):
+                self.assertFalse(optimization.wave_invalidation_only(self.original, candidate))
+
+    def test_missing_or_ambiguous_original_publication_site_is_refused(self):
+        self.assertFalse(optimization.wave_invalidation_only(self.original + self.original, self.candidate))
+        self.assertFalse(optimization.wave_invalidation_only(b"another Wave implementation", self.candidate))
+
+    def test_cumulative_wave_is_not_misclassified_as_the_original_botanical_edit(self):
+        self.assertFalse(optimization.wave_invalidation_only(self.original, self.cumulative))
+
+
+if __name__ == "__main__":
+    unittest.main()

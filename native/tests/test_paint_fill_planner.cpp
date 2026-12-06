@@ -10,6 +10,7 @@
 #include <limits>
 #include <queue>
 #include <random>
+#include <utility>
 #include <vector>
 
 using cybersand::paint_fill::Outcome;
@@ -49,6 +50,34 @@ int main() {
         const auto candidate = plan(1, 1, 0, 0, 3, 3, material_sample.data(),
                                     material_sample.size(), width, width, 1);
         assert(candidate.outcome == Outcome::invalid_material);
+        assert(candidate.indices.empty());
+    }
+
+    // Cumulative Workbench canvases can be long or wide. The original 512 and
+    // 2,048 domains remain controls; exactly 8,388,608 cells is admitted,
+    // while either an excessive side, area or non-chunk-aligned side refuses.
+    std::fill(material_sample.begin(), material_sample.end(), 1);
+    material_sample[4] = static_cast<std::int32_t>(cybersand::kLastMaterial);
+    for (const auto& [extent_w, extent_h] : {
+             std::pair{512, 512}, std::pair{2048, 2048},
+             std::pair{4096, 2048}, std::pair{8192, 1024},
+             std::pair{1024, 8192}}) {
+        const auto candidate = plan(extent_w - 2, extent_h - 2,
+            extent_w - 3, extent_h - 3, 3, 3, material_sample.data(),
+            material_sample.size(), extent_w, extent_h, 1);
+        assert(candidate.outcome == Outcome::accepted);
+        assert(candidate.indices == std::vector<std::int32_t>{4});
+    }
+    for (const auto& [extent_w, extent_h] : {
+             std::pair{448, 512}, std::pair{512, 448},
+             std::pair{8192, 1088}, std::pair{1088, 8192},
+             std::pair{4096, 2112}, std::pair{8192, 8192},
+             std::pair{8256, 512}, std::pair{512, 8256},
+             std::pair{8191, 512}, std::pair{512, 8191},
+             std::pair{std::numeric_limits<std::int32_t>::max(), 512}}) {
+        const auto candidate = plan(1, 1, 0, 0, 3, 3,
+            material_sample.data(), material_sample.size(), extent_w, extent_h, 1);
+        assert(candidate.outcome == Outcome::invalid_extent);
         assert(candidate.indices.empty());
     }
 

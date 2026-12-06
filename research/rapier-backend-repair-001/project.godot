@@ -1,0 +1,10 @@
+config_version=5
+
+[application]
+config/name="Rapier backend forensics isolated addon lifecycle"
+
+[physics]
+2d/physics_engine="Rapier2D"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"

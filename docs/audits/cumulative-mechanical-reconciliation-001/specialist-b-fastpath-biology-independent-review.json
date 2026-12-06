@@ -1,0 +1,116 @@
+{
+  "reviewer": "Specialist B",
+  "baseline_log_sha256": "551c24e11b94dbe1ffce9ab42477ec231317dc5ec5adec91012d72b48089f2eb",
+  "candidate_log_sha256": "0c3e0bdeb3d3e6d93201912e26d1d612c4bbf220a5924192ef048fef120f439f",
+  "candidate_process": {
+    "name": "biology-candidate",
+    "command": [
+      "/workspace/scratch/8ca1b4b40038/runtime-base/Godot_v4.7-stable_linux.x86_64",
+      "--headless",
+      "--audio-driver",
+      "Dummy",
+      "--path",
+      "/tmp/cmr001-a-fastpath/godot",
+      "--script",
+      "res://tests/test_workbench_mechanical_biology_capacity.gd"
+    ],
+    "variant": "candidate",
+    "native_sha256": "a62ea1bb4e6efbb98c6514105f6039989c1073a8dac7f2f726867216d49986a0",
+    "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "inputs": {
+      "godot/tests/test_workbench_mechanical_biology_capacity.gd": "e87c264d671e3865649b5de9f672a0791361a22ec808fe8d03c90ac0c6579943",
+      "godot/scripts/object_shard_owned_session.gd": "3395549a4c94487dc0c56c95ee5943d8901c3d283aba6df3ff288583ce57f025",
+      "godot/scripts/simulation_worker.gd": "4073b1ea2ac4d447ff24f544e61d3f33acc230d135118f96c4499fe712016cd0",
+      "godot/scripts/workbench_mechanical_material.gd": "50c25696ef8d1e6c52ba3b96dbf86e5d54764c55c2c4877aa18bfa25e34da5f8",
+      "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "a62ea1bb4e6efbb98c6514105f6039989c1073a8dac7f2f726867216d49986a0"
+    },
+    "script_source": "695b5e8cef739fc5b945d3164bdf59c81269c7cb",
+    "build_scope": "development GCC14.2/pinned godot-cpp, selected Rapier; no hosted or physical owner claim",
+    "returncode": 1,
+    "natural_completion": true,
+    "wall_seconds": 114.02089385800355,
+    "log_sha256": "0c3e0bdeb3d3e6d93201912e26d1d612c4bbf220a5924192ef048fef120f439f",
+    "diagnostics": [],
+    "inputs_unchanged": true
+  },
+  "differences": [
+    [
+      "/observations/1/seconds",
+      17.610643,
+      25.616459
+    ],
+    [
+      "/observations/41/p50_ms",
+      23.964,
+      21.902
+    ],
+    [
+      "/observations/41/p95_ms",
+      49.853,
+      50.224
+    ],
+    [
+      "/observations/41/p99_ms",
+      136.851,
+      192.432
+    ],
+    [
+      "/observations/41/worst_ms",
+      692.89,
+      614.994
+    ],
+    [
+      "/observations/42/metrics/chemistry_ns",
+      11933897,
+      11698833
+    ],
+    [
+      "/observations/42/metrics/contact_ns",
+      210023488,
+      207311444
+    ],
+    [
+      "/observations/42/metrics/discovery_ns",
+      48611567,
+      64987999
+    ],
+    [
+      "/observations/42/metrics/exchange_ns",
+      17066824,
+      13618123
+    ],
+    [
+      "/observations/42/metrics/maximum_geometry_wait_ns",
+      4735813,
+      4107095
+    ],
+    [
+      "/observations/42/metrics/maximum_pause_ns",
+      9437849,
+      19457746
+    ],
+    [
+      "/observations/42/metrics/occupancy_ns",
+      2251532820,
+      1845368777
+    ],
+    [
+      "/observations/42/metrics/relocation_ns",
+      1477894889,
+      1070780607
+    ],
+    [
+      "/observations/42/metrics/snapshot_ns",
+      2367573807,
+      3083656697
+    ],
+    [
+      "/observations/42/metrics/terrain_ns",
+      2449838814,
+      3187954991
+    ]
+  ],
+  "non_timing_differences": [],
+  "status": "PASS",
+  "scope": "Independent full recursive terminal comparison; exact original one-failure outcome is preserved and is not a passing biology qualification."
+}

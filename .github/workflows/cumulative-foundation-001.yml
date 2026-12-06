@@ -1,0 +1,813 @@
+name: Cumulative foundation focused Windows Architecture
+on:
+  push:
+    branches: [preflight/cumulative-foundation-001, integration/cumulative-foundation-performance-closure-002]
+    paths:
+      - '.github/workflows/cumulative-foundation-001.yml'
+      - 'tools/ci/run_windows_godot_regressions.py'
+      - 'tools/ci/test_windows_godot_regressions.py'
+      - 'godot/tests/test_architecture_gameplay.gd'
+      - 'godot/scripts/**'
+      - 'godot/shaders/**'
+      - 'godot/tests/probe_foundation_palette_hotpath.gd'
+      - 'tools/ci/probe_foundation_display_split.py'
+      - 'tools/ci/probe_foundation_main_frames.py'
+      - 'godot/tests/probe_foundation_main_frames.gd'
+      - 'godot/tests/probe_cumulative_architecture_recovery.gd'
+      - 'godot/native_extension/**'
+      - 'native/**'
+      - '.github/foundation-full-002-request.json'
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+concurrency:
+  group: cumulative-foundation-001-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  CYBERSAND_CI_WATCHDOG_SCALE: "1"
+  # F4 restores ordinary default settings. Diagnostics remain separate.
+  # Official release asset, identical to the locked Linux editor bytes.
+  GODOT_URL: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+  GODOT_SHA256: 0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c
+  GODOT_VERSION: 4.7.stable.official.5b4e0cb0f
+  GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+  LLVM_MINGW_URL: https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz
+  LLVM_MINGW_SHA256: cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65
+
+jobs:
+  windows-build:
+    name: windows x86_64
+    outputs:
+      native_id: ${{ steps.native_artifact.outputs.artifact-id }}
+      rapier_id: ${{ steps.rapier_artifact.outputs.artifact-id }}
+      producer_attempt: ${{ steps.native_stage.outputs.attempt }}
+    # Routine Windows cross-build validation runs on the standard GitHub-hosted
+    # Ubuntu runner using the pinned LLVM-MinGW toolchain below.
+    runs-on: ubuntu-24.04
+    # Preserve the previous 240-minute build envelope plus the moved 10-minute
+    # Rapier acquisition and its independent five-minute artifact retention.
+    timeout-minutes: 255
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Check focused selector against real registry before expensive compilation
+        timeout-minutes: 5
+        run: python3 tools/ci/test_windows_godot_regressions.py ArchitectureFocusTests
+
+      - name: Acquire exact committed Windows Rapier once for this attempt
+        timeout-minutes: 10
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/ci/lfs_runtime_artifact.py stage --root . \
+            --expected-source "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll \
+            --output build/windows-lfs-runtime --allowance-seconds 600
+
+      - name: Verify required host tools
+        run: |
+          python3 --version
+          git --version
+          curl --version
+          tar --version
+          xz --version
+          file --version
+
+      - name: Install pinned SCons
+        run: |
+          python3 -m venv "$RUNNER_TEMP/scons"
+          "$RUNNER_TEMP/scons/bin/python" -m pip install --require-hashes -r tools/requirements-build.txt
+          "$RUNNER_TEMP/scons/bin/python" -c 'import SCons; assert SCons.__version__ == "4.10.1"'
+
+      - name: Check out exact godot-cpp source
+        run: |
+          mkdir "$RUNNER_TEMP/godot-cpp"
+          git -C "$RUNNER_TEMP/godot-cpp" init
+          git -C "$RUNNER_TEMP/godot-cpp" remote add origin https://github.com/godotengine/godot-cpp.git
+          timeout "$(python3 tools/ci/execution_policy.py seconds dependency_prepare_seconds)" git -C "$RUNNER_TEMP/godot-cpp" fetch --depth=1 origin "$GODOT_CPP_COMMIT"
+          git -C "$RUNNER_TEMP/godot-cpp" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/godot-cpp" rev-parse HEAD)" = "$GODOT_CPP_COMMIT"
+
+      - name: Prepare exact LLVM-MinGW
+        run: |
+          timeout "$(python3 tools/ci/execution_policy.py seconds dependency_prepare_seconds)" curl --fail --location --retry 3 --output "$RUNNER_TEMP/llvm-mingw.tar.xz" "$LLVM_MINGW_URL"
+          echo "$LLVM_MINGW_SHA256  $RUNNER_TEMP/llvm-mingw.tar.xz" | sha256sum --check --strict
+          mkdir "$RUNNER_TEMP/llvm-mingw"
+          tar -xJf "$RUNNER_TEMP/llvm-mingw.tar.xz" -C "$RUNNER_TEMP/llvm-mingw" --strip-components=1
+          test -x "$RUNNER_TEMP/llvm-mingw/bin/x86_64-w64-mingw32-g++"
+          if test ! -e "$RUNNER_TEMP/llvm-mingw/bin/x86_64-w64-mingw32-gcc-ar"; then
+            ln -s llvm-ar "$RUNNER_TEMP/llvm-mingw/bin/x86_64-w64-mingw32-gcc-ar"
+          fi
+
+      - name: Record bounded Windows dependency compilation capacity
+        id: build_capacity
+        run: |
+          python3 tools/ci/native_build_capacity.py --target windows --maximum 2 \
+            --expected-source "$GITHUB_SHA" --output build/build-timing/capacity-windows.json
+
+      - name: Build Windows godot-cpp and CyberSand extension
+        env:
+          GODOT_CPP_ROOT: ${{ runner.temp }}/godot-cpp
+          SCONS_PYTHON: ${{ runner.temp }}/scons/bin/python
+          SCONS_JOBS: ${{ steps.build_capacity.outputs.scons_jobs }}
+          # Bounded extension compilation only; matrix and SCons caps are separate.
+          CYBERSAND_NATIVE_BUILD_JOBS: "2"
+          CYBERSAND_NATIVE_BUILD_EVIDENCE: build/build-timing/extension-windows/compilation
+          LLVM_MINGW_ROOT: ${{ runner.temp }}/llvm-mingw
+          WINDOWS_CXX: ${{ runner.temp }}/llvm-mingw/bin/x86_64-w64-mingw32-g++
+          CYBERSAND_NATIVE_OUTPUT: ${{ runner.temp }}/cybersand_native.windows.x86_64.dll
+        run: |
+          python3 tools/ci/run_timed_command.py --policy-key native_compile_seconds --label godot-cpp-windows --output-dir build/build-timing/godot-cpp-windows -- tools/build_pinned_godot_cpp.sh windows
+          python3 tools/ci/run_timed_command.py --policy-key native_compile_seconds --label extension-windows --output-dir build/build-timing/extension-windows -- tools/build_native_extension_windows.sh
+          file "$CYBERSAND_NATIVE_OUTPUT" | tee "$RUNNER_TEMP/windows-file.txt"
+          grep -q 'PE32+ executable (DLL).*x86-64' "$RUNNER_TEMP/windows-file.txt"
+          "$LLVM_MINGW_ROOT/bin/llvm-objdump" -p "$CYBERSAND_NATIVE_OUTPUT" > "$RUNNER_TEMP/windows-imports.txt"
+          sha256sum "$CYBERSAND_NATIVE_OUTPUT"
+
+      - name: Stage exact-source Windows GDExtension candidate
+        id: native_stage
+        shell: bash
+        run: |
+          set -euo pipefail
+          source_sha="$(git rev-parse HEAD)"
+          test "$source_sha" = "$GITHUB_SHA"
+          mkdir -p build/windows-candidate
+          cp "$RUNNER_TEMP/cybersand_native.windows.x86_64.dll" build/windows-candidate/
+          echo "$source_sha" > build/windows-candidate/source-sha.txt
+          {
+            echo "godot_cpp_commit=$GODOT_CPP_COMMIT"
+            echo "llvm_mingw_sha256=$LLVM_MINGW_SHA256"
+          } > build/windows-candidate/toolchain.txt
+          ( cd build/windows-candidate
+            sha256sum cybersand_native.windows.x86_64.dll > runtime.sha256
+            sha256sum --check --strict runtime.sha256
+          )
+          python3 tools/ci/native_candidate_identity.py build/windows-candidate --create
+          echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+
+      # This candidate is NOT a replacement for the committed LFS DLL or its
+      # source/identity manifest. No production provenance gate is bypassed.
+      - name: Retain source-matched Windows GDExtension candidate
+        id: native_artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-candidate-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/windows-candidate/
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Retain original Windows Rapier acquisition and exact payload
+        id: rapier_artifact
+        if: always()
+        timeout-minutes: 5
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: windows-lfs-runtime-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/windows-lfs-runtime/
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Retain compiler process timing and original logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: godot-build-timing-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/build-timing/
+          if-no-files-found: warn
+          retention-days: 90
+
+  # Each arm independently admits all unchanged case deadlines and reserves.
+  # The second arm is conditional and shares source/runtime, not physical host.
+  windows-regression:
+    name: focused original Windows Architecture
+    needs: [windows-build]
+    outputs:
+      original_outcome: ${{ steps.original.outcome }}
+    runs-on: windows-2022
+    timeout-minutes: 310
+    defaults:
+      run:
+        shell: bash
+    env:
+      GODOT_WINDOWS_URL: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+      GODOT_SILENCE_ROOT_WARNING: '1'
+      PYTHONUTF8: '1'
+      # Use the runner's installed MinGW toolchain; an ordinary Bash job does
+      # not initialize the MSVC INCLUDE/LIB environment required by cl.exe.
+      CYBERSAND_LAB_CXX: 'C:\mingw64\bin\g++.exe'
+    steps:
+      # This existing preparation step is independent of the checkout. Configure
+      # long paths here before checkout, inside its unchanged 20-minute allowance.
+      # All setup/retention steps still fit the original 70-minute reserve.
+      - name: Download official Windows Godot archive
+        timeout-minutes: 20
+        run: |
+          set -euo pipefail
+          git config --global core.longpaths true
+          curl --fail --location --retry 3 --connect-timeout 60 --max-time 1200 --output "$RUNNER_TEMP/godot-windows.zip" "$GODOT_WINDOWS_URL"
+      - name: Check out exact tested source
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+          # Material authoring validates the immutable compatibility ancestry.
+          fetch-depth: 0
+
+      - name: Select Python 3.12
+        timeout-minutes: 5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+
+      - name: Download exact Windows Rapier producer payload
+        timeout-minutes: 5
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.windows-build.outputs.rapier_id || '0' }}
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
+          merge-multiple: true
+          path: build/windows-lfs-runtime
+
+      - name: Verify committed Windows Rapier bytes and producer custody
+        timeout-minutes: 5
+        run: |
+          set -euo pipefail
+          python tools/ci/lfs_runtime_artifact.py install --root . \
+            --expected-source "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" --attempt "${{ needs.windows-build.outputs.producer_attempt }}" \
+            --artifact build/windows-lfs-runtime --allowance-seconds 300 \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll \
+            --output "build/godot-regressions/architecture-original/acquisition/install.json"
+
+      - name: Download same-run source-built Windows candidate
+        timeout-minutes: 5
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.windows-build.outputs.native_id || '0' }}
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
+          merge-multiple: true
+          path: build/windows-candidate
+
+      - name: Verify and install candidate without changing retained provenance
+        timeout-minutes: 5
+        run: |
+          python tools/ci/native_candidate_identity.py build/windows-candidate
+          cp build/windows-candidate/cybersand_native.windows.x86_64.dll godot/addons/cybersand_native/bin/
+
+      - name: Validate Windows execution harness
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          python tools/ci/test_godot_regression_sharding.py
+          python tools/ci/test_windows_godot_regressions.py
+          python tools/ci/test_native_candidate_identity.py
+          python tools/ci/test_lfs_runtime_artifact.py
+          python tools/ci/test_godot_timeout_diagnostics.py
+          python tools/ci/test_godot_process_monitor.py
+          python tools/ci/test_physical_progress_watchdog.py
+          python tools/ci/test_physical_stress.py
+          python tools/ci/test_rapier_candidate_identity.py
+          python tools/ci/test_rapier_pair.py
+          python tools/ci/test_rapier_same_host.py
+
+      - name: Execute the four registered Architecture cases (original)
+        id: original
+        timeout-minutes: 240
+        run: |
+          set -euo pipefail
+          python tools/ci/run_windows_godot_regressions.py --native-candidate build/windows-candidate --godot-archive "$RUNNER_TEMP/godot-windows.zip" --expected-source-sha "$GITHUB_SHA" --output build/godot-regressions/architecture-original --architecture-arm original --execution-seconds 14000
+
+      - name: Retain complete focused original receipts and failures
+        timeout-minutes: 5
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cumulative-foundation-architecture-original-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/godot-regressions/architecture-original/
+          if-no-files-found: error
+          retention-days: 90
+
+  windows-observed:
+    name: conditional Windows Architecture observation (separate hosted runner)
+    needs: [windows-build, windows-regression]
+    if: ${{ always() && needs.windows-build.result == 'success' && needs.windows-regression.outputs.original_outcome == 'failure' }}
+    runs-on: windows-2022
+    timeout-minutes: 310
+    defaults:
+      run:
+        shell: bash
+    env:
+      GODOT_WINDOWS_URL: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+      GODOT_SILENCE_ROOT_WARNING: '1'
+      PYTHONUTF8: '1'
+      # Use the runner's installed MinGW toolchain; an ordinary Bash job does
+      # not initialize the MSVC INCLUDE/LIB environment required by cl.exe.
+      CYBERSAND_LAB_CXX: 'C:\mingw64\bin\g++.exe'
+    steps:
+      # This existing preparation step is independent of the checkout. Configure
+      # long paths here before checkout, inside its unchanged 20-minute allowance.
+      # All setup/retention steps still fit the original 70-minute reserve.
+      - name: Download official Windows Godot archive
+        timeout-minutes: 20
+        run: |
+          set -euo pipefail
+          git config --global core.longpaths true
+          curl --fail --location --retry 3 --connect-timeout 60 --max-time 1200 --output "$RUNNER_TEMP/godot-windows.zip" "$GODOT_WINDOWS_URL"
+      - name: Check out exact tested source
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+          # Material authoring validates the immutable compatibility ancestry.
+          fetch-depth: 0
+
+      - name: Select Python 3.12
+        timeout-minutes: 5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+
+      - name: Download exact Windows Rapier producer payload
+        timeout-minutes: 5
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.windows-build.outputs.rapier_id || '0' }}
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
+          merge-multiple: true
+          path: build/windows-lfs-runtime
+
+      - name: Verify committed Windows Rapier bytes and producer custody
+        timeout-minutes: 5
+        run: |
+          set -euo pipefail
+          python tools/ci/lfs_runtime_artifact.py install --root . \
+            --expected-source "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" --attempt "${{ needs.windows-build.outputs.producer_attempt }}" \
+            --artifact build/windows-lfs-runtime --allowance-seconds 300 \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll \
+            --output "build/godot-regressions/architecture-observed/acquisition/install.json"
+
+      - name: Download same-run source-built Windows candidate
+        timeout-minutes: 5
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.windows-build.outputs.native_id || '0' }}
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
+          merge-multiple: true
+          path: build/windows-candidate
+
+      - name: Verify and install candidate without changing retained provenance
+        timeout-minutes: 5
+        run: |
+          python tools/ci/native_candidate_identity.py build/windows-candidate
+          cp build/windows-candidate/cybersand_native.windows.x86_64.dll godot/addons/cybersand_native/bin/
+
+      - name: Validate Windows execution harness
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          python tools/ci/test_godot_regression_sharding.py
+          python tools/ci/test_windows_godot_regressions.py
+          python tools/ci/test_native_candidate_identity.py
+          python tools/ci/test_lfs_runtime_artifact.py
+          python tools/ci/test_godot_timeout_diagnostics.py
+          python tools/ci/test_godot_process_monitor.py
+          python tools/ci/test_physical_progress_watchdog.py
+          python tools/ci/test_physical_stress.py
+          python tools/ci/test_rapier_candidate_identity.py
+          python tools/ci/test_rapier_pair.py
+          python tools/ci/test_rapier_same_host.py
+
+      - name: Execute the four registered Architecture cases (observed)
+        id: observed
+        env:
+          CYBERSAND_FOUNDATION_TIMING: "1"
+        timeout-minutes: 240
+        run: |
+          set -euo pipefail
+          python tools/ci/run_windows_godot_regressions.py --native-candidate build/windows-candidate --godot-archive "$RUNNER_TEMP/godot-windows.zip" --expected-source-sha "$GITHUB_SHA" --output build/godot-regressions/architecture-observed --architecture-arm observed --execution-seconds 14000
+
+      - name: Retain complete focused observed receipts and failures
+        timeout-minutes: 5
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cumulative-foundation-architecture-observed-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/godot-regressions/architecture-observed/
+          if-no-files-found: error
+          retention-days: 90
+
+
+  windows-diagnostics:
+    name: F4 same-host palette and displayed/headless diagnostic
+    needs: [windows-build]
+    runs-on: windows-2022
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    env:
+      GODOT_WINDOWS_URL: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+      GODOT_SILENCE_ROOT_WARNING: '1'
+      PYTHONUTF8: '1'
+      CYBERSAND_FOUNDATION_TIMING: "1"
+      CYBERSAND_LAB_CXX: 'C:\mingw64\bin\g++.exe'
+    steps:
+      - name: Download official Windows Godot archive
+        timeout-minutes: 20
+        run: |
+          set -euo pipefail
+          git config --global core.longpaths true
+          curl --fail --location --retry 3 --connect-timeout 60 --max-time 1200 --output "$RUNNER_TEMP/godot-windows.zip" "$GODOT_WINDOWS_URL"
+      - name: Check out exact tested source
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+          # Material authoring validates the immutable compatibility ancestry.
+          fetch-depth: 0
+
+      - name: Select Python 3.12
+        timeout-minutes: 5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+
+      - name: Download exact Windows Rapier producer payload
+        timeout-minutes: 5
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.windows-build.outputs.rapier_id || '0' }}
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
+          merge-multiple: true
+          path: build/windows-lfs-runtime
+
+      - name: Verify committed Windows Rapier bytes and producer custody
+        timeout-minutes: 5
+        run: |
+          set -euo pipefail
+          python tools/ci/lfs_runtime_artifact.py install --root . \
+            --expected-source "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" --attempt "${{ needs.windows-build.outputs.producer_attempt }}" \
+            --artifact build/windows-lfs-runtime --allowance-seconds 300 \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll \
+            --output "build/godot-regressions/foundation-diagnostics/acquisition/install.json"
+
+      - name: Download same-run source-built Windows candidate
+        timeout-minutes: 5
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.windows-build.outputs.native_id || '0' }}
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
+          merge-multiple: true
+          path: build/windows-candidate
+
+      - name: Verify and install candidate without changing retained provenance
+        timeout-minutes: 5
+        run: |
+          python tools/ci/native_candidate_identity.py build/windows-candidate
+          cp build/windows-candidate/cybersand_native.windows.x86_64.dll godot/addons/cybersand_native/bin/
+
+      - name: Run exact-source same-host diagnostic matrix
+        timeout-minutes: 50
+        run: |
+          set -euo pipefail
+          python tools/ci/probe_foundation_display_split.py --native-candidate build/windows-candidate --godot-archive "$RUNNER_TEMP/godot-windows.zip" --expected-source "$GITHUB_SHA" --output build/godot-regressions/foundation-diagnostics --candidate-palette
+      - name: Independently qualify actual native particle bounds and exact HDR frames
+        if: ${{ !cancelled() }}
+        timeout-minutes: 25
+        run: |
+          python tools/ci/probe_foundation_display_split.py --native-candidate build/windows-candidate --godot-archive "$RUNNER_TEMP/godot-windows.zip" --expected-source "$GITHUB_SHA" --output build/godot-regressions/foundation-particles --particle-probe
+      - name: Retain separate diagnostic results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cumulative-foundation-diagnostic-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/godot-regressions/foundation-diagnostics/
+            build/godot-regressions/foundation-particles/
+          if-no-files-found: error
+          retention-days: 90
+
+  windows-main-cache-abba:
+    name: Supplemental Windows Main cache ON-OFF-OFF-ON
+    needs: [windows-build]
+    runs-on: windows-2022
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    env:
+      GODOT_WINDOWS_URL: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+      GODOT_SILENCE_ROOT_WARNING: '1'
+      PYTHONUTF8: '1'
+      CYBERSAND_FOUNDATION_TIMING: "1"
+      CYBERSAND_LAB_CXX: 'C:\mingw64\bin\g++.exe'
+    steps:
+      - name: Download official Windows Godot archive
+        timeout-minutes: 20
+        run: |
+          set -euo pipefail
+          git config --global core.longpaths true
+          curl --fail --location --retry 3 --connect-timeout 60 --max-time 1200 --output "$RUNNER_TEMP/godot-windows.zip" "$GODOT_WINDOWS_URL"
+      - name: Check out exact tested source
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+          # Material authoring validates the immutable compatibility ancestry.
+          fetch-depth: 0
+
+      - name: Select Python 3.12
+        timeout-minutes: 5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+
+      - name: Download exact Windows Rapier producer payload
+        timeout-minutes: 5
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.windows-build.outputs.rapier_id || '0' }}
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
+          merge-multiple: true
+          path: build/windows-lfs-runtime
+
+      - name: Verify committed Windows Rapier bytes and producer custody
+        timeout-minutes: 5
+        run: |
+          set -euo pipefail
+          python tools/ci/lfs_runtime_artifact.py install --root . \
+            --expected-source "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" --attempt "${{ needs.windows-build.outputs.producer_attempt }}" \
+            --artifact build/windows-lfs-runtime --allowance-seconds 300 \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll \
+            --output "build/godot-regressions/foundation-main-cache/acquisition/install.json"
+
+      - name: Download same-run source-built Windows candidate
+        timeout-minutes: 5
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.windows-build.outputs.native_id || '0' }}
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
+          merge-multiple: true
+          path: build/windows-candidate
+
+      - name: Verify and install candidate without changing retained provenance
+        timeout-minutes: 5
+        run: |
+          python tools/ci/native_candidate_identity.py build/windows-candidate
+          cp build/windows-candidate/cybersand_native.windows.x86_64.dll godot/addons/cybersand_native/bin/
+
+      - name: Run original native producer then smoke and balanced natural Main frames
+        timeout-minutes: 70
+        run: |
+          set -euo pipefail
+          python tools/ci/probe_foundation_main_frames.py --native-candidate build/windows-candidate --godot-archive "$RUNNER_TEMP/godot-windows.zip" --expected-source "$GITHUB_SHA" --output build/godot-regressions/foundation-main-cache
+      - name: Retain supplemental Main performance evidence including failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cumulative-foundation-main-cache-abba-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/godot-regressions/foundation-main-cache/
+          if-no-files-found: error
+          retention-days: 90
+
+  windows-independent-repeat:
+    if: github.ref == 'refs/heads/integration/cumulative-foundation-performance-closure-002'
+    name: independent original Windows Architecture repetition
+    needs: [windows-build]
+    outputs:
+      original_outcome: ${{ steps.original.outcome }}
+    runs-on: windows-2022
+    timeout-minutes: 310
+    defaults:
+      run:
+        shell: bash
+    env:
+      GODOT_WINDOWS_URL: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+      GODOT_SILENCE_ROOT_WARNING: '1'
+      PYTHONUTF8: '1'
+      # Use the runner's installed MinGW toolchain; an ordinary Bash job does
+      # not initialize the MSVC INCLUDE/LIB environment required by cl.exe.
+      CYBERSAND_LAB_CXX: 'C:\mingw64\bin\g++.exe'
+    steps:
+      # This existing preparation step is independent of the checkout. Configure
+      # long paths here before checkout, inside its unchanged 20-minute allowance.
+      # All setup/retention steps still fit the original 70-minute reserve.
+      - name: Download official Windows Godot archive
+        timeout-minutes: 20
+        run: |
+          set -euo pipefail
+          git config --global core.longpaths true
+          curl --fail --location --retry 3 --connect-timeout 60 --max-time 1200 --output "$RUNNER_TEMP/godot-windows.zip" "$GODOT_WINDOWS_URL"
+      - name: Check out exact tested source
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+          # Material authoring validates the immutable compatibility ancestry.
+          fetch-depth: 0
+
+      - name: Select Python 3.12
+        timeout-minutes: 5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+
+      - name: Download exact Windows Rapier producer payload
+        timeout-minutes: 5
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.windows-build.outputs.rapier_id || '0' }}
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
+          merge-multiple: true
+          path: build/windows-lfs-runtime
+
+      - name: Verify committed Windows Rapier bytes and producer custody
+        timeout-minutes: 5
+        run: |
+          set -euo pipefail
+          python tools/ci/lfs_runtime_artifact.py install --root . \
+            --expected-source "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" --attempt "${{ needs.windows-build.outputs.producer_attempt }}" \
+            --artifact build/windows-lfs-runtime --allowance-seconds 300 \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll \
+            --output "build/godot-regressions/architecture-independent-repeat/acquisition/install.json"
+
+      - name: Download same-run source-built Windows candidate
+        timeout-minutes: 5
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.windows-build.outputs.native_id || '0' }}
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
+          merge-multiple: true
+          path: build/windows-candidate
+
+      - name: Verify and install candidate without changing retained provenance
+        timeout-minutes: 5
+        run: |
+          python tools/ci/native_candidate_identity.py build/windows-candidate
+          cp build/windows-candidate/cybersand_native.windows.x86_64.dll godot/addons/cybersand_native/bin/
+
+      - name: Validate Windows execution harness
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          python tools/ci/test_godot_regression_sharding.py
+          python tools/ci/test_windows_godot_regressions.py
+          python tools/ci/test_native_candidate_identity.py
+          python tools/ci/test_lfs_runtime_artifact.py
+          python tools/ci/test_godot_timeout_diagnostics.py
+          python tools/ci/test_godot_process_monitor.py
+          python tools/ci/test_physical_progress_watchdog.py
+          python tools/ci/test_physical_stress.py
+          python tools/ci/test_rapier_candidate_identity.py
+          python tools/ci/test_rapier_pair.py
+          python tools/ci/test_rapier_same_host.py
+
+      - name: Execute the four registered Architecture cases (original)
+        id: original
+        timeout-minutes: 240
+        run: |
+          set -euo pipefail
+          python tools/ci/run_windows_godot_regressions.py --native-candidate build/windows-candidate --godot-archive "$RUNNER_TEMP/godot-windows.zip" --expected-source-sha "$GITHUB_SHA" --output build/godot-regressions/architecture-independent-repeat --architecture-arm original --execution-seconds 14000
+
+      - name: Retain complete focused original receipts and failures
+        timeout-minutes: 5
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cumulative-foundation-architecture-independent-repeat-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/godot-regressions/architecture-independent-repeat/
+          if-no-files-found: error
+          retention-days: 90
+
+
+  windows-original-recovery:
+    if: github.ref == 'refs/heads/integration/cumulative-foundation-performance-closure-002'
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        case: [water, megaflora]
+    name: original Windows ${{ matrix.case }} recovery
+    needs: [windows-build]
+    runs-on: windows-2022
+    timeout-minutes: 310
+    defaults:
+      run:
+        shell: bash
+    env:
+      GODOT_WINDOWS_URL: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+      GODOT_SILENCE_ROOT_WARNING: '1'
+      PYTHONUTF8: '1'
+      # Use the runner's installed MinGW toolchain; an ordinary Bash job does
+      # not initialize the MSVC INCLUDE/LIB environment required by cl.exe.
+      CYBERSAND_LAB_CXX: 'C:\mingw64\bin\g++.exe'
+    steps:
+      # This existing preparation step is independent of the checkout. Configure
+      # long paths here before checkout, inside its unchanged 20-minute allowance.
+      # All setup/retention steps still fit the original 70-minute reserve.
+      - name: Download official Windows Godot archive
+        timeout-minutes: 20
+        run: |
+          set -euo pipefail
+          git config --global core.longpaths true
+          curl --fail --location --retry 3 --connect-timeout 60 --max-time 1200 --output "$RUNNER_TEMP/godot-windows.zip" "$GODOT_WINDOWS_URL"
+      - name: Check out exact tested source
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+          # Material authoring validates the immutable compatibility ancestry.
+          fetch-depth: 0
+
+      - name: Select Python 3.12
+        timeout-minutes: 5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+
+      - name: Download exact Windows Rapier producer payload
+        timeout-minutes: 5
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.windows-build.outputs.rapier_id || '0' }}
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
+          merge-multiple: true
+          path: build/windows-lfs-runtime
+
+      - name: Verify committed Windows Rapier bytes and producer custody
+        timeout-minutes: 5
+        run: |
+          set -euo pipefail
+          python tools/ci/lfs_runtime_artifact.py install --root . \
+            --expected-source "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" --attempt "${{ needs.windows-build.outputs.producer_attempt }}" \
+            --artifact build/windows-lfs-runtime --allowance-seconds 300 \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll \
+            --output "build/godot-regressions/foundation-${{ matrix.case }}/acquisition/install.json"
+
+      - name: Download same-run source-built Windows candidate
+        timeout-minutes: 5
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.windows-build.outputs.native_id || '0' }}
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
+          merge-multiple: true
+          path: build/windows-candidate
+
+      - name: Verify and install candidate without changing retained provenance
+        timeout-minutes: 5
+        run: |
+          python tools/ci/native_candidate_identity.py build/windows-candidate
+          cp build/windows-candidate/cybersand_native.windows.x86_64.dll godot/addons/cybersand_native/bin/
+
+      - name: Validate Windows execution harness
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          python tools/ci/test_godot_regression_sharding.py
+          python tools/ci/test_windows_godot_regressions.py
+          python tools/ci/test_native_candidate_identity.py
+          python tools/ci/test_lfs_runtime_artifact.py
+          python tools/ci/test_godot_timeout_diagnostics.py
+          python tools/ci/test_godot_process_monitor.py
+          python tools/ci/test_physical_progress_watchdog.py
+          python tools/ci/test_physical_stress.py
+          python tools/ci/test_rapier_candidate_identity.py
+          python tools/ci/test_rapier_pair.py
+          python tools/ci/test_rapier_same_host.py
+
+      - name: Execute unchanged original case with its literal watchdog
+        id: original
+        timeout-minutes: 240
+        run: |
+          set -euo pipefail
+          python tools/ci/run_foundation_regressions.py --platform windows --case "${{ matrix.case }}" --native-candidate build/windows-candidate --godot-archive "$RUNNER_TEMP/godot-windows.zip" --expected-source "$GITHUB_SHA" --output build/godot-regressions/foundation-${{ matrix.case }} --execution-seconds 14000
+
+      - name: Retain complete focused original receipts and failures
+        timeout-minutes: 5
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cumulative-foundation-foundation-${{ matrix.case }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/godot-regressions/foundation-${{ matrix.case }}/
+          if-no-files-found: error
+          retention-days: 90

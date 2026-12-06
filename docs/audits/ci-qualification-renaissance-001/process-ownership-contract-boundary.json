@@ -1,0 +1,76 @@
+{
+  "fixture_sha256": "847566b032ba7d56733f0f016fc1b9d86e83056bb3379cbc58a8c8a8cda0ae48",
+  "interpretation": "Both owners accept a zero-exit root after all descendants have retired, even when a child earlier exited19. This matches the accepted root-exit/retirement contract; it is not a surviving-process defect.",
+  "limit": "Owners do not aggregate arbitrary descendant exit statuses or replace the driver responsibility to propagate compilation failures. The fixture is not a real compiler or behavioural qualification.",
+  "observations": [
+    {
+      "children": [
+        {
+          "child_pid": 7,
+          "child_session": 7,
+          "child_start": 1717628,
+          "child_state_before_driver_exit": "Z",
+          "driver_exit": 0,
+          "kernel_exit_status": 19,
+          "same_creation_alive_after_owner": false,
+          "same_creation_present_after_owner": false
+        },
+        {
+          "child_pid": 9,
+          "child_session": 9,
+          "child_start": 1717633,
+          "child_state_before_driver_exit": "Z",
+          "driver_exit": 0,
+          "kernel_exit_status": 19,
+          "same_creation_alive_after_owner": false,
+          "same_creation_present_after_owner": false
+        }
+      ],
+      "complete": true,
+      "kind": "bounded_helper",
+      "receipt_sha256": "e41fd92cbbc4a6c92da2c19228de4638dd9374b6e9dfc513513bd0b5a931796c",
+      "returncode": 0,
+      "status": "passed"
+    },
+    {
+      "children": [
+        {
+          "child_pid": 29,
+          "child_session": 29,
+          "child_start": 1717642,
+          "child_state_before_driver_exit": "Z",
+          "driver_exit": 0,
+          "kernel_exit_status": 19,
+          "same_creation_alive_after_owner": false,
+          "same_creation_present_after_owner": true
+        }
+      ],
+      "complete": true,
+      "kind": "accepted_command_owner",
+      "receipt_sha256": "2d0574af903388197b7813391da80b4d9f9a3621e2fbff138bf422f8ed95023a",
+      "returncode": 0,
+      "status": "passed"
+    }
+  ],
+  "recommendation": "No contract expansion or production code change from this observation.",
+  "sampling_limit": "The witness proves retirement before root exit/classification, not an instrumented absolute first-sample instant.",
+  "schema": "ci-retired-child-contract-observation-v1",
+  "source_snapshot": {
+    "commit": "15648158621e8417cc42e4eec0dfb1b793aab2a9",
+    "files": {
+      ".github/workflows/ci-renaissance-build-proof.yml": "40ef2dacbb912d9579e0531bf475ee4fda2e25b566a01aa688b57be914e8495c",
+      "godot/tests/support/ci_execution_policy.json": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+      "tools/build_native_extension.sh": "5677527c55e24a52820488a5906b1f3e0b4b6eee8c533ce7f7080a36369c9075",
+      "tools/build_native_extension_windows.sh": "7f83e839cd8cbe10982442592e02f4b609ddcbcb49d08e2f6e58c20ff09ed8e6",
+      "tools/ci/execution_policy.py": "7bf7c89f51b8edc6c14e9b600a843c6b56f4806c902b09058912a32c881b63d6",
+      "tools/ci/execution_telemetry.py": "3022c51d9fc08316c840c68f04417108b9b4b91fa644eb2ede1a891ca7f3d137",
+      "tools/ci/godot_timeout_diagnostics.py": "3c0bf0552b8d1d4ed408f9ea3df94d2f3416aae51e37f644456da6594d1f7fcd",
+      "tools/ci/native_compile_pair.py": "6abd802ae52ed4da5e6acd76400eb89e3a9323ef2e07fb668ff92621969d79d1",
+      "tools/ci/parallel_native_compile.py": "5bf7f026d8a0986475f81636d930a9466e7e3c00b85703146b0cc4df94b1687c",
+      "tools/ci/run_timed_command.py": "f9d8d2979335c7a59e2b3d47e8956e1c157f8c7d74bf74b57bb9cfd1c56663da",
+      "tools/ci/test_native_compile_pair.py": "27bb5faf0b688907a3e62fdf4e2ebc19c4f3fa8f655a0b2c7e4b731f47e0c452",
+      "tools/ci/test_parallel_native_compile.py": "9acb22022dbab03e03ae27dc5f86203b789837837d0b2f73132e7771b2e3e4bd",
+      "tools/verify_pinned_source_tree.py": "a0524839c9a2857906013c9cef6327dfd3fd1878372da05ca16c34a497eaea97"
+    }
+  }
+}

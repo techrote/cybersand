@@ -14,6 +14,7 @@ import godot_attempt_custody
 import verify_godot_shard_command
 import run_godot_regressions as runner
 import verify_retained_play_readback
+from performance_history import strict_json
 
 
 def require(condition: bool, message: str) -> None:
@@ -45,7 +46,8 @@ def verify(root: Path, *, cases: list, source: str, tree: str, runtime: dict,
     observed = []
     originals = []
     for path in paths:
-        report = json.loads(path.read_text(encoding="utf-8"))
+        report = strict_json(path.read_text(encoding="utf-8"))
+        require(isinstance(report, dict), "Invalid original Linux report")
         identity = report.get("identity", {})
         index = identity.get("shard_index")
         require(type(index) is int and 0 <= index < shard_count and index not in seen,
@@ -84,7 +86,7 @@ def verify(root: Path, *, cases: list, source: str, tree: str, runtime: dict,
                     "Original Linux log contains an error or skipped check")
             require(isinstance(row.get("command"), list)
                     and row["command"][1:] == verify_godot_shard_command.shard_case_command(
-                        "GODOT", case, "linux", str(runner.ROOT / "godot"), index, path.parent)[1:],
+                        "GODOT", case, "linux", str(runner.ROOT / "godot"), index, path.parent, records)[1:],
                     "Linux original command differs from source")
             if offset:
                 if runner.case_readback_contract(case) is not None:

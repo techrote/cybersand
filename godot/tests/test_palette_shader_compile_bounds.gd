@@ -9,6 +9,8 @@ const Context = preload("res://tests/palette_qualification_context.gd")
 const PALETTE_PATH: String = "res://shaders/material_palette.gdshader"
 const SINGLE_EXIT_FUNCTIONS: Array[String] = [
 	"vec4 apply_building_finish(",
+	"vec4 apply_exotic_material_finish(",
+	"vec4 apply_living_material_finish(",
 	"vec4 apply_material_flair(",
 	"vec4 apply_neighbour_relief(",
 	"vec4 apply_structured_fill(",

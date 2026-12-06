@@ -1,0 +1,20 @@
+{
+  "kind": "local-cloud-native-capture-selection",
+  "clean_hosted_build": false,
+  "owner_physical_acceptance": false,
+  "disposition": "Draft/HOLD",
+  "world_object_sha256": "03bfb822472b53eba4efa292d4034706ca8e3aa3bc3f2c8669ee7f620db6b60f",
+  "runtime_inputs": {
+    "native/src/world_megaflora.inc": "1507b42b0895e0e016a3553f2f2457a4da89112d819b0e054f9c4e2823f07a1d",
+    "native/include/cybersand/megaflora_woody.hpp": "cbd186948d80dcaaf694792123685a07fe53d3b89543d2595b92f5fd3038568b",
+    "native/include/cybersand/megaflora_colonies.hpp": "ed561c221bbeb0773adf618333620b81b61c6fdea5463887074ce8971fc99153",
+    "native/include/cybersand/megaflora_fungal.hpp": "67d751363274e44e67df482e9ca396613139b503c783b1dc2005ec3d1e1b87a0"
+  },
+  "images": {
+    "woody-specimens.png": "18a70221a4f29c8aaced94418cb6c2a5c40d7398bca8f0dfde9e2967c535976e",
+    "woody-morphology-comparison.png": "1503f512daede3edd783a9a53a3d0973458ba6c2872d98d1cc84a4c21c8a4a2d",
+    "fire-and-acid.png": "e4665ae6048fc5ddc5abddf11eda757e4b3c26e239524abaa74e1e9f53c45017",
+    "flowing-water-kelp.png": "bab3079fb4ea5e6373ea11e10222fa6eaa7fae9761c195c3e17b5bcb9d4c0fc5",
+    "myco-soil-network.png": "c272a09835558b6f301c36e8dcc4e5d389e8cbe124070f0086ac95b8cb414090"
+  }
+}

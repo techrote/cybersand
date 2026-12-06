@@ -1,0 +1,950 @@
+{
+  "archive_sha256": "3fdf2c688c217ee12dafc6aa371bd417a4a169398ca285de2114b5b8e74b93db",
+  "source_commit": "76d8433f4cb49c8ea0702c97638c51df51d185d1",
+  "source_tree": "af08632cf8cbc760dea72b4b1861e58dbe1800e1",
+  "successor_ramcache_runs": [
+    {
+      "path": "evidence/graphical/renaissance/laboratory/ramcache/execution.json",
+      "source_commit": "76d8433f4cb49c8ea0702c97638c51df51d185d1",
+      "native_sha256": "50bd6d57b38b1db6ab570443d3e8c44601afb0ce9e6792695644da0fad2e5f50",
+      "platform": "linux",
+      "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "manifest_sha256": "57eea62483e3b9cee6b9f3885dbc6816bc6334ef82772dacc3e01b2a82150e47",
+      "process_log_sha256": "ab892383fe8484f62bbdf281272fe131d5bbe0cd79ca74100d2433c44e49c992",
+      "readback_sha256": "f498ca891137fb182dea0770cc556ef1820496d74303705f1d953030cd122dd5",
+      "checks": 605,
+      "test_sha256": "3e1e44d871b38f9e2bc13271dcbc4cb03cec421166922b6858f3b0bf2a72f945",
+      "sources": {
+        "res://scripts/microscenario_contract.gd": "7019129970ad7aef20c6162f04dcb549a28b4a9b916ed403669fa935fbb3c44e",
+        "res://scripts/persistent_area_cache.gd": "bb327f955e82aaea6ad7c26c32f59ce76fb5a64b97b96a56243b164e11bdbe13",
+        "res://scripts/persistent_area_clock.gd": "09b25a55d61d506f83c14565f4948d14b7ae4a8b8a683d2b89ba49f3020c0b22",
+        "res://scripts/persistent_area_store.gd": "31714527c771eb81188a3e3a462b9df68cc6c6c81513552e8d689daea031c3f0",
+        "res://tests/fixtures/persistent_area_native_fixture.gd": "1ebcc019ed88f29a10367d22bc0e6d537ebfcc9268863d398880f7c360e4c248",
+        "res://tests/material_renaissance_002_ramcache_test.gd": "3e1e44d871b38f9e2bc13271dcbc4cb03cec421166922b6858f3b0bf2a72f945",
+        "res://tests/material_renaissance_ramcache_test.gd": "a19d5e01ece1a3836f69d6e0dba371ec3cfd5c3965df4d6d115bfe4ffc257a74"
+      },
+      "events": [
+        {
+          "active": {
+            "active": true,
+            "completed_tick": 0,
+            "failed": false,
+            "handle": 2,
+            "identity": {
+              "area_id": "b",
+              "authored_source_sha256": "8be2e32b5e3675f583b77125a3f022c2bb80243c8cad9eea238b5190884f8e11",
+              "incarnation": "540334600301f4b982ee2dfbc1444fa4",
+              "runtime_sha256": "50bd6d57b38b1db6ab570443d3e8c44601afb0ce9e6792695644da0fad2e5f50",
+              "session_id": "f532cdac0554bb82047b5a0f8aad926e"
+            },
+            "mutation_generation": 21,
+            "native_bytes": 35802600,
+            "native_chunks": 36,
+            "native_reservation_bytes": 64033128,
+            "physics_profile_sha256": "37d5ac2fad1960b5328282459dbb80b079bcc86f137888efed56af3107cc57d7",
+            "resident_generation": 2,
+            "schema": 1,
+            "worker_threads": 1
+          },
+          "after_counters": {
+            "admissions": 1,
+            "captures": 0,
+            "hot_activations": 1,
+            "imports": 1,
+            "native_restorations": 0,
+            "private_ticks": 0,
+            "releases": 0,
+            "source_constructions": 4
+          },
+          "area": "b",
+          "before_counters": {
+            "admissions": 1,
+            "captures": 0,
+            "hot_activations": 0,
+            "imports": 1,
+            "native_restorations": 0,
+            "private_ticks": 0,
+            "releases": 0,
+            "source_constructions": 4
+          },
+          "physical_sha256": "96212f1313dd8c54f17af8a3e6d8a7549ca7be0246314dc73f1fdc2adfe8081c",
+          "stage": "HOT"
+        },
+        {
+          "active": {
+            "active": true,
+            "completed_tick": 17,
+            "failed": false,
+            "handle": 1,
+            "identity": {
+              "area_id": "a",
+              "authored_source_sha256": "8be2e32b5e3675f583b77125a3f022c2bb80243c8cad9eea238b5190884f8e11",
+              "incarnation": "05c9e4d5ac813933bb0fce479a78c340",
+              "runtime_sha256": "50bd6d57b38b1db6ab570443d3e8c44601afb0ce9e6792695644da0fad2e5f50",
+              "session_id": "f532cdac0554bb82047b5a0f8aad926e"
+            },
+            "mutation_generation": 22,
+            "native_bytes": 35802600,
+            "native_chunks": 36,
+            "native_reservation_bytes": 64033128,
+            "physics_profile_sha256": "37d5ac2fad1960b5328282459dbb80b079bcc86f137888efed56af3107cc57d7",
+            "resident_generation": 3,
+            "schema": 1,
+            "worker_threads": 1
+          },
+          "after_counters": {
+            "admissions": 1,
+            "captures": 0,
+            "hot_activations": 2,
+            "imports": 1,
+            "native_restorations": 0,
+            "private_ticks": 0,
+            "releases": 0,
+            "source_constructions": 4
+          },
+          "area": "a",
+          "before_counters": {
+            "admissions": 1,
+            "captures": 0,
+            "hot_activations": 1,
+            "imports": 1,
+            "native_restorations": 0,
+            "private_ticks": 0,
+            "releases": 0,
+            "source_constructions": 4
+          },
+          "physical_sha256": "4505dc8275e8d428ce2eaa7f285ae7fc210bb5d288eb29e83424d1ab489729fa",
+          "stage": "HOT"
+        },
+        {
+          "active": {
+            "active": true,
+            "completed_tick": 0,
+            "failed": false,
+            "handle": 2,
+            "identity": {
+              "area_id": "b",
+              "authored_source_sha256": "8be2e32b5e3675f583b77125a3f022c2bb80243c8cad9eea238b5190884f8e11",
+              "incarnation": "540334600301f4b982ee2dfbc1444fa4",
+              "runtime_sha256": "50bd6d57b38b1db6ab570443d3e8c44601afb0ce9e6792695644da0fad2e5f50",
+              "session_id": "f532cdac0554bb82047b5a0f8aad926e"
+            },
+            "mutation_generation": 23,
+            "native_bytes": 35802600,
+            "native_chunks": 36,
+            "native_reservation_bytes": 64033128,
+            "physics_profile_sha256": "37d5ac2fad1960b5328282459dbb80b079bcc86f137888efed56af3107cc57d7",
+            "resident_generation": 4,
+            "schema": 1,
+            "worker_threads": 1
+          },
+          "after_counters": {
+            "admissions": 1,
+            "captures": 0,
+            "hot_activations": 3,
+            "imports": 1,
+            "native_restorations": 0,
+            "private_ticks": 0,
+            "releases": 0,
+            "source_constructions": 4
+          },
+          "area": "b",
+          "before_counters": {
+            "admissions": 1,
+            "captures": 0,
+            "hot_activations": 2,
+            "imports": 1,
+            "native_restorations": 0,
+            "private_ticks": 0,
+            "releases": 0,
+            "source_constructions": 4
+          },
+          "physical_sha256": "96212f1313dd8c54f17af8a3e6d8a7549ca7be0246314dc73f1fdc2adfe8081c",
+          "stage": "HOT"
+        },
+        {
+          "cache": {
+            "areas": {
+              "a": {
+                "active": true,
+                "completed_tick": 17,
+                "debt_ticks": -1,
+                "dirty": true,
+                "durability": "Changes not yet saved",
+                "durable_mutation_generation": 20,
+                "durable_tick": 17,
+                "failure": "",
+                "mutation_generation": 22,
+                "native_bytes": 31082872,
+                "native_headroom_bytes": 32949984,
+                "pins": 0,
+                "residency": "HOT",
+                "warm_bytes": 4892900
+              },
+              "b": {
+                "active": false,
+                "completed_tick": 0,
+                "debt_ticks": -1,
+                "dirty": true,
+                "durability": "Changes not yet saved",
+                "durable_mutation_generation": 3,
+                "durable_tick": 0,
+                "failure": "",
+                "mutation_generation": 23,
+                "native_bytes": 35802600,
+                "native_headroom_bytes": 28230528,
+                "pins": 0,
+                "residency": "HOT",
+                "warm_bytes": 0
+              },
+              "c": {
+                "active": false,
+                "completed_tick": 0,
+                "debt_ticks": -1,
+                "dirty": false,
+                "durability": "Durably saved",
+                "durable_mutation_generation": 3,
+                "durable_tick": 0,
+                "failure": "",
+                "mutation_generation": 3,
+                "native_bytes": 0,
+                "native_headroom_bytes": 0,
+                "pins": 0,
+                "residency": "COLD",
+                "warm_bytes": 0
+              }
+            },
+            "authoring_bytes": 9152,
+            "budget_bytes": 536870912,
+            "cold_count": 1,
+            "counters": {
+              "authoring_admission_encodes": 4,
+              "cold_misses": 0,
+              "evictions": 1,
+              "hot_admissions": 3,
+              "hot_hits": 0,
+              "hot_refresh_encodes": 0,
+              "reservation_refusals": 0,
+              "stale_acks": 0,
+              "warm_admissions": 1,
+              "warm_hits": 0
+            },
+            "dirty_count": 2,
+            "durable_revision": 2,
+            "enabled": true,
+            "essential_publication_cap_bytes": 377487360,
+            "essential_publication_reserved_bytes": 0,
+            "eviction_low_watermark_bytes": 483183820,
+            "hot_count": 2,
+            "memory_contract": "Retained cache budget: native allocation estimate + growth headroom + warm/authoring + speculative reservations. Essential capture/encoding/readback has separate bounded temporary headroom. Process RSS/allocator/renderer overhead measured separately",
+            "native_bytes": 66885472,
+            "native_headroom_bytes": 61180512,
+            "over_budget": false,
+            "pending_reservations": 0,
+            "publication_reservation": {},
+            "reserved_bytes": 0,
+            "total_accounted_and_reserved_bytes": 132968036,
+            "used_bytes": 132968036,
+            "warm_bytes": 4892900,
+            "warm_count": 0
+          },
+          "capsule_sha256": "4505dc8275e8d428ce2eaa7f285ae7fc210bb5d288eb29e83424d1ab489729fa",
+          "completed_tick": 17,
+          "fresh_handle": 3,
+          "native_sha256": "50bd6d57b38b1db6ab570443d3e8c44601afb0ce9e6792695644da0fad2e5f50",
+          "old_handle": 1,
+          "physical_hash": "3eabb466e6054fec",
+          "profile": "/home/runner/work/cybersand/cybersand/evidence/graphical/renaissance/laboratory/ramcache/profile-3588481beb51cc946ad301e7ca34a896",
+          "samples": [
+            {
+              "count": 1,
+              "material": 161,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200,
+              "total_state_a": 0,
+              "x": 32,
+              "y": 83
+            },
+            {
+              "count": 1,
+              "material": 162,
+              "state_a": 1,
+              "state_b": 0,
+              "temperature": 200,
+              "total_state_a": 1,
+              "x": 72,
+              "y": 81
+            },
+            {
+              "count": 1,
+              "material": 163,
+              "state_a": 48,
+              "state_b": 17,
+              "temperature": 200,
+              "total_state_a": 48,
+              "x": 121,
+              "y": 80
+            },
+            {
+              "count": 1,
+              "material": 164,
+              "state_a": 88,
+              "state_b": 0,
+              "temperature": 200,
+              "total_state_a": 88,
+              "x": 168,
+              "y": 80
+            },
+            {
+              "count": 24,
+              "material": 165,
+              "state_a": 0,
+              "state_b": 128,
+              "temperature": 200,
+              "total_state_a": 17,
+              "x": 280,
+              "y": 80
+            },
+            {
+              "count": 40,
+              "material": 166,
+              "state_a": 92,
+              "state_b": 128,
+              "temperature": 200,
+              "total_state_a": 92,
+              "x": 364,
+              "y": 80
+            }
+          ],
+          "source_sha256": "8be2e32b5e3675f583b77125a3f022c2bb80243c8cad9eea238b5190884f8e11",
+          "stage": "WARM"
+        },
+        {
+          "byte_exact": true,
+          "capsule_sha256": "a969d581dba4401c6d500ca8c0ad8dc08239bc5b05a4a650cafb8f3dd831d79b",
+          "completed_tick": 49,
+          "control": "uninterrupted authored-start native owner",
+          "control_sha256": "a969d581dba4401c6d500ca8c0ad8dc08239bc5b05a4a650cafb8f3dd831d79b",
+          "evolved_samples": [
+            {
+              "count": 1,
+              "material": 161,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200,
+              "total_state_a": 0,
+              "x": 32,
+              "y": 83
+            },
+            {
+              "count": 1,
+              "material": 162,
+              "state_a": 1,
+              "state_b": 0,
+              "temperature": 200,
+              "total_state_a": 1,
+              "x": 72,
+              "y": 81
+            },
+            {
+              "count": 1,
+              "material": 163,
+              "state_a": 48,
+              "state_b": 17,
+              "temperature": 200,
+              "total_state_a": 48,
+              "x": 121,
+              "y": 80
+            },
+            {
+              "count": 1,
+              "material": 164,
+              "state_a": 88,
+              "state_b": 0,
+              "temperature": 200,
+              "total_state_a": 88,
+              "x": 168,
+              "y": 80
+            },
+            {
+              "count": 24,
+              "material": 165,
+              "state_a": 0,
+              "state_b": 128,
+              "temperature": 200,
+              "total_state_a": 17,
+              "x": 280,
+              "y": 80
+            },
+            {
+              "count": 40,
+              "material": 166,
+              "state_a": 92,
+              "state_b": 128,
+              "temperature": 200,
+              "total_state_a": 92,
+              "x": 364,
+              "y": 80
+            }
+          ],
+          "physical_hash": "524d751ff071754b",
+          "samples": [
+            {
+              "count": 1,
+              "material": 161,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200,
+              "total_state_a": 0,
+              "x": 32,
+              "y": 83
+            },
+            {
+              "count": 1,
+              "material": 162,
+              "state_a": 1,
+              "state_b": 0,
+              "temperature": 200,
+              "total_state_a": 1,
+              "x": 72,
+              "y": 81
+            },
+            {
+              "count": 1,
+              "material": 163,
+              "state_a": 48,
+              "state_b": 49,
+              "temperature": 200,
+              "total_state_a": 48,
+              "x": 121,
+              "y": 80
+            },
+            {
+              "count": 1,
+              "material": 164,
+              "state_a": 76,
+              "state_b": 0,
+              "temperature": 200,
+              "total_state_a": 76,
+              "x": 180,
+              "y": 80
+            },
+            {
+              "count": 24,
+              "material": 165,
+              "state_a": 0,
+              "state_b": 128,
+              "temperature": 200,
+              "total_state_a": 0,
+              "x": 280,
+              "y": 80
+            },
+            {
+              "count": 40,
+              "material": 166,
+              "state_a": 79,
+              "state_b": 128,
+              "temperature": 200,
+              "total_state_a": 79,
+              "x": 377,
+              "y": 80
+            }
+          ],
+          "stage": "CONTINUATION",
+          "ticks": 32
+        }
+      ],
+      "candidate_path": "build/renaissance-linux/material-audition-candidate.json",
+      "candidate_sha256": "f92d6c9447e665dfb78258e063603d43ba18060a24a46ef2f41042bd2c6e37b3",
+      "elapsed_seconds": 4.6768869859999995,
+      "inventory_file_count": 10
+    },
+    {
+      "path": "evidence/headless/renaissance/laboratory/ramcache/execution.json",
+      "source_commit": "76d8433f4cb49c8ea0702c97638c51df51d185d1",
+      "native_sha256": "50bd6d57b38b1db6ab570443d3e8c44601afb0ce9e6792695644da0fad2e5f50",
+      "platform": "linux",
+      "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "manifest_sha256": "969c295b4b66f232fb943ec7bf6e38aaf52d13e5d627c8e353ae89fbfe9da9f6",
+      "process_log_sha256": "0033dc8c2cd9201a893ef4e1c4188aab57f6987742355292c557b12742ea68eb",
+      "readback_sha256": "961d1367151c88e15d49ed4730a7c1c9365efc9ab2e5268071f3c1205c3ba24c",
+      "checks": 605,
+      "test_sha256": "3e1e44d871b38f9e2bc13271dcbc4cb03cec421166922b6858f3b0bf2a72f945",
+      "sources": {
+        "res://scripts/microscenario_contract.gd": "7019129970ad7aef20c6162f04dcb549a28b4a9b916ed403669fa935fbb3c44e",
+        "res://scripts/persistent_area_cache.gd": "bb327f955e82aaea6ad7c26c32f59ce76fb5a64b97b96a56243b164e11bdbe13",
+        "res://scripts/persistent_area_clock.gd": "09b25a55d61d506f83c14565f4948d14b7ae4a8b8a683d2b89ba49f3020c0b22",
+        "res://scripts/persistent_area_store.gd": "31714527c771eb81188a3e3a462b9df68cc6c6c81513552e8d689daea031c3f0",
+        "res://tests/fixtures/persistent_area_native_fixture.gd": "1ebcc019ed88f29a10367d22bc0e6d537ebfcc9268863d398880f7c360e4c248",
+        "res://tests/material_renaissance_002_ramcache_test.gd": "3e1e44d871b38f9e2bc13271dcbc4cb03cec421166922b6858f3b0bf2a72f945",
+        "res://tests/material_renaissance_ramcache_test.gd": "a19d5e01ece1a3836f69d6e0dba371ec3cfd5c3965df4d6d115bfe4ffc257a74"
+      },
+      "events": [
+        {
+          "active": {
+            "active": true,
+            "completed_tick": 0,
+            "failed": false,
+            "handle": 2,
+            "identity": {
+              "area_id": "b",
+              "authored_source_sha256": "8be2e32b5e3675f583b77125a3f022c2bb80243c8cad9eea238b5190884f8e11",
+              "incarnation": "7f83b6e8f6c2e91b4609706692e5e1b4",
+              "runtime_sha256": "50bd6d57b38b1db6ab570443d3e8c44601afb0ce9e6792695644da0fad2e5f50",
+              "session_id": "e6dd0e4621b6acd84bfb64a49ac39332"
+            },
+            "mutation_generation": 21,
+            "native_bytes": 35802600,
+            "native_chunks": 36,
+            "native_reservation_bytes": 64033128,
+            "physics_profile_sha256": "37d5ac2fad1960b5328282459dbb80b079bcc86f137888efed56af3107cc57d7",
+            "resident_generation": 2,
+            "schema": 1,
+            "worker_threads": 1
+          },
+          "after_counters": {
+            "admissions": 1,
+            "captures": 0,
+            "hot_activations": 1,
+            "imports": 1,
+            "native_restorations": 0,
+            "private_ticks": 0,
+            "releases": 0,
+            "source_constructions": 4
+          },
+          "area": "b",
+          "before_counters": {
+            "admissions": 1,
+            "captures": 0,
+            "hot_activations": 0,
+            "imports": 1,
+            "native_restorations": 0,
+            "private_ticks": 0,
+            "releases": 0,
+            "source_constructions": 4
+          },
+          "physical_sha256": "96212f1313dd8c54f17af8a3e6d8a7549ca7be0246314dc73f1fdc2adfe8081c",
+          "stage": "HOT"
+        },
+        {
+          "active": {
+            "active": true,
+            "completed_tick": 17,
+            "failed": false,
+            "handle": 1,
+            "identity": {
+              "area_id": "a",
+              "authored_source_sha256": "8be2e32b5e3675f583b77125a3f022c2bb80243c8cad9eea238b5190884f8e11",
+              "incarnation": "6e0ac55e961c0604af470d95f6a2ff2b",
+              "runtime_sha256": "50bd6d57b38b1db6ab570443d3e8c44601afb0ce9e6792695644da0fad2e5f50",
+              "session_id": "e6dd0e4621b6acd84bfb64a49ac39332"
+            },
+            "mutation_generation": 22,
+            "native_bytes": 35802600,
+            "native_chunks": 36,
+            "native_reservation_bytes": 64033128,
+            "physics_profile_sha256": "37d5ac2fad1960b5328282459dbb80b079bcc86f137888efed56af3107cc57d7",
+            "resident_generation": 3,
+            "schema": 1,
+            "worker_threads": 1
+          },
+          "after_counters": {
+            "admissions": 1,
+            "captures": 0,
+            "hot_activations": 2,
+            "imports": 1,
+            "native_restorations": 0,
+            "private_ticks": 0,
+            "releases": 0,
+            "source_constructions": 4
+          },
+          "area": "a",
+          "before_counters": {
+            "admissions": 1,
+            "captures": 0,
+            "hot_activations": 1,
+            "imports": 1,
+            "native_restorations": 0,
+            "private_ticks": 0,
+            "releases": 0,
+            "source_constructions": 4
+          },
+          "physical_sha256": "4505dc8275e8d428ce2eaa7f285ae7fc210bb5d288eb29e83424d1ab489729fa",
+          "stage": "HOT"
+        },
+        {
+          "active": {
+            "active": true,
+            "completed_tick": 0,
+            "failed": false,
+            "handle": 2,
+            "identity": {
+              "area_id": "b",
+              "authored_source_sha256": "8be2e32b5e3675f583b77125a3f022c2bb80243c8cad9eea238b5190884f8e11",
+              "incarnation": "7f83b6e8f6c2e91b4609706692e5e1b4",
+              "runtime_sha256": "50bd6d57b38b1db6ab570443d3e8c44601afb0ce9e6792695644da0fad2e5f50",
+              "session_id": "e6dd0e4621b6acd84bfb64a49ac39332"
+            },
+            "mutation_generation": 23,
+            "native_bytes": 35802600,
+            "native_chunks": 36,
+            "native_reservation_bytes": 64033128,
+            "physics_profile_sha256": "37d5ac2fad1960b5328282459dbb80b079bcc86f137888efed56af3107cc57d7",
+            "resident_generation": 4,
+            "schema": 1,
+            "worker_threads": 1
+          },
+          "after_counters": {
+            "admissions": 1,
+            "captures": 0,
+            "hot_activations": 3,
+            "imports": 1,
+            "native_restorations": 0,
+            "private_ticks": 0,
+            "releases": 0,
+            "source_constructions": 4
+          },
+          "area": "b",
+          "before_counters": {
+            "admissions": 1,
+            "captures": 0,
+            "hot_activations": 2,
+            "imports": 1,
+            "native_restorations": 0,
+            "private_ticks": 0,
+            "releases": 0,
+            "source_constructions": 4
+          },
+          "physical_sha256": "96212f1313dd8c54f17af8a3e6d8a7549ca7be0246314dc73f1fdc2adfe8081c",
+          "stage": "HOT"
+        },
+        {
+          "cache": {
+            "areas": {
+              "a": {
+                "active": true,
+                "completed_tick": 17,
+                "debt_ticks": -1,
+                "dirty": true,
+                "durability": "Changes not yet saved",
+                "durable_mutation_generation": 20,
+                "durable_tick": 17,
+                "failure": "",
+                "mutation_generation": 22,
+                "native_bytes": 31082872,
+                "native_headroom_bytes": 32949984,
+                "pins": 0,
+                "residency": "HOT",
+                "warm_bytes": 4892900
+              },
+              "b": {
+                "active": false,
+                "completed_tick": 0,
+                "debt_ticks": -1,
+                "dirty": true,
+                "durability": "Changes not yet saved",
+                "durable_mutation_generation": 3,
+                "durable_tick": 0,
+                "failure": "",
+                "mutation_generation": 23,
+                "native_bytes": 35802600,
+                "native_headroom_bytes": 28230528,
+                "pins": 0,
+                "residency": "HOT",
+                "warm_bytes": 0
+              },
+              "c": {
+                "active": false,
+                "completed_tick": 0,
+                "debt_ticks": -1,
+                "dirty": false,
+                "durability": "Durably saved",
+                "durable_mutation_generation": 3,
+                "durable_tick": 0,
+                "failure": "",
+                "mutation_generation": 3,
+                "native_bytes": 0,
+                "native_headroom_bytes": 0,
+                "pins": 0,
+                "residency": "COLD",
+                "warm_bytes": 0
+              }
+            },
+            "authoring_bytes": 9152,
+            "budget_bytes": 536870912,
+            "cold_count": 1,
+            "counters": {
+              "authoring_admission_encodes": 4,
+              "cold_misses": 0,
+              "evictions": 1,
+              "hot_admissions": 3,
+              "hot_hits": 0,
+              "hot_refresh_encodes": 0,
+              "reservation_refusals": 0,
+              "stale_acks": 0,
+              "warm_admissions": 1,
+              "warm_hits": 0
+            },
+            "dirty_count": 2,
+            "durable_revision": 2,
+            "enabled": true,
+            "essential_publication_cap_bytes": 377487360,
+            "essential_publication_reserved_bytes": 0,
+            "eviction_low_watermark_bytes": 483183820,
+            "hot_count": 2,
+            "memory_contract": "Retained cache budget: native allocation estimate + growth headroom + warm/authoring + speculative reservations. Essential capture/encoding/readback has separate bounded temporary headroom. Process RSS/allocator/renderer overhead measured separately",
+            "native_bytes": 66885472,
+            "native_headroom_bytes": 61180512,
+            "over_budget": false,
+            "pending_reservations": 0,
+            "publication_reservation": {},
+            "reserved_bytes": 0,
+            "total_accounted_and_reserved_bytes": 132968036,
+            "used_bytes": 132968036,
+            "warm_bytes": 4892900,
+            "warm_count": 0
+          },
+          "capsule_sha256": "4505dc8275e8d428ce2eaa7f285ae7fc210bb5d288eb29e83424d1ab489729fa",
+          "completed_tick": 17,
+          "fresh_handle": 3,
+          "native_sha256": "50bd6d57b38b1db6ab570443d3e8c44601afb0ce9e6792695644da0fad2e5f50",
+          "old_handle": 1,
+          "physical_hash": "3eabb466e6054fec",
+          "profile": "/home/runner/work/cybersand/cybersand/evidence/headless/renaissance/laboratory/ramcache/profile-fb6f01073377ea82084ce117e7b5486b",
+          "samples": [
+            {
+              "count": 1,
+              "material": 161,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200,
+              "total_state_a": 0,
+              "x": 32,
+              "y": 83
+            },
+            {
+              "count": 1,
+              "material": 162,
+              "state_a": 1,
+              "state_b": 0,
+              "temperature": 200,
+              "total_state_a": 1,
+              "x": 72,
+              "y": 81
+            },
+            {
+              "count": 1,
+              "material": 163,
+              "state_a": 48,
+              "state_b": 17,
+              "temperature": 200,
+              "total_state_a": 48,
+              "x": 121,
+              "y": 80
+            },
+            {
+              "count": 1,
+              "material": 164,
+              "state_a": 88,
+              "state_b": 0,
+              "temperature": 200,
+              "total_state_a": 88,
+              "x": 168,
+              "y": 80
+            },
+            {
+              "count": 24,
+              "material": 165,
+              "state_a": 0,
+              "state_b": 128,
+              "temperature": 200,
+              "total_state_a": 17,
+              "x": 280,
+              "y": 80
+            },
+            {
+              "count": 40,
+              "material": 166,
+              "state_a": 92,
+              "state_b": 128,
+              "temperature": 200,
+              "total_state_a": 92,
+              "x": 364,
+              "y": 80
+            }
+          ],
+          "source_sha256": "8be2e32b5e3675f583b77125a3f022c2bb80243c8cad9eea238b5190884f8e11",
+          "stage": "WARM"
+        },
+        {
+          "byte_exact": true,
+          "capsule_sha256": "a969d581dba4401c6d500ca8c0ad8dc08239bc5b05a4a650cafb8f3dd831d79b",
+          "completed_tick": 49,
+          "control": "uninterrupted authored-start native owner",
+          "control_sha256": "a969d581dba4401c6d500ca8c0ad8dc08239bc5b05a4a650cafb8f3dd831d79b",
+          "evolved_samples": [
+            {
+              "count": 1,
+              "material": 161,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200,
+              "total_state_a": 0,
+              "x": 32,
+              "y": 83
+            },
+            {
+              "count": 1,
+              "material": 162,
+              "state_a": 1,
+              "state_b": 0,
+              "temperature": 200,
+              "total_state_a": 1,
+              "x": 72,
+              "y": 81
+            },
+            {
+              "count": 1,
+              "material": 163,
+              "state_a": 48,
+              "state_b": 17,
+              "temperature": 200,
+              "total_state_a": 48,
+              "x": 121,
+              "y": 80
+            },
+            {
+              "count": 1,
+              "material": 164,
+              "state_a": 88,
+              "state_b": 0,
+              "temperature": 200,
+              "total_state_a": 88,
+              "x": 168,
+              "y": 80
+            },
+            {
+              "count": 24,
+              "material": 165,
+              "state_a": 0,
+              "state_b": 128,
+              "temperature": 200,
+              "total_state_a": 17,
+              "x": 280,
+              "y": 80
+            },
+            {
+              "count": 40,
+              "material": 166,
+              "state_a": 92,
+              "state_b": 128,
+              "temperature": 200,
+              "total_state_a": 92,
+              "x": 364,
+              "y": 80
+            }
+          ],
+          "physical_hash": "524d751ff071754b",
+          "samples": [
+            {
+              "count": 1,
+              "material": 161,
+              "state_a": 0,
+              "state_b": 0,
+              "temperature": 200,
+              "total_state_a": 0,
+              "x": 32,
+              "y": 83
+            },
+            {
+              "count": 1,
+              "material": 162,
+              "state_a": 1,
+              "state_b": 0,
+              "temperature": 200,
+              "total_state_a": 1,
+              "x": 72,
+              "y": 81
+            },
+            {
+              "count": 1,
+              "material": 163,
+              "state_a": 48,
+              "state_b": 49,
+              "temperature": 200,
+              "total_state_a": 48,
+              "x": 121,
+              "y": 80
+            },
+            {
+              "count": 1,
+              "material": 164,
+              "state_a": 76,
+              "state_b": 0,
+              "temperature": 200,
+              "total_state_a": 76,
+              "x": 180,
+              "y": 80
+            },
+            {
+              "count": 24,
+              "material": 165,
+              "state_a": 0,
+              "state_b": 128,
+              "temperature": 200,
+              "total_state_a": 0,
+              "x": 280,
+              "y": 80
+            },
+            {
+              "count": 40,
+              "material": 166,
+              "state_a": 79,
+              "state_b": 128,
+              "temperature": 200,
+              "total_state_a": 79,
+              "x": 377,
+              "y": 80
+            }
+          ],
+          "stage": "CONTINUATION",
+          "ticks": 32
+        }
+      ],
+      "candidate_path": "build/renaissance-linux/material-audition-candidate.json",
+      "candidate_sha256": "f92d6c9447e665dfb78258e063603d43ba18060a24a46ef2f41042bd2c6e37b3",
+      "elapsed_seconds": 4.676461695999933,
+      "inventory_file_count": 10
+    }
+  ],
+  "candidate_count": 1,
+  "schema": "cybersand.material-renaissance-002.independent-ramcache-review",
+  "schema_version": 1,
+  "run_id": 46552888724,
+  "run_attempt": 1,
+  "job_id": 142320531425,
+  "artifact_id": 15443153742,
+  "scope": "Two independently executed native RAMCACHE processes: headless campaign and graphical campaign. This review rehashes retained files and applies the exact audited source completion guard; native compact-state events are retained below.",
+  "native_binary_readback": {
+    "path": "build/renaissance-linux/libcybersand_native.linux.x86_64.so",
+    "sha256": "50bd6d57b38b1db6ab570443d3e8c44601afb0ce9e6792695644da0fad2e5f50",
+    "independently_rehashed": true
+  },
+  "verified": [
+    "Archive digest authenticated against GitHub upload metadata",
+    "All20 retained RAMCACHE inventory files including durable Store capsules rehashed",
+    "Both original process markers equal their receipts and native readback JSON",
+    "Probe and all7 helper fingerprints agree with the candidate execution inventory",
+    "Exact HOT/HOT/HOT/WARM/CONTINUATION sequence and unchanged HOT construction/restore/capture counters",
+    "Fresh WARM native handle with byte-exact tick17 state",
+    "Independent never-restored control and resumed owner have equal full serialized bytes at tick49",
+    "Both parent gallery receipts bind their RAMCACHE execution manifest",
+    "Actual packaged Linux native library bytes match the candidate digest"
+  ],
+  "limitations": [
+    "Both RAMCACHE processes are headless, even when invoked inside the graphical campaign; they do not validate GPU pixels.",
+    "The independent review applies the exact audited completion guard in addition to separately rehashing retained artifacts; it is not a second implementation of native continuation.",
+    "Actual Windows and independently extracted evaluator continuation are pending."
+  ]
+}

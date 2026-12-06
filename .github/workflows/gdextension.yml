@@ -3,7 +3,7 @@ name: GDExtension build and current Godot regression
 on:
   push:
     # Owner-authorized complete qualification while the integration stays Draft.
-    branches: [main, codex/wb-art-paint-integrated-20261111]
+    branches: [main, codex/wb-art-paint-integrated-20261111, qualification/ci-renaissance-gdextension-001, integration/production-convergence-closeout-001, preflight/cumulative-production-convergence-completion-002, integration/mainline-feature-mergedown-001]
     paths-ignore:
       - '.github/workflows/**'
       - 'docs/**'
@@ -20,6 +20,13 @@ on:
       - '.github/pull_request_template.md'
       - 'tools/ci/check_ci_provider_policy.py'
       - 'tools/ci/test_ci_provider_policy.py'
+  workflow_call:
+    inputs:
+      custody_job_prefix:
+        description: Exact caller prefix in reusable-workflow job names
+        type: string
+        required: false
+        default: ''
   workflow_dispatch:
     inputs:
       physical_actor_stress:
@@ -154,9 +161,14 @@ jobs:
           python3 tools/ci/test_execution_telemetry.py
           python3 tools/ci/test_job_performance.py
           python3 tools/ci/test_godot_job_plan.py
+          python3 tools/ci/test_mainline_feature_context.py
           python3 tools/ci/test_godot_attempt_custody.py
+          python3 tools/ci/test_download_godot_custody.py
           python3 tools/ci/test_godot_scheduling.py
           python3 tools/ci/test_verify_linux_godot_shards.py
+          # Fail Windows evidence-reader controls before admitting the matrix;
+          # retain its original independent tests in the Windows reducer too.
+          python3 tools/ci/test_verify_windows_godot_shards.py
           python3 tools/ci/test_verify_retained_play_readback.py
           python3 tools/ci/test_performance_history.py
           python3 tools/ci/test_prepare_linux_display.py
@@ -195,7 +207,7 @@ jobs:
           python3 tools/ci/materialize_lfs.py \
             --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so \
             --expected-source "$GITHUB_SHA" --output build/build-timing/lfs-acquisition
-          echo "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a  godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so" | sha256sum --check --strict
+          echo "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e  godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so" | sha256sum --check --strict
 
       - name: Validate shard planner
         run: |
@@ -230,11 +242,20 @@ jobs:
           git -C "$RUNNER_TEMP/godot-cpp" checkout --detach FETCH_HEAD
           test "$(git -C "$RUNNER_TEMP/godot-cpp" rev-parse HEAD)" = "$GODOT_CPP_COMMIT"
 
+      - name: Select bounded Linux dependency compilation from actual capacity
+        id: build_capacity
+        run: |
+          python3 tools/ci/native_build_capacity.py --target linux --maximum 4 \
+            --expected-source "$GITHUB_SHA" --output build/build-timing/capacity-linux.json
+
       - name: Build Linux godot-cpp and CyberSand extension
         env:
           GODOT_CPP_ROOT: ${{ runner.temp }}/godot-cpp
           SCONS_PYTHON: ${{ runner.temp }}/scons/bin/python
-          SCONS_JOBS: "2"
+          SCONS_JOBS: ${{ steps.build_capacity.outputs.scons_jobs }}
+          # Same-worker ABBA proof preserves full runtime bytes and build inputs.
+          CYBERSAND_NATIVE_BUILD_JOBS: "2"
+          CYBERSAND_NATIVE_BUILD_EVIDENCE: build/build-timing/extension-linux/compilation
           CYBERSAND_REAL_CXX: /usr/bin/g++-13
           LINUX_CXX: /usr/bin/g++-13
           CYBERSAND_NATIVE_OUTPUT: ${{ runner.temp }}/libcybersand_native.linux.x86_64.so
@@ -366,11 +387,20 @@ jobs:
             ln -s llvm-ar "$RUNNER_TEMP/llvm-mingw/bin/x86_64-w64-mingw32-gcc-ar"
           fi
 
+      - name: Record bounded Windows dependency compilation capacity
+        id: build_capacity
+        run: |
+          python3 tools/ci/native_build_capacity.py --target windows --maximum 2 \
+            --expected-source "$GITHUB_SHA" --output build/build-timing/capacity-windows.json
+
       - name: Build Windows godot-cpp and CyberSand extension
         env:
           GODOT_CPP_ROOT: ${{ runner.temp }}/godot-cpp
           SCONS_PYTHON: ${{ runner.temp }}/scons/bin/python
-          SCONS_JOBS: "2"
+          SCONS_JOBS: ${{ steps.build_capacity.outputs.scons_jobs }}
+          # Bounded extension compilation only; matrix and SCons caps are separate.
+          CYBERSAND_NATIVE_BUILD_JOBS: "2"
+          CYBERSAND_NATIVE_BUILD_EVIDENCE: build/build-timing/extension-windows/compilation
           LLVM_MINGW_ROOT: ${{ runner.temp }}/llvm-mingw
           WINDOWS_CXX: ${{ runner.temp }}/llvm-mingw/bin/x86_64-w64-mingw32-g++
           CYBERSAND_NATIVE_OUTPUT: ${{ runner.temp }}/cybersand_native.windows.x86_64.dll
@@ -461,6 +491,15 @@ jobs:
       # not initialize the MSVC INCLUDE/LIB environment required by cl.exe.
       CYBERSAND_LAB_CXX: 'C:\mingw64\bin\g++.exe'
     steps:
+      # This existing preparation step is independent of the checkout. Configure
+      # long paths here before checkout, inside its unchanged 20-minute allowance.
+      # All setup/retention steps still fit the original 70-minute reserve.
+      - name: Download official Windows Godot archive
+        timeout-minutes: 20
+        run: |
+          set -euo pipefail
+          git config --global core.longpaths true
+          curl --fail --location --retry 3 --connect-timeout 60 --max-time 1200 --output "$RUNNER_TEMP/godot-windows.zip" "$GODOT_WINDOWS_URL"
       - name: Check out exact tested source
         timeout-minutes: 5
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -529,12 +568,6 @@ jobs:
           python tools/ci/test_rapier_pair.py
           python tools/ci/test_rapier_same_host.py
 
-      - name: Download official Windows Godot archive
-        timeout-minutes: 20
-        run: |
-          set -euo pipefail
-          curl --fail --location --retry 3 --connect-timeout 60 --max-time 1200 --output "$RUNNER_TEMP/godot-windows.zip" "$GODOT_WINDOWS_URL"
-
       - name: Verify retained runtime and execute every applicable Windows case
         timeout-minutes: ${{ fromJSON(needs.execution-plan.outputs.windows_execution_minutes) }}
         run: |
@@ -581,31 +614,22 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           SHARD_COUNT: ${{ needs.execution-plan.outputs.windows_shard_count }}
-        run: python3 tools/ci/godot_attempt_custody.py --platform windows --shard-count "$SHARD_COUNT" --output build/windows-custody.json
+        run: python3 tools/ci/godot_attempt_custody.py --platform windows --shard-count "$SHARD_COUNT" --job-prefix "${{ inputs.custody_job_prefix }}" --output build/windows-custody.json
       - name: Download every original Windows shard artifact
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          artifact-ids: ${{ steps.custody.outputs.shard_ids || '0' }}
-          github-token: ${{ github.token }}
-          run-id: ${{ github.run_id }}
-          path: build/windows-coverage-input
+        timeout-minutes: 20
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 tools/ci/download_godot_custody.py --custody build/windows-custody.json --group shards --destination build/windows-coverage-input
       - name: Download original exact execution plan
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          artifact-ids: ${{ steps.custody.outputs.plan_id || '0' }}
-          github-token: ${{ github.token }}
-          run-id: ${{ github.run_id }}
-          merge-multiple: true
-          path: build/coverage-plan
+        timeout-minutes: 5
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 tools/ci/download_godot_custody.py --custody build/windows-custody.json --group plan --destination build/coverage-plan
       - name: Download independently verified same-run Windows candidate
         timeout-minutes: 5
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          artifact-ids: ${{ steps.custody.outputs.runtime_id || '0' }}
-          github-token: ${{ github.token }}
-          run-id: ${{ github.run_id }}
-          merge-multiple: true
-          path: build/windows-candidate
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 tools/ci/download_godot_custody.py --custody build/windows-custody.json --group runtime --destination build/windows-candidate
       - name: Independently verify complete, unique Windows case execution
         if: always()
         env:
@@ -636,6 +660,7 @@ jobs:
           name: windows-coverage-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             build/windows-custody.json
+            build/*-downloads.json
             build/windows-coverage.json
             build/windows-coverage-verification.log
             build/windows-play-readback/
@@ -789,7 +814,7 @@ jobs:
           GALLIVM_PERF: "nopt"
           CYBERSAND_PRESENTATION_EVIDENCE: ${{ github.workspace }}/build/godot-regressions/shard-${{ matrix.shard }}/presentation
         run: |
-          timeout "${{ needs.execution-plan.outputs.linux_execution_seconds }}" xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24 -nolisten tcp" python3 tools/ci/run_godot_regressions.py --godot "$GODOT_BIN" --output "build/godot-regressions/shard-${{ matrix.shard }}" --shard-count ${{ needs.execution-plan.outputs.linux_shard_count }} --shard-index "${{ matrix.shard }}" --keep-going
+          timeout "${{ needs.execution-plan.outputs.linux_execution_seconds }}" xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24 -nolisten tcp" python3 tools/ci/run_godot_regressions.py --godot "$GODOT_BIN" --runtime-artifact build/linux-runtime --output "build/godot-regressions/shard-${{ matrix.shard }}" --shard-count ${{ needs.execution-plan.outputs.linux_shard_count }} --shard-index "${{ matrix.shard }}" --keep-going
           python3 tools/ci/readback_4ly003_development.py --regression-output "build/godot-regressions/shard-${{ matrix.shard }}" --expect-source-sha "$(git rev-parse HEAD)"
           git diff --exit-code -- .             ':!godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so'             ':!godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so'
 
@@ -829,30 +854,22 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           SHARD_COUNT: ${{ needs.execution-plan.outputs.linux_shard_count }}
-        run: python3 tools/ci/godot_attempt_custody.py --platform linux --shard-count "$SHARD_COUNT" --output build/linux-custody.json
+        run: python3 tools/ci/godot_attempt_custody.py --platform linux --shard-count "$SHARD_COUNT" --job-prefix "${{ inputs.custody_job_prefix }}" --output build/linux-custody.json
       - name: Download every original Linux shard artifact
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          artifact-ids: ${{ steps.custody.outputs.shard_ids || '0' }}
-          github-token: ${{ github.token }}
-          run-id: ${{ github.run_id }}
-          path: build/linux-coverage-input
+        timeout-minutes: 20
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 tools/ci/download_godot_custody.py --custody build/linux-custody.json --group shards --destination build/linux-coverage-input
       - name: Download original exact execution plan
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          artifact-ids: ${{ steps.custody.outputs.plan_id || '0' }}
-          github-token: ${{ github.token }}
-          run-id: ${{ github.run_id }}
-          merge-multiple: true
-          path: build/coverage-plan
+        timeout-minutes: 5
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 tools/ci/download_godot_custody.py --custody build/linux-custody.json --group plan --destination build/coverage-plan
       - name: Download source-matched built runtime
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          artifact-ids: ${{ steps.custody.outputs.runtime_id || '0' }}
-          github-token: ${{ github.token }}
-          run-id: ${{ github.run_id }}
-          merge-multiple: true
-          path: build/linux-runtime
+        timeout-minutes: 5
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 tools/ci/download_godot_custody.py --custody build/linux-custody.json --group runtime --destination build/linux-runtime
       - name: Independently prove complete source and runtime matched Linux coverage
         if: always()
         env:
@@ -884,6 +901,7 @@ jobs:
           name: linux-coverage-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             build/linux-custody.json
+            build/*-downloads.json
             build/linux-coverage.json
             build/linux-coverage-verification.log
             build/linux-play-readback/

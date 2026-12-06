@@ -1,0 +1,57 @@
+{
+  "application_interval_source_commit": "a622f89ceb0ed923abee946102f1a326ba3ea2a3",
+  "backend_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+  "build_inputs": 6,
+  "capsule": {
+    "bytes": 59695,
+    "members": 19,
+    "path": "native-material-cancellation-20261203.zip",
+    "sha256": "71c07145733e6bb53fc281d0ebcc8beeb39db6bf4f54f9f2cbf25679da053065"
+  },
+  "compiled_native_source_commit": "e9def469022a571a7f965bbc1b27013620d276f8",
+  "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "historical_negative": "Before correction, actual native edits at Ready with zero solver time were reported wholly unconsumed; principal retained3failures and exit1.",
+  "hosted_pinned_build": "47210660408; independent qualification pending this local receipt",
+  "native_abi_distinction": "Requires object_shard_cancel_precommit and authoritative interval material-frontier status from this source. The Rapier addon0.35.2/core0.35.1 ABI is unchanged.",
+  "native_schema": "cybersand-native-mechanical-interval-v1",
+  "native_sha256": "f48d6f1df8506e94fca979cc0ec3c513859b023f5b7d880f01e6df1933c7ab06",
+  "physical_owner_acceptance": false,
+  "production_runtime_admissible": false,
+  "qualified_processes": [
+    {
+      "checks": 75,
+      "exit_code": 0,
+      "name": "material_native_cancellation",
+      "ok": true,
+      "script_error_present": false,
+      "stdout_sha256": "6400879004422e0623b9291242e5a0c98ae841c92a120137c1115597dd40c4a3"
+    },
+    {
+      "checks": 761,
+      "exit_code": 0,
+      "name": "native_half",
+      "ok": true,
+      "script_error_present": false,
+      "stdout_sha256": "9d62c309fb9021451300a82adb3c543cc5b997e131ddb972348cbfdf87f247a7"
+    },
+    {
+      "checks": 121,
+      "exit_code": 0,
+      "name": "root_lifecycle",
+      "ok": true,
+      "script_error_present": false,
+      "stdout_sha256": "316839da6699d30b03a8afc1512b931b7284ebdb2915f543fe8d9839899ca20f"
+    }
+  ],
+  "recorded_utc": "2026-12-03T21:57:32.155406+00:00",
+  "rejected_intermediate": "An incomplete root source join printed114checks/ok:true despite two script errors; rejected. Complete121-check source subsequently passes.",
+  "schema": "cybersand-native-material-cancellation-receipt-v1",
+  "source_inputs": 129,
+  "toolchain": {
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "godot_cpp_commit": "101ae38034304346a46ea9ea84ae156d3e860496",
+    "godot_cpp_library_sha256": "007a8e0048aca9b1680390e12f7fa0c34e1ee96ae6baf512526cad55910e486a",
+    "platform": "linux",
+    "toolchain_drift": true
+  }
+}

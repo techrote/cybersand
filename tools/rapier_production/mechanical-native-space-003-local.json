@@ -1,0 +1,431 @@
+{
+  "after": {
+    "checks": 87,
+    "failures": [],
+    "log_sha256": "7ca239f4eaa44418c607065077ef157b41aca6b62679c0b319f36753af04c59a",
+    "marker": "RAPIER_NATIVE_SPACE_AUTHORITY",
+    "ok": true,
+    "runtime_diagnostics": false,
+    "terminal": {
+      "checks": 87,
+      "failures": [],
+      "ok": true,
+      "records": [
+        {
+          "applied": 2,
+          "case": "ownedfalse/foreignfalse",
+          "peer_after": {
+            "angular": -0.0168888885527849,
+            "linear": "(0.0, -0.076)"
+          },
+          "peer_before": {
+            "angular": 0.0,
+            "linear": "(0.0, 0.0)"
+          },
+          "primary_after": {
+            "angular": -0.0168888885527849,
+            "linear": "(0.0, -0.076)"
+          },
+          "primary_before": {
+            "angular": 0.0,
+            "linear": "(0.0, 0.0)"
+          },
+          "receipt": {
+            "accepted": true,
+            "bodies": [
+              {
+                "age": 1,
+                "correction": "(0.0, 0.0)",
+                "id": 1,
+                "impulse": "(0.0, -0.152)",
+                "instance_id": 73,
+                "sample": 1,
+                "torque": -0.455999994277954
+              },
+              {
+                "age": 1,
+                "correction": "(0.0, 0.0)",
+                "id": 2,
+                "impulse": "(0.0, -0.152)",
+                "instance_id": 74,
+                "sample": 1,
+                "torque": -0.455999994277954
+              }
+            ],
+            "refusal": "",
+            "snapshot": 1
+          },
+          "sample_refused": false
+        },
+        {
+          "applied": 0,
+          "case": "ownedfalse/foreigntrue",
+          "peer_after": {
+            "angular": 0.0,
+            "linear": "(0.0, 0.0)"
+          },
+          "peer_before": {
+            "angular": 0.0,
+            "linear": "(0.0, 0.0)"
+          },
+          "primary_after": {
+            "angular": 0.0,
+            "linear": "(0.0, 0.0)"
+          },
+          "primary_before": {
+            "angular": 0.0,
+            "linear": "(0.0, 0.0)"
+          },
+          "receipt": {
+            "accepted": false,
+            "bodies": [],
+            "refusal": "retired_body",
+            "snapshot": 1
+          },
+          "sample_refused": true
+        },
+        {
+          "applied": 2,
+          "case": "ownedtrue/foreignfalse",
+          "peer_after": {
+            "angular": -0.0168888885527849,
+            "linear": "(0.0, -0.076)"
+          },
+          "peer_before": {
+            "angular": 0.0,
+            "linear": "(0.0, 0.0)"
+          },
+          "primary_after": {
+            "angular": -0.0168888885527849,
+            "linear": "(0.0, -0.076)"
+          },
+          "primary_before": {
+            "angular": 0.0,
+            "linear": "(0.0, 0.0)"
+          },
+          "receipt": {
+            "accepted": true,
+            "bodies": [
+              {
+                "age": 1,
+                "correction": "(0.0, 0.0)",
+                "id": 1,
+                "impulse": "(0.0, -0.152)",
+                "instance_id": 73,
+                "sample": 1,
+                "torque": -0.455999994277954
+              },
+              {
+                "age": 1,
+                "correction": "(0.0, 0.0)",
+                "id": 2,
+                "impulse": "(0.0, -0.152)",
+                "instance_id": 74,
+                "sample": 1,
+                "torque": -0.455999994277954
+              }
+            ],
+            "refusal": "",
+            "snapshot": 1
+          },
+          "sample_refused": false
+        },
+        {
+          "applied": 0,
+          "case": "ownedtrue/foreigntrue",
+          "peer_after": {
+            "angular": 0.0,
+            "linear": "(0.0, 0.0)"
+          },
+          "peer_before": {
+            "angular": 0.0,
+            "linear": "(0.0, 0.0)"
+          },
+          "primary_after": {
+            "angular": 0.0,
+            "linear": "(0.0, 0.0)"
+          },
+          "primary_before": {
+            "angular": 0.0,
+            "linear": "(0.0, 0.0)"
+          },
+          "receipt": {
+            "accepted": false,
+            "bodies": [],
+            "refusal": "retired_body",
+            "snapshot": 1
+          },
+          "sample_refused": true
+        }
+      ]
+    }
+  },
+  "before": {
+    "checks": 87,
+    "failures": [
+      "ownedfalse/foreigntrue: foreign member cannot grant a new sample",
+      "ownedfalse/foreigntrue: old owner explicitly refuses departed membership",
+      "ownedfalse/foreigntrue: entire stale batch refuses before either member is changed",
+      "ownedfalse/foreigntrue: refused ownership does not spend mailbox or sample authority",
+      "ownedtrue/foreigntrue: foreign member cannot grant a new sample",
+      "ownedtrue/foreigntrue: old owner explicitly refuses departed membership",
+      "ownedtrue/foreigntrue: entire stale batch refuses before either member is changed",
+      "ownedtrue/foreigntrue: refused ownership does not spend mailbox or sample authority"
+    ],
+    "log_sha256": "cfd83b9caf913c27407b063db794c830da9d7bf0476f71ea6361d0f46227bedf",
+    "marker": "RAPIER_NATIVE_SPACE_AUTHORITY",
+    "ok": false,
+    "runtime_diagnostics": false,
+    "terminal": {
+      "checks": 87,
+      "failures": [
+        "ownedfalse/foreigntrue: foreign member cannot grant a new sample",
+        "ownedfalse/foreigntrue: old owner explicitly refuses departed membership",
+        "ownedfalse/foreigntrue: entire stale batch refuses before either member is changed",
+        "ownedfalse/foreigntrue: refused ownership does not spend mailbox or sample authority",
+        "ownedtrue/foreigntrue: foreign member cannot grant a new sample",
+        "ownedtrue/foreigntrue: old owner explicitly refuses departed membership",
+        "ownedtrue/foreigntrue: entire stale batch refuses before either member is changed",
+        "ownedtrue/foreigntrue: refused ownership does not spend mailbox or sample authority"
+      ],
+      "ok": false,
+      "records": [
+        {
+          "applied": 2,
+          "case": "ownedfalse/foreignfalse",
+          "peer_after": {
+            "angular": -0.0168888885527849,
+            "linear": "(0.0, -0.076)"
+          },
+          "peer_before": {
+            "angular": 0.0,
+            "linear": "(0.0, 0.0)"
+          },
+          "primary_after": {
+            "angular": -0.0168888885527849,
+            "linear": "(0.0, -0.076)"
+          },
+          "primary_before": {
+            "angular": 0.0,
+            "linear": "(0.0, 0.0)"
+          },
+          "receipt": {
+            "accepted": true,
+            "bodies": [
+              {
+                "age": 1,
+                "correction": "(0.0, 0.0)",
+                "id": 1,
+                "impulse": "(0.0, -0.152)",
+                "instance_id": 73,
+                "sample": 1,
+                "torque": -0.455999994277954
+              },
+              {
+                "age": 1,
+                "correction": "(0.0, 0.0)",
+                "id": 2,
+                "impulse": "(0.0, -0.152)",
+                "instance_id": 74,
+                "sample": 1,
+                "torque": -0.455999994277954
+              }
+            ],
+            "refusal": "",
+            "snapshot": 1
+          },
+          "sample_refused": false
+        },
+        {
+          "applied": 2,
+          "case": "ownedfalse/foreigntrue",
+          "peer_after": {
+            "angular": -0.0168888885527849,
+            "linear": "(0.0, -0.076)"
+          },
+          "peer_before": {
+            "angular": 0.0,
+            "linear": "(0.0, 0.0)"
+          },
+          "primary_after": {
+            "angular": -0.0168888885527849,
+            "linear": "(0.0, -0.076)"
+          },
+          "primary_before": {
+            "angular": 0.0,
+            "linear": "(0.0, 0.0)"
+          },
+          "receipt": {
+            "accepted": true,
+            "bodies": [
+              {
+                "age": 1,
+                "correction": "(0.0, 0.0)",
+                "id": 1,
+                "impulse": "(0.0, -0.152)",
+                "instance_id": 73,
+                "sample": 1,
+                "torque": -0.455999994277954
+              },
+              {
+                "age": 1,
+                "correction": "(0.0, 0.0)",
+                "id": 2,
+                "impulse": "(0.0, -0.152)",
+                "instance_id": 74,
+                "sample": 1,
+                "torque": -0.455999994277954
+              }
+            ],
+            "refusal": "",
+            "snapshot": 1
+          },
+          "sample_refused": false
+        },
+        {
+          "applied": 2,
+          "case": "ownedtrue/foreignfalse",
+          "peer_after": {
+            "angular": -0.0168888885527849,
+            "linear": "(0.0, -0.076)"
+          },
+          "peer_before": {
+            "angular": 0.0,
+            "linear": "(0.0, 0.0)"
+          },
+          "primary_after": {
+            "angular": -0.0168888885527849,
+            "linear": "(0.0, -0.076)"
+          },
+          "primary_before": {
+            "angular": 0.0,
+            "linear": "(0.0, 0.0)"
+          },
+          "receipt": {
+            "accepted": true,
+            "bodies": [
+              {
+                "age": 1,
+                "correction": "(0.0, 0.0)",
+                "id": 1,
+                "impulse": "(0.0, -0.152)",
+                "instance_id": 73,
+                "sample": 1,
+                "torque": -0.455999994277954
+              },
+              {
+                "age": 1,
+                "correction": "(0.0, 0.0)",
+                "id": 2,
+                "impulse": "(0.0, -0.152)",
+                "instance_id": 74,
+                "sample": 1,
+                "torque": -0.455999994277954
+              }
+            ],
+            "refusal": "",
+            "snapshot": 1
+          },
+          "sample_refused": false
+        },
+        {
+          "applied": 2,
+          "case": "ownedtrue/foreigntrue",
+          "peer_after": {
+            "angular": -0.0168888885527849,
+            "linear": "(0.0, -0.076)"
+          },
+          "peer_before": {
+            "angular": 0.0,
+            "linear": "(0.0, 0.0)"
+          },
+          "primary_after": {
+            "angular": -0.0168888885527849,
+            "linear": "(0.0, -0.076)"
+          },
+          "primary_before": {
+            "angular": 0.0,
+            "linear": "(0.0, 0.0)"
+          },
+          "receipt": {
+            "accepted": true,
+            "bodies": [
+              {
+                "age": 1,
+                "correction": "(0.0, 0.0)",
+                "id": 1,
+                "impulse": "(0.0, -0.152)",
+                "instance_id": 73,
+                "sample": 1,
+                "torque": -0.455999994277954
+              },
+              {
+                "age": 1,
+                "correction": "(0.0, 0.0)",
+                "id": 2,
+                "impulse": "(0.0, -0.152)",
+                "instance_id": 74,
+                "sample": 1,
+                "torque": -0.455999994277954
+              }
+            ],
+            "refusal": "",
+            "snapshot": 1
+          },
+          "sample_refused": false
+        }
+      ]
+    }
+  },
+  "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "godot_version": "4.7.stable.official.5b4e0cb0f",
+  "owner_physical_acceptance": false,
+  "performance_claim": false,
+  "platform": "local_linux",
+  "regressions": {
+    "space-membership": {
+      "checks": 43,
+      "failures": [],
+      "log_sha256": "87a22ef9880b6c3f5c62e4dc6b9cdff890dc457b57c34d96f0fba68b067564f2",
+      "marker": "RAPIER_PRODUCTION_MEMBERSHIP",
+      "ok": true,
+      "runtime_diagnostics": false
+    },
+    "space-property": {
+      "checks": 581,
+      "failures": [],
+      "log_sha256": "9cd299dc5de28e29deb1e0bf2c253c81c168877023aa71dec59b6d89673d12c0",
+      "marker": "RAPIER_NATIVE_PROPERTY_FRONTIER",
+      "ok": true,
+      "runtime_diagnostics": false
+    },
+    "space-roster": {
+      "checks": 277,
+      "failures": [],
+      "log_sha256": "462523fae855f46ce70f3ba77db24f9c2d3c2649234183cd6c8009548d493743",
+      "marker": "RAPIER_NATIVE_ROSTER_ADMISSION",
+      "ok": true,
+      "runtime_diagnostics": false
+    },
+    "space-structural-native": {
+      "checks": 167,
+      "failures": [],
+      "log_sha256": "69ef0ed6b2095a85ece20c140d70e46d39ac344fef9d509e020373afe49fc0a3",
+      "marker": "RAPIER_STRUCTURAL_NATIVE_CONTINUATION",
+      "ok": true,
+      "runtime_diagnostics": false
+    }
+  },
+  "runtime_sha256": {
+    "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "dec571b820bdb921c879e4936e58df041307b05745d9ce9b3c30f1692ec5103c",
+    "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "e6649698c9be4d1f137026b83244c7527e9671150fc95c06f8853f3d75724778"
+  },
+  "schema": "cybersand.rapier-production.mechanical-native-space.v1",
+  "scope": "Actual native Water reactions under both ownership routes; foreign-World and same-World reparenting, unchanged peers, untouched refused samples, old retirement, fresh successor ownership and continued physical response. No general transfer transaction or unobserved raw scene history claim.",
+  "source_after_basis": "source_before plus exact source_hashes in this receipt",
+  "source_before": "1603868aabbfa88d5e6896a01ad9f9dc725882f9",
+  "source_sha256": {
+    "godot/scripts/workbench_physics_bridge.gd": "7975a98cb845979439c9085b434595cfa4b44b8c8ca33d125571390e0657e0b3",
+    "godot/tests/test_rapier_native_space_authority.gd": "2bf56bc50729f8f6f6ee74edae516ed624b7be8bcafeed59b8bc7283b059845f"
+  }
+}

@@ -1,0 +1,298 @@
+{
+  "cases": [
+    {
+      "artifact": {
+        "bytes": 3273690,
+        "id": 15855621208,
+        "member_count": 13,
+        "sha256": "c2e889729dabb67e35e33556915b86b48de37ada0c115ed9c8fdfb054cf7d4f8",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47361203732/artifacts/15855621208",
+        "zip_crc_and_safe_paths_verified": true
+      },
+      "case": "test_workbench_running_workshop",
+      "causal_product_correction": false,
+      "checks": 18,
+      "diagnostic": {
+        "bytes": 9761,
+        "path": "execution/diagnostic.json",
+        "sha256": "a994da4ce556888741ee307d0e353ec2b8215512921914b1fc493e0a66071156"
+      },
+      "engine_sha256_reported_by_actual_process": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+      "failures": [],
+      "fixture_sha256": "e28074c7baf24441be0fbac479e8fde4323c82d1f80976e3b2b6628566b95eba",
+      "observation_scope": "headless CPU presentation",
+      "original_failure_disposition": "unresolved_nonreproduction",
+      "original_receipt": {
+        "bytes": 5771,
+        "path": "execution/test_workbench_running_workshop-artifacts/workshop.json",
+        "sha256": "300f34b5a100e6529708785fefe7ed6578390565440d532a7d9d894fcd2b5df2"
+      },
+      "pause_transition": {
+        "admitted": true,
+        "after": {
+          "applied_empty": false,
+          "elapsed_usec": 22649476,
+          "flatten_pending": false,
+          "frame_error": "",
+          "mechanical_retired": false,
+          "message": "Mixed Actor Workshop ready. Play, inspect an NPC, Pilot inspected, then Hand back. Paint remains available.",
+          "native_failed": false,
+          "paint_busy": false,
+          "paused": true,
+          "pending_install": false,
+          "pending_physical": false,
+          "persistent_authoring_refusal": "",
+          "physical_error": "",
+          "physical_tick": 840,
+          "process_frame": 2270,
+          "published_native_error": "",
+          "published_native_tick": 678,
+          "reciprocal_busy": false,
+          "step_pending": false,
+          "terrain_ready": true
+        },
+        "before": {
+          "applied_empty": false,
+          "elapsed_usec": 22647317,
+          "flatten_pending": false,
+          "frame_error": "",
+          "mechanical_retired": false,
+          "message": "Mixed Actor Workshop ready. Play, inspect an NPC, Pilot inspected, then Hand back. Paint remains available.",
+          "native_failed": false,
+          "paint_busy": false,
+          "paused": false,
+          "pending_install": false,
+          "pending_physical": false,
+          "persistent_authoring_refusal": "",
+          "physical_error": "",
+          "physical_tick": 840,
+          "process_frame": 2270,
+          "published_native_error": "",
+          "published_native_tick": 678,
+          "reciprocal_busy": false,
+          "step_pending": false,
+          "terrain_ready": true
+        }
+      },
+      "raw_log": {
+        "bytes": 5981,
+        "path": "execution/test_workbench_running_workshop.log",
+        "sha256": "ae8dedc4582c901e40483a92fe3d4be38e67d8dcf563129191ecec2c44c935f1"
+      },
+      "registered_case": {
+        "estimated_seconds": 15.0,
+        "flags": [
+          "--script",
+          "res://tests/test_workbench_running_workshop.gd"
+        ],
+        "name": "test_workbench_running_workshop",
+        "requires_display": false,
+        "timeout_seconds": 3940.0
+      },
+      "result": {
+        "capture_error": null,
+        "diagnostic_error": false,
+        "natural_completion": true,
+        "requires_display": false,
+        "resources": {
+          "available": false,
+          "scope": "direct_process_only"
+        },
+        "returncode": 0,
+        "seconds": 27.654,
+        "skip_messages": [],
+        "status": "passed",
+        "timeout_kind": null
+      }
+    },
+    {
+      "artifact": {
+        "bytes": 3860931,
+        "id": 15855391173,
+        "member_count": 47,
+        "sha256": "bd1018cbf64bc233968d5d64cd54d3e9d2db4ed291ab3dfc4b688fdb477a6c12",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47361203732/artifacts/15855391173",
+        "zip_crc_and_safe_paths_verified": true
+      },
+      "case": "test_workbench_presentation_submission",
+      "causal_product_correction": false,
+      "checks": 12,
+      "diagnostic": {
+        "bytes": 10206,
+        "path": "execution/diagnostic.json",
+        "sha256": "5632013c83ad7fc2e30d99636c0b115eaac3e7e09d334d1c516d89f4d4f6e0d0"
+      },
+      "engine_sha256_reported_by_actual_process": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+      "failures": [],
+      "first_draw_milliseconds": 62924,
+      "fixture_sha256": "2d11be650058058f2fe88d3fdcd9460b073229c2f1700f0d4de464367867b71c",
+      "graphics_adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+      "mount_samples": [
+        {
+          "applied_extent": [],
+          "case": "ordinary Workbench initializes without atomic submission",
+          "draws": 0,
+          "elapsed_ms": 0,
+          "failed": false,
+          "feature": "shared_workbench",
+          "frame_error": "",
+          "has_snapshot": true,
+          "host_ready": true,
+          "installed_owner": 0,
+          "message": "",
+          "microscenario_error": "",
+          "native_class": true,
+          "native_refusal": "",
+          "native_tick": 0,
+          "pending_owner": 0,
+          "pending_request": 0,
+          "process_frame": 0,
+          "ready": false,
+          "ready_sent": false,
+          "requested_extent": [
+            512,
+            512
+          ],
+          "snapshot_serial": 215,
+          "terrain_ready": false,
+          "ui_attached": true,
+          "ui_request": 0,
+          "upload_serial": 1,
+          "worker_error": "",
+          "world": 1
+        },
+        {
+          "applied_extent": [],
+          "case": "ordinary Workbench initializes without atomic submission",
+          "draws": 1,
+          "elapsed_ms": 62924,
+          "failed": false,
+          "feature": "shared_workbench",
+          "frame_error": "",
+          "has_snapshot": true,
+          "host_ready": true,
+          "installed_owner": 0,
+          "message": "",
+          "microscenario_error": "",
+          "native_class": true,
+          "native_refusal": "",
+          "native_tick": 0,
+          "pending_owner": 0,
+          "pending_request": 1,
+          "process_frame": 1,
+          "ready": false,
+          "ready_sent": false,
+          "requested_extent": [
+            512,
+            512
+          ],
+          "snapshot_serial": 3990,
+          "terrain_ready": false,
+          "ui_attached": true,
+          "ui_request": 1,
+          "upload_serial": 1,
+          "worker_error": "",
+          "world": 1
+        },
+        {
+          "applied_extent": [
+            512,
+            512
+          ],
+          "case": "ordinary Workbench initializes without atomic submission",
+          "draws": 2,
+          "elapsed_ms": 64984,
+          "failed": false,
+          "feature": "shared_workbench",
+          "frame_error": "",
+          "has_snapshot": true,
+          "host_ready": true,
+          "installed_owner": 0,
+          "message": "Choose a flyer to pilot, or use Place model to add an independent body.",
+          "microscenario_error": "",
+          "native_class": true,
+          "native_refusal": "",
+          "native_tick": 0,
+          "pending_owner": 0,
+          "pending_request": 0,
+          "process_frame": 2,
+          "ready": true,
+          "ready_sent": false,
+          "requested_extent": [
+            512,
+            512
+          ],
+          "snapshot_serial": 4086,
+          "terrain_ready": false,
+          "ui_attached": true,
+          "ui_request": 0,
+          "upload_serial": 2,
+          "worker_error": "",
+          "world": 2
+        }
+      ],
+      "original_failure_disposition": "unresolved_nonreproduction",
+      "original_mount_gate_seconds": 90,
+      "original_receipt": {
+        "bytes": 5722,
+        "path": "execution/test_workbench_presentation_submission-artifacts/receipt.json",
+        "sha256": "4cbc6e545c3db314c12f27c15a96a53ed4c5e9b99a284b88fc50fa2eb6dee1d4"
+      },
+      "raw_log": {
+        "bytes": 2612,
+        "path": "execution/test_workbench_presentation_submission.log",
+        "sha256": "30166affece393b5b5ceec9d4cb30536728301efb58d70ebfbef88203a70fe3f"
+      },
+      "ready_milliseconds": 64984,
+      "registered_case": {
+        "estimated_seconds": 15.0,
+        "flags": [
+          "--script",
+          "res://tests/test_workbench_presentation_submission.gd"
+        ],
+        "name": "test_workbench_presentation_submission",
+        "requires_display": true,
+        "timeout_seconds": 1200.0
+      },
+      "result": {
+        "capture_error": null,
+        "diagnostic_error": false,
+        "natural_completion": true,
+        "requires_display": true,
+        "resources": {
+          "available": false,
+          "scope": "direct_process_only"
+        },
+        "returncode": 0,
+        "seconds": 82.147,
+        "skip_messages": [],
+        "status": "passed",
+        "timeout_kind": null
+      }
+    }
+  ],
+  "disposition": "Draft/HOLD",
+  "engine_launcher": {
+    "sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+    "version": "4.7.stable.official.5b4e0cb0f"
+  },
+  "full_regression_qualification": false,
+  "immutable_source_runtime_and_engine_inputs": true,
+  "physical_owner_acceptance": false,
+  "readback_scope": "First two completed cases of the five-case original Windows diagnostic campaign; the Water and two botanical cases remained in progress when this partial checkpoint was assembled. Original failures remain preserved.",
+  "recorded_date": "2026-12-04",
+  "run_id": 47361203732,
+  "run_url": "https://github.com/techrote/cybersand/actions/runs/47361203732",
+  "runtime": {
+    "native_build_commit": "934d2c302cf5bbbe4a84b49a8c732884aecc5f91",
+    "native_sha256": "caa4a06bdd7eaa6b885363cb5fcf6ca76336b937920e818156ddb8d6bf088fe4",
+    "native_source_inputs": 150,
+    "rapier_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22"
+  },
+  "schema": "cybersand.cumulative-recovery.application-readback.v1",
+  "source": {
+    "commit": "108592f32add50cfbc125168e8f1a1089f93b9be",
+    "tracked_source_clean": true,
+    "tree": "3b2c9e1fcd0c6841adad4d7572fe7bb1d18ed4ef"
+  }
+}

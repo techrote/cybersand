@@ -208,7 +208,7 @@ class NativePolicyTests(unittest.TestCase):
     def test_physics_parent_funds_all_twenty_dispatch_waves_and_build(self):
         policy = execution_policy.identity()
         values = policy["watchdogs"]
-        self.assertEqual(native_policy.PHYSICS_INVOCATIONS, 154)
+        self.assertEqual(native_policy.PHYSICS_INVOCATIONS, 158)
         self.assertEqual(native_policy.PHYSICS_DISPATCH_WORKERS, 8)
         self.assertEqual(native_policy.budget_inventory(policy)["physics_dispatch_waves"], 20)
         self.assertGreaterEqual(native_policy.command_timeout_seconds("worldgen", "physics-characterisation-sanitize", policy),
@@ -262,6 +262,11 @@ class NativeCliWatchdogTests(unittest.TestCase):
         self.assertEqual(list(self.cli.BUILDING_IDS), list(range(81, 132)))
         self.assertEqual(len(self.cli.INVALID_IDS), 24)
         self.assertEqual(len(self.cli.BUILDING_IDS) * 2 + 4 + len(self.cli.INVALID_IDS) * 2, 154)
+        self.assertEqual(self.cli.EXPANDED_CONTROLS, (132, 197))
+        self.assertEqual(self.cli.MATERIAL_COUNT, 198)
+        self.assertIn("198", self.cli.INVALID_IDS)
+        self.assertNotIn("132", self.cli.INVALID_IDS)
+        self.assertEqual(len(self.cli.invocation_plan()), 158)
         completed = subprocess.CompletedProcess([], 0, stdout="original\n", stderr="")
         with mock.patch.object(self.cli.subprocess, "run", return_value=completed) as process:
             self.case.invoke("sample", 81, 1)
@@ -331,7 +336,7 @@ class NativeCliWatchdogTests(unittest.TestCase):
         with mock.patch.object(self.cli, "execute_invocation", side_effect=execute):
             results = self.cli.dispatch_invocations(self.case.executable, self.case.output, plan)
         expected = [item["name"] for item in plan]
-        self.assertEqual(len(started), 154)
+        self.assertEqual(len(started), 158)
         self.assertEqual(set(started), set(expected))
         self.assertEqual([row["name"] for row in results], expected)
         self.assertEqual(state["peak"], 8)
@@ -344,7 +349,7 @@ class NativeCliWatchdogTests(unittest.TestCase):
         executable.chmod(0o755)
         plan = self.cli.invocation_plan()
         results = self.cli.dispatch_invocations(executable, self.case.output, plan)
-        self.assertEqual(len(results), 154)
+        self.assertEqual(len(results), 158)
         for item, result in zip(plan, results):
             self.assertEqual(result["returncode"], 0)
             self.assertEqual(result["name"], item["name"])
@@ -363,7 +368,7 @@ class NativeCliWatchdogTests(unittest.TestCase):
         if record["returncode"] == 0:
             material = item["top"] if item["bottom"] == 1 else item["bottom"]
             upper = item["bottom"] == 1
-            counts, sums = [0] * 132, [0] * 132
+            counts, sums = [0] * self.cli.MATERIAL_COUNT, [0] * self.cli.MATERIAL_COUNT
             counts[0], sums[0] = 550, 25625
             counts[1], sums[1] = (210, 10575) if upper else (252, 14196)
             counts[material], sums[material] = (48, 4200) if upper else (6, 579)
@@ -398,7 +403,7 @@ class NativeCliWatchdogTests(unittest.TestCase):
     def test_original_scientific_assertions_consume_all_prefetched_results_on_main_thread(self):
         outcome, _ = self.run_prepared_assertions()
         self.assertTrue(outcome.wasSuccessful(), outcome.failures + outcome.errors)
-        self.assertEqual(outcome.testsRun, 3)
+        self.assertEqual(outcome.testsRun, 4)
 
     def test_prefetched_late_failure_remains_red_and_does_not_hide_other_invocations(self):
         outcome, results = self.run_prepared_assertions("material-80-lower")

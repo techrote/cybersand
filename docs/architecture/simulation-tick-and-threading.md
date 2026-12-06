@@ -131,6 +131,30 @@ liquid), main does not hold and counts an unfenced step. The default launch
 keeps the asynchronous pacing above. See
 [coupled desktop determinism](determinism-and-boundary-transfers.md#coupled-desktop-determinism--2026-11-06).
 
+### Short worker poll waits
+
+The desktop owner's sample-idle, sample-aware pacing and optional lockstep holds
+use `CyberNativeCellWorld.precise_delay_usec` for their existing 250/100 µs polls.
+The helper owns no World, snapshot or Rapier state. Predicates, mutex boundaries,
+deadlines, one-tick-per-sample fencing and coupling-only turns are unchanged.
+Ordinary timer-paced sleeps and the separate prepared-installation waits retain
+their existing policy.
+
+On Windows, one thread-local RAII object owns a high-resolution waitable timer;
+it closes the handle when that thread exits. A creation failure is remembered for
+that thread, and arming/wait failures fall back to `std::this_thread::sleep_for`.
+Other platforms use that portable sleep directly. Nonpositive requests return
+immediately; positive requests are capped at one second before duration
+conversion. No process-wide timer-resolution or power-throttling policy changes.
+
+The [production helper](../../godot/native_extension/worker_poll_wait.hpp) is also
+compiled by `make worker-poll-test`, including 2,000 worker lifetimes and actual
+handle-count checks on Windows. Linux's `worker-poll-failure-test` supplies a
+test-only Win32 boundary for deterministic overflow, API-failure, reuse and
+concurrent-thread ownership checks. These tests do not establish graphical
+cadence or physical Windows acceptance; source-matched application/lifecycle
+qualification remains separate.
+
 ## Physical actor scheduling
 
 **Current ACT-004/ACT-005 desktop:** live bodies, joints and
@@ -240,7 +264,9 @@ not an equivalence guarantee; a common production order remains undecided.
 
 Source: [World `begin_tick`, `tick_phased`, `finish_tick`, `tick`](../../native/src/world.cpp).
 
-1. Increment tick and compact update epoch; clear all cell epochs at wrap.
+1. Increment tick and compact update epoch; clear potentially nonzero cell epochs
+   at wrap. A conservative chunk certificate skips only chunks already proven
+   to contain zero epochs; the stored result is the same literal all-zero reset.
    Reset change observations and apply phased interest transitions in the same
    metadata pass, then apply queued external explosions in enqueue
    order before gathering active work. Event-written cells carry this epoch

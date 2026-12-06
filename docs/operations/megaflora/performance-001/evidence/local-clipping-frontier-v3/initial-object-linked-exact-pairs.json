@@ -1,0 +1,22 @@
+{
+  "control-w1:frontier-w1": {
+    "files": 19,
+    "exact": true,
+    "mismatches": []
+  },
+  "control-w4:frontier-w4": {
+    "files": 19,
+    "exact": true,
+    "mismatches": []
+  },
+  "control-w1:control-w4": {
+    "files": 19,
+    "exact": true,
+    "mismatches": []
+  },
+  "frontier-w1:frontier-w4": {
+    "files": 19,
+    "exact": true,
+    "mismatches": []
+  }
+}

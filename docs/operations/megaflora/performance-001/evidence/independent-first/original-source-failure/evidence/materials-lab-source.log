@@ -1,0 +1,12 @@
+======================================================================
+FAIL: test_source_change_after_validation_before_toolchain_cannot_be_qualified (test_lab.LabTests.test_source_change_after_validation_before_toolchain_cannot_be_qualified)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/cybersand/cybersand/tools/material_catalogue/test_lab.py", line 698, in test_source_change_after_validation_before_toolchain_cannot_be_qualified
+    self.assertTrue("source inputs changed" in str(error.exception) or "source-byte drift" in str(error.exception))
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 48 tests in 119.784s
+
+FAILED (failures=1)
