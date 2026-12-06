@@ -284,3 +284,11 @@ construction switches. Both guides and the shared visible notice now distinguish
 these from saved PF gas on/off and inertial damping. The earlier exact-source
 receipt retains the original wording as adverse review evidence; the corrected
 notice requires its own affected graphical renewal.
+
+That renewal passed at `b6eb563264c09c725b3b1254f58f77f0962f2f1e`: 242 B/C/E
+checks and 716 retained graphical terminal checks, all natural exits, including
+the complete compact notice. See the [corrected exact-source receipt](water-persistence-gas-notice-qualification.json)
+and [retained application campaign](water-retained-application-qualification.md).
+The original eleven-scene × eleven-profile population also completed at the
+separately identified public `cf85f9e0` checkpoint, without reduced populations,
+skips or timeouts. These remain provisional Linux development results.
