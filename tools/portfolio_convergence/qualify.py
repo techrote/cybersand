@@ -65,6 +65,12 @@ PREPARED_TERRAIN_PHASES = (
     ("worker-11-accepted", 11), ("worker-14-accepted", 14),
     ("worker-15-commit_refused", 15), ("worker-16-accepted", 16), ("worker-17-accepted", 17),
 )
+ART_WORKFLOW_FRAMES = (
+    "00-art-selected-stage-preview.png", "01-art-notebook.png",
+    "02-art-finite-plan-review.png", "03-art-finite-plan-verified.png",
+    "04-art-notebook-compact.png", "05-art-menu-arcology-review.png",
+    "06-art-menu-arcology-verified.png",
+)
 
 
 def write(path, record):
@@ -216,6 +222,7 @@ def prepared_completion(text, source):
     for row in native:
         admission.require(set(row) == {"phase", "present"} and type(row["present"]) is bool,
                           "Invalid native-phase observation")
+        admission.require(row["present"], "Required native admission diagnostics are absent")
         native_counts[row["phase"]] = int(row["present"])
     admission.require(isinstance(terrain, list) and all(isinstance(row, dict) for row in terrain)
         and [(row.get("phase"), row.get("serial")) for row in terrain] == list(PREPARED_TERRAIN_PHASES),
@@ -253,7 +260,11 @@ def completion(case, text, source):
         admission.require(expected is None or record.get("checks", record.get("assertions")) == expected,
                           "Incomplete original assertion population: " + case.name)
         if case.name == "test_art_workflow_extension":
-            admission.require(record.get("display") not in (None, "headless"), "Art graphical population absent")
+            admission.require(isinstance(record.get("display"), str)
+                and bool(record["display"].strip()) and record["display"] != "headless",
+                "Art graphical population absent")
+            admission.require(record.get("frames") == list(ART_WORKFLOW_FRAMES),
+                              "Incomplete original Art graphical capture population")
         return record
     if case.name == "test_workbench_failure_recovery":
         marker = "WORKBENCH_FAILURE_RECOVERY "

@@ -64,10 +64,18 @@ class PlanAndReadback(unittest.TestCase):
                 result = subject.completion(worker("test_prepared_admission_diagnostics"), prepared_text(receipt), "a" * 40)
                 self.assertEqual(result["checks"], expected)
                 self.assertEqual(result["coverage"], receipt)
-        # Preserve the fixture's original conditional native-duration assertion:
-        # every invocation still records whether the optional native field exists.
-        optional_absent = prepared_receipt((1,) * 5, False)
-        self.assertEqual(subject.prepared_completion(prepared_text(optional_absent), "a" * 40)["checks"], 168)
+        # The fixture retains its conditional diagnostics behavior, while this
+        # native qualification requires every approved-native observation.
+        absent = prepared_receipt((1,) * 5, False)
+        with self.assertRaisesRegex(ValueError, "Required native admission diagnostics"):
+            subject.prepared_completion(prepared_text(absent), "a" * 40)
+        one_absent = prepared_receipt()
+        one_absent["native_phase_checks"][0]["present"] = False
+        one_absent["phases"][1]["native_phase_checks"] = 0
+        one_absent["phases"][1]["assertions"] -= 1
+        one_absent["assertions"] -= 1
+        with self.assertRaisesRegex(ValueError, "Required native admission diagnostics"):
+            subject.prepared_completion(prepared_text(one_absent), "a" * 40)
 
     def test_prepared_missing_or_fabricated_population_cannot_pass_on_total_alone(self):
         mutations = {
@@ -107,11 +115,18 @@ class PlanAndReadback(unittest.TestCase):
 
     def test_art_capture_checks_remain_required_after_incomplete_local_probe(self):
         case = worker("test_art_workflow_extension")
-        receipt = {"checks": 285, "failures": [], "display": "X11"}
+        receipt = {"checks": 285, "failures": [], "display": "X11", "frames": list(subject.ART_WORKFLOW_FRAMES)}
         self.assertEqual(subject.completion(case, "ART_WORKFLOW_EXTENSION_RESULT " + json.dumps(receipt), "a" * 40), receipt)
         for count in (278, 284, 286):
             with self.subTest(count=count), self.assertRaisesRegex(ValueError, "Incomplete original assertion"):
                 subject.completion(case, "ART_WORKFLOW_EXTENSION_RESULT " + json.dumps({**receipt, "checks": count}), "a" * 40)
+        for frames in (None, [], receipt["frames"][:-1], receipt["frames"] + [receipt["frames"][-1]],
+                       list(reversed(receipt["frames"])), ["unrelated.png", *receipt["frames"][1:]]):
+            with self.subTest(frames=frames), self.assertRaisesRegex(ValueError, "Art graphical capture population"):
+                subject.completion(case, "ART_WORKFLOW_EXTENSION_RESULT " + json.dumps({**receipt, "frames": frames}), "a" * 40)
+        for display in (None, "", "headless"):
+            with self.subTest(display=display), self.assertRaisesRegex(ValueError, "Art graphical population absent"):
+                subject.completion(case, "ART_WORKFLOW_EXTENSION_RESULT " + json.dumps({**receipt, "display": display}), "a" * 40)
 
     def test_complete_original_palette_population_is_required(self):
         case = worker("test_palette_shader_compile_bounds")

@@ -211,8 +211,10 @@ development cohort retained two incomplete reader results despite natural
 engine exits. The local Art probe omitted `CYBERSAND_TEST_ARTIFACT_DIR`, so
 its seven original image-write assertions did not execute: 278 is incomplete
 against the required 285. The canonical runner already sets that directory;
-the strict 285-assertion displayed predicate remains unchanged. A fresh capture
-attempt is required and does not erase the incomplete probe.
+the strict 285-assertion displayed predicate remains unchanged. The reader also
+requires the exact seven ordered frame names, so an equal total with missing or
+duplicated capture evidence cannot pass. A fresh capture attempt is required
+and does not erase the incomplete probe.
 
 Prepared-admission diagnostics legitimately executes one original assertion per
 sampled physics frame in five loops bounded at 60 frames, plus eleven original
@@ -222,7 +224,10 @@ and deadlines and records their actual execution across 15 ordered phases.
 The reader now requires every phase's exact fixed population (163 altogether),
 all eleven native-field presence observations, all five bounded terrain-loop
 sample counts, and agreement of every phase sum with the legacy completion
-total. Neither a relaxed threshold nor an unverified count range is accepted.
+total. Complete portfolio qualification requires all eleven native observations
+to be present, even though the original fixture retains its conditional
+behavior; absent instrumentation cannot qualify through adjusted totals.
+Neither a relaxed threshold nor an unverified count range is accepted.
 
 Nine focused apparatus tests passed, including variable complete totals and
 missing, duplicated, reordered, reduced and fabricated coverage refusals. The
