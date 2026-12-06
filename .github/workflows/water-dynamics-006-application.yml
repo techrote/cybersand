@@ -1,7 +1,7 @@
 name: Water Dynamics 006 application and portable Windows candidate
 on:
   push:
-    branches: [renaissance/water-dynamics-006]
+    branches: [renaissance/water-dynamics-006, integration/mainline-feature-mergedown-001]
     paths:
       - '.github/workflows/water-dynamics-006-application.yml'
       - 'godot/scripts/workbench_water*.gd'

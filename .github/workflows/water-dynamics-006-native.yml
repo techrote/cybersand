@@ -1,7 +1,7 @@
 name: Water Dynamics 006 native source comparison (Draft HOLD)
 on:
   push:
-    branches: [renaissance/water-dynamics-006]
+    branches: [renaissance/water-dynamics-006, integration/mainline-feature-mergedown-001]
 permissions:
   contents: read
 concurrency:

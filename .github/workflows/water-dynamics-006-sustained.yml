@@ -1,7 +1,7 @@
 name: Water Dynamics 006 sustained and discriminating native comparisons
 on:
   push:
-    branches: [renaissance/water-dynamics-006]
+    branches: [renaissance/water-dynamics-006, integration/mainline-feature-mergedown-001]
     paths:
       - '.github/workflows/water-dynamics-006-sustained.yml'
       - 'native/bench/pf_renaissance_bench.cpp'
