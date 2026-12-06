@@ -30,6 +30,7 @@ jobs:
             python3 tools/material_convergence/test_admission_008.py -v
             python3 tools/material_convergence/test_assemble_admission_008.py -v
             python3 tools/material_convergence/test_final_registration_008.py -v
+            python3 -B tools/material_convergence/test_amd_coverage_008.py -v
             python3 tools/material_convergence/test_presentation_review_008.py -v
             python3 .github/qualification/test_megaflora_presentation_008_compare.py -v
             python3 .github/qualification/test_megaflora_delivery_008_engineering.py -v

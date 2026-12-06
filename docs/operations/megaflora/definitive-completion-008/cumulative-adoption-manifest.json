@@ -306,7 +306,7 @@
   },
   "cross_programme_coordination": {
     "foundation_pr": 966,
-    "observed_foundation_source": "72cbe312f2dbb7b979719e94571031677084a03c",
+    "observed_foundation_source": "8a1c235842dc52fdd2929f631d81820d4d37348d",
     "foundation_donor_selected_here": false,
     "shared_paths_requiring_explicit_resolution": [
       "godot/scripts/main.gd",
@@ -318,13 +318,27 @@
       "tools/material_catalogue/test_botanical_optimizations.py"
     ],
     "rule": "Preserve the complete 008 source transition chain and all material/biological semantics. Qualify any combined presentation source under the original graphical watchdogs and unchanged rectangle cap; do not relabel standalone evidence as combined-source evidence.",
-    "observed_foundation_at_utc": "2026-12-06T10:41:00Z",
+    "observed_foundation_at_utc": "2026-12-06T11:54:00Z",
     "test_only_hdr_observer": {
       "source_commit": "dacc837fe4a6d1b6a67661764c028ad91f24fd4f",
       "path": "godot/tests/hdr_framebuffer_readback.gd",
       "sha256": "4a9446afb5a48bd4f7a7a5a2a4e65693cb04ae2210c02f030446cb127f16d476",
       "product_donor": false,
       "original_full_13_sample_control_preserved": true
+    },
+    "previous_observed_foundation_source": "72cbe312f2dbb7b979719e94571031677084a03c",
+    "latest_foundation_delta": {
+      "from_commit": "72cbe312f2dbb7b979719e94571031677084a03c",
+      "to_commit": "8a1c235842dc52fdd2929f631d81820d4d37348d",
+      "product_paths_changed": [
+        "godot/scripts/main.gd",
+        "godot/tests/probe_foundation_palette_hotpath.gd"
+      ],
+      "native_and_material_trees_unchanged_from_previous_foundation_observation": true,
+      "source_review": "P5 delays the placeholder world submission until the requested Workbench world is installed, then requires the actual first requested-world draw for launcher readiness. It also isolates palette diagnostic smoke arms. These changes are not selected into Megaflora R2.",
+      "raw_main_sha256": "a516fd6333920f6f68829f0af493d4947dd42d4d8da6e0857c7e51c35f207bbf",
+      "foundation_source_independently_qualified_by_megaflora_008": false,
+      "combined_source_graphical_renewal_required": true
     }
   },
   "downstream_adoption": {

@@ -85,10 +85,21 @@ def archive_fields(receipt):
 
 def graph_summary(value):
     completion = value.get('completion', {})
+    if not completion:
+        displayed = [case['completion'] for case in value.get('cases', [])
+                     if isinstance(case.get('completion'), dict) and case['completion'].get('frames')]
+        if len(displayed) == 1:
+            completion = displayed[0]
+    performance = completion.get('performance', {})
     return {**{key: value[key] for key in ('schema', 'status', 'source_commit', 'native_sha256', 'godot_sha256') if key in value},
             **{key: completion[key] for key in ('checks', 'failures', 'workbench_frame_observations', 'play_windows') if key in completion},
             'landscapes': len(completion.get('landscapes', [])),
-            'frames': len(completion.get('frames', [])) + len(completion.get('comparison_frames', []))}
+            'frames': len(completion.get('frames', [])) + len(completion.get('comparison_frames', [])),
+            'performance': {key: performance[key] for key in ('natural_shutdown', 'cut_tick', 'response_steps',
+                'cut_cells', 'regrown_cut_cells', 'local_wake_observed', 'live_edit_tick') if key in performance},
+            'observed_phase_rows': {phase: sum(row.get('phase') == phase for row in completion.get('samples', []))
+                for phase in ('mature-before-cut', 'damage-response', 'mature-after-cut')}
+            if performance else {}}
 
 
 def independent(directory, publication_path, candidate, identity, engine, candidate_digest, bundle_digest, full_payload):

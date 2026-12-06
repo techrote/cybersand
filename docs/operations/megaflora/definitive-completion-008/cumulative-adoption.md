@@ -119,7 +119,11 @@ dispatch experiment. Preserve both the original and prospective requirement rows
 their actual source identities, and the entire exact-source transition chain.
 
 Foundation performance #966 was inspected at
-`72cbe312f2dbb7b979719e94571031677084a03c` on 6 December 2026. Its cache, shader and presentation work
+`8a1c235842dc52fdd2929f631d81820d4d37348d` on 6 December 2026. The latest P5
+change delays placeholder submission until the requested world is installed and
+requires its actual first draw for launcher readiness. Its native and material
+trees are unchanged from the prior foundation observation at `72cbe312`. This
+startup change and the foundation cache, shader and presentation work
 is not selected into this frozen product. A separately pinned test-only lossless HDR
 readback helper from `dacc837fe4a6d1b6a67661764c028ad91f24fd4f` supplies observation
 transport while retaining the original full thirteen-sample composite control. The receiving cumulative programme must
