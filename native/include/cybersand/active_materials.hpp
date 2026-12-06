@@ -345,18 +345,15 @@ namespace cybersand {
     grower(36, Material::HangingIvy, {1, 4, 1, 0}, 2, 3);
     // Cactus: a short upright stem with occasional arms.
     grower(37, Material::Cactus, {1, 0, 1, 8}, 2, 4);
-    // Dune grass: short tufts that grow only on Sand.
-    {
-        auto& grass = grower(38, Material::DuneGrass, {2, 0, 2, 3}, 2, 2);
-        grass.grow_hug = true;
-        grass.hug_set.add(Material::Sand);
-        grass.crowd_max = 1;
-    }
-    // Mushroom: a stalk whose last 7 cells spread sideways into a cap.
+    // Dune grass: upright branching tufts (owner: hugging Sand stopped it
+    // after one cell, since blades leave the Sand at once).
+    grower(38, Material::DuneGrass, {1, 0, 1, 6}, 1, 2).crowd_max = 1;
+    // Mushroom: a stalk whose last 12 cells spread out and droop into a
+    // downward fan / dome cap (owner feedback: the flat cap read wrong).
     {
         auto& shroom = grower(39, Material::Mushroom, {0, 0, 0, 1}, 1, 1);
-        shroom.late_below = 7;
-        shroom.late_weights = {4, 0, 4, 0};
+        shroom.late_below = 12;
+        shroom.late_weights = {3, 2, 3, 0};
         shroom.crowd_max = 2;
     }
 

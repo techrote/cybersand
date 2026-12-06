@@ -628,9 +628,9 @@ inline constexpr std::array<MaterialDefinition, 172> kMaterialDefinitions{{
     {"cactus", MaterialState::Solid, 5'000, {90, 150, 80, 255}, false, true, true,
      RuleKernel::None, 0, 18, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
     {"dune-grass", MaterialState::Solid, 5'000, {170, 190, 90, 255}, false, true, true,
-     RuleKernel::None, 0, 6, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+     RuleKernel::None, 0, 10, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
     {"mushroom", MaterialState::Solid, 5'000, {200, 120, 100, 255}, false, true, true,
-     RuleKernel::None, 0, 20, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+     RuleKernel::None, 0, 26, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
 }};
 
 [[nodiscard]] constexpr const MaterialDefinition& material_definition(Material material) noexcept {

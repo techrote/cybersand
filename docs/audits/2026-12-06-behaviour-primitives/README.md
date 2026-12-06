@@ -204,8 +204,8 @@ Design note: the first crowding rule counted the tip's own stem, so after one si
 |---|---|---|
 | Hanging ivy | 1,4,1,0; branch 1/8; seeded on a ceiling | 83 cells, draping down |
 | Cactus | 1,0,1,8; branch 1/16; length 18 | 19 cells |
-| Dune grass | 2,0,2,3; hugs Sand only; length 6 | 7-cell tuft on Sand |
-| Mushroom | straight up, then the last 7 cells spread sideways (cap); length 20 | 21 cells |
+| Dune grass | 1,0,1,6; branch 1/4; length 10 | 11-cell tuft. Owner feedback: the first version hugged Sand only, so blades stopped after 1-2 cells once they left the Sand. |
+| Mushroom | straight up, then the last 12 cells spread and droop (3,2,3,0; branch 1/2); length 26 | 80 cells, with 55 cap cells drooping below the cap top. Owner feedback: the flat cap should be a dome or downward fan. |
 
 The profile table is now full: 40 of 40.
 

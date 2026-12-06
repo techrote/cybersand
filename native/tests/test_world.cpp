@@ -4124,7 +4124,15 @@ void test_active_materials() {
             const auto shroom = extent(world, Material::Mushroom, top, bottom);
             const auto grass = extent(world, Material::DuneGrass, top, bottom);
             std::printf("ivy=%d cactus=%d shroom=%d grass=%d ", int(ivy), int(cactus), int(shroom), int(grass));
-            require(cactus >= 8 && shroom >= 10 && grass >= 3, "third plant set did not grow");
+            require(cactus >= 8 && shroom >= 16 && grass >= 6, "third plant set did not grow");
+            // Mushroom cap droops: some cap cells sit below the cap's top row.
+            (void)extent(world, Material::Mushroom, top, bottom);
+            std::size_t below_top = 0;
+            for (std::int64_t y = top + 2; y < 99; ++y)
+                for (std::int64_t x = 70; x < 91; ++x)
+                    if (x != 80 && world.stored_material(x, y) == Material::Mushroom) ++below_top;
+            std::printf("cap-droop=%d ", int(below_top));
+            require(below_top >= 2, "mushroom cap did not droop");
         }
     }
 }
