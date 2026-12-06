@@ -108,8 +108,9 @@ def environment(source, profile, *, source_identity=None, base_environment=None)
     result.update(PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1", GODOT_SILENCE_ROOT_WARNING="1",
                   CYBERSAND_SOURCE_REVISION=(source_identity or identity(source))["source_commit"],
                   CYBERSAND_PLAYABILITY_OWNER_RECORDING="0", XDG_DATA_HOME=str(profile / "data"),
+                  XDG_CONFIG_HOME=str(profile / "config"), XDG_CACHE_HOME=str(profile / "cache"),
                   APPDATA=str(profile / "roaming"), LOCALAPPDATA=str(profile / "local"))
-    for name in ("data", "roaming", "local"):
+    for name in ("data", "config", "cache", "roaming", "local"):
         (profile / name).mkdir(parents=True, exist_ok=True)
     return result
 

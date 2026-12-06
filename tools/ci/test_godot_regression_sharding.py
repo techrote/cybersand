@@ -132,6 +132,99 @@ class ArtDurabilityDiagnosticTests(unittest.TestCase):
                 self.assertEqual((output / record["log"]).read_text(), original)
 
 
+class EngineProfileIsolationTests(unittest.TestCase):
+    def test_import_and_ordinary_children_never_use_inherited_owner_profiles(self):
+        with tempfile.TemporaryDirectory() as directory, redirect_stdout(io.StringIO()):
+            root = Path(directory)
+            inherited = {key: str(root / "owner" / name) for key, name in subject.PROFILE_DIRECTORIES.items()}
+            for value in inherited.values():
+                Path(value).mkdir(parents=True)
+            program = ("import os,json;from pathlib import Path;"
+                f"p={{key:os.environ[key] for key in {tuple(subject.PROFILE_DIRECTORIES)!r}}};"
+                "assert all(not (Path(v)/'written').exists() for v in p.values());"
+                "[(Path(v)/'written').write_text('isolated') for v in p.values()];"
+                "print(json.dumps(p))")
+            records = []
+            with mock.patch.dict(os.environ, inherited), mock.patch.object(subject, "case_command",
+                    return_value=[sys.executable, "-c", program]):
+                for name in ("import", "ordinary-profile-control"):
+                    record, failed = subject.run_case("unused", subject.Case(name, (), 10, 1), root, "case")
+                    self.assertFalse(failed)
+                    self.assertTrue(record["natural_completion"])
+                    self.assertEqual(json.loads((root / record["log"]).read_text()), record["application_profile"])
+                    records.append(record)
+            for record in records:
+                for key, value in record["application_profile"].items():
+                    self.assertNotEqual(value, inherited[key])
+                    self.assertFalse(Path(value).exists(), "temporary cache and profile must retire after child exit")
+                    self.assertFalse((Path(inherited[key]) / "written").exists())
+            self.assertTrue(all(records[0]["application_profile"][key] != records[1]["application_profile"][key]
+                                for key in inherited))
+
+    def test_explicit_component_profiles_share_data_config_and_cache_only_as_requested(self):
+        with tempfile.TemporaryDirectory() as directory, redirect_stdout(io.StringIO()):
+            root = Path(directory)
+            shared = {key: str(root / "shared" / name) for key, name in subject.PROFILE_DIRECTORIES.items()}
+            environment = {**os.environ, **shared}
+            program = ("import os,json;from pathlib import Path;"
+                "p=Path(os.environ['XDG_DATA_HOME'])/'continuation';"
+                "n=int(p.read_text())+1 if p.exists() else 1;p.write_text(str(n));print(n)")
+            with mock.patch.object(subject, "case_command", return_value=[sys.executable, "-c", program]):
+                for index in (1, 2):
+                    record, failed = subject.run_case("unused", subject.Case('shared-'+str(index), (), 10, 1),
+                                                      root, "case", env=environment)
+                    self.assertFalse(failed)
+                    self.assertEqual(record["application_profile"], shared)
+                    self.assertEqual((root / record["log"]).read_text().strip(), str(index))
+            self.assertTrue(all(Path(value).is_dir() for value in shared.values()))
+
+
+class SessionSelectionGraphicsTests(unittest.TestCase):
+    def receipt(self, **overrides):
+        result = {"assertions": 95, "failures": 0, "accepted_sessions": 5,
+                  "policy_retaining_resets": 5, "native_refusals": 1,
+                  "graphical_layout_assertions": 5, "window_layout_checked": True,
+                  "actual_window_size": [1920, 1080], "actual_viewport_size": [1920.0, 1080.0]}
+        result.update(overrides)
+        return "PLAY_UI005_RESULT " + json.dumps(result) + "\n"
+
+    def test_complete_graphical_footer_required_by_both_original_readers(self):
+        name = "test_play_ui005_session_selection"
+        good = self.receipt()
+        self.assertFalse(subject.case_diagnostic_error(name, good, 0))
+        for changed in ({"assertions": 90}, {"graphical_layout_assertions": 0},
+                        {"window_layout_checked": False}, {"accepted_sessions": 4},
+                        {"policy_retaining_resets": 4}, {"native_refusals": 0},
+                        {"failures": 1}, {"failures": False}, {"assertions": 95.0},
+                        {"actual_window_size": [1, 1]}, {"actual_viewport_size": [1920, 0]},
+                        {"actual_viewport_size": [True, 1080]},
+                        {"actual_viewport_size": [float("nan"), 1080]}):
+            with self.subTest(changed=changed):
+                self.assertTrue(subject.case_diagnostic_error(name, self.receipt(**changed), 0))
+        for invalid in ("", good + good, "PLAY_UI005_RESULT not-json\n",
+                        "ERROR: actual shutdown failure\n" + good,
+                        good.replace('"failures": 0', '"failures": 1, "failures": 0')):
+            self.assertTrue(subject.case_diagnostic_error(name, invalid, 0))
+        for exit_code in (None, 1, -11, 3221225477):
+            self.assertTrue(subject.case_diagnostic_error(name, good, exit_code))
+
+    def test_original_session_case_keeps_full_deadline_and_gets_real_display(self):
+        case = next(case for case in subject.discover_cases()
+                    if case.name == "test_play_ui005_session_selection")
+        self.assertTrue(case.requires_display)
+        self.assertTrue(context.windows_applicable(case))
+        self.assertEqual(case.timeout, 3940)
+        self.assertEqual(case.flags, ("--script", "res://tests/test_play_ui005_session_selection.gd"))
+        for platform in ("linux", "win32"):
+            command = subject.case_command("godot", case, platform)
+            self.assertNotIn("--headless", command)
+            self.assertEqual(command[command.index("--rendering-method") + 1], "gl_compatibility")
+            if platform == "win32":
+                self.assertEqual(command[command.index("--rendering-driver") + 1], "opengl3_angle")
+            else:
+                self.assertEqual(command[command.index("--display-driver") + 1], "x11")
+
+
 class SourceBuiltRuntimeQualificationTests(unittest.TestCase):
     """Artifact tamper controls; these small ELF headers are not engine evidence."""
 
@@ -1500,7 +1593,7 @@ class ArchitectureContextTests(unittest.TestCase):
             for overrides in contexts.values():
                 for value in overrides.values():
                     self.assertTrue(Path(value).is_relative_to(output.resolve()))
-                for name in ("APPDATA", "LOCALAPPDATA", "XDG_DATA_HOME"):
+                for name in subject.PROFILE_DIRECTORIES:
                     self.assertTrue(Path(overrides[name]).is_dir())
             self.assertFalse(any(path.is_file() for path in output.rglob("*")))
             manifest = Path(contexts["test_architecture_gameplay"]["ARCHITECTURE_GAMEPLAY_MANIFEST"])
@@ -1518,7 +1611,7 @@ class ArchitectureContextTests(unittest.TestCase):
             provider = contexts["test_batch_lab_provider"]
             workbench = contexts["test_batch_lab_workbench"]
             ui = contexts["test_batch_lab_ui"]
-            for variable in ("APPDATA", "LOCALAPPDATA", "XDG_DATA_HOME"):
+            for variable in subject.PROFILE_DIRECTORIES:
                 self.assertEqual(provider[variable], workbench[variable])
                 self.assertNotEqual(provider[variable], ui[variable])
             self.assertNotEqual(provider["BATCH_LAB_EVIDENCE_DIR"], workbench["BATCH_LAB_EVIDENCE_DIR"])

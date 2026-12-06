@@ -781,6 +781,7 @@ Sources: [main.gd](../../godot/scripts/main.gd),
 | `VIEW_SIZE_PRESETS` | 320×180; 480×270; 640×360; 960×540; default first |
 | `SIMULATION_MARGIN_PRESETS` | Per side: 0×0; 32×36; 128×128; 256×256; default second |
 | Output/window viewport | 1920×1080, logical view aspect-fitted |
+| Launch window placement | [`CyberWindowPlacement`](../../godot/scripts/window_placement.gd), first feature-launcher entry only: preserve a contained window, otherwise centre/clamp its decorated bounds on a usable monitor. Invalid monitor/decoration bounds refuse. Web, headless, script, editor-embedded, non-windowed and explicit evaluation geometry remain unchanged; `--preserve-window-geometry` (user argument) or `CYBERSAND_PRESERVE_WINDOW_GEOMETRY=1` explicitly retains equal-size evaluations too. The receipt reports observed client/viewport dimensions; pure geometry/hosted execution do not establish physical mixed-DPI or multi-monitor acceptance. |
 | `SIMULATION_HZ` / `FIXED_TIMESTEP` | 60 / 1÷60 s |
 | `TICK_INTERVAL_USEC` / `MAX_BACKLOG_TICKS` | 16667 / 3 |
 | Render publication choices/default | 30/45/60 Hz; default 45 |
