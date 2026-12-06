@@ -40,6 +40,11 @@ steady images. All original 33 draw/sync samples and eight naturally returned
 draws per arm remain present. The process completes naturally with exit zero in
 13.667 seconds under the unchanged 1,200-second full-probe watchdog.
 
+The separate original smoke also passes its four cases / eight ordered arms,
+with one draw/sync sample and three natural draws per arm, exact first/steady
+hashes and natural exit zero in 6.940 seconds under its original 180-second
+watchdog. This is recorded separately from the complete 44-row process.
+
 Independent reduction confirms exact hashes, population/order, source identities,
 first/steady equality, natural draw progression and successful lossless HDR
 readback. Draw/sync timings are not GPU-only durations or owner FPS. This proof
