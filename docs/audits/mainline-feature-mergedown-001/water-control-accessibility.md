@@ -259,7 +259,18 @@ revisions; `workbench_water_lab.gd` now additionally presents this notice.
 The Water graphical witness now checks that the complete notice and Apply
 remain visible on every tab and at a 1024×768 desktop, then restores 1920×1080
 for the original four captures. Qualification of this correction is recorded
-separately after execution. Specialist A owns the supported PF-policy
+in [the exact-source development receipt](water-persistence-notice-qualification.json):
+at `f0eb2e384201e0cc08dc3fa4a4761f6649ced821`, the native-burst B/C/E witness
+passed 242 checks and the retained fifteen-start graphical regression passed
+716 checks with 17 captures. Both exited naturally with code 0. Import and
+both graphical processes took 140.715 seconds in total; these are hosted
+execution costs, not matched performance. The compact notice and Apply fit a
+1024×768 desktop, while the original four B/C/E captures remain 1920×1080.
+The pinned Godot 4.7 runtime and all 153 cumulative native source inputs were
+authenticated before and after execution; the native compiler remains the
+local development GCC 14.2, so final compiler/platform gates are still pending.
+
+Specialist A owns the supported PF-policy
 apply/save/fresh-reopen extension to F; it must compare actual native envelope,
 policy hash and radius without claiming that session construction tuning was
 serialized.
