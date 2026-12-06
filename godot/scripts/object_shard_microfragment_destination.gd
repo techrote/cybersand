@@ -195,20 +195,9 @@ func reserve_physics(specification: Dictionary) -> Dictionary:
 	var rid: RID = PhysicsServer2D.body_create()
 	if not rid.is_valid():
 		return _refuse("body_allocation")
-	# Match the full coherent-body reservation lifecycle: the selected backend
-	# sees a collision-disabled frozen/static body in the target space before
-	# mass properties are installed.  Previously compact RIDs stayed outside the
-	# space until activation, which changed solver/island insertion order at the
-	# first real contact despite identical geometry and scalar properties.
 	PhysicsServer2D.body_set_mode(rid,PhysicsServer2D.BODY_MODE_STATIC)
 	PhysicsServer2D.body_set_collision_layer(rid,0)
 	PhysicsServer2D.body_set_collision_mask(rid,0)
-	PhysicsServer2D.body_set_state(rid,PhysicsServer2D.BODY_STATE_TRANSFORM,Transform2D(float(specification.rotation),specification.position))
-	PhysicsServer2D.body_set_param(rid,PhysicsServer2D.BODY_PARAM_FRICTION,0.78)
-	PhysicsServer2D.body_set_param(rid,PhysicsServer2D.BODY_PARAM_BOUNCE,0.0)
-	PhysicsServer2D.body_set_param(rid,PhysicsServer2D.BODY_PARAM_GRAVITY_SCALE,owner._material_gravity / maxf(1.0,float(ProjectSettings.get_setting("physics/2d/default_gravity",980.0))))
-	PhysicsServer2D.body_set_continuous_collision_detection_mode(rid,PhysicsServer2D.CCD_MODE_CAST_SHAPE)
-	PhysicsServer2D.body_set_max_contacts_reported(rid,32)
 	var keys: Array[Vector2i] = []
 	for index: int in range(0,rectangles.size(),4):
 		var key := Vector2i(rectangles[index + 2],rectangles[index + 3])
@@ -223,18 +212,21 @@ func reserve_physics(specification: Dictionary) -> Dictionary:
 		_shapes[key].references += 1
 		keys.append(key)
 		PhysicsServer2D.body_add_shape(rid,_shapes[key].rid,Transform2D(0.0,Vector2(rectangles[index],rectangles[index + 1]) + Vector2(key) * 0.5))
-	PhysicsServer2D.body_set_space(rid,_space)
 	PhysicsServer2D.body_set_param(rid,PhysicsServer2D.BODY_PARAM_MASS,mass)
 	PhysicsServer2D.body_set_param(rid,PhysicsServer2D.BODY_PARAM_INERTIA,inertia)
 	PhysicsServer2D.body_set_param(rid,PhysicsServer2D.BODY_PARAM_CENTER_OF_MASS,com)
+	PhysicsServer2D.body_set_param(rid,PhysicsServer2D.BODY_PARAM_FRICTION,0.78)
+	PhysicsServer2D.body_set_param(rid,PhysicsServer2D.BODY_PARAM_BOUNCE,0.0)
+	PhysicsServer2D.body_set_param(rid,PhysicsServer2D.BODY_PARAM_GRAVITY_SCALE,owner._material_gravity / maxf(1.0,float(ProjectSettings.get_setting("physics/2d/default_gravity",980.0))))
+	PhysicsServer2D.body_set_continuous_collision_detection_mode(rid,PhysicsServer2D.CCD_MODE_CAST_SHAPE)
+	PhysicsServer2D.body_set_max_contacts_reported(rid,32)
+	PhysicsServer2D.body_set_state(rid,PhysicsServer2D.BODY_STATE_TRANSFORM,Transform2D(float(specification.rotation),specification.position))
 	var slot: Dictionary = specification.duplicate(true)
 	slot["rid"] = rid
 	slot["rectangles"] = rectangles
 	slot["shape_keys"] = keys
 	slot["installed"] = false
-	if (not _geometry_matches(slot) or PhysicsServer2D.body_get_space(rid) != _space
-			or PhysicsServer2D.body_get_mode(rid) != PhysicsServer2D.BODY_MODE_STATIC
-			or PhysicsServer2D.body_get_collision_layer(rid) != 0 or PhysicsServer2D.body_get_collision_mask(rid) != 0):
+	if not _geometry_matches(slot) or PhysicsServer2D.body_get_space(rid).is_valid():
 		PhysicsServer2D.free_rid(rid)
 		_release_shapes(keys)
 		return _refuse("reservation_readback")
@@ -276,6 +268,7 @@ func install_physics(transaction: int, reservation_generation: int) -> Dictionar
 		return _quarantine("reserved_geometry_changed")
 	var rid: RID = slot.rid
 	PhysicsServer2D.body_set_mode(rid,PhysicsServer2D.BODY_MODE_RIGID)
+	PhysicsServer2D.body_set_space(rid,_space)
 	PhysicsServer2D.body_set_collision_layer(rid,1)
 	PhysicsServer2D.body_set_collision_mask(rid,1)
 	PhysicsServer2D.body_set_state(rid,PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY,slot.velocity)
