@@ -80,6 +80,22 @@ class PortableControls(unittest.TestCase):
                 archive.writestr(name, data)
         return target
 
+    def test_measured_process_helpers_are_in_committed_payload(self):
+        run_interactions.support_modules(ROOT)
+        selected = set(subprocess.check_output(
+            ["git", "-C", str(ROOT), "ls-files", "-z", "--", *package.ARCHIVE_SCOPES],
+            timeout=60).decode().split("\0"))
+        measured = set()
+        for module in tuple(sys.modules.values()):
+            filename = getattr(module, "__file__", None)
+            if filename:
+                path = Path(filename).resolve()
+                if path.is_relative_to(ROOT) and path.suffix == ".py":
+                    measured.add(path.relative_to(ROOT).as_posix())
+        self.assertIn("tools/water_dynamics/application_contract.py", measured)
+        self.assertEqual(sorted(measured - selected), [],
+                         "The independent portable verifier requires these exact helper bytes")
+
     def test_pristine_archive_round_trip_and_unknown_file(self):
         archive = self.archive([("godot/project.godot", b"application"), ("candidate-manifest.json", b"{}")])
         ledger = package.inspect_zip(archive, package.sha(archive))

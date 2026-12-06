@@ -42,7 +42,7 @@ HEX40 = re.compile(r"[0-9a-f]{40}")
 HEX64 = re.compile(r"[0-9a-f]{64}")
 ARCHIVE_SCOPES = (
     "godot", "native/include", "native/src", "examples/worldgen", "materials",
-    "tools/mainline_feature", "tools/ci", "tools/pubpres_playability",
+    "tools/mainline_feature", "tools/ci", "tools/water_dynamics", "tools/pubpres_playability",
     "tools/pubpres_playability_build", "tools/pubpres_final_observers", "tools/wb_ergonomics",
     "tools/package_mainline_feature.py", "tools/package_native_creative_authoring.py",
     "tools/package_explore001_candidate.py", "tools/material_catalogue", "third_party/native-toolchain.lock.json",

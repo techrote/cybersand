@@ -57,6 +57,8 @@ jobs:
           python -m unittest discover -s tools/portfolio -p 'test_*.py' -v
           python -m unittest discover -s tools/mainline_feature -p 'test_*.py' -v
           python tools/ci/test_mainline_feature_context.py
+          python tools/ci/test_creative_gallery_context.py
+          python tools/ci/test_water_dynamics_context.py
           python tools/ci/test_strata_worldgen_candidate.py
           python tools/ci/test_godot_regression_sharding.py
           python tools/ci/test_windows_godot_regressions.py

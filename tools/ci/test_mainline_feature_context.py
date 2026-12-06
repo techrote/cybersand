@@ -17,8 +17,14 @@ class RegistrationTests(unittest.TestCase):
     def test_full_protocol_and_all_other_discovered_fixtures_remain(self):
         self.assertEqual(len(self.cases), 11)
         self.assertEqual(set(subject.ROUTES.values()), set(subject.contracts(runner.ROOT).PLAN) | {("selection", "native-burst", "interaction")})
-        expected = {path.stem for path in (runner.ROOT / "godot/tests").glob("test_*.gd")} - set(subject.SCRIPTS.values())
-        actual = {case.name for case in runner.discover_cases()} - subject.GRAPHICAL_CASES - {"scene", "profile_native_world", "profile_scheduler"}
+        expected = {path.stem for path in (runner.ROOT / "godot/tests").glob("test_*.gd")}
+        for originals, expanded in (
+                (set(subject.SCRIPTS.values()), subject.GRAPHICAL_CASES),
+                ({runner.water_dynamics_context.SCRIPT}, runner.water_dynamics_context.GRAPHICAL_CASES),
+                ({runner.creative_gallery_context.SCRIPT}, runner.creative_gallery_context.GRAPHICAL_CASES)):
+            expected.difference_update(originals)
+            expected.update(expanded)
+        actual = {case.name for case in runner.discover_cases()} - {"scene", "profile_native_world", "profile_scheduler"}
         self.assertEqual(expected, actual)
 
     def test_real_display_windows_angle_primary_entry_and_full_deadlines(self):

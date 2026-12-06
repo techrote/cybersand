@@ -158,7 +158,11 @@ extension README. Actual compiler GCC14.2 is drift from production GCC13.3;
 these results do not qualify the pinned release toolchain. Godot is exact
 `4.7.stable.official.5b4e0cb0f`; Linux graphics use llvmpipe, not the owner's GPU.
 
-The independent portable tools and downloader have 54 executed custody controls.
+The independent portable tools and downloader have 55 executed custody controls.
+The added import-closure control failed against the earlier package scope because
+the shared Water receipt reader was missing. Including the committed
+`tools/water_dynamics` scope restores complete measured helper custody; this is
+a packaging correction, not Windows execution evidence.
 The additional actual Windows CMD forwarding control requires short and spaced
 paths plus a failing reproduction of the malformed original invocation; Linux
 execution is unsupported and is not counted as Windows qualification. The
@@ -191,6 +195,14 @@ the same complete ten-process protocol plus the supplemental 69-check native
 selection regression in the existing Linux/Windows discovered suite. It
 preserves every other fixture, pairs fresh-process persistence correctly
 and binds each child to the suite's authenticated source/runtime identities.
+The [Water graphical routing review](water-broad-graphical-routing.md) retains
+all eleven scenes, all eleven profiles per scene and the original 2,400-second
+process limits. The [creative-gallery routing review](creative-gallery-discovery.md)
+retains all eighteen specimens and the ordered fresh-process reopen, with the
+original 780-second Linux and 600-second Windows watchdogs. The cumulative broad
+inventories contain 708 Linux and 676 Windows-applicable cases. Actual Linux
+execution of the gallery adapter passed 238 authoring and 46 reopening checks;
+it is separately source-bound development evidence, not a broad-suite PASS.
 The [retained runtime hash correction](retained-runtime-hash-correction.md) fixes
 four stale donor-workflow expectations to match the explicitly selected foundation;
 it changes no runtime pointer, population or dependency selection. The
