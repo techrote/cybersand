@@ -99,6 +99,7 @@ struct Adoption {
     cybersand::World::StoredMutationWitness witness{};
 };
 class Lane {
+    friend struct PeerPreparationScience;
     cybersand::World& w_;
     const std::uint64_t world_,session_,generation_;
     const int width_,height_;
@@ -284,7 +285,7 @@ class Lane {
         return !inside(cell)||(!masked(cell)&&!claims_.contains(key(cell))&&
             w_.stored_material(cell.x,cell.y)!=cybersand::Material::Empty);
     }
-    bool prepare_initial_peer_contacts() {
+    bool prepare_initial_peer_contacts(bool apply_initial_impulses=true) {
         for(unsigned axis=0;axis<2;++axis)for(std::size_t first=0;first<live_.size();++first){
             const Pos direction=axis?Pos{0,1}:Pos{1,0};
             const auto source=floor_cell(live_[first].q);
@@ -302,8 +303,8 @@ class Lane {
             if(peer_chain_.size()==1&&!initial&&!terminal)continue;
             peer_outgoing_.resize(peer_chain_.size());peer_blocks_.resize(peer_chain_.size());
             stats_.peer_projection_cells+=peer_chain_.size();
-            if(!project_peer_velocities(peer_incoming_,peer_outgoing_,peer_blocks_,terminal,initial))return false;
-            for(std::size_t k=0;k<peer_chain_.size();++k){
+            if(apply_initial_impulses&&!project_peer_velocities(peer_incoming_,peer_outgoing_,peer_blocks_,terminal,initial))return false;
+            for(std::size_t k=0;apply_initial_impulses&&k<peer_chain_.size();++k){
                 if(peer_outgoing_[k]==peer_incoming_[k])continue;
                 const auto index=peer_chain_[k];auto& step=prepared_pieces_[index];auto& p=step.proposal;
                 const auto difference=peer_outgoing_[k]-peer_incoming_[k];
@@ -324,6 +325,34 @@ class Lane {
                     else step.target.x+=static_cast<int>(difference);
                 }
                 ++step.contacts;step.peer_contacts+=peer_chain_.size()>1;
+            }
+            bool same_transverse_endpoint=true;
+            const auto first_endpoint=floor_cell(prepared_pieces_[peer_chain_.front()].target);
+            for(const auto index:peer_chain_){
+                const auto endpoint=floor_cell(prepared_pieces_[index].target);
+                same_transverse_endpoint&=axis?endpoint.x==first_endpoint.x:endpoint.y==first_endpoint.y;
+            }
+            if(peer_chain_.size()>1&&same_transverse_endpoint){
+                // Preserve source contact order in prospective endpoints.
+                // Only uncommitted lattice placement changes; velocity and
+                // residual phases do not. Internal corrections conserve sum q.
+                peer_incoming_.clear();
+                const int first_coordinate=axis?source.y:source.x;
+                for(std::size_t k=0;k<peer_chain_.size();++k){
+                    const auto end=floor_cell(prepared_pieces_[peer_chain_[k]].target);
+                    peer_incoming_.push_back((axis?end.y:end.x)-first_coordinate-static_cast<std::int64_t>(k));
+                }
+                if(!project_peer_velocities(peer_incoming_,peer_outgoing_,peer_blocks_,terminal,initial))return false;
+                for(std::size_t k=0;k<peer_chain_.size();++k){
+                    const auto difference=peer_outgoing_[k]-peer_incoming_[k];
+                    if(!difference)continue;
+                    auto& step=prepared_pieces_[peer_chain_[k]];
+                    const int correction=static_cast<int>(difference)*Q;
+                    if(axis)step.target.y+=correction;else step.target.x+=correction;
+                    ++step.contacts;++stats_.peer_position_corrections;
+                    stats_.peer_maximum_position_correction_q=std::max(stats_.peer_maximum_position_correction_q,
+                        static_cast<std::uint64_t>(std::abs(correction)));
+                }
             }
         }
         for(std::size_t i=0;i<live_.size();++i){auto& p=prepared_pieces_[i].proposal;
@@ -374,6 +403,7 @@ class Lane {
             prepared_pieces_[index].waiting_on=SIZE_MAX;
         }
     }
+    #include "peer_sweep_chain.inc"
     bool project_swept_pair(std::size_t first,std::size_t second,const MaskSweepContact& contact,
             Pos relative_from,Pos relative_to) {
         auto& a=prepared_pieces_[first];auto& b=prepared_pieces_[second];
@@ -383,7 +413,7 @@ class Lane {
             const auto va=selected?15*a.proposal.v.y+a.proposal.residual.velocity:a.proposal.v.x;
             const auto vb=selected?15*b.proposal.v.y+b.proposal.residual.velocity:b.proposal.v.x;
             return static_cast<std::int64_t>(direction)*(va-vb);};
-        if(contact.incompatible_tie&&closing(axis)<=0)axis=1-axis;
+        if(contact.incompatible_tie&&closing(axis)<=0&&closing(1-axis)>0)axis=1-axis;
         const int direction=(axis?relative_to.y-relative_from.y:relative_to.x-relative_from.x)>0?1:-1;
         if(closing(axis)<=0){
             // A prior impulse may already separate velocities while discrete
@@ -404,6 +434,7 @@ class Lane {
             stats_.peer_maximum_position_correction_q=std::max(stats_.peer_maximum_position_correction_q,static_cast<std::uint64_t>(correction));
             return true;
         }
+        if(project_swept_chain(first,second,axis,contact))return true;
         const auto value=[&](const PreparedPiece& p){return static_cast<std::int64_t>(direction)*
             (axis?15*p.proposal.v.y+p.proposal.residual.velocity:p.proposal.v.x);};
         const std::array<std::int64_t,2> input{value(a),value(b)};
@@ -457,7 +488,10 @@ class Lane {
                 const auto j=found->second.index;
                 const auto b=floor_cell(live_[j].q),bend=floor_cell(prepared_pieces_[j].target);
                 const Pos from{(a.x-b.x)*Q+Q/2,(a.y-b.y)*Q+Q/2};
-                const Pos to{(end.x-bend.x)*Q+Q/2,(end.y-bend.y)*Q+Q/2};
+                // Earlier pairs in this pass may have changed this carrier's endpoint.
+                // Revalidate the current sweep before applying another impulse.
+                const auto current_end=floor_cell(prepared_pieces_[i].target);
+                const Pos to{(current_end.x-bend.x)*Q+Q/2,(current_end.y-bend.y)*Q+Q/2};
                 const auto contact=unit_square_contact(from,to,{0,0});
                 if(!contact.intersects)continue;
                 if(pass==16){unresolved=true;continue;}
@@ -466,7 +500,9 @@ class Lane {
             }
         }
         if(!changed){if(unresolved)++stats_.peer_sweep_holds;return !unresolved;}
-        if(!prepare_initial_peer_contacts())return false;
+        // Later swept impulses carry their own remaining-time fraction. Do
+        // not reapply their velocity redistribution over a whole interval.
+        if(!prepare_initial_peer_contacts(false))return false;
         prepare_grounded_vertical_columns();
         }
         ++stats_.peer_sweep_holds;return false;

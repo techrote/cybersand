@@ -1,6 +1,8 @@
 #include "world_lane.hpp"
 #include "cybersand/object_shard_coordinator.hpp"
 #include <iostream>
+#include <fstream>
+#include <string>
 #include <stdexcept>
 #include <vector>
 using namespace m5_debris;using namespace m5_debris::world_v2;
@@ -63,8 +65,9 @@ void crossing_custody(){
     check(view.motion[0].v.x==256&&view.motion[1].v.x==256,"frictionless canonical unit-square corner impulse");
     ++cases;
 }
+#include "frontier005_science.inc"
 }
-int main(){try{sweep_prefix_science();integer_projection();crossing_custody();for(unsigned workers:{1U,4U})for(unsigned segments:{1U,4U,16U}){
+int main(){try{frontier005_science();sweep_prefix_science();integer_projection();crossing_custody();for(unsigned workers:{1U,4U})for(unsigned segments:{1U,4U,16U}){
     for(int vx:{-512,0,512})for(int vy:{-256,0,256})for(bool reverse:{false,true})uniform_cluster(vx,vy,segments,workers,reverse);
     pair({80,80},{512,0},{81,80},{-512,0},segments,workers);pair({80,80},{768,0},{81,80},{256,0},segments,workers);pair({80,80},{0,-512},{80,79},{0,0},segments,workers);
     }std::cout<<"{\"case\":\"definitive004-native-peer-v2\",\"status\":\"PASS\",\"cases\":"<<cases<<",\"checks\":"<<checks<<"}\n";}
