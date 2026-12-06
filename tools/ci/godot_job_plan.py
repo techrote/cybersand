@@ -18,6 +18,7 @@ def case_allowance(case: runner.Case) -> float:
 
 
 def plan(cases: list[runner.Case], *, platform: str) -> dict:
+    cases = runner.platform_cases(cases, platform)
     values = policy.identity()["watchdogs"]
     job_seconds = values["godot_job_minutes"] * 60
     execution_seconds = scheduling.execution_seconds()

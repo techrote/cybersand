@@ -42,6 +42,7 @@ INPUT_SCOPES = (
     "tools/wb_ergonomics/common.py",
     "tools/ci/windows_process_reader.py",
     "tools/ci/mainline_feature_context.py", "tools/mainline_feature", "tools/ci/strata_generated_imports.py",
+    "tools/ci/water_dynamics_context.py", "tools/water_dynamics", "tools/ci/creative_gallery_context.py",
     "tools/ci/native_candidate_identity.py", "tools/ci/materialize_lfs.py", "tools/ci/lfs_runtime_artifact.py",
     "tools/ci/godot_process_monitor.py", "tools/ci/physical_progress_watchdog.py",
     "tools/ci/execution_policy.py", "tools/ci/execution_telemetry.py",
@@ -240,6 +241,7 @@ def select_architecture_cases(cases: list[runner.Case], arm: str) -> list[runner
 def plan_cases(report: dict, cases: list[runner.Case], *, shard_count: int, shard_index: int) -> list[runner.Case]:
     if shard_count < 1 or not 0 <= shard_index < shard_count:
         raise ValueError("Windows shard index/count must describe one valid shard")
+    cases = runner.platform_cases(cases, "windows")
     selected = [case for case in cases if runner.architecture_context.windows_applicable(case)]
     excluded = [case for case in cases if not runner.architecture_context.windows_applicable(case)]
     if not selected or any(count != 1 for count in Counter(case.name for case in cases).values()):
@@ -272,6 +274,8 @@ def execute_cases(godot: str, output: Path, report: dict, cases: list[runner.Cas
     report["execution_budget"] = budget.metadata()
     contexts = runner.architecture_context.prepare_contexts(assigned, output)
     runner.mainline_feature_context.bind_suite_identity(contexts, report)
+    runner.water_dynamics_context.bind_suite_identity(contexts, report)
+    runner.creative_gallery_context.bind_suite_identity(contexts, report)
 
     def run(case: runner.Case, role: str) -> bool:
         record, failed = runner.run_case(godot, case, output, role,
@@ -337,7 +341,7 @@ def main() -> int:
     started = time.monotonic()
     try:
         budget = runner.scheduling.ExecutionBudget(args.execution_seconds, started=started)
-        cases = runner.discover_cases()
+        cases = runner.discover_cases(platform="windows")
         if args.architecture_arm:
             report.update(architecture_arm=args.architecture_arm,
                           full_regression_qualification=False,

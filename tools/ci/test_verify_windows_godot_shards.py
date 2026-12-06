@@ -666,7 +666,7 @@ class SourceContractTests(unittest.TestCase):
         self.assertIn("native/src/world.cpp", expected["tested_input_paths"])
         self.assertEqual(expected["tested_input_sha256"][self.native], ["d" * 64])
         self.assertEqual(expected["execution_policy"], execution_policy.identity())
-        self.runner.discover_cases.assert_called_once_with(self.root)
+        self.runner.discover_cases.assert_called_once_with(self.root, platform="windows")
 
     def test_authoring_inputs_derive_from_exact_source_and_dirty_edits_fail(self):
         import subprocess

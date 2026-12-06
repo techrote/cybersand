@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Execute the existing regressions and full graphical scene lane via the shared process monitor."""
 import argparse
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -11,9 +10,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT/"tools/ci"))
 import run_godot_regressions as runner
 import execution_policy
+from application_contract import SCENES, GRAPHICAL_SECONDS, graphical_receipt
 
-SCENES=("lip-006","gorge-006","reservoir-006","spillway-006","floodplain-006",
-        "coast-006","river-006","cavern-006","oil-006","mountain-006","canal-006")
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -46,7 +44,7 @@ def main():
         env["WATER_DYNAMICS_OUTPUT"]=str(out/"frames")
         flags=("--script","res://tests/test_water_dynamics_graphical.gd")
         if os.name=="nt": flags=("--rendering-driver","opengl3_angle",*flags)
-        cases.append(runner.Case("test_water_dynamics_graphical",flags,2400,120.0,requires_display=True))
+        cases.append(runner.Case("test_water_dynamics_graphical",flags,GRAPHICAL_SECONDS,120.0,requires_display=True))
     results=[]
     failed_any=False
     for case in cases:
@@ -60,9 +58,11 @@ def main():
             rows=[json.loads(l[len(marker):]) for l in log.splitlines() if l.startswith(marker)]
             failed=len(rows)!=1 or rows[0].get("completed")!=(11 if graphical else 12) or rows[0].get("failures")!=[]
             if graphical and not failed:
-                frames=sorted((out/"frames").glob("*.png"))
-                failed=len(frames)!=11 or rows[0].get("scene")!=a.scene
-                record["frames_sha256"]={f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in frames}
+                try:
+                    record["frames_sha256"]=graphical_receipt(log,out/"frames",a.scene)["frames_sha256"]
+                except (OSError,ValueError,KeyError,TypeError) as error:
+                    failed=True
+                    record["graphical_receipt_error"]=str(error)
         results.append({"name":case.name,"failed":failed,"record":record})
         failed_any |= failed
         (out/"register.json").write_text(json.dumps({"results":results,"failed":failed_any},indent=2)+"\n",encoding="utf-8")

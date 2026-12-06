@@ -105,7 +105,7 @@ def _source_contract(root: Path, source_sha: str, shard_count: int, native_candi
     windows.git(root, "diff", "--exit-code", "HEAD", "--", *windows.INPUT_SCOPES,
                 ":!godot/.godot")
     tree = windows.git(root, "rev-parse", "HEAD^{tree}").decode().strip()
-    cases = runner.discover_cases(root)
+    cases = runner.discover_cases(root, platform="windows")
     selected = [case for case in cases if architecture_context.windows_applicable(case)]
     excluded = [case.name for case in cases if not architecture_context.windows_applicable(case)]
     require(bool(selected), "source discovery has no applicable Windows cases")

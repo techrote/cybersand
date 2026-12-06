@@ -1,11 +1,13 @@
-"""Private intake registration for existing Architecture and Batch qualification.
+"""Private intake registration for retained qualification contexts.
 
-These are the producer/reopen/render groups already invoked by batch_lab/qualify.py.
-This does not add cases, reducers, fallback inputs or a general dependency system.
+Keep Architecture/Batch producer groups and selected feature protocols intact
+when their existing fixtures are discovered by the shared platform runners.
 """
 
 from pathlib import Path
 import mainline_feature_context
+import water_dynamics_context
+import creative_gallery_context
 
 
 COMPONENTS = (
@@ -99,7 +101,8 @@ FULL_IMAGE_HISTORY_SLOTS = {
 PUBPRES_STOCK_GRAPHICAL_CASES = WORKBENCH_WATER_GRAPHICAL_CASES | frozenset(FULL_IMAGE_HISTORY_SLOTS) | {
     "test_workbench_presentation_submission", "test_material_staging_reachability",
 }
-GRAPHICAL_CASES = PUBPRES_STOCK_GRAPHICAL_CASES | mainline_feature_context.GRAPHICAL_CASES | frozenset({
+GRAPHICAL_CASES = (PUBPRES_STOCK_GRAPHICAL_CASES | mainline_feature_context.GRAPHICAL_CASES
+                   | water_dynamics_context.GRAPHICAL_CASES | creative_gallery_context.GRAPHICAL_CASES) | frozenset({
     "test_architecture_stage_render", "test_native_module_catalogue_render",
     "test_architecture_flagships_render", "test_architecture_gameplay",
     "test_architecture_gameplay_reopen", "test_architecture_collaborative_ui",
@@ -129,6 +132,8 @@ def scheduling_units(cases):
         for name in names:
             registered[name] = names
     registered.update(mainline_feature_context.group_members(cases))
+    registered.update(water_dynamics_context.group_members(cases))
+    registered.update(creative_gallery_context.group_members(cases))
     units = []
     seen = set()
     for case in cases:
@@ -146,6 +151,8 @@ def prepare_contexts(cases, output: Path) -> dict[str, dict[str, str]]:
     selected = {case.name for case in cases}
     active = [(component, names, paths) for component, names, paths in COMPONENTS if selected.intersection(names)]
     contexts = mainline_feature_context.prepare_contexts(cases, output)
+    contexts.update(water_dynamics_context.prepare_contexts(cases, output))
+    contexts.update(creative_gallery_context.prepare_contexts(cases, output))
     if not active:
         return contexts
     root = output.resolve() / "architecture-context"
@@ -179,4 +186,6 @@ def prepare_contexts(cases, output: Path) -> dict[str, dict[str, str]]:
 def failed_dependencies(name: str, results: list[dict]) -> list[str]:
     statuses = {row["name"]: row.get("status") for row in results if row.get("role") == "case"}
     return ([producer for producer in DEPENDENCIES.get(name, ()) if statuses.get(producer) != "passed"]
-            + mainline_feature_context.failed_dependencies(name, results))
+            + mainline_feature_context.failed_dependencies(name, results)
+            + water_dynamics_context.failed_dependencies(name, results)
+            + creative_gallery_context.failed_dependencies(name, results))

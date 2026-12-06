@@ -4,7 +4,7 @@
 import argparse
 from collections import Counter
 from contextlib import ExitStack
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import hashlib
 import json
 import math
@@ -28,6 +28,8 @@ import run_art_local_close
 import _architecture_campaign_context as architecture_context
 import workbench_restart_context as restart_context
 import mainline_feature_context
+import water_dynamics_context
+import creative_gallery_context
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_UNKNOWN_WEIGHT_SECONDS = scheduling.UNKNOWN_SECONDS
@@ -38,6 +40,8 @@ INPUT_SCOPES = ("tools/material_catalogue", "materials/catalogue", "tools/ci/run
                 "tools/ci/workbench_restart_context.py", "tools/wb_ergonomics/qualification_maintenance.py",
                 "tools/wb_ergonomics/common.py", "tools/ci/windows_process_reader.py",
                 "tools/ci/mainline_feature_context.py", "tools/mainline_feature",
+                "tools/ci/water_dynamics_context.py", "tools/water_dynamics",
+                "tools/ci/creative_gallery_context.py",
                 "tools/ci/strata_generated_imports.py")
 
 
@@ -267,10 +271,23 @@ PERSISTENT_PROFILE_CASES = frozenset({
 
 def _case_requires_display(name: str) -> bool:
     return (name.endswith("_render") or name in architecture_context.GRAPHICAL_CASES
-            or name in mainline_feature_context.SCRIPTS.values())
+            or name in mainline_feature_context.SCRIPTS.values()
+            or name == water_dynamics_context.SCRIPT or name in creative_gallery_context.SCRIPTS.values())
 
 
-def discover_cases(root: Path = ROOT) -> list[Case]:
+def platform_cases(cases: list[Case], platform: str) -> list[Case]:
+    """Use the donor's original gallery watchdog for the intended target host."""
+    if platform in ("windows", "win32"):
+        timeout = creative_gallery_context.WINDOWS_TIMEOUT_SECONDS
+    elif platform.startswith("linux"):
+        timeout = creative_gallery_context.LINUX_TIMEOUT_SECONDS
+    else:
+        raise ValueError("Unsupported Godot regression target platform: " + platform)
+    return [replace(case, timeout=timeout) if creative_gallery_context.registered(case.name) else case
+            for case in cases]
+
+
+def discover_cases(root: Path = ROOT, *, platform: str = sys.platform) -> list[Case]:
     profile = scheduling.load_profile(root / "tools/ci/godot_scheduling_profile.json")
     cases = [
         Case(
@@ -286,6 +303,9 @@ def discover_cases(root: Path = ROOT) -> list[Case]:
         for p in sorted((root / "godot/tests").glob("test_*.gd"))
     ]
     cases = mainline_feature_context.expand_cases(cases)
+    cases = water_dynamics_context.expand_cases(cases)
+    cases = creative_gallery_context.expand_cases(cases)
+    cases = platform_cases(cases, platform)
     cases += [
         Case(
             name,
@@ -835,6 +855,13 @@ def context_case_kwargs(case: Case, contexts: dict, results: list[dict]) -> dict
         dependencies = mainline_feature_context.DEPENDENCIES.get(case.name, ())
         kwargs["mainline_writer"] = next((row for row in results
             if row.get("name") in dependencies and row.get("role") == "case"), None)
+    if water_dynamics_context.registered(case.name):
+        kwargs["observe_process_tree"] = True
+    if creative_gallery_context.registered(case.name):
+        kwargs["observe_process_tree"] = True
+        dependencies = creative_gallery_context.DEPENDENCIES.get(case.name, ())
+        kwargs["creative_gallery_writer"] = next((row for row in results
+            if row.get("name") in dependencies and row.get("role") == "case"), None)
     return kwargs
 
 
@@ -843,6 +870,7 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
              failed_context_producers: tuple[str, ...] = (),
              restart_writer: dict | None = None,
              mainline_writer: dict | None = None,
+             creative_gallery_writer: dict | None = None,
              observe_process_tree: bool = False) -> tuple[dict, bool]:
     log_path = output_dir / (case.name + ".log")
     snapshot_path = output_dir / (case.name + ".timeout-diagnostics.txt")
@@ -918,6 +946,15 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
     if mainline_feature_context.registered(case.name):
         observe_process_tree = True
         mainline_before = mainline_feature_context.begin(case.name, process_env, output_dir, ROOT)
+    water_before = None
+    if water_dynamics_context.registered(case.name):
+        observe_process_tree = True
+        water_before = water_dynamics_context.begin(case.name, process_env, output_dir, ROOT)
+    creative_gallery_before = None
+    if creative_gallery_context.registered(case.name):
+        observe_process_tree = True
+        creative_gallery_before = creative_gallery_context.begin(
+            case.name, process_env, output_dir, ROOT, writer=creative_gallery_writer)
     if case.name in {"test_megaflora_app", "test_megaflora002_app",
                      "test_megaflora_performance_app", "test_material_convergence_legacy_app"}:
         # Their source/native pins have already been admitted by the external
@@ -1133,6 +1170,18 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
             status = record["status"] = "failed"
             record["mainline_feature_error"] = f"{type(error).__name__}: {error}"
             print(record["mainline_feature_error"], flush=True)
+    for adapter, before, writer, key in (
+            (water_dynamics_context, water_before, None, "water_dynamics"),
+            (creative_gallery_context, creative_gallery_before, creative_gallery_writer, "creative_gallery")):
+        if failed or before is None:
+            continue
+        try:
+            record[key] = adapter.capture(case.name, record, output_dir, ROOT, before, writer=writer)
+        except (OSError, RuntimeError, ValueError, KeyError, TypeError) as error:
+            failed = True
+            status = record["status"] = "failed"
+            record[key + "_error"] = f"{type(error).__name__}: {error}"
+            print(record[key + "_error"], flush=True)
     contract = case_readback_contract(case)
     if not failed and contract is not None:
         # The engine footer is necessary but insufficient for this adversarial
@@ -1276,6 +1325,8 @@ def execute(args, timing: dict, budget: scheduling.ExecutionBudget) -> int:
     results = timing["results"]
     contexts = architecture_context.prepare_contexts(assigned, args.output)
     mainline_feature_context.bind_suite_identity(contexts, identity)
+    water_dynamics_context.bind_suite_identity(contexts, identity)
+    creative_gallery_context.bind_suite_identity(contexts, identity)
     timing["identity"] = identity
     write_json(args.output / "timings.json", timing)
 
