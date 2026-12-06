@@ -1,9 +1,11 @@
 name: ObjectShard native original debris law population
 on:
   push:
-    branches: [preflight/objectshard-original-scientific-population-002]
+    branches: [preflight/objectshard-original-scientific-population-002, research/objectshard-original-rational-ballistic-003]
     paths:
       - 'native/tests/test_object_shard_original_debris_population.cpp'
+      - 'tools/objectshard_m5/native_debris/*.hpp'
+      - 'godot/native_extension/object_shard_m5_adapter.inc'
       - 'tools/objectshard_m5/synthesis_qualification/original_debris_native_population.py'
       - '.github/workflows/objectshard-original-debris-native.yml'
   workflow_dispatch:
@@ -27,12 +29,15 @@ jobs:
           make -j2 CXX=g++-13 build/test_object_shard_original_debris_population 2>&1 | tee build/original-debris-native/build.log
       - name: Execute all original native debris admission inputs and trajectories
         run: python3 tools/objectshard_m5/synthesis_qualification/original_debris_native_population.py --binary build/test_object_shard_original_debris_population --output build/original-debris-native
+      - name: Execute candidate rational-ballistic population (separate from historical control)
+        run: python3 tools/objectshard_m5/synthesis_qualification/original_debris_native_population.py --binary build/test_object_shard_original_debris_population --output build/original-debris-native-rational --rational-gravity
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: original-native-debris-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             build/original-debris-native/
+            build/original-debris-native-rational/
             build/test_object_shard_original_debris_population
           if-no-files-found: error
           retention-days: 90

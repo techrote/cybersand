@@ -62,7 +62,8 @@ func original_debris_case(spec: Dictionary) -> Dictionary:
 	record["initial_full_count"] = owner._material_bodies.size()
 	record["installed_terrain"] = paired_terrain(owner)
 	record["initial"] = native_state(value,spec)
-	var prepared: Dictionary = owner._m5_operation("original_debris_prepare_corrected",null)
+	var ballistic: bool = spec.get("diagnostic_motion_law","") == "original_60_ballistic"
+	var prepared: Dictionary = owner._m5_operation("original_debris_prepare_ballistic" if ballistic else "original_debris_prepare_corrected",null)
 	record["debris_admission"] = prepared
 	record["execution"] = "NATIVE_ADMISSION_REFUSED"
 	if prepared.get("accepted",false):

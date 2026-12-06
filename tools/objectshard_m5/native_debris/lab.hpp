@@ -1,4 +1,5 @@
 #pragma once
+#include "rational_motion.hpp"
 #include <algorithm>
 #include <cstdint>
 #include <cmath>
@@ -28,7 +29,7 @@ inline bool inherited_velocity(double x,double y,double cx,double cy,double vx,d
     if(!std::isfinite(qx)||!std::isfinite(qy)||std::abs(qx)>speed_cap||std::abs(qy)>speed_cap)return false;
     out={int(std::lround(qx)),int(std::lround(qy))};return true;
 }
-struct Piece {std::uint64_t id=0; Cell cell{}; Pos q{}; Velocity v{}; bool parked=false;};
+struct Piece {std::uint64_t id=0; Cell cell{}; Pos q{}; Velocity v{}; bool parked=false; RationalMotionResidual residual{};};
 enum class Mode {lattice,ballistic};
 enum class Admission {accepted,capacity,invalid,occupied,unsupported,held};
 struct Ledger {

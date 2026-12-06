@@ -22,7 +22,7 @@ enum class RestSupport { completed_hard_below, immediate_contact_control };
 // Historical q9 remains the production/control default. The scientific
 // original-60 candidate uses an exact rational 64/15 q256 increment per 60 Hz
 // interval, carried by a bounded residual instead of systematic truncation.
-enum class GravityLaw { historical_q9, original_60_residual };
+enum class GravityLaw { historical_q9, original_60_residual, original_60_ballistic };
 inline int floor_q(int q) noexcept { return q >= 0 ? q/Q : -((-q+Q-1)/Q); }
 inline Pos floor_cell(Pos p) noexcept { return {floor_q(p.x),floor_q(p.y)}; }
 // Strict positive overlap: boundary-only tangency is not penetration.
@@ -240,8 +240,8 @@ public:
     const Stats& stats()const noexcept{return stats_;}
     GravityLaw gravity_law()const noexcept{return gravity_law_;}
     unsigned gravity_residual()const noexcept{return gravity_residual_;}
-    unsigned gravity_numerator()const noexcept{return gravity_law_==GravityLaw::original_60_residual ? 64U : unsigned(gravity);}
-    unsigned gravity_denominator()const noexcept{return gravity_law_==GravityLaw::original_60_residual ? 15U : 1U;}
+    unsigned gravity_numerator()const noexcept{return gravity_law_!=GravityLaw::historical_q9 ? 64U : unsigned(gravity);}
+    unsigned gravity_denominator()const noexcept{return gravity_law_!=GravityLaw::historical_q9 ? 15U : 1U;}
     std::size_t storage_lower_bound()const noexcept {
         return (live_.capacity()+published_.capacity())*sizeof(Piece)+
             claims_.bucket_count()*sizeof(void*)+claims_.size()*(sizeof(std::uint64_t)+sizeof(Witness));
@@ -369,12 +369,23 @@ public:
             }
             for(auto& p:live_){
                 const Pos origin=p.q,source=floor_cell(p.q);
-                ++stats_.updates;const int accelerated=p.v.y+gravity_delta;
-                p.v.y=std::min(accelerated,speed_cap);
-                stats_.gravity_y+=gravity_delta;stats_.clamp_y+=p.v.y-accelerated;
+                ++stats_.updates;
+                const int previous_v=p.v.y;
+                int accelerated=previous_v+gravity_delta;
+                int displacement_y=std::min(accelerated,speed_cap);
+                if(gravity_law_==GravityLaw::original_60_ballistic){
+                    const auto step=rational_vertical_step(previous_v,speed_cap,p.residual);
+                    accelerated=step.accelerated;
+                    p.v.y=step.velocity;
+                    displacement_y=step.displacement;
+                }else p.v.y=displacement_y;
+                // Represented integer momentum ledger; fractional remainder
+                // is available separately in the diagnostic observation.
+                stats_.gravity_y+=accelerated-previous_v;
+                stats_.clamp_y+=p.v.y-accelerated;
                 Pos dest=source;bool hit=false,active_peer=false;
                 for(unsigned s=1;s<=segments&&!hit;++s){
-                    const Pos target{origin.x+p.v.x*int(s)/int(segments),origin.y+p.v.y*int(s)/int(segments)};
+                    const Pos target{origin.x+p.v.x*int(s)/int(segments),origin.y+displacement_y*int(s)/int(segments)};
                     auto obstacle=[&](Pos c){
                         const bool occupied=blocked(c,source);
                         if(occupied&&inside(c)&&c!=source&&claims_.contains(key(c)))active_peer=true;
@@ -391,7 +402,7 @@ public:
                     held_=true;w_.quarantine_external_coupling();revoke_all();return false;
                 }
                 if(hit){
-                    stats_.contact_x-=p.v.x;stats_.contact_y-=p.v.y;p.v={};
+                    stats_.contact_x-=p.v.x;stats_.contact_y-=p.v.y;p.v={};p.residual={};
                     if(rest_support_==RestSupport::immediate_contact_control)
                         p.parked=!(active_peer&&peer_support_==PeerSupport::provisional);
                     else {
@@ -446,13 +457,15 @@ public:
             return finish_interval(ns(start));
         }catch(...){interval_open_=false;held_=true;w_.quarantine_external_coupling();revoke_all();return false;}
     }
-    Observation completed()const {
+    // Default observation remains snapped to actual occupied World cells.
+    // Diagnostic subcell readback carries no additional material authority.
+    Observation completed(bool subcell=false)const {
         if(std::this_thread::get_id()!=owner_thread_)throw std::logic_error("foreign-thread motion observation");
         if(interval_open_||held_||w_.has_failed()||w_.is_tick_in_progress()||w_.material_audition_world_id()!=world_||
             w_.completed_tick_index()!=tick_||w_.hard_surface_revision()!=revision_||
             w_.stored_mutation_frontier()!=mutation_frontier_)
             throw std::logic_error("stale motion observation");
-        return {world_,session_,generation_,tick_,published_,stats_};
+        return {world_,session_,generation_,tick_,subcell?live_:published_,stats_};
     }
 };
 } // namespace m5_debris::world_v2

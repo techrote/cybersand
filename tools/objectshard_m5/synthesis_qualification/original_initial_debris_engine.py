@@ -70,7 +70,7 @@ def reduce_full(record,f,digest):
     result["qualification"]="FULL LANE ONLY. No compact/native matched initialization, equivalence, or complete original-domain acceptance credit."
     return result
 
-def reduce_debris(terminal,f,digest):
+def reduce_debris(terminal,f,digest,ballistic=False):
     r=terminal["record"]
     require(r["case_id"]==f["case_id"] and r["fixture_sha256"]==digest and r["representation"]=="native_debris","Debris identity")
     out={"case_id":f["case_id"],"execution":r["execution"],"intervals":len(r["rows"]),"original_matched_execution":"NOT_RUN"}
@@ -90,7 +90,8 @@ def reduce_debris(terminal,f,digest):
         out["source_preserved"]=r["final"]==init
         return out
     require(f["angle_rad"]==f["omega_rad_s"]==0,"Angular rigid state silently discarded")
-    require(receipt.get("gravity_law")=="original_60_residual" and int(receipt["gravity_q_numerator"])==64 and int(receipt["gravity_q_denominator"])==15 and receipt["q_scale"]==256 and receipt["owns_material"] is False,"Corrected native motion law identity")
+    law="original_60_ballistic" if ballistic else "original_60_residual"
+    require(receipt.get("gravity_law")==law and int(receipt["gravity_q_numerator"])==64 and int(receipt["gravity_q_denominator"])==15 and receipt["q_scale"]==256 and receipt["owns_material"] is False,"Corrected native motion law identity")
     status=init["status"];claims=status["motion"]
     q=receipt["initial_velocity_q"]
     require(len(claims)==len(expected) and {tuple(a["position"]) for a in claims}==set(expected) and all(a["velocity_q"]==q and a["material"]==f["material_id"] for a in claims),"Actual initial native motion claims differ")
@@ -98,20 +99,38 @@ def reduce_debris(terminal,f,digest):
     out.update(initial_native_world="PASS",represented_velocity_cells_s=represented,original_velocity_cells_s=f["velocity_cells_s"],
                exact_linear_motion=represented==f["velocity_cells_s"],represented_gravity_cells_s2=gravity,original_gravity_cells_s2=f["gravity_cells_s2"][1],same_applied_gravity=gravity==f["gravity_cells_s2"][1],rigid_atom_schedule="NOT_REPRESENTED")
     protected=[];clock=True;census=True;claim_ledger=True;gravity_residual=True;prev_serials={int(a["serial"]) for a in claims}
+    initial_by_id={int(a["serial"]):a for a in claims}
+    free_flight_checks=0;momentum_checks=0
     for i,s in enumerate(r["rows"],1):
         clock=clock and s["tick"]==i and s["step"]==i*f["segments_per_interval"] and s["interval"]==i
         census=census and s["inventory"]["complete_material_counts"]==total
         observed=cellmap(s);status=s["status"];stats=status["debris"];active=status.get("motion",[])
         ids={int(a["serial"]) for a in active}
         claim_ledger=claim_ledger and len(ids)==len(active)==int(stats["active"]) and ids<=prev_serials and int(stats["admitted"])==int(stats["deposited"])+int(stats["revoked"])+len(ids)
-        gravity_residual=gravity_residual and stats.get("gravity_law")=="original_60_residual" and int(stats.get("gravity_numerator",-1))==64 and int(stats.get("gravity_denominator",-1))==15 and int(stats.get("gravity_residual",-1))==(64*i)%15
+        gravity_residual=gravity_residual and stats.get("gravity_law")==law and int(stats.get("gravity_numerator",-1))==64 and int(stats.get("gravity_denominator",-1))==15
+        if not ballistic:
+            gravity_residual=gravity_residual and int(stats.get("gravity_residual",-1))==(64*i)%15
+        if ballistic:
+            require(sum(int(a["velocity_q"][0]) for a in active)==sum(int(stats[k]) for k in ("launch_x","contact_x","revoked_x")),"Selected-engine x momentum closure")
+            require(sum(int(a["velocity_q"][1]) for a in active)==sum(int(stats[k]) for k in ("launch_y","gravity_y","clamp_y","contact_y","revoked_y")),"Selected-engine y momentum closure")
+            momentum_checks+=1
         for claim in active:
             point=tuple(claim["position"]);require(point in observed and observed[point][0]==claim["material"],"Native claim missing actual material")
+            if ballistic:
+                qx,qy=map(int,claim["subcell_position_q"]);vx,vy=map(int,claim["velocity_q"])
+                vr,pr=int(claim["velocity_residual"]),int(claim["position_residual"])
+                require((qx//256,qy//256)==point and abs(vr)<=7 and abs(pr)<=960,"Selected-engine residual custody")
+                b=initial_by_id[int(claim["serial"])];x0,y0=map(int,b["subcell_position_q"]);u0,v0=map(int,b["velocity_q"])
+                if int(stats["contacts"])==0 and v0*15+64*i<=2048*15:
+                    require(vy*15+vr==v0*15+64*i,"Selected-engine exact ballistic velocity")
+                    require(qy*1920+pr==y0*1920+1920*v0*i+4096*i*i and qx==x0+u0*i,"Selected-engine exact ballistic displacement")
+                    free_flight_checks+=1
         for cell in s["cells"]:
             if cell["mask"]:protected.append([i,cell["x"],cell["y"],cell["mask"]])
         prev_serials=ids
     if r["execution"]=="COMPLETED_CORRECTED_NATIVE_LAW":require(len(r["rows"])==f["native_intervals"],"Truncated native trajectory")
     out.update(clock_check=clock,complete_census=census,claim_ledger=claim_ledger,gravity_residual_check=gravity_residual,protected_observations=protected,
+               free_flight_checks=free_flight_checks,momentum_checks=momentum_checks,motion_law=law,
                qualification="CORRECTED NATIVE TRANSLATIONAL LAW; EXACT 60 CELLS/S2 MEAN ACCELERATION; NO RIGID ANGULAR EQUIVALENCE")
     return out
 
@@ -120,6 +139,7 @@ def main():
     p.add_argument("--native-manifest",type=Path,required=True);p.add_argument("--godot-archive",type=Path,required=True)
     p.add_argument("--output",type=Path,required=True);p.add_argument("--shard-count",type=int,default=16);p.add_argument("--shard-index",type=int,default=0)
     p.add_argument("--case-id",action="append",default=[]);p.add_argument("--resume",action="store_true")
+    p.add_argument("--ballistic",action="store_true")
     a=p.parse_args();out=a.output.resolve()
     require(0<=a.shard_index<a.shard_count<=405,"Invalid shard")
     require(not out.exists() or a.resume,"Existing output requires --resume")
@@ -140,6 +160,7 @@ def main():
     target=ROOT/"godot"/native["runtime_path"];shutil.copy2(native["library"],target)
     require(sha(target)==native["runtime_sha256"],"Native overlay mismatch")
     runtime={"source":identity["commit"],"tree":identity["tree"],"native_sha256":native["runtime_sha256"],"native_manifest_sha256":sha(manifest),"engine":engine,"rapier_sha256":rapier["sha256"],"selected_rapier":campaign.qualify.selected_rapier(),"script_sha256":sha(ROOT/SCRIPT),"runner_sha256":sha(Path(__file__)),"historical_reducer_sha256":sha(ROOT/"tools/preflight/objectshard_original_population.py")}
+    runtime["diagnostic_motion_law"]="original_60_ballistic" if a.ballistic else "original_60_residual"
     write(out/"runtime.json",runtime);write(out/"source.json",identity)
     cohort=fixtures()
     selected=[(f,d) for i,(f,d) in enumerate(cohort) if (f["case_id"] in a.case_id if a.case_id else i%a.shard_count==a.shard_index)]
@@ -152,7 +173,9 @@ def main():
     require(not input_path.exists(),"Input overlay already occupied")
     for f,d in selected:
         cid=f["case_id"];folder=out/cid;folder.mkdir(exist_ok=True)
-        actual_input=canonical({**f,"fixture_sha256":d});input_digest=hashlib.sha256(actual_input).hexdigest()
+        execution_input={**f,"fixture_sha256":d}
+        if a.ballistic:execution_input["diagnostic_motion_law"]="original_60_ballistic"
+        actual_input=canonical(execution_input);input_digest=hashlib.sha256(actual_input).hexdigest()
         finished=folder/"reduction.json";logfile=folder/"actual-case.log"
         if a.resume and finished.exists():
             old=load(finished)
@@ -174,7 +197,7 @@ def main():
             with log.open(encoding="utf-8") as stream: terminal=next(json.loads(l[len(MARKER):]) for l in stream if l.startswith(MARKER))
             require(receipt["returncode"]==int(bool(terminal["failures"])),"Engine terminal mismatch")
             saved["engine_failures"]=terminal["failures"]
-            saved["reduction"]=reduce_debris(terminal,f,d)
+            saved["reduction"]=reduce_debris(terminal,f,d,a.ballistic)
             require(sha(target)==native["runtime_sha256"] and sha(library)==rapier["sha256"] and sha(godot)==rapier["godot_sha256"],"Runtime moved")
         except (ValueError,KeyError,TypeError,IndexError,StopIteration,RuntimeError) as exc:
             saved["apparatus_failure"]=str(exc);saved["reduction"]=None
@@ -186,7 +209,7 @@ def main():
         print("ORIGINAL_DEBRIS_CASE "+json.dumps({"case_id":cid,"initial":r.get("initial_native_world"),"execution":r.get("execution"),"intervals":r.get("intervals",0),"refusal":r.get("refusal"),"clock":r.get("clock_check"),"census":r.get("complete_census"),"error":saved.get("apparatus_failure")}),flush=True)
     require(campaign.source()==identity,"Actual source moved")
     corrected_completed=sum((r["reduction"] or {}).get("execution")=="COMPLETED_CORRECTED_NATIVE_LAW" for r in results)
-    summary={"runtime":runtime,"selected":len(selected),"receipts":len(results),"actual_reduced":sum(r["reduction"] is not None for r in results),"native_initial_pass":sum((r["reduction"] or {}).get("initial_native_world")=="PASS" for r in results),"corrected_law_completed":corrected_completed,"distinct_law_completed":corrected_completed,"exact_original_matched_executions":0,"results":results}
+    summary={"runtime":runtime,"selected":len(selected),"receipts":len(results),"actual_reduced":sum(r["reduction"] is not None for r in results),"native_initial_pass":sum((r["reduction"] or {}).get("initial_native_world")=="PASS" for r in results),"corrected_law_completed":corrected_completed,"distinct_law_completed":corrected_completed,"free_flight_checks":sum((r["reduction"] or {}).get("free_flight_checks",0) for r in results),"momentum_checks":sum((r["reduction"] or {}).get("momentum_checks",0) for r in results),"census_failures":sum((r["reduction"] or {}).get("complete_census") is False for r in results),"claim_failures":sum((r["reduction"] or {}).get("claim_ledger") is False for r in results),"protected_failures":sum(bool((r["reduction"] or {}).get("protected_observations")) for r in results),"exact_original_matched_executions":0,"results":results}
     write(out/"summary.json",summary)
     print("ORIGINAL_DEBRIS_SHARD "+json.dumps({k:v for k,v in summary.items() if k not in ("results","runtime")}),flush=True)
     require(summary["actual_reduced"]==len(selected),"Some actual engine apparatus failed; retained all receipts")
