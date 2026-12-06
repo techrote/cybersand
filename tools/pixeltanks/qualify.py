@@ -154,10 +154,15 @@ def completion(name: str, output: str) -> dict:
                 raise ValueError("Shared-ground Packed Earth census changed")
             prepared = by_name["prepared_vs_unprepared"]
             prepared_case = prepared.get("prepared", {})
+            control_case = prepared.get("unprepared", {})
+            if prepared.get("matched_initial_site") is not True or prepared.get("matched_initial_history") is not True or prepared.get("matched_start") is not True:
+                raise ValueError("Prepared-terrain effect is not a matched comparison")
+            if prepared_case.get("initial_site_hash") != control_case.get("initial_site_hash") or prepared_case.get("initial_history_hash") != control_case.get("initial_history_hash"):
+                raise ValueError("Prepared and unprepared authoritative initial state differs")
             if not prepared_case.get("crossing", {}).get("reached") or prepared_case.get("pushes", 0) < 32:
                 raise ValueError("Prepared-terrain loaded crossing lacks real grading or mobility")
-            if prepared_case.get("initial_material") != prepared_case.get("final_material") or prepared.get("grading_useful_by_crossing_steps") is not True:
-                raise ValueError("Prepared-terrain proof lacks conservative useful grading")
+            if prepared_case.get("initial_material") != prepared_case.get("final_material") or control_case.get("initial_material") != control_case.get("final_material") or prepared.get("grading_useful_by_crossing_steps") is not True:
+                raise ValueError("Prepared-terrain proof lacks conservative useful matched grading")
         return rows[0]
     return {}
 

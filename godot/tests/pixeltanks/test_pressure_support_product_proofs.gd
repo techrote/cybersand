@@ -333,11 +333,31 @@ func _unprepared_control() -> Dictionary:
 		return {}
 	var ledger: Dictionary = _ledger()
 	var initial_count: int = _material_count(runtime,SAND)
+	var initial_snapshot: Dictionary = runtime.world.mechanical_terrain_snapshot(Vector2i.ZERO,EXTENT)
+	var initial_cells: PackedByteArray = PackedByteArray(initial_snapshot.get("cells",PackedByteArray())).duplicate()
+	var initial_history: PackedByteArray = runtime.world.mechanical_terramechanics_save().duplicate()
+	check(bool(initial_snapshot.get("ok",false)) and initial_cells.size()==EXTENT.x*EXTENT.y,
+		"unprepared control captures exact initial terrain cell image")
+	# Match the prepared sequence's loaded Mammoth placement without changing
+	# authoritative terrain/history: spawn at x=84, retire the default x=160
+	# Mammoth before any semantic step, then prove ownership changes are inert.
+	var mammoth: Dictionary = Definitions.entry("mammoth","raycast_virtual")
+	check(runtime.spawn_vehicle(mammoth,Vector2(84,FLOOR-30)),"unprepared control Mammoth is spawned at the prepared-case position")
+	check(runtime.retire_vehicle(0),"unprepared default Mammoth retires normally without terrain reconstruction")
+	check(runtime.fleet.size()==1 and str(runtime.config.vehicle)=="mammoth",
+		"unprepared control continues with the matched Mammoth as sole selected machine")
+	var matched_snapshot: Dictionary = runtime.world.mechanical_terrain_snapshot(Vector2i.ZERO,EXTENT)
+	check(bool(matched_snapshot.get("ok",false))
+		and PackedByteArray(matched_snapshot.get("cells",PackedByteArray()))==initial_cells,
+		"unprepared ownership replacement preserves every initial terrain cell byte")
+	check(runtime.world.mechanical_terramechanics_save()==initial_history,
+		"unprepared ownership replacement preserves exact empty terramechanics history")
 	check(_hold(runtime,180,ledger),"unprepared control Mammoth settles")
 	var crossing: Dictionary = _drive(runtime,560.0,3600,0.45,ledger)
 	check(_material_count(runtime,SAND)==initial_count,"unprepared control conserves Sand")
 	var result: Dictionary = {"crossing":crossing,"ledger":ledger,"initial_material":initial_count,
-		"final_material":_material_count(runtime,SAND)}
+		"final_material":_material_count(runtime,SAND),"initial_site_hash":hash(initial_cells),
+		"initial_history_hash":hash(initial_history)}
 	await _retire(runtime)
 	return result
 
@@ -348,6 +368,11 @@ func _prepared_case() -> Dictionary:
 		return {}
 	var ledger: Dictionary = _ledger()
 	var initial_count: int = _material_count(runtime,SAND)
+	var initial_snapshot: Dictionary = runtime.world.mechanical_terrain_snapshot(Vector2i.ZERO,EXTENT)
+	var initial_cells: PackedByteArray = PackedByteArray(initial_snapshot.get("cells",PackedByteArray())).duplicate()
+	var initial_history: PackedByteArray = runtime.world.mechanical_terramechanics_save().duplicate()
+	check(bool(initial_snapshot.get("ok",false)) and initial_cells.size()==EXTENT.x*EXTENT.y,
+		"prepared case captures exact initial terrain cell image before any dozer work")
 	var raised := Vector3(-0.8,0.0,0.0)
 	var lowered := Vector3(0.5,0.0,0.0)
 	check(_equipment_hold(runtime,raised,180,ledger),"Grading Dozer settles with blade raised")
@@ -384,7 +409,8 @@ func _prepared_case() -> Dictionary:
 	check(_material_count(runtime,SAND)==initial_count,"prepared traversal conserves exact Sand census")
 	var result: Dictionary = {"approach":approach,"grading":grading,"pushes":pushes,
 		"work_start":work_start,"work_end":work_end,"crossing":crossing,"ledger":ledger,
-		"initial_material":initial_count,"final_material":_material_count(runtime,SAND)}
+		"initial_material":initial_count,"final_material":_material_count(runtime,SAND),
+		"initial_site_hash":hash(initial_cells),"initial_history_hash":hash(initial_history)}
 	await _retire(runtime)
 	return result
 
@@ -394,15 +420,21 @@ func _prepared_terrain_case() -> void:
 	if unprepared.is_empty() or prepared.is_empty(): return
 	var control_crossing: Dictionary = unprepared.crossing
 	var prepared_crossing: Dictionary = prepared.crossing
-	var useful: bool = bool(prepared_crossing.reached) and (
+	var matched_initial_site: bool = int(unprepared.get("initial_site_hash",-1))==int(prepared.get("initial_site_hash",-2))
+	var matched_initial_history: bool = int(unprepared.get("initial_history_hash",-1))==int(prepared.get("initial_history_hash",-2))
+	var matched_start: bool = absf(float(control_crossing.start.x)-float(prepared_crossing.start.x))<=1.0
+	check(matched_initial_site,"prepared and unprepared trials begin from the identical authored terrain cell image")
+	check(matched_initial_history,"prepared and unprepared trials begin from identical terramechanics history bytes")
+	check(matched_start,"prepared and unprepared loaded Mammoths begin crossing from matched x positions")
+	var useful: bool = matched_initial_site and matched_initial_history and matched_start and bool(prepared_crossing.reached) and (
 		not bool(control_crossing.reached) or int(prepared_crossing.steps)<int(control_crossing.steps)
 	)
-	# Record usefulness as measured evidence rather than forcing an arbitrary
-	# advantage threshold. The immutable physical requirements remain enforced:
-	# real grading, retained exact terrain, conservative material and successful
-	# loaded traversal.
+	# Strict matched product comparison: same authoritative initial terrain and
+	# history, same loaded Mammoth placement, same settle/drive commands. Only
+	# the real operator-commanded Grading Dozer work differs before traversal.
 	evidence.append({"case":"prepared_vs_unprepared","unprepared":unprepared,"prepared":prepared,
-		"grading_useful_by_crossing_steps":useful,
+		"matched_initial_site":matched_initial_site,"matched_initial_history":matched_initial_history,
+		"matched_start":matched_start,"grading_useful_by_crossing_steps":useful,
 		"crossing_step_delta":int(control_crossing.steps)-int(prepared_crossing.steps)})
 
 func _run() -> void:
