@@ -8,6 +8,7 @@ on:
       - 'godot/native_extension/cyber_native_cell_world.*'
       - 'godot/tests/test_object_shard_original_exact_full.gd'
       - 'tools/objectshard_m5/synthesis_qualification/original_initial_full_engine.py'
+      - 'tools/objectshard_m5/synthesis_qualification/original_initial_precommit.py'
       - '.github/workflows/objectshard-original-exact-full.yml'
   workflow_dispatch:
 permissions:
