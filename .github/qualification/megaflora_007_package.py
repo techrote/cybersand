@@ -63,13 +63,35 @@ def git(root, *args):
     return subprocess.check_output(["git", "-C", str(root), *args])
 
 def copy_lfs(src, p, out, source):
-    pointer = git(src, "show", source+":"+p).decode("ascii")
+    # Frozen candidate source receipts can deliberately bind an LFS POINTER.
+    # Do not hydrate that tracked source input before candidate verification:
+    # fetch the immutable LFS object into git's object store instead.
+    pointer_bytes = git(src, "show", source+":"+p)
+    pointer = pointer_bytes.decode("ascii")
     oid = re.search(r"(?m)^oid sha256:([0-9a-f]{64})$", pointer)
     size = re.search(r"(?m)^size (\d+)$", pointer)
-    need(oid and size and digest(src/p) == oid[1] and (src/p).stat().st_size == int(size[1]), "LFS materialization mismatch: "+p)
+    need(oid and size, "not a retained source LFS pointer: "+p)
+    path = src/p
+    need(path.is_file() and not path.is_symlink(), "missing source LFS input: "+p)
+    if path.stat().st_size == int(size[1]) and digest(path) == oid[1]:
+        materialized = path
+    else:
+        # This branch requires the original tracked pointer to remain EXACT.
+        # The corresponding downloaded binary is authenticated separately.
+        need(path.read_bytes() == pointer_bytes,
+             "tracked source LFS pointer changed: "+p)
+        store = git(src, "rev-parse", "--git-path",
+                    f"lfs/objects/{oid[1][:2]}/{oid[1][2:4]}/{oid[1]}").decode().strip()
+        materialized = Path(store)
+        if not materialized.is_absolute():
+            materialized = src/materialized
+    need(materialized.is_file() and not materialized.is_symlink()
+         and materialized.stat().st_size == int(size[1])
+         and digest(materialized) == oid[1],
+         "LFS object digest/length mismatch: "+p)
     target = out/p
     target.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(src/p, target)
+    shutil.copyfile(materialized, target)
 
 def build(a):
     src, out, candidate, science = map(Path, (a.checkout, a.output, a.candidate, a.science))

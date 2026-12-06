@@ -112,8 +112,13 @@ jobs:
         run: |
           git config --local core.longpaths true
           git lfs install --local
-          git lfs pull --include='godot/addons/godot_rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll,godot/tools/gentek_reciprocal.exe' --exclude=''
-          if ($LASTEXITCODE -ne 0) { throw 'LFS materialization failed' }
+          git lfs pull --include='godot/addons/godot_rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll' --exclude=''
+          if ($LASTEXITCODE -ne 0) { throw 'Rapier LFS materialization failed' }
+          # The archived candidate source ledger hashes the actual tracked
+          # Gentek pointer (SHA-256 81913a0e...). Fetch its object, never
+          # replace that original source input before exact-candidate verify.
+          git lfs fetch --include='godot/tools/gentek_reciprocal.exe' --exclude=''
+          if ($LASTEXITCODE -ne 0) { throw 'Gentek LFS object fetch failed' }
           $archive = Join-Path $env:RUNNER_TEMP 'godot47.zip'
           curl.exe -fL --retry 3 -o $archive 'https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip'
           if ($LASTEXITCODE -ne 0) { throw 'Godot download failed' }
