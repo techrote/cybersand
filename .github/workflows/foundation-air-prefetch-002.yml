@@ -1,0 +1,53 @@
+name: Foundation Air vertex prefetch isolated proof
+on:
+  push:
+    branches: [research/foundation-air-prefetch-windows-002]
+permissions:
+  contents: read
+concurrency:
+  group: foundation-air-prefetch-${{ github.run_id }}
+  cancel-in-progress: false
+jobs:
+  windows-air:
+    runs-on: windows-2022
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
+    env:
+      GODOT_SILENCE_ROOT_WARNING: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - name: Preserve exact source bytes
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Download pinned Godot 4.7 archive
+        timeout-minutes: 15
+        run: |
+          curl --fail --location --retry 3 --connect-timeout 60 --max-time 840 \
+            --output "$RUNNER_TEMP/godot-windows.zip" \
+            https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+      - name: Exact first-frame and steady proof then ordinary direct-shader ABBA
+        timeout-minutes: 22
+        run: |
+          python tools/ci/probe_foundation_air_prefetch.py \
+            --godot-archive "$RUNNER_TEMP/godot-windows.zip" \
+            --expected-source "$GITHUB_SHA" --output build/foundation-air-prefetch
+      - name: Retain raw proof and adverse outcomes
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: foundation-air-prefetch-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/foundation-air-prefetch/
+          if-no-files-found: error
+          retention-days: 90
