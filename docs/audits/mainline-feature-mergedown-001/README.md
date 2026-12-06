@@ -169,9 +169,21 @@ scoped; only the combined reducer can declare the complete portable population.
 The cumulative workflow builds fresh Linux/Windows candidates, authenticates the
 actual committed Rapier selection rather than historical donor hashes, retains
 ASan/UBSan leak detection, and executes all ten combined graphical processes.
-It has no Draft-skip path. It is an additional combined-source campaign, not a
-replacement for all original native, application, Strata17-install/reopen,
-Water sustained, palette, history, performance and portability populations.
+It also runs the unchanged original-eleven and six-district Strata install/reopen
+populations on both platforms, and calls the retained six-cohort palette campaign
+with the same-source native artifacts. The four Strata jobs preserve 600-second
+process limits and separate 260/160-minute job envelopes; together they cover
+76 processes, including 68 graphical install/reopen processes. Their
+[candidate custody route](strata-candidate-custody.md) checks original source,
+native runtime, engine and canonical generation recipes before and after each
+process. The ordinary Strata donor workflows remain independently identifiable.
+
+The cumulative workflow has no Draft-skip path. The retained complete Native,
+GDExtension, Native Creative Authoring and three Water workflows also accept the
+exact integration branch, preserving their original populations and controls.
+The cumulative ten-process witness is additional coverage; it does not replace
+those native, application, sustained Water, history, performance or portability
+populations. Enabling these routes is not evidence of successful execution.
 
 The [broad regression routing correction](broad-regression-routing.md) registers
 the same complete ten-process protocol plus the supplemental 69-check native
