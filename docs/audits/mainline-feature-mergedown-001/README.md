@@ -178,6 +178,20 @@ one final PASS. Historical donor successes establish selection only. #914's
 successful original documentation run skipped materialized provenance, retained
 explicitly in the source-selection record.
 
+The [hosted `cf85f9e0` ledger](hosted-cf85.json) authenticates
+[run 47700488330](https://github.com/techrote/cybersand/actions/runs/47700488330).
+Source controls, both pinned native builds, the optimized and ASan/UBSan authoring
+oracles, and both ten-process graphical application campaigns passed. Windows
+assembly produced an actual source-matched 2,766-file payload and portable archive.
+**Both independent extraction jobs failed before Godot startup** with
+`The network path was not found.` The original short/spaced process receipts,
+logs, assembly and downloaded-evidence hashes are retained in
+[the failed delivery custody record](hosted-cf85-failure/custody.json).
+The combined portable reducer was skipped and is not a pass. The CMD invocation
+requires correction and actual Windows renewal; this archive is assembled,
+not independently execution-qualified. Later source changes are not covered by
+the historical graphical successes. The final foundation prerequisite remains false.
+
 ## Delivery and final obligations
 
 The [owner guide](../../operations/mainline-feature-evaluation.md) explains the

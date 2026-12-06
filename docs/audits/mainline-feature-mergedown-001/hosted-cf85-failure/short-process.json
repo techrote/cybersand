@@ -1,0 +1,14 @@
+{
+  "command": [
+    "C:\\Windows\\system32\\cmd.exe",
+    "/d",
+    "/s",
+    "/c",
+    "\"\"C:\\cs-mf\\Open CyberSand.cmd\" -Action Smoke -EvidenceRoot \"D:\\a\\cybersand\\cybersand\\build\\mainline\\extracted\\short\\ordinary-launch\"\""
+  ],
+  "cwd": "D:\\a\\cybersand\\cybersand\\build\\mainline\\extracted\\short\\unrelated-working-directory",
+  "exit_code": 1,
+  "log_sha256": "870d78b914a463250f72f8dbf8a55644de8d305636981d183ce49619a2ca5db4",
+  "natural_exit": false,
+  "timed_out": false
+}
