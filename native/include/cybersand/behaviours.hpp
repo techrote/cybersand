@@ -21,6 +21,7 @@
 //   state_b             Signal: 0 rest, 1/2 excited (tick parity), 3.. refractory
 //                       Lattice (if no Signal): support distance, 0 = grounded
 // Signal and Lattice both use state_b and are mutually exclusive in one profile.
+// Clump owns state_b bit 0 (frozen) and runs alone (no Signal/Lattice/agents).
 // Water quantity is ledger-accounted, so set_behaviour_profiles rejects rows
 // that would create or destroy Water (food, waste, products, replicate_into).
 
@@ -73,6 +74,8 @@ enum BehaviourPrimitive : std::uint16_t {
     // Life cycle
     kBehaveMetabolise = 1U << 6U,  // eat `food` for energy, starve into `remains`
     kBehaveReplicate = 1U << 7U,   // spend energy to copy itself into empty space
+    // Granular
+    kBehaveClump = 1U << 8U,       // self-clumping powder (hold, crumble, gather, stick, freeze)
 };
 
 struct BehaviourProfile {
@@ -122,9 +125,17 @@ struct BehaviourProfile {
     // only). Lets static colonies such as coral grow into a liquid.
     MaterialSet replicate_into{};
     bool replicate_into_empty = true;    // false: grows only by replacing replicate_into
+
+    // Clump (a powder: falls and slides unless one of these holds it)
+    std::uint8_t clump_reach = 0;        // 1-2: over a gap, holds if a same grain within reach sideways rests on anything
+    std::uint8_t crumble_chance_log2 = 0;  // held grains let go 1 update in 2^n (0 = never; up to 14)
+    std::uint8_t clump_slide_log2 = 0;   // slides diagonally only 1 update in 2^n
+    bool clump_any = false;              // also sticks to any non-empty side or ceiling (tar)
+    std::uint8_t gather_radius = 0;      // >0: resting loose grains creep toward same grains
+    bool clump_freeze = false;           // diffusion-limited aggregation: freeze on touching the frozen cluster
 };
 
-inline constexpr std::size_t kMaxBehaviourProfiles = 16;
+inline constexpr std::size_t kMaxBehaviourProfiles = 24;
 inline constexpr std::uint8_t kNoBehaviour = 0xFFU;
 
 // State helpers (see the ownership table above).

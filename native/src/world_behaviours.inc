@@ -35,8 +35,9 @@ bool World::set_behaviour_profiles(const BehaviourProfile* profiles, std::size_t
         const auto id = static_cast<std::size_t>(p.material);
         if (p.material == Material::Empty || id >= kMaterialDefinitions.size() ||
             slots[id] != kNoBehaviour) return false;
-        // Signal and Lattice both own state_b.
+        // Signal and Lattice both own state_b; Clump runs alone.
         if ((p.primitives & kBehaveSignal) != 0U && (p.primitives & kBehaveLattice) != 0U) return false;
+        if ((p.primitives & kBehaveClump) != 0U && p.primitives != kBehaveClump) return false;
         // Water quantity is ledger-accounted: no row may create or destroy it.
         if (p.food_waste == Material::Water || p.signal_product == Material::Water ||
             p.remains == Material::Water || p.carry == Material::Water ||
@@ -87,6 +88,86 @@ bool World::update_behaviours(const BehaviourProfile& p, Material material, std:
             changed = write_cell(x, y, material, a, b, effects) || changed;
     };
     std::int64_t tx = 0, ty = 0;
+
+    // --- Clump: self-clumping powder --------------------------------------
+    if ((p.primitives & kBehaveClump) != 0U) {
+        // Chance up to 1 in 2^14 from two independent bytes.
+        const auto rare = [&](std::uint32_t stream, std::uint8_t log2) {
+            if (log2 == 0U) return false;
+            const auto lo = static_cast<std::uint8_t>(std::min<unsigned>(log2, 7U));
+            return chance(stream, lo) && (log2 <= 7U || chance(stream + 1U, static_cast<std::uint8_t>(log2 - 7U)));
+        };
+        const auto same = [&](std::int64_t cx, std::int64_t cy) { return cursor.visible(cx, cy) == material; };
+        const auto filled = [&](std::int64_t cx, std::int64_t cy) { return cursor.visible(cx, cy) != Material::Empty; };
+        const auto d = deterministic_direction(x, y);
+        if (p.clump_freeze) {
+            // Diffusion-limited aggregation: frozen grains never move; a loose
+            // grain freezes on ground or on touching any frozen grain (8-way),
+            // and otherwise falls with a random sideways jitter.
+            if ((b & 1U) != 0U) return changed;
+            bool freeze = filled(x, y + 1) && !same(x, y + 1);
+            for (std::int64_t oy = -1; oy <= 1 && !freeze; ++oy)
+                for (std::int64_t ox = -1; ox <= 1 && !freeze; ++ox)
+                    freeze = (ox != 0 || oy != 0) && same(x + ox, y + oy) && (state_b(x + ox, y + oy) & 1U) != 0U;
+            if (freeze) {
+                b = static_cast<std::uint8_t>(b | 1U);
+                commit();
+                return changed;
+            }
+            keep_cell_active(x, y, effects);
+            const auto r = deterministic_random(x, y, 252U) & 3U;
+            const std::int64_t jx = r == 2U ? 1 : (r == 3U ? -1 : 0);
+            if (try_move(material, x, y, x + jx, y + (r == 2U || r == 3U ? 0 : 1), false, effects)) return true;
+            return try_move(material, x, y, x, y + 1, false, effects) || changed;
+        }
+        if (!filled(x, y + 1)) {
+            bool held = false;
+            for (const std::int64_t side : {std::int64_t{-1}, std::int64_t{1}}) {
+                const auto beside = cursor.visible(x + side, y);
+                if (p.clump_any && beside != Material::Empty && beside != material) held = true;
+                if (beside != material) continue;
+                // Rests on anything, including a same grain: staircases of
+                // grains support each other, which is what lets diagonal
+                // beams stand (crumbling slowly) where Lattice would drop them.
+                if (filled(x + side, y + 1)) held = true;
+                else if (p.clump_reach >= 2U && same(x + 2 * side, y) && filled(x + 2 * side, y + 1)) held = true;
+            }
+            if (p.clump_any && filled(x, y - 1) && !same(x, y - 1)) held = true;  // ceiling
+            if (held && (p.clump_reach != 0U || p.clump_any)) {
+                if (p.crumble_chance_log2 == 0U) return changed;
+                keep_cell_active(x, y, effects);
+                if (!rare(250U, p.crumble_chance_log2)) return changed;
+            }
+        } else if (p.clump_reach != 0U && (same(x - 1, y) || same(x + 1, y) ||
+                                          (p.clump_any && (filled(x - 1, y) || filled(x + 1, y))))) {
+            // Bound grains on a surface do not slide (they crumble instead),
+            // or beams would slip apart diagonally.
+            if (p.crumble_chance_log2 == 0U) return changed;
+            keep_cell_active(x, y, effects);
+            if (!rare(250U, p.crumble_chance_log2)) return changed;
+        } else if (p.gather_radius != 0U) {
+            // Gather: a resting grain with fewer than two same 4-neighbours
+            // creeps one cell toward a sensed same grain on its level.
+            unsigned mates = 0;
+            for (const auto& s : kBehaviourStep) mates += same(x + s[0], y + s[1]) ? 1U : 0U;
+            if (mates < 2U) {
+                keep_cell_active(x, y, effects);
+                if (chance(253U, 2U)) {
+                    const auto radius = static_cast<std::int64_t>(p.gather_radius);
+                    const auto ox = static_cast<std::int64_t>(deterministic_random(x, y, 254U) % (2 * radius + 1)) - radius;
+                    if ((ox > 1 || ox < -1) && same(x + ox, y)) {
+                        const std::int64_t step = ox > 0 ? 1 : -1;
+                        if (!filled(x + step, y) && filled(x + step, y + 1) &&
+                            try_move(material, x, y, x + step, y, false, effects)) return true;
+                    }
+                }
+            }
+        }
+        if (try_move(material, x, y, x, y + 1, true, effects)) return true;
+        if (p.clump_slide_log2 != 0U && !chance(255U, p.clump_slide_log2)) return changed;
+        if (try_move(material, x, y, x + d, y + 1, true, effects)) return true;
+        return try_move(material, x, y, x - d, y + 1, true, effects) || changed;
+    }
 
     // --- Life cycle: Metabolise, Replicate -------------------------------
     // Living cells stay scheduled (they eat and starve even when settled);

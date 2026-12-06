@@ -117,7 +117,29 @@ Primitive change: roles never target the material itself. `find_touching` and Se
 | Extruder node | Signal; each pulse extrudes Scaffold foam into empty neighbours | pulsar moss → extruder builds foam |
 | Arc coil | Signal; each pulse throws Sparks into empty neighbours | pulsar moss → arc coil → one-cell gap → fuse wire → Gunpowder lit |
 
-**Collection summary:** 16 provisional materials, IDs 132-147:
+### Sixth round: self-clumping powders (IDs 148-151)
+**New `Clump` primitive.** It runs alone and owns `state_b` bit 0. Its options:
+- reach-based hold over gaps, where a grain may rest on a same grain, so staircases support each other;
+- rare crumble, up to 1 in 2^14;
+- reduced sliding;
+- `clump_any`, which sticks to walls and ceilings;
+- `gather_radius`, where loose resting grains creep toward each other;
+- `clump_freeze`, for diffusion-limited aggregation.
+
+Bound grains on a surface do not slide; otherwise beams slipped apart diagonally. `kMaxBehaviourProfiles` was raised to 24, and 20 are used.
+
+The Clump materials are declared movable `Solid`. As `Powder`, staircase beams still collapsed in a test, but the cause turned out to be crumble cascades, so the state choice is precautionary.
+
+| Material | Profile | Tested behaviour |
+|---|---|---|
+| Cling sand | reach 2, crumble 1/16384, slide 1/16 | a 2-thick diagonal beam of 40 grains rising from the floor stands for 200 ticks; a lone floating grain falls. This preserves the owner-liked ENDAMPEN "slowly crumbling diagonal beam" behaviour as its own material, separately from wet Sand. |
+| Magnet grit | reach 1, gather radius 8 | 37 isolated grains on the floor: 0 isolated after 2,000 ticks |
+| Tar pellet | `clump_any`, crumble 1/1024 | sticks to a wall side and to a ceiling for 100 ticks |
+| Frost bloom | DLA freeze | 12 waves of 14 jittering grains grow a frozen tree 25 cells tall |
+
+Tuning note: one crumbling grain drops every grain it supported, so beam crumble must be much rarer than per-grain intuition suggests. 1 in 2048 collapsed half a 40-grain beam within 200 ticks.
+
+**Collection summary:** 20 provisional materials, IDs 132-151 (the four Clump powders are listed above):
 - **Creatures:** nanite swarm, synth-ant, rust mite, firefighter drone, hunter wasp.
 - **Structure:** scaffold foam, brine coral.
 - **Circuits:** fuse wire, tripwire gel, pulsar moss, gate wax, wet-sense moss, arc coil.

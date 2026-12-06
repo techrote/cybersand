@@ -2000,7 +2000,7 @@ void test_sandspiel_material_catalog() {
     }
 
     const auto descriptors = cybersand::MaterialRules::descriptors();
-    require(descriptors.size() == 148, "MaterialRules descriptor span has the wrong extent");
+    require(descriptors.size() == 152, "MaterialRules descriptor span has the wrong extent");
     cybersand_material_info info{};
     require(cybersand_material_get_info(static_cast<std::uint16_t>(Material::Lava), &info) == 1,
             "C API could not query imported material information");
@@ -2271,7 +2271,7 @@ void test_building_level_snapshot_round_trip() {
     }
 
     for (const std::int32_t invalid_id : {
-             -1, 10, 148, 255, 256, 65536,
+             -1, 10, 152, 255, 256, 65536,
              std::numeric_limits<std::int32_t>::min(),
              std::numeric_limits<std::int32_t>::max()}) {
         require(!cybersand::demo::valid_material(invalid_id),
@@ -2288,7 +2288,7 @@ void test_building_level_snapshot_round_trip() {
     // Put the bad value at the end so validation must inspect the entire
     // payload before a replacement World can be constructed.
     const auto last_cell = bytes.size() - cybersand::demo::kCellBytes;
-    for (const auto invalid_id : std::array<std::uint8_t, 3>{10U, 148U, 255U}) {
+    for (const auto invalid_id : std::array<std::uint8_t, 3>{10U, 152U, 255U}) {
         bytes[last_cell] = invalid_id;
         bool rejected = false;
         try {
@@ -3865,6 +3865,78 @@ void test_active_materials() {
         world.set(47, 99, Material::Wall);
         for (int tick = 0; tick < 120; ++tick) (void)world.tick();
         require(world.stored_material(46, 99) != Material::Gunpowder, "arc coil did not bridge the gap");
+    }
+    // Cling sand: a diagonal staircase beam stands; a lone floating row falls.
+    {
+        World world = floor_world();
+        install(world);
+        for (std::int64_t i = 0; i < 20; ++i) {  // 2-thick beam rising from the floor
+            world.set(40 + i, 99 - i, Material::ClingSand);
+            world.set(41 + i, 99 - i, Material::ClingSand);
+        }
+        world.set(90, 50, Material::ClingSand);
+        for (int tick = 0; tick < 200; ++tick) {
+            (void)world.tick();
+        }
+        std::size_t standing = 0;
+        for (std::int64_t i = 0; i < 20; ++i)
+            standing += (world.stored_material(40 + i, 99 - i) == Material::ClingSand) +
+                        (world.stored_material(41 + i, 99 - i) == Material::ClingSand);
+        std::size_t left = 0;
+        for (std::int64_t i = 0; i < 20; ++i) left += world.stored_material(40 + i, 99 - i) == Material::ClingSand;
+        std::printf("cling beam=%d/40 left=%d floor=%d ", int(standing), int(left), int(count(world, Material::ClingSand, 95, 100)));
+        require(standing >= 30, "cling sand beam collapsed");
+        require(world.stored_material(90, 50) != Material::ClingSand, "lone cling grain floated");
+    }
+    // Magnet grit: scattered grains gather into lumps.
+    {
+        World world = floor_world();
+        install(world);
+        for (std::int64_t x = 10; x < 120; x += 3) world.set(x, 99, Material::MagnetGrit);
+        std::size_t lonely_before = 0, lonely_after = 0;
+        const auto lonely = [&]() {
+            std::size_t n = 0;
+            for (std::int64_t y = 0; y < 100; ++y)
+                for (std::int64_t x = 0; x < 128; ++x)
+                    if (world.stored_material(x, y) == Material::MagnetGrit &&
+                        world.stored_material(x - 1, y) != Material::MagnetGrit &&
+                        world.stored_material(x + 1, y) != Material::MagnetGrit &&
+                        world.stored_material(x, y - 1) != Material::MagnetGrit &&
+                        world.stored_material(x, y + 1) != Material::MagnetGrit) ++n;
+            return n;
+        };
+        lonely_before = lonely();
+        for (int tick = 0; tick < 2000; ++tick) (void)world.tick();
+        lonely_after = lonely();
+        std::printf("grit lonely %d->%d ", int(lonely_before), int(lonely_after));
+        require(lonely_after * 2 < lonely_before, "magnet grit did not gather");
+    }
+    // Tar pellet: sticks to a wall side and to a ceiling.
+    {
+        World world = floor_world();
+        install(world);
+        for (std::int64_t y = 40; y < 100; ++y) world.set(60, y, Material::Wall);
+        world.set(61, 50, Material::TarPellet);
+        world.set(30, 3, Material::TarPellet);  // under the box ceiling (y = 2)
+        for (int tick = 0; tick < 100; ++tick) (void)world.tick();
+        require(world.stored_material(61, 50) == Material::TarPellet, "tar did not stick to the wall");
+        require(world.stored_material(30, 3) == Material::TarPellet, "tar did not stick to the ceiling");
+    }
+    // Frost bloom: falling grains freeze into a tree taller than one cell.
+    {
+        World world = floor_world();
+        install(world);
+        for (int wave = 0; wave < 12; ++wave) {
+            for (std::int64_t x = 50; x < 78; x += 2) world.set(x, 20, Material::FrostBloom);
+            for (int tick = 0; tick < 120; ++tick) (void)world.tick();
+        }
+        std::int64_t top = 100;
+        for (std::int64_t y = 0; y < 100; ++y)
+            for (std::int64_t x = 0; x < 128; ++x)
+                if (world.stored_material(x, y) == Material::FrostBloom && (world.stored_state_b(x, y) & 1U) != 0U)
+                    top = std::min(top, y);
+        std::printf("frost top=%d count=%d ", int(top), int(count(world, Material::FrostBloom)));
+        require(top < 95, "frost bloom did not grow upward");
     }
 }
 

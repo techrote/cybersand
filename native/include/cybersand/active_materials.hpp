@@ -27,8 +27,8 @@ namespace cybersand {
     return set;
 }
 
-[[nodiscard]] constexpr std::array<BehaviourProfile, 16> active_material_profiles() noexcept {
-    std::array<BehaviourProfile, 16> rows{};
+[[nodiscard]] constexpr std::array<BehaviourProfile, 20> active_material_profiles() noexcept {
+    std::array<BehaviourProfile, 20> rows{};
 
     // Nanite swarm: flying flock drawn to Metal, scattering from heat.
     auto& nanite = rows[0];
@@ -219,6 +219,43 @@ namespace cybersand {
     arc.signal_target.add(Material::Empty);
     arc.signal_product = Material::Spark;
     arc.refractory = 16;
+
+    // Self-clumping powders (Clump primitive).
+    // Cling sand: the owner's favourite ENDAMPEN accident kept as its own
+    // material. Grains bound sideways to resting grains hold, so diagonal
+    // staircase beams and short overhangs stand and crumble away slowly.
+    auto& cling = rows[16];
+    cling.material = Material::ClingSand;
+    cling.primitives = kBehaveClump;
+    cling.clump_reach = 2;
+    cling.crumble_chance_log2 = 14;  // one loss can drop everything above it, so keep it rare
+    cling.clump_slide_log2 = 4;
+
+    // Magnet grit: loose resting grains creep toward each other and gather
+    // into lumps.
+    auto& grit = rows[17];
+    grit.material = Material::MagnetGrit;
+    grit.primitives = kBehaveClump;
+    grit.clump_reach = 1;
+    grit.gather_radius = 8;
+    grit.clump_slide_log2 = 2;
+
+    // Tar pellets: stick to walls, ceilings and each other, and drip off
+    // slowly.
+    auto& tar = rows[18];
+    tar.material = Material::TarPellet;
+    tar.primitives = kBehaveClump;
+    tar.clump_reach = 1;
+    tar.clump_any = true;
+    tar.crumble_chance_log2 = 10;
+    tar.clump_slide_log2 = 6;
+
+    // Frost bloom: diffusion-limited aggregation. Jittering grains freeze on
+    // touching the frozen crystal, growing branching snowflake trees.
+    auto& frost = rows[19];
+    frost.material = Material::FrostBloom;
+    frost.primitives = kBehaveClump;
+    frost.clump_freeze = true;
 
     return rows;
 }

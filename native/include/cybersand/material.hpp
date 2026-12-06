@@ -165,6 +165,10 @@ enum class Material : std::uint8_t {
     WetSenseMoss = 145,
     ExtruderNode = 146,
     ArcCoil = 147,
+    ClingSand = 148,
+    MagnetGrit = 149,
+    TarPellet = 150,
+    FrostBloom = 151,
 };
 
 enum class MaterialState : std::uint8_t {
@@ -246,7 +250,7 @@ struct MaterialDefinition {
     std::uint8_t viscosity_index;
 };
 
-inline constexpr std::array<MaterialDefinition, 148> kMaterialDefinitions{{
+inline constexpr std::array<MaterialDefinition, 152> kMaterialDefinitions{{
     {"empty", MaterialState::Empty, 0, {8, 11, 18, 255}, false, true, true,
      RuleKernel::None, 0, 0, 0, DensityMotion::None, false, LateralFlowMode::None, 0},
     {"wall", MaterialState::Solid, 65'535, {82, 91, 106, 255}, false, true, true,
@@ -554,6 +558,17 @@ inline constexpr std::array<MaterialDefinition, 148> kMaterialDefinitions{{
      RuleKernel::None, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
     {"arc-coil", MaterialState::Solid, 4'000, {200, 120, 255, 255}, false, true, true,
      RuleKernel::None, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    // Clump materials are movable "solids" so generic powder handling leaves
+    // their motion to the Clump primitive (as Powder, staircase beams were
+    // toppled outside the behaviour code).
+    {"cling-sand", MaterialState::Solid, 1'700, {150, 120, 70, 255}, true, true, true,
+     RuleKernel::None, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"magnet-grit", MaterialState::Solid, 4'000, {80, 80, 95, 255}, true, true, true,
+     RuleKernel::None, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"tar-pellet", MaterialState::Solid, 1'200, {35, 30, 28, 255}, true, true, true,
+     RuleKernel::None, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"frost-bloom", MaterialState::Solid, 300, {215, 240, 255, 255}, true, true, true,
+     RuleKernel::None, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
 }};
 
 [[nodiscard]] constexpr const MaterialDefinition& material_definition(Material material) noexcept {
@@ -567,7 +582,7 @@ inline constexpr std::array<MaterialDefinition, 148> kMaterialDefinitions{{
 
 inline constexpr Material kFirstBuildingMaterial = Material::PinePlanks;
 inline constexpr Material kLastBuildingMaterial = Material::HeatShieldTile;
-inline constexpr Material kLastMaterial = Material::ArcCoil;
+inline constexpr Material kLastMaterial = Material::FrostBloom;
 static_assert(static_cast<std::size_t>(kLastMaterial) + 1U == kMaterialDefinitions.size());
 
 static_assert(sizeof(Material) == 1, "material identifiers must remain byte-sized");
