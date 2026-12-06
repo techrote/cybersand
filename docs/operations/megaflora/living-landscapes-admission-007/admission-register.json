@@ -1,0 +1,169 @@
+{
+  "schema": "cybersand.megaflora-007.admission-register.v1",
+  "disposition": "Draft/HOLD",
+  "authorization": {
+    "owner": "prospective replacement authorised in mission 007",
+    "historical_requirement": "original-early-cut-rest-precondition",
+    "historical_status": "FAIL",
+    "prospective_status": "SUPERSEDED",
+    "historical_executable": "native/bench/megaflora_scale.cpp",
+    "historical_blob": "7fb023437c85beb422122c1d4604771c3e3cf411",
+    "historical_evidence": "https://github.com/techrote/cybersand/actions/runs/47552595270",
+    "donor": "fb1af694fff8c2756925ac7328abaad68025dde3"
+  },
+  "successors": {
+    "A": {
+      "id": "fixed-time-disturbance",
+      "status": "PASS",
+      "cut_before_update": 8192,
+      "final_update": 16384,
+      "post_damage_updates": 8193,
+      "pre_cut_rest_required": false,
+      "evidence": {
+        "platform": "linux",
+        "run_id": 47589316245,
+        "artifact_id": 15962203501,
+        "candidate_source": "023fd847a904a1e05d549acd3de6c7178445145a",
+        "apparatus_ref": "023fd847a904a1e05d549acd3de6c7178445145a",
+        "summary_sha256": "b5e379f1c8b02345734dc576c1de957b466664b6fc6645874650f5c334d01bc2",
+        "report_sha256": "a5d9e0cfe7325c7ee335d0fac9e8eab10dd4c5e87673a9c88c44489e13d3de11",
+        "workers": [
+          1,
+          4
+        ],
+        "source_and_worker_checkpoint_equivalence": "PASS"
+      },
+      "observation": {
+        "pre_cut_tick": 8191,
+        "pre_cut_visited_cells": 1703,
+        "pre_cut_moved_cells": 61,
+        "pre_cut_active_blocks": 16,
+        "removed_flora_cells": 2670,
+        "exact_cut_botanical_credit_removed": 10900,
+        "first_inactive_boundary": 8881,
+        "first_zero_work_update": 8882,
+        "last_active_tick_after_cut": 8881,
+        "erased_sites_ever_occupied": 2065,
+        "erased_sites_occupied_at_end": 2006,
+        "final_flora": 58246,
+        "final_stored_resource": 1215226,
+        "final_consecutive_zero_work_updates": 7503
+      }
+    },
+    "B": {
+      "id": "matched-post-damage",
+      "status": "PASS",
+      "quiet_updates": 256,
+      "max_maturity_update": 16384,
+      "cut": "immediately before next update",
+      "post_damage_updates": 8193,
+      "quiet_predicate": [
+        "visited_cells == 0",
+        "active_blocks_after == 0",
+        "all authoritative stored tuples equal before and after each qualifying update"
+      ],
+      "evidence": {
+        "platform": "linux",
+        "run_id": 47589316245,
+        "artifact_id": 15962203501,
+        "candidate_source": "023fd847a904a1e05d549acd3de6c7178445145a",
+        "apparatus_ref": "023fd847a904a1e05d549acd3de6c7178445145a",
+        "summary_sha256": "b5e379f1c8b02345734dc576c1de957b466664b6fc6645874650f5c334d01bc2",
+        "report_sha256": "a5d9e0cfe7325c7ee335d0fac9e8eab10dd4c5e87673a9c88c44489e13d3de11",
+        "workers": [
+          1,
+          4
+        ],
+        "source_and_worker_checkpoint_equivalence": "PASS"
+      },
+      "observation": {
+        "first_inactive_boundary": 8293,
+        "first_zero_work_update": 8294,
+        "qualifying_start_update": 8294,
+        "qualifying_updates": 256,
+        "maturity_stored_tuple_equality": true,
+        "cut_before_update": 8550,
+        "completed_update": 16742,
+        "post_damage_updates": 8193,
+        "pre_cut_visited_cells": 0,
+        "pre_cut_active_blocks": 0,
+        "removed_flora_cells": 2670,
+        "exact_cut_botanical_credit_removed": 10900,
+        "last_active_tick_after_cut": 9241,
+        "erased_sites_ever_occupied": 2069,
+        "erased_sites_occupied_at_end": 2010,
+        "final_flora": 58255,
+        "final_stored_resource": 1215217,
+        "final_consecutive_zero_work_updates": 7501
+      }
+    }
+  },
+  "geometry": [
+    256,
+    789,
+    1536,
+    3
+  ],
+  "recipe_sha256": "e7bc61611d28a096f6f63e08641e9d5c75e1919bb34cc56b78fdaf852f1655fa",
+  "required_workers": [
+    1,
+    4
+  ],
+  "runner": "tools/megaflora_performance/admission_007.py",
+  "reader": "tools/megaflora_performance/admission_007_review.py",
+  "native_selection": {
+    "selected_for_further_qualification": "5e8e6b2f80a40c41bad7323a9f3a13754389f167",
+    "status": "SELECTED_FOR_DRAFT_QUALIFICATION_NOT_PRODUCTION_QUALIFIED",
+    "reason": "B1 local fungal regression and hosted forest rest degradation; B2 forest tail; retained original adverse populations",
+    "B1": "642c1e7d6ab7079338d4d3d4bc62993864257358",
+    "B2": "8825f6c9314ad5c772668dd1761018f9def6473b",
+    "frozen_candidate": "023fd847a904a1e05d549acd3de6c7178445145a",
+    "native_include_tree": "d6c0d28bfcceec1ad2a049e1ba54b7387e7b802c",
+    "native_src_tree": "31811d85ae53669f6b9dc0d0dfb637dd4e07cc78",
+    "baseline_native_tree_identity": "PASS",
+    "performance_selection_document": "docs/operations/megaflora/living-landscapes-admission-007/performance-selection.md"
+  },
+  "unrelated_gates": {
+    "status": "UNCHANGED_NOT_WAIVED",
+    "ordinary_median_retention": 0.95,
+    "ordinary_p99_ceiling": 1.1,
+    "windows_graphical": "FAIL_AT_A50E9AAD",
+    "portable_windows": "IN_PROGRESS_RUN_47593862872",
+    "physical_owner_acceptance": false,
+    "windows_graphical_historical": "FAIL_AT_A50E9AAD_3870_OF_4096_AT_1200_749S",
+    "windows_graphical_current": "ORIGINAL_006_GRAPHICAL_STEP_PASS_AT_023FD847__007_FUNCTIONAL_JOB_IN_PROGRESS",
+    "windows_science_current": "CORRECTED_FROZEN_SOURCE_REPLAY_IN_PROGRESS_RUN_47593862872",
+    "production_runtime_publication": "NOT_AUTHORIZED_NOT_PERFORMED",
+    "automatic_merge": false,
+    "ready_promotion": false
+  },
+  "historical_register": "docs/audits/material-renaissance-admission-closure-003/historical-admission-register.json",
+  "scientific_acceptance": {
+    "status": "PASS_SUCCESSORS_HISTORICAL_FAILURE_RETAINED",
+    "historical_refusals": 4,
+    "original_requirement_outcomes": {
+      "botanical-original-costs": "FAIL",
+      "original-early-cut-rest-precondition": "FAIL"
+    },
+    "prospective_supersession_authorized": true,
+    "original_requirement_changed": false,
+    "required_worker_population_complete": true,
+    "timing_is_primary_performance_evidence": false,
+    "biological_lineage_claim": false
+  },
+  "current_ordinary_tail": {
+    "historical_status": "FAIL_RETAINED",
+    "historical_amd_epyc_7763_active_liquids_512_w4_p99_ratio": 1.1119136211877647,
+    "current_same_hardware_status": "PASS",
+    "current_run_id": 47510979262,
+    "current_artifact_id": 15929979341,
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "workers": 4,
+    "active_liquids_512_w4_throughput_retention": 0.9858388479018267,
+    "active_liquids_512_w4_p99_ratio": 1.0068244090826448,
+    "allocation_min_retention": 0.9858388479018267,
+    "allocation_max_p99_ratio": 1.0530537464919683,
+    "tuple_identity": "PASS"
+  },
+  "last_updated_head": "a0f6b3ca3820da9d03ea349bea35f27b993952c9"
+}
