@@ -1,7 +1,7 @@
 # Cumulative portable delivery implementation
 
 Disposition: **Experimental / Draft / HOLD**. The assembler and independent
-consumer are implemented. Local qualification covers Python syntax and twenty
+consumer are implemented. Local qualification covers Python syntax and twenty-eight
 bounded custody controls only. **No Windows executable, delivered archive,
 PowerShell launch, or extracted application campaign was executed by this
 specialist.** Actual source-matched Windows construction and execution remain
@@ -144,6 +144,42 @@ or interrupted. Results are written incrementally to qualification.json; the
 MAINLINE_FEATURE_PORTABLE_QUALIFICATION terminal record is successful only
 after the complete population.
 
+### Independent extraction jobs and full reduction
+
+The default --path-mode both retains the complete sequential execution above.
+CI can run two independent Windows jobs against the identical downloaded
+published artifact, using --path-mode short or --path-mode spaced. The selected
+root is required; the unused root may be omitted. Each job still runs all ten
+graphical interaction processes and one ordinary launcher, preserving every
+existing process deadline and qualification threshold. This divides the
+aggregate runtime across jobs without reducing the population.
+
+For the short job, use the same artifact/source/member arguments above with:
+
+    --path-mode short --short-root C:\cs-mf --output C:\evidence\mainline-feature-short
+
+For the spaced job:
+
+    --path-mode spaced --spaced-root "C:\CyberSand Feature Evaluation" --output C:\evidence\mainline-feature-spaced
+
+A successful single job records status=scope-passed, completed=true,
+portable_qualification_complete=false, ten graphical processes and one ordinary
+launcher. It does not claim the complete portable qualification. Download both
+qualification.json records and run the reducer, which may run on Linux:
+
+    python tools/mainline_feature/qualify_portable.py reduce --short-report downloaded/short/qualification.json --spaced-report downloaded/spaced/qualification.json --expected-source <final-40-character-commit> --expected-tree <final-40-character-tree> --artifact-sha256 <independently-authenticated-outer-sha256> --output evidence/portable-reduction.json
+
+The reducer requires exactly one complete short report and one complete spaced
+report, anchored to the expected source/tree and published outer hash. Both
+must also identify the same inner archive, native DLL, payload manifest and
+assembly record. Each must contain the full population, actual ordinary launch
+readiness/natural exit, immutable-payload verification, execution-register
+hashes, no errors and unchanged archive hashes. Missing or duplicate arms,
+source/byte mismatches, reduced populations and false completion claims fail.
+Only successful reduction declares the combined twenty graphical processes
+and two ordinary launches complete. The reduced record retains the hashes of
+both input reports. Reduction itself performs no application execution.
+
 ## Local controls and remaining validation
 
 Executed locally:
@@ -152,7 +188,7 @@ Executed locally:
     PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tools/mainline_feature -p test_portable.py -v
     git diff --check
 
-All twenty custody controls passed. They cover real ZIP round-trip/CRC hashing,
+All twenty-eight custody controls passed. They cover real ZIP round-trip/CRC hashing,
 unexpected files, wrong hashes, case aliases, unsafe Windows member names,
 linked members, refusing an existing extraction destination, exact generated
 import metadata, changes to authored import settings and UIDs, redirected
@@ -161,6 +197,10 @@ source artwork, source/runtime replacement and wrong-source/toolchain records.
 They also exercise same-path build-log retention, changed-log refusal, the
 retained VC stager's actual digest return and mutation refusal, and actual
 naturally exiting subprocesses with clean and deliberately erroneous logs.
+Additional split-path controls exercise path selection, exact full-population
+reduction, missing/duplicate/extra arms, every joined source/runtime/archive
+identity, incomplete or overclaimed reports, immutable-payload failure, failed
+ordinary readiness, and actual reducer CLI success/failure with input hashes.
 
 Independent review found that the initial consumer admitted arbitrary changes
 to existing import descriptors. This followup removes that allowance. Both the

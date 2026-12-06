@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import stat
 import struct
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -302,6 +303,138 @@ class PortableControls(unittest.TestCase):
             altered[key] = value
             with self.subTest(field=key), self.assertRaises(ValueError):
                 package.validate_build(source, runtime, altered)
+
+    def path_reports(self):
+        identity = {"source_commit": "a" * 40, "source_tree": "b" * 40, "outer_archive_sha256": "c" * 64,
+                    "inner_archive_sha256": "d" * 64, "native_sha256": "e" * 64,
+                    "manifest_sha256": "f" * 64, "assembly_sha256": "1" * 64}
+        reports = {}
+        for label, path in (("short", r"C:\cs-mf"), ("spaced", r"C:\CyberSand Feature Evaluation")):
+            launch = {"schema": "mainline-feature-owner-launch-v1", "mode": "scalar", "action": "Smoke",
+                      "natural_exit": True, "payload_unchanged": True,
+                      "source_commit": identity["source_commit"], "source_tree": identity["source_tree"],
+                      "native_sha256": identity["native_sha256"],
+                      "ready": {"ok": True, "workbench_installed": True, "first_requested_world_drawn": True,
+                                "scene_path": "res://main.tscn", "source": identity["source_commit"]}}
+            reports[label] = dict(identity, schema="mainline-feature-portable-qualification-v1", status="scope-passed",
+                completed=True, path_mode=label, requested_paths=[label], portable_qualification_complete=False,
+                expected_graphical_interaction_processes=10, expected_ordinary_launcher_processes=1,
+                graphical_interaction_processes=10, ordinary_launcher_processes=1, published_archives_unchanged=True,
+                disposition="Experimental / Draft / HOLD", errors=[], physical_owner_acceptance=False,
+                extractions=[{"label": label, "path": path, "status": "passed", "ordinary_launch": launch,
+                              "graphical_processes": 10, "ordinary_launcher_processes": 1,
+                              "immutable_payload_unchanged": True, "interaction_register_sha256": "2" * 64,
+                              "runtime_after_import_sha256": "3" * 64}])
+        return reports
+
+    def reduce_fixture(self, reports):
+        return qualify_portable.reduce_reports(reports, expected_source="a" * 40, expected_tree="b" * 40, artifact_sha256="c" * 64)
+
+    def test_path_modes_retain_both_complete_extractions(self):
+        short, spaced = self.root / "short", self.root / "spaced path"
+        output = self.root / "output"
+        for mode, roots, expected in (("both", (short, spaced), ["short", "spaced"]),
+                                      ("short", (short, None), ["short"]), ("spaced", (None, spaced), ["spaced"])):
+            with self.subTest(mode=mode):
+                selected = qualify_portable.select_extractions(mode, *roots, output)
+                self.assertEqual([label for label, path in selected], expected)
+
+    def test_path_modes_refuse_missing_or_mislabelled_paths(self):
+        short, spaced = self.root / "short", self.root / "spaced path"
+        for mode, roots in (("both", (short, None)), ("short", (None, spaced)), ("short", (spaced, None)),
+                            ("spaced", (None, short)), ("unreviewed", (short, spaced))):
+            with self.subTest(mode=mode, roots=roots), self.assertRaises(ValueError):
+                qualify_portable.select_extractions(mode, *roots, self.root / "output")
+
+    def test_portable_reduction_requires_both_complete_scopes(self):
+        result = self.reduce_fixture(self.path_reports())
+        self.assertEqual(result["status"], "passed")
+        self.assertTrue(result["completed"])
+        self.assertTrue(result["portable_qualification_complete"])
+        self.assertEqual(result["graphical_interaction_processes"], 20)
+        self.assertEqual(result["ordinary_launcher_processes"], 2)
+        self.assertEqual([entry["label"] for entry in result["extractions"]], ["short", "spaced"])
+        self.assertFalse(result["physical_owner_acceptance"])
+
+    def test_portable_reduction_refuses_missing_duplicate_or_extra_scopes(self):
+        reports = self.path_reports()
+        for altered in ({"short": reports["short"]},
+                        {"short": reports["short"], "spaced": reports["short"]},
+                        dict(reports, extra=reports["spaced"])):
+            with self.subTest(scopes=list(altered)), self.assertRaises(ValueError):
+                self.reduce_fixture(altered)
+
+    def test_portable_reduction_refuses_mixed_source_or_delivered_bytes(self):
+        for field in ("source_commit", "source_tree", "outer_archive_sha256", "inner_archive_sha256",
+                      "native_sha256", "manifest_sha256", "assembly_sha256"):
+            altered = self.path_reports()
+            altered["spaced"][field] = "9" * len(altered["spaced"][field])
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                self.reduce_fixture(altered)
+        altered = self.path_reports()
+        for report in altered.values():
+            report["source_commit"] = "9" * 40
+        with self.assertRaisesRegex(ValueError, "expected custody"):
+            self.reduce_fixture(altered)
+
+    def test_portable_reduction_refuses_incomplete_or_overclaimed_reports(self):
+        changes = (("status", "passed"), ("completed", False), ("portable_qualification_complete", True),
+                   ("errors", ["adverse result"]), ("published_archives_unchanged", False),
+                   ("physical_owner_acceptance", True), ("disposition", "Ready"),
+                   ("graphical_interaction_processes", 9), ("ordinary_launcher_processes", 0),
+                   ("ordinary_launcher_processes", True), ("expected_graphical_interaction_processes", 9),
+                   ("expected_ordinary_launcher_processes", 0), ("extractions", []))
+        for field, value in changes:
+            altered = self.path_reports()
+            altered["short"][field] = value
+            with self.subTest(field=field, value=value), self.assertRaises(ValueError):
+                self.reduce_fixture(altered)
+        for field, value in (("immutable_payload_unchanged", False), ("graphical_processes", 9),
+                             ("ordinary_launcher_processes", True), ("path", "C:\\path with spaces"),
+                             ("interaction_register_sha256", "missing"), ("runtime_after_import_sha256", None)):
+            altered = self.path_reports()
+            altered["short"]["extractions"][0][field] = value
+            with self.subTest(extraction_field=field), self.assertRaises(ValueError):
+                self.reduce_fixture(altered)
+
+    def test_portable_reduction_refuses_failed_ordinary_launch_or_readiness(self):
+        for field, value in (("natural_exit", False), ("payload_unchanged", False), ("mode", "native-burst"),
+                             ("action", "Open"), ("source_commit", "9" * 40)):
+            altered = self.path_reports()
+            altered["spaced"]["extractions"][0]["ordinary_launch"][field] = value
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                self.reduce_fixture(altered)
+        for field in ("ok", "workbench_installed", "first_requested_world_drawn"):
+            altered = self.path_reports()
+            altered["spaced"]["extractions"][0]["ordinary_launch"]["ready"][field] = False
+            with self.subTest(readiness=field), self.assertRaises(ValueError):
+                self.reduce_fixture(altered)
+
+    def test_portable_reduction_cli_retains_report_hashes_and_refuses_missing_arm(self):
+        paths = {label: self.root / (label + ".json") for label in ("short", "spaced")}
+        for label, report in self.path_reports().items():
+            package.write(paths[label], report)
+        output = self.root / "reduced.json"
+        command = [sys.executable, str(ROOT / "tools/mainline_feature/qualify_portable.py"), "reduce",
+                   "--short-report", str(paths["short"]), "--spaced-report", str(paths["spaced"]),
+                   "--expected-source", "a" * 40, "--expected-tree", "b" * 40, "--artifact-sha256", "c" * 64,
+                   "--output", str(output)]
+        result = subprocess.run(command, capture_output=True, text=True, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        report = package.read(output)
+        self.assertTrue(report["portable_qualification_complete"])
+        self.assertEqual({label: row["sha256"] for label, row in report["source_reports"].items()},
+                         {label: package.sha(path) for label, path in paths.items()})
+        paths["spaced"].unlink()
+        command[-1] = str(self.root / "refused.json")
+        result = subprocess.run(command, capture_output=True, text=True, timeout=30)
+        self.assertNotEqual(result.returncode, 0)
+        failed = package.read(self.root / "refused.json")
+        self.assertEqual(failed["status"], "failed")
+        self.assertFalse(failed["completed"])
+        self.assertFalse(failed["portable_qualification_complete"])
+        self.assertTrue(failed["errors"])
+
 
 if __name__ == "__main__":
     unittest.main()
