@@ -2,7 +2,7 @@ name: Cumulative runtime delivery preflight (candidate only)
 
 on:
   push:
-    branches: [integration/cumulative-foundation-performance-closure-002]
+    branches: [integration/cumulative-foundation-performance-closure-002, research/foundation-workbench-startup-002]
     paths:
       - '.github/workflows/cumulative-runtime-delivery-001.yml'
       - 'tools/cumulative_runtime_preflight/**'
@@ -300,6 +300,164 @@ jobs:
         with:
           name: rapier-production-application-linux-${{ github.run_id }}-${{ github.run_attempt }}
           path: build/rapier-production-app/
+          retention-days: 90
+          if-no-files-found: error
+
+  windows-original-retained-water:
+    needs: native-build
+    runs-on: windows-2022
+    # Original 1200-second case, unchanged 90-second startup assertion, plus acquisition/import.
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve exact source line endings
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Prepare verified pinned Windows engine
+        id: engine
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/godot.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+          python - <<'PYENGINE'
+          import json, os, sys
+          from pathlib import Path
+          sys.path.insert(0, 'tools/rapier_synthesis')
+          from qualify import prepare_engine
+          binary, identity = prepare_engine(Path(os.environ['RUNNER_TEMP']) / 'godot.zip')
+          output = Path('build/rapier-production-app').resolve()
+          output.mkdir(parents=True, exist_ok=True)
+          (output / 'engine.json').write_text(json.dumps(identity, indent=2) + '\n')
+          selection = json.loads(Path('tools/cumulative_mechanical/runtime-selection.json').read_text())
+          with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as env:
+              env.write('GODOT_BIN=' + str(binary) + '\n')
+              env.write('BACKEND_BUILD_SOURCE=' + selection['platforms']['windows']['backend']['source'] + '\n')
+              env.write('CYBERSAND_PRODUCTION_CAPTURE=' + str(output / 'graphical-images') + '\n')
+              env.write('CYBERSAND_CUMULATIVE_CAPTURE=' + str(output / 'cumulative-images') + '\n')
+          PYENGINE
+      - name: Materialize exact retained Windows references and ordinary application tool
+        id: lfs
+        run: |
+          python tools/ci/materialize_lfs.py --expected-source "$GITHUB_SHA" --output build/rapier-production-app/lfs \
+            --include godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll \
+            --include godot/tools/gentek_reciprocal.exe
+      - name: Preserve original Windows acquisition failure diagnostics
+        if: failure() && steps.lfs.outcome == 'failure'
+        shell: pwsh
+        run: |
+          $target = Join-Path $env:GITHUB_WORKSPACE 'godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll'
+          $record = @{ path = $target; exists = (Test-Path -LiteralPath $target); lfs = (& git lfs version) }
+          $file = Get-Item -LiteralPath $target -Force -ErrorAction SilentlyContinue
+          if ($file) { $record.file = @{ length = $file.Length; attributes = "$($file.Attributes)"; link = $file.LinkType } }
+          try { $record.directory_acl = (Get-Acl -LiteralPath (Split-Path $target)).Sddl } catch { $record.acl_error = "$($_.Exception.Message)" }
+          try {
+            $record.protection_events = @(Get-WinEvent -FilterHashtable @{LogName='Microsoft-Windows-Windows Defender/Operational'; StartTime=(Get-Date).AddHours(-1)} -ErrorAction Stop |
+              Where-Object { $_.Message -like '*cybersand*' } | Select-Object TimeCreated, Id, Message)
+          } catch { $record.protection_query_error = "$($_.Exception.Message)" }
+          $record | ConvertTo-Json -Depth 6 | Set-Content -Encoding utf8 build/rapier-production-app/lfs/windows-diagnostics.json
+      - name: Prepare ordinary documentation companions for candidate execution
+        run: python tools/ci/prepare_documentation_companions.py --output build/rapier-production-app/documentation-companions.json
+      - name: Verify process memory sampling and handle lifetime on this host
+        id: process_memory
+        run: python -m unittest discover -s tools/rapier_mechanical_consumers -p 'test_process_memory*.py'
+      - name: Fetch exact original backend and native archives
+        id: candidates
+        # This workflow qualifies candidates; committed publication remains a separate strict gate.
+        if: always() && steps.engine.outcome == 'success' && steps.lfs.outcome == 'success'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python tools/cumulative_runtime_preflight/custody.py select --platform windows --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --output build/rapier-production-app/current-selection.json
+          python tools/rapier_production/fetch_builds.py --selection build/rapier-production-app/current-selection.json --platform windows --output build/rapier-production-app/candidates
+          python tools/cumulative_runtime_preflight/custody.py verify --record build/rapier-production-app/candidates/native/native-input-custody.json --manifest build/rapier-production-app/candidates/native/native-candidate.json --platform windows
+      - name: Replay the complete original retained-water hold witness
+        if: always() && steps.engine.outcome == 'success' && steps.lfs.outcome == 'success' && steps.candidates.outcome == 'success'
+        run: |
+          python - <<'PYRETAINED'
+          import json, os, shutil, subprocess, sys
+          from pathlib import Path
+          root = Path.cwd().resolve()
+          sys.path[:0] = [str(root / 'tools/ci'), str(root / 'tools/rapier_production')]
+          import run_godot_regressions as runner
+          import run_windows_godot_regressions as windows
+          import native_runtime
+          import run_candidate_adversarial as admission
+          out = root / 'build/foundation-original-retained-water'
+          out.mkdir(parents=True, exist_ok=True)
+          report = {'scope': 'One unchanged original retained-water case; not full cumulative qualification',
+                    'completed': False, 'results': [], 'errors': []}
+          path = out / 'execution.json'
+          runner.write_json(path, report)
+          try:
+              source = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+              assert source == os.environ['GITHUB_SHA']
+              report.update(source_commit=source, source_tree=subprocess.check_output(
+                  ['git', 'rev-parse', 'HEAD^{tree}'], text=True).strip())
+              native = native_runtime.verify(root, root / 'build/rapier-production-app/candidates/native/native-candidate.json', 'windows')
+              godot = Path(os.environ['GODOT_BIN']).resolve(strict=True)
+              backend = admission.verify_build(root,
+                  root / 'build/rapier-production-app/candidates/backend/backend/rapier-build.json',
+                  os.environ['BACKEND_BUILD_SOURCE'], godot)
+              report.update(native_admission=native, backend_admission=backend,
+                            engine_sha256=runner.sha256(godot))
+              for identity in (native, backend):
+                  target = root / 'godot' / identity['runtime_path']
+                  shutil.copy2(identity['library'], target)
+                  assert runner.sha256(target) == identity['runtime_sha256']
+              original = [case for case in runner.discover_cases()
+                          if case.name == 'test_workbench_retained_water_hold_native']
+              assert len(original) == 1
+              case = original[0]
+              assert case.timeout == 1200.0 and case.requires_display
+              assert case.flags == ('--script', 'res://tests/test_workbench_retained_water_hold_native.gd')
+              assert runner.architecture_context.windows_applicable(case)
+              report['case_plan'] = runner.case_dict(case)
+              report['tested_inputs'] = windows.tested_inputs(root)
+              os.environ['CYBERSAND_SOURCE_REVISION'] = source
+              os.environ.update(runner.native_qualification_environment(native['runtime_sha256'], source))
+              contexts = runner.architecture_context.prepare_contexts(original, out)
+              import_case = runner.Case('import', ('--editor', '--quit'),
+                  runner.execution_policy.watchdog_seconds('godot_import_seconds'), 3.0)
+              for selected, role in ((import_case, 'preflight'), (case, 'case')):
+                  row, failed = runner.run_case(str(godot), selected, out, role,
+                      **runner.context_case_kwargs(selected, contexts, report['results']))
+                  row['retained_log_sha256'] = runner.sha256(out / row['log'])
+                  report['results'].append(row)
+                  runner.write_json(path, report)
+                  if failed and role == 'preflight':
+                      break
+              after = windows.tested_inputs(root)
+              report['source_drift'] = sorted(name for name in report['tested_inputs'].keys() | after.keys()
+                  if report['tested_inputs'].get(name) != after.get(name))
+              report['completed'] = [row['name'] for row in report['results']] == ['import', case.name]
+              report['passed'] = report['completed'] and not report['source_drift'] and all(
+                  row['status'] == 'passed' for row in report['results'])
+          except Exception as error:
+              report['errors'].append(str(error))
+              report['passed'] = False
+          runner.write_json(path, report)
+          print('Original retained-water:', 'PASS' if report.get('passed') else 'FAIL', flush=True)
+          raise SystemExit(0 if report.get('passed') else 1)
+          PYRETAINED
+      - name: Preserve every original retained-water log, capture and runtime receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: foundation-original-retained-water-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/foundation-original-retained-water/
+            build/rapier-production-app/
           retention-days: 90
           if-no-files-found: error
 
