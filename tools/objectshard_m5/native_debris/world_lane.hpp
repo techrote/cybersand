@@ -125,7 +125,13 @@ class Lane {
         std::size_t order{},waiting_on{std::numeric_limits<std::size_t>::max()};
         bool committed{};
     };
+    struct SweptPeerEvent {
+        std::size_t first{SIZE_MAX},second{SIZE_MAX};
+        ContactFraction entry{};
+    };
     std::vector<PreparedPiece> prepared_pieces_;
+    // At most one earliest incident event per carrier, reused each pass.
+    std::vector<SweptPeerEvent> peer_events_;
     std::vector<std::size_t> preparation_order_,peer_chain_;
     std::vector<std::int64_t> peer_incoming_,peer_outgoing_;
     std::vector<PeerVelocityBlock> peer_blocks_;
@@ -461,6 +467,20 @@ class Lane {
     }
     bool compatible_peer_sweeps() {
         if(live_.size()<2)return true;
+        auto contact_for=[&](std::size_t i,std::size_t j,Pos& from,Pos& to){
+            const auto a=floor_cell(live_[i].q),b=floor_cell(live_[j].q);
+            const auto ae=floor_cell(prepared_pieces_[i].target),be=floor_cell(prepared_pieces_[j].target);
+            from={(a.x-b.x)*Q+Q/2,(a.y-b.y)*Q+Q/2};
+            to={(ae.x-be.x)*Q+Q/2,(ae.y-be.y)*Q+Q/2};
+            return unit_square_contact(from,to,{0,0});
+        };
+        auto earlier=[&](const SweptPeerEvent& a,const SweptPeerEvent& b){
+            if(b.first==SIZE_MAX)return a.first!=SIZE_MAX;
+            if(a.first==SIZE_MAX)return false;
+            if(!(a.entry==b.entry))return a.entry<b.entry;
+            const auto af=key(floor_cell(live_[a.first].q)),bf=key(floor_cell(live_[b.first].q));
+            return af!=bf?af<bf:key(floor_cell(live_[a.second].q))<key(floor_cell(live_[b.second].q));
+        };
         for(unsigned pass=0;pass<=16;++pass){
         bool changed=false,unresolved=false;++stats_.peer_projection_passes;
         int min_x=std::numeric_limits<int>::max(),max_x=std::numeric_limits<int>::min();
@@ -471,6 +491,9 @@ class Lane {
             min_y=std::min(min_y,b.y-a.y);max_y=std::max(max_y,b.y-a.y);
         }
         if(min_x==max_x&&min_y==max_y)return true;
+        peer_events_.assign(live_.size(),SweptPeerEvent{});
+        // Discover without applying impulses. A later crossing must not
+        // overtake an earlier contact just because its carrier was admitted first.
         for(std::size_t i=0;i<live_.size();++i){
             const auto a=floor_cell(live_[i].q),end=floor_cell(prepared_pieces_[i].target);
             // Equal integer displacement on an axis keeps relative carrier
@@ -486,18 +509,29 @@ class Lane {
                 ++stats_.peer_pair_queries;
                 const auto found=claims_.find(key({x,y}));if(found==claims_.end()||found->second.index<=i)continue;
                 const auto j=found->second.index;
-                const auto b=floor_cell(live_[j].q),bend=floor_cell(prepared_pieces_[j].target);
-                const Pos from{(a.x-b.x)*Q+Q/2,(a.y-b.y)*Q+Q/2};
-                // Earlier pairs in this pass may have changed this carrier's endpoint.
-                // Revalidate the current sweep before applying another impulse.
-                const auto current_end=floor_cell(prepared_pieces_[i].target);
-                const Pos to{(current_end.x-bend.x)*Q+Q/2,(current_end.y-bend.y)*Q+Q/2};
-                const auto contact=unit_square_contact(from,to,{0,0});
+                const bool canonical=key(a)<key(floor_cell(live_[j].q));
+                const auto first=canonical?i:j,second=canonical?j:i;
+                Pos from{},to{};const auto contact=contact_for(first,second,from,to);
                 if(!contact.intersects)continue;
                 if(pass==16){unresolved=true;continue;}
-                if(project_swept_pair(i,j,contact,from,to))changed=true;
-                else unresolved=true;
+                const SweptPeerEvent event{first,second,contact.entry};
+                if(earlier(event,peer_events_[i]))peer_events_[i]=event;
+                if(earlier(event,peer_events_[j]))peer_events_[j]=event;
             }
+        }
+        std::sort(peer_events_.begin(),peer_events_.end(),earlier);
+        SweptPeerEvent previous{};
+        for(const auto& event:peer_events_){
+            if(event.first==SIZE_MAX)break;
+            if(event.first==previous.first&&event.second==previous.second)continue;
+            previous=event;
+            Pos from{},to{};const auto contact=contact_for(event.first,event.second,from,to);
+            // Changed times belong to a new discovery pass, not to a stale
+            // event's priority. Equal-time independent chains may proceed.
+            if(!contact.intersects)continue;
+            if(!(contact.entry==event.entry)){unresolved=true;continue;}
+            if(project_swept_pair(event.first,event.second,contact,from,to))changed=true;
+            else unresolved=true;
         }
         if(!changed){if(unresolved)++stats_.peer_sweep_holds;return !unresolved;}
         // Later swept impulses carry their own remaining-time fraction. Do
@@ -589,7 +623,7 @@ public:
         relocated_claim_nodes_.reserve(cap);relocated_piece_indices_.reserve(cap);
         if(uses_peer_mechanics()){
             prepared_pieces_.reserve(cap);preparation_order_.reserve(cap);peer_chain_.reserve(cap);
-            peer_incoming_.reserve(cap);peer_outgoing_.reserve(cap);peer_blocks_.reserve(cap);
+            peer_incoming_.reserve(cap);peer_outgoing_.reserve(cap);peer_blocks_.reserve(cap);peer_events_.reserve(cap);
         }
         mutation_frontier_=w.stored_mutation_frontier();
     }
@@ -718,7 +752,8 @@ public:
             claims_.bucket_count()*sizeof(void*)+claims_.size()*(sizeof(std::uint64_t)+sizeof(ClaimEntry))+
             relocated_claim_nodes_.capacity()*sizeof(ClaimNode)+relocated_piece_indices_.capacity()*sizeof(std::size_t)+
             prepared_pieces_.capacity()*sizeof(PreparedPiece)+(preparation_order_.capacity()+peer_chain_.capacity())*sizeof(std::size_t)+
-            (peer_incoming_.capacity()+peer_outgoing_.capacity())*sizeof(std::int64_t)+peer_blocks_.capacity()*sizeof(PeerVelocityBlock);
+            (peer_incoming_.capacity()+peer_outgoing_.capacity())*sizeof(std::int64_t)+peer_blocks_.capacity()*sizeof(PeerVelocityBlock)+
+            peer_events_.capacity()*sizeof(SweptPeerEvent);
     }
     // Explicit historical revoke-all control. Owner-mediated edits use the
     // watched boundary below. Standalone unwatched Worlds retain only the
