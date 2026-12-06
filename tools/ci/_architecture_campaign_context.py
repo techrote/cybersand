@@ -109,6 +109,9 @@ GRAPHICAL_CASES = PUBPRES_STOCK_GRAPHICAL_CASES | frozenset({
     # This existing ordinary application experiment explicitly requires real
     # rendered frames. Headless dispatch cannot qualify its original contract.
     "test_megaflora_performance_app",
+    # PLAY-UI005 contains five display-only popup/layout predicates. Keeping it
+    # headless silently omits those original obligations on both platforms.
+    "test_play_ui005_session_selection",
 })
 
 
@@ -155,7 +158,9 @@ def prepare_contexts(cases, output: Path) -> dict[str, dict[str, str]]:
         overrides = {name: str(root / relative) for name, relative in paths.items()}
         overrides.update({"APPDATA": str(profile / "appdata"),
                           "LOCALAPPDATA": str(profile / "localappdata"),
-                          "XDG_DATA_HOME": str(profile / "xdg-data")})
+                          "XDG_DATA_HOME": str(profile / "xdg-data"),
+                          "XDG_CONFIG_HOME": str(profile / "xdg-config"),
+                          "XDG_CACHE_HOME": str(profile / "xdg-cache")})
         if component in {"workbench-preferences", "workbench-canvas"}:
             # Match the dedicated Workbench qualification's exact profile layout.
             overrides.update(APPDATA=str(profile / "roaming"),
