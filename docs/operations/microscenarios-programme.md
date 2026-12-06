@@ -4,11 +4,16 @@ status: Planned
 document-kind: design
 scope: Canonical development-order graph for reusable exploratory MicroScenarios, anomaly triage, non-kinetic intermaterial-interaction authoring/tuning, and staged showcase work
 canonical-for: [microscenarios-programme, microscenarios-development-order, intermaterial-interaction-programme]
-last-reviewed: 2026-09-20
+last-reviewed: 2026-12-06
 related-documents: [experiment-tower.md, architecture-programme.md, ../reference/status-and-roadmap.md, ../reference/product-intent-and-priorities.md, ../MATERIAL_LAB.md, ../systems/flow-transport-and-profiles.md]
 ---
 
 # CyberSand MicroScenarios and intermaterial-interactions programme
+
+## Parallel portfolio convergence — 2026-12-06, Draft/HOLD
+
+The [portfolio dependency record](parallel-portfolio-convergence-001.md#external-join-boundary) retains the admitted foundation/five-feature join boundary. Native scenario commit receipts, requested-generation readiness and the original six repeated readiness runs plus lifecycle remain distinct obligations. Narrow corrections do not close the broader programme.
+
 
 > **Execution-order safety:** GitHub issue numbers are identifiers, **not a serial
 > development path**. Do not choose work because its number is lower/higher or

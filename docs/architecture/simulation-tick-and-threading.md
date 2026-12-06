@@ -6,10 +6,15 @@ status: Current
 scope: Desktop, Web and native stage ordering, fixed quanta, failure behavior and permitted thread access
 keywords: [fixed tick, desktop worker, Web synchronous, Rapier order, character order, tick failure, backlog]
 related-documents: [data-ownership-and-lifetimes.md, determinism-and-boundary-transfers.md, rigid-body-and-cellular-coupling.md, ../operations/web-threading.md]
-last-reviewed: 2026-11-18
+last-reviewed: 2026-12-06
 ---
 
 # Simulation tick and threading
+
+## Parallel portfolio convergence — 2026-12-06, Draft/HOLD
+
+The [material configuration boundary](../operations/parallel-portfolio-convergence-001.md#controls-and-native-ownership) is a value-only, generation-fenced mailbox on the existing exclusive native owner, serviced between turns including paused turns. Main reads copies. Authoring/replacement/lease custody fences admission; bounded terminal receipts survive until acknowledged. Existing snapshot retirement and failure rules remain.
+
 
 ## PLAY native worker observation and reference measurements
 

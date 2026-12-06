@@ -797,7 +797,14 @@ func approve_next(from_plan: bool = false) -> void:
 	var answer: Dictionary = panel.executor.submit_guarded(stage.operations,stage.scope,stage.guards,stage.allowed,
 		execution_context.source,bool(compiled.allow_destructive),int(stage.budget.candidate_cells))
 	if answer.get("status","") != "queued":
-		if not _construction_current():
+		# A competing human transaction may be admitted but not yet reflected
+		# in the completed native source revision. Retire the finite approval
+		# and its current-source projection now, not on a later poll.
+		# The acknowledged verified prefix remains historical evidence.
+		if from_plan and bool(answer.get("human_authoring_busy",false)):
+			stale = true
+			_clear_prediction("Finite continuation met pending human authoring. Inspect the resulting native source before further construction.")
+		elif not _construction_current():
 			stale = true
 			_clear_prediction("Native admission observed a changed source or owner policy.")
 		_refuse("native_stage_admission",str(answer.get("reason","Native stage refused.")))

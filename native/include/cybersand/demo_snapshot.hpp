@@ -35,6 +35,8 @@ inline void copy_level(World& world, std::span<std::uint8_t> bytes) {
     if (bytes.size() != kPayloadBytes) throw std::invalid_argument("Wrong snapshot buffer length");
     // CYSD1 has neither the uint16 overfill carrier nor retained face flux.
     // Refuse before clearing masks or touching the caller's output buffer.
+    if (world.has_material_primitives())
+        throw std::invalid_argument("experimental material state/configuration has no admitted CYSD1 export");
     if (world.wave_flow_enabled())
         throw std::invalid_argument("wave_flow_v1 CYSD1 state export is not admitted");
     // temperature() normally samples the occupancy mask. Remove only this
@@ -63,6 +65,9 @@ inline void copy_level(World& world, std::span<std::uint8_t> bytes) {
 
 [[nodiscard]] inline std::unique_ptr<World> reconstruct(
     const WorldConfig& config, std::span<const std::uint8_t> bytes) {
+    if (config.sand_wetting_enabled || config.absorption_state_owned || config.absorption_mechanisms != 0U ||
+        (config.behaviour_profiles && !config.behaviour_profiles->empty()))
+        throw std::invalid_argument("CYSD1 cannot reinterpret an ordinary save under experimental material profiles");
     if (config.wave_flow.enabled)
         throw std::invalid_argument("wave_flow_v1 CYSD1 state restore is not admitted");
     validate(bytes);  // Validate everything before allocating or changing a world.

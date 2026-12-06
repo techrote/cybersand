@@ -4,11 +4,16 @@ status: Current
 document-kind: reference
 scope: Current implementation map, unresolved correctness and policy decisions, and bounded next checkpoints
 canonical-for: [implementation-status, foundational-priorities, open-decisions]
-last-reviewed: 2026-12-05
+last-reviewed: 2026-12-06
 related-documents: [validation-evidence.md, invariants.md, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/development-claims-remediation-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
 # Status and foundational roadmap
+
+## Parallel portfolio convergence — 2026-12-06, Draft/HOLD
+
+[Draft PR #971](https://github.com/techrote/cybersand/pull/971) contains provisional P5 source convergence across eight selected donors and three lanes. CI/input/window corrections, default-off primitives and Workbench/Art residuals are implemented. The [join guide](../operations/parallel-portfolio-convergence-001.md) requires the admitted foundation and completed relevant five-feature result before final exact-source qualification. No catalogue expansion, runtime publication, Ready promotion, merge, retirement or physical acceptance is authorized.
+
 
 ## PressureFlow renaissance production admission — 2026-12-04
 

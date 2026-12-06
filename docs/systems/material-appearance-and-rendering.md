@@ -10,6 +10,11 @@ related-documents: [material-visual-pattern-library.md, ../reference/material-ef
 
 # Material appearance and rendering
 
+## Parallel portfolio convergence — 2026-12-06, Draft/HOLD
+
+The [experimental state projection](material-behaviour-primitives.md#compact-state-ownership) maps wetness/slot to the declared visual byte and profiles to neutral appearance. Native energy/cargo/support is never restored from visual bytes. Direct/cached finishes and bounded/full previous crossfades preserve the opt-in treatment. Final foundation numerical/emission corrections remain required at join.
+
+
 **Current:** native material identity and one derived condition byte form an
 immutable RG8 presentation stream. GPU shaders create variation, animation,
 relief, and emission without changing physics. CPU patch copies are dirty-region

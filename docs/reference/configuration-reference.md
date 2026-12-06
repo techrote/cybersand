@@ -781,6 +781,7 @@ Sources: [main.gd](../../godot/scripts/main.gd),
 | `VIEW_SIZE_PRESETS` | 320×180; 480×270; 640×360; 960×540; default first |
 | `SIMULATION_MARGIN_PRESETS` | Per side: 0×0; 32×36; 128×128; 256×256; default second |
 | Output/window viewport | 1920×1080, logical view aspect-fitted |
+| Launch window placement | [`CyberWindowPlacement`](../../godot/scripts/window_placement.gd), first feature-launcher entry only: preserve a contained window, otherwise centre/clamp its decorated bounds on a usable monitor. Invalid monitor/decoration bounds refuse. Web, headless, script, editor-embedded, non-windowed and explicit evaluation geometry remain unchanged; `--preserve-window-geometry` (user argument) or `CYBERSAND_PRESERVE_WINDOW_GEOMETRY=1` explicitly retains equal-size evaluations too. The receipt reports observed client/viewport dimensions; pure geometry/hosted execution do not establish physical mixed-DPI or multi-monitor acceptance. |
 | `SIMULATION_HZ` / `FIXED_TIMESTEP` | 60 / 1÷60 s |
 | `TICK_INTERVAL_USEC` / `MAX_BACKLOG_TICKS` | 16667 / 3 |
 | Render publication choices/default | 30/45/60 Hz; default 45 |
@@ -1395,3 +1396,15 @@ these declared logical charges.
 `CyberSimulationWorker.MAX_PENDING_BRUSH_COMMANDS` admits eight pending disc commands and eight pending explicit-footprint commands, each footprint containing at most 4,096 cells. A full queue refuses admission; bulk apparatus must wait for acknowledged publication before sending another batch. This bound also applies to retained desktop scene tools. The Blacksite integration test submits its seam and nine room probes in two acknowledged batches.
 
 The main loop owns the workbench's monotonically increasing session identity, from 1 through 9,007,199,254,740,991. Closing/reconstructing a bridge does not recycle its ID; exhaustion refuses configuration. Only the main thread allocates IDs, and the metadata stores one integer rather than a script/resource reference. Response history retains two samples, permitting age at most one and corner travel at most 0.5 cells. Rendering retains its independently copied publication pose; test census copies do not extend response admission. See the [resulting-source qualification](../audits/2026-11-04-workbench394-ready-validation.md).
+
+## Opt-in portfolio material configuration
+
+Default: wetting false, mechanism mask 0, no profiles. Application arguments
+`--sand-wetting`, `--endampen-all` (mask 15 only), `--material-primitives` (seven
+existing-ID evaluation profiles) require explicit opt-in. The compact Material
+options menu shows native acknowledgments. One pending request and 16 unacknowledged
+terminal receipts bound the mailbox; scenario receipts separately retain 32.
+Stale generation, authoring/lease conflicts, compact-state collisions or occupied
+profile changes refuse without resetting state. Experimental CYSD1/CYPS refuses.
+See [state ownership](../systems/material-behaviour-primitives.md) and the
+[configuration protocol](../operations/parallel-portfolio-convergence-001.md#controls-and-native-ownership).

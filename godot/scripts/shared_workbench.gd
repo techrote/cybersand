@@ -83,6 +83,9 @@ var _applied_camera_mode := 0
 var _focus_pending: bool = false
 var _brush := SpinBox.new()
 var _fire := CheckButton.new()
+var _material_options := MenuButton.new()
+var _material_options_pending_sequence: int = 0
+var _material_options_startup_checked: bool = false
 var _stream := CheckButton.new()
 var _fields := {}
 var _position := []
@@ -359,6 +362,18 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 		fire_enabled = enabled
 		if not applied.is_empty(): applied.fire = enabled)
 	row.add_child(_fire)
+	_material_options.text = "Material options"
+	_material_options.focus_mode = Control.FOCUS_NONE
+	_material_options.tooltip_text = "Opt-in native experiments. Checks show acknowledged state. Compact wet/profile state is not encoded by current physical saves; incompatible changes refuse."
+	var material_popup := _material_options.get_popup()
+	material_popup.hide_on_checkable_item_selection = false
+	for item: Array in [[1,"Wet Sand / absorption"],[101,"Damp cohesion"],
+			[102,"Heat drying"],[104,"Damp quench"],[108,"Mud slurry"],
+			[2,"Behaviour evaluation profiles"]]:
+		material_popup.add_check_item(item[1],item[0])
+	material_popup.about_to_popup.connect(_refresh_material_options)
+	material_popup.id_pressed.connect(_request_material_option)
+	row.add_child(_material_options)
 	# All Water configuration and equipment live in one bounded, scrollable window.
 	# Only a single entry point remains in the Workbench toolbar.
 	water_lab.build(self)
@@ -2286,8 +2301,56 @@ func _world_input(event: InputEvent) -> void:
 func update_camera(presentation: Dictionary = {}) -> void:
 	if not applied.is_empty() and (_camera.selected == 1 or _focus_pending): focus_selected(presentation)
 
+func _refresh_material_options() -> void:
+	if host == null or host.simulation_worker == null: return
+	var state: Dictionary = host.simulation_worker.get_material_primitives_configuration()
+	var popup := _material_options.get_popup()
+	var enabled := bool(state.get("ok",false)) and bool(state.get("available",false)) \
+		and not bool(state.get("request_pending",false)) and _material_options_pending_sequence == 0
+	for index: int in range(popup.item_count):
+		var id := popup.get_item_id(index)
+		var checked := bool(state.get("sand_wetting_enabled",false)) if id == 1 else \
+			(bool(state.get("behaviour_primitives_enabled",false)) if id == 2 else \
+			(int(state.get("absorption_mechanisms",0)) & (id - 100)) != 0)
+		popup.set_item_checked(index,checked)
+		popup.set_item_disabled(index,not enabled)
+	if not _material_options_startup_checked:
+		_material_options_startup_checked = true
+		if not str(state.get("startup_refusal","")).is_empty():
+			refuse(str(state.startup_refusal))
+	if _material_options_pending_sequence > 0:
+		var receipt: Dictionary = state.get("requests",{}).get(_material_options_pending_sequence,{})
+		if int(receipt.get("sequence",-1)) == _material_options_pending_sequence:
+			host.simulation_worker.acknowledge_material_primitives_configuration(_material_options_pending_sequence)
+			_material_options_pending_sequence = 0
+			if receipt.get("status","") == "applied":
+				message = "Native material option applied to World generation %d." % int(receipt.observed_generation)
+			else:
+				refuse(str(receipt.get("reason","Native material option did not apply.")))
+
+
+func _request_material_option(id: int) -> void:
+	if host == null or host.simulation_worker == null: return
+	var state: Dictionary = host.simulation_worker.get_material_primitives_configuration()
+	var kind := "wetting" if id == 1 else ("profiles" if id == 2 else "mechanisms")
+	var value: Variant
+	if id == 1: value = not bool(state.get("sand_wetting_enabled",false))
+	elif id == 2: value = not bool(state.get("behaviour_primitives_enabled",false))
+	elif id in [101,102,104,108]: value = int(state.get("absorption_mechanisms",0)) ^ (id - 100)
+	else: return
+	var answer: Dictionary = host.simulation_worker.queue_material_primitives_configuration(
+		kind,value,int(state.get("world_generation",-1)))
+	if answer.get("accepted",false):
+		_material_options_pending_sequence = int(answer.sequence)
+		message = "Waiting for native material-configuration acknowledgment."
+	else:
+		refuse(str(answer.get("reason","Native material option refused.")))
+	_refresh_material_options()
+
+
 func _process(_delta: float) -> void:
 	if host == null: return
+	if _material_options_pending_sequence > 0 or not _material_options_startup_checked: _refresh_material_options()
 	if actor_interaction != null: actor_interaction.poll()
 	if _ambient_overlay_id > 0 and is_instance_valid(_ambient_overlay):
 		var control: Dictionary = host.physical_actor_session.workbench_control(_ambient_overlay_id) if host.physical_actor_session != null else {}

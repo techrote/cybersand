@@ -569,7 +569,9 @@ func _apply_prepared_liquid_default(policy: PackedInt32Array, normalize_water: b
 		"runtime_enclosure_recovery_enabled":recovery,
 		"liquid_policy":policy.duplicate(),"controlled_liquid_setup":setup,"default_owner_execution":owner}
 	if not requested_profile.is_empty(): command["_prepared_player_environment_profile"] = requested_profile.duplicate(true)
-	simulation_worker.queue_lab(command)
+	if not simulation_worker.queue_lab(command, true):
+		_refuse_pending_microscenario("Simulation worker refused the native-default request.")
+		return false
 	return true
 
 func _prepared_liquid_default_installed() -> void:
@@ -637,10 +639,12 @@ func _apply_prepared_liquid_tower(policy: PackedInt32Array, normalize_water: boo
 		"definition":checked.definition,"previous_paused":paused,"previous_mode":microscenario_mode,
 		"liquid_policy":policy.duplicate(),"controlled_liquid_setup":setup,"profile":resolved.profile.duplicate(true),"floor":tower_floor}
 	paused = true
-	simulation_worker.queue_lab({"reset":true,"floor":tower_floor,"profile":resolved,"scenario_mode":microscenario_mode,
+	if not simulation_worker.queue_lab({"reset":true,"floor":tower_floor,"profile":resolved,"scenario_mode":microscenario_mode,
 		"scenario_request_serial":_microscenario_request_serial,"sampled_character_enabled":true,
 		"runtime_enclosure_recovery_enabled":sampled_runtime_recovery_enabled,"liquid_policy":policy.duplicate(),
-		"controlled_liquid_setup":setup})
+		"controlled_liquid_setup":setup}, true):
+		_refuse_pending_microscenario("Simulation worker refused the tower request.")
+		return false
 	return true
 
 func _prepared_liquid_tower_installed() -> void:
@@ -698,11 +702,13 @@ func _apply_prepared_liquid_water(policy: PackedInt32Array, normalize_water: boo
 		"definition":checked.definition,"previous_paused":paused,"previous_mode":microscenario_mode,
 		"liquid_policy":policy.duplicate(),"controlled_liquid_setup":setup,"water_result":result.duplicate(true),"water_recipe":recipe}
 	paused = true
-	simulation_worker.queue_lab({"water_reset":true,"water_policy":resolved.policy,"water_policy_hash":resolved.hash,
+	if not simulation_worker.queue_lab({"water_reset":true,"water_policy":resolved.policy,"water_policy_hash":resolved.hash,
 		"water_policy_provenance":result.get("provenance",{}),"blind_label":"","scenario_mode":microscenario_mode,
 		"scenario_request_serial":_microscenario_request_serial,"sampled_character_enabled":true,
 		"runtime_enclosure_recovery_enabled":sampled_runtime_recovery_enabled,"liquid_policy":policy.duplicate(),
-		"controlled_liquid_setup":setup})
+		"controlled_liquid_setup":setup}, true):
+		_refuse_pending_microscenario("Simulation worker refused the water request.")
+		return false
 	return true
 
 func _prepared_liquid_water_installed() -> void:
@@ -1195,7 +1201,7 @@ func persistent_cancel_hot_stage(serial: int, reason: String) -> void:
 	# Native refusal leaves the source intact. No installed/camera callback has
 	# run, so clearing this exact pending serial cannot restore another area.
 	simulation_worker.persistent_cancel_resident_handoff(pending_microscenario_apply.get("persistent_worker_ticket",0))
-	pending_microscenario_apply.clear()
+	_clear_pending_microscenario_receipt()
 	microscenario_error = reason
 
 func _apply_microscenario_definition(definition: Dictionary, mode: String, actor_configuration: Dictionary = {},
@@ -1312,7 +1318,7 @@ func _apply_microscenario_definition(definition: Dictionary, mode: String, actor
 	var requested_representation := StringName(
 		str(player_configuration.get("representation", "sampled"))
 	)
-	tower_command({
+	if not tower_command({
 		"scenario_reset":checked.definition,
 		"scenario_request_serial":_microscenario_request_serial,
 		"scenario_mode":mode,
@@ -1327,7 +1333,9 @@ func _apply_microscenario_definition(definition: Dictionary, mode: String, actor
 		"exploratory_actor_definitions":player_configuration.get("actor_definitions", []),
 		"liquid_policy":liquid_policy,
 		"controlled_liquid_setup":controlled_setup,
-	})
+	}):
+		_refuse_pending_microscenario("Simulation worker refused the scenario request.")
+		return false
 	return true
 
 func _microscenario_installed(definition: Dictionary) -> void:
@@ -1585,6 +1593,8 @@ func water_controlled_run_active() -> bool:
 		or (not pending_water_exit.is_empty() and not water_blind_set.is_empty()))
 
 func water_lab_apply_result(result: Dictionary, blind_label: String = "") -> void:
+	# Do not discard the only Main adoption owner of an admitted scenario.
+	if not pending_microscenario_apply.is_empty(): return
 	if not result.get("ok",false): return
 	if not _water_blind_application_allowed(result,blind_label): return
 	if _liquid_water_active and tower_context.get("water_active",false):
@@ -1598,7 +1608,7 @@ func water_lab_apply_result(result: Dictionary, blind_label: String = "") -> voi
 		str(checked.policy.scenario_id),int(checked.policy.seed))
 	if recipe.is_empty(): return
 	var previous_paused: bool=paused
-	pending_microscenario_apply.clear()
+	_clear_pending_microscenario_receipt()
 	paused=true
 	pending_water_apply={"result":result.duplicate(true),"recipe":recipe.duplicate(true),
 		"blind_label":blind_label,"hash":str(checked.hash),
@@ -1698,10 +1708,10 @@ func tower_command(command: Dictionary) -> bool:
 	if (tower_context.get("micro_active", false) and not command.has("reset")
 		and (command.has("release") or command.has("schedule") or command.has("floor"))): return false
 	if not pending_microscenario_apply.is_empty() and not command.has("scenario_reset"): return false
-	if command.has("step"): paused = true
 	var request: Dictionary = command.duplicate(true)
 	request["scenario_mode"] = microscenario_mode
-	simulation_worker.queue_lab(request)
+	if not simulation_worker.queue_lab(request, true): return false
+	if command.has("step"): paused = true
 	return true
 
 func tower_floor_select(index: int) -> void:
@@ -1713,13 +1723,14 @@ func tower_floor_select(index: int) -> void:
 	tower_command({"floor":tower_floor})
 
 func tower_reset() -> void:
+	if not pending_microscenario_apply.is_empty(): return
 	if _liquid_tower_active and tower_active and not tower_context.get("micro_active",false) and not tower_context.get("water_active",false):
 		_apply_prepared_liquid_tower(microscenario_liquid_policy,microscenario_liquid_setup.get("normalization","") == "water-normalize-v1",
 			int(microscenario_liquid_setup.get("maximum_rule_radius",2)),CyberTransportProfiles.resolve(tower_profile))
 		return
 	_liquid_tower_active = false
 	_force_sampled_player_for_lab()
-	pending_microscenario_apply.clear()
+	_clear_pending_microscenario_receipt()
 	_water_exit_request_serial += 1
 	pending_water_exit={"kind":"fresh","request_serial":_water_exit_request_serial}
 	pending_water_apply.clear()
@@ -1750,11 +1761,12 @@ func tower_focus_tube(index: int) -> void:
 	camera_origin=Vector2(clampf(float(tubes[index][0])-100.0,0.0,1024.0-current_view_size.x),CyberExperimentTower.floor_y(tower_floor))
 
 func tower_apply_profile(resolved: Dictionary) -> void:
+	if not pending_microscenario_apply.is_empty(): return
 	if _liquid_tower_active and not tower_context.get("micro_active",false) and not tower_context.get("water_active",false):
 		_apply_prepared_liquid_tower(microscenario_liquid_policy,microscenario_liquid_setup.get("normalization","") == "water-normalize-v1",
 			int(microscenario_liquid_setup.get("maximum_rule_radius",2)),resolved)
 		return
-	pending_microscenario_apply.clear()
+	_clear_pending_microscenario_receipt()
 	_water_exit_request_serial += 1
 	pending_water_exit={"kind":"profile","request_serial":_water_exit_request_serial}
 	pending_water_apply.clear()
@@ -2500,6 +2512,15 @@ func _notification(what: int) -> void:
 
 
 func _exit_tree() -> void:
+	# Retire optional callbacks before their Main/worker consumers. P5's
+	# deferred mechanical custody below still owns its eventual worker join.
+	if simulation_worker.workbench_sample_completed.is_connected(_service_held_flight_callback):
+		simulation_worker.workbench_sample_completed.disconnect(_service_held_flight_callback)
+	if RenderingServer.frame_post_draw.is_connected(_service_held_flight_callback):
+		RenderingServer.frame_post_draw.disconnect(_service_held_flight_callback)
+	if RenderingServer.frame_pre_draw.is_connected(_commit_workbench_presentation_submission):
+		RenderingServer.frame_pre_draw.disconnect(_commit_workbench_presentation_submission)
+	_clear_held_flight()
 	_palette_presentation_cache.disable("owner_exit")
 	var mechanical_retirement_pending: bool = false
 	if workbench_mechanics != null:
@@ -2528,7 +2549,9 @@ func _exit_tree() -> void:
 	_close_pending_physical_candidate()
 	_close_prepared_reference_bodies()
 	_close_physical_actors()
-	if not mechanical_retirement_pending: simulation_worker.stop_worker()
+	if not mechanical_retirement_pending:
+		simulation_worker.stop_worker()
+		_clear_pending_microscenario_receipt()
 	rapier_bridge.shutdown()
 	_retry_physics_retirements()
 	if not _physics_retirements.is_empty():
@@ -2584,6 +2607,7 @@ func _process(delta: float) -> void:
 	var foundation_material_start: int = Time.get_ticks_usec() if _foundation_timing else 0
 	var material_started_usec: int = Time.get_ticks_usec() if _pubpres_trace_enabled else 0
 	consume_worker_snapshot()
+	_reconcile_live_scenario_outcome()
 	# A paused World may publish no newer mailbox. An already offered material
 	# packet still drains at its fixed deadline on every ordinary process turn.
 	_drain_material_deadline()
@@ -4217,6 +4241,11 @@ func consume_worker_snapshot() -> void:
 			"native_tick":snapshot.tick_index,"worker_handoff_usec":snapshot.worker_handoff_usec})
 	_reconcile_actor_prototype_reset()
 	tower_context = snapshot.lab_context
+	if not pending_microscenario_apply.is_empty():
+		var pending_outcome: Dictionary = simulation_worker.live_scenario_outcome(int(pending_microscenario_apply.serial))
+		if not pending_outcome.is_empty() and pending_outcome.status == "committed" \
+				and snapshot.physics_world_generation > int(pending_outcome.get("world_generation",snapshot.physics_world_generation)):
+			_retire_unadoptable_committed_scenario("A newer World replaced the committed scenario before application adoption.")
 	if shared_workbench != null and not str(tower_context.get("workbench_refusal","")).is_empty():
 		if not paused: cancel_playable_course_input()
 		paused = true
@@ -4225,29 +4254,35 @@ func consume_worker_snapshot() -> void:
 		and int(tower_context.get("liquid_solver_policy",{}).get("session_generation",0)) != _liquid_default_generation:
 		_liquid_default_active = false
 	if not pending_microscenario_apply.is_empty():
-		if (pending_microscenario_apply.get("route","") == "native_default"
+		var adoption_outcome: Dictionary = simulation_worker.live_scenario_outcome(int(pending_microscenario_apply.serial))
+		# Persistent staging retains its separately acknowledged, untracked protocol.
+		var persistent_adoption: bool = not str(pending_microscenario_apply.get("controlled_liquid_setup",{}).get("persistent_operation_id","")).is_empty()
+		var exact_native_generation: bool = (adoption_outcome.is_empty() and persistent_adoption) or \
+			(not adoption_outcome.is_empty() and adoption_outcome.status == "committed" and \
+			int(adoption_outcome.get("world_generation",-1)) == snapshot.physics_world_generation)
+		if (exact_native_generation and pending_microscenario_apply.get("route","") == "native_default"
 			and int(tower_context.get("scenario_request_serial",0)) == int(pending_microscenario_apply.serial)
 			and tower_context.get("scenario_request_applied",false)
 			and tower_context.get("native_default_demo",{}).get("prepared",false)):
 			_prepared_liquid_default_installed()
-			pending_microscenario_apply.clear()
-		elif (pending_microscenario_apply.get("route","") == "water" and tower_context.get("water_active",false)
+			_clear_pending_microscenario_receipt()
+		elif (exact_native_generation and pending_microscenario_apply.get("route","") == "water" and tower_context.get("water_active",false)
 			and int(tower_context.get("scenario_request_serial",0)) == int(pending_microscenario_apply.serial)
 			and bool(tower_context.get("scenario_request_applied",false))
 			and str(tower_context.get("microscenario",{}).get("definition_hash","")) == str(pending_microscenario_apply.hash)):
 			_prepared_liquid_water_installed()
 			if tower_context.get("microscenario",{}).get("failed",false):
 				microscenario_error = "Installed session apparatus failed: " + str(tower_context.microscenario.get("error","unavailable"))
-			pending_microscenario_apply.clear()
-		elif (pending_microscenario_apply.get("route","") == "tower" and not tower_context.get("micro_active",false)
+			_clear_pending_microscenario_receipt()
+		elif (exact_native_generation and pending_microscenario_apply.get("route","") == "tower" and not tower_context.get("micro_active",false)
 			and int(tower_context.get("scenario_request_serial",0)) == int(pending_microscenario_apply.serial)
 			and bool(tower_context.get("scenario_request_applied",false))
 			and str(tower_context.get("microscenario",{}).get("definition_hash","")) == str(pending_microscenario_apply.hash)):
 			_prepared_liquid_tower_installed()
 			if tower_context.get("microscenario",{}).get("failed",false):
 				microscenario_error = "Installed session apparatus failed: " + str(tower_context.microscenario.get("error","unavailable"))
-			pending_microscenario_apply.clear()
-		elif (tower_context.get("micro_active", false)
+			_clear_pending_microscenario_receipt()
+		elif (exact_native_generation and tower_context.get("micro_active", false)
 			and int(tower_context.get("scenario_request_serial", 0)) == int(pending_microscenario_apply.serial)
 			and bool(tower_context.get("scenario_request_applied", false))
 			and str(tower_context.get("microscenario", {}).get("definition_hash", "")) == str(pending_microscenario_apply.hash)):
@@ -4255,22 +4290,15 @@ func consume_worker_snapshot() -> void:
 			_microscenario_installed(pending_microscenario_apply.definition)
 			if tower_context.get("microscenario", {}).get("failed", false):
 				microscenario_error = "Installed session apparatus failed: " + str(tower_context.microscenario.get("error", "unavailable"))
-			pending_microscenario_apply.clear()
+			_clear_pending_microscenario_receipt()
 			if resume_play and not snapshot.simulation_failed and microscenario_error.is_empty():
 				paused = false
 				update_worker_frame_state()
 		elif (int(tower_context.get("scenario_request_serial", 0)) == int(pending_microscenario_apply.serial)
 			and not bool(tower_context.get("scenario_request_applied", true))):
-			if pending_microscenario_apply.get("profile_request",false): pending_player_environment_profile = {}
-			paused = bool(pending_microscenario_apply.previous_paused)
-			microscenario_mode = str(pending_microscenario_apply.get("previous_mode", microscenario_mode))
-			microscenario_error = str(tower_context.status)
-			_close_pending_physical_candidate()
-			pending_microscenario_apply.clear()
-			if shared_workbench != null and physical_actor_session != null:
-				physical_actor_session.set_suspended(paused)
-				update_worker_frame_state()
-				if not paused and _workbench_frame_error.is_empty(): _publish_physical_body_state()
+			var outcome: Dictionary = simulation_worker.live_scenario_outcome(int(pending_microscenario_apply.serial))
+			if outcome.is_empty() or outcome.status not in ["pending","committed"]:
+				_refuse_pending_microscenario(str(tower_context.status))
 	var capture_serial: int = int(tower_context.get("micro_capture_serial", 0))
 	if capture_serial > microscenario_capture_seen and not tower_context.get("micro_capture", {}).is_empty():
 		microscenario_capture_seen = capture_serial
@@ -4317,8 +4345,11 @@ func consume_worker_snapshot() -> void:
 		paused = true
 		if shared_workbench != null:
 			cancel_playable_course_input()
-			_close_pending_physical_candidate()
-			pending_microscenario_apply.clear()
+			var live_outcome: Dictionary = simulation_worker.live_scenario_outcome(int(pending_microscenario_apply.get("serial",0)))
+			# Failure of the retained World cannot retire a newer admitted recovery.
+			if live_outcome.is_empty() or live_outcome.status not in ["pending","committed"]:
+				_close_pending_physical_candidate()
+				_clear_pending_microscenario_receipt()
 			microscenario_error = "Native tick %d stopped: %s. Reset or restore rebuilds the starting setup." % [
 				snapshot.failed_tick_index,snapshot.last_tick_error]
 	if not player_uses_barrel():
@@ -6575,6 +6606,57 @@ func physical_actor_definitions(model_id: StringName, producer: StringName, demo
 		definitions.append({"model": models[index], "producer": producer if index == 0 else &"demo", "position": origin})
 		next_x = origin.x + bounds.end.x
 	return definitions
+
+
+# Main acknowledges only a terminal worker receipt, after installation or
+# retirement. Success still requires the original matching snapshot contract.
+func _clear_pending_microscenario_receipt() -> void:
+	if not pending_microscenario_apply.is_empty():
+		var serial: int = int(pending_microscenario_apply.get("serial",0))
+		if OS.get_environment("CYBERSAND_WORKBENCH_STARTUP_TRACE") == "1":
+			print("WORKBENCH_SCENARIO_OUTCOME ",JSON.stringify({"main_instance":get_instance_id(),
+				"worker_instance":simulation_worker.get_instance_id(),"observed_usec":Time.get_ticks_usec(),
+				"receipt":simulation_worker.live_scenario_outcome(serial)}))
+		simulation_worker.acknowledge_live_scenario_outcome(serial)
+	pending_microscenario_apply.clear()
+
+# A native commit cannot be rolled back by clearing Main's pending graph.
+# Quarantine presentation/control when that exact generation was overtaken.
+func _retire_unadoptable_committed_scenario(reason: String) -> void:
+	paused = true
+	microscenario_error = reason
+	_close_pending_physical_candidate()
+	_clear_pending_microscenario_receipt()
+	if shared_workbench != null and physical_actor_session != null:
+		physical_actor_session.set_suspended(true)
+	update_worker_frame_state()
+
+func _reconcile_live_scenario_outcome() -> void:
+	if pending_microscenario_apply.is_empty(): return
+	var outcome: Dictionary = simulation_worker.live_scenario_outcome(int(pending_microscenario_apply.get("serial",0)))
+	if outcome.is_empty() or outcome.status == "pending": return
+	if outcome.status == "committed":
+		# A stopped owner cannot provide another snapshot. Do not pretend a
+		# committed native replacement was rolled back or made visible.
+		if not outcome.owner_running:
+			_retire_unadoptable_committed_scenario("Native scenario committed but the stopped owner did not complete application adoption.")
+		return
+	_refuse_pending_microscenario(str(outcome.reason))
+
+# Both a synchronous queue refusal and a published owner refusal must close
+# the same pending transaction and restore the retained application state.
+func _refuse_pending_microscenario(reason: String) -> void:
+	if pending_microscenario_apply.is_empty(): return
+	if pending_microscenario_apply.get("profile_request",false): pending_player_environment_profile = {}
+	paused = bool(pending_microscenario_apply.previous_paused)
+	microscenario_mode = str(pending_microscenario_apply.get("previous_mode", microscenario_mode))
+	microscenario_error = reason
+	_close_pending_physical_candidate()
+	_clear_pending_microscenario_receipt()
+	if shared_workbench != null and physical_actor_session != null:
+		physical_actor_session.set_suspended(paused)
+		update_worker_frame_state()
+		if not paused and _workbench_frame_error.is_empty(): _publish_physical_body_state()
 
 
 func _close_pending_physical_candidate() -> void:

@@ -27,6 +27,7 @@ import godot_scheduling as scheduling
 import run_art_local_close
 import _architecture_campaign_context as architecture_context
 import workbench_restart_context as restart_context
+from ci_json import loads_json
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_UNKNOWN_WEIGHT_SECONDS = scheduling.UNKNOWN_SECONDS
@@ -35,7 +36,8 @@ DEFAULT_UNKNOWN_WEIGHT_SECONDS = scheduling.UNKNOWN_SECONDS
 INPUT_SCOPES = ("tools/material_catalogue", "materials/catalogue", "tools/ci/run_art_local_close.py",
                 "tools/ci/_architecture_campaign_context.py", "tools/pubpres_mainline/common.py",
                 "tools/ci/workbench_restart_context.py", "tools/wb_ergonomics/qualification_maintenance.py",
-                "tools/wb_ergonomics/common.py", "tools/ci/windows_process_reader.py")
+                "tools/wb_ergonomics/common.py", "tools/ci/windows_process_reader.py",
+                "tools/ci/ci_json.py")
 
 
 def tested_inputs(root: Path, *, timeout: float | None = None) -> dict[str, str]:
@@ -151,13 +153,43 @@ class ShardCapacityError(ValueError):
 
 
 def case_diagnostic_error(name: str, output: str, returncode: int | None) -> bool:
-    """Keep strict engine-error rejection, with one complete negative-case contract.
+    """Keep strict diagnostics and source-specific completion contracts.
 
     The Art fixture deliberately asks ConfigFile and JSON to parse invalid bytes.
     Admit those original diagnostics only with their producer stacks, subsequent
     refusal/recovery assertions and complete 345-check successful suite footer.
-    Raw logs remain untouched. Every other case keeps its original error policy.
+    Raw logs remain untouched. UI005 additionally requires every original
+    graphical assertion; other cases retain their existing error policy.
     """
+    if name == "test_play_ui005_session_selection":
+        # The historical headless 90-check execution omitted five real-display
+        # assertions. Its success must not qualify this complete graphical case.
+        if type(returncode) is not int or returncode != 0 or "ERROR:" in output:
+            return True
+        marker = "PLAY_UI005_RESULT "
+        records = [line[len(marker):] for line in output.splitlines() if line.startswith(marker)]
+        if len(records) != 1:
+            return True
+        try:
+            receipt = loads_json(records[0])
+        except (TypeError, ValueError):
+            return True
+        if not isinstance(receipt, dict):
+            return True
+        counts = {"assertions": 95, "failures": 0, "accepted_sessions": 5,
+                  "policy_retaining_resets": 5, "native_refusals": 1,
+                  "graphical_layout_assertions": 5}
+        if any(type(receipt.get(key)) is not int or receipt[key] != value for key, value in counts.items()):
+            return True
+        if receipt.get("window_layout_checked") is not True:
+            return True
+        for key in ("actual_window_size", "actual_viewport_size"):
+            dimensions = receipt.get(key)
+            if (not isinstance(dimensions, list) or len(dimensions) != 2
+                    or any(type(value) not in (int, float) or not math.isfinite(value) or value <= 1
+                           for value in dimensions)):
+                return True
+        return False
     # The owner retired cross-session Art restoration in ART-SESSION-LOG-001.
     # The replacement suite deliberately has no corrupt-profile parser errors;
     # preserve the historical 345-check admission for archived synthetic probes.
@@ -828,6 +860,29 @@ def context_case_kwargs(case: Case, contexts: dict, results: list[dict]) -> dict
     return kwargs
 
 
+PROFILE_DIRECTORIES = {"APPDATA": "roaming", "LOCALAPPDATA": "local",
+                       "XDG_DATA_HOME": "data", "XDG_CONFIG_HOME": "config",
+                       "XDG_CACHE_HOME": "cache"}
+
+
+def isolated_engine_environment(profile: Path, overrides: dict | None = None) -> dict[str, str]:
+    """Fresh defaults, retaining deliberately supplied producer/reopen profiles.
+
+    A complete copy of os.environ is not an explicit profile: inherited owner
+    directories are replaced. Registered component overrides share their own
+    data/config/cache roots, while independent cases and import remain isolated.
+    """
+    inherited = os.environ
+    result = dict(inherited if overrides is None else overrides)
+    for key, name in PROFILE_DIRECTORIES.items():
+        explicit = overrides.get(key) if overrides is not None else None
+        destination = (Path(explicit) if explicit and explicit != inherited.get(key)
+                       else profile / name).resolve()
+        destination.mkdir(parents=True, exist_ok=True)
+        result[key] = str(destination)
+    return result
+
+
 def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
              env: dict[str, str] | None = None,
              failed_context_producers: tuple[str, ...] = (),
@@ -864,6 +919,10 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
         command.extend(restart_context.prepare(case.name, env, restart_writer))
     print(f"Running {case.name}, timeout {case.timeout}s: {command}", flush=True)
     started = time.perf_counter()
+    # Parent admission uses this clock, whose resolution may differ from
+    # perf_counter on supported Windows Python versions. Observe both clocks
+    # directly; a wall-time report cannot reconstruct missing parent custody.
+    started_monotonic = time.monotonic()
     timed_out = False
     returncode = None
     launch_error = None
@@ -899,7 +958,8 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
                     tree_next_sample = math.inf
     # Let graphical fixtures retain their raw captures beside the process log.
     # This is per-process test evidence, never production-frame instrumentation.
-    process_env = dict(os.environ if env is None else env)
+    profile = tempfile.TemporaryDirectory(prefix="cybersand-godot-profile-")
+    process_env = isolated_engine_environment(Path(profile.name), env)
     process_env["CYBERSAND_TEST_ARTIFACT_DIR"] = str(
         (output_dir / (case.name + "-artifacts")).resolve()
     )
@@ -920,7 +980,7 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
         evidence.mkdir(parents=True, exist_ok=True)
         userdata = tempfile.mkdtemp(prefix="userdata-", dir=evidence)
         process_env.update(selectors)
-        process_env.update({key: userdata for key in ("APPDATA", "LOCALAPPDATA", "XDG_DATA_HOME", "XDG_CONFIG_HOME")})
+        process_env.update({key: userdata for key in PROFILE_DIRECTORIES})
         if case.name in architecture_context.FULL_IMAGE_HISTORY_SLOTS:
             process_env["CYBERSAND_DIAG_FULL_IMAGE_SLOTS"] = str(architecture_context.FULL_IMAGE_HISTORY_SLOTS[case.name])
         if case.name == "test_workbench_running_workshop":
@@ -947,12 +1007,11 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
         evidence = Path(process_env["CYBERSAND_TEST_ARTIFACT_DIR"])
         evidence.mkdir(parents=True, exist_ok=True)
         userdata = tempfile.mkdtemp(prefix="userdata-", dir=evidence)
-        process_env.update({key: userdata for key in
-                            ("APPDATA", "LOCALAPPDATA", "XDG_DATA_HOME", "XDG_CONFIG_HOME")})
+        process_env.update({key: userdata for key in PROFILE_DIRECTORIES})
         process_env.update(STRATA_PHASE="install", STRATA_EVIDENCE=str(evidence),
                            STRATA_REPORT=str(evidence / "result.json"),
                            STRATA3_TEST_ISOLATED_USERDATA="1")
-    with log_path.open("w", encoding="utf-8") as log, ExitStack() as fixtures:
+    with log_path.open("w", encoding="utf-8") as log, profile, ExitStack() as fixtures:
         try:
             # This registered regression requires a real local HTTP service.
             # Keep its original Godot command, watchdog and strict diagnostics;
@@ -1026,6 +1085,7 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
             launch_error = str(error)
             log.write(f"\nLAUNCH ERROR: {launch_error}\n")
     elapsed = time.perf_counter() - started
+    elapsed_monotonic = time.monotonic() - started_monotonic
     output = log_path.read_text(encoding="utf-8", errors="replace")
     print(output, end="", flush=True)
     diagnostic_error = case_diagnostic_error(case.name, output, returncode)
@@ -1073,6 +1133,7 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
         "role": role,
         "status": status,
         "seconds": round(timeout_observed if timeout_observed is not None else elapsed, 3),
+        "monotonic_seconds": round(elapsed_monotonic, 3),
         "diagnostic_seconds": round(elapsed - timeout_observed, 3) if timeout_observed is not None else 0.0,
         "timeout_seconds": case.timeout,
         "timeout_kind": timeout_kind,
@@ -1088,6 +1149,7 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
         "pid": pid,
         "engine_process": (engine_observer.result if engine_observer is not None else
                            {"available": False, "errors": [engine_observer_error]} if engine_observer_error else None),
+        "application_profile": {key: process_env[key] for key in PROFILE_DIRECTORIES},
         "timeout_diagnostics": snapshot_path.name if timed_out and snapshot_path.exists() else None,
         "timeout_diagnostic_error": timeout_diagnostic_error,
         "last_progress": next(
@@ -1205,7 +1267,9 @@ def execute(args, timing: dict, budget: scheduling.ExecutionBudget) -> int:
     if args.runtime_artifact is not None:
         runtime_qualification = verify_source_built_runtime(args.runtime_artifact, source_sha, runtime, rapier)
         os.environ.update(native_qualification_environment(runtime_qualification["native_sha256"], source_sha))
-    godot_version = subprocess.check_output([args.godot, "--version"], text=True, timeout=metadata_remaining()).strip()
+    with tempfile.TemporaryDirectory(prefix="cybersand-godot-version-") as profile:
+        godot_version = subprocess.check_output([args.godot, "--version"], text=True,
+            env=isolated_engine_environment(Path(profile)), timeout=metadata_remaining()).strip()
     identity = {
         "source_sha": source_sha,
         "source_tree": subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], cwd=ROOT, text=True, timeout=metadata_remaining()).strip(),

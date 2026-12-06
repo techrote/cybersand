@@ -131,6 +131,8 @@ def main() -> None:
     parser.add_argument("--headless", type=Path)
     parser.add_argument("--displayed", type=Path)
     parser.add_argument("--evidence", type=Path)
+    parser.add_argument("--launch-cwd", type=Path,
+                        help="Independent existing working directory for the actual CMD launcher")
     args = parser.parse_args()
     args.qualification_source = None
     if args.command == "build":

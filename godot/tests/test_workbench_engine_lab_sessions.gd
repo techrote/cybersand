@@ -137,6 +137,9 @@ func _request_ownership() -> void:
 	lab.start_benchmark(false)
 	check(lab._capture_serial == second_serial and lab._capture_timer == second_timer,
 		"duplicate capture action does not replace the active request")
+	# This copied-host cleanup control intentionally compresses its own clock;
+	# the separate native fixture keeps the production ten-second interval.
+	lab._capture_deadline_usec = Time.get_ticks_usec()
 	second_timer.start(0.02)
 	await _await_finished(lab)
 	check(host.probe.finished == 2 and not host.workbench_pose_trace.active,
@@ -192,6 +195,7 @@ func _cancellation_and_boundaries() -> void:
 		"saved partial trace itself records the cancellation reason")
 	lab.start_benchmark(false)
 	host.latest_snapshot.tick_index = 1
+	lab._capture_deadline_usec = Time.get_ticks_usec()
 	lab._capture_timer.timeout.emit()
 	check(not lab._capturing and "counters restarted" in lab._status.text,
 		"restarted observed counters refuse a negative completed rate")
@@ -247,6 +251,7 @@ func _benchmark_completion() -> void:
 	host.latest_snapshot.tick_index += 5
 	host.physical_actor_session.tick += 3
 	host.last_uploaded_render_snapshot_serial += 2
+	lab._capture_deadline_usec = Time.get_ticks_usec()
 	lab._capture_timer.start(0.02)
 	await _await_finished(lab)
 	var display: Dictionary = JSON.parse_string(lab._output.text)
@@ -260,10 +265,61 @@ func _benchmark_completion() -> void:
 		"completed report identifies its session and clears retained sample state")
 	var first_path: String = str(display.get("path",""))
 	lab.start_benchmark(false)
+	lab._capture_deadline_usec = Time.get_ticks_usec()
 	lab._capture_timer.timeout.emit()
 	display = JSON.parse_string(lab._output.text)
 	check(str(display.get("path","")) != first_path,
 		"rapid repeat captures cannot overwrite the earlier same-second report")
+	host.queue_free()
+	await process_frame
+
+func _monotonic_capture_deadline() -> void:
+	var fixture: Dictionary = _fixture()
+	var lab: Window = fixture.lab
+	var host: Host = fixture.host
+	lab.start_benchmark(false)
+	var timer: Timer = lab._capture_timer
+	var serial: int = lab._capture_serial
+	var owner: Dictionary = lab._capture_owner.duplicate(true)
+	var deadline: int = lab._capture_deadline_usec
+	check(deadline == int(lab._capture_before.time_usec) + int(EngineLab.BENCH_SECONDS * 1000000.0),
+		"benchmark deadline starts at its actual monotonic counter sample")
+	# Deliberately deliver the current request's Timer early, without modifying
+	# either production duration or deadline. No completed report may appear.
+	timer.timeout.emit()
+	check(lab._capturing and lab._output.text.is_empty() and Time.get_ticks_usec() < deadline,
+		"early current-request timeout cannot complete the native measurement interval")
+	check(lab._capture_timer == timer and not timer.is_stopped() and lab._capture_deadline_usec == deadline \
+		and lab._capture_serial == serial and lab._capture_owner == owner,
+		"early timeout rearms only the same owned Timer for the remaining deadline")
+	lab.cancel_capture("Early Timer regression cancellation.")
+	check(not lab._capturing and lab._capture_timer == null and lab._capture_deadline_usec == 0,
+		"cancellation retires the monotonic deadline with its Timer")
+	lab.start_benchmark(false)
+	var successor_timer: Timer = lab._capture_timer
+	var successor_serial: int = lab._capture_serial
+	var successor_deadline: int = lab._capture_deadline_usec
+	timer.timeout.emit()
+	check(lab._capturing and lab._capture_serial == successor_serial and lab._capture_timer == successor_timer \
+		and lab._capture_deadline_usec == successor_deadline and successor_serial > serial,
+		"obsolete callback cannot shorten or rearm a successor deadline")
+	host.pending_microscenario_apply = {"serial":42}
+	successor_timer.timeout.emit()
+	var refused: Dictionary = JSON.parse_string(lab._output.text)
+	check(not lab._capturing and lab._capture_deadline_usec == 0 and refused.get("capture_status","") == "cancelled",
+		"owner replacement cancels before any early-timeout rearm")
+	host.pending_microscenario_apply.clear()
+	lab.start_pose_trace(false)
+	var trace_timer: Timer = lab._capture_timer
+	trace_timer.timeout.emit()
+	check(lab._capturing and lab._trace_running and host.probe.finished == 0,
+		"early owned timeout cannot finish a trace before its monotonic deadline")
+	lab.finish_pose_trace()
+	check(not lab._capturing and lab._capture_deadline_usec == 0 and host.probe.finished == 1,
+		"explicit trace Stop remains available before the automatic deadline")
+	observations.append({"case":"monotonic_deadline", "request":serial,
+		"successor_request":successor_serial, "deadline_usec":deadline,
+		"successor_deadline_usec":successor_deadline, "completed_traces":host.probe.finished})
 	host.queue_free()
 	await process_frame
 
@@ -272,6 +328,7 @@ func _run() -> void:
 	await _cancellation_and_boundaries()
 	await _admission_and_exit()
 	await _benchmark_completion()
+	await _monotonic_capture_deadline()
 	print("ENGINE_LAB_SESSION_RESULT ", JSON.stringify({"source":OS.get_environment("CYBERSAND_SOURCE_REVISION"),
 		"checks":checks, "ok":failures.is_empty(), "failures":failures, "observations":observations,
 		"scope":"Production Engine Lab Window and Timer; copied application observations. Existing real-native and graphical suites remain separate."}))

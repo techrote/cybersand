@@ -7,6 +7,7 @@ Workbench uses a package-local profile and an optional in-memory timing observer
 from __future__ import annotations
 
 import argparse
+from contextlib import nullcontext
 import hashlib
 import json
 import os
@@ -203,7 +204,19 @@ def import_descriptor_snapshot(package: Path, identity: dict) -> dict:
 
 def smoke(args: argparse.Namespace) -> None:
     identity = verify(args.output)
-    args.evidence.mkdir(parents=True, exist_ok=True)
+    package_root = args.output.resolve()
+    explicit_cwd = getattr(args, "launch_cwd", None)
+    if explicit_cwd is not None:
+        explicit_cwd = Path(explicit_cwd).resolve()
+        if not explicit_cwd.is_dir():
+            raise ValueError("Launcher working directory does not exist")
+        if explicit_cwd.is_relative_to(package_root) or package_root.is_relative_to(explicit_cwd):
+            raise ValueError("Explicit launcher working directory must be unrelated to the installation")
+        if any((package_root / name).exists() for name in ("profile", "profile-local", "diagnostics")):
+            raise ValueError("Independent launcher requires a fresh installation without prior profiles or diagnostics")
+    # Keep the cumulative automatic unrelated-cwd route for existing callers.
+    # Explicit independent consumers additionally require fresh evidence.
+    args.evidence.mkdir(parents=True, exist_ok=explicit_cwd is None)
     imports_before = import_descriptor_snapshot(args.output, identity)
     env = dict(os.environ, WB_ART_EVALUATOR_SMOKE_SECONDS="5", WB_ART_EVALUATOR_SOFTWARE="1")
     log = args.evidence / "installed-launcher.log"
@@ -214,7 +227,9 @@ def smoke(args: argparse.Namespace) -> None:
         # The installed CMD owns its working directory through %~dp0. Exercise
         # that contract from an unrelated fresh directory, including spaces,
         # rather than accidentally supplying the package directory for it.
-        with tempfile.TemporaryDirectory(prefix="CyberSand external launcher ") as caller, \
+        caller_context = nullcontext(str(explicit_cwd)) if explicit_cwd is not None else \
+            tempfile.TemporaryDirectory(prefix="CyberSand external launcher ")
+        with caller_context as caller, \
                 log.open("w", encoding="utf-8") as stream:
             launch_directory = str(Path(caller).resolve())
             if Path(caller).resolve().is_relative_to(args.output.resolve()):
@@ -269,6 +284,8 @@ def main() -> None:
     parser.add_argument("--qualification-source", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--evidence", type=Path)
+    parser.add_argument("--launch-cwd", type=Path,
+                        help="Independent existing working directory for the actual CMD launcher")
     args = parser.parse_args()
     if args.command == "build":
         if not all((args.engine, args.engine_notices, args.vc_runtime)): parser.error("build requires engine, notices and VC runtime")
