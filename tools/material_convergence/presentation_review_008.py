@@ -19,6 +19,7 @@ import zipfile
 SOURCE = '7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11'
 NATIVE = 'f9e8bb36ef31be87a480fac106c476750591cda94fffa3ed91578c7ecf42032d'
 ENGINE = 'd8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c'
+ENGINE_EXECUTED = 'b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8'
 ORDER = ['control', 'candidate', 'candidate', 'control']
 SCENE = 'megaflora006-redwood-valley'
 ROOT = Path(__file__).resolve().parents[2]
@@ -114,7 +115,8 @@ def review_pixels(zipped, apparatus):
     need(len(contexts) == 1 and contexts[0] == report['pixels']['context'], 'actual renderer context differs')
     context = contexts[0]
     need(context['display_server'] == context['platform'] == 'Windows'
-         and context['source_revision'] == SOURCE and context['engine_sha256'] == ENGINE,
+         and context['source_revision'] == SOURCE and context['engine_sha256'] == ENGINE_EXECUTED
+         == report['executed_engine_sha256'] == report['request']['executed_engine_sha256'],
          'actual Windows source/engine pixels required')
     need(context['fixture_sha256'] == sha(git(SOURCE, 'godot/tests/test_material_presentation_render.gd')),
          'original pixel predicates changed')
@@ -277,16 +279,32 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('pixels', 'pixels-sha', 'abba', 'abba-sha', 'apparatus', 'output'):
         parser.add_argument('--' + name, required=True)
+    parser.add_argument('--pixels-apparatus', help='Separately versioned pixel-only apparatus; ABBA is preserved')
     args = parser.parse_args()
+    pixels_apparatus = args.pixels_apparatus or args.apparatus
     need(not Path(args.output).exists(), 'preserve earlier independent observations')
     report = {'schema': 'cybersand.megaflora008.presentation-independent-review.v1',
         'source_commit': SOURCE, 'native_sha256': NATIVE, 'engine_sha256': ENGINE,
         'apparatus_commit': args.apparatus, 'pixels_archive_sha256': args.pixels_sha,
+        'pixels_apparatus_commit': pixels_apparatus, 'executed_engine_sha256': ENGINE_EXECUTED,
         'abba_archive_sha256': args.abba_sha, 'status': 'incomplete',
         'full_eight_scene_portable_consumer_required': True, 'physical_owner_acceptance': False}
     try:
+        if pixels_apparatus != args.apparatus:
+            abba_request = json.loads(git(args.apparatus, REQUEST))
+            pixel_request = json.loads(git(pixels_apparatus, REQUEST))
+            need(pixel_request['preserved_abba']['apparatus_commit'] == args.apparatus,
+                 'pixel renewal does not identify the preserved ABBA apparatus')
+            keys = ('source_commit', 'native_runtime_sha256', 'runtime_run', 'runtime_artifact',
+                    'order', 'control_flag', 'candidate_flag', 'selector', 'semantic_ticks',
+                    'original_deadline_seconds', 'functional_process_cap_seconds',
+                    'post_reopen_ticks', 'post_reopen_watchdog_seconds', 'frozen_inputs_lf_sha256',
+                    'lossless_observer', 'old_full_composite', 'sealed_payload')
+            need(all(pixel_request[k] == abba_request[k] for k in keys),
+                 'pixel renewal changed an original population, input, observer or deadline')
+            report['separate_apparatus_input_join'] = {k: abba_request[k] for k in keys}
         with checked_archive(args.pixels, args.pixels_sha) as pixels:
-            report['pixels'] = review_pixels(pixels, args.apparatus)
+            report['pixels'] = review_pixels(pixels, pixels_apparatus)
         with checked_archive(args.abba, args.abba_sha) as abba:
             report['abba'] = review_abba(abba, args.apparatus)
         report['status'] = 'passed-focused-presentation-proof'

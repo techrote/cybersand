@@ -18,7 +18,9 @@ import zlib
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import run_material_audition_qualification as subject
 import package_material_audition_candidate as package
-from material_renaissance_002.audition_contract import AUDITION_SCENES
+from material_renaissance_002.audition_contract import (
+    AUDITION_SCENES, HISTORICAL_AUDITION_SCENES, LIVING_LANDSCAPE_SCENES,
+)
 
 
 class EvidenceTests(unittest.TestCase):
@@ -312,7 +314,7 @@ class EvidenceTests(unittest.TestCase):
         directory,manifest,report=self.evidence_fixture()
         self.assertEqual(package.verified_execution(directory,manifest,graphical=True),report)
 
-    def test_cumulative_registry_matches_all_registered_demonstrations(self):
+    def test_historical_registry_preserves_all_original_demonstrations(self):
         root = Path(__file__).resolve().parents[2]
         names = []
         for path in (
@@ -328,13 +330,30 @@ class EvidenceTests(unittest.TestCase):
         legacy = {"density-sorter", "viscosity-channel", "reaction-contact", "industrial-loop"}
         self.assertEqual(len(names), 37)
         self.assertEqual(len(set(names)), 37)
-        self.assertEqual(len(AUDITION_SCENES), 33)
-        self.assertEqual(set(names), legacy | set(AUDITION_SCENES))
+        self.assertEqual(len(HISTORICAL_AUDITION_SCENES), 33)
+        self.assertEqual(set(names), legacy | set(HISTORICAL_AUDITION_SCENES))
+
+    def test_current_registry_adds_exactly_the_eight_authored_living_landscapes(self):
+        root = Path(__file__).resolve().parents[2]
+        source = (root / "godot/scripts/living_landscapes_006.gd").read_text(encoding="utf-8")
+        names = re.findall(r'\{\s*"id"\s*:\s*"([^"]+)"', source)
+        self.assertEqual(len(names), 8)
+        self.assertEqual(tuple(names), LIVING_LANDSCAPE_SCENES)
+        self.assertEqual(AUDITION_SCENES, HISTORICAL_AUDITION_SCENES + tuple(names))
+        self.assertEqual(len(set(AUDITION_SCENES)), 41)
+
+    def test_historical40_fixture_keeps_its_explicit_original_contract(self):
+        directory, manifest, report = self.evidence_fixture(HISTORICAL_AUDITION_SCENES)
+        self.assertEqual(package.verified_execution(directory, manifest, graphical=True,
+                         additional_frames=HISTORICAL_AUDITION_SCENES), report)
+        with self.assertRaisesRegex(ValueError, "framebuffer evidence is incomplete"):
+            package.verified_execution(directory, manifest, graphical=True,
+                                       additional_frames=AUDITION_SCENES)
 
     def test_cumulative_package_frame_contract_is_exact(self):
         directory, manifest, report = self.evidence_fixture(AUDITION_SCENES)
-        # Reproduce the stale inherited 17-frame contract before admitting 40.
-        for extension in (AUDITION_SCENES[:10], AUDITION_SCENES[:-1],
+        # Retain the original17 and40 rejections before admitting exact48.
+        for extension in (AUDITION_SCENES[:10], HISTORICAL_AUDITION_SCENES, AUDITION_SCENES[:-1],
                           AUDITION_SCENES + ("unregistered-scene",)):
             with self.subTest(extension=len(extension)), self.assertRaisesRegex(
                     ValueError, "framebuffer evidence is incomplete"):

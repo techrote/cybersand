@@ -1,6 +1,6 @@
 {
   "schema": "cybersand.megaflora008.presentation-registration.v1",
-  "request_nonce": "MEGAFLORA-008-PRESENTATION-ABBA-003",
+  "request_nonce": "MEGAFLORA-008-PRESENTATION-PIXELS-004",
   "source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
   "native_runtime_sha256": "f9e8bb36ef31be87a480fac106c476750591cda94fffa3ed91578c7ecf42032d",
   "runtime_run": 47628568126,
@@ -84,5 +84,11 @@
     ],
     "failure": "KeyError SystemRoot after successful complete source and payload verification, before any displayed experiment",
     "correction": "Normalize Windows case-insensitive environment names when copying to an ordinary Python dict; original source, inputs, experiments and deadlines unchanged"
+  },
+  "executed_engine_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+  "preserved_abba": {
+    "run_id": 47637594973,
+    "apparatus_commit": "1ed0a32dcd521c67a1a6cfdffe1c0e5e2bfc3e07",
+    "renewal_scope": "Pixels and HDR only; the original healthy full ABBA continues unchanged"
   }
 }

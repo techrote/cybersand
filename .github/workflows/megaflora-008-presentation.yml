@@ -22,7 +22,9 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        mode: [abba, pixels]
+        # Original ABBA run47637594973 remains active on immutable apparatus1ed0.
+        # This apparatus renewal repairs the pixel reader's launcher/child join.
+        mode: [pixels]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         env:

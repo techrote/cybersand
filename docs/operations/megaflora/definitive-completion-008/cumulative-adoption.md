@@ -63,7 +63,7 @@ reported. The ordinary 0.95 median floor and 1.10 p99 ceiling remain unchanged.
 ## Two independent delivery obligations
 
 The compact owner archive is compiler-free. Its launchers are `Verify Package.cmd`,
-`Open Workbench.cmd`, `Scientific Recovery.cmd` and `Compare Native.cmd`. The
+`Open Workbench.cmd`, `Run Scientific Recovery.cmd` and `Compare Native.cmd`. The
 portable consumer must download the sealed archive independently, extract into a
 new location, use a fresh isolated profile and unrelated working directory, and
 exercise the actual displayed application. Required observations include all eight

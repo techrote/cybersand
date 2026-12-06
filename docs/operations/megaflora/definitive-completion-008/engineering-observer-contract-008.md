@@ -93,3 +93,26 @@ Publishing these apparatus changes triggers only
 `.github/workflows/megaflora-008-engineering.yml` on the existing integration
 branch. Its request remains bound to R2 and run47628568126. The source
 qualification and both compact consumer campaigns remain untouched.
+
+## Durable current contract and registration correction
+
+The canonical current `tools/material_renaissance_002/audition_contract.py` now
+contains exactly the41 extension names (seven base frames make48). Its named
+`HISTORICAL_AUDITION_SCENES` retains the original33 extension names for explicit
+historical40 fixtures. The current catalogue test authenticates all eight names
+against the actual Living Landscapes source. The40 custody tests and15
+publication tests pass. This separate future cumulative observer correction
+does not change R2 inputs, rebuild a runtime or transfer R2 execution to another
+source. Immutable R2 packaging continues to use the sealed adapter above.
+
+Registration run47637594955 failed before any producer or native/application
+process. The original13 join tests passed, then imports reached the unchanged
+physical watchdog's missing `godot/tests/support/ci_execution_policy.json`,
+which the sparse checkout omitted. The exact sparse population reproduces that
+exception locally; restoring its actual dependency lets all7 adapter controls
+pass. The workflow now checks out complete current guard inputs and obtains the
+frozen R2 contract from a separate shallow, explicitly pinned checkout. Adapter
+tests read `git show R2:tools/material_renaissance_002/audition_contract.py` and
+verify its original SHA, so future canonical changes cannot silently alter the
+R2 packaging contract. The failed registration has no artifact and is retained
+in `delivery-review/retained-engineering-registration-input-failure.json`.

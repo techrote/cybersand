@@ -18,6 +18,7 @@ import time
 SOURCE = '7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11'
 NATIVE = 'f9e8bb36ef31be87a480fac106c476750591cda94fffa3ed91578c7ecf42032d'
 ENGINE = 'd8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c'
+ENGINE_EXECUTED = 'b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8'
 SCENE = 'megaflora006-redwood-valley'
 ORDER = ('control', 'candidate', 'candidate', 'control')
 
@@ -77,7 +78,7 @@ def review_pixels(log, folder):
     contexts = [json.loads(line.split('PALETTE_QUALIFICATION_CONTEXT ', 1)[1])
                 for line in text.splitlines() if 'PALETTE_QUALIFICATION_CONTEXT ' in line]
     require(len(contexts) == 1 and contexts[0]['display_server'] != 'headless'
-            and contexts[0]['source_revision'] == SOURCE and contexts[0]['engine_sha256'] == ENGINE,
+            and contexts[0]['source_revision'] == SOURCE and contexts[0]['engine_sha256'] == ENGINE_EXECUTED,
             'actual renderer/source context missing')
     pairs = []
     for ref in sorted(Path(folder).glob('*-reference.raw')):
@@ -176,6 +177,8 @@ def main():
     require(subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip() == SOURCE,
             'checkout differs from selected source')
     require(digest(engine) == ENGINE, 'engine payload differs')
+    require(digest(payload / 'Godot_v4.7-stable_win64.exe') == ENGINE_EXECUTED
+            == request['executed_engine_sha256'], 'actual child engine payload differs')
     observer = request['lossless_observer']
     require(digest(apparatus / observer['apparatus_path']) == observer['sha256'], 'lossless observer differs')
     runtime = payload / 'godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll'
@@ -189,6 +192,7 @@ def main():
     report = {'schema': 'cybersand.megaflora008.presentation-abba.v1', 'request': request,
               'request_sha256': digest(request_path), 'source_commit': SOURCE,
               'native_sha256': NATIVE, 'engine_sha256': ENGINE,
+              'executed_engine_sha256': ENGINE_EXECUTED,
               'apparatus_commit': os.environ.get('GITHUB_SHA'), 'mode': args.mode, 'runs': [],
               'status': 'incomplete', 'full_eight_scene_portable_consumer_required': True}
     write(out / 'review.json', report)

@@ -4,9 +4,10 @@ import argparse
 import hashlib
 import io
 import json
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import re
 import struct
+import subprocess
 import zipfile
 
 SCENES=['wetland-succession','alpine-conifers','fungal-underworld','mangrove-delta','redwood-valley','riparian-woodland','redwood-ravine','epiphyte-canyon']
@@ -34,6 +35,20 @@ def main(a):
             source=m['source_commit'];report.update(source_commit=source,native_sha256=m['native_sha256'],package_identity=identity,packaging_apparatus=m['packaging_apparatus'])
             with zipfile.ZipFile(io.BytesIO(raw)) as z:
                 execution=json.loads(z.read('execution.json'));report['execution']=execution
+                workflow=('.github/workflows/megaflora-008-portable-policy1.yml' if 'presentation_policy' in m
+                          else '.github/workflows/megaflora-008-portable.yml')
+                workflow_bytes=subprocess.check_output(['git','show',m['packaging_apparatus']+':'+workflow],cwd=Path(__file__).resolve().parents[2])
+                workflow_text=workflow_bytes.decode()
+                check('Payload verified; Draft/HOLD' in z.read('shipped-launcher.log').decode('utf-8-sig'),'Actual shipped verification launcher did not report payload verification')
+                check('application-error.txt' not in z.namelist(),'Actual qualification launcher reported an execution failure')
+                if 'evidence/telemetry-exit.json' in workflow_text:
+                    check(all(name in z.namelist() for name in ('telemetry-entry.json','telemetry-exit.json')),'Actual after-execution integrity control-flow receipt is missing')
+                    report['immutable_integrity_control_flow']={
+                        'workflow_path':workflow,'workflow_sha256':sha(workflow_bytes),
+                        'apparatus_commit':m['packaging_apparatus'],
+                        'entry_telemetry_sha256':sha(z.read('telemetry-entry.json')) if 'telemetry-entry.json' in z.namelist() else None,
+                        'exit_telemetry_sha256':sha(z.read('telemetry-exit.json')) if 'telemetry-exit.json' in z.namelist() else None,
+                        'scope':'The authenticated workflow emits exit telemetry only after independent full extracted-payload verification and the original ZIP SHA256 check. Its actual final job conclusion remains a separately required API join.'}
                 if 'presentation_policy' in m:
                     policy=m['presentation_policy'];effective=json.loads(z.read('effective-environment.json'));observed=effective['effective_environment']
                     check(effective['mode']=='Qualification' and effective['source_commit']==source and effective['native_sha256']==m['native_sha256'],'Effective presentation source/mode differs')
@@ -44,7 +59,26 @@ def main(a):
                     check(observed.get('MEGAFLORA_007_SCENE') in (None,''),'Extracted population was narrowed')
                     check(all(value in (None,'') for key,value in observed.items() if key.startswith('CYBERSAND_') and key not in ('CYBERSAND_WORKBENCH_EMPTY_EFFECTS','CYBERSAND_SOURCE_REVISION')),'An unregistered CYBERSAND option was inherited')
                     check(effective['profile']==observed['APPDATA']==observed['LOCALAPPDATA'],'Fresh qualification profile differs')
+                    profile=PureWindowsPath(effective['profile']);project=PureWindowsPath(effective['private_project'])
+                    working=PureWindowsPath(effective['working_directory'])
+                    path_entries=[PureWindowsPath(value) for value in effective['application_process_path'].split(';')]
+                    package_root=path_entries[0]
+                    check(profile.name=='profile' and project.name=='godot' and profile.parent==project.parent and
+                          re.fullmatch(r'[0-9a-f]{32}',profile.parent.name) is not None,'Fresh private-project/profile generation differs')
+                    check(not profile.is_relative_to(package_root) and not project.is_relative_to(package_root),
+                          'Execution mutated or reused the immutable extraction as its private project/profile')
+                    check(re.fullmatch(r'unrelated-cwd-[0-9a-f]{32}',working.name) is not None and
+                          not working.is_relative_to(package_root) and not project.is_relative_to(working),
+                          'Actual invocation was not from the separately generated unrelated working directory')
+                    check(len(path_entries)==5 and path_entries[1]==path_entries[2]/'System32' and
+                          path_entries[3]==path_entries[2]/'System32/Wbem' and
+                          path_entries[4]==path_entries[2]/'System32/WindowsPowerShell/v1.0',
+                          'Actual application inherited development tools outside its registered owner PATH')
                     report['effective_presentation_environment']=effective
+                    report['fresh_extraction_context']={'private_project':str(project),'fresh_profile':str(profile),
+                        'unrelated_working_directory':str(working),'immutable_extraction':str(package_root),
+                        'application_path_entries':[str(value) for value in path_entries],
+                        'actual_profile_and_unrelated_cwd_receipts_authenticated':True}
                 test='008' if m.get('graphical_apparatus') else '007'
                 for gate in ('recipes','recipes_original_10','recipes_original_13','app_'+test,'original_deadlines'):
                     check(execution.get(gate)==0,'Executable/reduction gate '+gate+' did not pass')
@@ -97,9 +131,17 @@ def main(a):
                     else:row['cut_scope']='Original007 source assertions only; missing per-scene metadata is retained'
                     rows.append(row)
                 log=z.read('app-'+test+'.log').decode('utf-8-sig');assertions=[line for line in log.splitlines() if line.startswith('ART_UNDO_CHECK ')]
+                check('Godot Engine v4.7.stable.official.5b4e0cb0f' in log and ident['godot']=='4.7-stable (official)',
+                      'Actual engine version differs from the registered Godot4.7 Compatibility runtime')
                 check(len(assertions)==d['checks'] and all(line.endswith(' true') for line in assertions),'Actual source assertion log differs')
                 check(not re.search(r'SCRIPT ERROR:|Parse Error:|Failed to load script|Failed loading resource:',log),'Actual graphical log contains source errors')
                 report.update(functional_checks=d['checks'],functional_failures=d['failures'],native_backend=d['native_backend'],display=d['display'],source_identity=ident,verified_frames=frames,scenes=rows,original_deadline_failures=[r['scene'] for r in rows if not r['original_deadline_passed']],renderer=next((line for line in log.splitlines() if line.startswith('OpenGL API')),'missing'),natural_shutdown_scope='Source-bound mounted Workbench queues/frees its host and calls quit after its checks; the actual observed process exit is retained in execution')
+                report['engine_payload_binding']={
+                    'console_executable':'Godot_v4.7-stable_win64_console.exe',
+                    'console_sha256':m['files_sha256']['Godot_v4.7-stable_win64_console.exe'],
+                    'gui_sha256':m['files_sha256']['Godot_v4.7-stable_win64.exe'],
+                    'actual_engine_version':ident['godot'],'renderer':report['renderer'],
+                    'basis':'The authenticated shipped owner script executes the absolute console path within the fully verified immutable extraction; actual engine version, displayed renderer, source and native readbacks corroborate it. Complete producer byte custody remains a required separate join.'}
                 for receipt in ('telemetry-entry.json','telemetry-exit.json'):
                     if receipt in z.namelist():report[receipt.removesuffix('.json')]=json.loads(z.read(receipt))
                 for receipt in ('graphical-reduction-error.txt','application-error.txt','shipped-launcher.log'):

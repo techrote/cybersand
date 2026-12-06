@@ -12,7 +12,9 @@ class PrivateInterpreterContract(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix='megaflora008-observer-') as temporary:
             path=Path(temporary);(path/'sitecustomize.py').write_bytes(HOOK.read_bytes())
             contract=path/subject.CONTRACT_PATH;contract.parent.mkdir(parents=True)
-            original=(ROOT/subject.CONTRACT_PATH).read_bytes()
+            frozen_root=Path(os.environ.get('MEGAFLORA_FROZEN_CONTRACT_CHECKOUT',str(ROOT)))
+            original=subprocess.check_output(['git','-C',str(frozen_root),'show',
+                '7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11:'+subject.CONTRACT_PATH])
             self.assertEqual(hashlib.sha256(original).hexdigest(),subject.CONTRACT_SHA256)
             contract.write_bytes(original+(b'\n# changed\n' if changed else b''));before=contract.read_bytes()
             code=('import importlib.util,json;'+f's=importlib.util.spec_from_file_location({name!r},{str(contract)!r});'+
