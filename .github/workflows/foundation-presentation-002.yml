@@ -11,6 +11,7 @@ on:
       - 'godot/tests/probe_foundation_palette_prepass.gd'
       - 'godot/tests/probe_foundation_emission_hotpath.gd'
       - 'godot/tests/probe_foundation_palette_sampling.gd'
+      - 'godot/tests/probe_foundation_viewport_history.gd'
       - 'tools/ci/probe_foundation_display_split.py'
       - '.github/foundation-full-002-request.json'
 
@@ -85,6 +86,14 @@ jobs:
             --godot-archive "$RUNNER_TEMP/godot-windows.zip" \
             --expected-source "$GITHUB_SHA" --output build/foundation-emission \
             --emission-probe
+      - name: Preserve current-draw vapour history through the palette cache
+        if: ${{ !cancelled() }}
+        timeout-minutes: 15
+        run: |
+          python tools/ci/probe_foundation_display_split.py \
+            --godot-archive "$RUNNER_TEMP/godot-windows.zip" \
+            --expected-source "$GITHUB_SHA" --output build/foundation-viewport-history \
+            --history-probe
       - name: Retain actual measurements and original failures
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -95,5 +104,6 @@ jobs:
             build/foundation-cache/
             build/foundation-emission/
             build/foundation-sampling/
+            build/foundation-viewport-history/
           if-no-files-found: error
           retention-days: 90

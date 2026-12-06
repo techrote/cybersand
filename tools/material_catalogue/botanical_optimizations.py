@@ -250,6 +250,12 @@ TRANSITIONS += (
      "to_lf_sha256": "d1e8e7d7a4a28ed600d89d10b4e8350d93d6710fa8c1ba8234e4c8856d2d6a2b",
      "record": "docs/audits/cumulative-foundation-performance-closure-002/palette-source-admission.md",
      "mission": FOUNDATION_PERFORMANCE_CLOSURE_MISSION},
+    {"path": "godot/shaders/material_palette.gdshader",
+     "source_commit": "dacc837fe4a6d1b6a67661764c028ad91f24fd4f",
+     "from_lf_sha256": "d1e8e7d7a4a28ed600d89d10b4e8350d93d6710fa8c1ba8234e4c8856d2d6a2b",
+     "to_lf_sha256": "03a49d5316f232281b479da516aba544826e03e5cc2d5f8176229984e6f7500f",
+     "record": "docs/audits/cumulative-foundation-performance-closure-002/palette-source-admission.md",
+     "mission": FOUNDATION_PERFORMANCE_CLOSURE_MISSION},
 )
 
 

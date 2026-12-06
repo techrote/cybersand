@@ -48,10 +48,46 @@ that cause. P2 fresh Windows/Linux source builds and both complete 100-process
 application registries passed run47621705164. They do not override its original
 application and graphical failures. The P2 portable archive failed the original 90-second Workbench readiness in short and spaced paths; Physics Workshop passed. A returned first render alone was insufficient. Portable qualification remains a separate gate.
 
-The successor corrects sample addressing, shares one shader compilation, adds the
-particle certificate, and reduces zero-emission sampling. Fresh Windows results,
-matched whole-application timings and the complete cumulative campaign are still
-required before selecting it for integration. No checkpoint passes every gate yet.
+P3 `fdcf4f6ae761a148efed41cd722ab8d75d6922cd` corrects sample addressing,
+shares one shader compilation, adds the particle certificate, and reduces
+zero-emission sampling. Its standalone Windows palette/cache/emission population
+passed run47625465868, and the separate actual-native particle proof passed.
+Both original Architecture repetitions in run47625465830 still failed three
+180-second routes. Water initialized but completed only145/280 paused actual
+frames in60.423 seconds; its first2056-turnover history phase took1012.613 seconds
+before the1200-second outer case expired later. Mature Megaflora reached damage
+response but exceeded its1200-second deadline. These are failed original gates.
+P3 fresh platform runtimes, both application registries and evaluator assembly
+passed run47625465861; short and spaced-path cold Workbench checks still failed
+the90-second readiness deadline. Physics Workshop passed separately.
+
+P4 `dacc837fe4a6d1b6a67661764c028ad91f24fd4f`, tree
+`de8c0bcda5f4049b16e5871cad48ed4593810902`, changes only named palette sampling
+from implicit gradients to the same explicit base-level values. The
+[pinned compiler mechanism](explicit-level-zero-sampling.md) explains the
+experiment; it is not a performance result. Its fresh focused, graphical and
+runtime runs are47628420068,47628420067 and47628420045 respectively. The original
+complete population continues independently on P3Q in run47626803454. No
+checkpoint passes every principal gate yet.
+
+P4's standalone Windows run completed all14 palette,18 cache,24 exact sampling
+and44 emission comparisons. On that same hosted ANGLE software renderer,
+sequential17-sample direct/cache draw-and-sync medians were134.996/18.994 ms for
+architecture,174.995/21.988 ms for the catalogue,146.195/59.212 ms for water and
+16.994/10.989 ms for botanical material. The first reactivation sample dominates
+the small-population tails. These measurements support the compiler hypothesis;
+they are not natural Main-frame distributions or owner FPS.
+
+The P4Q successor adds the
+[current-draw vapour ordering correction](viewport-history-order.md) and repairs
+the original scrolling diagnostic's exact source matcher. Its complete campaign
+is a fresh execution; P4 and P3Q receipts retain their original source identities.
+
+The F4-inherited ANGLE bounded crossfade remains a separate visual limitation:
+its previous side uses base colour instead of the full local finish. P4 is exact
+against that inherited variant, while the full-source adverse fixture differs
+in17/24 local cases. A separate one-call-loop restoration is experimental and
+has not been selected. Do not describe P4 as full cross-backend equivalence.
 
 ## Actual-engine local evidence and limits
 

@@ -2278,7 +2278,6 @@ func _ready() -> void:
 	world_view.material = world_shader
 	world_shader.shader = CyberPaletteShader.for_current_renderer(world_shader.shader)
 	world_shader.set_shader_parameter("palette_cache_enabled", false)
-	_palette_presentation_cache.initialize(self)
 	# Consume before any early return, so a later unrelated scene cannot inherit
 	# an abandoned recovery. SceneTree retires old Main/_exit_tree before this
 	# fresh scene's _ready starts its worker. The envelope contains copied values.
@@ -2431,6 +2430,10 @@ func _ready() -> void:
 		)
 	)
 	setup_glow_pipeline()
+	# Godot renders sibling SubViewports in activation order. The palette
+	# samples the vapour target selected for this draw, so its cache must be
+	# created after both history targets, before the final root canvas.
+	_palette_presentation_cache.initialize(self)
 	snapshot_blend_start_usec = Time.get_ticks_usec()
 	if latest_snapshot != null and initial_render_uploaded:
 		last_uploaded_render_snapshot_serial = latest_snapshot.render_snapshot_serial

@@ -57,7 +57,9 @@ var root_window_gui_inputs: Array[Dictionary] = []
 var unit_scale_fractional_requests: Array[Dictionary] = []
 var capture_forced_draws: int = 0
 
-const CURRENT_COORDINATES: String = "\tvec2 continuous_world_pixel = camera_origin_px + fitted_uv * view_size_px;\n\tif (native_pixel_mapping_enabled) {\n\t\tvec2 sample_position = floor(content_screen_origin + raw_fitted_uv * content_screen_size) + vec2(0.5);\n\t\t// Clip in the same physical space as picking. UV roundoff at a fitted\n\t\t// half-pixel edge must not drop the first column or leak the last row.\n\t\tinside_view = all(greaterThanEqual(sample_position, content_screen_origin))\n\t\t\t&& all(lessThan(sample_position, content_screen_origin + content_screen_size));\n\t\tcontinuous_world_pixel = (sample_position - world_zero_screen) * world_units_per_screen_pixel;\n\t}\n\tvec2 world_pixel = floor(continuous_world_pixel);\n\tvec2 cell_fraction = fract(continuous_world_pixel);"
+const CURRENT_COORDINATES: String = "\tcontinuous_world_pixel = camera_origin_px + fitted_uv * view_size_px;\n\tif (native_pixel_mapping_enabled) {\n\t\tvec2 sample_position = floor(content_screen_origin + raw_fitted_uv * content_screen_size) + vec2(0.5);\n\t\t// Clip in the same physical space as picking. UV roundoff at a fitted\n\t\t// half-pixel edge must not drop the first column or leak the last row.\n\t\tinside_view = all(greaterThanEqual(sample_position, content_screen_origin))\n\t\t\t&& all(lessThan(sample_position, content_screen_origin + content_screen_size));\n\t\tcontinuous_world_pixel = (sample_position - world_zero_screen) * world_units_per_screen_pixel;\n\t}\n\t}\n\tvec2 world_pixel = floor(continuous_world_pixel);\n\tvec2 cell_fraction = fract(continuous_world_pixel);"
+const CURRENT_COORDINATE_SCOPE: String = "\tvec2 continuous_world_pixel;"
+const LEGACY_COORDINATE_SCOPE: String = "\tvec2 continuous_world_pixel;\n\tvec2 legacy_cell_fraction = vec2(0.0);"
 const LEGACY_COORDINATES: String = "\tvec2 continuous_view_pixel = fitted_uv * view_size_px;\n\tvec2 view_pixel = floor(continuous_view_pixel);\n\tvec2 world_pixel = camera_origin_px + view_pixel;\n\tvec2 cell_fraction = fract(camera_origin_px + continuous_view_pixel);"
 
 
@@ -860,10 +862,17 @@ func comparative_pacing() -> void:
 	# This explicit coordinate-only mutation is the prior presentation formula,
 	# not a claim to be a separately checked-out former application build. All
 	# other compiled palette code, textures, uniforms and output sizes match.
-	if not check(shader.code.count(CURRENT_COORDINATES) == 1,
+	if not check(shader.code.count(CURRENT_COORDINATES) == 1
+		and shader.code.count(CURRENT_COORDINATE_SCOPE) == 1
+		and not bool(material.get_shader_parameter("palette_cache_enabled"))
+		and not bool(material.get_shader_parameter("palette_cache_write_enabled")),
 		"legacy pacing control replaces exactly the known coordinate block"): return
 	var legacy_shader := Shader.new()
-	legacy_shader.code = shader.code.replace(CURRENT_COORDINATES,LEGACY_COORDINATES)
+	# The cache writer moved production coordinates into an outer scope. Keep
+	# the original legacy formula verbatim inside the ordinary branch and carry
+	# its two results out through aliases; both compared fixture draws are direct.
+	var scoped_legacy: String = LEGACY_COORDINATES + "\n\tcontinuous_world_pixel = world_pixel;\n\tlegacy_cell_fraction = cell_fraction;\n\t}\n\tvec2 world_pixel = continuous_world_pixel;\n\tvec2 cell_fraction = legacy_cell_fraction;"
+	legacy_shader.code = shader.code.replace(CURRENT_COORDINATE_SCOPE,LEGACY_COORDINATE_SCOPE).replace(CURRENT_COORDINATES,scoped_legacy)
 	var legacy_material: ShaderMaterial = material.duplicate() as ShaderMaterial
 	legacy_material.shader = legacy_shader
 	check(legacy_shader.code.count(LEGACY_COORDINATES) == 1,
@@ -891,7 +900,9 @@ func comparative_pacing() -> void:
 		"median_frame_ratio":float(current.frame_median_usec)/float(maxi(int(legacy.frame_median_usec),1)),
 		"p95_frame_ratio":float(current.frame_p95_usec)/float(maxi(int(legacy.frame_p95_usec),1)),
 		"control_source_sha256":legacy_shader.code.sha256_text(),"production_shader_sha256":shader.code.sha256_text(),
-		"control_replacement_from":CURRENT_COORDINATES,"control_replacement_to":LEGACY_COORDINATES}
+		"control_replacement_from":CURRENT_COORDINATES,"control_replacement_to":scoped_legacy,
+		"legacy_coordinate_formula":LEGACY_COORDINATES,
+		"control_scope_from":CURRENT_COORDINATE_SCOPE,"control_scope_to":LEGACY_COORDINATE_SCOPE}
 	if not abba.is_empty():
 		pacing.extended_order = ["legacy","native","native","legacy"]
 		pacing.extended_abba = abba
