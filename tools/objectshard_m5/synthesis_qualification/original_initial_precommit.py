@@ -73,7 +73,7 @@ def scientific_mass_properties(physical,points,expected_world_com=None):
 
 def scientific_mass_property_negative_controls():
     points=[(0,0),(1,0)]
-    exact_i=f32(Fraction(7,6))
+    exact_i=f32(Fraction(5,6))
     base={"mass":2,"inertia":exact_i,"effective_inverse_mass":f32(.5),
           "effective_inverse_inertia":f32(1.0/exact_i),"world_com":[1.0,.5]}
     require(scientific_mass_properties(base,points,[1.0,.5])["pass"],"Scientific mass-property positive control")
