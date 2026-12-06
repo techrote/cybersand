@@ -8,6 +8,7 @@ on:
     paths:
       - 'godot/tests/pixeltanks/test_pressure_support_product_proofs.gd'
       - 'godot/tests/pixeltanks/test_pressure_support_fleet_probe.gd'
+      - 'godot/tests/pixeltanks/test_pressure_support_shared_ground_diagnostic.gd'
       - '.github/workflows/pixeltanks-pressure-support-product-smoke.yml'
   workflow_dispatch:
 permissions:
@@ -80,6 +81,15 @@ jobs:
           timeout 600 "$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64" --headless --path godot --script res://tests/pixeltanks/test_pressure_support_fleet_probe.gd > evidence/fleet-probe.log 2>&1
           grep '^FLEET_BEARING_PROBE ' evidence/fleet-probe.log
           if grep -E 'SCRIPT ERROR:|^ERROR:' evidence/fleet-probe.log; then exit 1; fi
+      - name: Trace held lead and follower across exact shared native ground
+        shell: bash
+        run: |
+          set -euo pipefail
+          export MECHANOGENESIS_SOURCE_SHA="diagnostic-current-gd-$GITHUB_SHA-v3-native-$QUALIFIED_V3_SHA"
+          export GODOT_SILENCE_ROOT_WARNING=1
+          timeout 600 "$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64" --headless --path godot --script res://tests/pixeltanks/test_pressure_support_shared_ground_diagnostic.gd > evidence/shared-ground.log 2>&1
+          grep -E '^PRESSURE_SUPPORT_(TRACE|SHARED_GROUND_DIAGNOSTIC|PRODUCT_FAIL)' evidence/shared-ground.log | cut -c 1-20000
+          if grep -E 'SCRIPT ERROR:|^ERROR:' evidence/shared-ground.log; then exit 1; fi
       # Focused V3 diagnostic only. The full product proof is deliberately not
       # rerun here; it is already retained by 47598476945 and fails the known
       # shared-ground assertions. Fresh-source admission remains the full workflow.
