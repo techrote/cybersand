@@ -142,20 +142,697 @@
     "status": "passed"
   },
   {
-    "evidence": [],
+    "evidence": [
+      {
+        "artifact_id": 15982137237,
+        "run_attempt": 1,
+        "run_id": 47628568126,
+        "sha256": "e876242569daeb7afe71563fcc0c99ba3aee55c72ce21bd75e60c6acac81ec43",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15982137237"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/final-r2-performance/15982137237.review.json",
+        "sha256": "253e3453a42be6629652187d8f3743d5dc40cb4b91b523db5a02792a247966e4"
+      }
+    ],
     "executed_source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+    "hardware": {
+      "affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "logical_cpus": 4,
+      "machine": "x86_64",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39"
+    },
     "id": "matched-botanical-forest-2048x1024",
-    "independent_complete_input_review": false,
-    "reason": "The exact final-source full original ABBA population is still running; no complete independently reduced artifact is available.",
-    "status": "incomplete"
+    "independent_complete_input_review": true,
+    "original_binary_evidence_scope": "producer build and execution receipts; executable bytes not retained",
+    "reason": "All 16 original same-host ABBA processes at workers 1/2/4/6 complete the unchanged windows and budget. Exact per-tick work, recipes, censuses, events and final state agree; all phase ratios remain in the independent review.",
+    "registered_workers": [
+      1,
+      2,
+      4,
+      6
+    ],
+    "status": "passed"
   },
   {
-    "evidence": [],
+    "evidence": [
+      {
+        "artifact_id": 15983734739,
+        "run_attempt": 1,
+        "run_id": 47628568126,
+        "sha256": "6d5107c4e6b5f1c4c06fbae44c376474c9a4c0c7b521e5863a43c2f60deee82f",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15983734739"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/final-r2-performance/15983734739.review.json",
+        "sha256": "ff2b168a10875492235ed552447e39553a0af7d2dbc6d535927f1fecd8259bbd"
+      },
+      {
+        "artifact_id": 15981542132,
+        "run_attempt": 1,
+        "run_id": 47628568126,
+        "sha256": "1acdad09865947adab8d03791f7611e1cbbcdc1e4b37877d09f326bdedfd8628",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15981542132"
+      },
+      {
+        "artifact_id": 15980182922,
+        "run_attempt": 1,
+        "run_id": 47628568126,
+        "sha256": "2c700325b2e6e0cf6e2c7edc48d1fef5d754a71987794880c3f176f3dbf27f4e",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15980182922"
+      },
+      {
+        "artifact_id": 15980064517,
+        "run_attempt": 1,
+        "run_id": 47628568126,
+        "sha256": "cc63c805dfa6f4782e1b50569ee9ef2f2e8b37396d5dceaad66d309982984699",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15980064517"
+      },
+      {
+        "artifact_id": 15980897607,
+        "run_attempt": 1,
+        "run_id": 47628568126,
+        "sha256": "bf4ca250f67364f564caccd0c052fbc34e1df49282998a1831a8e12b03ae9782",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15980897607"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/final-r2-performance/forest-cohort-review.json",
+        "sha256": "758fe1e832f91513c1230e4f94ce9d76acb7e63fe4ccad5ef63b6f615fb94e54"
+      }
+    ],
     "executed_source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+    "extended_control_contract_review": {
+      "all_actual_source_controller_and_raw_inputs_authenticated": true,
+      "all_host_provenance_and_unfavorable_ratios_retained": true,
+      "candidate_native_deadline_seconds": 600,
+      "candidate_source": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+      "case": "botanical-forest-8192x1024",
+      "complete_semantics_recipe_census_events_and_state_equal": true,
+      "control_source": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+      "extended_actual_binary_bytes_authenticated": true,
+      "extended_control_native_budget_seconds": 3600,
+      "extended_groups": [
+        {
+          "artifact_id": 15981542132,
+          "hardware": {
+            "affinity": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "logical_cpus": 4,
+            "machine": "x86_64",
+            "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39"
+          },
+          "reported_costs": {
+            "active": {
+              "candidate_native_seconds": [
+                474.202560887,
+                470.164049418
+              ],
+              "candidate_over_control_elapsed": 0.31412956769508765,
+              "candidate_over_control_p99": 0.3722271591050462,
+              "control_native_seconds": [
+                1502.956003518,
+                1503.340465911
+              ]
+            },
+            "full": {
+              "candidate_native_seconds": [
+                474.296275683,
+                470.253665346
+              ],
+              "candidate_over_control_elapsed": 0.3141190501542443,
+              "candidate_over_control_p99": 0.37213892907475477,
+              "control_native_seconds": [
+                1503.299132737,
+                1503.681630019
+              ]
+            },
+            "rest": {
+              "candidate_native_seconds": [
+                0.093714796,
+                0.089615928
+              ],
+              "candidate_over_control_elapsed": 0.2679124825076659,
+              "candidate_over_control_p99": 0.36860549069329246,
+              "control_native_seconds": [
+                0.343129219,
+                0.341164108
+              ]
+            }
+          },
+          "windows": [
+            {
+              "censored": false,
+              "completed_updates": 32768,
+              "native_seconds": 1503.299132737,
+              "process_returncode": 0,
+              "role": "control",
+              "sequence": 0,
+              "timed_out": false
+            },
+            {
+              "censored": false,
+              "completed_updates": 32768,
+              "native_seconds": 474.296275683,
+              "process_returncode": 0,
+              "role": "candidate",
+              "sequence": 1,
+              "timed_out": false
+            },
+            {
+              "censored": false,
+              "completed_updates": 32768,
+              "native_seconds": 470.253665346,
+              "process_returncode": 0,
+              "role": "candidate",
+              "sequence": 2,
+              "timed_out": false
+            },
+            {
+              "censored": false,
+              "completed_updates": 32768,
+              "native_seconds": 1503.681630019,
+              "process_returncode": 0,
+              "role": "control",
+              "sequence": 3,
+              "timed_out": false
+            }
+          ],
+          "workers": 1
+        },
+        {
+          "artifact_id": 15980182922,
+          "hardware": {
+            "affinity": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "logical_cpus": 4,
+            "machine": "x86_64",
+            "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39"
+          },
+          "reported_costs": {
+            "active": {
+              "candidate_native_seconds": [
+                182.061529236,
+                182.428637961
+              ],
+              "candidate_over_control_elapsed": 0.28861778420464773,
+              "candidate_over_control_p99": 0.3232172816675487,
+              "control_native_seconds": [
+                631.905694751,
+                630.976175822
+              ]
+            },
+            "full": {
+              "candidate_native_seconds": [
+                182.144948572,
+                182.511894875
+              ],
+              "candidate_over_control_elapsed": 0.288589281070915,
+              "candidate_over_control_p99": 0.3242911592860016,
+              "control_native_seconds": [
+                632.256636356,
+                631.327520664
+              ]
+            },
+            "rest": {
+              "candidate_native_seconds": [
+                0.083419336,
+                0.083256914
+              ],
+              "candidate_over_control_elapsed": 0.23733371292013558,
+              "candidate_over_control_p99": 0.33194962604872746,
+              "control_native_seconds": [
+                0.350941605,
+                0.351344842
+              ]
+            }
+          },
+          "windows": [
+            {
+              "censored": false,
+              "completed_updates": 32768,
+              "native_seconds": 632.256636356,
+              "process_returncode": 0,
+              "role": "control",
+              "sequence": 0,
+              "timed_out": false
+            },
+            {
+              "censored": false,
+              "completed_updates": 32768,
+              "native_seconds": 182.144948572,
+              "process_returncode": 0,
+              "role": "candidate",
+              "sequence": 1,
+              "timed_out": false
+            },
+            {
+              "censored": false,
+              "completed_updates": 32768,
+              "native_seconds": 182.511894875,
+              "process_returncode": 0,
+              "role": "candidate",
+              "sequence": 2,
+              "timed_out": false
+            },
+            {
+              "censored": false,
+              "completed_updates": 32768,
+              "native_seconds": 631.327520664,
+              "process_returncode": 0,
+              "role": "control",
+              "sequence": 3,
+              "timed_out": false
+            }
+          ],
+          "workers": 2
+        },
+        {
+          "artifact_id": 15980064517,
+          "hardware": {
+            "affinity": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+            "logical_cpus": 4,
+            "machine": "x86_64",
+            "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39"
+          },
+          "reported_costs": {
+            "active": {
+              "candidate_native_seconds": [
+                232.139253709,
+                231.292490796
+              ],
+              "candidate_over_control_elapsed": 0.2939667105114458,
+              "candidate_over_control_p99": 0.333368446795626,
+              "control_native_seconds": [
+                798.004860083,
+                778.472094395
+              ]
+            },
+            "full": {
+              "candidate_native_seconds": [
+                232.249039648,
+                231.403331827
+              ],
+              "candidate_over_control_elapsed": 0.2938735471330581,
+              "candidate_over_control_p99": 0.33306279622910845,
+              "control_native_seconds": [
+                798.628402142,
+                779.099079621
+              ]
+            },
+            "rest": {
+              "candidate_native_seconds": [
+                0.109785939,
+                0.110841031
+              ],
+              "candidate_over_control_elapsed": 0.17642715408644602,
+              "candidate_over_control_p99": 0.37471879286694104,
+              "control_native_seconds": [
+                0.623542059,
+                0.626985226
+              ]
+            }
+          },
+          "windows": [
+            {
+              "censored": false,
+              "completed_updates": 32768,
+              "native_seconds": 798.628402142,
+              "process_returncode": 0,
+              "role": "control",
+              "sequence": 0,
+              "timed_out": false
+            },
+            {
+              "censored": false,
+              "completed_updates": 32768,
+              "native_seconds": 232.249039648,
+              "process_returncode": 0,
+              "role": "candidate",
+              "sequence": 1,
+              "timed_out": false
+            },
+            {
+              "censored": false,
+              "completed_updates": 32768,
+              "native_seconds": 231.403331827,
+              "process_returncode": 0,
+              "role": "candidate",
+              "sequence": 2,
+              "timed_out": false
+            },
+            {
+              "censored": false,
+              "completed_updates": 32768,
+              "native_seconds": 779.099079621,
+              "process_returncode": 0,
+              "role": "control",
+              "sequence": 3,
+              "timed_out": false
+            }
+          ],
+          "workers": 4
+        },
+        {
+          "artifact_id": 15980897607,
+          "hardware": {
+            "affinity": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "logical_cpus": 4,
+            "machine": "x86_64",
+            "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39"
+          },
+          "reported_costs": {
+            "active": {
+              "candidate_native_seconds": [
+                164.09812951,
+                163.295205246
+              ],
+              "candidate_over_control_elapsed": 0.29569282584312157,
+              "candidate_over_control_p99": 0.33359075892472484,
+              "control_native_seconds": [
+                553.639507321,
+                553.568061285
+              ]
+            },
+            "full": {
+              "candidate_native_seconds": [
+                164.185907041,
+                163.38254342
+              ],
+              "candidate_over_control_elapsed": 0.29555318886775755,
+              "candidate_over_control_p99": 0.33466708121131367,
+              "control_native_seconds": [
+                554.215213069,
+                554.107968
+              ]
+            },
+            "rest": {
+              "candidate_native_seconds": [
+                0.087777531,
+                0.087338174
+              ],
+              "candidate_over_control_elapsed": 0.15696822221678605,
+              "candidate_over_control_p99": 0.32737440848907795,
+              "control_native_seconds": [
+                0.575705748,
+                0.539906715
+              ]
+            }
+          },
+          "windows": [
+            {
+              "censored": false,
+              "completed_updates": 32768,
+              "native_seconds": 554.215213069,
+              "process_returncode": 0,
+              "role": "control",
+              "sequence": 0,
+              "timed_out": false
+            },
+            {
+              "censored": false,
+              "completed_updates": 32768,
+              "native_seconds": 164.185907041,
+              "process_returncode": 0,
+              "role": "candidate",
+              "sequence": 1,
+              "timed_out": false
+            },
+            {
+              "censored": false,
+              "completed_updates": 32768,
+              "native_seconds": 163.38254342,
+              "process_returncode": 0,
+              "role": "candidate",
+              "sequence": 2,
+              "timed_out": false
+            },
+            {
+              "censored": false,
+              "completed_updates": 32768,
+              "native_seconds": 554.107968,
+              "process_returncode": 0,
+              "role": "control",
+              "sequence": 3,
+              "timed_out": false
+            }
+          ],
+          "workers": 6
+        }
+      ],
+      "extended_native_processes": 16,
+      "frozen_extended_reader_owner_adjudication_required": true,
+      "height": 1024,
+      "native_timer_or_biology_changed": false,
+      "new_relative_speedup_threshold": null,
+      "original_600_second_control_results_replaced": false,
+      "original_artifact_id": 15983734739,
+      "original_binary_evidence_scope": "producer build and execution receipts; executable bytes not retained",
+      "original_candidate_and_control_prefixes_linked_to_extended_signatures": true,
+      "original_censored_durations_used_as_completed_runtimes": false,
+      "original_native_budget_seconds": 600,
+      "original_native_processes": 16,
+      "original_requirement_outcome": "FAIL",
+      "original_windows": [
+        {
+          "censored": true,
+          "censoring_reason": "native-budget-exhausted",
+          "completed_updates": 4980,
+          "native_seconds": 600.144781807,
+          "process_returncode": 2,
+          "role": "control",
+          "sequence": 0,
+          "timed_out": false,
+          "workers": 1
+        },
+        {
+          "censored": false,
+          "censoring_reason": null,
+          "completed_updates": 32768,
+          "native_seconds": 484.380905316,
+          "process_returncode": 0,
+          "role": "candidate",
+          "sequence": 1,
+          "timed_out": false,
+          "workers": 1
+        },
+        {
+          "censored": false,
+          "censoring_reason": null,
+          "completed_updates": 32768,
+          "native_seconds": 476.518318386,
+          "process_returncode": 0,
+          "role": "candidate",
+          "sequence": 2,
+          "timed_out": false,
+          "workers": 1
+        },
+        {
+          "censored": true,
+          "censoring_reason": "native-budget-exhausted",
+          "completed_updates": 4960,
+          "native_seconds": 600.150105848,
+          "process_returncode": 2,
+          "role": "control",
+          "sequence": 3,
+          "timed_out": false,
+          "workers": 1
+        },
+        {
+          "censored": true,
+          "censoring_reason": "native-budget-exhausted",
+          "completed_updates": 11235,
+          "native_seconds": 600.007759486,
+          "process_returncode": 2,
+          "role": "control",
+          "sequence": 0,
+          "timed_out": false,
+          "workers": 2
+        },
+        {
+          "censored": false,
+          "censoring_reason": null,
+          "completed_updates": 32768,
+          "native_seconds": 230.67472203,
+          "process_returncode": 0,
+          "role": "candidate",
+          "sequence": 1,
+          "timed_out": false,
+          "workers": 2
+        },
+        {
+          "censored": false,
+          "censoring_reason": null,
+          "completed_updates": 32768,
+          "native_seconds": 244.482514072,
+          "process_returncode": 0,
+          "role": "candidate",
+          "sequence": 2,
+          "timed_out": false,
+          "workers": 2
+        },
+        {
+          "censored": true,
+          "censoring_reason": "native-budget-exhausted",
+          "completed_updates": 11030,
+          "native_seconds": 600.006040131,
+          "process_returncode": 2,
+          "role": "control",
+          "sequence": 3,
+          "timed_out": false,
+          "workers": 2
+        },
+        {
+          "censored": true,
+          "censoring_reason": "native-budget-exhausted",
+          "completed_updates": 17909,
+          "native_seconds": 600.005549132,
+          "process_returncode": 2,
+          "role": "control",
+          "sequence": 0,
+          "timed_out": false,
+          "workers": 4
+        },
+        {
+          "censored": false,
+          "censoring_reason": null,
+          "completed_updates": 32768,
+          "native_seconds": 189.902245701,
+          "process_returncode": 0,
+          "role": "candidate",
+          "sequence": 1,
+          "timed_out": false,
+          "workers": 4
+        },
+        {
+          "censored": false,
+          "censoring_reason": null,
+          "completed_updates": 32768,
+          "native_seconds": 193.484436964,
+          "process_returncode": 0,
+          "role": "candidate",
+          "sequence": 2,
+          "timed_out": false,
+          "workers": 4
+        },
+        {
+          "censored": true,
+          "censoring_reason": "native-budget-exhausted",
+          "completed_updates": 17810,
+          "native_seconds": 600.005888952,
+          "process_returncode": 2,
+          "role": "control",
+          "sequence": 3,
+          "timed_out": false,
+          "workers": 4
+        },
+        {
+          "censored": true,
+          "censoring_reason": "native-budget-exhausted",
+          "completed_updates": 17731,
+          "native_seconds": 600.015077821,
+          "process_returncode": 2,
+          "role": "control",
+          "sequence": 0,
+          "timed_out": false,
+          "workers": 6
+        },
+        {
+          "censored": false,
+          "censoring_reason": null,
+          "completed_updates": 32768,
+          "native_seconds": 193.958853379,
+          "process_returncode": 0,
+          "role": "candidate",
+          "sequence": 1,
+          "timed_out": false,
+          "workers": 6
+        },
+        {
+          "censored": false,
+          "censoring_reason": null,
+          "completed_updates": 32768,
+          "native_seconds": 189.588742611,
+          "process_returncode": 0,
+          "role": "candidate",
+          "sequence": 2,
+          "timed_out": false,
+          "workers": 6
+        },
+        {
+          "censored": true,
+          "censoring_reason": "native-budget-exhausted",
+          "completed_updates": 17883,
+          "native_seconds": 600.006337733,
+          "process_returncode": 2,
+          "role": "control",
+          "sequence": 3,
+          "timed_out": false,
+          "workers": 6
+        }
+      ],
+      "other_original_failures_waived": false,
+      "planned_updates": 32768,
+      "protocol": "MEGAFLORA-008-LARGEST-FOREST-EXTENDED-CONTROL-001",
+      "same_host_within_each_extended_abba": true,
+      "width": 8192,
+      "workers": [
+        1,
+        2,
+        4,
+        6
+      ]
+    },
+    "hardware": {
+      "affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+      "logical_cpus": 4,
+      "machine": "x86_64",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39"
+    },
     "id": "matched-botanical-forest-8192x1024",
-    "independent_complete_input_review": false,
-    "reason": "The exact final-source full original ABBA population is still running; no complete independently reduced artifact is available.",
-    "status": "incomplete"
+    "independent_complete_input_review": true,
+    "original_binary_evidence_scope": "producer build and execution receipts; executable bytes not retained",
+    "reason": "Original final-source largest-forest ABBA remains FAIL with its actual control native-budget censoring. All 16 original and 16 separately registered extended windows are independently joined, preserving every candidate 600-second deadline and all source, host, full/active/rest cost and semantic evidence. The explicit prospective extended-control disposition is separate from the original failed workflow.",
+    "registered_workers": [
+      1,
+      2,
+      4,
+      6
+    ],
+    "status": "failed"
   },
   {
     "evidence": [

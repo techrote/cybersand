@@ -170,21 +170,52 @@
     "status": "passed"
   },
   {
-    "evidence": [],
+    "evidence": [
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/delivery-review/r2-engineering-archive-byte-review.json",
+        "sha256": "09b8852cd803711d990752e7b310ed28f88fba47106e7385e3896539620e4e2b"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/delivery-review/r2-engineering-hosted-byte-job-custody.json",
+        "sha256": "633934020ab03b830d7918b59beda4dce31af97733708bd919e869fff339d06e"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/delivery-review/r2-engineering-producer-artifact-custody.json",
+        "sha256": "26a78419f55d83dbd5f9ad7b0ff594915bce4f78f54b10797fdf19a3967d306c"
+      },
+      {
+        "artifact_id": 15983403779,
+        "job_id": 146049979464,
+        "run_attempt": 1,
+        "run_id": 47638485900,
+        "sha256": "ff1bec270161ecc9477f4060e1e89c09f800ba42dc7aa3b139d2e5e968673a3e",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47638485900/artifacts/15983403779"
+      },
+      {
+        "artifact_id": 15984866283,
+        "job_id": 146058884660,
+        "run_attempt": 1,
+        "run_id": 47642197313,
+        "sha256": "eba0bba461d2343535099bf4c8735e93dfc56acaa6fba1a6711f4282f25875a2",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47642197313/artifacts/15984866283"
+      }
+    ],
+    "executed_source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
     "id": "windows-package",
-    "reason": "Exact R2 engineering run47638485900 has authenticated all completed original producers and is assembling the separately registered exact48 observer archive. Its unchanged relocated and original six-process independent consumers remain required. Earlier failed40-only assembly and registration input failure stay retained; compact8 graphics do not substitute.",
-    "status": "incomplete"
+    "independent_complete_input_review": true,
+    "reason": "Original exact R2 engineering producer passed and sealed inner archive e9aa5b56a6299bbe7af126a70c870302c80fde558db3b3b1557c6bb20cc5651c. Independent hosted reader authenticated complete outer/inner and all32199 payload members; local reduction rehashed3250 original source/runtime/engine/qualification members and all2990/132 frozen inputs. Full2.96GB archive was inspected remotely; the bounded159MB proof was downloaded locally. Relocated and six-process consumers remain separate requirements.",
+    "status": "passed"
   },
   {
     "evidence": [],
     "id": "windows-assembly",
-    "reason": "Exact R2 engineering run47638485900 has authenticated all completed original producers and is assembling the separately registered exact48 observer archive. Its unchanged relocated and original six-process independent consumers remain required. Earlier failed40-only assembly and registration input failure stay retained; compact8 graphics do not substitute.",
+    "reason": "Exact R2 engineering producer and complete hosted/bounded-local byte/source review pass. Original relocated consumer146052427623 and six-process consumer146052427665 in run47638485900 are still executing; their complete actual receipts remain mandatory. No pending execution or compact8-only consumer is transferred.",
     "status": "incomplete"
   },
   {
     "evidence": [],
     "id": "windows-independent-extraction",
-    "reason": "Exact R2 engineering run47638485900 has authenticated all completed original producers and is assembling the separately registered exact48 observer archive. Its unchanged relocated and original six-process independent consumers remain required. Earlier failed40-only assembly and registration input failure stay retained; compact8 graphics do not substitute.",
+    "reason": "Exact R2 engineering producer and complete hosted/bounded-local byte/source review pass. Original relocated consumer146052427623 and six-process consumer146052427665 in run47638485900 are still executing; their complete actual receipts remain mandatory. No pending execution or compact8-only consumer is transferred.",
     "status": "incomplete"
   },
   {
@@ -284,14 +315,45 @@
   {
     "evidence": [],
     "id": "independent-sealed-owner-archive-byte-review",
-    "reason": "Exact R2 engineering run47638485900 has authenticated all completed original producers and is assembling the separately registered exact48 observer archive. Its unchanged relocated and original six-process independent consumers remain required. Earlier failed40-only assembly and registration input failure stay retained; compact8 graphics do not substitute.",
+    "reason": "Exact R2 engineering producer and complete hosted/bounded-local byte/source review pass. Original relocated consumer146052427623 and six-process consumer146052427665 in run47638485900 are still executing; their complete actual receipts remain mandatory. No pending execution or compact8-only consumer is transferred.",
     "status": "incomplete"
   },
   {
-    "evidence": [],
+    "evidence": [
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/delivery-review/r2-engineering-archive-byte-review.json",
+        "sha256": "09b8852cd803711d990752e7b310ed28f88fba47106e7385e3896539620e4e2b"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/delivery-review/r2-engineering-hosted-byte-job-custody.json",
+        "sha256": "633934020ab03b830d7918b59beda4dce31af97733708bd919e869fff339d06e"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/delivery-review/r2-engineering-producer-artifact-custody.json",
+        "sha256": "26a78419f55d83dbd5f9ad7b0ff594915bce4f78f54b10797fdf19a3967d306c"
+      },
+      {
+        "artifact_id": 15983403779,
+        "job_id": 146049979464,
+        "run_attempt": 1,
+        "run_id": 47638485900,
+        "sha256": "ff1bec270161ecc9477f4060e1e89c09f800ba42dc7aa3b139d2e5e968673a3e",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47638485900/artifacts/15983403779"
+      },
+      {
+        "artifact_id": 15984866283,
+        "job_id": 146058884660,
+        "run_attempt": 1,
+        "run_id": 47642197313,
+        "sha256": "eba0bba461d2343535099bf4c8735e93dfc56acaa6fba1a6711f4282f25875a2",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47642197313/artifacts/15984866283"
+      }
+    ],
+    "executed_source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
     "id": "frozen-publication-source-contract",
-    "reason": "Exact R2 engineering run47638485900 has authenticated all completed original producers and is assembling the separately registered exact48 observer archive. Its unchanged relocated and original six-process independent consumers remain required. Earlier failed40-only assembly and registration input failure stay retained; compact8 graphics do not substitute.",
-    "status": "incomplete"
+    "independent_complete_input_review": true,
+    "reason": "Exact R2 sealed archive complete raw member manifest and all2990 canonical source inputs independently authenticate. Every bounded raw source member is reread locally before exactly the frozen TEXT_SUFFIXES/TEXT_FILENAMES CRLF-to-LF rule; all35 actual raw/canonical normalization records are retained. Complete32199-member inventory was independently inspected on the hosted reader. This separately qualified successor does not relabel the frozen6571 validator failure or grant runtime publication.",
+    "status": "passed"
   },
   {
     "evidence": [
@@ -317,13 +379,42 @@
   {
     "evidence": [
       {
+        "path": "docs/operations/megaflora/definitive-completion-008/delivery-review/r2-windows-living-graphical-review.json",
+        "sha256": "155c51ba83d2049a6856d11505e8f4811233a4278ff2146d558dba5976fa4393"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/delivery-review/r2-windows-living-completed-job.json",
+        "sha256": "f42bc7fab26eae2a9e94c850924f370614d3b597a322e400f6591167ebf7bdf7"
+      },
+      {
         "path": "docs/operations/megaflora/definitive-completion-008/delivery-review/r2-windows-living-original-step-failure.json",
         "sha256": "f91c84165addbce9ac76dec0c1280a7131c5f2ffc241c2eaafb0154cd2b1a30d"
+      },
+      {
+        "artifact_id": 15984211892,
+        "job_id": 146018856932,
+        "run_attempt": 1,
+        "run_id": 47628568126,
+        "sha256": "4ac9fd57084aa416a67b2e55b96c34547b8e787ccf5e6b80b0d6fa1c4ce3e96e",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15984211892"
       }
     ],
+    "executed_source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
     "id": "living-landscapes-windows-graphical",
-    "reason": "The exact R2 Windows original graphical qualification step is completed/failure; its actual failed predicate awaits the raw artifact. The later008 functional continuation is running and cannot relabel that failure. A separately configured policy1 compact consumer is also running and remains unselected. No final graphical admission is granted.",
-    "status": "incomplete"
+    "independent_complete_input_review": true,
+    "presentation_superset_contract_review": {
+      "original_graphical_review": {
+        "path": "docs/operations/megaflora/definitive-completion-008/delivery-review/r2-windows-living-graphical-review.json",
+        "sha256": "155c51ba83d2049a6856d11505e8f4811233a4278ff2146d558dba5976fa4393"
+      },
+      "original_step_review": {
+        "path": "docs/operations/megaflora/definitive-completion-008/delivery-review/r2-windows-living-completed-job.json",
+        "sha256": "f42bc7fab26eae2a9e94c850924f370614d3b597a322e400f6591167ebf7bdf7"
+      },
+      "protocol": "MEGAFLORA-008-SOURCE-MATCHED-PRESENTATION-SUPERSET-001"
+    },
+    "reason": "Actual original R2 Windows006 Valley timed out at3793/4096 native ticks after1200.832063s, with only the exact target-window and consequent incomplete-population/capture assertions failing. Raw script/native/source identity checks pass.008 continuation retains all8 scenes/2519 true assertions/cutUndo/authored reopen/128 updates/full census, but its Valley1328.062263s still fails1200. The original job and default policy remain failed; any prospective selected-policy1 superset disposition requires the separately joined qualified archive,all original deadlines,strict pixels/HDR and same-hostABBA.",
+    "status": "failed"
   },
   {
     "evidence": [

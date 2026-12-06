@@ -84,6 +84,7 @@ def assemble():
     portable_reviewed = review_portable_selection(selected, producer, portable, inputs)
     result = admission_008.build(ROOT, SOURCE, rows,
                                 qualified_portable_context=portable_reviewed or None)
+    verify_adoption_state(manifest, rows, result)
     result['aggregate_review_apparatus_commit'] = subprocess.check_output(
         ['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
     result['independent_local_evidence_files_sha256'] = inputs
@@ -91,6 +92,24 @@ def assemble():
     result['current_head_product_trees_equal_frozen_qualified_source'] = True
     result['selected_portable_policy_reviewed'] = bool(portable_reviewed)
     return result
+
+
+def verify_adoption_state(manifest, rows, result):
+    publication = next(row for row in rows if row['id'] == 'final-runtime-lfs-publication')
+    adoption = next(row for row in rows if row['id'] == 'cumulative-adoption-manifest')
+    need(publication['status'] != 'passed', 'current Draft/HOLD cannot claim production publication')
+    need(all(manifest['publication_and_acceptance'].get(key) is False for key in
+             ('ready_promotion_authorized', 'merge_authorized', 'production_runtime_pointer_update_authorized',
+              'production_runtime_pointer_update_performed', 'physical_owner_acceptance',
+              'hosted_results_are_physical_owner_acceptance')),
+         'adoption manifest changed the explicit publication and owner-acceptance hold')
+    declared = manifest['technical_readiness']['current_requested_draft_stage_requirements_satisfied']
+    need(type(declared) is bool and declared == result['current_requested_draft_stage_requirements_satisfied'],
+         'manifest technical readiness differs from actual mandatory requirement dispositions')
+    if adoption['status'] == 'passed':
+        need(declared and adoption.get('executed_source_commit') == SOURCE
+             and adoption.get('independent_complete_input_review') is True,
+             'complete cumulative adoption cannot precede actual nonpublication mandatory admission')
 
 
 def review_portable_selection(selected, producer_row, consumer_row, inputs):

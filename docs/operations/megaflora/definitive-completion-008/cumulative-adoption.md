@@ -31,7 +31,9 @@ Compact delivery apparatus `1b84ac45be475572e7c76713e1c3ba939ef0daaa` consumes t
 qualified runtime and science artifacts. It does not relabel an older build as a
 new source. Its versioned requests authenticate the exact producer run, attempt,
 job and artifact before packaging. Apparatus-only repairs do not require a native
-rebuild. Final artifact hashes and independent consumer results remain mandatory.
+rebuild. The manifest now includes the actual producer and complete-consumer hashes for
+the compact candidate and the full engineering archive byte review. Final matched
+presentation selection and both original engineering consumers remain mandatory.
 
 ## Candidate selection and historical custody
 

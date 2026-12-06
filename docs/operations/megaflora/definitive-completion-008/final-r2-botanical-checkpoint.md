@@ -1,5 +1,10 @@
 # Final R2 botanical cost and literal-state checkpoint
 
+The subsequently completed original and extended performance populations are
+recorded in the [complete final R2 botanical review](final-r2-botanical-performance.md).
+The partial timing status below describes when this checkpoint was first written;
+its original-cost, predecessor and literal-state evidence remains unchanged.
+
 This checkpoint independently reduces actual artifacts for frozen source
 `7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11`, tree
 `8337bea4497d4e1b6f85be2099172ed579f6219b`. Its native implementation is the

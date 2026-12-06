@@ -212,9 +212,22 @@ for cohort, entry in [('original', manifest['original'])] + [('extended', e) for
                         require(values['comparable'], 'extended phase changes its observed tick population')
                         phases[name] = dict(values, candidate_over_control_median_p99=
                                             statistics.median(values['candidate_p99_ms']) / statistics.median(values['control_p99_ms']))
+                elapsed_costs = {}
+                for name, field in (('full', 'all'), ('active', 'active'), ('rest', 'rest')):
+                    arms = {role: [r[field] for r in reviewed['runs'] if r['role'] == role]
+                            for role in ('control', 'candidate')}
+                    elapsed_costs[name] = {
+                        'control_native_seconds': [r['native_seconds'] for r in arms['control']],
+                        'candidate_native_seconds': [r['native_seconds'] for r in arms['candidate']],
+                        'candidate_over_control_elapsed':
+                            statistics.median(r['native_seconds'] for r in arms['candidate']) /
+                            statistics.median(r['native_seconds'] for r in arms['control']),
+                        'candidate_over_control_p99': statistics.median(r['p99_ms'] for r in arms['candidate']) /
+                            statistics.median(r['p99_ms'] for r in arms['control'])}
                 extended_groups.append({'workers': worker, 'artifact_id': metadata['id'], 'hardware': full['hardware'],
                                         'complete_semantic_work_equal': reviewed['complete_semantic_work_equal'],
-                                        'original_candidate_semantic_work_equal': True, 'phases': phases})
+                                        'original_candidate_semantic_work_equal': True, 'phases': phases,
+                                        'elapsed_costs': elapsed_costs})
         receipts.append({'cohort': cohort, 'artifact_id': metadata['id'], 'name': metadata['name'],
                          'archive_sha256': sha(raw), 'archive_bytes': len(raw), 'metadata_sha256': sha(metadata_raw),
                          'independent_review_sha256': sha(review_raw), 'full_review_sha256': sha(full_raw),
@@ -223,6 +236,8 @@ require(sorted(canonical) == workers and sorted(g['workers'] for g in extended_g
         and len(outcomes) == 32 and sum(r['cohort'] == 'original' and r['role'] == 'candidate' for r in outcomes) == 8
         and sum(r['cohort'] == 'extended' and r['status'] == 'complete' for r in outcomes) == 16,
         'complete original and extended populations required')
+require(all(canonical[worker] == canonical[1] for worker in workers),
+        'complete semantic tick work differs across worker counts')
 out = {'schema': 'cybersand.megaflora-008.independent-forest-cohort-review.v1',
        'status': 'COMPLETE-ORIGINAL-AND-EXTENDED-OBSERVATIONS', 'source_commit': source, 'control_source': control,
        'manifest_sha256': sha(manifest_raw), 'reader_sha256': sha(Path(__file__).read_bytes()),
@@ -233,6 +248,9 @@ out = {'schema': 'cybersand.megaflora-008.independent-forest-cohort-review.v1',
        'original_actual_build_logs_and_commands_authenticated': True,
        'extended_actual_binary_bytes_authenticated': True,
        'all_original_prefixes_and_extended_work_match': True, 'full_state_and_census_match_across_workers': True,
+       'full_semantic_tick_work_equal_across_workers': True,
+       'semantic_tick_excluded_fields': ['native_ns', 'observed_workers'],
+       'complete_semantic_tick_work_sha256': sha(json.dumps(canonical[1], separators=(',', ':')).encode()),
        'workers': workers, 'original_processes': 16, 'extended_processes': 16,
        'original_censored_controls': sum(r['status'] != 'complete' for r in outcomes),
        'receipts': receipts, 'runs': outcomes, 'extended_groups': sorted(extended_groups, key=lambda g: g['workers']),

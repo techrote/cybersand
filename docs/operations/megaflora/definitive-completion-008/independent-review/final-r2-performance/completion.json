@@ -1,0 +1,195 @@
+{
+  "admission_observations": {
+    "incomplete_scopes": [],
+    "passed_scopes": [
+      "matched-botanical-monument-512x512",
+      "matched-botanical-forest-512x512",
+      "matched-botanical-fungal-512x512",
+      "matched-botanical-forest-2048x1024",
+      "matched-botanical-fungal-8192x1024",
+      "matched-botanical-rested-cut-recovery-2048x1024",
+      "original-largest-candidate-single-worker",
+      "renewed-monumental-native-preservation",
+      "largest-forest-literal-state-and-supported-restore",
+      "prospective-predecessor-performance-contract"
+    ],
+    "path": "a-admission-observations.json",
+    "preserved_failed_scopes": [
+      "botanical-original-costs",
+      "matched-botanical-forest-8192x1024"
+    ],
+    "sha256": "16bd21feab6e02b605021b263a58afa05ec0b5bee325309e8117786e4fc4bab2"
+  },
+  "all_candidate_600_second_budgets_preserved": true,
+  "artifacts": [
+    {
+      "archive_sha256": "3c90451c31d940b91c013df732e9a78d482a4a4be445d825e9418570f1183e16",
+      "artifact_id": 15979154797,
+      "bytes": 1078328,
+      "download_url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15979154797",
+      "full_review_sha256": "7675970661211be1b9f053d54c617340296c05e95fc086bf4ac3a1746defe7ee",
+      "independent_review_sha256": "a808cb0fea80b23d0b72c9cac6aab26009f7ae05a5763de101df3ccbbc02ccc5",
+      "metadata_sha256": "19ea98cc36feb1bb2e6eddf72f0ef2db96b0f03036ddc96f62fd077b51623385",
+      "name": "megaflora-performance-001-matched-botanical-fungal-512x512-7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11-47628568126-1",
+      "reader_sha256": "61e4a827c7497ca5ec60977528895865cec6539f7839d65f8d6f0038013aecfa",
+      "source_report_sha256": "2b798760aa706e046036a6de73be853299c8c02762aac33f30eaa3625a5f8758"
+    },
+    {
+      "archive_sha256": "cc63c805dfa6f4782e1b50569ee9ef2f2e8b37396d5dceaad66d309982984699",
+      "artifact_id": 15980064517,
+      "bytes": 4765802,
+      "download_url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15980064517",
+      "full_review_sha256": "3da3f4feeebbed04801e69f2e69ae64ba0c6a80e09611c88769f1e99841ddd9e",
+      "independent_review_sha256": "a1a8d77abb8ba1900073f1e9865189fba4aff60cd74cfa208dd508d8b64e149f",
+      "metadata_sha256": "30f5efe11adc4e55be19eb4a127213c5b40c66c5ef758232e85ba64d46355b48",
+      "name": "material-closure-004-extended-4-7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11-47628568126-1",
+      "reader_sha256": "61e4a827c7497ca5ec60977528895865cec6539f7839d65f8d6f0038013aecfa",
+      "source_report_sha256": "5c91e650db7ced4ea3d9dce3a76af9bff7b3627df96f774f19ed88a0b2c4ffb1"
+    },
+    {
+      "archive_sha256": "1c84a465dcbd5c1b8abad86ffaded88d89050e73bb8d1cfc7002c5979b2c689f",
+      "artifact_id": 15980148445,
+      "bytes": 4639490,
+      "download_url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15980148445",
+      "full_review_sha256": "f2665b42eab434921c2ad2e4eb621fde948d0dc068c1758160a4ced579656b1b",
+      "independent_review_sha256": "a536912772e8ebe6153c77d65cb36865642b50ec51c7139d4f8420f4c148f6ef",
+      "metadata_sha256": "a5ed783c7d98d2329e216e3bd01e55ea639e1d17c130e3d3a4862ac06d3442bd",
+      "name": "megaflora-performance-001-matched-botanical-forest-512x512-7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11-47628568126-1",
+      "reader_sha256": "61e4a827c7497ca5ec60977528895865cec6539f7839d65f8d6f0038013aecfa",
+      "source_report_sha256": "31ef160b2999c3d89fca1cd501047db077f6c1f843e20848e3058fed23b314dc"
+    },
+    {
+      "archive_sha256": "2c700325b2e6e0cf6e2c7edc48d1fef5d754a71987794880c3f176f3dbf27f4e",
+      "artifact_id": 15980182922,
+      "bytes": 4730682,
+      "download_url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15980182922",
+      "full_review_sha256": "27d6f990e480be45098f9fd9f93f9fb173c784160e7a2076d16878873d681bc7",
+      "independent_review_sha256": "7bc5f54eaf1d0d77689ba1c4bc39a0df07705cbb5a60709775a18ee48fdd54ae",
+      "metadata_sha256": "01bbb14359937e8f90d6740444ee7dea9c685ba0d2d0c1c4741fc1594964fb86",
+      "name": "material-closure-004-extended-2-7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11-47628568126-1",
+      "reader_sha256": "61e4a827c7497ca5ec60977528895865cec6539f7839d65f8d6f0038013aecfa",
+      "source_report_sha256": "909ac6d9c6f1df32966f252625d4863db625c0d5b7d9dc81afa8f99643d08392"
+    },
+    {
+      "archive_sha256": "7d1da7d9c1000ebd4e35c1502100a7ec29dd85d960ec0ce4e15c975f8aedd2c2",
+      "artifact_id": 15980193420,
+      "bytes": 9919329,
+      "download_url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15980193420",
+      "full_review_sha256": "e4104534b164c87884cb09bf9775cc1196b3223d1bfe8b8f453dc22cbb600137",
+      "independent_review_sha256": "8554ce667050a60ecfe902f6b8eb4420e5ff9e3979b7ffd3ff7f8cfe0d0f3e46",
+      "metadata_sha256": "c0e5dec449a8c811ba139cda05455aea219fe97d1fcc6db3eac153eb85a36ad6",
+      "name": "megaflora-performance-001-matched-botanical-fungal-8192x1024-7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11-47628568126-1",
+      "reader_sha256": "61e4a827c7497ca5ec60977528895865cec6539f7839d65f8d6f0038013aecfa",
+      "source_report_sha256": "fcd896bb2d14c1246803e859a9e9334661ec47d7e436e3fac54806346fc52495"
+    },
+    {
+      "archive_sha256": "1e4b726fda1d2b3b2570f92c81a98932b97d4a7c961b75d7c6ad00f1bdc77e10",
+      "artifact_id": 15980506242,
+      "bytes": 8055890,
+      "download_url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15980506242",
+      "full_review_sha256": "d54fbbae31de443b6c13d6d19d55fb287f35d73a007eff41c62bf9cd9382b8d3",
+      "independent_review_sha256": "0bb00ca89df335c086816dc050a02e05ba05aac0faad4e3b0e484f30b791f1b3",
+      "metadata_sha256": "822ee8bb4c52227425d1be11746d27060a26e05dc46d4d076baac76a4cf6b67e",
+      "name": "megaflora-performance-001-matched-botanical-rested-cut-recovery-2048x1024-7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11-47628568126-1",
+      "reader_sha256": "61e4a827c7497ca5ec60977528895865cec6539f7839d65f8d6f0038013aecfa",
+      "source_report_sha256": "345429f4914d2e800b651457984de3fcef47c9c08b04ce0bb2a5f39e8fd9d433"
+    },
+    {
+      "archive_sha256": "7b392beb226f7cdad50165a288c00bc743dd37800a6344b880424575f2f28d2e",
+      "artifact_id": 15980705817,
+      "bytes": 3690539,
+      "download_url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15980705817",
+      "full_review_sha256": "0d4082f4e9a47e6ff2802eaf0e014bad5b293dafa2eb0cac5ece40978d798aa3",
+      "independent_review_sha256": "2bb6fa9a4b47f49906aed9f35f9902b709c6f835d9d86cd373aab61bc2f8ea19",
+      "metadata_sha256": "92bd54c1eca57eb2d2d4e80200d511d09ad928f1bf1d4ee4ceb68777588f2b47",
+      "name": "megaflora-performance-001-matched-botanical-monument-512x512-7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11-47628568126-1",
+      "reader_sha256": "61e4a827c7497ca5ec60977528895865cec6539f7839d65f8d6f0038013aecfa",
+      "source_report_sha256": "94327f0617178af3fe7a7fa2b231eb780841b860e7d7cd341c5377693b533c92"
+    },
+    {
+      "archive_sha256": "bf4ca250f67364f564caccd0c052fbc34e1df49282998a1831a8e12b03ae9782",
+      "artifact_id": 15980897607,
+      "bytes": 4762700,
+      "download_url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15980897607",
+      "full_review_sha256": "e2fb592f37e5c22c05cd2cc906ac20a987accbdc3590b6a6fbc0e6dd6eead85b",
+      "independent_review_sha256": "d5461a429e951fdb352531dbc6d7875e9f949459fcaec4923ae3ba7f9e869fb3",
+      "metadata_sha256": "ea34706962115d033f9dc7bf5efc7cca4a00c0972675d59f8b1c26c8872b9081",
+      "name": "material-closure-004-extended-6-7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11-47628568126-1",
+      "reader_sha256": "61e4a827c7497ca5ec60977528895865cec6539f7839d65f8d6f0038013aecfa",
+      "source_report_sha256": "76aa2172b1e3c5d3ca413c60b4cd0232223f50d6f974fd28fdaf7987d52dfa12"
+    },
+    {
+      "archive_sha256": "1acdad09865947adab8d03791f7611e1cbbcdc1e4b37877d09f326bdedfd8628",
+      "artifact_id": 15981542132,
+      "bytes": 4734202,
+      "download_url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15981542132",
+      "full_review_sha256": "4f8a79474873594ec8327e60d1a00ba30b23c56c821d8c2635ccde10502d0e94",
+      "independent_review_sha256": "eb7d40a15c18abe0051f8a0b4f4ef65c27efb92dcc61e70599d4348640e6ec8c",
+      "metadata_sha256": "1f968b7a5dfd206efb51b98622168b476af66f7bd5545960d51077305dc84843",
+      "name": "material-closure-004-extended-1-7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11-47628568126-1",
+      "reader_sha256": "61e4a827c7497ca5ec60977528895865cec6539f7839d65f8d6f0038013aecfa",
+      "source_report_sha256": "4d873c5bd3966f6b9aecac2617ff99ea8150d4238a5857a70270818dfda45486"
+    },
+    {
+      "archive_sha256": "e876242569daeb7afe71563fcc0c99ba3aee55c72ce21bd75e60c6acac81ec43",
+      "artifact_id": 15982137237,
+      "bytes": 13165362,
+      "download_url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15982137237",
+      "full_review_sha256": "efd7284e4b38ed283819ee58d83e09ccd4674b923e08bb5fc9dae46255552030",
+      "independent_review_sha256": "253e3453a42be6629652187d8f3743d5dc40cb4b91b523db5a02792a247966e4",
+      "metadata_sha256": "d2f61ba439accb09be179adbeef287349107051d8d9b8195e0c8e300c83247c0",
+      "name": "megaflora-performance-001-matched-botanical-forest-2048x1024-7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11-47628568126-1",
+      "reader_sha256": "61e4a827c7497ca5ec60977528895865cec6539f7839d65f8d6f0038013aecfa",
+      "source_report_sha256": "5941f72cb15f9c4e8780448abf534cdddd907b684a526eef58ab4a79aa29aa8d"
+    },
+    {
+      "archive_sha256": "6d5107c4e6b5f1c4c06fbae44c376474c9a4c0c7b521e5863a43c2f60deee82f",
+      "artifact_id": 15983734739,
+      "bytes": 33172602,
+      "download_url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15983734739",
+      "full_review_sha256": "4396823272ba3c9065653d56f7301d6a62885db64fec800f34c9f5cd4811effd",
+      "independent_review_sha256": "ff2b168a10875492235ed552447e39553a0af7d2dbc6d535927f1fecd8259bbd",
+      "metadata_sha256": "b5539f5efea15d0d977b56ecead06341570f87c5f5304a195b224d86a77930a9",
+      "name": "megaflora-performance-001-matched-botanical-forest-8192x1024-7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11-47628568126-1",
+      "reader_sha256": "61e4a827c7497ca5ec60977528895865cec6539f7839d65f8d6f0038013aecfa",
+      "source_report_sha256": "e1345e21a6ca50d47198e3d99954d45e8e83c26715a4f52fadc7796370124f81"
+    }
+  ],
+  "control_source": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+  "derived_bundle": {
+    "bytes": 819813,
+    "members": 44,
+    "path": "independent-reductions-complete.zip",
+    "sha256": "7622fb2eb4ac24d727acf230e5c3363bb54ad777d8f37043dca9cee8734a3db8"
+  },
+  "extended_actual_binary_bytes_authenticated": true,
+  "extended_native_processes": 16,
+  "extended_workers_independently_reduced": [
+    1,
+    2,
+    4,
+    6
+  ],
+  "final_population_complete": true,
+  "historical_failures_relabelled": false,
+  "independent_forest_cohort_review_sha256": "758fe1e832f91513c1230e4f94ce9d76acb7e63fe4ccad5ef63b6f615fb94e54",
+  "independent_reader_input_identities_sha256": "f7dfbf1b90c2a2b31d295302c4e4421542abd9e17c0d1a308937cad4185a1234",
+  "observations_pooled_across_hosts": false,
+  "original_binary_evidence_scope": "producer build and execution receipts; executable bytes not retained",
+  "original_largest_control_censors": 8,
+  "original_largest_failure_preserved": true,
+  "original_m2_groups_independently_reduced": 28,
+  "original_m2_native_processes": 112,
+  "physical_owner_acceptance": false,
+  "prior_checkpoint": {
+    "admission_path": "a-admission-observations-checkpoint.json",
+    "admission_sha256": "338ba5c04d6ecda0a28782524235b73b7f7c768260a58ce1ab006e732a195c1e",
+    "commit": "c0dc9a336b7e1ceac607daf643f6917213689bdb",
+    "index_path": "checkpoint.json"
+  },
+  "schema": "cybersand.megaflora-008.final-botanical-complete-observations.v1",
+  "scope": "All A botanical populations have complete independently reviewed observations. Original failure outcomes remain failed; prospective performance and extended-control dispositions are explicit. Independent A/B science and every other programme requirement remain separate.",
+  "source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+  "source_tree": "8337bea4497d4e1b6f85be2099172ed579f6219b",
+  "whole_programme_admission_claimed": false
+}

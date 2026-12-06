@@ -23,8 +23,13 @@
   {
     "id": "cumulative-adoption-manifest",
     "status": "incomplete",
-    "reason": "Immutable product/source/request identities have independent review; final payload selection and complete ledger are still pending actual remaining consumers.",
-    "evidence": []
+    "reason": "All ten actual product Git scopes and all eight unchanged production runtime/binding paths are authenticated. Complete botanical populations and original/extended forest joins are independently reduced. Final presentation policy selection, original engineering consumers and complete aggregate admission remain pending.",
+    "evidence": [
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/principal-source-adoption-review.json",
+        "sha256": "5ebf3f40d0bb0fb1f7bf2738e4c1e09353c6caba453cef33b1ed036c4e6ed696"
+      }
+    ]
   },
   {
     "id": "final-runtime-lfs-publication",
@@ -76,8 +81,31 @@
   },
   {
     "id": "final-largest-amd-candidate-window-completion",
-    "status": "incomplete",
-    "reason": "The original eight-window EPYC 7763 achievement remains preserved in historical_requirement. Current-source complete forest populations retain their actual per-cohort CPU identities; no unmeasured all-AMD population is inferred.",
-    "evidence": []
+    "status": "passed",
+    "reason": "All eight final-source original8192x1024 candidate windows independently complete32768 updates below the unchanged600-second native deadline on actual AMD EPYC9V74 with four available CPUs,at configured workers1/2/4/6. Times189.588742611..484.380905316seconds. All eight original control censors remain failed and their complete extended-worker composite is separately required. This absolute candidate completion supplies no ordinary-material9V74 tail measurement.",
+    "evidence": [
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/final-r2-performance/15983734739.review.json",
+        "sha256": "ff2b168a10875492235ed552447e39553a0af7d2dbc6d535927f1fecd8259bbd"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/final-r2-performance/15983734739.metadata.json",
+        "sha256": "b5539f5efea15d0d977b56ecead06341570f87c5f5304a195b224d86a77930a9"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/independent-review/final-r2-performance/forest-cohort-review.json",
+        "sha256": "758fe1e832f91513c1230e4f94ce9d76acb7e63fe4ccad5ef63b6f615fb94e54"
+      },
+      {
+        "artifact_id": 15983734739,
+        "run_id": 47628568126,
+        "run_attempt": 1,
+        "job_id": 146015996506,
+        "sha256": "6d5107c4e6b5f1c4c06fbae44c376474c9a4c0c7b521e5863a43c2f60deee82f",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15983734739"
+      }
+    ],
+    "executed_source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+    "independent_complete_input_review": true
   }
 ]

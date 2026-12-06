@@ -1,4 +1,5 @@
 {
+  "admission_observations_path": "a-admission-observations-checkpoint.json",
   "admission_observations_sha256": "338ba5c04d6ecda0a28782524235b73b7f7c768260a58ce1ab006e732a195c1e",
   "artifacts": [
     {
@@ -42,6 +43,7 @@
       "kind": "extended"
     }
   ],
+  "checkpoint_commit": "c0dc9a336b7e1ceac607daf643f6917213689bdb",
   "derived_bundle": {
     "bytes": 551262,
     "members": 28,

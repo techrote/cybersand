@@ -1,0 +1,137 @@
+{
+  "schema": "cybersand.megaflora008.principal-source-adoption-review.v1",
+  "status": "PASS-IMMUTABLE-SOURCE-AND-PUBLICATION-SCOPE-ONLY",
+  "qualified_source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+  "qualified_source_tree": "8337bea4497d4e1b6f85be2099172ed579f6219b",
+  "observed_public_apparatus_commit": "68ee04fa5a96d58df61bd856b767a6ef3ec7c543",
+  "material_dependency_base": "382be4d1f4459edb1d66ae48d7010be0e64c6ec6",
+  "material_dependency_is_retained_ancestor": true,
+  "observed_pr945_head": "cb5faaec72ac93fe2afe8d0c8cda84f3988b829f",
+  "strong_original_native_baseline": "5e8e6b2f80a40c41bad7323a9f3a13754389f167",
+  "product_tree_comparison": {
+    "native": {
+      "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11": "33eb31b6b14a447859b04d8a519d162f2b3e69ee",
+      "023fd847a904a1e05d549acd3de6c7178445145a": "5c64911eb41997b1ca0c3379f4bcd38a484bedd6",
+      "cb5faaec72ac93fe2afe8d0c8cda84f3988b829f": "5c64911eb41997b1ca0c3379f4bcd38a484bedd6",
+      "5e8e6b2f80a40c41bad7323a9f3a13754389f167": "68c8250165abe576820e477e23b4c5dd0a010d29"
+    },
+    "native/src": {
+      "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11": "31811d85ae53669f6b9dc0d0dfb637dd4e07cc78",
+      "023fd847a904a1e05d549acd3de6c7178445145a": "31811d85ae53669f6b9dc0d0dfb637dd4e07cc78",
+      "cb5faaec72ac93fe2afe8d0c8cda84f3988b829f": "31811d85ae53669f6b9dc0d0dfb637dd4e07cc78",
+      "5e8e6b2f80a40c41bad7323a9f3a13754389f167": "31811d85ae53669f6b9dc0d0dfb637dd4e07cc78"
+    },
+    "native/include": {
+      "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11": "d6c0d28bfcceec1ad2a049e1ba54b7387e7b802c",
+      "023fd847a904a1e05d549acd3de6c7178445145a": "d6c0d28bfcceec1ad2a049e1ba54b7387e7b802c",
+      "cb5faaec72ac93fe2afe8d0c8cda84f3988b829f": "d6c0d28bfcceec1ad2a049e1ba54b7387e7b802c",
+      "5e8e6b2f80a40c41bad7323a9f3a13754389f167": "d6c0d28bfcceec1ad2a049e1ba54b7387e7b802c"
+    },
+    "native/bench": {
+      "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11": "1a4e0b3ad70fd2e2f8e771f92e69e07aef32c000",
+      "023fd847a904a1e05d549acd3de6c7178445145a": "576dbd3bbe5a1ac9ee319a23d10b54fc734dd922",
+      "cb5faaec72ac93fe2afe8d0c8cda84f3988b829f": "576dbd3bbe5a1ac9ee319a23d10b54fc734dd922",
+      "5e8e6b2f80a40c41bad7323a9f3a13754389f167": "8152377822a6170b1f863025684978653fc29ec5"
+    },
+    "godot": {
+      "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11": "0a11a32595990992c2868b86953bb8694ef4c484",
+      "023fd847a904a1e05d549acd3de6c7178445145a": "0a11a32595990992c2868b86953bb8694ef4c484",
+      "cb5faaec72ac93fe2afe8d0c8cda84f3988b829f": "0a11a32595990992c2868b86953bb8694ef4c484",
+      "5e8e6b2f80a40c41bad7323a9f3a13754389f167": "ec5bc99a95881003fc6bd052f6361aaaeb5808bd"
+    },
+    "godot/native_extension": {
+      "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11": "2e19d33c9511d8d7be941687610670594e318be4",
+      "023fd847a904a1e05d549acd3de6c7178445145a": "2e19d33c9511d8d7be941687610670594e318be4",
+      "cb5faaec72ac93fe2afe8d0c8cda84f3988b829f": "2e19d33c9511d8d7be941687610670594e318be4",
+      "5e8e6b2f80a40c41bad7323a9f3a13754389f167": "2e19d33c9511d8d7be941687610670594e318be4"
+    },
+    "godot/scripts": {
+      "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11": "f53c143ce8f0ec72a649e41ab515729f3f3988e9",
+      "023fd847a904a1e05d549acd3de6c7178445145a": "f53c143ce8f0ec72a649e41ab515729f3f3988e9",
+      "cb5faaec72ac93fe2afe8d0c8cda84f3988b829f": "f53c143ce8f0ec72a649e41ab515729f3f3988e9",
+      "5e8e6b2f80a40c41bad7323a9f3a13754389f167": "fe2fe76e919cb67ea41574537869000cb07b245e"
+    },
+    "godot/shaders": {
+      "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11": "ae3db137a477f229ad192138c89e33a296eaaf30",
+      "023fd847a904a1e05d549acd3de6c7178445145a": "ae3db137a477f229ad192138c89e33a296eaaf30",
+      "cb5faaec72ac93fe2afe8d0c8cda84f3988b829f": "ae3db137a477f229ad192138c89e33a296eaaf30",
+      "5e8e6b2f80a40c41bad7323a9f3a13754389f167": "ae3db137a477f229ad192138c89e33a296eaaf30"
+    },
+    "materials": {
+      "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11": "1496a462bd271e3e5cb7c2414f49022fc4c1258c",
+      "023fd847a904a1e05d549acd3de6c7178445145a": "1496a462bd271e3e5cb7c2414f49022fc4c1258c",
+      "cb5faaec72ac93fe2afe8d0c8cda84f3988b829f": "1496a462bd271e3e5cb7c2414f49022fc4c1258c",
+      "5e8e6b2f80a40c41bad7323a9f3a13754389f167": "1496a462bd271e3e5cb7c2414f49022fc4c1258c"
+    },
+    "materials/catalogue": {
+      "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11": "97135e28cb7a08699c757105444081ea03873669",
+      "023fd847a904a1e05d549acd3de6c7178445145a": "97135e28cb7a08699c757105444081ea03873669",
+      "cb5faaec72ac93fe2afe8d0c8cda84f3988b829f": "97135e28cb7a08699c757105444081ea03873669",
+      "5e8e6b2f80a40c41bad7323a9f3a13754389f167": "97135e28cb7a08699c757105444081ea03873669"
+    }
+  },
+  "frozen_source_to_qualified_source_native_fixture_changes": [
+    "native/bench/material_closure_megatransect.cpp",
+    "native/bench/material_largest_literal.cpp",
+    "native/bench/megaflora_extended_controls_008.cpp",
+    "native/bench/megaflora_predecessor_recovery_008.cpp"
+  ],
+  "production_runtime_and_binding_git_bytes": {
+    "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll": {
+      "git_blob": "e376af0d92d0b726d349b94775c0dcc9f7d2f153",
+      "sha256": "7a43dc316fa9606d10baf3b8878b08666823a9fba2adf06b41e4145fe0eff43f",
+      "bytes": 132,
+      "same_bytes_as_selected_frozen_predecessor_and_current_head": true
+    },
+    "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": {
+      "git_blob": "b0de366051c7b8f9cc1f4ed440b0deab1af21dae",
+      "sha256": "28bf0db68a0bbb89d394525604dff05abfdaa5dec2cc328d25afabad12084fdd",
+      "bytes": 132,
+      "same_bytes_as_selected_frozen_predecessor_and_current_head": true
+    },
+    "godot/addons/cybersand_native/runtime-provenance.json": {
+      "git_blob": "47dfda4bbb74a6a5801adc35a87b2c472950d3fb",
+      "sha256": "7d542e126d560bbc3add127c0542cf2c09fd58a2ceb55477f2ed0c60b85f0575",
+      "bytes": 44716,
+      "same_bytes_as_selected_frozen_predecessor_and_current_head": true
+    },
+    "godot/addons/cybersand_native/runtime-provenance.linux.json": {
+      "git_blob": "d826897c9067d8ae5e38477af73715b2e06cab56",
+      "sha256": "d042a3b60ff0b70d37ec27c3456eb499db0b2518738e23cbba2010d28ad2da4e",
+      "bytes": 44618,
+      "same_bytes_as_selected_frozen_predecessor_and_current_head": true
+    },
+    "godot/tools/gentek_reciprocal": {
+      "git_blob": "099030256ec580186c7bae8ca4675b718b1daafc",
+      "sha256": "b1651de48ed909e0589ca746abe016f4c0536ee2b5aa761aa39a00c88483a1e5",
+      "bytes": 132,
+      "same_bytes_as_selected_frozen_predecessor_and_current_head": true
+    },
+    "godot/tools/gentek_reciprocal.exe": {
+      "git_blob": "92304eb07e05e3eb7d3d3e93074d8f6d0effbe7c",
+      "sha256": "81913a0ed51c9bdcd1ed38822a8e545bdce6ebe5c08c94f78b761d2e91402486",
+      "bytes": 132,
+      "same_bytes_as_selected_frozen_predecessor_and_current_head": true
+    },
+    "godot/tools/swarm004-runtime.linux.json": {
+      "git_blob": "8711151c0d9a902a3034c44d32c326e50939651d",
+      "sha256": "0a55efae0b59eb40749eb9aa4d80d3a52ed73dd017b06e34283a32c4e9f2f470",
+      "bytes": 7596,
+      "same_bytes_as_selected_frozen_predecessor_and_current_head": true
+    },
+    "godot/tools/swarm004-runtime.windows.json": {
+      "git_blob": "125bb455e0165bebd8a41db40f620cbcc7265c38",
+      "sha256": "6d839d6ad535862f10b4dc94b344f0c188401c113d14e9113a3c7a1c15ec8d50",
+      "bytes": 7602,
+      "same_bytes_as_selected_frozen_predecessor_and_current_head": true
+    }
+  },
+  "production_runtime_pointer_updates_performed": false,
+  "separate_candidate_runtime_sha256": {
+    "windows": "f9e8bb36ef31be87a480fac106c476750591cda94fffa3ed91578c7ecf42032d",
+    "linux": "c53988f8fad536c7d8e34c02b53e50dc4718c5cdf7d49cf3db519047dcaa947d"
+  },
+  "scope": "Exact Git objects authenticate retained native/application/material implementations and all eight untouched production runtime/binding paths. Four benchmark/observer fixture additions are explicit. This receipt does not grant graphical policy selection, final aggregate admission, runtime publication or physical owner acceptance. The final assembler independently requires every current HEAD product tree to remain equal to the qualified source.",
+  "physical_owner_acceptance": false,
+  "runtime_publication_eligible": false
+}

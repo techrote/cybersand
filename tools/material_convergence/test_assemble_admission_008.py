@@ -251,5 +251,45 @@ class SelectedPortableCustody(unittest.TestCase):
         self.assertEqual(set(inputs), {'byte.json', 'consumer.json'})
 
 
+class AdoptionState(unittest.TestCase):
+    def setUp(self):
+        self.manifest = {'technical_readiness': {'current_requested_draft_stage_requirements_satisfied': False},
+            'publication_and_acceptance': {key: False for key in
+                ('ready_promotion_authorized', 'merge_authorized', 'production_runtime_pointer_update_authorized',
+                 'production_runtime_pointer_update_performed', 'physical_owner_acceptance',
+                 'hosted_results_are_physical_owner_acceptance')}}
+        self.rows = [{'id': 'final-runtime-lfs-publication', 'status': 'incomplete'},
+                     {'id': 'cumulative-adoption-manifest', 'status': 'incomplete'}]
+        self.result = {'current_requested_draft_stage_requirements_satisfied': False}
+
+    def test_current_pending_state_and_complete_draft_preserve_publication_hold(self):
+        assembly.verify_adoption_state(self.manifest, self.rows, self.result)
+        self.rows[1].update(status='passed', executed_source_commit=assembly.SOURCE,
+                            independent_complete_input_review=True)
+        self.manifest['technical_readiness']['current_requested_draft_stage_requirements_satisfied'] = True
+        self.result['current_requested_draft_stage_requirements_satisfied'] = True
+        assembly.verify_adoption_state(self.manifest, self.rows, self.result)
+        self.assertEqual('incomplete', self.rows[0]['status'])
+
+    def test_status_only_adoption_or_manifest_completion_cannot_bypass_remaining_gates(self):
+        self.rows[1]['status'] = 'passed'
+        with self.assertRaisesRegex(ValueError, 'cannot precede actual'):
+            assembly.verify_adoption_state(self.manifest, self.rows, self.result)
+        self.manifest['technical_readiness']['current_requested_draft_stage_requirements_satisfied'] = True
+        with self.assertRaisesRegex(ValueError, 'readiness differs'):
+            assembly.verify_adoption_state(self.manifest, self.rows, self.result)
+
+    def test_no_publication_or_owner_acceptance_claim_from_draft_evidence(self):
+        self.rows[0]['status'] = 'passed'
+        with self.assertRaisesRegex(ValueError, 'cannot claim production publication'):
+            assembly.verify_adoption_state(self.manifest, self.rows, self.result)
+        self.rows[0]['status'] = 'incomplete'
+        for key in self.manifest['publication_and_acceptance']:
+            self.manifest['publication_and_acceptance'][key] = True
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, 'explicit publication'):
+                assembly.verify_adoption_state(self.manifest, self.rows, self.result)
+            self.manifest['publication_and_acceptance'][key] = False
+
+
 if __name__ == '__main__':
     unittest.main()

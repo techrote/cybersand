@@ -46,6 +46,9 @@ the inherited Renaissance scenes and RAMCACHE contracts, the isolated Materials
 Lab UI/world authoring tests using the shipped tools, and the original native
 launcher readiness witness. This scope requires the original bundled authoring
 compiler and cannot be silently assigned to the compiler-free owner archive.
+The separately sealed 008 observer requires exactly those original 40 frames plus
+the eight authored Living Landscapes, with the original pixel, publication and
+deadline predicates intact.
 
 The proposed new PowerShell replacement of the original six-process harness was
 left unselected. Reusing the established engineering packager preserves the
@@ -69,6 +72,27 @@ bytes downloaded locally. It builds no runtime, reruns no application, changes
 no original archive and grants no physical owner acceptance. A registered reader
 is not a passing reader; the actual outcome and independently reread artifact
 must be joined before byte admission.
+
+That read-only job subsequently **passed** in
+[run 47642197313](https://github.com/techrote/cybersand/actions/runs/47642197313),
+job `146058884660`, using exact reader commit
+`68ee04fa5a96d58df61bd856b767a6ef3ec7c543`. It authenticated the complete
+2,965,315,985-byte inner archive, SHA-256
+`e9aa5b56a6299bbe7af126a70c870302c80fde558db3b3b1557c6bb20cc5651c`,
+manifest SHA-256 `6049f1387caf2ed28b0c9332ae202bd40da9b2324e718823ad56d4db8bbc857f`,
+and every one of 32,199 original payload members (4,054,728,429 uncompressed
+bytes). The locally downloaded proof artifact `15984866283` has SHA-256
+`eba0bba461d2343535099bf4c8735e93dfc56acaa6fba1a6711f4282f25875a2`.
+Local independent review rehashed its 3,250 original source, runtime, engine,
+observer and qualification members, including all 2,990 source inputs and the
+132 native-input subset against frozen Git. All 35 actual CRLF normalization
+records preserve raw hashes before the original canonical rule is applied.
+
+The full original archive was inspected on the independent hosted job. Its
+bounded original bytes were downloaded locally; unexported compiler, Python and
+Git-history files are not described as locally downloaded. The producer and byte
+custody now pass. The original relocated and six-process application consumers
+remain separate live obligations until their actual complete outcomes are read.
 
 ## Frozen input registration
 

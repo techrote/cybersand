@@ -82,7 +82,8 @@
       "role": "complete original and prospective source qualification",
       "executed_product_source": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
       "apparatus_source": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
-      "independent_final_review": "pending"
+      "independent_final_review": "Complete source-bound native,ordinary,science,all28 original matched botanical groups and all4 extended controls independently reduced. Original botanical fixed-rest and largest-control-censor failures remain failed with separate complete contract inputs. Both current desktops and Linux Living pass; original Windows Living timing fails and requires the exact qualified presentation superset.",
+      "actual_workflow_conclusion": "failure"
     },
     {
       "id": 47629145617,
@@ -146,7 +147,16 @@
       "role": "exact48 original engineering archive producer and both original extraction consumers",
       "executed_product_source": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
       "apparatus_source": "5310e6d6827f3960442592ae814aa1bd55d6b507",
-      "independent_final_review": "producer passed; original consumers and independent full archive review pending"
+      "independent_final_review": "producer and complete hosted/bounded-local archive custody passed; both original extraction/application consumers remain running"
+    },
+    {
+      "id": 47642197313,
+      "url": "https://github.com/techrote/cybersand/actions/runs/47642197313",
+      "role": "independent read-only full engineering artifact inspection and bounded original-byte export",
+      "executed_product_source": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+      "apparatus_source": "68ee04fa5a96d58df61bd856b767a6ef3ec7c543",
+      "independent_final_review": "passed independently: all32199 original members authenticated in full hosted inspection;3250 exported original members and all2990 source/132 native inputs independently reread locally",
+      "native_or_application_execution": false
     }
   ],
   "frozen_request_identity": {
@@ -187,7 +197,17 @@
     "prospective_performance_contract": "MEGAFLORA-008-PROSPECTIVE-PREDECESSOR-COST-001",
     "historical_tick8192_refusals_relabelled": false,
     "original_red_workflows_relabelled_as_success": false,
-    "authoritative_ledger_status": "pending independent final-source reduction"
+    "authoritative_ledger_status": "pending independent final-source reduction",
+    "original_and_extended_largest_forest": {
+      "original_candidate_windows_completed": 8,
+      "original_candidate_deadline_seconds": 600,
+      "original_actual_cpu": "AMD EPYC 9V74 80-Core Processor",
+      "original_control_censors_retained": 8,
+      "all_32_original_and_extended_ledgers_independently_joined": true,
+      "numeric_relative_threshold_invented": false,
+      "independent_review": "docs/operations/megaflora/definitive-completion-008/independent-review/final-r2-performance/forest-cohort-review.json",
+      "independent_review_sha256": "758fe1e832f91513c1230e4f94ce9d76acb7e63fe4ccad5ef63b6f615fb94e54"
+    }
   },
   "portable_payloads": {
     "compact_owner_evaluator": {
@@ -203,13 +223,85 @@
       ],
       "qualification": "Eight displayed Living Landscapes, meaningful editing/cutting/Undo, authored reopen followed by 128 actual native updates, all 31 authored recipes, fresh isolated profile and unrelated working directory, natural shutdown, immutable package integrity before and after.",
       "immutable_assembly_status": "UNSELECTED-PENDING-QUALIFICATION",
-      "assembly_status_scope": "The sealed archive records its status at assembly. A later external immutable qualification/selection receipt must select these exact bytes; do not edit or repackage the tested payload to change that historical label."
+      "assembly_status_scope": "The sealed archive records its status at assembly. A later external immutable qualification/selection receipt must select these exact bytes; do not edit or repackage the tested payload to change that historical label.",
+      "producer_artifact": {
+        "artifact_id": 15980574373,
+        "job_id": 146029843249,
+        "run_attempt": 1,
+        "run_id": 47633057522,
+        "sha256": "48bc8bd916ed27b0727e50d270d2775e9c8eb5bce41bbb2bea87d967600856ef",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47633057522/artifacts/15980574373"
+      },
+      "consumer_artifact": {
+        "artifact_id": 15983342233,
+        "run_attempt": 1,
+        "run_id": 47633057522,
+        "sha256": "52a4a6ffc8d669978a2b05edb23577b261ac982cf3c28e5cdb29659dfd94b4cd",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47633057522/artifacts/15983342233"
+      },
+      "owner_download_url": "https://github.com/techrote/cybersand/actions/runs/47633057522/artifacts/15980574373",
+      "independent_byte_review": "docs/operations/megaflora/definitive-completion-008/delivery-review/r2-policy1-compact-byte-custody.json",
+      "independent_byte_review_sha256": "494de4f69a5c956d82d6a489e9436ebefac373b1edf7cc8330ecb88c1c799f07",
+      "independent_consumer_review": "docs/operations/megaflora/definitive-completion-008/delivery-review/r2-policy1-consumer-review.json",
+      "independent_consumer_review_sha256": "58ca80df6a77e3a547e676e74b604e0489ecfdcdd3111299f79117a89b891864",
+      "archive_filename": "CyberSand-Living-Landscapes-008-Windows.zip",
+      "archive_bytes": 111189454,
+      "archive_sha256": "e43fa496cbc7b6c97d0be17b0144154bdee23dfddf614b45a81e3cb013291ee6",
+      "manifest_sha256": "ede1a24b58e56884170a73e4da219df2d417ca8980da30d18bd77bee4c3d32f8",
+      "native_sha256": "f9e8bb36ef31be87a480fac106c476750591cda94fffa3ed91578c7ecf42032d",
+      "packaging_apparatus": "1b84ac45be475572e7c76713e1c3ba939ef0daaa",
+      "presentation_policy": "existing-absence-bounds-v1",
+      "engine_sha256": {
+        "Godot_v4.7-stable_win64.exe": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+        "Godot_v4.7-stable_win64_console.exe": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c"
+      }
     },
     "engineering_qualification_archive": {
-      "status": "pending final producer and original consumers",
+      "status": "producer-and-complete-archive-custody-passed-original-consumers-pending",
       "owner_distribution_required": false,
       "qualification": "Original six-process extraction contract, relocated material auditions and original 23 displayed botanical landscapes, toolchain-dependent authoring consumers and natural owner-launch shutdown.",
-      "may_substitute_for_compact_graphical_consumer": false
+      "may_substitute_for_compact_graphical_consumer": false,
+      "producer_artifact": {
+        "artifact_id": 15983403779,
+        "job_id": 146049979464,
+        "run_attempt": 1,
+        "run_id": 47638485900,
+        "sha256": "ff1bec270161ecc9477f4060e1e89c09f800ba42dc7aa3b139d2e5e968673a3e",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47638485900/artifacts/15983403779"
+      },
+      "independent_byte_proof_artifact": {
+        "artifact_id": 15984866283,
+        "job_id": 146058884660,
+        "run_attempt": 1,
+        "run_id": 47642197313,
+        "sha256": "eba0bba461d2343535099bf4c8735e93dfc56acaa6fba1a6711f4282f25875a2",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47642197313/artifacts/15984866283"
+      },
+      "archive_identity": {
+        "archive_bytes": 2965315985,
+        "archive_revalidation": {
+          "all_original_members_rehashed": true,
+          "archive_sha256": "e9aa5b56a6299bbe7af126a70c870302c80fde558db3b3b1557c6bb20cc5651c",
+          "package_manifest_sha256": "6049f1387caf2ed28b0c9332ae202bd40da9b2324e718823ad56d4db8bbc857f",
+          "payload_bytes": 4054728429,
+          "payload_files": 32199,
+          "schema": "cybersand.megaflora-performance.archive-revalidation.v1",
+          "source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+          "status": "passed"
+        },
+        "archive_sha256": "e9aa5b56a6299bbe7af126a70c870302c80fde558db3b3b1557c6bb20cc5651c",
+        "disposition": "Draft/HOLD",
+        "execution_status": "RELOCATED_AND_INDEPENDENT_EXECUTION_PENDING",
+        "package_manifest_sha256": "6049f1387caf2ed28b0c9332ae202bd40da9b2324e718823ad56d4db8bbc857f",
+        "physical_owner_acceptance": false,
+        "runtime_publication_eligible": false,
+        "source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11"
+      },
+      "complete_original_archive_downloaded_locally": false,
+      "complete_hosted_payload_files": 32199,
+      "original_members_independently_reread_locally": 3250,
+      "independent_byte_review": "docs/operations/megaflora/definitive-completion-008/delivery-review/r2-engineering-archive-byte-review.json",
+      "independent_byte_review_sha256": "09b8852cd803711d990752e7b310ed28f88fba47106e7385e3896539620e4e2b"
     }
   },
   "cross_programme_coordination": {

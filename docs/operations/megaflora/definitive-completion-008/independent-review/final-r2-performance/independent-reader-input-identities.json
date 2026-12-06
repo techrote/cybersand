@@ -1,0 +1,91 @@
+{
+  "inputs": [
+    {
+      "actual_sha256": "6ddb3d9c3672373c53dfd3357a6778c62db16e651349e105162d0e22960dced2",
+      "equal": true,
+      "frozen_sha256": "6ddb3d9c3672373c53dfd3357a6778c62db16e651349e105162d0e22960dced2",
+      "path": "tools/megaflora_performance/atlas.py"
+    },
+    {
+      "actual_sha256": "fe9a247c0e5c749091eb093e9958779cb42ac7fc621c655872ca57803dece373",
+      "equal": true,
+      "frozen_sha256": "fe9a247c0e5c749091eb093e9958779cb42ac7fc621c655872ca57803dece373",
+      "path": "tools/megaflora_performance/compare.py"
+    },
+    {
+      "actual_sha256": "8903358d8e7514c0ed90be4700b3fbf14502d42cea293268bf7e0e50977f0df0",
+      "equal": true,
+      "frozen_sha256": "8903358d8e7514c0ed90be4700b3fbf14502d42cea293268bf7e0e50977f0df0",
+      "path": "tools/megaflora_performance/delivery_contract.py"
+    },
+    {
+      "actual_sha256": "3c5fe939c41b65b314bf744f1718f0658f6e8e0419201ccf9004fa0c6f908f83",
+      "equal": true,
+      "frozen_sha256": "3c5fe939c41b65b314bf744f1718f0658f6e8e0419201ccf9004fa0c6f908f83",
+      "path": "tools/megaflora_performance/extended_controls.py"
+    },
+    {
+      "actual_sha256": "e7008d116439dbb545feea1ef18e79b43596bbaa607dc8e68e856bf5229525d4",
+      "equal": true,
+      "frozen_sha256": "e7008d116439dbb545feea1ef18e79b43596bbaa607dc8e68e856bf5229525d4",
+      "path": "tools/megaflora_performance/extended_controls_review.py"
+    },
+    {
+      "actual_sha256": "f1948c5d93e2c52fcb5c3c09f06f45b6bf969e7f722deacfd8139a5eaadbd7d0",
+      "equal": true,
+      "frozen_sha256": "f1948c5d93e2c52fcb5c3c09f06f45b6bf969e7f722deacfd8139a5eaadbd7d0",
+      "path": "tools/megaflora_performance/extended_window.py"
+    },
+    {
+      "actual_sha256": "b521ae724c1e1c002a6b404322ebdda56d0d20458c6e66b1d10e4b3495878a7c",
+      "equal": true,
+      "frozen_sha256": "b521ae724c1e1c002a6b404322ebdda56d0d20458c6e66b1d10e4b3495878a7c",
+      "path": "tools/megaflora_performance/maturity_witness.py"
+    },
+    {
+      "actual_sha256": "164dfa24769167868ff6f35670fe004d1d97f4fb051a39276ff2498f8a889550",
+      "equal": true,
+      "frozen_sha256": "164dfa24769167868ff6f35670fe004d1d97f4fb051a39276ff2498f8a889550",
+      "path": "tools/megaflora_performance/predecessor_recovery_008.py"
+    },
+    {
+      "actual_sha256": "d2e935f9072959d0f86471f7bcf98071cf104b60f833a642e7a7d3abcc4a9fa8",
+      "equal": true,
+      "frozen_sha256": "d2e935f9072959d0f86471f7bcf98071cf104b60f833a642e7a7d3abcc4a9fa8",
+      "path": "tools/megaflora_performance/predecessor_recovery_008_review.py"
+    },
+    {
+      "actual_sha256": "f3615c7c8e3313c151af4075bbb6cda5f810bc77cd43b2bb46e1d0c7cd4296cf",
+      "equal": true,
+      "frozen_sha256": "f3615c7c8e3313c151af4075bbb6cda5f810bc77cd43b2bb46e1d0c7cd4296cf",
+      "path": "tools/megaflora_performance/recovery_protocols.py"
+    },
+    {
+      "actual_sha256": "bb08f2fdb4dbd0e1a1388e71f42b33cb1aa03d3231bb25d5bd967c3c6179f3f3",
+      "equal": true,
+      "frozen_sha256": "bb08f2fdb4dbd0e1a1388e71f42b33cb1aa03d3231bb25d5bd967c3c6179f3f3",
+      "path": "tools/megaflora_performance/recovery_protocols_review.py"
+    },
+    {
+      "actual_sha256": "fbf2180596ca610ef4b1072422e3d85512e6b408ffaf5e0d47efb9fa6573af6a",
+      "equal": true,
+      "frozen_sha256": "fbf2180596ca610ef4b1072422e3d85512e6b408ffaf5e0d47efb9fa6573af6a",
+      "path": "tools/megaflora_performance/review.py"
+    },
+    {
+      "actual_sha256": "7c386a7c510f6fd00f2825b7f89ca73c08522778c7a2124e067a434de1a3d098",
+      "equal": true,
+      "frozen_sha256": "7c386a7c510f6fd00f2825b7f89ca73c08522778c7a2124e067a434de1a3d098",
+      "path": "tools/megaflora_performance/science_review.py"
+    },
+    {
+      "actual_sha256": "2bd83d11196f283618b5e7732ce779c25ccc524f890493bb1c1927b908c15566",
+      "equal": true,
+      "frozen_sha256": "2bd83d11196f283618b5e7732ce779c25ccc524f890493bb1c1927b908c15566",
+      "path": "tools/megaflora_performance/timing.py"
+    }
+  ],
+  "python": "3.12.16",
+  "schema": "cybersand.megaflora-008.independent-reader-inputs.v1",
+  "source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11"
+}
