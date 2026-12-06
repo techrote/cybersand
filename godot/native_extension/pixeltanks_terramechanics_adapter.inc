@@ -211,7 +211,7 @@ Dictionary CyberNativeCellWorld::mechanical_terramechanics_fleet_step(
     if (terramechanics_->config().pressure_consolidation) result["pressure_profile"]="finite_rate_pressure_v1";
     if (terramechanics_->config().gravity_bounded_berms) result["berm_profile"]="gravity_bounded_berms_v1";
     if (terramechanics_->config().bearing_redistribution) {
-        result["bearing_redistribution_profile"]="bearing_redistribution_v3";
+        result["bearing_redistribution_profile"]="bearing_redistribution_v4";
         result["bearing_redistribution_moves"]=static_cast<std::int64_t>(receipt.bearing_redistribution_moves);
     }
     if (terramechanics_->config().distributed_pressure) {

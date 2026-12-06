@@ -2,14 +2,9 @@ name: PixelTanks pressure-support product proof diagnostic
 # Lightweight GDScript/product-proof validation only. The native binary is the
 # exact-qualified V3 Linux artifact from 47593953856; this job is never source
 # qualification for the current commit and never substitutes for the fresh build.
+# Archived exact-V3 diagnostic. V4 needs its own source-built runtime; do
+# not combine current V4 receipt predicates with a frozen V3 native binary.
 on:
-  push:
-    branches: [renaissance/pixeltanks-mechanical-002]
-    paths:
-      - 'godot/tests/pixeltanks/test_pressure_support_product_proofs.gd'
-      - 'godot/tests/pixeltanks/test_pressure_support_fleet_probe.gd'
-      - 'godot/tests/pixeltanks/test_pressure_support_shared_ground_diagnostic.gd'
-      - '.github/workflows/pixeltanks-pressure-support-product-smoke.yml'
   workflow_dispatch:
 permissions:
   contents: read

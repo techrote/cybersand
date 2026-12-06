@@ -90,7 +90,7 @@ func _step(runtime: Node, input: Dictionary, ledger: Dictionary) -> bool:
 	if valid:
 		valid = str(receipt.get("pressure_profile","")) == "finite_rate_pressure_v1" \
 			and str(receipt.get("berm_profile","")) == "gravity_bounded_berms_v1" \
-			and str(receipt.get("bearing_redistribution_profile","")) == "bearing_redistribution_v3"
+			and str(receipt.get("bearing_redistribution_profile","")) == "bearing_redistribution_v4"
 	for member: Dictionary in runtime.fleet:
 		var observed: Dictionary = member.vehicle.observation()
 		var track: Dictionary = observed.get("track_lab",{})
@@ -418,7 +418,7 @@ func _run() -> void:
 		"failures":failures,
 		"semantic_steps":total_steps,
 		"source":OS.get_environment("MECHANOGENESIS_SOURCE_SHA"),
-		"profile":"finite_rate_pressure_v1 + gravity_bounded_berms_v1 + bearing_redistribution_v3",
+		"profile":"finite_rate_pressure_v1 + gravity_bounded_berms_v1 + bearing_redistribution_v4",
 		"evidence":evidence,
 		"owner_physically_qualified":false,
 		"scope":"actual native material, selected Rapier backend, ordinary save/reopen, productive grading and two-heavy disturbed-ground traffic",

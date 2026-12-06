@@ -607,6 +607,52 @@ void bearing_redistribution_equalizes_inside_loaded_station() {
         result.bearing_redistribution_moves<<' '<<filled<<'\n';
 }
 
+void loaded_flank_relief_moves_actual_crest_into_rut() {
+    terrain::LabConfig cfg;
+    cfg.pressure_consolidation=true;cfg.gravity_bounded_berms=true;
+    cfg.bearing_redistribution=true;
+    cfg.scan_up=2;cfg.scan_down=32;cfg.examination_budget=4096;cfg.move_budget=8;
+    World world(world_config());seed_bed(world,cfg,Material::PackedEarth);
+    const auto inventory=census(world,cfg.prepared_region);
+    auto lab=std::make_unique<terrain::TerrainLab>(world,cfg);
+    terrain::Contact c;c.left=142;c.width=11;c.surface_y=64;
+    c.out_of_plane_width=6;c.normal_load=1;
+    const auto datum=lab->apply(c,{4096,0});
+    require(datum.supported_columns==11,"real loaded station acquires intact datum");
+    // Disturbed native land: four-cell rut next to four-cell actual berm.
+    for (int n=0;n<4;++n)
+        require(world.relocate_stored_cell(145,64+n,149,63-n),
+            "conserved native soil moved from loaded rut to bank");
+    world.configure_transient_obstacles(cfg.prepared_region);
+    for (int x=142;x<153;++x) for (int y=46;y<=55;++y)
+        require(world.set_transient_obstacle(x,y,1),"overhead chassis occupancy remains");
+    c.normal_load=7000;
+    const terrain::TransportFootprint footprint{142,152};
+    std::uint32_t relieved=0;
+    for (int turn=0;turn<8;++turn) {
+        const auto receipt=lab->apply(c,{4096,8},nullptr,0,&footprint);
+        require(receipt.outcome==terrain::ContactOutcome::Applied &&
+            receipt.removed_cells<=8 && receipt.examined_cells<=4096 &&
+            receipt.removed_cells==receipt.deposited_cells && receipt.lost_cells==0,
+            "loaded relaxation uses finite existing pressure transaction");
+        for (std::uint32_t i=0;i<receipt.move_count;++i) {
+            const auto& move=receipt.moves[i];
+            if (move.sx==149 && move.sy<=60 && move.dx==145 && move.dy>=64) ++relieved;
+        }
+        if (relieved) break;
+    }
+    require(relieved>0,"actual berm crest is the source, not buried support proxy");
+    require(world.stored_material(149,60)==Material::Empty,
+        "crest lowered without deletion");
+    require(world.stored_material(145,64)==Material::PackedEarth,
+        "rut backfilled at actual destination");
+    require(census(world,cfg.prepared_region)==inventory,
+        "complete native tuple and volume conservation");
+    std::cout<<"LOADED_FLANK_RELIEF_NATIVE "<<relieved<<' '
+        <<(world.stored_material(149,60)==Material::Empty)<<' '
+        <<(world.stored_material(145,64)==Material::PackedEarth)<<'\n';
+}
+
 void bearing_repeated_sweep() {
     terrain::LabConfig cfg;
     cfg.pressure_consolidation=true;cfg.gravity_bounded_berms=true;
@@ -1582,6 +1628,7 @@ int main() {
         group("gravity-bounded berm relocation", gravity_bounded_berms_conserve_and_spread);
         group("whole footprint bearing redistribution", bearing_redistribution_fills_existing_ruts);
         group("intra-station full-footprint redistribution", bearing_redistribution_equalizes_inside_loaded_station);
+        group("loaded flank crest relief under hull", loaded_flank_relief_moves_actual_crest_into_rut);
         group("repeated full-footprint sweep", bearing_repeated_sweep);
         group("stationary load and 1000-step spinning bound", stationary_load_settles_and_spin_stays_local);
         group("matched native slip causality control", slip_causally_changes_native_geometry);

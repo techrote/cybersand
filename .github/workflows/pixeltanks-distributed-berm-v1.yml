@@ -3,7 +3,12 @@ name: PixelTanks distributed pressure and gravity-bounded berm differential
 on:
   push:
     branches: [renaissance/pixeltanks-mechanical-002]
-    paths: ['.github/workflows/pixeltanks-distributed-berm-v1.yml']
+    paths:
+      - '.github/workflows/pixeltanks-distributed-berm-v1.yml'
+      - 'native/experiments/terramechanics/lab.cpp'
+      - 'native/experiments/terramechanics/test_lab.cpp'
+      - 'godot/native_extension/pixeltanks_terramechanics_adapter.inc'
+      - 'godot/tests/pixeltanks/test_pressure_support_product_proofs.gd'
   workflow_dispatch:
 permissions:
   contents: read
@@ -190,6 +195,16 @@ jobs:
           timeout 1200 "$GODOT_BIN" --headless --path godot --script res://tests/pixeltanks/test_engineering_work_cycles.gd > evidence/bearing-work-cycles.log 2>&1
           grep '^ENGINEERING_WORK_CYCLES ' evidence/bearing-work-cycles.log
           if grep -E 'SCRIPT ERROR:|^ERROR:' evidence/bearing-work-cycles.log; then exit 1; fi
+      - name: V4 actual-engine held-load and shared-ground trace
+        if: ${{ !cancelled() && env.GODOT_BIN != '' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          export MECHANOGENESIS_SOURCE_SHA="$GITHUB_SHA"
+          export GODOT_SILENCE_ROOT_WARNING=1
+          timeout 900 "$GODOT_BIN" --headless --path godot --script res://tests/pixeltanks/test_pressure_support_shared_ground_diagnostic.gd > evidence/shared-ground-v4.log 2>&1
+          grep '^PRESSURE_SUPPORT_SHARED_GROUND_DIAGNOSTIC ' evidence/shared-ground-v4.log | cut -c 1-20000
+          if grep -E 'SCRIPT ERROR:|^ERROR:' evidence/shared-ground-v4.log; then exit 1; fi
       - name: Selected bearing continuation and product-level disturbed-ground proofs
         if: ${{ !cancelled() && env.GODOT_BIN != '' }}
         shell: bash

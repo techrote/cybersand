@@ -154,7 +154,7 @@ std::uint64_t config_hash(const LabConfig& c) noexcept {
     if (c.pressure_consolidation) hash_number(h,0x3154455345525055ULL);
     if (c.distributed_pressure) hash_number(h,0x3154534944504d54ULL);
     if (c.gravity_bounded_berms) hash_number(h,0x314d524542564152ULL);
-    if (c.bearing_redistribution) hash_number(h,0x3354534944524142ULL); // v3 full-footprint equalization
+    if (c.bearing_redistribution) hash_number(h,0x3454534944524142ULL); // v4 loaded flank repose relief
     return h;
 }
 std::uint64_t native_checkpoint_binding(const World& world, const LabConfig& config) {
@@ -499,7 +499,68 @@ Response TerrainLab::apply(const Contact& c, StepBudget limit, PressureFrame* fr
                 request.maximum_deposit_rise=soil_profile(s.surface.terrain).repose_drop;
             TransferResult moved;
             bool redistributed=false;
-            if (config_.bearing_redistribution && footprint &&
+            bool flank_relief=false;
+            std::int64_t relief_source_x=0,relief_source_y=0;
+            // V4: a loaded footprint straddles a real rut and an elevated
+            // flank crest. Spend existing pressure work on conservative
+            // downhill repose relief rather than generating another crest.
+            // Occupancy, tuple conservation and both finite budgets remain
+            // authoritative: no force, lift, storage or extra work credit.
+            if (!shear && s.pressure_requests && config_.bearing_redistribution &&
+                footprint && footprint->left<=c.left && footprint->right>=right &&
+                footprint->right-footprint->left<128 &&
+                y>s.history->soil.reference_y) {
+                const auto repose=soil_profile(s.surface.terrain).repose_drop;
+                for (std::size_t d=1;d<count && !flank_relief && budget.examinations_remaining;++d) {
+                    for (int side=0;side<2 && !flank_relief;++side) {
+                        const auto index=static_cast<std::int64_t>((start+n)%count);
+                        const auto k=index+(side==0?static_cast<std::int64_t>(d):-static_cast<std::int64_t>(d));
+                        if (k<0 || k>=static_cast<std::int64_t>(count)) continue;
+                        const auto& crest=samples[static_cast<std::size_t>(k)];
+                        if (crest.blocked || crest.moved || crest.surface.material!=s.surface.material ||
+                            crest.surface.terrain!=s.surface.terrain) continue;
+                        // Normal short station scans can start inside a high
+                        // berm. Walk upward through the known same native soil
+                        // until its real top, never through air or body masks.
+                        // An overhead hull must not conceal a valid lower route.
+                        auto current=crest.surface;
+                        bool crest_valid=true;
+                        for (std::uint32_t up=0;up<config_.lift_height;++up) {
+                            if (!spend(budget)) {crest_valid=false;break;}
+                            const auto above=current.y-1;
+                            if (!store.in_bounds(current.x,above) ||
+                                store.is_blocked(current.x,above) ||
+                                store.is_empty(current.x,above)) break;
+                            if (store.material(current.x,above)!=current.material) {
+                                crest_valid=false;break;
+                            }
+                            current.y=above;
+                        }
+                        if (!crest_valid || y-current.y<static_cast<std::int64_t>(repose) ||
+                            !store.in_bounds(current.x,current.y) ||
+                            store.is_blocked(current.x,current.y)) continue;
+                        const auto actual=classify_native_cell(current.material,
+                            world_.stored_state_b(current.x,current.y),true,
+                            wet_neighbor(store,current.x,current.y,budget));
+                        if (!actual || *actual!=s.surface.terrain) continue;
+                        TransferRequest relief{current.x,current.y,
+                            std::min(current.x,s.surface.x+1),
+                            std::max(current.x,s.surface.x-1),
+                            static_cast<std::int8_t>(current.x>s.surface.x?-1:1),
+                            1,config_.lift_height};
+                        relief.maximum_deposit_rise=0;
+                        relief.required_deposit_y=y-1;
+                        moved=transfer_to_berm(store,relief,budget);
+                        if (moved.outcome==TransferOutcome::Moved) {
+                            redistributed=true;flank_relief=true;
+                            relief_source_x=current.x;relief_source_y=current.y;
+                        } else if (moved.outcome==TransferOutcome::BudgetExhausted) {
+                            break;
+                        }
+                    }
+                }
+            }
+            if (!redistributed && config_.bearing_redistribution && footprint &&
                 footprint->left<=c.left && footprint->right>=right &&
                 footprint->right-footprint->left<128) {
                 // Only an existing pressure/shear request can move a parcel.
@@ -552,11 +613,20 @@ Response TerrainLab::apply(const Contact& c, StepBudget limit, PressureFrame* fr
                 if (moved.outcome == TransferOutcome::BudgetExhausted) result.work_limited = true;
                 continue;
             }
-            ++s.moved;
+            if (flank_relief) {
+                // This source was the crest: the loaded rut was backfilled,
+                // never excavated. Rebase subsequent station-level sampling.
+                s.surface.y=moved.dy-static_cast<std::int64_t>(s.moved);
+            } else {
+                ++s.moved;
+            }
             if (shear) { --s.shear_requests; ++result.shear_moves; }
             else { --s.pressure_requests; ++result.pressure_moves; }
             ++result.removed_cells; ++result.deposited_cells;
-            result.moves[result.move_count++] = {s.surface.x, y, moved.dx, moved.dy, s.surface.material, shear};
+            result.moves[result.move_count++] = {
+                flank_relief?relief_source_x:s.surface.x,
+                flank_relief?relief_source_y:y,
+                moved.dx, moved.dy, s.surface.material, shear};
             if (s.surface.terrain == TerrainClass::Vegetation)
                 result.cover_crushed += crush_cover(s.history->soil, 32U * 256U);
             // Deposited berms join the same finite recovery roster as the rut.

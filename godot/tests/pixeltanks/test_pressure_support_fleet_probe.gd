@@ -114,7 +114,7 @@ func _step(runtime: Node, input: Dictionary) -> Dictionary:
 		and int(soil.get("removed_cells",-1))==int(soil.get("deposited_cells",-2)) \
 		and int(soil.get("removed_cells",999))<=48 \
 		and int(soil.get("examined_cells",99999))<=24576 \
-		and str(soil.get("bearing_redistribution_profile",""))=="bearing_redistribution_v3"
+		and str(soil.get("bearing_redistribution_profile",""))=="bearing_redistribution_v4"
 	if not ok: invalid.append("invalid semantic step "+str(before)+" "+runtime.last_error)
 	return {"ok":ok,"state":state,"soil":soil}
 
@@ -242,7 +242,7 @@ func _run() -> void:
 	print("FLEET_BEARING_PROBE "+JSON.stringify({
 		"schema":1,
 		"source":OS.get_environment("MECHANOGENESIS_SOURCE_SHA"),
-		"profile":"finite_rate_pressure_v1 + gravity_bounded_berms_v1 + bearing_redistribution_v3",
+		"profile":"finite_rate_pressure_v1 + gravity_bounded_berms_v1 + bearing_redistribution_v4",
 		"diagnostic_only":true,
 		"invalid":invalid,
 		"results":results,
