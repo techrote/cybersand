@@ -132,15 +132,19 @@ only outside those inputs to `9277a3495a6903c4c6a2b1d431f44392bb74a869`.
 GCC 14.2/binutils 2.44 drift makes this development evidence, not release provenance.
 
 At combined product source `2ba8c58ce26f7816c7a54207cccef788e345f125`, tree
-`2e73b8450f8e1a53cbd1ab113e2857bfc2e4f8fb`, **15/15 fixed arms** passed with
-natural exit 0, zero engine errors and unchanged staged source inventories:
+`2e73b8450f8e1a53cbd1ab113e2857bfc2e4f8fb`, all **15 fixture processes** reached
+natural exit 0 with zero engine errors and unchanged staged source inventories.
+**6 December correction:** this originally overstated complete reader coverage.
+The raw Art run omitted seven capture assertions; prepared-admission totals vary
+with bounded readiness sampling. The observations below correct that claim while
+retaining the original logs and failed completion review:
 
 | Control | Actual completion |
 | --- | --- |
 | Geometry / displayed session selection | 32 / 95 assertions; includes five graphical checks. |
 | Scenario receipt / adoption / displayed lifecycle | 80 / 13 / 26 assertions. |
-| Displayed Art response / workflow | 99 / 285 checks. |
-| Liquid transaction / prepared admission | 119 / 198 assertions. |
+| Displayed Art response / workflow | 99 / 278 checks; seven capture checks absent in the first combined run. |
+| Liquid transaction / prepared admission | 119 / 201 assertions; the lane's historical 198 is not a fixed population. |
 | Failure recovery | Successful terminal record with empty failure list. |
 | Native material configuration | 27 assertions. |
 | Material rendering / palette compile bounds | Natural drawn-frame absorption/crossfade witnesses / 31 assertions. |
@@ -153,6 +157,14 @@ Selected Rapier:
 Every engine subprocess used isolated application/config/data/cache roots.
 Display used X11/llvmpipe and 1920×1080 application controls. The inherited
 48×24 material unit-pixel fixture proves no full application cold-start predicate.
+
+At published `e0534a6b5330fb97b4b02368ba8b062c677de4a1`, strict completion
+review again refused Art278/no frames and prepared200/fixed198. The repeated Art
+control with the canonical capture directory passed **285 checks**, produced all
+**seven frames**, and exited naturally in **50.327 seconds**. A fixed total cannot
+represent the prepared fixture's per-frame assertions; its additive phase/frame
+receipt preserves all assertions and enables exact bounded coverage accounting.
+The failed observations retain their original status.
 
 Two earlier worker runs failed because the fixture assumed an affected profile
 material existed in the demo. Native correctly accepted the empty-population
@@ -180,8 +192,13 @@ misses; a successful checker exit is not perfect retrieval or answer accuracy.
 
 The [canonical packet](../../operations/parallel-portfolio-convergence-001.md)
 contains fresh native/Windows and bounded physical-owner execution routes.
-Latest observed foundation is `491539f7b4050cbb05ddb40689df9ef522338a52`, tree
-`e206d4b0dc748f23a54c5fc82df7dd02f9942603`; five-feature PR #970 is
+The earlier foundation observation was `491539f7b4050cbb05ddb40689df9ef522338a52`,
+tree `e206d4b0dc748f23a54c5fc82df7dd02f9942603`. The later 6 December read is
+`02ce8dbbd5996c22be295660efce4f3036aa6ea0`, tree
+`c7afb719da0641eba49e3ac394665da804ccf596`: its ANGLE compile-graph checkpoint
+remains Draft/HOLD and explicitly does not admit the joined source. Preserve its
+original 31 plus three new compile-bound assertions when that result is admitted.
+Five-feature PR #970 remains
 `cf85f9e0a02474321cc60316ad3192adf31cf46f`, tree
 `cb6348a0ba57096b4b4c944cbfb7a763169ecd65`. Both still record pending admission;
 accepted main remains `05e8049054bc3b7ef8c87a809ffd1c57fcba972e`.

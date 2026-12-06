@@ -233,8 +233,10 @@ footer. It records actual counter deltas for 15 uniquely named phases, five
 ordered request-serial/frame-count rows, and eleven native-lap presence rows.
 No original assertion, predicate, workload, deadline or early-exit rule is
 removed. The independent CI reader checks each phase's exact fixed count,
-the original one-through-60 terrain sample bounds, optional native-check
-presence, and the equation:
+the original one-through-60 terrain sample bounds, and all eleven native-lap
+checks present for complete qualification. The fixture retains its original
+conditional checks; an absent observation prevents a complete reader pass. The
+reader also verifies the equation:
 
 `total assertions = 163 fixed assertions + sampled terrain frames + observed native-lap checks`.
 

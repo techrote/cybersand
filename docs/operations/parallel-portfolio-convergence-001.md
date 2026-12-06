@@ -80,6 +80,13 @@ palette changes with the foundation's bounded finish and numerical fixes; do not
 replace an older whole Main, worker, adapter or shader. The 32,768 rectangle cap,
 Godot 4.7, production Rapier and Water laws remain unchanged.
 
+A later 6 December observation found foundation
+`02ce8dbbd5996c22be295660efce4f3036aa6ea0` (tree
+`c7afb719da0641eba49e3ac394665da804ccf596`). Its bounded ANGLE compile-graph
+checkpoint retains Draft/HOLD and the original 90/60/1200-second gates. The
+additional three compile-bound assertions must join the existing 31; its
+preliminary physical diagnostic does not qualify this candidate.
+
 No transient external experiment is accepted by observation. Missing admission
 leaves final-join qualification pending while provisional engineering continues.
 
@@ -94,7 +101,10 @@ compilers/dependencies. No original population or deadline is reduced.
 `tools/portfolio_convergence/cases.json` fixes fifteen arms, including distinct
 default/off and all-opt-in workers. Source discovery supplies original deadlines;
 strict readers retain exact assertions, diagnostics, natural exit and before/after
-source/runtime/staged inventories. The original readiness runner separately keeps
+source/runtime/staged inventories. Prepared admission reconciles 163 fixed checks,
+all eleven native-lap observations and every sample from five bounded readiness
+loops across fifteen exact phases; it does not use a fixed historical total.
+Displayed Art requires 285 checks and all seven ordered capture receipts. The original readiness runner separately keeps
 three session and three paint repetitions plus the 26-assertion lifecycle.
 Linux displayed runs use isolated 1920×1080 X11; software rendering is declared.
 
