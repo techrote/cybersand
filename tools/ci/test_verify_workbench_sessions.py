@@ -145,6 +145,28 @@ class CampaignTests(unittest.TestCase):
     def test_complete_original_logs_and_phase_pair_pass(self):
         self.assertEqual(self.verify(graphical=True)["summary"]["natural_zero_exits"], 2)
 
+    def test_explicit_focused_scope_does_not_weaken_full_registry_default(self):
+        other = copy.deepcopy(self.spec)
+        other["name"] = "test_other_registered_session"
+        self.manifest["cases"].append(other)
+        with self.assertRaisesRegex(ValueError, "complete registered matrix"):
+            self.verify(graphical=True)
+        self.assertEqual(self.verify(graphical=True, expected_cases=(self.spec["name"],))
+                         ["summary"]["natural_zero_exits"], 2)
+        for expected in ((), (self.spec["name"], self.spec["name"]), ("missing",),
+                         (other["name"],), (self.spec["name"], other["name"]), [self.spec["name"]]):
+            with self.subTest(expected=expected), self.assertRaises(ValueError):
+                self.verify(graphical=True, expected_cases=expected)
+
+    def test_explicit_focus_still_rejects_missing_or_extra_phase_results(self):
+        original = copy.deepcopy(self.document["results"])
+        for rows in (original[:-1], original + original[-1:]):
+            self.document["results"] = rows
+            self.document["planned_processes"] = len(rows)
+            self.document["summary"] = subject.sessions.summarize(self.document)
+            with self.assertRaisesRegex(ValueError, "missing, duplicated or extra processes"):
+                self.verify(graphical=True, expected_cases=(self.spec["name"],))
+
     def test_graphical_capture_context_and_original_images_are_replayed(self):
         name = "test_workbench_engine_lab"
         self.spec["name"] = name

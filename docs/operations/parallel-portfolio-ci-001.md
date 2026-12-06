@@ -124,6 +124,17 @@ session/lifecycle retain their original canonical limits. No historical
 240-second launcher allowance replaces the foundation's original **90-second
 cold-launch or 60-second graphical predicate**, including their boundaries.
 
+Independent parent review found and corrected an integration mismatch: the
+focused caller requested one registered session, while the strengthened reader
+initially required all eleven. The reader now accepts an explicit complete
+expected subset from that fixed caller; its default still requires all eleven.
+Missing, duplicate, mixed or evidence-selected denominators refuse. An unknown
+source branch also refuses instead of silently omitting lifecycle. The complete
+cohort additionally binds engine/native/Rapier and external build/custody bytes
+before and after its final paint/lifecycle runs. The new material pixel case is
+explicitly registered for Windows/ANGLE as well as Linux. Palette readback binds
+all 31 original assertions; a smaller positive count cannot qualify it.
+
 An optional fresh production native manifest requires sealed complete native
 input custody and the tested commit. The runtime may be temporarily staged
 without editing source provenance; selected Rapier remains independently
@@ -160,13 +171,13 @@ the mission packet's `qualification/ci/`. Recoverable lane commits include
 | Displayed UI005 | **95 assertions, zero failures**, all five graphical assertions, five sessions, five retaining resets and one refusal. Natural exit 0 in 43.233 seconds under original 3940 seconds. Window/root viewport: 1920 × 1080. |
 | Editor import before displayed UI005 | Natural exit 0 in 10.490 seconds under original 1200 seconds. |
 | Ten CI custody/capacity/scheduling/aggregate suites | **201 tests passed**, including real parallel compiler failure/replacement controls. |
-| Canonical Godot runner apparatus | **120 tests: 119 passed and one legitimate skip** requiring actual Windows process/thread observation. |
+| Canonical Godot runner apparatus | Initial **120 tests: 119 passed, one actual-Windows-observer skip**. After adding the material-render registration, the isolated CI lane's 121-test run retained **two missing-fixture errors**, 118 passes and that same skip: the material fixture is owned by the separate material lane. Full rerun belongs on the joined source; the new registration/ANGLE command controls themselves passed. |
 | Existing evaluator archive reader | **22 tests passed**. |
 | Existing Windows runner with added version-profile control | **27 tests passed**, including actual child-process profile isolation; this synthetic archive control does not execute Windows Godot. |
-| Original session/budget/readers | **81 tests passed**. |
-| Added readiness population/refusal/profile controls | **4 tests passed**. |
+| Original session/budget/readers plus explicit-subset adverse controls | **83 tests passed**. The first follow-up run retained one diagnostic-string compatibility failure, then restored the original error wording and passed all 83. |
+| Added readiness population/refusal/profile/runtime-drift controls | **5 tests passed**. |
 | Existing ergonomics readers | **15 tests passed**. |
-| Focused portfolio custody/refusal/profile controls | **5 tests passed**, including real Python children proving an earlier failure survives a later healthy arm. These are apparatus controls, not Godot/native application qualification. |
+| Focused portfolio custody/refusal/profile controls | **6 tests passed**, including real Python children proving an earlier failure survives a later healthy arm, the full palette population and actual Windows material-render command. These are apparatus controls, not Godot/native application qualification. |
 
 Engine: `4.7.stable.official.5b4e0cb0f`, SHA-256
 `f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75`.

@@ -224,6 +224,21 @@ class SessionSelectionGraphicsTests(unittest.TestCase):
             else:
                 self.assertEqual(command[command.index("--display-driver") + 1], "x11")
 
+    def test_opt_in_material_pixel_case_is_not_omitted_on_windows(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            tests = root / "godot/tests"
+            tests.mkdir(parents=True)
+            (tests / "test_material_primitive_render.gd").write_text("extends SceneTree\n")
+            case = next(case for case in subject.discover_cases(root)
+                        if case.name == "test_material_primitive_render")
+        self.assertTrue(case.requires_display)
+        self.assertTrue(context.windows_applicable(case))
+        self.assertEqual(case.timeout, subject.execution_policy.case_seconds(case.name, True))
+        command = subject.case_command("godot", case, "win32")
+        self.assertNotIn("--headless", command)
+        self.assertEqual(command[command.index("--rendering-driver") + 1], "opengl3_angle")
+
 
 class SourceBuiltRuntimeQualificationTests(unittest.TestCase):
     """Artifact tamper controls; these small ELF headers are not engine evidence."""

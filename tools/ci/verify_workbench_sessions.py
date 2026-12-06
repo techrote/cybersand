@@ -216,9 +216,21 @@ def verify_budget(folder: Path, document: dict) -> None:
 
 def verify_campaign(folder: Path, *, source_commit: str, source_tree: str,
                     platform: str | None = None, graphical: bool = False,
-                    current_inputs: dict | None = None) -> dict:
+                    current_inputs: dict | None = None,
+                    expected_cases: tuple[str, ...] | None = None) -> dict:
     document = json.loads(evidence_path(folder, "session-results.json").read_text(encoding="utf-8"))
     manifest = sessions.load_manifest()
+    selected = manifest["cases"]
+    if expected_cases is not None:
+        # A fixed focused caller must declare its complete expected subset.
+        # The default remains the entire original registry for package readers;
+        # evidence cannot choose or reduce its own acceptance denominator.
+        require(isinstance(expected_cases, tuple) and bool(expected_cases)
+                and all(isinstance(name, str) for name in expected_cases)
+                and len(set(expected_cases)) == len(expected_cases), "Invalid explicit expected session population")
+        registered = {case["name"]: case for case in manifest["cases"]}
+        require(set(expected_cases) <= registered.keys(), "Unknown expected session case")
+        selected = [case for case in manifest["cases"] if case["name"] in expected_cases]
     identity = document.get("identity", {})
     require(document.get("schema_version") == 1 and document.get("status") == "passed"
             and document.get("completed") is True and document.get("inputs_unchanged") is True,
@@ -234,7 +246,7 @@ def verify_campaign(folder: Path, *, source_commit: str, source_tree: str,
     require(identity.get("execution_policy") == sessions.regressions.execution_policy.identity(),
             "Session execution policy differs from the current unchanged contract")
     require(identity.get("manifest_sha256") == sessions.digest(sessions.MANIFEST)
-            and document.get("selected_cases") == manifest["cases"], "Session campaign does not cover the complete registered matrix")
+            and document.get("selected_cases") == selected, "Session campaign does not cover the complete registered matrix for its required scope")
     require(current_inputs is None or identity.get("tested_inputs") == current_inputs,
             "Session inputs differ from the packaging checkout")
     require(isinstance(identity.get("tested_inputs"), dict) and identity["tested_inputs"]
@@ -245,7 +257,7 @@ def verify_campaign(folder: Path, *, source_commit: str, source_tree: str,
     repeats = document.get("repeats")
     require(type(repeats) is int and 1 <= repeats <= 100, "Unregistered session repetition count")
     expected = [(repeat, case, phase) for repeat in range(1, repeats + 1)
-                for case in manifest["cases"] for phase in case["phases"]]
+                for case in selected for phase in case["phases"]]
     rows = document.get("results")
     require(isinstance(rows, list) and len(rows) == document.get("planned_processes") == len(expected),
             "Session campaign has missing, duplicated or extra processes")

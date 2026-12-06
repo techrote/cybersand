@@ -48,7 +48,7 @@ READERS = {
     "test_art_workflow_extension": ("ART_WORKFLOW_EXTENSION_RESULT", 285),
     "test_liquid_physical_transaction": ("LIQUID_PHYSICAL_TRANSACTION:", 119),
     "test_prepared_admission_diagnostics": ("PREPARED_ADMISSION_DIAGNOSTICS:", 198),
-    "test_palette_shader_compile_bounds": ("PALETTE_COMPILE_BOUNDS_RESULT", None),
+    "test_palette_shader_compile_bounds": ("PALETTE_COMPILE_BOUNDS_RESULT", 31),
 }
 OPT_IN = ("--sand-wetting", "--endampen-all", "--material-primitives")
 

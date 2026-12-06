@@ -29,6 +29,30 @@ class ReadinessPopulation(unittest.TestCase):
         predecessor, successor = subject.build_plan("research/windows-application-reliability-003", False)
         self.assertFalse(successor)
         self.assertEqual(len(predecessor), 7)
+        with self.assertRaisesRegex(ValueError, "refusing to omit lifecycle"):
+            subject.build_plan("main", False)
+
+    def test_tail_runtime_or_external_build_drift_is_not_hidden_by_source_inventory(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            engine = root / "Godot_console.exe"
+            actual_engine = root / "Godot.exe"
+            native, rapier = root / "native.dll", root / "rapier.dll"
+            manifest, custody = root / "build.json", root / "custody.json"
+            files = (engine, actual_engine, native, rapier, manifest, custody)
+            for path in files:
+                path.write_bytes(("synthetic " + path.name).encode())
+            with mock.patch.object(subject.sessions.regressions, "runtime_paths", return_value=(native, rapier)):
+                before = subject.runtime_inputs(engine, manifest, custody, "win32")
+                self.assertEqual(set(before), {str(path.resolve()) for path in files})
+                for path in files:
+                    original = path.read_bytes()
+                    path.write_bytes(original + b"changed after final session")
+                    after = subject.runtime_inputs(engine, manifest, custody, "win32")
+                    self.assertNotEqual(after, before, path.name)
+                    self.assertNotEqual(after[str(path.resolve())], before[str(path.resolve())])
+                    path.write_bytes(original)
+                self.assertEqual(subject.runtime_inputs(engine, manifest, custody, "win32"), before)
 
     def test_old_counts_errors_signals_and_duplicate_footers_cannot_pass(self):
         good = "MICROSCENARIO_WORKBENCH_LIFECYCLE: 26 assertions; 0 failures\n"
