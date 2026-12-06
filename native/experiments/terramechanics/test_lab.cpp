@@ -571,6 +571,42 @@ void bearing_redistribution_fills_existing_ruts() {
         y.bearing_redistribution_moves<<' '<<z.bearing_redistribution_moves<<' '<<filled<<' '<<h.bearing_redistribution_moves<<'\n';
 }
 
+void bearing_redistribution_equalizes_inside_loaded_station() {
+    terrain::LabConfig cfg;
+    cfg.pressure_consolidation=true; cfg.gravity_bounded_berms=true;
+    cfg.bearing_redistribution=true;
+    cfg.scan_up=2; cfg.scan_down=32; cfg.examination_budget=4096; cfg.move_budget=8;
+    World world(world_config()); seed_bed(world,cfg,Material::PackedEarth);
+    const auto inventory=census(world,cfg.prepared_region);
+    auto lab=std::make_unique<terrain::TerrainLab>(world,cfg);
+    terrain::Contact reference; reference.left=140; reference.width=11;
+    reference.normal_load=1; reference.out_of_plane_width=6;
+    const auto datum=lab->apply(reference,{4096,0});
+    require(datum.supported_columns==11 && datum.removed_cells==0,
+        "loaded station establishes its exact historical datum");
+    for (int x=145;x<148;++x) for (int y=64;y<67;++y)
+        require(world.relocate_stored_cell(x,y,100+x-145,63-(y-64)),
+            "prepare retained intra-station rut payload");
+    world.configure_transient_obstacles(cfg.prepared_region);
+    for (int x=140;x<151;++x) for (int y=46;y<=59;++y)
+        require(world.set_transient_obstacle(x,y,1),"real overhead chassis mask");
+    terrain::Contact c=reference;c.normal_load=3000;c.slip_q8=-512;
+    const terrain::TransportFootprint footprint{140,150};
+    const auto result=lab->apply(c,{4096,8},nullptr,0,&footprint);
+    require(result.outcome==terrain::ContactOutcome::Applied && result.removed_cells>0 &&
+        result.bearing_redistribution_moves>0 && result.bearing_redistribution_moves<=result.removed_cells,
+        "full loaded station redistributes real requested soil into its own depressed columns");
+    int filled=0;
+    for (int x=145;x<148;++x) for (int y=64;y<67;++y)
+        filled+=world.stored_material(x,y)!=Material::Empty;
+    require(filled==static_cast<int>(result.bearing_redistribution_moves),
+        "only measured below-datum intra-station berths receive bearing fills");
+    require(census(world,cfg.prepared_region)==inventory,
+        "intra-station bearing redistribution preserves every native tuple");
+    std::cout<<"BEARING_INTRA_STATION_NATIVE "<<result.removed_cells<<' '<<
+        result.bearing_redistribution_moves<<' '<<filled<<'\n';
+}
+
 void bearing_repeated_sweep() {
     terrain::LabConfig cfg;
     cfg.pressure_consolidation=true;cfg.gravity_bounded_berms=true;
@@ -1545,6 +1581,7 @@ int main() {
         group("distributed pressure conserves load and duration", distributed_pressure_uses_one_column_dose);
         group("gravity-bounded berm relocation", gravity_bounded_berms_conserve_and_spread);
         group("whole footprint bearing redistribution", bearing_redistribution_fills_existing_ruts);
+        group("intra-station full-footprint redistribution", bearing_redistribution_equalizes_inside_loaded_station);
         group("repeated full-footprint sweep", bearing_repeated_sweep);
         group("stationary load and 1000-step spinning bound", stationary_load_settles_and_spin_stays_local);
         group("matched native slip causality control", slip_causally_changes_native_geometry);
@@ -1571,7 +1608,7 @@ int main() {
             std::cerr << "terramechanics native lab: " << failed_groups << " integration groups failed\n";
             return 1;
         }
-        std::cout << "terramechanics native lab: 30 integration groups passed\n";
+        std::cout << "terramechanics native lab: 31 integration groups passed\n";
         return 0;
     } catch (const std::exception& error) {
         std::cerr << "terramechanics native lab failure: " << error.what() << '\n';

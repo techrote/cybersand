@@ -154,7 +154,7 @@ std::uint64_t config_hash(const LabConfig& c) noexcept {
     if (c.pressure_consolidation) hash_number(h,0x3154455345525055ULL);
     if (c.distributed_pressure) hash_number(h,0x3154534944504d54ULL);
     if (c.gravity_bounded_berms) hash_number(h,0x314d524542564152ULL);
-    if (c.bearing_redistribution) hash_number(h,0x3254534944524142ULL); // v2 exact-berth route
+    if (c.bearing_redistribution) hash_number(h,0x3354534944524142ULL); // v3 full-footprint equalization
     return h;
 }
 std::uint64_t native_checkpoint_binding(const World& world, const LabConfig& config) {
@@ -503,8 +503,11 @@ Response TerrainLab::apply(const Contact& c, StepBudget limit, PressureFrame* fr
                 footprint->left<=c.left && footprint->right>=right &&
                 footprint->right-footprint->left<128) {
                 // Only an existing pressure/shear request can move a parcel.
-                // Prefer a known depressed same-material surface outside this
-                // station, but within the actual assembly's transport span.
+                // Prefer a known depressed same-material surface anywhere
+                // inside the actual assembly's transport span, including the
+                // currently loaded station. This is the actual footprint that
+                // is producing the rut; excluding it prevents conservative
+                // lateral equalization exactly where bearing is lost.
                 // A >=2-cell top-to-top drop strictly reduces local relief;
                 // moving one parcel cannot merely invert a one-cell step.
                 // Search nearest first in the work direction. Pressure can
@@ -514,7 +517,6 @@ Response TerrainLab::apply(const Contact& c, StepBudget limit, PressureFrame* fr
                     for (std::int64_t d=1;d<=config_.berm_margin && budget.examinations_remaining;++d) {
                         const auto tx=s.surface.x+dir*d;
                         if (tx<footprint->left || tx>footprint->right) break;
-                        if (tx>=c.left && tx<=right) continue;
                         const auto* target=existing_history(tx);
                         if (!target || !target->soil.valid || target->soil.native_material!=s.surface.material ||
                             target->soil.terrain!=s.surface.terrain ||

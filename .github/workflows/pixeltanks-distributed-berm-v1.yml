@@ -1,4 +1,5 @@
 name: PixelTanks distributed pressure and gravity-bounded berm differential
+# V3 qualification trigger: allow conservative below-datum redistribution across the currently loaded station.
 on:
   push:
     branches: [renaissance/pixeltanks-mechanical-002]
