@@ -78,6 +78,7 @@ var _camera := OptionButton.new()
 var _focus_pending: bool = false
 var _brush := SpinBox.new()
 var _fire := CheckButton.new()
+var _wet_sand := CheckButton.new()
 var _stream := CheckButton.new()
 var _fields := {}
 var _position := []
@@ -343,6 +344,33 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 		fire_enabled = enabled
 		if not applied.is_empty(): applied.fire = enabled)
 	row.add_child(_fire)
+	# Powder/liquid absorption ("ENDAMPEN"; wet Sand is the demonstrator).
+	# --sand-wetting / --endampen-all set the start state.
+	_wet_sand.text = "Wet Sand"
+	_wet_sand.tooltip_text = "Absorption: Sand soaks up Water and Brine; Gunpowder and Dust soak up Water. Darker, clumps, sinks slowly, dries away from liquid."
+	_wet_sand.focus_mode = Control.FOCUS_NONE
+	_wet_sand.set_pressed_no_signal(CyberSimulationWorker.absorption_enabled)
+	_wet_sand.toggled.connect(func(enabled: bool) -> void:
+		host.simulation_worker.set_absorption_enabled(enabled))
+	row.add_child(_wet_sand)
+	var endampen := MenuButton.new()
+	endampen.text = "Endampen ▾"
+	endampen.tooltip_text = "Optional absorption mechanisms (need Wet Sand on)."
+	endampen.focus_mode = Control.FOCUS_NONE
+	var popup := endampen.get_popup()
+	popup.hide_on_checkable_item_selection = false
+	for item: Array in [[1, "Damp cohesion (Sand overhangs hold)"], [2, "Heat drying (Fire/Lava dry fast)"],
+			[4, "Damp quench (wet Gunpowder/Dust won't ignite)"], [8, "Mud slurry (soaked Dust flows)"]]:
+		popup.add_check_item(item[1], item[0])
+		popup.set_item_checked(popup.get_item_index(item[0]), (CyberSimulationWorker.absorption_mechanisms & item[0]) != 0)
+	popup.id_pressed.connect(func(id: int) -> void:
+		var index := popup.get_item_index(id)
+		popup.set_item_checked(index, not popup.is_item_checked(index))
+		var mask := 0
+		for bit: int in [1, 2, 4, 8]:
+			if popup.is_item_checked(popup.get_item_index(bit)): mask |= bit
+		host.simulation_worker.set_absorption_mechanisms(mask))
+	row.add_child(endampen)
 	# All Water configuration and equipment live in one bounded, scrollable window.
 	# Only a single entry point remains in the Workbench toolbar.
 	water_lab.build(self)

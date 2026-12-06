@@ -1,5 +1,6 @@
 #pragma once
 
+#include "cybersand/absorption.hpp"
 #include "cybersand/material.hpp"
 #include "cybersand/water_experiment_policy.hpp"
 
@@ -23,7 +24,7 @@ inline constexpr std::array<VisualStateSource, kMaterialDefinitions.size()>
     kVisualStateSources{{
         VisualStateSource::Zero,   // empty
         VisualStateSource::Zero,   // wall
-        VisualStateSource::Zero,   // sand
+        VisualStateSource::StateA, // sand absorption: slot + wetness (0 unless enabled)
         VisualStateSource::StateA, // water mass
         VisualStateSource::StateA, // smoke lifetime
         VisualStateSource::Zero,   // cloner
@@ -35,7 +36,7 @@ inline constexpr std::array<VisualStateSource, kMaterialDefinitions.size()>
         VisualStateSource::StateA, // plant energy
         VisualStateSource::StateA, // acid mass/state
         VisualStateSource::StateB, // stone collapse state
-        VisualStateSource::Zero,   // dust
+        VisualStateSource::StateA, // dust absorption (0 unless enabled)
         VisualStateSource::StateA, // mite heading/state
         VisualStateSource::StateB, // oil burn progress
         VisualStateSource::StateA, // rocket flight state
@@ -47,7 +48,7 @@ inline constexpr std::array<VisualStateSource, kMaterialDefinitions.size()>
         VisualStateSource::Zero,   // salt
         VisualStateSource::Zero,   // brine
         VisualStateSource::Zero,   // sodium
-        VisualStateSource::Zero,   // gunpowder
+        VisualStateSource::StateA, // gunpowder absorption (0 unless enabled)
         VisualStateSource::StateB, // coal burn progress
         VisualStateSource::StateB, // metal charge
         VisualStateSource::Zero,   // rust
@@ -162,9 +163,9 @@ inline constexpr std::array<VisualStateSource, kMaterialDefinitions.size()>
     if (index >= kVisualStateSources.size()) return 0;
     switch (kVisualStateSources[index]) {
         case VisualStateSource::StateA:
-            return material == Material::Water
-                       ? water_policy.normalized_mass(state_a)
-                       : static_cast<std::uint8_t>(state_a);
+            if (material == Material::Water) return water_policy.normalized_mass(state_a);
+            if (absorbs_anything(material)) return absorption_visual(state_a);
+            return static_cast<std::uint8_t>(state_a);
         case VisualStateSource::StateB:
             return state_b;
         case VisualStateSource::Zero:

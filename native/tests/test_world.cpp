@@ -1,3 +1,4 @@
+#include "cybersand/absorption.hpp"
 #include "cybersand/c_api.h"
 #include "cybersand/demo_snapshot.hpp"
 #include "cybersand/interaction_rules.hpp"
@@ -3442,6 +3443,199 @@ void test_int000_sparse_schema_shadow_equivalence() {
 }
 
 
+// Opt-in wet Sand (2026-12-05): Sand under a Water pool soaks only when the
+// switch is on; with it off, Sand state stays zero (existing behaviour).
+void test_wet_sand_opt_in() {
+    for (const bool enabled : {false, true}) {
+        World world;
+        world.reserve_region({0, 0, 128, 128});
+        world.set_sand_wetting_enabled(enabled);
+        for (std::int64_t x = 40; x <= 80; ++x) world.set(x, 100, Material::Wall);
+        for (std::int64_t y = 80; y < 100; ++y) {
+            world.set(40, y, Material::Wall);
+            world.set(80, y, Material::Wall);
+        }
+        for (std::int64_t y = 95; y < 100; ++y)
+            for (std::int64_t x = 41; x < 80; ++x) world.set(x, y, Material::Sand);
+        for (std::int64_t y = 88; y < 95; ++y)
+            for (std::int64_t x = 41; x < 80; ++x) world.set(x, y, Material::Water);
+        for (int tick = 0; tick < 40; ++tick) (void)world.tick();
+        std::size_t sand = 0, wet = 0;
+        for (std::int64_t y = 80; y < 100; ++y)
+            for (std::int64_t x = 41; x < 80; ++x)
+                if (world.stored_material(x, y) == Material::Sand) {
+                    ++sand;
+                    if (world.stored_state_a(x, y) != 0U) ++wet;
+                }
+        require(sand > 0, "wet sand fixture lost its Sand");
+        if (enabled) require(wet >= 30, "Sand under Water did not soak with wet Sand enabled");
+        else require(wet == 0, "Sand state changed with wet Sand disabled");
+    }
+}
+
+void test_wet_sand_spreads_sideways_and_dries() {
+    // Round 3: dampness travels sideways a bounded distance from Water, and
+    // an isolated damp layer keeps its blocks awake until it has dried.
+    World world;
+    world.reserve_region({0, 0, 128, 128});
+    world.set_sand_wetting_enabled(true);
+    for (std::int64_t x = 40; x <= 90; ++x) world.set(x, 100, Material::Wall);
+    for (std::int64_t y = 80; y < 100; ++y) {
+        world.set(40, y, Material::Wall);
+        world.set(90, y, Material::Wall);
+    }
+    for (std::int64_t y = 80; y < 97; ++y) world.set(51, y, Material::Wall);
+    for (std::int64_t y = 97; y < 100; ++y)
+        for (std::int64_t x = 41; x < 90; ++x) world.set(x, y, Material::Sand);
+    for (std::int64_t y = 92; y < 97; ++y)
+        for (std::int64_t x = 41; x < 51; ++x) world.set(x, y, Material::Water);
+    for (int tick = 0; tick < 1500; ++tick) (void)world.tick();
+    require(world.stored_material(58, 98) == Material::Sand && world.stored_state_a(58, 98) != 0U,
+            "dampness did not spread sideways under the partition");
+    require(world.stored_material(88, 98) == Material::Sand && world.stored_state_a(88, 98) == 0U,
+            "dampness spread without a distance limit");
+
+    World dry;
+    dry.reserve_region({0, 0, 128, 128});
+    dry.set_sand_wetting_enabled(true);
+    for (std::int64_t x = 40; x <= 80; ++x) dry.set(x, 100, Material::Wall);
+    for (std::int64_t y = 97; y < 100; ++y)
+        for (std::int64_t x = 41; x < 80; ++x)
+            require(dry.set_cell_state(x, y, Material::Sand, 255U, 0U), "damp layer setup failed");
+    for (int tick = 0; tick < 6000; ++tick) (void)dry.tick();
+    std::size_t damp = 0;
+    for (std::int64_t y = 90; y < 100; ++y)
+        for (std::int64_t x = 41; x < 80; ++x)
+            if (dry.stored_material(x, y) == Material::Sand && dry.stored_state_a(x, y) != 0U) ++damp;
+    require(damp == 0, "isolated damp Sand did not dry");
+}
+
+void test_absorption_profiles_are_general() {
+    // The absorption table is not Sand/Water-specific: Sand under Brine soaks
+    // into its own slot, and the visual byte carries the slot for the tint.
+    static_assert(cybersand::absorption_profile(Material::Sand, Material::Water) != nullptr);
+    static_assert(cybersand::absorption_profile(Material::Sand, Material::Brine) != nullptr);
+    static_assert(cybersand::absorption_profile(Material::Sand, Material::Oil) == nullptr);
+    static_assert(cybersand::absorption_visual(cybersand::absorption_state(1U, 255U)) == ((1U << 6U) | 63U));
+    static_assert(cybersand::absorption_visual(0U) == 0U);
+    World world;
+    world.reserve_region({0, 0, 128, 128});
+    world.set_sand_wetting_enabled(true);
+    for (std::int64_t x = 40; x <= 80; ++x) world.set(x, 100, Material::Wall);
+    for (std::int64_t y = 80; y < 100; ++y) {
+        world.set(40, y, Material::Wall);
+        world.set(80, y, Material::Wall);
+    }
+    for (std::int64_t y = 95; y < 100; ++y)
+        for (std::int64_t x = 41; x < 80; ++x) world.set(x, y, Material::Sand);
+    for (std::int64_t y = 88; y < 95; ++y)
+        for (std::int64_t x = 41; x < 80; ++x) world.set(x, y, Material::Brine);
+    for (int tick = 0; tick < 60; ++tick) (void)world.tick();
+    std::size_t brine_wet = 0, other = 0;
+    for (std::int64_t y = 80; y < 100; ++y)
+        for (std::int64_t x = 41; x < 80; ++x)
+            if (world.stored_material(x, y) == Material::Sand) {
+                const auto a = world.stored_state_a(x, y);
+                if (cybersand::absorption_wetness(a) == 0U) continue;
+                if (cybersand::absorption_slot(a) == 1U) ++brine_wet; else ++other;
+            }
+    require(brine_wet >= 30, "Sand under Brine did not soak into the Brine slot");
+    require(other == 0, "Sand under Brine soaked into another slot");
+}
+
+void test_absorption_mechanisms() {
+    using cybersand::absorption_state;
+    const auto bed = [](World& world, std::uint8_t mechanisms) {
+        world.reserve_region({0, 0, 128, 128});
+        world.set_sand_wetting_enabled(true);
+        world.set_absorption_mechanisms(mechanisms);
+        for (std::int64_t x = 20; x <= 100; ++x) world.set(x, 100, Material::Wall);
+    };
+    // Quench: damp Gunpowder beside Lava does not ignite; with heat drying it
+    // dries and then ignites; with no mechanisms it ignites as before.
+    for (const std::uint8_t mechanisms :
+         {std::uint8_t{cybersand::kAbsorbQuench},
+          std::uint8_t{cybersand::kAbsorbQuench | cybersand::kAbsorbHeatDrying}, std::uint8_t{0U}}) {
+        World world;
+        bed(world, mechanisms);
+        for (std::int64_t x = 50; x < 54; ++x)
+            require(world.set_cell_state(x, 99, Material::Gunpowder, absorption_state(0U, 255U), 0U),
+                    "quench setup failed");
+        world.set(54, 99, Material::Wall);
+        world.set(49, 99, Material::Lava);
+        world.set(48, 99, Material::Wall); // keep the Lava in place
+        world.set(49, 98, Material::Wall);
+        for (int tick = 0; tick < 400; ++tick) (void)world.tick();
+        const bool kept = world.stored_material(50, 99) == Material::Gunpowder;
+        if (mechanisms == cybersand::kAbsorbQuench) require(kept, "damp Gunpowder ignited despite quench");
+        else require(!kept, "Gunpowder failed to ignite once dry or unquenched");
+    }
+    // Cohesion: a damp Sand ledge on a Wall post overhangs by two cells and
+    // no more; a floating damp row falls (no floating platforms).
+    for (const bool cohesion : {true, false}) {
+        World world;
+        bed(world, cohesion ? cybersand::kAbsorbCohesion : 0U);
+        for (std::int64_t y = 61; y < 100; ++y)
+            for (std::int64_t x = 44; x <= 46; ++x) world.set(x, y, Material::Wall);
+        for (std::int64_t x = 41; x < 50; ++x)
+            require(world.set_cell_state(x, 60, Material::Sand, absorption_state(0U, 128U), 0U),
+                    "cohesion setup failed");
+        for (std::int64_t x = 70; x < 80; ++x)
+            require(world.set_cell_state(x, 50, Material::Sand, absorption_state(0U, 128U), 0U),
+                    "floating row setup failed");
+        for (std::int64_t i = 0; i < 10; ++i)  // floating 2-thick diagonal plank (owner bug)
+            for (std::int64_t dx = 0; dx < 2; ++dx)
+                require(world.set_cell_state(90 + i + dx, 30 + i, Material::Sand, absorption_state(0U, 128U), 0U),
+                        "floating plank setup failed");
+        for (int tick = 0; tick < 60; ++tick) (void)world.tick();
+        std::size_t held = 0, floating = 0;
+        for (std::int64_t x = 41; x < 50; ++x)
+            if (world.stored_material(x, 60) == Material::Sand) ++held;
+        for (std::int64_t x = 70; x < 80; ++x)
+            if (world.stored_material(x, 50) == Material::Sand) ++floating;
+        require(floating == 0, "a floating damp Sand row held");
+        std::size_t plank = 0;
+        for (std::int64_t y = 25; y < 45; ++y)
+            for (std::int64_t x = 85; x < 105; ++x)
+                if (world.stored_material(x, y) == Material::Sand) ++plank;
+        require(plank == 0, "a floating diagonal damp Sand plank held");
+        if (cohesion) require(held == 7, "damp ledge did not overhang exactly two cells each side");
+        else require(held <= 3, "Sand ledge overhung without cohesion");
+    }
+    // Quench also covers the generic Fire+Gunpowder contact reaction, and
+    // Gunpowder touching Water cannot be heat-dried.
+    {
+        World world;
+        bed(world, cybersand::kAbsorbQuench | cybersand::kAbsorbHeatDrying);
+        for (std::int64_t x = 50; x < 54; ++x)
+            require(world.set_cell_state(x, 99, Material::Gunpowder, absorption_state(0U, 255U), 0U),
+                    "submerged quench setup failed");
+        for (std::int64_t x = 50; x < 54; ++x) world.set(x, 98, Material::Water);
+        world.set(54, 99, Material::Wall);
+        world.set(49, 99, Material::Fire);
+        world.set(49, 98, Material::Wall);
+        for (int tick = 0; tick < 200; ++tick) (void)world.tick();
+        require(world.stored_material(51, 99) == Material::Gunpowder,
+                "Gunpowder touching Water ignited");
+    }
+    // Slurry: a soaked Dust column slumps wider than a damp-clumping one.
+    std::array<std::size_t, 2> width{};
+    for (const bool slurry : {true, false}) {
+        World world;
+        bed(world, slurry ? cybersand::kAbsorbSlurry : 0U);
+        for (std::int64_t y = 80; y < 100; ++y)
+            for (std::int64_t x = 58; x < 62; ++x)
+                require(world.set_cell_state(x, y, Material::Dust, absorption_state(0U, 255U), 0U),
+                        "slurry setup failed");
+        for (int tick = 0; tick < 300; ++tick) (void)world.tick();
+        std::size_t columns = 0;
+        for (std::int64_t x = 21; x < 100; ++x)
+            if (world.stored_material(x, 99) == Material::Dust) ++columns;
+        width[slurry ? 0 : 1] = columns;
+    }
+    require(width[0] > width[1] + 4, "soaked Dust did not slump wider with slurry");
+}
+
 void test_serialized_relocation_preserves_payload() {
     World world;
     world.reserve_region({0, 0, 128, 128});
@@ -4206,6 +4400,10 @@ int main(int argc, char** argv) {
         {"default Water experiment state-hash correspondence", test_water_experiment_default_state_hash_correspondence},
         {"optional temperature movement", test_optional_temperature_moves_across_chunk},
         {"serialized relocation preserves payload", test_serialized_relocation_preserves_payload},
+        {"opt-in wet Sand soaks under Water", test_wet_sand_opt_in},
+        {"wet Sand spreads sideways a bounded distance and dries", test_wet_sand_spreads_sideways_and_dries},
+        {"absorption profiles are general (Sand + Brine)", test_absorption_profiles_are_general},
+        {"absorption mechanisms: quench, heat drying, cohesion, slurry", test_absorption_mechanisms},
         {"preallocated hot path", test_preallocated_tick_has_no_owned_allocations},
         {"chunk capacity", test_chunk_capacity_fails_explicitly},
         {"smoke", test_smoke_rises},
