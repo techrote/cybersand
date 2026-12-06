@@ -116,6 +116,15 @@ entire relevant native region, requires visible changed pixels from those
 authoritative cells, and uses actual Undo/Redo/Save controls. Complete four-plane
 native hashes are retained separately from the authored save.
 
+Actual GUI actions cover the tool menu, Creative open/close, shelf controls,
+mouse drag, Undo/Redo, authored name input, Save/Load and Play/Pause. Material
+and radius fixture selection and seeded environment installation use retained
+controller/control APIs. This witness does not claim manual execution of every
+secondary Creative field or replace the separate Strata generation UI witness.
+Before complete four-plane capture it verifies explicit refusal of hidden
+decorative selection, visibly admits the stack, reads every native cell and
+restores the reviewed presentation. It does not bypass visibility guards.
+
 The `reopen` phase requires the same source/arm, unchanged save bytes and a new
 process identity. It loads through the ordinary control, independently verifies
 all four material planes, continues Taper Line/history, then advances the native
@@ -142,6 +151,19 @@ must show actual native slice calls. Retain receipts, stdout/stderr, exit codes
 and screenshots. Reject script errors, missing receipts, timeouts and skips.
 Instrumented functional latency is not a matched throughput benchmark or a
 substitute for the original 16k/65k/262k campaign.
+
+The receipt marker is `MAINLINE_FEATURE_AUTHORING `; each phase also writes
+`authoring-author.json` or `authoring-reopen.json` beneath its evidence directory.
+Require exactly one matching receipt, `completed=true`, no failures, natural
+teardown, no script errors and external natural exit zero within 480 seconds.
+The author phase applies 1,024 ordinary Rectangle cells, 29 Eraser cells,
+16,384 Strata Rectangle cells and 595 Taper cells; reopen applies 382 Taper cells.
+Every edit must preserve exact independent native readback and at least eight
+authoritative changed framebuffer samples. Source/tree/native hash and arm must
+match between phases. An isolated profile is shared only by its author/reopen
+pair. Run both children from the same process supervisor so separate local PID
+namespaces cannot give two different application processes the same apparent
+PID. The witness explicitly rejects a reused process identity.
 
 ## Performance and adverse evidence
 
@@ -171,3 +193,42 @@ authenticated Rapier and pinned Godot 4.7. Local GCC 14.2 differs from the final
 pinned CI toolchain, so resulting executions are development evidence only.
 Final admission remains held for accepted corrected foundation and renewed
 combined-source platform/package gates.
+
+The complete local graphical population passed at specialist commit
+`dd58150618c63a87f242714c3cea3f1709f6292a`, tree
+`eb27fef015bce70b2a25a46f4eb4ba522272555e`. The source-bound compact
+[development evidence](authoring-development-evidence.json) includes all 153
+verified native input hashes, original build identity, actual binary hash,
+per-process receipts, full-plane hashes and raw-log/framebuffer hash ledger.
+
+| Hosted development arm | Author checks | Fresh reopen checks | Actual native slice calls for 16k | Result |
+|---|---:|---:|---:|---|
+| Scalar | 552 | 453 | 0 | Passed, natural exit zero |
+| Native-single | 552 | 453 | 8 | Passed, natural exit zero |
+| Native-burst | 552 | 453 | 8 | Passed, natural exit zero |
+
+All six processes agree on the complete Play, scripted, effects and background
+stored-material hashes. Reopened Taper editing, Undo/Redo and actual native
+progression passed. Each teardown retired all three decorative owners. The
+3,015 checks ran through X11/Compatibility on llvmpipe at 1920×1080. Actual
+framebuffers were inspected for the ordinary Paint & save shelf, tool labels,
+radius, history, native completion feedback and visible Taper output. Instrumented
+timings in the receipts are functional observations, not controlled performance
+comparisons; other specialist work ran on this host.
+
+The retained native suite additionally passed 191 checks in scalar and 191 in
+native-single execution at that candidate, including original 16k, 65k and 262k
+operations. Earlier development burst execution passed 454 checks, two contract
+gate witnesses, seven same-cycle witnesses and three real owner witnesses; its
+test and native inputs remain identical. The retained geometry suite passed
+175 checks with actual native readback. These development records do not replace
+the original 48-trial rendered Fill comparison, sanitizer/native campaigns or
+the required final Windows evaluator qualification.
+
+Earlier witness attempts remain adverse evidence. They exposed incorrect
+embedded-window event routing and initial menu focus assumptions, an omitted
+explicit 16k planner budget, and attempted capture of deliberately solo-filtered
+planes. Each was corrected in the witness while preserving product limits,
+visibility refusals and expected behavior. No authoring production correction
+was needed for the exercised integration paths. The successful six-process run
+uses one committed test revision; failed attempts are not combined into a PASS.
