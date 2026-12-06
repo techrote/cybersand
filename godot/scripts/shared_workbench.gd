@@ -1281,6 +1281,15 @@ func load_material_audition_demo(scene_id: String) -> Dictionary:
 	return {"ok":true,"status":"pending","scene_id":scene_id}
 
 func installed(candidate: Dictionary) -> void:
+	var selected_material: int = int(candidate.material)
+	# Retained-cell settings replace the native owner, not the user's paint
+	# choice. The authored setup's smaller material field cannot represent every
+	# admitted native palette ID. Bind retention to the acknowledged request;
+	# fresh Load/Restore still select the authored candidate's material.
+	if _pending_retain_generated and _pending_request_serial > 0 \
+			and _pending_request_serial == int(host.pending_microscenario_apply.get("serial",0)) \
+			and paint_editor != null and paint_editor.material_id in host.simulation_worker.paint_materials():
+		selected_material = paint_editor.material_id
 	var authored_load: bool = _authored_load_notice_serial > 0 \
 		and _authored_load_notice_serial == int(host.pending_microscenario_apply.get("serial",0))
 	_authored_load_notice_serial = 0
@@ -1386,8 +1395,8 @@ func installed(candidate: Dictionary) -> void:
 	host.update_worker_frame_state()
 	if paint_editor != null:
 		paint_editor.installed()
-		paint_editor.select_material(int(applied.material))
-		_material.select(_material.get_item_index(int(applied.material)))
+		paint_editor.select_material(selected_material)
+		_material.select(_material.get_item_index(selected_material))
 	# Refreshing PAINT publishes its own tool status. The acknowledged native
 	# installation, actor action and inventory receipt must remain the common
 	# Workbench status after that refresh.
