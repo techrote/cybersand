@@ -18,7 +18,25 @@ struct ShearInput {
     std::int32_t body_speed_q8 = 0;
     std::uint16_t duration_q8 = 256;
     std::uint16_t displacement_cap = 128;
+    // Only native excavation dose is scaled; traction and pressure remain unchanged.
+    std::uint16_t erosion_work_scale_q8 = 256;
 };
+
+// Consolidation resistance experiment, dimensionless and deterministic. The
+// existing material's compaction strength governs how much slip work can
+// disaggregate a repeatedly compressed bed. Wetting weakens this effect;
+// it never changes native Water quantity or adds a mechanical force.
+[[nodiscard]] constexpr std::uint16_t consolidation_work_scale_q8(
+    std::uint16_t compaction_q8, std::uint16_t material_strength,
+    std::uint8_t moisture) noexcept {
+    constexpr std::uint32_t maximum_compaction = 255U * 256U;
+    const auto compaction = std::min<std::uint32_t>(compaction_q8, maximum_compaction);
+    const auto strength = std::min<std::uint32_t>(material_strength, 192U);
+    const auto wet_factor = 256U - (std::uint32_t{moisture} * 3U / 4U);
+    const auto reduction = std::uint64_t{strength} * compaction * wet_factor /
+        (std::uint64_t{maximum_compaction} * 256U);
+    return static_cast<std::uint16_t>(256U - reduction);
+}
 
 struct ShearParameters {
     std::uint16_t friction_q8 = 154;
@@ -57,6 +75,7 @@ inline ShearResponse evaluate_shear(const ShearInput& input,
         input.slip_speed_q8 < -maximum_speed_q8 || input.slip_speed_q8 > maximum_speed_q8 ||
         input.body_speed_q8 < -maximum_speed_q8 || input.body_speed_q8 > maximum_speed_q8 ||
         input.duration_q8 > 256U || input.displacement_cap > 128U ||
+        input.erosion_work_scale_q8 < 64U || input.erosion_work_scale_q8 > 256U ||
         parameters.friction_q8 > 512U ||
         parameters.mobilization_distance_q8 == 0U ||
         parameters.mobilization_distance_q8 > 4096U ||
@@ -93,7 +112,11 @@ inline ShearResponse evaluate_shear(const ShearInput& input,
     // Quantize pressure once, before integrating duration. Splitting an admitted
     // step into smaller Q8 durations preserves this work exactly.
     const auto pressure_q8 = static_cast<std::uint64_t>(input.load) * 256U / input.area;
-    const auto total = state.fractional_dose_q24 + pressure_q8 * distance_q16;
+    // Scale before duration integration so fixed-state subdivision remains exact.
+    // Keep the original resistance identity and bounded residual; no deferred
+    // whole-cell work is hidden in history when consolidation suppresses it.
+    const auto erosion_pressure_q8 = pressure_q8 * input.erosion_work_scale_q8 / 256U;
+    const auto total = state.fractional_dose_q24 + erosion_pressure_q8 * distance_q16;
     const auto whole = total / threshold;
     result.requested_cells = static_cast<std::uint32_t>(
         std::min<std::uint64_t>(whole, input.displacement_cap));
@@ -115,6 +138,13 @@ struct TransferRequest {
     // Bounded cyclic berth preference. The caller may rotate this between
     // sources/steps to distribute displaced matter within the same margin.
     std::uint8_t search_start = 0;
+    // Limit net upward relocation, independently of route clearance. The
+    // default preserves the original transport law. A clearance lift may be
+    // needed to cross existing geometry, but is not a licence to stack soil.
+    std::uint8_t maximum_deposit_rise = 32;
+    // Optional exact destination from a native surface observation. A stale
+    // observation cannot authorize a different destination on the same column.
+    std::int64_t required_deposit_y = 1'000'000'001;
 };
 
 struct TransferBudget {
@@ -154,7 +184,7 @@ inline bool valid_transfer_request(const TransferRequest& request) noexcept {
            (request.direction == -1 || request.direction == 1) &&
            request.margin >= 1U && request.margin <= 32U &&
            request.height >= 1U && request.height <= 32U &&
-           request.search_start < request.margin;
+           request.search_start < request.margin && request.maximum_deposit_rise <= 32;
 }
 
 // Exclusive owner, between native ticks. Store must provide:
@@ -240,21 +270,40 @@ TransferResult transfer_to_berm(Store& store, const TransferRequest& request,
         const auto tx = edge + static_cast<std::int64_t>(request.direction) * offset;
         bool found_support = false;
         std::int64_t ty = 0;
-        for (auto y = request.sy - request.height; y <= request.sy + request.height; ++y) {
-            const auto probe = inspect(tx, y);
+        if (request.required_deposit_y != 1'000'000'001) {
+            // A known rut surface was observed by the native owner. Verify its
+            // exact destination and support directly; scanning down from the
+            // maximum lift height can encounter a chassis overhead even when
+            // the actual parcel route lies entirely below it. Never search
+            // through that chassis or bypass the subsequent route checks.
+            ty = request.required_deposit_y;
+            if (ty < request.sy - request.height - 1 ||
+                ty >= request.sy + request.height) continue;
+            const auto berth = inspect(tx, ty);
+            const auto support = inspect(tx, ty + 1);
             if (exhausted) return finish(TransferOutcome::BudgetExhausted);
-            if (!probe.inside) continue;
-            if (probe.blocked) break;
-            if (probe.empty) continue;
-            if (probe.supported) {
-                ty = y - 1;
-                found_support = true;
+            found_support = berth.inside && !berth.blocked && berth.empty &&
+                support.inside && !support.blocked && !support.empty && support.supported;
+        } else {
+            for (auto y = request.sy - request.height; y <= request.sy + request.height; ++y) {
+                const auto probe = inspect(tx, y);
+                if (exhausted) return finish(TransferOutcome::BudgetExhausted);
+                if (!probe.inside) continue;
+                if (probe.blocked) break;
+                if (probe.empty) continue;
+                if (probe.supported) {
+                    ty = y - 1;
+                    found_support = true;
+                }
+                // A liquid or unsupported carrier cannot be searched through to
+                // invent a solid surface underneath it.
+                break;
             }
-            // A liquid or unsupported carrier cannot be searched through to
-            // invent a solid surface underneath it.
-            break;
         }
-        if (!found_support || request.sy - ty > request.height) continue;
+        if (!found_support || request.sy - ty > request.height ||
+            request.sy - ty > request.maximum_deposit_rise ||
+            (request.required_deposit_y != 1'000'000'001 &&
+             request.required_deposit_y != ty)) continue;
         const auto first_lift = std::max<std::int64_t>(1, request.sy - ty);
         for (auto lift = first_lift; lift <= request.height; ++lift) {
             if (route_clear(tx, ty, request.sy - lift)) {

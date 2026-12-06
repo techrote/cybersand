@@ -1,7 +1,7 @@
 name: PIXELTANKS-MECHANOGENESIS-001 exact-source qualification
 on:
   push:
-    branches: [integration/pixeltanks-mechanogenesis-001]
+    branches: [integration/pixeltanks-mechanogenesis-001, renaissance/pixeltanks-mechanical-002]
     paths:
       - '.github/pixeltanks-mechanogenesis-request.json'
   workflow_dispatch:
@@ -341,6 +341,11 @@ jobs:
         run: |
           python tools/pixeltanks/qualify.py --godot $env:GODOT_EXE --candidate build/candidate-windows --output evidence/windows --graphical --regressions
           if ($LASTEXITCODE -ne 0) { throw 'Source Windows qualification failed' }
+      - name: Require immutable loaded traffic and ascent on source-built Windows before sealing
+        shell: pwsh
+        run: |
+          python tools/pixeltanks/run_loaded_traffic_gate.py --godot $env:GODOT_EXE --output evidence/windows-original-loaded-traffic --source $env:GITHUB_SHA
+          if ($LASTEXITCODE -ne 0) { throw 'Selected bearing immutable Windows mobility failed' }
       - name: Stage redistributable and notices, then seal portable evaluator
         shell: pwsh
         run: |
@@ -442,6 +447,13 @@ jobs:
           $engine = Join-Path $execution 'Godot_v4.7-stable_win64_console.exe'
           python tools/pixeltanks/qualify.py --godot $engine --candidate build/candidate-windows --package $execution --output evidence/extracted --graphical --regressions
           if ($LASTEXITCODE -ne 0) { throw 'Independently extracted application failed' }
+          $trafficGate = Join-Path $env:GITHUB_WORKSPACE 'tools/pixeltanks/run_loaded_traffic_gate.py'
+          $trafficEvidence = Join-Path $env:GITHUB_WORKSPACE 'evidence/extracted-original-loaded-traffic'
+          Push-Location $execution
+          try {
+            python $trafficGate --godot $engine --output $trafficEvidence --source $env:GITHUB_SHA
+            if ($LASTEXITCODE -ne 0) { throw 'Independently extracted immutable bearing mobility failed' }
+          } finally { Pop-Location }
           ./tools/ci/check_windows_package_modules.ps1 -Package $execution -Evidence evidence/runtime-modules.json
       - name: Prove owner launcher refuses altered application source
         shell: pwsh

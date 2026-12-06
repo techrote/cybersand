@@ -1,0 +1,107 @@
+name: PixelTanks cargo-route differential reproduction
+on:
+  push:
+    branches: [renaissance/pixeltanks-mechanical-002]
+    paths: ['.github/workflows/pixeltanks-cargo-route-diagnostic.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Record storage and authenticate diagnostic-only source scope
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          df -h > evidence/storage-before.txt
+          df -B1 . "$RUNNER_TEMP" >> evidence/storage-before.txt
+          test "$(df -B1 --output=avail "$RUNNER_TEMP" | tail -1)" -gt 1073741824
+          git rev-parse HEAD > evidence/diagnostic-source.txt
+          git diff --exit-code ba89068f8dd61cc3815e114508a49de61cf25d8b HEAD -- godot ':!godot/tests/pixeltanks/test_cargo_route_differential.gd'
+          git lfs install --local
+          git lfs pull --include='godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so,godot/tools/gentek_reciprocal' --exclude=''
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: mechanogenesis-linux-ba89068f8dd61cc3815e114508a49de61cf25d8b-47511448594-1
+          run-id: 47511448594
+          github-token: ${{ github.token }}
+          path: retained
+      - name: Authenticate all retained native inputs and backend
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,pathlib,shutil
+          root=pathlib.Path.cwd()
+          donor=root/'retained/build/candidate-linux'
+          rec=json.loads((donor/'actor-candidate.json').read_text())
+          sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+          assert rec['source_commit']=='ba89068f8dd61cc3815e114508a49de61cf25d8b'
+          assert len(rec['source_inputs'])==136
+          for name,expected in rec['source_inputs'].items():
+              assert hashlib.sha256((root/name).read_bytes().replace(b'\r\n',b'\n')).hexdigest()==expected,name
+          bin=donor/'libcybersand_native.linux.x86_64.so'
+          assert sha(bin)==rec['sha256']=='b0f1f62a1046dd5d734cdfda0adcea133d5f2e564f491b4b25cfca4521a3c304'
+          shutil.copyfile(bin,root/rec['artifact'])
+          backend=json.loads((root/'godot/addons/godot-rapier2d/runtime-provenance.linux.json').read_text())
+          assert sha(root/backend['artifact'])==backend['sha256']=='566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a'
+          (root/'evidence/native-producer.json').write_text(json.dumps(rec,indent=2)+'\n')
+          PY
+      - name: Recover pinned engine and import
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 -o "$RUNNER_TEMP/godot.zip" 'https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip'
+          echo "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c  $RUNNER_TEMP/godot.zip" | sha256sum --check --strict
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/engine"
+          engine="$RUNNER_TEMP/engine/Godot_v4.7-stable_linux.x86_64"
+          chmod +x "$engine"
+          echo "GODOT_BIN=$engine" >> "$GITHUB_ENV"
+          "$engine" --headless --path godot --editor --quit > evidence/import.log 2>&1
+          if grep -E 'SCRIPT ERROR:|^ERROR:' evidence/import.log; then exit 1; fi
+      - name: Replay original failed population and differential controls
+        run: |
+          set -euo pipefail
+          export MECHANOGENESIS_SOURCE_SHA=ba89068f8dd61cc3815e114508a49de61cf25d8b
+          set +e
+          "$GODOT_BIN" --headless --path godot --script res://tests/pixeltanks/test_mechanical_renaissance.gd > evidence/original-replay.log 2>&1
+          original_exit=$?
+          set -e
+          echo "$original_exit" > evidence/original-exit.txt
+          grep -F 'MECHANICAL_RENAISSANCE_FAIL: actual forward travel cargo_route' evidence/original-replay.log || true
+          "$GODOT_BIN" --headless --path godot --script res://tests/pixeltanks/test_cargo_route_differential.gd > evidence/differential.log 2>&1
+          grep '^CARGO_ROUTE_TRIAL ' evidence/differential.log
+          if grep -E 'SCRIPT ERROR:|^ERROR:' evidence/differential.log; then exit 1; fi
+          df -h > evidence/storage-after.txt
+      - name: Retain original replay and all differential traces
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pixeltanks-cargo-route-differential-${{ github.sha }}
+          path: evidence/
+          retention-days: 90
+          if-no-files-found: error
+      - name: Retain reusable source-compatible Linux execution resources
+        if: ${{ !cancelled() && env.GODOT_BIN != '' }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/reusable"
+          git archive HEAD godot | tar -xf - -C "$RUNNER_TEMP/reusable"
+          cp godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so "$RUNNER_TEMP/reusable/godot/addons/cybersand_native/bin/"
+          cp godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so "$RUNNER_TEMP/reusable/godot/addons/godot-rapier2d/bin/"
+          cp godot/tools/gentek_reciprocal "$RUNNER_TEMP/reusable/godot/tools/"
+          cp "$RUNNER_TEMP/godot.zip" "$RUNNER_TEMP/reusable/godot-engine.zip"
+          cp evidence/native-producer.json "$RUNNER_TEMP/reusable/"
+          git rev-parse HEAD > "$RUNNER_TEMP/reusable/source.txt"
+          tar -czf "$RUNNER_TEMP/pixeltanks-execution-resources.tar.gz" -C "$RUNNER_TEMP/reusable" .
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ !cancelled() && env.GODOT_BIN != '' }}
+        with:
+          name: pixeltanks-execution-resources-${{ github.sha }}
+          path: ${{ runner.temp }}/pixeltanks-execution-resources.tar.gz
+          retention-days: 30
+          if-no-files-found: error

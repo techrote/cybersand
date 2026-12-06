@@ -1,7 +1,10 @@
 {
-  "mission": "PIXELTANKS-MECHANOGENESIS-001",
-  "campaign": 5,
-  "preflight": "182035d6b43b223b7824e23790f9999cfe5f4a95",
-  "disposition": "Draft/HOLD; no owner acceptance; no merge",
-  "scope": "Remove the sole remaining machinery script-static generation owner using the accepted MainLoop lifetime pattern; unchanged 537-assertion restoration gate; early Windows retirement feedback with authenticated prior native inputs, plus all fresh native builds, 48-case Linux/Windows qualification and independently extracted complete owner evaluator"
+  "mission": "PIXELTANKS-PRESSURE-SUPPORT-COMPLETION-004",
+  "campaign": "PIXELTANKS-PRESSURE-SUPPORT-COMPLETION-004-v4-strict-restart-publication",
+  "principal_pr": 943,
+  "selected_mechanics": "finite_rate_pressure_v1 + gravity_bounded_berms_v1 + bearing_redistribution_v4",
+  "requested_parent": "27595024e200898742512ac5514aec152a056b38",
+  "disposition": "Experimental / Draft / HOLD; no owner acceptance; no merge; no default change",
+  "scope": "Qualify V4 from exact current source. Require original immutable loaded traffic and crest, complete regressions, matched prepared-vs-unprepared grading traversal, stopped-load shared-lane traffic, fresh Linux/Windows runtimes, sealed Windows evaluator and independent extracted execution. Restored strict x760 held-load departure and x540/x140 follower population is mandatory in source and extracted qualification; selected-bearing work-cycle and original departure/waypoint gates are included in the sealed report; original traffic/crest runs on both Windows source and extracted bytes.",
+  "reason": "V4 changes compiled terramechanics and continuation fingerprint, so no V3 runtime/evaluator qualification transfers. The prepared-terrain control is also corrected to identical initial terrain/history and identical x=84 Mammoth placement before grading benefit may be claimed."
 }

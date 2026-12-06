@@ -37,6 +37,9 @@ struct PressureInput {
     std::uint32_t compaction_q8 = 0;
     std::uint32_t duration_q8 = kPressureOneQ8;
     std::uint16_t compaction_residual = 0;
+    // Native fleet snapshot may supply an aggregated, already projected intensity.
+    // Zero retains the original load/area calculation. No external wire override.
+    std::uint32_t aggregate_pressure_q8 = 0;
 };
 
 struct PressureResponse {
@@ -97,8 +100,9 @@ struct PressureResponse {
     // Absent contact never becomes one fictitious supported cell.
     if (area == 0 || load == 0) return result;
 
-    const std::uint64_t raw_pressure =
-        (std::uint64_t{load} * kPressureOneQ8 + area - 1U) / area;
+    const std::uint64_t raw_pressure = input.aggregate_pressure_q8 != 0
+        ? input.aggregate_pressure_q8
+        : (std::uint64_t{load} * kPressureOneQ8 + area - 1U) / area;
     if (raw_pressure > kMaximumPressureQ8) result.clamped = true;
     result.pressure_q8 = static_cast<std::uint32_t>(
         std::min(raw_pressure, std::uint64_t{kMaximumPressureQ8}));
@@ -137,6 +141,30 @@ struct PressureResponse {
         std::min(next, std::uint64_t{kMaximumCompactionQ8}));
     result.compaction_residual = static_cast<std::uint8_t>(
         next >= kMaximumCompactionQ8 ? 0U : integrated % kPressureOneQ8);
+    return result;
+}
+
+// Experimental finite-rate irreversible settlement. The existing equilibrium,
+// bearing/support and compaction laws remain unchanged. Use the same authored
+// compaction timescale (byte units per laboratory turn, normalized by 255) as
+// a relaxation rate for the remaining settlement deficit. An impact is not
+// an instantaneous excavation command. Persistent overload can still yield,
+// including after compaction saturates. Q8 truncation is deliberate; the World
+// owner retains fractional-cell settlement credit and only commits real moves.
+[[nodiscard]] inline PressureResponse evaluate_consolidating_pressure(
+    const PressureLaw& law, const PressureInput& input) noexcept {
+    auto result = evaluate_pressure(law, input);
+    if (!result.valid || law.rigid || result.additional_sinkage_q8 == 0) return result;
+    const auto depth = std::min(input.existing_sinkage_q8, kMaximumSinkageQ8);
+    const auto deficit = std::uint32_t{result.target_sinkage_q8} - depth;
+    const auto virgin = std::uint32_t{law.bearing} * kPressureOneQ8;
+    const auto pressure = std::min(result.pressure_q8, virgin * 4U);
+    const auto rate_q8 = std::uint64_t{law.compaction_rate} * kPressureOneQ8 * pressure / virgin;
+    const auto duration = std::min(input.duration_q8, kMaximumDurationQ8);
+    const std::uint64_t settlement = std::uint64_t{deficit} * rate_q8 * duration /
+        (255ULL * kPressureOneQ8 * kPressureOneQ8);
+    result.additional_sinkage_q8 = static_cast<std::uint16_t>(std::min(
+        std::uint64_t{result.additional_sinkage_q8}, settlement));
     return result;
 }
 

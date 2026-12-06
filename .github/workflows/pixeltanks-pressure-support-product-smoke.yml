@@ -1,0 +1,98 @@
+name: PixelTanks pressure-support product proof diagnostic
+# Lightweight GDScript/product-proof validation only. The native binary is the
+# exact-qualified V3 Linux artifact from 47593953856; this job is never source
+# qualification for the current commit and never substitutes for the fresh build.
+# Archived exact-V3 diagnostic. V4 needs its own source-built runtime; do
+# not combine current V4 receipt predicates with a frozen V3 native binary.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: pixeltanks-pressure-support-product-smoke-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  QUALIFIED_V3_SHA: 22f790a1d97a1c75483f98f4c6c55e9b257135cb
+  GODOT_SHA256: 0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c
+jobs:
+  diagnostic:
+    name: Exact-qualified V3 runtime / current product-proof diagnostic
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - name: Refuse diagnostic if native/GDExtension inputs differ from qualified V3
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --exit-code "$QUALIFIED_V3_SHA" "$GITHUB_SHA" -- native godot/native_extension
+      - name: Materialize pinned Rapier runtime only
+        shell: bash
+        run: |
+          set -euo pipefail
+          git lfs pull --include='godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so' --exclude=''
+          file godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so
+          test "$(stat -c %s godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so)" -gt 100000000
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: pixeltanks-distributed-berm-linux-runtime-22f790a1d97a1c75483f98f4c6c55e9b257135cb
+          run-id: 47593953856
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/v3-runtime
+      - name: Install diagnostic V3 native bytes and pinned Godot 4.7
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,shutil
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])/"v3-runtime"
+          manifest=json.loads((root/"actor-candidate.json").read_text())
+          assert manifest["source_commit"]=="22f790a1d97a1c75483f98f4c6c55e9b257135cb", manifest["source_commit"]
+          binary=root/"libcybersand_native.linux.x86_64.so"
+          data=binary.read_bytes()
+          assert data.startswith(b"\x7fELF")
+          assert hashlib.sha256(data).hexdigest()==manifest["sha256"]
+          dst=pathlib.Path("godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so")
+          dst.parent.mkdir(parents=True,exist_ok=True)
+          shutil.copyfile(binary,dst)
+          print("DIAGNOSTIC_NATIVE",manifest["source_commit"],manifest["sha256"],len(data))
+          PY
+          mkdir -p "$RUNNER_TEMP/godot"
+          curl -fL --retry 3 -o "$RUNNER_TEMP/godot.zip" 'https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip'
+          echo "$GODOT_SHA256  $RUNNER_TEMP/godot.zip" | sha256sum --check --strict
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
+          chmod +x "$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64"
+      - name: Trace stationary-peer fleet bearing contention
+        shell: bash
+        run: |
+          set -euo pipefail
+          export MECHANOGENESIS_SOURCE_SHA="diagnostic-current-gd-$GITHUB_SHA-v3-native-$QUALIFIED_V3_SHA"
+          export GODOT_SILENCE_ROOT_WARNING=1
+          timeout 600 "$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64" --headless --path godot --script res://tests/pixeltanks/test_pressure_support_fleet_probe.gd > evidence/fleet-probe.log 2>&1
+          grep '^FLEET_BEARING_PROBE ' evidence/fleet-probe.log
+          if grep -E 'SCRIPT ERROR:|^ERROR:' evidence/fleet-probe.log; then exit 1; fi
+      - name: Trace held lead and follower across exact shared native ground
+        shell: bash
+        run: |
+          set -euo pipefail
+          export MECHANOGENESIS_SOURCE_SHA="diagnostic-current-gd-$GITHUB_SHA-v3-native-$QUALIFIED_V3_SHA"
+          export GODOT_SILENCE_ROOT_WARNING=1
+          timeout 600 "$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64" --headless --path godot --script res://tests/pixeltanks/test_pressure_support_shared_ground_diagnostic.gd > evidence/shared-ground.log 2>&1
+          grep -E '^PRESSURE_SUPPORT_(TRACE|SHARED_GROUND_DIAGNOSTIC|PRODUCT_FAIL)' evidence/shared-ground.log | cut -c 1-20000
+          if grep -E 'SCRIPT ERROR:|^ERROR:' evidence/shared-ground.log; then exit 1; fi
+      # Focused V3 diagnostic only. The full product proof is deliberately not
+      # rerun here; it is already retained by 47598476945 and fails the known
+      # shared-ground assertions. Fresh-source admission remains the full workflow.
+      - name: Retain diagnostic evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pixeltanks-pressure-support-product-smoke-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: warn
+          retention-days: 30

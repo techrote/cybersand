@@ -77,6 +77,42 @@ terrain::TransferRequest source(std::int64_t x = 40, std::int64_t y = 24,
     return {x, y, 36, 44, direction, 8, 16};
 }
 
+void consolidated_erosion_dose() {
+    using terrain::consolidation_work_scale_q8;
+    require(consolidation_work_scale_q8(0,160,0)==256, "virgin bed unchanged");
+    require(consolidation_work_scale_q8(65280,160,0)==96, "dry compacted clay resistance");
+    require(consolidation_work_scale_q8(65280,160,255)>96, "wetting reduces consolidation");
+    require(consolidation_work_scale_q8(65280,48,0)>96, "material-dependent resistance");
+    require(consolidation_work_scale_q8(65535,65535,0)==64, "bounded work scale");
+    terrain::ShearParameters params;
+    terrain::ShearInput input{256,16,256,128,256,128};
+    terrain::ShearState original, compacted, split;
+    std::uint32_t original_cells=0, compacted_cells=0, split_cells=0;
+    for (int i=0;i<32;++i) {
+        input.erosion_work_scale_q8=256;
+        const auto a=terrain::evaluate_shear(input,params,original);
+        input.erosion_work_scale_q8=96;
+        const auto b=terrain::evaluate_shear(input,params,compacted);
+        require(a.valid && b.valid && a.traction_limit_q8==b.traction_limit_q8 &&
+                a.traction_proxy_q8==b.traction_proxy_q8 &&
+                a.resistance_proxy_q8==b.resistance_proxy_q8,
+                "consolidation does not increase or reduce reported mechanical traction");
+        original_cells+=a.requested_cells; compacted_cells+=b.requested_cells;
+        input.duration_q8=128;
+        for (int k=0;k<2;++k) split_cells+=terrain::evaluate_shear(input,params,split).requested_cells;
+        input.duration_q8=256;
+    }
+    require(original_cells==32 && compacted_cells==12 && split_cells==12 &&
+            split.fractional_dose_q24==compacted.fractional_dose_q24,
+            "dose reduction and exact fixed-state time subdivision");
+    const auto before=compacted;
+    input.erosion_work_scale_q8=257;
+    require(!terrain::evaluate_shear(input,params,compacted).valid &&
+            before.fractional_dose_q24==compacted.fractional_dose_q24 &&
+            before.resistance_identity==compacted.resistance_identity,
+            "invalid scale refused without history mutation");
+}
+
 void shear_rates_and_pressure() {
     terrain::ShearParameters parameters;
     terrain::ShearInput input{256, 16, 256, 128, 256, 128};
@@ -334,6 +370,41 @@ void bounded_cyclic_berth_preference() {
             "invalid cyclic offset refused before any reads or writes");
 }
 
+void known_berth_under_overhead_mask() {
+    Grid grid;
+    grid.ground();
+    for (int y=24;y<28;++y) grid.at(45,y)=Cell{};
+    for (int x=39;x<=46;++x) for (int y=9;y<=20;++y) grid.at(x,y).mask=true;
+    auto request=source(); request.margin=1; request.maximum_deposit_rise=0;
+    const auto before=grid.cells;
+    terrain::TransferBudget budget{4096,1};
+    require(terrain::transfer_to_berm(grid,request,budget).outcome!=terrain::TransferOutcome::Moved && grid.cells==before,
+            "unknown berth scan cannot tunnel through overhead body");
+    request.required_deposit_y=27;
+    budget={4096,1};
+    auto blocked=grid;
+    for (int y=21;y<=28;++y) blocked.at(43,y).mask=true;
+    const auto blocked_before=blocked.cells;
+    require(terrain::transfer_to_berm(blocked,request,budget).outcome!=terrain::TransferOutcome::Moved && blocked.cells==blocked_before,
+            "exact observed berth cannot bypass an occupied actual route");
+    auto occupied=grid; occupied.at(45,27).mask=true;
+    const auto occupied_before=occupied.cells;
+    budget={4096,1};
+    require(terrain::transfer_to_berm(occupied,request,budget).outcome!=terrain::TransferOutcome::Moved && occupied.cells==occupied_before,
+            "exact observed berth cannot bypass destination mask");
+    auto stale=grid;stale.at(45,28)=Cell{};
+    const auto stale_before=stale.cells;
+    budget={4096,1};
+    require(terrain::transfer_to_berm(stale,request,budget).outcome!=terrain::TransferOutcome::Moved && stale.cells==stale_before,
+            "exact observed berth refuses vanished support");
+    budget={4096,1};
+    const auto result=terrain::transfer_to_berm(grid,request,budget);
+    require(result.outcome==terrain::TransferOutcome::Moved && result.dx==45 && result.dy==27 &&
+            grid.at(45,27)==before[24*Grid::width+40] && grid.is_empty(40,24) &&
+            result.examined_cells<=4096 && budget.moves_remaining==0,
+            "direct verified downhill berth uses only its clear low route and preserves tuple");
+}
+
 void deterministic_spinning_with_bounded_examinations() {
     Grid first;
     first.ground();
@@ -362,6 +433,7 @@ void deterministic_spinning_with_bounded_examinations() {
 
 int main() {
     try {
+        consolidated_erosion_dose();
         shear_rates_and_pressure();
         shear_fractional_and_split_duration();
         shear_pathologies_and_reversal();
@@ -371,8 +443,9 @@ int main() {
         edge_budget_and_adapter_refusals();
         batch_validation_and_pivot();
         bounded_cyclic_berth_preference();
+        known_berth_under_overhead_mask();
         deterministic_spinning_with_bounded_examinations();
-        std::cout << "terramechanics shear: 10 groups passed; 20000 dose steps and 4096 deterministic transfers\n";
+        std::cout << "terramechanics shear: 12 groups passed; 20000 dose steps and 4096 deterministic transfers\n";
         return 0;
     } catch (const std::exception& error) {
         std::cerr << "terramechanics shear failure: " << error.what() << '\n';

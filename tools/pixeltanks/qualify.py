@@ -67,8 +67,15 @@ MECHANOGENESIS = {
     "mechanogenesis_equipment": ("machinery_lab/mechanogenesis_equipment.gd", "MECHANOGENESIS_EQUIPMENT "),
     "mechanogenesis_supports": ("machinery_lab/mechanogenesis_supports.gd", "PIXELTANKS_EQUIPMENT_OUTRIGGERS_RESULT "),
     "mechanogenesis_landscapes": ("pixeltanks/test_mechanogenesis_landscapes.gd", "MECHANOGENESIS_LANDSCAPES "),
+    "mechanical_renaissance": ("pixeltanks/test_mechanical_renaissance.gd", "MECHANICAL_RENAISSANCE "),
+    "engineering_implements": ("pixeltanks/test_engineering_implements.gd", "ENGINEERING_IMPLEMENTS "),
+    "engineering_work_cycles": ("pixeltanks/test_engineering_work_cycles.gd", "ENGINEERING_WORK_CYCLES "),
     "mechanogenesis_expedition": ("pixeltanks/test_mechanogenesis_expedition.gd", "PIXELTANKS_MECHANOGENESIS_EXPEDITION "),
     "mechanogenesis_workshop": ("pixeltanks/test_mechanogenesis_workshop.gd", "PIXELTANKS_MECHANOGENESIS_WORKSHOP "),
+    "pressure_support_product": ("pixeltanks/test_pressure_support_product_proofs.gd", "PRESSURE_SUPPORT_PRODUCT_PROOFS "),
+    "pressure_support_strict_restart": ("pixeltanks/test_pressure_support_strict_restart.gd", "STRICT_RESTART_RESULT "),
+    "pressure_support_work_cycles": ("pixeltanks/test_engineering_work_cycles.gd", "ENGINEERING_WORK_CYCLES "),
+    "pressure_support_departure_routes": ("pixeltanks/test_distributed_berm_comparison.gd", "BERM_COMPARISON "),
 }
 FOCUSED += tuple(MECHANOGENESIS)
 SCRIPTS.update({name: "res://tests/" + row[0] for name, row in MECHANOGENESIS.items()})
@@ -94,11 +101,94 @@ def completion(name: str, output: str) -> dict:
             raise ValueError("Incomplete or failed " + name + " assertions")
         if name == "mechanogenesis_quarry_recovery" and (rows[0].get("grade_case") is not True or rows[0].get("assisted_grade") is not True or not rows[0].get("grade_recovery")):
             raise ValueError("Loaded grade recovery was not exercised")
+        if name in ("engineering_work_cycles", "pressure_support_work_cycles"):
+            if name == "pressure_support_work_cycles" and rows[0].get("checks", 0) < 195:
+                raise ValueError("Missing selected-bearing productive machinery assertions")
+            cases = rows[0].get("cases", [])
+            required = {"grading_dozer", "front_loader", "precision_excavator", "recovery_crawler"}
+            if len(cases) != 4 or {case.get("case") for case in cases} != required:
+                raise ValueError("Incomplete productive work-cycle population")
+            by_name = {case["case"]: case for case in cases}
+            if rows[0].get("semantic_steps", 0) != sum(case.get("steps", 0) for case in cases):
+                raise ValueError("Work-cycle stage ledger differs")
+            if rows[0].get("checks", 0) < 190 or by_name["grading_dozer"].get("acknowledged_pushes", 0) < 32 or by_name["grading_dozer"].get("work_distance", 0) <= 25:
+                raise ValueError("Missing productive grading work")
+            for key in ("front_loader", "precision_excavator"):
+                case = by_name[key]
+                if case.get("collected", 0) < 12 or case.get("placed_in_receiver", 0) < case["collected"]:
+                    raise ValueError("Incomplete native bucket work cycle: " + key)
+            recovery = by_name["recovery_crawler"]
+            if recovery.get("peer_travel", 0) <= 10 or recovery.get("wet_contact_rows", 0) <= 0 or recovery.get("peak_force", 0) <= 0:
+                raise ValueError("Missing loaded wet recovery")
+            for case in cases:
+                if case.get("steps", 0) <= 0 or case.get("maximum_examined", 99999) > 24576 or case.get("maximum_moves", 999) > 48:
+                    raise ValueError("Unqualified work-cycle bounds")
+        if name == "engineering_implements":
+            required = {"grading_dozer", "front_loader", "precision_excavator", "recovery_crawler"}
+            cases = rows[0].get("cases", [])
+            if len(cases) != 4 or {case.get("case") for case in cases} != required or rows[0].get("semantic_steps") != 480:
+                raise ValueError("Incomplete engineering implements campaign")
+        if name == "mechanical_renaissance":
+            required = {"mountain_excavation", "floodplain_works", "deep_quarry", "swamp_recovery", "alpine_expedition", "industrial_construction", "cargo_route"}
+            cases = rows[0].get("cases", [])
+            if len(cases) != 7 or {case.get("case") for case in cases} != required or rows[0].get("semantic_steps") != 1680:
+                raise ValueError("Incomplete mechanical renaissance landscape campaign")
         if name == "mechanogenesis_implements":
             required = {"ordinary_terraformer_grade", "ordinary_atlas_crate", "atlas_hook_overload_refusal"}
             cases = rows[0].get("cases", [])
             if len(cases) != 3 or {case.get("case") for case in cases} != required or rows[0].get("actual_native_rapier_ticks", 0) <= 0:
                 raise ValueError("Ordinary blade, independent lift and overload were not all exercised")
+        if name == "pressure_support_strict_restart":
+            evidence = rows[0].get("evidence", [])
+            if len(evidence) != 1 or rows[0].get("checks", 0) < 21 or rows[0].get("steps", 0) <= 0:
+                raise ValueError("Incomplete original strict restart")
+            row = evidence[0]
+            for phase, target in (("lead_forward", 520), ("lead_clear", 760),
+                                  ("follower_forward", 540), ("follower_reverse", 140)):
+                phase_row = row.get(phase, {})
+                if phase_row.get("reached") is not True or phase_row.get("target_x") != target:
+                    raise ValueError("Strict held-load restart/follower gate failed: " + phase)
+            if row.get("initial_material") != row.get("final_material") or row.get("ledger", {}).get("bearing_moves", 0) <= 0:
+                raise ValueError("Strict restart lacks native conservation/redistribution")
+        if name == "pressure_support_departure_routes":
+            by_name = {row["case"]: row for row in rows[0].get("cases", [])}
+            for key in ("bearing_unapron", "bearing_apron"):
+                if by_name.get(key, {}).get("travel", 0) <= 5 or by_name[key].get("travel_pass") is not True:
+                    raise ValueError("Original selected-bearing departure failed: " + key)
+            expected = {"mountain_excavation", "floodplain_works", "deep_quarry", "swamp_recovery", "alpine_expedition", "industrial_construction", "cargo_route"}
+            selected = [row for row in rows[0].get("routes", []) if row.get("profile") == "bearing"]
+            if len(selected) != 7 or {row.get("case") for row in selected} != expected or not all(row.get("reached") is True for row in selected):
+                raise ValueError("Incomplete selected-bearing original waypoint population")
+        if name == "pressure_support_product":
+            evidence = rows[0].get("evidence", [])
+            required = {"bearing_continuation", "two_heavy_shared_ground", "prepared_vs_unprepared"}
+            if len(evidence) != 3 or {case.get("case") for case in evidence} != required or rows[0].get("semantic_steps", 0) <= 0:
+                raise ValueError("Incomplete pressure-support product population")
+            by_name = {case["case"]: case for case in evidence}
+            continuation = by_name["bearing_continuation"]
+            if not continuation.get("outbound", {}).get("reached") or not continuation.get("resumed", {}).get("reached"):
+                raise ValueError("Pressure-support continuation did not resume loaded mobility")
+            profile = continuation.get("profile", {})
+            if not all(profile.get(key) is True for key in ("pressure", "berms", "bearing")):
+                raise ValueError("Pressure-support continuation lost exact selected profile identity")
+            shared = by_name["two_heavy_shared_ground"]
+            if shared.get("sustained_hold_turns", 0) < 360 or shared.get("lead_remains_stopped_during_follower") is not True:
+                raise ValueError("Stopped heavy sustained-load observation is missing")
+            if not shared.get("lead_forward", {}).get("reached") or not shared.get("follower_forward", {}).get("reached") or not shared.get("follower_reverse", {}).get("reached"):
+                raise ValueError("Two-heavy shared native lane was not traversed in both directions")
+            if shared.get("initial_material") != shared.get("final_material"):
+                raise ValueError("Shared-ground Packed Earth census changed")
+            prepared = by_name["prepared_vs_unprepared"]
+            prepared_case = prepared.get("prepared", {})
+            control_case = prepared.get("unprepared", {})
+            if prepared.get("matched_initial_site") is not True or prepared.get("matched_initial_history") is not True or prepared.get("matched_start") is not True:
+                raise ValueError("Prepared-terrain effect is not a matched comparison")
+            if prepared_case.get("initial_site_hash") != control_case.get("initial_site_hash") or prepared_case.get("initial_history_hash") != control_case.get("initial_history_hash"):
+                raise ValueError("Prepared and unprepared authoritative initial state differs")
+            if not prepared_case.get("crossing", {}).get("reached") or prepared_case.get("pushes", 0) < 32:
+                raise ValueError("Prepared-terrain loaded crossing lacks real grading or mobility")
+            if prepared_case.get("initial_material") != prepared_case.get("final_material") or control_case.get("initial_material") != control_case.get("final_material") or prepared.get("grading_useful_by_crossing_steps") is not True:
+                raise ValueError("Prepared-terrain proof lacks conservative useful matched grading")
         return rows[0]
     return {}
 
@@ -172,7 +262,7 @@ def main() -> int:
                 flags += ("--", "--pixeltanks-mechanogenesis")
                 if name == "mechanogenesis_workshop_job": flags += ("--pixeltanks-world=quarry_works",)
                 if name == "mechanogenesis_workshop_atlas": flags += ("--pixeltanks-world=proving_ground",)
-            cases.append(runner.Case(name, flags, 1500 if name == "pixeltanks_runtime" else 600, 1, graphical))
+            cases.append(runner.Case(name, flags, 1800 if name == "pressure_support_departure_routes" else (1500 if name == "pixeltanks_runtime" else 600), 1, graphical))
         else:
             cases.append(available[name])
     args.output.mkdir(parents=True)
@@ -197,6 +287,15 @@ def main() -> int:
                        CYBERSAND_PIXELTANKS_TRACK_REPORT=str(artifacts / "tracks.json"),
                        CYBERSAND_SOURCE_REVISION=source, MECHANOGENESIS_SOURCE_SHA=source, GODOT_SILENCE_ROOT_WARNING="1")
             env.update({key: str(profile) for key in ("APPDATA", "LOCALAPPDATA", "XDG_DATA_HOME", "XDG_CONFIG_HOME")})
+            if case.name == "engineering_work_cycles":
+                env["CYBERSAND_ENGINEERING_CASE"] = ""
+                env["CYBERSAND_ENGINEERING_CONSOLIDATED"] = ""
+            if case.name == "pressure_support_work_cycles":
+                env.update(CYBERSAND_ENGINEERING_CASE="", CYBERSAND_ENGINEERING_CONSOLIDATED="",
+                           CYBERSAND_ENGINEERING_PRESSURE="1", CYBERSAND_ENGINEERING_BERMS="1",
+                           CYBERSAND_ENGINEERING_BEARING="1")
+            if case.name == "pressure_support_departure_routes":
+                env.update(CYBERSAND_BERM_ROUTES="1", CYBERSAND_BEARING_ROUTES="1")
             if case.name == "mechanogenesis_implements":
                 env["CYBERSAND_IMPLEMENTS_CASE"] = ""
             if case.name in ("mechanogenesis_quarry", "mechanogenesis_quarry_recovery"):

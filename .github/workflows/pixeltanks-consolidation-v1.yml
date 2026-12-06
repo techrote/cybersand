@@ -1,0 +1,167 @@
+name: PixelTanks consolidated native soil V1 differential
+on:
+  push:
+    branches: [renaissance/pixeltanks-mechanical-002]
+    paths: ['.github/workflows/pixeltanks-consolidation-v1.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: pixeltanks-consolidation-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+  GODOT_SHA256: 0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c
+jobs:
+  native:
+    name: Native constitutive and conservation ${{ matrix.variant }}
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [optimized,sanitized]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - name: Native source archive and resource intake
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          python3 tools/pixeltanks/resource_telemetry.py intake > evidence/resources-intake.json
+          git archive HEAD native Makefile tools > "$RUNNER_TEMP/pixeltanks-native-source.tar"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: matrix.variant == 'optimized'
+        with:
+          name: pixeltanks-native-source-${{ github.sha }}
+          path: ${{ runner.temp }}/pixeltanks-native-source.tar
+          retention-days: 30
+      - name: Existing full native tests and new native constitutive witnesses
+        shell: bash
+        env:
+          ASAN_OPTIONS: detect_leaks=1:halt_on_error=1
+          UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
+          VARIANT: ${{ matrix.variant }}
+        run: |
+          set -euo pipefail
+          python3 tools/ci/check_ci_provider_policy.py > evidence/provider.json
+          args=(--tests-only --fleet-performance --output "$RUNNER_TEMP/terrain-evidence" --build-dir "$RUNNER_TEMP/terrain-build")
+          if [[ "$VARIANT" == sanitized ]]; then args+=(--sanitize); fi
+          python3 tools/pixeltanks/resource_telemetry.py before-native-build > evidence/resources-before-build.json
+          python3 native/experiments/terramechanics/run.py "${args[@]}"
+      - name: Record handoff resources
+        if: always()
+        run: python3 tools/pixeltanks/resource_telemetry.py handoff > evidence/resources-handoff.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: pixeltanks-consolidation-native-${{ matrix.variant }}-${{ github.sha }}
+          path: |
+            evidence/
+            ${{ runner.temp }}/terrain-evidence
+          retention-days: 90
+  linux_application:
+    name: Fresh exact-source Linux application and matched experiments
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    env:
+      CYBERSAND_LAB_CXX: /usr/bin/g++-13
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - name: Intake, storage and pinned build dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence build/candidate-linux
+          python3 tools/pixeltanks/resource_telemetry.py intake > evidence/resources-intake.json
+          test "$(df -B1 --output=avail "$RUNNER_TEMP" | tail -1)" -gt 10737418240
+          git rev-parse HEAD > evidence/source-commit.txt
+          git lfs install --local
+          git lfs pull --include='godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so,godot/tools/gentek_reciprocal' --exclude=''
+          python3 -m venv "$RUNNER_TEMP/scons"
+          "$RUNNER_TEMP/scons/bin/python" -m pip install --require-hashes -r tools/requirements-build.txt > evidence/scons.log 2>&1
+          mkdir -p "$RUNNER_TEMP/godot-cpp"
+          git -C "$RUNNER_TEMP/godot-cpp" init
+          git -C "$RUNNER_TEMP/godot-cpp" remote add origin https://github.com/godotengine/godot-cpp.git
+          timeout 600 git -C "$RUNNER_TEMP/godot-cpp" fetch --depth=1 origin "$GODOT_CPP_COMMIT" > evidence/godot-cpp-fetch.log 2>&1
+          git -C "$RUNNER_TEMP/godot-cpp" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/godot-cpp" rev-parse HEAD)" = "$GODOT_CPP_COMMIT"
+          g++-13 --version > evidence/linux-toolchain.txt
+          ld --version >> evidence/linux-toolchain.txt
+      - name: Fresh native build and attestation
+        shell: bash
+        env:
+          GODOT_CPP_ROOT: ${{ runner.temp }}/godot-cpp
+          SCONS_PYTHON: ${{ runner.temp }}/scons/bin/python
+          SCONS_JOBS: '2'
+          CYBERSAND_REAL_CXX: /usr/bin/g++-13
+          CYBERSAND_NATIVE_OUTPUT: ${{ runner.temp }}/libcybersand_native.linux.x86_64.so
+        run: |
+          set -euo pipefail
+          python3 tools/pixeltanks/resource_telemetry.py before-build > evidence/resources-before-build.json
+          timeout 1800 bash tools/build_pinned_godot_cpp.sh linux > evidence/build-godot-cpp.log 2>&1
+          python3 tools/pixeltanks/resource_telemetry.py after-godot-cpp > evidence/resources-after-godot-cpp.json
+          timeout 1200 bash tools/build_native_extension.sh > evidence/build-native.log 2>&1
+          python3 tools/ci/run_workbench_actor_qualification.py record --platform linux --binary "$CYBERSAND_NATIVE_OUTPUT" --output build/candidate-linux --toolchain evidence/linux-toolchain.txt
+          python3 tools/ci/run_workbench_actor_qualification.py install --platform linux --candidate build/candidate-linux
+          bash tools/check_linux_runtime_floor.sh > evidence/linux-abi-floor.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pixeltanks-consolidation-linux-runtime-${{ github.sha }}
+          path: build/candidate-linux/
+          retention-days: 90
+      - name: Pinned engine and original application population
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/godot"
+          timeout 600 curl -fL --retry 3 -o "$RUNNER_TEMP/godot.zip" 'https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip'
+          echo "$GODOT_SHA256  $RUNNER_TEMP/godot.zip" | sha256sum --check --strict
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
+          engine="$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64"
+          chmod +x "$engine"
+          echo "GODOT_BIN=$engine" >> "$GITHUB_ENV"
+          python3 tools/pixeltanks/qualify.py --godot "$engine" --candidate build/candidate-linux --output evidence/legacy --case mechanical_renaissance --case engineering_implements --case engineering_work_cycles --case mechanogenesis_soil_mobility --case mechanogenesis_frame_restore
+      - name: Matched native soil controls and seven continuous route attempts
+        if: ${{ !cancelled() && env.GODOT_BIN != '' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/pixeltanks/resource_telemetry.py before-execution > evidence/resources-before-execution.json
+          export MECHANOGENESIS_SOURCE_SHA="$GITHUB_SHA"
+          export CYBERSAND_CONSOLIDATION_ROUTES=1
+          export GODOT_SILENCE_ROOT_WARNING=1
+          timeout 1800 "$GODOT_BIN" --headless --path godot --script res://tests/pixeltanks/test_consolidation_comparison.gd > evidence/consolidation-comparison.log 2>&1
+          grep -E '^CONSOLIDATION_(TRIAL|ROUTE) ' evidence/consolidation-comparison.log
+          if grep -E 'SCRIPT ERROR:|^ERROR:' evidence/consolidation-comparison.log; then exit 1; fi
+      - name: Identical productive work-cycle inputs under experimental native profile
+        if: ${{ !cancelled() && env.GODOT_BIN != '' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          export MECHANOGENESIS_SOURCE_SHA="$GITHUB_SHA"
+          export CYBERSAND_ENGINEERING_CONSOLIDATED=1
+          export CYBERSAND_ENGINEERING_CASE=
+          export GODOT_SILENCE_ROOT_WARNING=1
+          timeout 1200 "$GODOT_BIN" --headless --path godot --script res://tests/pixeltanks/test_engineering_work_cycles.gd > evidence/consolidation-work-cycles.log 2>&1
+          grep '^ENGINEERING_WORK_CYCLES ' evidence/consolidation-work-cycles.log
+          if grep -E 'SCRIPT ERROR:|^ERROR:' evidence/consolidation-work-cycles.log; then exit 1; fi
+      - name: Record handoff and failures
+        if: always()
+        run: python3 tools/pixeltanks/resource_telemetry.py handoff > evidence/resources-handoff.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: pixeltanks-consolidation-linux-evidence-${{ github.sha }}
+          path: |
+            evidence/
+            build/candidate-linux/
+          retention-days: 90

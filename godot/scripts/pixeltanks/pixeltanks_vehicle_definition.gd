@@ -6,6 +6,7 @@ extends RefCounted
 # PixelTanksEquipment before the shared Rapier bridge is admitted.
 const VERSION: int = 1
 const IDS: Array[String] = ["scout", "mammoth", "terraformer", "excavator", "atlas", "proteus", "centipede", "amphibian"]
+const ENGINEERING_IDS: Array[String] = ["grading_dozer", "front_loader", "precision_excavator", "recovery_crawler"]
 const ARCHITECTURES: Array[String] = ["sampled", "suspended_wheels", "linked_tracks", "raycast_virtual"]
 const BOUNDS: Dictionary = {
 	"chassis_mass": Vector2(0.25, 80.0),
@@ -31,7 +32,50 @@ const BOUNDS: Dictionary = {
 static func ids() -> Array[String]:
 	return IDS.duplicate()
 
+static func workshop_ids() -> Array[String]:
+	var result: Array[String] = IDS.duplicate()
+	result.append_array(ENGINEERING_IDS)
+	return result
+
+static func _engineering_entry(id: String) -> Dictionary:
+	var result: Dictionary = {}
+	match id:
+		"grading_dozer":
+			result = entry("terraformer","raycast_virtual")
+			result.merge({"chassis_size":Vector2(54,14),"chassis_mass":8.5,"spring_stiffness":165.0,
+				"spring_damping":23.0,"drive_torque":4000.0,"target_speed":18.0,"drive_slew":21.0,
+				"equipment":{"kind":"blade","blade_width":4.0,"blade_height":18.0,"max_torque":32000.0,"tool_radius":6,"tool_limit":24},
+				"tint":Color(0.86,0.53,0.19),"description":"Heavy low-speed grading blade and earthmoving chassis"},true)
+		"front_loader":
+			result = entry("excavator","raycast_virtual")
+			result.merge({"chassis_size":Vector2(52,14),"chassis_mass":10.5,"spring_stiffness":210.0,
+				"spring_damping":29.0,"drive_torque":4200.0,"target_speed":21.0,"drive_slew":22.0,
+				"equipment":{"kind":"excavator","outriggers":false,"boom_length":14.0,"stick_length":10.0,
+					"bucket_width":12.0,"bucket_height":8.0,"max_torque":32000.0,"tool_radius":5,"tool_limit":24},
+				"tint":Color(0.95,0.70,0.35),"description":"Short-reach high-throughput loading bucket; no stabiliser feet"},true)
+		"precision_excavator":
+			result = entry("excavator","raycast_virtual")
+			result.merge({"chassis_size":Vector2(36,10),"chassis_mass":5.5,"wheel_radius":4.5,
+				"suspension_rest":6.0,"suspension_travel":9.0,"spring_stiffness":115.0,"spring_damping":18.0,
+				"drive_torque":2000.0,"target_speed":16.0,"drive_slew":18.0,
+				"equipment":{"kind":"excavator","outriggers":true,"boom_length":14.0,"stick_length":12.0,
+					"bucket_width":6.0,"bucket_height":5.0,"actuator_speed":0.7,"tool_radius":2,"tool_limit":6},
+				"tint":Color(0.74,0.82,0.36),"description":"Compact fine excavation with a smaller physical bucket and metered transfer"},true)
+		"recovery_crawler":
+			result = entry("atlas","raycast_virtual")
+			result.merge({"chassis_size":Vector2(64,16),"chassis_mass":17.0,"spring_stiffness":300.0,
+				"spring_damping":35.0,"drive_torque":6000.0,"target_speed":18.0,"drive_slew":20.0,
+				"equipment":{"kind":"none","outriggers":true,"tether_max_force":20000.0,"tether_break_force":30000.0,
+					"max_support_force":7000.0,"max_support_power":200000.0,"support_speed":10.0},
+				"tint":Color(0.68,0.42,0.29),"description":"Ballasted recovery carrier with powered supports and a higher rated finite winch"},true)
+	if result.is_empty(): return result
+	result["id"] = id
+	result["name"] = id.replace("_"," ").to_upper()
+	return result
+
 static func entry(id: String, architecture: String = "sampled") -> Dictionary:
+	if id in ENGINEERING_IDS:
+		return _engineering_entry(id) if architecture == "raycast_virtual" else {}
 	if id not in IDS or architecture not in ARCHITECTURES:
 		return {}
 	var result: Dictionary = {

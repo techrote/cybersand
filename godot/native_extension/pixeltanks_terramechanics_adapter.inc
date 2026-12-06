@@ -6,7 +6,19 @@ bool CyberNativeCellWorld::terramechanics_ready() const noexcept {
            world_->material_audition_world_id() == terramechanics_world_id_;
 }
 
-bool CyberNativeCellWorld::mechanical_terramechanics_configure(Vector2i origin, Vector2i size) try {
+bool CyberNativeCellWorld::mechanical_terramechanics_configure(Vector2i origin, Vector2i size) {
+    return mechanical_terramechanics_configure_profile(origin,size,false);
+}
+bool CyberNativeCellWorld::mechanical_terramechanics_configure_profile(Vector2i origin, Vector2i size, bool consolidated_shear) {
+    return mechanical_terramechanics_configure_experiment(origin,size,consolidated_shear,false);
+}
+bool CyberNativeCellWorld::mechanical_terramechanics_configure_experiment(Vector2i origin, Vector2i size, bool consolidated_shear, bool pressure_consolidation) {
+    return mechanical_terramechanics_configure_pressure_profiles(origin,size,consolidated_shear,pressure_consolidation,false,false);
+}
+bool CyberNativeCellWorld::mechanical_terramechanics_configure_pressure_profiles(Vector2i origin, Vector2i size, bool consolidated_shear, bool pressure_consolidation, bool distributed_pressure, bool gravity_bounded_berms) {
+    return mechanical_terramechanics_configure_bearing_profile(origin,size,consolidated_shear,pressure_consolidation,distributed_pressure,gravity_bounded_berms,false);
+}
+bool CyberNativeCellWorld::mechanical_terramechanics_configure_bearing_profile(Vector2i origin, Vector2i size, bool consolidated_shear, bool pressure_consolidation, bool distributed_pressure, bool gravity_bounded_berms, bool bearing_redistribution) try {
     if (!mechanical_terrain_ || !world_ || world_->has_failed() || world_->is_tick_in_progress() ||
         terramechanics_ready() || size.x < 1 || size.y < 1 ||
         static_cast<std::int64_t>(size.x) * size.y > 8'388'608 ||
@@ -20,6 +32,11 @@ bool CyberNativeCellWorld::mechanical_terramechanics_configure(Vector2i origin, 
     // history across the full finite landscape without region-edge loss.
     cfg.history_capacity = 16384;
     cfg.bind_native_continuation = true;
+    cfg.consolidated_shear = consolidated_shear;
+    cfg.pressure_consolidation = pressure_consolidation;
+    cfg.distributed_pressure = distributed_pressure;
+    cfg.gravity_bounded_berms = gravity_bounded_berms;
+    cfg.bearing_redistribution = bearing_redistribution;
     // Per-contact maxima; the fleet owner shares 24576 examinations / 48 moves.
     // Start near the actual probe so the search does not cross the hull.
     cfg.examination_budget = 4096;
@@ -86,7 +103,7 @@ Dictionary CyberNativeCellWorld::mechanical_terramechanics_fleet_step(
     }
     constexpr double load_scale=8.0; // authored, not SI calibration
     const auto batch=tm::project_fleet_contacts({rows.data(),count},
-        terramechanics_->config().prepared_region,load_scale);
+        terramechanics_->config().prepared_region,load_scale,terramechanics_->config().bearing_redistribution);
     if (batch.status!=tm::FleetStatus::Ok) {
         result["reason"]=String(tm::fleet_status_name(batch.status));
         result["projection_status"]=static_cast<int>(batch.projection_status);
@@ -117,6 +134,19 @@ Dictionary CyberNativeCellWorld::mechanical_terramechanics_fleet_step(
         row["resistance_q8"]=static_cast<std::int64_t>(q.resistance_q8);
         row["sinkage_q8"]=static_cast<std::int64_t>(q.sinkage_q8);
         row["compaction_q8"]=static_cast<std::int64_t>(q.compaction_q8);
+        row["pressure_moves"]=static_cast<std::int64_t>(q.pressure_moves);
+        row["pressure_requested_cells"]=static_cast<std::int64_t>(q.pressure_requested_cells);
+        row["pressure_stale_samples"]=static_cast<std::int64_t>(q.pressure_stale_samples);
+        if (terramechanics_->config().bearing_redistribution) {
+            row["bearing_redistribution_moves"]=static_cast<std::int64_t>(q.bearing_redistribution_moves);
+            row["transport_span_valid"]=q.source.transport_valid;
+            if (q.source.transport_valid) {
+                row["transport_left"]=q.source.transport.left;
+                row["transport_right"]=q.source.transport.right;
+            }
+        }
+        row["shear_moves"]=static_cast<std::int64_t>(q.shear_moves);
+        row["max_sinkage_q8"]=static_cast<std::int64_t>(q.max_sinkage_q8);
         row["supported_columns"]=static_cast<std::int64_t>(q.supported_columns);
         row["examined_cells"]=static_cast<std::int64_t>(q.examined_cells);
         row["removed_cells"]=static_cast<std::int64_t>(q.removed_cells);
@@ -177,6 +207,23 @@ Dictionary CyberNativeCellWorld::mechanical_terramechanics_fleet_step(
     result["recovery_protected_regions"]=protected_regions; // x,y,width,height
     result["recovery_moves"]=recovery_moves; // source x,y,destination x,y,material
     result["load_scale"]=load_scale;
+    if (terramechanics_->config().consolidated_shear) result["soil_profile"]="consolidated_shear_v1";
+    if (terramechanics_->config().pressure_consolidation) result["pressure_profile"]="finite_rate_pressure_v1";
+    if (terramechanics_->config().gravity_bounded_berms) result["berm_profile"]="gravity_bounded_berms_v1";
+    if (terramechanics_->config().bearing_redistribution) {
+        result["bearing_redistribution_profile"]="bearing_redistribution_v4";
+        result["bearing_redistribution_moves"]=static_cast<std::int64_t>(receipt.bearing_redistribution_moves);
+    }
+    if (terramechanics_->config().distributed_pressure) {
+        result["distributed_pressure_profile"]="distributed_pressure_v1";
+        result["pressure_frame_complete"]=receipt.pressure_frame_complete;
+        result["pressure_frame_examinations"]=static_cast<std::int64_t>(receipt.pressure_frame_examinations);
+        result["pressure_merged_contributions"]=static_cast<std::int64_t>(receipt.pressure_merged_contributions);
+        result["pressure_ambiguous_columns"]=static_cast<std::int64_t>(receipt.pressure_ambiguous_columns);
+        result["pressure_stale_samples"]=static_cast<std::int64_t>(receipt.pressure_stale_samples);
+        result["pressure_supported_load_q8"]=static_cast<std::int64_t>(receipt.pressure_supported_load_q8);
+        result["pressure_distributed_load_q8"]=static_cast<std::int64_t>(receipt.pressure_distributed_load_q8);
+    }
     result["contacts"]=observations;
     return result;
 } catch (const std::exception& error) {
