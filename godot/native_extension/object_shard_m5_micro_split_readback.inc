@@ -99,7 +99,7 @@ const char* micro_split_other_cohort(const os::Coordinator& c,const ObjectShardM
         if(!micro_body(resource.resource,micro.capture,state.space,true,installed,physical))
             return "micro_split_compact_actual_readback";
         const auto& a=installed.observation;const auto& b=micro.observation;
-        if(!near(a.x,b.x)||!near(a.y,b.y)||!near(a.rotation,b.rotation)||!near(a.vx,b.vx)||
+        if(!near(a.x,b.x)||!near(a.y,b.y)||!near(std::remainder(a.rotation-b.rotation,6.283185307179586),0.)||!near(a.vx,b.vx)||
             !near(a.vy,b.vy)||!near(a.angular_velocity,b.angular_velocity)||a.sleeping!=b.sleeping)
             return "micro_split_compact_completed_frontier_changed";
         physical["slot"]=int(slot);compact_physical.push_back(physical);

@@ -155,6 +155,7 @@ def reduce_compact(terminal,f,digest):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--native-manifest",type=Path,required=True);p.add_argument("--godot-archive",type=Path,required=True)
+    p.add_argument("--platform",choices=("linux","windows"),default="linux")
     p.add_argument("--output",type=Path,required=True);p.add_argument("--shard-count",type=int,default=16);p.add_argument("--shard-index",type=int,default=0)
     p.add_argument("--case-id",action="append",default=[]);p.add_argument("--resume",action="store_true")
     a=p.parse_args();out=a.output.resolve()
@@ -164,19 +165,19 @@ def main():
     identity=campaign.source()
     require(campaign.ROOT==ROOT,"Wrong actual source")
     manifest=a.native_manifest.resolve()
-    native=campaign.native_runtime.verify(ROOT,manifest,"linux")
+    native=campaign.native_runtime.verify(ROOT,manifest,a.platform)
     campaign.verify_include_manifest(identity,native["manifest"])
     require(load(manifest.parent/"m5-source-inputs.json")==identity,"Complete source supplement differs")
     build=load(manifest.parent/"build-custody.json")
     require(build.get("ok") is True and build["source"]==identity["commit"] and build["tree"]==identity["tree"] and build["native_manifest_sha256"]==sha(manifest) and build["m5_source_inputs_sha256"]==sha(manifest.parent/"m5-source-inputs.json") and build["native_runtime_sha256"]==native["runtime_sha256"],"Native build custody")
     godot,engine=campaign.qualify.prepare_engine(a.godot_archive.resolve());godot=Path(godot).resolve()
-    rapier_manifest=ROOT/"godot/addons/godot-rapier2d/runtime-provenance.linux.json"
+    rapier_manifest=ROOT/("godot/addons/godot-rapier2d/runtime-provenance."+a.platform+".json")
     rapier=load(rapier_manifest);library=ROOT/rapier["artifact"]
     require(sha(library)==rapier["sha256"] and library.stat().st_size==rapier["size"] and sha(godot)==rapier["godot_sha256"] and subprocess.check_output([str(godot),"--version"],text=True).strip()==rapier["godot_version"],"Pinned engine/backend identity")
     require("oid sha256:"+rapier["sha256"] in campaign.git("show","HEAD:"+rapier["artifact"]),"Pinned Rapier pointer")
     target=ROOT/"godot"/native["runtime_path"];shutil.copy2(native["library"],target)
     require(sha(target)==native["runtime_sha256"],"Native overlay mismatch")
-    runtime={"source":identity["commit"],"tree":identity["tree"],"native_sha256":native["runtime_sha256"],"native_manifest_sha256":sha(manifest),"engine":engine,"rapier_sha256":rapier["sha256"],"selected_rapier":campaign.qualify.selected_rapier(),"script_sha256":sha(ROOT/SCRIPT),"runner_sha256":sha(Path(__file__)),"historical_reducer_sha256":sha(ROOT/"tools/preflight/objectshard_original_population.py")}
+    runtime={"platform":a.platform,"source":identity["commit"],"tree":identity["tree"],"native_sha256":native["runtime_sha256"],"native_manifest_sha256":sha(manifest),"engine":engine,"rapier_sha256":rapier["sha256"],"selected_rapier":campaign.qualify.selected_rapier(),"script_sha256":sha(ROOT/SCRIPT),"runner_sha256":sha(Path(__file__)),"historical_reducer_sha256":sha(ROOT/"tools/preflight/objectshard_original_population.py")}
     write(out/"runtime.json",runtime);write(out/"source.json",identity)
     controls=scientific_mass_property_negative_controls()
     write(out/"scientific-mass-property-controls.json",controls)

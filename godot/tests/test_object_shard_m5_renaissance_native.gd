@@ -26,6 +26,9 @@ func lifecycle_step(value: Dictionary, expected: Array[int], segments: int = 4) 
 	if not expected.is_empty():
 		check(complete_material_counts(value.owner) == expected,"Renaissance exact complete per-material inventory")
 	var status: Dictionary = value.owner.m5_status()
+	if int(status.get("motion_active",0)) > 0:
+		check(status.get("debris",{}).get("gravity_law","") == "original_60_ballistic",
+			"gameplay release and wake use the selected per-particle ballistic law")
 	motion_balance(status,"Renaissance native interval")
 	var observations: Array[Dictionary] = []
 	for claim: Dictionary in status.get("motion",[]):

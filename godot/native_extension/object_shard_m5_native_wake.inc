@@ -113,7 +113,10 @@ if(operation=="inspect_native_wake"||operation=="wake_native") {
     }
     if(!state.debris)state.debris=std::make_unique<m5_debris::world_v2::Lane>(
         *world_,proof.session,extent_.x,extent_.y,ObjectShardM5State::debris_capacity,
-        m5_debris::world_v2::Contact::finite);
+        m5_debris::world_v2::Contact::finite,
+        m5_debris::world_v2::PeerSupport::provisional,
+        m5_debris::world_v2::RestSupport::completed_hard_below,
+        m5_debris::world_v2::GravityLaw::original_60_ballistic);
     const auto before=state.debris->active();
     const auto admitted=state.debris->adopt_material_batch(world_identity,tick,
         std::span(requests.data(),static_cast<std::size_t>(input.size())));

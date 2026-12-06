@@ -68,7 +68,7 @@ if(operation=="cut_geometry") {
         if(!micro_body(resource.resource,micro.capture,admitted_space,true,installed,physical))
             return refuse("m5_cut_geometry_compact_actual_readback");
         const auto& actual=installed.observation;const auto& prior=micro.observation;
-        if(!near(actual.x,prior.x)||!near(actual.y,prior.y)||!near(actual.rotation,prior.rotation)||
+        if(!near(actual.x,prior.x)||!near(actual.y,prior.y)||!near(std::remainder(actual.rotation-prior.rotation,6.283185307179586),0.)||
            !near(actual.vx,prior.vx)||!near(actual.vy,prior.vy)||
            !near(actual.angular_velocity,prior.angular_velocity)||actual.sleeping!=prior.sleeping)
             return refuse("m5_cut_geometry_compact_frontier_changed");
@@ -162,7 +162,7 @@ if(operation=="cut") {
         if(!micro_body(resource.resource,micro.capture,admitted_space,true,installed,physical))
             return refuse("m5_cut_compact_actual_readback");
         const auto& actual=installed.observation;const auto& prior=micro.observation;
-        if(!near(actual.x,prior.x)||!near(actual.y,prior.y)||!near(actual.rotation,prior.rotation)||
+        if(!near(actual.x,prior.x)||!near(actual.y,prior.y)||!near(std::remainder(actual.rotation-prior.rotation,6.283185307179586),0.)||
            !near(actual.vx,prior.vx)||!near(actual.vy,prior.vy)||
            !near(actual.angular_velocity,prior.angular_velocity)||actual.sleeping!=prior.sleeping)
             return refuse("m5_cut_compact_completed_frontier_changed");

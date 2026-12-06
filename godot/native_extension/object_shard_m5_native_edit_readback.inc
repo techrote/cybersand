@@ -99,7 +99,7 @@ const char* native_edit_cohort(const os::Coordinator& c,const ObjectShardM5State
         if(!micro_body(resource.resource,micro.capture,state.space,true,installed,physical))
             return "native_edit_compact_actual_readback";
         const auto& actual=installed.observation;const auto& prior=micro.observation;
-        if(!near(actual.x,prior.x)||!near(actual.y,prior.y)||!near(actual.rotation,prior.rotation)||
+        if(!near(actual.x,prior.x)||!near(actual.y,prior.y)||!near(std::remainder(actual.rotation-prior.rotation,6.283185307179586),0.)||
             !near(actual.vx,prior.vx)||!near(actual.vy,prior.vy)||
             !near(actual.angular_velocity,prior.angular_velocity)||actual.sleeping!=prior.sleeping)
             return "native_edit_compact_completed_frontier_changed";

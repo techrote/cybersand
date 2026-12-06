@@ -70,6 +70,49 @@ void portable_magnitude_preserves_admitted_envelope_boundaries() {
     CHECK(extent.outcome == Outcome::Unsupported && std::isfinite(extent.translation));
 }
 
+void observed_principal_angle_crossings_preserve_the_existing_motion_envelope() {
+    // Actual selected-engine endpoints from canonical run 47614736597, cases
+    // 0010, 0085 and 0157. The bridge must retain continuous angle custody;
+    // these modest negative rotations cross atan2's -pi/+pi branch cut.
+    struct Case { Pose before, principal; Vec com; double width, height; };
+    const std::array<Case,3> cases{{
+        {{55.206809997558594,97.04170989990234,-3.0567054748535156},
+         {55.29816436767578,96.92686462402344,3.1089534759521484},{1.5,1.5},3,3},
+        {{51.7635612487793,95.38164520263672,-3.1342203617095947},
+         {51.764739990234375,95.37776184082031,3.141226291656494},{1.75,2.25},4,5},
+        {{61.74802017211914,96.97482299804688,-3.1360599994659424},
+         {61.75568771362305,96.95470428466797,3.130683660507202},{3,2.5},6,5},
+    }};
+    constexpr double turn=6.28318530717958647692;
+    for(const auto& value:cases) {
+        const auto dx=std::max(value.com.x,value.width-value.com.x);
+        const auto dy=std::max(value.com.y,value.height-value.com.y);
+        const MotionDomain domain{value.com,std::hypot(dx,dy),std::hypot(value.width,value.height),true};
+        const auto envelope=motion_envelope(domain);
+        CHECK(plan_sweep(value.before,value.principal,domain,envelope).outcome==Outcome::Unsupported);
+        auto continuous=value.principal;continuous.angle-=turn;
+        const auto sweep=plan_sweep(value.before,continuous,domain,envelope);
+        CHECK(sweep.outcome==Outcome::Accepted);
+        CHECK(sweep.rotation<0.12 && sweep.translation<0.15 && sweep.corner_motion<0.5);
+        CHECK(sweep.samples<=2);
+        // This is a coordinate-branch correction, not a changed physical pose.
+        const auto principal_frame=frame(value.principal),continuous_frame=frame(continuous);
+        for(const Vec corner:{Vec{0,0},Vec{value.width,0},Vec{0,value.height},Vec{value.width,value.height}}) {
+            const auto a=to_world(principal_frame,corner),b=to_world(continuous_frame,corner);
+            CHECK(std::hypot(a.x-b.x,a.y-b.y)<3e-14);
+        }
+        // Native callers still cannot erase a requested full revolution or a
+        // physical translation beyond the unchanged limits by modulo folding.
+        auto extra_turn=continuous;extra_turn.angle-=turn;
+        CHECK(plan_sweep(value.before,extra_turn,domain,envelope).outcome==Outcome::Unsupported);
+        auto remote=continuous;remote.x+=8;
+        CHECK(plan_sweep(value.before,remote,domain,envelope).outcome==Outcome::Unsupported);
+        auto opposite_before=value.before;opposite_before.angle=-opposite_before.angle;
+        auto opposite_after=continuous;opposite_after.angle=-opposite_after.angle;
+        CHECK(plan_sweep(opposite_before,opposite_after,domain,envelope).outcome==Outcome::Accepted);
+    }
+}
+
 void small_fragment_motion_preserves_geometric_and_work_limits() {
     const Pose before{20,30,0};
     const auto small=motion_envelope(3,3);
@@ -436,6 +479,7 @@ void curved_trajectory_has_no_hidden_wall_crossing() {
 int main() {
     portable_magnitude_matches_independent_reference();
     portable_magnitude_preserves_admitted_envelope_boundaries();
+    observed_principal_angle_crossings_preserve_the_existing_motion_envelope();
     small_fragment_motion_preserves_geometric_and_work_limits();
     com_sweep_is_invariant_under_empty_storage_padding();
     sat_matches_polygon_oracle();
