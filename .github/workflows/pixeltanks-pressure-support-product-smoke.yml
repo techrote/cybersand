@@ -70,6 +70,15 @@ jobs:
           echo "$GODOT_SHA256  $RUNNER_TEMP/godot.zip" | sha256sum --check --strict
           unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
           chmod +x "$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64"
+      - name: Trace stationary-peer fleet bearing contention
+        shell: bash
+        run: |
+          set -euo pipefail
+          export MECHANOGENESIS_SOURCE_SHA="diagnostic-current-gd-$GITHUB_SHA-v3-native-$QUALIFIED_V3_SHA"
+          export GODOT_SILENCE_ROOT_WARNING=1
+          timeout 600 "$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64" --headless --path godot --script res://tests/pixeltanks/test_pressure_support_fleet_probe.gd > evidence/fleet-probe.log 2>&1
+          grep '^FLEET_BEARING_PROBE ' evidence/fleet-probe.log
+          if grep -E 'SCRIPT ERROR:|^ERROR:' evidence/fleet-probe.log; then exit 1; fi
       - name: Execute current product proof against exact-qualified V3 runtime
         shell: bash
         run: |
