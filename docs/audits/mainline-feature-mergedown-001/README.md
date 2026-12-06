@@ -105,6 +105,23 @@ failed incomplete campaign, not a partial PASS. See [the adverse receipt](parent
 and [original failed process log](parent-disk-failure.txt). Only a complete renewed
 population may satisfy this gate.
 
+The complete parent renewal on published `f300866c83f5cb6dbc3ab7fd9c8d8be0aae83967`,
+tree `16d26986bec3de2a144774b9c66f74ecdc6ed9fe`, passed all ten graphical processes:
+4,142 assertions and ten natural exits in 682.669 seconds of process execution.
+The [parent receipt](parent-graphical-f300/summary.json) links the exact scope;
+its directory retains original process logs, receipts, source/runtime ledgers
+and representative captures. The parent inspected visible Taper application,
+Water control/readback access and the committed native district.
+
+This full population exposed two coverage/feedback gaps during independent
+review: its no-flag script launch does not assert the primary `--workbench`
+PressureFlow startup bundle, and its four-plane reopen does not first apply and
+verify a changed persisted liquid-policy envelope. Session Water construction
+tuning is outside the existing authored codec, but Save success did not make
+that omission explicit. Narrow native-default assertions, policy-persistence
+checks and Save/Load scope notices are being added; their affected execution
+remains required. This result does not close those gaps or final admission.
+
 | Development observation | Actual result | Limit |
 | --- | --- | --- |
 | Authoring A/D/F, three arms, author + fresh reopen | 3,015 checks, six natural exits | Provisional Linux/llvmpipe; fixture selections explicitly identified |
