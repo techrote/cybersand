@@ -1,5 +1,5 @@
 name: PixelTanks distributed pressure and gravity-bounded berm differential
-# V3 qualification trigger: allow conservative below-datum redistribution across the currently loaded station.
+# Product-proof rerun: exact V3 mechanics; qualify parked sustained load plus same/opposite-direction following traffic on its actual native lane.
 on:
   push:
     branches: [renaissance/pixeltanks-mechanical-002]
