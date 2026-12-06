@@ -2436,6 +2436,63 @@ std::size_t World::transient_occupancy_capacity() const noexcept {
     return transient_obstacles_->occupied_indices.capacity();
 }
 
+World::TransientObstacleCheckpoint World::capture_transient_obstacles_checkpoint() const {
+    require_healthy();
+    if (tick_in_progress_ || tick_index_!=completed_tick_index_)
+        throw std::invalid_argument("Mask checkpoint requires a completed native tick");
+    const auto& masks=*transient_obstacles_;
+    TransientObstacleCheckpoint result{masks.region,masks.granular_wrenches,{}};
+    result.occupied.reserve(masks.occupied_indices.size());
+    for (const auto index : masks.occupied_indices) {
+        if (index>=masks.body_ids.size() || masks.body_ids[index]==0)
+            throw std::logic_error("Mask checkpoint has inconsistent occupied custody");
+        result.occupied.emplace_back(index,masks.body_ids[index]);
+    }
+    std::sort(result.occupied.begin(),result.occupied.end());
+    if (std::adjacent_find(result.occupied.begin(),result.occupied.end())!=result.occupied.end())
+        throw std::logic_error("Mask checkpoint has duplicated occupied custody");
+    return result;
+}
+
+void World::restore_transient_obstacles_checkpoint(const TransientObstacleCheckpoint& saved) {
+    require_healthy();
+    auto& masks=*transient_obstacles_;
+    if (tick_in_progress_ || tick_index_!=completed_tick_index_ || !pressure_flow_enabled() || wave_ ||
+        config_.pressure_gas_compartment_capacity!=1024 || !masks.body_ids.empty() ||
+        !masks.occupied_indices.empty() || masks.region.width!=0 || masks.region.height!=0)
+        throw std::invalid_argument("Mask restore requires a private restored C1024 PressureFlow World");
+    const auto& r=saved.region;
+    if (r.width<=0 || r.height<=0 || r.width>8192 || r.height>8192 || r.height>8388608/r.width ||
+        r.x>std::numeric_limits<std::int64_t>::max()-(r.width-1) ||
+        r.y>std::numeric_limits<std::int64_t>::max()-(r.height-1))
+        throw std::invalid_argument("Mask checkpoint extent exceeds bounded custody");
+    const auto area=static_cast<std::size_t>(r.width*r.height);
+    if (saved.occupied.size()>area) throw std::invalid_argument("Mask checkpoint occupancy exceeds area");
+    std::uint64_t previous=0;
+    for (std::size_t i=0;i<saved.occupied.size();++i) {
+        const auto [index,id]=saved.occupied[i];
+        if (index>=area || id==0 || id>kMaximumTransientBodies || (i!=0 && index<=previous))
+            throw std::invalid_argument("Mask checkpoint identity or canonical ordering is invalid");
+        previous=index;
+    }
+    // Allocate and validate before touching even the private destination.
+    std::vector<std::uint16_t> body_ids(area,0);
+    std::vector<std::size_t> occupied;
+    occupied.reserve(area);
+    for (const auto [index,id] : saved.occupied) {
+        body_ids[static_cast<std::size_t>(index)]=id;
+        occupied.push_back(static_cast<std::size_t>(index));
+    }
+    masks.region=r;
+    masks.body_ids=std::move(body_ids);
+    masks.occupied_indices=std::move(occupied);
+    masks.granular_wrenches=saved.granular_wrenches;
+    for (const auto [index,id] : saved.occupied) {
+        (void)index;
+        masks.body_high_water=std::max(masks.body_high_water,id);
+    }
+}
+
 void World::configure_transient_obstacles(RectI64 region, bool reserve_full_occupancy) {
     require_healthy();
     if (region.width <= 0 || region.height <= 0) {

@@ -1,0 +1,48 @@
+{
+  "schema": "pixelboats-maritime-hydrodynamics-final-appendix-v1",
+  "native_sha256": "3f475ef1d5f5e61a9774adb9247cc066da471919aae0b96e1f4725c0eba7f04d",
+  "parent_receipt_sha256": "bf47205dcbf269499d3ddd40ebe09e24d64d7885d943473d4db963c2ded0f2a5",
+  "records": [
+    {
+      "path": "/tmp/pixelboats-hydro-native/science/maritime-hydrodynamics-final.png",
+      "sha256": "1f0513cde2de90ce05c73be40aa2e63720c00ec6f0aab71c805b4501db117368",
+      "bytes": 445336
+    },
+    {
+      "path": "/tmp/pixelboats-hydro-native/science/maritime-hydrodynamics-final.svg",
+      "sha256": "d16d7e119955f0b336a92fdb6f9192b99b973d6ed9db25c55db0ab0073b42e61",
+      "bytes": 207426
+    },
+    {
+      "path": "/tmp/pixelboats-hydro-native/science/maritime-hull-comparison.csv",
+      "sha256": "2312a346742471bf05509d8f866ac9567bbfd2d27180a9671c4c198ce56c7c9f",
+      "bytes": 1766
+    },
+    {
+      "path": "/tmp/pixelboats-hydro-native/science/subcell-cp08-adverse.log",
+      "sha256": "11b9de34c1edf90aa7db9aebefe13c3dea6548f9bee6173b12f3f8e826dbd459",
+      "bytes": 26991,
+      "markers": [
+        "PIXELBOATS_SUBCELL_DIAGNOSTIC: 649 checks, 0 failures"
+      ]
+    },
+    {
+      "path": "/tmp/pixelboats-hydro-native/science/subcell-overhang-cp08-adverse.log",
+      "sha256": "f2a758fc0a85507d56e5065fcf262a2ffd01db888b328223ba9f238d237cf22c",
+      "bytes": 28717,
+      "markers": [
+        "PIXELBOATS_SUBCELL_DIAGNOSTIC: 677 checks, 2 failures"
+      ]
+    },
+    {
+      "path": "/tmp/pixelboats-b-survey-navigation-final-cp08.log",
+      "sha256": "69778ac527a107c9fba9f7adb920a3e0e91bbbca4ca6cb379bbb041e854562bd",
+      "bytes": 94837,
+      "markers": [
+        "PIXELBOATS_SUBMERGED_NAVIGATION: 6506 checks, 0 failures"
+      ]
+    }
+  ],
+  "subcell_finding": "All162actual-authored-hull full-Water poses pass. A valid synthetic horizontal overhang at exactly cell-centre-aligned step loses20/192 reconstructed area because two row gauges lie in its own closed raster boundary; five off-boundary fractional shifts preserve192/192. Existing selected565/791/667 remain passed. This is a separate adverse control, not a relaxed test or a selected runtime correction.",
+  "survey_finding": "B retained the original6506 population and>.9minimumimmersion guard. Final same-owner-roof/top-row-enclosure native passes all6506, minimmersion.9664640462, travel217.89325cells in20simulated seconds. All earlier.706061/.871430/.879803 failures retained."
+}

@@ -359,6 +359,12 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
         const bool large_pressure_repair = options.get("workbench_pressure_large_repair", false);
         if (large_pressure_repair && !destination_pressure)
             throw std::invalid_argument("Large pressure repair requires PressureFlow Water");
+        if (options.has("workbench_pressure_voyages") &&
+            (!workbench || options["workbench_pressure_voyages"].get_type()!=Variant::BOOL))
+            throw std::invalid_argument("Pressure voyages require Workbench and a boolean admission");
+        const bool pressure_voyages=options.get("workbench_pressure_voyages",false);
+        if (pressure_voyages && (!destination_pressure || gas_capacity!=1024))
+            throw std::invalid_argument("Pressure voyages require the explicit C1024 PressureFlow Water law");
         // Explicit maritime execution admission, not a new global solver default.
         // The derived cache identity records the budget; physical state is unchanged.
         config->pressure_optimization.head_repair_cell_budget = large_pressure_repair
@@ -433,6 +439,8 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
             static_cast<bool>(options.get("workbench_face_release", false));
         config->wave_flow.enabled = options.get("workbench_wave_flow", false);
         config->pressure_bulk_transport = options.get("workbench_pressure_bulk", false);
+        if (pressure_voyages && (config->wave_flow.enabled || !config->ballistic_water.enabled))
+            throw std::invalid_argument("Pressure voyages require their own PF law and ballistic custody format");
         if (config->wave_flow.enabled && config->transport_policy.configured) {
             if (!prepared_liquid_detail::is_workbench_baseline_transport(config->transport_policy))
                 throw std::invalid_argument("Workbench Wave Flow requires the exact Baseline transport profile; custom transport is not supported");
@@ -853,6 +861,7 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
                 throw std::invalid_argument("Workbench sample requires complete typed values");
             pending->workbench = std::make_unique<CyberNativeCellWorld::Workbench>();
             pending->workbench->response = response;
+            pending->workbench->pressure_voyages = pressure_voyages;
             auto& initial = pending->workbench->pending;
             if (!CyberNativeCellWorld::parse_workbench_sample(initial, *pending->workbench,
                     packet.get("states",PackedFloat64Array()), packet.get("geometry",PackedFloat64Array()),
@@ -1005,9 +1014,11 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
             conversion_receipt["normalization_produced"] = produced;
             conversion_receipt["normalization_consumed"] = consumed;
         }
-        // Census the actual staged topology, including inherited halo cells
-        // and gas labels, before any token or authority replacement escapes.
-        if (default_demo || workbench) {
+        // Census a fresh authored topology before replacement. A versioned
+        // checkpoint instead restores its bounded, validated gas table and
+        // exact masks; running the tick-zero census would reject any evolved
+        // PF World (and would reconstruct the wrong gas history).
+        if (default_demo || (workbench && !checkpoint)) {
             if (const auto refused = cybersand::PreparedWorldBuilder::validate_initial_pressure_capacity(
                     *pending->world, prepared.setup().domain(), limits.maximum_side, retain)) {
                 record_refusal(*refused);

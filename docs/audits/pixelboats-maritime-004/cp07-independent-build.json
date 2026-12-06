@@ -1,0 +1,70 @@
+{
+  "artifact_zips": {
+    "15978534772.zip": {
+      "bytes": 2353455,
+      "sha256": "94db2a2bd58ccb9d77dfc356bdafac6833a9fd06464fde214c92493b70f2d9c0"
+    },
+    "15978534780.zip": {
+      "bytes": 2378362,
+      "sha256": "d2aad10b579582bd28d657a5bb735b8362882bd73674db6bb34b4a5cae9b1096"
+    },
+    "15978983520.zip": {
+      "bytes": 2692971,
+      "sha256": "4ffcc87f22392a3a959079233951367581794bb6b7c0124af7e059f5355d7e3a"
+    }
+  },
+  "build_status": "success; engine/portable qualification still running",
+  "job_id": 146015964637,
+  "known_tooling_adverse": "CP07 parser rejects Godot-reencoded child checks55.0; successorc25932f96 admits only finite exact integral numbers at unchanged floor55. Full CP07 outcome retains this defect.",
+  "linux_abi": {
+    "bundle_floor": "2.34",
+    "hypot_glibc_2_35_absent": true,
+    "maximum_imported_glibc": "2.33",
+    "original_gate_log": "Linux runtime floor passed: GLIBC_2.34 bundle (CyberSand GLIBC_2.33, GLIBCXX_3.4.30, CXXABI_1.3.9; Rapier2D GLIBC_2.34)"
+  },
+  "original_logs_sha256": {
+    "build-linux-godot-cpp.log": "f9016bb52d0e6bb2c26d81889140c4fb8f01899b210ee28f5c44a501cdd69a2f",
+    "build-linux-native.log": "fff98692ad896a0c1973c2eeab0a66773994fb21194c43d2d7a36568b4fc9dc4",
+    "build-windows-godot-cpp.log": "448ef3f7b3633becc58dc0c08a6acb56d9d5bf7b705ab4e03201eb309890a0ac",
+    "build-windows-native.log": "59ca08853c06215fa87be631d2791b4f317dba4798f3451172e25fe1f9f0c44f",
+    "early-import.log": "52d980c5c737c00783e6f76a273cb4b92cb1855d81b6bd844639a59361f04edd",
+    "early-parse.log": "317d6b939f4f8946651c6f554cdca24c6de1f51d03f2c3dcdf363b584c06017a",
+    "evaluator-contract.log": "b98f028df559a38347df4083aef4d2dab28e64da657c93315de44af67241d5ad",
+    "godot-cpp-fetch.log": "ffeb049084b225c9efc2479e4d9ecddb9a26afee6042a6bcb9b298143b28a0b2",
+    "godot-download.log": "9f238d49ffef1cc11a92b85372312396fb2e76f7c23fdc7a09bb7041adae018d",
+    "linux-abi-floor.log": "4ffe4701650ea55c729c88d89ed92ef01dfb620c95d2c70bec295b457c2d2d3e",
+    "linux-toolchain.txt": "9287ae420e009122544b9d080d930e28be1c69e4af079524fa616c3340548363",
+    "llvm-download.log": "f52483c02edfca71cb9dbb4ac8e8053ed83e080ac60ddfb1221bcb0b5561f2c1",
+    "provider.json": "4e64d073155dc5a1655bf13eb2060b8f9930ba169e749c6ec486ba2248b1618f",
+    "scons.log": "887ad6f1d267903ac48069856e75c18e98a90eb4887fbef9ed2855beccdb307f",
+    "source-commit.txt": "50e809a20aa2884984c7683bebbb2006b5a72269d10b61ae4c63f2c26c017ae3",
+    "source-tree.txt": "aa91aee0ec2c7dd04117a6e1f49eafcb453d97ad4d6ad53c0a4668214d61d856",
+    "windows-toolchain.txt": "5e3329b7077d5d2e86b9c5fbd00b85dc8c189d927b997c57451eb91614ebb13f"
+  },
+  "run_id": 47628696409,
+  "run_url": "https://github.com/techrote/cybersand/actions/runs/47628696409",
+  "runtimes": [
+    {
+      "artifact_id": 15978534772,
+      "build_inputs": 1882,
+      "bytes": 5943632,
+      "platform": "linux",
+      "sha256": "72b331ab53a8d81985f3c8925a56034e837958e3b6b3b30ed356cd70938ede4c",
+      "source_inputs": 125,
+      "toolchain": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\nGNU ld (GNU Binutils for Ubuntu) 2.42\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or (at your option) a later version.\nThis program has absolutely no warranty.\n"
+    },
+    {
+      "artifact_id": 15978983520,
+      "build_inputs": 1882,
+      "bytes": 7163904,
+      "platform": "windows",
+      "sha256": "17eeccf9006525cbe6fdb5f33360de5a2f251389b25edc3d6b5bdc3597478e7d",
+      "source_inputs": 125,
+      "toolchain": "clang version 23.1.0 (https://github.com/llvm/llvm-project.git ea7d852a70e8bdfaf601d6626a760f9771b2c4b4)\nTarget: x86_64-w64-windows-gnu\nThread model: posix\nInstalledDir: /home/runner/work/_temp/llvm-mingw/bin\nConfiguration file: /home/runner/work/_temp/llvm-mingw/bin/x86_64-w64-windows-gnu.cfg\n"
+    }
+  ],
+  "schema": "pixelboats-cp07-independent-build-audit-v1",
+  "source_and_build_unique_files_verified_against_git": 2007,
+  "source_commit": "9397b156095702dd283d6ab80e0510997ff19fe7",
+  "source_tree": "a429b93a26728a1b3e4f0e9570cbb147b936b27a"
+}

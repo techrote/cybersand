@@ -152,7 +152,7 @@ func install(world: Variant, value: Variant, mode: String = "Inspect", instrumen
 				options.workbench_worker_threads = controlled_setup.workbench_worker_threads
 			if controlled_setup.get("workbench_convert_liquid_inventory",false):
 				options.workbench_convert_liquid_inventory = true
-			for key: String in ["workbench_ballistic","workbench_inertial_signed","workbench_face_release","workbench_fine_cores","workbench_wave_flow","workbench_pressure_large_repair","workbench_pressure_bulk"]:
+			for key: String in ["workbench_ballistic","workbench_inertial_signed","workbench_face_release","workbench_fine_cores","workbench_wave_flow","workbench_pressure_large_repair","workbench_pressure_bulk","workbench_pressure_voyages"]:
 				if controlled_setup.has(key): options[key] = controlled_setup[key]
 			for key: String in ["workbench_face_budget","workbench_face_speed","workbench_face_period","workbench_face_min_height",
 					"workbench_wave_substeps","workbench_wave_active_rows","workbench_wave_gain","workbench_wave_gain_confined",

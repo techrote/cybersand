@@ -54,6 +54,7 @@ func brake() -> bool:
 func carry_to(destination: float) -> bool:
 	var begin := physics_tick()
 	var deadline := Time.get_ticks_msec()+240000
+	var next_receipt := begin
 	while physics_tick()<begin+3600 and Time.get_ticks_msec()<deadline:
 		var cargo: Dictionary = ui.body_state(3)
 		var boat: Dictionary = ui.body_state(1)
@@ -67,6 +68,12 @@ func carry_to(destination: float) -> bool:
 		keep_level()
 		var tow: Dictionary = host.physical_actor_session.pixelboat_tow_state(1)
 		equipment_result.peak_load=maxf(float(equipment_result.peak_load),float(tow.get("load",0.0)))
+		if physics_tick()>=next_receipt:
+			var response: Dictionary = rig._boat_state
+			print("MARITIME_CARRY_SAMPLE ",JSON.stringify(Catalog._json_value({"tick":physics_tick(),"boat":boat.position,"cargo":cargo.position,
+				"velocity":boat.linear_velocity,"throttle":response.get("throttle"),"wetness":response.get("wetness"),"force":response.get("force"),
+				"rearm":host._actor_input_rearm,"pilot":ui.pilot_id(),"held":keys,"load":tow.get("load")})))
+			next_receipt=physics_tick()+300
 		if tow.get("state")!="attached" or host.simulation_worker.has_failed(): break
 		await process_frame
 	release_keys()
@@ -102,7 +109,9 @@ func salvage_delivery() -> bool:
 	if not await advance("cargo settles under actual Water and gravity",180): return false
 	var submerged: Vector2=ui.body_state(3).position
 	check(submerged.y>sea+30.0 and original_mass>2.0,"heavy original cargo is genuinely submerged")
-	if not await navigate_to(float(submerged.x)-10.0,1800) or not await brake(): return false
+	# Approach with the bow nearest the load. A barrel hoisted tightly against
+	# the stern can physically cover the propeller's real Water samples.
+	if not await navigate_to(float(submerged.x)-35.0,1800) or not await brake(): return false
 	var lab: RefCounted=ui.pixelboats.laboratory
 	lab.open()
 	lab._sync_tow_targets()
@@ -112,9 +121,23 @@ func salvage_delivery() -> bool:
 			lab.tow_target.select(index)
 			selected=true
 	check(selected,"Lab lists original independent cargo body")
-	lab._tow_action(true)
+	# The deck fitting heaves with real Water. Retry the ordinary cast across
+	# a bounded part of that cycle; every attempt retains the96-cell range.
+	var cast_start := physics_tick()
+	var cast_deadline := Time.get_ticks_msec()+60000
+	var cast_tick := -1
+	var cast_attempts := 0
+	while physics_tick()<cast_start+180 and Time.get_ticks_msec()<cast_deadline:
+		if physics_tick()!=cast_tick:
+			cast_tick=physics_tick()
+			cast_attempts+=1
+			lab._tow_action(true)
+		if session.pixelboat_tow_state(1).get("state")=="attached": break
+		await process_frame
+	equipment_result.cast_attempts=cast_attempts
 	print("MARITIME_SALVAGE_CAST ",JSON.stringify(Catalog._json_value({"boat":ui.body_state(1),"cargo":ui.body_state(3),"message":lab._message})))
 	if not check(session.pixelboat_tow_state(1).get("state")=="attached" and int(session.pixelboat_tow_state(1).get("target_instance",-1))==3,"Lab establishes real reachable salvage cable"): return false
+	check(Vector2(session.pixelboat_tow_state(1).source_point).x>float(ui.body_state(1).position.x),"approach selects the actual bow fitting clear of the propeller")
 	lab.close()
 	if not await advance("neutral rearm after equipment selection",3): return false
 	key(KEY_Z,true)

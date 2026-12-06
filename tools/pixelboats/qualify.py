@@ -22,12 +22,12 @@ import execution_policy
 import run_godot_regressions as runner
 import run_workbench_actor_qualification as custody
 
-FOCUSED = ("test_pixelboats_worker", "test_pixelboats_water_driver",
+FOCUSED = ("test_pixelboats_worker", "test_pixelboats_water_driver", "test_pixelboats_lab_campaign", "test_pixelboats_harbour_rescue",
            "test_pixelboats_hydromechanics", "test_pixelboats_maritime_hydrodynamics", "test_pixelboats_maritime_science", "test_pixelboats_pose_publication", "test_pixelboats_towing", "test_pixelboats_workbench",
-           "test_pixelboats_canvas_contract", "test_pixelboats_checkpoint",
-           "test_pixelboats_renaissance_contracts", "test_pixelboats_flooding", "test_pixelboats_marine_flooding", "test_pixelboats_pressure_bulk_flooding", "test_pixelboats_pressure_bulk_mechanics", "test_pixelboats_pressure_workbench", "test_pixelboats_marine_operations", "test_pixelboats_voyage_migration", "test_pixelboats_marine_voyage", "test_pixelboats_maritime_workbench",
+           "test_pixelboats_canvas_contract", "test_pixelboats_checkpoint", "test_pixelboats_pressure_checkpoint", "test_pixelboats_pressure_voyage",
+           "test_pixelboats_renaissance_contracts", "test_pixelboats_flooding", "test_pixelboats_marine_flooding", "test_pixelboats_pressure_bulk_flooding", "test_pixelboats_pressure_bulk_mechanics", "test_pixelboats_pressure_workbench", "test_pixelboats_marine_operations", "test_pixelboats_trench_navigation", "test_pixelboats_submerged_navigation", "test_pixelboats_trench_workbench", "test_pixelboats_voyage_migration", "test_pixelboats_marine_voyage", "test_pixelboats_maritime_workbench", "test_pixelboats_maritime_equipment",
            "test_pixelboats_renaissance_mechanics", "test_pixelboats_legacy_import", "test_pixelboats_cruise", "test_pixelboats_rectangle_sweep",
-           "test_pixelboats_hydro_geometry", "test_pixelboats_actor_canvas",
+           "test_pixelboats_hydro_geometry", "test_pixelboats_hydro_cavities", "test_pixelboats_actor_canvas",
            "test_pixelboats_large_world_native", "test_pixelboats_flooding_workbench",
            "test_pixelboats_voyage", "test_pixelboats_voyage_principal", "test_pixelboats_render_pending",
            "test_pixelboats_large_world_display", "test_pixelboats_large_world_display_compact", "test_pixelboats_large_world")
@@ -49,6 +49,9 @@ VOYAGE_CASES = ("test_pixelboats_voyage", "test_pixelboats_voyage_principal")
 DISPLAY_CASES = ("test_pixelboats_large_world_display", "test_pixelboats_large_world_display_compact")
 MARITIME_HULLS = tuple("pixelboat_" + name for name in
     ("motor", "skiff", "barge", "hydrocraft", "flood_test", "rescue", "tug", "survey", "platform"))
+LAB_SCHEDULES = tuple(zip(("static_equilibrium","pump_oscillation","unweight_reentry","anchored_thrust",
+    "constraint_overload","ballast_redistribution","payload_release","drogue_stability","progressive_flooding",
+    "flooding_recovery","compound_excitation"),(900,1200,720,720,480,1020,600,900,1800,1560,1080)))
 
 def sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -64,6 +67,272 @@ def driver_identity() -> dict[str, str]:
 
 
 def completion(name: str, output: str) -> dict:
+    if name == "test_pixelboats_trench_workbench":
+        prefix="PIXELBOATS_TRENCH_WORKBENCH_RESULT "
+        rows=[json.loads(line[len(prefix):]) for line in output.splitlines() if line.startswith(prefix)]
+        if len(rows)!=1:
+            raise ValueError("Missing unique actual authored Trench voyage")
+        row=rows[0];voyage=row.get("voyage",{})
+        # 34 guaranteed structural checks include four phase ledgers and six untouched loading checks; snapshot counts vary.
+        if row.get("suite")!="pixelboats_trench_workbench" or row.get("passed") is not True or row.get("failures")!=[] \
+                or type(row.get("checks")) is not int or row["checks"]<34 or row.get("headless") is not True \
+                or voyage.get("scene")!="coastal_trench" or voyage.get("extent")!=[1024,512] or voyage.get("sea")!=297 \
+                or voyage.get("body_count")!=7 or voyage.get("original_roster") is not True or voyage.get("completed") is not True \
+                or voyage.get("water_quantity")!=41633340 or voyage.get("final_water_quantity")!=41633340 \
+                or voyage.get("exact_water") is not True or voyage.get("ordinary_f9_controls") is not True:
+            raise ValueError("Complete original authored Trench, seven bodies and exact Water custody are required")
+        ids=voyage.get("original_body_ids",[])
+        if not isinstance(ids,list) or len(ids)!=7 or any(type(v) is not int or v<=0 for v in ids) \
+                or len(set(ids))!=7 or voyage.get("final_body_ids")!=ids:
+            raise ValueError("Authored Trench must retain all seven original physical body identities")
+        def finite(number):return type(number) in (int,float) and math.isfinite(number)
+        def point(vector):return isinstance(vector,list) and len(vector)==2 and all(finite(n) for n in vector)
+        loading=voyage.get("loading_receipts",[])
+        initial=voyage.get("initial_parameters",{})
+        if len(loading)!=2 or any(not finite(initial.get(key)) for key in ("ballast","trim","shaft_power")):
+            raise ValueError("Both ordinary F9 depth edits require exact original physical loading receipts")
+        for edit,target in zip(loading,(345,317)):
+            if edit.get("target")!=target or edit.get("unchanged") is not True \
+                    or any(not finite(edit.get(side,{}).get(key)) or edit[side][key]!=initial[key]
+                           for side in ("before","after") for key in ("ballast","trim","shaft_power")):
+                raise ValueError("An unrelated F9 depth edit rounded or changed live ballast, trim or shaft power")
+        phases=voyage.get("phases",[])
+        expected=(("descent and depth hold",1800),("continuous submerged propulsion",1200),
+                  ("controlled ascent",1800),("emergency surface recovery",900))
+        if len(phases)!=4:
+            raise ValueError("All complete authored descent, propulsion, ascent and emergency phases are required")
+        for phase,(label,duration) in zip(phases,expected):
+            if phase.get("label")!=label or phase.get("requested_ticks")!=duration or phase.get("exact_water") is not True \
+                    or phase.get("final_water_quantity")!=41633340 \
+                    or type(phase.get("observed_native_completions")) is not int or phase["observed_native_completions"]<1 \
+                    or any(type(phase.get(key)) is not int or phase[key]<minimum for key,minimum in
+                        (("physical_ticks",duration),("native_ticks",duration-1))):
+                raise ValueError("An authored Trench phase was shortened or lost conservative native progression")
+            if any(not finite(phase.get(key)) for key in ("minimum_y","maximum_y","mean_y","minimum_immersion","maximum_pitch")) \
+                    or not phase["minimum_y"]<=phase["mean_y"]<=phase["maximum_y"] \
+                    or phase.get("body",{}).get("instance_id")!=1 or phase.get("body",{}).get("model")!="pixelboat_tug" \
+                    or not point(phase.get("body",{}).get("position")) \
+                    or phase.get("machinery",{}).get("gravity_multiplier")!=1.0 \
+                    or not finite(phase.get("machinery",{}).get("water_mass")) or phase["machinery"]["water_mass"]<0:
+                raise ValueError("Each Trench phase must observe the same actual Tug and real Water ballast")
+        deep,forward,ascent,surface=phases;travel=voyage.get("travel",{})
+        begin=travel.get("start");end=travel.get("finish");distance=travel.get("horizontal_cells")
+        if not point(begin) or not point(end) or not finite(distance) or distance<=120 \
+                or not math.isclose(distance,end[0]-begin[0],abs_tol=.001) \
+                or abs(deep["mean_y"]-345)>=8 or forward["minimum_y"]<=322 or forward["maximum_y"]>=369 \
+                or forward["minimum_immersion"]<=.9 or abs(ascent["mean_y"]-317)>=8 \
+                or surface["mean_y"]>=315 or surface["machinery"]["water_mass"]>=.01:
+            raise ValueError("Authored Trench did not complete physical submerged travel, controlled ascent and empty-tank recovery")
+        return row
+    if name in ("test_pixelboats_trench_navigation","test_pixelboats_submerged_navigation"):
+        model="pixelboat_tug" if name=="test_pixelboats_trench_navigation" else "pixelboat_survey"
+        found=re.findall(r"^PIXELBOATS_SUBMERGED_NAVIGATION: (\d+) checks, 0 failures$",output,re.M)
+        prefix="PIXELBOATS_SUBMERGED_NAVIGATION_METRICS "
+        rows=[json.loads(line[len(prefix):]) for line in output.splitlines() if line.startswith(prefix)]
+        if len(found)!=1 or int(found[0])<6506 or len(rows)!=1 or set(rows[0])!={model}:
+            raise ValueError("The complete unchanged 6506-check selected vessel subsystem population is required")
+        value=rows[0][model]
+        def finite(number):
+            return type(number) in (int,float) and math.isfinite(number)
+        def point(vector):
+            return isinstance(vector,list) and len(vector)==2 and all(finite(n) for n in vector)
+        for key in ("ballast","trim","minimum_y","maximum_y","maximum_pitch","minimum_immersion","maximum_speed"):
+            if not finite(value.get(key)):
+                raise ValueError("Tug submerged navigation has a missing or nonfinite physical observation")
+        begin=value.get("start");end=value.get("finish")
+        if not point(begin) or not point(end) or end[0]-begin[0]<=120 or end[0]>=980 \
+                or value["minimum_y"]<=128 or value["maximum_y"]>=180 or value["maximum_y"]<value["minimum_y"] \
+                or value["minimum_immersion"]<=.9 or not 0<=value["maximum_pitch"]<.65 \
+                or type(value.get("largest_pump_budget")) is not int or value["largest_pump_budget"]<0:
+            raise ValueError("Actual Tug did not travel over 120 cells while submerged under bounded physical trim")
+        phases={name:value.get(name,{}) for name in ("deep","ascent","recovered")}
+        for phase in phases.values():
+            if any(not finite(phase.get(key)) for key in ("mean","minimum","maximum","max_speed")) \
+                    or not phase["minimum"]<=phase["mean"]<=phase["maximum"] \
+                    or phase.get("state",{}).get("gravity_multiplier")!=1.0 \
+                    or not finite(phase.get("state",{}).get("water_mass")) or phase["state"]["water_mass"]<0:
+                raise ValueError("Tug depth windows require actual finite Water ballast and ordinary gravity")
+        deep=phases["deep"];ascent=phases["ascent"];surface=phases["recovered"]
+        attitude=deep.get("state",{}).get("attitude")
+        if abs(deep["mean"]-155)>=8 or not finite(attitude) or abs((attitude+math.pi)%(2*math.pi)-math.pi)>=.5 \
+                or ascent["mean"]>=deep["mean"]-20 or abs(ascent["mean"]-120)>=8 \
+                or surface["mean"]>=115 or surface["state"]["water_mass"]>=.01:
+            raise ValueError("Same Tug must descend, navigate, ascend and surface through real tank discharge")
+        samples=value.get("samples",[])
+        if len(samples)!=10 or [sample.get("tick") for sample in samples]!=list(range(0,1200,120)) \
+                or any(not point(sample.get("position")) or not point(sample.get("velocity"))
+                    or not finite(sample.get("attitude")) or not finite(sample.get("water_mass")) for sample in samples):
+            raise ValueError("Complete 1200-step submerged propulsion observations are required")
+        return {"checks":int(found[0]),"failures":0,"scope":model+" loading in a finite subsystem basin; not full Trench traversal","metrics":rows[0]}
+    if name == "test_pixelboats_hydro_cavities":
+        found=re.findall(r"^PIXELBOATS_HYDRO_CAVITIES: (\d+) checks, 0 failures$",output,re.M)
+        if len(found)!=1 or int(found[0])<565:
+            raise ValueError("Missing complete legacy geometry, monotone cavity and actual Water controls")
+        return {"checks":int(found[0]),"failures":0}
+    if name == "test_pixelboats_harbour_rescue":
+        prefix="PIXELBOATS_HARBOUR_RESCUE_RESULT "
+        rows=[json.loads(line[len(prefix):]) for line in output.splitlines() if line.startswith(prefix)]
+        if len(rows)!=1:
+            raise ValueError("Missing unique continuous rough-water harbour rescue")
+        row=rows[0]
+        operation=row.get("operation",{})
+        # 27 guaranteed non-loop assertions; observation counts may coalesce.
+        # Complete phase durations and custody are mandatory below, independently
+        # of the variable number of per-snapshot checks printed by Godot.
+        if row.get("suite")!="pixelboats_harbour_rescue" or row.get("passed") is not True or row.get("failures")!=[] \
+                or type(row.get("checks")) is not int or row["checks"]<27 or row.get("headless") is not True \
+                or row.get("rendered_fps") is not None or operation.get("body_count")!=11 \
+                or any(operation.get(key) is not True for key in ("completed","driver_active","original_roster","exact_water","unpowered_casualty","damaged_casualty")):
+            raise ValueError("Full rough-water rescue, original eleven bodies and real damaged unpowered casualty are required")
+        ids=operation.get("original_body_ids",[])
+        if not isinstance(ids,list) or len(ids)!=11 or any(type(value) is not int or value<=0 for value in ids) \
+                or len(set(ids))!=11 or operation.get("final_body_ids")!=ids \
+                or operation.get("original_casualty_body") not in ids \
+                or operation.get("final_casualty_body")!=operation["original_casualty_body"] \
+                or operation.get("casualty_instance")!=2 or operation.get("casualty_model")!="pixelboat_survey":
+            raise ValueError("All eleven original body identities and the actual damaged casualty must be unchanged")
+        def finite(value):
+            return type(value) in (int,float) and math.isfinite(value)
+        def point(value):
+            return isinstance(value,list) and len(value)==2 and all(finite(x) for x in value)
+        for key in ("water_before","pump_start_water","final_water_mass","peak_load","source_y_min","source_y_max",
+                    "casualty_y_min","casualty_y_max","sea","coupled_steps_per_second"):
+            if not finite(operation.get(key)):
+                raise ValueError("Rescue physical observations are missing or nonfinite")
+        for key,minimum in (("native_ticks",1277),("physical_ticks",1278),("tow_ticks",1),("sampled_native_completions",1),("changed_faces",1),("water_quantity",1)):
+            if type(operation.get(key)) is not int or operation[key]<minimum:
+                raise ValueError("Rescue must retain actual coupled progression, driven Water and positive conserved inventory")
+        if operation.get("final_water_quantity")!=operation["water_quantity"]:
+            raise ValueError("Rescue final Water custody differs from its initial actual inventory")
+        phases=operation.get("measured_phases",[])
+        if len(phases)!=4:
+            raise ValueError("All winch, payout, full recovery and neutral-rearm durations are required")
+        for phase,duration in zip(phases,(45,30,1200,3)):
+            if phase.get("requested")!=duration or any(type(phase.get(key)) is not int or phase[key]<minimum
+                for key,minimum in (("physical_ticks",duration),("native_ticks",max(1,duration-1)))):
+                raise ValueError("A rescue physical phase was shortened or did not progress native Water")
+        before=operation.get("casualty_before"); arrival=operation.get("harbour_arrival"); final=operation.get("final_position")
+        if not all(point(value) for value in (before,arrival,final)) \
+                or arrival[0]>=190 or before[0]-arrival[0]<=120 or not 96<final[0]<235 or final[1]>=operation["sea"]+24 \
+                or operation["water_before"]<=.1 or operation["pump_start_water"]<=0 \
+                or not 0<=operation["final_water_mass"]<min(.01,operation["pump_start_water"]) \
+                or operation["peak_load"]<=1 or operation["source_y_max"]-operation["source_y_min"]<=.25 \
+                or operation["casualty_y_max"]<operation["casualty_y_min"] or operation["coupled_steps_per_second"]<=0:
+            raise ValueError("Original damaged casualty did not physically reach shelter and recover its real Water load")
+        attached=operation.get("attached_line",{}); released=operation.get("final_line",{})
+        if attached.get("state")!="attached" or attached.get("target_instance")!=2 \
+                or released.get("state")!="released" or released.get("target_instance")!=2:
+            raise ValueError("Rescue must attach and release the same original casualty")
+        for key,identity,model in (("final_tug",1,"pixelboat_tug"),("final_casualty",2,"pixelboat_survey")):
+            body=operation.get(key,{})
+            if body.get("instance_id")!=identity or body.get("model")!=model or not point(body.get("position")) or not point(body.get("linear_velocity")):
+                raise ValueError("Rescue original final hull identity and physical state are required")
+        for name in ("native_step_ms","coupled_step_ms"):
+            times=operation.get(name,{})
+            values=[times.get(key) for key in ("p50","p95","p99")]
+            if not all(finite(value) and value>0 for value in values) or values!=sorted(values):
+                raise ValueError("Rescue requires separate finite native and coupled timing distributions")
+        return row
+    if name == "test_pixelboats_lab_campaign":
+        prefix="PIXELBOATS_LAB_CAMPAIGN_RESULT "
+        rows=[json.loads(line[len(prefix):]) for line in output.splitlines() if line.startswith(prefix)]
+        if len(rows)!=1:
+            raise ValueError("Missing unique complete original Lab campaign")
+        row=rows[0]
+        experiments=row.get("experiments",[])
+        # Fixed non-loop population: 16 per schedule, 13 preset-specific
+        # physical assertions, one initial owner and two final retirement checks.
+        # Additional per-snapshot assertions vary with observation coalescing.
+        if row.get("suite")!="pixelboats_lab_campaign" or row.get("passed") is not True or row.get("failures")!=[] \
+                or row.get("owners_retired") is not True or type(row.get("checks")) is not int or row["checks"]<192 \
+                or len(experiments)!=len(LAB_SCHEDULES):
+            raise ValueError("All eleven original Lab schedules and physical owner retirement are required")
+        for index,(value,(identity,duration)) in enumerate(zip(experiments,LAB_SCHEDULES)):
+            if value.get("id")!=identity or value.get("duration")!=duration \
+                    or value.get("model")!=("pixelboat_flood_test" if index in (8,9) else "pixelboat_motor") \
+                    or any(value.get(key) is not True for key in ("completed","consecutive_history","retained_water_ledger","exact_water","original_body")) \
+                    or any(type(value.get(key)) is not int or value[key]<minimum for key,minimum in
+                        (("physical_ticks",duration),("native_ticks",duration-1),("observations",duration),("history",min(duration,900)))) \
+                    or value["history"]>900 or type(value.get("initial_quantity")) is not int or value["initial_quantity"]<=0 \
+                    or value.get("final_quantity")!=value["initial_quantity"]:
+                raise ValueError("Lab duration, per-step history, exact Water or actual hull identity is incomplete")
+            for key in ("minimum_weight","maximum_weight","minimum_y","maximum_y","final_y","maximum_water_mass",
+                        "final_water_mass","peak_anchor_load","peak_drogue_load","peak_throttle"):
+                if type(value.get(key)) not in (int,float) or not math.isfinite(value[key]):
+                    raise ValueError("Lab physical outcomes are missing or nonfinite")
+            if (index in (1,2,10) and value["maximum_weight"]<=1.5) \
+                    or (index in (2,10) and value["minimum_weight"]>=.5) \
+                    or (index in (3,4,7,10) and value["peak_throttle"]<=.5) \
+                    or (index==6 and value.get("minimum_payloads")!=0) \
+                    or (index in (8,9) and value["maximum_water_mass"]<=.1):
+                raise ValueError("Original scheduled weight, propulsion, payload or real flooding operation did not occur")
+        return row
+    if name == "test_pixelboats_pressure_checkpoint":
+        found=re.findall(r"^PIXELBOATS_PRESSURE_CHECKPOINT: (\d+) checks, 0 failures$",output,re.M)
+        if len(found)!=1 or int(found[0])<663:
+            raise ValueError("Missing complete two-law pressure mask custody and actual continuation population")
+        return {"checks":int(found[0]),"failures":0}
+    if name == "test_pixelboats_pressure_voyage":
+        prefix="PIXELBOATS_PRESSURE_VOYAGE_RESULT "
+        rows=[json.loads(line[len(prefix):]) for line in output.splitlines() if line.startswith(prefix)]
+        if len(rows)!=1:
+            raise ValueError("Missing unique two-law independent pressure voyage receipt")
+        row=rows[0]
+        profiles=row.get("profiles",[])
+        if row.get("suite")!="pixelboats_pressure_voyage" or row.get("passed") is not True or row.get("completed") is not True \
+                or row.get("failures")!=[] or type(row.get("checks")) is not int or row["checks"]<202 or len(profiles)!=2:
+            raise ValueError("Both complete independent pressure voyage populations are required")
+        nonces=[]
+        for profile,solver in zip(profiles,("pressure","pressure_bulk")):
+            child=profile.get("child",{})
+            for value,minimum,child_mode in ((profile,40,False),(child,60,True)):
+                count=value.get("checks")
+                count_ok=type(count) in (int,float) and math.isfinite(count) and float(count).is_integer() and 0<=count<=2**53
+                if value.get("suite")!="pixelboats_pressure_voyage_profile" or value.get("solver")!=solver \
+                        or not count_ok or count<minimum or value.get("child_mode") is not child_mode or value.get("creation_only") is not False \
+                        or any(value.get(key) is not True for key in ("passed","completed","fresh_process")) or value.get("failures")!=[] \
+                        or any(value.get(key)!=row.get(key) for key in ("source_revision","native_sha256")):
+                    raise ValueError("Pressure voyage lost its independent process, law, population or exact runtime identity")
+                nonce=value.get("process_nonce","")
+                if not isinstance(nonce,str) or not re.fullmatch(r"[0-9a-f]{32}",nonce):
+                    raise ValueError("Pressure voyage lifetime nonce is missing")
+                nonces.append(nonce)
+            comparison=child.get("comparison",{})
+            if any(comparison.get(key) is not True for key in ("exact_world_bytes","exact_world_hash","exact_internal_cells",
+                    "exact_internal_quantity","exact_host_masks","exact_water_options","conserved_continuation")) \
+                    or any(type(comparison.get(key)) not in (int,float) or not math.isfinite(comparison[key]) or comparison[key]<=minimum
+                        for key,minimum in (("continued_target_distance",.5),("continued_peak_load",0))):
+                raise ValueError("Pressure voyage did not retain exact custody and physically continue its original tow")
+        if len(set(nonces))!=4:
+            raise ValueError("Two pressure laws require four independent actual owner lifetimes")
+        return row
+    if name == "test_pixelboats_maritime_equipment":
+        prefix="PIXELBOATS_MARITIME_EQUIPMENT_RESULT "
+        rows=[json.loads(line[len(prefix):]) for line in output.splitlines() if line.startswith(prefix)]
+        if len(rows)!=1:
+            raise ValueError("Missing unique physical salvage and delivery receipt")
+        row=rows[0]
+        operation=row.get("operation",{})
+        if row.get("suite")!="pixelboats_maritime_equipment" or row.get("passed") is not True \
+                or row.get("failures")!=[] or type(row.get("checks")) is not int or row["checks"]<33 \
+                or operation.get("completed") is not True or operation.get("body_count")!=12 or operation.get("cargo_instance")!=3:
+            raise ValueError("Complete physical cargo, machinery controls and unchanged roster are required")
+        for key in ("cargo_mass","winch_work","peak_load","cargo_displacement"):
+            value=operation.get(key)
+            if type(value) not in (int,float) or not math.isfinite(value) or value<=0:
+                raise ValueError("Actual finite cargo mass, winch work, load and displacement are required")
+        points=[operation.get(key) for key in ("submerged","lifted","delivered")]
+        if any(not isinstance(point,list) or len(point)!=2 or any(type(n) not in (int,float) or not math.isfinite(n) for n in point) for point in points):
+            raise ValueError("Salvage positions are incomplete or nonfinite")
+        submerged,lifted,delivered=points
+        if not math.isclose(operation["cargo_mass"],2.6,abs_tol=.0001) or submerged[1]<=327 \
+                or lifted[1]>=submerged[1]-8 or not 818<delivered[0]<894 or not 319<delivered[1]<349 \
+                or operation["cargo_displacement"]<=300 or not math.isclose(operation["cargo_displacement"],math.dist(submerged,delivered),abs_tol=.001) \
+                or operation.get("final_line",{}).get("state")!="released":
+            raise ValueError("Original submerged cargo was not physically lifted, transported and released inside its receiving cradle")
+        if any(type(operation.get(key)) is not int or operation[key]<663 for key in ("native_ticks","physical_ticks")):
+            raise ValueError("Salvage did not progress both actual clocks through the complete operation")
+        return row
     if name == "test_pixelboats_maritime_science":
         found = re.findall(r"^PIXELBOATS_MARITIME_SCIENCE: (\d+) checks, 0 failures$", output, re.M)
         prefix = "PIXELBOATS_MARITIME_SCIENCE_METRICS "
@@ -187,10 +456,15 @@ def completion(name: str, output: str) -> dict:
             raise ValueError("Missing unique independent marine voyage receipt")
         row = rows[0]
         child = row.get("child", {})
-        for value, minimum in ((row, 34), (child, 55)):
+        for value, minimum in ((row, 37), (child, 56)):
+            count=value.get("checks") if isinstance(value,dict) else None
+            # Godot JSON parses numbers as doubles; an embedded child receipt
+            # emits e.g. 56.0. Require an exact finite integer at the same floor.
+            count_ok=type(count) is int or (value is child and type(count) is float and
+                math.isfinite(count) and count.is_integer() and abs(count)<=2**53)
             if not isinstance(value, dict) or value.get("suite") != "pixelboats_marine_voyage" \
                     or any(value.get(key) is not True for key in ("passed", "completed", "fresh_process")) \
-                    or value.get("failures") != [] or type(value.get("checks")) is not int or value["checks"] < minimum:
+                    or value.get("failures") != [] or not count_ok or count < minimum:
                 raise ValueError("Marine voyage did not complete both actual process lifetimes")
         if row.get("child_mode") is not False or child.get("child_mode") is not True \
                 or row.get("creation_only") is not False or child.get("creation_only") is not False \
@@ -482,12 +756,12 @@ def verify_report(path: Path, *, require_graphical: bool = False, required: tupl
             raise ValueError("Original process log contains runtime diagnostics")
         if completion(row["name"],output) != row.get("completion",{}):
             raise ValueError("Assertion receipt differs from original process log")
-        if row["name"] in ("test_pixelboats_cruise", "test_pixelboats_large_world", "test_pixelboats_voyage_migration", "test_pixelboats_marine_voyage", "test_pixelboats_maritime_workbench", "test_pixelboats_pressure_workbench") + DISPLAY_CASES:
+        if row["name"] in ("test_pixelboats_cruise", "test_pixelboats_large_world", "test_pixelboats_voyage_migration", "test_pixelboats_marine_voyage", "test_pixelboats_maritime_workbench", "test_pixelboats_maritime_equipment", "test_pixelboats_pressure_workbench", "test_pixelboats_pressure_voyage", "test_pixelboats_lab_campaign", "test_pixelboats_harbour_rescue", "test_pixelboats_trench_workbench") + DISPLAY_CASES:
             source = row["completion"].get("source_revision")
             if not isinstance(source, str) or not re.fullmatch(r"[0-9a-f]{40}", source) \
                     or source != report.get("source_commit"):
                 raise ValueError("Measured source differs from the qualification campaign")
-        if row["name"] in ("test_pixelboats_voyage_migration", "test_pixelboats_marine_voyage", "test_pixelboats_maritime_workbench", "test_pixelboats_pressure_workbench") and row["completion"].get("native_sha256") != report.get("native_sha256"):
+        if row["name"] in ("test_pixelboats_voyage_migration", "test_pixelboats_marine_voyage", "test_pixelboats_maritime_workbench", "test_pixelboats_maritime_equipment", "test_pixelboats_pressure_workbench", "test_pixelboats_pressure_voyage", "test_pixelboats_lab_campaign", "test_pixelboats_harbour_rescue", "test_pixelboats_trench_workbench") and row["completion"].get("native_sha256") != report.get("native_sha256"):
             raise ValueError("Voyage witness used another native runtime")
     for family in VOYAGE_CASES:
         if family in required: verify_voyage_chain(report, path.parent, family)

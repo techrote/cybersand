@@ -41,6 +41,8 @@ func configure(owner: Node2D,tuning: Dictionary,water_density: float=0.02) -> bo
 		if int(flood_settings.version)==1: flood_settings=_marine_settings(flood_settings)
 		flood_settings[key.trim_prefix("initial_")]=settings[key]
 		flood_settings.damage_enabled=true
+	if bool(settings.get("level_trim",false)) and int(flood_settings.version)==1:
+		flood_settings=_marine_settings(flood_settings)
 	base_mass=rig._parts[0].mass
 	base_inertia=rig._parts[0].inertia
 	# Reserve all valid loading before committing a native owner. The 168-cell
@@ -67,6 +69,7 @@ func parameters(value: Dictionary) -> bool:
 			water[key]=value[key]
 		elif key in ["valve_mask","bilge","ingress_per_second","bilge_per_second"]: water[key]=value[key]
 		else: candidate[key]=value[key]
+	if bool(candidate.get("level_trim",false)) and int(water.version)==1: water=_marine_settings(water)
 	if not Profile.validate_boat(candidate).is_empty() or not _valid_flood_settings(water): return false
 	if float(candidate.ballast)>float(equipment.geometry.ballast_capacity): return false
 	if candidate.anchor_mode!=settings.anchor_mode and equipment.anchor_state!="stowed": return false
@@ -268,7 +271,14 @@ func _marine_advance(dt: float) -> void:
 				flood_settings[key+"_y"]=points[compartment].y
 				last_damage={"tick":rig._tick,"compartment":compartment,"impulse":impulses[compartment],
 					"point_local":points[compartment],"severity":flood_settings[key]}
-	if not bool(flood_settings.depth_hold) or bool(flood_settings.emergency_blow) or bool(flood_settings.bilge): return
+	if bool(flood_settings.emergency_blow) or bool(flood_settings.bilge): return
+	if bool(settings.get("level_trim",false)) and (bool(flood_settings.depth_hold) or float(flood_settings.tank_fill)>=0.0):
+		# Optional installed trim governor commands the same finite internal
+		# Water pump as manual trim. It cannot apply a pitch force, invent tank
+		# capacity, or compensate unavailable Water or a competing open valve.
+		var angular: float=PhysicsServer2D.body_get_state(hull.get_rid(),PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY)
+		flood_settings.tank_trim=clampf(-1.5*sin(pose.get_rotation())-0.8*angular,-1.0,1.0)
+	if not bool(flood_settings.depth_hold): return
 	var dry: float=base_mass+ballast
 	var displacement: float=0.0
 	for part: int in rig._parts.size():
@@ -283,8 +293,8 @@ func _marine_advance(dt: float) -> void:
 	# force balance, pump rate, exterior Water and damaged seals determine motion.
 	var demand: float=neutral_tank_fill+depth_integral+0.018*error-0.065*velocity.y
 	var change: float=0.0015*error*dt
-	# Slow bounded integration compensates the cellular displacement reaction
-	# and changing cargo immersion. Anti-windup stops an unreachable target
+	# Slow bounded integration compensates wet sampling and changing cargo
+	# immersion. Anti-windup stops an unreachable target
 	# from accumulating an unbounded request. It still actuates only pumps.
 	if (demand>0.0 and demand<1.0) or (demand>=1.0 and change<0.0) or (demand<=0.0 and change>0.0):
 		depth_integral=clampf(depth_integral+change,-1.0,1.0)
@@ -400,6 +410,7 @@ func restore_state(value: Dictionary) -> bool:
 	if value.version==2 and not Profile._range(value.get("depth_integral"),-1.0,1.0): return false
 	if not value.parameters is Dictionary or not Profile.validate_boat(value.parameters).is_empty(): return false
 	if not _valid_flood_settings(value.flood_settings) or not value.equipment is Dictionary or not equipment.can_restore_state(value.equipment): return false
+	if bool(value.parameters.get("level_trim",false)) and int(value.flood_settings.version)!=2: return false
 	if not value.flood_loading is Dictionary or value.flood_loading.size()!=3 or not value.flood_loading.has_all(["mass","inertia","center_of_mass_local"]): return false
 	var loading: Dictionary=value.flood_loading
 	if not Profile._range(loading.mass,0.0,32.0) or not Profile._range(loading.inertia,0.0,10000.0): return false

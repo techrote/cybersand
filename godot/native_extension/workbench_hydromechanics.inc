@@ -12,7 +12,8 @@ Dictionary CyberNativeCellWorld::workbench_hydromechanics(std::size_t id) const 
     constexpr int maximum_rows=192;
     std::array<Row,maximum_rows> rows{};
     std::array<ShapeGeometry,8> shapes{};
-    unsigned unknown_gauges=0,one_sided_rows=0;
+    unsigned unknown_gauges=0,one_sided_rows=0,narrow_cavity_gauges=0;
+    bool submerged_support_enclosure=false;
     const auto fluid=[&](int x,int y) -> Fluid {
         if (!in_bounds(x,y)) return {};
         const auto observed=cybersand::marine_water::observe(*world_,x,y,body.dt);
@@ -23,10 +24,80 @@ Dictionary CyberNativeCellWorld::workbench_hydromechanics(std::size_t id) const 
         return Fluid{a.wet+(b.wet-a.wet)*t,
             cybersand::hydro::blend_water_velocity(a.velocity,a.wet,b.velocity,b.wet,t),a.known||b.known};
     };
+    const auto water_or_empty=[&](int x,int y) {
+        if (!in_bounds(x,y) || world_->transient_obstacle_at(x,y)) return false;
+        const auto material=world_->stored_material(x,y);
+        return material==cybersand::Material::Water || material==cybersand::Material::Empty;
+    };
+    const auto own_solid_boundary=[&](int x,int y) {
+        if (!in_bounds(x,y)) return false;
+        const auto obstacle=world_->transient_obstacle_at(x,y);
+        return obstacle>0 && obstacle<workbench_->sample.owner_of.size() &&
+            workbench_->sample.owner_of[obstacle]==id;
+    };
+    const auto cavity_gauge=[&](Fluid nearest,int x,int y,int outward,double span) -> Fluid {
+        if (!submerged_support_enclosure || !nearest.known || nearest.wet>=1. || !water_or_empty(x,y))
+            return nearest;
+        // A submerged moving mask can leave a narrow depleted wake. Bilateral
+        // interpolation otherwise extends that local deficit across half a
+        // long hull. Actual Water must enclose the strip vertically. The same
+        // three-cell outboard stencil supplies a measured occupancy envelope;
+        // it need not contain a completely full cell. Broad uniform partial
+        // partial fields, surface air, foreign liquids, walls and other rigid
+        // masks keep their original meaning. Every partial deficit is retained.
+        for (const int direction:std::array<int,2>{-1,1}) {
+            bool enclosed=false;
+            for (int distance=1;distance<=8;++distance) {
+                const int probe_y=y+direction*distance;
+                const auto observed=fluid(x,probe_y);
+                if (!observed.known) {
+                    // Once ambient Water is observed above the entire hull,
+                    // its own solid overhang can close the local pocket. Only
+                    // owner identity is inspected; retained masked Water is
+                    // never read, and foreign obstructions remain unknown.
+                    enclosed=own_solid_boundary(x,probe_y);
+                    break;
+                }
+                if (observed.wet>0.) { enclosed=true; break; }
+                if (!water_or_empty(x,probe_y)) break;
+            }
+            if (!enclosed) return nearest;
+        }
+        double observed_sum=nearest.wet,observed_maximum=nearest.wet;
+        unsigned observed_count=1;
+        Vec observed_flow=nearest.velocity*nearest.wet;
+        double observed_weight=nearest.wet;
+        for (int distance=1;distance<=3;++distance) {
+            const int probe_x=x+outward*distance;
+            const auto observed=fluid(probe_x,y);
+            if (!observed.known || !water_or_empty(probe_x,y)) break;
+            observed_flow=observed_flow+observed.velocity*observed.wet;
+            observed_weight+=observed.wet;
+            observed_sum+=observed.wet;
+            observed_maximum=std::max(observed_maximum,observed.wet);
+            ++observed_count;
+        }
+        // D=sum(R-wet) is the actual missing width relative to the largest
+        // observed occupancy R, not an assumed full-water reference. With
+        // k=min(2/span,1/N), R-kD=(1-kN)R+k*sum(wet) is a convex combination.
+        // Both coefficients are nonnegative even for a short hull. Increasing
+        // any observed fraction, including the maximum or nearest gauge, can
+        // never reduce support; uniform partial fields are exactly unchanged.
+        const double weight=std::min(2./std::max(1.,span),1./observed_count);
+        const double support=std::max(nearest.wet,
+            (1.-weight*observed_count)*observed_maximum+weight*observed_sum);
+        if (!(support>nearest.wet) || !(observed_weight>0.)) return nearest;
+        ++narrow_cavity_gauges;
+        return {support,observed_flow*(1./observed_weight),true};
+    };
     const auto observe=[&](Row& row,int y) {
         row.a=fluid(static_cast<int>(row.left),y);
         row.b=fluid(static_cast<int>(row.right),y);
         unknown_gauges+=static_cast<unsigned>(!row.a.known)+static_cast<unsigned>(!row.b.known);
+        if (row.a.known && row.b.known) {
+            row.a=cavity_gauge(row.a,static_cast<int>(row.left),y,-1,row.right-row.left);
+            row.b=cavity_gauge(row.b,static_cast<int>(row.right),y, 1,row.right-row.left);
+        }
         if (row.a.known!=row.b.known) {
             ++one_sided_rows;
             // Bounded one-sided hydrostatic estimate. Never search through a
@@ -34,7 +105,7 @@ Dictionary CyberNativeCellWorld::workbench_hydromechanics(std::size_t id) const 
             if (row.a.known) row.b=row.a; else row.a=row.b;
         }
     };
-    double low_y=1e9,high_y=-1e9;
+    double low_x=1e9,high_x=-1e9,low_y=1e9,high_y=-1e9;
     double low_forward=1e9,high_forward=-1e9,low_down=1e9,high_down=-1e9;
     const Vec forward{std::cos(body.rotation),std::sin(body.rotation)};
     const Vec down{-forward.y,forward.x};
@@ -47,6 +118,9 @@ Dictionary CyberNativeCellWorld::workbench_hydromechanics(std::size_t id) const 
             {shape.center.x+c*hx+s*hy,shape.center.y+s*hx-c*hy},
             {shape.center.x+c*hx-s*hy,shape.center.y+s*hx+c*hy},
             {shape.center.x-c*hx-s*hy,shape.center.y-s*hx+c*hy}}};
+        for (const auto& corner:prepared.corners) {
+            low_x=std::min(low_x,corner.x); high_x=std::max(high_x,corner.x);
+        }
         const double span=std::abs(s)*shape.half_size.x+std::abs(c)*shape.half_size.y;
         low_y=std::min(low_y,shape.center.y-span);
         high_y=std::max(high_y,shape.center.y+span);
@@ -63,10 +137,38 @@ Dictionary CyberNativeCellWorld::workbench_hydromechanics(std::size_t id) const 
     const int first_y=static_cast<int>(std::floor(low_y))-2;
     const int row_count=static_cast<int>(std::ceil(high_y))-first_y+3;
     if (row_count<1 || row_count>maximum_rows) return {};
+    if (owner.hydro.model_version==2) {
+        // Enclosed wake reconstruction is a submerged-body approximation.
+        // Surface-piercing hulls retain the original free-surface field. Eight
+        // consecutive actual Water observations above the global silhouette
+        // at both sides and its middle provide bounded ambient-head evidence;
+        // no authored waterline, absolute depth, hidden cell or vessel ID is used.
+        submerged_support_enclosure=true;
+        const int top=static_cast<int>(std::floor(low_y))-1;
+        const int left=static_cast<int>(std::floor(low_x))-1;
+        const int right=static_cast<int>(std::ceil(high_x))+1;
+        if (right-left+1>256) submerged_support_enclosure=false;
+        // Check the complete bounded top row too: three deep head columns
+        // alone could miss a narrow free-surface trough between those columns.
+        for (int x=left;submerged_support_enclosure && x<=right;++x) {
+            const auto observed=fluid(x,top);
+            if (!observed.known || !(observed.wet>0.)) submerged_support_enclosure=false;
+        }
+        for (const int x:std::array<int,3>{left,
+            static_cast<int>(std::floor((low_x+high_x)*.5)),right}) {
+            if (!submerged_support_enclosure) break;
+            for (int offset=0;offset<8;++offset) {
+                const auto observed=fluid(x,top-offset);
+                if (!observed.known || !(observed.wet>0.)) { submerged_support_enclosure=false; break; }
+            }
+            if (!submerged_support_enclosure) break;
+        }
+    }
     // Reconstruct the water displaced by the masked solid from water beside its
     // exact compound silhouette. We interpolate the two exterior row gauges;
-    // no water is read from hidden/retained overlap cells, and no cavity air is
-    // converted into water volume. Blocked gauges carry explicit confidence;
+    // no water is read from hidden/retained overlap cells. V2 bounds the spatial
+    // influence of independently observed enclosed depleted strips, retaining a
+    // finite missing-support contribution. Blocked gauges carry confidence;
     // one visible side supplies the estimate when the other side is obscured.
     // This bounded cross-section approximation is deliberately not a pressure
     // solver and does not confer trapped-air/flooded-cargo mechanics.
@@ -265,6 +367,10 @@ Dictionary CyberNativeCellWorld::workbench_hydromechanics(std::size_t id) const 
     value["sample_rows"]=row_count;
     value["unknown_gauges"]=static_cast<std::int64_t>(unknown_gauges);
     value["one_sided_rows"]=static_cast<std::int64_t>(one_sided_rows);
+    value["narrow_cavity_gauges"]=static_cast<std::int64_t>(narrow_cavity_gauges);
+    value["submerged_support_enclosure"]=submerged_support_enclosure;
+    value["water_support_policy"]=owner.hydro.model_version==2 ?
+        "bilateral-exterior/submerged-observed-depletion-v2" : "bilateral-exterior-v1";
     value["volume_integration"]="exact-bilinear-row-polygon-moments";
     value["volume_piece_capacity"]=8*maximum_rows*5;
     return value;

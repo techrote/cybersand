@@ -1,0 +1,456 @@
+{
+  "archipelago_comparison": {
+    "interpretation": "Windows completed more physical steps at higher coupled throughput but lower displacement per simulated second. Both continued moving near the endpoint; this is not evidence of a terminal physical stall or solely Windows CPU slowdown.",
+    "missing_telemetry": [
+      "native CPU phase durations",
+      "observed worker count",
+      "collision counters"
+    ],
+    "observation": "Windows missed the unchanged distant-harbour criterion after natural expiry of the 1800s internal wall limit; Linux passed just inside the same limit.",
+    "presentation_caution": "Headless Engine frame_ms is not graphical wall-frame time or rendered FPS. Upload values are sampled CPU publication observations.",
+    "threshold_action": "No deadline, destination, population or physical threshold changed. CP08 repeats the unchanged expedition population.",
+    "workers": "Exact source requests four workers for an unoverridden fresh large PixelBoats World; actual observed worker count was not recorded by this inherited fixture."
+  },
+  "audited_utc": "2026-12-06T09:45:30.503256Z",
+  "expeditions": [
+    {
+      "actual_log": {
+        "bytes": 33591,
+        "path": "15980517038/expedition/test_pixelboats_large_world.log",
+        "sha256": "82e8661c4f5448b1abb419d8b7dc708bd45dded17d732755b2351e135702c689"
+      },
+      "artifact": {
+        "bytes": 542601,
+        "id": 15980517038,
+        "sha256": "dc3c9c4f907c2f4149cfbb0fe64b7a4899596dfa40f46a879ee47ea5fd9314a4"
+      },
+      "completion": {
+        "checks": 64879,
+        "extent": [
+          8192,
+          1024
+        ],
+        "failures": [],
+        "far_edge_paint_acknowledged": true,
+        "final_counts": {
+          "actors": 3,
+          "bodies": 7,
+          "joints": 8
+        },
+        "final_memory": {
+          "godot_static_bytes": 227064146
+        },
+        "first_x": 168.000045776367,
+        "furthest_x": 7984.2080078125,
+        "initial_counts": {
+          "actors": 3,
+          "bodies": 7,
+          "joints": 8
+        },
+        "initial_memory": {
+          "godot_static_bytes": 202470866
+        },
+        "neutral_input_rearmed": true,
+        "passed": true,
+        "physical_ticks": 16184,
+        "pilot_control_acknowledged": true,
+        "route": "coastal_trench",
+        "semantic_steps_per_second": 14.7495990713746,
+        "semantic_ticks": 16184,
+        "vessel": "pixelboat_tug"
+      },
+      "driver_checkout_rule": "Seven byte-identical Git blobs; launch.ps1 differs only by the committed .gitattributes CRLF checkout rule. Original report digests are retained.",
+      "driver_inputs_authenticated": 8,
+      "full_trajectory": {
+        "bytes": 4624493,
+        "path": "15980517038/expedition/test_pixelboats_large_world-data/pixelboats-large-world.json",
+        "sha256": "0fd61891e867d0cd36e2bb1752082c39778290a74a0395f071ae4a1af2e534b8"
+      },
+      "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "godot_version": "4.7.stable.official.5b4e0cb0f",
+      "job_id": 146019685788,
+      "maximum_region_jump": 1,
+      "native_sha256": "72b331ab53a8d81985f3c8925a56034e837958e3b6b3b30ed356cd70938ede4c",
+      "natural_completion": true,
+      "platform": "linux",
+      "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+      "region_crossings": 123,
+      "report": {
+        "bytes": 289474,
+        "path": "15980517038/expedition/qualification.json",
+        "sha256": "247af7c07eaad4f82f2f261330fce66b3dcb5842fe7ead09c2be4811fd5b44c2"
+      },
+      "returncode": 0,
+      "route": "coastal_trench",
+      "seconds": 1105.62,
+      "trajectory_samples": 539
+    },
+    {
+      "actual_log": {
+        "bytes": 31538,
+        "path": "15980587320/expedition/test_pixelboats_large_world.log",
+        "sha256": "65204dc0673a42929e9c027521e08c58b7027bb8c2ae9cea9783334d0da959b0"
+      },
+      "all_sampled_constraint_breaks_zero": true,
+      "all_sampled_damage_empty": true,
+      "all_sampled_hull_water_zero": true,
+      "artifact": {
+        "bytes": 3780819,
+        "id": 15980587320,
+        "sha256": "d5cebf6baf0a08e9366593a19395a9e9eaa090620a80884c5ea7f4591a577e96"
+      },
+      "completion": {
+        "checks": 62459,
+        "extent": [
+          8192,
+          1024
+        ],
+        "failures": [],
+        "far_edge_paint_acknowledged": true,
+        "final_counts": {
+          "actors": 3,
+          "bodies": 7,
+          "joints": 8
+        },
+        "final_memory": {
+          "godot_static_bytes": 229340425
+        },
+        "first_x": 168.000045776367,
+        "furthest_x": 7984.58740234375,
+        "initial_counts": {
+          "actors": 3,
+          "bodies": 7,
+          "joints": 8
+        },
+        "initial_memory": {
+          "godot_static_bytes": 188972243
+        },
+        "neutral_input_rearmed": true,
+        "passed": true,
+        "physical_ticks": 15579,
+        "pilot_control_acknowledged": true,
+        "route": "coastal_trench",
+        "semantic_steps_per_second": 16.5154255266965,
+        "semantic_ticks": 15580,
+        "vessel": "pixelboat_tug"
+      },
+      "coupled_steps_per_second": 16.514365486547163,
+      "driver_checkout_rule": "Seven byte-identical Git blobs; launch.ps1 differs only by the committed .gitattributes CRLF checkout rule. Original report digests are retained.",
+      "driver_inputs_authenticated": 8,
+      "full_trajectory": {
+        "bytes": 4456850,
+        "path": "15980587320/expedition/test_pixelboats_large_world-data/pixelboats-large-world.json",
+        "sha256": "73f045fe7b78f9de972e4ca569cffef46b4ab4b38457e7ba4adf1e4fe0b955ab"
+      },
+      "godot_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+      "godot_version": "4.7.stable.official.5b4e0cb0f",
+      "job_id": 146019685730,
+      "late_30_samples": {
+        "max_y": 624.161560058594,
+        "maximum_abs_pitch": 0.0554506555199623,
+        "mean_vx": 30.407147026062002,
+        "min_y": 600.2705078125
+      },
+      "late_throttle_minimum": 1.0,
+      "maximum_region_jump": 1,
+      "mean_progress_cells_per_semantic_second": 30.104322574879195,
+      "native_sha256": "17eeccf9006525cbe6fdb5f33360de5a2f251389b25edc3d6b5bdc3597478e7d",
+      "natural_completion": true,
+      "platform": "windows",
+      "rapier_sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+      "region_crossings": 123,
+      "report": {
+        "bytes": 292764,
+        "path": "15980587320/expedition/qualification.json",
+        "sha256": "3e1c3de52835612cd97e71eb9a3fcef7e72f92e520b657970070b2ede069f072"
+      },
+      "returncode": 0,
+      "route": "coastal_trench",
+      "sampled_upload_ms": {
+        "p50": 2.82,
+        "p95": 3.515,
+        "p99": 4.035
+      },
+      "seconds": 951.716,
+      "trajectory_samples": 519
+    },
+    {
+      "actual_log": {
+        "bytes": 43706,
+        "path": "15980686717/expedition/test_pixelboats_large_world.log",
+        "sha256": "07d6e8cf68202475ff559432668f13d4dc712f98436671774ec57cb1a42b606a"
+      },
+      "all_sampled_constraint_breaks_zero": true,
+      "all_sampled_damage_empty": true,
+      "all_sampled_hull_water_zero": true,
+      "artifact": {
+        "bytes": 575904,
+        "id": 15980686717,
+        "sha256": "ed5cc2fb39cb7b6e3d771b6421c89cfe6ee37039158f4551518d55255978099b"
+      },
+      "completion": {
+        "checks": 72523,
+        "extent": [
+          8192,
+          1024
+        ],
+        "failures": [],
+        "far_edge_paint_acknowledged": true,
+        "final_counts": {
+          "actors": 3,
+          "bodies": 11,
+          "joints": 16
+        },
+        "final_memory": {
+          "godot_static_bytes": 230678365
+        },
+        "first_x": 168.000015258789,
+        "furthest_x": 7984.21435546875,
+        "initial_counts": {
+          "actors": 3,
+          "bodies": 11,
+          "joints": 16
+        },
+        "initial_memory": {
+          "godot_static_bytes": 203386045
+        },
+        "neutral_input_rearmed": true,
+        "passed": true,
+        "physical_ticks": 18095,
+        "pilot_control_acknowledged": true,
+        "route": "archipelago",
+        "semantic_steps_per_second": 10.1623765976317,
+        "semantic_ticks": 18094,
+        "vessel": "pixelboat_rescue"
+      },
+      "coupled_steps_per_second": 10.162938241082438,
+      "driver_checkout_rule": "Seven byte-identical Git blobs; launch.ps1 differs only by the committed .gitattributes CRLF checkout rule. Original report digests are retained.",
+      "driver_inputs_authenticated": 8,
+      "full_trajectory": {
+        "bytes": 4878271,
+        "path": "15980686717/expedition/test_pixelboats_large_world-data/pixelboats-large-world.json",
+        "sha256": "029ff09b2b260842d9aa85aa8250f9578217224dd45de0cdc1af7e1c37ada40e"
+      },
+      "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "godot_version": "4.7.stable.official.5b4e0cb0f",
+      "job_id": 146019685763,
+      "late_30_samples": {
+        "max_y": 596.584167480469,
+        "maximum_abs_pitch": 0.172596335411072,
+        "mean_vx": 18.17166105906169,
+        "min_y": 581.627319335938
+      },
+      "late_throttle_minimum": 1.0,
+      "maximum_region_jump": 1,
+      "mean_progress_cells_per_semantic_second": 25.917262249936318,
+      "native_sha256": "72b331ab53a8d81985f3c8925a56034e837958e3b6b3b30ed356cd70938ede4c",
+      "natural_completion": true,
+      "platform": "linux",
+      "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+      "region_crossings": 123,
+      "report": {
+        "bytes": 289478,
+        "path": "15980686717/expedition/qualification.json",
+        "sha256": "218318f588ec19d10fb81d7034cd8d6683704e2d123daa975b4dded9f13a7435"
+      },
+      "returncode": 0,
+      "route": "archipelago",
+      "sampled_upload_ms": {
+        "p50": 2.032,
+        "p95": 5.191,
+        "p99": 5.313
+      },
+      "seconds": 1791.129,
+      "trajectory_samples": 603
+    },
+    {
+      "actual_log": {
+        "bytes": 43969,
+        "path": "15980494041/expedition/test_pixelboats_large_world.log",
+        "sha256": "e6ace19d7c5945ac6968103a228900da1028e472f7181df98102976be4ec8ebe"
+      },
+      "all_sampled_constraint_breaks_zero": true,
+      "all_sampled_damage_empty": true,
+      "all_sampled_hull_water_zero": true,
+      "artifact": {
+        "bytes": 3841072,
+        "id": 15980494041,
+        "sha256": "de0afc588cfc4e947ce467dc27bad332b4437a7411ab4c088989c8d45fa50af5"
+      },
+      "completion": {
+        "checks": 75796,
+        "extent": [
+          8192,
+          1024
+        ],
+        "failures": [
+          "physical traversal reaches distant harbour"
+        ],
+        "far_edge_paint_acknowledged": true,
+        "final_counts": {
+          "actors": 3,
+          "bodies": 11,
+          "joints": 16
+        },
+        "final_memory": {
+          "godot_static_bytes": 234389728
+        },
+        "first_x": 168.000015258789,
+        "furthest_x": 7790.66748046875,
+        "initial_counts": {
+          "actors": 3,
+          "bodies": 11,
+          "joints": 16
+        },
+        "initial_memory": {
+          "godot_static_bytes": 189983996
+        },
+        "neutral_input_rearmed": true,
+        "passed": false,
+        "physical_ticks": 18914,
+        "pilot_control_acknowledged": true,
+        "route": "archipelago",
+        "semantic_steps_per_second": 10.5589743090397,
+        "semantic_ticks": 18915,
+        "vessel": "pixelboat_rescue"
+      },
+      "coupled_steps_per_second": 10.558416076192275,
+      "driver_checkout_rule": "Seven byte-identical Git blobs; launch.ps1 differs only by the committed .gitattributes CRLF checkout rule. Original report digests are retained.",
+      "driver_inputs_authenticated": 8,
+      "full_trajectory": {
+        "bytes": 5094981,
+        "path": "15980494041/expedition/test_pixelboats_large_world-data/pixelboats-large-world.json",
+        "sha256": "9c9d03c78be5b3b8ef8985cd5cd21497c4eb9af4203cafea7d4bbb539fc809a7"
+      },
+      "godot_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+      "godot_version": "4.7.stable.official.5b4e0cb0f",
+      "job_id": 146019685698,
+      "late_30_samples": {
+        "max_y": 594.329895019531,
+        "maximum_abs_pitch": 0.273825883865356,
+        "mean_vx": 17.45338935852051,
+        "min_y": 578.870178222656
+      },
+      "late_throttle_minimum": 1.0,
+      "maximum_region_jump": 1,
+      "mean_progress_cells_per_semantic_second": 24.181032458104983,
+      "native_sha256": "17eeccf9006525cbe6fdb5f33360de5a2f251389b25edc3d6b5bdc3597478e7d",
+      "natural_completion": true,
+      "platform": "windows",
+      "rapier_sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+      "region_crossings": 120,
+      "report": {
+        "bytes": 254748,
+        "path": "15980494041/expedition/qualification.json",
+        "sha256": "2f514460b457d6efbdc83091826f5b7e1f570457bcc7583dfa03ad357a27d133"
+      },
+      "returncode": 1,
+      "route": "archipelago",
+      "sampled_upload_ms": {
+        "p50": 5.848,
+        "p95": 7.833,
+        "p99": 54.811
+      },
+      "seconds": 1804.048,
+      "trajectory_samples": 630
+    }
+  ],
+  "limitations": [
+    "Two source matrices and four remaining expedition jobs were still running at this update; portable and extracted populations had not completed.",
+    "CP07 is not promoted to the strongest fully qualified checkpoint.",
+    "The nested marine-voyage JSON count transport defect remains a known CP07 evaluator adverse; its subsequent fix preserves the numeric floor.",
+    "Hosted semantic throughput is not physical owner-platform performance.",
+    "Continuous Trench traversal does not qualify complete ballast-controlled submerged traversal of the authored Trench."
+  ],
+  "native_job": {
+    "artifact": {
+      "bytes": 19530,
+      "id": 15980517023,
+      "sha256": "6fe28ee5a76ec14d3f65d6f556601f15cdefcd7ab784004334127b081aed9009"
+    },
+    "conclusion": "success",
+    "id": 146015964924,
+    "job_log": {
+      "bytes": 25150,
+      "path": "native-job.log",
+      "sha256": "f5b00fe70c48beec5334440495896fa968ea5098ca2785fb50efc19a3e5b8ad0"
+    },
+    "original_logs": [
+      {
+        "bytes": 14482,
+        "path": "15980517023/build-native.log",
+        "sha256": "e8adc6c7b45f8588a244733fceac634e11917fb2f5074c65f2f01aeb9518dd14"
+      },
+      {
+        "bytes": 929,
+        "path": "15980517023/hydromechanics-sanitizers.log",
+        "sha256": "b276335377972876e56f0011c15cab4c47a2104af92a34375d2147ea92eff75d"
+      },
+      {
+        "bytes": 929,
+        "path": "15980517023/hydromechanics.log",
+        "sha256": "b276335377972876e56f0011c15cab4c47a2104af92a34375d2147ea92eff75d"
+      },
+      {
+        "bytes": 14705,
+        "path": "15980517023/native.log",
+        "sha256": "f328391621d912ba2020396f875c1582c405be76fc6be96cbbe0abf82c530686"
+      },
+      {
+        "bytes": 113,
+        "path": "15980517023/pixelboat-compartments-sanitizers.log",
+        "sha256": "ca812665346c21a9577f0827d94b3d137dcef4a4cf2dc508517d5c5231b01d3a"
+      },
+      {
+        "bytes": 113,
+        "path": "15980517023/pixelboat-compartments.log",
+        "sha256": "ca812665346c21a9577f0827d94b3d137dcef4a4cf2dc508517d5c5231b01d3a"
+      },
+      {
+        "bytes": 7732,
+        "path": "15980517023/pressure-bulk-sanitizers.log",
+        "sha256": "4814fe053ad31f6486368a14dda733fd5d4b8b9ba48067f43ce0860e0ed26ba1"
+      },
+      {
+        "bytes": 4131,
+        "path": "15980517023/pressure-bulk.log",
+        "sha256": "19dc03ae7ae62a1721c616a6ce17d5df877fcb6c3d8429418a9ad6b56d5be3ea"
+      },
+      {
+        "bytes": 34027,
+        "path": "15980517023/water-contracts.log",
+        "sha256": "f03cdbe3adef50ee7cc1f7521bc43a4e12a4d36b6e6056163ab448e9251c85cb"
+      },
+      {
+        "bytes": 37550,
+        "path": "15980517023/water-sanitizers.log",
+        "sha256": "19695f45d32615ba64733264c2058e2fc2407d4963e953be7ac2ea953b3a8d66"
+      }
+    ],
+    "populations": {
+      "body_boundary_scripted_crossings": 350,
+      "body_boundary_ticks": 6000,
+      "canvas_presets": 7,
+      "compartments_asan_ubsan": 188819,
+      "compartments_normal": 188819,
+      "hydromechanics_asan_ubsan": 2903,
+      "hydromechanics_normal": 2903,
+      "marine_water_asan_ubsan": 35995,
+      "marine_water_normal": 35995,
+      "native_tests": 192,
+      "prepared_move_checks": 168,
+      "prepared_move_native_ticks": 32,
+      "pressure_bulk_asan_ubsan": 100541,
+      "pressure_bulk_normal": 100541,
+      "wave_flow": 38,
+      "wave_spill": 47
+    },
+    "sanitizer_diagnostics": 0
+  },
+  "run": 47628696409,
+  "run_url": "https://github.com/techrote/cybersand/actions/runs/47628696409",
+  "schema": "pixelboats-cp07-independent-execution-v1",
+  "source_commit": "9397b156095702dd283d6ab80e0510997ff19fe7",
+  "source_tree": "a429b93a26728a1b3e4f0e9570cbb147b936b27a",
+  "status": "partial_hosted_execution_with_authentic_archipelago_adverse"
+}

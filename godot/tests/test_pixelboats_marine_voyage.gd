@@ -26,6 +26,14 @@ func author_and_save() -> void:
 	if not await until(installed,"two marine owners acknowledged"): return
 	if not check(ui.pilot_instance(1),"take actual source vessel controls"): return
 	rig=ui.pixelboats.selected_rig()
+	var lab: RefCounted=ui.pixelboats.laboratory
+	lab.open()
+	await process_frame
+	check(lab.marine_switches.has("level_trim") and not lab.marine_switches.level_trim.button_pressed,"ordinary Flooding tab exposes optional tank trim in manual mode")
+	lab.marine_switches.level_trim.button_pressed=true
+	lab.apply_fields()
+	check(rig._boat_runtime.settings.get("level_trim",false),"ordinary Lab Apply activates only the finite internal trim governor")
+	lab.close()
 	if not check(ui.toggle_pause(),"Play coupled marine voyage"): return
 	if not await advance("real initial ballast and damaged casualty",120): return
 	await pulse(KEY_T)
@@ -37,7 +45,7 @@ func author_and_save() -> void:
 	key(KEY_W,true)
 	if not await advance("coupled powered tow before save",90): return
 	key(KEY_W,false)
-	check(rig.set_pixelboat_parameters({"depth_hold":true,"depth_target":float(sea+12),"tank_rate":32.0}),"save retains a real active ballast governor")
+	check(rig.set_pixelboat_parameters({"depth_hold":true,"depth_target":float(sea+12),"tank_rate":32.0,"level_trim":true}),"save retains real active depth and internal-trim governors")
 	if not await advance("depth control changes only real tank inventory",90): return
 	key(KEY_Z,true)
 	if not await advance("held reel before capture",6): return
@@ -54,6 +62,7 @@ func author_and_save() -> void:
 	check(packet.bodies.size()==2 and session.bodies().size()==10,"both full physical assemblies saved")
 	check(int(packet.capsule.flooding.quantity)>0,"actual native Water is owned by saved tanks")
 	check(packet.bodies[1].boat.flood_settings.depth_hold and packet.bodies[2].boat.flood_settings.breach_a==0.3,"depth mode and casualty damage saved")
+	check(packet.bodies[1].boat.parameters.get("level_trim",false),"configured tank trim machinery survives voyage capture")
 	check(packet.bodies[1].boat.equipment.tow.state=="attached","physical cable joins source voyage state")
 	var expected: Dictionary={"pid":OS.get_process_id(),"nonce":process_nonce,"native":native_sha256,
 		"source":source_revision,"voyage":FileAccess.get_sha256(path),"native_tick":packet.capsule.completed_tick,
@@ -77,7 +86,7 @@ func author_and_save() -> void:
 				var result: Variant=JSON.parse_string(line.trim_prefix("PIXELBOATS_MARINE_VOYAGE_RESULT "))
 				if result is Dictionary: child_result=result
 	fresh_process=bool(child_result.get("fresh_process",false))
-	check(fresh_process and bool(child_result.get("passed",false)) and int(child_result.get("checks",0))>=53,"independent process retains and continues real marine machinery")
+	check(fresh_process and bool(child_result.get("passed",false)) and int(child_result.get("checks",0))>=56,"independent process retains and continues real marine machinery")
 	marine_completed=not child_result.is_empty() and bool(child_result.get("completed",false))
 	if not failures.is_empty() or not marine_completed:
 		for chunk: Variant in output: print(str(chunk))
@@ -98,6 +107,7 @@ func reopen() -> void:
 	if not await until(installed,"restored marine ownership settles"): return
 	rig=ui.pixelboats.selected_rig()
 	var session: Variant=host.physical_actor_session
+	check(rig._boat_runtime.settings.get("level_trim",false),"independent lifetime restores the configured finite trim governor")
 	check(host.paused and session.bodies().size()==expected.body_count,"reopened complete owner starts paused")
 	check(session._boat_towing.has_line(1) and session._boat_towing.lines[1].reel==0.0,"saved physical line restores while held reel is neutral")
 	var link: Dictionary=session._boat_towing.lines[1]

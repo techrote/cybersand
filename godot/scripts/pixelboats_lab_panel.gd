@@ -180,12 +180,13 @@ func _build() -> void:
 		["breach_a","Aft breach severity",0,1,0.05,0],["breach_b","Fore breach severity",0,1,0.05,0],
 		["depth_target","Target vertical position / cells",0,8192,1,0]],true)
 	row = _row(body)
-	for pair: Array in [["damage_enabled","Impact damage"],["depth_hold","Ballast depth hold"],["emergency_blow","Emergency tank emptying"]]:
+	for pair: Array in [["damage_enabled","Impact damage"],["depth_hold","Ballast depth hold"],["level_trim","Level trim with tank pump"],["emergency_blow","Emergency tank emptying"]]:
 		var toggle := CheckButton.new()
 		toggle.text = str(pair[1])
 		row.add_child(toggle)
 		marine_switches[str(pair[0])] = toggle
 	_caption(body,"The two shared Water tanks also receive flooding. Target fill meters real Water into or out of them; -1 leaves them under manual valve and bilge control. A wet breach bypasses its valve. Depth hold adjusts only tank fill from measured position and vertical speed. It cannot overcome insufficient buoyancy, blocked outlets, excessive damage or grounding.")
+	_caption(body,"Level trim uses the finite internal pump to move existing Water fore or aft from actual pitch and pitch rate. It shares the tank pumping rate with depth control. Empty or saturated tanks, an open equalizer, damage and excessive loading can defeat it; manual solid-ballast trim and pitch controls remain available.")
 	row = _row(body)
 	_button(row,"Hold current depth",_hold_current_depth)
 	_button(row,"Emergency empty and ascend",_emergency_ascent)
@@ -338,9 +339,12 @@ func _sync_fields(force: bool = true) -> void:
 	for key: String in marine_switches:
 		var control: CheckButton = marine_switches[key]
 		if _may_refresh_field(key,control.button_pressed,control.has_focus(),replace_all):
-			control.set_pressed_no_signal(bool(flood.get(key,false)))
+			control.set_pressed_no_signal(bool(values.get(key,false) if key=="level_trim" else flood.get(key,false)))
 			_published_fields[key] = control.button_pressed
 	if replace_all: _sync_tow_targets()
+
+func _field_edited(key: String, displayed: Variant) -> bool:
+	return not _published_fields.has(key) or displayed != _published_fields[key]
 
 func apply_fields() -> void:
 	if owner.wb.busy():
@@ -350,18 +354,28 @@ func apply_fields() -> void:
 	if rig == null:
 		_message = "Select or place a Pixelboats vessel first."
 		return
+	var current: Dictionary = rig.pixelboat_state()
+	var parameters: Dictionary = current.get("parameters",{})
 	var values: Dictionary = {}
-	for key: String in fields: values[key] = fields[key].value
+	# SpinBox display steps may round geometry-derived loading or a running
+	# governor's demand. Applying an unrelated edit must retain those exact
+	# runtime values, not replace them with the rounded display approximation.
+	for key: String in fields:
+		if _field_edited(key,fields[key].value): values[key] = fields[key].value
 	if finite_power.button_pressed:
-		values.shaft_power = shaft_power.value
-	elif rig.pixelboat_state().get("parameters",{}).has("shaft_power"):
+		if _field_edited("finite_power",true) or _field_edited("shaft_power",shaft_power.value):
+			values.shaft_power = shaft_power.value
+	elif _field_edited("finite_power",false) and parameters.has("shaft_power") and float(parameters.shaft_power)>0.0:
 		values.shaft_power = 0.0
-	values.anchor_mode = "physical" if anchor_mode.selected == 1 else "laboratory"
-	values.valve_mask = valve.selected
-	values.bilge = bilge.button_pressed
+	if _field_edited("anchor_mode",anchor_mode.selected): values.anchor_mode = "physical" if anchor_mode.selected == 1 else "laboratory"
+	if _field_edited("valve_mask",valve.selected): values.valve_mask = valve.selected
+	if _field_edited("bilge",bilge.button_pressed): values.bilge = bilge.button_pressed
 	if marine_enabled.button_pressed:
-		for key: String in marine_fields: values[key] = marine_fields[key].value
-		for key: String in marine_switches: values[key] = marine_switches[key].button_pressed
+		var enable_machinery: bool = int(current.get("flood_settings",{}).get("version",1))<2
+		for key: String in marine_fields:
+			if enable_machinery or _field_edited(key,marine_fields[key].value): values[key] = marine_fields[key].value
+		for key: String in marine_switches:
+			if enable_machinery or _field_edited(key,marine_switches[key].button_pressed): values[key] = marine_switches[key].button_pressed
 	_message = "Parameters applied to the selected vessel." if rig.set_pixelboat_parameters(values) else "The runtime refused these parameters; previous settings remain active."
 	_sync_fields()
 
@@ -423,7 +437,7 @@ func reset_defaults() -> void:
 		defaults.shaft_power = float(defaults.get("shaft_power",0.0))
 	defaults.merge({"valve_mask":0,"bilge":false,"ingress_per_second":12.0,"bilge_per_second":18.0},true)
 	if int(rig.pixelboat_state().get("flood_settings",{}).get("version",1))>=2:
-		defaults.merge({"tank_fill":-1.0,"tank_trim":0.0,"tank_rate":24.0,"depth_hold":false,"emergency_blow":false},true)
+		defaults.merge({"tank_fill":-1.0,"tank_trim":0.0,"tank_rate":24.0,"depth_hold":false,"level_trim":false,"emergency_blow":false},true)
 	_message = "Vessel defaults restored." if rig.set_pixelboat_parameters(defaults) else "Defaults were refused by this runtime."
 	_sync_fields()
 
@@ -498,6 +512,38 @@ func experimental_action() -> Dictionary:
 			return {}
 	return experiment_action.duplicate(true)
 
+func record_completed_step(snapshot: CyberSimulationSnapshot) -> void:
+	# Experiment sampling belongs to completed mechanics, not the slower UI
+	# refresh. This hook never advances a body, commands Water or redraws panels.
+	if not experiment_active or snapshot == null or owner == null or owner.wb == null: return
+	var rig: Variant = _rig()
+	var session: Variant = owner.wb.host.physical_actor_session
+	if rig == null or session == null or owner._first_boat()!=experiment_actor: return
+	var tick := int(session.tick)
+	if tick==_last_observed_tick: return
+	var body: RigidBody2D = rig._parts[0]
+	var pose: Transform2D = PhysicsServer2D.body_get_state(body.get_rid(),PhysicsServer2D.BODY_STATE_TRANSFORM)
+	var state: Dictionary = rig.pixelboat_state()
+	state.position=pose.origin
+	state.attitude=pose.get_rotation()
+	state.linear_velocity=PhysicsServer2D.body_get_state(body.get_rid(),PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
+	state.angular_velocity=PhysicsServer2D.body_get_state(body.get_rid(),PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY)
+	state.hydro=rig._hydro_observation
+	state.tow=session.pixelboat_tow_state(experiment_actor)
+	state.tow_load=state.tow.get("load",0.0)
+	state.vessel_model=str(rig._definition.id)
+	state.depth=pose.origin.y-float(round(owner.wb.host.world_extent.y*0.58))
+	state.external_water_quantity=int(snapshot.lab_context.get("wave_flow",{}).get("water_quantity",0))
+	state.owned_water_quantity=0
+	for row: Dictionary in snapshot.lab_context.get("workbench_gcr",{}).get("rows",[]):
+		state.owned_water_quantity+=int(row.get("flooding",{}).get("quantity",0))
+	state.combined_water_quantity=state.external_water_quantity+state.owned_water_quantity
+	for key: String in ["propulsor_speed","propulsive_power","shaft_power_limit","propulsion_power_scale"]:
+		if rig._boat_state.has(key): state[key]=rig._boat_state[key]
+	_last_observed_tick=tick
+	laboratory.observe(state,{"physics_tick":tick,"native_tick":snapshot.tick_index,"physics_delta":session.bridge.fixed_delta(),
+		"render_fps":Engine.get_frames_per_second(),"simulation_ms":snapshot.simulation_time_ms})
+
 func refresh(context: Dictionary) -> void:
 	var rig: Variant = _rig()
 	if rig == null or owner == null or owner.wb == null: return
@@ -516,12 +562,18 @@ func refresh(context: Dictionary) -> void:
 	var physics_tick := int(session.tick)
 	state.native_tick = native_tick
 	state.tick = physics_tick
+	state.external_water_quantity=int(host.latest_snapshot.lab_context.get("wave_flow",{}).get("water_quantity",0)) if host.latest_snapshot!=null else 0
+	state.owned_water_quantity=0
+	if host.latest_snapshot!=null:
+		for row: Dictionary in host.latest_snapshot.lab_context.get("workbench_gcr",{}).get("rows",[]):
+			state.owned_water_quantity+=int(row.get("flooding",{}).get("quantity",0))
+	state.combined_water_quantity=state.external_water_quantity+state.owned_water_quantity
 	state.render_fps = Engine.get_frames_per_second()
 	state.hydro = rig._hydro_observation.duplicate(true)
 	state.tow = session.pixelboat_tow_state(owner._first_boat())
 	state.tow_load = state.tow.get("load",0.0)
 	state.vessel_model = str(owner.wb.actor(owner.wb.applied,owner._first_boat()).get("model",""))
-	for key: String in ["propulsor_speed","propulsive_power","shaft_power_limit","propulsion_power_scale"]:
+	for key: String in ["throttle","wetness","propulsor_speed","propulsive_power","shaft_power_limit","propulsion_power_scale"]:
 		if rig._boat_state.has(key): state[key]=rig._boat_state[key]
 	state.depth = float(Vector2(state.get("position",Vector2.ZERO)).y)-float(round(host.world_extent.y*0.58))
 	state.physics_delta = session.bridge.fixed_delta()
@@ -565,6 +617,7 @@ func refresh(context: Dictionary) -> void:
 			["linear_velocity","Linear velocity"],["angular_velocity","Angular velocity"],["attitude","Attitude / radians"],
 			["anchor_load","Anchor load"],["drogue_load","Drogue load"],["payload_count","Remaining payloads"],
 			["tow_load","Tow-line tension"],["depth","Depth below launch waterline / cells"],["neutral_tank_fill","Estimated neutral Water fill"],
+			["throttle","Actual throttle command"],["wetness","Propeller Water contact fraction"],
 			["propulsor_speed","Stern velocity relative to Water"],["propulsive_power","Propulsive power in Water frame"],
 			["shaft_power_limit","Available shaft power"],["propulsion_power_scale","Power-limited thrust fraction"],
 			["water_mass","Internal water mass"],["body_count","Dynamic bodies"],["owned_bodies","Owned Rapier bodies including terrain"],
@@ -574,6 +627,20 @@ func refresh(context: Dictionary) -> void:
 			["collider_update_ms","Last collider maintenance / ms"],["upload_ms","CPU texture submission / ms"],
 			["submitted_bytes","Last texture submission / bytes"],["publication_mode","Publication path"]]:
 		lines.append(str(pair[1])+": "+_value(state.get(str(pair[0]))))
+	var hydro_reading: Dictionary = state.get("hydro",{})
+	lines.append("Wet-supported hull fraction: "+_value(hydro_reading.get("immersion")))
+	lines.append("Displaced wet area / cells squared: "+_value(hydro_reading.get("wet_area")))
+	for pair: Array in [["buoyancy_impulse","Hydrostatic force estimate"],["planing_impulse","Planing force estimate"],["resistance_impulse","Water resistance estimate"]]:
+		var measured: Variant = hydro_reading.get(str(pair[0]))
+		lines.append(str(pair[1])+": "+_value(measured/float(state.physics_delta) if measured is Vector2 and float(state.physics_delta)>0.0 else null))
+	var flood_reading: Dictionary = state.get("flooding",{})
+	lines.append("Aft / fore compartment Water quanta: "+_value(flood_reading.get("compartment_quantities")))
+	lines.append("Tank actual / requested fill: "+_value(flood_reading.get("tank_actual_fill"))+" / "+_value(flood_reading.get("tank_fill")))
+	lines.append("Aft / fore breach severity: "+_value(flood_reading.get("breach_a"))+" / "+_value(flood_reading.get("breach_b")))
+	lines.append("External / owned / combined Water quanta: "+_value(state.get("external_water_quantity"))+" / "+_value(state.get("owned_water_quantity"))+" / "+_value(state.get("combined_water_quantity")))
+	var tow_reading: Dictionary = state.get("tow",{})
+	lines.append("Tow state / length: "+_value(tow_reading.get("state"))+" / "+_value(tow_reading.get("length")))
+	lines.append("Winch work / brake dissipation: "+_value(tow_reading.get("winch_work"))+" / "+_value(tow_reading.get("brake_work")))
 	lines.append("Native hydromechanics receipt: "+JSON.stringify(state.get("hydro",{})))
 	lines.append("Native flooding receipt: "+JSON.stringify(state.get("flooding",{})))
 	lines.append("Physical tow: "+JSON.stringify(state.get("tow",{})))

@@ -1,0 +1,176 @@
+{
+  "adverse": {
+    "failure": "Fresh-only pressure topology census rejected restored evolved pressure Worlds; restored gas history now uses its native decoder checks and skips tick-zero census only.",
+    "logs": {
+      "checkpoint-first-census-adverse.log": {
+        "bytes": 1300,
+        "sha256": "85793f56720dc44dce089b5285cc7510d5b3dbe62d119baffcbe86da55d334a0"
+      },
+      "voyage-first-census-adverse.log": {
+        "bytes": 142820,
+        "sha256": "fd15225a2fa44839afd3a261edce4c2473d550496bbfb3f652e6e08d7e65b4fd"
+      }
+    },
+    "native_sha256": "0f88691d7c62a3761f0e9858df3ee9a21eec5a95c9c8f5740223f738dbbad6d4",
+    "source": "b2c74e550"
+  },
+  "date_utc": "2026-12-06",
+  "limitations": [
+    "No exact future Rapier trajectory claim; solver caches rebuilt.",
+    "No Current/Inertial application voyage admission.",
+    "No owner physical Windows or performance acceptance.",
+    "ASAN_OPTIONS=detect_leaks=0 in local sanitizer execution due host ptrace/LSan restriction; address and undefined-behaviour checks passed. Hosted default leak behavior unchanged.",
+    "Some local logs print the unambiguous short source aeca0791b; this receipt resolves it to the complete commit/tree."
+  ],
+  "logs": {
+    "native.log": {
+      "bytes": 39,
+      "natural_exit": 0,
+      "sha256": "af23a4190ba5174ab9c77bce7baf644228984f2a62aeb5fd69c66780686ca974"
+    },
+    "repaired/checkpoint.log": {
+      "bytes": 276,
+      "natural_exit": 0,
+      "sha256": "b8f8ecb39c644f489d9281dd82c6980a9223ec787b39c941f27f4d38f493849f"
+    },
+    "repaired/voyage.log": {
+      "bytes": 81355,
+      "natural_exit": 0,
+      "sha256": "16e55f7cc1f23bee268c03647fd920430d2eced4c037d08085f4450c436e7bbf"
+    },
+    "repaired/wave-checkpoint.log": {
+      "bytes": 444,
+      "natural_exit": 0,
+      "sha256": "dce9120e6f9d34cfd4493103d58dc8ebbceb614e18783aa57cd6cd041dcacd3b"
+    },
+    "repaired/wave-marine-voyage.log": {
+      "bytes": 40635,
+      "natural_exit": 0,
+      "sha256": "d07386fb30063e0fb7f4c5e48dc00c7a217915617b56f6d3df93ec9a045ee7cb"
+    },
+    "repaired/wave-migration.log": {
+      "bytes": 1241,
+      "natural_exit": 0,
+      "sha256": "3e3b6f6de7e49c01ceb78b178845c7a4b401fbea23d6b237234ea1262dc95c2b"
+    },
+    "sanitizer.log": {
+      "bytes": 39,
+      "natural_exit": 0,
+      "sha256": "af23a4190ba5174ab9c77bce7baf644228984f2a62aeb5fd69c66780686ca974"
+    }
+  },
+  "native_contract": "raw CYPS4/CYPS8 and exact canonical sparse masks; no wake or pressure/gas invalidation during private restore; new prepared mechanical generation",
+  "native_source_commit": "aeca0791b0960908605b37893a6745534a4a8bcc",
+  "native_source_tree": "551e0196b7a8ec410702d80e0cfc04b8bb639662",
+  "outer_contract": "pixelboats-pressure-voyage-v1 / native capsule2; C1024 and ballistic custody required; original Wave schema1/CYPS6 envelope/migration unchanged",
+  "populations": {
+    "actual_pressure_checkpoint": 663,
+    "actual_pressure_voyage": 202,
+    "authenticated_cp05_wave_migration": 58,
+    "evaluator_contract_tests": 41,
+    "native_marine_water": 36177,
+    "native_marine_water_sanitized": 36177,
+    "new_native_mask_assertions": 182,
+    "original_wave_checkpoint": 501,
+    "original_wave_marine_creator": 34,
+    "original_wave_marine_reopener": 55.0
+  },
+  "pressure_processes": [
+    {
+      "checks": 40.0,
+      "completed": true,
+      "fresh_process": true,
+      "path": "/tmp/pixelboats-pressure-voyage-native/repaired/voyages/pressure-voyage.cyboat",
+      "pid": 21.0,
+      "process_nonce": "313a7e21fa30af01aae9c9f6702e1d2b",
+      "reopener": {
+        "checks": 60.0,
+        "comparison": {
+          "conserved_continuation": true,
+          "continued_peak_load": 1215.7445443614,
+          "continued_target_distance": 35.611011505127,
+          "exact_host_masks": true,
+          "exact_internal_cells": true,
+          "exact_internal_quantity": true,
+          "exact_water_options": true,
+          "exact_world_bytes": true,
+          "exact_world_hash": true,
+          "restored_native_tick": 321.0,
+          "saved_native_tick": 321.0
+        },
+        "completed": true,
+        "fresh_process": true,
+        "pid": 210.0,
+        "process_nonce": "13ae053dfcd25c929d4e7308975d2635"
+      },
+      "solver": "pressure"
+    },
+    {
+      "checks": 40.0,
+      "completed": true,
+      "fresh_process": true,
+      "path": "/tmp/pixelboats-pressure-voyage-native/repaired/voyages/pressure_bulk-voyage.cyboat",
+      "pid": 403.0,
+      "process_nonce": "f7461fd8bd4497d24f8fc295e568cc34",
+      "reopener": {
+        "checks": 60.0,
+        "comparison": {
+          "conserved_continuation": true,
+          "continued_peak_load": 1712.97954533712,
+          "continued_target_distance": 29.8078842163086,
+          "exact_host_masks": true,
+          "exact_internal_cells": true,
+          "exact_internal_quantity": true,
+          "exact_water_options": true,
+          "exact_world_bytes": true,
+          "exact_world_hash": true,
+          "restored_native_tick": 320.0,
+          "saved_native_tick": 320.0
+        },
+        "completed": true,
+        "fresh_process": true,
+        "pid": 592.0,
+        "process_nonce": "d4f8e7b912a5589918782948db197268"
+      },
+      "solver": "pressure_bulk"
+    }
+  ],
+  "runtime": {
+    "bytes": 5871848,
+    "compiler": "14.2.0",
+    "godot_binary_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "godot_version": "4.7.stable.official.5b4e0cb0f",
+    "qualification": "GCC14.2 diagnostic override; hosted pin remains GCC13.3/ld2.42",
+    "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+    "sha256": "e04c0e95ca732dc0990ba329dce0d197664f915b78ed1de79c1b62dde4e3d731"
+  },
+  "schema": "pixelboats-pressure-voyage-local-v1",
+  "status": "local actual-engine candidate; pinned cumulative Linux/Windows and portable qualification required",
+  "voyages": {
+    "pressure-voyage.cyboat": {
+      "bytes": 9657748,
+      "sha256": "7a772c2b8266078bfe7e659bbf2799778e46a4630342f106ea97403b2d0e78c9"
+    },
+    "pressure-voyage.cyboat.reopened.cyboat": {
+      "bytes": 9657744,
+      "sha256": "b45e9ee4433b3dd148d229b85fc21391526d6a349f402f91abc94050906ecb06"
+    },
+    "pressure-voyage.cyboat.witness": {
+      "bytes": 384,
+      "sha256": "4a60579e5ef77fb4f862d7e12b1e51026517acf74a05d20c448d358ed776e271"
+    },
+    "pressure_bulk-voyage.cyboat": {
+      "bytes": 10248812,
+      "sha256": "48ebc383e6e78deb88c979e735dc4d9ea93a72127d1b6c6e9048394069a9f854"
+    },
+    "pressure_bulk-voyage.cyboat.reopened.cyboat": {
+      "bytes": 10248800,
+      "sha256": "60adf9e851240fcdb51f119a16a6086f93a5131b26884776741784533743ca03"
+    },
+    "pressure_bulk-voyage.cyboat.witness": {
+      "bytes": 384,
+      "sha256": "f3ed69590c0e63cca65dedcb91348e6a1731e6101c0c138d769e1a49169552fd"
+    }
+  },
+  "water_accounting": "External visible+overfill+ballistic and internal compartment quantity conserved throughout actual resumed towing"
+}

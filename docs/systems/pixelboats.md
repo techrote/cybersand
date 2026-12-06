@@ -235,8 +235,9 @@ force. The reservoirs are shared, so floodwater consumes usable tank capacity.
 The [Water adapter contract](pixelboats-water-adapters.md) defines Wave, Current,
 Inertial and PressureFlow occupancy, point flow and transfer semantics. PressureFlow
 now admits conservative compartment transfer in its exact volume-quantum units.
-Different laws need not produce identical trajectories. Wave remains the only
-admitted live-voyage checkpoint carrier until another format is qualified.
+Different laws need not produce identical trajectories. Explicit maritime PF and
+PF bulk profiles use a separate versioned live-voyage contract with actual host
+mask custody; generic Current/Inertial voyages remain unadmitted.
 
 Native receipts include exact total and compartment quantities, transfer ledgers,
 mass properties and a bounded 168-byte occupancy visualization. Ordinary play
@@ -334,8 +335,11 @@ inertia; a valid file checksum cannot authorize inconsistent loading fields.
 This is application continuation, not serialized Rapier solver caches or a promise
 of bit-identical future rigid-body trajectories. Existing persistent-area travel
 has its own narrower domain and must not infer support from the voyage format.
-Live voyages currently require Wave Flow. The `pixelboats-voyage-v2` envelope
-adds explicit machinery and tow state. An authenticated `pixelboats-voyage-v1`
+The Wave `pixelboats-voyage-v2` envelope adds explicit machinery and tow state.
+Experimental PF/B2 starts use `pixelboats-pressure-voyage-v1`, native capsule 2
+and an exact host-mask adjunct with a validated proxy-to-owner roster. Its
+native CYPS4/8 stream, C1024 capacity and selected law must agree; the saved
+pressure history is restored without a fresh gas census. An authenticated `pixelboats-voyage-v1`
 Wave file migrates without rewriting native checkpoint bytes, original body
 properties or definition hashes; unsupported carriers and inconsistent custody
 are refused. Held throttle, pitch, weight and reel controls reopen neutral.

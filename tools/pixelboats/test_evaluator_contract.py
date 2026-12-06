@@ -85,11 +85,76 @@ class QualificationEvidence(unittest.TestCase):
         compact_graphical = copy.deepcopy(graphical)
         compact_graphical["performance"]["pending_compact_enabled"] = True
         marine_voyage = {"suite":"pixelboats_marine_voyage","passed":True,"completed":True,
-            "fresh_process":True,"checks":34,"failures":[],"child_mode":False,"creation_only":False,
+            "fresh_process":True,"checks":37,"failures":[],"child_mode":False,"creation_only":False,
             "process_nonce":"5"*32,"source_revision":"a"*40,"native_sha256":"b"*64}
-        marine_voyage["child"] = {**marine_voyage,"checks":55,"child_mode":True,"process_nonce":"6"*32,
+        marine_voyage["child"] = {**marine_voyage,"checks":56.0,"child_mode":True,"process_nonce":"6"*32,
             "comparison":{"exact_world_bytes":True,"exact_world_hash":True,"exact_internal_cells":True,
                           "exact_internal_quantity":True,"continued_target_distance":2.0,"continued_peak_load":15.0}}
+        pressure_voyage={"suite":"pixelboats_pressure_voyage","passed":True,"completed":True,"checks":202,
+            "failures":[],"source_revision":"a"*40,"native_sha256":"b"*64,"profiles":[]}
+        for index,solver in enumerate(("pressure","pressure_bulk")):
+            profile={**marine_voyage,"suite":"pixelboats_pressure_voyage_profile","solver":solver,
+                     "checks":40.0,"process_nonce":f"{index*2+7:x}"*32}
+            profile["child"]={**marine_voyage["child"],"suite":"pixelboats_pressure_voyage_profile","solver":solver,
+                "checks":60.0,"process_nonce":f"{index*2+8:x}"*32,
+                "comparison":{**marine_voyage["child"]["comparison"],"exact_host_masks":True,
+                              "exact_water_options":True,"conserved_continuation":True}}
+            pressure_voyage["profiles"].append(profile)
+        lab_campaign={"suite":"pixelboats_lab_campaign","passed":True,"checks":192,"failures":[],
+            "owners_retired":True,"source_revision":"a"*40,"native_sha256":"b"*64,"experiments":[]}
+        for index,(identity,duration) in enumerate(qualify.LAB_SCHEDULES):
+            lab_campaign["experiments"].append({"id":identity,"duration":duration,
+                "model":"pixelboat_flood_test" if index in (8,9) else "pixelboat_motor",
+                "completed":True,"consecutive_history":True,"retained_water_ledger":True,"exact_water":True,"original_body":True,
+                "physical_ticks":duration,"native_ticks":duration-1,"observations":duration,"history":min(duration,900),
+                "initial_quantity":18500760,"final_quantity":18500760,"minimum_weight":.2,"maximum_weight":2.5,
+                "minimum_y":280.,"maximum_y":360.,"final_y":300.,"maximum_water_mass":3.36,"final_water_mass":0.,
+                "peak_anchor_load":100.,"peak_drogue_load":50.,"peak_throttle":1.,"minimum_payloads":0})
+        harbour_rescue={"suite":"pixelboats_harbour_rescue","passed":True,"checks":27,"failures":[],
+            "source_revision":"a"*40,"native_sha256":"b"*64,"headless":True,"rendered_fps":None,"operation":{
+                "completed":True,"driver_active":True,"original_roster":True,"exact_water":True,
+                "unpowered_casualty":True,"damaged_casualty":True,"body_count":11,"water_quantity":25348530,
+                "original_body_ids":list(range(1,12)),"final_body_ids":list(range(1,12)),
+                "original_casualty_body":6,"final_casualty_body":6,"casualty_instance":2,"casualty_model":"pixelboat_survey",
+                "final_water_quantity":25348530,"water_before":.26,"pump_start_water":.23,"final_water_mass":0.,
+                "peak_load":1300.,"source_y_min":291.,"source_y_max":312.,"casualty_y_min":290.,"casualty_y_max":310.,
+                "sea":297.,"coupled_steps_per_second":32.,"native_ticks":2425,"physical_ticks":2426,"tow_ticks":775,
+                "sampled_native_completions":2421,"changed_faces":2096423,"casualty_before":[380.,299.],
+                "harbour_arrival":[189.,301.],"final_position":[204.,298.],
+                "attached_line":{"state":"attached","target_instance":2},"final_line":{"state":"released","target_instance":2},
+                "final_tug":{"instance_id":1,"model":"pixelboat_tug","position":[152.,299.],"linear_velocity":[2.6,6.5]},
+                "final_casualty":{"instance_id":2,"model":"pixelboat_survey","position":[203.,299.],"linear_velocity":[-3.5,6.6]},
+                "native_step_ms":{"p50":9.6,"p95":17.7,"p99":25.},"coupled_step_ms":{"p50":29.,"p95":42.,"p99":128.},
+                "measured_phases":[{"requested":n,"physical_ticks":n,"native_ticks":n-1} for n in (45,30,1200,3)]}}
+        trench_metrics={"pixelboat_tug":{"ballast":3.5778,"trim":-.533,"start":[133.,157.6],"finish":[449.,151.76],
+            "minimum_y":151.38,"maximum_y":157.6,"maximum_pitch":.441,"minimum_immersion":.957,"maximum_speed":17.,
+            "largest_pump_budget":246,"deep":{"mean":158.6,"minimum":157.6,"maximum":159.7,"max_speed":.61,
+                "state":{"water_mass":1.85,"gravity_multiplier":1.,"attitude":.1}},
+            "ascent":{"mean":112.7,"minimum":111.9,"maximum":114.,"max_speed":1.92,
+                "state":{"water_mass":1.85,"gravity_multiplier":1.}},
+            "recovered":{"mean":102.8,"minimum":92.5,"maximum":110.,"max_speed":19.2,
+                "state":{"water_mass":0.,"gravity_multiplier":1.}},
+            "samples":[{"tick":tick,"position":[133.+tick*.26,155.],"velocity":[15.,0.],"attitude":.1,"water_mass":1.85} for tick in range(0,1200,120)]}}
+        trench_workbench={"suite":"pixelboats_trench_workbench","passed":True,"checks":34,"failures":[],
+            "source_revision":"a"*40,"native_sha256":"b"*64,"headless":True,"voyage":{
+                "scene":"coastal_trench","extent":[1024,512],"sea":297,"body_count":7,"original_roster":True,"completed":True,
+                "exact_water":True,"ordinary_f9_controls":True,
+                "initial_parameters":{"ballast":3.5778003,"trim":-.5331677,"shaft_power":420.},
+                "loading_receipts":[{"target":target,"unchanged":True,
+                    "before":{"ballast":3.5778003,"trim":-.5331677,"shaft_power":420.},
+                    "after":{"ballast":3.5778003,"trim":-.5331677,"shaft_power":420.}} for target in (345,317)],
+                "water_quantity":41633340,"final_water_quantity":41633340,"original_body_ids":list(range(1,8)),"final_body_ids":list(range(1,8)),
+                "travel":{"start":[153.8,347.3],"finish":[313.5,342.5],"horizontal_cells":159.7},"phases":[]}}
+        for label,duration,mean,low,high,immersion,water in (
+                ("descent and depth hold",1800,348.4,300.,355.,.69,1.83),
+                ("continuous submerged propulsion",1200,341.8,341.,348.,.98,2.17),
+                ("controlled ascent",1800,319.6,315.,342.,.82,1.72),
+                ("emergency surface recovery",900,311.9,300.,320.,.21,0.)):
+            trench_workbench["voyage"]["phases"].append({"label":label,"requested_ticks":duration,"physical_ticks":duration,
+                "native_ticks":duration,"exact_water":True,"final_water_quantity":41633340,"observed_native_completions":duration,
+                "minimum_y":low,"maximum_y":high,"mean_y":mean,
+                "minimum_immersion":immersion,"maximum_pitch":.4,"body":{"instance_id":1,"model":"pixelboat_tug","position":[313.,mean]},
+                "machinery":{"gravity_multiplier":1.,"water_mass":water}})
         text = {
             "test_pixelboats_legacy_import": "PIXELBOATS_LEGACY_IMPORT PASS checks=34 actual_physics_ticks=12 source_commit=99a28299703b94bb4403b27c2cfcd88852e134f1\n",
             "test_pixelboats_cruise": "PIXELBOATS_CRUISE_RESULT "+json.dumps(cruise)+"\n",
@@ -117,7 +182,19 @@ class QualificationEvidence(unittest.TestCase):
             "test_pixelboats_hydromechanics": "PIXELBOATS_HYDROMECHANICS: 81 checks, 0 failures\n",
             "test_pixelboats_maritime_hydrodynamics": "PIXELBOATS_MARITIME_HYDRODYNAMICS: 791 checks, 0 failures\n",
             "test_pixelboats_maritime_science": science_log(science_metrics()),
+            "test_pixelboats_maritime_equipment": "PIXELBOATS_MARITIME_EQUIPMENT_RESULT "+json.dumps({
+                "suite":"pixelboats_maritime_equipment","passed":True,"checks":33,"failures":[],
+                "source_revision":"a"*40,"native_sha256":"b"*64,"operation":{
+                    "completed":True,"body_count":12,"cargo_instance":3,"cargo_mass":2.6,
+                    "winch_work":11000.,"peak_load":500.,"cargo_displacement":(420**2+50**2)**.5,
+                    "submerged":[420.,390.],"lifted":[415.,312.],"delivered":[840.,340.],
+                    "native_ticks":2739,"physical_ticks":2739,"final_line":{"state":"released"}}})+"\n",
             "test_pixelboats_pose_publication": "PIXELBOATS_POSE_PUBLICATION: 3800 checks, 0 failures\n",
+            "test_pixelboats_hydro_cavities": "PIXELBOATS_HYDRO_CAVITIES: 565 checks, 0 failures\n",
+            "test_pixelboats_pressure_checkpoint": "PIXELBOATS_PRESSURE_CHECKPOINT: 663 checks, 0 failures\n",
+            "test_pixelboats_pressure_voyage": "PIXELBOATS_PRESSURE_VOYAGE_RESULT "+json.dumps(pressure_voyage)+"\n",
+            "test_pixelboats_lab_campaign": "PIXELBOATS_LAB_CAMPAIGN_RESULT "+json.dumps(lab_campaign)+"\n",
+            "test_pixelboats_harbour_rescue": "PIXELBOATS_HARBOUR_RESCUE_RESULT "+json.dumps(harbour_rescue)+"\n",
             "test_pixelboats_towing": "PIXELBOATS_TOWING: 44 checks, 0 failures\n",
             "test_pixelboats_marine_voyage": "PIXELBOATS_MARINE_VOYAGE_RESULT "+json.dumps(marine_voyage)+"\n",
             "test_pixelboats_maritime_workbench": "PIXELBOATS_MARITIME_WORKBENCH_RESULT "+json.dumps({
@@ -126,6 +203,9 @@ class QualificationEvidence(unittest.TestCase):
                     {"route":route,"body_count":count,"peak_load":15.0,"target_before":[200.0,300.0],"target_after":[180.0,300.0]}
                     for route,count in (("cargo_route",12),("archipelago",11))]})+"\n",
             "test_pixelboats_marine_operations": "PIXELBOATS_MARINE_OPERATIONS: 8767 checks, 0 failures\n",
+            "test_pixelboats_trench_workbench": "PIXELBOATS_TRENCH_WORKBENCH_RESULT "+json.dumps(trench_workbench)+"\n",
+            "test_pixelboats_trench_navigation": "PIXELBOATS_SUBMERGED_NAVIGATION: 6506 checks, 0 failures\nPIXELBOATS_SUBMERGED_NAVIGATION_METRICS "+json.dumps(trench_metrics)+"\n",
+            "test_pixelboats_submerged_navigation": "PIXELBOATS_SUBMERGED_NAVIGATION: 6506 checks, 0 failures\nPIXELBOATS_SUBMERGED_NAVIGATION_METRICS "+json.dumps({"pixelboat_survey":trench_metrics["pixelboat_tug"]})+"\n",
             "test_pixelboats_marine_flooding": "PIXELBOATS_MARINE_FLOODING: 24896 checks, 0 failures\n",
             "test_pixelboats_pressure_bulk_flooding": "PIXELBOATS_PRESSURE_BULK_FLOODING: 12451 checks, 0 failures\n",
             "test_pixelboats_pressure_bulk_mechanics": "PIXELBOATS_PRESSURE_BULK_MECHANICS: 481 checks, 0 failures\n",
@@ -176,6 +256,8 @@ class QualificationEvidence(unittest.TestCase):
         for name, marker, minimum in (
             ("test_pixelboats_maritime_hydrodynamics", "PIXELBOATS_MARITIME_HYDRODYNAMICS", 791),
             ("test_pixelboats_pose_publication", "PIXELBOATS_POSE_PUBLICATION", 3800),
+            ("test_pixelboats_hydro_cavities", "PIXELBOATS_HYDRO_CAVITIES", 565),
+            ("test_pixelboats_pressure_checkpoint", "PIXELBOATS_PRESSURE_CHECKPOINT", 663),
             ("test_pixelboats_towing", "PIXELBOATS_TOWING", 44),
             ("test_pixelboats_render_pending", "PIXELBOATS_RENDER_PENDING", 65),
             ("test_pixelboats_marine_operations", "PIXELBOATS_MARINE_OPERATIONS", 8767),
@@ -224,7 +306,9 @@ class QualificationEvidence(unittest.TestCase):
 
     def test_marine_voyage_requires_two_exact_continued_lifetimes(self):
         base = next(row["completion"] for row in self.report["results"] if row["name"] == "test_pixelboats_marine_voyage")
-        changes = [("checks", 33), ("completed", False), ("child", "checks", 54),
+        changes = [("checks", 36), ("completed", False), ("child", "checks", 55),
+            ("child", "checks", 55.5), ("child", "checks", float("nan")),
+            ("child", "checks", float("inf")), ("child", "checks", True), ("child", "checks", "55"),
             ("child", "process_nonce", base["process_nonce"]), ("child", "native_sha256", "c"*64),
             ("child", "comparison", "exact_internal_cells", False),
             ("child", "comparison", "continued_target_distance", .5),
@@ -247,6 +331,127 @@ class QualificationEvidence(unittest.TestCase):
             receipt["profiles"][0][field] = value
             with self.subTest(field=field),self.assertRaises(ValueError):
                 qualify.completion("test_pixelboats_pressure_workbench", "PIXELBOATS_PRESSURE_WORKBENCH_RESULT "+json.dumps(receipt)+"\n")
+
+    def test_pressure_voyages_require_four_exact_lifetimes_and_real_custody(self):
+        base=next(row["completion"] for row in self.report["results"] if row["name"]=="test_pixelboats_pressure_voyage")
+        for change in (("checks",201),("profiles",0,"solver","wave"),("profiles",0,"checks",39.0),
+                       ("profiles",1,"child","checks",59.999),("profiles",1,"child","checks",60.5),
+                       ("profiles",1,"child","checks",float("nan")),
+                       ("profiles",1,"child","process_nonce",base["profiles"][0]["child"]["process_nonce"]),
+                       ("profiles",1,"child","comparison","exact_host_masks",False),
+                       ("profiles",0,"child","comparison","conserved_continuation",False),
+                       ("profiles",0,"child","comparison","continued_target_distance",.5),
+                       ("profiles",1,"child","native_sha256","c"*64)):
+            receipt=copy.deepcopy(base)
+            target=receipt
+            for key in change[:-2]: target=target[key]
+            target[change[-2]]=change[-1]
+            with self.subTest(change=change),self.assertRaises(ValueError):
+                qualify.completion("test_pixelboats_pressure_voyage","PIXELBOATS_PRESSURE_VOYAGE_RESULT "+json.dumps(receipt)+"\n")
+
+    def test_harbour_rescue_requires_full_recovery_custody_and_original_physical_casualty(self):
+        base=next(row["completion"] for row in self.report["results"] if row["name"]=="test_pixelboats_harbour_rescue")
+        for change in (("checks",26),("rendered_fps",60.),("operation","completed",False),
+                       ("operation","original_roster",False),("operation","exact_water",False),
+                       ("operation","final_body_ids",list(range(2,13))),("operation","final_casualty_body",7),
+                       ("operation","original_body_ids",[1]*11),("operation","casualty_instance",3),
+                       ("operation","unpowered_casualty",False),("operation","damaged_casualty",False),
+                       ("operation","driver_active",False),("operation","changed_faces",0),
+                       ("operation","final_water_quantity",25348531),("operation","physical_ticks",1277),
+                       ("operation","measured_phases",2,"physical_ticks",1199),
+                       ("operation","measured_phases",2,"native_ticks",1198),
+                       ("operation","measured_phases",2,"requested",1199),
+                       ("operation","harbour_arrival",[270.,301.]),("operation","final_position",[240.,298.]),
+                       ("operation","water_before",.1),("operation","final_water_mass",.01),
+                       ("operation","peak_load",1.),("operation","source_y_max",291.2),
+                       ("operation","final_casualty","instance_id",3),
+                       ("operation","final_line","state","attached"),
+                       ("operation","native_step_ms","p95",float("nan")),
+                       ("operation","coupled_step_ms","p95",10.)):
+            receipt=copy.deepcopy(base)
+            target=receipt
+            for key in change[:-2]: target=target[key]
+            target[change[-2]]=change[-1]
+            with self.subTest(change=change),self.assertRaises(ValueError):
+                qualify.completion("test_pixelboats_harbour_rescue","PIXELBOATS_HARBOUR_RESCUE_RESULT "+json.dumps(receipt)+"\n")
+
+    def test_tug_submerged_population_requires_actual_continuous_navigation_and_tank_recovery(self):
+        base=next(row["completion"]["metrics"] for row in self.report["results"] if row["name"]=="test_pixelboats_trench_navigation")
+        for change in (("finish",[253.,151.]),("minimum_immersion",.9),("maximum_pitch",.65),
+                       ("minimum_y",128.),("maximum_y",180.),("deep","mean",163.),
+                       ("ascent","mean",128.),("recovered","mean",115.),
+                       ("recovered","state","water_mass",.01),("deep","state","gravity_multiplier",.5),
+                       ("samples",[]),("maximum_speed",float("nan"))):
+            receipt=copy.deepcopy(base)
+            target=receipt["pixelboat_tug"]
+            for key in change[:-2]: target=target[key]
+            target[change[-2]]=change[-1]
+            with self.subTest(change=change),self.assertRaises(ValueError):
+                qualify.completion("test_pixelboats_trench_navigation","PIXELBOATS_SUBMERGED_NAVIGATION: 6506 checks, 0 failures\nPIXELBOATS_SUBMERGED_NAVIGATION_METRICS "+json.dumps(receipt)+"\n")
+        for count,receipt in ((6505,base),(6506,{"pixelboat_survey":base["pixelboat_tug"]})):
+            with self.subTest(count=count,keys=list(receipt)),self.assertRaises(ValueError):
+                qualify.completion("test_pixelboats_trench_navigation",f"PIXELBOATS_SUBMERGED_NAVIGATION: {count} checks, 0 failures\nPIXELBOATS_SUBMERGED_NAVIGATION_METRICS "+json.dumps(receipt)+"\n")
+
+    def test_survey_submerged_population_is_independently_complete(self):
+        base=next(row["completion"]["metrics"] for row in self.report["results"] if row["name"]=="test_pixelboats_submerged_navigation")
+        for count,receipt in ((6505,base),(6506,{"pixelboat_tug":base["pixelboat_survey"]})):
+            with self.subTest(count=count,keys=list(receipt)),self.assertRaises(ValueError):
+                qualify.completion("test_pixelboats_submerged_navigation",f"PIXELBOATS_SUBMERGED_NAVIGATION: {count} checks, 0 failures\nPIXELBOATS_SUBMERGED_NAVIGATION_METRICS "+json.dumps(receipt)+"\n")
+        receipt=copy.deepcopy(base);receipt["pixelboat_survey"]["minimum_immersion"]=.8798
+        with self.assertRaises(ValueError):
+            qualify.completion("test_pixelboats_submerged_navigation","PIXELBOATS_SUBMERGED_NAVIGATION: 6506 checks, 0 failures\nPIXELBOATS_SUBMERGED_NAVIGATION_METRICS "+json.dumps(receipt)+"\n")
+
+    def test_authored_trench_requires_all_original_phases_body_ids_and_water(self):
+        base=next(row["completion"] for row in self.report["results"] if row["name"]=="test_pixelboats_trench_workbench")
+        for change in (("checks",33),("voyage","scene","mechanical_basin"),("voyage","extent",[512,512]),
+                       ("voyage","final_water_quantity",41633341),("voyage","final_body_ids",list(range(2,9))),
+                       ("voyage","exact_water",False),("voyage","ordinary_f9_controls",False),
+                       ("voyage","loading_receipts",[]),("voyage","loading_receipts",0,"after","ballast",3.6),
+                       ("voyage","loading_receipts",1,"after","trim",-.55),
+                       ("voyage","loading_receipts",1,"before","shaft_power",421.),
+                       ("voyage","loading_receipts",1,"unchanged",False),
+                       ("voyage","loading_receipts",0,"target",317),
+                       ("voyage","phases",1,"final_water_quantity",41633341),("voyage","phases",2,"observed_native_completions",0),
+                       ("voyage","phases",0,"physical_ticks",1799),("voyage","phases",1,"native_ticks",1198),
+                       ("voyage","phases",2,"requested_ticks",1799),("voyage","phases",3,"exact_water",False),
+                       ("voyage","phases",1,"minimum_immersion",.9),("voyage","phases",1,"maximum_y",369.),
+                       ("voyage","phases",2,"body","instance_id",2),
+                       ("voyage","phases",3,"mean_y",315.),("voyage","phases",3,"machinery","water_mass",.01),
+                       ("voyage","travel","horizontal_cells",120.)):
+            receipt=copy.deepcopy(base);target=receipt
+            for key in change[:-2]:target=target[key]
+            target[change[-2]]=change[-1]
+            with self.subTest(change=change),self.assertRaises(ValueError):
+                qualify.completion("test_pixelboats_trench_workbench","PIXELBOATS_TRENCH_WORKBENCH_RESULT "+json.dumps(receipt)+"\n")
+
+    def test_lab_requires_original_durations_steps_water_and_physical_outcomes(self):
+        base=next(row["completion"] for row in self.report["results"] if row["name"]=="test_pixelboats_lab_campaign")
+        for change in (("checks",191),("owners_retired",False),("experiments",base["experiments"][:-1]),
+                       ("experiments",0,"duration",899),("experiments",1,"physical_ticks",1199),
+                       ("experiments",2,"native_ticks",718),("experiments",4,"observations",479),
+                       ("experiments",0,"history",899),("experiments",1,"history",901),
+                       ("experiments",2,"consecutive_history",False),("experiments",2,"retained_water_ledger",False),
+                       ("experiments",1,"final_quantity",18500761),("experiments",3,"original_body",False),
+                       ("experiments",1,"maximum_weight",1.),("experiments",2,"minimum_weight",1.),
+                       ("experiments",7,"peak_throttle",.5),("experiments",6,"minimum_payloads",1),
+                       ("experiments",9,"maximum_water_mass",.1),("experiments",8,"final_y",float("nan"))):
+            receipt=copy.deepcopy(base)
+            target=receipt
+            for key in change[:-2]: target=target[key]
+            target[change[-2]]=change[-1]
+            with self.subTest(change=change),self.assertRaises(ValueError):
+                qualify.completion("test_pixelboats_lab_campaign","PIXELBOATS_LAB_CAMPAIGN_RESULT "+json.dumps(receipt)+"\n")
+
+    def test_equipment_requires_original_submerged_load_and_physical_delivery(self):
+        base=next(row["completion"] for row in self.report["results"] if row["name"]=="test_pixelboats_maritime_equipment")
+        for field,value in (("completed",False),("body_count",11),("cargo_mass",.2),("cargo_instance",4),
+                            ("winch_work",0.),("peak_load",float("nan")),("lifted",[420.,390.]),
+                            ("delivered",[840.,360.]),("cargo_displacement",420.),("native_ticks",662),
+                            ("final_line",{"state":"attached"})):
+            receipt=copy.deepcopy(base)
+            receipt["operation"][field]=value
+            with self.subTest(field=field),self.assertRaises(ValueError):
+                qualify.completion("test_pixelboats_maritime_equipment","PIXELBOATS_MARITIME_EQUIPMENT_RESULT "+json.dumps(receipt)+"\n")
 
     def test_authored_operations_require_real_rosters_and_motion(self):
         base = next(row["completion"] for row in self.report["results"] if row["name"] == "test_pixelboats_maritime_workbench")

@@ -111,5 +111,5 @@ static func guidance(id: String, size: Vector2i) -> String:
 		"archipelago": return "Rescue: a breached survey launch waits near x %d. Approach slowly, attach with T, and tow into harbour. Select the casualty to inspect its breach and run its bilge." % rescue_x(size)
 		"coastal_trench": return "Survey and salvage: a flooded works at x %d contains two original cargo bodies. Use Water ballast to descend, attach to cargo, and recover it to harbour." % salvage_x(size)
 		"reef_passage": return "Refloat: a damaged skiff rests near x %d. Reduce its loading or pump while pulling with a tow line. Watch the shallow shelves and actual line tension." % rescue_x(size)
-		"cargo_route": return "Working passage: an unpowered barge and submerged cargo wait near x %d. Tow or recover them to the receiving cradle at the far harbour." % rescue_x(size)
+		"cargo_route": return "Working passage: an unpowered barge and submerged cargo wait near x %d. Approach submerged cargo with the bow closest, attach through F9 Equipment, and hoist it clear of the stern propeller. Carry it to the receiving cradle at x %d; release with T." % [rescue_x(size),size.x-168]
 		_: return "T attaches or releases a nearby vessel or object. Hold Z to shorten the line; Y pays it out. H recovers your own released payload."

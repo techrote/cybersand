@@ -204,6 +204,60 @@ void water_contact_partition() {
         }
     }
 }
+void pressure_mask_checkpoint() {
+    for (const bool bulk : {false,true}) for (const unsigned workers : {1U,4U}) {
+        auto c=config(3,workers,2);
+        c.ballistic_water.enabled=true;
+        c.pressure_bulk_transport=bulk;
+        World source(c);box(source);
+        source.enable_transient_granular_wrenches(true);
+        for (int y=32;y<63;++y) for (int x=1;x<63;++x) source.set(x,y,Material::Water);
+        require(source.set_transient_obstacle(20,34,1) && source.set_transient_obstacle(21,34,7),"checkpoint source masks");
+        for (int step=0;step<8;++step) (void)source.tick();
+        const auto masks=source.capture_transient_obstacles_checkpoint();
+        const auto bytes=source.save_physical_state();
+        const auto hash=source.physical_state_hash();
+        auto restored=World::restore_physical_state(c,bytes);
+        require(restored->transient_obstacle_at(20,34)==0,"raw PF stream falsely claimed host masks");
+        restored->restore_transient_obstacles_checkpoint(masks);
+        require(restored->physical_state_hash()==hash && restored->save_physical_state()==bytes,
+            "PF host-mask adoption changed exact native bytes or physical hash");
+        const auto again=restored->capture_transient_obstacles_checkpoint();
+        require(again.occupied==masks.occupied && again.granular_wrenches &&
+            again.region.x==masks.region.x && again.region.y==masks.region.y &&
+            again.region.width==masks.region.width && again.region.height==masks.region.height,
+            "PF mask custody did not round trip exactly");
+        for (int step=0;step<32;++step) {
+            (void)source.tick();(void)restored->tick();
+            require(source.physical_state_hash()==restored->physical_state_hash(),"PF mask checkpoint lost actual future evolution");
+        }
+        for (int invalid=0;invalid<7;++invalid) {
+            auto bad=masks;
+            if (invalid==0) bad.occupied[0].second=0;
+            if (invalid==1) bad.occupied[0].second=World::kMaximumTransientBodies+1;
+            if (invalid==2) bad.occupied[0].first=4096;
+            if (invalid==3) bad.occupied.push_back(bad.occupied.back());
+            if (invalid==4) std::swap(bad.occupied[0],bad.occupied[1]);
+            if (invalid==5) bad.region.width=8193;
+            if (invalid==6) bad.region.x=std::numeric_limits<std::int64_t>::max();
+            auto target=World::restore_physical_state(c,bytes);
+            const auto retained=target->physical_state_hash();
+            bool refused=false;
+            try {target->restore_transient_obstacles_checkpoint(bad);} catch (const std::invalid_argument&) {refused=true;}
+            require(refused && retained==target->physical_state_hash() && target->transient_obstacle_at(20,34)==0,
+                "invalid pressure mask changed private destination");
+        }
+        bool refused=false;
+        const auto retained=restored->physical_state_hash();
+        try {restored->restore_transient_obstacles_checkpoint(masks);} catch (const std::invalid_argument&) {refused=true;}
+        require(refused && retained==restored->physical_state_hash(),"already installed mask owner was replaced");
+    }
+    World wave(config(0));
+    World::TransientObstacleCheckpoint masks;masks.region={0,0,64,64};
+    bool refused=false;
+    try {wave.restore_transient_obstacles_checkpoint(masks);} catch (const std::invalid_argument&) {refused=true;}
+    require(refused,"pressure adjunct modified the Wave persistence boundary");
+}
 }
 int main() {
     try {
@@ -212,6 +266,7 @@ int main() {
         evolving_exchange(3,1);evolving_exchange(3,2);
         large_pressure_repair_equivalence();
         water_contact_partition();
+        pressure_mask_checkpoint();
         std::cout<<"MARINE_WATER: "<<checks<<" checks, 0 failures\n";return 0;
     } catch (const std::exception& error) {std::cerr<<"MARINE_WATER FAILED after "<<checks<<": "<<error.what()<<'\n';return 1;}
 }

@@ -16,6 +16,7 @@
 #include <godot_cpp/variant/packed_byte_array.hpp>
 #include <godot_cpp/variant/packed_float32_array.hpp>
 #include <godot_cpp/variant/packed_int32_array.hpp>
+#include <godot_cpp/variant/packed_int64_array.hpp>
 #include <godot_cpp/variant/string.hpp>
 #include <godot_cpp/variant/vector2.hpp>
 #include <godot_cpp/variant/vector2i.hpp>
@@ -360,6 +361,7 @@ private:
     };
     struct Workbench {
         String response;
+        bool pressure_voyages = false;
         WorkbenchSample sample;
         // Reused heap-owned parse destination: no population-sized stack frame
         // or allocation during an ordinary physical publication.

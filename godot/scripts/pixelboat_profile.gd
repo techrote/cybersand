@@ -65,6 +65,8 @@ static func validate_boat(value: Variant) -> String:
 	for key: Variant in value:
 		if key=="anchor_mode":
 			if value[key] not in ["laboratory","physical"]: return "Unknown anchor mode."
+		elif key=="level_trim":
+			if not value[key] is bool: return "Tank level trim must be an explicit switch."
 		elif not NUMERIC_LIMITS.has(key): return "Unknown boat tuning field: "+str(key)
 		elif not _range(value[key],NUMERIC_LIMITS[key].x,NUMERIC_LIMITS[key].y): return "Boat parameter outside bounded range: "+str(key)
 	return ""

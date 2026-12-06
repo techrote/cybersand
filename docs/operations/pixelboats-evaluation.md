@@ -128,6 +128,15 @@ it does not silently detach a saved cable. A cable does not teleport or respawn
 the target. Foreign cargo remains in its original physical roster while towed;
 H can secure only your own released payloads back into their original cradles.
 
+For the submerged Cargo Route barrels, approach with the **bow** nearest the
+load, select that original body under **Tow and salvage**, and attach when it
+is within casting range. Winch it clear of the seabed, carry it above the
+receiving cradle's side wall, then release the cable and let it settle. A load
+held directly beneath the stern can obstruct the propeller's actual Water
+contact. The propulsion warning and Lab wetness reading distinguish that
+condition from an exhausted shaft rating. Pay out and reposition the vessel
+when the load blocks the propeller.
+
 **F9 → Flooding** separates solid ballast from Water tanks. Target fill is a
 fraction from 0 to 1; -1 leaves manual valves and bilge in control. Tank trim
 changes the fore/aft allocation. The tank rate limits actual transfer per
@@ -142,6 +151,23 @@ changes Water loading only. Check the measured position, tank quantity, ballast
 and buoyancy while descending. A blocked outlet, damage, grounded hull or
 insufficient reserve buoyancy can prevent ascent. Ordinary bilge and emergency
 emptying retain Water if the external solver cannot accept it.
+
+**Level trim with tank pump** redistributes existing Water between the two
+tanks from measured pitch and pitch rate. It shares the finite pump capacity
+with depth control. New Coastal Trench starts position their solid ballast
+from the hull's displacement geometry and enable this trim control. You can
+disable it to operate the tank trim manually. Empty tanks, an open equalizer
+or damage can leave it without enough authority to hold attitude.
+
+Sustained underwater navigation remains experimental. The Tug and Survey each
+pass the same finite-basin navigation, ascent and emergency-emptying criteria.
+A separate ordinary Workbench witness completes descent, underwater travel,
+ascent and emergency recovery in the compact authored Coastal Trench while
+retaining its original cargo and exact Water inventory. These results apply to
+the tested loading and route; they do not establish a complete underwater
+crossing of the 8192-wide expedition. Keep a recoverable voyage save before an
+extended dive. Unedited Lab fields retain their exact live values even when a
+control displays fewer decimal places.
 
 An original vessel enables the additional machinery through **Enable Water
 ballast and damage controls**. Simply opening or applying unchanged Lab values
@@ -179,8 +205,13 @@ wall-clock second; each physical integration step remains 1/60 simulation second
 The Lab exposes neutral weight, Pump, Unweight, hull angular damping and anchor
 attachment offsets independently. Wave strength, period and current are available
 under **World / vessel → Sea conditions**. Actual throughput can be lower under load.
-History is limited to 900 observed
-samples; exports are explicit per session.
+During an experiment the recorder samples each completed physical step,
+independently of the slower panel refresh. History retains the latest 900
+samples; exports are explicit per session. Alongside motion, loads, buoyancy,
+shaft work and tank state, the CSV retains the accepted native tick and the
+external, internally owned and combined Water quantities. Run the same preset
+on a fresh world when comparing hulls or loading; resetting equipment alone
+does not restore the surrounding Water or a damaged vessel.
 Unavailable measurements remain unavailable. Render FPS and cellular semantic
 steps per second are separate quantities.
 
@@ -195,15 +226,16 @@ resolve liquid slosh velocity or exact fluid momentum.
 
 Ordinary Workbench Save records an authored start. The native CYPS6 checkpoint
 additionally preserves Wave state, actuator phase and internal compartment cells.
-Live voyages currently require **Wave Flow**. PressureFlow, Current and Inertial
-Water remain playable comparisons but do not support this live-voyage format.
+Live voyages support **Wave Flow** and explicitly selected maritime
+**PressureFlow** and **PF bulk** profiles through separate versioned formats.
+Current and Inertial remain playable comparisons without application voyages.
 **PF bulk (experimental)** is a separate comparison in **World / vessel**. It
 transports coherent Water columns and falling bodies of Water using pressure
 heads and a retained downward carrier. It supports the same conservative vessel
 tanks and physical hydrodynamic consumer; it does not use the Wave travelling
-driver and does not yet admit `.cyboat` voyages. Select it before creating a fresh
-authored world. Its native checkpoints have their own strict CYPS8 identity;
-they cannot silently change into Wave or ordinary PressureFlow.
+driver. Select it before creating a fresh authored world. Its pressure-voyage-v1
+envelope preserves real host masks alongside its strict CYPS8 native identity;
+ordinary PF uses CYPS4. They cannot silently change into Wave or each other.
 **Save voyage** pauses both owners and writes the live cellular state, compartment
 water, current physical transforms and velocities, ballast, trim, equipment and
 camera into a checksummed `.cyboat` file. **Open voyage** stages a replacement and

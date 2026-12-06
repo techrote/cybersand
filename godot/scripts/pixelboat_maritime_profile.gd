@@ -43,3 +43,32 @@ static func diving_ballast(model: StringName, mass_multiplier: float = 1.0) -> f
 			var size: Vector2 = rectangle.size
 			displaced_mass += size.x*size.y*density
 	return clampf(displaced_mass-dry_mass-0.55*168.0*density,0.0,float(definition.boat_equipment.ballast_capacity))
+
+static func diving_trim(model: StringName, ballast_mass: float, mass_multiplier: float = 1.0) -> float:
+	# Balance actual full-submerged buoyancy and dry loading at level attitude.
+	# This only places the authored solid ballast along its finite rail. No
+	# runtime righting torque or automatic attitude controller is installed.
+	if model not in Boat.IDS or not is_finite(ballast_mass) or ballast_mass<=0.0 \
+		or not is_finite(mass_multiplier) or mass_multiplier<=0.0: return 0.0
+	var definition:=Boat.definition(model)
+	var density: float=Boat.hydro_defaults(model).density
+	var displaced: float=0.0
+	var buoyant_moment: float=0.0
+	var dry_mass: float=0.0
+	var dry_moment: float=0.0
+	for part: Dictionary in definition.parts:
+		var offset: Vector2=part.offset
+		var mass: float=float(part.mass)*mass_multiplier
+		dry_mass+=mass
+		dry_moment+=mass*offset.x
+		for rectangle: Dictionary in part.get("collision_rects",[{"size":part.size}]):
+			var size: Vector2=rectangle.size
+			var water_mass: float=size.x*size.y*density
+			var center: Vector2=offset+Vector2(rectangle.get("center",Vector2.ZERO)).rotated(float(part.get("angle",0.0)))
+			displaced+=water_mass
+			buoyant_moment+=water_mass*center.x
+	var rail: float=definition.boat_equipment.ballast_travel
+	if displaced<=0.0 or rail<=0.0: return 0.0
+	var neutral_water: float=clampf(displaced-dry_mass-ballast_mass,0.0,168.0*density)
+	var required_moment: float=buoyant_moment/displaced*(dry_mass+ballast_mass+neutral_water)-dry_moment
+	return clampf(required_moment/(ballast_mass*rail),-1.0,1.0)

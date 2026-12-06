@@ -337,6 +337,18 @@ public:
     // Full reservation is a construction-time option for a bounded authored
     // workspace. A sweeping mask can touch each cell of its domain at most once.
     void configure_transient_obstacles(RectI64 region, bool reserve_full_occupancy = false);
+    // Value-only adjunct for versioned host-owned PF voyages. CYPS4/CYPS8
+    // deliberately do not encode host masks. Capture is between completed
+    // ticks; restore is restricted to an unexposed PF World with no mask domain.
+    // Restoration installs exact custody without waking cells or invalidating
+    // the restored pressure/gas state. Ordinary moving masks use set/clear.
+    struct TransientObstacleCheckpoint {
+        RectI64 region{};
+        bool granular_wrenches = false;
+        std::vector<std::pair<std::uint64_t,std::uint16_t>> occupied;
+    };
+    [[nodiscard]] TransientObstacleCheckpoint capture_transient_obstacles_checkpoint() const;
+    void restore_transient_obstacles_checkpoint(const TransientObstacleCheckpoint& saved);
     [[nodiscard]] std::size_t transient_occupancy_capacity() const noexcept;
     void clear_transient_obstacles();
     [[nodiscard]] bool set_transient_obstacle(std::int64_t x, std::int64_t y,

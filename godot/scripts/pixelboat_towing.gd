@@ -276,6 +276,7 @@ func _store(link: Dictionary) -> void:
 		"source_local":[local_a.x,local_a.y],"target_local":[local_b.x,local_b.y],"length":float(link.length),
 		"winch_work":float(link.winch_work),"brake_work":float(link.brake_work),"breaks":int(link.breaks)}
 	gear.tow_view={"state":link.state,"load":float(link.load),"raw_load":float(link.raw_load),
+		"source_fitting":"bow" if local_a.distance_squared_to(Vector2(a.rig._definition.boat_equipment.anchor_attachment))<0.00000001 else "stern",
 		"source_point":Vector2(link.source_point),"target_point":Vector2(link.target_point),"target_instance":int(link.target),
 		"target_part":int(link.part),"length":float(link.length),"winch_work":float(link.winch_work),
 		"brake_work":float(link.brake_work),"breaks":int(link.breaks),"power":float(link.power),

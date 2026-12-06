@@ -21,7 +21,8 @@ const CSV_FIELDS := ["physics_tick","native_tick","elapsed_seconds","x","y","vx"
 const MARINE_CSV_FIELDS := ["vessel_model","water_solver","hydro_model","depth","attached_mass","solid_ballast","solid_trim",
 	"immersion","wet_area","froude_number","planing_force_estimate","drag_force_estimate","entry_force_estimate","restoring_torque_estimate",
 	"water_a","water_b","tank_actual_fill","tank_target_fill","tank_trim","breach_a","breach_b","water_ingress_total","water_discharge_total",
-	"tow_load","tow_length","winch_work","brake_work","propulsor_speed","propulsive_power","shaft_power_limit","propulsion_power_scale"]
+	"tow_load","tow_length","winch_work","brake_work","propulsor_speed","propulsive_power","shaft_power_limit","propulsion_power_scale",
+	"external_water_quantity","owned_water_quantity","combined_water_quantity"]
 
 var _running := false
 var _preset := ""
@@ -214,7 +215,8 @@ func observe(telemetry: Dictionary, context: Dictionary) -> void:
 	for key: String in ["native_tick","render_fps","simulation_ms"]: _finite_number(row,key,context.get(key))
 	for key: String in ["inertia","effective_weight","anchor_load","drogue_load","water_mass","angular_velocity"]:
 		_finite_number(row,key,telemetry.get(key))
-	for key: String in ["depth","attached_mass","tow_load","propulsor_speed","propulsive_power","shaft_power_limit","propulsion_power_scale"]:
+	for key: String in ["depth","attached_mass","tow_load","propulsor_speed","propulsive_power","shaft_power_limit","propulsion_power_scale",
+			"external_water_quantity","owned_water_quantity","combined_water_quantity"]:
 		_finite_number(row,key,telemetry.get(key))
 	_finite_number(row,"solid_ballast",telemetry.get("ballast"))
 	_finite_number(row,"solid_trim",telemetry.get("trim"))

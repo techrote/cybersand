@@ -2734,6 +2734,7 @@ Dictionary CyberNativeCellWorld::get_wave_flow_status() const try {
     construction["workbench_ballistic"] = world_->ballistic_water_enabled();
     construction["workbench_inertial_signed"] = world_->inertial_parameters().signed_vertical;
     construction["workbench_pressure_bulk"] = config.pressure_bulk_transport;
+    construction["workbench_pressure_voyages"] = workbench_ && workbench_->pressure_voyages;
     construction["workbench_pressure_large_repair"] = config.pressure_optimization.head_repair_cell_budget > (4U<<20U);
     construction["workbench_face_release"] = config.ballistic_water.face_release;
     construction["workbench_fine_cores"] = config.scheduling_core_size == 32;
@@ -2857,8 +2858,11 @@ Dictionary CyberNativeCellWorld::get_wave_flow_status() const try {
     out["physical_save_supported"] = world_->physical_state_format_version()!=0U &&
         !config.settled_discovery_enabled;
     out["legacy_owner_save_supported"] = !world_->wave_flow_enabled();
-    out["pixelboats_checkpoint_supported"] = workbench_ != nullptr && world_->wave_flow_enabled() &&
-        world_->physical_state_format_version()==6U && !world_->has_failed();
+    out["pixelboats_checkpoint_supported"] = workbench_ != nullptr && !world_->has_failed() &&
+        ((world_->wave_flow_enabled() && world_->physical_state_format_version()==6U) ||
+         (workbench_->pressure_voyages && world_->pressure_flow_enabled() && !world_->wave_flow_enabled() &&
+          config.pressure_gas_compartment_capacity==1024 &&
+          (world_->physical_state_format_version()==4U || world_->physical_state_format_version()==8U)));
     out["extent"] = extent_;
     return out;
 } catch (const std::exception& error) {

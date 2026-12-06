@@ -34,8 +34,10 @@ The experimental maritime [PF bulk B2 adapter](../systems/pixelboats-water-adapt
 uses a distinct transport law with the same pressure preparation and quantity
 owner. Its explicit `pressure_bulk_transport` option is false by default; it
 has downward carrier state and hash8/CYPS8. Ordinary PF formats and trajectories
-retain the contracts below. B2 does not promise PF-exact trajectories or admit
-new PixelBoats voyage formats.
+retain the contracts below. B2 does not promise PF-exact trajectories. The
+separate [versioned maritime voyage contract](../systems/pixelboats-water-adapters.md#solver-specific-voyages)
+adds explicit host-mask custody to the raw native stream; other application
+owners do not inherit that admission.
 
 **Historical reference and variant admission checkpoints:**
 

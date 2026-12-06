@@ -8,6 +8,7 @@ const WindowPolicy = preload("res://scripts/workbench_lab_window_policy.gd")
 const MAGIC := "CYBOAT1\n"
 const SCHEMA := "pixelboats-voyage-v2"
 const LEGACY_SCHEMA := "pixelboats-voyage-v1"
+const PRESSURE_SCHEMA := "pixelboats-pressure-voyage-v1"
 const MAX_BYTES := 576 * 1024 * 1024
 const TIMEOUT_USEC := 65000000
 var owner: RefCounted
@@ -74,8 +75,9 @@ func request_save(path: String) -> bool:
 	var wb: Control = owner.wb
 	if wb.busy() or owner.pending(): return _fail("Finish the current owner transaction before saving.")
 	if owner._first_boat() <= 0: return _fail("Select a Pixelboats vessel before saving a voyage.")
-	if not bool(wb.host.microscenario_liquid_setup.get("workbench_wave_flow",false)):
-		return _fail("Live voyages currently require the Wave Flow water law.")
+	if not bool(wb.host.microscenario_liquid_setup.get("workbench_wave_flow",false)) \
+			and not bool(wb.host.microscenario_liquid_setup.get("workbench_pressure_voyages",false)):
+		return _fail("Live voyages require Wave or an explicitly selected maritime PressureFlow profile.")
 	if path.is_empty(): return _fail("Choose a voyage filename.")
 	owner.laboratory.stop_experiment()
 	if not wb.host.paused and not wb.toggle_pause(): return _fail("Could not pause the running owners.")
@@ -125,7 +127,7 @@ func poll() -> void:
 		_fail("Vessel state does not agree with the completed native ownership boundary.")
 		return
 	var wb: Control = owner.wb
-	var packet := {"schema":SCHEMA,"extent":Setup.extent_of(wb.applied),
+	var packet := {"schema":PRESSURE_SCHEMA if capsule.get("schema",0)==2 else SCHEMA,"extent":Setup.extent_of(wb.applied),
 		"setup":wb.applied.duplicate(true),"capsule":capsule,"bodies":bodies,
 		"camera":{"origin":[wb.host.camera_origin.x,wb.host.camera_origin.y],
 			"size":[wb.host.current_view_size.x,wb.host.current_view_size.y],"zoom":wb._zoom,"mode":wb._camera.selected},
@@ -191,6 +193,10 @@ func _water_options() -> Dictionary:
 	var result: Dictionary = {}
 	for key: String in keys:
 		if host.microscenario_liquid_setup.has(key): result[key] = host.microscenario_liquid_setup[key]
+	if bool(host.microscenario_liquid_setup.get("workbench_pressure_voyages",false)):
+		for key: String in ["workbench_pressure_voyages","workbench_pressure_bulk","workbench_pressure_large_repair"]:
+			result[key]=bool(host.microscenario_liquid_setup.get(key,false))
+		result["pressure_gas_compartment_capacity"]=int(host.microscenario_liquid_setup.get("pressure_gas_compartment_capacity",1024))
 	return result
 
 func request_open(path: String) -> bool:
@@ -254,7 +260,7 @@ static func decode(bytes: PackedByteArray) -> Dictionary:
 	var value: Variant = bytes_to_var(body)
 	if not value is Dictionary: return {"ok":false,"error":"Voyage payload must be a value dictionary."}
 	var packet: Dictionary = value
-	if packet.get("schema","") not in [SCHEMA,LEGACY_SCHEMA] or not packet.get("setup") is Dictionary or not packet.get("extent") is Vector2i:
+	if packet.get("schema","") not in [SCHEMA,LEGACY_SCHEMA,PRESSURE_SCHEMA] or not packet.get("setup") is Dictionary or not packet.get("extent") is Vector2i:
 		return {"ok":false,"error":"Unknown voyage schema."}
 	var reason := Setup.validate(packet.setup)
 	if not reason.is_empty() or Setup.extent_of(packet.setup) != packet.extent:
@@ -263,10 +269,42 @@ static func decode(bytes: PackedByteArray) -> Dictionary:
 			or not packet.get("water_options") is Dictionary or not packet.get("visited",{}) is Dictionary:
 		return {"ok":false,"error":"Voyage owner records are incomplete."}
 	if not _loading_matches(packet): return {"ok":false,"error":"Vessel inertial loading differs from its owned cellular Water."}
+	if packet.schema == PRESSURE_SCHEMA:
+		var pressure_error := _validate_pressure_v1(packet)
+		if not pressure_error.is_empty(): return {"ok":false,"error":pressure_error}
+	elif packet.capsule.get("schema",0)==2:
+		return {"ok":false,"error":"Pressure host-mask custody requires its explicit voyage schema."}
 	if packet.schema == LEGACY_SCHEMA:
 		var migration_error := _migrate_wave_v1(packet)
 		if not migration_error.is_empty(): return {"ok":false,"error":migration_error}
 	return {"ok":true,"packet":packet}
+
+static func _validate_pressure_v1(packet: Dictionary) -> String:
+	var solver := str(packet.setup.get("pixelboats",{}).get("solver",""))
+	var bulk := solver == "pressure_bulk"
+	var format_version := 8 if bulk else 4
+	if solver not in ["pressure","pressure_bulk"] or packet.capsule.get("schema",0)!=2 \
+			or packet.capsule.get("physical_format_version",0)!=format_version \
+			or packet.capsule.get("physical_hash_version",0)!=format_version \
+			or packet.capsule.get("pressure_law","")!=("pressure_bulk_b2_maritime_v1" if bulk else "pressure_flow_v1") \
+			or packet.capsule.get("pressure_gas_capacity",0)!=1024:
+		return "Pressure voyage law, native format or gas capacity differs from its explicit profile."
+	var options: Dictionary=packet.water_options
+	if options.get("workbench_wave_flow",true)!=false or options.get("workbench_pressure_voyages",false)!=true \
+			or options.get("workbench_ballistic",false)!=true or options.get("workbench_pressure_bulk",not bulk)!=bulk \
+			or options.get("pressure_gas_compartment_capacity",0)!=1024:
+		return "Pressure voyage construction options do not retain its selected Water law."
+	if not packet.capsule.get("host_masks") is Dictionary or not packet.capsule.get("water_driver") is Dictionary:
+		return "Pressure voyage requires complete host-mask and driver custody."
+	var masks: Dictionary=packet.capsule.host_masks
+	if masks.get("schema",0)!=1 or masks.get("region")!=Rect2i(Vector2i.ZERO,packet.extent) \
+			or masks.get("granular_wrenches",false)!=true or not masks.get("occupied") is PackedInt64Array \
+			or not masks.get("roster") is PackedInt64Array or not masks.get("sha256") is String:
+		return "Pressure voyage host-mask values are missing or incompatible."
+	if not packet.capsule.water_driver.get("settings") is Dictionary \
+			or packet.capsule.water_driver.settings.get("enabled",true)!=false:
+		return "A pressure voyage cannot own a Wave actuator."
+	return ""
 
 static func _migrate_wave_v1(packet: Dictionary) -> String:
 	# Wave bytes, body poses/momenta, reservoir cells and CP05 hull definitions

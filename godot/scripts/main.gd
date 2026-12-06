@@ -814,7 +814,7 @@ func workbench_restart(candidate: Dictionary) -> bool:
 	var construction_keys: Array = FACE_TUNING + WAVE_TUNING + WAVE_SPILL_SWITCHES + WAVE_SPILL_TUNING + [
 		"workbench_wave_flow","workbench_ballistic","workbench_face_release",
 		"workbench_inertial_signed","workbench_fine_cores","workbench_worker_threads",
-		"pressure_gas_compartment_capacity","workbench_pressure_large_repair","workbench_pressure_bulk"]
+		"pressure_gas_compartment_capacity","workbench_pressure_large_repair","workbench_pressure_bulk","workbench_pressure_voyages"]
 	for key: String in construction_keys:
 		if microscenario_liquid_setup.has(key): accepted_water[key] = microscenario_liquid_setup[key]
 	_reload_failed_playable_scene.call_deferred({"workbench":candidate.duplicate(true),
@@ -986,12 +986,16 @@ func workbench_apply(candidate: Dictionary, actors: Array, rectangles: Array, ex
 		water_options["workbench_face_release"] = false
 		water_options["workbench_inertial_signed"] = false
 		water_options["workbench_pressure_bulk"] = str(candidate.pixelboats.solver) == "pressure_bulk"
-		if str(candidate.pixelboats.solver) in ["pressure","pressure_bulk"]: water_options["workbench_pressure_large_repair"]=true
-		else: water_options.erase("workbench_pressure_large_repair")
+		if str(candidate.pixelboats.solver) in ["pressure","pressure_bulk"]:
+			water_options["workbench_pressure_large_repair"]=true
+			water_options["workbench_pressure_voyages"]=true
+		else:
+			water_options.erase("workbench_pressure_large_repair")
+			water_options.erase("workbench_pressure_voyages")
 		if bool(water_options.workbench_wave_flow): water_options["workbench_wave_substeps"] = 2
 	# Preserve present values until native validation. Silently dropping a wrong
 	# type would falsely report that a different/default configuration applied.
-	for key: String in ["workbench_ballistic","workbench_inertial_signed","workbench_face_release","workbench_fine_cores","workbench_wave_flow","workbench_pressure_large_repair","workbench_pressure_bulk"]:
+	for key: String in ["workbench_ballistic","workbench_inertial_signed","workbench_face_release","workbench_fine_cores","workbench_wave_flow","workbench_pressure_large_repair","workbench_pressure_bulk","workbench_pressure_voyages"]:
 		if water_options.has(key):
 			if not water_options[key] is bool:
 				microscenario_error = key+" must be boolean; the running World is unchanged."
@@ -2725,6 +2729,8 @@ func _complete_physics_callback(_delta: float, single_step: bool,
 				else:
 					_capture_workbench_water_dependencies(physics_snapshot)
 				_record_completed_playable_course_step()
+				if shared_workbench != null and physics_snapshot != null and shared_workbench.has_method("record_pixelboat_experiment_step"):
+					shared_workbench.record_pixelboat_experiment_step(physics_snapshot)
 				_cadence_rapier_completed(cadence_step_started_usec,cadence_step_completed_usec,physics_snapshot)
 	_publish_physical_body_state()
 	if _pubpres_trace_enabled:

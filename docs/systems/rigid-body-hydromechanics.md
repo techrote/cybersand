@@ -94,8 +94,47 @@ Water contributions and identify this force policy. V1 retains its original
 responses. The change removes a second approximate Water-force owner; it does
 not turn cellular displacement into a fluid momentum solver.
 
-V2 preserves exact displaced-volume buoyancy and reports the resulting centre
-of buoyancy. Actual union extents in the hull frame supply characteristic length
+V2 bounds a narrow depleted wake's influence on the reconstructed support field.
+The complete bounded row above the global hull silhouette must contain actual
+Water, with eight consecutive Water observations above both sides and the
+middle. Any dry point, unknown/foreign mask or row wider than 256 cells disables
+the correction. This is a bounded geometric enclosure check, independent of
+authored waterline, world depth or vessel identity. Surface-piercing hulls retain
+the original v2 free-surface reconstruction.
+
+An observed depleted strip then qualifies only when actual Water closes it
+within eight cells above and below. The nearest gauge and at most three
+unobstructed outboard cells supply an observed occupancy envelope; a completely
+full cell is not required or assumed. Each actual partial occupancy contributes
+its measured missing fraction; a broad uniform partial field retains the original
+reconstruction. Surface-connected air, another liquid, a wall, another body or
+an unclosed strip does not qualify. Both nearest gauges must be observable;
+the existing one-sided and two-unknown rules remain unchanged. In this submerged
+context a solid overhang of the same prepared owner may also close the local
+pocket. Its identity alone supplies that geometric boundary; masked stored
+Water remains unread, and terrain or another owner's mask stays unknown.
+
+For `N` observed fractions, their maximum `R`, and exterior-gauge span `L`, let
+`k = min(2/L, 1/N)`. The inferred support is the larger of the nearest actual
+fraction and `(1-kN) R + k sum(wet_fraction)`. The latter is a convex combination
+with nonnegative coefficients, so the result remains between the nearest
+fraction and the largest actually observed fraction. Equivalently it retains
+the measured missing width `sum(R - wet_fraction)` with bounded spatial
+influence. Bilateral interpolation therefore does not spread a one-cell void
+across half a long hull. A depleted gauge never becomes fully occupied.
+Refilling any cell of the fixed enclosed stencil cannot lower support, even
+when that cell supplies the maximum or changes from Empty to the first Water
+quantum. The stencil stops at an obstruction; it does not stop at the first full
+cell, so the convex proof also covers changing which cell supplies the maximum. The
+observed stencil's wet-weighted velocity supplies inferred flow; the propulsor
+still samples nearby actual Water directly. No World cells, Water quantities or masks are changed. This
+is a bounded observation reconstruction, not a trapped-gas pressure model.
+`water_support_policy` identifies the rule and `narrow_cavity_gauges` reports
+its activation. `submerged_support_enclosure` reports the complete-hull gate.
+The legacy v1 reconstruction is unchanged.
+
+V2 retains exact integration of that reconstructed displaced-volume field and
+reports its centre of buoyancy. Actual union extents in the hull frame supply characteristic length
 and depth. Forward Water-relative point speed divided by `sqrt(gravity × length)`
 defines the planar Froude parameter. Planing onset changes smoothly between
 0.30 and 0.80, with pressure on the actual entering keel and its actual moment
@@ -391,6 +430,18 @@ compare sustained speed, dynamic lift against the actual attached assembly's
 weight, sampled resistance work and the motor's finite-impulse energy bound.
 They preserve the inherited fixture's cases and do not infer global conservation
 from the motor's local work bound.
+
+The [exterior cavity fixture](../../godot/tests/test_pixelboats_hydro_cavities.gd)
+retains all inherited geometry controls, then distinguishes narrow enclosed
+empty wakes from genuine free-surface air, partial Water, solid obstructions,
+unknown gauges and wholly dry surroundings. It checks a finite width-dependent
+support deficit, monotonic refill of the maximum and nearest observations on
+both short and long hulls, bounded centre-of-buoyancy shift, unchanged
+World quantity and equivalent compound covers. Broad partial fields and the
+original v1 single-column partial control remain separate from bounded v2 thin
+strips. Its painted observation controls do not establish
+fluid evolution; sustained submerged navigation supplies the separate moving
+vessel witness.
 
 The [nine-vessel scientific comparison](../../godot/tests/test_pixelboats_maritime_science.gd)
 uses every authored hull and its explicit maritime profile. Prescribed native

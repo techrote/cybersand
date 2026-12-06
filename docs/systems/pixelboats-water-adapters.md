@@ -58,8 +58,9 @@ paint and reaction replacement retire it. Owned quantity remains exact.
 ## Admission and evidence
 
 PF is an experimental reversible marine selection. The driver remains Wave-only.
-Wave voyages remain the only admitted format pending separate-process PF voyage
-qualification. Global defaults remain unchanged. Experimental PF bulk selectively
+Wave and explicitly selected maritime PF/B2 profiles have distinct versioned
+voyage contracts. Current and Inertial application voyages remain unadmitted.
+Global defaults remain unchanged. Experimental PF bulk selectively
 adopts the B2 transport from accepted #920 source
 `05e8049054bc3b7ef8c87a809ffd1c57fcba972e`: pressure heads, gas pockets,
 conservative strip passes, accelerating falling runs and surface drawdown. B1,
@@ -71,8 +72,35 @@ B2 native checkpoints use explicit hash8/CYPS8, including every downward
 carrier, with strict law/extension/velocity validation. A PF checkpoint cannot
 silently become ordinary PF or Wave. As with ordinary PF, the mechanical owner
 reinstalls its transient mask domain and body roster after native restoration.
-This native format does not admit a new PixelBoats voyage format; complete
-application voyages remain Wave-only.
+Raw native serialization alone does not admit an application voyage.
+
+## Solver-specific voyages
+
+`pixelboats-pressure-voyage-v1` uses native capsule schema 2 for ordinary PF
+CYPS4 or B2 CYPS8, C1024 gas capacity and the enabled ballistic custody format.
+Fresh explicit maritime pressure starts select `workbench_pressure_voyages`;
+generic PF owners retain their previous checkpoint refusal. Wave keeps capsule
+schema 1/CYPS6 and its unchanged `pixelboats-voyage-v2` envelope and v1 migration.
+
+The pressure capsule adds the actual sparse occupied body masks, their region,
+granular-wrench mode and complete proxy-to-owner roster. A canonical SHA binds
+that adjunct. Restoration validates every reference against the new prepared
+mechanical owner, installs masks into its private empty domain without waking
+cells or invalidating gas, and verifies the complete native physical hash.
+The evolved gas table passes the native decoder's capacity and consistency
+checks; it is not reconstructed by the separate tick-zero authoring census.
+No prior live World or generation-fenced command acquires authority through a
+failed restore. Pressure voyages cannot restore a Wave actuator.
+
+Local pinned-Godot witnesses passed 663 actual native-adapter checks and 202
+two-law fresh-process voyage checks (40 creator and 60 reopener per law).
+They retain exact native bytes/hash, host masks, compartment cells and quantity,
+Water options, damage and tow ownership, then continue actual finite-force
+towing with conservative total Water. The original Wave checkpoint and actual
+CP05 migration populations remain intact. These are local compiler-drift
+results; exact pinned cumulative Linux/Windows and portable qualification remain
+release gates. The dated [local receipt](../audits/pixelboats-maritime-004/pressure-voyage-local.json)
+records source/runtime identities, adverse history and limitations.
 
 `make marine-water-test` exercises four laws, three PF variants, actual pressure
 overfill, opposed inlet flow, immutable refusals and 160 evolving ticks with

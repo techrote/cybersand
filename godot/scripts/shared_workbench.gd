@@ -1050,6 +1050,9 @@ func _poll_flatten() -> void:
 	message = "Flattened %s · %d bytes (2/cell). Earlier history discarded; live World unchanged. Save start when ready." % [
 		str(_material_baseline.extent),_material_baseline.cells.size()]
 
+func record_pixelboat_experiment_step(snapshot: CyberSimulationSnapshot) -> void:
+	pixelboats.laboratory.record_completed_step(snapshot)
+
 func _exit_tree() -> void:
 	pixelboats.shutdown()
 	if actor_interaction != null: actor_interaction.cancel("closed")
