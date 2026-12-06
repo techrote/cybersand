@@ -244,7 +244,7 @@ jobs:
           import os,subprocess
           from pathlib import Path
           out=Path('build/mainline/import');out.mkdir(parents=True)
-          scripts=['scripts/main.gd','tests/test_mainline_feature_authoring.gd','tests/test_mainline_feature_water.gd','tests/test_mainline_feature_strata_controls.gd']
+          scripts=['scripts/main.gd','tests/test_mainline_feature_authoring.gd','tests/test_mainline_feature_water.gd','tests/test_mainline_feature_strata_controls.gd','tests/test_mainline_feature_water_selection.gd']
           cases=[('import',['--editor','--import'])]+[(Path(s).stem,['--script','res://'+s,'--check-only']) for s in scripts]
           for name,flags in cases:
               log=out/(name+'.log')
@@ -353,7 +353,7 @@ jobs:
           import os,subprocess
           from pathlib import Path
           out=Path('build/mainline/import');out.mkdir(parents=True)
-          scripts=['scripts/main.gd','tests/test_mainline_feature_authoring.gd','tests/test_mainline_feature_water.gd','tests/test_mainline_feature_strata_controls.gd']
+          scripts=['scripts/main.gd','tests/test_mainline_feature_authoring.gd','tests/test_mainline_feature_water.gd','tests/test_mainline_feature_strata_controls.gd','tests/test_mainline_feature_water_selection.gd']
           cases=[('import',['--editor','--import'])]+[(Path(s).stem,['--script','res://'+s,'--check-only']) for s in scripts]
           for name,flags in cases:
               log=out/(name+'.log')

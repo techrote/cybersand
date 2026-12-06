@@ -16,7 +16,7 @@ protocol; the broad Linux/Windows gate needed the same explicit registration.
 
 `tools/ci/mainline_feature_context.py` expands those three discovered scripts to
 the existing ten processes. No other discovered fixture is removed. The current
-inventory is 696 Linux cases and 664 Windows-applicable cases; the planner derives
+inventory is 697 Linux cases and 665 Windows-applicable cases; the planner derives
 these from source rather than accepting a reduced hardcoded count.
 
 | Fixture | Required processes | Isolation |
@@ -24,6 +24,13 @@ these from source rather than accepting a reduced hardcoded count.
 | Authoring | Scalar, native-single and native-burst, each author then fresh reopen | Three indivisible ordered pairs, one fresh profile per pair |
 | Water | Scalar, native-single and native-burst | One fresh profile per process |
 | Strata controls | One complete interaction process | One fresh profile |
+| Native paint selection correction | One additional 69-check Apply/refusal/Restore/Load process | One additional fresh profile |
+
+The later [retained paint-selection correction](water-paint-selection-review.md)
+adds its standalone graphical regression to the same explicit registration. It
+supplements the complete original ten processes; none is replaced. Its reader
+requires native choice retention, unchanged refusal ownership, fresh authored
+selection on Restore/Load, saved-policy equality and its actual framebuffer.
 
 Every process retains the 1,200-second graphical watchdog, actual Compatibility
 graphics and Windows ANGLE selection. Authoring retains the primary `--workbench`
@@ -51,10 +58,14 @@ provenance; it does not promote a production runtime pointer.
 
 ## Executed controls and remaining execution
 
-The parent executed the six focused registration/custody controls, including
+The parent executed seven focused registration/custody controls, including
 wrong-source/native, missing receipt, changed runtime, reused context and failed
 producer controls. The specialist independently repeated all six successfully.
-These synthetic negative controls qualify runner rejection behavior only.
+The seventh adds selection-loss, false-restore and changed-refusal rejection.
+These synthetic negative controls qualify runner rejection behavior only. The
+new selection reader also accepted C's actual corrected 69-check receipt and
+1920×1080 capture with their original source/runtime identity; that is readback
+of existing evidence, not another application execution.
 
 The existing Linux runner controls completed with **115 passed and one original
 Windows process-observation test skipped** on Linux. The existing Windows-runner

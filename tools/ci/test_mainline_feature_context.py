@@ -15,8 +15,8 @@ class RegistrationTests(unittest.TestCase):
         self.cases = [case for case in runner.discover_cases() if subject.registered(case.name)]
 
     def test_full_protocol_and_all_other_discovered_fixtures_remain(self):
-        self.assertEqual(len(self.cases), 10)
-        self.assertEqual(set(subject.ROUTES.values()), set(subject.contracts(runner.ROOT).PLAN))
+        self.assertEqual(len(self.cases), 11)
+        self.assertEqual(set(subject.ROUTES.values()), set(subject.contracts(runner.ROOT).PLAN) | {("selection", "native-burst", "interaction")})
         expected = {path.stem for path in (runner.ROOT / "godot/tests").glob("test_*.gd")} - set(subject.SCRIPTS.values())
         actual = {case.name for case in runner.discover_cases()} - subject.GRAPHICAL_CASES - {"scene", "profile_native_world", "profile_scheduler"}
         self.assertEqual(expected, actual)
@@ -35,7 +35,7 @@ class RegistrationTests(unittest.TestCase):
     def test_author_reopen_pairs_cannot_split_or_reverse(self):
         shards, _ = runner.build_shard_plan(self.cases, 7)
         names = [[case.name for case in shard] for shard in shards]
-        self.assertEqual(sum(map(len, names)), 10)
+        self.assertEqual(sum(map(len, names)), 11)
         for author, reopen in subject.PAIRS:
             groups = [row for row in names if author in row or reopen in row]
             self.assertEqual(len(groups), 1)
@@ -52,7 +52,7 @@ class RegistrationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             output = Path(folder)
             contexts = runner.architecture_context.prepare_contexts(self.cases, output)
-            self.assertEqual(len({row["APPDATA"] for row in contexts.values()}), 7)
+            self.assertEqual(len({row["APPDATA"] for row in contexts.values()}), 8)
             for author, reopen in subject.PAIRS:
                 self.assertEqual(contexts[author], contexts[reopen])
                 writer = {"name": author, "role": "case", "status": "failed"}
@@ -105,6 +105,29 @@ class RegistrationTests(unittest.TestCase):
             process["skip_messages"] = ["SKIP"]
             with self.assertRaisesRegex(RuntimeError, "complete naturally"):
                 subject.capture(name, process, output, runner.ROOT, before)
+
+    def test_selection_refuses_lost_choice_false_restore_or_changed_refusal(self):
+        module = subject.contracts(runner.ROOT)
+        source = {"source_commit": "a" * 40, "source_tree": "b" * 40}
+        states = {name: {"authored": 2, "editor": 2 if name in ("restored", "loaded") else 31,
+                         "picker": 2 if name in ("restored", "loaded") else 31,
+                         "generation": generation, "policy": [1] if name in ("before", "loaded") else [2]}
+                  for name, generation in (("before", 1), ("retained", 2), ("refused", 2), ("restored", 3), ("loaded", 4))}
+        receipt = {"schema": "mainline-feature-water-selection-v1", "source": source["source_commit"],
+                   "tree": source["source_tree"], "native_sha256": "c" * 64, "assertions": 69,
+                   "failures": 0, "display": "Windows", "selections": states,
+                   "captures": [{"name": "retained-selection-fresh-load", "screenshot": "selection.png"}]}
+        footer = {"assertions": 69, "failures": 0, "selections": list(states)}
+        # Separate image-byte controls remain. These synthetic records exercise
+        # semantic rejection only and never stand in for application execution.
+        with mock.patch.object(module, "png", return_value={"scope": "synthetic control"}):
+            subject.selection_receipt(module, receipt, footer, source, {"native_sha256": "c" * 64}, Path("unused"))
+            for name, field, value in (("retained", "editor", 2), ("loaded", "picker", 31),
+                                       ("refused", "generation", 3), ("loaded", "policy", [2])):
+                changed = deepcopy(receipt)
+                changed["selections"][name][field] = value
+                with self.assertRaises(RuntimeError):
+                    subject.selection_receipt(module, changed, footer, source, {"native_sha256": "c" * 64}, Path("unused"))
 
 
 if __name__ == "__main__":

@@ -12,13 +12,15 @@ import sys
 
 ARMS = ("scalar", "native-single", "native-burst")
 SCRIPTS = {"authoring": "test_mainline_feature_authoring",
-           "water": "test_mainline_feature_water", "strata": "test_mainline_feature_strata_controls"}
+           "water": "test_mainline_feature_water", "strata": "test_mainline_feature_strata_controls",
+           "selection": "test_mainline_feature_water_selection"}
 ROUTES = {
     **{SCRIPTS["authoring"] + "_" + arm.replace("-", "_") + "_" + phase:
        ("authoring", arm, phase) for arm in ARMS for phase in ("author", "reopen")},
     **{SCRIPTS["water"] + "_" + arm.replace("-", "_"):
        ("water", arm, "interaction") for arm in ARMS},
     SCRIPTS["strata"]: ("strata", "scalar", "interaction"),
+    SCRIPTS["selection"]: ("selection", "native-burst", "interaction"),
 }
 GRAPHICAL_CASES = frozenset(ROUTES)
 PAIRS = tuple(tuple(name for name, route in ROUTES.items()
@@ -90,7 +92,7 @@ def contracts(root: Path):
     module = importlib.import_module("run_interactions")
     if Path(module.__file__).resolve() != directory / "run_interactions.py":
         raise RuntimeError("Foreign cumulative receipt reducer")
-    if tuple(ROUTES.values()) != module.PLAN:
+    if tuple(ROUTES.values()) != module.PLAN + (("selection", "native-burst", "interaction"),):
         raise RuntimeError("Broad-suite cumulative population differs from the dedicated campaign")
     return module
 
@@ -170,9 +172,11 @@ def capture(name: str, process: dict, output: Path, root: Path, before: dict, wr
                    "Cumulative case source/runtime changed during execution")
     kind, arm, phase = ROUTES[name]
     evidence = (output / (name + "-artifacts")).resolve()
-    footer = module.terminal_marker(output / process["log"], module.MARKERS[kind])
+    marker = "MAINLINE_FEATURE_WATER_SELECTION " if kind == "selection" else module.MARKERS[kind]
+    footer = module.terminal_marker(output / process["log"], marker)
     receipt_path = evidence / ("authoring-" + phase + ".json" if kind == "authoring" else
-                               "mainline-feature-water.json" if kind == "water" else "strata-controls.json")
+                               "mainline-feature-water.json" if kind == "water" else
+                               "mainline-feature-water-selection.json" if kind == "selection" else "strata-controls.json")
     receipt = module.read_json(receipt_path)
     source, runtime = before["source"], {"native_sha256": before["native_sha256"]}
     if kind == "authoring":
@@ -194,6 +198,8 @@ def capture(name: str, process: dict, output: Path, root: Path, before: dict, wr
                        "Reported engine PID was not observed in the launched process tree")
     elif kind == "water":
         captures = module.water_receipt(receipt, footer, arm, source, runtime, evidence)
+    elif kind == "selection":
+        captures = selection_receipt(module, receipt, footer, source, runtime, evidence)
     else:
         captures = module.strata_receipt(receipt, footer, source, evidence)
     return {"schema": "mainline-feature-broad-case-v1", "route": [kind, arm, phase],
@@ -202,3 +208,37 @@ def capture(name: str, process: dict, output: Path, root: Path, before: dict, wr
             "source_ledger": before["source_ledger"], "receipt": str(receipt_path),
             "receipt_sha256": module.sha(receipt_path), "captures": captures,
             "source_and_runtime_unchanged": True}
+
+
+def selection_receipt(module, receipt, footer, source, runtime, evidence):
+    """Retain the additional control's Apply/refusal/fresh Restore/Load boundaries."""
+    module.require(receipt.get("schema") == "mainline-feature-water-selection-v1"
+                   and receipt.get("source") == source["source_commit"] and receipt.get("tree") == source["source_tree"]
+                   and receipt.get("native_sha256") == runtime["native_sha256"], "Wrong-source native paint selection control")
+    module.require(type(receipt.get("assertions")) is int and receipt["assertions"] >= 69
+                   and receipt.get("failures") == 0 and footer.get("assertions") == receipt["assertions"]
+                   and footer.get("failures") == 0 and receipt.get("display") in ("X11", "Wayland", "Windows"),
+                   "Incomplete graphical native selection control")
+    names = {"before", "retained", "refused", "restored", "loaded"}
+    states = receipt.get("selections", {})
+    module.require(set(states) == names and len(footer.get("selections", [])) == 5
+                   and set(footer["selections"]) == names, "Native selection control dropped a boundary")
+    authored = states["before"].get("authored")
+    module.require(type(authored) is int and authored != 31, "Native-only material must challenge the legacy authored boundary")
+    for name in names:
+        row = states[name]
+        expected = authored if name in ("restored", "loaded") else 31
+        module.require(row.get("authored") == authored and row.get("editor") == expected
+                       and row.get("picker") == expected and module.positive(row.get("generation")),
+                       "Native paint choice or authored selection changed at " + name)
+    module.require(states["retained"]["generation"] > states["before"]["generation"]
+                   and states["refused"]["generation"] == states["retained"]["generation"]
+                   and states["restored"]["generation"] > states["retained"]["generation"]
+                   and states["loaded"]["generation"] > states["restored"]["generation"]
+                   and states["refused"].get("policy") == states["retained"].get("policy")
+                   and states["loaded"].get("policy") == states["before"].get("policy"),
+                   "Native selection owner/refusal or saved-policy boundary differs")
+    captures = receipt.get("captures", [])
+    module.require(len(captures) == 1 and captures[0].get("name") == "retained-selection-fresh-load",
+                   "Native selection graphical evidence is incomplete")
+    return {captures[0]["screenshot"]: module.png(evidence, captures[0]["screenshot"])}
