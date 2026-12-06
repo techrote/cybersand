@@ -53,6 +53,8 @@ Get-ChildItem Env: | Where-Object {$_.Name.StartsWith('CYBERSAND_')} | ForEach-O
 $env:CYBERSAND_SOURCE_REVISION=$ExpectedSource
 $env:MEGAFLORA_SOURCE_SHA=$ExpectedSource
 $env:MEGAFLORA_EXPECTED_NATIVE_SHA256=$m.native_sha256
+# A caller's diagnostic scene filter must never narrow portable qualification.
+Remove-Item Env:MEGAFLORA_007_SCENE -ErrorAction SilentlyContinue
 $engine=Join-Path $package 'Godot_v4.7-stable_win64_console.exe'
 & $engine --headless --audio-driver Dummy --path $project --editor --import --quit *> (Join-Path $run 'import.log')
 if ($LASTEXITCODE -ne 0) {throw 'Private import failed'}
@@ -76,6 +78,32 @@ New-Item -ItemType Directory -Force $env:MEGAFLORA_APP_EVIDENCE_DIR | Out-Null
 & $engine --audio-driver Dummy --rendering-method gl_compatibility --rendering-driver opengl3_angle --max-fps 30 --path $project --script "res://tests/test_living_landscapes_$($test)_app.gd" *> (Join-Path $Evidence "app-$test.log")
 $results["app_$test"]=$LASTEXITCODE
 $results.historical_app_006='FAIL_RETAINED_A50E9AAD_3870_OF_4096_AT_1200_749S'
+# 007 adds cut/Undo/reopen under a longer functional watchdog. Admission still
+# requires the original 006 deadlines, independently reduced from actual rows.
+$results.original_deadlines=1
+try {
+ $observed=Get-Content -LiteralPath (Join-Path $env:MEGAFLORA_APP_EVIDENCE_DIR 'megaflora-app-readback.json') -Raw | ConvertFrom-Json
+ if (-not $observed.ok -or -not $observed.native_backend -or $observed.display -eq 'headless' -or $observed.failures.Count -ne 0) {throw 'Actual graphical Workbench did not pass'}
+ if ($observed.source_identity.source_sha -cne $ExpectedSource -or $observed.source_identity.native_sha256 -cne $m.native_sha256) {throw 'Graphical source/runtime identity differs'}
+ $rows=@($observed.workbench_frame_observations)
+ $scenes=@($observed.landscapes)
+ if ($rows.Count -ne 8 -or $scenes.Count -ne 8 -or $observed.frames.Count -ne 8 -or $observed.comparison_frames.Count -ne 8) {throw 'Incomplete eight-landscape graphical population'}
+ if (@($rows.scene | Select-Object -Unique).Count -ne 8 -or @(Compare-Object @($rows.scene | Sort-Object) @($scenes.scene | Sort-Object) -CaseSensitive).Count -ne 0) {throw 'Landscape population identity differs'}
+ foreach ($row in $rows) {
+  $large=$row.scene -in @('megaflora006-redwood-valley','megaflora006-redwood-ravine')
+  $ticks=if ($large) {4096} else {2048}
+  $deadline=if ($large) {1200} else {600}
+  if (-not $row.completed_window -or $row.target_semantic_ticks -ne $ticks -or $row.semantic_ticks -lt $ticks -or $row.historical_deadline_seconds -ne $deadline -or $row.elapsed_seconds -gt $deadline -or -not $row.historical_deadline_passed) {throw "Original graphical deadline failed: $($row.scene)"}
+ }
+ foreach ($scene in $scenes) {
+  if (-not $scene.ordinary_workbench -or -not $scene.authored_save_reopen -or -not $scene.ordinary_eraser_cut.undo_restored_material -or $scene.ordinary_eraser_cut.after_material -ne 0) {throw 'Incomplete cut/Undo/authored-reopen witness'}
+ }
+ $results.original_deadlines=0
+} catch {
+ $_ | Out-String | Set-Content (Join-Path $Evidence 'graphical-reduction-error.txt')
+}
 $results | ConvertTo-Json | Set-Content (Join-Path $Evidence 'execution.json')
 Verify-Package
-if (@($results.Values | Where-Object {$_ -ne 0}).Count -ne 0) {throw 'One or more independent graphical/recipe gates failed'}
+# Historical annotations retain their failures without becoming executable
+# exit codes. Only the actual current process/reduction results gate this run.
+if ($results.recipes -ne 0 -or $results["app_$test"] -ne 0 -or $results.original_deadlines -ne 0) {throw 'One or more independent graphical/recipe gates failed'}

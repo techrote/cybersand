@@ -3,8 +3,10 @@
 The original admission failures travel in the manifest. No admission claim
 is inferred from construction or successful extraction."""
 import argparse
+import configparser
 import hashlib
 import json
+import os
 from pathlib import Path, PurePosixPath
 import re
 import shutil
@@ -14,7 +16,7 @@ import tempfile
 import zipfile
 
 NATIVE = "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll"
-RAPIER = "godot/addons/godot_rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll"
+RAPIER_LOCK = "godot/third_party/rapier2d.lock.json"
 MANIFEST = "candidate-manifest.json"
 ENGINE = "Godot_v4.7-stable_win64"
 MISSION = "MEGAFLORA-LIVING-LANDSCAPES-ADMISSION-CLOSURE-007"
@@ -56,11 +58,65 @@ def verify(root, source):
     need(m["source_commit"] == source and m["mission"] == MISSION and m["disposition"] == "Draft/HOLD", "source/disposition mismatch")
     need(m["files_sha256"] == inventory(root), "package inventory mismatch")
     need(digest(root / NATIVE) == m["native_sha256"], "native digest mismatch")
+    if m.get("schema", 1) >= 2:
+        dependency = m["rapier_dependency"]
+        safe(dependency["path"])
+        need(digest(root/dependency["path"]) == dependency["sha256"]
+             and (root/dependency["path"]).stat().st_size == dependency["bytes"],
+             "packaged Rapier dependency differs")
     need(m["physical_owner_acceptance"] is False and m["runtime_publication_eligible"] is False, "inadmissible promotion")
     return m
 
 def git(root, *args):
     return subprocess.check_output(["git", "-C", str(root), *args])
+
+def rapier_dependency(src, source):
+    """Resolve the frozen selected addon, then bind its descriptor and LFS bytes.
+
+    The build-time candidate lock is not the selection authority. The retained
+    Rapier dependency lock selects the Windows override and its provenance.
+    No directory-name guessing or fallback to a moving release is permitted.
+    """
+    inputs = {}
+    def frozen(path):
+        safe(path)
+        data = git(src, "show", source+":"+path)
+        inputs[path] = hashlib.sha256(data).hexdigest()
+        return data
+    lock = json.loads(frozen(RAPIER_LOCK))
+    need(lock["selection_status"] == "vendored-and-selected", "Rapier selection differs")
+    descriptor = lock["expected_gdextension"]
+    addon = lock["expected_addon_directory"]
+    need(descriptor.startswith("res://") and addon.startswith("res://"), "Rapier descriptor is not project-local")
+    descriptor = "godot/"+descriptor.removeprefix("res://")
+    addon = "godot/"+addon.removeprefix("res://")
+    need(str(PurePosixPath(descriptor).parent) == addon, "Rapier directory differs from descriptor")
+    config = configparser.ConfigParser(interpolation=None)
+    config.read_string(frozen(descriptor).decode("utf-8"))
+    debug = json.loads(config["libraries"]["windows.debug.x86_64"])
+    release = json.loads(config["libraries"]["windows.release.x86_64"])
+    need(debug == release and debug.startswith("bin/") and debug.endswith(".dll"), "Rapier Windows library selection differs")
+    artifact = str(PurePosixPath(addon)/debug)
+    safe(artifact)
+    provenance_path = lock["runtime_overrides"]["windows"]
+    provenance = json.loads(frozen(provenance_path))
+    need(provenance["artifact"] == artifact, "Rapier runtime artifact differs from descriptor")
+    pointer = frozen(artifact).decode("ascii")
+    oid = re.fullmatch(r"version https://git-lfs.github.com/spec/v1\noid sha256:([0-9a-f]{64})\nsize ([0-9]+)\n", pointer)
+    need(oid is not None, "Rapier source is not an exact LFS pointer")
+    need(provenance["sha256"] == oid[1] and provenance["size"] == int(oid[2]), "Rapier provenance differs from frozen LFS pointer")
+    record = provenance["build_record"]
+    build_lock_path = "third_party/rapier-bvh-build.lock.json"
+    build_lock = json.loads(frozen(build_lock_path))
+    need(record["build_inputs"] == build_lock and record["build_lock_sha256"] == inputs[build_lock_path], "Rapier build lock differs from published receipt")
+    need(build_lock["addon_tag"] == lock["rapier_tag"], "Rapier selected version differs")
+    need(record["artifacts"][PurePosixPath(artifact).name] == oid[1], "Rapier build output differs")
+    for path, expected in provenance["source_inputs"].items():
+        need(hashlib.sha256(frozen(path)).hexdigest() == expected, "Rapier build input differs: "+path)
+    return {"path": artifact, "sha256": oid[1], "bytes": int(oid[2]),
+            "descriptor": descriptor, "provenance": provenance_path,
+            "addon_tag": build_lock["addon_tag"], "crate_version": build_lock["crate_version"],
+            "source_inputs_sha256": inputs}
 
 def copy_lfs(src, p, out, source):
     # Frozen candidate source receipts can deliberately bind an LFS POINTER.
@@ -101,12 +157,14 @@ def build(a):
     c = read(candidate/"material-audition-candidate.json")
     need(c["source_commit"]==a.source and c["source_tree"]==git(src,"rev-parse","HEAD^{tree}").decode().strip(), "candidate provenance differs")
     need(digest(candidate/Path(NATIVE).name)==c["native_sha256"],"candidate DLL differs")
+    rapier = rapier_dependency(src, a.source)
+    science_apparatus = a.science_apparatus_source or a.apparatus_source
     r = read(science/"report.json")
     s = read(science/"summary.json")
-    need(r["candidate"]==a.source and r["apparatus_ref"]==a.apparatus_source
+    need(r["candidate"]==a.source and r["apparatus_ref"]==science_apparatus
          and r["status"]=="executed-pending-independent-review", "unexpected recovered science build")
     need(s["status"]=="PASS-SUCCESSORS-HISTORICAL-FAILURE-RETAINED"
-         and s["candidate_source"]==a.source and s["apparatus_ref"]==a.apparatus_source
+         and s["candidate_source"]==a.source and s["apparatus_ref"]==science_apparatus
          and s["successor_requirements"]=={"fixed-time-disturbance":"PASS","matched-post-damage":"PASS"}
          and s["historical_refusals"]==4
          and s["original_requirement_outcomes"]=={"botanical-original-costs":"FAIL","original-early-cut-rest-precondition":"FAIL"},
@@ -117,7 +175,7 @@ def build(a):
     with tempfile.TemporaryDirectory() as tmp:
         tar = Path(tmp)/"source.tar"
         with tar.open("wb") as f:
-            subprocess.run(["git","-C",str(src),"archive","--format=tar",a.source,"godot","materials","examples/worldgen","THIRD_PARTY_NOTICES.md","LICENSE_STATUS.md","third_party","native/include","native/src","native/bench/megaflora_scale.cpp","native/bench/megaflora_recovery_admission_007.cpp","docs/operations/megaflora/living-landscapes-admission-007"],stdout=f,check=True)
+            subprocess.run(["git","-C",str(src),"archive","--format=tar",a.source,"godot","materials","examples/worldgen","THIRD_PARTY_NOTICES.md","LICENSE_STATUS.md","third_party","native/include","native/src","native/bench/megaflora_scale.cpp","native/bench/megaflora_recovery_admission_007.cpp","docs/operations/megaflora/living-landscapes-admission-007"],stdout=f,check=True,env={**os.environ,"GIT_LFS_SKIP_SMUDGE":"1"})
         with tarfile.open(tar) as z:
             for member in z:
                 if member.isdir():
@@ -135,7 +193,7 @@ def build(a):
                     shutil.copyfileobj(f,o)
     (out/NATIVE).parent.mkdir(parents=True,exist_ok=True)
     shutil.copyfile(candidate/Path(NATIVE).name,out/NATIVE)
-    copy_lfs(src,RAPIER,out,a.source)
+    copy_lfs(src,rapier["path"],out,a.source)
     copy_lfs(src,"godot/tools/gentek_reciprocal.exe",out,a.source)
     shutil.copytree(candidate,out/"qualification/candidate")
     n=out/"native-comparison"
@@ -162,7 +220,7 @@ def build(a):
     for name,mode in (("Open Workbench","Open"),("Verify Package","Verify"),("Run Scientific Recovery","Science"),("Compare Native","Compare")):
         (out/(name+".cmd")).write_bytes(('@echo off\r\nsetlocal\r\ncd /d "%~dp0"\r\npowershell.exe -NoLogo -NoProfile -File "%~dp0owner.ps1" -Mode '+mode+' -ExpectedSource '+a.source+'\r\nset "result=%errorlevel%"\r\npause\r\nexit /b %result%\r\n').encode("ascii"))
     (out/"READ-ME.md").write_text("# CyberSand Living Landscapes 007 — Draft/HOLD\n\nExtract the entire ZIP. Run Verify Package.cmd, then Open Workbench.cmd. All authored gallery sources are retained (23 original + eight additions); graphical qualification remains pending. Private copies and a persistent sibling profile hold edits/saves; the delivered payload stays unchanged. Authored-start reopening is not exact live-state continuation.\n\nRun Scientific Recovery.cmd for both prospective protocols, one and four workers, control and candidate. Compare Native.cmd runs the unchanged historical scale executable on a non-refusal benchmark. Results are raw observations, not automatic admission passes. The original tick-8192 global-rest failure remains FAIL. Frozen-source MSVC successor science passed independent review; the earlier Windows CRLF recipe-serialization preflight failure remains retained historical evidence. The previous Windows graphical deadline failure also remains historical evidence until this archive's independent fresh-extraction consumer completes. This is an evaluation package, not a production runtime. No compiler, Python or Git is needed for ordinary Workbench or bundled native experiments.\n",encoding="utf-8")
-    write(out/MANIFEST,{"mission":MISSION,"schema":1,"source_commit":a.source,"source_tree":c["source_tree"],"native_sha256":c["native_sha256"],"godot_version":"4.7-stable","disposition":"Draft/HOLD","owner_acceptance":"HOLD","physical_owner_acceptance":False,"runtime_publication_eligible":False,"historical_global_rest":"FAIL; prospectively superseded only","windows_science_attempt":"PASS at frozen candidate; prior exact-CRLF preflight failure retained","windows_science_apparatus":a.apparatus_source,"windows_graphical_deadline":"FAIL at prior source; current fresh-extraction consumer pending","execution_status":"FRESH_EXTRACTION_PENDING","authored_starts_expected":31,"files_sha256":inventory(out)})
+    write(out/MANIFEST,{"mission":MISSION,"schema":2,"source_commit":a.source,"source_tree":c["source_tree"],"native_sha256":c["native_sha256"],"godot_version":"4.7-stable","disposition":"Draft/HOLD","owner_acceptance":"HOLD","physical_owner_acceptance":False,"runtime_publication_eligible":False,"historical_global_rest":"FAIL; prospectively superseded only","windows_science_attempt":"PASS at frozen candidate; prior exact-CRLF preflight failure retained","windows_science_apparatus":science_apparatus,"packaging_apparatus":a.apparatus_source,"rapier_dependency":rapier,"windows_graphical_deadline":"FAIL at prior source; current fresh-extraction consumer pending","execution_status":"FRESH_EXTRACTION_PENDING","authored_starts_expected":31,"files_sha256":inventory(out)})
     verify(out,a.source)
     archive=Path(a.archive)
     archive.parent.mkdir(parents=True,exist_ok=True)
@@ -199,11 +257,15 @@ if __name__=="__main__":
     s=p.add_subparsers(dest="mode",required=True)
     b=s.add_parser("build")
     for k in ("checkout","candidate","science","engine","notices","vc","output","archive","source","apparatus-source"): b.add_argument("--"+k,required=True)
+    b.add_argument("--science-apparatus-source", default="")
+    d=s.add_parser("dependencies")
+    for k in ("checkout","source"): d.add_argument("--"+k, required=True)
     e=s.add_parser("extract")
     for k in ("archive","output","source","sha"): e.add_argument("--"+k,required=True)
     v=s.add_parser("verify")
     for k in ("output","source"): v.add_argument("--"+k,required=True)
     a=p.parse_args()
     if a.mode=="build": build(a)
+    elif a.mode=="dependencies": print(json.dumps(rapier_dependency(Path(a.checkout), a.source)))
     elif a.mode=="extract": extract(a)
     else: verify(Path(a.output),a.source)
