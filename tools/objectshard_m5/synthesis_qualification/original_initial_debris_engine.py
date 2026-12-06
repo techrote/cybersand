@@ -90,28 +90,29 @@ def reduce_debris(terminal,f,digest):
         out["source_preserved"]=r["final"]==init
         return out
     require(f["angle_rad"]==f["omega_rad_s"]==0,"Angular rigid state silently discarded")
-    require(receipt["gravity_q_per_interval"]==9 and receipt["q_scale"]==256 and receipt["owns_material"] is False,"Native motion law identity")
+    require(receipt.get("gravity_law")=="original_60_residual" and int(receipt["gravity_q_numerator"])==64 and int(receipt["gravity_q_denominator"])==15 and receipt["q_scale"]==256 and receipt["owns_material"] is False,"Corrected native motion law identity")
     status=init["status"];claims=status["motion"]
     q=receipt["initial_velocity_q"]
     require(len(claims)==len(expected) and {tuple(a["position"]) for a in claims}==set(expected) and all(a["velocity_q"]==q and a["material"]==f["material_id"] for a in claims),"Actual initial native motion claims differ")
-    represented=[v*60/256 for v in q];gravity=9*60*60/256
+    represented=[v*60/256 for v in q];gravity=(int(receipt["gravity_q_numerator"])/int(receipt["gravity_q_denominator"]))*60*60/256
     out.update(initial_native_world="PASS",represented_velocity_cells_s=represented,original_velocity_cells_s=f["velocity_cells_s"],
                exact_linear_motion=represented==f["velocity_cells_s"],represented_gravity_cells_s2=gravity,original_gravity_cells_s2=f["gravity_cells_s2"][1],same_applied_gravity=gravity==f["gravity_cells_s2"][1],rigid_atom_schedule="NOT_REPRESENTED")
-    protected=[];clock=True;census=True;claim_ledger=True;prev_serials={int(a["serial"]) for a in claims}
+    protected=[];clock=True;census=True;claim_ledger=True;gravity_residual=True;prev_serials={int(a["serial"]) for a in claims}
     for i,s in enumerate(r["rows"],1):
         clock=clock and s["tick"]==i and s["step"]==i*f["segments_per_interval"] and s["interval"]==i
         census=census and s["inventory"]["complete_material_counts"]==total
         observed=cellmap(s);status=s["status"];stats=status["debris"];active=status.get("motion",[])
         ids={int(a["serial"]) for a in active}
         claim_ledger=claim_ledger and len(ids)==len(active)==int(stats["active"]) and ids<=prev_serials and int(stats["admitted"])==int(stats["deposited"])+int(stats["revoked"])+len(ids)
+        gravity_residual=gravity_residual and stats.get("gravity_law")=="original_60_residual" and int(stats.get("gravity_numerator",-1))==64 and int(stats.get("gravity_denominator",-1))==15 and int(stats.get("gravity_residual",-1))==(64*i)%15
         for claim in active:
             point=tuple(claim["position"]);require(point in observed and observed[point][0]==claim["material"],"Native claim missing actual material")
         for cell in s["cells"]:
             if cell["mask"]:protected.append([i,cell["x"],cell["y"],cell["mask"]])
         prev_serials=ids
-    if r["execution"]=="COMPLETED_DISTINCT_LAW":require(len(r["rows"])==f["native_intervals"],"Truncated native trajectory")
-    out.update(clock_check=clock,complete_census=census,claim_ledger=claim_ledger,protected_observations=protected,
-               qualification="DISTINCT_REPRESENTATION_LAW; NO RIGID EQUIVALENCE")
+    if r["execution"]=="COMPLETED_CORRECTED_NATIVE_LAW":require(len(r["rows"])==f["native_intervals"],"Truncated native trajectory")
+    out.update(clock_check=clock,complete_census=census,claim_ledger=claim_ledger,gravity_residual_check=gravity_residual,protected_observations=protected,
+               qualification="CORRECTED NATIVE TRANSLATIONAL LAW; EXACT 60 CELLS/S2 MEAN ACCELERATION; NO RIGID ANGULAR EQUIVALENCE")
     return out
 
 def main():
@@ -184,7 +185,8 @@ def main():
         r=saved.get("reduction") or {}
         print("ORIGINAL_DEBRIS_CASE "+json.dumps({"case_id":cid,"initial":r.get("initial_native_world"),"execution":r.get("execution"),"intervals":r.get("intervals",0),"refusal":r.get("refusal"),"clock":r.get("clock_check"),"census":r.get("complete_census"),"error":saved.get("apparatus_failure")}),flush=True)
     require(campaign.source()==identity,"Actual source moved")
-    summary={"runtime":runtime,"selected":len(selected),"receipts":len(results),"actual_reduced":sum(r["reduction"] is not None for r in results),"native_initial_pass":sum((r["reduction"] or {}).get("initial_native_world")=="PASS" for r in results),"distinct_law_completed":sum((r["reduction"] or {}).get("execution")=="COMPLETED_DISTINCT_LAW" for r in results),"exact_original_matched_executions":0,"results":results}
+    corrected_completed=sum((r["reduction"] or {}).get("execution")=="COMPLETED_CORRECTED_NATIVE_LAW" for r in results)
+    summary={"runtime":runtime,"selected":len(selected),"receipts":len(results),"actual_reduced":sum(r["reduction"] is not None for r in results),"native_initial_pass":sum((r["reduction"] or {}).get("initial_native_world")=="PASS" for r in results),"corrected_law_completed":corrected_completed,"distinct_law_completed":corrected_completed,"exact_original_matched_executions":0,"results":results}
     write(out/"summary.json",summary)
     print("ORIGINAL_DEBRIS_SHARD "+json.dumps({k:v for k,v in summary.items() if k not in ("results","runtime")}),flush=True)
     require(summary["actual_reduced"]==len(selected),"Some actual engine apparatus failed; retained all receipts")

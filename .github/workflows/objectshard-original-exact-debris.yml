@@ -1,4 +1,4 @@
-name: ObjectShard original native debris distinct-law qualification
+name: ObjectShard original native debris corrected-law qualification
 on:
   push:
     branches: [preflight/objectshard-original-scientific-population-002]
@@ -6,6 +6,8 @@ on:
       - 'native/include/cybersand/object_shard*.hpp'
       - 'native/src/object_shard*.cpp'
       - 'godot/native_extension/cyber_native_cell_world.*'
+      - 'godot/native_extension/object_shard_m5_*.inc'
+      - 'tools/objectshard_m5/native_debris/*.hpp'
       - 'godot/tests/test_object_shard_original_exact_debris.gd'
       - 'tools/objectshard_m5/synthesis_qualification/original_initial_debris_engine.py'
       - '.github/workflows/objectshard-original-exact-debris.yml'

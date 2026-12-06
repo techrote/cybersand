@@ -62,7 +62,7 @@ func original_debris_case(spec: Dictionary) -> Dictionary:
 	record["initial_full_count"] = owner._material_bodies.size()
 	record["installed_terrain"] = paired_terrain(owner)
 	record["initial"] = native_state(value,spec)
-	var prepared: Dictionary = owner._m5_operation("original_debris_prepare",null)
+	var prepared: Dictionary = owner._m5_operation("original_debris_prepare_corrected",null)
 	record["debris_admission"] = prepared
 	record["execution"] = "NATIVE_ADMISSION_REFUSED"
 	if prepared.get("accepted",false):
@@ -70,7 +70,7 @@ func original_debris_case(spec: Dictionary) -> Dictionary:
 		record["initial"] = native_state(value,spec)
 		record["execution"] = "NATIVE_PREPARATION_OBSERVED"
 		if spec.blocked_deposition_cell == null and record.authored.differences.is_empty():
-			record["execution"] = "COMPLETED_DISTINCT_LAW"
+			record["execution"] = "COMPLETED_CORRECTED_NATIVE_LAW"
 			for interval: int in range(int(spec.native_intervals)):
 				var started: int = Time.get_ticks_usec()
 				var advanced: Dictionary = owner.run_material_interval(int(spec.segments_per_interval))

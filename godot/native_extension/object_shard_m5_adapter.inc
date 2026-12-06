@@ -223,6 +223,11 @@ Dictionary CyberNativeCellWorld::object_shard_m5_readback(bool full,bool include
         M5_SIGNED(launch_x);M5_SIGNED(launch_y);M5_SIGNED(gravity_y);M5_SIGNED(clamp_y);
         M5_SIGNED(contact_x);M5_SIGNED(contact_y);M5_SIGNED(revoked_x);M5_SIGNED(revoked_y);
 #undef M5_SIGNED
+        stats["gravity_law"]=s.debris->gravity_law()==m5_debris::world_v2::GravityLaw::original_60_residual
+            ? "original_60_residual" : "historical_q9";
+        stats["gravity_numerator"]=int(s.debris->gravity_numerator());
+        stats["gravity_denominator"]=int(s.debris->gravity_denominator());
+        stats["gravity_residual"]=int(s.debris->gravity_residual());
         stats["active"]=number(s.debris->active());d["debris"]=stats;
         d["debris_stats"]=stats;d["motion_active"]=number(s.debris->active());
         d["motion_storage_lower_bound"]=number(s.debris->storage_lower_bound());
@@ -302,13 +307,16 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
     #include "object_shard_m5_micro_retirement.inc"
     #include "object_shard_m5_micro_split.inc"
     auto* node=Object::cast_to<RigidBody2D>(source_body);
-    if(operation=="original_debris_prepare"){
+    const bool corrected_original_debris=operation=="original_debris_prepare_corrected";
+    if(operation=="original_debris_prepare"||corrected_original_debris){
         if(!diagnostic_fixture_||proof.tick!=0||mechanical_.physics_step!=0||object_shard_m5_||
             proof.active_count||proof.copied_count||proof.promotion_pending||proof.paused||
             !c.config().original_initial) return refuse("original_debris_fresh_fixture_required");
         const auto& f=*c.config().original_initial;
         // R5 debris is grid-centred, translational q256 motion. Never silently
-        // discard original rotation or spin. Preserve existing gravity.
+        // discard original rotation or spin. Historical q9 remains an explicit
+        // control; the corrected scientific operation selects exact 60 cells/s2
+        // through the bounded 64/15 q256 residual integrator.
         if(f.angle!=0.0||f.omega!=0.0)return refuse("original_debris_rotation_unrepresentable");
         m5_debris::Velocity v{};
         if(!m5_debris::inherited_velocity(0,0,0,0,f.vx,f.vy,0,v))
@@ -327,7 +335,10 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
         }
         auto staged=std::make_unique<ObjectShardM5State>();
         staged->debris=std::make_unique<m5_debris::world_v2::Lane>(*world_,proof.session,
-            extent_.x,extent_.y,ObjectShardM5State::debris_capacity,m5_debris::world_v2::Contact::finite);
+            extent_.x,extent_.y,ObjectShardM5State::debris_capacity,m5_debris::world_v2::Contact::finite,
+            m5_debris::world_v2::PeerSupport::provisional,m5_debris::world_v2::RestSupport::completed_hard_below,
+            corrected_original_debris ? m5_debris::world_v2::GravityLaw::original_60_residual
+                                      : m5_debris::world_v2::GravityLaw::historical_q9);
         const auto admitted=staged->debris->adopt_material_batch(world_->material_audition_world_id(),0,requests);
         if(admitted!=m5_debris::Admission::accepted)return refuse("original_debris_adoption_refused");
         // No Registry transfer occurred: the World already owns every atom.
@@ -339,8 +350,15 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
         object_shard_m5_=std::move(staged);
         auto d=object_shard_m5_status();d["ok"]=true;d["accepted"]=true;
         d["initial_velocity_q"]=values({double(v.x),double(v.y)});
-        d["gravity_q_per_interval"]=m5_debris::gravity;d["q_scale"]=m5_debris::Q;
-        d["owns_material"]=false;d["scope"]="original authored World, separate R5 q256 law; no rigid schedule or angular equivalence";
+        d["gravity_law"]=corrected_original_debris ? "original_60_residual" : "historical_q9";
+        d["gravity_q_numerator"]=corrected_original_debris ? 64 : m5_debris::gravity;
+        d["gravity_q_denominator"]=corrected_original_debris ? 15 : 1;
+        d["gravity_q_per_interval"]=corrected_original_debris ? 64.0/15.0 : double(m5_debris::gravity);
+        d["gravity_cells_s2"]=corrected_original_debris ? 60.0 : double(m5_debris::gravity)*60.0*60.0/m5_debris::Q;
+        d["q_scale"]=m5_debris::Q;d["owns_material"]=false;
+        d["scope"]=corrected_original_debris
+            ? "original authored World, corrected translational q256 law; exact 60 cells/s2 mean acceleration, bounded residual; no rigid angular equivalence"
+            : "original authored World, historical R5 q256 control law; no rigid schedule or angular equivalence";
         return d;
     }
     if(operation=="original_compact_prepare"){
