@@ -2012,6 +2012,12 @@ var _ambient_sources_absent := false
 var _ambient_source_bounds := Rect2i()
 var _ambient_bounds_valid := false
 var _vapour_history_possible := false
+# Opt-in, read-only per-callback accounting. No scheduler or render waits.
+var _foundation_timing := OS.get_environment("CYBERSAND_FOUNDATION_TIMING") == "1"
+var _foundation_process_usec: int = 0
+var _foundation_material_usec: int = 0
+var _foundation_shader_usec: int = 0
+var _foundation_hold_counts: Dictionary = {}
 
 var material_appearance_lut: ImageTexture
 var material_appearance_program: ImageTexture
@@ -2514,6 +2520,7 @@ var _launcher_ready_progress_count: int = 0
 var _launcher_ready_progress_next_msec: int = 0
 
 func _process(delta: float) -> void:
+	var foundation_start: int = Time.get_ticks_usec() if _foundation_timing else 0
 	_retry_physics_retirements()
 	if workbench_mechanics != null: workbench_mechanics.process_owner()
 	var callback_started_usec: int = Time.get_ticks_usec() if workbench_pose_trace.active and _publication_detail_trace else 0
@@ -2538,12 +2545,14 @@ func _process(delta: float) -> void:
 			_pubpres_terrain_budget(32, 1000, "process", null)
 		else:
 			rapier_bridge.process_hard_surface_collider_budget(32, 1000)
+	var foundation_material_start: int = Time.get_ticks_usec() if _foundation_timing else 0
 	var material_started_usec: int = Time.get_ticks_usec() if _pubpres_trace_enabled else 0
 	consume_worker_snapshot()
 	# A paused World may publish no newer mailbox. An already offered material
 	# packet still drains at its fixed deadline on every ordinary process turn.
 	_drain_material_deadline()
 	_drain_material_steps()
+	if _foundation_timing: _foundation_material_usec = Time.get_ticks_usec() - foundation_material_start
 	if _pubpres_trace_enabled:
 		_pubpres_packet_observed("material_consumption", material_started_usec, latest_snapshot,
 			{"uploaded_serial":last_uploaded_render_snapshot_serial, "ack_serial":_engine_lab_last_ack_serial})
@@ -2597,7 +2606,9 @@ func _process(delta: float) -> void:
 			_present_physical_actor_overlay({})
 	if _flight_pacing: _service_held_flight_callback()
 	update_worker_frame_state()
+	var foundation_shader_start: int = Time.get_ticks_usec() if _foundation_timing else 0
 	if not workbench_presentation_submission_enabled(): update_shader_parameters()
+	if _foundation_timing: _foundation_shader_usec = Time.get_ticks_usec() - foundation_shader_start
 	_workbench_mapping_locked = false
 
 	status_accumulator += delta
@@ -2614,6 +2625,7 @@ func _process(delta: float) -> void:
 	if not _launcher_ready_receipt.is_empty(): _write_launcher_ready_receipt()
 	if _pubpres_trace_enabled:
 		_pubpres_packet_observed("main_process_exit", causal_started_usec, null, {})
+	if _foundation_timing: _foundation_process_usec = Time.get_ticks_usec() - foundation_start
 
 
 # Opt-in installed-launcher qualification. Ordinary sessions never enter this
@@ -5506,6 +5518,8 @@ func _cadence_frame_post_draw() -> void:
 
 
 func _cadence_physics_hold(reason: String, snapshot: CyberSimulationSnapshot = null) -> void:
+	if _foundation_timing:
+		_foundation_hold_counts[reason] = int(_foundation_hold_counts.get(reason, 0)) + 1
 	if _owner_gameplay != null and (physical_actor_session == null or rapier_bridge is WorkbenchBridge):
 		_owner_gameplay.physics_hold(self,reason,snapshot)
 	if not workbench_pose_trace.active: return

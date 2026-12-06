@@ -307,7 +307,11 @@ vec4 apply_volume_and_contact(
 ) {
 	float t = presentation_time();
 	int above_id = neighbours.x;
-	float flick = step(0.55, value_noise(pixel * 0.8 + vec2(t * 7.0, -t * 5.0)));
+	// Only molten material and Fire consume this noise.
+	float flick = 0.0;
+	if (material_id == 6 || material_id == 8 || material_id == 36) {
+		flick = step(0.55, value_noise(pixel * 0.8 + vec2(t * 7.0, -t * 5.0)));
+	}
 
 	if (is_liquid_surface(material_id)) {
 		float depth = float(above_id == material_id)
@@ -355,17 +359,19 @@ vec4 apply_volume_and_contact(
 	}
 
 	// Contact reactions between neighbouring materials.
-	bool touches_water = is_water_like(neighbours.x) || is_water_like(neighbours.y)
-		|| is_water_like(neighbours.z) || is_water_like(neighbours.w);
-	bool touches_hot = neighbours.x == 8 || neighbours.y == 8 || neighbours.z == 8
-		|| neighbours.w == 8 || neighbours.x == 36 || neighbours.y == 36
-		|| neighbours.z == 36 || neighbours.w == 36 || neighbours.y == 6;
-	if ((material_id == 8 || material_id == 36) && touches_water) {
-		colour.rgb = mix(colour.rgb, vec3(1.0, 0.97, 0.88), flick * 0.75);
+	if (material_id == 8 || material_id == 36) {
+		bool touches_water = is_water_like(neighbours.x) || is_water_like(neighbours.y)
+			|| is_water_like(neighbours.z) || is_water_like(neighbours.w);
+		if (touches_water) colour.rgb = mix(colour.rgb, vec3(1.0, 0.97, 0.88), flick * 0.75);
 	}
-	if (is_water_like(material_id) && touches_hot) {
-		float boil = step(0.5, value_noise(pixel * 1.3 + vec2(0.0, t * 9.0)));
-		colour.rgb = mix(colour.rgb, vec3(0.92, 0.97, 1.0), boil * 0.7);
+	if (is_water_like(material_id)) {
+		bool touches_hot = neighbours.x == 8 || neighbours.y == 8 || neighbours.z == 8
+			|| neighbours.w == 8 || neighbours.x == 36 || neighbours.y == 36
+			|| neighbours.z == 36 || neighbours.w == 36 || neighbours.y == 6;
+		if (touches_hot) {
+			float boil = step(0.5, value_noise(pixel * 1.3 + vec2(0.0, t * 9.0)));
+			colour.rgb = mix(colour.rgb, vec3(0.92, 0.97, 1.0), boil * 0.7);
+		}
 	}
 	if (material_id == 12 || material_id == 32) {
 		bool etching = is_relief_solid(neighbours.x) || is_relief_solid(neighbours.y)
@@ -3088,28 +3094,34 @@ vec4 material_colour(
 		sampled_material_id(world_pixel + vec2(-1.0, 0.0), previous_snapshot),
 		sampled_material_id(world_pixel + vec2(1.0, 0.0), previous_snapshot)
 	);
-	// Gather extent once and keep the ordinary finish at one dispatch site.
-	bool structured = uses_structured_fill(material_id);
-	bool building = material_id >= 81 && material_id <= LAST_MATERIAL_ID;
-	vec4 extent = vec4(0.0);
-	if (structured) {
-		extent = region_extent(world_pixel, material_id, neighbours, previous_snapshot);
-	}
-	if (!building && (!structured || structured_ordinary_flair(material_id, extent))) {
-		colour = apply_material_flair(colour, material_id, flair, world_pixel, condition);
-	}
-	if (building) {
-		BuildGeometry geometry = default_build_geometry(world_pixel);
+	// A sampled Empty row with zero flair cannot use general finish work.
+	// Keep the live LUT, custom flair, and neighbour relief.
+	if (material_id != 0 || flair != 0) {
+		// Gather extent once and keep the ordinary finish at one dispatch site.
+		bool structured = uses_structured_fill(material_id);
+		bool building = material_id >= 81 && material_id <= LAST_MATERIAL_ID;
+		vec4 extent = vec4(0.0);
 		if (structured) {
-			geometry = probed_build_geometry(world_pixel, neighbours, extent);
+			extent = region_extent(world_pixel, material_id, neighbours, previous_snapshot);
 		}
-		colour = apply_building_finish(colour, material_id, world_pixel, geometry, condition);
-	} else if (structured) {
-		colour = apply_structured_fill(
-			colour, material_id, flair, world_pixel, neighbours, extent, condition);
+		if (!building && flair != 0 && (!structured || structured_ordinary_flair(material_id, extent))) {
+			colour = apply_material_flair(colour, material_id, flair, world_pixel, condition);
+		}
+		if (building) {
+			BuildGeometry geometry = default_build_geometry(world_pixel);
+			if (structured) {
+				geometry = probed_build_geometry(world_pixel, neighbours, extent);
+			}
+			colour = apply_building_finish(colour, material_id, world_pixel, geometry, condition);
+		} else if (structured) {
+			colour = apply_structured_fill(
+				colour, material_id, flair, world_pixel, neighbours, extent, condition);
+		}
+		if (material_id != 0) {
+			colour = apply_volume_and_contact(
+				colour, material_id, world_pixel, neighbours, previous_snapshot, condition);
+		}
 	}
-	colour = apply_volume_and_contact(
-		colour, material_id, world_pixel, neighbours, previous_snapshot, condition);
 	return apply_neighbour_relief(colour, material_id, neighbours);
 }
 

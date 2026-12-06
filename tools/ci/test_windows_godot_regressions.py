@@ -348,5 +348,48 @@ class ExecutionTests(unittest.TestCase):
                 subject.prepare_godot(archive)
 
 
+class ArchitectureFocusTests(unittest.TestCase):
+    def setUp(self):
+        self.cases = [
+            subject.runner.Case(name, ("--script", "res://tests/" + name + ".gd"),
+                                3940 if name == "test_architecture_gameplay" else 1200,
+                                15, requires_display=subject.runner._case_requires_display(name))
+            for name in subject.ARCHITECTURE_CASES
+        ]
+        self.other = subject.runner.Case("unrelated", (), 1200, 15)
+
+    def test_current_discovery_preserves_original_component_and_scope(self):
+        cases = subject.runner.discover_cases()
+        selected = subject.select_architecture_cases(cases, "original")
+        self.assertEqual(set(case.name for case in selected), set(subject.ARCHITECTURE_CASES))
+        self.assertFalse(next(case for case in selected if case.name == "test_architecture_flagships_native").requires_display)
+        self.assertTrue(all(subject.runner.architecture_context.windows_applicable(case) for case in selected))
+        report = {"architecture_arm": "original"}
+        assigned = subject.plan_cases(report, selected, shard_count=1, shard_index=0)
+        self.assertEqual(tuple(case.name for case in assigned), subject.ARCHITECTURE_CASES)
+
+    def test_original_selection_preserves_registered_case_objects(self):
+        self.assertEqual(subject.select_architecture_cases(self.cases + [self.other], "original"),
+                         self.cases)
+
+    def test_observation_changes_only_gameplay_script_not_deadlines(self):
+        observed = subject.select_architecture_cases(self.cases, "observed")
+        for old, new in zip(self.cases, observed):
+            self.assertEqual((old.name, old.timeout, old.requires_display),
+                             (new.name, new.timeout, new.requires_display))
+            if old.name == "test_architecture_gameplay":
+                self.assertEqual(new.flags, ("--script", "res://tests/probe_cumulative_architecture_recovery.gd"))
+            else:
+                self.assertEqual(old, new)
+
+    def test_refuses_missing_duplicate_or_unknown_population(self):
+        for cases, arm in ((self.cases[:-1], "original"),
+                           (self.cases + self.cases[:1], "original"),
+                           (self.cases, "wrong")):
+            with self.subTest(arm=arm, size=len(cases)):
+                with self.assertRaises(ValueError):
+                    subject.select_architecture_cases(cases, arm)
+
+
 if __name__ == "__main__":
     unittest.main()
