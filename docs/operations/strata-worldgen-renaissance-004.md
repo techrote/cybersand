@@ -4,13 +4,75 @@ status: Planned
 document-kind: guide
 scope: Experimental branch source and outstanding qualification for seeded layered environments; not accepted production behavior
 canonical-for: [strata-worldgen-004-candidate]
-last-reviewed: 2026-12-05
+last-reviewed: 2026-12-06
 related-documents: [../systems/strata-environments.md, ../systems/strata-workbench.md, ../systems/strata-optics.md, ramcache-strata-integration.md]
 ---
 
 # Strata Worldgen Renaissance 004 — experimental candidate
 
 Disposition: **Draft / HOLD**. Base: `05e8049054bc3b7ef8c87a809ffd1c57fcba972e`. Accepted #785 and GEN-007 are the foundation, not evidence of qualification of this successor.
+
+## Cumulative Workbench controls — 6 December 2026
+
+The isolated MAINLINE-FEATURE-MERGEDOWN-001 candidate preserves the selected
+seventeen-scene implementation at `3af38ea9635445c4e415fef8acd688859fd26649`.
+Its provisional foundation and other feature integrations require fresh combined
+qualification after the corrected foundation reaches main. The original donor
+executions below do not qualify the cumulative source.
+
+Open **Tools & settings → Strata Theatre…** in the ordinary Workbench. The **Scenes** tab
+retains the original scenes, all eleven procedural scenes and the six native
+district families. Select a scene and its procedural seed, choose **Load selected
+example…**, then confirm **Replace authored scene**. Cancel keeps the existing
+authored start, native cells and owner. A confirmation opened for an older Play
+owner is refused; review the selection again.
+
+The **Native districts** tab preserves every supported generation control:
+
+| Control | Delivered choices or meaning |
+| --- | --- |
+| Family | Six retained qualified module-pair compositions |
+| Seed | Exact integer from 0 to 2,147,483,647 |
+| Canvas extent | 1536 × 1024, 2048 × 1536 or 2048 × 2048 |
+| Composition density | Two macro districts, three macro districts, or additional upper districts where admitted |
+| Structural spacing | Compact, family or wide bays |
+| Structural palette | Family, steel/glass, stone/glass or basalt/mineral glass |
+| Seeded district offsets | Retained bounded deterministic variation |
+| Additional layered environmental detail | Retained decorative detail selection |
+
+**Generate read-only material schematic** prepares a copied proposal without
+replacing Play. The receipt reports the exact selected options, sampled cells,
+regions, chunks and recipe time. Changing a control invalidates the old preview.
+**Install reviewed replacement…** opens a separate destructive-change
+confirmation. Cancel preserves the reviewed preview as well as the current
+World. Confirmation still requires the current token, authored setup, layer
+generation and Play owner/request identity. A same-configuration retained Apply
+may replace Play; an older preview cannot cross that owner change.
+
+The existing Layers, Import, Compose (parts and presets), Atmosphere and Optics
+routes remain present.
+Stack/Flat, visibility, locking, Solo, opacity, relative depth, parallax and haze
+retain their meanings. Classic remains the default; presentation switches do not
+select another Water law or replace native ownership. The conventional **New
+from generator…** route remains separate and accessible in the ordinary
+**Tools & settings** tab. Water settings remain in **Tools & settings → Water Lab…**
+while a Strata scene is open.
+
+**Save start** stores supported authored Play edits, all three decorative
+material planes and presentation settings. A fresh-process **Load start**
+reconstructs that authored state; it does not resume evolved multi-World physical
+state or persist the session Undo stack. Persistent-area profiles still refuse
+Strata because they have no admitted decorative continuation codec. Do not
+silently flatten a layered document or substitute a physical snapshot.
+
+The bounded cumulative GUI witness is
+`godot/tests/test_mainline_feature_strata_controls.gd`. It operates real viewport
+mouse and keyboard routes, checks confirmation cancellation, changes generation
+controls, challenges stale preview/confirmation after an actual same-config
+retained Apply, and checks native ownership/readback at 1920 × 1080. It supplements
+the original seventeen install/reopen cases; it is not physical owner input or
+performance acceptance. The [Strata reconciliation review](../audits/mainline-feature-mergedown-001/strata-review.md)
+records the distinct original evidence and current execution status.
 
 ## Implemented
 

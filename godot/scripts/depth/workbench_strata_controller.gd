@@ -394,11 +394,20 @@ func native_worldgen_defaults(id: String) -> Dictionary:
 	return NativeDistricts.defaults(id)
 
 
-func _district_fence() -> String:
+func replacement_fence() -> String:
 	# Bind the copied proposal to the acknowledged authored start and layered
-	# document, not a mutable native World pointer. No actual simulation state
-	# is captured by a preview of a replacement authored start.
-	return JSON.stringify({"setup":wb.applied,"document":_document,"generation":layer_owner.generation()}, "", true, true).sha256_text()
+	# document plus the ordinary Play owner. A retained Apply can replace Play
+	# without changing its setup or the decorative generation. Copies of the
+	# main-thread request/snapshot identities fence that case without reading a
+	# live native World. Progressing the same World does not invalidate a preview.
+	var play_generation: int = int(wb.host.latest_snapshot.render_world_generation) if wb.host.latest_snapshot != null else -1
+	return JSON.stringify({"setup":wb.applied,"document":_document,"generation":layer_owner.generation(),
+		"host":wb.host.get_instance_id(),"play_generation":play_generation,
+		"play_request":int(wb.host._microscenario_request_serial)}, "", true, true).sha256_text()
+
+
+func _district_fence() -> String:
+	return replacement_fence()
 
 
 func clear_native_worldgen_preview() -> void:
@@ -429,7 +438,7 @@ func commit_native_worldgen(token: String) -> bool:
 		return _refuse("Generate and review the current district preview first.")
 	if _district_preview.fence != _district_fence():
 		clear_native_worldgen_preview()
-		return _refuse("The current authored scene changed after preview. Generate a new preview.")
+		return _refuse("The current authored scene or Play owner changed after preview. Generate a new preview.")
 	var scene: Dictionary = _district_preview.scene
 	clear_native_worldgen_preview()
 	if not load_document(scene): return false

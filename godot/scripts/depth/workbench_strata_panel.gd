@@ -32,6 +32,8 @@ var _demo_ids: Array[String] = []
 var _scene_description := Label.new()
 var _scene_seed := SpinBox.new()
 var _demo_seeds: Array[int] = []
+var _load_confirmation := ConfirmationDialog.new()
+var _pending_scene_load: Dictionary = {}
 
 func mount(mediator: Node) -> void:
 	controller = mediator
@@ -136,12 +138,17 @@ func mount(mediator: Node) -> void:
 	var demo_button := Button.new()
 	demo_button.text = "Load selected example…"
 	demo_button.tooltip_text = "Loads a new authored scene, including its play layout and actor. Save your current scene first."
-	demo_button.pressed.connect(func() -> void:
-		if controller != null and _demo.selected >= 0 and _demo.selected < _demo_ids.size():
-			if _demo_seeds[_demo.selected] >= 0:
-				controller.call("load_demo", _demo_ids[_demo.selected], int(_scene_seed.value))
-			else: controller.call("load_demo", _demo_ids[_demo.selected]))
+	demo_button.pressed.connect(_request_scene_load)
 	scene_rows.add_child(demo_button)
+	_load_confirmation.name = "StrataSceneReplacementConfirmation"
+	_load_confirmation.title = "Replace authored scene?"
+	_load_confirmation.dialog_autowrap = true
+	_load_confirmation.ok_button_text = "Replace authored scene"
+	_load_confirmation.transient = true
+	_load_confirmation.exclusive = true
+	add_child(_load_confirmation)
+	_load_confirmation.confirmed.connect(_confirm_scene_load)
+	_load_confirmation.canceled.connect(func() -> void: _pending_scene_load.clear())
 	_button(scene_rows, "Fit loaded scene", "fit_scene")
 	var scene_note := Label.new()
 	scene_note.text = "Loading replaces the authored scene through the ordinary Workbench. Save existing work first. Stack / Flat and atmosphere switches preserve the current Play World; a complete scene load deliberately installs a new authored start."
@@ -160,6 +167,26 @@ func mount(mediator: Node) -> void:
 	outer.add_child(_status)
 	if controller != null and controller.has_method("document"):
 		refresh(controller.call("document"))
+
+func _request_scene_load() -> void:
+	if not is_instance_valid(controller) or _demo.selected < 0 or _demo.selected >= _demo_ids.size(): return
+	_pending_scene_load = {"id":_demo_ids[_demo.selected],
+		"seed":int(_scene_seed.value) if _demo_seeds[_demo.selected] >= 0 else -1,
+		"fence":controller.replacement_fence()}
+	_load_confirmation.dialog_text = "Replace the current authored scene with %s?\nUnsaved edits and live progression will be replaced.\nSave start first to retain authored work; it does not save evolved simulation." % _demo.get_item_text(_demo.selected)
+	_load_confirmation.popup_centered_clamped(Vector2i(640,220),0.9)
+	_load_confirmation.get_cancel_button().grab_focus()
+
+
+func _confirm_scene_load() -> void:
+	var request: Dictionary = _pending_scene_load.duplicate()
+	_pending_scene_load.clear()
+	if request.is_empty() or not is_instance_valid(controller): return
+	if str(request.fence) != controller.replacement_fence():
+		controller._refuse("The current authored scene or Play owner changed while confirmation was open. Review the selection again.")
+		return
+	controller.load_demo(str(request.id),int(request.seed))
+
 
 func refresh(document: Dictionary, status: String = "") -> void:
 	if document.is_empty():

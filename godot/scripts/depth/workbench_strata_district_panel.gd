@@ -16,6 +16,8 @@ var _receipt := Label.new()
 var _commit := Button.new()
 var _token := ""
 var _setting := false
+var _install_confirmation := ConfirmationDialog.new()
+var _install_token := ""
 
 func _choice(parent: Control, label: String, control: OptionButton, choices: Array) -> void:
 	var heading := Label.new()
@@ -68,6 +70,15 @@ func mount(mediator: Node, tabs: TabContainer) -> void:
 	_commit.text = "Install reviewed replacement…"
 	_commit.disabled = true
 	rows.add_child(_commit)
+	_install_confirmation.name = "StrataDistrictReplacementConfirmation"
+	_install_confirmation.title = "Install reviewed replacement?"
+	_install_confirmation.dialog_autowrap = true
+	_install_confirmation.ok_button_text = "Replace authored scene"
+	_install_confirmation.transient = true
+	_install_confirmation.exclusive = true
+	add_child(_install_confirmation)
+	_install_confirmation.confirmed.connect(_confirm_install)
+	_install_confirmation.canceled.connect(func() -> void: _install_token = "")
 	var note := Label.new()
 	note.text = "Preview is a material-ID schematic, not the final rendered view. Install replaces your authored start; save existing work first. Actual layered editing, native import and history remain in the ordinary Workbench. Larger 8192 × 1024 / 4096 × 2048 layers are not admitted."
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -121,7 +132,16 @@ func _generate() -> void:
 
 func _install() -> void:
 	if _token.is_empty(): return
-	var token := _token
+	_install_token = _token
+	_install_confirmation.dialog_text = "Install the reviewed native district schematic?\nUnsaved edits and live progression will be replaced.\nCancel keeps the current World and the reviewed preview.\nSave start retains authored work, not evolved simulation."
+	_install_confirmation.popup_centered_clamped(Vector2i(600,230),0.9)
+	_install_confirmation.get_cancel_button().grab_focus()
+
+
+func _confirm_install() -> void:
+	var token := _install_token
+	_install_token = ""
+	if token.is_empty() or not is_instance_valid(controller): return
 	_token = ""
 	_commit.disabled = true
 	if controller.commit_native_worldgen(token):
