@@ -4,7 +4,7 @@ status: Current
 document-kind: guide
 scope: Executable test selection and future gates; dated results and save format live in separate references
 canonical-for: [test-inventory, test-selection, future-validation-gates]
-last-reviewed: 2026-11-30
+last-reviewed: 2026-12-06
 related-documents: [local-build-and-validation.md, ../reference/validation-evidence.md, ../reference/level-saves-and-replay.md]
 ---
 
@@ -37,6 +37,25 @@ preserved and are superseded only in their stated scope. No new DLL build
 or final Wasm/release/Brine-contact/Water-IN acceptance is claimed. Before
 arming003, integrate this new case plus the incoming strict Water005 proof
 and final native/default sources into its still-unarmed publisher.
+
+## Liquid host script loading and process exit
+
+The native-default host fixture loads its worker-derived observer before the
+equipment-refusal subclass of the worker's shared `UsableSession` dependency.
+The reverse order reproduced intermittent abnormal process exits on Windows
+Godot 4.7 even when the scripts were only loaded and never instantiated. The
+[dated comparison](../audits/2026-12-06-liquid-default-script-resource-lifetime.md)
+preserves the failed ordering and bounded corrected observations.
+
+`test_liquid_default_resource_lifetime.gd` loads and releases the actual host
+fixture, checks all eight required resources and the shared base relationship,
+and creates no scene, worker, World, body or fixture instance. Run it alongside
+the unchanged 86-assertion `test_liquid_desktop_default_host.gd` case for changes
+to these helper dependencies. Both must finish with a zero process exit; an
+assertion footer followed by a crash is a failure. Fresh-process repetitions
+are useful for this intermittent release path. The ordinary source-discovered
+Godot suite includes the focused resource case with its existing watchdog and
+strict exit/error policy.
 
 ## Which tests should a simulation change run?
 
