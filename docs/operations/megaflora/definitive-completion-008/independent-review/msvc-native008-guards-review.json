@@ -1,0 +1,177 @@
+{
+  "schema": "cybersand.megaflora008.independent-msvc-native-guard-review.v1",
+  "status": "passed",
+  "source_commit": "a4c76d2b780c73363845674ff4fe8f8e96f9f733",
+  "workflow_run_id": 47623368733,
+  "run_attempt": 1,
+  "job_id": 145999533954,
+  "artifact_id": 15977206637,
+  "archive_sha256": "3e7379512edbc2463140f776e748c40e2532eb9311b8d4f250d83a434a243f27",
+  "archive_bytes": 29842214,
+  "native_test_names": [
+    "test_megaflora_woody_planner",
+    "test_megaflora_colony_plans",
+    "test_megaflora_fungal_planner",
+    "test_megaflora",
+    "test_megaflora_woody",
+    "test_megaflora_colonies",
+    "test_megaflora_fungal",
+    "test_material_renaissance_living",
+    "material_renaissance002_living_tests",
+    "test_megaflora002_state",
+    "test_botanical_cache_mutations",
+    "test_botanical_cache_residency",
+    "test_botanical_noop_cache",
+    "test_material_convergence_prepared",
+    "test_workbench_extent",
+    "test_material_renaissance_quality",
+    "test_material_renaissance_exotic",
+    "test_material_renaissance_persistence",
+    "material_renaissance002_artistic_tests"
+  ],
+  "unit_test_executions": 19,
+  "unit_compile_link_and_execution_processes": 44,
+  "retained_mutation_binary_rehashed": true,
+  "unit_binary_identities_recorded": 21,
+  "unit_binary_bytes_present_in_artifact": [],
+  "all_unit_binary_bytes_independently_rehashed": false,
+  "native_input_manifest_files_authenticated_against_Git": 305,
+  "native_captures_rehashed": 204,
+  "all_actual_build_execution_logs_rehashed": true,
+  "unit_test_input_hash_manifest_joined_to_frozen_Git": true,
+  "mutation_full_retained_compiled_sources_rehashed": true,
+  "mutation_coverage_independently_reduced_from_original_log": {
+    "checks": 33179,
+    "cache_hits": 3190392,
+    "certificates": 1783481,
+    "epoch_veto": {
+      "overlaps": 35885,
+      "scans": 34692,
+      "releases": 12463
+    },
+    "workers": [
+      {
+        "family": "phased",
+        "chunk": 18,
+        "configured": 1,
+        "observed": 1
+      },
+      {
+        "family": "phased",
+        "chunk": 18,
+        "configured": 2,
+        "observed": 2
+      },
+      {
+        "family": "phased",
+        "chunk": 18,
+        "configured": 4,
+        "observed": 4
+      },
+      {
+        "family": "phased",
+        "chunk": 18,
+        "configured": 6,
+        "observed": 4
+      },
+      {
+        "family": "phased",
+        "chunk": 32,
+        "configured": 1,
+        "observed": 1
+      },
+      {
+        "family": "phased",
+        "chunk": 32,
+        "configured": 2,
+        "observed": 2
+      },
+      {
+        "family": "phased",
+        "chunk": 32,
+        "configured": 4,
+        "observed": 4
+      },
+      {
+        "family": "phased",
+        "chunk": 32,
+        "configured": 6,
+        "observed": 4
+      },
+      {
+        "family": "phased",
+        "chunk": 48,
+        "configured": 1,
+        "observed": 1
+      },
+      {
+        "family": "phased",
+        "chunk": 48,
+        "configured": 2,
+        "observed": 2
+      },
+      {
+        "family": "phased",
+        "chunk": 48,
+        "configured": 4,
+        "observed": 4
+      },
+      {
+        "family": "phased",
+        "chunk": 48,
+        "configured": 6,
+        "observed": 4
+      },
+      {
+        "family": "phased",
+        "chunk": 128,
+        "configured": 1,
+        "observed": 1
+      },
+      {
+        "family": "phased",
+        "chunk": 128,
+        "configured": 2,
+        "observed": 2
+      },
+      {
+        "family": "phased",
+        "chunk": 128,
+        "configured": 4,
+        "observed": 4
+      },
+      {
+        "family": "phased",
+        "chunk": 128,
+        "configured": 6,
+        "observed": 4
+      },
+      {
+        "family": "serial",
+        "chunk": 48,
+        "configured": 1,
+        "observed": 0
+      },
+      {
+        "family": "wave",
+        "chunk": 128,
+        "configured": 1,
+        "observed": 1
+      },
+      {
+        "family": "wave",
+        "chunk": 128,
+        "configured": 4,
+        "observed": 4
+      }
+    ],
+    "wave_restore_support_claimed": false,
+    "configured_workers_are_not_actual_participation": true
+  },
+  "actual_configured_six_worker_participation": "Four observed on this four-CPU MSVC host; configured count is not a physical six-worker execution claim.",
+  "msvc_native_exact_artifact_review": "exact-msvc008-review.json",
+  "native_execution_repeated": false,
+  "graphical_qualification_claimed": false,
+  "performance_qualification_claimed": false,
+  "physical_owner_acceptance": false
+}

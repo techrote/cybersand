@@ -1,7 +1,7 @@
 {
   "schema": "cybersand.megaflora008.residency-observation-request.v1",
   "protocol": "MEGAFLORA-008-RESIDENCY-ACCOUNTING-OBSERVATION-001",
-  "candidate_ref": "a4c76d2b780c73363845674ff4fe8f8e96f9f733",
+  "candidate_ref": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
   "control_ref": "ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c",
   "retirement_budget_ns": 100000000,
   "sample_spacing_ns": 100000,

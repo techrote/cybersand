@@ -1,0 +1,28 @@
+{
+  "artifact": 15976513394,
+  "exact_lfs_materializations": [
+    "godot/tools/gentek_reciprocal.exe"
+  ],
+  "failures": [
+    {
+      "actual_sha256": "39bfebc7d28922658eee484c4549e7368b8c0389a40e3c051400fff443c49826",
+      "expected_sha256": "3a780a40a48e2051cd6b67324a5f63d2c01a4986c5bbb0316ec5e179265afaa8",
+      "path": "godot/batch_lab/prompts/.gitattributes",
+      "reason": "differs under unchanged registered normalization"
+    },
+    {
+      "path": "godot/tools/gentek_reciprocal",
+      "reason": "missing registered platform source input"
+    }
+  ],
+  "matched_registered_application_inputs": 1375,
+  "owner_archive": {
+    "archive_bytes": 102426241,
+    "archive_sha256": "afe19c4b575e93a63baeab6786e31239ea4cfb384ec5f02df01e423971bfc6b1",
+    "manifest_sha256": "6bfbb0e3aaf8024bdc8b6115b18770bad0112ea8cd237d7efa393296b72ba934",
+    "source_commit": "023fd847a904a1e05d549acd3de6c7178445145a"
+  },
+  "run": 47623776811,
+  "scope": "Actual third compact archive; no graphical outcome relabeling",
+  "status": "FAIL-COMPLETE-APPLICATION-INPUT-CUSTODY"
+}

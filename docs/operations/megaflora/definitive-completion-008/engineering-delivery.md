@@ -64,6 +64,57 @@ The separate workflow is
 `.github/workflows/megaflora-008-engineering.yml`. Its path trigger does not trigger
 the compact portable workflow, and no publication or production runtime pointer
 operation is present. Its registration wait is bounded to three hours; per-process
-graphical and native watchdogs are inherited without change. Nine local input-join
+graphical and native watchdogs are inherited without change. Thirteen local input-join
 regressions and the CI provider policy check pass. These apparatus checks do not
 constitute Windows archive execution.
+
+Both delivery requests now name restored final source
+`7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11`, tree
+`8337bea4497d4e1b6f85be2099172ed579f6219b`, and qualification run
+`47628568126`, attempt one. The compact request waits only for its exact Windows
+native runtime and successful MSVC successor science producers. The engineering
+request retains every original producer prerequisite above. Neither registry
+wait creates a new build or modifies the selected source. Package assembly and
+each independent extracted consumer remain separate actual obligations.
+
+The retained 023fd runtime has all 132 native input Git blobs in common with the
+restored source. Nine of its 2,972 registered execution inputs differ, including
+scientific admission and extended-control apparatus. Accordingly, these requests
+retain strict renewed source identities instead of relabelling old candidate or
+science receipts. The old successful and failed checkpoints remain available in
+their original scopes.
+
+## Independently checked retained source evidence
+
+The principal subsequently rejected native candidate `a4c76d2b` for final
+selection after a measured selected-baseline ordinary regression: the reported
+2048 sparse-rest, four-worker population retained 0.907744 throughput with a
+1.140514 p99 ratio, outside the original 0.95/1.10 thresholds. These rounded
+decision values and the retained checkpoint scope are recorded separately in
+`delivery-review/candidate-selection-dispositions.json`. The original performance
+reduction remains part of the cumulative admission ledger. Positive custody,
+science or graphical checks below do not grant programme admission to that
+rejected candidate. An engineering archive using it can qualify apparatus only;
+final delivery requires renewed binding to the restored selected native source.
+
+The delivery-review records distinguish exact input custody from archive or owner
+acceptance. `a4c76d2b-windows-runtime-custody.json` authenticates artifact
+`15976153968` from run `47623368733`: native SHA-256
+`eba55ff7ee3647fa0c950f58e85d453fc20a973895e87b8f37e7793350369dc0`,
+7,061,504 bytes, source tree `c095370728d07a6645c0481560f3a5a883a66900`,
+all 132 native and 2,981 execution inputs, and the complete toolchain receipt.
+Only the original four declared CRLF fixture normalizations were necessary.
+The native PE imports consist of Windows/UCRT libraries.
+
+`a4c76d2b-windows-original-ten.json` independently rereads actual source-bound
+Windows artifact `15977376551` with the frozen original validator: ten scenes,
+20 PNGs, 1,084 checks and zero failures. Its native DLL is the same candidate;
+the engine SHA-256 is
+`d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c`.
+This is the original source application checkpoint, not an extracted engineering
+archive consumer.
+
+The same directory retains the independently authenticated Linux/Windows 023fd
+graphical checkpoint and the later actual compact archive's two complete-input
+custody failures. Those negative and narrower records remain explicit alongside
+newer source results.

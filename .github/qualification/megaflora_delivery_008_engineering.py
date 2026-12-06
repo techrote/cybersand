@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bind original engineering packaging to completed, immutable 008 producers.
+"""Bind separately scoped delivery archives to immutable 008 producers.
 
 No source, engine, benchmark, graphical predicate or original packager is changed.
 The wait uses GitHub-hosted CI; it never compiles or replaces a runtime.
@@ -29,6 +29,13 @@ def write(path, value):
 
 def select(request, run, jobs, artifacts):
     """Return exact completed producer identities, wait, or refuse a failed gate."""
+    compact = request["schema"] == "cybersand.megaflora008.compact-request.v1"
+    need(compact or request["schema"] == "cybersand.megaflora008.engineering-request.v1", "Unknown delivery request scope")
+    if compact:
+        need(set(request["required_jobs"]) == {"windows-build", "science-windows"}
+             and set(request["artifacts"]) == {"build", "science"}
+             and all(not value.get("optional", False) for value in request["artifacts"].values()),
+             "Compact producer request must retain complete runtime and science gates")
     need(run["head_sha"] == request["source_commit"], "Qualification run has another source")
     need(run["head_branch"] == request["branch"], "Qualification run has another branch")
     need(run["path"] == request["workflow"], "Qualification run has another workflow")
@@ -42,11 +49,12 @@ def select(request, run, jobs, artifacts):
         job = matches[0]
         need(job["conclusion"] == "success", "Required engineering producer failed: "+name+" ("+str(job["id"])+")")
         selected[key] = {field:job[field] for field in ("id", "name", "status", "conclusion", "html_url")}
-    performance = [job for job in jobs if job["name"] == request["performance_job"]]
+    performance = [] if compact else [job for job in jobs if job["name"] == request["performance_job"]]
     need(len(performance) <= 1, "Ambiguous ordinary performance producer")
-    if len(selected) != len(expected) or not performance or performance[0]["status"] != "completed":
+    if len(selected) != len(expected) or (not compact and (not performance or performance[0]["status"] != "completed")):
         return None
-    need(performance[0]["conclusion"] in ("success", "failure", "cancelled", "skipped"), "Unsupported performance disposition")
+    if not compact:
+        need(performance[0]["conclusion"] in ("success", "failure", "cancelled", "skipped"), "Unsupported performance disposition")
     chosen = {}
     for key, registered in request["artifacts"].items():
         matches = [row for row in artifacts if row["name"] == registered["name"]]
@@ -63,11 +71,12 @@ def select(request, run, jobs, artifacts):
             need(row["workflow_run"]["id"] == request["run_id"] and
                  row["workflow_run"]["head_sha"] == request["source_commit"], "Artifact run/source differs")
         chosen[key] = {field:row[field] for field in ("id", "name", "size_in_bytes", "digest")}
-    return {"schema":"cybersand.megaflora008.engineering-inputs.v1", "status":"qualified-producer-inputs",
-            "scope":"Original CI engineering archive only; compact owner consumer remains independent",
+    return {"schema":"cybersand.megaflora008."+("compact" if compact else "engineering")+"-inputs.v1", "status":"qualified-producer-inputs",
+            "scope":("Compact owner archive only; original CI engineering consumers remain independent" if compact
+                     else "Original CI engineering archive only; compact owner consumer remains independent"),
             "source_commit":request["source_commit"], "source_run_id":request["run_id"],
             "source_run_attempt":request["attempt"], "required_jobs":selected,
-            "performance_job":{field:performance[0][field] for field in ("id", "name", "status", "conclusion", "html_url")},
+            "performance_job":None if compact else {field:performance[0][field] for field in ("id", "name", "status", "conclusion", "html_url")},
             "artifacts":chosen, "physical_owner_acceptance":False, "runtime_publication_eligible":False}
 
 
@@ -119,8 +128,9 @@ def register(args):
                     stream.write("qualification_run="+str(request["run_id"])+"\n")
                     for key, artifact in result["artifacts"].items():
                         stream.write("artifact_"+key+"="+(str(artifact["id"]) if artifact else "")+"\n")
-                    stream.write("performance_conclusion="+result["performance_job"]["conclusion"]+"\n")
-                print("Authenticated complete original engineering producer inputs for", request["source_commit"], flush=True)
+                    if result["performance_job"] is not None:
+                        stream.write("performance_conclusion="+result["performance_job"]["conclusion"]+"\n")
+                print("Authenticated complete registered delivery producer inputs for", request["source_commit"], flush=True)
                 return
             need(run.get("conclusion") not in ("cancelled", "failure", "timed_out", "action_required"),
                  "Qualification campaign completed without required engineering inputs")

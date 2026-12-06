@@ -57,7 +57,7 @@ jobs:
           python3 -m unittest discover -s tools/material_convergence -p test_scientific_replay_008.py -v > evidence/observer-controls.log 2>&1
       - name: Execute original long-horizon monumental populations
         run: |
-          python3 tools/material_convergence/scientific_replay_008.py --phase monumental --candidate-ref a4c76d2b780c73363845674ff4fe8f8e96f9f733 --request .github/megaflora-008-supplements.json --output evidence/monumental
+          python3 tools/material_convergence/scientific_replay_008.py --phase monumental --candidate-ref 7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11 --request .github/megaflora-008-supplements.json --output evidence/monumental
       - name: Retain complete source build execution and literal evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -85,7 +85,7 @@ jobs:
           python3 -m unittest discover -s tools/material_convergence -p test_scientific_replay_008.py -v > evidence/observer-controls.log 2>&1
       - name: Execute both original residency cohorts in ABBA order
         run: |
-          python3 tools/material_convergence/scientific_replay_008.py --phase residency --candidate-ref a4c76d2b780c73363845674ff4fe8f8e96f9f733 --request .github/megaflora-008-supplements.json --output evidence/residency
+          python3 tools/material_convergence/scientific_replay_008.py --phase residency --candidate-ref 7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11 --request .github/megaflora-008-supplements.json --output evidence/residency
       - name: Retain complete process memory source build and execution evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -113,7 +113,7 @@ jobs:
           python3 -m unittest discover -s tools/material_convergence -p test_scientific_replay_008.py -v > evidence/observer-controls.log 2>&1
       - name: Execute both original full-window functional controls
         run: |
-          python3 tools/material_convergence/scientific_replay_008.py --phase largest --candidate-ref a4c76d2b780c73363845674ff4fe8f8e96f9f733 --request .github/megaflora-008-supplements.json --output evidence/largest
+          python3 tools/material_convergence/scientific_replay_008.py --phase largest --candidate-ref 7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11 --request .github/megaflora-008-supplements.json --output evidence/largest
       - name: Retain complete raw literal source build and process evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

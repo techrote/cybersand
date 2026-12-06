@@ -5,6 +5,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import tarfile
 import tempfile
 import unittest
 from unittest import mock
@@ -105,6 +106,52 @@ class SeparateLfsMaterialisation(unittest.TestCase):
         self.object.unlink()
         with self.assertRaisesRegex(ValueError, "LFS object digest/length mismatch"):
             package.copy_lfs(self.source, self.rel, self.out, SOURCE)
+
+
+class FrozenArchiveInputs(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.out = Path(self.temp.name)
+        self.name = "godot/batch_lab/prompts/.gitattributes"
+        self.original = package.git(REPO, "show", SOURCE+":"+self.name)
+        (self.out/self.name).parent.mkdir(parents=True)
+        (self.out/self.name).write_bytes(self.original)
+        self.candidate = {"execution_inputs":{self.name:hashlib.sha256(self.original).hexdigest()}}
+
+    def test_archive_overrides_host_crlf_and_retains_source_only_lfs_pointer(self):
+        names = [self.name, "godot/.godot/.gdignore", "godot/tools/gentek_reciprocal"]
+        config = {"GIT_CONFIG_COUNT":"2", "GIT_CONFIG_KEY_0":"core.eol", "GIT_CONFIG_VALUE_0":"crlf",
+                  "GIT_CONFIG_KEY_1":"core.autocrlf", "GIT_CONFIG_VALUE_1":"true"}
+        with tempfile.TemporaryFile() as stream, mock.patch.dict(os.environ, config):
+            package.archive_source(REPO, SOURCE, stream, names)
+            stream.seek(0)
+            with tarfile.open(fileobj=stream) as archive:
+                for name in names:
+                    self.assertEqual(archive.extractfile(name).read(), package.git(REPO,"show",SOURCE+":"+name))
+
+    def test_registered_application_input_matches(self):
+        result = package.verify_application_inputs(REPO, self.out, self.candidate, SOURCE)
+        self.assertEqual(result["registered_input_count"], 1)
+
+    def test_unregistered_metadata_conversion_is_rejected(self):
+        self.assertIn(b"\n", self.original)
+        (self.out/self.name).write_bytes(self.original.replace(b"\r\n",b"\n").replace(b"\n",b"\r\n"))
+        with self.assertRaisesRegex(ValueError, "archived application input differs"):
+            package.verify_application_inputs(REPO, self.out, self.candidate, SOURCE)
+
+    def test_missing_platform_source_input_is_rejected(self):
+        (self.out/self.name).unlink()
+        with self.assertRaisesRegex(ValueError, "missing archived application input"):
+            package.verify_application_inputs(REPO, self.out, self.candidate, SOURCE)
+
+    def test_only_original_declared_text_normalization_is_retained(self):
+        name = "godot/.godot/.gdignore"
+        original = package.git(REPO,"show",SOURCE+":"+name)
+        (self.out/name).parent.mkdir(parents=True)
+        (self.out/name).write_bytes(original.replace(b"\n",b"\r\n"))
+        candidate = {"execution_inputs":{name:hashlib.sha256(original).hexdigest()}}
+        self.assertEqual(package.verify_application_inputs(REPO,self.out,candidate,SOURCE)["registered_input_count"],1)
 
 
 if __name__ == "__main__":

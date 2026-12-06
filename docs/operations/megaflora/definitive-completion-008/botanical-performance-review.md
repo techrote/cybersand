@@ -63,8 +63,14 @@ The direction-elision donor remains **unselected**: its previously reported
 gains did not reproduce in these two sensitive populations. Neither rejected
 B1/B2 dispatcher was restored. The ordinary early-return candidate is the
 principal's independent change; its local source `4c92bf87eda2d86642bd4a11c96b9757737fa8c1`
-has the same native implementation as public `7552bae09`. Final selection and
-admission require the complete source-bound ordinary and botanical populations.
+has the same native implementation as public `7552bae09`. The subsequent full
+hosted ordinary comparison failed, and all 18 paired botanical populations
+exposed several small costs. The principal therefore **rejected this candidate**
+and selected restoration of the original native baseline. The
+[complete rejected-candidate review](rejected-a4-botanical-review.md) retains
+every observation, its source, and the independently qualified scientific
+achievements. Final admission still requires the restored source's complete
+applicable evidence.
 
 ## Separately registered completion apparatus
 
@@ -91,6 +97,16 @@ identical. Full worker equivalence is only claimed when both workers 1 and 4
 have completed. Different predecessor and modern biological laws produce
 different tissue counts; these remain visible, and no cross-lineage state
 equality or optimisation-only speedup is claimed.
+
+The first [local one-worker validation](independent-review/predecessor-local-validation.json)
+completed six processes: four pure timing observations and both independent
+literal witnesses. The candidate/predecessor median elapsed ratios were
+0.921344800356646 over all 49,152 updates and 0.9407057286773559 over the exact
+8,193-update recovery interval. Both literal witnesses verified all 256 quiet
+updates and matched the respective timing ledger and final state. The modern
+candidate erased 2,670 cells and finished with 58,227 flora cells; the predecessor
+erased 1,411 and finished with 34,530. This is a diagnostic subset: four-worker
+equivalence and final-source hosted admission remain separate qualifications.
 
 Commands and exact scope are documented in
 [the recovery protocol guide](../../../../tools/megaflora_performance/recovery-protocols.md).

@@ -26,7 +26,7 @@ import delivery_contract as custody
 import preservation
 import woody_preservation
 
-FINAL = "a4c76d2b780c73363845674ff4fe8f8e96f9f733"
+FINAL = "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11"
 BOTANICAL = "867b31fcb3bee9a7b092e74641e30053fe1bb27a"
 EAGER = "ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c"
 PROTOCOL = "MEGAFLORA-008-MANDATORY-NATIVE-REPLAY-001"

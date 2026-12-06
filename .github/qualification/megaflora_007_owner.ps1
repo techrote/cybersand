@@ -68,6 +68,13 @@ $env:MEGAFLORA_SOURCE_SHA=$ExpectedSource
 $env:MEGAFLORA_EXPECTED_NATIVE_SHA256=$m.native_sha256
 # A caller's diagnostic scene filter must never narrow portable qualification.
 Remove-Item Env:MEGAFLORA_007_SCENE -ErrorAction SilentlyContinue
+if ($Mode -eq 'Qualification') {
+ # A hosted machine also has development toolchains. Its PATH must not supply
+ # missing compiler runtimes or tools to the extracted owner application.
+ $env:PATH=(@($package,(Join-Path $env:SystemRoot 'System32'),$env:SystemRoot,
+  (Join-Path $env:SystemRoot 'System32\Wbem'),
+  (Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0')) -join ';')
+}
 $engine=Join-Path $package 'Godot_v4.7-stable_win64_console.exe'
 & $engine --headless --audio-driver Dummy --path $project --editor --import --quit *> (Join-Path $run 'import.log')
 if ($LASTEXITCODE -ne 0) {throw 'Private import failed'}
@@ -79,6 +86,7 @@ if ($Mode -eq 'Open') {
 }
 New-Item -ItemType Directory -Force $Evidence | Out-Null
 $results=[ordered]@{}
+$results.application_process_path=$env:PATH
 # Retain the original ten and thirteen authored starts as explicit source-
 # matched recipe consumers. These short checks are separate from the eight
 # displayed Living Landscapes; their exit codes cannot imply graphical renewal.

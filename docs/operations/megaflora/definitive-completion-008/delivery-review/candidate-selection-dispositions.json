@@ -1,0 +1,27 @@
+{
+  "schema": "cybersand.megaflora008.delivery-selection-dispositions.v1",
+  "selected_native_baseline": "023fd847a904a1e05d549acd3de6c7178445145a",
+  "final_source_freeze": null,
+  "disposition": "Draft/HOLD",
+  "physical_owner_acceptance": false,
+  "records": [
+    {
+      "source_commit": "a4c76d2b780c73363845674ff4fe8f8e96f9f733",
+      "status": "REJECTED-FINAL-CANDIDATE",
+      "reason": "Principal rejected the optimization after a measured selected-baseline ordinary performance regression",
+      "reported_population": "2048 sparse-rest",
+      "workers": 4,
+      "principal_reported_throughput_retention_rounded": 0.907744,
+      "principal_reported_p99_ratio_rounded": 1.140514,
+      "required_throughput_floor": 0.95,
+      "required_p99_ceiling": 1.1,
+      "performance_reduction_scope": "These rounded values record the principal selection decision; the full original performance reduction remains owned by the cumulative admission ledger",
+      "retained_positive_checkpoints": [
+        "a4c76d2b-windows-runtime-custody.json",
+        "a4c76d2b-windows-original-ten.json"
+      ],
+      "positive_checkpoints_grant_programme_admission": false,
+      "engineering_archive_use": "Apparatus qualification only; final source binding must be renewed"
+    }
+  ]
+}

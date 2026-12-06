@@ -5,6 +5,7 @@ is inferred from construction or successful extraction."""
 import argparse
 import configparser
 import hashlib
+import importlib.util
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -69,6 +70,45 @@ def verify(root, source):
 
 def git(root, *args):
     return subprocess.check_output(["git", "-C", str(root), *args])
+
+def archive_source(src, source, stream, paths):
+    # Checkout-only Git environment does not persist into later archive calls.
+    # Pin conversion here: unlisted metadata (for example .gitattributes) is
+    # byte-bound by the candidate ledger, while explicit source attributes stay
+    # authoritative for the registered text-normalization contract.
+    subprocess.run(["git", "-c", "core.autocrlf=false", "-c", "core.eol=lf",
+                    "-C", str(src), "archive", "--format=tar", source, *paths],
+                   stdout=stream, check=True, env={**os.environ,"GIT_LFS_SKIP_SMUDGE":"1"})
+
+def verify_application_inputs(src, out, candidate, source):
+    # Reuse the frozen qualification policy. Do not enlarge its normalizer to
+    # admit accidental archive conversion. Only the explicitly packaged Gentek
+    # Windows object has a separate immutable-pointer/materialized-payload join.
+    policy = src/"tools/ci/run_material_audition_qualification.py"
+    spec = importlib.util.spec_from_file_location("frozen_portable_custody_policy", policy)
+    custody = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(custody)
+    inputs = {name:value for name,value in candidate["execution_inputs"].items() if name.startswith("godot/")}
+    need(bool(inputs), "missing registered application inputs")
+    materialized = {}
+    for name, expected in inputs.items():
+        path = out/name
+        need(path.is_file() and not path.is_symlink(), "missing archived application input: "+name)
+        data = path.read_bytes()
+        if path.suffix in custody.TEXT_SUFFIXES or path.name in custody.TEXT_FILENAMES:
+            data = data.replace(b"\r\n", b"\n")
+        if hashlib.sha256(data).hexdigest() == expected:
+            continue
+        need(name == "godot/tools/gentek_reciprocal.exe", "archived application input differs: "+name)
+        pointer = git(src, "show", source+":"+name)
+        match = re.fullmatch(rb"version https://git-lfs.github.com/spec/v1\noid sha256:([0-9a-f]{64})\nsize (\d+)\n", pointer)
+        need(match is not None and hashlib.sha256(pointer).hexdigest() == expected,
+             "Gentek pointer differs from qualified application input")
+        need(hashlib.sha256(data).hexdigest() == match[1].decode() and len(data) == int(match[2]),
+             "Gentek materialization differs from qualified pointer")
+        materialized[name] = {"pointer_sha256":expected, "payload_sha256":match[1].decode(), "payload_bytes":int(match[2])}
+    return {"source_commit":source, "scope":"Complete registered Godot application inputs; original normalization policy unchanged",
+            "registered_input_count":len(inputs), "inputs_sha256":inputs, "materialized_lfs":materialized}
 
 def rapier_dependency(src, source):
     """Resolve the frozen selected addon, then bind its descriptor and LFS bytes.
@@ -175,7 +215,7 @@ def build(a):
     with tempfile.TemporaryDirectory() as tmp:
         tar = Path(tmp)/"source.tar"
         with tar.open("wb") as f:
-            subprocess.run(["git","-C",str(src),"archive","--format=tar",a.source,"godot","materials","examples/worldgen","THIRD_PARTY_NOTICES.md","LICENSE_STATUS.md","third_party","native/include","native/src","native/bench/megaflora_scale.cpp","native/bench/megaflora_recovery_admission_007.cpp","docs/operations/megaflora/living-landscapes-admission-007"],stdout=f,check=True,env={**os.environ,"GIT_LFS_SKIP_SMUDGE":"1"})
+            archive_source(src, a.source, f, ["godot","materials","examples/worldgen","THIRD_PARTY_NOTICES.md","LICENSE_STATUS.md","third_party","native/include","native/src","native/bench/megaflora_scale.cpp","native/bench/megaflora_recovery_admission_007.cpp","docs/operations/megaflora/living-landscapes-admission-007"])
         with tarfile.open(tar) as z:
             for member in z:
                 if member.isdir():
@@ -183,7 +223,7 @@ def build(a):
                 name=member.name
                 safe(name)
                 need(member.isfile(),"nonregular tracked source")
-                if "/bin/" in name or name in ("godot/tools/gentek_reciprocal","godot/tools/gentek_reciprocal.exe"):
+                if "/bin/" in name or name == "godot/tools/gentek_reciprocal.exe":
                     continue
                 target=out/name
                 if name=="godot/addons/cybersand_native/runtime-provenance.json":
@@ -196,6 +236,7 @@ def build(a):
     copy_lfs(src,rapier["path"],out,a.source)
     copy_lfs(src,"godot/tools/gentek_reciprocal.exe",out,a.source)
     shutil.copytree(candidate,out/"qualification/candidate")
+    write(out/"qualification/application-inputs.json", verify_application_inputs(src, out, c, a.source))
     n=out/"native-comparison"
     n.mkdir()
     shutil.copytree(science/"original-portable",n/"historical")

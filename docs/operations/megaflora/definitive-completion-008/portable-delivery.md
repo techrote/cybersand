@@ -186,6 +186,51 @@ The independent consumer retains the same fresh-extraction launcher check.
 Neither correction changes the frozen native/application source or its dependency
 identities. Hosted execution must establish the repaired launcher result.
 
+The final Qualification process also restricts its application `PATH` to the
+immutable package and standard Windows system directories, and records that exact
+value. Development toolchains installed on the hosted runner therefore cannot
+supply a missing executable or DLL through their usual PATH entries. Normal owner
+Open mode keeps the owner's existing environment. This environment check does not
+replace payload hashing, frozen dependency identity or physical owner evaluation.
+
+## Complete application input custody correction
+
+Independent raw-byte inspection of actual producer artifact `15976513394` from
+[run 47623776811](https://github.com/techrote/cybersand/actions/runs/47623776811)
+authenticated its enclosing SHA-256
+`7e20b5b7bd4658ad738d2516c3dbc624bf3afc1f7325a4c519fac9bfaf2a2624`
+and all inventory hashes, but found two failures against the complete registered
+Godot input population. `godot/batch_lab/prompts/.gitattributes` was converted to
+CRLF by the later Windows `git archive` invocation, although that filename is
+outside the registered text normalizer. The non-Windows
+`godot/tools/gentek_reciprocal` source pointer was omitted. The Windows Gentek
+materialized executable correctly matched its original Git LFS pointer. Of the
+1,378 registered application inputs, 1,375 matched directly under the unchanged
+policy, one was the authenticated Windows materialization, and two failed.
+
+The actual owner ZIP was 102,426,241 bytes, SHA-256
+`afe19c4b575e93a63baeab6786e31239ea4cfb384ec5f02df01e423971bfc6b1`,
+with manifest SHA-256
+`6bfbb0e3aaf8024bdc8b6115b18770bad0112ea8cd237d7efa393296b72ba934`.
+Its native runtime and relevant graphical `.gd` inputs were unchanged. Any actual
+graphical results retain that precise scope; they do not turn the failed complete
+application-input custody review into a pass.
+
+The package now pins `core.autocrlf=false` and `core.eol=lf` on `git archive`
+itself and retains the tiny non-Windows source pointer without materializing a
+non-Windows runtime. Before sealing, it independently joins every registered
+Godot input to the candidate's existing input ledger under the original frozen
+normalization policy. The Windows Gentek exception requires both the exact
+qualified pointer hash and the materialized object's SHA-256 and size. No general
+normalizer or source verifier is weakened. The receipt is packaged as
+`qualification/application-inputs.json`.
+
+All 13 focused packaging tests pass, including actual Git export under inherited
+CRLF settings and refusal of unregistered metadata conversion or missing source
+inputs. A complete corrected archive preflight with the existing frozen candidate
+verified all 1,378 registered application inputs. This is an apparatus/source-copy
+correction; native binaries and biological qualification are not rebuilt.
+
 Run the focused checks with:
 
 ```sh
@@ -193,3 +238,26 @@ python3 .github/qualification/test_megaflora_007_package.py -v
 python3 .github/qualification/megaflora_007_package.py dependencies --checkout . --source 023fd847a904a1e05d549acd3de6c7178445145a
 python3 tools/ci/check_ci_provider_policy.py
 ```
+
+## Restored-source final delivery request
+
+The final compact registration names restored source
+`7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11` and source qualification run
+`47628568126`, attempt one. It begins packaging after that exact run's Windows
+runtime and MSVC science jobs pass and their immutable artifacts appear. Other
+long-running populations continue independently. Candidate and science source,
+tree, relevant inputs, payload hashes, original historical refusals and the full
+application-input join retain their existing strict verification.
+
+The first repaired archive's actual independent consumer subsequently failed the
+original graphical deadline: run `47621597590`, consumer artifact `15977729355`,
+enclosing SHA-256
+`5a0c1a688cb35c9dd8ea6e8082e7039ffb2600cdd6deee39ff952c49ae592665`.
+Its fixed-time candidate process exited zero and the displayed 007 functional
+process exited zero, but Redwood Valley completed 4,097 ticks in 1,319.837998
+seconds, exceeding the original 1,200-second limit. Mangrove's 577.025221 seconds
+remained below 600 seconds and Ravine's 693.503134 seconds remained below 1,200.
+The reduction correctly refused the original deadline before encountering the
+separate historical serialization defect. Functional continuation does not erase
+this original deadline failure. A final archive requires its own successful
+unchanged-deadline graphical consumer.
