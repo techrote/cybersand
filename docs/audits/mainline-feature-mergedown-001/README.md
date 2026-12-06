@@ -136,7 +136,8 @@ complete parent and hosted renewal.
 
 | Development observation | Actual result | Limit |
 | --- | --- | --- |
-| Authoring A/D/F, three arms, author + fresh reopen | 3,015 checks, six natural exits | Provisional Linux/llvmpipe; fixture selections explicitly identified |
+| Initial authoring A/D/F, three arms, author + fresh reopen | 3,015 checks, six natural exits | Historical development population; later primary-policy renewal is separate |
+| Strengthened primary-policy authoring renewal | 5,727 checks across six author/reopen processes, plus ordinary primary startup | Source `5a685fb0`; changed policy, Concrete retention and canvas-first input; development compiler |
 | Native authoring retained contracts | Scalar191, single191, burst454; geometry175 | Unchanged scoped inputs; full rendered48-trial comparison remains required |
 | Strata original11 + six districts | 285 + 6,402 = 6,687 checks | Source/native controls; not all final Windows installation cases |
 | Strata configuration GUI | 482 checks, natural exit | Actual1920×1080 controls and native plane readback |
