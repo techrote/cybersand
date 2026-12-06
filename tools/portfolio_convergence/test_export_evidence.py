@@ -170,11 +170,14 @@ class ExportTests(unittest.TestCase):
         folder = "rapier-production-app/candidates/"
         public = ["rapier-production-app/documentation-companions.json"] + [folder + name for name in (
             "artifact-custody.json", "native/native-candidate.json",
-            "native/native-input-custody.json", "backend/build.json")]
+            "native/native-input-custody.json", "backend/backend/rapier-build.json")]
         private = [folder + name for name in ("native/runtime.dll", "native/toolchain/output.log",
-            "backend/backend/runtime.so", "native-original.zip", "backend-original.zip")]
+            "backend/backend/runtime.so", "native-original.zip", "backend-original.zip",
+            "backend/build.json", "backend/other/rapier-build.json")]
         for name in public:
-            self.write(name, encoded({"source": OTHER, "historical_build_record": True}))
+            record = ({"source_commit": SOURCE} if name.startswith(folder + "native/")
+                      else {"source_sha": OTHER, "historical_build_record": True})
+            self.write(name, encoded(record))
         for name in private:
             self.write(name, b"private generated build")
         receipt = self.run_export()
@@ -182,12 +185,27 @@ class ExportTests(unittest.TestCase):
         self.assertTrue(all(name in receipt["files"] for name in public))
         self.assertTrue(all(name not in receipt["files"] for name in private))
         self.assertEqual(receipt["excluded_counts"]["private-candidate-build"], len(private))
+        backend = json.loads((self.output / folder / "backend/backend/rapier-build.json").read_text())
+        self.assertEqual(backend["source_sha"], OTHER)
         self.output = self.root / "unknown-build"
         for name in (folder + "unexpected/new.dll", "unregistered-build/runtime.so", folder + "other-original.zip"):
             self.write(name, b"unexpected build input")
         receipt = self.run_export()
         self.assertEqual(receipt["status"], "refused")
         self.assertEqual(len(receipt["errors"]), 3)
+
+    def test_native_candidate_and_complete_input_custody_bind_fresh_source(self):
+        folder = "rapier-production-app/candidates/native/"
+        for index, name in enumerate(("native-candidate.json", "native-input-custody.json")):
+            with self.subTest(receipt=name):
+                self.output = self.root / ("stale-native-" + str(index))
+                self.write(folder + name, encoded({"source_commit": OTHER}))
+                receipt = self.run_export()
+                self.assertEqual(receipt["status"], "refused")
+                self.assertFalse(receipt["source_binding_ok"])
+                self.assertEqual(receipt["files"], {})
+                self.assertIn(folder + name, str(receipt["errors"]))
+                (self.build / folder / name).unlink()
 
     def test_source_mismatch_refuses_attribution_and_copies_no_evidence(self):
         self.write("portfolio-controls/portfolio-qualification.json", encoded({"source": OTHER, "status": "failed"}))

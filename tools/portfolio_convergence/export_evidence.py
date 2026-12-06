@@ -129,7 +129,7 @@ def public_paths(registry):
              "rapier-production-app/candidates/artifact-custody.json",
              "rapier-production-app/candidates/native/native-candidate.json",
              "rapier-production-app/candidates/native/native-input-custody.json",
-             "rapier-production-app/candidates/backend/build.json"}
+             "rapier-production-app/candidates/backend/backend/rapier-build.json"}
     for prefix in ("portfolio", "readiness"):
         paths |= {prefix + "-parent-budget.json", prefix + "-parent-budget.api-response.json"}
     paths |= {"rapier-production-app/lfs/lfs-pull-%d.log" % n for n in range(1, 4)}
@@ -181,7 +181,9 @@ def source_claims(name, value):
         for key in ("build_source", "candidate_source"):
             if key in native:
                 claims.append(native[key])
-    elif name == "portfolio-readiness/focus.json" or name.endswith(("/identity.json", "/phase-context.json")) or name == "rapier-production-app/lfs/receipt.json":
+    elif name in ("portfolio-readiness/focus.json", "rapier-production-app/lfs/receipt.json",
+                  "rapier-production-app/candidates/native/native-candidate.json",
+                  "rapier-production-app/candidates/native/native-input-custody.json") or name.endswith(("/identity.json", "/phase-context.json")):
         claims.append(value.get("source_commit"))
     elif name.endswith("/session-results.json"):
         claims.append(object_value(value.get("identity", {}), "identity").get("source_commit"))
