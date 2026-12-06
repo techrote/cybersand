@@ -3,6 +3,16 @@
 **Draft/HOLD. Registered apparatus; execution results remain pending until the
 corresponding workflow and archive consumers complete.**
 
+The current engineering archive is bound to restored product commit
+`7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11`. Its exact48 observer producer
+completed successfully in [run 47638485900](https://github.com/techrote/cybersand/actions/runs/47638485900).
+The original relocated and six-process independent consumers are separate,
+currently running jobs. The original `a4c76d2b` archive failure and the later
+registration input failure remain historical failures; they supply no current
+source admission. This engineering archive includes the original authoring
+toolchain and full source history. The compiler-free owner evaluator remains the
+separately qualified compact archive described in `portable-delivery.md`.
+
 The compact compiler-free owner evaluator and the CI engineering archive have
 separate, explicit scopes. Both must bind the same frozen native and application
 source and the same qualified Windows runtime. Neither archive inherits the
@@ -40,6 +50,25 @@ compiler and cannot be silently assigned to the compiler-free owner archive.
 The proposed new PowerShell replacement of the original six-process harness was
 left unselected. Reusing the established engineering packager preserves the
 original wrappers and independent validators directly.
+
+## Complete archive byte inspection
+
+The original engineering producer artifact is `15983403779`, 2,956,139,522 bytes,
+SHA-256 `ff1bec270161ecc9477f4060e1e89c09f800ba42dc7aa3b139d2e5e968673a3e`.
+The GitHub connector rejected its download because its artifact capability is
+limited to 536,870,912 bytes. The original CI consumers can download and inspect
+that archive, and their execution remains unchanged.
+
+A separate read-only `megaflora-008-archive-review.yml` job is registered against
+that exact producer artifact. It verifies the complete outer and inner ZIPs,
+every original member and the full source ledger with frozen validators. It
+exports a bounded set of original source/runtime/engine/qualification bytes,
+sealed manifests and raw execution receipts for local independent rereading.
+Its report explicitly distinguishes complete hosted inspection from the bounded
+bytes downloaded locally. It builds no runtime, reruns no application, changes
+no original archive and grants no physical owner acceptance. A registered reader
+is not a passing reader; the actual outcome and independently reread artifact
+must be joined before byte admission.
 
 ## Frozen input registration
 

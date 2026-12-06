@@ -1,8 +1,14 @@
 """Missing populations and historical refusals cannot disappear in 008."""
 from copy import deepcopy
+import hashlib
+import json
+from pathlib import Path
+import tempfile
 import unittest
+from unittest.mock import patch
 
 import admission_008 as subject
+import test_assemble_admission_008 as portable_fixture
 
 SOURCE = 'cb5faaec72ac93fe2afe8d0c8cda84f3988b829f'
 FROZEN = '023fd847a904a1e05d549acd3de6c7178445145a'
@@ -288,6 +294,197 @@ class Complete008Accounting(unittest.TestCase):
             if mutation == 'control-censoring-as-complete': contract['original_censored_durations_used_as_completed_runtimes'] = True
             if mutation == 'invented-relative-gate': contract['new_relative_speedup_threshold'] = .95
             with self.subTest(mutation=mutation), self.assertRaises(ValueError): self.build([row])
+
+
+class PresentationSupersetAccounting(unittest.TestCase):
+    """Synthetic complete/negative custody contexts; no real graphical credit."""
+    def setUp(self):
+        self.transport = portable_fixture.SelectedPortableCustody()
+        self.transport.setUp()
+        t = self.transport
+        for row in (t.producer, t.consumer):
+            row['reason'] = 'Synthetic complete portable custody for admission-negative controls only.'
+        t.selected['native_sha256'] = subject.GRAPHICAL_NATIVE
+        for report in t.reviews.values():
+            report['native_sha256'] = subject.GRAPHICAL_NATIVE
+        consumer, proof = t.reviews['consumer.json'], t.reviews['proof.json']
+        identities = [consumer['source_identity']] + [r['details']['source_identity'] for r in proof['abba']['runs']]
+        for identity in identities:
+            identity['native_sha256'] = identity['expected_native_sha256'] = subject.GRAPHICAL_NATIVE
+        consumer['effective_presentation_environment']['native_sha256'] = subject.GRAPHICAL_NATIVE
+        consumer.update(native_backend=True, display='Windows', original_deadline_failures=[], failures=[],
+                        verified_frames=[{'synthetic': i} for i in range(16)], scenes=[])
+        for scene, (width, height) in subject.GRAPHICAL_SCENES.items():
+            target = 4096 if scene.endswith(('redwood-valley', 'redwood-ravine')) else 2048
+            deadline = 1200 if target == 4096 else 600
+            before = [0] * 198; before[0] = width * height - 1; before[167] = 1
+            after = [0] * 198; after[0] = width * height - 2; after[167] = 2
+            consumer['scenes'].append({
+                'scene': scene, 'original_deadline_seconds': deadline, 'original_deadline_passed': True,
+                'timing': {'completed_window': True, 'target_semantic_ticks': target, 'semantic_ticks': target,
+                           'elapsed_seconds': 100, 'historical_deadline_seconds': deadline,
+                           'historical_deadline_passed': True},
+                'cut': {'before_material': 167, 'after_material': 0, 'undo_restored_material': True},
+                'authored_reopen': {'request_applied': True, 'request_serial': 1, 'applied_request_serial': 1,
+                                   'world_generation': 2, 'native_tick': 0},
+                'post_reopen_evolution': {'native_backend': 'CyberNativeCellWorld', 'world_generation': 2,
+                    'requested_ticks': 128, 'first_tick': 0, 'last_tick': 128, 'elapsed_seconds': 2,
+                    'watchdog_seconds': 120, 'biological_population_changed': True,
+                    'exact_live_state_continuation_claimed': False,
+                    'counts_before': {'counts': before, 'megaflora_cells': 1},
+                    'counts_after': {'counts': after, 'megaflora_cells': 2}}})
+        proof['pixels'].update(original_exact_raw_pairs=[{'synthetic': i} for i in range(19)],
+                              original_exact_hdr_pairs=[{'synthetic': i} for i in range(7)],
+                              lossless_observer_self_test={'ok': True, 'pixels': 10, 'differences': [], 'error': ''})
+        proof['abba'].update(original_deadline_seconds=1200, candidate_over_control_elapsed=.9)
+        t.seal()
+        self.context, _ = t.review()
+        self.original = {
+            'schema': 'cybersand.megaflora008.source-graphical-review.v1', 'status': 'FAIL-SOURCE-LIVING-GRAPHICAL',
+            'source_commit': subject.GRAPHICAL_SOURCE, 'platform': 'windows', 'workflow_run': '47628568126',
+            'native_sha256': subject.GRAPHICAL_NATIVE, 'artifact_id': '999', 'artifact_sha256': '6' * 64,
+            'archive_member_sha256': {'evidence/app.log': '7' * 64,
+                                     'evidence/frames/megaflora-app-readback.json': '8' * 64},
+            'lanes': {'frames': {'status': 'FAIL-SOURCE-GRAPHICAL-LANE',
+                'original_deadline_failures': ['megaflora006-redwood-valley'],
+                'source_identity': deepcopy(consumer['source_identity']), 'log_sha256': '7' * 64,
+                'source_assertion_failures': ['ordinary Play evolves 4096 native ticks: megaflora006-redwood-valley'],
+                'failed_log_assertions': ['ART_UNDO_CHECK ordinary Play evolves 4096 native ticks: megaflora006-redwood-valley false'],
+                'failures': ['Source assertions report failure',
+                             'Original graphical deadline failed: megaflora006-redwood-valley']}}}
+        self.step = {'source_commit': subject.GRAPHICAL_SOURCE, 'workflow_run': 47628568126,
+                     'job_id': 146018856932, 'steps': [{'name': 'Actual native recipe and graphical application qualification',
+                                                       'status': 'completed', 'conclusion': 'failure'}]}
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.review_root = Path(self.temporary.name)
+        self.failed = dict(passed(subject.GRAPHICAL_REQUIREMENT, subject.GRAPHICAL_SOURCE), status='failed')
+        self.failed['evidence'] = [dict(run_id=47628568126, job_id=146018856932, artifact_id=999, run_attempt=1,
+            sha256='6' * 64, url='https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/999')]
+        self.failed['presentation_superset_contract_review'] = {'protocol': subject.GRAPHICAL_PROTOCOL}
+        for key, path, value in (('original_graphical_review', 'original.json', self.original),
+                                 ('original_step_review', 'step.json', self.step)):
+            raw = json.dumps(value, sort_keys=True).encode()
+            (self.review_root / path).write_bytes(raw)
+            reference = {'path': path, 'sha256': hashlib.sha256(raw).hexdigest()}
+            self.failed['evidence'].append(reference)
+            self.failed['presentation_superset_contract_review'][key] = reference
+
+    def build(self, context, failed=None, producer=None, consumer=None):
+        original_reader = subject.pinned_graphical_json
+        with patch.object(subject, 'pinned_graphical_json', side_effect=lambda repository, reference, row:
+                          original_reader(self.review_root, reference, row)):
+            return subject.build(subject.ROOT, subject.GRAPHICAL_SOURCE,
+                [failed or self.failed, producer or self.transport.producer, consumer or self.transport.consumer],
+                qualified_portable_context=context)
+
+    def test_complete_superset_preserves_the_actual_failed_row_and_all_counts(self):
+        result = self.build(self.context)
+        row = next(r for r in result['additional_requirements'] if r['id'] == subject.GRAPHICAL_REQUIREMENT)
+        self.assertEqual('failed', row['status'])
+        self.assertEqual('satisfied-by-qualified-source-matched-presentation-superset', row['admission_disposition'])
+        self.assertFalse(row['original_workflow_relabelled_as_success'])
+        self.assertFalse(row['default_presentation_policy_pass_claimed'])
+        self.assertEqual(self.failed['evidence'], row['evidence'])
+        self.assertNotIn(row['id'], result['blocking_requirements'])
+        self.assertEqual((45, 37, 10), tuple(result[key] for key in
+                         ('original_requirement_count', 'original_mandatory_requirement_count', 'additional_mandatory_requirement_count')))
+        self.assertIn('final-runtime-lfs-publication', result['blocking_requirements'])
+        self.assertIn('ordinary-material-tail', result['blocking_requirements'])
+        self.assertEqual('failed', result['deferred_runtime_publication']['candidate_runtime_evidence_prerequisites'][row['id']])
+        self.assertFalse(result['deferred_runtime_publication']['actual_publication_claimed'])
+
+    def test_pending_consumer_or_proof_context_cannot_close_the_failure(self):
+        self.assertIn(subject.GRAPHICAL_REQUIREMENT, self.build(None)['blocking_requirements'])
+        for key in ('presentation_review', 'consumer_review', 'byte_review'):
+            context = deepcopy(self.context)
+            context[key]['status'] = 'INCOMPLETE'
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, 'complete portable custody'):
+                self.build(context)
+        with self.assertRaisesRegex(ValueError, 'both complete source-matched'):
+            self.build(self.context, consumer=dict(self.transport.consumer, status='incomplete'))
+
+    def test_original_raw_failure_and_its_exact_artifact_are_mandatory(self):
+        failed = deepcopy(self.failed)
+        failed['evidence'] = [item for item in failed['evidence'] if item.get('artifact_id') != 999]
+        with self.assertRaisesRegex(ValueError, 'actual raw artifact'):
+            self.build(self.context, failed=failed)
+        failed = deepcopy(self.failed)
+        failed['evidence'][0]['job_id'] += 1
+        with self.assertRaisesRegex(ValueError, 'actual raw artifact'):
+            self.build(self.context, failed=failed)
+        (self.review_root / 'original.json').unlink()
+        with self.assertRaisesRegex(ValueError, 'raw review is missing'):
+            self.build(self.context)
+
+    def test_original_failure_cannot_be_relabelled_as_a_pass(self):
+        with self.assertRaisesRegex(ValueError, 'must remain failed'):
+            self.build(self.context, failed=dict(self.failed, status='passed'))
+
+    def test_api_only_or_unrelated_original_failure_cannot_be_superseded(self):
+        original = deepcopy(self.original)
+        for mutation in ('api-only', 'unrelated-assertion', 'script-error', 'missing-raw-hash'):
+            value = deepcopy(original)
+            if mutation == 'api-only': value['status'] = 'OBSERVED-STEP-FAILURE-RAW-REDUCTION-PENDING'
+            if mutation == 'unrelated-assertion': value['lanes']['frames']['source_assertion_failures'].append('wrong native cell law')
+            if mutation == 'script-error': value['lanes']['frames']['failures'].append('Actual graphical log contains script or resource errors')
+            if mutation == 'missing-raw-hash': value['archive_member_sha256']['evidence/app.log'] = ''
+            raw = json.dumps(value, sort_keys=True).encode()
+            (self.review_root / 'original.json').write_bytes(raw)
+            failed = deepcopy(self.failed)
+            for ref in failed['evidence']:
+                if ref.get('path') == 'original.json': ref['sha256'] = hashlib.sha256(raw).hexdigest()
+            failed['presentation_superset_contract_review']['original_graphical_review']['sha256'] = hashlib.sha256(raw).hexdigest()
+            with self.subTest(mutation=mutation), self.assertRaises(ValueError):
+                self.build(self.context, failed=failed)
+
+    def test_wrong_source_runtime_archive_policy_and_review_pin_refuse(self):
+        for mutation in ('source', 'runtime', 'archive', 'manifest', 'policy', 'review-pin'):
+            context = deepcopy(self.context)
+            if mutation == 'source': context['consumer_review']['source_commit'] = FROZEN
+            if mutation == 'runtime': context['consumer_review']['native_sha256'] = '0' * 64
+            if mutation == 'archive': context['consumer_review']['package_identity']['archive_sha256'] = '0' * 64
+            if mutation == 'manifest': context['selected']['manifest_sha256'] = '0' * 64
+            if mutation == 'policy': context['selected']['presentation_policy'] = 'default'
+            if mutation == 'review-pin': context['verified_review_sha256']['consumer.json'] = '0' * 64
+            with self.subTest(mutation=mutation), self.assertRaises(ValueError): self.build(context)
+
+    def test_all_eight_original_windows_and_original_deadlines_are_required(self):
+        for mutation in ('missing', 'duplicate', 'late', 'short', 'weakened', 'false-deadline'):
+            context = deepcopy(self.context)
+            scenes = context['consumer_review']['scenes']
+            if mutation == 'missing': scenes.pop()
+            if mutation == 'duplicate': scenes[-1] = deepcopy(scenes[0])
+            if mutation == 'late': scenes[0]['timing']['elapsed_seconds'] = 601
+            if mutation == 'short': scenes[0]['timing']['semantic_ticks'] = 2047
+            if mutation == 'weakened': scenes[0]['timing']['historical_deadline_seconds'] = 900
+            if mutation == 'false-deadline': scenes[0]['timing']['historical_deadline_passed'] = False
+            with self.subTest(mutation=mutation), self.assertRaises(ValueError): self.build(context)
+
+    def test_cut_undo_authored_reopen_and_actual_128_update_evolution_are_required(self):
+        for mutation in ('cut', 'undo', 'reopen', 'generation', '127', 'no-change', 'bad-census', 'late'):
+            context = deepcopy(self.context); scene = context['consumer_review']['scenes'][0]
+            if mutation == 'cut': scene['cut']['before_material'] = 0
+            if mutation == 'undo': scene['cut']['undo_restored_material'] = False
+            if mutation == 'reopen': scene['authored_reopen']['request_applied'] = False
+            if mutation == 'generation': scene['post_reopen_evolution']['world_generation'] = 1
+            if mutation == '127': scene['post_reopen_evolution']['last_tick'] = 127
+            if mutation == 'no-change': scene['post_reopen_evolution']['counts_after'] = deepcopy(scene['post_reopen_evolution']['counts_before'])
+            if mutation == 'bad-census': scene['post_reopen_evolution']['counts_after']['counts'][0] -= 1
+            if mutation == 'late': scene['post_reopen_evolution']['elapsed_seconds'] = 121
+            with self.subTest(mutation=mutation), self.assertRaises(ValueError): self.build(context)
+
+    def test_missing_pixels_hdr_or_complete_abba_refuses(self):
+        for mutation in ('pixels', 'hdr', 'self-test', 'abba', 'order', 'deadline', 'no-improvement'):
+            context = deepcopy(self.context); proof = context['presentation_review']
+            if mutation == 'pixels': proof['pixels']['original_exact_raw_pairs'].pop()
+            if mutation == 'hdr': proof['pixels']['original_exact_hdr_pairs'].pop()
+            if mutation == 'self-test': proof['pixels']['lossless_observer_self_test']['ok'] = False
+            if mutation == 'abba': proof['abba']['runs'].pop()
+            if mutation == 'order': proof['abba']['runs'][1]['order'] = True
+            if mutation == 'deadline': proof['abba']['candidate_deadline_outcomes'] = [True, False]
+            if mutation == 'no-improvement': proof['abba']['candidate_over_control_elapsed'] = 1
+            with self.subTest(mutation=mutation), self.assertRaises(ValueError): self.build(context)
 
 
 if __name__ == '__main__':

@@ -4,6 +4,32 @@ Experimental / Draft / HOLD. This apparatus repair retains frozen application
 and native source `023fd847a904a1e05d549acd3de6c7178445145a`. It does not close
 ordinary-material, botanical-throughput or cumulative admission requirements.
 
+## Current R2 delivery checkpoint
+
+The original `023fd847` recovery history below is retained as history. The current
+product is the separately frozen R2 commit above, with the selected original
+native implementation restored and a renewed source-built Windows DLL. Its
+policy1 archive has SHA-256
+`e43fa496cbc7b6c97d0be17b0144154bdee23dfddf614b45a81e3cb013291ee6`
+and manifest SHA-256
+`ede1a24b58e56884170a73e4da219df2d417ca8980da30d18bd77bee4c3d32f8`.
+The [actual policy1 producer and independent consumer](https://github.com/techrote/cybersand/actions/runs/47633057522)
+both completed successfully. Independent byte and execution reviews authenticate
+all 1,807 payload files, all eight displayed landscapes, 2,519 source assertions,
+the original deadlines, meaningful cut/Undo, authored recipe reopening and 128
+subsequent updates, the fresh isolated profile, unrelated working directory,
+compiler-free application PATH, and immutable pre/post integrity. Valley completed
+its original 4,096-update window in 969.956669 seconds, within 1,200 seconds.
+
+The [R2 default-policy consumer](https://github.com/techrote/cybersand/actions/runs/47629145593)
+failed the same original Valley deadline at 1,315.862199 seconds. This actual
+failure remains retained. The two consumers used different CPU models, so their
+timing difference alone does not establish a causal improvement. Policy1 remains
+unselected until its separately registered same-host ABBA and complete strict
+presentation proof join passes. Final adoption must carry the selected archive's
+explicit launcher policy; it cannot silently transfer a corrected-policy pass to
+the failed default-off configuration. Physical owner acceptance remains pending.
+
 ## Authenticated failures and correction
 
 Portable [run 47596070950](https://github.com/techrote/cybersand/actions/runs/47596070950)

@@ -27,8 +27,7 @@ Godot product subtrees remain unchanged by the subsequent delivery and evidence
 commits. The companion manifest includes narrower script, shader, extension and
 fixture identities for review, while the complete source commit binds every input.
 
-Delivery apparatus `6beaa2f9245773607ae8abea9f7973a5f7e941de`, tree
-`9687e3c3e4f0e03700a7985f982d3d8cb8d048e4`, consumes the selected source's newly
+Compact delivery apparatus `1b84ac45be475572e7c76713e1c3ba939ef0daaa` consumes the selected source's newly
 qualified runtime and science artifacts. It does not relabel an older build as a
 new source. Its versioned requests authenticate the exact producer run, attempt,
 job and artifact before packaging. Apparatus-only repairs do not require a native
@@ -85,6 +84,31 @@ per-update timing data are insufficient to establish its cause. New consumer
 telemetry records the actual CPU, display driver, resolution, OS and runner image.
 Neither a later pass nor a parser repair rewrites the failed receipt.
 
+## Presentation configuration and immutable assembly status
+
+The complete extracted policy-1 consumer has independently passed all eight Living
+Landscapes with the original deadlines, 2,519 assertions, 16 displayed captures and
+all 31 authored recipes. Its Valley window was 969.956669 seconds. The default-policy
+consumer failed that same original 1,200-second limit at 1,315.862199 seconds on a
+different CPU. Those two values alone are not a matched causal comparison. Selection
+remains pending the separately registered four-process, same-host control/candidate/
+candidate/control comparison. Both candidate windows must meet 1,200 seconds and
+their median must improve on the controls.
+
+The proposed owner policy sets `CYBERSAND_WORKBENCH_EMPTY_EFFECTS=1` in both Open
+and Qualification modes. It uses the existing certified absence bounds, preserves
+all effects and retains the 32,768 rectangle cap. Nineteen original pixel pairs and
+seven independent 1,280 by 720 lossless floating-point HDR pairs have passed exact
+byte comparison. These observations cannot grant a default-off or different-source
+graphical pass. The receiving cumulative programme must carry the exact qualified
+launcher policy if it adopts this delivery configuration.
+
+The immutable inner archive records `UNSELECTED-PENDING-QUALIFICATION`, its truthful
+status when sealed. Any later selection is recorded in the external qualification
+receipt, tied to the archive SHA-256. Do not change that label inside the tested
+archive, reseal it merely for presentation, or add the external receipt to its exact
+payload inventory. The complete final ledger and manifest determine current status.
+
 ## Integration with the foundation and mechanical programmes
 
 Adopt the complete cumulative #967 source with its #887 ancestry and #945
@@ -93,8 +117,10 @@ dispatch experiment. Preserve both the original and prospective requirement rows
 their actual source identities, and the entire exact-source transition chain.
 
 Foundation performance #966 was inspected at
-`dacc837fe4a6d1b6a67661764c028ad91f24fd4f`. Its cache, shader and presentation work
-is not selected into this frozen product. The receiving cumulative programme must
+`72cbe312f2dbb7b979719e94571031677084a03c` on 6 December 2026. Its cache, shader and presentation work
+is not selected into this frozen product. A separately pinned test-only lossless HDR
+readback helper from `dacc837fe4a6d1b6a67661764c028ad91f24fd4f` supplies observation
+transport while retaining the original full thirteen-sample composite control. The receiving cumulative programme must
 reconcile Main, palette/emission shaders, GDExtension presentation code and source
 admission guards explicitly. In particular, preserve the 008 exact rollback
 transition when joining the foundation's separate graphical source-admission chain.

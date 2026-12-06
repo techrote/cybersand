@@ -40,16 +40,72 @@
     "status": "passed"
   },
   {
-    "evidence": [],
+    "evidence": [
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/delivery-review/r2-linux-current-desktop-review.json",
+        "sha256": "d690bf6902ade3f4b80ab702b16c5b03de7da28634536f9e3b9c87bccf5ca887"
+      },
+      {
+        "artifact_id": 15979570878,
+        "run_attempt": 1,
+        "run_id": 47628568126,
+        "sha256": "6006628b601cdf1a7edd7a346ae651735dd91afc823ebaae2300ac622b38a659",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15979570878"
+      },
+      {
+        "artifact_id": 15983710252,
+        "run_attempt": 1,
+        "run_id": 47628568126,
+        "sha256": "c80db5d4fe1e08cfb23699dd3d6b9161af4b76989c5afec04708efa37654ffd2",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15983710252"
+      },
+      {
+        "artifact_id": 15980840478,
+        "run_attempt": 1,
+        "run_id": 47628568126,
+        "sha256": "e7aecf59c34bb6c8b572a81d6f858874d709e4720271631b89d57f3a361b29c4",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15980840478"
+      }
+    ],
+    "executed_source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
     "id": "linux-application",
-    "reason": "Exact R2 actual execution or independent complete reduction is pending; no queued/running job or prior-source pass is transferred.",
-    "status": "incomplete"
+    "independent_complete_input_review": true,
+    "reason": "Independently downloaded exact R2 source application evidence. Frozen original validators pass for all13 displayed botanical scenes,all198 slots,original32768 mature growth/literal rest/cut/recovery/live edit/authored reopen/natural shutdown,and inherited Renaissance/RAMCACHE. Exact48 observer preserves every original40 frame plus8 Living frames. This is source application execution; archive extraction is separate.",
+    "status": "passed"
   },
   {
-    "evidence": [],
+    "evidence": [
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/delivery-review/r2-windows-current-desktop-review.json",
+        "sha256": "8cde92e569776eeccb693557a078b9a69a72711e5d08cc9c44e2a97ba26ccd10"
+      },
+      {
+        "artifact_id": 15978434952,
+        "run_attempt": 1,
+        "run_id": 47628568126,
+        "sha256": "f1521c6c6d0f1bd05ab48566654b21dc895ce6df505c3a80a230c3e540576cf7",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15978434952"
+      },
+      {
+        "artifact_id": 15983362063,
+        "run_attempt": 1,
+        "run_id": 47628568126,
+        "sha256": "ec23a3df3f58e7ab13693f16dec08c85a6c6a6a1ed37de1631dea532d56906d6",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15983362063"
+      },
+      {
+        "artifact_id": 15980325237,
+        "run_attempt": 1,
+        "run_id": 47628568126,
+        "sha256": "91bb0e9b95571bfb2774b0eb5dcf4255ac8f47e3564cf5e750881e34e3f50861",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15980325237"
+      }
+    ],
+    "executed_source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
     "id": "windows-application",
-    "reason": "Exact R2 actual execution or independent complete reduction is pending; no queued/running job or prior-source pass is transferred.",
-    "status": "incomplete"
+    "independent_complete_input_review": true,
+    "reason": "Independently downloaded exact R2 source application evidence. Frozen original validators pass for all13 displayed botanical scenes,all198 slots,original32768 mature growth/literal rest/cut/recovery/live edit/authored reopen/natural shutdown,and inherited Renaissance/RAMCACHE. Exact48 observer preserves every original40 frame plus8 Living frames. This is source application execution; archive extraction is separate.",
+    "status": "passed"
   },
   {
     "evidence": [
@@ -116,19 +172,19 @@
   {
     "evidence": [],
     "id": "windows-package",
-    "reason": "Original CI engineering archive scope is pending in run47629145610. Its unchanged relocated and original six-process independent consumers are required; compact eight-scene graphics and31 recipe checks do not substitute.",
+    "reason": "Exact R2 engineering run47638485900 has authenticated all completed original producers and is assembling the separately registered exact48 observer archive. Its unchanged relocated and original six-process independent consumers remain required. Earlier failed40-only assembly and registration input failure stay retained; compact8 graphics do not substitute.",
     "status": "incomplete"
   },
   {
     "evidence": [],
     "id": "windows-assembly",
-    "reason": "Original CI engineering archive scope is pending in run47629145610. Its unchanged relocated and original six-process independent consumers are required; compact eight-scene graphics and31 recipe checks do not substitute.",
+    "reason": "Exact R2 engineering run47638485900 has authenticated all completed original producers and is assembling the separately registered exact48 observer archive. Its unchanged relocated and original six-process independent consumers remain required. Earlier failed40-only assembly and registration input failure stay retained; compact8 graphics do not substitute.",
     "status": "incomplete"
   },
   {
     "evidence": [],
     "id": "windows-independent-extraction",
-    "reason": "Original CI engineering archive scope is pending in run47629145610. Its unchanged relocated and original six-process independent consumers are required; compact eight-scene graphics and31 recipe checks do not substitute.",
+    "reason": "Exact R2 engineering run47638485900 has authenticated all completed original producers and is assembling the separately registered exact48 observer archive. Its unchanged relocated and original six-process independent consumers remain required. Earlier failed40-only assembly and registration input failure stay retained; compact8 graphics do not substitute.",
     "status": "incomplete"
   },
   {
@@ -163,28 +219,100 @@
     "status": "passed"
   },
   {
-    "evidence": [],
+    "evidence": [
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/delivery-review/r2-desktop-six-artifact-join.json",
+        "sha256": "c5a3492b5cf504c7d2ced9b2fedda12adeea43e27ee178d24b884205ee5900a4"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/delivery-review/r2-windows-current-desktop-review.json",
+        "sha256": "8cde92e569776eeccb693557a078b9a69a72711e5d08cc9c44e2a97ba26ccd10"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/delivery-review/r2-linux-current-desktop-review.json",
+        "sha256": "d690bf6902ade3f4b80ab702b16c5b03de7da28634536f9e3b9c87bccf5ca887"
+      },
+      {
+        "artifact_id": 15983710252,
+        "run_attempt": 1,
+        "run_id": 47628568126,
+        "sha256": "c80db5d4fe1e08cfb23699dd3d6b9161af4b76989c5afec04708efa37654ffd2",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15983710252"
+      },
+      {
+        "artifact_id": 15979570878,
+        "run_attempt": 1,
+        "run_id": 47628568126,
+        "sha256": "6006628b601cdf1a7edd7a346ae651735dd91afc823ebaae2300ac622b38a659",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15979570878"
+      },
+      {
+        "artifact_id": 15980840478,
+        "run_attempt": 1,
+        "run_id": 47628568126,
+        "sha256": "e7aecf59c34bb6c8b572a81d6f858874d709e4720271631b89d57f3a361b29c4",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15980840478"
+      },
+      {
+        "artifact_id": 15983362063,
+        "run_attempt": 1,
+        "run_id": 47628568126,
+        "sha256": "ec23a3df3f58e7ab13693f16dec08c85a6c6a6a1ed37de1631dea532d56906d6",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15983362063"
+      },
+      {
+        "artifact_id": 15978434952,
+        "run_attempt": 1,
+        "run_id": 47628568126,
+        "sha256": "f1521c6c6d0f1bd05ab48566654b21dc895ce6df505c3a80a230c3e540576cf7",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15978434952"
+      },
+      {
+        "artifact_id": 15980325237,
+        "run_attempt": 1,
+        "run_id": 47628568126,
+        "sha256": "91bb0e9b95571bfb2774b0eb5dcf4255ac8f47e3564cf5e750881e34e3f50861",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15980325237"
+      }
+    ],
+    "executed_source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
     "id": "independent-desktop-application-byte-review",
-    "reason": "Both source runtime and original ten-scene per-platform artifacts independently pass; complete current13-scene/198-slot/mature application artifacts and full six-artifact join remain pending.",
-    "status": "incomplete"
+    "independent_complete_input_review": true,
+    "reason": "Complete independently downloaded six-artifact Linux/Windows join passes: both source runtimes,all23 original displayed botanical scenes,original40+exact8 audition frames,198 slots,and mature rest/cut/edit/reopen predicates with unchanged deadlines. All2990 execution/132 native inputs match between platforms; archive extraction remains separate.",
+    "status": "passed"
   },
   {
     "evidence": [],
     "id": "independent-sealed-owner-archive-byte-review",
-    "reason": "Original CI engineering archive scope is pending in run47629145610. Its unchanged relocated and original six-process independent consumers are required; compact eight-scene graphics and31 recipe checks do not substitute.",
+    "reason": "Exact R2 engineering run47638485900 has authenticated all completed original producers and is assembling the separately registered exact48 observer archive. Its unchanged relocated and original six-process independent consumers remain required. Earlier failed40-only assembly and registration input failure stay retained; compact8 graphics do not substitute.",
     "status": "incomplete"
   },
   {
     "evidence": [],
     "id": "frozen-publication-source-contract",
-    "reason": "Original CI engineering archive scope is pending in run47629145610. Its unchanged relocated and original six-process independent consumers are required; compact eight-scene graphics and31 recipe checks do not substitute.",
+    "reason": "Exact R2 engineering run47638485900 has authenticated all completed original producers and is assembling the separately registered exact48 observer archive. Its unchanged relocated and original six-process independent consumers remain required. Earlier failed40-only assembly and registration input failure stay retained; compact8 graphics do not substitute.",
     "status": "incomplete"
   },
   {
-    "evidence": [],
+    "evidence": [
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/delivery-review/r2-linux-living-graphical-review.json",
+        "sha256": "e37942bdc0095628a501780e536fb3960579c2042d1240cce4f4a977549b59db"
+      },
+      {
+        "artifact_id": 15983392632,
+        "job_id": 146019013469,
+        "run_attempt": 1,
+        "run_id": 47628568126,
+        "sha256": "49c0d520c3d41ad986d69a2d65d367fcd6f7615ee07731c57e4dce6b1f779814",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47628568126/artifacts/15983392632"
+      }
+    ],
+    "executed_source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
     "id": "living-landscapes-linux-graphical",
-    "reason": "Exact R2 actual execution or independent complete reduction is pending; no queued/running job or prior-source pass is transferred.",
-    "status": "incomplete"
+    "independent_complete_input_review": true,
+    "reason": "Actual exact R2 Linux Living source job and independent raw-byte review pass. Original006 all8 scenes/1474 assertions/16 PNGs and008 full functional all8/2519 assertions/16 PNGs retain original600/1200 deadlines,source/native/publication identities,meaningful cut/Undo/authored reopening and128 subsequent native updates/full census. No Windows or extracted-archive execution is inferred.",
+    "status": "passed"
   },
   {
     "evidence": [
@@ -230,9 +358,36 @@
     "status": "passed"
   },
   {
-    "evidence": [],
+    "evidence": [
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/delivery-review/r2-policy1-consumer-review.json",
+        "sha256": "58ca80df6a77e3a547e676e74b604e0489ecfdcdd3111299f79117a89b891864"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/delivery-review/r2-policy0-consumer-review.json",
+        "sha256": "e562812f615d32859d91d589f93446ef55c062c6e1cdd617541a72f68b7b1ac9"
+      },
+      {
+        "path": "docs/operations/megaflora/definitive-completion-008/delivery-review/r2-compact-completed-job-custody.json",
+        "sha256": "6ca78d3009a4e647cefd1ec38cec4cd1645554b1c19734780b9c657b53b675d6"
+      },
+      {
+        "artifact_id": 15983342233,
+        "run_attempt": 1,
+        "run_id": 47633057522,
+        "sha256": "52a4a6ffc8d669978a2b05edb23577b261ac982cf3c28e5cdb29659dfd94b4cd",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47633057522/artifacts/15983342233"
+      },
+      {
+        "artifact_id": 15982464624,
+        "run_attempt": 1,
+        "run_id": 47629145593,
+        "sha256": "fbf5bd33f1535ab0661d4fafcfa448db34ac539eccd24543148d040445d11888",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47629145593/artifacts/15982464624"
+      }
+    ],
     "id": "portable-windows-independent-consumer",
-    "reason": "Both exact R2 fresh-extraction consumers are executing:policy0 job146027158401/run47629145593;policy1 job146032332484/run47633057522. Policy1 remains unselected pending strict pixels/same-hostABBA/full8 execution. Earlier023 source Valley deadline failures remain retained.",
+    "reason": "The actual R2 policy1 full8 fresh-extraction consumer independently PASSES all2519 assertions,all original deadlines,cut/Undo/authored reopen/128 updates/full census,actual isolated profile/unrelated cwd/compiler-free PATH and pre/post integrity. Default policy0 fails original Valley deadline1315.862199s and remains retained. Final policy selection and therefore this admission row remain pending the separate same-hostABBA/full presentation join.",
     "status": "incomplete"
   }
 ]

@@ -26,9 +26,15 @@
       "materials": "1496a462bd271e3e5cb7c2414f49022fc4c1258c",
       "materials/catalogue": "97135e28cb7a08699c757105444081ea03873669"
     },
-    "current_delivery_apparatus": "6beaa2f9245773607ae8abea9f7973a5f7e941de",
-    "delivery_apparatus_tree": "9687e3c3e4f0e03700a7985f982d3d8cb8d048e4",
-    "native_or_application_rebuild_for_apparatus_only_repair": false
+    "current_delivery_apparatus": "1b84ac45be475572e7c76713e1c3ba939ef0daaa",
+    "delivery_apparatus_tree": "03470d9657e1e37e2a119f21a89e2064d8675469",
+    "native_or_application_rebuild_for_apparatus_only_repair": false,
+    "separately_versioned_apparatus": {
+      "compact_owner_package": "1b84ac45be475572e7c76713e1c3ba939ef0daaa",
+      "original_engineering_archive_exact48": "5310e6d6827f3960442592ae814aa1bd55d6b507",
+      "matched_presentation_abba": "1ed0a32dcd521c67a1a6cfdffe1c0e5e2bfc3e07",
+      "original_pixel_and_lossless_hdr_renewal": "5310e6d6827f3960442592ae814aa1bd55d6b507"
+    }
   },
   "retained_functionality": {
     "material_slots": 198,
@@ -84,7 +90,7 @@
       "role": "original native preservation and extraction supplements",
       "executed_product_source": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
       "apparatus_source": "6beaa2f9245773607ae8abea9f7973a5f7e941de",
-      "independent_final_review": "pending"
+      "independent_final_review": "completed original native preservation and process-residency observations independently reduced; see r2-b-observations.json"
     },
     {
       "id": 47629145604,
@@ -92,23 +98,55 @@
       "role": "separately registered bounded process retirement observation",
       "executed_product_source": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
       "apparatus_source": "6beaa2f9245773607ae8abea9f7973a5f7e941de",
-      "independent_final_review": "pending"
+      "independent_final_review": "passed independently; separately registered bounded process retirement observations do not erase the retained immediate-observer failure"
     },
     {
       "id": 47629145593,
       "url": "https://github.com/techrote/cybersand/actions/runs/47629145593",
-      "role": "compact compiler-free Windows producer and fresh graphical consumer",
+      "role": "retained default-policy compact producer and failed graphical consumer",
       "executed_product_source": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
       "apparatus_source": "6beaa2f9245773607ae8abea9f7973a5f7e941de",
-      "independent_final_review": "pending"
+      "independent_final_review": "producer byte custody passed; actual graphical consumer failed Valley original deadline at1315.862199seconds; retained"
     },
     {
       "id": 47629145610,
       "url": "https://github.com/techrote/cybersand/actions/runs/47629145610",
-      "role": "inherited engineering archive and original independent consumers",
+      "role": "retained engineering packaging attempt before exact48 observer correction",
       "executed_product_source": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
       "apparatus_source": "6beaa2f9245773607ae8abea9f7973a5f7e941de",
-      "independent_final_review": "pending"
+      "independent_final_review": "no final engineering admission credit; successor47638485900 required"
+    },
+    {
+      "id": 47633057522,
+      "url": "https://github.com/techrote/cybersand/actions/runs/47633057522",
+      "role": "policy1 compact producer and complete fresh-extraction graphical consumer",
+      "executed_product_source": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+      "apparatus_source": "1b84ac45be475572e7c76713e1c3ba939ef0daaa",
+      "independent_final_review": "both actual jobs and independent payload/full-consumer reviews passed; selection awaits complete same-host ABBA"
+    },
+    {
+      "id": 47637594973,
+      "url": "https://github.com/techrote/cybersand/actions/runs/47637594973",
+      "role": "preserved matched presentation ABBA; earlier pixel-wrapper failure retained",
+      "executed_product_source": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+      "apparatus_source": "1ed0a32dcd521c67a1a6cfdffe1c0e5e2bfc3e07",
+      "independent_final_review": "ABBA running; original pixel raw pairs pass but wrapper failed actual GUI versus console engine identity; failed job remains failed"
+    },
+    {
+      "id": 47638485905,
+      "url": "https://github.com/techrote/cybersand/actions/runs/47638485905",
+      "role": "separate original-pixel and lossless-HDR proof renewal",
+      "executed_product_source": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+      "apparatus_source": "5310e6d6827f3960442592ae814aa1bd55d6b507",
+      "independent_final_review": "passed independently:19 original raw pairs,7 full1280x720 RGBAF pairs,10pixel/40component lossless self-test"
+    },
+    {
+      "id": 47638485900,
+      "url": "https://github.com/techrote/cybersand/actions/runs/47638485900",
+      "role": "exact48 original engineering archive producer and both original extraction consumers",
+      "executed_product_source": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+      "apparatus_source": "5310e6d6827f3960442592ae814aa1bd55d6b507",
+      "independent_final_review": "producer passed; original consumers and independent full archive review pending"
     }
   ],
   "frozen_request_identity": {
@@ -153,7 +191,7 @@
   },
   "portable_payloads": {
     "compact_owner_evaluator": {
-      "status": "pending final producer and independent consumer",
+      "status": "full-consumer-passed-selection-pending-matched-abba",
       "compiler_required": false,
       "python_required": false,
       "git_required": false,
@@ -163,7 +201,9 @@
         "Run Scientific Recovery.cmd",
         "Compare Native.cmd"
       ],
-      "qualification": "Eight displayed Living Landscapes, meaningful editing/cutting/Undo, authored reopen followed by 128 actual native updates, all 31 authored recipes, fresh isolated profile and unrelated working directory, natural shutdown, immutable package integrity before and after."
+      "qualification": "Eight displayed Living Landscapes, meaningful editing/cutting/Undo, authored reopen followed by 128 actual native updates, all 31 authored recipes, fresh isolated profile and unrelated working directory, natural shutdown, immutable package integrity before and after.",
+      "immutable_assembly_status": "UNSELECTED-PENDING-QUALIFICATION",
+      "assembly_status_scope": "The sealed archive records its status at assembly. A later external immutable qualification/selection receipt must select these exact bytes; do not edit or repackage the tested payload to change that historical label."
     },
     "engineering_qualification_archive": {
       "status": "pending final producer and original consumers",
@@ -174,7 +214,7 @@
   },
   "cross_programme_coordination": {
     "foundation_pr": 966,
-    "observed_foundation_source": "dacc837fe4a6d1b6a67661764c028ad91f24fd4f",
+    "observed_foundation_source": "72cbe312f2dbb7b979719e94571031677084a03c",
     "foundation_donor_selected_here": false,
     "shared_paths_requiring_explicit_resolution": [
       "godot/scripts/main.gd",
@@ -185,7 +225,15 @@
       "tools/material_catalogue/botanical_optimizations.py",
       "tools/material_catalogue/test_botanical_optimizations.py"
     ],
-    "rule": "Preserve the complete 008 source transition chain and all material/biological semantics. Qualify any combined presentation source under the original graphical watchdogs and unchanged rectangle cap; do not relabel standalone evidence as combined-source evidence."
+    "rule": "Preserve the complete 008 source transition chain and all material/biological semantics. Qualify any combined presentation source under the original graphical watchdogs and unchanged rectangle cap; do not relabel standalone evidence as combined-source evidence.",
+    "observed_foundation_at_utc": "2026-12-06T10:41:00Z",
+    "test_only_hdr_observer": {
+      "source_commit": "dacc837fe4a6d1b6a67661764c028ad91f24fd4f",
+      "path": "godot/tests/hdr_framebuffer_readback.gd",
+      "sha256": "4a9446afb5a48bd4f7a7a5a2a4e65693cb04ae2210c02f030446cb127f16d476",
+      "product_donor": false,
+      "original_full_13_sample_control_preserved": true
+    }
   },
   "downstream_adoption": {
     "mode": "Full cumulative source adoption after the receiving programme authorizes integration; preserve #887 ancestry and #945 functionality.",
@@ -194,7 +242,22 @@
     "different_native_inputs_require_fresh_science_worker_and_performance_evidence": true,
     "different_application_or_runtime_inputs_require_fresh_affected_graphical_and_runtime_evidence": true,
     "apparatus_changes_must_have_separate_commits_and_hashes": true,
-    "selected_source_can_be_merged_automatically": false
+    "selected_source_can_be_merged_automatically": false,
+    "presentation_configuration_contract": {
+      "proposed_policy": "existing-absence-bounds-v1",
+      "required_environment_if_selected": {
+        "CYBERSAND_WORKBENCH_EMPTY_EFFECTS": "1"
+      },
+      "mode_scope": [
+        "Open",
+        "Qualification"
+      ],
+      "selection_pending_complete_same_host_abba": true,
+      "default_off_graphical_failures_remain_failed": true,
+      "effects_disabled": false,
+      "rectangle_cap": 32768,
+      "reuse_rule": "A selected-policy graphical pass applies only to the exact source/runtime/dependencies plus sealed launcher policy. A downstream default-off launch or changed presentation input requires affected renewal."
+    }
   },
   "publication_and_acceptance": {
     "ready_promotion_authorized": false,

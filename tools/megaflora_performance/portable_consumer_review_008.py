@@ -79,6 +79,30 @@ def main(a):
                         'unrelated_working_directory':str(working),'immutable_extraction':str(package_root),
                         'application_path_entries':[str(value) for value in path_entries],
                         'actual_profile_and_unrelated_cwd_receipts_authenticated':True}
+                else:
+                    # Policy0 records PATH, but not the generated profile/cwd.
+                    # Keep observed data distinct from source control flow.
+                    owner_bytes=p.read('owner.ps1');owner_text=owner_bytes.decode('utf-8-sig')
+                    path_entries=[PureWindowsPath(value) for value in execution.get('application_process_path','').split(';')]
+                    actual_path_ok=(len(path_entries)==5 and path_entries[1]==path_entries[2]/'System32' and
+                        path_entries[3]==path_entries[2]/'System32/Wbem' and
+                        path_entries[4]==path_entries[2]/'System32/WindowsPowerShell/v1.0')
+                    check(actual_path_ok,'Actual policy0 application inherited development tools outside its registered owner PATH')
+                    owner_markers=("$run=Join-Path $runRoot ([Guid]::NewGuid().ToString('N'))",
+                        "$profile=if ($Mode -eq 'Qualification') {Join-Path $run 'profile'}",
+                        '$env:APPDATA=$profile','$env:LOCALAPPDATA=$profile')
+                    workflow_markers=('Push-Location $unrelated','-Mode Qualification',
+                        "('unrelated-cwd-'+[Guid]::NewGuid().ToString('N'))")
+                    check(all(marker in owner_text for marker in owner_markers) and
+                          all(marker in workflow_text for marker in workflow_markers),
+                          'Policy0 authenticated fresh-profile or unrelated-cwd source control flow differs')
+                    report['fresh_extraction_context']={
+                        'actual_profile_and_unrelated_cwd_receipts_authenticated':False,
+                        'actual_profile_and_cwd_pathnames_recorded':False,
+                        'application_path_entries':[str(value) for value in path_entries],
+                        'actual_application_path_authenticated':actual_path_ok,
+                        'owner_apparatus_sha256':sha(owner_bytes),'workflow_sha256':sha(workflow_bytes),
+                        'scope':'The actual application PATH is recorded in execution.json. Fresh GUID profile and unrelated working directory follow the authenticated executed owner/workflow control flow; their generated pathnames were not emitted by this original policy0 apparatus. The actual successful final job conclusion remains a separately required API join.'}
                 test='008' if m.get('graphical_apparatus') else '007'
                 for gate in ('recipes','recipes_original_10','recipes_original_13','app_'+test,'original_deadlines'):
                     check(execution.get(gate)==0,'Executable/reduction gate '+gate+' did not pass')
@@ -140,6 +164,8 @@ def main(a):
                     'console_executable':'Godot_v4.7-stable_win64_console.exe',
                     'console_sha256':m['files_sha256']['Godot_v4.7-stable_win64_console.exe'],
                     'gui_sha256':m['files_sha256']['Godot_v4.7-stable_win64.exe'],
+                    'console_role':'Absolute-path shipped launcher invoked by the authenticated owner script',
+                    'gui_role':'Separately hash-verified engine payload; this consumer does not emit a separate OS.get_executable_path binary hash',
                     'actual_engine_version':ident['godot'],'renderer':report['renderer'],
                     'basis':'The authenticated shipped owner script executes the absolute console path within the fully verified immutable extraction; actual engine version, displayed renderer, source and native readbacks corroborate it. Complete producer byte custody remains a required separate join.'}
                 for receipt in ('telemetry-entry.json','telemetry-exit.json'):

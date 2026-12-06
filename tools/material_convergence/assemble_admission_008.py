@@ -82,13 +82,14 @@ def assemble():
     producer = next(r for r in rows if r['id'] == 'portable-windows-producer')
     portable = next(r for r in rows if r['id'] == 'portable-windows-independent-consumer')
     portable_reviewed = review_portable_selection(selected, producer, portable, inputs)
-    result = admission_008.build(ROOT, SOURCE, rows)
+    result = admission_008.build(ROOT, SOURCE, rows,
+                                qualified_portable_context=portable_reviewed or None)
     result['aggregate_review_apparatus_commit'] = subprocess.check_output(
         ['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
     result['independent_local_evidence_files_sha256'] = inputs
     result['all_55_current_observations_explicit'] = True
     result['current_head_product_trees_equal_frozen_qualified_source'] = True
-    result['selected_portable_policy_reviewed'] = portable_reviewed
+    result['selected_portable_policy_reviewed'] = bool(portable_reviewed)
     return result
 
 
@@ -97,7 +98,7 @@ def review_portable_selection(selected, producer_row, consumer_row, inputs):
     need((selected.get('status') == 'qualified-selected') == complete,
          'portable selection and the actual passed consumer must become qualified together')
     if complete:
-        verify_selected_portable(selected, producer_row, consumer_row, inputs)
+        return verify_selected_portable(selected, producer_row, consumer_row, inputs)
     return complete
 
 
@@ -186,6 +187,7 @@ def verify_selected_portable(selected, producer_row, consumer_row, inputs):
          consumer['source_identity']['expected_native_sha256'] == selected['native_sha256'],
          'actual displayed consumer source or native runtime differs')
     policy = byte_review.get('presentation_policy', {}).get('id', 'default')
+    proof = None
     need(selected['presentation_policy'] == policy, 'selected launcher policy differs from actual payload')
     need(consumer['execution'].get('presentation_policy', 'default') == policy,
          'selected payload and actual consumer presentation policies differ')
@@ -235,6 +237,12 @@ def verify_selected_portable(selected, producer_row, consumer_row, inputs):
             expected = byte_review['apparatus_inputs'][payload]['payload_sha256']
             need(all(run['details']['source_identity'][field] == expected for run in runs),
                  'selected package and focused proof used different actual graphical observers')
+    review_fields = ['independent_byte_review', 'independent_consumer_review']
+    if proof is not None:
+        review_fields.append('independent_presentation_review')
+    return {'selected': selected, 'byte_review': byte_review, 'consumer_review': consumer,
+            'presentation_review': proof,
+            'verified_review_sha256': {selected[field]: inputs[selected[field]] for field in review_fields}}
 
 
 def main():

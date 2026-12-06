@@ -40,6 +40,23 @@ PERFORMANCE_SUCCESSOR = 'prospective-predecessor-performance-contract'
 PERFORMANCE_PROTOCOL = 'MEGAFLORA-008-PROSPECTIVE-PREDECESSOR-COST-001'
 FOREST_REQUIREMENT = 'matched-botanical-forest-8192x1024'
 FOREST_PROTOCOL = 'MEGAFLORA-008-LARGEST-FOREST-EXTENDED-CONTROL-001'
+GRAPHICAL_REQUIREMENT = 'living-landscapes-windows-graphical'
+GRAPHICAL_PROTOCOL = 'MEGAFLORA-008-SOURCE-MATCHED-PRESENTATION-SUPERSET-001'
+GRAPHICAL_SOURCE = '7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11'
+GRAPHICAL_NATIVE = 'f9e8bb36ef31be87a480fac106c476750591cda94fffa3ed91578c7ecf42032d'
+GRAPHICAL_SCENES = dict(zip(('megaflora006-' + name for name in (
+    'wetland-succession', 'alpine-conifers', 'fungal-underworld', 'mangrove-delta',
+    'redwood-valley', 'riparian-woodland', 'redwood-ravine', 'epiphyte-canyon')),
+    ((512, 512), (1024, 1024), (2048, 1024), (4096, 1024),
+     (8192, 1024), (2048, 1024), (4096, 1024), (2048, 1024))))
+GRAPHICAL_AUTHORITY = {
+    'source': 'Owner message: MEGAFLORA-DEFINITIVE-COMPLETION-008, 6 December 2026, section 4',
+    'instruction': 'Verify actual Workbench loading, growth, editing, cutting, Undo, save/reopen and continued biological evolution. Do not weaken graphical watchdogs, replace displayed execution with headless execution or disable visual effects merely to obtain a pass.',
+    'scope': 'Only the actual R2 original Windows Living graphical failure can receive this disposition. Its failed raw observation remains failed. The exact selected source-matched policy archive must independently complete all eight original windows and deadlines, full editing/reopen/evolution and package custody, plus exact original pixels, lossless HDR and full matched ABBA proof.',
+    'default_policy_failure_relabelled': False,
+    'original_red_workflow_relabelled': False,
+    'other_original_failures_waived': False,
+}
 FOREST_AUTHORITY = {
     'source': 'Owner message: MEGAFLORA-DEFINITIVE-COMPLETION-008, 6 December 2026, section 3',
     'instruction': 'Resolve the original largest forest 8192×1024 performance and predecessor-comparison obligations. Preserve original candidate deadlines, distinguish censored controls and retain separately registered extended control observations.',
@@ -89,6 +106,193 @@ AUTHORITY = {
 def require(condition, message):
     if not condition:
         raise ValueError('Megaflora 008 admission: ' + message)
+
+
+def pinned_graphical_json(repository, reference, row):
+    require(isinstance(reference, dict) and set(reference) == {'path', 'sha256'}
+            and reference in row.get('evidence', []), 'original graphical review must be pinned in failed-row evidence')
+    path = Path(reference['path'])
+    require(not path.is_absolute() and '..' not in path.parts and
+            isinstance(reference['sha256'], str) and re.fullmatch(r'[0-9a-f]{64}', reference['sha256']),
+            'original graphical review identity invalid')
+    actual = repository / path
+    require(actual.is_file() and not actual.is_symlink(), 'original graphical raw review is missing')
+    raw = actual.read_bytes()
+    require(hashlib.sha256(raw).hexdigest() == reference['sha256'], 'original graphical review bytes changed')
+    return json.loads(raw)
+
+
+def presentation_superset_review(repository, source, row, producer_row, consumer_row, context):
+    """Apply a disposition only after the assembler's complete selected archive join.
+
+    The CLI cannot manufacture this context from an observation flag. The
+    assembler supplies the actual hash-pinned reports after its strict producer,
+    consumer, policy, download and proof-artifact joins. This second check binds
+    that qualified archive to the retained failed source lane and its full scope.
+    """
+    contract = row.get('presentation_superset_contract_review', {})
+    require(contract.get('protocol') == GRAPHICAL_PROTOCOL and source == GRAPHICAL_SOURCE
+            and all(key in contract for key in ('original_graphical_review', 'original_step_review'))
+            and row.get('status') == 'failed' and row.get('executed_source_commit') == source
+            and row.get('independent_complete_input_review') is True,
+            'only the independently reviewed actual R2 graphical failure can receive this disposition')
+    require(isinstance(context, dict) and all(key in context for key in
+            ('selected', 'byte_review', 'consumer_review', 'presentation_review', 'verified_review_sha256')),
+            'complete independently qualified selected portable context required')
+    selected = context['selected']
+    byte_review, consumer, proof = (context[name] for name in ('byte_review', 'consumer_review', 'presentation_review'))
+    require(all(r.get('status') == 'passed' and r.get('executed_source_commit') == source
+                and r.get('independent_complete_input_review') is True for r in (producer_row, consumer_row)),
+            'both complete source-matched portable observations are required')
+    require(selected.get('status') == 'qualified-selected'
+            and selected.get('presentation_policy') == 'existing-absence-bounds-v1'
+            and byte_review.get('presentation_policy', {}).get('id') == selected['presentation_policy']
+            and consumer.get('execution', {}).get('presentation_policy') == selected['presentation_policy'],
+            'only the exact qualified policy1 archive can satisfy the graphical superset')
+    require(byte_review.get('status') == 'PASS-BYTE-CUSTODY-ONLY'
+            and consumer.get('status') == 'PASS-EXTRACTED-GRAPHICAL-SCOPE'
+            and isinstance(proof, dict) and proof.get('status') == 'passed-focused-presentation-proof',
+            'complete portable custody, consumer and presentation proof required')
+    require(all(r.get('source_commit') == source and r.get('native_sha256') == GRAPHICAL_NATIVE
+                for r in (byte_review, consumer, proof)) and selected['native_sha256'] == GRAPHICAL_NATIVE,
+            'graphical superset source or native runtime differs')
+    require(byte_review['archive'] == consumer['package_identity']
+            and byte_review['archive']['archive_sha256'] == selected['archive_sha256']
+            and byte_review['archive']['manifest_sha256'] == selected['manifest_sha256']
+            and proof['engine_sha256'] == byte_review['engine_sha256']['Godot_v4.7-stable_win64_console.exe'],
+            'graphical superset belongs to another selected archive, manifest or engine')
+    for field, owner in (('independent_byte_review', producer_row),
+                          ('independent_consumer_review', consumer_row),
+                          ('independent_presentation_review', consumer_row)):
+        path, expected = selected[field], selected[field + '_sha256']
+        require(context['verified_review_sha256'].get(path) == expected and
+                {'path': path, 'sha256': expected} in owner['evidence'],
+                'graphical superset is missing a complete pinned independent review')
+    original = pinned_graphical_json(repository, contract['original_graphical_review'], row)
+    step = pinned_graphical_json(repository, contract['original_step_review'], row)
+    require(original.get('schema') == 'cybersand.megaflora008.source-graphical-review.v1'
+            and original.get('status') == 'FAIL-SOURCE-LIVING-GRAPHICAL'
+            and original.get('source_commit') == source and original.get('platform') == 'windows'
+            and original.get('native_sha256') == GRAPHICAL_NATIVE
+            and str(original.get('workflow_run')) == '47628568126',
+            'complete actual original Windows raw failure required; an API-only observation cannot close it')
+    original_artifacts = [e for e in row['evidence'] if e.get('artifact_id') == int(original['artifact_id'])]
+    require(len(original_artifacts) == 1 and original_artifacts[0].get('sha256') == original['artifact_sha256']
+            and original_artifacts[0].get('run_id') == 47628568126
+            and original_artifacts[0].get('job_id') == 146018856932,
+            'original failed workflow, job and actual raw artifact must remain explicit')
+    require(step.get('source_commit') == source and step.get('workflow_run') == 47628568126
+            and step.get('job_id') == 146018856932
+            and any(s.get('name') == 'Actual native recipe and graphical application qualification'
+                    and s.get('status') == 'completed' and s.get('conclusion') == 'failure'
+                    for s in step.get('steps', [])), 'actual original failed step receipt is missing')
+    lane = original['lanes']['frames']
+    failed_scenes = lane.get('original_deadline_failures', [])
+    require(lane.get('status') == 'FAIL-SOURCE-GRAPHICAL-LANE' and bool(failed_scenes)
+            and len(failed_scenes) == len(set(failed_scenes)) and set(failed_scenes) <= set(GRAPHICAL_SCENES)
+            and lane.get('source_identity', {}).get('source_sha') == source
+            and lane.get('source_identity', {}).get('native_sha256') == GRAPHICAL_NATIVE
+            and lane.get('log_sha256') == original.get('archive_member_sha256', {}).get('evidence/app.log')
+            and 'evidence/frames/megaflora-app-readback.json' in original.get('archive_member_sha256', {}),
+            'original graphical deadline failure must be independently bound to actual raw log and readback')
+    require(all(isinstance(original['archive_member_sha256'].get(path), str)
+                and re.fullmatch(r'[0-9a-f]{64}', original['archive_member_sha256'][path]) for path in
+                ('evidence/app.log', 'evidence/frames/megaflora-app-readback.json')),
+            'actual original raw log and readback hashes are required')
+    allowed_assertions = {'all selected landscapes exercised through actual native Workbench',
+                          'real before/after graphical frames retained for each selected landscape'}
+    allowed_assertions |= {f'ordinary Play evolves {4096 if sid.endswith(("redwood-valley", "redwood-ravine")) else 2048} native ticks: {sid}'
+                           for sid in failed_scenes}
+    require(set(lane.get('source_assertion_failures', [])) <= allowed_assertions
+            and all(line in {'ART_UNDO_CHECK ' + label + ' false' for label in allowed_assertions}
+                    for line in lane.get('failed_log_assertions', [])),
+            'an unrelated original source assertion cannot receive the presentation disposition')
+    allowed_failures = {'Source assertions report failure', 'Actual landscape population differs',
+                        'Raw source assertion failures are present'}
+    allowed_failures |= {'Incomplete registered population: ' + field for field in
+                         ('landscapes', 'frames', 'comparison_frames', 'workbench_frame_observations')}
+    allowed_failures |= {'Original graphical deadline failed: ' + sid for sid in failed_scenes}
+    require(set(lane.get('failures', [])) <= allowed_failures,
+            'an unrelated original source or graphical failure cannot be silently waived')
+    require(consumer.get('original_deadline_failures') == [] and consumer.get('failures') == []
+            and consumer.get('display', '').lower() != 'headless' and consumer.get('native_backend') is True
+            and len(consumer.get('verified_frames', [])) == 16,
+            'full displayed consumer, sixteen captures and all original deadlines required')
+    scenes = consumer.get('scenes', [])
+    require(len(scenes) == 8 and {r.get('scene') for r in scenes} == set(GRAPHICAL_SCENES),
+            'all eight distinct original Living Landscapes are required')
+    windows = []
+    for scene in scenes:
+        sid, timing = scene['scene'], scene['timing']
+        ticks = 4096 if sid.endswith(('redwood-valley', 'redwood-ravine')) else 2048
+        deadline = 1200 if ticks == 4096 else 600
+        elapsed = timing.get('elapsed_seconds')
+        require(timing.get('completed_window') is True and type(timing.get('semantic_ticks')) is int
+                and timing['semantic_ticks'] >= ticks and timing.get('target_semantic_ticks') == ticks
+                and type(elapsed) in (int, float) and math.isfinite(elapsed) and 0 < elapsed <= deadline
+                and timing.get('historical_deadline_seconds') == deadline
+                and timing.get('historical_deadline_passed') is True
+                and scene.get('original_deadline_seconds') == deadline
+                and scene.get('original_deadline_passed') is True,
+                'every complete original graphical window must retain its original deadline')
+        cut, reopen, post = (scene.get(key, {}) for key in ('cut', 'authored_reopen', 'post_reopen_evolution'))
+        require(cut.get('undo_restored_material') is True and type(cut.get('before_material')) is int
+                and 167 <= cut['before_material'] <= 197 and cut.get('after_material') == 0,
+                'meaningful botanical erasing and exact Undo required for every landscape')
+        require(reopen.get('request_applied') is True and type(reopen.get('request_serial')) is int
+                and reopen['request_serial'] > 0 and reopen['request_serial'] == reopen.get('applied_request_serial')
+                and type(reopen.get('world_generation')) is int and reopen['world_generation'] > 0
+                and reopen.get('native_tick') == 0 and post.get('world_generation') == reopen['world_generation']
+                and post.get('native_backend') == 'CyberNativeCellWorld',
+                'actual authored reopening and its native generation are required')
+        require(post.get('requested_ticks') == 128 and type(post.get('first_tick')) is int
+                and type(post.get('last_tick')) is int and post['last_tick'] - post['first_tick'] >= 128
+                and post.get('watchdog_seconds') == 120 and type(post.get('elapsed_seconds')) in (int, float)
+                and math.isfinite(post['elapsed_seconds']) and 0 < post['elapsed_seconds'] <= 120
+                and post.get('biological_population_changed') is True
+                and post.get('exact_live_state_continuation_claimed') is False,
+                'all 128 actual native post-reopen updates and original watchdog are required')
+        for census in (post['counts_before'], post['counts_after']):
+            counts = census.get('counts', [])
+            require(len(counts) == 198 and all(type(n) is int and n >= 0 for n in counts)
+                    and sum(counts) == math.prod(GRAPHICAL_SCENES[sid])
+                    and type(census.get('megaflora_cells')) is int
+                    and sum(counts[167:198]) == census.get('megaflora_cells') > 0,
+                    'complete native biological census required after authored reopening')
+        require(post['counts_before']['counts'][167:198] != post['counts_after']['counts'][167:198],
+                'post-reopen biology must actually change')
+        windows.append({'scene': sid, 'semantic_ticks': timing['semantic_ticks'],
+                        'elapsed_seconds': elapsed, 'original_deadline_seconds': deadline,
+                        'post_reopen_ticks': post['last_tick'] - post['first_tick']})
+    pixels, abba = proof.get('pixels', {}), proof.get('abba', {})
+    require(pixels.get('status') == abba.get('status') == 'passed'
+            and len(pixels.get('original_exact_raw_pairs', [])) == 19
+            and len(pixels.get('original_exact_hdr_pairs', [])) == 7
+            and pixels.get('lossless_observer_self_test', {}).get('ok') is True
+            and pixels['lossless_observer_self_test'].get('pixels') == 10
+            and pixels['lossless_observer_self_test'].get('differences') == []
+            and pixels['lossless_observer_self_test'].get('error') == '',
+            'all original pixel and lossless HDR proof populations are mandatory')
+    runs = abba.get('runs', [])
+    require(len(runs) == 4 and all(type(r.get('order')) is int for r in runs)
+            and [(r.get('role'), r['order']) for r in runs] ==
+            [('control', 0), ('candidate', 1), ('candidate', 2), ('control', 3)]
+            and abba.get('candidate_deadline_outcomes') == [True, True]
+            and all(type(v) is bool for v in abba['candidate_deadline_outcomes'])
+            and abba.get('original_deadline_seconds') == 1200
+            and type(abba.get('candidate_over_control_elapsed')) in (int, float)
+            and 0 < abba['candidate_over_control_elapsed'] < 1,
+            'complete actual original-deadline matched ABBA proof required')
+    return {'protocol': GRAPHICAL_PROTOCOL, 'source_commit': source,
+            'native_sha256': GRAPHICAL_NATIVE, 'presentation_policy': selected['presentation_policy'],
+            'selected_archive_sha256': selected['archive_sha256'], 'selected_manifest_sha256': selected['manifest_sha256'],
+            'original_raw_failure_artifact': original_artifacts[0],
+            'original_deadline_failures': failed_scenes, 'qualified_windows': windows,
+            'qualified_review_sha256': context['verified_review_sha256'],
+            'producer_artifact': selected['producer_artifact'], 'consumer_artifact': selected['consumer_artifact'],
+            'presentation_artifacts': selected['presentation_artifacts'],
+            'original_status': 'failed', 'default_policy_declared_passed': False,
+            'original_workflow_relabelled_as_success': False, 'other_requirement_waived': False}
 
 
 def performance_contract_review(value):
@@ -295,6 +499,8 @@ def observation(repository, source, value):
                 require(key not in item or type(item[key]) is int and item[key] > 0,
                         'evidence execution identity invalid: ' + key)
     if row['status'] == 'passed':
+        require(not (row['id'] == GRAPHICAL_REQUIREMENT and source == GRAPHICAL_SOURCE),
+                'the actual R2 original Windows graphical failure must remain failed; use its qualified presentation disposition')
         row['source_binding'] = source_binding(repository, source, row)
         if row['id'] == PERFORMANCE_SUCCESSOR:
             require(row.get('independent_complete_input_review') is True,
@@ -314,7 +520,8 @@ def observation(repository, source, value):
     return row
 
 
-def build(repository, source, observed, historical_bytes=None, previous_bytes=None, adoption_bytes=None):
+def build(repository, source, observed, historical_bytes=None, previous_bytes=None, adoption_bytes=None,
+          qualified_portable_context=None):
     require(isinstance(source, str) and admission.SHA.fullmatch(source), 'full selected source required')
     require(git(repository, 'cat-file', '-t', source).strip() == b'commit', 'selected source is not a commit')
     if historical_bytes is None:
@@ -359,8 +566,21 @@ def build(repository, source, observed, historical_bytes=None, previous_bytes=No
             'reason': 'No complete current-source observation supplied; previous outcomes are retained without transfer.',
             'evaluated_source_commit': source, 'executed_source_commit': None, 'evidence': []})
 
-    extras = [dict(current(identity), required_for_hosted_admission=True)
+    extras = [dict(current(identity), required_for_hosted_admission=True,
+                   admission_disposition='satisfied' if current(identity)['status'] == 'passed' else 'unresolved')
               for identity in EXTRA_REQUIREMENTS]
+    graphical = next(row for row in extras if row['id'] == GRAPHICAL_REQUIREMENT)
+    if 'presentation_superset_contract_review' in graphical:
+        require(graphical['status'] == 'failed' and graphical.get('executed_source_commit') == GRAPHICAL_SOURCE
+                and graphical.get('independent_complete_input_review') is True,
+                'a presentation disposition must retain the independently reviewed actual source failure')
+        if qualified_portable_context is not None:
+            graphical['qualified_presentation_superset'] = presentation_superset_review(
+                repository, source, graphical, current('portable-windows-producer'),
+                current('portable-windows-independent-consumer'), qualified_portable_context)
+            graphical['admission_disposition'] = 'satisfied-by-qualified-source-matched-presentation-superset'
+            graphical['original_workflow_relabelled_as_success'] = False
+            graphical['default_presentation_policy_pass_claimed'] = False
     successors_complete = all(current(identity)['status'] == 'passed' for identity in SUCCESSORS)
     performance_complete = successors_complete and current(PERFORMANCE_SUCCESSOR)['status'] == 'passed'
     rows = []
@@ -402,7 +622,7 @@ def build(repository, source, observed, historical_bytes=None, previous_bytes=No
             row['runtime_publication_authorized'] = False
         rows.append(row)
     blocked = [r['id'] for r in rows if r['required_for_hosted_admission'] and r['admission_disposition'] == 'unresolved']
-    blocked += [r['id'] for r in extras if r['status'] != 'passed']
+    blocked += [r['id'] for r in extras if r['admission_disposition'] == 'unresolved']
     current_stage_blocked = [identity for identity in blocked if identity != 'final-runtime-lfs-publication']
     runtime_ids = ('windows-build', 'linux-build', 'windows-msvc', 'native-exactness',
                    'source-bound-desktop-runtime-custody', 'linux-application', 'windows-application',
@@ -413,6 +633,8 @@ def build(repository, source, observed, historical_bytes=None, previous_bytes=No
                    'portable-windows-producer', 'portable-windows-independent-consumer',
                    'living-landscapes-linux-graphical', 'living-landscapes-windows-graphical')
     runtime_rows = {identity: current(identity)['status'] for identity in runtime_ids}
+    dispositions = {r['id']: r['admission_disposition'] for r in rows + extras}
+    runtime_dispositions = {identity: dispositions[identity] for identity in runtime_ids}
     return {
         'schema': SCHEMA, 'mission': 'MEGAFLORA-DEFINITIVE-COMPLETION-008',
         'source_commit': source, 'source_tree': git(repository, 'rev-parse', source + '^{tree}').decode().strip(),
@@ -445,17 +667,19 @@ def build(repository, source, observed, historical_bytes=None, previous_bytes=No
             'actual_publication_claimed': current('final-runtime-lfs-publication')['status'] == 'passed',
             'authorized_by_current_mandate': False,
             'candidate_runtime_evidence_prerequisites': runtime_rows,
-            'candidate_runtime_evidence_prerequisites_satisfied': all(v == 'passed' for v in runtime_rows.values()),
+            'candidate_runtime_evidence_prerequisite_dispositions': runtime_dispositions,
+            'candidate_runtime_evidence_prerequisites_satisfied': all(v != 'unresolved' for v in runtime_dispositions.values()),
             'candidate_evidence_is_runtime_pointer_publication': False,
             'other_admission_blockers_remain_separate': True,
         },
         'prospective_scientific_authority': deepcopy(AUTHORITY),
         'prospective_performance_authority': deepcopy(PERFORMANCE_AUTHORITY),
         'prospective_largest_forest_authority': deepcopy(FOREST_AUTHORITY),
+        'source_matched_graphical_superset_authority': deepcopy(GRAPHICAL_AUTHORITY),
         'historical_outcomes_rewritten': False, 'physical_owner_acceptance': False,
         'production_runtime_publication_authorized': False, 'automatic_merge_authorized': False,
         'ready_promotion_authorized': False,
-        'scope': 'All original 45 requirements remain. Fixed-time global-rest science uses the authorised A/B disposition. The advisory predecessor-cost precondition requires its separate complete original/full-cost disposition; science alone cannot close it. Original largest-forest control censoring remains failed and can receive a separate authenticated all-worker extended-control composite while every candidate retains 600 seconds. No numeric performance, candidate deadline, graphical, portable or publication failure is waived.',
+        'scope': 'All original 45 requirements remain. Fixed-time global-rest science uses the authorised A/B disposition. The advisory predecessor-cost precondition requires its separate complete original/full-cost disposition; science alone cannot close it. Original largest-forest control censoring remains failed and can receive a separate authenticated all-worker extended-control composite while every candidate retains 600 seconds. The actual R2 original Windows graphical failure remains failed; its same-source selected presentation archive can satisfy a separate complete eight-scene/pixel/HDR/ABBA superset. No numeric performance, candidate deadline, graphical population, portable or publication failure is waived.',
     }
 
 

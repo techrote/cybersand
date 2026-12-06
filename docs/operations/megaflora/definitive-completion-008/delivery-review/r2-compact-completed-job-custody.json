@@ -1,0 +1,321 @@
+{
+  "causal_scope": "The two independent archive consumers used different CPU models. Their elapsed-time difference alone is not a same-host causal performance comparison.",
+  "different_actual_cpus": {
+    "policy0": [
+      {
+        "MaxClockSpeed": 2445,
+        "Name": "AMD EPYC 7763 64-Core Processor                ",
+        "NumberOfCores": 2,
+        "NumberOfLogicalProcessors": 4
+      }
+    ],
+    "policy1": [
+      {
+        "MaxClockSpeed": 2596,
+        "Name": "AMD EPYC 9V74 80-Core Processor                ",
+        "NumberOfCores": 2,
+        "NumberOfLogicalProcessors": 4
+      }
+    ]
+  },
+  "physical_owner_acceptance": false,
+  "policy_selection": "PENDING-SEPARATE-SAME-HOST-ABBA-AND-COMPLETE-PRESENTATION-JOIN",
+  "rows": [
+    {
+      "actual_graphical_status": "FAIL-EXTRACTED-GRAPHICAL-SCOPE",
+      "actual_original_deadline_failures": [
+        "megaflora006-redwood-valley"
+      ],
+      "actual_uploaded_digest_in_completed_log": true,
+      "artifact": {
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15982464624/zip",
+        "created_at": "2026-12-06T10:37:05Z",
+        "digest": "sha256:fbf5bd33f1535ab0661d4fafcfa448db34ac539eccd24543148d040445d11888",
+        "expired": false,
+        "expires_at": "2027-03-06T08:41:03Z",
+        "id": 15982464624,
+        "name": "megaflora-008-portable-consumer-6beaa2f9245773607ae8abea9f7973a5f7e941de-1",
+        "size_in_bytes": 10433979,
+        "updated_at": "2026-12-06T10:37:05Z",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15982464624",
+        "workflow_run": {
+          "head_branch": "integration/megaflora-definitive-completion-008",
+          "head_repository_id": 1350077435,
+          "head_sha": "6beaa2f9245773607ae8abea9f7973a5f7e941de",
+          "id": 47629145593,
+          "repository_id": 1350077435
+        }
+      },
+      "complete_job_log_sha256": "dd5e9f85ad1f862014808bd6af0271ace0cdd12c7a4071cfd6173410c2ed4de9",
+      "complete_log_representation": "UTF-8 reencoding of the connector-decoded complete job log; CRLF preserved",
+      "immutable_integrity_after_execution": {
+        "apparatus_commit": "6beaa2f9245773607ae8abea9f7973a5f7e941de",
+        "entry_telemetry_sha256": "921e4bbda4f3f262f5f0c7e52e40e102f7c8b59a7c786162ec539d6547823e02",
+        "exit_telemetry_sha256": "4ecead39480024b87205aed0fb04a231414dbf8025c6c3780d5e35fd684ca836",
+        "scope": "The authenticated workflow emits exit telemetry only after independent full extracted-payload verification and the original ZIP SHA256 check. Its actual final job conclusion remains a separately required API join.",
+        "workflow_path": ".github/workflows/megaflora-008-portable.yml",
+        "workflow_sha256": "05061a9b07f5165e4c102d1a37cfac31c28ab2d382073d4bb51da8d263aa9004"
+      },
+      "independent_byte_review": {
+        "path": "docs/operations/megaflora/definitive-completion-008/delivery-review/r2-policy0-compact-byte-custody.json",
+        "sha256": "bf687cd0f9cdc969437b0fc65efa4b3a043ef022235a1fbf660026e3956285e6"
+      },
+      "independent_consumer_review": {
+        "path": "docs/operations/megaflora/definitive-completion-008/delivery-review/r2-policy0-consumer-review.json",
+        "sha256": "e562812f615d32859d91d589f93446ef55c062c6e1cdd617541a72f68b7b1ac9"
+      },
+      "job": {
+        "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/146027158401",
+        "completed_at": "2026-12-06T10:37:08Z",
+        "conclusion": "failure",
+        "created_at": "2026-12-06T09:16:28Z",
+        "head_branch": "integration/megaflora-definitive-completion-008",
+        "head_sha": "6beaa2f9245773607ae8abea9f7973a5f7e941de",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/47629145593/job/146027158401",
+        "id": 146027158401,
+        "labels": [
+          "windows-2022"
+        ],
+        "name": "independent-consumer",
+        "node_id": "CR_kwDOUHiL-88AAAAh_-WbgQ",
+        "run_attempt": 1,
+        "run_id": 47629145593,
+        "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/47629145593",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions",
+        "runner_id": 1000197821,
+        "runner_name": "GitHub Actions 1000197821",
+        "started_at": "2026-12-06T09:19:23Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completed_at": "2026-12-06T09:19:25Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "started_at": "2026-12-06T09:19:23Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T09:19:30Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "number": 2,
+            "started_at": "2026-12-06T09:19:25Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T09:19:30Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "number": 3,
+            "started_at": "2026-12-06T09:19:30Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T09:19:32Z",
+            "conclusion": "success",
+            "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+            "number": 4,
+            "started_at": "2026-12-06T09:19:30Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T10:37:02Z",
+            "conclusion": "failure",
+            "name": "Verify immutable ZIP and execute freshly extracted graphical Workbench",
+            "number": 5,
+            "started_at": "2026-12-06T09:19:32Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T10:37:05Z",
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "number": 6,
+            "started_at": "2026-12-06T10:37:02Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T10:37:05Z",
+            "conclusion": "skipped",
+            "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "number": 11,
+            "started_at": "2026-12-06T10:37:05Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T10:37:06Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "number": 12,
+            "started_at": "2026-12-06T10:37:05Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T10:37:06Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 13,
+            "started_at": "2026-12-06T10:37:06Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/146027158401",
+        "workflow_name": "MEGAFLORA-008 portable evaluator recovery"
+      },
+      "job_log_source_url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/146027158401/logs",
+      "policy": "policy0",
+      "scope": "Actual shipped Verify Package launcher, owner.ps1 Qualification mode and natural graphical shutdown are executed. Compact Open mode is bound by its sealed source, not separately claimed as this consumer process."
+    },
+    {
+      "actual_graphical_status": "PASS-EXTRACTED-GRAPHICAL-SCOPE",
+      "actual_original_deadline_failures": [],
+      "actual_uploaded_digest_in_completed_log": true,
+      "artifact": {
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15983342233/zip",
+        "created_at": "2026-12-06T10:37:52Z",
+        "digest": "sha256:52a4a6ffc8d669978a2b05edb23577b261ac982cf3c28e5cdb29659dfd94b4cd",
+        "expired": false,
+        "expires_at": "2027-03-06T09:25:41Z",
+        "id": 15983342233,
+        "name": "megaflora-008-portable-policy1-consumer-1b84ac45be475572e7c76713e1c3ba939ef0daaa-1",
+        "size_in_bytes": 10439928,
+        "updated_at": "2026-12-06T10:37:52Z",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15983342233",
+        "workflow_run": {
+          "head_branch": "integration/megaflora-definitive-completion-008",
+          "head_repository_id": 1350077435,
+          "head_sha": "1b84ac45be475572e7c76713e1c3ba939ef0daaa",
+          "id": 47633057522,
+          "repository_id": 1350077435
+        }
+      },
+      "complete_job_log_sha256": "2cb613b5adab36fbf61ccfa95c55d49c9d3747023a5dbc799f29d7de05e80235",
+      "complete_log_representation": "UTF-8 reencoding of the connector-decoded complete job log; CRLF preserved",
+      "immutable_integrity_after_execution": {
+        "apparatus_commit": "1b84ac45be475572e7c76713e1c3ba939ef0daaa",
+        "entry_telemetry_sha256": "6daedfa46d8a437a61f48fad75ed24983169bc89b7da968ad1049dd43d427aba",
+        "exit_telemetry_sha256": "3ca00430e40f07c22eb257dc6675e12929e9a25428482de184401321a3eed6f7",
+        "scope": "The authenticated workflow emits exit telemetry only after independent full extracted-payload verification and the original ZIP SHA256 check. Its actual final job conclusion remains a separately required API join.",
+        "workflow_path": ".github/workflows/megaflora-008-portable-policy1.yml",
+        "workflow_sha256": "3f7a3eff96cec929df023aaa2acb9a8614563bd41adf7b2af2b554befd3c7e00"
+      },
+      "independent_byte_review": {
+        "path": "docs/operations/megaflora/definitive-completion-008/delivery-review/r2-policy1-compact-byte-custody.json",
+        "sha256": "494de4f69a5c956d82d6a489e9436ebefac373b1edf7cc8330ecb88c1c799f07"
+      },
+      "independent_consumer_review": {
+        "path": "docs/operations/megaflora/definitive-completion-008/delivery-review/r2-policy1-consumer-review.json",
+        "sha256": "58ca80df6a77e3a547e676e74b604e0489ecfdcdd3111299f79117a89b891864"
+      },
+      "job": {
+        "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/146032332484",
+        "completed_at": "2026-12-06T10:37:54Z",
+        "conclusion": "success",
+        "created_at": "2026-12-06T09:34:44Z",
+        "head_branch": "integration/megaflora-definitive-completion-008",
+        "head_sha": "1b84ac45be475572e7c76713e1c3ba939ef0daaa",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/47633057522/job/146032332484",
+        "id": 146032332484,
+        "labels": [
+          "windows-2022"
+        ],
+        "name": "independent-consumer",
+        "node_id": "CR_kwDOUHiL-88AAAAiADSOxA",
+        "run_attempt": 1,
+        "run_id": 47633057522,
+        "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/47633057522",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions",
+        "runner_id": 1000197866,
+        "runner_name": "GitHub Actions 1000197866",
+        "started_at": "2026-12-06T09:34:58Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completed_at": "2026-12-06T09:34:59Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "started_at": "2026-12-06T09:34:59Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T09:35:05Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "number": 2,
+            "started_at": "2026-12-06T09:34:59Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T09:35:05Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "number": 3,
+            "started_at": "2026-12-06T09:35:05Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T09:35:07Z",
+            "conclusion": "success",
+            "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+            "number": 4,
+            "started_at": "2026-12-06T09:35:05Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T10:37:49Z",
+            "conclusion": "success",
+            "name": "Verify immutable ZIP and execute freshly extracted graphical Workbench",
+            "number": 5,
+            "started_at": "2026-12-06T09:35:07Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T10:37:52Z",
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "number": 6,
+            "started_at": "2026-12-06T10:37:49Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T10:37:52Z",
+            "conclusion": "success",
+            "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "number": 11,
+            "started_at": "2026-12-06T10:37:52Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T10:37:53Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "number": 12,
+            "started_at": "2026-12-06T10:37:52Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T10:37:53Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 13,
+            "started_at": "2026-12-06T10:37:53Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/146032332484",
+        "workflow_name": "MEGAFLORA-008 conservative presentation policy candidate"
+      },
+      "job_log_source_url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/146032332484/logs",
+      "policy": "policy1",
+      "scope": "Actual shipped Verify Package launcher, owner.ps1 Qualification mode and natural graphical shutdown are executed. Compact Open mode is bound by its sealed source, not separately claimed as this consumer process."
+    }
+  ],
+  "schema": "cybersand.megaflora008.completed-compact-job-custody.v1",
+  "scope": "Actual GitHub completed execution and outer artifact custody; source/payload/graphical and presentation selection reviews remain separately required.",
+  "source_commit": "7ce9fe403f50d1a7eab653d3e6c59ce74cf6cb11",
+  "status": "PASS-POLICY1-EXECUTION-POLICY0-FAILURE-RETAINED"
+}
