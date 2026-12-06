@@ -1,6 +1,7 @@
 #include "cyber_native_cell_world.hpp"
 
 #include "cybersand/material_rules.hpp"
+#include "cybersand/active_materials.hpp"
 #include "cybersand/default_demo_recipe.hpp"
 
 #include <godot_cpp/core/class_db.hpp>
@@ -222,6 +223,10 @@ void CyberNativeCellWorld::_bind_methods() {
                          &CyberNativeCellWorld::set_cadence_lod_enabled);
     ClassDB::bind_method(D_METHOD("get_cadence_lod_enabled"),
                          &CyberNativeCellWorld::get_cadence_lod_enabled);
+    ClassDB::bind_method(D_METHOD("set_active_materials_enabled", "enabled"),
+                         &CyberNativeCellWorld::set_active_materials_enabled);
+    ClassDB::bind_method(D_METHOD("get_active_materials_enabled"),
+                         &CyberNativeCellWorld::get_active_materials_enabled);
     ClassDB::bind_method(D_METHOD("set_liquid_surface_adhesion_enabled", "enabled"),
                          &CyberNativeCellWorld::set_liquid_surface_adhesion_enabled);
     ClassDB::bind_method(D_METHOD("get_liquid_surface_adhesion_enabled"),
@@ -517,11 +522,26 @@ void CyberNativeCellWorld::reset_demo_coupling_parameters() noexcept {
     density_limit_ = 1.6;
 }
 
+void CyberNativeCellWorld::set_active_materials_enabled(bool enabled) {
+    active_materials_enabled_ = enabled;  // applied on the simulation thread before the next tick
+}
+
+bool CyberNativeCellWorld::get_active_materials_enabled() const { return active_materials_enabled_; }
+
 bool CyberNativeCellWorld::simulation_tick() {
     if (world_ == nullptr || world_->has_failed()) return false;
     const auto start = std::chrono::steady_clock::now();
     bool succeeded = false;
     try {
+        const bool active_installed = world_->behaviour_profile_count() != 0U;
+        if (active_installed != active_materials_enabled_) {
+            if (active_materials_enabled_) {
+                const auto rows = cybersand::active_material_profiles();
+                (void)world_->set_behaviour_profiles(rows.data(), rows.size());
+            } else {
+                (void)world_->set_behaviour_profiles(nullptr, 0U);
+            }
+        }
         last_stats_ = world_->tick();
         if (last_stats_.moved_cells != 0U || last_stats_.deferred_events != 0U) ++revision_;
         succeeded = true;

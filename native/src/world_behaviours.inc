@@ -188,8 +188,14 @@ bool World::update_behaviours(const BehaviourProfile& p, Material material, std:
         if (!carrying) {
             MaterialSet carry_set{};
             carry_set.add(p.carry);
+            const auto crowd = [&](std::int64_t gx, std::int64_t gy) {
+                unsigned n = 0;
+                for (const auto& s : kBehaviourStep)
+                    if (cursor.visible(gx + s[0], gy + s[1]) == p.carry) ++n;
+                return n;
+            };
             if (find_touching(carry_set, tx, ty) && get(tx, ty) == p.carry &&
-                chance(234U, p.pickup_chance_log2)) {
+                crowd(tx, ty) <= p.pickup_max_neighbours && chance(234U, p.pickup_chance_log2)) {
                 changed = write_cell(tx, ty, Material::Empty, 0U, 0U, effects) || changed;
                 carrying = true;
                 acted = true;
@@ -199,7 +205,11 @@ bool World::update_behaviours(const BehaviourProfile& p, Material material, std:
             for (const auto& s : kBehaviourStep) {
                 if (s[1] == -1) continue;  // never onto its own back
                 const auto dx = x + s[0], dy = y + s[1];
-                if (cursor.visible(dx, dy) == Material::Empty && get(dx, dy) == Material::Empty &&
+                // ... and that touches a deposit_at member (builds onto it).
+                bool beside = false;
+                for (const auto& t : kBehaviourStep)
+                    if (behaviour_set_contains(p.deposit_at, cursor.visible(dx + t[0], dy + t[1]))) beside = true;
+                if (beside && cursor.visible(dx, dy) == Material::Empty && get(dx, dy) == Material::Empty &&
                     cursor.visible(dx, dy + 1) != Material::Empty) {
                     changed = make(dx, dy, p.carry) || changed;
                     carrying = false;
@@ -220,17 +230,26 @@ bool World::update_behaviours(const BehaviourProfile& p, Material material, std:
             if (votes[h] > votes[best]) best = h;
         heading = static_cast<std::uint8_t>(best);
     }
+    bool sensed = false;
     if ((p.primitives & kBehaveSeek) != 0U) {
-        for (unsigned probe = 0; probe < p.probes; ++probe) {
-            const auto r = deterministic_random(x, y, 236U + probe);
-            const unsigned d = r & 3U;
-            const auto dist = static_cast<std::int64_t>(1U + ((r >> 2U) % std::max<unsigned>(p.sense_radius, 1U)));
-            const auto seen = cursor.visible(x + kBehaviourStep[d][0] * dist, y + kBehaviourStep[d][1] * dist);
-            if (behaviour_set_contains(p.repel, seen)) { heading = static_cast<std::uint8_t>((d + 2U) & 3U); break; }
-            if (behaviour_set_contains(p.attract, seen)) { heading = static_cast<std::uint8_t>(d); break; }
+        // Probe random offsets in the (2R+1)^2 square; steer along the
+        // dominant axis toward an attractor or away from a repeller. A hit
+        // suppresses this update's random turn.
+        const auto radius = static_cast<std::int64_t>(std::max<std::uint8_t>(p.sense_radius, 1U));
+        for (unsigned probe = 0; probe < p.probes && !sensed; ++probe) {
+            const auto ox = static_cast<std::int64_t>(deterministic_random(x, y, 236U + 2U * probe) % (2 * radius + 1)) - radius;
+            const auto oy = static_cast<std::int64_t>(deterministic_random(x, y, 237U + 2U * probe) % (2 * radius + 1)) - radius;
+            if (ox == 0 && oy == 0) continue;
+            const auto seen = cursor.visible(x + ox, y + oy);
+            const bool away = behaviour_set_contains(p.repel, seen);
+            if (!away && !behaviour_set_contains(p.attract, seen)) continue;
+            const auto toward = static_cast<std::uint8_t>(
+                (ox < 0 ? -ox : ox) >= (oy < 0 ? -oy : oy) ? (ox > 0 ? 0U : 2U) : (oy > 0 ? 1U : 3U));
+            heading = away ? static_cast<std::uint8_t>((toward + 2U) & 3U) : toward;
+            sensed = true;
         }
     }
-    if ((p.primitives & kBehaveWander) != 0U && chance(240U, p.turn_chance_log2))
+    if (!sensed && (p.primitives & kBehaveWander) != 0U && chance(240U, p.turn_chance_log2))
         heading = static_cast<std::uint8_t>((heading + ((deterministic_random(x, y, 241U) & 1U) != 0U ? 1U : 3U)) & 3U);
 
     bool now_stuck = false;

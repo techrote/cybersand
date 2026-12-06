@@ -99,6 +99,9 @@ struct BehaviourProfile {
     Material carry = Material::Empty;    // the one material it picks up
     MaterialSet deposit_at{};            // drops carried grains when touching these
     std::uint8_t pickup_chance_log2 = 2;
+    // Only pick up grains with at most this many same-material 4-neighbours
+    // (0 = isolated grains only: the classic clustering rule; 4 = any grain).
+    std::uint8_t pickup_max_neighbours = 4;
 
     // Metabolise / Replicate
     MaterialSet food{};

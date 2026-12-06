@@ -1,3 +1,4 @@
+#include "cybersand/active_materials.hpp"
 #include "cybersand/c_api.h"
 #include "cybersand/demo_snapshot.hpp"
 #include "cybersand/interaction_rules.hpp"
@@ -1999,7 +2000,7 @@ void test_sandspiel_material_catalog() {
     }
 
     const auto descriptors = cybersand::MaterialRules::descriptors();
-    require(descriptors.size() == 132, "MaterialRules descriptor span has the wrong extent");
+    require(descriptors.size() == 136, "MaterialRules descriptor span has the wrong extent");
     cybersand_material_info info{};
     require(cybersand_material_get_info(static_cast<std::uint16_t>(Material::Lava), &info) == 1,
             "C API could not query imported material information");
@@ -2067,7 +2068,7 @@ void test_themed_combustibles_reuse_bounded_kernel() {
 
 void test_building_material_catalog() {
     for (std::uint16_t id = static_cast<std::uint16_t>(cybersand::kFirstBuildingMaterial);
-         id < cybersand::kMaterialDefinitions.size(); ++id) {
+         id <= static_cast<std::uint16_t>(cybersand::kLastBuildingMaterial); ++id) {
         const auto material = static_cast<Material>(id);
         const auto& definition = cybersand::material_definition(material);
         require(cybersand::valid_material(id) && definition.valid && !definition.name.empty(),
@@ -2270,7 +2271,7 @@ void test_building_level_snapshot_round_trip() {
     }
 
     for (const std::int32_t invalid_id : {
-             -1, 10, 132, 255, 256, 65536,
+             -1, 10, 136, 255, 256, 65536,
              std::numeric_limits<std::int32_t>::min(),
              std::numeric_limits<std::int32_t>::max()}) {
         require(!cybersand::demo::valid_material(invalid_id),
@@ -2287,7 +2288,7 @@ void test_building_level_snapshot_round_trip() {
     // Put the bad value at the end so validation must inspect the entire
     // payload before a replacement World can be constructed.
     const auto last_cell = bytes.size() - cybersand::demo::kCellBytes;
-    for (const auto invalid_id : std::array<std::uint8_t, 3>{10U, 132U, 255U}) {
+    for (const auto invalid_id : std::array<std::uint8_t, 3>{10U, 136U, 255U}) {
         bytes[last_cell] = invalid_id;
         bool rejected = false;
         try {
@@ -3610,6 +3611,84 @@ void test_behaviour_seek_flee_and_lifecycle() {
     }
 }
 
+void test_active_materials() {
+    using namespace behaviour_tests;
+    const auto rows = cybersand::active_material_profiles();
+    const auto install = [&](World& world) {
+        require(world.set_behaviour_profiles(rows.data(), rows.size()), "active material profiles rejected");
+    };
+    // Fuse wire: Lava at one end lights Gunpowder at the far end.
+    {
+        World world = floor_world();
+        install(world);
+        for (std::int64_t x = 30; x <= 70; ++x) world.set(x, 99, Material::FuseWire);
+        world.set(29, 99, Material::Lava);
+        world.set(28, 99, Material::Wall);
+        world.set(29, 98, Material::Wall);
+        world.set(71, 99, Material::Gunpowder);
+        world.set(72, 99, Material::Wall);
+        for (int tick = 0; tick < 80; ++tick) (void)world.tick();
+        require(world.stored_material(71, 99) != Material::Gunpowder, "fuse wire did not light the Gunpowder");
+        require(count(world, Material::FuseWire) == 41, "fuse wire was consumed");
+    }
+    // Scaffold foam: a cantilever from a post reaches 6 cells, no further.
+    {
+        World world = floor_world();
+        install(world);
+        for (std::int64_t y = 61; y < 100; ++y) world.set(40, y, Material::Wall);
+        for (std::int64_t x = 40; x < 52; ++x) world.set(x, 60, Material::ScaffoldFoam);
+        for (int tick = 0; tick < 150; ++tick) (void)world.tick();
+        std::size_t held = 0;
+        for (std::int64_t x = 40; x < 52; ++x)
+            if (world.stored_material(x, 60) == Material::ScaffoldFoam) ++held;
+        require(held == 7, "scaffold foam cantilever is not post + 6 cells");
+    }
+    // Nanite swarm: drawn toward a Metal block.
+    {
+        World world = floor_world();
+        install(world);
+        for (std::int64_t y = 40; y < 50; ++y)
+            for (std::int64_t x = 100; x < 110; ++x) world.set(x, y, Material::Metal);
+        for (std::int64_t y = 30; y < 60; y += 3)
+            for (std::int64_t x = 60; x < 70; x += 3) world.set(x, y, Material::NaniteSwarm);
+        const auto swarm = count(world, Material::NaniteSwarm);
+        for (int tick = 0; tick < 600; ++tick) (void)world.tick();
+        std::size_t near = 0;
+        for (std::int64_t y = 0; y < 128; ++y)
+            for (std::int64_t x = 85; x < 125; ++x)
+                if (world.stored_material(x, y) == Material::NaniteSwarm) ++near;
+        std::printf("nanite near=%d of %d ", int(near), int(swarm));
+        require(count(world, Material::NaniteSwarm) == swarm, "nanites were lost");
+        require(near * 2 >= swarm, "nanite swarm was not drawn to Metal");
+    }
+    // Synth-ants: scattered single Sand grains end up clumped.
+    {
+        World world = floor_world();
+        install(world);
+        for (std::int64_t x = 8; x < 120; x += 3) world.set(x, 99, Material::Sand);
+        for (std::int64_t x = 10; x < 120; x += 10) world.set(x, 98, Material::SynthAnt);
+        const auto clumped = [&]() {
+            std::size_t n = 0;
+            for (std::int64_t y = 0; y < 100; ++y)
+                for (std::int64_t x = 0; x < 128; ++x)
+                    if (world.stored_material(x, y) == Material::Sand &&
+                        (world.stored_material(x + 1, y) == Material::Sand || world.stored_material(x - 1, y) == Material::Sand ||
+                         world.stored_material(x, y + 1) == Material::Sand || world.stored_material(x, y - 1) == Material::Sand)) ++n;
+            return n;
+        };
+        const auto before = clumped();
+        for (int tick = 0; tick < 3000; ++tick) (void)world.tick();
+        std::size_t carried = 0;
+        for (std::int64_t y = 0; y < 128; ++y)
+            for (std::int64_t x = 0; x < 128; ++x)
+                if (world.stored_material(x, y) == Material::SynthAnt &&
+                    cybersand::behaviour_carrying(world.stored_state_a(x, y))) ++carried;
+        std::printf("ants clumped before=%d after=%d sand=%d ants=%d carried=%d ", int(before), int(clumped()),
+                    int(count(world, Material::Sand)), int(count(world, Material::SynthAnt)), int(carried));
+        require(clumped() >= before + 10, "synth-ants did not gather Sand");
+    }
+}
+
 void test_serialized_relocation_preserves_payload() {
     World world;
     world.reserve_region({0, 0, 128, 128});
@@ -4378,6 +4457,7 @@ int main(int argc, char** argv) {
         {"behaviour signal relay", test_behaviour_signal_relay},
         {"behaviour carry conserves grains", test_behaviour_carry_conserves_grains},
         {"behaviour seek/flee and life cycle", test_behaviour_seek_flee_and_lifecycle},
+        {"provisional active materials", test_active_materials},
         {"serialized relocation preserves payload", test_serialized_relocation_preserves_payload},
         {"preallocated hot path", test_preallocated_tick_has_no_owned_allocations},
         {"chunk capacity", test_chunk_capacity_fails_explicitly},

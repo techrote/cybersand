@@ -33,7 +33,7 @@ For example, "flee anything hot" is `repel.add_classes(kClassHot)`. It keeps wor
 | **Lattice** | Support distance in `state_b`:<br>• 0 when resting on a non-lattice cell;<br>• the cell below's value when standing on lattice;<br>• otherwise 1 + the best side or top neighbour.<br>Cells beyond `span` fall. A cluster without ground counts upwards until it passes `span` and falls, so nothing floats. Diagonal beams fall too, which fixes the "floating plank" seen in the ENDAMPEN cohesion test. Towers on ground stand at any height; cantilevers reach `span` cells. | 4 reads |
 | **Signal** | Excitable medium: rest, then excited, then refractory. An excited cell holds one of two values by tick parity for two ticks. A resting neighbour therefore reads "excited last tick" whatever the scan order, so pulses travel **exactly one cell per tick in every direction**. There is no scan-order streaking or skipping, which would read as strobing.<br>Triggers: any `signal_trigger` member touching the cell.<br>Output: an excited cell converts a touching `signal_target` member into `signal_product`, for example a fuse lighting Gunpowder. | 4 reads + 1 write |
 | **Wander** | Persistent heading with a random turn 1 update in 2^`turn_chance_log2`. | — |
-| **Seek** | `probes` random straight-line samples up to `sense_radius`. On a `repel` hit, turn away; on an `attract` hit, turn toward. | `probes` reads |
+| **Seek** | `probes` random samples in the square of radius `sense_radius`. On a `repel` hit it turns away, and on an `attract` hit it turns toward the target along the dominant axis. A hit skips that update's random turn. | `probes` reads |
 | **Align** | Adopt the majority heading of same-material neighbours (flocking bands). | 8 reads |
 | **Carry** | Pick up one grain of `carry`. Put it down beside a `deposit_at` member, in an empty cell that rests on something. A pickup or drop uses that update's move. Grains are conserved: the test checks grains on the ground plus grains carried, every tick. | 4–8 reads |
 | **Metabolise** | Eat a touching `food` member, which becomes `food_waste`, and gain `food_energy`. Lose 1 energy 1 update in 2^`starve_chance_log2`; at 0 the agent becomes `remains`. | 4 reads |
@@ -66,6 +66,39 @@ For example, "flee anything hot" is `repel.add_classes(kClassHot)`. It keeps wor
   - Pickups and drops do not also move.
 - **Lattice:** there is no slide jitter, because held cells do not move at all.
 - **Presentation (recommended for the integrator):** add active materials to `is_temporally_smoothed_material` in `material_palette.gdshader`, so moving agents cross-fade instead of popping.
+
+## Provisional active materials (second round)
+Four new material IDs, 132-135, with flat colours and no art: `NaniteSwarm`, `SynthAnt`, `FuseWire` and `ScaffoldFoam`. Their profiles live in `native/include/cybersand/active_materials.hpp`.
+- **Workbench:** launch with `--active-materials`. The GDExtension installs the profiles on the simulation thread before the next tick (`CyberNativeCellWorld.set_active_materials_enabled`). Without the flag the materials are inert placeholders.
+- **Brush list:** all four appear (checked on 2026-12-06 by probing `native_materials()` in the project copy). The Workbench launches cleanly, windowed, with gl_compatibility.
+
+| Material | Profile | Tested behaviour |
+|---|---|---|
+| Nanite swarm | flies; Wander + Seek (attract Metal, repel hot) + Align | at least half of 40 nanites reach a Metal block about 40 cells away within 600 ticks; none lost |
+| Synth-ant | crawls; Wander + Seek (repel hot and liquid) + Carry (Sand; strays only, builds onto Sand) | 38 scattered Sand grains: 0 clumped before, all 38 clumped after 3,000 ticks |
+| Fuse wire | Signal (trigger hot class; target Gunpowder and combustibles, product Fire; refractory 6) | Lava at one end lights Gunpowder 41 cells away; the wire is not consumed |
+| Scaffold foam | Lattice, span 6 | a cantilever from a post holds exactly post + 6 cells |
+
+**Primitive changes made while building these:**
+- **Seek** now samples random offsets in a square, not along axes. Targets off-axis were missed, and nanites barely found Metal.
+- **Carry** gained `pickup_max_neighbours`. Synth-ants take only isolated grains and drop beside existing Sand; this is the classic clustering rule. Before this, ants re-took grains from heaps and nothing clumped.
+- **Live re-checks** also guard pickups and drops.
+
+**Tests that hard-coded 132 materials** were updated:
+- descriptor extent;
+- reserved-ID probes (now 136);
+- the building-material catalogue loop, now bounded by the new `kLastBuildingMaterial`.
+
+**Integration blocker (for Codex; intentionally not done here).** Adding material IDs changes the material catalogue identity, so these LCB oracle checks fail until the additions are registered:
+- `LCB-001 liquid policy identity matches source`: the embedded `catalogue_digest` is stale.
+
+A trial regeneration on 2026-12-06 was reverted. The chain was `tools/lcb/derive_capability_matrix.py`, then `policy_contract.py` (its hypothetical out-of-catalogue ID 132 must become 136), then `native_policy_artifacts.py`, `inertial_parameter_contract.py`, `water_normalization_contract.py`, `physics_contracts.py` and `liquid_run_receipt_contract.py --write`. Two things came out of it:
+- `LCB-001 native run receipt identity` still differed from its frozen byte oracle after regeneration.
+- Several of these are retained evidence oracles, and AGENTS.md forbids rewriting historical hashes.
+
+The correct registration procedure for new materials belongs to the material-addition pass. The material catalogue (`materials/catalogue/catalogue.json` and its generated shadow) also needs entries.
+
+With that check failing first, the native runner stops there. The behaviour and active-material cases run before it and all pass.
 
 ## Example recipes for the material pass
 Each is one profile row plus a material definition, appearance and catalogue entry.
