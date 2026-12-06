@@ -1,0 +1,40 @@
+{
+  "scope": "ACTUAL_NATIVE_PRECOMMIT_ONLY",
+  "source": "a38373a34ad386c05c7d17bbffba8b1032de2be7",
+  "tree": "841b8270406431db14b4f626c87acaa966c639fd",
+  "fixture_generator_blob": "1ccd35a3ed5a2ff2bee67b141a483d47c6504001",
+  "run_id": 47585120543,
+  "artifact_id": 15960335738,
+  "artifact_sha256": "2c1b7a8a923f6b1d4aa741b181b5c4ea8bfad4df6394bba7fcf79760c2efca2e",
+  "binary_sha256": "4bfdc0bfdedd0677d914e38d4e6e6a6247e7d1d7480bf13df6a242a1647b3a37",
+  "input_sha256": "6dc41690c5ece63b9715b1b5289241d2ff6aeca932e48a554154f76aab4effb0",
+  "raw_log_sha256": "1b24b231f2e2d34dd2d61854b88018cd151ccb6b2561cbf8409fb0975a0a1bba",
+  "native_precommit_pass": 405,
+  "ordinary_storage_checks": 13672,
+  "ordinary_admission_checks": 28092,
+  "ordinary_failures": 0,
+  "native_negative_controls": 4,
+  "reducer_negative_controls": 4,
+  "actual_engine_matched_executions": 0,
+  "physical_acknowledgements": 0,
+  "local_independent_archive_reduction": {
+    "case_count": 405,
+    "motion_counts": {
+      "rest": 81,
+      "falling": 81,
+      "horizontal": 81,
+      "parent_translation": 81,
+      "parent_rotation": 81
+    },
+    "maximum_absolute_inertia_difference": 1.8189894035458565e-11,
+    "maximum_absolute_world_com_difference": 1.4210854715202004e-14
+  },
+  "full_engine_campaign": {
+    "source": "da02d5f3eb8d7edb9f5f0ba60f98e0c099e0161d",
+    "run_id": 47585082414,
+    "shard_count": 16,
+    "status_at_observation": "BUILD_IN_PROGRESS",
+    "matched_executions": 0
+  },
+  "initial_failed_build_run_id": 47584838840
+}
