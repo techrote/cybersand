@@ -183,6 +183,59 @@ func _equipment_drive(runtime: Node, target_x: float, target: Vector3, maximum_s
 	if direction*(final.x-target_x) >= 0.0: reached = true
 	return {"start":start,"final":final,"distance":final.x-start.x,"target_x":target_x,"steps":used,"reached":reached}
 
+# Diagnostic-only exact-world geometry and support snapshot; no terrain mutation.
+func _trace_bearing(runtime: Node, label: String) -> void:
+	var members: Array[Dictionary] = []
+	for member: Dictionary in runtime.fleet:
+		var crawler: Node2D = member.vehicle
+		var obs: Dictionary = crawler.observation()
+		var stations: Array[Dictionary] = []
+		for row: Dictionary in crawler.raycast_contact_rows():
+			stations.append({
+				"station":row.get("station",-1), "side":row.get("track_side",""),
+				"contact":row.get("contact",false), "native":row.get("native_support",false),
+				"rejected":row.get("normal_rejected",false),
+				"source":row.get("source",""), "normal_load":row.get("normal_load",0),
+				"compression":row.get("compression",0), "extension":row.get("extension",0),
+				"support_offset":row.get("support_distance_offset",0),
+				"position":row.get("position",Vector2.ZERO),
+				"traction":row.get("traction_applied",0),
+				"slip":row.get("slip",0),
+			})
+		var body: PhysicsDirectBodyState2D = PhysicsServer2D.body_get_direct_state(crawler.chassis_body().get_rid())
+		members.append({
+			"id":member.id, "position":obs.get("position",Vector2.ZERO),
+			"velocity":obs.get("velocity",Vector2.ZERO),
+			"rotation":obs.get("rotation",0), "slip":obs.get("slip_ratio",0),
+			"hard_contacts":body.get_contact_count() if body!=null else -1,
+			"stations":stations,
+		})
+	var surface_rows: Array[Array] = []
+	for member: Dictionary in runtime.fleet:
+		var center: int = clampi(int(round(float(member.vehicle.observation().position.x))),68,956)
+		var left: int = center-64
+		var region: Rect2i = Rect2i(Vector2i(left,328),Vector2i(128,88))
+		var snap: Dictionary = runtime.world.mechanical_terrain_snapshot(region.position,region.size)
+		var bytes: PackedByteArray = snap.get("cells",PackedByteArray())
+		var sampled: Array[Array] = []
+		if bool(snap.get("ok",false)) and bytes.size()==128*88:
+			for ix: int in range(0,128,4):
+				var top: int = -1
+				var kind: int = -1
+				for iy: int in range(88):
+					var material: int = int(bytes[iy*128+ix])
+					if material==PACKED_EARTH or material==58:
+						top=328+iy
+						kind=material
+						break
+				sampled.append([left+ix,top,kind])
+		surface_rows.append(sampled)
+	print("PRESSURE_SUPPORT_TRACE "+JSON.stringify({
+		"label":label,"tick":runtime.tick,"selected":runtime.selected_vehicle,
+		"members":members,"top_surfaces":surface_rows,
+		"metrics":runtime.observation().get("metrics",{}),
+	}))
+
 func _retire(runtime: Node) -> void:
 	runtime.close()
 	runtime.free()
@@ -244,15 +297,19 @@ func _shared_ground_case() -> void:
 	check(_hold(runtime,180,ledger),"lead heavy vehicle settles")
 	var lead_forward: Dictionary = _drive(runtime,520.0,3000,0.45,ledger)
 	check(bool(lead_forward.reached),"lead Mammoth creates first disturbed traffic lane")
+	_trace_bearing(runtime,"lead_after_first_drive")
 	check(_hold(runtime,360,ledger),"lead Mammoth applies sustained load to disturbed ground")
+	_trace_bearing(runtime,"lead_after_360_hold")
 	var lead_clear: Dictionary = _drive(runtime,760.0,2200,0.45,ledger)
 	check(bool(lead_clear.reached),"lead Mammoth clears following-traffic corridor normally")
+	_trace_bearing(runtime,"lead_after_failed_clear")
 	var peer: Dictionary = Definitions.entry("mammoth","raycast_virtual")
 	check(runtime.spawn_vehicle(peer,Vector2(84,FLOOR-30)),"second loaded Mammoth joins same actual native terrain")
 	check(runtime.fleet.size()==2 and runtime.selected_vehicle==1,"following heavy vehicle becomes selected without World replacement")
 	check(_hold(runtime,180,ledger),"following Mammoth settles on already disturbed World")
 	var follower_forward: Dictionary = _drive(runtime,540.0,3600,0.45,ledger)
 	check(bool(follower_forward.reached),"following Mammoth traverses lead vehicle disturbance and sustained-load patch")
+	_trace_bearing(runtime,"follower_after_attempt")
 	var follower_reverse: Dictionary = _drive(runtime,140.0,3400,0.45,ledger)
 	check(bool(follower_reverse.reached),"same second Mammoth traverses disturbed lane in opposite direction")
 	check(_material_count(runtime,PACKED_EARTH)==initial_count,"shared-ground traffic conserves exact Packed Earth census")
