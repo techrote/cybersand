@@ -8,7 +8,7 @@
     }
 
     const auto material = source_material;
-    const auto direction = deterministic_direction(x, y);
+    const auto direction = kernel == RuleKernel::Megaflora ? 1 : deterministic_direction(x, y);
     const auto neighbour = [this, x, y](std::size_t index) {
         const auto offset = kMooreNeighbours[index % kMooreNeighbours.size()];
         return std::pair{x + offset.x, y + offset.y};
