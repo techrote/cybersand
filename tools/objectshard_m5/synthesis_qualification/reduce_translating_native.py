@@ -19,6 +19,146 @@ def source_motion(value):
     return completed, velocity
 
 
+
+def reduce_translating_terminal(rest, receipt, expected_counts):
+    """Versioned continuation; never substitute a live claim for retirement."""
+    require(rest.get("contract") == "frictionless-boundary-horizon-v2", "Unknown translating terminal contract")
+    old, bound, rows = rest["historical_window"], rest["derived_bound"], rest["continuation"]
+    require(old["intervals"] == 300 and old["retirement_pass"] is False and
+            isinstance(rows, list) and rows and rows[0] == old["sample"],
+            "Historical 300-interval nonretirement observation was changed")
+    first = rows[0]
+    initial = motion_ledger(first)
+    require(initial["active"] > 0 and initial["revoked"] == 0 and
+            first["tick"] == receipt["tick"] + 5 + 300 and
+            first["physics_step"] == 1 + sum([1, 2, 4, 8, 16]) + 4*300,
+            "Continuation does not begin at the original loaded frontier")
+    require(bound["world_extent"] == [512, 256] and bound["right_frontier_q"] == 512*256,
+            "Side-contact horizon changed the authored World boundary")
+    claimed = {digest_value(cell["serial"]): cell for cell in first["motion"]}
+    witnesses = {digest_value(cell["serial"]): cell for cell in bound["claims"]}
+    require(len(witnesses) == len(bound["claims"]) == len(claimed) and set(witnesses) == set(claimed),
+            "Derived travel bound omitted a live claim")
+    derived = []
+    for serial, claim in claimed.items():
+        q = [grid_integer(v, "subcell position") for v in vector(claim["subcell_position_q"], 2, "subcell position")]
+        velocity = [grid_integer(v, "native velocity") for v in vector(claim["velocity_q"], 2, "native velocity")]
+        require(velocity == [256, 0] and claim["velocity_residual"] == 0 and 0 <= q[0] < 512*256,
+                "Continuing carrier lacks the admitted tangential speed and completed normal support")
+        distance = 512*256-q[0]
+        intervals = (distance+velocity[0]-1)//velocity[0]
+        require(witnesses[serial] == {"serial": claim["serial"], "x_q": q[0], "speed_q": velocity[0],
+                                    "distance_q": distance, "intervals": intervals},
+                "Travel horizon was not derived from the actual q256 state")
+        derived.append(intervals)
+    flight, depth = max(derived), len(claimed)
+    require(bound["flight_intervals"] == flight and bound["support_depth_intervals"] == depth and
+            bound["maximum_extension"] == flight+depth and 0 < len(rows)-1 <= flight+depth and
+            rest["completed_intervals"] == 300+len(rows)-1,
+            "Continuation widened its physically derived side/support bound")
+    previous = None
+    stopped, deposited = set(), set()
+    for offset, row in enumerate(rows):
+        ledger = motion_ledger(row)
+        require(row["tick"] == first["tick"]+offset == digest_value(row["motion_frontier"]) and
+                row["physics_step"] == first["physics_step"]+4*offset and
+                row["world_identity"] == receipt["world_identity"] and row["transaction"] == receipt["transaction"] and
+                digest_value(row["debris"]["intervals"]) == row["tick"]-receipt["tick"] and
+                row["motion_held"] is False and ledger["revoked"] == 0 and
+                row["complete_material_counts"] == expected_counts,
+                "Boundary continuation changed custody, census, time or native ownership")
+        require(row["debris"]["contact_law"] == "unit_cell_integer_unilateral_v2" and
+                row["debris"]["gravity_law"] == "original_60_ballistic", "Unregistered contact/flight law")
+        current = {digest_value(c["serial"]): c for c in row["motion"]}
+        actual = {digest_value(c["serial"]): c for c in row["actual_cells"]}
+        require(len(actual) == len(row["actual_cells"]) == len(current) and set(actual) == set(current),
+                "Completed native readback omitted or duplicated a claim")
+        occupied = {tuple(c["position"]) for c in row["motion"]}
+        for serial, claim in current.items():
+            observed, raw = actual[serial], actual[serial]["actual"]
+            q = [grid_integer(v, "actual subcell") for v in claim["subcell_position_q"]]
+            require([v//256 for v in q] == claim["position"] == observed["position"] and
+                    raw.get("ok") is True and raw.get("owner") == "World" and raw.get("material") == 43 and
+                    raw.get("state_a") == raw.get("state_b") == 0 and raw.get("temperature") == 200 and
+                    observed["mask"] == observed["below_mask"] == 0,
+                    "Completed live claim lost its exact native payload or entered a coherent mask")
+            require(claim["velocity_q"] in ([256, 0], [0, 0]) and claim["velocity_residual"] == 0,
+                    "Unsupported tangential impulse or vertical flight entered the terminal control")
+            below = observed["below"]
+            require(below.get("ok") is True and below.get("owner") == "World" and below.get("material") in (1, 43),
+                    "Continuing carrier lacks authenticated native hard support")
+            # A claim below is provisional. Its chain must end at actual native
+            # Wall/deposited RedBrick within the finite live population.
+            point = tuple(claim["position"])
+            for _ in range(depth):
+                beneath = (point[0], point[1]+1)
+                if beneath not in occupied:
+                    break
+                point = beneath
+            else:
+                require(False, "Support chain exceeds its finite downward depth")
+        new_deposits = {digest_value(c["serial"]): c for c in row["newly_deposited"]}
+        require(len(new_deposits) == len(row["newly_deposited"]), "Duplicated deposited-cell readback")
+        if previous is None:
+            require(not new_deposits, "Historical boundary invented a new deposition")
+        if previous is not None:
+            prior = {digest_value(c["serial"]): c for c in previous["motion"]}
+            prior_at = {tuple(c["position"]): c for c in previous["motion"]}
+            require(set(current) <= set(prior), "Continuation created or replaced a live claim")
+            require(set(new_deposits) == set(prior)-set(current),
+                    "Natural-deposition claim lacks its actual completed native payload readback")
+            for serial, witness in new_deposits.items():
+                raw = witness["actual"]
+                require(witness["previous"] == prior[serial] and witness["position"] == prior[serial]["position"] and
+                        tuple(witness["position"]) not in occupied and witness["mask"] == 0 and
+                        raw.get("ok") is True and raw.get("owner") == "World" and raw.get("material") == 43 and
+                        raw.get("state_a") == raw.get("state_b") == 0 and raw.get("temperature") == 200,
+                        "Deposited native material moved, changed payload, became protected or retained a live claim")
+            for serial, before in prior.items():
+                after = current.get(serial)
+                changing = after is None or after["velocity_q"][0] != before["velocity_q"][0]
+                if changing and before["velocity_q"][0] == 256:
+                    x, y = (grid_integer(v, "boundary row position") for v in before["position"])
+                    require(all((p, y) in prior_at for p in range(x, 512)),
+                            "Tangential momentum vanished before a connected side-boundary reaction")
+                    stopped.add(serial)
+                if after is not None:
+                    require(after["position"][1] == before["position"][1] and
+                            after["velocity_q"][0] <= before["velocity_q"][0],
+                            "Supported carrier acquired speed or changed its lattice row")
+                    require(after["subcell_position_q"][1] == before["subcell_position_q"][1],
+                            "Supported normal position changed without motion")
+                    if after["velocity_q"][0] == before["velocity_q"][0]:
+                        require(after["position_residual"] == before["position_residual"],
+                                "Unsupported normal position phase change during supported continuation")
+                    else:
+                        require(after["position_residual"] == 0,
+                                "Authenticated stopping contact did not use its declared zero position phase")
+                    if after["velocity_q"][0] == 256:
+                        require(after["subcell_position_q"][0] == before["subcell_position_q"][0]+256,
+                                "Frictionless tangential flight lost its exact one-cell increment")
+                    else:
+                        require(after["subcell_position_q"][0] == before["subcell_position_q"][0],
+                                "Stopping response rewound or teleported the material")
+                else:
+                    deposited.add(serial)
+                    if before["velocity_q"][0] == 0:
+                        x, y = before["position"]
+                        require((x, y+1) not in prior_at, "Deposition used a still-live supporting carrier")
+            require(digest_value(row["debris"]["deposited"])-digest_value(previous["debris"]["deposited"]) ==
+                    len(prior)-len(current), "Lost claims were not actual natural deposits")
+        previous = row
+    require(set(claimed) == stopped == deposited and not rows[-1]["motion"] and
+            rows[-1]["tick"] == rest["status"]["tick"] and rows[-1]["debris"] == rest["status"]["debris"],
+            "Side-boundary control did not stop and naturally deposit every continuing claim")
+    return {"contract":rest["contract"],"historical_window_intervals":300,"historical_retirement_pass":False,
+            "continuing_claims":len(claimed),"derived_flight_intervals":flight,"support_depth_bound":depth,
+            "maximum_extension":flight+depth,"actual_extension":len(rows)-1,
+            "native_readback_samples":len(rows),"actual_new_deposit_readbacks":len(deposited),
+            "normal_subcell_phase":"PASS","side_boundary_reaction":"PASS",
+            "tangential_flight":"PASS","natural_deposition":"PASS"}
+
+
 def reduce_translating_native(report):
     require(report.get("ok") is True and report.get("failures") == [] and
             report.get("canonical_405_matched_cases") == "NOT_RUN", "Actual translating-native campaign failed or changed scope")
@@ -100,6 +240,12 @@ def reduce_translating_native(report):
                 status["transaction"] == receipt["transaction"], "Native destination stepped independently or changed ownership identity")
         ledgers.append(motion_ledger(status))
         times.append(integer(sample["owner_interval_usec"], "whole-owner timing", 0, (1 << 53)-1))
+    terminal = None
+    if "terminal_contract" in report:
+        require(report["terminal_contract"] == "frictionless-boundary-horizon-v2", "Unknown terminal report version")
+        terminal = reduce_translating_terminal(row["rest"], receipt, row["initial_material_counts"])
+    else:
+        require("contract" not in row["rest"], "Versioned terminal record lacks its report identity")
     rest = retired(row["rest"], source["count"])
     total = len(samples)+rest["completed_intervals"]
     final = row["rest"]["status"]
@@ -124,7 +270,8 @@ def reduce_translating_native(report):
                     "Speed refusal does not observe an actual out-of-domain source")
         refusals.append({"case_id": case_id, **census, "refusal": candidate["refusal"],
                          "completed_position": refused_position, "completed_velocity": refused_velocity})
-    return {"schema": "cybersand.m5.translating-native-reduction.v1", "ok": True, "transfer": reduced,
+    return {"schema": "cybersand.m5.translating-native-reduction.v2" if terminal else "cybersand.m5.translating-native-reduction.v1",
+            "terminal_qualification": terminal, "ok": True, "transfer": reduced,
             "inventory": inventory, "admission_motion": admitted, "launch_point_velocity": velocity,
             "maximum_quantization_error": max_error, "linear_momentum_residual": linear_residual,
             "orbital_angular_momentum_residual": angular_residual, "kinetic_energy_residual": energy_residual,

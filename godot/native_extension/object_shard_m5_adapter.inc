@@ -118,6 +118,7 @@ Dictionary body(RigidBody2D* node,const os::Shard& shard,const os::PoseSample& p
 }
 #include "object_shard_m5_micro_readback.inc"
 #include "object_shard_m5_native_edit_readback.inc"
+#include "object_shard_m5_support_wake.inc"
 #include "object_shard_m5_micro_split_readback.inc"
 } // namespace m5_bridge
 
@@ -149,6 +150,9 @@ Dictionary CyberNativeCellWorld::object_shard_m5_readback(bool full,bool include
     d["continuing_geometry_pending"]=s.continuing_geometry.pending;
     d["continuing_geometry_source_id"]=number(s.continuing_geometry.acknowledgement.shard.id);
     d["continuing_geometry_revision"]=number(s.continuing_geometry.acknowledgement.geometry_revision);
+    d["continuing_support_wake_full_count"]=s.continuing_geometry.full_wake_count;
+    d["continuing_support_wake_compact_count"]=s.continuing_geometry.compact_wake_count;
+    d["continuing_support_wake_conservative"]=s.continuing_geometry.conservative_wake_cohort;
     d["phase"]=phase(s.phase);d["pending"]=s.pending();d["dynamic"]=s.dynamic;
     d["destination"]=s.micro_destination?"microfragment":"native_lattice";
     Array compact_rows;Dictionary first_compact;std::size_t active_compacts=0,compact_atoms=0;
@@ -220,6 +224,9 @@ Dictionary CyberNativeCellWorld::object_shard_m5_readback(bool full,bool include
         M5_COUNT(witnessed_refreshes);M5_COUNT(preserved_claims);M5_COUNT(managed_edit_boundaries);
         M5_COUNT(unsupported_contacts);M5_COUNT(qualified_support_contacts);M5_COUNT(withdrawn_support_contacts);
         M5_COUNT(owner_contacts);M5_COUNT(owner_contact_holds);M5_COUNT(owner_mask_misses);M5_COUNT(owner_commit_holds);
+        M5_COUNT(peer_projection_passes);M5_COUNT(peer_pair_queries);M5_COUNT(peer_projection_cells);
+        M5_COUNT(peer_sweep_impulses);M5_COUNT(peer_position_corrections);M5_COUNT(peer_maximum_position_correction_q);
+        M5_COUNT(peer_path_misses);M5_COUNT(peer_dependency_visits);M5_COUNT(peer_contact_holds);M5_COUNT(peer_sweep_holds);
 #undef M5_COUNT
 #define M5_SIGNED(name) stats[#name]=t.name
         M5_SIGNED(launch_x);M5_SIGNED(launch_y);M5_SIGNED(gravity_y);M5_SIGNED(clamp_y);
@@ -232,6 +239,7 @@ Dictionary CyberNativeCellWorld::object_shard_m5_readback(bool full,bool include
         stats["gravity_numerator"]=int(s.debris->gravity_numerator());
         stats["gravity_denominator"]=int(s.debris->gravity_denominator());
         stats["gravity_residual"]=int(s.debris->gravity_residual());
+        stats["contact_law"]=s.debris->contact_law();
         stats["active"]=number(s.debris->active());d["debris"]=stats;
         d["debris_stats"]=stats;d["motion_active"]=number(s.debris->active());
         d["motion_storage_lower_bound"]=number(s.debris->storage_lower_bound());
@@ -808,6 +816,8 @@ Dictionary CyberNativeCellWorld::object_shard_m5_accept_motion(const Array& pose
         p.component_digest=micro.capture.component_digest;p.geometry_revision=os::kMicrofragmentGeometryRevision;
         p.completed_tick=world_->completed_tick_index();p.physics_step=mechanical_.physics_step;
         p.pose_serial=++s.micro_pose_serial;physical["slot"]=int(slot);physical_rows.push_back(physical);
+        s.micro_resources[slot].completed_transform=PhysicsServer2D::get_singleton()->body_get_state(resource.resource,PhysicsServer2D::BODY_STATE_TRANSFORM);
+        s.micro_resources[slot].completed_pose_serial=p.pose_serial;
     }
     if(count==0)return mechanical_result(false,"micro_custody_or_resource_missing");
     const auto before=c.world_material_revision();
@@ -820,4 +830,44 @@ Dictionary CyberNativeCellWorld::object_shard_m5_accept_motion(const Array& pose
     for(const auto& micro:c.registry().microfragments())if(micro.active)completed.push_back(micro_observation(micro.observation));
     result["microfragment_observation_cohort"]=completed;
     return result;
+}
+
+// Independent selected-resource readback for a completed segment's velocity-
+// only compact response. The caller's values are compared to the exact native
+// target; the captured transform proves that no pose was changed in the ACK.
+bool CyberNativeCellWorld::object_shard_m5_contact_readback(const Array& rows,
+        std::span<cybersand::object_shard::MicrofragmentObservation> output,std::size_t& count) {
+    using namespace m5_bridge;count=0;
+    if(!object_shard_m5_ || !shard_owner())return rows.is_empty();
+    auto& state=*object_shard_m5_;auto& coordinator=*shard_lab_->coordinator_;
+    if(rows.size()!=static_cast<int64_t>(coordinator.registry().microfragment_count()) ||
+        rows.size()>static_cast<int64_t>(output.size()))return false;
+    auto* server=PhysicsServer2D::get_singleton();if(!server)return false;
+    std::array<bool,os::kMicrofragmentSlots> seen{};
+    const auto slots=coordinator.registry().microfragments();
+    for(int64_t index=0;index<rows.size();++index) {
+        if(rows[index].get_type()!=Variant::DICTIONARY)return false;
+        const Dictionary supplied=rows[index];std::size_t slot=0;
+        while(slot<slots.size() && (!slots[slot].active ||
+            supplied.get("resource_id",Variant())!=Variant(number(slots[slot].observation.resource.resource_id))))++slot;
+        if(slot==slots.size() || seen[slot])return false;seen[slot]=true;
+        const auto& micro=slots[slot];const auto& resource=state.micro_resources[slot];
+        if(micro.quarantined || resource.completed_pose_serial!=micro.observation.pose_serial ||
+            resource.resource.get_id()!=micro.observation.resource.resource_id ||
+            resource.transaction!=micro.observation.transaction ||
+            resource.destination_generation!=micro.observation.resource.destination_generation)return false;
+        auto expected=micro.observation;
+        for(const auto& response:coordinator.protected_motion_responses())
+            if(response.compact_slot==slot)expected=response.compact_after;
+        if(supplied!=micro_observation(expected))return false;
+        os::MicrofragmentInstallation actual;Dictionary physical;
+        if(!micro_body(resource.resource,micro.capture,state.space,true,actual,physical) ||
+            Transform2D(server->body_get_state(resource.resource,PhysicsServer2D::BODY_STATE_TRANSFORM))!=resource.completed_transform ||
+            actual.observation.x!=expected.x || actual.observation.y!=expected.y ||
+            actual.observation.vx!=expected.vx || actual.observation.vy!=expected.vy ||
+            actual.observation.angular_velocity!=expected.angular_velocity ||
+            actual.observation.sleeping!=expected.sleeping)return false;
+        output[count++]=expected;
+    }
+    return true;
 }

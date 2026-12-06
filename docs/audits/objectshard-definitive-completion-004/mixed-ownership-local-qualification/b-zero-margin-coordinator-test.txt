@@ -1,0 +1,114 @@
+M5_ZERO_MARGIN_OCCUPANCY full_compact_poses=15 independent_dyadic_area=true unchanged_custody=true physical_receipts=SYNTHETIC
+M4_ZERO_MARGIN_REABSORPTION tiny_foreign_overlap=REFUSED exact_touch=ACCEPTED tiny_gap=ACCEPTED physical_receipts=SYNTHETIC
+M5_DYNAMIC_NATIVE cuts=3 active_compacts=1 subcell_parent=true rotated_parent=true physical_receipts=SYNTHETIC
+M5_DRY_DOMAIN_CACHE scans=20 hits=10 checks=102 failures=0 physical_scope=PREDICATE_ONLY
+M5_NATIVE_EDIT_WITH_COMPACT interruption=0 checks=250 failures=0 physical_scope=SYNTHETIC_RECEIPTS
+M5_NATIVE_EDIT_WITH_COMPACT interruption=1 checks=127 failures=0 physical_scope=SYNTHETIC_RECEIPTS
+M5_NATIVE_EDIT_WITH_COMPACT interruption=2 checks=130 failures=0 physical_scope=SYNTHETIC_RECEIPTS
+M5_NATIVE_EDIT_WITH_COMPACT interruption=3 checks=127 failures=0 physical_scope=SYNTHETIC_RECEIPTS
+M5_NATIVE_EDIT_WITH_COMPACT interruption=4 checks=127 failures=0 physical_scope=SYNTHETIC_RECEIPTS
+ACID_OWNERSHIP mode=grounded tick=5 wood=1->0 acid_cells=1->0 strength=24->0 material=0 expected_strength=0
+ACID_OWNERSHIP mode=grounded tick=5 wood=1->0 acid_cells=1->1 strength=48->24 material=12 expected_strength=24
+ACID_OWNERSHIP mode=grounded tick=5 wood=1->0 acid_cells=1->1 strength=255->231 material=12 expected_strength=231
+ACID_OWNERSHIP mode=detached_sleeping_value_pose tick=5 wood=1->0 acid_cells=1->0 strength=24->0 material=0 expected_strength=0
+ACID_OWNERSHIP mode=detached_sleeping_value_pose tick=5 wood=1->0 acid_cells=1->1 strength=48->24 material=12 expected_strength=24
+ACID_OWNERSHIP mode=detached_sleeping_value_pose tick=5 wood=1->0 acid_cells=1->1 strength=255->231 material=12 expected_strength=231
+ACID_GROUNDED_DEADLINE backend=serial first_neck_loss=42 ticks=161
+ACID_GROUNDED_DEADLINE backend=phased-wave first_neck_loss=42 ticks=161
+ACID_ATTACHED_FRAGMENT cuts=3 actual_fragments=1 stale_source_aba_refused=true final_tick=48
+LAVA_OWNERSHIP backend=serial ownership=grounded movement=trapped temperature=200 tick=30 burn=64 source=8/200
+LAVA_OWNERSHIP backend=serial ownership=grounded movement=trapped temperature=1200 tick=30 burn=64 source=8/1200
+LAVA_OWNERSHIP backend=serial ownership=grounded movement=falling temperature=200 tick=30 burn=64 source=8/200
+LAVA_OWNERSHIP backend=serial ownership=grounded movement=falling temperature=1200 tick=30 burn=64 source=8/1200
+LAVA_OWNERSHIP backend=serial ownership=detached movement=trapped temperature=200 tick=30 burn=64 source=8/200
+LAVA_OWNERSHIP backend=serial ownership=detached movement=trapped temperature=1200 tick=30 burn=64 source=8/1200
+LAVA_OWNERSHIP backend=serial ownership=detached movement=falling temperature=200 tick=30 burn=64 source=8/200
+LAVA_OWNERSHIP backend=serial ownership=detached movement=falling temperature=1200 tick=30 burn=64 source=8/1200
+LAVA_OWNERSHIP backend=phased-wave ownership=grounded movement=trapped temperature=200 tick=30 burn=64 source=8/200
+LAVA_OWNERSHIP backend=phased-wave ownership=grounded movement=trapped temperature=1200 tick=30 burn=64 source=8/1200
+LAVA_OWNERSHIP backend=phased-wave ownership=grounded movement=falling temperature=200 tick=30 burn=64 source=8/200
+LAVA_OWNERSHIP backend=phased-wave ownership=grounded movement=falling temperature=1200 tick=30 burn=64 source=8/1200
+LAVA_OWNERSHIP backend=phased-wave ownership=detached movement=trapped temperature=200 tick=30 burn=64 source=8/200
+LAVA_OWNERSHIP backend=phased-wave ownership=detached movement=trapped temperature=1200 tick=30 burn=64 source=8/1200
+LAVA_OWNERSHIP backend=phased-wave ownership=detached movement=falling temperature=200 tick=30 burn=64 source=8/200
+LAVA_OWNERSHIP backend=phased-wave ownership=detached movement=falling temperature=1200 tick=30 burn=64 source=8/1200
+MIXED_LAVA_ACID backend=serial ownership=grounded target=same-owner-distinct-cells tick=305 wood=3->2 acid_strength=48->24 lava=1
+MIXED_LAVA_ACID backend=serial ownership=grounded target=same-cell tick=57 wood=1->0 acid_strength=48->24 lava=1
+MIXED_LAVA_ACID backend=serial ownership=detached target=same-owner-distinct-cells tick=305 wood=3->2 acid_strength=48->24 lava=1
+MIXED_LAVA_ACID backend=serial ownership=detached target=same-cell tick=57 wood=1->0 acid_strength=48->24 lava=1
+MIXED_LAVA_ACID backend=phased-wave ownership=grounded target=same-owner-distinct-cells tick=305 wood=3->2 acid_strength=48->24 lava=1
+MIXED_LAVA_ACID backend=phased-wave ownership=grounded target=same-cell tick=57 wood=1->0 acid_strength=48->24 lava=1
+MIXED_LAVA_ACID backend=phased-wave ownership=detached target=same-owner-distinct-cells tick=305 wood=3->2 acid_strength=48->24 lava=1
+MIXED_LAVA_ACID backend=phased-wave ownership=detached target=same-cell tick=57 wood=1->0 acid_strength=48->24 lava=1
+ACID_ROW_MAJOR backend=serial axis=vertical decoy_first=false tick=135 first_strength=24 later_strength=72 receipt_digest=deb476a9d6cb0e49 scan_cells=54
+ACID_ROW_MAJOR backend=serial axis=vertical decoy_first=true tick=135 first_strength=24 later_strength=72 receipt_digest=b53f09f96fdb89c1 scan_cells=54
+ACID_ROW_MAJOR backend=serial axis=horizontal decoy_first=false tick=275 first_strength=24 later_strength=72 receipt_digest=856989cf5aa9f901 scan_cells=54
+ACID_ROW_MAJOR backend=serial axis=horizontal decoy_first=true tick=275 first_strength=24 later_strength=72 receipt_digest=90b2846ce8f39039 scan_cells=54
+ACID_ROW_MAJOR backend=phased-wave axis=vertical decoy_first=false tick=135 first_strength=24 later_strength=72 receipt_digest=deb476a9d6cb0e49 scan_cells=54
+ACID_ROW_MAJOR backend=phased-wave axis=vertical decoy_first=true tick=135 first_strength=24 later_strength=72 receipt_digest=b53f09f96fdb89c1 scan_cells=54
+ACID_ROW_MAJOR backend=phased-wave axis=horizontal decoy_first=false tick=275 first_strength=24 later_strength=72 receipt_digest=856989cf5aa9f901 scan_cells=54
+ACID_ROW_MAJOR backend=phased-wave axis=horizontal decoy_first=true tick=275 first_strength=24 later_strength=72 receipt_digest=90b2846ce8f39039 scan_cells=54
+M4_BATCH_BENCH {"radius":1,"slice":false,"sample":0,"body_area":2500,"initial_material_cells":2304,"removed_cells":5,"single_ns":2116270,"batch_ns":497621,"single_geometry_rebuilds":5,"batch_geometry_rebuilds":1,"batch_target_ns":1172,"batch_mutation_ns":421,"batch_geometry_ns":66408,"matched":true}
+M4_BATCH_BENCH {"radius":1,"slice":false,"sample":1,"body_area":2500,"initial_material_cells":2304,"removed_cells":5,"single_ns":2108498,"batch_ns":474758,"single_geometry_rebuilds":5,"batch_geometry_rebuilds":1,"batch_target_ns":1102,"batch_mutation_ns":320,"batch_geometry_ns":66298,"matched":true}
+M4_BATCH_BENCH {"radius":1,"slice":false,"sample":2,"body_area":2500,"initial_material_cells":2304,"removed_cells":5,"single_ns":2166113,"batch_ns":431364,"single_geometry_rebuilds":5,"batch_geometry_rebuilds":1,"batch_target_ns":932,"batch_mutation_ns":310,"batch_geometry_ns":66719,"matched":true}
+M4_BATCH_BENCH {"radius":4,"slice":false,"sample":0,"body_area":2500,"initial_material_cells":2304,"removed_cells":49,"single_ns":21293369,"batch_ns":533604,"single_geometry_rebuilds":49,"batch_geometry_rebuilds":1,"batch_target_ns":3375,"batch_mutation_ns":2264,"batch_geometry_ns":66057,"matched":true}
+M4_BATCH_BENCH {"radius":4,"slice":false,"sample":1,"body_area":2500,"initial_material_cells":2304,"removed_cells":49,"single_ns":21130881,"batch_ns":479685,"single_geometry_rebuilds":49,"batch_geometry_rebuilds":1,"batch_target_ns":3195,"batch_mutation_ns":2184,"batch_geometry_ns":65906,"matched":true}
+M4_BATCH_BENCH {"radius":4,"slice":false,"sample":2,"body_area":2500,"initial_material_cells":2304,"removed_cells":49,"single_ns":21616294,"batch_ns":457582,"single_geometry_rebuilds":49,"batch_geometry_rebuilds":1,"batch_target_ns":3495,"batch_mutation_ns":2053,"batch_geometry_ns":66508,"matched":true}
+M4_BATCH_BENCH {"radius":8,"slice":false,"sample":0,"body_area":2500,"initial_material_cells":2304,"removed_cells":197,"single_ns":93085876,"batch_ns":640561,"single_geometry_rebuilds":197,"batch_geometry_rebuilds":1,"batch_target_ns":8652,"batch_mutation_ns":9564,"batch_geometry_ns":75662,"matched":true}
+M4_BATCH_BENCH {"radius":8,"slice":false,"sample":1,"body_area":2500,"initial_material_cells":2304,"removed_cells":197,"single_ns":88884061,"batch_ns":530579,"single_geometry_rebuilds":197,"batch_geometry_rebuilds":1,"batch_target_ns":6890,"batch_mutation_ns":6139,"batch_geometry_ns":63083,"matched":true}
+M4_BATCH_BENCH {"radius":8,"slice":false,"sample":2,"body_area":2500,"initial_material_cells":2304,"removed_cells":197,"single_ns":89888958,"batch_ns":513925,"single_geometry_rebuilds":197,"batch_geometry_rebuilds":1,"batch_target_ns":7050,"batch_mutation_ns":6379,"batch_geometry_ns":63724,"matched":true}
+M4_BATCH_BENCH {"radius":16,"slice":false,"sample":0,"body_area":2500,"initial_material_cells":2304,"removed_cells":797,"single_ns":350284526,"batch_ns":681451,"single_geometry_rebuilds":797,"batch_geometry_rebuilds":1,"batch_target_ns":17265,"batch_mutation_ns":22934,"batch_geometry_ns":64114,"matched":true}
+M4_BATCH_BENCH {"radius":16,"slice":false,"sample":1,"body_area":2500,"initial_material_cells":2304,"removed_cells":797,"single_ns":351810669,"batch_ns":801427,"single_geometry_rebuilds":797,"batch_geometry_rebuilds":1,"batch_target_ns":67229,"batch_mutation_ns":23474,"batch_geometry_ns":49744,"matched":true}
+M4_BATCH_BENCH {"radius":16,"slice":false,"sample":2,"body_area":2500,"initial_material_cells":2304,"removed_cells":797,"single_ns":347323604,"batch_ns":824241,"single_geometry_rebuilds":797,"batch_geometry_rebuilds":1,"batch_target_ns":24175,"batch_mutation_ns":37094,"batch_geometry_ns":59908,"matched":true}
+M4_BATCH_BENCH {"radius":0,"slice":true,"sample":0,"body_area":2500,"initial_material_cells":2304,"removed_cells":48,"single_ns":21753947,"batch_ns":463461,"single_geometry_rebuilds":48,"batch_geometry_rebuilds":1,"batch_target_ns":3805,"batch_mutation_ns":2384,"batch_geometry_ns":65416,"matched":true}
+M4_BATCH_BENCH {"radius":0,"slice":true,"sample":1,"body_area":2500,"initial_material_cells":2304,"removed_cells":48,"single_ns":22840783,"batch_ns":492454,"single_geometry_rebuilds":48,"batch_geometry_rebuilds":1,"batch_target_ns":4226,"batch_mutation_ns":2374,"batch_geometry_ns":65747,"matched":true}
+M4_BATCH_BENCH {"radius":0,"slice":true,"sample":2,"body_area":2500,"initial_material_cells":2304,"removed_cells":48,"single_ns":21143149,"batch_ns":455430,"single_geometry_rebuilds":48,"batch_geometry_rebuilds":1,"batch_target_ns":3656,"batch_mutation_ns":2364,"batch_geometry_ns":64705,"matched":true}
+M5_PROTECTED_MOTION_CLAIM {"stale_payload":"REJECTED","unordered_claims":"REJECTED","simultaneous_contacts":2,"selected_contact":[34,30],"precommit":true,"material_committed":false,"occupancy_committed":false,"constraint":"Accepted","material_preserved":true}
+M5_LIVE_CLAIM_CONTACT {"maximum_chain_cells":64,"same_identity":true,"pose_rewind":false,"contact_native_ticks_added":0,"blocked_destination":"HOLD","physical_receipts":"SYNTHETIC"}
+M5_SWEPT_OWNER_SELECTION reversed_ids=2 ambiguous_controls=2 earliest_bracket=true physical_receipts=SYNTHETIC
+M5_EARLIEST_OF_THREE order_controls=2 later_ambiguous_pair=true bodies_geometrically_disjoint=true physical_receipts=SYNTHETIC
+M5_SWEPT_PASS_THROUGH endpoint_overlap=false actual_claim_response=true stationary_tangency_unchanged=true physical_receipts=SYNTHETIC
+M5_FOREIGN_FULL_RELOCATION crossing_cell37_to_empty38=REFUSED reversed_ids=2 custody=UNCHANGED physical_receipts=SYNTHETIC
+M5_CONTACT_VELOCITY_RANGE finite_extreme=REFUSED conversion_domain=PRECHECKED custody=UNCHANGED physical_receipts=SYNTHETIC
+M5_COMPACT_FORWARD_NATIVE endpoint_overlap=false same_pose=true same_clock=true same_claim=true physical_receipts=SYNTHETIC
+M5_MULTIPLE_CLAIM_CONTACT bodies=2 claims=2 reversed_identity_controls=2 incomplete_ack=REFUSED physical_receipts=SYNTHETIC
+M5_OBLIQUE_ADVERSE_FRONTIER original_step=15 chain=2 normal_oblique=true internal_cardinal=true exact_custody=true physical_receipts=SYNTHETIC
+M4_REABSORPTION_SCRATCH {"disposition":0,"same_native_world":true,"sparse_probes":12,"dense_probes":12}
+M4_REABSORPTION_SCRATCH {"disposition":1,"same_native_world":true,"sparse_probes":12,"dense_probes":12}
+M4_REABSORPTION_SCRATCH {"disposition":2,"same_native_world":true,"sparse_probes":12,"dense_probes":12}
+M4_RESILIENCE_NATIVE {"population":"Water","precommit_exhaustions":12,"explicit_corrections":12,"continued_integer_motions":12,"native_ticks_consumed":0,"stale_composition_recoverable":false}
+M4_RESILIENCE_NATIVE {"population":"Sand","precommit_exhaustions":12,"explicit_corrections":12,"continued_integer_motions":12,"native_ticks_consumed":0,"stale_composition_recoverable":false}
+M4_RESILIENCE_NATIVE {"population":"Mixed","precommit_exhaustions":12,"explicit_corrections":12,"continued_integer_motions":12,"native_ticks_consumed":0,"stale_composition_recoverable":false}
+M4_RESILIENCE_VACATED {"passed":true,"segments":8,"relocated_water_cells":256,"probe_budget":10000,"radius":64}
+M4_CONTACT_EXCURSION_SETUP {"mode":0,"first":[29.25,29.25],"excursion_body":[79,39],"fire_cells":0}
+M4_CONTACT_EXCURSION_HISTORY {"mode":0,"pending":true,"exposures":1,"predicate":"relocation_probe_budget"}
+M4_CONTACT_EXCURSION_SETUP {"mode":1,"first":[29.25,29.25],"excursion_body":[79,39],"fire_cells":1}
+M4_CONTACT_EXCURSION_HISTORY {"mode":1,"pending":true,"exposures":1,"predicate":"relocation_probe_budget"}
+M4_CONTACT_EXCURSION_SETUP {"mode":2,"first":[29.25,29.25],"excursion_body":[79,39],"fire_cells":0}
+M4_CONTACT_EXCURSION_HISTORY {"mode":2,"pending":true,"exposures":1,"predicate":"relocation_probe_budget"}
+M4_CONTACT_EXCURSION_SETUP {"mode":3,"first":[29.25,29.25],"excursion_body":[79,39],"fire_cells":0}
+M4_CONTACT_EXCURSION_HISTORY {"mode":3,"pending":true,"exposures":1,"predicate":"relocation_probe_budget"}
+M4_CONTACT_EXCURSION_SETUP {"mode":4,"first":[29.25,29.25],"excursion_body":[79,39],"fire_cells":1}
+M4_CONTACT_EXCURSION_HISTORY {"mode":4,"pending":true,"exposures":1,"predicate":"relocation_probe_budget"}
+M4_CONTACT_EXCURSION_SETUP {"mode":5,"first":[29.25,29.25],"excursion_body":[79,39],"fire_cells":0}
+M4_CONTACT_EXCURSION_HISTORY {"mode":5,"pending":true,"exposures":1,"predicate":"relocation_probe_budget"}
+M4_CONTACT_EXCURSION_SETUP {"mode":6,"first":[29.25,29.25],"excursion_body":[79,39],"fire_cells":0}
+M4_CONTACT_EXCURSION_HISTORY {"mode":6,"pending":true,"exposures":1,"predicate":"relocation_probe_budget"}
+M4_CONTACT_EXCURSION_SETUP {"mode":7,"first":[29.25,29.25],"excursion_body":[79,39],"fire_cells":1}
+M4_CONTACT_EXCURSION_HISTORY {"mode":7,"pending":true,"exposures":1,"predicate":"relocation_proDiscovery result: PendingEvent (PendingEvent)
+Discovery result: Capacity (BoundingBox)
+be_budget"}
+M4_RESILIENCE_CONTACT_SEQUENCE {"cycles":12,"distinct_constraints":24,"original_segments":12,"native_ticks_consumed":0,"stale_composition_continuation":false}
+M5_MOVING_RIGID_ORACLE mass=70 linear_residual=5.68434188608e-14 angular_residual=1.13686837722e-13 kinetic_residual=3.41060513165e-13 physical_receipts=SYNTHETIC
+M5_REFERENCE_HOLD native_roster=16 held_atoms=9 deferred_island=2 actual_world_ticks=1 physical_receipts=SYNTHETIC
+M5_NATIVE_PLACEMENT credited_atoms=9 roster=16 actual_world_ticks=2 terrain_receipts=SYNTHETIC
+M5_OBSTRUCTED_DEPOSITION_V2 {"schema":"cybersand.objectshard.obstructed-deposition.v2","ok":true,"blocker_material":"RedBrick","insertion":"Coordinator::edit","insertion_frontier":"hold_complete_before_placement_prepare","blocked_outcome":"DestinationUnavailable","source_held_atoms":9,"world_ticks_while_held":1,"removal":"Coordinator::edit Empty","placement":"Accepted","terrain_ack":"Accepted","physical_receipts":"SYNTHETIC","exact_original_credit":false}
+M5_MICROFRAGMENT_NATIVE slot=1 atoms=15 coherent_roster=16 completed_intervals=6 physical_receipts=SYNTHETIC
+M5_MICROFRAGMENT_COVER masks=65535 random=1024 original_32_comb=16 original_64_comb=CAPACITY exact_union=true physical_receipts=NONE
+M5_MICRO_SPLIT_NATIVE original=15 children=7,7 sink=1 coherent_roster=16 physical_receipts=SYNTHETIC
+M5_RENAISSANCE_NATIVE slots=4 compact_atoms=60 native_retired=15 continuing_cuts=1 live_reuses=1 resting_y_offset=0 physical_receipts=SYNTHETIC
+M5_RENAISSANCE_NATIVE slots=4 compact_atoms=60 native_retired=15 continuing_cuts=1 live_reuses=1 resting_y_offset=0.0009765625 physical_receipts=SYNTHETIC
+M5_NATIVE_TRANSLATION exact_credit=9 retained=9 vx=60 vy=-30 native_ticks=1 physical_receipts=SYNTHETIC
+M5_PARTIAL_NATIVE_CREDIT prefixes=3,5,9 destinations=reference,native custody=exact physical_receipts=SYNTHETIC
+M5_PARTIAL_NATIVE_REFUSAL controls=6 credited_prefix=3 held_suffix=6 physical_receipts=SYNTHETIC
+ObjectShard coordinator: 361069 checks, 0 failures

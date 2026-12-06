@@ -65,7 +65,10 @@ void m5_completed_moving_parent_cuts_preserve_custody() {
     CHECK(c.act_on_shard_batch_with_micro(std::span(&request,1),cohort).result.outcome==Outcome::Unsupported);
     physical->pose=original;
     physical->pose.x=compact.x+8.;physical->pose.y=compact.y-1.;physical->pose.rotation=1.5707963267948966;
-    CHECK(c.act_on_shard_batch_with_micro(std::span(&request,1),cohort).result.outcome==Outcome::DestinationUnavailable);
+    // Proximity is not a valid negative predicate for monotone deletion.
+    // A stale exact pose identity must still refuse before any material debit.
+    auto near_stale=request;++near_stale.pose_serial;
+    CHECK(c.act_on_shard_batch_with_micro(std::span(&near_stale,1),cohort).result.outcome==Outcome::Stale);
     physical->pose=original;
     CHECK(shard->payload_digest()==digest && owned_population(c,Material::RedBrick)==total);
     for (int cut=0;cut<3;++cut) {
@@ -90,5 +93,48 @@ void m5_completed_moving_parent_cuts_preserve_custody() {
         CHECK(c.registry().microfragments()[0].observation.resource==compact_resource);
         install_geometry(c);CHECK(!c.paused());check_population_balance(c);
     }
-    std::printf("M5_DYNAMIC_NATIVE cuts=3 active_compacts=1 subcell_parent=true rotated_parent=true physical_receipts=SYNTHETIC\n");
+    // The retained source is one cell from its actual compact extraction.
+    // Every accepted edit removes exactly one occupied square, including the
+    // last square; the pre-existing compact capture/resource never changes.
+    const auto parent=parents[0];auto* adjacent=CoordinatorTestAccess::body(c,parent);
+    const auto* retained=c.registry().find(parent);std::uint32_t adjacent_cuts=0;
+    while(adjacent->has_body) {
+        std::vector<Payload> prior_payload;prior_payload.reserve(retained->area());
+        std::uint32_t selected=UINT32_MAX;
+        for(std::uint32_t at=0;at<retained->area();++at) {
+            prior_payload.push_back(retained->payload(at));
+            if(selected==UINT32_MAX&&retained->structural(at))selected=at;
+        }
+        CHECK(selected!=UINT32_MAX);if(selected==UINT32_MAX)break;
+        const auto old_pose=adjacent->pose;const auto before_count=owned_population(c,Material::RedBrick);
+        const auto edit=request_at(parent,selected);
+        const auto changed=c.act_on_shard_batch_with_micro(std::span(&edit,1),cohort);
+        CHECK(changed.result.outcome==Outcome::Accepted&&changed.stats.removed_cells==1);
+        if(changed.result.outcome!=Outcome::Accepted)break;
+        ++adjacent_cuts;
+        for(std::uint32_t at=0;at<retained->area();++at)
+            CHECK(at==selected ? retained->payload(at).material==Material::Empty : retained->payload(at)==prior_payload[at]);
+        CHECK(adjacent->pose.x==old_pose.x&&adjacent->pose.y==old_pose.y&&adjacent->pose.rotation==old_pose.rotation);
+        CHECK(c.registry().microfragments()[0].observation==cohort[0]);
+        CHECK(c.registry().microfragments()[0].capture.component_digest==compact_digest);
+        CHECK(owned_population(c,Material::RedBrick)+1==before_count&&owner.completed_tick_index()==tick);
+        const auto acknowledgement=geometry_ack(c,parent,retained->counts().structural?
+            AckKind::GeometryInstalled:AckKind::BodyRetired);
+        const auto other_before=CoordinatorTestAccess::body(c,parents[3])->pose;
+        CHECK(c.acknowledge_support_withdrawal(acknowledgement,std::span(&other_before,1),cohort).outcome==Outcome::Fenced);
+        install_geometry(c);check_population_balance(c);
+        auto stale_ack=acknowledgement;++stale_ack.geometry_revision;
+        CHECK(c.acknowledge_support_withdrawal(stale_ack,std::span(&other_before,1),cohort).outcome==Outcome::Stale);
+        auto stale_peer=other_before;++stale_peer.pose_serial;
+        CHECK(c.acknowledge_support_withdrawal(acknowledgement,std::span(&stale_peer,1),cohort).outcome==Outcome::Stale);
+        const std::array duplicate{cohort[0],cohort[0]};
+        CHECK(c.acknowledge_support_withdrawal(acknowledgement,std::span(&other_before,1),duplicate).outcome==Outcome::Stale);
+        auto awake=other_before;awake.sleeping=false;auto compact_awake=cohort[0];compact_awake.sleeping=false;
+        CHECK(c.acknowledge_support_withdrawal(acknowledgement,std::span(&other_before,1),cohort).outcome==Outcome::Accepted);
+        CHECK(CoordinatorTestAccess::body(c,parents[3])->pose==awake);
+        CHECK(c.registry().microfragments()[0].observation==compact_awake&&owner.completed_tick_index()==tick);
+        cohort[0]=compact_awake;
+    }
+    CHECK(adjacent_cuts==15&&!adjacent->has_body&&retained->counts().structural==0&&!c.paused());
+    std::printf("M5_DYNAMIC_NATIVE cuts=3 adjacent_monotone_cuts=%u active_compacts=1 final_cell_retired=true subcell_parent=true rotated_parent=true physical_receipts=SYNTHETIC\n",adjacent_cuts);
 }

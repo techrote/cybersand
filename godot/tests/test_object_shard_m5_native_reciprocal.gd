@@ -115,12 +115,13 @@ func reciprocal_case(compact: bool, segments: int, workers: int, retained_recut:
 		if not erase_retained_target(value,target_id):
 			close(value)
 			return
-	observe_reciprocal(value,compact,source_id,target_id,segments,workers,release)
+	observe_reciprocal(value,compact,source_id,target_id,segments,workers,release,
+		"v3-retained-recut" if retained_recut else "v1-full")
 	close(value)
 
 
 func observe_reciprocal(value: Dictionary, compact: bool, source_id: int, target_id: int,
-		segments: int, workers: int, release: Dictionary) -> void:
+		segments: int, workers: int, release: Dictionary, version: String = "v2-vertical-compact") -> void:
 	var owner: RefCounted = value.owner
 	var expected: Array[int] = complete_material_counts(owner)
 	var initial: Dictionary = reciprocal_target(value,compact,target_id)
@@ -160,7 +161,7 @@ func observe_reciprocal(value: Dictionary, compact: bool, source_id: int, target
 			"active_native":int(status.motion_active),"deposited":int(status.debris.deposited)})
 	check(completed == 80,"bounded actual mixed contact trajectory completes")
 	check(contact_count > 0 and reaction > 0.0,"native motion supplies a measured finite-mass target reaction")
-	records.append({"case_id":"M5-native-reciprocal-%s-s%d-w%d"%["v2-vertical-compact" if compact else "v1-full",segments,workers],
+	records.append({"case_id":"M5-native-reciprocal-%s-s%d-w%d"%[version,segments,workers],
 		"representation":initial,"release":release,"segments":segments,"workers":workers,
 		"completed_intervals":completed,"contact_count":contact_count,"target_velocity_change":reaction,"samples":samples,
 		"original_405_identity":"NOT_AN_ORIGINAL_CASE","motion_law":"original_60_ballistic"})
@@ -229,6 +230,9 @@ func run() -> void:
 			for segments: int in [1,4,16]:
 				for workers: int in [1,2]:
 					reciprocal_case(compact,segments,workers)
+		for segments: int in [1,4,16]:
+			for workers: int in [1,2]:
+				reciprocal_case(true,segments,workers,true)
 	check((get_meta(&"_cybersand_physics_space_leases_v1",{}) as Dictionary).is_empty(),"reciprocal fixtures retire exact owners")
 	print("M5_NATIVE_RECIPROCAL_RESULT ",JSON.stringify({"ok":failures.is_empty(),"checks":checks,
 		"failures":failures,"records":records,"disposition":"EXPERIMENTAL_DRAFT_HOLD"},"",true,true))

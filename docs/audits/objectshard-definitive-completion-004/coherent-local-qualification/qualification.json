@@ -1,0 +1,287 @@
+{
+  "schema": "cybersand.objectshard004.coherent-local-qualification.v1",
+  "scope": "EXPLORATORY_GCC14_SOURCE_MATCHED_NOT_FINAL_PINNED_ADMISSION",
+  "runtime": {
+    "qualification": "EXPLORATORY_LOCAL_COMPILER_DRIFT_NOT_FINAL_ADMISSION",
+    "native_source": "978bb44064708966e04e2111031e333a791c5871",
+    "native_tree": "f57c97461364d730d6523ed9ed8a7e55fd37e056",
+    "script_commit": "978bb44064708966e04e2111031e333a791c5871",
+    "native_sha256": "4519a2e5b24462e1fd68929ab9c26acfea11e1169ae1e8cb72f92eec18e9b793",
+    "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0"
+  },
+  "original_cases": 135,
+  "original_full_completed": 108,
+  "original_compact_admissions": 100,
+  "original_pairs_completed": 75,
+  "original_pairs_exact_all_intervals": 75,
+  "original_underdetermined_full": 27,
+  "original_underdetermined_compact": 25,
+  "original_compact_refusals": {
+    "Unsupported": 27,
+    "Capacity": 8
+  },
+  "versioned_control_executions": 45,
+  "versioned_control_full_completed": 45,
+  "versioned_control_pairs_completed": 30,
+  "versioned_control_pairs_exact": 30,
+  "exact_solver_segment_pairs": 28800,
+  "all_segment_fields_exact": true,
+  "physical_refusals": [],
+  "inexact_pairs": [],
+  "conservative_refusal_checks": [
+    {
+      "case_id": "M5-v1-0008-1-single-43-horizontal",
+      "outcome": "Unsupported",
+      "source_preserved": true
+    },
+    {
+      "case_id": "M5-v1-0025-2-compact-43-parent_rotation",
+      "outcome": "Unsupported",
+      "source_preserved": true
+    },
+    {
+      "case_id": "M5-v1-0037-2-splinter-43-falling",
+      "outcome": "Unsupported",
+      "source_preserved": true
+    },
+    {
+      "case_id": "M5-v1-0054-4-compact-43-parent_translation",
+      "outcome": "Unsupported",
+      "source_preserved": true
+    },
+    {
+      "case_id": "M5-v1-0066-4-splinter-43-rest",
+      "outcome": "Unsupported",
+      "source_preserved": true
+    },
+    {
+      "case_id": "M5-v1-0083-4-L-43-horizontal",
+      "outcome": "Unsupported",
+      "source_preserved": true
+    },
+    {
+      "case_id": "M5-v1-0100-4-irregular-43-parent_rotation",
+      "outcome": "Unsupported",
+      "source_preserved": true
+    },
+    {
+      "case_id": "M5-v1-0112-8-compact-43-falling",
+      "outcome": "Unsupported",
+      "source_preserved": true
+    },
+    {
+      "case_id": "M5-v1-0129-8-splinter-43-parent_translation",
+      "outcome": "Unsupported",
+      "source_preserved": true
+    },
+    {
+      "case_id": "M5-v1-0141-8-L-43-rest",
+      "outcome": "Unsupported",
+      "source_preserved": true
+    },
+    {
+      "case_id": "M5-v1-0158-8-irregular-43-horizontal",
+      "outcome": "Unsupported",
+      "source_preserved": true
+    },
+    {
+      "case_id": "M5-v1-0175-16-compact-43-parent_rotation",
+      "outcome": "Unsupported",
+      "source_preserved": true
+    },
+    {
+      "case_id": "M5-v1-0187-16-splinter-43-falling",
+      "outcome": "Unsupported",
+      "source_preserved": true
+    },
+    {
+      "case_id": "M5-v1-0204-16-L-43-parent_translation",
+      "outcome": "Unsupported",
+      "source_preserved": true
+    },
+    {
+      "case_id": "M5-v1-0216-16-irregular-43-rest",
+      "outcome": "Unsupported",
+      "source_preserved": true
+    },
+    {
+      "case_id": "M5-v1-0233-17-compact-43-horizontal",
+      "outcome": "Unsupported",
+      "source_preserved": true
+    },
+    {
+      "case_id": "M5-v1-0250-17-splinter-43-parent_rotation",
+      "outcome": "Unsupported",
+      "source_preserved": true
+    },
+    {
+      "case_id": "M5-v1-0262-17-L-43-falling",
+      "outcome": "Unsupported",
+      "source_preserved": true
+    },
+    {
+      "case_id": "M5-v1-0279-17-irregular-43-parent_translation",
+      "outcome": "Unsupported",
+      "source_preserved": true
+    },
+    {
+      "case_id": "M5-v1-0291-32-compact-43-rest",
+      "outcome": "Unsupported",
+      "source_preserved": true
+    },
+    {
+      "case_id": "M5-v1-0308-32-splinter-43-horizontal",
+      "outcome": "Unsupported",
+      "source_preserved": true
+    },
+    {
+      "case_id": "M5-v1-0325-32-L-43-parent_rotation",
+      "outcome": "Unsupported",
+      "source_preserved": true
+    },
+    {
+      "case_id": "M5-v1-0336-32-irregular-43-rest",
+      "outcome": "Capacity",
+      "source_preserved": true
+    },
+    {
+      "case_id": "M5-v1-0337-32-irregular-43-falling",
+      "outcome": "Unsupported",
+      "source_preserved": true
+    },
+    {
+      "case_id": "M5-v1-0338-32-irregular-43-horizontal",
+      "outcome": "Capacity",
+      "source_preserved": true
+    },
+    {
+      "case_id": "M5-v1-0339-32-irregular-43-parent_translation",
+      "outcome": "Capacity",
+      "source_preserved": true
+    },
+    {
+      "case_id": "M5-v1-0340-32-irregular-43-parent_rotation",
+      "outcome": "Capacity",
+      "source_preserved": true
+    },
+    {
+      "case_id": "M5-v1-0354-64-compact-43-parent_translation",
+      "outcome": "Unsupported",
+      "source_preserved": true
+    },
+    {
+      "case_id": "M5-v1-0366-64-splinter-43-rest",
+      "outcome": "Unsupported",
+      "source_preserved": true
+    },
+    {
+      "case_id": "M5-v1-0383-64-L-43-horizontal",
+      "outcome": "Unsupported",
+      "source_preserved": true
+    },
+    {
+      "case_id": "M5-v1-0396-64-irregular-43-rest",
+      "outcome": "Capacity",
+      "source_preserved": true
+    },
+    {
+      "case_id": "M5-v1-0397-64-irregular-43-falling",
+      "outcome": "Capacity",
+      "source_preserved": true
+    },
+    {
+      "case_id": "M5-v1-0398-64-irregular-43-horizontal",
+      "outcome": "Capacity",
+      "source_preserved": true
+    },
+    {
+      "case_id": "M5-v1-0399-64-irregular-43-parent_translation",
+      "outcome": "Capacity",
+      "source_preserved": true
+    },
+    {
+      "case_id": "M5-v1-0400-64-irregular-43-parent_rotation",
+      "outcome": "Unsupported",
+      "source_preserved": true
+    },
+    {
+      "case_id": "M5-v1-0336-32-irregular-43-rest-segment-control-v1-1",
+      "outcome": "Capacity",
+      "source_preserved": true
+    },
+    {
+      "case_id": "M5-v1-0339-32-irregular-43-parent_translation-segment-control-v1-1",
+      "outcome": "Capacity",
+      "source_preserved": true
+    },
+    {
+      "case_id": "M5-v1-0340-32-irregular-43-parent_rotation-segment-control-v1-1",
+      "outcome": "Capacity",
+      "source_preserved": true
+    },
+    {
+      "case_id": "M5-v1-0336-32-irregular-43-rest-segment-control-v1-2",
+      "outcome": "Capacity",
+      "source_preserved": true
+    },
+    {
+      "case_id": "M5-v1-0339-32-irregular-43-parent_translation-segment-control-v1-2",
+      "outcome": "Capacity",
+      "source_preserved": true
+    },
+    {
+      "case_id": "M5-v1-0340-32-irregular-43-parent_rotation-segment-control-v1-2",
+      "outcome": "Capacity",
+      "source_preserved": true
+    },
+    {
+      "case_id": "M5-v1-0336-32-irregular-43-rest-segment-control-v1-4",
+      "outcome": "Capacity",
+      "source_preserved": true
+    },
+    {
+      "case_id": "M5-v1-0339-32-irregular-43-parent_translation-segment-control-v1-4",
+      "outcome": "Capacity",
+      "source_preserved": true
+    },
+    {
+      "case_id": "M5-v1-0340-32-irregular-43-parent_rotation-segment-control-v1-4",
+      "outcome": "Capacity",
+      "source_preserved": true
+    },
+    {
+      "case_id": "M5-v1-0336-32-irregular-43-rest-segment-control-v1-8",
+      "outcome": "Capacity",
+      "source_preserved": true
+    },
+    {
+      "case_id": "M5-v1-0339-32-irregular-43-parent_translation-segment-control-v1-8",
+      "outcome": "Capacity",
+      "source_preserved": true
+    },
+    {
+      "case_id": "M5-v1-0340-32-irregular-43-parent_rotation-segment-control-v1-8",
+      "outcome": "Capacity",
+      "source_preserved": true
+    },
+    {
+      "case_id": "M5-v1-0336-32-irregular-43-rest-segment-control-v1-16",
+      "outcome": "Capacity",
+      "source_preserved": true
+    },
+    {
+      "case_id": "M5-v1-0339-32-irregular-43-parent_translation-segment-control-v1-16",
+      "outcome": "Capacity",
+      "source_preserved": true
+    },
+    {
+      "case_id": "M5-v1-0340-32-irregular-43-parent_rotation-segment-control-v1-16",
+      "outcome": "Capacity",
+      "source_preserved": true
+    }
+  ],
+  "log_gzip_bytes": 38043210,
+  "original_raw_log_bytes": 1124871316
+}

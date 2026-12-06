@@ -197,6 +197,9 @@ def adverse(report):
         "missing_cohort": lambda r: r["records"][0]["rows"][0]["compact_observations"].pop(),
         "stale_frontier": lambda r: r["records"][0]["rows"][0].update(native_tick=1),
         "invented_contact": lambda r: r["records"][0]["rows"][0]["actual_physical"][0]["contacts"].append("999999999"),
+        "wrong_orientation": lambda r: r["records"][0]["rows"][0]["actual_physical"][0]["pose"].__setitem__(2,0.125),
+        "nonprincipal_backend_orientation": lambda r: r["records"][0]["rows"][0]["actual_physical"][0]["pose"].__setitem__(2,7.0),
+        "nonfinite_orientation": lambda r: r["records"][0]["rows"][0]["actual_physical"][0]["pose"].__setitem__(2,float("nan")),
         "nested_double_count": lambda r: r["records"][0]["rows"][0].update(
             rapier_space_step_usec=r["records"][0]["rows"][0]["advance_usec"]+10),
         "disjoint_double_count": lambda r: r["records"][0]["rows"][0].update(

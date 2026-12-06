@@ -82,6 +82,7 @@ struct ProtectedMotionClaim {
     bool relocatable{};
     bool operator==(const ProtectedMotionClaim&) const = default;
 };
+inline constexpr std::size_t kProtectedMotionClaimCapacity = 4096;
 struct ProtectedMotionRelocation {
     ProtectedMotionClaim claim{};
     std::int64_t to_x{},to_y{};
@@ -91,12 +92,17 @@ struct ProtectedMotionRelocation {
     Handle owner{};
     double normal_x{},normal_y{},contact_fraction{},contact_fraction_lower{};
     double impulse_x{},impulse_y{};
+    std::uint32_t owner_compact_slot{UINT32_MAX};
 };
 struct ProtectedMotionResponse {
     PoseSample before{},after{};
     double impulse_x{},impulse_y{},angular_impulse{},mass{},inertia{};
     double energy_before{},energy_after{},quantization_error{};
     double backend_rounding_energy_bound{},numerical_energy_bound{},projection_angular_change{};
+    std::uint32_t compact_slot{UINT32_MAX};
+    MicrofragmentObservation compact_before{},compact_after{};
+    std::uint32_t solver_constraints{},solver_additions{};
+    double solver_residual{},solver_residual_bound{};
 };
 // Last motion-call evidence only. Fixed-size values and literal predicates keep
 // refusal diagnosis bounded; this is not a replay checkpoint or a permission to
@@ -400,13 +406,20 @@ public:
     [[nodiscard]] bool protected_motion_response_pending() const noexcept { return protected_motion_response_pending_; }
     // Same completed solver frontier, velocity-only reciprocal contact response.
     // No pose rollback, additional solver step, or material mutation is permitted.
-    [[nodiscard]] Result acknowledge_protected_motion_response(std::span<const PoseSample> poses);
+    [[nodiscard]] Result acknowledge_protected_motion_response(std::span<const PoseSample> poses,
+        std::span<const MicrofragmentObservation> compact={});
     // Native debris completed its real World tick; the owner applies reciprocal
     // velocity changes before publishing post-tick service, without a new step.
     [[nodiscard]] Result apply_native_boundary_response(std::span<const PoseSample> before,
         std::span<const PoseSample> after,
         std::span<const MicrofragmentObservation> micro_before = {},
         std::span<const MicrofragmentObservation> micro_after = {});
+    // Actual support removal has already installed/retired the source geometry.
+    // Only authenticated surviving peers may change sleeping to false; clocks,
+    // material, geometry, pose and velocity remain exactly unchanged.
+    [[nodiscard]] Result acknowledge_support_withdrawal(const Acknowledgement& source,
+        std::span<const PoseSample> full_before,
+        std::span<const MicrofragmentObservation> compact_before);
     ~Coordinator();
     Coordinator(const Coordinator&) = delete;
     Coordinator& operator=(const Coordinator&) = delete;
@@ -578,12 +591,13 @@ private:
     std::vector<ProtectedMotionClaim> protected_motion_claims_;
     std::vector<std::uint64_t> protected_motion_serial_scratch_;
     std::vector<ProtectedMotionRelocation> protected_motion_relocations_;
-    std::array<ProtectedMotionResponse,OwnerReadback::kBodySlots> protected_motion_responses_{};
+    std::array<ProtectedMotionResponse,OwnerReadback::kBodySlots+kMicrofragmentSlots> protected_motion_responses_{};
     std::size_t protected_motion_response_count_{};
     bool protected_motion_response_pending_{};
     std::vector<World::TransientCompositionCell> micro_occupancy_, micro_composed_immutable_;
     std::array<std::vector<World::TransientCompositionCell>,kMicrofragmentSlots> micro_slot_occupancy_;
     bool micro_cohort_dispatch_{}, micro_edit_dispatch_{};
+    std::array<MicrofragmentObservation,kMicrofragmentSlots> micro_contact_origins_{};
     // Derived Accepted-only predicate cache for the ambient dry native domain.
     // Global material exclusion and all Registry/held payloads are checked on
     // every call. The mutation witness is NOT a universal native-state epoch.
@@ -786,8 +800,18 @@ private:
     [[nodiscard]] Outcome capture_water(Shard& shard, const BodyView& body);
     [[nodiscard]] Outcome capture_fire_ignition(Shard& shard, const BodyView& body);
     [[nodiscard]] std::uint32_t& fire_opportunity(std::int64_t x, std::int64_t y) noexcept;
-    [[nodiscard]] Outcome reconcile_overlap();
-    [[nodiscard]] Outcome plan_protected_contact(std::size_t claim_index,std::uint32_t& probes);
+    [[nodiscard]] Outcome reconcile_overlap(bool capture_contact);
+    struct ProtectedContactOwner {
+        PoseSample before{},after{};
+        MassProperties mass{};
+        std::span<const Rect> shapes{};
+        double radius{},corner_motion{};
+        double first_com_x{},first_com_y{},last_com_x{},last_com_y{},min_x{},min_y{},max_x{},max_y{};
+        std::uint32_t compact_slot{UINT32_MAX};
+        MicrofragmentObservation compact{};
+    };
+    [[nodiscard]] Outcome plan_protected_contact(std::size_t claim_index,std::uint32_t& probes,
+        std::span<const ProtectedContactOwner> owners);
     void automatic_ingress(bool transfer = true);
     void refresh_ingress_fences();
     [[nodiscard]] bool pocket_fenced(Handle shard,std::uint32_t cell) const noexcept;

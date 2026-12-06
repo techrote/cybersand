@@ -1,0 +1,32 @@
+{
+  "source": "4441c798f8629b004487a8f5fc5680a6c0ac0880",
+  "tree": "6d38b5a9cc74f395615f4af00d2c30b52a08a7a2",
+  "native_sha256": "f42a37a3f92534e1673ddec928a2d687cb87c22e0acc4af43ae3674b5772e83b",
+  "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+  "apparatus": {
+    "m5_004_reverse_owner_selection.gd": "4f8b1337b2b2e89a69ae25e06d5c8f2dec7a41d454dfe1e7675bd501acbb0816"
+  },
+  "script_sha256": "4f8b1337b2b2e89a69ae25e06d5c8f2dec7a41d454dfe1e7675bd501acbb0816",
+  "build_kind": "exploratory GCC14, source-matched native inputs",
+  "command": [
+    "/workspace/scratch/eab29128e764/toolchain/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+    "--headless",
+    "--audio-driver",
+    "Dummy",
+    "--path",
+    "/workspace/scratch/eab29128e764/objectshard-probe/godot",
+    "--script",
+    "res://m5_004_reverse_owner_selection.gd",
+    "--",
+    "--rapier-production-owned"
+  ],
+  "started_utc": "2026-12-06T08:22:18.358188+00:00",
+  "returncode": 1,
+  "elapsed_seconds": 5.9946195789998455,
+  "log_sha256": "2c646b09371ae5ee3fda600f9252eb674fb97ddf00bc2607ba0c293f6f3d6c10",
+  "uncompressed_bytes": 4691597,
+  "gzip_sha256": "8247725ac09d3e52d84d8a92fad4f4fd813f4dda736480ffee2ff41d17af0a08",
+  "source_after": "4441c798f8629b004487a8f5fc5680a6c0ac0880",
+  "runtime_sha_after": "f42a37a3f92534e1673ddec928a2d687cb87c22e0acc4af43ae3674b5772e83b"
+}

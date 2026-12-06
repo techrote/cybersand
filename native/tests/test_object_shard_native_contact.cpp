@@ -5,6 +5,131 @@ using namespace cybersand::object_shard;
 namespace {
 int checks=0,failures=0;
 void check(bool value,const char* name) {++checks;if(!value){++failures;std::fprintf(stderr,"FAIL %s\n",name);}}
+
+// Independent long-double vertex projection. Production uses a binary64
+// centre/radius SAT and its geometric advancement bound.
+long double projected_gap(contact::Pose before,contact::Pose after,contact::Vec com,
+        Rect rect,contact::Vec native,long double t) {
+    const auto first_angle=static_cast<long double>(before.angle),last_angle=static_cast<long double>(after.angle);
+    const auto first_x=before.x+std::cos(first_angle)*com.x-std::sin(first_angle)*com.y;
+    const auto first_y=before.y+std::sin(first_angle)*com.x+std::cos(first_angle)*com.y;
+    const auto last_x=after.x+std::cos(last_angle)*com.x-std::sin(last_angle)*com.y;
+    const auto last_y=after.y+std::sin(last_angle)*com.x+std::cos(last_angle)*com.y;
+    const auto angle=first_angle+(last_angle-first_angle)*t,c=std::cos(angle),s=std::sin(angle);
+    struct Point {long double x,y;};std::array<Point,4> rigid{},carrier{};
+    for(unsigned i=0;i<4;++i) {
+        const auto x=static_cast<long double>(rect.x+(i&1?rect.width:0))-com.x;
+        const auto y=static_cast<long double>(rect.y+(i&2?rect.height:0))-com.y;
+        rigid[i]={first_x+(last_x-first_x)*t+c*x-s*y,first_y+(last_y-first_y)*t+s*x+c*y};
+        carrier[i]={static_cast<long double>(native.x)+(i&1?.5L:-.5L),
+                    static_cast<long double>(native.y)+(i&2?.5L:-.5L)};
+    }
+    long double gap=-std::numeric_limits<long double>::infinity();
+    for(const auto axis:std::array<Point,4>{{{1,0},{0,1},{c,s},{-s,c}}}) {
+        long double low_a=std::numeric_limits<long double>::infinity(),high_a=-low_a,low_b=low_a,high_b=high_a;
+        for(unsigned i=0;i<4;++i) {
+            const auto a=rigid[i].x*axis.x+rigid[i].y*axis.y;
+            const auto b=carrier[i].x*axis.x+carrier[i].y*axis.y;
+            low_a=std::min(low_a,a);high_a=std::max(high_a,a);
+            low_b=std::min(low_b,b);high_b=std::max(high_b,b);
+        }
+        gap=std::max(gap,std::max(low_a-high_b,low_b-high_a));
+    }
+    return gap;
+}
+
+void rotating_translating_contact_advances_without_a_distance_epsilon() {
+    // Exact actual binary32 endpoints, pinned beb6 translating fixture:
+    // tick4 / interval4 / segment2 / physicsstep7. The old isotropic speed
+    // bound exhausted128 iterations at positive gap2.58e-14 before true contact.
+    const contact::Pose original_before{float(21.6943397521973),float(43.1210174560547),float(-.225078627467155)};
+    const contact::Pose original_after{float(21.7657070159912),float(43.5424385070801),float(-.281353831291199)};
+    const contact::Vec com{2.5,2.5};const std::array<Rect,1> rectangles{{{1,1,3,3}}};
+    for(const double offset:{-900000.,-100.,0.,100.,900000.}) for(const int reflection:{1,-1}) {
+        const auto transform=[&](contact::Pose source) {
+            const auto centre=contact::to_world(contact::frame(source),com);
+            const double angle=reflection*source.angle;
+            return contact::Pose{reflection*centre.x+offset-std::cos(angle)*com.x+std::sin(angle)*com.y,
+                centre.y+offset-std::sin(angle)*com.x-std::cos(angle)*com.y,angle};
+        };
+        const auto before=reflection==1&&offset==0?original_before:transform(original_before);
+        const auto after=reflection==1&&offset==0?original_after:transform(original_after);
+        const contact::Vec native{reflection*26.5+offset,43.5+offset};
+        std::uint32_t budget=10000;
+        const auto result=native_contact::sweep(before,after,com,rectangles,native,budget);
+        check(result.valid&&result.hit&&!result.exhausted&&result.probes<128,"rotating closing contact completes within unchanged advancement capacity");
+        check(result.fraction>0.011&&result.fraction<0.013&&result.fraction_lower<=result.fraction,
+            "rotating contact is the original early frontier");
+        const auto gap=projected_gap(before,after,com,rectangles[0],native,result.fraction);
+        const long double coordinate_scale=std::abs(before.x)+std::abs(before.y)+std::abs(after.x)+
+            std::abs(after.y)+std::abs(native.x)+std::abs(native.y)+16;
+        const long double roundoff=128*std::numeric_limits<double>::epsilon()*coordinate_scale;
+        check(std::abs(gap)<=roundoff,"independent vertex contact agrees within arithmetic forward error");
+        for(unsigned sample=0;sample<64;++sample)
+            check(projected_gap(before,after,com,rectangles[0],native,result.fraction*sample/64.L)>0,
+                "independent preceding path remains separated");
+        check(projected_gap(before,after,com,rectangles[0],native,1)<0,"actual endpoint has positive-area overlap");
+        const auto missed=native_contact::sweep(before,after,com,rectangles,{native.x+reflection*2.,native.y},budget);
+        check(missed.valid&&!missed.hit,"a separated rotating carrier remains a miss");
+    }
+}
+
+void fixed_angle_relative_sweeps_use_linear_intervals() {
+    // Actual G reverse-owner continuation endpoints, both admission orders and
+    // 4/16 subdivisions. The two upper owners exhausted128 isotropic advances;
+    // the lower owners are genuine misses for dx1 and later hits for dx2.
+    const std::array<contact::Pose,4> fixtures{{
+        {48.99483108520508,37.70341491699219,.22254906594753265},
+        {50.48414993286133,40.13296127319336,-.6903485655784607},
+        {49.0427360534668,37.6755256652832,.24999871850013733},
+        {50.52566909790039,40.980979919433594,-1.0750945806503296}}};
+    const std::array<Rect,1> square{{{1,1,1,1}}};const contact::Vec com{1.5,1.5},native{49.5,40.5};
+    for(const auto pose:fixtures) {
+        std::uint32_t budget=10000;
+        const auto still=native_contact::sweep(pose,pose,com,square,native,budget);
+        check(still.valid&&!still.hit&&still.probes==1,"unchanged separated fixed-angle poses remain misses");
+    }
+    for(std::size_t index=0;index<fixtures.size();++index) for(const double travel:{1.,2.}) {
+        const auto before=fixtures[index];auto after=before;after.x-=travel;
+        std::uint32_t budget=10000;
+        const auto result=native_contact::sweep(before,after,com,square,native,budget);
+        const bool expected_hit=index%2==0||travel==2;
+        check(result.valid&&!result.exhausted&&result.hit==expected_hit,"actual fixed-angle sweep distinguishes early, later and missing owners");
+        check(result.probes<=27,"fixed-angle sweep has bounded slab and bracket work");
+        if(expected_hit) {
+            check(result.fraction>=result.fraction_lower&&result.fraction-result.fraction_lower<=std::ldexp(1.,-24),
+                "fixed-angle first-contact bracket retains the existing refinement precision");
+            const long double scale=std::abs(before.x)+std::abs(before.y)+std::abs(after.x)+std::abs(after.y)+
+                std::abs(native.x)+std::abs(native.y)+16;
+            const auto error=128*std::numeric_limits<double>::epsilon()*scale;
+            check(projected_gap(before,after,com,square[0],native,result.fraction_lower)>=-error&&
+                projected_gap(before,after,com,square[0],native,result.fraction)<=error,
+                "independent vertex oracle brackets the fixed-angle first contact");
+            for(unsigned sample=0;sample<64;++sample)
+                check(projected_gap(before,after,com,square[0],native,result.fraction_lower*sample/64.L)>0,
+                    "fixed-angle path before the bracket is independently separated");
+        }else for(unsigned sample=0;sample<=64;++sample)
+            check(projected_gap(before,after,com,square[0],native,sample/64.L)>0,
+                "fixed-angle miss is separated across the whole interval");
+    }
+    std::uint32_t budget=10000;
+    const std::array<Rect,1> unit{{{0,0,1,1}}};
+    const auto crossing=native_contact::sweep({0,0,.3},{5,0,.3},{.5,.5},unit,{3,.5},budget);
+    check(crossing.valid&&crossing.hit&&crossing.fraction>0&&crossing.fraction<1,
+        "fixed rotated rectangle detects a complete pass-through");
+    check(native_contact::separation(contact::frame({0,0,.3}),unit[0],{3,.5}).gap>0&&
+        native_contact::separation(contact::frame({5,0,.3}),unit[0],{3,.5}).gap>0,
+        "fixed-angle pass-through has two genuinely clear endpoints");
+    const auto tangent=native_contact::sweep({0,0,0},{3,0,0},{.5,.5},unit,{2.5,1.5},budget);
+    check(tangent.valid&&!tangent.hit,"future sliding tangency does not manufacture a normal impulse");
+    const std::array<Rect,2> disconnected{{{0,0,1,1},{0,1,1,1}}};
+    const auto later=native_contact::sweep({0,0,0},{3,0,0},{.5,1},disconnected,{2.5,1.5},budget);
+    check(later.valid&&later.hit&&later.shape_index==1,"a tangent-only rectangle cannot hide another rectangle's real contact");
+    const auto graze=native_contact::sweep({0,0,0},{4,4,0},{.5,.5},unit,{2.5,.5},budget);
+    check(graze.valid&&!graze.hit,"isolated future corner graze has no penetrating continuation");
+    const auto endpoint=native_contact::sweep({0,0,0},{1,0,0},{.5,.5},unit,{2.5,.5},budget);
+    check(endpoint.valid&&endpoint.hit&&endpoint.fraction==1,"final-endpoint first contact retains its actual frontier");
+}
 }
 int main() {
     using native_contact::sweep;
@@ -12,12 +137,27 @@ int main() {
     std::uint32_t budget=10000;
     auto collision=sweep({0,0,0},{2,0,0},{.5,.5},square,{2.5,.5},budget);
     check(collision.valid&&collision.hit&&collision.fraction==.5&&collision.normal.x==1&&collision.normal.y==0,"exact translational first contact");
+    check(collision.shape_index==0&&collision.fraction_lower>.4999999&&collision.fraction_lower<=collision.fraction,
+        "linear contact has a bounded narrow first-contact bracket");
+    auto crossing=sweep({0,0,0},{4,0,0},{.5,.5},square,{2.5,.5},budget);
+    check(crossing.valid&&crossing.hit&&crossing.fraction==.25&&
+        native_contact::separation(contact::frame({4,0,0}),square[0],{2.5,.5}).gap>0,
+        "complete pass-through is detected despite clear endpoint");
     auto clear=sweep({0,0,0},{0,2,0},{.5,.5},square,{2.5,.5},budget);
     check(clear.valid&&!clear.hit,"separated perpendicular path");
     auto penetrating=sweep({0,0,0},{1,0,0},{.5,.5},square,{.75,.5},budget);
     check(!penetrating.valid&&penetrating.initial_penetration,"preexisting penetration refuses");
     auto touching=sweep({0,0,0},{1,0,0},{.5,.5},square,{1.5,.5},budget);
     check(touching.valid&&touching.hit&&touching.fraction==0,"touching frontier kept without epsilon");
+    const std::array<Rect,2> disconnected{{{0,0,1,1},{3,1,1,1}}};
+    const auto opening_then_contact=sweep({0,0,0},{-3,0,0},{2,1},disconnected,{1.5,1.5},budget);
+    check(opening_then_contact.valid&&opening_then_contact.hit&&opening_then_contact.shape_index==1&&
+        opening_then_contact.fraction==1.0/3&&opening_then_contact.normal.x==-1,
+        "opening tangency cannot hide a later disconnected rectangle contact");
+    const auto opening_only=sweep({0,0,0},{-3,0,0},{.5,.5},square,{1.5,.5},budget);
+    check(opening_only.valid&&!opening_only.hit,"purely separating touching rectangle has no impact");
+    const auto sliding_only=sweep({0,0,0},{0,-3,0},{.5,.5},square,{1.5,.5},budget);
+    check(sliding_only.valid&&!sliding_only.hit,"pure translation along a supporting plane has no impact");
     std::uint32_t empty_budget=0;
     auto exhausted=sweep({0,0,0},{1,0,0},{.5,.5},square,{1.5,.5},empty_budget);
     check(!exhausted.valid&&exhausted.exhausted,"work exhaustion refuses");
@@ -53,6 +193,8 @@ int main() {
     check(rounded_energy.admissible,"correctly rounded backend energy bounded explicitly");
     auto fake=native_contact::energy_check({1,0,0,1},raw,{raw.x+.000001,raw.y,raw.angular},rounded,zero,zero);
     check(!fake.admissible,"genuine quantized impulse injection rejected despite rounded target");
+    rotating_translating_contact_advances_without_a_distance_epsilon();
+    fixed_angle_relative_sweeps_use_linear_intervals();
     std::printf("ObjectShard native contact: %d checks, %d failures; case0291 entry %.17g lower %.17g probes %u normal %.17g,%.17g\n",
         checks,failures,historical.fraction,historical.fraction_lower,historical.probes,historical.normal.x,historical.normal.y);
     return failures?1:0;

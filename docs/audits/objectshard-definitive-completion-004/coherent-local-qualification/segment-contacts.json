@@ -1,0 +1,335 @@
+{
+  "scope": "Actual selected-backend completed solver contact values and ordering; terrain RID identities normalized only by authenticated chunk ID",
+  "executions": 36,
+  "segments": 28800,
+  "ordered_exact_segments": 28800,
+  "contact_segments": 11026,
+  "contact_entries_each": 42231,
+  "inexact": [],
+  "records": [
+    {
+      "case_id": "M5-v1-0010-1-single-43-parent_rotation",
+      "scope": "ORIGINAL",
+      "segments": 120,
+      "ordered_exact_contact_segments": 120,
+      "contact_segments": 33,
+      "contact_entries_each": 70,
+      "first_difference": null
+    },
+    {
+      "case_id": "M5-v1-0085-4-L-43-parent_rotation",
+      "scope": "ORIGINAL",
+      "segments": 1920,
+      "ordered_exact_contact_segments": 1920,
+      "contact_segments": 402,
+      "contact_entries_each": 879,
+      "first_difference": null
+    },
+    {
+      "case_id": "M5-v1-0157-8-irregular-43-falling",
+      "scope": "ORIGINAL",
+      "segments": 480,
+      "ordered_exact_contact_segments": 480,
+      "contact_segments": 164,
+      "contact_entries_each": 1277,
+      "first_difference": null
+    },
+    {
+      "case_id": "M5-v1-0307-32-splinter-43-falling",
+      "scope": "ORIGINAL",
+      "segments": 120,
+      "ordered_exact_contact_segments": 120,
+      "contact_segments": 46,
+      "contact_entries_each": 172,
+      "first_difference": null
+    },
+    {
+      "case_id": "M5-v1-0381-64-L-43-rest",
+      "scope": "ORIGINAL",
+      "segments": 1920,
+      "ordered_exact_contact_segments": 1920,
+      "contact_segments": 942,
+      "contact_entries_each": 2245,
+      "first_difference": null
+    },
+    {
+      "case_id": "M5-v1-0382-64-L-43-falling",
+      "scope": "ORIGINAL",
+      "segments": 1920,
+      "ordered_exact_contact_segments": 1920,
+      "contact_segments": 1060,
+      "contact_entries_each": 3011,
+      "first_difference": null
+    },
+    {
+      "case_id": "M5-v1-0010-1-single-43-parent_rotation-segment-control-v1-1",
+      "scope": "COHERENT_SEGMENT_CONTROLS_V1",
+      "segments": 120,
+      "ordered_exact_contact_segments": 120,
+      "contact_segments": 33,
+      "contact_entries_each": 70,
+      "first_difference": null
+    },
+    {
+      "case_id": "M5-v1-0085-4-L-43-parent_rotation-segment-control-v1-1",
+      "scope": "COHERENT_SEGMENT_CONTROLS_V1",
+      "segments": 120,
+      "ordered_exact_contact_segments": 120,
+      "contact_segments": 34,
+      "contact_entries_each": 100,
+      "first_difference": null
+    },
+    {
+      "case_id": "M5-v1-0157-8-irregular-43-falling-segment-control-v1-1",
+      "scope": "COHERENT_SEGMENT_CONTROLS_V1",
+      "segments": 120,
+      "ordered_exact_contact_segments": 120,
+      "contact_segments": 41,
+      "contact_entries_each": 508,
+      "first_difference": null
+    },
+    {
+      "case_id": "M5-v1-0307-32-splinter-43-falling-segment-control-v1-1",
+      "scope": "COHERENT_SEGMENT_CONTROLS_V1",
+      "segments": 120,
+      "ordered_exact_contact_segments": 120,
+      "contact_segments": 46,
+      "contact_entries_each": 172,
+      "first_difference": null
+    },
+    {
+      "case_id": "M5-v1-0381-64-L-43-rest-segment-control-v1-1",
+      "scope": "COHERENT_SEGMENT_CONTROLS_V1",
+      "segments": 120,
+      "ordered_exact_contact_segments": 120,
+      "contact_segments": 59,
+      "contact_entries_each": 162,
+      "first_difference": null
+    },
+    {
+      "case_id": "M5-v1-0382-64-L-43-falling-segment-control-v1-1",
+      "scope": "COHERENT_SEGMENT_CONTROLS_V1",
+      "segments": 120,
+      "ordered_exact_contact_segments": 120,
+      "contact_segments": 65,
+      "contact_entries_each": 166,
+      "first_difference": null
+    },
+    {
+      "case_id": "M5-v1-0010-1-single-43-parent_rotation-segment-control-v1-2",
+      "scope": "COHERENT_SEGMENT_CONTROLS_V1",
+      "segments": 240,
+      "ordered_exact_contact_segments": 240,
+      "contact_segments": 65,
+      "contact_entries_each": 134,
+      "first_difference": null
+    },
+    {
+      "case_id": "M5-v1-0085-4-L-43-parent_rotation-segment-control-v1-2",
+      "scope": "COHERENT_SEGMENT_CONTROLS_V1",
+      "segments": 240,
+      "ordered_exact_contact_segments": 240,
+      "contact_segments": 67,
+      "contact_entries_each": 188,
+      "first_difference": null
+    },
+    {
+      "case_id": "M5-v1-0157-8-irregular-43-falling-segment-control-v1-2",
+      "scope": "COHERENT_SEGMENT_CONTROLS_V1",
+      "segments": 240,
+      "ordered_exact_contact_segments": 240,
+      "contact_segments": 81,
+      "contact_entries_each": 1002,
+      "first_difference": null
+    },
+    {
+      "case_id": "M5-v1-0307-32-splinter-43-falling-segment-control-v1-2",
+      "scope": "COHERENT_SEGMENT_CONTROLS_V1",
+      "segments": 240,
+      "ordered_exact_contact_segments": 240,
+      "contact_segments": 72,
+      "contact_entries_each": 277,
+      "first_difference": null
+    },
+    {
+      "case_id": "M5-v1-0381-64-L-43-rest-segment-control-v1-2",
+      "scope": "COHERENT_SEGMENT_CONTROLS_V1",
+      "segments": 240,
+      "ordered_exact_contact_segments": 240,
+      "contact_segments": 120,
+      "contact_entries_each": 326,
+      "first_difference": null
+    },
+    {
+      "case_id": "M5-v1-0382-64-L-43-falling-segment-control-v1-2",
+      "scope": "COHERENT_SEGMENT_CONTROLS_V1",
+      "segments": 240,
+      "ordered_exact_contact_segments": 240,
+      "contact_segments": 133,
+      "contact_entries_each": 378,
+      "first_difference": null
+    },
+    {
+      "case_id": "M5-v1-0010-1-single-43-parent_rotation-segment-control-v1-4",
+      "scope": "COHERENT_SEGMENT_CONTROLS_V1",
+      "segments": 480,
+      "ordered_exact_contact_segments": 480,
+      "contact_segments": 130,
+      "contact_entries_each": 262,
+      "first_difference": null
+    },
+    {
+      "case_id": "M5-v1-0085-4-L-43-parent_rotation-segment-control-v1-4",
+      "scope": "COHERENT_SEGMENT_CONTROLS_V1",
+      "segments": 480,
+      "ordered_exact_contact_segments": 480,
+      "contact_segments": 99,
+      "contact_entries_each": 215,
+      "first_difference": null
+    },
+    {
+      "case_id": "M5-v1-0157-8-irregular-43-falling-segment-control-v1-4",
+      "scope": "COHERENT_SEGMENT_CONTROLS_V1",
+      "segments": 480,
+      "ordered_exact_contact_segments": 480,
+      "contact_segments": 164,
+      "contact_entries_each": 1277,
+      "first_difference": null
+    },
+    {
+      "case_id": "M5-v1-0307-32-splinter-43-falling-segment-control-v1-4",
+      "scope": "COHERENT_SEGMENT_CONTROLS_V1",
+      "segments": 480,
+      "ordered_exact_contact_segments": 480,
+      "contact_segments": 182,
+      "contact_entries_each": 991,
+      "first_difference": null
+    },
+    {
+      "case_id": "M5-v1-0381-64-L-43-rest-segment-control-v1-4",
+      "scope": "COHERENT_SEGMENT_CONTROLS_V1",
+      "segments": 480,
+      "ordered_exact_contact_segments": 480,
+      "contact_segments": 232,
+      "contact_entries_each": 550,
+      "first_difference": null
+    },
+    {
+      "case_id": "M5-v1-0382-64-L-43-falling-segment-control-v1-4",
+      "scope": "COHERENT_SEGMENT_CONTROLS_V1",
+      "segments": 480,
+      "ordered_exact_contact_segments": 480,
+      "contact_segments": 263,
+      "contact_entries_each": 680,
+      "first_difference": null
+    },
+    {
+      "case_id": "M5-v1-0010-1-single-43-parent_rotation-segment-control-v1-8",
+      "scope": "COHERENT_SEGMENT_CONTROLS_V1",
+      "segments": 960,
+      "ordered_exact_contact_segments": 960,
+      "contact_segments": 257,
+      "contact_entries_each": 514,
+      "first_difference": null
+    },
+    {
+      "case_id": "M5-v1-0085-4-L-43-parent_rotation-segment-control-v1-8",
+      "scope": "COHERENT_SEGMENT_CONTROLS_V1",
+      "segments": 960,
+      "ordered_exact_contact_segments": 960,
+      "contact_segments": 275,
+      "contact_entries_each": 743,
+      "first_difference": null
+    },
+    {
+      "case_id": "M5-v1-0157-8-irregular-43-falling-segment-control-v1-8",
+      "scope": "COHERENT_SEGMENT_CONTROLS_V1",
+      "segments": 960,
+      "ordered_exact_contact_segments": 960,
+      "contact_segments": 321,
+      "contact_entries_each": 3864,
+      "first_difference": null
+    },
+    {
+      "case_id": "M5-v1-0307-32-splinter-43-falling-segment-control-v1-8",
+      "scope": "COHERENT_SEGMENT_CONTROLS_V1",
+      "segments": 960,
+      "ordered_exact_contact_segments": 960,
+      "contact_segments": 358,
+      "contact_entries_each": 1461,
+      "first_difference": null
+    },
+    {
+      "case_id": "M5-v1-0381-64-L-43-rest-segment-control-v1-8",
+      "scope": "COHERENT_SEGMENT_CONTROLS_V1",
+      "segments": 960,
+      "ordered_exact_contact_segments": 960,
+      "contact_segments": 469,
+      "contact_entries_each": 1118,
+      "first_difference": null
+    },
+    {
+      "case_id": "M5-v1-0382-64-L-43-falling-segment-control-v1-8",
+      "scope": "COHERENT_SEGMENT_CONTROLS_V1",
+      "segments": 960,
+      "ordered_exact_contact_segments": 960,
+      "contact_segments": 529,
+      "contact_entries_each": 1371,
+      "first_difference": null
+    },
+    {
+      "case_id": "M5-v1-0010-1-single-43-parent_rotation-segment-control-v1-16",
+      "scope": "COHERENT_SEGMENT_CONTROLS_V1",
+      "segments": 1920,
+      "ordered_exact_contact_segments": 1920,
+      "contact_segments": 514,
+      "contact_entries_each": 1020,
+      "first_difference": null
+    },
+    {
+      "case_id": "M5-v1-0085-4-L-43-parent_rotation-segment-control-v1-16",
+      "scope": "COHERENT_SEGMENT_CONTROLS_V1",
+      "segments": 1920,
+      "ordered_exact_contact_segments": 1920,
+      "contact_segments": 402,
+      "contact_entries_each": 879,
+      "first_difference": null
+    },
+    {
+      "case_id": "M5-v1-0157-8-irregular-43-falling-segment-control-v1-16",
+      "scope": "COHERENT_SEGMENT_CONTROLS_V1",
+      "segments": 1920,
+      "ordered_exact_contact_segments": 1920,
+      "contact_segments": 646,
+      "contact_entries_each": 7924,
+      "first_difference": null
+    },
+    {
+      "case_id": "M5-v1-0307-32-splinter-43-falling-segment-control-v1-16",
+      "scope": "COHERENT_SEGMENT_CONTROLS_V1",
+      "segments": 1920,
+      "ordered_exact_contact_segments": 1920,
+      "contact_segments": 720,
+      "contact_entries_each": 2969,
+      "first_difference": null
+    },
+    {
+      "case_id": "M5-v1-0381-64-L-43-rest-segment-control-v1-16",
+      "scope": "COHERENT_SEGMENT_CONTROLS_V1",
+      "segments": 1920,
+      "ordered_exact_contact_segments": 1920,
+      "contact_segments": 942,
+      "contact_entries_each": 2245,
+      "first_difference": null
+    },
+    {
+      "case_id": "M5-v1-0382-64-L-43-falling-segment-control-v1-16",
+      "scope": "COHERENT_SEGMENT_CONTROLS_V1",
+      "segments": 1920,
+      "ordered_exact_contact_segments": 1920,
+      "contact_segments": 1060,
+      "contact_entries_each": 3011,
+      "first_difference": null
+    }
+  ]
+}

@@ -28,6 +28,7 @@ retained=importlib.util.module_from_spec(_spec);_spec.loader.exec_module(retaine
 inventory=retained.inventory;clean_generated_products=retained.clean_generated_products;checked=retained.checked
 AUDIT='docs/audits/objectshard-m5-destruction-renaissance-002'
 RECOVERY_AUDIT='docs/audits/objectshard-m5-renaissance-recovery-003'
+DEFINITIVE_AUDIT='docs/audits/objectshard-definitive-completion-004'
 SCENE='res://object_shard_m5_destruction.tscn'
 
 
@@ -190,11 +191,16 @@ def review_windows_display(root,gui_name,evidence,manifest):
     clean_generated_products(root,manifest['files_sha256'])
     owner=default_owner(root,cwd,gui_name,SCENE,evidence,timeout=120,
         launcher='Open Destruction Laboratory.cmd',ready_marker='OBJECT_SHARD_M5_RENAISSANCE_READY',
-        label='extracted-default-owner',required_ready={'experimental':True,'scene_key':'masonry-cascade','startup_failures':[]})
+        label='extracted-default-owner',required_ready={'experimental':True,'scene_key':'masonry-cascade','startup_failures':[],
+            'recipe_schema':'cybersand.objectshard004.shared-acceleration-scene.v1','recipe_gravity':60})
     owner_text=(evidence/'extracted-default-owner.log').read_text(encoding='utf-8', errors='replace')
     owner_unavailable=(unsupported_renderer(owner_text) and owner.get('joined') and not owner.get('forced_cleanup')
         and not owner.get('error') and 'M5_PACKAGE_ENGINE_START' in owner_text and 'SCRIPT ERROR:' not in owner_text)
     campaign.require(owner.get('ok') or owner_unavailable,'Default extracted owner launcher failed its actual READY/WM_CLOSE route')
+    contract=owner.get('ready_report',{}).get('motion_contract',{})
+    campaign.require(owner_unavailable or (contract.get('accepted') is True and
+        contract.get('contract')=='shared_uniform60' and contract.get('native_acceleration')==60),
+        'Default extracted owner did not authenticate the shared60 production motion contract')
     clean_generated_products(root,manifest['files_sha256'])
     result={'graphical':{'qualified':qualified,'renderer_unavailable':unavailable,'process':graphic},
         'default_owner':{'qualified':owner.get('ok',False),'renderer_unavailable':owner_unavailable,'process':owner},
@@ -223,7 +229,7 @@ def launchers(output,source,console):
     # original four-scene smoke command and its assertion population exactly.
     interactive="--rendering-method gl_compatibility --resolution 1920x1080 '"+SCENE+"'\n"
     campaign.require(script.count(interactive)==1,'Retained interactive launcher entry changed')
-    script=script.replace(interactive,interactive.rstrip('\n')+' -- --m5-gallery\n',1)
+    script=script.replace(interactive,interactive.rstrip('\n')+' -- --m5-gallery --objectshard004-shared-acceleration\n',1)
     # The retained console bootstrap failed before Godot at the 299-character
     # extraction path in campaign 47420484032. Refuse the bounded unsupported
     # launch domain explicitly instead of reporting an opaque native error.
@@ -266,7 +272,8 @@ def main():
         comparison.get('ok') is True and comparison.get('errors')==[] and
         comparison.get('platform')=='windows' and comparison.get('source')==source and
         comparison.get('tree')==identity['tree'] and
-        comparison.get('baseline_source')=='caee385d5dc09e1f193d3db97b12d32a08be118b' and
+        comparison.get('baseline_contract')=='recovery003-r5-v1' and
+        comparison.get('baseline_source')=='26dc800174644d561a82a6406b2afe6d83bfba8b' and
         comparison.get('executed_processes')==comparison.get('expected_processes')==168,
         'Complete exact-source Windows comparative execution required; performance acceptance remains separate')
     scientific_paths={'original-motion':args.original_motion,'original-native':args.original_native}
@@ -326,7 +333,7 @@ def main():
         'owner_physical_acceptance':False,'original_comparisons':scientific,
         'catalogue_slots':132,'catalogue_schema':1,'cumulative_198_slot_schema5_integration':'NOT_RUN',
         'scope':'Exact executable custody; retained physical failures remain failures'})
-    guide=campaign.git('show',source+':'+RECOVERY_AUDIT+'/owner-guide.md')
+    guide=campaign.git('show',source+':'+DEFINITIVE_AUDIT+'/owner-guide.md')
     (output/'READ-ME.md').write_text(guide+'\n\nExact evaluator source: `'+source+'`; tree `'+identity['tree']+'`.\n',encoding='utf-8')
     launchers(output,source,console.name)
     baseline=inventory(output)
@@ -340,6 +347,8 @@ def main():
     manifest={'schema':retained_artifact.SCHEMA,'m5_schema':'cybersand.m5.renaissance-windows-evaluator.v1',
         'source_commit':source,'source_tree':identity['tree'],'scene':SCENE,'disposition':'Draft/HOLD',
         'default_gallery_scene':'masonry-cascade','gallery_scene_count':10,
+        'assessment_scene_schema':'cybersand.objectshard004.shared-acceleration-scene.v1',
+        'assessment_native_motion_contract':'shared_uniform60','assessment_gravity_cells_s2':60,
         'owner_physical_acceptance':False,'production_admission':False,
         'maximum_engine_launch_path_characters':240,
         'engine':engine,'native_runtime_sha256':native['runtime_sha256'],'rapier_runtime_sha256':rapier['sha256'],

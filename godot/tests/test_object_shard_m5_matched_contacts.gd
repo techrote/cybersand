@@ -69,7 +69,7 @@ func paired_fixture(specification: Dictionary) -> Dictionary:
 			"paired exact actual native hard terrain")
 	check(world.simulation_tick(),"paired initial actual native frontier")
 	if not check(owner.initialize_material_owner(host,world,Rect2i(region[0],region[1],region[2],region[3]),
-		float(specification.gravity_cells_s2)).get("accepted",false),"paired actual selected owner"):
+		float(specification.gravity_cells_s2),"diagnostic_fixed60").get("accepted",false),"paired actual selected owner"):
 		return result
 	for rect: Array in [specification.retained_rect,specification.bridge_rect]:
 		for y: int in range(int(rect[1]),int(rect[1])+int(rect[3])):

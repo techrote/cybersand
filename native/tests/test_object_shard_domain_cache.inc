@@ -63,6 +63,17 @@ void m5_dry_domain_cache_preserves_refusals() {
     CHECK(c.microfragment_domain()==Outcome::Unsupported);
     owner.set(-20,-20,Material::Empty);
     CHECK(c.microfragment_domain()==Outcome::Accepted);
+    // Dry structural material, wet payload, reactive conversion products and
+    // granular environments all remain ineligible, including outside the
+    // watched rectangle. Restoring the same dry domain permits admission.
+    for (const auto material:{Material::Wood,Material::SteelPlate,Material::Water,
+            Material::Sand,Material::Acid,Material::Lava,Material::Fire,Material::Smoke}) {
+        owner.set(-20,-20,material);
+        CHECK(c.microfragment_domain()==Outcome::Unsupported);
+        CHECK(owner.completed_tick_index()==tick);
+        owner.set(-20,-20,Material::Empty);
+        CHECK(c.microfragment_domain()==Outcome::Accepted);
+    }
 
     // The native cache cannot hide a changed body-local payload.
     for (int y=0;y<3;++y) for (int x=0;x<3;++x)

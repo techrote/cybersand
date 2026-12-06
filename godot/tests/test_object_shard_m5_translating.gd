@@ -46,6 +46,106 @@ func translating_fixture(velocity: Vector2, segments: int) -> Dictionary:
 	return value
 
 
+# Versioned terminal contract for the native normal-contact policy. A horizontal
+# floor reaction does not remove tangential momentum. Retain the historical
+# 300-interval observation, then derive the remaining side-contact horizon from
+# the actual q256 position/velocity and the fixture's unchanged native boundary.
+func translating_terminal_sample(value: Dictionary, status: Dictionary, previous: Array = []) -> Dictionary:
+	var sample: Dictionary = {"tick":value.world.get_tick_index(),
+		"physics_step":value.owner._manual_step_count,
+		"world_identity":status.world_identity,"transaction":status.transaction,
+		"motion_frontier":status.motion_frontier,"motion_active":status.motion_active,
+		"motion_held":status.motion_held,"motion":status.motion.duplicate(true),
+		"debris":status.debris.duplicate(true),"actual_cells":[],"newly_deposited":[],
+		"complete_material_counts":complete_material_counts(value.owner)}
+	var live_serials: Dictionary = {}
+	for claim: Dictionary in status.motion:
+		live_serials[str(claim.serial)] = true
+		var point := Vector2i(int(claim.position[0]),int(claim.position[1]))
+		var below := point+Vector2i.DOWN
+		sample.actual_cells.append({"serial":claim.serial,"position":claim.position,
+			"actual":value.world.object_shard_inspect_cell(point),
+			"mask":value.world.rigid_body_id_at(point.x,point.y),
+			"below":value.world.object_shard_inspect_cell(below),
+			"below_mask":value.world.rigid_body_id_at(below.x,below.y)})
+	for claim: Dictionary in previous:
+		if live_serials.has(str(claim.serial)):
+			continue
+		var point := Vector2i(int(claim.position[0]),int(claim.position[1]))
+		var actual: Dictionary = value.world.object_shard_inspect_cell(point)
+		var mask: int = value.world.rigid_body_id_at(point.x,point.y)
+		check(actual.get("ok",false) and actual.get("owner","") == "World"
+			and int(actual.get("material",-1)) == 43 and int(actual.get("state_a",-1)) == 0
+			and int(actual.get("state_b",-1)) == 0 and int(actual.get("temperature",-1)) == 200 and mask == 0,
+			"newly deposited claim remains actual unmasked native material at its prior occupied cell")
+		sample.newly_deposited.append({"serial":claim.serial,"previous":claim.duplicate(true),
+			"position":claim.position,"actual":actual,"mask":mask})
+	return sample
+
+
+func settle_translating_v2(value: Dictionary, expected: Array[int]) -> Dictionary:
+	const ORIGINAL_WINDOW: int = 300
+	const WORLD_WIDTH: int = 512 # Authored by the unchanged fixture() constructor.
+	const Q: int = 256
+	var timings: Array[int] = []
+	var start: int = value.world.get_tick_index()
+	var status: Dictionary = value.owner.m5_status()
+	for index: int in range(ORIGINAL_WINDOW):
+		if int(status.motion_active) == 0:
+			break
+		var advanced: Dictionary = lifecycle_step(value,expected)
+		if not advanced.ok:
+			return advanced
+		timings.append(int(advanced.interval_usec))
+		status = advanced.status
+	var original: Dictionary = translating_terminal_sample(value,status)
+	if not check(timings.size() == ORIGINAL_WINDOW and int(status.motion_active) > 0
+		and not status.motion_held,"frictionless floor retains actual tangential motion at the historical window"):
+		return {"ok":false,"status":status,"historical_window":original}
+	check(str(status.debris.contact_law) == "unit_cell_integer_unilateral_v2"
+		and str(status.debris.gravity_law) == "original_60_ballistic",
+		"terminal horizon uses the declared native flight and normal-contact laws")
+	var flight_bound: int = 0
+	var claims: Array[Dictionary] = []
+	for claim: Dictionary in status.motion:
+		var x_q: int = int(claim.subcell_position_q[0])
+		var speed_q: int = int(claim.velocity_q[0])
+		if not check(speed_q == Q and int(claim.velocity_q[1]) == 0
+			and int(claim.velocity_residual) == 0 and x_q >= 0 and x_q < WORLD_WIDTH*Q,
+			"each continuing claim preserves its launch tangential velocity on completed support"):
+			return {"ok":false,"status":status,"historical_window":original}
+		var distance_q: int = WORLD_WIDTH*Q-x_q
+		var intervals: int = (distance_q+speed_q-1)/speed_q
+		flight_bound = maxi(flight_bound,intervals)
+		claims.append({"serial":claim.serial,"x_q":x_q,"speed_q":speed_q,
+			"distance_q":distance_q,"intervals":intervals})
+	# The support graph points strictly downward. Once the side reaction removes
+	# horizontal motion, at most one surviving live layer retires per interval;
+	# the number of live claims is a conservative finite bound on its depth.
+	var support_depth_bound: int = int(status.motion_active)
+	var extension_bound: int = flight_bound+support_depth_bound
+	var continuation: Array[Dictionary] = [original]
+	for index: int in range(extension_bound):
+		if int(status.motion_active) == 0:
+			break
+		var advanced: Dictionary = lifecycle_step(value,expected)
+		if not advanced.ok:
+			return advanced
+		timings.append(int(advanced.interval_usec))
+		status = advanced.status
+		continuation.append(translating_terminal_sample(value,status,continuation.back().motion))
+	check(int(status.motion_active) == 0,"derived side-contact and support horizon retires every actual claim")
+	check(not status.motion_held and int(status.debris.revoked) == 0,
+		"actual stopping contact deposits material without HOLD or claim revocation")
+	return {"ok":int(status.motion_active) == 0,"status":status,
+		"completed_intervals":value.world.get_tick_index()-start,"interval_usec":timings,
+		"contract":"frictionless-boundary-horizon-v2","historical_window":{
+			"intervals":ORIGINAL_WINDOW,"retirement_pass":int(original.motion_active)==0,"sample":original},
+		"derived_bound":{"world_extent":[WORLD_WIDTH,256],"right_frontier_q":WORLD_WIDTH*Q,
+			"claims":claims,"flight_intervals":flight_bound,"support_depth_intervals":support_depth_bound,
+			"maximum_extension":extension_bound},"continuation":continuation}
+
+
 func translating_release() -> void:
 	var value: Dictionary = translating_fixture(Vector2(60.0,60.0),1)
 	if not value.valid:
@@ -125,7 +225,7 @@ func translating_release() -> void:
 			return
 		samples.append({"segments":segments,"tick":value.world.get_tick_index(),
 			"status":advanced.status,"owner_interval_usec":advanced.interval_usec})
-	var rest: Dictionary = settle(value,expected,300)
+	var rest: Dictionary = settle_translating_v2(value,expected)
 	if rest.ok:
 		check(int(rest.status.debris.admitted) == 9
 			and int(rest.status.debris.deposited)+int(rest.status.debris.revoked) == 9,
@@ -191,5 +291,6 @@ func run() -> void:
 		"failures":failures,"records":records,"completed_transfers":lifecycle_transfers,
 		"independent_native_motion_readbacks":native_motion_readbacks,
 		"scope":"actual finite translating source; exact integer placement; zero spin; ambient RedBrick",
+		"terminal_contract":"frictionless-boundary-horizon-v2",
 		"canonical_405_matched_cases":"NOT_RUN","disposition":"EXPERIMENTAL_DRAFT_HOLD"}))
 	quit(0 if failures.is_empty() else 1)

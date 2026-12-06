@@ -4362,8 +4362,11 @@ void m4_matched_native_batch_performance() {
 #include "test_object_shard_domain_cache.inc"
 #include "test_object_shard_native_edit_with_micro.inc"
 #include "test_object_shard_native_debris.inc"
+#include "test_object_shard_zero_margin.inc"
 
 int main() {
+    m5_zero_margin_full_compact_projection_parity();
+    m4_reabsorption_rejects_sub_epsilon_hidden_foreign_overlap();
     m5_completed_moving_parent_cuts_preserve_custody();
     m5_dry_domain_cache_preserves_refusals();
     for (int interruption=0;interruption<=4;++interruption)
@@ -4387,6 +4390,14 @@ int main() {
     m4_sparse_overlap_scratch_matches_dense_pockets_and_refused_plans();
     m5_protected_motion_claim_contact_is_recoverable_and_generation_safe();
     m5_live_claim_chain_contact_preserves_custody_and_reciprocal_response();
+    m5_live_claim_swept_frontier_ignores_raster_id_order();
+    m5_earliest_owner_precedes_an_ambiguous_later_pair();
+    m5_live_claim_swept_pass_through_has_conservative_frontier();
+    m5_relocation_never_crosses_a_foreign_full_body();
+    m5_extreme_solver_velocity_refuses_before_quantization();
+    m5_compact_swept_claim_response_retains_exact_frontier();
+    m5_multiple_coherent_contacts_commit_one_complete_claim_batch();
+    m5_oblique_obstruction_frontier_has_unilateral_cardinal_chain_response();
     m4_reabsorption_scratch_cannot_change_later_material_displacement();
     m4_attached_displacement_crosses_original_mixed_pool_with_exact_inventory();
     m4_displacement_radius_and_work_refuse_before_any_material_move();

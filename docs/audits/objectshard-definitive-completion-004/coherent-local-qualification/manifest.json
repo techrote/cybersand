@@ -1,0 +1,38 @@
+{
+  "schema": "cybersand.objectshard004.coherent-local-manifest.v1",
+  "scope": "EXPLORATORY_LOCAL_GCC14_NOT_FINAL_PINNED_ADMISSION",
+  "files": [
+    {
+      "file": "register.json",
+      "sha256": "0493d4030e864d91ba51fdb3e97cfa7e0622e46cdc81edf91e237db4413af8bf",
+      "bytes": 196791
+    },
+    {
+      "file": "qualification.json",
+      "sha256": "f92fb0ab4abe1324291e5f706902440144298f5eb895c239b989e437277b29ea",
+      "bytes": 8416
+    },
+    {
+      "file": "segment-contacts.json",
+      "sha256": "d29b3c72aac9d3d5d8d67121b8c7abad00ac05e1076fa38aa52015f40555eae3",
+      "bytes": 10832
+    },
+    {
+      "file": "runtime.json",
+      "sha256": "9d0548f5411f3c177f0c5b9d87d46d5f62d104229c19ef77d04b20a6c554ba5d",
+      "bytes": 572
+    },
+    {
+      "file": "runtime-build-inputs.json",
+      "sha256": "9a986dd2aee229d13dd4e26c1de4e57bb972b40e7b882a4655727a27e826daf4",
+      "bytes": 18647
+    },
+    {
+      "file": "independent-mass-readback.json.gz",
+      "sha256": "d6455d8a0c78439c7c081b2e5aabe988fa4f1e1151c0c6b960f87507f7b83040",
+      "bytes": 26718,
+      "raw_sha256": "a9325074b7756c716b625491593bdb7c5c60e66b940e31fd07a78fcf12f46ecf",
+      "raw_bytes": 593979
+    }
+  ]
+}

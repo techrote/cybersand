@@ -9,7 +9,8 @@ if(operation=="cut_geometry") {
         return refuse("m5_cut_geometry_boundary");
     auto* source_node=Object::cast_to<RigidBody2D>(source_body);
     const auto& expected=pending.acknowledgement;
-    if(!source_node||!source_node->is_inside_tree()||source_node->get_world_2d().is_null()||
+    const bool retiring=expected.kind==os::AckKind::BodyRetired;
+    if(!source_node||(!retiring&&(!source_node->is_inside_tree()||source_node->get_world_2d().is_null()))||
        source_node->get_instance_id()!=pending.source_object||
        source_node->get_rid().get_id()!=pending.source_resource||
        pending.owner_generation!=mechanical_.generation||
@@ -20,7 +21,7 @@ if(operation=="cut_geometry") {
         return refuse("m5_cut_geometry_source_identity");
     const Dictionary supplied=identity["receipt"];
     if(supplied.get("kind",Variant()).get_type()!=Variant::STRING||
-       String(supplied["kind"])!="GeometryInstalled")
+       String(supplied["kind"])!=(retiring?"BodyRetired":"GeometryInstalled"))
         return refuse("m5_cut_geometry_kind");
     auto exact_counter=[&](const char* key,std::uint64_t value) {
         std::uint64_t parsed{};
@@ -48,12 +49,26 @@ if(operation=="cut_geometry") {
        shard->material_revision()!=pending.material_revision||shard->topology_revision()!=pending.topology_revision||
        shard->geometry().revision!=expected.geometry_revision||
        shard->geometry().mask_digest!=expected.mask_digest||shard->geometry().shape_digest!=expected.shape_digest||
-       shard->geometry().shapes.empty())
+       (retiring ? (!shard->geometry().shapes.empty()||shard->counts().structural||
+                    shard->phase()!=os::Phase::Draining) : shard->geometry().shapes.empty()))
         return refuse("m5_cut_geometry_pending_source_changed");
-    const RID admitted_space=source_node->get_world_2d()->get_space();
-    if(admitted_space!=state.space)return refuse("m5_cut_geometry_space_changed");
-    const auto actual_source=body(source_node,*shard,source->pose,false,admitted_space);
-    if(!bool(actual_source.get("verified",false)))return refuse("m5_cut_geometry_actual_readback");
+    const RID admitted_space=state.space;
+    Dictionary actual_source;
+    if(retiring) {
+        auto* server=PhysicsServer2D::get_singleton();const RID rid=source_node->get_rid();
+        if(!server||source_node->is_inside_tree()||source_node->get_parent()||!source_node->is_freeze_enabled()||
+           server->body_get_space(rid).is_valid()||server->body_get_shape_count(rid)!=0||
+           server->body_get_mode(rid)!=PhysicsServer2D::BODY_MODE_STATIC||
+           server->body_get_collision_layer(rid)||server->body_get_collision_mask(rid))
+            return refuse("m5_cut_retirement_actual_resource_still_active");
+        actual_source["verified"]=true;actual_source["retired"]=true;
+        actual_source["resource_id"]=number(rid.get_id());actual_source["shapes"]=0;
+        actual_source["space_id"]=number(0);actual_source["source_object"]=number(pending.source_object);
+    } else {
+        if(source_node->get_world_2d()->get_space()!=admitted_space)return refuse("m5_cut_geometry_space_changed");
+        actual_source=body(source_node,*shard,source->pose,false,admitted_space);
+        if(!bool(actual_source.get("verified",false)))return refuse("m5_cut_geometry_actual_readback");
+    }
     Array observed_resources;
     const auto slots=c.registry().microfragments();
     for(std::size_t slot=0;slot<slots.size();++slot) {
@@ -70,15 +85,35 @@ if(operation=="cut_geometry") {
         const auto& actual=installed.observation;const auto& prior=micro.observation;
         if(!near(actual.x,prior.x)||!near(actual.y,prior.y)||!near(std::remainder(actual.rotation-prior.rotation,6.283185307179586),0.)||
            !near(actual.vx,prior.vx)||!near(actual.vy,prior.vy)||
-           !near(actual.angular_velocity,prior.angular_velocity)||actual.sleeping!=prior.sleeping)
+           !near(actual.angular_velocity,prior.angular_velocity)||
+           (actual.sleeping!=prior.sleeping && !(prior.sleeping&&!actual.sleeping&&
+             std::find(pending.compact_wakes.begin(),pending.compact_wakes.begin()+pending.compact_wake_count,prior)
+                !=pending.compact_wakes.begin()+pending.compact_wake_count)))
             return refuse("m5_cut_geometry_compact_frontier_changed");
         observed_resources.push_back(physical);
     }
+    SupportWakePlan wake_plan;
+    if(const auto* failure=prepare_support_wake(c,state,pending,wake_plan))return refuse(failure);
     if(state.debris&&!state.debris->before_managed_edit())
         return refuse("m5_cut_geometry_motion_witness_boundary");
     const auto before=c.world_material_revision();
     const auto applied=c.acknowledge(expected);
     if(c.world_material_revision()!=before)++revision_;
+    if(applied.outcome==os::Outcome::Accepted) {
+        if(const auto* failure=apply_support_wake(c,pending,wake_plan))return refuse(failure);
+        // The compact evidence was authenticated before source ACK. Wake is
+        // the only subsequently permitted state change; publish its actual
+        // completed value rather than the earlier sleeping observation.
+        for(std::int64_t at=0;at<observed_resources.size();++at) {
+            Dictionary physical=observed_resources[at];
+            const String resource=physical["resource_id"];
+            for(std::size_t i=0;i<wake_plan.count;++i)
+                if(resource==number(wake_plan.rids[i].get_id()))
+                    physical["sleeping"]=PhysicsServer2D::get_singleton()->body_get_state(
+                        wake_plan.rids[i],PhysicsServer2D::BODY_STATE_SLEEPING);
+            observed_resources[at]=physical;
+        }
+    }
     const bool reconciled=!state.debris||state.debris->reconcile_owner_mutations();
     if(applied.outcome==os::Outcome::Accepted&&reconciled)pending.pending=false;
     if(!reconciled)state.phase=Phase::Quarantined;
@@ -94,6 +129,9 @@ if(operation=="cut_geometry") {
     receipt["payload_digest"]=number(expected.payload_digest);
     receipt["source_id"]=number(expected.shard.id);
     receipt["source_generation"]=number(expected.shard.generation);
+    receipt["support_wake_full_count"]=pending.full_wake_count;
+    receipt["support_wake_compact_count"]=pending.compact_wake_count;
+    receipt["support_wake_conservative"]=pending.conservative_wake_cohort;
     if(!reconciled)receipt["reason"]="m5_cut_geometry_acknowledged_motion_quarantined";
     receipt["scope"]="actual same-resource continuing-cut geometry acknowledgement";
     return receipt;
@@ -121,7 +159,6 @@ if(operation=="cut") {
     for(std::size_t i=0;i<proof.copied_count;++i)
         if(proof.bodies[i].shard==handle){source=&proof.bodies[i];break;}
     if(!source)return refuse("m5_cut_completed_source_missing");
-    if(shard->counts().structural<=1)return refuse("m5_cut_retained_geometry_required");
     const RID admitted_space=source_node->get_world_2d()->get_space();
     const auto actual_source=body(source_node,*shard,source->pose,false,admitted_space);
     if(admitted_space!=state.space||!bool(actual_source.get("verified",false)))
@@ -166,12 +203,10 @@ if(operation=="cut") {
            !near(actual.vx,prior.vx)||!near(actual.vy,prior.vy)||
            !near(actual.angular_velocity,prior.angular_velocity)||actual.sleeping!=prior.sleeping)
             return refuse("m5_cut_compact_completed_frontier_changed");
-        const Array contacts=physical.get("contact_resource_ids",Array());
-        for(int64_t i=0;i<contacts.size();++i)
-            if(contacts[i]==Variant(number(source_node->get_rid().get_id())))
-                return refuse("m5_cut_parent_compact_contact");
         observations[count++]=prior;observed_resources.push_back(physical);
     }
+    ObjectShardM5State::ContinuingGeometry wake_witness;
+    if(const auto* failure=capture_support_wake(c,state,identity,handle,wake_witness))return refuse(failure);
     // Republish the verified completed cohort after native tick expiration.
     if(!compose_shard_with_workbench_occupancy())return refuse("m5_cut_completed_composition_refresh");
     if(state.debris&&!state.debris->before_managed_edit())return refuse("m5_cut_motion_witness_boundary");
@@ -187,6 +222,7 @@ if(operation=="cut") {
         // Persist the native witness before allocating diagnostic dictionaries.
         // A subsequent failure retains the ordinary geometry-pending barrier.
         auto& pending=state.continuing_geometry;
+        pending=std::move(wake_witness);
         pending.pending=true;
         pending.source_object=source_node->get_instance_id();
         pending.source_resource=source_node->get_rid().get_id();
@@ -200,7 +236,8 @@ if(operation=="cut") {
         for(std::size_t i=0;i<current.copied_count;++i)
             if(current.bodies[i].shard==handle){changed_body=&current.bodies[i];break;}
         if(!changed||!changed_body||!changed_body->has_body||!changed_body->geometry_pending||
-           changed->geometry().shapes.empty()) {
+           (changed->geometry().shapes.empty() &&
+            (changed->counts().structural||changed->phase()!=os::Phase::Draining))) {
             state.phase=Phase::Quarantined;
             return refuse("m5_cut_committed_geometry_witness_unavailable");
         }
@@ -210,7 +247,7 @@ if(operation=="cut") {
         const auto& geometry=changed->geometry();
         pending.acknowledgement={handle,changed_body->transaction,changed_body->body_generation,
             changed->payload_digest(),geometry.revision,geometry.mask_digest,geometry.shape_digest,
-            os::AckKind::GeometryInstalled,{}};
+            changed->geometry().shapes.empty()?os::AckKind::BodyRetired:os::AckKind::GeometryInstalled,{}};
     }
     auto receipt=shard_lab_->result(applied.result);
     receipt["accepted"]=applied.result.outcome==os::Outcome::Accepted;
@@ -224,7 +261,7 @@ if(operation=="cut") {
     if(!motion_reconciled){receipt["accepted"]=false;receipt["ok"]=false;
         receipt["reason"]="m5_cut_committed_motion_reconciliation_required";}
     receipt["world_revision"]=number(revision_);
-    receipt["scope"]=count ? "separated ambient RedBrick cut at actual completed moving pose with complete compact physical cohort" :
+    receipt["scope"]=count ? "monotone ambient RedBrick erase at unchanged completed pose with complete compact physical cohort" :
         "ordinary admitted structural cut with actual native-motion witness reconciliation";
     return receipt;
 }

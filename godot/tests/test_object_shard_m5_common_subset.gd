@@ -24,7 +24,7 @@ func common_fixture(specification: Dictionary) -> Dictionary:
 			Vector2i(rectangle[2],rectangle[3]),int(terrain.material)),"exact common terrain authored")
 	check(world.simulation_tick(),"actual initial native frontier")
 	var admitted: Dictionary = owner.initialize_material_owner(host,world,
-		Rect2i(region[0],region[1],region[2],region[3]),float(specification.gravity_cells_s2[1]))
+		Rect2i(region[0],region[1],region[2],region[3]),float(specification.gravity_cells_s2[1]),"diagnostic_fixed60")
 	if not check(admitted.get("accepted",false),"common actual selected owner"):
 		result["failure"] = admitted
 		return result

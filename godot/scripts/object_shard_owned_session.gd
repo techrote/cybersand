@@ -33,10 +33,11 @@ var _m5_retirement_transaction: int = 0
 var _m5_native_edit_pending: bool = false
 var _m5_stage_timings: Array[Dictionary] = []
 var _m5_record_timings: bool = false
+var _m5_motion_contract: String = "shared_uniform60"
 
 
 func initialize_material_owner(host: Node2D, world: Object, bounds: Rect2i,
-		gravity: float = MATERIAL_GRAVITY) -> Dictionary:
+		gravity: float = MATERIAL_GRAVITY, native_motion_contract: String = "shared_uniform60") -> Dictionary:
 	if _material_lifetime_started or not _material_fault.is_empty():
 		return {"accepted":false,"reason":"material_owner_single_lifetime"}
 	if not _on_owner_thread() or not is_instance_valid(host) or not host.is_inside_tree():
@@ -47,6 +48,8 @@ func initialize_material_owner(host: Node2D, world: Object, bounds: Rect2i,
 		return {"accepted":false,"reason":"actual_native_world_required"}
 	if not is_finite(gravity) or gravity < 0.0 or gravity > 1000.0:
 		return {"accepted":false,"reason":"material_gravity"}
+	if native_motion_contract not in ["shared_uniform60","diagnostic_fixed60"]:
+		return {"accepted":false,"reason":"native_motion_contract"}
 	var status: Dictionary = world.object_shard_status()
 	if not status.get("attached",false):
 		var attached: Dictionary = world.object_shard_attach(bounds)
@@ -63,6 +66,7 @@ func initialize_material_owner(host: Node2D, world: Object, bounds: Rect2i,
 	_material_host = host
 	_material_world_custody = host.get_world_2d()
 	_material_gravity = gravity
+	_m5_motion_contract = native_motion_contract
 	_material_session = int(status.session)
 	_material_incarnation = int(status.world_incarnation)
 	var bound: Dictionary = bind_native_world(world)
@@ -192,6 +196,10 @@ func synchronize_population(discover: bool = true, maximum_operations: int = 256
 
 
 func begin_interval(segment_count: int, interval_delta: float = 1.0 / 60.0) -> Dictionary:
+	if _m5_enabled and _m5_motion_contract == "shared_uniform60" and int(m5_status().get("motion_active",0)) > 0:
+		var contract: Dictionary = m5_motion_contract()
+		if not contract.get("accepted",false):
+			return _m5_refusal_with_custody({"accepted":false,"reason":contract.reason,"motion_contract":contract})
 	if _m5_enabled and _interval_phase == "idle" and _native_is_current():
 		var bodies: Array = []
 		for id: Variant in _material_bodies:
@@ -243,13 +251,109 @@ func run_material_interval(segment_count: int = 4, commands: Array[Dictionary] =
 	return completed
 
 
+func _contact_compact_response_preflight(receipt: Dictionary) -> Dictionary:
+	# Read actual compact resources at this consumed segment without advancing
+	# collect_completed() or any helper/native interval clock.
+	var native_result: Dictionary = receipt.get("native_result", {})
+	var cohort: Array = native_result.get("microfragment_observation_cohort", [])
+	var physical_cohort: Array = native_result.get("microfragment_physical_cohort", [])
+	if cohort.size() > 4 or physical_cohort.size() != cohort.size():
+		return {"accepted": false, "reason": "contact_response_compact_cohort"}
+	var helper_count: int = 0
+	if _m5_micro_destination != null:
+		for helper_slot: Dictionary in _m5_micro_destination._slots.values():
+			if not helper_slot.get("installed", false):
+				return {"accepted": false, "reason": "contact_response_compact_pending_resource"}
+			helper_count += 1
+	if helper_count != cohort.size():
+		return {"accepted": false, "reason": "contact_response_compact_incomplete_cohort"}
+	var physical_slots: Dictionary = {}
+	var physical_by_resource: Dictionary = {}
+	for physical: Dictionary in physical_cohort:
+		var resource: String = str(physical.get("resource_id", ""))
+		if resource.is_empty() or physical_by_resource.has(resource):
+			return {"accepted": false, "reason": "contact_response_compact_physical_identity"}
+		var physical_slot: int = int(physical.get("slot", -1))
+		if (physical_slot < 0 or physical_slot >= 4 or physical_slots.has(physical_slot)
+				or not physical.get("verified", false)):
+			return {"accepted": false, "reason": "contact_response_compact_physical_slot"}
+		physical_slots[physical_slot] = true
+		physical_by_resource[resource] = physical
+	var rows: Array = cohort.duplicate(true)
+	var by_transaction: Dictionary = {}
+	for index: int in range(rows.size()):
+		var source: Dictionary = rows[index]
+		var transaction: int = int(source.get("transaction", "0"))
+		if (transaction <= 0 or str(transaction) != str(source.get("transaction", ""))
+				or by_transaction.has(transaction) or _m5_micro_destination == null
+				or not _m5_micro_destination._slots.has(transaction)):
+			return {"accepted": false, "reason": "contact_response_compact_transaction"}
+		var helper_slot: Dictionary = _m5_micro_destination._slots[transaction]
+		if not helper_slot.get("installed", false):
+			return {"accepted": false, "reason": "contact_response_compact_not_installed"}
+		var actual: Dictionary = _m5_micro_destination._read_slot(helper_slot)
+		if actual.is_empty():
+			return {"accepted": false, "reason": "contact_response_compact_resource"}
+		for key: String in ["resource_id", "space_id", "owner_generation", "destination_generation", "transaction", "reservation_generation", "component_digest", "geometry_revision"]:
+			if str(source.get(key, "")) != str(actual.get(key, "")):
+				return {"accepted": false, "reason": "contact_response_compact_identity"}
+		if (str(source.get("completed_tick", "")) != str(_native_world.get_tick_index())
+				or str(source.get("physics_step", "")) != str(_manual_step_count)
+				or not physical_by_resource.has(str(source.resource_id))):
+			return {"accepted": false, "reason": "contact_response_compact_frontier"}
+		var physical: Dictionary = physical_by_resource[str(source.resource_id)]
+		var source_pose: Array = source.get("pose", [])
+		var transform: Transform2D = actual.transform
+		var velocity: Vector2 = actual.velocity
+		# Compare native continuous and actual principal angles separately.
+		if (source_pose.size() != 6 or transform.origin != Vector2(source_pose[0], source_pose[1])
+				or transform.get_rotation() != physical.get("wrapped_rotation")
+				or source_pose[2] != physical.get("continuous_rotation")
+				or velocity != Vector2(source_pose[3], source_pose[4])
+				or actual.angular_velocity != source_pose[5] or actual.sleeping != source.get("sleeping")):
+			return {"accepted": false, "reason": "contact_response_compact_actual_frontier"}
+		by_transaction[transaction] = {"index": index, "source": source.duplicate(true),
+			"helper_slot": helper_slot, "slot": int(physical.get("slot", -1)),
+			"rid": helper_slot.rid, "transform": transform}
+	var plans: Array[Dictionary] = []
+	var seen: Dictionary = {}
+	for response: Dictionary in receipt.get("contact_responses", []):
+		if response.get("representation", "full") != "compact":
+			continue
+		var before: Dictionary = response.get("compact_before", {})
+		var after: Dictionary = response.get("compact_after", {})
+		var transaction: int = int(before.get("transaction", "0"))
+		if seen.has(transaction) or not by_transaction.has(transaction):
+			return {"accepted": false, "reason": "contact_response_compact_owner"}
+		seen[transaction] = true
+		var compact: Dictionary = by_transaction[transaction]
+		if before != compact.source or int(response.get("slot", -1)) != int(compact.slot):
+			return {"accepted": false, "reason": "contact_response_compact_before"}
+		for key: String in ["resource_id", "space_id", "owner_generation", "destination_generation", "transaction", "reservation_generation", "component_digest", "geometry_revision", "completed_tick", "physics_step", "pose_serial"]:
+			if after.get(key) != before.get(key):
+				return {"accepted": false, "reason": "contact_response_compact_after_identity"}
+		var target_pose: Array = after.get("pose", [])
+		if (target_pose.size() != 6 or target_pose.slice(0, 3) != (before.pose as Array).slice(0, 3)
+				or after.get("sleeping", true)):
+			return {"accepted": false, "reason": "contact_response_compact_after_pose"}
+		var target := Vector2(float(target_pose[3]), float(target_pose[4]))
+		var target_angular: float = float(target_pose[5])
+		if (not target.is_finite() or not is_finite(target_angular)
+				or target.x != float(target_pose[3]) or target.y != float(target_pose[4])):
+			return {"accepted": false, "reason": "contact_response_compact_velocity"}
+		plans.append({"representation": "compact", "rid": compact.rid,
+			"transform": compact.transform, "linear": target, "angular": target_angular,
+			"compact_row": rows[int(compact.index)], "helper_slot": compact.helper_slot})
+	return {"accepted": true, "rows": rows, "plans": plans}
+
+
 func _recover_native_motion_constraint(receipt: Dictionary, payload: Dictionary, observation: Dictionary) -> Dictionary:
 	if receipt.get("reason", "") != "native_motion_response_required":
 		return {}
 	var responses: Array = receipt.get("contact_responses", [])
 	var poses: Array = payload.get("poses", []).duplicate(true)
 	var states: PackedFloat64Array = observation.get("states", PackedFloat64Array()).duplicate()
-	if (responses.is_empty() or responses.size() > 16 or poses.is_empty()
+	if (responses.is_empty() or responses.size() > MAX_MATERIAL_BODIES + 4
 			or states.size() != observation.get("body_ids", PackedInt64Array()).size() * 10):
 		return {"accepted": false, "reason": "contact_response_roster"}
 	var by_id: Dictionary = {}
@@ -258,11 +362,19 @@ func _recover_native_motion_constraint(receipt: Dictionary, payload: Dictionary,
 		if id <= 0 or by_id.has(id):
 			return {"accepted": false, "reason": "contact_response_pose_identity"}
 		by_id[id] = pose
-	var plans: Array[Dictionary] = []
+	var compacts: Dictionary = _contact_compact_response_preflight(receipt)
+	if not compacts.get("accepted", false):
+		return compacts
+	var plans: Array[Dictionary] = compacts.plans
 	var seen: Dictionary = {}
 	# Validate every actual resource before changing the first velocity. A
 	# refused contact retains the already consumed segment and all custody.
 	for response: Dictionary in responses:
+		var representation: String = str(response.get("representation", "full"))
+		if representation == "compact":
+			continue
+		if representation != "full":
+			return {"accepted": false, "reason": "contact_response_representation"}
 		var id: int = int(response.get("id", 0))
 		if (id <= 0 or seen.has(id) or not by_id.has(id)
 				or not _material_bodies.has(id) or not _logical_slots.has(id)):
@@ -290,7 +402,7 @@ func _recover_native_motion_constraint(receipt: Dictionary, payload: Dictionary,
 				or linear != Vector2(float(pose.vx), float(pose.vy)) or angular != float(pose.angular_velocity)
 				or not target.is_finite() or not is_finite(target_angular) or response.get("sleeping", true)):
 			return {"accepted": false, "reason": "contact_response_actual_frontier"}
-		plans.append({"id": id, "slot": slot, "rid": rid, "transform": transform,
+		plans.append({"representation": "full", "id": id, "slot": slot, "rid": rid, "transform": transform,
 			"linear": target, "angular": target_angular})
 	# Native carriers have already moved under one bounded transaction. Install
 	# their authenticated terrain census before admitting another solver step.
@@ -313,6 +425,17 @@ func _recover_native_motion_constraint(receipt: Dictionary, payload: Dictionary,
 		var sleeping: bool = bool(PhysicsServer2D.body_get_state(plan.rid, PhysicsServer2D.BODY_STATE_SLEEPING))
 		if actual != plan.transform or linear != plan.linear or angular != plan.angular or sleeping:
 			return {"accepted": false, "reason": "contact_response_selected_backend_readback"}
+		if plan.representation == "compact":
+			var row: Dictionary = plan.compact_row
+			var values: Array = row.pose
+			values[3] = linear.x
+			values[4] = linear.y
+			values[5] = angular
+			row["sleeping"] = false
+			plan.helper_slot.velocity = linear
+			plan.helper_slot.angular_velocity = angular
+			plan.helper_slot.sleeping = false
+			continue
 		var pose: Dictionary = by_id[plan.id]
 		pose["vx"] = linear.x
 		pose["vy"] = linear.y
@@ -331,7 +454,7 @@ func _recover_native_motion_constraint(receipt: Dictionary, payload: Dictionary,
 	corrected["states"] = states
 	_publication["states"] = states.duplicate()
 	var constrained: Dictionary = _native_world.call("mechanical_segment_constrain",
-		receipt.get("identity", {}), poses)
+		receipt.get("identity", {}), poses, compacts.rows)
 	constrained["contact_responses"] = responses.duplicate(true)
 	constrained["claim_relocations"] = receipt.get("claim_relocations", []).duplicate(true)
 	constrained["terrain_receipts"] = terrain.get("receipts", []).duplicate(true)
@@ -404,15 +527,16 @@ func _ack_material(shard: Dictionary, kind: String, extra: Dictionary = {}) -> b
 		if witnessed_cut and int(status.get("continuing_geometry_source_id",0)) != int(shard.id):
 			return false
 	var acknowledged: Dictionary
-	if witnessed_cut and kind == "GeometryInstalled":
+	if witnessed_cut:
 		if not _material_bodies.has(int(shard.id)):
 			return false
 		acknowledged = _m5_operation("cut_geometry",_material_bodies[int(shard.id)].node,{"receipt":receipt})
-	elif witnessed_cut:
-		return false
 	else:
 		acknowledged = _native_world.object_shard_acknowledge(receipt)
 	if acknowledged.get("ok",false):
+		if witnessed_cut and kind == "BodyRetired":
+			if not _retire_material_body(int(shard.id)).get("accepted",false):
+				return false
 		_material_events.append({"operation":kind,"id":int(shard.id),"geometry_revision":int(shard.geometry_revision),
 			"physics_step":_manual_step_count,"native_tick":_native_world.get_tick_index()})
 		if _material_events.size() > 256:
@@ -609,6 +733,27 @@ func _install_material_geometry(shard: Dictionary) -> Dictionary:
 		or _material_shape_count(id) + rectangles.size() / 4 > MemberRoster.MAX_SHAPES):
 		return _material_hold("material_geometry_capacity_after_native_mutation")
 	if rectangles.is_empty():
+		if _m5_enabled:
+			var status: Dictionary = m5_status()
+			if status.get("continuing_geometry_pending",false):
+				if int(status.get("continuing_geometry_source_id",0)) != id:
+					return _material_hold("material_retirement_source_identity")
+				# Keep the exact object/RID alive for native readback, but remove
+				# every physical effect before its BodyRetired acknowledgement.
+				var retiring: RigidBody2D = record.node
+				retiring.freeze = true
+				retiring.collision_layer = 0
+				retiring.collision_mask = 0
+				record.active = false
+				var removed: Dictionary = _reconcile_material_members()
+				if not removed.get("accepted",false):
+					return removed
+				for previous: Node in retiring.get_children():
+					if previous is CollisionShape2D:
+						previous.free()
+				if retiring.get_parent() != null:
+					retiring.get_parent().remove_child(retiring)
+				return {"accepted":true,"retired":true,"reason":"material_cut_resource_detached"}
 		return _retire_material_body(id)
 	var node: RigidBody2D = record.node
 	var rid: RID = node.get_rid()
@@ -793,7 +938,7 @@ func _m5_operation(operation: String, node: Object, extra: Dictionary = {}, full
 	if operation in ["terrain","micro_retire_terrain","native_edit_terrain"]:
 		for id: Variant in _material_terrain:
 			terrain.append({"id":int(id),"node":_material_terrain[id].node})
-	if operation in ["native_edit_inspect","native_edit_commit","native_edit_terrain"]:
+	if operation in ["native_edit_inspect","native_edit_commit","native_edit_terrain","cut"]:
 		var full_bodies: Array = []
 		for id: Variant in _material_bodies:
 			full_bodies.append({"id":int(id),"node":_material_bodies[id].node})
@@ -842,9 +987,114 @@ func request_m5_microfragment(id: int, stop_after: String = "") -> Dictionary:
 	return request_m5_transfer(id,false,stop_after,true)
 
 
+func m5_motion_contract() -> Dictionary:
+	var result: Dictionary = {"contract":_m5_motion_contract,"accepted":false,
+		"coherent_acceleration":_material_gravity,"native_acceleration":60.0,
+		"native_motion_law":"original_60_ballistic","physical":[],"owns_material":false}
+	if not _material_boundary():
+		result["reason"] = "motion_contract_owner_boundary"
+		return result
+	if _m5_motion_contract == "diagnostic_fixed60":
+		result["accepted"] = true
+		result["scope"] = "explicit historical distinct-acceleration control; no shared-gravity admission"
+		return result
+	if _material_gravity != 60.0:
+		result["reason"] = "native_acceleration_mismatch"
+		return result
+	var default_gravity: float = float(ProjectSettings.get_setting("physics/2d/default_gravity",980.0))
+	var direction: Vector2 = ProjectSettings.get_setting("physics/2d/default_gravity_vector",Vector2.DOWN)
+	if not is_finite(default_gravity) or default_gravity <= 0.0 or direction != Vector2.DOWN:
+		result["reason"] = "native_uniform_gravity_required"
+		return result
+	# A space RID exposes its actual default area through the selected backend.
+	# ProjectSettings alone does not authenticate a subsequently edited World2D.
+	var area_gravity: Variant = PhysicsServer2D.area_get_param(_space,PhysicsServer2D.AREA_PARAM_GRAVITY)
+	var area_direction: Variant = PhysicsServer2D.area_get_param(_space,PhysicsServer2D.AREA_PARAM_GRAVITY_VECTOR)
+	var rounded_default: float = float(PackedFloat32Array([default_gravity])[0])
+	if (typeof(area_gravity) not in [TYPE_FLOAT,TYPE_INT] or typeof(area_direction) != TYPE_VECTOR2
+		or not is_finite(float(area_gravity)) or float(area_gravity) <= 0.0
+		or float(area_gravity) != rounded_default or area_direction != Vector2.DOWN):
+		result["reason"] = "native_space_gravity_mismatch"
+		return result
+	result["default_acceleration"] = default_gravity
+	result["space_acceleration"] = float(area_gravity)
+	result["space_direction"] = [area_direction.x,area_direction.y]
+	# This owner admits a private uniform World2D. Area fields and custom force
+	# integration require a separate physical contract.
+	for candidate: Node in _material_host.get_viewport().find_children("*","Area2D",true,false):
+		var area := candidate as Area2D
+		if area.get_world_2d().space == _space:
+			result["reason"] = "native_area_gravity_unqualified"
+			return result
+	var expected_scale: float = 60.0 / maxf(1.0,default_gravity)
+	var rounded_scale: float = float(PackedFloat32Array([expected_scale])[0])
+	var rounded_acceleration: float = float(PackedFloat32Array([float(area_gravity)*rounded_scale])[0])
+	if rounded_acceleration != 60.0:
+		result["reason"] = "native_effective_gravity_mismatch"
+		return result
+	for representation: int in range(2):
+		if representation == 1 and _m5_micro_destination == null:
+			continue
+		var owned: Dictionary = _material_bodies if representation == 0 else _m5_micro_destination._slots
+		for record: Dictionary in owned.values():
+			if representation == 1 and not record.get("installed",false):
+				continue
+			var rid: RID
+			if representation == 0:
+				var node: RigidBody2D = record.node
+				if not is_instance_valid(node) or node.custom_integrator:
+					result["reason"] = "native_gravity_resource_unqualified"
+					return result
+				rid = node.get_rid()
+			else:
+				rid = record.rid
+			if (not rid.is_valid() or PhysicsServer2D.body_get_space(rid) != _space
+				or PhysicsServer2D.body_get_mode(rid) != PhysicsServer2D.BODY_MODE_RIGID
+				or PhysicsServer2D.body_is_omitting_force_integration(rid)):
+				result["reason"] = "native_gravity_resource_unqualified"
+				return result
+			var scale: float = float(PhysicsServer2D.body_get_param(rid,PhysicsServer2D.BODY_PARAM_GRAVITY_SCALE))
+			var direct: PhysicsDirectBodyState2D = PhysicsServer2D.body_get_direct_state(rid)
+			if direct == null:
+				result["reason"] = "native_gravity_resource_unqualified"
+				return result
+			if scale != expected_scale and scale != rounded_scale:
+				result["reason"] = "native_installed_gravity_mismatch"
+				return result
+			var installed_acceleration: float = float(PackedFloat32Array([float(area_gravity)*scale])[0])
+			if installed_acceleration != 60.0:
+				result["reason"] = "native_effective_gravity_mismatch"
+				return result
+			var observed: Vector2 = direct.get_total_gravity()
+			# Initialization is per installed geometry/resource, never a permanent
+			# exception for zero effective gravity. These fields record observations
+			# only; they do not step physics or modify any material/physical state.
+			var epoch: String = str(rid.get_id())+":"+str(record.get("revision",record.get("geometry_revision",0)))
+			var first_step: int = _manual_step_count
+			if str(record.get("_m5_gravity_epoch","")) == epoch:
+				first_step = int(record.get("_m5_gravity_first_step",_manual_step_count))
+			var integrated: bool = _manual_step_count > first_step
+			result.physical.append({"resource_id":str(rid.get_id()),"representation":"full" if representation == 0 else "compact",
+				"gravity_scale":scale,"installed_acceleration":installed_acceleration,
+				"total_gravity":[observed.x,observed.y],"integrated_gravity_available":observed != Vector2.ZERO,
+				"integration_since_first_observation":integrated,"first_observed_step":first_step})
+			if observed != Vector2(0.0,60.0) and (observed != Vector2.ZERO or integrated):
+				result["reason"] = "native_effective_gravity_mismatch"
+				return result
+			record["_m5_gravity_epoch"] = epoch
+			record["_m5_gravity_first_step"] = first_step
+	result["accepted"] = true
+	result["scope"] = "actual uniform World2D field and full/compact RID acceleration60; trajectory qualification is separate"
+	return result
+
+
 func request_m5_transfer(id: int, dynamic: bool = false, stop_after: String = "", compact: bool = false) -> Dictionary:
 	if not _material_boundary() or _m5_pending or not _native_world.has_method("object_shard_m5_action"):
 		return {"accepted":false,"reason":"m5_owner_boundary"}
+	if not compact:
+		var contract: Dictionary = m5_motion_contract()
+		if not contract.get("accepted",false):
+			return _m5_refusal_with_custody({"accepted":false,"reason":contract.reason,"motion_contract":contract})
 	var synced: Dictionary = synchronize_population(false)
 	if not synced.get("accepted",false) or not _read_material_frame() or not _material_bodies.has(id):
 		return {"accepted":false,"reason":"m5_source_missing","synchronization":synced}
@@ -1150,7 +1400,14 @@ func material_diagnostics() -> Dictionary:
 func shutdown() -> void:
 	if not _on_owner_thread():
 		return
-	if _m5_pending:
+	# Managed cuts and native edits carry their pending receipt in the native
+	# owner, independently of the local fragment-transfer flag. Retiring the
+	# base session after a refused native retirement would lose that live
+	# binding and its space lease before forward completion is possible.
+	var native_pending: bool = false
+	if _native_is_current() and _native_world.has_method("object_shard_m5_status"):
+		native_pending = bool(m5_status().get("pending",false))
+	if _m5_pending or native_pending:
 		_material_retirement_pending = true
 		return # Keep source RID and the native owner available for forward completion.
 	_material_retirement_pending = true
@@ -1193,6 +1450,9 @@ func _finish_material_retirement() -> void:
 func request_m5_native_wake(cells: Array[Vector2i]) -> Dictionary:
 	if not _material_boundary() or _m5_pending or cells.is_empty() or cells.size() > 256 or not _native_world.has_method("object_shard_m5_action"):
 		return {"accepted":false,"reason":"native_wake_owner_or_cell_boundary"}
+	var contract: Dictionary = m5_motion_contract()
+	if not contract.get("accepted",false):
+		return _m5_refusal_with_custody({"accepted":false,"reason":contract.reason,"motion_contract":contract})
 	var synced: Dictionary = synchronize_population(false)
 	if not synced.get("accepted",false):
 		return synced

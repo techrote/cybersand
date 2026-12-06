@@ -60,7 +60,7 @@ public:
     [[nodiscard]] Dictionary mechanical_owner_retire(const Dictionary& request);
     [[nodiscard]] Dictionary mechanical_interval_begin(const Dictionary& request);
     [[nodiscard]] Dictionary mechanical_segment_prepare(const Dictionary& request);
-    [[nodiscard]] Dictionary mechanical_segment_constrain(const Dictionary& identity, const Array& poses);
+    [[nodiscard]] Dictionary mechanical_segment_constrain(const Dictionary& identity, const Array& poses, const Array& compact=Array());
     [[nodiscard]] Dictionary mechanical_segment_commit(const Dictionary& identity,
         const Array& poses, const Dictionary& workbench_sample = Dictionary());
     [[nodiscard]] Dictionary mechanical_interval_complete(const Dictionary& request);
@@ -325,6 +325,8 @@ private:
     std::unique_ptr<ObjectShardM5State> object_shard_m5_;
     // Internal actual selected-owner readback; never bound as a caller receipt API.
     [[nodiscard]] Dictionary object_shard_m5_accept_motion(const Array& poses);
+    [[nodiscard]] bool object_shard_m5_contact_readback(const Array& rows,
+        std::span<cybersand::object_shard::MicrofragmentObservation> output,std::size_t& count);
     [[nodiscard]] bool object_shard_m5_publish_motion_claims();
     [[nodiscard]] bool object_shard_m5_bind_native_contacts(const Dictionary& identity);
     [[nodiscard]] bool object_shard_m5_prepare_native_contacts();

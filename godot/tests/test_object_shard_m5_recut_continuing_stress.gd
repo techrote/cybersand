@@ -61,7 +61,7 @@ func stress_fixture() -> Dictionary:
 	check(world.diagnostic_fill_rect(Vector2i(0,220),Vector2i(350,4),1),"stress compact native support")
 	check(world.diagnostic_fill_rect(Vector2i(350,1020),Vector2i(162,4),1),"stress separate native fall channel")
 	check(world.simulation_tick(),"stress initial completed native tick")
-	if not check(owner.initialize_material_owner(host,world,Rect2i(0,0,512,1024),156.0).get("accepted",false),"stress selected mechanical owner"):
+	if not check(owner.initialize_material_owner(host,world,Rect2i(0,0,512,1024),156.0,"diagnostic_fixed60").get("accepted",false),"stress selected mechanical owner"):
 		return value
 	var origins: Array[Vector2i] = [Vector2i(30,204),Vector2i(140,204),Vector2i(250,204),Vector2i(430,20)]
 	for origin: Vector2i in origins:

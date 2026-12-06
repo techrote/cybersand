@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "observations": 8,
+  "refusals": 6,
+  "completed_intervals": 90,
+  "completed_segments": 360,
+  "exact_rational_atom_checks": 549,
+  "original_405_inputs_changed": false,
+  "adverse_controls": {
+    "passed": 7,
+    "cases": [
+      "incomplete_population",
+      "unjustified_refusal",
+      "lost_custody",
+      "wrong_actual_gravity",
+      "wrong_residual_phase",
+      "invented_step",
+      "lost_wake_claim"
+    ]
+  }
+}

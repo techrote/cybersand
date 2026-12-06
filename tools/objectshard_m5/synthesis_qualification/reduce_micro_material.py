@@ -5,6 +5,7 @@ from canonical import digest_value, integer, require, verify_exact_rectangles
 from reduce_engine import (atoms, close, grid_integer, mass_properties, quantiles,
                            reduce_source_partition, reduce_transfer, vector)
 from reduce_lifecycle import counts, motion_ledger
+from periodic_readback import periodic_rotation_difference
 
 
 def coherent(value):
@@ -46,8 +47,14 @@ def raw_physical(record, capture, resource, space, pose):
     for key in ("com", "effective_local_com"):
         for got, expected in zip(vector(record[key], 2, key), (x, y)):
             close(got, expected, "compact "+key)
-    for got, expected in zip(vector(record["pose"], 3, "compact pose") + vector(record["velocity"], 3, "compact velocity"), pose):
-        close(got, expected, "completed compact physical pose")
+    for index, (got, expected) in enumerate(zip(vector(record["pose"], 3, "compact pose") +
+                                               vector(record["velocity"], 3, "compact velocity"), pose)):
+        if index == 2:
+            # Preserve the existing absolute 1e-5 readback gate on the local
+            # orientation difference, without a winding-dependent tolerance.
+            close(periodic_rotation_difference(got, expected), 0.0, "completed compact physical orientation")
+        else:
+            close(got, expected, "completed compact physical pose")
     rectangles, shape_ids = [], set()
     for shape in record["shapes"]:
         rid = digest_value(shape["resource_id"])
@@ -121,6 +128,7 @@ def reduce_compact_disposal(disposal, capture, resource, space, owner_generation
 
 def reduce_micro_report(report):
     require(report.get("ok") is True and report.get("failures") == [], "Actual micro-material campaign failed")
+    periodic_rows = report.get("orientation_readback_contract") == "periodic-principal-v1"
     expected = {"M5-supp-actual-micro-material-001", "M5-supp-actual-micro-native-mixed-001"}
     rows = [r for r in report["records"] if "micro_transfer" in r]
     require(len(rows) == 2 and {r["case_id"] for r in rows} == expected, "Missing actual micro and mixed specimens")
@@ -179,7 +187,15 @@ def reduce_micro_report(report):
             require(observed["native_tick"] == source["tick"]+i+1 and observed["physics_step"] == initial_step+(i+1)*segments,
                     "Compact physics/native frontier skipped or double stepped")
             pose = vector(observed["pose"], 3, "completed compact pose")
-            vector(observed["velocity"], 3, "completed compact velocity")
+            velocity = vector(observed["velocity"], 3, "completed compact velocity")
+            if periodic_rows:
+                native_pose = vector(observed["native_pose"], 6, "completed native compact pose")
+                for axis, (actual_value, native_value) in enumerate(zip(pose+velocity, native_pose)):
+                    if axis == 2:
+                        close(periodic_rotation_difference(actual_value, native_value), 0.0,
+                              "completed interval compact orientation")
+                    else:
+                        close(actual_value, native_value, "completed interval compact motion")
             rotations.append(abs(pose[2]-start_pose[2]))
             contacts += integer(observed["contacts"], "actual sampled contacts", 0, 1000000)
         require(max(rotations) > .1 and row["translated"] is True and row["rotated"] is True and
@@ -205,6 +221,7 @@ def reduce_micro_report(report):
                        mechanical_segments=segments, complete_per_material_census="PASS",
                        retained_coherent_atom_partition="PASS", final_physical=final_physical,
                        sampled_contact_total=contacts, maximum_observed_rotation=max(rotations),
+                       completed_native_pose_readbacks=completed if periodic_rows else 0,
                        contact_classification="Actual source assertions; per-contact resource histories not exported",
                        native_destination=native_result, whole_owner_timing=quantiles(row["interval_usec"]),
                        ordinary_refusal_observed=row["ordinary_refusal"].get("outcome"),

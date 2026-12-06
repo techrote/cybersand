@@ -34,7 +34,8 @@ func census(owner: RefCounted) -> int:
 	return total
 
 
-func fixture(count: int, workers: int = 1, gravity: float = 156.0) -> Dictionary:
+func fixture(count: int, workers: int = 1, gravity: float = 156.0,
+		native_motion_contract: String = "diagnostic_fixed60") -> Dictionary:
 	var view := SubViewport.new()
 	view.world_2d = World2D.new()
 	root.add_child(view)
@@ -54,7 +55,7 @@ func fixture(count: int, workers: int = 1, gravity: float = 156.0) -> Dictionary
 	world.set_simulation_window_enabled(false)
 	check(world.diagnostic_fill_rect(Vector2i(0,220),Vector2i(512,4),1),"native supporting terrain")
 	check(world.simulation_tick(),"initial completed native boundary")
-	var admitted: Dictionary = owner.initialize_material_owner(host,world,Rect2i(0,0,512,256),gravity)
+	var admitted: Dictionary = owner.initialize_material_owner(host,world,Rect2i(0,0,512,256),gravity,native_motion_contract)
 	if not check(admitted.get("accepted",false),"existing same-space material owner"):
 		result["admission"] = admitted
 		return result

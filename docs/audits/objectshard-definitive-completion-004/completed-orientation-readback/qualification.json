@@ -1,0 +1,111 @@
+{
+  "schema": "cybersand.objectshard004.completed-orientation-readback.v1",
+  "correction_commit": "f0147c2e5",
+  "contract": {
+    "actual_transform": "finite principal angle in binary32 [-pi,+pi]",
+    "native_pose": "finite continuous angle with winding retained",
+    "gallery": "exact periodic remainder == 0; exact binary32 position encoding retained",
+    "compact": "existing absolute 1e-5 local-angle gate; winding-dependent relative slack removed",
+    "continuous_solver_envelope": "UNCHANGED; complete-turn aliases are not motion evidence"
+  },
+  "pinned_linux_beb6": {
+    "source_commit": "beb6a3639f52d62a3e0818c5b0500c659410a763",
+    "scene_gallery": {
+      "raw_sha256": "4b36ac307cf9ce2cbc1889249dde2ad7d14ee98e196c5631d56044e66c486fd3",
+      "engine_assertions": 4196,
+      "engine_failures": 0,
+      "physical_states": 280,
+      "raw_angle_aliases": [
+        {
+          "path": "/records/6/final",
+          "body": "5",
+          "physics_step": 480,
+          "principal": 3.1415908336639404,
+          "continuous": -3.141594473515646,
+          "periodic_difference": 0.0
+        }
+      ],
+      "corrected_reduction": "PASS",
+      "adverse_rejections": 58,
+      "historical_raw_scalar_comparison": "FAIL"
+    },
+    "compact_cost_scopes": {
+      "raw_sha256": "cb100cf73f83b0dd7c2da316c93709f6e0f0386a6d518675c55a92970cd0ac47",
+      "engine_assertions": 4572,
+      "engine_failures": 0,
+      "physical_states": 3240,
+      "winding_aliases": 243,
+      "first_alias": {
+        "case": "M5-R12-compact-2-contact-s4-001",
+        "step": 472,
+        "principal": -3.02680492401123,
+        "continuous": 3.25638038316836,
+        "periodic_difference": -3.552713678800501e-15
+      },
+      "maximum_periodic_residue": 7.105427357601002e-15,
+      "corrected_reduction": "PASS",
+      "adverse_rejections": 16
+    },
+    "micro_material_original": {
+      "raw_sha256": "9267242475f9eb9a5b140d79da57effa4bcbd0c5838a323b2fbd8c64148d6d24",
+      "engine_assertions": 2574,
+      "engine_failures": 170,
+      "historical_disposition": "FAIL retained unchanged; new actual-engine execution required"
+    }
+  },
+  "actual_micro_material_repeat": {
+    "native_source": "fa9a296a926b50e2f7f19541962fd2607f90d250",
+    "scope": "EXPLORATORY_GCC14",
+    "fixture_sha256": "550c3ecf492bf21b8246939a12bd1ebe650d32bdea355fd871eea041e56453d7",
+    "raw_sha256": "a7544c4d45ec1045d07dfe60ec2d068676aab78ac6fae8b9f38e165e98da3f1f",
+    "gzip_sha256": "2d9b119fbd9456ef026e73b2bfd4518c8732f73182631922ac0996804db06525",
+    "engine_assertions": 2576,
+    "engine_failures": 0,
+    "completed_intervals": 360,
+    "independent_completed_pose_readbacks": 360,
+    "winding_readbacks": [
+      {
+        "case_id": "M5-supp-actual-micro-material-001",
+        "rows": 180,
+        "winding_aliases": 85,
+        "maximum_periodic_error": 4.973799150320701e-14
+      },
+      {
+        "case_id": "M5-supp-actual-micro-native-mixed-001",
+        "rows": 180,
+        "winding_aliases": 85,
+        "maximum_periodic_error": 4.973799150320701e-14
+      }
+    ],
+    "adverse": [
+      {
+        "name": "wrong_phase",
+        "refused": true,
+        "reason": "Physical readback mismatch: completed interval compact orientation"
+      },
+      {
+        "name": "invalid_actual",
+        "refused": true,
+        "reason": "Actual selected-backend rotation is not a finite principal angle"
+      },
+      {
+        "name": "nonfinite_native",
+        "refused": true,
+        "reason": "Invalid completed native compact pose"
+      }
+    ]
+  },
+  "python_unit_tests": {
+    "tests": 12,
+    "failures": 0,
+    "modules": [
+      "test_periodic_readback",
+      "test_micro_material_oracle",
+      "test_inherited_motion_oracle",
+      "test_scene_gallery_timing"
+    ]
+  },
+  "historical_raw_reports_modified": false,
+  "new_pinned_cross_platform_execution": "PENDING; parent integration authority owns frozen repeat",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD"
+}

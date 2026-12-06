@@ -17,6 +17,7 @@ import struct
 
 from canonical import digest_value, integer, require
 from reduce_engine import grid_integer, vector
+from periodic_readback import periodic_rotation_difference
 
 MARKER = "M5_RENAISSANCE_GALLERY_RESULT "
 # Independently counted authored structures and rooted native terrain. These are
@@ -125,8 +126,11 @@ def observe(row, catalogue_slots):
         # still be binary64 at this handoff. Require the exact prescribed storage
         # encoding, not a fitted numerical tolerance or trajectory equivalence.
         encoded_position = [struct.unpack("<f", struct.pack("<f", value))[0] for value in body["position"]]
+        # Native retains winding while Transform2D returns a principal angle.
+        # Keep this boundary predicate exact: no orientation epsilon is added.
         require(vector(actual["position"], 2, "actual selected-backend position") == encoded_position
-                and actual["rotation"] == body["rotation"], "Actual selected-backend transform differs from the completed native publication")
+                and periodic_rotation_difference(actual["rotation"], body["rotation"]) == 0.0,
+                "Actual selected-backend transform differs from the completed native publication")
         vector(actual["linear_velocity"], 2, "actual selected-backend velocity")
         require(math.isfinite(float(actual["rotation"])) and math.isfinite(float(actual["angular_velocity"])),
                 "Invalid actual selected-backend motion readback")
@@ -673,6 +677,7 @@ def reduce_report(report):
             "raw_native_backend_differences": numerical_differences,
             "raw_native_backend_comparison": "FAIL" if numerical_differences else "PASS",
             "position_storage_check": "Exact selected binary32 encoding; no empirical epsilon",
+            "orientation_storage_check": "Exact periodic orientation; native winding retained; no orientation epsilon",
             "approximate_motion_equivalence": "INCONCLUSIVE",
             "approximate_motion_criterion_admitted": False,
             "scope": "Bounded authored scene input, exact material/resource/clock readback and native environmental interaction"}
@@ -694,6 +699,9 @@ def adverse(report):
         "changed_worker_config": lambda r: r["records"][0].update(workers_requested=6),
         "missing_resource": lambda r: r["records"][0]["initial"]["physical"].pop(),
         "wrong_space": lambda r: r["records"][0]["initial"]["physical"][0].update(space="0"),
+        "wrong_orientation": lambda r: r["records"][0]["initial"]["physical"][0].update(rotation=0.125),
+        "nonprincipal_backend_orientation": lambda r: r["records"][0]["initial"]["physical"][0].update(rotation=math.tau),
+        "nonfinite_orientation": lambda r: r["records"][0]["initial"]["physical"][0].update(rotation=float("nan")),
         "lost_shape": lambda r: r["records"][0]["initial"]["physical"][0]["geometry"].pop(),
         "wrong_geometry": lambda r: r["records"][0]["initial"]["physical"][0]["geometry"][0].update(rectangle=[0,0,1,1]),
         "created_material": lambda r: r["records"][0]["final"]["counts"].__setitem__(43,1),

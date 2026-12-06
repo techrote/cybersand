@@ -154,21 +154,39 @@ m5_debris::world_v2::OwnerContactDecision CyberNativeCellWorld::object_shard_m5_
             world_->stored_mutation_witness(request.source.x,request.source.y)!=request.witness ||
             world_->transient_obstacle_at(request.blocker.x,request.blocker.y)!=request.mask_id)
             return refuse("native_contact_identity_or_tied_boundary");
-        std::size_t index=0;while(index<boundary.owner_count&&boundary.owners[index].mask!=request.mask_id)++index;
-        if(index==boundary.owner_count)return refuse("native_contact_unbound_owner");
-        auto& owner=boundary.owners[index];const auto origin=owner.transform.get_origin();
-        const os::contact::Pose before{origin.x,origin.y,owner.transform.get_rotation()};
+        bool bound_mask=false;
+        for(std::size_t i=0;i<boundary.owner_count;++i)
+            bound_mask=bound_mask||boundary.owners[i].mask==request.mask_id;
+        if(!bound_mask)return refuse("native_contact_unbound_owner");
         const os::contact::Vec start{request.sweep_from_q.x/double(m5_debris::Q),request.sweep_from_q.y/double(m5_debris::Q)};
         const os::contact::Vec delta{(request.sweep_to_q.x-request.sweep_from_q.x)/double(m5_debris::Q),
             (request.sweep_to_q.y-request.sweep_from_q.y)/double(m5_debris::Q)};
-        // Relative translation preserves the physical sweep while keeping the
-        // native unit carrier fixed for the shared conservative contact helper.
-        const os::contact::Pose after{before.x-delta.x,before.y-delta.y,before.angle};
         std::uint32_t budget=65536;
-        const auto hit=nc::sweep(before,after,{owner.mass.com_x,owner.mass.com_y},
-            std::span(owner.shapes.data(),owner.shape_count),start,budget);
-        if(!hit.valid)return refuse(hit.initial_penetration?"native_contact_initial_penetration":"native_contact_sweep_capacity");
-        if(!hit.hit){++boundary.lifetime_mask_misses;return {OwnerContactDisposition::broad_phase_only,{},{},0};}
+        std::size_t index=boundary.owner_count;nc::SweptContact hit{};
+        double other_contact_lower=std::numeric_limits<double>::infinity();
+        // A raster cell retains one mask ID even when different parts of that
+        // cell meet several disjoint bodies. It authenticates occupancy, not
+        // which finite mass receives an impulse. Sweep the complete bounded
+        // cohort before selecting the earliest physical contact.
+        for(std::size_t i=0;i<boundary.owner_count;++i) {
+            const auto& candidate=boundary.owners[i];const auto origin=candidate.transform.get_origin();
+            const os::contact::Pose before{origin.x,origin.y,candidate.transform.get_rotation()};
+            // Relative translation keeps the unit carrier fixed for the
+            // shared conservative contact helper. No solver pose is changed.
+            const os::contact::Pose after{before.x-delta.x,before.y-delta.y,before.angle};
+            const auto current=nc::sweep(before,after,{candidate.mass.com_x,candidate.mass.com_y},
+                std::span(candidate.shapes.data(),candidate.shape_count),start,budget);
+            if(!current.valid)return refuse(current.initial_penetration?
+                "native_contact_initial_penetration":"native_contact_sweep_capacity");
+            if(!current.hit)continue;
+            if(index==boundary.owner_count||current.fraction<hit.fraction) {
+                if(index!=boundary.owner_count)other_contact_lower=std::min(other_contact_lower,hit.fraction_lower);
+                index=i;hit=current;
+            }else other_contact_lower=std::min(other_contact_lower,current.fraction_lower);
+        }
+        if(index==boundary.owner_count){++boundary.lifetime_mask_misses;return {OwnerContactDisposition::broad_phase_only,{},{},0};}
+        if(!(hit.fraction<other_contact_lower))return refuse("native_contact_simultaneous_owners_require_coupled_response");
+        auto& owner=boundary.owners[index];
         const os::contact::Vec native_before{request.velocity.x*(60.0/256.0),
             (15*request.velocity.y+request.velocity_residual)/64.0};
         // Native placement retains the actual last clear lattice carrier.
@@ -202,10 +220,11 @@ m5_debris::world_v2::OwnerContactDecision CyberNativeCellWorld::object_shard_m5_
         if(boundary.next_receipt==UINT64_MAX || boundary.receipts.size()==boundary.receipts.capacity())
             return refuse("native_contact_receipt_capacity");
         ObjectShardM5State::NativeBoundary::Receipt receipt;
-        receipt.id=boundary.next_receipt++;receipt.native_serial=request.serial;receipt.mask=request.mask_id;receipt.owner=index;
+        receipt.id=boundary.next_receipt++;receipt.native_serial=request.serial;receipt.mask=owner.mask;
+        receipt.broad_phase_mask=request.mask_id;receipt.owner=index;
         receipt.source=request.source;receipt.destination=request.destination;
         receipt.sweep_from_q=request.sweep_from_q;receipt.sweep_to_q=request.sweep_to_q;receipt.before_witness=request.witness;
-        receipt.normal=hit.normal;receipt.fraction=hit.fraction;receipt.fraction_lower=hit.fraction_lower;receipt.probes=hit.probes;
+        receipt.normal=hit.normal;receipt.fraction=hit.fraction;receipt.fraction_lower=hit.fraction_lower;receipt.probes=65536-budget;
         receipt.native_before=native_before;receipt.native_after=native_after;receipt.impulse=impulse;
         receipt.body_before=owner.velocity;receipt.body_after=actual;receipt.energy=energy;receipt.angular_impulse=torque;
         receipt.quantization_error=os::contact::magnitude(native_after.x-desired.x,native_after.y-desired.y);
@@ -228,7 +247,8 @@ bool CyberNativeCellWorld::object_shard_m5_commit_native_contact(
         const auto& staged=boundary.pending_decision;auto& receipt=boundary.pending_receipt;
         if(!boundary.pending || decision.receipt!=staged.receipt || decision.velocity.x!=staged.velocity.x ||
             decision.velocity.y!=staged.velocity.y || decision.velocity_residual!=staged.velocity_residual ||
-            request.serial!=receipt.native_serial || request.source!=receipt.source || request.destination!=receipt.destination ||
+            request.serial!=receipt.native_serial || request.mask_id!=receipt.broad_phase_mask ||
+            request.source!=receipt.source || request.destination!=receipt.destination ||
             request.witness!=receipt.before_witness || request.completed_tick!=boundary.tick ||
             world_->completed_tick_index()!=boundary.tick || receipt.owner>=boundary.owner_count ||
             boundary.receipts.size()==boundary.receipts.capacity() ||
@@ -342,6 +362,10 @@ Dictionary CyberNativeCellWorld::object_shard_m5_native_contact_status(bool full
         Array rows;
         for(const auto& r:boundary.receipts) {
             Dictionary row;row["receipt"]=number(r.id);row["native_serial"]=number(r.native_serial);row["mask_id"]=int(r.mask);
+            row["broad_phase_mask_id"]=int(r.broad_phase_mask);
+            Array sweep_from; sweep_from.push_back(r.sweep_from_q.x); sweep_from.push_back(r.sweep_from_q.y);
+            Array sweep_to; sweep_to.push_back(r.sweep_to_q.x); sweep_to.push_back(r.sweep_to_q.y);
+            row["sweep_from_q"]=sweep_from;row["sweep_to_q"]=sweep_to;
             row["source"]=values({double(r.source.x),double(r.source.y)});row["destination"]=values({double(r.destination.x),double(r.destination.y)});
             row["normal"]=values({r.normal.x,r.normal.y});row["fraction"]=r.fraction;row["fraction_lower"]=r.fraction_lower;
             row["sweep_probes"]=int(r.probes);row["native_before"]=values({r.native_before.x,r.native_before.y});

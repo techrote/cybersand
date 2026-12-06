@@ -15,6 +15,7 @@ namespace godot {
 struct ObjectShardM5State {
     enum class Phase { Idle, Prepared, Debited, Geometry, Placement, PartialCredit, Credited, Complete, Cancelled, Quarantined };
     static constexpr std::size_t debris_capacity = 4096;
+    static_assert(debris_capacity == cybersand::object_shard::kProtectedMotionClaimCapacity);
     Phase phase{Phase::Idle};
     cybersand::object_shard::FragmentCandidate candidate;
     cybersand::object_shard::FragmentReservation reservation{};
@@ -33,6 +34,8 @@ struct ObjectShardM5State {
         RID resource;
         std::uint64_t transaction{}, destination_generation{};
         Dictionary installation, retirement;
+        Transform2D completed_transform;
+        std::uint64_t completed_pose_serial{};
     };
     std::array<MicroResource, cybersand::object_shard::kMicrofragmentSlots> micro_resources{};
     // A managed cut changes material before selected-backend geometry is rebuilt.
@@ -44,6 +47,15 @@ struct ObjectShardM5State {
         cybersand::object_shard::PoseSample pose{};
         std::uint64_t source_object{}, source_resource{}, owner_generation{}, native_generation{};
         std::uint64_t world_incarnation{}, completed_tick{}, material_revision{}, topology_revision{};
+        struct FullSupportWake {
+            cybersand::object_shard::PoseSample before{};
+            std::uint64_t object{},resource{};
+        };
+        std::array<FullSupportWake,16> full_wakes{};
+        std::array<cybersand::object_shard::MicrofragmentObservation,
+            cybersand::object_shard::kMicrofragmentSlots> compact_wakes{};
+        std::uint32_t full_wake_count{},compact_wake_count{};
+        bool conservative_wake_cohort{};
     } continuing_geometry;
     // Prepared observations own no material. A committed authored native edit
     // remains fenced until its actual selected terrain has been read back.
@@ -126,7 +138,7 @@ struct ObjectShardM5State {
         };
         struct Receipt {
             std::uint64_t id{}, native_serial{};
-            std::uint16_t mask{};
+            std::uint16_t mask{}, broad_phase_mask{};
             std::size_t owner{};
             m5_debris::Pos source{}, destination{}, sweep_from_q{}, sweep_to_q{};
             cybersand::World::StoredMutationWitness before_witness{}, after_witness{};

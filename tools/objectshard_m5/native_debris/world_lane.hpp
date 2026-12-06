@@ -5,6 +5,7 @@
 #include "cybersand/world.hpp"
 #include "cybersand/material_rules.hpp"
 #include "owner_contact.hpp"
+#include "peer_contact.hpp"
 #include <array>
 #include <atomic>
 #include <chrono>
@@ -20,7 +21,8 @@ enum class PeerSupport { provisional, immediate_deposit_control };
 // A side or ceiling contact is not evidence of native rest. Preserve the
 // historical retire-on-contact approximation as a separately named control.
 enum class RestSupport { completed_hard_below, immediate_contact_control };
-// Historical q9 remains the production/control default. The scientific
+// Historical q9 remains the constructor default for explicit legacy controls;
+// the integrated production owner selects original_60_ballistic. The scientific
 // original-60 candidate uses an exact rational 64/15 q256 increment per 60 Hz
 // interval, carried by a bounded residual instead of systematic truncation.
 enum class GravityLaw { historical_q9, original_60_residual, original_60_ballistic };
@@ -71,6 +73,10 @@ struct Stats {
     std::uint64_t witnessed_refreshes{},preserved_claims{},managed_edit_boundaries{};
     std::uint64_t unsupported_contacts{},qualified_support_contacts{},withdrawn_support_contacts{};
     std::uint64_t owner_contacts{},owner_contact_holds{},owner_mask_misses{},owner_commit_holds{};
+    std::uint64_t peer_dependency_visits{},peer_impulse_events{},peer_impulse_cells{},peer_contact_holds{},peer_sweep_holds{};
+    std::uint64_t peer_sweep_impulses{},peer_path_misses{},peer_projection_passes{};
+    std::uint64_t peer_position_corrections{},peer_maximum_position_correction_q{};
+    std::uint64_t peer_pair_queries{},peer_projection_cells{};
 };
 struct MotionClaim {
     std::uint64_t serial{};
@@ -105,14 +111,28 @@ class Lane {
     std::uint64_t tick_,revision_,serial_{};
     std::vector<Piece> live_,published_;
     using Witness=cybersand::World::StoredMutationWitness;
-    std::unordered_map<std::uint64_t,Witness> claims_;
-    using ClaimNode=typename std::unordered_map<std::uint64_t,Witness>::node_type;
+    struct ClaimEntry { Witness witness{};std::size_t index{}; };
+    std::unordered_map<std::uint64_t,ClaimEntry> claims_;
+    using ClaimNode=typename std::unordered_map<std::uint64_t,ClaimEntry>::node_type;
     std::vector<ClaimNode> relocated_claim_nodes_;
     std::vector<std::size_t> relocated_piece_indices_;
+    struct PreparedPiece {
+        Piece proposal{};
+        Pos target{};
+        int previous_y{},accelerated{},contact_x{},contact_y{};
+        unsigned contacts{},peer_contacts{};
+        std::size_t order{},waiting_on{std::numeric_limits<std::size_t>::max()};
+        bool committed{};
+    };
+    std::vector<PreparedPiece> prepared_pieces_;
+    std::vector<std::size_t> preparation_order_,peer_chain_;
+    std::vector<std::int64_t> peer_incoming_,peer_outgoing_;
+    std::vector<PeerVelocityBlock> peer_blocks_;
+    bool peer_static_terminal_{};
     Witness mutation_frontier_{};
     const std::thread::id owner_thread_{std::this_thread::get_id()};
     Stats stats_{};
-    bool held_{},interval_open_{},interval_preparing_{},owner_commit_pending_{};
+    bool held_{},interval_open_{},interval_preparing_{},owner_commit_pending_{},peer_sweep_ready_{},peer_preparation_refused_{};
     unsigned preparing_segments_{};
     std::size_t preparing_index_{};
     int preparing_gravity_delta_{};
@@ -178,8 +198,8 @@ class Lane {
         const auto c=floor_cell(p.q);
         if(!inside(c)||masked(c)||read(c)!=p.cell)return false;
         const auto found=claims_.find(key(c));
-        return found!=claims_.end() && (!found->second.available() ||
-            found->second==w_.stored_mutation_witness(c.x,c.y));
+        return found!=claims_.end() && (!found->second.witness.available() ||
+            found->second.witness==w_.stored_mutation_witness(c.x,c.y));
     }
     void publish() noexcept {
         // Both vectors reserve cap_ at construction; no allocation is needed.
@@ -187,7 +207,7 @@ class Lane {
         for(auto& p:published_)p.q=centre(floor_cell(p.q));
     }
     void prune(bool deposits) {
-        std::size_t out=0;
+        const auto previous_size=live_.size();std::size_t out=0;
         for(auto p:live_){
             if(!current(p)){claims_.erase(key(floor_cell(p.q)));revoke_motion(p);}
             else if(deposits&&p.parked){
@@ -201,6 +221,8 @@ class Lane {
             else live_[out++]=p;
         }
         live_.resize(out);
+        if(out!=previous_size)for(std::size_t i=0;i<live_.size();++i)
+            claims_.at(key(floor_cell(live_[i].q))).index=i;
     }
     // These predicates consume material only. Query it directly instead of
     // locating the same chunk again for state_a, state_b and temperature.
@@ -235,11 +257,287 @@ class Lane {
         revision_=w_.hard_surface_revision();
         auto node=claims_.extract(key(a));node.key()=key(b);
         const auto witness=w_.stored_mutation_witness(b.x,b.y);
-        if(node.mapped().available()&&!witness.available())return false;
-        node.mapped()=witness;
+        if(node.mapped().witness.available()&&!witness.available())return false;
+        node.mapped().witness=witness;
         if(!claims_.insert(std::move(node)).inserted)return false;
         mutation_frontier_=w_.stored_mutation_frontier();
         ++stats_.relocations;return true;
+    }
+    bool uses_peer_mechanics()const noexcept {
+        return gravity_law_==GravityLaw::original_60_ballistic&&contact_==Contact::finite;
+    }
+    void prepare_ballistic_population() {
+        prepared_pieces_.resize(live_.size());preparation_order_.resize(live_.size());
+        for(std::size_t i=0;i<live_.size();++i){
+            auto& step=prepared_pieces_[i];step={};step.proposal=live_[i];step.previous_y=live_[i].v.y;
+            const auto motion=rational_vertical_step(step.previous_y,speed_cap,step.proposal.residual);
+            step.proposal.v.y=motion.velocity;step.accelerated=motion.accelerated;
+            step.target={live_[i].q.x+live_[i].v.x,live_[i].q.y+motion.displacement};
+            preparation_order_[i]=i;step.order=i;
+        }
+        // Preserve serial order for independent claims. Only actual blocking
+        // dependencies reorder work; no global velocity or row-major ordering
+        // is assumed to solve simultaneous contact.
+        peer_sweep_ready_=false;peer_preparation_refused_=false;
+    }
+    bool static_native_boundary(Pos cell)const {
+        return !inside(cell)||(!masked(cell)&&!claims_.contains(key(cell))&&
+            w_.stored_material(cell.x,cell.y)!=cybersand::Material::Empty);
+    }
+    bool prepare_initial_peer_contacts() {
+        for(unsigned axis=0;axis<2;++axis)for(std::size_t first=0;first<live_.size();++first){
+            const Pos direction=axis?Pos{0,1}:Pos{1,0};
+            const auto source=floor_cell(live_[first].q);
+            const Pos previous{source.x-direction.x,source.y-direction.y};
+            if(inside(previous)&&claims_.contains(key(previous)))continue;
+            peer_chain_.clear();peer_incoming_.clear();Pos next=source;
+            for(;;){
+                const auto found=claims_.find(key(next));if(found==claims_.end())break;
+                const auto index=found->second.index;peer_chain_.push_back(index);
+                const auto& p=prepared_pieces_[index].proposal;
+                peer_incoming_.push_back(axis?15*p.v.y+p.residual.velocity:p.v.x);
+                next.x+=direction.x;next.y+=direction.y;if(!inside(next))break;
+            }
+            const bool initial=static_native_boundary(previous),terminal=static_native_boundary(next);
+            if(peer_chain_.size()==1&&!initial&&!terminal)continue;
+            peer_outgoing_.resize(peer_chain_.size());peer_blocks_.resize(peer_chain_.size());
+            stats_.peer_projection_cells+=peer_chain_.size();
+            if(!project_peer_velocities(peer_incoming_,peer_outgoing_,peer_blocks_,terminal,initial))return false;
+            for(std::size_t k=0;k<peer_chain_.size();++k){
+                if(peer_outgoing_[k]==peer_incoming_[k])continue;
+                const auto index=peer_chain_[k];auto& step=prepared_pieces_[index];auto& p=step.proposal;
+                const auto difference=peer_outgoing_[k]-peer_incoming_[k];
+                if(axis){
+                    const auto old=p.v.y;
+                    const auto q=floor_divide(peer_outgoing_[k]+7,15);
+                    p.v.y=static_cast<int>(q);p.residual.velocity=static_cast<std::int8_t>(peer_outgoing_[k]-15*q);
+                    step.contact_y+=p.v.y-old;
+                    if((initial||terminal)&&peer_outgoing_[k]==0){step.target.y=live_[index].q.y;p.residual.position=live_[index].residual.position;}
+                    else{
+                        const auto exact=static_cast<std::int64_t>(step.target.y)*1920+p.residual.position+difference*128;
+                        const auto rounded=floor_divide(exact+960,1920);step.target.y=static_cast<int>(rounded);
+                        p.residual.position=static_cast<std::int16_t>(exact-rounded*1920);
+                    }
+                }else{
+                    const auto old=p.v.x;p.v.x=static_cast<int>(peer_outgoing_[k]);step.contact_x+=p.v.x-old;
+                    if((initial||terminal)&&peer_outgoing_[k]==0)step.target.x=live_[index].q.x;
+                    else step.target.x+=static_cast<int>(difference);
+                }
+                ++step.contacts;step.peer_contacts+=peer_chain_.size()>1;
+            }
+        }
+        for(std::size_t i=0;i<live_.size();++i){auto& p=prepared_pieces_[i].proposal;
+            p.parked=p.v.x==0&&15*p.v.y+p.residual.velocity==0&&resting_support(floor_cell(live_[i].q));}
+        return true;
+    }
+    void prepare_grounded_vertical_columns() {
+        // Exact monotone packing against an authenticated native boundary.
+        // The external support takes the reaction and the bottom-up bound
+        // certifies each retained carrier. Moving coherent masks are excluded.
+        for(std::size_t i=0;i<live_.size();++i)if(prepared_pieces_[i].proposal.v.x!=0||
+            prepared_pieces_[i].target.x!=live_[i].q.x||
+            15*prepared_pieces_[i].proposal.v.y+prepared_pieces_[i].proposal.residual.velocity<0)return;
+        peer_chain_.resize(live_.size());
+        for(std::size_t i=0;i<live_.size();++i)peer_chain_[i]=i;
+        std::sort(peer_chain_.begin(),peer_chain_.end(),[&](auto a,auto b){
+            const auto ca=floor_cell(live_[a].q),cb=floor_cell(live_[b].q);
+            return ca.x!=cb.x?ca.x<cb.x:ca.y>cb.y;
+        });
+        int column=-1,limit=height_;bool grounded=false,mask_free=true;
+        for(const auto index:peer_chain_){
+            auto& step=prepared_pieces_[index];auto& p=step.proposal;
+            const auto source=floor_cell(live_[index].q),target=floor_cell(step.target);
+            if(source.x!=column){column=source.x;limit=height_;grounded=false;}
+            int boundary=grounded?limit:height_;
+            for(int y=source.y+1;y<=std::min(height_,target.y+1);++y){
+                const Pos at{source.x,y};if(!inside(at)){boundary=std::min(boundary,y-1);break;}
+                if(masked(at)){boundary=height_;grounded=false;mask_free=false;break;}
+                if(static_native_boundary(at)){boundary=std::min(boundary,y-1);break;}
+            }
+            if(boundary<height_&&target.y>=boundary){
+                const auto old=p.v.y;
+                step.target.y=std::min(step.target.y,centre({source.x,boundary}).y);
+                p.v.y=0;p.residual={};step.contact_y-=old;
+                ++step.contacts;++step.peer_contacts;
+                p.parked=resting_support({source.x,boundary});
+                limit=boundary-1;grounded=true;
+            }else grounded=false;
+        }
+        // Pure downward, mask-free columns have a known acyclic vacancy
+        // dependency: the lower carrier commits first. Sorting this already
+        // authenticated order avoids repeatedly rescanning each occupied
+        // prefix while discovering that same dependency. No owner callbacks
+        // or noncollinear contacts may be reordered by this specialization.
+        for(std::size_t i=0;i<live_.size();++i){
+            const auto index=mask_free?peer_chain_[i]:i;
+            preparation_order_[i]=index;prepared_pieces_[index].order=i;
+            prepared_pieces_[index].waiting_on=SIZE_MAX;
+        }
+    }
+    bool project_swept_pair(std::size_t first,std::size_t second,const MaskSweepContact& contact,
+            Pos relative_from,Pos relative_to) {
+        auto& a=prepared_pieces_[first];auto& b=prepared_pieces_[second];
+        int axis=contact.normal_x?0:1;
+        auto closing=[&](int selected){const int delta=selected?relative_to.y-relative_from.y:relative_to.x-relative_from.x;
+            const int direction=delta>0?1:-1;
+            const auto va=selected?15*a.proposal.v.y+a.proposal.residual.velocity:a.proposal.v.x;
+            const auto vb=selected?15*b.proposal.v.y+b.proposal.residual.velocity:b.proposal.v.x;
+            return static_cast<std::int64_t>(direction)*(va-vb);};
+        if(contact.incompatible_tie&&closing(axis)<=0)axis=1-axis;
+        const int direction=(axis?relative_to.y-relative_from.y:relative_to.x-relative_from.x)>0?1:-1;
+        if(closing(axis)<=0){
+            // A prior impulse may already separate velocities while discrete
+            // placement still overlaps. Project only the uncommitted endpoints
+            // by the minimum equal/opposite integer displacement. This changes
+            // neither an installed World carrier nor any kinetic momentum.
+            const auto overlap=Q+direction*((axis?relative_to.y:relative_to.x)-Q/2);
+            if(overlap<=0)return false;
+            const int correction=(overlap+1)/2;
+            auto shifted_a=a.target,shifted_b=b.target;
+            if(axis){shifted_a.y-=direction*correction;shifted_b.y+=direction*correction;}
+            else{shifted_a.x-=direction*correction;shifted_b.x+=direction*correction;}
+            const auto bounded=[&](Pos value,std::size_t index){return std::abs(value.x-live_[index].q.x)<=speed_cap+1&&
+                std::abs(value.y-live_[index].q.y)<=speed_cap+1;};
+            if(!bounded(shifted_a,first)||!bounded(shifted_b,second))return false;
+            a.target=shifted_a;b.target=shifted_b;++a.contacts;++b.contacts;
+            ++stats_.peer_position_corrections;
+            stats_.peer_maximum_position_correction_q=std::max(stats_.peer_maximum_position_correction_q,static_cast<std::uint64_t>(correction));
+            return true;
+        }
+        const auto value=[&](const PreparedPiece& p){return static_cast<std::int64_t>(direction)*
+            (axis?15*p.proposal.v.y+p.proposal.residual.velocity:p.proposal.v.x);};
+        const std::array<std::int64_t,2> input{value(a),value(b)};
+        std::array<std::int64_t,2> output{};std::array<PeerVelocityBlock,2> scratch{};
+        if(!project_peer_velocities(input,output,scratch))return false;
+        const auto impulse=input[0]-output[0];if(impulse<=0)return false;
+        const auto remaining=contact.entry.denominator-contact.entry.numerator;
+        const auto numerator=impulse*remaining*(axis?128:1);
+        // At most one position unit of directed rounding, with equal opposite
+        // changes. No distance epsilon enters geometry or impulse admission.
+        const auto separation=(numerator+contact.entry.denominator-1)/contact.entry.denominator;
+        for(unsigned index=0;index<2;++index){auto& step=index?b:a;auto& p=step.proposal;
+            const auto position_delta=static_cast<std::int64_t>(direction)*(index?separation:-separation);
+            if(axis){
+                const auto old=p.v.y;const auto exact=direction*output[index],q=floor_divide(exact+7,15);
+                p.v.y=static_cast<int>(q);p.residual.velocity=static_cast<std::int8_t>(exact-15*q);step.contact_y+=p.v.y-old;
+                const auto position=static_cast<std::int64_t>(step.target.y)*1920+p.residual.position+position_delta;
+                const auto rounded=floor_divide(position+960,1920);step.target.y=static_cast<int>(rounded);
+                p.residual.position=static_cast<std::int16_t>(position-rounded*1920);
+            }else{const auto old=p.v.x;p.v.x=static_cast<int>(direction*output[index]);step.contact_x+=p.v.x-old;step.target.x+=static_cast<int>(position_delta);}
+            ++step.contacts;++step.peer_contacts;p.parked=false;
+        }
+        ++stats_.peer_sweep_impulses;return true;
+    }
+    bool compatible_peer_sweeps() {
+        if(live_.size()<2)return true;
+        for(unsigned pass=0;pass<=16;++pass){
+        bool changed=false,unresolved=false;++stats_.peer_projection_passes;
+        int min_x=std::numeric_limits<int>::max(),max_x=std::numeric_limits<int>::min();
+        int min_y=min_x,max_y=max_x;
+        for(std::size_t i=0;i<live_.size();++i){
+            const auto a=floor_cell(live_[i].q),b=floor_cell(prepared_pieces_[i].target);
+            min_x=std::min(min_x,b.x-a.x);max_x=std::max(max_x,b.x-a.x);
+            min_y=std::min(min_y,b.y-a.y);max_y=std::max(max_y,b.y-a.y);
+        }
+        if(min_x==max_x&&min_y==max_y)return true;
+        for(std::size_t i=0;i<live_.size();++i){
+            const auto a=floor_cell(live_[i].q),end=floor_cell(prepared_pieces_[i].target);
+            // Equal integer displacement on an axis keeps relative carrier
+            // coordinates constant. Different lattice rows/columns then have
+            // at most tangency, so cannot acquire positive-area overlap on
+            // that axis during this straight simultaneous sweep. Restrict
+            // only that axis; noncollinear paths retain the full bound.
+            const int x0=min_x==max_x?a.x:std::max(0,std::min(a.x,end.x)-max_x-1);
+            const int x1=min_x==max_x?a.x:std::min(width_-1,std::max(a.x,end.x)-min_x+1);
+            const int y0=min_y==max_y?a.y:std::max(0,std::min(a.y,end.y)-max_y-1);
+            const int y1=min_y==max_y?a.y:std::min(height_-1,std::max(a.y,end.y)-min_y+1);
+            for(int y=y0;y<=y1;++y)for(int x=x0;x<=x1;++x){
+                ++stats_.peer_pair_queries;
+                const auto found=claims_.find(key({x,y}));if(found==claims_.end()||found->second.index<=i)continue;
+                const auto j=found->second.index;
+                const auto b=floor_cell(live_[j].q),bend=floor_cell(prepared_pieces_[j].target);
+                const Pos from{(a.x-b.x)*Q+Q/2,(a.y-b.y)*Q+Q/2};
+                const Pos to{(end.x-bend.x)*Q+Q/2,(end.y-bend.y)*Q+Q/2};
+                const auto contact=unit_square_contact(from,to,{0,0});
+                if(!contact.intersects)continue;
+                if(pass==16){unresolved=true;continue;}
+                if(project_swept_pair(i,j,contact,from,to))changed=true;
+                else unresolved=true;
+            }
+        }
+        if(!changed){if(unresolved)++stats_.peer_sweep_holds;return !unresolved;}
+        if(!prepare_initial_peer_contacts())return false;
+        prepare_grounded_vertical_columns();
+        }
+        ++stats_.peer_sweep_holds;return false;
+    }
+    bool schedule_peer_first(std::size_t index,std::size_t peer) {
+        if(prepared_pieces_[peer].committed)return false;
+        auto cursor=peer;
+        for(std::size_t visited=0;visited<prepared_pieces_.size();++visited){
+            if(cursor==index)return false;
+            if(cursor>=prepared_pieces_.size()||prepared_pieces_[cursor].committed)break;
+            cursor=prepared_pieces_[cursor].waiting_on;
+        }
+        prepared_pieces_[index].waiting_on=peer;
+        const auto position=prepared_pieces_[peer].order;
+        if(position<=preparing_index_)return false;
+        std::swap(preparation_order_[preparing_index_],preparation_order_[position]);
+        prepared_pieces_[peer].order=preparing_index_;prepared_pieces_[index].order=position;
+        ++stats_.peer_dependency_visits;return true;
+    }
+    bool completed_peer_path_miss(std::size_t index,std::size_t peer,Pos target)const {
+        if(!prepared_pieces_[peer].committed||floor_cell(target)==floor_cell(live_[peer].q))return false;
+        const auto a=floor_cell(prepared_pieces_[index].proposal.q),b=floor_cell(prepared_pieces_[peer].proposal.q);
+        const auto end=floor_cell(target),bend=floor_cell(live_[peer].q);
+        return !unit_square_contact({(a.x-b.x)*Q+Q/2,(a.y-b.y)*Q+Q/2},
+            {(end.x-bend.x)*Q+Q/2,(end.y-bend.y)*Q+Q/2},{0,0}).intersects;
+    }
+    bool prepare_peer_chain(std::size_t index,const Piece& candidate,const MaskSweepContact& contact) {
+        if(std::abs(contact.normal_x)+std::abs(contact.normal_y)!=1)return false;
+        const int dx=-contact.normal_x,dy=-contact.normal_y;
+        peer_chain_.clear();peer_incoming_.clear();peer_chain_.push_back(index);
+        Pos cell=contact.blocker;
+        while(inside(cell)){
+            const auto found=claims_.find(key(cell));if(found==claims_.end())break;
+            const auto peer=found->second.index;
+            if(peer==index||peer>=live_.size()||peer_chain_.size()==cap_||!current(live_[peer]))return false;
+            peer_chain_.push_back(peer);cell.x+=dx;cell.y+=dy;
+        }
+        if(peer_chain_.size()<2)return false;
+        peer_static_terminal_=static_native_boundary(cell);
+        for(const auto peer:peer_chain_){
+            const auto& piece=peer==index?candidate:(prepared_pieces_[peer].committed?live_[peer]:prepared_pieces_[peer].proposal);
+            peer_incoming_.push_back(dx?static_cast<std::int64_t>(dx)*piece.v.x:
+                static_cast<std::int64_t>(dy)*(15*piece.v.y+piece.residual.velocity));
+        }
+        peer_outgoing_.resize(peer_chain_.size());peer_blocks_.resize(peer_chain_.size());
+        return project_peer_velocities(peer_incoming_,peer_outgoing_,peer_blocks_,peer_static_terminal_);
+    }
+    void apply_peer_chain(std::size_t index,Piece& candidate,const MaskSweepContact& contact) {
+        // All free positions belong to this one already staged native interval.
+        // These are endpoint impulses: a later-committed peer keeps that
+        // interval's target and uses its new velocity in the next interval.
+        // Reintegrating it here would consume or rewind part of the same time.
+        const int dx=-contact.normal_x,dy=-contact.normal_y;
+        bool changed=false;
+        for(std::size_t i=0;i<peer_chain_.size();++i){
+            const auto peer=peer_chain_[i];auto& piece=peer==index?candidate:
+                (prepared_pieces_[peer].committed?live_[peer]:prepared_pieces_[peer].proposal);
+            const auto old=piece.v;
+            if(dx)piece.v.x=static_cast<int>(dx*peer_outgoing_[i]);
+            else{
+                const auto exact=dy*peer_outgoing_[i];const auto q=floor_divide(exact+7,15);
+                piece.v.y=static_cast<int>(q);piece.residual.velocity=static_cast<std::int8_t>(exact-15*q);
+            }
+            if(peer!=index){
+                if(prepared_pieces_[peer].committed){stats_.contact_x+=piece.v.x-old.x;stats_.contact_y+=piece.v.y-old.y;}
+                else {prepared_pieces_[peer].contact_x+=piece.v.x-old.x;prepared_pieces_[peer].contact_y+=piece.v.y-old.y;}
+            }
+            piece.parked=piece.v.x==0&&15*piece.v.y+piece.residual.velocity==0&&resting_support(floor_cell(piece.q));
+            changed|=peer_outgoing_[i]!=peer_incoming_[i];
+        }
+        if(changed){++stats_.peer_impulse_events;stats_.peer_impulse_cells+=peer_chain_.size();}
     }
 public:
     Lane(cybersand::World& w,std::uint64_t session,int width,int height,std::size_t cap,Contact contact,
@@ -253,6 +551,10 @@ public:
             w.has_failed()||w.is_tick_in_progress())throw std::invalid_argument("World lane envelope");
         live_.reserve(cap);published_.reserve(cap);claims_.reserve(cap);
         relocated_claim_nodes_.reserve(cap);relocated_piece_indices_.reserve(cap);
+        if(uses_peer_mechanics()){
+            prepared_pieces_.reserve(cap);preparation_order_.reserve(cap);peer_chain_.reserve(cap);
+            peer_incoming_.reserve(cap);peer_outgoing_.reserve(cap);peer_blocks_.reserve(cap);
+        }
         mutation_frontier_=w.stored_mutation_frontier();
     }
     Lane(const Lane&)=delete; Lane& operator=(const Lane&)=delete;
@@ -306,13 +608,12 @@ public:
                 !claim.witness.available()||!receipt.destination_witness.available()||
                 w_.stored_mutation_witness(to.x,to.y)!=receipt.destination_witness)return false;
             const auto found=claims_.find(key(from));
-            if(found==claims_.end()||found->second!=claim.witness)return false;
+            if(found==claims_.end()||found->second.witness!=claim.witness)return false;
             const Cell expected{claim.payload.state_a,claim.payload.temperature,
                 static_cast<std::uint8_t>(claim.payload.material),claim.payload.state_b};
             if(read(to)!=expected)return false;
-            std::size_t piece_index=0;
-            while(piece_index<live_.size()&&live_[piece_index].id!=claim.serial)++piece_index;
-            if(piece_index==live_.size())return false;
+            const auto piece_index=found->second.index;
+            if(piece_index>=live_.size()||live_[piece_index].id!=claim.serial)return false;
             const auto& piece=live_[piece_index];
             if(floor_cell(piece.q)!=from||piece.cell!=expected||piece.v.x!=claim.velocity_qx||
                 piece.v.y!=claim.velocity_qy||piece.residual.velocity!=claim.velocity_residual)return false;
@@ -332,7 +633,7 @@ public:
                 auto node=claims_.extract(key({static_cast<int>(receipt.claim.x),static_cast<int>(receipt.claim.y)}));
                 if(node.empty())throw std::logic_error("native contact claim disappeared");
                 node.key()=key({static_cast<int>(receipt.to_x),static_cast<int>(receipt.to_y)});
-                node.mapped()=receipt.destination_witness;
+                node.mapped().witness=receipt.destination_witness;
                 relocated_claim_nodes_.push_back(std::move(node));
             }
             for(auto& node:relocated_claim_nodes_)
@@ -361,6 +662,7 @@ public:
     std::uint64_t session_identity()const noexcept{return session_;}
     std::uint64_t generation_identity()const noexcept{return generation_;}
     GravityLaw gravity_law()const noexcept{return gravity_law_;}
+    const char* contact_law()const noexcept{return uses_peer_mechanics()?"unit_cell_integer_unilateral_v2":"historical_static_peer_v1";}
     bool set_owner_contact_resolver(void* context,OwnerContactResolver resolver,
             OwnerContactCommitted committed)noexcept {
         if(std::this_thread::get_id()!=owner_thread_||interval_open_||interval_preparing_||
@@ -377,8 +679,10 @@ public:
     unsigned gravity_denominator()const noexcept{return gravity_law_!=GravityLaw::historical_q9 ? 15U : 1U;}
     std::size_t storage_lower_bound()const noexcept {
         return (live_.capacity()+published_.capacity())*sizeof(Piece)+
-            claims_.bucket_count()*sizeof(void*)+claims_.size()*(sizeof(std::uint64_t)+sizeof(Witness))+
-            relocated_claim_nodes_.capacity()*sizeof(ClaimNode)+relocated_piece_indices_.capacity()*sizeof(std::size_t);
+            claims_.bucket_count()*sizeof(void*)+claims_.size()*(sizeof(std::uint64_t)+sizeof(ClaimEntry))+
+            relocated_claim_nodes_.capacity()*sizeof(ClaimNode)+relocated_piece_indices_.capacity()*sizeof(std::size_t)+
+            prepared_pieces_.capacity()*sizeof(PreparedPiece)+(preparation_order_.capacity()+peer_chain_.capacity())*sizeof(std::size_t)+
+            (peer_incoming_.capacity()+peer_outgoing_.capacity())*sizeof(std::int64_t)+peer_blocks_.capacity()*sizeof(PeerVelocityBlock);
     }
     // Explicit historical revoke-all control. Owner-mediated edits use the
     // watched boundary below. Standalone unwatched Worlds retain only the
@@ -386,7 +690,8 @@ public:
     bool before_external_edit() noexcept {
         if(std::this_thread::get_id()!=owner_thread_)return false;
         if(interval_open_||interval_preparing_)return false;
-        if(!identity())return false;revoke_all();return true;
+        if(!identity())return false;
+        revoke_all();return true;
     }
     // Owner-managed edits and further destination credits may preserve earlier
     // motion only when every claim is covered by the existing authoritative
@@ -416,7 +721,7 @@ public:
         auto c=read(p);
         if(!admissible(c)||!cybersand::MaterialRules::is_hard_surface(static_cast<cybersand::Material>(c.material)))
             return Admission::unsupported;
-        claims_.emplace(key(p),witness);live_.push_back({++serial_,c,centre(p),v,false});
+        claims_.emplace(key(p),ClaimEntry{witness,live_.size()});live_.push_back({++serial_,c,centre(p),v,false});
         // Admission occurs at an already completed native frontier. Publish
         // its exact occupied centre and inherited motion immediately, so the
         // detached population and launch ledger describe the same frontier.
@@ -451,7 +756,7 @@ public:
         const auto count=static_cast<std::uint64_t>(requests.size());
         if(live_.size()+requests.size()>cap_||serial_>UINT64_MAX-count||
             stats_.admitted>1'000'000'000ULL-count)return Admission::capacity;
-        std::unordered_map<std::uint64_t,Witness> prepared;
+        std::unordered_map<std::uint64_t,ClaimEntry> prepared;
         prepared.reserve(requests.size());
         std::array<Piece,256> additions{};
         for(std::size_t i=0;i<requests.size();++i){
@@ -463,7 +768,7 @@ public:
             if(!witness.available()||witness!=request.witness||read(p)!=request.expected||
                 !admissible(request.expected)||!cybersand::MaterialRules::is_hard_surface(
                     static_cast<cybersand::Material>(request.expected.material)))return Admission::unsupported;
-            if(!prepared.emplace(key(p),witness).second)return Admission::occupied;
+            if(!prepared.emplace(key(p),ClaimEntry{witness,live_.size()+i}).second)return Admission::occupied;
             additions[i]={serial_+i+1,request.expected,centre(p),request.velocity,false};
         }
         try{
@@ -497,6 +802,9 @@ public:
             // and acknowledged reciprocal receipts must not run a second time.
             if(segments!=preparing_segments_||!identity()||
                 w_.hard_surface_revision()!=revision_||w_.stored_mutation_frontier()!=mutation_frontier_)return false;
+            // Retrying a refused global contact solve cannot buy another
+            // iteration budget or incrementally manufacture an admission.
+            if(peer_preparation_refused_)return false;
         }else if(!fence())return false;
         try{
             const auto start=Clock::now();
@@ -512,6 +820,7 @@ public:
                 preparing_index_=0;preparing_segments_=segments;interval_preparing_=true;
                 stats_.motion_ns=0;stats_.native_ns=0;stats_.publication_ns=0;
                 pending_owner_contact_={};pending_owner_decision_={};
+                if(uses_peer_mechanics())prepare_ballistic_population();
             }
             if(owner_commit_pending_){
                 if(!owner_contact_committed_(owner_contact_context_,pending_owner_contact_,pending_owner_decision_)){
@@ -519,29 +828,59 @@ public:
                 }
                 owner_commit_pending_=false;
             }
+            if(uses_peer_mechanics()&&!peer_sweep_ready_){
+                if(!prepare_initial_peer_contacts()){
+                    peer_preparation_refused_=true;++stats_.peer_contact_holds;return defer();
+                }
+                prepare_grounded_vertical_columns();
+                if(!compatible_peer_sweeps()){
+                    peer_preparation_refused_=true;++stats_.peer_contact_holds;return defer();
+                }
+                for(std::size_t i=0;i<live_.size();++i)if(
+                    std::abs(prepared_pieces_[i].target.x-live_[i].q.x)>speed_cap+1||
+                    std::abs(prepared_pieces_[i].target.y-live_[i].q.y)>speed_cap+1){
+                    peer_preparation_refused_=true;++stats_.peer_contact_holds;return defer();
+                }
+                peer_sweep_ready_=true;
+            }
             while(preparing_index_<live_.size()){
                 // Stage this piece. Refusing a candidate keeps its original q,
                 // rational phase, material and authenticated claim unchanged.
-                Piece p=live_[preparing_index_];
+                const auto piece_index=uses_peer_mechanics()?preparation_order_[preparing_index_]:preparing_index_;
+                Piece p=uses_peer_mechanics()?prepared_pieces_[piece_index].proposal:live_[piece_index];
                 const Pos origin=p.q,source=floor_cell(p.q);
-                const int previous_v=p.v.y;
+                const int previous_v=uses_peer_mechanics()?prepared_pieces_[piece_index].previous_y:p.v.y;
                 int accelerated=previous_v+preparing_gravity_delta_;
                 int displacement_y=std::min(accelerated,speed_cap);
-                if(gravity_law_==GravityLaw::original_60_ballistic){
+                if(uses_peer_mechanics()){
+                    accelerated=prepared_pieces_[piece_index].accelerated;
+                    displacement_y=prepared_pieces_[piece_index].target.y-origin.y;
+                }else if(gravity_law_==GravityLaw::original_60_ballistic){
                     const auto step=rational_vertical_step(previous_v,speed_cap,p.residual);
                     accelerated=step.accelerated;p.v.y=step.velocity;displacement_y=step.displacement;
                 }else p.v.y=displacement_y;
-                Pos dest=source;bool hit=false,active_peer=false,owner_resolved=false;
+                Pos dest=source;bool hit=false,active_peer=false,owner_resolved=false,peer_resolved=false;
+                MaskSweepContact peer_contact{};
                 OwnerContactRequest owner_request{};OwnerContactDecision owner_decision{};
                 // Native placement has one semantic 1/60 step. Mechanical
                 // subdivisions must not change its rounded native contact path.
                 const unsigned placement_segments=gravity_law_==GravityLaw::original_60_ballistic?1U:segments;
                 for(unsigned segment=1;segment<=placement_segments&&!hit;++segment){
-                    const Pos target{origin.x+p.v.x*int(segment)/int(placement_segments),
-                        origin.y+displacement_y*int(segment)/int(placement_segments)};
+                    const Pos target=uses_peer_mechanics()?prepared_pieces_[piece_index].target:
+                        Pos{origin.x+p.v.x*int(segment)/int(placement_segments),
+                            origin.y+displacement_y*int(segment)/int(placement_segments)};
                     auto obstacle=[&](Pos cell){
                         const bool occupied=blocked(cell,source);
-                        if(occupied&&inside(cell)&&cell!=source&&claims_.contains(key(cell)))active_peer=true;
+                        if(occupied&&inside(cell)&&cell!=source){
+                            const auto peer=claims_.find(key(cell));
+                            if(peer!=claims_.end()){
+                                if(uses_peer_mechanics()&&!masked(cell)&&
+                                    completed_peer_path_miss(piece_index,peer->second.index,target)){
+                                    ++stats_.peer_path_misses;return false;
+                                }
+                                active_peer=true;
+                            }
+                        }
                         return occupied;
                     };
                     Hit result{};
@@ -550,7 +889,7 @@ public:
                         // no swept storage contact. Its current claim was
                         // authenticated by prune/current at this frontier.
                         result={floor_cell(p.q),false};
-                    }else if(owner_contact_resolver_){
+                    }else if(owner_contact_resolver_||uses_peer_mechanics()){
                         // Only initialized entries are read. Avoid clearing a
                         // multi-kilobyte scratch array for every moving cell.
                         struct IgnoredPath{std::uint16_t mask;int end_x,end_y;};
@@ -571,7 +910,8 @@ public:
                             const auto observed=observed_finite_prefix(floor_cell(p.q),floor_cell(target),
                                 observed_obstacle,[&](Pos cell){return inside(cell)?w_.transient_obstacle_at(cell.x,cell.y):std::uint16_t{};});
                             result=observed.hit;
-                            if(!result.blocked||!observed.contact.mask_id)break;
+                            peer_contact=observed.contact;
+                            if(!result.blocked||!observed.contact.mask_id||!owner_contact_resolver_)break;
                             const auto& contact=observed.contact;const double t=contact.entry.value();
                             const auto witness=claims_.find(key(source));
                             owner_request={};owner_request.world=world_;owner_request.session=session_;
@@ -579,7 +919,7 @@ public:
                             owner_request.source=source;owner_request.destination=result.last;owner_request.origin_q=origin;
                             owner_request.target_q=target;owner_request.sweep_from_q=observed.sweep_from_q;
                             owner_request.sweep_to_q=observed.sweep_to_q;owner_request.blocker=contact.blocker;
-                            owner_request.cell=p.cell;owner_request.witness=witness==claims_.end()?Witness{}:witness->second;
+                            owner_request.cell=p.cell;owner_request.witness=witness==claims_.end()?Witness{}:witness->second.witness;
                             owner_request.mask_id=contact.mask_id;owner_request.mask_entry_fraction=t;
                             owner_request.normal_x=contact.normal_x;owner_request.normal_y=contact.normal_y;
                             owner_request.point_x=(observed.sweep_from_q.x+t*(observed.sweep_to_q.x-observed.sweep_from_q.x))/Q-contact.normal_x*.5;
@@ -589,7 +929,7 @@ public:
                             owner_decision=owner_contact_resolver_(owner_contact_context_,owner_request);
                             pending_owner_contact_=owner_request;pending_owner_decision_=owner_decision;
                             if(w_.hard_surface_revision()!=revision_||w_.stored_mutation_frontier()!=mutation_frontier_||
-                                w_.completed_tick_index()!=tick_||!current(live_[preparing_index_])){
+                                w_.completed_tick_index()!=tick_||!current(live_[piece_index])){
                                 ++stats_.owner_contact_holds;return defer();
                             }
                             if(owner_decision.disposition==OwnerContactDisposition::broad_phase_only){
@@ -620,16 +960,40 @@ public:
                     if(!inside(floor_cell(target))&&!hit)hit=true;
                     p.q=hit?centre(dest):target;
                 }
+                if(hit&&!owner_resolved&&uses_peer_mechanics()&&inside(peer_contact.blocker)){
+                    const auto found=claims_.find(key(peer_contact.blocker));
+                    if(found!=claims_.end()&&found->second.index!=piece_index){
+                        if(schedule_peer_first(piece_index,found->second.index))continue;
+                        if(peer_contact.incompatible_tie&&p.v.y>0&&resting_support(dest)){
+                            // A simultaneous peer/floor corner has a real
+                            // completed static support. Its existing native
+                            // sticking response can absorb both components;
+                            // a free live peer alone can never do so.
+                        }else if(!prepare_peer_chain(piece_index,p,peer_contact)){
+                            ++stats_.peer_contact_holds;return defer();
+                        }else peer_resolved=true;
+                    }
+                }
                 if(dest!=source&&!relocate(source,dest,p.cell)){
                     held_=true;w_.quarantine_external_coupling();revoke_all();return false;
                 }
                 ++stats_.updates;stats_.gravity_y+=accelerated-previous_v;
-                stats_.clamp_y+=p.v.y-accelerated;
+                if(uses_peer_mechanics()){
+                    const auto& step=prepared_pieces_[piece_index];
+                    stats_.clamp_y+=std::min(accelerated,speed_cap)-accelerated;
+                    stats_.contact_x+=step.contact_x;stats_.contact_y+=step.contact_y;
+                    stats_.contacts+=step.contacts;stats_.peer_contacts+=step.peer_contacts;
+                    stats_.peer_impulse_events+=step.peer_contacts;stats_.peer_impulse_cells+=step.peer_contacts;
+                }else stats_.clamp_y+=p.v.y-accelerated;
                 if(hit){
                     const auto incoming=p.v;
                     if(owner_resolved){
                         p.v=owner_decision.velocity;p.residual={owner_decision.velocity_residual,0};
                         p.parked=false;++stats_.owner_contacts;
+                    }else if(peer_resolved){
+                        apply_peer_chain(piece_index,p,peer_contact);
+                        p.residual.position=0;
+                        if(p.parked)++stats_.qualified_support_contacts;else ++stats_.unsupported_contacts;
                     }else{
                         p.v={};p.residual={};
                         if(rest_support_==RestSupport::immediate_contact_control)
@@ -643,7 +1007,9 @@ public:
                     stats_.contact_x+=p.v.x-incoming.x;stats_.contact_y+=p.v.y-incoming.y;
                     ++stats_.contacts;if(active_peer)++stats_.peer_contacts;
                 }
-                live_[preparing_index_]=p;++preparing_index_;
+                live_[piece_index]=p;
+                if(uses_peer_mechanics())prepared_pieces_[piece_index].committed=true;
+                ++preparing_index_;
                 if(owner_resolved){
                     pending_owner_contact_=owner_request;pending_owner_decision_=owner_decision;
                     owner_commit_pending_=true;

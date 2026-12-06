@@ -113,6 +113,17 @@ def inventory(observation, specification, expected_total):
 
 def native_motion(observation, specification, previous=None):
     status = observation["status"];lane = status["debris"]
+    law=lane.get("gravity_law","historical_q9")
+    ratios={"historical_q9":(9,1),"original_60_residual":(64,15),"original_60_ballistic":(64,15)}
+    require(law in ratios,"Unknown observed native motion law")
+    numerator,denominator=ratios[law]
+    if "gravity_law" in lane:
+        require(type(lane.get("gravity_numerator")) is int and type(lane.get("gravity_denominator")) is int and
+            (lane["gravity_numerator"],lane["gravity_denominator"])==(numerator,denominator),
+            "Native acceleration metadata contradicts the observed motion law")
+    else:
+        require("gravity_numerator" not in lane and "gravity_denominator" not in lane,
+            "Incomplete historical native motion-law metadata")
     require(status["tick"]==observation["tick"]==digest_value(status["motion_frontier"]) and
             not status["pending"] and not status["motion_held"],"Incomplete native motion frontier")
     admitted,active,deposited,revoked = (digest_value(lane[k]) for k in ("admitted","active","deposited","revoked"))
@@ -134,10 +145,13 @@ def native_motion(observation, specification, previous=None):
                       lane["launch_y"]+lane["gravity_y"]+lane["clamp_y"]+lane["contact_y"]+lane["revoked_y"]],
             "Native motion exchange ledger does not close")
     if previous:
+        require(law==previous["motion_law"],"Native motion law changed during one trajectory")
         require(set(claims)<=set(previous["claims"]) and deposited>=previous["deposited"] and revoked>=previous["revoked"] and
                 len(previous["claims"])-len(claims)==deposited-previous["deposited"]+revoked-previous["revoked"],
                 "Native missing claims lack actual retirement/revocation attribution")
-    return {"claims":claims,"active":active,"deposited":deposited,"revoked":revoked}
+    return {"claims":claims,"active":active,"deposited":deposited,"revoked":revoked,
+        "motion_law":law,"gravity_cells_s2":numerator*3600/(denominator*256),
+        "law_observation":"actual_native_metadata" if "gravity_law" in lane else "historical_q9_declaration"}
 
 
 def preparation(row, specification):
@@ -287,6 +301,9 @@ def execution(row, entry):
             "maximum_ledger_sand_outside_observation_rectangle":max(outside_sand),
             "native_spatial_observation_scope":"Every admitted structural constituent cell; fixed192x128 native pixels; global Sand accounting uses the authoritative World ledger",
             "final_native_claims":({k:motion[k] for k in ("active","deposited","revoked")} if motion else None),
+            "native_motion_law":motion["motion_law"] if motion else None,
+            "native_gravity_cells_s2":motion["gravity_cells_s2"] if motion else None,
+            "native_law_observation":motion["law_observation"] if motion else None,
             "motion_revocation_events":revocation_events,"protected_native_constituent_observations":protected_overlap,
             "all_native_constituents_outside_full_occupancy":"FAIL" if protected_overlap else "PASS"},centres,selected
 
@@ -312,12 +329,22 @@ def reduce_pair(records, entry):
             "input_deviations":spec["original_input_deviations"],"material":spec["material"],"terrain":spec["terrain"],
             "samples":120,"constituent_com_difference_cells":{"p50":ordered[59],"p95":ordered[113],"p99":ordered[118],
                 "maximum":ordered[-1],"rms":math.sqrt(sum(v*v for v in errors[1:])/120)},
-            "full_gravity_cells_s2":60,"native_q256_gravity_cells_s2":126.5625,
-            "interpretation":"Distinct fixed physical laws; observed differences are not accepted representation equivalence."},[left,right]
+            "full_gravity_cells_s2":60,"native_q256_gravity_cells_s2":right["native_gravity_cells_s2"],
+            "native_motion_law":right["native_motion_law"],"native_law_observation":right["native_law_observation"],
+            "historical_input_native_q256_gravity_cells_s2":126.5625,
+            "additional_observed_input_deviations":([] if right["native_motion_law"]=="historical_q9" else
+                ["Current source selects "+right["native_motion_law"]+"; the retained v1 input's q9 declaration is historical, not the observed acceleration."]),
+            "interpretation":"Coherent bodies and independent lattice carriers retain distinct contact/deposition laws; observed differences receive no trajectory-equivalence credit."},[left,right]
 
 
 def adverse_pair(records, entry):
     def row(value,kind="full"):return next(r for r in value if r["representation"]==kind)
+    def change_motion_law(value):
+        native=row(value,"native")
+        original=native["initial"]["status"]["debris"].get("gravity_law","historical_q9")
+        law,numerator,denominator=("original_60_ballistic",64,15) if original=="historical_q9" else ("historical_q9",9,1)
+        native["rows"][10]["status"]["debris"].update(
+            gravity_law=law,gravity_numerator=numerator,gravity_denominator=denominator)
     changes={
         "changed_fixture_hash":lambda v:row(v)["input"].update(original_fixture_sha256="0"*64),
         "changed_workers":lambda v:row(v)["input"].update(native_workers=99),
@@ -335,6 +362,10 @@ def adverse_pair(records, entry):
         "native_protected_occupancy":lambda v:row(v,"native")["rows"][10]["native_target_cells"][0].update(mask=1),
         "invented_native_motion":lambda v:row(v,"native")["initial"]["status"]["motion"][0].update(velocity_q=[1,1]),
         "invented_deposition":lambda v:row(v,"native")["rows"][10]["status"]["debris"].update(deposited="99"),
+        "unknown_native_motion_law":lambda v:row(v,"native")["rows"][10]["status"]["debris"].update(gravity_law="invented"),
+        "wrong_native_acceleration_ratio":lambda v:row(v,"native")["rows"][10]["status"]["debris"].update(gravity_numerator=65),
+        "invalid_native_acceleration_denominator":lambda v:row(v,"native")["rows"][10]["status"]["debris"].update(gravity_denominator=True),
+        "changed_native_law_mid_trajectory":change_motion_law,
         "changed_native_quantity":lambda v:row(v,"native")["rows"][10]["native_pixel_counts"].__setitem__(entry["input"]["material"],999),
         "repeated_time":lambda v:row(v)["rows"][10].update(tick=1),
         "missing_owner_retirement":lambda v:row(v,"native")["whole_owner_retirement"].update(accepted=False),

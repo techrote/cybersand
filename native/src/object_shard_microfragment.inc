@@ -208,10 +208,10 @@ Outcome Coordinator::build_microfragment_mask(const FragmentCapture& capture,
         const auto maxy=static_cast<std::int64_t>(std::floor(cy+half));
         for (auto y=miny;y<=maxy;++y) for (auto x=minx;x<=maxx;++x) {
             const auto dx=static_cast<double>(x)+.5-cx,dy=static_cast<double>(y)+.5-cy;
-            // Same conservative unit-square SAT as ordinary shard masks.
-            if (std::abs(dx)>=half+.5-1e-9 || std::abs(dy)>=half+.5-1e-9 ||
-                std::abs(dx*cosine+dy*sine)>=half+.5-1e-9 ||
-                std::abs(-dx*sine+dy*cosine)>=half+.5-1e-9) continue;
+            // Same zero-margin positive-area SAT as ordinary shard masks.
+            if (std::abs(dx)>=half+.5 || std::abs(dy)>=half+.5 ||
+                std::abs(dx*cosine+dy*sine)>=half+.5 ||
+                std::abs(-dx*sine+dy*cosine)>=half+.5) continue;
             if (!resident(x,y)) return Outcome::NotResident;
             if (count==micro_mask_scratch_.size()) return Outcome::Capacity;
             micro_mask_scratch_[count++]={x,y,microfragment_body_id(slot)};
@@ -452,7 +452,8 @@ Result Coordinator::accept_motion_with_micro(std::span<const PoseSample> poses,
             return retain_failure("actual compact occupied projection refused; complete inventory retained");
     }
     for (std::uint32_t slot=0;slot<kMicrofragmentSlots;++slot) if (ordered[slot]) {
-        auto& micro=registry_.microfragments_[slot];micro.observation=*ordered[slot];++micro.segments_since_tick;
+        auto& micro=registry_.microfragments_[slot];micro_contact_origins_[slot]=micro.observation;
+        micro.observation=*ordered[slot];++micro.segments_since_tick;
     }
     micro_cohort_dispatch_=true;
     Result accepted;
@@ -462,6 +463,42 @@ Result Coordinator::accept_motion_with_micro(std::span<const PoseSample> poses,
     if (accepted.outcome!=Outcome::Accepted)
         return retain_failure("combined actual cohort refused; corrective continuation is not qualified");
     return accepted;
+}
+
+Result Coordinator::acknowledge_support_withdrawal(const Acknowledgement& source,
+        std::span<const PoseSample> full_before,
+        std::span<const MicrofragmentObservation> compact_before) {
+    if(!attached_||!world_||owner_tick_admitted_||world_->is_tick_in_progress()||
+       world_->has_failed()||paused()||full_before.size()>16||compact_before.size()>kMicrofragmentSlots)
+        return finish({Outcome::Fenced,source.shard,source.transaction});
+    const auto* erased=registry_.find(source.shard);const auto* retired=body(source.shard);
+    if(!erased||!retired||retired->geometry_pending||retired->transaction!=source.transaction||
+       retired->body_generation!=source.body_generation||erased->payload_digest()!=source.payload_digest||
+       erased->geometry().revision!=source.geometry_revision||erased->geometry().mask_digest!=source.mask_digest||
+       erased->geometry().shape_digest!=source.shape_digest||
+       (source.kind==AckKind::GeometryInstalled ? !retired->has_body :
+        source.kind!=AckKind::BodyRetired||retired->has_body||erased->counts().structural))
+        return finish({Outcome::Stale,source.shard,source.transaction});
+    std::array<BodyView*,16> full{};std::array<MicrofragmentCustody*,kMicrofragmentSlots> compact{};
+    for(std::size_t i=0;i<full_before.size();++i) {
+        const auto& before=full_before[i];auto* current=body(before.shard);
+        if(before.shard==source.shard||!current||!current->has_body||current->geometry_pending||current->pose!=before)
+            return finish({Outcome::Stale,source.shard,source.transaction});
+        for(std::size_t j=0;j<i;++j)if(full[j]==current)return finish({Outcome::Stale,source.shard,source.transaction});
+        full[i]=current;
+    }
+    for(std::size_t i=0;i<compact_before.size();++i) {
+        for(auto& current:registry_.microfragments_)if(current.active&&current.observation==compact_before[i])compact[i]=&current;
+        if(!compact[i]||compact[i]->quarantined||compact[i]->retirement_pending||compact[i]->segments_since_tick||
+           compact[i]->completed_native_tick!=world_->completed_tick_index())
+            return finish({Outcome::Stale,source.shard,source.transaction});
+        for(std::size_t j=0;j<i;++j)if(compact[j]==compact[i])return finish({Outcome::Stale,source.shard,source.transaction});
+    }
+    // Every witness is checked before the first sleep-state mutation.
+    for(std::size_t i=0;i<full_before.size();++i)full[i]->pose.sleeping=false;
+    for(std::size_t i=0;i<compact_before.size();++i)compact[i]->observation.sleeping=false;
+    return finish({Outcome::Accepted,source.shard,source.transaction,erased->phase(),
+        "authenticated support withdrawal woke surviving peers without time, impulse or material mutation"});
 }
 
 BatchEditResult Coordinator::act_on_shard_batch_with_micro(std::span<const ShardEditRequest> requests,
@@ -509,26 +546,13 @@ BatchEditResult Coordinator::act_on_shard_batch_with_micro(std::span<const Shard
             value.state_a || value.state_b || value.temperature!=200)
             return refuse(Outcome::Unsupported,"complete full parent must remain in admitted inert domain");
     }
-    // The cut addresses exact local material cells, not a rasterized native
-    // destination. A completed moving or rotated pose therefore needs no
-    // lattice projection. Exclude compact contact conservatively using all
-    // four corners of the transformed padded parent bounds. This can refuse
-    // an empty corner, but cannot omit an occupied rotated corner. No motion
-    // or native time advances between this check and the geometry barrier.
-    const auto bounds=shard->bounds();
-    const auto cosine=std::cos(pose.rotation),sine=std::sin(pose.rotation);
-    const auto wx=cosine*bounds.width,wy=sine*bounds.width;
-    const auto hx=-sine*bounds.height,hy=cosine*bounds.height;
-    const auto minx=pose.x+std::min({0.,wx,hx,wx+hx});
-    const auto maxx=pose.x+std::max({0.,wx,hx,wx+hx});
-    const auto miny=pose.y+std::min({0.,wy,hy,wy+hy});
-    const auto maxy=pose.y+std::max({0.,wy,hy,wy+hy});
-    if (!std::isfinite(minx) || !std::isfinite(maxx) || !std::isfinite(miny) || !std::isfinite(maxy))
-        return refuse(Outcome::Unsupported,"continuing cut requires finite transformed bounds");
-    for (const auto& cells:micro_slot_occupancy_) for (const auto& cell:cells)
-        if (static_cast<double>(cell.x)+1.>minx-2. && static_cast<double>(cell.x)<maxx+2. &&
-            static_cast<double>(cell.y)+1.>miny-2. && static_cast<double>(cell.y)<maxy+2.)
-            return refuse(Outcome::DestinationUnavailable,"compact projection is too close to edited full parent");
+    // Erase is a monotone removal from the authenticated occupied unit-square
+    // union. Registry reserves the exact surviving cover before its first debit;
+    // this path cannot insert a collider, change the transform, or advance time.
+    // Consequently neither a nearby compact body nor an existing contact can
+    // create new geometric overlap. Preserve the surviving point velocities
+    // through the COM shift and keep the geometry barrier until actual physics
+    // installation (or final-cell resource retirement) is acknowledged.
     micro_edit_dispatch_=true;
     struct Reset {bool& flag;~Reset(){flag=false;}} reset{micro_edit_dispatch_};
     return act_on_shard_batch(requests,ShardAction::Erase,selection);

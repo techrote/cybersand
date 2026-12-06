@@ -19,7 +19,7 @@ func reuse_fixture() -> Dictionary:
 	world.set_simulation_window_enabled(false)
 	check(world.diagnostic_fill_rect(Vector2i(0,220),Vector2i(1024,4),1),"maximum-reuse actual flat native support")
 	check(world.simulation_tick(),"maximum-reuse initial completed native tick")
-	if not check(owner.initialize_material_owner(host,world,Rect2i(0,0,1024,256),156.0).get("accepted",false),"maximum-reuse selected owner"):
+	if not check(owner.initialize_material_owner(host,world,Rect2i(0,0,1024,256),156.0,"diagnostic_fixed60").get("accepted",false),"maximum-reuse selected owner"):
 		return value
 	for index: int in range(8):
 		var origin := Vector2i(20+index*100,40)

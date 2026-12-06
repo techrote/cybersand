@@ -1,0 +1,117 @@
+{
+  "schema": "cybersand.objectshard.mixed-completion.independent-reduction.v1",
+  "kind": "obstruction_long",
+  "runtime": {
+    "source": "77ea0817d871c9f195e9b123da1f2e3d5573e5e0",
+    "tree": "ea36d5b297c3b6f7c076c90149b6b48af0a94242",
+    "native_sha256": "6a3efd8efbac990cec6e6f0973692a7b0c5654eaf28017e7df03e94ad49cc13e",
+    "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+    "apparatus": {
+      "m5_004_obstruction_long120.gd": "4ae3caf0aaf3c1035409bf81b6e91b2fe0fb047e974f88013e49f73fb2e7ae86"
+    },
+    "script_sha256": "4ae3caf0aaf3c1035409bf81b6e91b2fe0fb047e974f88013e49f73fb2e7ae86",
+    "build_kind": "exploratory GCC14, source-matched native inputs",
+    "command": [
+      "/workspace/scratch/eab29128e764/toolchain/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+      "--headless",
+      "--audio-driver",
+      "Dummy",
+      "--path",
+      "/workspace/scratch/eab29128e764/objectshard-probe/godot",
+      "--script",
+      "res://m5_004_obstruction_long120.gd",
+      "--",
+      "--rapier-production-owned"
+    ],
+    "started_utc": "2026-12-06T08:45:20.953586+00:00",
+    "returncode": 0,
+    "elapsed_seconds": 11.547680419000244,
+    "log_sha256": "4405ae965329aec1f2412a7fa1399cfad6eea6907fbd9141d389ee1ffa7d48cc",
+    "uncompressed_bytes": 22035211,
+    "gzip_sha256": "7fbcbd1cbcd7a25f4886b1baef88b81cc49c6e96f47949f4efc99a395eda5d3c",
+    "source_after": "77ea0817d871c9f195e9b123da1f2e3d5573e5e0",
+    "runtime_sha_after": "6a3efd8efbac990cec6e6f0973692a7b0c5654eaf28017e7df03e94ad49cc13e"
+  },
+  "checks": 3841,
+  "failures": [],
+  "original_population_credit": false,
+  "cases": 6,
+  "completed_intervals": 720,
+  "completed_segments": 5040,
+  "exact_worker_pairs": 3,
+  "records": [
+    {
+      "case_id": "M5-v3-obstruction-s1-w1",
+      "workers": 1,
+      "segments": 1,
+      "same_transaction": true,
+      "retained_held_atoms": 9,
+      "completed_intervals": 120,
+      "completed_segments": 120,
+      "revocations": 0,
+      "final_census_equal": true,
+      "normalized_native_sha256": "4ffabca7eef0446834c295850f91165a85c58ae36b25b4dfae9d4ac278d88159"
+    },
+    {
+      "case_id": "M5-v3-obstruction-s4-w1",
+      "workers": 1,
+      "segments": 4,
+      "same_transaction": true,
+      "retained_held_atoms": 9,
+      "completed_intervals": 120,
+      "completed_segments": 480,
+      "revocations": 0,
+      "final_census_equal": true,
+      "normalized_native_sha256": "4ffabca7eef0446834c295850f91165a85c58ae36b25b4dfae9d4ac278d88159"
+    },
+    {
+      "case_id": "M5-v3-obstruction-s16-w1",
+      "workers": 1,
+      "segments": 16,
+      "same_transaction": true,
+      "retained_held_atoms": 9,
+      "completed_intervals": 120,
+      "completed_segments": 1920,
+      "revocations": 0,
+      "final_census_equal": true,
+      "normalized_native_sha256": "4ffabca7eef0446834c295850f91165a85c58ae36b25b4dfae9d4ac278d88159"
+    },
+    {
+      "case_id": "M5-v3-obstruction-s1-w2",
+      "workers": 2,
+      "segments": 1,
+      "same_transaction": true,
+      "retained_held_atoms": 9,
+      "completed_intervals": 120,
+      "completed_segments": 120,
+      "revocations": 0,
+      "final_census_equal": true,
+      "normalized_native_sha256": "4ffabca7eef0446834c295850f91165a85c58ae36b25b4dfae9d4ac278d88159"
+    },
+    {
+      "case_id": "M5-v3-obstruction-s4-w2",
+      "workers": 2,
+      "segments": 4,
+      "same_transaction": true,
+      "retained_held_atoms": 9,
+      "completed_intervals": 120,
+      "completed_segments": 480,
+      "revocations": 0,
+      "final_census_equal": true,
+      "normalized_native_sha256": "4ffabca7eef0446834c295850f91165a85c58ae36b25b4dfae9d4ac278d88159"
+    },
+    {
+      "case_id": "M5-v3-obstruction-s16-w2",
+      "workers": 2,
+      "segments": 16,
+      "same_transaction": true,
+      "retained_held_atoms": 9,
+      "completed_intervals": 120,
+      "completed_segments": 1920,
+      "revocations": 0,
+      "final_census_equal": true,
+      "normalized_native_sha256": "4ffabca7eef0446834c295850f91165a85c58ae36b25b4dfae9d4ac278d88159"
+    }
+  ]
+}

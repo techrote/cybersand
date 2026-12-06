@@ -63,6 +63,10 @@ def run(args, out, report):
     require(len(reduction["executions"]) == 130 and
             all(row["material_custody"] == "PASS" for row in reduction["executions"]),
             "Actual material custody did not pass independent review")
+    require(all(pair["native_motion_law"]=="original_60_ballistic" and
+                pair["native_law_observation"]=="actual_native_metadata" and
+                pair["native_q256_gravity_cells_s2"]==60 for pair in reduction["pairs"]),
+            "Production comparison did not observe the selected exact-60 ballistic motion law")
     campaign.write(out / "independent-original-native.json", reduction)
     require(campaign.source() == identity and file_sha(loaded) == native["runtime_sha256"] and
             file_sha(mechanical) == rapier["sha256"] and file_sha(godot) == rapier["godot_sha256"],
@@ -75,7 +79,8 @@ def run(args, out, report):
         adverse_controls=len(reduction["adverse_rejections"]),
         maximum_constituent_com_difference_cells=max(
             row["constituent_com_difference_cells"]["maximum"] for row in reduction["pairs"]),
-        full_gravity_cells_s2=60, native_q256_gravity_cells_s2=126.5625,
+        full_gravity_cells_s2=60, native_q256_gravity_cells_s2=60,
+        native_motion_law="original_60_ballistic",historical_input_native_q256_gravity_cells_s2=126.5625,
         independent_reduction_sha256=file_sha(out / "independent-original-native.json"))
 
 

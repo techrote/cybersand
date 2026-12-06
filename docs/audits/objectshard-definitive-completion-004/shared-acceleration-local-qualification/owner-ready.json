@@ -1,0 +1,212 @@
+{
+  "display": "headless",
+  "display_observation": {
+    "configured_target": [
+      1920,
+      1080
+    ],
+    "logical_size": [
+      1920.0,
+      1080.0
+    ],
+    "rendered_viewport_pixels": [
+      0,
+      0
+    ],
+    "screen_pixels": [
+      0,
+      0
+    ],
+    "window_pixels": [
+      64,
+      64
+    ]
+  },
+  "engine": "4.7-stable (official)",
+  "executable_path": "/workspace/scratch/eab29128e764/toolchain/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+  "experimental": true,
+  "motion_contract": {
+    "accepted": true,
+    "coherent_acceleration": 60.0,
+    "contract": "shared_uniform60",
+    "default_acceleration": 980.0,
+    "native_acceleration": 60.0,
+    "native_motion_law": "original_60_ballistic",
+    "owns_material": false,
+    "physical": [
+      {
+        "first_observed_step": 0,
+        "gravity_scale": 0.061224490404129,
+        "installed_acceleration": 60.0,
+        "integrated_gravity_available": true,
+        "integration_since_first_observation": false,
+        "representation": "full",
+        "resource_id": "1232",
+        "total_gravity": [
+          0.0,
+          60.0
+        ]
+      },
+      {
+        "first_observed_step": 0,
+        "gravity_scale": 0.061224490404129,
+        "installed_acceleration": 60.0,
+        "integrated_gravity_available": true,
+        "integration_since_first_observation": false,
+        "representation": "full",
+        "resource_id": "1256",
+        "total_gravity": [
+          0.0,
+          60.0
+        ]
+      },
+      {
+        "first_observed_step": 0,
+        "gravity_scale": 0.061224490404129,
+        "installed_acceleration": 60.0,
+        "integrated_gravity_available": true,
+        "integration_since_first_observation": false,
+        "representation": "full",
+        "resource_id": "1274",
+        "total_gravity": [
+          0.0,
+          60.0
+        ]
+      },
+      {
+        "first_observed_step": 0,
+        "gravity_scale": 0.061224490404129,
+        "installed_acceleration": 60.0,
+        "integrated_gravity_available": true,
+        "integration_since_first_observation": false,
+        "representation": "full",
+        "resource_id": "1292",
+        "total_gravity": [
+          0.0,
+          60.0
+        ]
+      },
+      {
+        "first_observed_step": 0,
+        "gravity_scale": 0.061224490404129,
+        "installed_acceleration": 60.0,
+        "integrated_gravity_available": true,
+        "integration_since_first_observation": false,
+        "representation": "full",
+        "resource_id": "1316",
+        "total_gravity": [
+          0.0,
+          60.0
+        ]
+      },
+      {
+        "first_observed_step": 0,
+        "gravity_scale": 0.061224490404129,
+        "installed_acceleration": 60.0,
+        "integrated_gravity_available": true,
+        "integration_since_first_observation": false,
+        "representation": "full",
+        "resource_id": "1328",
+        "total_gravity": [
+          0.0,
+          60.0
+        ]
+      },
+      {
+        "first_observed_step": 0,
+        "gravity_scale": 0.061224490404129,
+        "installed_acceleration": 60.0,
+        "integrated_gravity_available": true,
+        "integration_since_first_observation": false,
+        "representation": "full",
+        "resource_id": "1338",
+        "total_gravity": [
+          0.0,
+          60.0
+        ]
+      },
+      {
+        "first_observed_step": 0,
+        "gravity_scale": 0.061224490404129,
+        "installed_acceleration": 60.0,
+        "integrated_gravity_available": true,
+        "integration_since_first_observation": false,
+        "representation": "full",
+        "resource_id": "1348",
+        "total_gravity": [
+          0.0,
+          60.0
+        ]
+      },
+      {
+        "first_observed_step": 0,
+        "gravity_scale": 0.061224490404129,
+        "installed_acceleration": 60.0,
+        "integrated_gravity_available": true,
+        "integration_since_first_observation": false,
+        "representation": "full",
+        "resource_id": "1360",
+        "total_gravity": [
+          0.0,
+          60.0
+        ]
+      },
+      {
+        "first_observed_step": 0,
+        "gravity_scale": 0.061224490404129,
+        "installed_acceleration": 60.0,
+        "integrated_gravity_available": true,
+        "integration_since_first_observation": false,
+        "representation": "full",
+        "resource_id": "1380",
+        "total_gravity": [
+          0.0,
+          60.0
+        ]
+      },
+      {
+        "first_observed_step": 0,
+        "gravity_scale": 0.061224490404129,
+        "installed_acceleration": 60.0,
+        "integrated_gravity_available": true,
+        "integration_since_first_observation": false,
+        "representation": "full",
+        "resource_id": "1396",
+        "total_gravity": [
+          0.0,
+          60.0
+        ]
+      },
+      {
+        "first_observed_step": 0,
+        "gravity_scale": 0.061224490404129,
+        "installed_acceleration": 60.0,
+        "integrated_gravity_available": true,
+        "integration_since_first_observation": false,
+        "representation": "full",
+        "resource_id": "1412",
+        "total_gravity": [
+          0.0,
+          60.0
+        ]
+      }
+    ],
+    "scope": "actual uniform World2D field and full/compact RID acceleration60; trajectory qualification is separate",
+    "space_acceleration": 980.0,
+    "space_direction": [
+      0.0,
+      1.0
+    ]
+  },
+  "ok": true,
+  "platform": "Linux",
+  "project_path": "/workspace/scratch/eab29128e764/cybersand/godot/",
+  "recipe_gravity": 60.0,
+  "recipe_schema": "cybersand.objectshard004.shared-acceleration-scene.v1",
+  "scenario": 11,
+  "scene": "res://object_shard_m5_destruction.tscn",
+  "scene_key": "masonry-cascade",
+  "scene_path": "res://object_shard_m5_destruction.tscn",
+  "startup_failures": [],
+  "startup_notice": "Dry RedBrick structures. Native and compact routing use the existing material, geometry and capacity checks. Owner assessment v1 uses shared acceleration 60 cells/s\u00b2."
+}

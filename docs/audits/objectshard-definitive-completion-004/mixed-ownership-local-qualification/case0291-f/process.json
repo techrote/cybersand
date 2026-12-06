@@ -1,0 +1,34 @@
+{
+  "source": "fa9a296a926b50e2f7f19541962fd2607f90d250",
+  "tree": "0047f0aef6213e1a45d964f915a0ff112b4278c5",
+  "native_sha256": "74eab15c2f917b0c4f63f95351f615e7cededb3ce95c0e61fd6d276d63948d02",
+  "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+  "apparatus": {
+    "m5_004_0291_historical_owner.gd": "5ad69e33b018cb15c49be5575d4b383d2075ac57e044d2a9bc6180be37f0e1c7",
+    "m5_004_0291_trace_owner.gd": "0dc6012570df772b4fdbbd5178a163f5b599e7753f2c9ed61682ad27241995d2",
+    "m5_004_0291_trace_driver.gd": "aeeeea0aa14ebac15b356fb9bdcd1083d50f2e290edb164d06e48fd6700785a4"
+  },
+  "script_sha256": "aeeeea0aa14ebac15b356fb9bdcd1083d50f2e290edb164d06e48fd6700785a4",
+  "build_kind": "exploratory GCC14, source-matched native inputs",
+  "command": [
+    "/workspace/scratch/eab29128e764/toolchain/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+    "--headless",
+    "--audio-driver",
+    "Dummy",
+    "--path",
+    "/workspace/scratch/eab29128e764/objectshard-probe/godot",
+    "--script",
+    "res://m5_004_0291_trace_driver.gd",
+    "--",
+    "--rapier-production-owned"
+  ],
+  "started_utc": "2026-12-06T07:45:14.389783+00:00",
+  "returncode": 0,
+  "elapsed_seconds": 8.029215620999821,
+  "log_sha256": "41ebf1c007d8d2b0ed344c9f144d75bba1bd146e88e20f6487a4a985dacce677",
+  "uncompressed_bytes": 41803250,
+  "gzip_sha256": "d1a72114bc9070774193bd3f41684407efeed89808cdfc724835a22bc7c1197a",
+  "source_after": "fa9a296a926b50e2f7f19541962fd2607f90d250",
+  "runtime_sha_after": "74eab15c2f917b0c4f63f95351f615e7cededb3ce95c0e61fd6d276d63948d02"
+}

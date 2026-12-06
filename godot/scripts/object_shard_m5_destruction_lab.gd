@@ -89,6 +89,7 @@ var _compact_cut_last_frame: int = -1
 var _compact_cut_started_usec: int = 0
 var _compact_cut_pipeline: Array[Dictionary] = []
 var _compact_pending_message: String = ""
+var _shared_acceleration_scene: bool = false
 
 
 
@@ -97,6 +98,7 @@ func _ready() -> void:
 	_extent = Vector2i(512,256)
 	_population = 16
 	_lab_smoke = OS.get_cmdline_user_args().has("--m5-renaissance-smoke")
+	_shared_acceleration_scene = OS.get_cmdline_user_args().has("--objectshard004-shared-acceleration")
 	for argument: String in OS.get_cmdline_user_args():
 		if argument == "--m5-gallery":
 			_scenario = SceneGallery.FIRST_SCENARIO
@@ -128,6 +130,9 @@ func _ready() -> void:
 		"engine":Engine.get_version_info().string,"platform":OS.get_name(),"experimental":true,
 		"scenario":_active_scenario,"scene_key":_gallery_recipe.get("key","original-fixture"),
 		"startup_failures":_failures,"startup_notice":_notice.text,
+		"motion_contract":_owner.m5_motion_contract() if _owner != null else {},
+		"recipe_schema":_gallery_recipe.get("schema","original-fixture"),
+		"recipe_gravity":_gallery_recipe.get("gravity",60.0 if _shared_acceleration_scene else 156.0),
 		"display_observation":_display_observation()}))
 	if _lab_smoke:
 		_run_lab_smoke.call_deferred()
@@ -266,6 +271,15 @@ func _replace_world() -> void:
 	_view_focus_world = Vector2(_extent)*0.5
 	_view_picker.select(0)
 	_gallery_recipe = SceneGallery.recipe(_active_scenario)
+	if _shared_acceleration_scene and not _gallery_recipe.is_empty():
+		# A separately versioned owner assessment retains the original recipe.
+		_gallery_recipe = _gallery_recipe.duplicate(true)
+		_gallery_recipe["historical_schema"] = _gallery_recipe.schema
+		_gallery_recipe["historical_gravity"] = _gallery_recipe.gravity
+		_gallery_recipe["schema"] = "cybersand.objectshard004.shared-acceleration-scene.v1"
+		_gallery_recipe["gravity"] = 60.0
+		_gallery_recipe["domain"] = str(_gallery_recipe.domain).replace("Explicit slow-fall scene (gravity 24).", "Shared-acceleration recut assessment.")+" Owner assessment v1 uses shared acceleration 60 cells/s²."
+		_gallery_recipe["instructions"] = str(_gallery_recipe.instructions).replace("Slow-fall recutting:","Recutting:")
 	_gallery_authored_receipt.clear()
 	_gallery_support_group = 0
 	_paused = true
@@ -296,7 +310,9 @@ func _replace_world() -> void:
 		_stop("Native terrain setup was refused.")
 		return
 	_owner = MaterialOwner.new()
-	var admitted: Dictionary = _owner.initialize_material_owner(_host,_world,Rect2i(Vector2i.ZERO,_extent),float(_gallery_recipe.get("gravity",156.0)))
+	var admitted: Dictionary = _owner.initialize_material_owner(_host,_world,Rect2i(Vector2i.ZERO,_extent),
+		float(_gallery_recipe.get("gravity",60.0 if _shared_acceleration_scene else 156.0)),
+		"shared_uniform60" if _shared_acceleration_scene else "diagnostic_fixed60")
 	if not admitted.get("accepted",false):
 		_stop("The material owner refused initialization.")
 		return
@@ -1715,6 +1731,10 @@ func _policy_route_after_cut(id: int) -> Dictionary:
 	_selected = id
 	_batch_selection.clear()
 	var inspected: Dictionary = _inspect_renaissance_component()
+	var motion_contract: Dictionary = _owner.m5_motion_contract()
+	if not motion_contract.get("accepted",false) and inspected.has("native_refusals"):
+		inspected = inspected.duplicate(true)
+		inspected.native_refusals.append(str(motion_contract.reason))
 	var decision: Dictionary = RepresentationPolicy.route(inspected)
 	_record_renaissance_event("policy-route-candidate",decision)
 	if not decision.get("accepted",false):

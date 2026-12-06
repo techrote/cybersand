@@ -162,7 +162,21 @@ def observe(row, compact, full_resources, full_payload, identity, known, expecte
     hard={(x,y) for x in range(512) for y in range(220,224)}
     if site_materials[5]==0:hard.remove(POINTS[5])
     hard.update(POINTS[i] for i in range(5) if site_materials[i])
-    hard.update(value[0] for value in claims.values())
+    contact=row["status"].get("native_contact")
+    if contact is None:
+        require("motion_preparation_pending" not in row["status"] and
+                "motion_owner_commit_pending" not in row["status"],
+                "Mixed historical/current native contact contract")
+        # Preserve the historical static-hard readback as historical evidence.
+        hard.update(value[0] for value in claims.values())
+    else:
+        require(contact.get("contract")=="cybersand.m5.native-coherent-contact.v1",
+                "Unknown native/coherent material ownership contract")
+        require(not hard.intersection(value[0] for value in claims.values()),
+                "Live native motion occupies independently authored static terrain")
+        # Each claim has already been independently matched to its live serial,
+        # exact World payload and mutation witness above. Installing it again
+        # as static Rapier terrain would give moving matter infinite mass.
     terrain=terrain_readback(row,hard if terrain_current else None,missing_id)
     return inv,claims,terrain
 
@@ -484,6 +498,13 @@ def adverse(report):
     def case(value):return value["records"][0]
     def edit(value,index=0):return case(value)["edits"][index]
     def missing(value):return next(p for p in case(value)["refusals"] if p["name"]=="actual_missing_terrain_node")
+    def moving_static_duplicate(value):
+        row=case(value)["intervals"][0];claim=row["live_native"][0]
+        x,y=claim["x"],claim["y"];tile_id=y//64*8+x//64
+        actual=next(t for t in row["terrain"] if t["id"]==tile_id)
+        native=next(t for t in row["full_snapshot"]["terrain_chunks"] if t["id"]==tile_id)
+        actual["shapes"].append({"type":4,"basis":[1,0,0,1],"rectangle":[x,y,1,1],"shape_rid":"999999"})
+        native["rectangles"].extend([x,y,1,1])
     controls={
         "lost_full_payload":lambda d:case(d)["final"]["inventory"]["coherent_atoms"].pop(),
         "changed_compact_material":lambda d:case(d)["intervals"][0]["inventory"]["micro_slots"][0]["inventory"][0].update(material=7),
@@ -520,6 +541,11 @@ def adverse(report):
         "incomplete_resource_shutdown":lambda d:case(d)["whole_owner_retirement"]["m5_micro_resource_retirement"]["resources"].pop(),
         "invented_natural_retirement":lambda d:case(d)["whole_owner_retirement"]["m5_micro_resource_retirement"]["resources"][0].update(natural_material_retirement=True),
     }
+    if "native_contact" in case(report)["intervals"][0]["status"]:
+        controls.update({
+            "moving_claim_duplicated_as_static_terrain":moving_static_duplicate,
+            "unknown_native_ownership_contract":lambda d:case(d)["intervals"][0]["status"]["native_contact"].update(contract="unqualified"),
+        })
     refused=[]
     for name,mutate in controls.items():
         changed=copy.deepcopy(report);mutate(changed)

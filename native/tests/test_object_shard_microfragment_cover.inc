@@ -125,10 +125,12 @@ void m5_microfragment_alternate_cover_is_exact_and_compatible() {
     }
     compare(capture(65535,65535,{0,65534U,4294836224U}));
     auto bad=capture(4,4,{0,1});bad.atoms.push_back(bad.atoms[0]);compare(bad);
-    for (const auto material:{Material::Wood,Material::SteelPlate,Material::Water}) {
+    for (const auto material:{Material::Wood,Material::SteelPlate,Material::Water,Material::Sand,
+            Material::Acid,Material::Lava,Material::Fire,Material::Smoke}) {
         bad=capture(4,4,{0,1});bad.atoms[0].payload.material=material;compare(bad);
     }
     bad=capture(4,4,{0,1});bad.atoms[0].payload.state_a=1;compare(bad);
+    bad=capture(4,4,{0,1});bad.atoms[0].payload.state_b=1;compare(bad);
     bad=capture(4,4,{0,1});bad.atoms[0].payload.temperature=201;compare(bad);
     bad=capture(4,4,{0,16});compare(bad);
     bad=capture(65,1,{});for (std::uint32_t at=0;at<65;++at) {

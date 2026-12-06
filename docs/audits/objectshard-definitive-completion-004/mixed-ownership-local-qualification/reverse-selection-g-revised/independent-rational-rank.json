@@ -1,0 +1,225 @@
+{
+  "schema": "cybersand.objectshard.reverse-owner-selection.exact-rational-rank.v1",
+  "geometry": "exact rational expressions over authenticated binary64 pose/trigonometric input; unit-square SAT interval oracle independent of production conservative advancement",
+  "cases": 24,
+  "rank_passes": 24,
+  "records": [
+    {
+      "case_id": "M5-reverse-owner-selection-v1-mask-miss-order0-s1-w1",
+      "exact_binary64_input_rational_rank_correct": true,
+      "actual_recipient_correct": true,
+      "upper_exact_entry": null,
+      "lower_exact_entry": 0.8752989846710361,
+      "reported_entry": 0.8752989846710388,
+      "coherent_transforms_unchanged": true
+    },
+    {
+      "case_id": "M5-reverse-owner-selection-v1-mask-miss-order0-s1-w2",
+      "exact_binary64_input_rational_rank_correct": true,
+      "actual_recipient_correct": true,
+      "upper_exact_entry": null,
+      "lower_exact_entry": 0.8752989846710361,
+      "reported_entry": 0.8752989846710388,
+      "coherent_transforms_unchanged": true
+    },
+    {
+      "case_id": "M5-reverse-owner-selection-v1-mask-miss-order0-s4-w1",
+      "exact_binary64_input_rational_rank_correct": true,
+      "actual_recipient_correct": true,
+      "upper_exact_entry": null,
+      "lower_exact_entry": 0.8179816099597055,
+      "reported_entry": 0.8179816099597038,
+      "coherent_transforms_unchanged": true
+    },
+    {
+      "case_id": "M5-reverse-owner-selection-v1-mask-miss-order0-s4-w2",
+      "exact_binary64_input_rational_rank_correct": true,
+      "actual_recipient_correct": true,
+      "upper_exact_entry": null,
+      "lower_exact_entry": 0.8179816099597055,
+      "reported_entry": 0.8179816099597038,
+      "coherent_transforms_unchanged": true
+    },
+    {
+      "case_id": "M5-reverse-owner-selection-v1-mask-miss-order0-s16-w1",
+      "exact_binary64_input_rational_rank_correct": true,
+      "actual_recipient_correct": true,
+      "upper_exact_entry": null,
+      "lower_exact_entry": 0.8125,
+      "reported_entry": 0.8124999999999982,
+      "coherent_transforms_unchanged": true
+    },
+    {
+      "case_id": "M5-reverse-owner-selection-v1-mask-miss-order0-s16-w2",
+      "exact_binary64_input_rational_rank_correct": true,
+      "actual_recipient_correct": true,
+      "upper_exact_entry": null,
+      "lower_exact_entry": 0.8125,
+      "reported_entry": 0.8124999999999982,
+      "coherent_transforms_unchanged": true
+    },
+    {
+      "case_id": "M5-reverse-owner-selection-v1-mask-miss-order1-s1-w1",
+      "exact_binary64_input_rational_rank_correct": true,
+      "actual_recipient_correct": true,
+      "upper_exact_entry": null,
+      "lower_exact_entry": 0.8144310437930031,
+      "reported_entry": 0.8144310437930021,
+      "coherent_transforms_unchanged": true
+    },
+    {
+      "case_id": "M5-reverse-owner-selection-v1-mask-miss-order1-s1-w2",
+      "exact_binary64_input_rational_rank_correct": true,
+      "actual_recipient_correct": true,
+      "upper_exact_entry": null,
+      "lower_exact_entry": 0.8144310437930031,
+      "reported_entry": 0.8144310437930021,
+      "coherent_transforms_unchanged": true
+    },
+    {
+      "case_id": "M5-reverse-owner-selection-v1-mask-miss-order1-s4-w1",
+      "exact_binary64_input_rational_rank_correct": true,
+      "actual_recipient_correct": true,
+      "upper_exact_entry": null,
+      "lower_exact_entry": 0.8125,
+      "reported_entry": 0.8124999999999982,
+      "coherent_transforms_unchanged": true
+    },
+    {
+      "case_id": "M5-reverse-owner-selection-v1-mask-miss-order1-s4-w2",
+      "exact_binary64_input_rational_rank_correct": true,
+      "actual_recipient_correct": true,
+      "upper_exact_entry": null,
+      "lower_exact_entry": 0.8125,
+      "reported_entry": 0.8124999999999982,
+      "coherent_transforms_unchanged": true
+    },
+    {
+      "case_id": "M5-reverse-owner-selection-v1-mask-miss-order1-s16-w1",
+      "exact_binary64_input_rational_rank_correct": true,
+      "actual_recipient_correct": true,
+      "upper_exact_entry": null,
+      "lower_exact_entry": 0.8125,
+      "reported_entry": 0.8124999999999982,
+      "coherent_transforms_unchanged": true
+    },
+    {
+      "case_id": "M5-reverse-owner-selection-v1-mask-miss-order1-s16-w2",
+      "exact_binary64_input_rational_rank_correct": true,
+      "actual_recipient_correct": true,
+      "upper_exact_entry": null,
+      "lower_exact_entry": 0.8125,
+      "reported_entry": 0.8124999999999982,
+      "coherent_transforms_unchanged": true
+    },
+    {
+      "case_id": "M5-reverse-owner-selection-v1-later-mask-order0-s1-w1",
+      "exact_binary64_input_rational_rank_correct": true,
+      "actual_recipient_correct": true,
+      "upper_exact_entry": 0.9375,
+      "lower_exact_entry": 0.8125,
+      "reported_entry": 0.8125,
+      "coherent_transforms_unchanged": true
+    },
+    {
+      "case_id": "M5-reverse-owner-selection-v1-later-mask-order0-s1-w2",
+      "exact_binary64_input_rational_rank_correct": true,
+      "actual_recipient_correct": true,
+      "upper_exact_entry": 0.9375,
+      "lower_exact_entry": 0.8125,
+      "reported_entry": 0.8125,
+      "coherent_transforms_unchanged": true
+    },
+    {
+      "case_id": "M5-reverse-owner-selection-v1-later-mask-order0-s4-w1",
+      "exact_binary64_input_rational_rank_correct": true,
+      "actual_recipient_correct": true,
+      "upper_exact_entry": 0.9375,
+      "lower_exact_entry": 0.8125,
+      "reported_entry": 0.8125,
+      "coherent_transforms_unchanged": true
+    },
+    {
+      "case_id": "M5-reverse-owner-selection-v1-later-mask-order0-s4-w2",
+      "exact_binary64_input_rational_rank_correct": true,
+      "actual_recipient_correct": true,
+      "upper_exact_entry": 0.9375,
+      "lower_exact_entry": 0.8125,
+      "reported_entry": 0.8125,
+      "coherent_transforms_unchanged": true
+    },
+    {
+      "case_id": "M5-reverse-owner-selection-v1-later-mask-order0-s16-w1",
+      "exact_binary64_input_rational_rank_correct": true,
+      "actual_recipient_correct": true,
+      "upper_exact_entry": 0.9375,
+      "lower_exact_entry": 0.8125,
+      "reported_entry": 0.8125,
+      "coherent_transforms_unchanged": true
+    },
+    {
+      "case_id": "M5-reverse-owner-selection-v1-later-mask-order0-s16-w2",
+      "exact_binary64_input_rational_rank_correct": true,
+      "actual_recipient_correct": true,
+      "upper_exact_entry": 0.9375,
+      "lower_exact_entry": 0.8125,
+      "reported_entry": 0.8125,
+      "coherent_transforms_unchanged": true
+    },
+    {
+      "case_id": "M5-reverse-owner-selection-v1-later-mask-order1-s1-w1",
+      "exact_binary64_input_rational_rank_correct": true,
+      "actual_recipient_correct": true,
+      "upper_exact_entry": 0.9375,
+      "lower_exact_entry": 0.8125,
+      "reported_entry": 0.8125,
+      "coherent_transforms_unchanged": true
+    },
+    {
+      "case_id": "M5-reverse-owner-selection-v1-later-mask-order1-s1-w2",
+      "exact_binary64_input_rational_rank_correct": true,
+      "actual_recipient_correct": true,
+      "upper_exact_entry": 0.9375,
+      "lower_exact_entry": 0.8125,
+      "reported_entry": 0.8125,
+      "coherent_transforms_unchanged": true
+    },
+    {
+      "case_id": "M5-reverse-owner-selection-v1-later-mask-order1-s4-w1",
+      "exact_binary64_input_rational_rank_correct": true,
+      "actual_recipient_correct": true,
+      "upper_exact_entry": 0.9375,
+      "lower_exact_entry": 0.8125,
+      "reported_entry": 0.8125,
+      "coherent_transforms_unchanged": true
+    },
+    {
+      "case_id": "M5-reverse-owner-selection-v1-later-mask-order1-s4-w2",
+      "exact_binary64_input_rational_rank_correct": true,
+      "actual_recipient_correct": true,
+      "upper_exact_entry": 0.9375,
+      "lower_exact_entry": 0.8125,
+      "reported_entry": 0.8125,
+      "coherent_transforms_unchanged": true
+    },
+    {
+      "case_id": "M5-reverse-owner-selection-v1-later-mask-order1-s16-w1",
+      "exact_binary64_input_rational_rank_correct": true,
+      "actual_recipient_correct": true,
+      "upper_exact_entry": 0.9375,
+      "lower_exact_entry": 0.8125,
+      "reported_entry": 0.8125,
+      "coherent_transforms_unchanged": true
+    },
+    {
+      "case_id": "M5-reverse-owner-selection-v1-later-mask-order1-s16-w2",
+      "exact_binary64_input_rational_rank_correct": true,
+      "actual_recipient_correct": true,
+      "upper_exact_entry": 0.9375,
+      "lower_exact_entry": 0.8125,
+      "reported_entry": 0.8125,
+      "coherent_transforms_unchanged": true
+    }
+  ],
+  "original_405_credit": false
+}

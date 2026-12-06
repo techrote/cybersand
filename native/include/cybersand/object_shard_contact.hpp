@@ -163,6 +163,11 @@ struct PocketWitness {
         Vec reference = {}) noexcept {
     if (fraction<=0) return before;
     if (fraction>=1) return after;
+    // At fixed orientation COM-linear and origin-linear motion are identical.
+    // Avoid an unnecessary COM transform/subtraction round trip: fixed-axis
+    // translation has an affine path even when the storage origin is remote.
+    if(before.angle==after.angle)return {before.x+(after.x-before.x)*fraction,
+        before.y+(after.y-before.y)*fraction,before.angle};
     const auto first=to_world(frame(before),reference),last=to_world(frame(after),reference);
     const auto angle=before.angle+(after.angle-before.angle)*fraction;
     const auto cosine=std::cos(angle),sine=std::sin(angle);
@@ -195,8 +200,9 @@ struct PocketWitness {
         static_cast<std::int64_t>(std::floor(bounds.max_y)), true};
 }
 
-// Exact four-axis SAT for the rotated local unit square against a World unit
-// square. Positive-area overlap and touching are deliberately separate modes.
+// Four-axis SAT for binary64 reconstructed geometry, with no geometric margin.
+// Positive-area overlap and touching are deliberately separate modes; a fixed
+// epsilon would discard real narrow overlap or admit a genuinely separated cell.
 [[nodiscard]] inline bool cell_overlap(const Frame& value, std::uint16_t local_x,
         std::uint16_t local_y, std::int64_t world_x, std::int64_t world_y,
         bool include_touch = false) noexcept {
@@ -206,10 +212,13 @@ struct PocketWitness {
     const auto dx = static_cast<double>(world_x) + 0.5 - center.x;
     const auto dy = static_cast<double>(world_y) + 0.5 - center.y;
     const auto radius = 0.5 + 0.5 * (std::abs(value.cosine) + std::abs(value.sine));
-    const auto limit = include_touch ? radius + kEpsilon : radius - kEpsilon;
-    return std::abs(dx) < limit && std::abs(dy) < limit &&
-        std::abs(dx * value.cosine + dy * value.sine) < limit &&
-        std::abs(-dx * value.sine + dy * value.cosine) < limit;
+    const auto local_dx = std::abs(dx * value.cosine + dy * value.sine);
+    const auto local_dy = std::abs(-dx * value.sine + dy * value.cosine);
+    if (include_touch)
+        return std::abs(dx) <= radius && std::abs(dy) <= radius &&
+            local_dx <= radius && local_dy <= radius;
+    return std::abs(dx) < radius && std::abs(dy) < radius &&
+        local_dx < radius && local_dy < radius;
 }
 
 [[nodiscard]] inline Sweep plan_sweep(Pose before, Pose after, MotionDomain domain,

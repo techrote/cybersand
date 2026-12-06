@@ -18,7 +18,7 @@ func envelope_fixture(workers: int) -> Dictionary:
 	world.set_simulation_window_enabled(false)
 	check(world.diagnostic_fill_rect(Vector2i(0,220),Vector2i(512,4),1),"envelope actual supporting terrain")
 	check(world.simulation_tick(),"envelope initial native boundary")
-	if not check(owner.initialize_material_owner(host,world,Rect2i(0,0,512,256),0.0).get("accepted",false),"envelope one selected owner"):
+	if not check(owner.initialize_material_owner(host,world,Rect2i(0,0,512,256),0.0,"diagnostic_fixed60").get("accepted",false),"envelope one selected owner"):
 		return value
 	for index: int in range(5):
 		var origin := Vector2i(20+index*90,40)

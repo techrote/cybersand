@@ -1,0 +1,10 @@
+{
+  "qualification": "EXPLORATORY_LOCAL_COMPILER_DRIFT_NOT_FINAL_ADMISSION",
+  "native_source": "978bb44064708966e04e2111031e333a791c5871",
+  "native_tree": "f57c97461364d730d6523ed9ed8a7e55fd37e056",
+  "script_commit": "978bb44064708966e04e2111031e333a791c5871",
+  "native_sha256": "4519a2e5b24462e1fd68929ab9c26acfea11e1169ae1e8cb72f92eec18e9b793",
+  "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0"
+}

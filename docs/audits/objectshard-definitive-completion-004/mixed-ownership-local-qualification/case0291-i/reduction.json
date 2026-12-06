@@ -1,0 +1,231 @@
+{
+  "case_id": "M5-v1-0291-32-compact-43-rest",
+  "checks": 994,
+  "distinct_live_serials": 32,
+  "executions": [
+    {
+      "completed_intervals": 120,
+      "completed_segments": 1920,
+      "representation": "full"
+    },
+    {
+      "completed_intervals": 120,
+      "completed_segments": 1920,
+      "representation": "native"
+    }
+  ],
+  "failures": [],
+  "geometry_scope": "exact rational clipping of binary64-reconstructed exported pose vertices; no occupancy epsilon",
+  "historical_frontier": [
+    {
+      "claim31": {
+        "mask": 0,
+        "payload": {
+          "material": 43,
+          "material_name": "red-brick",
+          "ok": true,
+          "owner": "World",
+          "position": "(64, 87)",
+          "state_a": 0,
+          "state_b": 0,
+          "temperature": 200
+        },
+        "position": [
+          64,
+          87
+        ],
+        "serial": "31",
+        "stored_material": 43,
+        "velocity_q": [
+          0.0,
+          4.0
+        ]
+      },
+      "claims": 32,
+      "point_mask": 0,
+      "point_payload": {
+        "material": 43,
+        "material_name": "red-brick",
+        "ok": true,
+        "owner": "World",
+        "position": "(64, 87)",
+        "state_a": 0,
+        "state_b": 0,
+        "temperature": 200
+      },
+      "solver": [
+        {
+          "geometry_revision": 3,
+          "id": "1",
+          "pose": [
+            39.0,
+            87.0,
+            1.126901565839944e-06
+          ],
+          "rid": "128",
+          "velocity": [
+            -2.3280638528078157e-10,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "step": 1457,
+      "tick": 92
+    },
+    {
+      "claim31": {
+        "mask": 0,
+        "payload": {
+          "material": 43,
+          "material_name": "red-brick",
+          "ok": true,
+          "owner": "World",
+          "position": "(64, 87)",
+          "state_a": 0,
+          "state_b": 0,
+          "temperature": 200
+        },
+        "position": [
+          64,
+          87
+        ],
+        "serial": "31",
+        "stored_material": 43,
+        "velocity_q": [
+          0.0,
+          4.0
+        ]
+      },
+      "claims": 32,
+      "point_mask": 0,
+      "point_payload": {
+        "material": 43,
+        "material_name": "red-brick",
+        "ok": true,
+        "owner": "World",
+        "position": "(64, 87)",
+        "state_a": 0,
+        "state_b": 0,
+        "temperature": 200
+      },
+      "solver": [
+        {
+          "geometry_revision": 3,
+          "id": "1",
+          "pose": [
+            39.0,
+            87.0,
+            1.140803647103894e-06
+          ],
+          "rid": "128",
+          "velocity": [
+            -2.3280638528078157e-10,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "step": 1458,
+      "tick": 92
+    },
+    {
+      "claim31": {
+        "mask": 0,
+        "payload": {
+          "material": 43,
+          "material_name": "red-brick",
+          "ok": true,
+          "owner": "World",
+          "position": "(64, 87)",
+          "state_a": 0,
+          "state_b": 0,
+          "temperature": 200
+        },
+        "position": [
+          64,
+          87
+        ],
+        "serial": "31",
+        "stored_material": 43,
+        "velocity_q": [
+          0.0,
+          4.0
+        ]
+      },
+      "claims": 32,
+      "point_mask": 0,
+      "point_payload": {
+        "material": 43,
+        "material_name": "red-brick",
+        "ok": true,
+        "owner": "World",
+        "position": "(64, 87)",
+        "state_a": 0,
+        "state_b": 0,
+        "temperature": 200
+      },
+      "solver": [
+        {
+          "geometry_revision": 3,
+          "id": "1",
+          "pose": [
+            39.0,
+            86.99999237060547,
+            1.3354327847991954e-06
+          ],
+          "rid": "128",
+          "velocity": [
+            -2.3280638528078157e-10,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "step": 1472,
+      "tick": 92
+    }
+  ],
+  "native_boundaries": 630,
+  "original_three_representation_equivalence": false,
+  "positive_area_claim_intersections": 0,
+  "protected_claim_violations": 0,
+  "rational_claim_geometry_checks": 4896,
+  "revocations": 0,
+  "runtime": {
+    "apparatus": {
+      "m5_004_0291_historical_owner.gd": "5ad69e33b018cb15c49be5575d4b383d2075ac57e044d2a9bc6180be37f0e1c7",
+      "m5_004_0291_trace_driver.gd": "aeeeea0aa14ebac15b356fb9bdcd1083d50f2e290edb164d06e48fd6700785a4",
+      "m5_004_0291_trace_owner.gd": "0dc6012570df772b4fdbbd5178a163f5b599e7753f2c9ed61682ad27241995d2"
+    },
+    "build_kind": "exploratory GCC14, source-matched native inputs",
+    "command": [
+      "/workspace/scratch/eab29128e764/toolchain/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+      "--headless",
+      "--audio-driver",
+      "Dummy",
+      "--path",
+      "/workspace/scratch/eab29128e764/objectshard-probe/godot",
+      "--script",
+      "res://m5_004_0291_trace_driver.gd",
+      "--",
+      "--rapier-production-owned"
+    ],
+    "elapsed_seconds": 7.904684527999052,
+    "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "gzip_sha256": "b133cd0aa53d4918bc765fd4f5d01b2594f867e3c31621003d1fb6e256210a60",
+    "log_sha256": "bbc29755506e70d23d838003bd1a3172a122c9e64defbbc61720dc018441a78d",
+    "native_sha256": "6a3efd8efbac990cec6e6f0973692a7b0c5654eaf28017e7df03e94ad49cc13e",
+    "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+    "returncode": 0,
+    "runtime_sha_after": "6a3efd8efbac990cec6e6f0973692a7b0c5654eaf28017e7df03e94ad49cc13e",
+    "script_sha256": "aeeeea0aa14ebac15b356fb9bdcd1083d50f2e290edb164d06e48fd6700785a4",
+    "source": "77ea0817d871c9f195e9b123da1f2e3d5573e5e0",
+    "source_after": "77ea0817d871c9f195e9b123da1f2e3d5573e5e0",
+    "started_utc": "2026-12-06T08:45:20.953912+00:00",
+    "tree": "ea36d5b297c3b6f7c076c90149b6b48af0a94242",
+    "uncompressed_bytes": 42168087
+  },
+  "schema": "cybersand.objectshard.case0291.segment-reduction.v4",
+  "unique_native_boundaries": 153
+}

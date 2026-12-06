@@ -52,6 +52,8 @@ from reduce_destruction_tools import reduce_report as reduce_destruction_tools, 
 from reduce_native_authoring import reduce_report as reduce_native_authoring, adverse as native_authoring_adverse
 from reduce_matched_contacts import reduce_report as reduce_matched_contacts, adverse as matched_contacts_adverse
 from reduce_representation_policy import reduce_report as reduce_representation_policy, adverse as representation_policy_adverse
+from reduce_shared_acceleration import reduce_report as reduce_shared_acceleration, adverse as shared_acceleration_adverse
+from reduce_shared_gravity_adverses import reduce_report as reduce_shared_gravity_adverses, adverse as shared_gravity_adverses_adverse
 from reduce_brick_crumble import reduce_report as reduce_brick_crumble, adverse as brick_crumble_adverse
 from reduce_original_input_refusal import reduce_report as reduce_original_input_refusal, adverse as original_input_refusal_adverse
 from reduce_native_foundation import expected_cases as foundation_cases, reduce_log as reduce_foundation, adverse as foundation_adverse
@@ -178,7 +180,9 @@ def native(args):
         ("original-capture",[lab+"/native_capture_witness.cpp","native/src/object_shard.cpp"]),
         ("canonical-capture",["tools/objectshard_m5/synthesis_qualification/capture_witness.cpp","native/src/object_shard.cpp"]),
         ("micro-destination-contract",["tools/objectshard_m5/microfragment_convergence/destination_test.cpp"]),
-        ("native-contact-independent-science",["tools/objectshard_m5/native_debris/native_contact_science.cpp"])]:
+        ("native-contact-independent-science",["tools/objectshard_m5/native_debris/native_contact_science.cpp"]),
+        ("native-chain-axes-independent-science",["tools/objectshard_m5/native_debris/native_chain_axes_science.cpp"]),
+        ("native-peer-integer-science",["tools/objectshard_m5/native_debris/peer_integer_science.cpp"])]:
         binary=out/(name+suffix)
         command=[compiler,*flags,*files]+(["/Fe:"+str(binary)] if mode=="msvc" else ["-o",str(binary)])
         records.append(compile_native("compile-"+name,command,out))
@@ -190,6 +194,10 @@ def native(args):
         [sys.executable,"-m","unittest","discover","-s",str(HERE),"-p","test_*.py","-v"],out,cwd=HERE))
     records.append(execute("common-registry",[sys.executable,HERE/"common_register.py",
         "--output",out/"common-405-register.json"],out))
+    if mode!="sanitizer":
+        records.append(execute("cumulative-material-boundary",[sys.executable,
+            HERE/"cumulative_material_boundary.py","--compiler",compiler,
+            "--output",out/"cumulative-material-boundary"],out,600))
     if mode=="msvc":
         objects=out/"objectshard-objects";objects.mkdir(exist_ok=True)
         object_files=[]
@@ -229,6 +237,11 @@ def native(args):
         [compiler,*flags,"tools/objectshard_m5/native_debris/world_renaissance_probe.cpp",*object_files]+
         (["/Fe:"+str(renaissance)] if mode=="msvc" else ["-o",str(renaissance)]),out))
     records.append(execute_native("native-renaissance-owner",renaissance,out,1200))
+    peers=out/("native-peer-qualification"+suffix)
+    records.append(compile_native("compile-native-peer-qualification",
+        [compiler,*flags,"tools/objectshard_m5/native_debris/world_peer_qualification.cpp",*object_files]+
+        (["/Fe:"+str(peers)] if mode=="msvc" else ["-o",str(peers)]),out))
+    records.append(execute_native("native-peer-qualification",peers,out,1200))
     if mode != "sanitizer":
         performance=out/("native-ballistic-performance"+suffix)
         include=["/I","tools/objectshard_m5/native_debris"] if mode=="msvc" else ["-Itools/objectshard_m5/native_debris"]
@@ -513,6 +526,12 @@ def engine(args):
             elif marker=="M5_RENAISSANCE_MATCHED_CONTACTS_RESULT":
                 reduction=reduce_matched_contacts(report)
                 reduction["adverse_controls"]=matched_contacts_adverse(report)
+            elif marker=="M5_SHARED_GRAVITY_ADVERSES_RESULT":
+                reduction=reduce_shared_gravity_adverses(report)
+                reduction["adverse_controls"]=shared_gravity_adverses_adverse(report)
+            elif marker=="M5_SHARED_ACCELERATION_RESULT":
+                reduction=reduce_shared_acceleration(report)
+                reduction["adverse_controls"]=shared_acceleration_adverse(report)
             elif marker=="M5_RENAISSANCE_POLICY_RESULT":
                 reduction=reduce_representation_policy(report)
                 reduction["adverse_controls"]=representation_policy_adverse(report)

@@ -20,6 +20,9 @@ void claims(World& w,const lane::Lane& motion,unsigned material,bool rational){
         <<",\"admitted\":"<<s.admitted<<",\"deposited\":"<<s.deposited<<",\"revoked\":"<<s.revoked
         <<",\"gravity_q\":"<<s.gravity_y<<",\"launch_q\":["<<s.launch_x<<','<<s.launch_y<<']';
     if(rational)std::cout<<",\"contacts\":"<<s.contacts<<",\"momentum\":["<<s.gravity_y<<','<<s.clamp_y<<','<<s.contact_x<<','<<s.contact_y<<','<<s.revoked_x<<','<<s.revoked_y<<']';
+    if(rational)std::cout<<",\"peer_policy\":\""<<motion.contact_law()<<"\",\"peer_work\":["
+        <<s.peer_projection_passes<<','<<s.peer_pair_queries<<','<<s.peer_projection_cells<<','<<s.peer_sweep_impulses<<','
+        <<s.peer_position_corrections<<','<<s.peer_maximum_position_correction_q<<','<<s.peer_path_misses<<','<<s.peer_contact_holds<<']';
     std::cout<<",\"claims\":[";
     bool first=true;
     for(const auto& p:obs.motion){
@@ -98,7 +101,10 @@ int main(int argc,char** argv){
             // physical acknowledgement. Exactly one real World tick.
             for(int k=0;k<segments;++k)require(c.accept_motion({}).outcome==os::Outcome::Accepted,"Empty native composition refused");
             require(c.begin_owner_world_tick().outcome==os::Outcome::Accepted,"Native tick begin");
-            require(motion.begin_interval(static_cast<unsigned>(segments)),"Debris tick begin");
+            const auto began=motion.begin_interval(static_cast<unsigned>(segments));
+            if(!began)std::cerr<<"NATIVE_HOLD case="<<id<<" interval="<<i<<" sweep_holds="<<motion.stats().peer_sweep_holds
+                <<" peer_holds="<<motion.stats().peer_contact_holds<<" owner_holds="<<motion.stats().owner_contact_holds<<'\n';
+            require(began,"Debris tick begin");
             (void)w.tick();
             require(c.after_owner_world_tick().outcome==os::Outcome::Accepted,"Native tick after");
             require(motion.finish_interval(),"Debris tick finish");

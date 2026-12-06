@@ -31,6 +31,41 @@ FULL_FIELDS = {
 }
 
 
+def additional_receipt_assertions(status):
+    """Count explicit new full-evidence fields; retain every original check."""
+    extra=0
+    if "native_contact" in status:
+        contact=status["native_contact"]
+        require(contact.get("contract")=="cybersand.m5.native-coherent-contact.v1" and
+            all(contact.get(key) is False for key in
+                ("bound","prepared","applied","held","pending_reciprocal_receipt")) and
+            contact.get("hold_reason")=="" and contact.get("receipts")==[] and
+            all(digest_value(contact.get(key))==0 for key in
+                ("native_tick","applied_tick","owners","contacts","lifetime_contacts",
+                 "lifetime_holds","lifetime_mask_misses","receipt_capacity","receipt_memory_bytes")),
+            "Zero-time preparation has an unexpected native contact boundary")
+        extra+=1
+        if "debris_stats" in status:
+            require(status.get("motion_preparation_pending") is False and
+                status.get("motion_owner_commit_pending") is False,
+                "Zero-time preparation has pending native contact custody")
+            extra+=2
+        else:
+            require("motion_preparation_pending" not in status and "motion_owner_commit_pending" not in status,
+                "Compact-only preparation acquired a native motion lane")
+    else:
+        require("motion_preparation_pending" not in status and "motion_owner_commit_pending" not in status,
+            "Native motion frontier fields have no matching contact contract")
+    wake=("continuing_support_wake_full_count","continuing_support_wake_compact_count",
+        "continuing_support_wake_conservative")
+    if any(key in status for key in wake):
+        require(all(key in status for key in wake) and
+            digest_value(status[wake[0]])==digest_value(status[wake[1]])==0 and status[wake[2]] is False,
+            "Preparation acquired an unrequested support-withdrawal transaction")
+        extra+=3
+    return extra
+
+
 def full_response(result, actual):
     require(isinstance(result, dict) and isinstance(actual, dict) and
             FULL_FIELDS <= result.keys() and FULL_FIELDS <= actual.keys() and
@@ -109,7 +144,8 @@ def reduce_report(report):
                     "New pending-motion fields are not a fresh reconciled empty frontier")
             motion_additions += 2
     require(motion_additions in (0, 6), "Incomplete pending-motion full-receipt population")
-    expected_checks = 847+additions+motion_additions
+    receipt_additions=sum(additional_receipt_assertions(item) for item in frontiers)
+    expected_checks = 847+additions+motion_additions+receipt_additions
     require(integer(report.get("checks"), "fixture assertions",expected_checks,expected_checks)==expected_checks,
             "Original and independently counted additional full-receipt assertions changed")
     require(row.get("bounded_full_evidence_requested") is False and
@@ -202,7 +238,9 @@ def reduce_report(report):
     require(final == inventory(row["completed_observation"]["inventory"]),
             "Final global material observation differs from actual completed custody")
     return {"schema": "cybersand.m5.fast-return-independent-reduction.v1", "ok": True,
-            "fixture_checks": 847, "deferred_frontiers": list(STAGES), "known_native_prefix": 4,
+            "fixture_checks": expected_checks, "historical_fixture_checks":847,
+            "additional_receipt_checks":receipt_additions,
+            "deferred_frontiers": list(STAGES), "known_native_prefix": 4,
             "remaining_native_suffix": 5, "complete_material_count": initial["complete"][43],
             "exact_source_partition": transfer, "full_external_evidence": "PASS",
             "actual_physical_refusal": "PASS", "stale_prefix_no_write": "PASS",
@@ -241,6 +279,14 @@ def adverse_controls(report):
             ("concealed_pending_reconciliation_failure",lambda r:last(r)["stale_after"]["status"]["last_credit_progress"].__setitem__("motion_reconciled",False)),
             ("stale_pending_motion_frontier",lambda r:last(r)["invalid_after"]["status"].__setitem__("motion_frontier","99999")),
         ])
+    if "native_contact" in last(report)["prepared_observation"]["status"]:
+        controls.extend([
+            ("unexpected_preparation_contact",lambda r:last(r)["prepared_observation"]["status"]["native_contact"].update(prepared=True)),
+            ("missing_native_contact_frontier",lambda r:last(r)["prepared_observation"]["status"].pop("motion_owner_commit_pending")),
+            ("invented_reciprocal_receipt",lambda r:last(r)["prepared_observation"]["status"]["native_contact"]["receipts"].append({})),
+        ])
+    if "continuing_support_wake_full_count" in last(report)["prepared_observation"]["status"]:
+        controls.append(("unrequested_support_wake",lambda r:last(r)["prepared_observation"]["status"].update(continuing_support_wake_full_count=1)))
     refused = []
     for name, mutate in controls:
         changed = copy.deepcopy(report)

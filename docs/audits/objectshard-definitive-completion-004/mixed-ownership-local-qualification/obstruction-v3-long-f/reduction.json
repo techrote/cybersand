@@ -1,0 +1,101 @@
+{
+  "schema": "cybersand.objectshard.obstructed-deposition.v3.long120.reduction",
+  "source": {
+    "source": "fa9a296a926b50e2f7f19541962fd2607f90d250",
+    "tree": "0047f0aef6213e1a45d964f915a0ff112b4278c5",
+    "native_sha256": "74eab15c2f917b0c4f63f95351f615e7cededb3ce95c0e61fd6d276d63948d02",
+    "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+    "apparatus": {
+      "m5_004_obstruction_long120.gd": "4ae3caf0aaf3c1035409bf81b6e91b2fe0fb047e974f88013e49f73fb2e7ae86"
+    },
+    "script_sha256": "4ae3caf0aaf3c1035409bf81b6e91b2fe0fb047e974f88013e49f73fb2e7ae86",
+    "build_kind": "exploratory GCC14, source-matched native inputs",
+    "command": [
+      "/workspace/scratch/eab29128e764/toolchain/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+      "--headless",
+      "--audio-driver",
+      "Dummy",
+      "--path",
+      "/workspace/scratch/eab29128e764/objectshard-probe/godot",
+      "--script",
+      "res://m5_004_obstruction_long120.gd",
+      "--",
+      "--rapier-production-owned"
+    ],
+    "started_utc": "2026-12-06T07:46:25.726366+00:00",
+    "returncode": 0,
+    "elapsed_seconds": 13.25047116099995,
+    "log_sha256": "081d5338a77ba58902650d6a72b5e02500cebc09d55d60770a16184149100ae8",
+    "uncompressed_bytes": 21484984,
+    "gzip_sha256": "33f8976d7dd9937d2966b655ab99568367b51ccdcbf1fe9cf9aa628d59b44bcd",
+    "source_after": "fa9a296a926b50e2f7f19541962fd2607f90d250",
+    "runtime_sha_after": "74eab15c2f917b0c4f63f95351f615e7cededb3ce95c0e61fd6d276d63948d02"
+  },
+  "checks": 3841,
+  "failures": [],
+  "records": [
+    {
+      "segments": 1,
+      "workers": 1,
+      "intervals": 120,
+      "segments_executed": 120,
+      "active_terminal": "9",
+      "deposited_terminal": "0",
+      "census_preserved": true,
+      "revoked": 0
+    },
+    {
+      "segments": 4,
+      "workers": 1,
+      "intervals": 120,
+      "segments_executed": 480,
+      "active_terminal": "9",
+      "deposited_terminal": "0",
+      "census_preserved": true,
+      "revoked": 0
+    },
+    {
+      "segments": 16,
+      "workers": 1,
+      "intervals": 120,
+      "segments_executed": 1920,
+      "active_terminal": "9",
+      "deposited_terminal": "0",
+      "census_preserved": true,
+      "revoked": 0
+    },
+    {
+      "segments": 1,
+      "workers": 2,
+      "intervals": 120,
+      "segments_executed": 120,
+      "active_terminal": "9",
+      "deposited_terminal": "0",
+      "census_preserved": true,
+      "revoked": 0
+    },
+    {
+      "segments": 4,
+      "workers": 2,
+      "intervals": 120,
+      "segments_executed": 480,
+      "active_terminal": "9",
+      "deposited_terminal": "0",
+      "census_preserved": true,
+      "revoked": 0
+    },
+    {
+      "segments": 16,
+      "workers": 2,
+      "intervals": 120,
+      "segments_executed": 1920,
+      "active_terminal": "9",
+      "deposited_terminal": "0",
+      "census_preserved": true,
+      "revoked": 0
+    }
+  ],
+  "exact_original_credit": false,
+  "scope": "Supplementary120-interval post-recovery continuation, original6 versioned v3 transactions and81 historical identities unchanged."
+}

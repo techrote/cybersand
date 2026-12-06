@@ -156,6 +156,8 @@ void m5_microfragment_single_slot_custody() {
     CHECK(c.admit_microfragment(installation)==Outcome::Accepted);
     const auto& micro=c.registry().microfragment();
     CHECK(micro.active && micro.inventory().size()==15 && !micro.quarantined);
+    const auto captured_due=micro.inventory().front().schedule.next_due_tick;
+    CHECK(captured_due==tick+1);
     CHECK(c.registry().fragment_hold().stage==FragmentHoldStage::Empty);
     CHECK(c.registry().fragment_hold().inventory().empty());
     CHECK(!c.paused() && c.m4_owner_readback().active_count==16);
@@ -206,6 +208,14 @@ void m5_microfragment_single_slot_custody() {
     CHECK(c.begin_owner_world_tick().outcome==Outcome::Accepted);
     (void)owner.tick();CHECK(c.after_owner_world_tick().outcome==Outcome::Accepted);
     CHECK(micro.completed_native_tick==tick+1 && !micro.segments_since_tick);
+    // Compact retains the captured clock: this inert domain has no scheduled
+    // chemistry. Full bodies service the due no-op once and then mark Never.
+    for (const auto& atom:micro.inventory()) CHECK(atom.schedule.next_due_tick==captured_due);
+    for (const auto& full:c.registry().shards()) if (full.owns_inventory())
+        for (std::size_t at=0;at<full.area();++at) if (full.occupied(at)) {
+            CHECK((full.payload(at)==Payload{Material::RedBrick,0,0,200}));
+            CHECK(full.schedule(at).next_due_tick==UINT64_MAX);
+        }
     CHECK(c.admit_microfragment(installation)==Outcome::Stale);
     check_population_balance(c);
     for (const unsigned segments:{1U,2U,4U,8U,16U}) {
@@ -220,6 +230,11 @@ void m5_microfragment_single_slot_custody() {
         (void)owner.tick();CHECK(c.after_owner_world_tick().outcome==Outcome::Accepted);
         CHECK(owner.completed_tick_index()==before_tick+1 && micro.completed_native_tick==before_tick+1);
         CHECK(owned_population(c,Material::RedBrick)==total && c.m4_owner_readback().active_count==16);
+        for (std::size_t at=0;at<micro.inventory().size();++at) {
+            const auto& actual=micro.inventory()[at];const auto& captured=candidate.capture.atoms[at];
+            CHECK(actual.payload==captured.payload && actual.schedule.incarnation==captured.schedule.incarnation &&
+                actual.schedule.birth_tick==captured.schedule.birth_tick && actual.schedule.next_due_tick==captured.schedule.next_due_tick);
+        }
         check_population_balance(c);
     }
     // A real unmediated native mutation is refused BEFORE the next material

@@ -39,7 +39,7 @@ func chain_fixture() -> Dictionary:
 	world.set_simulation_window_enabled(false)
 	check(world.diagnostic_fill_rect(Vector2i(0,220),Vector2i(512,4),1),"chain flat native support")
 	check(world.simulation_tick(),"chain initial completed native tick")
-	if not check(owner.initialize_material_owner(host,world,Rect2i(0,0,512,256),156.0).get("accepted",false),"chain selected mechanical owner"):
+	if not check(owner.initialize_material_owner(host,world,Rect2i(0,0,512,256),156.0,"diagnostic_fixed60").get("accepted",false),"chain selected mechanical owner"):
 		return value
 	for origin: Vector2i in [Vector2i(30,160),Vector2i(230,40)]:
 		for rect: Rect2i in [Rect2i(origin,Vector2i(10,8)),Rect2i(origin+Vector2i(10,0),Vector2i(30,1))]:

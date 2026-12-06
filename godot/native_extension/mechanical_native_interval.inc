@@ -1,5 +1,8 @@
 // Production opt-in native half of the mechanical interval. This code runs on
 // the existing exclusive World owner. It never advances Rapier or borrows RIDs.
+namespace m5_bridge {
+Dictionary micro_observation(const cybersand::object_shard::MicrofragmentObservation& observation);
+}
 namespace mechanical_interval_detail {
 constexpr std::uint64_t maximum_identity = 9'007'199'254'740'991ULL;
 constexpr double semantic_delta = 1.0 / 60.0;
@@ -505,6 +508,12 @@ Dictionary CyberNativeCellWorld::mechanical_segment_commit(const Dictionary& ide
             Array responses,relocations;
             for(const auto& response:coordinator.protected_motion_responses()) {
                 Dictionary row;const auto& pose=response.after;
+                row["representation"]=response.compact_slot==UINT32_MAX?"full":"compact";
+                if(response.compact_slot!=UINT32_MAX) {
+                    row["slot"]=static_cast<int64_t>(response.compact_slot);
+                    row["compact_before"]=m5_bridge::micro_observation(response.compact_before);
+                    row["compact_after"]=m5_bridge::micro_observation(response.compact_after);
+                }
                 row["session"]=static_cast<std::int64_t>(pose.shard.session);
                 row["id"]=static_cast<std::int64_t>(pose.shard.id);
                 row["generation"]=static_cast<std::int64_t>(pose.shard.generation);
@@ -523,10 +532,17 @@ Dictionary CyberNativeCellWorld::mechanical_segment_commit(const Dictionary& ide
                 row["backend_rounding_energy_bound"]=response.backend_rounding_energy_bound;
                 row["numerical_energy_bound"]=response.numerical_energy_bound;
                 row["lattice_projection_angular_change"]=response.projection_angular_change;
+                row["contact_solver"]="bounded-unilateral-body-cardinal-chain-v1";
+                row["active_contact_constraints"]=static_cast<int64_t>(response.solver_constraints);
+                row["contact_solver_additions"]=static_cast<int64_t>(response.solver_additions);
+                row["contact_constraint_residual"]=response.solver_residual;
+                row["contact_constraint_roundoff_bound"]=response.solver_residual_bound;
                 responses.push_back(row);
             }
             for(const auto& move:coordinator.protected_motion_relocations()) {
                 Dictionary row;row["claim_serial"]=static_cast<std::int64_t>(move.claim.serial);
+                row["owner_representation"]=move.owner_compact_slot==UINT32_MAX?"full":"compact";
+                row["owner_compact_slot"]=static_cast<int64_t>(move.owner_compact_slot);
                 row["material"]=static_cast<int>(move.claim.payload.material);
                 row["from_x"]=move.claim.x;row["from_y"]=move.claim.y;row["to_x"]=move.to_x;row["to_y"]=move.to_y;
                 row["normal_x"]=move.normal_x;row["normal_y"]=move.normal_y;
@@ -581,7 +597,7 @@ Dictionary CyberNativeCellWorld::mechanical_segment_commit(const Dictionary& ide
 }
 
 Dictionary CyberNativeCellWorld::mechanical_segment_constrain(
-        const Dictionary& identity, const Array& poses) try {
+        const Dictionary& identity, const Array& poses, const Array& compact) try {
     using namespace mechanical_interval_detail;
     if (!mechanical_owner() || mechanical_.phase!=MechanicalPhase::Constraint ||
         !same_dictionary(identity,mechanical_identity(false)))
@@ -611,8 +627,12 @@ Dictionary CyberNativeCellWorld::mechanical_segment_constrain(
         pose.x=row["x"];pose.y=row["y"];pose.rotation=row["rotation"];pose.vx=row["vx"];pose.vy=row["vy"];
         pose.angular_velocity=row["angular_velocity"];pose.sleeping=row["sleeping"];
     }
+    std::array<cybersand::object_shard::MicrofragmentObservation,cybersand::object_shard::kMicrofragmentSlots> compact_copied{};
+    std::size_t compact_count=0;
+    if(!object_shard_m5_contact_readback(compact,compact_copied,compact_count))
+        return mechanical_hold("native_compact_response_readback_refused");
     const auto accepted=shard_lab_->coordinator_->acknowledge_protected_motion_response(
-        std::span(copied.data(),static_cast<std::size_t>(poses.size())));
+        std::span(copied.data(),static_cast<std::size_t>(poses.size())),std::span(compact_copied.data(),compact_count));
     if(accepted.outcome!=cybersand::object_shard::Outcome::Accepted)
         return mechanical_hold("native_response_readback_refused");
     if(!object_shard_m5_publish_motion_claims()) return mechanical_hold("native_response_claim_frontier");
@@ -630,6 +650,10 @@ Dictionary CyberNativeCellWorld::mechanical_segment_constrain(
     native_result["pose_echo_complete"]=echoes.size()==poses.size();native_result["applied_pose_echoes"]=echoes;
     native_result["contact_law"]="finite-mass-inelastic-native-lattice-v1";
     native_result["pose_rewind"]=false;native_result["additional_mechanical_time"]=0.0;
+    if(compact_count) {
+        native_result["microfragment_observation_cohort"]=compact.duplicate(true);
+        native_result["microfragment_observation"]=Dictionary(compact[0]).duplicate(true);
+    }
     mechanical_.occupancy_committed=true;
     ++mechanical_.committed_native_operations;
     ++mechanical_.completed_segments;

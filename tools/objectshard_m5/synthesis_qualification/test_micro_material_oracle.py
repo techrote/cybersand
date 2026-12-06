@@ -1,8 +1,9 @@
 """Synthetic compact credit controls; never actual physical evidence."""
 import copy
+import math
 import unittest
 from test_engine_oracle import synthetic_transfer
-from reduce_micro_material import reduce_micro_transfer, reduce_compact_disposal
+from reduce_micro_material import reduce_micro_transfer, reduce_compact_disposal, raw_physical
 
 
 def synthetic_micro():
@@ -24,6 +25,25 @@ def synthetic_micro():
 
 
 class MicroMaterialOracleTests(unittest.TestCase):
+    def test_completed_orientation_retains_native_winding(self):
+        r, a = synthetic_micro()
+        capture = reduce_micro_transfer(r, a)[0]["capture"]
+        for winding in (-3, -1, 0, 1, 2):
+            with self.subTest(winding=winding):
+                pose = [24, 40, winding*math.tau, 0, 0, 0]
+                self.assertEqual(raw_physical(a, capture, 500, 100, pose)["mass"], 9)
+        # A full turn is an equivalent completed orientation, not evidence of
+        # permitted continuous angular travel within a mechanical segment.
+        for angle in (0.001, math.pi, -math.pi):
+            with self.subTest(wrong_phase=angle):
+                with self.assertRaises(ValueError):
+                    raw_physical(a, capture, 500, 100, [24, 40, math.tau+angle, 0, 0, 0])
+        for angle in (math.tau, -math.tau, math.nan, math.inf, -math.inf, True):
+            with self.subTest(invalid_actual=angle):
+                changed = copy.deepcopy(a); changed["pose"][2] = angle
+                with self.assertRaises(ValueError):
+                    raw_physical(changed, capture, 500, 100, [24, 40, 0, 0, 0, 0])
+
     def test_physical_retirement_preserves_material_authority(self):
         r, a = synthetic_micro()
         source, reduced = reduce_micro_transfer(r, a)

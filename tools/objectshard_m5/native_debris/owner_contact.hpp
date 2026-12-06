@@ -100,9 +100,26 @@ ObservedFiniteHit observed_finite_prefix(Pos from,Pos to,Blocked&& blocked,Mask&
     auto nearest=[](int numerator,int denominator){return numerator>=0?
         (numerator+denominator/2)/denominator:-((-numerator+denominator/2)/denominator);};
     auto floor=[](int q){return q>=0?q/Q:-((-q+Q-1)/Q);};
+    bool axis_clear=dx==0||dy==0;
     for(int i=1;i<=count;++i){
         const Pos next{from.x+nearest(dx*i,count),from.y+nearest(dy*i,count)};
         const auto end=centre(next);MaskSweepContact first{};bool found=false;
+        // An axis prefix adds exactly one positive-area carrier. Unmasked
+        // native occupancy and peer-path misses are fixed during this call.
+        // An ignored owner mask is endpoint-specific, so encountering one
+        // restores the complete original prefix scan for subsequent steps.
+        if(axis_clear){
+            if(i==1&&(blocked(from,end)||mask(from)))axis_clear=false;
+            else {
+                if(blocked(next,end)){
+                    auto contact=unit_square_contact(begin,end,next);
+                    contact.mask_id=mask(next);
+                    return {{last,true},contact,begin,end};
+                }
+                axis_clear=mask(next)==0;
+                last=next;continue;
+            }
+        }
         for(int y=floor(std::min(begin.y,end.y)-Q/2);y<=floor(std::max(begin.y,end.y)+Q/2);++y)
             for(int x=floor(std::min(begin.x,end.x)-Q/2);x<=floor(std::max(begin.x,end.x)+Q/2);++x){
                 if(!unit_square_intersects(begin,end,{x,y})||!blocked({x,y},end))continue;

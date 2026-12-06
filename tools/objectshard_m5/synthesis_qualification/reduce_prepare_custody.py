@@ -6,6 +6,7 @@ import copy
 from canonical import integer, require
 from reduce_engine import reduce_transfer
 from reduce_micro_material import inventory, reduce_micro_transfer
+from reduce_fast_return import additional_receipt_assertions
 
 MARKER = "M5_PREPARE_CUSTODY_RESULT"
 CASES = ("native_complete", "compact_complete", "native_refusal_retry")
@@ -23,11 +24,14 @@ def exact_external(result, actual):
 def reduce_report(report):
     require(report.get("ok") is True and report.get("failures") == [],
             "Actual preparation custody assertions failed")
-    require(integer(report.get("checks"), "fixture assertions", 1176, 1176) == 1176,
-            "Preparation custody population changed")
     rows = report["records"]
     require(isinstance(rows, list) and tuple(r.get("case") for r in rows) == CASES,
             "Missing, duplicate or reordered preparation specimens")
+    receipt_additions=sum(additional_receipt_assertions(row[key]) for row in rows
+        for key in ("actual","retry_actual") if key in row)
+    expected_checks=1176+receipt_additions
+    require(integer(report.get("checks"),"fixture assertions",expected_checks,expected_checks)==expected_checks,
+            "Original preparation checks or independently counted receipt fields changed")
     transfers = []
     for row in rows:
         initial, after = inventory(row["before"]), inventory(row["after"])
@@ -60,19 +64,27 @@ def reduce_report(report):
             transfer = reduce_transfer(result)
         transfers.append({"case": row["case"], "transfer": transfer})
     return {"schema": "cybersand.m5.prepare-custody-reduction.v1", "ok": True,
-            "fixture_checks": 1176, "cases": list(CASES), "transfers": transfers,
+            "fixture_checks": expected_checks, "historical_fixture_checks":1176,
+            "additional_receipt_checks":receipt_additions,"cases": list(CASES), "transfers": transfers,
             "limits": "Full original interruption and physical programmes remain independent obligations"}
 
 
 def adverse_controls(report):
-    controls = (
+    controls = [
+        ("missing_original_assertion",lambda r:r.update(checks=r["checks"]-1)),
+        ("boolean_assertion_count",lambda r:r.update(checks=True)),
         ("missing_capture", lambda r: r["records"][0]["result"].pop("capture")),
         ("bounded_external_receipt", lambda r: r["records"][0]["result"].update(observation_scope="bounded")),
         ("missing_compact_physical", lambda r: r["records"][1].update(compact_physical={})),
         ("accepted_mass_fault", lambda r: r["records"][2]["result"].update(accepted=True)),
         ("refusal_material_loss", lambda r: r["records"][2]["after"]["coherent_atoms"].pop()),
         ("missing_fresh_retry_source", lambda r: r["records"][2]["retry"].pop("source_after")),
-    )
+    ]
+    if "native_contact" in report["records"][0]["actual"]:
+        controls.extend([
+            ("unknown_native_contact_contract",lambda r:r["records"][0]["actual"]["native_contact"].update(contract="unqualified")),
+            ("missing_native_contact_frontier",lambda r:r["records"][0]["actual"].pop("motion_preparation_pending")),
+        ])
     rejected = []
     for name, mutate in controls:
         changed = copy.deepcopy(report)

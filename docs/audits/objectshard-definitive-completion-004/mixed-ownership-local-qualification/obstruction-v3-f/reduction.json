@@ -1,0 +1,105 @@
+{
+  "schema": "cybersand.objectshard.obstructed-deposition.v3.independent-reduction",
+  "source": {
+    "source": "fa9a296a926b50e2f7f19541962fd2607f90d250",
+    "tree": "0047f0aef6213e1a45d964f915a0ff112b4278c5",
+    "native_sha256": "74eab15c2f917b0c4f63f95351f615e7cededb3ce95c0e61fd6d276d63948d02",
+    "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+    "apparatus": {},
+    "script_sha256": "4af30e80fd94ca3ea3f34f8c4a0ccbab35528f6603df371f64e127940fc7d6fd",
+    "build_kind": "exploratory GCC14, source-matched native inputs",
+    "command": [
+      "/workspace/scratch/eab29128e764/toolchain/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+      "--headless",
+      "--audio-driver",
+      "Dummy",
+      "--path",
+      "/workspace/scratch/eab29128e764/objectshard-probe/godot",
+      "--script",
+      "res://tests/test_object_shard_m5_obstruction_v3.gd",
+      "--",
+      "--rapier-production-owned"
+    ],
+    "started_utc": "2026-12-06T07:45:14.374948+00:00",
+    "returncode": 0,
+    "elapsed_seconds": 2.4333413200001814,
+    "log_sha256": "6118deb0027678d4f55a0285593ffd3980cf583bcf5664a35c4c9b99b2a9d397",
+    "uncompressed_bytes": 5625511,
+    "gzip_sha256": "677d0f94a867dd0aec782860ec1fbc72c9ac0494cef527d3f05aa6bce2a96752",
+    "source_after": "fa9a296a926b50e2f7f19541962fd2607f90d250",
+    "runtime_sha_after": "74eab15c2f917b0c4f63f95351f615e7cededb3ce95c0e61fd6d276d63948d02"
+  },
+  "checks": 3145,
+  "failures": [],
+  "qualified": 6,
+  "original_81_credit": false,
+  "records": [
+    {
+      "case_id": "M5-v3-obstruction-s1-w1",
+      "segments": 1,
+      "workers": 1,
+      "same_transaction": true,
+      "held_atoms": 9,
+      "completed_intervals_after_recovery": 4,
+      "completed_segments_after_recovery": 4,
+      "revocations": 0,
+      "conserved_material_census": true
+    },
+    {
+      "case_id": "M5-v3-obstruction-s4-w1",
+      "segments": 4,
+      "workers": 1,
+      "same_transaction": true,
+      "held_atoms": 9,
+      "completed_intervals_after_recovery": 4,
+      "completed_segments_after_recovery": 16,
+      "revocations": 0,
+      "conserved_material_census": true
+    },
+    {
+      "case_id": "M5-v3-obstruction-s16-w1",
+      "segments": 16,
+      "workers": 1,
+      "same_transaction": true,
+      "held_atoms": 9,
+      "completed_intervals_after_recovery": 4,
+      "completed_segments_after_recovery": 64,
+      "revocations": 0,
+      "conserved_material_census": true
+    },
+    {
+      "case_id": "M5-v3-obstruction-s1-w2",
+      "segments": 1,
+      "workers": 2,
+      "same_transaction": true,
+      "held_atoms": 9,
+      "completed_intervals_after_recovery": 4,
+      "completed_segments_after_recovery": 4,
+      "revocations": 0,
+      "conserved_material_census": true
+    },
+    {
+      "case_id": "M5-v3-obstruction-s4-w2",
+      "segments": 4,
+      "workers": 2,
+      "same_transaction": true,
+      "held_atoms": 9,
+      "completed_intervals_after_recovery": 4,
+      "completed_segments_after_recovery": 16,
+      "revocations": 0,
+      "conserved_material_census": true
+    },
+    {
+      "case_id": "M5-v3-obstruction-s16-w2",
+      "segments": 16,
+      "workers": 2,
+      "same_transaction": true,
+      "held_atoms": 9,
+      "completed_intervals_after_recovery": 4,
+      "completed_segments_after_recovery": 64,
+      "revocations": 0,
+      "conserved_material_census": true
+    }
+  ]
+}

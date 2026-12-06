@@ -63,14 +63,16 @@ void require(bool value,const char* reason){if(!value)throw std::runtime_error(r
 std::uint64_t elapsed(Clock::time_point start){return static_cast<std::uint64_t>(
     std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now()-start).count());}
 struct Metrics {
-    std::vector<std::uint64_t> whole,motion,native,publication,queries,updates;
+    std::vector<std::uint64_t> whole,motion,native,publication,queries,updates,peer_pairs,peer_passes,peer_cells,peer_positions;
     std::uint64_t allocations{},allocated_bytes{};
-    Metrics(){for(auto* v:{&whole,&motion,&native,&publication,&queries,&updates})v->reserve(4096);}
+    Metrics(){for(auto* v:{&whole,&motion,&native,&publication,&queries,&updates,&peer_pairs,&peer_passes,&peer_cells,&peer_positions})v->reserve(4096);}
     void add(std::uint64_t total,const Stats& stats,std::uint64_t query_delta,std::uint64_t update_delta,
-            std::uint64_t calls,std::uint64_t bytes){
+            std::uint64_t calls,std::uint64_t bytes,const Stats& before){
         whole.push_back(total);motion.push_back(stats.motion_ns);native.push_back(stats.native_ns);
         publication.push_back(stats.publication_ns);queries.push_back(query_delta);updates.push_back(update_delta);
         allocations+=calls;allocated_bytes+=bytes;
+        peer_pairs.push_back(stats.peer_pair_queries-before.peer_pair_queries);peer_passes.push_back(stats.peer_projection_passes-before.peer_projection_passes);
+        peer_cells.push_back(stats.peer_projection_cells-before.peer_projection_cells);peer_positions.push_back(stats.peer_position_corrections-before.peer_position_corrections);
     }
 };
 std::uint64_t percentile(std::vector<std::uint64_t> values,unsigned fraction){
@@ -84,7 +86,9 @@ void metrics(const char* name,const Metrics& m){
     std::cout<<'"'<<name<<"\":{\"samples\":"<<m.whole.size()<<',';distribution("whole_ns",m.whole);std::cout<<',';
     distribution("motion_ns",m.motion);std::cout<<',';distribution("native_ns",m.native);std::cout<<',';
     distribution("publication_ns",m.publication);std::cout<<',';distribution("queries",m.queries);std::cout<<',';
-    distribution("updates",m.updates);std::cout<<",\"cpp_allocation_calls\":"<<m.allocations
+    distribution("updates",m.updates);std::cout<<',';distribution("peer_pair_queries",m.peer_pairs);std::cout<<',';
+    distribution("peer_projection_passes",m.peer_passes);std::cout<<',';distribution("peer_projection_cells",m.peer_cells);std::cout<<',';
+    distribution("peer_position_corrections",m.peer_positions);std::cout<<",\"cpp_allocation_calls\":"<<m.allocations
         <<",\"cpp_requested_bytes\":"<<m.allocated_bytes<<'}';
 }
 OwnerContactDecision impossible_owner(void*,const OwnerContactRequest&)noexcept{return {};}
@@ -113,15 +117,20 @@ Identity run(unsigned population,unsigned workers,unsigned mode,unsigned repetit
         loaded_storage=lane.storage_lower_bound()+sizeof(Lane);
         std::vector<MotionClaim> claims(population);Identity identity{14695981039346656037ULL,0,0};
         auto step=[&](Metrics& sample){
-            const auto old_queries=lane.stats().queries,old_updates=lane.stats().updates;
+            const auto old_stats=lane.stats();const auto old_queries=old_stats.queries,old_updates=old_stats.updates;
             const auto old_calls=allocation_probe::calls.load(),old_bytes=allocation_probe::bytes.load();
             allocation_probe::enabled.store(true,std::memory_order_relaxed);const auto start=Clock::now();
-            require(lane.begin_interval(4),"native motion begin");
+            const auto began=lane.begin_interval(4);
+            if(!began)std::cerr<<"PERFORMANCE_HOLD population="<<population<<" mode="<<mode<<" tick="<<world.completed_tick_index()
+                <<" peer_holds="<<lane.stats().peer_contact_holds<<" sweep_holds="<<lane.stats().peer_sweep_holds
+                <<" projections="<<lane.stats().peer_projection_passes<<" corrections="<<lane.stats().peer_position_corrections
+                <<" maximum_correction_q="<<lane.stats().peer_maximum_position_correction_q<<'\n';
+            require(began,"native motion begin");
             const auto tick_start=Clock::now();const auto native=world.tick();const auto tick_ns=elapsed(tick_start);
             require(lane.finish_interval(tick_ns),"native motion completion");const auto whole_ns=elapsed(start);
             allocation_probe::enabled.store(false,std::memory_order_relaxed);
             sample.add(whole_ns,lane.stats(),lane.stats().queries-old_queries,lane.stats().updates-old_updates,
-                allocation_probe::calls.load()-old_calls,allocation_probe::bytes.load()-old_bytes);
+                allocation_probe::calls.load()-old_calls,allocation_probe::bytes.load()-old_bytes,old_stats);
             workers_observed=std::max(workers_observed,native.worker_threads_observed);
             require(world.quantity_ledger().material_cells==expected&&lane.stats().revoked==0,"complete material and motion custody");
             require(lane.copy_motion_claims(claims)==lane.active(),"authenticated current claims");
@@ -143,7 +152,12 @@ Identity run(unsigned population,unsigned workers,unsigned mode,unsigned repetit
         if(repetition)require(identity==reference,"repeated native execution parity");else reference=identity;
     }
     const char* law=mode==0?"historical_q9":"original_60_ballistic";
-    std::cout<<"{\"case\":\"definitive004-native-performance-v1\",\"status\":\"PASS\",\"compiler\":\""<<__VERSION__
+#if defined(_MSC_VER)
+    const auto compiler=std::string("MSVC ")+std::to_string(_MSC_FULL_VER);
+#else
+    const auto compiler=std::string(__VERSION__);
+#endif
+    std::cout<<"{\"case\":\"definitive004-native-performance-v1\",\"status\":\"PASS\",\"compiler\":\""<<compiler
         <<"\",\"scope\":\"actual_native_World_no_Rapier_no_owner_machine_FPS\",\"population\":"<<population
         <<",\"workers_requested\":"<<workers<<",\"workers_observed\":"<<workers_observed<<",\"law\":\""<<law
         <<"\",\"owner_callback_installed\":"<<(mode==2?"true":"false")<<",\"repetitions\":"<<repetitions

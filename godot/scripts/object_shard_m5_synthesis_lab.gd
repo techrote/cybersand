@@ -160,7 +160,7 @@ func _replace_world() -> void:
 		_stop("Native terrain setup was refused.")
 		return
 	_owner = MaterialOwner.new()
-	var admitted: Dictionary = _owner.initialize_material_owner(_host,_world,Rect2i(Vector2i.ZERO,_extent),156.0 if _mixed_mode else 0.0)
+	var admitted: Dictionary = _owner.initialize_material_owner(_host,_world,Rect2i(Vector2i.ZERO,_extent),156.0 if _mixed_mode else 0.0,"diagnostic_fixed60")
 	if not admitted.get("accepted",false):
 		_stop("The material owner refused initialization.")
 		return

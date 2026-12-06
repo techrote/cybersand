@@ -47,7 +47,7 @@ Dictionary native_edit_status(const os::Coordinator& c,const ObjectShardM5State&
 const char* native_edit_cohort(const os::Coordinator& c,const ObjectShardM5State& state,
         const Dictionary& request,std::vector<os::PoseSample>& full,
         std::vector<os::MicrofragmentObservation>& compact,Array& resources,
-        Array& full_physical,Array& compact_physical) {
+        Array& full_physical,Array& compact_physical,bool require_compact=true) {
     if(!request.has("full_bodies")||request["full_bodies"].get_type()!=Variant::ARRAY)
         return "native_edit_full_cohort_required";
     const Array nodes=request["full_bodies"];const auto proof=c.m4_owner_readback();
@@ -105,5 +105,5 @@ const char* native_edit_cohort(const os::Coordinator& c,const ObjectShardM5State
             return "native_edit_compact_completed_frontier_changed";
         physical["slot"]=static_cast<std::int64_t>(slot);compact_physical.push_back(physical);compact.push_back(prior);
     }
-    return compact.empty()?"native_edit_active_compact_required":nullptr;
+    return require_compact&&compact.empty()?"native_edit_active_compact_required":nullptr;
 }

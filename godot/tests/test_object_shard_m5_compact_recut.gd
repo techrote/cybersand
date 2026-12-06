@@ -16,7 +16,7 @@ func recut_fixture(protected_neighbour: bool = false) -> Dictionary:
 	world.set_simulation_window_enabled(false)
 	check(world.diagnostic_fill_rect(Vector2i(0,220),Vector2i(512,4),1),"recut native supporting terrain")
 	check(world.simulation_tick(),"recut completed initial native frontier")
-	if not check(owner.initialize_material_owner(host,world,Rect2i(0,0,512,256),0.0).get("accepted",false),"recut selected owner"):
+	if not check(owner.initialize_material_owner(host,world,Rect2i(0,0,512,256),0.0,"diagnostic_fixed60").get("accepted",false),"recut selected owner"):
 		return value
 	for rect: Rect2i in [Rect2i(30,40,10,8),Rect2i(40,40,15,1),Rect2i(55,40,15,1)]:
 		for y: int in range(rect.position.y,rect.end.y):
@@ -335,7 +335,7 @@ func recut_explicit_disposal(value: Dictionary, record: Dictionary) -> void:
 	check(not owner.continue_m5_micro_split().get("accepted",false),"retired old owner cannot resume its split")
 	check(value.world.simulation_tick(),"fresh World native tick resumes only after explicit replacement")
 	var fresh: RefCounted = MaterialOwner.new()
-	var initialized: Dictionary = fresh.initialize_material_owner(value.host,value.world,Rect2i(0,0,512,256),0.0)
+	var initialized: Dictionary = fresh.initialize_material_owner(value.host,value.world,Rect2i(0,0,512,256),0.0,"diagnostic_fixed60")
 	check(initialized.get("accepted",false),"fresh material owner is distinct")
 	record["fresh_owner"] = {"initialization":initialized.duplicate(true),"snapshot":fresh.material_snapshot(true).duplicate(true),
 		"native":value.world.object_shard_m5_status().duplicate(true)}

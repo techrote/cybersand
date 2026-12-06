@@ -5,6 +5,17 @@ const ATOM_STATE_KEYS: Array[String] = [
 ]
 
 
+func completed_orientation_matches(continuous: float, principal: float) -> bool:
+	# Transform2D publishes a binary32 principal angle; native keeps winding.
+	# is_zero_approx keeps the old absolute local-angle floor (1e-5), while
+	# avoiding a tolerance that grows with accumulated complete revolutions.
+	var principal_limit: float = float(PackedFloat32Array([PI])[0])
+	# Reduce the large coordinate before subtraction, so winding cannot erase
+	# a small but incorrect principal phase. The absolute gate stays unchanged.
+	return (is_finite(continuous) and is_finite(principal) and absf(principal)<=principal_limit
+		and is_zero_approx(wrapf(fmod(continuous,TAU)-principal,-PI,PI)))
+
+
 func census(owner: RefCounted) -> int:
 	var total: int = super.census(owner)
 	for atom: Dictionary in owner.m5_status().get("microfragment",{}).get("inventory",[]):
@@ -217,10 +228,11 @@ func micro_specimen(mixed: bool, segments: int = 4) -> void:
 		var native_pose: Array = Array(micro.get("observation",{}).get("pose",[]))
 		check(native_pose.size() == 6
 			and Vector2(float(native_pose[0]),float(native_pose[1])).is_equal_approx(pose.origin)
-			and is_equal_approx(float(native_pose[2]),pose.get_rotation()),
+			and completed_orientation_matches(float(native_pose[2]),pose.get_rotation()),
 			label + ":native committed pose matches independent backend readback")
 		rows.append({"native_tick":value.world.get_tick_index(),"physics_step":owner._manual_step_count,
 			"pose":[pose.origin.x,pose.origin.y,pose.get_rotation()],
+			"native_pose":native_pose.duplicate(),
 			"velocity":[actual.velocity.x,actual.velocity.y,actual.angular_velocity],
 			"sleeping":actual.sleeping,"contacts":actual.get("contact_resource_ids",[]).size(),
 			"native_motion_active":int(status.get("motion_active",0))})
@@ -251,12 +263,24 @@ func micro_specimen(mixed: bool, segments: int = 4) -> void:
 
 
 func run() -> void:
+	check(completed_orientation_matches(0.25+TAU,0.25)
+		and completed_orientation_matches(0.25-2.0*TAU,0.25),"completed orientation accepts only equivalent winding")
+	check(not completed_orientation_matches(0.125,0.0)
+		and not completed_orientation_matches(0.0,TAU)
+		and not completed_orientation_matches(NAN,0.0)
+		and not completed_orientation_matches(0.0,INF),"completed orientation rejects wrong phase and invalid backend angles")
+	var huge_winding: float = pow(2.0,54.0)*TAU
+	check(completed_orientation_matches(huge_winding,0.0)
+		and completed_orientation_matches(-huge_winding,0.0)
+		and not completed_orientation_matches(huge_winding,0.125)
+		and not completed_orientation_matches(-huge_winding,-0.125),"large finite winding retains principal phase errors")
 	micro_specimen(false)
 	micro_specimen(true)
 	check((get_meta(&"_cybersand_physics_space_leases_v1",{}) as Dictionary).is_empty(),
 		"all completed compact/material mechanical leases retired")
 	print("M5_MICRO_MATERIAL_RESULT ",JSON.stringify({"ok":failures.is_empty(),"checks":checks,
 		"failures":failures,"records":records,"scope":"actual authoritative compact material and mixed dry destruction; Draft/HOLD",
+		"orientation_readback_contract":"periodic-principal-v1",
 		"natural_material_retirement":false,"initial_parent_motion":"stationary release; subsequent rotation arises from actual contact"}))
 	quit(0 if failures.is_empty() else 1)
 

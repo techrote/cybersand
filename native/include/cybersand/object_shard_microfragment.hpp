@@ -26,8 +26,7 @@ inline bool eligible(const FragmentCapture& capture) noexcept {
         !capture.bounds.width || !capture.bounds.height || !capture.component_digest)
         return false;
     for (const auto& atom : capture.atoms)
-        if (atom.role!=Role::Structural || atom.payload.material!=Material::RedBrick ||
-            atom.payload.state_a || atom.payload.state_b || atom.payload.temperature!=200 ||
+        if (atom.role!=Role::Structural || !material_mechanical::compact_atom_eligible(atom.payload) ||
             !atom.schedule.incarnation || atom.local_index>=capture.bounds.area())
             return false;
     return true;

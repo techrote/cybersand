@@ -48,8 +48,7 @@ std::uint64_t ack_fingerprint(const Acknowledgement& a) noexcept {
     return h;
 }
 bool coherent_payload(Payload p) noexcept {
-    return valid_material(static_cast<std::uint16_t>(p.material)) &&
-        (p.material == Material::Water || p.state_a <= 255);
+    return material_mechanical::native_state_width(p.material,p.state_a);
 }
 constexpr std::array<std::pair<int, int>, 4> kCardinal{{{-1,0},{1,0},{0,-1},{0,1}}};
 std::uint64_t transfer_fingerprint(const TransferRequest& r,bool incoming) noexcept {
@@ -246,9 +245,9 @@ void Coordinator::initialize_attached_world(World& owner) {
     shard_occupancy_.reserve(std::min<std::size_t>(region.area(), config_.limits.max_total_area * 4U));
     // Native motion has its own fixed4096 claim ceiling. Full-body storage
     // area is not a reason to reserve a larger contact sidecar.
-    protected_motion_claims_.reserve(4096);
-    protected_motion_serial_scratch_.reserve(4096);
-    protected_motion_relocations_.reserve(4096);
+    protected_motion_claims_.reserve(kProtectedMotionClaimCapacity);
+    protected_motion_serial_scratch_.reserve(kProtectedMotionClaimCapacity);
+    protected_motion_relocations_.reserve(kProtectedMotionClaimCapacity);
     proposed_indices_.reserve(shard_occupancy_.capacity());
     vacated_destinations_.reserve(shard_occupancy_.capacity());
     reserved_destination_indices_.reserve(relocations_.capacity());
@@ -331,8 +330,7 @@ bool Coordinator::immutable_occupied(std::int64_t x, std::int64_t y) const noexc
 }
 Payload Coordinator::inspect_world(std::int64_t x, std::int64_t y) const noexcept {
     if (!world_) return {};
-    const auto value = world_->stored_payload(x,y);
-    return {value.material, value.state_a, value.state_b, value.temperature};
+    return material_mechanical::inspect_stored<Payload>(*world_,x,y);
 }
 std::uint64_t Coordinator::world_witness(std::int64_t x,std::int64_t y) const noexcept {
     if (!world_ || !world_->object_shard_mutations_) return 0;
@@ -1616,8 +1614,8 @@ Outcome Coordinator::prepare_reabsorption(const ShardEditRequest& request) {
                         static_cast<std::size_t>(x-config_.world_bounds.x);
                     if (!reserved_destinations_[index]) continue;
                     const auto dx=static_cast<double>(x)+.5-cx,dy=static_cast<double>(y)+.5-cy;
-                    if (std::abs(dx)<half+.5-1e-9 && std::abs(dy)<half+.5-1e-9 &&
-                        std::abs(dx*cs+dy*sn)<half+.5-1e-9 && std::abs(-dx*sn+dy*cs)<half+.5-1e-9)
+                    if (std::abs(dx)<half+.5 && std::abs(dy)<half+.5 &&
+                        std::abs(dx*cs+dy*sn)<half+.5 && std::abs(-dx*sn+dy*cs)<half+.5)
                         return Outcome::DestinationUnavailable;
                 }
         }
@@ -2198,9 +2196,10 @@ Outcome Coordinator::rebuild_mask(bool capture_contact) {
             const auto maxy=static_cast<std::int64_t>(std::floor(cy+half));
             for (auto y=miny;y<=maxy;++y) for (auto x=minx;x<=maxx;++x) {
                 const auto dx=static_cast<double>(x)+.5-cx,dy=static_cast<double>(y)+.5-cy;
-                // SAT for rotated unit square against an axis-aligned cell.
-                if (std::abs(dx)>=half+.5-1e-9 || std::abs(dy)>=half+.5-1e-9 ||
-                    std::abs(dx*c+dy*s)>=half+.5-1e-9 || std::abs(-dx*s+dy*c)>=half+.5-1e-9) continue;
+                // Positive-area SAT for binary64 reconstructed squares, with
+                // no fitted shrinkage of physical occupancy.
+                if (std::abs(dx)>=half+.5 || std::abs(dy)>=half+.5 ||
+                    std::abs(dx*c+dy*s)>=half+.5 || std::abs(-dx*s+dy*c)>=half+.5) continue;
                 if (!resident(x,y)) return Outcome::NotResident;
                 const auto wi=static_cast<std::size_t>(y-wb.y)*wb.width+static_cast<std::size_t>(x-wb.x);
                 const auto id=static_cast<std::uint16_t>(slot+1);
@@ -2286,7 +2285,7 @@ Outcome Coordinator::rebuild_mask(bool capture_contact) {
         automatic_ingress(false);
         if (quarantined_) return Outcome::Quarantined;
     }
-    const auto result=reconcile_overlap();
+    const auto result=reconcile_overlap(capture_contact);
     if (result!=Outcome::Accepted && result!=Outcome::Quarantined) {
         const auto stage=std::string_view(motion_diagnostic_.stage);
         const auto predicate=std::string_view(motion_diagnostic_.predicate);
@@ -2325,36 +2324,87 @@ Outcome Coordinator::rebuild_mask(bool capture_contact) {
     return result;
 }
 
-Outcome Coordinator::plan_protected_contact(std::size_t claim_index,std::uint32_t& probes) {
+Outcome Coordinator::plan_protected_contact(std::size_t claim_index,std::uint32_t& probes,
+        std::span<const ProtectedContactOwner> owners) {
     const auto& initial=protected_motion_claims_[claim_index];
     const auto wb=config_.world_bounds;
     const auto at=static_cast<std::size_t>(initial.y-wb.y)*wb.width+static_cast<std::size_t>(initial.x-wb.x);
-    const auto slot=proposed_mask_[at];
+    const ProtectedContactOwner* selected_owner=nullptr;
     const auto refuse=[&](Outcome outcome,const char* predicate) {
         auto& d=motion_diagnostic_;d.valid=true;d.stage="protected_motion_claim";d.predicate=predicate;
         d.source_x=initial.x;d.source_y=initial.y;d.precommit_refusal=true;
         d.relocation_probes=probes;d.planned_relocations=static_cast<std::uint32_t>(relocations_.size());
-        if(slot && slot<=bodies_.size()) {const auto& b=bodies_[slot-1];d.shard=b.shard;d.before=b.previous_pose;d.attempted=b.pose;}
+        if(selected_owner) {d.shard=selected_owner->after.shard;d.before=selected_owner->before;d.attempted=selected_owner->after;}
         return outcome;
     };
-    if (!initial.relocatable) return refuse(Outcome::DestinationUnavailable,"live_native_motion_claim");
-    if (!slot || slot>bodies_.size()) return refuse(Outcome::Unsupported,"contact_requires_full_body");
-    const auto& body=bodies_[slot-1];
-    const auto* shard=registry_.find(body.shard);
-    if (!shard || !body.has_body || shard->geometry().shapes.empty())
-        return refuse(Outcome::Stale,"contact_geometry_missing");
-    const auto& analytic=shard->geometry().mass;
-    const auto domain=contact::motion_domain(*shard);
-    const auto envelope=contact::motion_envelope(domain,config_.max_translation_per_step,config_.max_rotation_per_step);
-    const auto segment=contact::plan_sweep(contact_pose(body.previous_pose),contact_pose(body.pose),domain,envelope);
-    if (segment.outcome!=Outcome::Accepted) return refuse(segment.outcome,"contact_motion_envelope");
-    auto remaining=config_.relocation_probe_budget-probes;
-    const auto hit=native_contact::sweep(contact_pose(body.previous_pose),contact_pose(body.pose),
-        {analytic.com_x,analytic.com_y},shard->geometry().shapes,
-        {static_cast<double>(initial.x)+.5,static_cast<double>(initial.y)+.5},remaining);
-    probes=config_.relocation_probe_budget-remaining;metrics_.relocation_probes+=hit.probes;
-    if (!hit.valid || !hit.hit) return refuse(hit.exhausted ? Outcome::Capacity : Outcome::DestinationUnavailable,
-        hit.initial_penetration ? "claim_already_penetrated" : hit.exhausted ? "contact_sweep_budget" : "contact_sweep_not_observed");
+    const contact::Vec native_center{static_cast<double>(initial.x)+.5,static_cast<double>(initial.y)+.5};
+    native_contact::SweptContact hit{};
+    double other_contact_lower=std::numeric_limits<double>::infinity();
+    for(const auto& candidate:owners) {
+        if(probes==config_.relocation_probe_budget) return refuse(Outcome::Capacity,"contact_owner_probe_budget");
+        ++probes;++metrics_.relocation_probes;
+        const contact::Vec local_com{candidate.mass.com_x,candidate.mass.com_y};
+        const contact::Vec first{candidate.first_com_x,candidate.first_com_y},last{candidate.last_com_x,candidate.last_com_y};
+        // The sum of physical circumradii bounds every orientation throughout
+        // the COM-linear sweep. This is broad phase only, never a contact
+        // epsilon or an enlarged physical motion envelope.
+        if(native_center.x<candidate.min_x || native_center.x>candidate.max_x ||
+            native_center.y<candidate.min_y || native_center.y>candidate.max_y) continue;
+        auto remaining=config_.relocation_probe_budget-probes;
+        const auto current=native_contact::sweep(contact_pose(candidate.before),contact_pose(candidate.after),
+            local_com,candidate.shapes,native_center,remaining);
+        probes=config_.relocation_probe_budget-remaining;metrics_.relocation_probes+=current.probes;
+        if(!current.valid) {selected_owner=&candidate;return refuse(current.exhausted?Outcome::Capacity:Outcome::DestinationUnavailable,
+            current.initial_penetration?"claim_already_penetrated":current.exhausted?"contact_sweep_budget":"contact_sweep_invalid");}
+        if(!current.hit) continue;
+        const auto pose_at=contact::interpolated_pose(contact_pose(candidate.before),contact_pose(candidate.after),current.fraction,local_com);
+        const auto center_at=contact::to_world(contact::frame(pose_at),local_com);
+        const auto angle=candidate.after.rotation-candidate.before.rotation;
+        const auto closing=(last.x-first.x-angle*(native_center.y-center_at.y))*current.normal.x+
+            (last.y-first.y+angle*(native_center.x-center_at.x))*current.normal.y;
+        if(current.fraction==0 && closing<=0) {
+            bool overlaps=false;const auto frame=contact::frame(contact_pose(candidate.after));
+            for(const auto rect:candidate.shapes) {
+                if(probes==config_.relocation_probe_budget)return refuse(Outcome::Capacity,"contact_owner_probe_budget");
+                ++probes;++metrics_.relocation_probes;
+                overlaps=overlaps||native_contact::separation(frame,rect,native_center).gap<0;
+            }
+            if(!overlaps)continue;
+        }
+        if(!initial.relocatable) {selected_owner=&candidate;return refuse(Outcome::DestinationUnavailable,"live_native_motion_claim");}
+        // Defer ambiguity until every owner has been swept. Two later
+        // contacts may have overlapping brackets while a subsequent owner has
+        // a uniquely earlier contact; visitation order cannot create a HOLD.
+        if(!selected_owner || current.fraction<hit.fraction) {
+            if(selected_owner)other_contact_lower=std::min(other_contact_lower,hit.fraction_lower);
+            selected_owner=&candidate;hit=current;
+        } else other_contact_lower=std::min(other_contact_lower,current.fraction_lower);
+    }
+    if(!selected_owner) {
+        if(proposed_mask_[at] || immutable_occupied(initial.x,initial.y))
+            return refuse(Outcome::DestinationUnavailable,"protected_claim_without_physical_contact");
+        return Outcome::Accepted;
+    }
+    if(!(hit.fraction<other_contact_lower))
+        return refuse(Outcome::Unsupported,"simultaneous_contact_requires_coupled_response");
+    const auto& owner=*selected_owner;const auto& analytic=owner.mass;
+    const auto contact_rect=owner.shapes[hit.shape_index];
+    const auto final_frame=contact::frame(contact_pose(owner.after));
+    const auto contact_center=contact::to_world(final_frame,{contact_rect.x+contact_rect.width*.5,contact_rect.y+contact_rect.height*.5});
+    const auto outward_support=contact_rect.width*.5*std::abs(final_frame.cosine*hit.normal.x+final_frame.sine*hit.normal.y)+
+        contact_rect.height*.5*std::abs(-final_frame.sine*hit.normal.x+final_frame.cosine*hit.normal.y)+
+        .5*(std::abs(hit.normal.x)+std::abs(hit.normal.y));
+    const auto beyond_contact=[&](std::int64_t x,std::int64_t y) {
+        return (static_cast<double>(x)+.5-contact_center.x)*hit.normal.x+
+            (static_cast<double>(y)+.5-contact_center.y)*hit.normal.y>=outward_support;
+    };
+    const auto foreign_immutable=[&](std::int64_t x,std::int64_t y) {
+        const auto cells=effective_immutable_occupancy();
+        const auto found=std::lower_bound(cells.begin(),cells.end(),std::pair{y,x},
+            [](const auto& cell,const auto& key){return std::pair{cell.y,cell.x}<key;});
+        return found!=cells.end()&&found->x==x&&found->y==y&&
+            (owner.compact_slot==UINT32_MAX || found->body_id!=microfragment_body_id(owner.compact_slot));
+    };
     // A chain is translated through adjacent carrier cells. The free terminal
     // run and every swept carrier are reserved first; no cell tunnels through
     // unclaimed hard matter, soft matter, immutable bodies, or another plan.
@@ -2375,7 +2425,7 @@ Outcome Coordinator::plan_protected_contact(std::size_t claim_index,std::uint32_
         return std::any_of(protected_motion_relocations_.begin(),protected_motion_relocations_.end(),
             [&](const auto& receipt){return receipt.claim.serial==serial;});
     };
-    const int maximum_translation=std::min(8,std::max(1,static_cast<int>(std::ceil(segment.corner_motion))+1));
+    const int maximum_translation=std::min(8,std::max(1,static_cast<int>(std::ceil(owner.corner_motion))+1));
     for (int distance=1;distance<=maximum_translation && !selected_count;++distance) {
         for (const auto& [dx,dy]:directions) {
             if (dx*hit.normal.x+dy*hit.normal.y<=0) continue;
@@ -2385,8 +2435,30 @@ Outcome Coordinator::plan_protected_contact(std::size_t claim_index,std::uint32_
                 ++probes;++metrics_.relocation_probes;
                 const auto x=initial.x+static_cast<std::int64_t>(position)*dx;
                 const auto y=initial.y+static_cast<std::int64_t>(position)*dy;
-                if (!resident(x,y) || immutable_occupied(x,y)) break;
+                if (!resident(x,y) || foreign_immutable(x,y)) break;
                 const auto index=static_cast<std::size_t>(y-wb.y)*wb.width+static_cast<std::size_t>(x-wb.x);
+                const auto full_mask=proposed_mask_[index];
+                if(position && full_mask && (owner.compact_slot!=UINT32_MAX || full_mask>bodies_.size() ||
+                    bodies_[full_mask-1].shard!=owner.after.shard)) break;
+                // A minimum-ID raster can hide another full or compact owner
+                // in a different part of this same carrier. Intermediate
+                // relocation cells must clear every foreign exact shape too.
+                // The initial carrier's overlap is the swept contact already
+                // adjudicated above; every newly traversed carrier is fenced.
+                bool foreign_shape=false;
+                const contact::Vec carrier_center{static_cast<double>(x)+.5,static_cast<double>(y)+.5};
+                for(const auto& other:owners) {
+                    if(!position || &other==selected_owner || carrier_center.x<other.min_x || carrier_center.x>other.max_x ||
+                        carrier_center.y<other.min_y || carrier_center.y>other.max_y)continue;
+                    const auto frame=contact::frame(contact_pose(other.after));
+                    for(const auto rect:other.shapes) {
+                        if(probes==config_.relocation_probe_budget)return refuse(Outcome::Capacity,"contact_foreign_owner_probe_budget");
+                        ++probes;++metrics_.relocation_probes;
+                        if(native_contact::separation(frame,rect,carrier_center).gap<0){foreign_shape=true;break;}
+                    }
+                    if(foreign_shape)break;
+                }
+                if(foreign_shape)break;
                 if (reserved_destinations_[index]) break;
                 const auto found=std::lower_bound(protected_motion_claims_.begin(),protected_motion_claims_.end(),std::pair{y,x},
                     [](const ProtectedMotionClaim& claim,const auto& key){return std::pair{claim.y,claim.x}<key;});
@@ -2401,7 +2473,7 @@ Outcome Coordinator::plan_protected_contact(std::size_t claim_index,std::uint32_
                     if (++empty_run>=distance) {complete=true;break;}
                 }
             }
-            if(!complete || !count) continue;
+            if(!complete || !count || !beyond_contact(initial.x+distance*dx,initial.y+distance*dy)) continue;
             for(std::size_t member=0;member<count && complete;++member) {
                 const auto& claim=protected_motion_claims_[selected[member]];
                 const auto x=claim.x+distance*dx,y=claim.y+distance*dy;
@@ -2413,20 +2485,22 @@ Outcome Coordinator::plan_protected_contact(std::size_t claim_index,std::uint32_
         }
     }
     if(!selected_count) return refuse(Outcome::DestinationUnavailable,"contact_chain_destination_unavailable");
-    if(selected_count>1 && ((selected_dx && hit.normal.y!=0) || (selected_dy && hit.normal.x!=0)))
-        return refuse(Outcome::Unsupported,"contact_oblique_chain_requires_coupled_normals");
+    const contact::Vec chain_axis{selected_dx?double(selected_dx>0?1:-1):0,
+        selected_dy?double(selected_dy>0?1:-1):0};
     if(selected_count>protected_motion_relocations_.capacity()-protected_motion_relocations_.size() ||
         selected_count>relocations_.capacity()-relocations_.size())
         return refuse(Outcome::Capacity,"contact_chain_inventory_capacity");
     std::size_t response_index=0;
-    while(response_index<protected_motion_response_count_ && protected_motion_responses_[response_index].before.shard!=body.shard)
+    while(response_index<protected_motion_response_count_ &&
+        (protected_motion_responses_[response_index].compact_slot!=owner.compact_slot ||
+         (owner.compact_slot==UINT32_MAX && protected_motion_responses_[response_index].before.shard!=owner.after.shard)))
         ++response_index;
     if(response_index==protected_motion_responses_.size()) return refuse(Outcome::Capacity,"contact_response_capacity");
-    const auto before=response_index<protected_motion_response_count_ ? protected_motion_responses_[response_index].after : body.pose;
+    const auto before=response_index<protected_motion_response_count_ ? protected_motion_responses_[response_index].after : owner.after;
     MassProperties mass{static_cast<double>(static_cast<float>(analytic.mass)),
         static_cast<double>(static_cast<float>(analytic.com_x)),static_cast<double>(static_cast<float>(analytic.com_y)),
         static_cast<double>(static_cast<float>(analytic.inertia))};
-    const auto com=contact::to_world(contact::frame(contact_pose(body.pose)),{mass.com_x,mass.com_y});
+    const auto com=contact::to_world(contact::frame(contact_pose(owner.after)),{mass.com_x,mass.com_y});
     const contact::Vec center{static_cast<double>(initial.x)+.5,static_cast<double>(initial.y)+.5};
     std::array<contact::Vec,maximum_chain> velocities{};
     for(std::size_t i=0;i<selected_count;++i) {
@@ -2434,19 +2508,25 @@ Outcome Coordinator::plan_protected_contact(std::size_t claim_index,std::uint32_
         velocities[i]={claim.velocity_qx*(60.0/256.0),
             (15*claim.velocity_qy+claim.velocity_residual)*(1.0/64.0)};
     }
-    const auto response=native_contact::chain_response(mass,{before.vx,before.vy,before.angular_velocity},com,center,
-        hit.normal,std::span(velocities.data(),selected_count));
-    if(!response.valid) return refuse(Outcome::Unsupported,"contact_mass_or_response_invalid");
+    const auto response=native_contact::chain_response_axes(mass,{before.vx,before.vy,before.angular_velocity},com,center,
+        hit.normal,chain_axis,std::span(velocities.data(),selected_count));
+    if(!response.valid) return refuse(Outcome::Unsupported,"contact_unilateral_chain_response_invalid");
     struct QuantizedVelocity {std::int32_t x{},y{};std::int8_t residual{};};
     std::array<QuantizedVelocity,maximum_chain> next_velocities{};
     double impulse_x=0,impulse_y=0,quantization=0,projection_angular_change=0;
     std::array<contact::Vec,maximum_chain> actual_velocities{};
     for(std::size_t i=0;i<selected_count;++i) {
         const auto v=velocities[i];
-        const auto delta=response.native_normal_velocities[i]-v.x*hit.normal.x-v.y*hit.normal.y;
-        const double desired_x=v.x+delta*hit.normal.x,desired_y=v.y+delta*hit.normal.y;
-        const auto qx=std::llround(desired_x*(256.0/60.0));
-        const auto vy15=std::llround(desired_y*64.0);
+        const double desired_x=response.native_velocities[i].x,desired_y=response.native_velocities[i].y;
+        const double scaled_x=desired_x*(256.0/60.0),scaled_y=desired_y*64.0;
+        // The open half-unit rounding cells are exactly the velocities whose
+        // rounded lattice values fit the persistent speed cap. Check before
+        // llround so finite extreme solver values cannot trigger its domain
+        // error or acquire platform-dependent integer conversion behavior.
+        if(!(scaled_x>-2048.5&&scaled_x<2048.5&&scaled_y>-30720.5&&scaled_y<30720.5))
+            return refuse(Outcome::Unsupported,"contact_velocity_capacity");
+        const auto qx=std::llround(scaled_x);
+        const auto vy15=std::llround(scaled_y);
         const auto qy=std::llround(static_cast<double>(vy15)/15.0);
         const auto residual=static_cast<std::int8_t>(vy15-qy*15);
         if(qx < -2048 || qx>2048 || qy < -2048 || qy>2048 || vy15 < -30720 || vy15>30720)
@@ -2461,11 +2541,13 @@ Outcome Coordinator::plan_protected_contact(std::size_t claim_index,std::uint32_
     if(selected_count>1) {
         double suffix_impulse=0;
         for(std::size_t i=selected_count;i>0;--i) {
-            suffix_impulse+=(actual_velocities[i-1].x-velocities[i-1].x)*hit.normal.x+
-                (actual_velocities[i-1].y-velocities[i-1].y)*hit.normal.y;
+            suffix_impulse+=(actual_velocities[i-1].x-velocities[i-1].x)*chain_axis.x+
+                (actual_velocities[i-1].y-velocities[i-1].y)*chain_axis.y;
             if(suffix_impulse<0) return refuse(Outcome::Unsupported,"contact_quantization_requires_tension");
         }
     }
+    if(impulse_x*hit.normal.x+impulse_y*hit.normal.y<0)
+        return refuse(Outcome::Unsupported,"contact_quantization_requires_tensile_body_impulse");
     const double torque=(center.x-com.x)*impulse_y-(center.y-com.y)*impulse_x;
     const native_contact::Velocity unrounded{before.vx-impulse_x/mass.mass,
         before.vy-impulse_y/mass.mass,before.angular_velocity-torque/mass.inertia};
@@ -2481,15 +2563,25 @@ Outcome Coordinator::plan_protected_contact(std::size_t claim_index,std::uint32_
         .5*mass.mass*(before.vx*before.vx+before.vy*before.vy)+.5*mass.inertia*before.angular_velocity*before.angular_velocity;
     auto& accumulated=protected_motion_responses_[response_index];
     if(first_response) {
-        accumulated={};accumulated.before=body.pose;accumulated.mass=mass.mass;accumulated.inertia=mass.inertia;
+        accumulated={};accumulated.before=owner.after;accumulated.mass=mass.mass;accumulated.inertia=mass.inertia;
+        accumulated.compact_slot=owner.compact_slot;accumulated.compact_before=owner.compact;
         ++protected_motion_response_count_;
     }
-    accumulated.after=after;accumulated.impulse_x+=impulse_x;accumulated.impulse_y+=impulse_y;
+    accumulated.after=after;
+    if(owner.compact_slot!=UINT32_MAX) {
+        accumulated.compact_after=owner.compact;accumulated.compact_after.vx=after.vx;
+        accumulated.compact_after.vy=after.vy;accumulated.compact_after.angular_velocity=after.angular_velocity;
+        accumulated.compact_after.sleeping=after.sleeping;
+    }
+    accumulated.impulse_x+=impulse_x;accumulated.impulse_y+=impulse_y;
     accumulated.angular_impulse+=torque;accumulated.energy_before+=energy.before-repeated_body_energy;
     accumulated.energy_after+=energy.after-repeated_body_energy;accumulated.quantization_error=std::max(accumulated.quantization_error,quantization);
     accumulated.backend_rounding_energy_bound+=energy.backend_rounding_bound;
     accumulated.numerical_energy_bound+=energy.numerical_bound;
     accumulated.projection_angular_change+=projection_angular_change;
+    accumulated.solver_constraints+=response.active_constraints;accumulated.solver_additions+=response.additions;
+    accumulated.solver_residual=std::max(accumulated.solver_residual,response.maximum_constraint_residual);
+    accumulated.solver_residual_bound=std::max(accumulated.solver_residual_bound,response.constraint_roundoff_bound);
     // Tail-first moves make every destination genuinely Empty at its commit.
     for(std::size_t cursor=selected_count;cursor>0;--cursor) {
         const auto i=cursor-1;const auto& claim=protected_motion_claims_[selected[i]];
@@ -2503,14 +2595,14 @@ Outcome Coordinator::plan_protected_contact(std::size_t claim_index,std::uint32_
         }
         const auto contact_index=static_cast<std::uint32_t>(protected_motion_relocations_.size());
         const auto [qx,qy,residual]=next_velocities[i];
-        protected_motion_relocations_.push_back({claim,tx,ty,qx,qy,residual,{},body.shard,hit.normal.x,hit.normal.y,
-            hit.fraction,hit.fraction_lower,qx*(60.0/256.0)-velocities[i].x,(15*qy+residual)*(1.0/64.0)-velocities[i].y});
+        protected_motion_relocations_.push_back({claim,tx,ty,qx,qy,residual,{},owner.after.shard,hit.normal.x,hit.normal.y,
+            hit.fraction,hit.fraction_lower,qx*(60.0/256.0)-velocities[i].x,(15*qy+residual)*(1.0/64.0)-velocities[i].y,owner.compact_slot});
         relocations_.push_back({claim.x,claim.y,tx,ty,claim.payload,contact_index});
     }
     return Outcome::Accepted;
 }
 
-Outcome Coordinator::reconcile_overlap() {
+Outcome Coordinator::reconcile_overlap(bool capture_contact) {
     ScopedTime timing{metrics_.relocation_ns};
     const auto wb=config_.world_bounds;
     World::TransientCompositionReceipt composed;
@@ -2594,6 +2686,63 @@ Outcome Coordinator::reconcile_overlap() {
             }
         }
     }
+    std::array<ProtectedContactOwner,OwnerReadback::kBodySlots+kMicrofragmentSlots> contact_owners{};
+    std::size_t contact_owner_count=0;
+    const auto add_contact_owner=[&](PoseSample before,PoseSample after,const MassProperties& mass,
+            std::span<const Rect> shapes,std::uint32_t compact_slot=UINT32_MAX,
+            MicrofragmentObservation compact=MicrofragmentObservation{}) {
+        if(contact_owner_count==contact_owners.size() || shapes.empty()) return false;
+        auto& owner=contact_owners[contact_owner_count++];
+        owner.before=capture_contact?before:after;owner.after=after;owner.shapes=shapes;
+        // The selected backend installs correctly rounded binary32 material
+        // properties; its COM is the physical centre of the interpolated sweep.
+        owner.mass={static_cast<float>(mass.mass),static_cast<float>(mass.com_x),
+            static_cast<float>(mass.com_y),static_cast<float>(mass.inertia)};
+        owner.compact_slot=compact_slot;owner.compact=compact;
+        for(const auto rect:shapes) {
+            const auto dx=std::max(std::abs(double(rect.x)-owner.mass.com_x),std::abs(double(rect.x+rect.width)-owner.mass.com_x));
+            const auto dy=std::max(std::abs(double(rect.y)-owner.mass.com_y),std::abs(double(rect.y+rect.height)-owner.mass.com_y));
+            owner.radius=std::max(owner.radius,contact::magnitude(dx,dy));
+        }
+        const auto first=contact::to_world(contact::frame(contact_pose(owner.before)),{owner.mass.com_x,owner.mass.com_y});
+        const auto last=contact::to_world(contact::frame(contact_pose(after)),{owner.mass.com_x,owner.mass.com_y});
+        owner.corner_motion=contact::magnitude(last.x-first.x,last.y-first.y)+owner.radius*std::abs(after.rotation-owner.before.rotation);
+        owner.first_com_x=first.x;owner.first_com_y=first.y;owner.last_com_x=last.x;owner.last_com_y=last.y;
+        const auto radius=owner.radius+contact::magnitude(.5,.5);
+        owner.min_x=std::min(first.x,last.x)-radius;owner.max_x=std::max(first.x,last.x)+radius;
+        owner.min_y=std::min(first.y,last.y)-radius;owner.max_y=std::max(first.y,last.y)+radius;
+        return std::isfinite(owner.radius)&&std::isfinite(owner.corner_motion);
+    };
+    if(!protected_motion_claims_.empty()) {
+        for(const auto& physical:bodies_) if(physical.has_body) {
+            const auto* shard=registry_.find(physical.shard);
+            if(!shard || !add_contact_owner(physical.previous_pose,physical.pose,shard->geometry().mass,shard->geometry().shapes))
+                return reject(Outcome::Stale,"protected_motion_claim","contact_owner_geometry",0,true);
+        }
+        const auto as_pose=[](const MicrofragmentObservation& observation) {
+            PoseSample pose{};pose.x=observation.x;pose.y=observation.y;pose.rotation=observation.rotation;
+            pose.vx=observation.vx;pose.vy=observation.vy;pose.angular_velocity=observation.angular_velocity;
+            pose.sleeping=observation.sleeping;pose.pose_serial=observation.pose_serial;
+            pose.geometry_revision=observation.geometry_revision;return pose;
+        };
+        for(std::uint32_t slot=0;slot<kMicrofragmentSlots;++slot) {
+            const auto& micro=registry_.microfragments_[slot];if(!micro.active)continue;
+            const auto& before=micro_cohort_dispatch_?micro_contact_origins_[slot]:micro.observation;
+            if(!add_contact_owner(as_pose(before),as_pose(micro.observation),micro.capture.mass,
+                std::span(micro.installed.shapes.data(),micro.installed.shape_count),slot,micro.observation))
+                return reject(Outcome::Stale,"protected_motion_claim","contact_compact_geometry",0,true);
+        }
+        // Every live carrier participates in the swept broad phase, including
+        // contacts whose endpoint masks no longer overlap. Raster body IDs do
+        // not choose which finite mass receives the impulse.
+        for(std::size_t index=0;index<protected_motion_claims_.size();++index) {
+            const auto serial=protected_motion_claims_[index].serial;
+            if(std::any_of(protected_motion_relocations_.begin(),protected_motion_relocations_.end(),
+                [&](const auto& move){return move.claim.serial==serial;}))continue;
+            const auto result=plan_protected_contact(index,probes,std::span(contact_owners.data(),contact_owner_count));
+            if(result!=Outcome::Accepted)return result;
+        }
+    }
     // Reserve every destination before moving the first World inventory cell.
     // Static terrain is Rapier's responsibility; movable material is displaced
     // by its canonical World move, preserving all World-owned solver sidecars.
@@ -2610,7 +2759,8 @@ Outcome Coordinator::reconcile_overlap() {
             const bool planned=std::any_of(protected_motion_relocations_.begin(),protected_motion_relocations_.end(),
                 [&](const auto& move){return move.claim.serial==claim->serial;});
             if(!planned) {
-                const auto result=plan_protected_contact(static_cast<std::size_t>(claim-protected_motion_claims_.begin()),probes);
+                const auto result=plan_protected_contact(static_cast<std::size_t>(claim-protected_motion_claims_.begin()),probes,
+                    std::span(contact_owners.data(),contact_owner_count));
                 if(result!=Outcome::Accepted) return result;
             }
             continue;
@@ -3132,7 +3282,7 @@ Result Coordinator::set_protected_motion_claims(
     if (!attached_) return finish({Outcome::Unsupported});
     if (paused() || protected_motion_response_pending_ || world_->has_failed() || world_->is_tick_in_progress())
         return finish({Outcome::Fenced});
-    if (claims.size()>protected_motion_claims_.capacity())
+    if (claims.size()>kProtectedMotionClaimCapacity || claims.size()>protected_motion_claims_.capacity())
         return finish({Outcome::Capacity});
     for (std::size_t i=0;i<claims.size();++i) {
         const auto& claim=claims[i];
@@ -3166,7 +3316,8 @@ Result Coordinator::set_protected_motion_claims(
     return finish({});
 }
 
-Result Coordinator::acknowledge_protected_motion_response(std::span<const PoseSample> poses) {
+Result Coordinator::acknowledge_protected_motion_response(std::span<const PoseSample> poses,
+        std::span<const MicrofragmentObservation> compact) {
     const auto refuse=[&](const char* detail){return finish({Outcome::Stale,{},0,Phase::Suspended,detail});};
     if(!attached_ || !protected_motion_response_pending_ || protected_motion_relocations_.empty() ||
         quarantined_ || world_->has_failed() || world_->is_tick_in_progress() ||
@@ -3194,6 +3345,19 @@ Result Coordinator::acknowledge_protected_motion_response(std::span<const PoseSa
             return refuse("exact velocity-only response readback required");
         serial=pose.pose_serial;
     }
+    if(compact.size()!=registry_.microfragment_count() || compact.size()>kMicrofragmentSlots)
+        return refuse("complete compact response roster required");
+    std::array<std::uint32_t,kMicrofragmentSlots> compact_slots{};
+    for(std::size_t index=0;index<compact.size();++index) {
+        const auto& observation=compact[index];std::uint32_t slot=0;
+        while(slot<kMicrofragmentSlots && (!registry_.microfragments_[slot].active ||
+            registry_.microfragments_[slot].observation.resource!=observation.resource))++slot;
+        if(slot==kMicrofragmentSlots || std::find(compact_slots.begin(),compact_slots.begin()+static_cast<std::ptrdiff_t>(index),slot)!=
+            compact_slots.begin()+static_cast<std::ptrdiff_t>(index)) return refuse("current unique compact response owner required");
+        compact_slots[index]=slot;auto expected=registry_.microfragments_[slot].observation;
+        for(const auto& response:protected_motion_responses()) if(response.compact_slot==slot) expected=response.compact_after;
+        if(observation!=expected) return refuse("exact compact velocity-only response readback required");
+    }
     for(const auto& relocation:protected_motion_relocations_) {
         if(inspect_world(relocation.to_x,relocation.to_y)!=relocation.claim.payload ||
             world_->stored_mutation_witness(relocation.to_x,relocation.to_y)!=relocation.destination_witness ||
@@ -3201,6 +3365,7 @@ Result Coordinator::acknowledge_protected_motion_response(std::span<const PoseSa
             return refuse("native contact custody changed before acknowledgement");
     }
     for(const auto& pose:poses) body(pose.shard)->pose=pose;
+    for(std::size_t index=0;index<compact.size();++index)registry_.microfragments_[compact_slots[index]].observation=compact[index];
     protected_motion_response_pending_=false;
     return finish({Outcome::Accepted,{},0,Phase::Active,"reciprocal contact response acknowledged at unchanged pose and time"});
 }

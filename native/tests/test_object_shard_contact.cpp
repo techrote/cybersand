@@ -223,6 +223,30 @@ void sat_matches_polygon_oracle() {
     CHECK(!cell_overlap(frame({std::numeric_limits<double>::quiet_NaN(), 0, 0}), 0, 0, 0, 0));
 }
 
+void occupancy_has_no_fixed_geometric_margin() {
+    // Axis-aligned dyadic rectangles give an independent exact interval-area
+    // oracle, including positive areas far below the former 1e-9 shrinkage.
+    for (const int exponent : {34, 40, 44}) {
+        const double delta=std::ldexp(1.,-exponent);
+        for (const double separation : {-delta,0.,delta})
+            for (const int sx : {-1,1}) for (const int sy : {-1,1})
+                for (const int axes : {1,2,3}) {
+                    const double x=(axes&1)?sx*(1.+separation):0.;
+                    const double y=(axes&2)?sy*(1.+separation):0.;
+                    const auto interval=[](double origin) {
+                        return std::min(1.L,static_cast<long double>(origin)+1.L)-
+                            std::max(0.L,static_cast<long double>(origin));
+                    };
+                    const auto width=interval(x),height=interval(y);
+                    const auto positive=width>0&&height>0;
+                    const auto touching=width>=0&&height>=0;
+                    CHECK(cell_overlap(frame({x,y,0}),0,0,0,0)==positive);
+                    CHECK(cell_overlap(frame({x,y,0}),0,0,0,0,true)==touching);
+                    if(positive)CHECK(width*height>0.L);
+                }
+    }
+}
+
 Handle pocket(Registry& registry, unsigned opening_width = 1, unsigned left_padding = 0) {
     Handle handle;
     const auto width = static_cast<std::uint16_t>(opening_width + 6 + left_padding);
@@ -483,6 +507,7 @@ int main() {
     small_fragment_motion_preserves_geometric_and_work_limits();
     com_sweep_is_invariant_under_empty_storage_padding();
     sat_matches_polygon_oracle();
+    occupancy_has_no_fixed_geometric_margin();
     aperture_and_motion_contract();
     bounded_wide_aperture_and_rotated_world_carriers();
     curved_trajectory_has_no_hidden_wall_crossing();

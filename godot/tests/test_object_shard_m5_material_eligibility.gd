@@ -21,7 +21,7 @@ func payload_fixture(payload: Dictionary) -> Dictionary:
 	world.set_simulation_window_enabled(false)
 	check(world.diagnostic_fill_rect(Vector2i(0,100),Vector2i(128,4),1),"native payload-control floor")
 	check(world.simulation_tick(),"completed initial payload frontier")
-	var admitted: Dictionary = owner.initialize_material_owner(host,world,Rect2i(0,0,128,128),0.0)
+	var admitted: Dictionary = owner.initialize_material_owner(host,world,Rect2i(0,0,128,128),0.0,"diagnostic_fixed60")
 	if not check(admitted.get("accepted",false),"actual same-space payload owner"):
 		value["failure"] = admitted
 		return value
