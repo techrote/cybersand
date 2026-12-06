@@ -5,7 +5,13 @@ on:
     paths:
       - 'native/include/cybersand/object_shard*.hpp'
       - 'native/src/object_shard*.cpp'
+      - 'native/src/object_shard*.inc'
       - 'godot/native_extension/cyber_native_cell_world.*'
+      - 'godot/native_extension/mechanical_native_interval.inc'
+      - 'godot/native_extension/object_shard_m5_*.inc'
+      - 'godot/scripts/rapier_owned_session.gd'
+      - 'godot/scripts/mechanical_interval_session.gd'
+      - 'godot/scripts/object_shard_owned_session.gd'
       - 'godot/tests/test_object_shard_original_exact_full.gd'
       - 'tools/objectshard_m5/synthesis_qualification/original_initial_full_engine.py'
       - 'tools/objectshard_m5/synthesis_qualification/original_initial_precommit.py'
