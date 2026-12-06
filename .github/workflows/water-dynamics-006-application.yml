@@ -33,7 +33,7 @@ jobs:
           bash tools/water_dynamics/prepare_dependencies.sh linux
           git lfs install --local
           git lfs pull --include="godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so" --exclude=""
-          echo "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a  godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so" | sha256sum --check --strict
+          echo "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e  godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so" | sha256sum --check --strict
       - name: Build exact Linux extension
         env:
           GODOT_CPP_ROOT: ${{ runner.temp }}/godot-cpp
@@ -188,7 +188,7 @@ jobs:
           python tools/ci/native_candidate_identity.py build/water-runtime
           git lfs install --local
           git lfs pull --include="godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll,godot/tools/gentek_reciprocal.exe" --exclude=""
-          echo "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7  godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll" | sha256sum --check --strict
+          echo "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22  godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll" | sha256sum --check --strict
           cp build/water-runtime/cybersand_native.windows.x86_64.dll godot/addons/cybersand_native/bin/
           archive="$RUNNER_TEMP/godot-windows.zip"
           if test ! -f "$archive"; then
