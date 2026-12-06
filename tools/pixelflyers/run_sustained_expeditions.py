@@ -12,6 +12,7 @@ from gate_records import reject_errors
 
 ROUTES = ("alpine_soaring", "canyon_descent", "thermal_archipelago", "storm_corridor",
           "industrial_airlift", "mountain_wave")
+CASES = ("boundary_witness",) + ROUTES
 PREFIX = "PIXELFLYERS_SUSTAINED_RESULT "
 
 def main(args):
@@ -25,7 +26,7 @@ def main(args):
     report = {"source_commit": source, "native_sha256": runtime, "engine_sha256": hash_file(engine),
               "suite_sha256": hash_file(project/"tests/pixelflyers/test_sustained_expedition.gd"),
               "resources_intake": snapshot(output), "cases": []}
-    for route in ROUTES:
+    for route in CASES:
         path = output/(route+".json")
         log = output/(route+".log")
         env = os.environ | {"PIXELFLYERS_SUSTAINED_EVIDENCE": str(path),
@@ -61,7 +62,7 @@ def main(args):
         report["cases"].append(row)
         (output/"sustained.json").write_text(json.dumps(report, indent=2)+"\n", encoding="utf-8")
         print(json.dumps({k:v for k,v in row.items() if k!="result"}))
-    report["passed"] = len(report["cases"]) == len(ROUTES) and all(row["status"]=="PASS" for row in report["cases"])
+    report["passed"] = len(report["cases"]) == len(CASES) and all(row["status"]=="PASS" for row in report["cases"])
     report["resources_final"] = snapshot(output)
     (output/"sustained.json").write_text(json.dumps(report, indent=2)+"\n", encoding="utf-8")
     return 0 if report["passed"] else 1

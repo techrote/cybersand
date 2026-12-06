@@ -272,7 +272,7 @@ func hud() -> String:
 	text += " · engine %.0f%%" % (100.0*float(structure.get("propulsion_fraction",1.0))) if float(aircraft.get("installed_max_thrust",0.0))>0.0 else " · unpowered"
 	var extent: Vector2i = workbench.host.world_extent
 	if position.x<0.0 or position.y<0.0 or position.x>=extent.x or position.y>=extent.y:
-		flags.append("OUTSIDE CANVAS · Reset selected to recover")
+		flags.append("OUTSIDE MATERIAL CANVAS · Fly back towards terrain")
 	if not workbench.host.paused and bool(forces.get("boost_active",false)): flags.append("BOOST")
 	if forces.has("gravity_multiplier"): text += " · weight ×%.2f" % float(forces.gravity_multiplier)
 	if not flags.is_empty(): text += " · "+" / ".join(flags)
@@ -334,8 +334,6 @@ func poll() -> void:
 		elif not workbench.is_flatten_pending():
 			_save_name = ""
 	if pending.is_empty():
-		_poll_impacts()
-		if not pending.is_empty(): return
 		_poll_environment_contacts()
 		return
 	var host = workbench.host
@@ -369,8 +367,10 @@ func poll() -> void:
 	applying = false
 	_scripted_operation = false
 
-func _poll_impacts() -> void:
-	if workbench.busy() or workbench.host.paused or not _save_name.is_empty(): return
+# Called by Main at the completed Rapier-step boundary, not presentation
+# cadence. The normal queue and native pause/ack fence own reconstruction.
+func poll_completed_impacts() -> void:
+	if not pending.is_empty() or workbench.busy() or workbench.host.paused or not _save_name.is_empty(): return
 	var session = workbench.host.physical_actor_session
 	if session==null: return
 	var contacts: Array = session.drain_pixelflyers_impacts()

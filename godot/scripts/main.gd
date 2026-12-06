@@ -2635,6 +2635,7 @@ func _physics_process(_delta: float) -> void:
 # publishes fresh keyboard/usable input, installs terrain or starts rendezvous.
 func _complete_physics_callback(_delta: float, single_step: bool,
 		physics_snapshot: CyberSimulationSnapshot) -> void:
+	var completed_flight_step := false
 	if paused or simulation_worker.has_failed():
 		physical_trial_input.armed = false
 	if simulation_worker.has_failed():
@@ -2684,6 +2685,7 @@ func _complete_physics_callback(_delta: float, single_step: bool,
 			# A gate visited and left between two rendered frames must still
 			# count. This callback owns actual completed Rapier observations.
 			if physical_actor_session.tick > before_completed_tick:
+				completed_flight_step = physical_actor_session._has_flight
 				_workbench_completed_step = physical_actor_session.tick
 				_workbench_completed_step_usec = cadence_step_completed_usec
 				if _owner_gameplay != null and rapier_bridge is WorkbenchBridge and physics_snapshot != null:
@@ -2698,6 +2700,11 @@ func _complete_physics_callback(_delta: float, single_step: bool,
 	if _pubpres_trace_enabled:
 		_pubpres_packet_observed("transaction_exit", Time.get_ticks_usec(), physics_snapshot,
 			{"manual_steps_after":rapier_bridge.manual_step_count(), "next_requested_sample":_workbench_wait_sample})
+	# Drain actual measured impacts at the completed physical boundary,
+	# after publishing its coupled sample and before another Rapier step.
+	# The existing edit transaction still waits for the native pause receipt.
+	if completed_flight_step and not single_step and not paused and shared_workbench != null:
+		shared_workbench.pixel_flight.poll_completed_impacts()
 	if single_step and pending_microscenario_apply.is_empty() and worker_start_error == OK and (physical_actor_session == null or _physical_terrain_ready):
 		shared_workbench.step_requested = false
 		tower_command({"step":true,"workbench_step_serial":shared_workbench.step_serial})

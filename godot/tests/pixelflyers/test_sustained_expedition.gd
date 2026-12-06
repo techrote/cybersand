@@ -24,9 +24,75 @@ func run() -> void:
 	root.gui_embed_subwindows = true
 	for argument: String in OS.get_cmdline_user_args():
 		if argument.begins_with("--pixelflyers-route="): route_id = argument.trim_prefix("--pixelflyers-route=")
-	if check(ROUTES.has(route_id),"Known sustained route") and await launcher():
-		await sustain()
+	if check(ROUTES.has(route_id) or route_id=="boundary_witness","Known sustained route or focused witness") and await launcher():
+		if route_id=="boundary_witness": await boundary_witness()
+		else: await sustain()
 	await finish()
+
+# Controlled initial conditions only: no post-launch pose/velocity edits.
+# A ballistic aircraft must exit through the upper material edge and re-enter
+# under its ordinary authored gravity, while the native owner keeps stepping.
+func boundary_witness() -> void:
+	var candidate := Setup.fresh(PackedInt32Array(ui.applied.liquid_policy),Vector2i(512,512))
+	candidate.actors = [Setup.instance("pxf_kestrel",1,Vector2(256,64))]
+	candidate.actors[0]["pixelflyers_motion"] = {"velocity":[0.0,-180.0],"angular_velocity":0.0}
+	var state: Dictionary = candidate.actors[0].pixelflyers
+	state.atmosphere = Atmosphere.preset("clear",Vector2(512,512))
+	state.flight.gravity = 156.0
+	state.flight.aero_scale = 0.0
+	state.flight.angular_damping = 0.0
+	state.flight.max_thrust = 0.0
+	state.flight.torque = 0.0
+	state.assistance = "manual"
+	candidate.selected = 1
+	candidate.next_id = 2
+	if not await pause(): return
+	var initial_epoch: int = host._physical_epoch
+	if not check(ui.apply(candidate),"author upper-airspace specimen"): return
+	if not await until(func() -> bool: return ready() and host._physical_epoch>initial_epoch,"install airspace specimen",30000): return
+	var epoch: int = host._physical_epoch
+	var session_id: int = host.physical_actor_session.get_instance_id()
+	var start_tick: int = host.physical_actor_session.tick
+	var native_start: int = host.latest_snapshot.tick_index
+	var start_clock: float = ui.pixel_flight.weather.seconds
+	var min_y := INF
+	var exit_step := -1
+	var reentry_step := -1
+	var trace: Array = []
+	var previous := -1
+	var last_reason := ""
+	var deadline := Time.get_ticks_msec()+240000
+	if host.paused and not check(ui.toggle_pause(),"launch ballistic airspace specimen"): return
+	while Time.get_ticks_msec()<deadline:
+		if host.physical_actor_session==null or host._physical_epoch!=epoch or host.physical_actor_session.get_instance_id()!=session_id: break
+		var step: int = host.physical_actor_session.tick-start_tick
+		last_reason = str(host.tower_context.get("workbench_refusal",""))
+		if host.simulation_worker.has_failed() or not host._workbench_frame_error.is_empty() or not last_reason.is_empty(): break
+		if step!=previous:
+			previous = step
+			var body: Dictionary = ui.body_state(1)
+			if body.is_empty() or not Vector2(body.position).is_finite() or not Vector2(body.linear_velocity).is_finite(): break
+			var y: float = body.position.y
+			min_y = minf(min_y,y)
+			if y<0.0 and exit_step<0: exit_step = step
+			if exit_step>=0 and y>=0.0 and reentry_step<0: reentry_step = step
+			trace.append({"step":step,"y":y,"vy":body.linear_velocity.y,
+				"native_tick":host.latest_snapshot.tick_index,"requested":host._workbench_wait_sample,
+				"completed":host.latest_snapshot.lab_context.get("workbench_completed_sample",-1)})
+		if step>=180: break
+		await process_frame
+	var paused_ok: bool = await pause()
+	var completed: int = host.physical_actor_session.tick-start_tick if host.physical_actor_session!=null and host._physical_epoch==epoch else -1
+	var native_steps: int = host.latest_snapshot.tick_index-native_start
+	var clock_delta: float = ui.pixel_flight.weather.seconds-start_clock
+	var passed: bool = paused_ok and host._physical_epoch==epoch and host.physical_actor_session.get_instance_id()==session_id and completed>=180 \
+		and exit_step>=0 and reentry_step>exit_step and native_steps>=completed-2 and last_reason.is_empty() \
+		and absf(clock_delta-completed/60.0)<0.0001
+	check(passed,"actual aircraft exits and re-enters finite World without losing owner or native progress")
+	route_status = "PASS" if passed else "FAIL"
+	route_result = {"status":route_status,"scope":"Ballistic initial conditions, ordinary gravity; actual Rapier/native steps",
+		"physical_steps":completed,"native_steps":native_steps,"exit_step":exit_step,"reentry_step":reentry_step,
+		"minimum_y":min_y if is_finite(min_y) else null,"weather_seconds":clock_delta,"refusal":last_reason,"trace":trace}
 
 func sustain() -> void:
 	var model: String = ROUTES[route_id]
@@ -65,6 +131,9 @@ func sustain() -> void:
 	var finite := true
 	var continuous := true
 	var ledger_ok := true
+	var last_progress: Dictionary = {}
+	var previous_progress_tick := -1
+	var last_refusal := ""
 	var deadline := Time.get_ticks_msec()+240000
 	if host.paused and not check(ui.toggle_pause(),"Start actual expedition"): return
 	if not await physics_steps(3,"Expedition input rearm"): return
@@ -84,7 +153,18 @@ func sustain() -> void:
 			continuous = false
 			break
 		last_tick = host.physical_actor_session.tick
-		if host.simulation_worker.has_failed() or not host._workbench_frame_error.is_empty():
+		last_refusal = str(host.tower_context.get("workbench_refusal",""))
+		if last_tick!=previous_progress_tick:
+			previous_progress_tick = last_tick
+			var latest_body: Dictionary = ui.body_state(ui.selected_id())
+			var latest_flight: Dictionary = ui.pixelflyers_snapshot().get("observation",{}).get("pixelflyers",{})
+			last_progress = {"physical_tick":last_tick,"native_tick":host.latest_snapshot.tick_index,
+				"requested_sample":host._workbench_wait_sample,
+				"completed_sample":host.latest_snapshot.lab_context.get("workbench_completed_sample",-1),
+				"body":latest_body,"forces":latest_flight.get("forces",{}),
+				"atmosphere":latest_flight.get("atmosphere",{}),
+				"acceleration":latest_flight.get("acceleration",Vector2.ZERO)}
+		if host.simulation_worker.has_failed() or not host._workbench_frame_error.is_empty() or not last_refusal.is_empty():
 			finite = false
 			break
 		if last_tick>=next_sample:
@@ -127,7 +207,15 @@ func sustain() -> void:
 			next_sample = last_tick+30
 		if last_tick-first_tick>=TARGET_STEPS: break
 		await process_frame
-	if not await pause(): return
+	# Capture worker state before the final pause changes the fence.
+	var progression_stop := {"last_progress":last_progress,"refusal":last_refusal,"host_paused":host.paused,
+		"frame_error":host._workbench_frame_error,"owner_error":host.microscenario_error,
+		"requested_sample":host._workbench_wait_sample,
+		"completed_sample":host.latest_snapshot.lab_context.get("workbench_completed_sample",-1),
+		"worker_idle":host.simulation_worker.workbench_sample_idle_status()}
+	if not await pause():
+		route_result = {"status":"FAIL","progression_stop":progression_stop,"trace":trace}
+		return
 	var wall: float = float(Time.get_ticks_usec()-start_usec)/1000000.0
 	var completed: int = host.physical_actor_session.tick-first_tick if continuous else last_tick-first_tick
 	var native_steps: int = host.latest_snapshot.tick_index-native_tick
@@ -151,7 +239,7 @@ func sustain() -> void:
 		"cargo_before":first_cargo,"cargo_after":last_cargo,"loaded_samples":loaded_samples,"cargo_ledger_closed":ledger_ok,
 		"native_wet_samples":wet_samples,"landing_status":"NOT_RUN","delivery_status":"NOT_RUN",
 		"godot_tracked_static_peak_bytes":static_peak,"timings":timings,
-		"headless_frame_intervals_seen":frame_intervals_seen,"headless_frame_window":"latest bounded 8192 intervals",
+		"progression_stop":progression_stop,"headless_frame_intervals_seen":frame_intervals_seen,"headless_frame_window":"latest bounded 8192 intervals",
 		"scope":"Stock launch and actual held inputs; optional stock attitude/glide assistance; no postlaunch relocation. "
 			+"Twenty semantic seconds requested. Progress and destination separate; native wet area is not qualified landing. "
 			+"Frame intervals are headless process cadence, not rendering FPS."}
