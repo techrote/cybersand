@@ -63,13 +63,15 @@ func _raw_click(control: Control) -> void:
 	var point: Vector2 = control.get_global_transform_with_canvas() * (control.size * 0.5)
 	_motion(control.get_viewport(),point)
 	_mouse(control.get_viewport(),point,true)
+	await process_frame
 	_mouse(control.get_viewport(),point,false)
 	await process_frame
 
 
 func _reveal(control: Control) -> void:
 	var layout: Node = wb.get("workspace_layout")
-	if is_instance_valid(layout) and layout.shelf.is_ancestor_of(control):
+	if is_instance_valid(layout) and control.get_viewport() == wb.get_viewport() \
+			and layout.shelf.is_ancestor_of(control):
 		if layout.collapsed: await _raw_click(layout.collapse_button)
 		for index: int in layout.tabs.get_tab_count():
 			var page: Control = layout.tabs.get_tab_control(index)
@@ -100,10 +102,22 @@ func _choose(selector: OptionButton, index: int, label: String) -> bool:
 	if not await _click(selector,label): return false
 	var popup: PopupMenu = selector.get_popup()
 	if not check(popup.visible,label+" actual popup opens"): return false
+	popup.grab_focus()
+	await process_frame
+	var route := {"label":label,"wanted":index,"before":selector.selected,"focused_initial":popup.get_focused_item()}
 	_key(popup,KEY_HOME)
-	for step: int in index: _key(popup,KEY_DOWN)
+	await process_frame
+	route.focused_home = popup.get_focused_item()
+	for step: int in index:
+		_key(popup,KEY_DOWN)
+		await process_frame
+	route.focused_down = popup.get_focused_item()
 	_key(popup,KEY_ENTER)
 	await process_frame
+	route.after = selector.selected
+	route.popup_visible = popup.visible
+	if not record.has("option_routes"): record.option_routes = []
+	record.option_routes.append(route)
 	return check(selector.selected == index and not popup.visible,label+" actual keyboard selection applies")
 
 
@@ -300,6 +314,8 @@ func _author() -> void:
 	await process_frame
 	var ordinary := await _gesture("Rectangle",Vector2i(96,96),Vector2i(127,127),0,40,"legacy-workbench")
 	await _history(ordinary,"Legacy Workbench")
+	var erased := await _gesture("Eraser",Vector2i(111,111),Vector2i(111,111),3,0,"legacy-eraser")
+	await _history(erased,"Legacy Eraser")
 	record.witness_D = {"scope":"ordinary Workbench controls, GUI input, exact paint/history before any Strata use",
 		"scalar_defaults_covered":arm == "scalar","completed":not ordinary.is_empty()}
 	strata = wb.ensure_strata()
