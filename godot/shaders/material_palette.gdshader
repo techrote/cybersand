@@ -3220,6 +3220,40 @@ void fragment() {
 		cell_fraction,
 		false
 	);
+	// ANGLE keeps one source call site for the complete material finish. The
+	// first iteration evaluates current colour before inspecting history;
+	// only the original transition predicate admits a second iteration.
+	// At most two passes run; the material-colour source call occurs once.
+#ifdef CYBER_BOUNDED_CROSSFADE
+	vec4 colour = vec4(0.0);
+	int finish_id = inside_view ? material_id : 0;
+	float finish_condition = inside_view ? condition : 0.0;
+	bool finish_previous = false;
+	int finish_count = 1;
+	for (int finish_index = 0; finish_index < finish_count; finish_index++) {
+		vec4 finished = material_colour(finish_id, finish_condition, world_pixel, finish_previous);
+		if (finish_previous) {
+			colour = mix(finished, colour, snapshot_blend);
+		} else {
+			colour = finished;
+			if (inside_view && snapshot_blend != 1.0) {
+				vec2 previous_cell_sample = textureLod(previous_world_texture, world_uv, 0.0).rg;
+				int previous_stored_material_id = int(floor(previous_cell_sample.r * 255.0 + 0.5));
+				float previous_condition = previous_cell_sample.g;
+				int previous_material_id = displayed_material_id(
+					previous_stored_material_id, previous_condition, world_pixel, cell_fraction, true);
+				if (previous_material_id != material_id && (
+						is_temporally_smoothed_material(material_id)
+						|| is_temporally_smoothed_material(previous_material_id))) {
+					finish_id = previous_material_id;
+					finish_condition = previous_condition;
+					finish_previous = true;
+					finish_count = 2;
+				}
+			}
+		}
+	}
+#else
 	vec4 colour = material_colour(inside_view ? material_id : 0,
 		inside_view ? condition : 0.0, world_pixel, false);
 	// Once interpolation has reached its endpoint the previous publication
@@ -3239,17 +3273,11 @@ void fragment() {
 		if (previous_material_id != material_id && (
 				is_temporally_smoothed_material(material_id)
 				|| is_temporally_smoothed_material(previous_material_id))) {
-#ifdef CYBER_BOUNDED_CROSSFADE
-			// ANGLE only: fade from the base colour, so the full finish inlines once.
-			int previous_flair;
-			vec4 previous_colour = material_base_colour(
-				previous_material_id, previous_condition, world_pixel, previous_flair);
-#else
 			vec4 previous_colour = material_colour(previous_material_id, previous_condition, world_pixel, true);
-#endif
 			colour = mix(previous_colour, colour, snapshot_blend);
 		}
 	}
+#endif
 	if (material_id == 0 && inside_view) {
 		// Growth, sparks, embers and fumes sample the current publication at
 		// most nine cells away. Vapour can outlive the originating material.
