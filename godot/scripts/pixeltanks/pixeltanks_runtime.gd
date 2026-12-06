@@ -343,8 +343,12 @@ func step(input: Dictionary = {}, manual: bool = false) -> Dictionary:
 		return observation()
 	var material_start: int = Time.get_ticks_usec()
 	var requests: Array[Dictionary] = []
+	var bearing_material_owner_mask: int = 0
 	for member: Dictionary in fleet:
-		for request: Dictionary in member.equipment.material_requests():
+		var member_requests: Array[Dictionary] = member.equipment.material_requests()
+		if not member_requests.is_empty():
+			bearing_material_owner_mask |= 1 << (int(member.id)-1)
+		for request: Dictionary in member_requests:
 			request["assembly_generation"] = int(member.generation)
 			requests.append(request)
 	for receipt: Dictionary in terrain.apply_requests(requests):
@@ -367,7 +371,7 @@ func step(input: Dictionary = {}, manual: bool = false) -> Dictionary:
 		for member: Dictionary in fleet:
 			contact_batches.append({"id":int(member.id),"generation":int(member.get("generation",1)),
 				"rows":member.vehicle.raycast_contact_rows()})
-		var receipt: Dictionary = terrain.apply_raycast_fleet(contact_batches,tick,requests.is_empty())
+		var receipt: Dictionary = terrain.apply_raycast_fleet(contact_batches,tick,requests.is_empty(),bearing_material_owner_mask)
 		if not bool(receipt.get("ok",false)):
 			_fail("Native Terramechanics refused: "+str(receipt.get("reason","unknown")))
 			return observation()

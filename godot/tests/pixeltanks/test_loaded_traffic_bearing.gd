@@ -93,7 +93,7 @@ func _trial(label:String,experimental:bool)->void:
    valid=valid and (str(r.get("pressure_profile",""))=="finite_rate_pressure_v1")==bool(config.get("pressure_consolidation",false))
    valid=valid and (str(r.get("berm_profile",""))=="gravity_bounded_berms_v1")==bool(config.get("gravity_bounded_berms",false))
    valid=valid and (str(r.get("distributed_pressure_profile",""))=="distributed_pressure_v1")==bool(config.get("distributed_pressure",false))
-   valid=valid and (str(r.get("bearing_redistribution_profile",""))=="bearing_redistribution_v4")==bool(config.get("bearing_redistribution",false))
+   valid=valid and (str(r.get("bearing_redistribution_profile",""))=="bearing_redistribution_v6")==bool(config.get("bearing_redistribution",false))
    var filled:int=int(r.get("bearing_redistribution_moves",0))
    valid=valid and filled>=0 and filled<=int(r.get("removed_cells",0))
    if not valid:break

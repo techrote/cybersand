@@ -1,5 +1,5 @@
 name: PixelTanks distributed pressure and gravity-bounded berm differential
-# V5 qualification trigger: qualify the minimal converged pressure+berm+bearing profile after full-footprint and tool-owner corrections.
+# V6 qualification trigger: qualify minimal full-footprint bearing with per-assembly productive-material ownership.
 on:
   push:
     branches: [renaissance/pixeltanks-mechanical-002]

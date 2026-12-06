@@ -170,7 +170,7 @@ func apply_raycast_contacts(rows: Array[Dictionary], expected_tick: int, tools_i
 	return _terramechanics_receipt.duplicate(true)
 
 # One bounded transaction for every retained assembly, independent of selection.
-func apply_raycast_fleet(members: Array[Dictionary], expected_tick: int, tools_idle: bool) -> Dictionary:
+func apply_raycast_fleet(members: Array[Dictionary], expected_tick: int, tools_idle: bool, bearing_material_owner_mask: int = 0) -> Dictionary:
 	if not is_instance_valid(native_world) or not native_world.has_method("mechanical_terramechanics_fleet_step"):
 		return {"ok":false,"reason":"native_terrain_fleet_api_unavailable"}
 	if members.is_empty() or members.size()>4:
@@ -199,8 +199,12 @@ func apply_raycast_fleet(members: Array[Dictionary], expected_tick: int, tools_i
 				1.0 if loaded else 0.0,1.0 if soil else 0.0,1.0 if bool(row.dynamic_support) else 0.0,
 				point.x,point.y,clampf(tangent.x,-1.0,1.0),footprint.x,footprint.y,
 				load,float(row.relative_speed),float(row.belt_speed)]))
-	if native_world.has_method("mechanical_terramechanics_fleet_step_owned"):
-		_terramechanics_receipt = native_world.mechanical_terramechanics_fleet_step_owned(values,expected_tick,recovery_safe,tools_idle)
+	if bearing_material_owner_mask<0 or bearing_material_owner_mask>15:
+		return {"ok":false,"reason":"invalid_bearing_material_owner_mask"}
+	if native_world.has_method("mechanical_terramechanics_fleet_step_owner_mask"):
+		_terramechanics_receipt = native_world.mechanical_terramechanics_fleet_step_owner_mask(values,expected_tick,recovery_safe,bearing_material_owner_mask)
+	elif native_world.has_method("mechanical_terramechanics_fleet_step_owned"):
+		_terramechanics_receipt = native_world.mechanical_terramechanics_fleet_step_owned(values,expected_tick,recovery_safe,bearing_material_owner_mask==0)
 	else:
 		_terramechanics_receipt = native_world.mechanical_terramechanics_fleet_step(values,expected_tick,recovery_safe)
 	if bool(_terramechanics_receipt.get("ok",false)):

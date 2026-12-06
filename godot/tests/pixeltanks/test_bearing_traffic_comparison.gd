@@ -69,7 +69,7 @@ func _trial(mode: Array, kind: String, material: int)->void:
 			valid=valid and not bool(state.failed) and runtime.tick==before+1 and int(state.native_tick)==runtime.tick and runtime.bridge.manual_step_count()==physics_before+1 and bool(soil.get("ok",false))
 			valid=valid and int(soil.get("lost_cells",1))==0 and int(soil.get("removed_cells",-1))==int(soil.get("deposited_cells",-2)) and int(soil.get("removed_cells",99))<=48 and int(soil.get("examined_cells",99999))<=24576 and int(soil.get("history_count",99999))<=16384 and int(state.collider_count)<=32768
 			valid=valid and int(soil.get("recovery_protection_violations",1))==0
-			valid=valid and (str(soil.get("bearing_redistribution_profile",""))=="bearing_redistribution_v4")==bool(mode[5])
+			valid=valid and (str(soil.get("bearing_redistribution_profile",""))=="bearing_redistribution_v6")==bool(mode[5])
 			var filled: int=int(soil.get("bearing_redistribution_moves",0))
 			valid=valid and filled>=0 and filled<=int(soil.get("removed_cells",0))
 			valid=valid and int(v.get("native_contact_queries",999))<=int(v.get("native_contact_query_limit",20)) and float(track.get("traction_absolute",0.0))<=(float(track.get("maximum_brake_force",force*2.0)) if phase[1] else force)+.0001
