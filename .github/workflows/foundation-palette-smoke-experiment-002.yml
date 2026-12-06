@@ -1,0 +1,91 @@
+name: Isolated Q palette smoke preparation and unchanged route diagnostics
+on:
+  push:
+    branches: [research/foundation-palette-smoke-002]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: foundation-palette-smoke-${{ github.run_id }}
+  cancel-in-progress: false
+jobs:
+  windows-isolated-palette:
+    runs-on: windows-2022
+    timeout-minutes: 50
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONUTF8: '1'
+      GODOT_SILENCE_ROOT_WARNING: '1'
+      FOUNDATION_INSTRUMENT_SOURCE: ${{ github.sha }}
+      FOUNDATION_INSTRUMENT_ROOT: ${{ github.workspace }}/instrument
+      CYBERSAND_LAB_CXX: 'C:\mingw64\bin\g++.exe'
+    steps:
+      - name: Preserve exact source bytes and repository paths
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: instrument
+          lfs: false
+          persist-credentials: false
+      - name: Check out unchanged selected Q application
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 72cbe312f2dbb7b979719e94571031677084a03c
+          path: application
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Download exact Q source-built native candidate
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: '15979918691'
+          run-id: '47630455034'
+          github-token: ${{ github.token }}
+          merge-multiple: true
+          path: application/build/windows-candidate
+      - name: Download exact Q Rapier custody artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: '15980556297'
+          run-id: '47630455034'
+          github-token: ${{ github.token }}
+          merge-multiple: true
+          path: application/build/windows-lfs-runtime
+      - name: Authenticate Q runtime and install separately identified diagnostic overlay
+        working-directory: application
+        run: |
+          python tools/ci/lfs_runtime_artifact.py install --root . \
+            --expected-source 72cbe312f2dbb7b979719e94571031677084a03c --run-id 47630455034 --attempt 1 \
+            --artifact build/windows-lfs-runtime --allowance-seconds 300 \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll \
+            --output build/isolated-palette/acquisition.json
+          python tools/ci/native_candidate_identity.py build/windows-candidate
+          cp build/windows-candidate/cybersand_native.windows.x86_64.dll godot/addons/cybersand_native/bin/
+          cp ../instrument/godot/tests/probe_foundation_palette_hotpath.gd godot/tests/
+          cp ../instrument/tools/ci/probe_foundation_display_split.py tools/ci/
+          cp ../instrument/tools/ci/probe_foundation_isolated_palette.py tools/ci/
+      - name: Run isolated 180-second arms, unchanged full matrix and original route diagnostics
+        working-directory: application
+        run: |
+          curl --fail --location --retry 3 --connect-timeout 60 --max-time 840 \
+            --output "$RUNNER_TEMP/godot-windows.zip" \
+            https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+          python tools/ci/probe_foundation_isolated_palette.py --native-candidate build/windows-candidate \
+            --godot-archive "$RUNNER_TEMP/godot-windows.zip" \
+            --expected-source 72cbe312f2dbb7b979719e94571031677084a03c \
+            --candidate-palette --output build/isolated-palette
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: q-isolated-palette-${{ github.sha }}-${{ github.run_id }}
+          path: application/build/isolated-palette/
+          if-no-files-found: error
+          retention-days: 90
