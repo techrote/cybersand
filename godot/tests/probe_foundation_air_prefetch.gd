@@ -65,8 +65,15 @@ func edit_live(row: Dictionary) -> void:
 		instructions.set_pixel(1, 0, Color(0.2, 0.75, 0.31, 2.1))
 		instructions.set_pixel(2, 0, Color(alpha.x, alpha.y, 1.1, 2.3))
 		instructions.set_pixel(3, 0, Color(2.75, 1.25, 0.5, float(row.get("flair", 0))))
+	if row.get("uniform_palette", false):
+		if row.get("float_palette", false): palette.convert(Image.FORMAT_RGBAF)
+		for column: int in range(palette.get_width()):
+			palette.set_pixel(column, 0, Color(0.25 + edit * 0.125, 0.375, 0.75,
+				0.25 + edit * 0.0625))
+	if row.get("small_palette", false): palette.resize(32, 128, Image.INTERPOLATE_NEAREST)
 	if row.get("float_program", false): instructions.convert(Image.FORMAT_RGBAF)
-	if row.get("replace", false) or program.get_format() != instructions.get_format():
+	if row.get("replace", false) or program.get_format() != instructions.get_format() \
+		or lut.get_format() != palette.get_format() or lut.get_size() != Vector2(palette.get_size()):
 		program = ImageTexture.create_from_image(instructions)
 		lut = ImageTexture.create_from_image(palette)
 	else:
@@ -199,6 +206,14 @@ func run() -> void:
 		"edit": 3, "flair": 29, "float_program": true, "replace": true, "water": 2.0, "blend": 0.375})
 	cases.append({"name": "inplace_float_program", "current": "neighbours", "previous": "air",
 		"edit": 4, "flair": 50, "float_program": true, "water": 1.0, "blend": 0.875})
+	cases.append({"name": "live_uniform_rgba8_palette", "current": "air", "previous": "air",
+		"edit": 2, "uniform_palette": true, "transparent": true})
+	cases.append({"name": "replace_uniform_float_palette", "current": "air", "previous": "air",
+		"edit": 3, "uniform_palette": true, "float_palette": true, "replace": true, "transparent": true})
+	cases.append({"name": "inplace_uniform_float_palette", "current": "air", "previous": "air",
+		"edit": 4, "uniform_palette": true, "float_palette": true, "transparent": true})
+	cases.append({"name": "smaller_texture_shape_fallback", "current": "air", "previous": "air",
+		"edit": 5, "small_palette": true, "replace": true, "transparent": true})
 	if "--foundation-air-benchmark" in OS.get_cmdline_user_args():
 		await benchmark(baseline_code, candidate_code)
 		return

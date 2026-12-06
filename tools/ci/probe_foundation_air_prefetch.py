@@ -28,7 +28,7 @@ def validate(directory, mode, candidate_sha):
             and all(r.get('bounded') is True and r.get('cached') is False and len(r.get('natural_frame_intervals_usec',[]))==144
                 and r.get('drawn_deltas')==[1]*144 and all(t>0 for t in r['natural_frame_intervals_usec']) for r in rows))
     rows=records(text,'FOUNDATION_AIR_PREFETCH_ROW '); footers=records(text,'FOUNDATION_AIR_PREFETCH ')
-    expected=4 if mode=='smoke' else 32
+    expected=4 if mode=='smoke' else 40
     def exact(m):
         return (m.get('valid') is True and m.get('exact') is True and m.get('format')==11
                 and m.get('direct_sha256')==m.get('cached_sha256') and len(m.get('direct_sha256',''))==64)

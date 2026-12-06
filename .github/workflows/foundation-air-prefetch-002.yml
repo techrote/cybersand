@@ -1,11 +1,11 @@
-name: Foundation Air vertex prefetch isolated proof
+name: Foundation live uniform Air certificate proof
 on:
   push:
-    branches: [research/foundation-air-prefetch-windows-002]
+    branches: [research/foundation-air-uniform-002]
 permissions:
   contents: read
 concurrency:
-  group: foundation-air-prefetch-${{ github.run_id }}
+  group: foundation-air-uniform-${{ github.run_id }}
   cancel-in-progress: false
 jobs:
   windows-air:
@@ -47,7 +47,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: foundation-air-prefetch-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: foundation-air-uniform-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: build/foundation-air-prefetch/
           if-no-files-found: error
           retention-days: 90

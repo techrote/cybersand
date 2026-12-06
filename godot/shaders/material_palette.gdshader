@@ -89,6 +89,8 @@ varying flat vec4 empty_program_tint;
 varying flat vec4 empty_program_curve;
 varying flat vec4 empty_program_alpha_emission;
 varying flat vec4 empty_program_emission_colour;
+varying flat vec4 empty_palette_colour;
+varying flat float empty_palette_uniform;
 
 void vertex() {
 	float program_v = 0.5 / 256.0;
@@ -96,6 +98,21 @@ void vertex() {
 	empty_program_curve = textureLod(material_program_lut, vec2(0.375, program_v), 0.0);
 	empty_program_alpha_emission = textureLod(material_program_lut, vec2(0.625, program_v), 0.0);
 	empty_program_emission_colour = textureLod(material_program_lut, vec2(0.875, program_v), 0.0);
+	// Certify the live row on the GPU, including in-place texture edits. The
+	// ordinary Empty row is constant, but custom variation must retain the
+	// exact coordinate hash and nearest sample rather than a cached CPU claim.
+	empty_palette_colour = vec4(0.0);
+	empty_palette_uniform = 0.0;
+	ivec2 palette_extent = textureSize(material_lut, 0);
+	if (palette_extent.x == 64 && all(equal(vec2(palette_extent), material_lut_size))) {
+		empty_palette_colour = texelFetch(material_lut, ivec2(0, 0), 0);
+		bool same_colour = true;
+		for (int column = 1; column < 64; column++) {
+			same_colour = same_colour && all(equal(
+				empty_palette_colour, texelFetch(material_lut, ivec2(column, 0), 0)));
+		}
+		empty_palette_uniform = float(same_colour);
+	}
 }
 
 float presentation_time() {
@@ -3088,13 +3105,18 @@ vec4 apply_structured_fill(
 
 // Catalogue colour and program response, before any procedural finish.
 vec4 material_base_colour(int material_id, float condition, vec2 world_pixel, out int flair) {
-	float variation = stable_pixel_hash(world_pixel, material_id);
-	float variation_index = floor(variation * material_lut_size.x);
-	vec2 lut_uv = vec2(
-		(variation_index + 0.5) / material_lut_size.x,
-		(float(material_id) + 0.5) / material_lut_size.y
-	);
-	vec4 colour = textureLod(material_lut, lut_uv, 0.0);
+	vec4 colour;
+	if (material_id == 0 && empty_palette_uniform > 0.5) {
+		colour = empty_palette_colour;
+	} else {
+		float variation = stable_pixel_hash(world_pixel, material_id);
+		float variation_index = floor(variation * material_lut_size.x);
+		vec2 lut_uv = vec2(
+			(variation_index + 0.5) / material_lut_size.x,
+			(float(material_id) + 0.5) / material_lut_size.y
+		);
+		colour = textureLod(material_lut, lut_uv, 0.0);
+	}
 	float program_v = (float(material_id) + 0.5) / 256.0;
 	vec4 tint;
 	vec4 curve_value;
