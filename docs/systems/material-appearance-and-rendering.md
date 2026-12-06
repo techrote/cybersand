@@ -26,6 +26,14 @@ headless checks, browser observations, and absent representative GPU profiling.
 
 **Experimental / Draft / HOLD:** [performance closure002](../audits/cumulative-foundation-performance-closure-002/README.md) retains full presentation while reusing repeated world-cell colours. Water coverage keeps four half-cell samples and the original final physical-pixel mapping. The cache and final raster share one compiled shader; paired opaque HDR texels retain raw RGB and alpha for the original final blend. Independent comparisons quantify intermediate half-float rounding. An immutable presentation-byte classifier bounds only particle sampling; vapour remains independent. Wide views, custom shaders, LDR destinations, capacity refusal and Web retain direct rendering. `CYBERSAND_PALETTE_CACHE=0` is the direct comparison control. Original cumulative, fresh-runtime, portable and physical-owner gates remain separate.
 
+The P4 candidate uses explicit level-zero sampling for the palette's named,
+non-mipmapped textures. This preserves their filtering while removing implicit
+gradient requirements from guarded particle and growth loops. The built-in
+CanvasItem texture keeps its original sampling. The
+[compiler mechanism and exact visual controls](../audits/cumulative-foundation-performance-closure-002/explicit-level-zero-sampling.md)
+record the pinned ANGLE source and its retry caveat; Windows performance remains
+an execution gate rather than a consequence inferred from the shader text.
+
 ## Material Renaissance candidate
 
 The [Draft/HOLD portfolio](material-renaissance.md) appends appearance for IDs

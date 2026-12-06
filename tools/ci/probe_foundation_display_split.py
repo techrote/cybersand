@@ -16,9 +16,10 @@ FOUNDATION = "9f5ff7bcc191220c945971708c1643c95df15a2d"
 F2 = "ef137144e0f8cfa402c18e11d14dd9fddacddbca"
 F3 = "076af7700dfe68e250118196b445bdf61da00e60"
 F4 = "cd72696cf560958e88d12083ad8349548fe56699"
+P3 = "fdcf4f6ae761a148efed41cd722ab8d75d6922cd"
 ROOT = windows.ROOT
 
-def stage_palette_project(output, cache_probe=False, emission_probe=False):
+def stage_palette_project(output, cache_probe=False, emission_probe=False, sampling_probe=False):
     """Exact presentation inputs; no extension/native build is involved."""
     staged = output / "standalone-project"
     staged.mkdir()
@@ -28,7 +29,9 @@ def stage_palette_project(output, cache_probe=False, emission_probe=False):
     )
     source_files += (("scripts/palette_presentation_cache.gd", "tests/probe_foundation_palette_prepass.gd",
                       "tests/hdr_framebuffer_readback.gd")
-                     if cache_probe else ("tests/probe_foundation_palette_hotpath.gd",))
+                     if cache_probe or sampling_probe else ("tests/probe_foundation_palette_hotpath.gd",))
+    if sampling_probe:
+        source_files += ("tests/probe_foundation_palette_sampling.gd",)
     if emission_probe:
         source_files = ("scripts/material_appearance_lut.gd", "shaders/material_emission.gdshader",
                         "tests/probe_foundation_emission_hotpath.gd", "tests/hdr_framebuffer_readback.gd")
@@ -145,6 +148,43 @@ def particle_complete(directory, smoke):
                and len(row.get("reference_draw_sync_usec", [])) == (1 if smoke else 9)
                and len(row.get("certified_draw_sync_usec", [])) == (1 if smoke else 9) for row in rows)
 
+def sampling_complete(directory, smoke, candidate_sha256, variant_sha256, control_sha256):
+    raw = (directory / "probe_foundation_palette_sampling.log").read_text(encoding="utf-8", errors="replace")
+    marker, row_marker = "FOUNDATION_PALETTE_SAMPLING ", "FOUNDATION_PALETTE_SAMPLING_ROW "
+    footers = [json.loads(line[len(marker):]) for line in raw.splitlines() if line.startswith(marker)]
+    rows = [json.loads(line[len(row_marker):]) for line in raw.splitlines() if line.startswith(row_marker)]
+    names = ["transition_%s_%d_%s" % (inverse, water, blend)
+             for inverse in ("false", "true") for water in range(3) for blend in ("0.0", "0.375", "1.0")
+             if not smoke or (water == 2 and blend != "1.0")]
+    if not smoke:
+        names += ["extrapolation_-0.25", "extrapolation_1.25", "same_identity", "not_temporal", "live_program_0", "live_program_1"]
+    if not hdr_readback_control_complete(raw) or len(footers) != 1:
+        return False
+    footer = footers[0]
+    if not (footer.get("failures") == 0 and footer.get("rows") == len(rows) == len(names)
+            and footer.get("smoke_only") is smoke and [row.get("name") for row in rows] == names
+            and footer.get("readback") == "lossless_rgba16f_via_packed_rgba8"
+            and footer.get("reference_sha256") == "d1e8e7d7a4a28ed600d89d10b4e8350d93d6710fa8c1ba8234e4c8856d2d6a2b"
+            and footer.get("candidate_sha256") == candidate_sha256
+            and footer.get("selected_variant_sha256") == variant_sha256
+            and footer.get("control_shader_sha256") == control_sha256
+            and footer.get("control_kind") == "changed_player_colour" and footer.get("forced_angle_path") is True
+            and footer.get("adverse_control_rows", 0) == sum(row.get("adverse_control_exact") is False for row in rows)
+            and footer.get("adverse_control_rows", 0) > 0):
+        return False
+    def exact(row):
+        return (row.get("valid") is True and row.get("exact") is True and row.get("format") == 11
+                and row.get("changed_pixels") == 0 and row.get("max_linear_rgb") == 0
+                and row.get("max_relative_rgb") == 0 and row.get("max_alpha") == 0
+                and row.get("max_rgba8_code_delta") == 0
+                and isinstance(row.get("direct_sha256"), str) and len(row["direct_sha256"]) == 64
+                and row.get("direct_sha256") == row.get("cached_sha256"))
+    return all(exact(row) and exact(row.get("first_draw", {}))
+               and row.get("direct_sha256") == row.get("first_draw", {}).get("direct_sha256")
+               and len(row.get("reference_draw_sync_usec", [])) == (1 if smoke else 3)
+               and len(row.get("candidate_draw_sync_usec", [])) == (1 if smoke else 3) for row in rows)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--native-candidate", type=Path)
@@ -158,12 +198,13 @@ def main():
     parser.add_argument("--cache-probe", action="store_true", help="Run the independent direct/cache proof in a standalone presentation project, first three smoke rows then all eighteen")
     parser.add_argument("--emission-probe", action="store_true", help="Run exact frozen-F4/current emission comparisons, first eight smoke rows then all forty-four")
     parser.add_argument("--particle-probe", action="store_true", help="Run source-built native particle classification with six smoke and thirty full exact first/steady pixel pairs")
+    parser.add_argument("--sampling-probe", action="store_true", help="Compare explicit level-zero sampling to frozen P3: four smoke then twenty-four strict HDR cases")
     args = parser.parse_args()
-    if sum((args.cache_probe, args.emission_probe, args.candidate_palette, args.particle_probe)) > 1:
-        parser.error("Cache, emission, candidate palette and native particle probes are separate populations")
+    if sum((args.cache_probe, args.emission_probe, args.candidate_palette, args.particle_probe, args.sampling_probe)) > 1:
+        parser.error("Cache, emission, candidate palette, native particle and sampling probes are separate populations")
     if args.particle_probe and args.standalone_palette:
         parser.error("The particle probe requires the complete project and source-built native candidate")
-    standalone = args.standalone_palette or args.cache_probe or args.emission_probe
+    standalone = args.standalone_palette or args.cache_probe or args.emission_probe or args.sampling_probe
     if not standalone and args.native_candidate is None:
         parser.error("--native-candidate is required unless --standalone-palette is selected")
     palette_only = args.palette_only or standalone or args.smoke_only or args.particle_probe
@@ -173,7 +214,7 @@ def main():
     report = {"scope":"Diagnostic only; no full qualification", "palette_only":palette_only,
               "standalone_palette":standalone, "smoke_only":args.smoke_only,
               "candidate_palette":args.candidate_palette, "cache_probe":args.cache_probe,
-              "emission_probe":args.emission_probe, "particle_probe":args.particle_probe,
+              "emission_probe":args.emission_probe, "particle_probe":args.particle_probe, "sampling_probe":args.sampling_probe,
               "status":"running","cases":[]}
     previous_runner_root = runner.ROOT
     def save():
@@ -191,7 +232,7 @@ def main():
             godot, report["godot_identity"] = windows.prepare_godot(args.godot_archive.resolve())
             before = windows.tested_inputs(ROOT)
             report["frozen_shaders"] = {}
-            frozen = () if args.cache_probe or args.emission_probe or args.particle_probe else (("ORIGINAL", FOUNDATION), ("F2", F2), ("F3", F3), ("F4", F4))
+            frozen = () if args.cache_probe or args.emission_probe or args.particle_probe or args.sampling_probe else (("ORIGINAL", FOUNDATION), ("F2", F2), ("F3", F3), ("F4", F4))
             for label, rev in frozen:
                 path = out / (label.lower() + "-palette.gdshader")
                 path.write_bytes(windows.git(ROOT, "show", rev + ":godot/shaders/material_palette.gdshader"))
@@ -205,8 +246,16 @@ def main():
                 os.environ.pop("CYBERSAND_FOUNDATION_CANDIDATE_EMISSION", None)
                 os.environ.pop("CYBERSAND_FOUNDATION_EMISSION_CASE", None)
                 report["frozen_shaders"]["F4_emission"] = {"source_commit":F4, "sha256":runner.sha256(path)}
+            if args.sampling_probe:
+                path = out / "p3-palette.gdshader"
+                path.write_bytes(windows.git(ROOT, "show", P3 + ":godot/shaders/material_palette.gdshader"))
+                os.environ["CYBERSAND_FOUNDATION_FULL_PALETTE_REFERENCE"] = path.as_posix()
+                prefix = b"#define CYBER_BOUNDED_CROSSFADE\n"
+                report["frozen_shaders"]["P3_palette"] = {"source_commit": P3, "sha256": runner.sha256(path),
+                    "bounded_sha256": hashlib.sha256(prefix + path.read_bytes()).hexdigest()}
+                report["candidate_bounded_sha256"] = hashlib.sha256(prefix + (ROOT / "godot/shaders/material_palette.gdshader").read_bytes()).hexdigest()
             if standalone:
-                runner.ROOT, report["standalone_inputs"] = stage_palette_project(out, args.cache_probe, args.emission_probe)
+                runner.ROOT, report["standalone_inputs"] = stage_palette_project(out, args.cache_probe, args.emission_probe, args.sampling_probe)
         os.environ["CYBERSAND_SOURCE_REVISION"] = source
         if not standalone:
             os.environ.update(runner.native_qualification_environment(report["cybersand_runtime"]["sha256"], source))
@@ -228,6 +277,8 @@ def main():
             probe_name, diagnostic = "probe_foundation_emission_hotpath", "emission"
         elif args.particle_probe:
             probe_name, diagnostic = "probe_foundation_particle_bounds", "particles"
+        elif args.sampling_probe:
+            probe_name, diagnostic = "probe_foundation_palette_sampling", "sampling"
         micro = runner.Case(probe_name,
                             ("--rendering-driver","opengl3_angle","--script","res://tests/" + probe_name + ".gd"),
                             1200, 30.0, True)
@@ -237,10 +288,15 @@ def main():
             smoke_flag = "--foundation-emission-smoke"
         elif args.particle_probe:
             smoke_flag = "--foundation-particle-smoke"
+        elif args.sampling_probe:
+            smoke_flag = "--foundation-sampling-smoke"
         smoke = replace(micro, timeout=180, flags=(*micro.flags,"--",*user_args,smoke_flag))
         if user_args:
             micro = replace(micro, flags=(*micro.flags,"--",*user_args))
         def complete(directory, is_smoke):
+            if args.sampling_probe:
+                return sampling_complete(directory, is_smoke, report["standalone_inputs"]["shaders/material_palette.gdshader"],
+                                         report["candidate_bounded_sha256"], report["frozen_shaders"]["P3_palette"]["bounded_sha256"])
             if args.particle_probe:
                 return particle_complete(directory, is_smoke)
             if args.emission_probe:

@@ -10,6 +10,7 @@ on:
       - 'godot/tests/probe_foundation_palette_hotpath.gd'
       - 'godot/tests/probe_foundation_palette_prepass.gd'
       - 'godot/tests/probe_foundation_emission_hotpath.gd'
+      - 'godot/tests/probe_foundation_palette_sampling.gd'
       - 'tools/ci/probe_foundation_display_split.py'
       - '.github/foundation-full-002-request.json'
 
@@ -68,6 +69,14 @@ jobs:
             --godot-archive "$RUNNER_TEMP/godot-windows.zip" \
             --expected-source "$GITHUB_SHA" --output build/foundation-cache \
             --cache-probe
+      - name: Preserve explicit sampling across previous and current palette transitions
+        if: ${{ !cancelled() }}
+        timeout-minutes: 20
+        run: |
+          python tools/ci/probe_foundation_display_split.py \
+            --godot-archive "$RUNNER_TEMP/godot-windows.zip" \
+            --expected-source "$GITHUB_SHA" --output build/foundation-sampling \
+            --sampling-probe
       - name: Preserve exact emission output and live program behavior
         if: ${{ !cancelled() }}
         timeout-minutes: 15
@@ -85,5 +94,6 @@ jobs:
             build/foundation-palette/
             build/foundation-cache/
             build/foundation-emission/
+            build/foundation-sampling/
           if-no-files-found: error
           retention-days: 90

@@ -191,8 +191,8 @@ int sampled_material_id(vec2 pixel, bool previous_snapshot) {
 	// Relief reads the same snapshot as the material being shaded, so the old
 	// side of a crossfade keeps its own neighbourhood. Same four reads.
 	float stored = previous_snapshot
-		? texture(previous_world_texture, world_uv).r
-		: texture(current_world_texture, world_uv).r;
+		? textureLod(previous_world_texture, world_uv, 0.0).r
+		: textureLod(current_world_texture, world_uv, 0.0).r;
 	return int(floor(stored * 255.0 + 0.5));
 }
 
@@ -2157,7 +2157,7 @@ vec4 apply_material_flair(
 
 vec2 sampled_cell(vec2 pixel) {
 	vec2 clamped_pixel = clamp(floor(pixel), vec2(0.0), world_size_px - vec2(1.0));
-	return texture(current_world_texture, (clamped_pixel + vec2(0.5)) / world_size_px).rg;
+	return textureLod(current_world_texture, (clamped_pixel + vec2(0.5)) / world_size_px, 0.0).rg;
 }
 
 int cell_material(vec2 cell) {
@@ -2278,7 +2278,7 @@ vec4 apply_vapour_trail(vec4 colour, vec2 pixel) {
 	vec2 trail_size = vapour_trail_size_px.x > 0.0 ? vapour_trail_size_px : view_size_px;
 	vec2 uv = (pixel - vapour_trail_origin_px + vec2(0.5)) / trail_size;
 	if (any(lessThan(uv, vec2(0.0))) || any(greaterThanEqual(uv, vec2(1.0)))) return colour;
-	vec2 ghost = texture(vapour_trail_texture, uv).rg * vapour_trail_strength;
+	vec2 ghost = textureLod(vapour_trail_texture, uv, 0.0).rg * vapour_trail_strength;
 	if (ghost.x + ghost.y < 0.01) return colour;
 	float t = presentation_time();
 	float wisp = 0.55 + 0.45 * fbm3(pixel / 4.0 + vec2(t * 0.25, t * 0.8));
@@ -2417,9 +2417,9 @@ int sampled_water_condition_byte(vec2 pixel, bool previous_snapshot) {
 	vec2 world_uv = (clamped_pixel + vec2(0.5)) / world_size_px;
 	vec2 cell_sample;
 	if (previous_snapshot) {
-		cell_sample = texture(previous_world_texture, world_uv).rg;
+		cell_sample = textureLod(previous_world_texture, world_uv, 0.0).rg;
 	} else {
-		cell_sample = texture(current_world_texture, world_uv).rg;
+		cell_sample = textureLod(current_world_texture, world_uv, 0.0).rg;
 	}
 	int material_id = int(floor(cell_sample.r * 255.0 + 0.5));
 	if (material_id != 3) return 0;
@@ -3076,12 +3076,12 @@ vec4 material_base_colour(int material_id, float condition, vec2 world_pixel, ou
 		(variation_index + 0.5) / material_lut_size.x,
 		(float(material_id) + 0.5) / material_lut_size.y
 	);
-	vec4 colour = texture(material_lut, lut_uv);
+	vec4 colour = textureLod(material_lut, lut_uv, 0.0);
 	float program_v = (float(material_id) + 0.5) / 256.0;
-	vec4 tint = texture(material_program_lut, vec2(0.125, program_v));
-	vec4 curve_value = texture(material_program_lut, vec2(0.375, program_v));
-	vec4 alpha_emission = texture(material_program_lut, vec2(0.625, program_v));
-	vec4 emission_colour = texture(material_program_lut, vec2(0.875, program_v));
+	vec4 tint = textureLod(material_program_lut, vec2(0.125, program_v), 0.0);
+	vec4 curve_value = textureLod(material_program_lut, vec2(0.375, program_v), 0.0);
+	vec4 alpha_emission = textureLod(material_program_lut, vec2(0.625, program_v), 0.0);
+	vec4 emission_colour = textureLod(material_program_lut, vec2(0.875, program_v), 0.0);
 	float response = smoothstep(curve_value.x, curve_value.y, condition);
 	colour.rgb *= mix(curve_value.z, curve_value.w, response);
 	colour.rgb = mix(colour.rgb, tint.rgb, tint.a * response);
@@ -3197,6 +3197,11 @@ void fragment() {
 	// onto the next cell, producing a raster seam on ANGLE.
 	vec2 cache_pixel = (world_pixel - palette_cache_origin_px) * palette_cache_samples_per_cell
 		+ floor(cell_fraction * palette_cache_samples_per_cell);
+	// Keep the built-in CanvasItem sample outside varying cache control flow.
+	// Its caller-selected filtering remains unchanged; named presentation
+	// samplers below use explicit level zero because none enable mip filtering.
+	vec2 world_uv = (world_pixel + vec2(0.5)) / world_size_px;
+	vec2 cell_sample = texture(TEXTURE, world_uv).rg;
 	bool cached = palette_cache_enabled && !palette_cache_write_enabled && inside_view
 		&& all(greaterThanEqual(cache_pixel, vec2(0.0)))
 		&& all(lessThan(cache_pixel, palette_cache_size_px));
@@ -3206,8 +3211,6 @@ void fragment() {
 		float cached_alpha = texelFetch(palette_cache_texture, storage_pixel + ivec2(1, 0), 0).r;
 		COLOR = vec4(cached_rgb, cached_alpha);
 	} else {
-	vec2 world_uv = (world_pixel + vec2(0.5)) / world_size_px;
-	vec2 cell_sample = texture(TEXTURE, world_uv).rg;
 	int stored_material_id = int(floor(cell_sample.r * 255.0 + 0.5));
 	float condition = cell_sample.g;
 	int material_id = displayed_material_id(
@@ -3223,7 +3226,7 @@ void fragment() {
 	// cannot affect the result. Keep the transition path unchanged below it,
 	// including live condition/LUT edits and previous-side neighbourhood reads.
 	if (inside_view && snapshot_blend != 1.0) {
-		vec2 previous_cell_sample = texture(previous_world_texture, world_uv).rg;
+		vec2 previous_cell_sample = textureLod(previous_world_texture, world_uv, 0.0).rg;
 		int previous_stored_material_id = int(floor(previous_cell_sample.r * 255.0 + 0.5));
 		float previous_condition = previous_cell_sample.g;
 		int previous_material_id = displayed_material_id(
