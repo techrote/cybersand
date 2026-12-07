@@ -126,6 +126,15 @@ class Children:
         label = self.count
         cleanup = {'child': label, 'program': 'taskkill.exe', 'root_pid': process.pid,
                    'tree_requested': True, 'root_joined': False, 'errors': []}
+        # The PID may already have been released after wait() timed out. Never
+        # send that numeric PID to taskkill once the held process has exited.
+        if process.poll() is not None:
+            process.wait(timeout=0)
+            cleanup.update(tree_requested=False, root_joined=True,
+                           root_exited_before_tree_request=True,
+                           descendant_cleanup_unresolved=True, tree_cleanup_confirmed=False)
+            self.rows.append(cleanup)
+            return cleanup
         env = clean_environment(os.environ, self.root/'profiles'/str(label))
         try:
             command = [str(system_directory()/'taskkill.exe'), '/PID', str(process.pid), '/T', '/F']

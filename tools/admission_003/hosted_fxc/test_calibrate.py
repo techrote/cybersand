@@ -172,6 +172,24 @@ class Tests(unittest.TestCase):
             row=next(r for r in children.rows if r.get('timed_out'))
             self.assertEqual(row['timeout_seconds'],180);self.assertTrue(row['cleanup']['root_joined'])
 
+    def test_timeout_already_exited_root_never_targets_released_pid(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);timeout=subprocess.TimeoutExpired(['synthetic-cl'],180)
+            process=SimpleNamespace(pid=123,wait=Mock(side_effect=[timeout,0]),poll=Mock(return_value=0),kill=Mock())
+            children=c.Children(root)
+            with patch.object(c,'system_directory') as system, \
+                    patch.object(c.subprocess,'Popen',return_value=process) as start:
+                with self.assertRaises(subprocess.TimeoutExpired) as caught:children.run(['synthetic-cl'],timeout=180)
+            self.assertIs(caught.exception,timeout)
+            self.assertEqual(start.call_count,1)  # No taskkill or successor trial.
+            system.assert_not_called();process.kill.assert_not_called()
+            process.wait.assert_called_with(timeout=0)
+            cleanup=next(r for r in children.rows if r.get('timed_out'))['cleanup']
+            self.assertFalse(cleanup['tree_requested']);self.assertTrue(cleanup['root_joined'])
+            self.assertTrue(cleanup['root_exited_before_tree_request'])
+            self.assertTrue(cleanup['descendant_cleanup_unresolved'])
+            self.assertFalse(cleanup['tree_cleanup_confirmed'])
+
     def test_failed_second_trial_keeps_first_and_final_provenance(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);expected={}
