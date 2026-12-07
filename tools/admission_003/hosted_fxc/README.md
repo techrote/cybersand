@@ -1,42 +1,44 @@
-# Supplemental hosted K FXC calibration
+# Supplemental hosted K SDK compiler comparison
 
-Source-to-review apparatus for two own-process `D3DCompile` calls on installed
-Windows Server 2022 tooling. It changes no CyberSand source, renderer, effects,
-native payload, scientific fixture, startup predicate or watchdog. Default
-`python -B calibrate.py` is inert. No compiler or engine was run to prepare it.
+The explicit `--compare-sdk` diagnostic makes one predeclared System32 / SDK /
+SDK / System32 block on the original hosted functional K program. Each fresh
+child retains the original 180-second ceiling and seven distinct profile roots.
+The default invocation remains inert; legacy `--execute` without this option
+retains the original two-System32-call calibration. No engine, GPU, game source,
+scientific fixture, dependency installer, package or global setting is changed.
 
-Input is original GitHub artifact 16046908232 from run 47787045760 attempt 1,
-source `f48f890ed729fc280094c6e318bb9cda239e2142`, tree
-`c0bf426660a3f42c82275b1ccc7f4233bdc58888`. API identity, exact wrapper size/hash
-and CRC precede selecting its one authenticated functional-witness EGL program.
-Expanded cache bytes and fixed ranges independently authenticated in the retained
-program readback yield HLSL `6d88b1d8…` (205,071 bytes) and pixel DXBC `ba5fc1af…`
-(589,072 bytes). Nothing else from the profile is extracted or published.
+The only alternative compiler is the already installed AMD64 Windows SDK Redist
+`Windows Kits/10/Redist/D3D/x64/d3dcompiler_47.dll`, expected 4,741,488 bytes,
+version `10.0.26100.7705`, SHA-256
+`a05f99734f7c4822fefc12b367af21fd0976ed6608752fb1e1e80b6ece7ecbbb`.
+The original metadata review authenticated those exact Microsoft-signed bytes.
+Missing or different bytes cause a recorded preflight refusal before network,
+build or compiler calls; there is no fallback to an unpinned SDK or tool-bin DLL.
+The diagnostic never downloads or copies a DLL. It records actual loaded paths,
+whole-file hashes and versions before and after, retaining any earlier failure.
 
-`probe.cpp` mechanically reuses retained probe source SHA-256
-`65c807cd478f26abdec817ba5194e7701e05b8893d474db90db4489df16638fd`;
-only its device/WARP arm and unused device headers were removed. The original
-compile function, output stub reconstruction, O2 flags (49152), flags2=0,
-`ANGLE_ENABLE_LOOP_FLATTEN=1`, `main`/`ps_5_0`, QPC and own-process CPU boundaries
-are unchanged. Installed MSVC/SDK build this compile-only harness; no installers,
-SDK DLL copies, renderer or device calls are admitted. Each owned child receives
-seven distinct new application/data/cache/temp directories. Credentials go only
-to the artifact-acquisition children and never enter logs or compiler children.
+Original artifact16046908232 / run47787045760 provides the same authenticated
+205,071-byte HLSL6d88b1d8 and589,072-byte pixelDXBCba5fc1af. API original source,
+size, digest, ZIP CRC and exact cache/ranges precede parsing. Every compiler call
+must reproduce the complete retained pixel byte-for-byte with original O2=49152,
+flags2=0, ANGLE_ENABLE_LOOP_FLATTEN=1, main/ps_5_0. A mismatch, timeout or wrong
+loaded compiler stops the block; previous trials and partial logs remain.
+`probe.cpp` remains byte-identical d785b7b6 to the original compile-only probe.
 
-Two fresh probe processes each retain the literal 180-second ceiling. A failed
-API or expected-DXBC byte comparison stops the sequence. System32 path, file
-hash/version, loaded module path, source/build hashes, raw API observations,
-compiled bytes and partial failures are retained under the new owned `public/`
-directory. Whole profiles, environments, SDK binaries and the original artifact
-wrapper are excluded. Timing is API wall/own CPU, without overhead subtraction.
+Only this SDK diagnostic workflow is added. It retains pinned GitHub Actions,
+standard windows-2022, read-only contents/actions, a 20-minute job and original
+18-minute enclosing deadline. The calibration step allows18minutes, but the
+four180-second-child admission plus retention must still fit the earlier absolute
+deadline. The fresh source branch has no application-admission or retry credit.
 
-This is the hosted **functional** program; ordinary CMD program identity remains
-unestablished. Its HLSL differs from owner `4fcf27…` by the generated texture-size
-helper although all compiled stages match. Do not claim a matched platform speed
-ratio, Godot's loaded compiler identity, whole-Main causation, a cold cache, a
-startup pass or admission. Every result remains Experimental / Draft / HOLD.
+Microsoft's public [Windows SDK REDIST list](https://learn.microsoft.com/en-us/legal/windows-sdk/redist)
+lists the SDK D3D/x64 compiler for Classic Windows applications subject to the
+applicable SDK license and unmodified redistribution conditions. That general
+list does not authenticate a particular SDK binary or grant production selection.
+This diagnostic establishes neither a shipped dependency pin nor legal clearance,
+Godot's loaded compiler, Ordinary CMD program identity, whole-Main causation, a
+startup pass or admission. Every outcome stays Experimental / Draft / HOLD.
 
-Validation before publication: `python -B -m unittest discover -s
-tools/admission_003/hosted_fxc -p test_calibrate.py -v`, provider policy and
-`git diff --check`, then independent source review. One branch push may register
-one supplemental run only after the technical lead approves the frozen source.
+Run source-only controls before any authorized isolated push:
+`python -B -m unittest discover -s tools/admission_003/hosted_fxc -p test_calibrate.py -v`,
+provider policy, inert/default and diff checks, then independent source review.

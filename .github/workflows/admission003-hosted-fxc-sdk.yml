@@ -1,0 +1,79 @@
+name: Supplemental hosted K SDK compiler comparison
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/admission-003-hosted-fxc-sdk]
+    paths:
+      - '.github/workflows/admission003-hosted-fxc-sdk.yml'
+      - 'tools/admission_003/hosted_fxc/**'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: admission003-hosted-fxc-sdk-${{ github.run_id }}
+  cancel-in-progress: false
+jobs:
+  calibration:
+    runs-on: windows-2022
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: Select installed Python and new owned metadata profiles
+        timeout-minutes: 2
+        run: |
+          $fxcTask = Join-Path $env:RUNNER_TEMP ('admission003-fxc-' + $env:GITHUB_RUN_ID + '-' + $env:GITHUB_RUN_ATTEMPT)
+          if (Test-Path -LiteralPath $fxcTask) { throw 'Task output must be new' }
+          New-Item -ItemType Directory -Path $fxcTask | Out-Null
+          'FXC_TASK=' + $fxcTask | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          'FXC_DEADLINE=' + [DateTimeOffset]::UtcNow.AddMinutes(18).ToString('o') | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          $fxcPython = Get-ChildItem -Path "$env:RUNNER_TOOL_CACHE/Python/3.12.*/x64/python.exe" | Sort-Object FullName | Select-Object -Last 1
+          if (-not $fxcPython) { throw 'Installed Python 3.12 required; no installer is permitted' }
+          'FXC_PYTHON=' + $fxcPython.FullName | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          foreach ($fxcKey in @('APPDATA','LOCALAPPDATA','TEMP','TMP','XDG_DATA_HOME','XDG_CONFIG_HOME','XDG_CACHE_HOME')) {
+            $fxcProfile = Join-Path $fxcTask ('outer-profiles/' + $fxcKey)
+            New-Item -ItemType Directory -Path $fxcProfile | Out-Null
+            ($fxcKey + '=' + $fxcProfile) | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          }
+      - name: Check out reviewed calibration source only
+        timeout-minutes: 3
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+          sparse-checkout: |
+            .github/workflows
+            tools/ci
+            tools/admission_003/hosted_fxc
+      - name: Source and negative controls before build or API execution
+        timeout-minutes: 3
+        run: |
+          & $env:FXC_PYTHON -B tools/ci/check_ci_provider_policy.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $env:FXC_PYTHON -B -m unittest discover -s tools/admission_003/hosted_fxc -p test_calibrate.py -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $env:FXC_PYTHON -B tools/admission_003/hosted_fxc/calibrate.py
+          exit $LASTEXITCODE
+      - name: Authenticate retained input and compare two installed compilers
+        timeout-minutes: 18
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          & $env:FXC_PYTHON -B tools/admission_003/hosted_fxc/calibrate.py --execute --compare-sdk --output "$env:FXC_TASK/output" --deadline-utc "$env:FXC_DEADLINE"
+          exit $LASTEXITCODE
+      - name: Retain bounded owned calibration evidence
+        if: always()
+        timeout-minutes: 2
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: supplemental-hosted-K-fxc-sdk-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.FXC_TASK }}/output/public/
+          if-no-files-found: warn
+          retention-days: 90

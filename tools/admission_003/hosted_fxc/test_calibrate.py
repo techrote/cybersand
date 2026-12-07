@@ -249,4 +249,147 @@ class Tests(unittest.TestCase):
             self.assertTrue((output/'public/compile-2.jsonl').exists())
 
 
+class SdkComparisonTests(unittest.TestCase):
+    def test_exact_sdk_metadata_only_no_version_or_path_fallback(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/'Redist/D3D/x64/d3dcompiler_47.dll'
+            info={'path':str(path),'sha256':c.SDK_SHA,'bytes':c.SDK_BYTES,'file_version':c.SDK_VERSION}
+            with patch.object(c,'sdk_compiler_path',return_value=path):
+                c.validate_sdk_compiler(info)
+                for key,value in [('sha256','0'*64),('bytes',1),('file_version','10.0.26100.0'),('path',str(Path(folder)/'bin/compiler.dll'))]:
+                    with self.assertRaises(ValueError):c.validate_sdk_compiler({**info,key:value})
+
+    def test_four_calls_use_actual_selected_paths_and_stop_on_second_mismatch(self):
+        _m,_a,hlsl,pixel,pins=inputs()
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);sdk=root/'sdk.dll';sdk.write_bytes(b'not executable SDK fixture')
+            exe=root/'probe.exe';exe.write_bytes(b'not executable probe');system=str(root/'system.dll')
+            def prepare(name):
+                public=root/name;public.mkdir();(public/'input.hlsl').write_bytes(hlsl);(public/'expected.dxbc').write_bytes(pixel)
+                return public
+            calls=[]
+            def fake(command,*,timeout,output):
+                calls.append((command[-1],timeout));Path(command[4]).write_bytes(pixel)
+                output.write_bytes(b'\n'.join(json.dumps(r).encode() for r in trial(command[-1],pixel)))
+            with patch.multiple(c,HLSL_SHA=pins['HLSL_SHA'],PIXEL_SHA=pins['PIXEL_SHA'],SDK_SHA=c.sha(sdk)):
+                results=[];deadline=dt.datetime.now(dt.timezone.utc)+dt.timedelta(minutes=17)
+                c.compile_trials(SimpleNamespace(run=fake),exe,prepare('good'),system,c.sha(exe),deadline,results,str(sdk))
+                self.assertEqual(calls,[(system,180),(str(sdk),180),(str(sdk),180),(system,180)])
+                self.assertEqual([r['compiler_arm'] for r in results],list(c.COMPARISON_ORDER))
+                calls.clear();results=[]
+                def wrong(command,*,timeout,output):
+                    fake(command,timeout=timeout,output=output)
+                    if len(calls)==2:
+                        output.write_bytes(b'\n'.join(json.dumps(r).encode() for r in trial(system,pixel)))
+                bad=prepare('bad')
+                with self.assertRaisesRegex(ValueError,'Actual compiler path'):
+                    c.compile_trials(SimpleNamespace(run=wrong),exe,bad,system,c.sha(exe),deadline,results,str(sdk))
+                self.assertEqual(len(calls),2);self.assertEqual(len(results),1)
+                self.assertTrue((bad/'compile-2.jsonl').exists())
+                with self.assertRaisesRegex(ValueError,'All literal180s'):
+                    c.compile_trials(SimpleNamespace(run=wrong),exe,bad,system,c.sha(exe),
+                        dt.datetime.now(dt.timezone.utc)+dt.timedelta(seconds=700),[],str(sdk))
+                self.assertEqual(len(calls),2)
+
+    def test_sdk_mismatch_is_retained_before_network_build_or_api(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder).resolve();output=root/'output';fake=SimpleNamespace(rows=[],run=Mock())
+            path=root/'Windows Kits/10/Redist/D3D/x64/d3dcompiler_47.dll'
+            observed={'path':str(path),'sha256':'0'*64,'bytes':123,'file_version':'unselected'}
+            with patch.dict(os.environ,{'RUNNER_TEMP':str(root),'ProgramFiles(x86)':str(root),
+                    'GITHUB_ACTIONS':'true','GITHUB_RUN_ID':'123','GITHUB_SHA':'f'*40}), \
+                    patch.object(c.sys,'platform','win32'),patch.object(c,'Children',return_value=fake), \
+                    patch.object(c,'compiler_metadata',return_value=observed),patch.object(c,'build_probe') as build:
+                code=c.execute(output,dt.datetime.now(dt.timezone.utc)+dt.timedelta(minutes=17),compare_sdk=True)
+            report=json.loads((output/'public/result.json').read_text())
+            self.assertEqual(code,1);fake.run.assert_not_called();build.assert_not_called()
+            self.assertEqual(report['sdk_compiler_before'],observed);self.assertEqual(report['trials'],[])
+            self.assertIn('absent/different',report['errors'][0])
+            self.assertEqual(report['comparison_order'],list(c.COMPARISON_ORDER))
+
+    def test_sdk_aftercheck_drift_cannot_erase_earlier_failure(self):
+        before={'path':'SDK/compiler.dll','sha256':c.SDK_SHA,'bytes':c.SDK_BYTES,'file_version':c.SDK_VERSION}
+        for after in [dict(before),{**before,'sha256':'0'*64},PermissionError('synthetic metadata refusal')]:
+            report={'status':'failed','errors':['retained earlier failure'],'trials':[{'retained':True}],
+                    'sdk_compiler_before':before}
+            with patch.object(c,'compiler_metadata',**({'side_effect':after} if isinstance(after,Exception) else {'return_value':after})):
+                c.retain_afterchecks(report,{})
+            self.assertEqual(report['status'],'failed');self.assertEqual(report['errors'][0],'retained earlier failure')
+            self.assertEqual(report['trials'],[{'retained':True}])
+
+    def test_sdk_cli_is_explicit_and_default_remains_inert(self):
+        with patch.object(c,'execute',return_value=0) as execute, contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(c.main(['--compare-sdk']),0);execute.assert_not_called()
+            self.assertEqual(c.main(['--execute','--compare-sdk','--output','owned-output','--deadline-utc','2026-12-07T15:00:00Z']),0)
+            self.assertTrue(execute.call_args.kwargs['compare_sdk'])
+
+    def test_preflight_write_failure_prevents_network_build_and_api(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder).resolve();output=root/'output'
+            sdk=root/'Windows Kits/10/Redist/D3D/x64/d3dcompiler_47.dll';sdk.parent.mkdir(parents=True)
+            sdk.write_bytes(b'not executable SDK fixture')
+            sdk_info={'path':str(sdk),'sha256':c.sha(sdk),'bytes':sdk.stat().st_size,'file_version':c.SDK_VERSION}
+            system_info={'path':str(root/'System32/compiler.dll'),'sha256':'system','file_version':'1.2.3.4'}
+            fake=SimpleNamespace(rows=[],run=Mock());real_save=c.save
+            def metadata(path=None):return dict(system_info if path is None else sdk_info)
+            def save(path,data):
+                if Path(path).name=='preflight.json':raise PermissionError('synthetic preflight persistence refusal')
+                return real_save(path,data)
+            with patch.dict(os.environ,{'RUNNER_TEMP':str(root),'ProgramFiles(x86)':str(root),
+                    'GITHUB_ACTIONS':'true','GITHUB_RUN_ID':'123','GITHUB_SHA':'f'*40}), \
+                    patch.object(c.sys,'platform','win32'),patch.object(c,'Children',return_value=fake), \
+                    patch.object(c,'compiler_metadata',side_effect=metadata),patch.object(c,'build_probe') as build, \
+                    patch.object(c,'save',side_effect=save),patch.multiple(c,SDK_SHA=c.sha(sdk),SDK_BYTES=sdk.stat().st_size):
+                code=c.execute(output,dt.datetime.now(dt.timezone.utc)+dt.timedelta(minutes=17),compare_sdk=True)
+            report=json.loads((output/'public/result.json').read_text())
+            self.assertEqual(code,1);fake.run.assert_not_called();build.assert_not_called()
+            self.assertIn('PermissionError',report['errors'][0]);self.assertEqual(report['trials'],[])
+
+    def test_execute_second_sdk_timeout_preserves_first_and_both_libraries(self):
+        _metadata,_archive,hlsl,pixel,pins=inputs()
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder).resolve();output=root/'output'
+            sdk=root/'Windows Kits/10/Redist/D3D/x64/d3dcompiler_47.dll';sdk.parent.mkdir(parents=True)
+            sdk.write_bytes(b'not executable SDK fixture')
+            system=str(root/'System32/d3dcompiler_47.dll');calls=[];preflights=[]
+            sdk_info={'path':str(sdk),'sha256':c.sha(sdk),'bytes':sdk.stat().st_size,'file_version':c.SDK_VERSION}
+            system_info={'path':system,'sha256':'retained system metadata','file_version':'1.2.3.4'}
+            class FakeChildren:
+                rows=[]
+                def __init__(self,_root):pass
+                def run(self,command,*,output=None,**kwargs):
+                    if command[0]=='gh':
+                        # The first service call must observe the durable,
+                        # failed-by-default SDK/System identity receipt.
+                        pre=json.loads((output.parent/'public/preflight.json').read_text())
+                        assert pre['status']=='failed' and pre['sdk_preflight_authenticated'] is True
+                        assert pre['sdk_compiler_before']==sdk_info and pre['compiler_before']==system_info
+                        preflights.append(pre)
+                        output.write_bytes(b'{}');return
+                    calls.append((command[-1],kwargs['timeout']))
+                    if len(calls)==2:
+                        output.write_bytes(b'{"event":"phase_start","phase":"D3DCompile"}\n')
+                        raise subprocess.TimeoutExpired(command,180)
+                    Path(command[4]).write_bytes(pixel)
+                    output.write_bytes(b'\n'.join(json.dumps(r).encode() for r in trial(command[-1],pixel)))
+            def build(_children,owned):
+                exe=owned/'probe.exe';exe.write_bytes(b'not executable fixture');return exe,{'probe_sha256':c.sha(exe)}
+            def metadata(path=None):return dict(system_info if path is None else sdk_info)
+            with patch.dict(os.environ,{'RUNNER_TEMP':str(root),'ProgramFiles(x86)':str(root),'GITHUB_ACTIONS':'true',
+                    'GITHUB_RUN_ID':'123','GITHUB_SHA':'f'*40}),patch.object(c.sys,'platform','win32'), \
+                    patch.object(c,'Children',FakeChildren),patch.object(c,'compiler_metadata',side_effect=metadata), \
+                    patch.object(c,'authenticate',return_value=(hlsl,pixel,{})),patch.object(c,'build_probe',side_effect=build), \
+                    patch.multiple(c,HLSL_SHA=pins['HLSL_SHA'],PIXEL_SHA=pins['PIXEL_SHA'],SDK_SHA=c.sha(sdk),SDK_BYTES=sdk.stat().st_size):
+                code=c.execute(output,dt.datetime.now(dt.timezone.utc)+dt.timedelta(minutes=17),compare_sdk=True)
+            report=json.loads((output/'public/result.json').read_text())
+            self.assertEqual(code,1);self.assertEqual(calls,[(system,180),(str(sdk),180)])
+            self.assertEqual(len(preflights),2)
+            self.assertEqual(len(report['trials']),1);self.assertEqual(report['trials'][0]['compiler_arm'],'system')
+            self.assertIn('TimeoutExpired',report['errors'][0]);self.assertTrue((output/'public/compile-2.jsonl').exists())
+            self.assertEqual(report['compiler_before'],report['compiler_after'])
+            self.assertEqual(report['sdk_compiler_before'],report['sdk_compiler_after'])
+            self.assertEqual(set(report['provenance_after']),{'helper','probe','hlsl','pixel','executable','sdk_compiler'})
+            self.assertTrue(all(x['matched'] for x in report['provenance_after'].values()))
+
+
 if __name__=='__main__':unittest.main()

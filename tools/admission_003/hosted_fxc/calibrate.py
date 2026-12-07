@@ -1,7 +1,8 @@
 """Supplemental exact-K hosted FXC calibration; default invocation is inert.
 
-Two own-process D3DCompile calls only. No Godot, device, GPU, application gate,
-source-effect change, dependency installation or claim about ordinary startup.
+Default execution retains two System32 calls. Explicit --compare-sdk makes one
+System32/SDK/SDK/System32 comparison, requiring the already installed SDK Redist
+bytes. No Godot, GPU, dependency installation or shipped compiler pin changes.
 """
 from __future__ import annotations
 import argparse
@@ -36,6 +37,10 @@ EXPANDED_SHA = 'ac8c9ca1f257c0525871c8eaf9f1cdc8ff89afbfee8fb6efadf5f221abf811b2
 HLSL_SHA = '6d88b1d8b049d3f336435e68dead2edccfc5d61e85899cbf2b8387f824c51fbf'
 PIXEL_SHA = 'ba5fc1af77b824e9e5273132f38803121a87402679e36c356fc584dd84ebac38'
 PROBE_SHA = 'd785b7b6a9d271dfa7956517ec18cff11804c244052e377e24d529a37fcdea23'
+SDK_SHA = 'a05f99734f7c4822fefc12b367af21fd0976ed6608752fb1e1e80b6ece7ecbbb'
+SDK_BYTES = 4741488
+SDK_VERSION = '10.0.26100.7705'
+COMPARISON_ORDER = ('system', 'sdk', 'sdk', 'system')
 PREFIX = 'review/execution/cumulative-workbench-user/Roaming/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/'
 PROFILE_KEYS = ('APPDATA', 'LOCALAPPDATA', 'TEMP', 'TMP', 'XDG_DATA_HOME', 'XDG_CONFIG_HOME', 'XDG_CACHE_HOME')
 
@@ -199,10 +204,10 @@ def system_directory():
     return Path(buffer.value)
 
 
-def compiler_metadata():
+def compiler_metadata(path=None):
     """Windows metadata APIs only; no DLL compilation or device operation."""
-    path = system_directory()/'d3dcompiler_47.dll'
-    require(path.is_file() and not path.is_symlink(), 'System32 compiler unavailable')
+    path = system_directory()/'d3dcompiler_47.dll' if path is None else Path(path).absolute()
+    require(path.is_file() and not path.is_symlink() and path.resolve()==path.absolute(), 'Compiler unavailable/aliased')
     ignored = ctypes.c_ulong()
     version = ctypes.windll.version
     version.GetFileVersionInfoSizeW.argtypes = [ctypes.c_wchar_p, ctypes.POINTER(ctypes.c_ulong)]
@@ -222,6 +227,17 @@ def compiler_metadata():
     v = [values[2] >> 16, values[2] & 65535, values[3] >> 16, values[3] & 65535]
     return {'path': str(path.resolve()), 'sha256': sha(path), 'bytes': path.stat().st_size,
             'file_version': '.'.join(map(str, v))}
+
+
+def sdk_compiler_path():
+    return Path(os.environ['ProgramFiles(x86)'])/'Windows Kits/10/Redist/D3D/x64/d3dcompiler_47.dll'
+
+
+def validate_sdk_compiler(info):
+    """Validate observed installed metadata; never download, copy or load a DLL."""
+    require(info['sha256']==SDK_SHA and info['bytes']==SDK_BYTES and info['file_version']==SDK_VERSION,
+            'Expected installed SDK Redist compiler absent/different; no fallback')
+    require(Path(info['path']).resolve()==sdk_compiler_path().resolve(), 'SDK Redist path differs')
 
 
 def build_probe(children, output):
@@ -285,17 +301,23 @@ def validate_trial(raw, binary, compiler):
     return {'api': p, 'configuration': c, 'pixel_sha256': digest(binary), 'byte_identity': True}
 
 
-def compile_trials(children, exe, public, compiler, executable_sha, deadline, results):
-    for index in range(2):
-        require((deadline-dt.datetime.now(dt.timezone.utc)).total_seconds() >= (2-index)*180+60,
-                'Both literal180s children plus retention do not fit')
+def compile_trials(children, exe, public, compiler, executable_sha, deadline, results, sdk_compiler=None):
+    order = [('system', compiler)]*2 if sdk_compiler is None else [
+        (arm, compiler if arm=='system' else sdk_compiler) for arm in COMPARISON_ORDER]
+    for index, (arm, actual_compiler) in enumerate(order):
+        require((deadline-dt.datetime.now(dt.timezone.utc)).total_seconds() >= (len(order)-index)*180+60,
+                'All literal180s children plus retention do not fit')
         require(sha(exe) == executable_sha and sha(HERE/'probe.cpp') == PROBE_SHA
                 and sha(public/'input.hlsl') == HLSL_SHA and sha(public/'expected.dxbc') == PIXEL_SHA,
                 'Frozen calibration input drift')
+        if sdk_compiler is not None:
+            require(sha(Path(sdk_compiler))==SDK_SHA, 'Installed SDK Redist changed before trial')
         binary = public/f'compiled-{index+1}.dxbc';log = public/f'compile-{index+1}.jsonl'
         children.run([str(exe), 'compile', str(public/'input.hlsl'), str(public/'expected.dxbc'),
-                      str(binary), compiler], timeout=180, output=log)
-        results.append(validate_trial(log.read_bytes(), binary.read_bytes(), compiler))
+                      str(binary), actual_compiler], timeout=180, output=log)
+        result = validate_trial(log.read_bytes(), binary.read_bytes(), actual_compiler)
+        if sdk_compiler is not None: result['compiler_arm'] = arm
+        results.append(result)
 
 
 def retain_afterchecks(report, expected):
@@ -316,19 +338,26 @@ def retain_afterchecks(report, expected):
             require(report['compiler_after']==report['compiler_before'], 'System compiler changed')
         except Exception as error:
             report['status']='failed';report['errors'].append('Compiler after-check: '+type(error).__name__)
+    if 'sdk_compiler_before' in report:
+        try:
+            report['sdk_compiler_after'] = compiler_metadata(report['sdk_compiler_before']['path'])
+            require(report['sdk_compiler_after']==report['sdk_compiler_before'], 'SDK compiler changed')
+        except Exception as error:
+            report['status']='failed';report['errors'].append('SDK compiler after-check: '+type(error).__name__)
     report['helper_sha256_after'] = report['provenance_after'].get('helper',{}).get('after_sha256')
 
 
-def execute(output, deadline):
+def execute(output, deadline, compare_sdk=False):
     require(sys.platform == 'win32' and os.environ.get('GITHUB_ACTIONS') == 'true', 'Hosted Windows execution required')
     require(re.fullmatch(r'[1-9][0-9]*', os.environ.get('GITHUB_RUN_ID', '')), 'Actual run identity missing')
     output = output.absolute();temporary = Path(os.environ['RUNNER_TEMP']).resolve()
     require(output.resolve() == output and output.is_relative_to(temporary) and output != temporary
             and not output.exists() and not output.is_relative_to(REPO), 'Output must be new and owned RUNNER_TEMP data')
-    require(deadline.tzinfo is not None and 540 <= (deadline-dt.datetime.now(dt.timezone.utc)).total_seconds() <= 1200,
-            'Full two-child ceilings plus retention do not fit')
+    require(deadline.tzinfo is not None and (900 if compare_sdk else 540) <= (deadline-dt.datetime.now(dt.timezone.utc)).total_seconds() <= 1200,
+            'Full child ceilings plus retention do not fit')
     output.mkdir(parents=True);public = output/'public';public.mkdir();children = Children(output)
-    report = {'schema': 'cybersand.hosted-fxc-calibration.v1', 'status': 'failed', 'trials': [], 'errors': [],
+    report = {'schema': 'cybersand.hosted-fxc-sdk-comparison.v1' if compare_sdk else 'cybersand.hosted-fxc-calibration.v1',
+              'status': 'failed', 'trials': [], 'errors': [],
               'source_commit': SOURCE, 'source_tree': TREE, 'run_id': os.environ['GITHUB_RUN_ID'],
               'application_admission_credit': False, 'whole_Main_causation_proven': False,
               'loaded_Godot_compiler_proven': False, 'ordinary_program_identity_proven': False,
@@ -341,6 +370,16 @@ def execute(output, deadline):
                         probe=(HERE/'probe.cpp',PROBE_SHA))
         require(re.fullmatch('[0-9a-f]{40}', report['apparatus_commit'] or ''), 'Actual apparatus SHA missing')
         require(sha(HERE/'probe.cpp') == PROBE_SHA, 'Reviewed compile-only probe drift')
+        if compare_sdk:
+            report['comparison_order'] = list(COMPARISON_ORDER)
+            report['expected_sdk_compiler'] = {'path': str(sdk_compiler_path().absolute()),
+                'sha256': SDK_SHA, 'bytes': SDK_BYTES, 'file_version': SDK_VERSION}
+            report['sdk_compiler_before'] = compiler_metadata(sdk_compiler_path())
+            validate_sdk_compiler(report['sdk_compiler_before'])
+            expected['sdk_compiler'] = (Path(report['sdk_compiler_before']['path']), SDK_SHA)
+            report['compiler_before'] = compiler_metadata()
+            report['sdk_preflight_authenticated'] = True
+            save(public/'preflight.json', report)  # Failed by default, before network/build/API calls.
         api = output/'artifact-api.json';archive = output/'original-artifact.zip'
         endpoint = 'repos/techrote/cybersand/actions/artifacts/'+str(ARTIFACT)
         for suffix, path in (('', api), ('/zip', archive)):
@@ -352,11 +391,13 @@ def execute(output, deadline):
         (public/'input.hlsl').write_bytes(hlsl);(public/'expected.dxbc').write_bytes(pixel)
         expected.update(hlsl=(public/'input.hlsl',HLSL_SHA), pixel=(public/'expected.dxbc',PIXEL_SHA))
         shutil.copyfile(HERE/'probe.cpp', public/'probe.cpp')
-        report['compiler_before'] = compiler_metadata()
+        if not compare_sdk: report['compiler_before'] = compiler_metadata()
         exe, report['build'] = build_probe(children, output)
         expected['executable'] = (exe,report['build']['probe_sha256'])
-        compile_trials(children, exe, public, report['compiler_before']['path'],
-                       report['build']['probe_sha256'], deadline, report['trials'])
+        arguments = (children, exe, public, report['compiler_before']['path'],
+                     report['build']['probe_sha256'], deadline, report['trials'])
+        if compare_sdk: compile_trials(*arguments, sdk_compiler=report['sdk_compiler_before']['path'])
+        else: compile_trials(*arguments)
         report['status'] = 'passed'
     except Exception as error:
         report['errors'].append(type(error).__name__+': '+str(error))
@@ -373,11 +414,12 @@ def execute(output, deadline):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--execute', action='store_true');parser.add_argument('--output', type=Path);parser.add_argument('--deadline-utc')
+    parser.add_argument('--compare-sdk', action='store_true', help='One bounded System32/installed SDK/SDK/System32 comparison; no pin')
     args = parser.parse_args(argv)
     if not args.execute:
         print(json.dumps({'status': 'source-plan-only', 'compiler_calls': 0, 'engine_calls': 0, 'network_calls': 0}));return 0
     require(args.output and args.deadline_utc, 'Explicit new output and deadline required')
-    return execute(args.output, dt.datetime.fromisoformat(args.deadline_utc.replace('Z', '+00:00')))
+    return execute(args.output, dt.datetime.fromisoformat(args.deadline_utc.replace('Z', '+00:00')), compare_sdk=args.compare_sdk)
 
 
 if __name__ == '__main__': raise SystemExit(main())
