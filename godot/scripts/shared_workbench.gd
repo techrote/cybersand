@@ -1953,13 +1953,24 @@ func _capture_native_step_admission() -> void:
 		or host.latest_snapshot.simulation_failed: return
 	var state: Dictionary = host.simulation_worker.paint_state()
 	if not state.get("generation") is int or not state.get("tick") is int \
-		or not state.get("paused") is bool or not state.paused: return
+		or not state.get("paused") is bool: return
+	var completion: Variant = state.get("paused_step_completion_ready",{})
+	if not state.paused:
+		if not completion is Dictionary or not completion.get("publication_serial") is int \
+			or not completion.get("serial") is int or not completion.get("generation") is int \
+			or not completion.get("tick") is int \
+			or int(completion.publication_serial)!=host.latest_snapshot.serial \
+			or int(completion.generation)!=int(state.generation) or int(completion.tick)!=int(state.tick) \
+			or step_serial<=int(completion.serial): return
 	var generation: int = int(state.get("generation",-1))
 	var tick: int = int(state.get("tick",-1))
 	if generation < 1 or tick < 0 \
 		or host.latest_snapshot.physics_world_generation != generation \
 		or host.latest_snapshot.tick_index != tick: return
 	_native_step_admission = {"generation":generation,"tick":tick,"serial":step_serial}
+	if not state.paused:
+		_native_step_admission["completion_publication"] = int(completion.publication_serial)
+		_native_step_admission["completion_step_serial"] = int(completion.serial)
 	if host.latest_snapshot.lab_context.get("workbench_pause_ack_serial") is int:
 		_native_step_admission["pause_ack"] = int(host.latest_snapshot.lab_context.workbench_pause_ack_serial)
 
