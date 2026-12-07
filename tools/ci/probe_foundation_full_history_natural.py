@@ -19,6 +19,7 @@ REFERENCE = "72cbe312f2dbb7b979719e94571031677084a03c"
 Q_SHADER_SHA = "03a49d5316f232281b479da516aba544826e03e5cc2d5f8176229984e6f7500f"
 Q_HELPER_SHA = "1d50c661d8119fcf643394b979b2fe42e7fdaf8e6bdc2868fc49d024e6667e5d"
 PREFIX = b"#define CYBER_BOUNDED_CROSSFADE\n"
+TRANSPORT_PREFIX = PREFIX + b"#define CYBER_FULL_HISTORY_TRANSPORT\n"
 
 
 def require(value, message):
@@ -43,6 +44,7 @@ def validate(raw, inputs, smoke, variants):
     require(footer.get("candidate_source_sha256") == inputs["shaders/material_palette.gdshader"], "Candidate source mismatch")
     require(footer.get("candidate_helper_sha256") == inputs["scripts/palette_presentation_cache.gd"], "Candidate helper mismatch")
     require(footer.get("Q_variant_sha256") == variants["Q"] and footer.get("candidate_variant_sha256") == variants["Candidate"], "Selected ANGLE variant mismatch")
+    require(footer.get("candidate_variant_kind") == "angle_full_history_transport" and footer.get("full_history_transport") is True, "Explicit full-history shader variant missing")
     require(footer.get("driver") == "opengl3_angle" and footer.get("output_size") == [1600, 900], "Actual ANGLE and fixed raster required")
     require(footer.get("readback") == "lossless_rgba16f_via_packed_rgba8", "Lossless readback footer absent")
     expected = [(kind, blend) for kind in ("architecture", "water", "botany") for blend in (1.0, 0.375)
@@ -71,7 +73,7 @@ def validate(raw, inputs, smoke, variants):
                 if endpoint:
                     require(state.get("side_active") is False and state.get("active") is (not raster), "Candidate endpoint cache/direct path not admitted")
                 else:
-                    require(state.get("side_active") is True and state.get("shader_shared") is True
+                    require(state.get("side_active") is True and state.get("shader_shared") is True and state.get("side_shader_shared") is True
                             and state.get("side_raster") is raster, "Candidate side path not admitted")
             else:
                 require(state.get("active") is (not raster), "Frozen Q cache/direct path not admitted")
@@ -123,7 +125,7 @@ def main():
                 path.write_bytes(data)
                 inputs[relative] = hashlib.sha256(data).hexdigest()
             variants = {"Q": hashlib.sha256(PREFIX + q_shader).hexdigest(),
-                        "Candidate": hashlib.sha256(PREFIX + (staged / "godot/shaders/material_palette.gdshader").read_bytes()).hexdigest()}
+                        "Candidate": hashlib.sha256(TRANSPORT_PREFIX + (staged / "godot/shaders/material_palette.gdshader").read_bytes()).hexdigest()}
             binding = q_helper.decode().replace("res://shaders/material_palette.gdshader", "res://shaders/frozen_q_palette.gdshader").replace(
                 "ShaderSelector.for_current_renderer(CanonicalPalette).code",
                 "ShaderSelector.palette_for_driver(CanonicalPalette, ShaderSelector.ANGLE_DRIVER_NAME).code")

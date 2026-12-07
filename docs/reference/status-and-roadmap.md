@@ -4,7 +4,7 @@ status: Current
 document-kind: reference
 scope: Current implementation map, unresolved correctness and policy decisions, and bounded next checkpoints
 canonical-for: [implementation-status, foundational-priorities, open-decisions]
-last-reviewed: 2026-12-06
+last-reviewed: 2026-12-07
 related-documents: [validation-evidence.md, invariants.md, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/development-claims-remediation-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
@@ -41,6 +41,11 @@ full-history probes in setup. The [contract correction](../audits/2026-12-06-pal
 retains both original P5 comparisons and the new canonical oracle/population;
 it grants no production integration or admission authority. Fresh joined-source
 and original platform gates remain required.
+The [explicit shader boundary](../audits/cumulative-foundation-definitive-admission-003/2026-12-07-explicit-full-history-shader.md)
+removes unselected side transport from ordinary compilation while retaining a
+separate experimental variant. Source and headless component checks establish
+the selection boundary; they do not close the failed literal 60-second
+graphical predicate or the separate original 90-second portable launch gates.
 
 ## Cumulative admission recovery 002 — 2026-12-04, Draft/HOLD
 

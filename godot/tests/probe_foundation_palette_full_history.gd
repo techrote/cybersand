@@ -84,7 +84,7 @@ func run() -> void:
 	var outputs := {"Reference": make_target(), "Adverse": make_target()}
 	for label: String in outputs: outputs[label].material.shader = resolve_shader
 	var candidate := make_target()
-	candidate.material.shader = Selector.palette_for_driver(Palette, Selector.ANGLE_DRIVER_NAME)
+	candidate.material.shader = Selector.full_history_for_driver(Palette, Selector.ANGLE_DRIVER_NAME)
 	var cache := Cache.new()
 	cache.rendering_contract = Cache.RenderingContract.CANONICAL_FULL_HISTORY
 	cache.initialize(candidate.viewport)
@@ -134,7 +134,7 @@ func run() -> void:
 		if float(row.blend) == 1.0:
 			check(not state.side_active and state.active == (not row.raster), "settled endpoint uses original cache/direct path")
 		else:
-			check(state.side_active, "full sides must be active: " + str(state))
+			check(state.side_active and state.side_shader_shared, "full sides must share the selected program: " + str(state))
 			check(state.side_raster == row.raster, "expected side layout")
 		if wide: check(state.side_size == Vector2i(2048, 2025), "full1080p row-wrap storage")
 		var before: int = Engine.get_frames_drawn()
@@ -172,6 +172,8 @@ func run() -> void:
 		"resolve_shader_sha256": resolve_shader.code.sha256_text(),
 		"candidate_source_sha256": Palette.code.sha256_text(),
 		"candidate_variant_sha256": candidate.material.shader.code.sha256_text(),
+		"candidate_variant_kind": Selector.provenance(candidate.material.shader).variant,
+		"full_history_transport": Selector.provenance(candidate.material.shader).full_history_transport,
 		"helper_sha256": FileAccess.get_sha256("res://scripts/palette_presentation_cache.gd"),
 		"selector_sha256": FileAccess.get_sha256("res://scripts/palette_shader_selector.gd"),
 		"forced_angle_path": true, "driver": RenderingServer.get_current_rendering_driver_name(),

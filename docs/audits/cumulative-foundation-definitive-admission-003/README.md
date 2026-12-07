@@ -41,3 +41,8 @@ full-history numerical, Main, portable and final-source qualification.
 The [connected source registration](palette-exact-noise-source-admission.md)
 authenticates those exact retained bytes within the palette-only mission.
 It grants no execution or admission result.
+
+The [explicit full-history shader boundary](2026-12-07-explicit-full-history-shader.md)
+keeps ordinary P5 rendering separate at compilation as well as at helper setup.
+Its source/headless component record does not substitute for actual graphical,
+portable, scientific or final-source admission.

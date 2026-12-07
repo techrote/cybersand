@@ -4,7 +4,7 @@ document-kind: contract
 canonical-for: [material-visual-projection, palette-program-appearance, render-upload-cost]
 status: Current
 scope: Native RG8 presentation, palette/program LUTs, shader flair, temporal smoothing, glow, and current GPU upload limitation
-last-reviewed: 2026-12-06
+last-reviewed: 2026-12-07
 related-documents: [material-visual-pattern-library.md, ../reference/material-effects-register.md, themed-construction-materials.md, materials-and-rule-kernels.md, ../architecture/rendering-and-gameplay-bridges.md, ../architecture/item-authored-material-programs.md]
 ---
 
@@ -61,6 +61,18 @@ colour on ANGLE, and its existing full previous finish on native OpenGL. It does
 substitute a complete previous-material finish merely because ANGLE and a
 nonendpoint blend are present. Original direct/cache and history-order probes
 retain this default contract.
+
+The shader now excludes full-history side uniforms, half-float transport and
+side-resolution branches from ordinary compilation. Its ordinary fragment is
+the retained P5 fragment; the experimental fragment retains the qualified
+admission-003 transport. `CYBER_FULL_HISTORY_TRANSPORT` selects that separate
+ANGLE program only through the explicit selector/helper contract. Each contract
+shares its selected Shader resource across final and cache consumers; active
+experimental side consumers share that same experimental resource. Native
+OpenGL keeps the original source resource and complete previous-side finish.
+This changes the compile boundary without rewriting material or noise math.
+The [dated source and component record](../audits/cumulative-foundation-definitive-admission-003/2026-12-07-explicit-full-history-shader.md)
+separates these checks from pending startup and application qualification.
 
 `CANONICAL_FULL_HISTORY` is an experimental successor. Main selects it only when
 `CYBERSAND_PALETTE_FULL_HISTORY=1`; unset, `0` and other values leave it off.

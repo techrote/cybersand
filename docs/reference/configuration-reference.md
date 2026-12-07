@@ -799,6 +799,9 @@ The [rendering contract](../systems/material-appearance-and-rendering.md#definit
 separates this experimental picture from ordinary cache reuse. `CYBERSAND_PALETTE_CACHE=0`
 disables reuse; it does not select a different rendering contract. In the explicit
 full-history experiment, side passes may still be required with reuse off.
+On ANGLE, exact opt-in also selects the separately compiled
+`CYBER_FULL_HISTORY_TRANSPORT` shader variant. The default program excludes
+that side-transport ABI; the opt-in changes no engine, renderer or driver setting.
 
 The 750 µs check excludes extraction and packet validation/copy/queueing; a single
 chunk can exceed it. Pending limits trigger recovery after accumulation and are

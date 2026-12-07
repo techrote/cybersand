@@ -44,7 +44,7 @@ func activate(arm: Dictionary, row: Dictionary) -> void:
 		if float(row.blend) == 1.0:
 			check(not state.side_active and state.active == (row.view.x < 1000.0), "settled endpoint uses original cache/direct path")
 		else:
-			check(state.side_active and state.shader_shared, "full side pipeline must be active")
+			check(state.side_active and state.shader_shared and state.side_shader_shared, "full side pipeline must share the selected program")
 			check(state.side_raster == (row.view.x > 1000.0), "expected grid/raster admission")
 	else:
 		check(state.active == (row.view.x < 1000.0), "frozen Q cache/direct admission")
@@ -117,7 +117,7 @@ func run() -> void:
 	var q_target := make_target()
 	q_target.material.shader = Selector.palette_for_driver(q_source, Selector.ANGLE_DRIVER_NAME)
 	var candidate := make_target()
-	candidate.material.shader = Selector.palette_for_driver(Palette, Selector.ANGLE_DRIVER_NAME)
+	candidate.material.shader = Selector.full_history_for_driver(Palette, Selector.ANGLE_DRIVER_NAME)
 	var q_cache = helper_script.new()
 	q_cache.initialize(q_target.viewport)
 	var candidate_cache := Cache.new()
@@ -177,6 +177,8 @@ func run() -> void:
 		"Q_helper_binding_sha256": helper_script.source_code.sha256_text(),
 		"candidate_source_sha256": Palette.code.sha256_text(),
 		"candidate_variant_sha256": candidate.material.shader.code.sha256_text(),
+		"candidate_variant_kind": Selector.provenance(candidate.material.shader).variant,
+		"full_history_transport": Selector.provenance(candidate.material.shader).full_history_transport,
 		"candidate_helper_sha256": FileAccess.get_sha256("res://scripts/palette_presentation_cache.gd"),
 		"output_size": [proof_output_size.x, proof_output_size.y],
 		"driver": RenderingServer.get_current_rendering_driver_name(), "renderer": RenderingServer.get_video_adapter_name(),

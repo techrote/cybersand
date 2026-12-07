@@ -15,6 +15,7 @@ ROOT = windows.ROOT
 PROBE = "tests/probe_foundation_palette_full_history.gd"
 REFERENCE = "fdcf4f6ae761a148efed41cd722ab8d75d6922cd"
 REFERENCE_SHA256 = "d1e8e7d7a4a28ed600d89d10b4e8350d93d6710fa8c1ba8234e4c8856d2d6a2b"
+TRANSPORT_PREFIX = b"#define CYBER_BOUNDED_CROSSFADE\n#define CYBER_FULL_HISTORY_TRANSPORT\n"
 
 
 def require(value, message):
@@ -22,7 +23,7 @@ def require(value, message):
         raise RuntimeError(message)
 
 
-def validate(raw, inputs, smoke, transparent, wide):
+def validate(raw, inputs, smoke, transparent, wide, expected_variant):
     marker, row_marker = "FOUNDATION_FULL_HISTORY ", "FOUNDATION_FULL_HISTORY_ROW "
     summaries = [json.loads(line[len(marker):]) for line in raw.splitlines() if line.startswith(marker)]
     rows = [json.loads(line[len(row_marker):]) for line in raw.splitlines() if line.startswith(row_marker)]
@@ -36,6 +37,8 @@ def validate(raw, inputs, smoke, transparent, wide):
     require(footer.get("candidate_source_sha256") == inputs["shaders/material_palette.gdshader"], "Candidate source mismatch")
     require(footer.get("helper_sha256") == inputs["scripts/palette_presentation_cache.gd"], "Production helper mismatch")
     require(footer.get("selector_sha256") == inputs["scripts/palette_shader_selector.gd"], "Selector mismatch")
+    require(footer.get("candidate_variant_sha256") == expected_variant and footer.get("candidate_variant_kind") == "angle_full_history_transport"
+            and footer.get("full_history_transport") is True, "Explicit full-history shader variant mismatch")
     require(footer.get("driver") == "opengl3_angle" and footer.get("forced_angle_path") is True, "Actual ANGLE required")
     require(len({row.get("name") for row in rows}) == count, "Duplicate history cases")
     def admissible(diff):
@@ -54,7 +57,7 @@ def validate(raw, inputs, smoke, transparent, wide):
         if row.get("snapshot_blend") == 1.0:
             require(state.get("side_active") is False and state.get("active") is (not raster), "Endpoint must use original cache/direct route")
         else:
-            require(state.get("side_active") is True and state.get("side_raster") is raster, "Nonendpoint full history path missing")
+            require(state.get("side_active") is True and state.get("side_shader_shared") is True and state.get("side_raster") is raster, "Nonendpoint full history path missing")
     require(not wide or (footer.get("output_size") == [1920, 1080] and all(row["cache"].get("side_size") == "(2048, 2025)" for row in rows)), "Physical 1080p row-wrap proof missing")
     return {"summary": footer, "rows": rows}
 
@@ -82,6 +85,8 @@ def main():
             report.update(source_commit=source, source_tree=windows.git(ROOT, "rev-parse", "HEAD^{tree}").decode().strip())
             godot, report["godot_identity"] = windows.prepare_godot(args.godot_archive.resolve())
             staged, inputs = staging.stage_palette_project(out, cache_probe=True)
+            expected_variant = hashlib.sha256(TRANSPORT_PREFIX + (staged / "godot/shaders/material_palette.gdshader").read_bytes()).hexdigest()
+            report["expected_variant_sha256"] = expected_variant
             for relative in (PROBE, "tests/full_crossfade_reference.gd", "tests/probe_foundation_palette_crossfade.gd", "tests/probe_foundation_palette_crossfade_reference.gd"):
                 data = windows.git(ROOT, "show", "HEAD:godot/" + relative)
                 (staged / "godot" / relative).write_bytes(data)
@@ -120,7 +125,7 @@ def main():
             require(not failed, "Full history process failed: " + label)
             log = directory / "probe_foundation_palette_full_history.log"
             entry["log_sha256"] = runner.sha256(log)
-            entry["result"] = validate(log.read_text(encoding="utf-8", errors="replace"), inputs, smoke, transparent, wide)
+            entry["result"] = validate(log.read_text(encoding="utf-8", errors="replace"), inputs, smoke, transparent, wide, expected_variant)
             runner.write_json(receipt, report)
         report["status"] = "passed"
     except Exception as error:

@@ -9,9 +9,10 @@
       "canonical": ["systems/material-appearance-and-rendering.md"],
       "facts": [
         "The default SELECTED_SHADER contract preserves P5's bounded previous colour on ANGLE and its existing full previous finish on native OpenGL.",
-        "Main selects experimental CANONICAL_FULL_HISTORY only for CYBERSAND_PALETTE_FULL_HISTORY=1; this does not authorize production integration."
+        "Main selects experimental CANONICAL_FULL_HISTORY only for CYBERSAND_PALETTE_FULL_HISTORY=1; this does not authorize production integration.",
+        "Ordinary compilation excludes the full-history side-transport ABI; explicit ANGLE selection uses its separate CYBER_FULL_HISTORY_TRANSPORT variant."
       ],
-      "sources": ["../godot/scripts/palette_presentation_cache.gd", "../godot/scripts/main.gd"]
+      "sources": ["../godot/scripts/palette_presentation_cache.gd", "../godot/scripts/palette_shader_selector.gd", "../godot/scripts/main.gd"]
     },
     {
       "id": "PALETTE-CONTRACT-002",

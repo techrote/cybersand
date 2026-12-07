@@ -4,7 +4,7 @@ status: Current
 document-kind: guide
 scope: Executable test selection and future gates; dated results and save format live in separate references
 canonical-for: [test-inventory, test-selection, future-validation-gates]
-last-reviewed: 2026-12-06
+last-reviewed: 2026-12-07
 related-documents: [local-build-and-validation.md, ../reference/validation-evidence.md, ../reference/level-saves-and-replay.md]
 ---
 
@@ -65,6 +65,14 @@ helper instances. It is a headless configuration regression, not a pixel proof.
 The [appearance contract](../systems/material-appearance-and-rendering.md#definitive-admission-003-full-history-candidate)
 owns the two rendering semantics and their experimental status.
 
+`test_palette_full_history_variant.gd` checks the compile-time ABI boundary,
+native OpenGL resource preservation, one resource per source/contract, source
+and variant mutation handling, and safe side-parameter retirement. Ordinary
+compilation has no side uniforms; the explicit experimental variant has them.
+This headless component test does not render or qualify startup. The new
+`test_full_history_variant_readers.py` uses synthetic adversarial receipts to
+check identity rejection; those receipts supply no scientific execution result.
+
 Run the unchanged `probe_foundation_palette_prepass.gd` and
 `probe_foundation_viewport_history.gd` comparisons with the default contract.
 They compare direct and cached output of the selected shader, including ANGLE's
@@ -77,7 +85,10 @@ The new `probe_foundation_palette_full_history.gd`,
 `probe_foundation_full_history_cold.gd` explicitly select canonical full history
 in candidate setup. Their frozen oracle, 106-row scientific population and
 original limits are unchanged. Test both grid and physical side transport and
-retain cache-off, endpoint and adverse controls. Main uses this experimental
+bind the exact full-history variant hash, source/helper identity and shared
+side shader in each applicable receipt. Frozen Q retains its original bounded
+variant and helper binding in the natural-frame comparison. Retain cache-off,
+endpoint and adverse controls. Main uses this experimental
 contract only with the explicit environment opt-in; unset is ordinary P5.
 Component results and an explicitly opted-in Main run do not qualify an ordinary
 default run or authorize successor production integration. The

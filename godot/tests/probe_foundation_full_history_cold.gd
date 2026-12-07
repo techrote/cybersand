@@ -16,7 +16,7 @@ func run() -> void:
 		quit(1)
 		return
 	var target := make_target()
-	target.material.shader = Selector.palette_for_driver(Palette, Selector.ANGLE_DRIVER_NAME)
+	target.material.shader = Selector.full_history_for_driver(Palette, Selector.ANGLE_DRIVER_NAME)
 	var cache := Cache.new()
 	cache.rendering_contract = Cache.RenderingContract.CANONICAL_FULL_HISTORY
 	cache.initialize(target.viewport)
@@ -48,7 +48,7 @@ func run() -> void:
 		configure(target, row)
 		cache.update(target.material, current, Vector2(WORLD), row.camera, Vector2(OUTPUT), not row.get("raster", false))
 		var state: Dictionary = cache.status()
-		check(state.shader_shared, "canonical shared program required")
+		check(state.shader_shared and state.side_shader_shared, "canonical shared final/cache/side program required")
 		check(not state.side_active if float(row.blend) == 1.0 else state.side_active,
 			"full sides only when history can be consumed")
 		var before: int = Engine.get_frames_drawn()
@@ -82,6 +82,8 @@ func run() -> void:
 	print("FOUNDATION_FULL_HISTORY_COLD ", JSON.stringify({"failures": failures, "rows": hashes.size(),
 		"first_return_usec": first_return, "source_sha256": Palette.code.sha256_text(),
 		"selected_variant_sha256": target.material.shader.code.sha256_text(),
+		"selected_variant_kind": Selector.provenance(target.material.shader).variant,
+		"full_history_transport": Selector.provenance(target.material.shader).full_history_transport,
 		"helper_sha256": FileAccess.get_sha256("res://scripts/palette_presentation_cache.gd"),
 		"driver": RenderingServer.get_current_rendering_driver_name(),
 		"renderer": RenderingServer.get_video_adapter_name(),
