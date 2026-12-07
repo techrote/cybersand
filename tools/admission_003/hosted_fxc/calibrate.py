@@ -1,0 +1,299 @@
+"""Supplemental exact-K hosted FXC calibration; default invocation is inert.
+
+Two own-process D3DCompile calls only. No Godot, device, GPU, application gate,
+source-effect change, dependency installation or claim about ordinary startup.
+"""
+from __future__ import annotations
+import argparse
+import ctypes
+import datetime as dt
+import gzip
+import hashlib
+import io
+import json
+import math
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import time
+import zipfile
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[2]
+SOURCE = 'f48f890ed729fc280094c6e318bb9cda239e2142'
+TREE = 'c0bf426660a3f42c82275b1ccc7f4233bdc58888'
+ARTIFACT = 16046908232
+PRODUCER = 47787045760
+ARCHIVE_BYTES = 4187972
+ARCHIVE_SHA = 'ec387b5671900264fa9b2ca5bbdb867fa4282ca0b3673b48563ec10230f312f6'
+CACHE_SHA = 'ed95eac287082801c69cbb03782fd5c4b1fa3acaf4e1f8c34e2050c978734a81'
+EXPANDED_SHA = 'ac8c9ca1f257c0525871c8eaf9f1cdc8ff89afbfee8fb6efadf5f221abf811b2'
+HLSL_SHA = '6d88b1d8b049d3f336435e68dead2edccfc5d61e85899cbf2b8387f824c51fbf'
+PIXEL_SHA = 'ba5fc1af77b824e9e5273132f38803121a87402679e36c356fc584dd84ebac38'
+PROBE_SHA = 'd785b7b6a9d271dfa7956517ec18cff11804c244052e377e24d529a37fcdea23'
+PREFIX = 'review/execution/cumulative-workbench-user/Roaming/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/'
+PROFILE_KEYS = ('APPDATA', 'LOCALAPPDATA', 'TEMP', 'TMP', 'XDG_DATA_HOME', 'XDG_CONFIG_HOME', 'XDG_CACHE_HOME')
+
+
+def require(condition, message):
+    if not condition: raise ValueError(message)
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def sha(path):
+    with Path(path).open('rb') as stream: return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+
+def save(path, data):
+    Path(path).write_text(json.dumps(data, indent=2, allow_nan=False)+'\n', encoding='utf-8')
+
+
+def pairs(items):
+    result = {}
+    for key, value in items:
+        require(key not in result, 'Duplicate JSON member')
+        result[key] = value
+    return result
+
+
+def decode(raw):
+    return json.loads(raw, object_pairs_hook=pairs,
+                      parse_constant=lambda v: (_ for _ in ()).throw(ValueError('Nonfinite JSON')))
+
+
+def authenticate(metadata, archive):
+    """API and whole ZIP identity precede CRC and selection of one owned cache."""
+    run = metadata.get('workflow_run', {})
+    require(type(metadata.get('id')) is int and metadata['id'] == ARTIFACT
+            and metadata.get('name') == 'rapier-production-independent-archive-review-47787045760-1'
+            and metadata.get('size_in_bytes') == ARCHIVE_BYTES
+            and metadata.get('digest') == 'sha256:'+ARCHIVE_SHA
+            and run.get('id') == PRODUCER and run.get('head_sha') == SOURCE,
+            'Original artifact API identity differs')
+    require(len(archive) == ARCHIVE_BYTES and digest(archive) == ARCHIVE_SHA, 'Original artifact bytes differ')
+    with zipfile.ZipFile(io.BytesIO(archive)) as bundle:
+        items = bundle.infolist()
+        require(len(items) <= 1000 and sum(i.file_size for i in items) <= 64*1024*1024, 'ZIP bound exceeded')
+        require(len({i.filename.casefold() for i in items}) == len(items), 'Duplicate ZIP member')
+        require(bundle.testzip() is None, 'ZIP CRC failed')
+        matches = []
+        for item in items:
+            if item.filename.startswith(PREFIX) and item.filename.endswith('.cache') and item.file_size == 124961:
+                data = bundle.read(item)
+                if digest(data) == CACHE_SHA: matches.append((item.filename, data))
+        require(len(matches) == 1, 'Exact authenticated functional palette cache missing/ambiguous')
+    member, compressed = matches[0]
+    with gzip.GzipFile(fileobj=io.BytesIO(compressed)) as stream: expanded = stream.read(818943)
+    require(len(expanded) == 818942 and digest(expanded) == EXPANDED_SHA, 'Expanded retained cache differs')
+    # Fixed byte ranges independently authenticated by the sealed program
+    # readback. No scanning/importing of unrelated profile or engine contents.
+    hlsl = expanded[17035:17035+205071]
+    pixel = expanded[227854:227854+589072]
+    require(digest(hlsl) == HLSL_SHA and digest(pixel) == PIXEL_SHA, 'Exact HLSL/pixel payload differs')
+    require(hlsl.count(b'@@ PIXEL OUTPUT @@') == 1 and pixel[:4] == b'DXBC', 'Retained shader layout differs')
+    return hlsl, pixel, {'artifact_id': ARTIFACT, 'producer_run': PRODUCER, 'source_commit': SOURCE,
+        'source_tree': TREE, 'archive_bytes': len(archive), 'archive_sha256': digest(archive),
+        'api_canonical_json_sha256': digest(json.dumps(metadata, sort_keys=True).encode()), 'zip_crc_checked': True,
+        'cache_member': member, 'cache_sha256': CACHE_SHA, 'expanded_sha256': EXPANDED_SHA,
+        'hlsl_sha256': HLSL_SHA, 'pixel_sha256': PIXEL_SHA,
+        'scope': 'Hosted functional witness; ordinary CMD cache absent; no loaded Godot compiler proof'}
+
+
+def clean_environment(base, folder, *, auth=False):
+    require(not folder.exists(), 'Child profile must be new')
+    env = {k: v for k, v in base.items() if not k.upper().startswith(('GIT_', 'CYBERSAND_', 'GODOT_', 'MEGAFLORA_', 'ARCHITECTURE_'))
+           and k.upper() not in ('CL', '_CL_', 'LINK', '_LINK_', 'INCLUDE', 'LIB', 'LIBPATH')
+           and (auth or k.upper() not in ('GH_TOKEN', 'GITHUB_TOKEN', 'ACTIONS_RUNTIME_TOKEN'))}
+    for key in PROFILE_KEYS:
+        path = folder/key; path.mkdir(parents=True); env[key] = str(path)
+    env.update(PYTHONDONTWRITEBYTECODE='1', PYTHONUTF8='1', PYTHONIOENCODING='utf-8')
+    return env
+
+
+class Children:
+    def __init__(self, root): self.root = root; self.count = 0; self.rows = []
+    def run(self, command, *, timeout, cwd=None, auth=False, output=None, additions=None, check=True):
+        self.count += 1
+        env = clean_environment(os.environ, self.root/'profiles'/str(self.count), auth=auth)
+        env.update(additions or {})
+        before = time.monotonic()
+        try:
+            if output is None:
+                child = subprocess.run(command, cwd=cwd, env=env, capture_output=True, timeout=timeout)
+            else:
+                with Path(output).open('xb') as stream:
+                    child = subprocess.run(command, cwd=cwd, env=env, stdout=stream, stderr=subprocess.PIPE, timeout=timeout)
+            if check: require(child.returncode == 0, 'Owned child failed (exit '+str(child.returncode)+')')
+            return child
+        finally:
+            self.rows.append({'child': self.count, 'program': Path(command[0]).name,
+                              'timeout_seconds': timeout, 'wall_seconds': time.monotonic()-before,
+                              'seven_fresh_variables': True})
+
+
+def compiler_metadata():
+    """Windows metadata APIs only; no DLL compilation or device operation."""
+    buffer = ctypes.create_unicode_buffer(32768)
+    kernel = ctypes.windll.kernel32
+    kernel.GetSystemDirectoryW.argtypes = [ctypes.c_wchar_p, ctypes.c_uint]
+    kernel.GetSystemDirectoryW.restype = ctypes.c_uint
+    n = kernel.GetSystemDirectoryW(buffer, len(buffer))
+    require(0 < n < len(buffer), 'System directory unavailable')
+    path = Path(buffer.value)/'d3dcompiler_47.dll'
+    require(path.is_file() and not path.is_symlink(), 'System32 compiler unavailable')
+    ignored = ctypes.c_ulong()
+    version = ctypes.windll.version
+    version.GetFileVersionInfoSizeW.argtypes = [ctypes.c_wchar_p, ctypes.POINTER(ctypes.c_ulong)]
+    version.GetFileVersionInfoSizeW.restype = ctypes.c_ulong
+    version.GetFileVersionInfoW.argtypes = [ctypes.c_wchar_p, ctypes.c_ulong, ctypes.c_ulong, ctypes.c_void_p]
+    version.GetFileVersionInfoW.restype = ctypes.c_int
+    version.VerQueryValueW.argtypes = [ctypes.c_void_p, ctypes.c_wchar_p, ctypes.POINTER(ctypes.c_void_p), ctypes.POINTER(ctypes.c_uint)]
+    version.VerQueryValueW.restype = ctypes.c_int
+    size = version.GetFileVersionInfoSizeW(str(path), ctypes.byref(ignored))
+    require(size > 0, 'Compiler version unavailable')
+    data = ctypes.create_string_buffer(size)
+    require(version.GetFileVersionInfoW(str(path), 0, size, data), 'Compiler version read failed')
+    pointer = ctypes.c_void_p(); count = ctypes.c_uint()
+    require(version.VerQueryValueW(data, '\\', ctypes.byref(pointer), ctypes.byref(count)), 'Compiler version query failed')
+    values = ctypes.cast(pointer, ctypes.POINTER(ctypes.c_uint32))
+    require(count.value >= 52 and values[0] == 0xFEEF04BD, 'Compiler fixed version malformed')
+    v = [values[2] >> 16, values[2] & 65535, values[3] >> 16, values[3] & 65535]
+    return {'path': str(path.resolve()), 'sha256': sha(path), 'bytes': path.stat().st_size,
+            'file_version': '.'.join(map(str, v))}
+
+
+def build_probe(children, output):
+    """Use installed MSVC/SDK only; no environment helper or installer."""
+    vswhere = Path(os.environ['ProgramFiles(x86)'])/'Microsoft Visual Studio/Installer/vswhere.exe'
+    result = children.run([str(vswhere), '-latest', '-products', '*', '-requires',
+        'Microsoft.VisualStudio.Component.VC.Tools.x86.x64', '-property', 'installationPath'], timeout=60)
+    vs = Path(result.stdout.decode('utf-8-sig').strip())
+    version = (vs/'VC/Auxiliary/Build/Microsoft.VCToolsVersion.default.txt').read_text(encoding='utf-8-sig').strip()
+    require(re.fullmatch(r'[0-9.]+', version), 'Installed MSVC version malformed')
+    vc = vs/'VC/Tools/MSVC'/version
+    sdk = Path(os.environ['ProgramFiles(x86)'])/'Windows Kits/10'
+    available = [p for p in (sdk/'Include').iterdir() if re.fullmatch(r'\d+\.\d+\.\d+\.\d+', p.name)
+                 and all((p/q).is_dir() for q in ('ucrt', 'um', 'shared'))]
+    require(available, 'Installed Windows SDK unavailable')
+    include = max(available, key=lambda p: tuple(map(int, p.name.split('.'))))
+    cl = vc/'bin/Hostx64/x64/cl.exe'; require(cl.is_file(), 'Installed x64 MSVC unavailable')
+    exe = output/'probe.exe'
+    env = {'INCLUDE': ';'.join(map(str, [vc/'include', include/'ucrt', include/'um', include/'shared'])),
+           'LIB': ';'.join(map(str, [vc/'lib/x64', sdk/'Lib'/include.name/'ucrt/x64', sdk/'Lib'/include.name/'um/x64']))}
+    command = [str(cl), '/nologo', '/std:c++17', '/EHsc', '/W4', '/O2', '/MT', '/D_WIN32_WINNT=0x0A00',
+               str(HERE/'probe.cpp'), '/Fe:'+str(exe), '/Fo:'+str(output/'probe.obj'),
+               '/link', 'kernel32.lib', 'dxguid.lib', 'powrprof.lib', 'psapi.lib']
+    proof = {'cl_path': str(cl), 'cl_sha256': sha(cl), 'msvc_tools_version': version,
+             'sdk_version': include.name, 'probe_source_sha256': sha(HERE/'probe.cpp'), 'command': command}
+    save(output/'public/build-inputs.json', proof)
+    result = children.run(command, timeout=120, cwd=output, additions=env, check=False)
+    require(len(result.stdout)+len(result.stderr) <= 1024*1024, 'Build log bound exceeded')
+    (output/'public/build.log').write_bytes(result.stdout+result.stderr)
+    require(result.returncode == 0, 'Installed MSVC build failed')
+    return exe, dict(proof, probe_sha256=sha(exe))
+
+
+def validate_trial(raw, binary, compiler):
+    require(len(raw) <= 1024*1024, 'Probe log bound exceeded')
+    rows = [decode(line) for line in raw.splitlines()]
+    require(len(rows) <= 64 and all(isinstance(r, dict) for r in rows), 'Probe JSON layout differs')
+    config = [r for r in rows if r.get('event') == 'compiler_configuration']
+    phases = [r for r in rows if r.get('event') == 'phase_end']
+    results = [r for r in rows if r.get('event') == 'binary_result']
+    require(len(config) == len(phases) == len(results) == 1, 'Missing/extra compiler phase')
+    c = config[0];p = phases[0]
+    require(Path(c.get('module', '')).resolve() == Path(compiler).resolve()
+            and type(c.get('flags1_pinned_angle_default')) is int and type(c.get('flags2')) is int
+            and c.get('flags1_pinned_angle_default') == 49152 and c.get('flags2') == 0
+            and c.get('entry') == 'main' and c.get('target') == 'ps_5_0'
+            and c.get('loop_flatten_macro') == '1' and c.get('template_bytes') == 205071,
+            'Actual compiler path/flags/input identity differs')
+    require(p.get('phase') == 'D3DCompile' and type(p.get('hresult')) is int and p.get('hresult') == 0, 'Compiler API failed')
+    for key in ('wall_seconds', 'own_user_seconds', 'own_kernel_seconds'):
+        require(type(p.get(key)) in (int, float) and math.isfinite(p[key]) and p[key] >= 0, 'API clock invalid')
+    require(results[0].get('actual_retained_dxbc_byte_equal') is True
+            and results[0].get('bytes') == len(binary) == 589072 and digest(binary) == PIXEL_SHA,
+            'Actual compiled DXBC differs from retained hosted K')
+    return {'api': p, 'configuration': c, 'pixel_sha256': digest(binary), 'byte_identity': True}
+
+
+def compile_trials(children, exe, public, compiler, executable_sha, deadline, results):
+    for index in range(2):
+        require((deadline-dt.datetime.now(dt.timezone.utc)).total_seconds() >= (2-index)*180+60,
+                'Both literal180s children plus retention do not fit')
+        require(sha(exe) == executable_sha and sha(HERE/'probe.cpp') == PROBE_SHA
+                and sha(public/'input.hlsl') == HLSL_SHA and sha(public/'expected.dxbc') == PIXEL_SHA,
+                'Frozen calibration input drift')
+        binary = public/f'compiled-{index+1}.dxbc';log = public/f'compile-{index+1}.jsonl'
+        children.run([str(exe), 'compile', str(public/'input.hlsl'), str(public/'expected.dxbc'),
+                      str(binary), compiler], timeout=180, output=log)
+        results.append(validate_trial(log.read_bytes(), binary.read_bytes(), compiler))
+
+
+def execute(output, deadline):
+    require(sys.platform == 'win32' and os.environ.get('GITHUB_ACTIONS') == 'true', 'Hosted Windows execution required')
+    require(re.fullmatch(r'[1-9][0-9]*', os.environ.get('GITHUB_RUN_ID', '')), 'Actual run identity missing')
+    output = output.absolute();temporary = Path(os.environ['RUNNER_TEMP']).resolve()
+    require(output.resolve() == output and output.is_relative_to(temporary) and output != temporary
+            and not output.exists() and not output.is_relative_to(REPO), 'Output must be new and owned RUNNER_TEMP data')
+    require(deadline.tzinfo is not None and 540 <= (deadline-dt.datetime.now(dt.timezone.utc)).total_seconds() <= 1200,
+            'Full two-child ceilings plus retention do not fit')
+    output.mkdir(parents=True);public = output/'public';public.mkdir();children = Children(output)
+    report = {'schema': 'cybersand.hosted-fxc-calibration.v1', 'status': 'failed', 'trials': [], 'errors': [],
+              'source_commit': SOURCE, 'source_tree': TREE, 'run_id': os.environ['GITHUB_RUN_ID'],
+              'application_admission_credit': False, 'whole_Main_causation_proven': False,
+              'loaded_Godot_compiler_proven': False, 'ordinary_program_identity_proven': False,
+              'owner_platform_comparison_matched': False, 'disposition': 'Experimental / Draft / HOLD'}
+    try:
+        report['apparatus_commit'] = os.environ.get('GITHUB_SHA')
+        report['helper_sha256_before'] = sha(Path(__file__))
+        require(re.fullmatch('[0-9a-f]{40}', report['apparatus_commit'] or ''), 'Actual apparatus SHA missing')
+        require(sha(HERE/'probe.cpp') == PROBE_SHA, 'Reviewed compile-only probe drift')
+        api = output/'artifact-api.json';archive = output/'original-artifact.zip'
+        endpoint = 'repos/techrote/cybersand/actions/artifacts/'+str(ARTIFACT)
+        for suffix, path in (('', api), ('/zip', archive)):
+            children.run(['gh', 'api', endpoint+suffix, '--allow-escape-sequences'], timeout=120, auth=True, output=path)
+        require(api.stat().st_size <= 65536, 'API JSON bound exceeded')
+        hlsl, pixel, report['input'] = authenticate(decode(api.read_bytes()), archive.read_bytes())
+        report['input']['api_raw_sha256'] = sha(api)
+        shutil.copyfile(api, public/'artifact-api.json')
+        (public/'input.hlsl').write_bytes(hlsl);(public/'expected.dxbc').write_bytes(pixel)
+        shutil.copyfile(HERE/'probe.cpp', public/'probe.cpp')
+        report['compiler_before'] = compiler_metadata()
+        exe, report['build'] = build_probe(children, output)
+        compile_trials(children, exe, public, report['compiler_before']['path'],
+                       report['build']['probe_sha256'], deadline, report['trials'])
+        report['compiler_after'] = compiler_metadata()
+        require(report['compiler_before'] == report['compiler_after'], 'System compiler changed')
+        require(sha(HERE/'probe.cpp') == PROBE_SHA, 'Harness source changed')
+        report['helper_sha256_after'] = sha(Path(__file__))
+        require(report['helper_sha256_after'] == report['helper_sha256_before'], 'Helper source changed')
+        report['status'] = 'passed'
+    except Exception as error:
+        report['errors'].append(type(error).__name__+': '+str(error))
+    finally:
+        report['children'] = children.rows
+        save(public/'result.json', report)
+        members = {p.name: {'bytes': p.stat().st_size, 'sha256': sha(p)} for p in public.iterdir() if p.is_file()}
+        require(sum(v['bytes'] for v in members.values()) <= 16*1024*1024, 'Public evidence bound exceeded')
+        save(public/'manifest.json', members)
+    return 0 if report['status'] == 'passed' else 1
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--execute', action='store_true');parser.add_argument('--output', type=Path);parser.add_argument('--deadline-utc')
+    args = parser.parse_args(argv)
+    if not args.execute:
+        print(json.dumps({'status': 'source-plan-only', 'compiler_calls': 0, 'engine_calls': 0, 'network_calls': 0}));return 0
+    require(args.output and args.deadline_utc, 'Explicit new output and deadline required')
+    return execute(args.output, dt.datetime.fromisoformat(args.deadline_utc.replace('Z', '+00:00')))
+
+
+if __name__ == '__main__': raise SystemExit(main())
