@@ -39,18 +39,15 @@ jobs:
             New-Item -ItemType Directory -Path $cadenceProfile | Out-Null
             ($cadenceKey + '=' + $cadenceProfile) | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
           }
-      - name: Check out committed diagnostic apparatus only
-        timeout-minutes: 5
+      - name: Check out complete committed inputs for the shared measured clone
+        timeout-minutes: 10
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: ${{ github.sha }}
           path: apparatus
           fetch-depth: 0
           lfs: false
-          sparse-checkout: |
-            .github/workflows
-            tools/admission_003/mature_cadence
-            tools/ci
+          # Sparse checkout implicitly fetches blob:none; the shared K clone needs complete blobs.
       - name: Select original Python line
         timeout-minutes: 5
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
