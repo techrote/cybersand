@@ -10,8 +10,8 @@ mission grants no execution PASS and requires a fresh application/provenance
 frontier after the registration changes land.
 
 Frozen P5: `8a1c235842dc52fdd2929f631d81820d4d37348d`.
-PR #966 is stacked on #958, #932 and #930; final admission must reach main
-with reviewed history preserved.
+PR #966 originally stacked on #958, #932 and #930 and now targets main.
+Reviewed ancestry is preserved; no mainline admission has occurred.
 
 The runtime-delivery workflow adds explicit manual `use_committed_selection`,
 false by default. Ordinary requests retain same-run builds. Manual mode uses
@@ -37,3 +37,7 @@ The [7 December exact palette-noise correction](2026-12-07-palette-exact-noise.m
 restores original fBm and swirl callsites after preserving the failed partial
 controls. Its unchanged original four-row/24-row proof is separate from startup,
 full-history numerical, Main, portable and final-source qualification.
+
+The [connected source registration](palette-exact-noise-source-admission.md)
+authenticates those exact retained bytes within the palette-only mission.
+It grants no execution or admission result.
