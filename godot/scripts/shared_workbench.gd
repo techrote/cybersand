@@ -1937,6 +1937,11 @@ func step_once() -> bool:
 	_capture_native_step_admission()
 	step_requested = true
 	step_pending = true
+	if host.has_method("try_enqueue_paused_workbench_step"):
+		var admission: Dictionary = host.try_enqueue_paused_workbench_step(self,_native_step_admission)
+		if admission.get("accepted",false):
+			_native_step_admission["token"] = int(admission.token)
+			step_requested = false
 	return true
 
 func _capture_native_step_admission() -> void:
@@ -1955,6 +1960,8 @@ func _capture_native_step_admission() -> void:
 		or host.latest_snapshot.physics_world_generation != generation \
 		or host.latest_snapshot.tick_index != tick: return
 	_native_step_admission = {"generation":generation,"tick":tick,"serial":step_serial}
+	if host.latest_snapshot.lab_context.get("workbench_pause_ack_serial") is int:
+		_native_step_admission["pause_ack"] = int(host.latest_snapshot.lab_context.workbench_pause_ack_serial)
 
 func early_native_step_pending() -> bool:
 	return step_pending and not step_requested and not _native_step_admission.is_empty() \
@@ -1986,9 +1993,25 @@ func reconcile_step_completion() -> void:
 		step_pending = false
 		_native_step_admission.clear()
 		refuse(host._workbench_frame_error if not host._workbench_frame_error.is_empty() else str(host.tower_context.get("workbench_refusal","World failed")))
-	elif int(host.tower_context.get("workbench_step_serial",-1)) == step_serial:
+		return
+	var state: Dictionary = host.simulation_worker.paint_state()
+	var disposition: Variant = state.get("paused_step_disposition",{})
+	if _native_step_admission.has("token") and disposition is Dictionary:
+		var matches := true
+		for key: String in ["token","generation","tick","serial"]:
+			if not disposition.get(key) is int or int(disposition.get(key,-1))!=int(_native_step_admission.get(key,-2)):
+				matches = false
+		if matches and (str(disposition.get("state",""))=="cancelled" \
+			or (str(disposition.get("state",""))=="completed" and state.get("generation") is int \
+				and int(state.generation)!=int(_native_step_admission.generation))):
+			step_requested = false
+			step_pending = false
+			_native_step_admission.clear()
+			refuse("Native Step retired ("+str(disposition.get("reason","owner changed"))+").")
+			return
+	if int(host.tower_context.get("workbench_step_serial",-1)) == step_serial:
 		if not _native_step_admission.is_empty() and not native_step_completion_matches(
-			host.latest_snapshot,host.simulation_worker.paint_state()): return
+			host.latest_snapshot,state): return
 		step_pending = false
 		_native_step_admission.clear()
 

@@ -2898,6 +2898,24 @@ func _physics_process(_delta: float) -> void:
 	_complete_physics_callback(_delta, single_step, physics_snapshot)
 
 
+func try_enqueue_paused_workbench_step(panel: Control, fence: Dictionary) -> Dictionary:
+	# Submission only. The exclusive worker performs every native operation;
+	# failure/uncertainty leaves the original physics-dispatch route intact.
+	if OS.get_thread_caller_id()!=OS.get_main_thread_id() or not is_instance_valid(panel) or panel!=shared_workbench \
+		or not panel.step_pending or not panel.step_requested or not fence.get("serial") is int \
+		or int(fence.serial)!=panel.step_serial or not paused \
+		or physical_actor_session!=null or _consuming_worker_snapshot or _adopting_paused_workbench_step \
+		or workbench_mechanical_active() or workbench_mechanical_replacement_required() \
+		or not pending_microscenario_apply.is_empty() or not pending_water_apply.is_empty() \
+		or not pending_water_exit.is_empty() or _pending_physical_candidate!=null \
+		or _actor_reset_receipt!=0 or _playable_recovery_queued or _playable_recovery_cancelled \
+		or worker_start_error!=OK or not _workbench_frame_error.is_empty(): return {"accepted":false}
+	var actors: Variant = panel.applied.get("actors")
+	if not actors is Array or not actors.is_empty(): return {"accepted":false}
+	return simulation_worker.try_queue_paused_step({"step":true,"workbench_step_serial":panel.step_serial,
+		"scenario_mode":microscenario_mode},fence)
+
+
 func _adopt_completed_paused_workbench_step() -> bool:
 	# Adopt an already completed native turn before SceneTree.process_frame
 	# polls it. This grants no native/Rapier execution or rendered-frame credit.
@@ -2912,6 +2930,10 @@ func _adopt_completed_paused_workbench_step() -> bool:
 	if simulation_worker.has_failed():
 		shared_workbench.reconcile_step_completion()
 		return false
+	# A copied cancellation is refusal only. It never acknowledges execution or
+	# bypasses the full immutable publication consumer on a successful Step.
+	shared_workbench.reconcile_step_completion()
+	if not shared_workbench.step_pending: return false
 	var state: Dictionary = simulation_worker.paint_state()
 	var snapshot: CyberSimulationSnapshot = simulation_worker.take_latest_snapshot(consumed_snapshot_serial)
 	if not shared_workbench.native_step_completion_matches(snapshot,state): return false
