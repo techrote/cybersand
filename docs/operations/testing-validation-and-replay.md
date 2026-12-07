@@ -97,6 +97,17 @@ source identities, failures and actual validation separately.
 
 ## Which tests should a simulation change run?
 
+`test_workbench_paused_step_intent.gd` exercises immediate copied submission,
+deferred no-mutation fallback, pause/serial/generation fences, conflicting edits,
+control/reset/stop ordering, failed publication and one-time immutable consumer
+completion. Its packets and tick changes are controlled values; it starts no
+native worker or Rapier step and supplies no throughput or rendered-frame proof.
+The [intent admission audit](../audits/2026-12-07-paused-native-step-intent-admission.md)
+records a separate actual-native three-Step witness, unchanged short cases and
+the unsuccessful external late-getter injection. The latter receives no combined
+fault-interleaving credit. Original long Mature, graphical and portable gates
+remain independent and must run at the eventual joined source.
+
 `test_workbench_paused_step_adoption.gd` checks controlled native Step completion
 before process-frame waiters, exact serial/generation/tick fences, stale/failure
 rejection, reentrancy and immutable payload lifetime. Its overridden material

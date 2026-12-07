@@ -625,6 +625,21 @@ owns modes and limits. Body messages and saves retain their existing schemas.
 
 `CyberSimulationWorker.queue_lab(Dictionary)` is a developer-lab command boundary: reset/floor, single-step, release and a two-release schedule. `CyberSimulationSnapshot.lab_context` publishes copied status/input metadata. [Tower controls](../operations/experiment-tower.md) own semantics; this is separate from CYSD1 and the C ABI.
 
+The private desktop `try_queue_paused_step(command, fence)` fast path adds a
+non-overwriting accepted/deferred result for an already admitted cell-only
+Workbench Step. The fence contains copied `generation`, starting `tick`, request
+`serial` and `pause_ack`; accepted submission returns its token and consumes only
+the later dispatch flag. Deferral mutates neither the existing lab slot nor its
+revisions. The exclusive worker validates and claims the exact token before its
+ordinary native tick. A single copied `paused_step_disposition` identifies that
+token/generation/start tick/serial as completed or cancelled. Completion still
+requires healthy publication and the full ordinary Main snapshot consumer;
+cancellation never supplies success or automatic retry. Published cell-only and
+pause-ACK proof contains values, not live controller/World references. These are
+private desktop metadata, not a new C ABI, replay format, general queue or
+target-tick protocol. See the [thread/claim contract](../architecture/simulation-tick-and-threading.md)
+and [dated validation boundary](../audits/2026-12-07-paused-native-step-intent-admission.md).
+
 ### Desktop Water exit receipts
 
 **Current:** [main.gd](../../godot/scripts/main.gd) records a fresh positive

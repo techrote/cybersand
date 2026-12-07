@@ -126,6 +126,20 @@ change. The [bounded implementation record](../audits/2026-12-07-paused-native-s
 separates component proof from the still-required original Mature and graphical
 admission populations.
 
+The bounded paused native Step path may also submit copied intent immediately
+from the existing Workbench action. It uses the same single lab slot and requires
+a published pause acknowledgement, exact generation/tick/new request serial,
+cell-only owner proof and idle edit/control/lease fences. A deferred attempt
+changes no slot or revision and retains ordinary physics dispatch. The exclusive
+worker validates before controls and claims again before its existing native
+tick; no mutex is held across native execution. Before-claim supersession cancels
+that intent, while later controls remain next-turn work. The reservation survives
+execution until healthy immutable publication; cancellation grants no completion
+and never retries automatically. Stop retires any residual reservation after
+join. The [intent admission record](../audits/2026-12-07-paused-native-step-intent-admission.md)
+separates controlled and actual-native component checks from still-required
+joined-source Mature, graphical, portable and hosted qualification.
+
 **Opt-in prototype, default off (2026-11-06):** with `set_lockstep_coupling(true)` the
 ordinary coupling path ticks only after a body publication newer than its
 previous tick's. It does not wait on the wall-clock deadline. Holds poll every
