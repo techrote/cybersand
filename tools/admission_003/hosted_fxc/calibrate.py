@@ -37,9 +37,9 @@ EXPANDED_SHA = 'ac8c9ca1f257c0525871c8eaf9f1cdc8ff89afbfee8fb6efadf5f221abf811b2
 HLSL_SHA = '6d88b1d8b049d3f336435e68dead2edccfc5d61e85899cbf2b8387f824c51fbf'
 PIXEL_SHA = 'ba5fc1af77b824e9e5273132f38803121a87402679e36c356fc584dd84ebac38'
 PROBE_SHA = 'd785b7b6a9d271dfa7956517ec18cff11804c244052e377e24d529a37fcdea23'
-SDK_SHA = 'a05f99734f7c4822fefc12b367af21fd0976ed6608752fb1e1e80b6ece7ecbbb'
-SDK_BYTES = 4741488
-SDK_VERSION = '10.0.26100.7705'
+SDK_SHA = '1da540a0ddbc54de4142570c8ec4a4566ef610fce72c181efb55a9332c480790'
+SDK_BYTES = 4741544
+SDK_VERSION = '10.0.26100.9457'
 COMPARISON_ORDER = ('system', 'sdk', 'sdk', 'system')
 PREFIX = 'review/execution/cumulative-workbench-user/Roaming/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/'
 PROFILE_KEYS = ('APPDATA', 'LOCALAPPDATA', 'TEMP', 'TMP', 'XDG_DATA_HOME', 'XDG_CONFIG_HOME', 'XDG_CACHE_HOME')
@@ -240,6 +240,46 @@ def validate_sdk_compiler(info):
     require(Path(info['path']).resolve()==sdk_compiler_path().resolve(), 'SDK Redist path differs')
 
 
+SDK_SIGNATURE_COMMAND = r"""$ErrorActionPreference = 'Stop'
+$s = Microsoft.PowerShell.Security\Get-AuthenticodeSignature -LiteralPath $env:ADMISSION003_SDK_COMPILER_PATH
+$subject = $null; $thumbprint = $null
+if ($null -ne $s.SignerCertificate) {
+    $subject = [string]$s.SignerCertificate.Subject
+    $thumbprint = [string]$s.SignerCertificate.Thumbprint
+}
+[pscustomobject]@{status=[string]$s.Status;subject=$subject;thumbprint=$thumbprint;signature_type=[string]$s.SignatureType} | Microsoft.PowerShell.Utility\ConvertTo-Json -Compress
+"""
+
+
+def observe_sdk_signature(children, path):
+    # Standard file trust metadata only. PKI/revocation/cache activity is possible;
+    # this is not a claim of network-free execution or production licensing.
+    path = Path(path)
+    require(path.resolve()==sdk_compiler_path().resolve() and sha(path)==SDK_SHA,
+            'SDK bytes/path changed before signature query')
+    powershell = system_directory()/'WindowsPowerShell/v1.0/powershell.exe'
+    reply = children.run([str(powershell), '-NoLogo', '-NoProfile', '-NonInteractive',
+                          '-Command', SDK_SIGNATURE_COMMAND], timeout=30,
+                         additions={'ADMISSION003_SDK_COMPILER_PATH': str(path)})
+    require(len(reply.stdout)<=16384, 'Signature metadata bound exceeded')
+    info = decode(reply.stdout)
+    require(type(info) is dict and set(info)=={'status','subject','thumbprint','signature_type'}
+            and all(value is None or (type(value) is str and len(value)<=1024) for value in info.values()),
+            'Signature metadata layout differs')
+    return info
+
+
+def validate_sdk_signature(info):
+    attributes = {part.strip() for part in (info.get('subject') or '').split(',')}
+    organizations = {part for part in attributes if part.startswith('O=')}
+    common_names = {part for part in attributes if part.startswith('CN=')}
+    require(info.get('status')=='Valid' and organizations=={'O=Microsoft Corporation'}
+            and len(common_names)==1 and common_names <= {'CN=Microsoft Windows','CN=Microsoft Corporation'}
+            and type(info.get('thumbprint')) is str and re.fullmatch('[0-9A-Fa-f]{40}',info['thumbprint'])
+            and info.get('signature_type') in ('Authenticode','Catalog'),
+            'SDK signature is not a valid Microsoft signature')
+
+
 def build_probe(children, output):
     """Use installed MSVC/SDK only; no environment helper or installer."""
     vswhere = Path(os.environ['ProgramFiles(x86)'])/'Microsoft Visual Studio/Installer/vswhere.exe'
@@ -377,6 +417,9 @@ def execute(output, deadline, compare_sdk=False):
             report['sdk_compiler_before'] = compiler_metadata(sdk_compiler_path())
             validate_sdk_compiler(report['sdk_compiler_before'])
             expected['sdk_compiler'] = (Path(report['sdk_compiler_before']['path']), SDK_SHA)
+            report['sdk_signature'] = observe_sdk_signature(children, report['sdk_compiler_before']['path'])
+            save(public/'sdk-signature.json', report['sdk_signature'])
+            validate_sdk_signature(report['sdk_signature'])
             report['compiler_before'] = compiler_metadata()
             report['sdk_preflight_authenticated'] = True
             save(public/'preflight.json', report)  # Failed by default, before network/build/API calls.

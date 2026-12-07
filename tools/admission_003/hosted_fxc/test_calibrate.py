@@ -43,6 +43,11 @@ def trial(compiler, pixel):
     return rows
 
 
+def valid_signature():
+    return {'status':'Valid','subject':'CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, C=US',
+            'thumbprint':'A'*40,'signature_type':'Authenticode'}
+
+
 class Tests(unittest.TestCase):
     def test_inert_default_and_missing_execution_parameters(self):
         with patch.object(c, 'execute', side_effect=AssertionError('No execution')), contextlib.redirect_stdout(io.StringIO()):
@@ -339,6 +344,7 @@ class SdkComparisonTests(unittest.TestCase):
                     'GITHUB_ACTIONS':'true','GITHUB_RUN_ID':'123','GITHUB_SHA':'f'*40}), \
                     patch.object(c.sys,'platform','win32'),patch.object(c,'Children',return_value=fake), \
                     patch.object(c,'compiler_metadata',side_effect=metadata),patch.object(c,'build_probe') as build, \
+                    patch.object(c,'observe_sdk_signature',return_value=valid_signature()), \
                     patch.object(c,'save',side_effect=save),patch.multiple(c,SDK_SHA=c.sha(sdk),SDK_BYTES=sdk.stat().st_size):
                 code=c.execute(output,dt.datetime.now(dt.timezone.utc)+dt.timedelta(minutes=17),compare_sdk=True)
             report=json.loads((output/'public/result.json').read_text())
@@ -378,6 +384,7 @@ class SdkComparisonTests(unittest.TestCase):
             with patch.dict(os.environ,{'RUNNER_TEMP':str(root),'ProgramFiles(x86)':str(root),'GITHUB_ACTIONS':'true',
                     'GITHUB_RUN_ID':'123','GITHUB_SHA':'f'*40}),patch.object(c.sys,'platform','win32'), \
                     patch.object(c,'Children',FakeChildren),patch.object(c,'compiler_metadata',side_effect=metadata), \
+                    patch.object(c,'observe_sdk_signature',return_value=valid_signature()), \
                     patch.object(c,'authenticate',return_value=(hlsl,pixel,{})),patch.object(c,'build_probe',side_effect=build), \
                     patch.multiple(c,HLSL_SHA=pins['HLSL_SHA'],PIXEL_SHA=pins['PIXEL_SHA'],SDK_SHA=c.sha(sdk),SDK_BYTES=sdk.stat().st_size):
                 code=c.execute(output,dt.datetime.now(dt.timezone.utc)+dt.timedelta(minutes=17),compare_sdk=True)
@@ -390,6 +397,57 @@ class SdkComparisonTests(unittest.TestCase):
             self.assertEqual(report['sdk_compiler_before'],report['sdk_compiler_after'])
             self.assertEqual(set(report['provenance_after']),{'helper','probe','hlsl','pixel','executable','sdk_compiler'})
             self.assertTrue(all(x['matched'] for x in report['provenance_after'].values()))
+
+    def test_signature_query_is_literal_scoped_bounded_and_fails_before_unpinned_child(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);sdk=root/"SDK's [x]"/'compiler.dll';sdk.parent.mkdir();sdk.write_bytes(b'not executable fixture')
+            calls=[]
+            def fake(command,**kwargs):
+                calls.append((command,kwargs));return SimpleNamespace(stdout=json.dumps(valid_signature()).encode())
+            with patch.object(c,'sdk_compiler_path',return_value=sdk),patch.object(c,'system_directory',return_value=root/'System32'), \
+                    patch.object(c,'SDK_SHA',c.sha(sdk)):
+                info=c.observe_sdk_signature(SimpleNamespace(run=fake),sdk);c.validate_sdk_signature(info)
+                command,kwargs=calls[0]
+                self.assertEqual(command[0],str(root/'System32/WindowsPowerShell/v1.0/powershell.exe'))
+                self.assertEqual(command[1:5],['-NoLogo','-NoProfile','-NonInteractive','-Command'])
+                self.assertIn('Microsoft.PowerShell.Security\\Get-AuthenticodeSignature -LiteralPath',command[5])
+                self.assertNotIn(str(sdk),command[5]);self.assertEqual(kwargs['timeout'],30)
+                self.assertEqual(kwargs['additions'],{'ADMISSION003_SDK_COMPILER_PATH':str(sdk)})
+                self.assertFalse(kwargs.get('auth',False))
+                with patch.object(c,'SDK_SHA','0'*64):
+                    with self.assertRaises(ValueError):c.observe_sdk_signature(SimpleNamespace(run=fake),sdk)
+                self.assertEqual(len(calls),1)
+                with self.assertRaises(ValueError):c.observe_sdk_signature(SimpleNamespace(run=fake),root/'other.dll')
+                self.assertEqual(len(calls),1)
+
+    def test_signature_requires_valid_actual_microsoft_identity_and_records_catalog_type(self):
+        c.validate_sdk_signature(valid_signature())
+        c.validate_sdk_signature({**valid_signature(),'signature_type':'Catalog'})
+        for change in [{'status':'NotSigned'},{'subject':'CN=Evil, O=Microsoft Corporation'},
+                       {'subject':'CN=Microsoft Windows, O=Microsoft Corporation Evil'},
+                       {'subject':'CN=Microsoft Windows, O=Microsoft Corporation, O=Evil'},
+                       {'thumbprint':''},{'thumbprint':'not-hex'},{'signature_type':'Unknown'}]:
+            with self.assertRaises(ValueError):c.validate_sdk_signature({**valid_signature(),**change})
+
+    def test_untrusted_signature_is_retained_and_stops_before_service_build_or_compile(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder).resolve();output=root/'output'
+            sdk=root/'Windows Kits/10/Redist/D3D/x64/d3dcompiler_47.dll';sdk.parent.mkdir(parents=True)
+            sdk.write_bytes(b'not executable SDK fixture')
+            sdk_info={'path':str(sdk),'sha256':c.sha(sdk),'bytes':sdk.stat().st_size,'file_version':c.SDK_VERSION}
+            refused={**valid_signature(),'status':'NotTrusted'};fake=SimpleNamespace(rows=[],run=Mock())
+            with patch.dict(os.environ,{'RUNNER_TEMP':str(root),'ProgramFiles(x86)':str(root),
+                    'GITHUB_ACTIONS':'true','GITHUB_RUN_ID':'123','GITHUB_SHA':'f'*40}), \
+                    patch.object(c.sys,'platform','win32'),patch.object(c,'Children',return_value=fake), \
+                    patch.object(c,'compiler_metadata',return_value=sdk_info),patch.object(c,'build_probe') as build, \
+                    patch.object(c,'observe_sdk_signature',return_value=refused), \
+                    patch.multiple(c,SDK_SHA=c.sha(sdk),SDK_BYTES=sdk.stat().st_size):
+                code=c.execute(output,dt.datetime.now(dt.timezone.utc)+dt.timedelta(minutes=17),compare_sdk=True)
+            report=json.loads((output/'public/result.json').read_text())
+            self.assertEqual(code,1);fake.run.assert_not_called();build.assert_not_called()
+            self.assertEqual(report['trials'],[]);self.assertEqual(report['sdk_signature'],refused)
+            self.assertEqual(json.loads((output/'public/sdk-signature.json').read_text()),refused)
+            self.assertIn('valid Microsoft',report['errors'][0]);self.assertFalse((output/'public/preflight.json').exists())
 
 
 if __name__=='__main__':unittest.main()
