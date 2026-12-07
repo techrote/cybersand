@@ -1,14 +1,14 @@
 ---
-title: Paused Step completion readiness proposal
-status: Planned
+title: Paused Step completion readiness component
+status: Current
 document-kind: audit
-scope: Isolated H-based source proposal; no engine execution, throughput or admission claim
+scope: Isolated H-based component validation; no ordinary throughput, Mature or admission claim
 canonical-for: []
 last-reviewed: 2026-12-07
 related-documents: [2026-12-07-paused-native-step-intent-admission.md, ../architecture/simulation-tick-and-threading.md, ../architecture/data-ownership-and-lifetimes.md, ../reference/interfaces-and-message-contracts.md]
 ---
 
-# Paused Step completion readiness — source proposal
+# Paused Step completion readiness — component checkpoint
 
 This isolated proposal is based on H
 `3e2bb44d1126416c924052986275f8d754dd8c3d`, tree
@@ -16,7 +16,9 @@ This isolated proposal is based on H
 `codex/admission-003-step-completion-admission-proposal` at
 `C:/cybersand-admission-003/step-completion-admission-proposal`.
 The integration branch, runtime selection and original fixtures remain untouched.
-The local Git checkpoint records an unexecuted proposal, not qualification.
+The source proposal is recoverable at `95d934f2840a7d3e3263f7acedc5665e475072c8`.
+The external validation receipt identifies the subsequent fixture/audit checkpoint.
+Short component qualification remains distinct from joined application acceptance.
 
 ## Retained observations and the precise boundary
 
@@ -82,7 +84,7 @@ There is no new native work, tick credit, queue, clock/backlog change, capacity,
 law, effect, renderer, original fixture, tolerance or watchdog change. Main's
 complete immutable consumer and its reentrancy/duplicate guards are unchanged.
 
-## Unexecuted regression and execution boundary
+## Component checks and remaining execution boundary
 
 `test_workbench_step_completion_admission.gd` reuses the existing controlled
 ClockWorld/Host fixture. Its candidate chain consumes completed ticking packets
@@ -98,20 +100,63 @@ paint/authoring/settings/World revisions, stopped owner, physical/lease/edit
 fences and late owner changes after admission. These are controlled source
 fixtures; ClockWorld values are not native execution or performance evidence.
 
-Only source review and `git diff --check` have been performed at this proposal
-checkpoint. No Godot parser, engine, native case, Mature, graphical or compiler
-process has run. Adversarial regression execution and independent frozen-code
-review are required before integration or engine qualification. Canonical
-docs/M11/repository/retrieval checks remain joined-checkpoint work after approval.
+Root and the independent source reviewer cleared the frozen production delta.
+The independent receipt is
+`evidence/step-completion-independent-review/review.json`, SHA-256
+`3665c6a19577b188fcec52ad8f55fb19aadb3443a122b7f8c16aaefb6f9bbd83`.
+The production hashes remain Workbench
+`1f28dda04fc3fd331a6cf1020049fcc331ba509b220df6243ff329ccdf9d3ae3`
+and worker
+`36e0b453e03150646e6a7fa3f5f59ec7743d2295c423054a4e00e555e4cb91e9`.
+The first controlled H trial caught a fixture-shape error: the inherited packet
+helper retained `paused_step_cell_only` on its synthetic unpaused completion.
+Only the new fixture now erases that field, matching production. The failed
+trial and source are retained. The reviewer separately cleared that one-line
+correction at test SHA-256
+`0f2fbce31b91d1c498dd652c8b1840903fcad4099f7b17076ab5b65a37649035`.
 
-The eventual actual-native witness must wait for initial eligibility once,
-then directly observe each completed ticking publication and assert that the
-next accepted request captured its `completion_publication`. It must record
-snapshot/worker publication serials and reject idle-path substitution, rather
-than wait for `ready()` between requests. It may not clear copied input fences,
-issue new pause requests, stop/restart the owner or retry a refused request to
-manufacture the result. Original native/lifetime and long Mature gates remain
-separate and retain their exact workloads and bounds.
+Under root-coordinated execution, both headless editor imports finish naturally
+within 120 seconds. The corrected same-script H control passes 7 checks in
+4.453 seconds; the candidate passes 268 in 6.402 seconds, each under a 60-second
+component bound. All six original headless cases also pass through the unchanged
+case discovery, command/context/error policy and original budgets:
+
+| Original case | Actual result | Natural seconds | Original bound seconds |
+|---|---|---:|---:|
+| Paused Step intent | 302 checks, zero failures | 5.464 | 1200 |
+| Paused Step adoption | 157 checks, zero failures | 5.658 | 1200 |
+| Native failure containment | 79 checks, zero failures | 6.302 | 3940 |
+| Live liquid edit | Zero failures | 6.591 | 3940 |
+| Desktop default liquid | 86 assertions, zero failures | 10.106 | 3940 |
+| Default resource lifetime | 11 assertions, zero failures | 1.676 | 3940 |
+
+These are execution records, not performance claims. Every engine process uses fresh
+APPDATA, LOCALAPPDATA, TMP, TEMP and three XDG profile directories, isolated CWD,
+pinned Godot 4.7 console/GUI bytes and the source-bound native/Rapier libraries.
+Commands, budgets, hashes, logs and original trials are retained at
+`C:/cybersand-admission-003/evidence/step-completion-readiness-checks/`.
+
+The actual-native witness waits for initial eligibility **once**. An external
+diagnostic subclass then holds the worker immediately after a completed ticking
+publication, outside the mutex, under a separate 10-second diagnostic bound.
+This prevents an idle publication from substituting for the completion ticket.
+There is no production pacing hook, copied-fence clearing, fresh pause or retry.
+The unchanged H control passes 12 checks: one actual tick completes, but its
+successor remains on the original deferred route. The candidate passes 26 checks
+and completes actual native ticks 0→1→2→3. Completed publication serials are
+160/161/162; the next requests capture `completion_publication` 160/161 while the
+worker's latest serial remains exactly 160/161. All completed packets and paint
+contexts remain unpaused; pause request/ACK stay 1, and Rapier steps stay zero.
+The diagnostic barriers release naturally after 2.364/1.318/4.800 milliseconds;
+none reaches its bound. Whole processes finish naturally in 5.469/5.559 seconds
+under the same 180-second diagnostic supervisors.
+
+This is actual native protocol-origin evidence under an explicit external
+scheduling intervention. It is not ordinary scheduling, graphical, throughput,
+unintervened Mature or performance acceptance. No long Mature or shader/compiler
+experiment ran in this lane. Canonical docs/M11/repository/retrieval checks and
+all joined original gates remain parent-coordinated checkpoint work. The H
+deadline failure and earlier F/G history remain unchanged and unexplained.
 
 | Canonical home | Proposed integration mapping |
 |---|---|

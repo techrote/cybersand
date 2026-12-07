@@ -13,6 +13,7 @@ func complete_turn(w: Variant, command: Dictionary, serial: int, tick: int,
 	var p := packet(10+serial,tick,serial,{},false)
 	p.paused = false
 	p.lab_context.paused = false
+	p.lab_context.erase("paused_step_cell_only") # Ticking production publications omit it.
 	p.simulation_world_revision = 17
 	p.simulation_failed = kind=="failed"
 	if kind=="refused": p.lab_context.workbench_refusal = "controlled refusal"
