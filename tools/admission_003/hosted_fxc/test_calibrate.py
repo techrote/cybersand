@@ -9,7 +9,8 @@ from pathlib import Path
 import tempfile
 from types import SimpleNamespace
 import unittest
-from unittest.mock import patch
+from unittest.mock import patch, Mock
+import subprocess
 import zipfile
 import calibrate as c
 
@@ -130,6 +131,104 @@ class Tests(unittest.TestCase):
     def test_duplicate_and_nonfinite_json_are_refused(self):
         for raw in (b'{"a":1,"a":2}',b'{"a":NaN}'):
             with self.assertRaises(ValueError):c.decode(raw)
+
+    def test_build_binds_chosen_link_and_sdk_path_without_global_changes(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);vs=root/'VS';vc=vs/'VC/Tools/MSVC/14.1.2';vc_bin=vc/'bin/Hostx64/x64'
+            vc_bin.mkdir(parents=True)
+            for name in ('cl.exe','link.exe'):(vc_bin/name).write_bytes(b'not executable '+name.encode())
+            setting=vs/'VC/Auxiliary/Build/Microsoft.VCToolsVersion.default.txt';setting.parent.mkdir(parents=True);setting.write_text('14.1.2')
+            sdk=root/'Windows Kits/10';include=sdk/'Include/10.0.1.0';sdk_bin=sdk/'bin/10.0.1.0/x64'
+            for name in ('ucrt','um','shared'):(include/name).mkdir(parents=True)
+            sdk_bin.mkdir(parents=True);(sdk_bin/'mt.exe').write_bytes(b'not executable mt')
+            output=root/'output';(output/'public').mkdir(parents=True);calls=[]
+            def fake(command,**kwargs):
+                calls.append((command,kwargs))
+                if len(calls)==1:return SimpleNamespace(returncode=0,stdout=str(vs).encode(),stderr=b'')
+                (output/'probe.exe').write_bytes(b'not executable generated probe')
+                return SimpleNamespace(returncode=0,stdout=b'synthetic build',stderr=b'')
+            with patch.dict(os.environ,{'ProgramFiles(x86)':str(root),'PATH':'inherited-path'}):
+                _exe,proof=c.build_probe(SimpleNamespace(run=fake),output)
+                self.assertEqual(os.environ['PATH'],'inherited-path')
+            self.assertEqual(calls[1][1]['additions']['PATH'].split(';')[:2],[str(vc_bin),str(sdk_bin)])
+            self.assertEqual(proof['link_sha256'],c.sha(vc_bin/'link.exe'))
+            self.assertEqual(proof['mt_sha256'],c.sha(sdk_bin/'mt.exe'))
+
+    def test_timeout_stops_only_held_owned_tree_and_preserves_primary_timeout(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);timeout=subprocess.TimeoutExpired(['synthetic-cl'],180)
+            process=SimpleNamespace(pid=123,wait=Mock(side_effect=[timeout,0]),poll=Mock(return_value=None),kill=Mock())
+            killer=SimpleNamespace(wait=Mock(return_value=0),kill=Mock())
+            children=c.Children(root)
+            with patch.object(c,'system_directory',return_value=root/'System32'), \
+                    patch.object(c.subprocess,'Popen',side_effect=[process,killer]) as start:
+                with self.assertRaises(subprocess.TimeoutExpired) as caught:children.run(['synthetic-cl'],timeout=180)
+            self.assertIs(caught.exception,timeout)
+            command=start.call_args_list[1].args[0]
+            self.assertEqual(command,[str(root/'System32/taskkill.exe'),'/PID','123','/T','/F'])
+            self.assertEqual(start.call_count,2)  # Primary plus cleanup, no second trial.
+            a=start.call_args_list[0].kwargs['env'];b=start.call_args_list[1].kwargs['env']
+            self.assertFalse({a[k] for k in c.PROFILE_KEYS}&{b[k] for k in c.PROFILE_KEYS})
+            row=next(r for r in children.rows if r.get('timed_out'))
+            self.assertEqual(row['timeout_seconds'],180);self.assertTrue(row['cleanup']['root_joined'])
+
+    def test_failed_second_trial_keeps_first_and_final_provenance(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);expected={}
+            for name in ('helper','probe','hlsl','pixel','executable'):
+                path=root/name;path.write_bytes(name.encode());expected[name]=(path,c.sha(path))
+            original={'byte_identity':True,'pixel_sha256':'retained-first-trial'}
+            before={'path':'System32/d3dcompiler_47.dll','sha256':'before','file_version':'1.2.3.4'}
+            report={'status':'failed','errors':['TimeoutExpired: second child'],'trials':[dict(original)],'compiler_before':before}
+            with patch.object(c,'compiler_metadata',return_value=dict(before)):c.retain_afterchecks(report,expected)
+            self.assertEqual(report['status'],'failed');self.assertEqual(report['errors'][0],'TimeoutExpired: second child')
+            self.assertEqual(report['trials'],[original]);self.assertTrue(all(r['matched'] for r in report['provenance_after'].values()))
+            self.assertEqual(report['compiler_after'],before)
+            expected['executable'][0].write_bytes(b'changed executable')
+            with patch.object(c,'compiler_metadata',return_value={**before,'sha256':'changed'}):c.retain_afterchecks(report,expected)
+            self.assertFalse(report['provenance_after']['executable']['matched'])
+            self.assertEqual(report['errors'][0],'TimeoutExpired: second child');self.assertEqual(report['trials'],[original])
+
+    def test_missing_aftercheck_cannot_make_failed_run_green(self):
+        with tempfile.TemporaryDirectory() as d:
+            report={'status':'failed','errors':['retained original failure'],'trials':[]}
+            c.retain_afterchecks(report,{'hlsl':(Path(d)/'absent','0'*64)})
+            self.assertEqual(report['status'],'failed');self.assertIsNone(report['provenance_after']['hlsl']['after_sha256'])
+            self.assertEqual(report['errors'][0],'retained original failure')
+
+    def test_execute_second_timeout_retains_first_trial_and_all_afterchecks(self):
+        _metadata,_archive,hlsl,pixel,pins=inputs()
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d).resolve();output=root/'new-output';compiler=str(root/'System32/d3dcompiler_47.dll')
+            calls=[]
+            class FakeChildren:
+                rows=[]
+                def __init__(self,_root):self.compiles=0
+                def run(self,command,*,output=None,**kwargs):
+                    if command[0]=='gh':output.write_bytes(b'{}');return
+                    self.compiles+=1;calls.append(kwargs['timeout'])
+                    if self.compiles==2:
+                        output.write_bytes(b'{"event":"phase_start","phase":"D3DCompile"}\n')
+                        raise subprocess.TimeoutExpired(command,180)
+                    Path(command[4]).write_bytes(pixel)
+                    output.write_bytes(b'\n'.join(json.dumps(r).encode() for r in trial(compiler,pixel)))
+            def build(_children,folder):
+                exe=folder/'probe.exe';exe.write_bytes(b'not executable test fixture')
+                return exe,{'probe_sha256':c.sha(exe)}
+            compiler_info={'path':compiler,'sha256':'retained-system-compiler','file_version':'1.2.3.4'}
+            with patch.dict(os.environ,{'RUNNER_TEMP':str(root),'GITHUB_ACTIONS':'true','GITHUB_RUN_ID':'123','GITHUB_SHA':'f'*40}), \
+                    patch.object(c.sys,'platform','win32'),patch.object(c,'Children',FakeChildren), \
+                    patch.object(c,'authenticate',return_value=(hlsl,pixel,{})),patch.object(c,'build_probe',side_effect=build), \
+                    patch.object(c,'compiler_metadata',return_value=dict(compiler_info)), \
+                    patch.multiple(c,**{k:v for k,v in pins.items() if k in ('HLSL_SHA','PIXEL_SHA')}):
+                result=c.execute(output,dt.datetime.now(dt.timezone.utc)+dt.timedelta(minutes=15))
+            report=json.loads((output/'public/result.json').read_text())
+            self.assertEqual(result,1);self.assertEqual(calls,[180,180]);self.assertEqual(len(report['trials']),1)
+            self.assertTrue(report['trials'][0]['byte_identity']);self.assertIn('TimeoutExpired',report['errors'][0])
+            self.assertEqual(set(report['provenance_after']),{'helper','probe','hlsl','pixel','executable'})
+            self.assertTrue(all(v['matched'] for v in report['provenance_after'].values()))
+            self.assertEqual(report['compiler_after'],report['compiler_before'])
+            self.assertTrue((output/'public/compile-2.jsonl').exists())
 
 
 if __name__=='__main__':unittest.main()

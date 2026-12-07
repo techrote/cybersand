@@ -5,6 +5,7 @@ source-effect change, dependency installation or claim about ordinary startup.
 """
 from __future__ import annotations
 import argparse
+import contextlib
 import ctypes
 import datetime as dt
 import gzip
@@ -18,6 +19,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 import zipfile
 
@@ -118,34 +120,79 @@ def clean_environment(base, folder, *, auth=False):
 
 class Children:
     def __init__(self, root): self.root = root; self.count = 0; self.rows = []
+    def stop_owned_tree(self, process):
+        """Existing Windows taskkill /PID /T pattern; only our held Popen PID."""
+        self.count += 1
+        label = self.count
+        cleanup = {'child': label, 'program': 'taskkill.exe', 'root_pid': process.pid,
+                   'tree_requested': True, 'root_joined': False, 'errors': []}
+        env = clean_environment(os.environ, self.root/'profiles'/str(label))
+        try:
+            command = [str(system_directory()/'taskkill.exe'), '/PID', str(process.pid), '/T', '/F']
+            killer = subprocess.Popen(command, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            try: cleanup['tree_returncode'] = killer.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                killer.kill()
+                try: killer.wait(timeout=2)
+                except subprocess.TimeoutExpired: cleanup['errors'].append('taskkill did not join')
+        except Exception as error: cleanup['errors'].append(type(error).__name__)
+        try:
+            if process.poll() is None: process.kill()
+            process.wait(timeout=10)
+            cleanup['root_joined'] = True
+        except Exception as error: cleanup['errors'].append(type(error).__name__)
+        cleanup['tree_cleanup_confirmed'] = (cleanup.get('tree_returncode') == 0
+                                             and cleanup['root_joined'] and not cleanup['errors'])
+        self.rows.append(cleanup)
+        return cleanup
     def run(self, command, *, timeout, cwd=None, auth=False, output=None, additions=None, check=True):
         self.count += 1
-        env = clean_environment(os.environ, self.root/'profiles'/str(self.count), auth=auth)
+        label = self.count
+        env = clean_environment(os.environ, self.root/'profiles'/str(label), auth=auth)
         env.update(additions or {})
-        before = time.monotonic()
+        before = time.monotonic(); process = None; timed_out = False; cleanup = None
         try:
-            if output is None:
-                child = subprocess.run(command, cwd=cwd, env=env, capture_output=True, timeout=timeout)
-            else:
-                with Path(output).open('xb') as stream:
-                    child = subprocess.run(command, cwd=cwd, env=env, stdout=stream, stderr=subprocess.PIPE, timeout=timeout)
+            # File-backed streams cannot hang communicate() on inherited pipes.
+            with contextlib.ExitStack() as files:
+                stdout = files.enter_context(Path(output).open('xb') if output is not None
+                    else tempfile.TemporaryFile(dir=env['TEMP']))
+                stderr = files.enter_context(tempfile.TemporaryFile(dir=env['TEMP']))
+                process = subprocess.Popen(command, cwd=cwd, env=env, stdout=stdout, stderr=stderr,
+                    creationflags=subprocess.CREATE_NEW_PROCESS_GROUP if sys.platform=='win32' else 0)
+                try: code = process.wait(timeout=timeout)
+                except subprocess.TimeoutExpired:
+                    timed_out = True
+                    try: cleanup = self.stop_owned_tree(process)
+                    except Exception as error: cleanup = {'error_type': type(error).__name__}
+                    raise  # Never replace the primary timeout or start another trial.
+                stdout.seek(0);stderr.seek(0)
+                out = stdout.read(1024*1024+1) if output is None else None
+                err = stderr.read(1024*1024+1)
+                require(out is None or len(out)<=1024*1024, 'Owned child stdout bound exceeded')
+                require(len(err)<=1024*1024, 'Owned child stderr bound exceeded')
+                child = subprocess.CompletedProcess(command, code, out, err)
             if check: require(child.returncode == 0, 'Owned child failed (exit '+str(child.returncode)+')')
             return child
         finally:
-            self.rows.append({'child': self.count, 'program': Path(command[0]).name,
+            self.rows.append({'child': label, 'program': Path(command[0]).name,
                               'timeout_seconds': timeout, 'wall_seconds': time.monotonic()-before,
-                              'seven_fresh_variables': True})
+                              'pid': process.pid if process is not None else None,
+                              'timed_out': timed_out, 'cleanup': cleanup, 'seven_fresh_variables': True})
 
 
-def compiler_metadata():
-    """Windows metadata APIs only; no DLL compilation or device operation."""
+def system_directory():
     buffer = ctypes.create_unicode_buffer(32768)
     kernel = ctypes.windll.kernel32
     kernel.GetSystemDirectoryW.argtypes = [ctypes.c_wchar_p, ctypes.c_uint]
     kernel.GetSystemDirectoryW.restype = ctypes.c_uint
     n = kernel.GetSystemDirectoryW(buffer, len(buffer))
     require(0 < n < len(buffer), 'System directory unavailable')
-    path = Path(buffer.value)/'d3dcompiler_47.dll'
+    return Path(buffer.value)
+
+
+def compiler_metadata():
+    """Windows metadata APIs only; no DLL compilation or device operation."""
+    path = system_directory()/'d3dcompiler_47.dll'
     require(path.is_file() and not path.is_symlink(), 'System32 compiler unavailable')
     ignored = ctypes.c_ulong()
     version = ctypes.windll.version
@@ -184,12 +231,18 @@ def build_probe(children, output):
     include = max(available, key=lambda p: tuple(map(int, p.name.split('.'))))
     cl = vc/'bin/Hostx64/x64/cl.exe'; require(cl.is_file(), 'Installed x64 MSVC unavailable')
     exe = output/'probe.exe'
-    env = {'INCLUDE': ';'.join(map(str, [vc/'include', include/'ucrt', include/'um', include/'shared'])),
+    vc_bin = vc/'bin/Hostx64/x64'; sdk_bin = sdk/'bin'/include.name/'x64'
+    link = vc_bin/'link.exe'; mt = sdk_bin/'mt.exe'
+    require(link.is_file() and mt.is_file(), 'Chosen installed link/manifest tools unavailable')
+    env = {'PATH': str(vc_bin)+';'+str(sdk_bin)+';'+os.environ.get('PATH',''),
+           'INCLUDE': ';'.join(map(str, [vc/'include', include/'ucrt', include/'um', include/'shared'])),
            'LIB': ';'.join(map(str, [vc/'lib/x64', sdk/'Lib'/include.name/'ucrt/x64', sdk/'Lib'/include.name/'um/x64']))}
     command = [str(cl), '/nologo', '/std:c++17', '/EHsc', '/W4', '/O2', '/MT', '/D_WIN32_WINNT=0x0A00',
                str(HERE/'probe.cpp'), '/Fe:'+str(exe), '/Fo:'+str(output/'probe.obj'),
                '/link', 'kernel32.lib', 'dxguid.lib', 'powrprof.lib', 'psapi.lib']
     proof = {'cl_path': str(cl), 'cl_sha256': sha(cl), 'msvc_tools_version': version,
+             'link_path': str(link), 'link_sha256': sha(link), 'mt_path': str(mt), 'mt_sha256': sha(mt),
+             'path_prefix': [str(vc_bin), str(sdk_bin)],
              'sdk_version': include.name, 'probe_source_sha256': sha(HERE/'probe.cpp'), 'command': command}
     save(output/'public/build-inputs.json', proof)
     result = children.run(command, timeout=120, cwd=output, additions=env, check=False)
@@ -236,6 +289,27 @@ def compile_trials(children, exe, public, compiler, executable_sha, deadline, re
         results.append(validate_trial(log.read_bytes(), binary.read_bytes(), compiler))
 
 
+def retain_afterchecks(report, expected):
+    """Custody failures downgrade a result; never erase the original failure."""
+    report['provenance_after'] = {}
+    for name, (path, before) in expected.items():
+        row = {'path': str(path), 'before_sha256': before, 'after_sha256': None, 'matched': False}
+        report['provenance_after'][name] = row
+        try:
+            require(path.is_file() and not path.is_symlink() and path.resolve()==path.absolute(), 'Input missing/aliased')
+            row['after_sha256'] = sha(path);row['matched'] = row['after_sha256'] == before
+        except Exception as error: row['error_type'] = type(error).__name__
+        if not row['matched']:
+            report['status'] = 'failed';report['errors'].append('After-check failed: '+name)
+    if 'compiler_before' in report:
+        try:
+            report['compiler_after'] = compiler_metadata()
+            require(report['compiler_after']==report['compiler_before'], 'System compiler changed')
+        except Exception as error:
+            report['status']='failed';report['errors'].append('Compiler after-check: '+type(error).__name__)
+    report['helper_sha256_after'] = report['provenance_after'].get('helper',{}).get('after_sha256')
+
+
 def execute(output, deadline):
     require(sys.platform == 'win32' and os.environ.get('GITHUB_ACTIONS') == 'true', 'Hosted Windows execution required')
     require(re.fullmatch(r'[1-9][0-9]*', os.environ.get('GITHUB_RUN_ID', '')), 'Actual run identity missing')
@@ -250,9 +324,12 @@ def execute(output, deadline):
               'application_admission_credit': False, 'whole_Main_causation_proven': False,
               'loaded_Godot_compiler_proven': False, 'ordinary_program_identity_proven': False,
               'owner_platform_comparison_matched': False, 'disposition': 'Experimental / Draft / HOLD'}
+    expected = {}
     try:
         report['apparatus_commit'] = os.environ.get('GITHUB_SHA')
         report['helper_sha256_before'] = sha(Path(__file__))
+        expected.update(helper=(Path(__file__).absolute(),report['helper_sha256_before']),
+                        probe=(HERE/'probe.cpp',PROBE_SHA))
         require(re.fullmatch('[0-9a-f]{40}', report['apparatus_commit'] or ''), 'Actual apparatus SHA missing')
         require(sha(HERE/'probe.cpp') == PROBE_SHA, 'Reviewed compile-only probe drift')
         api = output/'artifact-api.json';archive = output/'original-artifact.zip'
@@ -264,20 +341,18 @@ def execute(output, deadline):
         report['input']['api_raw_sha256'] = sha(api)
         shutil.copyfile(api, public/'artifact-api.json')
         (public/'input.hlsl').write_bytes(hlsl);(public/'expected.dxbc').write_bytes(pixel)
+        expected.update(hlsl=(public/'input.hlsl',HLSL_SHA), pixel=(public/'expected.dxbc',PIXEL_SHA))
         shutil.copyfile(HERE/'probe.cpp', public/'probe.cpp')
         report['compiler_before'] = compiler_metadata()
         exe, report['build'] = build_probe(children, output)
+        expected['executable'] = (exe,report['build']['probe_sha256'])
         compile_trials(children, exe, public, report['compiler_before']['path'],
                        report['build']['probe_sha256'], deadline, report['trials'])
-        report['compiler_after'] = compiler_metadata()
-        require(report['compiler_before'] == report['compiler_after'], 'System compiler changed')
-        require(sha(HERE/'probe.cpp') == PROBE_SHA, 'Harness source changed')
-        report['helper_sha256_after'] = sha(Path(__file__))
-        require(report['helper_sha256_after'] == report['helper_sha256_before'], 'Helper source changed')
         report['status'] = 'passed'
     except Exception as error:
         report['errors'].append(type(error).__name__+': '+str(error))
     finally:
+        retain_afterchecks(report, expected)
         report['children'] = children.rows
         save(public/'result.json', report)
         members = {p.name: {'bytes': p.stat().st_size, 'sha256': sha(p)} for p in public.iterdir() if p.is_file()}
