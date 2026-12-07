@@ -98,6 +98,7 @@ jobs:
             ${{ env.CYBERSAND_CADENCE_TASK }}/output/upload/
             ${{ env.CYBERSAND_CADENCE_TASK }}/setup/prepare-result.json
             ${{ env.CYBERSAND_CADENCE_TASK }}/setup/clone-layout.json
+            ${{ env.CYBERSAND_CADENCE_TASK }}/setup/local-git-diagnostics.json
             ${{ env.CYBERSAND_CADENCE_TASK }}/setup/controller-input.json
             ${{ env.CYBERSAND_CADENCE_TASK }}/setup/controller-input.sha256
             ${{ env.CYBERSAND_CADENCE_TASK }}/setup/process-environments.json

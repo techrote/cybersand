@@ -14,6 +14,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from unittest.mock import patch
 import zipfile
 import run_diagnostic as c
@@ -56,15 +57,82 @@ def deadline_value(value):
     return deadline
 
 
-def run(command, deadline, *, stdout_path=None, allowance=300):
+def git_stderr_summary(sample, total_bytes, digest, owned_roots):
+    """Only fixed reasons and an exact safe-message allowlist may leave memory."""
+    result = {'bytes': total_bytes, 'sha256': digest, 'categories': [], 'safe_text': None,
+              'sample_complete': len(sample) == total_bytes, 'raw_exported': False}
+    try:text = sample.decode('utf-8')
+    except UnicodeDecodeError:text = ''
+    lower = text.lower()
+    patterns = {'worktree_not_recognized': ('must be run in a work tree', 'not a git repository', 'bare repository'),
+                'object_or_ref_unavailable': ('unable to read tree', 'bad object', 'missing blob', 'not a valid object', 'not a valid ref', 'invalid object name'),
+                'checkout_update': ('unpack-trees', 'failed to unpack tree', 'cannot update', 'would be overwritten', 'needs update', 'not uptodate'),
+                'promisor_fetch_failed': ('promisor remote', 'could not fetch'),
+                'authentication_failed': ('authentication failed', 'could not read username', 'terminal prompts disabled'),
+                'index_lock': ('index.lock', 'another git process'),
+                'filesystem_access': ('permission denied', 'access is denied', 'filename too long'),
+                'readtree_argument': ('-u is meaningless', 'must be used with -m', 'which one? -m, --reset', 'usage: git read-tree'),
+                'invalid_argument': ('unknown option',)}
+    result['categories'] = [key for key, words in patterns.items() if any(word in lower for word in words)] or (['none'] if not total_bytes else ['unclassified'])
+    for path, marker in sorted(owned_roots.items(), key=lambda item: -len(str(item[0]))):
+        for spelling in (str(path), str(path).replace('\\', '/')):text = text.replace(spelling, marker)
+    sensitive = re.search(r'://|www\.|authorization|credential|cookie|password|token|secret|ghp_|github_pat_|ghs_|bearer|\bbasic\b', text, re.I)
+    unknown_path = re.search(r'[A-Za-z]:[\\/]|\\\\|(?:^|\s)/', text)
+    safe = {'fatal: this operation must be run in a work tree',
+            'fatal: not a git repository (or any of the parent directories): .git',
+            'fatal: --local can only be used inside a git repository',
+            'fatal: -u is meaningless without -m, --reset, or --prefix',
+            'fatal: which one? -m, --reset, or --prefix?',
+            "fatal: not a git repository: '<MEASURED_K>/.git'"}
+    if result['sample_complete'] and not sensitive and not unknown_path and text.strip() in safe:
+        result['safe_text'] = text.strip()
+    return result
+
+
+class LocalGitDiagnostics:
+    """Private transient stderr; bounded public facts, never service output."""
+    def __init__(self, setup, source):
+        self.setup = setup;self.rows = []
+        self.owned_roots = {str(c.APPARATUS): '<APPARATUS>', str(source): '<MEASURED_K>'}
+    def capture(self, command, *, operation, **kwargs):
+        c.require(command[0] == 'git', 'Local Git recorder refuses service commands')
+        c.require(operation in {'clone', 'local-longpaths', 'local-lfs', 'checkout-K', 'disable-sparse', 'read-tree-K',
+                                'metadata:rev-parse', 'metadata:config', 'metadata:ls-tree', 'metadata:show'}, 'Unknown local Git operation')
+        c.require(len(self.rows) < 64, 'Local Git diagnostic command bound exceeded')
+        result = None;caught = None
+        with tempfile.TemporaryFile(dir=self.setup, prefix='.git-stderr-private-', suffix='.tmp') as raw:
+            try:result = subprocess.run(command, stderr=raw, **kwargs)
+            except Exception as error:caught = error
+            raw.seek(0);digest = hashlib.sha256();count = 0;sample = b''
+            while chunk := raw.read(65536):
+                digest.update(chunk);count += len(chunk);sample = (sample + chunk)[-8192:]
+            summary = git_stderr_summary(sample, count, digest.hexdigest(), self.owned_roots)
+        # TemporaryFile is closed/deleted before any exported receipt is written.
+        entry = {'operation': operation, 'returncode': result.returncode if result is not None else None,
+                 'exception': type(caught).__name__ if caught is not None else None, 'stderr': summary}
+        self.rows.append(entry)
+        try:c.save(self.setup / 'local-git-diagnostics.json', {'schema': 'cybersand.mature-cadence.local-git-diagnostics.v1', 'commands': self.rows})
+        except Exception as error:
+            if result is not None and result.returncode:
+                raise ValueError('Local Git failed (exit ' + str(result.returncode) + '); diagnostic write failed: ' + type(error).__name__) from None
+            raise
+        if caught is not None:raise caught
+        return result
+
+
+def run(command, deadline, *, stdout_path=None, allowance=300, git_diagnostics=None, git_operation=None):
     remaining = (deadline - dt.datetime.now(dt.timezone.utc)).total_seconds()
     c.require(remaining > 0, 'Preparation deadline exhausted')
     timeout = min(allowance, remaining)
+    def invoke(stdout):
+        kwargs = {'stdout': stdout, 'timeout': timeout, 'env': child_env()}
+        if git_diagnostics is not None:return git_diagnostics.capture(command, operation=git_operation, **kwargs)
+        return subprocess.run(command, stderr=subprocess.PIPE, **kwargs)
     if stdout_path is None:
-        result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=timeout, env=child_env())
+        result = invoke(subprocess.PIPE)
     else:
         with Path(stdout_path).open('xb') as stream:
-            result = subprocess.run(command, stdout=stream, stderr=subprocess.PIPE, timeout=timeout, env=child_env())
+            result = invoke(stream)
     # Child stderr may contain service URLs. Do not print/store it or credentials.
     c.require(result.returncode == 0, 'Preparation command failed (exit ' + str(result.returncode) + ')')
 
@@ -89,7 +157,29 @@ def apparatus_identity():
     return identity, observed
 
 
-def describe_clone(source, setup):
+def worktree_observation(source, git_read):
+    result = {'inside_work_tree': None, 'bare_repository': None, 'toplevel_matches_expected': None, 'errors': {}}
+    for name, flag in (('inside_work_tree', '--is-inside-work-tree'), ('bare_repository', '--is-bare-repository'), ('toplevel_matches_expected', '--show-toplevel')):
+        try:
+            value = git_read(source, 'rev-parse', flag).decode('utf-8').strip()
+            if name == 'toplevel_matches_expected':result[name] = Path(value).is_absolute() and Path(value) == source.absolute()
+            else:
+                c.require(value in ('true', 'false'), 'Unsupported worktree boolean')
+                result[name] = value == 'true'
+        except Exception as error:
+            # No unrecognized stdout, paths or service error text is exported.
+            result['errors'][name] = {'type': type(error).__name__, 'returncode': getattr(error, 'returncode', None)}
+    return result
+
+
+def policy_presence(source):
+    try:
+        path = source / POLICY
+        return {'present': path.is_file(), 'sha256': c.sha(path) if path.is_file() else None}
+    except Exception as error:return {'present': None, 'sha256': None, 'error_type': type(error).__name__}
+
+
+def describe_clone(source, setup, *, git_read=None, strict=True, materialization_error=None, before=None):
     """Retain bounded worktree proof before importing any original module."""
     receipt = setup / 'clone-layout.json'
     c.require(not receipt.exists(), 'Clone layout receipt must be new')
@@ -97,20 +187,25 @@ def describe_clone(source, setup):
               'source_root': str(source), 'expected_commit': c.SOURCE, 'expected_tree': c.TREE,
               'commit': None, 'tree': None, 'configuration': {}, 'errors': [],
               'underlying_prior_hosted_omission_cause': 'unresolved; this is an explicit materialization guard'}
+    git_read = c.git if git_read is None else git_read
+    result['before_read_tree'] = before
+    result['materialization_error'] = materialization_error
+    result['policy_presence_final'] = policy_presence(source)
     try:
         c.require(source.resolve() == source.absolute() and source.parent == setup.resolve() and source.is_dir(), 'Clone escaped exclusive setup root')
-        result['commit'] = c.git(source, 'rev-parse', 'HEAD').decode().strip()
-        result['tree'] = c.git(source, 'rev-parse', 'HEAD^{tree}').decode().strip()
+        result['worktree'] = worktree_observation(source, git_read)
+        result['commit'] = git_read(source, 'rev-parse', 'HEAD').decode().strip()
+        result['tree'] = git_read(source, 'rev-parse', 'HEAD^{tree}').decode().strip()
         c.require(result['commit'] == c.SOURCE and result['tree'] == c.TREE, 'Fresh measured clone identity differs')
         for key in ('core.sparseCheckout', 'core.sparseCheckoutCone'):
-            try:value = c.git(source, 'config', '--bool', '--get', key).decode().strip()
+            try:value = git_read(source, 'config', '--bool', '--get', key).decode().strip()
             except subprocess.CalledProcessError as error:
                 if error.returncode != 1:raise
                 value = None
             c.require(value in (None, 'true', 'false'), 'Unsupported specific clone configuration')
             result['configuration'][key] = value
         c.require(result['configuration']['core.sparseCheckout'] != 'true', 'Measured clone remains sparse')
-        rows = [row for row in c.git(source, 'ls-tree', '-r', '-z', c.SOURCE).split(b'\0') if row]
+        rows = [row for row in git_read(source, 'ls-tree', '-r', '-z', c.SOURCE).split(b'\0') if row]
         c.require(0 < len(rows) <= MAX_TRACKED, 'Tracked clone inventory exceeds declared bound')
         missing = [];present = 0;gitlinks = 0;observed = []
         for row in rows:
@@ -126,17 +221,20 @@ def describe_clone(source, setup):
                       excluded_gitlink_count=gitlinks, missing_or_aliased_count=len(missing),
                       missing_paths=missing[:MAX_MISSING_DETAILS], missing_paths_truncated=len(missing) > MAX_MISSING_DETAILS,
                       tracked_presence_sha256=hashlib.sha256(json.dumps(observed, sort_keys=True).encode()).hexdigest())
-        raw = c.git(source, 'show', c.SOURCE + ':' + POLICY)
+        raw = git_read(source, 'show', c.SOURCE + ':' + POLICY)
         actual = source / POLICY
-        policy = {'path': POLICY, 'committed_blob': c.git(source, 'rev-parse', c.SOURCE + ':' + POLICY).decode().strip(),
+        policy = {'path': POLICY, 'committed_blob': git_read(source, 'rev-parse', c.SOURCE + ':' + POLICY).decode().strip(),
                   'committed_sha256': hashlib.sha256(raw).hexdigest(), 'actual_sha256': c.sha(actual) if actual.is_file() else None}
         policy['matched'] = policy['actual_sha256'] == policy['committed_sha256'];result['policy'] = policy
         c.require(not missing and policy['matched'], 'Measured clone tracked files or critical policy are incomplete/changed')
+        c.require(result['worktree']['inside_work_tree'] is True and result['worktree']['bare_repository'] is False
+                  and result['worktree']['toplevel_matches_expected'] is True, 'Measured clone worktree recognition failed')
+        c.require(materialization_error is None, 'Materialization command failed; successful metadata cannot erase it')
         result['status'] = 'passed'
     except Exception as error:
         result['errors'].append(type(error).__name__ + ': ' + str(error))
     finally:c.save(receipt, result)
-    c.require(result['status'] == 'passed', 'Clone layout authentication failed: ' + '; '.join(result['errors']))
+    if strict:c.require(result['status'] == 'passed', 'Clone layout authentication failed: ' + '; '.join(result['errors']))
     return result
 
 
@@ -145,16 +243,47 @@ def clone_measured(setup, deadline):
     destination = setup / 'measured-K'
     c.require(setup.resolve() == setup and setup.is_dir() and destination.resolve() == destination and not destination.exists()
               and not setup.is_relative_to(c.APPARATUS) and not c.APPARATUS.is_relative_to(setup), 'Clone must be new inside exclusive setup root')
-    run(['git', 'clone', '--shared', '--no-checkout', '--', str(c.APPARATUS), str(destination)], deadline)
-    c.require(destination.resolve() == destination and destination.is_dir() and destination.parent == setup
-              and (destination / '.git').is_dir() and not (destination / '.git').is_symlink()
-              and (destination / '.git').resolve() == (destination / '.git').absolute(), 'Fresh clone escaped owned setup root')
-    run(['git', '-C', str(destination), 'config', '--local', 'core.longpaths', 'true'], deadline)
-    run(['git', '-C', str(destination), 'lfs', 'install', '--local'], deadline)
-    run(['git', '-C', str(destination), 'checkout', '--detach', c.SOURCE], deadline)
-    run(['git', '-C', str(destination), 'sparse-checkout', 'disable'], deadline)
-    run(['git', '-C', str(destination), 'read-tree', '--reset', '-u', c.SOURCE], deadline)
-    describe_clone(destination, setup)
+    diagnostics = LocalGitDiagnostics(setup, destination);primary = None;before = None
+    def owned():
+        return (destination.resolve() == destination and destination.is_dir() and destination.parent == setup
+                and (destination / '.git').is_dir() and not (destination / '.git').is_symlink()
+                and (destination / '.git').resolve() == (destination / '.git').absolute())
+    def command(argv, operation):run(argv, deadline, git_diagnostics=diagnostics, git_operation=operation)
+    def git_read(root, *args):
+        c.require(root == destination and owned(), 'Metadata Git reader refused unowned clone')
+        remaining = (deadline - dt.datetime.now(dt.timezone.utc)).total_seconds();c.require(remaining > 0, 'Metadata deadline exhausted')
+        argv = ['git', '--no-lazy-fetch', '-C', str(root), *args]
+        result = diagnostics.capture(argv, operation='metadata:' + args[0], stdout=subprocess.PIPE, timeout=min(120, remaining), env=child_env())
+        if result.returncode:raise subprocess.CalledProcessError(result.returncode, argv)
+        return result.stdout
+    try:
+        command(['git', 'clone', '--shared', '--no-checkout', '--', str(c.APPARATUS), str(destination)], 'clone')
+        c.require(owned(), 'Fresh clone escaped owned setup root')
+        command(['git', '-C', str(destination), 'config', '--local', 'core.longpaths', 'true'], 'local-longpaths')
+        command(['git', '-C', str(destination), 'lfs', 'install', '--local'], 'local-lfs')
+        command(['git', '-C', str(destination), 'checkout', '--detach', c.SOURCE], 'checkout-K')
+        command(['git', '-C', str(destination), 'sparse-checkout', 'disable'], 'disable-sparse')
+        before = {'worktree': worktree_observation(destination, git_read), 'policy': policy_presence(destination)}
+        command(['git', '-C', str(destination), 'read-tree', '--reset', '-u', c.SOURCE], 'read-tree-K')
+    except Exception as error:primary = error
+    finally:
+        primary_info = None if primary is None else {'type': type(primary).__name__,
+            'returncode': int(match[1]) if (match := re.search(r'\(exit ([0-9]+)\)', str(primary))) else getattr(primary, 'returncode', None)}
+        try:
+            if owned():layout = describe_clone(destination, setup, git_read=git_read, strict=False, materialization_error=primary_info, before=before)
+            else:
+                layout = {'schema': 'cybersand.mature-cadence.clone-layout.v1', 'status': 'failed', 'source_root': str(destination),
+                          'ownership': 'clone absent or containment refused; no metadata probe run', 'materialization_error': primary_info}
+                c.save(setup / 'clone-layout.json', layout)
+        except Exception as error:
+            layout = {'schema': 'cybersand.mature-cadence.clone-layout.v1', 'status': 'failed', 'materialization_error': primary_info,
+                      'observation_error_type': type(error).__name__}
+            try:c.save(setup / 'clone-layout.json', layout)
+            except Exception:
+                if primary is not None:raise primary
+                raise
+    if primary is not None:raise primary
+    c.require(layout['status'] == 'passed', 'Clone layout authentication failed')
     return destination
 
 

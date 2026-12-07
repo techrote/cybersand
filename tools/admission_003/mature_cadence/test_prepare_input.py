@@ -16,6 +16,7 @@ import prepare_hosted_input as p
 import run_diagnostic as c
 
 REAL_GIT_CONTROL = None
+REAL_GIT_FAILURE_CONTROL = None
 
 
 def deadline():
@@ -85,7 +86,11 @@ class PrepareTests(unittest.TestCase):
             def clone(command, *_a, **_kw):
                 calls.append(command)
                 if command[:2] == ['git', 'clone']:(Path(command[-1]) / '.git').mkdir(parents=True)
-            with patch.object(p, 'run', side_effect=clone), patch.object(p, 'describe_clone', return_value={'status': 'passed'}):
+            def metadata(command, **_kw):
+                flag = command[-1]
+                return SimpleNamespace(returncode=0, stdout=(str(setup / 'measured-K').encode() if flag == '--show-toplevel' else b'false' if flag == '--is-bare-repository' else b'true'))
+            recorder = SimpleNamespace(capture=metadata)
+            with patch.object(p, 'run', side_effect=clone), patch.object(p, 'LocalGitDiagnostics', return_value=recorder), patch.object(p, 'describe_clone', return_value={'status': 'passed'}):
                 source = p.clone_measured(setup, deadline())
             self.assertEqual(calls, [
                 ['git', 'clone', '--shared', '--no-checkout', '--', str(c.APPARATUS), str(source)],
@@ -104,6 +109,9 @@ class PrepareTests(unittest.TestCase):
                 policy.parent.mkdir(parents=True);raw = b'{"original-policy":true}\n'
                 if mutation != 'missing':policy.write_bytes(b'changed' if mutation == 'changed' else raw)
                 def git(_root, *args):
+                    if args == ('rev-parse', '--is-inside-work-tree'):return b'true'
+                    if args == ('rev-parse', '--is-bare-repository'):return b'false'
+                    if args == ('rev-parse', '--show-toplevel'):return str(source).encode()
                     if args == ('rev-parse', 'HEAD'):return c.SOURCE.encode()
                     if args == ('rev-parse', 'HEAD^{tree}'):return c.TREE.encode()
                     if args == ('config', '--bool', '--get', 'core.sparseCheckout'):return b'true' if mutation == 'sparse' else b'false'
@@ -303,6 +311,97 @@ class PrepareTests(unittest.TestCase):
             self.assertEqual(c.read(setup / 'clone-layout.json')['status'], 'failed')
             self.assertFalse((setup / 'controller-input.json').exists());self.assertFalse(control.exists())
 
+
+    def test_stderr_fixed_reasons_and_safe_text_deny_unknown_or_sensitive_payloads(self):
+        examples = [(b'fatal: this operation must be run in a work tree\n', 'worktree_not_recognized'),
+                    (b'fatal: index.lock: File exists', 'index_lock'), (b'fatal: bad object 0000', 'object_or_ref_unavailable'),
+                    (b'error: unpack-trees cannot update files', 'checkout_update'),
+                    (b'fatal: -u is meaningless without -m, --reset, or --prefix\n', 'readtree_argument')]
+        for raw, category in examples:
+            summary = p.git_stderr_summary(raw, len(raw), hashlib.sha256(raw).hexdigest(), {})
+            self.assertIn(category, summary['categories']);self.assertFalse(summary['raw_exported'])
+        raw = examples[0][0];self.assertEqual(p.git_stderr_summary(raw, len(raw), 'digest', {})['safe_text'], raw.decode().strip())
+        for raw in (b'https://service.invalid/token?value=synthetic-secret', b'Authorization: Bearer synthetic-secret',
+                    b'C:\\Users\\someone\\private.txt', b'/home/someone/private.txt', b'unknown arbitrary hook output',
+                    b'\x1b[31mfatal: this operation must be run in a work tree\n', b'\xff', b'x' * 9000 + examples[0][0]):
+            sample = raw[-8192:];self.assertIsNone(p.git_stderr_summary(sample, len(raw), 'digest', {})['safe_text'])
+
+    def test_git_stderr_temporary_file_is_deleted_and_service_output_is_refused(self):
+        with tempfile.TemporaryDirectory() as d:
+            setup = Path(d);recorder = p.LocalGitDiagnostics(setup, setup / 'measured-K');raw = b'private hook text https://example.invalid/?token=synthetic-secret'
+            def child(_command, **kw):kw['stderr'].write(raw);return SimpleNamespace(returncode=128)
+            with patch.object(p.subprocess, 'run', side_effect=child):
+                with self.assertRaisesRegex(ValueError, 'exit 128'):
+                    p.run(['git', 'read-tree'], deadline(), git_diagnostics=recorder, git_operation='read-tree-K')
+            journal = c.read(setup / 'local-git-diagnostics.json');row = journal['commands'][0]
+            self.assertEqual(row['returncode'], 128);self.assertEqual(row['stderr']['bytes'], len(raw))
+            self.assertEqual(row['stderr']['sha256'], hashlib.sha256(raw).hexdigest());self.assertIsNone(row['stderr']['safe_text'])
+            self.assertNotIn('synthetic-secret', json.dumps(journal));self.assertEqual([x.name for x in setup.iterdir()], ['local-git-diagnostics.json'])
+            with self.assertRaisesRegex(ValueError, 'service commands'):
+                recorder.capture(['gh', 'api', 'private'], operation='read-tree-K')
+
+    def test_real_bare_git_readtree_failure_has_safe_reason_and_worktree_proof(self):
+        global REAL_GIT_FAILURE_CONTROL
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d).resolve();bare = root / 'bare';home = root / 'home';home.mkdir()
+            adapter = p.IsolatedPopen(root / 'profiles', subprocess.Popen);recorder = p.LocalGitDiagnostics(root, bare)
+            def forward(*a, **kw):
+                kw['env'] = p.child_env(kw.get('env'));kw['env']['HOME'] = str(home);return adapter(*a, **kw)
+            with patch.object(subprocess, 'Popen', new=forward):
+                p.run(['git', 'init', '--bare', str(bare)], deadline())
+                tree = subprocess.check_output(['git', '-C', str(bare), 'hash-object', '-t', 'tree', '-w', '--stdin'], input=b'', timeout=30).decode().strip()
+                result = recorder.capture(['git', '-C', str(bare), 'read-tree', '--reset', '-u', tree], operation='read-tree-K', stdout=subprocess.PIPE, timeout=30, env=p.child_env())
+                def reader(repo, *args):
+                    argv = ['git', '--no-lazy-fetch', '-C', str(repo), *args]
+                    row = recorder.capture(argv, operation='metadata:rev-parse', stdout=subprocess.PIPE, timeout=30, env=p.child_env())
+                    if row.returncode:raise subprocess.CalledProcessError(row.returncode, argv)
+                    return row.stdout
+                topology = p.worktree_observation(bare, reader)
+            self.assertEqual(result.returncode, 128);self.assertFalse(topology['inside_work_tree']);self.assertTrue(topology['bare_repository'])
+            self.assertIsNone(topology['toplevel_matches_expected']);self.assertIn('worktree_not_recognized', recorder.rows[0]['stderr']['categories'])
+            self.assertEqual(recorder.rows[0]['stderr']['safe_text'], 'fatal: this operation must be run in a work tree')
+            self.assertFalse(list(root.glob('.git-stderr-private-*')));self.assertFalse(adapter.diagnostic_errors)
+            REAL_GIT_FAILURE_CONTROL = {'schema': 'cybersand.mature-cadence.tiny-git-failure-control.v1', 'notice': 'Synthetic bare Git fixture; not the hosted cause.',
+                'returncode': result.returncode, 'worktree': topology, 'journal': recorder.rows, 'metadata_children': len(adapter.rows),
+                'no_network_or_engine': True, 'private_raw_stderr_deleted': True}
+
+    def test_primary_readtree_128_survives_final_layout_and_probe_failure(self):
+        for failure in ('primary-only', 'also-probe'):
+            with self.subTest(failure=failure), tempfile.TemporaryDirectory() as d:
+                setup = Path(d).resolve();source = setup / 'measured-K';raw = b'{"policy":true}\n';calls = []
+                def command(argv, *_a, **_kw):
+                    calls.append(argv)
+                    if argv[:2] == ['git', 'clone']:
+                        (source / '.git').mkdir(parents=True);path = source / p.POLICY;path.parent.mkdir(parents=True);path.write_bytes(raw)
+                    if 'read-tree' in argv:raise ValueError('Preparation command failed (exit 128)')
+                def metadata(argv, **_kw):
+                    args = tuple(argv[4:])
+                    if args == ('rev-parse', '--is-inside-work-tree'):value = b'true'
+                    elif args == ('rev-parse', '--is-bare-repository'):value = b'false'
+                    elif args == ('rev-parse', '--show-toplevel'):value = str(source).encode()
+                    elif args == ('rev-parse', 'HEAD'):value = c.SOURCE.encode()
+                    elif args == ('rev-parse', 'HEAD^{tree}'):value = c.TREE.encode()
+                    elif args[:1] == ('config',):value = b'false'
+                    elif args[:1] == ('ls-tree',):value = b'100644 blob ' + b'1' * 40 + b'\t' + p.POLICY.encode() + b'\0'
+                    elif args == ('show', c.SOURCE + ':' + p.POLICY):value = raw
+                    else:value = b'1' * 40
+                    self.assertEqual(argv[1], '--no-lazy-fetch');return SimpleNamespace(returncode=0, stdout=value)
+                kwargs = {'wraps': p.describe_clone} if failure == 'primary-only' else {'side_effect': PermissionError('synthetic observer refusal')}
+                with patch.object(p, 'run', side_effect=command), patch.object(p, 'LocalGitDiagnostics', return_value=SimpleNamespace(capture=metadata)), patch.object(p, 'describe_clone', **kwargs):
+                    with self.assertRaisesRegex(ValueError, 'exit 128'):p.clone_measured(setup, deadline())
+                layout = c.read(setup / 'clone-layout.json');self.assertEqual(layout['status'], 'failed');self.assertEqual(layout['materialization_error']['returncode'], 128)
+                self.assertEqual(sum('read-tree' in argv for argv in calls), 1)
+                if failure == 'primary-only':
+                    self.assertTrue(layout['before_read_tree']['policy']['present']);self.assertTrue(layout['policy_presence_final']['present'])
+                    self.assertTrue(layout['worktree']['inside_work_tree']);self.assertTrue(layout['policy']['matched'])
+                else:self.assertEqual(layout['observation_error_type'], 'PermissionError')
+
+    def test_worktree_probe_never_exports_unrecognized_stdout_or_resolves_foreign_path(self):
+        def reader(_source, _command, flag):
+            return b'false' if flag == '--is-bare-repository' else b'https://private.invalid/token?value=synthetic-secret'
+        result = p.worktree_observation(Path('owned'), reader)
+        self.assertIsNone(result['inside_work_tree']);self.assertFalse(result['bare_repository']);self.assertFalse(result['toplevel_matches_expected'])
+        self.assertNotIn('synthetic-secret', json.dumps(result));self.assertNotIn('private.invalid', json.dumps(result))
 
 if __name__ == '__main__':
     unittest.main()
