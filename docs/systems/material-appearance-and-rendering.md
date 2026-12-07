@@ -34,12 +34,16 @@ CanvasItem texture keeps its original sampling. The
 record the pinned ANGLE source and its retry caveat; Windows performance remains
 an execution gate rather than a consequence inferred from the shader text.
 
-The [ADMISSION-003 compile-graph checkpoint](../audits/cumulative-foundation-performance-closure-002/angle-compile-graph-admission-003.md)
-guards shared building-cell/swirl calls and a vertex-literal three-octave loop
-with the existing ANGLE selection. Native OpenGL retains its old effective
-source. A preliminary physical-ANGLE diagnostic returns the installed world
-within49s; original numerical, portable90s/60s, mature1200s and exact-source gates
-remain independently required. Experimental / Draft / HOLD continues.
+The historical [ADMISSION-003 compile-graph checkpoint](../audits/cumulative-foundation-performance-closure-002/angle-compile-graph-admission-003.md)
+introduced shared building-cell/swirl calls and a vertex-literal three-octave
+loop. The [7 December exact-noise correction](../audits/cumulative-foundation-definitive-admission-003/2026-12-07-palette-exact-noise.md)
+withdraws swirl sharing and the noise loop after strict HDR equality failures,
+retaining shared building cells and the original three explicit noise samples.
+Native OpenGL retains its effective program. The corrected isolated palette
+passes the original four-row smoke and complete 24-row byte-equality populations on
+physical ANGLE; startup improvement is unestablished for this correction.
+Original numerical, portable90s/60s, mature1200s and exact-source gates remain
+independently required. Experimental / Draft / HOLD continues.
 
 The palette cache is initialized after both production vapour-history targets.
 Godot's sibling viewport order then lets the cache sample the history generated

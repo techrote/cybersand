@@ -1,17 +1,6 @@
 shader_type canvas_item;
 render_mode unshaded;
-#ifdef CYBER_BOUNDED_CROSSFADE
 
-// Exactly three from the vertex program. The separately compiled pixel
-// shader retains its loop without a mutable count or a quality control.
-varying flat int palette_fbm_octaves;
-
-void vertex() {
-	palette_fbm_octaves = 3;
-}
-
-
-#endif
 
 // Reuse distinct world samples, preserving final screen mapping and effects.
 uniform sampler2D palette_cache_texture : filter_nearest, repeat_disable;
@@ -151,25 +140,10 @@ float value_noise(vec2 p) {
 }
 
 float fbm3(vec2 p) {
-#ifdef CYBER_BOUNDED_CROSSFADE
-	float first = 0.0;
-	float second = 0.0;
-	float third = 0.0;
-	for (int octave = 0; octave < palette_fbm_octaves; octave++) {
-		vec2 coordinate = p;
-		if (octave == 1) { coordinate = p * 2.03 + vec2(17.1, 3.7); }
-		else if (octave == 2) { coordinate = p * 4.11 + vec2(5.3, 29.9); }
-		float value = value_noise(coordinate);
-		if (octave == 0) { first = value; }
-		else if (octave == 1) { second = value; }
-		else { third = value; }
-	}
-	return first * 0.55 + second * 0.30 + third * 0.15;
-#else
 	return value_noise(p) * 0.55
 		+ value_noise(p * 2.03 + vec2(17.1, 3.7)) * 0.30
 		+ value_noise(p * 4.11 + vec2(5.3, 29.9)) * 0.15;
-#endif
+
 }
 
 // Black-body style ramp for presentation heat 0..1 (ember red to white).
@@ -1513,74 +1487,7 @@ vec4 apply_material_flair(
 		colour = apply_living_material_finish(colour, material_id, pixel, condition);
 	} else
 	{
-#ifdef CYBER_BOUNDED_CROSSFADE
-	// Share mutually exclusive legacy calls, preserving helper and finish math.
-	bool needs_primary_swirl = true;
-	bool needs_secondary_swirl = false;
-	vec2 primary_swirl_pixel = vec2(0.0);
-	float primary_swirl_time = 0.0;
-	float primary_swirl_speed = 0.0;
-	vec2 secondary_swirl_pixel = vec2(0.0);
-	float secondary_swirl_time = 0.0;
-	float secondary_swirl_speed = 0.0;
-	switch (flair) {
-		case 13: {
-			primary_swirl_pixel = pixel / 9.0;
-			primary_swirl_time = presentation_time();
-			primary_swirl_speed = OIL_WAVE_RATE * 2.2;
-			secondary_swirl_pixel = pixel / 4.0 + vec2(7.7, 2.9);
-			secondary_swirl_time = presentation_time();
-			secondary_swirl_speed = OIL_WAVE_RATE * 3.6;
-			needs_secondary_swirl = true;
-			break;
-		}
-		case 29: {
-			primary_swirl_pixel = pixel / 9.0;
-			primary_swirl_time = presentation_time();
-			primary_swirl_speed = 0.11;
-			break;
-		}
-		case 39: {
-			float shared_reactive_speed = material_id == 12 ? 0.18 : 0.095;
-			primary_swirl_pixel = pixel / 6.5;
-			primary_swirl_time = presentation_time();
-			primary_swirl_speed = shared_reactive_speed * 1.6;
-			break;
-		}
-		case 40: {
-			primary_swirl_pixel = pixel / 8.0;
-			primary_swirl_time = presentation_time();
-			primary_swirl_speed = 0.16;
-			secondary_swirl_pixel = pixel / 3.5 + vec2(3.3, 8.1);
-			secondary_swirl_time = presentation_time();
-			secondary_swirl_speed = 0.27;
-			needs_secondary_swirl = true;
-			break;
-		}
-		case 43: {
-			primary_swirl_pixel = pixel / 11.0;
-			primary_swirl_time = presentation_time();
-			primary_swirl_speed = 0.045;
-			break;
-		}
-		case 44: {
-			primary_swirl_pixel = pixel / 8.0;
-			primary_swirl_time = presentation_time();
-			primary_swirl_speed = 0.05;
-			break;
-		}
-		default: needs_primary_swirl = false; break;
-	}
-	float shared_swirl_primary = 0.0;
-	if (needs_primary_swirl) {
-		shared_swirl_primary = swirl_field(primary_swirl_pixel, primary_swirl_time, primary_swirl_speed);
-	}
-	float shared_swirl_secondary = 0.0;
-	if (needs_secondary_swirl) {
-		shared_swirl_secondary = swirl_field(secondary_swirl_pixel, secondary_swirl_time, secondary_swirl_speed);
-	}
 
-#endif
 	switch (flair) {
 		case 0:
 		{colour = colour;
@@ -1747,13 +1654,8 @@ vec4 apply_material_flair(
 		case 13:
 		{ // Oil: swirling marbled slick (owner direction 2026-10-18 pass 2)
 		float t = presentation_time();
-#ifdef CYBER_BOUNDED_CROSSFADE
-		float swirl = shared_swirl_primary;
-		float eddy = shared_swirl_secondary;
-#else
 		float swirl = swirl_field(pixel / 9.0, t, OIL_WAVE_RATE * 2.2);
 		float eddy = swirl_field(pixel / 4.0 + vec2(7.7, 2.9), t, OIL_WAVE_RATE * 3.6);
-#endif
 		float lines = field_contours(swirl, 3.0, 0.16);
 		// Suppress the per-cell palette dither: a slick is smooth.
 		colour.rgb = mix(colour.rgb, vec3(0.20, 0.18, 0.21), 0.55);
@@ -1957,11 +1859,7 @@ vec4 apply_material_flair(
 		float seed = cheap_hash(pixel);
 		float sweep = 1.0 - triangle_wave(presentation_time() * 0.18 + seed + pixel.x / 29.0);
 		float glint = step(0.982, seed) * smoothstep(0.86, 1.0, sweep);
-#ifdef CYBER_BOUNDED_CROSSFADE
-		float ripple = shared_swirl_primary;
-#else
 		float ripple = swirl_field(pixel / 9.0, presentation_time(), 0.11);
-#endif
 		colour.rgb *= 0.90 + ripple * 0.15 + field_contours(ripple, 3.0, 0.06) * 0.05;
 		colour.rgb += vec3(0.32, 0.56, 0.75) * glint;
 		if (material_id == 24) { // Brine: Water family with fixed pale salt motes
@@ -2172,11 +2070,7 @@ vec4 apply_material_flair(
 		) - vec2(3.0);
 		float bubble = (1.0 - smoothstep(0.22, 0.62, abs(length(local) - (0.75 + seed))))
 			* step(0.47, seed);
-#ifdef CYBER_BOUNDED_CROSSFADE
-		float swirl = shared_swirl_primary;
-#else
 		float swirl = swirl_field(pixel / 6.5, presentation_time(), speed * 1.6);
-#endif
 		vec3 reactive_tint = material_id == 12
 			? vec3(0.34, 0.42, 0.04)
 			: vec3(0.05, 0.26, 0.05);
@@ -2199,13 +2093,8 @@ vec4 apply_material_flair(
 		case 40:
 		{ // Mercury: swirling liquid-metal reflections and pin highlights
 		float t = presentation_time();
-#ifdef CYBER_BOUNDED_CROSSFADE
-		float swirl = shared_swirl_primary;
-		float detail = shared_swirl_secondary;
-#else
 		float swirl = swirl_field(pixel / 8.0, t, 0.16);
 		float detail = swirl_field(pixel / 3.5 + vec2(3.3, 8.1), t, 0.27);
-#endif
 		// Fake environment map: the warped field indexes a dark/bright horizon.
 		float env = smoothstep(0.30, 0.70, swirl + (detail - 0.5) * 0.35);
 		colour.rgb *= 0.46 + env * 0.78;
@@ -2260,11 +2149,7 @@ vec4 apply_material_flair(
 		// Decorative phase, not flow. Cement scales it by cure remaining;
 		// Paste projects no condition and keeps a constant, very gentle swell.
 		float wet = material_id == 30 ? condition : 1.0;
-#ifdef CYBER_BOUNDED_CROSSFADE
-		float settle = shared_swirl_primary;
-#else
 		float settle = swirl_field(pixel / 11.0, presentation_time(), 0.045);
-#endif
 		colour.rgb *= 0.86 + lump * 0.16;
 		colour.rgb *= 1.0 - 0.05 * wet + settle * 0.08 * wet;
 		if (material_id == 30) {
@@ -2281,11 +2166,7 @@ vec4 apply_material_flair(
 		float grain = cheap_hash(floor(pixel / 2.0));
 		float facet = triangle_wave((pixel.x * 1.3 + pixel.y * 0.7) / 3.0);
 		float crystal = step(0.78, cheap_hash(pixel + vec2(3.0, 17.0)));
-#ifdef CYBER_BOUNDED_CROSSFADE
-		float melt = shared_swirl_primary;
-#else
 		float melt = swirl_field(pixel / 8.0, presentation_time(), 0.05);
-#endif
 		colour.rgb *= 0.80 + grain * 0.18 + facet * 0.06;
 		colour.rgb *= 1.0 + (melt - 0.5) * 0.06 * (1.0 - crystal);
 		colour.rgb = mix(colour.rgb, vec3(0.80, 0.93, 0.98), crystal * 0.42);

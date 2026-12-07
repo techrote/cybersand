@@ -32,3 +32,8 @@ frontier. Focused branch restrictions and all populations/timeouts remain.
 
 Dated liquid, numerical and emission records describe implemented fixes and
 component proofs. Main, portable and final-source admission remain pending.
+
+The [7 December exact palette-noise correction](2026-12-07-palette-exact-noise.md)
+restores original fBm and swirl callsites after preserving the failed partial
+controls. Its unchanged original four-row/24-row proof is separate from startup,
+full-history numerical, Main, portable and final-source qualification.
