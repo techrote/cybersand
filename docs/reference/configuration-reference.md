@@ -793,6 +793,12 @@ Sources: [main.gd](../../godot/scripts/main.gd),
 | `MAX_PENDING_RENDER_PATCHES` | 256 before full-refresh recovery |
 | Pending render-byte recovery threshold | Greater than 2,097,152 bytes |
 | `RENDER_PATCH_METADATA_STRIDE` | 6 integers |
+| `CYBERSAND_PALETTE_FULL_HISTORY` | Experimental Main rendering contract: only exact `1` selects `CANONICAL_FULL_HISTORY`; default/off is `SELECTED_SHADER`, preserving P5's bounded previous colour on ANGLE and existing full previous finish on native OpenGL |
+
+The [rendering contract](../systems/material-appearance-and-rendering.md#definitive-admission-003-full-history-candidate)
+separates this experimental picture from ordinary cache reuse. `CYBERSAND_PALETTE_CACHE=0`
+disables reuse; it does not select a different rendering contract. In the explicit
+full-history experiment, side passes may still be required with reuse off.
 
 The 750 µs check excludes extraction and packet validation/copy/queueing; a single
 chunk can exceed it. Pending limits trigger recovery after accumulation and are

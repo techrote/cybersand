@@ -11,6 +11,16 @@ const MAX_TEXELS := 1048576
 # The physical raster, authoritative world and rectangle budgets are unchanged.
 const MAX_SIDE_TEXELS := 4194304
 
+enum RenderingContract { SELECTED_SHADER, CANONICAL_FULL_HISTORY }
+
+# Reuse preserves the selected program unless a caller explicitly requests the
+# experimental complete previous-finish contract. Driver/blend are not consent
+# to change the picture being compared or presented.
+var rendering_contract: RenderingContract = RenderingContract.SELECTED_SHADER
+
+static func contract_for_environment(value: String) -> RenderingContract:
+	return RenderingContract.CANONICAL_FULL_HISTORY if value == "1" else RenderingContract.SELECTED_SHADER
+
 var viewport: SubViewport
 var drawable: TextureRect
 var material: ShaderMaterial
@@ -141,7 +151,8 @@ func update(final_material: ShaderMaterial, plane: Texture2D, logical_view: Vect
 		and texels <= MAX_TEXELS and float(texels) < display_pixels.x * display_pixels.y * 0.75
 	# Follow the actual admitted program. Standalone consumers may explicitly
 	# select the known ANGLE variant on native OpenGL; no custom code is admitted.
-	var full_side_history: bool = source.shader != null and source.shader.code == \
+	var full_side_history: bool = rendering_contract == RenderingContract.CANONICAL_FULL_HISTORY \
+		and source.shader != null and source.shader.code == \
 		ShaderSelector.palette_for_driver(CanonicalPalette, ShaderSelector.ANGLE_DRIVER_NAME).code
 	var blend_value: Variant = source.get_shader_parameter("snapshot_blend")
 	# At the exact endpoint the original fragment never reads previous colour.
@@ -208,6 +219,8 @@ func update(final_material: ShaderMaterial, plane: Texture2D, logical_view: Vect
 
 func status() -> Dictionary:
 	return {"active": active, "reason": reason,
+		"rendering_contract": "canonical_full_history" if rendering_contract == RenderingContract.CANONICAL_FULL_HISTORY else "selected_shader",
+		"experimental_full_history": rendering_contract == RenderingContract.CANONICAL_FULL_HISTORY,
 		"size": viewport.size if is_instance_valid(viewport) else Vector2i.ZERO,
 		"logical_size": _logical_size, "shader_shared": material != null and source != null and material.shader == source.shader,
 		"side_active": _sides_active, "side_raster": _side_raster,

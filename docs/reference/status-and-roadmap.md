@@ -4,7 +4,7 @@ status: Current
 document-kind: reference
 scope: Current implementation map, unresolved correctness and policy decisions, and bounded next checkpoints
 canonical-for: [implementation-status, foundational-priorities, open-decisions]
-last-reviewed: 2026-12-05
+last-reviewed: 2026-12-06
 related-documents: [validation-evidence.md, invariants.md, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/development-claims-remediation-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
@@ -29,6 +29,18 @@ Web, thermodynamics and vehicle work must refresh from the actual admitted
 history and its qualified runtime after merge; this task grants no admission
 authority for those separate candidates.
 
+
+## Admission 003 rendering contracts — Draft/HOLD
+
+The [appearance contract](../systems/material-appearance-and-rendering.md#definitive-admission-003-full-history-candidate)
+preserves the selected shader for ordinary direct/cache rendering: P5's bounded
+previous colour on ANGLE and existing full previous finish on native OpenGL.
+Complete canonical previous-material history is a separate experimental contract,
+explicitly selected by `CYBERSAND_PALETTE_FULL_HISTORY=1` in Main and by the new
+full-history probes in setup. The [contract correction](../audits/2026-12-06-palette-rendering-contracts.md)
+retains both original P5 comparisons and the new canonical oracle/population;
+it grants no production integration or admission authority. Fresh joined-source
+and original platform gates remain required.
 
 ## Cumulative admission recovery 002 — 2026-12-04, Draft/HOLD
 

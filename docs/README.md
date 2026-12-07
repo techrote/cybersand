@@ -53,6 +53,11 @@ The [ADMISSION-003 ANGLE compile-graph checkpoint](audits/cumulative-foundation-
 records the bounded shader correction, positive compiler attribution and
 preliminary owner result while preserving all original admission gates and HOLD.
 
+The [selected-shader and experimental full-history contracts](systems/material-appearance-and-rendering.md#definitive-admission-003-full-history-candidate)
+keep ordinary P5 rendering as the default. The [dated contract correction](audits/2026-12-06-palette-rendering-contracts.md)
+records explicit successor opt-in, unchanged original comparisons and the
+separate canonical scientific population; it does not promote the successor.
+
 ## Cumulative native performance foundation
 
 [MAINLINE-CONVERGENCE-002 owner evaluation](operations/mainline-convergence-owner.md)

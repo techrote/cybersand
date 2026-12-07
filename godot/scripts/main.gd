@@ -2439,6 +2439,8 @@ func _ready() -> void:
 	# Godot renders sibling SubViewports in activation order. The palette
 	# samples the vapour target selected for this draw, so its cache must be
 	# created after both history targets, before the final root canvas.
+	_palette_presentation_cache.rendering_contract = PalettePresentationCache.contract_for_environment(
+		OS.get_environment("CYBERSAND_PALETTE_FULL_HISTORY"))
 	_palette_presentation_cache.initialize(self)
 	snapshot_blend_start_usec = Time.get_ticks_usec()
 	if latest_snapshot != null and initial_render_uploaded:
@@ -8671,9 +8673,9 @@ func update_shader_parameters() -> void:
 		)
 	var cache_screen: Transform2D = _world_view_screen_transform()
 	var cache_display := content_rect.size * Vector2(absf(cache_screen.x.x), absf(cache_screen.y.y))
-	# Cache-off still renders full previous-material history through physical
-	# side passes. Hidden and not-yet-installed worlds must retire those passes,
-	# not request an uncached presentation of the placeholder publication.
+	# The experimental full-history contract can retain physical side passes
+	# with cache reuse off. Hidden and not-yet-installed worlds retire all
+	# passes instead of presenting the placeholder publication.
 	if not world_view.is_visible_in_tree() or _initial_workbench_presentation_pending:
 		_palette_presentation_cache.disable("world_not_presented")
 	else:

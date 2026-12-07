@@ -51,11 +51,25 @@ retains the former stale ordering as an adverse control.
 
 **Experimental / Draft/HOLD:** the
 [admission candidate](../audits/cumulative-foundation-definitive-admission-003/README.md)
-uses separate current/previous material-finish passes for admitted HDR views
-while snapshots blend, then retires those passes at the settled endpoint.
-Main explicitly disables them for hidden or startup-pending publications.
-Cache-off comparisons retain full history through the physical side raster;
-they do not disable the required previous-side finish.
+has two explicit rendering contracts. The default `SELECTED_SHADER` contract
+preserves the selected shader's direct/cache picture: P5's bounded previous
+colour on ANGLE, and its existing full previous finish on native OpenGL. It does not
+substitute a complete previous-material finish merely because ANGLE and a
+nonendpoint blend are present. Original direct/cache and history-order probes
+retain this default contract.
+
+`CANONICAL_FULL_HISTORY` is an experimental successor. Main selects it only when
+`CYBERSAND_PALETTE_FULL_HISTORY=1`; unset, `0` and other values leave it off.
+This contract uses separate current/previous material-finish passes for admitted
+HDR views while snapshots blend, then retires them at the settled endpoint.
+Hidden and startup-pending publications disable the passes in either contract.
+Within the explicit full-history contract, cache-off comparisons retain complete
+history through the physical side raster. The new canonical full-history probes
+select that contract in setup; their frozen oracle, complete scientific rows and
+pixel limits are unchanged. The [contract correction and design choice](../audits/2026-12-06-palette-rendering-contracts.md)
+records the conflicting C comparisons and validation scope. Component proof does
+not authorize integration of this experimental successor into ordinary P5 or
+declare it production ready.
 
 Each side retains two opaque RGBA16F texels per logical sample. RGB remains
 half-float, explicitly rounded to nearest-even before side-target storage;

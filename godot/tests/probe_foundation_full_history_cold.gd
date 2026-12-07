@@ -18,6 +18,7 @@ func run() -> void:
 	var target := make_target()
 	target.material.shader = Selector.palette_for_driver(Palette, Selector.ANGLE_DRIVER_NAME)
 	var cache := Cache.new()
+	cache.rendering_contract = Cache.RenderingContract.CANONICAL_FULL_HISTORY
 	cache.initialize(target.viewport)
 	current = ImageTexture.create_from_image(fixture("architecture"))
 	previous = ImageTexture.create_from_image(fixture("architecture"))

@@ -121,6 +121,7 @@ func run() -> void:
 	var q_cache = helper_script.new()
 	q_cache.initialize(q_target.viewport)
 	var candidate_cache := Cache.new()
+	candidate_cache.rendering_contract = Cache.RenderingContract.CANONICAL_FULL_HISTORY
 	candidate_cache.initialize(candidate.viewport)
 	var arms := {"Q": {"target": q_target, "cache": q_cache},
 		"Candidate": {"target": candidate, "cache": candidate_cache, "full_history_expected": true}}

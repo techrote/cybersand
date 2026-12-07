@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "frozen_date": "2026-12-07",
+  "purpose": "Additive rendering-contract questions; the original general retrieval population is unchanged.",
+  "questions": [
+    {
+      "id": "PALETTE-CONTRACT-001",
+      "query": "Does ordinary P5 ANGLE rendering automatically select complete canonical previous material history?",
+      "canonical": ["systems/material-appearance-and-rendering.md"],
+      "facts": [
+        "The default SELECTED_SHADER contract preserves P5's bounded previous colour on ANGLE and its existing full previous finish on native OpenGL.",
+        "Main selects experimental CANONICAL_FULL_HISTORY only for CYBERSAND_PALETTE_FULL_HISTORY=1; this does not authorize production integration."
+      ],
+      "sources": ["../godot/scripts/palette_presentation_cache.gd", "../godot/scripts/main.gd"]
+    },
+    {
+      "id": "PALETTE-CONTRACT-002",
+      "query": "Which original direct cache comparisons and canonical full history tests must stay separate?",
+      "canonical": ["operations/testing-validation-and-replay.md"],
+      "facts": [
+        "Original prepass and viewport history comparisons use the default selected shader contract; direct sampling exact equality is independent of the helper.",
+        "New canonical probes explicitly select full history in setup while retaining their frozen oracle, 106-row population, grid and physical transport, and original pixel limits."
+      ],
+      "sources": ["../godot/tests/probe_foundation_palette_full_history.gd", "../godot/tests/test_palette_rendering_contract.gd"]
+    }
+  ]
+}

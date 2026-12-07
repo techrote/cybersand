@@ -57,6 +57,33 @@ are useful for this intermittent release path. The ordinary source-discovered
 Godot suite includes the focused resource case with its existing watchdog and
 strict exit/error policy.
 
+## Selected shader and experimental full history
+
+`test_palette_rendering_contract.gd` checks the default selected-shader contract,
+the exact `CYBERSAND_PALETTE_FULL_HISTORY=1` opt-in boundary and isolation between
+helper instances. It is a headless configuration regression, not a pixel proof.
+The [appearance contract](../systems/material-appearance-and-rendering.md#definitive-admission-003-full-history-candidate)
+owns the two rendering semantics and their experimental status.
+
+Run the unchanged `probe_foundation_palette_prepass.gd` and
+`probe_foundation_viewport_history.gd` comparisons with the default contract.
+They compare direct and cached output of the selected shader, including ANGLE's
+bounded previous colour, and retain their original populations and pixel limits.
+`probe_foundation_palette_sampling.gd` independently compares selected shader
+programs without a cache helper. Its exact-equality checks remain separate.
+
+The new `probe_foundation_palette_full_history.gd`,
+`probe_foundation_full_history_natural.gd` and
+`probe_foundation_full_history_cold.gd` explicitly select canonical full history
+in candidate setup. Their frozen oracle, 106-row scientific population and
+original limits are unchanged. Test both grid and physical side transport and
+retain cache-off, endpoint and adverse controls. Main uses this experimental
+contract only with the explicit environment opt-in; unset is ordinary P5.
+Component results and an explicitly opted-in Main run do not qualify an ordinary
+default run or authorize successor production integration. The
+[dated correction](../audits/2026-12-06-palette-rendering-contracts.md) records
+source identities, failures and actual validation separately.
+
 ## Which tests should a simulation change run?
 
 **Current inventory:** [native/tests/test_world.cpp](../../native/tests/test_world.cpp)

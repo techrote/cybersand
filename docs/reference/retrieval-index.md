@@ -4,11 +4,22 @@ status: Current
 document-kind: navigation
 scope: Question-to-canonical-document routes; detailed answers belong to the linked contracts
 canonical-for: []
-last-reviewed: 2026-12-02
+last-reviewed: 2026-12-07
 related-documents: [../README.md, retrieval-corpus.json, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/atlas-agent-runner.md, ../architecture/pressure-optimization.md]
 ---
 
 # Retrieval question index
+
+## Which rendering history contract does ordinary P5 use?
+
+The [appearance contract](../systems/material-appearance-and-rendering.md#definitive-admission-003-full-history-candidate)
+preserves the selected shader by default; Main requires the exact
+`CYBERSAND_PALETTE_FULL_HISTORY=1` opt-in for experimental canonical history.
+[Configuration](configuration-reference.md#desktop-presentation-and-pacing)
+separates this choice from cache reuse, and the [test guide](../operations/testing-validation-and-replay.md#selected-shader-and-experimental-full-history)
+keeps original P5 comparisons separate from the unchanged canonical scientific
+population. [Focused questions](retrieval-questions-palette-contracts.json) are
+additive to the original general population.
 
 ## Cumulative admission recovery 002 — Draft/HOLD
 

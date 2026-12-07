@@ -86,6 +86,7 @@ func run() -> void:
 	var candidate := make_target()
 	candidate.material.shader = Selector.palette_for_driver(Palette, Selector.ANGLE_DRIVER_NAME)
 	var cache := Cache.new()
+	cache.rendering_contract = Cache.RenderingContract.CANONICAL_FULL_HISTORY
 	cache.initialize(candidate.viewport)
 	current = ImageTexture.create_from_image(transition_plane(false, false, 0, "transition"))
 	previous = ImageTexture.create_from_image(transition_plane(false, true, 0, "transition"))
