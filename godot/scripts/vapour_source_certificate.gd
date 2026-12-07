@@ -200,7 +200,7 @@ func finish_publication(token: int, value: Texture2D, plane: Image, supported: b
 		invalidate()
 		return false
 	var payload: Image = _payload.get_ref() as Image if _payload != null else null
-	var accepted := supported and not _poisoned and _sources_absent \
+	var accepted: bool = supported and not _poisoned and _sources_absent \
 		and _plane_epoch == _begin_plane_epoch and _texture_epoch == _begin_texture_epoch + 1 \
 		and _texture != null and _texture.get_ref() == value and _same_plane(plane) \
 		and _texture_shape(value) and plane.get_data() == _expected_bytes \
