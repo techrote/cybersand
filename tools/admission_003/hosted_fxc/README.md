@@ -28,6 +28,19 @@ System identities are saved in a failed-by-default preflight receipt before
 artifact acquisition. Final checks retain earlier failures and verify both DLLs.
 No DLL is downloaded, copied, replaced or selected for production.
 
+Run 47851497406 matched the fixed SDK bytes, but its signature child exited 1
+without a retained verdict; all compiler calls remained unreached. Query failures
+now retain only bounded exception identifiers, HRESULT and private-stream byte
+counts/hashes before refusing. No raw messages, paths or stderr are exported, and
+an unavailable signature remains unknown rather than invalid or accepted.
+The signature child uses only the standard module directory adjacent to its
+System32 Windows PowerShell executable. A local command-discovery control refused
+the inherited PowerShell resolver path and found the exact standard security
+module with this child-only directory. That supports resolver isolation; it does
+not establish the unretained hosted exception. No global module setting changes.
+One subsequent read-only local 7705 signature control returned valid Microsoft
+Catalog metadata with unchanged file bytes. It does not attest hosted 9457.
+
 Original artifact 16046908232 from run 47787045760 supplies the authenticated
 205,071-byte HLSL `6d88b1d8...` and 589,072-byte pixel DXBC `ba5fc1af...` at
 product K `f48f890ed729fc280094c6e318bb9cda239e2142`, tree

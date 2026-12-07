@@ -241,6 +241,7 @@ def validate_sdk_compiler(info):
 
 
 SDK_SIGNATURE_COMMAND = r"""$ErrorActionPreference = 'Stop'
+try {
 $s = Microsoft.PowerShell.Security\Get-AuthenticodeSignature -LiteralPath $env:ADMISSION003_SDK_COMPILER_PATH
 $subject = $null; $thumbprint = $null
 if ($null -ne $s.SignerCertificate) {
@@ -248,6 +249,16 @@ if ($null -ne $s.SignerCertificate) {
     $thumbprint = [string]$s.SignerCertificate.Thumbprint
 }
 [pscustomobject]@{status=[string]$s.Status;subject=$subject;thumbprint=$thumbprint;signature_type=[string]$s.SignatureType} | Microsoft.PowerShell.Utility\ConvertTo-Json -Compress
+} catch {
+    $caught = $_
+    $errorType = [string]$caught.Exception.GetType().FullName
+    $errorId = [string]$caught.FullyQualifiedErrorId
+    if ($errorType -notmatch '^[A-Za-z0-9_.-]{1,256}$') { $errorType = 'unexported' }
+    if ($errorId -notmatch '^[A-Za-z0-9_.,-]{1,256}$') { $errorId = 'unexported' }
+    $code = $caught.Exception.HResult.ToString([System.Globalization.CultureInfo]::InvariantCulture)
+    [Console]::Out.WriteLine('{"query_error":{"exception_type":"' + $errorType + '","fully_qualified_error_id":"' + $errorId + '","hresult":' + $code + '}}')
+    exit 1
+}
 """
 
 
@@ -258,9 +269,33 @@ def observe_sdk_signature(children, path):
     require(path.resolve()==sdk_compiler_path().resolve() and sha(path)==SDK_SHA,
             'SDK bytes/path changed before signature query')
     powershell = system_directory()/'WindowsPowerShell/v1.0/powershell.exe'
+    modules = powershell.parent/'Modules'
+    require(modules.is_dir() and not modules.is_symlink() and modules.resolve()==modules.absolute(),
+            'System PowerShell module directory unavailable/aliased')
     reply = children.run([str(powershell), '-NoLogo', '-NoProfile', '-NonInteractive',
                           '-Command', SDK_SIGNATURE_COMMAND], timeout=30,
-                         additions={'ADMISSION003_SDK_COMPILER_PATH': str(path)})
+                         additions={'ADMISSION003_SDK_COMPILER_PATH': str(path),
+                                    'PSModulePath': str(modules)}, check=False)
+    if reply.returncode != 0:
+        # Retain only bounded machine identifiers. Messages, raw service streams,
+        # stack traces and paths remain private; failure never grants trust.
+        failure = {'query_failed': True, 'returncode': reply.returncode,
+                   'stdout_bytes': len(reply.stdout), 'stdout_sha256': digest(reply.stdout),
+                   'stderr_bytes': len(reply.stderr), 'stderr_sha256': digest(reply.stderr)}
+        try:
+            info = decode(reply.stdout) if len(reply.stdout) <= 16384 else None
+            error = info['query_error'] if type(info) is dict and set(info)=={'query_error'} else None
+            require(type(error) is dict and set(error)=={'exception_type','fully_qualified_error_id','hresult'}
+                    and type(error['exception_type']) is str
+                    and re.fullmatch('[A-Za-z0-9_.-]{1,256}',error['exception_type'])
+                    and type(error['fully_qualified_error_id']) is str
+                    and re.fullmatch('[A-Za-z0-9_.,-]{1,256}',error['fully_qualified_error_id'])
+                    and type(error['hresult']) is int and -(2**31) <= error['hresult'] < 2**31,
+                    'Unexportable signature-query diagnostic')
+            failure['error'] = error
+        except (ValueError, TypeError, KeyError):
+            failure['structured_error_unavailable'] = True
+        return failure
     require(len(reply.stdout)<=16384, 'Signature metadata bound exceeded')
     info = decode(reply.stdout)
     require(type(info) is dict and set(info)=={'status','subject','thumbprint','signature_type'}
@@ -270,6 +305,7 @@ def observe_sdk_signature(children, path):
 
 
 def validate_sdk_signature(info):
+    require(not info.get('query_failed'), 'SDK signature query failed; trust verdict unknown')
     attributes = {part.strip() for part in (info.get('subject') or '').split(',')}
     organizations = {part for part in attributes if part.startswith('O=')}
     common_names = {part for part in attributes if part.startswith('CN=')}

@@ -401,9 +401,10 @@ class SdkComparisonTests(unittest.TestCase):
     def test_signature_query_is_literal_scoped_bounded_and_fails_before_unpinned_child(self):
         with tempfile.TemporaryDirectory() as folder:
             root=Path(folder);sdk=root/"SDK's [x]"/'compiler.dll';sdk.parent.mkdir();sdk.write_bytes(b'not executable fixture')
+            (root/'System32/WindowsPowerShell/v1.0/Modules').mkdir(parents=True)
             calls=[]
             def fake(command,**kwargs):
-                calls.append((command,kwargs));return SimpleNamespace(stdout=json.dumps(valid_signature()).encode())
+                calls.append((command,kwargs));return SimpleNamespace(returncode=0,stderr=b'',stdout=json.dumps(valid_signature()).encode())
             with patch.object(c,'sdk_compiler_path',return_value=sdk),patch.object(c,'system_directory',return_value=root/'System32'), \
                     patch.object(c,'SDK_SHA',c.sha(sdk)):
                 info=c.observe_sdk_signature(SimpleNamespace(run=fake),sdk);c.validate_sdk_signature(info)
@@ -412,8 +413,10 @@ class SdkComparisonTests(unittest.TestCase):
                 self.assertEqual(command[1:5],['-NoLogo','-NoProfile','-NonInteractive','-Command'])
                 self.assertIn('Microsoft.PowerShell.Security\\Get-AuthenticodeSignature -LiteralPath',command[5])
                 self.assertNotIn(str(sdk),command[5]);self.assertEqual(kwargs['timeout'],30)
-                self.assertEqual(kwargs['additions'],{'ADMISSION003_SDK_COMPILER_PATH':str(sdk)})
+                self.assertEqual(kwargs['additions'],{'ADMISSION003_SDK_COMPILER_PATH':str(sdk),
+                    'PSModulePath':str(root/'System32/WindowsPowerShell/v1.0/Modules')})
                 self.assertFalse(kwargs.get('auth',False))
+                self.assertFalse(kwargs['check'])
                 with patch.object(c,'SDK_SHA','0'*64):
                     with self.assertRaises(ValueError):c.observe_sdk_signature(SimpleNamespace(run=fake),sdk)
                 self.assertEqual(len(calls),1)
@@ -428,6 +431,60 @@ class SdkComparisonTests(unittest.TestCase):
                        {'subject':'CN=Microsoft Windows, O=Microsoft Corporation, O=Evil'},
                        {'thumbprint':''},{'thumbprint':'not-hex'},{'signature_type':'Unknown'}]:
             with self.assertRaises(ValueError):c.validate_sdk_signature({**valid_signature(),**change})
+
+    def test_signature_query_failure_retains_only_bounded_error_identifiers(self):
+        with tempfile.TemporaryDirectory() as folder:
+            sdk=Path(folder)/'compiler.dll';sdk.write_bytes(b'not executable fixture')
+            (Path(folder)/'WindowsPowerShell/v1.0/Modules').mkdir(parents=True)
+            selected={'exception_type':'System.Management.Automation.CommandNotFoundException',
+                      'fully_qualified_error_id':'CouldNotAutoloadMatchingModule','hresult':-2146233087}
+            private=b'private path or service text must not be exported'
+            reply=SimpleNamespace(returncode=1,stdout=json.dumps({'query_error':selected}).encode(),stderr=private)
+            with patch.object(c,'sdk_compiler_path',return_value=sdk),patch.object(c,'SDK_SHA',c.sha(sdk)), \
+                    patch.object(c,'system_directory',return_value=Path(folder)):
+                info=c.observe_sdk_signature(SimpleNamespace(run=Mock(return_value=reply)),sdk)
+            self.assertEqual(info['error'],selected);self.assertEqual(info['stderr_sha256'],c.digest(private))
+            self.assertNotIn(private.decode(),json.dumps(info))
+            with self.assertRaisesRegex(ValueError,'trust verdict unknown'):c.validate_sdk_signature(info)
+
+    def test_signature_failure_does_not_export_malformed_or_private_error_payload(self):
+        with tempfile.TemporaryDirectory() as folder:
+            sdk=Path(folder)/'compiler.dll';sdk.write_bytes(b'not executable fixture')
+            (Path(folder)/'WindowsPowerShell/v1.0/Modules').mkdir(parents=True)
+            invalid=[b'not JSON',json.dumps({'query_error':{'exception_type':'C:/private/name',
+                'fully_qualified_error_id':'Secret','hresult':1}}).encode(),
+                json.dumps({'query_error':{'exception_type':'Safe','fully_qualified_error_id':'Safe','hresult':True}}).encode(),
+                b'x'*16385]
+            with patch.object(c,'sdk_compiler_path',return_value=sdk),patch.object(c,'SDK_SHA',c.sha(sdk)), \
+                    patch.object(c,'system_directory',return_value=Path(folder)):
+                for stdout in invalid:
+                    reply=SimpleNamespace(returncode=1,stdout=stdout,stderr=b'private')
+                    info=c.observe_sdk_signature(SimpleNamespace(run=Mock(return_value=reply)),sdk)
+                    self.assertTrue(info['structured_error_unavailable']);self.assertNotIn('error',info)
+                    self.assertNotIn('private',json.dumps(info));self.assertEqual(info['stdout_bytes'],len(stdout))
+
+    def test_actual_query_failure_receipt_precedes_refusal_and_all_later_calls(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder).resolve();output=root/'output'
+            (root/'System32/WindowsPowerShell/v1.0/Modules').mkdir(parents=True)
+            sdk=root/'Windows Kits/10/Redist/D3D/x64/d3dcompiler_47.dll';sdk.parent.mkdir(parents=True)
+            sdk.write_bytes(b'not executable SDK fixture')
+            sdk_info={'path':str(sdk),'sha256':c.sha(sdk),'bytes':sdk.stat().st_size,'file_version':c.SDK_VERSION}
+            reply=SimpleNamespace(returncode=1,stdout=b'{"query_error":{"exception_type":"System.Exception","fully_qualified_error_id":"Refused","hresult":-1}}',stderr=b'private')
+            fake=SimpleNamespace(rows=[],run=Mock(return_value=reply))
+            with patch.dict(os.environ,{'RUNNER_TEMP':str(root),'ProgramFiles(x86)':str(root),
+                    'GITHUB_ACTIONS':'true','GITHUB_RUN_ID':'123','GITHUB_SHA':'f'*40}), \
+                    patch.object(c.sys,'platform','win32'),patch.object(c,'Children',return_value=fake), \
+                    patch.object(c,'compiler_metadata',return_value=sdk_info),patch.object(c,'build_probe') as build, \
+                    patch.object(c,'system_directory',return_value=root/'System32'), \
+                    patch.multiple(c,SDK_SHA=c.sha(sdk),SDK_BYTES=sdk.stat().st_size):
+                code=c.execute(output,dt.datetime.now(dt.timezone.utc)+dt.timedelta(minutes=17),compare_sdk=True)
+            report=json.loads((output/'public/result.json').read_text())
+            self.assertEqual(code,1);self.assertEqual(fake.run.call_count,1);build.assert_not_called()
+            self.assertEqual(report['trials'],[]);self.assertIn('trust verdict unknown',report['errors'][0])
+            self.assertEqual(json.loads((output/'public/sdk-signature.json').read_text()),report['sdk_signature'])
+            self.assertEqual(report['sdk_compiler_before'],report['sdk_compiler_after'])
+            self.assertFalse((output/'public/preflight.json').exists())
 
     def test_untrusted_signature_is_retained_and_stops_before_service_build_or_compile(self):
         with tempfile.TemporaryDirectory() as folder:
