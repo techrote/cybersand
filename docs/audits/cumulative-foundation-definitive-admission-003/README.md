@@ -56,3 +56,7 @@ retains that compile boundary within one fragment. It preserves the original
 Strata opacity and scrolling-coordinate guards after authenticating their failed
 F campaign, and records a reproduced original failure plus targeted owner passes.
 Those results do not qualify the pending joined source or portable delivery.
+
+The [shared-fragment source registration](palette-source-seam-admission.md)
+connects those exact committed bytes without changing earlier protected scopes
+or granting runtime admission.

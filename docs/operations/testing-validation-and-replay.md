@@ -97,6 +97,17 @@ source identities, failures and actual validation separately.
 
 ## Which tests should a simulation change run?
 
+`test_workbench_paused_step_adoption.gd` checks controlled native Step completion
+before process-frame waiters, exact serial/generation/tick fences, stale/failure
+rejection, reentrancy and immutable payload lifetime. Its overridden material
+offer provides no actual GPU-upload or rendered-frame proof. Run the unchanged
+failure-containment and live-liquid-edit cases for actual native ownership and
+normal Step coverage, retaining their source-discovered contexts and bounds.
+The [dated component record](../audits/2026-12-07-paused-native-step-early-adoption.md)
+also retains a separate real-native early-path diagnostic. These observations do
+not replace the original 1,200-second Mature population, installed-world
+graphical readiness or portable launch acceptance.
+
 **Current inventory:** [native/tests/test_world.cpp](../../native/tests/test_world.cpp)
 contains 46 native tests at the coordinated issue #1/#2 checkpoint; [test_c_header.c](../../native/tests/test_c_header.c)
 checks C11 header inclusion. The Godot directory has 16 `test_*.gd` runners at that checkpoint.

@@ -114,6 +114,18 @@ serial checks prevent duplicate application. See
 [main `_physics_process`](../../godot/scripts/main.gd) and
 [Rapier `step`](../../godot/scripts/rapier_physics_bridge.gd).
 
+**Current source, qualification pending (2026-12-07):** a paused pending native
+Step without a physical actor session may adopt an already completed immutable
+publication in Main's existing physics callback, before later process-frame
+waiters inspect it. Copied generation, starting tick and exact request serial
+must agree with both publication and worker state. The early and ordinary
+`_process` paths share the complete snapshot consumer and failure reconciliation;
+duplicate, stale and reentrant consumption is refused. This adds no native or
+Rapier step, physical credit, rendered-frame acknowledgement or growth-clock
+change. The [bounded implementation record](../audits/2026-12-07-paused-native-step-early-adoption.md)
+separates component proof from the still-required original Mature and graphical
+admission populations.
+
 **Opt-in prototype, default off (2026-11-06):** with `set_lockstep_coupling(true)` the
 ordinary coupling path ticks only after a body publication newer than its
 previous tick's. It does not wait on the wall-clock deadline. Holds poll every

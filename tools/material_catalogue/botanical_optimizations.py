@@ -283,6 +283,12 @@ TRANSITIONS += (
      "to_lf_sha256": "7dafec1f96e39a7bf7a47555c1cf6f9523bfb5655f73a78dea079065b5faf94f",
      "record": "docs/audits/cumulative-foundation-definitive-admission-003/palette-transport-source-admission.md",
      "mission": FOUNDATION_DEFINITIVE_ADMISSION_MISSION},
+    {"path": "godot/shaders/material_palette.gdshader",
+     "source_commit": "881bcf2405a2c7f1fb9b2a924c2b2011ade6d2e1",
+     "from_lf_sha256": "7dafec1f96e39a7bf7a47555c1cf6f9523bfb5655f73a78dea079065b5faf94f",
+     "to_lf_sha256": "8f8c6021b259f9e5eddf2ddbd463796951cf8d13f5295e5b2d8da7b934a67349",
+     "record": "docs/audits/cumulative-foundation-definitive-admission-003/palette-source-seam-admission.md",
+     "mission": FOUNDATION_DEFINITIVE_ADMISSION_MISSION},
 )
 
 

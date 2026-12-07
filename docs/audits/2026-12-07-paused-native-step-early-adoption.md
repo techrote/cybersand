@@ -35,6 +35,14 @@ adoption latency without changing the selected laws or scientific work.
 
 ## Owner and lifetime contract
 
+Canonical mapping: the [threading contract](../architecture/simulation-tick-and-threading.md#current-desktop-worker-loop)
+owns callback order; [resource lifetimes](../architecture/data-ownership-and-lifetimes.md#who-may-mutate-each-resource)
+owns the copied fence and immutable payload; the
+[testing guide](../operations/testing-validation-and-replay.md#which-tests-should-a-simulation-change-run)
+routes the component and original native cases. No configuration, capacity,
+scientific requirement or [roadmap admission status](../reference/status-and-roadmap.md)
+is advanced by this component checkpoint.
+
 An already paused, stable native Step may capture its generation, starting tick
 and exact request serial as copied values. This fence grants earlier adoption;
 it adds no permission to execute a tick. When that fence cannot be established,
