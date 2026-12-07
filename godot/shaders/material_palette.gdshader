@@ -3345,160 +3345,11 @@ vec4 material_side_colour(sampler2D side_texture, vec2 logical_pixel) {
 
 #endif
 
-#ifndef CYBER_FULL_HISTORY_TRANSPORT
 void fragment() {
 	bool inside_view;
 	vec2 continuous_world_pixel;
 	vec2 cache_storage_pixel = vec2(0.0);
-	if (palette_cache_write_enabled) {
-		inside_view = true;
-		cache_storage_pixel = floor(UV * palette_cache_size_px * vec2(2.0, 1.0));
-		vec2 logical_sample = vec2(floor(cache_storage_pixel.x * 0.5), cache_storage_pixel.y);
-		continuous_world_pixel = palette_cache_origin_px
-			+ (logical_sample + vec2(0.5)) / palette_cache_samples_per_cell;
-	} else {
-	vec2 view_min = view_rect_uv.xy;
-	vec2 view_max = view_rect_uv.xy + view_rect_uv.zw;
-	inside_view = UV.x >= view_min.x && UV.y >= view_min.y
-		&& UV.x < view_max.x && UV.y < view_max.y;
-	vec2 raw_fitted_uv = (UV - view_min) / max(view_rect_uv.zw, vec2(0.000001));
-	vec2 fitted_uv = clamp(
-		raw_fitted_uv,
-		vec2(0.0),
-		vec2(0.999999)
-	);
-	// Select cells at the final raster. Retaining the exact snapped screen phase
-	// makes a one-pixel pan use identical arithmetic at the translated sample,
-	// even where fractional zoom places that sample on a world-cell boundary.
-	continuous_world_pixel = camera_origin_px + fitted_uv * view_size_px;
-	if (native_pixel_mapping_enabled) {
-		vec2 sample_position = floor(content_screen_origin + raw_fitted_uv * content_screen_size) + vec2(0.5);
-		// Clip in the same physical space as picking. UV roundoff at a fitted
-		// half-pixel edge must not drop the first column or leak the last row.
-		inside_view = all(greaterThanEqual(sample_position, content_screen_origin))
-			&& all(lessThan(sample_position, content_screen_origin + content_screen_size));
-		continuous_world_pixel = (sample_position - world_zero_screen) * world_units_per_screen_pixel;
-	}
-	}
-	vec2 world_pixel = floor(continuous_world_pixel);
-	vec2 cell_fraction = fract(continuous_world_pixel);
-	// Reuse the direct path's exact cell/subcell classification. Subtracting
-	// the cache origin before floor can round a value just below an integer
-	// onto the next cell, producing a raster seam on ANGLE.
-	vec2 cache_pixel = (world_pixel - palette_cache_origin_px) * palette_cache_samples_per_cell
-		+ floor(cell_fraction * palette_cache_samples_per_cell);
-	// Keep the built-in CanvasItem sample outside varying cache control flow.
-	// Its caller-selected filtering remains unchanged; named presentation
-	// samplers below use explicit level zero because none enable mip filtering.
-	vec2 world_uv = (world_pixel + vec2(0.5)) / world_size_px;
-	vec2 cell_sample = texture(TEXTURE, world_uv).rg;
-	bool cached = palette_cache_enabled && !palette_cache_write_enabled && inside_view
-		&& all(greaterThanEqual(cache_pixel, vec2(0.0)))
-		&& all(lessThan(cache_pixel, palette_cache_size_px));
-	if (cached) {
-		ivec2 storage_pixel = ivec2(cache_pixel) * ivec2(2, 1);
-		vec3 cached_rgb = texelFetch(palette_cache_texture, storage_pixel, 0).rgb;
-		float cached_alpha = texelFetch(palette_cache_texture, storage_pixel + ivec2(1, 0), 0).r;
-		COLOR = vec4(cached_rgb, cached_alpha);
-	} else {
-	int stored_material_id = int(floor(cell_sample.r * 255.0 + 0.5));
-	float condition = cell_sample.g;
-	int material_id = displayed_material_id(
-		stored_material_id,
-		condition,
-		world_pixel,
-		cell_fraction,
-		false
-	);
-	vec4 colour = material_colour(inside_view ? material_id : 0,
-		inside_view ? condition : 0.0, world_pixel, false);
-	// Once interpolation has reached its endpoint the previous publication
-	// cannot affect the result. Keep the transition path unchanged below it,
-	// including live condition/LUT edits and previous-side neighbourhood reads.
-	if (inside_view && snapshot_blend != 1.0) {
-		vec2 previous_cell_sample = textureLod(previous_world_texture, world_uv, 0.0).rg;
-		int previous_stored_material_id = int(floor(previous_cell_sample.r * 255.0 + 0.5));
-		float previous_condition = previous_cell_sample.g;
-		int previous_material_id = displayed_material_id(
-			previous_stored_material_id,
-			previous_condition,
-			world_pixel,
-			cell_fraction,
-			true
-		);
-		if (previous_material_id != material_id && (
-				is_temporally_smoothed_material(material_id)
-				|| is_temporally_smoothed_material(previous_material_id))) {
-#ifdef CYBER_BOUNDED_CROSSFADE
-			// ANGLE only: fade from the base colour, so the full finish inlines once.
-			int previous_flair;
-			vec4 previous_colour = material_base_colour(
-				previous_material_id, previous_condition, world_pixel, previous_flair);
-#else
-			vec4 previous_colour = material_colour(previous_material_id, previous_condition, world_pixel, true);
-#endif
-			colour = mix(previous_colour, colour, snapshot_blend);
-		}
-	}
-	if (material_id == 0 && inside_view) {
-		// Growth, sparks, embers and fumes sample the current publication at
-		// most nine cells away. Vapour can outlive the originating material.
-		vec2 sample_origin = clamp(world_pixel, vec2(0.0), world_size_px - vec2(1.0));
-		bool outside_sources = ambient_bounds_valid && (
-			any(lessThan(sample_origin, ambient_source_bounds.xy - vec2(9.0))) ||
-			any(greaterThanEqual(sample_origin, ambient_source_bounds.zw + vec2(9.0))));
-		bool outside_particles = particle_bounds_valid && (
-			any(lessThan(sample_origin, particle_source_bounds.xy - vec2(9.0))) ||
-			any(greaterThanEqual(sample_origin, particle_source_bounds.zw + vec2(9.0))));
-		if (ambient_sources_absent || outside_sources || particle_sources_absent || outside_particles) {
-			colour = apply_vapour_trail(colour, world_pixel);
-		} else {
-			colour = apply_ambient_particles(colour, world_pixel);
-		}
-	}
-
-	vec2 player_max = player_origin_px + player_size_px;
-	bool inside_player = world_pixel.x >= player_origin_px.x
-		&& world_pixel.y >= player_origin_px.y
-		&& world_pixel.x < player_max.x
-		&& world_pixel.y < player_max.y;
-	if (inside_view && inside_player) {
-		colour = player_colour;
-	}
-
-	bool inside_test_body = inside_rigid_body(
-		world_pixel,
-		rigid_body_data_0,
-		rigid_body_rotation_0
-	) || inside_rigid_body(
-		world_pixel,
-		rigid_body_data_1,
-		rigid_body_rotation_1
-	) || inside_rigid_body(
-		world_pixel,
-		rigid_body_data_2,
-		rigid_body_rotation_2
-	);
-	if (inside_view && inside_test_body) {
-		colour = rigid_body_colour;
-	}
-
-	if (palette_cache_write_enabled) {
-		// Alpha=1 stores the raw payload through the unchanged canvas blend.
-		// Separate alpha storage preserves transparent and HDR values.
-		COLOR = int(cache_storage_pixel.x) % 2 == 0
-			? vec4(colour.rgb, 1.0) : vec4(colour.a, 0.0, 0.0, 1.0);
-	} else {
-		COLOR = colour;
-	}
-	}
-}
-
-#else
-void fragment() {
-	bool inside_view;
-	vec2 continuous_world_pixel;
-	vec2 cache_storage_pixel = vec2(0.0);
+#ifdef CYBER_FULL_HISTORY_TRANSPORT
 	vec2 side_storage_pixel = vec2(0.0);
 	vec2 side_raster_sample = vec2(0.0);
 	if (palette_side_write_enabled) {
@@ -3548,6 +3399,40 @@ void fragment() {
 	}
 	vec2 world_pixel = floor(continuous_world_pixel);
 	vec2 cell_fraction = fract(continuous_world_pixel);
+#else
+	if (palette_cache_write_enabled) {
+		inside_view = true;
+		cache_storage_pixel = floor(UV * palette_cache_size_px * vec2(2.0, 1.0));
+		vec2 logical_sample = vec2(floor(cache_storage_pixel.x * 0.5), cache_storage_pixel.y);
+		continuous_world_pixel = palette_cache_origin_px
+			+ (logical_sample + vec2(0.5)) / palette_cache_samples_per_cell;
+	} else {
+	vec2 view_min = view_rect_uv.xy;
+	vec2 view_max = view_rect_uv.xy + view_rect_uv.zw;
+	inside_view = UV.x >= view_min.x && UV.y >= view_min.y
+		&& UV.x < view_max.x && UV.y < view_max.y;
+	vec2 raw_fitted_uv = (UV - view_min) / max(view_rect_uv.zw, vec2(0.000001));
+	vec2 fitted_uv = clamp(
+		raw_fitted_uv,
+		vec2(0.0),
+		vec2(0.999999)
+	);
+	// Select cells at the final raster. Retaining the exact snapped screen phase
+	// makes a one-pixel pan use identical arithmetic at the translated sample,
+	// even where fractional zoom places that sample on a world-cell boundary.
+	continuous_world_pixel = camera_origin_px + fitted_uv * view_size_px;
+	if (native_pixel_mapping_enabled) {
+		vec2 sample_position = floor(content_screen_origin + raw_fitted_uv * content_screen_size) + vec2(0.5);
+		// Clip in the same physical space as picking. UV roundoff at a fitted
+		// half-pixel edge must not drop the first column or leak the last row.
+		inside_view = all(greaterThanEqual(sample_position, content_screen_origin))
+			&& all(lessThan(sample_position, content_screen_origin + content_screen_size));
+		continuous_world_pixel = (sample_position - world_zero_screen) * world_units_per_screen_pixel;
+	}
+	}
+	vec2 world_pixel = floor(continuous_world_pixel);
+	vec2 cell_fraction = fract(continuous_world_pixel);
+#endif
 	// Reuse the direct path's exact cell/subcell classification. Subtracting
 	// the cache origin before floor can round a value just below an integer
 	// onto the next cell, producing a raster seam on ANGLE.
@@ -3558,7 +3443,11 @@ void fragment() {
 	// samplers below use explicit level zero because none enable mip filtering.
 	vec2 world_uv = (world_pixel + vec2(0.5)) / world_size_px;
 	vec2 cell_sample = texture(TEXTURE, world_uv).rg;
-	bool cached = palette_cache_enabled && !palette_cache_write_enabled && !palette_side_write_enabled && inside_view
+	bool cached = palette_cache_enabled && !palette_cache_write_enabled
+#ifdef CYBER_FULL_HISTORY_TRANSPORT
+		&& !palette_side_write_enabled
+#endif
+		&& inside_view
 		&& all(greaterThanEqual(cache_pixel, vec2(0.0)))
 		&& all(lessThan(cache_pixel, palette_cache_size_px));
 	if (cached) {
@@ -3576,6 +3465,7 @@ void fragment() {
 		cell_fraction,
 		false
 	);
+#ifdef CYBER_FULL_HISTORY_TRANSPORT
 	vec2 side_pixel = palette_side_raster
 		? floor(side_raster_sample) - floor(content_screen_origin) : cache_pixel;
 	bool side_available = palette_side_read_enabled && !palette_side_write_enabled && inside_view
@@ -3599,13 +3489,23 @@ void fragment() {
 	} else if (side_available && !palette_side_raster) {
 		colour = material_side_colour(palette_side_current_texture, side_pixel);
 	} else {
-		colour = material_colour(inside_view ? material_id : 0,
-			inside_view ? condition : 0.0, world_pixel, false);
+		colour =
+#else
+	vec4 colour =
+#endif
+	material_colour(inside_view ? material_id : 0,
+		inside_view ? condition : 0.0, world_pixel, false);
+#ifdef CYBER_FULL_HISTORY_TRANSPORT
 	}
+#endif
 	// Once interpolation has reached its endpoint the previous publication
 	// cannot affect the result. Keep the transition path unchanged below it,
 	// including live condition/LUT edits and previous-side neighbourhood reads.
-	if (!palette_side_write_enabled && inside_view && snapshot_blend != 1.0) {
+	if (
+#ifdef CYBER_FULL_HISTORY_TRANSPORT
+		!palette_side_write_enabled &&
+#endif
+		inside_view && snapshot_blend != 1.0) {
 		vec2 previous_cell_sample = textureLod(previous_world_texture, world_uv, 0.0).rg;
 		int previous_stored_material_id = int(floor(previous_cell_sample.r * 255.0 + 0.5));
 		float previous_condition = previous_cell_sample.g;
@@ -3619,24 +3519,35 @@ void fragment() {
 		if (previous_material_id != material_id && (
 				is_temporally_smoothed_material(material_id)
 				|| is_temporally_smoothed_material(previous_material_id))) {
+#ifdef CYBER_FULL_HISTORY_TRANSPORT
 			vec4 previous_colour;
 			if (side_available) {
 				previous_colour = material_side_colour(palette_side_previous_texture, side_pixel);
 			} else {
+#endif
 #ifdef CYBER_BOUNDED_CROSSFADE
 			// ANGLE only: fade from the base colour, so the full finish inlines once.
 			int previous_flair;
+#endif
+#ifndef CYBER_FULL_HISTORY_TRANSPORT
+			vec4
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
 			previous_colour = material_base_colour(
 				previous_material_id, previous_condition, world_pixel, previous_flair);
 #else
 			previous_colour = material_colour(previous_material_id, previous_condition, world_pixel, true);
 #endif
+#ifdef CYBER_FULL_HISTORY_TRANSPORT
 			}
+#endif
 
 			colour = mix(previous_colour, colour, snapshot_blend);
 		}
 	}
+#ifdef CYBER_FULL_HISTORY_TRANSPORT
 	if (!palette_side_write_enabled) {
+#endif
 	if (material_id == 0 && inside_view) {
 		// Growth, sparks, embers and fumes sample the current publication at
 		// most nine cells away. Vapour can outlive the originating material.
@@ -3680,11 +3591,14 @@ void fragment() {
 		colour = rigid_body_colour;
 	}
 
+#ifdef CYBER_FULL_HISTORY_TRANSPORT
 	}
 	if (palette_side_write_enabled) {
 		COLOR = int(side_storage_pixel.x) % 2 == 0
 			? vec4(material_side_rgb_payload(colour.rgb), 1.0) : vec4(material_side_alpha_payload(colour.a), 1.0);
-	} else if (palette_cache_write_enabled) {
+	} else
+#endif
+	if (palette_cache_write_enabled) {
 		// Alpha=1 stores the raw payload through the unchanged canvas blend.
 		// Separate alpha storage preserves transparent and HDR values.
 		COLOR = int(cache_storage_pixel.x) % 2 == 0
@@ -3694,4 +3608,3 @@ void fragment() {
 	}
 	}
 }
-#endif

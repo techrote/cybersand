@@ -50,3 +50,9 @@ The [explicit full-history shader boundary](2026-12-07-explicit-full-history-sha
 keeps ordinary P5 rendering separate at compilation as well as at helper setup.
 Its source/headless component record does not substitute for actual graphical,
 portable, scientific or final-source admission.
+
+The [7 December Strata source-seam correction](2026-12-07-strata-source-seams.md)
+retains that compile boundary within one fragment. It preserves the original
+Strata opacity and scrolling-coordinate guards after authenticating their failed
+F campaign, and records a reproduced original failure plus targeted owner passes.
+Those results do not qualify the pending joined source or portable delivery.

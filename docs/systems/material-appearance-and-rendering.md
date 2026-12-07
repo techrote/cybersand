@@ -62,10 +62,12 @@ substitute a complete previous-material finish merely because ANGLE and a
 nonendpoint blend are present. Original direct/cache and history-order probes
 retain this default contract.
 
-The shader now excludes full-history side uniforms, half-float transport and
-side-resolution branches from ordinary compilation. Its ordinary fragment is
-the retained P5 fragment; the experimental fragment retains the qualified
-admission-003 transport. `CYBER_FULL_HISTORY_TRANSPORT` selects that separate
+The shader excludes full-history side uniforms, half-float transport and
+side-resolution branches from ordinary compilation. One raw fragment preserves
+the unique final-colour and native-pixel coordinate seams used by Strata and
+the original scrolling control. Its preprocessed ordinary program retains P5;
+the preprocessed experimental program retains admission-003 transport.
+`CYBER_FULL_HISTORY_TRANSPORT` selects that separate
 ANGLE program only through the explicit selector/helper contract. Each contract
 shares its selected Shader resource across final and cache consumers; active
 experimental side consumers share that same experimental resource. Native
@@ -73,6 +75,10 @@ OpenGL keeps the original source resource and complete previous-side finish.
 This changes the compile boundary without rewriting material or noise math.
 The [dated source and component record](../audits/cumulative-foundation-definitive-admission-003/2026-12-07-explicit-full-history-shader.md)
 separates these checks from pending startup and application qualification.
+The [single-fragment correction](../audits/cumulative-foundation-definitive-admission-003/2026-12-07-strata-source-seams.md)
+records the failed split-source consumers, unchanged source guards and bounded
+owner-platform regression results. Selector, source-retirement and helper
+contracts remain the same.
 
 `CANONICAL_FULL_HISTORY` is an experimental successor. Main selects it only when
 `CYBERSAND_PALETTE_FULL_HISTORY=1`; unset, `0` and other values leave it off.
