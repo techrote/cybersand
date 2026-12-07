@@ -6,7 +6,7 @@ status: Current
 scope: Current resource owners, mutation windows, publication retirement and allocation limits; proposed resources are explicitly separated
 keywords: [ownership, lifetime, chunks, immutable lease, render handoff, body mask, queue]
 related-documents: [simulation-tick-and-threading.md, rendering-and-gameplay-bridges.md, ../reference/interfaces-and-message-contracts.md, ../reference/invariants.md]
-last-reviewed: 2026-11-27
+last-reviewed: 2026-12-07
 ---
 
 # Data ownership and lifetimes
@@ -225,6 +225,7 @@ but must not touch live scene-tree or Rapier objects.
 | Physical projectile and processor state | `CyberPhysicalUsableRuntime` on the exclusive native-world owner; no live body or scene object crosses the boundary | 64 projectiles, 16 active objects globally and four per actor; bounded per-actor/per-processor history retains stock, age, cycles and cooldown across physical pickup/redeployment |
 | Body samples and observations | Adapter owns copied samples and native transient occupancy; results are copied into publication | Mask rebuilt at coupling preparation; sample IDs identify result application |
 | Godot CPU image and textures | Main thread validates patches and updates resources | Application lifetime; upload never borrows mutable World bytes |
+| Optional zero-source vapour certificate | Main thread alone classifies the copied R8/RG8 image and observes its own full ImageTexture publication | Weak image, texture and upload-payload identities; one synchronous Resource.changed epoch and unchanged immutable bytes are required. Pair replacement and owner exit retire signal bindings. Unknown mutation or scope refuses the optimization; the proof never clears existing vapour history or owns native World storage |
 | Compiled procedural recipe, field graph and prepared modules | Immutable `generation::Generator`, independent of World | Jobs retain shared ownership; replacing the caller's recipe cannot mutate existing jobs |
 | Typed spatial graph, geometry and prepared region assignment | Immutable `generation::SpatialGraph`; copied typed parameters, routes and bounded complete solver results | No per-cell context or mutable World access; transforms and derivatives resample absolute-coordinate functions |
 | Semantic hierarchy, sockets, routes and constraint receipts | Immutable `generation::GrammarPlan`, prepared before rasterization for a finite world-anchored region window | Stable owner/rule/slot identities are separate from recipe revisions; chunks query complete plans without resident-neighbor negotiation |

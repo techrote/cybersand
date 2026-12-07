@@ -298,7 +298,8 @@ or replay.
   denser; Smoke's last lifetime thins from the wisps inward. A presentation-only
   **vapour afterimage** ([material_vapour_trail.gdshader](../../godot/shaders/material_vapour_trail.gdshader),
   `setup_vapour_trail_pipeline`/`update_vapour_trail` in [main.gd](../../godot/scripts/main.gd))
-  ping-pongs two half-float view-sized SubViewports once per rendered frame. Each
+  maintains two half-float view-sized SubViewports and ping-pongs at most once
+  per rendered frame. Each
   keeps the brighter of current Steam/Smoke coverage and the reprojected, risen,
   bilinearly diffused previous frame, decayed with 0.42 s / 0.65 s e-folding times;
   the palette draws the remainder over Empty cells. It reads the same immutable
@@ -313,6 +314,28 @@ or replay.
   nothing. `set_vapour_trail_enabled(false)` stops both viewport updates and sets
   palette strength to zero; re-enabling starts from current gas. This persistent
   quality hook remains separate from the user-facing glow control.
+
+  **Current source candidate / Draft / HOLD:** Main may omit an exactly zero
+  vapour pass only before history has ever become possible since the existing
+  reset. Its private [source certificate](../../godot/scripts/vapour_source_certificate.gd)
+  admits an owned R8/RG8 ImageTexture publication in ordinary Main/SharedWorkbench
+  with full mode selected, including its default, whose entire ID plane excludes
+  Smoke 4 and Steam 22. Legacy Main and auto-mode fallback remain ineligible.
+  The proof is independent of the optional
+  ambient-particle classifier and does not classify condition bytes as IDs.
+  It requires the known palette's actual strength to remain zero, canonical
+  trail shaders and actual current-texture bindings. Unknown, scripted, foreign,
+  headless, blit, ring and atomic-submission paths keep normal rendering.
+
+  Each admitted image is bounded to 4,194,304 pixels and 8,388,608 source bytes;
+  this is not an aggregate memory or scan/copy-traffic budget. Exceeding it
+  refuses the optimization without limiting the World. Full
+  classification never clears existing history. Partial patches only revoke
+  or preserve a prior absence proof, and a separately checked immutable full
+  upload is still required. Once gas or unknown history is possible, normal
+  seeding, decay and camera reprojection continue until the existing real reset.
+  The [dated source and validation record](../audits/cumulative-foundation-definitive-admission-003/vapour-zero-source.md)
+  keeps local component evidence, failed controls and final-source gates separate.
 
   The desktop owner's `render_world_generation` is retained with the exact
   render bytes. An accepted upload from a new World/reset generation clears the

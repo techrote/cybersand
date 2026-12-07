@@ -6,10 +6,17 @@ status: Current
 scope: Desktop, Web and native stage ordering, fixed quanta, failure behavior and permitted thread access
 keywords: [fixed tick, desktop worker, Web synchronous, Rapier order, character order, tick failure, backlog]
 related-documents: [data-ownership-and-lifetimes.md, determinism-and-boundary-transfers.md, rigid-body-and-cellular-coupling.md, ../operations/web-threading.md]
-last-reviewed: 2026-11-18
+last-reviewed: 2026-12-07
 ---
 
 # Simulation tick and threading
+
+The optional [zero-source vapour proof](../systems/material-appearance-and-rendering.md)
+is main-thread presentation work over an accepted copied image and its immutable
+upload. It schedules no native or Rapier work, changes no simulation deadline,
+backlog, Step credit or publication acknowledgement, and introduces no worker
+access to Godot resources. It may omit only an exactly zero history pass under
+the rendering contract; all unknown cases retain the ordinary presentation path.
 
 ## PLAY native worker observation and reference measurements
 

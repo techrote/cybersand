@@ -60,3 +60,9 @@ Those results do not qualify the pending joined source or portable delivery.
 The [shared-fragment source registration](palette-source-seam-admission.md)
 connects those exact committed bytes without changing earlier protected scopes
 or granting runtime admission.
+
+The [zero-source vapour source and validation record](vapour-zero-source.md)
+describes a bounded private main-thread certificate over actual copied material
+bytes and owned full uploads. It preserves gas seeding, existing history and
+all unknown fallbacks. Component evidence and retained negative controls supply
+no hosted startup, Mature, publication or final-source admission result.

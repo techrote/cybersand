@@ -97,6 +97,18 @@ source identities, failures and actual validation separately.
 
 ## Which tests should a simulation change run?
 
+`test_vapour_zero_source_certificate.gd` checks the private main-thread proof's
+full-plane classification, immutable upload identity, mutation epochs, weak
+lifetime, refusal and bounded capacity. It is a headless protocol test.
+`test_vapour_zero_source_render.gd` requires actual rendering and compares the
+certified zero case with unchanged rendered zero output, then exercises source
+arrival, sticky history, reset/resize and foreign/scripted bindings. Neither
+replaces the unchanged vapour pipeline, material presentation, camera, liquid
+shutdown or whole-application populations. The
+[dated record](../audits/cumulative-foundation-definitive-admission-003/vapour-zero-source.md)
+distinguishes explicit physical ANGLE controls from the original platform
+registrations, retains failures and records the outstanding exact-source gates.
+
 `test_workbench_step_completion_admission.gd` checks a completed ticking
 publication followed by a ticket-bound admission without an intervening idle
 publication. Its copied packets retain `paused=false` and no paused-only cell

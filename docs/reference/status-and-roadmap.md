@@ -47,6 +47,13 @@ separate experimental variant. Source and headless component checks establish
 the selection boundary; they do not close the failed literal 60-second
 graphical predicate or the separate original 90-second portable launch gates.
 
+The [zero-source vapour candidate](../audits/cumulative-foundation-definitive-admission-003/vapour-zero-source.md)
+adds a bounded main-thread proof for omitting an exactly zero afterimage pass.
+It changes no shader arithmetic, native work, physics, clock or original gate.
+Local protocol/pixel checks and a source-supported eligibility path do not prove
+hosted startup, Mature completion or a performance benefit; those gates remain
+required at the eventual joined source. PR #966 remains Draft/HOLD.
+
 ## Cumulative admission recovery 002 — 2026-12-04, Draft/HOLD
 
 [PR #896](https://github.com/techrote/cybersand/pull/896) recovers #895's unpublished

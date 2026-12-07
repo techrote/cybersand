@@ -21,6 +21,12 @@ keeps original P5 comparisons separate from the unchanged canonical scientific
 population. [Focused questions](retrieval-questions-palette-contracts.json) are
 additive to the original general population.
 
+The same [appearance contract](../systems/material-appearance-and-rendering.md)
+owns when an ordinary full-image publication can prove zero vapour contribution.
+The [lifetime table](../architecture/data-ownership-and-lifetimes.md) and
+[test guide](../operations/testing-validation-and-replay.md) distinguish that
+private proof from native authority, sticky history and final-source qualification.
+
 ## Cumulative admission recovery 002 — Draft/HOLD
 
 The [recovery register](../audits/cumulative-production-admission-recovery-002/README.md)
