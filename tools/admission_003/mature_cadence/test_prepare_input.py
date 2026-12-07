@@ -6,6 +6,7 @@ import io
 import json
 import os
 from pathlib import Path
+import subprocess
 from types import SimpleNamespace
 import tempfile
 import unittest
@@ -13,6 +14,8 @@ from unittest.mock import patch
 import zipfile
 import prepare_hosted_input as p
 import run_diagnostic as c
+
+REAL_GIT_CONTROL = None
 
 
 def deadline():
@@ -78,17 +81,77 @@ class PrepareTests(unittest.TestCase):
 
     def test_clone_only_changes_local_new_clone_settings_and_exact_detached_source(self):
         with tempfile.TemporaryDirectory() as d:
-            setup = Path(d);calls = []
-            def git(_root, *args):return (c.SOURCE if args[-1] == 'HEAD' else c.TREE).encode()
-            with patch.object(p, 'run', side_effect=lambda command, *_a, **_kw:calls.append(command)), patch.object(c, 'git', side_effect=git):
+            setup = Path(d).resolve();calls = []
+            def clone(command, *_a, **_kw):
+                calls.append(command)
+                if command[:2] == ['git', 'clone']:(Path(command[-1]) / '.git').mkdir(parents=True)
+            with patch.object(p, 'run', side_effect=clone), patch.object(p, 'describe_clone', return_value={'status': 'passed'}):
                 source = p.clone_measured(setup, deadline())
             self.assertEqual(calls, [
                 ['git', 'clone', '--shared', '--no-checkout', '--', str(c.APPARATUS), str(source)],
                 ['git', '-C', str(source), 'config', '--local', 'core.longpaths', 'true'],
                 ['git', '-C', str(source), 'lfs', 'install', '--local'],
-                ['git', '-C', str(source), 'checkout', '--detach', c.SOURCE]])
-            with patch.object(p, 'run'), patch.object(c, 'git', return_value=b'wrong'):
-                with self.assertRaisesRegex(ValueError, 'clone identity'):p.clone_measured(setup, deadline())
+                ['git', '-C', str(source), 'checkout', '--detach', c.SOURCE],
+                ['git', '-C', str(source), 'sparse-checkout', 'disable'],
+                ['git', '-C', str(source), 'read-tree', '--reset', '-u', c.SOURCE]])
+            with patch.object(p, 'run', side_effect=AssertionError('Do not reuse an existing clone')):
+                with self.assertRaisesRegex(ValueError, 'new inside exclusive'):p.clone_measured(setup, deadline())
+
+    def test_clone_layout_retains_missing_policy_or_raw_drift_and_fails_closed(self):
+        for mutation in ('none', 'missing', 'changed', 'sparse'):
+            with self.subTest(mutation=mutation), tempfile.TemporaryDirectory() as d:
+                setup = Path(d).resolve();source = setup / 'measured-K';source.mkdir();policy = source / p.POLICY
+                policy.parent.mkdir(parents=True);raw = b'{"original-policy":true}\n'
+                if mutation != 'missing':policy.write_bytes(b'changed' if mutation == 'changed' else raw)
+                def git(_root, *args):
+                    if args == ('rev-parse', 'HEAD'):return c.SOURCE.encode()
+                    if args == ('rev-parse', 'HEAD^{tree}'):return c.TREE.encode()
+                    if args == ('config', '--bool', '--get', 'core.sparseCheckout'):return b'true' if mutation == 'sparse' else b'false'
+                    if args == ('config', '--bool', '--get', 'core.sparseCheckoutCone'):raise subprocess.CalledProcessError(1, ['synthetic-config'])
+                    if args == ('ls-tree', '-r', '-z', c.SOURCE):return b'100644 blob ' + b'1' * 40 + b'\t' + p.POLICY.encode() + b'\0'
+                    if args == ('show', c.SOURCE + ':' + p.POLICY):return raw
+                    if args == ('rev-parse', c.SOURCE + ':' + p.POLICY):return b'1' * 40
+                    self.fail('Unexpected clone layout read')
+                with patch.object(c, 'git', side_effect=git):
+                    if mutation == 'none':self.assertEqual(p.describe_clone(source, setup)['status'], 'passed')
+                    else:
+                        with self.assertRaisesRegex(ValueError, 'layout authentication'):p.describe_clone(source, setup)
+                layout = c.read(setup / 'clone-layout.json');self.assertEqual(layout['status'], 'passed' if mutation == 'none' else 'failed')
+                if mutation == 'missing':
+                    self.assertEqual(layout['missing_or_aliased_count'], 1);self.assertEqual(layout['missing_paths'], [p.POLICY])
+                    self.assertIsNone(layout['policy']['actual_sha256'])
+                if mutation == 'changed':self.assertFalse(layout['policy']['matched'])
+
+    def test_real_standalone_sparse_git_source_materializes_complete_owned_clone(self):
+        global REAL_GIT_CONTROL
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d).resolve();repo = root / 'repository';repo.mkdir();setup = root / 'setup';setup.mkdir();home = root / 'isolated-git-home';home.mkdir()
+            (repo / '.gitattributes').write_text('*.json text eol=lf\n', encoding='utf-8')
+            policy = repo / p.POLICY;policy.parent.mkdir(parents=True);policy.write_bytes(b'{"tiny-policy":true}\n')
+            tools = repo / 'tools/owned.txt';tools.parent.mkdir();tools.write_bytes(b'tiny tools\n')
+            adapter = p.IsolatedPopen(root / 'metadata-profiles', subprocess.Popen)
+            def forward(*a, **kw):
+                kw['env'] = p.child_env(kw.get('env'));kw['env']['HOME'] = str(home)
+                return adapter(*a, **kw)
+            with patch.object(subprocess, 'Popen', new=forward):
+                for command in (['git', 'init', str(repo)], ['git', '-C', str(repo), 'add', '--all'],
+                        ['git', '-C', str(repo), '-c', 'user.name=Diagnostic fixture', '-c', 'user.email=fixture@example.invalid', '-c', 'commit.gpgSign=false', 'commit', '-m', 'tiny immutable control'],
+                        ['git', '-C', str(repo), 'sparse-checkout', 'set', '--cone', 'tools']):p.run(command, deadline())
+                self.assertTrue((repo / '.git').is_dir());self.assertFalse(policy.exists())
+                commit = c.git(repo, 'rev-parse', 'HEAD').decode().strip();tree = c.git(repo, 'rev-parse', 'HEAD^{tree}').decode().strip()
+                with patch.object(c, 'APPARATUS', repo), patch.object(c, 'SOURCE', commit), patch.object(c, 'TREE', tree):
+                    clone = p.clone_measured(setup, deadline())
+            layout = c.read(setup / 'clone-layout.json')
+            self.assertEqual(layout['status'], 'passed');self.assertTrue(layout['policy']['matched'])
+            self.assertEqual(layout['missing_or_aliased_count'], 0);self.assertEqual(layout['tracked_non_gitlink_count'], 3)
+            self.assertEqual((clone / p.POLICY).read_bytes(), b'{"tiny-policy":true}\n');self.assertEqual(layout['configuration']['core.sparseCheckout'], 'false')
+            self.assertFalse(policy.exists());self.assertFalse(adapter.diagnostic_errors)
+            self.assertTrue(all(row['command'][0] == 'git' for row in adapter.rows))
+            self.assertEqual(len({path for row in adapter.rows for path in row['profiles'].values()}), 7 * len(adapter.rows))
+            REAL_GIT_CONTROL = {'schema': 'cybersand.mature-cadence.tiny-git-control.v1', 'source_is_standalone_sparse_repo': True,
+                'source_policy_absent_before_and_after': True, 'layout': layout, 'commands': [row['command'] for row in adapter.rows],
+                'metadata_children': len(adapter.rows), 'seven_profile_roots_unique': True, 'network_or_engine_calls': 0,
+                'notice': 'Synthetic Git fixture only; not a reproduction of the unresolved hosted omission or application qualification.'}
 
     def test_apparatus_requires_every_committed_helper_and_exact_blob_bytes(self):
         with tempfile.TemporaryDirectory() as d:
@@ -189,22 +252,30 @@ class PrepareTests(unittest.TestCase):
                 with self.assertRaises(ValueError):p.prepare(args)
             self.assertFalse(args.setup_root.exists())
 
-    def _mock_prepare(self, root, *, fail=False, observer_errors=False):
+    def _mock_prepare(self, root, *, fail=False, observer_errors=False, missing_layout=False):
         setup = root / 'setup';control = root / 'control';source = setup / 'measured-K'
         args = SimpleNamespace(setup_root=setup, controller_output=control, deadline_utc=deadline().isoformat())
         identity = {'apparatus_commit': 'c' * 40, 'apparatus_tree': 'd' * 40,
                     'apparatus_files': {name: '1' * 64 for name in c.REQUIRED_APPARATUS}}
         artifact = {'path': 'synthetic.zip', 'metadata': 'synthetic-api.json', 'metadata_sha256': '2' * 64}
         adapter = SimpleNamespace(diagnostic_errors=[{'error': 'synthetic observer failure'}] if observer_errors else [], __call__=lambda *_a, **_kw:None)
+        def clone(_setup, _deadline):
+            source.mkdir()
+            c.save(setup / 'clone-layout.json', {'status': 'failed' if missing_layout else 'passed', 'source_root': str(source),
+                'commit': c.SOURCE, 'tree': c.TREE, 'missing_or_aliased_count': 1 if missing_layout else 0,
+                'policy': {'matched': not missing_layout}, 'errors': ['missing critical policy'] if missing_layout else []})
+            return source
         with contextlib.ExitStack() as stack:
+            loader = stack.enter_context(patch.object(c, 'load_original_modules', return_value=object()))
             for context in (patch.object(p.sys, 'platform', 'win32'), patch.dict(os.environ, RUNNER_TEMP=str(root), GITHUB_RUN_ID='123', GITHUB_RUN_ATTEMPT='1', GH_TOKEN='synthetic-secret'),
-                    patch.object(p, 'apparatus_identity', return_value=(identity, {'matched': True})), patch.object(p, 'clone_measured', return_value=source),
+                    patch.object(p, 'apparatus_identity', return_value=(identity, {'matched': True})), patch.object(p, 'clone_measured', side_effect=clone),
                     patch.object(p, 'acquire_artifact', side_effect=ValueError('synthetic artifact refusal') if fail else lambda *_a: (dict(artifact), root / 'extracted', {'authenticated': True})),
                     patch.object(p, 'materialize', return_value=(object(), {'pinned': True}, {'tracked': 'unchanged'})),
                     patch.object(p, 'acquire_engine', return_value=(setup / 'official.zip', {'authenticated': True})),
                     patch.object(c, 'apparatus_snapshot', return_value={'matched': True}), patch.object(p, 'IsolatedPopen', return_value=adapter),
                     contextlib.redirect_stdout(io.StringIO())):stack.enter_context(context)
             result = p.prepare(args)
+            if missing_layout:loader.assert_not_called()
         return result, c.read(setup / 'prepare-result.json'), setup, control
 
     def test_success_writes_exact_controller_schema_hash_and_no_control_output(self):
@@ -224,6 +295,13 @@ class PrepareTests(unittest.TestCase):
                 self.assertEqual(result, 1);self.assertEqual(report['status'], 'failed');self.assertFalse(control.exists())
                 if failure == 'artifact':self.assertFalse((setup / 'controller-input.json').exists())
                 self.assertNotIn('synthetic-secret', json.dumps(report))
+
+    def test_clone_layout_failure_is_recorded_before_original_loader(self):
+        with tempfile.TemporaryDirectory() as d:
+            result, report, setup, control = self._mock_prepare(Path(d), missing_layout=True)
+            self.assertEqual(result, 1);self.assertEqual(report['failure_phase'], 'clone_materialization_and_layout')
+            self.assertEqual(c.read(setup / 'clone-layout.json')['status'], 'failed')
+            self.assertFalse((setup / 'controller-input.json').exists());self.assertFalse(control.exists())
 
 
 if __name__ == '__main__':

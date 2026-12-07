@@ -24,6 +24,9 @@ ENGINE_SIZE = 83764371
 ENGINE_SHA512 = ('41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e'
                  '6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9')
 REPO = 'repos/techrote/cybersand'
+POLICY = 'godot/tests/support/ci_execution_policy.json'
+MAX_TRACKED = 20000
+MAX_MISSING_DETAILS = 64
 
 
 def child_env(base=None):
@@ -86,14 +89,72 @@ def apparatus_identity():
     return identity, observed
 
 
+def describe_clone(source, setup):
+    """Retain bounded worktree proof before importing any original module."""
+    receipt = setup / 'clone-layout.json'
+    c.require(not receipt.exists(), 'Clone layout receipt must be new')
+    result = {'schema': 'cybersand.mature-cadence.clone-layout.v1', 'status': 'failed',
+              'source_root': str(source), 'expected_commit': c.SOURCE, 'expected_tree': c.TREE,
+              'commit': None, 'tree': None, 'configuration': {}, 'errors': [],
+              'underlying_prior_hosted_omission_cause': 'unresolved; this is an explicit materialization guard'}
+    try:
+        c.require(source.resolve() == source.absolute() and source.parent == setup.resolve() and source.is_dir(), 'Clone escaped exclusive setup root')
+        result['commit'] = c.git(source, 'rev-parse', 'HEAD').decode().strip()
+        result['tree'] = c.git(source, 'rev-parse', 'HEAD^{tree}').decode().strip()
+        c.require(result['commit'] == c.SOURCE and result['tree'] == c.TREE, 'Fresh measured clone identity differs')
+        for key in ('core.sparseCheckout', 'core.sparseCheckoutCone'):
+            try:value = c.git(source, 'config', '--bool', '--get', key).decode().strip()
+            except subprocess.CalledProcessError as error:
+                if error.returncode != 1:raise
+                value = None
+            c.require(value in (None, 'true', 'false'), 'Unsupported specific clone configuration')
+            result['configuration'][key] = value
+        c.require(result['configuration']['core.sparseCheckout'] != 'true', 'Measured clone remains sparse')
+        rows = [row for row in c.git(source, 'ls-tree', '-r', '-z', c.SOURCE).split(b'\0') if row]
+        c.require(0 < len(rows) <= MAX_TRACKED, 'Tracked clone inventory exceeds declared bound')
+        missing = [];present = 0;gitlinks = 0;observed = []
+        for row in rows:
+            left, raw_name = row.split(b'\t', 1);mode, kind, oid = left.decode().split();name = raw_name.decode('utf-8')
+            if mode == '160000':gitlinks += 1;continue
+            c.require(kind == 'blob', 'Unexpected non-gitlink tree entry')
+            path = source / name
+            good = mode in ('100644', '100755') and path.is_file() and not path.is_symlink() and path.resolve() == path.absolute()
+            observed.append({'path': name, 'mode': mode, 'blob': oid, 'regular_present': good})
+            if good:present += 1
+            else:missing.append(name)
+        result.update(tracked_non_gitlink_count=len(observed), present_regular_count=present,
+                      excluded_gitlink_count=gitlinks, missing_or_aliased_count=len(missing),
+                      missing_paths=missing[:MAX_MISSING_DETAILS], missing_paths_truncated=len(missing) > MAX_MISSING_DETAILS,
+                      tracked_presence_sha256=hashlib.sha256(json.dumps(observed, sort_keys=True).encode()).hexdigest())
+        raw = c.git(source, 'show', c.SOURCE + ':' + POLICY)
+        actual = source / POLICY
+        policy = {'path': POLICY, 'committed_blob': c.git(source, 'rev-parse', c.SOURCE + ':' + POLICY).decode().strip(),
+                  'committed_sha256': hashlib.sha256(raw).hexdigest(), 'actual_sha256': c.sha(actual) if actual.is_file() else None}
+        policy['matched'] = policy['actual_sha256'] == policy['committed_sha256'];result['policy'] = policy
+        c.require(not missing and policy['matched'], 'Measured clone tracked files or critical policy are incomplete/changed')
+        result['status'] = 'passed'
+    except Exception as error:
+        result['errors'].append(type(error).__name__ + ': ' + str(error))
+    finally:c.save(receipt, result)
+    c.require(result['status'] == 'passed', 'Clone layout authentication failed: ' + '; '.join(result['errors']))
+    return result
+
+
 def clone_measured(setup, deadline):
+    setup = setup.absolute()
     destination = setup / 'measured-K'
+    c.require(setup.resolve() == setup and setup.is_dir() and destination.resolve() == destination and not destination.exists()
+              and not setup.is_relative_to(c.APPARATUS) and not c.APPARATUS.is_relative_to(setup), 'Clone must be new inside exclusive setup root')
     run(['git', 'clone', '--shared', '--no-checkout', '--', str(c.APPARATUS), str(destination)], deadline)
+    c.require(destination.resolve() == destination and destination.is_dir() and destination.parent == setup
+              and (destination / '.git').is_dir() and not (destination / '.git').is_symlink()
+              and (destination / '.git').resolve() == (destination / '.git').absolute(), 'Fresh clone escaped owned setup root')
     run(['git', '-C', str(destination), 'config', '--local', 'core.longpaths', 'true'], deadline)
     run(['git', '-C', str(destination), 'lfs', 'install', '--local'], deadline)
     run(['git', '-C', str(destination), 'checkout', '--detach', c.SOURCE], deadline)
-    c.require(c.git(destination, 'rev-parse', 'HEAD').decode().strip() == c.SOURCE
-              and c.git(destination, 'rev-parse', 'HEAD^{tree}').decode().strip() == c.TREE, 'Fresh measured clone identity differs')
+    run(['git', '-C', str(destination), 'sparse-checkout', 'disable'], deadline)
+    run(['git', '-C', str(destination), 'read-tree', '--reset', '-u', c.SOURCE], deadline)
+    describe_clone(destination, setup)
     return destination
 
 
@@ -113,8 +174,8 @@ def acquire_artifact(kind, setup, deadline):
                             'api_digest': api['digest'], 'zip_crc_checked': True}
 
 
-def materialize(source, native, rapier, setup):
-    api = c.load_original_modules(source)
+def materialize(source, native, rapier, setup, *, api=None):
+    if api is None:api = c.load_original_modules(source)
     identity = importlib.import_module('native_candidate_identity')
     c.require(Path(identity.__file__).resolve() == (source / 'tools/ci/native_candidate_identity.py').resolve(), 'Native verifier loaded from wrong source')
     native_identity = identity.verify(source, native)
@@ -150,7 +211,7 @@ def prepare(args):
     deadline = deadline_value(args.deadline_utc)
     setup, controller_output = validate_paths(args.setup_root, args.controller_output, os.environ['RUNNER_TEMP'])
     setup.mkdir(parents=True);adapter = IsolatedPopen(setup, subprocess.Popen)
-    report = {'schema': 'cybersand.mature-cadence.hosted-preparation.v1', 'status': 'preparing', 'errors': [],
+    report = {'schema': 'cybersand.mature-cadence.hosted-preparation.v1', 'status': 'preparing', 'phase': 'initializing', 'errors': [],
               'actual_run_id': run_id, 'actual_run_attempt': attempt, 'controller_output': str(controller_output),
               'engine_calls': 0, 'application_admission_credit': False, 'disposition': 'Experimental / Draft / HOLD'}
     identity = None
@@ -158,14 +219,28 @@ def prepare(args):
         kw['env'] = child_env(kw.get('env'));return adapter(*a, **kw)
     try:
         with patch.object(subprocess, 'Popen', new=forward):
+            report['phase'] = 'apparatus_authentication'
             identity, report['apparatus_before'] = apparatus_identity()
+            report['phase'] = 'clone_materialization_and_layout'
             source = clone_measured(setup, deadline);report['source_root'] = str(source)
+            report['clone_layout'] = c.read(setup / 'clone-layout.json')
+            layout = report['clone_layout']
+            c.require(layout.get('status') == 'passed' and layout.get('source_root') == str(source)
+                      and layout.get('commit') == c.SOURCE and layout.get('tree') == c.TREE
+                      and layout.get('missing_or_aliased_count') == 0 and layout.get('policy', {}).get('matched') is True,
+                      'Retained clone layout does not establish complete exact-K inputs')
             artifacts = {};extracted = {};report['artifacts'] = {}
             for kind in c.ARTIFACTS:
+                report['phase'] = 'producer_' + kind + '_authentication'
                 artifacts[kind], extracted[kind], report['artifacts'][kind] = acquire_artifact(kind, setup, deadline)
-            api, report['runtime_identity'], tracked = materialize(source, extracted['native'], extracted['rapier'], setup)
+            report['phase'] = 'original_module_import'
+            api = c.load_original_modules(source)
+            report['phase'] = 'runtime_materialization'
+            api, report['runtime_identity'], tracked = materialize(source, extracted['native'], extracted['rapier'], setup, api=api)
             report['tracked_source_and_runtime'] = tracked
+            report['phase'] = 'engine_archive_acquisition'
             archive, report['engine_archive'] = acquire_engine(setup, deadline, api)
+            report['phase'] = 'controller_input_creation'
             data = {'schema': 'cybersand.mature-cadence.controller-input.v1', 'source_commit': c.SOURCE, 'source_tree': c.TREE,
                     'producer_run': c.PRODUCER_RUN, 'producer_attempt': 1, 'actual_run_id': run_id, 'actual_run_attempt': attempt,
                     **identity, 'source_inputs': {c.SCRIPT: c.FIXTURE, c.RECIPE: c.RECIPE_SHA}, 'artifacts': artifacts,
@@ -175,14 +250,16 @@ def prepare(args):
             path = setup / 'controller-input.json';c.save(path, data)
             report.update(input=str(path), input_sha256=c.sha(path), status='passed')
             (setup / 'controller-input.sha256').write_text(report['input_sha256'] + '\n', encoding='ascii')
+            report['phase'] = 'completed'
     except Exception as error:
-        report['status'] = 'failed';report['errors'].append(type(error).__name__ + ': ' + str(error))
+        report['status'] = 'failed';report['failure_phase'] = report['phase'];report['errors'].append(type(error).__name__ + ': ' + str(error))
     finally:
         if identity is not None:
             with patch.object(subprocess, 'Popen', new=forward):report['apparatus_after'] = c.apparatus_snapshot(identity)
-            if not report['apparatus_after']['matched']:report['status'] = 'failed';report['errors'].append('Apparatus changed during setup')
+            if not report['apparatus_after']['matched']:
+                report['status'] = 'failed';report.setdefault('failure_phase', 'apparatus_final_check');report['errors'].append('Apparatus changed during setup')
         report['process_environment_observer_errors'] = adapter.diagnostic_errors
-        if adapter.diagnostic_errors:report['status'] = 'failed'
+        if adapter.diagnostic_errors:report['status'] = 'failed';report.setdefault('failure_phase', 'profile_receipt_check')
         c.save(setup / 'prepare-result.json', report)
     # This small machine-readable result contains no environment or service output.
     print(json.dumps({k: report[k] for k in ('status', 'controller_output', 'source_root', 'input', 'input_sha256') if k in report}))
