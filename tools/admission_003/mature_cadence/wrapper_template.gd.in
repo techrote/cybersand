@@ -1,0 +1,341 @@
+extends "res://tests/test_megaflora_performance_app.gd"
+
+# External diagnostic only. Original application fixture and production resources
+# are inherited unchanged. This observer grants no work, ACK or acceptance.
+const DIAG_SOURCE := "f48f890ed729fc280094c6e318bb9cda239e2142"
+const DIAG_TREE := "c0bf426660a3f42c82275b1ccc7f4233bdc58888"
+const DIAG_FIXTURE_SHA := "329a9b224f91ff1766d2c7718e39c759e8d30b8731e627d1eca6e04021173c40"
+const DIAG_MAX_STATES := 2048
+const DIAG_MAX_STEPS := 128
+const DIAG_MAX_PHYSICS := 2048
+const DIAG_WINDOWS := [
+	{"id":"growth-early","phase":"growth","trigger_tick":64,"ticks":256,"max_usec":10000000},
+	{"id":"growth-middle","phase":"growth","trigger_tick":16384,"ticks":256,"max_usec":10000000},
+	{"id":"rest-before-cut","phase":"mature-before-cut","trigger_step":1,"steps":32,"max_usec":20000000},
+	{"id":"damage-early","phase":"damage-response","trigger_step":1,"steps":32,"max_usec":20000000},
+	{"id":"damage-later","phase":"damage-response","trigger_step":256,"steps":32,"max_usec":20000000}
+]
+
+class DiagnosticCallbacks:
+	extends Node
+	var fixture_owner
+	func _process(_delta: float) -> void:
+		fixture_owner._diag_poll()
+	func _physics_process(_delta: float) -> void:
+		fixture_owner._diag_physics_callback()
+
+var _diag_dir := ""
+var _diag_input: Dictionary = {}
+var _diag_index: Array[Dictionary] = []
+var _diag_started: Dictionary = {}
+var _diag_phase_steps: Dictionary = {}
+var _diag_window: Dictionary = {}
+var _diag_trace_ref: WeakRef
+var _diag_worker_ref: WeakRef
+var _diag_host
+var _diag_connection: Callable
+var _diag_owns_connection := false
+var _diag_states := 0
+var _diag_steps := 0
+var _diag_physics := 0
+var _diag_states_dropped := 0
+var _diag_steps_dropped := 0
+var _diag_physics_dropped := 0
+var _diag_observer_total_usec := 0
+var _diag_observer_max_usec := 0
+
+func _initialize() -> void:
+	# Configuration work precedes original deferred run, never a capture window.
+	_diag_dir = OS.get_environment("CYBERSAND_MATURE_CADENCE_DIR")
+	var input_path := OS.get_environment("CYBERSAND_MATURE_CADENCE_INPUT")
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(input_path)) if not input_path.is_empty() else null
+	if not parsed is Dictionary or not _diag_dir.is_absolute_path() \
+			or parsed.get("schema")!="cybersand.mature-cadence.input.v1" \
+			or parsed.get("source_commit")!=DIAG_SOURCE or parsed.get("source_tree")!=DIAG_TREE \
+			or OS.get_environment("CYBERSAND_SOURCE_REVISION")!=DIAG_SOURCE \
+			or FileAccess.get_sha256("res://tests/test_megaflora_performance_app.gd")!=DIAG_FIXTURE_SHA \
+			or parsed.get("fixture_sha256")!=DIAG_FIXTURE_SHA \
+			or parsed.get("recipe_sha256")!=FileAccess.get_sha256(FIXTURE_PATH) \
+			or parsed.get("wrapper_sha256")!=FileAccess.get_sha256(get_script().resource_path):
+		push_error("Mature diagnostic setup identity/configuration refused; original case not instantiated")
+		quit(1)
+		return
+	_diag_input = parsed
+	if DirAccess.make_dir_recursive_absolute(_diag_dir)!=OK:
+		push_error("Mature diagnostic output directory unavailable")
+		quit(1)
+		return
+	super._initialize()
+	var observer := DiagnosticCallbacks.new()
+	observer.fixture_owner = self
+	root.add_child(observer)
+	_diag_write_index()
+
+func progress_observation(phase: String, force: bool = false) -> void:
+	# Close before the original named readback/census frontier; do not modify
+	# the original phase field, progress call, sampling or recipe behavior.
+	if not _diag_window.is_empty() and phase!=_diag_window.definition.phase:
+		_diag_finish_window("original_phase_frontier")
+	super.progress_observation(phase,force)
+
+func _diag_scalar_dict(value: Variant) -> Dictionary:
+	var copied: Dictionary = {}
+	if not value is Dictionary: return copied
+	for key: Variant in value:
+		var item: Variant = value[key]
+		if item is bool or item is int or item is String or item is StringName:
+			copied[str(key)] = item
+		elif item is float:
+			copied[str(key)] = item if is_finite(item) else null
+	return copied
+
+func _diag_snapshot() -> Dictionary:
+	var snapshot: Variant = host.get("latest_snapshot") if is_instance_valid(host) else null
+	if snapshot==null: return {}
+	return {"generation":snapshot.physics_world_generation,"tick":snapshot.tick_index,"serial":snapshot.serial,
+		"native_started_usec":snapshot.last_native_tick_started_usec,
+		"native_completed_usec":snapshot.last_native_tick_completed_usec,
+		"native_world_generation":snapshot.last_native_tick_world_generation,
+		"published_usec":snapshot.published_usec,"handoff_usec":snapshot.worker_handoff_usec,
+		"main_received_usec":host.get("_cadence_received_usec"),
+		"simulation_failed":snapshot.simulation_failed,
+		"snapshot_publication_time_ms":snapshot.snapshot_publication_time_ms,
+		"step_serial":snapshot.lab_context.get("workbench_step_serial",-1),
+		"published_lab_scalar_flags":_diag_scalar_dict(snapshot.lab_context),
+		"paused":snapshot.paused,"backend":snapshot.backend_name}
+
+func _diag_state() -> Dictionary:
+	var state: Dictionary = worker.paint_state() if worker!=null else {}
+	var row := {"snapshot":_diag_snapshot(),"generation":state.get("generation",-1),
+		"paint_state_scalar_flags":_diag_scalar_dict(state),
+		"starting_tick":state.get("tick",-1),"paint_paused":state.get("paused",null),
+		"process_frames":Engine.get_process_frames(),"drawn_frames":Engine.get_frames_drawn(),
+		"host_paused":host.paused if is_instance_valid(host) else null,
+		"physical_actor_session_present":is_instance_valid(host) and host.get("physical_actor_session")!=null,
+		"step_serial":bench.step_serial if is_instance_valid(bench) else -1,
+		"step_requested":bench.step_requested if is_instance_valid(bench) else null,
+		"step_pending":bench.step_pending if is_instance_valid(bench) else null,
+		"fence":_diag_scalar_dict(bench.get("_native_step_admission")) if is_instance_valid(bench) else {},
+		"terminal_disposition":_diag_scalar_dict(state.get("paused_step_disposition",{})),
+		"completion_ready":_diag_scalar_dict(state.get("paused_step_completion_ready",{})),
+		"upload":_diag_scalar_dict(host.get("_cadence_upload")) if is_instance_valid(host) else {},
+		"states_dropped":_diag_states_dropped,"steps_dropped":_diag_steps_dropped,
+		"physics_dropped":_diag_physics_dropped}
+	return row
+
+func _diag_event(event: String, data: Dictionary, category: String = "") -> void:
+	var trace: Variant = _diag_trace_ref.get_ref() if _diag_trace_ref!=null else null
+	if _diag_window.is_empty() or trace==null or not trace.active: return
+	if category=="state":
+		if _diag_states>=DIAG_MAX_STATES:
+			_diag_states_dropped += 1
+			return
+		_diag_states += 1
+	elif category=="step":
+		if _diag_steps>=DIAG_MAX_STEPS:
+			_diag_steps_dropped += 1
+			return
+		_diag_steps += 1
+	elif category=="physics":
+		if _diag_physics>=DIAG_MAX_PHYSICS:
+			_diag_physics_dropped += 1
+			return
+		_diag_physics += 1
+	data["event"] = event
+	data["time_usec"] = Time.get_ticks_usec()
+	data["window_id"] = _diag_window.id
+	data["phase"] = _diag_window.definition.phase
+	trace.observe_event(data)
+
+func _diag_begin_window(definition: Dictionary) -> void:
+	if not _diag_window.is_empty() or _diag_started.has(definition.id): return
+	_diag_started[definition.id] = true # Refusal is not retried.
+	var state: Dictionary = worker.paint_state()
+	var record := {"id":definition.id,"definition":definition.duplicate(true),"status":"opening",
+		"start_tick":state.get("tick",-1),"generation":state.get("generation",-1),
+		"phase_step_first":int(_diag_phase_steps.get(definition.phase,0)),"opening_usec":Time.get_ticks_usec()}
+	_diag_index.append(record)
+	_diag_write_index() # Outside the capture; all such overhead remains on case clock.
+	var trace: Variant = host.get("workbench_pose_trace")
+	var connection := Callable(host,"_cadence_frame_post_draw")
+	if trace==null or trace.active or RenderingServer.frame_post_draw.is_connected(connection):
+		record.status = "refused_existing_recorder_or_connection"
+		_diag_write_index()
+		return
+	var metadata := _diag_input.duplicate(true)
+	metadata["window_id"] = definition.id
+	metadata["window_definition"] = definition.duplicate(true)
+	metadata["diagnostic_only"] = true
+	metadata["physical_session_fabricated"] = false
+	metadata["hold_counts_are_cumulative"] = true
+	metadata["trace_boundaries_can_wake_idle_wait"] = true
+	if not trace.begin(metadata):
+		record.status = "refused_main_recorder"
+		_diag_write_index()
+		return
+	if not worker.begin_render_cadence_trace():
+		record.status = "refused_worker_recorder"
+		record["owned_empty_main_capture"] = trace.finish()
+		_diag_write_index()
+		return
+	var connected: int = RenderingServer.frame_post_draw.connect(connection)
+	if connected!=OK:
+		var owned_worker_capture: Dictionary = worker.finish_render_cadence_trace()
+		record.status = "refused_signal_connection"
+		record["owned_partial_capture"] = trace.finish(owned_worker_capture)
+		_diag_write_index()
+		return
+	_diag_trace_ref = weakref(trace)
+	_diag_worker_ref = weakref(worker)
+	_diag_host = host
+	_diag_connection = connection
+	_diag_owns_connection = true
+	_diag_states = 0; _diag_steps = 0; _diag_physics = 0
+	_diag_states_dropped = 0; _diag_steps_dropped = 0; _diag_physics_dropped = 0
+	_diag_observer_total_usec = 0; _diag_observer_max_usec = 0
+	record.status = "open"
+	record["started_usec"] = Time.get_ticks_usec()
+	_diag_window = record
+	_diag_event("mature_observer_state",_diag_state(),"state")
+
+func _diag_finish_window(reason: String) -> void:
+	if _diag_window.is_empty(): return
+	var trace: Variant = _diag_trace_ref.get_ref() if _diag_trace_ref!=null else null
+	var traced_worker: Variant = _diag_worker_ref.get_ref() if _diag_worker_ref!=null else null
+	if not is_instance_valid(_diag_host) or trace==null or traced_worker==null:
+		_diag_window.status = "owner_retired_before_observer_finish"
+		_diag_window["coverage_complete"] = false
+	else:
+		var final_state := _diag_state()
+		final_state["observer_final_state"] = true
+		_diag_event("mature_observer_state",final_state) # Mandatory uncapped custom footer; underlying cap still applies.
+		if _diag_owns_connection and RenderingServer.frame_post_draw.is_connected(_diag_connection):
+			RenderingServer.frame_post_draw.disconnect(_diag_connection)
+		var finish_began := Time.get_ticks_usec()
+		var worker_capture: Dictionary = traced_worker.finish_render_cadence_trace()
+		var worker_finished := Time.get_ticks_usec()
+		var capture: Dictionary = trace.finish(worker_capture)
+		_diag_window["worker_capture"] = {"generation":worker_capture.generation,
+			"started_usec":worker_capture.started_usec,"ended_usec":worker_capture.ended_usec,
+			"events":worker_capture.events.size(),"capacity":worker_capture.capacity,"dropped":worker_capture.dropped}
+		_diag_window["capture"] = capture
+		_diag_window["drain_wall_usec"] = worker_finished-finish_began
+		_diag_window["finish_and_write_wall_usec"] = Time.get_ticks_usec()-worker_finished
+		_diag_window.status = "closed" if capture.get("status")=="saved" else "write_error"
+	_diag_window["reason"] = reason
+	_diag_window["ended_usec"] = Time.get_ticks_usec()
+	_diag_window["custom_states"] = _diag_states
+	_diag_window["custom_steps"] = _diag_steps
+	_diag_window["custom_physics"] = _diag_physics
+	_diag_window["states_dropped"] = _diag_states_dropped
+	_diag_window["steps_dropped"] = _diag_steps_dropped
+	_diag_window["physics_dropped"] = _diag_physics_dropped
+	_diag_window["observer_wall_total_usec"] = _diag_observer_total_usec
+	_diag_window["observer_wall_max_usec"] = _diag_observer_max_usec
+	_diag_owns_connection = false
+	_diag_window = {}
+	_diag_trace_ref = null; _diag_worker_ref = null; _diag_host = null
+	_diag_write_index()
+
+func _diag_poll() -> void:
+	if not is_instance_valid(host) or worker==null:
+		if not _diag_window.is_empty(): _diag_finish_window("original_owner_retired")
+		return
+	# When not recording, trigger from the already consumed immutable value;
+	# do not repeatedly acquire the worker mutex throughout the whole recipe.
+	if _diag_window.is_empty() and progress_phase!="growth": return
+	var began := Time.get_ticks_usec()
+	var state: Dictionary = worker.paint_state() if not _diag_window.is_empty() else {
+		"generation":host.latest_snapshot.physics_world_generation if host.latest_snapshot!=null else -1,
+		"tick":host.latest_snapshot.tick_index if host.latest_snapshot!=null else -1}
+	if _diag_window.is_empty() and progress_phase=="growth":
+		for definition: Dictionary in DIAG_WINDOWS:
+			if definition.phase=="growth" and not _diag_started.has(definition.id) \
+					and int(state.get("tick",-1))>=int(definition.trigger_tick):
+				_diag_begin_window(definition)
+				break
+	if _diag_window.is_empty(): return
+	_diag_event("mature_observer_state",_diag_state(),"state")
+	var elapsed := Time.get_ticks_usec()-int(_diag_window.started_usec)
+	var reason := ""
+	if state.get("generation",-1)!=_diag_window.generation: reason = "world_generation_changed"
+	elif _diag_window.definition.phase=="growth" and progress_phase!="growth": reason = "original_phase_changed"
+	elif elapsed>=int(_diag_window.definition.max_usec): reason = "natural_callback_time_frontier"
+	elif _diag_window.definition.has("ticks") and int(state.get("tick",-1))-int(_diag_window.start_tick)>=int(_diag_window.definition.ticks):
+		reason = "observed_tick_frontier"
+	var observer_usec := Time.get_ticks_usec()-began
+	_diag_observer_total_usec += observer_usec
+	_diag_observer_max_usec = maxi(_diag_observer_max_usec,observer_usec)
+	if not reason.is_empty(): _diag_finish_window(reason)
+
+func _diag_physics_callback() -> void:
+	if _diag_window.is_empty(): return
+	var began := Time.get_ticks_usec()
+	_diag_event("mature_physics_callback",{"notice":"Diagnostic Node callback, not Main execution or Rapier work",
+		"process_frames":Engine.get_process_frames(),"drawn_frames":Engine.get_frames_drawn()},"physics")
+	var observer_usec := Time.get_ticks_usec()-began
+	_diag_observer_total_usec += observer_usec
+	_diag_observer_max_usec = maxi(_diag_observer_max_usec,observer_usec)
+
+func _diag_step_before(phase: String, before: int) -> void:
+	var began := Time.get_ticks_usec()
+	if not _diag_window.is_empty() and phase!=_diag_window.definition.phase:
+		_diag_finish_window("next_original_step_phase")
+	_diag_phase_steps[phase] = int(_diag_phase_steps.get(phase,0))+1
+	var capture_opened_for_this_request := false
+	if _diag_window.is_empty():
+		for definition: Dictionary in DIAG_WINDOWS:
+			if definition.phase==phase and definition.has("trigger_step") \
+					and int(_diag_phase_steps[phase])==int(definition.trigger_step):
+				_diag_begin_window(definition)
+				capture_opened_for_this_request = not _diag_window.is_empty()
+				break
+	if _diag_window.is_empty(): return
+	var row := _diag_state()
+	row["capture_opened_for_this_request"] = capture_opened_for_this_request
+	row["starting_tick"] = before
+	row["prior_step_serial"] = bench.step_serial
+	row["step_serial"] = bench.step_serial+1
+	_diag_event("mature_step_before",row,"step")
+	var observer_usec := Time.get_ticks_usec()-began
+	_diag_observer_total_usec += observer_usec
+	_diag_observer_max_usec = maxi(_diag_observer_max_usec,observer_usec)
+
+func _diag_step_admitted(phase: String, before: int) -> void:
+	if _diag_window.is_empty(): return
+	var began := Time.get_ticks_usec()
+	var row := _diag_state()
+	row["starting_tick"] = before
+	_diag_event("mature_step_admitted",row,"step")
+	var observer_usec := Time.get_ticks_usec()-began
+	_diag_observer_total_usec += observer_usec
+	_diag_observer_max_usec = maxi(_diag_observer_max_usec,observer_usec)
+
+func _diag_step_acknowledged(phase: String, before: int, native_row: Dictionary) -> void:
+	if _diag_window.is_empty(): return
+	var began := Time.get_ticks_usec()
+	var row := _diag_state()
+	row["starting_tick"] = before
+	row["target_tick"] = before+1
+	row["original_one_tick_ack_observed"] = true
+	row["original_rest_predicate_pending"] = true
+	row["original_native_sample"] = _diag_scalar_dict(native_row)
+	_diag_event("mature_step_acknowledged",row,"step")
+	var observer_usec := Time.get_ticks_usec()-began
+	_diag_observer_total_usec += observer_usec
+	_diag_observer_max_usec = maxi(_diag_observer_max_usec,observer_usec)
+	if _diag_window.definition.has("steps") and int(_diag_phase_steps.get(phase,0))-int(_diag_window.phase_step_first)+1>=int(_diag_window.definition.steps):
+		_diag_finish_window("original_step_ack_frontier")
+
+func _diag_write_index() -> void:
+	var data := {"schema":"cybersand.mature-cadence.index.v1","input":_diag_input,
+		"windows":_diag_index,"fixed_opportunities":DIAG_WINDOWS,
+		"notice":"Diagnostic-only; original case clock/predicates unchanged. Open/missing captures and unmeasured overhead remain explicit.",
+		"full_regression_qualification":false,"physical_owner_acceptance":false}
+	var file := FileAccess.open(_diag_dir.path_join("index.json"),FileAccess.WRITE)
+	if file!=null:
+		file.store_string(JSON.stringify(data,"  ")+"\n")
+	else:
+		push_error("Mature diagnostic index write failed")
+
+@@LITERAL_STEP@@

@@ -1,0 +1,107 @@
+name: Bounded Mature cadence diagnostic K
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/admission-003-mature-cadence-diagnostic]
+    paths:
+      - '.github/workflows/admission003-mature-cadence-diagnostic.yml'
+      - 'tools/admission_003/mature_cadence/**'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: admission003-mature-cadence-${{ github.run_id }}
+  cancel-in-progress: false
+jobs:
+  diagnostic:
+    name: One immutable-K original-recipe cadence diagnostic
+    runs-on: windows-2022
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      CYBERSAND_CI_WATCHDOG_SCALE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: Set bounded task paths and isolated outer metadata profiles
+        timeout-minutes: 2
+        run: |
+          $cadenceTask = Join-Path $env:RUNNER_TEMP ('admission003-cadence-' + $env:GITHUB_RUN_ID + '-' + $env:GITHUB_RUN_ATTEMPT)
+          if (Test-Path -LiteralPath $cadenceTask) { throw 'Task output must be new' }
+          New-Item -ItemType Directory -Path $cadenceTask | Out-Null
+          'CYBERSAND_CADENCE_TASK=' + $cadenceTask | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          'CYBERSAND_CADENCE_DEADLINE=' + [DateTimeOffset]::UtcNow.AddMinutes(59).ToString('o') | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          foreach ($cadenceKey in @('APPDATA','LOCALAPPDATA','TEMP','TMP','XDG_DATA_HOME','XDG_CONFIG_HOME','XDG_CACHE_HOME')) {
+            $cadenceProfile = Join-Path $cadenceTask ('outer-profiles/' + $cadenceKey)
+            New-Item -ItemType Directory -Path $cadenceProfile | Out-Null
+            ($cadenceKey + '=' + $cadenceProfile) | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          }
+      - name: Check out committed diagnostic apparatus only
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: apparatus
+          fetch-depth: 0
+          lfs: false
+          sparse-checkout: |
+            .github/workflows
+            tools/admission_003/mature_cadence
+            tools/ci
+      - name: Select original Python line
+        timeout-minutes: 5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Validate provider and inert source controls
+        timeout-minutes: 5
+        run: |
+          python -B apparatus/tools/ci/check_ci_provider_policy.py --root apparatus
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B apparatus/tools/admission_003/mature_cadence/run_diagnostic.py --plan
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Prepare immutable K and authenticate original producer and engine inputs
+        timeout-minutes: 20
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GIT_LFS_SKIP_SMUDGE: '1'
+        run: |
+          python -B apparatus/tools/admission_003/mature_cadence/prepare_hosted_input.py --prepare --setup-root "$env:CYBERSAND_CADENCE_TASK/setup" --controller-output "$env:CYBERSAND_CADENCE_TASK/output" --deadline-utc "$env:CYBERSAND_CADENCE_DEADLINE"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $cadencePrepared = Get-Content -LiteralPath "$env:CYBERSAND_CADENCE_TASK/setup/prepare-result.json" -Raw | ConvertFrom-Json
+          ('CYBERSAND_CADENCE_SOURCE_ROOT=' + $cadencePrepared.source_root) | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+      - name: Check source-only negative controls before any engine
+        timeout-minutes: 5
+        working-directory: apparatus/tools/admission_003/mature_cadence
+        env:
+          CYBERSAND_DIAG_TEST_SOURCE_ROOT: ${{ env.CYBERSAND_CADENCE_SOURCE_ROOT }}
+        run: |
+          python -B -m unittest -v test_make_wrapper test_readback test_controller test_prepare_input
+          exit $LASTEXITCODE
+      - name: Run one separate diagnostic with original import and literal 1200-second case
+        timeout-minutes: 55
+        run: |
+          $cadenceInput = Join-Path $env:CYBERSAND_CADENCE_TASK 'setup/controller-input.json'
+          $cadencePin = (Get-Content -LiteralPath (Join-Path $env:CYBERSAND_CADENCE_TASK 'setup/controller-input.sha256') -Raw).Trim()
+          python -B apparatus/tools/admission_003/mature_cadence/run_diagnostic.py --execute --source-root "$env:CYBERSAND_CADENCE_SOURCE_ROOT" --input "$cadenceInput" --input-sha256 "$cadencePin" --output "$env:CYBERSAND_CADENCE_TASK/output"
+          exit $LASTEXITCODE
+      - name: Retain only owned diagnostic and original-case evidence
+        if: always()
+        timeout-minutes: 5
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mature-cadence-diagnostic-K-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ env.CYBERSAND_CADENCE_TASK }}/output/upload/
+            ${{ env.CYBERSAND_CADENCE_TASK }}/setup/prepare-result.json
+            ${{ env.CYBERSAND_CADENCE_TASK }}/setup/controller-input.json
+            ${{ env.CYBERSAND_CADENCE_TASK }}/setup/controller-input.sha256
+            ${{ env.CYBERSAND_CADENCE_TASK }}/setup/process-environments.json
+            ${{ env.CYBERSAND_CADENCE_TASK }}/setup/producer-artifacts/native/artifact-api.json
+            ${{ env.CYBERSAND_CADENCE_TASK }}/setup/producer-artifacts/rapier/artifact-api.json
+            ${{ env.CYBERSAND_CADENCE_TASK }}/setup/rapier-installation.json
+          if-no-files-found: warn
+          retention-days: 90
