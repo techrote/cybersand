@@ -160,7 +160,7 @@ func _run() -> void:
 		"mutated upload payload borrowed unchanged CPU-plane absence")
 	proof.classify_full(pixels,SIZE,true)
 	payload = pixels.duplicate()
-	var weak_payload := weakref(payload)
+	var weak_payload: WeakRef = weakref(payload)
 	token = proof.begin_publication(texture,pixels,payload,true)
 	_expect(token > 0,"payload-lifetime adverse control did not hold a publication")
 	payload = null
@@ -183,7 +183,7 @@ func _run() -> void:
 	_expect(not proof.finish_publication(token,texture,pixels,true),"poisoned nested owner publication accepted")
 	proof.classify_full(pixels,SIZE,true)
 	texture = _publish(proof,pixels)
-	var weak_texture := weakref(texture)
+	var weak_texture: WeakRef = weakref(texture)
 	texture = null
 	_expect(weak_texture.get_ref() == null,"proof retained a strong texture reference")
 	proof.retire()
@@ -194,7 +194,7 @@ func _run() -> void:
 	_expect(held.changed.is_connected(ephemeral._texture_changed),"texture signal not watched")
 	ephemeral.retire()
 	_expect(not held.changed.is_connected(ephemeral._texture_changed),"retirement left signal attached")
-	var weak_proof := weakref(ephemeral)
+	var weak_proof: WeakRef = weakref(ephemeral)
 	ephemeral = null
 	_expect(weak_proof.get_ref() == null,"retirement retained proof through signal lifetime")
 	var canonical: Shader = load(Proof.TRAIL_PATH)
