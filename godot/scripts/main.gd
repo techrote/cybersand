@@ -4,6 +4,7 @@ const MaterialPublisher = preload("res://scripts/blit_material_publisher.gd")
 const FullImageRingPublisher = preload("res://scripts/full_image_ring_publisher.gd")
 const PalettePresentationCache = preload("res://scripts/palette_presentation_cache.gd")
 const PresentationParticleBounds = preload("res://scripts/presentation_particle_bounds.gd")
+const VapourSourceCertificate = preload("res://scripts/vapour_source_certificate.gd")
 const MaterialPublicationDeadline = preload("res://scripts/material_publication_deadline.gd")
 const MaterialPublicationSteps = preload("res://scripts/material_publication_steps.gd")
 const PixelCamera = preload("res://scripts/pixel_camera_transform.gd")
@@ -2020,6 +2021,7 @@ var _ambient_sources_absent := false
 var _ambient_source_bounds := Rect2i()
 var _ambient_bounds_valid := false
 var _vapour_history_possible := false
+var _vapour_source_certificate := VapourSourceCertificate.new()
 # Opt-in, read-only per-callback accounting. No scheduler or render waits.
 var _foundation_timing := OS.get_environment("CYBERSAND_FOUNDATION_TIMING") == "1"
 var _foundation_process_usec: int = 0
@@ -2504,6 +2506,7 @@ func _notification(what: int) -> void:
 
 
 func _exit_tree() -> void:
+	_vapour_source_certificate.retire()
 	_palette_presentation_cache.disable("owner_exit")
 	var mechanical_retirement_pending: bool = false
 	if workbench_mechanics != null:
@@ -8058,6 +8061,8 @@ func _no_ambient_source(ids: Image) -> bool:
 
 
 func _reset_ambient_bounds(plane: Image) -> void:
+	# Independent of the optional four-ID ambient-particle proof below.
+	_vapour_source_certificate.classify_full(plane, world_extent, _vapour_certificate_owner_supported())
 	# Atomic experimental submission selects its texture independently. Until
 	# that contract carries this value proof, retain its full particle shader.
 	# A presentation-only certificate cannot save work in a headless viewport.
@@ -8085,6 +8090,7 @@ func _reset_ambient_bounds(plane: Image) -> void:
 
 
 func _patch_ambient_bounds(plane: Image, area: Rect2i) -> void:
+	_vapour_source_certificate.observe_patch(plane, _vapour_certificate_owner_supported())
 	_presentation_particle_bounds.patch(plane, area)
 	if not _ambient_bounds_valid: return
 	# The old bound already contains every possible source in this patch.
@@ -8533,7 +8539,12 @@ func update_render_texture() -> void:
 	# RenderingServer may retain this Image until a separate render owner
 	# executes the queued upload. Main mutates image on the next publication;
 	# give the queue an immutable snapshot, just as the blit staging path does.
-	(texture as ImageTexture).update(image.duplicate())
+	var vapour_payload: Image = image.duplicate()
+	var vapour_token: int = _vapour_source_certificate.begin_publication(texture, image, vapour_payload,
+		_vapour_certificate_owner_supported())
+	(texture as ImageTexture).update(vapour_payload)
+	_vapour_source_certificate.finish_publication(vapour_token, texture, image,
+		_vapour_certificate_owner_supported())
 	_material_publication_last = {"mode":"full", "submitted_bytes":image.get_width() * image.get_height() * render_channels,
 		"candidate_tiles":1, "updated_tiles":1, "tile_count":1,
 		"tile_assembly_usec":0, "backend_submit_usec":Time.get_ticks_usec() - started}
@@ -8552,6 +8563,7 @@ func _material_previous_cpu_image() -> Image:
 
 
 func _create_material_texture_pair(current: Image, previous: Image) -> void:
+	_vapour_source_certificate.retire()
 	if _material_publication_mode.is_empty():
 		_material_publication_mode = OS.get_environment("CYBERSAND_MATERIAL_PUBLICATION").to_lower()
 		if _material_publication_mode not in ["auto", "full", "blit"]: _material_publication_mode = "full"
@@ -8581,8 +8593,24 @@ func _create_material_texture_pair(current: Image, previous: Image) -> void:
 		var setup_started: int = Time.get_ticks_usec()
 		# Initial creation is queued too. These inputs may alias Main's mutable
 		# image, including reset/mode-switch followed by another same-frame edit.
-		texture = ImageTexture.create_from_image(current.duplicate())
+		_vapour_source_certificate.classify_full(current, world_extent, _vapour_certificate_owner_supported())
+		var vapour_payload: Image = current.duplicate()
+		var created_texture: ImageTexture
+		var vapour_token: int = 0
+		if _vapour_certificate_owner_supported():
+			created_texture = ImageTexture.new()
+			vapour_token = _vapour_source_certificate.begin_publication(created_texture, current, vapour_payload, true, true)
+		if vapour_token > 0:
+			texture = created_texture
+			created_texture.set_image(vapour_payload)
+			_vapour_source_certificate.finish_publication(vapour_token, texture, current,
+				_vapour_certificate_owner_supported())
+		else:
+			# The original static factory preserves invalid/unknown input behavior.
+			texture = ImageTexture.create_from_image(vapour_payload)
+		_vapour_source_certificate.register_created(texture as ImageTexture)
 		previous_texture = ImageTexture.create_from_image(previous.duplicate())
+		_vapour_source_certificate.register_created(previous_texture as ImageTexture)
 		_material_publication_last = {"mode":"full", "initialization":true,
 			"initialization_usec":Time.get_ticks_usec()-setup_started,
 			"submitted_bytes":(current.get_width()*current.get_height()+previous.get_width()*previous.get_height())*render_channels}
@@ -9010,6 +9038,7 @@ func setup_vapour_trail_pipeline() -> void:
 		add_child(viewport)
 		var shader_material: ShaderMaterial = ShaderMaterial.new()
 		shader_material.shader = trail_shader
+		configure_material_textures(shader_material, true)
 		var source: ColorRect = ColorRect.new()
 		source.name = "VapourTrailSource"
 		source.color = Color.WHITE
@@ -9048,15 +9077,50 @@ func set_vapour_trail_enabled(enabled: bool) -> void:
 	reset_vapour_trail()
 
 
+func _vapour_certificate_owner_supported() -> bool:
+	return DisplayServer.get_name() != "headless" and shared_workbench != null and not _workbench_submission_requested \
+		and _material_publication_mode == "full" and _material_blit_publisher == null \
+		and _material_full_ring == null and OS.get_environment("CYBERSAND_DIAG_FULL_IMAGE_SLOTS") != "3"
+
+
+func _vapour_sources_proven_absent() -> bool:
+	if not _vapour_certificate_owner_supported():
+		_vapour_source_certificate.invalidate()
+		return false
+	var strength: Variant = world_shader.get_shader_parameter("vapour_trail_strength") if world_shader != null else null
+	if world_shader == null or world_shader.get_script() != null \
+			or typeof(strength) not in [TYPE_FLOAT, TYPE_INT] or float(strength) != 0.0 \
+			or not _vapour_source_certificate.palette_ignores_zero_history(world_shader.shader):
+		_vapour_source_certificate.invalidate()
+		return false
+	if not _vapour_source_certificate.certified_for(texture, image): return false
+	if vapour_trail_shaders.size() != 2 or vapour_trail_viewports.size() != 2:
+		_vapour_source_certificate.invalidate()
+		return false
+	for index: int in range(2):
+		var viewport: SubViewport = vapour_trail_viewports[index]
+		var material: ShaderMaterial = vapour_trail_shaders[index]
+		var source: ColorRect = viewport.get_child(0) as ColorRect \
+			if viewport != null and viewport.get_child_count() == 1 else null
+		if source == null or source.material != material \
+				or source.get_script() != null or viewport.get_script() != null \
+				or material == null or not _vapour_source_certificate.original_shader(material.shader) \
+				or material.get_script() != null \
+				or material.get_shader_parameter("world_texture") != texture:
+			_vapour_source_certificate.invalidate()
+			return false
+	return true
+
+
 # Advances the afterimage once per rendered frame, however often the shader
 # parameters are refreshed. Pausing the simulation still lets ghosts fade.
 func update_vapour_trail() -> void:
 	if not vapour_trail_enabled or vapour_trail_viewports.is_empty() or world_shader == null:
 		return
-	# A reset starts with exactly zero history. A gas-free publication
-	# cannot add Steam or Smoke to those zero buffers. As soon as another
-	# material is observed, resume normal history until the next real reset.
-	if _ambient_sources_absent and not _vapour_history_possible: return
+	# Reset invalidates history and sets palette strength zero; GPU contents
+	# can remain stale. Only a certified owned source-free publication may
+	# skip. Once history is possible, retain normal decay until a real reset.
+	if not _vapour_history_possible and _vapour_sources_proven_absent(): return
 	_vapour_history_possible = true
 	# Resize both generations together. Resizing only the alternating target
 	# drops the first history frame and can revive a buffer after rapid resizes.
