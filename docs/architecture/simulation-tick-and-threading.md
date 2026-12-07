@@ -140,6 +140,17 @@ join. The [intent admission record](../audits/2026-12-07-paused-native-step-inte
 separates controlled and actual-native component checks from still-required
 joined-source Mature, graphical, portable and hosted qualification.
 
+A healthy private Step completion may retain one copied readiness ticket for the
+next admission without an intervening idle publication. The ticking snapshot
+keeps `paused=false`; the existing pause ACK still advances only on a non-ticking
+paused turn. The ticket binds that exact publication, generation, completed
+tick/serial and current pause/control/edit/settings epochs. Acceptance consumes
+it and owner claim checks those epochs again. Failure, replacement, supersession
+or a changed pause fence cannot reuse it. Ordinary paused proof and legacy
+fallback remain. The [completion-readiness record](../audits/2026-12-07-paused-step-completion-readiness-proposal.md)
+separates synthetic protocol checks and a controlled actual-native chain from
+natural Mature throughput and final admission.
+
 **Opt-in prototype, default off (2026-11-06):** with `set_lockstep_coupling(true)` the
 ordinary coupling path ticks only after a body publication newer than its
 previous tick's. It does not wait on the wall-clock deadline. Holds poll every

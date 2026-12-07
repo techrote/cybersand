@@ -97,6 +97,17 @@ source identities, failures and actual validation separately.
 
 ## Which tests should a simulation change run?
 
+`test_workbench_step_completion_admission.gd` checks a completed ticking
+publication followed by a ticket-bound admission without an intervening idle
+publication. Its copied packets retain `paused=false` and no paused-only cell
+proof. Replay, stale identity, changed epochs, cancellation, failure and physical
+fences remain adverse controls. Its synthetic state is not actual native work.
+The [dated completion record](../audits/2026-12-07-paused-step-completion-readiness-proposal.md)
+also identifies an external actual-native witness with short publication
+barriers: it proves the intended interleaving and three exact ticks, not natural
+pacing, graphical readiness or performance. Original Mature and final-source
+application/portable populations remain required.
+
 `test_workbench_paused_step_intent.gd` exercises immediate copied submission,
 deferred no-mutation fallback, pause/serial/generation fences, conflicting edits,
 control/reset/stop ordering, failed publication and one-time immutable consumer

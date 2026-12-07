@@ -640,6 +640,16 @@ private desktop metadata, not a new C ABI, replay format, general queue or
 target-tick protocol. See the [thread/claim contract](../architecture/simulation-tick-and-threading.md)
 and [dated validation boundary](../audits/2026-12-07-paused-native-step-intent-admission.md).
 
+For a healthy completed private Step, copied `paused_step_completion_ready`
+metadata may provide distinct next-admission readiness while the ticking
+snapshot remains `paused=false`. A fence using that ticket adds
+`completion_publication` and `completion_step_serial`; the worker checks its
+private exact-publication ticket, current owner identity and all original idle
+fences. Pause ACK is not manufactured. The ticket is consumed once, and its
+pause/control/edit/settings epochs are revalidated before native execution.
+Ordinary paused proof remains valid; legacy fallback Steps do not mint a new
+ticket. See the [bounded protocol and tests](../audits/2026-12-07-paused-step-completion-readiness-proposal.md).
+
 ### Desktop Water exit receipts
 
 **Current:** [main.gd](../../godot/scripts/main.gd) records a fresh positive
