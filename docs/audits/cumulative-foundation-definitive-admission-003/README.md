@@ -42,6 +42,10 @@ The [connected source registration](palette-exact-noise-source-admission.md)
 authenticates those exact retained bytes within the palette-only mission.
 It grants no execution or admission result.
 
+The [explicit transport source registration](palette-transport-source-admission.md)
+connects the later shader-variant split within the same narrow mission. Source
+custody, numerical proof, startup and whole-application admission remain separate.
+
 The [explicit full-history shader boundary](2026-12-07-explicit-full-history-shader.md)
 keeps ordinary P5 rendering separate at compilation as well as at helper setup.
 Its source/headless component record does not substitute for actual graphical,

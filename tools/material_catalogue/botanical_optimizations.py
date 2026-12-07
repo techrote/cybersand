@@ -277,6 +277,12 @@ TRANSITIONS += (
      "to_lf_sha256": "28d5947e26b2169465c9cc1472888b5496737b06cbe5a82140fba5b5f1eb1472",
      "record": "docs/audits/cumulative-foundation-definitive-admission-003/palette-exact-noise-source-admission.md",
      "mission": FOUNDATION_DEFINITIVE_ADMISSION_MISSION},
+    {"path": "godot/shaders/material_palette.gdshader",
+     "source_commit": "63a18c96e1697f992c32024f7e471489bd5b305a",
+     "from_lf_sha256": "28d5947e26b2169465c9cc1472888b5496737b06cbe5a82140fba5b5f1eb1472",
+     "to_lf_sha256": "7dafec1f96e39a7bf7a47555c1cf6f9523bfb5655f73a78dea079065b5faf94f",
+     "record": "docs/audits/cumulative-foundation-definitive-admission-003/palette-transport-source-admission.md",
+     "mission": FOUNDATION_DEFINITIVE_ADMISSION_MISSION},
 )
 
 
