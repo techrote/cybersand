@@ -115,9 +115,36 @@ and separate original/canonical test populations. Those canonical documents
 already belong to the current retrieval manifest; the dated audit remains
 historical evidence outside that default corpus.
 
-GPU work is coordinated with the independent sampling lane. Pixel comparisons
-are pending; this correction does not claim a new compiler, startup,
-performance or whole-application result.
+After independent source review cleared `6fc19ed1a37976aefc7269b80604b37f749ff51c`,
+the unchanged original history smoke passed all three phases on that commit's
+exact standalone presentation inputs. It used the existing harness staging,
+`run_case` and `history_complete` reader without source changes:
+
+```text
+Godot_v4.7-stable_win64_console.exe --rendering-method gl_compatibility --audio-driver Dummy --path <staged>/godot --rendering-driver opengl3_angle --script res://tests/probe_foundation_viewport_history.gd -- --foundation-history-smoke
+```
+
+Fresh standalone import passed in 3.132 seconds. The graphical process exited
+naturally with status 0 in 64.017 seconds under the original smoke's 180-second
+bound. Driver was `opengl3_angle`, ANGLE `aaebda1c5a40` / D3D11, physical NVIDIA
+TITAN RTX, driver `32.0.15.8180`. All three direct/cache comparisons were exact,
+including phase 1 at blend 0.375. Every first draw advanced exactly one frame,
+both transitions changed output, and the deliberately stale-order control
+failed in phases 1 and 2. The original complete-reader returned true. No
+full-history opt-in was set. The candidate palette remained the unchanged C
+shader; this did not incorporate the independent sampling investigation.
+
+The original log SHA-256 is
+`8986a5cb17aa53feb478c51220f5a7e43a0be3f592cdb03ec7ba8b12c0790d42`.
+Raw log, original process receipts, exact staged input hashes and reader result
+are under `C:/cybersand-admission-003/evidence/cache-contract/history-smoke`.
+Source comparison also verifies the original prepass, sampling and history
+probes are byte equal to selected P5 `8a1c235842dc52fdd2929f631d81820d4d37348d`,
+not merely unchanged from C. The independent review ran no engine or compiler.
+
+GPU work is coordinated with the independent sampling lane. This smoke is a
+focused contract comparison; it does not claim a new compiler, startup,
+performance, full scientific population or whole-application result.
 
 Required separate comparisons are the unchanged original prepass and history
 probes, the canonical 106-row full-history probe with both transport modes, and
