@@ -143,7 +143,7 @@ class ControllerTests(unittest.TestCase):
             def frozen_git(_root,*args):
                 if args==('rev-parse','HEAD'):return c.SOURCE.encode()
                 if args==('rev-parse','HEAD^{tree}'):return c.TREE.encode()
-                if args==('status','--porcelain'):return b''
+                if args==('status','--porcelain=v1','-z'):return b''
                 if args==('ls-files','--stage','-z'):
                     return b'100644 '+b'0'*40+b' 0\tnative.dll\0'+b'100644 '+b'1'*40+b' 0\trapier.dll\0'
                 self.fail('Unexpected source read')
@@ -152,7 +152,7 @@ class ControllerTests(unittest.TestCase):
                 pointer.write_bytes(b'version https://git-lfs.github.com/spec/v1\n')
                 with self.assertRaisesRegex(ValueError,'not materialized'):c.source_snapshot(root)
             def dirty_git(_root,*args):
-                return b' M tracked.gd' if args==('status','--porcelain') else frozen_git(_root,*args)
+                return b' M tracked.gd\0' if args==('status','--porcelain=v1','-z') else frozen_git(_root,*args)
             with patch.object(c,'git',side_effect=dirty_git):
                 with self.assertRaisesRegex(ValueError,'not clean'):c.source_snapshot(root)
             with patch.object(c,'git',return_value=b'other-source'):
@@ -380,6 +380,52 @@ class ControllerTests(unittest.TestCase):
             (project / 'godot/stable.gd').write_bytes(b'unexpected source drift')
             report = {'status': 'passed', 'errors': []};c.staged_postcheck(report, project, copied, source, windows)
             self.assertEqual(report['status'], 'failed');self.assertTrue(any('stable.gd' in error for error in report['errors']))
+
+    def test_first_dirty_status_is_retained_but_never_admitted(self):
+        with tempfile.TemporaryDirectory() as d:
+            setup = Path(d).resolve();root = setup / 'measured-K';root.mkdir();receipt = setup / 'source-dirty.json'
+            raw = b' M godot/selected.dll\0?? generated-stamp.json\0';calls = []
+            def git(_root, *args):
+                calls.append(args)
+                if args == ('rev-parse', 'HEAD'):return c.SOURCE.encode()
+                if args == ('rev-parse', 'HEAD^{tree}'):return c.TREE.encode()
+                if args == ('status', '--porcelain=v1', '-z'):return raw
+                self.fail('Dirty guard must stop before tracked inventory')
+            with patch.object(c, 'git', side_effect=git):
+                with self.assertRaisesRegex(ValueError, '^Measured checkout is not clean$'):c.source_snapshot(root, receipt)
+            observed = c.read(receipt)
+            self.assertEqual(observed['bytes'], len(raw));self.assertEqual(observed['sha256'], hashlib.sha256(raw).hexdigest())
+            self.assertEqual(c.base64.b64decode(observed['status_base64']), raw)
+            self.assertEqual(observed['porcelain_entries'], [' M godot/selected.dll', '?? generated-stamp.json'])
+            self.assertFalse(observed['truncated']);self.assertFalse(observed['file_contents_exported'])
+            self.assertEqual(calls.count(('status', '--porcelain=v1', '-z')), 1)
+
+    def test_dirty_status_capture_is_capped_and_keeps_full_bytecount_hash(self):
+        with tempfile.TemporaryDirectory() as d:
+            setup = Path(d).resolve();root = setup / 'measured-K';root.mkdir();receipt = setup / 'source-dirty.json'
+            raw = b'?? generated.log\0' * 20000
+            def git(_root, *args):return c.SOURCE.encode() if args == ('rev-parse', 'HEAD') else c.TREE.encode() if args == ('rev-parse', 'HEAD^{tree}') else raw
+            with patch.object(c, 'git', side_effect=git):
+                with self.assertRaisesRegex(ValueError, 'not clean'):c.source_snapshot(root, receipt)
+            observed = c.read(receipt)
+            self.assertTrue(observed['truncated']);self.assertEqual(observed['bytes'], len(raw))
+            self.assertEqual(observed['sha256'], hashlib.sha256(raw).hexdigest())
+            self.assertEqual(c.base64.b64decode(observed['status_base64']), raw[:256 * 1024])
+
+    def test_dirty_observer_write_refusal_or_foreign_target_preserves_original_rejection(self):
+        for failure in ('write', 'existing', 'foreign'):
+            with self.subTest(failure=failure), tempfile.TemporaryDirectory() as d:
+                setup = Path(d).resolve();root = setup / 'measured-K';root.mkdir();target = setup / ('unowned.json' if failure == 'foreign' else 'source-dirty.json')
+                if failure == 'existing':target.write_bytes(b'retained existing observation')
+                def git(_root, *args):return c.SOURCE.encode() if args == ('rev-parse', 'HEAD') else c.TREE.encode() if args == ('rev-parse', 'HEAD^{tree}') else b' M tracked.gd\0'
+                original = Path.open
+                def refuse(path, mode='r', *a, **kw):
+                    if path == target and mode == 'x':raise PermissionError('synthetic observer refusal')
+                    return original(path, mode, *a, **kw)
+                with patch.object(c, 'git', side_effect=git), patch.object(Path, 'open', new=refuse):
+                    with self.assertRaisesRegex(ValueError, '^Measured checkout is not clean$'):c.source_snapshot(root, target)
+                if failure == 'existing':self.assertEqual(target.read_bytes(), b'retained existing observation')
+                else:self.assertFalse(target.exists())
 
 if __name__ == '__main__':
     unittest.main()

@@ -5,6 +5,7 @@ authoritative. This apparatus grants no original-case or admission credit.
 """
 from __future__ import annotations
 import argparse
+import base64
 from dataclasses import fields, replace
 import datetime as dt
 import hashlib
@@ -121,10 +122,25 @@ def validate_request(data):
     require(deadline.tzinfo is not None, 'Timezone-bound enclosing deadline required')
     return deadline
 
-def source_snapshot(root):
+def source_snapshot(root, dirty_receipt=None):
     require(git(root, 'rev-parse', 'HEAD').decode().strip() == SOURCE
             and git(root, 'rev-parse', 'HEAD^{tree}').decode().strip() == TREE, 'Measured checkout advanced')
-    require(not git(root, 'status', '--porcelain').strip(), 'Measured checkout is not clean')
+    dirty = git(root, 'status', '--porcelain=v1', '-z')
+    if dirty.strip() and dirty_receipt is not None:
+        try:
+            root = Path(root).absolute();target = Path(dirty_receipt).absolute()
+            require(root.name == 'measured-K' and root.resolve() == root and target == root.parent / 'source-dirty.json'
+                    and target.resolve() == target and not target.exists(), 'Dirty receipt must be new inside owned setup')
+            limit = 256 * 1024;observed = dirty[:limit]
+            receipt = {'schema': 'cybersand.mature-cadence.source-dirty.v1', 'source_commit': SOURCE, 'source_tree': TREE,
+                       'format': 'git status --porcelain=v1 -z', 'bytes': len(dirty), 'sha256': hashlib.sha256(dirty).hexdigest(),
+                       'limit_bytes': limit, 'truncated': len(dirty) > limit, 'status_base64': base64.b64encode(observed).decode('ascii'),
+                       'porcelain_entries': [row.decode('utf-8', errors='backslashreplace') for row in observed.split(b'\0')[:-1]],
+                       'file_contents_exported': False}
+            with target.open('x', encoding='utf-8') as stream:stream.write(json.dumps(receipt, indent=2) + '\n')
+        except Exception:
+            pass  # Observation failure must never replace or weaken the original rejection.
+    require(not dirty.strip(), 'Measured checkout is not clean')
     result = {}
     for row in git(root, 'ls-files', '--stage', '-z').split(b'\0'):
         if not row:

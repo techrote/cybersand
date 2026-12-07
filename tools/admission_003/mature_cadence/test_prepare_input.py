@@ -239,10 +239,12 @@ class PrepareTests(unittest.TestCase):
             api = SimpleNamespace(lfs=SimpleNamespace(install=install))
             with patch.object(c, 'load_original_modules', return_value=api), patch.object(p.importlib, 'import_module', return_value=verifier), \
                     patch.dict(c.PINS, {c.NATIVE: digest}), patch.object(c, 'verify_runtime_original', return_value={'verified': True}) as retained, \
+                    patch.object(p, 'refresh_runtime_index', return_value={'status': 'passed'}) as refresh, \
                     patch.object(c, 'source_snapshot', return_value={'tracked': 'pinned'}) as snapshot:
                 result, identity, tracked = p.materialize(source, native, rapier, setup)
-            self.assertIs(result, api);self.assertEqual(identity, {'verified': True});snapshot.assert_called_once_with(source)
+            self.assertIs(result, api);self.assertEqual(identity, {'verified': True});snapshot.assert_called_once_with(source, dirty_receipt=setup / 'source-dirty.json')
             retained.assert_called_once_with(api, source, native, rapier)
+            refresh.assert_called_once_with(source, setup)
             self.assertEqual(calls[1][1][:6], (source, [c.RAPIER], [c.RAPIER], c.SOURCE, c.PRODUCER_RUN, 1))
             self.assertEqual(calls[1][1][6:], (rapier, setup / 'rapier-installation.json'))
             self.assertEqual(binary.read_bytes(), b'MZsynthetic');self.assertEqual(list(rapier.iterdir()), [])
@@ -402,6 +404,44 @@ class PrepareTests(unittest.TestCase):
         result = p.worktree_observation(Path('owned'), reader)
         self.assertIsNone(result['inside_work_tree']);self.assertFalse(result['bare_repository']);self.assertFalse(result['toplevel_matches_expected'])
         self.assertNotIn('synthetic-secret', json.dumps(result));self.assertNotIn('private.invalid', json.dumps(result))
+
+    def test_runtime_index_refresh_only_accepts_matching_bytes_filter_and_logical_index(self):
+        for failure in ('none', 'filter', 'index', 'refresh', 'raw-before', 'raw-after'):
+            with self.subTest(failure=failure), tempfile.TemporaryDirectory() as d:
+                setup = Path(d).resolve();source = setup / 'measured-K';(source / '.git').mkdir(parents=True)
+                paths = (c.NATIVE, c.RAPIER);pins = {};oids = {c.NATIVE: '1' * 40, c.RAPIER: '2' * 40}
+                for relative in paths:
+                    path = source / relative;path.parent.mkdir(parents=True, exist_ok=True);path.write_bytes(('MZsynthetic ' + relative).encode());pins[relative] = c.sha(path)
+                before = b''.join(b'100644 ' + oids[name].encode() + b' 0\t' + name.encode() + b'\0' for name in paths)
+                calls = [];index_reads = 0
+                def git(root, *args):
+                    nonlocal index_reads
+                    self.assertEqual(root, source);calls.append(args)
+                    if args == ('ls-files', '--stage', '-z'):
+                        index_reads += 1
+                        return before.replace(b'1' * 40, b'4' * 40) if failure == 'index' and index_reads > 1 else before
+                    if args[0] == 'rev-parse':return oids[args[1][len('HEAD:'):]].encode()
+                    if args[0] == 'hash-object':
+                        relative = args[-1];self.assertEqual(args[1], '--path=' + relative)
+                        return ('3' * 40 if failure == 'filter' and relative == c.NATIVE else oids[relative]).encode()
+                    self.assertEqual(args, ('update-index', '-q', '--refresh', '--', *paths))
+                    if failure == 'refresh':raise subprocess.CalledProcessError(1, ['git', *args])
+                    if failure == 'raw-after':(source / c.NATIVE).write_bytes(b'changed runtime bytes')
+                    return b''
+                if failure == 'raw-before':(source / c.NATIVE).write_bytes(b'wrong initial runtime')
+                with patch.dict(c.PINS, pins), patch.object(c, 'git', side_effect=git):
+                    if failure == 'none':self.assertEqual(p.refresh_runtime_index(source, setup)['status'], 'passed')
+                    else:
+                        with self.assertRaisesRegex(ValueError, 'Runtime index metadata preparation failed'):p.refresh_runtime_index(source, setup)
+                receipt = c.read(setup / 'runtime-index-refresh.json')
+                self.assertEqual(receipt['status'], 'passed' if failure == 'none' else 'failed')
+                self.assertFalse(any(args[0] == 'add' for args in calls))
+                if failure in ('filter', 'raw-before'):self.assertFalse(any(args[0] == 'update-index' for args in calls))
+                if failure == 'none':
+                    self.assertTrue(receipt['all_index_entries_unchanged']);self.assertEqual(receipt['raw_before'], pins);self.assertEqual(receipt['raw_after'], pins)
+                    self.assertEqual(receipt['refresh_returncode'], 0);self.assertEqual(receipt['logical_index_before_sha256'], receipt['logical_index_after_sha256'])
+                elif failure == 'index':self.assertFalse(receipt['all_index_entries_unchanged'])
+                elif failure == 'refresh':self.assertEqual(receipt['refresh_returncode'], 1)
 
 if __name__ == '__main__':
     unittest.main()

@@ -303,6 +303,49 @@ def acquire_artifact(kind, setup, deadline):
                             'api_digest': api['digest'], 'zip_crc_checked': True}
 
 
+def refresh_runtime_index(source, setup):
+    """Refresh two matching LFS stat entries without changing index contents."""
+    c.require(source.name == 'measured-K' and source.resolve() == source.absolute() and source.parent == setup.resolve()
+              and (source / '.git').is_dir() and (source / '.git').resolve() == (source / '.git').absolute(), 'Runtime refresh requires owned measured clone')
+    receipt = setup / 'runtime-index-refresh.json';c.require(not receipt.exists(), 'Runtime refresh receipt must be new')
+    paths = (c.NATIVE, c.RAPIER);before = None
+    result = {'schema': 'cybersand.mature-cadence.runtime-index-refresh.v1', 'status': 'failed', 'source_commit': c.SOURCE,
+              'source_tree': c.TREE, 'paths': list(paths), 'raw_before': {}, 'raw_after': {}, 'filtered': {},
+              'refresh_returncode': None, 'all_index_entries_unchanged': False, 'errors': []}
+    try:
+        before = c.git(source, 'ls-files', '--stage', '-z')
+        c.require(before and 0 < before.count(b'\0') <= MAX_TRACKED, 'Missing or oversized logical index')
+        result['logical_index_before_sha256'] = hashlib.sha256(before).hexdigest();result['logical_index_entries'] = before.count(b'\0')
+        for relative in paths:
+            path = source / relative
+            c.require(path.is_file() and not path.is_symlink() and path.resolve() == path.absolute(), 'Runtime refresh refuses aliased input')
+            result['raw_before'][relative] = c.sha(path)
+            c.require(result['raw_before'][relative] == c.PINS[relative], 'Runtime raw pin differs before refresh')
+            head = c.git(source, 'rev-parse', 'HEAD:' + relative).decode().strip()
+            filtered = c.git(source, 'hash-object', '--path=' + relative, relative).decode().strip()
+            result['filtered'][relative] = {'HEAD_blob': head, 'filtered_blob': filtered}
+            c.require(re.fullmatch('[0-9a-f]{40}', head) and filtered == head, 'Runtime clean-filter output differs from HEAD')
+        try:
+            c.git(source, 'update-index', '-q', '--refresh', '--', *paths);result['refresh_returncode'] = 0
+        except subprocess.CalledProcessError as error:
+            result['refresh_returncode'] = error.returncode;raise
+    except Exception as error:result['errors'].append(type(error).__name__ + ': ' + str(error))
+    finally:
+        try:
+            if before is not None:
+                after = c.git(source, 'ls-files', '--stage', '-z');result['logical_index_after_sha256'] = hashlib.sha256(after).hexdigest()
+                result['all_index_entries_unchanged'] = after == before
+                c.require(after == before, 'Logical index entries changed during refresh')
+            for relative in paths:
+                result['raw_after'][relative] = c.sha(source / relative)
+                c.require(result['raw_after'][relative] == c.PINS[relative], 'Runtime raw pin differs after refresh')
+        except Exception as error:result['errors'].append(type(error).__name__ + ': ' + str(error))
+        if not result['errors'] and result['refresh_returncode'] == 0 and result['all_index_entries_unchanged']:result['status'] = 'passed'
+        with receipt.open('x', encoding='utf-8') as stream:stream.write(json.dumps(result, indent=2) + '\n')
+    c.require(result['status'] == 'passed', 'Runtime index metadata preparation failed')
+    return result
+
+
 def materialize(source, native, rapier, setup, *, api=None):
     if api is None:api = c.load_original_modules(source)
     identity = importlib.import_module('native_candidate_identity')
@@ -316,7 +359,8 @@ def materialize(source, native, rapier, setup, *, api=None):
                                 rapier, setup / 'rapier-installation.json', allowance_seconds=300)
     c.require(installed.get('status') == 'passed', 'Original Rapier installation did not pass')
     result = c.verify_runtime_original(api, source, native, rapier)
-    tracked = c.source_snapshot(source)  # Clean K and materialized 659/8643 required.
+    refresh_runtime_index(source, setup)
+    tracked = c.source_snapshot(source, dirty_receipt=setup / 'source-dirty.json')  # Same clean K/659/8643 requirement.
     return api, result, tracked
 
 
