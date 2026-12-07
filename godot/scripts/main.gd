@@ -1981,6 +1981,8 @@ var latest_snapshot: CyberSimulationSnapshot
 var worker_start_error: Error = OK
 var consumed_snapshot_serial: int = -1
 var worker_publication_counter = SnapshotPublicationCounter.new()
+var _consuming_worker_snapshot: bool = false
+var _adopting_paused_workbench_step: bool = false
 
 # Opt-in coupled lockstep (owner decision 2026-11-06; COUPLING-LOCKSTEP-001).
 # Default off; enabled only by the --lockstep-coupling launch argument on
@@ -2820,6 +2822,7 @@ func _physics_process(_delta: float) -> void:
 		# body frames while the separate replacement graph is being prepared.
 		_cadence_physics_hold("preparing_actor")
 		return
+	_adopt_completed_paused_workbench_step()
 	var single_step: bool = shared_workbench != null and shared_workbench.step_requested and paused
 	if physical_actor_session != null:
 		physical_actor_session.set_suspended((paused and not single_step) or simulation_worker.has_failed()
@@ -2893,6 +2896,38 @@ func _physics_process(_delta: float) -> void:
 				_cadence_physics_hold("native_sample",physics_snapshot)
 				return
 	_complete_physics_callback(_delta, single_step, physics_snapshot)
+
+
+func _adopt_completed_paused_workbench_step() -> bool:
+	# Adopt an already completed native turn before SceneTree.process_frame
+	# polls it. This grants no native/Rapier execution or rendered-frame credit.
+	if OS.get_thread_caller_id() != OS.get_main_thread_id(): return false
+	if _adopting_paused_workbench_step or _consuming_worker_snapshot \
+		or shared_workbench == null or not paused or physical_actor_session != null \
+		or not shared_workbench.early_native_step_pending() \
+		or workbench_mechanical_active() or workbench_mechanical_replacement_required() \
+		or not pending_microscenario_apply.is_empty() or _pending_physical_candidate != null \
+		or worker_start_error != OK or _actor_reset_receipt != 0 \
+		or not _workbench_frame_error.is_empty(): return false
+	if simulation_worker.has_failed():
+		shared_workbench.reconcile_step_completion()
+		return false
+	var state: Dictionary = simulation_worker.paint_state()
+	var snapshot: CyberSimulationSnapshot = simulation_worker.take_latest_snapshot(consumed_snapshot_serial)
+	if not shared_workbench.native_step_completion_matches(snapshot,state): return false
+	var workbench: Control = shared_workbench
+	_adopting_paused_workbench_step = true
+	# Keep this exact immutable publication alive through the full ordinary
+	# consumer, including material upload/recorder ownership and failure paths.
+	_consume_worker_snapshot(snapshot)
+	if is_instance_valid(workbench) and shared_workbench == workbench:
+		workbench.reconcile_step_completion()
+	_adopting_paused_workbench_step = false
+	return is_instance_valid(workbench) and shared_workbench == workbench \
+		and latest_snapshot == snapshot and consumed_snapshot_serial == snapshot.serial \
+		and not simulation_worker.has_failed() and not snapshot.simulation_failed \
+		and _workbench_frame_error.is_empty() \
+		and str(tower_context.get("workbench_refusal","")).is_empty() and not workbench.step_pending
 
 
 func _refresh_retired_workbench_sample(snapshot: CyberSimulationSnapshot) -> bool:
@@ -4207,10 +4242,15 @@ func apply_latest_rigid_body_results(snapshot: CyberSimulationSnapshot = null) -
 
 func consume_worker_snapshot() -> void:
 	var snapshot: CyberSimulationSnapshot = simulation_worker.take_latest_snapshot(consumed_snapshot_serial)
-	if snapshot == null:
+	_consume_worker_snapshot(snapshot)
+
+
+func _consume_worker_snapshot(snapshot: CyberSimulationSnapshot) -> void:
+	if snapshot == null or _consuming_worker_snapshot or snapshot.serial <= consumed_snapshot_serial:
 		return
 	if not worker_publication_counter.observe(snapshot.serial):
 		return
+	_consuming_worker_snapshot = true
 	latest_snapshot = snapshot
 	_cadence_received_usec = Time.get_ticks_usec()
 	if workbench_pose_trace.active:
@@ -4329,6 +4369,7 @@ func consume_worker_snapshot() -> void:
 		physical_actor_session.ingest_ambient_snapshot(snapshot)
 	_offer_material_snapshot(snapshot)
 	gameplay_recorder.ingest_snapshot(snapshot)
+	_consuming_worker_snapshot = false
 
 
 # A Workbench receipt must describe the actual uploaded material texture,

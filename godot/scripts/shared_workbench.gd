@@ -68,6 +68,7 @@ var fire_enabled := false
 var step_requested := false
 var step_serial := 0
 var step_pending := false
+var _native_step_admission: Dictionary = {}
 var message := ""
 var _tool := OptionButton.new()
 var _model := OptionButton.new()
@@ -1933,9 +1934,63 @@ func step_once() -> bool:
 	var stopped: String = host.tower_context.get("workbench_refusal","")
 	if not stopped.is_empty(): return refuse(stopped)
 	step_serial += 1
+	_capture_native_step_admission()
 	step_requested = true
 	step_pending = true
 	return true
+
+func _capture_native_step_admission() -> void:
+	# This copied fence only permits earlier adoption. Ordinary Step admission
+	# and the physical/script fallback paths retain their existing authority.
+	_native_step_admission.clear()
+	if host.physical_actor_session != null or host.latest_snapshot == null \
+		or host.latest_snapshot.backend_name != "native-phased" \
+		or host.latest_snapshot.simulation_failed: return
+	var state: Dictionary = host.simulation_worker.paint_state()
+	if not state.get("generation") is int or not state.get("tick") is int \
+		or not state.get("paused") is bool or not state.paused: return
+	var generation: int = int(state.get("generation",-1))
+	var tick: int = int(state.get("tick",-1))
+	if generation < 1 or tick < 0 \
+		or host.latest_snapshot.physics_world_generation != generation \
+		or host.latest_snapshot.tick_index != tick: return
+	_native_step_admission = {"generation":generation,"tick":tick,"serial":step_serial}
+
+func early_native_step_pending() -> bool:
+	return step_pending and not step_requested and not _native_step_admission.is_empty() \
+		and int(_native_step_admission.serial) == step_serial
+
+func native_step_completion_matches(snapshot: CyberSimulationSnapshot, state: Dictionary) -> bool:
+	if not early_native_step_pending() or snapshot == null or not host.paused \
+		or host.physical_actor_session != null or snapshot.simulation_failed \
+		or snapshot.backend_name != "native-phased" \
+		or not str(snapshot.lab_context.get("workbench_refusal","")).is_empty(): return false
+	if not state.get("generation") is int or not state.get("tick") is int \
+		or not snapshot.lab_context.get("workbench_step_serial") is int: return false
+	var generation: int = int(_native_step_admission.generation)
+	var completed_tick: int = int(_native_step_admission.tick)+1
+	return snapshot.physics_world_generation == generation \
+		and snapshot.render_world_generation == generation \
+		and int(state.get("generation",-1)) == generation \
+		and snapshot.tick_index == completed_tick and int(state.get("tick",-1)) == completed_tick \
+		and int(snapshot.lab_context.get("workbench_step_serial",-1)) == step_serial
+
+func reconcile_step_completion() -> void:
+	if not step_pending:
+		_native_step_admission.clear()
+		return
+	if host.simulation_worker.has_failed() or not host._workbench_frame_error.is_empty() \
+		or (host.latest_snapshot != null and host.latest_snapshot.simulation_failed) \
+		or not str(host.tower_context.get("workbench_refusal","")).is_empty():
+		step_requested = false
+		step_pending = false
+		_native_step_admission.clear()
+		refuse(host._workbench_frame_error if not host._workbench_frame_error.is_empty() else str(host.tower_context.get("workbench_refusal","World failed")))
+	elif int(host.tower_context.get("workbench_step_serial",-1)) == step_serial:
+		if not _native_step_admission.is_empty() and not native_step_completion_matches(
+			host.latest_snapshot,host.simulation_worker.paint_state()): return
+		step_pending = false
+		_native_step_admission.clear()
 
 func paint(pos: Vector2i, material: int) -> bool:
 	if _mechanical_owner_retired(): return refuse("Structures has retired this native World. Restore start before editing.")
@@ -2294,13 +2349,7 @@ func _process(_delta: float) -> void:
 		_ambient_overlay.present(control.get("diagnostics", {}), host.camera_origin.floor(), host.current_view_size, host.view_content_rect())
 	_poll_flatten()
 	if paint_editor != null and host.brush_preview != null: host.brush_preview.hide()
-	if step_pending:
-		if host.simulation_worker.has_failed() or not host._workbench_frame_error.is_empty() or not str(host.tower_context.get("workbench_refusal","")).is_empty():
-			step_requested = false
-			step_pending = false
-			refuse(host._workbench_frame_error if not host._workbench_frame_error.is_empty() else str(host.tower_context.get("workbench_refusal","World failed")))
-		elif int(host.tower_context.get("workbench_step_serial",-1)) == step_serial:
-			step_pending = false
+	reconcile_step_completion()
 	if _pending_request_serial > 0 and host.pending_microscenario_apply.is_empty():
 		if is_instance_valid(strata): strata.play_apply_failed()
 		_pending_request_serial = 0
