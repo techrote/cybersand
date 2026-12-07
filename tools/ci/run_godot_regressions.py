@@ -934,6 +934,13 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
             process_env["CYBERSAND_MATERIAL_STAGING_REACHABILITY_OUTPUT"] = str(evidence / "receipt.json")
         elif case.name in architecture_context.WORKBENCH_WATER_GRAPHICAL_CASES:
             process_env["CYBERSAND_WATER_COMPOSITION_OUTPUT"] = str(evidence / "receipt.json")
+            if case.name == "test_workbench_water_composition_native":
+                # Observe the original startup deadline without selecting a new
+                # rendering/step route or quitting before the fixture completes.
+                process_env.update(
+                    CYBERSAND_LAUNCH_READY_RECEIPT=str(evidence / "launch-ready.json"),
+                    CYBERSAND_LAUNCH_QUIT_AFTER_READY="0",
+                )
     if case.name == "test_workbench_sample_idle":
         # Exercise the experimental worker wait through its real opt-in switch.
         evidence = Path(process_env["CYBERSAND_TEST_ARTIFACT_DIR"])
