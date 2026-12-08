@@ -30,7 +30,7 @@ jobs:
     runs-on: ubuntu-24.04
     # Original processes100min + original cleanup20min + metadata45min +
     # metadata retirement1.5min, leaving13.5min IO inside the180min step.
-    # Declared steps242min remain inside255min; original inner clocks unchanged.
+    # Declared steps245min remain inside255min; original inner clocks unchanged.
     timeout-minutes: 255
     defaults:
       run:
@@ -51,6 +51,11 @@ jobs:
         timeout-minutes: 3
         with:
           python-version: '3.12'
+      - name: Install original hash-pinned workflow-audit dependency
+        timeout-minutes: 3
+        run: |
+          python -m pip install --require-hashes -r tools/requirements-ci-audit.txt
+          exit $LASTEXITCODE
       - name: Check original provider and scheduling policies
         timeout-minutes: 2
         run: |
@@ -112,7 +117,7 @@ jobs:
     runs-on: windows-latest
     # Original processes100min + original cleanup20min + metadata45min +
     # metadata retirement1.5min, leaving13.5min IO inside the180min step.
-    # Declared steps242min remain inside255min; original inner clocks unchanged.
+    # Declared steps245min remain inside255min; original inner clocks unchanged.
     timeout-minutes: 255
     defaults:
       run:
@@ -133,6 +138,11 @@ jobs:
         timeout-minutes: 3
         with:
           python-version: '3.12'
+      - name: Install original hash-pinned workflow-audit dependency
+        timeout-minutes: 3
+        run: |
+          python -m pip install --require-hashes -r tools/requirements-ci-audit.txt
+          exit $LASTEXITCODE
       - name: Check original provider and scheduling policies
         timeout-minutes: 2
         run: |
