@@ -25,8 +25,21 @@ class ScopeControls(unittest.TestCase):
 
     def test_liquid_keeps_original_extended_natural_exit_bound(self):
         selected = candidate.select_cases("liquid", "windows", candidate.runner.discover_cases())
-        self.assertEqual(selected[0].timeout, 3940.0)
-        self.assertEqual(selected[0].name, "test_liquid_default_resource_lifetime")
+        self.assertEqual([case.timeout for case in selected], [3940.0, 3940.0])
+        self.assertEqual([case.name for case in selected],
+                         ["test_liquid_default_resource_lifetime", "test_liquid_desktop_default_host"])
+        repeated = candidate.select_cases("liquid-repeat", "windows", candidate.runner.discover_cases())
+        self.assertEqual(repeated, [selected[1], selected[1]])
+
+    def test_liquid_assertions_do_not_hide_crash_or_nonzero_exit(self):
+        footer = "LIQUID_DESKTOP_DEFAULT_HOST: 86 assertions; 0 failures"
+        record = {"returncode":0, "natural_completion":True, "status":"passed"}
+        self.assertTrue(candidate.validate_liquid_host(footer, record)["natural_zero_exit"])
+        for changed in ({"returncode":0xC0000005}, {"natural_completion":False}, {"status":"timeout"}, {"returncode":17}):
+            with self.subTest(changed=changed), self.assertRaises(ValueError):
+                candidate.validate_liquid_host(footer, record | changed)
+        for raw in (footer.replace("86", "85"), footer.replace("0 failures", "1 failures"), footer + "\n" + footer):
+            with self.assertRaises(ValueError): candidate.validate_liquid_host(raw, record)
 
     def test_59_exact_hdr_rows_need_actual_angle(self):
         row = {"rows":59, "exact_rows":59, "adverse_rows":59, "failures":0,
@@ -56,6 +69,27 @@ class ScopeControls(unittest.TestCase):
             candidate.select_cases("liquid", "windows", [case for case in cases if case.name != name])
         with self.assertRaises(ValueError):
             candidate.select_cases("liquid", "windows", cases + [case for case in cases if case.name == name])
+
+    def test_additional_masks_require_complete_distinct_population_and_real_fallback(self):
+        masks = sorted(set(range(32)) - {31, 30, 29, 27, 23, 15})
+        details = [{"name":"mask_"+str(mask), "exact":True, "adverse_control_differs":True,
+                    "domain":{"active":mask != 0, "absent_families":mask},
+                    "variant":{"variant":"angle_material_domain" if mask else "angle_bounded_crossfade"}}
+                   for mask in masks]
+        footer = {"rows":26, "exact_rows":26, "adverse_rows":26, "failures":0,
+                  "smoke_only":False, "additional_mask_coverage":True, "driver":"opengl3_angle"}
+        def raw():
+            return ("PALETTE_MATERIAL_DOMAIN_RENDER_RESULT " + json.dumps(footer) + "\n"
+                + "FOUNDATION_HDR_READBACK_CONTROL " + json.dumps({"ok":True,"pixels":10,
+                    "differences":[],"format":11,"error":""}) + "\n"
+                + "\n".join("PALETTE_MATERIAL_DOMAIN_RENDER_ROW " + json.dumps(row) for row in details))
+        self.assertEqual(len(candidate.validate_domain_render(raw(), True)["rows"]), 26)
+        with self.assertRaises(ValueError): candidate.validate_domain_render(raw(), False)
+        details[0]["domain"]["active"] = True
+        with self.assertRaises(ValueError): candidate.validate_domain_render(raw(), True)
+        details[0]["domain"]["active"] = False
+        details[1]["domain"]["absent_families"] = 0
+        with self.assertRaises(ValueError): candidate.validate_domain_render(raw(), True)
 
 
 if __name__ == "__main__":

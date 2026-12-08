@@ -250,7 +250,7 @@ def plan_cases(report: dict, cases: list[runner.Case], *, shard_count: int, shar
     report.update({
         "scope": ("FOCUSED Windows Architecture component; not full regression coverage"
                   if report.get("architecture_arm") else
-                  "Actual Windows headless tests, profiles, scene startup and registered Architecture/Batch graphical cases; Linux owns other rendered pixel cases"),
+                  "Actual Windows headless tests, profiles, scene startup and registered Architecture/Batch/palette graphical cases; Linux owns other rendered pixel cases"),
         "all_discovered_case_count": len(cases), "applicable_case_count": len(selected),
         "out_of_scope_graphical_cases": [case.name for case in excluded],
         "applicable_cases": [case.name for case in selected],

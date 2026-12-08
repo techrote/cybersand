@@ -39,6 +39,7 @@ WORKFLOWS = (
     "cumulative-runtime-delivery-001.yml", "cumulative-production-published-runtime.yml",
     "cumulative-delivery-provenance-003.yml", "issue49-water-apparatus.yml",
     "documentation.yml", "native.yml", "gdextension.yml",
+    "admission-003-completion-002.yml",
 )
 
 
@@ -192,12 +193,13 @@ def load_inventory(manifest_path, custody):
     return runs, issues
 
 
-def describe_jobs(original, plans, runs, source, tree, custody):
+def describe_jobs(original, plans, runs, source, tree, custody, native_families=()):
     old = {row["name"]: row for row in original}
     expected = set(old)
     for platform, plan in plans.items():
         expected.update(f"full-godot / {platform} regression shard {index}"
                         for index in range(plan["shard_count"]))
+    expected.update("full-native / Native family / " + family for family in native_families)
     full_runs = [record for record in runs if record["run"].get("path", "").split("@", 1)[0]
                  == ".github/workflows/cumulative-foundation-full-002.yml"]
     rows = []
@@ -259,11 +261,23 @@ def main(argv=None):
     subprocess.run([sys.executable, "-B", str(repo / "tools/ci/godot_job_plan.py"),
                     "--output", str(plan_path)], cwd=repo, env=environment, check=True, timeout=120)
     plans = strict_json(plan_path)
+    native_plan_path = output / "native-plan.json"
+    subprocess.run([sys.executable, "-B", str(repo / "tools/ci/native_execution_policy.py"),
+                    "inventory", "--output", str(native_plan_path)], cwd=repo, env=environment,
+                   stdout=subprocess.PIPE, check=True, timeout=120)
+    native_plan = strict_json(native_plan_path)
     sys.path.insert(0, str(repo / "tools/ci"))
     custody = importlib.import_module("godot_attempt_custody")
+    # Reuse the original duplicate-key-rejecting YAML and matrix inventory.
+    # Dynamic reusable descendants remain unresolved rather than counted as 1.
+    scheduling_inventory = importlib.import_module("check_ci_scheduling_policy")
+    all_workflows = scheduling_inventory.inventory(repo)
+    applicable_workflows = [row for row in all_workflows["workflows"]
+                            if Path(row["file"]).name in WORKFLOWS]
     runs, issues = load_inventory(args.observations.resolve() if args.observations else None, custody)
     cases = describe_cases(original_cases, plans)
-    jobs = describe_jobs(original_jobs, plans, runs, args.expected_source, args.expected_tree, custody)
+    jobs = describe_jobs(original_jobs, plans, runs, args.expected_source, args.expected_tree, custody,
+                         native_plan["families"])
     workflow_inventory = []
     for name in WORKFLOWS:
         path = repo / ".github/workflows" / name
@@ -280,8 +294,30 @@ def main(argv=None):
         "summary": {"current_job_identities": len(jobs),
             "current_cases": {platform: plan["case_count"] for platform, plan in plans.items()},
             "case_changes": dict(Counter(row["descriptor_state"] for row in cases)),
+            "native_family_count": len(native_plan["families"]),
+            "native_command_count": sum(len(row["commands"]) for row in native_plan["families"].values()),
             "observed_runs": len(runs)},
         "source_plan_sha256": digest(plan_path), "workflows": workflow_inventory,
+        "native_plan_sha256": digest(native_plan_path),
+        "native_commands": [{"family": family, "case": command["label"], "registration": command,
+            "scope": "Original mandatory native command registration and watchdog",
+            "platform": "linux", "candidate": args.expected_source, "tree": args.expected_tree,
+            "terminal_status": "not_observed", "artifact_sha256": None,
+            "run_id": None, "job_id": None, "attempt": None, "skip_reason": None,
+            "freshness": "Original native command receipts still required"}
+            for family, row in native_plan["families"].items() for command in row["commands"]],
+        "workflow_job_registrations": applicable_workflows,
+        "workflow_registration_scope": "Literal source registration before conditions; reusable descendants use complete original plans, and execution still requires raw run/job/attempt custody",
+        "added_native_registrations": [{"target": target, "platform": "linux",
+            "definition": "Makefile", "definition_sha256": digest(repo / "Makefile"),
+            "population": "native/tests/test_presentation_material_domain.cpp",
+            "population_sha256": digest(repo / "native/tests/test_presentation_material_domain.cpp"),
+            "terminal_status": "not_observed", "scope": "Added exhaustive native-domain control outside the historical test target",
+            "source": args.expected_source, "tree": args.expected_tree,
+            "run_id": None, "job_id": None, "attempt": None, "artifact_sha256": None,
+            "freshness": "Current-source registration only", "skip_reason": None}
+            for target in ("presentation-domain-test", "presentation-domain-sanitize")
+            if (repo / "native/tests/test_presentation_material_domain.cpp").is_file()],
         "intake_manifest_sha256": INTAKE_MANIFEST_SHA256,
         "intake_manifest_authentication": "Matches owner-attached external SHA256 receipt",
         "runtime_bytes_excluded_from_plan_semantics": {name: digest(repo / name) for name in RUNTIME_PATHS if (repo / name).is_file()},

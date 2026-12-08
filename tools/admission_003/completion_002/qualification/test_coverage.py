@@ -95,6 +95,14 @@ class CoverageControls(unittest.TestCase):
         row = coverage.describe_jobs([], self.plans, runs, "c" * 40, "d" * 40, custody)[0]["current_observations"][0]
         self.assertEqual(row["freshness"], "stale or foreign API source")
 
+    def test_added_mandatory_native_family_cannot_disappear_behind_old_job_count(self):
+        rows = coverage.describe_jobs([], self.plans, [], "c" * 40, "d" * 40, custody,
+                                      native_families=("native-normal", "presentation-domain"))
+        names = {row["name"] for row in rows}
+        self.assertIn("full-native / Native family / presentation-domain", names)
+        self.assertIn("full-native / Native family / native-normal", names)
+        self.assertTrue(all(row["terminal_status"] == "not_observed" for row in rows))
+
     def test_missing_artifact_inventory_remains_missing(self):
         path, data = self.inventory()
         data["runs"][0]["artifacts"] = []

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.util
+import hashlib
 import io
 import json
 import os
@@ -25,6 +26,8 @@ import verify_native_shards as gate
 ROOT = Path(__file__).resolve().parents[2]
 FAMILY = ROOT / "tools/ci/run_native_family.sh"
 WORKFLOW = ROOT / ".github/workflows/native.yml"
+FULL_WORKFLOW = ROOT / ".github/workflows/cumulative-foundation-full-002.yml"
+ORIGINAL_SUITES = ("tsan", "native-normal", "asan-ubsan", "worldgen", "soliding-normal", "soliding-asan")
 
 
 class NativeShellTests(unittest.TestCase):
@@ -107,7 +110,8 @@ class NativeShellTests(unittest.TestCase):
 
     def test_all_twenty_policy_invocations_and_environments_are_preserved(self):
         count = 0
-        for suite, expected in gate.COMMANDS.items():
+        for suite in ORIGINAL_SUITES:
+            expected = gate.COMMANDS[suite]
             with self.subTest(suite=suite):
                 result, rows = self.execute(suite)
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
@@ -118,6 +122,20 @@ class NativeShellTests(unittest.TestCase):
                     self.assertEqual(row["timeout_seconds"], native_policy.command_timeout_seconds(suite, label))
                 count += len(rows)
         self.assertEqual(count, 20)
+
+    def test_presentation_domain_family_adds_both_complete_oracle_commands(self):
+        result, rows = self.execute("presentation-domain")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual([(row["label"], row["key"], row["command"]) for row in rows], [
+            ("presentation-domain-presentation-domain-test", "native_case_seconds",
+             ["make", "presentation-domain-test"]),
+            ("presentation-domain-presentation-domain-sanitize", "native_case_seconds",
+             ["env", "ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1", "UBSAN_OPTIONS=halt_on_error=1",
+              "make", "presentation-domain-sanitize"]),
+        ])
+        self.assertEqual(len(rows), 2)
+        for row in rows:
+            self.assertEqual(row["timeout_seconds"], execution_policy.watchdog_seconds("native_case_seconds"))
 
     def test_only_two_worldgen_commands_group_output_under_the_same_two_job_cap(self):
         grouped = [(suite, label) for suite, commands in gate.COMMANDS.items()
@@ -183,6 +201,37 @@ class NativeShellTests(unittest.TestCase):
 
 
 class NativePolicyTests(unittest.TestCase):
+    def test_additive_family_preserves_exact_original_commands_and_all_budgets(self):
+        policy = execution_policy.validate_policy(json.loads(execution_policy.POLICY_PATH.read_text()))
+        inventory = native_policy.budget_inventory(policy)["families"]
+        original = {suite: inventory[suite] for suite in ORIGINAL_SUITES}
+        # Captured before the additive family from d2dc919f; covers all command
+        # arguments, sanitizer environments, child/family and hosted budgets.
+        fingerprint = hashlib.sha256(json.dumps(original, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+        self.assertEqual(fingerprint, "1ca76e6d506d1bbf63cd49eff8f55107f6e2a36661ab9dc54f14af450da11ee9")
+        self.assertEqual(set(inventory), set(ORIGINAL_SUITES) | {"presentation-domain"})
+
+    def test_windows_domain_step_preserves_original_native_and_strict_deadline_commands(self):
+        text = FULL_WORKFLOW.read_text(encoding="utf-8")
+        originals = {
+            "Build and execute complete native test binary with hosted MSVC":
+                "cd425c222bee7a118ced678e0d01ef7d0087502ec056811e111cc482527b005a",
+            "Strict Current deadline predicate reliability — 12 separate original-binary executions":
+                "3e297af4fe9fa37d60adc4390f692f6b7a855104e3c284939d982665a6d3340d",
+        }
+        for name, expected in originals.items():
+            section = text.split("      - name: " + name + "\n", 1)[1].split("      - name:", 1)[0]
+            self.assertEqual(hashlib.sha256(section.encode()).hexdigest(), expected)
+        new_name = "Build and execute complete immutable material-domain oracle with hosted MSVC"
+        section = text.split("      - name: " + new_name + "\n", 1)[1].split("      - name:", 1)[0]
+        self.assertGreater(text.index(new_name), text.index("PF522_STRICT_CURRENT_DEADLINE_STABILITY_PASS 12/12"))
+        self.assertIn("timeout-minutes: 10", section)
+        self.assertIn('git rev-parse HEAD "HEAD^{tree}"', section)
+        self.assertIn("cl /nologo /std:c++20 /EHsc /W4 /WX /O2 native\\tests\\test_presentation_material_domain.cpp", section)
+        self.assertIn("verify_native_shards.py presentation-domain-log --log", section)
+        self.assertIn("if not \"%DOMAIN_TEST_EXIT%\"==\"0\" exit /b %DOMAIN_TEST_EXIT%", section)
+        self.assertIn("            build/presentation-domain-windows/\n", text)
+
     def test_hosted_jobs_leave_headroom_after_complete_family_watchdog(self):
         identity = execution_policy.identity()
         policy = identity["watchdogs"]

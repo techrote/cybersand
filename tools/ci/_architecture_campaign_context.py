@@ -98,7 +98,12 @@ FULL_IMAGE_HISTORY_SLOTS = {
 PUBPRES_STOCK_GRAPHICAL_CASES = WORKBENCH_WATER_GRAPHICAL_CASES | frozenset(FULL_IMAGE_HISTORY_SLOTS) | {
     "test_workbench_presentation_submission", "test_material_staging_reachability",
 }
-GRAPHICAL_CASES = PUBPRES_STOCK_GRAPHICAL_CASES | frozenset({
+# The material-domain differential uses actual ANGLE and the original lossless
+# HDR readback. It is an applicable Windows pixel gate as well as a Linux gate;
+# the general historical exclusion of unregistered rendered cases cannot omit it.
+PALETTE_GRAPHICAL_CASES = frozenset({"test_palette_material_domain_render",
+                                     "test_palette_material_domain_masks_render"})
+GRAPHICAL_CASES = PUBPRES_STOCK_GRAPHICAL_CASES | PALETTE_GRAPHICAL_CASES | frozenset({
     "test_architecture_stage_render", "test_native_module_catalogue_render",
     "test_architecture_flagships_render", "test_architecture_gameplay",
     "test_architecture_gameplay_reopen", "test_architecture_collaborative_ui",
@@ -113,7 +118,7 @@ GRAPHICAL_CASES = PUBPRES_STOCK_GRAPHICAL_CASES | frozenset({
 
 
 def windows_applicable(case) -> bool:
-    """Retain the Windows scope, admitting only these existing graphical gates."""
+    """Retain original scope plus explicitly registered graphical controls."""
     return not case.requires_display or case.name in GRAPHICAL_CASES
 
 

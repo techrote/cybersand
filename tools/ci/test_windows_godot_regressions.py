@@ -348,6 +348,52 @@ class ExecutionTests(unittest.TestCase):
                 subject.prepare_godot(archive)
 
 
+class MaterialDomainScopeTests(unittest.TestCase):
+    NAMES = {"test_presentation_material_domain", "test_palette_material_domain",
+             "test_palette_material_domain_render", "test_palette_material_domain_masks_render"}
+
+    def test_all_added_populations_are_registered_on_both_platforms(self):
+        cases = subject.runner.discover_cases()
+        selected = [case for case in cases if case.name in self.NAMES]
+        self.assertEqual(Counter(case.name for case in selected), Counter(self.NAMES))
+        self.assertTrue(all(subject.runner.architecture_context.windows_applicable(case) for case in selected))
+        for case in selected:
+            self.assertEqual(case.requires_display, case.name.endswith("_render"))
+            self.assertEqual(case.timeout, 1200.0)
+            expected = (("--script", "res://tests/test_palette_material_domain_render.gd", "--",
+                         "--material-domain-mask-coverage") if case.name.endswith("_masks_render")
+                        else ("--script", "res://tests/" + case.name + ".gd"))
+            self.assertEqual(case.flags, expected)
+
+    def test_complete_windows_shards_include_new_controls_once_without_opening_other_pixel_scope(self):
+        cases = subject.runner.discover_cases()
+        unrelated = subject.runner.Case("unregistered_pixel_render", (), 1200, 15, True)
+        cases.append(unrelated)
+        expected = [case.name for case in cases if subject.runner.architecture_context.windows_applicable(case)]
+        combined = []
+        for index in range(4):
+            report = {}
+            assigned = subject.plan_cases(report, cases, shard_count=4, shard_index=index)
+            combined.extend(case.name for case in assigned)
+            self.assertIn(unrelated.name, report["out_of_scope_graphical_cases"])
+            self.assertTrue(self.NAMES.issubset(report["applicable_cases"]))
+        self.assertEqual(Counter(combined), Counter(expected))
+        self.assertTrue(all(combined.count(name) == 1 for name in self.NAMES))
+
+    def test_registered_pixel_case_selects_actual_windows_angle_and_retains_linux_graphics(self):
+        cases = [case for case in subject.runner.discover_cases()
+                 if case.name in self.NAMES and case.requires_display]
+        self.assertEqual(len(cases), 2)
+        for case in cases:
+            windows_command = subject.runner.case_command("pinned-godot", case, platform="win32")
+            self.assertNotIn("--headless", windows_command)
+            self.assertEqual(windows_command[windows_command.index("--rendering-driver") + 1], "opengl3_angle")
+            self.assertEqual(windows_command[windows_command.index("--rendering-method") + 1], "gl_compatibility")
+            linux_command = subject.runner.case_command("pinned-godot", case, platform="linux")
+            self.assertNotIn("--headless", linux_command)
+            self.assertIn("x11", linux_command)
+
+
 class ArchitectureFocusTests(unittest.TestCase):
     def setUp(self):
         self.cases = [

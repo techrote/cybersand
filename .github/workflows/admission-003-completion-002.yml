@@ -29,7 +29,7 @@ jobs:
   source-inventory:
     name: Exact source and complete original registration inventory
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - name: Check out exact source
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -37,10 +37,17 @@ jobs:
           ref: ${{ github.sha }}
           lfs: false
           persist-credentials: false
+      - name: Install pinned original workflow-audit dependencies
+        timeout-minutes: 5
+        run: |
+          python3 -m venv "$RUNNER_TEMP/audit"
+          "$RUNNER_TEMP/audit/bin/python" -m pip install --require-hashes -r tools/requirements-ci-audit.txt
       - name: Validate original provider and scoped adverse controls
         run: |
           python3 tools/ci/check_ci_provider_policy.py
           python3 tools/admission_003/completion_002/qualification/test_candidate_controls.py
+          "$RUNNER_TEMP/audit/bin/python" tools/admission_003/completion_002/qualification/test_candidate_workflow_budgets.py
+          "$RUNNER_TEMP/audit/bin/python" tools/admission_003/completion_002/qualification/test_original_workflow_routes.py
       - name: Derive complete current original populations and hash workflow
         run: |
           python3 tools/ci/godot_job_plan.py --output build/completion-002-inventory/execution-plan.json
@@ -325,8 +332,9 @@ jobs:
       matrix:
         experiment: [visual]
     runs-on: windows-2022
-    # Visual children retain 2x600 + 3x1200 seconds; setup/retirement are separate.
-    timeout-minutes: 110
+    # Five unchanged children retain 2x600 + 3x1200 seconds, plus full
+    # per-child cleanup/readback, metadata and terminal reserves.
+    timeout-minutes: 210
     defaults:
       run:
         shell: bash
@@ -335,10 +343,12 @@ jobs:
       PYTHONUTF8: '1'
     steps:
       - name: Preserve exact source text
+        timeout-minutes: 2
         run: |
           git config --global core.autocrlf false
           git config --global core.longpaths true
       - name: Check out isolated experimental source
+        timeout-minutes: 5
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: ${{ github.sha }}
@@ -346,6 +356,7 @@ jobs:
           lfs: false
           persist-credentials: false
       - name: Select Python
+        timeout-minutes: 5
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
@@ -356,12 +367,13 @@ jobs:
             --output "$RUNNER_TEMP/godot-windows.zip" \
             https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
       - name: Qualify the source-matched shader component
-        timeout-minutes: 85
+        timeout-minutes: 170
         run: |
           python tools/ci/probe_foundation_full_history_${{ matrix.experiment }}.py \
             --godot-archive "$RUNNER_TEMP/godot-windows.zip" \
             --expected-source "$GITHUB_SHA" --output build/foundation-full-history-cost-${{ matrix.experiment }}
       - name: Retain successful or failed source-matched experiment
+        timeout-minutes: 10
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
@@ -371,9 +383,21 @@ jobs:
           retention-days: 90
 
   windows-palette:
-    name: Pinned Windows ordinary palette comparison
+    name: Original Windows ${{ matrix.probe }} population
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        include:
+          - {probe: palette, flags: '--standalone-palette --candidate-palette'}
+          - {probe: cache, flags: '--cache-probe'}
+          - {probe: sampling, flags: '--sampling-probe'}
+          - {probe: emission, flags: '--emission-probe'}
+          - {probe: history, flags: '--history-probe'}
     runs-on: windows-2022
-    timeout-minutes: 130
+    # Original import + full child + one/two smoke children, complete cleanup,
+    # readback, metadata and terminal reserves fit; no child watchdog changes.
+    timeout-minutes: 175
     defaults:
       run:
         shell: bash
@@ -382,10 +406,12 @@ jobs:
       PYTHONUTF8: '1'
     steps:
       - name: Preserve source text and allow repository paths
+        timeout-minutes: 2
         run: |
           git config --global core.autocrlf false
           git config --global core.longpaths true
       - name: Check out exact source and historical shader controls
+        timeout-minutes: 5
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: ${{ github.sha }}
@@ -393,6 +419,7 @@ jobs:
           lfs: false
           persist-credentials: false
       - name: Select Python
+        timeout-minutes: 5
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
@@ -402,56 +429,21 @@ jobs:
           curl --fail --location --retry 3 --connect-timeout 60 --max-time 840 \
             --output "$RUNNER_TEMP/godot-windows.zip" \
             https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
-      - name: Smoke then corrected candidate equality against original and F2
-        timeout-minutes: 30
+      - name: Execute unchanged original complete presentation population
+        id: original
+        timeout-minutes: 130
         run: |
           python tools/ci/probe_foundation_display_split.py \
             --godot-archive "$RUNNER_TEMP/godot-windows.zip" \
-            --expected-source "$GITHUB_SHA" --output build/foundation-palette \
-            --standalone-palette --candidate-palette
-      - name: Independently compare direct and cached first frames and steady draws
-        if: ${{ !cancelled() }}
-        timeout-minutes: 15
-        run: |
-          python tools/ci/probe_foundation_display_split.py \
-            --godot-archive "$RUNNER_TEMP/godot-windows.zip" \
-            --expected-source "$GITHUB_SHA" --output build/foundation-cache \
-            --cache-probe
-      - name: Preserve explicit sampling across previous and current palette transitions
-        if: ${{ !cancelled() }}
-        timeout-minutes: 20
-        run: |
-          python tools/ci/probe_foundation_display_split.py \
-            --godot-archive "$RUNNER_TEMP/godot-windows.zip" \
-            --expected-source "$GITHUB_SHA" --output build/foundation-sampling \
-            --sampling-probe
-      - name: Preserve exact emission output and live program behavior
-        if: ${{ !cancelled() }}
-        timeout-minutes: 15
-        run: |
-          python tools/ci/probe_foundation_display_split.py \
-            --godot-archive "$RUNNER_TEMP/godot-windows.zip" \
-            --expected-source "$GITHUB_SHA" --output build/foundation-emission \
-            --emission-probe
-      - name: Preserve current-draw vapour history through the palette cache
-        if: ${{ !cancelled() }}
-        timeout-minutes: 15
-        run: |
-          python tools/ci/probe_foundation_display_split.py \
-            --godot-archive "$RUNNER_TEMP/godot-windows.zip" \
-            --expected-source "$GITHUB_SHA" --output build/foundation-viewport-history \
-            --history-probe
+            --expected-source "$GITHUB_SHA" --output build/completion-002-${{ matrix.probe }} \
+            ${{ matrix.flags }}
       - name: Retain actual measurements and original failures
         if: always()
+        timeout-minutes: 10
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: completion-002-palette-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
-          path: |
-            build/foundation-palette/
-            build/foundation-cache/
-            build/foundation-emission/
-            build/foundation-sampling/
-            build/foundation-viewport-history/
+          name: completion-002-palette-${{ matrix.probe }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/completion-002-${{ matrix.probe }}/
           if-no-files-found: error
           retention-days: 90
 
@@ -470,10 +462,12 @@ jobs:
           - {group: source-controls, domain: 'off'}
           - {group: render-controls, domain: 'off'}
           - {group: liquid, domain: 'off'}
+          - {group: liquid-repeat, domain: 'off'}
+          - {group: particles, domain: 'off'}
     runs-on: windows-2022
     # Controls include the original 3940-second liquid outer deadline and all
     # original 1200-second control deadlines plus independent cleanup/setup.
-    timeout-minutes: 330
+    timeout-minutes: 360
     defaults:
       run:
         shell: bash
@@ -482,10 +476,12 @@ jobs:
       PYTHONUTF8: '1'
     steps:
       - name: Preserve source text and long paths
+        timeout-minutes: 2
         run: |
           git config --global core.autocrlf false
           git config --global core.longpaths true
       - name: Check out exact candidate and immutable controls
+        timeout-minutes: 5
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: ${{ github.sha }}
@@ -493,6 +489,7 @@ jobs:
           lfs: false
           persist-credentials: false
       - name: Select Python 3.12
+        timeout-minutes: 5
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
@@ -503,6 +500,7 @@ jobs:
             --output "$RUNNER_TEMP/godot-windows.zip" \
             https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
       - name: Download exact same-run Windows candidate
+        timeout-minutes: 5
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           artifact-ids: ${{ needs.windows-build.outputs.native_id || '0' }}
@@ -511,6 +509,7 @@ jobs:
           merge-multiple: true
           path: build/windows-candidate
       - name: Download exact same-run Rapier payload
+        timeout-minutes: 5
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           artifact-ids: ${{ needs.windows-build.outputs.rapier_id || '0' }}
@@ -534,18 +533,18 @@ jobs:
         id: scoped
         timeout-minutes: 280
         run: |
-          python tools/admission_003/completion_002/qualification/run_candidate_controls.py \
-            --platform windows --group '${{ matrix.group }}' --material-domain '${{ matrix.domain }}' \
-            --expected-source "$GITHUB_SHA" --native-candidate build/windows-candidate \
-            --godot-archive "$RUNNER_TEMP/godot-windows.zip" \
-            --output build/completion-002-${{ matrix.group }}-${{ matrix.domain }}
-      - name: Preserve original particle and live-history numerical controls
-        if: ${{ !cancelled() && matrix.group == 'render-controls' }}
-        timeout-minutes: 20
-        run: |
-          python tools/ci/probe_foundation_display_split.py \
-            --native-candidate build/windows-candidate --godot-archive "$RUNNER_TEMP/godot-windows.zip" \
-            --expected-source "$GITHUB_SHA" --output build/completion-002-particles --particle-probe
+          set -euo pipefail
+          if [[ '${{ matrix.group }}' == 'particles' ]]; then
+            python tools/ci/probe_foundation_display_split.py \
+              --native-candidate build/windows-candidate --godot-archive "$RUNNER_TEMP/godot-windows.zip" \
+              --expected-source "$GITHUB_SHA" --output build/completion-002-particles --particle-probe
+          else
+            python tools/admission_003/completion_002/qualification/run_candidate_controls.py \
+              --platform windows --group '${{ matrix.group }}' --material-domain '${{ matrix.domain }}' \
+              --expected-source "$GITHUB_SHA" --native-candidate build/windows-candidate \
+              --godot-archive "$RUNNER_TEMP/godot-windows.zip" \
+              --output build/completion-002-${{ matrix.group }}-${{ matrix.domain }}
+          fi
       - name: Retain all raw successes, failures and runtime custody
         if: always()
         timeout-minutes: 10
@@ -569,7 +568,7 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        group: [mature, source-controls, render-controls, liquid]
+        group: [mature, source-controls, render-controls, liquid, liquid-repeat]
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     env:
@@ -578,12 +577,14 @@ jobs:
       GODOT_SILENCE_ROOT_WARNING: '1'
     steps:
       - name: Check out exact source
+        timeout-minutes: 5
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: ${{ github.sha }}
           lfs: false
           persist-credentials: false
       - name: Download exact-source same-run Linux runtime
+        timeout-minutes: 5
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           artifact-ids: ${{ needs.linux-build.outputs.runtime_id || '0' }}
@@ -612,7 +613,7 @@ jobs:
           bash tools/ci/prepare_linux_display.sh
       - name: Execute unchanged original graphical Mature first with literal 1200-second case deadline
         if: ${{ matrix.group == 'mature' }}
-        timeout-minutes: 55
+        timeout-minutes: 110
         run: |
           xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24 -nolisten tcp" \
             python3 tools/ci/run_foundation_regressions.py --platform linux --case megaflora \

@@ -97,6 +97,7 @@ from a locally rebuilt compiler-drift library.
 & $Godot --headless --path godot --script tests/test_palette_material_domain.gd
 & $Godot --path godot --rendering-method gl_compatibility --rendering-driver opengl3_angle --audio-driver Dummy --script tests/test_palette_material_domain_render.gd -- --material-domain-smoke
 & $Godot --path godot --rendering-method gl_compatibility --rendering-driver opengl3_angle --audio-driver Dummy --script tests/test_palette_material_domain_render.gd
+& $Godot --path godot --rendering-method gl_compatibility --rendering-driver opengl3_angle --audio-driver Dummy --script tests/test_palette_material_domain_render.gd -- --material-domain-mask-coverage
 ```
 
 The smoke population has two rows. The full supplemental population has 59 rows:
@@ -106,6 +107,14 @@ HDR appearance instructions. It reuses the unchanged lossless HDR readback and
 requires exact raw equality against the ordinary bounded shader. Every row must
 distinguish a changed-player adverse control. Native OpenGL may exercise the
 selected ANGLE source, but that is never an ANGLE/FXC result.
+
+The separate mask-coverage population has 26 rows: the 25 combined-family masks
+not selected by the default 59 rows, and the complete-domain ordinary fallback.
+Every row retains all legacy IDs and unknown IDs, arbitrary live HDR flair
+instructions, explicit Mercury material33/flair40 and both full histories. The
+observed mask must equal the requested mask. Together these populations exercise
+all 31 derived compiler variants; they do not widen the original numerical
+oracle or change the default 59-row registration.
 
 The original 34/12/139/32 source/contract controls, sampling4/24,
 prepass/history populations, strict106/212, actual Main60, portable launch90 and

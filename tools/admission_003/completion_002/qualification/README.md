@@ -26,6 +26,29 @@ and the scoped aggregate rejects every failed, cancelled or skipped dependency.
 The complete original workflows, their real aggregates, source-matched
 publication and physical owner acceptance remain independently required.
 
+Coverage inventory also calls the original native execution-policy inventory
+and original YAML workflow inventory. Install the pinned
+`tools/requirements-ci-audit.txt` dependencies when preparing a new audit
+environment. Added native families and all literal workflow matrix populations
+are registered alongside original cases; unknown dynamic matrices remain
+unknown until their original execution plans are supplied.
+
+## Principal workflow routes
+
+The original full campaign now reuses the unchanged Issue49 workflow. An
+owner-authorized principal update to `.github/foundation-full-002-request.json`
+therefore executes the original native, Godot and Water apparatus populations
+at the actual push source while the PR remains Draft. The Issue49 job, its
+runner, all original commands, scientific predicates, watchdogs and artifact
+retention are unchanged and fingerprinted by the route controls.
+
+The existing committed-runtime workflow also watches the current principal
+branch. Its path filter remains exactly the original eight runtime/provenance
+publication files, and both complete original jobs still authenticate the
+publication frontier before execution. No post-publication request file or
+extra allowed publication path is introduced. Manual exact-source relay
+commands remain available if an external retry is needed after that push.
+
 These tools support the unchanged original admission programme. They neither
 grant admission nor turn an upstream summary into a passing execution. The
 candidate remains Experimental / Draft / HOLD until original readers and

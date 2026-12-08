@@ -10,6 +10,17 @@ const QualificationContext = preload("res://tests/palette_qualification_context.
 
 func domain_plane(kind: String, phase: int) -> Image:
 	var ids: Array[int] = [0, 2, 3, 58]
+	if kind.begins_with("mask_"):
+		var absent := int(kind.trim_prefix("mask_"))
+		ids.clear()
+		# Every combined-family compiler variant retains all legacy IDs, Mercury
+		# and unknown IDs. No family may disappear merely through small fixtures.
+		for id: int in range(256):
+			var family := 0
+			for index: int in range(DomainSource.FAMILIES.size()):
+				var span: Array = DomainSource.FAMILIES[index]
+				if id >= span[0] and id <= span[1]: family = 1 << index
+			if family == 0 or (absent & family) == 0: ids.append(id)
 	match kind:
 		"legacy":
 			for id: int in range(81): ids.append(id)
@@ -63,19 +74,30 @@ func run() -> void:
 	trail_image.fill(Color(0.05, 0.03, 0, 1))
 	trail = ImageTexture.create_from_image(trail_image)
 	var smoke: bool = "--material-domain-smoke" in OS.get_cmdline_user_args()
+	var mask_coverage: bool = "--material-domain-mask-coverage" in OS.get_cmdline_user_args()
+	check(not (smoke and mask_coverage), "smoke and additional mask coverage are separate populations")
 	var cases: Array[Dictionary] = []
-	for kind: String in ["legacy", "building", "exotic", "living", "laboratory", "megaflora"]:
-		if smoke and kind != "legacy": continue
-		for water: int in range(3):
-			for blend: float in [0.0, 0.375, 1.0]:
-				if smoke and (water != 2 or blend != 0.375): continue
-				cases.append({"name":"%s_%d_%s"%[kind,water,str(blend)], "kind":kind,"water":float(water),"blend":blend})
-	cases.append({"name":"arbitrary_hdr_flairs", "kind":"legacy", "edit":true,"water":2.0,"blend":0.375})
-	if not smoke:
-		cases.append({"name":"previous_only_building", "kind":"legacy", "previous_kind":"building", "water":2.0,"blend":0.375})
-		cases.append({"name":"previous_only_megaflora", "kind":"legacy", "previous_kind":"megaflora", "water":2.0,"blend":0.375})
-		cases.append({"name":"negative_extrapolation", "kind":"legacy", "water":2.0,"blend":-0.25})
-		cases.append({"name":"positive_extrapolation", "kind":"legacy", "water":2.0,"blend":1.25})
+	if mask_coverage:
+		# The unchanged default59 covers these six masks. This separate population
+		# exercises the other25 compiled variants plus actual full-program fallback.
+		for absent: int in range(32):
+			if absent in [31,30,29,27,23,15]: continue
+			var kind := "mask_%d" % absent
+			cases.append({"name":kind,"kind":kind,"absent":absent,"edit":true,
+				"mercury_flair40":true,"water":float(absent%3),"blend":0.375})
+	else:
+		for kind: String in ["legacy", "building", "exotic", "living", "laboratory", "megaflora"]:
+			if smoke and kind != "legacy": continue
+			for water: int in range(3):
+				for blend: float in [0.0, 0.375, 1.0]:
+					if smoke and (water != 2 or blend != 0.375): continue
+					cases.append({"name":"%s_%d_%s"%[kind,water,str(blend)], "kind":kind,"water":float(water),"blend":blend})
+		cases.append({"name":"arbitrary_hdr_flairs", "kind":"legacy", "edit":true,"water":2.0,"blend":0.375})
+		if not smoke:
+			cases.append({"name":"previous_only_building", "kind":"legacy", "previous_kind":"building", "water":2.0,"blend":0.375})
+			cases.append({"name":"previous_only_megaflora", "kind":"legacy", "previous_kind":"megaflora", "water":2.0,"blend":0.375})
+			cases.append({"name":"negative_extrapolation", "kind":"legacy", "water":2.0,"blend":-0.25})
+			cases.append({"name":"positive_extrapolation", "kind":"legacy", "water":2.0,"blend":1.25})
 	var index := 0
 	var adverse_rows := 0
 	var exact_rows := 0
@@ -88,7 +110,8 @@ func run() -> void:
 			# outside the specialization proof. Every one of these arms must stay.
 			for id: int in range(256):
 				edited.set_pixel(2,id,Color(0.125,0.875,0.75,2.5))
-				edited.set_pixel(3,id,Color(1.75,0.65,0.25,float(id % 51)))
+				var flair := 40.0 if id == 33 and row.get("mercury_flair40",false) else float(id % 51)
+				edited.set_pixel(3,id,Color(1.75,0.65,0.25,flair))
 		program.update(edited)
 		row["time"] = 1.25 + index * 0.375
 		row["camera"] = Vector2(-0.375,0.625)
@@ -96,8 +119,10 @@ func run() -> void:
 		row["fitted"] = Vector4(0.035,0.055,0.905,0.88)
 		row["transparent"] = index % 2 != 0
 		for arm: String in targets: configure(targets[arm],row)
-		check(proof.bind(targets.Candidate.material,targets.Candidate.drawable,current,previous,Selector.ANGLE_DRIVER_NAME),
-			"exact variant admission: "+row.name)
+		var admitted := proof.bind(targets.Candidate.material,targets.Candidate.drawable,current,previous,Selector.ANGLE_DRIVER_NAME)
+		check(admitted == (row.get("absent",1) != 0), "exact variant admission or complete fallback: "+row.name)
+		if row.has("absent"):
+			check(proof.status().absent_families == row.absent, "actual complete domain equals requested mask: "+row.name)
 		targets.Adverse.material.set_shader_parameter("player_colour",Color(0.13,2.5,0.07,1.0))
 		var first: Dictionary = await first_frames(targets)
 		var comparison := difference(first.images.Reference,first.images.Candidate)
@@ -113,9 +138,9 @@ func run() -> void:
 		print("PALETTE_MATERIAL_DOMAIN_RENDER_ROW ",JSON.stringify(comparison))
 		index += 1
 	proof.retire()
-	check(index == (2 if smoke else 59),"complete supplemental population")
+	check(index == (26 if mask_coverage else (2 if smoke else 59)),"complete supplemental population")
 	print("PALETTE_MATERIAL_DOMAIN_RENDER_RESULT ",JSON.stringify({"failures":failures,"rows":index,
-		"exact_rows":exact_rows,"adverse_rows":adverse_rows,"smoke_only":smoke,
+		"exact_rows":exact_rows,"adverse_rows":adverse_rows,"smoke_only":smoke,"additional_mask_coverage":mask_coverage,
 		"source_sha256":Palette.code.sha256_text(),"driver":RenderingServer.get_current_rendering_driver_name(),
 		"adapter":RenderingServer.get_video_adapter_name(),"forced_angle_source":true,
 		"readback":"unchanged lossless_rgba16f_via_packed_rgba8", "timing_scope":"diagnostic draw/readback; no startup or performance credit"}))

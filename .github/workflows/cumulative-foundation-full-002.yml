@@ -29,6 +29,8 @@ jobs:
     uses: ./.github/workflows/gdextension.yml
     with:
       custody_job_prefix: 'full-godot / '
+  full-issue49:
+    uses: ./.github/workflows/issue49-water-apparatus.yml
   native-windows-source:
     runs-on: windows-2025
     timeout-minutes: 120
@@ -72,6 +74,32 @@ jobs:
             if errorlevel 1 exit /b 1
           )
           echo PF522_STRICT_CURRENT_DEADLINE_STABILITY_PASS 12/12
+      - name: Build and execute complete immutable material-domain oracle with hosted MSVC
+        shell: cmd
+        timeout-minutes: 10
+        run: |
+          @echo on
+          if not exist build\presentation-domain-windows mkdir build\presentation-domain-windows
+          for /f "tokens=*" %%S in ('git rev-parse HEAD') do if not "%%S"=="${{ github.event.pull_request.head.sha || github.sha }}" exit /b 1
+          git rev-parse HEAD "HEAD^{tree}" > build\presentation-domain-windows\source.txt
+          if errorlevel 1 exit /b 1
+          set "VS_ROOT="
+          for /f "tokens=*" %%I in ('"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath') do set "VS_ROOT=%%I"
+          if not defined VS_ROOT exit /b 1
+          call "%VS_ROOT%\VC\Auxiliary\Build\vcvars64.bat"
+          if errorlevel 1 exit /b 1
+          cl /nologo /std:c++20 /EHsc /W4 /WX /O2 native\tests\test_presentation_material_domain.cpp /Fo:build\presentation-domain-windows\material_domain.obj /Fe:build\presentation-domain-windows\test_presentation_material_domain.exe > build\presentation-domain-windows\compiler.log 2>&1
+          set "DOMAIN_COMPILE_EXIT=%ERRORLEVEL%"
+          type build\presentation-domain-windows\compiler.log
+          if not "%DOMAIN_COMPILE_EXIT%"=="0" exit /b %DOMAIN_COMPILE_EXIT%
+          build\presentation-domain-windows\test_presentation_material_domain.exe > build\presentation-domain-windows\run.log 2>&1
+          set "DOMAIN_TEST_EXIT=%ERRORLEVEL%"
+          type build\presentation-domain-windows\run.log
+          if not "%DOMAIN_TEST_EXIT%"=="0" exit /b %DOMAIN_TEST_EXIT%
+          python tools\ci\verify_native_shards.py presentation-domain-log --log build\presentation-domain-windows\run.log
+          if errorlevel 1 exit /b 1
+          powershell -NoProfile -Command "Get-FileHash 'native\tests\test_presentation_material_domain.cpp','godot\native_extension\presentation_material_domain.hpp','build\presentation-domain-windows\test_presentation_material_domain.exe','build\presentation-domain-windows\run.log' -Algorithm SHA256 | Format-List | Out-File -Encoding utf8 'build\presentation-domain-windows\sha256.txt'"
+          if errorlevel 1 exit /b 1
       - name: Record executable SHA256 and source identity
         if: always()
         shell: pwsh
@@ -93,6 +121,7 @@ jobs:
           path: |
             build/pf-gas-windows/identity.txt
             build/pf_gas_exact_windows_tests.exe
+            build/presentation-domain-windows/
           if-no-files-found: warn
           retention-days: 90
 

@@ -9,10 +9,12 @@ predicate and the evaluator's 600-second outer allowance.
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 from dataclasses import replace
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import time
@@ -30,11 +32,12 @@ CONTROLS = (
     "test_palette_shader_compile_bounds", "test_palette_rendering_contract",
     "test_palette_full_history_variant", "test_palette_fragment_source_contract",
     "test_presentation_material_domain", "test_palette_material_domain",
-    "test_palette_material_domain_render", "test_palette_side_alpha_transport_render",
-    "test_liquid_default_resource_lifetime",
+    "test_palette_material_domain_render", "test_palette_material_domain_masks_render",
+    "test_palette_side_alpha_transport_render",
+    "test_liquid_default_resource_lifetime", "test_liquid_desktop_default_host",
 )
-GROUPS = {"source-controls": CONTROLS[:6], "render-controls": CONTROLS[6:8],
-          "liquid": CONTROLS[8:]}
+GROUPS = {"source-controls": CONTROLS[:6], "render-controls": CONTROLS[6:9],
+          "liquid": CONTROLS[9:], "liquid-repeat": ("test_liquid_desktop_default_host",)}
 
 
 def require(value, message):
@@ -55,12 +58,15 @@ def select_cases(group, platform, discovered):
             # The original discovery also runs a headless form. This is the
             # original evaluator's graphical form, not a changed inner fixture.
             case = replace(case, requires_display=True, timeout=600.0)
-        if platform == "windows" and case.requires_display:
+        if (platform == "windows" and case.requires_display
+                and case.name not in runner.architecture_context.GRAPHICAL_CASES):
             # Explicit for added graphical cases not yet in the historical
             # architecture whitelist; never infer ANGLE from platform alone.
             case = replace(case, flags=("--rendering-driver", "opengl3_angle", *case.flags))
         selected.append(case)
-    return selected
+    # Preserve the original name, flags, source fixture and watchdog in each
+    # separate original process. Repetition changes only the occurrence count.
+    return selected * 2 if group == "liquid-repeat" else selected
 
 
 def source_identity(expected):
@@ -73,25 +79,47 @@ def source_identity(expected):
             "inputs": windows.tested_inputs(ROOT)}
 
 
-def validate_domain_render(raw):
+def validate_domain_render(raw, mask_coverage=False):
     prefix = "PALETTE_MATERIAL_DOMAIN_RENDER_RESULT "
     rows = [json.loads(line.removeprefix(prefix)) for line in raw.splitlines() if line.startswith(prefix)]
     require(len(rows) == 1, "Missing material-domain terminal result")
     result = rows[0]
-    require(result.get("rows") == result.get("exact_rows") == result.get("adverse_rows") == 59
-            and result.get("failures") == 0 and result.get("smoke_only") is False,
+    count = 26 if mask_coverage else 59
+    require(result.get("rows") == result.get("exact_rows") == result.get("adverse_rows") == count
+            and result.get("failures") == 0 and result.get("smoke_only") is False
+            and result.get("additional_mask_coverage", False) is mask_coverage,
             "Incomplete or inexact material-domain HDR population")
     require(result.get("driver") == "opengl3_angle", "Actual ANGLE control did not execute")
     prefix = "PALETTE_MATERIAL_DOMAIN_RENDER_ROW "
     details = [json.loads(line.removeprefix(prefix)) for line in raw.splitlines() if line.startswith(prefix)]
     require(presentation.hdr_readback_control_complete(raw), "Original lossless HDR readback control incomplete")
-    require(len(details) == len({row.get("name") for row in details}) == 59,
+    require(len(details) == len({row.get("name") for row in details}) == count,
             "Material-domain raw rows missing or duplicated")
-    require(all(row.get("exact") is True and row.get("adverse_control_differs") is True
-                and row.get("domain", {}).get("active") is True
-                and row.get("domain", {}).get("absent_families", 0) > 0 for row in details),
-            "Raw HDR row failed exactness, adverse control or active variant")
+    require(all(row.get("exact") is True and row.get("adverse_control_differs") is True for row in details),
+            "Raw HDR row failed exactness or adverse control")
+    if mask_coverage:
+        expected = set(range(32)) - {31, 30, 29, 27, 23, 15}
+        require({row.get("domain", {}).get("absent_families") for row in details} == expected,
+                "Additional compiled-mask population changed")
+        require(all(row.get("name") == "mask_" + str(row["domain"]["absent_families"])
+                    and row["domain"].get("active") is (row["domain"]["absent_families"] != 0)
+                    and row.get("variant", {}).get("variant") == ("angle_material_domain"
+                        if row["domain"]["absent_families"] else "angle_bounded_crossfade") for row in details),
+                "Compiled-mask active/fallback identity differs")
+    else:
+        require(all(row.get("domain", {}).get("active") is True
+                    and row.get("domain", {}).get("absent_families", 0) > 0 for row in details),
+                "Default raw HDR population did not use active variants")
     return {"summary": result, "rows": details}
+
+
+def validate_liquid_host(raw, process):
+    matches = re.findall(r"^LIQUID_DESKTOP_DEFAULT_HOST: ([0-9]+) assertions; ([0-9]+) failures$", raw, re.M)
+    require(matches == [("86", "0")], "Original liquid host 86-assertion population is incomplete or failed")
+    require(process.get("returncode") == 0 and process.get("status") == "passed"
+            and process.get("natural_completion") is True,
+            "Liquid footer did not survive a natural zero exit")
+    return {"assertions":86, "failures":0, "natural_zero_exit":True}
 
 
 def main(argv=None):
@@ -138,6 +166,7 @@ def main(argv=None):
             report.update(runtime=identity, engine=engine)
         cases = select_cases(args.group, args.platform, runner.discover_cases())
         report["plan"] = [runner.case_dict(case) for case in cases]
+        report["planned_process_repetitions"] = dict(Counter(case.name for case in cases))
         import_case = runner.Case("import", ("--editor", "--quit"),
             runner.execution_policy.watchdog_seconds("godot_import_seconds"), 3.0)
         for index, case in enumerate([import_case, *cases]):
@@ -160,12 +189,18 @@ def main(argv=None):
                                              "preflight" if index == 0 else "case", env=environment)
             entry = {"case": runner.case_dict(case), "process": record,
                 "log_sha256": runner.sha256(directory / record["log"]), "failed": failed,
+                "case_process_repetition": 1 + sum(row["case"]["name"] == case.name for row in report["cases"]),
                 "profile_roots": {key: environment[key] for key in (
                     "APPDATA", "LOCALAPPDATA", "TEMP", "TMP", "XDG_DATA_HOME", "XDG_CONFIG_HOME", "XDG_CACHE_HOME")}}
             report["cases"].append(entry)
             try:
-                if index and case.name == "test_palette_material_domain_render" and args.platform == "windows" and not failed:
-                    entry["numerical"] = validate_domain_render((directory / record["log"]).read_text(encoding="utf-8", errors="replace"))
+                if case.name == "test_liquid_desktop_default_host":
+                    entry["liquid_natural_completion"] = validate_liquid_host(
+                        (directory / record["log"]).read_text(encoding="utf-8", errors="replace"), record)
+                if (index and case.name in ("test_palette_material_domain_render", "test_palette_material_domain_masks_render")
+                        and args.platform == "windows" and not failed):
+                    entry["numerical"] = validate_domain_render((directory / record["log"]).read_text(encoding="utf-8", errors="replace"),
+                        mask_coverage=case.name.endswith("_masks_render"))
                 ready = directory / "installed-world.json"
                 if ready.is_file():
                     entry["installed_world"] = json.loads(ready.read_text(encoding="utf-8"))

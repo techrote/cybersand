@@ -8,7 +8,7 @@ fi
 suite="$1"
 output_directory="$2"
 case "$suite" in
-  tsan|native-normal|asan-ubsan|worldgen|soliding-normal|soliding-asan) ;;
+  tsan|native-normal|asan-ubsan|worldgen|soliding-normal|soliding-asan|presentation-domain) ;;
   *) echo "Unknown suite: $suite" >&2; exit 2 ;;
 esac
 mkdir -p "$output_directory/commands"
@@ -77,5 +77,12 @@ case "$suite" in
       build/test_stage3b_sparse_mutation_witness_sanitized \
       build/test_stage3b_sparse_activity_deadline_sanitized
     native_command soliding-sanitize native_case_seconds env ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1 UBSAN_OPTIONS=halt_on_error=1 make soliding-sanitize
+    ;;
+  presentation-domain)
+    # Additive complete immutable-byte oracle, independent of the original
+    # twenty invocations above. ASan/UBSan covers the identical population;
+    # leak detection is explicitly disabled, as in the original sanitizer lane.
+    native_command presentation-domain-test native_case_seconds make presentation-domain-test
+    native_command presentation-domain-sanitize native_case_seconds env ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1 UBSAN_OPTIONS=halt_on_error=1 make presentation-domain-sanitize
     ;;
 esac
