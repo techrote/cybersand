@@ -276,9 +276,21 @@ func exercise() -> void:
 				and callback.get_method() == &"TextureRect::_texture_changed": native_callback = callback
 	check(native_callback.is_valid(), "actual current TextureRect listener exists")
 	var wrapped_callback := native_callback.unbind(1)
-	current.changed.connect(wrapped_callback)
+	# Signal uniqueness uses the unwrapped base comparator. Replace the actual
+	# native observer instead of attempting a second equal-base connection.
+	current.changed.disconnect(native_callback)
+	check(current.changed.connect(wrapped_callback) == OK, "actual wrapped native listener installed")
+	var wrapped_observed := false
+	for connection: Dictionary in current.changed.get_connections():
+		var callback: Callable = connection.get("callable", Callable())
+		if callback.get_object() == actual_consumer \
+				and callback.get_method() == &"TextureRect::_texture_changed" \
+				and callback.get_unbound_arguments_count() == 1:
+			wrapped_observed = true
+	check(wrapped_observed, "actual signal stores the unbound native wrapper")
 	await row("wrapped_texture_callback", false)
 	current.changed.disconnect(wrapped_callback)
+	check(current.changed.connect(native_callback) == OK, "original native listener restored")
 	await row("wrapped_callback_detached", true)
 	parameter("presentation_time_override", 18.375)
 	await row("time_only", true)
