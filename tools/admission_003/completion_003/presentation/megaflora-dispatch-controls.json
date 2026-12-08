@@ -1,0 +1,392 @@
+{
+  "disposition": "isolated experimental; do not integrate from source proof alone",
+  "documentation_checks": {
+    "docs": {
+      "errors": [],
+      "receipt_sha256": "f33307e446df7fa514823fb4916e4bf472a79bfdd5edc0d3081030c4cbcfb4ee",
+      "status": "passed"
+    },
+    "m11": {
+      "errors": [],
+      "receipt_sha256": "8a902e9528f585b5d77d40881ac2df4076bff609ad23191bf56b26a0b8d79f3d",
+      "status": "passed"
+    },
+    "repository": {
+      "errors": [
+        "windows production native provenance: Native compiled source coverage or hashes differ",
+        "linux production native provenance: Native compiled source coverage or hashes differ",
+        "runtime differs from committed LFS identity: godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so"
+      ],
+      "receipt_sha256": "fc282b6825f160f1e6baeb72acc60c1fb7f34cdcf2b943c6d685f7d9e82e16de",
+      "status": "failed"
+    },
+    "repository_failure_scope": "Inherited unselected A compiled-source provenance plus separately installed A Linux native input. No manifest was rewritten to claim a fresh candidate build.",
+    "retrieval": {
+      "receipt_sha256": "e9c76af161aeee1f6873ec7faa9ea0e7b3e6b53d332fb02ea10cae2507000dfa",
+      "summary": {
+        "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness.",
+        "canonical_hit_at_1": 20,
+        "canonical_hit_at_k": 31,
+        "mrr_at_k": 0.7424,
+        "questions": 33
+      }
+    }
+  },
+  "final_bytes_render_and_seal_controls": {
+    "candidate_shader_sha256": "e33720c7c705a16c0eb19e97f5f48abe8907d0a61eb8696c9efb166debc19817",
+    "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "native_input_artifact": 16168928977,
+    "native_input_sha256": "fcd25bffc35b4dc3eb8980dac253a7b6154539b37eb3497bfea4e0d725b959bb",
+    "reference_sha256": "d1e8e7d7a4a28ed600d89d10b4e8350d93d6710fa8c1ba8234e4c8856d2d6a2b",
+    "results": [
+      {
+        "case": {
+          "estimated_seconds": 15.0,
+          "flags": [
+            "--script",
+            "res://tests/test_palette_material_domain.gd"
+          ],
+          "name": "test_palette_material_domain",
+          "requires_display": false,
+          "timeout_seconds": 1200.0
+        },
+        "failed": false,
+        "log_sha256": "fc76fa80fe4e4ef0a299fe42adf210e6c34c2391b109105c4a5a1a10ea96ef51",
+        "process": {
+          "name": "test_palette_material_domain",
+          "natural_completion": true,
+          "returncode": 0,
+          "seconds": 7.469,
+          "status": "passed",
+          "timeout_seconds": 1200.0
+        }
+      },
+      {
+        "case": {
+          "estimated_seconds": 15.0,
+          "flags": [
+            "--script",
+            "res://tests/test_vapour_zero_source_certificate.gd"
+          ],
+          "name": "test_vapour_zero_source_certificate",
+          "requires_display": false,
+          "timeout_seconds": 1200.0
+        },
+        "failed": false,
+        "log_sha256": "ea1229ee4f0ae0b6e0b9d0e28fcfff7ef8187c6ed7a61722f5e82e104e9d1616",
+        "process": {
+          "name": "test_vapour_zero_source_certificate",
+          "natural_completion": true,
+          "returncode": 0,
+          "seconds": 4.463,
+          "status": "passed",
+          "timeout_seconds": 1200.0
+        }
+      },
+      {
+        "case": {
+          "estimated_seconds": 3.0,
+          "flags": [
+            "--script",
+            "res://tests/probe_foundation_palette_sampling.gd"
+          ],
+          "name": "foundation_palette_sampling",
+          "requires_display": true,
+          "timeout_seconds": 1200
+        },
+        "failed": false,
+        "log_sha256": "57b5af125b63f2b621f3d36890b1ecbc89593a91c56e6e5c1ed02582f1756b7a",
+        "process": {
+          "name": "foundation_palette_sampling",
+          "natural_completion": true,
+          "returncode": 0,
+          "seconds": 48.528,
+          "status": "passed",
+          "timeout_seconds": 1200
+        }
+      },
+      {
+        "case": {
+          "estimated_seconds": 3.0,
+          "flags": [
+            "--script",
+            "res://tests/probe_foundation_palette_full_history.gd"
+          ],
+          "name": "foundation_palette_full_history",
+          "requires_display": true,
+          "timeout_seconds": 1200
+        },
+        "failed": false,
+        "log_sha256": "543c02b2d60598eef922a48abf7cc6dca269927458cf436254483402cc1b9e5c",
+        "process": {
+          "name": "foundation_palette_full_history",
+          "natural_completion": true,
+          "returncode": 0,
+          "seconds": 125.555,
+          "status": "passed",
+          "timeout_seconds": 1200
+        }
+      }
+    ],
+    "schema": "cybersand.megaflora-dispatch.local-controls.v1",
+    "scope": "Local functional exact shader-dispatch candidate with separately authenticated A native inputs; no ANGLE, final-source native or performance qualification",
+    "source_base": "796051ba9706a9261757516bcc8b1b4661bbcf85",
+    "status": "passed"
+  },
+  "headless_before_whitespace_cleanup": [
+    {
+      "case": "test_palette_shader_compile_bounds",
+      "failed": false,
+      "log_sha256": "0b4bf76079f9abeb69d811f30ed87fd213095d1fb97a358fd74e8f0583f5da43",
+      "process": {
+        "name": "test_palette_shader_compile_bounds",
+        "natural_completion": true,
+        "returncode": 0,
+        "seconds": 1.818,
+        "status": "passed",
+        "timeout_seconds": 1200.0
+      }
+    },
+    {
+      "case": "test_palette_rendering_contract",
+      "failed": false,
+      "log_sha256": "7c74c77cf1f6611ac67258760f98da68283c4909c5ef1d5a6cfd30f7e46e1116",
+      "process": {
+        "name": "test_palette_rendering_contract",
+        "natural_completion": true,
+        "returncode": 0,
+        "seconds": 0.303,
+        "status": "passed",
+        "timeout_seconds": 1200.0
+      }
+    },
+    {
+      "case": "test_palette_full_history_variant",
+      "failed": false,
+      "log_sha256": "811e1157a49b98a8968135d692538ae731a6a8a755f3599283c8490fc0fb277f",
+      "process": {
+        "name": "test_palette_full_history_variant",
+        "natural_completion": true,
+        "returncode": 0,
+        "seconds": 1.043,
+        "status": "passed",
+        "timeout_seconds": 1200.0
+      }
+    },
+    {
+      "case": "test_palette_fragment_source_contract",
+      "failed": false,
+      "log_sha256": "7e1c97fa731b6c66ff4e596773e3cd59c4009a5b4d9b3f7a18e58eed06d1ca6b",
+      "process": {
+        "name": "test_palette_fragment_source_contract",
+        "natural_completion": true,
+        "returncode": 0,
+        "seconds": 5.212,
+        "status": "passed",
+        "timeout_seconds": 1200.0
+      }
+    },
+    {
+      "case": "test_presentation_material_domain",
+      "failed": false,
+      "log_sha256": "f6d67568c2ea3367a648d2ddb1586cea7433970f5b811ca39d9109a8e8e80cef",
+      "process": {
+        "name": "test_presentation_material_domain",
+        "natural_completion": true,
+        "returncode": 0,
+        "seconds": 0.335,
+        "status": "passed",
+        "timeout_seconds": 1200.0
+      }
+    },
+    {
+      "case": "test_palette_material_domain",
+      "failed": false,
+      "log_sha256": "d102e9e3785d45fe3774ff87ad7e8eda844e448f4d078360049edc9697dc222a",
+      "process": {
+        "name": "test_palette_material_domain",
+        "natural_completion": true,
+        "returncode": 0,
+        "seconds": 5.352,
+        "status": "passed",
+        "timeout_seconds": 1200.0
+      }
+    },
+    {
+      "case": "test_palette_static_region_cache",
+      "failed": false,
+      "log_sha256": "762f5dad674f9aeac7be44c204988b6ab71865bd09957e6b17e69cebda1d3a07",
+      "process": {
+        "name": "test_palette_static_region_cache",
+        "natural_completion": true,
+        "returncode": 0,
+        "seconds": 1.335,
+        "status": "passed",
+        "timeout_seconds": 1200.0
+      }
+    },
+    {
+      "case": "test_vapour_zero_source_certificate",
+      "failed": false,
+      "log_sha256": "ea1229ee4f0ae0b6e0b9d0e28fcfff7ef8187c6ed7a61722f5e82e104e9d1616",
+      "process": {
+        "name": "test_vapour_zero_source_certificate",
+        "natural_completion": true,
+        "returncode": 0,
+        "seconds": 4.307,
+        "status": "passed",
+        "timeout_seconds": 1200.0
+      }
+    }
+  ],
+  "hosted_comparison_preparation": {
+    "baseline_source": "3eaefc2ce57816832a5d9854bb4e7adf1126b1f3",
+    "declared_step_minutes": 355,
+    "executed_windows_abba": false,
+    "execution_step_minutes": 305,
+    "independent_review": "Specialist3 approved producer/API/log/archive custody, all five aggregate prerequisites, full child/metadata/cleanup allowances and failure retention",
+    "job_minutes": 360,
+    "literal_child_watchdog_seconds": 1200,
+    "native_baseline_artifact": 16175117247,
+    "original_order": [
+      "baseline",
+      "candidate",
+      "candidate",
+      "baseline"
+    ],
+    "original_positive_readback": {
+      "checks": 1889,
+      "seconds": 911.927,
+      "source": "2d017008a96ad3878d8544fde251c521aed63e1a",
+      "status": "passed"
+    },
+    "rapier_baseline_artifact": 16173958923,
+    "region_reader_adversaries": {
+      "status": "passed",
+      "tests": 8
+    },
+    "workflow": ".github/workflows/admission-003-completion-003-megaflora.yml"
+  },
+  "independent_review": {
+    "all_30_branch_bodies_token_identical": true,
+    "all_outer_guards_preambles_common_tails_token_identical": true,
+    "base_source": "796051ba9706a9261757516bcc8b1b4661bbcf85",
+    "breaks_leave_local_switch_only": true,
+    "candidate_shader_sha256": "e33720c7c705a16c0eb19e97f5f48abe8907d0a61eb8696c9efb166debc19817",
+    "default_and_unknown_id_behavior_preserved": true,
+    "dispatch_values_checked": 772,
+    "final_branch_tokens_and_surrounding_code_equivalent": true,
+    "final_whitespace_cleanup_rechecked": true,
+    "group_sizes": [
+      9,
+      11,
+      10
+    ],
+    "id_never_modified_by_body": true,
+    "outside_function_identical": true,
+    "pre_whitespace_cleanup_shader_sha256": "c3d2f276cb3d4a8446a6681f13d41148515e0818705dc324d30914919aeeea8b",
+    "qualification": "No actual renderer, strict numerical, startup or original Mature qualification inferred.",
+    "reviewer": "Specialist2 landscape_startup",
+    "semantic_review": "pass"
+  },
+  "schema": "cybersand.megaflora-dispatch.candidate-controls.v1",
+  "transform": {
+    "base": "796051ba9706a9261757516bcc8b1b4661bbcf85",
+    "body_arithmetic_preserved": true,
+    "candidate_shader_sha256": "e33720c7c705a16c0eb19e97f5f48abe8907d0a61eb8696c9efb166debc19817",
+    "default167_keeps_original_wood_and_leaf": true,
+    "dependent_program_hashes": {
+      "2e912d925410efc863bb05f1ad96b6e5715d86b595a59c7257bbf198e31142c8": "db03363271a82339313b84217ea0f4ddbfd2a1572616ebd94010a4a67c2f34e7",
+      "84a53f414439e4d755500c3d5a127dfb4a455927f8c0f1c803740691f8587733": "b3d875293a28c01823a8879f4c212599fdb2ef2e39e3322f9d0b4e89c83280c8",
+      "9bd90dc019bc227ec8a9e5452366b16bd8c5792f9edd8ab0743059a18c24282c": "562fc532e1b2de95ad26e1d5c7a44583b2525889440cf63a1e46ee9a433f1926",
+      "c3d2f276cb3d4a8446a6681f13d41148515e0818705dc324d30914919aeeea8b": "e33720c7c705a16c0eb19e97f5f48abe8907d0a61eb8696c9efb166debc19817"
+    },
+    "format_correction_only_after_independent_review": true,
+    "groups": [
+      {
+        "body_sha256": [
+          "8c3b2a0438c3ea699af5d23fcd8527a0b2cb095f608ca556fbeebaa6e1b6046b",
+          "5cead221baf28b545b6bd3aec18c44cbe03f93c1901164d305a44f65893db8d1",
+          "75604a12c3e8a0bd8a9ea485d9f07af23d4ba619d59a00b65e5c0ff558fbebe4",
+          "cafe195b25574ea314ffbbdb730e3be1a6c465194d278fd81ca5040f28e79b3c",
+          "026f1127a3f8f501d423c0f6e572a23bcd421f06d8bd9f278051d30d51a6d98c",
+          "53fac6cec3d461726699dbb20ee52c781571868ddb23a8b1f4a2f8d148994a77",
+          "a7d443b9cde77ea2f725821ca90db354ef6309634de3f0ff3cce46ddd8d94176",
+          "66be39a92c470639535338c4e628a9cbb8152c847d0a0aa63a8bbc99cdef69ed",
+          "cb7b8dea9f1fdf927b7da4cfecffbb91c94f424ada029db5a7d49264fb28e5b5"
+        ],
+        "ids": [
+          168,
+          169,
+          170,
+          171,
+          172,
+          186,
+          187,
+          188,
+          189
+        ]
+      },
+      {
+        "body_sha256": [
+          "52228fa92539ede4f3a7342c3043cbb4f3b101775e7b79cf95a0d48975bc4727",
+          "7255e6c025b91b1ad83b9548b070d536ba8c4212b5265bbf6ba1416d5d0c4362",
+          "72602ee57e4bfcade311df5345edc40a29b1c774b4db722ad1510949bcdcfa20",
+          "640c9b8b53f5a403c7efab994467d8165fac403562756aa8246b371d51151555",
+          "186a8d59a069b1233449970232d6afb1dd96e8b20f9927e3bd77d379fc6ad6c0",
+          "67f28e76bc16ddf321716774d21e4e13249ce15fea90e695790bc5a5e33fa7b2",
+          "d543ec599427c9d5883a9cb72a1125d58077e4c7cd20fe9578daf738c657bcf1",
+          "a574e538dcc8b289bd84eb6e096b49ff82ec5db7b0d266b9fe8a3983d18ff4e1",
+          "fba3eb99c25a0e0fcaab9221e86b97b64cb8c7e98e4875ec1a315f114c710381",
+          "275bf3a5b3aedd6aaa5060beb838c778b518c8b555e04a0b26907c2f0bdc9c88",
+          "897381816f0ca0cdb657b2bce1295e7398e086aeb359abbee6b411dce63ee23a"
+        ],
+        "ids": [
+          173,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179,
+          190,
+          191,
+          192,
+          193
+        ]
+      },
+      {
+        "body_sha256": [
+          "963f1e4659db2450aba746beb18e6a0d5bfb40e6f91fc05049270948c1cf788b",
+          "b552f3f01c32273984f1f6f4db753c6e6b4a9ba3dc0e51d6f97ed660b55b069a",
+          "761df9904b9a27b977b84baecf539c21d95b3dfc949460ba67f8507d7a64cb98",
+          "af8ef59e6d7f032a3b127e16aaf9ef934969de1d9136863654c762f960d733f5",
+          "827002d6075301bfbe201ea0ed48e9a455794f7c01eb92950aaaf7cfca85a75f",
+          "5fe5bbcbf26d6595ac4d8936da0b48e69aa8819bc91a275005371f4c5b039997",
+          "c5673d4c568162600e24e7d6dd6fecf1fc0e425305d3c643b806db032d634975",
+          "f45fef673295eb7c8d7b95e9ee5df60a1e06a2338b114476df98871517a11ca5",
+          "412d71c93829d577053954fa96c455533d9805ed2bc82bda5935545d41f78489",
+          "7966524d27fff00a705e15ca79b6d34c513e23ad894fe5addcad83c504629329"
+        ],
+        "ids": [
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          194,
+          195,
+          196,
+          197
+        ]
+      }
+    ],
+    "old_shader_sha256": "8f8c6021b259f9e5eddf2ddbd463796951cf8d13f5295e5b2d8da7b934a67349",
+    "only_function_changed": "apply_megaflora_finish",
+    "original_group_conditions_and_common_role_phase_tail_preserved": true,
+    "outside_function_identical": true,
+    "pre_format_shader_sha256": "c3d2f276cb3d4a8446a6681f13d41148515e0818705dc324d30914919aeeea8b",
+    "qualification": "not yet executed; no integration authorization from result"
+  }
+}

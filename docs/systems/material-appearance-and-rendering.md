@@ -59,6 +59,17 @@ Ordinary and full-history reactivation bind the exact current/previous planes
 before enabling target updates. A returned regional target remains attached
 while frozen for reuse: `UPDATE_DISABLED` alone is not retirement authority.
 
+### Isolated Mature material dispatch
+
+The Megaflora finish selects its existing mutually exclusive ID bodies with
+three literal switches. Every outer group predicate, default colour, morphology
+role/phase adjustment and final hash/clamp operation is retained. The ordinary
+mask31 program removes this body and remains byte-identical; Mature mask7
+retains it. The [isolated candidate receipt](../../tools/admission_003/completion_003/presentation/MEGAFLORA-DISPATCH.md)
+records independent source review and local original sampling/history controls.
+Neither source equivalence nor a smaller dispatch proves application speed;
+actual Windows numerical and original Mature qualification remain required.
+
 ### Exact material-domain construction experiment
 
 The same immutable publication certificate can optionally prove a bounded
