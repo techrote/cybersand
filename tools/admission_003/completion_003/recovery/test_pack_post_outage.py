@@ -347,6 +347,37 @@ class GitRecoveryControls(unittest.TestCase):
         self.assertTrue(result["base_only_seed"]["candidate_heads_absent_before_bundle"])
         self.assertEqual(len(result["source_deltas"]), 5)
 
+    def test_exact_original_windows_text_checkout_is_reproduced_by_git(self):
+        path = "tools/requirements-ci-audit.txt"
+        self.write(".gitattributes", b"* text=auto\n")
+        raw = b"# original pinned inputs\npackage==1.0\n"
+        self.write(path, raw)
+        source = self.commit("authored auto text checkout")
+        observed = raw.replace(b"\n", b"\r\n")
+        result = target.original_control_representation(self.repo, self.deadline, source, path,
+                                                       target.sha(observed))
+        self.assertEqual(result["representation"], "git_text_auto_windows_crlf")
+        self.assertEqual(result["git_blob_sha256"], target.sha(raw))
+        self.assertEqual(result["checkout_sha256"], target.sha(observed))
+        self.assertFalse(result["original_working_tree_bytes_downloaded"])
+        self.assertEqual(target.base64.b64decode(result["canonical_blob_base64"]), raw)
+        self.assertEqual(target.base64.b64decode(result["reproduced_checkout_base64"]), observed)
+        with self.assertRaisesRegex(ValueError, "still differs"):
+            target.original_control_representation(self.repo, self.deadline, source, path, "a" * 64)
+
+    def test_no_general_newline_or_explicit_lf_exception_is_accepted(self):
+        raw = b"one\ntwo\n"
+        self.write(".gitattributes", b"* text=auto\ntools/requirements-ci-audit.txt text eol=lf\n")
+        self.write("tools/requirements-ci-audit.txt", raw)
+        self.write("other.txt", raw)
+        source = self.commit("explicit LF controls")
+        expected = target.sha(raw.replace(b"\n", b"\r\n"))
+        with self.assertRaisesRegex(ValueError, "attribute contract"):
+            target.original_control_representation(self.repo, self.deadline, source,
+                                                   "tools/requirements-ci-audit.txt", expected)
+        with self.assertRaisesRegex(ValueError, "outside the one"):
+            target.original_control_representation(self.repo, self.deadline, source, "other.txt", expected)
+
     def test_bundle_truncation_fails_actual_git(self):
         path = self.stage / "recovery.bundle"
         path.write_bytes(path.read_bytes()[:-20])

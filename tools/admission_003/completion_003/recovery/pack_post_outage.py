@@ -694,6 +694,46 @@ def original_reader(repository, deadline, saved, item, work, *, network=False):
     return module
 
 
+
+def original_control_representation(repository, deadline, source, path, expected, *, network=False):
+    raw = output(repository, deadline, "show", source + ":" + path, network=network)
+    record = {"source": source, "path": path, "git_blob_bytes": len(raw),
+              "git_blob_sha256": sha(raw), "original_checkout_sha256": expected,
+              "representation": "exact_git_blob"}
+    if sha(raw) == expected:
+        return record
+    # The original Windows observer explicitly disables autocrlf, but this one
+    # text=auto path has no eol attribute. Git therefore uses native Windows
+    # CRLF. Reproduce that exact checkout with Git and the immutable source's
+    # own attributes; never normalize general source or alter the old reader.
+    require(path == "tools/requirements-ci-audit.txt" and b"\r" not in raw and b"\0" not in raw,
+            "Original control differs outside the one authored Windows text representation: " + path)
+    attributes_raw = output(repository, deadline, "--attr-source=" + source, "check-attr", "-z",
+                            "text", "eol", "filter", "--", path, network=network)
+    parts = attributes_raw.split(b"\0")
+    require(parts[-1] == b"" and len(parts) == 10 and
+            all(parts[index].decode() == path for index in (0, 3, 6)),
+            "Original checkout attribute inventory differs")
+    attributes = {parts[index + 1].decode(): parts[index + 2].decode() for index in (0, 3, 6)}
+    require(attributes == {"text": "auto", "eol": "unspecified", "filter": "unspecified"},
+            "Original Windows text attribute contract differs")
+    checkout = output(repository, deadline, "--attr-source=" + source,
+                      "-c", "core.autocrlf=false", "-c", "core.eol=crlf",
+                      "cat-file", "--filters", "--path=" + path, source + ":" + path, network=network)
+    require(checkout == raw.replace(b"\n", b"\r\n") and sha(checkout) == expected,
+            "Exact Git Windows checkout still differs: " + path +
+            "; expected=" + expected + "; blob=" + sha(raw) + "; checkout=" + sha(checkout))
+    record.update(representation="git_text_auto_windows_crlf", checkout_bytes=len(checkout),
+                  checkout_sha256=sha(checkout), attributes=attributes,
+                  gitattributes_sha256=sha(output(repository, deadline, "show",
+                                                 source + ":.gitattributes", network=network)),
+                  canonical_blob_base64=base64.b64encode(raw).decode("ascii"),
+                  reproduced_checkout_base64=base64.b64encode(checkout).decode("ascii"),
+                  original_working_tree_bytes_downloaded=False,
+                  scope="Git-reproduced Windows checkout bytes exactly match the retained original working-tree SHA; the canonical Git blob remains separate.")
+    return record
+
+
 def replay_retained(repository, deadline, saved, payload, item, pins, work, *, network=False):
     original = original_reader(repository, deadline, saved / "original-reader.py", item, work,
                                network=network)
@@ -728,11 +768,16 @@ def replay_retained(repository, deadline, saved, payload, item, pins, work, *, n
     controls = prepared.get("control_hashes", {})
     require(receipt.get("control_hashes") == controls and receipt.get("producers") == prepared.get("producers") and
             set(controls) == set(original.CONTROL_FILES), "Original full control/producers map differs")
+    control_representations = []
     for path in original.CONTROL_FILES:
         safe_name(path)
+        canonical = []
         for source in expected_sources.values():
-            require(sha(output(repository, deadline, "show", source + ":" + path, network=network)) == controls[path],
-                    "Original G/N control differs: " + path)
+            representation = original_control_representation(repository, deadline, source, path, controls[path],
+                                                               network=network)
+            canonical.append(representation["git_blob_sha256"])
+            control_representations.append(representation)
+        require(len(set(canonical)) == 1, "Canonical G/N original control differs: " + path)
     support = observer.get("support", {})
     require(isinstance(support, dict) and support.get(item["reader_path"]) == item["reader_sha256"] and
             0 < len(support) <= 64, "Original observer support map missing")
@@ -766,6 +811,7 @@ def replay_retained(repository, deadline, saved, payload, item, pins, work, *, n
             "meaning": "Retention and original-reader replay passed; all four applications remain failed.",
             "original_experiment_status": "failed", "artifact_id": item["artifact_id"],
             "source": item["source"], "original_reader_sha256": item["reader_sha256"],
+            "original_control_representations": control_representations,
             "prepared_sha256": sha(prepared_path.read_bytes()), "receipt_sha256": sha(receipt_path.read_bytes()),
             "matched_receipt_sha256": sha(matched_path.read_bytes()), "arms": arms,
             "comparison": None, "source_causal_performance_claim": False,
@@ -844,6 +890,11 @@ def compact_retained(results):
     return [{"artifact_id": row["artifact_id"], "source": row["source"],
              "original_experiment_status": row["original_experiment_status"],
              "comparison": row["comparison"],
+             "nonliteral_git_checkout_representations": [
+                 {key: value for key, value in item.items()
+                  if key not in ("canonical_blob_base64", "reproduced_checkout_base64")}
+                 for item in row.get("original_control_representations", [])
+                 if item["representation"] != "exact_git_blob"],
              "arms": [{"ordinal": arm["ordinal"], "arm": arm["arm"],
                        "status": arm["original_result"]["status"],
                        "seconds": arm["original_result"]["seconds"],
