@@ -84,6 +84,13 @@
       "path": "src/common/PackedGLEnums_autogen.h",
       "git_blob_sha": "725618a9f69f0d7d4bc498a7b79790500519398a",
       "url": "https://github.com/google/angle/blob/aaebda1c5a40/src/common/PackedGLEnums_autogen.h"
+    },
+    {
+      "repository": "google/angle",
+      "ref": "aaebda1c5a40",
+      "path": "src/libANGLE/renderer/d3d/DynamicHLSL.h",
+      "git_blob_sha": "29c0fd5b06903d97dcb49b49cdf541570ee8a0c6",
+      "url": "https://github.com/google/angle/blob/aaebda1c5a40/src/libANGLE/renderer/d3d/DynamicHLSL.h"
     }
   ]
 }

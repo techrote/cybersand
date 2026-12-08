@@ -138,7 +138,9 @@ def palette_program(data, offset, template):
     require(frag_depth == 0 and flags[0] == 0 and all(flag in (0, 1) for flag in flags), "Depth/sample-mask output unsupported")
     require(reader.count() == 1, "Only actual single output-key layout supported")
     value_type, name, source = reader.integer(), reader.string(), reader.string()
-    location, index = reader.integer(), reader.integer()
+    # PixelShaderOutputVariable declares both coordinates as size_t, including
+    # when their value is zero. The pinned x64 archive therefore stores8 each.
+    location, index = reader.integer(8), reader.integer(8)
     require(value_type == 0x8B52 and name == source == b"out_frag_color" and location == index == 0,
             "Actual palette output key differs from pinned single float4")
     reader.string()  # Geometry preamble, preserved in raw cache identity.

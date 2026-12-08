@@ -152,3 +152,16 @@ Actual Windows helper build, current-cache parser acceptance, entire-DXBC
 reproduction and stage API timings must be retained from a hosted/owner run.
 An unexecuted helper, a source-level call graph or a reconstructed input is not a
 successful compiler measurement.
+
+Actual retained-cache execution corrected an initial parser defect before the
+new hosted API run. Candidate589d's strict106/212 artifact16126740471 retained25
+EGL entries. All three palette entries initially refused because the parser
+treated output location/index as32-bit fields; the pinned `DynamicHLSL.h`
+declares both as `size_t`, so the actual x64 fields are64-bit. The synthetic
+fixtures had mirrored that mistake and were corrected, with explicit32-bit and
+upper-coordinate-bit adverse controls. After repair all three actual palette
+entries parse, each with one vertex and one pixel executable (pixel containers
+597872,597872 and558252bytes); the other22entries are correctly classified as
+non-palette. Their complete file/DXBC hashes are retained in the mission evidence.
+This is historical strict-workload cache parsing, not Main cache attribution,
+not a new producer lifecycle seal and not D3DCompile/API timing acceptance.

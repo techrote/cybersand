@@ -28,11 +28,13 @@ TEMPLATE = b"struct PS_INPUT\n{ float4 p:SV_POSITION; };\nfloat4 f_m_material_co
 
 
 def cache(*, workarounds=b"\0\0\0", flags=(0, 0, 0, 0, 0, 1), output_key=b"out_frag_color",
-          output_layout=0x8CE0, pixel_stage=0, images=0):
+          output_layout=0x8CE0, pixel_stage=0, images=0, coordinate_width=8,
+          output_location=0, output_index=0):
     vertex, pixel = container(1), container(pixel_stage)
     return (b"synthetic bounded parser fixture" + string(TEMPLATE) + workarounds + string(b"") + bytes(3)
             + uint(0) + b"".join(uint(value) for value in flags) + uint(1, 8)
-            + uint(0x8B52) + string(output_key) + string(output_key) + uint(0) + uint(0) + string(b"")
+            + uint(0x8B52) + string(output_key) + string(output_key)
+            + uint(output_location, coordinate_width) + uint(output_index, coordinate_width) + string(b"")
             + uint(1, 8) + uint(0, 8) + uint(len(vertex), 8) + vertex
             + uint(1, 8) + uint(1, 8) + uint(output_layout) + uint(images, 8) + uint(len(pixel), 8) + pixel)
 
@@ -78,6 +80,15 @@ class ArtifactParserTests(unittest.TestCase):
     def test_multiple_palette_templates_refused(self):
         with self.assertRaises(ValueError):
             probe.extract_cache(cache() + cache())
+
+    def test_x64_output_coordinates_are_not_truncated_to_uint32(self):
+        # Actual pinned DynamicHLSL.h stores size_t coordinates, discovered by
+        # executing against hosted strict106/212 cache artifacts. Earlier pure
+        # fixtures incorrectly used4bytes and have been corrected.
+        for changed in (cache(coordinate_width=4), cache(output_location=1 << 32),
+                        cache(output_index=1 << 32)):
+            with self.subTest(tail=probe.sha(changed)), self.assertRaises(ValueError):
+                probe.extract_cache(changed)
 
     def test_non_palette_cache_is_not_guessed(self):
         self.assertEqual(probe.extract_cache(b"not a program"), [])
