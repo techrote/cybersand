@@ -176,7 +176,19 @@ class ArtifactAttemptTests(unittest.TestCase):
         self.assertEqual(len(direct), 6)
         for label, body in direct:
             self.assertIn("timeout-minutes: 20" if "--group shards " in body else "timeout-minutes: 5", body, label)
-        self.assertEqual(len(downloads), 6)
+        # Only advisory timing reports may enumerate by pattern. Required
+        # runtime consumers use exact successful-prerequisite IDs and digests.
+        self.assertEqual(len(downloads), 2)
+        self.assertTrue(all(job == "physical-timing" for job, _ in downloads))
+        producers = [(label, body) for _, label, body in workflow_steps()
+                     if "download_godot_custody.py --producer-id" in body]
+        self.assertEqual(len(producers), 4)
+        for label, body in producers:
+            self.assertIn("timeout-minutes: 5", body, label)
+            self.assertIn("--producer-digest", body, label)
+            self.assertIn("--producer-attempt", body, label)
+            self.assertIn("--producer-source", body, label)
+            self.assertIn(" || '0'", body, label)
         self.assertEqual(SOURCE.count("download_godot_custody.py --custody"), 6)
         for platform in ("linux", "windows"):
             for group in ("shards", "plan", "runtime"):

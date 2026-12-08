@@ -4,7 +4,7 @@ status: Current
 document-kind: runbook
 scope: Independent scheduling estimates, Godot and native watchdogs, hosted safety boundaries, retained failures and comparable performance history
 canonical-for: [ci-execution-watchdogs, advisory-performance-history, ci-scheduling]
-last-reviewed: 2026-12-04
+last-reviewed: 2026-12-08
 related-documents: [github-development-and-release.md, profiling-observability-and-performance.md, testing-validation-and-replay.md, ../audits/2026-10-31-execution-watchdog-modernization.md, ../audits/2026-11-03-linux-display-mesa-utils-removal.md]
 ---
 
@@ -78,6 +78,28 @@ capacity, expected-cost target, unchanged full watchdogs and eight concurrent
 jobs per platform. A failed execution plan must leave both required coverage
 aggregates failed with an explicit missing-plan diagnostic; it cannot become a
 successful skipped gate.
+
+### Exact runtime acquisition in large campaigns
+
+Required Godot shard and Art-smoke consumers use
+[the direct artifact reader](../../tools/ci/download_godot_custody.py) with the
+successful prerequisite's immutable artifact ID, upload SHA-256, actual
+producer attempt and checkout source. The reader authenticates the current run,
+artifact name, provider digest and byte count before bounded atomic extraction.
+It keeps the API head distinct from a tested PR merge checkout. A retained
+successful producer may belong to an earlier attempt of the same run; its source,
+name and digest must still match. Original native and Rapier installation guards
+then verify the extracted source and payload. Missing or inconsistent identity
+does not trigger a name-based fallback or a different producer selection.
+
+This extends the existing aggregate reader to the four direct runtime consumer
+steps. In source9 run48005118943, Windows shard41's pinned download action saw
+only the first100 of111 artifacts and rejected native artifact16142304258,
+which remained present on page2. The original failed shard and rejected Windows
+aggregate remain failures. Synthetic controls cover that pagination boundary,
+retained attempts, changed run/source/digest, corrupt ZIPs and atomic refusal;
+actual resulting-source shard execution and aggregate qualification remain
+required. All original case populations and watchdogs are unchanged.
 
 **2026-11-25 Ready qualification repair (candidate, hosted validation pending):**
 the official Godot 4.7 Linux release asset is used for the GDExtension and

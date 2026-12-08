@@ -187,6 +187,9 @@ jobs:
     name: linux build x86_64
     outputs:
       runtime_id: ${{ steps.runtime_artifact.outputs.artifact-id }}
+      runtime_digest: ${{ steps.runtime_artifact.outputs.artifact-digest }}
+      producer_attempt: ${{ steps.runtime_stage.outputs.attempt }}
+      producer_source: ${{ steps.runtime_stage.outputs.source }}
     needs: [ready_scope]
     if: >-
       always() && inputs.physical_actor_stress != true &&
@@ -265,6 +268,7 @@ jobs:
           grep -q 'ELF 64-bit.*x86-64' "$RUNNER_TEMP/linux-file.txt"
 
       - name: Validate and stage exact Linux runtime
+        id: runtime_stage
         env:
           CYBERSAND_NATIVE_OUTPUT: ${{ runner.temp }}/libcybersand_native.linux.x86_64.so
         run: |
@@ -274,6 +278,9 @@ jobs:
           cp "$CYBERSAND_NATIVE_OUTPUT" build/linux-runtime/libcybersand_native.linux.x86_64.so
           cp godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so build/linux-runtime/
           git rev-parse HEAD > build/linux-runtime/source-sha.txt
+          test "$(cat build/linux-runtime/source-sha.txt)" = "$GITHUB_SHA"
+          echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+          echo "source=$GITHUB_SHA" >> "$GITHUB_OUTPUT"
           {
             echo "godot_cpp_commit=$GODOT_CPP_COMMIT"
             echo "scons=4.10.1"
@@ -322,8 +329,11 @@ jobs:
     name: windows x86_64
     outputs:
       native_id: ${{ steps.native_artifact.outputs.artifact-id }}
+      native_digest: ${{ steps.native_artifact.outputs.artifact-digest }}
       rapier_id: ${{ steps.rapier_artifact.outputs.artifact-id }}
+      rapier_digest: ${{ steps.rapier_artifact.outputs.artifact-digest }}
       producer_attempt: ${{ steps.native_stage.outputs.attempt }}
+      producer_source: ${{ steps.native_stage.outputs.source }}
     # Routine Windows cross-build validation runs on the standard GitHub-hosted
     # Ubuntu runner using the pinned LLVM-MinGW toolchain below.
     needs: [ready_scope]
@@ -431,6 +441,7 @@ jobs:
           )
           python3 tools/ci/native_candidate_identity.py build/windows-candidate --create
           echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+          echo "source=$GITHUB_SHA" >> "$GITHUB_OUTPUT"
 
       # This candidate is NOT a replacement for the committed LFS DLL or its
       # source/identity manifest. No production provenance gate is bypassed.
@@ -516,13 +527,18 @@ jobs:
 
       - name: Download exact Windows Rapier producer payload
         timeout-minutes: 5
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          artifact-ids: ${{ needs.windows-build.outputs.rapier_id || '0' }}
-          github-token: ${{ github.token }}
-          run-id: ${{ github.run_id }}
-          merge-multiple: true
-          path: build/windows-lfs-runtime
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PRODUCER_ID: ${{ needs.windows-build.outputs.rapier_id || '0' }}
+          PRODUCER_DIGEST: ${{ needs.windows-build.outputs.rapier_digest }}
+          PRODUCER_ATTEMPT: ${{ needs.windows-build.outputs.producer_attempt }}
+          PRODUCER_SOURCE: ${{ needs.windows-build.outputs.producer_source }}
+        run: |
+          python tools/ci/download_godot_custody.py --producer-id "$PRODUCER_ID" \
+            --producer-prefix windows-lfs-runtime --producer-digest "$PRODUCER_DIGEST" \
+            --producer-attempt "$PRODUCER_ATTEMPT" --producer-source "$PRODUCER_SOURCE" \
+            --destination build/windows-lfs-runtime \
+            --receipt "build/godot-regressions/windows-${{ matrix.shard }}/acquisition/rapier-download.json"
 
       - name: Verify committed Windows Rapier bytes and producer custody
         timeout-minutes: 5
@@ -536,13 +552,18 @@ jobs:
 
       - name: Download same-run source-built Windows candidate
         timeout-minutes: 5
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          artifact-ids: ${{ needs.windows-build.outputs.native_id || '0' }}
-          github-token: ${{ github.token }}
-          run-id: ${{ github.run_id }}
-          merge-multiple: true
-          path: build/windows-candidate
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PRODUCER_ID: ${{ needs.windows-build.outputs.native_id || '0' }}
+          PRODUCER_DIGEST: ${{ needs.windows-build.outputs.native_digest }}
+          PRODUCER_ATTEMPT: ${{ needs.windows-build.outputs.producer_attempt }}
+          PRODUCER_SOURCE: ${{ needs.windows-build.outputs.producer_source }}
+        run: |
+          python tools/ci/download_godot_custody.py --producer-id "$PRODUCER_ID" \
+            --producer-prefix native-candidate-windows --producer-digest "$PRODUCER_DIGEST" \
+            --producer-attempt "$PRODUCER_ATTEMPT" --producer-source "$PRODUCER_SOURCE" \
+            --destination build/windows-candidate \
+            --receipt "build/godot-regressions/windows-${{ matrix.shard }}/acquisition/native-download.json"
 
       - name: Verify and install candidate without changing retained provenance
         timeout-minutes: 5
@@ -685,13 +706,17 @@ jobs:
 
       - name: Restore exact Linux runtime
         timeout-minutes: 5
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          artifact-ids: ${{ needs.linux-build.outputs.runtime_id || '0' }}
-          github-token: ${{ github.token }}
-          run-id: ${{ github.run_id }}
-          merge-multiple: true
-          path: build/linux-runtime
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PRODUCER_ID: ${{ needs.linux-build.outputs.runtime_id || '0' }}
+          PRODUCER_DIGEST: ${{ needs.linux-build.outputs.runtime_digest }}
+          PRODUCER_ATTEMPT: ${{ needs.linux-build.outputs.producer_attempt }}
+          PRODUCER_SOURCE: ${{ needs.linux-build.outputs.producer_source }}
+        run: |
+          python3 tools/ci/download_godot_custody.py --producer-id "$PRODUCER_ID" \
+            --producer-prefix linux-runtime --producer-digest "$PRODUCER_DIGEST" \
+            --producer-attempt "$PRODUCER_ATTEMPT" --producer-source "$PRODUCER_SOURCE" \
+            --destination build/linux-runtime
 
       - name: Verify and install source-built runtime
         timeout-minutes: 5
@@ -738,6 +763,7 @@ jobs:
             build/art-final-graphical/
             build/linux-runtime/source-sha.txt
             build/linux-runtime/runtime.sha256
+            build/linux-runtime-downloads.json
           if-no-files-found: error
           retention-days: 90
 
@@ -766,13 +792,17 @@ jobs:
 
       - name: Restore exact Linux runtime
         timeout-minutes: 5
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          artifact-ids: ${{ needs.linux-build.outputs.runtime_id || '0' }}
-          github-token: ${{ github.token }}
-          run-id: ${{ github.run_id }}
-          merge-multiple: true
-          path: build/linux-runtime
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PRODUCER_ID: ${{ needs.linux-build.outputs.runtime_id || '0' }}
+          PRODUCER_DIGEST: ${{ needs.linux-build.outputs.runtime_digest }}
+          PRODUCER_ATTEMPT: ${{ needs.linux-build.outputs.producer_attempt }}
+          PRODUCER_SOURCE: ${{ needs.linux-build.outputs.producer_source }}
+        run: |
+          python3 tools/ci/download_godot_custody.py --producer-id "$PRODUCER_ID" \
+            --producer-prefix linux-runtime --producer-digest "$PRODUCER_DIGEST" \
+            --producer-attempt "$PRODUCER_ATTEMPT" --producer-source "$PRODUCER_SOURCE" \
+            --destination build/linux-runtime
 
       - name: Verify and install runtime artifact
         timeout-minutes: 5
@@ -827,6 +857,7 @@ jobs:
             build/godot-regressions/shard-${{ matrix.shard }}/
             build/linux-runtime/source-sha.txt
             build/linux-runtime/runtime.sha256
+            build/linux-runtime-downloads.json
           if-no-files-found: warn
           retention-days: 30
 

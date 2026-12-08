@@ -22,6 +22,7 @@ from performance_history import GitHub, strict_json
 MAX_ARCHIVE = 256 * 1024 * 1024
 MAX_EXPANDED = 1024 * 1024 * 1024
 MAX_MEMBERS = 65536
+PRODUCER_PREFIXES = ("linux-runtime", "native-candidate-windows", "windows-lfs-runtime")
 
 
 def extract(data, destination):
@@ -102,23 +103,77 @@ def download(client, repository, custody, group, destination, *, run_id, source,
             "source_sha": source, "consumer_attempt": attempt, "group": group, "artifacts": receipts}
 
 
+def download_producer(client, repository, destination, *, artifact_id, prefix, digest,
+                      producer_attempt, producer_source, run_id, source, attempt):
+    """Consume an exact successful prerequisite's immutable upload outputs.
+
+    ``needs`` supplies the ID, upload digest and actual producer attempt. A
+    rerun may retain an older successful producer, but never a different source
+    or run. Do not list run artifacts: the completed full campaign exceeds the
+    provider's first 100 entries before its last consumers start.
+    """
+    require(bool(re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repository)), "Invalid repository")
+    require(type(artifact_id) is int and artifact_id > 0 and prefix in PRODUCER_PREFIXES,
+            "Invalid producer artifact identity")
+    require(all(isinstance(value, str) and re.fullmatch(r"[1-9][0-9]*", value)
+                for value in (run_id, attempt, producer_attempt)) and
+            int(producer_attempt) <= int(attempt), "Invalid producer run or attempt")
+    require(isinstance(source, str) and re.fullmatch(r"[0-9a-f]{40}", source) and
+            producer_source == source, "Producer source differs from consumer checkout")
+    require(isinstance(digest, str) and re.fullmatch(r"[0-9a-f]{64}", digest),
+            "Producer upload SHA-256 is required")
+    run = client.json(f"/repos/{repository}/actions/runs/{run_id}")
+    require(str(run.get("id")) == run_id and run.get("run_attempt") == int(attempt) and
+            isinstance(run.get("head_sha"), str) and re.fullmatch(r"[0-9a-f]{40}", run["head_sha"]),
+            "Producer workflow run identity changed")
+    # A PR run's API head is its source head, while GITHUB_SHA can be the tested
+    # merge commit. Authenticate both without silently treating them as equal.
+    row = {"artifact_id": artifact_id, "name": f"{prefix}-{run_id}-{producer_attempt}",
+           "api_head_sha": run["head_sha"], "artifact_digest": "sha256:" + digest}
+    custody = {"schema": "godot-artifact-custody-v1", "run_id": run_id,
+               "source_sha": source, "consumer_attempt": attempt, "runtime": row}
+    receipt = download(client, repository, custody, "runtime", destination,
+                       run_id=run_id, source=source, attempt=attempt)
+    receipt.update(producer_attempt=producer_attempt, producer_source=producer_source,
+                   api_head_sha=run["head_sha"], selection="successful-prerequisite-upload-outputs")
+    return receipt
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--custody", type=Path, required=True)
-    parser.add_argument("--group", choices=("runtime", "plan", "shards"), required=True)
+    identity = parser.add_mutually_exclusive_group(required=True)
+    identity.add_argument("--custody", type=Path)
+    identity.add_argument("--producer-id", type=int)
+    parser.add_argument("--group", choices=("runtime", "plan", "shards"))
+    parser.add_argument("--producer-prefix", choices=PRODUCER_PREFIXES)
+    parser.add_argument("--producer-digest")
+    parser.add_argument("--producer-attempt")
+    parser.add_argument("--producer-source")
     parser.add_argument("--destination", type=Path, required=True)
+    parser.add_argument("--receipt", type=Path)
     args = parser.parse_args()
+    producer_values = (args.producer_prefix, args.producer_digest, args.producer_attempt, args.producer_source)
+    require((args.custody is not None and args.group is not None and all(v is None for v in producer_values)) or
+            (args.producer_id is not None and args.group is None and all(v is not None for v in producer_values)),
+            "Select complete aggregate custody or exact prerequisite outputs, never a mixture")
     # A complete 34/36-shard cohort shares the established dependency allowance.
     # Singletons keep the ordinary operation allowance; no gameplay gate changes.
     budget = "dependency_prepare_seconds" if args.group == "shards" else "operation_seconds"
     client = GitHub(os.environ["GITHUB_TOKEN"], timeout=execution_policy.watchdog_seconds(budget))
-    receipt = download(client, os.environ["GITHUB_REPOSITORY"],
-                       strict_json(args.custody.read_bytes()), args.group, args.destination,
-                       run_id=os.environ["GITHUB_RUN_ID"], source=os.environ["GITHUB_SHA"],
-                       attempt=os.environ["GITHUB_RUN_ATTEMPT"])
-    output = args.destination.with_name(args.destination.name + "-downloads.json")
+    current = {"run_id": os.environ["GITHUB_RUN_ID"], "source": os.environ["GITHUB_SHA"],
+               "attempt": os.environ["GITHUB_RUN_ATTEMPT"]}
+    if args.custody is not None:
+        receipt = download(client, os.environ["GITHUB_REPOSITORY"],
+                           strict_json(args.custody.read_bytes()), args.group, args.destination, **current)
+    else:
+        receipt = download_producer(client, os.environ["GITHUB_REPOSITORY"], args.destination,
+                                    artifact_id=args.producer_id, prefix=args.producer_prefix,
+                                    digest=args.producer_digest, producer_attempt=args.producer_attempt,
+                                    producer_source=args.producer_source, **current)
+    output = args.receipt or args.destination.with_name(args.destination.name + "-downloads.json")
+    output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    print(f"Downloaded {len(receipt['artifacts'])} exact {args.group} artifact(s); SHA-256 and ZIP verified")
+    print(f"Downloaded {len(receipt['artifacts'])} exact {receipt['group']} artifact(s); SHA-256 and ZIP verified")
 
 
 if __name__ == "__main__":
