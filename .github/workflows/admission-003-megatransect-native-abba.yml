@@ -1,0 +1,206 @@
+name: Admission003 original selected Megatransect native comparison
+
+on:
+  push:
+    branches: [codex/admission-003-completion-003-native-abba]
+    paths:
+      - '.github/workflows/admission-003-megatransect-native-abba.yml'
+      - 'tools/admission_003/completion_003/native/run_megatransect_native_abba.py'
+      - 'tools/admission_003/completion_003/native/megatransect_wave_observer.gd'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: admission003-megatransect-native-abba-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+  CYBERSAND_CI_WATCHDOG_SCALE: '1'
+  CANDIDATE_SOURCE: 5feaf97c9bde0525b360bbb3f25a978d75aaddc6
+  CANDIDATE_RUN: '48140979426'
+  CANDIDATE_ATTEMPT: '1'
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    # Original processes100min + original cleanup20min + metadata45min +
+    # metadata retirement1.5min, leaving13.5min IO inside the180min step.
+    # Declared steps242min remain inside255min; original inner clocks unchanged.
+    timeout-minutes: 255
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Preserve exact bytes and original long paths
+        timeout-minutes: 2
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        timeout-minutes: 5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        timeout-minutes: 3
+        with:
+          python-version: '3.12'
+      - name: Check original provider and scheduling policies
+        timeout-minutes: 2
+        run: |
+          python tools/ci/check_ci_provider_policy.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/ci/check_ci_scheduling_policy.py
+          exit $LASTEXITCODE
+      - name: Acquire original pinned engine archive
+        timeout-minutes: 10
+        shell: python
+        env:
+          ENGINE_PLATFORM: linux.64
+          ENGINE_SLUG: linux.x86_64.zip
+        run: |
+          import os, pathlib, urllib.request
+          target = pathlib.Path(os.environ['RUNNER_TEMP']) / 'megatransect-godot.zip'
+          url = ('https://downloads.godotengine.org/?flavor=stable&platform='
+                 + os.environ['ENGINE_PLATFORM'] + '&slug=' + os.environ['ENGINE_SLUG'] + '&version=4.7')
+          with urllib.request.urlopen(url, timeout=300) as response, target.open('xb') as stream:
+              total = 0
+              while chunk := response.read(1024 * 1024):
+                  total += len(chunk)
+                  if total > 256 * 1024 * 1024:
+                      raise ValueError('Pinned engine download exceeds original archive envelope')
+                  stream.write(chunk)
+      - name: Materialize unchanged published Rapier and original application tool
+        timeout-minutes: 20
+        env:
+          RAPIER_PATH: godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so
+        run: |
+          python tools/ci/materialize_lfs.py --expected-source $env:GITHUB_SHA --output build/megatransect-native/lfs --include $env:RAPIER_PATH --include godot/tools/gentek_reciprocal
+          exit $LASTEXITCODE
+      - name: Authenticate both exact original fresh native producers
+        timeout-minutes: 10
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          TARGET_PLATFORM: linux
+        run: |
+          python tools/admission_003/completion_003/native/run_megatransect_native_abba.py acquire --expected-source $env:GITHUB_SHA --candidate-source $env:CANDIDATE_SOURCE --candidate-run $env:CANDIDATE_RUN --candidate-attempt $env:CANDIDATE_ATTEMPT --platform $env:TARGET_PLATFORM --output build/megatransect-native/acquired
+          exit $LASTEXITCODE
+      - name: Execute unchanged original selected workload G N N G on this host
+        timeout-minutes: 180
+        env:
+          TARGET_PLATFORM: linux
+        run: |
+          python tools/admission_003/completion_003/native/run_megatransect_native_abba.py run --expected-source $env:GITHUB_SHA --candidate-source $env:CANDIDATE_SOURCE --candidate-run $env:CANDIDATE_RUN --candidate-attempt $env:CANDIDATE_ATTEMPT --platform $env:TARGET_PLATFORM --acquired build/megatransect-native/acquired --godot-archive (Join-Path $env:RUNNER_TEMP 'megatransect-godot.zip') --output build/megatransect-native/observed
+          exit $LASTEXITCODE
+      - name: Preserve immutable producer custody and all actual observations
+        if: always()
+        timeout-minutes: 10
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: megatransect-native-abba-linux-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/megatransect-native/
+          if-no-files-found: error
+          retention-days: 90
+
+  windows:
+    runs-on: windows-latest
+    # Original processes100min + original cleanup20min + metadata45min +
+    # metadata retirement1.5min, leaving13.5min IO inside the180min step.
+    # Declared steps242min remain inside255min; original inner clocks unchanged.
+    timeout-minutes: 255
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Preserve exact bytes and original long paths
+        timeout-minutes: 2
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        timeout-minutes: 5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        timeout-minutes: 3
+        with:
+          python-version: '3.12'
+      - name: Check original provider and scheduling policies
+        timeout-minutes: 2
+        run: |
+          python tools/ci/check_ci_provider_policy.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/ci/check_ci_scheduling_policy.py
+          exit $LASTEXITCODE
+      - name: Acquire original pinned engine archive
+        timeout-minutes: 10
+        shell: python
+        env:
+          ENGINE_PLATFORM: windows.64
+          ENGINE_SLUG: win64.exe.zip
+        run: |
+          import os, pathlib, urllib.request
+          target = pathlib.Path(os.environ['RUNNER_TEMP']) / 'megatransect-godot.zip'
+          url = ('https://downloads.godotengine.org/?flavor=stable&platform='
+                 + os.environ['ENGINE_PLATFORM'] + '&slug=' + os.environ['ENGINE_SLUG'] + '&version=4.7')
+          with urllib.request.urlopen(url, timeout=300) as response, target.open('xb') as stream:
+              total = 0
+              while chunk := response.read(1024 * 1024):
+                  total += len(chunk)
+                  if total > 256 * 1024 * 1024:
+                      raise ValueError('Pinned engine download exceeds original archive envelope')
+                  stream.write(chunk)
+      - name: Materialize unchanged published Rapier and original application tool
+        timeout-minutes: 20
+        env:
+          RAPIER_PATH: godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll
+        run: |
+          python tools/ci/materialize_lfs.py --expected-source $env:GITHUB_SHA --output build/megatransect-native/lfs --include $env:RAPIER_PATH --include godot/tools/gentek_reciprocal
+          exit $LASTEXITCODE
+      - name: Authenticate both exact original fresh native producers
+        timeout-minutes: 10
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          TARGET_PLATFORM: windows
+        run: |
+          python tools/admission_003/completion_003/native/run_megatransect_native_abba.py acquire --expected-source $env:GITHUB_SHA --candidate-source $env:CANDIDATE_SOURCE --candidate-run $env:CANDIDATE_RUN --candidate-attempt $env:CANDIDATE_ATTEMPT --platform $env:TARGET_PLATFORM --output build/megatransect-native/acquired
+          exit $LASTEXITCODE
+      - name: Execute unchanged original selected workload G N N G on this host
+        timeout-minutes: 180
+        env:
+          TARGET_PLATFORM: windows
+        run: |
+          python tools/admission_003/completion_003/native/run_megatransect_native_abba.py run --expected-source $env:GITHUB_SHA --candidate-source $env:CANDIDATE_SOURCE --candidate-run $env:CANDIDATE_RUN --candidate-attempt $env:CANDIDATE_ATTEMPT --platform $env:TARGET_PLATFORM --acquired build/megatransect-native/acquired --godot-archive (Join-Path $env:RUNNER_TEMP 'megatransect-godot.zip') --output build/megatransect-native/observed
+          exit $LASTEXITCODE
+      - name: Preserve immutable producer custody and all actual observations
+        if: always()
+        timeout-minutes: 10
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: megatransect-native-abba-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/megatransect-native/
+          if-no-files-found: error
+          retention-days: 90
+
+  complete-comparison:
+    if: always()
+    needs: [linux, windows]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Refuse missing failed or skipped original selected comparisons
+        env:
+          LINUX_RESULT: ${{ needs.linux.result }}
+          WINDOWS_RESULT: ${{ needs.windows.result }}
+        run: |
+          test "$LINUX_RESULT" = success
+          test "$WINDOWS_RESULT" = success
+          echo 'Both same-host selected-workload comparisons completed; this is not complete application or physical admission.'
