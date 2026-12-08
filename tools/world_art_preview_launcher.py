@@ -46,6 +46,7 @@ FILES = (
     "tools/world_art_capture.gd",
     "tools/world_design_pack_adapter.gd",
     "scripts/palette_shader_selector.gd",
+    "scripts/palette_material_domain_variant.gd",
     "scripts/material_appearance_lut.gd",
     "shaders/material_palette.gdshader",
     "shaders/material_emission.gdshader",

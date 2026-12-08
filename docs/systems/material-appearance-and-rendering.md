@@ -4,7 +4,7 @@ document-kind: contract
 canonical-for: [material-visual-projection, palette-program-appearance, render-upload-cost]
 status: Current
 scope: Native RG8 presentation, palette/program LUTs, shader flair, temporal smoothing, glow, and current GPU upload limitation
-last-reviewed: 2026-12-07
+last-reviewed: 2026-12-08
 related-documents: [material-visual-pattern-library.md, ../reference/material-effects-register.md, themed-construction-materials.md, materials-and-rule-kernels.md, ../architecture/rendering-and-gameplay-bridges.md, ../architecture/item-authored-material-programs.md]
 ---
 
@@ -50,6 +50,38 @@ Godot's sibling viewport order then lets the cache sample the history generated
 for the current draw. The
 [dynamic first-frame proof](../audits/cumulative-foundation-performance-closure-002/viewport-history-order.md)
 retains the former stale ordering as an adverse control.
+
+### Exact material-domain construction experiment
+
+**Experimental / Draft / HOLD, default off:** exact
+`CYBERSAND_PALETTE_MATERIAL_DOMAIN=1` enables a bounded construction experiment
+for Main's ordinary ANGLE two-slot full-image publisher. A native value helper
+scans the exact immutable current and previous R8/RG8 payloads into two 256-ID
+bitmaps. The full planes cover every neighbour coordinate; Empty is included
+for the existing view boundary and Water projection. Only complete material
+families proved absent from both histories may have their unreachable finish
+bodies replaced. The canonical shader digest seals the dispatch proof. All
+other source expressions, arbitrary live appearance/LUT arms, precision stages,
+effects and current/previous selection remain unchanged.
+
+The owner revokes the variant before replacing bytes and checks actual texture,
+sampler, extent, filter, shader and draw-callback identities before drawing.
+Foreign resources and unsupported publication/rendering contracts retain their
+ordinary program. Custom shader edits are preserved. The certificate holds at
+most two texture records; the derived-program cache holds at most four source
+resources and 31 family variants each, with full-program fallback at capacity.
+The proof budget is 4,194,304 pixels / 8,388,608 bytes; it does not change World
+capacity or the 32,768-rectangle cap. Raw RenderingServer writes to privately
+owned RIDs remain outside the supported main-thread owner interface.
+
+The [implementation and executable controls](../../tools/admission_003/material_domain/README.md)
+record the exact family predicates, lifetime proof and conservative fallbacks.
+The [scanner audit](../audits/cumulative-foundation-definitive-admission-003/2026-12-08-material-domain-scanner.md)
+and source-bound execution packet distinguish component evidence from required
+Windows compiler, strict numerical, installed-world60, portable90, Mature1200
+and physical-owner qualification. Source reduction and correct pixels alone
+establish no speedup. The explicit full-history experiment below remains a
+separate rendering contract.
 
 ### Definitive admission 003 full-history candidate
 

@@ -10,6 +10,14 @@ related-documents: [../README.md, retrieval-corpus.json, ../operations/documenta
 
 # Retrieval question index
 
+For the default-off ANGLE material-domain construction experiment, exact
+current/previous ownership, preserved live appearance controls and bounded
+fallback, use the [appearance contract](../systems/material-appearance-and-rendering.md#exact-material-domain-construction-experiment)
+and [configuration capacities](configuration-reference.md#desktop-presentation-and-pacing).
+The [additive palette questions](retrieval-questions-palette-contracts.json)
+retain the two full-history questions and add two domain-proof questions.
+They do not replace the original general or challenge retrieval populations.
+
 ## Which rendering history contract does ordinary P5 use?
 
 The [appearance contract](../systems/material-appearance-and-rendering.md#definitive-admission-003-full-history-candidate)

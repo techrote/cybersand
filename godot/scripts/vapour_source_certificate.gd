@@ -6,6 +6,7 @@ const TRAIL_PATH := "res://shaders/material_vapour_trail.gdshader"
 const TRAIL_SHA256 := "a823c6d8b0561c769006e8bd0aa873725d5e919abeeddedff5f1c8ee54314aa3"
 const MAX_PIXELS := 4194304
 const MAX_SOURCE_BYTES := 8388608
+const PaletteSelector = preload("res://scripts/palette_shader_selector.gd")
 # All three exact K palette programs return before sampling trail texture
 # when strength is zero. Source edits fail closed until this proof is renewed.
 const PALETTE_PROGRAMS := [
@@ -249,5 +250,6 @@ func palette_ignores_zero_history(shader: Shader) -> bool:
 	if _palette_shader == null or _palette_shader.get_ref() != shader or _palette_code != code:
 		_palette_shader = weakref(shader)
 		_palette_code = code
-		_palette_accepted = code.sha256_text() in PALETTE_PROGRAMS
+		_palette_accepted = code.sha256_text() in PALETTE_PROGRAMS \
+			or not PaletteSelector.material_domain_identity(shader).is_empty()
 	return _palette_accepted

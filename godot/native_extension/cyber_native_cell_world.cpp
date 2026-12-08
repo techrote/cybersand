@@ -1,6 +1,7 @@
 #include "cyber_native_cell_world.hpp"
 #include "worker_poll_wait.hpp"
 #include "presentation_particle_bounds.hpp"
+#include "presentation_material_domain.hpp"
 #include "cybersand/hard_surface_rectangles.hpp"
 
 #include "cybersand/material_rules.hpp"
@@ -76,6 +77,18 @@ Ref<CyberNativeCellWorld> CyberNativeCellWorld::create_gameplay_world() {
 
 CyberNativeCellWorld::~CyberNativeCellWorld() = default;
 
+PackedByteArray CyberNativeCellWorld::presentation_material_domain(
+    const PackedByteArray& cells, Vector2i extent, std::int64_t channels) {
+    const auto domain = cybersand::presentation::material_domain(
+        std::span<const std::uint8_t>(cells.ptr(), static_cast<std::size_t>(cells.size())),
+        extent.x, extent.y, channels);
+    PackedByteArray result;
+    if (!domain.valid) return result;
+    result.resize(static_cast<std::int64_t>(domain.present.size()));
+    std::copy(domain.present.begin(), domain.present.end(), result.ptrw());
+    return result;
+}
+
 PackedInt32Array CyberNativeCellWorld::presentation_particle_bounds(
     const PackedByteArray& cells, Vector2i extent, std::int64_t channels) {
     const auto bounds = cybersand::presentation::particle_bounds(
@@ -128,6 +141,9 @@ Dictionary CyberNativeCellWorld::native_failure_status() const {
 }
 
 void CyberNativeCellWorld::_bind_methods() {
+    ClassDB::bind_static_method("CyberNativeCellWorld",
+        D_METHOD("presentation_material_domain", "cells", "extent", "channels"),
+        &CyberNativeCellWorld::presentation_material_domain);
     ClassDB::bind_static_method("CyberNativeCellWorld",
         D_METHOD("presentation_particle_bounds", "cells", "extent", "channels"),
         &CyberNativeCellWorld::presentation_particle_bounds);

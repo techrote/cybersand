@@ -52,6 +52,8 @@ public:
     // access or simulation work. Empty result means no usable certificate.
     [[nodiscard]] static PackedInt32Array presentation_particle_bounds(
         const PackedByteArray& cells, Vector2i extent, std::int64_t channels);
+    [[nodiscard]] static PackedByteArray presentation_material_domain(
+        const PackedByteArray& cells, Vector2i extent, std::int64_t channels);
 
     [[nodiscard]] static Dictionary gameplay_water_options();
     bool reset_demo_world(bool gameplay_water = false);

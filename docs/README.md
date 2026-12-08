@@ -47,6 +47,11 @@ source, Windows extraction and owner acceptance remain separately recorded.
 
 ## Cumulative presentation performance closure
 
+The [completion-002 material-domain candidate](systems/material-appearance-and-rendering.md#exact-material-domain-construction-experiment)
+and [source-guarded qualification tools](../tools/admission_003/completion_002/qualification/README.md)
+continue PR #966 under Experimental / Draft / HOLD. Actual source, original
+gate outcomes, diagnostic evidence and physical acceptance remain distinct.
+
 [Foundation performance closure002](audits/cumulative-foundation-performance-closure-002/README.md) is the Draft/HOLD corrective successor to #958. Implementation, focused rendering, full cumulative and portable qualification remain distinct.
 
 The [ADMISSION-003 ANGLE compile-graph checkpoint](audits/cumulative-foundation-performance-closure-002/angle-compile-graph-admission-003.md)

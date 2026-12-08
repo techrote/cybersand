@@ -5,6 +5,7 @@ const FullImageRingPublisher = preload("res://scripts/full_image_ring_publisher.
 const PalettePresentationCache = preload("res://scripts/palette_presentation_cache.gd")
 const PresentationParticleBounds = preload("res://scripts/presentation_particle_bounds.gd")
 const VapourSourceCertificate = preload("res://scripts/vapour_source_certificate.gd")
+const PaletteMaterialDomainCertificate = preload("res://scripts/palette_material_domain_certificate.gd")
 const MaterialPublicationDeadline = preload("res://scripts/material_publication_deadline.gd")
 const MaterialPublicationSteps = preload("res://scripts/material_publication_steps.gd")
 const PixelCamera = preload("res://scripts/pixel_camera_transform.gd")
@@ -2022,6 +2023,8 @@ var _ambient_source_bounds := Rect2i()
 var _ambient_bounds_valid := false
 var _vapour_history_possible := false
 var _vapour_source_certificate := VapourSourceCertificate.new()
+var _palette_domain_certificate := PaletteMaterialDomainCertificate.new()
+var _palette_domain_requested := OS.get_environment("CYBERSAND_PALETTE_MATERIAL_DOMAIN") == "1"
 # Opt-in, read-only per-callback accounting. No scheduler or render waits.
 var _foundation_timing := OS.get_environment("CYBERSAND_FOUNDATION_TIMING") == "1"
 var _foundation_process_usec: int = 0
@@ -2249,6 +2252,9 @@ func apply_player_environment_profile(candidate: Dictionary) -> void:
 
 
 func _ready() -> void:
+	if _palette_domain_requested:
+		_palette_domain_certificate.revoked.connect(_palette_domain_revoked)
+		RenderingServer.frame_pre_draw.connect(_guard_palette_material_domain)
 	# The generic laboratory image is not the requested Workbench world. Keep
 	# its TextureRect in layout, but do not submit that placeholder material to
 	# the driver before the requested native world has actually been installed.
@@ -2257,7 +2263,7 @@ func _ready() -> void:
 		and not _workbench_submission_requested
 	_launcher_ready_progress("main_ready_begin",true)
 	if not _launcher_ready_receipt.is_empty():
-		RenderingServer.frame_pre_draw.connect(func() -> void: _launcher_ready_progress("first_render_submission",true),CONNECT_ONE_SHOT)
+		RenderingServer.frame_pre_draw.connect(_launcher_first_render_submission,CONNECT_ONE_SHOT)
 		RenderingServer.frame_post_draw.connect(func() -> void: _launcher_ready_progress("first_render_return",true),CONNECT_ONE_SHOT)
 	if _flight_pacing:
 		simulation_worker.workbench_sample_completed.connect(_service_held_flight_callback, CONNECT_DEFERRED)
@@ -2506,6 +2512,9 @@ func _notification(what: int) -> void:
 
 
 func _exit_tree() -> void:
+	if RenderingServer.frame_pre_draw.is_connected(_guard_palette_material_domain):
+		RenderingServer.frame_pre_draw.disconnect(_guard_palette_material_domain)
+	_palette_domain_certificate.retire()
 	_vapour_source_certificate.retire()
 	_palette_presentation_cache.disable("owner_exit")
 	var mechanical_retirement_pending: bool = false
@@ -2687,6 +2696,10 @@ func _initial_workbench_world_installed() -> bool:
 		or (rapier_bridge.is_initialized() and _actor_reset_receipt == 0 and _physical_terrain_ready))
 
 
+func _launcher_first_render_submission() -> void:
+	_launcher_ready_progress("first_render_submission",true)
+
+
 func _advance_initial_workbench_presentation() -> void:
 	if not _initial_workbench_presentation_pending: return
 	if not _initial_workbench_world_installed():
@@ -2698,6 +2711,7 @@ func _advance_initial_workbench_presentation() -> void:
 	_initial_workbench_presentation_pending = false
 	_initial_workbench_draw_pending = true
 	world_view.texture = texture
+	_update_palette_material_domain()
 	set_glow_enabled(glow_enabled)
 	if is_instance_valid(_initial_workbench_label): _initial_workbench_label.queue_free()
 	# These hooks observe the real first requested-world draw. An earlier UI
@@ -8491,6 +8505,15 @@ func finish_texture_upload(world_revision: int, start_usec: int) -> void:
 
 
 func update_render_texture() -> void:
+	if _palette_domain_owner_supported() and texture is ImageTexture:
+		var domain_started := Time.get_ticks_usec()
+		if _palette_domain_certificate.publish(texture as ImageTexture, image, _vapour_source_certificate):
+			_material_publication_last = {"mode":"full", "submitted_bytes":image.get_width()*image.get_height()*render_channels,
+				"candidate_tiles":1,"updated_tiles":1,"tile_count":1,"tile_assembly_usec":0,
+				"backend_submit_usec":Time.get_ticks_usec()-domain_started,
+				"material_domain":_palette_domain_certificate.status()}
+			return
+		_palette_domain_certificate.refuse("full_publication_fallback")
 	if _material_full_ring != null:
 		# finish_texture_upload has swapped Main's old pair. The third texture
 		# was absent from that pair; upload there, then bind the exact new pair.
@@ -8563,6 +8586,7 @@ func _material_previous_cpu_image() -> Image:
 
 
 func _create_material_texture_pair(current: Image, previous: Image) -> void:
+	_palette_domain_certificate.retire()
 	_vapour_source_certificate.retire()
 	if _material_publication_mode.is_empty():
 		_material_publication_mode = OS.get_environment("CYBERSAND_MATERIAL_PUBLICATION").to_lower()
@@ -8594,26 +8618,41 @@ func _create_material_texture_pair(current: Image, previous: Image) -> void:
 		# Initial creation is queued too. These inputs may alias Main's mutable
 		# image, including reset/mode-switch followed by another same-frame edit.
 		_vapour_source_certificate.classify_full(current, world_extent, _vapour_certificate_owner_supported())
-		var vapour_payload: Image = current.duplicate()
-		var created_texture: ImageTexture
-		var vapour_token: int = 0
-		if _vapour_certificate_owner_supported():
-			created_texture = ImageTexture.new()
-			vapour_token = _vapour_source_certificate.begin_publication(created_texture, current, vapour_payload, true, true)
-		if vapour_token > 0:
-			texture = created_texture
-			created_texture.set_image(vapour_payload)
-			_vapour_source_certificate.finish_publication(vapour_token, texture, current,
-				_vapour_certificate_owner_supported())
-		else:
-			# The original static factory preserves invalid/unknown input behavior.
-			texture = ImageTexture.create_from_image(vapour_payload)
-		_vapour_source_certificate.register_created(texture as ImageTexture)
-		previous_texture = ImageTexture.create_from_image(previous.duplicate())
-		_vapour_source_certificate.register_created(previous_texture as ImageTexture)
-		_material_publication_last = {"mode":"full", "initialization":true,
-			"initialization_usec":Time.get_ticks_usec()-setup_started,
-			"submitted_bytes":(current.get_width()*current.get_height()+previous.get_width()*previous.get_height())*render_channels}
+		var domain_pair_created := false
+		if _palette_domain_owner_supported():
+			texture = _palette_domain_certificate.create_texture(current, _vapour_source_certificate)
+			previous_texture = _palette_domain_certificate.create_texture(previous)
+			if texture != null and previous_texture != null:
+				domain_pair_created = true
+				_vapour_source_certificate.register_created(texture as ImageTexture)
+				_vapour_source_certificate.register_created(previous_texture as ImageTexture)
+				_material_publication_last = {"mode":"full","initialization":true,
+					"initialization_usec":Time.get_ticks_usec()-setup_started,
+					"submitted_bytes":(current.get_width()*current.get_height()+previous.get_width()*previous.get_height())*render_channels,
+					"material_domain":_palette_domain_certificate.status()}
+			else:
+				_palette_domain_certificate.retire()
+		if not domain_pair_created:
+			var vapour_payload: Image = current.duplicate()
+			var created_texture: ImageTexture
+			var vapour_token: int = 0
+			if _vapour_certificate_owner_supported():
+				created_texture = ImageTexture.new()
+				vapour_token = _vapour_source_certificate.begin_publication(created_texture, current, vapour_payload, true, true)
+			if vapour_token > 0:
+				texture = created_texture
+				created_texture.set_image(vapour_payload)
+				_vapour_source_certificate.finish_publication(vapour_token, texture, current,
+					_vapour_certificate_owner_supported())
+			else:
+				# The original static factory preserves invalid/unknown input behavior.
+				texture = ImageTexture.create_from_image(vapour_payload)
+			_vapour_source_certificate.register_created(texture as ImageTexture)
+			previous_texture = ImageTexture.create_from_image(previous.duplicate())
+			_vapour_source_certificate.register_created(previous_texture as ImageTexture)
+			_material_publication_last = {"mode":"full", "initialization":true,
+				"initialization_usec":Time.get_ticks_usec()-setup_started,
+				"submitted_bytes":(current.get_width()*current.get_height()+previous.get_width()*previous.get_height())*render_channels}
 	_material_blit_publisher = publisher
 	if _material_steps.enabled() and not _material_step_publisher_supported():
 		_retire_material_step_policy("publisher_changed")
@@ -8649,6 +8688,8 @@ func material_publication_status() -> Dictionary:
 	result["fallback_reason"] = _material_publication_fallback
 	result["policy"] = ""
 	result["driver"] = RenderingServer.get_current_rendering_driver_name()
+	result["palette_material_domain_requested"] = _palette_domain_requested
+	result["palette_material_domain"] = _palette_domain_certificate.status()
 	result["logical_source_format"] = "R8" if render_channels == 1 else "RG8"
 	result["gpu_storage_format"] = "RGBA8_LINEAR" if texture is MaterialPublisher.MaterialPlane else result.logical_source_format
 	if not result.get("initialization", false):
@@ -8672,6 +8713,42 @@ func set_material_publication_mode(mode: String) -> bool:
 	_create_material_texture_pair(image, _material_previous_cpu_image())
 	_bind_material_texture_consumers()
 	return mode != "blit" or texture is MaterialPublisher.MaterialPlane
+
+
+func _palette_domain_owner_supported() -> bool:
+	# A separately identified opt-in until original graphical/numerical/cold
+	# qualification passes. The full-history and other publication contracts keep
+	# their existing complete programs and original resources.
+	return _palette_domain_requested and not _workbench_submission_requested \
+		and DisplayServer.get_name() != "headless" \
+		and RenderingServer.get_current_rendering_driver_name() == CyberPaletteShader.ANGLE_DRIVER_NAME \
+		and _material_publication_mode == "full" and _material_full_ring == null \
+		and OS.get_environment("CYBERSAND_DIAG_FULL_IMAGE_SLOTS") != "3" \
+		and PaletteMaterialDomainCertificate.frame_callbacks_are_owned(self, RenderingServer.frame_pre_draw.get_connections()) \
+		and _palette_presentation_cache.rendering_contract == PalettePresentationCache.RenderingContract.SELECTED_SHADER
+
+
+func _palette_domain_revoked() -> void:
+	# Called synchronously on a foreign/nested texture change, before a later
+	# draw can consume an old family subset through the direct or cache route.
+	_palette_presentation_cache.disable("material_domain_revoked")
+
+
+func _update_palette_material_domain() -> void:
+	if not _palette_domain_requested: return
+	if not _palette_domain_owner_supported():
+		_palette_domain_certificate.refuse("owner_or_publication_contract_refused")
+		return
+	_palette_domain_certificate.bind(world_shader, world_view, texture, previous_texture,
+		RenderingServer.get_current_rendering_driver_name())
+
+
+func _guard_palette_material_domain() -> void:
+	# Recheck actual drawable/sampler/extent/filter/source identities at the draw
+	# boundary. Known ImageTexture writes also revoke synchronously above. Raw
+	# RenderingServer mutation of these privately owned RIDs violates Main's
+	# existing sole-owner contract and is not a certified external interface.
+	_update_palette_material_domain()
 
 
 func update_shader_parameters() -> void:
@@ -8767,6 +8844,7 @@ func update_shader_parameters() -> void:
 	# The experimental full-history contract can retain physical side passes
 	# with cache reuse off. Hidden and not-yet-installed worlds retire all
 	# passes instead of presenting the placeholder publication.
+	_update_palette_material_domain()
 	if not world_view.is_visible_in_tree() or _initial_workbench_presentation_pending:
 		_palette_presentation_cache.disable("world_not_presented")
 	else:

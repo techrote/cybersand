@@ -671,6 +671,7 @@ clean:
 		test_worker_poll_wait test_worker_poll_wait_win32 test_worker_poll_wait_sanitized \
 		test_worker_poll_wait_win32_sanitized test_worker_poll_wait_tsan test_worker_poll_wait_win32_tsan \
 		worker_poll_wait_benchmark test_epoch_wrap test_epoch_wrap_sanitized test_epoch_wrap_tsan \
+		test_presentation_material_domain test_presentation_material_domain_sanitized \
 		test_wave_mask_extremes test_wave_mask_extremes_sanitized test_wave_mask_extremes_tsan)
 	rm -f $(RENAISSANCE_BINARIES) $(RENAISSANCE_SANITIZED)
 	rm -f $(OBJECTSHARD_BINARIES) $(OBJECTSHARD_SANITIZED)
@@ -789,6 +790,22 @@ $(BUILD_DIR)/test_paint_fill_planner: native/tests/test_paint_fill_planner.cpp n
 .PHONY: script-hotpath-native-test
 script-hotpath-native-test: $(BUILD_DIR)/test_paint_fill_planner
 	./$(BUILD_DIR)/test_paint_fill_planner
+
+# Bounded immutable material-domain scan; no World or Godot dependency.
+PRESENTATION_DOMAIN_HEADER := godot/native_extension/presentation_material_domain.hpp
+.PHONY: presentation-domain-test presentation-domain-sanitize
+
+$(BUILD_DIR)/test_presentation_material_domain: native/tests/test_presentation_material_domain.cpp $(PRESENTATION_DOMAIN_HEADER) | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O2 -g -Werror -pthread $< -o $@
+
+$(BUILD_DIR)/test_presentation_material_domain_sanitized: native/tests/test_presentation_material_domain.cpp $(PRESENTATION_DOMAIN_HEADER) | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O1 -g -pthread -fno-omit-frame-pointer -fsanitize=address,undefined $< -o $@
+
+presentation-domain-test: $(BUILD_DIR)/test_presentation_material_domain
+	./$(BUILD_DIR)/test_presentation_material_domain
+
+presentation-domain-sanitize: $(BUILD_DIR)/test_presentation_material_domain_sanitized
+	UBSAN_OPTIONS=halt_on_error=1 ./$(BUILD_DIR)/test_presentation_material_domain_sanitized
 
 # Short desktop owner polls: execute the production helper without Godot. The
 # Win32 stub fixture is Linux-only and qualifies error paths, not kernel timing.

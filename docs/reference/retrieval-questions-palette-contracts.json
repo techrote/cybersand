@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "frozen_date": "2026-12-07",
+  "frozen_date": "2026-12-08",
   "purpose": "Additive rendering-contract questions; the original general retrieval population is unchanged.",
   "questions": [
     {
@@ -23,6 +23,28 @@
         "New canonical probes explicitly select full history in setup while retaining their frozen oracle, 106-row population, grid and physical transport, and original pixel limits."
       ],
       "sources": ["../godot/tests/probe_foundation_palette_full_history.gd", "../godot/tests/test_palette_rendering_contract.gd"]
+    },
+    {
+      "id": "PALETTE-DOMAIN-001",
+      "query": "How does the exact material-domain construction experiment preserve current and previous materials and live appearance controls?",
+      "canonical": ["systems/material-appearance-and-rendering.md"],
+      "facts": [
+        "The default-off ANGLE experiment requires exact immutable complete current and previous R8/RG8 material planes, including unknown byte IDs and projected Empty.",
+        "Only absent family finish bodies are removed from a sealed canonical shader; all live appearance/LUT arms, precision stages and effects remain.",
+        "Custom resources, unsupported contracts and proof-capacity refusal retain ordinary rendering; correct pixels and source size do not establish startup or Mature performance."
+      ],
+      "sources": ["../godot/scripts/palette_material_domain_variant.gd", "../godot/scripts/palette_material_domain_certificate.gd", "../godot/scripts/main.gd"]
+    },
+    {
+      "id": "PALETTE-DOMAIN-002",
+      "query": "What enables CYBERSAND_PALETTE_MATERIAL_DOMAIN and what are its proof capacity limits?",
+      "canonical": ["reference/configuration-reference.md"],
+      "facts": [
+        "Only exact environment value 1 requests the experiment; the default is off and explicit full history remains a separate contract.",
+        "Capacity is two texture records, 4194304 pixels or 8388608 bytes per plane, and four source identities with at most 31 variants each.",
+        "The proof capacities do not change World limits, cadence, image format or the 32768 rectangle cap."
+      ],
+      "sources": ["../godot/scripts/palette_material_domain_certificate.gd", "../godot/scripts/palette_shader_selector.gd", "../godot/scripts/main.gd"]
     }
   ]
 }

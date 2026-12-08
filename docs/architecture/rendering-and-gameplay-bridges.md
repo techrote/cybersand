@@ -11,6 +11,14 @@ last-reviewed: 2026-11-24
 
 # Rendering and gameplay bridges
 
+The default-off [material-domain construction experiment](../systems/material-appearance-and-rendering.md#exact-material-domain-construction-experiment)
+keeps the existing full immutable upload and both history slots. Its value-only
+native scanner retains no World, image or pointer. Main's certificate alone
+owns texture creation/update, revokes old shader admission before an upload,
+and classifies the exact private payload. Live scene resources remain on the
+main thread. Foreign publishers, custom resources and unsupported draw-callback
+ownership fall back to the ordinary shader; no worker calls Godot APIs.
+
 The opt-in [Strata Workbench adapter](../systems/strata-workbench.md) borrows the
 ordinary play drawable/textures and camera while admitting copied decorative
 publications into three private static surfaces. It adds no play publication,

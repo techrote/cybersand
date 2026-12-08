@@ -1,0 +1,130 @@
+# Exact material-domain palette experiment
+
+Status: Experimental / Draft / HOLD. This is an opt-in candidate for ANGLE cold
+construction and mature rendering. It is not a measured speedup or admission
+pass. `CYBERSAND_PALETTE_MATERIAL_DOMAIN=1` enables the candidate only for Main's
+ordinary ANGLE, two-slot full-image publication. Native OpenGL, explicit full
+history, atomic submission, blit publication and the three-slot diagnostic keep
+their original programs. All controls, effects and capacities remain available.
+
+## Source and dependency proof
+
+The source transformer admits only the complete original palette SHA-256
+`8f8c6021b259f9e5eddf2ddbd463796951cf8d13f5295e5b2d8da7b934a67349`.
+It may replace only these entire function bodies with `return colour`:
+
+| Material IDs | Function | Sole callsite predicate |
+|---|---|---|
+| 81–131 | `apply_building_finish` | `material_colour`'s `building` branch |
+| 132–149 | `apply_exotic_material_finish` | Exact ID interval in `apply_material_flair` |
+| 150–160 | `apply_living_material_finish` | Exact ID interval in `apply_material_flair` |
+| 161–166 | `apply_laboratory_finish` | Exact ID interval in `apply_material_flair` |
+| 167–197 | `apply_megaflora_finish` | Exact ID interval in `apply_material_flair` |
+
+Both complete current and previous R8/RG8 byte planes contribute all 256 possible
+ID bits, including IDs outside the current catalogue. Empty 0 is also included:
+the fitted-view boundary and Water projection may synthesize it. Every original
+neighbour, extent, ambient, vapour, relief and structured-detail sample remains.
+The complete plane proof covers samples outside the view and both histories.
+Under this sealed shader, unknown IDs 198–255 cannot call any of the five removed
+functions; their complete ordinary path and arbitrary flair remain. A changed
+shader digest refuses transformation, including any future new dispatch rule.
+
+Every legacy flair arm and every argument/expression outside removed bodies is
+byte-for-byte unchanged. Program/LUT identity is deliberately **not** used to
+prune flairs: a live custom appearance resource can assign any flair, emission,
+alpha or colour. All such instructions remain present. Source-transform tests
+reconstruct the original source from each of the 31 possible variants to prove
+that no other bytes changed. Numerical equality still requires actual rendered
+controls on each applicable compiler/backend.
+
+## Ownership, lifecycle and fallback
+
+`CyberNativeCellWorld.presentation_material_domain` classifies immutable value
+bytes; it reads no World and calls no Godot API from a native worker. Shape and
+channel arithmetic are validated before access. Proof capacity is 4,194,304
+pixels / 8,388,608 bytes, and the GDScript certificate retains at most two weak
+texture records plus two 32-byte masks. Oversized/unknown input retains ordinary
+rendering; this proof budget does not change any world or rectangle cap.
+Derived programs retain at most four exact source resources and at most 31
+family variants per resource. A fifth source uses the complete ordinary shader;
+the cache does not evict a live source, substitute an equal-text resource or grow
+without a bound. Source edits invalidate the corresponding existing entry.
+
+Main owns the actual ImageTexture creation and update through the certificate.
+Each queued upload receives one private immutable Image copy. The existing
+zero-vapour certificate observes this **same** payload and synchronous change
+epoch. No mutable CPU image is queued and no GPU image is read back.
+
+Before an owned update, the old specialization and optional cache are retired.
+The transaction and invalid record are set before the revocation signal, so a
+reentrant listener cannot rebind the old subset. Exactly one synchronous
+ImageTexture change event belongs to the held update. Foreign/nested changes
+revoke immediately; they cannot inherit the held payload's proof. A complete
+later owned update may recertify a slot. Reset, mode changes and owner exit retire
+both records and bindings. Both histories must be independently valid before a
+variant is selected.
+
+At update and before draw, Main checks the actual drawable, nearest filtering,
+world extent, both named sampler aliases, texture class/shape/RID and selected
+source. Foreign/scripted textures and custom shaders use ordinary rendering.
+A live edit of the actual generated Shader is preserved as a custom resource;
+the helper does not overwrite it with old canonical text. A live edit of its
+original source is retained when returning to the complete renderer.
+
+Main also requires the actual `frame_pre_draw` connection inventory to contain
+only its three exact reviewed callbacks, without bound arguments or deferred
+connections. Foreign callbacks, including a later callback that would replace
+sampler uniforms after the owner validator, conservatively select the full
+program before they execute. ShaderMaterial change listeners also refuse the
+specialized binding. The existing first-submission receipt callback has a named
+method for exact identity; its event, fields and deadline are unchanged.
+
+This uses Main's existing sole ownership of live presentation resources.
+Bypassing that owner with raw RenderingServer writes to private RIDs is not a
+supported mutation interface and emits no ImageTexture change event. Mutation
+outside the main-thread ownership contract cannot be inferred safe from a
+pointer/epoch check. The experiment stays HOLD pending applicable adversarial
+owner and original graphical qualification.
+
+## Executable controls
+
+Use the pinned Godot 4.7 engine and the matching native source containing the
+domain classifier. Do not substitute a newer engine or infer production credit
+from a locally rebuilt compiler-drift library.
+
+```powershell
+& $Godot --headless --path godot --script tests/test_palette_material_domain.gd
+& $Godot --path godot --rendering-method gl_compatibility --rendering-driver opengl3_angle --audio-driver Dummy --script tests/test_palette_material_domain_render.gd -- --material-domain-smoke
+& $Godot --path godot --rendering-method gl_compatibility --rendering-driver opengl3_angle --audio-driver Dummy --script tests/test_palette_material_domain_render.gd
+```
+
+The smoke population has two rows. The full supplemental population has 59 rows:
+all five family subsets, full legacy/unknown byte IDs, three Water modes, three
+blend values, previous-only family membership, extrapolation and arbitrary live
+HDR appearance instructions. It reuses the unchanged lossless HDR readback and
+requires exact raw equality against the ordinary bounded shader. Every row must
+distinguish a changed-player adverse control. Native OpenGL may exercise the
+selected ANGLE source, but that is never an ANGLE/FXC result.
+
+The original 34/12/139/32 source/contract controls, sampling4/24,
+prepass/history populations, strict106/212, actual Main60, portable launch90 and
+Mature1200 remain required. The supplemental comparison does not replace them.
+The environment flag alone does not specialize a fixture that directly selects
+its own shader: record the actual variant and domain for every affected case.
+
+For actual Main startup, use the existing unchanged installed-world and launcher
+acceptance entry points with `CYBERSAND_PALETTE_MATERIAL_DOMAIN=1`. Their existing
+`material_publication` receipt now includes requested/active domain, absent
+families, classification time and publication count. Requested-generation
+submission/return fields and their original deadlines are unchanged. Record
+fresh-profile and shader-cache conditions separately; no prewarm is cold credit.
+
+## Interpretation
+
+Source size and eliminated body count are hypotheses about compilation cost.
+Raw-HDR equality is a semantic result. Neither measures installed-world startup,
+natural mature completion, actual GPU time or owner hardware performance.
+Benchmark final source with balanced, naturally returned frames and preserved
+watchdogs after source/runtime custody is established. Retain failures and all
+original admission obligations.

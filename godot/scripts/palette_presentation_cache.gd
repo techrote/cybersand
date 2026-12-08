@@ -40,7 +40,8 @@ func shader_for_contract(palette: Shader) -> Shader:
 			# still contains old canonical bytes. Cache admission may then refuse
 			# the edited program; replacing it with the global source would hide it.
 			return ShaderSelector.palette_for_driver(palette, ShaderSelector.ANGLE_DRIVER_NAME) if original != palette else palette
-	elif not transport and palette.code == ShaderSelector.code_for_driver(CanonicalPalette, ShaderSelector.ANGLE_DRIVER_NAME):
+	elif not transport and (palette.code == ShaderSelector.code_for_driver(CanonicalPalette, ShaderSelector.ANGLE_DRIVER_NAME) \
+			or not ShaderSelector.material_domain_identity(palette).is_empty()):
 		var original: Shader = ShaderSelector.source_shader(palette)
 		return ShaderSelector.full_history_for_driver(palette, ShaderSelector.ANGLE_DRIVER_NAME) if original != palette else palette
 	return palette
@@ -163,6 +164,7 @@ func _bind_shader() -> bool:
 		return false # An unbound selected program cannot supply experimental custody.
 	if source.shader == null or (source.shader.code != CanonicalPalette.code \
 			and source.shader.code != ShaderSelector.code_for_driver(CanonicalPalette, ShaderSelector.ANGLE_DRIVER_NAME) \
+			and ShaderSelector.material_domain_identity(source.shader).is_empty() \
 			and not _has_transport(source)):
 		return false
 	if _shader_source != source.shader or _shader_code != source.shader.code:

@@ -25,6 +25,7 @@ def stage_palette_project(output, cache_probe=False, emission_probe=False, sampl
     staged.mkdir()
     source_files = (
         "scripts/material_appearance_lut.gd", "scripts/palette_shader_selector.gd",
+        "scripts/palette_material_domain_variant.gd",
         "shaders/material_palette.gdshader",
     )
     source_files += (("scripts/palette_presentation_cache.gd", "tests/probe_foundation_palette_prepass.gd",

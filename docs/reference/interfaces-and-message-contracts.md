@@ -541,6 +541,19 @@ it exposes neither mutable World storage nor a cross-thread resource. The
 source-ID, shader/binding and unknown-fallback conditions; the
 [lifetime table](../architecture/data-ownership-and-lifetimes.md) owns retirement.
 
+**Experimental admission-003 material-domain value API:**
+`CyberNativeCellWorld.presentation_material_domain(bytes, extent, channels)`
+returns a detached 32-byte material-ID bitset for one complete R8/RG8 plane.
+ID `i` occupies bit `i % 8` in byte `i / 8`; all IDs 0–255 are reported without
+catalogue interpretation. Only first-channel bytes contribute. Invalid positive
+extent, unsupported channels, nonexact payload length or a proof budget above
+4,194,304 pixels / 8,388,608 bytes returns an empty array. This pure classification
+reads no World, retains no input pointer and grants no publication/ACK authority.
+An actual shader specialization still requires both texture histories, immutable
+upload/ownership epochs, exact source compatibility and conservative fallback.
+The [component evidence](../audits/cumulative-foundation-definitive-admission-003/2026-12-08-material-domain-scanner.md)
+separates the scanner oracle from unexecuted final engine/Windows acceptance.
+
 See [snapshot fields](../../godot/scripts/simulation_snapshot.gd),
 [lifetime](../architecture/data-ownership-and-lifetimes.md) and
 [consumption/failure](../architecture/rendering-and-gameplay-bridges.md).

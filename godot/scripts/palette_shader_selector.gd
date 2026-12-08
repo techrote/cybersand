@@ -9,9 +9,60 @@ const BOUNDED_CROSSFADE_DEFINE: String = "#define CYBER_BOUNDED_CROSSFADE\n"
 const FULL_HISTORY_TRANSPORT_DEFINE: String = "#define CYBER_FULL_HISTORY_TRANSPORT\n"
 const ANGLE_DRIVER_NAME: String = "opengl3_angle"
 const SOURCE_META: StringName = &"cyber_palette_source"
+const MATERIAL_DOMAIN_META: StringName = &"cyber_palette_absent_families"
+const MaterialDomain = preload("res://scripts/palette_material_domain_variant.gd")
+const MAX_MATERIAL_DOMAIN_SOURCES := 4
 
 static var _bounded_by_source: Dictionary = {}
 static var _transport_by_source: Dictionary = {}
+static var _domain_by_source: Dictionary = {}
+
+
+static func material_domain_for_driver(palette: Shader, driver_name: String, absent: int) -> Shader:
+	# Only an owned current/previous plane certificate may request this variant.
+	# It has no mutable uniform that can disable a missing family. Other drivers,
+	# edited resources and invalid masks retain the complete original programme.
+	var source: Shader = source_shader(palette)
+	if not uses_bounded_crossfade(driver_name) or absent == 0:
+		return palette_for_driver(source, driver_name)
+	if absent < 0 or absent >= (1 << MaterialDomain.FAMILY_COUNT) \
+			or source.code.sha256_text() != MaterialDomain.SOURCE_SHA256:
+		return palette_for_driver(source, driver_name)
+	var key := source.get_instance_id()
+	if not _domain_by_source.has(key) and _domain_by_source.size() >= MAX_MATERIAL_DOMAIN_SOURCES:
+		return palette_for_driver(source, driver_name)
+	var entry: Dictionary = _domain_by_source.get(key, {})
+	if entry.get("source") != source or entry.get("code") != source.code:
+		entry = {"source":source, "code":source.code, "variants":{}}
+		_domain_by_source[key] = entry
+	# Five absent-family bits permit at most 31 variants per exact source. This
+	# extends existing source-resource custody; it is not a shader-text cache.
+	var selected: Dictionary = entry.variants.get(absent, {})
+	var variant: Shader = selected.get("shader") as Shader
+	if variant == null or variant.code != selected.get("code", "") or source_shader(variant) != source \
+			or variant.get_meta(MATERIAL_DOMAIN_META, 0) != absent:
+		var transformed: String = MaterialDomain.transform(source.code, absent)
+		if transformed.is_empty(): return palette_for_driver(source, driver_name)
+		var expected := BOUNDED_CROSSFADE_DEFINE + transformed
+		variant = Shader.new()
+		variant.code = expected
+		variant.set_meta(SOURCE_META, source)
+		variant.set_meta(MATERIAL_DOMAIN_META, absent)
+		entry.variants[absent] = {"shader":variant, "code":expected, "sha256":expected.sha256_text()}
+	return variant
+
+
+static func material_domain_identity(palette: Shader) -> Dictionary:
+	if palette == null or not palette.has_meta(MATERIAL_DOMAIN_META): return {}
+	var absent: Variant = palette.get_meta(MATERIAL_DOMAIN_META)
+	var source: Shader = source_shader(palette)
+	if not absent is int or source == palette: return {}
+	var entry: Dictionary = _domain_by_source.get(source.get_instance_id(), {})
+	if entry.get("source") != source or entry.get("code") != source.code: return {}
+	var selected: Dictionary = entry.variants.get(absent, {})
+	if selected.get("shader") != palette or selected.get("code") != palette.code: return {}
+	return {"absent_families":absent, "source":source, "source_sha256":MaterialDomain.SOURCE_SHA256,
+		"variant_sha256":selected.sha256}
 
 
 static func uses_bounded_crossfade(driver_name: String = "") -> bool:
@@ -80,6 +131,7 @@ static func source_shader(palette: Shader) -> Shader:
 
 static func provenance(palette: Shader) -> Dictionary:
 	var source: Shader = source_shader(palette)
+	var domain: Dictionary = material_domain_identity(palette)
 	var bounded: bool = palette.code.begins_with(BOUNDED_CROSSFADE_DEFINE)
 	var transport: bool = palette.code.begins_with(BOUNDED_CROSSFADE_DEFINE + FULL_HISTORY_TRANSPORT_DEFINE)
 	var expected: String = code_for_driver(source, ANGLE_DRIVER_NAME, transport) if bounded else source.code
@@ -90,7 +142,8 @@ static func provenance(palette: Shader) -> Dictionary:
 		"source_file_sha256":file_hash,
 		"source_file_bound":not file_hash.is_empty() and file_hash == source.code.sha256_text(),
 		"variant_sha256":palette.code.sha256_text(),
-		"variant":"angle_full_history_transport" if transport else ("angle_bounded_crossfade" if bounded else "full_crossfade"),
+		"variant":"angle_material_domain" if not domain.is_empty() else ("angle_full_history_transport" if transport else ("angle_bounded_crossfade" if bounded else "full_crossfade")),
+		"absent_material_families":domain.get("absent_families", 0),
 		"full_history_transport":transport and palette.code == expected,
-		"source_bound":palette.code == expected,
+		"source_bound":palette.code == expected or not domain.is_empty(),
 	}

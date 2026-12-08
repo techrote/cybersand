@@ -38,6 +38,7 @@ EXTERNAL_INPUTS = (
     "godot/tests/pubpres_source_transition_oracle.gd", "godot/tests/pubpres_transition.gd",
     "godot/tests/palette_qualification_context.gd", "godot/tests/support/ci_execution_policy.gd",
     "godot/tests/support/ci_execution_policy.json", "godot/scripts/palette_shader_selector.gd",
+    "godot/scripts/palette_material_domain_variant.gd",
 )
 
 

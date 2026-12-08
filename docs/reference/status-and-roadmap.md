@@ -32,6 +32,16 @@ authority for those separate candidates.
 
 ## Admission 003 rendering contracts — Draft/HOLD
 
+The [8 December material-domain experiment](../systems/material-appearance-and-rendering.md#exact-material-domain-construction-experiment)
+adds an exact complete-plane dependency proof and default-off ANGLE program
+construction candidate. It preserves the original numerical and application
+gates. The [completion tools](../../tools/admission_003/completion_002/qualification/README.md)
+derive current coverage from registrations, preserve historical failures and
+contradictory CI statuses, and prepare source-guarded relay/physical batches.
+Neither these tools nor local component results qualify PR #966. Original
+Mature1200, installed-world60/portable90, fresh runtime/evaluator custody,
+complete Linux/Windows gates and physical-owner acceptance remain required.
+
 The [appearance contract](../systems/material-appearance-and-rendering.md#definitive-admission-003-full-history-candidate)
 preserves the selected shader for ordinary direct/cache rendering: P5's bounded
 previous colour on ANGLE and existing full previous finish on native OpenGL.
