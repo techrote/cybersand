@@ -29,6 +29,17 @@ adds independent natural-completion checks; it cannot infer physical adapter
 acceptance or global driver-cache coldness. No operation in that packet makes
 the PR Ready or merges it.
 
+The complete-shader fallback has its own actual Main route in the owner batch:
+the unchanged graphical Workbench fixture with material-domain OFF and regional
+cache OFF. Its original 125-check successful population retains the fixture's
+60-second readiness predicate and the separate original 600-second process
+watchdog. The scoped receipt keeps process duration; the raw progress log keeps
+the requested-world submission and return on the engine clock. Engine elapsed
+time is not reinterpreted as the fixture-local readiness duration. Seven fresh
+profile roots, original failures and generated functional captures are retained.
+This added route does not requalify older prepared packets or infer a cold GPU
+cache from a fresh profile.
+
 Recoverable mission bundles carry an explicit prerequisite commit, binary-capable
 format patches, complete changed source and SHA256 membership records. Apply
 them in an isolated checkout, verify the reconstructed tree, then use the

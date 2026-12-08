@@ -38,6 +38,7 @@ PNG_EVIDENCE_DIRECTORIES = frozenset({
     "water-mature-original/test_workbench_water_composition_native-artifacts",
     "water-mature-original/test_megaflora_performance_app-artifacts",
     "mature-repeat/test_megaflora_performance_app-artifacts",
+    "main-complete-shader-off/01-test_cumulative_mechanical_workbench/captures",
 })
 PNG_EVIDENCE_FILES = frozenset({
     "owner-main1080/main1080/owner-main1080-after-timing.png",
@@ -99,6 +100,16 @@ def commands(source, inputs, output, extraction, evaluator_name):
     rows.append({"label": "independent-evaluator", "script": "tools/rapier_production/review_evaluator.py",
         "arguments": [*archive, *common, "--output", str(output / "independent-evaluator")],
         "gate": "Original complete extracted evaluator reviewer, including functional installed-world Main60"})
+    rows.append({"label": "main-complete-shader-off",
+        "script": "tools/admission_003/completion_002/qualification/run_candidate_controls.py",
+        "arguments": ["--platform", "windows", "--group", "main", "--material-domain", "off",
+                      "--static-region-cache", "off", *common, *engine, *native,
+                      "--output", str(output / "main-complete-shader-off")],
+        "gate": "Original actual Main complete-shader functional population; fixture-local Main60 readiness and separate original600 process watchdog; seven fresh profile roots, regional OFF",
+        "clock_receipts": {
+            "process": "scoped-candidate.json cases[].process.seconds and timeout_seconds",
+            "requested_world": "Original raw WORKBENCH_LAUNCH_PROGRESS elapsed_msec for requested-world submission/return; engine clock, not fixture-local elapsed time",
+            "readiness_predicate": "Unchanged original fixture until() 60000ms; original terminal checks/failures remain authoritative"}})
     for label, selection in (("water-mature-original", "both"), ("mature-repeat", "megaflora")):
         rows.append({"label": label, "script": "tools/ci/run_foundation_regressions.py",
             "arguments": ["--platform", "windows", "--case", selection, *common, *engine, *native,

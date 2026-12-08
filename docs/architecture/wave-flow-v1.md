@@ -4,7 +4,7 @@ status: Current
 document-kind: reference
 scope: Current Wave Flow law, player defaults, bulk strip-parallel execution, admission, state and memory
 canonical-for: [wave-flow-v1]
-last-reviewed: 2026-11-30
+last-reviewed: 2026-12-08
 related-documents: [liquid-solver-family-policy.md, pressure-flow-v1.md, inertial-cellular-v1.md, simulation-tick-and-threading.md, rigid-body-and-cellular-coupling.md, ../audits/2026-11-15-wave-mt-001-wave-flow.md, ../audits/2026-11-15-wave-mt-001-completion.md]
 ---
 
@@ -250,6 +250,36 @@ those records is not a differential pass. The focused `simulation-optimizations-
 Makefile targets also exercise the 8-bit epoch clear with dense and sparse
 directories, small-directory and no-directory fallbacks, and three wraps.
 Production candidate qualification and owner acceptance remain separate gates.
+
+### Fresh column gather without Water or Oil
+
+The ADMISSION-003 completion candidate also checks a fact while loading the
+existing column scratch: whether any included source cell is Water or Oil.
+This boolean is local to one column invocation and creates no retained state.
+Existing proven Empty spans remain zero-filled, excluded rows remain Solid,
+and the original body-mask contact pass still runs before the decision. A
+stored Water cell under a body conservatively selects the complete column law.
+
+When no gathered cell is Water or Oil, every loaded mass is zero or Solid.
+Settling cannot move or create mass, spill cannot find falling Water, heads
+must be zero with Solid/zero metadata, and depth classification has no Wet
+flags. The candidate writes those exact derived values, including the retained
+prefix boundary, then executes the original scatter unchanged. Dry/clean
+decisions, paused exclusions, retained-flux retirement, contacts, counters and
+publication keep their existing authority and order. A column containing Water
+or Oil runs the complete original arithmetic. No solved chunk, column, round,
+sample population, wake or watchdog is removed.
+
+`CYBERSAND_WAVE_VERIFY_NOWET` continues to execute the complete original
+column law independently. `CYBERSAND_WAVE_VERIFY_EMPTY_DERIVED` still checks
+actual stored cells, head and metadata before reuse and after certification.
+Accepted-baseline differential qualification must compare complete physical
+and state hashes, including original cache marks and flux; matching material
+images alone is insufficient. The [candidate proof and execution
+record](../../tools/admission_003/completion_003/native/WAVE-DRY-GATHER.md)
+separates source review, local controls, hosted application qualification and
+physical owner acceptance. The cumulative foundation remains Experimental /
+Draft / HOLD until its independent admission obligations qualify.
 
 ### Selected region, edits and masks
 

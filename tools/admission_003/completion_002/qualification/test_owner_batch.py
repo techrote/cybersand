@@ -25,8 +25,8 @@ class OwnerBatchControls(unittest.TestCase):
     def test_original_population_is_complete_and_timeouts_are_not_overridden(self):
         rows = owner_batch.commands("a" * 40, self.root / "inputs", self.root / "output",
                                     self.root / "extract", "Original-CyberSand.zip")
-        self.assertEqual(len(rows), 20)
-        self.assertEqual(len({row["label"] for row in rows}), 20)
+        self.assertEqual(len(rows), 21)
+        self.assertEqual(len({row["label"] for row in rows}), 21)
         self.assertTrue(all(row["script"] in isolated_cli.ALLOWLIST for row in rows))
         for row in rows:
             self.assertNotIn("--smoke-only", row["arguments"])
@@ -50,6 +50,16 @@ class OwnerBatchControls(unittest.TestCase):
         region_abba = next(row for row in rows if row["label"] == "static-region-abba")
         self.assertEqual(region_abba["script"], "tools/admission_003/completion_002/presentation/run_domain_abba.py")
         self.assertEqual(region_abba["arguments"][:2], ["--mode", "region"])
+        complete_main = next(row for row in rows if row["label"] == "main-complete-shader-off")
+        self.assertEqual(complete_main["script"], "tools/admission_003/completion_002/qualification/run_candidate_controls.py")
+        self.assertEqual(complete_main["arguments"][:8], ["--platform", "windows", "--group", "main",
+            "--material-domain", "off", "--static-region-cache", "off"])
+        import run_candidate_controls as controls
+        cases = controls.select_cases("main", "windows", controls.runner.discover_cases())
+        self.assertEqual(len(cases), 1)
+        self.assertEqual(cases[0].name, "test_cumulative_mechanical_workbench")
+        self.assertEqual(cases[0].timeout, 600)
+        self.assertTrue(cases[0].requires_display)
 
     def test_evaluator_name_cannot_escape(self):
         for name in ("../archive.zip", "x/archive.zip", "x\\archive.zip"):
