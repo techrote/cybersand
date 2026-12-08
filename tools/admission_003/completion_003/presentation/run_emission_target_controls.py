@@ -1,0 +1,361 @@
+#!/usr/bin/env python3
+"""Correctness only for explicit emission-target reuse; no performance admission."""
+from __future__ import annotations
+import argparse
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+import re
+import struct
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parents[4]
+HERE = Path(__file__).resolve().parent
+SHARED = HERE.parents[1] / "completion_002/qualification"
+sys.path[:0] = [str(SHARED), str(ROOT / "tools/ci")]
+import run_candidate_controls as candidate
+from isolated_cli import fresh_environment, PROFILE_KEYS
+
+runner, windows = candidate.runner, candidate.windows
+EMISSION = "35935a4e0d3793abc5e04bfa9b93eafb8f1e33a6ed55d178ee502ebf770fd62d"
+COMPOSITE = "3bf74ea8efbfa90469da2885f8953f3c33d4293e33ad1b8a1ac41b844821a208"
+ENGINE = "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88"
+ROWS = ["static_nonzero","second_texture_consumer","consumer_detached","wrapped_texture_callback","wrapped_callback_detached","time_only","owned_current_publication","previous_only_127","previous_restored","live_hdr_owned_program","projection_zero","projection_one","camera_and_radius","program_in_place","wrong_size_program","program_recreated","animated_flair","animated_zero_colour","animated_127","static_restored","foreign_texture_callback","callback_disconnected","foreign_frame_callback","frame_callback_disconnected","resized","resize_restored","cull_hidden","cull_restored","source_layer_hidden","source_layer_restored","geometry_changed","geometry_restored","foreign_shader","shader_restored","inactive_nonfinite_program","invalid_curve_program","program_restored","disabled","disabled_publication","reenabled","certificate_retired","target_recreated"]
+REFUSED = frozenset(["second_texture_consumer","wrapped_texture_callback","previous_only_127","program_in_place","wrong_size_program","animated_flair","animated_zero_colour","animated_127","foreign_texture_callback","foreign_frame_callback","geometry_changed","foreign_shader","inactive_nonfinite_program","invalid_curve_program","disabled","disabled_publication","certificate_retired"])
+DISABLED = frozenset(("disabled", "disabled_publication"))
+VISIBLE = frozenset(("owned_current_publication", "live_hdr_owned_program", "camera_and_radius", "program_in_place"))
+INPUTS = (
+    "godot/scripts/emission_presentation_reuse.gd", "godot/scripts/main.gd",
+    "godot/shaders/material_emission.gdshader", "godot/shaders/glow_composite.gdshader",
+    "godot/scripts/palette_material_domain_certificate.gd", "godot/scripts/vapour_source_certificate.gd",
+    "godot/tests/probe_emission_target_reuse.gd", "godot/tests/probe_emission_target_main.gd",
+    "godot/tests/hdr_framebuffer_readback.gd", "godot/tests/test_cumulative_mechanical_workbench.gd",
+    "godot/tests/test_megaflora_performance_app.gd",
+    "godot/tests/fixtures/megaflora_performance_rest_cut.json",
+    "tools/admission_003/completion_003/presentation/run_emission_target_controls.py",
+    "tools/admission_003/completion_003/presentation/test_emission_target_controls.py",
+    ".github/workflows/admission-003-emission-target-controls.yml",
+)
+HEX = re.compile(r"[0-9a-f]{64}\Z")
+
+
+def require(value, message):
+    if not value:
+        raise ValueError(message)
+
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def strict_json(raw):
+    def pairs(values):
+        result = {}
+        for key, value in values:
+            require(key not in result, "Duplicate JSON key")
+            result[key] = value
+        return result
+    return json.loads(raw, object_pairs_hook=pairs,
+        parse_constant=lambda _: (_ for _ in ()).throw(ValueError("Nonfinite JSON")))
+
+
+def log_records(path, prefix):
+    raw = Path(path).read_bytes()
+    require(len(raw) <= 32 * 1024 * 1024, "Correctness log exceeds bounded capacity")
+    text = raw.decode("utf-8-sig", errors="strict")
+    return [strict_json(line[len(prefix):]) for line in text.splitlines() if line.startswith(prefix)]
+
+
+def single(path, prefix):
+    rows = log_records(path, prefix)
+    require(len(rows) == 1 and isinstance(rows[0], dict), "Unique original observation missing: " + prefix)
+    return rows[0]
+
+
+def transport(path, prefix):
+    value = single(path, prefix)
+    require(candidate.presentation.hdr_readback_control_complete(
+        "FOUNDATION_HDR_READBACK_CONTROL " + json.dumps(value, allow_nan=False)),
+        "Original exact HDR transport control failed")
+    return value
+
+
+def source_identity(expected):
+    observed = candidate.source_identity(expected)
+    require(not windows.git(ROOT, "diff", "HEAD", "--", *INPUTS).strip(), "Correctness support is dirty")
+    require(all(windows.git(ROOT, "ls-files", "--", path).decode().strip() == path for path in INPUTS),
+            "Correctness inputs must be committed")
+    observed["observer_inputs"] = {path: runner.sha256(ROOT / path) for path in INPUTS}
+    require(observed["observer_inputs"]["godot/shaders/material_emission.gdshader"] == EMISSION
+            and observed["observer_inputs"]["godot/shaders/glow_composite.gdshader"] == COMPOSITE,
+            "Literal original emission/composite changed")
+    return observed
+
+
+def frame(root, row, expected_name, expected_size=None):
+    require(isinstance(row, dict) and row.get("file") == expected_name
+            and Path(expected_name).name == expected_name and ":" not in expected_name,
+            "Raw frame identity/path differs")
+    size = row.get("size")
+    require(isinstance(size, list) and len(size) == 2 and
+            all(type(v) is int and 0 < v <= 4096 for v in size), "Raw frame dimensions differ")
+    require(expected_size is None or size == expected_size, "Original fixture frame geometry differs")
+    expected_bytes = size[0] * size[1] * 16
+    require(expected_bytes <= 16 * 1024 * 1024 and row.get("format") == 11
+            and type(row.get("bytes")) is int and row["bytes"] == expected_bytes,
+            "Raw HDR format/size differs")
+    path = Path(root) / expected_name
+    require(path.is_file() and not path.is_symlink() and path.stat().st_size == expected_bytes,
+            "Raw HDR file is absent or has wrong byte size")
+    raw = path.read_bytes()
+    digest = sha(raw)
+    require(HEX.fullmatch(row.get("sha256", "")) and digest == row["sha256"], "Raw HDR digest differs")
+    values = [v[0] for v in struct.iter_unpack("<f", raw)]
+    finite = all(math.isfinite(v) for v in values)
+    positive = any(v > 0 for v in values)
+    hdr = any(v > 1 for v in values)
+    require(finite and row.get("finite") is True and row.get("positive") is positive,
+            "Raw HDR finiteness/nonzero claims differ")
+    if "hdr" in row:
+        require(row["hdr"] is hdr, "Raw unclamped-HDR claim differs")
+    return {"sha256": digest, "bytes": len(raw), "finite": finite, "positive": positive, "hdr": hdr}
+
+
+def read_component(log, root, inputs):
+    control = transport(log, "EMISSION_TARGET_REUSE_HDR_CONTROL ")
+    footer = single(log, "EMISSION_TARGET_REUSE ")
+    rows = log_records(log, "EMISSION_TARGET_REUSE_ROW ")
+    require(footer.get("schema") == "cybersand.emission-target-reuse.correctness.v1"
+            and footer.get("failures") == 0 and type(footer.get("checks")) is int and footer["checks"] > 0
+            and footer.get("rows") == len(ROWS) * 2 and footer.get("row_names") == ROWS
+            and footer.get("shader_sha256") == EMISSION and footer.get("engine", {}).get("hash") == ENGINE
+            and footer.get("helper_sha256") == inputs["godot/scripts/emission_presentation_reuse.gd"]
+            and footer.get("fixture_sha256") == inputs["godot/tests/probe_emission_target_reuse.gd"]
+            and footer.get("readback_helper_sha256") == inputs["godot/tests/hdr_framebuffer_readback.gd"],
+            "Additive source/engine/population differs")
+    require(footer.get("driver") == "opengl3_angle" and isinstance(footer.get("renderer"), str)
+            and bool(footer["renderer"]) and footer.get("synchronous_renderer") is True
+            and footer.get("natural_shutdown") is True and footer.get("original_mature_qualification") is False
+            and footer.get("performance_qualification") is False, "Actual returned-renderer scope differs")
+    require([(r.get("image_format"), r.get("name")) for r in rows] ==
+            [(fmt, name) for fmt in (2, 3) for name in ROWS], "Fixed R8/RG8 row sequence differs")
+    files, observed = set(), {}
+    for row in rows:
+        fmt, name = row["image_format"], row["name"]
+        admitted, enabled = name not in REFUSED, name not in DISABLED
+        require(row.get("expected_reuse") is admitted and row.get("observed_returned_reuse") is admitted
+                and row.get("enabled") is enabled and row.get("shader_sha256") == EMISSION,
+                "Returned reuse/refusal/control differs: " + name)
+        require(type(row.get("publication_count")) is int and row["publication_count"] >= 2
+                and all(type(row.get(k)) is int and row[k] > 0 for k in ("current_rid", "previous_rid", "target_rid"))
+                and row["current_rid"] != row["previous_rid"]
+                and all(HEX.fullmatch(row.get(k, "")) for k in
+                        ("current_plane_sha256", "previous_plane_sha256", "program_plane_sha256")),
+                "Actual immutable source/history/target identity missing")
+        status = row.get("status", {})
+        require(status.get("active") is admitted and status.get("pending_draw") is False
+                and status.get("default_enabled") is False, "Unreturned/default-on target was accepted")
+        geometry = [36, 18] if name == "resized" else [32, 16]
+        row_frames = {}
+        for stage in ("first", "steady"):
+            result = row.get(stage, {})
+            require(result.get("exact") is True and
+                    result.get("candidate_mode") == (0 if admitted or not enabled else 4),
+                    "Actual first/steady scheduling differs")
+            for arm in ("literal", "reuse"):
+                filename = f"{fmt}-{name}-{arm}-{stage}.rgbaf"
+                value = frame(root, result.get(arm, {}), filename, geometry)
+                files.add(filename)
+                row_frames[(stage, arm)] = value
+        require(len({r["sha256"] for r in row_frames.values()}) == 1,
+                "Exact first/steady original/candidate HDR pixels differ")
+        first_count = row["first"].get("candidate_status", {}).get("guarded_reuses")
+        steady_count = row["steady"].get("candidate_status", {}).get("guarded_reuses")
+        require(type(first_count) is int and type(steady_count) is int and
+                (steady_count > first_count if admitted else steady_count == first_count),
+                "Reuse is not backed by actual returned observations")
+        if name == "foreign_texture_callback":
+            require(row.get("foreign_texture_callback_seen") is True
+                    and row.get("foreign_texture_callback_refused") is True,
+                    "Nested foreign texture draw did not observe refusal")
+        if name == "foreign_frame_callback":
+            require(row.get("foreign_frame_callback_seen") is True, "Unknown pre-draw observer did not run")
+        observed[(fmt, name)] = row_frames[("first", "literal")]
+    require({p.name for p in Path(root).glob("*.rgbaf")} == files, "Raw HDR frame population differs")
+    for fmt in (2, 3):
+        baseline = observed[(fmt, "static_nonzero")]
+        require(baseline["positive"], "Original luminous172 control is all zero")
+        require(observed[(fmt, "time_only")]["sha256"] == baseline["sha256"],
+                "Static-domain time-only control changed")
+        for name in VISIBLE:
+            require(observed[(fmt, name)]["sha256"] != baseline["sha256"], "Visible adversary was inert: " + name)
+    require(observed[(3, "live_hdr_owned_program")]["hdr"], "Actual HDR>1 live-program control missing")
+    return {"status": "passed", "rows": len(rows), "raw_frames": len(files), "hdr_transport": control,
+            "raw_log_sha256": runner.sha256(Path(log)), "original_mature_qualification": False,
+            "performance_qualification": False, "physical_acceptance": False}
+
+
+def read_main(log, root, inputs, source, native):
+    control = transport(log, "EMISSION_TARGET_MAIN_HDR_CONTROL ")
+    footer = single(log, "EMISSION_TARGET_MAIN_RESULT ")
+    rows = log_records(log, "EMISSION_TARGET_MAIN_ROW ")
+    identity = footer.get("source_identity", {})
+    require(footer.get("schema") == "cybersand.emission-target-main.correctness.v1"
+            and footer.get("ok") is True and footer.get("failures") == []
+            and footer.get("native_backend") is True and footer.get("natural_shutdown") is True
+            and footer.get("original_mature_qualification") is False and footer.get("performance_qualification") is False
+            and footer.get("physical_owner_acceptance") is False
+            and footer.get("driver") == "opengl3_angle" and isinstance(footer.get("renderer"), str)
+            and bool(footer["renderer"]), "Actual Main correctness/scope differs")
+    for key, wanted in {
+        "source_sha": source, "native_sha256": native, "expected_native_sha256": native,
+        "emission_reuse_fixture_sha256": inputs["godot/tests/probe_emission_target_main.gd"],
+        "emission_reuse_helper_sha256": inputs["godot/scripts/emission_presentation_reuse.gd"],
+        "emission_shader_sha256": EMISSION, "emission_main_sha256": inputs["godot/scripts/main.gd"],
+        "performance_app_sha256": inputs["godot/tests/test_megaflora_performance_app.gd"],
+        "performance_fixture_sha256": inputs["godot/tests/fixtures/megaflora_performance_rest_cut.json"],
+    }.items():
+        require(identity.get(key) == wanted, "Actual Main source/native/fixture differs: " + key)
+    require(rows == footer.get("rows") and [r.get("name") for r in rows] ==
+            ["original_seed_installation", "ordinary_world_replacement"], "Actual Main lifetime population differs")
+    files = set()
+    for row in rows:
+        name = row["name"]
+        require(row.get("exact") is True and row.get("glow_enabled") is True
+                and row.get("composite_visible") is True, "Actual glow/composite control changed")
+        for stage in ("before", "after"):
+            status = row.get(stage, {})
+            require(status.get("active") is True and status.get("pending_draw") is False
+                    and status.get("default_enabled") is False and type(status.get("fills")) is int
+                    and status["fills"] > 0 and type(status.get("guarded_reuses")) is int,
+                    "Actual Main target fill/reuse is missing")
+        require(row["after"]["guarded_reuses"] > row["before"]["guarded_reuses"] >= 2,
+                "Actual Main never returned a reused target")
+        require(all(type(row.get(k)) is int and row[k] >= 0 for k in ("generation", "tick", "publication_count"))
+                and all(type(row.get(k)) is int and row[k] > 0 for k in ("current_rid", "previous_rid", "target_rid"))
+                and row["current_rid"] != row["previous_rid"], "Actual source/history/lifetime identity missing")
+        domain = bytes.fromhex(row.get("domain", ""))
+        require(len(domain) == 32 and domain[172 >> 3] & (1 << (172 & 7))
+                and not domain[127 >> 3] & (1 << (127 & 7)), "Actual nonzero static Mature-family domain missing")
+        a = frame(root, row.get("literal", {}), name + "-literal.rgbaf")
+        b = frame(root, row.get("retained", {}), name + "-retained.rgbaf")
+        files.update((name + "-literal.rgbaf", name + "-retained.rgbaf"))
+        require(a["sha256"] == b["sha256"] and a["bytes"] == b["bytes"] and a["positive"],
+                "Actual Main nonzero emission pixels differ from literal output")
+    require(rows[1]["generation"] > rows[0]["generation"]
+            and rows[1]["current_rid"] != rows[0]["current_rid"]
+            and rows[1]["previous_rid"] != rows[0]["previous_rid"]
+            and rows[1]["after"]["fills"] > rows[0]["after"]["fills"],
+            "Actual replacement did not invalidate and refill both-history output")
+    require({p.name for p in Path(root).glob("*.rgbaf")} == files, "Actual Main raw frame population differs")
+    return {"status": "passed", "rows": 2, "raw_frames": 4, "hdr_transport": control,
+            "raw_log_sha256": runner.sha256(Path(log)), "original_mature_qualification": False,
+            "performance_qualification": False, "physical_acceptance": False}
+
+
+def original_main(log, ready, source, native):
+    terminal = single(log, "CUMULATIVE_MECHANICAL_WORKBENCH ")
+    require(terminal.get("ok") is True and terminal.get("failures") == []
+            and terminal.get("checks") == 125 and terminal.get("native_sha256") == native,
+            "Original125-check Main population failed")
+    require(ready.get("source") == source and ready.get("first_requested_world_drawn") is True,
+            "Original actual Main requested-world return is missing")
+    raw = Path(log).read_text(encoding="utf-8", errors="strict")
+    return {"terminal": terminal, "readiness": candidate.validate_readiness_log(raw, ready, "default", "main"),
+            "variant_scope": candidate.validate_installed_world(ready, "default", "main"),
+            "scope": "Unchanged original125-check Main at its original fixture-local60-second readiness requirement"}
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--expected-source", required=True)
+    parser.add_argument("--godot-archive", type=Path, required=True)
+    parser.add_argument("--native-candidate", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args(argv)
+    out = args.output.resolve()
+    out.mkdir(parents=True, exist_ok=False)
+    report = {"schema": "cybersand.emission-target.correctness-supervisor.v1", "status": "running",
+              "cases": [], "errors": [], "original_mature_qualification": False,
+              "performance_qualification": False, "physical_acceptance": False,
+              "opt_in": True, "default_changed": False,
+              "run_id": os.environ.get("GITHUB_RUN_ID"), "attempt": os.environ.get("GITHUB_RUN_ATTEMPT")}
+    began = time.monotonic()
+    runner.write_json(out / "supervisor.json", report)
+    try:
+        require(sys.platform == "win32", "Actual Windows/ANGLE host required")
+        with windows.metadata_budget():
+            report["source"] = source_identity(args.expected_source)
+            report["runtime"] = windows.verify_retained_runtime(ROOT, native_candidate=args.native_candidate.resolve())
+            native = report["runtime"]["cybersand_runtime"]["sha256"]
+            godot, report["engine"] = windows.prepare_godot(args.godot_archive.resolve())
+        main_case = candidate.select_cases("main", "windows", runner.discover_cases())
+        require(len(main_case) == 1, "Unique original Main registration missing")
+        cases = [
+            runner.Case("import", ("--editor", "--quit"), 1200.0, 3.0),
+            runner.Case("parse-emission-target", ("--check-only", "--script", "res://tests/probe_emission_target_reuse.gd"), 300.0, 240.0),
+            runner.Case("parse-emission-main", ("--check-only", "--script", "res://tests/probe_emission_target_main.gd"), 300.0, 240.0),
+            runner.Case("emission-target", ("--rendering-driver", "opengl3_angle", "--script", "res://tests/probe_emission_target_reuse.gd"), 1200.0, 240.0, requires_display=True),
+            runner.Case("emission-main", ("--rendering-driver", "opengl3_angle", "--script", "res://tests/probe_emission_target_main.gd"), 1200.0, 240.0, requires_display=True),
+            main_case[0],
+        ]
+        report["plan"] = [runner.case_dict(case) for case in cases]
+        for index, case in enumerate(cases):
+            directory = out / f"{index:02d}-{case.name}"
+            directory.mkdir()
+            raw = directory / "raw"
+            raw.mkdir()
+            base = {k: v for k, v in os.environ.items() if not k.startswith(("CYBERSAND_", "MEGAFLORA_", "ARCHITECTURE_"))}
+            env = fresh_environment(out / "profiles", str(index), base)
+            env.update(CYBERSAND_SOURCE_REVISION=args.expected_source, CYBERSAND_CI_WATCHDOG_SCALE="1",
+                CYBERSAND_EXPERIMENTAL_EMISSION_REUSE="1", CYBERSAND_PALETTE_STATIC_REGION_CACHE="0",
+                CYBERSAND_PALETTE_STATIC_REGION_TRACE="0", CYBERSAND_EMISSION_REUSE_OUTPUT=str(raw),
+                **runner.native_qualification_environment(native, args.expected_source))
+            env.update(candidate.material_domain_environment("default"))
+            if case.name == "emission-main":
+                env["MEGAFLORA_APP_EVIDENCE_DIR"] = str(raw)
+            if case.name == main_case[0].name:
+                env["CYBERSAND_LAUNCH_READY_RECEIPT"] = str(directory / "installed-world.json")
+                env["CYBERSAND_LAUNCH_QUIT_AFTER_READY"] = "0"
+                env["CYBERSAND_CUMULATIVE_CAPTURE"] = str(directory / "captures")
+            process, failed = runner.run_case(str(godot), case, directory,
+                "preflight" if index == 0 else "case", env=env)
+            log = directory / process["log"]
+            entry = {"case": runner.case_dict(case), "process": process, "failed": failed,
+                     "log_sha256": runner.sha256(log), "profile_roots": {k: env[k] for k in PROFILE_KEYS}}
+            report["cases"].append(entry)
+            runner.write_json(out / "supervisor.json", report)
+            require(not failed and process.get("status") == "passed" and process.get("natural_completion") is True,
+                    "Original process supervisor rejected " + case.name)
+            inputs = report["source"]["observer_inputs"]
+            if case.name == "emission-target":
+                entry["readback"] = read_component(log, raw, inputs)
+            elif case.name == "emission-main":
+                entry["readback"] = read_main(log, raw, inputs, args.expected_source, native)
+            elif case.name == main_case[0].name:
+                entry["readback"] = original_main(log, strict_json((directory / "installed-world.json").read_bytes()),
+                                                  args.expected_source, native)
+            runner.write_json(out / "supervisor.json", report)
+        with windows.metadata_budget():
+            require(source_identity(args.expected_source) == report["source"], "Source changed during correctness controls")
+            require(windows.verify_retained_runtime(ROOT, native_candidate=args.native_candidate.resolve()) == report["runtime"],
+                    "Native/runtime changed during correctness controls")
+        require(len(report["cases"]) == 6, "Incomplete parser/component/Main correctness population")
+        profiles = [str(Path(path)).casefold() for entry in report["cases"] for path in entry["profile_roots"].values()]
+        require(len(profiles) == 42 and len(set(profiles)) == 42, "Seven-variable fresh profiles were reused")
+        report["status"] = "passed"
+    except Exception as error:
+        report["status"] = "failed"
+        report["errors"].append(type(error).__name__ + ": " + str(error))
+    report["seconds"] = time.monotonic() - began
+    runner.write_json(out / "supervisor.json", report)
+    print(json.dumps({"status": report["status"], "errors": report["errors"],
+                      "scope": "Opt-in correctness only; no performance or full Mature admission"}))
+    return int(report["status"] != "passed")
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

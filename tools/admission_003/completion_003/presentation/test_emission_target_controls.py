@@ -1,0 +1,221 @@
+#!/usr/bin/env python3
+"""Synthetic adversaries for the additive reader; no application qualification."""
+import copy
+import json
+import math
+from pathlib import Path
+import struct
+import tempfile
+import unittest
+import run_emission_target_controls as target
+
+
+class Controls(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.temp = tempfile.TemporaryDirectory()
+        cls.root = Path(cls.temp.name)
+        cls.raw = cls.root / "raw"
+        cls.raw.mkdir()
+        cls.log = cls.root / "fixture.log"
+        cls.inputs = {path: str((index % 9) + 1) * 64 for index, path in enumerate(target.INPUTS)}
+        cls.control = {"ok": True, "pixels": 10, "differences": [], "format": 11, "error": ""}
+        cls.footer = {"schema": "cybersand.emission-target-reuse.correctness.v1", "failures": 0, "checks": 1000,
+            "rows": len(target.ROWS) * 2, "row_names": target.ROWS, "shader_sha256": target.EMISSION,
+            "engine": {"hash": target.ENGINE}, "helper_sha256": cls.inputs["godot/scripts/emission_presentation_reuse.gd"],
+            "fixture_sha256": cls.inputs["godot/tests/probe_emission_target_reuse.gd"],
+            "readback_helper_sha256": cls.inputs["godot/tests/hdr_framebuffer_readback.gd"],
+            "driver": "opengl3_angle", "renderer": "synthetic reader-control only", "synchronous_renderer": True,
+            "natural_shutdown": True, "original_mature_qualification": False, "performance_qualification": False}
+        cls.original_rows = []
+        for fmt in (2, 3):
+            for name in target.ROWS:
+                admitted, enabled = name not in target.REFUSED, name not in target.DISABLED
+                size = [36, 18] if name == "resized" else [32, 16]
+                value = 2.0 if name in target.VISIBLE else 0.0 if name in ("cull_hidden", "source_layer_hidden") else 0.5
+                raw = struct.pack("<f", value) * (size[0] * size[1] * 4)
+                status = {"active": admitted, "pending_draw": False, "default_enabled": False,
+                          "guarded_reuses": 2 if admitted else 0, "fills": 1}
+                row = {"name": name, "image_format": fmt, "expected_reuse": admitted, "observed_returned_reuse": admitted,
+                    "enabled": enabled, "shader_sha256": target.EMISSION, "publication_count": 2,
+                    "current_rid": 11, "previous_rid": 12, "target_rid": 13,
+                    "current_plane_sha256": "a" * 64, "previous_plane_sha256": "b" * 64, "program_plane_sha256": "c" * 64,
+                    "status": status, "foreign_texture_callback_seen": True, "foreign_texture_callback_refused": True,
+                    "foreign_frame_callback_seen": True}
+                for stage in ("first", "steady"):
+                    state = dict(status, guarded_reuses=(1 if stage == "first" else 2) if admitted else 0)
+                    result = {"exact": True, "candidate_mode": 0 if admitted or not enabled else 4,
+                              "candidate_status": state}
+                    for arm in ("literal", "reuse"):
+                        filename = f"{fmt}-{name}-{arm}-{stage}.rgbaf"
+                        (cls.raw / filename).write_bytes(raw)
+                        result[arm] = {"file": filename, "sha256": target.sha(raw), "bytes": len(raw),
+                            "size": size, "format": 11, "finite": True, "positive": value > 0, "hdr": value > 1}
+                    row[stage] = result
+                cls.original_rows.append(row)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.temp.cleanup()
+
+    def setUp(self):
+        self.rows = copy.deepcopy(self.original_rows)
+        self.foot = copy.deepcopy(self.footer)
+        self.transport = dict(self.control)
+
+    def write(self):
+        self.log.write_text(
+            "EMISSION_TARGET_REUSE_HDR_CONTROL " + json.dumps(self.transport) + "\n" +
+            "".join("EMISSION_TARGET_REUSE_ROW " + json.dumps(row) + "\n" for row in self.rows) +
+            "EMISSION_TARGET_REUSE " + json.dumps(self.foot) + "\n", encoding="utf-8")
+
+    def validate(self):
+        self.write()
+        return target.read_component(self.log, self.raw, self.inputs)
+
+    def row(self, name, fmt=2):
+        return next(row for row in self.rows if row["name"] == name and row["image_format"] == fmt)
+
+    def test_complete_fixed_raw_population(self):
+        result = self.validate()
+        self.assertEqual(result["rows"], 84)
+        self.assertEqual(result["raw_frames"], 336)
+        self.assertFalse(result["performance_qualification"])
+
+    def test_missing_or_reordered_original_rows(self):
+        self.rows[0], self.rows[1] = self.rows[1], self.rows[0]
+        with self.assertRaisesRegex(ValueError, "sequence"):
+            self.validate()
+
+    def test_source_or_engine_substitution(self):
+        self.foot["engine"]["hash"] = "0" * 40
+        with self.assertRaisesRegex(ValueError, "source/engine"):
+            self.validate()
+
+    def test_original_hdr_control_cannot_be_skipped(self):
+        self.transport["pixels"] = 9
+        with self.assertRaisesRegex(ValueError, "HDR transport"):
+            self.validate()
+
+    def test_threaded_or_unobserved_renderer_refused(self):
+        self.foot["synchronous_renderer"] = False
+        with self.assertRaisesRegex(ValueError, "renderer scope"):
+            self.validate()
+
+    def test_first_frame_mismatch_is_not_hidden_by_steady(self):
+        self.rows[0]["first"]["reuse"]["sha256"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "digest"):
+            self.validate()
+
+    def test_unreturned_fill_cannot_be_reuse(self):
+        self.rows[0]["status"]["pending_draw"] = True
+        with self.assertRaisesRegex(ValueError, "Unreturned"):
+            self.validate()
+
+    def test_default_on_is_not_accepted(self):
+        self.rows[0]["status"]["default_enabled"] = True
+        with self.assertRaisesRegex(ValueError, "default-on"):
+            self.validate()
+
+    def test_foreign_callback_requires_actual_nested_refusal(self):
+        self.row("foreign_texture_callback")["foreign_texture_callback_refused"] = False
+        with self.assertRaisesRegex(ValueError, "Nested foreign"):
+            self.validate()
+
+    def test_native_wrapper_must_stay_refused(self):
+        self.row("wrapped_texture_callback")["observed_returned_reuse"] = True
+        with self.assertRaisesRegex(ValueError, "reuse/refusal"):
+            self.validate()
+
+    def test_disabled_publication_does_not_claim_rendering(self):
+        self.row("disabled_publication")["steady"]["candidate_mode"] = 4
+        with self.assertRaisesRegex(ValueError, "scheduling"):
+            self.validate()
+
+    def test_previous_history_identity_is_required(self):
+        self.rows[0]["previous_rid"] = self.rows[0]["current_rid"]
+        with self.assertRaisesRegex(ValueError, "history/target"):
+            self.validate()
+
+    def test_actual_returned_counter_required(self):
+        self.rows[0]["steady"]["candidate_status"]["guarded_reuses"] = 1
+        with self.assertRaisesRegex(ValueError, "returned observations"):
+            self.validate()
+
+    def test_nonzero_and_hdr_adversaries_cannot_be_zeroed(self):
+        record = self.row("live_hdr_owned_program", 3)["first"]["literal"]
+        record["hdr"] = False
+        with self.assertRaisesRegex(ValueError, "HDR claim"):
+            self.validate()
+
+    def test_raw_path_escape_refused(self):
+        self.rows[0]["first"]["literal"]["file"] = "../foreign.rgbaf"
+        with self.assertRaisesRegex(ValueError, "path"):
+            self.validate()
+
+    def test_frame_format_or_dimensions_refused(self):
+        self.rows[0]["first"]["literal"]["format"] = 5
+        with self.assertRaisesRegex(ValueError, "format"):
+            self.validate()
+
+    def test_duplicate_and_nonfinite_json_refused(self):
+        for value in ('{"a":1,"a":2}', '{"value":NaN}', '{"value":Infinity}'):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                target.strict_json(value)
+
+    def test_nonfinite_actual_hdr_bytes_refused(self):
+        with tempfile.TemporaryDirectory() as directory:
+            raw = struct.pack("<ffff", math.inf, 0, 0, 0)
+            path = Path(directory) / "nonfinite.rgbaf"
+            path.write_bytes(raw)
+            record = {"file": path.name, "size": [1, 1], "bytes": 16, "format": 11,
+                      "sha256": target.sha(raw), "finite": True, "positive": True}
+            with self.assertRaisesRegex(ValueError, "finiteness"):
+                target.frame(Path(directory), record, path.name)
+
+    def test_main_requires_actual_nonzero_hits_and_new_fill(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source, native = "1" * 40, "2" * 64
+            identity = {"source_sha": source, "native_sha256": native, "expected_native_sha256": native,
+                "emission_reuse_fixture_sha256": self.inputs["godot/tests/probe_emission_target_main.gd"],
+                "emission_reuse_helper_sha256": self.inputs["godot/scripts/emission_presentation_reuse.gd"],
+                "emission_shader_sha256": target.EMISSION, "emission_main_sha256": self.inputs["godot/scripts/main.gd"],
+                "performance_app_sha256": self.inputs["godot/tests/test_megaflora_performance_app.gd"],
+                "performance_fixture_sha256": self.inputs["godot/tests/fixtures/megaflora_performance_rest_cut.json"]}
+            raw = struct.pack("<ffff", 1, 0.5, 0.25, 1)
+            domain = bytearray(32)
+            domain[172 >> 3] |= 1 << (172 & 7)
+            rows = []
+            for ordinal, name in enumerate(("original_seed_installation", "ordinary_world_replacement")):
+                state = {"active": True, "pending_draw": False, "default_enabled": False, "fills": ordinal + 1,
+                         "guarded_reuses": 3}
+                row = {"name": name, "exact": True, "glow_enabled": True, "composite_visible": True,
+                    "generation": ordinal + 1, "tick": 0, "publication_count": 2 + ordinal,
+                    "current_rid": 20 + ordinal * 2, "previous_rid": 21 + ordinal * 2, "target_rid": 50,
+                    "domain": bytes(domain).hex(), "before": dict(state, guarded_reuses=2), "after": state}
+                for arm in ("literal", "retained"):
+                    filename = name + "-" + arm + ".rgbaf"
+                    (root / filename).write_bytes(raw)
+                    row[arm] = {"file": filename, "size": [1, 1], "bytes": 16, "format": 11,
+                                "sha256": target.sha(raw), "finite": True, "positive": True}
+                rows.append(row)
+            footer = {"schema": "cybersand.emission-target-main.correctness.v1", "ok": True, "failures": [],
+                "native_backend": True, "natural_shutdown": True, "original_mature_qualification": False,
+                "performance_qualification": False, "physical_owner_acceptance": False,
+                "driver": "opengl3_angle", "renderer": "synthetic reader-control only", "source_identity": identity, "rows": rows}
+            log = root / "main.log"
+            def save():
+                log.write_text("EMISSION_TARGET_MAIN_HDR_CONTROL " + json.dumps(self.control) + "\n" +
+                    "".join("EMISSION_TARGET_MAIN_ROW " + json.dumps(row) + "\n" for row in rows) +
+                    "EMISSION_TARGET_MAIN_RESULT " + json.dumps(footer) + "\n")
+            save()
+            self.assertEqual(target.read_main(log, root, self.inputs, source, native)["rows"], 2)
+            rows[1]["after"]["fills"] = 1
+            save()
+            with self.assertRaisesRegex(ValueError, "replacement"):
+                target.read_main(log, root, self.inputs, source, native)
+
+
+if __name__ == "__main__":
+    unittest.main()
