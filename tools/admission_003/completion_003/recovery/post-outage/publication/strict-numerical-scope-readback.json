@@ -1,0 +1,429 @@
+{
+  "schema": "cybersand.admission003.strict-numerical-scope-readback.v1",
+  "records": [
+    {
+      "label": "G",
+      "source": "42a4b55a0b338343828af2b3d6aa4424dd03cacb",
+      "run_id": 48122832543,
+      "job_id": 147677790644,
+      "attempt": 1,
+      "workflow": ".github/workflows/admission-003-completion-002.yml",
+      "job": "windows-strict (visual)",
+      "tool": "tools/ci/probe_foundation_full_history_visual.py",
+      "fixture": "godot/tests/probe_foundation_palette_full_history.gd",
+      "log": {
+        "bytes": 400867,
+        "sha256": "43d765f3b1fb3b594f1fbcbe1d1df8cb189c3f1a0445506603a95f58a5d30508"
+      },
+      "scope": "Strict numerical comparison of explicitly selected experimental full-history transport; not ordinary Main/default shader or application qualification.",
+      "rows": 106,
+      "first_and_steady_comparisons": 212,
+      "adverse_rows": 106,
+      "raw_predicate_reduction": true,
+      "original_python_reader_rerun_after_outage": false,
+      "program_kind": "angle_full_history_transport",
+      "program_sha256": "2e433cf2c00fca95878a404ea7e1f032ca93e72bbe03b1e6b14bbca2d2f829a2",
+      "source_shader_sha256": "8f8c6021b259f9e5eddf2ddbd463796951cf8d13f5295e5b2d8da7b934a67349",
+      "oracle_sha256": "d1e8e7d7a4a28ed600d89d10b4e8350d93d6710fa8c1ba8234e4c8856d2d6a2b",
+      "summaries": [
+        {
+          "adverse_rows": 4,
+          "candidate_source_sha256": "8f8c6021b259f9e5eddf2ddbd463796951cf8d13f5295e5b2d8da7b934a67349",
+          "candidate_variant_kind": "angle_full_history_transport",
+          "candidate_variant_sha256": "2e433cf2c00fca95878a404ea7e1f032ca93e72bbe03b1e6b14bbca2d2f829a2",
+          "driver": "opengl3_angle",
+          "failures": 0,
+          "forced_angle_path": true,
+          "full_history_transport": true,
+          "helper_sha256": "7968539edd3febdf1ce078b75070e8332e17ba5429d957b477d4e8faf28e94fa",
+          "output_size": [
+            960,
+            540
+          ],
+          "pixel_bounds": {
+            "alpha": 0.0009765625,
+            "relative_rgb": 0.001953125,
+            "rgba8_codes": 1
+          },
+          "readback": "lossless_rgba16f_via_packed_rgba8",
+          "reference_side_transport": "float32_bits_in_byte_channels_of_RGBA16F",
+          "reference_source_sha256": "d1e8e7d7a4a28ed600d89d10b4e8350d93d6710fa8c1ba8234e4c8856d2d6a2b",
+          "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+          "resolve_shader_sha256": "73d8ba0be9999d30c818de0cb505bdbde12a0e3ff377000d0f0d7ca31d61a813",
+          "rows": 4,
+          "selector_sha256": "2bf569bbc1755e352129bfb0a56fa4bee57045a3bcd4c2406ab167d0dc878ddb",
+          "side_shader_sha256": "63edd31aa74c4a8c71a7fa0a80cbccbf99673838cd17ef1805116bc726927aeb",
+          "side_transport": "production_RGBA16F_raw_RGB_alpha_pairs",
+          "smoke_only": true,
+          "transparent_background": false,
+          "wide_row_wrap_supplement": false
+        },
+        {
+          "adverse_rows": 4,
+          "candidate_source_sha256": "8f8c6021b259f9e5eddf2ddbd463796951cf8d13f5295e5b2d8da7b934a67349",
+          "candidate_variant_kind": "angle_full_history_transport",
+          "candidate_variant_sha256": "2e433cf2c00fca95878a404ea7e1f032ca93e72bbe03b1e6b14bbca2d2f829a2",
+          "driver": "opengl3_angle",
+          "failures": 0,
+          "forced_angle_path": true,
+          "full_history_transport": true,
+          "helper_sha256": "7968539edd3febdf1ce078b75070e8332e17ba5429d957b477d4e8faf28e94fa",
+          "output_size": [
+            960,
+            540
+          ],
+          "pixel_bounds": {
+            "alpha": 0.0009765625,
+            "relative_rgb": 0.001953125,
+            "rgba8_codes": 1
+          },
+          "readback": "lossless_rgba16f_via_packed_rgba8",
+          "reference_side_transport": "float32_bits_in_byte_channels_of_RGBA16F",
+          "reference_source_sha256": "d1e8e7d7a4a28ed600d89d10b4e8350d93d6710fa8c1ba8234e4c8856d2d6a2b",
+          "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+          "resolve_shader_sha256": "73d8ba0be9999d30c818de0cb505bdbde12a0e3ff377000d0f0d7ca31d61a813",
+          "rows": 4,
+          "selector_sha256": "2bf569bbc1755e352129bfb0a56fa4bee57045a3bcd4c2406ab167d0dc878ddb",
+          "side_shader_sha256": "63edd31aa74c4a8c71a7fa0a80cbccbf99673838cd17ef1805116bc726927aeb",
+          "side_transport": "production_RGBA16F_raw_RGB_alpha_pairs",
+          "smoke_only": true,
+          "transparent_background": true,
+          "wide_row_wrap_supplement": false
+        },
+        {
+          "adverse_rows": 48,
+          "candidate_source_sha256": "8f8c6021b259f9e5eddf2ddbd463796951cf8d13f5295e5b2d8da7b934a67349",
+          "candidate_variant_kind": "angle_full_history_transport",
+          "candidate_variant_sha256": "2e433cf2c00fca95878a404ea7e1f032ca93e72bbe03b1e6b14bbca2d2f829a2",
+          "driver": "opengl3_angle",
+          "failures": 0,
+          "forced_angle_path": true,
+          "full_history_transport": true,
+          "helper_sha256": "7968539edd3febdf1ce078b75070e8332e17ba5429d957b477d4e8faf28e94fa",
+          "output_size": [
+            960,
+            540
+          ],
+          "pixel_bounds": {
+            "alpha": 0.0009765625,
+            "relative_rgb": 0.001953125,
+            "rgba8_codes": 1
+          },
+          "readback": "lossless_rgba16f_via_packed_rgba8",
+          "reference_side_transport": "float32_bits_in_byte_channels_of_RGBA16F",
+          "reference_source_sha256": "d1e8e7d7a4a28ed600d89d10b4e8350d93d6710fa8c1ba8234e4c8856d2d6a2b",
+          "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+          "resolve_shader_sha256": "73d8ba0be9999d30c818de0cb505bdbde12a0e3ff377000d0f0d7ca31d61a813",
+          "rows": 48,
+          "selector_sha256": "2bf569bbc1755e352129bfb0a56fa4bee57045a3bcd4c2406ab167d0dc878ddb",
+          "side_shader_sha256": "63edd31aa74c4a8c71a7fa0a80cbccbf99673838cd17ef1805116bc726927aeb",
+          "side_transport": "production_RGBA16F_raw_RGB_alpha_pairs",
+          "smoke_only": false,
+          "transparent_background": false,
+          "wide_row_wrap_supplement": false
+        },
+        {
+          "adverse_rows": 48,
+          "candidate_source_sha256": "8f8c6021b259f9e5eddf2ddbd463796951cf8d13f5295e5b2d8da7b934a67349",
+          "candidate_variant_kind": "angle_full_history_transport",
+          "candidate_variant_sha256": "2e433cf2c00fca95878a404ea7e1f032ca93e72bbe03b1e6b14bbca2d2f829a2",
+          "driver": "opengl3_angle",
+          "failures": 0,
+          "forced_angle_path": true,
+          "full_history_transport": true,
+          "helper_sha256": "7968539edd3febdf1ce078b75070e8332e17ba5429d957b477d4e8faf28e94fa",
+          "output_size": [
+            960,
+            540
+          ],
+          "pixel_bounds": {
+            "alpha": 0.0009765625,
+            "relative_rgb": 0.001953125,
+            "rgba8_codes": 1
+          },
+          "readback": "lossless_rgba16f_via_packed_rgba8",
+          "reference_side_transport": "float32_bits_in_byte_channels_of_RGBA16F",
+          "reference_source_sha256": "d1e8e7d7a4a28ed600d89d10b4e8350d93d6710fa8c1ba8234e4c8856d2d6a2b",
+          "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+          "resolve_shader_sha256": "73d8ba0be9999d30c818de0cb505bdbde12a0e3ff377000d0f0d7ca31d61a813",
+          "rows": 48,
+          "selector_sha256": "2bf569bbc1755e352129bfb0a56fa4bee57045a3bcd4c2406ab167d0dc878ddb",
+          "side_shader_sha256": "63edd31aa74c4a8c71a7fa0a80cbccbf99673838cd17ef1805116bc726927aeb",
+          "side_transport": "production_RGBA16F_raw_RGB_alpha_pairs",
+          "smoke_only": false,
+          "transparent_background": true,
+          "wide_row_wrap_supplement": false
+        },
+        {
+          "adverse_rows": 2,
+          "candidate_source_sha256": "8f8c6021b259f9e5eddf2ddbd463796951cf8d13f5295e5b2d8da7b934a67349",
+          "candidate_variant_kind": "angle_full_history_transport",
+          "candidate_variant_sha256": "2e433cf2c00fca95878a404ea7e1f032ca93e72bbe03b1e6b14bbca2d2f829a2",
+          "driver": "opengl3_angle",
+          "failures": 0,
+          "forced_angle_path": true,
+          "full_history_transport": true,
+          "helper_sha256": "7968539edd3febdf1ce078b75070e8332e17ba5429d957b477d4e8faf28e94fa",
+          "output_size": [
+            1920,
+            1080
+          ],
+          "pixel_bounds": {
+            "alpha": 0.0009765625,
+            "relative_rgb": 0.001953125,
+            "rgba8_codes": 1
+          },
+          "readback": "lossless_rgba16f_via_packed_rgba8",
+          "reference_side_transport": "float32_bits_in_byte_channels_of_RGBA16F",
+          "reference_source_sha256": "d1e8e7d7a4a28ed600d89d10b4e8350d93d6710fa8c1ba8234e4c8856d2d6a2b",
+          "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+          "resolve_shader_sha256": "73d8ba0be9999d30c818de0cb505bdbde12a0e3ff377000d0f0d7ca31d61a813",
+          "rows": 2,
+          "selector_sha256": "2bf569bbc1755e352129bfb0a56fa4bee57045a3bcd4c2406ab167d0dc878ddb",
+          "side_shader_sha256": "63edd31aa74c4a8c71a7fa0a80cbccbf99673838cd17ef1805116bc726927aeb",
+          "side_transport": "production_RGBA16F_raw_RGB_alpha_pairs",
+          "smoke_only": false,
+          "transparent_background": false,
+          "wide_row_wrap_supplement": true
+        }
+      ],
+      "artifact_upload": [
+        "2026-12-08T18:03:42.9764202Z SHA256 digest of uploaded artifact zip is 3e24b78a743eb878612a998395e2950c929e72a979632e52acd79ee94afd9e2f\r",
+        "2026-12-08T18:03:43.3338790Z Artifact completion-002-strict-visual-42a4b55a0b338343828af2b3d6aa4424dd03cacb-48122832543-1 has been successfully uploaded! Final size is 1138268 bytes. Artifact ID is 16195114937\r"
+      ]
+    },
+    {
+      "label": "N",
+      "source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "run_id": 48144757434,
+      "job_id": 147755640225,
+      "attempt": 1,
+      "workflow": ".github/workflows/admission-003-completion-002.yml",
+      "job": "windows-strict (visual)",
+      "tool": "tools/ci/probe_foundation_full_history_visual.py",
+      "fixture": "godot/tests/probe_foundation_palette_full_history.gd",
+      "log": {
+        "bytes": 401672,
+        "sha256": "ad655e2d73c695c2b7c855aaa5d282cf2f7751aac489bfa55dcd27d1618c1535"
+      },
+      "scope": "Strict numerical comparison of explicitly selected experimental full-history transport; not ordinary Main/default shader or application qualification.",
+      "rows": 106,
+      "first_and_steady_comparisons": 212,
+      "adverse_rows": 106,
+      "raw_predicate_reduction": true,
+      "original_python_reader_rerun_after_outage": false,
+      "program_kind": "angle_full_history_transport",
+      "program_sha256": "2e433cf2c00fca95878a404ea7e1f032ca93e72bbe03b1e6b14bbca2d2f829a2",
+      "source_shader_sha256": "8f8c6021b259f9e5eddf2ddbd463796951cf8d13f5295e5b2d8da7b934a67349",
+      "oracle_sha256": "d1e8e7d7a4a28ed600d89d10b4e8350d93d6710fa8c1ba8234e4c8856d2d6a2b",
+      "summaries": [
+        {
+          "adverse_rows": 4,
+          "candidate_source_sha256": "8f8c6021b259f9e5eddf2ddbd463796951cf8d13f5295e5b2d8da7b934a67349",
+          "candidate_variant_kind": "angle_full_history_transport",
+          "candidate_variant_sha256": "2e433cf2c00fca95878a404ea7e1f032ca93e72bbe03b1e6b14bbca2d2f829a2",
+          "driver": "opengl3_angle",
+          "failures": 0,
+          "forced_angle_path": true,
+          "full_history_transport": true,
+          "helper_sha256": "7968539edd3febdf1ce078b75070e8332e17ba5429d957b477d4e8faf28e94fa",
+          "output_size": [
+            960,
+            540
+          ],
+          "pixel_bounds": {
+            "alpha": 0.0009765625,
+            "relative_rgb": 0.001953125,
+            "rgba8_codes": 1
+          },
+          "readback": "lossless_rgba16f_via_packed_rgba8",
+          "reference_side_transport": "float32_bits_in_byte_channels_of_RGBA16F",
+          "reference_source_sha256": "d1e8e7d7a4a28ed600d89d10b4e8350d93d6710fa8c1ba8234e4c8856d2d6a2b",
+          "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+          "resolve_shader_sha256": "73d8ba0be9999d30c818de0cb505bdbde12a0e3ff377000d0f0d7ca31d61a813",
+          "rows": 4,
+          "selector_sha256": "2bf569bbc1755e352129bfb0a56fa4bee57045a3bcd4c2406ab167d0dc878ddb",
+          "side_shader_sha256": "63edd31aa74c4a8c71a7fa0a80cbccbf99673838cd17ef1805116bc726927aeb",
+          "side_transport": "production_RGBA16F_raw_RGB_alpha_pairs",
+          "smoke_only": true,
+          "transparent_background": false,
+          "wide_row_wrap_supplement": false
+        },
+        {
+          "adverse_rows": 4,
+          "candidate_source_sha256": "8f8c6021b259f9e5eddf2ddbd463796951cf8d13f5295e5b2d8da7b934a67349",
+          "candidate_variant_kind": "angle_full_history_transport",
+          "candidate_variant_sha256": "2e433cf2c00fca95878a404ea7e1f032ca93e72bbe03b1e6b14bbca2d2f829a2",
+          "driver": "opengl3_angle",
+          "failures": 0,
+          "forced_angle_path": true,
+          "full_history_transport": true,
+          "helper_sha256": "7968539edd3febdf1ce078b75070e8332e17ba5429d957b477d4e8faf28e94fa",
+          "output_size": [
+            960,
+            540
+          ],
+          "pixel_bounds": {
+            "alpha": 0.0009765625,
+            "relative_rgb": 0.001953125,
+            "rgba8_codes": 1
+          },
+          "readback": "lossless_rgba16f_via_packed_rgba8",
+          "reference_side_transport": "float32_bits_in_byte_channels_of_RGBA16F",
+          "reference_source_sha256": "d1e8e7d7a4a28ed600d89d10b4e8350d93d6710fa8c1ba8234e4c8856d2d6a2b",
+          "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+          "resolve_shader_sha256": "73d8ba0be9999d30c818de0cb505bdbde12a0e3ff377000d0f0d7ca31d61a813",
+          "rows": 4,
+          "selector_sha256": "2bf569bbc1755e352129bfb0a56fa4bee57045a3bcd4c2406ab167d0dc878ddb",
+          "side_shader_sha256": "63edd31aa74c4a8c71a7fa0a80cbccbf99673838cd17ef1805116bc726927aeb",
+          "side_transport": "production_RGBA16F_raw_RGB_alpha_pairs",
+          "smoke_only": true,
+          "transparent_background": true,
+          "wide_row_wrap_supplement": false
+        },
+        {
+          "adverse_rows": 48,
+          "candidate_source_sha256": "8f8c6021b259f9e5eddf2ddbd463796951cf8d13f5295e5b2d8da7b934a67349",
+          "candidate_variant_kind": "angle_full_history_transport",
+          "candidate_variant_sha256": "2e433cf2c00fca95878a404ea7e1f032ca93e72bbe03b1e6b14bbca2d2f829a2",
+          "driver": "opengl3_angle",
+          "failures": 0,
+          "forced_angle_path": true,
+          "full_history_transport": true,
+          "helper_sha256": "7968539edd3febdf1ce078b75070e8332e17ba5429d957b477d4e8faf28e94fa",
+          "output_size": [
+            960,
+            540
+          ],
+          "pixel_bounds": {
+            "alpha": 0.0009765625,
+            "relative_rgb": 0.001953125,
+            "rgba8_codes": 1
+          },
+          "readback": "lossless_rgba16f_via_packed_rgba8",
+          "reference_side_transport": "float32_bits_in_byte_channels_of_RGBA16F",
+          "reference_source_sha256": "d1e8e7d7a4a28ed600d89d10b4e8350d93d6710fa8c1ba8234e4c8856d2d6a2b",
+          "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+          "resolve_shader_sha256": "73d8ba0be9999d30c818de0cb505bdbde12a0e3ff377000d0f0d7ca31d61a813",
+          "rows": 48,
+          "selector_sha256": "2bf569bbc1755e352129bfb0a56fa4bee57045a3bcd4c2406ab167d0dc878ddb",
+          "side_shader_sha256": "63edd31aa74c4a8c71a7fa0a80cbccbf99673838cd17ef1805116bc726927aeb",
+          "side_transport": "production_RGBA16F_raw_RGB_alpha_pairs",
+          "smoke_only": false,
+          "transparent_background": false,
+          "wide_row_wrap_supplement": false
+        },
+        {
+          "adverse_rows": 48,
+          "candidate_source_sha256": "8f8c6021b259f9e5eddf2ddbd463796951cf8d13f5295e5b2d8da7b934a67349",
+          "candidate_variant_kind": "angle_full_history_transport",
+          "candidate_variant_sha256": "2e433cf2c00fca95878a404ea7e1f032ca93e72bbe03b1e6b14bbca2d2f829a2",
+          "driver": "opengl3_angle",
+          "failures": 0,
+          "forced_angle_path": true,
+          "full_history_transport": true,
+          "helper_sha256": "7968539edd3febdf1ce078b75070e8332e17ba5429d957b477d4e8faf28e94fa",
+          "output_size": [
+            960,
+            540
+          ],
+          "pixel_bounds": {
+            "alpha": 0.0009765625,
+            "relative_rgb": 0.001953125,
+            "rgba8_codes": 1
+          },
+          "readback": "lossless_rgba16f_via_packed_rgba8",
+          "reference_side_transport": "float32_bits_in_byte_channels_of_RGBA16F",
+          "reference_source_sha256": "d1e8e7d7a4a28ed600d89d10b4e8350d93d6710fa8c1ba8234e4c8856d2d6a2b",
+          "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+          "resolve_shader_sha256": "73d8ba0be9999d30c818de0cb505bdbde12a0e3ff377000d0f0d7ca31d61a813",
+          "rows": 48,
+          "selector_sha256": "2bf569bbc1755e352129bfb0a56fa4bee57045a3bcd4c2406ab167d0dc878ddb",
+          "side_shader_sha256": "63edd31aa74c4a8c71a7fa0a80cbccbf99673838cd17ef1805116bc726927aeb",
+          "side_transport": "production_RGBA16F_raw_RGB_alpha_pairs",
+          "smoke_only": false,
+          "transparent_background": true,
+          "wide_row_wrap_supplement": false
+        },
+        {
+          "adverse_rows": 2,
+          "candidate_source_sha256": "8f8c6021b259f9e5eddf2ddbd463796951cf8d13f5295e5b2d8da7b934a67349",
+          "candidate_variant_kind": "angle_full_history_transport",
+          "candidate_variant_sha256": "2e433cf2c00fca95878a404ea7e1f032ca93e72bbe03b1e6b14bbca2d2f829a2",
+          "driver": "opengl3_angle",
+          "failures": 0,
+          "forced_angle_path": true,
+          "full_history_transport": true,
+          "helper_sha256": "7968539edd3febdf1ce078b75070e8332e17ba5429d957b477d4e8faf28e94fa",
+          "output_size": [
+            1920,
+            1080
+          ],
+          "pixel_bounds": {
+            "alpha": 0.0009765625,
+            "relative_rgb": 0.001953125,
+            "rgba8_codes": 1
+          },
+          "readback": "lossless_rgba16f_via_packed_rgba8",
+          "reference_side_transport": "float32_bits_in_byte_channels_of_RGBA16F",
+          "reference_source_sha256": "d1e8e7d7a4a28ed600d89d10b4e8350d93d6710fa8c1ba8234e4c8856d2d6a2b",
+          "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+          "resolve_shader_sha256": "73d8ba0be9999d30c818de0cb505bdbde12a0e3ff377000d0f0d7ca31d61a813",
+          "rows": 2,
+          "selector_sha256": "2bf569bbc1755e352129bfb0a56fa4bee57045a3bcd4c2406ab167d0dc878ddb",
+          "side_shader_sha256": "63edd31aa74c4a8c71a7fa0a80cbccbf99673838cd17ef1805116bc726927aeb",
+          "side_transport": "production_RGBA16F_raw_RGB_alpha_pairs",
+          "smoke_only": false,
+          "transparent_background": false,
+          "wide_row_wrap_supplement": true
+        }
+      ],
+      "artifact_upload": [
+        "2026-12-08T19:53:26.2034750Z SHA256 digest of uploaded artifact zip is 937905939c0344236e970600c7bf75e2c8466616f61d3d795d83c66c6aaaa50b\r",
+        "2026-12-08T19:53:26.6428468Z Artifact completion-002-strict-visual-5feaf97c9bde0525b360bbb3f25a978d75aaddc6-48144757434-1 has been successfully uploaded! Final size is 1138278 bytes. Artifact ID is 16208029157\r"
+      ]
+    }
+  ],
+  "source_lineage": {
+    "initial_commit": "40821753ac79c68c810ebf4011db5dc2f7fdfc90",
+    "initial_tool_application_qualification": false,
+    "initial_populations": [
+      4,
+      4,
+      48,
+      48,
+      2
+    ],
+    "variant_separation_commit": "63a18c96e1697f992c32024f7e471489bd5b305a",
+    "variant_change": "Same preserved numerical population/oracle/pixel limits; fixture explicitly selects full_history_for_driver and reader seals transport kind/hash.",
+    "canonical_record": "docs/audits/cumulative-foundation-definitive-admission-003/2026-12-07-explicit-full-history-shader.md",
+    "current_tool": {
+      "bytes": 9359,
+      "sha256": "c0a9e2920835d3937073a64253057bbbcb503e9e8a6b1d61275d57a36cbf2122"
+    },
+    "current_fixture": {
+      "bytes": 10332,
+      "sha256": "47fb9cac641152f8ca9a4e57377983cba193da3cf01e664c0b94d5771ff72b6d"
+    }
+  },
+  "correction": "Earlier shorthand original strict106/212 must be read as the preserved full-history numerical population. This evidence does not qualify ordinary-program/Main rendering. No separate ordinary-program106/212 registration has been established; ordinary palette/prepass/emission/sampling/history controls retain their distinct registrations and counts.",
+  "ordinary_presentation": {
+    "G_run": 48123592225,
+    "G_job": 147680516927,
+    "workflow": ".github/workflows/foundation-presentation-002.yml",
+    "tool": "tools/ci/probe_foundation_display_split.py",
+    "separate_scopes": [
+      "palette smoke2/full14",
+      "prepass smoke3/full18",
+      "emission smoke8/full44",
+      "sampling smoke4/full24",
+      "history smoke3/full12"
+    ]
+  },
+  "limitations": [
+    "Raw job logs were retrieved and rehashed through GitHub after the executor outage.",
+    "No new archive independent download/hash or Python original-reader replay is claimed for N during the outage.",
+    "The existing experimental full-history cold/natural controls remain distinct from this numerical visual population.",
+    "Physical acceptance remains unexecuted."
+  ]
+}

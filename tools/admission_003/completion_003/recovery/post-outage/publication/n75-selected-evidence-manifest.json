@@ -1,0 +1,53 @@
+{
+  "schema": "cybersand.immutable-evidence-inventory.v1",
+  "files": [
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/n75-selected-terminal-and-fresh-native-readback.json",
+      "blob_sha": "f30b8df326078bcec49defcc63712ada08559d19",
+      "bytes": 59696,
+      "sha256": "97ca5cbbb4abd13b618be32ee5ce3871c7771b7e9e4c38098bc6d65fd634345b"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/n-strict-full-history-147755640225.log",
+      "blob_sha": "7c98a744f7d4e881c8267369953a937de9736eed",
+      "bytes": 401672,
+      "sha256": "ad655e2d73c695c2b7c855aaa5d282cf2f7751aac489bfa55dcd27d1618c1535"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/n75-fresh-linux-producer-147844604005.log",
+      "blob_sha": "dbe70c484ee340cdbbda420696486c3076c2ed09",
+      "bytes": 371064,
+      "sha256": "5d951777c858a58007371c30924d72b1b3b7957cc3aef27d14fcd6c78d82716b"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/n75-fresh-windows-producer-147844604395.log",
+      "blob_sha": "61905646e650622adf498e0a8b3c975804389422",
+      "bytes": 350960,
+      "sha256": "a54e993d9eb47cc7316ead38e85aebd3e92fd043cd7e68ac0ca73f595be3e77e"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/n75-selected-cold-147845803602.log",
+      "blob_sha": "9b6014870d4c924036bbebe118ceb25fb8e34c2d",
+      "bytes": 209234,
+      "sha256": "6865b86330c8aad52314b23c7d164e60188db29fd56fbfdd854ab069cd939a16"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/n75-selected-registry-147845803525.log",
+      "blob_sha": "03a4b966cc0b96519bf5c26084db698bac13a754",
+      "bytes": 214259,
+      "sha256": "0f07c30b6187122d9c4aa1387721468149a51a327fe67ab525b69be206275976"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/n75-selected-archive-review-147845803503.log",
+      "blob_sha": "1a7dff51b4c29f9b505030ec4527a4bcbe54f2cb",
+      "bytes": 210139,
+      "sha256": "c127adcef2a86614db5c29730b72b9ffbb8463c1ca8fe3236f51895c5690d5ea"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/n75-selected-evaluator-147842306399.log",
+      "blob_sha": "08e30ecb213f9ab800ffa95be4fa77a2abcbb759",
+      "bytes": 229707,
+      "sha256": "c5bafa617da05f997a1a25e8a8f62c996c4325a255b0cf658810ee404d0e21d6"
+    }
+  ]
+}

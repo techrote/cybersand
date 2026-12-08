@@ -1,0 +1,1360 @@
+{
+  "schema": "cybersand.completion003.n75-preflight-provider-readback.v1",
+  "selected_run": {
+    "id": 48167225961,
+    "name": "Cumulative runtime delivery preflight (candidate only)",
+    "node_id": "WFR_kwLOUHiL-88AAAALNv2KaQ",
+    "head_branch": "codex/admission-003-completion-003-wave-runtime-selection",
+    "head_sha": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+    "path": ".github/workflows/cumulative-runtime-delivery-001.yml",
+    "display_title": "Cumulative runtime delivery preflight (candidate only)",
+    "run_number": 45,
+    "event": "workflow_dispatch",
+    "status": "completed",
+    "conclusion": "success",
+    "workflow_id": 442416207,
+    "check_suite_id": 130214535083,
+    "check_suite_node_id": "CS_kwDOUHiL-88AAAAeUWQfqw",
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48167225961",
+    "html_url": "https://github.com/techrote/cybersand/actions/runs/48167225961",
+    "pull_requests": [],
+    "created_at": "2026-12-08T21:37:03Z",
+    "updated_at": "2026-12-08T22:01:34Z",
+    "actor": {
+      "login": "github-actions[bot]",
+      "id": 41898282,
+      "node_id": "MDM6Qm90NDE4OTgyODI=",
+      "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/github-actions%5Bbot%5D",
+      "html_url": "https://github.com/apps/github-actions",
+      "followers_url": "https://api.github.com/users/github-actions%5Bbot%5D/followers",
+      "following_url": "https://api.github.com/users/github-actions%5Bbot%5D/following{/other_user}",
+      "gists_url": "https://api.github.com/users/github-actions%5Bbot%5D/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/github-actions%5Bbot%5D/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/github-actions%5Bbot%5D/subscriptions",
+      "organizations_url": "https://api.github.com/users/github-actions%5Bbot%5D/orgs",
+      "repos_url": "https://api.github.com/users/github-actions%5Bbot%5D/repos",
+      "events_url": "https://api.github.com/users/github-actions%5Bbot%5D/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/github-actions%5Bbot%5D/received_events",
+      "type": "Bot",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "run_attempt": 1,
+    "referenced_workflows": [],
+    "run_started_at": "2026-12-08T21:37:03Z",
+    "triggering_actor": {
+      "login": "github-actions[bot]",
+      "id": 41898282,
+      "node_id": "MDM6Qm90NDE4OTgyODI=",
+      "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/github-actions%5Bbot%5D",
+      "html_url": "https://github.com/apps/github-actions",
+      "followers_url": "https://api.github.com/users/github-actions%5Bbot%5D/followers",
+      "following_url": "https://api.github.com/users/github-actions%5Bbot%5D/following{/other_user}",
+      "gists_url": "https://api.github.com/users/github-actions%5Bbot%5D/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/github-actions%5Bbot%5D/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/github-actions%5Bbot%5D/subscriptions",
+      "organizations_url": "https://api.github.com/users/github-actions%5Bbot%5D/orgs",
+      "repos_url": "https://api.github.com/users/github-actions%5Bbot%5D/repos",
+      "events_url": "https://api.github.com/users/github-actions%5Bbot%5D/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/github-actions%5Bbot%5D/received_events",
+      "type": "Bot",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "jobs_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48167225961/jobs",
+    "logs_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48167225961/logs",
+    "check_suite_url": "https://api.github.com/repos/techrote/cybersand/check-suites/130214535083",
+    "artifacts_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48167225961/artifacts",
+    "cancel_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48167225961/cancel",
+    "rerun_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48167225961/rerun",
+    "previous_attempt_url": null,
+    "workflow_url": "https://api.github.com/repos/techrote/cybersand/actions/workflows/442416207",
+    "head_commit": {
+      "id": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+      "tree_id": "009cde4ce9ccbf78ab95c74090cb088d5d1276bc",
+      "message": "Select authenticated N native runtimes and qualify original committed selection",
+      "timestamp": "2026-12-08T21:34:32Z",
+      "author": {
+        "name": "tom",
+        "email": "261801702+techrote@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "tom",
+        "email": "261801702+techrote@users.noreply.github.com"
+      }
+    },
+    "repository": {
+      "id": 1350077435,
+      "node_id": "R_kgDOUHiL-w",
+      "name": "cybersand",
+      "full_name": "techrote/cybersand",
+      "private": false,
+      "owner": {
+        "login": "techrote",
+        "id": 261801702,
+        "node_id": "U_kgDOD5rG5g",
+        "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/techrote",
+        "html_url": "https://github.com/techrote",
+        "followers_url": "https://api.github.com/users/techrote/followers",
+        "following_url": "https://api.github.com/users/techrote/following{/other_user}",
+        "gists_url": "https://api.github.com/users/techrote/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/techrote/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/techrote/subscriptions",
+        "organizations_url": "https://api.github.com/users/techrote/orgs",
+        "repos_url": "https://api.github.com/users/techrote/repos",
+        "events_url": "https://api.github.com/users/techrote/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/techrote/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/techrote/cybersand",
+      "description": "godot sand physics engine",
+      "fork": false,
+      "url": "https://api.github.com/repos/techrote/cybersand",
+      "forks_url": "https://api.github.com/repos/techrote/cybersand/forks",
+      "keys_url": "https://api.github.com/repos/techrote/cybersand/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/techrote/cybersand/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/techrote/cybersand/teams",
+      "hooks_url": "https://api.github.com/repos/techrote/cybersand/hooks",
+      "issue_events_url": "https://api.github.com/repos/techrote/cybersand/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/techrote/cybersand/events",
+      "assignees_url": "https://api.github.com/repos/techrote/cybersand/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/techrote/cybersand/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/techrote/cybersand/tags",
+      "blobs_url": "https://api.github.com/repos/techrote/cybersand/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/techrote/cybersand/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/techrote/cybersand/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/techrote/cybersand/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/techrote/cybersand/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/techrote/cybersand/languages",
+      "stargazers_url": "https://api.github.com/repos/techrote/cybersand/stargazers",
+      "contributors_url": "https://api.github.com/repos/techrote/cybersand/contributors",
+      "subscribers_url": "https://api.github.com/repos/techrote/cybersand/subscribers",
+      "subscription_url": "https://api.github.com/repos/techrote/cybersand/subscription",
+      "commits_url": "https://api.github.com/repos/techrote/cybersand/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/techrote/cybersand/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/techrote/cybersand/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/techrote/cybersand/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/techrote/cybersand/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/techrote/cybersand/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/techrote/cybersand/merges",
+      "archive_url": "https://api.github.com/repos/techrote/cybersand/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/techrote/cybersand/downloads",
+      "issues_url": "https://api.github.com/repos/techrote/cybersand/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/techrote/cybersand/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/techrote/cybersand/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/techrote/cybersand/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/techrote/cybersand/labels{/name}",
+      "releases_url": "https://api.github.com/repos/techrote/cybersand/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/techrote/cybersand/deployments"
+    },
+    "head_repository": {
+      "id": 1350077435,
+      "node_id": "R_kgDOUHiL-w",
+      "name": "cybersand",
+      "full_name": "techrote/cybersand",
+      "private": false,
+      "owner": {
+        "login": "techrote",
+        "id": 261801702,
+        "node_id": "U_kgDOD5rG5g",
+        "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/techrote",
+        "html_url": "https://github.com/techrote",
+        "followers_url": "https://api.github.com/users/techrote/followers",
+        "following_url": "https://api.github.com/users/techrote/following{/other_user}",
+        "gists_url": "https://api.github.com/users/techrote/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/techrote/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/techrote/subscriptions",
+        "organizations_url": "https://api.github.com/users/techrote/orgs",
+        "repos_url": "https://api.github.com/users/techrote/repos",
+        "events_url": "https://api.github.com/users/techrote/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/techrote/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/techrote/cybersand",
+      "description": "godot sand physics engine",
+      "fork": false,
+      "url": "https://api.github.com/repos/techrote/cybersand",
+      "forks_url": "https://api.github.com/repos/techrote/cybersand/forks",
+      "keys_url": "https://api.github.com/repos/techrote/cybersand/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/techrote/cybersand/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/techrote/cybersand/teams",
+      "hooks_url": "https://api.github.com/repos/techrote/cybersand/hooks",
+      "issue_events_url": "https://api.github.com/repos/techrote/cybersand/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/techrote/cybersand/events",
+      "assignees_url": "https://api.github.com/repos/techrote/cybersand/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/techrote/cybersand/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/techrote/cybersand/tags",
+      "blobs_url": "https://api.github.com/repos/techrote/cybersand/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/techrote/cybersand/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/techrote/cybersand/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/techrote/cybersand/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/techrote/cybersand/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/techrote/cybersand/languages",
+      "stargazers_url": "https://api.github.com/repos/techrote/cybersand/stargazers",
+      "contributors_url": "https://api.github.com/repos/techrote/cybersand/contributors",
+      "subscribers_url": "https://api.github.com/repos/techrote/cybersand/subscribers",
+      "subscription_url": "https://api.github.com/repos/techrote/cybersand/subscription",
+      "commits_url": "https://api.github.com/repos/techrote/cybersand/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/techrote/cybersand/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/techrote/cybersand/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/techrote/cybersand/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/techrote/cybersand/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/techrote/cybersand/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/techrote/cybersand/merges",
+      "archive_url": "https://api.github.com/repos/techrote/cybersand/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/techrote/cybersand/downloads",
+      "issues_url": "https://api.github.com/repos/techrote/cybersand/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/techrote/cybersand/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/techrote/cybersand/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/techrote/cybersand/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/techrote/cybersand/labels{/name}",
+      "releases_url": "https://api.github.com/repos/techrote/cybersand/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/techrote/cybersand/deployments"
+    }
+  },
+  "selected_jobs": {
+    "total_count": 8,
+    "jobs": [
+      {
+        "id": 147835252321,
+        "run_id": 48167225961,
+        "workflow_name": "Cumulative runtime delivery preflight (candidate only)",
+        "head_branch": "codex/admission-003-completion-003-wave-runtime-selection",
+        "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48167225961",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOUHiL-88AAAAia6ruYQ",
+        "head_sha": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/147835252321",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/48167225961/job/147835252321",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-08T21:37:05Z",
+        "started_at": "2026-12-08T21:37:08Z",
+        "completed_at": "2026-12-08T21:47:50Z",
+        "name": "windows",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-08T21:37:09Z",
+            "completed_at": "2026-12-08T21:37:10Z"
+          },
+          {
+            "name": "Preserve exact source line endings",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-08T21:37:10Z",
+            "completed_at": "2026-12-08T21:37:11Z"
+          },
+          {
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-08T21:37:11Z",
+            "completed_at": "2026-12-08T21:37:55Z"
+          },
+          {
+            "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-08T21:37:55Z",
+            "completed_at": "2026-12-08T21:37:55Z"
+          },
+          {
+            "name": "Prepare verified pinned Windows engine",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-08T21:37:55Z",
+            "completed_at": "2026-12-08T21:38:02Z"
+          },
+          {
+            "name": "Materialize exact retained Windows references and ordinary application tool",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-08T21:38:02Z",
+            "completed_at": "2026-12-08T21:38:05Z"
+          },
+          {
+            "name": "Preserve original Windows acquisition failure diagnostics",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 7,
+            "started_at": "2026-12-08T21:38:05Z",
+            "completed_at": "2026-12-08T21:38:05Z"
+          },
+          {
+            "name": "Prepare ordinary documentation companions for candidate execution",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-08T21:38:05Z",
+            "completed_at": "2026-12-08T21:38:06Z"
+          },
+          {
+            "name": "Verify process memory sampling and handle lifetime on this host",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-08T21:38:06Z",
+            "completed_at": "2026-12-08T21:38:07Z"
+          },
+          {
+            "name": "Fetch exact original backend and native archives",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10,
+            "started_at": "2026-12-08T21:38:07Z",
+            "completed_at": "2026-12-08T21:38:16Z"
+          },
+          {
+            "name": "Run complete cumulative actual-engine application registry",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-12-08T21:38:16Z",
+            "completed_at": "2026-12-08T21:45:41Z"
+          },
+          {
+            "name": "Preserve early registry diagnostics without replacing complete qualification",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12,
+            "started_at": "2026-12-08T21:45:41Z",
+            "completed_at": "2026-12-08T21:45:43Z"
+          },
+          {
+            "name": "Exercise and capture hosted graphical workshop and Workbench",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13,
+            "started_at": "2026-12-08T21:45:43Z",
+            "completed_at": "2026-12-08T21:47:41Z"
+          },
+          {
+            "name": "Preserve Windows receipts, images and original runtime archives",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14,
+            "started_at": "2026-12-08T21:47:41Z",
+            "completed_at": "2026-12-08T21:47:46Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 27,
+            "started_at": "2026-12-08T21:47:46Z",
+            "completed_at": "2026-12-08T21:47:46Z"
+          },
+          {
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 28,
+            "started_at": "2026-12-08T21:47:46Z",
+            "completed_at": "2026-12-08T21:47:47Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 29,
+            "started_at": "2026-12-08T21:47:47Z",
+            "completed_at": "2026-12-08T21:47:47Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/147835252321",
+        "labels": [
+          "windows-2022"
+        ],
+        "runner_id": 1000203808,
+        "runner_name": "GitHub Actions 1000203808",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 147835252634,
+        "run_id": 48167225961,
+        "workflow_name": "Cumulative runtime delivery preflight (candidate only)",
+        "head_branch": "codex/admission-003-completion-003-wave-runtime-selection",
+        "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48167225961",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOUHiL-88AAAAia6rvmg",
+        "head_sha": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/147835252634",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/48167225961/job/147835252634",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-08T21:37:05Z",
+        "started_at": "2026-12-08T21:37:08Z",
+        "completed_at": "2026-12-08T21:39:44Z",
+        "name": "windows-original-retained-water",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-08T21:37:09Z",
+            "completed_at": "2026-12-08T21:37:10Z"
+          },
+          {
+            "name": "Preserve exact source line endings",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-08T21:37:10Z",
+            "completed_at": "2026-12-08T21:37:11Z"
+          },
+          {
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-08T21:37:11Z",
+            "completed_at": "2026-12-08T21:38:01Z"
+          },
+          {
+            "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-08T21:38:01Z",
+            "completed_at": "2026-12-08T21:38:01Z"
+          },
+          {
+            "name": "Prepare verified pinned Windows engine",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-08T21:38:01Z",
+            "completed_at": "2026-12-08T21:38:07Z"
+          },
+          {
+            "name": "Materialize exact retained Windows references and ordinary application tool",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-08T21:38:07Z",
+            "completed_at": "2026-12-08T21:38:10Z"
+          },
+          {
+            "name": "Preserve original Windows acquisition failure diagnostics",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 7,
+            "started_at": "2026-12-08T21:38:10Z",
+            "completed_at": "2026-12-08T21:38:10Z"
+          },
+          {
+            "name": "Prepare ordinary documentation companions for candidate execution",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-08T21:38:10Z",
+            "completed_at": "2026-12-08T21:38:10Z"
+          },
+          {
+            "name": "Verify process memory sampling and handle lifetime on this host",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-08T21:38:10Z",
+            "completed_at": "2026-12-08T21:38:11Z"
+          },
+          {
+            "name": "Fetch exact original backend and native archives",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10,
+            "started_at": "2026-12-08T21:38:11Z",
+            "completed_at": "2026-12-08T21:38:20Z"
+          },
+          {
+            "name": "Replay the complete original retained-water hold witness",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-12-08T21:38:20Z",
+            "completed_at": "2026-12-08T21:39:36Z"
+          },
+          {
+            "name": "Preserve every original retained-water log, capture and runtime receipt",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12,
+            "started_at": "2026-12-08T21:39:36Z",
+            "completed_at": "2026-12-08T21:39:40Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 23,
+            "started_at": "2026-12-08T21:39:40Z",
+            "completed_at": "2026-12-08T21:39:40Z"
+          },
+          {
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 24,
+            "started_at": "2026-12-08T21:39:40Z",
+            "completed_at": "2026-12-08T21:39:42Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 25,
+            "started_at": "2026-12-08T21:39:42Z",
+            "completed_at": "2026-12-08T21:39:42Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/147835252634",
+        "labels": [
+          "windows-2022"
+        ],
+        "runner_id": 1000203809,
+        "runner_name": "GitHub Actions 1000203809",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 147835252906,
+        "run_id": 48167225961,
+        "workflow_name": "Cumulative runtime delivery preflight (candidate only)",
+        "head_branch": "codex/admission-003-completion-003-wave-runtime-selection",
+        "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48167225961",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOUHiL-88AAAAia6rwqg",
+        "head_sha": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/147835252906",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/48167225961/job/147835252906",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-08T21:37:05Z",
+        "started_at": "2026-12-08T21:37:08Z",
+        "completed_at": "2026-12-08T21:52:57Z",
+        "name": "linux",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-08T21:37:09Z",
+            "completed_at": "2026-12-08T21:37:12Z"
+          },
+          {
+            "name": "Preserve exact source line endings",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-08T21:37:12Z",
+            "completed_at": "2026-12-08T21:37:13Z"
+          },
+          {
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-08T21:37:13Z",
+            "completed_at": "2026-12-08T21:37:56Z"
+          },
+          {
+            "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-08T21:37:56Z",
+            "completed_at": "2026-12-08T21:37:56Z"
+          },
+          {
+            "name": "Prepare verified pinned engine and hosted renderer",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-08T21:37:56Z",
+            "completed_at": "2026-12-08T21:38:43Z"
+          },
+          {
+            "name": "Materialize exact retained Linux references and ordinary application tool",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-08T21:38:43Z",
+            "completed_at": "2026-12-08T21:38:58Z"
+          },
+          {
+            "name": "Prepare ordinary documentation companions for candidate execution",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-08T21:38:58Z",
+            "completed_at": "2026-12-08T21:38:58Z"
+          },
+          {
+            "name": "Verify process memory sampling and handle lifetime on this host",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-08T21:38:58Z",
+            "completed_at": "2026-12-08T21:38:58Z"
+          },
+          {
+            "name": "Fetch exact original backend and native archives",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-08T21:38:58Z",
+            "completed_at": "2026-12-08T21:39:06Z"
+          },
+          {
+            "name": "Run complete cumulative actual-engine application registry",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10,
+            "started_at": "2026-12-08T21:39:06Z",
+            "completed_at": "2026-12-08T21:45:16Z"
+          },
+          {
+            "name": "Preserve early registry diagnostics without replacing complete qualification",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-12-08T21:45:16Z",
+            "completed_at": "2026-12-08T21:45:18Z"
+          },
+          {
+            "name": "Replay every unchanged donor assertion on cumulative source",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12,
+            "started_at": "2026-12-08T21:45:18Z",
+            "completed_at": "2026-12-08T21:45:39Z"
+          },
+          {
+            "name": "Compare original ordinary owned and compatibility workloads",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13,
+            "started_at": "2026-12-08T21:45:39Z",
+            "completed_at": "2026-12-08T21:48:29Z"
+          },
+          {
+            "name": "Independently read every original owned and compatibility observation",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14,
+            "started_at": "2026-12-08T21:48:29Z",
+            "completed_at": "2026-12-08T21:48:30Z"
+          },
+          {
+            "name": "Qualify actual native interval numerics and population scaling",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-08T21:48:30Z",
+            "completed_at": "2026-12-08T21:50:48Z"
+          },
+          {
+            "name": "Replay original population-two direct cold-input requests",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-08T21:50:48Z",
+            "completed_at": "2026-12-08T21:50:54Z"
+          },
+          {
+            "name": "Replay original population-two owned cold-input requests",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-08T21:50:54Z",
+            "completed_at": "2026-12-08T21:50:57Z"
+          },
+          {
+            "name": "Exercise and capture actual hosted graphical application controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 18,
+            "started_at": "2026-12-08T21:50:57Z",
+            "completed_at": "2026-12-08T21:52:37Z"
+          },
+          {
+            "name": "Preserve Linux receipts, images, custody and original runtime archives",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 19,
+            "started_at": "2026-12-08T21:52:37Z",
+            "completed_at": "2026-12-08T21:52:53Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 37,
+            "started_at": "2026-12-08T21:52:53Z",
+            "completed_at": "2026-12-08T21:52:54Z"
+          },
+          {
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 38,
+            "started_at": "2026-12-08T21:52:54Z",
+            "completed_at": "2026-12-08T21:52:54Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 39,
+            "started_at": "2026-12-08T21:52:54Z",
+            "completed_at": "2026-12-08T21:52:54Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/147835252906",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 1000203810,
+        "runner_name": "GitHub Actions 1000203810",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 147835252926,
+        "run_id": 48167225961,
+        "workflow_name": "Cumulative runtime delivery preflight (candidate only)",
+        "head_branch": "codex/admission-003-completion-003-wave-runtime-selection",
+        "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48167225961",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOUHiL-88AAAAia6rwvg",
+        "head_sha": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/147835252926",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/48167225961/job/147835252926",
+        "status": "completed",
+        "conclusion": "skipped",
+        "created_at": "2026-12-08T21:37:05Z",
+        "started_at": "2026-12-08T21:37:05Z",
+        "completed_at": "2026-12-08T21:37:04Z",
+        "name": "native-build",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/147835252926",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": null,
+        "runner_name": null,
+        "runner_group_id": null,
+        "runner_group_name": null
+      },
+      {
+        "id": 147842306399,
+        "run_id": 48167225961,
+        "workflow_name": "Cumulative runtime delivery preflight (candidate only)",
+        "head_branch": "codex/admission-003-completion-003-wave-runtime-selection",
+        "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48167225961",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOUHiL-88AAAAibBaRXw",
+        "head_sha": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/147842306399",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/48167225961/job/147842306399",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-08T21:47:51Z",
+        "started_at": "2026-12-08T21:47:54Z",
+        "completed_at": "2026-12-08T21:53:11Z",
+        "name": "windows-evaluator",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-08T21:47:55Z",
+            "completed_at": "2026-12-08T21:47:56Z"
+          },
+          {
+            "name": "Preserve exact source and long evidence paths",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-08T21:47:56Z",
+            "completed_at": "2026-12-08T21:47:57Z"
+          },
+          {
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-08T21:47:57Z",
+            "completed_at": "2026-12-08T21:48:55Z"
+          },
+          {
+            "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-08T21:48:55Z",
+            "completed_at": "2026-12-08T21:48:55Z"
+          },
+          {
+            "name": "Download the exact current-attempt Windows gate artifact",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-08T21:48:55Z",
+            "completed_at": "2026-12-08T21:48:58Z"
+          },
+          {
+            "name": "Reacquire pinned engine and retained committed package inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-08T21:48:58Z",
+            "completed_at": "2026-12-08T21:49:03Z"
+          },
+          {
+            "name": "Prepare authenticated documentation companions for package custody",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-08T21:49:03Z",
+            "completed_at": "2026-12-08T21:49:03Z"
+          },
+          {
+            "name": "Preserve engine notices and signed redistributable custody",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-08T21:49:03Z",
+            "completed_at": "2026-12-08T21:49:06Z"
+          },
+          {
+            "name": "Recheck fresh native custody independently before assembly",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-08T21:49:06Z",
+            "completed_at": "2026-12-08T21:49:09Z"
+          },
+          {
+            "name": "Assemble and execute the exact-source portable Windows evaluator",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10,
+            "started_at": "2026-12-08T21:49:09Z",
+            "completed_at": "2026-12-08T21:53:00Z"
+          },
+          {
+            "name": "Upload portable owner evaluator and original delivery receipt",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-12-08T21:53:00Z",
+            "completed_at": "2026-12-08T21:53:06Z"
+          },
+          {
+            "name": "Preserve packaging and fresh extraction receipts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12,
+            "started_at": "2026-12-08T21:53:06Z",
+            "completed_at": "2026-12-08T21:53:07Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 23,
+            "started_at": "2026-12-08T21:53:07Z",
+            "completed_at": "2026-12-08T21:53:07Z"
+          },
+          {
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 24,
+            "started_at": "2026-12-08T21:53:07Z",
+            "completed_at": "2026-12-08T21:53:08Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 25,
+            "started_at": "2026-12-08T21:53:08Z",
+            "completed_at": "2026-12-08T21:53:08Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/147842306399",
+        "labels": [
+          "windows-2022"
+        ],
+        "runner_id": 1000203851,
+        "runner_name": "GitHub Actions 1000203851",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 147845803503,
+        "run_id": 48167225961,
+        "workflow_name": "Cumulative runtime delivery preflight (candidate only)",
+        "head_branch": "codex/admission-003-completion-003-wave-runtime-selection",
+        "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48167225961",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOUHiL-88AAAAibEvt7w",
+        "head_sha": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/147845803503",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/48167225961/job/147845803503",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-08T21:53:11Z",
+        "started_at": "2026-12-08T21:53:15Z",
+        "completed_at": "2026-12-08T22:00:22Z",
+        "name": "windows-independent-archive-review",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-08T21:53:16Z",
+            "completed_at": "2026-12-08T21:53:17Z"
+          },
+          {
+            "name": "Preserve exact source line endings",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-08T21:53:17Z",
+            "completed_at": "2026-12-08T21:53:19Z"
+          },
+          {
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-08T21:53:19Z",
+            "completed_at": "2026-12-08T21:54:09Z"
+          },
+          {
+            "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-08T21:54:09Z",
+            "completed_at": "2026-12-08T21:54:10Z"
+          },
+          {
+            "name": "Download only the delivered evaluator and its original receipt",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-08T21:54:10Z",
+            "completed_at": "2026-12-08T21:54:15Z"
+          },
+          {
+            "name": "Verify independent download custody and execute extracted entry points",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-08T21:54:15Z",
+            "completed_at": "2026-12-08T22:00:15Z"
+          },
+          {
+            "name": "Preserve independent archive inventory, negative controls and actual shutdown receipts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-08T22:00:15Z",
+            "completed_at": "2026-12-08T22:00:18Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13,
+            "started_at": "2026-12-08T22:00:18Z",
+            "completed_at": "2026-12-08T22:00:19Z"
+          },
+          {
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14,
+            "started_at": "2026-12-08T22:00:19Z",
+            "completed_at": "2026-12-08T22:00:20Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-08T22:00:20Z",
+            "completed_at": "2026-12-08T22:00:20Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/147845803503",
+        "labels": [
+          "windows-2022"
+        ],
+        "runner_id": 1000203869,
+        "runner_name": "GitHub Actions 1000203869",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 147845803525,
+        "run_id": 48167225961,
+        "workflow_name": "Cumulative runtime delivery preflight (candidate only)",
+        "head_branch": "codex/admission-003-completion-003-wave-runtime-selection",
+        "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48167225961",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOUHiL-88AAAAibEvuBQ",
+        "head_sha": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/147845803525",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/48167225961/job/147845803525",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-08T21:53:11Z",
+        "started_at": "2026-12-08T21:53:14Z",
+        "completed_at": "2026-12-08T22:01:34Z",
+        "name": "windows-independent-registry",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-08T21:53:15Z",
+            "completed_at": "2026-12-08T21:53:16Z"
+          },
+          {
+            "name": "Preserve exact source line endings",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-08T21:53:16Z",
+            "completed_at": "2026-12-08T21:53:17Z"
+          },
+          {
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-08T21:53:17Z",
+            "completed_at": "2026-12-08T21:54:03Z"
+          },
+          {
+            "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-08T21:54:03Z",
+            "completed_at": "2026-12-08T21:54:04Z"
+          },
+          {
+            "name": "Execute retained independent archive and invocation controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-08T21:54:04Z",
+            "completed_at": "2026-12-08T21:54:06Z"
+          },
+          {
+            "name": "Pin the original current-attempt hosted artifact and complete source registry",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-08T21:54:06Z",
+            "completed_at": "2026-12-08T21:54:16Z"
+          },
+          {
+            "name": "Execute every installed registry row from a fresh extraction containing spaces",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-08T21:54:16Z",
+            "completed_at": "2026-12-08T22:01:28Z"
+          },
+          {
+            "name": "Preserve original metadata, complete execution and sealed-payload receipts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-08T22:01:28Z",
+            "completed_at": "2026-12-08T22:01:30Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-08T22:01:30Z",
+            "completed_at": "2026-12-08T22:01:30Z"
+          },
+          {
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-08T22:01:30Z",
+            "completed_at": "2026-12-08T22:01:32Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-08T22:01:32Z",
+            "completed_at": "2026-12-08T22:01:32Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/147845803525",
+        "labels": [
+          "windows-2022"
+        ],
+        "runner_id": 1000203868,
+        "runner_name": "GitHub Actions 1000203868",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 147845803602,
+        "run_id": 48167225961,
+        "workflow_name": "Cumulative runtime delivery preflight (candidate only)",
+        "head_branch": "codex/admission-003-completion-003-wave-runtime-selection",
+        "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48167225961",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOUHiL-88AAAAibEvuUg",
+        "head_sha": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/147845803602",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/48167225961/job/147845803602",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-08T21:53:11Z",
+        "started_at": "2026-12-08T21:53:14Z",
+        "completed_at": "2026-12-08T21:57:00Z",
+        "name": "windows-cold-portable-readback",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-08T21:53:15Z",
+            "completed_at": "2026-12-08T21:53:17Z"
+          },
+          {
+            "name": "Preserve exact source line endings",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-08T21:53:17Z",
+            "completed_at": "2026-12-08T21:53:18Z"
+          },
+          {
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-08T21:53:18Z",
+            "completed_at": "2026-12-08T21:54:15Z"
+          },
+          {
+            "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-08T21:54:15Z",
+            "completed_at": "2026-12-08T21:54:15Z"
+          },
+          {
+            "name": "Download only the delivered evaluator and its original receipt",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-08T21:54:15Z",
+            "completed_at": "2026-12-08T21:54:20Z"
+          },
+          {
+            "name": "Verify delivered bytes and three original 90-second cold GUI routes",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-08T21:54:20Z",
+            "completed_at": "2026-12-08T21:56:52Z"
+          },
+          {
+            "name": "Preserve independent archive inventory, negative controls and actual shutdown receipts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-08T21:56:52Z",
+            "completed_at": "2026-12-08T21:56:56Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13,
+            "started_at": "2026-12-08T21:56:56Z",
+            "completed_at": "2026-12-08T21:56:56Z"
+          },
+          {
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14,
+            "started_at": "2026-12-08T21:56:56Z",
+            "completed_at": "2026-12-08T21:56:57Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-08T21:56:57Z",
+            "completed_at": "2026-12-08T21:56:57Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/147845803602",
+        "labels": [
+          "windows-2022"
+        ],
+        "runner_id": 1000203867,
+        "runner_name": "GitHub Actions 1000203867",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      }
+    ]
+  },
+  "selected_whole_success": true,
+  "selected_expected_jobs": 7,
+  "selected_legitimate_skips": [
+    "native-build"
+  ],
+  "fresh_run_id": 48169863021,
+  "fresh_whole_success": false,
+  "fresh_state": "Still running at this snapshot; both producer jobs success and actual full163 reader joins pass.",
+  "fresh_producer_readbacks": [
+    {
+      "platform": "linux",
+      "job": 147844604005,
+      "log": {
+        "bytes": 371064,
+        "sha256": "5d951777c858a58007371c30924d72b1b3b7957cc3aef27d14fcd6c78d82716b"
+      },
+      "custody": [
+        {
+          "accepted_runtime_publication": false,
+          "build_source": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+          "candidate_source": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+          "candidate_tree": "009cde4ce9ccbf78ab95c74090cb088d5d1276bc",
+          "inputs": 163,
+          "native_sha256": "4972dd5a2addc801bf7fe35f35e168ca23aa9aa5bbe3e8faa56d1849d560bf0c",
+          "ok": true
+        }
+      ],
+      "artifact": [
+        "2026-12-08T21:58:42.2340205Z SHA256 digest of uploaded artifact zip is da68c9eca5453f6c7259f94ca9e4dae3cd4a877c408d4403f3e9afbfd166b9ef",
+        "2026-12-08T21:58:42.6188090Z Artifact cumulative-runtime-native-linux-48169863021-1 has been successfully uploaded! Final size is 2651618 bytes. Artifact ID is 16220648770"
+      ],
+      "artifact_api": {
+        "id": 16220648770,
+        "node_id": "MDg6QXJ0aWZhY3QxNjIyMDY0ODc3MA==",
+        "name": "cumulative-runtime-native-linux-48169863021-1",
+        "size_in_bytes": 2651618,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16220648770",
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16220648770/zip",
+        "expired": false,
+        "digest": "sha256:da68c9eca5453f6c7259f94ca9e4dae3cd4a877c408d4403f3e9afbfd166b9ef",
+        "created_at": "2026-12-08T21:58:42Z",
+        "updated_at": "2026-12-08T21:58:42Z",
+        "expires_at": "2027-03-08T21:51:21Z",
+        "workflow_run": {
+          "id": 48169863021,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "codex/admission-003-completion-003-wave-runtime-selection",
+          "head_sha": "75d74b9fe66c85b546d4a29d2137280f036b4fdc"
+        }
+      },
+      "independent_archive_download": false
+    },
+    {
+      "platform": "windows",
+      "job": 147844604395,
+      "log": {
+        "bytes": 350960,
+        "sha256": "a54e993d9eb47cc7316ead38e85aebd3e92fd043cd7e68ac0ca73f595be3e77e"
+      },
+      "custody": [
+        {
+          "accepted_runtime_publication": false,
+          "build_source": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+          "candidate_source": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+          "candidate_tree": "009cde4ce9ccbf78ab95c74090cb088d5d1276bc",
+          "inputs": 163,
+          "native_sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26",
+          "ok": true
+        }
+      ],
+      "artifact": [
+        "2026-12-08T21:56:37.1923933Z SHA256 digest of uploaded artifact zip is 656e516a5f8025eb9d60e634f92285ec321d3c7c97bf96eda004cfdc3d461862",
+        "2026-12-08T21:56:37.5587975Z Artifact cumulative-runtime-native-windows-48169863021-1 has been successfully uploaded! Final size is 2950725 bytes. Artifact ID is 16221703921"
+      ],
+      "artifact_api": {
+        "id": 16221703921,
+        "node_id": "MDg6QXJ0aWZhY3QxNjIyMTcwMzkyMQ==",
+        "name": "cumulative-runtime-native-windows-48169863021-1",
+        "size_in_bytes": 2950725,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16221703921",
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16221703921/zip",
+        "expired": false,
+        "digest": "sha256:656e516a5f8025eb9d60e634f92285ec321d3c7c97bf96eda004cfdc3d461862",
+        "created_at": "2026-12-08T21:56:37Z",
+        "updated_at": "2026-12-08T21:56:37Z",
+        "expires_at": "2027-03-08T21:51:21Z",
+        "workflow_run": {
+          "id": 48169863021,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "codex/admission-003-completion-003-wave-runtime-selection",
+          "head_sha": "75d74b9fe66c85b546d4a29d2137280f036b4fdc"
+        }
+      },
+      "independent_archive_download": false
+    }
+  ],
+  "scope": "Provider/raw producer log readback after executor outage; no new local archive downloads, independent ZIP hashes, application execution or stage eligibility claim.",
+  "stage": {
+    "eligible": false,
+    "reason": "Both runs are on isolated wave-runtime-selection branch. Original principal-branch staging requires later genuine principal-branch fresh and selected whole passes, after any authorized Draft advance."
+  },
+  "receipt_clock_utc": "2026-12-08 22:10:54 UTC",
+  "observation_time_scope": "API/job/log retrievals immediately preceding this receipt; individual provider timestamps retained in raw records."
+}

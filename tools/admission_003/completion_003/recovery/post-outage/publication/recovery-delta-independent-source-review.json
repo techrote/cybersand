@@ -1,0 +1,61 @@
+{
+  "schema": "cybersand.completion003.post-outage-recovery-independent-source-review.v1",
+  "reviewer": "publication_qualification",
+  "recorded_utc": "2026-12-08 22:13:09 UTC",
+  "verdict": "source_and_custody_review_pass",
+  "executed_tests": false,
+  "execution_limitation": "Executor HTTP502/unavailable; authored tests have not been run by this reviewer. Mandatory hosted tests precede both producer and independent reviewer.",
+  "files": [
+    {
+      "path": "tools/admission_003/completion_003/recovery/pack_post_outage.py",
+      "blob_sha": "ed312637a2e2bb748a0c7681dbde5806fecf1c29",
+      "bytes": 41807,
+      "sha256": "4964cea3256a43139ba0eb3106bdcf477a8910522289ca0f748dcef550564d02"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/test_pack_post_outage.py",
+      "blob_sha": "c1d70b5015ce62376fb8fdbd0be1b545159180dc",
+      "bytes": 22015,
+      "sha256": "f253df5082f85dda3cd03a0e69fb71108fae0c8085b82f19da4572bbe5c91f05"
+    },
+    {
+      "path": ".github/workflows/admission-003-completion-003-recovery.yml",
+      "blob_sha": "6244b9ff9984c33c05343f2bbd306291ae7f484f",
+      "bytes": 5508,
+      "sha256": "2d9d13322d1baf7c27596fa08ffe59fe27c396e71e64993232041e18b045391e"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post_outage_pins.json",
+      "blob_sha": "b88fad93deb26f1f4bdb7999756cc41b20a48d04",
+      "bytes": 2317,
+      "sha256": "93d24cbb70ba1f2863702852798da105fdd7ffa8e571d7898accbe51fa95e926"
+    }
+  ],
+  "reviewed_contracts": [
+    "Fixed G/N/75/fresh-aux/evidence source and tree pins; actual observer source distinct from all compiled/application identities.",
+    "Exactly four packer support paths over the frozen evidence head; original custody helper bytes unchanged from G and checked before import.",
+    "Actual producer run/head/event/route/branch/job/attempt + upload ID/name/digest + API artifact joins; retained successful producer from earlier attempt remains literal.",
+    "Original bounded download_artifacts independently hashes provider ZIP and checks CRC/safe extraction, with exact three-file payload and retained original ZIP.",
+    "Complete manifest bytes/modes/file inventory checked before extraction, after written extraction, and against recovered actual Git blobs.",
+    "Complete binary patches and additions/modifications/deletions join exact before/after trees; LFS pointers identified honestly without claiming runtime payload inclusion.",
+    "Fresh complete G-only bare seed without remotes/alternates/shallow/promisor, verifies absence of candidate/N/prior evidence heads before offline bundle recovery.",
+    "Git bundle exact G prerequisite and four refs, all recovered source/tree/object identities, no network after seed.",
+    "33 authored real-Git/archive/custody/refusal tests, including actual old-attempt producer/reviewer distinction, required in both hosted jobs."
+  ],
+  "budgets": {
+    "producer_declared_step_minutes": 56,
+    "reviewer_declared_step_minutes": 54,
+    "job_minutes": 60,
+    "operation_seconds": 1800,
+    "operation_step_minutes": 34,
+    "original_provider_shared_seconds": 540
+  },
+  "claims": {
+    "runtime_publication": false,
+    "admission": false,
+    "physical_acceptance": false,
+    "recovery_j_reauthenticated": false,
+    "original_runtime_or_application_gates_changed": false
+  },
+  "remaining": "Parent review/publication, actual hosted33 tests, actual package/extraction and independent provider acquisition/recovery must complete before recovery success is credited."
+}
