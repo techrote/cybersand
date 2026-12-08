@@ -42,13 +42,13 @@ def validate(workflow):
              + policy.watchdog_seconds("aggregate_headroom_seconds")),
         ("windows-domain-abba", "Observe same-host original seed frames with balanced domain arms", execution_seconds([imp, 1200])),
         ("windows-originals", "Execute original cases with explicit variant selection and full watchdogs",
-         max(execution_seconds([imp, *([ordinary] * 6)]), execution_seconds([imp, *([graphical] * 3)]),
+         max(execution_seconds([imp, *([ordinary] * 6)]), execution_seconds([imp, *([graphical] * 7)]),
              execution_seconds([imp, policy.complex_process_seconds(), policy.complex_process_seconds()]), execution_seconds([imp, 600]),
              execution_seconds([imp, 1200]), execution_seconds([imp, 180, 1200]))),
         ("linux-originals", "Execute unchanged original graphical Mature first with literal 1200-second case deadline",
          execution_seconds([imp, 1200])),
         ("linux-originals", "Execute original and added Linux controls",
-         max(execution_seconds([imp, *([ordinary] * 6)]), execution_seconds([imp, *([graphical] * 3)]),
+         max(execution_seconds([imp, *([ordinary] * 6)]), execution_seconds([imp, *([graphical] * 7)]),
              execution_seconds([imp, policy.complex_process_seconds(), policy.complex_process_seconds()]))),
     )
     for job_id, name, needed in scopes:

@@ -131,7 +131,10 @@ from a locally rebuilt compiler-drift library.
 & $Godot --headless --path godot --script tests/test_palette_material_domain.gd
 & $Godot --path godot --rendering-method gl_compatibility --rendering-driver opengl3_angle --audio-driver Dummy --script tests/test_palette_material_domain_render.gd -- --material-domain-smoke
 & $Godot --path godot --rendering-method gl_compatibility --rendering-driver opengl3_angle --audio-driver Dummy --script tests/test_palette_material_domain_render.gd
-& $Godot --path godot --rendering-method gl_compatibility --rendering-driver opengl3_angle --audio-driver Dummy --script tests/test_palette_material_domain_render.gd -- --material-domain-mask-coverage
+foreach ($Batch in 1..5) {
+  & $Godot --path godot --rendering-method gl_compatibility --rendering-driver opengl3_angle --audio-driver Dummy --script tests/test_palette_material_domain_render.gd -- --material-domain-mask-coverage "--material-domain-mask-batch=$Batch"
+  if ($LASTEXITCODE -ne 0) { throw "Material-domain batch $Batch failed" }
+}
 ```
 
 The smoke population has two rows. The full supplemental population has 59 rows:
@@ -149,6 +152,28 @@ instructions, explicit Mercury material33/flair40 and both full histories. The
 observed mask must equal the requested mask. Together these populations exercise
 all 31 derived compiler variants; they do not widen the original numerical
 oracle or change the default 59-row registration.
+
+The original single26 case on candidate `d63c051b6fbb873810eebf731363e3a596a0982f`
+timed out at 1200.001 seconds after 24 exact/adverse rows. Its observed first
+draws alone totalled 1088.434 seconds. That failure remains historical evidence;
+the unbatched `--material-domain-mask-coverage` command still reproduces its
+population. Admission now registers these five separate cases, each with the
+unchanged literal 1200-second graphical deadline:
+
+| Batch suffix | Exact masks | Original row ordinals |
+|---|---|---|
+| `masks_batch1_render` | 0, 1, 2, 3, 4, 5 | 0–5 |
+| `masks_batch2_render` | 6, 7, 8, 9, 10 | 6–10 |
+| `masks_batch3_render` | 11, 12, 13, 14, 16 | 11–15 |
+| `masks_batch4_render` | 17, 18, 19, 20, 21 | 16–20 |
+| `masks_batch5_render` | 22, 24, 25, 26, 28 | 21–25 |
+
+Every case name starts `test_palette_material_domain_`. Both Windows and Linux
+registrations require graphical execution. The fixture keeps each original row
+ordinal for current/previous image phases, shader time and transparency. A batch
+footer declares its batch number, the total additional population of26, and its
+original ordinals; the aggregate must retain all five complete successful batches.
+No row, first-frame comparison, negative control or HDR tolerance is removed.
 
 The original 34/12/139/32 source/contract controls, sampling4/24,
 prepass/history populations, strict106/212, actual Main60, portable launch90 and

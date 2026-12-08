@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Linux observer executions and Win32 API stubs; no Windows timing claim."""
 import os
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import shutil
 import subprocess
 import time
 import tempfile
 import unittest
+from unittest.mock import patch
 import instrument
 import readback
 import owned_call
@@ -38,6 +39,22 @@ class PollDiagnosticControls(unittest.TestCase):
         raw=(instrument.ROOT/instrument.HEADER).read_bytes()
         self.assertIn(b"kMaximumWorkerPollDelayUsec = 1'000'000",instrument.patched_header(raw))
         with self.assertRaises(ValueError): instrument.patched_header(raw+b"\n")
+    def test_linux_producer_and_windows_consumer_share_exact_git_path_keys(self):
+        class WindowsFile(PureWindowsPath):
+            def is_file(self): return True
+        windows_root=PureWindowsPath("D:/a/cybersand/cybersand")
+        actual=list(instrument.HERE.glob("*"))
+        expected=instrument.observer_inputs(instrument.ROOT,actual)
+        windows_files=[WindowsFile(windows_root / path) for path in expected]
+        original_digest=instrument.digest
+        def read_windows(path):
+            return original_digest(instrument.ROOT / path.relative_to(windows_root).as_posix())
+        with patch.object(instrument,"digest",side_effect=read_windows):
+            observed=instrument.observer_inputs(windows_root,windows_files)
+        self.assertEqual(observed,expected)
+        self.assertTrue(all("\\" not in path for path in observed))
+        with patch.object(instrument,"digest",return_value="0"*64):
+            self.assertNotEqual(instrument.observer_inputs(windows_root,windows_files),expected)
     def test_existing_api_failure_and_lifetime_suite_on_instrumented_branch(self):
         original=(instrument.ROOT/"native/tests/test_worker_poll_wait_win32.cpp").read_text()
         source="#include <cstdint>\nstd::uint32_t GetLastError() { return 123; }\n"+original

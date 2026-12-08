@@ -99,6 +99,41 @@ class ScopeControls(unittest.TestCase):
         details[1]["domain"]["absent_families"] = 0
         with self.assertRaises(ValueError): candidate.validate_domain_render(raw(), True)
 
+    def test_five_batches_cover_every_original_mask_once_with_unchanged_ordinals(self):
+        original=sorted(set(range(32))-{31,30,29,27,23,15})
+        combined=[mask for values in candidate.MASK_BATCHES.values() for mask in values]
+        self.assertEqual(combined,original)
+        self.assertEqual(len(candidate.RENDER_CONTROLS),7)
+        self.assertEqual(len(candidate.MASK_CASES),5)
+        for batch,masks in candidate.MASK_BATCHES.items():
+            footer={"rows":len(masks),"exact_rows":len(masks),"adverse_rows":len(masks),"failures":0,
+                "smoke_only":False,"additional_mask_coverage":True,"driver":"opengl3_angle",
+                "additional_mask_batch":batch,"additional_mask_population":26,
+                "mask_population_indices":[original.index(mask) for mask in masks]}
+            details=[{"name":"mask_"+str(mask),"exact":True,"adverse_control_differs":True,
+                "domain":{"active":mask!=0,"absent_families":mask},
+                "variant":{"variant":"angle_bounded_crossfade","program_specialization":"material_domain" if mask else "none"}}
+                for mask in masks]
+            def raw():
+                return ("PALETTE_MATERIAL_DOMAIN_RENDER_RESULT "+json.dumps(footer)+"\n"
+                    +"FOUNDATION_HDR_READBACK_CONTROL "+json.dumps({"ok":True,"pixels":10,"differences":[],"format":11,"error":""})+"\n"
+                    +"\n".join("PALETTE_MATERIAL_DOMAIN_RENDER_ROW "+json.dumps(row) for row in details))
+            self.assertEqual(len(candidate.validate_domain_render(raw(),True,batch)["rows"]),len(masks))
+            with self.assertRaises(ValueError): candidate.validate_domain_render(raw(),True)
+            footer["mask_population_indices"]=list(reversed(footer["mask_population_indices"]))
+            with self.assertRaises(ValueError): candidate.validate_domain_render(raw(),True,batch)
+            footer["mask_population_indices"]=[original.index(mask) for mask in masks]
+            footer["additional_mask_population"]=25
+            with self.assertRaises(ValueError): candidate.validate_domain_render(raw(),True,batch)
+            footer["additional_mask_population"]=26
+            footer["additional_mask_batch"]=batch % 5 + 1
+            with self.assertRaises(ValueError): candidate.validate_domain_render(raw(),True,batch)
+            footer["additional_mask_batch"]=batch
+            details[0]["name"]="mask_31"
+            details[0]["domain"]={"active":True,"absent_families":31}
+            details[0]["variant"]["program_specialization"]="material_domain"
+            with self.assertRaises(ValueError): candidate.validate_domain_render(raw(),True,batch)
+
     def test_default_on_off_cannot_alias_after_startup_policy_change(self):
         self.assertEqual(candidate.material_domain_environment("default"), {})
         self.assertEqual(candidate.material_domain_environment("off"), {"CYBERSAND_PALETTE_MATERIAL_DOMAIN":"0"})

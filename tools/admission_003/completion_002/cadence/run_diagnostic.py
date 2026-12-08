@@ -34,7 +34,7 @@ def authenticate_diagnostic(directory, source):
     require(value.get("original_header_sha256") == instrument.ORIGINAL_SHA256
         and value.get("patched_header_sha256") == instrument.hashlib.sha256(instrument.patched_header((ROOT / instrument.HEADER).read_bytes())).hexdigest(),
         "Diagnostic patch identity differs")
-    expected = {str(p.relative_to(ROOT)):runner.sha256(p) for p in HERE.glob("*") if p.is_file()}
+    expected = instrument.observer_inputs(ROOT, HERE.glob("*"))
     require(value.get("observer_inputs") == expected, "Diagnostic tool inputs differ")
     for key in ("dll", "benchmark"):
         entry = value[key]

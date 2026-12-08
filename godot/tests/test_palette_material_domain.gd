@@ -110,7 +110,10 @@ func run() -> void:
 
 	var native_available := ClassDB.class_exists("CyberNativeCellWorld") and ClassDB.class_has_method("CyberNativeCellWorld", "presentation_material_domain")
 	expect(native_available, "current native domain helper required for lifecycle controls")
-	if native_available: test_certificate()
+	if native_available:
+		test_certificate()
+		test_repeated_binding()
+		test_binding_transfer()
 	print("PALETTE_MATERIAL_DOMAIN_RESULT ", JSON.stringify({"checks":checks,"failures":failures,"native_domain":native_available,
 		"source_sha256":Palette.code.sha256_text(),"scope":"source transform and owned publication controls; not rendered pixels or cold startup"}))
 	quit(1 if failures else 0)
@@ -185,3 +188,147 @@ func test_certificate() -> void:
 	expect(proof.publish(current, plane([0, 2, 3, 58])), "nested actual upload still occurs")
 	expect(proof.pair_domain(current, current).is_empty(), "nested resource write cannot certify")
 	proof.retire()
+
+
+func test_binding_transfer() -> void:
+	for channels: int in [1, 2]:
+		var proof := Certificate.new()
+		var initial := plane([0, 2, 3, 58], channels)
+		var current := proof.create_texture(initial)
+		var previous := proof.create_texture(initial)
+		var materials: Array[ShaderMaterial] = []
+		var drawables: Array[TextureRect] = []
+		for index: int in range(2):
+			var material := ShaderMaterial.new()
+			material.shader = Selector.palette_for_driver(Palette, "opengl3_angle")
+			material.set_shader_parameter("current_world_texture", current)
+			material.set_shader_parameter("previous_world_texture", previous)
+			material.set_shader_parameter("world_size_px", Vector2(current.get_size()))
+			var drawable := TextureRect.new()
+			drawable.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			drawable.texture = current
+			drawable.material = material
+			materials.append(material)
+			drawables.append(drawable)
+		expect(proof.bind(materials[0], drawables[0], current, previous, "opengl3_angle"), "first consumer admits")
+		expect(not proof.bind(materials[1], drawables[1], current, previous, "opengl3_angle")
+			and not proof.status().active and Selector.material_domain_identity(materials[0].shader).is_empty()
+			and Selector.material_domain_identity(materials[1].shader).is_empty(), "consumer transfer restores old binding and refuses new admission")
+		expect(proof.bind(materials[1], drawables[1], current, previous, "opengl3_angle"), "explicit later complete admission can transfer consumer")
+		expect(proof.publish(previous, plane([167, 168, 197, 58], channels))
+			and Selector.material_domain_identity(materials[0].shader).is_empty()
+			and Selector.material_domain_identity(materials[1].shader).is_empty(), "publication cannot leave either consumer on stale specialization")
+		expect(proof.bind(materials[1], drawables[1], current, previous, "opengl3_angle"), "changed full pair readmits current consumer")
+		var custom := Shader.new()
+		custom.code = "shader_type canvas_item; void fragment() { COLOR = vec4(0.25); }"
+		var reentered := [true]
+		var on_revoked := func() -> void:
+			reentered[0] = proof.bind(materials[0], drawables[0], current, previous, "opengl3_angle")
+			materials[0].shader = custom
+		proof.revoked.connect(on_revoked)
+		expect(not proof.bind(materials[0], drawables[0], current, previous, "opengl3_angle")
+			and not reentered[0] and materials[0].shader == custom
+			and Selector.material_domain_identity(materials[1].shader).is_empty(), "transfer cannot continue through revoked listener mutations or reentry")
+		expect(not proof.bind(materials[0], drawables[0], current, previous, "opengl3_angle")
+			and materials[0].shader == custom, "transferred caller custom resource remains intact")
+		proof.revoked.disconnect(on_revoked)
+		proof.retire()
+		for drawable: TextureRect in drawables: drawable.free()
+
+func test_repeated_binding() -> void:
+	# Exercise live adverse changes after a binding has already been reused.
+	# Each refusal must restore the complete programme before a subsequent draw.
+	for channels: int in [1, 2]:
+		var proof := Certificate.new()
+		var initial := plane([0, 2, 3, 58], channels)
+		var current := proof.create_texture(initial)
+		var previous := proof.create_texture(initial)
+		var material := ShaderMaterial.new()
+		material.shader = Selector.palette_for_driver(Palette, "opengl3_angle")
+		material.set_shader_parameter("current_world_texture", current)
+		material.set_shader_parameter("previous_world_texture", previous)
+		material.set_shader_parameter("world_size_px", Vector2(current.get_size()))
+		var drawable := TextureRect.new()
+		drawable.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		drawable.texture = current
+		drawable.material = material
+		var repeated := true
+		for index: int in range(32):
+			repeated = proof.bind(material, drawable, current, previous, "opengl3_angle", "startup") and repeated
+		expect(repeated and proof.status().absent_families == 31, "repeated owned binding R%d" % channels)
+		material.set_shader_parameter("world_size_px", Vector2(9, 1))
+		expect(not proof.bind(material, drawable, current, previous, "opengl3_angle") and not proof.status().active,
+			"reused binding still checks world extent")
+		material.set_shader_parameter("world_size_px", Vector2(current.get_size()))
+		expect(proof.bind(material, drawable, current, previous, "opengl3_angle"), "restored extent readmits")
+		drawable.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		expect(not proof.bind(material, drawable, current, previous, "opengl3_angle") and not proof.status().active,
+			"reused binding still checks nearest sampling")
+		drawable.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		expect(proof.bind(material, drawable, current, previous, "opengl3_angle"), "nearest sampling readmits")
+		for parameter: String in ["current_world_texture", "previous_world_texture"]:
+			material.set_shader_parameter(parameter, previous if parameter == "current_world_texture" else current)
+			expect(not proof.bind(material, drawable, current, previous, "opengl3_angle") and not proof.status().active,
+				"reused binding still checks " + parameter)
+			material.set_shader_parameter(parameter, current if parameter == "current_world_texture" else previous)
+			expect(proof.bind(material, drawable, current, previous, "opengl3_angle"), "restored sampler readmits")
+		drawable.texture = previous
+		expect(not proof.bind(material, drawable, current, previous, "opengl3_angle") and not proof.status().active,
+			"reused binding still checks drawable texture")
+		drawable.texture = current
+		expect(proof.bind(material, drawable, current, previous, "opengl3_angle"), "restored drawable readmits")
+		expect(not proof.bind(material, drawable, current, previous, "opengl3_angle", "off") and not proof.status().active,
+			"reused binding cannot retain specialization after off")
+		expect(proof.bind(material, drawable, current, previous, "opengl3_angle", "startup"), "startup readmits complete eligible pair")
+		expect(not proof.bind(material, drawable, current, previous, "opengl3") and not proof.status().active,
+			"reused binding cannot cross renderer contract")
+		expect(proof.bind(material, drawable, current, previous, "opengl3_angle"), "ANGLE contract readmits")
+		var listener := func() -> void: pass
+		material.changed.connect(listener)
+		expect(not proof.bind(material, drawable, current, previous, "opengl3_angle") and not proof.status().active,
+			"reused binding rejects new material callbacks")
+		material.changed.disconnect(listener)
+		expect(proof.bind(material, drawable, current, previous, "opengl3_angle"), "removed material callback readmits")
+		var selected: Shader = material.shader
+		selected.changed.disconnect(proof._selected_shader_changed)
+		expect(proof.bind(material, drawable, current, previous, "opengl3_angle")
+			and selected.changed.is_connected(proof._selected_shader_changed), "missing selected observer is readmitted and restored")
+		selected.code += "\n// changed after repeated binding\n"
+		expect(not proof.status().active and not proof.bind(material, drawable, current, previous, "opengl3_angle")
+			and material.shader == selected and selected.code.ends_with("// changed after repeated binding\n"),
+			"reconnected selected observer preserves caller code and revokes immediately")
+		material.shader = Selector.palette_for_driver(Palette, "opengl3_angle")
+		expect(proof.bind(material, drawable, current, previous, "opengl3_angle"), "explicit canonical replacement readmits")
+		selected = material.shader
+		selected.set_meta(Selector.MATERIAL_DOMAIN_META, 15)
+		expect(not proof.bind(material, drawable, current, previous, "opengl3_angle") and not proof.status().active,
+			"metadata mutation cannot inherit an earlier identity")
+		material.shader = Selector.palette_for_driver(Palette, "opengl3_angle")
+		expect(proof.bind(material, drawable, current, previous, "opengl3_angle"), "canonical identity can be reconstructed")
+		Palette.changed.disconnect(proof._source_shader_changed)
+		expect(proof.bind(material, drawable, current, previous, "opengl3_angle")
+			and Palette.changed.is_connected(proof._source_shader_changed), "missing source observer is readmitted and restored")
+		var live_source: Shader = Palette
+		var canonical_code: String = live_source.code
+		live_source.code += "\n// live source edit after reuse\n"
+		expect(not proof.status().active and not proof.bind(material, drawable, current, previous, "opengl3_angle")
+			and Selector.source_shader(material.shader) == Palette, "reconnected source observer preserves live source and revokes")
+		live_source.code = canonical_code
+		material.shader = Selector.palette_for_driver(Palette, "opengl3_angle")
+		expect(proof.bind(material, drawable, current, previous, "opengl3_angle"), "canonical source restoration readmits")
+		expect(proof.publish(previous, plane([167, 168, 197, 58], channels)) and not proof.status().active,
+			"owned previous publication revokes reused binding before upload")
+		expect(not proof.bind(material, drawable, current, previous, "opengl3_angle", "startup") and not proof.status().active,
+			"previous-only family cannot reuse startup binding")
+		expect(proof.bind(material, drawable, current, previous, "opengl3_angle")
+			and proof.bind(material, drawable, current, previous, "opengl3_angle")
+			and proof.status().absent_families == 15, "diagnostic reuse tracks new complete pair mask")
+		previous.update(initial)
+		expect(not proof.status().active and proof.pair_domain(current, previous).is_empty(),
+			"foreign previous update still revokes synchronously")
+		expect(proof.publish(previous, initial) and proof.bind(material, drawable, current, previous, "opengl3_angle", "startup"),
+			"full previous recertification restores eligible binding")
+		proof.retire()
+		expect(not proof.status().active and Selector.material_domain_identity(material.shader).is_empty(),
+			"retirement restores complete program after repeated binds")
+		drawable.free()

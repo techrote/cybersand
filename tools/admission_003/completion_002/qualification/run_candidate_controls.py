@@ -28,16 +28,19 @@ import probe_foundation_display_split as presentation
 import coverage_inventory as coverage
 from isolated_cli import fresh_environment
 
-CONTROLS = (
+SOURCE_CONTROLS = (
     "test_palette_shader_compile_bounds", "test_palette_rendering_contract",
     "test_palette_full_history_variant", "test_palette_fragment_source_contract",
     "test_presentation_material_domain", "test_palette_material_domain",
-    "test_palette_material_domain_render", "test_palette_material_domain_masks_render",
-    "test_palette_side_alpha_transport_render",
-    "test_liquid_default_resource_lifetime", "test_liquid_desktop_default_host",
 )
-GROUPS = {"source-controls": CONTROLS[:6], "render-controls": CONTROLS[6:9],
-          "liquid": CONTROLS[9:], "liquid-repeat": ("test_liquid_desktop_default_host",)}
+MASK_BATCHES = {1: (0, 1, 2, 3, 4, 5), 2: (6, 7, 8, 9, 10), 3: (11, 12, 13, 14, 16),
+                4: (17, 18, 19, 20, 21), 5: (22, 24, 25, 26, 28)}
+MASK_CASES = {f"test_palette_material_domain_masks_batch{index}_render": index for index in MASK_BATCHES}
+RENDER_CONTROLS = ("test_palette_material_domain_render", *MASK_CASES, "test_palette_side_alpha_transport_render")
+LIQUID_CONTROLS = ("test_liquid_default_resource_lifetime", "test_liquid_desktop_default_host")
+CONTROLS = (*SOURCE_CONTROLS, *RENDER_CONTROLS, *LIQUID_CONTROLS)
+GROUPS = {"source-controls": SOURCE_CONTROLS, "render-controls": RENDER_CONTROLS,
+          "liquid": LIQUID_CONTROLS, "liquid-repeat": ("test_liquid_desktop_default_host",)}
 
 
 def require(value, message):
@@ -79,12 +82,14 @@ def source_identity(expected):
             "inputs": windows.tested_inputs(ROOT)}
 
 
-def validate_domain_render(raw, mask_coverage=False):
+def validate_domain_render(raw, mask_coverage=False, batch=None):
     prefix = "PALETTE_MATERIAL_DOMAIN_RENDER_RESULT "
     rows = [json.loads(line.removeprefix(prefix)) for line in raw.splitlines() if line.startswith(prefix)]
     require(len(rows) == 1, "Missing material-domain terminal result")
     result = rows[0]
-    count = 26 if mask_coverage else 59
+    require(batch is None or batch in MASK_BATCHES, "Unregistered material-domain mask batch")
+    require(batch is None or mask_coverage, "Additional mask batch requires its exact population")
+    count = len(MASK_BATCHES[batch]) if batch else 26 if mask_coverage else 59
     require(result.get("rows") == result.get("exact_rows") == result.get("adverse_rows") == count
             and result.get("failures") == 0 and result.get("smoke_only") is False
             and result.get("additional_mask_coverage", False) is mask_coverage,
@@ -102,7 +107,12 @@ def validate_domain_render(raw, mask_coverage=False):
                     if row.get("domain", {}).get("active") is True else "none") for row in details),
             "Original precision contract or actual program specialization differs")
     if mask_coverage:
-        expected = set(range(32)) - {31, 30, 29, 27, 23, 15}
+        population = sorted(set(range(32)) - {31, 30, 29, 27, 23, 15})
+        expected = set(MASK_BATCHES[batch]) if batch else set(population)
+        if batch:
+            require(result.get("additional_mask_batch") == batch and result.get("additional_mask_population") == 26
+                and result.get("mask_population_indices") == [population.index(mask) for mask in MASK_BATCHES[batch]],
+                "Additional batch lost original complete-population ordinals")
         require({row.get("domain", {}).get("absent_families") for row in details} == expected,
                 "Additional compiled-mask population changed")
         require(all(row.get("name") == "mask_" + str(row["domain"]["absent_families"])
@@ -265,10 +275,10 @@ def main(argv=None):
                 if case.name == "test_liquid_desktop_default_host":
                     entry["liquid_natural_completion"] = validate_liquid_host(
                         (directory / record["log"]).read_text(encoding="utf-8", errors="replace"), record)
-                if (index and case.name in ("test_palette_material_domain_render", "test_palette_material_domain_masks_render")
+                if (index and case.name in ("test_palette_material_domain_render", *MASK_CASES)
                         and args.platform == "windows" and not failed):
                     entry["numerical"] = validate_domain_render((directory / record["log"]).read_text(encoding="utf-8", errors="replace"),
-                        mask_coverage=case.name.endswith("_masks_render"))
+                        mask_coverage=case.name in MASK_CASES, batch=MASK_CASES.get(case.name))
                 ready = directory / "installed-world.json"
                 if ready.is_file():
                     entry["installed_world"] = json.loads(ready.read_text(encoding="utf-8"))

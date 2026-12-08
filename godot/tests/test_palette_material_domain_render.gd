@@ -6,6 +6,16 @@ extends "res://tests/probe_foundation_palette_sampling.gd"
 const DomainCertificate = preload("res://scripts/palette_material_domain_certificate.gd")
 const DomainSource = preload("res://scripts/palette_material_domain_variant.gd")
 const QualificationContext = preload("res://tests/palette_qualification_context.gd")
+## These are independent admission units, each retaining the literal 1200-second
+## graphical deadline. The former single26 case exceeded that deadline on ANGLE;
+## its CLI is retained for reproducing the failure, never reclassified as passed.
+const MASK_BATCHES: Array = [
+	[0, 1, 2, 3, 4, 5],
+	[6, 7, 8, 9, 10],
+	[11, 12, 13, 14, 16],
+	[17, 18, 19, 20, 21],
+	[22, 24, 25, 26, 28],
+]
 
 
 func domain_plane(kind: String, phase: int) -> Image:
@@ -44,6 +54,23 @@ func domain_plane(kind: String, phase: int) -> Image:
 
 
 func run() -> void:
+	var user_args := OS.get_cmdline_user_args()
+	var smoke: bool = "--material-domain-smoke" in user_args
+	var mask_coverage: bool = "--material-domain-mask-coverage" in user_args
+	var mask_batch := 0
+	var batch_arguments := 0
+	for argument: String in user_args:
+		if not argument.begins_with("--material-domain-mask-batch="): continue
+		batch_arguments += 1
+		var value := argument.trim_prefix("--material-domain-mask-batch=")
+		check(value.is_valid_int() and str(int(value)) == value, "canonical integer mask batch")
+		mask_batch = int(value)
+		check(mask_batch >= 1 and mask_batch <= MASK_BATCHES.size(), "registered mask batch range")
+	check(batch_arguments <= 1 and (batch_arguments == 0 or mask_coverage), "batch selects only additional mask coverage once")
+	check(not (smoke and mask_coverage), "smoke and additional mask coverage are separate populations")
+	if failures:
+		quit(1)
+		return
 	if DisplayServer.get_name() == "headless":
 		check(false, "actual renderer required")
 		quit(1)
@@ -73,18 +100,19 @@ func run() -> void:
 	var trail_image := Image.create(WORLD.x, WORLD.y, false, Image.FORMAT_RGH)
 	trail_image.fill(Color(0.05, 0.03, 0, 1))
 	trail = ImageTexture.create_from_image(trail_image)
-	var smoke: bool = "--material-domain-smoke" in OS.get_cmdline_user_args()
-	var mask_coverage: bool = "--material-domain-mask-coverage" in OS.get_cmdline_user_args()
-	check(not (smoke and mask_coverage), "smoke and additional mask coverage are separate populations")
 	var cases: Array[Dictionary] = []
 	if mask_coverage:
 		# The unchanged default59 covers these six masks. This separate population
 		# exercises the other25 compiled variants plus actual full-program fallback.
+		var population_index := 0
 		for absent: int in range(32):
 			if absent in [31,30,29,27,23,15]: continue
 			var kind := "mask_%d" % absent
-			cases.append({"name":kind,"kind":kind,"absent":absent,"edit":true,
-				"mercury_flair40":true,"water":float(absent%3),"blend":0.375})
+			if mask_batch == 0 or absent in MASK_BATCHES[mask_batch - 1]:
+				cases.append({"name":kind,"kind":kind,"absent":absent,"edit":true,
+					"population_index":population_index,
+					"mercury_flair40":true,"water":float(absent%3),"blend":0.375})
+			population_index += 1
 	else:
 		for kind: String in ["legacy", "building", "exotic", "living", "laboratory", "megaflora"]:
 			if smoke and kind != "legacy": continue
@@ -101,9 +129,14 @@ func run() -> void:
 	var index := 0
 	var adverse_rows := 0
 	var exact_rows := 0
+	var mask_population_indices: Array[int] = []
 	for row: Dictionary in cases:
-		check(proof.publish(current,domain_plane(row.kind,index)), "current owned publication")
-		check(proof.publish(previous,domain_plane(row.get("previous_kind",row.kind),index+1)), "previous owned publication")
+		# Batching must not alter any population input: phase, history, shader time
+		# and transparency retain the original26 row's global ordinal.
+		var population_index: int = row.get("population_index", index)
+		if mask_coverage: mask_population_indices.append(population_index)
+		check(proof.publish(current,domain_plane(row.kind,population_index)), "current owned publication")
+		check(proof.publish(previous,domain_plane(row.get("previous_kind",row.kind),population_index+1)), "previous owned publication")
 		var edited := program_image.duplicate()
 		if row.get("edit",false):
 			# Arbitrary live custom LUT flair/colour/alpha/emission is deliberately
@@ -113,11 +146,11 @@ func run() -> void:
 				var flair := 40.0 if id == 33 and row.get("mercury_flair40",false) else float(id % 51)
 				edited.set_pixel(3,id,Color(1.75,0.65,0.25,flair))
 		program.update(edited)
-		row["time"] = 1.25 + index * 0.375
+		row["time"] = 1.25 + population_index * 0.375
 		row["camera"] = Vector2(-0.375,0.625)
 		row["native_mapping"] = true
 		row["fitted"] = Vector4(0.035,0.055,0.905,0.88)
-		row["transparent"] = index % 2 != 0
+		row["transparent"] = population_index % 2 != 0
 		for arm: String in targets: configure(targets[arm],row)
 		var admitted := proof.bind(targets.Candidate.material,targets.Candidate.drawable,current,previous,Selector.ANGLE_DRIVER_NAME)
 		check(admitted == (row.get("absent",1) != 0), "exact variant admission or complete fallback: "+row.name)
@@ -138,9 +171,12 @@ func run() -> void:
 		print("PALETTE_MATERIAL_DOMAIN_RENDER_ROW ",JSON.stringify(comparison))
 		index += 1
 	proof.retire()
-	check(index == (26 if mask_coverage else (2 if smoke else 59)),"complete supplemental population")
+	var expected_rows: int = MASK_BATCHES[mask_batch - 1].size() if mask_batch else (26 if mask_coverage else (2 if smoke else 59))
+	check(index == expected_rows,"complete supplemental population")
 	print("PALETTE_MATERIAL_DOMAIN_RENDER_RESULT ",JSON.stringify({"failures":failures,"rows":index,
 		"exact_rows":exact_rows,"adverse_rows":adverse_rows,"smoke_only":smoke,"additional_mask_coverage":mask_coverage,
+		"additional_mask_batch":mask_batch,"additional_mask_population":26 if mask_coverage else 0,
+		"mask_population_indices":mask_population_indices,
 		"source_sha256":Palette.code.sha256_text(),"driver":RenderingServer.get_current_rendering_driver_name(),
 		"adapter":RenderingServer.get_video_adapter_name(),"forced_angle_source":true,
 		"readback":"unchanged lossless_rgba16f_via_packed_rgba8", "timing_scope":"diagnostic draw/readback; no startup or performance credit"}))

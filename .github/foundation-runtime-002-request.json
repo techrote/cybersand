@@ -1,7 +1,9 @@
 {
-  "checkpoint": "P4",
-  "purpose": "Fresh pinned runtimes and compiler-free portable evaluator for explicit base-level palette sampling, retaining the full production presentation contract",
+  "checkpoint": "ADMISSION-003-COMPLETION-002 candidate4",
+  "application_parent_commit": "346fa1efd497fa75455ee7eeb9c7d78f80724fb2",
+  "application_parent_tree": "2be73a2e774f842a3d2ff8b2dc550a451ed32fff",
+  "purpose": "Produce new exact-source pinned native and application artifacts and the original portable evaluator; retain original independent archive, extracted-registry and60/90 installed-world gates. Committed input selection is separately qualified, and fresh input custody is not final publication or owner acceptance.",
   "disposition": "Experimental / Draft / HOLD",
-  "source": "workflow github.sha; do not reuse earlier source receipts",
-  "requested_utc": "2026-12-06T08:34:00Z"
+  "source": "Every receipt must identify workflow github.sha; parent identities are comparison anchors only. No earlier receipt qualifies this source.",
+  "requested_utc": "2026-12-08T03:46:06.271807+00:00"
 }

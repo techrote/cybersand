@@ -26,6 +26,13 @@ def cancel(signum, frame):
     raise owned_call.ProcessCancelled("Diagnostic source operation cancelled")
 
 
+def observer_inputs(root, files):
+    # This receipt crosses the Linux producer / Windows consumer boundary.
+    # Content bytes remain exact; only repository-relative path separators are
+    # canonical, as they are in the Git tree and original artifact manifests.
+    return {path.relative_to(root).as_posix(): digest(path) for path in files if path.is_file()}
+
+
 def patched_header(raw):
     require(hashlib.sha256(raw).hexdigest() == ORIGINAL_SHA256, "Original polling implementation changed; re-review diagnostic patch")
     text = raw.decode()
@@ -60,7 +67,7 @@ def build(args):
     require(os.name != "nt", "Use the existing pinned Linux-hosted cross-build toolchain")
     out = args.output.resolve(); out.mkdir(parents=True, exist_ok=False)
     header = ROOT / HEADER; original = header.read_bytes(); patched = patched_header(original)
-    tool_inputs = {str(p.relative_to(ROOT)):digest(p) for p in HERE.glob("*") if p.is_file()}
+    tool_inputs = observer_inputs(ROOT, HERE.glob("*"))
     report = {"schema":"cybersand.poll-diagnostic-build.v1", "diagnostic_only":True,
         "production_native_candidate":False, "source":args.expected_source, "tree":tree,
         "original_header_sha256":digest(header), "patched_header_sha256":hashlib.sha256(patched).hexdigest(),

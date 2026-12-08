@@ -290,17 +290,19 @@ def discover_cases(root: Path = ROOT) -> list[Case]:
         )
         for name in ("profile_native_world", "profile_scheduler")
     ]
-    # Separate population of the same immutable graphical fixture: the original
-    # default 59 rows remain unchanged, and this registered 26-row case covers
-    # the other 25 compiled material-domain masks plus full-program fallback.
-    # Discover only when its source fixture exists, as for the test_*.gd scan.
+    # The original default59 remains unchanged. The additional26 population
+    # completed24 exact rows before its historical single-process1200s timeout;
+    # five bounded cases now cover every same row with its global inputs intact.
+    # Keep each original graphical1200s deadline; do not count the failed former
+    # test_palette_material_domain_masks_render identity as a successful batch.
     if (root / "godot/tests/test_palette_material_domain_render.gd").is_file():
-        variant_name = "test_palette_material_domain_masks_render"
-        cases.append(Case(variant_name,
-            ("--script", "res://tests/test_palette_material_domain_render.gd", "--",
-             "--material-domain-mask-coverage"),
-            execution_policy.case_seconds(variant_name, True),
-            _weight(variant_name, profile=profile, root=root), requires_display=True))
+        for batch in range(1, 6):
+            variant_name = f"test_palette_material_domain_masks_batch{batch}_render"
+            cases.append(Case(variant_name,
+                ("--script", "res://tests/test_palette_material_domain_render.gd", "--",
+                 "--material-domain-mask-coverage", f"--material-domain-mask-batch={batch}"),
+                execution_policy.case_seconds(variant_name, True),
+                _weight(variant_name, profile=profile, root=root), requires_display=True))
     cases.append(Case("scene", ("--quit-after", "180"), execution_policy.watchdog_seconds("graphical_case_seconds"), _weight("scene", profile=profile, root=root)))
     names = [case.name for case in cases]
     if len(names) != len(set(names)):

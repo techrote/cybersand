@@ -101,8 +101,8 @@ PUBPRES_STOCK_GRAPHICAL_CASES = WORKBENCH_WATER_GRAPHICAL_CASES | frozenset(FULL
 # The material-domain differential uses actual ANGLE and the original lossless
 # HDR readback. It is an applicable Windows pixel gate as well as a Linux gate;
 # the general historical exclusion of unregistered rendered cases cannot omit it.
-PALETTE_GRAPHICAL_CASES = frozenset({"test_palette_material_domain_render",
-                                     "test_palette_material_domain_masks_render"})
+PALETTE_GRAPHICAL_CASES = frozenset({"test_palette_material_domain_render"}) | frozenset(
+    f"test_palette_material_domain_masks_batch{batch}_render" for batch in range(1, 6))
 GRAPHICAL_CASES = PUBPRES_STOCK_GRAPHICAL_CASES | PALETTE_GRAPHICAL_CASES | frozenset({
     "test_architecture_stage_render", "test_native_module_catalogue_render",
     "test_architecture_flagships_render", "test_architecture_gameplay",

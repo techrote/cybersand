@@ -25,8 +25,8 @@ class OwnerBatchControls(unittest.TestCase):
     def test_original_population_is_complete_and_timeouts_are_not_overridden(self):
         rows = owner_batch.commands("a" * 40, self.root / "inputs", self.root / "output",
                                     self.root / "extract", "Original-CyberSand.zip")
-        self.assertEqual(len(rows), 17)
-        self.assertEqual(len({row["label"] for row in rows}), 17)
+        self.assertEqual(len(rows), 18)
+        self.assertEqual(len({row["label"] for row in rows}), 18)
         self.assertTrue(all(row["script"] in isolated_cli.ALLOWLIST for row in rows))
         for row in rows:
             self.assertNotIn("--smoke-only", row["arguments"])
@@ -38,11 +38,26 @@ class OwnerBatchControls(unittest.TestCase):
         mature = [row for row in rows if row["script"].endswith("run_foundation_regressions.py")]
         self.assertEqual([row["arguments"][3] for row in mature], ["both", "megaflora"])
         self.assertTrue(all(str(self.root / "inputs/Original-CyberSand.zip") in row["arguments"] for row in cold))
+        domain = [row for row in rows if row["label"] == "material-domain-render-controls"]
+        self.assertEqual(len(domain), 1)
+        self.assertEqual(domain[0]["script"], "tools/admission_003/completion_002/qualification/run_candidate_controls.py")
+        self.assertEqual(domain[0]["arguments"][:6], ["--platform", "windows", "--group", "render-controls",
+            "--material-domain", "default"])
 
     def test_evaluator_name_cannot_escape(self):
         for name in ("../archive.zip", "x/archive.zip", "x\\archive.zip"):
             with self.subTest(name=name), self.assertRaises(ValueError):
                 owner_batch.commands("a" * 40, self.root, self.root, self.root, name)
+
+    def test_owner_domain_command_resolves_complete_registered_graphical_population(self):
+        import run_candidate_controls as controls
+        names = {"test_palette_material_domain_render", "test_palette_side_alpha_transport_render"}
+        names.update(f"test_palette_material_domain_masks_batch{batch}_render" for batch in range(1, 6))
+        cases = controls.select_cases("render-controls", "windows", controls.runner.discover_cases())
+        self.assertEqual({case.name for case in cases}, names)
+        self.assertEqual(len(cases), 7)
+        self.assertTrue(all(case.requires_display and case.timeout == 1200 for case in cases))
+        self.assertNotIn("test_palette_material_domain_masks_render", {case.name for case in cases})
 
     def test_input_hash_change_refused(self):
         path = self.root / "input.txt"
@@ -59,7 +74,10 @@ class OwnerBatchControls(unittest.TestCase):
         forbidden = ["profiles/child/TEMP/private.png", "standalone/icon.png", "archive/icon.png",
             "owner-main1080/main1080/not-the-authored-witness.png",
             "mature-repeat/test_megaflora_performance_app-artifacts/userdata/a.png",
-            "independent-evaluator/execution/cumulative-workbench-user/secret.json"]
+            "independent-evaluator/execution/cumulative-workbench-user/secret.json",
+            "independent-evaluator/fresh physics ZIP with spaces/runtime-manifest.json",
+            "independent-evaluator/fresh physics ZIP with spaces/godot/data/catalogue.json",
+            "material-domain-render-controls-children/profiles/child-00001/APPDATA/private.json"]
         for name in [*allowed, *forbidden, "batch-results.json", "supervisor.log", "runtime.dll", "RETURN-MANIFEST.json"]:
             path = self.root / name
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -106,6 +124,8 @@ class OwnerBatchControls(unittest.TestCase):
         (inputs / "native-candidate").mkdir()
         (inputs / "native-candidate/native.dll").write_bytes(b"MZ synthetic")
         for relative in (owner_batch.SELF, owner_batch.ADAPTER, owner_batch.DEPENDENCY,
+                "tools/admission_003/completion_002/qualification/owner_adjudication.py",
+                "tools/admission_003/completion_002/qualification/run_candidate_controls.py",
                 "tools/admission_003/completion_002/qualification/run_owner_main1080.py",
                 "tools/admission_003/completion_002/qualification/owner_main_1080.gd"):
             target = repo / relative

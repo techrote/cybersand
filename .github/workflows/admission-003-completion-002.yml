@@ -735,7 +735,7 @@ jobs:
             --godot-archive "$RUNNER_TEMP/godot.zip" --output build/completion-002-linux-mature
       - name: Execute original and added Linux controls
         if: ${{ !cancelled() && matrix.group != 'mature' }}
-        timeout-minutes: 250
+        timeout-minutes: 280
         run: |
           xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24 -nolisten tcp" \
             python3 tools/admission_003/completion_002/qualification/run_candidate_controls.py \

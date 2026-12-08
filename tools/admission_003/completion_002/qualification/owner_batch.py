@@ -19,6 +19,7 @@ import time
 import zipfile
 
 from coverage_inventory import RUNTIME_PATHS, digest, require, strict_json, untracked_source
+import owner_adjudication
 
 BASE = Path(__file__).resolve().parents[4]
 SELF = "tools/admission_003/completion_002/qualification/owner_batch.py"
@@ -52,8 +53,9 @@ def return_manifest(output):
         # A symlink anywhere below the output root cannot import outside data.
         if (not path.is_file() or path.is_symlink()
                 or any(parent.is_symlink() for parent in path.parents if parent != output and output in parent.parents)
-                or "profiles" in relative.parts or "standalone" in relative.parts
-                or any(part.endswith("-user") or part.startswith("userdata") for part in relative.parts)):
+                or any(part in {"profiles","profile","standalone","user-data"} for part in relative.parts)
+                or relative.parts[:2] == ("independent-evaluator","fresh physics ZIP with spaces")
+                or any(part.endswith(("-user","-profile")) or part.startswith("userdata") for part in relative.parts)):
             continue
         extension = path.suffix.lower()
         explicit_png = extension == ".png" and (relative.parent.as_posix() in PNG_EVIDENCE_DIRECTORIES
@@ -116,6 +118,11 @@ def commands(source, inputs, output, extraction, evaluator_name):
     rows.append({"label": "owner-main1080", "script": "tools/admission_003/completion_002/qualification/run_owner_main1080.py",
         "arguments": [*common, *engine, *native, "--output", str(output / "owner-main1080")],
         "gate": "Additional1920x1080 ordinary Main raw frames/tails over unchanged original producer/World/Midge; actual adapter/VSync recorded"})
+    rows.append({"label":"material-domain-render-controls",
+        "script":"tools/admission_003/completion_002/qualification/run_candidate_controls.py",
+        "arguments":["--platform","windows","--group","render-controls","--material-domain","default",
+                     *common,*engine,*native,"--output",str(output/"material-domain-render-controls")],
+        "gate":"Actual owner ANGLE complete registered domain59 plus all additional masks/fallback and exact HDR/adverse controls"})
     for mode in ("visual", "natural", "cold"):
         label = "full-history-" + mode
         rows.append({"label": label, "script": f"tools/ci/probe_foundation_full_history_{mode}.py",
@@ -172,6 +179,8 @@ def prepare(args):
     files = {path.relative_to(inputs).as_posix(): {"sha256": digest(path), "bytes": path.stat().st_size}
              for path in paths}
     support = {name: digest(repo / name) for name in (SELF, ADAPTER, DEPENDENCY,
+        "tools/admission_003/completion_002/qualification/owner_adjudication.py",
+        "tools/admission_003/completion_002/qualification/run_candidate_controls.py",
         "tools/admission_003/completion_002/qualification/run_owner_main1080.py",
         "tools/admission_003/completion_002/qualification/owner_main_1080.gd")}
     packet = {"schema": "cybersand.admission003.owner-batch.v1", "source": args.expected_source,
@@ -211,6 +220,7 @@ def run(args):
         "disposition": "Experimental / Draft / HOLD", "physical_acceptance": False,
         "driver_cache_coldness": "unverified", "complete": False,
         "uncovered_physical_gates": packet["uncovered_physical_gates"]}
+    results["hardware_census"] = owner_adjudication.retain_hardware(args.hardware_receipt,output)
     def save():
         (output / "batch-results.json").write_text(json.dumps(results, indent=2, sort_keys=True) + "\n")
     save()
@@ -233,17 +243,24 @@ def run(args):
         row.update(returncode=process.returncode, seconds=time.monotonic() - start,
             status="returned_zero; original evidence review required" if process.returncode == 0 else "failed",
             log_sha256=digest(output / (label + "-supervisor.log")))
+        if label.startswith("portable-cold-"):
+            try:
+                row["owner_adjudication"]=owner_adjudication.portable(output/label,packet["source"])
+            except Exception as error:
+                row["owner_adjudication"]={"ok":False,"error":type(error).__name__+": "+str(error)}
+                row["status"]="failed additive owner adjudication; original process status retained"
         save()
     source_identity(repo, packet["source"], packet["tree"])
     verify_input_files(inputs, packet["inputs"])
     results["complete"] = True
     results["all_commands_returned_zero"] = all(row["returncode"] == 0 for row in results["rows"])
+    results["all_additive_owner_checks_passed"] = all(row.get("owner_adjudication",{}).get("ok",True) for row in results["rows"])
     save()
     # Only generated evidence is enumerated. User profiles, imported projects,
     # runtime copies and compiler artifacts are deliberately not return payloads.
     retained = return_manifest(output)
     (output / "RETURN-MANIFEST.json").write_text(json.dumps(retained, indent=2, sort_keys=True) + "\n")
-    return 0 if results["all_commands_returned_zero"] else 1
+    return 0 if results["all_commands_returned_zero"] and results["all_additive_owner_checks_passed"] else 1
 
 
 POWERSHELL = r'''param(
@@ -265,7 +282,7 @@ if (Test-Path $hardwarePath) { throw "Hardware receipt already exists" }
    os=@(Get-CimInstance Win32_OperatingSystem | Select-Object Caption,Version,BuildNumber);
    physicalAcceptance=$false; driverCacheColdness="unverified" } |
     ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $hardwarePath -Encoding UTF8
-& $Python -B $script run --packet $packet --repo $SourceRoot --inputs $InputsRoot --output $OutputRoot --extraction-root $ExtractionRoot
+& $Python -B $script run --packet $packet --repo $SourceRoot --inputs $InputsRoot --output $OutputRoot --extraction-root $ExtractionRoot --hardware-receipt $hardwarePath
 $result = $LASTEXITCODE
 Write-Output ("Original batch exit: " + $result + "; inspect all original receipts and RETURN-MANIFEST.json")
 exit $result
@@ -286,6 +303,7 @@ def main(argv=None):
         else:
             command.add_argument("--packet", type=Path, required=True)
             command.add_argument("--extraction-root", type=Path, required=True)
+            command.add_argument("--hardware-receipt", type=Path, required=True)
     args = parser.parse_args(argv)
     return prepare(args) if args.command == "prepare" else run(args)
 
