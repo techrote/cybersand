@@ -46,7 +46,11 @@ until actual authenticated execution.
 
 For dispatch, supply exactly `schema`, `repository`, `branch`, `source`, `tree`
 and `phase`, using schema `cybersand.admission003.exact-source-request.v1` and
-phase `candidate`, `selection` or `published`. For `stage-lfs`, additionally
+phase `candidate`, `selection`, `published` or `full-history`. The last phase
+executes only the target source's original `foundation-full-history-cost-002.yml`
+with its unchanged cold/visual/natural matrix. It supplements the complete
+campaign without redispatching that campaign or substituting for its gates.
+For `stage-lfs`, additionally
 provide exact positive integer `qualification_run`, `qualification_attempt`,
 `fresh_run` and `fresh_attempt`. No arbitrary commands or workflow names are
 accepted. Commit the request as `.github/admission-003-exact-source-request.json`

@@ -34,8 +34,11 @@ class Guards(unittest.TestCase):
             with self.subTest(key=key):
                 bad=request();bad[key]=value
                 with self.assertRaises(ValueError):relay.validate_request(bad)
-        bad=request('selection');bad['command']='arbitrary'
-        with self.assertRaises(ValueError):relay.validate_request(bad)
+        for phase in relay.PHASES - {'stage-lfs'}:
+            for field in ('command', 'workflow'):
+                bad=request(phase);bad[field]='arbitrary'
+                with self.subTest(phase=phase,field=field),self.assertRaises(ValueError):
+                    relay.validate_request(bad)
 
     def test_json_duplicates_and_nonfinite_refused(self):
         with tempfile.TemporaryDirectory() as temporary:

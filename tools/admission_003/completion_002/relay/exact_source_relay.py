@@ -25,7 +25,7 @@ BRANCH = "integration/cumulative-foundation-performance-closure-002"
 RELAY_BRANCH = "codex/admission-003-exact-source-relay"
 WORKFLOW = ".github/workflows/cumulative-runtime-delivery-001.yml"
 SELECTION = "tools/cumulative_mechanical/runtime-selection.json"
-PHASES = {"candidate", "selection", "published", "stage-lfs"}
+PHASES = {"candidate", "selection", "published", "full-history", "stage-lfs"}
 REQUIRED_JOBS = {"linux", "windows", "windows-original-retained-water", "windows-evaluator",
     "windows-independent-archive-review", "windows-independent-registry", "windows-cold-portable-readback"}
 NATIVE_JOBS = {"native-build (linux)", "native-build (windows)"}
@@ -275,7 +275,7 @@ def main():
         require(request["phase"] == "stage-lfs", "Upload is not requested")
         stage(request, root, args.output)
     else:
-        require(request["phase"] in {"candidate", "selection", "published"}, "Workflow dispatch is not requested")
+        require(request["phase"] in {"candidate", "selection", "published", "full-history"}, "Workflow dispatch is not requested")
         helper = root / "tools/admission_003/completion_002/qualification/workflow_relay.py"
         plan = args.output / "plan"
         call([sys.executable, str(helper), "prepare", "--repo", str(root), "--expected-source", request["source"],

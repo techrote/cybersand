@@ -48,7 +48,7 @@ jobs:
 
   dispatch:
     needs: request
-    if: contains(fromJSON('["candidate","selection","published"]'), needs.request.outputs.phase)
+    if: contains(fromJSON('["candidate","selection","published","full-history"]'), needs.request.outputs.phase)
     permissions:
       contents: read
       actions: write
