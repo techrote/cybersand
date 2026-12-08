@@ -25,8 +25,8 @@ class OwnerBatchControls(unittest.TestCase):
     def test_original_population_is_complete_and_timeouts_are_not_overridden(self):
         rows = owner_batch.commands("a" * 40, self.root / "inputs", self.root / "output",
                                     self.root / "extract", "Original-CyberSand.zip")
-        self.assertEqual(len(rows), 19)
-        self.assertEqual(len({row["label"] for row in rows}), 19)
+        self.assertEqual(len(rows), 20)
+        self.assertEqual(len({row["label"] for row in rows}), 20)
         self.assertTrue(all(row["script"] in isolated_cli.ALLOWLIST for row in rows))
         for row in rows:
             self.assertNotIn("--smoke-only", row["arguments"])
@@ -47,6 +47,9 @@ class OwnerBatchControls(unittest.TestCase):
         self.assertEqual(len(region), 1)
         self.assertEqual(region[0]["arguments"][:8], ["--platform", "windows", "--group", "region-render-controls",
             "--material-domain", "default", "--static-region-cache", "on"])
+        region_abba = next(row for row in rows if row["label"] == "static-region-abba")
+        self.assertEqual(region_abba["script"], "tools/admission_003/completion_002/presentation/run_domain_abba.py")
+        self.assertEqual(region_abba["arguments"][:2], ["--mode", "region"])
 
     def test_evaluator_name_cannot_escape(self):
         for name in ("../archive.zip", "x/archive.zip", "x\\archive.zip"):
@@ -133,7 +136,11 @@ class OwnerBatchControls(unittest.TestCase):
                 "tools/admission_003/completion_002/qualification/run_candidate_controls.py",
                 "tools/admission_003/completion_002/qualification/static_region_readback.py",
                 "tools/admission_003/completion_002/qualification/run_owner_main1080.py",
-                "tools/admission_003/completion_002/qualification/owner_main_1080.gd"):
+                "tools/admission_003/completion_002/qualification/owner_main_1080.gd",
+                "tools/admission_003/completion_002/presentation/run_domain_abba.py",
+                "tools/admission_003/completion_002/presentation/region_abba.gd",
+                "tools/admission_003/completion_002/presentation/readback_region.py",
+                "tools/admission_003/completion_002/presentation/readback.py"):
             target = repo / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text("synthetic support")
@@ -159,6 +166,7 @@ class OwnerBatchControls(unittest.TestCase):
         with patch.object(owner_batch, "source_identity"), patch.dict(sys.modules, stubs):
             owner_batch.prepare(args)
         packet = json.loads((args.output / "owner-packet.json").read_text())
+        self.assertEqual(packet["required_physical_configuration"], owner_batch.owner_adjudication.OWNER_CONFIGURATION)
         self.assertEqual(packet["evaluator_name"], evaluator_name)
         self.assertIn(evaluator_name, packet["inputs"])
         commands = owner_batch.commands(packet["source"], inputs, self.root / "output", self.root / "extract", packet["evaluator_name"])

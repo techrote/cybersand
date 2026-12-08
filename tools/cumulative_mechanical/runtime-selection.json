@@ -1,65 +1,65 @@
 {
-  "schema": "cybersand.rapier-production.runtime-selection.v1",
   "disposition": "Draft/HOLD",
+  "historical_admission_checkpoint": {
+    "application_run_id": 47319071240,
+    "evidence": "docs/audits/cumulative-production-admission-closure-001/delivery/frozen-T-application-readback.json",
+    "native_build_source": "b79e4bb0bf02d1d8900d8ae7288cf69e45a7aed0",
+    "native_run_id": 47307671197,
+    "original_outcome": "FAIL on Linux and Windows: original projected material ownership assertion accepted a forbidden edit. Strict biology passed separately on both platforms; evaluator and publication remained blocked.",
+    "selection_sha256": "e1807982021e44bdd387cd5de9b4626552d61a63e9b7aaedbb99790c2d621b15",
+    "source": "162fec06b38c161f2645dc31ca45386136eaed99",
+    "tree": "98973bcd22b8abd58798eea7e881eaaaaaa5293e"
+  },
+  "historical_completion_002_selection": {
+    "native_run_id": 47687302652,
+    "native_source": "3667199f026de6f446e0f52b10c2fce029181936",
+    "outcome": "Historical producer cold-portable failure retained; superseded as input selection only.",
+    "selection_sha256": "0eda1755b4bbd22dafa472b2804828c0e4d9b5ae0f266ef7f8ff5583a35b897e"
+  },
+  "historical_predecessor": {
+    "scope": "Cumulative Mechanical001 candidate selects exact native builds at6a21e6276a58725e108f93ba3768777f4208bd15 from47267723795. All five native Linux, ASan/UBSan, Windows MSVC and GDExtension jobs completed successfully. Compiled and build inputs must independently match the application candidate. Backend selection retains corrected addon0.35.2/core0.35.1 at ec375537. Historical native publication records retain their original identities. No production default or owner acceptance change.",
+    "selection_sha256": "08668c3efd3ce6654aa393a4ff1ecaeda52f569ef73629614bcc8cf1a0ca593f",
+    "source": "e5a3cd523fac560fc42b2d56e0c3beac807309e7"
+  },
   "owner_physical_acceptance": false,
-  "scope": "Completion002 selects authenticated original native artifacts from 47975017184 attempt1 at 346fa1efd497fa75455ee7eeb9c7d78f80724fb2. All nine original fresh preflight jobs passed, including cold portable, independent archive and extracted registry. Compiled/build input and binary custody independently verified on the next candidate. Selected reuse does not claim a fresh producer for the next source; committed-selection application qualification, exact-source fresh production, publication, final-source acceptance and owner physical acceptance remain separate.",
   "platforms": {
     "linux": {
       "backend": {
-        "source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
-        "run_id": 46987534903,
         "artifact_id": 15662033718,
-        "zip_sha256": "1da97cc73c03f91244c9925eb4d059c23c5928057a8ac361658428babe5da241",
         "artifact_name": "rapier-production-backend-linux-46987534903-1",
-        "manifest_member": "backend/rapier-build.json"
+        "manifest_member": "backend/rapier-build.json",
+        "run_id": 46987534903,
+        "source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+        "zip_sha256": "1da97cc73c03f91244c9925eb4d059c23c5928057a8ac361658428babe5da241"
       },
       "native": {
-        "artifact_id": 16130640704,
-        "artifact_name": "cumulative-runtime-native-linux-47975017184-1",
+        "artifact_id": 16168858878,
+        "artifact_name": "cumulative-runtime-native-linux-48065347379-1",
         "manifest_member": "native-candidate.json",
-        "run_id": 47975017184,
-        "source": "346fa1efd497fa75455ee7eeb9c7d78f80724fb2",
-        "zip_sha256": "b359a33e2f84de9ab9c313abc1f46aa63366d87f814af0fa8ea7a32ab62720f5"
+        "run_id": 48065347379,
+        "source": "2d017008a96ad3878d8544fde251c521aed63e1a",
+        "zip_sha256": "d5df94a492e1017e1d1b1f8b181a3aaed48a959b8425cfa6a041836adaf4629c"
       }
     },
     "windows": {
       "backend": {
-        "source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
-        "run_id": 46987534903,
         "artifact_id": 15663767459,
-        "zip_sha256": "de304b4f61a867a274517311053a4ba03402eac39166a74067a7fb99fc9188d3",
         "artifact_name": "rapier-production-backend-windows-46987534903-1",
-        "manifest_member": "backend/rapier-build.json"
+        "manifest_member": "backend/rapier-build.json",
+        "run_id": 46987534903,
+        "source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+        "zip_sha256": "de304b4f61a867a274517311053a4ba03402eac39166a74067a7fb99fc9188d3"
       },
       "native": {
-        "artifact_id": 16130875035,
-        "artifact_name": "cumulative-runtime-native-windows-47975017184-1",
+        "artifact_id": 16170271944,
+        "artifact_name": "cumulative-runtime-native-windows-48065347379-1",
         "manifest_member": "native-candidate.json",
-        "run_id": 47975017184,
-        "source": "346fa1efd497fa75455ee7eeb9c7d78f80724fb2",
-        "zip_sha256": "76e44605f5de3ef73f835424833182ca12a301995d61263a9d203770b342cbea"
+        "run_id": 48065347379,
+        "source": "2d017008a96ad3878d8544fde251c521aed63e1a",
+        "zip_sha256": "ddb900fd9c7021cd4651fb61b465f7b6ebf7b5142ffff0c4e840006ce58c4c2f"
       }
     }
   },
-  "historical_predecessor": {
-    "source": "e5a3cd523fac560fc42b2d56e0c3beac807309e7",
-    "selection_sha256": "08668c3efd3ce6654aa393a4ff1ecaeda52f569ef73629614bcc8cf1a0ca593f",
-    "scope": "Cumulative Mechanical001 candidate selects exact native builds at6a21e6276a58725e108f93ba3768777f4208bd15 from47267723795. All five native Linux, ASan/UBSan, Windows MSVC and GDExtension jobs completed successfully. Compiled and build inputs must independently match the application candidate. Backend selection retains corrected addon0.35.2/core0.35.1 at ec375537. Historical native publication records retain their original identities. No production default or owner acceptance change."
-  },
-  "historical_admission_checkpoint": {
-    "source": "162fec06b38c161f2645dc31ca45386136eaed99",
-    "tree": "98973bcd22b8abd58798eea7e881eaaaaaa5293e",
-    "selection_sha256": "e1807982021e44bdd387cd5de9b4626552d61a63e9b7aaedbb99790c2d621b15",
-    "native_build_source": "b79e4bb0bf02d1d8900d8ae7288cf69e45a7aed0",
-    "native_run_id": 47307671197,
-    "application_run_id": 47319071240,
-    "original_outcome": "FAIL on Linux and Windows: original projected material ownership assertion accepted a forbidden edit. Strict biology passed separately on both platforms; evaluator and publication remained blocked.",
-    "evidence": "docs/audits/cumulative-production-admission-closure-001/delivery/frozen-T-application-readback.json"
-  },
-  "historical_completion_002_selection": {
-    "selection_sha256": "0eda1755b4bbd22dafa472b2804828c0e4d9b5ae0f266ef7f8ff5583a35b897e",
-    "native_source": "3667199f026de6f446e0f52b10c2fce029181936",
-    "native_run_id": 47687302652,
-    "outcome": "Historical producer cold-portable failure retained; superseded as input selection only."
-  }
+  "schema": "cybersand.rapier-production.runtime-selection.v1",
+  "scope": "Runtime-delivery preflight: explicit producer run/attempt; complete native input custody required."
 }

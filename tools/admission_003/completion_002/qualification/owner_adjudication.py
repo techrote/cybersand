@@ -4,12 +4,16 @@ import json
 import math
 import os
 from pathlib import Path
+import re
 from coverage_inventory import digest, require, strict_json
 import owner_cache_custody
 
 HARDWARE_FIELDS={"cpu":{"Name","NumberOfCores","NumberOfLogicalProcessors"},
     "gpu":{"Name","PNPDeviceID","DriverVersion","CurrentHorizontalResolution","CurrentVerticalResolution"},
     "os":{"Caption","Version","BuildNumber"}}
+OWNER_CONFIGURATION = {"os": "Windows 11", "cpu": "AMD Ryzen 5 5600X", "cores": 6,
+    "logical_processors": 12, "gpu": "NVIDIA TITAN RTX", "window_size": [1920, 1080],
+    "rendering_method": "Compatibility", "driver": "opengl3_angle", "backend": "D3D11"}
 
 
 def strict_payload(raw):
@@ -46,6 +50,106 @@ def retain_hardware(path, output):
     return {"file":target.name,"sha256":hashlib.sha256(raw).hexdigest(),"bytes":len(raw),
         "scope":"Actual CIM inventory; engine adapter selection is independently observed, not inferred",
         "physical_acceptance":False}
+
+
+def physical_configuration(directory, census_path, census_receipt, packet):
+    """Join actual engine output to the requested physical machine inventory.
+
+    This additive identity gate does not change any original execution verdict,
+    or infer uncapped rendering, GPU-cache coldness or a 60 FPS qualification.
+    """
+    def snapshot(path, limit):
+        path = Path(path)
+        require(path.is_file() and not path.is_symlink() and path.stat().st_size <= limit,
+                "Physical identity input is missing, linked or oversized")
+        with path.open("rb") as stream:
+            raw = stream.read(limit + 1)
+        require(len(raw) <= limit, "Physical identity input exceeded its capacity")
+        return raw
+    require(packet.get("required_physical_configuration") == OWNER_CONFIGURATION,
+            "Physical configuration differs from the sealed owner contract")
+    census_raw = snapshot(census_path, 1024 * 1024)
+    require(len(census_raw) == census_receipt.get("bytes") and
+        hashlib.sha256(census_raw).hexdigest() == census_receipt.get("sha256"),
+        "Retained hardware census changed")
+    census = strict_payload(census_raw.decode("utf-8-sig"))
+    require(census.get("physicalAcceptance") is False and census.get("driverCacheColdness") == "unverified",
+            "Hardware census scope differs")
+    cpus = census.get("cpu", [])
+    require(len(cpus) == 1 and re.search(r"\bAMD\s+Ryzen\s+5\s+5600X\b", str(cpus[0].get("Name", "")), re.I)
+        and type(cpus[0].get("NumberOfCores")) is int and cpus[0]["NumberOfCores"] == 6
+        and type(cpus[0].get("NumberOfLogicalProcessors")) is int and cpus[0]["NumberOfLogicalProcessors"] == 12,
+        "Requested physical Ryzen 5 5600X configuration was not observed")
+    systems = census.get("os", [])
+    require(len(systems) == 1 and re.search(r"\bWindows\s+11\b", str(systems[0].get("Caption", "")), re.I)
+        and systems[0].get("Version") and systems[0].get("BuildNumber"),
+        "Requested physical Windows 11 configuration was not observed")
+    gpus = [row for row in census.get("gpu", [])
+            if re.search(r"\bNVIDIA\s+TITAN\s+RTX\b", str(row.get("Name", "")), re.I)]
+    require(len(gpus) == 1 and gpus[0].get("PNPDeviceID") and gpus[0].get("DriverVersion")
+        and type(gpus[0].get("CurrentHorizontalResolution")) is int
+        and type(gpus[0].get("CurrentVerticalResolution")) is int
+        and [gpus[0]["CurrentHorizontalResolution"], gpus[0]["CurrentVerticalResolution"]] == [1920, 1080],
+        "Requested TITAN RTX and 1920x1080 physical display were not observed")
+    directory = Path(directory)
+    report_raw = snapshot(directory / "owner-main1080-execution.json", 16 * 1024 * 1024)
+    report = strict_payload(report_raw.decode("utf-8-sig"))
+    require(report.get("schema") == "cybersand.admission003.owner-main1080-execution.v1"
+        and report.get("status") == "passed" and report.get("source_commit") == packet["source"]
+        and report.get("source_tree") == packet["tree"] and report.get("errors") == []
+        and report.get("source_drift") == [] and report.get("physical_acceptance") is False,
+        "Original 1080p execution failed or its exact source changed")
+    runtime, engine = report.get("runtime", {}), report.get("godot_identity", {})
+    require(runtime.get("cybersand_runtime", {}).get("sha256") == packet["native_sha256"]
+        and runtime.get("rapier_runtime", {}).get("sha256") == packet["rapier_sha256"]
+        and all(engine.get(key) == packet["engine"][key]
+                for key in ("version", "runtime_sha256", "console_sha256", "archive_sha512")),
+        "Physical execution runtime or engine differs from the sealed packet")
+    cases = [row.get("receipt", {}) for row in report.get("cases", []) if row.get("directory") == "main1080"]
+    require(len(cases) == 1 and cases[0].get("name") == "admission003_owner_main1080"
+        and cases[0].get("status") == "passed" and cases[0].get("natural_completion") is True
+        and type(cases[0].get("returncode")) is int and cases[0]["returncode"] == 0
+        and cases[0].get("timeout_seconds") == 1200
+        and cases[0].get("timeout_kind") is None and type(cases[0].get("seconds")) in (int, float)
+        and math.isfinite(cases[0]["seconds"]) and 0 <= cases[0]["seconds"] < 1200,
+        "Physical engine did not naturally complete the original bounded process")
+    process = cases[0]
+    require(process.get("log") == "admission003_owner_main1080.log", "Original physical process log differs")
+    log_raw = snapshot(directory / "main1080" / process["log"], 32 * 1024 * 1024)
+    require(hashlib.sha256(log_raw).hexdigest() == process.get("log_sha256"),
+            "Physical engine log changed")
+    frames_raw = snapshot(directory / "main1080/foundation-main-frames.json", 64 * 1024 * 1024)
+    require(hashlib.sha256(frames_raw).hexdigest() == report.get("raw_frames_sha256"),
+            "Physical raw frame receipt changed")
+    frames = strict_payload(frames_raw.decode("utf-8-sig"))
+    require(frames.get("schema") == "cybersand.admission003.owner-main1080.v1"
+        and frames.get("passed") is True and frames.get("failures") == []
+        and frames.get("source_revision") == packet["source"] and frames.get("display") == "Windows"
+        and frames.get("driver") == "opengl3_angle" and frames.get("window_size") == [1920, 1080]
+        and frames.get("adapter") == report.get("adapter") and type(frames.get("vsync_mode")) is int
+        and frames.get("vsync_mode") == report.get("vsync_mode"),
+        "Actual physical engine output identity differs")
+    adapter, vendor = str(frames.get("adapter", "")), str(frames.get("vendor", ""))
+    require(re.search(r"\bNVIDIA\b.*\bTITAN\s+RTX\b", adapter, re.I)
+        and "nvidia" in vendor.lower()
+        and not re.search(r"software|swiftshader|llvmpipe|basic render|microsoft", adapter, re.I),
+        "Actual engine selected a different or software adapter")
+    headers = [line for line in log_raw.decode("utf-8", errors="replace").splitlines()
+               if line.startswith("OpenGL API ")]
+    require(len(headers) == 1 and "Compatibility" in headers[0] and adapter in headers[0]
+        and "ANGLE" in headers[0] and re.search(r"\b(?:Direct3D11|D3D11)\b", headers[0], re.I),
+        "Actual Compatibility ANGLE/D3D11 adapter header was not observed")
+    return {"schema": "cybersand.owner-physical-configuration.v1", "ok": True,
+        "source": packet["source"], "tree": packet["tree"], "required": OWNER_CONFIGURATION,
+        "cpu": cpus[0], "gpu": gpus[0], "os": systems[0], "engine_adapter": adapter,
+        "engine_vendor": vendor, "graphics_header": headers[0], "vsync_mode": frames["vsync_mode"],
+        "hardware_census_sha256": hashlib.sha256(census_raw).hexdigest(),
+        "original_receipt_sha256": hashlib.sha256(report_raw).hexdigest(),
+        "raw_frames_sha256": hashlib.sha256(frames_raw).hexdigest(), "process_log_sha256": process["log_sha256"],
+        "physical_identity_verified": True, "physical_acceptance": False,
+        "global_driver_cache_coldness": "unverified", "uncapped_rendering_verified": False,
+        "reliable_60_fps_verified": False,
+        "scope": "CIM machine inventory joined to actual source-bound engine adapter, renderer, 1080p output and natural exit; performance and owner acceptance remain independent"}
 
 
 def cache_before_launches(directory, source, tree):

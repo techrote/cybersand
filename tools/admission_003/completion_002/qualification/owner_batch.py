@@ -128,6 +128,11 @@ def commands(source, inputs, output, extraction, evaluator_name):
         "arguments":["--platform","windows","--group","region-render-controls","--material-domain","default",
                      "--static-region-cache","on",*common,*engine,*native,"--output",str(output/"static-region-render-controls")],
         "gate":"Additional complete owner ANGLE static-region HDR, history, alpha and lifetime controls; original oracle and 1200-second watchdog"})
+    rows.append({"label": "static-region-abba",
+        "script": "tools/admission_003/completion_002/presentation/run_domain_abba.py",
+        "arguments": ["--mode", "region", *common, *engine, *native,
+                      "--output", str(output / "static-region-abba")],
+        "gate": "Existing complete same-host regional ON/OFF/OFF/ON observation with ordinary startup policy and literal1200 supervisor; no Mature-rest or production-default promotion"})
     for mode in ("visual", "natural", "cold"):
         label = "full-history-" + mode
         rows.append({"label": label, "script": f"tools/ci/probe_foundation_full_history_{mode}.py",
@@ -189,16 +194,20 @@ def prepare(args):
         "tools/admission_003/completion_002/qualification/run_candidate_controls.py",
         "tools/admission_003/completion_002/qualification/static_region_readback.py",
         "tools/admission_003/completion_002/qualification/run_owner_main1080.py",
-        "tools/admission_003/completion_002/qualification/owner_main_1080.gd")}
+        "tools/admission_003/completion_002/qualification/owner_main_1080.gd",
+        "tools/admission_003/completion_002/presentation/run_domain_abba.py",
+        "tools/admission_003/completion_002/presentation/region_abba.gd",
+        "tools/admission_003/completion_002/presentation/readback_region.py",
+        "tools/admission_003/completion_002/presentation/readback.py")}
     packet = {"schema": "cybersand.admission003.owner-batch.v1", "source": args.expected_source,
         "tree": args.expected_tree, "inputs": files, "support": support, "evaluator_name": evaluator_name,
         "native_sha256": native["sha256"], "engine": manifest["engine"],
         "rapier_sha256": manifest["runtime"]["rapier"]["runtime_sha256"],
         "rectangle_cap": 32768, "godot_version": windows.GODOT_VERSION,
         "owner_platform": "Windows11, Ryzen5 5600X, TITAN RTX,1920x1080,ANGLE/D3D11",
+        "required_physical_configuration": owner_adjudication.OWNER_CONFIGURATION,
         "disposition": "Experimental / Draft / HOLD", "physical_acceptance": False,
-        "uncovered_physical_gates": ["Verify actual engine adapter is physical TITAN RTX",
-            "Authenticate shader/driver-cache coldness; fresh profiles alone are insufficient",
+        "uncovered_physical_gates": ["Authenticate shader/driver-cache coldness; fresh profiles alone are insufficient",
             "Assess actual1920x1080 Main600-sample windows against60FPS and required frame tails; orbital workload scope is explicit",
             "Owner configuration accessibility and interactive visual acceptance"],
         "scope": "Sealed inputs and unchanged original commands; final original readers and physical evidence remain authoritative"}
@@ -257,6 +266,13 @@ def run(args):
             except Exception as error:
                 row["owner_adjudication"]={"ok":False,"error":type(error).__name__+": "+str(error)}
                 row["status"]="failed additive owner adjudication; original process status retained"
+        if label == "owner-main1080":
+            try:
+                row["physical_configuration"] = owner_adjudication.physical_configuration(
+                    output / label, output / results["hardware_census"]["file"], results["hardware_census"], packet)
+            except Exception as error:
+                row["physical_configuration"] = {"ok": False, "error": type(error).__name__ + ": " + str(error)}
+                row["status"] = "failed physical configuration identity; original process status retained"
         try:
             row["cache_custody"] = owner_adjudication.cache_before_launches(
                 output/(label+"-children"),packet["source"],packet["tree"])
@@ -269,6 +285,7 @@ def run(args):
     results["complete"] = True
     results["all_commands_returned_zero"] = all(row["returncode"] == 0 for row in results["rows"])
     results["all_additive_owner_checks_passed"] = all(row.get("owner_adjudication",{}).get("ok",True)
+        and row.get("physical_configuration",{}).get("ok",True)
         and row.get("cache_custody",{}).get("ok") is True for row in results["rows"])
     save()
     # Only generated evidence is enumerated. User profiles, imported projects,

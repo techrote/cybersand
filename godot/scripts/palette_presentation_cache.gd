@@ -150,8 +150,21 @@ func disable(why: String) -> void:
 		source.set_shader_parameter("palette_cache_enabled", false)
 		_clear_side_parameters(source)
 	_disable_sides()
+	_disable_combined()
+
+
+func _disable_combined() -> void:
+	# An inactive TextureRect still observes ImageTexture.changed. Detach only
+	# after its sampling flags and target have retired, so a former cache cannot
+	# remain a live consumer of Main's recycled publication slot. update() binds
+	# the exact current plane again before enabling the next cache draw.
+	if material != null:
+		material.set_shader_parameter("palette_cache_enabled", false)
+		material.set_shader_parameter("palette_cache_write_enabled", false)
 	if is_instance_valid(viewport):
 		viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	if is_instance_valid(drawable) and drawable.texture != null:
+		drawable.texture = null
 
 
 func _bind_shader() -> bool:
@@ -239,9 +252,9 @@ func update(final_material: ShaderMaterial, plane: Texture2D, logical_view: Vect
 		# Resolve the full sides at the physical raster. Writing their blend into
 		# another half-float target introduces a third quantization and exceeded
 		# the established HDR bound in the controlled grid-side experiment.
-		viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
 		source.set_shader_parameter("palette_cache_enabled", false)
 		source.set_shader_parameter("palette_cache_write_enabled", false)
+		_disable_combined()
 		source.set_shader_parameter("palette_cache_origin_px", origin)
 		source.set_shader_parameter("palette_cache_size_px", Vector2(size))
 		source.set_shader_parameter("palette_cache_samples_per_cell", float(samples))
@@ -252,9 +265,9 @@ func update(final_material: ShaderMaterial, plane: Texture2D, logical_view: Vect
 	else:
 		_disable_sides()
 	if not reuse_grid:
-		viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
 		source.set_shader_parameter("palette_cache_enabled", false)
 		source.set_shader_parameter("palette_cache_write_enabled", false)
+		_disable_combined()
 		active = false
 		reason = "full_history_at_physical_samples"
 		return
@@ -303,8 +316,12 @@ func _disable_sides() -> void:
 	_sides_active = false
 	_clear_side_parameters(source)
 	_clear_side_parameters(material)
+	for side: ShaderMaterial in _side_materials:
+		_clear_side_parameters(side)
 	for target: SubViewport in _side_viewports:
 		if is_instance_valid(target): target.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	for side: TextureRect in _side_drawables:
+		if is_instance_valid(side) and side.texture != null: side.texture = null
 
 
 func _bind_sides(destination: ShaderMaterial, enabled: bool) -> void:

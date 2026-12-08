@@ -51,6 +51,14 @@ for the current draw. The
 [dynamic first-frame proof](../audits/cumulative-foundation-performance-closure-002/viewport-history-order.md)
 retains the former stale ordering as an adverse control.
 
+Disabled cache drawables detach their material-plane textures only after their
+sampling flags and viewport updates are disabled. This removes the inactive
+TextureRect's synchronous texture observer from a recycled publication slot;
+the immutable-domain certificate still rejects every unknown live observer.
+Ordinary and full-history reactivation bind the exact current/previous planes
+before enabling target updates. A returned regional target remains attached
+while frozen for reuse: `UPDATE_DISABLED` alone is not retirement authority.
+
 ### Exact material-domain construction experiment
 
 The same immutable publication certificate can optionally prove a bounded

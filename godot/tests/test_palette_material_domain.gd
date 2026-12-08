@@ -5,6 +5,7 @@ const Certificate = preload("res://scripts/palette_material_domain_certificate.g
 const Selector = preload("res://scripts/palette_shader_selector.gd")
 const Palette = preload("res://shaders/material_palette.gdshader")
 const Context = preload("res://tests/palette_qualification_context.gd")
+const Cache = preload("res://scripts/palette_presentation_cache.gd")
 
 var checks := 0
 var failures := 0
@@ -117,6 +118,7 @@ func run() -> void:
 		test_binding_transfer()
 		test_measured_policy_transitions()
 		test_same_domain_publication()
+		test_inactive_cache_consumer_retirement()
 	print("PALETTE_MATERIAL_DOMAIN_RESULT ", JSON.stringify({"checks":checks,"failures":failures,"native_domain":native_available,
 		"source_sha256":Palette.code.sha256_text(),"scope":"source transform and owned publication controls; not rendered pixels or cold startup"}))
 	quit(1 if failures else 0)
@@ -517,3 +519,103 @@ func test_same_domain_publication() -> void:
 			"changed region observer receives complete program before any unsafe draw or alias replacement")
 		region_proof.retire()
 		drawable.free()
+
+
+func test_inactive_cache_consumer_retirement() -> void:
+	for channels: int in [1, 2]:
+		var proof := Certificate.new()
+		var image := plane([0, 161, 167, 58], channels)
+		var current := proof.create_texture(image)
+		var previous := proof.create_texture(image)
+		var material := ShaderMaterial.new()
+		material.shader = Selector.palette_for_driver(Palette, Selector.ANGLE_DRIVER_NAME)
+		material.set_shader_parameter("current_world_texture", current)
+		material.set_shader_parameter("previous_world_texture", previous)
+		material.set_shader_parameter("world_size_px", Vector2(image.get_size()))
+		var final_drawable := TextureRect.new()
+		final_drawable.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		final_drawable.texture = current
+		final_drawable.material = material
+		var cache := Cache.new()
+		cache.source = material
+		cache.viewport = SubViewport.new()
+		cache.viewport.use_hdr_2d = true
+		cache._destination_viewport = cache.viewport
+		cache.material = ShaderMaterial.new()
+		cache.material.shader = material.shader
+		cache.drawable = TextureRect.new()
+		cache.drawable.texture = current
+		for texture: ImageTexture in [current, previous]:
+			var side := TextureRect.new()
+			side.texture = texture
+			cache._side_drawables.append(side)
+			var target := SubViewport.new()
+			target.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+			cache._side_viewports.append(target)
+			cache._side_materials.append(ShaderMaterial.new())
+		expect(proof.bind(material, final_drawable, current, previous, Selector.ANGLE_DRIVER_NAME, "measured"),
+			"cache retirement begins with exact measured mask7")
+		expect(not proof._publication_callbacks_are_owned(previous, null),
+			"active side TextureRect remains an untrusted publication callback")
+		cache.disable("bounded_consumer_retirement")
+		expect(cache.drawable.texture == null and cache._side_drawables[0].texture == null
+			and cache._side_drawables[1].texture == null,
+			"disabled cache and sides release native TextureRect observers")
+		expect(cache.viewport.render_target_update_mode == SubViewport.UPDATE_DISABLED
+			and cache._side_viewports[0].render_target_update_mode == SubViewport.UPDATE_DISABLED
+			and cache._side_viewports[1].render_target_update_mode == SubViewport.UPDATE_DISABLED
+			and material.get_shader_parameter("palette_cache_enabled") == false,
+			"sampling and target updates retire before texture detachment")
+		expect(final_drawable.texture == current and material.get_shader_parameter("previous_world_texture") == previous
+			and not proof.pair_domain(current, previous).is_empty(),
+			"consumer retirement preserves both authoritative published histories")
+		var selected: Shader = material.shader
+		for publication: int in range(2):
+			expect(proof._publication_callbacks_are_owned(previous, null),
+				"inactive consumers leave the recycled slot's exact observer set")
+			expect(proof.publish(previous, plane([2, 166, 173, 58], channels))
+				and material.shader == selected and proof.retained_publications == publication + 1,
+				"each eligible ping-pong publication retains the same proved program")
+			var old_current := current
+			current = previous
+			previous = old_current
+			final_drawable.texture = current
+			material.set_shader_parameter("current_world_texture", current)
+			material.set_shader_parameter("previous_world_texture", previous)
+			expect(proof.bind(material, final_drawable, current, previous, Selector.ANGLE_DRIVER_NAME, "measured"),
+				"post-swap binding still revalidates both exact histories")
+		cache.update(material, current, Vector2(image.get_size()), Vector2.ZERO, Vector2(1280, 900), true)
+		expect(cache.active and cache.drawable.texture == current
+			and cache.viewport.render_target_update_mode == SubViewport.UPDATE_ALWAYS,
+			"ordinary reactivation rebinds the current plane before drawing")
+		expect(cache._side_drawables[0].texture == null and cache._side_drawables[1].texture == null,
+			"ordinary cache reactivation does not revive retired side consumers")
+		proof.retire()
+		cache.rendering_contract = Cache.RenderingContract.CANONICAL_FULL_HISTORY
+		material.set_shader_parameter("snapshot_blend", 0.375)
+		cache.update(material, current, Vector2(image.get_size()), Vector2.ZERO, Vector2(1280, 900), true)
+		expect(cache.drawable.texture == null and cache._sides_active
+			and cache._side_drawables[0].texture == current and cache._side_drawables[1].texture == previous,
+			"full-history activation retires combined texture and binds both live sides")
+		cache.disable("full_history_retirement")
+		expect(cache._side_drawables[0].texture == null and cache._side_drawables[1].texture == null
+			and material.get_shader_parameter("palette_side_read_enabled") == false,
+			"full-history retirement releases both side observers and sampling")
+		cache.update(material, current, Vector2(image.get_size()), Vector2.ZERO, Vector2(1280, 900), true)
+		expect(cache._sides_active and cache._side_drawables[0].texture == current
+			and cache._side_drawables[1].texture == previous,
+			"full-history reactivation rebinds both exact histories")
+		cache.rendering_contract = Cache.RenderingContract.SELECTED_SHADER
+		cache.update(material, current, Vector2(image.get_size()), Vector2.ZERO, Vector2(1280, 900), false)
+		expect(not cache.active and not cache._sides_active and cache.drawable.texture == null
+			and cache._side_drawables[0].texture == null and cache._side_drawables[1].texture == null,
+			"direct fallback retires all obsolete cache drawable consumers")
+		cache.update(material, current, Vector2(image.get_size()), Vector2.ZERO, Vector2(1280, 900), true)
+		expect(cache.active and cache.drawable.texture == current and not cache._sides_active,
+			"direct-to-cache reactivation restores only the requested consumer")
+		cache.disable("completed")
+		cache.drawable.free()
+		cache.viewport.free()
+		for side: TextureRect in cache._side_drawables: side.free()
+		for target: SubViewport in cache._side_viewports: target.free()
+		final_drawable.free()

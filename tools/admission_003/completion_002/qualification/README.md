@@ -192,7 +192,10 @@ unrelated CWD and natural shutdown), the complete independent extracted evaluato
 reviewer with its original installed-world Main60, the original Water and Mature
 graphical population plus a second Mature1200, full palette/prepass/sampling/
 emission/history/particle controls, original natural Main ON/OFF/OFF/ON, and all
-three original full-history experiments. A separate command collects the
+three original full-history experiments. The existing regional ON/OFF/OFF/ON
+runner is also included with its ordinary startup policy, original strict
+reader and literal1200-second supervisor. That separate warm comparison does
+not qualify Mature rest or promote the optional regional path. A separate command collects the
 additional1080p population described below. Each original supervisor retains its
 own clocks, literal watchdogs, population, terminal reader and process cleanup.
 The batch does not stop independent later gates after a failed command. Source
@@ -208,9 +211,17 @@ from original clocks. No global cache, timer, power or driver setting changes.
 
 ## Required physical evidence and remaining distinctions
 
-The generated batch records CPU/GPU/OS metadata and original raw logs. Actual
-engine adapter identity must still prove physical TITAN RTX/ANGLE execution;
-installed-device inventory alone is insufficient. Fresh profiles do not prove
+The generated batch records CPU/GPU/OS metadata and original raw logs. Its
+additive configuration adjudicator requires Windows11, the six-core/twelve-thread
+Ryzen5 5600X, TITAN RTX and1920x1080 in the retained CIM census. It joins that
+inventory to the original exact-source1080p execution, sealed engine/native/Rapier
+hashes, immutable raw-frame receipt and naturally completed1200-bounded process.
+The actual engine adapter and original graphics header must identify TITAN RTX
+using Compatibility ANGLE/D3D11. A different adapter, missing backend observation,
+changed evidence or failed original run refuses this identity gate while later
+independent commands continue. Installed-device inventory alone is insufficient.
+This gate records physical configuration identity only: it cannot confer owner
+acceptance, uncapped rendering or reliable60FPS. Fresh profiles do not prove
 cold driver shader caches. No prewarming is cold-start credit. The original
 Main ABBA is 1280x900 and its authored view is 480x270; the full-history1080
 row-wrap proof is numerical. Neither is relabelled as the1080p frame-rate gate.

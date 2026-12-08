@@ -201,5 +201,135 @@ class OwnerAdjudicationControls(unittest.TestCase):
             subject.retain_hardware(link, out)
 
 
+class PhysicalConfigurationControls(unittest.TestCase):
+    """Synthetic sealed observations; never physical hardware acceptance."""
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.directory = self.root / "owner-main1080"
+        (self.directory / "main1080").mkdir(parents=True)
+        self.packet = {"source": "a" * 40, "tree": "b" * 40,
+            "native_sha256": "c" * 64, "rapier_sha256": "d" * 64,
+            "engine": {"version": "4.7.stable.official.5b4e0cb0f", "runtime_sha256": "e" * 64,
+                       "console_sha256": "f" * 64, "archive_sha512": "1" * 128},
+            "required_physical_configuration": copy.deepcopy(subject.OWNER_CONFIGURATION)}
+        self.hardware = {"cpu": [{"Name": "AMD Ryzen 5 5600X 6-Core Processor",
+                                 "NumberOfCores": 6, "NumberOfLogicalProcessors": 12}],
+            "gpu": [{"Name": "NVIDIA TITAN RTX", "PNPDeviceID": "synthetic inventory identity",
+                     "DriverVersion": "synthetic driver", "CurrentHorizontalResolution": 1920,
+                     "CurrentVerticalResolution": 1080}],
+            "os": [{"Caption": "Microsoft Windows 11 Pro", "Version": "10.0.synthetic",
+                    "BuildNumber": "synthetic build"}],
+            "physicalAcceptance": False, "driverCacheColdness": "unverified"}
+        self.frames = {"schema": "cybersand.admission003.owner-main1080.v1", "passed": True,
+            "failures": [], "source_revision": self.packet["source"], "display": "Windows",
+            "driver": "opengl3_angle", "window_size": [1920, 1080], "vsync_mode": 1,
+            "vendor": "Google Inc. (NVIDIA)",
+            "adapter": "ANGLE (NVIDIA, NVIDIA TITAN RTX, Direct3D11 vs_5_0 ps_5_0, D3D11)"}
+        self.header = "OpenGL API OpenGL ES 3.0 (ANGLE synthetic) - Compatibility - Using Device: " + self.frames["vendor"] + " - " + self.frames["adapter"]
+        self.process = {"name": "admission003_owner_main1080", "status": "passed", "natural_completion": True,
+            "returncode": 0, "timeout_seconds": 1200, "timeout_kind": None, "seconds": 150,
+            "log": "admission003_owner_main1080.log"}
+        self.report = {"schema": "cybersand.admission003.owner-main1080-execution.v1", "status": "passed",
+            "source_commit": self.packet["source"], "source_tree": self.packet["tree"], "errors": [],
+            "source_drift": [], "physical_acceptance": False,
+            "runtime": {"cybersand_runtime": {"sha256": self.packet["native_sha256"]},
+                        "rapier_runtime": {"sha256": self.packet["rapier_sha256"]}},
+            "godot_identity": copy.deepcopy(self.packet["engine"]),
+            "cases": [{"directory": "main1080", "receipt": self.process}]}
+        self.save()
+
+    def save(self):
+        census = self.root / "hardware-census.json"
+        census.write_text(json.dumps(self.hardware), encoding="utf-8-sig")
+        self.census_receipt = {"sha256": subject.digest(census), "bytes": census.stat().st_size}
+        log = self.directory / "main1080/admission003_owner_main1080.log"
+        log.write_text(self.header + "\n")
+        self.process["log_sha256"] = subject.digest(log)
+        frames = self.directory / "main1080/foundation-main-frames.json"
+        frames.write_text(json.dumps(self.frames))
+        self.report.update(raw_frames_sha256=subject.digest(frames), adapter=self.frames["adapter"],
+                           vsync_mode=self.frames["vsync_mode"])
+        (self.directory / "owner-main1080-execution.json").write_text(json.dumps(self.report))
+
+    def run_adjudication(self):
+        return subject.physical_configuration(self.directory, self.root / "hardware-census.json",
+                                              self.census_receipt, self.packet)
+
+    def test_joined_machine_and_engine_identity_preserves_all_original_bytes(self):
+        before = {str(path): path.read_bytes() for path in self.root.rglob("*") if path.is_file()}
+        result = self.run_adjudication()
+        self.assertEqual(before, {str(path): path.read_bytes() for path in self.root.rglob("*") if path.is_file()})
+        self.assertTrue(result["ok"] and result["physical_identity_verified"])
+        self.assertFalse(result["physical_acceptance"])
+        self.assertFalse(result["uncapped_rendering_verified"])
+        self.assertFalse(result["reliable_60_fps_verified"])
+        self.assertEqual(result["global_driver_cache_coldness"], "unverified")
+        self.assertEqual(result["vsync_mode"], 1)
+
+    def test_different_or_incomplete_machine_configuration_requires_review(self):
+        original = copy.deepcopy(self.hardware)
+        for section, key, value in (("cpu", "Name", "AMD Ryzen 9 5950X"),
+                ("cpu", "NumberOfCores", 8), ("cpu", "NumberOfLogicalProcessors", True),
+                ("os", "Caption", "Microsoft Windows 10 Pro"),
+                ("gpu", "Name", "Microsoft Basic Render Driver"),
+                ("gpu", "CurrentHorizontalResolution", 2560), ("gpu", "DriverVersion", "")):
+            with self.subTest(section=section, key=key):
+                self.hardware = copy.deepcopy(original)
+                self.hardware[section][0][key] = value
+                self.save()
+                with self.assertRaises(ValueError): self.run_adjudication()
+
+    def test_cim_titan_alone_cannot_qualify_the_engine_adapter(self):
+        self.frames["adapter"] = "ANGLE (Microsoft, Microsoft Basic Render Driver, D3D11)"
+        self.save()
+        with self.assertRaisesRegex(ValueError, "different or software adapter"):
+            self.run_adjudication()
+
+    def test_actual_backend_and_compatibility_header_are_required(self):
+        original = self.header
+        for header in ("", original.replace("Compatibility", "Forward+"),
+                original.replace("Direct3D11", "Vulkan").replace("D3D11", "Vulkan"), original + "\n" + original):
+            with self.subTest(header=header):
+                self.header = header
+                self.save()
+                with self.assertRaisesRegex(ValueError, "adapter header"):
+                    self.run_adjudication()
+
+    def test_wrong_source_or_runtime_cannot_join_physical_evidence(self):
+        original = copy.deepcopy(self.report)
+        for change in ("source", "runtime", "engine"):
+            with self.subTest(change=change):
+                self.report = copy.deepcopy(original)
+                if change == "source": self.report["source_tree"] = "0" * 40
+                if change == "runtime": self.report["runtime"]["rapier_runtime"]["sha256"] = "0" * 64
+                if change == "engine": self.report["godot_identity"]["console_sha256"] = "0" * 64
+                self.save()
+                with self.assertRaises(ValueError): self.run_adjudication()
+
+    def test_late_or_non_natural_process_is_not_hardware_acceptance(self):
+        original = copy.deepcopy(self.process)
+        for key, value in (("natural_completion", False), ("seconds", 1200.01),
+                ("timeout_seconds", 1300), ("returncode", 1), ("status", "failed")):
+            with self.subTest(key=key):
+                self.process.clear()
+                self.process.update(original)
+                self.process[key] = value
+                self.save()
+                with self.assertRaisesRegex(ValueError, "naturally complete"):
+                    self.run_adjudication()
+
+    def test_changed_raw_log_frames_or_hardware_are_refused(self):
+        for path in (self.root / "hardware-census.json",
+                self.directory / "main1080/foundation-main-frames.json",
+                self.directory / "main1080/admission003_owner_main1080.log"):
+            with self.subTest(path=path):
+                self.save()
+                path.write_bytes(path.read_bytes() + b" ")
+                with self.assertRaisesRegex(ValueError, "changed"):
+                    self.run_adjudication()
+
+
 if __name__ == "__main__":
     unittest.main()

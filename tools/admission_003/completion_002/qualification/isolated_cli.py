@@ -30,6 +30,7 @@ ALLOWLIST = frozenset((
     "tools/ci/probe_foundation_full_history_cold.py",
     "tools/admission_003/completion_002/qualification/run_owner_main1080.py",
     "tools/admission_003/completion_002/qualification/run_candidate_controls.py",
+    "tools/admission_003/completion_002/presentation/run_domain_abba.py",
 ))
 
 
