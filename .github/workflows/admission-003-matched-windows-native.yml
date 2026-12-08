@@ -40,11 +40,7 @@ jobs:
       artifact_digest: ${{ steps.pair_artifact.outputs.artifact-digest }}
       attempt: ${{ github.run_attempt }}
     env:
-      GODOT_CPP_ROOT: ${{ runner.temp }}/godot-cpp
-      SCONS_PYTHON: ${{ runner.temp }}/scons/bin/python
       SCONS_JOBS: '2'
-      LLVM_MINGW_ROOT: ${{ runner.temp }}/llvm-mingw
-      WINDOWS_CXX: ${{ runner.temp }}/llvm-mingw/bin/x86_64-w64-mingw32-g++
       CYBERSAND_NATIVE_BUILD_JOBS: '1'
     steps:
       - name: Preserve original source bytes and long paths
@@ -52,6 +48,10 @@ jobs:
         run: |
           git config --global core.autocrlf false
           git config --global core.longpaths true
+          printf '%s\n' "GODOT_CPP_ROOT=$RUNNER_TEMP/godot-cpp" \
+            "SCONS_PYTHON=$RUNNER_TEMP/scons/bin/python" \
+            "LLVM_MINGW_ROOT=$RUNNER_TEMP/llvm-mingw" \
+            "WINDOWS_CXX=$RUNNER_TEMP/llvm-mingw/bin/x86_64-w64-mingw32-g++" >> "$GITHUB_ENV"
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         timeout-minutes: 5
         with:
