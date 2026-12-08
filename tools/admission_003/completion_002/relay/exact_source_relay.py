@@ -28,7 +28,7 @@ BRANCH = "integration/cumulative-foundation-performance-closure-002"
 RELAY_BRANCH = "codex/admission-003-exact-source-relay"
 WORKFLOW = ".github/workflows/cumulative-runtime-delivery-001.yml"
 SELECTION = "tools/cumulative_mechanical/runtime-selection.json"
-PHASES = {"candidate", "selection", "published", "full-history", "stage-lfs", "native-science", "fresh-runtime"}
+PHASES = {"candidate", "selection", "published", "full-history", "stage-lfs", "native-science", "fresh-runtime", "wave-checkout"}
 SCIENTIFIC_WORKFLOWS = ("wave-flow.yml", "simulation-derived-state.yml")
 REQUIRED_JOBS = {"linux", "windows", "windows-original-retained-water", "windows-evaluator",
     "windows-independent-archive-review", "windows-independent-registry", "windows-cold-portable-readback"}
@@ -367,15 +367,17 @@ def dispatch_scientific(request, root, output):
     No target workflow, publication rule or original qualification is changed.
     """
     import yaml
-    require(request["phase"] == "native-science", "Scientific dispatch is not requested")
+    require(request["phase"] in {"native-science", "wave-checkout"}, "Scientific dispatch is not requested")
+    wave_only = request["phase"] == "wave-checkout"
     require(not git(root, "status", "--porcelain", "--untracked-files=all"),
             "Scientific checkout must be pristine")
     receipt = {"schema": "cybersand.admission003.scientific-dispatch.v1", "source": request["source"],
         "tree": request["tree"], "rows": [], "disposition": "Experimental / Draft / HOLD",
-        "qualification_claimed": False, "scope": "Two unchanged original manual workflows; actual outcomes are independent"}
+        "qualification_claimed": False, "scope": ("One unchanged original Wave workflow; all original jobs and failures remain independent"
+            if wave_only else "Two unchanged original manual workflows; actual outcomes are independent")}
     path = output / "scientific-dispatch.json"
     write(path, receipt)
-    for workflow in SCIENTIFIC_WORKFLOWS:
+    for workflow in (("wave-flow.yml",) if wave_only else SCIENTIFIC_WORKFLOWS):
         relative = ".github/workflows/" + workflow
         raw = (root / relative).read_bytes()
         require(raw == call(["git", "show", request["source"] + ":" + relative], cwd=root),
@@ -383,6 +385,11 @@ def dispatch_scientific(request, root, output):
         parsed = yaml.load(raw, Loader=yaml.BaseLoader)
         require("workflow_dispatch" in parsed.get("on", {}), "Original workflow has no manual route")
         before = api("actions/workflows/" + workflow + "/runs?event=workflow_dispatch&branch=" + BRANCH + "&per_page=100")
+        if wave_only:
+            before["workflow_runs"] = pages("actions/workflows/" + workflow + "/runs?event=workflow_dispatch&branch=" + BRANCH, "workflow_runs")
+            write(output / "wave-prior-runs.json", before["workflow_runs"])
+            require(not any(run.get("head_sha") == request["source"] for run in before["workflow_runs"]),
+                    "An original Wave dispatch already exists at this source; inspect it without retrying")
         prior = [row["id"] for row in before.get("workflow_runs", [])]
         row = {"workflow": workflow, "workflow_sha256": hashlib.sha256(raw).hexdigest(),
             "prior_run_ids": prior, "lease": lease(request),
@@ -473,7 +480,7 @@ def main():
     if args.mode == "stage-lfs":
         require(request["phase"] == "stage-lfs", "Upload is not requested")
         stage(request, root, args.output)
-    elif request["phase"] == "native-science":
+    elif request["phase"] in {"native-science", "wave-checkout"}:
         dispatch_scientific(request, root, args.output)
     elif request["phase"] == "fresh-runtime":
         dispatch_fresh_runtime(request, root, args.output)
