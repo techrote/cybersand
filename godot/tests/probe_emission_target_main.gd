@@ -88,7 +88,7 @@ func actual_main_row(name: String) -> bool:
 	var cached: Image = await hdr.read(host.glow_viewport.get_texture(), size)
 	var a := raw_frame(name + "-literal", literal)
 	var b := raw_frame(name + "-retained", cached)
-	var exact := not a.is_empty() and not b.is_empty() and a.sha256 == b.sha256 and a.bytes == b.bytes
+	var exact: bool = not a.is_empty() and not b.is_empty() and a.sha256 == b.sha256 and a.bytes == b.bytes
 	check(exact, "actual Main nonzero returned emission exactly equals literal scheduling")
 	check(not a.is_empty() and bool(a.get("positive",false)), "actual172 source contributes nonzero light")
 	check(host.glow_enabled and host.glow_overlay.visible \

@@ -207,7 +207,7 @@ func capture_pair(name: String, stage: String) -> Dictionary:
 	var candidate_image: Image = await hdr.read(candidate.viewport.get_texture(), candidate.viewport.size)
 	var a := save_frame(name, "literal", stage, reference_image)
 	var b := save_frame(name, "reuse", stage, candidate_image)
-	var equal := not a.is_empty() and not b.is_empty() and a.sha256 == b.sha256 \
+	var equal: bool = not a.is_empty() and not b.is_empty() and a.sha256 == b.sha256 \
 		and a.bytes == b.bytes and a.size == b.size
 	check(equal, "exact first/steady returned HDR equality: " + name + "/" + stage)
 	candidate.viewport.render_target_update_mode = mode
