@@ -69,8 +69,8 @@ func actual_main_row(name: String) -> bool:
 	var generation := int(worker.paint_state().generation)
 	var tick := int(worker.paint_state().tick)
 	var serial := int(host.last_uploaded_world_generation)
-	var current_rid := host.texture.get_rid().get_id()
-	var previous_rid := host.previous_texture.get_rid().get_id()
+	var current_rid: int = host.texture.get_rid().get_id()
+	var previous_rid: int = host.previous_texture.get_rid().get_id()
 	var size: Vector2i = host.glow_viewport.size
 	reference.viewport.size = size
 	reference.source.size = Vector2(size)
@@ -118,8 +118,8 @@ func exercise() -> bool:
 	helper_retained = host._emission_presentation_reuse
 	if not await actual_main_row("original_seed_installation"): return false
 	var first_generation: int = int(worker.paint_state().generation)
-	var first_current := host.texture.get_rid()
-	var first_previous := host.previous_texture.get_rid()
+	var first_current: RID = host.texture.get_rid()
+	var first_previous: RID = host.previous_texture.get_rid()
 	var first_fills: int = int(helper_retained.status().fills)
 	if not await install_fixture(): return false
 	check(int(worker.paint_state().generation) > first_generation, "ordinary replacement advanced actual world generation")
