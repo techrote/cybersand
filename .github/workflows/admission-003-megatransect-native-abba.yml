@@ -67,13 +67,11 @@ jobs:
         timeout-minutes: 10
         shell: python
         env:
-          ENGINE_PLATFORM: linux.64
-          ENGINE_SLUG: linux.x86_64.zip
+          ENGINE_URL: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
         run: |
           import os, pathlib, urllib.request
           target = pathlib.Path(os.environ['RUNNER_TEMP']) / 'megatransect-godot.zip'
-          url = ('https://downloads.godotengine.org/?flavor=stable&platform='
-                 + os.environ['ENGINE_PLATFORM'] + '&slug=' + os.environ['ENGINE_SLUG'] + '&version=4.7')
+          url = os.environ['ENGINE_URL']
           with urllib.request.urlopen(url, timeout=300) as response, target.open('xb') as stream:
               total = 0
               while chunk := response.read(1024 * 1024):
@@ -154,13 +152,11 @@ jobs:
         timeout-minutes: 10
         shell: python
         env:
-          ENGINE_PLATFORM: windows.64
-          ENGINE_SLUG: win64.exe.zip
+          ENGINE_URL: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
         run: |
           import os, pathlib, urllib.request
           target = pathlib.Path(os.environ['RUNNER_TEMP']) / 'megatransect-godot.zip'
-          url = ('https://downloads.godotengine.org/?flavor=stable&platform='
-                 + os.environ['ENGINE_PLATFORM'] + '&slug=' + os.environ['ENGINE_SLUG'] + '&version=4.7')
+          url = os.environ['ENGINE_URL']
           with urllib.request.urlopen(url, timeout=300) as response, target.open('xb') as stream:
               total = 0
               while chunk := response.read(1024 * 1024):
