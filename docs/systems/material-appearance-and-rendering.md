@@ -45,6 +45,38 @@ physical ANGLE; startup improvement is unestablished for this correction.
 Original numerical, portable90s/60s, mature1200s and exact-source gates remain
 independently required. Experimental / Draft / HOLD continues.
 
+**Experimental, 8 December 2026 — structured literal-switch candidate:**
+`apply_structured_fill` dispatches the same 50 legacy material IDs through three
+nested literal switches. Each original branch body and arithmetic expression
+remains intact. The two original default branches retain their geometry
+preambles and evaluation order; the final shared burn operation and single
+return are unchanged. This replaces only pure material-ID comparisons, without
+reordering texture sampling or adding material eligibility. Building and flair
+already use literal switches; their source is unchanged. This candidate starts
+from source `2d017008a96ad3878d8544fde251c521aed63e1a`, and does not include the
+ambient single-exit experiment. Exact material-domain, zero-vapour and regional
+candidate seals follow the resulting bytes; unknown source still refuses them.
+
+The earlier isolated ambient experiment remains rejected for startup closure.
+At source `c587d659d3857c60e10075a4fd656146592cc68a`,
+[run 48067574480](https://github.com/techrote/cybersand/actions/runs/48067574480)
+returned the original complete-shader Main world at 79.853, 95.207 and 77.947
+seconds, failing all three unchanged 60-second predicates. Its FXC warning
+disappeared, but exact recompilation of the observed 588848-byte DXBC still took
+65.6298974 seconds. The independent original 106-row/212-comparison strict
+population passed. These distinct outcomes provide no startup qualification or
+causal performance comparison across hosted machines.
+
+The [structured-switch workflow](../../.github/workflows/admission-003-completion-003-structured.yml)
+retains the original exact-source Windows producer, three complete-fallback
+Main60 repetitions, default Main, original palette/sampling/prepass/emission/
+history populations, vapour/source/domain/region controls and the independent
+strict oracle. Original shader references, acceptance tolerances, populations,
+live effects, both histories and watchdogs are unchanged. The source shape is a
+compiler hypothesis; actual numerical and ordinary application results are
+required before selection. Production admission and physical performance remain
+unqualified.
+
 The palette cache is initialized after both production vapour-history targets.
 Godot's sibling viewport order then lets the cache sample the history generated
 for the current draw. The

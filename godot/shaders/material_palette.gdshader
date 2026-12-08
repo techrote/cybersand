@@ -2813,7 +2813,10 @@ vec4 apply_structured_fill(
 	bool exposed = edge < 0.5;
 
 
-	if (material_id == 68 || material_id == 69) { // pipes
+	switch (material_id) {
+		case 68:
+		case 69:
+		{ // pipes
 		float cylinder = sqrt(max(0.0, 1.0 - pow(across_u * 2.0 - 1.0, 2.0)));
 		float specular = smoothstep(0.80, 1.0, 1.0 - abs(across_u - 0.30) * 3.2);
 		float segment = floor(along / 14.0);
@@ -2835,10 +2838,10 @@ vec4 apply_structured_fill(
 			colour.rgb = mix(colour.rgb, vec3(0.25, 0.55, 0.45), patina * 0.6);
 		}
 		colour = colour;
-	} else
-
-
-	if (material_id == 76) { // hazard stripes anchored to the panel
+			break;
+		}
+		case 76:
+		{ // hazard stripes anchored to the panel
 		float thickness = min(long_x, long_y);
 		float width = clamp(floor(across_span / 3.0), 2.0, 5.0);
 		float stripe;
@@ -2855,10 +2858,10 @@ vec4 apply_structured_fill(
 		colour.rgb = mix(colour.rgb, vec3(0.38, 0.40, 0.42), worn * 0.45);
 		if (exposed && thickness > 5.0) colour.rgb = black * 1.6;
 		colour = colour;
-	} else
-
-
-	if (material_id == 75) { // quilted insulation batts with foil facing
+			break;
+		}
+		case 75:
+		{ // quilted insulation batts with foil facing
 		vec2 quilt = mod(pixel, vec2(7.0, 5.0));
 		vec2 centred = (quilt - vec2(3.0, 2.0)) / vec2(3.5, 2.5);
 		float puff = 1.0 - clamp(dot(centred, centred), 0.0, 1.0);
@@ -2872,10 +2875,10 @@ vec4 apply_structured_fill(
 			colour.rgb = vec3(0.62, 0.64, 0.66) * (0.65 + crinkle * 0.55);
 		}
 		colour = colour;
-	} else
-
-
-	if (material_id == 74) { // round cables running along the bundle
+			break;
+		}
+		case 74:
+		{ // round cables running along the bundle
 		float lane = floor(across_world);
 		float pick = cheap_hash(vec2(lane, 17.0));
 		vec3 jacket = pick < 0.25 ? vec3(0.08, 0.66, 0.85)
@@ -2890,10 +2893,10 @@ vec4 apply_structured_fill(
 			colour.rgb = mix(vec3(0.10, 0.20, 0.24), vec3(0.55, 1.0, 1.0), pulse);
 		}
 		colour = colour;
-	} else
-
-
-	if (material_id == 46) { // planks along the long axis
+			break;
+		}
+		case 46:
+		{ // planks along the long axis
 		float plank = floor(across_world / 3.0);
 		float offset = cheap_hash(vec2(plank, 5.0)) * 13.0;
 		float in_plank = mod(along + offset, 13.0);
@@ -2907,10 +2910,10 @@ vec4 apply_structured_fill(
 			* step(mod(across_world, 3.0), 1.6);
 		colour.rgb = mix(colour.rgb, vec3(0.30, 0.31, 0.33), nail * 0.9);
 		burn_finish = true;
-	} else
-
-
-	if (material_id == 64) { // corrugation ridges follow the sheet's long axis
+			break;
+		}
+		case 64:
+		{ // corrugation ridges follow the sheet's long axis
 		float ridge = triangle_wave(across_world / 4.0);
 		float lap = 1.0 - step(0.6, mod(along, 18.0));
 		float glint = manufactured_glint(pixel, 0.24) * smoothstep(0.62, 1.0, ridge);
@@ -2920,10 +2923,10 @@ vec4 apply_structured_fill(
 		float streak = smoothstep(0.6, 0.9, value_noise(vec2(across_world / 2.0, along / 9.0)));
 		colour.rgb = mix(colour.rgb, vec3(0.42, 0.24, 0.14), streak * 0.30);
 		colour = colour;
-	} else
-
-
-	if (material_id == 55) { // generative leaded glass (jittered Voronoi panes)
+			break;
+		}
+		case 55:
+		{ // generative leaded glass (jittered Voronoi panes)
 		vec2 cell = floor(pixel / 7.0);
 		float nearest = 9.0;
 		float second = 9.0;
@@ -2945,23 +2948,29 @@ vec4 apply_structured_fill(
 		colour.rgb = mix(pane * light, vec3(0.04, 0.04, 0.05), lead);
 		if (exposed) colour.rgb = vec3(0.08, 0.08, 0.09);
 		colour = colour;
-	} else
-
-
-	if (material_id >= 77 && material_id <= 79) { // neon tube core along the run
+			break;
+		}
+		case 77:
+		case 78:
+		case 79:
+		{ // neon tube core along the run
 		vec3 hue = colour.rgb / max(max(colour.r, max(colour.g, colour.b)), 0.001);
 		float core = 1.0 - abs(across_u * 2.0 - 1.0);
 		float plasma = value_noise(vec2(along / 3.0 - t * 5.0, across_world * 0.7));
 		colour.rgb = hue * (0.50 + core * 0.40 + plasma * 0.14);
 		colour.rgb = mix(colour.rgb, vec3(1.0), smoothstep(0.70, 1.0, core) * 0.55);
 		colour = colour;
-	} else
-
-
-	// Remaining materials keep their finish and gain edge-aware detail.
-	if (material_id == 43 || material_id == 57 || material_id == 70 || material_id == 58) {
+			break;
+		}
+		case 43:
+		case 57:
+		case 70:
+		case 58:
+		{
 		colour = apply_detail_edges(colour, material_id, flair, pixel, extent, edge, exposed, condition);
-	} else {
+			break;
+		}
+		default: {
 	bool top_open = extent.x < 0.5 && is_open_cell(neighbours.x);
 	bool bottom_open = extent.y < 0.5 && is_open_cell(neighbours.y);
 	bool side_open = (extent.z < 0.5 && is_open_cell(neighbours.z))
@@ -2969,7 +2978,9 @@ vec4 apply_structured_fill(
 	float up = extent.x;
 	bool thin = across_span <= 3.5;
 
-	if (material_id == 73) { // rubber: moving conveyor belt when thin, tread plate when wide
+	switch (material_id) {
+		case 73:
+		{ // rubber: moving conveyor belt when thin, tread plate when wide
 		if (across_span <= 6.5) {
 			float rib = step(0.5, fract((along - t * 6.0) / 4.0));
 			float roller = 1.0 - step(0.5, min(horizontal ? extent.z : extent.x, horizontal ? extent.w : extent.y));
@@ -2983,10 +2994,10 @@ vec4 apply_structured_fill(
 			colour.rgb += vec3(0.07, 0.07, 0.075) * max(a, b);
 		}
 		colour = colour;
-	} else
-
-
-	if (material_id == 80) { // LED panel: bezel and a generative scrolling display
+			break;
+		}
+		case 80:
+		{ // LED panel: bezel and a generative scrolling display
 		if (edge < 0.5) {
 			colour.rgb = vec3(0.10, 0.11, 0.13);
 			colour = colour;
@@ -3000,10 +3011,10 @@ vec4 apply_structured_fill(
 		colour.rgb = mix(display * 0.25, display * 1.15, diode);
 		colour = colour;
 	}
-	} else
-
-
-	if (material_id == 5) { // Cloner: truchet circuit traces with travelling pulses
+			break;
+		}
+		case 5:
+		{ // Cloner: truchet circuit traces with travelling pulses
 		vec2 tile = floor(pixel / 6.0);
 		vec2 local = mod(pixel, 6.0) - vec2(2.5);
 		if (cheap_hash(tile + vec2(11.0)) > 0.5) local.x = -local.x;
@@ -3015,10 +3026,10 @@ vec4 apply_structured_fill(
 		colour.rgb = mix(colour.rgb, vec3(0.95, 0.65, 1.0), trace * pulse * 0.85);
 		if (edge < 0.5) colour.rgb *= 0.6;
 		colour = colour;
-	} else
-
-
-	if (material_id == 7) { // generic wood: planks along the run
+			break;
+		}
+		case 7:
+		{ // generic wood: planks along the run
 		float plank = floor(across_world / 3.0);
 		float offset = cheap_hash(vec2(plank, 15.0)) * 11.0;
 		float in_plank = mod(along + offset, 11.0);
@@ -3028,10 +3039,10 @@ vec4 apply_structured_fill(
 		colour.rgb *= 0.78 + grain * 0.28;
 		colour.rgb *= 1.0 - gap * 0.35 - joint * 0.40;
 		burn_finish = true;
-	} else
-
-
-	if (material_id == 9) { // Ice: frosted top, icicles hanging from open undersides
+			break;
+		}
+		case 9:
+		{ // Ice: frosted top, icicles hanging from open undersides
 		if (top_open) colour.rgb = mix(colour.rgb, vec3(0.92, 0.97, 1.0), 0.55);
 		if (extent.y < 2.5 && bottom_open || extent.y < 2.5 && is_open_cell(reference_current_material_id(pixel + vec2(0.0, extent.y + 1.0)))) {
 			float icicle = cheap_hash(vec2(pixel.x, 71.0));
@@ -3040,10 +3051,11 @@ vec4 apply_structured_fill(
 			colour.rgb = mix(colour.rgb, vec3(0.85, 0.95, 1.0), 0.35);
 		}
 		colour = colour;
-	} else
-
-
-	if (material_id == 35 || material_id == 72) { // windows: frames, mullions, reflections
+			break;
+		}
+		case 35:
+		case 72:
+		{ // windows: frames, mullions, reflections
 		float mullion = (1.0 - step(0.6, mod(pixel.x, 10.0))) + (1.0 - step(0.6, mod(pixel.y, 12.0)));
 		vec3 frame = vec3(0.16, 0.17, 0.19);
 		if (material_id == 72) { // dark glass: faint lit windows of a reflected city
@@ -3055,10 +3067,10 @@ vec4 apply_structured_fill(
 		if (edge < 0.5) colour.rgb = frame;
 		else if (mullion > 0.5) colour.rgb = mix(colour.rgb, frame, 0.85);
 		colour = colour;
-	} else
-
-
-	if (material_id == 71) { // chemical tank: fill line, rising bubbles, frame
+			break;
+		}
+		case 71:
+		{ // chemical tank: fill line, rising bubbles, frame
 		float fill_top = 2.0 + floor(cheap_hash(floor(pixel / 24.0)) * 3.0);
 		if (up >= fill_top) {
 			colour.rgb = mix(colour.rgb, vec3(0.20, 0.85, 0.55), 0.45);
@@ -3069,10 +3081,10 @@ vec4 apply_structured_fill(
 		}
 		if (edge < 0.5) colour.rgb = vec3(0.30, 0.34, 0.36);
 		colour = colour;
-	} else
-
-
-	if (material_id == 50) { // wrought iron: balusters when thin, riveted plate when wide
+			break;
+		}
+		case 50:
+		{ // wrought iron: balusters when thin, riveted plate when wide
 		if (thin) {
 			float collar = 1.0 - step(0.8, mod(along, 8.0));
 			colour.rgb *= 0.55 + (1.0 - abs(across_u * 2.0 - 1.0)) * 0.70;
@@ -3083,17 +3095,28 @@ vec4 apply_structured_fill(
 			colour.rgb += vec3(0.16) * rivet * float(edge > 0.5 && edge < 1.5);
 		}
 		colour = colour;
-	} else {
+			break;
+		}
+		default: {
 
 	// The remaining static materials keep their finish and gain region detail.
-	if (material_id == 1 || material_id == 31 || material_id == 28) { // blocks, formwork, machined edges
+	switch (material_id) {
+		case 1:
+		case 31:
+		case 28:
+		{ // blocks, formwork, machined edges
 		vec2 block = mod(pixel, material_id == 31 ? vec2(12.0, 8.0) : vec2(8.0, 4.0));
 		float seam = (1.0 - step(0.6, block.x)) + (1.0 - step(0.6, block.y));
 		colour.rgb *= 1.0 - min(seam, 1.0) * (material_id == 28 ? 0.10 : 0.16);
 		if (top_open) colour.rgb *= 1.12;
 		colour.rgb *= 1.0 - drip_streak(pixel, up, 3.0) * 0.22;
 		if (material_id == 28 && edge < 0.5) colour.rgb = colour.rgb * 1.2 + vec3(0.05);
-	} else if (material_id >= 38 && material_id <= 40) { // ashlar: cap course, quoins, drips
+			break;
+		}
+		case 38:
+		case 39:
+		case 40:
+		{ // ashlar: cap course, quoins, drips
 		if (top_open || up < 0.5) colour.rgb = colour.rgb * 1.10 + vec3(0.03);
 		bool quoin = extent.z < 3.5 || extent.w < 3.5;
 		if (quoin && mod(floor(pixel.y / 4.0), 2.0) < 0.5) colour.rgb *= 1.08;
@@ -3104,13 +3127,20 @@ vec4 apply_structured_fill(
 			colour.rgb = mix(colour.rgb, vec3(0.88, 0.86, 0.82), step(fleck, 0.04) * 0.6);
 		}
 		if (material_id == 39) colour.rgb *= 0.92 + triangle_wave(pixel.y / 2.3 + value_noise(pixel / 9.0)) * 0.10;
-	} else if (material_id == 41 || material_id == 42) { // cobbles: polished tops, moss
+			break;
+		}
+		case 41:
+		case 42:
+		{ // cobbles: polished tops, moss
 		if (up < 0.5) colour.rgb *= 1.10;
 		float moss_depth = material_id == 42 ? 2.5 : 0.8;
 		float moss = (top_open || up < moss_depth) ? step(0.40, value_noise(pixel / 2.0) + (moss_depth - up) * 0.12) : 0.0;
 		moss = max(moss, material_id == 42 ? step(0.82, value_noise(pixel / 1.5)) : 0.0);
 		colour.rgb = mix(colour.rgb, vec3(0.22, 0.42, 0.14) * (0.7 + cheap_hash(pixel) * 0.5), moss * 0.85);
-	} else if (material_id == 44) { // lime plaster spalling to reveal brick
+			break;
+		}
+		case 44:
+		{ // lime plaster spalling to reveal brick
 		float spall = step(0.70, value_noise(pixel / 6.0) + (edge < 1.5 ? 0.18 : 0.0));
 		if (spall > 0.5) {
 			float row = floor(pixel.y / 3.0);
@@ -3118,14 +3148,20 @@ vec4 apply_structured_fill(
 			colour.rgb = mix(vec3(0.62, 0.30, 0.22), vec3(0.55, 0.52, 0.46), min(mortar, 1.0));
 		}
 		colour.rgb *= 1.0 - drip_streak(pixel, up, 13.0) * 0.18;
-	} else if (material_id == 45) { // half-timbered wattle and daub
+			break;
+		}
+		case 45:
+		{ // half-timbered wattle and daub
 		float post = edge < 1.5 ? 1.0 : 0.0;
 		float rail = 1.0 - step(1.5, mod(pixel.y, 11.0));
 		float brace = 1.0 - step(1.2, abs(mod(pixel.x, 12.0) - mod(pixel.y, 11.0) * 1.09));
 		float beam = max(post, max(rail, brace));
 		vec3 oak = vec3(0.24, 0.15, 0.09) * (0.8 + triangle_wave(pixel.x / 5.0 + pixel.y / 7.0) * 0.3);
 		colour.rgb = mix(colour.rgb, oak, beam);
-	} else if (material_id == 47) { // thatch: ridge binding and ragged eave fringe
+			break;
+		}
+		case 47:
+		{ // thatch: ridge binding and ragged eave fringe
 		float course = floor(pixel.y / 4.0);
 		colour.rgb *= 0.85 + triangle_wave((pixel.x + course * 2.0) / 2.0) * 0.20;
 		if (up < 1.5 && top_open || up < 1.5 && extent.x < 1.5) colour.rgb *= 0.70;
@@ -3133,40 +3169,66 @@ vec4 apply_structured_fill(
 			if (cheap_hash(vec2(pixel.x, 37.0)) > 0.55 && extent.y < 0.5) colour.a = 0.0;
 			colour.rgb *= 1.12;
 		}
-	} else if (material_id == 48 || material_id == 49) { // roofs: ridge cap, eave, lichen
+			break;
+		}
+		case 48:
+		case 49:
+		{ // roofs: ridge cap, eave, lichen
 		if (up < 1.5) colour.rgb = mix(colour.rgb, colour.rgb * 0.75 + vec3(0.06), 0.8)
 			* (0.85 + (1.0 - triangle_wave(pixel.x / 3.0)) * 0.30);
 		if (extent.y < 0.5) colour.rgb *= 0.65;
 		float lichen = step(0.88, value_noise(pixel / 2.0)) * step(0.4, cheap_hash(pixel));
 		colour.rgb = mix(colour.rgb, vec3(0.55, 0.60, 0.30), lichen * 0.6);
-	} else if (material_id == 51) { // lead: standing seams and white bloom
+			break;
+		}
+		case 51:
+		{ // lead: standing seams and white bloom
 		float seam = 1.0 - step(0.8, mod(horizontal ? pixel.x : pixel.y, 8.0));
 		colour.rgb = mix(colour.rgb, colour.rgb * 1.35 + vec3(0.03), seam);
 		colour.rgb = mix(colour.rgb, vec3(0.75, 0.78, 0.80), drip_streak(pixel, up, 23.0) * 0.30);
 		if (edge < 0.5) colour.rgb *= 1.15;
-	} else if (material_id == 52 || material_id == 53 || material_id == 54) { // patina runs
+			break;
+		}
+		case 52:
+		case 53:
+		case 54:
+		{ // patina runs
 		vec3 green = vec3(0.30, 0.62, 0.50);
 		float run = drip_streak(pixel, up, 31.0);
 		colour.rgb = mix(colour.rgb, green * (0.8 + cheap_hash(pixel) * 0.3), run * (material_id == 54 ? 0.5 : 0.65));
 		if (material_id == 54 && edge < 0.5) colour.rgb = mix(colour.rgb, vec3(0.70, 0.40, 0.22), 0.5);
 		if (material_id != 54 && edge < 0.5) colour.rgb = colour.rgb * 1.18 + vec3(0.04);
-	} else if (material_id == 56) { // packed earth: strata, pebbles, grassy top
+			break;
+		}
+		case 56:
+		{ // packed earth: strata, pebbles, grassy top
 		colour.rgb *= 0.88 + triangle_wave(pixel.y / 3.0 + value_noise(vec2(pixel.x / 11.0, 0.0)) * 1.5) * 0.18;
 		if (top_open || up < 0.5) {
 			colour.rgb = vec3(0.24, 0.48, 0.16) * (0.75 + cheap_hash(pixel) * 0.5);
 		} else if (up < 1.5) {
 			colour.rgb = mix(colour.rgb, vec3(0.20, 0.36, 0.12), step(0.5, cheap_hash(pixel + vec2(2.0))) * 0.6);
 		}
-	} else if (material_id == 59) { // asphalt: tar-sealed cracks, worn top
+			break;
+		}
+		case 59:
+		{ // asphalt: tar-sealed cracks, worn top
 		float crack = 1.0 - smoothstep(0.0, 0.03, abs(value_noise(pixel / 10.0) - 0.5));
 		colour.rgb = mix(colour.rgb, vec3(0.02, 0.02, 0.025), crack * 0.85);
 		if (up < 0.5) colour.rgb *= 1.15;
-	} else if (material_id == 60 || material_id == 61) { // wet: puddle sheen on the top surface
+			break;
+		}
+		case 60:
+		case 61:
+		{ // wet: puddle sheen on the top surface
 		if (up < 1.5) {
 			float ripple = value_noise(vec2(pixel.x / 3.0, 0.0));
 			colour.rgb = mix(colour.rgb, vec3(0.30, 0.42, 0.55) * (0.8 + ripple * 0.5), up < 0.5 ? 0.55 : 0.25);
 		}
-	} else if (material_id == 62 || material_id == 63) { // plates: rivet rows, weld beads, grime
+			break;
+		}
+		case 62:
+		case 63:
+		{ // plates: rivet rows, weld beads, grime
 		bool rivet_row = edge > 0.5 && edge < 1.5;
 		float rivet = rivet_row ? step(0.5, 1.0 - step(0.7, mod(along, 3.0))) : 0.0;
 		colour.rgb += vec3(0.18) * rivet;
@@ -3176,18 +3238,31 @@ vec4 apply_structured_fill(
 			colour.rgb = mix(colour.rgb, vec3(0.42, 0.24, 0.14), chip * 0.7);
 			colour.rgb = mix(colour.rgb, vec3(0.45, 0.22, 0.10), drip_streak(pixel, up, 41.0) * 0.35);
 		}
-	} else if (material_id == 65) { // rusted steel: corrosion spilling from edges and seams
+			break;
+		}
+		case 65:
+		{ // rusted steel: corrosion spilling from edges and seams
 		vec2 rust = corrosion_field(pixel, top_open || up < 1.5 ? 0.25 : 0.0);
 		float bleed = drip_streak(pixel, up, 43.0) * smoothstep(0.35, 0.65, value_noise(vec2(pixel.x / 1.3, pixel.y / 6.0)));
 		colour.rgb = mix(colour.rgb, vec3(0.50, 0.20, 0.07), max(bleed * 0.65, rust.x * 0.25));
 		colour.rgb = mix(colour.rgb, vec3(0.16, 0.06, 0.03), rust.y * 0.5);
 		if (edge < 1.5 && step(0.80, value_noise(pixel / 1.5)) * step(0.5, rust.x) > 0.5) colour.a = 0.0;
-	} else if (material_id == 66 || material_id == 67) { // grating / chainlink frames and posts
+			break;
+		}
+		case 66:
+		case 67:
+		{ // grating / chainlink frames and posts
 		if (edge < 0.5) colour.rgb = vec3(0.36, 0.40, 0.44) * (0.8 + (material_id == 67 ? 0.2 : 0.0));
 		if (material_id == 67 && mod(along, 16.0) < 1.0) colour.rgb = vec3(0.40, 0.44, 0.48);
+			break;
+		}
 	}
 	colour = colour;
+			break;
+		}
 	}
+			break;
+		}
 	}
 	if (burn_finish) colour = apply_burn(colour, pixel, condition);
 	return colour;
