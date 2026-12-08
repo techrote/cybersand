@@ -25,6 +25,7 @@ LIQUID_PREFLIGHT_MISSION = "CUMULATIVE-LIQUID-NATIVE-RECONCILIATION-PREFLIGHT-00
 FOUNDATION_PERFORMANCE_CLOSURE_MISSION = "CUMULATIVE-FOUNDATION-PERFORMANCE-CLOSURE-002"
 FOUNDATION_DEFINITIVE_ADMISSION_MISSION = "CUMULATIVE-FOUNDATION-DEFINITIVE-ADMISSION-003"
 ASTRA_COMPLETION_MISSION = "ADMISSION-003-ASTRA-PRO-COMPLETION-003"
+ASTRA_COLUMN_SUCCESSOR_MISSION = "ADMISSION-003-ASTRA-PRO-COMPLETION-003-EXACT-COLUMN-SUCCESSOR"
 # This single new path belongs exclusively to the accepted-liquid source join.
 LIQUID_PREFLIGHT_ONLY_PATHS = frozenset(("native/src/world_inertial.inc",))
 # Renderer source admission is exclusive to this later programme. It cannot
@@ -87,13 +88,17 @@ MISSION_PATHS = {
     # This successor explicitly owns the reviewed render-copy and fresh-gather
     # Wave computations. It does not broaden any earlier palette-only scope.
     ASTRA_COMPLETION_MISSION: frozenset(("native/src/world.cpp", "native/src/world_wave.inc")),
+    # Preserve the accepted copy/fresh-gather entries above as their own epoch.
+    # Later retained-column invalidation still owns only these two exact files.
+    ASTRA_COLUMN_SUCCESSOR_MISSION: frozenset(("native/src/world.cpp", "native/src/world_wave.inc")),
 }
 MISSION_ORDER = {MISSION: 0, CONVERGENCE_MISSION: 1, PERFORMANCE_CLOSURE_MISSION: 2,
                  NATIVE_CONVERGENCE_MISSION: 3, MECHANICAL_CONVERGENCE_MISSION: 4,
                  ADMISSION_CLOSURE_MISSION: 5, LIQUID_PREFLIGHT_MISSION: 6,
                  FOUNDATION_PERFORMANCE_CLOSURE_MISSION: 7,
                  FOUNDATION_DEFINITIVE_ADMISSION_MISSION: 8,
-                 ASTRA_COMPLETION_MISSION: 9}
+                 ASTRA_COMPLETION_MISSION: 9,
+                 ASTRA_COLUMN_SUCCESSOR_MISSION: 10}
 ABSENT = "0" * 64
 FIELDS = frozenset(("path", "source_commit", "from_lf_sha256", "to_lf_sha256", "record", "mission"))
 
@@ -312,6 +317,24 @@ TRANSITIONS += (
      "to_lf_sha256": "a85d4e3e969c8e3900038b53b530e172c4573269ef778cc23608eec3b585677b",
      "record": "docs/audits/cumulative-foundation-performance-closure-002/2026-12-08-native-copy-wave-source-admission.md",
      "mission": ASTRA_COMPLETION_MISSION},
+)
+
+
+# The later exact-column proof has its own ordered source-only scope. The
+# earlier E copy/gather entries above remain immutable historical obligations.
+TRANSITIONS += (
+    {"path": "native/src/world.cpp",
+     "source_commit": "1957805834dbd07361e5f68b9ee78f3041d9aa9e",
+     "from_lf_sha256": "df7959f047b6c3cd08e5c6adc29f98ea14714c4e5603a02b74f78cd950936462",
+     "to_lf_sha256": "3288381112cd4ca8e9d89a560e1727935f1b6c08b3960390a4dae40b730f5d58",
+     "record": "docs/audits/cumulative-foundation-performance-closure-002/2026-12-08-wave-column-source-admission.md",
+     "mission": ASTRA_COLUMN_SUCCESSOR_MISSION},
+    {"path": "native/src/world_wave.inc",
+     "source_commit": "1957805834dbd07361e5f68b9ee78f3041d9aa9e",
+     "from_lf_sha256": "a85d4e3e969c8e3900038b53b530e172c4573269ef778cc23608eec3b585677b",
+     "to_lf_sha256": "29122ed96b1c0d263ae69f8482ca1155175bdee5190a51d9108fa3ef1343e1e1",
+     "record": "docs/audits/cumulative-foundation-performance-closure-002/2026-12-08-wave-column-source-admission.md",
+     "mission": ASTRA_COLUMN_SUCCESSOR_MISSION},
 )
 
 

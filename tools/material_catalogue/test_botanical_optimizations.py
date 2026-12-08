@@ -345,6 +345,69 @@ class OptimizationCustody(unittest.TestCase):
         with self.assertRaisesRegex(guard.CompatibilityError, "exact coordinator botanical invalidation"):
             self.check([self.entry, bad_legacy, current])
 
+    def test_column_successor_appends_after_frozen_astra_native_transitions(self):
+        previous = optimization.ASTRA_COMPLETION_MISSION
+        mission = optimization.ASTRA_COLUMN_SUCCESSOR_MISSION
+        self.assertEqual(optimization.MISSION_PATHS[mission], frozenset((self.path, self.wave)))
+        self.assertEqual(optimization.MISSION_PATHS[previous], frozenset((self.path, self.wave)))
+        self.assertGreater(optimization.MISSION_ORDER[mission], optimization.MISSION_ORDER[previous])
+        copy = self.successor_entry(self.path, mission=previous)
+        wave = self.successor_entry(self.wave, mission=previous)
+        frozen = copy.copy(), wave.copy()
+        next_copy = self.successor_entry(self.path, mission=mission)
+        next_wave = self.successor_entry(self.wave, mission=mission)
+        entries = [self.entry, copy, wave, next_copy, next_wave]
+        result = self.check(entries)
+        self.assertEqual((result["transitions"][1], result["transitions"][2]), frozen)
+        self.assertEqual(result["source_commit"], next_wave["source_commit"])
+        self.assertEqual(result["mission"], mission)
+        self.assertEqual(result["disposition"], "Draft/HOLD")
+        self.assertFalse(result["runtime_execution"])
+        self.refuse([self.entry, next_copy, next_wave])
+        self.refuse([self.entry, copy, wave, {**next_copy, "from_lf_sha256": copy["from_lf_sha256"]}, next_wave])
+
+    def test_column_successor_refuses_other_paths_and_every_prior_scope(self):
+        mission = optimization.ASTRA_COLUMN_SUCCESSOR_MISSION
+        for name in (self.shader, self.header, self.storage, self.catalogue,
+                     "native/src/world_megaflora.inc", "native/src/world_pressure.inc"):
+            self.assertNotIn(name, optimization.MISSION_PATHS[mission])
+        current = self.successor_entry(self.path, mission=mission)
+        later = self.successor_entry(self.wave, mission=mission)
+        for earlier in optimization.MISSION_ORDER:
+            if optimization.MISSION_ORDER[earlier] >= optimization.MISSION_ORDER[mission]:
+                continue
+            path = self.path if self.path in optimization.MISSION_PATHS[earlier] else self.shader
+            with self.subTest(mission=earlier):
+                with self.assertRaisesRegex(guard.CompatibilityError, "earlier mission cannot resume"):
+                    self.check([self.entry, current, {**later, "path": path, "mission": earlier}])
+        forbidden = self.successor_entry(self.header, mission=mission)
+        with self.assertRaisesRegex(guard.CompatibilityError, "outside this mission's reviewed scope"):
+            self.check([self.entry, current, later, forbidden])
+
+    def test_column_successor_retains_exact_commit_record_and_drift_refusal(self):
+        mission = optimization.ASTRA_COLUMN_SUCCESSOR_MISSION
+        current = self.successor_entry(self.path, mission=mission)
+        self.refuse([self.entry, {**current, "source_commit": current["source_commit"][:12]}])
+        for field in ("from_lf_sha256", "to_lf_sha256"):
+            self.refuse([self.entry, {**current, field: "0" * 64}])
+        self.write(self.path, b"unregistered retained-column implementation\n")
+        with self.assertRaisesRegex(guard.CompatibilityError, "unreviewed source-byte drift"):
+            self.check([self.entry, current])
+        self.git("checkout", "--", self.path)
+        record = self.root / current["record"]
+        self.write(current["record"], record.read_bytes().replace(mission.encode(),
+            optimization.ASTRA_COMPLETION_MISSION.encode()))
+        self.commit("mislabelled retained-column source record")
+        with self.assertRaisesRegex(guard.CompatibilityError, "record omits"):
+            self.check([self.entry, current])
+
+    def test_column_successor_cannot_hide_a_bad_historical_wave_transition(self):
+        bad = self.successor_entry(self.wave, mission=optimization.MISSION)
+        accepted = self.successor_entry(self.path, mission=optimization.ASTRA_COMPLETION_MISSION)
+        current = self.successor_entry(self.wave, mission=optimization.ASTRA_COLUMN_SUCCESSOR_MISSION)
+        with self.assertRaisesRegex(guard.CompatibilityError, "exact coordinator botanical invalidation"):
+            self.check([self.entry, bad, accepted, current])
+
     def test_definitive_admission_rejects_same_bytes_outside_retained_ancestry(self):
         shader = self.successor_entry(self.shader,
             mission=optimization.FOUNDATION_DEFINITIVE_ADMISSION_MISSION)

@@ -14,7 +14,7 @@ VERIFY = ["CYBERSAND_WAVE_VERIFY_NOWET", "CYBERSAND_WAVE_VERIFY_EMPTY_DERIVED",
           "CYBERSAND_EPOCH_CLEAR_VERIFY", "CYBERSAND_VERIFY_ACTIVITY_SUMMARIES", "CYBERSAND_VERIFY_RESIDENT_ORDER"]
 TARGETS = {"engine_bench": ["tools/simulation_qualification/engine_bench.cpp"]}
 TARGETS["world_lifecycle"] = ["native/bench/world_lifecycle.cpp"]
-for name in ("wave_flow", "wave_spill", "wave_empty_derived", "wave_body_boundary", "epoch_wrap",
+for name in ("wave_flow", "wave_spill", "wave_empty_derived", "wave_column_invalidation", "wave_body_boundary", "epoch_wrap",
              "wave_mask_extremes", "persistent_area_continuation", "persistent_area_residency_lifetime",
              "stage3b_sparse_activity_deadline", "physical_hash_oracle"):
     TARGETS["test_" + name] = ["native/tests/test_" + name + ".cpp"]
@@ -22,6 +22,8 @@ for name in ("wave_flow", "wave_spill", "wave_empty_derived", "wave_body_boundar
 
 def verification_defines(mode):
     """Keep sanitizers on production Wave paths, with derived-state checks."""
+    if mode == "column-literal":
+        return ["CYBERSAND_WAVE_VERIFY_NOWET"]
     if mode in ("release", "normal"):
         return []
     if mode not in ("verify", "fallback", "asan", "tsan", "tsan-verify"):
@@ -43,11 +45,13 @@ def main():
     parser.add_argument("--cxx", default="g++")
     parser.add_argument("--target-platform", choices=("linux", "windows"),
                         default="windows" if sys.platform == "win32" else "linux")
-    parser.add_argument("--mode", choices=("release", "normal", "verify", "asan", "tsan", "tsan-verify", "fallback"), default="release")
+    parser.add_argument("--mode", choices=("release", "normal", "verify", "asan", "tsan", "tsan-verify", "fallback", "column-literal"), default="release")
     parser.add_argument("--targets", nargs="+", choices=sorted(TARGETS), default=["engine_bench"])
     parser.add_argument("--physical-hash-oracle", action="store_true",
                         help="Compare every production fingerprint with the independent per-byte oracle; qualification only")
     args = parser.parse_args()
+    if args.mode == "column-literal" and args.targets != ["test_wave_column_invalidation"]:
+        parser.error("column-literal is restricted to test_wave_column_invalidation")
     if "test_physical_hash_oracle" in args.targets and not args.physical_hash_oracle:
         parser.error("test_physical_hash_oracle requires --physical-hash-oracle")
     source = args.source_root.resolve()
