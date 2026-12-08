@@ -124,18 +124,22 @@ def validate_run(run, jobs, source, run_id, attempt, fresh):
     if fresh:
         require(NATIVE_JOBS <= set(names) and "native-build" not in names, "Both actual fresh native producers required")
     else:
-        require(run.get("event") == "workflow_dispatch" and any(name.startswith("native-build") for name in names),
-                "Committed selection must be the original explicit manual mode")
+        skipped_native = set(names) & (NATIVE_JOBS | {"native-build"})
+        require(run.get("event") == "workflow_dispatch"
+            and (skipped_native == {"native-build"} or skipped_native == NATIVE_JOBS),
+                "Committed selection requires the complete original skipped native population")
 
 
 def complete_run(request, prefix, fresh, result):
     run_id, attempt = request[prefix + "_run"], request[prefix + "_attempt"]
     run = api(f"actions/runs/{run_id}")
+    # Retain the literal response before rejecting a failed, stale or internally
+    # contradictory prerequisite. A rejected run must remain visible evidence.
+    write(result / (prefix + "-run.json"), run)
     jobs = pages(f"actions/runs/{run_id}/attempts/{attempt}/jobs", "jobs")
+    write(result / (prefix + "-jobs.json"), {"total_count": len(jobs), "jobs": jobs})
     validate_run(run, jobs, request["source"], run_id, attempt, fresh)
     artifacts = pages(f"actions/runs/{run_id}/artifacts", "artifacts")
-    write(result / (prefix + "-run.json"), run)
-    write(result / (prefix + "-jobs.json"), {"total_count": len(jobs), "jobs": jobs})
     write(result / (prefix + "-artifacts.json"), {"total_count": len(artifacts), "artifacts": artifacts})
     return artifacts
 

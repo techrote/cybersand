@@ -71,6 +71,37 @@ class Guards(unittest.TestCase):
         run,jobs=population(False);run['event']='push'
         with self.assertRaises(ValueError):relay.validate_run(run,jobs,'a'*40,102,2,False)
 
+    def test_selection_requires_whole_skipped_native_alias_population(self):
+        run,jobs=population(False)
+        required=[row for row in jobs if row['name'] in relay.REQUIRED_JOBS]
+        for names in ({'native-build'},relay.NATIVE_JOBS):
+            complete=required+[dict(id=100+i,run_id=102,name=name,status='completed',conclusion='skipped')
+                               for i,name in enumerate(sorted(names))]
+            relay.validate_run(run,complete,'a'*40,102,2,False)
+        for names in (set(),{'native-build (linux)'},{'native-build (windows)'},
+                      {'native-build','native-build (linux)'},relay.NATIVE_JOBS|{'native-build'}):
+            incomplete=required+[dict(id=100+i,run_id=102,name=name,status='completed',conclusion='skipped')
+                                 for i,name in enumerate(sorted(names))]
+            with self.subTest(names=names),self.assertRaises(ValueError):
+                relay.validate_run(run,incomplete,'a'*40,102,2,False)
+
+    def test_rejected_run_and_job_responses_remain_literal_evidence(self):
+        for failing_run in (True,False):
+            run,jobs=population(False)
+            run.update(id=101,run_attempt=1)
+            for row in jobs:row['run_id']=101
+            if failing_run:run['conclusion']='failure'
+            else:jobs[0]['status']='in_progress'  # retain contradictory success, never normalize
+            with self.subTest(failing_run=failing_run),tempfile.TemporaryDirectory() as temporary:
+                output=Path(temporary)
+                with patch.object(relay,'api',return_value=run),patch.object(relay,'pages',return_value=jobs) as pages:
+                    with self.assertRaises(ValueError):relay.complete_run(request(),'qualification',False,output)
+                self.assertEqual(json.loads((output/'qualification-run.json').read_text()),run)
+                self.assertEqual(json.loads((output/'qualification-jobs.json').read_text()),
+                                 dict(total_count=len(jobs),jobs=jobs))
+                self.assertFalse((output/'qualification-artifacts.json').exists())
+                self.assertEqual(pages.call_count,1)
+
     def test_incomplete_or_moving_api_population_refused(self):
         full=[dict(id=i) for i in range(100)]
         scenarios=[[
