@@ -1,0 +1,56 @@
+{
+  "schema": "cybersand.completion003.retained-windows-checkout-review.v1",
+  "reviewer": "Specialist3",
+  "utc": "2026-12-08 22:54:55 UTC",
+  "decision": "PASS narrow source/custody correction; hosted47 and actual retained-hash join pending",
+  "helper": {
+    "blob_sha": "515e39cf9b071a1bc59dbc4142e34c3e8bf4cc16",
+    "bytes": 68675,
+    "sha256": "4f56b8c2cdd2c020d5098438d6e8aa6c5b56bd5b883ce78c41d9891ebb514508"
+  },
+  "tests": {
+    "blob_sha": "96cb37030645c4b239ba0003f577537b9ad7f6f2",
+    "bytes": 33657,
+    "sha256": "33bc8fcf47cd6a4640a86d1cf7967aedd7a78dd30aa076ac779649c3860693b6",
+    "authored": 47,
+    "local_execution": false
+  },
+  "independent_source_observation": {
+    "attributes": {
+      "source": "42a4b55a0b338343828af2b3d6aa4424dd03cacb",
+      "path": ".gitattributes",
+      "bytes": 2116,
+      "sha256": "fbc4afc8931ef95bc6810ebb68da5d729fc2e96ce5bdc6780baf1eb09b8a3aa4"
+    },
+    "original_windows_workflow": {
+      "source": "a229d7a6c905b62aff701544b12a0c16e6b9e411",
+      "path": ".github/workflows/admission-003-matched-mature-abba.yml",
+      "core_autocrlf": "false",
+      "bytes": 7015,
+      "sha256": "476fb0cf745f99d8adef118beeef4fa71a9f1e7f900ff3a04232fd37247a8394"
+    },
+    "canonical_g": {
+      "path": "tools/requirements-ci-audit.txt",
+      "bytes": 4715,
+      "sha256": "a46f5dcf1fe3117494560cdeb09af952eb7ef9b21e2c50282c5112447c87d9be"
+    },
+    "canonical_n": {
+      "path": "tools/requirements-ci-audit.txt",
+      "bytes": 4715,
+      "sha256": "a46f5dcf1fe3117494560cdeb09af952eb7ef9b21e2c50282c5112447c87d9be"
+    }
+  },
+  "conditions": [
+    "Only tools/requirements-ci-audit.txt may take the alternate representation path.",
+    "Original canonical bytes must be text without CR or NUL; immutable source attributes must be exactly text=auto, eol=unspecified and filter=unspecified.",
+    "Actual Git --attr-source and --filters with core.autocrlf=false/core.eol=crlf must reproduce raw LF-to-CRLF bytes exactly and match the pre-existing original retained hash.",
+    "Canonical G/N hashes must remain equal; canonical raw bytes and reproduced working-tree bytes are retained separately with explicit scope.",
+    "No general newline normalization, original reader change, expected-hash replacement or failed-application reclassification is permitted."
+  ],
+  "claims": {
+    "actual_retained_hash_join_observed_here": false,
+    "new47_tests_executed_here": false,
+    "original_four_application_failures_preserved": true,
+    "admission": false
+  }
+}

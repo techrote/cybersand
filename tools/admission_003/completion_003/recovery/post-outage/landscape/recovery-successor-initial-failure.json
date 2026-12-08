@@ -1,0 +1,26 @@
+{
+  "schema": "cybersand.completion003.recovery-successor-initial-refusal.v1",
+  "source": "5788d0e59d60994edd7dcc2c634492da1c44ca37",
+  "tree": "a3c116da5432f0ec890ce6d706454b623c2a2c0d",
+  "run_id": 48180268184,
+  "attempt": 1,
+  "producer_job": 147881030999,
+  "producer_conclusion": "failure",
+  "reviewer_job": 147881412775,
+  "reviewer_conclusion": "skipped",
+  "actual_controls": {
+    "tests": 45,
+    "seconds": 1.182,
+    "result": "passed"
+  },
+  "failure": "Original G/N control differs: tools/requirements-ci-audit.txt",
+  "raw_log_sha256": "e1b34b7507af29daa79cc56892bd322de9fe13abead09dd7d9a130a924574c47",
+  "producer_failed_receipt_artifact": {
+    "id": 16226835588,
+    "bytes": 7265,
+    "provider_upload_sha256": "6758ebb46203c5a1afe18d637a7c611a3ed373ea170fc88a46afb3401bb8ee3c",
+    "independently_downloaded": false
+  },
+  "scope": "Failure in a newly added Git-blob-versus-original-Windows-checkout comparison. No recovery deliverable passed; no application ran. Original matched four application failures are unchanged.",
+  "proposed_correction": "Authenticate only the authored text=auto Windows-native CRLF representation for requirements-ci-audit.txt with source-specific Git attributes and exact retained original SHA; actual hosted proof still required."
+}

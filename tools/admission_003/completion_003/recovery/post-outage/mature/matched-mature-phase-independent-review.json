@@ -1,0 +1,78 @@
+{
+  "schema": "cybersand.completion003.mature-phase-independent-review.v1",
+  "reviewer": "mature_performance",
+  "actual_original_reader_source": "a229d7a6c905b62aff701544b12a0c16e6b9e411",
+  "original_reader_sha256": "01d2f4ed76bd97a69722ca50d38d614f23e9325afb95bf74fcb686a3fefe8fff",
+  "original_artifact": {
+    "artifact_id": 16224047151,
+    "original_observer_source": "a229d7a6c905b62aff701544b12a0c16e6b9e411",
+    "original_run": 48159162843,
+    "original_job": 147807353068,
+    "bytes": 3993701,
+    "sha256": "bee4e8f5ded71b6a2e125a4256a86aee351b462ce67969f5c27af85b336887f9",
+    "files": 102,
+    "original_status": "failed",
+    "comparison": null,
+    "application_rerun": false
+  },
+  "recovery": {
+    "source": "d3222bcfe0fdf40bf0c19d59ab043ec1aafdaa1e",
+    "run": 48181488330,
+    "job": 147886045104,
+    "decoded_log_blob": "0c15a500416b1f5601b5f17fd7825596f2814ec5",
+    "decoded_log_sha256": "db60280369ee0a2430bc1ac629c4c9ffe79a621f07b832a19c0ff56e0ad9ae90",
+    "phase_receipt_blob": "daf6e22eb809844ea3b2a54f1fd0e54da5b64bd6",
+    "phase_receipt_sha256": "f8a83e955db597f24a5c620dc62e9189c26e86f2d9b6f1c4f4129bde2f3d4b23"
+  },
+  "phase_rows_match_original_reader_stdout": true,
+  "independently_recalculated": [
+    {
+      "arm": "G",
+      "ordinal": 0,
+      "growth_envelope": 810.035,
+      "observed_rest_ticks": 253,
+      "observed_rest_ms_per_returned_frame": 239.43478260869566,
+      "last_phase": "mature-after-cut",
+      "last_tick": 33757
+    },
+    {
+      "arm": "N",
+      "ordinal": 1,
+      "growth_envelope": 801.187,
+      "observed_rest_ticks": 250,
+      "observed_rest_ms_per_returned_frame": 242.644,
+      "last_phase": "mature-after-cut",
+      "last_tick": 33790
+    },
+    {
+      "arm": "N",
+      "ordinal": 2,
+      "growth_envelope": 816.09,
+      "observed_rest_ticks": 248,
+      "observed_rest_ms_per_returned_frame": 244.01612903225808,
+      "last_phase": "mature-after-cut",
+      "last_tick": 33755
+    },
+    {
+      "arm": "G",
+      "ordinal": 3,
+      "growth_envelope": 817.931,
+      "observed_rest_ticks": 251,
+      "observed_rest_ms_per_returned_frame": 241.9840637450199,
+      "last_phase": "damage-response",
+      "last_tick": 33693
+    }
+  ],
+  "scope": "S2's two actual hosted recovery jobs authenticated original102-member ZIP and executed literal reader. S1 independently fetched immutable receipt+decoded reviewer log, matched every phase segment to original-reader stdout, checked frozen reader hash and recalculated every displayed growth/rest interval. No application rerun or local artifact download.",
+  "limitations": [
+    "Growth durations are first growth-progress to growth-window-ended progress envelopes, not missing terminal play_window measurements.",
+    "Rest intervals divide observed progress elapsed/tick deltas. They are not sampled ACK distributions; default progress acknowledgement_ms0 is not a measured ACK.",
+    "The shown native_ms values are endpoint samples only; zero work at these endpoints does not fabricate a full native-time distribution.",
+    "No APP_RESULT terminal exists in any arm. No complete-census comparison or natural application success is claimed.",
+    "Late progress beyond1200 remains failed-process cleanup observation. Literal original process verdicts and deadlines are unchanged.",
+    "All four cases are watchdog-censored. No complete-workload speedup or N-specific regression is inferred."
+  ],
+  "admission": false,
+  "n_specific_regression": false,
+  "complete_workload_improvement": false
+}

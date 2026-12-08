@@ -1,0 +1,50 @@
+{
+  "schema": "cybersand.completion003.emission-target-execution-source-review.v1",
+  "reviewer": "landscape_startup",
+  "status": "source_review_passed_hosted_execution_pending",
+  "source": "d67f64fc809b8d6712a9eb2431f923c2bfac7bf8",
+  "tree": "8625707c51de5508d4956a71aa86a517a44f2bef",
+  "artifacts": {
+    "component_fixture": {
+      "blob": "617f7000e9aa5e9a5d6078bf208beb2d82153901",
+      "sha256": "6c91f1613902aac71c0e5b0213b6b4d422083a7b5216873e4a416c816b697a54",
+      "rows": 84,
+      "raw_frames": 336
+    },
+    "main_fixture": {
+      "blob": "b19eb780d1661faba18c0e79030c75a93f564678",
+      "bytes": 10498,
+      "sha256": "a34d6284ee030ea7fe8be09d3fa9144051fff73e284cc56fbf6743cb6ee7abdc"
+    },
+    "supervisor": {
+      "blob": "1017cfc97827258dd45c2dee16e7c2a220866817",
+      "bytes": 23605,
+      "sha256": "1438b0c026598181e9ae78ec62fdf57232ee3cd7738f9acde557b0763efa409e"
+    },
+    "reader_tests": {
+      "blob": "1f5e98a15c9e7358f201b247a97aa056a7a0e7c8",
+      "bytes": 11817,
+      "sha256": "1a13e52c723ee190ddb809903407584c2145e7b821985bf754fdcdf65e20cfce",
+      "authored": 19,
+      "executed_by_this_review": false
+    }
+  },
+  "findings": [
+    "Component reader requires the exact42-row sequence for each R8/RG8 history format, all336 raw first/steady literal/reused frames and independent raw SHA/size/finite/HDR equality.",
+    "Actual supplied current TextureRect, second/wrapped callbacks, real nested force_draw, previous-only127, live/in-place/wrong-sized program, cull/geometry/resize and retire/recreate cases retain explicit admission or refusal predicates.",
+    "Actual Main witness inherits the unchanged original seed installation and PAINT census. It requires actual returned nonzero emission reuse, a separately scheduled literal HDR target, unchanged paused generation/tick/current+previous RID through readback, ordinary replacement with new generation/both RID identities/new fill, and natural worker/target retirement.",
+    "Original125-check ordinary Main remains an additional independent case in the correctness supervisor. Source/runtime identities and all seven fresh profile variables are checked. No original Mature growth/damage campaign is substituted.",
+    "Literal emission alpha is derived from maxRGB, so the positive raw RGBA check cannot be satisfied by a constant opaque alpha over zero emission."
+  ],
+  "limitations": [
+    "The ready-paused ordinary replacement does not prove cancellation of an actually pending native generation or Step. This gap is explicit and must not be inferred away.",
+    "Source inspection is not GDScript parsing, pixel execution, actual Main reuse-hit or performance qualification. The hosted parse, component, Main and original controls must actually pass.",
+    "No original shader arithmetic/default/domain policy, runtime publication, physical execution or admission claim is made."
+  ],
+  "scope": {
+    "original_mature_qualification": false,
+    "performance_qualification": false,
+    "physical_acceptance": false,
+    "pending_native_cancellation_proved": false
+  }
+}

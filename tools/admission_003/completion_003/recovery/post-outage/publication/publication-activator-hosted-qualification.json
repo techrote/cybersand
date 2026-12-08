@@ -1,0 +1,31 @@
+{
+  "schema": "cybersand.completion003.publication-activator-hosted-qualification.v1",
+  "source": "5ed993c812c0de92b34dfa371c80569e99c13574",
+  "tree": "c05d5f8ad96235b1441a65931f84fd2d992d7166",
+  "run": 48181559622,
+  "attempt": 1,
+  "controls_job": 147885570446,
+  "skipped_dispatch_job": 147885795865,
+  "original_reader_tests": 36,
+  "activation_tests": 36,
+  "all72_passed": true,
+  "source_guard_passed": true,
+  "provider_policy_passed": true,
+  "committed_intent": {
+    "schema": "cybersand.completion003.publication-readback-intent.v1",
+    "state": "unarmed",
+    "observer_source": "6c98c99c342cc306cff150f4be4c551c1aeddd2a",
+    "observer_tree": "26d476ded1ea3784a00e74ac841c492aadef64d6",
+    "application_source": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+    "application_tree": "009cde4ce9ccbf78ab95c74090cb088d5d1276bc"
+  },
+  "dispatch_executed": false,
+  "stage_fields_bound": false,
+  "raw_log": {
+    "path": "tools/admission_003/completion_003/recovery/post-outage/publication/publication-activator-hosted-72-tests.log",
+    "blob_sha": "774b5ba84f31c0500507fe01c08643f51435bc74",
+    "bytes": 206671,
+    "sha256": "e1f386195fc91f93f5b273c1c6c98e0240cc2eb02758633a76c3fbc8571cbd82"
+  },
+  "observed_utc": "2026-12-08 22:56:39 UTC"
+}

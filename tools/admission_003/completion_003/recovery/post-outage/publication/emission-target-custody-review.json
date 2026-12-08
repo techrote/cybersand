@@ -1,0 +1,44 @@
+{
+  "schema": "cybersand.completion003.emission-target-custody-review.v1",
+  "reviewer": "Specialist3",
+  "utc": "2026-12-08 22:50:17 UTC",
+  "decision": "PASS source/custody/budget only; hosted tests and actual execution pending",
+  "files": [
+    {
+      "path": ".github/workflows/admission-003-emission-target-controls.yml",
+      "blob_sha": "f31bf40c6ef6abe1c460f4ef12f55e3a9abc47ec",
+      "bytes": 20618,
+      "sha256": "906051e5d7e322724e0b42bbded0f73eb3096ea09727084ace7ff44a5dc4e486"
+    },
+    {
+      "path": "tools/admission_003/completion_003/presentation/run_emission_target_controls.py",
+      "blob_sha": "1017cfc97827258dd45c2dee16e7c2a220866817",
+      "bytes": 23605,
+      "sha256": "1438b0c026598181e9ae78ec62fdf57232ee3cd7738f9acde557b0763efa409e"
+    },
+    {
+      "path": "tools/admission_003/completion_003/presentation/test_emission_target_controls.py",
+      "blob_sha": "1f5e98a15c9e7358f201b247a97aa056a7a0e7c8",
+      "bytes": 11817,
+      "sha256": "1a13e52c723ee190ddb809903407584c2145e7b821985bf754fdcdf65e20cfce"
+    }
+  ],
+  "findings": [
+    "Own-head exact pinned Windows producer retains genuine same-run native and Rapier artifact IDs; original native153 and exact producer-attempt Rapier guards precede installation and supervisor qualification.",
+    "All nineteen authored adverse reader controls and original provider/scheduling checks gate all runtime/control jobs; pinned audit dependencies are explicitly installed.",
+    "The original44-row emission and preserved strict full-history106/212 suites retain original registrations, clocks, source identity and separate scope.",
+    "Opt-in correctness supervisor has six exact child clocks totaling80 minutes plus original cleanup24/readback30 and two original300-second metadata windows. These fit155 minutes with11-minute reserve; all declared steps220 fit230.",
+    "Actual ANGLE, native/source/engine identities, raw HDR byte equality including nonzero and greater-than-one values, both histories, returned target observations and lifetime replacement are checked.",
+    "Six fresh seven-variable profiles total42 distinct roots; post-source/runtime verification remains. Genuine aggregate requires source-audit, windows-build, windows-strict, windows-emission and windows-controls all successful.",
+    "Production opt-in remains defaultOFF. Neither this code review nor the workflow claims performance, original Mature acceptance, physical behavior or admission."
+  ],
+  "tests": {
+    "authored": 19,
+    "executed_locally_during_outage": false,
+    "mandatory_before_build": true
+  },
+  "review_limits": [
+    "GDScript implementation semantics are independently owned by parent/Specialist2; this review covers the supplied workflow, supervisor custody and budgets.",
+    "No additional application or numerical execution was performed during this API-only review."
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "schema": "cybersand.completion003.publication-activator-source-publication.v1",
+  "utc": "2026-12-08 22:56:05 UTC",
+  "commit": "5ed993c812c0de92b34dfa371c80569e99c13574",
+  "tree": {
+    "base_tree": "26d476ded1ea3784a00e74ac841c492aadef64d6",
+    "parent": "6c98c99c342cc306cff150f4be4c551c1aeddd2a",
+    "expected_tree": "c05d5f8ad96235b1441a65931f84fd2d992d7166",
+    "api_tree": "c05d5f8ad96235b1441a65931f84fd2d992d7166",
+    "verified_base_trees": [
+      "26d476ded1ea3784a00e74ac841c492aadef64d6",
+      "07e603e9cc6c8c81eb0d81c0716d4178ce1b796c",
+      "92164f172cd9fb5ceaa48382fcfd4fbe7989fcdd",
+      "6190ec8abb7c9ff746c48c521986736aebb7aec9",
+      "cbf826b5f130f5bddfafd630ea4cc8d0ecb9186f",
+      "7f9f04b47e399aea12e0be19086ce7c9aba43e00",
+      "f45a552e3f84a41b191b73a406d24f9ebf0ce8af"
+    ]
+  },
+  "branch": "refs/heads/codex/admission-003-completion-003-publication-dispatch",
+  "files": [
+    {
+      "path": "tools/admission_003/completion_003/publication/dispatch_staged_readback.py",
+      "blob_sha": "4c152320e0f3c4a1803d9d03d807535841c97cbb",
+      "bytes": 19319,
+      "sha256": "0ee56725c22e57dfff34d7e29d1f0a3146e1d4ba3b935e1d89ea6c93923560c8"
+    },
+    {
+      "path": "tools/admission_003/completion_003/publication/test_dispatch_staged_readback.py",
+      "blob_sha": "2fb0dd29e687189f3009f0c1155b602fc020cddf",
+      "bytes": 16521,
+      "sha256": "0f04656214c0c5b2b8d5585d26b20bf618d81417cee683316c8fcc62e69c89c6"
+    },
+    {
+      "path": ".github/workflows/admission-003-publication-dispatch.yml",
+      "blob_sha": "8cfbdf1773d5dc451a975e5380ebc11915ff47d8",
+      "bytes": 4155,
+      "sha256": "f4a959e72b29299cac340932dbc8130bc82fc6e84a900dc42d63483cec4bc4c1"
+    },
+    {
+      "path": ".github/admission-003-publication-readback-intent.json",
+      "blob_sha": "c9a8eafca05a445b46dbd90155d1c5ad75c80ea4",
+      "bytes": 357,
+      "sha256": "0fcca74df4d90a26542bd42b0eff82b83b08912eb540226730715cebf85bc5a8"
+    }
+  ],
+  "intent": {
+    "schema": "cybersand.completion003.publication-readback-intent.v1",
+    "state": "unarmed",
+    "observer_source": "6c98c99c342cc306cff150f4be4c551c1aeddd2a",
+    "observer_tree": "26d476ded1ea3784a00e74ac841c492aadef64d6",
+    "application_source": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+    "application_tree": "009cde4ce9ccbf78ab95c74090cb088d5d1276bc"
+  },
+  "independent_review": {
+    "blob_sha": "57face076e659484cc1cb9d9181fdebaf5cc113d",
+    "sha256": "0e73454fc7fcfd2e0bfbdbaaf4632d768a3995b94b7bf083a9c05fc13511d340"
+  },
+  "ref_readbacks": [
+    {
+      "ref": "refs/heads/codex/admission-003-completion-003-publication-dispatch",
+      "node_id": "REF_kwDOUHiL-9oAQnJlZnMvaGVhZHMvY29kZXgvYWRtaXNzaW9uLTAwMy1jb21wbGV0aW9uLTAwMy1wdWJsaWNhdGlvbi1kaXNwYXRjaA",
+      "url": "https://api.github.com/repos/techrote/cybersand/git/refs/heads/codex/admission-003-completion-003-publication-dispatch",
+      "object": {
+        "sha": "5ed993c812c0de92b34dfa371c80569e99c13574",
+        "type": "commit",
+        "url": "https://api.github.com/repos/techrote/cybersand/git/commits/5ed993c812c0de92b34dfa371c80569e99c13574"
+      }
+    },
+    {
+      "ref": "refs/heads/codex/admission-003-completion-003-publication-readback",
+      "node_id": "REF_kwDOUHiL-9oAQnJlZnMvaGVhZHMvY29kZXgvYWRtaXNzaW9uLTAwMy1jb21wbGV0aW9uLTAwMy1wdWJsaWNhdGlvbi1yZWFkYmFjaw",
+      "url": "https://api.github.com/repos/techrote/cybersand/git/refs/heads/codex/admission-003-completion-003-publication-readback",
+      "object": {
+        "sha": "6c98c99c342cc306cff150f4be4c551c1aeddd2a",
+        "type": "commit",
+        "url": "https://api.github.com/repos/techrote/cybersand/git/commits/6c98c99c342cc306cff150f4be4c551c1aeddd2a"
+      }
+    },
+    {
+      "ref": "refs/heads/integration/cumulative-foundation-performance-closure-002",
+      "node_id": "REF_kwDOUHiL-9oARHJlZnMvaGVhZHMvaW50ZWdyYXRpb24vY3VtdWxhdGl2ZS1mb3VuZGF0aW9uLXBlcmZvcm1hbmNlLWNsb3N1cmUtMDAy",
+      "url": "https://api.github.com/repos/techrote/cybersand/git/refs/heads/integration/cumulative-foundation-performance-closure-002",
+      "object": {
+        "sha": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+        "type": "commit",
+        "url": "https://api.github.com/repos/techrote/cybersand/git/commits/75d74b9fe66c85b546d4a29d2137280f036b4fdc"
+      }
+    }
+  ],
+  "authorization": "Parent approved exact four added paths for tests-only publication; no stage identifiers or dispatch armed.",
+  "qualification": {
+    "new_tests_authored": 36,
+    "new_tests_executed": false,
+    "original_observer_tests": 36,
+    "original_observer_tests_passed": true,
+    "dispatch_armed": false,
+    "source_stage_bound": false,
+    "original_observer_unchanged": true,
+    "principal_unchanged": true
+  }
+}

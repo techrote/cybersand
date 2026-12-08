@@ -1,0 +1,171 @@
+{
+  "schema": "cybersand.emission-target.correctness-first-hosted-gate.v1",
+  "source": "d67f64fc809b8d6712a9eb2431f923c2bfac7bf8",
+  "tree": "8625707c51de5508d4956a71aa86a517a44f2bef",
+  "parent": "42a4b55a0b338343828af2b3d6aa4424dd03cacb",
+  "branch": "codex/admission-003-completion-003-emission-target",
+  "path": ".github/workflows/admission-003-emission-target-controls.yml",
+  "run": 48181110242,
+  "attempt": 1,
+  "event": "push",
+  "workflow": 446189330,
+  "payload_manifest": {
+    "blob": "8fb50246f8faf9d4f0b0e95022527bd96ed17f8d",
+    "sha256": "3a5dea5fe1c9d5edc6fcf3b499e45d3f4e75e4adddf71387f588d39aec66fcf7"
+  },
+  "publication_validation": {
+    "all_seven_blob_bytes_independently_rehashed": true,
+    "one_parent_G": true,
+    "exact_seven_file_delta": true,
+    "commit_tree_ref_readback": true,
+    "principal_changed": false,
+    "setup_rejection": "update_ref on the absent new branch returned422; no ref changed; explicit create_branch then succeeded"
+  },
+  "source_audit": {
+    "job": {
+      "id": 147883991416,
+      "run_id": 48181110242,
+      "workflow_name": "Admission 003 isolated immutable emission target correctness",
+      "head_branch": "codex/admission-003-completion-003-emission-target",
+      "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48181110242",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOUHiL-88AAAAibpKheA",
+      "head_sha": "d67f64fc809b8d6712a9eb2431f923c2bfac7bf8",
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/147883991416",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/48181110242/job/147883991416",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-08T22:53:19Z",
+      "started_at": "2026-12-08T22:53:22Z",
+      "completed_at": "2026-12-08T22:54:21Z",
+      "name": "Exact reader adversaries and original provider policy",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-08T22:53:23Z",
+          "completed_at": "2026-12-08T22:53:26Z"
+        },
+        {
+          "name": "Check out exact observer source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-08T22:53:26Z",
+          "completed_at": "2026-12-08T22:54:06Z"
+        },
+        {
+          "name": "Select Python",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-08T22:54:06Z",
+          "completed_at": "2026-12-08T22:54:07Z"
+        },
+        {
+          "name": "Install pinned original audit dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-08T22:54:07Z",
+          "completed_at": "2026-12-08T22:54:13Z"
+        },
+        {
+          "name": "Execute every new reader adversary before any runtime build",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-08T22:54:13Z",
+          "completed_at": "2026-12-08T22:54:13Z"
+        },
+        {
+          "name": "Preserve original provider and scheduling policy",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-08T22:54:13Z",
+          "completed_at": "2026-12-08T22:54:16Z"
+        },
+        {
+          "name": "Retain original audit outcomes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-08T22:54:16Z",
+          "completed_at": "2026-12-08T22:54:17Z"
+        },
+        {
+          "name": "Post Select Python",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-08T22:54:17Z",
+          "completed_at": "2026-12-08T22:54:17Z"
+        },
+        {
+          "name": "Post Check out exact observer source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-08T22:54:17Z",
+          "completed_at": "2026-12-08T22:54:18Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-08T22:54:18Z",
+          "completed_at": "2026-12-08T22:54:18Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/147883991416",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000204056,
+      "runner_name": "GitHub Actions 1000204056",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    "tests": 19,
+    "seconds": 0.425,
+    "python_compile": "passed",
+    "original_provider_policy": "passed",
+    "original_scheduling_policy": "passed",
+    "raw_log": {
+      "blob": "8819e924723895463d37a421325a5d2f1bd434ad",
+      "bytes": 1391340,
+      "sha256": "fcad2dda9757cf59b6e8c4ae9ed17af6a67e64d0e5866ebc53a3d05588afe9d8"
+    }
+  },
+  "independent_source_reviews": {
+    "helper_main": {
+      "blob": "02379a22c70bd414e256e4d12fdcb54e6b1968fc",
+      "sha256": "7c0979c550b7420967a1f095468250f250447b99fe37dd52b1dad1b00dcae41b"
+    },
+    "component_main_reader": {
+      "blob": "6272dcb1da7749fa7f3b6a73f8040228cef9a60c",
+      "sha256": "07707afeede83769438e1c733b090b4872619d2c185ddc03987c30019084f735"
+    },
+    "publication_budget": "S3 source/custody/budget pass in team message; exact current workflow/supervisor/test blobs reviewed"
+  },
+  "pending": [
+    "Genuine same-head native build",
+    "GDScript parser and actual ANGLE component84-row first/steady HDR/refusal controls",
+    "Actual Main returned nonzero reuse, ordinary replacement and natural shutdown",
+    "Original125 Main60 child with explicit opt-in",
+    "Original44 emission and separately scoped experimental106/212 transport"
+  ],
+  "scope": {
+    "default_enabled": false,
+    "performance_dispatch": false,
+    "performance_qualification": false,
+    "full_mature_qualification": false,
+    "physical_acceptance": false,
+    "pending_native_cancellation_proved": false,
+    "source_review_is_not_runtime_qualification": true
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "schema": "cybersand.admission003.publication-observer-source-publication.v1",
+  "utc": "2026-12-08 22:39:21 UTC",
+  "branch": "refs/heads/codex/admission-003-completion-003-publication-readback",
+  "commit": "6c98c99c342cc306cff150f4be4c551c1aeddd2a",
+  "tree": {
+    "source": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+    "base_tree": "009cde4ce9ccbf78ab95c74090cb088d5d1276bc",
+    "expected": "26d476ded1ea3784a00e74ac841c492aadef64d6",
+    "actual": "26d476ded1ea3784a00e74ac841c492aadef64d6",
+    "base_trees_verified": [
+      "009cde4ce9ccbf78ab95c74090cb088d5d1276bc",
+      "35a5faaf888c566bdc9192c0dcf657f7f922e728",
+      "44aa39648f87a27fd73a6f8889c63513f31a8cfc",
+      "5bb34e348d1d0da12aede9a9d9a3207f120031de",
+      "5491f0d79903fb8f8b1d6ad496ca706fb46609b8",
+      "8faa44916a4d3cb62dd96344c7be579a612db4b9"
+    ],
+    "sha1_known_answers": true
+  },
+  "parent": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+  "files": [
+    {
+      "path": "tools/admission_003/completion_003/publication/read_staged_publication.py",
+      "blob_sha": "ca26ee4dc90d3c152091631622aa5d52a7fe7990",
+      "bytes": 33738,
+      "sha256": "a6be41e26eed2fd604baf2de42b72fdfb8cefe4dec31057caf9d5f03588f6c8f"
+    },
+    {
+      "path": "tools/admission_003/completion_003/publication/test_read_staged_publication.py",
+      "blob_sha": "c2dfb3d5d4adfaac8a42c4312298f9147e9f895b",
+      "bytes": 15683,
+      "sha256": "300d6418ec495b6588658a7eb71adef436b831999d6b8af7ff37d66e4ae37aa8"
+    },
+    {
+      "path": ".github/workflows/admission-003-publication-readback.yml",
+      "blob_sha": "12b249cc35664ee6a3c3546b12d47227fce40daf",
+      "bytes": 5997,
+      "sha256": "cca329a624b951955956e6b57f24739ab6a4d4857726a56924cdfc76b04e6e4f"
+    }
+  ],
+  "ref_readbacks": [
+    {
+      "ref": "refs/heads/codex/admission-003-completion-003-publication-readback",
+      "node_id": "REF_kwDOUHiL-9oAQnJlZnMvaGVhZHMvY29kZXgvYWRtaXNzaW9uLTAwMy1jb21wbGV0aW9uLTAwMy1wdWJsaWNhdGlvbi1yZWFkYmFjaw",
+      "url": "https://api.github.com/repos/techrote/cybersand/git/refs/heads/codex/admission-003-completion-003-publication-readback",
+      "object": {
+        "sha": "6c98c99c342cc306cff150f4be4c551c1aeddd2a",
+        "type": "commit",
+        "url": "https://api.github.com/repos/techrote/cybersand/git/commits/6c98c99c342cc306cff150f4be4c551c1aeddd2a"
+      }
+    },
+    {
+      "ref": "refs/heads/integration/cumulative-foundation-performance-closure-002",
+      "node_id": "REF_kwDOUHiL-9oARHJlZnMvaGVhZHMvaW50ZWdyYXRpb24vY3VtdWxhdGl2ZS1mb3VuZGF0aW9uLXBlcmZvcm1hbmNlLWNsb3N1cmUtMDAy",
+      "url": "https://api.github.com/repos/techrote/cybersand/git/refs/heads/integration/cumulative-foundation-performance-closure-002",
+      "object": {
+        "sha": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+        "type": "commit",
+        "url": "https://api.github.com/repos/techrote/cybersand/git/commits/75d74b9fe66c85b546d4a29d2137280f036b4fdc"
+      }
+    }
+  ],
+  "authorization": "Parent approved exact three-file observer branch publication for mandatory push selftests/provider policy only.",
+  "qualification": {
+    "authored_tests": 36,
+    "hosted_tests_passed": false,
+    "manual_stage_readback_armed": false,
+    "stage_ids_bound": false,
+    "production_principal_unchanged": true,
+    "immutable_publication_payload_written": false
+  }
+}

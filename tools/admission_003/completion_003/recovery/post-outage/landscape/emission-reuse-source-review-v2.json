@@ -1,0 +1,84 @@
+{
+  "schema": "cybersand.completion003.emission-reuse-specialist2-review.v2",
+  "reviewed_utc": "2026-12-08 22:47:19 UTC",
+  "reviewer": "landscape_startup",
+  "status": "source_review_passed_execution_pending",
+  "base": {
+    "source": "42a4b55a0b338343828af2b3d6aa4424dd03cacb",
+    "tree": "caf3582411574edf0676711acf48a93612afc352"
+  },
+  "sources": {
+    "helper": {
+      "blob": "b3a2627e5c923baa4b82aabe1d3a0c423431801a",
+      "bytes": 19695,
+      "sha256": "2f2d58d2a88c0b9097049f2cb71e51c746acc88fc4b0cb4ae1a0b78ae29f128c"
+    },
+    "main": {
+      "blob": "69c8fcc6a594dbb5d28c49b63e56a34be92466e3",
+      "bytes": 487707,
+      "sha256": "e08dc9dc959d4ac8ee5abf97f6533a555b96336f865b9c728b58ec275168bd99"
+    },
+    "fixture": {
+      "blob": "617f7000e9aa5e9a5d6078bf208beb2d82153901",
+      "bytes": 20883,
+      "sha256": "6c91f1613902aac71c0e5b0213b6b4d422083a7b5216873e4a416c816b697a54"
+    },
+    "engine": {
+      "source": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+      "primary_files": [
+        "scene/gui/texture_rect.cpp",
+        "servers/rendering/rendering_server_default.cpp",
+        "core/object/callable_mp.h",
+        "core/object/callable_mp.cpp"
+      ]
+    }
+  },
+  "prior_review": {
+    "blob": "a0106163870cdf63b8d85107518d10c685b821e6",
+    "sha256": "38e616260226f5deecee165a693fa4bea89450dc77f6b25e59d781e809aaad19",
+    "finding": "The prior exact helper conservatively refused the actual Main TextureRect listener, so component eligibility did not establish application effectiveness.",
+    "preserved": true
+  },
+  "checks": [
+    {
+      "name": "bounded_source_projection",
+      "passed": true,
+      "evidence": "Removing only the newly supplied TextureRect state, guard argument, helper predicate and exact current-read-side invocation restores the previous dda4f9c719df4aaa498893cfea4dcebc1412ebeea7291ed22ca8f34e4ff52e8d helper byte-for-byte. Main differs from819edc only by adding actual world_view to the existing guard call."
+    },
+    {
+      "name": "unchanged_palette_publication_authority",
+      "passed": true,
+      "evidence": "No original certificate or palette upload-retention predicate is modified. The new helper first uses the original strict current predicate, otherwise admits only the explicitly supplied actual plain TextureRect. Previous continues to use the original strict predicate."
+    },
+    {
+      "name": "exact_native_callback_identity",
+      "passed": true,
+      "evidence": "The exceptional callback must be custom, bound to the supplied plain unscripted TextureRect with current texture alias equality, native method TextureRect::_texture_changed, flags0, zero bound arguments, zero unbound arguments and exactly one consumer. Unknown or wrapped listeners refuse."
+    },
+    {
+      "name": "publication_reentrancy",
+      "passed": true,
+      "evidence": "Pinned native TextureRect callback schedules redraw/control sizing; any nested actual draw re-enters frame_pre_draw. The original publication marks the record invalid before callbacks, so pair_domain cannot certify a nested draw. The helper remains read-side only and cannot retain a palette binding across a write."
+    },
+    {
+      "name": "render_thread_and_first_return",
+      "passed": true,
+      "evidence": "The previously reviewed helper still refuses asynchronous render-thread ownership and freezes only after its actual synchronous returned fill. Literal emission/composite arithmetic, original source guards, actual target alias/state signatures and immediate invalidation remain unchanged."
+    },
+    {
+      "name": "additive_fixture_scope",
+      "passed": true,
+      "evidence": "Source contains42rows for eachR8/RG8 format, including actual supplied TextureRect, second consumer rejection, unbind wrapper refusal, nested force_draw, disabled publication/re-enable and retirement. Raw first/steady exact HDR and actual reuse predicates remain required."
+    }
+  ],
+  "limitations": [
+    "No local or hosted parsing, pixel or lifecycle execution was performed by this source review.",
+    "Actual ordinary Main reuse-hit after the returned seed/replacement frame is mandatory; component-only rows cannot establish application applicability.",
+    "No source selection, performance improvement, original Mature qualification, complete-shader startup closure, admission or physical GPU behavior is claimed.",
+    "Missing native debug method identity correctly falls back; availability and actual hits must be demonstrated on pinned actual runtime."
+  ],
+  "production_default_changed": false,
+  "original_certificate_changed": false,
+  "execution_claimed": false,
+  "admission": false
+}

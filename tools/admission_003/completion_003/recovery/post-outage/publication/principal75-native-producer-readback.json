@@ -1,0 +1,111 @@
+{
+  "schema": "cybersand.completion003.principal75-native-producer-readback.v1",
+  "observed_utc": "2026-12-08 23:00:13 UTC",
+  "source": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+  "tree": "009cde4ce9ccbf78ab95c74090cb088d5d1276bc",
+  "branch": "integration/cumulative-foundation-performance-closure-002",
+  "fresh_run": 48178371924,
+  "fresh_attempt": 1,
+  "selected_run": 48178931548,
+  "selected_attempt": 1,
+  "producers": [
+    {
+      "job": 147874391369,
+      "platform": "windows",
+      "native": {
+        "sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26",
+        "bytes": 7892480
+      },
+      "producer_source": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+      "producer_tree": "009cde4ce9ccbf78ab95c74090cb088d5d1276bc",
+      "compiled_inputs": 153,
+      "original163_input_verifier": {
+        "accepted_runtime_publication": false,
+        "build_source": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+        "candidate_source": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+        "candidate_tree": "009cde4ce9ccbf78ab95c74090cb088d5d1276bc",
+        "inputs": 163,
+        "native_sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26",
+        "ok": true
+      },
+      "selected5fe_sha_and_size_equal": true,
+      "artifact": {
+        "id": 16225667364,
+        "node_id": "MDg6QXJ0aWZhY3QxNjIyNTY2NzM2NA==",
+        "name": "cumulative-runtime-native-windows-48178371924-1",
+        "size_in_bytes": 2950745,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16225667364",
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16225667364/zip",
+        "expired": false,
+        "digest": "sha256:dadba4bd2a95712b33861c7f94d1c602fab66de3f9345ded257e490c03c55e58",
+        "created_at": "2026-12-08T22:42:21Z",
+        "updated_at": "2026-12-08T22:42:21Z",
+        "expires_at": "2027-03-08T22:37:34Z",
+        "workflow_run": {
+          "id": 48178371924,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "integration/cumulative-foundation-performance-closure-002",
+          "head_sha": "75d74b9fe66c85b546d4a29d2137280f036b4fdc"
+        }
+      },
+      "log": {
+        "path": "tools/admission_003/completion_003/recovery/post-outage/publication/principal75-native-producer-147874391369.log",
+        "blob_sha": "199572b86dc0731402404ee40b6e35bec44bfa3a",
+        "bytes": 350891,
+        "sha256": "ec6f6793bf9d41658fa53f83c596657e512d9205f8660fa8ce92fe9cab21fbc6"
+      }
+    },
+    {
+      "job": 147874391910,
+      "platform": "linux",
+      "native": {
+        "sha256": "4972dd5a2addc801bf7fe35f35e168ca23aa9aa5bbe3e8faa56d1849d560bf0c",
+        "bytes": 6728272
+      },
+      "producer_source": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+      "producer_tree": "009cde4ce9ccbf78ab95c74090cb088d5d1276bc",
+      "compiled_inputs": 153,
+      "original163_input_verifier": {
+        "accepted_runtime_publication": false,
+        "build_source": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+        "candidate_source": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+        "candidate_tree": "009cde4ce9ccbf78ab95c74090cb088d5d1276bc",
+        "inputs": 163,
+        "native_sha256": "4972dd5a2addc801bf7fe35f35e168ca23aa9aa5bbe3e8faa56d1849d560bf0c",
+        "ok": true
+      },
+      "selected5fe_sha_and_size_equal": true,
+      "artifact": {
+        "id": 16225538214,
+        "node_id": "MDg6QXJ0aWZhY3QxNjIyNTUzODIxNA==",
+        "name": "cumulative-runtime-native-linux-48178371924-1",
+        "size_in_bytes": 2651629,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16225538214",
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16225538214/zip",
+        "expired": false,
+        "digest": "sha256:230265ac49f8393bd0f230732d561473808a3dd1a09817473181444def53056b",
+        "created_at": "2026-12-08T22:48:16Z",
+        "updated_at": "2026-12-08T22:48:16Z",
+        "expires_at": "2027-03-08T22:37:34Z",
+        "workflow_run": {
+          "id": 48178371924,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "integration/cumulative-foundation-performance-closure-002",
+          "head_sha": "75d74b9fe66c85b546d4a29d2137280f036b4fdc"
+        }
+      },
+      "log": {
+        "path": "tools/admission_003/completion_003/recovery/post-outage/publication/principal75-native-producer-147874391910.log",
+        "blob_sha": "fb99ec2024eee678370b6c58ad41974aea61ec6c",
+        "bytes": 371959,
+        "sha256": "aaec74e451efd11e7a0049717808324f427641f1878f1c5057ce9821d6c481b8"
+      }
+    }
+  ],
+  "stage_ready": false,
+  "whole_preflights_pending_at_observation": true,
+  "publication_performed": false,
+  "scope": "Authenticated provider logs and artifact API identities. Original163 verifiers succeeded. No new local ZIP download or independent binary rehash during outage."
+}

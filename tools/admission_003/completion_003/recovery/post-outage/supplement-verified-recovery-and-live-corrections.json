@@ -1,0 +1,169 @@
+{
+  "schema": "cybersand.completion003.post-outage-supplement.v1",
+  "observed_utc": "2026-12-08 23:07:51 UTC",
+  "parent_evidence_commit": "15f0a871786babe15c127e78a031ff22af0b37dc",
+  "principal_source": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+  "disposition": "Experimental / Draft / HOLD",
+  "admission": false,
+  "files": [
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/principal75-native-producer-147874391369.log",
+      "blob_sha": "199572b86dc0731402404ee40b6e35bec44bfa3a",
+      "bytes": 350891,
+      "sha256": "ec6f6793bf9d41658fa53f83c596657e512d9205f8660fa8ce92fe9cab21fbc6"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/principal75-native-producer-147874391910.log",
+      "blob_sha": "fb99ec2024eee678370b6c58ad41974aea61ec6c",
+      "bytes": 371959,
+      "sha256": "aaec74e451efd11e7a0049717808324f427641f1878f1c5057ce9821d6c481b8"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/principal75-native-producer-readback.json",
+      "blob_sha": "5cdfa58a9174d4db5a8d999619f37f8e1e23d9af",
+      "bytes": 5052,
+      "sha256": "6bf946a89c1396f1a27faf61f03ca9e753f29386c8336290094094d553b7b471"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/publication-readback-hosted-36-tests.log",
+      "blob_sha": "44ec18bc3983a760d5cd303405a8447786799592",
+      "bytes": 27788,
+      "sha256": "de78d85d6e11e378241305aad1f75f6da29559f6f9b5aa52b337cfa4ded07cc8"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/publication-readback-source-publication.json",
+      "blob_sha": "3abd44f287ebf513d347dfc466c06efc48da400d",
+      "bytes": 3343,
+      "sha256": "8da1eae1f458d252aa70a72b385316dec371f1b08c317a76b3a59b11f1b0085e"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/publication-activator-source-publication.json",
+      "blob_sha": "e821fc4343c5cce1b730af550d446082cdc70319",
+      "bytes": 4754,
+      "sha256": "ecefa4c11770187c18ed38940cac4774efacd1a236e5b76ba03b0d3c26839d61"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/publication-activator-hosted-72-tests.log",
+      "blob_sha": "774b5ba84f31c0500507fe01c08643f51435bc74",
+      "bytes": 206671,
+      "sha256": "e1f386195fc91f93f5b273c1c6c98e0240cc2eb02758633a76c3fbc8571cbd82"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/publication-activator-hosted-qualification.json",
+      "blob_sha": "f5a074f5ce5741fef3f1e24b3882b4988ee4d266",
+      "bytes": 1261,
+      "sha256": "a8e270e19300b307e25e01a20e3704bd4153d26815cb74562f9f5b83244ec384"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/retained-windows-checkout-independent-review.json",
+      "blob_sha": "05ff21ca883174a8456feb0b0281d8508e439bfb",
+      "bytes": 2526,
+      "sha256": "3093726130f7be99df6310213fae288c2fbe9e9e4c677b15551a1acdc2cab7eb"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/recovery-successor-independent-review.json",
+      "blob_sha": "7c7f29957ccecfd3947528dbc47ebb1a29106b38",
+      "bytes": 3690,
+      "sha256": "72150dc081e5b513bbf9bfd96b147c4e67f42aa8cbf7ff86c5faf809b2ec81b2"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/emission-target-custody-review.json",
+      "blob_sha": "9a72ebdb3a43e39591ed7473699134f5ce015088",
+      "bytes": 2878,
+      "sha256": "720fba1429e01edb9d171ebea002c3f21564be0305af08b6d01fefe454bfe69a"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/publication-activator-independent-review.json",
+      "blob_sha": "57face076e659484cc1cb9d9181fdebaf5cc113d",
+      "bytes": 3546,
+      "sha256": "0e73454fc7fcfd2e0bfbdbaaf4632d768a3995b94b7bf083a9c05fc13511d340"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/emission-target-first-hosted-gate.json",
+      "blob_sha": "33387728012c063572b5b8f9f688fe78f42cc702",
+      "bytes": 6390,
+      "sha256": "938754210d8d2e10eaf539bf3864dd27eb2f5d12e42b1cb4264b805491cce82f"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/emission-target-source-audit.log",
+      "blob_sha": "8819e924723895463d37a421325a5d2f1bd434ad",
+      "bytes": 1391340,
+      "sha256": "fcad2dda9757cf59b6e8c4ae9ed17af6a67e64d0e5866ebc53a3d05588afe9d8"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/emission-target-fixture-review.json",
+      "blob_sha": "6272dcb1da7749fa7f3b6a73f8040228cef9a60c",
+      "bytes": 3087,
+      "sha256": "07707afeede83769438e1c733b090b4872619d2c185ddc03987c30019084f735"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/emission-reuse-source-review-v2.json",
+      "blob_sha": "02379a22c70bd414e256e4d12fdcb54e6b1968fc",
+      "bytes": 4662,
+      "sha256": "7c0979c550b7420967a1f095468250f250447b99fe37dd52b1dad1b00dcae41b"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/recovery-successor-producer-decoded.log",
+      "blob_sha": "aa9d4442f5d79e94b6d8c19f959578eb9d460ec8",
+      "bytes": 234848,
+      "sha256": "41204404204f1405d7ac9520f16308aff3333b0796ee7d9a881d5bc66662cfc6"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/recovery-successor-reviewer-decoded.log",
+      "blob_sha": "0c15a500416b1f5601b5f17fd7825596f2814ec5",
+      "bytes": 232763,
+      "sha256": "db60280369ee0a2430bc1ac629c4c9ffe79a621f07b832a19c0ff56e0ad9ae90"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/recovery-successor-terminal-readback.json",
+      "blob_sha": "5824a8ce4d9990a035ac1a678a1f4bfa8daf4b23",
+      "bytes": 84972,
+      "sha256": "1d4bf57b45d64a34a01fbe40c775c74200503a4d3fe3bcc2a9116dd07eeea844"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/matched-mature-independent-phase-readback.json",
+      "blob_sha": "daf6e22eb809844ea3b2a54f1fd0e54da5b64bd6",
+      "bytes": 36033,
+      "sha256": "f8a83e955db597f24a5c620dc62e9189c26e86f2d9b6f1c4f4129bde2f3d4b23"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/recovery-successor-initial-failure.json",
+      "blob_sha": "bac35605813e7849fbce0b89b717e08603d7b107",
+      "bytes": 1288,
+      "sha256": "a786359bc62eb68ff5a51ed6b7639beebe9b8a78097049137ee179134a00b1fb"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/recovery-successor-initial-failure.log",
+      "blob_sha": "4cb4bd79c690a3049e29117eb65bed2f7943930e",
+      "bytes": 214096,
+      "sha256": "e1b34b7507af29daa79cc56892bd322de9fe13abead09dd7d9a130a924574c47"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/matched-mature-phase-independent-review.json",
+      "blob_sha": "325dd7eacf96a3c493c1afaa09a6d9b619ac48e6",
+      "bytes": 3541,
+      "sha256": "42b48ccbee2ba9e84c79705b08aad31753aaca9e55f84b0e58291cd18d80c77e"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/parent/recovery-successor-and-publication-progress.json",
+      "bytes": 7764,
+      "sha256": "79b4051bec2214b1ec64c39bb0827f063f1c42b1dec3465983737f8260239f70"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/parent/complete-shader-startup-phase-review.json",
+      "bytes": 24668,
+      "sha256": "1b501db74711702396b988c98a6dcd4edc0bbe4196b1f651827867cf2e14f266"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/parent/complete-shader-G-OFF-original.log",
+      "bytes": 358747,
+      "sha256": "e2cdb2329d17c450e30b309c1d187b9b3044ce2ac742d8442d68b9f65cc15c12"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/parent/complete-shader-N-OFF-original.log",
+      "bytes": 372290,
+      "sha256": "a32d447a66a0ce3c9dd014b568e721ee6f207dd0359f515db3e8cc36569e054d"
+    }
+  ],
+  "scope": "Post15f actual recovery/custody/reviews and source-specific execution; frozen15f archive is unchanged. No cached emission or publication admission credit."
+}

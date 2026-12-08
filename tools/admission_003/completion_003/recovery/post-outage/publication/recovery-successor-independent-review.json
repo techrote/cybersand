@@ -1,0 +1,64 @@
+{
+  "schema": "cybersand.completion003.recovery-successor-independent-review.v1",
+  "reviewer": "Specialist3 publication_qualification",
+  "observed_utc": "2026-12-08 22:47:09 UTC",
+  "decision": "PASS for publication to hosted tests; no hosted execution claimed",
+  "files": [
+    {
+      "path": "tools/admission_003/completion_003/recovery/pack_post_outage.py",
+      "blob_sha": "0c7d47065012864c7ffa9572ee88dff4db077aad",
+      "bytes": 65116,
+      "sha256": "d53b487fe001aee7de65b815067f90c89e8891c85938909e3368e580b579a909"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/test_pack_post_outage.py",
+      "blob_sha": "abcdbddbbc584e2c3ff2ce0fcd3b80ebb1bcc0a9",
+      "bytes": 31613,
+      "sha256": "ac6ad76a092ff48041cb8cb1a45df098f6bbf39485241c73a07bf02d881b30b8"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post_outage_pins.json",
+      "blob_sha": "f519b3e173f2e709df270f0f80fc56b04198177f",
+      "bytes": 4894,
+      "sha256": "6d31d599f0c67e1baddf109252fea9b2522799a3fa49b784fce44de3901c778e"
+    },
+    {
+      "path": ".github/workflows/admission-003-completion-003-recovery.yml",
+      "blob_sha": "206f0d7e8358865a12937ffd69e3828e4a087151",
+      "bytes": 5555,
+      "sha256": "8aced195507d7dc9419b28fad6222f684d333f4e61e57ab603dd5e889f526f69"
+    }
+  ],
+  "reviewed": [
+    "Exact original attempt48159162843/1 remains completed/failure independently reread from provider, sourcea229d7a6c905b62aff701544b12a0c16e6b9e411; current run state cannot replace that historical attempt.",
+    "Exact artifact16224047151,3993701 bytes, SHA256bee4e8f5ded71b6a2e125a4256a86aee351b462ce67969f5c27af85b336887f9 joins original job147807353068 and upload log.",
+    "Retained ZIP extraction uses the unchanged exact-ID/safe extraction helper, checks compressed CRC and hashes all102 files, extracted bytes, modes and path aliases.",
+    "The independent reviewer reauthenticates original provider custody and rehashes the retained ZIP; a failed application verdict is not promoted by a successful recovery.",
+    "Actual a229 original native_mature_abba.py independently fetched: the original pure summarize_arm is reused unchanged, source/native/control receipts remain raw, all four failed arms must reproduce exactly; no application/native/compiler function executes.",
+    "A fifth exact a229 source delta and bundle head makes the original reader recoverable; a fresh complete G-only bare seed lacks candidate/observer objects before offline bundle verification, fetch and all-source checks.",
+    "Shared1800-second package/review budgets retain one original540-second provider allowance,900-second G seed maximum and bounded remaining-time Git operations;34-minute steps preserve reserve within56/54 declared and60-minute jobs.",
+    "Terminal cost distributions require actual nonempty samples/play_windows; phase progress acknowledgements are not reclassified as measured ACK durations."
+  ],
+  "original_reader": {
+    "source": "a229d7a6c905b62aff701544b12a0c16e6b9e411",
+    "path": "tools/admission_003/completion_003/performance/native_mature_abba.py",
+    "bytes": 39501,
+    "sha256": "01d2f4ed76bd97a69722ca50d38d614f23e9325afb95bf74fcb686a3fefe8fff"
+  },
+  "tests": {
+    "authored": 45,
+    "local_execution_during_outage": false,
+    "required_hosted_before_production": true,
+    "original33_preserved": true,
+    "added12": true
+  },
+  "scope": {
+    "retention_and_readback_only": true,
+    "application_rerun": false,
+    "source_causal_speedup": false,
+    "original_four_arm_failures_preserved": true,
+    "admission": false,
+    "physical_acceptance": false,
+    "previous067_delta_untouched": true
+  }
+}

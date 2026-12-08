@@ -1,0 +1,344 @@
+﻿2026-12-08T22:39:16.6220786Z Current runner version: '2.338.2'
+2026-12-08T22:39:16.6239794Z ##[group]Runner Image Provisioner
+2026-12-08T22:39:16.6240478Z Hosted Compute Agent
+2026-12-08T22:39:16.6240979Z Version: 20261111.635
+2026-12-08T22:39:16.6241427Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-08T22:39:16.6241962Z Build Date: 2026-11-11T01:49:01Z
+2026-12-08T22:39:16.6242429Z Worker ID: {b1a2d89b-788c-40ed-9292-65a664c90839}
+2026-12-08T22:39:16.6242929Z Region: us-west-2
+2026-12-08T22:39:16.6243561Z Cloud: AWS
+2026-12-08T22:39:16.6243997Z ##[endgroup]
+2026-12-08T22:39:16.6245043Z ##[group]Operating System
+2026-12-08T22:39:16.6245498Z Ubuntu
+2026-12-08T22:39:16.6245892Z 24.04.5
+2026-12-08T22:39:16.6246534Z LTS
+2026-12-08T22:39:16.6246903Z ##[endgroup]
+2026-12-08T22:39:16.6247291Z ##[group]Runner Image
+2026-12-08T22:39:16.6247738Z Image: ubuntu-24.04
+2026-12-08T22:39:16.6248159Z Version: 20261129.29.1
+2026-12-08T22:39:16.6249109Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-08T22:39:16.6250202Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-08T22:39:16.6250941Z ##[endgroup]
+2026-12-08T22:39:16.6251874Z ##[group]GITHUB_TOKEN Permissions
+2026-12-08T22:39:16.6253835Z Contents: read
+2026-12-08T22:39:16.6254253Z Metadata: read
+2026-12-08T22:39:16.6254670Z ##[endgroup]
+2026-12-08T22:39:16.6256442Z Secret source: Actions
+2026-12-08T22:39:16.6257140Z Cache mode: write
+2026-12-08T22:39:16.6257643Z Prepare workflow directory
+2026-12-08T22:39:16.6490292Z Prepare all required actions
+2026-12-08T22:39:16.6543122Z Getting action download info
+2026-12-08T22:39:16.9982737Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+2026-12-08T22:39:18.3193154Z Download action repository 'actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-08T22:39:18.5409376Z Complete job name: Publication readback adverse controls
+2026-12-08T22:39:18.5967601Z ##[group]Run git config --global core.autocrlf false
+2026-12-08T22:39:18.5968387Z [36;1mgit config --global core.autocrlf false[0m
+2026-12-08T22:39:19.0916517Z shell: /usr/bin/bash -e {0}
+2026-12-08T22:39:19.0917601Z ##[endgroup]
+2026-12-08T22:39:19.3228231Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2026-12-08T22:39:19.3228973Z with:
+2026-12-08T22:39:19.3229450Z   ref: 6c98c99c342cc306cff150f4be4c551c1aeddd2a
+2026-12-08T22:39:19.3230095Z   persist-credentials: false
+2026-12-08T22:39:19.3230586Z   lfs: false
+2026-12-08T22:39:19.3231282Z   sparse-checkout: .github/workflows
+tools/ci
+tools/admission_003/completion_003/publication
+
+2026-12-08T22:39:19.3232106Z   repository: techrote/cybersand
+2026-12-08T22:39:19.3236118Z   token: ***
+2026-12-08T22:39:19.3236503Z   ssh-strict: true
+2026-12-08T22:39:19.3236927Z   ssh-user: git
+2026-12-08T22:39:19.3237293Z   clean: true
+2026-12-08T22:39:19.3237693Z   sparse-checkout-cone-mode: true
+2026-12-08T22:39:19.3238175Z   fetch-depth: 1
+2026-12-08T22:39:19.3238550Z   fetch-tags: false
+2026-12-08T22:39:19.3238924Z   show-progress: true
+2026-12-08T22:39:19.3239330Z   submodules: false
+2026-12-08T22:39:19.3239715Z   set-safe-directory: true
+2026-12-08T22:39:19.3240246Z ##[endgroup]
+2026-12-08T22:39:21.9793745Z Syncing repository: techrote/cybersand
+2026-12-08T22:39:21.9795313Z ##[group]Getting Git version info
+2026-12-08T22:39:21.9795758Z Working directory is '/home/runner/work/cybersand/cybersand'
+2026-12-08T22:39:21.9796718Z [command]/usr/bin/git version
+2026-12-08T22:39:21.9797159Z git version 2.56.1
+2026-12-08T22:39:21.9800415Z ##[endgroup]
+2026-12-08T22:39:21.9806103Z Copying '/home/runner/.gitconfig' to '/home/runner/work/_temp/6983be47-a702-42d9-854b-c40905a5189b/.gitconfig'
+2026-12-08T22:39:21.9808223Z Temporarily overriding HOME='/home/runner/work/_temp/6983be47-a702-42d9-854b-c40905a5189b' before making global git config changes
+2026-12-08T22:39:21.9809245Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T22:39:21.9812943Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cybersand/cybersand
+2026-12-08T22:39:21.9843509Z Deleting the contents of '/home/runner/work/cybersand/cybersand'
+2026-12-08T22:39:21.9847978Z ##[group]Initializing the repository
+2026-12-08T22:39:21.9851752Z [command]/usr/bin/git init /home/runner/work/cybersand/cybersand
+2026-12-08T22:39:22.1431832Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-08T22:39:22.1432670Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-08T22:39:22.1433663Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-08T22:39:22.1434075Z hint: call:
+2026-12-08T22:39:22.1434326Z hint:
+2026-12-08T22:39:22.1434667Z hint: 	git config --global init.defaultBranch <name>
+2026-12-08T22:39:22.1435012Z hint:
+2026-12-08T22:39:22.1435388Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-08T22:39:22.1435944Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-08T22:39:22.1436730Z hint:
+2026-12-08T22:39:22.1437020Z hint: 	git branch -m <name>
+2026-12-08T22:39:22.1437294Z hint:
+2026-12-08T22:39:22.1437701Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-08T22:39:22.1444579Z Initialized empty Git repository in /home/runner/work/cybersand/cybersand/.git/
+2026-12-08T22:39:22.1454734Z [command]/usr/bin/git remote add origin https://github.com/techrote/cybersand
+2026-12-08T22:39:22.1522878Z ##[endgroup]
+2026-12-08T22:39:22.1523580Z ##[group]Disabling automatic garbage collection
+2026-12-08T22:39:22.1525925Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-08T22:39:22.1551827Z ##[endgroup]
+2026-12-08T22:39:22.1552351Z ##[group]Setting up auth
+2026-12-08T22:39:22.1556922Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T22:39:22.1585952Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T22:39:22.4739479Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T22:39:22.4765217Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T22:39:22.4932610Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-08T22:39:22.4964314Z ##[endgroup]
+2026-12-08T22:39:22.4964855Z ##[group]Fetching the repository
+2026-12-08T22:39:22.4974200Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 6c98c99c342cc306cff150f4be4c551c1aeddd2a
+2026-12-08T22:39:22.9922204Z From https://github.com/techrote/cybersand
+2026-12-08T22:39:22.9922817Z  * branch            6c98c99c342cc306cff150f4be4c551c1aeddd2a -> FETCH_HEAD
+2026-12-08T22:39:22.9925887Z ##[endgroup]
+2026-12-08T22:39:22.9926467Z ##[group]Determining the checkout info
+2026-12-08T22:39:22.9927615Z ##[endgroup]
+2026-12-08T22:39:22.9928069Z ##[group]Setting up sparse checkout
+2026-12-08T22:39:22.9932312Z [command]/usr/bin/git sparse-checkout set .github/workflows tools/ci tools/admission_003/completion_003/publication
+2026-12-08T22:39:23.0000857Z ##[endgroup]
+2026-12-08T22:39:23.0001445Z ##[group]Checking out the ref
+2026-12-08T22:39:23.0005419Z [command]/usr/bin/git checkout --progress --force 6c98c99c342cc306cff150f4be4c551c1aeddd2a
+2026-12-08T22:39:24.0379248Z Updating files:   0% (1/696)
+2026-12-08T22:39:24.0381567Z Updating files:   1% (7/696)
+2026-12-08T22:39:24.0404323Z Updating files:   2% (14/696)
+2026-12-08T22:39:24.0405146Z Updating files:   3% (21/696)
+2026-12-08T22:39:24.0429892Z Updating files:   4% (28/696)
+2026-12-08T22:39:24.0454229Z Updating files:   5% (35/696)
+2026-12-08T22:39:24.0474759Z Updating files:   6% (42/696)
+2026-12-08T22:39:24.0494592Z Updating files:   7% (49/696)
+2026-12-08T22:39:24.0502357Z Updating files:   8% (56/696)
+2026-12-08T22:39:24.0502731Z Updating files:   9% (63/696)
+2026-12-08T22:39:24.0503212Z Updating files:  10% (70/696)
+2026-12-08T22:39:24.0503693Z Updating files:  11% (77/696)
+2026-12-08T22:39:24.0504041Z Updating files:  12% (84/696)
+2026-12-08T22:39:24.0504421Z Updating files:  13% (91/696)
+2026-12-08T22:39:24.0504791Z Updating files:  14% (98/696)
+2026-12-08T22:39:24.0505191Z Updating files:  15% (105/696)
+2026-12-08T22:39:24.0505541Z Updating files:  16% (112/696)
+2026-12-08T22:39:24.0505888Z Updating files:  17% (119/696)
+2026-12-08T22:39:24.0506257Z Updating files:  18% (126/696)
+2026-12-08T22:39:24.0506631Z Updating files:  19% (133/696)
+2026-12-08T22:39:24.0506997Z Updating files:  20% (140/696)
+2026-12-08T22:39:24.0507461Z Updating files:  21% (147/696)
+2026-12-08T22:39:24.0507832Z Updating files:  22% (154/696)
+2026-12-08T22:39:24.0508151Z Updating files:  23% (161/696)
+2026-12-08T22:39:24.0508446Z Updating files:  24% (168/696)
+2026-12-08T22:39:24.0508810Z Updating files:  25% (174/696)
+2026-12-08T22:39:24.0509129Z Updating files:  26% (181/696)
+2026-12-08T22:39:24.0509513Z Updating files:  27% (188/696)
+2026-12-08T22:39:24.0509843Z Updating files:  28% (195/696)
+2026-12-08T22:39:24.0513897Z Updating files:  29% (202/696)
+2026-12-08T22:39:24.0516674Z Updating files:  30% (209/696)
+2026-12-08T22:39:24.0519168Z Updating files:  31% (216/696)
+2026-12-08T22:39:24.0521936Z Updating files:  32% (223/696)
+2026-12-08T22:39:24.0524908Z Updating files:  33% (230/696)
+2026-12-08T22:39:24.0528080Z Updating files:  34% (237/696)
+2026-12-08T22:39:24.0534907Z Updating files:  35% (244/696)
+2026-12-08T22:39:24.0538938Z Updating files:  36% (251/696)
+2026-12-08T22:39:24.0543516Z Updating files:  37% (258/696)
+2026-12-08T22:39:24.0547007Z Updating files:  38% (265/696)
+2026-12-08T22:39:24.0549852Z Updating files:  39% (272/696)
+2026-12-08T22:39:24.0553848Z Updating files:  40% (279/696)
+2026-12-08T22:39:24.0558307Z Updating files:  41% (286/696)
+2026-12-08T22:39:24.0562135Z Updating files:  42% (293/696)
+2026-12-08T22:39:24.0565092Z Updating files:  43% (300/696)
+2026-12-08T22:39:24.0572340Z Updating files:  44% (307/696)
+2026-12-08T22:39:24.0575430Z Updating files:  45% (314/696)
+2026-12-08T22:39:24.0578737Z Updating files:  46% (321/696)
+2026-12-08T22:39:24.0581441Z Updating files:  47% (328/696)
+2026-12-08T22:39:24.0584543Z Updating files:  48% (335/696)
+2026-12-08T22:39:24.0587605Z Updating files:  49% (342/696)
+2026-12-08T22:39:24.0593461Z Updating files:  50% (348/696)
+2026-12-08T22:39:24.0596516Z Updating files:  51% (355/696)
+2026-12-08T22:39:24.0600720Z Updating files:  52% (362/696)
+2026-12-08T22:39:24.0602941Z Updating files:  53% (369/696)
+2026-12-08T22:39:24.0605797Z Updating files:  54% (376/696)
+2026-12-08T22:39:24.0612435Z Updating files:  55% (383/696)
+2026-12-08T22:39:24.0617972Z Updating files:  56% (390/696)
+2026-12-08T22:39:24.0624847Z Updating files:  57% (397/696)
+2026-12-08T22:39:24.0629405Z Updating files:  58% (404/696)
+2026-12-08T22:39:24.0632286Z Updating files:  59% (411/696)
+2026-12-08T22:39:24.0638083Z Updating files:  60% (418/696)
+2026-12-08T22:39:24.0644585Z Updating files:  61% (425/696)
+2026-12-08T22:39:24.0649375Z Updating files:  62% (432/696)
+2026-12-08T22:39:24.0657425Z Updating files:  63% (439/696)
+2026-12-08T22:39:24.0660910Z Updating files:  64% (446/696)
+2026-12-08T22:39:24.0668539Z Updating files:  65% (453/696)
+2026-12-08T22:39:24.0673131Z Updating files:  66% (460/696)
+2026-12-08T22:39:24.0678898Z Updating files:  67% (467/696)
+2026-12-08T22:39:24.0682188Z Updating files:  68% (474/696)
+2026-12-08T22:39:24.0686930Z Updating files:  69% (481/696)
+2026-12-08T22:39:24.0689549Z Updating files:  70% (488/696)
+2026-12-08T22:39:24.0696007Z Updating files:  71% (495/696)
+2026-12-08T22:39:24.0701200Z Updating files:  72% (502/696)
+2026-12-08T22:39:24.0707269Z Updating files:  73% (509/696)
+2026-12-08T22:39:24.0711281Z Updating files:  74% (516/696)
+2026-12-08T22:39:24.0715569Z Updating files:  75% (522/696)
+2026-12-08T22:39:24.0720508Z Updating files:  76% (529/696)
+2026-12-08T22:39:24.0723851Z Updating files:  77% (536/696)
+2026-12-08T22:39:24.0728791Z Updating files:  78% (543/696)
+2026-12-08T22:39:24.0731633Z Updating files:  79% (550/696)
+2026-12-08T22:39:24.0735279Z Updating files:  80% (557/696)
+2026-12-08T22:39:24.0740648Z Updating files:  81% (564/696)
+2026-12-08T22:39:24.0743869Z Updating files:  82% (571/696)
+2026-12-08T22:39:24.0749046Z Updating files:  83% (578/696)
+2026-12-08T22:39:24.0752286Z Updating files:  84% (585/696)
+2026-12-08T22:39:24.0756092Z Updating files:  85% (592/696)
+2026-12-08T22:39:24.0761457Z Updating files:  86% (599/696)
+2026-12-08T22:39:24.0765796Z Updating files:  87% (606/696)
+2026-12-08T22:39:24.0770279Z Updating files:  88% (613/696)
+2026-12-08T22:39:24.0776544Z Updating files:  89% (620/696)
+2026-12-08T22:39:24.0779616Z Updating files:  90% (627/696)
+2026-12-08T22:39:24.0781531Z Updating files:  91% (634/696)
+2026-12-08T22:39:24.0784042Z Updating files:  92% (641/696)
+2026-12-08T22:39:24.0790259Z Updating files:  93% (648/696)
+2026-12-08T22:39:24.0795705Z Updating files:  94% (655/696)
+2026-12-08T22:39:24.0802331Z Updating files:  95% (662/696)
+2026-12-08T22:39:24.0806440Z Updating files:  96% (669/696)
+2026-12-08T22:39:24.0810133Z Updating files:  97% (676/696)
+2026-12-08T22:39:24.0815200Z Updating files:  98% (683/696)
+2026-12-08T22:39:24.0820649Z Updating files:  99% (690/696)
+2026-12-08T22:39:24.0820934Z Updating files: 100% (696/696)
+2026-12-08T22:39:24.0821196Z Updating files: 100% (696/696), done.
+2026-12-08T22:39:24.0950398Z Note: switching to '6c98c99c342cc306cff150f4be4c551c1aeddd2a'.
+2026-12-08T22:39:24.0950852Z 
+2026-12-08T22:39:24.0951050Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-08T22:39:24.0951511Z changes and commit them, and you can discard any commits you make in this
+2026-12-08T22:39:24.0951975Z state without impacting any branches by switching back to a branch.
+2026-12-08T22:39:24.0952205Z 
+2026-12-08T22:39:24.0952433Z If you want to create a new branch to retain commits you create, you may
+2026-12-08T22:39:24.0953107Z do so (now or later) by using -c with the switch command. Example:
+2026-12-08T22:39:24.0953516Z 
+2026-12-08T22:39:24.0953643Z   git switch -c <new-branch-name>
+2026-12-08T22:39:24.0953825Z 
+2026-12-08T22:39:24.0953928Z Or undo this operation with:
+2026-12-08T22:39:24.0954102Z 
+2026-12-08T22:39:24.0954249Z   git switch -
+2026-12-08T22:39:24.0954378Z 
+2026-12-08T22:39:24.0954585Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-08T22:39:24.0954843Z 
+2026-12-08T22:39:24.0955086Z HEAD is now at 6c98c99 Add isolated original-stage publication readback observer
+2026-12-08T22:39:24.0962271Z ##[endgroup]
+2026-12-08T22:39:24.1013786Z [command]/usr/bin/git log -1 --format=%H
+2026-12-08T22:39:24.1035693Z 6c98c99c342cc306cff150f4be4c551c1aeddd2a
+2026-12-08T22:39:24.1044838Z ##[group]Removing auth
+2026-12-08T22:39:24.1046795Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T22:39:24.1072202Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T22:39:24.1254316Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T22:39:24.1276934Z http.https://github.com/.extraheader
+2026-12-08T22:39:24.1285052Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-08T22:39:24.1310145Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T22:39:24.1480011Z ##[endgroup]
+2026-12-08T22:39:24.1642001Z ##[group]Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+2026-12-08T22:39:24.1642363Z with:
+2026-12-08T22:39:24.1642644Z   python-version: 3.12
+2026-12-08T22:39:24.1642872Z   check-latest: false
+2026-12-08T22:39:24.1645077Z   token: ***
+2026-12-08T22:39:24.1645342Z   update-environment: true
+2026-12-08T22:39:24.1645608Z   allow-prereleases: false
+2026-12-08T22:39:24.1645937Z   freethreaded: false
+2026-12-08T22:39:24.1646162Z ##[endgroup]
+2026-12-08T22:39:24.2697456Z ##[group]Installed versions
+2026-12-08T22:39:24.3498793Z (node:2242) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-08T22:39:24.3499470Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-08T22:39:24.3499954Z Successfully set up CPython (3.12.16)
+2026-12-08T22:39:24.3500482Z ##[endgroup]
+2026-12-08T22:39:24.3628281Z ##[group]Run python -B -m unittest discover -s tools/admission_003/completion_003/publication -p test_read_staged_publication.py -v
+2026-12-08T22:39:24.3629091Z [36;1mpython -B -m unittest discover -s tools/admission_003/completion_003/publication -p test_read_staged_publication.py -v[0m
+2026-12-08T22:39:24.3968414Z shell: /usr/bin/bash -e {0}
+2026-12-08T22:39:24.3968983Z env:
+2026-12-08T22:39:24.3969323Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-08T22:39:24.3969744Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-08T22:39:24.3970139Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-08T22:39:24.3970488Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-08T22:39:24.3970866Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-08T22:39:24.3971240Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-08T22:39:24.3971539Z ##[endgroup]
+2026-12-08T22:39:26.4872771Z test_blob_hash_is_actual_git_identity (test_read_staged_publication.ImmutableWriteControls.test_blob_hash_is_actual_git_identity) ... ok
+2026-12-08T22:39:26.4881713Z test_exact_object_result_and_post_method (test_read_staged_publication.ImmutableWriteControls.test_exact_object_result_and_post_method) ... ok
+2026-12-08T22:39:26.4888027Z test_expired_metadata_budget_is_refused (test_read_staged_publication.ImmutableWriteControls.test_expired_metadata_budget_is_refused) ... ok
+2026-12-08T22:39:26.4890776Z test_only_immutable_endpoints_are_allowed (test_read_staged_publication.ImmutableWriteControls.test_only_immutable_endpoints_are_allowed) ... ok
+2026-12-08T22:39:26.4892406Z test_redirect_is_refused (test_read_staged_publication.ImmutableWriteControls.test_redirect_is_refused) ... ok
+2026-12-08T22:39:26.4898628Z test_uncertain_post_is_persisted_and_never_retried (test_read_staged_publication.ImmutableWriteControls.test_uncertain_post_is_persisted_and_never_retried) ... ok
+2026-12-08T22:39:26.4902535Z test_wrong_remote_object_is_refused (test_read_staged_publication.ImmutableWriteControls.test_wrong_remote_object_is_refused) ... ok
+2026-12-08T22:39:26.4904743Z test_duplicate_and_nonfinite_json_are_refused (test_read_staged_publication.PayloadControls.test_duplicate_and_nonfinite_json_are_refused) ... ok
+2026-12-08T22:39:26.4909925Z test_duplicate_frontier_path (test_read_staged_publication.PayloadControls.test_duplicate_frontier_path) ... ok
+2026-12-08T22:39:26.4911085Z test_exact_eight_paths_are_preserved (test_read_staged_publication.PayloadControls.test_exact_eight_paths_are_preserved) ... ok
+2026-12-08T22:39:26.4912477Z test_existing_publication_or_ref_mutation_is_refused (test_read_staged_publication.PayloadControls.test_existing_publication_or_ref_mutation_is_refused) ... ok
+2026-12-08T22:39:26.4913804Z test_extra_frontier_path (test_read_staged_publication.PayloadControls.test_extra_frontier_path) ... ok
+2026-12-08T22:39:26.4914777Z test_foreign_application_source (test_read_staged_publication.PayloadControls.test_foreign_application_source) ... ok
+2026-12-08T22:39:26.4915866Z test_foreign_base_tree (test_read_staged_publication.PayloadControls.test_foreign_base_tree) ... ok
+2026-12-08T22:39:26.4917196Z test_foreign_fresh_producer (test_read_staged_publication.PayloadControls.test_foreign_fresh_producer) ... ok
+2026-12-08T22:39:26.4918545Z test_foreign_preparation_frontier (test_read_staged_publication.PayloadControls.test_foreign_preparation_frontier) ... ok
+2026-12-08T22:39:26.4920599Z test_foreign_selected_application_run (test_read_staged_publication.PayloadControls.test_foreign_selected_application_run) ... ok
+2026-12-08T22:39:26.4921505Z test_foreign_stage_source (test_read_staged_publication.PayloadControls.test_foreign_stage_source) ... ok
+2026-12-08T22:39:26.4923927Z test_fresh_native_byte_join_cannot_be_substituted (test_read_staged_publication.PayloadControls.test_fresh_native_byte_join_cannot_be_substituted) ... ok
+2026-12-08T22:39:26.4925339Z test_historical_selected_rejection_is_not_accepted (test_read_staged_publication.PayloadControls.test_historical_selected_rejection_is_not_accepted) ... ok
+2026-12-08T22:39:26.4926180Z test_manifest_payload_tampering (test_read_staged_publication.PayloadControls.test_manifest_payload_tampering) ... ok
+2026-12-08T22:39:26.4926892Z test_missing_frontier_path (test_read_staged_publication.PayloadControls.test_missing_frontier_path) ... ok
+2026-12-08T22:39:26.4928380Z test_pointer_hash_tampering (test_read_staged_publication.PayloadControls.test_pointer_hash_tampering) ... ok
+2026-12-08T22:39:26.4929336Z test_pointer_size_tampering (test_read_staged_publication.PayloadControls.test_pointer_size_tampering) ... ok
+2026-12-08T22:39:26.4930418Z test_premature_or_uncertain_stage_is_refused (test_read_staged_publication.PayloadControls.test_premature_or_uncertain_stage_is_refused) ... ok
+2026-12-08T22:39:26.4931217Z test_preparation_hash_tampering (test_read_staged_publication.PayloadControls.test_preparation_hash_tampering) ... ok
+2026-12-08T22:39:26.4932821Z test_staged_object_set_tampering (test_read_staged_publication.PayloadControls.test_staged_object_set_tampering) ... ok
+2026-12-08T22:39:26.4934374Z test_unexpected_entry_field (test_read_staged_publication.PayloadControls.test_unexpected_entry_field) ... ok
+2026-12-08T22:39:26.4938869Z test_wrong_mode_or_type (test_read_staged_publication.PayloadControls.test_wrong_mode_or_type) ... ok
+2026-12-08T22:39:26.4939691Z test_artifact_identity_and_digest_are_required (test_read_staged_publication.ProviderControls.test_artifact_identity_and_digest_are_required) ... ok
+2026-12-08T22:39:26.4940522Z test_complete_inventory_and_refusals (test_read_staged_publication.ProviderControls.test_complete_inventory_and_refusals) ... ok
+2026-12-08T22:39:26.4941314Z test_exact_provider_join (test_read_staged_publication.ProviderControls.test_exact_provider_join) ... ok
+2026-12-08T22:39:26.4942075Z test_failed_or_foreign_stage_job (test_read_staged_publication.ProviderControls.test_failed_or_foreign_stage_job) ... ok
+2026-12-08T22:39:26.4942935Z test_foreign_or_unfinished_run (test_read_staged_publication.ProviderControls.test_foreign_or_unfinished_run) ... ok
+2026-12-08T22:39:26.4943992Z test_missing_or_duplicate_stage_job (test_read_staged_publication.ProviderControls.test_missing_or_duplicate_stage_job) ... ok
+2026-12-08T22:39:26.4945136Z test_upload_log_requires_id_name_and_digest (test_read_staged_publication.ProviderControls.test_upload_log_requires_id_name_and_digest) ... ok
+2026-12-08T22:39:26.4945837Z 
+2026-12-08T22:39:26.4946039Z ----------------------------------------------------------------------
+2026-12-08T22:39:26.4946584Z Ran 36 tests in 0.008s
+2026-12-08T22:39:26.4946750Z 
+2026-12-08T22:39:26.4946926Z OK
+2026-12-08T22:39:26.5122918Z ##[group]Run python -B tools/ci/check_ci_provider_policy.py
+2026-12-08T22:39:26.5123499Z [36;1mpython -B tools/ci/check_ci_provider_policy.py[0m
+2026-12-08T22:39:26.5123805Z [36;1mgit diff --check[0m
+2026-12-08T22:39:26.5152286Z shell: /usr/bin/bash -e {0}
+2026-12-08T22:39:26.5152557Z env:
+2026-12-08T22:39:26.5152866Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-08T22:39:26.5153277Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-08T22:39:26.5153882Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-08T22:39:26.5154268Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-08T22:39:26.5154594Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-08T22:39:26.5154926Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-08T22:39:26.5155240Z ##[endgroup]
+2026-12-08T22:39:26.6925107Z {
+2026-12-08T22:39:26.6925462Z   "status": "passed",
+2026-12-08T22:39:26.6926107Z   "scope": "active CI provider and runner routing",
+2026-12-08T22:39:26.6926418Z   "errors": [],
+2026-12-08T22:39:26.6926675Z   "policy": {
+2026-12-08T22:39:26.6926919Z     "routine_provider": "GitHub-hosted Actions",
+2026-12-08T22:39:26.6927283Z     "external_provider_config": "forbidden unless policy is explicitly changed",
+2026-12-08T22:39:26.6927679Z     "runner_indirection": "forbidden"
+2026-12-08T22:39:26.6927930Z   }
+2026-12-08T22:39:26.6928156Z }
+2026-12-08T22:39:26.7390801Z Post job cleanup.
+2026-12-08T22:39:26.8255106Z (node:2275) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-08T22:39:26.8255699Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-08T22:39:26.8370021Z Post job cleanup.
+2026-12-08T22:39:26.9061561Z [command]/usr/bin/git version
+2026-12-08T22:39:26.9095421Z git version 2.56.1
+2026-12-08T22:39:26.9120202Z Copying '/home/runner/.gitconfig' to '/home/runner/work/_temp/d0a489c8-523b-48b1-aae3-b3b13663e72e/.gitconfig'
+2026-12-08T22:39:26.9128483Z Temporarily overriding HOME='/home/runner/work/_temp/d0a489c8-523b-48b1-aae3-b3b13663e72e' before making global git config changes
+2026-12-08T22:39:26.9129079Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T22:39:26.9134264Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cybersand/cybersand
+2026-12-08T22:39:26.9184997Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T22:39:26.9214673Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T22:39:26.9399762Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T22:39:26.9464911Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T22:39:26.9796880Z Cleaning up orphan processes
+2026-12-08T22:39:27.0087291Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683, actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -1,0 +1,201 @@
+{
+  "schema": "cybersand.completion003.recovery-and-publication-progress.v1",
+  "observed_utc": "2026-12-08 23:07:51 UTC",
+  "principal": {
+    "source": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+    "tree": "009cde4ce9ccbf78ab95c74090cb088d5d1276bc",
+    "disposition": "Experimental / Draft / HOLD",
+    "merged": false
+  },
+  "fresh_principal": {
+    "run": 48178371924,
+    "attempt": 1,
+    "status": "in_progress",
+    "conclusion": null
+  },
+  "selected_principal": {
+    "run": 48178931548,
+    "attempt": 1,
+    "status": "in_progress",
+    "conclusion": null
+  },
+  "publication": {
+    "original_stage_request_blob": "fa08bfc022596a79b2f8b3c16850bb44b6312af6",
+    "stage_armed": false,
+    "stage_prerequisites": "Both whole original principal runs must first succeed; original stage eight-path guard retained.",
+    "observer": {
+      "source": "6c98c99c342cc306cff150f4be4c551c1aeddd2a",
+      "tree": "26d476ded1ea3784a00e74ac841c492aadef64d6",
+      "run": 48178657579,
+      "tests": 36,
+      "conclusion": "success",
+      "object_write_executed": false
+    },
+    "activator": {
+      "source": "5ed993c812c0de92b34dfa371c80569e99c13574",
+      "tree": "c05d5f8ad96235b1441a65931f84fd2d992d7166",
+      "run": 48181559622,
+      "tests": [
+        36,
+        36
+      ],
+      "conclusion": "success",
+      "intent": "unarmed",
+      "stage_fields_present": false
+    }
+  },
+  "recovery": {
+    "failed_initial": {
+      "source": "5788d0e59d60994edd7dcc2c634492da1c44ca37",
+      "run": 48180268184,
+      "attempt": 1,
+      "tests_passed": 45,
+      "conclusion": "failure",
+      "cause": "Exact recorded Windows checkout bytes of one text=auto audit requirement file differed from its canonical Git blob; original refusal retained."
+    },
+    "successor": {
+      "source": "d3222bcfe0fdf40bf0c19d59ab043ec1aafdaa1e",
+      "tree": "c18b432c4ae9615d99b72ac1b3fbcaedee68e448",
+      "run": 48181488330,
+      "attempt": 1,
+      "producer_job": 147885319245,
+      "reviewer_job": 147886045104,
+      "tests_each": 47,
+      "conclusion": "success",
+      "artifact_id": 16227590783,
+      "outer_bytes": 10024630,
+      "outer_sha256": "48010e67766766f4f7440336a86a233aa1b9b7ad4bec319dacd398e9d6eaf221",
+      "inner_bytes": 9896496,
+      "inner_sha256": "417857f04d541661392915fc39f3967e900be605cacf333e0d9e88b43759eb3f",
+      "manifest_sha256": "57740a455a144a43c0bb8752d43daa978179c10e9c46fafd72b9ee3c17fb0fbe",
+      "files": 156,
+      "recovered_delta_objects": 257,
+      "reviewer_artifact_id": 16228036255,
+      "reviewer_artifact_bytes": 122076,
+      "reviewer_artifact_sha256": "452df9e62eaf88231033d657b83b2fa0bc7d1fb78bda6071644e1cb29d856b92",
+      "frozen_evidence_source": "15f0a871786babe15c127e78a031ff22af0b37dc",
+      "frozen_evidence_files": 80,
+      "original_matched_artifact": 16224047151,
+      "original_member_count": 102,
+      "application_rerun": false,
+      "parent_read_both_actual_logs_and_provider_identities": true,
+      "parent_local_download_during_outage": false
+    },
+    "representation_correction": "Only tools/requirements-ci-audit.txt; immutable source attributes and actual Git filters reproduce Windows CRLF, exact original recorded hash must match, canonical G/N bytes separately equal. Original reader and raw failures unchanged.",
+    "sealed_J_and_previous_067_delta": "Unchanged; successor does not contain or reauthenticate those packages."
+  },
+  "matched_mature": {
+    "scope": "Independent exact original-reader replay of all four failed G/N/N/G arms; raw phase boundaries only.",
+    "phase_observations": [
+      {
+        "ordinal": 0,
+        "arm": "G",
+        "original_status": "failed",
+        "original_seconds": 1200.001,
+        "terminal_count": 0,
+        "growth_boundary_seconds": 810.035,
+        "growth_ticks": 32776,
+        "precut_observed_seconds": 60.577,
+        "precut_observed_steps": 253,
+        "precut_observed_frames": 253,
+        "precut_endpoint_native_ms": [
+          0.0467,
+          0.0318
+        ],
+        "last_observed_phase": "mature-after-cut"
+      },
+      {
+        "ordinal": 1,
+        "arm": "N",
+        "original_status": "failed",
+        "original_seconds": 1200.119,
+        "terminal_count": 0,
+        "growth_boundary_seconds": 801.187,
+        "growth_ticks": 32770,
+        "precut_observed_seconds": 60.661,
+        "precut_observed_steps": 250,
+        "precut_observed_frames": 250,
+        "precut_endpoint_native_ms": [
+          0.0612,
+          0.038
+        ],
+        "last_observed_phase": "mature-after-cut"
+      },
+      {
+        "ordinal": 2,
+        "arm": "N",
+        "original_status": "failed",
+        "original_seconds": 1200,
+        "terminal_count": 0,
+        "growth_boundary_seconds": 816.09,
+        "growth_ticks": 32772,
+        "precut_observed_seconds": 60.516,
+        "precut_observed_steps": 248,
+        "precut_observed_frames": 248,
+        "precut_endpoint_native_ms": [
+          0.0559,
+          0.0368
+        ],
+        "last_observed_phase": "mature-after-cut"
+      },
+      {
+        "ordinal": 3,
+        "arm": "G",
+        "original_status": "failed",
+        "original_seconds": 1200.078,
+        "terminal_count": 0,
+        "growth_boundary_seconds": 817.931,
+        "growth_ticks": 32777,
+        "precut_observed_seconds": 60.738,
+        "precut_observed_steps": 251,
+        "precut_observed_frames": 251,
+        "precut_endpoint_native_ms": [
+          0.0415,
+          0.0321
+        ],
+        "last_observed_phase": "damage-response"
+      }
+    ],
+    "comparison": null,
+    "terminal_cost_distributions_observed": false,
+    "progress_acknowledgement_ms_is_measured": false,
+    "all_four_original_watchdogs_remain_failures": true,
+    "late_progress_is_acceptance": false,
+    "performance_improvement_claim": false
+  },
+  "emission": {
+    "production_source": "d67f64fc809b8d6712a9eb2431f923c2bfac7bf8",
+    "production_helper_sha256": "2f2d58d2a88c0b9097049f2cb71e51c746acc88fc4b0cb4ae1a0b78ae29f128c",
+    "production_main_sha256": "e08dc9dc959d4ac8ee5abf97f6533a555b96336f865b9c728b58ec275168bd99",
+    "branch": "codex/admission-003-completion-003-emission-target",
+    "default_enabled": false,
+    "principal_integration": false,
+    "source_review": "Parent and both specialists reviewed exact source, raw component/Main fixtures, original custody and bounds.",
+    "first_run": 48181110242,
+    "first_reader_tests": 19,
+    "first_reader_tests_conclusion": "success",
+    "first_graphical_prerequisite": "Failed explicit GDScript parse before component/Main execution; two fixture bool annotations were required.",
+    "fixture_only_corrections": [
+      "8a1f0de4a872f196f04b3c7d81d57b89a8fa4626",
+      "12958e343444f3a5de67dc3f44a8acb8f15782ef"
+    ],
+    "current_tree": "5a177707ef4aeef7b5346388a52e58319b93d521",
+    "production_bytes_unchanged": true,
+    "actual_cached_target_qualification": false,
+    "actual_main_hit_qualification": false,
+    "pending_native_cancellation_exercised": false,
+    "performance_qualification": false
+  },
+  "fallback_startup": {
+    "closed": false,
+    "evidence": "Requested world is installed before the long complete-shader first draw; separate-host passing/failing runs do not establish source-dependent improvement. No justified readiness/effect/default change.",
+    "original_thresholds_preserved": true
+  },
+  "owner": {
+    "physical_access": false,
+    "existing_G_batch_valid_for_current_principal": false,
+    "refresh": "Prepare original21-route owner batch using actual final published source/evaluator/native objects, unchanged original readers and b495 helper bytes; actual IDs not invented."
+  },
+  "all_admission_obligations_closed": false,
+  "merged": false
+}
