@@ -20,6 +20,7 @@ var fills := 0
 var guarded_reuses := 0
 var invalidations := 0
 var _enabled := false
+var _retired := false
 var _supported := false
 var _program: ImageTexture
 var _program_rid := RID()
@@ -50,7 +51,7 @@ func _main_thread() -> bool:
 	return OS.get_thread_caller_id() == OS.get_main_thread_id()
 
 func create_program_texture(source: Image, regional: RefCounted = null) -> ImageTexture:
-	if not _main_thread(): return null
+	if _retired or not _main_thread(): return null
 	refuse("program_replaced")
 	if _program != null and _program.changed.is_connected(_program_changed):
 		_program.changed.disconnect(_program_changed)
@@ -95,7 +96,7 @@ func create_program_texture(source: Image, regional: RefCounted = null) -> Image
 	return _program
 
 func create_target(shader: Shader) -> Dictionary:
-	if not _main_thread() or is_instance_valid(_viewport) or shader == null \
+	if _retired or not _main_thread() or is_instance_valid(_viewport) or shader == null \
 			or shader.get_script() != null or shader.resource_path != SHADER_PATH \
 			or shader.code.sha256_text() != SHADER_SHA256:
 		return {}
@@ -125,22 +126,27 @@ func create_target(shader: Shader) -> Dictionary:
 	return {"viewport":_viewport, "source":_source, "material":_material}
 
 func _program_changed() -> void:
+	if _retired: return
 	_program_valid = false
 	refuse("live_program_changed")
 
 func _shader_changed() -> void:
+	if _retired: return
 	_shader_code = ""
 	refuse("live_shader_changed")
 
 func _target_changed() -> void:
+	if _retired: return
 	_target_epoch += 1
 	refuse("target_resized")
 
 func set_enabled(enabled: bool) -> void:
+	if _retired: return
 	_enabled = enabled
 	refuse("enable_changed")
 
 func refuse(why: String) -> void:
+	if _retired: return
 	reason = why
 	if not _signature.is_empty() or _pending_draw: invalidations += 1
 	_signature.clear()
@@ -151,8 +157,14 @@ func refuse(why: String) -> void:
 			else SubViewport.UPDATE_DISABLED
 
 func retire() -> void:
+	if _retired: return
 	_enabled = false
 	refuse("retired")
+	# Terminal before any disconnect can re-enter through another owner.
+	_retired = true
+	_supported = false
+	_guarding = false
+	_poisoned = true
 	if RenderingServer.frame_post_draw.is_connected(_returned):
 		RenderingServer.frame_post_draw.disconnect(_returned)
 	if _program != null and _program.changed.is_connected(_program_changed):
@@ -352,12 +364,13 @@ func _state() -> Array:
 		_source.texture_filter, _source.texture_repeat]
 
 func owns_target(viewport: SubViewport, source: ColorRect, material: ShaderMaterial) -> bool:
-	return is_instance_valid(_viewport) and is_instance_valid(_source) \
+	return not _retired and is_instance_valid(_viewport) and is_instance_valid(_source) \
 		and viewport == _viewport and source == _source and material == _material
 
 func guard(certificate: RefCounted, current: Texture2D, previous: Texture2D,
 		enabled: bool, supported: bool, frame_owner: Object, companion: RefCounted = null,
 		material_drawable: TextureRect = null) -> void:
+	if _retired: return
 	if _guarding:
 		_poisoned = true
 		refuse("nested_guard")
@@ -373,6 +386,7 @@ func guard(certificate: RefCounted, current: Texture2D, previous: Texture2D,
 	_enabled = enabled
 	_supported = supported
 	var state: Array = _state()
+	if _retired: return
 	if state.is_empty() or _poisoned:
 		refuse(_state_failure if not _poisoned else "nested_guard")
 		_guarding = false
@@ -392,9 +406,11 @@ func guard(certificate: RefCounted, current: Texture2D, previous: Texture2D,
 	_guarding = false
 
 func _returned() -> void:
+	if _retired: return
 	if not _guarded_return or _signature.is_empty(): return
 	_guarded_return = false
 	var state: Array = _state()
+	if _retired: return
 	if state.is_empty() or state != _signature:
 		refuse("returned_inputs_changed")
 		return
@@ -415,7 +431,7 @@ func _returned() -> void:
 		refuse("reuse_request_changed")
 
 func status() -> Dictionary:
-	return {"reason":reason, "fills":fills, "guarded_reuses":guarded_reuses,
+	return {"reason":reason, "retired":_retired, "fills":fills, "guarded_reuses":guarded_reuses,
 		"invalidations":invalidations, "pending_draw":_pending_draw,
 		"active":not _signature.is_empty() and not _pending_draw,
 		"program_valid":_program_valid, "default_enabled":false,

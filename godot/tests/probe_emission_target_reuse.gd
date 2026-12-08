@@ -133,6 +133,21 @@ func fresh_lifetime() -> void:
 func retire_lifetime() -> void:
 	if helper != null:
 		helper.retire()
+		var terminal: Dictionary = helper.status().duplicate(true)
+		check(bool(terminal.retired) and terminal.reason == "retired" and not bool(terminal.active),
+			"retirement is a terminal consumer state")
+		helper.refuse("material_domain_revoked")
+		helper.set_enabled(true)
+		helper._program_changed()
+		helper._shader_changed()
+		helper._target_changed()
+		helper._returned()
+		helper.guard(certificate, current, previous, true, true, self, null, actual_consumer)
+		check(helper.create_target(Emission).is_empty(), "retired target factory cannot reacquire resources")
+		check(helper.create_program_texture(Appearance.create_program_image()) == null,
+			"retired program factory cannot reacquire resources")
+		helper.retire()
+		check(helper.status() == terminal, "late callbacks and repeated retirement preserve terminal state")
 		check(not RenderingServer.frame_post_draw.is_connected(Callable(helper, "_returned")),
 			"retirement disconnects the actual returned-frame observer")
 	if is_instance_valid(actual_consumer):

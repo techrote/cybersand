@@ -210,6 +210,10 @@ def read_main(log, root, inputs, source, native):
             and footer.get("physical_owner_acceptance") is False
             and footer.get("driver") == "opengl3_angle" and isinstance(footer.get("renderer"), str)
             and bool(footer["renderer"]), "Actual Main correctness/scope differs")
+    retired = footer.get("retired_status", {})
+    require(retired.get("retired") is True and retired.get("active") is False
+            and retired.get("pending_draw") is False and retired.get("program_valid") is False
+            and retired.get("reason") == "retired", "Actual Main terminal retirement differs")
     for key, wanted in {
         "source_sha": source, "native_sha256": native, "expected_native_sha256": native,
         "emission_reuse_fixture_sha256": inputs["godot/tests/probe_emission_target_main.gd"],

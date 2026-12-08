@@ -163,15 +163,17 @@ func run() -> void:
 	var natural_shutdown := not is_instance_valid(host)
 	check(natural_shutdown, "ordinary actual Main worker and targets shut down naturally")
 	if helper_retained != null:
-		check(not bool(helper_retained.status().active) and helper_retained.status().reason == "retired" \
+		check(bool(helper_retained.status().retired) and not bool(helper_retained.status().active) \
+			and helper_retained.status().reason == "retired" \
 			and not RenderingServer.frame_post_draw.is_connected(Callable(helper_retained,"_returned")),
-			"actual Main shutdown retired the retained emission consumer")
+			"actual Main shutdown retired the retained emission consumer: " + str(helper_retained.status()))
 	check(identity() == source_identity, "source/runtime unchanged through actual Main lifetime")
 	check(emission_rows.size() == 2, "both actual installation and replacement rows executed")
 	var result := {"schema":"cybersand.emission-target-main.correctness.v1", "ok":failures.is_empty(),
 		"checks":checks, "failures":failures, "source_identity":source_identity,
 		"rows":emission_rows, "seed_recipe":fixture, "native_backend":native_backend,
-		"natural_shutdown":natural_shutdown, "original_mature_qualification":false,
+		"natural_shutdown":natural_shutdown, "retired_status":helper_retained.status() if helper_retained != null else {},
+		"original_mature_qualification":false,
 		"performance_qualification":false, "physical_owner_acceptance":false,
 		"driver":RenderingServer.get_current_rendering_driver_name(),
 		"renderer":RenderingServer.get_video_adapter_name(),

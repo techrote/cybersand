@@ -202,6 +202,8 @@ class Controls(unittest.TestCase):
                 rows.append(row)
             footer = {"schema": "cybersand.emission-target-main.correctness.v1", "ok": True, "failures": [],
                 "native_backend": True, "natural_shutdown": True, "original_mature_qualification": False,
+                "retired_status": {"retired": True, "active": False, "pending_draw": False,
+                                   "program_valid": False, "reason": "retired"},
                 "performance_qualification": False, "physical_owner_acceptance": False,
                 "driver": "opengl3_angle", "renderer": "synthetic reader-control only", "source_identity": identity, "rows": rows}
             log = root / "main.log"
@@ -211,6 +213,15 @@ class Controls(unittest.TestCase):
                     "EMISSION_TARGET_MAIN_RESULT " + json.dumps(footer) + "\n")
             save()
             self.assertEqual(target.read_main(log, root, self.inputs, source, native)["rows"], 2)
+            for key, invalid in (("retired", False), ("active", True), ("pending_draw", True),
+                                 ("program_valid", True), ("reason", "material_domain_revoked")):
+                with self.subTest(retirement_field=key):
+                    previous = footer["retired_status"][key]
+                    footer["retired_status"][key] = invalid
+                    save()
+                    with self.assertRaisesRegex(ValueError, "terminal retirement"):
+                        target.read_main(log, root, self.inputs, source, native)
+                    footer["retired_status"][key] = previous
             rows[1]["after"]["fills"] = 1
             save()
             with self.assertRaisesRegex(ValueError, "replacement"):
