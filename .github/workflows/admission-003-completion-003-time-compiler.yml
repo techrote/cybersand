@@ -1,0 +1,73 @@
+name: Admission 003 exact emitted time compiler comparison
+
+on:
+  push:
+    branches: [codex/admission-003-completion-003-time-compiler]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: admission-003-time-compiler-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  CYBERSAND_CI_WATCHDOG_SCALE: '1'
+  PYTHONUTF8: '1'
+
+jobs:
+  compiler-pair:
+    name: Authenticated E C C E original compiler APIs
+    runs-on: windows-2022
+    # 5+3+25+20+35+5 declared minutes=93; original build180 and four API180
+    # clocks remain literal. Acquisition allows two original+observer source
+    # checks (14 Git operations x30s each) and one shared HTTP540s deadline.
+    # Build allows both original12-Git source guards plus build180/cleanup.
+    # Run allows both14-Git source guards plus four API180s and readback.
+    # No application/native/engine workload is run.
+    timeout-minutes: 100
+    steps:
+      - name: Check out exact observer source
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+          persist-credentials: false
+      - name: Prepare Python
+        timeout-minutes: 3
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Authenticate actual prior producer attempts and exact archives
+        timeout-minutes: 25
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          python tools/admission_003/completion_003/presentation/run_time_compiler_abba.py acquire
+          --expected-source "${{ github.sha }}" --output build/time-compiler-abba
+      - name: Build unchanged bounded original API helper
+        timeout-minutes: 20
+        shell: cmd
+        run: |
+          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
+          if errorlevel 1 exit /b 1
+          python tools/admission_003/material_domain/angle_program_probe.py build --expected-source "%GITHUB_SHA%" --output build/time-compiler-abba/build
+      - name: Compare exact E C C E emitted programs with unchanged API watchdogs
+        timeout-minutes: 35
+        run: >-
+          python tools/admission_003/completion_003/presentation/run_time_compiler_abba.py run
+          --expected-source "${{ github.sha }}" --output build/time-compiler-abba
+          --build-receipt build/time-compiler-abba/build/build.json
+      - name: Retain exact inputs, original failures and every compiler arm
+        if: always()
+        timeout-minutes: 5
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: completion003-time-compiler-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/time-compiler-abba/
+          if-no-files-found: error
+          retention-days: 90

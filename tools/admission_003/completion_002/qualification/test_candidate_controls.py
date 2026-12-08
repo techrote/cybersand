@@ -10,6 +10,17 @@ import run_candidate_controls as candidate
 
 
 class ScopeControls(unittest.TestCase):
+    def test_vapour_group_executes_all_three_original_registrations(self):
+        discovered = candidate.runner.discover_cases()
+        selected = candidate.select_cases("vapour-controls", "windows", discovered)
+        self.assertEqual([case.name for case in selected], list(candidate.VAPOUR_CONTROLS))
+        for case in selected:
+            registered = next(row for row in discovered if row.name == case.name)
+            self.assertEqual(case.timeout, registered.timeout)
+            self.assertEqual(case.requires_display, registered.requires_display)
+            self.assertEqual(case.flags[-len(registered.flags):], registered.flags)
+        self.assertEqual(len(selected), 3)
+
     def test_mature_retains_literal_original_population_and_watchdog(self):
         cases = candidate.runner.discover_cases()
         selected = candidate.select_cases("mature", "windows", cases)

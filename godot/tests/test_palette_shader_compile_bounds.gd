@@ -54,6 +54,42 @@ func _count_calls(code: String, name: String) -> int:
 	return expression.search_all(code).size()
 
 
+func _conditional_pair(code: String, define: String) -> Dictionary:
+	# Pair directives by nesting depth. An earlier independent #ifdef with no
+	# else (for example fragment-local setup) is not the crossfade selection.
+	# Ambiguous or malformed selections refuse rather than borrowing a later
+	# branch's #else/#endif. The original assertions below remain unchanged.
+	var stack: Array[Dictionary] = []
+	var pairs: Array[Dictionary] = []
+	var without_else: String = ""
+	var offset: int = 0
+	for line: String in code.split("\n"):
+		var directive: String = line.strip_edges()
+		if directive.begins_with("#if ") or directive.begins_with("#ifdef ") or directive.begins_with("#ifndef "):
+			stack.append({"selected":directive == "#ifdef " + define,
+				"start":offset, "else":-1, "elif":false})
+		elif directive == "#else":
+			if stack.is_empty() or int(stack[-1]["else"]) >= 0: return {}
+			stack[-1]["else"] = offset
+		elif directive.begins_with("#elif "):
+			if stack.is_empty() or int(stack[-1]["else"]) >= 0: return {}
+			stack[-1]["elif"] = true
+		elif directive == "#endif":
+			if stack.is_empty(): return {}
+			var matched: Dictionary = stack.pop_back()
+			if matched.selected:
+				if bool(matched["elif"]): return {}
+				if int(matched["else"]) >= 0:
+					matched["end"] = offset
+					pairs.append(matched)
+				else:
+					without_else += code.substr(int(matched.start), offset - int(matched.start))
+		offset += line.length() + 1
+	if not stack.is_empty() or pairs.size() != 1: return {}
+	pairs[0]["without_else"] = without_else
+	return pairs[0]
+
+
 func _run() -> void:
 	var palette: Shader = load(PALETTE_PATH) as Shader
 	Context.emit(get_script().resource_path, palette)
@@ -68,13 +104,16 @@ func _run() -> void:
 		"structured burn tail is not shared")
 
 	var fragment: String = _body(code, "void fragment(")
-	var bounded_start: int = fragment.find("#ifdef CYBER_BOUNDED_CROSSFADE")
-	var bounded_else: int = fragment.find("#else", bounded_start)
-	var bounded_end: int = fragment.find("#endif", bounded_else)
+	var pair: Dictionary = _conditional_pair(fragment, "CYBER_BOUNDED_CROSSFADE")
+	var bounded_start: int = int(pair.get("start", -1))
+	var bounded_else: int = int(pair.get("else", -1))
+	var bounded_end: int = int(pair.get("end", -1))
 	_expect(bounded_start >= 0 and bounded_else > bounded_start and bounded_end > bounded_else,
 		"fragment has no bounded crossfade selection")
-	var bounded_side: String = fragment.substr(bounded_start, bounded_else - bounded_start)
-	var exact_side: String = fragment.substr(bounded_else, bounded_end - bounded_else)
+	var bounded_side: String = fragment.substr(bounded_start, bounded_else - bounded_start) if not pair.is_empty() else ""
+	# Preserve the original zero-call guard over earlier bounded setup too.
+	bounded_side += str(pair.get("without_else", ""))
+	var exact_side: String = fragment.substr(bounded_else, bounded_end - bounded_else) if not pair.is_empty() else ""
 	_expect(_count_calls(bounded_side, "material_colour") == 0, "bounded path inlines a second material_colour")
 	_expect(_count_calls(exact_side, "material_colour") == 1, "exact path lost the previous material_colour")
 	_expect(_count_calls(fragment, "material_colour") == 2, "unexpected material_colour call count")

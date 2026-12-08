@@ -35,6 +35,8 @@ SOURCE_CONTROLS = (
     "test_presentation_material_domain", "test_palette_material_domain",
     "test_palette_static_region_cache",
 )
+VAPOUR_CONTROLS = ("test_vapour_zero_source_certificate", "test_vapour_zero_source_render",
+                   "test_material_vapour_pipeline_render")
 MASK_BATCHES = {1: (0, 1, 2, 3, 4, 5), 2: (6, 7, 8, 9, 10), 3: (11, 12, 13, 14, 16),
                 4: (17, 18, 19, 20, 21), 5: (22, 24, 25, 26, 28)}
 MASK_CASES = {f"test_palette_material_domain_masks_batch{index}_render": index for index in MASK_BATCHES}
@@ -44,8 +46,9 @@ WAVE_CONTROLS = ("test_workbench_wave", "test_workbench_step_material_completion
 REGION_CONTROLS = ("test_palette_static_region_cache_render", "test_palette_static_region_cache_domain_render",
                    "test_palette_static_region_prefix_render")
 REGION_SOURCE_CONTROLS = ("test_palette_static_region_prefix",)
-CONTROLS = (*SOURCE_CONTROLS, *RENDER_CONTROLS, *REGION_SOURCE_CONTROLS, *REGION_CONTROLS, *LIQUID_CONTROLS, *WAVE_CONTROLS)
-GROUPS = {"source-controls": SOURCE_CONTROLS, "render-controls": RENDER_CONTROLS,
+CONTROLS = (*SOURCE_CONTROLS, *VAPOUR_CONTROLS, *RENDER_CONTROLS, *REGION_SOURCE_CONTROLS, *REGION_CONTROLS, *LIQUID_CONTROLS, *WAVE_CONTROLS)
+GROUPS = {"source-controls": SOURCE_CONTROLS, "vapour-controls": VAPOUR_CONTROLS,
+          "render-controls": RENDER_CONTROLS,
           "region-render-controls": (*REGION_SOURCE_CONTROLS, *REGION_CONTROLS),
           "liquid": LIQUID_CONTROLS, "liquid-repeat": ("test_liquid_desktop_default_host",), "wave": WAVE_CONTROLS}
 
