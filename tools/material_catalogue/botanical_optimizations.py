@@ -25,6 +25,7 @@ LIQUID_PREFLIGHT_MISSION = "CUMULATIVE-LIQUID-NATIVE-RECONCILIATION-PREFLIGHT-00
 FOUNDATION_PERFORMANCE_CLOSURE_MISSION = "CUMULATIVE-FOUNDATION-PERFORMANCE-CLOSURE-002"
 FOUNDATION_DEFINITIVE_ADMISSION_MISSION = "CUMULATIVE-FOUNDATION-DEFINITIVE-ADMISSION-003"
 ASTRA_COMPLETION_MISSION = "ADMISSION-003-ASTRA-PRO-COMPLETION-003"
+ASTRA_PALETTE_SUCCESSOR_MISSION = "ADMISSION-003-ASTRA-PRO-COMPLETION-003-MEGAFLORA-PALETTE-SUCCESSOR"
 # This single new path belongs exclusively to the accepted-liquid source join.
 LIQUID_PREFLIGHT_ONLY_PATHS = frozenset(("native/src/world_inertial.inc",))
 # Renderer source admission is exclusive to this later programme. It cannot
@@ -87,13 +88,17 @@ MISSION_PATHS = {
     # This successor explicitly owns the reviewed render-copy and fresh-gather
     # Wave computations. It does not broaden any earlier palette-only scope.
     ASTRA_COMPLETION_MISSION: frozenset(("native/src/world.cpp", "native/src/world_wave.inc")),
+    # This independent palette successor cannot broaden E's native scope or
+    # admit the separately isolated retained-column native implementation.
+    ASTRA_PALETTE_SUCCESSOR_MISSION: PALETTE_ADMISSION_PATHS,
 }
 MISSION_ORDER = {MISSION: 0, CONVERGENCE_MISSION: 1, PERFORMANCE_CLOSURE_MISSION: 2,
                  NATIVE_CONVERGENCE_MISSION: 3, MECHANICAL_CONVERGENCE_MISSION: 4,
                  ADMISSION_CLOSURE_MISSION: 5, LIQUID_PREFLIGHT_MISSION: 6,
                  FOUNDATION_PERFORMANCE_CLOSURE_MISSION: 7,
                  FOUNDATION_DEFINITIVE_ADMISSION_MISSION: 8,
-                 ASTRA_COMPLETION_MISSION: 9}
+                 ASTRA_COMPLETION_MISSION: 9,
+                 ASTRA_PALETTE_SUCCESSOR_MISSION: 11}
 ABSENT = "0" * 64
 FIELDS = frozenset(("path", "source_commit", "from_lf_sha256", "to_lf_sha256", "record", "mission"))
 
@@ -312,6 +317,18 @@ TRANSITIONS += (
      "to_lf_sha256": "a85d4e3e969c8e3900038b53b530e172c4573269ef778cc23608eec3b585677b",
      "record": "docs/audits/cumulative-foundation-performance-closure-002/2026-12-08-native-copy-wave-source-admission.md",
      "mission": ASTRA_COMPLETION_MISSION},
+)
+
+
+# R follows the retained E/G chain directly. Order10 belongs to a separate,
+# unselected native branch and is not an invented ancestor of this palette.
+TRANSITIONS += (
+    {"path": "godot/shaders/material_palette.gdshader",
+     "source_commit": "eb232d8b25c43df92cee2f6daafda1bda2d3cf4c",
+     "from_lf_sha256": "8f8c6021b259f9e5eddf2ddbd463796951cf8d13f5295e5b2d8da7b934a67349",
+     "to_lf_sha256": "ee51fd425ad442df8b9cdbbaac47e57cc0fd66a99c789a82b0818f18ae08040c",
+     "record": "docs/audits/cumulative-foundation-performance-closure-002/2026-12-08-megaflora-palette-source-admission.md",
+     "mission": ASTRA_PALETTE_SUCCESSOR_MISSION},
 )
 
 

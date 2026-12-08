@@ -186,7 +186,8 @@ class OptimizationCustody(unittest.TestCase):
         for mission, paths in optimization.MISSION_PATHS.items():
             if mission not in (optimization.ADMISSION_CLOSURE_MISSION,
                                optimization.FOUNDATION_PERFORMANCE_CLOSURE_MISSION,
-                               optimization.FOUNDATION_DEFINITIVE_ADMISSION_MISSION):
+                               optimization.FOUNDATION_DEFINITIVE_ADMISSION_MISSION,
+                               optimization.ASTRA_PALETTE_SUCCESSOR_MISSION):
                 self.assertNotIn(self.shader, paths)
             if mission != optimization.ADMISSION_CLOSURE_MISSION:
                 self.refuse([self.entry, {**shader, "mission": mission}])
@@ -344,6 +345,72 @@ class OptimizationCustody(unittest.TestCase):
         current = self.successor_entry(self.path, mission=optimization.ASTRA_COMPLETION_MISSION)
         with self.assertRaisesRegex(guard.CompatibilityError, "exact coordinator botanical invalidation"):
             self.check([self.entry, bad_legacy, current])
+
+    def test_megaflora_palette_follows_retained_e_without_an_invented_native_ancestor(self):
+        mission = optimization.ASTRA_PALETTE_SUCCESSOR_MISSION
+        self.assertEqual(optimization.MISSION_PATHS[mission], frozenset((self.shader,)))
+        self.assertEqual(optimization.MISSION_ORDER[mission], 11)
+        self.assertEqual(optimization.MISSION_ORDER[optimization.ASTRA_COMPLETION_MISSION], 9)
+        self.assertEqual(optimization.MISSION_PATHS[optimization.ASTRA_COMPLETION_MISSION],
+                         frozenset((self.path, self.wave)))
+        prior = self.successor_entry(self.shader, mission=optimization.FOUNDATION_DEFINITIVE_ADMISSION_MISSION)
+        copy = self.successor_entry(self.path, mission=optimization.ASTRA_COMPLETION_MISSION)
+        wave = self.successor_entry(self.wave, mission=optimization.ASTRA_COMPLETION_MISSION)
+        palette = self.successor_entry(self.shader, mission=mission)
+        entries = [self.entry, prior, copy, wave, palette]
+        result = self.check(entries)
+        self.assertEqual(result["source_commit"], palette["source_commit"])
+        self.assertEqual(result["transitions"], entries)
+        self.assertEqual(result["mission"], mission)
+        self.assertEqual(result["disposition"], "Draft/HOLD")
+        self.assertFalse(result["runtime_execution"])
+        for index in (2, 3, 4):
+            for field in ("from_lf_sha256", "to_lf_sha256"):
+                altered = list(entries); altered[index] = {**entries[index], field: "0" * 64}
+                with self.subTest(index=index, field=field): self.refuse(altered)
+        self.write(self.shader, b"unregistered live palette source\n")
+        with self.assertRaisesRegex(guard.CompatibilityError, "unreviewed source-byte drift"):
+            self.check(entries)
+
+    def test_megaflora_palette_cannot_admit_native_paths_or_resume_prior_missions(self):
+        mission = optimization.ASTRA_PALETTE_SUCCESSOR_MISSION
+        current = self.successor_entry(self.shader, mission=mission)
+        for name in (self.path, self.wave, self.header, self.storage, self.catalogue):
+            self.assertNotIn(name, optimization.MISSION_PATHS[mission])
+            self.refuse([self.entry, {**current, "path": name}])
+        old = self.successor_entry(self.shader, mission=optimization.FOUNDATION_DEFINITIVE_ADMISSION_MISSION)
+        for earlier in optimization.MISSION_ORDER:
+            if optimization.MISSION_ORDER[earlier] >= optimization.MISSION_ORDER[mission]:
+                continue
+            name = self.path if self.path in optimization.MISSION_PATHS[earlier] else self.shader
+            with self.subTest(mission=earlier):
+                with self.assertRaisesRegex(guard.CompatibilityError, "earlier mission cannot resume"):
+                    self.check([self.entry, current, {**old, "path": name, "mission": earlier}])
+
+    def test_megaflora_palette_requires_its_exact_retained_commit_and_committed_record(self):
+        mission = optimization.ASTRA_PALETTE_SUCCESSOR_MISSION
+        current = self.successor_entry(self.shader, mission=mission)
+        target = (self.root / self.shader).read_bytes()
+        retained = self.git("rev-parse", "HEAD")
+        self.git("checkout", "--quiet", "-b", "unrelated-megaflora-palette", self.base)
+        self.write(self.shader, target)
+        unrelated = self.commit("same palette bytes outside the retained chain")
+        self.git("checkout", "--quiet", retained)
+        with self.assertRaisesRegex(guard.CompatibilityError, "outside ordered retained ancestry"):
+            self.check([self.entry, {**current, "source_commit": unrelated}])
+        self.refuse([self.entry, {**current, "source_commit": current["source_commit"][:12]}])
+        self.refuse([self.entry, {**current, "record": "docs/audits/uncommitted-review.md"}])
+        path = self.root / current["record"]
+        self.write(current["record"], path.read_bytes().replace(mission.encode(), b"different programme"))
+        self.commit("wrong palette mission record")
+        with self.assertRaisesRegex(guard.CompatibilityError, "record omits"):
+            self.check([self.entry, current])
+
+    def test_megaflora_palette_cannot_hide_a_bad_historical_wave_transition(self):
+        bad_legacy = self.successor_entry(self.wave, mission=optimization.MISSION)
+        palette = self.successor_entry(self.shader, mission=optimization.ASTRA_PALETTE_SUCCESSOR_MISSION)
+        with self.assertRaisesRegex(guard.CompatibilityError, "exact coordinator botanical invalidation"):
+            self.check([self.entry, bad_legacy, palette])
 
     def test_definitive_admission_rejects_same_bytes_outside_retained_ancestry(self):
         shader = self.successor_entry(self.shader,
