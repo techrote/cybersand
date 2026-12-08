@@ -155,6 +155,25 @@ func step(world: Variant, context: Dictionary) -> Dictionary:
 	if command.kind == "capture" and not _bounds.encloses(_region):
 		return _finish("refused", "Capture crosses the native canvas boundary.", context)
 	var stop: int = mini(count, (applied if status == "executing" else checked) + SLICE_CELLS)
+	if command.kind == "capture" and world.has_method(&"capture_stored_material_slice"):
+		# The same exclusive owner and every per-slice identity/cancellation fence
+		# above still apply. Native copies only this bounded read-only slice,
+		# checking each source rectangle/body/material in the original row order.
+		var captured: Dictionary = world.capture_stored_material_slice(_region,checked,
+			stop-checked,_guards,_source_allowed)
+		var observed: int = int(captured.get("checked",-1))
+		var values: PackedInt32Array = captured.get("materials",PackedInt32Array())
+		var capture_error: String = str(captured.get("error","Invalid native capture receipt."))
+		if observed < 0 or observed > stop-checked or (capture_error.is_empty() \
+			and (observed != stop-checked or values.size() != observed)):
+			return _finish("refused","Invalid native capture receipt.",context)
+		if not capture_error.is_empty():
+			checked += observed
+			return _finish("refused",capture_error,context)
+		for index: int in values.size(): _before[checked+index] = values[index]
+		checked += observed
+		maximum_slice_usec = maxi(maximum_slice_usec,Time.get_ticks_usec()-start)
+		return _finish("completed","",context) if checked == count else {}
 	if status != "executing":
 		while checked < stop:
 			var point: Vector2i = _point(checked)

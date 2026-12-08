@@ -844,8 +844,10 @@ jobs:
       - name: Verify delivered bytes and three original 90-second cold GUI routes
         env:
           EXPECTED_ARCHIVE_SHA256: ${{ needs.windows-evaluator.outputs.archive_sha256 }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          python tools/ci/test_foundation_portable_readback.py
           python - <<'PYHASH'
           import hashlib, os
           from pathlib import Path
@@ -853,10 +855,14 @@ jobs:
           if hashlib.sha256(archive.read_bytes()).hexdigest() != os.environ['EXPECTED_ARCHIVE_SHA256']:
               raise SystemExit('Independent artifact download differs from producer output')
           PYHASH
+          selection_args=()
+          if [ "$USE_COMMITTED_SELECTION" = "true" ]; then
+            selection_args+=(--use-committed-selection)
+          fi
           python tools/ci/foundation_portable_readback.py \
             --archive "build/foundation-portable-readback/download/CyberSand-Cumulative-Production-Admission-Recovery-002-Windows-$GITHUB_SHA.zip" \
             --delivery-receipt "build/foundation-portable-readback/download/CyberSand-Cumulative-Production-Admission-Recovery-002-Windows-$GITHUB_SHA.json" \
-            --expected-source "$GITHUB_SHA" --output build/foundation-portable-readback/review
+            --expected-source "$GITHUB_SHA" --output build/foundation-portable-readback/review "${selection_args[@]}"
       - name: Preserve independent archive inventory, negative controls and actual shutdown receipts
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

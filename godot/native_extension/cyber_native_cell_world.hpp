@@ -113,6 +113,11 @@ public:
     // Authoritative stored identity, without the transient rigid-body overlay.
     // Editing callers must still check rigid_body_id_at before mutating a cell.
     [[nodiscard]] std::int64_t stored_material_at(std::int64_t x, std::int64_t y) const;
+    // Exclusive owner only. Copies at most 4096 stored IDs after the same
+    // ordered protection checks as PAINT; no native storage escapes.
+    [[nodiscard]] Dictionary capture_stored_material_slice(Rect2i region,
+        std::int64_t first, std::int64_t maximum_cells, const Array& protected_regions,
+        const PackedInt32Array& source_allowed) const;
     [[nodiscard]] std::int64_t rigid_body_id_at(std::int64_t x, std::int64_t y) const;
     [[nodiscard]] bool box_collides(Vector2 origin, Vector2 size) const;
     [[nodiscard]] bool character_box_collides(Vector2 origin, Vector2 size, std::int64_t mode) const;

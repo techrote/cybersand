@@ -68,7 +68,18 @@ def download(client, repository, custody, group, destination, *, run_id, source,
             "Download custody differs from current source/run/attempt")
     require(group in ("runtime", "plan", "shards"), "Unknown custody group")
     rows = list(custody["shards"].values()) if group == "shards" else [custody[group]]
+    receipts = download_artifacts(client, repository, rows, destination, run_id=run_id,
+                                  separate_directories=group == "shards")
+    return {"schema": "godot-direct-artifact-download-v1", "run_id": run_id,
+            "source_sha": source, "consumer_attempt": attempt, "group": group, "artifacts": receipts}
+
+
+def download_artifacts(client, repository, rows, destination, *, run_id, separate_directories=False):
+    """Acquire explicitly authenticated IDs; caller owns source/selection scope."""
+    require(bool(re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repository)), "Invalid repository")
+    require(isinstance(run_id, str) and re.fullmatch(r"[1-9][0-9]*", run_id), "Invalid artifact run ID")
     require(rows and len({row["artifact_id"] for row in rows}) == len(rows), "Missing or aliased artifact IDs")
+    require(separate_directories or len(rows) == 1, "Multiple artifacts require separate directories")
     require(not destination.exists(), "Artifact destination already exists")
     destination.parent.mkdir(parents=True, exist_ok=True)
     receipts = []
@@ -94,13 +105,12 @@ def download(client, repository, custody, group, destination, *, run_id, source,
             name = row["name"]
             require(bool(re.fullmatch(r"[A-Za-z0-9_.-]+", name)) and name not in (".", ".."),
                     "Invalid artifact directory name")
-            target = stage / name if group == "shards" else stage
+            target = stage / name if separate_directories else stage
             files = extract(data, target)
             receipts.append({"artifact_id": artifact_id, "name": name, "sha256": digest[7:],
                              "bytes": size, "files": files})
         stage.rename(destination)
-    return {"schema": "godot-direct-artifact-download-v1", "run_id": run_id,
-            "source_sha": source, "consumer_attempt": attempt, "group": group, "artifacts": receipts}
+    return receipts
 
 
 def download_producer(client, repository, destination, *, artifact_id, prefix, digest,
@@ -123,7 +133,8 @@ def download_producer(client, repository, destination, *, artifact_id, prefix, d
     require(isinstance(digest, str) and re.fullmatch(r"[0-9a-f]{64}", digest),
             "Producer upload SHA-256 is required")
     run = client.json(f"/repos/{repository}/actions/runs/{run_id}")
-    require(str(run.get("id")) == run_id and run.get("run_attempt") == int(attempt) and
+    require(str(run.get("id")) == run_id and type(run.get("run_attempt")) is int and
+            run["run_attempt"] == int(attempt) and
             isinstance(run.get("head_sha"), str) and re.fullmatch(r"[0-9a-f]{40}", run["head_sha"]),
             "Producer workflow run identity changed")
     # A PR run's API head is its source head, while GITHUB_SHA can be the tested

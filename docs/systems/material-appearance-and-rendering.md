@@ -91,8 +91,18 @@ readiness remain inside the original measurement. Shader provenance keeps the
 ordinary bounded-crossfade rendering contract and separately records actual
 program specialization, absent-family bits and complete variant hash.
 
-The owner revokes the variant before replacing bytes and checks actual texture,
+The owner revokes the variant before replacing bytes that can invalidate its
+admitted family mask and checks actual texture,
 sampler, extent, filter, shader and draw-callback identities before drawing.
+An immutable full upload may retain the same already observed program only
+when the union of both complete histories keeps the identical admitted mask.
+Unknown/deferred texture callbacks or a changed captured region restore the
+complete program before notification; reentrant, nested and foreign writes
+cannot inherit the transaction's proof. The post-upload and actual post-swap
+sampler pairs are independently revalidated. The
+[publication retention proof](../../tools/admission_003/completion_003/presentation/PUBLICATION-REUSE.md)
+records the callback contract and additive rendered R8/RG8 controls. This is
+not a change to default mask selection or static-region eligibility.
 Foreign resources and unsupported publication/rendering contracts retain their
 ordinary program. Custom shader edits are preserved. The certificate holds at
 most two texture records; the derived-program cache holds at most four source

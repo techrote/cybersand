@@ -64,7 +64,7 @@ passed on source `7576cf6b485b7390299411f6addf0335f212a2e2`; the new default
 still requires fresh combined-source execution. All original failures remain.
 
 The main-thread certificate owns two texture records and revokes a bound variant
-before an upload changes bytes. It checks actual current/previous sampler,
+before an upload can invalidate its admitted family mask. It checks actual current/previous sampler,
 drawable, extent, filter, source and callback custody. It retains private Image
 payload ownership through submission. The native helper retains no World,
 Godot object, mutable pointer or worker authority. Proof capacity remains
@@ -80,6 +80,22 @@ different material first restores the old consumer and refuses that call; a
 later explicit call must admit the new consumer from the beginning. See the
 [binding reuse and transfer proof](../../tools/admission_003/completion_002/presentation/BIND-REUSE.md).
 This reduces measured guard work; it does not establish a whole-frame benefit.
+
+An owned immutable publication may retain that exact observed program when the
+new complete current/previous union has the identical admitted absent-family
+mask. Both full records, actual sampler/drawable aliases, original source bytes,
+selected resource, driver and policy are revalidated before submission and
+after return. Retention accepts only the certificate's synchronous texture
+observer and the exact supplied zero-vapour companion's synchronous scalar
+observer. Unknown or deferred callbacks restore the complete program before
+they can mutate aliases or force a draw. A changed captured region likewise
+restores before notifying regional consumers; an exactly unchanged region may
+retain its existing proof. The active transaction still blocks reentrant
+admission, and foreign/nested writes revoke synchronously. The later Main
+ping-pong binding independently checks the actual post-swap pair. See the
+[owned publication retention proof](../../tools/admission_003/completion_003/presentation/PUBLICATION-REUSE.md).
+This removes unnecessary selected-to-complete-to-selected resource changes; it
+does not establish Mature throughput, startup or physical acceptance.
 
 ## Consequences and qualification
 

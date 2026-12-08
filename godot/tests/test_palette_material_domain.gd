@@ -116,6 +116,7 @@ func run() -> void:
 		test_repeated_binding()
 		test_binding_transfer()
 		test_measured_policy_transitions()
+		test_same_domain_publication()
 	print("PALETTE_MATERIAL_DOMAIN_RESULT ", JSON.stringify({"checks":checks,"failures":failures,"native_domain":native_available,
 		"source_sha256":Palette.code.sha256_text(),"scope":"source transform and owned publication controls; not rendered pixels or cold startup"}))
 	quit(1 if failures else 0)
@@ -383,4 +384,136 @@ func test_repeated_binding() -> void:
 		proof.retire()
 		expect(not proof.status().active and Selector.material_domain_identity(material.shader).is_empty(),
 			"retirement restores complete program after repeated binds")
+		drawable.free()
+
+
+func test_same_domain_publication() -> void:
+	for channels: int in [1, 2]:
+		var proof := Certificate.new()
+		var old := plane([0, 161, 167, 58], channels)
+		var changed := plane([2, 166, 173, 58], channels)
+		var companion := Certificate.CompanionScript.new()
+		companion.classify_full(old, old.get_size(), true)
+		var current := proof.create_texture(old, companion)
+		var previous := proof.create_texture(old)
+		companion.register_created(previous)
+		var material := ShaderMaterial.new()
+		material.shader = Selector.palette_for_driver(Palette, "opengl3_angle")
+		material.set_shader_parameter("current_world_texture", current)
+		material.set_shader_parameter("previous_world_texture", previous)
+		material.set_shader_parameter("world_size_px", Vector2(current.get_size()))
+		var drawable := TextureRect.new()
+		drawable.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		drawable.texture = current
+		drawable.material = material
+		expect(proof.bind(material, drawable, current, previous, "opengl3_angle", "measured"),
+			"same-domain publication begins with measured mask7")
+		var selected: Shader = material.shader
+		var revocations := [0]
+		proof.revoked.connect(func() -> void: revocations[0] += 1)
+		companion.classify_full(changed, changed.get_size(), true)
+		expect(proof.publish(previous, changed, companion) and material.shader == selected and proof.status().active,
+			"compatible previous publication retains the existing shader without transient fallback")
+		expect(revocations[0] == 0 and proof.status().retained_publications == 1,
+			"compatible immutable publication never revokes the selected resource")
+		expect(companion.certified_for(previous, changed), "retained publication also completes independent zero-vapour custody")
+		expect(proof.publish(previous, changed, companion) and material.shader == selected
+			and proof.status().retained_publications == 2 and companion.certified_for(previous, changed),
+			"existing owned synchronous companion observer permits another retained publication")
+		# Main recycles the former previous slot, then swaps the actual aliases.
+		material.set_shader_parameter("current_world_texture", previous)
+		material.set_shader_parameter("previous_world_texture", current)
+		drawable.texture = previous
+		expect(proof.bind(material, drawable, previous, current, "opengl3_angle", "measured")
+			and material.shader == selected, "post-publication ping-pong revalidates both complete histories")
+		changed.set_pixel(0, 0, Color(81.0/255.0, 0, 0, 1))
+		expect(proof.pair_domain(current, previous) == mask([0, 2, 58, 161, 166, 167, 173]),
+			"caller CPU mutation cannot change retained immutable publication")
+		# A family entering only the old-current/new-previous slot is unsafe too.
+		expect(proof.publish(current, changed) and not proof.status().active
+			and Selector.material_domain_identity(material.shader).is_empty() and revocations[0] == 1,
+			"previous-only new family revokes before publishing unsafe bytes")
+		expect(proof.publish(current, old) and proof.bind(material, drawable, previous, current, "opengl3_angle", "measured"),
+			"complete owned refresh re-admits original mask7")
+		var nested := [false]
+		var safe_in_nested := [false]
+		var nested_write := func() -> void:
+			if nested[0]: return
+			nested[0] = true
+			safe_in_nested[0] = Selector.material_domain_identity(material.shader).is_empty()
+			current.update(changed)
+		current.changed.connect(nested_write)
+		expect(proof.publish(current, old) and not proof.status().active
+			and proof.pair_domain(current, previous).is_empty()
+			and Selector.material_domain_identity(material.shader).is_empty() and safe_in_nested[0],
+			"nested foreign write revokes a formerly compatible bound publication")
+		current.changed.disconnect(nested_write)
+		expect(proof.publish(current, old) and proof.bind(material, drawable, previous, current, "opengl3_angle", "measured"),
+			"nested refusal recovers only after a fresh complete publication")
+		var foreign := ImageTexture.create_from_image(changed)
+		var safe_in_callback := [false]
+		var replace_alias := func() -> void:
+			safe_in_callback[0] = Selector.material_domain_identity(material.shader).is_empty()
+			material.set_shader_parameter("previous_world_texture", foreign)
+		current.changed.connect(replace_alias)
+		expect(proof.publish(current, old) and not proof.status().active
+			and Selector.material_domain_identity(material.shader).is_empty() and safe_in_callback[0],
+			"complete shader is already bound inside an unknown callback before it can replace samplers or draw")
+		current.changed.disconnect(replace_alias)
+		material.set_shader_parameter("previous_world_texture", current)
+		expect(proof.bind(material, drawable, previous, current, "opengl3_angle", "measured"),
+			"restored live aliases require a fresh bind")
+		var held: Shader = material.shader
+		safe_in_callback[0] = false
+		var edit_source := func() -> void:
+			safe_in_callback[0] = Selector.material_domain_identity(material.shader).is_empty()
+			held.code += "\n// caller changed selected bytes during publication\n"
+		current.changed.connect(edit_source)
+		expect(proof.publish(current, old) and not proof.status().active and material.shader != held
+			and held.code.ends_with("// caller changed selected bytes during publication\n") and safe_in_callback[0],
+			"unknown callback receives complete binding before its selected-resource edit, whose bytes remain intact")
+		current.changed.disconnect(edit_source)
+		expect(proof.bind(material, drawable, previous, current, "opengl3_angle", "measured"),
+			"fresh canonical program can be admitted after prior selected resource was edited")
+		var deferred_listener := func() -> void: pass
+		current.changed.connect(deferred_listener, Object.CONNECT_DEFERRED)
+		expect(proof.publish(current, old) and not proof.status().active
+			and Selector.material_domain_identity(material.shader).is_empty(), "deferred observer cannot retain publication binding")
+		current.changed.disconnect(deferred_listener)
+		companion.retire()
+		proof.retire()
+		expect(not proof.status().active and proof._bound_drawable == null,
+			"retirement releases consumer observation and admission")
+		drawable.free()
+		# Changed region notifications are arbitrary consumer callbacks too. They
+		# must observe the complete program before any modified texture can queue.
+		var region_proof := Certificate.new()
+		expect(region_proof.set_region_capture(Rect2i(0, 0, 2, 1)), "bounded regional capture configured")
+		var region_current := region_proof.create_texture(old)
+		var region_previous := region_proof.create_texture(old)
+		material = ShaderMaterial.new()
+		material.shader = Selector.palette_for_driver(Palette, "opengl3_angle")
+		material.set_shader_parameter("current_world_texture", region_current)
+		material.set_shader_parameter("previous_world_texture", region_previous)
+		material.set_shader_parameter("world_size_px", Vector2(region_current.get_size()))
+		drawable = TextureRect.new()
+		drawable.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		drawable.texture = region_current
+		drawable.material = material
+		expect(region_proof.bind(material, drawable, region_current, region_previous, "opengl3_angle", "measured"),
+			"regional consumer admits complete initial histories")
+		selected = material.shader
+		var region_safe := [false]
+		var region_notifications := [0]
+		region_proof.region_invalidated.connect(func() -> void:
+			region_notifications[0] += 1
+			region_safe[0] = Selector.material_domain_identity(material.shader).is_empty()
+		)
+		expect(region_proof.publish(region_previous, plane([0, 161, 173, 58], channels))
+			and material.shader == selected and region_notifications[0] == 0,
+			"exactly unchanged bounded region permits retained program without notification")
+		expect(region_proof.publish(region_previous, plane([2, 166, 173, 58], channels))
+			and not region_proof.status().active and region_notifications[0] == 1 and region_safe[0],
+			"changed region observer receives complete program before any unsafe draw or alias replacement")
+		region_proof.retire()
 		drawable.free()

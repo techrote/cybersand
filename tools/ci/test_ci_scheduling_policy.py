@@ -226,6 +226,21 @@ class SchedulingPolicyTests(unittest.TestCase):
             self.assertEqual(jobs[name]['if'], "always() && needs.windows-evaluator.outputs.packaged == 'success'")
         self.assertGreaterEqual(int(jobs['windows-independent-archive-review']['timeout-minutes']), 150)
 
+    def test_workflow_selects_reuse_only_in_the_explicit_manual_mode(self):
+        workflow = yaml.load((Path(__file__).resolve().parents[2] / '.github/workflows/cumulative-runtime-delivery-001.yml').read_text(),
+                             Loader=yaml.BaseLoader)
+        self.assertEqual(workflow['on']['workflow_dispatch']['inputs']['use_committed_selection']['default'], 'false')
+        self.assertEqual(workflow['env']['USE_COMMITTED_SELECTION'],
+                         "${{ github.event_name == 'workflow_dispatch' && inputs.use_committed_selection }}")
+        job = workflow['jobs']['windows-cold-portable-readback']
+        script = next(step['run'] for step in job['steps'] if 'foundation_portable_readback.py' in step.get('run', ''))
+        self.assertIn('selection_args=()\n', script)
+        self.assertIn('if [ "$USE_COMMITTED_SELECTION" = "true" ]; then\n'
+                      '  selection_args+=(--use-committed-selection)\nfi', script)
+        self.assertEqual(script.count('--use-committed-selection'), 1)
+        self.assertEqual(job['needs'], 'windows-evaluator')
+        self.assertEqual(job['if'], "always() && needs.windows-evaluator.outputs.packaged == 'success'")
+
 
 if __name__ == '__main__':
     unittest.main()

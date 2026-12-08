@@ -25,6 +25,9 @@ var _active_poisoned := false
 var _restoring := false
 var _notifying_region := false
 var _bound_material: WeakRef
+var _bound_drawable: WeakRef
+var _bound_policy := ""
+var retained_publications := 0
 var _bound_variant: WeakRef
 var _bound_source: WeakRef
 var _bound_variant_code := ""
@@ -79,8 +82,8 @@ static func classify(plane: Image) -> PackedByteArray:
 
 func retire() -> void:
 	for record: Dictionary in _records.values(): record.valid = false
-	_invalidate_region_consumers()
 	_restore("retired")
+	_invalidate_region_consumers()
 	for record: Dictionary in _records.values():
 		var value: ImageTexture = record.texture.get_ref() as ImageTexture
 		if value != null and value.changed.is_connected(record.callback): value.changed.disconnect(record.callback)
@@ -149,6 +152,8 @@ func _restore(why: String) -> void:
 			and variant.code == _bound_variant_code:
 		material.shader = Selector.palette_for_driver(source, _bound_driver)
 	_bound_material = null
+	_bound_drawable = null
+	_bound_policy = ""
 	_bound_variant = null
 	_bound_source = null
 	_bound_variant_code = ""
@@ -173,8 +178,8 @@ func _changed(id: int) -> void:
 	record.valid = false
 	if _active_id != id or record.epoch != _active_epoch + 1:
 		if _active_id != 0: _active_poisoned = true
-		_invalidate_region_consumers()
 		_restore("foreign_or_nested_texture_update")
+		_invalidate_region_consumers()
 
 
 func _known(value: Texture2D) -> Dictionary:
@@ -188,6 +193,7 @@ func _valid_record(value: Texture2D) -> Dictionary:
 	var record := _known(value)
 	if not record.is_empty() and not value.changed.is_connected(record.callback):
 		record.valid = false
+		_restore("texture_observer_missing")
 		_invalidate_region_consumers()
 		return {}
 	if record.is_empty() or not record.valid or value.get_rid() != record.rid \
@@ -213,6 +219,50 @@ func publish(value: ImageTexture, source: Image, companion: RefCounted = null) -
 	return _publish(value, source, false, companion)
 
 
+func _publication_callbacks_are_owned(value: ImageTexture, companion: RefCounted) -> bool:
+	var record := _known(value)
+	if record.is_empty(): return false
+	# Unknown synchronous listeners can replace aliases and force a draw before
+	# update() returns. Restore before invoking them, not only after inspecting the
+	# resulting state. The optional companion has a separately pinned script and
+	# its callback only updates its own scalar proof epochs; it emits no signals.
+	for connection: Dictionary in value.changed.get_connections():
+		if int(connection.get("flags", 0)) != 0: return false
+		var callback: Callable = connection.get("callable", Callable())
+		if callback == record.callback: continue
+		if companion != null and companion.get_script() == CompanionScript \
+				and callback == Callable(companion, "_texture_changed"): continue
+		return false
+	return value.changed.is_connected(record.callback)
+
+
+func _can_retain_publication(value: ImageTexture, domain: PackedByteArray, companion: RefCounted) -> bool:
+	# A changed texture need not retire an unchanged selected program. Both the
+	# old and replacement complete planes must prove the EXACT same family mask.
+	# Revalidate the live consumer before entering the transaction; the regular
+	# pre-draw guard still checks the actual post-swap Main sampler pair.
+	var material: ShaderMaterial = _bound_material.get_ref() as ShaderMaterial if _bound_material != null else null
+	var drawable: TextureRect = _bound_drawable.get_ref() as TextureRect if _bound_drawable != null else null
+	var selected: Shader = _bound_variant.get_ref() as Shader if _bound_variant != null else null
+	if material == null or drawable == null or selected == null or domain.size() != VariantSource.MASK_BYTES \
+			or not _publication_callbacks_are_owned(value, companion):
+		return false
+	var current: Texture2D = material.get_shader_parameter("current_world_texture") as Texture2D
+	var previous: Texture2D = material.get_shader_parameter("previous_world_texture") as Texture2D
+	if value != current and value != previous: return false
+	# bind refuses foreign aliases, source/code edits, missing observers, custom
+	# callbacks, policy changes and invalid records before any new bytes queue.
+	if not bind(material, drawable, current, previous, _bound_driver, _bound_policy) or material.shader != selected:
+		return false
+	var a := _valid_record(current)
+	var b := _valid_record(previous)
+	if a.is_empty() or b.is_empty(): return false
+	var next := VariantSource.union(domain if current == value else a.domain,
+		domain if previous == value else b.domain)
+	var identity := Selector.material_domain_identity(selected)
+	return not identity.is_empty() and VariantSource.absent_families(next) == identity.absent_families
+
+
 func _publish(value: ImageTexture, source: Image, initializing: bool, companion: RefCounted) -> bool:
 	var record := _known(value)
 	if OS.get_thread_caller_id() != OS.get_main_thread_id() or _active_id != 0 or _restoring \
@@ -220,13 +270,13 @@ func _publish(value: ImageTexture, source: Image, initializing: bool, companion:
 			or (companion != null and companion.get_script() != CompanionScript) \
 			or source.get_size() != record.extent or source.get_format() != record.format:
 		if _active_id != 0: _active_poisoned = true
-		_invalidate_region_consumers()
 		_restore("publication_input_refused")
+		_invalidate_region_consumers()
 		return false
 	if not initializing and (value.get_size() != Vector2(record.extent) \
 			or value.get_format() != record.format or value.get_rid() != record.rid):
-		_invalidate_region_consumers()
 		_restore("publication_resource_changed")
+		_invalidate_region_consumers()
 		return false
 	# This private Image is the exact object submitted. The caller's mutable
 	# plane is never queued. Image/PackedByteArray copy-on-write owns its bytes.
@@ -246,15 +296,19 @@ func _publish(value: ImageTexture, source: Image, initializing: bool, companion:
 	var region_preserved: bool = not initializing and not _valid_record(value).is_empty() \
 		and record.region == _capture_region and not region_bytes.is_empty() \
 		and record.region_bytes == region_bytes and record.region_domain == region_domain
+	var retain_binding := not initializing and (not _capture_region.has_area() or region_preserved) \
+		and _can_retain_publication(value, domain, companion)
 	_active_id = value.get_instance_id()
 	_active_epoch = record.epoch
 	_active_poisoned = false
 	record.valid = false
+	# Retire before enqueueing any bytes that could enter a removed family.
+	# Identical admitted family masks keep the SAME already observed program;
+	# no different mask, policy or source is admitted here. The transaction still
+	# invalidates the record and blocks reentrant binding. Nested/foreign writes
+	# synchronously revoke through _changed, even when their bytes happen to match.
+	if not retain_binding: _restore("publication_changing")
 	if not region_preserved: _invalidate_region_consumers()
-	# Retire before enqueueing changed bytes, then admit the new pair only when
-	# Main binds it after this call. Mark the transaction before emitting: a
-	# reentrant revoked listener cannot rebind the old pair during publication.
-	_restore("publication_changing")
 	# The existing zero-vapour proof observes the very same immutable payload and
 	# synchronous texture epoch. This preserves that independent optimization;
 	# it never receives another mutable source or a substitute queued Image.
@@ -276,8 +330,15 @@ func _publish(value: ImageTexture, source: Image, initializing: bool, companion:
 	# A successful full upload remains a successful publication when the optional
 	# proof is unavailable. Only the specialization loses admission.
 	if not accepted:
-		_invalidate_region_consumers()
 		_restore("native_domain_or_texture_epoch_unavailable")
+		_invalidate_region_consumers()
+	elif retain_binding:
+		# A publication callback may change a sampler, drawable or policy without
+		# writing another ImageTexture. Revalidate before retaining that binding.
+		if _can_retain_publication(value, domain, companion):
+			retained_publications += 1
+		else:
+			_restore("publication_binding_changed")
 	return value.get_rid().is_valid()
 
 
@@ -426,6 +487,9 @@ func bind(material: ShaderMaterial, drawable: TextureRect, current: Texture2D,
 			and _bound_driver == driver and shader.code == _bound_variant_code \
 			and shader.changed.is_connected(_selected_shader_changed) \
 			and source.changed.is_connected(_source_shader_changed):
+		if _bound_drawable == null or _bound_drawable.get_ref() != drawable:
+			_bound_drawable = weakref(drawable)
+		_bound_policy = policy
 		reason = "exact_current_previous_domain"
 		return true
 	# Editing the selected resource transfers it out of our managed programme.
@@ -450,6 +514,8 @@ func bind(material: ShaderMaterial, drawable: TextureRect, current: Texture2D,
 		old_source.changed.disconnect(_source_shader_changed)
 	if material.shader != selected: material.shader = selected
 	_bound_material = weakref(material)
+	_bound_drawable = weakref(drawable)
+	_bound_policy = policy
 	_bound_variant = weakref(selected)
 	_bound_source = weakref(source)
 	_bound_variant_code = selected.code
@@ -465,6 +531,7 @@ func status() -> Dictionary:
 	var identity := Selector.material_domain_identity(variant)
 	return {"reason":reason, "active":not identity.is_empty(),
 		"absent_families":identity.get("absent_families", 0), "publication_count":publication_count,
+		"retained_publications":retained_publications,
 		"classification_usec":classification_usec, "classified_bytes":classified_bytes,
 		"captured_region":_capture_region, "region_capture_usec":region_capture_usec, "region_revision":_region_revision,
 		"region_exact_prefix":_region_exact_prefix, "proved_prefix_region":_prefix_pair.get("region",Rect2i()),

@@ -257,6 +257,9 @@ void CyberNativeCellWorld::_bind_methods() {
                          &CyberNativeCellWorld::material_at);
     ClassDB::bind_method(D_METHOD("stored_material_at", "x", "y"),
                          &CyberNativeCellWorld::stored_material_at);
+    ClassDB::bind_method(D_METHOD("capture_stored_material_slice", "region", "first",
+                                  "maximum_cells", "protected_regions", "source_allowed"),
+                         &CyberNativeCellWorld::capture_stored_material_slice);
     ClassDB::bind_method(D_METHOD("inspect_material_census", "maximum_cells"),
                          &CyberNativeCellWorld::inspect_material_census);
     ClassDB::bind_method(D_METHOD("box_collides", "origin", "size"),
@@ -1573,6 +1576,94 @@ std::int64_t CyberNativeCellWorld::stored_material_at(std::int64_t x, std::int64
         return static_cast<std::int64_t>(cybersand::Material::Wall);
     }
     return static_cast<std::int64_t>(world_->stored_material(x, y));
+}
+
+Dictionary CyberNativeCellWorld::capture_stored_material_slice(Rect2i region,
+    std::int64_t first, std::int64_t maximum_cells, const Array& protected_regions,
+    const PackedInt32Array& source_allowed) const try {
+    Dictionary result;
+    result["checked"] = 0;
+    result["materials"] = PackedInt32Array();
+    result["error"] = String();
+    const auto refuse = [&](const char* reason) {
+        result["error"] = String(reason);
+        return result;
+    };
+    if (has_failed()) return refuse("The native simulation failed.");
+    // Widen before arithmetic: callers can supply any Rect2i and int64 value.
+    // Retain the PAINT operation, slice and policy bounds at this API too.
+    const auto width = static_cast<std::int64_t>(region.size.x);
+    const auto height = static_cast<std::int64_t>(region.size.y);
+    if (width <= 0 || height <= 0 || width > 2048 || height > 2048 ||
+        width * height > 262144 || first < 0 || first >= width * height ||
+        maximum_cells <= 0 || maximum_cells > 4096 ||
+        protected_regions.size() > 64 || source_allowed.size() > 256)
+        return refuse("Invalid bounded native capture slice.");
+    if (region.position.x < 0 || region.position.y < 0 ||
+        static_cast<std::int64_t>(region.position.x) + width > extent_.x ||
+        static_cast<std::int64_t>(region.position.y) + height > extent_.y)
+        return refuse("Capture crosses the native canvas boundary.");
+    std::array<Rect2i, 64> guards;
+    for (std::int64_t i = 0; i < protected_regions.size(); ++i) {
+        const Variant value = protected_regions[i];
+        if (value.get_type() != Variant::RECT2I)
+            return refuse("Invalid protection rectangle.");
+        guards[static_cast<std::size_t>(i)] = value;
+        const auto& guard = guards[static_cast<std::size_t>(i)];
+        if (guard.size.x < 0 || guard.size.y < 0)
+            return refuse("Invalid protection rectangle.");
+    }
+    std::array<bool, 256> allowed{};
+    for (const auto material : source_allowed)
+        if (material >= 0 && material < 256) allowed[static_cast<std::size_t>(material)] = true;
+    const auto count = std::min(maximum_cells, width * height - first);
+    PackedInt32Array materials;
+    materials.resize(count);
+    auto* destination = materials.ptrw();
+    for (std::int64_t i = 0; i < count; ++i) {
+        const auto index = first + i;
+        const auto x = static_cast<std::int64_t>(region.position.x) + index % width;
+        const auto y = static_cast<std::int64_t>(region.position.y) + index / width;
+        // Match scalar row order and refusal precedence: source rectangle,
+        // transient body, then stored-material policy. A partial private copy
+        // never becomes a returned capture or a successful receipt.
+        for (std::int64_t g = 0; g < protected_regions.size(); ++g) {
+            const auto& guard = guards[static_cast<std::size_t>(g)];
+            if (x >= guard.position.x && y >= guard.position.y &&
+                x < static_cast<std::int64_t>(guard.position.x) + guard.size.x &&
+                y < static_cast<std::int64_t>(guard.position.y) + guard.size.y) {
+                result["checked"] = i;
+                return refuse("Operation intersects protected source cells.");
+            }
+        }
+        if (world_->transient_obstacle_at(x, y) != 0) {
+            result["checked"] = i;
+            return refuse("Move or remove the body before editing or copying its covered cells.");
+        }
+        const auto before = static_cast<std::uint16_t>(world_->stored_material(x, y));
+        if (!source_allowed.is_empty() && (before >= allowed.size() || !allowed[before])) {
+            result["checked"] = i;
+            return refuse("Source material is protected by this caller's policy.");
+        }
+        destination[i] = before;
+    }
+    result["checked"] = count;
+    result["materials"] = materials;
+    return result;
+} catch (const std::exception& error) {
+    record_native_failure("capture_stored_material_slice", error.what());
+    Dictionary result;
+    result["checked"] = 0;
+    result["materials"] = PackedInt32Array();
+    result["error"] = String("The native simulation failed.");
+    return result;
+} catch (...) {
+    record_native_failure("capture_stored_material_slice", "unknown native exception");
+    Dictionary result;
+    result["checked"] = 0;
+    result["materials"] = PackedInt32Array();
+    result["error"] = String("The native simulation failed.");
+    return result;
 }
 
 Dictionary CyberNativeCellWorld::inspect_material_census(std::int64_t maximum_cells) const {

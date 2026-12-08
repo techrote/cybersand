@@ -180,6 +180,18 @@ complete application, donor, ordinary comparison/readback, interval, cold-input
 and graphical steps before packaging is admitted. Both independent Windows
 consumers depend on the resulting package; no original population is removed.
 
+Fresh default delivery and explicit committed-selection execution retain
+different native identities. The default cold reader requires its native build
+at the delivered source and tree. The selected route authenticates the committed
+artifact IDs and digests, reacquires the original native and Rapier archives,
+compares their records and libraries to the sealed evaluator, and reruns complete
+original native/build and backend input custody
+before launching. It records selected reuse, never fresh build qualification.
+The [publication contract](../../tools/rapier_production/PUBLICATION.md) keeps
+the eight-path frontier unchanged. Both routes retain all three 90-second
+launcher populations and use seven isolated profile variables; those profiles
+do not establish cold driver caches.
+
 The former 90-minute Linux and 120-minute combined Windows parents were shorter
 than their five explicit child wall allowances alone (60 + 30 + 40 + 60 + 20 =
 210 minutes). The corrected application parents allow 300 minutes: 210 for

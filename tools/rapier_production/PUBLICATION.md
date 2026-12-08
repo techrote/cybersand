@@ -24,6 +24,22 @@ preparation receipt retain its path and SHA-256. Validation rechecks the selecte
 original artifact identity and exact manifest member. Historical provenance
 without this additive binding remains subject to its original strict checks.
 
+The separate cold-portable reader retains a strict fresh default: its native
+build commit and tree must equal the delivered application commit and tree.
+Only the workflow's explicit `use_committed_selection` route passes
+`--use-committed-selection`. That mode authenticates the current committed
+selection, independently downloads both original runtime artifacts by exact ID,
+checks provider and archive digests, matches the delivered manifest, custody
+record and runtime bytes, and invokes the unchanged complete native/build input
+and backend record verifiers. The selected Rapier manifest member, full original
+artifact inventory, pinned engine and library size/hash must also match the
+sealed evaluator. The original producer and later application identities remain separate;
+this mode cannot supply fresh-source-build credit. Both routes execute the same
+three original 90-second GUI paths, with seven isolated profile variables,
+unchanged ordinary effects and required natural shutdown. Fresh profiles do not
+establish cold GPU caches. The failed source9 selected-runtime cold job remains
+failed; its pre-launch source/tree refusal is retained in the continuation record.
+
 The result contains `backend-windows.json`, `native-windows.json` and a preparation
 receipt; Linux uses the corresponding Linux names. Metadata means the original
 artifact object from the GitHub Actions REST API, including its run/source,
