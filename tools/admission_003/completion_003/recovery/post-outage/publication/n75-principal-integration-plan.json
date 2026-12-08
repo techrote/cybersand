@@ -1,0 +1,199 @@
+{
+  "schema": "cybersand.completion003.principal-native-integration-dependencies.v1",
+  "status": "Prepared only; no principal or relay ref mutation",
+  "current_principal": {
+    "source": "42a4b55a0b338343828af2b3d6aa4424dd03cacb",
+    "tree": "caf3582411574edf0676711acf48a93612afc352",
+    "branch": "integration/cumulative-foundation-performance-closure-002",
+    "draft": true,
+    "open": true,
+    "merged": false
+  },
+  "candidate": {
+    "source": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+    "tree": "009cde4ce9ccbf78ab95c74090cb088d5d1276bc",
+    "branch": "codex/admission-003-completion-003-wave-runtime-selection",
+    "producer_source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+    "implementation_source": "1957805834dbd07361e5f68b9ee78f3041d9aa9e"
+  },
+  "lineage": {
+    "merge_base": "42a4b55a0b338343828af2b3d6aa4424dd03cacb",
+    "ahead": 3,
+    "behind": 0,
+    "commits": [
+      "1957805834dbd07361e5f68b9ee78f3041d9aa9e",
+      "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "75d74b9fe66c85b546d4a29d2137280f036b4fdc"
+    ],
+    "changed_paths": [
+      ".github/workflows/admission-003-completion-003-isolated-runtime.yml",
+      ".github/workflows/admission-003-completion-003-isolated-selection.yml",
+      ".github/workflows/admission-003-wave-column-qualification.yml",
+      "docs/audits/cumulative-foundation-performance-closure-002/2026-12-08-wave-column-source-admission.md",
+      "native/src/world.cpp",
+      "native/src/world_wave.inc",
+      "native/tests/test_wave_column_invalidation.cpp",
+      "tools/admission_003/completion_002/qualification/native_columns.py",
+      "tools/admission_003/completion_002/qualification/test_native_columns.py",
+      "tools/admission_003/completion_003/native/WAVE-COLUMN-INVALIDATION.md",
+      "tools/admission_003/completion_003/qualification/dispatch_isolated_runtime.py",
+      "tools/admission_003/completion_003/qualification/dispatch_selected_runtime.py",
+      "tools/admission_003/completion_003/qualification/test_dispatch_isolated_runtime.py",
+      "tools/admission_003/completion_003/qualification/test_dispatch_selected_runtime.py",
+      "tools/cumulative_mechanical/runtime-selection.json",
+      "tools/material_catalogue/botanical_optimizations.py",
+      "tools/material_catalogue/test_botanical_optimizations.py",
+      "tools/simulation_qualification/build.py"
+    ],
+    "production_changes": [
+      "native/src/world.cpp",
+      "native/src/world_wave.inc"
+    ],
+    "runtime_publication_paths_changed": false,
+    "shader_main_cadence_changes": false
+  },
+  "canonical_source_guard": {
+    "sha256": "15f23b445e165ecb4de77f8e376dc02adcba60d40d95c852d4b3dd8d1b27b5ab",
+    "mission": "ADMISSION-003-ASTRA-PRO-COMPLETION-003-EXACT-COLUMN-SUCCESSOR",
+    "order": 10,
+    "allowed_paths": [
+      "native/src/world.cpp",
+      "native/src/world_wave.inc"
+    ],
+    "source_commit": "1957805834dbd07361e5f68b9ee78f3041d9aa9e",
+    "previous_scopes_retained": true,
+    "complete_local_compatibility_at_identical_tree": "PASS",
+    "actual_compatibility_stdout_sha256": "5be1ac97ffad0d1272431b1e34e0402b8e8583a4d904efe4cfbd473da67705e5",
+    "raw_local_receipt_currently_inaccessible": true
+  },
+  "canonical_selection": {
+    "sha256": "ee5fd7dfa0a8675765ce672d716483fb6be84a848712e8e447e51f137ae42c3f",
+    "method": "unchanged original custody.select",
+    "native_build_source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+    "compiled_inputs": 153,
+    "complete_native_build_inputs": 163,
+    "backend_and_history_preserved": true,
+    "expected_selected_binary_sha256": {
+      "linux": "4972dd5a2addc801bf7fe35f35e168ca23aa9aa5bbe3e8faa56d1849d560bf0c",
+      "windows": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26"
+    }
+  },
+  "isolated_preflights": {
+    "selected": {
+      "run": 48167225961,
+      "attempt": 1,
+      "branch": "codex/admission-003-completion-003-wave-runtime-selection"
+    },
+    "fresh": {
+      "run": 48169863021,
+      "attempt": 1,
+      "branch": "codex/admission-003-completion-003-wave-runtime-selection"
+    },
+    "whole_passes_required_before_parent_draft_advance": true,
+    "currently_stage_eligible": false,
+    "reason": "Original exact_source_relay.validate_run requires every prerequisite run.head_branch to be the principal integration branch. These immutable isolated run branch identities cannot be relabelled or inherited as principal preflights."
+  },
+  "relay": {
+    "source": "c72bb2de346283ec4ceb8cbb134a75f6c968c933",
+    "branch": "codex/admission-003-exact-source-relay",
+    "request_path": ".github/admission-003-exact-source-request.json",
+    "helper_sha256": "38af684afb2ac9dc859798177047d5376a1ac589623d4d62685473bf0e05be8b",
+    "workflow_sha256": "e71b10ab5f3105687a3c8f92561e66aa9ab6824c3b8b53869dc1ea38aee344cc"
+  },
+  "operations": [
+    {
+      "order": 1,
+      "operation": "Authenticate both whole isolated75 preflights terminal PASS and actual fresh native binary SHA256/size equality to selected producer bytes. Retain all original full/scoped/Water/scientific failures."
+    },
+    {
+      "order": 2,
+      "operation": "Parent independently reviews current PR/main/ownership and expected G lease, then may fast-forward only Draft principalG to the already reviewed75 commit. This is experimental source integration, not admission. Preserve frozen5fe and75 isolated refs."
+    },
+    {
+      "order": 3,
+      "operation": "Parent source-leases the original relay fresh-runtime request at75 after principal advance; authenticate its actual new principal-branch original9-job run. Never substitute isolated48169863021."
+    },
+    {
+      "order": 4,
+      "operation": "Parent source-leases the separate original relay selection request at75; authenticate its actual new principal-branch complete selected preflight. Never substitute isolated48167225961."
+    },
+    {
+      "order": 5,
+      "operation": "Require both complete principal-branch preflights PASS, original seven application consumers and both actual fresh native producers, complete job/artifact pagination, current75 Draft/open/unmerged lease, and original selected/fresh binary+size joins."
+    },
+    {
+      "order": 6,
+      "operation": "Only then construct a stage-lfs request with those actual new run IDs/attempts. The original relay stages original target-source per-platform manifests and exact4runtime+4provenance paths, uploads LFS objects only and rechecks the principal lease."
+    },
+    {
+      "order": 7,
+      "operation": "Independently authenticate exact staged8path payload, all provenance readers and source/tree. Parent commits only that frontier under75 lease, then executes original published-phase, full/scoped/fresh/committed checks and added native-column proof at actual new head. Rebind owner package only to actual final-source evaluator."
+    }
+  ],
+  "future_principal_requests": {
+    "fresh_runtime": {
+      "schema": "cybersand.admission003.exact-source-request.v1",
+      "repository": "techrote/cybersand",
+      "branch": "integration/cumulative-foundation-performance-closure-002",
+      "source": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+      "tree": "009cde4ce9ccbf78ab95c74090cb088d5d1276bc",
+      "phase": "fresh-runtime"
+    },
+    "selected": {
+      "schema": "cybersand.admission003.exact-source-request.v1",
+      "repository": "techrote/cybersand",
+      "branch": "integration/cumulative-foundation-performance-closure-002",
+      "source": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+      "tree": "009cde4ce9ccbf78ab95c74090cb088d5d1276bc",
+      "phase": "selection"
+    }
+  },
+  "stage_request": null,
+  "stage_request_unresolved_fields": [
+    "qualification_run",
+    "qualification_attempt",
+    "fresh_run",
+    "fresh_attempt"
+  ],
+  "stage_guard_requirements": {
+    "pr_number": 966,
+    "pr_state": "open",
+    "draft": true,
+    "merged": false,
+    "principal_source": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+    "principal_tree": "009cde4ce9ccbf78ab95c74090cb088d5d1276bc",
+    "preflight_head_branch": "integration/cumulative-foundation-performance-closure-002",
+    "workflow": ".github/workflows/cumulative-runtime-delivery-001.yml",
+    "fresh_conclusion": "success",
+    "selected_conclusion_required_by_this_mission": "success",
+    "independent_original_full_campaign": "separate required obligation",
+    "legacy_narrow_selected_portable_rejection_route": "not used to meet this mission's both-whole-pass condition"
+  },
+  "nonpublishing_candidate_preparation": {
+    "tool": "tools/rapier_production/runtime_publication.py",
+    "sha256": "adfa5aeba8c8ac93dcf63a035b3bd9febd4416a30a743ea86d74497e50e51cca",
+    "original_contract": "prepare accepts exact-source original application archive/API custody and committed selection; its function has no principal-branch predicate and writes only review manifests outside source/build.",
+    "limitations": "It cannot substitute the original stage principal lease, preflight branch guards, LFS byte joins/upload or final committed qualification. No alternate publication route is authorized."
+  },
+  "added_applicable_final_source_obligation": {
+    "workflow": ".github/workflows/admission-003-wave-column-qualification.yml",
+    "sha256": "506bdeb72c3b08e2ccde84058039cd27c4d8a3beb6b6637fd8f39568c98ad59a",
+    "input": {
+      "expected_source": "ACTUAL_FINAL_SOURCE_REQUIRED"
+    },
+    "manual_principal_route_exists": true,
+    "original_candidate_relay_includes_it": false,
+    "original5_job_proof_at5fe_does_not_claim_final_head_check": true
+  },
+  "risks": [
+    "Native integration makes oldG committed runtime/provenance temporarily stale; preserve resulting refusals until authentic8path publication.",
+    "Fresh build binaries must actually match selected bytes. A mismatch requires original selection/requalification work; do not weaken verify_native_join or relabel manifests.",
+    "Original Water startup failure, default/OFF Mature scoped failures, dated policy and standalone47 physical-pin failures remain failures. Supported Draft integration does not close admission.",
+    "Supplemental matched selected-workload gains do not establish complete Mature repeatability, physical GPU behavior, cold GPU caches or1080p60.",
+    "Executor outage currently prevents additional local archive byte authentication; provider/raw-log observations are labelled separately from pre-outage independent archive readbacks."
+  ],
+  "correctness_review": "No additional concrete source/selection/guard blocker found for a conditional Draft advance. This is not an all-gates-pass or merge recommendation.",
+  "physical_acceptance": false,
+  "admission": false,
+  "merged": false
+}

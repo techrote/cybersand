@@ -1,0 +1,46 @@
+{
+  "schema": "cybersand.s1.native75-draft-integration-review.v1",
+  "principal_before": {
+    "source": "42a4b55a0b338343828af2b3d6aa4424dd03cacb",
+    "tree": "caf3582411574edf0676711acf48a93612afc352"
+  },
+  "reviewed_native": {
+    "source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+    "tree": "93d62fc4cb7436d8690ed5b91daaa82dd3882b71"
+  },
+  "selected_child": {
+    "source": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+    "tree": "009cde4ce9ccbf78ab95c74090cb088d5d1276bc"
+  },
+  "verdict": "No concrete source-correctness blocker found to reviewed Draft integration, conditional on actual selected-child fresh/selected results. This is not Ready, admission, merge, runtime publication, physical acceptance or a blanket performance pass.",
+  "compiled_frontier": [
+    {
+      "path": "native/src/world.cpp",
+      "g_sha256": "df7959f047b6c3cd08e5c6adc29f98ea14714c4e5603a02b74f78cd950936462",
+      "n_sha256": "3288381112cd4ca8e9d89a560e1727935f1b6c08b3960390a4dae40b730f5d58"
+    },
+    {
+      "path": "native/src/world_wave.inc",
+      "g_sha256": "a85d4e3e969c8e3900038b53b530e172c4573269ef778cc23608eec3b585677b",
+      "n_sha256": "29122ed96b1c0d263ae69f8482ca1155175bdee5190a51d9108fa3ef1343e1e1"
+    }
+  ],
+  "control_frontier": "G to N retains all Godot application, shader, material, third-party and original Mature control files byte-for-byte. N adds the reviewed native fixture/proof/guard support.75 changes only the original-tool runtime selection and isolated selected dispatcher support atop N. Neither R nor any emission draft is included.",
+  "basis": [
+    "Independent128-bit carrier/shift/full/unknown-wake accumulation source review and bounded UBSan set oracle.",
+    "Exact normal/literal physical and lifecycle rows at1/4/12 workers, including actual128 retained dry/wet marks and256 fallback.",
+    "Hosted native proof5/5 with original normal/ASan/TSan adversarial readers; distinct from inherited47-spill fingerprint failures.",
+    "Bounded16-byte/chunk accounting and unchanged generic wake/full-unmasked/prior-zero-flux conservative fallbacks.",
+    "Original full N Mature terminals pass on both OSes; mixed scoped failures remain retained.",
+    "Selected same-host heavy Megatransect gains have separate measured scope; the Linux full Mature0.884% and R0.880% are not called meaningful causal gains."
+  ],
+  "required_continuation": [
+    "Keep Experimental/Draft/HOLD while any original application/startup/scientific/repeatability/publication/physical obligation remains.",
+    "At the genuinely new principal head, execute original principal-specific fresh and selected workflows before any runtime staging; do not relabel auxiliary run source or branch.",
+    "Retain old G/N failures and historical numerical/physical classifications.",
+    "Read back the outstanding matched full Windows G/N/N/G original population and all resulting exact-head gates."
+  ],
+  "admission": false,
+  "ready": false,
+  "merge_authorized_by_this_review": false
+}

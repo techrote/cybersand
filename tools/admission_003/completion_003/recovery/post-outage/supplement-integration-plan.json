@@ -1,0 +1,59 @@
+{
+  "schema": "cybersand.completion003.post-outage-supplement.v1",
+  "observed_utc": "2026-12-08 22:04:06 UTC",
+  "previous_evidence_source": "6d8874094796133ad9bb8547da2a47504718ff8d",
+  "entries": [
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/parent-n75-draft-integration-review.json",
+      "blob_sha": "0a28597aeb58a1d61807cfdcfccf0b5c99d3f73e",
+      "bytes": 6159,
+      "sha256": "d1d86f17221b816b74d169b02b4521e8723b2b9c91af28681fc9642e0b3bbb2e"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/n75-draft-integration-review.json",
+      "blob_sha": "a284bede8ddc39f5a0ab3f08e99ef2fe077fd718",
+      "bytes": 2998,
+      "sha256": "65c9aeee23688d01dd247703ccd6987d124f53bf2e5ef7705626753c878ef587"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/n75-draft-integration-review.json",
+      "blob_sha": "5d60a298779961deb170a9086415efa303d45139",
+      "bytes": 3285,
+      "sha256": "02767a9cdecea125e0a3eff5fa5de6cd35e344a350c336d89fcb0ded9b81817f"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/n75-principal-integration-plan.json",
+      "blob_sha": "28826d31f4d43918c313e5d464d7b0553934d710",
+      "bytes": 10697,
+      "sha256": "3f0385df0f0241774a88c9f1faa72bb7add1fc867a5bf7be63a30796bfc61ba8"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/n75-fresh-dispatch-observation.json",
+      "blob_sha": "6ac1338c87ff49c19fcbbb03d93e1302c8d9b494",
+      "bytes": 93643,
+      "sha256": "c72e4471484f5aa8fe36cab050d97f1d58b9d68963de85be16e357b7e8bc7c0e"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/n75-fresh-dispatch-job.log",
+      "blob_sha": "6da56e87e8e04af4b4a989221a08ebcf7d206d7e",
+      "bytes": 200738,
+      "sha256": "d6df8a65c9305dabc585da3d288e1b1b57deb84ad988eb981783a70c1433ac83"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/n75-principal-fresh-request-unarmed.json",
+      "blob_sha": "1e9f08e8f06b0869a66000beb57f6148db02de19",
+      "bytes": 314,
+      "sha256": "95b8019044ab5b94f91dfc15be33ac1fbe824d57533d135fd7d41021058fc72f"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/n75-principal-selection-request-unarmed.json",
+      "blob_sha": "160c334a284b702cc918e4df21e9d78fb61b252c",
+      "bytes": 310,
+      "sha256": "9330deb3bd8e9dd071a1fea79ff4e01468b6763e7e6ef9eaad885a97fb851bf9"
+    }
+  ],
+  "parent_independently_rehashed_all": true,
+  "principal_mutated": false,
+  "requests_armed": false,
+  "admission": false
+}

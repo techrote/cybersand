@@ -1,0 +1,52 @@
+{
+  "schema": "cybersand.completion003.specialist2-draft-integration-review.v1",
+  "source_pins": {
+    "principal_g": {
+      "commit": "42a4b55a0b338343828af2b3d6aa4424dd03cacb",
+      "tree": "caf3582411574edf0676711acf48a93612afc352"
+    },
+    "native_n": {
+      "commit": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "tree": "93d62fc4cb7436d8690ed5b91daaa82dd3882b71"
+    },
+    "selected_child": {
+      "commit": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+      "tree": "009cde4ce9ccbf78ab95c74090cb088d5d1276bc"
+    }
+  },
+  "reviewer": "Specialist 2 / landscape_startup",
+  "recommendation": "Integrate the coherent reviewed N native correction and authentic selection into Draft PR966 only after exact selected-child fresh and selected original prerequisites succeed; preserve Experimental / Draft / HOLD.",
+  "source_review": {
+    "correctness_blocker_found": false,
+    "scope": [
+      "Exact deferred mutation address accounting and bounded128-column masks",
+      "Unknown owner/configuration/mask/region writes retain full invalidation fallback",
+      "Retention requires a complete unmasked half and prior zero flux",
+      "Literal NOWET verifier and original wet law/scatter remain",
+      "Physical/state/cachemark/flux equivalence in original normal/literal/ASan/TSan trace populations"
+    ],
+    "bounded_storage_change": "WaveChunk grew from552 to568 bytes in the independently checked host layout; no denial of the16-byte derived-state increase.",
+    "execution_support": "Hosted N scientific trace replay is recorded separately by Specialist3:12 natural1/4/12 processes across normal/literal/ASan/TSan, each1264 ordered17-field rows, with exact equality. The actual128 retention path-hit proof is local and separately scoped."
+  },
+  "performance_support": {
+    "windows": "Matched native G/N packages against one identical godot-cpp archive, same actual d778 application bytes, original selected653-check Megatransect2048 workload; balanced Play improvement16.25%.",
+    "linux": "Separate original selected Megatransect same-host comparison reports13.49% balanced improvement.",
+    "limits": "These selected workload comparisons do not establish a meaningful full-Mature causal improvement or four exact-N application checkouts."
+  },
+  "original_application_evidence": "N full original Mature and Megaflora platform cases actually passed; their source/run/phase evidence remains N and is not relabelled as a later integrated head.",
+  "unresolved": [
+    "Original Windows Water and repeated complete-fallback readiness",
+    "Original dated scientific policy-hash and two fixed47-suite expectations",
+    "Fresh complete applicable qualification at the actual integrated principal head",
+    "Authentic same-head runtime publication and resulting committed-checkout checks",
+    "Physical Windows11/Ryzen5600X/TITANRTX acceptance"
+  ],
+  "authorization_limits": {
+    "principal_mutated_by_this_review": false,
+    "ready_transition_authorized_by_this_review": false,
+    "merge_authorized_by_this_review": false,
+    "publication_claim": false,
+    "physical_acceptance_claim": false,
+    "future_checks": "Run honest principal-branch preflights at the actual resulting head. Preserve all historical failures and original thresholds."
+  }
+}

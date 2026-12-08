@@ -1,0 +1,154 @@
+{
+  "schema": "cybersand.completion003.parent-draft-integration-review.v1",
+  "observed_utc": "2026-12-08 22:00:27 UTC",
+  "base": {
+    "source": "42a4b55a0b338343828af2b3d6aa4424dd03cacb",
+    "tree": "caf3582411574edf0676711acf48a93612afc352"
+  },
+  "candidate": {
+    "source": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+    "tree": "009cde4ce9ccbf78ab95c74090cb088d5d1276bc"
+  },
+  "direct_ancestors": [
+    "1957805834dbd07361e5f68b9ee78f3041d9aa9e",
+    "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+    "75d74b9fe66c85b546d4a29d2137280f036b4fdc"
+  ],
+  "changed_files": [
+    {
+      "path": ".github/workflows/admission-003-completion-003-isolated-runtime.yml",
+      "status": "added",
+      "git_blob": "f61604c4e9057a4f3bebb41ca520d5aa197ab760"
+    },
+    {
+      "path": ".github/workflows/admission-003-completion-003-isolated-selection.yml",
+      "status": "added",
+      "git_blob": "e2cfdede0f7f1823cb624195dd315e9cf7ac2c38"
+    },
+    {
+      "path": ".github/workflows/admission-003-wave-column-qualification.yml",
+      "status": "added",
+      "git_blob": "b67e14e7a9be1066b5dafa4c928dcab6a29fb280"
+    },
+    {
+      "path": "docs/audits/cumulative-foundation-performance-closure-002/2026-12-08-wave-column-source-admission.md",
+      "status": "added",
+      "git_blob": "a042b4c2e800b00af2abbee54289b83e35d7faea"
+    },
+    {
+      "path": "native/src/world.cpp",
+      "status": "modified",
+      "git_blob": "145e21e153e0e6330868fbd620ab43ae3087fe21"
+    },
+    {
+      "path": "native/src/world_wave.inc",
+      "status": "modified",
+      "git_blob": "78f39880ddf290af0dc11a35471ccbd72b5ba4b7"
+    },
+    {
+      "path": "native/tests/test_wave_column_invalidation.cpp",
+      "status": "added",
+      "git_blob": "17e6b33697b47e1596e122a29cbe20b63f16396a"
+    },
+    {
+      "path": "tools/admission_003/completion_002/qualification/native_columns.py",
+      "status": "added",
+      "git_blob": "2db22a4d131cc82c02e6d8c9d9aa7d7d05929d9c"
+    },
+    {
+      "path": "tools/admission_003/completion_002/qualification/test_native_columns.py",
+      "status": "added",
+      "git_blob": "91e13f7ed7c5db669f5441ab917cd14c31acd2a3"
+    },
+    {
+      "path": "tools/admission_003/completion_003/native/WAVE-COLUMN-INVALIDATION.md",
+      "status": "added",
+      "git_blob": "d1fed7fb31d42c54e609f2977d4fbd3c3e486998"
+    },
+    {
+      "path": "tools/admission_003/completion_003/qualification/dispatch_isolated_runtime.py",
+      "status": "added",
+      "git_blob": "5bfcdebbdf2a943eb4a636e9521f3b125252b7c8"
+    },
+    {
+      "path": "tools/admission_003/completion_003/qualification/dispatch_selected_runtime.py",
+      "status": "added",
+      "git_blob": "b77d096da155b13edced7353c8bb31ca7f7d232c"
+    },
+    {
+      "path": "tools/admission_003/completion_003/qualification/test_dispatch_isolated_runtime.py",
+      "status": "added",
+      "git_blob": "df4536d4b80708a1108ffe130b00231348206b47"
+    },
+    {
+      "path": "tools/admission_003/completion_003/qualification/test_dispatch_selected_runtime.py",
+      "status": "added",
+      "git_blob": "d1d5d5694b1cd4bb041c0cb574cba9923c8dc486"
+    },
+    {
+      "path": "tools/cumulative_mechanical/runtime-selection.json",
+      "status": "modified",
+      "git_blob": "2b48d0dfe674319f5714706b75ffb5656b30597e"
+    },
+    {
+      "path": "tools/material_catalogue/botanical_optimizations.py",
+      "status": "modified",
+      "git_blob": "c63c3227b7ac1b0d4ade740895eec19ca8974413"
+    },
+    {
+      "path": "tools/material_catalogue/test_botanical_optimizations.py",
+      "status": "modified",
+      "git_blob": "4e6fccd3cac5982907ef64618c48481d899cebac"
+    },
+    {
+      "path": "tools/simulation_qualification/build.py",
+      "status": "modified",
+      "git_blob": "b9b8b49a5099a42edce76c5525b25c72f381c996"
+    }
+  ],
+  "source_review": {
+    "all_18_file_frontier_independently_inspected": true,
+    "production_native_files": [
+      "native/src/world.cpp",
+      "native/src/world_wave.inc"
+    ],
+    "application_material_dependency_changes": [],
+    "region_default_changed": false,
+    "shader_or_history_change": false,
+    "science_law_change": false,
+    "full_fallback_preserved": true,
+    "conservative_checks": [
+      "minimum/maximum are checked against at-most128 columns before maximum+1, so this addition cannot overflow signed32",
+      "Each half is at most64 columns; upper64 has explicit all-bits branch and lower bound is at most63",
+      "Unknown or out-of-range wakes set both complete masks; subsequent precise wakes cannot narrow pending dirty halves",
+      "The reuse predicate requires unmasked complete selected half, priorzero-flux and boundedsize",
+      "NOWET verification always takes original literal whole-half reset",
+      "The two new source transitions retain all priorE transitions and authenticate exact195 ancestor hashes",
+      "column-literal qualification mode is restricted to the additive fixture; original scientific modes and original workflows remain unchanged"
+    ],
+    "storage_change_bytes_per_wave_chunk": 16
+  },
+  "external_evidence": {
+    "hosted_native_proof_run": 48140800299,
+    "ordered_exact_rows": 15168,
+    "original_N_full_run": 48157460753,
+    "original_N_full_conclusion": "failure:104success/2failure/3skip",
+    "selected_windows_run": 48155284755,
+    "selected_linux_run": 48148211572,
+    "full_mature_linux_run": 48150159922,
+    "full_mature_windows_run": 48159162843
+  },
+  "decision": "No concrete source-correctness blocker identified for Draft integration only, conditional on both exact75 fresh and selected original preflights completing successfully. Preserve HOLD; no runtime publication or admission follows from this review.",
+  "preconditions": {
+    "selected_original": 48167225961,
+    "fresh_original": 48169863021,
+    "both_terminal_success_required": true,
+    "principal_lease_before_update": "42a4b55a0b338343828af2b3d6aa4424dd03cacb",
+    "fast_forward_only": true,
+    "principal_specific_preflights_required_before_stage": true
+  },
+  "actual_post_outage_execution_by_parent": false,
+  "ready": false,
+  "merge": false,
+  "physical_acceptance": false
+}
