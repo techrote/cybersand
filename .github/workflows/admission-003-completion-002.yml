@@ -561,7 +561,7 @@ jobs:
               --output build/completion-002-${{ matrix.group }}-${{ matrix.domain }}-r${{ matrix.repeat }}
           fi
       - name: Attribute exact post-cold ANGLE compiler and device stages
-        if: ${{ matrix.group == 'main' && matrix.domain != 'default' && steps.cold.outcome == 'success' }}
+        if: ${{ !cancelled() && matrix.group == 'main' && matrix.domain != 'default' && (steps.cold.outcome == 'success' || steps.cold.outcome == 'failure') }}
         timeout-minutes: 75
         shell: cmd
         run: |

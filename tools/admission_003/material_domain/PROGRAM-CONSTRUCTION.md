@@ -79,7 +79,8 @@ python tools/admission_003/material_domain/angle_program_probe.py run `
 ```
 
 This launches one **separate** ordinary Main using the supplied engine default
-scene, production-owned Rapier request, explicit ANGLE, and seven initially empty
+scene and the original launcher's `--workbench --rapier-production-owned` route,
+explicit ANGLE, and seven initially empty
 profiles. It preserves the engine's180-frame natural exit and imposes a literal
 180-second outer watchdog. No original case is kept alive or extended. After
 the actual requested-world return it starts one separately owned observer child

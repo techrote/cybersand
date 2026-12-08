@@ -544,7 +544,7 @@ def run(args):
             **runner.native_qualification_environment(report["runtime"]["cybersand_runtime"]["sha256"], args.expected_source))
         command = [str(godot), "--path", str(ROOT / "godot"), "--rendering-method", "gl_compatibility",
                    "--rendering-driver", "opengl3_angle", "--audio-driver", "Dummy", "--quit-after", "180",
-                   "--", "--rapier-production-owned"]
+                   "--", "--workbench", "--rapier-production-owned"]
         process = report["process"]
         process.update(command=command, watchdog_seconds=180, engine_quit_after_frames=180,
                        timed_out=False, ready_pid_in_owned_job=False, tree_closed=False)
