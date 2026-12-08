@@ -9,9 +9,12 @@ establish a specialization performance regression or benefit.
 `domain_abba.gd` inherits the unchanged original Mature fixture and installs its
 original2048×1024 authored seed recipe in four new ordinary Main lifetimes. The
 order is **ON / OFF / OFF / ON**. Only the requested material-domain selector is
-set before each Main enters the tree. The explicit1 environment keeps all
-diagnostic masks available when the default candidate admits only mask31. ON
-must actually select mask7; OFF must use the original complete program.
+set before each Main enters the tree. The explicit1 environment keeps all31
+proved diagnostic masks available; the current default `measured` policy admits
+only masks31 and7. ON must actually select mask7; OFF must use the original
+complete program. The separate regional-cache ABBA explicitly selects the
+internal mask31-only `startup` comparison policy in both arms, so its results do
+not establish the cost of the default mask7 botanical path.
 
 Each cohort observes eight warm-up draws,32 paused measured draws, and two
 original literal Steps followed by eight measured draws each. The Step work is

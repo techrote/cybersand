@@ -10,7 +10,7 @@ related-documents: [../README.md, retrieval-corpus.json, ../operations/documenta
 
 # Retrieval question index
 
-For the mask31-only default ANGLE material-domain construction candidate, exact
+For the default ANGLE construction candidate limited to measured masks31 and7, exact
 current/previous ownership, preserved live appearance controls and bounded
 fallback, use the [appearance contract](../systems/material-appearance-and-rendering.md#exact-material-domain-construction-experiment)
 and [configuration capacities](configuration-reference.md#desktop-presentation-and-pacing).

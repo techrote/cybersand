@@ -1,11 +1,12 @@
 # Exact material-domain palette experiment
 
-Status: Experimental / Draft / HOLD. The default candidate selects only mask31:
-all five optional material families are proved absent from both complete
-current/previous planes. This is the program that the first hosted candidate
-actually exercised during blank Workbench startup. Every other population uses
-the complete original shader. This selection policy still requires fresh
-original qualification; it is not an admission pass.
+Status: Experimental / Draft / HOLD. The default `measured` policy selects only
+masks31 and7, each proved from both complete current/previous planes. Mask31
+excludes all five optional finish families and covers blank Workbench startup.
+Mask7 excludes building, exotic and living finishes while retaining laboratory
+and megaflora. Every other proved mask uses the complete original shader.
+This selection policy still requires fresh original qualification; it is not an
+admission pass. The internal `startup` comparison policy remains mask31-only.
 
 `CYBERSAND_PALETTE_MATERIAL_DOMAIN=0` explicitly restores the complete original
 path. `=1` explicitly enables all31 masks as a broader diagnostic; this remains
@@ -23,9 +24,16 @@ acceptance, and the two hosts do not establish a matched speedup. Its59-row
 actual ANGLE numerical comparison passed. The original Windows Mature ON run
 timed out at1200.082seconds during damage response while OFF completed on a
 different CPU cohort. That failure is retained; no causal mask7 regression or
-mature benefit is inferred. Default selection therefore does not admit that
-unqualified program. The current/previous transition back to the complete
-shader remains inside the actual measured readiness interval.
+mature benefit is inferred. That first candidate was opt-in; subsequent
+candidates introduced the mask31-only startup default.
+Source `1829b110b649e54169fe10c781e7e6254b8afbac` subsequently completed the
+original Windows Mature population with explicit mask7 in1126.102seconds, while
+its mask31-only default failed the replacement boundary at137.355seconds on a
+different host. The current measured31/7 policy follows those observations;
+they do not establish a paired speedup or waive any original failure. See the
+[construction decision](../../../docs/decisions/ADR-017-exact-material-domain-construction.md).
+The current/previous transition back to the complete shader remains inside the
+actual measured readiness interval.
 
 ## Source and dependency proof
 
@@ -86,11 +94,12 @@ both records and bindings. Both histories must be independently valid before a
 variant is selected.
 
 Default eligibility is checked from those complete masks before repeated
-source/provenance validation. Even a previous-only ID in81–197 restores the
-complete shader before drawing. Clearing that ID from only the current plane
-does not re-admit mask31. Explicitly disabling a previously active candidate
-also revokes its binding synchronously. A later return to mask31 requires both
-current and previous publications to prove absence again.
+source/provenance validation. A previous-only family ID can change the proved
+mask even after that ID disappears from the current plane. A mask other than31
+or7 restores the complete shader before drawing. Re-admitting either allowed
+mask requires both histories to prove its absent families; clearing only the
+current plane cannot erase a previous-plane dependency. Explicitly disabling a
+previously active candidate also revokes its binding synchronously.
 
 Shader provenance keeps the original rendering contract in `variant`
 (`angle_bounded_crossfade` on ordinary ANGLE). The separate
@@ -182,7 +191,8 @@ The environment flag alone does not specialize a fixture that directly selects
 its own shader: record the actual variant and domain for every affected case.
 
 For actual Main startup, use the existing unchanged installed-world and launcher
-acceptance entry points with `CYBERSAND_PALETTE_MATERIAL_DOMAIN=1`. Their existing
+acceptance entry points with the default environment, and retain separate
+explicit0 fallback and explicit1 all-mask comparison runs. Their existing
 `material_publication` receipt now includes requested/active domain, absent
 families, classification time and publication count. Requested-generation
 submission/return fields and their original deadlines are unchanged. Record

@@ -8753,7 +8753,7 @@ func set_material_publication_mode(mode: String) -> bool:
 
 
 func _palette_domain_owner_supported() -> bool:
-	# Default candidate selects only mask31, the measured blank Workbench subset.
+	# Default measured policy selects proved Workbench31 and botanical7 subsets.
 	# Explicit1 diagnoses other masks;0 restores the complete original path.
 	# Full-history and other publication contracts keep their original resources.
 	return _palette_domain_requested and not _workbench_submission_requested \

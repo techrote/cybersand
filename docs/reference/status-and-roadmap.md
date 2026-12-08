@@ -33,8 +33,8 @@ authority for those separate candidates.
 ## Admission 003 rendering contracts — Draft/HOLD
 
 The [8 December material-domain experiment](../systems/material-appearance-and-rendering.md#exact-material-domain-construction-experiment)
-adds an exact complete-plane dependency proof and a conservative mask31-only
-default ANGLE construction candidate, with explicit0 fallback and explicit1
+adds an exact complete-plane dependency proof and a default ANGLE construction
+candidate limited to measured masks31 and7, with explicit0 fallback and explicit1
 all-mask investigation. The [decision](../decisions/ADR-017-exact-material-domain-construction.md)
 preserves the failed all-mask Mature observation and its hosted-CPU confound.
 It preserves the original numerical and application
