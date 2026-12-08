@@ -28,7 +28,8 @@ BRANCH = "integration/cumulative-foundation-performance-closure-002"
 RELAY_BRANCH = "codex/admission-003-exact-source-relay"
 WORKFLOW = ".github/workflows/cumulative-runtime-delivery-001.yml"
 SELECTION = "tools/cumulative_mechanical/runtime-selection.json"
-PHASES = {"candidate", "selection", "published", "full-history", "stage-lfs"}
+PHASES = {"candidate", "selection", "published", "full-history", "stage-lfs", "native-science"}
+SCIENTIFIC_WORKFLOWS = ("wave-flow.yml", "simulation-derived-state.yml")
 REQUIRED_JOBS = {"linux", "windows", "windows-original-retained-water", "windows-evaluator",
     "windows-independent-archive-review", "windows-independent-registry", "windows-cold-portable-readback"}
 NATIVE_JOBS = {"native-build (linux)", "native-build (windows)"}
@@ -358,6 +359,52 @@ def stage(request, root, output):
             "base_tree_sha": request["tree"], "expected_parent": request["source"], "tree_elements": entries})
 
 
+def dispatch_scientific(request, root, output):
+    """Dispatch only the two existing manual scientific workflows, once each.
+
+    Their actual run heads remain the requested principal source. The separate
+    spill jobs belong to the relay run and record their actual D/E checkouts.
+    No target workflow, publication rule or original qualification is changed.
+    """
+    import yaml
+    require(request["phase"] == "native-science", "Scientific dispatch is not requested")
+    require(not git(root, "status", "--porcelain", "--untracked-files=all"),
+            "Scientific checkout must be pristine")
+    receipt = {"schema": "cybersand.admission003.scientific-dispatch.v1", "source": request["source"],
+        "tree": request["tree"], "rows": [], "disposition": "Experimental / Draft / HOLD",
+        "qualification_claimed": False, "scope": "Two unchanged original manual workflows; actual outcomes are independent"}
+    path = output / "scientific-dispatch.json"
+    write(path, receipt)
+    for workflow in SCIENTIFIC_WORKFLOWS:
+        relative = ".github/workflows/" + workflow
+        raw = (root / relative).read_bytes()
+        require(raw == call(["git", "show", request["source"] + ":" + relative], cwd=root),
+                "Original scientific workflow differs from requested source")
+        parsed = yaml.load(raw, Loader=yaml.BaseLoader)
+        require("workflow_dispatch" in parsed.get("on", {}), "Original workflow has no manual route")
+        before = api("actions/workflows/" + workflow + "/runs?event=workflow_dispatch&branch=" + BRANCH + "&per_page=100")
+        prior = [row["id"] for row in before.get("workflow_runs", [])]
+        row = {"workflow": workflow, "workflow_sha256": hashlib.sha256(raw).hexdigest(),
+            "prior_run_ids": prior, "lease": lease(request),
+            "status": "dispatch_attempted; outcome not yet known; never retry blindly", "new_run_ids": []}
+        receipt["rows"].append(row); write(path, receipt)
+        # The write boundary is recorded before the command. A timeout or
+        # ambiguous result ends this request without issuing a second write.
+        response = call(["gh", "workflow", "run", workflow, "--repo", REPOSITORY, "--ref", BRANCH], timeout=120)
+        row.update(status="dispatch_accepted; qualification pending", response=response.decode())
+        write(path, receipt)
+        after = api("actions/workflows/" + workflow + "/runs?event=workflow_dispatch&branch=" + BRANCH + "&per_page=100")
+        matches = [run for run in after.get("workflow_runs", []) if run.get("id") not in prior
+            and run.get("head_sha") == request["source"] and run.get("head_branch") == BRANCH
+            and run.get("event") == "workflow_dispatch" and run.get("path", "").split("@", 1)[0] == relative]
+        require(len(matches) <= 1, "Ambiguous scientific dispatch; inspect actual runs without retrying")
+        row["new_run_ids"] = [run["id"] for run in matches]
+        row["post_dispatch_lease"] = lease(request)
+        write(path, receipt)
+    receipt["complete_dispatch"] = True
+    write(path, receipt)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("request", "dispatch", "stage-lfs"))
@@ -384,6 +431,8 @@ def main():
     if args.mode == "stage-lfs":
         require(request["phase"] == "stage-lfs", "Upload is not requested")
         stage(request, root, args.output)
+    elif request["phase"] == "native-science":
+        dispatch_scientific(request, root, args.output)
     else:
         require(request["phase"] in {"candidate", "selection", "published", "full-history"}, "Workflow dispatch is not requested")
         helper = root / "tools/admission_003/completion_002/qualification/workflow_relay.py"

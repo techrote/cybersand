@@ -46,7 +46,7 @@ until actual authenticated execution.
 
 For dispatch, supply exactly `schema`, `repository`, `branch`, `source`, `tree`
 and `phase`, using schema `cybersand.admission003.exact-source-request.v1` and
-phase `candidate`, `selection`, `published` or `full-history`. The last phase
+phase `candidate`, `selection`, `published`, `full-history` or `native-science`. The full-history phase
 executes only the target source's original `foundation-full-history-cost-002.yml`
 with its unchanged cold/visual/natural matrix. It supplements the complete
 campaign without redispatching that campaign or substituting for its gates.
@@ -55,6 +55,34 @@ provide exact positive integer `qualification_run`, `qualification_attempt`,
 `fresh_run` and `fresh_attempt`. No arbitrary commands or workflow names are
 accepted. Commit the request as `.github/admission-003-exact-source-request.json`
 on the auxiliary branch only after reviewing the concrete target source.
+
+## Separate original native scientific controls
+
+The `native-science` phase dispatches the unchanged `wave-flow.yml` and
+`simulation-derived-state.yml` manual workflows on the exact principal source.
+Their complete original populations, Windows comparisons, sanitizer modes and
+deadlines remain owned by those workflows. Dispatch acceptance is not a passing
+scientific result. The relay records each write before attempting it and never
+retries an uncertain dispatch.
+
+In the same relay run, six separate jobs execute the original Makefile spill
+targets on the authenticated published D baseline (`36edf675dbf1bc40699ca1bad50b011d1daefaab`)
+and the requested candidate: normal, ASan/UBSan and TSan for each checkout.
+The actual workflow head is the relay commit, while the compiled source/tree is
+the explicitly recorded D or candidate commit. No `GITHUB_*` identity is
+overwritten, and these controls are not native runtime producers. Both sources
+use pinned GCC13.3, the original target flags and the unchanged 7,200-second
+native-suite allowance including compilation. Every source/test/build input is
+authenticated before and after execution. All 47 tests must complete with zero
+failures for a job to pass; the aggregate requires all six jobs.
+
+Current local D/candidate investigations found two fixed historical physical
+fingerprint assertions failing on both sources, while state/content and the
+independent per-byte physical oracle agree. Catalogue/policy identity is under
+investigation. The original hosted tests and goldens remain unchanged: any
+reproduced failures remain failed jobs and a failed aggregate. Draft-skipped
+historical Wave workflows supply no scientific qualification, and diagnosis of
+a historical identity difference does not waive an original failure.
 
 Local adverse controls cover duplicate/nonfinite JSON, stale sources/leases,
 every required job's failure, incomplete/duplicate/moving API pages, literal
