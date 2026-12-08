@@ -1,0 +1,105 @@
+name: Admission003 one-shot publication observer activation
+on:
+  push:
+    branches: [codex/admission-003-completion-003-publication-dispatch]
+    paths:
+      - '.github/admission-003-publication-readback-intent.json'
+      - '.github/workflows/admission-003-publication-dispatch.yml'
+      - 'tools/admission_003/completion_003/publication/dispatch_staged_readback.py'
+      - 'tools/admission_003/completion_003/publication/test_dispatch_staged_readback.py'
+permissions:
+  contents: read
+concurrency:
+  group: completion003-publication-dispatch
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+jobs:
+  controls:
+    name: Observer activation adverse controls and exact intent
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      armed: ${{ steps.intent.outputs.armed }}
+    steps:
+      - name: Preserve source bytes
+        timeout-minutes: 1
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        timeout-minutes: 5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            .github
+            tools/ci
+            tools/admission_003/completion_003/publication
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        timeout-minutes: 1
+        with:
+          python-version: '3.12'
+      - name: Execute both original reader and activation adversaries
+        timeout-minutes: 3
+        run: |
+          python -B -m unittest discover -s tools/admission_003/completion_003/publication -p test_read_staged_publication.py -v
+          python -B -m unittest discover -s tools/admission_003/completion_003/publication -p test_dispatch_staged_readback.py -v
+          python -B tools/ci/check_ci_provider_policy.py
+          git diff --check
+      - name: Read the exact committed intent without dispatching
+        id: intent
+        timeout-minutes: 2
+        run: >-
+          python -B tools/admission_003/completion_003/publication/dispatch_staged_readback.py intent
+          --expected-source "$GITHUB_SHA"
+  dispatch:
+    name: One actual original-stage observer request
+    needs: controls
+    if: needs.controls.outputs.armed == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: write
+      pull-requests: read
+    # 25 declared step minutes within30. The original Linux owner provides
+    # 900s plus unchanged10s cleanup inside16min. Shared API reads remain540s,
+    # each complete Git guard90s, and the sole non-retried POST60s.
+    timeout-minutes: 30
+    steps:
+      - name: Preserve source bytes
+        timeout-minutes: 1
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        timeout-minutes: 5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            .github
+            tools/ci
+            tools/admission_003/completion_003/publication
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        timeout-minutes: 1
+        with:
+          python-version: '3.12'
+      - name: Authenticate actual stage and issue one observer dispatch
+        timeout-minutes: 16
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          python -B tools/admission_003/completion_003/publication/dispatch_staged_readback.py supervise
+          --expected-source "$GITHUB_SHA" --output build/publication-observer-dispatch
+      - name: Retain attempted-write and literal custody outcomes
+        if: always()
+        timeout-minutes: 2
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: publication-observer-request-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/publication-observer-dispatch/
+            build/publication-observer-dispatch-owner.json
+          if-no-files-found: error
+          retention-days: 90
