@@ -1,0 +1,1145 @@
+{
+  "schema": "cybersand.admission003.completion003.native-successor-full-terminal.v1",
+  "source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+  "tree": "93d62fc4cb7436d8690ed5b91daaa82dd3882b71",
+  "run_id": 48157460753,
+  "attempt": 1,
+  "path": ".github/workflows/cumulative-foundation-full-002.yml",
+  "actual_run_status": "completed",
+  "actual_run_conclusion": "failure",
+  "complete_pages": [
+    {
+      "page": 1,
+      "rows": 100
+    },
+    {
+      "page": 2,
+      "rows": 9
+    }
+  ],
+  "total": 109,
+  "counts": {
+    "success": 104,
+    "skipped": 3,
+    "failure": 2
+  },
+  "jobs": [
+    {
+      "id": 147800637281,
+      "name": "native-windows-source",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T20:45:51Z",
+      "completed_at": "2026-12-08T20:51:39Z"
+    },
+    {
+      "id": 147800637797,
+      "name": "literal-native-material",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T20:45:52Z",
+      "completed_at": "2026-12-08T20:49:52Z"
+    },
+    {
+      "id": 147800637952,
+      "name": "full-issue49 / apparatus",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T20:45:52Z",
+      "completed_at": "2026-12-08T20:50:41Z"
+    },
+    {
+      "id": 147800638459,
+      "name": "full-godot / linux build x86_64",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T20:45:52Z",
+      "completed_at": "2026-12-08T20:55:30Z"
+    },
+    {
+      "id": 147800638470,
+      "name": "full-godot / complete execution budgets",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T20:45:53Z",
+      "completed_at": "2026-12-08T20:47:25Z"
+    },
+    {
+      "id": 147800638538,
+      "name": "full-godot / windows x86_64",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T20:45:52Z",
+      "completed_at": "2026-12-08T20:50:32Z"
+    },
+    {
+      "id": 147800638581,
+      "name": "full-native / Native evidence and provider policy",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T20:45:52Z",
+      "completed_at": "2026-12-08T20:46:48Z"
+    },
+    {
+      "id": 147800639932,
+      "name": "full-godot / physical-actor-stress",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T20:45:49Z",
+      "completed_at": "2026-12-08T20:45:49Z"
+    },
+    {
+      "id": 147800641475,
+      "name": "full-godot / ready validation scope",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T20:45:49Z",
+      "completed_at": "2026-12-08T20:45:49Z"
+    },
+    {
+      "id": 147800641560,
+      "name": "full-native / ready validation scope",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T20:45:49Z",
+      "completed_at": "2026-12-08T20:45:49Z"
+    },
+    {
+      "id": 147801306966,
+      "name": "full-native / Native family / tsan",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T20:46:52Z",
+      "completed_at": "2026-12-08T21:06:18Z"
+    },
+    {
+      "id": 147801307016,
+      "name": "full-native / Native family / native-normal",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T20:46:51Z",
+      "completed_at": "2026-12-08T21:02:38Z"
+    },
+    {
+      "id": 147801307017,
+      "name": "full-native / Native family / soliding-normal",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T20:46:52Z",
+      "completed_at": "2026-12-08T20:49:25Z"
+    },
+    {
+      "id": 147801307060,
+      "name": "full-native / Native family / presentation-domain",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T20:49:28Z",
+      "completed_at": "2026-12-08T20:50:16Z"
+    },
+    {
+      "id": 147801307066,
+      "name": "full-native / Native family / asan-ubsan",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T20:46:51Z",
+      "completed_at": "2026-12-08T21:00:46Z"
+    },
+    {
+      "id": 147801307086,
+      "name": "full-native / Native family / soliding-asan",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T20:46:52Z",
+      "completed_at": "2026-12-08T21:05:26Z"
+    },
+    {
+      "id": 147801307088,
+      "name": "full-native / Native family / worldgen",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T20:46:52Z",
+      "completed_at": "2026-12-08T21:11:08Z"
+    },
+    {
+      "id": 147803811415,
+      "name": "full-godot / windows regression shard 0",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T20:50:36Z",
+      "completed_at": "2026-12-08T20:56:35Z"
+    },
+    {
+      "id": 147803811431,
+      "name": "full-godot / windows regression shard 5",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T20:50:35Z",
+      "completed_at": "2026-12-08T20:58:36Z"
+    },
+    {
+      "id": 147803811457,
+      "name": "full-godot / windows regression shard 9",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T20:56:11Z",
+      "completed_at": "2026-12-08T21:02:32Z"
+    },
+    {
+      "id": 147803811481,
+      "name": "full-godot / windows regression shard 16",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:01:50Z",
+      "completed_at": "2026-12-08T21:04:52Z"
+    },
+    {
+      "id": 147803811487,
+      "name": "full-godot / windows regression shard 1",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T20:50:35Z",
+      "completed_at": "2026-12-08T20:59:35Z"
+    },
+    {
+      "id": 147803811508,
+      "name": "full-godot / windows regression shard 13",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T20:59:11Z",
+      "completed_at": "2026-12-08T21:03:36Z"
+    },
+    {
+      "id": 147803811512,
+      "name": "full-godot / windows regression shard 11",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T20:58:00Z",
+      "completed_at": "2026-12-08T21:01:47Z"
+    },
+    {
+      "id": 147803811526,
+      "name": "full-godot / windows regression shard 10",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T20:56:37Z",
+      "completed_at": "2026-12-08T21:00:50Z"
+    },
+    {
+      "id": 147803811543,
+      "name": "full-godot / windows regression shard 3",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T20:50:36Z",
+      "completed_at": "2026-12-08T20:57:57Z"
+    },
+    {
+      "id": 147803811550,
+      "name": "full-godot / windows regression shard 7",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T20:50:36Z",
+      "completed_at": "2026-12-08T21:13:32Z"
+    },
+    {
+      "id": 147803811555,
+      "name": "full-godot / windows regression shard 12",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T20:58:39Z",
+      "completed_at": "2026-12-08T21:02:51Z"
+    },
+    {
+      "id": 147803811588,
+      "name": "full-godot / windows regression shard 2",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T20:50:36Z",
+      "completed_at": "2026-12-08T21:16:59Z"
+    },
+    {
+      "id": 147803811595,
+      "name": "full-godot / windows regression shard 14",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T20:59:38Z",
+      "completed_at": "2026-12-08T21:03:05Z"
+    },
+    {
+      "id": 147803811634,
+      "name": "full-godot / windows regression shard 8",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T20:54:38Z",
+      "completed_at": "2026-12-08T20:59:08Z"
+    },
+    {
+      "id": 147803811676,
+      "name": "full-godot / windows regression shard 4",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T20:50:35Z",
+      "completed_at": "2026-12-08T20:56:07Z"
+    },
+    {
+      "id": 147803811677,
+      "name": "full-godot / windows regression shard 17",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:02:35Z",
+      "completed_at": "2026-12-08T21:05:35Z"
+    },
+    {
+      "id": 147803811945,
+      "name": "full-godot / windows regression shard 15",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:00:53Z",
+      "completed_at": "2026-12-08T21:03:33Z"
+    },
+    {
+      "id": 147803812024,
+      "name": "full-godot / windows regression shard 6",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T20:50:35Z",
+      "completed_at": "2026-12-08T20:54:35Z"
+    },
+    {
+      "id": 147803814756,
+      "name": "full-godot / windows regression shard 18",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:02:54Z",
+      "completed_at": "2026-12-08T21:21:36Z"
+    },
+    {
+      "id": 147803814898,
+      "name": "full-godot / windows regression shard 20",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:03:36Z",
+      "completed_at": "2026-12-08T21:11:37Z"
+    },
+    {
+      "id": 147803814991,
+      "name": "full-godot / windows regression shard 19",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:03:07Z",
+      "completed_at": "2026-12-08T21:05:49Z"
+    },
+    {
+      "id": 147803815042,
+      "name": "full-godot / windows regression shard 21",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:03:39Z",
+      "completed_at": "2026-12-08T21:06:51Z"
+    },
+    {
+      "id": 147803815080,
+      "name": "full-godot / windows regression shard 22",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:04:54Z",
+      "completed_at": "2026-12-08T21:11:22Z"
+    },
+    {
+      "id": 147803815102,
+      "name": "full-godot / windows regression shard 23",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:05:37Z",
+      "completed_at": "2026-12-08T21:09:08Z"
+    },
+    {
+      "id": 147803815161,
+      "name": "full-godot / windows regression shard 25",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:06:54Z",
+      "completed_at": "2026-12-08T21:09:32Z"
+    },
+    {
+      "id": 147803815278,
+      "name": "full-godot / windows regression shard 24",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:05:52Z",
+      "completed_at": "2026-12-08T21:11:53Z"
+    },
+    {
+      "id": 147803815341,
+      "name": "full-godot / windows regression shard 26",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:09:10Z",
+      "completed_at": "2026-12-08T21:19:35Z"
+    },
+    {
+      "id": 147803815381,
+      "name": "full-godot / windows regression shard 27",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:09:35Z",
+      "completed_at": "2026-12-08T21:17:14Z"
+    },
+    {
+      "id": 147803818416,
+      "name": "full-godot / windows regression shard 30",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:11:55Z",
+      "completed_at": "2026-12-08T21:17:38Z"
+    },
+    {
+      "id": 147803818420,
+      "name": "full-godot / windows regression shard 28",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:11:24Z",
+      "completed_at": "2026-12-08T21:20:01Z"
+    },
+    {
+      "id": 147803818675,
+      "name": "full-godot / windows regression shard 32",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:17:02Z",
+      "completed_at": "2026-12-08T21:24:58Z"
+    },
+    {
+      "id": 147803818703,
+      "name": "full-godot / windows regression shard 31",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:13:34Z",
+      "completed_at": "2026-12-08T21:22:49Z"
+    },
+    {
+      "id": 147803819073,
+      "name": "full-godot / windows regression shard 34",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:17:40Z",
+      "completed_at": "2026-12-08T21:20:28Z"
+    },
+    {
+      "id": 147803819091,
+      "name": "full-godot / windows regression shard 33",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:17:17Z",
+      "completed_at": "2026-12-08T21:22:20Z"
+    },
+    {
+      "id": 147803819187,
+      "name": "full-godot / windows regression shard 35",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:19:39Z",
+      "completed_at": "2026-12-08T21:31:40Z"
+    },
+    {
+      "id": 147803819207,
+      "name": "full-godot / windows regression shard 36",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:20:03Z",
+      "completed_at": "2026-12-08T21:25:59Z"
+    },
+    {
+      "id": 147803819223,
+      "name": "full-godot / windows regression shard 29",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:11:39Z",
+      "completed_at": "2026-12-08T21:20:37Z"
+    },
+    {
+      "id": 147803819450,
+      "name": "full-godot / windows regression shard 37",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:20:30Z",
+      "completed_at": "2026-12-08T21:27:18Z"
+    },
+    {
+      "id": 147803821840,
+      "name": "full-godot / windows regression shard 39",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:21:38Z",
+      "completed_at": "2026-12-08T21:23:37Z"
+    },
+    {
+      "id": 147803821919,
+      "name": "full-godot / windows regression shard 38",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:20:39Z",
+      "completed_at": "2026-12-08T21:27:02Z"
+    },
+    {
+      "id": 147803822240,
+      "name": "full-godot / windows regression shard 41",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:22:51Z",
+      "completed_at": "2026-12-08T21:25:47Z"
+    },
+    {
+      "id": 147803822258,
+      "name": "full-godot / windows regression shard 40",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:22:22Z",
+      "completed_at": "2026-12-08T21:25:52Z"
+    },
+    {
+      "id": 147807157693,
+      "name": "full-godot / art workbench graphical smoke",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T20:55:33Z",
+      "completed_at": "2026-12-08T20:56:59Z"
+    },
+    {
+      "id": 147807160025,
+      "name": "full-godot / linux regression shard 3",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T20:55:33Z",
+      "completed_at": "2026-12-08T21:00:04Z"
+    },
+    {
+      "id": 147807160105,
+      "name": "full-godot / linux regression shard 7",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T20:55:34Z",
+      "completed_at": "2026-12-08T21:01:17Z"
+    },
+    {
+      "id": 147807160123,
+      "name": "full-godot / linux regression shard 4",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T20:55:34Z",
+      "completed_at": "2026-12-08T21:00:04Z"
+    },
+    {
+      "id": 147807160127,
+      "name": "full-godot / linux regression shard 2",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T20:55:34Z",
+      "completed_at": "2026-12-08T21:02:43Z"
+    },
+    {
+      "id": 147807160140,
+      "name": "full-godot / linux regression shard 1",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T20:55:33Z",
+      "completed_at": "2026-12-08T21:06:36Z"
+    },
+    {
+      "id": 147807160159,
+      "name": "full-godot / linux regression shard 10",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:00:06Z",
+      "completed_at": "2026-12-08T21:04:54Z"
+    },
+    {
+      "id": 147807160172,
+      "name": "full-godot / linux regression shard 0",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T20:55:34Z",
+      "completed_at": "2026-12-08T20:59:39Z"
+    },
+    {
+      "id": 147807160174,
+      "name": "full-godot / linux regression shard 6",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T20:55:34Z",
+      "completed_at": "2026-12-08T20:58:13Z"
+    },
+    {
+      "id": 147807160178,
+      "name": "full-godot / linux regression shard 9",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T20:59:41Z",
+      "completed_at": "2026-12-08T21:03:14Z"
+    },
+    {
+      "id": 147807160208,
+      "name": "full-godot / linux regression shard 11",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:00:08Z",
+      "completed_at": "2026-12-08T21:03:50Z"
+    },
+    {
+      "id": 147807160231,
+      "name": "full-godot / linux regression shard 13",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:01:03Z",
+      "completed_at": "2026-12-08T21:03:35Z"
+    },
+    {
+      "id": 147807160248,
+      "name": "full-godot / linux regression shard 5",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T20:55:34Z",
+      "completed_at": "2026-12-08T21:00:17Z"
+    },
+    {
+      "id": 147807160406,
+      "name": "full-godot / linux regression shard 15",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:02:46Z",
+      "completed_at": "2026-12-08T21:05:56Z"
+    },
+    {
+      "id": 147807160418,
+      "name": "full-godot / linux regression shard 8",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T20:58:16Z",
+      "completed_at": "2026-12-08T21:01:00Z"
+    },
+    {
+      "id": 147807160459,
+      "name": "full-godot / linux regression shard 14",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:01:20Z",
+      "completed_at": "2026-12-08T21:05:20Z"
+    },
+    {
+      "id": 147807160506,
+      "name": "full-godot / linux regression shard 12",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:00:20Z",
+      "completed_at": "2026-12-08T21:03:42Z"
+    },
+    {
+      "id": 147807160575,
+      "name": "full-godot / linux regression shard 16",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:03:16Z",
+      "completed_at": "2026-12-08T21:07:03Z"
+    },
+    {
+      "id": 147807160632,
+      "name": "full-godot / linux regression shard 17",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:03:38Z",
+      "completed_at": "2026-12-08T21:06:55Z"
+    },
+    {
+      "id": 147807163208,
+      "name": "full-godot / linux regression shard 18",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:03:45Z",
+      "completed_at": "2026-12-08T21:07:31Z"
+    },
+    {
+      "id": 147807163305,
+      "name": "full-godot / linux regression shard 19",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:03:53Z",
+      "completed_at": "2026-12-08T21:06:49Z"
+    },
+    {
+      "id": 147807163565,
+      "name": "full-godot / linux regression shard 20",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:05:00Z",
+      "completed_at": "2026-12-08T21:08:13Z"
+    },
+    {
+      "id": 147807163708,
+      "name": "full-godot / linux regression shard 25",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:06:58Z",
+      "completed_at": "2026-12-08T21:08:59Z"
+    },
+    {
+      "id": 147807163747,
+      "name": "full-godot / linux regression shard 23",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:06:39Z",
+      "completed_at": "2026-12-08T21:08:53Z"
+    },
+    {
+      "id": 147807163787,
+      "name": "full-godot / linux regression shard 26",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:07:06Z",
+      "completed_at": "2026-12-08T21:09:46Z"
+    },
+    {
+      "id": 147807163834,
+      "name": "full-godot / linux regression shard 27",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:07:34Z",
+      "completed_at": "2026-12-08T21:10:46Z"
+    },
+    {
+      "id": 147807163862,
+      "name": "full-godot / linux regression shard 22",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:05:59Z",
+      "completed_at": "2026-12-08T21:08:14Z"
+    },
+    {
+      "id": 147807163868,
+      "name": "full-godot / linux regression shard 21",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:05:24Z",
+      "completed_at": "2026-12-08T21:08:07Z"
+    },
+    {
+      "id": 147807164002,
+      "name": "full-godot / linux regression shard 24",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:06:52Z",
+      "completed_at": "2026-12-08T21:10:38Z"
+    },
+    {
+      "id": 147807166155,
+      "name": "full-godot / linux regression shard 29",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:08:15Z",
+      "completed_at": "2026-12-08T21:11:10Z"
+    },
+    {
+      "id": 147807166190,
+      "name": "full-godot / linux regression shard 28",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:08:10Z",
+      "completed_at": "2026-12-08T21:11:02Z"
+    },
+    {
+      "id": 147807166564,
+      "name": "full-godot / linux regression shard 30",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:08:16Z",
+      "completed_at": "2026-12-08T21:11:44Z"
+    },
+    {
+      "id": 147807166693,
+      "name": "full-godot / linux regression shard 31",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:08:55Z",
+      "completed_at": "2026-12-08T21:11:09Z"
+    },
+    {
+      "id": 147807166849,
+      "name": "full-godot / linux regression shard 34",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:10:41Z",
+      "completed_at": "2026-12-08T21:13:19Z"
+    },
+    {
+      "id": 147807166852,
+      "name": "full-godot / linux regression shard 32",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:09:02Z",
+      "completed_at": "2026-12-08T21:12:24Z"
+    },
+    {
+      "id": 147807166908,
+      "name": "full-godot / linux regression shard 33",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:09:49Z",
+      "completed_at": "2026-12-08T21:12:56Z"
+    },
+    {
+      "id": 147807167009,
+      "name": "full-godot / linux regression shard 35",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:10:49Z",
+      "completed_at": "2026-12-08T21:14:46Z"
+    },
+    {
+      "id": 147807167285,
+      "name": "full-godot / linux regression shard 36",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:11:05Z",
+      "completed_at": "2026-12-08T21:15:23Z"
+    },
+    {
+      "id": 147807168422,
+      "name": "full-godot / linux regression shard 37",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:11:11Z",
+      "completed_at": "2026-12-08T21:30:07Z"
+    },
+    {
+      "id": 147807169161,
+      "name": "full-godot / linux regression shard 38",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:11:12Z",
+      "completed_at": "2026-12-08T21:14:14Z"
+    },
+    {
+      "id": 147807169316,
+      "name": "full-godot / linux regression shard 39",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:11:47Z",
+      "completed_at": "2026-12-08T21:14:25Z"
+    },
+    {
+      "id": 147807169585,
+      "name": "full-godot / linux regression shard 40",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:12:26Z",
+      "completed_at": "2026-12-08T21:27:03Z"
+    },
+    {
+      "id": 147807169743,
+      "name": "full-godot / linux regression shard 41",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:12:58Z",
+      "completed_at": "2026-12-08T21:16:05Z"
+    },
+    {
+      "id": 147807169912,
+      "name": "full-godot / linux regression shard 42",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:13:22Z",
+      "completed_at": "2026-12-08T21:16:43Z"
+    },
+    {
+      "id": 147807169969,
+      "name": "full-godot / linux regression shard 44",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:14:27Z",
+      "completed_at": "2026-12-08T21:19:42Z"
+    },
+    {
+      "id": 147807170081,
+      "name": "full-godot / linux regression shard 43",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:14:17Z",
+      "completed_at": "2026-12-08T21:15:45Z"
+    },
+    {
+      "id": 147817685683,
+      "name": "full-native / native",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:11:11Z",
+      "completed_at": "2026-12-08T21:12:16Z"
+    },
+    {
+      "id": 147830548305,
+      "name": "full-godot / linux x86_64",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:30:10Z",
+      "completed_at": "2026-12-08T21:32:08Z"
+    },
+    {
+      "id": 147831601837,
+      "name": "full-godot / retained execution and physical timing history",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:31:43Z",
+      "completed_at": "2026-12-08T21:33:52Z"
+    },
+    {
+      "id": 147831602000,
+      "name": "full-godot / windows sharded execution coverage",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_attempt": 1,
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "started_at": "2026-12-08T21:31:43Z",
+      "completed_at": "2026-12-08T21:32:46Z"
+    }
+  ],
+  "actual_failed_original": {
+    "job": 147803811415,
+    "test": "test_workbench_water_composition_native",
+    "elapsed_seconds": 152.156,
+    "exit_code": 1,
+    "checks": 6,
+    "failures": 4,
+    "executed": 15,
+    "assigned": 15,
+    "windows_total_applicable": 671
+  },
+  "actual_aggregate_refusal": {
+    "job": 147831602000,
+    "predicate": "Latest execution not successful: full-godot / windows regression shard 0 (status=completed, conclusion=failure)",
+    "status": "failure"
+  },
+  "linux_aggregate": {
+    "job": 147830548305,
+    "status": "passed",
+    "case_count": 705,
+    "source_tree": "93d62fc4cb7436d8690ed5b91daaa82dd3882b71"
+  },
+  "source_admission": false,
+  "merged": false,
+  "physical_acceptance": false,
+  "artifact_readback_scope": "Original Water archive independently acquired and rehashed before outage. Mature/Megaflora peer raw-log and archive scopes retained separately. This final complete-page provider ledger does not assert independent byte rehashing of all109 job artifacts.",
+  "observed_terminal_utc": "2026-12-08T21:32:46Z"
+}

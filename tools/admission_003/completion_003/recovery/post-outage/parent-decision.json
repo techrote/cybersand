@@ -1,0 +1,130 @@
+{
+  "schema": "cybersand.completion003.parent-post-outage-decision.v1",
+  "recorded_utc": "2026-12-08 21:52:35 UTC",
+  "principal": {
+    "source": "42a4b55a0b338343828af2b3d6aa4424dd03cacb",
+    "tree": "caf3582411574edf0676711acf48a93612afc352",
+    "branch": "integration/cumulative-foundation-performance-closure-002",
+    "state": "open",
+    "draft": true,
+    "merged": false
+  },
+  "candidate": {
+    "source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+    "tree": "93d62fc4cb7436d8690ed5b91daaa82dd3882b71"
+  },
+  "selected_child": {
+    "source": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+    "tree": "009cde4ce9ccbf78ab95c74090cb088d5d1276bc",
+    "selected_run": 48167225961,
+    "fresh_dispatch_source": "6a569410a86e46730b327c9b19a5f890bf8f8adf",
+    "preflights_complete": false,
+    "publication_complete": false
+  },
+  "prior_recovery": {
+    "name": "CYBERSAND-COMPLETION003-Recovery.zip",
+    "version": 6,
+    "bytes": 246726112,
+    "sha256": "01e6496f3c5ad0eacb8546b571499744c8709eea79eff5ce7200da65f76b9247",
+    "manifest_sha256": "08de78a4b1d8c44703a1ae28ba73c7873724f82154f77111dcd73b3a6c38f9e4",
+    "files": 12966,
+    "evidence_files": 12332,
+    "heads": 53,
+    "library_file_id": "libfile_afc9cb58cfc08191941314db213bc61f",
+    "post_outage_data_in_prior_recovery": false
+  },
+  "N_full": {
+    "run": 48157460753,
+    "attempt": 1,
+    "jobs": 109,
+    "success": 104,
+    "failure": 2,
+    "skipped": 3,
+    "linux_aggregate": "success",
+    "windows_aggregate": "failure",
+    "failed_application": "original Water startup: submitted12.754s, returned149.387s, process152.156s; unchanged90s readiness;6checks/4failures",
+    "mature": {
+      "windows": {
+        "job": 147803811550,
+        "checks": 1886,
+        "failures": 0,
+        "natural_shutdown": true
+      },
+      "linux": {
+        "job": 147807169585,
+        "checks": 1889,
+        "failures": 0,
+        "natural_shutdown": true
+      }
+    },
+    "megaflora": {
+      "windows": {
+        "job": 147803814756,
+        "checks": 1871,
+        "failures": 0
+      },
+      "linux": {
+        "job": 147807168422,
+        "checks": 1871,
+        "failures": 0
+      }
+    },
+    "exact_original_case_process_seconds_independently_observed": false
+  },
+  "comparisons": {
+    "selected_landscape_windows": {
+      "run": 48155284755,
+      "actual_common_application_source": "d778cb70a7fbbf13ad2acbd682fe5808dc43e1fb",
+      "native_sources": [
+        "42a4b55a0b338343828af2b3d6aa4424dd03cacb",
+        "5feaf97c9bde0525b360bbb3f25a978d75aaddc6"
+      ],
+      "play_improvement_percent": 16.25,
+      "original_controls_passed": 4,
+      "checks_each": 653,
+      "scope": "Selected headless Megatransect only; actual common application checkout; not full exact-N application admission"
+    },
+    "selected_landscape_linux": {
+      "run": 48148211572,
+      "play_improvement_percent": 13.49,
+      "scope": "Selected headless Megatransect only"
+    },
+    "full_mature_linux": {
+      "run": 48150159922,
+      "seconds": [
+        676.786,
+        665.594,
+        668.546,
+        669.251
+      ],
+      "meaningful_speed_gain_established": false,
+      "variable_response_populations": true
+    },
+    "full_mature_windows": {
+      "run": 48159162843,
+      "status": "in_progress_at_snapshot",
+      "original_watchdog_each_seconds": 1200
+    }
+  },
+  "unchanged_open_requirements": [
+    "Repeatable original Mature across default and complete-shader controls",
+    "Reliable original complete/fallback/Water startup",
+    "Full successful campaign and genuine aggregates at one final source",
+    "Original dated scientific policy-hash and two47-suite expectations; no baseline waiver",
+    "Same-final-source complete publication/selection/delivery qualification after any candidate change",
+    "Actual physical owner acceptance"
+  ],
+  "owner_batch": {
+    "source": "42a4b55a0b338343828af2b3d6aa4424dd03cacb",
+    "name": "CYBERSAND-Windows-Acceptance.zip",
+    "bytes": 41444,
+    "sha256": "cd07206cfe047b61c36382e81940425b9e8c832fef22d1fcc356e2d53ada93ea",
+    "library_file_id": "libfile_d8dd412675548191b02ffc000f432ba0",
+    "executed_on_owner_hardware": false,
+    "valid_for_N": false
+  },
+  "admission": false,
+  "ready": false,
+  "merge": false,
+  "physical_acceptance": false
+}

@@ -1,0 +1,37 @@
+{
+  "schema": "cybersand.completion003.selection-local-review-metadata.v1",
+  "local_commit": "73aedfc248b8b547afe1ed13c86667a616c12067",
+  "local_tree": "009cde4ce9ccbf78ab95c74090cb088d5d1276bc",
+  "actual_published_commit": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+  "specialist1": {
+    "status": "PASS",
+    "tests": 18,
+    "receipt_path": "/dev/shm/cybersand-n-selection-independent-review.json",
+    "receipt_bytes": 1421,
+    "receipt_sha256": "80c0c9590b257a6c21aaf19b6b169205882e1d9e74aae17083cfdd707560ffe0",
+    "exact_copy_before_outage": "evidence/publication/candidate-n/selection/specialist1-independent-review.json",
+    "findings": "Exact isolated ref/tree leases, original workflow hash, selected manifest seal, one persisted POST with no uncertain retry, and complete duplicate inventory preserved. Both actual native artifact IDs/digests match authenticated N producers. Backend/history entries unchanged.",
+    "failed_scratch_write": "ENOSPC; partial n-selection-dispatch-independent-review.json is not credited"
+  },
+  "original_full_compatibility": {
+    "status": "PASS",
+    "exit_code": 0,
+    "protected_sources": 37,
+    "stdout_bytes": 68546,
+    "stdout_sha256": "5be1ac97ffad0d1272431b1e34e0402b8e8583a4d904efe4cfbd473da67705e5",
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "specialist3_child_validation_sha256": "7a6f136aaad182ec067250c93ee8e48eced685ad91fbedebbbd00318e8df003f",
+  "other_actual_local_checks": [
+    "18 adversaries passed",
+    "actionlint1.7.12 passed",
+    "original provider policy passed",
+    "original scheduling policy passed",
+    "actual committed dispatch support identity passed",
+    "original full163/compiled153 runtime custody passed for both platforms at exact application-child source"
+  ],
+  "local_raw_files_current_access": false,
+  "reason": "The execution environment became unavailable after these exact results and hashes were observed. This metadata report does not reconstruct the unavailable original raw review or child logs.",
+  "new_remote_code_qualification_claim": false
+}

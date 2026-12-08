@@ -1,0 +1,388 @@
+{
+  "run_id": 48157460753,
+  "attempt": 1,
+  "total_jobs": 109,
+  "actual_mature_jobs": [
+    {
+      "id": 147803811550,
+      "run_id": 48157460753,
+      "workflow_name": "Cumulative foundation original complete population",
+      "head_branch": "codex/admission-003-completion-003-wave-integration",
+      "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48157460753",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOUHiL-88AAAAiacsu3g",
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/147803811550",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/48157460753/job/147803811550",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-08T20:50:33Z",
+      "started_at": "2026-12-08T20:50:36Z",
+      "completed_at": "2026-12-08T21:13:32Z",
+      "name": "full-godot / windows regression shard 7",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-08T20:50:37Z",
+          "completed_at": "2026-12-08T20:50:38Z"
+        },
+        {
+          "name": "Download official Windows Godot archive",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-08T20:50:38Z",
+          "completed_at": "2026-12-08T20:50:41Z"
+        },
+        {
+          "name": "Check out exact tested source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-08T20:50:41Z",
+          "completed_at": "2026-12-08T20:51:33Z"
+        },
+        {
+          "name": "Select Python 3.12",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-08T20:51:33Z",
+          "completed_at": "2026-12-08T20:51:33Z"
+        },
+        {
+          "name": "Download exact Windows Rapier producer payload",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-08T20:51:33Z",
+          "completed_at": "2026-12-08T20:51:37Z"
+        },
+        {
+          "name": "Verify committed Windows Rapier bytes and producer custody",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-08T20:51:37Z",
+          "completed_at": "2026-12-08T20:51:38Z"
+        },
+        {
+          "name": "Download same-run source-built Windows candidate",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-08T20:51:38Z",
+          "completed_at": "2026-12-08T20:51:40Z"
+        },
+        {
+          "name": "Verify and install candidate without changing retained provenance",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-08T20:51:40Z",
+          "completed_at": "2026-12-08T20:51:40Z"
+        },
+        {
+          "name": "Validate Windows execution harness",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 9,
+          "started_at": "2026-12-08T20:51:40Z",
+          "completed_at": "2026-12-08T20:51:40Z"
+        },
+        {
+          "name": "Verify retained runtime and execute every applicable Windows case",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-08T20:51:40Z",
+          "completed_at": "2026-12-08T21:13:26Z"
+        },
+        {
+          "name": "Prove internal watchdog observes a synchronously blocked Windows main thread",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 11,
+          "started_at": "2026-12-08T21:13:26Z",
+          "completed_at": "2026-12-08T21:13:26Z"
+        },
+        {
+          "name": "Retain actual Windows execution evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-08T21:13:26Z",
+          "completed_at": "2026-12-08T21:13:28Z"
+        },
+        {
+          "name": "Post Select Python 3.12",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-08T21:13:28Z",
+          "completed_at": "2026-12-08T21:13:28Z"
+        },
+        {
+          "name": "Post Check out exact tested source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24,
+          "started_at": "2026-12-08T21:13:28Z",
+          "completed_at": "2026-12-08T21:13:29Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-12-08T21:13:29Z",
+          "completed_at": "2026-12-08T21:13:29Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/147803811550",
+      "labels": [
+        "windows-2022"
+      ],
+      "runner_id": 1000203713,
+      "runner_name": "GitHub Actions 1000203713",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 147807169585,
+      "run_id": 48157460753,
+      "workflow_name": "Cumulative foundation original complete population",
+      "head_branch": "codex/admission-003-completion-003-wave-integration",
+      "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48157460753",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOUHiL-88AAAAiaf5sMQ",
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/147807169585",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/48157460753/job/147807169585",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-08T20:55:31Z",
+      "started_at": "2026-12-08T21:12:26Z",
+      "completed_at": "2026-12-08T21:27:03Z",
+      "name": "full-godot / linux regression shard 40",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-08T21:12:27Z",
+          "completed_at": "2026-12-08T21:12:29Z"
+        },
+        {
+          "name": "Check out exact source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-08T21:12:29Z",
+          "completed_at": "2026-12-08T21:13:05Z"
+        },
+        {
+          "name": "Restore exact Linux runtime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-08T21:13:05Z",
+          "completed_at": "2026-12-08T21:13:08Z"
+        },
+        {
+          "name": "Verify and install runtime artifact",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-08T21:13:08Z",
+          "completed_at": "2026-12-08T21:13:09Z"
+        },
+        {
+          "name": "Prepare exact Godot runtime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-08T21:13:09Z",
+          "completed_at": "2026-12-08T21:13:11Z"
+        },
+        {
+          "name": "Prove internal watchdog observes a synchronously blocked Linux main thread",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 6,
+          "started_at": "2026-12-08T21:13:11Z",
+          "completed_at": "2026-12-08T21:13:11Z"
+        },
+        {
+          "name": "Install software rendering display",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-08T21:13:11Z",
+          "completed_at": "2026-12-08T21:13:11Z"
+        },
+        {
+          "name": "Run isolated regression shard with actual rendered-pixel tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-08T21:13:11Z",
+          "completed_at": "2026-12-08T21:27:00Z"
+        },
+        {
+          "name": "Retain shard evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-08T21:27:00Z",
+          "completed_at": "2026-12-08T21:27:02Z"
+        },
+        {
+          "name": "Post Check out exact source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-08T21:27:02Z",
+          "completed_at": "2026-12-08T21:27:02Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-08T21:27:02Z",
+          "completed_at": "2026-12-08T21:27:02Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/147807169585",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000203788,
+      "runner_name": "GitHub Actions 1000203788",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ],
+  "previously_misidentified_linux_job": {
+    "id": 147807160105,
+    "run_id": 48157460753,
+    "workflow_name": "Cumulative foundation original complete population",
+    "head_branch": "codex/admission-003-completion-003-wave-integration",
+    "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48157460753",
+    "run_attempt": 1,
+    "node_id": "CR_kwDOUHiL-88AAAAiaf5HKQ",
+    "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/147807160105",
+    "html_url": "https://github.com/techrote/cybersand/actions/runs/48157460753/job/147807160105",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-08T20:55:31Z",
+    "started_at": "2026-12-08T20:55:34Z",
+    "completed_at": "2026-12-08T21:01:17Z",
+    "name": "full-godot / linux regression shard 7",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-08T20:55:35Z",
+        "completed_at": "2026-12-08T20:55:36Z"
+      },
+      {
+        "name": "Check out exact source",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-08T20:55:36Z",
+        "completed_at": "2026-12-08T20:56:43Z"
+      },
+      {
+        "name": "Restore exact Linux runtime",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-08T20:56:43Z",
+        "completed_at": "2026-12-08T20:56:47Z"
+      },
+      {
+        "name": "Verify and install runtime artifact",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-08T20:56:47Z",
+        "completed_at": "2026-12-08T20:56:48Z"
+      },
+      {
+        "name": "Prepare exact Godot runtime",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-08T20:56:48Z",
+        "completed_at": "2026-12-08T20:56:51Z"
+      },
+      {
+        "name": "Prove internal watchdog observes a synchronously blocked Linux main thread",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 6,
+        "started_at": "2026-12-08T20:56:51Z",
+        "completed_at": "2026-12-08T20:56:51Z"
+      },
+      {
+        "name": "Install software rendering display",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-12-08T20:56:51Z",
+        "completed_at": "2026-12-08T20:56:51Z"
+      },
+      {
+        "name": "Run isolated regression shard with actual rendered-pixel tests",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8,
+        "started_at": "2026-12-08T20:56:51Z",
+        "completed_at": "2026-12-08T21:01:12Z"
+      },
+      {
+        "name": "Retain shard evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9,
+        "started_at": "2026-12-08T21:01:12Z",
+        "completed_at": "2026-12-08T21:01:14Z"
+      },
+      {
+        "name": "Post Check out exact source",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 18,
+        "started_at": "2026-12-08T21:01:14Z",
+        "completed_at": "2026-12-08T21:01:14Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 19,
+        "started_at": "2026-12-08T21:01:14Z",
+        "completed_at": "2026-12-08T21:01:14Z"
+      }
+    ],
+    "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/147807160105",
+    "labels": [
+      "ubuntu-24.04"
+    ],
+    "runner_id": 1000203725,
+    "runner_name": "GitHub Actions 1000203725",
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions"
+  },
+  "correction": "Linux shard40 is the original Mature population. Linux shard7 was an incorrect narrative attribution and is not credited as Mature evidence."
+}

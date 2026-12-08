@@ -1,0 +1,51 @@
+{
+  "schema": "cybersand.s1.selected-child-fresh-dispatch-review.v1",
+  "verdict": "Source and custody review PASS; hosted 33-test execution is required before its single POST. No local tests or actionlint were executable during the outage.",
+  "sources": {
+    "helper": {
+      "bytes": 12841,
+      "sha256": "84f7d55502d57edd836a553829a7cd4949f67099343e3b9e7b22e953f93c8547"
+    },
+    "test": {
+      "bytes": 12286,
+      "sha256": "819fe1a98366eb5fe30104533de7f19b116db5a10c74931f0dba8a103f023f23"
+    },
+    "workflow": {
+      "bytes": 2340,
+      "sha256": "7aaeeb7e69f88558a65d2b1dbafc4c03996a8141b59d0f89e9655421c3987681"
+    }
+  },
+  "authored_test_count": 33,
+  "actual_target": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+  "target_tree": "009cde4ce9ccbf78ab95c74090cb088d5d1276bc",
+  "independent_remote_checks": {
+    "original_workflow": {
+      "bytes": 54689,
+      "sha256": "b5f2a588e60d800f8e6c33b8cc5dbab8ae6ab1211d39df8cdc37ff9fd824b026"
+    },
+    "selected_run_id": 48167225961,
+    "selected_attempt": 1,
+    "selected_workflow_id": 442416207,
+    "selected_mode_native_job": 147835252926,
+    "selected_mode_native_conclusion": "skipped",
+    "selected_jobs_observed": 4,
+    "selected_qualification_complete": false,
+    "original_selected_mode_predicate_found_exactly_once": true,
+    "target_ref_still_pinned": true
+  },
+  "reviewed": [
+    "Own observer checkout source/tree remains separate from immutable requested target source/tree.",
+    "All five support paths equal their committed bytes; original workflow and runtime-selection hashes are sealed at observer and target.",
+    "Only the one exact selected-mode run is allowed; complete prior inventory is checked twice before the POST and any additional target run refuses.",
+    "Known selected run, attempt, workflow, head, branch, repository and exact native skip job join the authenticated original YAML mode condition.",
+    "One explicit use_committed_selection=false request is persisted with its hash and write_attempted receipt before POST; exceptions/nonzero outcomes never retry.",
+    "Before/after exact target ref leases and immutable target Git tree are checked; newly observed dispatches cannot be called qualification.",
+    "Git calls have30-second limits; ten provider reads and POST each60. The16-minute composed request envelope fits18-minute step;25 total declared steps fit30-minute job.",
+    "Job-scoped actions write only; no target/principal/relay mutation and no publication acceptance."
+  ],
+  "execution_limitations": [
+    "The33 authored Python adversaries have not been replayed locally after this outage.",
+    "The workflow tests run before the POST; failure must prevent dispatch.",
+    "The existing selected run remains in progress and is not accepted as a passed prerequisite."
+  ]
+}

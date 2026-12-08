@@ -1,0 +1,163 @@
+{
+  "schema": "cybersand.completion003.original-native-provider-readback.v1",
+  "source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+  "tree": "93d62fc4cb7436d8690ed5b91daaa82dd3882b71",
+  "run_id": 48157460753,
+  "attempt": 1,
+  "suites": [
+    {
+      "suite": "native-normal",
+      "job_id": 147801307016,
+      "artifact_id": 16214794458,
+      "actual_terminal": "passed",
+      "family_process_seconds": 920.939,
+      "family_exit_code": 0,
+      "core_test_count": 198,
+      "source_and_tree_printed_in_original_evidence": true,
+      "source_delta_paths": [],
+      "artifact_upload": {
+        "size": 49302,
+        "sha256": "80d1cca10a8132dda98cf7d66b568820344403bbecd477da6373a12fd6fdd322",
+        "independent_zip_download_rehash": false
+      },
+      "decoded_provider_log": {
+        "bytes": 91012,
+        "sha256": "0ef63a0c674eeced4b6379a3e16cf5f13a4cab680a487e5d2c38c23516067e3a"
+      },
+      "original_archive_reader_replayed_by_specialist_after_outage": false
+    },
+    {
+      "suite": "asan-ubsan",
+      "job_id": 147801307066,
+      "artifact_id": 16215070744,
+      "actual_terminal": "passed",
+      "family_process_seconds": 800.082,
+      "family_exit_code": 0,
+      "core_test_count": 198,
+      "source_and_tree_printed_in_original_evidence": true,
+      "source_delta_paths": [],
+      "artifact_upload": {
+        "size": 34466,
+        "sha256": "58d68eae0d9ded42167a24b8d7e598afff9d6f1f3a4407e050395c828cfb61fe",
+        "independent_zip_download_rehash": false
+      },
+      "decoded_provider_log": {
+        "bytes": 90165,
+        "sha256": "9e356a3c1a235d5765f713ccf3e793d8702deb7765939e5273b751f17f4880d1"
+      },
+      "original_archive_reader_replayed_by_specialist_after_outage": false
+    },
+    {
+      "suite": "tsan",
+      "job_id": 147801306966,
+      "artifact_id": 16215029722,
+      "actual_terminal": "passed",
+      "family_process_seconds": 1128.507,
+      "family_exit_code": 0,
+      "core_test_count": 198,
+      "source_and_tree_printed_in_original_evidence": true,
+      "source_delta_paths": [],
+      "artifact_upload": {
+        "size": 32810,
+        "sha256": "ad48bb957c1bbeec14c0e8ac2a4acbd4221452f591c66d108a4ba4f56c48a6cd",
+        "independent_zip_download_rehash": false
+      },
+      "decoded_provider_log": {
+        "bytes": 74232,
+        "sha256": "0840634d216ae96606370b28b59077652bbcffbaa15b59036b7e5b8d7fba494f"
+      },
+      "original_archive_reader_replayed_by_specialist_after_outage": false
+    },
+    {
+      "suite": "soliding-normal",
+      "job_id": 147801307017,
+      "artifact_id": 16213886743,
+      "actual_terminal": "passed",
+      "family_process_seconds": 114.543,
+      "family_exit_code": 0,
+      "core_test_count": null,
+      "source_and_tree_printed_in_original_evidence": true,
+      "source_delta_paths": [],
+      "artifact_upload": {
+        "size": 85822,
+        "sha256": "0e978f9b13106766ac362fc0edb5ae0eb0c36977ab8c2b5b5a528cd6b2300034",
+        "independent_zip_download_rehash": false
+      },
+      "decoded_provider_log": {
+        "bytes": 55192,
+        "sha256": "83488a6444fc34f59c9c763f80caf9e4cbfad4a5a180ebf99ead69ca65f32715"
+      },
+      "original_archive_reader_replayed_by_specialist_after_outage": false
+    },
+    {
+      "suite": "soliding-asan",
+      "job_id": 147801307086,
+      "artifact_id": 16216200603,
+      "actual_terminal": "passed",
+      "family_process_seconds": 1084.114,
+      "family_exit_code": 0,
+      "core_test_count": null,
+      "source_and_tree_printed_in_original_evidence": true,
+      "source_delta_paths": [],
+      "artifact_upload": {
+        "size": 22489,
+        "sha256": "9637963ab80e5c73c0101c4c1befeaf123a64bee521e76c5e9aae9301972a262",
+        "independent_zip_download_rehash": false
+      },
+      "decoded_provider_log": {
+        "bytes": 50427,
+        "sha256": "00e70bfeca73831e89df0c1aa23a422c5452da8e39dd13fe98d9f96c972a3a38"
+      },
+      "original_archive_reader_replayed_by_specialist_after_outage": false
+    },
+    {
+      "suite": "presentation-domain",
+      "job_id": 147801307060,
+      "artifact_id": 16213073077,
+      "actual_terminal": "passed",
+      "family_process_seconds": 8.027,
+      "family_exit_code": 0,
+      "core_test_count": null,
+      "source_and_tree_printed_in_original_evidence": true,
+      "source_delta_paths": [],
+      "artifact_upload": {
+        "size": 12829,
+        "sha256": "8f9438ac10efe071c9a06ff2e33b762d2f8a4012720e8136211a823217513d46",
+        "independent_zip_download_rehash": false
+      },
+      "decoded_provider_log": {
+        "bytes": 31292,
+        "sha256": "ec1b54f89f496c582e637072f9fbe183cc42104f378e9d7539060f5943a33e4f"
+      },
+      "original_archive_reader_replayed_by_specialist_after_outage": false
+    },
+    {
+      "suite": "worldgen",
+      "job_id": 147801307088,
+      "artifact_id": 16214174741,
+      "actual_terminal": "passed",
+      "family_process_seconds": 1416.296,
+      "family_exit_code": 0,
+      "core_test_count": null,
+      "source_and_tree_printed_in_original_evidence": true,
+      "source_delta_paths": [],
+      "artifact_upload": {
+        "size": 181222,
+        "sha256": "ce144029e55bf120803df7caa10e6467e8122b83077db09a84d6f47537fa9353",
+        "independent_zip_download_rehash": false
+      },
+      "decoded_provider_log": {
+        "bytes": 224120,
+        "sha256": "94a409d848b8d9c3ec7ce85d1105da71388b186b1b7fc47df4a84fec548403e6"
+      },
+      "original_archive_reader_replayed_by_specialist_after_outage": false
+    }
+  ],
+  "scope": "Actual original native family terminals and printed evidence source/tree/upload joins independently read from decoded provider logs. This is not a new download/rehash or replay of the original ZIP reader during the executor outage.",
+  "observer_initial_refusal": {
+    "reason": "The new remote observer initially searched for source_commit, while original evidence uses a different actual source key. No source join or gate was accepted by that failed observer.",
+    "schema_assumption_rejected": true
+  },
+  "historical_spill47_and_dated_policy_failures_waived": false,
+  "full_application_admission": false
+}

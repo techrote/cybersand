@@ -1,0 +1,46 @@
+{
+  "schema": "cybersand.exact-recorded-edit-replay.v1",
+  "base_source": "42a4b55a0b338343828af2b3d6aa4424dd03cacb",
+  "edits": [
+    [
+      "const VapourSourceCertificate = preload(\"res://scripts/vapour_source_certificate.gd\")",
+      "const VapourSourceCertificate = preload(\"res://scripts/vapour_source_certificate.gd\")\nconst EmissionPresentationReuse = preload(\"res://scripts/emission_presentation_reuse.gd\")"
+    ],
+    [
+      "var _vapour_source_certificate := VapourSourceCertificate.new()",
+      "var _vapour_source_certificate := VapourSourceCertificate.new()\nvar _emission_presentation_reuse := EmissionPresentationReuse.new()"
+    ],
+    [
+      "material_appearance_program = _palette_static_region.create_program_texture(CyberMaterialAppearanceLut.create_program_image()) \\\n\t\tif _palette_static_region_requested else CyberMaterialAppearanceLut.create_program_texture()",
+      "material_appearance_program = _emission_presentation_reuse.create_program_texture(\n\t\tCyberMaterialAppearanceLut.create_program_image(),\n\t\t_palette_static_region if _palette_static_region_requested else null)"
+    ],
+    [
+      "\t_palette_domain_certificate.retire()\n\t_palette_static_region.retire()",
+      "\t_emission_presentation_reuse.retire()\n\t_palette_domain_certificate.retire()\n\t_palette_static_region.retire()"
+    ],
+    [
+      "\tresult[\"palette_static_region\"] = _palette_static_region.status()",
+      "\tresult[\"palette_static_region\"] = _palette_static_region.status()\n\tresult[\"emission_reuse\"] = _emission_presentation_reuse.status()"
+    ],
+    [
+      "\t_palette_presentation_cache.disable(\"material_domain_revoked\")",
+      "\t_palette_presentation_cache.disable(\"material_domain_revoked\")\n\t_emission_presentation_reuse.refuse(\"material_domain_revoked\")"
+    ],
+    [
+      "\t_update_palette_material_domain()\n\tif not _palette_static_region_requested",
+      "\t_update_palette_material_domain()\n\t_emission_presentation_reuse.guard(glow_viewport, glow_source, glow_source_shader,\n\t\t_palette_domain_certificate, texture, previous_texture,\n\t\tglow_enabled and not _initial_workbench_presentation_pending,\n\t\t_palette_domain_owner_supported() and world_view != null and world_view.is_visible_in_tree()\n\t\tand is_instance_valid(glow_overlay) and is_instance_valid(glow_viewport)\n\t\tand glow_overlay.texture == glow_viewport.get_texture())\n\tif not _palette_static_region_requested"
+    ],
+    [
+      "func set_glow_enabled(enabled: bool) -> void:\n\tglow_enabled = enabled",
+      "func set_glow_enabled(enabled: bool) -> void:\n\tglow_enabled = enabled\n\t_emission_presentation_reuse.set_enabled(enabled and not _initial_workbench_presentation_pending)"
+    ]
+  ],
+  "result": {
+    "path": "godot/scripts/main.gd",
+    "bytes": 486587,
+    "sha256": "00571dd8292c4cce538a50c7ebd8fda16139d1bad8d80f6153bc96ad1a01ba16",
+    "recoverable": true,
+    "method": "Eight exact recorded textual edits replayed against the authenticated public G file, each matched once; resulting bytes/hash exactly equal the pre-outage independently recorded file.",
+    "evidence_path": "tools/admission_003/completion_003/recovery/post-outage/mature/unqualified-emission-draft-main.gd.txt"
+  }
+}

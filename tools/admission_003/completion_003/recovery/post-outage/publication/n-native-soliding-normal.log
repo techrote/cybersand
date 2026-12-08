@@ -1,0 +1,585 @@
+﻿2026-12-08T20:46:53.0851754Z Current runner version: '2.338.2'
+2026-12-08T20:46:53.0874919Z ##[group]Runner Image Provisioner
+2026-12-08T20:46:53.0875754Z Hosted Compute Agent
+2026-12-08T20:46:53.0876349Z Version: 20261111.635
+2026-12-08T20:46:53.0876930Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-08T20:46:53.0877587Z Build Date: 2026-11-11T01:49:01Z
+2026-12-08T20:46:53.0878235Z Worker ID: {ea76c69c-30d1-495e-9ec1-66df23eef389}
+2026-12-08T20:46:53.0878866Z Region: westus
+2026-12-08T20:46:53.0879368Z Cloud: Azure
+2026-12-08T20:46:53.0879892Z ##[endgroup]
+2026-12-08T20:46:53.0881393Z ##[group]Operating System
+2026-12-08T20:46:53.0882044Z Ubuntu
+2026-12-08T20:46:53.0882519Z 24.04.5
+2026-12-08T20:46:53.0882996Z LTS
+2026-12-08T20:46:53.0883499Z ##[endgroup]
+2026-12-08T20:46:53.0883996Z ##[group]Runner Image
+2026-12-08T20:46:53.0884556Z Image: ubuntu-24.04
+2026-12-08T20:46:53.0885120Z Version: 20261129.29.1
+2026-12-08T20:46:53.0886299Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-08T20:46:53.0887671Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-08T20:46:53.0888527Z ##[endgroup]
+2026-12-08T20:46:53.0889733Z ##[group]GITHUB_TOKEN Permissions
+2026-12-08T20:46:53.0892301Z Actions: read
+2026-12-08T20:46:53.0892860Z Contents: read
+2026-12-08T20:46:53.0893362Z Metadata: read
+2026-12-08T20:46:53.0893914Z PullRequests: read
+2026-12-08T20:46:53.0894447Z ##[endgroup]
+2026-12-08T20:46:53.0896781Z Secret source: Actions
+2026-12-08T20:46:53.0897627Z Cache mode: write
+2026-12-08T20:46:53.0898238Z Prepare workflow directory
+2026-12-08T20:46:53.1259125Z Prepare all required actions
+2026-12-08T20:46:53.1329223Z Getting action download info
+2026-12-08T20:46:53.4746004Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+2026-12-08T20:46:53.5547290Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-08T20:46:53.7261530Z Uses: techrote/cybersand/.github/workflows/native.yml@refs/heads/codex/admission-003-completion-003-wave-integration (5feaf97c9bde0525b360bbb3f25a978d75aaddc6)
+2026-12-08T20:46:53.7266066Z Complete job name: full-native / Native family / soliding-normal
+2026-12-08T20:46:53.8005238Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2026-12-08T20:46:53.8006245Z with:
+2026-12-08T20:46:53.8006796Z   repository: techrote/cybersand
+2026-12-08T20:46:53.8010864Z   token: ***
+2026-12-08T20:46:53.8011409Z   ssh-strict: true
+2026-12-08T20:46:53.8011885Z   ssh-user: git
+2026-12-08T20:46:53.8012354Z   persist-credentials: true
+2026-12-08T20:46:53.8012901Z   clean: true
+2026-12-08T20:46:53.8013380Z   sparse-checkout-cone-mode: true
+2026-12-08T20:46:53.8013931Z   fetch-depth: 1
+2026-12-08T20:46:53.8014431Z   fetch-tags: false
+2026-12-08T20:46:53.8014911Z   show-progress: true
+2026-12-08T20:46:53.8015423Z   lfs: false
+2026-12-08T20:46:53.8015885Z   submodules: false
+2026-12-08T20:46:53.8016380Z   set-safe-directory: true
+2026-12-08T20:46:53.8017214Z env:
+2026-12-08T20:46:53.8017675Z   CYBERSAND_CI_WATCHDOG_SCALE: 1
+2026-12-08T20:46:53.8018231Z   CC: gcc-13
+2026-12-08T20:46:53.8018675Z   CXX: g++-13
+2026-12-08T20:46:53.8019098Z ##[endgroup]
+2026-12-08T20:46:54.0561433Z Syncing repository: techrote/cybersand
+2026-12-08T20:46:54.0564673Z ##[group]Getting Git version info
+2026-12-08T20:46:54.0565966Z Working directory is '/home/runner/work/cybersand/cybersand'
+2026-12-08T20:46:54.0567151Z [command]/usr/bin/git version
+2026-12-08T20:46:54.0631587Z git version 2.56.1
+2026-12-08T20:46:54.0662380Z ##[endgroup]
+2026-12-08T20:46:54.0674696Z Temporarily overriding HOME='/home/runner/work/_temp/1506d687-acbf-4d2c-95f4-70308bc9035d' before making global git config changes
+2026-12-08T20:46:54.0677248Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T20:46:54.0679435Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cybersand/cybersand
+2026-12-08T20:46:54.0724344Z Deleting the contents of '/home/runner/work/cybersand/cybersand'
+2026-12-08T20:46:54.0730763Z ##[group]Initializing the repository
+2026-12-08T20:46:54.0731738Z [command]/usr/bin/git init /home/runner/work/cybersand/cybersand
+2026-12-08T20:46:54.0824341Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-08T20:46:54.0825449Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-08T20:46:54.0826293Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-08T20:46:54.0826952Z hint: call:
+2026-12-08T20:46:54.0827308Z hint:
+2026-12-08T20:46:54.0827771Z hint: 	git config --global init.defaultBranch <name>
+2026-12-08T20:46:54.0828307Z hint:
+2026-12-08T20:46:54.0828824Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-08T20:46:54.0829643Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-08T20:46:54.0830500Z hint:
+2026-12-08T20:46:54.0830873Z hint: 	git branch -m <name>
+2026-12-08T20:46:54.0831294Z hint:
+2026-12-08T20:46:54.0831852Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-08T20:46:54.0837307Z Initialized empty Git repository in /home/runner/work/cybersand/cybersand/.git/
+2026-12-08T20:46:54.0856582Z [command]/usr/bin/git remote add origin https://github.com/techrote/cybersand
+2026-12-08T20:46:54.0900132Z ##[endgroup]
+2026-12-08T20:46:54.0901632Z ##[group]Disabling automatic garbage collection
+2026-12-08T20:46:54.0903301Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-08T20:46:54.0936355Z ##[endgroup]
+2026-12-08T20:46:54.0937752Z ##[group]Setting up auth
+2026-12-08T20:46:54.0939165Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T20:46:54.0982060Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T20:46:54.1319482Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T20:46:54.1353326Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T20:46:54.1601666Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-08T20:46:54.1653606Z ##[endgroup]
+2026-12-08T20:46:54.1655649Z ##[group]Fetching the repository
+2026-12-08T20:46:54.1669249Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +5feaf97c9bde0525b360bbb3f25a978d75aaddc6:refs/remotes/origin/codex/admission-003-completion-003-wave-integration
+2026-12-08T20:47:20.6703624Z From https://github.com/techrote/cybersand
+2026-12-08T20:47:20.6705054Z  * [new ref]         5feaf97c9bde0525b360bbb3f25a978d75aaddc6 -> origin/codex/admission-003-completion-003-wave-integration
+2026-12-08T20:47:20.6707881Z ##[endgroup]
+2026-12-08T20:47:20.6708810Z ##[group]Determining the checkout info
+2026-12-08T20:47:20.6710776Z ##[endgroup]
+2026-12-08T20:47:20.6718661Z [command]/usr/bin/git sparse-checkout disable
+2026-12-08T20:47:20.6772800Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-08T20:47:20.6799283Z ##[group]Checking out the ref
+2026-12-08T20:47:20.6804050Z [command]/usr/bin/git checkout --progress --force -B codex/admission-003-completion-003-wave-integration refs/remotes/origin/codex/admission-003-completion-003-wave-integration
+2026-12-08T20:47:21.7209275Z Updating files:  21% (3251/15086)
+2026-12-08T20:47:21.7895580Z Updating files:  22% (3319/15086)
+2026-12-08T20:47:21.8105645Z Updating files:  23% (3470/15086)
+2026-12-08T20:47:21.8437428Z Updating files:  24% (3621/15086)
+2026-12-08T20:47:21.8686404Z Updating files:  25% (3772/15086)
+2026-12-08T20:47:21.9052480Z Updating files:  26% (3923/15086)
+2026-12-08T20:47:21.9293588Z Updating files:  27% (4074/15086)
+2026-12-08T20:47:22.0700645Z Updating files:  28% (4225/15086)
+2026-12-08T20:47:22.0793320Z Updating files:  29% (4375/15086)
+2026-12-08T20:47:22.0901006Z Updating files:  30% (4526/15086)
+2026-12-08T20:47:22.0999827Z Updating files:  31% (4677/15086)
+2026-12-08T20:47:22.1174656Z Updating files:  32% (4828/15086)
+2026-12-08T20:47:22.2054839Z Updating files:  33% (4979/15086)
+2026-12-08T20:47:22.2356020Z Updating files:  34% (5130/15086)
+2026-12-08T20:47:22.2487268Z Updating files:  35% (5281/15086)
+2026-12-08T20:47:22.2744026Z Updating files:  36% (5431/15086)
+2026-12-08T20:47:22.2835341Z Updating files:  37% (5582/15086)
+2026-12-08T20:47:22.3071122Z Updating files:  38% (5733/15086)
+2026-12-08T20:47:22.3174435Z Updating files:  39% (5884/15086)
+2026-12-08T20:47:22.3625796Z Updating files:  40% (6035/15086)
+2026-12-08T20:47:22.3957814Z Updating files:  41% (6186/15086)
+2026-12-08T20:47:22.4089866Z Updating files:  42% (6337/15086)
+2026-12-08T20:47:22.4481048Z Updating files:  43% (6487/15086)
+2026-12-08T20:47:22.4988145Z Updating files:  44% (6638/15086)
+2026-12-08T20:47:22.5739423Z Updating files:  45% (6789/15086)
+2026-12-08T20:47:22.6392347Z Updating files:  46% (6940/15086)
+2026-12-08T20:47:22.6858077Z Updating files:  47% (7091/15086)
+2026-12-08T20:47:22.6994547Z Updating files:  48% (7242/15086)
+2026-12-08T20:47:22.7122133Z Updating files:  48% (7322/15086)
+2026-12-08T20:47:22.7423592Z Updating files:  49% (7393/15086)
+2026-12-08T20:47:22.7530513Z Updating files:  50% (7543/15086)
+2026-12-08T20:47:22.7626138Z Updating files:  51% (7694/15086)
+2026-12-08T20:47:22.7745445Z Updating files:  52% (7845/15086)
+2026-12-08T20:47:22.8028678Z Updating files:  53% (7996/15086)
+2026-12-08T20:47:22.8102161Z Updating files:  54% (8147/15086)
+2026-12-08T20:47:22.8351714Z Updating files:  55% (8298/15086)
+2026-12-08T20:47:22.8432857Z Updating files:  56% (8449/15086)
+2026-12-08T20:47:22.8590323Z Updating files:  57% (8600/15086)
+2026-12-08T20:47:22.8790036Z Updating files:  58% (8750/15086)
+2026-12-08T20:47:22.8948947Z Updating files:  59% (8901/15086)
+2026-12-08T20:47:22.9267459Z Updating files:  60% (9052/15086)
+2026-12-08T20:47:23.1929623Z Updating files:  61% (9203/15086)
+2026-12-08T20:47:23.2316520Z Updating files:  62% (9354/15086)
+2026-12-08T20:47:23.3760436Z Updating files:  63% (9505/15086)
+2026-12-08T20:47:23.5280411Z Updating files:  64% (9656/15086)
+2026-12-08T20:47:23.5447462Z Updating files:  65% (9806/15086)
+2026-12-08T20:47:23.5605460Z Updating files:  66% (9957/15086)
+2026-12-08T20:47:23.6057825Z Updating files:  67% (10108/15086)
+2026-12-08T20:47:23.6205240Z Updating files:  68% (10259/15086)
+2026-12-08T20:47:23.7074560Z Updating files:  69% (10410/15086)
+2026-12-08T20:47:23.8686659Z Updating files:  69% (10489/15086)
+2026-12-08T20:47:24.0337048Z Updating files:  70% (10561/15086)
+2026-12-08T20:47:24.0705380Z Updating files:  71% (10712/15086)
+2026-12-08T20:47:24.1199586Z Updating files:  72% (10862/15086)
+2026-12-08T20:47:24.1936723Z Updating files:  73% (11013/15086)
+2026-12-08T20:47:24.2069493Z Updating files:  74% (11164/15086)
+2026-12-08T20:47:24.2190940Z Updating files:  75% (11315/15086)
+2026-12-08T20:47:24.2323238Z Updating files:  76% (11466/15086)
+2026-12-08T20:47:24.2441088Z Updating files:  77% (11617/15086)
+2026-12-08T20:47:24.2535821Z Updating files:  78% (11768/15086)
+2026-12-08T20:47:24.2626621Z Updating files:  79% (11918/15086)
+2026-12-08T20:47:24.2731147Z Updating files:  80% (12069/15086)
+2026-12-08T20:47:24.2833250Z Updating files:  81% (12220/15086)
+2026-12-08T20:47:24.2906312Z Updating files:  82% (12371/15086)
+2026-12-08T20:47:24.2986205Z Updating files:  83% (12522/15086)
+2026-12-08T20:47:24.3109928Z Updating files:  84% (12673/15086)
+2026-12-08T20:47:24.3251566Z Updating files:  85% (12824/15086)
+2026-12-08T20:47:24.3409581Z Updating files:  86% (12974/15086)
+2026-12-08T20:47:24.3598890Z Updating files:  87% (13125/15086)
+2026-12-08T20:47:24.3890101Z Updating files:  88% (13276/15086)
+2026-12-08T20:47:24.3986770Z Updating files:  89% (13427/15086)
+2026-12-08T20:47:24.4097613Z Updating files:  90% (13578/15086)
+2026-12-08T20:47:24.4205334Z Updating files:  91% (13729/15086)
+2026-12-08T20:47:24.4478027Z Updating files:  92% (13880/15086)
+2026-12-08T20:47:24.4608973Z Updating files:  93% (14030/15086)
+2026-12-08T20:47:24.4718021Z Updating files:  94% (14181/15086)
+2026-12-08T20:47:24.4818832Z Updating files:  95% (14332/15086)
+2026-12-08T20:47:24.4920581Z Updating files:  96% (14483/15086)
+2026-12-08T20:47:24.5015065Z Updating files:  97% (14634/15086)
+2026-12-08T20:47:24.5374732Z Updating files:  98% (14785/15086)
+2026-12-08T20:47:24.5461661Z Updating files:  99% (14936/15086)
+2026-12-08T20:47:24.5462483Z Updating files: 100% (15086/15086)
+2026-12-08T20:47:24.5462933Z Updating files: 100% (15086/15086), done.
+2026-12-08T20:47:24.5647393Z Switched to a new branch 'codex/admission-003-completion-003-wave-integration'
+2026-12-08T20:47:24.5649155Z branch 'codex/admission-003-completion-003-wave-integration' set up to track 'origin/codex/admission-003-completion-003-wave-integration'.
+2026-12-08T20:47:24.6472639Z ##[endgroup]
+2026-12-08T20:47:24.6512233Z [command]/usr/bin/git log -1 --format=%H
+2026-12-08T20:47:24.6536835Z 5feaf97c9bde0525b360bbb3f25a978d75aaddc6
+2026-12-08T20:47:24.6724561Z ##[group]Run set -euo pipefail
+2026-12-08T20:47:24.6724926Z [36;1mset -euo pipefail[0m
+2026-12-08T20:47:24.6725221Z [36;1mtest "$(git rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2026-12-08T20:47:24.6725519Z [36;1mgcc-13 --version[0m
+2026-12-08T20:47:24.6725750Z [36;1mg++-13 --version[0m
+2026-12-08T20:47:24.6725978Z [36;1mld --version[0m
+2026-12-08T20:47:24.6726189Z [36;1mmake --version[0m
+2026-12-08T20:47:24.6754748Z shell: /usr/bin/bash -e {0}
+2026-12-08T20:47:24.6755008Z env:
+2026-12-08T20:47:24.6755213Z   CYBERSAND_CI_WATCHDOG_SCALE: 1
+2026-12-08T20:47:24.6755448Z   CC: gcc-13
+2026-12-08T20:47:24.6755629Z   CXX: g++-13
+2026-12-08T20:47:24.6755811Z ##[endgroup]
+2026-12-08T20:47:24.6888510Z gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+2026-12-08T20:47:24.6889095Z Copyright (C) 2023 Free Software Foundation, Inc.
+2026-12-08T20:47:24.6889508Z This is free software; see the source for copying conditions.  There is NO
+2026-12-08T20:47:24.6890227Z warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+2026-12-08T20:47:24.6890562Z 
+2026-12-08T20:47:24.6927441Z g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+2026-12-08T20:47:24.6927975Z Copyright (C) 2023 Free Software Foundation, Inc.
+2026-12-08T20:47:24.6928405Z This is free software; see the source for copying conditions.  There is NO
+2026-12-08T20:47:24.6928874Z warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+2026-12-08T20:47:24.6929156Z 
+2026-12-08T20:47:24.6967696Z GNU ld (GNU Binutils for Ubuntu) 2.42
+2026-12-08T20:47:24.6968226Z Copyright (C) 2024 Free Software Foundation, Inc.
+2026-12-08T20:47:24.6968634Z This program is free software; you may redistribute it under the terms of
+2026-12-08T20:47:24.6969106Z the GNU General Public License version 3 or (at your option) a later version.
+2026-12-08T20:47:24.6969487Z This program has absolutely no warranty.
+2026-12-08T20:47:24.6984576Z GNU Make 4.3
+2026-12-08T20:47:24.6984928Z Built for x86_64-pc-linux-gnu
+2026-12-08T20:47:24.6985353Z Copyright (C) 1988-2020 Free Software Foundation, Inc.
+2026-12-08T20:47:24.6985784Z License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+2026-12-08T20:47:24.6986264Z This is free software: you are free to change and redistribute it.
+2026-12-08T20:47:24.6987029Z There is NO WARRANTY, to the extent permitted by law.
+2026-12-08T20:47:24.7021965Z ##[group]Run set -euo pipefail
+2026-12-08T20:47:24.7022289Z [36;1mset -euo pipefail[0m
+2026-12-08T20:47:24.7022569Z [36;1mmkdir -p "build/native-parallel/$SUITE"[0m
+2026-12-08T20:47:24.7022983Z [36;1m# Preserve the original first failing command's exit, including 124.[0m
+2026-12-08T20:47:24.7023451Z [36;1m# The inner shell still stops at that command; no retry is introduced.[0m
+2026-12-08T20:47:24.7023920Z [36;1mset +e[0m
+2026-12-08T20:47:24.7024104Z [36;1m([0m
+2026-12-08T20:47:24.7024299Z [36;1m  set -euo pipefail[0m
+2026-12-08T20:47:24.7024700Z [36;1m  echo "source_sha=$GITHUB_SHA suite=$SUITE run=$GITHUB_RUN_ID attempt=$GITHUB_RUN_ATTEMPT"[0m
+2026-12-08T20:47:24.7025174Z [36;1m  echo "compiler=$(g++-13 --version | head -n 1)"[0m
+2026-12-08T20:47:24.7025508Z [36;1m  python3 tools/ci/run_timed_command.py \[0m
+2026-12-08T20:47:24.7025921Z [36;1m    --policy-key native_suite_seconds --label "native-family-$SUITE" \[0m
+2026-12-08T20:47:24.7026377Z [36;1m    --timeout-seconds "$FAMILY_TIMEOUT_SECONDS" \[0m
+2026-12-08T20:47:24.7026754Z [36;1m    --output-dir "build/native-parallel/$SUITE/family" -- \[0m
+2026-12-08T20:47:24.7027207Z [36;1m    bash tools/ci/run_native_family.sh "$SUITE" "build/native-parallel/$SUITE"[0m
+2026-12-08T20:47:24.7027619Z [36;1m  echo "Native family passed: $SUITE"[0m
+2026-12-08T20:47:24.7027947Z [36;1m) 2>&1 | tee "build/native-parallel/$SUITE/run.log"[0m
+2026-12-08T20:47:24.7028270Z [36;1moriginal_status=("${PIPESTATUS[@]}")[0m
+2026-12-08T20:47:24.7028546Z [36;1mset -e[0m
+2026-12-08T20:47:24.7028909Z [36;1mprintf '%s\n' "${original_status[0]}" > "build/native-parallel/$SUITE/family-exit-code.txt"[0m
+2026-12-08T20:47:24.7029498Z [36;1mprintf '%s\n' "${original_status[1]}" > "build/native-parallel/$SUITE/log-capture-exit-code.txt"[0m
+2026-12-08T20:47:24.7030127Z [36;1mif [ "${original_status[0]}" -ne 0 ]; then[0m
+2026-12-08T20:47:24.7030524Z [36;1m  exit "${original_status[0]}"[0m
+2026-12-08T20:47:24.7030780Z [36;1mfi[0m
+2026-12-08T20:47:24.7030978Z [36;1mexit "${original_status[1]}"[0m
+2026-12-08T20:47:24.7055229Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-08T20:47:24.7055547Z env:
+2026-12-08T20:47:24.7055745Z   CYBERSAND_CI_WATCHDOG_SCALE: 1
+2026-12-08T20:47:24.7055981Z   CC: gcc-13
+2026-12-08T20:47:24.7056176Z   CXX: g++-13
+2026-12-08T20:47:24.7056381Z   SUITE: soliding-normal
+2026-12-08T20:47:24.7056611Z   FAMILY_TIMEOUT_SECONDS: 15160
+2026-12-08T20:47:24.7056844Z ##[endgroup]
+2026-12-08T20:47:24.7114859Z source_sha=5feaf97c9bde0525b360bbb3f25a978d75aaddc6 suite=soliding-normal run=48157460753 attempt=1
+2026-12-08T20:47:24.7123403Z compiler=g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+2026-12-08T20:49:20.2232279Z g++-13 -std=c++20 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Inative/include -O0 -g3 native/tests/test_soliding_lifecycle.cpp -o build/test_soliding_lifecycle
+2026-12-08T20:49:20.2234835Z python3 tools/ci/native_build_configuration.py --output build/soliding-objects/normal/configuration.json
+2026-12-08T20:49:20.2235658Z Local native compiler configuration: changed
+2026-12-08T20:49:20.2243882Z native/src/world.cpp: In member function ‘bool cybersand::World::try_move(cybersand::Material, int64_t, int64_t, int64_t, int64_t, bool, JobEffects*)’:
+2026-12-08T20:49:20.2245997Z native/src/world.cpp:3636:61: warning: conversion from ‘int’ to ‘uint16_t’ {aka ‘short unsigned int’} may change value [-Wconversion]
+2026-12-08T20:49:20.2247305Z  3636 |             mix_after_motion(material,x,y,target_x,target_y,moved_mass,effects);
+2026-12-08T20:49:20.2248039Z       |                                                             ^~~~~~~~~~
+2026-12-08T20:49:20.2248598Z In file included from native/src/world.cpp:3999:
+2026-12-08T20:49:20.2251047Z native/src/world_megaflora.inc: In member function ‘bool cybersand::World::update_rule_kernel(cybersand::RuleKernel, cybersand::Material, int64_t, int64_t, JobEffects*, const KernelReadCursor&, BotanicalEvaluation*)’:
+2026-12-08T20:49:20.2254284Z native/src/world_megaflora.inc:49:24: warning: declaration of ‘neighbour’ shadows a previous local [-Wshadow]
+2026-12-08T20:49:20.2255496Z    49 |             const auto neighbour=visible_material(offset.x,offset.y);
+2026-12-08T20:49:20.2256102Z       |                        ^~~~~~~~~
+2026-12-08T20:49:20.2256794Z In file included from native/src/world.cpp:3992:
+2026-12-08T20:49:20.2257830Z native/src/world_rule_prelude.inc:12:16: note: shadowed declaration is here
+2026-12-08T20:49:20.2258670Z    12 |     const auto neighbour = [this, x, y](std::size_t index) {
+2026-12-08T20:49:20.2259233Z       |                ^~~~~~~~~
+2026-12-08T20:49:20.2260446Z native/src/world_megaflora.inc:111:15: warning: declaration of ‘neighbour’ shadows a previous local [-Wshadow]
+2026-12-08T20:49:20.2261636Z   111 |         auto& neighbour=ctx.cells[static_cast<std::size_t>((offset.y+1)*3+offset.x+1)];
+2026-12-08T20:49:20.2262351Z       |               ^~~~~~~~~
+2026-12-08T20:49:20.2262998Z native/src/world_rule_prelude.inc:12:16: note: shadowed declaration is here
+2026-12-08T20:49:20.2263743Z    12 |     const auto neighbour = [this, x, y](std::size_t index) {
+2026-12-08T20:49:20.2264269Z       |                ^~~~~~~~~
+2026-12-08T20:49:20.2264711Z In file included from native/src/world.cpp:5912:
+2026-12-08T20:49:20.2265878Z native/src/world_pressure.inc: In member function ‘void cybersand::World::resolve_gas_topology(bool)’:
+2026-12-08T20:49:20.2267514Z native/src/world_pressure.inc:1210:26: warning: declaration of ‘position’ shadows a previous local [-Wshadow]
+2026-12-08T20:49:20.2268947Z  1210 |         for (std::size_t position = 0; position < coordinates.size(); ++position)
+2026-12-08T20:49:20.2269707Z       |                          ^~~~~~~~
+2026-12-08T20:49:20.2270625Z native/src/world_pressure.inc:996:17: note: shadowed declaration is here
+2026-12-08T20:49:20.2271301Z   996 |     std::size_t position = 0;
+2026-12-08T20:49:20.2271731Z       |                 ^~~~~~~~
+2026-12-08T20:49:20.2272199Z native/src/world_pressure.inc: In lambda function:
+2026-12-08T20:49:20.2273321Z native/src/world_pressure.inc:1488:20: warning: declaration of ‘begin’ shadows a previous local [-Wshadow]
+2026-12-08T20:49:20.2274450Z  1488 |         const auto begin = task.begin, end = task.end, group = task.group;
+2026-12-08T20:49:20.2275143Z       |                    ^~~~~
+2026-12-08T20:49:20.2275706Z native/src/world_pressure.inc:1422:17: note: shadowed declaration is here
+2026-12-08T20:49:20.2276454Z  1422 |     std::size_t begin = 0, column_task = 0;
+2026-12-08T20:49:20.2276944Z       |                 ^~~~~
+2026-12-08T20:49:20.2277375Z In file included from native/src/world.cpp:5913:
+2026-12-08T20:49:20.2277944Z native/src/world_pressure_bulk.inc: In lambda function:
+2026-12-08T20:49:20.2279069Z native/src/world_pressure_bulk.inc:564:47: warning: declaration of ‘k’ shadows a previous local [-Wshadow]
+2026-12-08T20:49:20.2280161Z   564 |                             for (std::int64_t k = 2; k <= kNotchDepth && !shallow; ++k)
+2026-12-08T20:49:20.2280804Z       |                                               ^
+2026-12-08T20:49:20.2281456Z native/src/world_pressure_bulk.inc:386:19: note: shadowed declaration is here
+2026-12-08T20:49:20.2282143Z   386 |         for (auto k = task.count; k-- > 0;) {
+2026-12-08T20:49:20.2282614Z       |                   ^
+2026-12-08T20:49:20.2283731Z native/src/world_pressure_bulk.inc:679:54: warning: conversion from ‘long int’ to ‘int32_t’ {aka ‘int’} may change value [-Wconversion]
+2026-12-08T20:49:20.2284827Z   679 |                     if (!run_cell(self, lx, origin_y + ly)) continue;
+2026-12-08T20:49:20.2285456Z       |                                             ~~~~~~~~~^~~~
+2026-12-08T20:49:20.2286890Z native/src/world_pressure_bulk.inc:691:59: warning: conversion from ‘long int’ to ‘int32_t’ {aka ‘int’} may change value [-Wconversion]
+2026-12-08T20:49:20.2288176Z   691 |                     if (run_cell(above, lx, origin_y + ly - 1)) { carried = quantity; continue; }
+2026-12-08T20:49:20.2289200Z       |                                             ~~~~~~~~~~~~~~^~~
+2026-12-08T20:49:20.2290670Z native/src/world_pressure_bulk.inc:735:63: warning: conversion from ‘long int’ to ‘int32_t’ {aka ‘int’} may change value [-Wconversion]
+2026-12-08T20:49:20.2291775Z   735 |                         if (!run_cell(down, lx, origin_y + ly + d)) break;
+2026-12-08T20:49:20.2292500Z       |                                                 ~~~~~~~~~~~~~~^~~
+2026-12-08T20:49:20.2295809Z g++-13 -std=c++20 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Inative/include -O0 -g3 build/soliding-objects/normal/world.o build/soliding-objects/normal/material_rules.o build/soliding-objects/normal/scheduler_geometry.o build/soliding-objects/normal/settled_world_discovery.o build/soliding-objects/normal/render_snapshot.o build/soliding-objects/normal/c_api.o native/tests/test_settled_discovery.cpp -o build/test_settled_discovery
+2026-12-08T20:49:20.2299726Z g++-13 -std=c++20 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Inative/include -O0 -g3 native/tests/test_settled_regions.cpp -o build/test_settled_regions
+2026-12-08T20:49:20.2303783Z g++-13 -std=c++20 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Inative/include -O0 -g3 build/soliding-objects/normal/world.o build/soliding-objects/normal/material_rules.o build/soliding-objects/normal/scheduler_geometry.o build/soliding-objects/normal/settled_world_discovery.o build/soliding-objects/normal/render_snapshot.o build/soliding-objects/normal/c_api.o native/tests/test_settled_world_discovery.cpp -o build/test_settled_world_discovery
+2026-12-08T20:49:20.2309173Z g++-13 -std=c++20 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Inative/include -O0 -g3 build/soliding-objects/normal/world.o build/soliding-objects/normal/material_rules.o build/soliding-objects/normal/scheduler_geometry.o build/soliding-objects/normal/settled_world_discovery.o build/soliding-objects/normal/render_snapshot.o build/soliding-objects/normal/c_api.o native/tests/test_stage3b_runtime_storage.cpp -o build/test_stage3b_runtime_storage
+2026-12-08T20:49:20.2314507Z g++-13 -std=c++20 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Inative/include -O0 -g3 build/soliding-objects/normal/world.o build/soliding-objects/normal/material_rules.o build/soliding-objects/normal/scheduler_geometry.o build/soliding-objects/normal/settled_world_discovery.o build/soliding-objects/normal/render_snapshot.o build/soliding-objects/normal/c_api.o native/tests/test_stage3b_bounded_spatial_index.cpp -o build/test_stage3b_bounded_spatial_index
+2026-12-08T20:49:20.2319779Z g++-13 -std=c++20 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Inative/include -O0 -g3 build/soliding-objects/normal/world.o build/soliding-objects/normal/material_rules.o build/soliding-objects/normal/scheduler_geometry.o build/soliding-objects/normal/settled_world_discovery.o build/soliding-objects/normal/render_snapshot.o build/soliding-objects/normal/c_api.o native/tests/test_stage3b_sparse_mutation_witness.cpp -o build/test_stage3b_sparse_mutation_witness
+2026-12-08T20:49:20.2325153Z g++-13 -std=c++20 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Inative/include -O0 -g3 build/soliding-objects/normal/world.o build/soliding-objects/normal/material_rules.o build/soliding-objects/normal/scheduler_geometry.o build/soliding-objects/normal/settled_world_discovery.o build/soliding-objects/normal/render_snapshot.o build/soliding-objects/normal/c_api.o native/tests/test_stage3b_sparse_activity_deadline.cpp -o build/test_stage3b_sparse_activity_deadline
+2026-12-08T20:49:20.2327845Z ./build/test_soliding_lifecycle
+2026-12-08T20:49:20.2329079Z PASS soliding lifecycle model: 384 complete transitions, 12 prepare/ack/commit guard refusals, 8 finalize quarantine guards, exact tuple/owner ledger, stale/cancel/capacity/exhaustion, eligibility/exclusion/quarantine
+2026-12-08T20:49:20.2329901Z ./build/test_settled_discovery
+2026-12-08T20:49:20.2331025Z PASS settled discovery: exact work bounds, partial/ABA/tuple/signal/capacity/failure/coordinate/fairness tests; paired observer World neutrality workers1/4
+2026-12-08T20:49:20.2332232Z ./build/test_settled_regions
+2026-12-08T20:49:20.2332710Z settled region tests passed
+2026-12-08T20:49:20.2333106Z ./build/test_settled_world_discovery
+2026-12-08T20:49:20.2333521Z settled World discovery tests passed
+2026-12-08T20:49:20.2333939Z ./build/test_stage3b_runtime_storage
+2026-12-08T20:49:20.2334349Z Stage-3B runtime-sized storage tests passed
+2026-12-08T20:49:20.2334949Z ./build/test_stage3b_bounded_spatial_index
+2026-12-08T20:49:20.2335426Z Stage-3B bounded spatial-index tests passed
+2026-12-08T20:49:20.2335885Z ./build/test_stage3b_sparse_mutation_witness
+2026-12-08T20:49:20.2336393Z Stage-3B sparse mutation/witness tests passed
+2026-12-08T20:49:20.2336899Z ./build/test_stage3b_sparse_activity_deadline
+2026-12-08T20:49:20.2337410Z Stage-3B sparse activity/deadline tests passed
+2026-12-08T20:49:20.2338105Z EXECUTION_TIMING soliding-normal-soliding-test: passed 68.748s exit=0
+2026-12-08T20:49:20.2339329Z g++-13 -std=c++20 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Inative/include -O3 -DNDEBUG -Werror native/bench/settled_discovery.cpp -o build/settled_discovery
+2026-12-08T20:49:20.2340503Z ./build/settled_discovery 128 64 16 2
+2026-12-08T20:49:20.2347634Z {"schema":"settled-discovery-cost-v1","side":128,"budget":64,"slots":4096,"block_cells":1024,"blocks":16,"idle_epochs":16,"local_rounds":2,"churn_epochs":4353,"cell_bytes":10,"source_bytes":163840,"journal_bytes":491696,"journal_bytes_per_tracked_cell":30.0107421875,"source_init_ms":0.066112,"journal_init_ms":0.211059,"registration_ms":0.000638,"fair_unaffected_blocks":15,"capacity_probe":false,"registration_refusals":0,"source_exact":true,"phases":[{"name":"initial","elapsed_ms":0.104637,"producer_ms":0,"service_epochs":257,"longest_drain_epochs":257,"pending_before":16,"pending_after":0,"cells_inspected":16384,"blocks_started":16,"work_units":16416,"invalidations":0,"restarts":0,"publications":16,"refusals":0,"latency_total_epochs":2192,"lifetime_latency_max_epochs":257,"lifetime_queue_high_water":16},{"name":"idle","elapsed_ms":0.000125,"producer_ms":0,"service_epochs":16,"longest_drain_epochs":0,"pending_before":0,"pending_after":0,"cells_inspected":0,"blocks_started":0,"work_units":0,"invalidations":0,"restarts":0,"publications":0,"refusals":0,"latency_total_epochs":0,"lifetime_latency_max_epochs":257,"lifetime_queue_high_water":16},{"name":"local_aba","elapsed_ms":0.013411,"producer_ms":0.000126,"service_epochs":34,"longest_drain_epochs":17,"pending_before":0,"pending_after":0,"cells_inspected":2048,"blocks_started":2,"work_units":2052,"invalidations":4,"restarts":0,"publications":2,"refusals":0,"latency_total_epochs":34,"lifetime_latency_max_epochs":257,"lifetime_queue_high_water":16},{"name":"churn","elapsed_ms":1.938717,"producer_ms":0.096932,"service_epochs":4353,"longest_drain_epochs":0,"pending_before":0,"pending_after":1,"cells_inspected":274449,"blocks_started":4128,"work_units":278592,"invalidations":8722,"restarts":4112,"publications":15,"refusals":0,"latency_total_epochs":1940,"lifetime_latency_max_epochs":257,"lifetime_queue_high_water":16},{"name":"recovery","elapsed_ms":0.006281,"producer_ms":0,"service_epochs":16,"longest_drain_epochs":16,"pending_before":1,"pending_after":0,"cells_inspected":961,"blocks_started":0,"work_units":962,"invalidations":0,"restarts":0,"publications":1,"refusals":0,"latency_total_epochs":4369,"lifetime_latency_max_epochs":4369,"lifetime_queue_high_water":16}]}
+2026-12-08T20:49:20.2354598Z EXECUTION_TIMING soliding-normal-soliding-benchmark-smoke: passed 1.294s exit=0
+2026-12-08T20:49:20.2355054Z python3 tools/experiments/test_stage3b_validation.py
+2026-12-08T20:49:20.2355352Z .......
+2026-12-08T20:49:20.2355596Z ----------------------------------------------------------------------
+2026-12-08T20:49:20.2355910Z Ran 7 tests in 0.246s
+2026-12-08T20:49:20.2356044Z 
+2026-12-08T20:49:20.2356119Z OK
+2026-12-08T20:49:20.2356717Z python3 tools/experiments/stage3b_validation.py synthetic-smoke --apparatus-source-commit=$(git rev-parse HEAD) --output build/stage3b-validation-synthetic-smoke.json
+2026-12-08T20:49:20.2357959Z python3 tools/experiments/stage3b_validation.py generate-plan --apparatus-source-commit=$(git rev-parse HEAD) --profile smoke --output build/stage3b-validation-plan-smoke.json
+2026-12-08T20:49:20.2358854Z python3 tools/experiments/stage3b_validation.py validate-plan build/stage3b-validation-plan-smoke.json
+2026-12-08T20:49:20.2359545Z EXECUTION_TIMING soliding-normal-soliding-stage3b-validation-apparatus-test: passed 0.595s exit=0
+2026-12-08T20:49:20.2361203Z g++-13 -std=c++20 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Inative/include -O3 -DNDEBUG -flto native/src/world.cpp native/src/material_rules.cpp native/src/scheduler_geometry.cpp native/src/settled_world_discovery.cpp native/src/render_snapshot.cpp native/src/c_api.cpp native/bench/stage3_cost.cpp -o build/stage3_cost
+2026-12-08T20:49:20.2362927Z native/src/world.cpp: In member function ‘bool cybersand::World::try_move(cybersand::Material, int64_t, int64_t, int64_t, int64_t, bool, JobEffects*)’:
+2026-12-08T20:49:20.2363922Z native/src/world.cpp:3636:61: warning: conversion from ‘int’ to ‘uint16_t’ {aka ‘short unsigned int’} may change value [-Wconversion]
+2026-12-08T20:49:20.2364585Z  3636 |             mix_after_motion(material,x,y,target_x,target_y,moved_mass,effects);
+2026-12-08T20:49:20.2364999Z       |                                                             ^~~~~~~~~~
+2026-12-08T20:49:20.2365337Z In file included from native/src/world.cpp:3999:
+2026-12-08T20:49:20.2366325Z native/src/world_megaflora.inc: In member function ‘bool cybersand::World::update_rule_kernel(cybersand::RuleKernel, cybersand::Material, int64_t, int64_t, JobEffects*, const KernelReadCursor&, BotanicalEvaluation*)’:
+2026-12-08T20:49:20.2367402Z native/src/world_megaflora.inc:49:24: warning: declaration of ‘neighbour’ shadows a previous local [-Wshadow]
+2026-12-08T20:49:20.2367950Z    49 |             const auto neighbour=visible_material(offset.x,offset.y);
+2026-12-08T20:49:20.2368299Z       |                        ^~~~~~~~~
+2026-12-08T20:49:20.2368585Z In file included from native/src/world.cpp:3992:
+2026-12-08T20:49:20.2368970Z native/src/world_rule_prelude.inc:12:16: note: shadowed declaration is here
+2026-12-08T20:49:20.2369396Z    12 |     const auto neighbour = [this, x, y](std::size_t index) {
+2026-12-08T20:49:20.2369713Z       |                ^~~~~~~~~
+2026-12-08T20:49:20.2370428Z native/src/world_megaflora.inc:111:15: warning: declaration of ‘neighbour’ shadows a previous local [-Wshadow]
+2026-12-08T20:49:20.2371047Z   111 |         auto& neighbour=ctx.cells[static_cast<std::size_t>((offset.y+1)*3+offset.x+1)];
+2026-12-08T20:49:20.2371440Z       |               ^~~~~~~~~
+2026-12-08T20:49:20.2371768Z native/src/world_rule_prelude.inc:12:16: note: shadowed declaration is here
+2026-12-08T20:49:20.2372202Z    12 |     const auto neighbour = [this, x, y](std::size_t index) {
+2026-12-08T20:49:20.2372512Z       |                ^~~~~~~~~
+2026-12-08T20:49:20.2372773Z In file included from native/src/world.cpp:5912:
+2026-12-08T20:49:20.2373358Z native/src/world_pressure.inc: In member function ‘void cybersand::World::resolve_gas_topology(bool)’:
+2026-12-08T20:49:20.2374080Z native/src/world_pressure.inc:1210:26: warning: declaration of ‘position’ shadows a previous local [-Wshadow]
+2026-12-08T20:49:20.2374666Z  1210 |         for (std::size_t position = 0; position < coordinates.size(); ++position)
+2026-12-08T20:49:20.2375054Z       |                          ^~~~~~~~
+2026-12-08T20:49:20.2375405Z native/src/world_pressure.inc:996:17: note: shadowed declaration is here
+2026-12-08T20:49:20.2375765Z   996 |     std::size_t position = 0;
+2026-12-08T20:49:20.2376016Z       |                 ^~~~~~~~
+2026-12-08T20:49:20.2376285Z native/src/world_pressure.inc: In lambda function:
+2026-12-08T20:49:20.2376838Z native/src/world_pressure.inc:1488:20: warning: declaration of ‘begin’ shadows a previous local [-Wshadow]
+2026-12-08T20:49:20.2377384Z  1488 |         const auto begin = task.begin, end = task.end, group = task.group;
+2026-12-08T20:49:20.2377859Z       |                    ^~~~~
+2026-12-08T20:49:20.2378202Z native/src/world_pressure.inc:1422:17: note: shadowed declaration is here
+2026-12-08T20:49:20.2378601Z  1422 |     std::size_t begin = 0, column_task = 0;
+2026-12-08T20:49:20.2378911Z       |                 ^~~~~
+2026-12-08T20:49:20.2379171Z In file included from native/src/world.cpp:5913:
+2026-12-08T20:49:20.2379567Z native/src/world_pressure_bulk.inc: In lambda function:
+2026-12-08T20:49:20.2380312Z native/src/world_pressure_bulk.inc:564:47: warning: declaration of ‘k’ shadows a previous local [-Wshadow]
+2026-12-08T20:49:20.2380863Z   564 |                             for (std::int64_t k = 2; k <= kNotchDepth && !shallow; ++k)
+2026-12-08T20:49:20.2381224Z       |                                               ^
+2026-12-08T20:49:20.2381594Z native/src/world_pressure_bulk.inc:386:19: note: shadowed declaration is here
+2026-12-08T20:49:20.2381984Z   386 |         for (auto k = task.count; k-- > 0;) {
+2026-12-08T20:49:20.2382253Z       |                   ^
+2026-12-08T20:49:20.2382876Z native/src/world_pressure_bulk.inc:679:54: warning: conversion from ‘long int’ to ‘int32_t’ {aka ‘int’} may change value [-Wconversion]
+2026-12-08T20:49:20.2383469Z   679 |                     if (!run_cell(self, lx, origin_y + ly)) continue;
+2026-12-08T20:49:20.2383801Z       |                                             ~~~~~~~~~^~~~
+2026-12-08T20:49:20.2384456Z native/src/world_pressure_bulk.inc:691:59: warning: conversion from ‘long int’ to ‘int32_t’ {aka ‘int’} may change value [-Wconversion]
+2026-12-08T20:49:20.2385117Z   691 |                     if (run_cell(above, lx, origin_y + ly - 1)) { carried = quantity; continue; }
+2026-12-08T20:49:20.2385514Z       |                                             ~~~~~~~~~~~~~~^~~
+2026-12-08T20:49:20.2386153Z native/src/world_pressure_bulk.inc:735:63: warning: conversion from ‘long int’ to ‘int32_t’ {aka ‘int’} may change value [-Wconversion]
+2026-12-08T20:49:20.2386760Z   735 |                         if (!run_cell(down, lx, origin_y + ly + d)) break;
+2026-12-08T20:49:20.2387102Z       |                                                 ~~~~~~~~~~~~~~^~~
+2026-12-08T20:49:20.2387463Z lto-wrapper: warning: using serial compilation of 17 LTRANS jobs
+2026-12-08T20:49:20.2387967Z lto-wrapper: note: see the ‘-flto’ option documentation for more information
+2026-12-08T20:49:20.2388386Z ./build/stage3_cost connectivity bridge 64 1 2 2 -32 0
+2026-12-08T20:49:20.2395406Z {"schema":"soliding-stage3-cost-v1","arm":"connectivity","fixture":"bridge","side":64,"workers":1,"settle":2,"ticks":2,"offset":[-32,0],"setup_ms":97.09873,"initial_journal_ms":0.237625,"initial_region_ms":0.010942,"settle_timing":{"count":2,"total_ms":0.029927,"p50_ms":0.000437,"p95_ms":0.02949,"p99_ms":0.02949,"max_ms":0.02949},"tick_timing":{"count":2,"total_ms":0.04405,"p50_ms":0.021998,"p95_ms":0.022052,"p99_ms":0.022052,"max_ms":0.022052},"ordinary_tick_timing":{"count":2,"total_ms":0.04405,"p50_ms":0.021998,"p95_ms":0.022052,"p99_ms":0.022052,"max_ms":0.022052},"epoch_clear_timing":null,"complete_timing":{"count":2,"total_ms":0.639663,"p50_ms":0.3158,"p95_ms":0.323863,"p99_ms":0.323863,"max_ms":0.323863},"edit_timing":{"count":2,"total_ms":0.048226,"p50_ms":0.023914,"p95_ms":0.024312,"p99_ms":0.024312,"max_ms":0.024312},"journal_timing":{"count":2,"total_ms":0.446279,"p50_ms":0.221664,"p95_ms":0.224615,"p99_ms":0.224615,"max_ms":0.224615},"region_timing":{"count":2,"total_ms":0.101108,"p50_ms":0.044875,"p95_ms":0.056233,"p99_ms":0.056233,"max_ms":0.056233},"external_edits":128,"measured_moved_cells":0,"resident_chunks":4,"resident_cell_bytes":32832,"discovery_storage_bytes":2206560,"region_storage_bytes":179640184,"peak_rss_bytes":229892096,"producer":{"notifications":[4224,0,24,0,0,0,0,4],"invalidated_tiles":[4224,0,10,0,0,0,0,0],"registration_work":4,"registration_refusals":0,"index_probes":17611,"signal_observations":32,"global_fences":0,"mapped_tiles":4},"journal":{"cells_inspected":12288,"blocks_started":12,"work_units":12312,"invalidations":4234,"restarts":0,"publications":12,"queue_high_water":4,"drained_work":12320},"connectivity":{"tile_scans":12,"cells_inspected":12288,"components":12,"component_high_water":1,"boundary_comparisons":384,"adjacency_edges":10,"seed_probes":512,"builds_started":5,"builds_completed":4,"builds_restarted":0,"builds_refused":0,"invalidated_regions":3,"facing_invalidation_fanout":198,"tile_lookup_probes":8214,"publications":4,"work_units":3126,"drained_work":3126,"region_count":1,"region_area":4096,"region_area_max":4096,"last_refusal":0},"initial_content_hash":"9136324164846032851","final_content_hash":"9136324164846032851","final_state_hash":"10530292439636882107","valid":true}
+2026-12-08T20:49:20.2402102Z EXECUTION_TIMING soliding-normal-soliding-stage3-cost-smoke: passed 39.874s exit=0
+2026-12-08T20:49:20.2402623Z EXECUTION_TIMING native-family-soliding-normal: passed 114.543s exit=0
+2026-12-08T20:49:20.2403025Z Native family passed: soliding-normal
+2026-12-08T20:49:20.2443358Z ##[group]Run python3 tools/ci/verify_native_shards.py record \
+2026-12-08T20:49:20.2443802Z [36;1mpython3 tools/ci/verify_native_shards.py record \[0m
+2026-12-08T20:49:20.2444171Z [36;1m  --suite "$SUITE" --outcome "$SUITE_OUTCOME" \[0m
+2026-12-08T20:49:20.2444546Z [36;1m  --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" \[0m
+2026-12-08T20:49:20.2444984Z [36;1m  --run-attempt "$GITHUB_RUN_ATTEMPT" --output build/native-parallel[0m
+2026-12-08T20:49:20.2472575Z shell: /usr/bin/bash -e {0}
+2026-12-08T20:49:20.2472827Z env:
+2026-12-08T20:49:20.2473036Z   CYBERSAND_CI_WATCHDOG_SCALE: 1
+2026-12-08T20:49:20.2473275Z   CC: gcc-13
+2026-12-08T20:49:20.2473455Z   CXX: g++-13
+2026-12-08T20:49:20.2473647Z   SUITE: soliding-normal
+2026-12-08T20:49:20.2473862Z   SUITE_OUTCOME: success
+2026-12-08T20:49:20.2474070Z ##[endgroup]
+2026-12-08T20:49:21.2343850Z {
+2026-12-08T20:49:21.2344089Z   "command_outputs": {
+2026-12-08T20:49:21.2344471Z     "commands/soliding-benchmark-smoke/command.log": {
+2026-12-08T20:49:21.2344780Z       "bytes": 2450,
+2026-12-08T20:49:21.2345119Z       "sha256": "b0a479a3a38a14dc41f08b8fe9e8656446707e74582b901d6d56ba3d1ce08eec"
+2026-12-08T20:49:21.2345481Z     },
+2026-12-08T20:49:21.2345742Z     "commands/soliding-benchmark-smoke/performance.jsonl": {
+2026-12-08T20:49:21.2346056Z       "bytes": 3411,
+2026-12-08T20:49:21.2346384Z       "sha256": "9c3d13a67b21d09f7df36b643ec023c177d6fdfe84276d4ec3ab210f11efd849"
+2026-12-08T20:49:21.2346758Z     },
+2026-12-08T20:49:21.2346993Z     "commands/soliding-benchmark-smoke/receipt.json": {
+2026-12-08T20:49:21.2347278Z       "bytes": 2139,
+2026-12-08T20:49:21.2347593Z       "sha256": "d98b72a258f93db525065c2d09d988d1fd65c4163a92eda3e65e171c193011ee"
+2026-12-08T20:49:21.2348077Z     },
+2026-12-08T20:49:21.2348322Z     "commands/soliding-stage3-cost-smoke/command.log": {
+2026-12-08T20:49:21.2348613Z       "bytes": 6840,
+2026-12-08T20:49:21.2348935Z       "sha256": "2e8b41f38bd1ed49207f0a5b33345edf76df11de8066b108391621b86b51daae"
+2026-12-08T20:49:21.2349298Z     },
+2026-12-08T20:49:21.2349557Z     "commands/soliding-stage3-cost-smoke/performance.jsonl": {
+2026-12-08T20:49:21.2349872Z       "bytes": 3488,
+2026-12-08T20:49:21.2350351Z       "sha256": "a3178e7905ac389024f130371f98c6527822352ae102f7835b033afcc7b037bb"
+2026-12-08T20:49:21.2350699Z     },
+2026-12-08T20:49:21.2350937Z     "commands/soliding-stage3-cost-smoke/receipt.json": {
+2026-12-08T20:49:21.2351229Z       "bytes": 2143,
+2026-12-08T20:49:21.2351556Z       "sha256": "d4a3ba54442628afca966ed54d19eed59892265fbf53cd9cad28184c20cc6e3b"
+2026-12-08T20:49:21.2351919Z     },
+2026-12-08T20:49:21.2352223Z     "commands/soliding-stage3b-validation-apparatus-test/command.log": {
+2026-12-08T20:49:21.2352590Z       "bytes": 604,
+2026-12-08T20:49:21.2352898Z       "sha256": "b4440e17620ee2d935895951c3e1f6339918b6db6b09265b738aa204d584f07b"
+2026-12-08T20:49:21.2353244Z     },
+2026-12-08T20:49:21.2353575Z     "commands/soliding-stage3b-validation-apparatus-test/performance.jsonl": {
+2026-12-08T20:49:21.2353967Z       "bytes": 2793,
+2026-12-08T20:49:21.2354274Z       "sha256": "0178258f7b86438315cdf77ed2d61d0e17133caa48a5f200c561957bc4b431ca"
+2026-12-08T20:49:21.2354624Z     },
+2026-12-08T20:49:21.2354919Z     "commands/soliding-stage3b-validation-apparatus-test/receipt.json": {
+2026-12-08T20:49:21.2355283Z       "bytes": 2175,
+2026-12-08T20:49:21.2355602Z       "sha256": "5dcd570beacef240cd5731389e00a63644c494c8943aaba70f81a0260f8470ca"
+2026-12-08T20:49:21.2356198Z     },
+2026-12-08T20:49:21.2356403Z     "commands/soliding-test/command.log": {
+2026-12-08T20:49:21.2356673Z       "bytes": 8189,
+2026-12-08T20:49:21.2357010Z       "sha256": "1c453853463f54fd411d82c6c7ba54b20a1fbac0a9a073538b5b91a037fd6cf8"
+2026-12-08T20:49:21.2357370Z     },
+2026-12-08T20:49:21.2357598Z     "commands/soliding-test/performance.jsonl": {
+2026-12-08T20:49:21.2357885Z       "bytes": 2764,
+2026-12-08T20:49:21.2358210Z       "sha256": "8785ef24aed3a98d441a62c5fdf74b6c25bdb1e91c7e17df8a9d23ed23d24034"
+2026-12-08T20:49:21.2358707Z     },
+2026-12-08T20:49:21.2358912Z     "commands/soliding-test/receipt.json": {
+2026-12-08T20:49:21.2359169Z       "bytes": 2117,
+2026-12-08T20:49:21.2359490Z       "sha256": "5c70accc746d6424f042ce3dfd055cc26f1c90caa8b601da4c6895d20650a832"
+2026-12-08T20:49:21.2359853Z     },
+2026-12-08T20:49:21.2360229Z     "family/command.log": {
+2026-12-08T20:49:21.2360451Z       "bytes": 18414,
+2026-12-08T20:49:21.2360785Z       "sha256": "e0d4d11ffd73ebb4ea62edb22352ed3af18abb92333c3d40565900bd35baf86d"
+2026-12-08T20:49:21.2361148Z     },
+2026-12-08T20:49:21.2361337Z     "family/performance.jsonl": {
+2026-12-08T20:49:21.2361574Z       "bytes": 4114,
+2026-12-08T20:49:21.2361895Z       "sha256": "709b8ac6e7f77e8d221a87b8b8f94dd45d2f7ead48afe9e1ad8910fd5315a9cc"
+2026-12-08T20:49:21.2362257Z     },
+2026-12-08T20:49:21.2362440Z     "family/receipt.json": {
+2026-12-08T20:49:21.2362663Z       "bytes": 2202,
+2026-12-08T20:49:21.2362976Z       "sha256": "6f37100f757c0ee056dd0a23cf92ed36a08238714389ead7eef814128e102d8d"
+2026-12-08T20:49:21.2363330Z     }
+2026-12-08T20:49:21.2363496Z   },
+2026-12-08T20:49:21.2363666Z   "errors": [],
+2026-12-08T20:49:21.2364053Z   "event_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+2026-12-08T20:49:21.2364592Z   "exit_code_sha256": {
+2026-12-08T20:49:21.2365146Z     "family": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+2026-12-08T20:49:21.2365772Z     "log_capture": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+2026-12-08T20:49:21.2366164Z   },
+2026-12-08T20:49:21.2366334Z   "exit_codes": {
+2026-12-08T20:49:21.2366524Z     "family": 0,
+2026-12-08T20:49:21.2366720Z     "log_capture": 0
+2026-12-08T20:49:21.2366911Z   },
+2026-12-08T20:49:21.2367094Z   "job_outcome": "success",
+2026-12-08T20:49:21.2367318Z   "log_bytes": 18679,
+2026-12-08T20:49:21.2367523Z   "log_present": true,
+2026-12-08T20:49:21.2367867Z   "log_sha256": "d023c8eb6293313483ec8743bee0ee29aa5e43961bcf6a66b2f6e2e3a9b0ea97",
+2026-12-08T20:49:21.2368283Z   "run_attempt": 1,
+2026-12-08T20:49:21.2368487Z   "run_id": 48157460753,
+2026-12-08T20:49:21.2368704Z   "runner_os": "Linux",
+2026-12-08T20:49:21.2368939Z   "schema": "cybersand-native-shard-v2",
+2026-12-08T20:49:21.2369211Z   "scientific_outputs": {
+2026-12-08T20:49:21.2369461Z     "stage3b-validation-plan-smoke.json": {
+2026-12-08T20:49:21.2369734Z       "bytes": 331774,
+2026-12-08T20:49:21.2370230Z       "sha256": "91fa0e14160c3c3b92b79c518261049f3734d3aafe576a9999cd3691bea68d08"
+2026-12-08T20:49:21.2370590Z     },
+2026-12-08T20:49:21.2370813Z     "stage3b-validation-synthetic-smoke.json": {
+2026-12-08T20:49:21.2371096Z       "bytes": 873588,
+2026-12-08T20:49:21.2371414Z       "sha256": "5111607296bc7d531081f7970506f54d71e656661b27064d0361750a6c7c7030"
+2026-12-08T20:49:21.2371757Z     }
+2026-12-08T20:49:21.2371928Z   },
+2026-12-08T20:49:21.2372105Z   "source_delta_paths": [],
+2026-12-08T20:49:21.2372334Z   "source_fingerprints": {
+2026-12-08T20:49:21.2372712Z     "command_runner": "f9d8d2979335c7a59e2b3d47e8956e1c157f8c7d74bf74b57bb9cfd1c56663da",
+2026-12-08T20:49:21.2373266Z     "execution_policy": "7bf7c89f51b8edc6c14e9b600a843c6b56f4806c902b09058912a32c881b63d6",
+2026-12-08T20:49:21.2373800Z     "makefile": "6a4d3917eb6f040255e58838c0a48c1eac303fef9fa6a91af6caec61209cf242",
+2026-12-08T20:49:21.2374355Z     "native_execution_policy": "2bb4e8addff8c6351cad8d15666f9df4e9c628142ba72ac2930400a811a87b6d",
+2026-12-08T20:49:21.2374941Z     "native_family": "5b3f3d9118ff81cbefe7fd79ddca5de11492384d05e365b29a954839baeb9205",
+2026-12-08T20:49:21.2375683Z     "native_watchdog_tests": "3209d9e6ea0b714fa89ecb701decda6aca03f81ce4355e84b340c279a65d8e6b",
+2026-12-08T20:49:21.2376260Z     "physics_cli": "ea019a21e44cdce3a81fbbfd5faaddbcdb38065dbc60143c8c5d413aeb457908",
+2026-12-08T20:49:21.2376856Z     "presentation_domain_header": "c34174d0fa8e1f31c94b9efc80f729983428b1439ac19917d731883940ece552",
+2026-12-08T20:49:21.2377473Z     "presentation_domain_test": "4547c21b0d690d8b4b822642aaaf4714fc65d6440f9d7ea9300cb7f1755a679a",
+2026-12-08T20:49:21.2378144Z     "test_registry": "b8c3f1d84dcc974986a1bd966fb56800d43699f10ba2badd057307e2bf7f73b9",
+2026-12-08T20:49:21.2378676Z     "verifier": "04584f824feab6c9ba6ef3216f250e5d2f29abef88c3099f3653db501413dd50",
+2026-12-08T20:49:21.2379223Z     "verifier_tests": "ffaf34a99e4d5ad24aaa7ca74cfa3a411ee95745a45d845de60cfe1d0b40bd00",
+2026-12-08T20:49:21.2379791Z     "watchdog_policy": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+2026-12-08T20:49:21.2380479Z     "workflow": "4f7ca780adfc88497c8d234fcf506eed5d933cba001e33e0f01d850756b4a542",
+2026-12-08T20:49:21.2381026Z     "worldgen_inventory": "1721d6d885d185c0a9556b2070c801694b4e1e2db9f17bdcdf1f7efe7d6683a7"
+2026-12-08T20:49:21.2381424Z   },
+2026-12-08T20:49:21.2381661Z   "source_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+2026-12-08T20:49:21.2382030Z   "source_tree": "93d62fc4cb7436d8690ed5b91daaa82dd3882b71",
+2026-12-08T20:49:21.2382339Z   "suite": "soliding-normal"
+2026-12-08T20:49:21.2382570Z }
+2026-12-08T20:49:21.2486819Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-08T20:49:21.2487207Z with:
+2026-12-08T20:49:21.2487449Z   name: native-shard-soliding-normal-48157460753-1
+2026-12-08T20:49:21.2488032Z   path: build/native-parallel/
+build/physics-cli-validation/
+build/worldgen-showcase-logs/
+build/stage3b-validation-*.json
+
+2026-12-08T20:49:21.2488578Z   if-no-files-found: error
+2026-12-08T20:49:21.2488809Z   retention-days: 90
+2026-12-08T20:49:21.2489035Z   compression-level: 6
+2026-12-08T20:49:21.2489249Z   overwrite: false
+2026-12-08T20:49:21.2489453Z   include-hidden-files: false
+2026-12-08T20:49:21.2489671Z env:
+2026-12-08T20:49:21.2489859Z   CYBERSAND_CI_WATCHDOG_SCALE: 1
+2026-12-08T20:49:21.2490405Z   CC: gcc-13
+2026-12-08T20:49:21.2490585Z   CXX: g++-13
+2026-12-08T20:49:21.2490767Z ##[endgroup]
+2026-12-08T20:49:21.4158244Z (node:2895) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-08T20:49:21.4158987Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-08T20:49:21.4491047Z With the provided path, there will be 21 files uploaded
+2026-12-08T20:49:21.4582670Z Artifact name is valid!
+2026-12-08T20:49:21.4583227Z Root directory input is valid!
+2026-12-08T20:49:21.8384306Z Beginning upload of artifact content to blob storage
+2026-12-08T20:49:21.8921014Z (node:2895) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-08T20:49:22.3167056Z Uploaded bytes 85822
+2026-12-08T20:49:22.3986416Z Finished uploading artifact content to blob storage!
+2026-12-08T20:49:22.3987588Z SHA256 digest of uploaded artifact zip is 0e978f9b13106766ac362fc0edb5ae0eb0c36977ab8c2b5b5a528cd6b2300034
+2026-12-08T20:49:22.3989790Z Finalizing artifact upload
+2026-12-08T20:49:22.8145115Z Artifact native-shard-soliding-normal-48157460753-1.zip successfully finalized. Artifact ID 16213886743
+2026-12-08T20:49:22.8146248Z Artifact native-shard-soliding-normal-48157460753-1 has been successfully uploaded! Final size is 85822 bytes. Artifact ID is 16213886743
+2026-12-08T20:49:22.8153381Z Artifact download URL: https://github.com/techrote/cybersand/actions/runs/48157460753/artifacts/16213886743
+2026-12-08T20:49:22.8371126Z Post job cleanup.
+2026-12-08T20:49:22.9238317Z [command]/usr/bin/git version
+2026-12-08T20:49:22.9278076Z git version 2.56.1
+2026-12-08T20:49:22.9312642Z Temporarily overriding HOME='/home/runner/work/_temp/ce6648d7-bff0-43d9-9343-084a986a89ad' before making global git config changes
+2026-12-08T20:49:22.9314183Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T20:49:22.9317667Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cybersand/cybersand
+2026-12-08T20:49:22.9352068Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T20:49:22.9383416Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T20:49:22.9640084Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T20:49:22.9678561Z http.https://github.com/.extraheader
+2026-12-08T20:49:22.9680738Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-08T20:49:22.9717551Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T20:49:23.0128151Z Cleaning up orphan processes
+2026-12-08T20:49:23.0463240Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

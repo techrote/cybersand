@@ -1,0 +1,54 @@
+{
+  "schema": "cybersand.completion003.native-provider-evidence-inventory.v1",
+  "files": [
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/n-native-native-normal.log",
+      "blob_sha": "f696daa35cb79fe12bbc3a0557d6482d43e4f487",
+      "bytes": 91012,
+      "sha256": "0ef63a0c674eeced4b6379a3e16cf5f13a4cab680a487e5d2c38c23516067e3a"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/n-native-asan-ubsan.log",
+      "blob_sha": "311251f756ff71b4682c1920939fcce5ca7ad153",
+      "bytes": 90165,
+      "sha256": "9e356a3c1a235d5765f713ccf3e793d8702deb7765939e5273b751f17f4880d1"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/n-native-tsan.log",
+      "blob_sha": "f8a9ebc5aeeeb98adc2858e729a60410fcf9fbd8",
+      "bytes": 74232,
+      "sha256": "0840634d216ae96606370b28b59077652bbcffbaa15b59036b7e5b8d7fba494f"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/n-native-soliding-normal.log",
+      "blob_sha": "b9223ff4b7ea7b50e272b8b7ccf7bd66f330e31a",
+      "bytes": 55192,
+      "sha256": "83488a6444fc34f59c9c763f80caf9e4cbfad4a5a180ebf99ead69ca65f32715"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/n-native-soliding-asan.log",
+      "blob_sha": "d5595bf60a9a05aa9696b4e5b39a25d1e21d9fe6",
+      "bytes": 50427,
+      "sha256": "00e70bfeca73831e89df0c1aa23a422c5452da8e39dd13fe98d9f96c972a3a38"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/n-native-presentation-domain.log",
+      "blob_sha": "5e047fe8b0605c7daf7d8ffb89e5aabaf38cca59",
+      "bytes": 31292,
+      "sha256": "ec1b54f89f496c582e637072f9fbe183cc42104f378e9d7539060f5943a33e4f"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/n-native-worldgen.log",
+      "blob_sha": "316939270264de661c303bab0e1745548bd49768",
+      "bytes": 224120,
+      "sha256": "94a409d848b8d9c3ec7ce85d1105da71388b186b1b7fc47df4a84fec548403e6"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/n-native-original-provider-readback.json",
+      "blob_sha": "d681d4a4ce3984b1dc04546795ff1e55cd626b68",
+      "bytes": 6156,
+      "sha256": "a5738115d25f6ba922d2d9ddba22a126ea942c59ec06d5dfb79d9d369b7fd8c4"
+    }
+  ],
+  "scope": "Actual original native family terminals and printed evidence source/tree/upload joins independently read from decoded provider logs. This is not a new download/rehash or replay of the original ZIP reader during the executor outage."
+}

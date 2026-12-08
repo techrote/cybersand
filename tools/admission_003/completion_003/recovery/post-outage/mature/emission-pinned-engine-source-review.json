@@ -1,0 +1,40 @@
+{
+  "schema": "cybersand.emission-reuse-pinned-source-review.v1",
+  "status": "Source-only supporting findings; incomplete unqualified draft, no runtime/reuse/performance claim.",
+  "engine": {
+    "source": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+    "official_version": "4.7-stable",
+    "files": [
+      {
+        "path": "drivers/gles3/shaders/canvas.glsl",
+        "url": "https://github.com/godotengine/godot/blob/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/drivers/gles3/shaders/canvas.glsl",
+        "bytes": 26784,
+        "sha256": "6c437f2c61e830ec6e3f8ed69ec0d86158314dd5346328000ff2c40c4b375b05"
+      },
+      {
+        "path": "scene/resources/material.cpp",
+        "url": "https://github.com/godotengine/godot/blob/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/scene/resources/material.cpp",
+        "bytes": 154241,
+        "sha256": "1e0c14e2ca82d14cc8896fb79aff95dc01e002db93718f6e31a1c0509ded1453"
+      }
+    ]
+  },
+  "literal_emission": {
+    "source": "42a4b55a0b338343828af2b3d6aa4424dd03cacb",
+    "path": "godot/shaders/material_emission.gdshader",
+    "bytes": 7109,
+    "sha256": "35935a4e0d3793abc5e04bfa9b93eafb8f1e33a6ed55d178ee502ebf770fd62d"
+  },
+  "findings": [
+    {
+      "claim": "Canvas modulation and engine canvas lighting do not affect literal unshaded emission output through these paths.",
+      "literal_engine_excerpt": "\n\tvec4 base_color = color;\n\n#ifdef MODE_LIGHT_ONLY\n\tfloat light_only_alpha = 0.0;\n#elif !defined(MODE_UNSHADED)\n\tcolor *= canvas_modulation;\n#endif\n\n#if !defined(DISABLE_LIGHTING) && !defined(MODE_UNSHADED)\n\n\t// Directional Lights",
+      "literal_shader_prefix": "shader_type canvas_item;\nrender_mode unshaded;"
+    },
+    {
+      "claim": "ShaderMaterial automatically listens to Shader.changed only in editor-hint mode; its ordinary application runtime does not by itself violate the draft's exclusive changed-listener guard.",
+      "literal_engine_excerpt": "void ShaderMaterial::set_shader(const Ref<Shader> &p_shader) {\n\t// Only connect/disconnect the signal when running in the editor.\n\t// This can be a slow operation, and `notify_property_list_changed()` (which is called by `_shader_changed()`)\n\t// does nothing in non-editor builds anyway. See GH-34741 for details.\n\tif (shader.is_valid() && Engine::get_singleton()->is_editor_hint()) {\n\t\tshader->disconnect_changed(callable_mp(this, &ShaderMaterial::_shader_changed));\n\t}\n\n\tshader = p_shader;\n\n\tRID rid;\n\tif (shader.is_valid()) {\n\t\trid = shader->get_rid();\n\n\t\tif (Engine::get_singleton()->is_editor_hint()) {\n\t\t\tshader->connect_changed(callable_mp(this, &ShaderMaterial::_shader_changed));\n\t\t}\n\t}\n\n\tRID material_rid = _get_material();"
+    }
+  ],
+  "remaining": "Actual output-state guards, first-returned target epoch, lifetime adversaries, custom program/inputs, real reuse hits, original numerical controls and meaningful end-to-end performance remain unqualified."
+}

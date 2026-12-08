@@ -1,0 +1,65 @@
+{
+  "schema": "cybersand.post-outage-mature-blobs.v1",
+  "files": [
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/full-n-windows-job-147803811550.log",
+      "blob_sha": "331b50e91ba3146ca87b74a1c25ed47f3987effc",
+      "bytes": 1580847,
+      "sha256": "56c70f6a97e6df6a24fa848a89b8cde7a582d3f7e49f8821f755c3103206c635"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/full-n-windows-terminal.json",
+      "blob_sha": "8ef8deace25883fe29497933528489a303346987",
+      "bytes": 904390,
+      "sha256": "8f15152035e2986690fc532874a6608802d5547ac53f8fd3689da18597fde13a"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/full-n-linux-job-147807169585.log",
+      "blob_sha": "48ce0e865e619f408e86bb990dab67f5240f848e",
+      "bytes": 1642686,
+      "sha256": "a59ad456d167b21a015f3c7ae743c5760f7ed447e062eab4206462a9df5aee08"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/full-n-linux-terminal.json",
+      "blob_sha": "6619c5932a2e939c01cfda7d03293be09828a6e0",
+      "bytes": 950077,
+      "sha256": "c59b1838e5be6c7e14560682095c1f6eb0ed3cc78c0ea93b2483d51348ef911b"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/full-n-provider-jobs.json",
+      "blob_sha": "8f921dcaf48e656a9f888a2ef06aea0bdce9c02d",
+      "bytes": 13556,
+      "sha256": "07b374be1709d8c873e6f9e4ed520b7d073aa743e25b84fecff08e3cd215258d"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/matched-windows-provider-jobs-2137utc.json",
+      "blob_sha": "0336b7923e97f99512de9f5cd85abc2af5146246",
+      "bytes": 5926,
+      "sha256": "4854c4a07e6ffd2e0616eb71d99fe7588b6581cf24c9af9b686a23d74db1289c"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/unqualified-emission-draft-main.gd.txt",
+      "blob_sha": "d77b8877de22f72ef530133e3598a767ca1c99ec",
+      "bytes": 486587,
+      "sha256": "00571dd8292c4cce538a50c7ebd8fda16139d1bad8d80f6153bc96ad1a01ba16"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/full-n-provider-terminal-readback.json",
+      "blob_sha": "9997a56eb0394986102d0de8e955faa78237fe6f",
+      "bytes": 17926,
+      "sha256": "2538e1f17248be2d0ed1b97e378a379324583ff410babde668ac73198ef40a38"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/emission-draft-recovery.json",
+      "blob_sha": "fb94d98d903fb3dd47f25f10e076b8e67e6157b0",
+      "bytes": 2690,
+      "sha256": "44f3ccbc607f95ed380f0825ebfb35e331f502a2d60fc1619669878edd4d4b91"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/emission-main-exact-recorded-edits.json",
+      "blob_sha": "4656d2f4a382d57f133ba5ba5a2e7eceb61c227c",
+      "bytes": 3249,
+      "sha256": "fc91a5cfc35152bad46371d735fbc3d42f19594f19c950fd89829fff831440ac"
+    }
+  ]
+}

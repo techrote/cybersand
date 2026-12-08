@@ -1,0 +1,1633 @@
+{
+  "read_utc": "2026-12-08 21:37:14 UTC",
+  "full": {
+    "run": {
+      "id": 48157460753,
+      "name": "Cumulative foundation original complete population",
+      "node_id": "WFR_kwLOUHiL-88AAAALNmiJEQ",
+      "head_branch": "codex/admission-003-completion-003-wave-integration",
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "path": ".github/workflows/cumulative-foundation-full-002.yml",
+      "display_title": "Cumulative foundation original complete population",
+      "run_number": 19,
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "failure",
+      "workflow_id": 442796590,
+      "check_suite_id": 130188271219,
+      "check_suite_node_id": "CS_kwDOUHiL-88AAAAeT9Necw",
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48157460753",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/48157460753",
+      "pull_requests": [],
+      "created_at": "2026-12-08T20:45:47Z",
+      "updated_at": "2026-12-08T21:33:53Z",
+      "actor": {
+        "login": "github-actions[bot]",
+        "id": 41898282,
+        "node_id": "MDM6Qm90NDE4OTgyODI=",
+        "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/github-actions%5Bbot%5D",
+        "html_url": "https://github.com/apps/github-actions",
+        "followers_url": "https://api.github.com/users/github-actions%5Bbot%5D/followers",
+        "following_url": "https://api.github.com/users/github-actions%5Bbot%5D/following{/other_user}",
+        "gists_url": "https://api.github.com/users/github-actions%5Bbot%5D/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/github-actions%5Bbot%5D/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/github-actions%5Bbot%5D/subscriptions",
+        "organizations_url": "https://api.github.com/users/github-actions%5Bbot%5D/orgs",
+        "repos_url": "https://api.github.com/users/github-actions%5Bbot%5D/repos",
+        "events_url": "https://api.github.com/users/github-actions%5Bbot%5D/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/github-actions%5Bbot%5D/received_events",
+        "type": "Bot",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "run_attempt": 1,
+      "referenced_workflows": [
+        {
+          "path": "techrote/cybersand/.github/workflows/gdextension.yml@5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+          "sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+          "ref": "refs/heads/codex/admission-003-completion-003-wave-integration"
+        },
+        {
+          "path": "techrote/cybersand/.github/workflows/physical-actor-stress.yml@5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+          "sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+          "ref": "refs/heads/codex/admission-003-completion-003-wave-integration"
+        },
+        {
+          "path": "techrote/cybersand/.github/workflows/rapier-bvh-build.yml@5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+          "sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+          "ref": "refs/heads/codex/admission-003-completion-003-wave-integration"
+        },
+        {
+          "path": "techrote/cybersand/.github/workflows/issue49-water-apparatus.yml@5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+          "sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+          "ref": "refs/heads/codex/admission-003-completion-003-wave-integration"
+        },
+        {
+          "path": "techrote/cybersand/.github/workflows/native.yml@5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+          "sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+          "ref": "refs/heads/codex/admission-003-completion-003-wave-integration"
+        }
+      ],
+      "run_started_at": "2026-12-08T20:45:47Z",
+      "triggering_actor": {
+        "login": "github-actions[bot]",
+        "id": 41898282,
+        "node_id": "MDM6Qm90NDE4OTgyODI=",
+        "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/github-actions%5Bbot%5D",
+        "html_url": "https://github.com/apps/github-actions",
+        "followers_url": "https://api.github.com/users/github-actions%5Bbot%5D/followers",
+        "following_url": "https://api.github.com/users/github-actions%5Bbot%5D/following{/other_user}",
+        "gists_url": "https://api.github.com/users/github-actions%5Bbot%5D/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/github-actions%5Bbot%5D/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/github-actions%5Bbot%5D/subscriptions",
+        "organizations_url": "https://api.github.com/users/github-actions%5Bbot%5D/orgs",
+        "repos_url": "https://api.github.com/users/github-actions%5Bbot%5D/repos",
+        "events_url": "https://api.github.com/users/github-actions%5Bbot%5D/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/github-actions%5Bbot%5D/received_events",
+        "type": "Bot",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "jobs_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48157460753/jobs",
+      "logs_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48157460753/logs",
+      "check_suite_url": "https://api.github.com/repos/techrote/cybersand/check-suites/130188271219",
+      "artifacts_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48157460753/artifacts",
+      "cancel_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48157460753/cancel",
+      "rerun_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48157460753/rerun",
+      "previous_attempt_url": null,
+      "workflow_url": "https://api.github.com/repos/techrote/cybersand/actions/workflows/442796590",
+      "head_commit": {
+        "id": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+        "tree_id": "93d62fc4cb7436d8690ed5b91daaa82dd3882b71",
+        "message": "Qualify retained Wave columns at the exact isolated source\n\nAppend a source-only two-path successor after the frozen E native transitions, bound to actual ancestor19578058. Preserve every historical scope/hash and the original spill/application gates. Add explicit1264-row normal/literal and production-path ASan/TSan qualification with original compiler flags, all1/4/12 workers, bounded source metadata and genuine aggregate rejection.\n\nThe reviewed separate dispatcher requests the unchanged original fresh-runtime workflow once for this exact isolated head. It does not relax the principal publication relay or publish runtimes. Full compatibility.check,49 guard tests,15 column-reader adversaries,16 dispatch tests and original build-mode/provider/scheduling checks passed at the identical local tree. Actual hosted native and application results remain pending. Experimental / Draft / HOLD.",
+        "timestamp": "2026-12-08T19:19:57Z",
+        "author": {
+          "name": "tom",
+          "email": "261801702+techrote@users.noreply.github.com"
+        },
+        "committer": {
+          "name": "tom",
+          "email": "261801702+techrote@users.noreply.github.com"
+        }
+      },
+      "repository": {
+        "id": 1350077435,
+        "node_id": "R_kgDOUHiL-w",
+        "name": "cybersand",
+        "full_name": "techrote/cybersand",
+        "private": false,
+        "owner": {
+          "login": "techrote",
+          "id": 261801702,
+          "node_id": "U_kgDOD5rG5g",
+          "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/techrote",
+          "html_url": "https://github.com/techrote",
+          "followers_url": "https://api.github.com/users/techrote/followers",
+          "following_url": "https://api.github.com/users/techrote/following{/other_user}",
+          "gists_url": "https://api.github.com/users/techrote/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/techrote/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/techrote/subscriptions",
+          "organizations_url": "https://api.github.com/users/techrote/orgs",
+          "repos_url": "https://api.github.com/users/techrote/repos",
+          "events_url": "https://api.github.com/users/techrote/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/techrote/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "html_url": "https://github.com/techrote/cybersand",
+        "description": "godot sand physics engine",
+        "fork": false,
+        "url": "https://api.github.com/repos/techrote/cybersand",
+        "forks_url": "https://api.github.com/repos/techrote/cybersand/forks",
+        "keys_url": "https://api.github.com/repos/techrote/cybersand/keys{/key_id}",
+        "collaborators_url": "https://api.github.com/repos/techrote/cybersand/collaborators{/collaborator}",
+        "teams_url": "https://api.github.com/repos/techrote/cybersand/teams",
+        "hooks_url": "https://api.github.com/repos/techrote/cybersand/hooks",
+        "issue_events_url": "https://api.github.com/repos/techrote/cybersand/issues/events{/number}",
+        "events_url": "https://api.github.com/repos/techrote/cybersand/events",
+        "assignees_url": "https://api.github.com/repos/techrote/cybersand/assignees{/user}",
+        "branches_url": "https://api.github.com/repos/techrote/cybersand/branches{/branch}",
+        "tags_url": "https://api.github.com/repos/techrote/cybersand/tags",
+        "blobs_url": "https://api.github.com/repos/techrote/cybersand/git/blobs{/sha}",
+        "git_tags_url": "https://api.github.com/repos/techrote/cybersand/git/tags{/sha}",
+        "git_refs_url": "https://api.github.com/repos/techrote/cybersand/git/refs{/sha}",
+        "trees_url": "https://api.github.com/repos/techrote/cybersand/git/trees{/sha}",
+        "statuses_url": "https://api.github.com/repos/techrote/cybersand/statuses/{sha}",
+        "languages_url": "https://api.github.com/repos/techrote/cybersand/languages",
+        "stargazers_url": "https://api.github.com/repos/techrote/cybersand/stargazers",
+        "contributors_url": "https://api.github.com/repos/techrote/cybersand/contributors",
+        "subscribers_url": "https://api.github.com/repos/techrote/cybersand/subscribers",
+        "subscription_url": "https://api.github.com/repos/techrote/cybersand/subscription",
+        "commits_url": "https://api.github.com/repos/techrote/cybersand/commits{/sha}",
+        "git_commits_url": "https://api.github.com/repos/techrote/cybersand/git/commits{/sha}",
+        "comments_url": "https://api.github.com/repos/techrote/cybersand/comments{/number}",
+        "issue_comment_url": "https://api.github.com/repos/techrote/cybersand/issues/comments{/number}",
+        "contents_url": "https://api.github.com/repos/techrote/cybersand/contents/{+path}",
+        "compare_url": "https://api.github.com/repos/techrote/cybersand/compare/{base}...{head}",
+        "merges_url": "https://api.github.com/repos/techrote/cybersand/merges",
+        "archive_url": "https://api.github.com/repos/techrote/cybersand/{archive_format}{/ref}",
+        "downloads_url": "https://api.github.com/repos/techrote/cybersand/downloads",
+        "issues_url": "https://api.github.com/repos/techrote/cybersand/issues{/number}",
+        "pulls_url": "https://api.github.com/repos/techrote/cybersand/pulls{/number}",
+        "milestones_url": "https://api.github.com/repos/techrote/cybersand/milestones{/number}",
+        "notifications_url": "https://api.github.com/repos/techrote/cybersand/notifications{?since,all,participating}",
+        "labels_url": "https://api.github.com/repos/techrote/cybersand/labels{/name}",
+        "releases_url": "https://api.github.com/repos/techrote/cybersand/releases{/id}",
+        "deployments_url": "https://api.github.com/repos/techrote/cybersand/deployments"
+      },
+      "head_repository": {
+        "id": 1350077435,
+        "node_id": "R_kgDOUHiL-w",
+        "name": "cybersand",
+        "full_name": "techrote/cybersand",
+        "private": false,
+        "owner": {
+          "login": "techrote",
+          "id": 261801702,
+          "node_id": "U_kgDOD5rG5g",
+          "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/techrote",
+          "html_url": "https://github.com/techrote",
+          "followers_url": "https://api.github.com/users/techrote/followers",
+          "following_url": "https://api.github.com/users/techrote/following{/other_user}",
+          "gists_url": "https://api.github.com/users/techrote/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/techrote/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/techrote/subscriptions",
+          "organizations_url": "https://api.github.com/users/techrote/orgs",
+          "repos_url": "https://api.github.com/users/techrote/repos",
+          "events_url": "https://api.github.com/users/techrote/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/techrote/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "html_url": "https://github.com/techrote/cybersand",
+        "description": "godot sand physics engine",
+        "fork": false,
+        "url": "https://api.github.com/repos/techrote/cybersand",
+        "forks_url": "https://api.github.com/repos/techrote/cybersand/forks",
+        "keys_url": "https://api.github.com/repos/techrote/cybersand/keys{/key_id}",
+        "collaborators_url": "https://api.github.com/repos/techrote/cybersand/collaborators{/collaborator}",
+        "teams_url": "https://api.github.com/repos/techrote/cybersand/teams",
+        "hooks_url": "https://api.github.com/repos/techrote/cybersand/hooks",
+        "issue_events_url": "https://api.github.com/repos/techrote/cybersand/issues/events{/number}",
+        "events_url": "https://api.github.com/repos/techrote/cybersand/events",
+        "assignees_url": "https://api.github.com/repos/techrote/cybersand/assignees{/user}",
+        "branches_url": "https://api.github.com/repos/techrote/cybersand/branches{/branch}",
+        "tags_url": "https://api.github.com/repos/techrote/cybersand/tags",
+        "blobs_url": "https://api.github.com/repos/techrote/cybersand/git/blobs{/sha}",
+        "git_tags_url": "https://api.github.com/repos/techrote/cybersand/git/tags{/sha}",
+        "git_refs_url": "https://api.github.com/repos/techrote/cybersand/git/refs{/sha}",
+        "trees_url": "https://api.github.com/repos/techrote/cybersand/git/trees{/sha}",
+        "statuses_url": "https://api.github.com/repos/techrote/cybersand/statuses/{sha}",
+        "languages_url": "https://api.github.com/repos/techrote/cybersand/languages",
+        "stargazers_url": "https://api.github.com/repos/techrote/cybersand/stargazers",
+        "contributors_url": "https://api.github.com/repos/techrote/cybersand/contributors",
+        "subscribers_url": "https://api.github.com/repos/techrote/cybersand/subscribers",
+        "subscription_url": "https://api.github.com/repos/techrote/cybersand/subscription",
+        "commits_url": "https://api.github.com/repos/techrote/cybersand/commits{/sha}",
+        "git_commits_url": "https://api.github.com/repos/techrote/cybersand/git/commits{/sha}",
+        "comments_url": "https://api.github.com/repos/techrote/cybersand/comments{/number}",
+        "issue_comment_url": "https://api.github.com/repos/techrote/cybersand/issues/comments{/number}",
+        "contents_url": "https://api.github.com/repos/techrote/cybersand/contents/{+path}",
+        "compare_url": "https://api.github.com/repos/techrote/cybersand/compare/{base}...{head}",
+        "merges_url": "https://api.github.com/repos/techrote/cybersand/merges",
+        "archive_url": "https://api.github.com/repos/techrote/cybersand/{archive_format}{/ref}",
+        "downloads_url": "https://api.github.com/repos/techrote/cybersand/downloads",
+        "issues_url": "https://api.github.com/repos/techrote/cybersand/issues{/number}",
+        "pulls_url": "https://api.github.com/repos/techrote/cybersand/pulls{/number}",
+        "milestones_url": "https://api.github.com/repos/techrote/cybersand/milestones{/number}",
+        "notifications_url": "https://api.github.com/repos/techrote/cybersand/notifications{?since,all,participating}",
+        "labels_url": "https://api.github.com/repos/techrote/cybersand/labels{/name}",
+        "releases_url": "https://api.github.com/repos/techrote/cybersand/releases{/id}",
+        "deployments_url": "https://api.github.com/repos/techrote/cybersand/deployments"
+      }
+    },
+    "jobs": [
+      {
+        "id": 147803814756,
+        "run_id": 48157460753,
+        "workflow_name": "Cumulative foundation original complete population",
+        "head_branch": "codex/admission-003-completion-003-wave-integration",
+        "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48157460753",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOUHiL-88AAAAiacs7ZA",
+        "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/147803814756",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/48157460753/job/147803814756",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-08T20:50:33Z",
+        "started_at": "2026-12-08T21:02:54Z",
+        "completed_at": "2026-12-08T21:21:36Z",
+        "name": "full-godot / windows regression shard 18",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-08T21:02:54Z",
+            "completed_at": "2026-12-08T21:02:55Z"
+          },
+          {
+            "name": "Download official Windows Godot archive",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-08T21:02:55Z",
+            "completed_at": "2026-12-08T21:02:57Z"
+          },
+          {
+            "name": "Check out exact tested source",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-08T21:02:57Z",
+            "completed_at": "2026-12-08T21:03:39Z"
+          },
+          {
+            "name": "Select Python 3.12",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-08T21:03:39Z",
+            "completed_at": "2026-12-08T21:03:40Z"
+          },
+          {
+            "name": "Download exact Windows Rapier producer payload",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-08T21:03:40Z",
+            "completed_at": "2026-12-08T21:03:43Z"
+          },
+          {
+            "name": "Verify committed Windows Rapier bytes and producer custody",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-08T21:03:43Z",
+            "completed_at": "2026-12-08T21:03:44Z"
+          },
+          {
+            "name": "Download same-run source-built Windows candidate",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-08T21:03:44Z",
+            "completed_at": "2026-12-08T21:03:45Z"
+          },
+          {
+            "name": "Verify and install candidate without changing retained provenance",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-08T21:03:45Z",
+            "completed_at": "2026-12-08T21:03:45Z"
+          },
+          {
+            "name": "Validate Windows execution harness",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 9,
+            "started_at": "2026-12-08T21:03:45Z",
+            "completed_at": "2026-12-08T21:03:45Z"
+          },
+          {
+            "name": "Verify retained runtime and execute every applicable Windows case",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10,
+            "started_at": "2026-12-08T21:03:45Z",
+            "completed_at": "2026-12-08T21:21:32Z"
+          },
+          {
+            "name": "Prove internal watchdog observes a synchronously blocked Windows main thread",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 11,
+            "started_at": "2026-12-08T21:21:32Z",
+            "completed_at": "2026-12-08T21:21:32Z"
+          },
+          {
+            "name": "Retain actual Windows execution evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12,
+            "started_at": "2026-12-08T21:21:32Z",
+            "completed_at": "2026-12-08T21:21:33Z"
+          },
+          {
+            "name": "Post Select Python 3.12",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 23,
+            "started_at": "2026-12-08T21:21:33Z",
+            "completed_at": "2026-12-08T21:21:33Z"
+          },
+          {
+            "name": "Post Check out exact tested source",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 24,
+            "started_at": "2026-12-08T21:21:33Z",
+            "completed_at": "2026-12-08T21:21:35Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 25,
+            "started_at": "2026-12-08T21:21:35Z",
+            "completed_at": "2026-12-08T21:21:35Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/147803814756",
+        "labels": [
+          "windows-2022"
+        ],
+        "runner_id": 1000203750,
+        "runner_name": "GitHub Actions 1000203750",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 147807168422,
+        "run_id": 48157460753,
+        "workflow_name": "Cumulative foundation original complete population",
+        "head_branch": "codex/admission-003-completion-003-wave-integration",
+        "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48157460753",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOUHiL-88AAAAiaf5npg",
+        "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/147807168422",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/48157460753/job/147807168422",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-08T20:55:31Z",
+        "started_at": "2026-12-08T21:11:11Z",
+        "completed_at": "2026-12-08T21:30:07Z",
+        "name": "full-godot / linux regression shard 37",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-08T21:11:12Z",
+            "completed_at": "2026-12-08T21:11:13Z"
+          },
+          {
+            "name": "Check out exact source",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-08T21:11:13Z",
+            "completed_at": "2026-12-08T21:11:47Z"
+          },
+          {
+            "name": "Restore exact Linux runtime",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-08T21:11:47Z",
+            "completed_at": "2026-12-08T21:11:50Z"
+          },
+          {
+            "name": "Verify and install runtime artifact",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-08T21:11:50Z",
+            "completed_at": "2026-12-08T21:11:51Z"
+          },
+          {
+            "name": "Prepare exact Godot runtime",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-08T21:11:51Z",
+            "completed_at": "2026-12-08T21:11:53Z"
+          },
+          {
+            "name": "Prove internal watchdog observes a synchronously blocked Linux main thread",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 6,
+            "started_at": "2026-12-08T21:11:53Z",
+            "completed_at": "2026-12-08T21:11:53Z"
+          },
+          {
+            "name": "Install software rendering display",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-08T21:11:53Z",
+            "completed_at": "2026-12-08T21:11:53Z"
+          },
+          {
+            "name": "Run isolated regression shard with actual rendered-pixel tests",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-08T21:11:53Z",
+            "completed_at": "2026-12-08T21:30:03Z"
+          },
+          {
+            "name": "Retain shard evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-08T21:30:03Z",
+            "completed_at": "2026-12-08T21:30:04Z"
+          },
+          {
+            "name": "Post Check out exact source",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 18,
+            "started_at": "2026-12-08T21:30:04Z",
+            "completed_at": "2026-12-08T21:30:05Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 19,
+            "started_at": "2026-12-08T21:30:05Z",
+            "completed_at": "2026-12-08T21:30:05Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/147807168422",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 1000203782,
+        "runner_name": "GitHub Actions 1000203782",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 16219023845,
+        "node_id": "MDg6QXJ0aWZhY3QxNjIxOTAyMzg0NQ==",
+        "name": "linux-godot-shard-37-48157460753-1",
+        "size_in_bytes": 1263017,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16219023845",
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16219023845/zip",
+        "expired": false,
+        "digest": "sha256:3e0cdeeba90493088be3230c6a629a193eea62b35da8dcd8f550b6b47830c782",
+        "created_at": "2026-12-08T21:30:04Z",
+        "updated_at": "2026-12-08T21:30:04Z",
+        "expires_at": "2027-01-07T21:30:03Z",
+        "workflow_run": {
+          "id": 48157460753,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "codex/admission-003-completion-003-wave-integration",
+          "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6"
+        }
+      },
+      {
+        "id": 16217257974,
+        "node_id": "MDg6QXJ0aWZhY3QxNjIxNzI1Nzk3NA==",
+        "name": "windows-godot-headless-18-48157460753-1",
+        "size_in_bytes": 332943,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16217257974",
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16217257974/zip",
+        "expired": false,
+        "digest": "sha256:06404d30fa859ccccd5e42b7f2b8bdbbe74dc3a92104fdbff89a612858709e4b",
+        "created_at": "2026-12-08T21:21:33Z",
+        "updated_at": "2026-12-08T21:21:33Z",
+        "expires_at": "2027-01-07T21:21:33Z",
+        "workflow_run": {
+          "id": 48157460753,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "codex/admission-003-completion-003-wave-integration",
+          "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6"
+        }
+      }
+    ]
+  },
+  "scoped_main": {
+    "run": {
+      "id": 48144757434,
+      "name": "Admission 003 completion 002 scoped candidate qualification",
+      "node_id": "WFR_kwLOUHiL-88AAAALNaayug",
+      "head_branch": "codex/admission-003-completion-003-wave-integration",
+      "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "path": ".github/workflows/admission-003-completion-002.yml",
+      "display_title": "Admission 003 completion 002 scoped candidate qualification",
+      "run_number": 14,
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "failure",
+      "workflow_id": 444922039,
+      "check_suite_id": 130153806180,
+      "check_suite_node_id": "CS_kwDOUHiL-88AAAAeTcV5ZA",
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48144757434",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/48144757434",
+      "pull_requests": [],
+      "created_at": "2026-12-08T19:40:06Z",
+      "updated_at": "2026-12-08T20:31:31Z",
+      "actor": {
+        "login": "github-actions[bot]",
+        "id": 41898282,
+        "node_id": "MDM6Qm90NDE4OTgyODI=",
+        "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/github-actions%5Bbot%5D",
+        "html_url": "https://github.com/apps/github-actions",
+        "followers_url": "https://api.github.com/users/github-actions%5Bbot%5D/followers",
+        "following_url": "https://api.github.com/users/github-actions%5Bbot%5D/following{/other_user}",
+        "gists_url": "https://api.github.com/users/github-actions%5Bbot%5D/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/github-actions%5Bbot%5D/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/github-actions%5Bbot%5D/subscriptions",
+        "organizations_url": "https://api.github.com/users/github-actions%5Bbot%5D/orgs",
+        "repos_url": "https://api.github.com/users/github-actions%5Bbot%5D/repos",
+        "events_url": "https://api.github.com/users/github-actions%5Bbot%5D/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/github-actions%5Bbot%5D/received_events",
+        "type": "Bot",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "run_attempt": 1,
+      "referenced_workflows": [],
+      "run_started_at": "2026-12-08T19:40:06Z",
+      "triggering_actor": {
+        "login": "github-actions[bot]",
+        "id": 41898282,
+        "node_id": "MDM6Qm90NDE4OTgyODI=",
+        "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/github-actions%5Bbot%5D",
+        "html_url": "https://github.com/apps/github-actions",
+        "followers_url": "https://api.github.com/users/github-actions%5Bbot%5D/followers",
+        "following_url": "https://api.github.com/users/github-actions%5Bbot%5D/following{/other_user}",
+        "gists_url": "https://api.github.com/users/github-actions%5Bbot%5D/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/github-actions%5Bbot%5D/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/github-actions%5Bbot%5D/subscriptions",
+        "organizations_url": "https://api.github.com/users/github-actions%5Bbot%5D/orgs",
+        "repos_url": "https://api.github.com/users/github-actions%5Bbot%5D/repos",
+        "events_url": "https://api.github.com/users/github-actions%5Bbot%5D/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/github-actions%5Bbot%5D/received_events",
+        "type": "Bot",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "jobs_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48144757434/jobs",
+      "logs_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48144757434/logs",
+      "check_suite_url": "https://api.github.com/repos/techrote/cybersand/check-suites/130153806180",
+      "artifacts_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48144757434/artifacts",
+      "cancel_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48144757434/cancel",
+      "rerun_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48144757434/rerun",
+      "previous_attempt_url": null,
+      "workflow_url": "https://api.github.com/repos/techrote/cybersand/actions/workflows/444922039",
+      "head_commit": {
+        "id": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+        "tree_id": "93d62fc4cb7436d8690ed5b91daaa82dd3882b71",
+        "message": "Qualify retained Wave columns at the exact isolated source\n\nAppend a source-only two-path successor after the frozen E native transitions, bound to actual ancestor19578058. Preserve every historical scope/hash and the original spill/application gates. Add explicit1264-row normal/literal and production-path ASan/TSan qualification with original compiler flags, all1/4/12 workers, bounded source metadata and genuine aggregate rejection.\n\nThe reviewed separate dispatcher requests the unchanged original fresh-runtime workflow once for this exact isolated head. It does not relax the principal publication relay or publish runtimes. Full compatibility.check,49 guard tests,15 column-reader adversaries,16 dispatch tests and original build-mode/provider/scheduling checks passed at the identical local tree. Actual hosted native and application results remain pending. Experimental / Draft / HOLD.",
+        "timestamp": "2026-12-08T19:19:57Z",
+        "author": {
+          "name": "tom",
+          "email": "261801702+techrote@users.noreply.github.com"
+        },
+        "committer": {
+          "name": "tom",
+          "email": "261801702+techrote@users.noreply.github.com"
+        }
+      },
+      "repository": {
+        "id": 1350077435,
+        "node_id": "R_kgDOUHiL-w",
+        "name": "cybersand",
+        "full_name": "techrote/cybersand",
+        "private": false,
+        "owner": {
+          "login": "techrote",
+          "id": 261801702,
+          "node_id": "U_kgDOD5rG5g",
+          "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/techrote",
+          "html_url": "https://github.com/techrote",
+          "followers_url": "https://api.github.com/users/techrote/followers",
+          "following_url": "https://api.github.com/users/techrote/following{/other_user}",
+          "gists_url": "https://api.github.com/users/techrote/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/techrote/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/techrote/subscriptions",
+          "organizations_url": "https://api.github.com/users/techrote/orgs",
+          "repos_url": "https://api.github.com/users/techrote/repos",
+          "events_url": "https://api.github.com/users/techrote/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/techrote/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "html_url": "https://github.com/techrote/cybersand",
+        "description": "godot sand physics engine",
+        "fork": false,
+        "url": "https://api.github.com/repos/techrote/cybersand",
+        "forks_url": "https://api.github.com/repos/techrote/cybersand/forks",
+        "keys_url": "https://api.github.com/repos/techrote/cybersand/keys{/key_id}",
+        "collaborators_url": "https://api.github.com/repos/techrote/cybersand/collaborators{/collaborator}",
+        "teams_url": "https://api.github.com/repos/techrote/cybersand/teams",
+        "hooks_url": "https://api.github.com/repos/techrote/cybersand/hooks",
+        "issue_events_url": "https://api.github.com/repos/techrote/cybersand/issues/events{/number}",
+        "events_url": "https://api.github.com/repos/techrote/cybersand/events",
+        "assignees_url": "https://api.github.com/repos/techrote/cybersand/assignees{/user}",
+        "branches_url": "https://api.github.com/repos/techrote/cybersand/branches{/branch}",
+        "tags_url": "https://api.github.com/repos/techrote/cybersand/tags",
+        "blobs_url": "https://api.github.com/repos/techrote/cybersand/git/blobs{/sha}",
+        "git_tags_url": "https://api.github.com/repos/techrote/cybersand/git/tags{/sha}",
+        "git_refs_url": "https://api.github.com/repos/techrote/cybersand/git/refs{/sha}",
+        "trees_url": "https://api.github.com/repos/techrote/cybersand/git/trees{/sha}",
+        "statuses_url": "https://api.github.com/repos/techrote/cybersand/statuses/{sha}",
+        "languages_url": "https://api.github.com/repos/techrote/cybersand/languages",
+        "stargazers_url": "https://api.github.com/repos/techrote/cybersand/stargazers",
+        "contributors_url": "https://api.github.com/repos/techrote/cybersand/contributors",
+        "subscribers_url": "https://api.github.com/repos/techrote/cybersand/subscribers",
+        "subscription_url": "https://api.github.com/repos/techrote/cybersand/subscription",
+        "commits_url": "https://api.github.com/repos/techrote/cybersand/commits{/sha}",
+        "git_commits_url": "https://api.github.com/repos/techrote/cybersand/git/commits{/sha}",
+        "comments_url": "https://api.github.com/repos/techrote/cybersand/comments{/number}",
+        "issue_comment_url": "https://api.github.com/repos/techrote/cybersand/issues/comments{/number}",
+        "contents_url": "https://api.github.com/repos/techrote/cybersand/contents/{+path}",
+        "compare_url": "https://api.github.com/repos/techrote/cybersand/compare/{base}...{head}",
+        "merges_url": "https://api.github.com/repos/techrote/cybersand/merges",
+        "archive_url": "https://api.github.com/repos/techrote/cybersand/{archive_format}{/ref}",
+        "downloads_url": "https://api.github.com/repos/techrote/cybersand/downloads",
+        "issues_url": "https://api.github.com/repos/techrote/cybersand/issues{/number}",
+        "pulls_url": "https://api.github.com/repos/techrote/cybersand/pulls{/number}",
+        "milestones_url": "https://api.github.com/repos/techrote/cybersand/milestones{/number}",
+        "notifications_url": "https://api.github.com/repos/techrote/cybersand/notifications{?since,all,participating}",
+        "labels_url": "https://api.github.com/repos/techrote/cybersand/labels{/name}",
+        "releases_url": "https://api.github.com/repos/techrote/cybersand/releases{/id}",
+        "deployments_url": "https://api.github.com/repos/techrote/cybersand/deployments"
+      },
+      "head_repository": {
+        "id": 1350077435,
+        "node_id": "R_kgDOUHiL-w",
+        "name": "cybersand",
+        "full_name": "techrote/cybersand",
+        "private": false,
+        "owner": {
+          "login": "techrote",
+          "id": 261801702,
+          "node_id": "U_kgDOD5rG5g",
+          "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/techrote",
+          "html_url": "https://github.com/techrote",
+          "followers_url": "https://api.github.com/users/techrote/followers",
+          "following_url": "https://api.github.com/users/techrote/following{/other_user}",
+          "gists_url": "https://api.github.com/users/techrote/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/techrote/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/techrote/subscriptions",
+          "organizations_url": "https://api.github.com/users/techrote/orgs",
+          "repos_url": "https://api.github.com/users/techrote/repos",
+          "events_url": "https://api.github.com/users/techrote/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/techrote/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "html_url": "https://github.com/techrote/cybersand",
+        "description": "godot sand physics engine",
+        "fork": false,
+        "url": "https://api.github.com/repos/techrote/cybersand",
+        "forks_url": "https://api.github.com/repos/techrote/cybersand/forks",
+        "keys_url": "https://api.github.com/repos/techrote/cybersand/keys{/key_id}",
+        "collaborators_url": "https://api.github.com/repos/techrote/cybersand/collaborators{/collaborator}",
+        "teams_url": "https://api.github.com/repos/techrote/cybersand/teams",
+        "hooks_url": "https://api.github.com/repos/techrote/cybersand/hooks",
+        "issue_events_url": "https://api.github.com/repos/techrote/cybersand/issues/events{/number}",
+        "events_url": "https://api.github.com/repos/techrote/cybersand/events",
+        "assignees_url": "https://api.github.com/repos/techrote/cybersand/assignees{/user}",
+        "branches_url": "https://api.github.com/repos/techrote/cybersand/branches{/branch}",
+        "tags_url": "https://api.github.com/repos/techrote/cybersand/tags",
+        "blobs_url": "https://api.github.com/repos/techrote/cybersand/git/blobs{/sha}",
+        "git_tags_url": "https://api.github.com/repos/techrote/cybersand/git/tags{/sha}",
+        "git_refs_url": "https://api.github.com/repos/techrote/cybersand/git/refs{/sha}",
+        "trees_url": "https://api.github.com/repos/techrote/cybersand/git/trees{/sha}",
+        "statuses_url": "https://api.github.com/repos/techrote/cybersand/statuses/{sha}",
+        "languages_url": "https://api.github.com/repos/techrote/cybersand/languages",
+        "stargazers_url": "https://api.github.com/repos/techrote/cybersand/stargazers",
+        "contributors_url": "https://api.github.com/repos/techrote/cybersand/contributors",
+        "subscribers_url": "https://api.github.com/repos/techrote/cybersand/subscribers",
+        "subscription_url": "https://api.github.com/repos/techrote/cybersand/subscription",
+        "commits_url": "https://api.github.com/repos/techrote/cybersand/commits{/sha}",
+        "git_commits_url": "https://api.github.com/repos/techrote/cybersand/git/commits{/sha}",
+        "comments_url": "https://api.github.com/repos/techrote/cybersand/comments{/number}",
+        "issue_comment_url": "https://api.github.com/repos/techrote/cybersand/issues/comments{/number}",
+        "contents_url": "https://api.github.com/repos/techrote/cybersand/contents/{+path}",
+        "compare_url": "https://api.github.com/repos/techrote/cybersand/compare/{base}...{head}",
+        "merges_url": "https://api.github.com/repos/techrote/cybersand/merges",
+        "archive_url": "https://api.github.com/repos/techrote/cybersand/{archive_format}{/ref}",
+        "downloads_url": "https://api.github.com/repos/techrote/cybersand/downloads",
+        "issues_url": "https://api.github.com/repos/techrote/cybersand/issues{/number}",
+        "pulls_url": "https://api.github.com/repos/techrote/cybersand/pulls{/number}",
+        "milestones_url": "https://api.github.com/repos/techrote/cybersand/milestones{/number}",
+        "notifications_url": "https://api.github.com/repos/techrote/cybersand/notifications{?since,all,participating}",
+        "labels_url": "https://api.github.com/repos/techrote/cybersand/labels{/name}",
+        "releases_url": "https://api.github.com/repos/techrote/cybersand/releases{/id}",
+        "deployments_url": "https://api.github.com/repos/techrote/cybersand/deployments"
+      }
+    },
+    "jobs": [
+      {
+        "id": 147758815666,
+        "run_id": 48144757434,
+        "workflow_name": "Admission 003 completion 002 scoped candidate qualification",
+        "head_branch": "codex/admission-003-completion-003-wave-integration",
+        "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48144757434",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOUHiL-88AAAAiZxyZsg",
+        "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/147758815666",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/48144757434/job/147758815666",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-08T19:44:44Z",
+        "started_at": "2026-12-08T19:47:01Z",
+        "completed_at": "2026-12-08T19:49:41Z",
+        "name": "Windows main domain-default repeat-1 region-off",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-08T19:47:02Z",
+            "completed_at": "2026-12-08T19:47:03Z"
+          },
+          {
+            "name": "Preserve source text and long paths",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-08T19:47:03Z",
+            "completed_at": "2026-12-08T19:47:04Z"
+          },
+          {
+            "name": "Check out exact candidate and immutable controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-08T19:47:04Z",
+            "completed_at": "2026-12-08T19:48:00Z"
+          },
+          {
+            "name": "Select Python 3.12",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-08T19:48:00Z",
+            "completed_at": "2026-12-08T19:48:01Z"
+          },
+          {
+            "name": "Download official pinned Windows Godot",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-08T19:48:01Z",
+            "completed_at": "2026-12-08T19:48:02Z"
+          },
+          {
+            "name": "Download exact same-run Windows candidate",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-08T19:48:02Z",
+            "completed_at": "2026-12-08T19:48:03Z"
+          },
+          {
+            "name": "Download exact same-run Rapier payload",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-08T19:48:03Z",
+            "completed_at": "2026-12-08T19:48:04Z"
+          },
+          {
+            "name": "Authenticate source-built native and retained production Rapier",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-08T19:48:04Z",
+            "completed_at": "2026-12-08T19:48:07Z"
+          },
+          {
+            "name": "Execute original graphical Main before any compiler diagnostic",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-08T19:48:07Z",
+            "completed_at": "2026-12-08T19:49:37Z"
+          },
+          {
+            "name": "Execute original cases with explicit variant selection and full watchdogs",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 10,
+            "started_at": "2026-12-08T19:49:37Z",
+            "completed_at": "2026-12-08T19:49:37Z"
+          },
+          {
+            "name": "Attribute exact post-cold ANGLE compiler and device stages",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 11,
+            "started_at": "2026-12-08T19:49:37Z",
+            "completed_at": "2026-12-08T19:49:37Z"
+          },
+          {
+            "name": "Retain all raw successes, failures and runtime custody",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12,
+            "started_at": "2026-12-08T19:49:37Z",
+            "completed_at": "2026-12-08T19:49:38Z"
+          },
+          {
+            "name": "Post Select Python 3.12",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 23,
+            "started_at": "2026-12-08T19:49:38Z",
+            "completed_at": "2026-12-08T19:49:38Z"
+          },
+          {
+            "name": "Post Check out exact candidate and immutable controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 24,
+            "started_at": "2026-12-08T19:49:38Z",
+            "completed_at": "2026-12-08T19:49:40Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 25,
+            "started_at": "2026-12-08T19:49:40Z",
+            "completed_at": "2026-12-08T19:49:40Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/147758815666",
+        "labels": [
+          "windows-2022"
+        ],
+        "runner_id": 1000203589,
+        "runner_name": "GitHub Actions 1000203589",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 147758815506,
+        "run_id": 48144757434,
+        "workflow_name": "Admission 003 completion 002 scoped candidate qualification",
+        "head_branch": "codex/admission-003-completion-003-wave-integration",
+        "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48144757434",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOUHiL-88AAAAiZxyZEg",
+        "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/147758815506",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/48144757434/job/147758815506",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-08T19:44:44Z",
+        "started_at": "2026-12-08T19:49:43Z",
+        "completed_at": "2026-12-08T19:51:46Z",
+        "name": "Windows main domain-default repeat-2 region-off",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-08T19:49:44Z",
+            "completed_at": "2026-12-08T19:49:45Z"
+          },
+          {
+            "name": "Preserve source text and long paths",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-08T19:49:45Z",
+            "completed_at": "2026-12-08T19:49:46Z"
+          },
+          {
+            "name": "Check out exact candidate and immutable controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-08T19:49:46Z",
+            "completed_at": "2026-12-08T19:50:29Z"
+          },
+          {
+            "name": "Select Python 3.12",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-08T19:50:29Z",
+            "completed_at": "2026-12-08T19:50:29Z"
+          },
+          {
+            "name": "Download official pinned Windows Godot",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-08T19:50:29Z",
+            "completed_at": "2026-12-08T19:50:30Z"
+          },
+          {
+            "name": "Download exact same-run Windows candidate",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-08T19:50:30Z",
+            "completed_at": "2026-12-08T19:50:31Z"
+          },
+          {
+            "name": "Download exact same-run Rapier payload",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-08T19:50:31Z",
+            "completed_at": "2026-12-08T19:50:32Z"
+          },
+          {
+            "name": "Authenticate source-built native and retained production Rapier",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-08T19:50:32Z",
+            "completed_at": "2026-12-08T19:50:36Z"
+          },
+          {
+            "name": "Execute original graphical Main before any compiler diagnostic",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-08T19:50:36Z",
+            "completed_at": "2026-12-08T19:51:43Z"
+          },
+          {
+            "name": "Execute original cases with explicit variant selection and full watchdogs",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 10,
+            "started_at": "2026-12-08T19:51:43Z",
+            "completed_at": "2026-12-08T19:51:43Z"
+          },
+          {
+            "name": "Attribute exact post-cold ANGLE compiler and device stages",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 11,
+            "started_at": "2026-12-08T19:51:43Z",
+            "completed_at": "2026-12-08T19:51:43Z"
+          },
+          {
+            "name": "Retain all raw successes, failures and runtime custody",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12,
+            "started_at": "2026-12-08T19:51:43Z",
+            "completed_at": "2026-12-08T19:51:44Z"
+          },
+          {
+            "name": "Post Select Python 3.12",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 23,
+            "started_at": "2026-12-08T19:51:44Z",
+            "completed_at": "2026-12-08T19:51:44Z"
+          },
+          {
+            "name": "Post Check out exact candidate and immutable controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 24,
+            "started_at": "2026-12-08T19:51:44Z",
+            "completed_at": "2026-12-08T19:51:45Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 25,
+            "started_at": "2026-12-08T19:51:45Z",
+            "completed_at": "2026-12-08T19:51:45Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/147758815506",
+        "labels": [
+          "windows-2022"
+        ],
+        "runner_id": 1000203611,
+        "runner_name": "GitHub Actions 1000203611",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 147758815615,
+        "run_id": 48144757434,
+        "workflow_name": "Admission 003 completion 002 scoped candidate qualification",
+        "head_branch": "codex/admission-003-completion-003-wave-integration",
+        "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48144757434",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOUHiL-88AAAAiZxyZfw",
+        "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/147758815615",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/48144757434/job/147758815615",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-08T19:44:44Z",
+        "started_at": "2026-12-08T19:51:48Z",
+        "completed_at": "2026-12-08T19:54:09Z",
+        "name": "Windows main domain-default repeat-3 region-off",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-08T19:51:49Z",
+            "completed_at": "2026-12-08T19:51:50Z"
+          },
+          {
+            "name": "Preserve source text and long paths",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-08T19:51:50Z",
+            "completed_at": "2026-12-08T19:51:52Z"
+          },
+          {
+            "name": "Check out exact candidate and immutable controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-08T19:51:52Z",
+            "completed_at": "2026-12-08T19:52:40Z"
+          },
+          {
+            "name": "Select Python 3.12",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-08T19:52:40Z",
+            "completed_at": "2026-12-08T19:52:40Z"
+          },
+          {
+            "name": "Download official pinned Windows Godot",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-08T19:52:40Z",
+            "completed_at": "2026-12-08T19:52:41Z"
+          },
+          {
+            "name": "Download exact same-run Windows candidate",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-08T19:52:41Z",
+            "completed_at": "2026-12-08T19:52:42Z"
+          },
+          {
+            "name": "Download exact same-run Rapier payload",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-08T19:52:42Z",
+            "completed_at": "2026-12-08T19:52:43Z"
+          },
+          {
+            "name": "Authenticate source-built native and retained production Rapier",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-08T19:52:43Z",
+            "completed_at": "2026-12-08T19:52:45Z"
+          },
+          {
+            "name": "Execute original graphical Main before any compiler diagnostic",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-08T19:52:45Z",
+            "completed_at": "2026-12-08T19:54:05Z"
+          },
+          {
+            "name": "Execute original cases with explicit variant selection and full watchdogs",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 10,
+            "started_at": "2026-12-08T19:54:05Z",
+            "completed_at": "2026-12-08T19:54:05Z"
+          },
+          {
+            "name": "Attribute exact post-cold ANGLE compiler and device stages",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 11,
+            "started_at": "2026-12-08T19:54:05Z",
+            "completed_at": "2026-12-08T19:54:05Z"
+          },
+          {
+            "name": "Retain all raw successes, failures and runtime custody",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12,
+            "started_at": "2026-12-08T19:54:05Z",
+            "completed_at": "2026-12-08T19:54:06Z"
+          },
+          {
+            "name": "Post Select Python 3.12",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 23,
+            "started_at": "2026-12-08T19:54:06Z",
+            "completed_at": "2026-12-08T19:54:06Z"
+          },
+          {
+            "name": "Post Check out exact candidate and immutable controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 24,
+            "started_at": "2026-12-08T19:54:06Z",
+            "completed_at": "2026-12-08T19:54:07Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 25,
+            "started_at": "2026-12-08T19:54:07Z",
+            "completed_at": "2026-12-08T19:54:07Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/147758815615",
+        "labels": [
+          "windows-2022"
+        ],
+        "runner_id": 1000203619,
+        "runner_name": "GitHub Actions 1000203619",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 147758815557,
+        "run_id": 48144757434,
+        "workflow_name": "Admission 003 completion 002 scoped candidate qualification",
+        "head_branch": "codex/admission-003-completion-003-wave-integration",
+        "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48144757434",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOUHiL-88AAAAiZxyZRQ",
+        "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/147758815557",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/48144757434/job/147758815557",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-08T19:44:44Z",
+        "started_at": "2026-12-08T19:58:53Z",
+        "completed_at": "2026-12-08T20:03:40Z",
+        "name": "Windows main domain-on repeat-1 region-off",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-08T19:58:54Z",
+            "completed_at": "2026-12-08T19:58:55Z"
+          },
+          {
+            "name": "Preserve source text and long paths",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-08T19:58:55Z",
+            "completed_at": "2026-12-08T19:58:56Z"
+          },
+          {
+            "name": "Check out exact candidate and immutable controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-08T19:58:56Z",
+            "completed_at": "2026-12-08T19:59:48Z"
+          },
+          {
+            "name": "Select Python 3.12",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-08T19:59:48Z",
+            "completed_at": "2026-12-08T19:59:48Z"
+          },
+          {
+            "name": "Download official pinned Windows Godot",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-08T19:59:48Z",
+            "completed_at": "2026-12-08T19:59:49Z"
+          },
+          {
+            "name": "Download exact same-run Windows candidate",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-08T19:59:49Z",
+            "completed_at": "2026-12-08T19:59:50Z"
+          },
+          {
+            "name": "Download exact same-run Rapier payload",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-08T19:59:50Z",
+            "completed_at": "2026-12-08T19:59:51Z"
+          },
+          {
+            "name": "Authenticate source-built native and retained production Rapier",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-08T19:59:51Z",
+            "completed_at": "2026-12-08T19:59:53Z"
+          },
+          {
+            "name": "Execute original graphical Main before any compiler diagnostic",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-08T19:59:53Z",
+            "completed_at": "2026-12-08T20:01:20Z"
+          },
+          {
+            "name": "Execute original cases with explicit variant selection and full watchdogs",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 10,
+            "started_at": "2026-12-08T20:01:20Z",
+            "completed_at": "2026-12-08T20:01:20Z"
+          },
+          {
+            "name": "Attribute exact post-cold ANGLE compiler and device stages",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-12-08T20:01:20Z",
+            "completed_at": "2026-12-08T20:03:35Z"
+          },
+          {
+            "name": "Retain all raw successes, failures and runtime custody",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12,
+            "started_at": "2026-12-08T20:03:35Z",
+            "completed_at": "2026-12-08T20:03:36Z"
+          },
+          {
+            "name": "Post Select Python 3.12",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 23,
+            "started_at": "2026-12-08T20:03:36Z",
+            "completed_at": "2026-12-08T20:03:37Z"
+          },
+          {
+            "name": "Post Check out exact candidate and immutable controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 24,
+            "started_at": "2026-12-08T20:03:37Z",
+            "completed_at": "2026-12-08T20:03:38Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 25,
+            "started_at": "2026-12-08T20:03:38Z",
+            "completed_at": "2026-12-08T20:03:38Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/147758815557",
+        "labels": [
+          "windows-2022"
+        ],
+        "runner_id": 1000203633,
+        "runner_name": "GitHub Actions 1000203633",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 147758815441,
+        "run_id": 48144757434,
+        "workflow_name": "Admission 003 completion 002 scoped candidate qualification",
+        "head_branch": "codex/admission-003-completion-003-wave-integration",
+        "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48144757434",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOUHiL-88AAAAiZxyY0Q",
+        "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/147758815441",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/48144757434/job/147758815441",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-08T19:44:44Z",
+        "started_at": "2026-12-08T19:54:12Z",
+        "completed_at": "2026-12-08T19:58:51Z",
+        "name": "Windows main domain-off repeat-1 region-off",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-08T19:54:13Z",
+            "completed_at": "2026-12-08T19:54:14Z"
+          },
+          {
+            "name": "Preserve source text and long paths",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-08T19:54:14Z",
+            "completed_at": "2026-12-08T19:54:15Z"
+          },
+          {
+            "name": "Check out exact candidate and immutable controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-08T19:54:15Z",
+            "completed_at": "2026-12-08T19:55:18Z"
+          },
+          {
+            "name": "Select Python 3.12",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-08T19:55:18Z",
+            "completed_at": "2026-12-08T19:55:18Z"
+          },
+          {
+            "name": "Download official pinned Windows Godot",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-08T19:55:18Z",
+            "completed_at": "2026-12-08T19:55:19Z"
+          },
+          {
+            "name": "Download exact same-run Windows candidate",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-08T19:55:19Z",
+            "completed_at": "2026-12-08T19:55:21Z"
+          },
+          {
+            "name": "Download exact same-run Rapier payload",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-08T19:55:21Z",
+            "completed_at": "2026-12-08T19:55:22Z"
+          },
+          {
+            "name": "Authenticate source-built native and retained production Rapier",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-08T19:55:22Z",
+            "completed_at": "2026-12-08T19:55:24Z"
+          },
+          {
+            "name": "Execute original graphical Main before any compiler diagnostic",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-08T19:55:24Z",
+            "completed_at": "2026-12-08T19:56:44Z"
+          },
+          {
+            "name": "Execute original cases with explicit variant selection and full watchdogs",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 10,
+            "started_at": "2026-12-08T19:56:44Z",
+            "completed_at": "2026-12-08T19:56:44Z"
+          },
+          {
+            "name": "Attribute exact post-cold ANGLE compiler and device stages",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-12-08T19:56:44Z",
+            "completed_at": "2026-12-08T19:58:45Z"
+          },
+          {
+            "name": "Retain all raw successes, failures and runtime custody",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12,
+            "started_at": "2026-12-08T19:58:45Z",
+            "completed_at": "2026-12-08T19:58:47Z"
+          },
+          {
+            "name": "Post Select Python 3.12",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 23,
+            "started_at": "2026-12-08T19:58:47Z",
+            "completed_at": "2026-12-08T19:58:47Z"
+          },
+          {
+            "name": "Post Check out exact candidate and immutable controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 24,
+            "started_at": "2026-12-08T19:58:47Z",
+            "completed_at": "2026-12-08T19:58:48Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 25,
+            "started_at": "2026-12-08T19:58:48Z",
+            "completed_at": "2026-12-08T19:58:48Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/147758815441",
+        "labels": [
+          "windows-2022"
+        ],
+        "runner_id": 1000203630,
+        "runner_name": "GitHub Actions 1000203630",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 16207308622,
+        "node_id": "MDg6QXJ0aWZhY3QxNjIwNzMwODYyMg==",
+        "name": "completion-002-main-default-r1-5feaf97c9bde0525b360bbb3f25a978d75aaddc6-48144757434-1",
+        "size_in_bytes": 291752,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16207308622",
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16207308622/zip",
+        "expired": false,
+        "digest": "sha256:b80559e7ee7a41d002207bec8d372a105a359a4d077c0e0902d2e716b644dee3",
+        "created_at": "2026-12-08T19:49:38Z",
+        "updated_at": "2026-12-08T19:49:38Z",
+        "expires_at": "2027-03-08T19:40:08Z",
+        "workflow_run": {
+          "id": 48144757434,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "codex/admission-003-completion-003-wave-integration",
+          "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6"
+        }
+      },
+      {
+        "id": 16206769267,
+        "node_id": "MDg6QXJ0aWZhY3QxNjIwNjc2OTI2Nw==",
+        "name": "completion-002-main-default-r2-5feaf97c9bde0525b360bbb3f25a978d75aaddc6-48144757434-1",
+        "size_in_bytes": 287499,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16206769267",
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16206769267/zip",
+        "expired": false,
+        "digest": "sha256:7a8ce5218e33da68133f422f464b74a0a4385a438e3a4f67ca4d54f95d0ece60",
+        "created_at": "2026-12-08T19:51:44Z",
+        "updated_at": "2026-12-08T19:51:44Z",
+        "expires_at": "2027-03-08T19:40:08Z",
+        "workflow_run": {
+          "id": 48144757434,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "codex/admission-003-completion-003-wave-integration",
+          "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6"
+        }
+      },
+      {
+        "id": 16206639923,
+        "node_id": "MDg6QXJ0aWZhY3QxNjIwNjYzOTkyMw==",
+        "name": "completion-002-main-default-r3-5feaf97c9bde0525b360bbb3f25a978d75aaddc6-48144757434-1",
+        "size_in_bytes": 291745,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16206639923",
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16206639923/zip",
+        "expired": false,
+        "digest": "sha256:b7ca314686015e380aecd68b2fdf73e49ef4f7c60192cec28838f02b0165e9df",
+        "created_at": "2026-12-08T19:54:06Z",
+        "updated_at": "2026-12-08T19:54:06Z",
+        "expires_at": "2027-03-08T19:40:08Z",
+        "workflow_run": {
+          "id": 48144757434,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "codex/admission-003-completion-003-wave-integration",
+          "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6"
+        }
+      },
+      {
+        "id": 16209697736,
+        "node_id": "MDg6QXJ0aWZhY3QxNjIwOTY5NzczNg==",
+        "name": "completion-002-main-on-r1-5feaf97c9bde0525b360bbb3f25a978d75aaddc6-48144757434-1",
+        "size_in_bytes": 746311,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16209697736",
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16209697736/zip",
+        "expired": false,
+        "digest": "sha256:9ebed434a760d4c3e7a4f886ed05c846035eb4d289b470af3d5dce57224033b9",
+        "created_at": "2026-12-08T20:03:36Z",
+        "updated_at": "2026-12-08T20:03:36Z",
+        "expires_at": "2027-03-08T19:40:08Z",
+        "workflow_run": {
+          "id": 48144757434,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "codex/admission-003-completion-003-wave-integration",
+          "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6"
+        }
+      },
+      {
+        "id": 16209906665,
+        "node_id": "MDg6QXJ0aWZhY3QxNjIwOTkwNjY2NQ==",
+        "name": "completion-002-main-off-r1-5feaf97c9bde0525b360bbb3f25a978d75aaddc6-48144757434-1",
+        "size_in_bytes": 813178,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16209906665",
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16209906665/zip",
+        "expired": false,
+        "digest": "sha256:61a5e2c1e1f5cf6cd7c0dc59615326fff9a9a94636d8c6bbd9d52a370e800d60",
+        "created_at": "2026-12-08T19:58:47Z",
+        "updated_at": "2026-12-08T19:58:47Z",
+        "expires_at": "2027-03-08T19:40:08Z",
+        "workflow_run": {
+          "id": 48144757434,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "codex/admission-003-completion-003-wave-integration",
+          "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6"
+        }
+      }
+    ]
+  }
+}

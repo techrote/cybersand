@@ -1,0 +1,37 @@
+{
+  "status": "passed",
+  "prior_receipt_path": "evidence/landscape/matched-selected-windows/independent-readback.json",
+  "prior_receipt_sha256": "20dbe4e16c983910b31cf786b85866dbca9870a9ec0de32b997cf09962d2dc04",
+  "observer_source": "d778cb70a7fbbf13ad2acbd682fe5808dc43e1fb",
+  "application_checkout_source": "d778cb70a7fbbf13ad2acbd682fe5808dc43e1fb",
+  "compiled_native_sources": {
+    "G": "42a4b55a0b338343828af2b3d6aa4424dd03cacb",
+    "N": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6"
+  },
+  "application_inputs_equal_at_G_N_observer": true,
+  "application_scopes": [
+    "godot",
+    "materials",
+    "third_party"
+  ],
+  "immutable_git_inputs": {
+    "G": {
+      "entries": 1818,
+      "mode_path_blob_inventory_sha256": "53187839293f53f729ee4855f73e70c0d2cfbd6f4512045382beeec002da20f9"
+    },
+    "N": {
+      "entries": 1818,
+      "mode_path_blob_inventory_sha256": "53187839293f53f729ee4855f73e70c0d2cfbd6f4512045382beeec002da20f9"
+    },
+    "observer": {
+      "entries": 1818,
+      "mode_path_blob_inventory_sha256": "53187839293f53f729ee4855f73e70c0d2cfbd6f4512045382beeec002da20f9"
+    }
+  },
+  "actual_application_command_scope": "All four hosted arms execute the unchanged original selected observer from one actual d778 checkout at D:/a/cybersand/cybersand/godot. Genuine producer-compiled G/N native packages are installed between arms. The later independent original153/full163 verification used separate actual detached G/N sparse checkouts. S1 full Mature uses a different two-checkout supervisor.",
+  "not_claimed": [
+    "exact N full13-landscape admission",
+    "hosted application checkouts at G/N",
+    "historical Windows process-handle retirement proven"
+  ]
+}

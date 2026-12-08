@@ -1,0 +1,54 @@
+{
+  "schema": "cybersand.s1.emission-draft-recovery.v1",
+  "base_source": "42a4b55a0b338343828af2b3d6aa4424dd03cacb",
+  "base_tree": "caf3582411574edf0676711acf48a93612afc352",
+  "disposition": "Uncommitted, unselected, incomplete experimental source; no rendered or performance qualification.",
+  "recovery_j": {
+    "bytes": 246726112,
+    "sha256": "01e6496f3c5ad0eacb8546b571499744c8709eea79eff5ce7200da65f76b9247",
+    "captured_through": "2026-12-08T21:17:00Z",
+    "contains_new_emission_draft": false
+  },
+  "files": [
+    {
+      "path": "godot/scripts/main.gd",
+      "bytes": 486587,
+      "sha256": "00571dd8292c4cce538a50c7ebd8fda16139d1bad8d80f6153bc96ad1a01ba16",
+      "recoverable": true,
+      "method": "Eight exact recorded textual edits replayed against the authenticated public G file, each matched once; resulting bytes/hash exactly equal the pre-outage independently recorded file.",
+      "evidence_path": "tools/admission_003/completion_003/recovery/post-outage/mature/unqualified-emission-draft-main.gd.txt"
+    },
+    {
+      "path": "godot/scripts/emission_presentation_reuse.gd",
+      "bytes": 12813,
+      "sha256": "6573f243c49534819cc0d4e7de29e9f3773addf9bb8d6f79a3b568ed74014355",
+      "recoverable": false,
+      "reason": "Final source existed only in unavailable local worktree and RAM backup. Specialist2 retains an earlier read only; no full final source is retained in a post-outage function store. An outline or earlier version is not substituted."
+    }
+  ],
+  "local_paths": [
+    "/workspace/scratch/bd765445a1ed/wt-emission-reuse",
+    "/dev/shm/cybersand-emission-draft-main.gd",
+    "/dev/shm/cybersand-emission-draft-emission_presentation_reuse.gd"
+  ],
+  "observations_before_outage": {
+    "helper_and_main_godot47_check_only_reported_pass": true,
+    "raw_parser_logs_in_j": false,
+    "parser_replay_possible_now": false,
+    "full_editor_import_exit_code": 137,
+    "full_editor_import_timeout_not_established": true,
+    "rendered_functional_test_performed": false,
+    "end_to_end_gain_measured": false,
+    "additive_fixture_authored": false
+  },
+  "preserved_literal_shader_hashes": {
+    "emission": "35935a4e0d3793abc5e04bfa9b93eafb8f1e33a6ed55d178ee502ebf770fd62d",
+    "composite": "3bf74ea8efbfa90469da2885f8953f3c33d4293e33ad1b8a1ac41b844821a208"
+  },
+  "unresolved": [
+    "Actual shader signal ownership may conservatively prevent reuse; no actual hit observed.",
+    "Canvas and target lifetime controls require rendered adversarial qualification.",
+    "A recovered Main alone is not executable without its exact helper.",
+    "No source integration or performance selection is authorized by this recovery record."
+  ]
+}

@@ -1,0 +1,404 @@
+{
+  "schema": "cybersand.s1.post-outage-mature-readback.v1",
+  "observed_at_utc": "2026-12-08T21:37:34Z",
+  "source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+  "tree": "93d62fc4cb7436d8690ed5b91daaa82dd3882b71",
+  "run_id": 48157460753,
+  "attempt": 1,
+  "scope": "Original terminal JSON decoded from provider job logs, with actual successful job/source and artifact metadata/upload-log joins; archive download/extraction and original independent Python reader have not been completed in this offline continuation.",
+  "outer_watchdog_seconds": 1200,
+  "exact_outer_process_elapsed_seconds": null,
+  "outer_elapsed_reason": "Authoritative per-case execution.json is inside the retained provider artifact; provider log timestamps are not substituted for its exact process clock.",
+  "results": [
+    {
+      "platform": "windows",
+      "job_id": 147803811550,
+      "checks": 1886,
+      "ok": true,
+      "failures": [],
+      "natural_shutdown": true,
+      "native_sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26",
+      "source_identity": {
+        "art_batch_executor.gd": "47c996f2ce60ca64024665fba959829d25972cd36a0a64c2eca64d1dcf035db8",
+        "art_batch_panel.gd": "be2e1862812790855ea8c4b79a11d03b60d64b5f4569a3d88f48160fa5d08e97",
+        "display": "Windows",
+        "expected_native_sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26",
+        "godot": "4.7-stable (official)",
+        "material_appearance_lut.gd": "99f4fc315141d3fdf2767207ab54cae3380abee832f2cba284211ca883038cee",
+        "material_renaissance_help.gd": "69d1d00abad4f7fff70dd9ae5a8a019087286dc6104171b2094b6585956ed446",
+        "megaflora002_app_sha256": "e0662039eadc40f692302581ba63bdc9a28db59492c2de97adef84bbdb11602d",
+        "megaflora002_colony_starts.gd": "26e602b3eee710c75fd05120920f3ec4838fd4bceb13423d2acde145a81b2447",
+        "megaflora002_fungal_starts.gd": "edbd9d278bea8f3d0de4976becabd79ce1724ff83650a400a0c7b9f8685f38b3",
+        "megaflora002_starts.gd": "cd574dca7b0b97ca687bbaf3addf35149f864b7259a085da7781f6de37681965",
+        "megaflora002_woody_starts.gd": "4bf857559842cccace57e20930441176a049308bb22f8d636f31d29a4d86973e",
+        "megaflora_app_sha256": "633e9938a1c5d0c038e12c3cb5652901d8aa9640557ae1547de7fe300af056c8",
+        "megaflora_help.gd": "5bffc62815a6c97037c87f86c1464257a9b0a27bcef01bf8bf687ee5cdea0193",
+        "megaflora_starts.gd": "8f3e5e4a0cb48063aed91a5e34a98e4908e83069231bca6fb640798fe853d7ae",
+        "native_sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26",
+        "os": "Windows",
+        "performance_app_sha256": "329a9b224f91ff1766d2c7718e39c759e8d30b8731e627d1eca6e04021173c40",
+        "performance_fixture_sha256": "3547eabc6909ea466d3d1274fcf2746927525cab93d8ae8112443b6ec9867864",
+        "selected_scenes": "",
+        "shared_workbench.gd": "1f28dda04fc3fd331a6cf1020049fcc331ba509b220df6243ff329ccdf9d3ae3",
+        "simulation_worker.gd": "03481a9e2a1cf2f8cf7c451b8912dd16409aaeb83edbec4d2ce6f3e8031ac4e7",
+        "source_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+        "test_sha256": "a681dd564696d9677c17051c0df8ac6155f87347adf780735ea591c7b68d7599",
+        "workbench_material_audition_scenes.gd": "ee4ffbbe1df0e8ed5767f58c7f801408f29a79f65aadfacc9265b22aea22fd84",
+        "workbench_paint_editor_controller.gd": "63799641dd7e347e6ac76c36ac9e204d7d75bdbbf7c376d528fcb37fa0fbffc3",
+        "workbench_paint_editor_executor.gd": "28d3de0261735be9a483acd8a5db68efe7392ada1e0817fa8a3a7f6e4c2da4ea",
+        "workbench_paint_editor_history.gd": "dfcb3dcf7a4aa87911a3869041ef3c4eb3e1c6cf5ae6fe497c002debd65bd9d8",
+        "workbench_setup.gd": "fe42a0816050f838d93e04a1dd95f212c47feec38717d143485f1a12118a2d83"
+      },
+      "play_windows": [
+        {
+          "completed_ticks": 32775,
+          "elapsed_seconds": 725.164443,
+          "first_tick": 0,
+          "frame_ms_max": 295.747,
+          "frame_ms_p50": 196.484,
+          "frame_ms_p95": 246.3,
+          "frames": 3640,
+          "last_tick": 32775,
+          "native_sampling": "latest published tick once per rendered frame",
+          "phase": "growth",
+          "requested_ticks": 32768,
+          "timeout_seconds": 1800
+        }
+      ],
+      "phase_samples": {
+        "growth": {
+          "samples": 3640,
+          "native_total_ms": 11002.890900000022,
+          "acknowledgement_total_ms": 0,
+          "native_mean_ms": 3.0227722252747316,
+          "acknowledgement_mean_ms": 0
+        },
+        "mature-before-cut": {
+          "samples": 257,
+          "native_total_ms": 11.262400000000003,
+          "acknowledgement_total_ms": 49603.391000000025,
+          "native_mean_ms": 0.04382256809338523,
+          "acknowledgement_mean_ms": 193.00930350194562
+        },
+        "damage-response": {
+          "samples": 674,
+          "native_total_ms": 9039.211400000006,
+          "acknowledgement_total_ms": 181302.22500000024,
+          "native_mean_ms": 13.411292878338287,
+          "acknowledgement_mean_ms": 268.99439910979265
+        },
+        "mature-after-cut": {
+          "samples": 257,
+          "native_total_ms": 11.513699999999996,
+          "acknowledgement_total_ms": 54132.50999999998,
+          "native_mean_ms": 0.044800389105058354,
+          "acknowledgement_mean_ms": 210.63233463035013
+        }
+      },
+      "response_steps": 674,
+      "response_rest_steps": 32,
+      "cut_cells": 2670,
+      "regrown_cut_cells": 1961,
+      "cut_acknowledgement_ms": 731.781,
+      "live_edit_acknowledgement_ms": 1528.689,
+      "frame_hashes": [
+        {
+          "file": "performance-settled.png",
+          "height": 900,
+          "name": "performance-settled",
+          "publication_witness": {
+            "native_revision": 8293,
+            "native_tick": 33032,
+            "render_serial": 5972,
+            "uploaded_revision": 8293,
+            "uploaded_world_generation": 3,
+            "world_generation": 3
+          },
+          "sha256": "8d9c0a213530f02553703a005aa4cf66354636eed0eac3de79732dcf850fe5b3",
+          "width": 1600
+        },
+        {
+          "file": "performance-cut.png",
+          "height": 900,
+          "name": "performance-cut",
+          "publication_witness": {
+            "native_revision": 10963,
+            "native_tick": 33032,
+            "render_serial": 5973,
+            "uploaded_revision": 10963,
+            "uploaded_world_generation": 3,
+            "world_generation": 3
+          },
+          "sha256": "4b515a35365ca23c53328bc1484b67e2e09c9098bb5ec9b343192cb7aba1c001",
+          "width": 1600
+        },
+        {
+          "file": "performance-recovered.png",
+          "height": 900,
+          "name": "performance-recovered",
+          "publication_witness": {
+            "native_revision": 11602,
+            "native_tick": 33963,
+            "render_serial": 6612,
+            "uploaded_revision": 11602,
+            "uploaded_world_generation": 3,
+            "world_generation": 3
+          },
+          "sha256": "293d824ca332abeb3f2a5e3b3c3d20ac214c0ee01d72171eb311034a134a8ad2",
+          "width": 1600
+        },
+        {
+          "file": "performance-live-edit.png",
+          "height": 900,
+          "name": "performance-live-edit",
+          "publication_witness": {
+            "native_revision": 11669,
+            "native_tick": 34029,
+            "render_serial": 6649,
+            "uploaded_revision": 11669,
+            "uploaded_world_generation": 3,
+            "world_generation": 3
+          },
+          "sha256": "bddafa61fa77a0a8eed8d1fe6a1e0b48c8fe2e4a9538a4fe880107bbeb1be679",
+          "width": 1600
+        },
+        {
+          "file": "performance-reopened.png",
+          "height": 900,
+          "name": "performance-reopened",
+          "publication_witness": {
+            "native_revision": 11670,
+            "native_tick": 0,
+            "render_serial": 6650,
+            "uploaded_revision": 11670,
+            "uploaded_world_generation": 4,
+            "world_generation": 4
+          },
+          "sha256": "acc19a31f58669e7caf7701862b8c5a3d87b1a22fb078b58b2b9f789287b0d9d",
+          "width": 1600
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "job_id": 147807169585,
+      "checks": 1889,
+      "ok": true,
+      "failures": [],
+      "natural_shutdown": true,
+      "native_sha256": "4972dd5a2addc801bf7fe35f35e168ca23aa9aa5bbe3e8faa56d1849d560bf0c",
+      "source_identity": {
+        "art_batch_executor.gd": "47c996f2ce60ca64024665fba959829d25972cd36a0a64c2eca64d1dcf035db8",
+        "art_batch_panel.gd": "be2e1862812790855ea8c4b79a11d03b60d64b5f4569a3d88f48160fa5d08e97",
+        "display": "X11",
+        "expected_native_sha256": "4972dd5a2addc801bf7fe35f35e168ca23aa9aa5bbe3e8faa56d1849d560bf0c",
+        "godot": "4.7-stable (official)",
+        "material_appearance_lut.gd": "99f4fc315141d3fdf2767207ab54cae3380abee832f2cba284211ca883038cee",
+        "material_renaissance_help.gd": "69d1d00abad4f7fff70dd9ae5a8a019087286dc6104171b2094b6585956ed446",
+        "megaflora002_app_sha256": "e0662039eadc40f692302581ba63bdc9a28db59492c2de97adef84bbdb11602d",
+        "megaflora002_colony_starts.gd": "26e602b3eee710c75fd05120920f3ec4838fd4bceb13423d2acde145a81b2447",
+        "megaflora002_fungal_starts.gd": "edbd9d278bea8f3d0de4976becabd79ce1724ff83650a400a0c7b9f8685f38b3",
+        "megaflora002_starts.gd": "cd574dca7b0b97ca687bbaf3addf35149f864b7259a085da7781f6de37681965",
+        "megaflora002_woody_starts.gd": "4bf857559842cccace57e20930441176a049308bb22f8d636f31d29a4d86973e",
+        "megaflora_app_sha256": "633e9938a1c5d0c038e12c3cb5652901d8aa9640557ae1547de7fe300af056c8",
+        "megaflora_help.gd": "5bffc62815a6c97037c87f86c1464257a9b0a27bcef01bf8bf687ee5cdea0193",
+        "megaflora_starts.gd": "8f3e5e4a0cb48063aed91a5e34a98e4908e83069231bca6fb640798fe853d7ae",
+        "native_sha256": "4972dd5a2addc801bf7fe35f35e168ca23aa9aa5bbe3e8faa56d1849d560bf0c",
+        "os": "Linux",
+        "performance_app_sha256": "329a9b224f91ff1766d2c7718e39c759e8d30b8731e627d1eca6e04021173c40",
+        "performance_fixture_sha256": "3547eabc6909ea466d3d1274fcf2746927525cab93d8ae8112443b6ec9867864",
+        "selected_scenes": "",
+        "shared_workbench.gd": "1f28dda04fc3fd331a6cf1020049fcc331ba509b220df6243ff329ccdf9d3ae3",
+        "simulation_worker.gd": "03481a9e2a1cf2f8cf7c451b8912dd16409aaeb83edbec4d2ce6f3e8031ac4e7",
+        "source_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+        "test_sha256": "a681dd564696d9677c17051c0df8ac6155f87347adf780735ea591c7b68d7599",
+        "workbench_material_audition_scenes.gd": "ee4ffbbe1df0e8ed5767f58c7f801408f29a79f65aadfacc9265b22aea22fd84",
+        "workbench_paint_editor_controller.gd": "63799641dd7e347e6ac76c36ac9e204d7d75bdbbf7c376d528fcb37fa0fbffc3",
+        "workbench_paint_editor_executor.gd": "28d3de0261735be9a483acd8a5db68efe7392ada1e0817fa8a3a7f6e4c2da4ea",
+        "workbench_paint_editor_history.gd": "dfcb3dcf7a4aa87911a3869041ef3c4eb3e1c6cf5ae6fe497c002debd65bd9d8",
+        "workbench_setup.gd": "fe42a0816050f838d93e04a1dd95f212c47feec38717d143485f1a12118a2d83"
+      },
+      "play_windows": [
+        {
+          "completed_ticks": 32769,
+          "elapsed_seconds": 546.600258,
+          "first_tick": 0,
+          "frame_ms_max": 214.453,
+          "frame_ms_p50": 131.698,
+          "frame_ms_p95": 173.062,
+          "frames": 3917,
+          "last_tick": 32769,
+          "native_sampling": "latest published tick once per rendered frame",
+          "phase": "growth",
+          "requested_ticks": 32768,
+          "timeout_seconds": 1800
+        }
+      ],
+      "phase_samples": {
+        "growth": {
+          "samples": 3917,
+          "native_total_ms": 7583.049474999994,
+          "acknowledgement_total_ms": 0,
+          "native_mean_ms": 1.9359329780444203,
+          "acknowledgement_mean_ms": 0
+        },
+        "mature-before-cut": {
+          "samples": 257,
+          "native_total_ms": 6.974629999999994,
+          "acknowledgement_total_ms": 34461.35099999999,
+          "native_mean_ms": 0.0271386381322957,
+          "acknowledgement_mean_ms": 134.09085992217894
+        },
+        "damage-response": {
+          "samples": 677,
+          "native_total_ms": 6251.997619999987,
+          "acknowledgement_total_ms": 101913.10100000016,
+          "native_mean_ms": 9.234856159527308,
+          "acknowledgement_mean_ms": 150.53633825701647
+        },
+        "mature-after-cut": {
+          "samples": 257,
+          "native_total_ms": 7.777944000000001,
+          "acknowledgement_total_ms": 36212.64300000002,
+          "native_mean_ms": 0.030264373540856034,
+          "acknowledgement_mean_ms": 140.9052256809339
+        }
+      },
+      "response_steps": 677,
+      "response_rest_steps": 32,
+      "cut_cells": 2670,
+      "regrown_cut_cells": 1968,
+      "cut_acknowledgement_ms": 438.142,
+      "live_edit_acknowledgement_ms": 1160.761,
+      "frame_hashes": [
+        {
+          "file": "performance-settled.png",
+          "height": 900,
+          "name": "performance-settled",
+          "publication_witness": {
+            "native_revision": 8293,
+            "native_tick": 33026,
+            "render_serial": 5481,
+            "uploaded_revision": 8293,
+            "uploaded_world_generation": 3,
+            "world_generation": 3
+          },
+          "sha256": "c6bae22d9747f4b3e980ba65862a82d20e046a55ec6c978c053d011db315fd21",
+          "width": 1600
+        },
+        {
+          "file": "performance-cut.png",
+          "height": 900,
+          "name": "performance-cut",
+          "publication_witness": {
+            "native_revision": 10963,
+            "native_tick": 33026,
+            "render_serial": 5482,
+            "uploaded_revision": 10963,
+            "uploaded_world_generation": 3,
+            "world_generation": 3
+          },
+          "sha256": "29c212ce3d5dd30bb434484050dfb47626f775619b320d014c5369ecbad7c436",
+          "width": 1600
+        },
+        {
+          "file": "performance-recovered.png",
+          "height": 900,
+          "name": "performance-recovered",
+          "publication_witness": {
+            "native_revision": 11605,
+            "native_tick": 33960,
+            "render_serial": 6124,
+            "uploaded_revision": 11605,
+            "uploaded_world_generation": 3,
+            "world_generation": 3
+          },
+          "sha256": "7bfe08e57ff1495b0131520dc6abd5a660efb6cd4fe8ab604bc25980d0d9497f",
+          "width": 1600
+        },
+        {
+          "file": "performance-live-edit.png",
+          "height": 900,
+          "name": "performance-live-edit",
+          "publication_witness": {
+            "native_revision": 11676,
+            "native_tick": 34030,
+            "render_serial": 6168,
+            "uploaded_revision": 11676,
+            "uploaded_world_generation": 3,
+            "world_generation": 3
+          },
+          "sha256": "9fbd91d3fe3af486db785b104466050c2767c03ad3c86dc8b6d7c450c3e0c564",
+          "width": 1600
+        },
+        {
+          "file": "performance-reopened.png",
+          "height": 900,
+          "name": "performance-reopened",
+          "publication_witness": {
+            "native_revision": 11677,
+            "native_tick": 0,
+            "render_serial": 6169,
+            "uploaded_revision": 11677,
+            "uploaded_world_generation": 4,
+            "world_generation": 4
+          },
+          "sha256": "b36e3773c7ae4024a3ffb35bad561fdb3df03531571ada5c746ef65456c81b1b",
+          "width": 1600
+        }
+      ]
+    }
+  ],
+  "artifact_metadata": [
+    {
+      "id": 16219130596,
+      "node_id": "MDg6QXJ0aWZhY3QxNjIxOTEzMDU5Ng==",
+      "name": "windows-godot-headless-7-48157460753-1",
+      "size_in_bytes": 1669413,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16219130596",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16219130596/zip",
+      "expired": false,
+      "digest": "sha256:b590f134b19e60e821257e72a39ab2a288ca84f2a496e5fcfdee494341425c80",
+      "created_at": "2026-12-08T21:13:28Z",
+      "updated_at": "2026-12-08T21:13:28Z",
+      "expires_at": "2027-01-07T21:13:26Z",
+      "workflow_run": {
+        "id": 48157460753,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "codex/admission-003-completion-003-wave-integration",
+        "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6"
+      }
+    },
+    {
+      "id": 16218852390,
+      "node_id": "MDg6QXJ0aWZhY3QxNjIxODg1MjM5MA==",
+      "name": "linux-godot-shard-40-48157460753-1",
+      "size_in_bytes": 1642877,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16218852390",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16218852390/zip",
+      "expired": false,
+      "digest": "sha256:ee8660b22c6e19f0376df95d6aed646113c8c8de4154625337daa51b4ad25543",
+      "created_at": "2026-12-08T21:27:02Z",
+      "updated_at": "2026-12-08T21:27:02Z",
+      "expires_at": "2027-01-07T21:27:01Z",
+      "workflow_run": {
+        "id": 48157460753,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "codex/admission-003-completion-003-wave-integration",
+        "head_sha": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6"
+      }
+    }
+  ],
+  "classification": {
+    "both_original_terminal_predicates_pass": true,
+    "complete_campaign_admitted": false,
+    "repeatability_closed": false,
+    "physical_acceptance": false,
+    "principal": "42a4b55a0b338343828af2b3d6aa4424dd03cacb",
+    "principal_draft": true,
+    "merged": false
+  },
+  "correction": "Linux original Mature is shard40/job147807169585. The prior Linux shard7/job147807160105 narrative attribution was incorrect; that job does not contain this original workload."
+}

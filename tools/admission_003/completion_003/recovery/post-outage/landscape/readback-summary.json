@@ -1,0 +1,554 @@
+{
+  "schema": "cybersand.completion003.landscape.post-outage.v1",
+  "recorded_utc": "2026-12-08 21:37:14 UTC",
+  "scope": "Read-only post-outage provider/decoded-log preservation. No new application, compiler, native build or owner-hardware execution.",
+  "principal_source": "42a4b55a0b338343828af2b3d6aa4424dd03cacb",
+  "candidate_source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+  "candidate_tree": "93d62fc4cb7436d8690ed5b91daaa82dd3882b71",
+  "original_megaflora002": [
+    {
+      "platform": "windows",
+      "run_id": 48157460753,
+      "attempt": 1,
+      "job_id": 147803814756,
+      "job_name": "full-godot / windows regression shard 18",
+      "provider_status": "completed",
+      "provider_conclusion": "success",
+      "source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "native_sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26",
+      "display": "headless",
+      "checks": 1871,
+      "failures": [],
+      "landscapes": [
+        {
+          "scene": "megaflora002-redwood-forest",
+          "extent": [
+            2048,
+            1024
+          ],
+          "target_semantic_ticks": 4096,
+          "actual_final_tick_delta": 4097
+        },
+        {
+          "scene": "megaflora002-tree-sanctuary",
+          "extent": [
+            1024,
+            1024
+          ],
+          "target_semantic_ticks": 4096,
+          "actual_final_tick_delta": 4096
+        },
+        {
+          "scene": "megaflora002-temperate-woodland",
+          "extent": [
+            1024,
+            1024
+          ],
+          "target_semantic_ticks": 4096,
+          "actual_final_tick_delta": 4096
+        },
+        {
+          "scene": "megaflora002-tropical-megaforest",
+          "extent": [
+            2048,
+            1024
+          ],
+          "target_semantic_ticks": 4096,
+          "actual_final_tick_delta": 4097
+        },
+        {
+          "scene": "megaflora002-prehistoric-understory",
+          "extent": [
+            2048,
+            1024
+          ],
+          "target_semantic_ticks": 2048,
+          "actual_final_tick_delta": 2048
+        },
+        {
+          "scene": "megaflora002-overgrown-cloister",
+          "extent": [
+            2048,
+            1024
+          ],
+          "target_semantic_ticks": 2048,
+          "actual_final_tick_delta": 2048
+        },
+        {
+          "scene": "megaflora002-wetland-mosaic",
+          "extent": [
+            2048,
+            1024
+          ],
+          "target_semantic_ticks": 2048,
+          "actual_final_tick_delta": 2049
+        },
+        {
+          "scene": "megaflora002-shoreline-kelp",
+          "extent": [
+            2048,
+            1024
+          ],
+          "target_semantic_ticks": 2048,
+          "actual_final_tick_delta": 2049
+        },
+        {
+          "scene": "megaflora002-fungal-undercity",
+          "extent": [
+            2048,
+            1024
+          ],
+          "target_semantic_ticks": 2048,
+          "actual_final_tick_delta": 2049
+        },
+        {
+          "scene": "megaflora002-alien-biosphere",
+          "extent": [
+            2048,
+            1024
+          ],
+          "target_semantic_ticks": 2048,
+          "actual_final_tick_delta": 2049
+        },
+        {
+          "scene": "megaflora002-lantern-grotto",
+          "extent": [
+            1024,
+            1024
+          ],
+          "target_semantic_ticks": 2048,
+          "actual_final_tick_delta": 2048
+        },
+        {
+          "scene": "megaflora002-megatransect",
+          "extent": [
+            8192,
+            1024
+          ],
+          "target_semantic_ticks": 2048,
+          "actual_final_tick_delta": 2048
+        },
+        {
+          "scene": "megaflora002-recovery-nursery",
+          "extent": [
+            1024,
+            512
+          ],
+          "target_semantic_ticks": 2048,
+          "actual_final_tick_delta": 2048
+        }
+      ],
+      "original_outer_watchdog_seconds": 1200,
+      "exact_original_process_seconds_observed": false,
+      "provider_log_envelope": {
+        "start": "2026-12-08T21:04:37.8454788Z",
+        "next_case": "2026-12-08T21:19:05.1503179Z",
+        "seconds": 867.305,
+        "watchdog_minus_envelope_seconds": 332.695,
+        "scope": "Enclosing provider log timestamps from printed original Running invocation to printed next original case; not the unobserved process.seconds receipt."
+      },
+      "decoded_LF_log_sha256": "72e865c7330626ae3a1a0b81310f06e0ebaf39677f4fd78afc78d6436d37af96",
+      "upload_log_name_id_digest_join": true,
+      "artifact": {
+        "id": 16217257974,
+        "name": "windows-godot-headless-18-48157460753-1",
+        "bytes": 332943,
+        "provider_sha256": "06404d30fa859ccccd5e42b7f2b8bdbbe74dc3a92104fdbff89a612858709e4b",
+        "independently_downloaded_rehashed_crc_checked_before_outage": true,
+        "member_count_independently_observed": 32,
+        "terminal_JSON_inside_archive_independently_replayed": false
+      },
+      "terminal_extracted_from_decoded_job_log": true,
+      "physical_owner_acceptance": false
+    },
+    {
+      "platform": "linux",
+      "run_id": 48157460753,
+      "attempt": 1,
+      "job_id": 147807168422,
+      "job_name": "full-godot / linux regression shard 37",
+      "provider_status": "completed",
+      "provider_conclusion": "success",
+      "source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "native_sha256": "4972dd5a2addc801bf7fe35f35e168ca23aa9aa5bbe3e8faa56d1849d560bf0c",
+      "display": "headless",
+      "checks": 1871,
+      "failures": [],
+      "landscapes": [
+        {
+          "scene": "megaflora002-redwood-forest",
+          "extent": [
+            2048,
+            1024
+          ],
+          "target_semantic_ticks": 4096,
+          "actual_final_tick_delta": 4097
+        },
+        {
+          "scene": "megaflora002-tree-sanctuary",
+          "extent": [
+            1024,
+            1024
+          ],
+          "target_semantic_ticks": 4096,
+          "actual_final_tick_delta": 4096
+        },
+        {
+          "scene": "megaflora002-temperate-woodland",
+          "extent": [
+            1024,
+            1024
+          ],
+          "target_semantic_ticks": 4096,
+          "actual_final_tick_delta": 4096
+        },
+        {
+          "scene": "megaflora002-tropical-megaforest",
+          "extent": [
+            2048,
+            1024
+          ],
+          "target_semantic_ticks": 4096,
+          "actual_final_tick_delta": 4097
+        },
+        {
+          "scene": "megaflora002-prehistoric-understory",
+          "extent": [
+            2048,
+            1024
+          ],
+          "target_semantic_ticks": 2048,
+          "actual_final_tick_delta": 2048
+        },
+        {
+          "scene": "megaflora002-overgrown-cloister",
+          "extent": [
+            2048,
+            1024
+          ],
+          "target_semantic_ticks": 2048,
+          "actual_final_tick_delta": 2048
+        },
+        {
+          "scene": "megaflora002-wetland-mosaic",
+          "extent": [
+            2048,
+            1024
+          ],
+          "target_semantic_ticks": 2048,
+          "actual_final_tick_delta": 2049
+        },
+        {
+          "scene": "megaflora002-shoreline-kelp",
+          "extent": [
+            2048,
+            1024
+          ],
+          "target_semantic_ticks": 2048,
+          "actual_final_tick_delta": 2049
+        },
+        {
+          "scene": "megaflora002-fungal-undercity",
+          "extent": [
+            2048,
+            1024
+          ],
+          "target_semantic_ticks": 2048,
+          "actual_final_tick_delta": 2048
+        },
+        {
+          "scene": "megaflora002-alien-biosphere",
+          "extent": [
+            2048,
+            1024
+          ],
+          "target_semantic_ticks": 2048,
+          "actual_final_tick_delta": 2049
+        },
+        {
+          "scene": "megaflora002-lantern-grotto",
+          "extent": [
+            1024,
+            1024
+          ],
+          "target_semantic_ticks": 2048,
+          "actual_final_tick_delta": 2048
+        },
+        {
+          "scene": "megaflora002-megatransect",
+          "extent": [
+            8192,
+            1024
+          ],
+          "target_semantic_ticks": 2048,
+          "actual_final_tick_delta": 2048
+        },
+        {
+          "scene": "megaflora002-recovery-nursery",
+          "extent": [
+            1024,
+            512
+          ],
+          "target_semantic_ticks": 2048,
+          "actual_final_tick_delta": 2048
+        }
+      ],
+      "original_outer_watchdog_seconds": 1200,
+      "exact_original_process_seconds_observed": false,
+      "provider_log_envelope": {
+        "start": "2026-12-08T21:16:37.1814561Z",
+        "next_case": "2026-12-08T21:29:25.4114524Z",
+        "seconds": 768.23,
+        "watchdog_minus_envelope_seconds": 431.77,
+        "scope": "Enclosing provider log timestamps from printed original Running invocation to printed next original case; not the unobserved process.seconds receipt."
+      },
+      "decoded_LF_log_sha256": "e51f397d1c22b958c58b769a328745ebea48565e7540fbf1d59d9f76122cf405",
+      "upload_log_name_id_digest_join": true,
+      "artifact": {
+        "id": 16219023845,
+        "name": "linux-godot-shard-37-48157460753-1",
+        "bytes": 1263017,
+        "provider_sha256": "3e0cdeeba90493088be3230c6a629a193eea62b35da8dcd8f550b6b47830c782",
+        "independently_downloaded_rehashed_crc_checked_before_outage": false,
+        "member_count_independently_observed": null,
+        "terminal_JSON_inside_archive_independently_replayed": false
+      },
+      "terminal_extracted_from_decoded_job_log": true,
+      "physical_owner_acceptance": false
+    }
+  ],
+  "scoped_Main": {
+    "run_id": 48144757434,
+    "attempt": 1,
+    "whole_run_conclusion": "failure",
+    "original_cases": "5/5success",
+    "local_independent_receipt_sha256": "5fde8c33008d761fdeeda9544a95f4c31633b1291c3bc59f8daa00cb5a7934fc",
+    "complete_local_receipt_bytes_recovered_in_tool_memory": false,
+    "receipt_scope": "Full original reader ran before outage against all five rehashed ZIPs, actual source/runtime/log/adapter joins. Values below preserve its actual returned output. This summary is a new record and does not impersonate the unavailable exact5fde receipt.",
+    "records": [
+      {
+        "mode": "default-1",
+        "job_id": 147758815666,
+        "artifact_id": 16207308622,
+        "checks": 125,
+        "failures": [],
+        "process_seconds": 63.631,
+        "natural_completion": true,
+        "original_until_deadline_ms": 60000,
+        "original_outer_seconds": 600,
+        "requested_generation": 2,
+        "submission_process_msec": 11210,
+        "return_process_msec": 53124,
+        "submitted_to_return_msec": 41914,
+        "native_sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26",
+        "actual_palette_mask": 31,
+        "original_canonical_shader_sha256": "8f8c6021b259f9e5eddf2ddbd463796951cf8d13f5295e5b2d8da7b934a67349"
+      },
+      {
+        "mode": "default-2",
+        "job_id": 147758815506,
+        "artifact_id": 16206769267,
+        "checks": 125,
+        "failures": [],
+        "process_seconds": 42.65,
+        "natural_completion": true,
+        "original_until_deadline_ms": 60000,
+        "original_outer_seconds": 600,
+        "requested_generation": 2,
+        "submission_process_msec": 8570,
+        "return_process_msec": 34764,
+        "submitted_to_return_msec": 26194,
+        "native_sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26",
+        "actual_palette_mask": 31,
+        "original_canonical_shader_sha256": "8f8c6021b259f9e5eddf2ddbd463796951cf8d13f5295e5b2d8da7b934a67349"
+      },
+      {
+        "mode": "default-3",
+        "job_id": 147758815615,
+        "artifact_id": 16206639923,
+        "checks": 125,
+        "failures": [],
+        "process_seconds": 52.837,
+        "natural_completion": true,
+        "original_until_deadline_ms": 60000,
+        "original_outer_seconds": 600,
+        "requested_generation": 2,
+        "submission_process_msec": 10788,
+        "return_process_msec": 43138,
+        "submitted_to_return_msec": 32350,
+        "native_sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26",
+        "actual_palette_mask": 31,
+        "original_canonical_shader_sha256": "8f8c6021b259f9e5eddf2ddbd463796951cf8d13f5295e5b2d8da7b934a67349"
+      },
+      {
+        "mode": "on-1",
+        "job_id": 147758815557,
+        "artifact_id": 16209697736,
+        "checks": 125,
+        "failures": [],
+        "process_seconds": 59.793,
+        "natural_completion": true,
+        "original_until_deadline_ms": 60000,
+        "original_outer_seconds": 600,
+        "requested_generation": 2,
+        "submission_process_msec": 10758,
+        "return_process_msec": 49545,
+        "submitted_to_return_msec": 38787,
+        "native_sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26",
+        "actual_palette_mask": 31,
+        "original_canonical_shader_sha256": "8f8c6021b259f9e5eddf2ddbd463796951cf8d13f5295e5b2d8da7b934a67349"
+      },
+      {
+        "mode": "off-1",
+        "job_id": 147758815441,
+        "artifact_id": 16209906665,
+        "checks": 125,
+        "failures": [],
+        "process_seconds": 60.358,
+        "natural_completion": true,
+        "original_until_deadline_ms": 60000,
+        "original_outer_seconds": 600,
+        "requested_generation": 2,
+        "submission_process_msec": 7277,
+        "return_process_msec": 53547,
+        "submitted_to_return_msec": 46270,
+        "native_sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26",
+        "actual_palette_mask": 0,
+        "original_canonical_shader_sha256": "8f8c6021b259f9e5eddf2ddbd463796951cf8d13f5295e5b2d8da7b934a67349"
+      }
+    ],
+    "clock_scope": "The60000ms fixture until starts at its own entry after scene initialization; process-relative stamps and whole-case duration are not substituted for its actual125-check verdict.",
+    "fallback_repeatability_closed": false
+  },
+  "full_Water": {
+    "run_id": 48157460753,
+    "job_id": 147803811415,
+    "artifact_id": 16212379960,
+    "outer_bytes": 725668,
+    "outer_sha256": "435dea229303c0b97c6ca44f1e752e128a9ee42028debd807fea81e42b239470",
+    "actual_case_status": "failed",
+    "natural_completion": true,
+    "returncode": 1,
+    "process_seconds": 152.156,
+    "checks": 6,
+    "failures": 4,
+    "original_until_deadline_ms": 90000,
+    "original_outer_seconds": 1200,
+    "requested_generation": 2,
+    "submission_process_msec": 12754,
+    "return_process_msec": 149387,
+    "pending_apply_at_submission": false,
+    "physical_owner_at_submission": false,
+    "actual_retained_complete_pixel_DXBC": {
+      "bytes": 589072,
+      "sha256": "ba5fc1af77b824e9e5273132f38803121a87402679e36c356fc584dd84ebac38",
+      "STAT_instructions": 19312,
+      "byte_identity_matches_retained_G_complete_OFF": true
+    },
+    "inference_limits": "Retained six Canvas cache entries include one heavy complete palette, normal emission2405instructions and small composite/UI; no demonstrated redundant program construction. Persisted cache entries cannot count discarded or repeated compiler calls. No new production correction is justified by that count alone."
+  },
+  "selected_Windows": {
+    "run_id": 48155284755,
+    "job_id": 147797703027,
+    "artifact_id": 16214553799,
+    "outer_bytes": 43372889,
+    "outer_sha256": "2e417edc453bee67ad71e39d434e92c20ab090a4bba88b04edb9bf190edc95a8",
+    "local_independent_receipt_sha256": "20dbe4e16c983910b31cf786b85866dbca9870a9ec0de32b997cf09962d2dc04",
+    "application_source_clarification_sha256": "cfc65b8458ac025776b828e76c0c51acb6f051313307d01c8aeda66739aac885",
+    "source_clarification_exact_bytes_recovered": true,
+    "original653_cases": 4,
+    "order": [
+      "G",
+      "N",
+      "N",
+      "G"
+    ],
+    "process_seconds": [
+      190.44,
+      159.185,
+      159.265,
+      183.729
+    ],
+    "original_measured_tick_windows": [
+      2048,
+      2048,
+      2048,
+      2048
+    ],
+    "final_census_tick_deltas": [
+      2052,
+      2053,
+      2052,
+      2052
+    ],
+    "balanced_Play_seconds": {
+      "G": 170.8156935,
+      "N": 143.065415,
+      "N_over_G": 0.8375425704079116
+    },
+    "balanced_native_ms": {
+      "G": 70.60037098192477,
+      "N": 57.02157117733268,
+      "N_over_G": 0.8076667358013097
+    },
+    "balanced_render_ms": {
+      "G": 11.335479970688812,
+      "N": 11.36820713238886,
+      "N_over_G": 1.002887143886688
+    },
+    "balanced_snapshot_ms": {
+      "G": 11.865561553492917,
+      "N": 11.898887884709332,
+      "N_over_G": 1.0028086602615622
+    },
+    "application_checkout_source": "d778cb70a7fbbf13ad2acbd682fe5808dc43e1fb",
+    "compiled_native_sources": {
+      "G": "42a4b55a0b338343828af2b3d6aa4424dd03cacb",
+      "N": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6"
+    },
+    "exact_shared_godot_cpp_archive_sha256": "2c0e87de354da9aed02593396de743364728ebc84885fc79285d450ecd36873f",
+    "scope": "Same-host original selected653-check headless Megatransect, not full13 landscape or graphical Mature qualification."
+  },
+  "new_production_source_beyond_recovery_J": false,
+  "all_applicable_admission_closed": false,
+  "physical_acceptance": false,
+  "merged": false,
+  "preserved_immutable_blobs": [
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/application-source-clarification.json",
+      "blob_sha": "f3d9bd2442e20d1d4cb5462734105eb8974b7c0b",
+      "bytes": 1697,
+      "sha256": "cfc65b8458ac025776b828e76c0c51acb6f051313307d01c8aeda66739aac885"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/n-megaflora-windows-decoded.log",
+      "blob_sha": "88e720bc7f8c4c8c988a1647215d65cb92dfd4a0",
+      "bytes": 1007797,
+      "sha256": "72e865c7330626ae3a1a0b81310f06e0ebaf39677f4fd78afc78d6436d37af96"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/n-megaflora-windows-terminal.json",
+      "blob_sha": "321cec16257c0724d9fd2c310580b0e9e7b78db1",
+      "bytes": 26910,
+      "sha256": "667dba3a8563c4728a804c7f4b9211d1a91fed4b4f5a9dbf6d123f96592f1dba"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/n-megaflora-linux-decoded.log",
+      "blob_sha": "c81cdd8858bfe9b1857dec84f85603ed7a1cfb3e",
+      "bytes": 811950,
+      "sha256": "e51f397d1c22b958c58b769a328745ebea48565e7540fbf1d59d9f76122cf405"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/n-megaflora-linux-terminal.json",
+      "blob_sha": "fe0861dbc6b8b3d7c2038872428fa40222324645",
+      "bytes": 26926,
+      "sha256": "ba290ed1d1315355cdd305e04cae809a3274b111c1525fde096283c97686059b"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/provider-readback.json",
+      "blob_sha": "53ab56f56686660018c2dcae576d9e0b187f3983",
+      "bytes": 77570,
+      "sha256": "002192044ed05aedceabef1ab32f104cbb0a956cfd67a95f007141075bf5ec1d"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "schema": "cybersand.completion003.exact-reviewed-tree-recovery.v1",
+  "reason": "Execution environment unavailable; all pre-interruption functions stores cleared; original filesystem payload temporarily inaccessible.",
+  "original_source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+  "original_tree": "93d62fc4cb7436d8690ed5b91daaa82dd3882b71",
+  "reviewed_local_commit": "73aedfc248b8b547afe1ed13c86667a616c12067",
+  "expected_reviewed_tree": "009cde4ce9ccbf78ab95c74090cb088d5d1276bc",
+  "actual_api_created_tree": "009cde4ce9ccbf78ab95c74090cb088d5d1276bc",
+  "actual_independent_tree_readback": "009cde4ce9ccbf78ab95c74090cb088d5d1276bc",
+  "expected_complete_payload_sha256": "f6b7d8a60ff37abe4aa037e37d8742e180da9e87506e3c16e5b2431d1fc350b3",
+  "actual_complete_recovered_payload": {
+    "bytes": 24692,
+    "sha256": "f6b7d8a60ff37abe4aa037e37d8742e180da9e87506e3c16e5b2431d1fc350b3"
+  },
+  "original_selector_result_sha256": "ee5fd7dfa0a8675765ce672d716483fb6be84a848712e8e447e51f137ae42c3f",
+  "templates": [
+    {
+      "path": ".github/workflows/admission-003-completion-003-isolated-runtime.yml",
+      "source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "git_blob": "f61604c4e9057a4f3bebb41ca520d5aa197ab760",
+      "bytes": 2301,
+      "sha256": "85fe7a6695c296100e1fa60d75696c49d947da640e2f627417c7c89108bcb18b"
+    },
+    {
+      "path": "tools/admission_003/completion_003/qualification/dispatch_isolated_runtime.py",
+      "source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "git_blob": "5bfcdebbdf2a943eb4a636e9521f3b125252b7c8",
+      "bytes": 8559,
+      "sha256": "7e890ae90e9b3d3c982053765f39f0e810e6edc8f92e6d7a7a461e29c885c60a"
+    },
+    {
+      "path": "tools/admission_003/completion_003/qualification/test_dispatch_isolated_runtime.py",
+      "source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "git_blob": "df4536d4b80708a1108ffe130b00231348206b47",
+      "bytes": 6302,
+      "sha256": "4b87f914594e2259066557c01226488f06dbbb2ec6d1d6e3d4ca21acaea0121f"
+    },
+    {
+      "path": "tools/cumulative_mechanical/runtime-selection.json",
+      "source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "git_blob": "213c8a4a8e8c14090bf2dbdf8ac8c553fd6170df",
+      "bytes": 3581,
+      "sha256": "7a915ae722ef76f45c72b6d736d712680cb117890165f3f965994b5e1f8ed1b6"
+    }
+  ],
+  "recovered_files": [
+    {
+      "path": ".github/workflows/admission-003-completion-003-isolated-selection.yml",
+      "bytes": 2329,
+      "sha256": "bc2d2205c2a6ca0b8d0dc69d7d2b6c3d9d2df67dd52715f957720949e952aac3"
+    },
+    {
+      "path": "tools/admission_003/completion_003/qualification/dispatch_selected_runtime.py",
+      "bytes": 8899,
+      "sha256": "706199ff6da96cdab08da698460cb539f5dd68e93fe55f7141da9ce7a58c3a70"
+    },
+    {
+      "path": "tools/admission_003/completion_003/qualification/test_dispatch_selected_runtime.py",
+      "bytes": 7335,
+      "sha256": "153d75d2088be4201b7e94310aa1963cabf99f4e232c90895ac800e0a6f501a2"
+    },
+    {
+      "path": "tools/cumulative_mechanical/runtime-selection.json",
+      "bytes": 3581,
+      "sha256": "ee5fd7dfa0a8675765ce672d716483fb6be84a848712e8e447e51f137ae42c3f"
+    }
+  ],
+  "method": "Replayed the exact deterministic replacements already executed and tested locally, using verbatim authenticated public templates. Reconstructed the already-executed original custody.select output from its retained exact rows and unchanged original selection; accepted it only after its full SHA256 and the entire original payload SHA256 matched the recorded pre-outage values. The API-created entire Git tree then exactly matched the independently reviewed local tree. No new implementation was accepted by similarity.",
+  "specialist_mutations": "Immutable Git blobs/tree only; no commit or ref was changed by this recovery.",
+  "parent_published_source": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+  "new_qualification_from_recovery": false,
+  "local_original_raw_logs_currently_available": false,
+  "hash_implementation_scope": "Code-mode SHA256 over exact UTF-8 bytes; independently checked against empty, abc and standard quick-brown-fox known-answer vectors, then against previously recorded selection and full-payload SHA256.",
+  "principal_still": "42a4b55a0b338343828af2b3d6aa4424dd03cacb"
+}
