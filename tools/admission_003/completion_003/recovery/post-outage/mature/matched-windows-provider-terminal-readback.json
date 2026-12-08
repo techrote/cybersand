@@ -1,0 +1,146 @@
+{
+  "schema": "cybersand.matched-mature.windows.provider-terminal.v1",
+  "observed_utc": "2026-12-08 22:25:06 UTC",
+  "observer": {
+    "source": "a229d7a6c905b62aff701544b12a0c16e6b9e411",
+    "tree": "1fed37d8b92edf294e91998ecfb3ef0ce57af366",
+    "run_id": 48159162843,
+    "attempt": 1,
+    "job_id": 147807353068,
+    "job_conclusion": "failure",
+    "completed_at": "2026-12-08T22:22:03Z",
+    "aggregate_job_id": 147864598065,
+    "aggregate_conclusion": "failure"
+  },
+  "compiled_sources": {
+    "G": "42a4b55a0b338343828af2b3d6aa4424dd03cacb",
+    "N": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6"
+  },
+  "producer": {
+    "observer_source": "d778cb70a7fbbf13ad2acbd682fe5808dc43e1fb",
+    "run_id": 48155284755,
+    "attempt": 1,
+    "job_id": 147792868606,
+    "artifact_id": 16212314865,
+    "outer_bytes": 19133355,
+    "outer_sha256": "ba1c23ac7cd05158f9ea585cdcf361fd60cfe9bca5a5048e3e2c9014a560ed8b",
+    "shared_godot_cpp_archive_sha256": "2c0e87de354da9aed02593396de743364728ebc84885fc79285d450ecd36873f",
+    "G_dll_sha256": "dab1e18ffab6b3a28e343f52c3df25d71c49d5379fd2458cc7d85f87a6a85cc4",
+    "N_dll_sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26",
+    "independent_archive_and_original_153_163_replay": "passed before executor outage; original receipts in Recovery J"
+  },
+  "records": [
+    {
+      "provider_time": "2026-12-08T20:59:13.0518326Z",
+      "phase": "starting-original",
+      "ordinal": 0,
+      "arm": "G",
+      "source": "42a4b55a0b338343828af2b3d6aa4424dd03cacb"
+    },
+    {
+      "provider_time": "2026-12-08T21:20:03.7977595Z",
+      "phase": "original-returned",
+      "ordinal": 0,
+      "arm": "G",
+      "runner_returncode": 1,
+      "status": "failed",
+      "seconds": 1200.001
+    },
+    {
+      "provider_time": "2026-12-08T21:20:03.8221709Z",
+      "phase": "starting-original",
+      "ordinal": 1,
+      "arm": "N",
+      "source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6"
+    },
+    {
+      "provider_time": "2026-12-08T21:40:45.5089711Z",
+      "phase": "original-returned",
+      "ordinal": 1,
+      "arm": "N",
+      "runner_returncode": 1,
+      "status": "failed",
+      "seconds": 1200.119
+    },
+    {
+      "provider_time": "2026-12-08T21:40:45.5341227Z",
+      "phase": "starting-original",
+      "ordinal": 2,
+      "arm": "N",
+      "source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6"
+    },
+    {
+      "provider_time": "2026-12-08T22:01:22.9863756Z",
+      "phase": "original-returned",
+      "ordinal": 2,
+      "arm": "N",
+      "runner_returncode": 1,
+      "status": "failed",
+      "seconds": 1200
+    },
+    {
+      "provider_time": "2026-12-08T22:01:23.0126943Z",
+      "phase": "starting-original",
+      "ordinal": 3,
+      "arm": "G",
+      "source": "42a4b55a0b338343828af2b3d6aa4424dd03cacb"
+    },
+    {
+      "provider_time": "2026-12-08T22:21:57.6838440Z",
+      "phase": "original-returned",
+      "ordinal": 3,
+      "arm": "G",
+      "runner_returncode": 1,
+      "status": "failed",
+      "seconds": 1200.078
+    }
+  ],
+  "provider_final_json": {
+    "status": "failed",
+    "comparison": null,
+    "errors": [
+      "ValueError: One or more original Mature populations failed; every safe independent arm is retained"
+    ]
+  },
+  "artifact": {
+    "id": 16224047151,
+    "node_id": "MDg6QXJ0aWZhY3QxNjIyNDA0NzE1MQ==",
+    "name": "original-mature-matched-windows-48159162843-1",
+    "size_in_bytes": 3993701,
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16224047151",
+    "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16224047151/zip",
+    "expired": false,
+    "digest": "sha256:bee4e8f5ded71b6a2e125a4256a86aee351b462ce67969f5c27af85b336887f9",
+    "created_at": "2026-12-08T22:21:59Z",
+    "updated_at": "2026-12-08T22:21:59Z",
+    "expires_at": "2027-03-08T20:54:47Z",
+    "workflow_run": {
+      "id": 48159162843,
+      "repository_id": 1350077435,
+      "head_repository_id": 1350077435,
+      "head_branch": "codex/admission-003-completion-003-matched-mature",
+      "head_sha": "a229d7a6c905b62aff701544b12a0c16e6b9e411"
+    }
+  },
+  "scope": {
+    "decoded_provider_log_retrieved": true,
+    "api_artifact_and_upload_log_id_bytes_sha256_joined": true,
+    "archive_independently_downloaded_rehashed": false,
+    "archive_extracted": false,
+    "original_process_receipts_replayed": false,
+    "original_phase_rows_replayed": false,
+    "raw_archive_needed_for_detailed_timeout_and_phase_adjudication": true,
+    "all_four_reported_status_failed": true,
+    "balanced_comparison": null,
+    "original_Mature_reliability_closed": false,
+    "N_specific_regression_established": false,
+    "N_performance_improvement_established": false,
+    "admission": false,
+    "merge": false
+  },
+  "interpretation": "All four safe original arms returned status failed at the unchanged 1200-second boundary. The observer preserved them and correctly refused a balanced comparison. The provider summary cannot establish a candidate-specific source regression, natural completion, or detailed incomplete phase; independently replay the retained original per-arm receipts before those claims.",
+  "raw_log": {
+    "bytes": 224316,
+    "sha256": "000d886a7db9b9f82b61feda032ed2ab47d9ce8d9763c3d91f97aa87d6e3a27f"
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "schema": "cybersand.completion003.post-outage-supplement.v1",
+  "observed_utc": "2026-12-08 22:39:20 UTC",
+  "parent_evidence_commit": "4674cecb822c6ff9ee61498464bdcd955e5a968c",
+  "source": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+  "tree": "009cde4ce9ccbf78ab95c74090cb088d5d1276bc",
+  "disposition": "Experimental / Draft / HOLD",
+  "admission": false,
+  "files": [
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/matched-windows-job-147807353068.log",
+      "blob_sha": "34e4266ecd1de0903edf64024ad59d0b53a4aaf0",
+      "bytes": 224316,
+      "sha256": "000d886a7db9b9f82b61feda032ed2ab47d9ce8d9763c3d91f97aa87d6e3a27f"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/matched-windows-terminal-provider-jobs.json",
+      "blob_sha": "61d01d5cc0dca9a0e7612527254d0b651a21093b",
+      "bytes": 10657,
+      "sha256": "fcae60c5a5f21f5735f481e1c2083b974d073b0e03de8071e49f79928866afef"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/matched-windows-terminal-artifacts.json",
+      "blob_sha": "8c7e3dc29419b6a95c9c9650d1530673234f2c69",
+      "bytes": 1874,
+      "sha256": "a6ded4a34161292eb3b28270be83db9677d7faf591669acc258e153e53080db1"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/matched-windows-provider-terminal-readback.json",
+      "blob_sha": "a3982b5436b951e4b6073edee458398fee4d5c8e",
+      "bytes": 5309,
+      "sha256": "b2259c5a8b0e853fa9c9b2af172754a30e0a27b06b27d07934fa529ff402e0ce"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/n75-fresh-job-147858267926.log",
+      "blob_sha": "9ab64d4285c6d5ac596981ddcdd20db7ddee9cb0",
+      "bytes": 230090,
+      "sha256": "4b7d6f89d005be4317284f5b755dec6229b4911c4e199931989caedcddfaef1a"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/n75-fresh-job-147861783123.log",
+      "blob_sha": "bdbc9ea7bb48e6c7940c6257e25a5f93529396f3",
+      "bytes": 210168,
+      "sha256": "2f2ce346dee83e15e903784c00cd54612cff2a00776dbbfbca49955e63c9797f"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/n75-fresh-job-147861783239.log",
+      "blob_sha": "426692c9bac4ee3ea38b8b36ac0a456780640f8a",
+      "bytes": 214418,
+      "sha256": "9e159b9ad934684e7663c7d64992235e8ad92344d4366fa1e95a21a9f3452945"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/n75-fresh-job-147861783314.log",
+      "blob_sha": "3294e5a25394035459f6607e97773a30e427009a",
+      "bytes": 209350,
+      "sha256": "526242649a968e137ef98f1f4f8597963472cbbabba8209de7b7c7c50c3d1f4b"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/n75-final-isolated-preflights.json",
+      "blob_sha": "3761d6b82d5ddc92cef9a32fe43f9d78c0fb0b25",
+      "bytes": 120119,
+      "sha256": "ce2231ba5eccfa21a12d2deeb397f9e9a4b7194c701d78451706796bf744e50e"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/publication-readback-independent-review.json",
+      "blob_sha": "3f8ffb9fec66b73b967e0b7034f622d4474c73ee",
+      "bytes": 3227,
+      "sha256": "327f1906ce9655c1cea77fdf8c9d823afa7233b512ba6c378bdefbb314873299"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/startup/emission-reuse-eligibility-review-pre-revision.json",
+      "blob_sha": "a0106163870cdf63b8d85107518d10c685b821e6",
+      "bytes": 5850,
+      "sha256": "38e616260226f5deecee165a693fa4bea89450dc77f6b25e59d781e809aaad19"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/parent/principal-75-integration-decision.json",
+      "bytes": 5772,
+      "sha256": "1af19124803afac3921749f07f30705d373688eaf0476e50418c2ea414f178eb"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/parent/principal-75-transition-api-readback.json",
+      "bytes": 232966,
+      "sha256": "b226f0baeb095ee79e417b8fcd6811916c00c909016ea4592518b634ab54e8c1"
+    }
+  ],
+  "scope": "Literal isolated delivery completion, all four matched Mature failures, independent reviews and actual Draft principal transition. Previous frozen evidence and sealed archives remain unchanged."
+}

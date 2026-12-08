@@ -1,0 +1,155 @@
+{
+  "schema": "cybersand.completion003.principal-native-integration.v1",
+  "observed_utc": "2026-12-08 22:39:20 UTC",
+  "repository": "techrote/cybersand",
+  "pr": 966,
+  "disposition": "Experimental / Draft / HOLD",
+  "merged": false,
+  "old_source": "42a4b55a0b338343828af2b3d6aa4424dd03cacb",
+  "source": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+  "tree": "009cde4ce9ccbf78ab95c74090cb088d5d1276bc",
+  "base": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+  "fast_forward": {
+    "commits": 3,
+    "changed_paths": 18,
+    "production_paths": [
+      "native/src/world.cpp",
+      "native/src/world_wave.inc"
+    ],
+    "lease_verified": true,
+    "readback_verified": true
+  },
+  "reason": "Carry the independently reviewed exact native column invalidation correction and source-guarded selected-runtime request into Draft principal after both isolated whole preflights succeeded. This does not grant admission or claim original Mature reliability.",
+  "isolated_preflights": {
+    "selected": {
+      "run": 48167225961,
+      "attempt": 1,
+      "success": 7,
+      "skipped": 1,
+      "skip_reason": "Committed selection legitimately skips native-build",
+      "conclusion": "success"
+    },
+    "fresh": {
+      "run": 48169863021,
+      "attempt": 1,
+      "success": 9,
+      "conclusion": "success"
+    },
+    "branch": "codex/admission-003-completion-003-wave-runtime-selection",
+    "not_substitutable_for_principal_publication_prerequisites": true
+  },
+  "native_runtime_joins": {
+    "linux": {
+      "bytes": 6728272,
+      "sha256": "4972dd5a2addc801bf7fe35f35e168ca23aa9aa5bbe3e8faa56d1849d560bf0c"
+    },
+    "windows": {
+      "bytes": 7892480,
+      "sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26"
+    },
+    "selected_build_source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+    "fresh_build_source": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+    "evidence": "Actual original producer scalar receipts and selected original 163-input application readers; fresh/selected exact bytes match"
+  },
+  "principal_prerequisites": {
+    "fresh": {
+      "relay_source": "4661990ddba34c2788905ceb17e3acbd5c447414",
+      "relay_run": 48178011954,
+      "relay_conclusion": "success",
+      "run": 48178371924,
+      "attempt": 1,
+      "status": "in_progress"
+    },
+    "selected": {
+      "relay_source": "c3cef86dd16f5d212e795117e8652bc1220889d6",
+      "request_armed": true,
+      "run": null,
+      "status": "awaiting actual dispatch readback"
+    }
+  },
+  "matched_windows_mature": {
+    "run": 48159162843,
+    "attempt": 1,
+    "job": 147807353068,
+    "source": "a229d7a6c905b62aff701544b12a0c16e6b9e411",
+    "order": [
+      "G",
+      "N",
+      "N",
+      "G"
+    ],
+    "seconds": [
+      1200.001,
+      1200.119,
+      1200,
+      1200.078
+    ],
+    "conclusions": [
+      "failure",
+      "failure",
+      "failure",
+      "failure"
+    ],
+    "comparison": null,
+    "interpretation": "All four original watchdogs expired. No causal speed improvement or N-specific regression established. Original Mature repeatability remains unresolved.",
+    "artifact_id": 16224047151,
+    "artifact_bytes": 3993701,
+    "provider_sha256": "bee4e8f5ded71b6a2e125a4256a86aee351b462ce67969f5c27af85b336887f9",
+    "independent_archive_download_pending": true
+  },
+  "numerical_scope": {
+    "rows": 106,
+    "comparisons": 212,
+    "scope": "Original experimental angle_full_history_transport numerical qualification",
+    "ordinary_106_registration_established": false,
+    "ordinary_application_controls": "Separate unchanged original application/presentation registrations",
+    "invented_new_gate": false
+  },
+  "recovery": {
+    "sealed_J": {
+      "bytes": 246726112,
+      "sha256": "01e6496f3c5ad0eacb8546b571499744c8709eea79eff5ce7200da65f76b9247",
+      "library_file_id": "libfile_afc9cb58cfc08191941314db213bc61f",
+      "version": 6
+    },
+    "delta_K": {
+      "source": "067212216a47d8af5bafdc50809c73f58d22c2f2",
+      "run": 48174165932,
+      "attempt": 1,
+      "jobs_success": 2,
+      "artifact_id": 16224046215,
+      "artifact_bytes": 3672495,
+      "sha256": "22dbb7c87820a21542114c8654f2ec90b9ebf57d6fefc148a00a721a64e2e095",
+      "independent_reviewer_artifact": 16223762946,
+      "independently_extracted_and_G_only_restored_in_hosted_consumer": true,
+      "parent_local_download_during_outage": false,
+      "frozen_evidence_files": 51
+    },
+    "current_supplement_does_not_retroactively_change_archives": true
+  },
+  "open_gates": [
+    "Original Windows Mature useful margin and repeatability",
+    "Complete-shader ordinary startup repeatability",
+    "Original full campaign Water readiness and genuine aggregate",
+    "Dated native scientific policy/golden discrepancies; no waiver",
+    "Current-source runtime publication and committed-checkout qualification",
+    "Final-source complete campaign/scoped/native/scientific/Art/documentation/presentation and all applicable original obligations",
+    "Owner physical Windows execution and acceptance"
+  ],
+  "experiments": {
+    "regional_cache_default": "OFF",
+    "R_shader": "rejected/unselected",
+    "emission_reuse": "isolated source-only correctness work; default OFF; actual Main hit witness and numerical/lifetime qualification required"
+  },
+  "physical": {
+    "available": false,
+    "existing_batch_source": "42a4b55a0b338343828af2b3d6aa4424dd03cacb",
+    "existing_batch_valid_for_current_principal": false,
+    "rebind_one_batch_after_actual_final_evaluator": true
+  },
+  "execution": {
+    "local_executor": "Unavailable since approximately21:29 UTC, HTTP502; no post-outage local execution claimed",
+    "github_hosted_execution": "Available and producing authenticated actual results"
+  },
+  "admission": false
+}

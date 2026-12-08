@@ -1,0 +1,80 @@
+{
+  "schema": "cybersand.completion003.emission-reuse-specialist2-source-review.v1",
+  "status": "component source review has no semantic blocker; actual-Main eligibility remains blocked pending supported correction and execution",
+  "base": {
+    "source": "42a4b55a0b338343828af2b3d6aa4424dd03cacb",
+    "main_sha256": "dac4662748d63901a17630e69a2068789861598c8670af96e81f0d03dbcd98e0"
+  },
+  "reviewed": {
+    "helper": {
+      "blob": "938d3744abb5feac4d2d0dbdbe3c5b8e87ff24ab",
+      "bytes": 17899,
+      "sha256": "dda4f9c719df4aaa498893cfea4dcebc1412ebeea7291ed22ca8f34e4ff52e8d"
+    },
+    "main": {
+      "blob": "819edc513769a5d6bdd769740d2b501db84d9f08",
+      "bytes": 487695,
+      "sha256": "ff4eea98673de6713ffd3d4d023e6501ab8f202710803bfd0fbf034f849f3c98"
+    },
+    "fixture": {
+      "blob": "b84b5fab10f468940db39f42f03bdb31c652dbea",
+      "bytes": 18285,
+      "sha256": "141f13d3d1ec14c730201f1b52865228827d17b5cfd03a8e8505cd0934cf2c11"
+    }
+  },
+  "findings": [
+    "Literal emission shader SHA35935a4e remains unchanged; every TIME expression is inside flair27/28/30/31/32/41/42/50 or material127. The helper excludes all those occupied IDs/flairs using both exact immutable history domains.",
+    "Program authority originates in a private copied4x256RGBAH Image. All rows/components must be finite with strictly ordered curve edges. In-place changes invalidate the proof; unknown bindings/observers fall back.",
+    "New private World2D, sole plain ColorRect, exact ShaderMaterial, source/viewport identities and sampled uniforms eliminate the previous shared-canvas target ownership ambiguity. Geometry,cull/layer,resize,filter,format and target-epoch changes are reflected in refusal/signature.",
+    "Pinned RenderingServerDefault.draw emits frame_pre_draw before drawing. With create_thread false, _draw invokes _run_post_draw_steps synchronously; with a render thread it defers that callback. The new main-thread plus is_on_render_thread requirement therefore rejects the ambiguous queued-frame route.",
+    "Returned-target freeze occurs only after the matching post-draw state. A changed publication/domain/program/target or unsupported owner resets to literal scheduling. The composite and original controls continue.",
+    "The native Control::_size_changed exception now requires the exact plain source object, custom method identity, zero flags, zero bound and zero unbound arguments. Missing DEBUG_ENABLED method text conservatively refuses.",
+    "Pinned ShaderMaterial.set_shader connects its internal shader-changed observer only when is_editor_hint; it does not by itself defeat the strict helper shader-observer guard in normal game execution.",
+    "Main delta consists of nine localized integration hunks. The opt-in environment flag defaultsOFF; original construction/program factory remains in the fallback branch, and literal shader arithmetic is untouched.",
+    "Additive fixture uses an always-drawing independent literal Shader resource and first/steady raw HDR readback,68 rows acrossR8/RG8. It contains real publication, previous-only127, live program edit/replacement, force_draw in a foreign texture callback, unknown pre-draw callback, resize,cull/layer, geometry,shader,retirement and recreation adversaries. It is not an original application or performance qualification."
+  ],
+  "actual_main_blocker": {
+    "kind": "eligibility/effectiveness",
+    "demonstrated_source": "The unchanged original certificate._publication_callbacks_are_owned admits only its own callback and the exact vapour companion. Main's active world_view is a TextureRect bound to the current ImageTexture; pinned TextureRect.set_texture installs TextureRect::_texture_changed. The helper calls the strict predicate on both current and previous, so the real active current observer is refused.",
+    "fixture_gap": "The component fixture uses ColorRect shader samplers and has no actual Main TextureRect listener. Its future success alone cannot establish Main reuse.",
+    "required_action": "Preserve the original publication/frame callback allowlists. Any helper-specific solution needs a separate exact source/observer proof and actual Main reuse-hit witness. Do not remove the refusal or infer effectiveness from component pixels."
+  },
+  "primary_source": {
+    "engine_commit": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+    "files": [
+      {
+        "path": "servers/rendering/rendering_server_default.cpp",
+        "sha256": "60cdf149a4cb8c8c7b49d562edcce2273e028e4a0a6cb067c7c478054a3dc3c9"
+      },
+      {
+        "path": "servers/rendering/rendering_server_default.h",
+        "sha256": "eff3cdd80dcfdb7643d5651f3a96fac12011414e4d5f8ecb3645638dfb43481b"
+      },
+      {
+        "path": "scene/resources/material.cpp",
+        "sha256": "1e0c14e2ca82d14cc8896fb79aff95dc01e002db93718f6e31a1c0509ded1453"
+      },
+      {
+        "path": "scene/gui/texture_rect.cpp",
+        "sha256": "9f8626fac56e0abd820c84070a5450a7b4b38cb69920cf94f79c2a2523ac2665"
+      },
+      {
+        "path": "core/object/callable_mp.h",
+        "sha256": "5505e66513f8b8ca72f3185adccfd1f1909d0f36b26cdc9b96dccec37e01177f"
+      },
+      {
+        "path": "core/object/callable_mp.cpp",
+        "sha256": "b248c6eb783dc02428ac5b8a695bee04ca0f2a8991e2d24954545077d5d7685a"
+      }
+    ],
+    "read_only_setup_failure": "Initial callable_method_pointer.h path returned404; corrected actual callable_mp paths were fetched. No source/execution implication."
+  },
+  "execution": {
+    "local_available": false,
+    "parsed_or_rendered": false,
+    "first_return_hdr_pass": false,
+    "actual_main_reuse_observed": false,
+    "performance_qualified": false
+  },
+  "scope": "Source-only independent review of a new isolated opt-in proposal; old unrecovered helper evidence and previous shader candidates supply no qualification."
+}

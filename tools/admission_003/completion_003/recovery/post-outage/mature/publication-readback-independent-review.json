@@ -1,0 +1,61 @@
+{
+  "schema": "cybersand.publication-readback.independent-source-review.v1",
+  "reviewer": "mature_performance",
+  "observed_utc": "2026-12-08 22:36:21 UTC",
+  "status": "source_review_passed_execution_pending",
+  "files": [
+    {
+      "path": "tools/admission_003/completion_003/publication/read_staged_publication.py",
+      "blob_sha": "ca26ee4dc90d3c152091631622aa5d52a7fe7990",
+      "bytes": 33738,
+      "sha256": "a6be41e26eed2fd604baf2de42b72fdfb8cefe4dec31057caf9d5f03588f6c8f"
+    },
+    {
+      "path": "tools/admission_003/completion_003/publication/test_read_staged_publication.py",
+      "blob_sha": "c2dfb3d5d4adfaac8a42c4312298f9147e9f895b",
+      "bytes": 15683,
+      "sha256": "300d6418ec495b6588658a7eb71adef436b831999d6b8af7ff37d66e4ae37aa8"
+    },
+    {
+      "path": ".github/workflows/admission-003-publication-readback.yml",
+      "blob_sha": "12b249cc35664ee6a3c3546b12d47227fce40daf",
+      "bytes": 5997,
+      "sha256": "cca329a624b951955956e6b57f24739ab6a4d4857726a56924cdfc76b04e6e4f"
+    }
+  ],
+  "actual_fixed_application": {
+    "source": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+    "tree": "009cde4ce9ccbf78ab95c74090cb088d5d1276bc"
+  },
+  "independently_read_originals": {
+    "relay_helper": {
+      "bytes": 32150,
+      "sha256": "38af684afb2ac9dc859798177047d5376a1ac589623d4d62685473bf0e05be8b"
+    },
+    "publication_reader": {
+      "bytes": 48405,
+      "sha256": "adfa5aeba8c8ac93dcf63a035b3bd9febd4416a30a743ea86d74497e50e51cca"
+    }
+  },
+  "findings": [
+    "The complete original stage request and exact application/source/tree are joined through actual provider run, attempt, branch, event, job and artifact IDs plus upload digest.",
+    "The exact19-file stage population matches the unchanged original stage writer for a complete successful selected preflight with selected_portable_failure null.",
+    "Both complete original prerequisite inventories and original validate_run verdicts are reread from the provider, not accepted from a narrative.",
+    "Only four runtime LFS pointers and four original provenance manifests enter the temporary overlay/index; original runtime readers verify actual downloaded bytes and source coverage.",
+    "The one original4800-second Linux process-group owner retains unchanged10-second cleanup; four300-second provenance readers stay synchronous in the same process group; no descendants may remain before writes.",
+    "Exactly8 immutable blob POSTs and1 immutable tree POST have precomputed local IDs and persisted no-retry write records. The only permitted endpoints are git/blobs and git/trees; no commits or refs.",
+    "Declared114-minute workflow steps fit120; outer4800+10 seconds fits84-minute execution step.",
+    "The original import chain uses standard-library dependencies on this route; no missing PyYAML dependency was identified."
+  ],
+  "execution": {
+    "local_tests_executed": false,
+    "reason": "executor offline",
+    "authored_test_methods": 36,
+    "hosted_selftests_required_before_writes": true,
+    "actual_stage_run_and_artifact_not_yet_supplied": true,
+    "publication_preparation_passed": false,
+    "publication_performed": false,
+    "admission": false,
+    "physical_acceptance": false
+  }
+}
