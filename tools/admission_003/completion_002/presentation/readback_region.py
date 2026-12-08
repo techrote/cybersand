@@ -81,6 +81,11 @@ def readback(path: Path, *, expected_source: str, expected_native: str, expected
     require(set(profiles) == {"APPDATA", "LOCALAPPDATA", "TEMP", "TMP", "XDG_DATA_HOME",
                               "XDG_CONFIG_HOME", "XDG_CACHE_HOME"} and all(profiles.values()),
             "Seven owned profile roots missing")
+    require(result.get("population") == "authored_seed_after_one_native_preparation_tick",
+            "Measured population must identify the genuine preparation tick")
+    require_counters(result, ("preparation_steps", "observed_steps", "native_steps_total"))
+    require((result["preparation_steps"], result["observed_steps"], result["native_steps_total"]) == (4, 8, 12),
+            "All four preparation and eight observed Steps must be accounted")
     cohorts = result.get("cohorts", [])
     require(result.get("order") == ORDER and len(cohorts) == 4, "Balanced ON/OFF/OFF/ON incomplete")
     require(all(integer(row.get(key), -(1 << 63)) and row[key] != 0
@@ -88,6 +93,7 @@ def readback(path: Path, *, expected_source: str, expected_native: str, expected
             "Main/worker identities must be nonzero signed64 integers")
     require(len({row.get("host_id") for row in cohorts}) == len({row.get("worker_id") for row in cohorts}) == 4,
             "Four independent ordinary Main/worker lifetimes required")
+    expected_preparation_image = None
     expected_image = None
     expected_final_image = None
     expected_controls = None
@@ -103,6 +109,41 @@ def readback(path: Path, *, expected_source: str, expected_native: str, expected
         require(integer(generation, 1), "Missing actual native generation")
         controls = cohort.get("controls_before", {})
         after = cohort.get("controls_after", {})
+        preparation = cohort.get("preparation", {})
+        require(preparation.get("kind") == "one_original_step_after_install"
+                and preparation.get("complete") is True and preparation.get("acknowledged") is True
+                and preparation.get("controls_after") == controls,
+                "Missing or unmatched genuine history-preparation Step")
+        prep_before = preparation.get("before", {})
+        prep_return = preparation.get("after_return", {})
+        prep_controls = preparation.get("controls_before", {})
+        prep_fields = ("tick", "snapshot_tick", "rendered_frame", "native_generation", "uploaded_generation",
+                       "snapshot_render_generation", "upload_record_generation", "uploaded_serial",
+                       "upload_record_serial", "upload_record_tick", "upload_completed_usec")
+        require_counters(prep_before, prep_fields)
+        require_counters(prep_return, prep_fields)
+        require_counters(preparation.get("after_ack"), ("tick",))
+        require_counters(preparation.get("original_sample"), ("tick",))
+        require_counters(preparation.get("publication"), ("submitted_bytes",))
+        require(prep_before["tick"] == prep_before["snapshot_tick"] == 0
+                and preparation["after_ack"]["tick"] == preparation["original_sample"]["tick"] == 1
+                and prep_return["tick"] == prep_return["snapshot_tick"] == prep_return["upload_record_tick"] == 1,
+                "Preparation did not perform exactly the authored seed's first native tick")
+        for raw_sample in (prep_before, prep_return):
+            require(all(raw_sample[key] == generation for key in ("native_generation", "uploaded_generation",
+                        "snapshot_render_generation", "upload_record_generation"))
+                    and raw_sample["upload_record_serial"] == raw_sample["uploaded_serial"]
+                    and raw_sample.get("current_alias_matches") is True and raw_sample.get("previous_alias_matches") is True,
+                    "Preparation's native/current/previous/upload identities differ")
+        require(prep_return["rendered_frame"] > prep_before["rendered_frame"]
+                and prep_return["uploaded_serial"] > prep_before["uploaded_serial"]
+                and prep_return["upload_completed_usec"] > prep_before["upload_completed_usec"] > 0
+                and preparation["publication"]["submitted_bytes"] == 4194304,
+                "Preparation lacks a new full publication on a naturally returned frame")
+        require(prep_controls.get("environment") == environment
+                and prep_controls.get("world_extent") == prep_controls.get("view_size") == [2048, 1024]
+                and prep_controls.get("render_channels") == 2 and prep_controls.get("image_format") == 3,
+                "Preparation changed the original fixture or execution environment")
         for control in (controls, after):
             require(control.get("environment") == environment, "Host/render/profile controls changed")
             require(control.get("world_extent") == control.get("view_size") == [2048, 1024]
@@ -112,7 +153,7 @@ def readback(path: Path, *, expected_source: str, expected_native: str, expected
             require(domain.get("active") is False and domain.get("absent_families") == 0
                     and control.get("domain_requested") is True and control.get("domain_policy") == "startup"
                     and control.get("region_requested") is (arm == "on") and control.get("trace_requested") is False,
-                    "Regional arms changed default material-domain policy or trace")
+                    "Regional arms changed the explicit startup material-domain policy or trace")
             palette = control.get("palette", {})
             require(palette.get("variant") == "angle_bounded_crossfade" and palette.get("program_specialization") == "none"
                     and palette.get("absent_material_families") == 0 and palette.get("source_bound") is True
@@ -145,12 +186,16 @@ def readback(path: Path, *, expected_source: str, expected_native: str, expected
                     and isinstance(control.get("palette_cache"), dict) and control["palette_cache"].get("reason")
                     and isinstance(control.get("palette"), dict), "Actual HDR/cache/provenance observation missing")
         image_keys = ("image_sha256", "current_bytes_sha256", "previous_bytes_sha256")
+        preparation_image = tuple(prep_controls.get(key) for key in image_keys)
         image = tuple(controls.get(key) for key in image_keys)
         final_image = tuple(after.get(key) for key in image_keys)
         require(all(isinstance(value, str) and len(value) == 64 and set(value) <= set("0123456789abcdef")
-                    for value in image + final_image), "Actual immutable input hashes absent")
-        require(image[0] == image[1] and final_image[0] == final_image[1],
+                    for value in preparation_image + image + final_image), "Actual immutable input hashes absent")
+        require(preparation_image[0] == preparation_image[1] and image[0] == image[1] and final_image[0] == final_image[1],
                 "CPU image and current immutable publication differ")
+        if expected_preparation_image is None:
+            expected_preparation_image = preparation_image
+        require(preparation_image == expected_preparation_image, "ABBA arms began preparation with different current/previous bytes")
         if expected_image is None:
             expected_image = image
             expected_final_image = final_image
@@ -164,6 +209,7 @@ def readback(path: Path, *, expected_source: str, expected_native: str, expected
                      "vapour_strength", "particle_sources_absent")
         live = {key: controls[key] for key in live_keys}
         require(live == {key: after[key] for key in live_keys}, "Live presentation controls changed during cohort")
+        require(live == {key: prep_controls.get(key) for key in live_keys}, "History preparation changed unrelated presentation controls")
         cache = {key: controls["palette_cache"][key] for key in ("active", "reason", "rendering_contract")}
         allowed_reasons = {"static_region_returned", "static_region_reused"} if arm == "on" else {"direct_path_cheaper_or_capacity"}
         require(cache["active"] is (arm == "on") and cache["reason"] in allowed_reasons
@@ -190,6 +236,8 @@ def readback(path: Path, *, expected_source: str, expected_native: str, expected
                 "upload_record_serial", "upload_completed_usec", "main_guard_calls", "main_guard_elapsed_usec",
                 "main_parameters_calls", "main_parameters_elapsed_usec", "region_reuse_returns")))
             require_counters(anchor, raw_counters)
+            expected_tick = 1 if phase in ("warmup", "paused") else 1 + int(phase[-1])
+            require(anchor["tick"] == expected_tick, "Window does not follow the recorded preparation and Steps")
             require(all(integer(anchor.get(key), -(1 << 63)) and anchor[key] != 0 for key in identity_fields),
                     "Anchor resource identities must be nonzero signed64 integers")
             require(anchor.get("domain_requested") is True and anchor.get("domain_policy") == "startup"
@@ -259,7 +307,8 @@ def readback(path: Path, *, expected_source: str, expected_native: str, expected
             require_counters(step.get("publication"), ("submitted_bytes",))
             require(step.get("index") == step_index and step.get("acknowledged") is True
                     and step.get("new_upload_observed") is True, "Original Step did not reach a new complete upload")
-            require(step["after_ack"]["tick"] == step["before"]["tick"] + 1
+            require(step["before"]["tick"] == step_index and step["after_ack"]["tick"] == step_index + 1
+                    and step["after_ack"]["tick"] == step["before"]["tick"] + 1
                     and step["original_sample"]["tick"] == step["after_ack"]["tick"], "Step dropped or duplicated native work")
             last = windows[step_index+1]["rows"][-1]
             require(last["tick"] == step["after_ack"]["tick"]
@@ -281,4 +330,6 @@ def readback(path: Path, *, expected_source: str, expected_native: str, expected
             "arms": {arm: {"intervals": len(values), "median_ms": statistics.median(values),
                              "p95_ms": percentile(values, .95)} for arm, values in pooled.items()},
             "admission": False, "original_mature_qualified": False,
-            "scope": "Correlated warm seed-frame regional observations from two cohorts per arm with identical default domain policy. Complete Main guard/parameter-stage and observer elapsed calls include descheduling; no ownCPU/GPU/cold/physical inference."}
+            "preparation_steps": 4, "observed_steps": 8, "native_steps_total": 12,
+            "population": "authored_seed_after_one_native_preparation_tick",
+            "scope": "Correlated warm seed-plus-one-tick regional observations from two cohorts per arm with identical explicit startup domain policy. Complete Main guard/parameter-stage and observer elapsed calls include descheduling; no ownCPU/GPU/cold/physical inference."}

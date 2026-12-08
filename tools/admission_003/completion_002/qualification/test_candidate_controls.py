@@ -138,7 +138,7 @@ class ScopeControls(unittest.TestCase):
         self.assertEqual(candidate.material_domain_environment("default"), {})
         self.assertEqual(candidate.material_domain_environment("off"), {"CYBERSAND_PALETTE_MATERIAL_DOMAIN":"0"})
         self.assertEqual(candidate.material_domain_environment("on"), {"CYBERSAND_PALETTE_MATERIAL_DOMAIN":"1"})
-        for selection, policy, active, mask in (("default","startup",True,31), ("on","all",True,7), ("off","off",False,0)):
+        for selection, policy, active, mask in (("default","measured",True,31), ("on","all",True,7), ("off","off",False,0)):
             receipt = {"first_requested_world_drawn":True,
                 "palette_shader":{"variant":"angle_bounded_crossfade", "program_specialization":"material_domain" if active else "none"},
                 "material_publication":{"palette_material_domain_policy":policy,
@@ -150,19 +150,32 @@ class ScopeControls(unittest.TestCase):
                 receipt["material_publication"]["palette_material_domain"]["absent_families"] = 7
                 with self.assertRaises(ValueError): candidate.validate_installed_world(receipt, selection)
 
-    def test_default_mature_fallback_is_distinct_from_default_blank_startup(self):
+    def test_default_mature_mask_is_distinct_from_default_blank_startup(self):
         receipt = {"first_requested_world_drawn":True,
-            "palette_shader":{"variant":"angle_bounded_crossfade", "program_specialization":"none"},
-            "material_publication":{"palette_material_domain_policy":"startup",
-                "palette_material_domain":{"active":False,"absent_families":0,"reason":"material_domain_policy_refused"}}}
+            "palette_shader":{"variant":"angle_bounded_crossfade", "program_specialization":"material_domain"},
+            "material_publication":{"palette_material_domain_policy":"measured",
+                "palette_material_domain":{"active":True,"absent_families":7}}}
         candidate.validate_installed_world(receipt, "default", "mature")
         with self.assertRaises(ValueError): candidate.validate_installed_world(receipt, "default", "main")
         raw = "WORKBENCH_LAUNCH_READY " + json.dumps(receipt)
         self.assertEqual(candidate.validate_readiness_log(raw, receipt, "default", "mature"), [receipt])
         stale = json.loads(json.dumps(receipt))
-        stale["material_publication"]["palette_material_domain"]["reason"] = "arbitrary_failure"
+        stale["material_publication"]["palette_material_domain_policy"] = "startup"
         with self.assertRaises(ValueError): candidate.validate_readiness_log(raw, stale, "default", "mature")
         with self.assertRaises(ValueError): candidate.validate_installed_world(stale, "default", "mature")
+        for mask in (0, 1, 15, 31):
+            stale = json.loads(json.dumps(receipt))
+            stale["material_publication"]["palette_material_domain"]["absent_families"] = mask
+            with self.subTest(mask=mask), self.assertRaises(ValueError):
+                candidate.validate_installed_world(stale, "default", "mature")
+        stale = json.loads(json.dumps(receipt))
+        stale["palette_shader"]["program_specialization"] = "none"
+        stale["material_publication"]["palette_material_domain"] = {"active":False,"absent_families":0,"reason":"material_domain_policy_refused"}
+        with self.assertRaises(ValueError): candidate.validate_installed_world(stale, "default", "mature")
+        startup = json.loads(json.dumps(receipt))
+        startup["material_publication"]["palette_material_domain"]["absent_families"] = 31
+        raw = "WORKBENCH_LAUNCH_READY " + json.dumps(startup) + "\nWORKBENCH_LAUNCH_READY " + json.dumps(receipt)
+        self.assertEqual(candidate.validate_readiness_log(raw, receipt, "default", "mature"), [startup, receipt])
 
     def test_mature_footer_requires_original_source_and_natural_shutdown(self):
         row = {"ok":True,"failures":[],"native_backend":True,"performance":{"natural_shutdown":True},

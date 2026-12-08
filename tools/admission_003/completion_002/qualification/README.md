@@ -6,6 +6,15 @@ The optional bounded regional cache is exercised separately with
 `--group region-render-controls --material-domain default --static-region-cache on`.
 Its complete 34-row/101-check lossless HDR reader binds the actual driver,
 source, implementation, original oracle and readback hashes. The original
+population remains separate from the additional12-row/74-check joint mask7
+and region fixture. Both original registered processes run with their literal
+1200-second watchdogs inside the same regional group. The direct joint
+reference keeps the complete bounded shader, including the foreign-publication
+fallback, original numerical bounds and naturally returned fill/reuse proof.
+The early `wave` group runs the unchanged original3940-second Wave descriptor
+and the added1200-second Step material regression; it supplements full campaign
+coverage and does not relabel a scoped pass as the complete Windows aggregate.
+The original
 seven-case material-domain graphical group retains every prior case and its
 watchdog. Regional controls have their own hosted job so the complete child
 allowances, setup and evidence retention still fit the provider ceiling.

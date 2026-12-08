@@ -44,6 +44,8 @@ def validate(workflow):
         ("windows-originals", "Execute original cases with explicit variant selection and full watchdogs",
          max(execution_seconds([imp, *([ordinary] * 7)]), execution_seconds([imp, *([graphical] * 7)]),
              execution_seconds([imp, policy.complex_process_seconds(), policy.complex_process_seconds()]), execution_seconds([imp, 600]),
+             execution_seconds([imp, policy.case_seconds("test_workbench_wave"),
+                                policy.case_seconds("test_workbench_step_material_completion")]),
              execution_seconds([imp, 1200]), execution_seconds([imp, 180, 1200]))),
         ("linux-originals", "Execute unchanged original graphical Mature first with literal 1200-second case deadline",
          execution_seconds([imp, 1200])),
@@ -113,6 +115,24 @@ class CandidateWorkflowBudgets(unittest.TestCase):
         artifacts = next(item for item in job["steps"] if "upload-artifact@" in item.get("uses", ""))
         self.assertIn("${{ matrix.repeat }}", artifacts["with"]["name"])
 
+    def test_wave_repair_executes_early_with_both_unchanged_case_watchdogs(self):
+        job = self.workflow["jobs"]["windows-originals"]
+        rows = job["strategy"]["matrix"]["include"]
+        self.assertEqual(rows[0], {"group":"wave", "domain":"default", "repeat":"1", "region":"off"})
+        self.assertEqual(sum(row["group"] == "wave" for row in rows), 1)
+        import run_candidate_controls as controls
+        import run_godot_regressions as runner
+        self.assertEqual(controls.GROUPS["wave"],
+                         ("test_workbench_wave", "test_workbench_step_material_completion"))
+        cases = {case.name:case for case in runner.discover_cases()}
+        children = [cases[name].timeout for name in controls.GROUPS["wave"]]
+        self.assertEqual(children, [3940.0, 1200.0])
+        allowance = execution_seconds([policy.watchdog_seconds("godot_import_seconds"), *children])
+        self.assertEqual(allowance, 10360)
+        self.assertLessEqual(allowance, 60 * int(step(job,
+            "Execute original cases with explicit variant selection and full watchdogs")["timeout-minutes"]))
+        self.assertNotIn("wave", self.workflow["jobs"]["linux-originals"]["strategy"]["matrix"]["group"])
+
     def test_post_cold_probe_is_separate_and_cannot_warm_an_original(self):
         job = self.workflow["jobs"]["windows-originals"]
         cold = step(job, "Execute original graphical Main before any compiler diagnostic")
@@ -140,7 +160,10 @@ class CandidateWorkflowBudgets(unittest.TestCase):
         import run_candidate_controls as controls
         self.assertEqual(len(controls.SOURCE_CONTROLS), 7)
         self.assertEqual(len(controls.RENDER_CONTROLS), 7)
-        self.assertEqual(controls.GROUPS["region-render-controls"], ("test_palette_static_region_cache_render",))
+        self.assertEqual(controls.GROUPS["region-render-controls"], ("test_palette_static_region_cache_render", "test_palette_static_region_cache_domain_render"))
+        self.assertLess(execution_seconds([policy.watchdog_seconds("godot_import_seconds"), 1200, 1200]),
+                        60 * int(step(self.workflow["jobs"]["windows-originals"],
+                                      "Execute original cases with explicit variant selection and full watchdogs")["timeout-minutes"]))
 
 
     def test_historical_small_step_or_missing_retention_cannot_pass(self):

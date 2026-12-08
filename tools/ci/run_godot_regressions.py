@@ -311,6 +311,13 @@ def discover_cases(root: Path = ROOT) -> list[Case]:
         cases.append(Case(name, ("--script", "res://tests/probe_palette_static_region.gd"),
             execution_policy.case_seconds(name, True),
             _weight(name, profile=profile, root=root), requires_display=True))
+    # The combined mask7/region population is additive: retain the entire
+    # original34 region fixture above and every original material-domain case.
+    if (root / "godot/tests/probe_palette_static_region_domain.gd").is_file():
+        name = "test_palette_static_region_cache_domain_render"
+        cases.append(Case(name, ("--script", "res://tests/probe_palette_static_region_domain.gd"),
+            execution_policy.case_seconds(name, True),
+            _weight(name, profile=profile, root=root), requires_display=True))
     cases.append(Case("scene", ("--quit-after", "180"), execution_policy.watchdog_seconds("graphical_case_seconds"), _weight("scene", profile=profile, root=root)))
     names = [case.name for case in cases]
     if len(names) != len(set(names)):

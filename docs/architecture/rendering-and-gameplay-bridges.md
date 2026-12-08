@@ -6,7 +6,7 @@ status: Current
 scope: Native publication outcomes, Godot render consumption and current gameplay commands; resource lifetime and wire layouts are linked
 keywords: [RenderBridge, GameplayBridge, RG8, immutable snapshot, full texture upload, backpressure, emission queue]
 related-documents: [data-ownership-and-lifetimes.md, rigid-body-and-cellular-coupling.md, ../reference/interfaces-and-message-contracts.md, ../systems/material-appearance-and-rendering.md]
-last-reviewed: 2026-11-24
+last-reviewed: 2026-12-08
 ---
 
 # Rendering and gameplay bridges
@@ -18,8 +18,11 @@ owns texture creation/update, revokes old shader admission before an upload,
 and classifies the exact private payload. Live scene resources remain on the
 main thread. Foreign publishers, custom resources and unsupported draw-callback
 ownership fall back to the ordinary shader; no worker calls Godot APIs.
-Its default startup policy selects only the all-five-families-absent mask31;
-either history introducing a family restores the full program before drawing.
+Its default measured policy selects only masks31 and7: all five optional finish
+families absent, or building/exotic/living absent with laboratory/megaflora
+retained. Both histories participate in the exact domain. Any other resulting
+mask restores the full program before drawing. The internal startup-only
+comparison policy remains mask31-only.
 Explicit0 disables it and explicit1 requests all proved masks for investigation.
 This source policy retains Experimental / Draft / HOLD and grants no admission.
 
@@ -46,6 +49,17 @@ Lease and acknowledgement lifetimes are canonical in
 [interfaces](../reference/interfaces-and-message-contracts.md).
 
 ## What does native publication return under pressure?
+
+A completed ordinary paused Workbench Step with a changed material revision
+captures that revision in the same immutable completion, without waiting for
+the next ordinary render-publication interval. A worker-owned per-turn fact is
+consumed once; a retained Step serial cannot accelerate later live or status
+publications. Unchanged Steps do not force an image upload. Native health,
+revision comparison, the existing diagnostic ACK gate and ownership remain
+unchanged. The [Step material proof](../../tools/admission_003/completion_002/qualification/WORKBENCH-STEP-MATERIAL.md)
+retains the actual old ACK4/render3/upload3 failure and repaired4/4/4 control,
+alongside the unchanged original Wave assertions. Normal cadence and scientific
+work are unaffected; fresh Windows and full-source qualification remain required.
 
 **Current:** the single producer serializes publication with World mutation.
 It copies dirty rectangles in deterministic chunk-coordinate order into

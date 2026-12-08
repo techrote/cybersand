@@ -194,3 +194,33 @@ entries parse, each with one vertex and one pixel executable (pixel containers
 non-palette. Their complete file/DXBC hashes are retained in the mission evidence.
 This is historical strict-workload cache parsing, not Main cache attribution,
 not a new producer lifecycle seal and not D3DCompile/API timing acceptance.
+
+Candidate `1829b110b649e54169fe10c781e7e6254b8afbac` exercised the actual Windows
+helper and retained a different diagnostic failure. Artifact `16137332979`,
+SHA-256 `42d812365a9a417189370294b2092cdcd316cc93d7061c5877ac146061445306`,
+records a natural root compiler0 and a completely identified owned `vctip.exe`
+helper followed by empty-Job closure. The API trial naturally returned0 in
+27.468202seconds, but its original stage reader failed because a compiler
+warning contained unescaped CR/LF/NUL inside JSON. The original stage receipt
+therefore remains failed.
+
+The encoder was named `quoted`. With `<iomanip>` present, argument-dependent
+lookup chooses `std::quoted(std::string&)` for a mutable warning string instead
+of the intended local const-reference helper. That standard stream manipulator
+does not escape JSON control bytes. The helper and all call sites now use the
+unambiguous name `json_quoted`. A real portable C++17 control compiles the actual
+helper with `<iomanip>` and exercises mutable, const, temporary and literal
+strings, all32 control bytes, quotes, backslashes and UTF-8. Windows execution of
+the corrected complete diagnostic is still required.
+
+Independent inspection of the failed receipt can retain narrower observations
+without changing its verdict: the compiled and cache-derived375548-byte DXBC
+files are byte-identical with SHA-256
+`6e563cf26473ffe7f422cc7541b14869a6339bb308e0b2b38e965b66c0e0a5ca`.
+Intact phase rows report D3DCompile27.405556seconds wall and27.40625seconds
+process CPU, D3D11CreateDevice0.005954seconds wall and
+CreatePixelShader0.033896seconds wall. These belong to this separate WARP helper
+trial, not internal engine stage intervals, a same-adapter join, GPU execution
+or cold admission. The loaded compiler is the engine-observed4575232-byte
+`d3dcompiler_47.dll`, SHA-256
+`e37a92636c21318c95894fa24d779db124f8923f4e77b2f35714275cf81a32f7`.

@@ -149,9 +149,17 @@ python tools/admission_003/completion_002/presentation/run_domain_abba.py `
 
 `region_abba.gd` keeps domain requested with policy `startup` and TRACE off in
 all four fresh ordinary Main lifetimes. It toggles only the regional request.
-The original 2,048 by 1,024 recipe, both current/previous byte identities, eight
-original Steps, 192 measured returned-frame intervals, and natural retirement
-are mandatory. Each ON interval must observe one additional guarded reused
+The original 2,048 by 1,024 recipe, both current/previous byte identities, four
+explicit preparation Steps plus eight observed original Steps (twelve total),
+192 measured returned-frame intervals, and natural retirement are mandatory.
+After authored installation, the preceding empty history is deliberately still
+present. Each arm performs one genuine ordinary Step from tick0 to tick1 and
+observes its new full4MiB upload on a naturally returned frame before measuring.
+The reader joins the preparation ACK, generation, upload and before/after bytes,
+requires identical seed and prepared inputs across arms, and labels the measured
+population as authored-seed-plus-one-tick. Preparation remains inside the same
+literal1,200-second diagnostic watchdog; no texture/history is replaced, no
+cache is prewarmed as cold credit, and the original Mature fixture is unchanged. Each ON interval must observe one additional guarded reused
 return with no refill; OFF must observe zero regional fills/returns. The reader
 also checks actual HDR, bounded storage derived from the live content area,
 identical generic shader provenance, all live controls, native generation and

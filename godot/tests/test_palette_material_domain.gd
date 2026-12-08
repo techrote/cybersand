@@ -46,12 +46,13 @@ func run() -> void:
 	expect(Domain.absent_families(PackedByteArray()) == 0, "invalid mask refuses")
 	expect(Domain.transform(Palette.code + "\n", 31).is_empty(), "edited source refuses")
 	expect(Domain.transform(Palette.code, 32).is_empty() and Domain.transform(Palette.code, -1).is_empty(), "invalid family bits refuse")
-	expect(Domain.selection_policy("") == "startup", "default is measured startup population only")
+	expect(Domain.selection_policy("") == "measured", "default admits only measured Workbench and botanical masks")
 	expect(Domain.selection_policy("0") == "off", "explicit0 preserves original complete rendering")
 	expect(Domain.selection_policy("1") == "all", "explicit1 retains all-mask diagnostic")
 	expect(Domain.selection_policy("true") == "off", "unknown environment cannot broaden selection")
 	for absent: int in range(32):
-		expect(Domain.policy_allows("startup", absent) == (absent == 31), "default mask policy %d" % absent)
+		expect(Domain.policy_allows("measured", absent) == (absent in [31, 7]), "default measured mask policy %d" % absent)
+		expect(Domain.policy_allows("startup", absent) == (absent == 31), "explicit startup-only mask policy %d" % absent)
 		expect(Domain.policy_allows("all", absent) == (absent > 0), "diagnostic mask policy %d" % absent)
 		expect(not Domain.policy_allows("off", absent), "explicit complete fallback %d" % absent)
 	var semantic_variant := Selector.material_domain_for_driver(Palette, "opengl3_angle", 31)
@@ -114,9 +115,60 @@ func run() -> void:
 		test_certificate()
 		test_repeated_binding()
 		test_binding_transfer()
+		test_measured_policy_transitions()
 	print("PALETTE_MATERIAL_DOMAIN_RESULT ", JSON.stringify({"checks":checks,"failures":failures,"native_domain":native_available,
 		"source_sha256":Palette.code.sha256_text(),"scope":"source transform and owned publication controls; not rendered pixels or cold startup"}))
 	quit(1 if failures else 0)
+
+
+func test_measured_policy_transitions() -> void:
+	for channels: int in [1, 2]:
+		var legacy := plane([0, 33, 3, 58], channels)
+		var botanical := plane([0, 161, 167, 58], channels)
+		var proof := Certificate.new()
+		var current := proof.create_texture(legacy)
+		var previous := proof.create_texture(legacy)
+		var material := ShaderMaterial.new()
+		material.shader = Selector.palette_for_driver(Palette, "opengl3_angle")
+		material.set_shader_parameter("current_world_texture", current)
+		material.set_shader_parameter("previous_world_texture", previous)
+		material.set_shader_parameter("world_size_px", Vector2(current.get_size()))
+		var drawable := TextureRect.new()
+		drawable.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		drawable.texture = current
+		drawable.material = material
+		var policy := Domain.selection_policy("")
+		expect(proof.bind(material, drawable, current, previous, "opengl3_angle", policy)
+			and proof.status().absent_families == 31, "measured default starts at exact31 R%d" % channels)
+		expect(proof.publish(previous, botanical) and not proof.status().active,
+			"previous botanical publication revokes old31 before upload")
+		expect(proof.bind(material, drawable, current, previous, "opengl3_angle", policy)
+			and proof.status().absent_families == 7, "previous-only botanical and laboratory select exact7")
+		var selected7: Shader = material.shader
+		expect(proof.bind(material, drawable, current, previous, "opengl3_angle", policy)
+			and material.shader == selected7, "measured7 repeated bind retains the admitted resource")
+		expect(proof.publish(previous, legacy) and proof.bind(material, drawable, current, previous, "opengl3_angle", policy)
+			and proof.status().absent_families == 31, "complete removal of both families returns to31")
+		expect(proof.publish(current, botanical) and proof.bind(material, drawable, current, previous, "opengl3_angle", policy)
+			and proof.status().absent_families == 7, "current botanical publication selects7 with prior legacy")
+		expect(proof.publish(current, plane([81, 161, 167, 58], channels)), "building enters current complete domain")
+		expect(not proof.bind(material, drawable, current, previous, "opengl3_angle", policy)
+			and Selector.material_domain_identity(material.shader).is_empty(), "unmeasured6 restores full program")
+		expect(proof.bind(material, drawable, current, previous, "opengl3_angle", "all")
+			and proof.status().absent_families == 6, "explicit all retains exact6 diagnostic coverage")
+		expect(proof.publish(current, botanical) and proof.publish(previous, plane([150, 0, 33, 58], channels)),
+			"unmeasured family can enter only previous history")
+		expect(not proof.bind(material, drawable, current, previous, "opengl3_angle", policy)
+			and Selector.material_domain_identity(material.shader).is_empty(), "previous-only family prevents false7 admission")
+		expect(proof.publish(previous, legacy) and proof.bind(material, drawable, current, previous, "opengl3_angle", policy)
+			and proof.status().absent_families == 7, "complete owned previous refresh recertifies7")
+		expect(not proof.bind(material, drawable, current, previous, "opengl3_angle", "startup")
+			and not proof.status().active, "explicit startup-only comparison remains generic for7")
+		expect(proof.bind(material, drawable, current, previous, "opengl3_angle", policy)
+			and not proof.bind(material, drawable, current, previous, "opengl3_angle", "off")
+			and Selector.material_domain_identity(material.shader).is_empty(), "explicit0 retires measured7 immediately")
+		proof.retire()
+		drawable.free()
 
 
 func test_certificate() -> void:

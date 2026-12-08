@@ -71,6 +71,44 @@ descriptors remain unchanged; the two added cases on each platform bring the
 current registry to 700 Linux and 666 Windows descriptors. Their source-derived
 registration is coverage, not execution acceptance.
 
+At source `1829b110b649e54169fe10c781e7e6254b8afbac` / tree
+`535bd16c875cc80da04a6b59bd47b26c97eeee59`,
+[fresh preflight47989893419](https://github.com/techrote/cybersand/actions/runs/47989893419)
+completed all nine original jobs successfully. Its inner evaluator is
+`2162c6a7d88f65cdb4bf98a372762588b2bfa44cf7c9a71fa55cb6b6feed3e60`
+(110,399,734 bytes). Independent original validation checked every2,889 payload
+entry and2,259 packaged source files. Short/spaced Workbench routes completed
+naturally at74.484/57.250 seconds, with15.516/32.750 seconds of outer90 margin;
+actual requested generation2 returned at53.047/42.868 seconds. The separate
+original no-argument ordinary Workbench route completed naturally at58.422
+seconds. These hosted routes use the original two profile roots; the additional
+seven-root owner batch and actual driver-cache/physical predicates remain
+separate. The extracted registry retained its original99 cases.
+
+The same source's [full-history47990306673](https://github.com/techrote/cybersand/actions/runs/47990306673)
+passed all106 visual rows/212 comparisons and1,536 full natural-frame samples
+under the unchanged original readers. Its isolated cold shader experiment
+completed in88.836 seconds, only1.164 seconds before its90-second outer limit;
+this component result is not installed-world or portable acceptance. The
+original complete campaign's Mature case completed naturally in1041.101
+seconds, while the default scoped Mature failed at137.355 seconds at the
+replacement boundary. The opt-in regional Mature timed out at1200.002 seconds:
+it observed246 reused frames, then correctly fell back when dependencies could
+no longer be proved. None of those outcomes erases the reproduced original
+Wave failure or the failed real aggregate/diagnostic receipts.
+
+The next combined source repairs the demonstrated paused-Step material fence,
+selects only the observed exact masks31/7 by default, and adds one Step regression
+and a separate12-row/74-check joint domain/regional fixture per platform. Every
+source6 descriptor remains unchanged, bringing the registry to702 Linux and668
+Windows cases (1,370 total). The unchanged original Wave1274 assertions and
+existing157/302/268 paused-Step controls passed in actual pinned Linux runs;
+the same new33-check fixture reproduced two old-source failures and passed the
+repair. These source-bound local controls do not supply Windows or whole-source
+acceptance. [The Step proof](../../tools/admission_003/completion_002/qualification/WORKBENCH-STEP-MATERIAL.md)
+and [original qualification routes](../../tools/admission_003/completion_002/qualification/README.md)
+retain exact interfaces, populations, watchdogs and independent gate boundaries.
+
 Use the [source-derived coverage inventory](../../tools/admission_003/completion_002/qualification/coverage_inventory.py)
 for original/current descriptors and literal run/job/attempt/artifact states.
 [Original workflow relay](../../tools/admission_003/completion_002/qualification/workflow_relay.py)

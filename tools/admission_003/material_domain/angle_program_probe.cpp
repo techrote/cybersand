@@ -44,7 +44,9 @@ static std::string utf8(const wchar_t *value) {
     return result;
 }
 
-static std::string quoted(const std::string &value) {
+// Do not call this `quoted`: argument-dependent lookup also finds std::quoted
+// from <iomanip>, whose mutable-string overload does not escape JSON controls.
+static std::string json_quoted(const std::string &value) {
     const char *hex = "0123456789abcdef";
     std::string result = "\"";
     for (const unsigned char c : value) {
@@ -91,7 +93,7 @@ static Sample sample() {
 static void phase(const char *name, const Sample &begin, const Sample &end,
                   LARGE_INTEGER frequency, HRESULT result) {
     std::cout << std::setprecision(17)
-        << "{\"event\":\"phase_end\",\"phase\":" << quoted(name)
+        << "{\"event\":\"phase_end\",\"phase\":" << json_quoted(name)
         << ",\"hresult\":" << static_cast<int64_t>(result)
         << ",\"wall_seconds\":" << static_cast<double>(end.qpc.QuadPart - begin.qpc.QuadPart) / frequency.QuadPart
         << ",\"process_user_seconds\":" << (ticks(end.process_user)-ticks(begin.process_user))/10000000.0
@@ -135,11 +137,11 @@ int wmain(int argc, wchar_t **argv) {
         const DWORD path_size = GetModuleFileNameW(compiler.value, module_path, 32768);
         if (!path_size || path_size >= 32768) throw std::runtime_error("Loaded compiler path unavailable");
         std::cout << "{\"event\":\"configuration\",\"scope\":\"separate own-process API observations, no Main/cold/GPU timing credit\","
-            "\"loaded_compiler\":" << quoted(utf8(module_path))
+            "\"loaded_compiler\":" << json_quoted(utf8(module_path))
             << ",\"source_bytes\":" << source.size() << ",\"expected_bytes\":" << expected.size()
             << ",\"source_name\":\"fakepath\",\"entry\":\"main\",\"target\":\"ps_5_0\","
             "\"flags1\":49152,\"flags2\":0,\"loop_flatten_macro\":\"1\","
-            "\"driver_type\":" << quoted(utf8(argv[5])) << ",\"device_flags\":0}\n" << std::flush;
+            "\"driver_type\":" << json_quoted(utf8(argv[5])) << ",\"device_flags\":0}\n" << std::flush;
         const D3D_SHADER_MACRO macros[] = {{"ANGLE_ENABLE_LOOP_FLATTEN", "1"}, {nullptr, nullptr}};
         Owner<ID3DBlob> binary, errors;
         auto begin = sample();
@@ -150,7 +152,7 @@ int wmain(int argc, wchar_t **argv) {
         if (errors.value) {
             std::string message(static_cast<const char *>(errors.value->GetBufferPointer()), errors.value->GetBufferSize());
             if (message.size() > 32768) message.resize(32768);
-            std::cout << "{\"event\":\"compiler_message\",\"message\":" << quoted(message) << "}\n" << std::flush;
+            std::cout << "{\"event\":\"compiler_message\",\"message\":" << json_quoted(message) << "}\n" << std::flush;
         }
         if (FAILED(compiled) || !binary.value) throw std::runtime_error("Compilation failed; no alternative flags attempted");
         write_new(argv[3], binary.value->GetBufferPointer(), binary.value->GetBufferSize());
@@ -176,7 +178,7 @@ int wmain(int argc, wchar_t **argv) {
         if (FAILED(device.value->QueryInterface(__uuidof(IDXGIDevice), reinterpret_cast<void **>(&dxgi.value))) ||
             FAILED(dxgi.value->GetAdapter(&adapter.value)) || FAILED(adapter.value->GetDesc(&description)))
             throw std::runtime_error("Actual adapter identity unavailable");
-        std::cout << "{\"event\":\"adapter\",\"description\":" << quoted(utf8(description.Description))
+        std::cout << "{\"event\":\"adapter\",\"description\":" << json_quoted(utf8(description.Description))
             << ",\"vendor_id\":" << description.VendorId << ",\"device_id\":" << description.DeviceId
             << ",\"subsystem_id\":" << description.SubSysId << ",\"revision\":" << description.Revision
             << ",\"luid_high\":" << description.AdapterLuid.HighPart << ",\"luid_low\":" << description.AdapterLuid.LowPart
@@ -192,7 +194,7 @@ int wmain(int argc, wchar_t **argv) {
         std::cout << "{\"event\":\"complete\",\"exact_dxbc\":true,\"gpu_execution_measured\":false}\n" << std::flush;
         return 0;
     } catch (const std::exception &error) {
-        std::cout << "{\"event\":\"failure\",\"reason\":" << quoted(error.what()) << "}\n" << std::flush;
+        std::cout << "{\"event\":\"failure\",\"reason\":" << json_quoted(error.what()) << "}\n" << std::flush;
         return 1;
     }
 }

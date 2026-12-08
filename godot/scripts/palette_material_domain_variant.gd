@@ -20,13 +20,16 @@ const BODY_REPLACEMENT := "{\n\t// Complete current/previous material-domain pro
 
 
 static func selection_policy(environment: String) -> String:
-	# Default candidate retains only the actually measured Workbench program.
+	# Default candidate uses only the two actually observed cold constructions:
+	# ordinary Workbench31 and botanical/laboratory7. This is not admission.
 	# Explicit1 keeps the broader31-program diagnostic;0/unknown values refuse.
-	if environment.is_empty(): return "startup"
+	if environment.is_empty(): return "measured"
 	return "all" if environment == "1" else "off"
 
 
 static func policy_allows(policy: String, absent: int) -> bool:
+	if policy == "measured": return absent == 31 or absent == 7
+	# Retain a narrow explicit comparison policy for the regional diagnostic.
 	if policy == "startup": return absent == (1 << FAMILY_COUNT) - 1
 	return policy == "all" and absent > 0 and absent < (1 << FAMILY_COUNT)
 

@@ -543,6 +543,7 @@ var _workbench_equipment := preload("res://scripts/workbench_liquid_equipment.gd
 var _water_spray_requests: Array = []
 var _water_spray_receipt: Dictionary = {}
 var _workbench_step_serial: int = 0
+var _completed_workbench_step_publication: bool = false # Worker-exclusive, consumed once.
 var _workbench_completed_sample: int = -1
 var _workbench_result: Dictionary = {}
 var _workbench_consumed_sample: Dictionary = {}
@@ -4190,6 +4191,7 @@ func _worker_loop() -> void:
 	var lockstep_hold_start_usec: int = -1
 	var lockstep_hold_timed_out: bool = false
 	while true:
+		_completed_workbench_step_publication = false
 		_consume_persistent_prefetch()
 		var persistent_command := _consume_persistent_request()
 		_mutex.lock()
@@ -4717,6 +4719,7 @@ func _worker_loop() -> void:
 							_world_generation,int(_world.tick_index)),local_trace_generation)
 				if not _simulation_failed and local_lab.has("workbench_step_serial"):
 					_workbench_step_serial = int(local_lab.workbench_step_serial)
+					_completed_workbench_step_publication = bool(local_lab.get("step",false))
 				if _lab_active and _scenario_host.active() and not _scenario_host.after_tick():
 					_lab_status = _scenario_host.last_error
 					local_paused = true
@@ -5006,6 +5009,10 @@ func _publish_snapshot(
 	rigid_body_states: PackedFloat32Array = PackedFloat32Array(),
 	rigid_body_epoch: int = 0
 ) -> void:
+	# Consume the exact completed turn once; a retained Step serial alone must
+	# never accelerate later live/status publications or survive replacement.
+	var completed_workbench_step: bool = _completed_workbench_step_publication
+	_completed_workbench_step_publication = false
 	# A binding may quarantine between ticks (an edit, coupling or observation).
 	# Native health, not only simulation_tick's return, owns publication admission.
 	if _world.has_method(&"has_failed") and _world.has_failed():
@@ -5078,7 +5085,12 @@ func _publish_snapshot(
 		force_render_full_refresh
 		or (
 			_world.revision != _last_attempted_render_revision
-			and now_usec - _last_render_snapshot_usec >= render_snapshot_interval_usec
+			# An explicit paused Step completes its changed material publication
+			# with the native turn. Otherwise its UI acknowledgement can precede
+			# the image, and a later refused edit appears to change retained cells.
+			# Live cadence and unchanged Steps still use their existing paths.
+			and (completed_workbench_step
+				or now_usec - _last_render_snapshot_usec >= render_snapshot_interval_usec)
 		)
 	)
 	var render_gate_holding: bool = render_due and ack_gated_publication \

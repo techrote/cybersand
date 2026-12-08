@@ -150,13 +150,22 @@ func _healthy(row: Dictionary, generation: int, arm: String) -> bool:
 		and (arm!="on" or int(row.region_fill_returns)>0), "healthy source-matched paused Main regional publication")
 
 func _document(complete: bool) -> Dictionary:
+	var preparation_steps := 0
+	var observed_steps := 0
+	for cohort: Dictionary in cohorts:
+		if bool(cohort.get("preparation", {}).get("acknowledged", false)): preparation_steps += 1
+		for step: Dictionary in cohort.get("steps", []):
+			if bool(step.get("acknowledged", false)): observed_steps += 1
 	return {"schema":SCHEMA, "source":OS.get_environment("CYBERSAND_SOURCE_REVISION"),
 		"observer_sha256":FileAccess.get_sha256(get_script().resource_path),
 		"source_identity":source_identity, "environment":environment, "order":ORDER,
 		"cohorts":cohorts, "frontier":frontier, "complete":complete,
 		"ok":complete and failures.is_empty(), "checks":checks, "failures":failures,
 		"admission":false, "original_mature_qualified":false,
-		"scope":"Same-process warm regional ON/OFF/OFF/ON with identical startup domain policy and original generic mask7 shader on the authored seed population, not32768-growth Mature. Two original Steps per lifetime outside measured windows. Natural intervals include observation and complete Main guard/parameter-stage overhead; elapsed calls are not ownCPU or GPU time. No cold, physical, uncapped VSync or original admission credit."}
+		"population":"authored_seed_after_one_native_preparation_tick",
+		"preparation_steps":preparation_steps,"observed_steps":observed_steps,
+		"native_steps_total":preparation_steps+observed_steps,
+		"scope":"Same-process warm regional ON/OFF/OFF/ON with identical startup domain policy and original generic mask7 shader on the authored seed after one explicitly recorded native preparation tick, not32768-growth Mature. One preparation Step plus two original observed Steps per lifetime outside measured windows, all inside the original1200s diagnostic watchdog. Natural intervals include observation and complete Main guard/parameter-stage overhead; elapsed calls are not ownCPU or GPU time. No cold, physical, uncapped VSync or original admission credit."}
 
 func _checkpoint(phase: String) -> void:
 	frontier = phase
@@ -217,6 +226,40 @@ func _window(cohort: Dictionary, phase: String, count: int, measured: bool, gene
 	_checkpoint("window_end:"+phase)
 	return bool(window.complete)
 
+func _prepare_history(cohort: Dictionary, generation: int) -> bool:
+	# Authored installation legitimately retains the previously empty history.
+	# Never replace/copy that texture to make a proof pass. One real original
+	# Step in EVERY arm advances normal publication and is explicitly accounted
+	# inside the outer watchdog, before the unchanged four observation windows.
+	var preparation := {"kind":"one_original_step_after_install", "before":_sample(),
+		"controls_before":_controls(), "complete":false}
+	cohort.preparation = preparation
+	_checkpoint("history_preparation_begin")
+	var acknowledged := await literal_step("region-abba-history-preparation", false)
+	preparation.acknowledged = acknowledged
+	preparation.after_ack = _sample()
+	preparation.original_sample = samples.back() if acknowledged and not samples.is_empty() else {}
+	if not acknowledged: return false
+	for draw: int in range(3): await RenderingServer.frame_post_draw
+	preparation.after_return = _sample()
+	preparation.publication = host._material_publication_last.duplicate(true)
+	preparation.controls_after = _controls()
+	var before: Dictionary = preparation.before
+	var returned: Dictionary = preparation.after_return
+	var good := check(int(before.tick)==0 and int(preparation.after_ack.tick)==1
+		and int(preparation.original_sample.tick)==1 and int(returned.tick)==1,
+		"preparation is exactly the original authored seed's first native Step")
+	good = check(int(returned.rendered_frame)>int(before.rendered_frame)
+		and int(returned.uploaded_serial)>int(before.uploaded_serial)
+		and int(returned.upload_record_tick)==1 and int(returned.upload_completed_usec)>int(before.upload_completed_usec)
+		and int(preparation.publication.get("submitted_bytes",0))==4194304,
+		"preparation reaches a newly uploaded full4MiB history on a naturally returned frame") and good
+	good = _healthy(returned,generation,String(cohort.arm)) and good
+	preparation.complete = good
+	_checkpoint("history_preparation_returned")
+	return good
+
+
 func _retire(cohort: Dictionary) -> void:
 	if is_instance_valid(host):
 		host.queue_free()
@@ -259,7 +302,10 @@ func _cohort(index: int, arm: String) -> bool:
 	var generation := int(performance.get("generation",0))
 	cohort.generation = generation
 	for draw: int in range(3): await RenderingServer.frame_post_draw
-	cohort.controls_before = _controls()
+	if not await _prepare_history(cohort,generation):
+		await _retire(cohort)
+		return false
+	cohort.controls_before = cohort.preparation.controls_after
 	var domain: Dictionary = cohort.controls_before.domain
 	var good := check(not bool(domain.active) and int(domain.absent_families)==0
 		and String(cohort.controls_before.domain_policy)=="startup" and bool(cohort.controls_before.domain_requested)

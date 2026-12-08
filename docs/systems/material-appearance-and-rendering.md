@@ -64,7 +64,7 @@ and [owner controls](../reference/configuration-reference.md) retain the origina
 caps, numerical oracle and all original qualification requirements.
 
 **Experimental / Draft / HOLD:** the default candidate permits only the
-all-five-families-absent startup program (mask31) on Main's ordinary ANGLE
+observed startup and botanical programs (masks31 and7) on Main's ordinary ANGLE
 two-slot full-image publisher. Exact `CYBERSAND_PALETTE_MATERIAL_DOMAIN=0`
 retains the complete original program; exact `1` enables all31 proved masks
 for separately identified investigation. Other nonempty values refuse the
@@ -77,8 +77,11 @@ bodies replaced. The canonical shader digest seals the dispatch proof. All
 other source expressions, arbitrary live appearance/LUT arms, precision stages,
 effects and current/previous selection remain unchanged.
 
-Any family present in either history restores the complete program under the
-default policy before the next draw. Required compilation and returned-world
+Mask31 excludes all five optional finish families; mask7 excludes building,
+exotic and living finishes while retaining laboratory and megaflora. Any other
+resulting mask restores the complete program under the default policy before
+the next draw. The explicit internal `startup` comparison policy stays
+mask31-only. Required compilation and returned-world
 readiness remain inside the original measurement. Shader provenance keeps the
 ordinary bounded-crossfade rendering contract and separately records actual
 program specialization, absent-family bits and complete variant hash.

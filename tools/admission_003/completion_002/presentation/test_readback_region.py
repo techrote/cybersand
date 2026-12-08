@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Synthetic custody adversaries; these do not simulate a Windows execution."""
+import copy
 import json
 from pathlib import Path
 import tempfile
@@ -12,6 +13,8 @@ from test_readback import valid as domain_fixture, SOURCE, NATIVE, OBSERVER
 def valid():
     document = domain_fixture()
     document["schema"] = "cybersand.static-region.abba.v1"
+    document.update(population="authored_seed_after_one_native_preparation_tick",
+                    preparation_steps=4, observed_steps=8, native_steps_total=12)
     for cohort in document["cohorts"]:
         active = cohort["arm"] == "on"
         cohort["missing_guard_refused"] = True
@@ -35,6 +38,8 @@ def valid():
             for row in [window["anchor"], *window["rows"]]:
                 calls = row.pop("domain_calls")
                 elapsed = row.pop("domain_elapsed_usec")
+                for field in ("tick", "snapshot_tick", "upload_record_tick", "uploaded_serial", "upload_record_serial", "upload_completed_usec"):
+                    row[field] += 1
                 row.update(main_guard_calls=calls, main_guard_elapsed_usec=elapsed,
                     main_parameters_calls=calls * 2, main_parameters_elapsed_usec=elapsed * 2,
                     domain_requested=True, domain_policy="startup", region_requested=active,
@@ -42,6 +47,22 @@ def valid():
                     region_fill_returns=int(active), region_reuse_returns=row["rendered_frame"] if active else 0,
                     cache_active=active, cache_reason="static_region_reused" if active else "direct_path_cheaper_or_capacity",
                     domain_reason="material_domain_policy_refused")
+        for step in cohort["steps"]:
+            for field in ("tick", "uploaded_serial", "upload_record_tick", "upload_completed_usec"):
+                step["before"][field] += 1
+            step["after_ack"]["tick"] += 1
+            step["original_sample"]["tick"] += 1
+        after_return = copy.deepcopy(cohort["windows"][0]["anchor"])
+        before = copy.deepcopy(after_return)
+        for field in ("tick", "snapshot_tick", "upload_record_tick", "uploaded_serial", "upload_record_serial", "upload_completed_usec"):
+            before[field] -= 1
+        before["rendered_frame"] -= 3
+        controls_before = copy.deepcopy(cohort["controls_before"])
+        controls_before.update(image_sha256="e"*64, current_bytes_sha256="e"*64, previous_bytes_sha256="f"*64)
+        cohort["preparation"] = {"kind":"one_original_step_after_install", "complete":True, "acknowledged":True,
+            "before":before, "after_ack":{"tick":1}, "original_sample":{"tick":1}, "after_return":after_return,
+            "publication":{"submitted_bytes":4194304}, "controls_before":controls_before,
+            "controls_after":copy.deepcopy(cohort["controls_before"])}
     return document
 
 
@@ -110,6 +131,32 @@ class RegionReadbackTests(unittest.TestCase):
             document = valid()
             document["cohorts"][0]["windows"][1]["rows"][1][key] = value
             with self.subTest(field=key), self.assertRaises(ValueError):
+                self.read(document)
+
+    def test_preparation_is_explicit_exact_and_source_matched(self):
+        value = self.read(valid())
+        self.assertEqual((value["preparation_steps"], value["observed_steps"], value["native_steps_total"]), (4, 8, 12))
+        mutations = [
+            lambda x: x.update(preparation_steps=0),
+            lambda x: x.update(native_steps_total=8),
+            lambda x: x.update(population="authored_seed_without_preparation"),
+            lambda x: x["cohorts"][0].pop("preparation"),
+            lambda x: x["cohorts"][0]["preparation"].update(acknowledged=False),
+            lambda x: x["cohorts"][0]["preparation"]["after_ack"].update(tick=2),
+            lambda x: x["cohorts"][0]["preparation"]["after_return"].update(uploaded_serial=10),
+            lambda x: x["cohorts"][0]["preparation"]["after_return"].update(upload_record_generation=4),
+            lambda x: x["cohorts"][0]["preparation"]["after_return"].update(rendered_frame=97),
+            lambda x: x["cohorts"][0]["preparation"]["after_return"].update(upload_completed_usec=1),
+            lambda x: x["cohorts"][0]["preparation"]["before"].update(tick=True),
+            lambda x: x["cohorts"][0]["preparation"]["publication"].update(submitted_bytes=0),
+            lambda x: x["cohorts"][0]["preparation"]["controls_before"].update(previous_bytes_sha256="a"*64),
+            lambda x: x["cohorts"][0]["preparation"]["controls_before"].update(vapour_strength=1),
+            lambda x: x["cohorts"][0]["preparation"]["controls_after"].update(current_bytes_sha256="a"*64),
+        ]
+        for index, mutation in enumerate(mutations):
+            document = valid()
+            mutation(document)
+            with self.subTest(index=index), self.assertRaises(ValueError):
                 self.read(document)
 
     def test_anchor_and_final_counter_custody(self):

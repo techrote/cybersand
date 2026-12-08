@@ -12,6 +12,14 @@ REGION_CASES = (
       "player_overlay", "program_flair") for suffix in ("_baseline", "_direct_fallback")),
     "R8_reset_reopen", "resize_before_alias_update_direct_fallback", "resize_after_full_alias_update", "ordinary_grid_startup31",
 )
+DOMAIN_REGION_CASES = (
+    "mask7_first_owned_fill", "mask7_live_time", "mask7_fractional_camera_history",
+    "mask7_fractional_alpha_hdr", "mask7_canonical_lut_restored", "mask7_outside_current_publication",
+    "mask7_previous_history_direct_fallback", "mask7_history_restored", "mask7_foreign_same_bytes_direct_fallback",
+    "mask7_R8_reset_reopen", "mask7_live_program_flair_direct_fallback", "mask7_program_recreated",
+)
+MASK7_VARIANT_SHA256 = "015ef35343196e4f6dab35d0659ddadd659b925dcead0c60dd8f3aa1f968d482"
+GENERIC_VARIANT_SHA256 = "eba0fa886aaa011824cb8d9500fe9b3222ce5352a3a18e32a732253a91525268"
 
 
 def require(value, message):
@@ -72,6 +80,63 @@ def validate_render(raw, source, platform, hashes, hdr_control):
             and details[-1]["region"].get("guarded_reuse_returns") == returns["reuse"],
             "Regional returned counters differ from raw rows")
     return {"summary": result, "rows": details, "oracle": "unchanged original lossless HDR and admissible bounds"}
+
+
+def validate_domain_render(raw, source, platform, hashes, hdr_control):
+    """Additive joint fixture; the original34 population remains independent."""
+    results = rows(raw, "PALETTE_STATIC_REGION_DOMAIN_RENDER_RESULT ")
+    details = rows(raw, "PALETTE_STATIC_REGION_DOMAIN_ROW ")
+    require(len(results) == 1, "Missing or duplicate joint regional result")
+    result = results[0]
+    require(result.get("schema") == "cybersand.palette-static-region.render-domain.v1"
+            and result.get("smoke_only") is False, "Joint regional schema/population differs")
+    require(all(type(result.get(key)) is int and result[key] == value for key, value in
+                (("expected_rows", 12), ("rows", 12), ("checks", 74), ("failures", 0))),
+            "Incomplete additive12-row/74-check joint population")
+    require(tuple(result.get("expected_cases", ())) == DOMAIN_REGION_CASES
+            and tuple(row.get("case") for row in details) == DOMAIN_REGION_CASES,
+            "Joint complete ordered raw population differs")
+    require(result.get("source_revision") == source and len(hashes) == 8
+            and all(result.get(key) == value for key, value in hashes.items()),
+            "Joint source/fixture/helper/precision identity differs")
+    require(result.get("driver") == ("opengl3_angle" if platform == "windows" else "opengl3")
+            and hdr_control(raw), "Actual joint driver or original HDR self-test failed")
+    for row in details:
+        name = row["case"]
+        metrics, state, domain = row.get("comparison", {}), row.get("region", {}), row.get("domain", {})
+        require(metrics.get("valid") is True and metrics.get("format") == 11,
+                "Invalid original joint HDR comparison")
+        for key, limit in (("max_rgba8_code_delta", 1), ("max_relative_rgb", 1 / 512), ("max_alpha", 1 / 1024)):
+            value = metrics.get(key)
+            require(type(value) in (int, float) and math.isfinite(value) and 0 <= value <= limit,
+                    "Original joint HDR bound failed: " + key)
+        require(all(re.fullmatch(r"[0-9a-f]{64}", str(metrics.get(key, "")))
+                    for key in ("direct_sha256", "cached_sha256")), "Joint raw HDR hashes missing")
+        active = not name.endswith("_direct_fallback")
+        require(state.get("active") is active and state.get("pending_draw") is False
+                and state.get("max_storage_texels") == 1048576 and state.get("halo") == 8,
+                "Joint returned/fallback/capacity/neighbor state differs: " + name)
+        specialized = name != "mask7_foreign_same_bytes_direct_fallback"
+        require(domain.get("active") is specialized and domain.get("absent_families") == (7 if specialized else 0),
+                "Joint complete owned material domain differs: " + name)
+        for key, chosen in (("candidate_palette", specialized), ("reference_palette", False)):
+            palette = row.get(key, {})
+            require(palette.get("variant") == "angle_bounded_crossfade"
+                    and palette.get("program_specialization") == ("material_domain" if chosen else "none")
+                    and palette.get("absent_material_families") == (7 if chosen else 0)
+                    and palette.get("variant_sha256") == (MASK7_VARIANT_SHA256 if chosen else GENERIC_VARIANT_SHA256)
+                    and palette.get("source_bound") is True and palette.get("source_file_bound") is True
+                    and palette.get("source_sha256") == palette.get("source_file_sha256") == hashes["shader_sha256"]
+                    and palette.get("full_history_transport") is False,
+                    "Joint actual program/reference precision identity differs: " + name + "/" + key)
+    returns = result.get("guarded_return_counts", {})
+    require(type(returns.get("fills")) is int and returns["fills"] > 0
+            and type(returns.get("reuse")) is int and returns["reuse"] > 0
+            and details[-1]["region"].get("guarded_fill_returns") == returns["fills"]
+            and details[-1]["region"].get("guarded_reuse_returns") == returns["reuse"],
+            "Joint actual guarded returns missing or mismatched")
+    return {"summary": result, "rows": details,
+            "oracle": "unchanged original lossless HDR and admissible bounds; additive joint mask7 controls"}
 
 
 def validate_trace(raw, source, expected_process_id):

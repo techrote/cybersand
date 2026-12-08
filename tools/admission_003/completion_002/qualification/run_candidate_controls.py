@@ -40,11 +40,12 @@ MASK_BATCHES = {1: (0, 1, 2, 3, 4, 5), 2: (6, 7, 8, 9, 10), 3: (11, 12, 13, 14, 
 MASK_CASES = {f"test_palette_material_domain_masks_batch{index}_render": index for index in MASK_BATCHES}
 RENDER_CONTROLS = ("test_palette_material_domain_render", *MASK_CASES, "test_palette_side_alpha_transport_render")
 LIQUID_CONTROLS = ("test_liquid_default_resource_lifetime", "test_liquid_desktop_default_host")
-REGION_CONTROLS = ("test_palette_static_region_cache_render",)
-CONTROLS = (*SOURCE_CONTROLS, *RENDER_CONTROLS, *REGION_CONTROLS, *LIQUID_CONTROLS)
+WAVE_CONTROLS = ("test_workbench_wave", "test_workbench_step_material_completion")
+REGION_CONTROLS = ("test_palette_static_region_cache_render", "test_palette_static_region_cache_domain_render")
+CONTROLS = (*SOURCE_CONTROLS, *RENDER_CONTROLS, *REGION_CONTROLS, *LIQUID_CONTROLS, *WAVE_CONTROLS)
 GROUPS = {"source-controls": SOURCE_CONTROLS, "render-controls": RENDER_CONTROLS,
           "region-render-controls": REGION_CONTROLS,
-          "liquid": LIQUID_CONTROLS, "liquid-repeat": ("test_liquid_desktop_default_host",)}
+          "liquid": LIQUID_CONTROLS, "liquid-repeat": ("test_liquid_desktop_default_host",), "wave": WAVE_CONTROLS}
 
 
 def require(value, message):
@@ -140,25 +141,23 @@ def validate_installed_world(receipt, selection, group="main"):
             "Main's actual requested-world return is missing")
     publication = receipt.get("material_publication", {})
     require(publication.get("palette_material_domain_policy") == {
-        "default":"startup", "off":"off", "on":"all"}[selection],
+        "default":"measured", "off":"off", "on":"all"}[selection],
         "Installed Main selection policy differs")
     domain = publication.get("palette_material_domain", {})
     shader = receipt.get("palette_shader", {})
     require(shader.get("variant") == "angle_bounded_crossfade", "Original Main precision contract differs")
-    active = selection == "on" or (selection == "default" and group == "main")
+    active = selection in ("on", "default")
     require(shader.get("program_specialization") == ("material_domain" if active else "none"),
             "Installed Main program specialization differs")
     if not active:
         require(domain.get("active") is False, "Expected generic installed population was specialized")
-        if selection == "default" and group == "mature":
-            require(domain.get("reason") == "material_domain_policy_refused",
-                    "Mature default did not record the conservative material-family fallback")
     else:
         require(domain.get("active") is True and domain.get("absent_families", 0) > 0,
                 "Selected process did not prove an active installed-world variant")
         if selection == "default":
-            require(domain.get("absent_families") == 31,
-                    "Default startup must use exactly the all-absent31 mask")
+            expected_mask = 7 if group == "mature" else 31
+            require(domain.get("absent_families") == expected_mask,
+                    "Default installed-world mask differs from its measured population")
         elif group == "mature":
             require(domain.get("absent_families") == 7, "Original Mature explicit ON family mask differs")
     return "Installed-world receipt only; later scenes require their own observed domain"
@@ -289,7 +288,7 @@ def main(argv=None):
                         and args.platform == "windows" and not failed):
                     entry["numerical"] = validate_domain_render((directory / record["log"]).read_text(encoding="utf-8", errors="replace"),
                         mask_coverage=case.name in MASK_CASES, batch=MASK_CASES.get(case.name))
-                if index and case.name == "test_palette_static_region_cache_render" and not failed:
+                if index and case.name in REGION_CONTROLS and not failed:
                     hashes = {key: runner.sha256(ROOT / path) for key, path in {
                         "shader_sha256": "godot/shaders/material_palette.gdshader",
                         "helper_sha256": "godot/scripts/palette_static_region_cache.gd",
@@ -298,7 +297,13 @@ def main(argv=None):
                         "oracle_sha256": "godot/tests/probe_foundation_palette_prepass.gd",
                         "hdr_reader_sha256": "godot/tests/hdr_framebuffer_readback.gd",
                     }.items()}
-                    entry["regional_numerical"] = static_region_readback.validate_render(
+                    validator = static_region_readback.validate_render
+                    if case.name == "test_palette_static_region_cache_domain_render":
+                        hashes["base_fixture_sha256"] = hashes["fixture_sha256"]
+                        hashes["fixture_sha256"] = runner.sha256(ROOT / "godot/tests/probe_palette_static_region_domain.gd")
+                        hashes["selector_sha256"] = runner.sha256(ROOT / "godot/scripts/palette_shader_selector.gd")
+                        validator = static_region_readback.validate_domain_render
+                    entry["regional_numerical"] = validator(
                         (directory / record["log"]).read_text(encoding="utf-8", errors="replace"),
                         args.expected_source, args.platform, hashes, presentation.hdr_readback_control_complete)
                 ready = directory / "installed-world.json"

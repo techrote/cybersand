@@ -84,5 +84,75 @@ class RegionalReadbackControls(unittest.TestCase):
         with self.assertRaises(ValueError): reader.rows('X {"a":1,"a":2}', 'X ')
 
 
+class JointRegionalReadbackControls(unittest.TestCase):
+    def fixture(self):
+        hashes = {key:"b"*64 for key in ("shader_sha256", "helper_sha256", "certificate_sha256",
+            "selector_sha256", "oracle_sha256", "hdr_reader_sha256", "base_fixture_sha256", "fixture_sha256")}
+        summary = {"schema":"cybersand.palette-static-region.render-domain.v1", "expected_rows":12,
+            "rows":12, "checks":74, "failures":0, "smoke_only":False, "source_revision":"a"*40,
+            "driver":"opengl3_angle", "expected_cases":list(reader.DOMAIN_REGION_CASES),
+            "guarded_return_counts":{"fills":7,"reuse":2}, **hashes}
+        details = []
+        for name in reader.DOMAIN_REGION_CASES:
+            chosen = name != "mask7_foreign_same_bytes_direct_fallback"
+            def palette(active):
+                return {"variant":"angle_bounded_crossfade", "program_specialization":"material_domain" if active else "none",
+                    "absent_material_families":7 if active else 0, "source_bound":True, "source_file_bound":True,
+                    "source_sha256":"b"*64,"source_file_sha256":"b"*64,"full_history_transport":False,
+                    "variant_sha256":reader.MASK7_VARIANT_SHA256 if active else reader.GENERIC_VARIANT_SHA256}
+            details.append({"case":name,"comparison":{"valid":True,"format":11,"max_rgba8_code_delta":1,
+                "max_relative_rgb":1/512,"max_alpha":1/1024,"direct_sha256":"c"*64,"cached_sha256":"d"*64},
+                "region":{"active":not name.endswith("_direct_fallback"),"pending_draw":False,"halo":8,
+                    "max_storage_texels":1048576,"guarded_fill_returns":7,"guarded_reuse_returns":2},
+                "domain":{"active":chosen,"absent_families":7 if chosen else 0},
+                "candidate_palette":palette(chosen),"reference_palette":palette(False)})
+        return summary, details, hashes
+
+    def raw(self, summary, details):
+        return "\n".join([*("PALETTE_STATIC_REGION_DOMAIN_ROW "+json.dumps(row) for row in details),
+                          "PALETTE_STATIC_REGION_DOMAIN_RENDER_RESULT "+json.dumps(summary)])
+
+    def validate(self, summary, details, hashes, hdr=True):
+        return reader.validate_domain_render(self.raw(summary,details),"a"*40,"windows",hashes,lambda _:hdr)
+
+    def test_joint_exact_population_and_precise_source_are_required(self):
+        summary, details, hashes = self.fixture()
+        self.assertEqual(len(self.validate(summary,details,hashes)["rows"]),12)
+        for key,value in (("checks",73),("failures",False),("source_revision","e"*40),
+                          ("driver","opengl3"),("base_fixture_sha256","e"*64),("selector_sha256","e"*64)):
+            with self.subTest(key=key), self.assertRaises(ValueError):self.validate(summary|{key:value},details,hashes)
+        with self.assertRaises(ValueError):self.validate(summary,details[:-1],hashes)
+        with self.assertRaises(ValueError):self.validate(summary,list(reversed(details)),hashes)
+        with self.assertRaises(ValueError):self.validate(summary,details,hashes,False)
+
+    def test_joint_reference_domain_fallback_and_returned_target_cannot_alias(self):
+        summary, details, hashes = self.fixture()
+        mutations = [
+            lambda r:r[0]["candidate_palette"].update(program_specialization="none"),
+            lambda r:r[0]["candidate_palette"].update(variant_sha256=reader.GENERIC_VARIANT_SHA256),
+            lambda r:r[0]["reference_palette"].update(program_specialization="material_domain"),
+            lambda r:r[0]["reference_palette"].update(full_history_transport=True),
+            lambda r:r[0]["candidate_palette"].update(source_file_bound=False),
+            lambda r:r[0]["domain"].update(absent_families=31),
+            lambda r:r[8]["domain"].update(active=True),
+            lambda r:r[6]["region"].update(active=True),
+            lambda r:r[0]["region"].update(pending_draw=True),
+            lambda r:r[0]["region"].update(halo=7),
+            lambda r:r[-1]["region"].update(guarded_reuse_returns=3),
+        ]
+        for index, mutate in enumerate(mutations):
+            bad=copy.deepcopy(details);mutate(bad)
+            with self.subTest(index=index), self.assertRaises(ValueError):self.validate(summary,bad,hashes)
+
+    def test_joint_original_numeric_bounds_and_strict_json_remain_required(self):
+        summary, details, hashes = self.fixture()
+        for key,value in (("max_relative_rgb",1/512+1e-9),("max_alpha",1/1024+1e-9),
+                          ("max_rgba8_code_delta",2),("max_alpha",float("inf")),("max_alpha",True)):
+            bad=copy.deepcopy(details);bad[0]["comparison"][key]=value
+            with self.subTest(key=key,value=value),self.assertRaises(ValueError):self.validate(summary,bad,hashes)
+        raw=self.raw(summary,details).replace('"failures": 0','"failures": 0, "failures": 0')
+        with self.assertRaises(ValueError):reader.validate_domain_render(raw,"a"*40,"windows",hashes,lambda _:True)
+
+
 if __name__ == "__main__":
     unittest.main()

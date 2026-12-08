@@ -456,6 +456,7 @@ jobs:
       max-parallel: 5
       matrix:
         include:
+          - {group: wave, domain: 'default', repeat: 1, region: 'off'}
           - {group: mature, domain: 'default', repeat: 1, region: 'off'}
           - {group: mature, domain: 'off', repeat: 1, region: 'off'}
           - {group: mature, domain: 'on', repeat: 1, region: 'off'}
@@ -472,7 +473,7 @@ jobs:
           - {group: liquid-repeat, domain: 'off', repeat: 1, region: 'off'}
           - {group: particles, domain: 'off', repeat: 1, region: 'off'}
     runs-on: windows-2022
-    # Controls include the original 3940-second liquid outer deadline and all
+    # Controls include the original 3940-second liquid/Wave outer deadlines and all
     # original 1200-second control deadlines plus independent cleanup/setup.
     timeout-minutes: 360
     defaults:

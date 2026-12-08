@@ -41,13 +41,27 @@ intervals may be transformed. Replace an absent family's complete function body;
 retain every other expression, call argument, live LUT arm, effect and precision
 stage. No global shader-text cache or mutable asynchronous Image is introduced.
 
-The default candidate selects only mask 31: all five families absent from both
-current and previous history. Exact environment value `0` selects the complete original
+The default candidate selects only the observed masks 31 and 7. Mask31 excludes
+all five families from both complete histories; mask7 excludes building,
+exotic and living finish families while retaining laboratory and megaflora.
+Both selections require the same complete immutable current/previous proof.
+Exact environment value `0` selects the complete original
 program; exact `1` enables the broader proved-mask investigation. Unknown nonempty
 values, unsupported publication modes, custom resources, edited source, foreign
 callbacks and exhausted capacities conservatively retain the complete program.
-Introducing any optional family under default policy restores that program
-before drawing; its compilation remains inside actual readiness measurements.
+Any other complete-domain mask restores that program before drawing; its
+compilation remains inside actual readiness measurements. The explicit internal
+`startup` comparison policy remains mask31-only; default policy is `measured`.
+
+The expanded candidate follows actual source `1829b110b649e54169fe10c781e7e6254b8afbac`
+observations in [run 47989895641](https://github.com/techrote/cybersand/actions/runs/47989895641):
+explicit ON installed the botanical mask7 world and completed the original
+Mature population naturally in1126.102seconds, whereas that source's mask31-only
+default missed the unchanged replacement boundary and failed at137.355seconds.
+These were separate hosts and do not establish a paired speedup or attribute
+the entire delay to compiler CPU. Earlier all32-mask actual ANGLE HDR controls
+passed on source `7576cf6b485b7390299411f6addf0335f212a2e2`; the new default
+still requires fresh combined-source execution. All original failures remain.
 
 The main-thread certificate owns two texture records and revokes a bound variant
 before an upload changes bytes. It checks actual current/previous sampler,

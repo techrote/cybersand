@@ -399,7 +399,12 @@ class MaterialDomainScopeTests(unittest.TestCase):
 
 
 class StaticRegionScopeTests(unittest.TestCase):
-    NAMES = {"test_palette_static_region_cache", "test_palette_static_region_cache_render"}
+    SCRIPTS = {
+        "test_palette_static_region_cache": "test_palette_static_region_cache.gd",
+        "test_palette_static_region_cache_render": "probe_palette_static_region.gd",
+        "test_palette_static_region_cache_domain_render": "probe_palette_static_region_domain.gd",
+    }
+    NAMES = set(SCRIPTS)
 
     def test_complete_source_and_pixel_populations_are_registered_on_both_platforms(self):
         selected = [case for case in subject.runner.discover_cases() if case.name in self.NAMES]
@@ -408,11 +413,11 @@ class StaticRegionScopeTests(unittest.TestCase):
             self.assertTrue(subject.runner.architecture_context.windows_applicable(case))
             self.assertEqual(case.timeout, 1200.0)
             self.assertEqual(case.requires_display, case.name.endswith("_render"))
-            expected = "probe_palette_static_region.gd" if case.requires_display else "test_palette_static_region_cache.gd"
+            expected = self.SCRIPTS[case.name]
             self.assertEqual(case.flags, ("--script", "res://tests/" + expected))
             self.assertNotIn("--static-region-alpha-smoke", case.flags)
 
-    def test_full_windows_plan_preserves_every_applicable_case_and_both_added_cases_once(self):
+    def test_full_windows_plan_preserves_every_applicable_case_and_each_added_case_once(self):
         cases = subject.runner.discover_cases()
         unrelated = subject.runner.Case("unregistered_region_render", (), 1200, 15, True)
         cases.append(unrelated)
@@ -426,18 +431,30 @@ class StaticRegionScopeTests(unittest.TestCase):
         self.assertEqual(Counter(combined), Counter(expected))
         self.assertTrue(all(combined.count(name) == 1 for name in self.NAMES))
 
-    def test_full_pixel_case_selects_windows_angle_and_linux_graphics(self):
+    def test_both_full_pixel_populations_select_windows_angle_and_linux_graphics(self):
         cases = [case for case in subject.runner.discover_cases()
-                 if case.name == "test_palette_static_region_cache_render"]
-        self.assertEqual(len(cases), 1)
-        case = cases[0]
-        windows_command = subject.runner.case_command("pinned-godot", case, platform="win32")
-        self.assertNotIn("--headless", windows_command)
-        self.assertEqual(windows_command[windows_command.index("--rendering-driver") + 1], "opengl3_angle")
-        self.assertEqual(windows_command[windows_command.index("--rendering-method") + 1], "gl_compatibility")
-        linux_command = subject.runner.case_command("pinned-godot", case, platform="linux")
-        self.assertNotIn("--headless", linux_command)
-        self.assertIn("x11", linux_command)
+                 if case.name in self.NAMES and case.requires_display]
+        self.assertEqual(len(cases), 2)
+        for case in cases:
+            windows_command = subject.runner.case_command("pinned-godot", case, platform="win32")
+            self.assertNotIn("--headless", windows_command)
+            self.assertEqual(windows_command[windows_command.index("--rendering-driver") + 1], "opengl3_angle")
+            self.assertEqual(windows_command[windows_command.index("--rendering-method") + 1], "gl_compatibility")
+            linux_command = subject.runner.case_command("pinned-godot", case, platform="linux")
+            self.assertNotIn("--headless", linux_command)
+            self.assertIn("x11", linux_command)
+
+
+class StepMaterialCompletionScopeTests(unittest.TestCase):
+    def test_original_wave_and_additional_real_owner_case_keep_both_platform_watchdogs(self):
+        names = {"test_workbench_wave", "test_workbench_step_material_completion"}
+        selected = [case for case in subject.runner.discover_cases() if case.name in names]
+        self.assertEqual(Counter(case.name for case in selected), Counter(names))
+        for case in selected:
+            self.assertEqual(case.flags, ("--script", "res://tests/" + case.name + ".gd"))
+            self.assertEqual(case.timeout, 3940.0 if case.name == "test_workbench_wave" else 1200.0)
+            self.assertFalse(case.requires_display)
+            self.assertTrue(subject.runner.architecture_context.windows_applicable(case))
 
 
 class ArchitectureFocusTests(unittest.TestCase):

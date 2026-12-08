@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Pure parser/custody rejection controls; these never stand in for D3D APIs."""
+"""Parser/custody and portable C++ encoding controls; never D3D API credit."""
 import struct
 import json
 import os
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 import tempfile
@@ -27,6 +29,53 @@ def container(stage):
 
 
 TEMPLATE = b"struct PS_INPUT\n{ float4 p:SV_POSITION; };\nfloat4 f_m_material_colour();\nstatic float4 out_frag_color;\n@@ PIXEL OUTPUT @@\n"
+
+
+class JsonEncoderTests(unittest.TestCase):
+    def test_actual_cpp_encoder_mutable_const_and_temporary_control_bytes(self):
+        # Execute the actual helper with <iomanip> in scope, as in the Windows
+        # source. A Python reimplementation would miss std::quoted's ADL
+        # overload for mutable std::string, the observed C6 diagnostic defect.
+        compiler = next((path for name in ("c++", "g++", "clang++")
+                         if (path := shutil.which(name))), None)
+        if compiler is None:
+            self.skipTest("Portable C++17 compiler unavailable; actual Windows probe remains required")
+        cpp = Path(probe.__file__).with_suffix(".cpp").read_text()
+        self.assertNotRegex(cpp, r"\bquoted\s*\(")
+        begin = cpp.index("static std::string json_quoted(")
+        end = cpp.index("static std::vector<char> read(", begin)
+        helper = cpp[begin:end]
+        program = r'''
+#include <iomanip>
+#include <iostream>
+#include <string>
+''' + helper + r'''
+int main() {
+    std::string message;
+    for (int code = 0; code != 32; ++code) message += static_cast<char>(code);
+    message += "\"\\ unicode:\xc3\xa9";
+    const std::string fixed = message;
+    std::cout << json_quoted(message) << '\n'
+              << json_quoted(fixed) << '\n'
+              << json_quoted(std::string(message)) << '\n'
+              << json_quoted("warning\r\n\t") << '\n';
+}
+'''
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source, executable = root / "codec.cpp", root / ("codec.exe" if os.name == "nt" else "codec")
+            source.write_text(program)
+            compiled = subprocess.run([compiler, "-std=c++17", "-O2", "-Wall", "-Wextra", "-Werror",
+                                       str(source), "-o", str(executable)], capture_output=True, timeout=30)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr.decode(errors="replace"))
+            executed = subprocess.run([str(executable)], capture_output=True, timeout=10)
+            self.assertEqual(executed.returncode, 0, executed.stderr)
+            self.assertEqual(executed.stderr, b"")
+            lines = executed.stdout.splitlines()
+            self.assertEqual(len(lines), 4, "JSON control bytes must not create extra physical lines")
+            expected = "".join(chr(code) for code in range(32)) + '"\\ unicode:é'
+            self.assertEqual([json.loads(line) for line in lines],
+                             [expected, expected, expected, "warning\r\n\t"])
 
 
 def cache(*, workarounds=b"\0\0\0", flags=(0, 0, 0, 0, 0, 1), output_key=b"out_frag_color",
