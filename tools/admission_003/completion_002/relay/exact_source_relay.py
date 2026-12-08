@@ -3,14 +3,17 @@
 
 This auxiliary branch never edits the principal ref, promotes a PR, or changes
 an original oracle. Runtime preparation uses the target checkout's unchanged
-publication reader. Both complete fresh and committed-selection preflights must
-pass before the optional content-addressed LFS upload. A separate, reviewed
+publication reader. The complete fresh preflight must pass. The selected
+application qualification remains distinct from an authenticated prelaunch
+rejection of its non-fresh native producer by the fresh-only portable reader.
+A separate, reviewed
 eight-path Git commit and original committed-checkout qualification still follow.
 """
 from __future__ import annotations
 import argparse
 import hashlib
 import importlib
+import io
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -29,6 +32,9 @@ PHASES = {"candidate", "selection", "published", "full-history", "stage-lfs"}
 REQUIRED_JOBS = {"linux", "windows", "windows-original-retained-water", "windows-evaluator",
     "windows-independent-archive-review", "windows-independent-registry", "windows-cold-portable-readback"}
 NATIVE_JOBS = {"native-build (linux)", "native-build (windows)"}
+PORTABLE_JOB = "windows-cold-portable-readback"
+PORTABLE_SOURCE_REJECTION = "ValueError: Native build must match the delivered source and tree"
+MAX_REJECTION_ARCHIVE = 2 * 1024 * 1024
 
 
 def require(value, message):
@@ -36,15 +42,19 @@ def require(value, message):
         raise ValueError(message)
 
 
-def strict_json(path):
+def strict_payload(raw):
     def pairs(rows):
         result = {}
         for key, value in rows:
             require(key not in result, "Duplicate JSON key")
             result[key] = value
         return result
-    return json.loads(Path(path).read_text(), object_pairs_hook=pairs,
+    return json.loads(raw, object_pairs_hook=pairs,
         parse_constant=lambda value: (_ for _ in ()).throw(ValueError("Nonfinite JSON")))
+
+
+def strict_json(path):
+    return strict_payload(Path(path).read_text())
 
 
 def validate_request(value):
@@ -110,14 +120,21 @@ def validate_run(run, jobs, source, run_id, attempt, fresh):
     require(run.get("id") == run_id and run.get("run_attempt") == attempt
         and run.get("head_sha") == source and run.get("head_branch") == BRANCH
         and run.get("path", "").split("@", 1)[0] == WORKFLOW
-        and run.get("status") == "completed" and run.get("conclusion") == "success",
-        "Required complete preflight source/run/attempt did not pass")
+        and run.get("status") == "completed"
+        and run.get("conclusion") in ({"success"} if fresh else {"success", "failure"}),
+        "Required complete preflight source/run/attempt differs or is not eligible")
+    # This is only a candidate for a separately authenticated narrow rejection.
+    # It is NEVER changed into overall success, and cannot authorize a write
+    # until its actual original artifact plus selected/fresh native join pass.
+    selection_rejection = not fresh and run["conclusion"] == "failure"
     names = [row["name"] for row in jobs]
     require(len(set(names)) == len(names) and REQUIRED_JOBS <= set(names), "Missing/duplicate original preflight job")
     require(set(names) <= REQUIRED_JOBS | NATIVE_JOBS | {"native-build"}, "Unknown preflight population; review first")
     for row in jobs:
         native = row["name"] in NATIVE_JOBS | {"native-build"}
         expected = "success" if fresh or not native else "skipped"
+        if selection_rejection and row["name"] == PORTABLE_JOB:
+            expected = "failure"
         require(row.get("status") == "completed" and row.get("conclusion") == expected,
                 "Original job failed, skipped unexpectedly, or has contradictory terminal state: " + row["name"])
         require(row.get("run_id") == run_id, "Foreign prerequisite job")
@@ -128,6 +145,10 @@ def validate_run(run, jobs, source, run_id, attempt, fresh):
         require(run.get("event") == "workflow_dispatch"
             and (skipped_native == {"native-build"} or skipped_native == NATIVE_JOBS),
                 "Committed selection requires the complete original skipped native population")
+    return {"run_id": run_id, "attempt": attempt, "source": source,
+        "literal_run_conclusion": run["conclusion"], "overall_preflight_success": run["conclusion"] == "success",
+        "selection_portable_prelaunch_receipt_required": selection_rejection,
+        "scope": "Complete fresh preflight" if fresh else "Selected application/publication inputs; no fresh-native or cold acceptance inherited"}
 
 
 def complete_run(request, prefix, fresh, result):
@@ -138,10 +159,87 @@ def complete_run(request, prefix, fresh, result):
     write(result / (prefix + "-run.json"), run)
     jobs = pages(f"actions/runs/{run_id}/attempts/{attempt}/jobs", "jobs")
     write(result / (prefix + "-jobs.json"), {"total_count": len(jobs), "jobs": jobs})
-    validate_run(run, jobs, request["source"], run_id, attempt, fresh)
+    adjudication = validate_run(run, jobs, request["source"], run_id, attempt, fresh)
+    write(result / (prefix + "-scope.json"), adjudication)
     artifacts = pages(f"actions/runs/{run_id}/artifacts", "artifacts")
     write(result / (prefix + "-artifacts.json"), {"total_count": len(artifacts), "artifacts": artifacts})
-    return artifacts
+    return artifacts, adjudication
+
+
+def verify_selection_rejection(archive_path, metadata, request):
+    """Authenticate exactly one no-launch source rejection, never a failed launch.
+
+    Original runtime_publication.prepare accepts complete selected application
+    evidence with exact compiled/build-input reuse. The unchanged portable
+    verifier additionally requires a native producer at the delivered commit.
+    Its failed selected archive supplies ZERO portable samples; the independently
+    successful whole fresh preflight supplies that separate required evidence.
+    """
+    require(type(metadata.get("id")) is int and metadata["id"] > 0
+        and type(metadata.get("size_in_bytes")) is int and 0 < metadata["size_in_bytes"] <= MAX_REJECTION_ARCHIVE
+        and metadata.get("name") == f"foundation-cold-portable-{request['qualification_run']}-{request['qualification_attempt']}"
+        and metadata.get("workflow_run", {}).get("head_sha") == request["source"]
+        and metadata.get("workflow_run", {}).get("id") == request["qualification_run"]
+        and metadata.get("expired") is False, "Portable rejection artifact identity/capacity differs")
+    expected_url = f"https://api.github.com/repos/{REPOSITORY}/actions/artifacts/{metadata['id']}"
+    require(metadata.get("url") == expected_url and metadata.get("archive_download_url") == expected_url + "/zip"
+        and re.fullmatch(r"sha256:[0-9a-f]{64}", metadata.get("digest", "")),
+        "Portable rejection API repository or digest differs")
+    archive_path = Path(archive_path)
+    with archive_path.open("rb") as stream:
+        raw = stream.read(MAX_REJECTION_ARCHIVE + 1)
+    require(len(raw) == metadata["size_in_bytes"] and hashlib.sha256(raw).hexdigest() == metadata["digest"][7:],
+            "Portable rejection archive custody differs")
+    delivery_name = "download/CyberSand-Cumulative-Production-Admission-Recovery-002-Windows-" + request["source"] + ".json"
+    expected = {"review/portable-readback.json", delivery_name}
+    # Interpret the same bounded immutable byte snapshot that was hashed.
+    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+        rows = archive.infolist()
+        require(len(rows) == 2 and {row.filename for row in rows} == expected
+            and sum(row.file_size for row in rows) <= 1024 * 1024
+            and all(((row.external_attr >> 16) & 0o170000) != 0o120000 for row in rows),
+            "Portable rejection artifact population differs or exceeds capacity")
+        require(archive.testzip() is None, "Portable rejection artifact CRC failed")
+        receipt_raw = archive.read("review/portable-readback.json")
+        delivery_raw = archive.read(delivery_name)
+    receipt, delivery = strict_payload(receipt_raw), strict_payload(delivery_raw)
+    require(set(receipt) == {"schema", "ok", "complete", "paths", "expected_source", "owner_physical_acceptance",
+        "disposition", "cold_deadline_seconds", "scope", "error"}, "Portable rejection receipt fields differ")
+    require(receipt["schema"] == "cybersand.foundation.qualified-portable-cold-readback.v1"
+        and receipt["expected_source"] == request["source"] and receipt["ok"] is False
+        and receipt["complete"] is False and receipt["paths"] == []
+        and receipt["owner_physical_acceptance"] is False and receipt["disposition"] == "Draft/HOLD"
+        and type(receipt["cold_deadline_seconds"]) is int and receipt["cold_deadline_seconds"] == 90
+        and receipt["error"] == PORTABLE_SOURCE_REJECTION,
+        "Selected portable failure is not the exact retained prelaunch native source rejection")
+    require(delivery.get("schema") == "cybersand.rapier-production.evaluator-delivery.v1"
+        and delivery.get("source") == request["source"] and delivery.get("tree") == request["tree"]
+        and delivery.get("ok") is True and delivery.get("owner_physical_acceptance") is False
+        and delivery.get("disposition") == "Draft/HOLD"
+        and type(delivery.get("bytes")) is int and delivery["bytes"] > 0
+        and re.fullmatch(r"[0-9a-f]{64}", delivery.get("sha256", ""))
+        and delivery.get("zip") == Path(delivery_name).stem + ".zip",
+        "Selected rejected delivery identity differs")
+    return {"literal_status": "failure", "portable_samples": 0,
+        "artifact": metadata, "receipt": receipt, "receipt_sha256": hashlib.sha256(receipt_raw).hexdigest(),
+        "delivery_sha256": hashlib.sha256(delivery_raw).hexdigest(), "rejected_archive_sha256": delivery["sha256"],
+        "scope": "Retained prelaunch source rejection only; this selected archive is not fresh-source cold acceptance"}
+
+
+def verify_native_join(fresh_identity, selected_manifest, request, platform, rejected_portable=None):
+    """Join actual verified bytes while retaining both original source identities."""
+    fresh = fresh_identity["manifest"]
+    require(fresh.get("source_commit") == request["source"] and fresh.get("source_tree") == request["tree"],
+            "Fresh native producer is not this exact source")
+    require(fresh_identity["runtime_sha256"] == selected_manifest["sha256"]
+        and fresh_identity["runtime_size"] == selected_manifest["size"],
+        "Fresh exact-source native bytes differ from selected application runtime")
+    if platform == "windows" and rejected_portable is not None:
+        require(selected_manifest["source_commit"] != request["source"] or selected_manifest["source_tree"] != request["tree"],
+                "Selected native is fresh; the asserted prelaunch source rejection is inconsistent")
+        rejected_portable["selected_native_source"] = selected_manifest["source_commit"]
+        rejected_portable["selected_native_tree"] = selected_manifest["source_tree"]
+        rejected_portable["fresh_native_sha256"] = fresh_identity["runtime_sha256"]
 
 
 def choose(artifacts, name, request, run_id):
@@ -173,15 +271,22 @@ def stage(request, root, output):
     result = output / "result"; result.mkdir()
     write(result / "request.json", request)
     write(result / "initial-lease.json", lease(request))
-    q_artifacts = complete_run(request, "qualification", False, result)
-    f_artifacts = complete_run(request, "fresh", True, result)
+    q_artifacts, q_scope = complete_run(request, "qualification", False, result)
+    f_artifacts, f_scope = complete_run(request, "fresh", True, result)
     sys.path.insert(0, str(root / "tools/rapier_production"))
     publication = importlib.import_module("runtime_publication")
     native = importlib.import_module("native_runtime")
     require(publication.publication_frontier(root, request["source"])["tree"] == request["tree"], "Application frontier changed")
     entries, objects, proofs = [], {}, {}
+    rejected_portable = None
     with tempfile.TemporaryDirectory(prefix="admission003-lfs-") as temporary:
         temporary = Path(temporary)
+        if q_scope["selection_portable_prelaunch_receipt_required"]:
+            name = f"foundation-cold-portable-{request['qualification_run']}-{request['qualification_attempt']}"
+            metadata = choose(q_artifacts, name, request, request["qualification_run"])
+            require(metadata["size_in_bytes"] <= MAX_REJECTION_ARCHIVE, "Portable rejection artifact exceeds bounded capacity")
+            rejected_portable = verify_selection_rejection(download(metadata, temporary), metadata, request)
+            write(result / "selected-portable-rejection.json", rejected_portable)
         for platform in ("linux", "windows"):
             name = f"rapier-production-application-{platform}-{request['qualification_run']}-{request['qualification_attempt']}"
             metadata = choose(q_artifacts, name, request, request["qualification_run"])
@@ -213,7 +318,7 @@ def stage(request, root, output):
                 digest = hashlib.sha256(binary).hexdigest()
                 require(digest == manifest["sha256"] and len(binary) == manifest["size"], "Prepared runtime bytes differ")
                 if kind == "native":
-                    require(fresh_identity["runtime_sha256"] == digest, "Fresh exact-source native bytes differ from selected application runtime")
+                    verify_native_join(fresh_identity, manifest, request, platform, rejected_portable)
                 relative = publication.RUNTIMES[kind][platform]
                 pointer = f"version https://git-lfs.github.com/spec/v1\noid sha256:{digest}\nsize {len(binary)}\n"
                 require(call(["git", "lfs", "clean", "--", relative], cwd=root, data=binary).decode() == pointer,
@@ -224,12 +329,17 @@ def stage(request, root, output):
                                 "content": manifest_path.read_text()})
             proofs[platform] = {"application_artifact": metadata, "fresh_native_artifact": fresh_meta,
                 "fresh_native_source": request["source"], "fresh_native_sha256": fresh_identity["runtime_sha256"]}
+        if rejected_portable is not None:
+            require("selected_native_source" in rejected_portable, "Selected Windows native rejection was not joined")
+            write(result / "selected-portable-rejection.json", rejected_portable)
         require({entry["path"] for entry in entries} == set(publication.PUBLICATION_FILES)
             and len(entries) == 8, "Prepared publication escaped the original eight paths")
         require(publication.publication_frontier(root, request["source"])["tree"] == request["tree"], "Source changed before upload")
         write(result / "pre-upload-lease.json", lease(request))
         receipt = {"schema": "cybersand.admission003.lfs-stage.v1", "source": request["source"], "tree": request["tree"],
             "status": "upload_attempted; outcome not yet known", "objects": objects, "proofs": proofs,
+            "fresh_preflight": f_scope, "selected_application_scope": q_scope,
+            "selected_portable_failure": rejected_portable,
             "publication_performed": False, "ref_mutation_performed": False, "disposition": "Experimental / Draft / HOLD"}
         write(result / "stage.json", receipt)
         askpass = temporary / "askpass.sh"
