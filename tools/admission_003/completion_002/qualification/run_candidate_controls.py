@@ -41,10 +41,12 @@ MASK_CASES = {f"test_palette_material_domain_masks_batch{index}_render": index f
 RENDER_CONTROLS = ("test_palette_material_domain_render", *MASK_CASES, "test_palette_side_alpha_transport_render")
 LIQUID_CONTROLS = ("test_liquid_default_resource_lifetime", "test_liquid_desktop_default_host")
 WAVE_CONTROLS = ("test_workbench_wave", "test_workbench_step_material_completion")
-REGION_CONTROLS = ("test_palette_static_region_cache_render", "test_palette_static_region_cache_domain_render")
-CONTROLS = (*SOURCE_CONTROLS, *RENDER_CONTROLS, *REGION_CONTROLS, *LIQUID_CONTROLS, *WAVE_CONTROLS)
+REGION_CONTROLS = ("test_palette_static_region_cache_render", "test_palette_static_region_cache_domain_render",
+                   "test_palette_static_region_prefix_render")
+REGION_SOURCE_CONTROLS = ("test_palette_static_region_prefix",)
+CONTROLS = (*SOURCE_CONTROLS, *RENDER_CONTROLS, *REGION_SOURCE_CONTROLS, *REGION_CONTROLS, *LIQUID_CONTROLS, *WAVE_CONTROLS)
 GROUPS = {"source-controls": SOURCE_CONTROLS, "render-controls": RENDER_CONTROLS,
-          "region-render-controls": REGION_CONTROLS,
+          "region-render-controls": (*REGION_SOURCE_CONTROLS, *REGION_CONTROLS),
           "liquid": LIQUID_CONTROLS, "liquid-repeat": ("test_liquid_desktop_default_host",), "wave": WAVE_CONTROLS}
 
 
@@ -298,11 +300,15 @@ def main(argv=None):
                         "hdr_reader_sha256": "godot/tests/hdr_framebuffer_readback.gd",
                     }.items()}
                     validator = static_region_readback.validate_render
-                    if case.name == "test_palette_static_region_cache_domain_render":
+                    if case.name in ("test_palette_static_region_cache_domain_render", "test_palette_static_region_prefix_render"):
                         hashes["base_fixture_sha256"] = hashes["fixture_sha256"]
                         hashes["fixture_sha256"] = runner.sha256(ROOT / "godot/tests/probe_palette_static_region_domain.gd")
                         hashes["selector_sha256"] = runner.sha256(ROOT / "godot/scripts/palette_shader_selector.gd")
                         validator = static_region_readback.validate_domain_render
+                    if case.name == "test_palette_static_region_prefix_render":
+                        hashes["domain_fixture_sha256"] = hashes["fixture_sha256"]
+                        hashes["fixture_sha256"] = runner.sha256(ROOT / "godot/tests/probe_palette_static_region_prefix.gd")
+                        validator = static_region_readback.validate_prefix_render
                     entry["regional_numerical"] = validator(
                         (directory / record["log"]).read_text(encoding="utf-8", errors="replace"),
                         args.expected_source, args.platform, hashes, presentation.hdr_readback_control_complete)

@@ -154,5 +154,84 @@ class JointRegionalReadbackControls(unittest.TestCase):
         with self.assertRaises(ValueError):reader.validate_domain_render(raw,"a"*40,"windows",hashes,lambda _:True)
 
 
+class PrefixRegionalReadbackControls(unittest.TestCase):
+    def prefix_fixture(self):
+        summary, joint, hashes = JointRegionalReadbackControls.fixture(self)
+        hashes = hashes | {"domain_fixture_sha256":"b"*64}
+        summary.update(schema="cybersand.palette-static-region.render-prefix.v1", expected_rows=16,
+                       rows=16, checks=121, expected_cases=list(reader.PREFIX_REGION_CASES), **hashes)
+        details=[]
+        fills=returned=reuse=0
+        for name,height,proved in zip(reader.PREFIX_REGION_CASES,reader.PREFIX_HEIGHTS,reader.PREFIX_PROOF_ROWS):
+            row=copy.deepcopy(joint[8 if name == "prefix_foreign_same_bytes_fallback" else 0])
+            active=height is not None
+            row["case"]=name
+            if name == "prefix_live_time_reuse": reuse+=1
+            elif active:
+                fills+=2 if name == "prefix_pending_fill_shrink" else 1
+                returned+=1
+            row["region"].update(active=active, logical_size=f"(1024, {height})" if active else "(0, 0)",
+                                 fills=fills, guarded_fill_returns=returned, guarded_reuse_returns=reuse)
+            row["cache"]={"active":active,"experimental_full_history":False,"side_active":False,
+                          "side_raster":False,"logical_size":row["region"]["logical_size"],
+                          "size":f"(2048, {height})","shader_shared":True}
+            row["domain"].update(region_exact_prefix=True, captured_region="[P: (0, 0), S: (1032, 520)]",
+                proved_prefix_region=f"[P: (0, 0), S: ({1032 if proved else 0}, {proved})]", region_prefix_predicates=9)
+            details.append(row)
+        summary["guarded_return_counts"]={"fills":returned,"reuse":reuse}
+        return summary,details,hashes
+
+    def prefix_raw(self,summary,details):
+        return "\n".join([*("PALETTE_STATIC_REGION_PREFIX_ROW "+json.dumps(row) for row in details),
+                          "PALETTE_STATIC_REGION_PREFIX_RENDER_RESULT "+json.dumps(summary)])
+
+    def validate_prefix(self,summary,details,hashes,hdr=True):
+        return reader.validate_prefix_render(self.prefix_raw(summary,details),"a"*40,"windows",hashes,lambda _:hdr)
+
+    def test_prefix_requires_complete_source_population_and_natural_return(self):
+        summary,details,hashes=self.prefix_fixture()
+        self.assertEqual(len(self.validate_prefix(summary,details,hashes)["rows"]),16)
+        for key,value in (("checks",120),("failures",False),("source_revision","e"*40),
+                          ("domain_fixture_sha256","e"*64),("driver","opengl3")):
+            with self.subTest(key=key),self.assertRaises(ValueError):self.validate_prefix(summary|{key:value},details,hashes)
+        with self.assertRaises(ValueError):self.validate_prefix(summary,details[:-1],hashes)
+        with self.assertRaises(ValueError):self.validate_prefix(summary,details,hashes,False)
+        with self.assertRaises(ValueError):reader.validate_prefix_render(self.prefix_raw(summary,details)*2,"a"*40,"windows",hashes,lambda _:True)
+
+    def test_prefix_refuses_lost_halo_history_fallback_capacity_and_pending_fill(self):
+        summary,details,hashes=self.prefix_fixture()
+        mutations=[
+            lambda r:r[0]["region"].update(fills=0,guarded_fill_returns=0),
+            lambda r:r[2]["region"].update(fills=2,guarded_fill_returns=2),
+            lambda r:r[7]["region"].update(fills=7,guarded_fill_returns=7),
+            lambda r:r[1]["region"].update(logical_size="(1024, 493)"),
+            lambda r:r[2]["domain"].update(proved_prefix_region="[P: (0, 0), S: (1032, 493)]"),
+            lambda r:r[7]["region"].update(active=True),
+            lambda r:r[0]["region"].update(max_storage_texels=1048577),
+            lambda r:r[0]["region"].update(halo=7),
+            lambda r:r[0]["domain"].update(region_exact_prefix=False),
+            lambda r:r[0]["domain"].update(region_prefix_predicates=11),
+            lambda r:r[10]["domain"].update(active=True),
+            lambda r:r[0]["candidate_palette"].update(variant_sha256=reader.GENERIC_VARIANT_SHA256),
+            lambda r:r[0]["reference_palette"].update(full_history_transport=True),
+            lambda r:r[4]["region"].update(guarded_reuse_returns=0),
+            lambda r:r[14]["region"].update(pending_draw=True),
+            lambda r:r[14]["region"].update(guarded_fill_returns=12),
+            lambda r:r[14]["cache"].update(size="(2048, 485)"),
+        ]
+        for index,mutate in enumerate(mutations):
+            bad=copy.deepcopy(details);mutate(bad)
+            with self.subTest(index=index),self.assertRaises(ValueError):self.validate_prefix(summary,bad,hashes)
+
+    def test_prefix_preserves_original_hdr_bounds_and_strict_json(self):
+        summary,details,hashes=self.prefix_fixture()
+        for key,value in (("max_relative_rgb",1/512+1e-9),("max_alpha",1/1024+1e-9),
+                          ("max_rgba8_code_delta",2),("max_alpha",float("inf")),("max_alpha",True)):
+            bad=copy.deepcopy(details);bad[0]["comparison"][key]=value
+            with self.subTest(key=key),self.assertRaises(ValueError):self.validate_prefix(summary,bad,hashes)
+        raw=self.prefix_raw(summary,details).replace('"failures": 0','"failures": 0, "failures": 0')
+        with self.assertRaises(ValueError):reader.validate_prefix_render(raw,"a"*40,"windows",hashes,lambda _:True)
+
+
 if __name__ == "__main__":
     unittest.main()

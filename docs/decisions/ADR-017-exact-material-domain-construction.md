@@ -94,8 +94,19 @@ Unknown or changed dependencies synchronously restore direct rendering.
 `CYBERSAND_PALETTE_STATIC_REGION_CACHE=1` explicitly requests this candidate;
 the empty/default setting keeps it off. See the
 [full dependency, capacity and lifetime proof](../../tools/admission_003/completion_002/presentation/STATIC-REGION.md).
-Its additional 34 HDR rows and 101 lifetime assertions preserve the original
-lossless readback and numerical bounds. Local Linux correctness does not
+Main may shorten the vertical region to the longest leading whole rows whose
+complete current and previous bytes are identical and contain only Empty/Wall.
+The retained capture remains bounded at 1032 by 520 cells for this maximum
+logical target; the complete right and eight-row lower halo remain required.
+At most ten bounded prefix predicates run once per changed publication revision,
+with private proof storage and synchronous pending-fill revocation. No authored
+population coordinate is embedded in this decision. If the prefix is too small,
+direct rendering remains authoritative.
+
+The original 34 HDR rows / 101 lifetime assertions and joint mask7 population
+of 12 rows / 74 assertions remain independent. The additive prefix population
+has 16 rows / 121 assertions, plus 86 headless ownership and boundary controls.
+All preserve the original lossless readback and numerical bounds. Local Linux correctness does not
 establish Windows ANGLE behavior, Mature improvement or physical performance.
 
 Optional `CYBERSAND_PALETTE_STATIC_REGION_TRACE=1` is a separate bounded

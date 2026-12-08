@@ -7,10 +7,17 @@ The optional bounded regional cache is exercised separately with
 Its complete 34-row/101-check lossless HDR reader binds the actual driver,
 source, implementation, original oracle and readback hashes. The original
 population remains separate from the additional12-row/74-check joint mask7
-and region fixture. Both original registered processes run with their literal
+and region fixture. The additive actual-history prefix fixture contributes
+16 rows / 121 assertions and nine exact implementation/oracle hashes. Its
+headless counterpart contributes 86 ownership, boundary and fallback controls.
+The headless prefix control runs in this same bounded group, followed by
+all three graphical registered processes with their literal
 1200-second watchdogs inside the same regional group. The direct joint
 reference keeps the complete bounded shader, including the foreign-publication
 fallback, original numerical bounds and naturally returned fill/reuse proof.
+The prefix reader additionally rejects lost halo rows, wrong current/previous
+boundaries, insufficient-prefix admission, stale target geometry, unbounded
+predicate counts and a revoked pending fill reported as a returned frame.
 The early `wave` group runs the unchanged original3940-second Wave descriptor
 and the added1200-second Step material regression; it supplements full campaign
 coverage and does not relabel a scoped pass as the complete Windows aggregate.

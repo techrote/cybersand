@@ -26,6 +26,13 @@ comparison policy remains mask31-only.
 Explicit0 disables it and explicit1 requests all proved masks for investigation.
 This source policy retains Experimental / Draft / HOLD and grants no admission.
 
+The separate default-off regional cache may derive a shorter vertical prefix
+from byte-identical current and previous private captures. Complete Empty/Wall
+classification, both eight-cell neighbour margins and the existing storage cap
+remain required. Publication invalidates the retained proof and any pending
+fill synchronously; unchanged revisions reuse the private bounded proof.
+Outside the admitted prefix the original shader remains authoritative.
+
 The opt-in [Strata Workbench adapter](../systems/strata-workbench.md) borrows the
 ordinary play drawable/textures and camera while admitting copied decorative
 publications into three private static surfaces. It adds no play publication,

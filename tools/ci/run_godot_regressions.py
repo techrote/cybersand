@@ -318,6 +318,13 @@ def discover_cases(root: Path = ROOT) -> list[Case]:
         cases.append(Case(name, ("--script", "res://tests/probe_palette_static_region_domain.gd"),
             execution_policy.case_seconds(name, True),
             _weight(name, profile=profile, root=root), requires_display=True))
+    # Prefix certification has its own complete 16-row pixel population. Keep it
+    # additive to the original 34 and joint 12 cases, with the same 1200s deadline.
+    if (root / "godot/tests/probe_palette_static_region_prefix.gd").is_file():
+        name = "test_palette_static_region_prefix_render"
+        cases.append(Case(name, ("--script", "res://tests/probe_palette_static_region_prefix.gd"),
+            execution_policy.case_seconds(name, True),
+            _weight(name, profile=profile, root=root), requires_display=True))
     cases.append(Case("scene", ("--quit-after", "180"), execution_policy.watchdog_seconds("graphical_case_seconds"), _weight("scene", profile=profile, root=root)))
     names = [case.name for case in cases]
     if len(names) != len(set(names)):

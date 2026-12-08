@@ -32,8 +32,8 @@ plus eight cells at its right/bottom boundaries, with world-edge clamping.
 The capture API is bounded to 1,040 by 528 and 549,120 pixels; Main requests at
 most 1,032 by 520. No GPU readback reconstructs input bytes.
 
-Admission compares the complete current and previous crop bytes, including RG8
-conditions. An owned publication preserves the regional revision only after
+Fixed-geometry admission compares the complete current and previous crop bytes,
+including RG8 conditions. An owned publication preserves the regional revision only after
 complete equality with its previous private bytes and mask. Any changed,
 foreign, nested, malformed, resized, or unobserved upload invalidates consumers
 synchronously before new data can be drawn. A separate signal handles a regional
@@ -46,9 +46,47 @@ leave the certificate. The consumer receives value metadata, an invalidation
 revision, and a separately duplicated 32-byte domain. No digest or dirty-rectangle
 heuristic substitutes for byte equality.
 
+## Exact prefix selected by Main
+
+The source6 regional Mature observation failed its literal1,200-second outer
+deadline. It recorded246 actual guarded reuse returns, then lost the region by
+native tick1,754 and never reused it during rest. Its logical target was1,024 by
+332, but the conservative capture extended to row519. These observations are a
+failure, not qualification of the optional cache.
+
+A source-bound native-only replay of the unchanged original authored recipe
+completed32,769 ticks. Initial and first-tick complete RG8 hashes matched the
+recorded original Main preparation. In the1,032-wide capture, sampled first
+nonstatic rows were493 at tick1,754,257 at4,096, and252 from8,192 through32,769.
+Thus reducing the old capture to340 rows would still fail at maturity. The
+sampled244-row static prefix is a design discriminator, not a hardcoded scene
+rule, continuous-history proof, Main measurement, or admission result.
+
+Main now explicitly selects exact-prefix mode when it requests the optional
+regional certificate. The capture geometry and storage bounds remain fixed.
+At most ten monotone predicates find the longest leading whole-row prefix in
+which both actual immutable uploads have equal complete R8/RG8 bytes and every
+material ID is0 or1. The existing pure native classifier checks each selected
+prefix; no new native ABI or compiler path is introduced. The horizontal halo
+is never shortened. The helper reduces its logical height to that proved prefix
+minus eight rows, except where the complete world boundary already clamps the
+neighbour coordinates. The existing display-cost and GPU-capacity guards apply.
+
+The private result is cached by publication revision and both actual resource
+identities. Every lookup still validates live texture ownership, dimensions,
+format, RID and the required observer. Capture geometry/mode cannot change
+while records exist, and their setter clears any cached result. No private bytes
+or mutable proof dictionary are exported. Any change anywhere in the retained
+capture still synchronously retires the old cache before publication, even if
+the change lies below the smaller useful prefix. This conservative policy may
+cause extra fills during growth; only actual whole-path measurements can show
+whether the candidate improves Mature completion. The feature remains off by
+default. Existing fixed-geometry callers and all original34+joint12 cases retain
+their previous semantics.
+
 ## Shader dependencies and fallback
 
-Only Empty and Wall (IDs 0/1) may occur anywhere in either complete captured
+Only Empty and Wall (IDs0/1) may occur anywhere in either complete admitted
 region, including its halo. The program texture is the actual privately
 submitted canonical 4 by 256 RGBA16F payload, authenticated before exposure.
 Its SHA256 is
@@ -113,6 +151,15 @@ not establish that the cache executed. Matched ABBA uses trace off in all arms.
   fractional-alpha/HDR appearance edits, previous-only changes, halo changes,
   both pending/frozen mutations, missing returned observer, reset/reopen, resize, and the ordinary startup
   cache. `--static-region-alpha-smoke` is an eight-row diagnostic only.
+- `res://tests/probe_palette_static_region_domain.gd`: the separate12-row
+  managed-mask7 and fixed-region population, with a complete generic reference.
+- `res://tests/test_palette_static_region_prefix.gd`:86 additive R8/RG8 controls
+  for exact current/previous prefixes, condition-only differences, full halos,
+  ownership, reentrancy, cached-proof aliases and world-boundary reset.
+- `res://tests/probe_palette_static_region_prefix.gd`:16 additive first-draw
+  HDR rows for changing prefix geometry, both histories, minimum/empty fallback,
+  live time/camera, fractional alpha, managed mask7, foreign writes, R8 reopen,
+  regrowth of an already returned target and same-frame pending-fill shrink.
 - Original domain 548, shader 34/12/139/32, sampling 4/24, strict 106/212,
   Main/launcher, history and applicable original CI remain required.
 
@@ -129,7 +176,7 @@ appearance rows remained within the original tolerance. Headless ownership54
 and unchanged domain548 passed on those final implementation bytes. The compact
 `static-region-local-controls.json` binds inputs, outputs and raw receipt hashes.
 
-For a regional ON/OFF/OFF/ON comparison, hold material-domain policy at default
+For a regional ON/OFF/OFF/ON comparison, hold material-domain policy at explicit
 `startup` in every arm. The installed Mature mask7 then uses the same generic
 bounded shader in all arms. Domain `0` is not a valid regional OFF control: it
 also removes the owned full-publication certificate. Require actual regional

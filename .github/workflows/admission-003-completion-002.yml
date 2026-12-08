@@ -599,6 +599,7 @@ jobs:
     needs: [windows-build]
     strategy:
       fail-fast: false
+      max-parallel: 2
       matrix:
         mode: [domain, region]
     runs-on: windows-2022

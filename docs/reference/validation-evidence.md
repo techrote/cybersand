@@ -68,7 +68,7 @@ were byte exact and four fractional-alpha/HDR comparisons met the unchanged
 original tolerance. This is native OpenGL/llvmpipe correctness evidence, not
 ANGLE, cold startup, Mature or physical performance credit. All original
 descriptors remain unchanged; the two added cases on each platform bring the
-current registry to 700 Linux and 666 Windows descriptors. Their source-derived
+that source's registry to 700 Linux and 666 Windows descriptors. Their source-derived
 registration is coverage, not execution acceptance.
 
 At source `1829b110b649e54169fe10c781e7e6254b8afbac` / tree
@@ -97,7 +97,8 @@ it observed246 reused frames, then correctly fell back when dependencies could
 no longer be proved. None of those outcomes erases the reproduced original
 Wave failure or the failed real aggregate/diagnostic receipts.
 
-The next combined source repairs the demonstrated paused-Step material fence,
+Source `bfb380e5df3074ace1d3c9d8c5ee74c0a00b221b`, tree
+`5d90a2cce7e60532276e120096ce8de3b2873f8c`, repairs the demonstrated paused-Step material fence,
 selects only the observed exact masks31/7 by default, and adds one Step regression
 and a separate12-row/74-check joint domain/regional fixture per platform. Every
 source6 descriptor remains unchanged, bringing the registry to702 Linux and668
@@ -108,6 +109,40 @@ repair. These source-bound local controls do not supply Windows or whole-source
 acceptance. [The Step proof](../../tools/admission_003/completion_002/qualification/WORKBENCH-STEP-MATERIAL.md)
 and [original qualification routes](../../tools/admission_003/completion_002/qualification/README.md)
 retain exact interfaces, populations, watchdogs and independent gate boundaries.
+
+Its [hosted scoped run47996574109](https://github.com/techrote/cybersand/actions/runs/47996574109)
+subsequently completed the original Windows Wave1274 assertions naturally in
+18.810 seconds and the new33 assertions in6.607 seconds. Independent raw
+readback verified1,999 tested source hashes,153 native inputs and same-run
+producer/consumer DLL/Rapier custody. The Step acknowledged native, render and
+upload revision4 together. This is scoped functional acceptance, not a complete
+original Windows aggregate. The same source's Documentation run failed on a
+missing explicit concurrency cap for its two-mode ABBA matrix; the next source
+adds that cap and must execute the complete scheduling audit again.
+
+Its source-bound regional ON/OFF/OFF/ON diagnostic also completed naturally in
+220.625 seconds, retaining12 actual Steps and192 matched returned intervals.
+The same AMD7763/WARP host observed pooled ON/OFF medians232.818/237.3655ms,
+a descriptive1.916% difference. The actual1024-by332 target filled once and
+returned62 reuses in each ON arm. Artifact16139782201 has SHA256
+`57d647fa7ca3dddb13b884d33a0ebd10564e668000a7c579292d0c58482f6879`.
+This original-seed comparison retains mask31-only startup policy in both arms;
+it establishes neither Mature-rest nor default-mask7 or physical benefit.
+
+The next candidate permits a shorter regional prefix only when the actual
+private current/previous bytes prove it, preserving fixed capture/storage caps,
+complete eight-cell halos and direct fallback. Specialist source
+`43727dff108adc3b0c641738c6fd88b9b74438bb` passed the added86 headless controls
+and16 graphical rows/121 lifecycle assertions on pinned Linux Godot4.7.
+Eleven HDR comparisons were byte exact; five retained the original numerical
+bounds. The original34/101 and joint12/74 populations passed on identical
+production bytes, including active target regrowth and same-frame pending-fill
+invalidation. Independent parent readback SHA256 is
+`7c3787dfa49c420f8a32fe3d2c0517281de4e70168fb0cb079a9db2a0229ac2c`.
+Both added descriptors per platform preserve all prior1,370 descriptors and
+bring the candidate registry to704 Linux /670 Windows (1,374 total). These
+local correctness and coverage results do not qualify actual Windows, Main,
+Mature performance, portable or physical acceptance for the combined source.
 
 Use the [source-derived coverage inventory](../../tools/admission_003/completion_002/qualification/coverage_inventory.py)
 for original/current descriptors and literal run/job/attempt/artifact states.

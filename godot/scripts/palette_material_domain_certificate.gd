@@ -34,8 +34,13 @@ var classification_usec := 0
 var publication_count := 0
 var classified_bytes := 0
 var _capture_region := Rect2i()
+var _region_exact_prefix := false
 var region_capture_usec := 0
 var _region_revision := 0
+var _prefix_pair_key: Array[int] = []
+var _prefix_pair: Dictionary = {}
+var region_prefix_predicates := 0
+var region_prefix_elapsed_usec := 0
 
 
 static func valid_plane(plane: Image) -> bool:
@@ -83,10 +88,13 @@ func retire() -> void:
 	_active_id = 0
 	_active_poisoned = false
 	_capture_region = Rect2i()
+	_region_exact_prefix = false
 	region_capture_usec = 0
+	region_prefix_predicates = 0
+	region_prefix_elapsed_usec = 0
 
 
-func set_region_capture(region: Rect2i) -> bool:
+func set_region_capture(region: Rect2i, exact_static_prefix: bool = false) -> bool:
 	# Optional bounded CPU crop of the SAME private upload payload. The geometry
 	# is fixed for both owned slots until retirement, never changed on live data.
 	if OS.get_thread_caller_id() != OS.get_main_thread_id() or not _records.is_empty() \
@@ -97,6 +105,9 @@ func set_region_capture(region: Rect2i) -> bool:
 			or region.get_area() > MAX_REGION_PIXELS:
 		return false
 	_capture_region = region
+	_region_exact_prefix = exact_static_prefix
+	_prefix_pair_key.clear()
+	_prefix_pair.clear()
 	return true
 
 
@@ -113,6 +124,8 @@ func _invalidate_region_consumers() -> void:
 	_notifying_region = true
 	_restoring = true
 	_region_revision += 1
+	_prefix_pair_key.clear()
+	_prefix_pair.clear()
 	region_invalidated.emit()
 	_restoring = was_restoring
 	_notifying_region = false
@@ -280,8 +293,11 @@ func pair_region(current: Texture2D, previous: Texture2D) -> Dictionary:
 	var a := _valid_record(current)
 	var b := _valid_record(previous)
 	if a.is_empty() or b.is_empty() or a.extent != b.extent or a.format != b.format \
-			or not a.region.has_area() or a.region != b.region \
-			or a.region_bytes.is_empty() or a.region_bytes != b.region_bytes \
+			or not a.region.has_area() or a.region != b.region or a.region_bytes.is_empty():
+		return {}
+	if _region_exact_prefix:
+		return _exact_prefix_pair(current, previous, a, b)
+	if a.region_bytes != b.region_bytes \
 			or a.region_domain.size() != VariantSource.MASK_BYTES or a.region_domain != b.region_domain:
 		return {}
 	# GDScript packed arrays may share mutable aliases. Keep all submitted crop
@@ -290,6 +306,67 @@ func pair_region(current: Texture2D, previous: Texture2D) -> Dictionary:
 	# caller-supplied dirty rectangle. Only the small domain mask is copied out.
 	return {"region":a.region, "byte_count":a.region_bytes.size(), "domain":a.region_domain.duplicate(),
 		"extent":a.extent, "format":a.format, "revision":_region_revision}
+
+
+static func _static_mask(domain: PackedByteArray) -> bool:
+	if domain.size() != VariantSource.MASK_BYTES or (domain[0] & 3) == 0 or (domain[0] & 252) != 0: return false
+	for index: int in range(1, VariantSource.MASK_BYTES):
+		if domain[index] != 0: return false
+	return true
+
+
+func _exact_prefix_pair(current: Texture2D, previous: Texture2D, a: Dictionary, b: Dictionary) -> Dictionary:
+	# Main opts into a smaller rectangle when growth enters the maximal crop.
+	# Whole-row prefix validity is monotone: both immutable histories must have
+	# identical complete bytes, and every material byte must be0 or1. The x halo
+	# is never shortened. The consumer independently retains its8-cell y halo.
+	# This is a bounded native byte scan, not GPU readback or a dirty-rect claim.
+	var ids: Array[int] = [current.get_instance_id(), previous.get_instance_id()]
+	ids.sort()
+	var key: Array[int] = [_region_revision, ids[0], ids[1]]
+	if key != _prefix_pair_key:
+		var began := Time.get_ticks_usec()
+		region_prefix_predicates = 0
+		_prefix_pair_key = key
+		_prefix_pair.clear()
+		var width: int = a.region.size.x
+		var height: int = a.region.size.y
+		var channels := 1 if a.format == Image.FORMAT_R8 else 2
+		var stride := width * channels
+		var low := 0
+		var high := height
+		var mask := PackedByteArray()
+		if a.region_bytes == b.region_bytes and a.region_domain == b.region_domain and _static_mask(a.region_domain):
+			low = height
+			mask = a.region_domain
+		else:
+			# MAX_REGION_EXTENT.y is528; at most10 prefix predicates. No scan or
+			# allocation repeats on unchanged publication revisions before draw.
+			while low < high:
+				region_prefix_predicates += 1
+				var middle: int = (low + high + 1) / 2
+				var bytes: PackedByteArray = a.region_bytes.slice(0, middle * stride)
+				var other: PackedByteArray = b.region_bytes.slice(0, middle * stride)
+				var domain := PackedByteArray()
+				if bytes == other:
+					var found: Variant = ClassDB.class_call_static("CyberNativeCellWorld", "presentation_material_domain",
+						bytes, Vector2i(width, middle), channels)
+					if found is PackedByteArray: domain = found
+				if _static_mask(domain):
+					low = middle
+					mask = domain
+				else:
+					high = middle - 1
+		if low > 0:
+			_prefix_pair = {"region":Rect2i(a.region.position, Vector2i(width, low)),
+				"byte_count":low * stride, "domain":mask.duplicate(), "extent":a.extent,
+				"format":a.format, "revision":_region_revision, "exact_prefix":true}
+		region_prefix_elapsed_usec = Time.get_ticks_usec() - began
+	if _prefix_pair.is_empty(): return {}
+	# Neither the retained proof dictionary nor its packed mask escapes mutable.
+	var result := _prefix_pair.duplicate()
+	result.domain = _prefix_pair.domain.duplicate()
+	return result
 
 
 func bind(material: ShaderMaterial, drawable: TextureRect, current: Texture2D,
@@ -390,4 +467,6 @@ func status() -> Dictionary:
 		"absent_families":identity.get("absent_families", 0), "publication_count":publication_count,
 		"classification_usec":classification_usec, "classified_bytes":classified_bytes,
 		"captured_region":_capture_region, "region_capture_usec":region_capture_usec, "region_revision":_region_revision,
+		"region_exact_prefix":_region_exact_prefix, "proved_prefix_region":_prefix_pair.get("region",Rect2i()),
+		"region_prefix_predicates":region_prefix_predicates, "region_prefix_elapsed_usec":region_prefix_elapsed_usec,
 		"scope":"complete owned current/previous R8/RG8 planes; arbitrary live appearance LUTs retained"}

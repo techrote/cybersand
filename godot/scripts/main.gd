@@ -8653,7 +8653,7 @@ func _create_material_texture_pair(current: Image, previous: Image) -> void:
 		var domain_pair_created := false
 		if _palette_domain_owner_supported():
 			if _palette_static_region_requested:
-				_palette_domain_certificate.set_region_capture(PaletteStaticRegionCache.capture_for_extent(current.get_size()))
+				_palette_domain_certificate.set_region_capture(PaletteStaticRegionCache.capture_for_extent(current.get_size()), true)
 			texture = _palette_domain_certificate.create_texture(current, _vapour_source_certificate)
 			previous_texture = _palette_domain_certificate.create_texture(previous)
 			if texture != null and previous_texture != null:

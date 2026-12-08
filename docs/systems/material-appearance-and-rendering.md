@@ -59,6 +59,11 @@ capacity or cost. This separate extension defaults off, admits only exact
 Empty/Wall current/previous bytes and an eight-cell halo, and retains direct
 rendering for every other pixel. Live shaders, LUTs, overlays, history, resize,
 custom resources and target ownership remain guarded. Its
+height may shrink or grow only after a complete proof of the actual leading
+rows in both immutable histories, keeping the right and lower halos intact.
+The fixed capture and target caps remain unchanged; at most ten bounded prefix
+predicates run once per changed publication revision. No scene-specific row
+boundary is assumed. Its
 [dependency and lifetime proof](../../tools/admission_003/completion_002/presentation/STATIC-REGION.md)
 and [owner controls](../reference/configuration-reference.md) retain the original
 caps, numerical oracle and all original qualification requirements.

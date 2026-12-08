@@ -230,6 +230,13 @@ func _state(certificate: RefCounted, material: ShaderMaterial, drawable: Texture
 	if region.is_empty() or not static_domain(region.domain) \
 			or material.get_shader_parameter("world_size_px") != Vector2(region.extent): return {}
 	var size := logical_size(region.extent, display_pixels)
+	if region.get("exact_prefix",false):
+		# An entire-world crop needs no extra row beyond its clamped edge. Every
+		# interior prefix retains all8 neighbour rows before its first refusal.
+		var rows: int = region.region.size.y
+		if region.region.end.y < region.extent.y: rows -= HALO
+		size.y = mini(size.y, maxi(0, rows))
+		if size.y < 8: return {}
 	if size == Vector2i.ZERO or not region.region.encloses(Rect2i(Vector2i.ZERO, Vector2i(mini(region.extent.x, size.x + HALO), mini(region.extent.y, size.y + HALO)))): return {}
 	var water: Variant = material.get_shader_parameter("water_presentation_mode")
 	var vapour: Variant = material.get_shader_parameter("vapour_trail_strength")

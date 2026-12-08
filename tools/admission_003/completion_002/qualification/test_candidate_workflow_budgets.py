@@ -156,12 +156,14 @@ class CandidateWorkflowBudgets(unittest.TestCase):
         self.assertIn("region-render-controls", self.workflow["jobs"]["linux-originals"]["strategy"]["matrix"]["group"])
         abba = self.workflow["jobs"]["windows-domain-abba"]
         self.assertEqual(abba["strategy"]["matrix"]["mode"], ["domain", "region"])
+        self.assertEqual(int(abba["strategy"]["max-parallel"]), 2)
         self.assertIn("--mode '${{ matrix.mode }}'", step(abba, "Observe same-host original seed frames with balanced domain arms")["run"])
         import run_candidate_controls as controls
         self.assertEqual(len(controls.SOURCE_CONTROLS), 7)
         self.assertEqual(len(controls.RENDER_CONTROLS), 7)
-        self.assertEqual(controls.GROUPS["region-render-controls"], ("test_palette_static_region_cache_render", "test_palette_static_region_cache_domain_render"))
-        self.assertLess(execution_seconds([policy.watchdog_seconds("godot_import_seconds"), 1200, 1200]),
+        self.assertEqual(controls.GROUPS["region-render-controls"], ("test_palette_static_region_prefix", "test_palette_static_region_cache_render", "test_palette_static_region_cache_domain_render", "test_palette_static_region_prefix_render"))
+        self.assertLess(execution_seconds([policy.watchdog_seconds("godot_import_seconds"),
+                                          policy.watchdog_seconds("ordinary_case_seconds"), 1200, 1200, 1200]),
                         60 * int(step(self.workflow["jobs"]["windows-originals"],
                                       "Execute original cases with explicit variant selection and full watchdogs")["timeout-minutes"]))
 

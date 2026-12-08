@@ -403,6 +403,8 @@ class StaticRegionScopeTests(unittest.TestCase):
         "test_palette_static_region_cache": "test_palette_static_region_cache.gd",
         "test_palette_static_region_cache_render": "probe_palette_static_region.gd",
         "test_palette_static_region_cache_domain_render": "probe_palette_static_region_domain.gd",
+        "test_palette_static_region_prefix": "test_palette_static_region_prefix.gd",
+        "test_palette_static_region_prefix_render": "probe_palette_static_region_prefix.gd",
     }
     NAMES = set(SCRIPTS)
 
@@ -431,10 +433,10 @@ class StaticRegionScopeTests(unittest.TestCase):
         self.assertEqual(Counter(combined), Counter(expected))
         self.assertTrue(all(combined.count(name) == 1 for name in self.NAMES))
 
-    def test_both_full_pixel_populations_select_windows_angle_and_linux_graphics(self):
+    def test_all_full_pixel_populations_select_windows_angle_and_linux_graphics(self):
         cases = [case for case in subject.runner.discover_cases()
                  if case.name in self.NAMES and case.requires_display]
-        self.assertEqual(len(cases), 2)
+        self.assertEqual(len(cases), 3)
         for case in cases:
             windows_command = subject.runner.case_command("pinned-godot", case, platform="win32")
             self.assertNotIn("--headless", windows_command)
