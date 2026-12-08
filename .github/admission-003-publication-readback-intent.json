@@ -1,8 +1,15 @@
 {
   "schema": "cybersand.completion003.publication-readback-intent.v1",
-  "state": "unarmed",
+  "state": "armed",
   "observer_source": "6c98c99c342cc306cff150f4be4c551c1aeddd2a",
   "observer_tree": "26d476ded1ea3784a00e74ac841c492aadef64d6",
   "application_source": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
-  "application_tree": "009cde4ce9ccbf78ab95c74090cb088d5d1276bc"
+  "application_tree": "009cde4ce9ccbf78ab95c74090cb088d5d1276bc",
+  "stage": {
+    "run": 48185474628,
+    "attempt": 1,
+    "source": "dce0fde7fdaa88faf5fd3ebfe2e4543ed632a526",
+    "tree": "6b65651f4ee907f2d923877e356b5fd54346013c",
+    "artifact_id": 16229431688
+  }
 }
