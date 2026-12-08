@@ -33,12 +33,12 @@
         "zip_sha256": "1da97cc73c03f91244c9925eb4d059c23c5928057a8ac361658428babe5da241"
       },
       "native": {
-        "artifact_id": 16168858878,
-        "artifact_name": "cumulative-runtime-native-linux-48065347379-1",
+        "artifact_id": 16185906549,
+        "artifact_name": "cumulative-runtime-native-linux-48099414894-1",
         "manifest_member": "native-candidate.json",
-        "run_id": 48065347379,
-        "source": "2d017008a96ad3878d8544fde251c521aed63e1a",
-        "zip_sha256": "d5df94a492e1017e1d1b1f8b181a3aaed48a959b8425cfa6a041836adaf4629c"
+        "run_id": 48099414894,
+        "source": "c877383205797aab4408250f6c942867d93e702b",
+        "zip_sha256": "e0de481032a38ca062994268e10f2e59c023a249c55ff47ca8ad5c1fadad684e"
       }
     },
     "windows": {
@@ -51,12 +51,12 @@
         "zip_sha256": "de304b4f61a867a274517311053a4ba03402eac39166a74067a7fb99fc9188d3"
       },
       "native": {
-        "artifact_id": 16170271944,
-        "artifact_name": "cumulative-runtime-native-windows-48065347379-1",
+        "artifact_id": 16184653982,
+        "artifact_name": "cumulative-runtime-native-windows-48099414894-1",
         "manifest_member": "native-candidate.json",
-        "run_id": 48065347379,
-        "source": "2d017008a96ad3878d8544fde251c521aed63e1a",
-        "zip_sha256": "ddb900fd9c7021cd4651fb61b465f7b6ebf7b5142ffff0c4e840006ce58c4c2f"
+        "run_id": 48099414894,
+        "source": "c877383205797aab4408250f6c942867d93e702b",
+        "zip_sha256": "0ccfe5000daa4398489a863991ee2b79ea4b42bddcdfae4b1cd29d6b4ae7cba0"
       }
     }
   },
