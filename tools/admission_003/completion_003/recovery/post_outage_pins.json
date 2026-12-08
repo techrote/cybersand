@@ -1,0 +1,131 @@
+{
+  "schema": "cybersand.completion003.post-outage-pins.v1",
+  "repository": "techrote/cybersand",
+  "workflow_path": ".github/workflows/admission-003-completion-003-recovery.yml",
+  "workflow_branch": "codex/admission-003-completion-003-recovery-successor",
+  "base": {
+    "commit": "42a4b55a0b338343828af2b3d6aa4424dd03cacb",
+    "tree": "caf3582411574edf0676711acf48a93612afc352"
+  },
+  "native_n": {
+    "commit": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+    "tree": "93d62fc4cb7436d8690ed5b91daaa82dd3882b71"
+  },
+  "heads": {
+    "selection": {
+      "commit": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+      "tree": "009cde4ce9ccbf78ab95c74090cb088d5d1276bc"
+    },
+    "fresh_dispatch": {
+      "commit": "6a569410a86e46730b327c9b19a5f890bf8f8adf",
+      "tree": "d2a55752244d6cbac4a69aea08090fe7458e9cec"
+    },
+    "evidence": {
+      "commit": "15f0a871786babe15c127e78a031ff22af0b37dc",
+      "tree": "fb26f11396cb12cb6266985358025e7bba89ff25"
+    }
+  },
+  "evidence_prefix": "tools/admission_003/completion_003/recovery/post-outage/",
+  "evidence_file_count": 80,
+  "recovery_j": {
+    "bytes": 246726112,
+    "sha256": "01e6496f3c5ad0eacb8546b571499744c8709eea79eff5ce7200da65f76b9247",
+    "manifest_sha256": "08de78a4b1d8c44703a1ae28ba73c7873724f82154f77111dcd73b3a6c38f9e4",
+    "files": 12966,
+    "evidence_files": 12332,
+    "heads": 53,
+    "library_file_id": "libfile_afc9cb58cfc08191941314db213bc61f",
+    "library_version": 6,
+    "included_in_delta": false,
+    "reauthenticated_by_delta": false
+  },
+  "limits": {
+    "archive_bytes": 268435456,
+    "expanded_bytes": 536870912,
+    "members": 8192,
+    "command_seconds": 900,
+    "package_seconds": 1800,
+    "review_seconds": 1800,
+    "provider_read_seconds": 540
+  },
+  "claims": {
+    "application_execution": false,
+    "native_build": false,
+    "admission": false,
+    "physical_acceptance": false,
+    "runtime_lfs_payloads_included": false,
+    "private_recovery_j_heads_recreated": false,
+    "later_terminal_observations": "Evidence15f is frozen at2026-12-08T22:39:29Z. Its80 files and one explicitly pinned matched Windows failure artifact are retained. Principal75 is historical to this snapshot; subsequent publication outcomes are excluded."
+  },
+  "previous_evidence": {
+    "commit": "6d8874094796133ad9bb8547da2a47504718ff8d",
+    "tree": "47ad24250276c9e5c156b89f675a84201a9a6dcc"
+  },
+  "retained_artifacts": [
+    {
+      "label": "matched_mature_windows",
+      "source": {
+        "commit": "a229d7a6c905b62aff701544b12a0c16e6b9e411",
+        "tree": "1fed37d8b92edf294e91998ecfb3ef0ce57af366"
+      },
+      "run_id": 48159162843,
+      "run_attempt": 1,
+      "job_id": 147807353068,
+      "job_name": "Original Mature G N N G with one pinned static archive",
+      "workflow_path": ".github/workflows/admission-003-matched-mature-abba.yml",
+      "branch": "codex/admission-003-completion-003-matched-mature",
+      "event": "push",
+      "run_conclusion": "failure",
+      "job_conclusion": "failure",
+      "artifact_id": 16224047151,
+      "artifact_name": "original-mature-matched-windows-48159162843-1",
+      "bytes": 3993701,
+      "sha256": "bee4e8f5ded71b6a2e125a4256a86aee351b462ce67969f5c27af85b336887f9",
+      "files": 102,
+      "reader_path": "tools/admission_003/completion_003/performance/native_mature_abba.py",
+      "reader_sha256": "01d2f4ed76bd97a69722ca50d38d614f23e9325afb95bf74fcb686a3fefe8fff",
+      "order": [
+        "G",
+        "N",
+        "N",
+        "G"
+      ],
+      "expected_arm_status": "failed",
+      "prepared_member": "prepared/prepared.json",
+      "receipt_member": "observed/receipt.json",
+      "matched_member": "observed/matched-comparison.json",
+      "scope": "Original failed four-arm matched Windows Mature comparison. Exact1200 watchdogs and all failed verdicts are retained; no speedup or source-specific regression is inferred from censoring."
+    }
+  ],
+  "evidence_ancestry": [
+    {
+      "commit": "6d8874094796133ad9bb8547da2a47504718ff8d",
+      "tree": "47ad24250276c9e5c156b89f675a84201a9a6dcc"
+    },
+    {
+      "commit": "50bb2efa7fac5fa355a514e905212fe6446b3725",
+      "tree": "08639cadcc8ef951ee7b862b705da9e3b5e53397"
+    },
+    {
+      "commit": "4674cecb822c6ff9ee61498464bdcd955e5a968c",
+      "tree": "c7ac8389536250b6874e5eed6dbab41a1961ca97"
+    },
+    {
+      "commit": "15f0a871786babe15c127e78a031ff22af0b37dc",
+      "tree": "fb26f11396cb12cb6266985358025e7bba89ff25"
+    }
+  ],
+  "previous_delta": {
+    "source": {
+      "commit": "067212216a47d8af5bafdc50809c73f58d22c2f2",
+      "tree": "549b425e52234b48564659734a9ca1e0d727d1fc"
+    },
+    "run_id": 48174165932,
+    "run_attempt": 1,
+    "artifact_id": 16224046215,
+    "bytes": 3672495,
+    "sha256": "22dbb7c87820a21542114c8654f2ec90b9ebf57d6fefc148a00a721a64e2e095",
+    "included": false,
+    "reauthenticated_by_this_successor": false
+  }
+}
