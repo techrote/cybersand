@@ -21,6 +21,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 import zipfile
 
 REPOSITORY = "techrote/cybersand"
@@ -28,7 +29,7 @@ BRANCH = "integration/cumulative-foundation-performance-closure-002"
 RELAY_BRANCH = "codex/admission-003-exact-source-relay"
 WORKFLOW = ".github/workflows/cumulative-runtime-delivery-001.yml"
 SELECTION = "tools/cumulative_mechanical/runtime-selection.json"
-PHASES = {"candidate", "selection", "published", "full-history", "stage-lfs", "native-science", "fresh-runtime", "wave-checkout"}
+PHASES = {"candidate", "selection", "published", "full-history", "stage-lfs", "native-science", "fresh-runtime", "wave-checkout", "column-proof", "derived-state", "candidate-spill"}
 SCIENTIFIC_WORKFLOWS = ("wave-flow.yml", "simulation-derived-state.yml")
 REQUIRED_JOBS = {"linux", "windows", "windows-original-retained-water", "windows-evaluator",
     "windows-independent-archive-review", "windows-independent-registry", "windows-cold-portable-readback"}
@@ -93,10 +94,11 @@ def api(endpoint):
     return json.loads(call(["gh", "api", "repos/" + REPOSITORY + "/" + endpoint]))
 
 
-def pages(endpoint, key):
+def pages(endpoint, key, api_read=None):
+    read = api if api_read is None else api_read
     result, total = [], None
     for number in range(1, 31):
-        page = api(endpoint + ("&" if "?" in endpoint else "?") + f"per_page=100&page={number}")
+        page = read(endpoint + ("&" if "?" in endpoint else "?") + f"per_page=100&page={number}")
         require(total is None or total == page["total_count"], "API inventory moved; no write permitted")
         total = page["total_count"]
         result.extend(page[key])
@@ -107,8 +109,9 @@ def pages(endpoint, key):
     return result
 
 
-def lease(request):
-    pr, ref = api("pulls/966"), api("git/ref/heads/" + BRANCH)
+def lease(request, api_read=None):
+    read = api if api_read is None else api_read
+    pr, ref = read("pulls/966"), read("git/ref/heads/" + BRANCH)
     require(pr.get("number") == 966 and pr.get("state") == "open" and pr.get("draft") is True
         and pr.get("merged") is False and pr.get("head", {}).get("sha") == request["source"]
         and pr.get("head", {}).get("ref") == BRANCH, "Principal Draft source lease changed")
@@ -454,6 +457,154 @@ def dispatch_fresh_runtime(request, root, output):
     write(path, receipt)
 
 
+
+# These are the unchanged source-owned workflows at the reviewed native
+# candidate and its eight-path runtime publication child. A different workflow
+# requires independent review, never a request-controlled command or input.
+FIXED_SCIENTIFIC = {
+    "column-proof": ("admission-003-wave-column-qualification.yml",
+        "506bdeb72c3b08e2ccde84058039cd27c4d8a3beb6b6637fd8f39568c98ad59a"),
+    "derived-state": ("simulation-derived-state.yml",
+        "d441d2b724fb1667bbc1b7c26d06a2b0ad802a2c5ef9276871ba40669bcd58b9"),
+}
+
+
+def fixed_scientific_inputs(phase, raw, source):
+    import yaml
+    require(phase in FIXED_SCIENTIFIC, "Fixed scientific dispatch is not requested")
+    require(re.fullmatch(r"[0-9a-f]{40}", source), "Full expected source is required")
+    require(hashlib.sha256(raw).hexdigest() == FIXED_SCIENTIFIC[phase][1],
+            "Original fixed scientific workflow hash differs")
+    parsed = yaml.load(raw, Loader=yaml.BaseLoader)
+    require(isinstance(parsed, dict) and isinstance(parsed.get("on"), dict)
+        and "workflow_dispatch" in parsed["on"], "Original scientific manual route is absent")
+    manual = parsed["on"]["workflow_dispatch"]
+    if phase == "derived-state":
+        require(manual in (None, "", {}), "Original derived-state workflow gained manual inputs")
+        return {}
+    require(isinstance(manual, dict) and set(manual) == {"inputs"}
+        and isinstance(manual["inputs"], dict)
+        and set(manual["inputs"]) == {"expected_source"},
+        "Original exact-column manual input population differs")
+    parameter = manual["inputs"]["expected_source"]
+    require(isinstance(parameter, dict) and parameter.get("type") == "string"
+        and parameter.get("required") == "true" and "default" not in parameter,
+        "Original exact-column required source input differs")
+    return {"expected_source": source}
+
+
+def fixed_scientific_call(deadline, command, **kwargs):
+    remaining = deadline - time.monotonic()
+    require(remaining > 0, "Fixed scientific shared deadline expired before command")
+    timeout = min(float(kwargs.pop("timeout", 120)), remaining)
+    raw = call(command, timeout=timeout, **kwargs)
+    require(time.monotonic() <= deadline, "Fixed scientific command completed after shared deadline")
+    return raw
+
+
+def validate_scientific_inventory(rows, workflow, workflow_id):
+    require(type(workflow_id) is int and workflow_id > 0, "Original workflow ID is invalid")
+    ids = []
+    for row in rows:
+        require(isinstance(row, dict) and type(row.get("id")) is int and row["id"] > 0
+            and type(row.get("run_attempt")) is int and row["run_attempt"] > 0
+            and row.get("workflow_id") == workflow_id and row.get("event") == "workflow_dispatch"
+            and row.get("head_branch") == BRANCH
+            and row.get("path", "").split("@", 1)[0] == ".github/workflows/" + workflow
+            and isinstance(row.get("head_sha"), str)
+            and re.fullmatch(r"[0-9a-f]{40}", row["head_sha"]),
+            "Scientific prior-run identity or route differs")
+        ids.append(row["id"])
+    require(len(set(ids)) == len(ids), "Scientific prior-run identity is duplicated")
+    return ids
+
+
+def dispatch_fixed_scientific(request, root, output):
+    """One original column or derived-state dispatch, with two full inventories."""
+    validate_request(request)
+    phase = request["phase"]
+    require(phase in FIXED_SCIENTIFIC, "Fixed scientific dispatch is not requested")
+    root, output = Path(root).resolve(strict=True), Path(output).resolve(strict=True)
+    require(not output.is_relative_to(root), "Scientific relay evidence must remain outside tested source")
+    deadline = time.monotonic() + 900
+    workflow, expected_hash = FIXED_SCIENTIFIC[phase]
+    relative = ".github/workflows/" + workflow
+    path = output / "fixed-scientific-dispatch.json"
+    receipt = {"schema": "cybersand.admission003.fixed-scientific-dispatch.v1",
+        "source": request["source"], "tree": request["tree"], "phase": phase,
+        "workflow": workflow, "workflow_sha256": expected_hash,
+        "status": "preparing; no write attempted", "new_run_ids": [],
+        "shared_deadline_seconds": 900, "qualification_claimed": False,
+        "runtime_publication_performed": False, "disposition": "Experimental / Draft / HOLD"}
+    write(path, receipt)
+    def command(args, **kwargs):
+        return fixed_scientific_call(deadline, args, **kwargs)
+    def read(endpoint):
+        return strict_payload(command(["gh", "api", "repos/" + REPOSITORY + "/" + endpoint]))
+    def source_snapshot():
+        require(command(["git", "-C", str(root), "rev-parse", "HEAD"]).decode().strip() == request["source"]
+            and command(["git", "-C", str(root), "rev-parse", "HEAD^{tree}"]).decode().strip() == request["tree"],
+            "Fixed scientific checkout identity differs")
+        require(not command(["git", "-C", str(root), "status", "--porcelain", "--untracked-files=all"]).strip(),
+                "Fixed scientific checkout is not pristine")
+        raw = (root / relative).read_bytes()
+        require(raw == command(["git", "show", request["source"] + ":" + relative], cwd=root),
+                "Original fixed scientific workflow differs from requested source")
+        return raw
+    try:
+        raw = source_snapshot()
+        inputs = fixed_scientific_inputs(phase, raw, request["source"])
+        receipt["inputs"] = inputs
+        metadata = read("actions/workflows/" + workflow)
+        require(metadata.get("path") == relative and metadata.get("state") == "active"
+            and type(metadata.get("id")) is int and metadata["id"] > 0,
+            "Original scientific workflow registration is unavailable")
+        receipt["workflow_metadata"] = metadata
+        endpoint = "actions/workflows/" + str(metadata["id"]) + "/runs?event=workflow_dispatch&branch=" + BRANCH
+        first = pages(endpoint, "workflow_runs", api_read=read)
+        receipt["prior_runs_first"] = first
+        prior = validate_scientific_inventory(first, workflow, metadata["id"])
+        write(path, receipt)
+        require(not any(row["head_sha"] == request["source"] for row in first),
+                "An original scientific dispatch already exists at this source; inspect without retrying")
+        receipt["first_lease"] = lease(request, api_read=read)
+        second = pages(endpoint, "workflow_runs", api_read=read)
+        receipt["prior_runs_second"] = second
+        second_ids = validate_scientific_inventory(second, workflow, metadata["id"])
+        write(path, receipt)
+        require(set(prior) == set(second_ids)
+            and not any(row["head_sha"] == request["source"] for row in second),
+            "Scientific inventory changed before write; no retry is permitted")
+        require(source_snapshot() == raw, "Scientific source changed before write")
+        receipt["write_lease"] = lease(request, api_read=read)
+        argv = ["gh", "workflow", "run", workflow, "--repo", REPOSITORY, "--ref", BRANCH]
+        for key, value in inputs.items():
+            argv += ["--raw-field", key + "=" + value]
+        receipt.update(command=argv,
+            status="dispatch_attempted; outcome not yet known; never retry blindly")
+        write(path, receipt)
+        with path.open("rb") as stream:
+            os.fsync(stream.fileno())
+        response = command(argv, timeout=60)
+        receipt.update(status="dispatch_accepted; qualification pending", response=response.decode())
+        write(path, receipt)
+        after = pages(endpoint, "workflow_runs", api_read=read)
+        receipt["after_runs"] = after
+        validate_scientific_inventory(after, workflow, metadata["id"])
+        matches = [row for row in after if row["id"] not in prior and row["head_sha"] == request["source"]]
+        require(len(matches) <= 1, "Ambiguous scientific dispatch; inspect without retrying")
+        receipt["new_run_ids"] = [row["id"] for row in matches]
+        receipt["post_dispatch_lease"] = lease(request, api_read=read)
+        require(source_snapshot() == raw, "Scientific source changed after write")
+        receipt["complete_dispatch"] = True
+    except Exception as error:
+        receipt["error"] = type(error).__name__ + ": " + str(error)
+        raise
+    finally:
+        receipt["seconds"] = 900 - (deadline - time.monotonic())
+        write(path, receipt)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("request", "dispatch", "stage-lfs"))
@@ -484,6 +635,8 @@ def main():
         dispatch_scientific(request, root, args.output)
     elif request["phase"] == "fresh-runtime":
         dispatch_fresh_runtime(request, root, args.output)
+    elif request["phase"] in FIXED_SCIENTIFIC:
+        dispatch_fixed_scientific(request, root, args.output)
     else:
         require(request["phase"] in {"candidate", "selection", "published", "full-history"}, "Workflow dispatch is not requested")
         helper = root / "tools/admission_003/completion_002/qualification/workflow_relay.py"

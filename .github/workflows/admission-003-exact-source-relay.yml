@@ -51,7 +51,7 @@ jobs:
 
   dispatch:
     needs: request
-    if: contains(fromJSON('["candidate","selection","published","full-history","native-science","fresh-runtime","wave-checkout"]'), needs.request.outputs.phase)
+    if: contains(fromJSON('["candidate","selection","published","full-history","native-science","fresh-runtime","wave-checkout","column-proof","derived-state"]'), needs.request.outputs.phase)
     permissions:
       contents: read
       actions: write
@@ -94,7 +94,7 @@ jobs:
   native-spill:
     name: Original spill / ${{ matrix.source }} / ${{ matrix.mode }}
     needs: request
-    if: needs.request.outputs.phase == 'native-science'
+    if: needs.request.outputs.phase == 'native-science' || needs.request.outputs.phase == 'candidate-spill'
     permissions:
       contents: read
       pull-requests: read
@@ -106,7 +106,7 @@ jobs:
       fail-fast: false
       max-parallel: 3
       matrix:
-        source: [baseline, candidate]
+        source: ${{ fromJSON(needs.request.outputs.phase == 'candidate-spill' && '["candidate"]' || '["baseline","candidate"]') }}
         mode: [normal, asan-ubsan, tsan]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -144,20 +144,24 @@ jobs:
 
   native-spill-aggregate:
     needs: [request, native-spill]
-    if: always() && needs.request.outputs.phase == 'native-science'
+    if: always() && (needs.request.outputs.phase == 'native-science' || needs.request.outputs.phase == 'candidate-spill')
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - name: Require every original baseline and candidate spill control
+      - name: Require every original spill control requested by this phase
         env:
           NEEDS_JSON: ${{ toJSON(needs) }}
+          SPILL_PHASE: ${{ needs.request.outputs.phase }}
         run: |
           python3 - <<'PY'
           import json, os
           needs = json.loads(os.environ['NEEDS_JSON'])
           assert set(needs) == {'request', 'native-spill'}
           assert all(row['result'] == 'success' for row in needs.values()), needs
-          print('All six original spill controls passed; other scientific and admission gates remain independent')
+          phase = os.environ['SPILL_PHASE']
+          assert phase in {'native-science', 'candidate-spill'}
+          count = 3 if phase == 'candidate-spill' else 6
+          print(f'All {count} original spill controls passed; other scientific and admission gates remain independent')
           PY
 
   stage-lfs:

@@ -57,6 +57,17 @@ def verdict(raw, returncode):
         "historical_failure_waived": False}
 
 
+
+def validate_spill_scope(request, source_role):
+    relay.validate_request(request)
+    relay.require(request["phase"] in {"native-science", "candidate-spill"},
+                  "Spill execution was not requested")
+    relay.require(source_role in {"baseline", "candidate"}
+        and (request["phase"] == "native-science" or source_role == "candidate"),
+        "Candidate-only spill phase cannot rerun the frozen baseline")
+    relay.require(request["source"] != BASELINE_SOURCE, "Candidate and historical baseline must be distinct")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--request", type=Path, required=True)
@@ -66,8 +77,7 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     request = relay.validate_request(relay.strict_json(args.request))
-    relay.require(request["phase"] == "native-science", "Spill execution was not requested")
-    relay.require(request["source"] != BASELINE_SOURCE, "Candidate and historical baseline must be distinct")
+    validate_spill_scope(request, args.source_role)
     relay.require(os.environ.get("GITHUB_REPOSITORY") == relay.REPOSITORY
         and os.environ.get("GITHUB_REF") == "refs/heads/" + relay.RELAY_BRANCH
         and os.environ.get("GITHUB_EVENT_NAME") == "push", "Actual relay execution route differs")
