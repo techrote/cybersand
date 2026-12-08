@@ -366,10 +366,10 @@ def metadata(args):
     require(report["status"] == "passed", report.get("error", "metadata failed"))
 
 
-def owned_metadata(args, out, label, mode):
+def owned_metadata(args, out, label, mode, *, script_path=None):
     directory = out / "metadata" / label
     directory.mkdir(parents=True, exist_ok=False)
-    command = [sys.executable, str(Path(__file__).resolve()), mode,
+    command = [sys.executable, str(script_path or Path(__file__).resolve()), mode,
                "--expected-source", args.expected_source, "--candidate-source", args.candidate_source,
                "--candidate-run", str(args.candidate_run), "--candidate-attempt", str(args.candidate_attempt),
                "--platform", args.platform, "--output", str(directory)]
@@ -400,7 +400,8 @@ def owned_metadata(args, out, label, mode):
     return report
 
 
-def run(args):
+def run(args, *, metadata_owner=None):
+    metadata_owner = metadata_owner or owned_metadata
     out, acquired = args.output.resolve(), args.acquired.resolve()
     out.mkdir(parents=True, exist_ok=False)
     report = {"schema": "cybersand.original-megatransect-pinned-native-abba.v1", "status": "running",
@@ -411,7 +412,7 @@ def run(args):
     target = ROOT / "godot/addons/cybersand_native/bin" / native_runtime.NAMES[args.platform]
     original_native = None
     try:
-        prepared = owned_metadata(args, out, "00-prepare", "prepare")
+        prepared = metadata_owner(args, out, "00-prepare", "prepare")
         report["prepared"] = prepared
         initial = prepared["source_identity"]
         manifests = {arm: prepared["runtime_custody"][arm]["native"]["manifest"] for arm in ("B", "C")}
@@ -432,7 +433,7 @@ def run(args):
         require(not failed and process.get("natural_completion") is True, "Original import did not pass")
         case = runner.Case("original_megatransect_native_abba", ("--script", str(ROOT / OBSERVER)), 1200.0, 240.0, False)
         for index, arm in enumerate(report["order"], 1):
-            observed = owned_metadata(args, out, f"{index}-before", "guard")["source_identity"]
+            observed = metadata_owner(args, out, f"{index}-before", "guard")["source_identity"]
             require(observed == initial, "Source and complete native inputs changed before arm")
             directory = out / f"{index}-{arm}"
             directory.mkdir()
@@ -451,7 +452,7 @@ def run(args):
                    "log_sha256": sha(directory / process["log"]), "profile_roots": {key: env[key] for key in PROFILE_KEYS}}
             report["arms"].append(row)
             save(out / "receipt.json", report)
-            observed = owned_metadata(args, out, f"{index}-after", "guard")["source_identity"]
+            observed = metadata_owner(args, out, f"{index}-after", "guard")["source_identity"]
             require(observed == initial, "Source and complete native inputs changed during arm")
             row["accepted"] = not failed and process.get("natural_completion") is True and process.get("returncode") == 0
             try:
