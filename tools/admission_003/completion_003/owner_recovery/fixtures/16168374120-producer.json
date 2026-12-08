@@ -1,0 +1,156 @@
+{
+  "id": 147472117607,
+  "run_id": 48064864448,
+  "workflow_name": "Admission 003 completion 002 scoped candidate qualification",
+  "head_branch": "codex/admission-003-completion-002",
+  "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48064864448",
+  "run_attempt": 1,
+  "node_id": "CR_kwDOUHiL-88AAAAiVgXvZw",
+  "head_sha": "2d017008a96ad3878d8544fde251c521aed63e1a",
+  "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/147472117607",
+  "html_url": "https://github.com/techrote/cybersand/actions/runs/48064864448/job/147472117607",
+  "status": "completed",
+  "conclusion": "success",
+  "created_at": "2026-12-08T12:56:47Z",
+  "started_at": "2026-12-08T12:56:50Z",
+  "completed_at": "2026-12-08T13:02:21Z",
+  "name": "windows x86_64",
+  "steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1,
+      "started_at": "2026-12-08T12:56:51Z",
+      "completed_at": "2026-12-08T12:56:52Z"
+    },
+    {
+      "name": "Check out exact source",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2,
+      "started_at": "2026-12-08T12:56:52Z",
+      "completed_at": "2026-12-08T12:57:17Z"
+    },
+    {
+      "name": "Check focused selector against real registry before expensive compilation",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3,
+      "started_at": "2026-12-08T12:57:17Z",
+      "completed_at": "2026-12-08T12:57:18Z"
+    },
+    {
+      "name": "Acquire exact committed Windows Rapier once for this attempt",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4,
+      "started_at": "2026-12-08T12:57:18Z",
+      "completed_at": "2026-12-08T12:57:20Z"
+    },
+    {
+      "name": "Verify required host tools",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5,
+      "started_at": "2026-12-08T12:57:20Z",
+      "completed_at": "2026-12-08T12:57:20Z"
+    },
+    {
+      "name": "Install pinned SCons",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6,
+      "started_at": "2026-12-08T12:57:20Z",
+      "completed_at": "2026-12-08T12:57:25Z"
+    },
+    {
+      "name": "Check out exact godot-cpp source",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7,
+      "started_at": "2026-12-08T12:57:25Z",
+      "completed_at": "2026-12-08T12:57:27Z"
+    },
+    {
+      "name": "Prepare exact LLVM-MinGW",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 8,
+      "started_at": "2026-12-08T12:57:27Z",
+      "completed_at": "2026-12-08T12:57:33Z"
+    },
+    {
+      "name": "Record bounded Windows dependency compilation capacity",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 9,
+      "started_at": "2026-12-08T12:57:33Z",
+      "completed_at": "2026-12-08T12:57:33Z"
+    },
+    {
+      "name": "Build Windows godot-cpp and CyberSand extension",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 10,
+      "started_at": "2026-12-08T12:57:33Z",
+      "completed_at": "2026-12-08T13:02:12Z"
+    },
+    {
+      "name": "Stage exact-source Windows GDExtension candidate",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 11,
+      "started_at": "2026-12-08T13:02:12Z",
+      "completed_at": "2026-12-08T13:02:12Z"
+    },
+    {
+      "name": "Retain source-matched Windows GDExtension candidate",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 12,
+      "started_at": "2026-12-08T13:02:12Z",
+      "completed_at": "2026-12-08T13:02:14Z"
+    },
+    {
+      "name": "Retain original Windows Rapier acquisition and exact payload",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 13,
+      "started_at": "2026-12-08T13:02:14Z",
+      "completed_at": "2026-12-08T13:02:16Z"
+    },
+    {
+      "name": "Retain compiler process timing and original logs",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 14,
+      "started_at": "2026-12-08T13:02:16Z",
+      "completed_at": "2026-12-08T13:02:17Z"
+    },
+    {
+      "name": "Post Check out exact source",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 28,
+      "started_at": "2026-12-08T13:02:17Z",
+      "completed_at": "2026-12-08T13:02:18Z"
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 29,
+      "started_at": "2026-12-08T13:02:18Z",
+      "completed_at": "2026-12-08T13:02:18Z"
+    }
+  ],
+  "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/147472117607",
+  "labels": [
+    "ubuntu-24.04"
+  ],
+  "runner_id": 1000201889,
+  "runner_name": "GitHub Actions 1000201889",
+  "runner_group_id": 0,
+  "runner_group_name": "GitHub Actions"
+}
