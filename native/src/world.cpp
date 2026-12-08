@@ -5686,9 +5686,15 @@ void World::copy_render_cells(RectI64 region, std::span<std::uint8_t> destinatio
         region.y > std::numeric_limits<std::int64_t>::max() - (region.height - 1)) {
         throw std::overflow_error("render region exceeds signed coordinate range");
     }
-    // One chunk lookup per row run; a non-resident chunk reads as Empty with zero state.
-    const auto empty_state =
-        project_visual_state(Material::Empty, 0, 0, config_.water_experiment_policy);
+    // Empty always projects to the same two zero bytes, independently of its
+    // stored state/epoch and the Water policy. The owner-maintained count is
+    // authoritative only outside a tick and after a successful effect merge.
+    // Failed/in-progress diagnostic reads keep the literal resident-cell path.
+    static_assert(static_cast<std::uint8_t>(Material::Empty) == 0U);
+    static_assert(kVisualStateSources[static_cast<std::size_t>(Material::Empty)] ==
+                  VisualStateSource::Zero);
+    const bool empty_count_authoritative = !tick_in_progress_ && !tick_failed_;
+    // One chunk lookup per row run; no chunk is allocated by this observation.
     for (std::int64_t row = 0; row < region.height; ++row) {
         auto* output = destination.data() + static_cast<std::size_t>(row) * stride_bytes;
         const auto world_y = region.y + row;
@@ -5701,13 +5707,14 @@ void World::copy_render_cells(RectI64 region, std::span<std::uint8_t> destinatio
                 region.width - processed,
                 static_cast<std::int64_t>(config_.chunk_size - first.local_x));
             auto* out = output + static_cast<std::size_t>(processed) * 2U;
+            if (chunk == nullptr ||
+                (empty_count_authoritative && chunk->non_empty_cell_count == 0U)) {
+                std::fill_n(out, static_cast<std::size_t>(run) * 2U, std::uint8_t{0});
+                processed += run;
+                continue;
+            }
             for (std::int64_t offset = 0; offset < run; ++offset) {
                 const auto byte = static_cast<std::size_t>(offset) * 2U;
-                if (chunk == nullptr) {
-                    out[byte] = static_cast<std::uint8_t>(Material::Empty);
-                    out[byte + 1U] = empty_state;
-                    continue;
-                }
                 const auto& cell = chunk->cells[first.index + static_cast<std::size_t>(offset)];
                 const auto material = cell.material_value();
                 out[byte] = static_cast<std::uint8_t>(material);
