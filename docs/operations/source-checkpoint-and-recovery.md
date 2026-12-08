@@ -4,11 +4,37 @@ status: Current
 document-kind: guide
 scope: Actual local Git roots, preserved baseline, recovery boundaries and source-versus-artifact identity
 canonical-for: [source-identity, local-checkpoints, recovery-coverage]
-last-reviewed: 2026-10-25
+last-reviewed: 2026-12-08
 related-documents: [local-build-and-validation.md, ../reference/validation-evidence.md]
 ---
 
 # Source checkpoint and recovery
+
+## Admission003 completion002 recovery route — 2026-12-08
+
+The live PR966 head is the authoritative candidate; read it together with its
+Git tree and exact workflow run/job/attempt identities. The
+[dated evidence boundary](../reference/validation-evidence.md#admission003-completion002-evidence-boundary--2026-12-08)
+preserves earlier sources and failures. Later source changes renew affected
+freshness; a local patch, equal compiled inputs or a successful earlier
+evaluator does not silently qualify a new head.
+
+The owner packet is prepared by
+[owner_batch.py](../../tools/admission_003/completion_002/qualification/owner_batch.py)
+only after the exact candidate evaluator is available. It binds source/tree,
+engine/native/Rapier/package hashes, supplied launchers, short/spaced extraction,
+seven-variable fresh profiles, literal Main60/portable90/Mature1200 predicates
+and complete raw return custody. The batch retains original verdicts and
+adds independent natural-completion checks; it cannot infer physical adapter
+acceptance or global driver-cache coldness. No operation in that packet makes
+the PR Ready or merges it.
+
+Recoverable mission bundles carry an explicit prerequisite commit, binary-capable
+format patches, complete changed source and SHA256 membership records. Apply
+them in an isolated checkout, verify the reconstructed tree, then use the
+[source-leased workflow relay](../../tools/admission_003/completion_002/qualification/workflow_relay.py)
+and unchanged original publication tools. Preserve failed and contradictory
+observations with their original source identities.
 
 ## Trial successor correction after accepted App — 2026-10-25
 

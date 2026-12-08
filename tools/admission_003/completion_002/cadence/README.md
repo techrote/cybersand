@@ -25,8 +25,20 @@ retirement. The retained original process owner supplies Linux subreaper and
 Windows Job ownership, cancellation handling and cleanup. Unexpected source
 edits fail instead of being overwritten. The diagnostic native build uses the
 unchanged original `native_compile_seconds` policy (3600 seconds);
-benchmark compilation has 180seconds. Fund this as a separate diagnostic job,
+benchmark compilation has 180 seconds and read-only import inspection has
+30 seconds. The helper uses the production script's `-static` link policy. Its
+authenticated PE import log must contain only the Windows system/CRT imports
+accepted by the source reader; cross-compiler C++ and unwind DLL dependencies
+are refused before publication. The Windows consumer rechecks that bound log.
+Fund this as a separate diagnostic job,
 with setup and cleanup inside the hosted 360-minute ceiling.
+
+Run `47979551873` stopped before engine execution on cross-platform manifest
+path separators; `47981415742` passed that guard but its helper failed to load
+with `0xC0000135`. The latter's actual PE imports included `libc++.dll` and
+`libunwind.dll`. Both are retained failed diagnostic runs. These repairs require
+a new producer and real Windows execution; they are not cadence measurements or
+production admission.
 
 Publish `diagnostic-provenance.json`, its DLL, benchmark executable and build
 logs as a separate diagnostic artifact. This is never a production

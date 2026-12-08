@@ -349,8 +349,10 @@ class ExecutionTests(unittest.TestCase):
 
 
 class MaterialDomainScopeTests(unittest.TestCase):
+    MASK_NAMES = {f"test_palette_material_domain_masks_batch{batch}_render": batch
+                  for batch in range(1, 6)}
     NAMES = {"test_presentation_material_domain", "test_palette_material_domain",
-             "test_palette_material_domain_render", "test_palette_material_domain_masks_render"}
+             "test_palette_material_domain_render", *MASK_NAMES}
 
     def test_all_added_populations_are_registered_on_both_platforms(self):
         cases = subject.runner.discover_cases()
@@ -361,9 +363,11 @@ class MaterialDomainScopeTests(unittest.TestCase):
             self.assertEqual(case.requires_display, case.name.endswith("_render"))
             self.assertEqual(case.timeout, 1200.0)
             expected = (("--script", "res://tests/test_palette_material_domain_render.gd", "--",
-                         "--material-domain-mask-coverage") if case.name.endswith("_masks_render")
+                         "--material-domain-mask-coverage", "--material-domain-mask-batch=" + str(self.MASK_NAMES[case.name]))
+                        if case.name in self.MASK_NAMES
                         else ("--script", "res://tests/" + case.name + ".gd"))
             self.assertEqual(case.flags, expected)
+        self.assertNotIn("test_palette_material_domain_masks_render", {case.name for case in cases})
 
     def test_complete_windows_shards_include_new_controls_once_without_opening_other_pixel_scope(self):
         cases = subject.runner.discover_cases()
@@ -383,7 +387,7 @@ class MaterialDomainScopeTests(unittest.TestCase):
     def test_registered_pixel_case_selects_actual_windows_angle_and_retains_linux_graphics(self):
         cases = [case for case in subject.runner.discover_cases()
                  if case.name in self.NAMES and case.requires_display]
-        self.assertEqual(len(cases), 2)
+        self.assertEqual(len(cases), 6)
         for case in cases:
             windows_command = subject.runner.case_command("pinned-godot", case, platform="win32")
             self.assertNotIn("--headless", windows_command)

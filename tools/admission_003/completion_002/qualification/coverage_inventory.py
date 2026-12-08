@@ -39,7 +39,7 @@ WORKFLOWS = (
     "cumulative-runtime-delivery-001.yml", "cumulative-production-published-runtime.yml",
     "cumulative-delivery-provenance-003.yml", "issue49-water-apparatus.yml",
     "documentation.yml", "native.yml", "gdextension.yml",
-    "admission-003-completion-002.yml",
+    "admission-003-completion-002.yml", "admission-003-cadence-002.yml",
 )
 
 
@@ -193,13 +193,14 @@ def load_inventory(manifest_path, custody):
     return runs, issues
 
 
-def describe_jobs(original, plans, runs, source, tree, custody, native_families=()):
+def describe_jobs(original, plans, runs, source, tree, custody, native_families=(), additional_names=()):
     old = {row["name"]: row for row in original}
     expected = set(old)
     for platform, plan in plans.items():
         expected.update(f"full-godot / {platform} regression shard {index}"
                         for index in range(plan["shard_count"]))
     expected.update("full-native / Native family / " + family for family in native_families)
+    expected.update(additional_names)
     full_runs = [record for record in runs if record["run"].get("path", "").split("@", 1)[0]
                  == ".github/workflows/cumulative-foundation-full-002.yml"]
     rows = []
@@ -231,6 +232,96 @@ def describe_jobs(original, plans, runs, source, tree, custody, native_families=
                      "current_observations": observations,
                      "terminal_status": "observed; original readers required" if observations else "not_observed"})
     return rows
+
+
+def additional_full_jobs(repo, loader):
+    """Literal reusable additions supplement both original dynamic planners."""
+    import yaml
+    directory = repo / ".github/workflows"
+    workflow = yaml.load((directory / "cumulative-foundation-full-002.yml").read_text(), Loader=loader)
+    names = []
+    for caller, value in workflow["jobs"].items():
+        if caller in {"full-godot", "full-native"} or "uses" not in value:
+            continue
+        relative = value["uses"]
+        require(relative.startswith("./.github/workflows/"), "Unresolved external full-suite addition")
+        path = (repo / relative).resolve(strict=True)
+        require(path.parent == directory.resolve(), "Reusable workflow escaped source registration")
+        child = yaml.load(path.read_text(), Loader=loader)
+        for job, registration in child["jobs"].items():
+            require("strategy" not in registration and "uses" not in registration,
+                    "Added dynamic reusable job requires a source-derived planner")
+            name = str(value.get("name", caller)) + " / " + str(registration.get("name", job))
+            require("${{" not in name, "Added job name requires dynamic expansion")
+            names.append(name)
+    return names
+
+
+def all_execution_rows(runs, source, tree, custody):
+    """Every literal job/attempt, including scoped runs and retained failures."""
+    rows = []
+    for record in runs:
+        run = record["run"]
+        for job in record["jobs"]:
+            platforms = {family for label in job.get("labels", [])
+                         for prefix, family in (("ubuntu-", "linux"), ("windows-", "windows"), ("macos-", "macos"))
+                         if label.startswith(prefix)}
+            rows.append({"candidate": job.get("head_sha", run.get("head_sha")),
+                "candidate_tree": run.get("head_commit", {}).get("tree_id"),
+                "current_candidate": source, "current_tree": tree,
+                "workflow": run.get("path"), "workflow_id": run.get("workflow_id"),
+                "run_id": run["id"], "job_id": job["id"], "attempt": job["run_attempt"],
+                "name": job["name"], "event": run.get("event"), "branch": run.get("head_branch"),
+                "run_status": run.get("status"), "run_conclusion": run.get("conclusion"),
+                "status": job.get("status"), "terminal_status": job.get("conclusion"),
+                "started_at": job.get("started_at"), "completed_at": job.get("completed_at"),
+                "runner_labels": job.get("labels", []), "runner_name": job.get("runner_name"),
+                "platform": next(iter(platforms)) if len(platforms) == 1 else None,
+                "platform_scope": "API runner platform; cross-compiled target is not inferred",
+                "actual_execution_key": list(custody.execution_key(job)),
+                "is_first_exposure_of_execution": job["id"] in record.get("actual_execution_ids", []),
+                "scope": "Literal API job state; original case receipts and real aggregate remain required",
+                "freshness": "API source matches; checkout/runtime proof still required"
+                    if job.get("head_sha") == source else "historical source; no current-source admission",
+                "skip_reason": "API supplies no reason; inspect exact source/event predicate"
+                    if job.get("conclusion") == "skipped" else None,
+                "artifact_sha256": None,
+                "artifact_binding": "Run-level artifact inventory is retained separately; no invented job/artifact join",
+                "contradictory_terminal_state": job.get("conclusion") is not None and job.get("status") != "completed",
+                "failed_steps": [step for step in job.get("steps", []) if step.get("conclusion") == "failure"]})
+    return rows
+
+
+def all_artifact_rows(runs, source):
+    return [{"artifact_id": item["id"], "name": item.get("name"),
+        "run_id": record["run"]["id"], "observed_run_attempt": record["run"]["run_attempt"],
+        "source": item.get("workflow_run", {}).get("head_sha"),
+        "bytes": item.get("size_in_bytes"), "artifact_sha256": item.get("digest"),
+        "expired": item.get("expired"), "created_at": item.get("created_at"),
+        "freshness": "API source matches; bytes and original producer still need verification"
+            if item.get("workflow_run", {}).get("head_sha") == source else "historical source",
+        "scope": "API archive identity only; downloaded evidence custody is separate"}
+        for record in runs for item in record["artifacts"]]
+
+
+def windows_domain_registration(repo, source, tree, loader):
+    import yaml
+    workflow = repo / ".github/workflows/cumulative-foundation-full-002.yml"
+    population = repo / "native/tests/test_presentation_material_domain.cpp"
+    data = yaml.load(workflow.read_text(), Loader=loader)
+    name = "Build and execute complete immutable material-domain oracle with hosted MSVC"
+    steps = data["jobs"].get("native-windows-source", {}).get("steps", [])
+    matching = [step for step in steps if step.get("name") == name]
+    if not matching and not population.is_file():
+        return []
+    require(len(matching) == 1 and population.is_file(), "Ambiguous Windows material-domain registration")
+    return [{"target": name, "platform": "windows", "job": "native-windows-source",
+        "definition": workflow.relative_to(repo).as_posix(), "definition_sha256": digest(workflow),
+        "registration": matching[0], "population": population.relative_to(repo).as_posix(),
+        "population_sha256": digest(population), "terminal_status": "not_observed",
+        "scope": "Mandatory added original full-workflow MSVC oracle; Linux sanitizer credit remains separate",
+        "source": source, "tree": tree, "run_id": None, "job_id": None, "attempt": None,
+        "artifact_sha256": None, "freshness": "Current-source registration only", "skip_reason": None}]
 
 
 def main(argv=None):
@@ -277,7 +368,9 @@ def main(argv=None):
     runs, issues = load_inventory(args.observations.resolve() if args.observations else None, custody)
     cases = describe_cases(original_cases, plans)
     jobs = describe_jobs(original_jobs, plans, runs, args.expected_source, args.expected_tree, custody,
-                         native_plan["families"])
+                         native_plan["families"], additional_full_jobs(repo, scheduling_inventory.WorkflowLoader))
+    executions = all_execution_rows(runs, args.expected_source, args.expected_tree, custody)
+    artifacts = all_artifact_rows(runs, args.expected_source)
     workflow_inventory = []
     for name in WORKFLOWS:
         path = repo / ".github/workflows" / name
@@ -296,7 +389,10 @@ def main(argv=None):
             "case_changes": dict(Counter(row["descriptor_state"] for row in cases)),
             "native_family_count": len(native_plan["families"]),
             "native_command_count": sum(len(row["commands"]) for row in native_plan["families"].values()),
-            "observed_runs": len(runs)},
+            "observed_runs": len(runs), "observed_jobs_all_workflows": len(executions),
+            "observed_artifacts": len(artifacts),
+            "literal_job_conclusions": dict(Counter(str(row["terminal_status"]) for row in executions)),
+            "contradictory_terminal_jobs": sum(row["contradictory_terminal_state"] for row in executions)},
         "source_plan_sha256": digest(plan_path), "workflows": workflow_inventory,
         "native_plan_sha256": digest(native_plan_path),
         "native_commands": [{"family": family, "case": command["label"], "registration": command,
@@ -317,12 +413,16 @@ def main(argv=None):
             "run_id": None, "job_id": None, "attempt": None, "artifact_sha256": None,
             "freshness": "Current-source registration only", "skip_reason": None}
             for target in ("presentation-domain-test", "presentation-domain-sanitize")
-            if (repo / "native/tests/test_presentation_material_domain.cpp").is_file()],
+            if (repo / "native/tests/test_presentation_material_domain.cpp").is_file()]
+            + windows_domain_registration(repo, args.expected_source, args.expected_tree, scheduling_inventory.WorkflowLoader),
         "intake_manifest_sha256": INTAKE_MANIFEST_SHA256,
         "intake_manifest_authentication": "Matches owner-attached external SHA256 receipt",
         "runtime_bytes_excluded_from_plan_semantics": {name: digest(repo / name) for name in RUNTIME_PATHS if (repo / name).is_file()},
         "runtime_qualification": False,
-        "jobs": jobs, "cases": cases, "raw_observations": runs, "issues": issues}
+        "generator": {"path": "tools/admission_003/completion_002/qualification/coverage_inventory.py",
+            "sha256": digest(Path(__file__).resolve()), "candidate_checkout": str(repo)},
+        "jobs": jobs, "cases": cases, "execution_jobs": executions, "artifacts": artifacts,
+        "raw_observations": runs, "issues": issues}
     (output / "coverage.json").write_text(json.dumps(report, indent=2, sort_keys=True, allow_nan=False) + "\n")
     print(json.dumps(report["summary"], sort_keys=True))
     print("HOLD: this inventory does not grant admission or replace original aggregate readers")

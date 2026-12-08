@@ -40,6 +40,12 @@ def authenticate_diagnostic(directory, source):
         entry = value[key]
         require(Path(entry["file"]).name == entry["file"], "Diagnostic artifact member escaped")
         require(runner.sha256(directory / entry["file"]) == entry["sha256"], "Diagnostic binary changed")
+    benchmark = value["benchmark"]
+    require(benchmark.get("import_log") == "benchmark-imports.log", "Helper import evidence member differs")
+    imported = directory / benchmark["import_log"]
+    require(runner.sha256(imported) == benchmark.get("import_log_sha256")
+        and instrument.helper_imports(imported.read_text()) == benchmark.get("imports"),
+        "Helper loader dependencies differ from the authenticated build")
     return value
 
 
@@ -60,7 +66,8 @@ def overhead(executable, directory, base):
             result=owned_call.execute(command,cwd=ROOT,env=environment,log=log,timeout=30)
             row = {"label":label,"enabled":enabled,"synthetic_work_usec":work,"command":command,
                 "process":result}
-            require(result["returncode"]==0 and not result["timed_out"] and not result["had_survivors"], "Overhead helper failed")
+            require(result["returncode"]==0 and not result["timed_out"] and not result["had_survivors"],
+                    "Overhead helper failed: returncode=" + str(result["returncode"]) + "; receipt=" + str(log.with_suffix(".process.json")))
             row["benchmark"] = json.loads(log.read_text())
             require(row["benchmark"].get("poll_usec") == 250, "Unchanged polling request differs")
             if enabled:

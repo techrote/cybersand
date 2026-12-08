@@ -1,9 +1,9 @@
 {
-  "checkpoint": "ADMISSION-003-COMPLETION-002 candidate4",
-  "application_parent_commit": "346fa1efd497fa75455ee7eeb9c7d78f80724fb2",
-  "application_parent_tree": "2be73a2e774f842a3d2ff8b2dc550a451ed32fff",
-  "purpose": "Produce new exact-source pinned native and application artifacts and the original portable evaluator; retain original independent archive, extracted-registry and60/90 installed-world gates. Committed input selection is separately qualified, and fresh input custody is not final publication or owner acceptance.",
+  "checkpoint": "ADMISSION-003-COMPLETION-002 candidate5",
+  "application_parent_commit": "7576cf6b485b7390299411f6addf0335f212a2e2",
+  "application_parent_tree": "3b72aa0a8d02fcb7c243e430d74721ff5b164b0f",
+  "purpose": "Renew unchanged original complete/source-selected application qualification after repairing the platform registration assertion for all five existing mask batches. Preserve original populations, thresholds and failures. The isolated cadence helper has static compiler-runtime linkage and source-bound PE import guards after its retained clean-host dependency failure. Gameplay and production cadence are unchanged; full numerical, Mature, portable, publication and physical prerequisites remain independent.",
   "disposition": "Experimental / Draft / HOLD",
   "source": "Every receipt must identify workflow github.sha; parent identities are comparison anchors only. No earlier receipt qualifies this source.",
-  "requested_utc": "2026-12-08T03:46:06.271807+00:00"
+  "requested_utc": "2026-12-08T04:07:42.341625+00:00"
 }

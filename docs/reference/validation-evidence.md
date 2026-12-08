@@ -4,11 +4,56 @@ status: Current
 document-kind: reference
 scope: Dated source and runtime evidence with platform, artifact identity, coverage and missing gates
 canonical-for: [validation-results, platform-evidence, historical-evidence-boundaries]
-last-reviewed: 2026-11-28
+last-reviewed: 2026-12-08
 related-documents: [../operations/testing-validation-and-replay.md, level-saves-and-replay.md, ../audits/m11/README.md, ../operations/development-claims-remediation-programme.md, ../audits/2026-10-25-lcb002-pressure-variants.md]
 ---
 
 # Validation evidence ledger
+
+## Admission003 completion002 evidence boundary — 2026-12-08
+
+[PR966](https://github.com/techrote/cybersand/pull/966) remains Experimental,
+Draft and HOLD. Original P5 at `8a1c235842dc52fdd2929f631d81820d4d37348d`
+ended with 97 successful, four failed and three legitimately skipped jobs;
+its liquid crash, Mature timeouts and rejected aggregates remain historical
+failures. Original 1,328 descriptors are preserved coverage identities, not a
+ceiling for later registrations.
+
+At `346fa1efd497fa75455ee7eeb9c7d78f80724fb2` / tree
+`2be73a2e774f842a3d2ff8b2dc550a451ed32fff`, [preflight47975017184](https://github.com/techrote/cybersand/actions/runs/47975017184)
+completed all nine original jobs successfully. Independent raw readback joined
+the extracted registry, all 2,886 payload hashes and the inner evaluator archive
+`d121685f9edf852cba5e6fc9357967c881884a7a0aad293f6adc25a5f0b8a8b6`
+(110,379,452 bytes). Supplied short/spaced Workbench launchers naturally exited
+at 51.031/44.735 seconds under the original 90-second limit; requested generation2
+returned at 32.376/31.923 seconds. These were hosted ANGLE/WARP observations with
+the production owner enabled, not physical GPU or driver-cache coldness credit.
+
+The same source's [scoped47974867258](https://github.com/techrote/cybersand/actions/runs/47974867258)
+retains strict 106 rows/212 comparisons and three natural 86-assertion liquid
+exits per platform. Linux Mature completed in 862.384 seconds; separate-host
+Windows ON/OFF arms completed in 1,123.466/1,161.157 seconds. Default Windows
+Mature timed out at 1,200.123 seconds, and the original complete Windows run
+also timed out at 1,200.010 seconds. These host differences do not establish
+causation. Original sampling on an isolated job and the former monolithic
+26-mask case also failed on that source; earlier successes do not erase them.
+
+Later source `7576cf6b485b7390299411f6addf0335f212a2e2` / tree
+`3b72aa0a8d02fcb7c243e430d74721ff5b164b0f` received fresh original and scoped
+execution. Its isolated sampling passed all 4/24 cases. Full Linux execution
+was blocked by an obsolete registration assertion that still named the old
+single mask case; that failure and its rejecting aggregate remain retained.
+The corrected assertion requires every new batch and the unchanged platform,
+ANGLE and watchdog predicates. Every successor needs its own renewed coverage.
+
+Use the [source-derived coverage inventory](../../tools/admission_003/completion_002/qualification/coverage_inventory.py)
+for original/current descriptors and literal run/job/attempt/artifact states.
+[Original workflow relay](../../tools/admission_003/completion_002/qualification/workflow_relay.py)
+separates fresh production, committed-selection input qualification and the
+original eight-path publication frontier. Selected-input custody does not
+qualify a fresh final source. Required downstream failures override producer
+success; physical Windows/TITAN, 1080p frame tails, cache comparisons and final
+source acceptance remain independent prerequisites.
 
 ## Mixed Actor Workshop on the target machine — 2026-11-28
 

@@ -58,13 +58,26 @@ Godot object, mutable pointer or worker authority. Proof capacity remains
 identities with at most 31 variants each. Existing presentation and 32,768 rectangle
 caps remain unchanged.
 
+Repeated binding may reuse an already observed program only after the complete
+live sampler, history, domain, policy, ownership and callback checks still pass.
+The exact retained material/source/variant/driver identities avoid redundant
+source hashing and selector reconstruction. Transferring a certificate to a
+different material first restores the old consumer and refuses that call; a
+later explicit call must admit the new consumer from the beginning. See the
+[binding reuse and transfer proof](../../tools/admission_003/completion_002/presentation/BIND-REUSE.md).
+This reduces measured guard work; it does not establish a whole-frame benefit.
+
 ## Consequences and qualification
 
 Shader provenance identifies the bounded-crossfade rendering contract separately
 from the actual specialization, absent-family bits and complete program hash.
 All original material, numerical, sampling, history, Main, launcher, Mature,
 native/sanitizer/scientific, application and publication gates remain required.
-The additional 31-mask population supplements the original controls.
+The original 59 rendered controls and five additional batches of 6/5/5/5/5
+preserve all 26 additional cases, including unspecialized mask-zero fallback.
+Together they cover every supported nonzero mask. Each batch retains the
+original 1,200-second graphical limit and global input ordinal. The earlier
+single 26-case timeout remains a failed historical execution.
 
 Post-cold diagnostics may inspect only their own naturally terminated process's
 sealed cache and observed compiler. Separate D3DCompile/device/shader timings

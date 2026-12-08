@@ -55,6 +55,20 @@ class PollDiagnosticControls(unittest.TestCase):
         self.assertTrue(all("\\" not in path for path in observed))
         with patch.object(instrument,"digest",return_value="0"*64):
             self.assertNotEqual(instrument.observer_inputs(windows_root,windows_files),expected)
+    def test_helper_has_no_unshipped_cross_compiler_dll_dependencies(self):
+        command=instrument.helper_command("pinned-llvm-mingw-g++",self.root/"probe.exe")
+        self.assertEqual(command[0],"pinned-llvm-mingw-g++")
+        self.assertIn("-static",command)
+        self.assertIn(str(instrument.ROOT/"native/bench/worker_poll_wait.cpp"),command)
+        good="\tDLL Name: KERNEL32.dll\n\tDLL Name: api-ms-win-crt-runtime-l1-1-0.dll\n"
+        self.assertEqual(instrument.helper_imports(good),["KERNEL32.dll","api-ms-win-crt-runtime-l1-1-0.dll"])
+        # These are the two actual imports of the failed Windows executable
+        # (source7576cf6b, artifact16132552522, NTSTATUS0xC0000135).
+        for missing in ("libc++.dll","libunwind.dll","libwinpthread-1.dll"):
+            with self.subTest(missing=missing),self.assertRaisesRegex(ValueError,"non-system"):
+                instrument.helper_imports(good+"\tDLL Name: "+missing+"\n")
+        for malformed in ("",good+"\tDLL Name: C:\\other.dll\n",good+"\tDLL Name: kernel32.dll\n"):
+            with self.assertRaises(ValueError):instrument.helper_imports(malformed)
     def test_existing_api_failure_and_lifetime_suite_on_instrumented_branch(self):
         original=(instrument.ROOT/"native/tests/test_worker_poll_wait_win32.cpp").read_text()
         source="#include <cstdint>\nstd::uint32_t GetLastError() { return 123; }\n"+original

@@ -5,7 +5,9 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import signal
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -31,6 +33,24 @@ def observer_inputs(root, files):
     # Content bytes remain exact; only repository-relative path separators are
     # canonical, as they are in the Git tree and original artifact manifests.
     return {path.relative_to(root).as_posix(): digest(path) for path in files if path.is_file()}
+
+
+def helper_command(compiler, output):
+    # Match tools/build_native_extension_windows.sh: the clean Windows host
+    # supplies its system CRT, not the cross compiler's libc++/libunwind DLLs.
+    return [compiler, "-std=c++20", "-O3", "-pthread", "-static",
+            str(ROOT / "native/bench/worker_poll_wait.cpp"), "-o", str(output)]
+
+
+def helper_imports(raw):
+    names = re.findall(r"^\s*DLL Name:\s*([A-Za-z0-9_.+-]+)\s*$", raw, re.MULTILINE)
+    require(names and len(names) == raw.count("DLL Name:"), "Helper import table missing or malformed")
+    system = {"kernel32.dll", "kernelbase.dll", "ntdll.dll", "ucrtbase.dll", "msvcrt.dll",
+              "advapi32.dll", "bcrypt.dll", "user32.dll"}
+    require(all(name.lower() in system or re.fullmatch(r"api-ms-win-crt-[a-z0-9-]+\.dll", name.lower())
+                for name in names), "Helper requires non-system loader dependencies: " + ", ".join(names))
+    require(len({name.lower() for name in names}) == len(names), "Duplicate helper imports")
+    return names
 
 
 def patched_header(raw):
@@ -87,14 +107,23 @@ def build(args):
         report["build_process"]=process
         require(process["returncode"]==0 and not process["timed_out"] and not process["had_survivors"], "Pinned diagnostic native build failed")
         compiler = os.environ.get("WINDOWS_CXX", os.environ.get("MINGW_CXX", "x86_64-w64-mingw32-g++"))
-        command = [compiler, "-std=c++20", "-O3", "-pthread", str(ROOT / "native/bench/worker_poll_wait.cpp"),
-                   "-o", str(out / "poll-observer-benchmark.exe")]
+        command = helper_command(compiler, out / "poll-observer-benchmark.exe")
         helper=owned_call.execute(command,cwd=ROOT,env=environment,log=out/"benchmark-build.log",timeout=180)
         report["benchmark_process"]=helper
         require(helper["returncode"]==0 and not helper["timed_out"] and not helper["had_survivors"], "Diagnostic helper build failed")
+        inspector = shutil.which("objdump")
+        require(inspector is not None, "Read-only PE import inspector unavailable")
+        import_log = out / "benchmark-imports.log"
+        inspection = owned_call.execute([inspector, "-p", str(out / "poll-observer-benchmark.exe")],
+            cwd=ROOT, env=environment, log=import_log, timeout=30)
+        report["benchmark_import_process"] = inspection
+        require(inspection["returncode"] == 0 and not inspection["timed_out"] and not inspection["had_survivors"],
+                "Helper import inspection failed")
+        imports = helper_imports(import_log.read_text())
         report.update(status="built", compiler_command=command,
             dll={"file":dll.name,"sha256":digest(dll),"bytes":dll.stat().st_size},
-            benchmark={"file":"poll-observer-benchmark.exe","sha256":digest(out / "poll-observer-benchmark.exe")})
+            benchmark={"file":"poll-observer-benchmark.exe","sha256":digest(out / "poll-observer-benchmark.exe"),
+                "imports":imports,"import_log":"benchmark-imports.log","import_log_sha256":digest(import_log)})
     except Exception as error:
         report.update(status="failed", error=type(error).__name__ + ": " + str(error))
     except BaseException as error:

@@ -13,6 +13,7 @@ import coverage_inventory as coverage
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / "tools/ci"))
 import godot_attempt_custody as custody
+from check_ci_scheduling_policy import WorkflowLoader
 
 
 class CoverageControls(unittest.TestCase):
@@ -102,6 +103,65 @@ class CoverageControls(unittest.TestCase):
         self.assertIn("full-native / Native family / presentation-domain", names)
         self.assertIn("full-native / Native family / native-normal", names)
         self.assertTrue(all(row["terminal_status"] == "not_observed" for row in rows))
+
+    def test_reused_issue49_is_a_required_source_job_beyond_original104(self):
+        directory=self.root/".github/workflows"; directory.mkdir(parents=True)
+        (directory/"cumulative-foundation-full-002.yml").write_text(
+            "jobs:\n  full-godot:\n    uses: ./.github/workflows/gdextension.yml\n"
+            "  full-issue49:\n    uses: ./.github/workflows/issue49-water-apparatus.yml\n")
+        (directory/"issue49-water-apparatus.yml").write_text("jobs:\n  apparatus:\n    runs-on: ubuntu-24.04\n")
+        extra=coverage.additional_full_jobs(self.root,WorkflowLoader)
+        self.assertEqual(extra,["full-issue49 / apparatus"])
+        rows=coverage.describe_jobs([],self.plans,[],"a"*40,"b"*40,custody,additional_names=extra)
+        self.assertIn("full-issue49 / apparatus",{row["name"] for row in rows})
+        (directory/"issue49-water-apparatus.yml").write_text(
+            "jobs:\n  apparatus:\n    strategy:\n      matrix:\n        mode: [one, two]\n")
+        with self.assertRaisesRegex(ValueError,"dynamic"):
+            coverage.additional_full_jobs(self.root,WorkflowLoader)
+
+    def test_all_scoped_jobs_keep_failure_skip_retry_and_artifact_scope(self):
+        self.run["path"]=".github/workflows/admission-003-completion-002.yml"
+        failed=dict(self.job,id=12,run_attempt=2,conclusion="failure",status="in_progress",
+                    started_at="2026-12-01T00:03:00Z",completed_at="2026-12-01T00:04:00Z")
+        skipped=dict(self.job,id=13,name="conditional",conclusion="skipped")
+        path,_=self.inventory([self.job,failed,skipped])
+        runs,_=coverage.load_inventory(path,custody)
+        rows=coverage.all_execution_rows(runs,"c"*40,"d"*40,custody)
+        self.assertEqual([row["terminal_status"] for row in rows],["success","failure","skipped"])
+        self.assertTrue(rows[1]["contradictory_terminal_state"])
+        self.assertEqual(rows[0]["candidate"],"a"*40)
+        self.assertEqual(rows[0]["current_candidate"],"c"*40)
+        self.assertIsNone(rows[0]["artifact_sha256"])
+        self.assertIsNotNone(rows[2]["skip_reason"])
+
+    def test_complete_second_page_is_required_even_for_artifacts(self):
+        path,data=self.inventory()
+        artifacts=[{"id":index,"name":str(index)} for index in range(111)]
+        data["runs"][0]["artifacts"]=[
+            self.bound("artifact-page1.json",{"total_count":111,"artifacts":artifacts[:100]},page=1),
+            self.bound("artifact-page2.json",{"total_count":111,"artifacts":artifacts[100:]},page=2)]
+        path.write_text(json.dumps(data))
+        runs,issues=coverage.load_inventory(path,custody)
+        self.assertEqual(len(runs[0]["artifacts"]),111); self.assertEqual(issues,[])
+        data["runs"][0]["artifacts"].pop(); path.write_text(json.dumps(data))
+        with self.assertRaisesRegex(ValueError,"Incomplete"):
+            coverage.load_inventory(path,custody)
+
+    def test_added_windows_oracle_cannot_vanish_from_registration(self):
+        directory=self.root/".github/workflows"; directory.mkdir(parents=True)
+        population=self.root/"native/tests/test_presentation_material_domain.cpp"
+        population.parent.mkdir(parents=True); population.write_text("// registration fixture\n")
+        workflow=directory/"cumulative-foundation-full-002.yml"
+        workflow.write_text("jobs:\n  native-windows-source:\n    steps:\n"
+            "      - name: Build and execute complete immutable material-domain oracle with hosted MSVC\n"
+            "        run: execute-the-complete-source-oracle\n")
+        rows=coverage.windows_domain_registration(self.root,"a"*40,"b"*40,WorkflowLoader)
+        self.assertEqual(len(rows),1); self.assertEqual(rows[0]["platform"],"windows")
+        self.assertEqual(rows[0]["terminal_status"],"not_observed")
+        self.assertEqual(rows[0]["population_sha256"],coverage.digest(population))
+        workflow.write_text("jobs:\n  native-windows-source:\n    steps: []\n")
+        with self.assertRaisesRegex(ValueError,"Ambiguous"):
+            coverage.windows_domain_registration(self.root,"a"*40,"b"*40,WorkflowLoader)
 
     def test_missing_artifact_inventory_remains_missing(self):
         path, data = self.inventory()

@@ -23,7 +23,7 @@ class DiagnosticWorkflowControls(unittest.TestCase):
         native=policy.watchdog_seconds("native_compile_seconds")
         original=2*(native+policy.watchdog_seconds("terminate_grace_seconds"))+policy.watchdog_seconds("aggregate_headroom_seconds")
         self.assertGreaterEqual(int(steps["Build Windows godot-cpp and CyberSand extension"]["timeout-minutes"])*60,original)
-        diagnostic=native+180+2*900+2*30+policy.watchdog_seconds("aggregate_headroom_seconds")
+        diagnostic=native+180+30+2*900+3*30+policy.watchdog_seconds("aggregate_headroom_seconds")
         self.assertGreaterEqual(int(steps["Build separately identified diagnostic DLL and benchmark"]["timeout-minutes"])*60,diagnostic)
         case=sum(scheduling.case_allowance(t) for t in (1200,1200))+2*900+40+600
         execution=next(s for s in self.workflow["jobs"]["windows-observation"]["steps"] if s["name"].startswith("Observe waits"))
