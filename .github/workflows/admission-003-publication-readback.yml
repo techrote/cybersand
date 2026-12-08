@@ -1,0 +1,150 @@
+name: Admission003 immutable publication readback
+on:
+  push:
+    branches: [codex/admission-003-completion-003-publication-readback]
+    paths:
+      - '.github/workflows/admission-003-publication-readback.yml'
+      - 'tools/admission_003/completion_003/publication/read_staged_publication.py'
+      - 'tools/admission_003/completion_003/publication/test_read_staged_publication.py'
+  workflow_dispatch:
+    inputs:
+      stage_run:
+        description: Actual completed original stage run ID
+        required: true
+        type: string
+      stage_attempt:
+        description: Actual successful original stage attempt
+        required: true
+        type: string
+      stage_source:
+        description: Actual immutable relay source for that stage
+        required: true
+        type: string
+      artifact_id:
+        description: Actual original eight-path stage artifact ID
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: completion003-publication-readback-${{ github.run_id }}
+  cancel-in-progress: false
+jobs:
+  selftests:
+    name: Publication readback adverse controls
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Preserve source text
+        timeout-minutes: 1
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        timeout-minutes: 5
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            .github/workflows
+            tools/ci
+            tools/admission_003/completion_003/publication
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        timeout-minutes: 1
+        with:
+          python-version: '3.12'
+      - name: Reject foreign, tampered, premature and uncertain publication inputs
+        timeout-minutes: 3
+        run: python -B -m unittest discover -s tools/admission_003/completion_003/publication -p test_read_staged_publication.py -v
+      - name: Preserve original provider policy
+        timeout-minutes: 1
+        run: |
+          python -B tools/ci/check_ci_provider_policy.py
+          git diff --check
+  readback:
+    name: Verify stage and prepare immutable Git objects
+    needs: selftests
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+      pull-requests: read
+    # 114 declared step minutes within120. The original Linux owner provides
+    # 4800s plus its unchanged10s cleanup inside84min. Four original provenance
+    # metadata children each retain300s; no application/native build executes.
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      STAGE_RUN: ${{ inputs.stage_run }}
+      STAGE_ATTEMPT: ${{ inputs.stage_attempt }}
+      STAGE_SOURCE: ${{ inputs.stage_source }}
+      STAGE_ARTIFACT: ${{ inputs.artifact_id }}
+    steps:
+      - name: Preserve source and validate actual stage identifiers
+        timeout-minutes: 1
+        run: |
+          git config --global core.autocrlf false
+          python - <<'PY'
+          import os,re
+          assert re.fullmatch(r'[0-9a-f]{40}',os.environ['STAGE_SOURCE'])
+          for key in ('STAGE_RUN','STAGE_ATTEMPT','STAGE_ARTIFACT'):
+              assert re.fullmatch(r'[1-9][0-9]*',os.environ[key])
+          PY
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        timeout-minutes: 5
+        with:
+          ref: ${{ github.sha }}
+          path: observer
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            .github/workflows
+            tools/ci
+            tools/admission_003/completion_003/publication
+      - name: Check out exact qualified application source
+        timeout-minutes: 10
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 75d74b9fe66c85b546d4a29d2137280f036b4fdc
+          path: candidate
+          fetch-depth: 0
+          persist-credentials: false
+          lfs: false
+      - name: Check out the actual original stage relay
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ inputs.stage_source }}
+          path: relay
+          persist-credentials: false
+          lfs: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        timeout-minutes: 1
+        with:
+          python-version: '3.12'
+      - name: Replay source-owned original publication adversaries
+        timeout-minutes: 3
+        working-directory: candidate
+        run: python -B -m unittest discover -s tools/rapier_production -p test_runtime_publication.py -v
+      - name: Authenticate original stage and emit immutable objects only
+        timeout-minutes: 84
+        run: >-
+          python -B observer/tools/admission_003/completion_003/publication/read_staged_publication.py supervise
+          --candidate "$GITHUB_WORKSPACE/candidate" --relay "$GITHUB_WORKSPACE/relay"
+          --expected-source "$GITHUB_SHA" --stage-source "$STAGE_SOURCE"
+          --stage-run "$STAGE_RUN" --stage-attempt "$STAGE_ATTEMPT" --artifact-id "$STAGE_ARTIFACT"
+          --output "$GITHUB_WORKSPACE/build/publication-readback"
+      - name: Retain original ZIP and literal readback without runtime copies
+        if: always()
+        timeout-minutes: 5
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: immutable-publication-readback-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/publication-readback/*.json
+            build/publication-readback/*.log
+            build/publication-readback/*.zip
+            build/publication-readback/immutable-writes/
+            build/publication-readback-outer-owner.json
+          if-no-files-found: error
+          retention-days: 90
