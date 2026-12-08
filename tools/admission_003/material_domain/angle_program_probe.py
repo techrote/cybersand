@@ -208,6 +208,124 @@ def source_identity(expected):
             "diagnostic_inputs": {path: identity(ROOT / path) for path in required}}
 
 
+def build_owned_processes(owner):
+    """Bounded, read-only census of the compiler's Job before owned cleanup.
+
+    A compiler may finish while its own build helper still exists. This is not
+    an application/process admission exemption: only the separate helper
+    BUILD uses this census and the explicit cleanup receipt below.
+    """
+    result = {"scope": "owned build Job only; image path is not an in-memory image hash",
+              "maximum_processes": 64, "processes": [], "complete": False}
+    if os.name != "nt":
+        result["unavailable"] = "Windows Job census unavailable on this supplemental platform"
+        return result
+    from ctypes import wintypes as w
+    class ProcessList(ctypes.Structure):
+        _fields_ = [("assigned", w.DWORD), ("listed", w.DWORD), ("pids", ctypes.c_size_t * 64)]
+    kernel = owner.k
+    kernel.QueryFullProcessImageNameW.argtypes = [w.HANDLE, w.DWORD, w.LPWSTR, ctypes.POINTER(w.DWORD)]
+    kernel.QueryFullProcessImageNameW.restype = w.BOOL
+    kernel.GetExitCodeProcess.argtypes, kernel.GetExitCodeProcess.restype = [w.HANDLE, ctypes.POINTER(w.DWORD)], w.BOOL
+    kernel.IsProcessInJob.argtypes, kernel.IsProcessInJob.restype = [w.HANDLE, w.HANDLE, ctypes.POINTER(w.BOOL)], w.BOOL
+    value = ProcessList()
+    if not kernel.QueryInformationJobObject(owner.job, 3, ctypes.byref(value), ctypes.sizeof(value), None):
+        result["error"] = {"operation": "QueryInformationJobObject", "winerror": ctypes.get_last_error()}
+        return result
+    result.update(assigned=int(value.assigned), listed=int(value.listed))
+    if value.listed > 64 or value.assigned > 64:
+        result["error"] = "Owned build process capacity exceeded"
+        return result
+    for pid in value.pids[:value.listed]:
+        row = {"pid": int(pid)}
+        result["processes"].append(row)
+        handle = kernel.OpenProcess(0x1000, False, pid)  # QUERY_LIMITED_INFORMATION
+        if not handle:
+            row["error"] = {"operation": "OpenProcess", "winerror": ctypes.get_last_error()}
+            continue
+        try:
+            member = w.BOOL()
+            if not kernel.IsProcessInJob(handle, owner.job, ctypes.byref(member)) or not member.value:
+                row["error"] = {"operation": "IsProcessInJob", "winerror": ctypes.get_last_error()}
+                continue
+            row["owned_job_member"] = True
+            code = w.DWORD()
+            if kernel.GetExitCodeProcess(handle, ctypes.byref(code)):
+                row["exit_code"] = int(code.value)
+            else:
+                row["exit_code_error"] = ctypes.get_last_error()
+            path, count = ctypes.create_unicode_buffer(32768), w.DWORD(32768)
+            if kernel.QueryFullProcessImageNameW(handle, 0, path, ctypes.byref(count)):
+                row["image_path"] = path.value
+            else:
+                row["image_path_error"] = ctypes.get_last_error()
+        finally:
+            kernel.CloseHandle(handle)
+    result["complete"] = all(row.get("owned_job_member") is True and "image_path" in row
+                             and "exit_code" in row for row in result["processes"])
+    return result
+
+
+def diagnostic_build_process(command, *, cwd, stdout, timeout=180, record=None):
+    """Keep compiler exit and build-helper teardown separate, never synthesize0.
+
+    Build tools can outlive a completed compiler. We retain those identities,
+    retire only this Job, and require its verified empty closure. The actual
+    engine and D3D API trials continue to use the unchanged natural-exit owner.
+    """
+    report = {} if record is None else record
+    report.update(watchdog_seconds=timeout, compiler_returncode=None,
+                  timed_out=False, compiler_completed_before_watchdog=False,
+                  tree_closed=False, owned_build_helpers_cleaned=False)
+    started = time.perf_counter()
+    with OwnedProcess(command, cwd=cwd, stdout=stdout, stderr=subprocess.STDOUT) as owner:
+        report["compiler_pid"] = owner.process.pid
+        try:
+            remaining = timeout - (time.perf_counter() - started)
+            if remaining <= 0:
+                raise subprocess.TimeoutExpired(command, timeout)
+            report["compiler_returncode"] = owner.process.wait(timeout=remaining)
+            report["compiler_terminal_observed_seconds"] = time.perf_counter() - started
+            report["timed_out"] = report["compiler_terminal_observed_seconds"] >= timeout
+            report["compiler_completed_before_watchdog"] = report["compiler_returncode"] == 0 and not report["timed_out"]
+        except subprocess.TimeoutExpired:
+            report["timed_out"] = True
+            report["compiler_terminal_observed_seconds"] = time.perf_counter() - started
+        finally:
+            # Stop a still-live compiler on timeout OR cancellation before the
+            # bounded census. It cannot extend the live compiler's180s clock.
+            # Never use taskkill or terminate helpers outside this owned Job.
+            if owner.process.poll() is None:
+                if os.name == "nt":
+                    terminate_job_now(owner, 124 if report["timed_out"] else 125)
+                else:
+                    owner.process.kill()
+            try:
+                report["before_cleanup"] = build_owned_processes(owner)
+            except Exception as error:
+                report["before_cleanup"] = {"complete": False, "error": repr(error)}
+            report["owned_build_helpers_cleaned"] = owner.close()
+            report["tree_closed"] = owner.closed
+            report["cleanup_finished_seconds"] = time.perf_counter() - started
+    return report
+
+
+def validate_built_helper(path):
+    """Check the actual linked artifact, not just the presence of an output."""
+    record = identity(path)
+    with Path(path).open("rb") as stream:
+        header = stream.read(64)
+        require(len(header) == 64 and header[:2] == b"MZ", "Built helper lacks a DOS/PE header")
+        pe_offset = int.from_bytes(header[60:64], "little")
+        require(64 <= pe_offset <= record["bytes"] - 26, "Built helper PE offset is invalid")
+        stream.seek(pe_offset)
+        pe = stream.read(26)
+        require(pe[:4] == b"PE\0\0" and int.from_bytes(pe[4:6], "little") == 0x8664
+                and int.from_bytes(pe[24:26], "little") == 0x20b, "Built helper is not an x64 PE32+ executable")
+    require(identity(path) == record, "Built helper changed during validation")
+    return record
+
+
 def build(args):
     require(os.name == "nt", "Actual Windows SDK developer environment required")
     source = source_identity(args.expected_source)
@@ -220,21 +338,31 @@ def build(args):
     command = [compiler, "/nologo", "/Bv", "/std:c++17", "/EHsc", "/O2", "/W4", "/utf-8",
                "/DUNICODE", "/D_UNICODE", "/Fe:" + str(executable), "/Fo:" + str(out / "angle_program_probe.obj"),
                str(cpp), "/link", "d3d11.lib", "dxgi.lib"]
-    report = {"schema": "cybersand.angle-probe-build.v1", "source": source, "cpp": identity(cpp),
+    report = {"schema": "cybersand.angle-probe-build.v2", "source": source, "cpp": identity(cpp),
               "compiler": identity(compiler), "command": command, "status": "running",
+              "scope": "Separate diagnostic helper build; root compiler must naturally return0 before180s; owned build helpers may be retired with an explicit receipt",
+              "application_admission": False, "api_trial_admission": False,
               "sdk_environment": {key: os.environ.get(key, "") for key in
                   ("VCToolsVersion", "WindowsSDKVersion", "VSCMD_ARG_TGT_ARCH")}}
     write_json(out / "build.json", report)
     try:
+        report["process"] = {}
         with (out / "build.log").open("wb") as log:
-            code, timeout = bounded_process(command, cwd=out, stdout=log, timeout=180)
-        report.update(returncode=code, timeout=timeout, log=identity(out / "build.log"))
-        require(code == 0 and not timeout, "Diagnostic helper build did not naturally succeed")
-        report["executable"] = identity(executable)
+            process = diagnostic_build_process(command, cwd=out, stdout=log, timeout=180, record=report["process"])
+        report.update(process=process, returncode=process["compiler_returncode"],
+                      timeout=process["timed_out"], log=identity(out / "build.log"))
+        require(process["compiler_completed_before_watchdog"] and process["tree_closed"],
+                "Diagnostic compiler did not naturally succeed before its watchdog or its owned tree did not close")
+        require(not process["owned_build_helpers_cleaned"] or process["before_cleanup"].get("complete") is True,
+                "Owned build helper cleanup lacked a complete bounded process identity census")
+        report["executable"] = validate_built_helper(executable)
         require(source_identity(args.expected_source) == source, "Diagnostic source changed during build")
         report["status"] = "built"
-    except Exception as error:
+    except BaseException as error:
         report.update(status="failed", error=repr(error))
+        write_json(out / "build.json", report)
+        if not isinstance(error, Exception):
+            raise  # Uncertain ownership/cancellation is terminal, never retried.
     write_json(out / "build.json", report)
     print(json.dumps({"status": report["status"], "receipt": str(out / "build.json")}))
     return int(report["status"] != "built")

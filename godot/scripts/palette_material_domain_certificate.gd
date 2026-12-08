@@ -10,16 +10,20 @@ const CompanionScript = preload("res://scripts/vapour_source_certificate.gd")
 const MAX_PIXELS := 4194304
 const MAX_BYTES := 8388608
 const MAX_TEXTURES := 2
+const MAX_REGION_EXTENT := Vector2i(1040, 528)
+const MAX_REGION_PIXELS := 549120
 const OWNED_FRAME_CALLBACKS := ["_guard_palette_material_domain", "_launcher_first_render_submission",
 	"_initial_workbench_frame_submitted"]
 
 signal revoked
+signal region_invalidated
 
 var _records: Dictionary = {}
 var _active_id := 0
 var _active_epoch := 0
 var _active_poisoned := false
 var _restoring := false
+var _notifying_region := false
 var _bound_material: WeakRef
 var _bound_variant: WeakRef
 var _bound_source: WeakRef
@@ -29,6 +33,9 @@ var reason := "uninitialized"
 var classification_usec := 0
 var publication_count := 0
 var classified_bytes := 0
+var _capture_region := Rect2i()
+var region_capture_usec := 0
+var _region_revision := 0
 
 
 static func valid_plane(plane: Image) -> bool:
@@ -66,6 +73,8 @@ static func classify(plane: Image) -> PackedByteArray:
 
 
 func retire() -> void:
+	for record: Dictionary in _records.values(): record.valid = false
+	_invalidate_region_consumers()
 	_restore("retired")
 	for record: Dictionary in _records.values():
 		var value: ImageTexture = record.texture.get_ref() as ImageTexture
@@ -73,10 +82,40 @@ func retire() -> void:
 	_records.clear()
 	_active_id = 0
 	_active_poisoned = false
+	_capture_region = Rect2i()
+	region_capture_usec = 0
+
+
+func set_region_capture(region: Rect2i) -> bool:
+	# Optional bounded CPU crop of the SAME private upload payload. The geometry
+	# is fixed for both owned slots until retirement, never changed on live data.
+	if OS.get_thread_caller_id() != OS.get_main_thread_id() or not _records.is_empty() \
+			or _active_id != 0 or _restoring or not region.has_area() \
+			or region.position.x < 0 or region.position.y < 0 \
+			or region.size.x > MAX_REGION_EXTENT.x or region.size.y > MAX_REGION_EXTENT.y \
+			or region.position.x > MAX_PIXELS - region.size.x or region.position.y > MAX_PIXELS - region.size.y \
+			or region.get_area() > MAX_REGION_PIXELS:
+		return false
+	_capture_region = region
+	return true
 
 
 func refuse(why: String) -> void:
 	_restore(why)
+
+
+func _invalidate_region_consumers() -> void:
+	if not _capture_region.has_area() or _notifying_region: return
+	# This separate signal does not change ordinary cache/domain refusal. A
+	# generic shader may own a regional cache even when no variant was bound.
+	# Listeners may retire their consumer, but cannot admit/publish reentrantly.
+	var was_restoring := _restoring
+	_notifying_region = true
+	_restoring = true
+	_region_revision += 1
+	region_invalidated.emit()
+	_restoring = was_restoring
+	_notifying_region = false
 
 
 func _restore(why: String) -> void:
@@ -121,6 +160,7 @@ func _changed(id: int) -> void:
 	record.valid = false
 	if _active_id != id or record.epoch != _active_epoch + 1:
 		if _active_id != 0: _active_poisoned = true
+		_invalidate_region_consumers()
 		_restore("foreign_or_nested_texture_update")
 
 
@@ -133,6 +173,10 @@ func _known(value: Texture2D) -> Dictionary:
 
 func _valid_record(value: Texture2D) -> Dictionary:
 	var record := _known(value)
+	if not record.is_empty() and not value.changed.is_connected(record.callback):
+		record.valid = false
+		_invalidate_region_consumers()
+		return {}
 	if record.is_empty() or not record.valid or value.get_rid() != record.rid \
 			or value.get_size() != Vector2(record.extent) or (value as ImageTexture).get_format() != record.format:
 		return {}
@@ -146,7 +190,8 @@ func create_texture(source: Image, companion: RefCounted = null) -> ImageTexture
 	var id := value.get_instance_id()
 	var callback := _changed.bind(id)
 	_records[id] = {"texture":weakref(value), "callback":callback, "epoch":0, "valid":false,
-		"rid":RID(), "extent":source.get_size(), "format":source.get_format(), "domain":PackedByteArray()}
+		"rid":RID(), "extent":source.get_size(), "format":source.get_format(), "domain":PackedByteArray(),
+		"region":Rect2i(), "region_bytes":PackedByteArray(), "region_domain":PackedByteArray()}
 	value.changed.connect(callback)
 	return value if _publish(value, source, true, companion) else null
 
@@ -157,15 +202,17 @@ func publish(value: ImageTexture, source: Image, companion: RefCounted = null) -
 
 func _publish(value: ImageTexture, source: Image, initializing: bool, companion: RefCounted) -> bool:
 	var record := _known(value)
-	if OS.get_thread_caller_id() != OS.get_main_thread_id() or _active_id != 0 \
+	if OS.get_thread_caller_id() != OS.get_main_thread_id() or _active_id != 0 or _restoring \
 			or record.is_empty() or not valid_plane(source) \
 			or (companion != null and companion.get_script() != CompanionScript) \
 			or source.get_size() != record.extent or source.get_format() != record.format:
 		if _active_id != 0: _active_poisoned = true
+		_invalidate_region_consumers()
 		_restore("publication_input_refused")
 		return false
 	if not initializing and (value.get_size() != Vector2(record.extent) \
 			or value.get_format() != record.format or value.get_rid() != record.rid):
+		_invalidate_region_consumers()
 		_restore("publication_resource_changed")
 		return false
 	# This private Image is the exact object submitted. The caller's mutable
@@ -175,10 +222,22 @@ func _publish(value: ImageTexture, source: Image, initializing: bool, companion:
 	var domain := classify(payload)
 	classification_usec = Time.get_ticks_usec() - started
 	classified_bytes += payload.get_data_size()
+	var region_started := Time.get_ticks_usec()
+	var region_bytes := PackedByteArray()
+	var region_domain := PackedByteArray()
+	if _capture_region.has_area() and Rect2i(Vector2i.ZERO, payload.get_size()).encloses(_capture_region):
+		var region_payload := payload.get_region(_capture_region)
+		region_bytes = region_payload.get_data()
+		region_domain = classify(region_payload)
+	region_capture_usec = Time.get_ticks_usec() - region_started if _capture_region.has_area() else 0
+	var region_preserved: bool = not initializing and not _valid_record(value).is_empty() \
+		and record.region == _capture_region and not region_bytes.is_empty() \
+		and record.region_bytes == region_bytes and record.region_domain == region_domain
 	_active_id = value.get_instance_id()
 	_active_epoch = record.epoch
 	_active_poisoned = false
 	record.valid = false
+	if not region_preserved: _invalidate_region_consumers()
 	# Retire before enqueueing changed bytes, then admit the new pair only when
 	# Main binds it after this call. Mark the transaction before emitting: a
 	# reentrant revoked listener cannot rebind the old pair during publication.
@@ -192,15 +251,20 @@ func _publish(value: ImageTexture, source: Image, initializing: bool, companion:
 	if companion != null: companion.finish_publication(companion_token, value, source, true)
 	var accepted: bool = not _active_poisoned and record.epoch == _active_epoch + 1 \
 		and value.get_size() == Vector2(record.extent) and value.get_format() == record.format \
-		and domain.size() == VariantSource.MASK_BYTES
+		and domain.size() == VariantSource.MASK_BYTES and value.changed.is_connected(record.callback)
 	_active_id = 0
 	record.rid = value.get_rid()
 	record.domain = domain if accepted else PackedByteArray()
 	record.valid = accepted
+	record.region = _capture_region if accepted and region_domain.size() == VariantSource.MASK_BYTES else Rect2i()
+	record.region_bytes = region_bytes if record.region.has_area() else PackedByteArray()
+	record.region_domain = region_domain if record.region.has_area() else PackedByteArray()
 	publication_count += 1
 	# A successful full upload remains a successful publication when the optional
 	# proof is unavailable. Only the specialization loses admission.
-	if not accepted: _restore("native_domain_or_texture_epoch_unavailable")
+	if not accepted:
+		_invalidate_region_consumers()
+		_restore("native_domain_or_texture_epoch_unavailable")
 	return value.get_rid().is_valid()
 
 
@@ -210,6 +274,22 @@ func pair_domain(current: Texture2D, previous: Texture2D) -> PackedByteArray:
 	if a.is_empty() or b.is_empty() or a.extent != b.extent or a.format != b.format:
 		return PackedByteArray()
 	return VariantSource.union(a.domain, b.domain)
+
+
+func pair_region(current: Texture2D, previous: Texture2D) -> Dictionary:
+	var a := _valid_record(current)
+	var b := _valid_record(previous)
+	if a.is_empty() or b.is_empty() or a.extent != b.extent or a.format != b.format \
+			or not a.region.has_area() or a.region != b.region \
+			or a.region_bytes.is_empty() or a.region_bytes != b.region_bytes \
+			or a.region_domain.size() != VariantSource.MASK_BYTES or a.region_domain != b.region_domain:
+		return {}
+	# GDScript packed arrays may share mutable aliases. Keep all submitted crop
+	# bytes private; the revision changes before any non-identical/unknown write.
+	# Equality above and in _publish is complete byte equality, not a digest or
+	# caller-supplied dirty rectangle. Only the small domain mask is copied out.
+	return {"region":a.region, "byte_count":a.region_bytes.size(), "domain":a.region_domain.duplicate(),
+		"extent":a.extent, "format":a.format, "revision":_region_revision}
 
 
 func bind(material: ShaderMaterial, drawable: TextureRect, current: Texture2D,
@@ -309,4 +389,5 @@ func status() -> Dictionary:
 	return {"reason":reason, "active":not identity.is_empty(),
 		"absent_families":identity.get("absent_families", 0), "publication_count":publication_count,
 		"classification_usec":classification_usec, "classified_bytes":classified_bytes,
+		"captured_region":_capture_region, "region_capture_usec":region_capture_usec, "region_revision":_region_revision,
 		"scope":"complete owned current/previous R8/RG8 planes; arbitrary live appearance LUTs retained"}

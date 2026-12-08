@@ -25,8 +25,8 @@ class OwnerBatchControls(unittest.TestCase):
     def test_original_population_is_complete_and_timeouts_are_not_overridden(self):
         rows = owner_batch.commands("a" * 40, self.root / "inputs", self.root / "output",
                                     self.root / "extract", "Original-CyberSand.zip")
-        self.assertEqual(len(rows), 18)
-        self.assertEqual(len({row["label"] for row in rows}), 18)
+        self.assertEqual(len(rows), 19)
+        self.assertEqual(len({row["label"] for row in rows}), 19)
         self.assertTrue(all(row["script"] in isolated_cli.ALLOWLIST for row in rows))
         for row in rows:
             self.assertNotIn("--smoke-only", row["arguments"])
@@ -43,6 +43,10 @@ class OwnerBatchControls(unittest.TestCase):
         self.assertEqual(domain[0]["script"], "tools/admission_003/completion_002/qualification/run_candidate_controls.py")
         self.assertEqual(domain[0]["arguments"][:6], ["--platform", "windows", "--group", "render-controls",
             "--material-domain", "default"])
+        region = [row for row in rows if row["label"] == "static-region-render-controls"]
+        self.assertEqual(len(region), 1)
+        self.assertEqual(region[0]["arguments"][:8], ["--platform", "windows", "--group", "region-render-controls",
+            "--material-domain", "default", "--static-region-cache", "on"])
 
     def test_evaluator_name_cannot_escape(self):
         for name in ("../archive.zip", "x/archive.zip", "x\\archive.zip"):
@@ -125,7 +129,9 @@ class OwnerBatchControls(unittest.TestCase):
         (inputs / "native-candidate/native.dll").write_bytes(b"MZ synthetic")
         for relative in (owner_batch.SELF, owner_batch.ADAPTER, owner_batch.DEPENDENCY,
                 "tools/admission_003/completion_002/qualification/owner_adjudication.py",
+                "tools/admission_003/completion_002/qualification/owner_cache_custody.py",
                 "tools/admission_003/completion_002/qualification/run_candidate_controls.py",
+                "tools/admission_003/completion_002/qualification/static_region_readback.py",
                 "tools/admission_003/completion_002/qualification/run_owner_main1080.py",
                 "tools/admission_003/completion_002/qualification/owner_main_1080.gd"):
             target = repo / relative

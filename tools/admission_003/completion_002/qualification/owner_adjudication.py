@@ -2,8 +2,10 @@
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 from coverage_inventory import digest, require, strict_json
+import owner_cache_custody
 
 HARDWARE_FIELDS={"cpu":{"Name","NumberOfCores","NumberOfLogicalProcessors"},
     "gpu":{"Name","PNPDeviceID","DriverVersion","CurrentHorizontalResolution","CurrentVerticalResolution"},
@@ -46,7 +48,58 @@ def retain_hardware(path, output):
         "physical_acceptance":False}
 
 
-def portable(directory, source):
+def cache_before_launches(directory, source, tree):
+    directory = Path(directory)
+    index = strict_json(directory / "child-environments.json")
+    require(index.get("schema") == "cybersand.admission003.child-profiles.v2"
+        and index.get("source") == source and index.get("tree") == tree
+        and not index.get("errors"), "Child cache inventory source or observer status differs")
+    children = index.get("children", [])
+    require(isinstance(children, list) and children, "No actual owned child launches were recorded")
+    rows = []
+    names = set()
+    for child in children:
+        seal = child.get("cache_before", {})
+        filename = seal.get("file", "")
+        require(Path(filename).name == filename and filename.endswith("-cache-before.json")
+            and filename not in names, "Missing, duplicate or escaping cache-before seal")
+        names.add(filename)
+        path = directory / filename
+        require(path.is_file() and not path.is_symlink() and path.stat().st_size == seal.get("bytes")
+            and digest(path) == seal.get("sha256"), "Before-launch cache receipt changed")
+        value = strict_json(path)
+        require(value.get("schema") == owner_cache_custody.SCHEMA
+            and value.get("source") == source and value.get("tree") == tree
+            and value.get("command") == child.get("command")
+            and value.get("boundary") == "immediately_before_original_Popen"
+            and value.get("complete") is True and value.get("physical_acceptance") is False
+            and value.get("global_driver_cache_coldness") == "unverified",
+            "Before-launch cache scope or source binding differs")
+        if value.get("applicable") is not True:
+            continue
+        roots = value.get("roots", [])
+        require(len(roots) == 4 and {item.get("kind") for item in roots} == {
+            "godot_runtime_shader_cache", "angle_egl_blob_cache", "godot_editor_cache_envelope", "project_shader_cache"}
+            and all(item.get("complete") is True for item in roots), "Configured cache-root inventory is incomplete")
+        empty = all(item.get("empty") is True for item in roots)
+        require(value.get("configured_roots_empty") is empty
+            and seal.get("configured_roots_empty") is empty, "Cache emptiness sidecar contradicts actual roots")
+        for item in roots:
+            files = item.get("files", [])
+            require(item.get("inventory_sha256") == hashlib.sha256(json.dumps(files,
+                sort_keys=True,separators=(",",":")).encode()).hexdigest(), "Cache inventory digest differs")
+            require(item.get("empty") is (not files), "Cache emptiness contradicts file inventory")
+        rows.append({"child":child["child"],"pid":child["pid"],"command":child["command"],
+            "receipt":filename,"sha256":seal["sha256"],"configured_roots_empty":empty,
+            "launch":value["launch"],"project":value["project"],"roots":roots,
+            "observation_seconds":value["elapsed_seconds"]})
+    require(rows, "No actual project/launcher cache observations were recorded")
+    return {"schema":"cybersand.owner-cache-custody.v1","ok":True,"rows":rows,
+        "index_sha256":digest(directory/"child-environments.json"),"global_driver_cache_coldness":"unverified",
+        "scope":"Only configured owned roots and their actual launch joins; physical/driver cache coldness remains unverified"}
+
+
+def portable(directory, source, *, cache_directory=None, tree=None):
     directory=Path(directory)
     data=strict_json(directory/"portable-readback.json")
     population={"short-workbench":"res://main.tscn","spaced-workbench":"res://main.tscn",
@@ -58,6 +111,7 @@ def portable(directory, source):
     require(len(paths)==3 and {row.get("label") for row in paths}==set(population),
         "Original portable three-route population differs")
     rows=[]
+    cache = cache_before_launches(cache_directory,source,tree) if cache_directory is not None else None
     for row in paths:
         label=row["label"];process=row.get("process",{})
         require(row.get("scene")==population[label] and row.get("ok") is True
@@ -75,6 +129,21 @@ def portable(directory, source):
         require(digest(log)==process.get("log_sha256"),"Portable raw process log changed")
         record={"label":label,"original_ok":row["ok"],"observed_seconds":elapsed,
             "outer_margin_seconds":90-elapsed,"log_sha256":digest(log)}
+        if cache is not None:
+            joined = [item for item in cache["rows"] if item["pid"] == process.get("pid")
+                and item["command"] == process.get("command")]
+            require(len(joined) == 1 and joined[0]["launch"].get("kind") == "delivered_launcher"
+                and joined[0]["configured_roots_empty"], "Cold launcher lacks one empty configured-cache prelaunch seal")
+            ready = process.get("ready_report",{})
+            normal = lambda path: os.path.normcase(os.path.abspath(path))
+            require(normal(ready.get("project_path", "")) == normal(str(Path(joined[0]["project"]["path"]).parent)),
+                "Returned engine project does not join the observed cache configuration")
+            headers = [line for line in log.read_text(errors="replace").splitlines() if line.startswith("OpenGL API ")]
+            record["cache_before"] = {"receipt":joined[0]["receipt"],"sha256":joined[0]["sha256"],
+                "configured_roots_empty":True,"launch_pid":process["pid"],
+                "actual_engine_pid":ready.get("process_id"),"actual_rendering_driver":ready.get("rendering_driver"),
+                "actual_video_adapter":ready.get("video_adapter"),"graphics_headers":headers,
+                "global_driver_cache_coldness":"unverified"}
         if row["scene"]=="res://main.tscn":
             ready=process.get("ready_report",{})
             generation=ready.get("first_requested_world_draw_generation")

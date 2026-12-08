@@ -46,6 +46,7 @@ jobs:
         run: |
           python3 tools/ci/check_ci_provider_policy.py
           python3 tools/admission_003/completion_002/qualification/test_candidate_controls.py
+          python3 tools/admission_003/completion_002/qualification/test_static_region_readback.py
           "$RUNNER_TEMP/audit/bin/python" tools/admission_003/completion_002/qualification/test_candidate_workflow_budgets.py
           "$RUNNER_TEMP/audit/bin/python" tools/admission_003/completion_002/qualification/test_original_workflow_routes.py
       - name: Derive complete current original populations and hash workflow
@@ -448,26 +449,28 @@ jobs:
           retention-days: 90
 
   windows-originals:
-    name: Windows ${{ matrix.group }} domain-${{ matrix.domain }} repeat-${{ matrix.repeat }}
+    name: Windows ${{ matrix.group }} domain-${{ matrix.domain }} repeat-${{ matrix.repeat }} region-${{ matrix.region }}
     needs: [windows-build]
     strategy:
       fail-fast: false
       max-parallel: 5
       matrix:
         include:
-          - {group: mature, domain: 'default', repeat: 1}
-          - {group: mature, domain: 'off', repeat: 1}
-          - {group: mature, domain: 'on', repeat: 1}
-          - {group: main, domain: 'default', repeat: 1}
-          - {group: main, domain: 'default', repeat: 2}
-          - {group: main, domain: 'default', repeat: 3}
-          - {group: main, domain: 'off', repeat: 1}
-          - {group: main, domain: 'on', repeat: 1}
-          - {group: source-controls, domain: 'off', repeat: 1}
-          - {group: render-controls, domain: 'off', repeat: 1}
-          - {group: liquid, domain: 'off', repeat: 1}
-          - {group: liquid-repeat, domain: 'off', repeat: 1}
-          - {group: particles, domain: 'off', repeat: 1}
+          - {group: mature, domain: 'default', repeat: 1, region: 'off'}
+          - {group: mature, domain: 'off', repeat: 1, region: 'off'}
+          - {group: mature, domain: 'on', repeat: 1, region: 'off'}
+          - {group: mature, domain: 'default', repeat: 2, region: 'on'}
+          - {group: main, domain: 'default', repeat: 1, region: 'off'}
+          - {group: main, domain: 'default', repeat: 2, region: 'off'}
+          - {group: main, domain: 'default', repeat: 3, region: 'off'}
+          - {group: main, domain: 'off', repeat: 1, region: 'off'}
+          - {group: main, domain: 'on', repeat: 1, region: 'off'}
+          - {group: source-controls, domain: 'off', repeat: 1, region: 'off'}
+          - {group: render-controls, domain: 'off', repeat: 1, region: 'off'}
+          - {group: region-render-controls, domain: 'default', repeat: 1, region: 'on'}
+          - {group: liquid, domain: 'off', repeat: 1, region: 'off'}
+          - {group: liquid-repeat, domain: 'off', repeat: 1, region: 'off'}
+          - {group: particles, domain: 'off', repeat: 1, region: 'off'}
     runs-on: windows-2022
     # Controls include the original 3940-second liquid outer deadline and all
     # original 1200-second control deadlines plus independent cleanup/setup.
@@ -540,6 +543,7 @@ jobs:
         run: |
           python tools/admission_003/completion_002/qualification/run_candidate_controls.py \
             --platform windows --group main --material-domain '${{ matrix.domain }}' \
+            --static-region-cache '${{ matrix.region }}' \
             --expected-source "$GITHUB_SHA" --native-candidate build/windows-candidate \
             --godot-archive "$RUNNER_TEMP/godot-windows.zip" \
             --output build/completion-002-main-${{ matrix.domain }}-r${{ matrix.repeat }}
@@ -554,8 +558,13 @@ jobs:
               --native-candidate build/windows-candidate --godot-archive "$RUNNER_TEMP/godot-windows.zip" \
               --expected-source "$GITHUB_SHA" --output build/completion-002-particles --particle-probe
           else
+            region_trace=()
+            if [[ '${{ matrix.group }}' == 'mature' && '${{ matrix.region }}' == 'on' ]]; then
+              region_trace=(--static-region-trace)
+            fi
             python tools/admission_003/completion_002/qualification/run_candidate_controls.py \
               --platform windows --group '${{ matrix.group }}' --material-domain '${{ matrix.domain }}' \
+              --static-region-cache '${{ matrix.region }}' "${region_trace[@]}" \
               --expected-source "$GITHUB_SHA" --native-candidate build/windows-candidate \
               --godot-archive "$RUNNER_TEMP/godot-windows.zip" \
               --output build/completion-002-${{ matrix.group }}-${{ matrix.domain }}-r${{ matrix.repeat }}
@@ -585,8 +594,12 @@ jobs:
           retention-days: 90
 
   windows-domain-abba:
-    name: Windows same-host material-domain ABBA diagnostic
+    name: Windows same-host ${{ matrix.mode }} ABBA diagnostic
     needs: [windows-build]
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [domain, region]
     runs-on: windows-2022
     timeout-minutes: 175
     defaults:
@@ -654,18 +667,19 @@ jobs:
         timeout-minutes: 110
         run: |
           python tools/admission_003/completion_002/presentation/run_domain_abba.py \
+            --mode '${{ matrix.mode }}' \
             --expected-source "$GITHUB_SHA" --native-candidate build/windows-candidate \
             --godot-archive "$RUNNER_TEMP/godot-windows.zip" \
-            --output build/completion-002-domain-abba
+            --output build/completion-002-${{ matrix.mode }}-abba
       - name: Retain diagnostic observations without admission credit
         if: always()
         timeout-minutes: 10
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: completion-002-domain-abba-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: completion-002-${{ matrix.mode }}-abba-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
-            build/completion-002-domain-abba/
-            !build/completion-002-domain-abba/profiles/
+            build/completion-002-${{ matrix.mode }}-abba/
+            !build/completion-002-${{ matrix.mode }}-abba/profiles/
             build/completion-002-acquisition/
             build/windows-candidate/candidate-provenance.json
             build/windows-candidate/source-sha.txt
@@ -681,7 +695,7 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        group: [mature, source-controls, render-controls, liquid, liquid-repeat]
+        group: [mature, source-controls, render-controls, region-render-controls, liquid, liquid-repeat]
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     env:
@@ -737,9 +751,15 @@ jobs:
         if: ${{ !cancelled() && matrix.group != 'mature' }}
         timeout-minutes: 280
         run: |
+          domain=off
+          region=off
+          if [[ '${{ matrix.group }}' == 'region-render-controls' ]]; then
+            domain=default
+            region=on
+          fi
           xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24 -nolisten tcp" \
             python3 tools/admission_003/completion_002/qualification/run_candidate_controls.py \
-            --platform linux --group '${{ matrix.group }}' --material-domain off --expected-source "$GITHUB_SHA" \
+            --platform linux --group '${{ matrix.group }}' --material-domain "$domain" --static-region-cache "$region" --expected-source "$GITHUB_SHA" \
             --runtime-artifact build/linux-runtime --godot "$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64" \
             --godot-archive "$RUNNER_TEMP/godot.zip" --output build/completion-002-linux-${{ matrix.group }}
       - name: Retain raw original outcomes and source/runtime identities

@@ -27,19 +27,23 @@ import run_windows_godot_regressions as windows
 import probe_foundation_display_split as presentation
 import coverage_inventory as coverage
 from isolated_cli import fresh_environment
+import static_region_readback
 
 SOURCE_CONTROLS = (
     "test_palette_shader_compile_bounds", "test_palette_rendering_contract",
     "test_palette_full_history_variant", "test_palette_fragment_source_contract",
     "test_presentation_material_domain", "test_palette_material_domain",
+    "test_palette_static_region_cache",
 )
 MASK_BATCHES = {1: (0, 1, 2, 3, 4, 5), 2: (6, 7, 8, 9, 10), 3: (11, 12, 13, 14, 16),
                 4: (17, 18, 19, 20, 21), 5: (22, 24, 25, 26, 28)}
 MASK_CASES = {f"test_palette_material_domain_masks_batch{index}_render": index for index in MASK_BATCHES}
 RENDER_CONTROLS = ("test_palette_material_domain_render", *MASK_CASES, "test_palette_side_alpha_transport_render")
 LIQUID_CONTROLS = ("test_liquid_default_resource_lifetime", "test_liquid_desktop_default_host")
-CONTROLS = (*SOURCE_CONTROLS, *RENDER_CONTROLS, *LIQUID_CONTROLS)
+REGION_CONTROLS = ("test_palette_static_region_cache_render",)
+CONTROLS = (*SOURCE_CONTROLS, *RENDER_CONTROLS, *REGION_CONTROLS, *LIQUID_CONTROLS)
 GROUPS = {"source-controls": SOURCE_CONTROLS, "render-controls": RENDER_CONTROLS,
+          "region-render-controls": REGION_CONTROLS,
           "liquid": LIQUID_CONTROLS, "liquid-repeat": ("test_liquid_desktop_default_host",)}
 
 
@@ -206,6 +210,8 @@ def main(argv=None):
     parser.add_argument("--platform", choices=("windows", "linux"), required=True)
     parser.add_argument("--group", choices=("mature", "main", *GROUPS), required=True)
     parser.add_argument("--material-domain", choices=("default", "off", "on"), default="default")
+    parser.add_argument("--static-region-cache", choices=("off", "on"), default="off")
+    parser.add_argument("--static-region-trace", action="store_true")
     parser.add_argument("--expected-source", required=True)
     parser.add_argument("--godot-archive", type=Path, required=True)
     parser.add_argument("--godot", type=Path)
@@ -218,6 +224,8 @@ def main(argv=None):
     report = {"schema": "cybersand.admission003.scoped-candidate.v1", "status": "running",
         "scope": "Original scoped cases; independent full-suite and portable qualification still required",
         "group": args.group, "material_domain_requested": args.material_domain,
+        "static_region_cache_requested": args.static_region_cache,
+        "static_region_trace_requested": args.static_region_trace,
         "run_id": os.environ.get("GITHUB_RUN_ID"), "attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
         "full_qualification": False, "physical_acceptance": False,
         "shader_cache_coldness": "unverified; isolated profiles only", "cases": [], "errors": []}
@@ -258,6 +266,8 @@ def main(argv=None):
                 CYBERSAND_CI_WATCHDOG_SCALE="1", GODOT_SILENCE_ROOT_WARNING="1",
                 **runner.native_qualification_environment(native_sha, args.expected_source))
             environment.update(material_domain_environment(args.material_domain))
+            environment.update(CYBERSAND_PALETTE_STATIC_REGION_CACHE="1" if args.static_region_cache == "on" else "0",
+                               CYBERSAND_PALETTE_STATIC_REGION_TRACE="1" if args.static_region_trace else "0")
             if args.group in ("main", "mature") and index:
                 environment["CYBERSAND_LAUNCH_READY_RECEIPT"] = str(directory / "installed-world.json")
                 environment["CYBERSAND_LAUNCH_QUIT_AFTER_READY"] = "0"
@@ -279,6 +289,18 @@ def main(argv=None):
                         and args.platform == "windows" and not failed):
                     entry["numerical"] = validate_domain_render((directory / record["log"]).read_text(encoding="utf-8", errors="replace"),
                         mask_coverage=case.name in MASK_CASES, batch=MASK_CASES.get(case.name))
+                if index and case.name == "test_palette_static_region_cache_render" and not failed:
+                    hashes = {key: runner.sha256(ROOT / path) for key, path in {
+                        "shader_sha256": "godot/shaders/material_palette.gdshader",
+                        "helper_sha256": "godot/scripts/palette_static_region_cache.gd",
+                        "certificate_sha256": "godot/scripts/palette_material_domain_certificate.gd",
+                        "fixture_sha256": "godot/tests/probe_palette_static_region.gd",
+                        "oracle_sha256": "godot/tests/probe_foundation_palette_prepass.gd",
+                        "hdr_reader_sha256": "godot/tests/hdr_framebuffer_readback.gd",
+                    }.items()}
+                    entry["regional_numerical"] = static_region_readback.validate_render(
+                        (directory / record["log"]).read_text(encoding="utf-8", errors="replace"),
+                        args.expected_source, args.platform, hashes, presentation.hdr_readback_control_complete)
                 ready = directory / "installed-world.json"
                 if ready.is_file():
                     entry["installed_world"] = json.loads(ready.read_text(encoding="utf-8"))
@@ -291,6 +313,10 @@ def main(argv=None):
                     entry["variant_scope"] = validate_installed_world(entry.get("installed_world", {}), args.material_domain, args.group)
                     if args.group == "mature":
                         entry["original_mature_terminal"] = validate_mature_terminal(raw, record, args.expected_source)
+                if index and args.static_region_trace:
+                    entry["regional_diagnostic"] = static_region_readback.validate_trace(
+                        (directory / record["log"]).read_text(encoding="utf-8", errors="replace"), args.expected_source,
+                        entry.get("installed_world", {}).get("process_id"))
             except (ValueError, KeyError, OSError) as error:
                 entry["failed"] = True
                 entry["reader_error"] = str(error)

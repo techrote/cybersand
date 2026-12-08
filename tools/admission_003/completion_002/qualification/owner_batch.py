@@ -123,6 +123,11 @@ def commands(source, inputs, output, extraction, evaluator_name):
         "arguments":["--platform","windows","--group","render-controls","--material-domain","default",
                      *common,*engine,*native,"--output",str(output/"material-domain-render-controls")],
         "gate":"Actual owner ANGLE complete registered domain59 plus all additional masks/fallback and exact HDR/adverse controls"})
+    rows.append({"label":"static-region-render-controls",
+        "script":"tools/admission_003/completion_002/qualification/run_candidate_controls.py",
+        "arguments":["--platform","windows","--group","region-render-controls","--material-domain","default",
+                     "--static-region-cache","on",*common,*engine,*native,"--output",str(output/"static-region-render-controls")],
+        "gate":"Additional complete owner ANGLE static-region HDR, history, alpha and lifetime controls; original oracle and 1200-second watchdog"})
     for mode in ("visual", "natural", "cold"):
         label = "full-history-" + mode
         rows.append({"label": label, "script": f"tools/ci/probe_foundation_full_history_{mode}.py",
@@ -180,7 +185,9 @@ def prepare(args):
              for path in paths}
     support = {name: digest(repo / name) for name in (SELF, ADAPTER, DEPENDENCY,
         "tools/admission_003/completion_002/qualification/owner_adjudication.py",
+        "tools/admission_003/completion_002/qualification/owner_cache_custody.py",
         "tools/admission_003/completion_002/qualification/run_candidate_controls.py",
+        "tools/admission_003/completion_002/qualification/static_region_readback.py",
         "tools/admission_003/completion_002/qualification/run_owner_main1080.py",
         "tools/admission_003/completion_002/qualification/owner_main_1080.gd")}
     packet = {"schema": "cybersand.admission003.owner-batch.v1", "source": args.expected_source,
@@ -245,16 +252,24 @@ def run(args):
             log_sha256=digest(output / (label + "-supervisor.log")))
         if label.startswith("portable-cold-"):
             try:
-                row["owner_adjudication"]=owner_adjudication.portable(output/label,packet["source"])
+                row["owner_adjudication"]=owner_adjudication.portable(output/label,packet["source"],
+                    cache_directory=output/(label+"-children"),tree=packet["tree"])
             except Exception as error:
                 row["owner_adjudication"]={"ok":False,"error":type(error).__name__+": "+str(error)}
                 row["status"]="failed additive owner adjudication; original process status retained"
+        try:
+            row["cache_custody"] = owner_adjudication.cache_before_launches(
+                output/(label+"-children"),packet["source"],packet["tree"])
+        except Exception as error:
+            row["cache_custody"] = {"ok":False,"error":type(error).__name__+": "+str(error)}
+            row["status"] = "failed additive cache custody; original process status retained"
         save()
     source_identity(repo, packet["source"], packet["tree"])
     verify_input_files(inputs, packet["inputs"])
     results["complete"] = True
     results["all_commands_returned_zero"] = all(row["returncode"] == 0 for row in results["rows"])
-    results["all_additive_owner_checks_passed"] = all(row.get("owner_adjudication",{}).get("ok",True) for row in results["rows"])
+    results["all_additive_owner_checks_passed"] = all(row.get("owner_adjudication",{}).get("ok",True)
+        and row.get("cache_custody",{}).get("ok") is True for row in results["rows"])
     save()
     # Only generated evidence is enumerated. User profiles, imported projects,
     # runtime copies and compiler artifacts are deliberately not return payloads.

@@ -46,6 +46,31 @@ single mask case; that failure and its rejecting aggregate remain retained.
 The corrected assertion requires every new batch and the unchanged platform,
 ANGLE and watchdog predicates. Every successor needs its own renewed coverage.
 
+At `8421bbde23be25f6e742d3d73d4a2153a39b3aef` / tree
+`3d63efe047f020fad87fe75f09f696d7b8f92d5f`,
+[scoped47984164829](https://github.com/techrote/cybersand/actions/runs/47984164829)
+returned the original Mature population naturally on all four observed arms.
+Windows default/ON/OFF elapsed 977.034/1,142.726/1,185.412 seconds, leaving
+222.966/57.274/14.588 seconds before the literal outer deadline. Linux elapsed
+722.245 seconds, leaving 477.755 seconds. Independent artifact and raw-terminal
+readback retained 1,935/1,937/1,934/1,935 checks, natural zero exits, original
+fixture hashes and source/runtime identities. Default artifact16135297946 has
+SHA256 `cc52c29dd05aa83ba6355c3f9fc0842f22d585378ad43f7daece78339212392c`.
+Different hosted machines prevent a causal ON/OFF speed claim. Earlier timeouts,
+unresolved complete aggregates and every later source's freshness remain
+separate obligations.
+
+The default-off [bounded regional candidate](../../tools/admission_003/completion_002/presentation/STATIC-REGION.md)
+adds 34 first-draw HDR rows, 101 lifetime assertions and 54 ownership controls.
+The complete local Linux run at specialist commit
+`aa2997448b0f37558896fdc3422a411238cdf5a5` completed naturally; 30 comparisons
+were byte exact and four fractional-alpha/HDR comparisons met the unchanged
+original tolerance. This is native OpenGL/llvmpipe correctness evidence, not
+ANGLE, cold startup, Mature or physical performance credit. All original
+descriptors remain unchanged; the two added cases on each platform bring the
+current registry to 700 Linux and 666 Windows descriptors. Their source-derived
+registration is coverage, not execution acceptance.
+
 Use the [source-derived coverage inventory](../../tools/admission_003/completion_002/qualification/coverage_inventory.py)
 for original/current descriptors and literal run/job/attempt/artifact states.
 [Original workflow relay](../../tools/admission_003/completion_002/qualification/workflow_relay.py)

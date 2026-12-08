@@ -2,6 +2,21 @@
 
 ## Hosted candidate execution
 
+The optional bounded regional cache is exercised separately with
+`--group region-render-controls --material-domain default --static-region-cache on`.
+Its complete 34-row/101-check lossless HDR reader binds the actual driver,
+source, implementation, original oracle and readback hashes. The original
+seven-case material-domain graphical group retains every prior case and its
+watchdog. Regional controls have their own hosted job so the complete child
+allowances, setup and evidence retention still fit the provider ceiling.
+The added regional Mature arm keeps the literal 1200-second outer deadline and
+the original fixture; an explicit bounded trace independently records actual
+guarded returned reuse, source/process/Main identity and elapsed observer cost.
+That instrumented observation does not replace the unchanged default Mature
+gate. Region ON/OFF/OFF/ON holds material-domain `startup` in all four arms.
+The owner batch includes the full regional numerical group as a separate
+nineteenth command, alongside every prior required physical operation.
+
 `.github/workflows/admission-003-completion-002.yml` runs on the isolated
 `codex/admission-003-completion-002` branch or explicit dispatch. It derives the
 complete original registry, builds both native platforms with pinned original
@@ -161,7 +176,7 @@ unrelated CWD and natural shutdown), the complete independent extracted evaluato
 reviewer with its original installed-world Main60, the original Water and Mature
 graphical population plus a second Mature1200, full palette/prepass/sampling/
 emission/history/particle controls, original natural Main ON/OFF/OFF/ON, and all
-three original full-history experiments. A seventeenth command collects the
+three original full-history experiments. A separate command collects the
 additional1080p population described below. Each original supervisor retains its
 own clocks, literal watchdogs, population, terminal reader and process cleanup.
 The batch does not stop independent later gates after a failed command. Source
@@ -205,6 +220,12 @@ thin return archive. Every scientific timeout and grace-period observation must
 retain its original classification; a late engine timestamp cannot override the
 host supervisor's1200-second boundary.
 
+The additive [owner cache custody](OWNER-CACHE-CUSTODY.md) observer seals bounded
+Godot/ANGLE cache inventories before each identified project launch. Portable
+adjudication joins that observation to the actual CMD PID, command and returned
+project. Empty configured roots do not establish global or driver cache coldness.
+Original evidence remains unchanged, and unknown cache scope remains explicit.
+
 ## Exact-source GitHub relay
 
 `workflow_relay.py prepare` freezes source/tree, original workflow hashes and
@@ -239,6 +260,8 @@ request is never a run result. No Ready, merge or branch mutation is performed.
 ```sh
 python -B tools/admission_003/completion_002/qualification/test_coverage.py
 python -B tools/admission_003/completion_002/qualification/test_owner_batch.py
+python -B tools/admission_003/completion_002/qualification/test_owner_adjudication.py
+python -B tools/admission_003/completion_002/qualification/test_owner_cache_custody.py
 python -B tools/admission_003/completion_002/qualification/test_owner_main1080.py
 python -B tools/admission_003/completion_002/qualification/test_workflow_relay.py
 ```

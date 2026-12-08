@@ -42,13 +42,13 @@ def validate(workflow):
              + policy.watchdog_seconds("aggregate_headroom_seconds")),
         ("windows-domain-abba", "Observe same-host original seed frames with balanced domain arms", execution_seconds([imp, 1200])),
         ("windows-originals", "Execute original cases with explicit variant selection and full watchdogs",
-         max(execution_seconds([imp, *([ordinary] * 6)]), execution_seconds([imp, *([graphical] * 7)]),
+         max(execution_seconds([imp, *([ordinary] * 7)]), execution_seconds([imp, *([graphical] * 7)]),
              execution_seconds([imp, policy.complex_process_seconds(), policy.complex_process_seconds()]), execution_seconds([imp, 600]),
              execution_seconds([imp, 1200]), execution_seconds([imp, 180, 1200]))),
         ("linux-originals", "Execute unchanged original graphical Mature first with literal 1200-second case deadline",
          execution_seconds([imp, 1200])),
         ("linux-originals", "Execute original and added Linux controls",
-         max(execution_seconds([imp, *([ordinary] * 6)]), execution_seconds([imp, *([graphical] * 7)]),
+         max(execution_seconds([imp, *([ordinary] * 7)]), execution_seconds([imp, *([graphical] * 7)]),
              execution_seconds([imp, policy.complex_process_seconds(), policy.complex_process_seconds()]))),
     )
     for job_id, name, needed in scopes:
@@ -127,6 +127,21 @@ class CandidateWorkflowBudgets(unittest.TestCase):
         self.assertIn("--repetitions 1", diagnostic["run"])
         self.assertIn("--driver-type WARP", diagnostic["run"])
         self.assertEqual(self.workflow["jobs"]["windows-domain-abba"]["needs"], ["windows-build"])
+
+    def test_regional_experiment_keeps_original_default_and_separate_full_graphical_population(self):
+        rows = self.workflow["jobs"]["windows-originals"]["strategy"]["matrix"]["include"]
+        regional = {(row["group"], row["domain"], int(row["repeat"])) for row in rows if row["region"] == "on"}
+        self.assertEqual(regional, {("mature", "default", 2), ("region-render-controls", "default", 1)})
+        self.assertIn({"group":"mature", "domain":"default", "repeat":"1", "region":"off"}, rows)
+        self.assertIn("region-render-controls", self.workflow["jobs"]["linux-originals"]["strategy"]["matrix"]["group"])
+        abba = self.workflow["jobs"]["windows-domain-abba"]
+        self.assertEqual(abba["strategy"]["matrix"]["mode"], ["domain", "region"])
+        self.assertIn("--mode '${{ matrix.mode }}'", step(abba, "Observe same-host original seed frames with balanced domain arms")["run"])
+        import run_candidate_controls as controls
+        self.assertEqual(len(controls.SOURCE_CONTROLS), 7)
+        self.assertEqual(len(controls.RENDER_CONTROLS), 7)
+        self.assertEqual(controls.GROUPS["region-render-controls"], ("test_palette_static_region_cache_render",))
+
 
     def test_historical_small_step_or_missing_retention_cannot_pass(self):
         for job, name, smaller in (

@@ -77,9 +77,12 @@ def valid():
 
 class ReadbackTests(unittest.TestCase):
     def read(self, document):
+        return self.read_raw(json.dumps(document))
+
+    def read_raw(self, raw):
         with tempfile.TemporaryDirectory() as temporary:
             path = Path(temporary) / "result.json"
-            path.write_text(json.dumps(document))
+            path.write_text(raw)
             return readback.readback(path, expected_source=SOURCE, expected_native=NATIVE, expected_observer=OBSERVER)
 
     def test_complete_matched_population_and_units(self):
@@ -128,6 +131,50 @@ class ReadbackTests(unittest.TestCase):
             document["cohorts"][0]["windows"][1]["rows"][1][field] = value
             with self.subTest(field=field), self.assertRaises(ValueError):
                 self.read(document)
+
+
+    def test_strict_json_rejects_nonfinite_overflow_and_duplicate_keys(self):
+        original = json.dumps(valid())
+        for token in ("NaN", "Infinity", "-Infinity", "1e999", "-1e999"):
+            value = original[:-1] + ', "unexpected_nonfinite": ' + token + '}'
+            with self.subTest(token=token), self.assertRaises(ValueError):
+                self.read_raw(value)
+        for value in (
+            original[:-1] + ', "complete": true}',
+            original.replace('"domain_elapsed_usec": 100', '"domain_elapsed_usec": 1, "domain_elapsed_usec": 100', 1),
+        ):
+            with self.subTest(duplicate=value[-80:]), self.assertRaises(ValueError):
+                self.read_raw(value)
+        document = valid()
+        for cohort in document["cohorts"]:
+            for window in cohort["windows"]:
+                for row in [window["anchor"], *window["rows"]]:
+                    row["domain_elapsed_usec"] = float("inf")
+        with self.assertRaises(ValueError):
+            self.read(document)
+
+    def test_signed_godot_resource_identity_remains_valid(self):
+        document = valid()
+        for cohort in document["cohorts"]:
+            cohort["worker_id"] = -(1 << 63) + cohort["worker_id"]
+            for window in cohort["windows"]:
+                for row in [window["anchor"], *window["rows"]]:
+                    for key in ("texture_id", "previous_texture_id", "shader_id"):
+                        row[key] = -(1 << 63) + row[key]
+        self.assertTrue(self.read(document)["ok"])
+
+    def test_raw_counter_types_are_bounded_nonnegative_integers(self):
+        fields = ("time_usec", "process_frame", "rendered_frame", "domain_elapsed_usec",
+                  "uploaded_serial", "upload_record_tick", "domain_publications")
+        for field in fields:
+            for value in (True, -1, 1.0, "1", 1 << 63):
+                for location in ("anchor", "row"):
+                    document = valid()
+                    window = document["cohorts"][0]["windows"][1]
+                    record = window["anchor"] if location == "anchor" else window["rows"][0]
+                    record[field] = value
+                    with self.subTest(field=field, value=value, location=location), self.assertRaises(ValueError):
+                        self.read(document)
 
 
 if __name__ == "__main__":

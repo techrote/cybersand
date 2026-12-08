@@ -69,6 +69,28 @@ This reduces measured guard work; it does not establish a whole-frame benefit.
 
 ## Consequences and qualification
 
+An independently guarded, default-off extension may reuse one bounded static
+world region when the existing full-view cache exceeds its capacity or cost
+guard. It retains the same target, precision stages and 1,048,576 storage-texel
+cap. Exact current/previous private crop bytes, a complete eight-cell halo,
+canonical program, live appearance/overlay controls and actual returned-frame
+ownership must all remain proved. Only Empty/Wall are admitted inside that
+region; animated materials outside it continue through the original shader.
+Unknown or changed dependencies synchronously restore direct rendering.
+`CYBERSAND_PALETTE_STATIC_REGION_CACHE=1` explicitly requests this candidate;
+the empty/default setting keeps it off. See the
+[full dependency, capacity and lifetime proof](../../tools/admission_003/completion_002/presentation/STATIC-REGION.md).
+Its additional 34 HDR rows and 101 lifetime assertions preserve the original
+lossless readback and numerical bounds. Local Linux correctness does not
+establish Windows ANGLE behavior, Mature improvement or physical performance.
+
+Optional `CYBERSAND_PALETTE_STATIC_REGION_TRACE=1` is a separate bounded
+diagnostic: at most 128 observations per Main lifetime, at least ten seconds
+apart, plus one retirement summary. Source, actual engine PID, Main identity,
+frame/generation/serial/revision and guarded returned reuse remain explicit.
+Elapsed observer cost includes logging and scheduling; it is not ownCPU or GPU
+time. The unchanged default admission path leaves this observer off.
+
 Shader provenance identifies the bounded-crossfade rendering contract separately
 from the actual specialization, absent-family bits and complete program hash.
 All original material, numerical, sampling, history, Main, launcher, Mature,

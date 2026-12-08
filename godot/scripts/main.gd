@@ -6,6 +6,7 @@ const PalettePresentationCache = preload("res://scripts/palette_presentation_cac
 const PresentationParticleBounds = preload("res://scripts/presentation_particle_bounds.gd")
 const VapourSourceCertificate = preload("res://scripts/vapour_source_certificate.gd")
 const PaletteMaterialDomainCertificate = preload("res://scripts/palette_material_domain_certificate.gd")
+const PaletteStaticRegionCache = preload("res://scripts/palette_static_region_cache.gd")
 const MaterialPublicationDeadline = preload("res://scripts/material_publication_deadline.gd")
 const MaterialPublicationSteps = preload("res://scripts/material_publication_steps.gd")
 const PixelCamera = preload("res://scripts/pixel_camera_transform.gd")
@@ -389,6 +390,15 @@ const MATERIAL_GROUP_FIRST_IDS: Array[int] = [
 @onready var course_timing_label: Label = $Layout/CourseTiming
 @onready var world_shader: ShaderMaterial = world_view.material as ShaderMaterial
 var _palette_presentation_cache = PalettePresentationCache.new()
+var _palette_static_region = PaletteStaticRegionCache.new()
+var _palette_static_region_requested := OS.get_environment("CYBERSAND_PALETTE_STATIC_REGION_CACHE") == "1"
+var _palette_static_region_trace := OS.get_environment("CYBERSAND_PALETTE_STATIC_REGION_TRACE") == "1"
+var _palette_static_region_trace_next_usec := 0
+var _palette_static_region_trace_rows := 0
+var _palette_static_region_trace_dropped := 0
+var _palette_static_region_trace_calls := 0
+var _palette_static_region_trace_elapsed_usec := 0
+var _palette_static_region_trace_last_emission_usec := 0
 var _palette_cache_requested := not OS.has_feature("web") \
 	and OS.get_environment("CYBERSAND_PALETTE_CACHE") != "0"
 @onready var test_rigid_body_1: RigidBody2D = $RigidBodies/TestBody1
@@ -2434,7 +2444,8 @@ func _ready() -> void:
 	create_render_textures()
 	_launcher_ready_progress("render_textures_created",true)
 	material_appearance_lut = CyberMaterialAppearanceLut.create_texture()
-	material_appearance_program = CyberMaterialAppearanceLut.create_program_texture()
+	material_appearance_program = _palette_static_region.create_program_texture(CyberMaterialAppearanceLut.create_program_image()) \
+		if _palette_static_region_requested else CyberMaterialAppearanceLut.create_program_texture()
 	world_view.texture = null if _initial_workbench_presentation_pending else texture
 	configure_material_textures(world_shader)
 	world_shader.set_shader_parameter("material_lut", material_appearance_lut)
@@ -2515,7 +2526,16 @@ func _notification(what: int) -> void:
 func _exit_tree() -> void:
 	if RenderingServer.frame_pre_draw.is_connected(_guard_palette_material_domain):
 		RenderingServer.frame_pre_draw.disconnect(_guard_palette_material_domain)
+	if _palette_static_region_trace:
+		print("PALETTE_STATIC_REGION_TRACE_SUMMARY ",JSON.stringify({
+			"schema":"cybersand.palette-static-region.trace-summary.v1","diagnostic":true,
+			"source":OS.get_environment("CYBERSAND_SOURCE_REVISION"),"process_id":OS.get_process_id(),"owner_id":get_instance_id(),
+			"time_usec":Time.get_ticks_usec(),"region":_palette_static_region.status(),
+			"rows":_palette_static_region_trace_rows,"max_rows":128,"dropped":_palette_static_region_trace_dropped,
+			"observer_calls":_palette_static_region_trace_calls,"observer_elapsed_usec_before_summary":_palette_static_region_trace_elapsed_usec,
+			"scope":"bounded diagnostic counters at Main retirement; natural process completion is separately required"}))
 	_palette_domain_certificate.retire()
+	_palette_static_region.retire()
 	_vapour_source_certificate.retire()
 	_palette_presentation_cache.disable("owner_exit")
 	var mechanical_retirement_pending: bool = false
@@ -8597,6 +8617,7 @@ func _material_previous_cpu_image() -> Image:
 
 
 func _create_material_texture_pair(current: Image, previous: Image) -> void:
+	_palette_static_region.refuse("publication_pair_replaced")
 	_palette_domain_certificate.retire()
 	_vapour_source_certificate.retire()
 	if _material_publication_mode.is_empty():
@@ -8631,6 +8652,8 @@ func _create_material_texture_pair(current: Image, previous: Image) -> void:
 		_vapour_source_certificate.classify_full(current, world_extent, _vapour_certificate_owner_supported())
 		var domain_pair_created := false
 		if _palette_domain_owner_supported():
+			if _palette_static_region_requested:
+				_palette_domain_certificate.set_region_capture(PaletteStaticRegionCache.capture_for_extent(current.get_size()))
 			texture = _palette_domain_certificate.create_texture(current, _vapour_source_certificate)
 			previous_texture = _palette_domain_certificate.create_texture(previous)
 			if texture != null and previous_texture != null:
@@ -8702,6 +8725,8 @@ func material_publication_status() -> Dictionary:
 	result["palette_material_domain_requested"] = _palette_domain_requested
 	result["palette_material_domain_policy"] = _palette_domain_policy
 	result["palette_material_domain"] = _palette_domain_certificate.status()
+	result["palette_static_region_requested"] = _palette_static_region_requested
+	result["palette_static_region"] = _palette_static_region.status()
 	result["logical_source_format"] = "R8" if render_channels == 1 else "RG8"
 	result["gpu_storage_format"] = "RGBA8_LINEAR" if texture is MaterialPublisher.MaterialPlane else result.logical_source_format
 	if not result.get("initialization", false):
@@ -8736,6 +8761,7 @@ func _palette_domain_owner_supported() -> bool:
 		and RenderingServer.get_current_rendering_driver_name() == CyberPaletteShader.ANGLE_DRIVER_NAME \
 		and _material_publication_mode == "full" and _material_full_ring == null \
 		and OS.get_environment("CYBERSAND_DIAG_FULL_IMAGE_SLOTS") != "3" \
+		and RenderingServer.frame_pre_draw.is_connected(_guard_palette_material_domain) \
 		and PaletteMaterialDomainCertificate.frame_callbacks_are_owned(self, RenderingServer.frame_pre_draw.get_connections()) \
 		and _palette_presentation_cache.rendering_contract == PalettePresentationCache.RenderingContract.SELECTED_SHADER
 
@@ -8763,6 +8789,60 @@ func _guard_palette_material_domain() -> void:
 	# RenderingServer mutation of these privately owned RIDs violates Main's
 	# existing sole-owner contract and is not a certified external interface.
 	_update_palette_material_domain()
+	if not _palette_static_region_requested or not _palette_cache_requested \
+			or not _palette_domain_owner_supported() or not world_view.is_visible_in_tree() \
+			or _initial_workbench_presentation_pending:
+		_palette_static_region.refuse("pre_draw_owner_refused")
+		_trace_palette_static_region()
+		return
+	var screen := _world_view_screen_transform()
+	var display := view_content_rect().size * Vector2(absf(screen.x.x), absf(screen.y.y))
+	_palette_static_region.guard(_palette_domain_certificate, world_shader, world_view, texture, previous_texture, display)
+	_trace_palette_static_region()
+
+
+func _trace_palette_static_region() -> void:
+	# Explicit diagnostic only: no readback/synchronization/native work. Keep the
+	# original fixture, watchdog and render callback order unchanged. Sampling
+	# is at most once per10s, with a fixed128-row capacity and explicit drops.
+	if not _palette_static_region_trace: return
+	var began := Time.get_ticks_usec()
+	_palette_static_region_trace_calls += 1
+	if began < _palette_static_region_trace_next_usec:
+		_palette_static_region_trace_elapsed_usec += Time.get_ticks_usec() - began
+		return
+	_palette_static_region_trace_next_usec = began + 10000000
+	if _palette_static_region_trace_rows >= 128:
+		_palette_static_region_trace_dropped += 1
+		_palette_static_region_trace_elapsed_usec += Time.get_ticks_usec() - began
+		return
+	_palette_static_region_trace_rows += 1
+	var state: Dictionary = _palette_static_region.status()
+	var size: Vector2i = state.logical_size
+	state.logical_size = [size.x,size.y]
+	print("PALETTE_STATIC_REGION_TRACE ",JSON.stringify({
+		"schema":"cybersand.palette-static-region.trace.v1","diagnostic":true,
+		"source":OS.get_environment("CYBERSAND_SOURCE_REVISION"),"process_id":OS.get_process_id(),"owner_id":get_instance_id(),
+		"time_usec":began,"rendered_frame":Engine.get_frames_drawn(),"process_frame":Engine.get_process_frames(),
+		"generation":latest_snapshot.render_world_generation if latest_snapshot!=null else -1,
+		"tick":latest_snapshot.tick_index if latest_snapshot!=null else -1,
+		"snapshot_serial":latest_snapshot.serial if latest_snapshot!=null else -1,
+		"snapshot_render_serial":latest_snapshot.render_snapshot_serial if latest_snapshot!=null else -1,
+		"uploaded_generation":last_uploaded_world_generation,"uploaded_revision":last_uploaded_revision,
+		"uploaded_serial":last_uploaded_render_snapshot_serial,
+		"texture_id":texture.get_instance_id() if texture!=null else 0,
+		"previous_texture_id":previous_texture.get_instance_id() if previous_texture!=null else 0,
+		"shader_id":world_shader.shader.get_instance_id() if world_shader!=null and world_shader.shader!=null else 0,
+		"requested":_palette_static_region_requested,"region":state,
+		"root_hdr_2d":get_viewport().use_hdr_2d,"cache_active":_palette_presentation_cache.active,
+		"cache_reason":_palette_presentation_cache.reason,"publication_mode":_material_publication_mode,
+		"row":_palette_static_region_trace_rows,"max_rows":128,"interval_usec":10000000,
+		"dropped":_palette_static_region_trace_dropped,"observer_calls":_palette_static_region_trace_calls,
+		"observer_elapsed_usec_before_row":_palette_static_region_trace_elapsed_usec,
+		"previous_emission_elapsed_usec":_palette_static_region_trace_last_emission_usec,
+		"timing_scope":"elapsed diagnostic calls including possible logging/descheduling; not ownCPU/GPU/admission"}))
+	_palette_static_region_trace_last_emission_usec = Time.get_ticks_usec() - began
+	_palette_static_region_trace_elapsed_usec += _palette_static_region_trace_last_emission_usec
 
 
 func update_shader_parameters() -> void:
@@ -8860,10 +8940,16 @@ func update_shader_parameters() -> void:
 	# passes instead of presenting the placeholder publication.
 	_update_palette_material_domain()
 	if not world_view.is_visible_in_tree() or _initial_workbench_presentation_pending:
+		_palette_static_region.refuse("world_not_presented")
 		_palette_presentation_cache.disable("world_not_presented")
 	else:
-		_palette_presentation_cache.update(world_shader, texture, Vector2(current_view_size),
-			presentation_camera_origin(), cache_display, _palette_cache_requested)
+		var region_handled: bool = _palette_static_region.update(_palette_presentation_cache,
+			_palette_domain_certificate, world_shader, world_view, texture, previous_texture,
+			Vector2(current_view_size), presentation_camera_origin(), cache_display,
+			_palette_static_region_requested and _palette_cache_requested and _palette_domain_owner_supported())
+		if not region_handled:
+			_palette_presentation_cache.update(world_shader, texture, Vector2(current_view_size),
+				presentation_camera_origin(), cache_display, _palette_cache_requested)
 	if shared_workbench == null and showcase_presentation != null:
 		showcase_presentation.refresh()
 	if shared_workbench == null and blacksite_nine_presentation != null:

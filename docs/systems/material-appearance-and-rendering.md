@@ -53,6 +53,16 @@ retains the former stale ordering as an adverse control.
 
 ### Exact material-domain construction experiment
 
+The same immutable publication certificate can optionally prove a bounded
+static region for temporal reuse after the existing complete-grid cache refuses
+capacity or cost. This separate extension defaults off, admits only exact
+Empty/Wall current/previous bytes and an eight-cell halo, and retains direct
+rendering for every other pixel. Live shaders, LUTs, overlays, history, resize,
+custom resources and target ownership remain guarded. Its
+[dependency and lifetime proof](../../tools/admission_003/completion_002/presentation/STATIC-REGION.md)
+and [owner controls](../reference/configuration-reference.md) retain the original
+caps, numerical oracle and all original qualification requirements.
+
 **Experimental / Draft / HOLD:** the default candidate permits only the
 all-five-families-absent startup program (mask31) on Main's ordinary ANGLE
 two-slot full-image publisher. Exact `CYBERSAND_PALETTE_MATERIAL_DOMAIN=0`

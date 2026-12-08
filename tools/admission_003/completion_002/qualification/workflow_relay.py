@@ -26,6 +26,7 @@ PHASES = {
         ("cumulative-runtime-delivery-001.yml", {"use_committed_selection": "false"}),
         ("issue49-water-apparatus.yml", {}), ("documentation.yml", {})],
     "selection": [("cumulative-runtime-delivery-001.yml", {"use_committed_selection": "true"})],
+    "full-history": [("foundation-full-history-cost-002.yml", {})],
     "published": [("cumulative-production-published-runtime.yml", {}), ("documentation.yml", {})],
 }
 
@@ -88,6 +89,7 @@ def prepare(args):
         "relay_support_sha256": {name: digest(Path(__file__).parent / name) for name in SUPPORT},
         "notes": ["candidate executes fresh default same-source native/runtime/evaluator producers",
             "selection is separate input-custody qualification, not fresh final-source production",
+            "full-history executes only the original cold/visual/natural workflow; it supplements the complete campaign",
             "published runs only after original eight-path publication verification at that separately frozen head",
             "branch-guarded/Ready-only prerequisites remain required and cannot be waived by isolated successes",
             "dispatch acceptance is not an observed run or qualified aggregate"]}
@@ -186,7 +188,7 @@ def readback(args):
 POWERSHELL = r'''param(
     [Parameter(Mandatory=$true)][string]$SourceRoot,
     [Parameter(Mandatory=$true)][string]$OutputRoot,
-    [ValidateSet("candidate","selection","published")][string]$Phase="candidate",
+    [ValidateSet("candidate","selection","full-history","published")][string]$Phase="candidate",
     [string]$Python="python"
 )
 $ErrorActionPreference="Stop"

@@ -21,7 +21,34 @@ def require(value, message):
 
 
 def integer(value, minimum=0):
-    return type(value) is int and value >= minimum
+    return type(value) is int and minimum <= value <= (1 << 63) - 1
+
+
+def strict_json(raw):
+    def unique_object(pairs):
+        result = {}
+        for key, value in pairs:
+            require(key not in result, "Duplicate JSON key: " + key)
+            result[key] = value
+        return result
+
+    def finite_float(token):
+        value = float(token)
+        require(math.isfinite(value), "Non-finite JSON number")
+        return value
+
+    def reject_constant(token):
+        raise ValueError("Non-finite JSON constant: " + token)
+
+    result = json.loads(raw, object_pairs_hook=unique_object, parse_float=finite_float,
+                        parse_constant=reject_constant)
+    require(isinstance(result, dict), "Diagnostic JSON must be an object")
+    return result
+
+
+def require_counters(record, fields):
+    require(isinstance(record, dict) and all(integer(record.get(key)) for key in fields),
+            "Missing, non-integer or negative raw counter: " + ", ".join(fields))
 
 
 def percentile(values, fraction):
@@ -29,9 +56,10 @@ def percentile(values, fraction):
 
 
 def readback(path: Path, *, expected_source: str, expected_native: str, expected_observer: str):
-    raw = Path(path).read_bytes()
+    with Path(path).open("rb") as handle:
+        raw = handle.read(16 * 1024 * 1024 + 1)
     require(len(raw) <= 16 * 1024 * 1024, "Diagnostic result exceeded16MiB bound")
-    result = json.loads(raw)
+    result = strict_json(raw)
     require(result.get("schema") == "cybersand.material-domain.abba.v1", "Unknown diagnostic schema")
     require(result.get("complete") is True and result.get("ok") is True and result.get("failures") == [],
             "Diagnostic did not complete all controls")
@@ -55,6 +83,9 @@ def readback(path: Path, *, expected_source: str, expected_native: str, expected
             "Seven owned profile roots missing")
     cohorts = result.get("cohorts", [])
     require(result.get("order") == ORDER and len(cohorts) == 4, "Balanced ON/OFF/OFF/ON incomplete")
+    require(all(integer(row.get(key), -(1 << 63)) and row[key] != 0
+                for row in cohorts for key in ("host_id", "worker_id")),
+            "Main/worker identities must be nonzero signed64 integers")
     require(len({row.get("host_id") for row in cohorts}) == len({row.get("worker_id") for row in cohorts}) == 4,
             "Four independent ordinary Main/worker lifetimes required")
     expected_image = None
@@ -114,7 +145,18 @@ def readback(path: Path, *, expected_source: str, expected_native: str, expected
                     and window.get("complete") is True and len(window.get("rows", [])) == count,
                     "Missing/altered natural window")
             anchor = previous = window["anchor"]
+            identity_fields = ("texture_id", "previous_texture_id", "texture_rid", "previous_texture_rid", "shader_id")
+            raw_counters = tuple(dict.fromkeys(tuple(key for key in STABLE if key not in identity_fields) + (
+                "time_usec", "process_frame", "rendered_frame", "native_generation", "snapshot_render_generation",
+                "uploaded_generation", "upload_record_generation", "snapshot_tick", "upload_record_tick",
+                "upload_record_serial", "upload_completed_usec", "domain_calls", "domain_elapsed_usec")))
+            require_counters(anchor, raw_counters)
+            require(all(integer(anchor.get(key), -(1 << 63)) and anchor[key] != 0 for key in identity_fields),
+                    "Anchor resource identities must be nonzero signed64 integers")
             for row_index, row in enumerate(window["rows"]):
+                require_counters(row, raw_counters + ("index", "previous_time_usec", "interval_usec", "observation_elapsed_usec"))
+                require(all(integer(row.get(key), -(1 << 63)) and row[key] != 0 for key in identity_fields),
+                        "Returned resource identities must be nonzero signed64 integers")
                 require(row.get("index") == row_index and row.get("domain_requested") is (arm == "on"), "Frame index/arm differs")
                 require(row.get("paused") is True and row.get("step_pending") is False
                         and row.get("worker_failed") is False and row.get("snapshot_failed") is False
@@ -145,6 +187,11 @@ def readback(path: Path, *, expected_source: str, expected_native: str, expected
                     observer_values.append(row["observation_elapsed_usec"] / 1000.0)
                 previous = row
         for step_index, step in enumerate(cohort["steps"], 1):
+            require_counters(step, ("index",))
+            require_counters(step.get("before"), ("tick", "uploaded_serial", "upload_record_tick", "upload_completed_usec"))
+            require_counters(step.get("after_ack"), ("tick",))
+            require_counters(step.get("original_sample"), ("tick",))
+            require_counters(step.get("publication"), ("submitted_bytes",))
             require(step.get("index") == step_index and step.get("acknowledged") is True
                     and step.get("new_upload_observed") is True, "Original Step did not reach a new complete upload")
             require(step["after_ack"]["tick"] == step["before"]["tick"] + 1

@@ -50,6 +50,27 @@ class RelayControls(unittest.TestCase):
         self.assertEqual(inputs, {"use_committed_selection": "false"})
         self.assertEqual(dict(relay.PHASES["selection"])["cumulative-runtime-delivery-001.yml"], {"use_committed_selection": "true"})
 
+    def test_full_history_supplements_unchanged_complete_candidate_phase(self):
+        self.assertEqual(relay.PHASES["full-history"], [("foundation-full-history-cost-002.yml", {})])
+        self.assertEqual(relay.PHASES["candidate"], [
+            ("cumulative-foundation-full-002.yml", {}),
+            ("cumulative-foundation-001.yml", {}),
+            ("foundation-presentation-002.yml", {}),
+            ("foundation-full-history-cost-002.yml", {}),
+            ("cumulative-runtime-delivery-001.yml", {"use_committed_selection": "false"}),
+            ("issue49-water-apparatus.yml", {}),
+            ("documentation.yml", {}),
+        ])
+        self.assertIn('"full-history"', relay.POWERSHELL)
+
+    def test_full_history_readback_requires_its_exact_source_owned_workflow(self):
+        selected = "foundation-full-history-cost-002.yml"
+        row = dict(self.run, path=".github/workflows/" + selected)
+        self.assertEqual(relay.new_runs([row], [], self.source, selected), [row])
+        for changed in (dict(row, head_sha="b" * 40), dict(row, head_branch="other"),
+                        dict(row, event="push"), self.run):
+            self.assertEqual(relay.new_runs([changed], [], self.source, selected), [])
+
 
 if __name__ == "__main__":
     unittest.main()

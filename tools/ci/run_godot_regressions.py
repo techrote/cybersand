@@ -303,6 +303,14 @@ def discover_cases(root: Path = ROOT) -> list[Case]:
                  "--material-domain-mask-coverage", f"--material-domain-mask-batch={batch}"),
                 execution_policy.case_seconds(variant_name, True),
                 _weight(variant_name, profile=profile, root=root), requires_display=True))
+    # The static-region diagnostic's full pixel fixture has a probe_ basename,
+    # so register its complete population explicitly. No smoke flag is part of
+    # this admission case; the ordinary test_* source control is discovered above.
+    if (root / "godot/tests/probe_palette_static_region.gd").is_file():
+        name = "test_palette_static_region_cache_render"
+        cases.append(Case(name, ("--script", "res://tests/probe_palette_static_region.gd"),
+            execution_policy.case_seconds(name, True),
+            _weight(name, profile=profile, root=root), requires_display=True))
     cases.append(Case("scene", ("--quit-after", "180"), execution_policy.watchdog_seconds("graphical_case_seconds"), _weight("scene", profile=profile, root=root)))
     names = [case.name for case in cases]
     if len(names) != len(set(names)):

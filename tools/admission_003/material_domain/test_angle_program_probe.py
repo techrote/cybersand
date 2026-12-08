@@ -2,6 +2,8 @@
 """Pure parser/custody rejection controls; these never stand in for D3D APIs."""
 import struct
 import json
+import os
+import sys
 from pathlib import Path
 import tempfile
 import unittest
@@ -276,6 +278,129 @@ class ObserverDeadlineTests(unittest.TestCase):
         self.assertTrue(record["terminal_observed"])
         self.assertFalse(record["timed_out"])
         self.assertEqual(record["terminal_observed_seconds"], 1.2)
+
+
+class DiagnosticBuildOwnershipTests(unittest.TestCase):
+    def test_windows_job_census_keeps_identity_errors_and_capacity_explicit(self):
+        # Explicit API doubles exercise bounded membership/error handling;
+        # they do not claim an actual Windows process census.
+        import ctypes
+        for failure in (None, "foreign", "gone", "capacity", "query"):
+            closed = []
+            def query(job, kind, value, size, returned):
+                self.assertEqual(kind, 3)
+                value._obj.assigned = 65 if failure == "capacity" else 1
+                value._obj.listed = 1
+                value._obj.pids[0] = 1234
+                return failure != "query"
+            def member(handle, job, value):
+                value._obj.value = failure != "foreign"
+                return True
+            def exit_code(handle, value):
+                value._obj.value = 259
+                return True
+            def image_name(handle, flags, value, length):
+                value.value = r"C:\owned-toolchain\build-helper.exe"
+                length._obj.value = len(value.value)
+                return True
+            kernel = SimpleNamespace(QueryInformationJobObject=query,
+                OpenProcess=lambda *args: 0 if failure == "gone" else 17,
+                IsProcessInJob=member, GetExitCodeProcess=exit_code,
+                QueryFullProcessImageNameW=image_name, CloseHandle=lambda handle: closed.append(handle))
+            with self.subTest(failure=failure), patch.object(probe, "os", SimpleNamespace(name="nt")), \
+                 patch.object(ctypes, "get_last_error", return_value=234, create=True):
+                row = probe.build_owned_processes(SimpleNamespace(k=kernel, job=23))
+            self.assertEqual(row["complete"], failure is None)
+            self.assertEqual(closed, [17] if failure in (None, "foreign") else [])
+            if failure is None:
+                self.assertEqual(row["processes"], [{"pid": 1234, "owned_job_member": True,
+                    "exit_code": 259, "image_path": r"C:\owned-toolchain\build-helper.exe"}])
+
+    def test_real_supplemental_clean_root_and_owned_orphan_are_distinct(self):
+        if not sys.platform.startswith("linux"):
+            self.skipTest("Supplemental POSIX owner rehearsal; Windows census has separate API controls")
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for orphan in (False, True):
+                script = "import subprocess,sys; " + ("subprocess.Popen([sys.executable,'-c','import time; time.sleep(30)']); " if orphan else "") + "sys.exit(0)"
+                with (root / str(orphan)).open("wb") as log:
+                    row = probe.diagnostic_build_process([sys.executable, "-c", script], cwd=root, stdout=log)
+                self.assertEqual(row["compiler_returncode"], 0)
+                self.assertFalse(row["timed_out"])
+                self.assertTrue(row["compiler_completed_before_watchdog"])
+                self.assertTrue(row["tree_closed"])
+                self.assertEqual(row["owned_build_helpers_cleaned"], orphan)
+                self.assertFalse(row["before_cleanup"]["complete"])
+
+    def test_real_supplemental_build_timeout_remains_timeout(self):
+        if not sys.platform.startswith("linux"):
+            self.skipTest("Supplemental POSIX owner rehearsal")
+        with tempfile.TemporaryDirectory() as directory, open(os.devnull, "wb") as log:
+            row = probe.diagnostic_build_process([sys.executable, "-c", "import time; time.sleep(30)"],
+                cwd=directory, stdout=log, timeout=0.05)
+        self.assertTrue(row["timed_out"])
+        self.assertIsNone(row["compiler_returncode"])
+        self.assertFalse(row["compiler_completed_before_watchdog"])
+        self.assertTrue(row["tree_closed"])
+
+    @staticmethod
+    def minimal_pe():
+        data = bytearray(128)
+        data[:2] = b"MZ"
+        struct.pack_into("<I", data, 60, 64)
+        data[64:68] = b"PE\0\0"
+        struct.pack_into("<H", data, 68, 0x8664)
+        struct.pack_into("<H", data, 88, 0x20b)
+        return bytes(data)
+
+    def test_built_artifact_rejects_absent_wrong_machine_and_truncated_pe(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "helper.exe"
+            for value in (b"text", self.minimal_pe()[:70],
+                          self.minimal_pe()[:68] + b"\x4c\x01" + self.minimal_pe()[70:]):
+                path.write_bytes(value)
+                with self.subTest(value=probe.sha(value)), self.assertRaises(ValueError):
+                    probe.validate_built_helper(path)
+            path.write_bytes(self.minimal_pe())
+            self.assertEqual(probe.validate_built_helper(path), probe.identity(path))
+
+    def test_build_accepts_only_observed_root_zero_valid_pe_and_closed_owned_tree(self):
+        source = {"commit": "a" * 40, "tree": "b" * 40, "diagnostic_inputs": {}}
+        original_require = probe.require
+        def allow_only_platform_stub(condition, message):
+            if message == "Actual Windows SDK developer environment required": return
+            original_require(condition, message)
+        variants = [({}, True), ({"owned_build_helpers_cleaned": True}, True),
+            ({"compiler_returncode": 125, "compiler_completed_before_watchdog": False}, False),
+            ({"timed_out": True, "compiler_completed_before_watchdog": False}, False),
+            ({"tree_closed": False}, False),
+            ({"owned_build_helpers_cleaned": True, "before_cleanup": {"complete": False}}, False)]
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            compiler = root / "cl.exe"
+            compiler.write_bytes(b"Explicit synthetic compiler identity; never executed")
+            for index, (changes, accepted) in enumerate(variants):
+                out = root / str(index)
+                process = {"compiler_returncode": 0, "timed_out": False,
+                    "compiler_completed_before_watchdog": True, "tree_closed": True,
+                    "owned_build_helpers_cleaned": False, "before_cleanup": {"complete": True}}
+                process.update(changes)
+                def run_control(*args, **kwargs):
+                    (out / "angle_program_probe.exe").write_bytes(self.minimal_pe())
+                    return process
+                args = SimpleNamespace(expected_source=source["commit"], output=out)
+                with self.subTest(changes=changes), \
+                     patch.object(probe, "require", side_effect=allow_only_platform_stub), \
+                     patch.object(probe, "source_identity", return_value=source), \
+                     patch.object(probe.shutil, "which", return_value=str(compiler)), \
+                     patch.object(probe, "diagnostic_build_process", side_effect=run_control):
+                    self.assertEqual(probe.build(args), int(not accepted))
+                    value = json.loads((out / "build.json").read_text())
+                    self.assertEqual(value["status"], "built" if accepted else "failed")
+                    self.assertEqual(value["returncode"], process["compiler_returncode"])
+                    self.assertEqual(value["process"], process)
+                    self.assertFalse(value["application_admission"])
+                    self.assertFalse(value["api_trial_admission"])
 
 
 if __name__ == "__main__":

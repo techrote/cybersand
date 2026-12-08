@@ -139,6 +139,19 @@ queries' small overhead; wall durations include scheduling/waits. Measurements
 belong to this isolated helper, not internal engine calls. They cannot be added
 to reported frame bucket maxima or substituted for the installed-world interval.
 
+The separate MSVC **build** records the root compiler's actual exit code and
+predeadline terminal observation before closing its owned Job. Its bounded
+64-process census retains PID, Job membership, image path and observed exit code,
+including any lookup/capacity failure. A naturally successful root compiler may
+leave build helpers alive. Only this diagnostic build may retire such helpers;
+that cleanup must have a complete census and the entire Job must close. The
+receipt explicitly reports cleanup instead of relabelling it a clean natural
+process-tree exit. The resulting artifact must be a stable hashed x64 PE32+
+executable. An actual compiler error, timeout, incomplete helper identity census,
+or unclosed tree rejects the build. This rule does not apply to the producer,
+original admission cases, or timed D3D API trials, which retain their unchanged
+natural-exit and no-survivor requirements.
+
 ## Validation status
 
 Pure parser and custody controls include valid reconstruction, whole-container identity,
@@ -153,6 +166,21 @@ Actual Windows helper build, current-cache parser acceptance, entire-DXBC
 reproduction and stage API timings must be retained from a hosted/owner run.
 An unexecuted helper, a source-level call graph or a reconstructed input is not a
 successful compiler measurement.
+
+Candidate `7576cf6b485b7390299411f6addf0335f212a2e2` reached the corrected ordinary
+Workbench route on Windows. The separate post-cold producer naturally returned0
+in54.316seconds with complete owned-tree closure, observed its actual loaded
+`d3dcompiler_47.dll`, and extracted one palette pixel program. Artifact
+`16132283757` has SHA-256
+`de4d727953284b0a5290fe43b7c8b72dc8ba9ecef94c675c98139256840ae1d2`.
+Its diagnostic build produced an x64 executable of286720bytes/SHA-256
+`3f10bd891327f46f78863b6409eabf6e2eec5f3cf00deddaef2fbf92f12901a4`, but the old
+build wrapper returned125 and rejected it. That wrapper collapsed root0 with
+remaining owned processes into125, so the retained record cannot distinguish
+that case from an actual root125. There was no recorded compiler error and no
+API trial. The original failure stays failed; neither a particular helper
+identity nor a successful old build is inferred. The new build receipt above
+exists to make the next actual invocation discriminating and safely bounded.
 
 Actual retained-cache execution corrected an initial parser defect before the
 new hosted API run. Candidate589d's strict106/212 artifact16126740471 retained25
