@@ -4,5 +4,9 @@
   "branch": "integration/cumulative-foundation-performance-closure-002",
   "source": "3eaefc2ce57816832a5d9854bb4e7adf1126b1f3",
   "tree": "88372c78916e10e977934bb425116254e512c8cd",
-  "phase": "selection"
+  "phase": "stage-lfs",
+  "qualification_run": 48075650791,
+  "qualification_attempt": 1,
+  "fresh_run": 48075632428,
+  "fresh_attempt": 1
 }
