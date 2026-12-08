@@ -28,7 +28,7 @@ BRANCH = "integration/cumulative-foundation-performance-closure-002"
 RELAY_BRANCH = "codex/admission-003-exact-source-relay"
 WORKFLOW = ".github/workflows/cumulative-runtime-delivery-001.yml"
 SELECTION = "tools/cumulative_mechanical/runtime-selection.json"
-PHASES = {"candidate", "selection", "published", "full-history", "stage-lfs", "native-science"}
+PHASES = {"candidate", "selection", "published", "full-history", "stage-lfs", "native-science", "fresh-runtime"}
 SCIENTIFIC_WORKFLOWS = ("wave-flow.yml", "simulation-derived-state.yml")
 REQUIRED_JOBS = {"linux", "windows", "windows-original-retained-water", "windows-evaluator",
     "windows-independent-archive-review", "windows-independent-registry", "windows-cold-portable-readback"}
@@ -405,6 +405,48 @@ def dispatch_scientific(request, root, output):
     write(path, receipt)
 
 
+def dispatch_fresh_runtime(request, root, output):
+    """Dispatch only the unchanged original nine-job fresh preflight once."""
+    import yaml
+    require(request["phase"] == "fresh-runtime", "Fresh-only runtime dispatch is not requested")
+    require(not git(root, "status", "--porcelain", "--untracked-files=all"),
+            "Fresh-runtime checkout must be pristine")
+    relative = WORKFLOW
+    workflow = Path(relative).name
+    raw = (root / relative).read_bytes()
+    require(raw == call(["git", "show", request["source"] + ":" + relative], cwd=root),
+            "Original runtime workflow differs from requested source")
+    parsed = yaml.load(raw, Loader=yaml.BaseLoader)
+    manual = parsed.get("on", {}).get("workflow_dispatch", {})
+    parameter = manual.get("inputs", {}).get("use_committed_selection", {}) if isinstance(manual, dict) else {}
+    require(parameter.get("type") == "boolean" and parameter.get("default") == "false",
+            "Original explicit fresh runtime input is unavailable")
+    before = api("actions/workflows/" + workflow + "/runs?event=workflow_dispatch&branch=" + BRANCH + "&per_page=100")
+    prior = [run["id"] for run in before.get("workflow_runs", [])]
+    receipt = {"schema": "cybersand.admission003.fresh-runtime-dispatch.v1", "source": request["source"],
+        "tree": request["tree"], "workflow": workflow, "workflow_sha256": hashlib.sha256(raw).hexdigest(),
+        "inputs": {"use_committed_selection": "false"}, "prior_run_ids": prior, "lease": lease(request),
+        "status": "dispatch_attempted; outcome not yet known; never retry blindly", "new_run_ids": [],
+        "qualification_claimed": False, "runtime_publication_performed": False,
+        "scope": "Original nine-job fresh same-source delivery only; selection remains its existing separate original phase"}
+    path = output / "fresh-runtime-dispatch.json"
+    write(path, receipt)
+    command = ["gh", "workflow", "run", workflow, "--repo", REPOSITORY, "--ref", BRANCH,
+               "--raw-field", "use_committed_selection=false"]
+    response = call(command, timeout=120)
+    receipt.update(status="dispatch_accepted; qualification pending", command=command, response=response.decode())
+    write(path, receipt)
+    after = api("actions/workflows/" + workflow + "/runs?event=workflow_dispatch&branch=" + BRANCH + "&per_page=100")
+    matches = [run for run in after.get("workflow_runs", []) if run.get("id") not in prior
+        and run.get("head_sha") == request["source"] and run.get("head_branch") == BRANCH
+        and run.get("event") == "workflow_dispatch" and run.get("path", "").split("@", 1)[0] == relative]
+    require(len(matches) <= 1, "Ambiguous fresh dispatch; inspect actual runs without retrying")
+    receipt["new_run_ids"] = [run["id"] for run in matches]
+    receipt["post_dispatch_lease"] = lease(request)
+    receipt["complete_dispatch"] = True
+    write(path, receipt)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("request", "dispatch", "stage-lfs"))
@@ -433,6 +475,8 @@ def main():
         stage(request, root, args.output)
     elif request["phase"] == "native-science":
         dispatch_scientific(request, root, args.output)
+    elif request["phase"] == "fresh-runtime":
+        dispatch_fresh_runtime(request, root, args.output)
     else:
         require(request["phase"] in {"candidate", "selection", "published", "full-history"}, "Workflow dispatch is not requested")
         helper = root / "tools/admission_003/completion_002/qualification/workflow_relay.py"
