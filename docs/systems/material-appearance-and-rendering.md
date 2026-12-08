@@ -490,6 +490,40 @@ owns that state for input, initialization and Web level restore (before
 2026-10-18 Web `G`/restore flipped only the flag);
 other controls are in [Material Lab](../MATERIAL_LAB.md).
 
+## Isolated final cellular owner experiment
+
+The completion-003 final-owner candidate retains the original `cell_field`
+three-by-three search and strict nearest/second comparisons. Only the ANGLE
+path records the candidate coordinates whenever the nearest site changes,
+then computes that final site's owner hash after the nine-site search. The
+hash is a pure arithmetic function: intermediate owner values are overwritten
+and never contribute to the returned result. The final expression remains
+`cheap_hash(owner_site + vec2(seed + 3.0))`, using a copy of the exact winning
+candidate. An explicit found flag retains owner zero when no distance is
+strictly below the original initial nearest distance of nine. Equal distances
+retain the first winner. No distance, site, nearest/second or hash arithmetic
+is reassociated. The native OpenGL source body remains unchanged.
+
+This removes only discarded intermediate owner-hash evaluations; all nine
+site candidates, both site hashes per candidate, distance evaluations and
+ordered nearest/second updates remain. It changes no simulation work, material
+identity, history, live control, numerical threshold or readiness clock.
+Measured masks 31 and 7 exclude building-family calls but retain the legacy
+live-flair leaf-cell call, so no compiled-program deadness is assumed. The
+candidate renews exact derived domain, vapour and regional identities without
+changing those eligibility or invalidation rules.
+
+The isolated workflow retains the original 106 rows / 212 comparisons,
+palette, prepass, sampling, history, emission, particle, source, lifetime and
+regional populations, three original complete-program Main60 occurrences and
+one default Main occurrence. Its exact-program compiler observer runs only
+after an original cold case terminates. The aggregate refuses any failed,
+cancelled or skipped original prerequisite. The previous ambient, structured
+dispatch and cellular state-selection experiments remain unselected after
+their original complete-program startup failures. This candidate has no
+production, final-source, portable or physical acceptance until the applicable
+original obligations independently qualify.
+
 ## Historical cost comparison and remaining evidence
 
 The retained m9 description records a source change from nine to thirteen

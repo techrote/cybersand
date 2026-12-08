@@ -537,16 +537,28 @@ vec3 cell_field(vec2 pixel, float size, float seed) {
 	float nearest = 9.0;
 	float second = 9.0;
 	float owner = 0.0;
+#ifdef CYBER_BOUNDED_CROSSFADE
+	// Only the final strict winner's pure owner hash contributes to the result.
+	vec2 owner_site = vec2(0.0);
+	bool owner_found = false;
+#endif
 	for (int y = -1; y <= 1; y++) {
 		for (int x = -1; x <= 1; x++) {
 			vec2 candidate = cell + vec2(float(x), float(y));
 			vec2 site = (candidate + vec2(0.15) + vec2(cheap_hash(candidate + vec2(seed)),
 				cheap_hash(candidate + vec2(seed + 7.0))) * 0.7) * size;
 			float d = length(pixel + vec2(0.5) - site);
+#ifdef CYBER_BOUNDED_CROSSFADE
+			if (d < nearest) { second = nearest; nearest = d; owner_site = candidate; owner_found = true; }
+#else
 			if (d < nearest) { second = nearest; nearest = d; owner = cheap_hash(candidate + vec2(seed + 3.0)); }
+#endif
 			else if (d < second) { second = d; }
 		}
 	}
+#ifdef CYBER_BOUNDED_CROSSFADE
+	if (owner_found) { owner = cheap_hash(owner_site + vec2(seed + 3.0)); }
+#endif
 	return vec3(nearest, second - nearest, owner);
 }
 
