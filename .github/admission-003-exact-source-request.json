@@ -2,11 +2,7 @@
   "schema": "cybersand.admission003.exact-source-request.v1",
   "repository": "techrote/cybersand",
   "branch": "integration/cumulative-foundation-performance-closure-002",
-  "source": "3eaefc2ce57816832a5d9854bb4e7adf1126b1f3",
-  "tree": "88372c78916e10e977934bb425116254e512c8cd",
-  "phase": "stage-lfs",
-  "qualification_run": 48075650791,
-  "qualification_attempt": 1,
-  "fresh_run": 48075632428,
-  "fresh_attempt": 1
+  "source": "36edf675dbf1bc40699ca1bad50b011d1daefaab",
+  "tree": "0536bbfaebaf740d3ed291a019f71ddcabbffc92",
+  "phase": "published"
 }
