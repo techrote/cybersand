@@ -44,9 +44,12 @@ WAVE_CONTROLS = ("test_workbench_wave", "test_workbench_step_material_completion
 REGION_CONTROLS = ("test_palette_static_region_cache_render", "test_palette_static_region_cache_domain_render",
                    "test_palette_static_region_prefix_render")
 REGION_SOURCE_CONTROLS = ("test_palette_static_region_prefix",)
-CONTROLS = (*SOURCE_CONTROLS, *RENDER_CONTROLS, *REGION_SOURCE_CONTROLS, *REGION_CONTROLS, *LIQUID_CONTROLS, *WAVE_CONTROLS)
+VAPOUR_CONTROLS = ("test_vapour_zero_source_certificate", "test_vapour_zero_source_render",
+                   "test_material_vapour_pipeline_render")
+CONTROLS = (*SOURCE_CONTROLS, *RENDER_CONTROLS, *REGION_SOURCE_CONTROLS, *REGION_CONTROLS, *LIQUID_CONTROLS, *WAVE_CONTROLS, *VAPOUR_CONTROLS)
 GROUPS = {"source-controls": SOURCE_CONTROLS, "render-controls": RENDER_CONTROLS,
           "region-render-controls": (*REGION_SOURCE_CONTROLS, *REGION_CONTROLS),
+          "vapour-controls": VAPOUR_CONTROLS,
           "liquid": LIQUID_CONTROLS, "liquid-repeat": ("test_liquid_desktop_default_host",), "wave": WAVE_CONTROLS}
 
 

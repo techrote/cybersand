@@ -490,6 +490,39 @@ owns that state for input, initialization and Web level restore (before
 2026-10-18 Web `G`/restore flipped only the flag);
 other controls are in [Material Lab](../MATERIAL_LAB.md).
 
+## Isolated cellular selection experiment
+
+The completion-003 cellular candidate changes only the ANGLE branch-state update
+inside `cell_field`. The original three-by-three search visits the same nine
+sites in the same order, with the same candidate, site, distance and hash
+arithmetic. The strict `d < nearest` decision selects the next nearest distance
+and the second distance from the old state; when it is false, the original
+strict `d < second` decision selects the second distance. The owning-site hash
+is still evaluated only after replacing the nearest site. Equal distances keep
+the original first-site owner. This uses conditional selections rather than
+`min`, preserving strict comparison behavior, including unordered comparisons.
+The native OpenGL branch retains the original source body unchanged.
+
+This experiment targets the compiler's state merge across nine loop iterations.
+It does not change the loop structure, sample population, material dispatch,
+histories, user controls, HDR arithmetic or readiness interval. The full
+building family is absent in the existing measured masks 31 and 7; this change
+therefore addresses the complete fallback program rather than changing mask
+selection. Its benefit is unproved until measured. The preceding isolated
+ambient single-exit and structured literal-switch experiments remain unselected
+after all three of their original complete-program Main60 cases failed.
+
+The candidate renews only exact derived program identities in the domain,
+vapour and regional readers. The independent numerical reference and original
+acceptance limits remain unchanged. Its isolated workflow runs the original
+106 rows / 212 comparisons, palette, prepass, sampling, history, emission,
+particle, source, lifetime and regional controls, plus three original
+complete-program Main60 occurrences and an ordinary default occurrence. The
+existing exact-program compiler observer runs only after one original cold
+case terminates and cannot confer startup credit. The rejecting aggregate
+requires every original prerequisite to succeed. No production selection,
+final-source, portable or physical acceptance follows from this experiment.
+
 ## Historical cost comparison and remaining evidence
 
 The retained m9 description records a source change from nine to thirteen

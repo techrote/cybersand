@@ -543,8 +543,18 @@ vec3 cell_field(vec2 pixel, float size, float seed) {
 			vec2 site = (candidate + vec2(0.15) + vec2(cheap_hash(candidate + vec2(seed)),
 				cheap_hash(candidate + vec2(seed + 7.0))) * 0.7) * size;
 			float d = length(pixel + vec2(0.5) - site);
+#ifdef CYBER_BOUNDED_CROSSFADE
+			// Select from the old state without expanding a nested update branch.
+			// Strict comparisons preserve first-site ownership when distances tie.
+			bool replace_nearest = d < nearest;
+			float next_nearest = replace_nearest ? d : nearest;
+			second = replace_nearest ? nearest : (d < second ? d : second);
+			nearest = next_nearest;
+			if (replace_nearest) { owner = cheap_hash(candidate + vec2(seed + 3.0)); }
+#else
 			if (d < nearest) { second = nearest; nearest = d; owner = cheap_hash(candidate + vec2(seed + 3.0)); }
 			else if (d < second) { second = d; }
+#endif
 		}
 	}
 	return vec3(nearest, second - nearest, owner);
