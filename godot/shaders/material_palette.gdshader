@@ -2476,6 +2476,13 @@ vec4 apply_ambient_particles(vec4 colour, vec2 pixel) {
 
 bool inside_rigid_body(vec2 world_pixel, vec4 body_data, float body_rotation) {
 	vec2 delta = world_pixel + vec2(0.5) - body_data.xy;
+	// At exactly zero rotation, finite normal deltas pass through the
+	// original identity matrix exactly. Keep small, extreme and nonfinite
+	// coordinates on the literal trigonometric path below.
+	if (body_rotation == 0.0 && all(greaterThanEqual(abs(delta), vec2(1.0)))
+			&& all(lessThanEqual(abs(delta), vec2(1048576.0)))) {
+		return abs(delta.x) <= body_data.z * 0.5 && abs(delta.y) <= body_data.w * 0.5;
+	}
 	float cosine = cos(body_rotation);
 	float sine = sin(body_rotation);
 	vec2 local_position = vec2(

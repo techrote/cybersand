@@ -132,6 +132,17 @@ and physical-owner qualification. Source reduction and correct pixels alone
 establish no speedup. The explicit full-history experiment below remains a
 separate rendering contract.
 
+### Isolated exact-zero body rotation candidate
+
+**Experimental / unselected:** the [bounded body rotation candidate](../../tools/admission_003/completion_003/presentation/BODY-ZERO-ROTATION.md)
+uses the original body delta and inclusive half-size predicates at exactly zero
+live rotation, only when both absolute delta components are finite normal values
+in `[1,1048576]`. The complete original trigonometric path remains for every other
+input. Actual baseline ANGLE bytecode retains the three live rotation SINCOS
+pairs, but source review alone establishes neither a compiler improvement nor
+Mature performance. Original numerical and application controls remain required;
+the additive live-body fixture separately checks exact first-returned HDR pixels.
+
 ### Definitive admission 003 full-history candidate
 
 **Experimental / Draft/HOLD:** the
