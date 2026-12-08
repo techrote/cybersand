@@ -20,6 +20,13 @@ uniform float sample_radius_px : hint_range(1.0, 12.0, 0.5) = 4.0;
 // Shared with the palette pass; negative keeps the engine TIME.
 uniform float presentation_time_override = -1.0;
 varying flat float neutral_rows_have_zero_emission;
+// The exact same live Empty-row inputs are uniform over this emission quad.
+// Flat transport preserves their bits while all original per-sample arithmetic
+// (including custom conditions, flair and emission) remains below.
+varying flat float empty_program_row_available;
+varying flat vec4 empty_curve_value;
+varying flat vec4 empty_alpha_emission;
+varying flat vec4 empty_emission_program;
 
 float presentation_time() {
 	return presentation_time_override >= 0.0 ? presentation_time_override : TIME;
@@ -77,9 +84,18 @@ vec3 emission_at(vec2 world_pixel) {
 	int material_id = int(floor(cell.r * 255.0 + 0.5));
 	float condition = cell.g * condition_projection_enabled;
 	float program_v = (float(material_id) + 0.5) / 256.0;
-	vec4 curve_value = textureLod(material_program_lut, vec2(0.375, program_v), 0.0);
-	vec4 alpha_emission = textureLod(material_program_lut, vec2(0.625, program_v), 0.0);
-	vec4 emission_program = textureLod(material_program_lut, vec2(0.875, program_v), 0.0);
+	vec4 curve_value;
+	vec4 alpha_emission;
+	vec4 emission_program;
+	if (material_id == 0 && empty_program_row_available > 0.5) {
+		curve_value = empty_curve_value;
+		alpha_emission = empty_alpha_emission;
+		emission_program = empty_emission_program;
+	} else {
+		curve_value = textureLod(material_program_lut, vec2(0.375, program_v), 0.0);
+		alpha_emission = textureLod(material_program_lut, vec2(0.625, program_v), 0.0);
+		emission_program = textureLod(material_program_lut, vec2(0.875, program_v), 0.0);
+	}
 	float response = smoothstep(curve_value.x, curve_value.y, condition);
 	float intensity = mix(alpha_emission.z, alpha_emission.w, response);
 	int flair = int(floor(emission_program.a + 0.5));
@@ -96,6 +112,14 @@ bool zero_emission_endpoints(float material_id) {
 }
 
 void vertex() {
+	// Normalized nearest row centres are exactly representable for4x256.
+	// Read the actual bound live texture on each draw; no CPU cached program
+	// or material-domain authority is assumed. Unknown sizes use the full path.
+	empty_program_row_available = float(all(equal(textureSize(material_program_lut, 0), ivec2(4, 256))));
+	float empty_v = 0.5 / 256.0;
+	empty_curve_value = textureLod(material_program_lut, vec2(0.375, empty_v), 0.0);
+	empty_alpha_emission = textureLod(material_program_lut, vec2(0.625, empty_v), 0.0);
+	empty_emission_program = textureLod(material_program_lut, vec2(0.875, empty_v), 0.0);
 	// The four-ID source certificate is uniform over the quad. Preserve the
 	// original live-LUT check, once per vertex instead of once per fragment.
 	// In-place program texture edits remain visible on the next actual draw.
