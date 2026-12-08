@@ -4966,7 +4966,7 @@ void World::merge_job_effects(const JobEffects& effects) {
                         effect.chunk.y * config_.chunk_size + y, chunk->cells[at].material_value());
                 }
         }
-        wake_wave_chunk(*chunk);
+        if (chunk->wave != nullptr) chunk->wave->wake(effect.minimum_x, effect.maximum_x);
         if (!hard_surface_full_refresh_required_) {
             for (std::size_t word = 0; word < kHardSurfaceDirtyWordCount; ++word)
                 chunk->hard_surface_dirty_tiles[word] |=

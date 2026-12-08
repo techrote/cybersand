@@ -96,7 +96,42 @@ struct World::WaveChunk {
     // Apply may skip a row only when its incoming boundary transfer is zero too.
     std::array<bool, 2> zero_flux{};
     std::array<bool, 2> dry_reset{true, true};
+    // Derived invalidation bounds only, never hashed or serialized. Each
+    // column task owns one word. All bits mean the original full reset.
+    // Larger chunks and every unknown owner/mask/region wake keep that path.
+    std::array<std::uint64_t, 2> dry_pending_columns{
+        std::numeric_limits<std::uint64_t>::max(), std::numeric_limits<std::uint64_t>::max()};
     std::array<WaveHalf, 2> half{};
+
+    void wake(std::int32_t minimum_x = -1, std::int32_t maximum_x = -1) noexcept {
+        const bool exact = dry.size() <= 128U && minimum_x >= 0 &&
+                           maximum_x >= minimum_x && static_cast<std::size_t>(maximum_x) < dry.size();
+        if (exact) {
+            const auto columns = static_cast<std::int32_t>(dry.size());
+            for (std::size_t h = 0; h < dry_pending_columns.size(); ++h) {
+                // A pending unknown wake cannot be narrowed by a later edit.
+                if (!dry_reset[h]) dry_pending_columns[h] = 0;
+                const auto first = h == 0U ? 0 : columns / 2;
+                const auto last = h == 0U ? columns / 2 : columns;
+                const auto begin = std::max(first, minimum_x);
+                const auto end = std::min(last, maximum_x + 1);
+                if (begin < end) {
+                    // A full 64-column half must not evaluate a shift by64.
+                    // begin < end makes the lower endpoint at most63.
+                    const auto upper = end - first == 64 ? std::numeric_limits<std::uint64_t>::max()
+                        : (std::uint64_t{1} << (end - first)) - 1U;
+                    const auto lower = (std::uint64_t{1} << (begin - first)) - 1U;
+                    dry_pending_columns[h] |= upper & ~lower;
+                }
+            }
+        } else {
+            dry_pending_columns.fill(std::numeric_limits<std::uint64_t>::max());
+        }
+        woken = true;
+        clean = {};
+        empty_derived = {};
+        dry_reset = {true, true};
+    }
 };
 
 struct World::WaveState {
@@ -453,10 +488,7 @@ void World::reset_wave_cell(std::int64_t x, std::int64_t y) noexcept {
 
 void World::wake_wave_chunk(Chunk& chunk) noexcept {
     if (chunk.wave == nullptr) return;
-    chunk.wave->woken = true;
-    chunk.wave->clean = {};
-    chunk.wave->empty_derived = {};
-    chunk.wave->dry_reset = {true, true};
+    chunk.wave->wake();
 }
 
 void World::wave_column_task(std::size_t task_index) noexcept {
@@ -582,8 +614,27 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
     for (std::uint32_t c = 0; c < task.count; ++c) {
         auto& wave = *entries[c].chunk->wave;
         if (!wave.dry_reset[task.half]) continue;
-        std::fill_n(wave.dry.data() + first_x, last_x - first_x, std::uint8_t{0});
-        std::fill_n(wave.inert_columns.data() + first_x, last_x - first_x, std::uint8_t{0});
+#if !defined(CYBERSAND_WAVE_VERIFY_NOWET)
+        // Only a preceding full zero-flux proof makes the original newly-dry
+        // outgoing-face retirement redundant. Partial selections, body masks,
+        // larger chunks and unknown writes retain the literal full reset.
+        const bool retain = size <= 128 && !state.mask_present && wave.zero_flux[task.half] &&
+                            wave.min_y == 0 && wave.max_y == size &&
+                            wave.min_x <= first_x && wave.max_x >= last_x;
+        if (retain) {
+            const auto changed = wave.dry_pending_columns[task.half];
+            for (auto lx = first_x; lx < last_x; ++lx) {
+                if ((changed & (std::uint64_t{1} << (lx - first_x))) == 0U) continue;
+                wave.dry[static_cast<std::size_t>(lx)] = 0;
+                wave.inert_columns[static_cast<std::size_t>(lx)] = 0;
+            }
+        } else
+#endif
+        {
+            std::fill_n(wave.dry.data() + first_x, last_x - first_x, std::uint8_t{0});
+            std::fill_n(wave.inert_columns.data() + first_x, last_x - first_x, std::uint8_t{0});
+        }
+        wave.dry_pending_columns[task.half] = std::numeric_limits<std::uint64_t>::max();
         wave.dry_reset[task.half] = false;
     }
 
