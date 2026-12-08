@@ -505,3 +505,20 @@ artist-authored assets or an appearance graph compiled into bounded programs.
 Current profiles are authored in GDScript. No general graph editor, serialized
 graph schema, orientation channel, or compiler exists. Final HDR/downsample/
 animation policy remains open until visual and performance evidence supports it.
+
+### Isolated live rigid-body trigonometric input reuse
+
+The ADMISSION-003 completion experiment on the vertex-rotation branch computes
+the three original live body-angle sine/cosine pairs in the ANGLE vertex stage
+and carries the float32 results through flat high-precision varyings. Its
+fragment body delta, matrix arithmetic and bounds comparisons remain literal.
+Native OpenGL retains the original shader projection. Every draw recomputes the
+inputs from its actual uniforms; there is no CPU cache or previous-frame state.
+
+This experiment is unselected. The original strict 106-row/212-comparison,
+palette, sampling, emission, cache, full-history and Main controls remain
+unchanged. The retained 23 first/steady HDR body rows independently cover live
+positions, sizes, rotations, signed zero, subnormal angles and invalid inputs.
+Actual extracted vertex and pixel DXBC must establish relocation of the three
+body SINCOS instructions before any performance experiment. Neither source
+review nor instruction removal establishes a useful Mature improvement.

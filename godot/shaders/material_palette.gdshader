@@ -55,6 +55,13 @@ uniform vec4 rigid_body_data_2 = vec4(-1000.0, -1000.0, 8.0, 14.0);
 uniform float rigid_body_rotation_0 = 0.0;
 uniform float rigid_body_rotation_1 = 0.0;
 uniform float rigid_body_rotation_2 = 0.0;
+#ifdef CYBER_BOUNDED_CROSSFADE
+// Every vertex reads the same live float uniforms. Flat high-precision stage
+// transport reuses their original trigonometric results in each fragment.
+varying flat vec2 rigid_body_trig_0;
+varying flat vec2 rigid_body_trig_1;
+varying flat vec2 rigid_body_trig_2;
+#endif
 uniform vec4 rigid_body_colour : source_color = vec4(0.95, 0.12, 0.16, 1.0);
 // Alias of the CanvasItem TEXTURE. A named sampler lets bounded helper
 // functions inspect four neighbours without a second image or upload.
@@ -2474,10 +2481,19 @@ vec4 apply_ambient_particles(vec4 colour, vec2 pixel) {
 	return colour;
 }
 
+#ifdef CYBER_BOUNDED_CROSSFADE
+bool inside_rigid_body(vec2 world_pixel, vec4 body_data, vec2 body_rotation_input) {
+#else
 bool inside_rigid_body(vec2 world_pixel, vec4 body_data, float body_rotation) {
+#endif
 	vec2 delta = world_pixel + vec2(0.5) - body_data.xy;
+#ifdef CYBER_BOUNDED_CROSSFADE
+	float cosine = body_rotation_input.x;
+	float sine = body_rotation_input.y;
+#else
 	float cosine = cos(body_rotation);
 	float sine = sin(body_rotation);
+#endif
 	vec2 local_position = vec2(
 		cosine * delta.x + sine * delta.y,
 		-sine * delta.x + cosine * delta.y
@@ -3345,6 +3361,13 @@ vec4 material_side_colour(sampler2D side_texture, vec2 logical_pixel) {
 
 #endif
 
+#ifdef CYBER_BOUNDED_CROSSFADE
+void vertex() {
+	rigid_body_trig_0 = vec2(cos(rigid_body_rotation_0), sin(rigid_body_rotation_0));
+	rigid_body_trig_1 = vec2(cos(rigid_body_rotation_1), sin(rigid_body_rotation_1));
+	rigid_body_trig_2 = vec2(cos(rigid_body_rotation_2), sin(rigid_body_rotation_2));
+}
+#endif
 void fragment() {
 	bool inside_view;
 	vec2 continuous_world_pixel;
@@ -3577,15 +3600,27 @@ void fragment() {
 	bool inside_test_body = inside_rigid_body(
 		world_pixel,
 		rigid_body_data_0,
+#ifdef CYBER_BOUNDED_CROSSFADE
+		rigid_body_trig_0
+#else
 		rigid_body_rotation_0
+#endif
 	) || inside_rigid_body(
 		world_pixel,
 		rigid_body_data_1,
+#ifdef CYBER_BOUNDED_CROSSFADE
+		rigid_body_trig_1
+#else
 		rigid_body_rotation_1
+#endif
 	) || inside_rigid_body(
 		world_pixel,
 		rigid_body_data_2,
+#ifdef CYBER_BOUNDED_CROSSFADE
+		rigid_body_trig_2
+#else
 		rigid_body_rotation_2
+#endif
 	);
 	if (inside_view && inside_test_body) {
 		colour = rigid_body_colour;
