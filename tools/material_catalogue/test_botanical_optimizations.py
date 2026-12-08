@@ -262,7 +262,7 @@ class OptimizationCustody(unittest.TestCase):
         with self.assertRaisesRegex(guard.CompatibilityError, "earlier mission cannot resume"):
             self.check([self.entry, shader, previous])
         for mission in optimization.MISSION_ORDER:
-            if mission == optimization.FOUNDATION_DEFINITIVE_ADMISSION_MISSION:
+            if optimization.MISSION_ORDER[mission] >= optimization.MISSION_ORDER[optimization.FOUNDATION_DEFINITIVE_ADMISSION_MISSION]:
                 continue
             name = self.path if self.path in optimization.MISSION_PATHS[mission] else self.shader
             # Scope checks precede ordering; choose an explicitly admitted path
@@ -284,6 +284,66 @@ class OptimizationCustody(unittest.TestCase):
         self.commit("mislabelled definitive admission record")
         with self.assertRaisesRegex(guard.CompatibilityError, "record omits"):
             self.check([self.entry, shader])
+
+    def test_astra_completion_admits_only_exact_copy_and_wave_after_retained_palette(self):
+        mission = optimization.ASTRA_COMPLETION_MISSION
+        self.assertEqual(optimization.MISSION_PATHS[mission], frozenset((self.path, self.wave)))
+        self.assertGreater(optimization.MISSION_ORDER[mission],
+                           optimization.MISSION_ORDER[optimization.FOUNDATION_DEFINITIVE_ADMISSION_MISSION])
+        shader = self.successor_entry(self.shader, mission=optimization.FOUNDATION_DEFINITIVE_ADMISSION_MISSION)
+        copy = self.successor_entry(self.path, mission=mission)
+        wave = self.successor_entry(self.wave, mission=mission)
+        entries = [self.entry, shader, copy, wave]
+        result = self.check(entries)
+        self.assertEqual(result["source_commit"], wave["source_commit"])
+        self.assertEqual(result["mission"], mission)
+        self.assertEqual(result["disposition"], "Draft/HOLD")
+        self.assertFalse(result["runtime_execution"])
+        self.assertEqual(optimization.MISSION_PATHS[optimization.FOUNDATION_DEFINITIVE_ADMISSION_MISSION],
+                         frozenset((self.shader,)))
+        for index in (2, 3):
+            for field in ("from_lf_sha256", "to_lf_sha256"):
+                altered = list(entries)
+                altered[index] = {**altered[index], field: "0" * 64}
+                with self.subTest(index=index, field=field):
+                    self.refuse(altered)
+        self.write(self.wave, b"unregistered next Wave source\n")
+        with self.assertRaisesRegex(guard.CompatibilityError, "unreviewed source-byte drift"):
+            self.check(entries)
+
+    def test_astra_completion_refuses_other_sources_and_every_older_mission(self):
+        mission = optimization.ASTRA_COMPLETION_MISSION
+        for name in (self.shader, self.header, self.storage, self.catalogue,
+                     "native/src/world_megaflora.inc", "native/src/world_pressure.inc"):
+            self.assertNotIn(name, optimization.MISSION_PATHS[mission])
+        current = self.successor_entry(self.path, mission=mission)
+        old = self.successor_entry(self.path, mission=optimization.LIQUID_PREFLIGHT_MISSION)
+        with self.assertRaisesRegex(guard.CompatibilityError, "earlier mission cannot resume"):
+            self.check([self.entry, current, old])
+        for earlier in optimization.MISSION_ORDER:
+            if optimization.MISSION_ORDER[earlier] >= optimization.MISSION_ORDER[mission]:
+                continue
+            path = self.path if self.path in optimization.MISSION_PATHS[earlier] else self.shader
+            with self.subTest(mission=earlier):
+                with self.assertRaisesRegex(guard.CompatibilityError, "earlier mission cannot resume"):
+                    self.check([self.entry, current, {**old, "path": path, "mission": earlier}])
+
+    def test_astra_completion_requires_own_record_and_full_retained_commit(self):
+        mission = optimization.ASTRA_COMPLETION_MISSION
+        current = self.successor_entry(self.path, mission=mission)
+        self.refuse([self.entry, {**current, "source_commit": current["source_commit"][:12]}])
+        self.refuse([self.entry, {**current, "mission": optimization.FOUNDATION_DEFINITIVE_ADMISSION_MISSION}])
+        path = self.root / current["record"]
+        self.write(current["record"], path.read_bytes().replace(mission.encode(), b"unregistered programme"))
+        self.commit("wrong current mission record")
+        with self.assertRaisesRegex(guard.CompatibilityError, "record omits"):
+            self.check([self.entry, current])
+
+    def test_astra_completion_cannot_hide_a_bad_historical_wave_transition(self):
+        bad_legacy = self.successor_entry(self.wave, mission=optimization.MISSION)
+        current = self.successor_entry(self.path, mission=optimization.ASTRA_COMPLETION_MISSION)
+        with self.assertRaisesRegex(guard.CompatibilityError, "exact coordinator botanical invalidation"):
+            self.check([self.entry, bad_legacy, current])
 
     def test_definitive_admission_rejects_same_bytes_outside_retained_ancestry(self):
         shader = self.successor_entry(self.shader,

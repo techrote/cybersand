@@ -24,6 +24,7 @@ ADMISSION_CLOSURE_MISSION = "CUMULATIVE-PRODUCTION-ADMISSION-CLOSURE-001"
 LIQUID_PREFLIGHT_MISSION = "CUMULATIVE-LIQUID-NATIVE-RECONCILIATION-PREFLIGHT-001"
 FOUNDATION_PERFORMANCE_CLOSURE_MISSION = "CUMULATIVE-FOUNDATION-PERFORMANCE-CLOSURE-002"
 FOUNDATION_DEFINITIVE_ADMISSION_MISSION = "CUMULATIVE-FOUNDATION-DEFINITIVE-ADMISSION-003"
+ASTRA_COMPLETION_MISSION = "ADMISSION-003-ASTRA-PRO-COMPLETION-003"
 # This single new path belongs exclusively to the accepted-liquid source join.
 LIQUID_PREFLIGHT_ONLY_PATHS = frozenset(("native/src/world_inertial.inc",))
 # Renderer source admission is exclusive to this later programme. It cannot
@@ -83,12 +84,16 @@ MISSION_PATHS = {
     )),
     FOUNDATION_PERFORMANCE_CLOSURE_MISSION: PALETTE_ADMISSION_PATHS,
     FOUNDATION_DEFINITIVE_ADMISSION_MISSION: PALETTE_ADMISSION_PATHS,
+    # This successor explicitly owns the reviewed render-copy and fresh-gather
+    # Wave computations. It does not broaden any earlier palette-only scope.
+    ASTRA_COMPLETION_MISSION: frozenset(("native/src/world.cpp", "native/src/world_wave.inc")),
 }
 MISSION_ORDER = {MISSION: 0, CONVERGENCE_MISSION: 1, PERFORMANCE_CLOSURE_MISSION: 2,
                  NATIVE_CONVERGENCE_MISSION: 3, MECHANICAL_CONVERGENCE_MISSION: 4,
                  ADMISSION_CLOSURE_MISSION: 5, LIQUID_PREFLIGHT_MISSION: 6,
                  FOUNDATION_PERFORMANCE_CLOSURE_MISSION: 7,
-                 FOUNDATION_DEFINITIVE_ADMISSION_MISSION: 8}
+                 FOUNDATION_DEFINITIVE_ADMISSION_MISSION: 8,
+                 ASTRA_COMPLETION_MISSION: 9}
 ABSENT = "0" * 64
 FIELDS = frozenset(("path", "source_commit", "from_lf_sha256", "to_lf_sha256", "record", "mission"))
 
@@ -289,6 +294,24 @@ TRANSITIONS += (
      "to_lf_sha256": "8f8c6021b259f9e5eddf2ddbd463796951cf8d13f5295e5b2d8da7b934a67349",
      "record": "docs/audits/cumulative-foundation-definitive-admission-003/palette-source-seam-admission.md",
      "mission": FOUNDATION_DEFINITIVE_ADMISSION_MISSION},
+)
+
+
+# This current mission follows the complete historical source chain.
+# Admission authenticates exact retained bytes; it never grants runtime credit.
+TRANSITIONS += (
+    {"path": "native/src/world.cpp",
+     "source_commit": "c877383205797aab4408250f6c942867d93e702b",
+     "from_lf_sha256": "434b12147abf565cbc11ff36b517944e7d58a2510f8c579de2626e4fafc35841",
+     "to_lf_sha256": "df7959f047b6c3cd08e5c6adc29f98ea14714c4e5603a02b74f78cd950936462",
+     "record": "docs/audits/cumulative-foundation-performance-closure-002/2026-12-08-native-copy-wave-source-admission.md",
+     "mission": ASTRA_COMPLETION_MISSION},
+    {"path": "native/src/world_wave.inc",
+     "source_commit": "c877383205797aab4408250f6c942867d93e702b",
+     "from_lf_sha256": "5d6939f3b8a6c4a8fcf520e610bc379168439ac79371f67c29d1795bbf16c6f7",
+     "to_lf_sha256": "a85d4e3e969c8e3900038b53b530e172c4573269ef778cc23608eec3b585677b",
+     "record": "docs/audits/cumulative-foundation-performance-closure-002/2026-12-08-native-copy-wave-source-admission.md",
+     "mission": ASTRA_COMPLETION_MISSION},
 )
 
 
