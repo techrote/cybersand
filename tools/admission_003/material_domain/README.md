@@ -1,11 +1,31 @@
 # Exact material-domain palette experiment
 
-Status: Experimental / Draft / HOLD. This is an opt-in candidate for ANGLE cold
-construction and mature rendering. It is not a measured speedup or admission
-pass. `CYBERSAND_PALETTE_MATERIAL_DOMAIN=1` enables the candidate only for Main's
-ordinary ANGLE, two-slot full-image publication. Native OpenGL, explicit full
+Status: Experimental / Draft / HOLD. The default candidate selects only mask31:
+all five optional material families are proved absent from both complete
+current/previous planes. This is the program that the first hosted candidate
+actually exercised during blank Workbench startup. Every other population uses
+the complete original shader. This selection policy still requires fresh
+original qualification; it is not an admission pass.
+
+`CYBERSAND_PALETTE_MATERIAL_DOMAIN=0` explicitly restores the complete original
+path. `=1` explicitly enables all31 masks as a broader diagnostic; this remains
+distinct from default selection. Unknown values conservatively disable the
+candidate. The owner is Main's ordinary ANGLE, two-slot full-image publication.
+Native OpenGL, explicit full
 history, atomic submission, blit publication and the three-slot diagnostic keep
 their original programs. All controls, effects and capacities remain available.
+
+Candidate `589d697e1eee4e516347e899aae0bae21e1d0843` first hosted ON Main receipt
+reported requested-generation2 submission8158ms and return33871ms with active
+mask31; the separate OFF host reported7039ms and59523ms. These are original
+cumulative-fixture observations, not no-argument portable or physical/cold-cache
+acceptance, and the two hosts do not establish a matched speedup. Its59-row
+actual ANGLE numerical comparison passed. The original Windows Mature ON run
+timed out at1200.082seconds during damage response while OFF completed on a
+different CPU cohort. That failure is retained; no causal mask7 regression or
+mature benefit is inferred. Default selection therefore does not admit that
+unqualified program. The current/previous transition back to the complete
+shader remains inside the actual measured readiness interval.
 
 ## Source and dependency proof
 
@@ -64,6 +84,20 @@ revoke immediately; they cannot inherit the held payload's proof. A complete
 later owned update may recertify a slot. Reset, mode changes and owner exit retire
 both records and bindings. Both histories must be independently valid before a
 variant is selected.
+
+Default eligibility is checked from those complete masks before repeated
+source/provenance validation. Even a previous-only ID in81–197 restores the
+complete shader before drawing. Clearing that ID from only the current plane
+does not re-admit mask31. Explicitly disabling a previously active candidate
+also revokes its binding synchronously. A later return to mask31 requires both
+current and previous publications to prove absence again.
+
+Shader provenance keeps the original rendering contract in `variant`
+(`angle_bounded_crossfade` on ordinary ANGLE). The separate
+`program_specialization` field is `material_domain` only for a verified derived
+resource and `none` for the ordinary program. Actual source/variant hashes and
+absent-family bits remain explicit; this does not relabel a new implementation
+as previously qualified source.
 
 At update and before draw, Main checks the actual drawable, nearest filtering,
 world extent, both named sampler aliases, texture class/shape/RID and selected

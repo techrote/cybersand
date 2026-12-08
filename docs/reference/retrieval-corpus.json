@@ -247,6 +247,7 @@
     "systems/persistent-area-residency.md",
     "operations/persistent-area-ramcache-evaluation.md",
     "decisions/ADR-016-persistent-area-native-residency.md",
+    "decisions/ADR-017-exact-material-domain-construction.md",
     "systems/ambient-actors.md",
     "operations/ambient-workbench.md",
     "systems/ambient-living-inhabitants.md",

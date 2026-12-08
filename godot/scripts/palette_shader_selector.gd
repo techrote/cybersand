@@ -142,7 +142,10 @@ static func provenance(palette: Shader) -> Dictionary:
 		"source_file_sha256":file_hash,
 		"source_file_bound":not file_hash.is_empty() and file_hash == source.code.sha256_text(),
 		"variant_sha256":palette.code.sha256_text(),
-		"variant":"angle_material_domain" if not domain.is_empty() else ("angle_full_history_transport" if transport else ("angle_bounded_crossfade" if bounded else "full_crossfade")),
+		# variant is the rendering contract retained by the original Main oracle.
+		# Program construction is independently identified, including its hash.
+		"variant":"angle_full_history_transport" if transport else ("angle_bounded_crossfade" if bounded else "full_crossfade"),
+		"program_specialization":"material_domain" if not domain.is_empty() else "none",
 		"absent_material_families":domain.get("absent_families", 0),
 		"full_history_transport":transport and palette.code == expected,
 		"source_bound":palette.code == expected or not domain.is_empty(),

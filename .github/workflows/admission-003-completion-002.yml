@@ -448,22 +448,26 @@ jobs:
           retention-days: 90
 
   windows-originals:
-    name: Windows ${{ matrix.group }} domain-${{ matrix.domain }}
+    name: Windows ${{ matrix.group }} domain-${{ matrix.domain }} repeat-${{ matrix.repeat }}
     needs: [windows-build]
     strategy:
       fail-fast: false
       max-parallel: 5
       matrix:
         include:
-          - {group: mature, domain: 'off'}
-          - {group: mature, domain: 'on'}
-          - {group: main, domain: 'off'}
-          - {group: main, domain: 'on'}
-          - {group: source-controls, domain: 'off'}
-          - {group: render-controls, domain: 'off'}
-          - {group: liquid, domain: 'off'}
-          - {group: liquid-repeat, domain: 'off'}
-          - {group: particles, domain: 'off'}
+          - {group: mature, domain: 'default', repeat: 1}
+          - {group: mature, domain: 'off', repeat: 1}
+          - {group: mature, domain: 'on', repeat: 1}
+          - {group: main, domain: 'default', repeat: 1}
+          - {group: main, domain: 'default', repeat: 2}
+          - {group: main, domain: 'default', repeat: 3}
+          - {group: main, domain: 'off', repeat: 1}
+          - {group: main, domain: 'on', repeat: 1}
+          - {group: source-controls, domain: 'off', repeat: 1}
+          - {group: render-controls, domain: 'off', repeat: 1}
+          - {group: liquid, domain: 'off', repeat: 1}
+          - {group: liquid-repeat, domain: 'off', repeat: 1}
+          - {group: particles, domain: 'off', repeat: 1}
     runs-on: windows-2022
     # Controls include the original 3940-second liquid outer deadline and all
     # original 1200-second control deadlines plus independent cleanup/setup.
@@ -529,7 +533,18 @@ jobs:
             --output build/completion-002-acquisition/install.json
           python tools/ci/native_candidate_identity.py build/windows-candidate
           cp build/windows-candidate/cybersand_native.windows.x86_64.dll godot/addons/cybersand_native/bin/
+      - name: Execute original graphical Main before any compiler diagnostic
+        if: ${{ matrix.group == 'main' }}
+        id: cold
+        timeout-minutes: 100
+        run: |
+          python tools/admission_003/completion_002/qualification/run_candidate_controls.py \
+            --platform windows --group main --material-domain '${{ matrix.domain }}' \
+            --expected-source "$GITHUB_SHA" --native-candidate build/windows-candidate \
+            --godot-archive "$RUNNER_TEMP/godot-windows.zip" \
+            --output build/completion-002-main-${{ matrix.domain }}-r${{ matrix.repeat }}
       - name: Execute original cases with explicit variant selection and full watchdogs
+        if: ${{ matrix.group != 'main' }}
         id: scoped
         timeout-minutes: 280
         run: |
@@ -543,17 +558,115 @@ jobs:
               --platform windows --group '${{ matrix.group }}' --material-domain '${{ matrix.domain }}' \
               --expected-source "$GITHUB_SHA" --native-candidate build/windows-candidate \
               --godot-archive "$RUNNER_TEMP/godot-windows.zip" \
-              --output build/completion-002-${{ matrix.group }}-${{ matrix.domain }}
+              --output build/completion-002-${{ matrix.group }}-${{ matrix.domain }}-r${{ matrix.repeat }}
           fi
+      - name: Attribute exact post-cold ANGLE compiler and device stages
+        if: ${{ matrix.group == 'main' && matrix.domain != 'default' && steps.cold.outcome == 'success' }}
+        timeout-minutes: 75
+        shell: cmd
+        run: |
+          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
+          if errorlevel 1 exit /b 1
+          python tools/admission_003/material_domain/angle_program_probe.py run --expected-source "%GITHUB_SHA%" --godot-archive "%RUNNER_TEMP%\godot-windows.zip" --native-candidate build/windows-candidate --material-domain ${{ matrix.domain }} --driver-type WARP --repetitions 1 --output build/completion-002-program-${{ matrix.domain }}
       - name: Retain all raw successes, failures and runtime custody
         if: always()
         timeout-minutes: 10
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: completion-002-${{ matrix.group }}-${{ matrix.domain }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: completion-002-${{ matrix.group }}-${{ matrix.domain }}-r${{ matrix.repeat }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             build/completion-002-*/
             !build/completion-002-*/profiles/
+            build/windows-candidate/candidate-provenance.json
+            build/windows-candidate/source-sha.txt
+            build/windows-candidate/toolchain.txt
+            build/windows-candidate/runtime.sha256
+          if-no-files-found: error
+          retention-days: 90
+
+  windows-domain-abba:
+    name: Windows same-host material-domain ABBA diagnostic
+    needs: [windows-build]
+    runs-on: windows-2022
+    timeout-minutes: 175
+    defaults:
+      run:
+        shell: bash
+    env:
+      GODOT_SILENCE_ROOT_WARNING: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - name: Preserve source text and long paths
+        timeout-minutes: 2
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - name: Check out exact candidate and immutable controls
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - name: Select Python 3.12
+        timeout-minutes: 5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Download official pinned Windows Godot
+        timeout-minutes: 20
+        run: |
+          curl --fail --location --retry 3 --connect-timeout 60 --max-time 1140 \
+            --output "$RUNNER_TEMP/godot-windows.zip" \
+            https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+      - name: Download exact same-run Windows candidate
+        timeout-minutes: 5
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.windows-build.outputs.native_id || '0' }}
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
+          merge-multiple: true
+          path: build/windows-candidate
+      - name: Download exact same-run Rapier payload
+        timeout-minutes: 5
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.windows-build.outputs.rapier_id || '0' }}
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
+          merge-multiple: true
+          path: build/windows-lfs-runtime
+      - name: Authenticate source-built native and retained production Rapier
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          python tools/ci/lfs_runtime_artifact.py install --root . \
+            --expected-source "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" \
+            --attempt "${{ needs.windows-build.outputs.producer_attempt }}" \
+            --artifact build/windows-lfs-runtime --allowance-seconds 300 \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll \
+            --output build/completion-002-acquisition/install.json
+          python tools/ci/native_candidate_identity.py build/windows-candidate
+          cp build/windows-candidate/cybersand_native.windows.x86_64.dll godot/addons/cybersand_native/bin/
+      - name: Observe same-host original seed frames with balanced domain arms
+        timeout-minutes: 110
+        run: |
+          python tools/admission_003/completion_002/presentation/run_domain_abba.py \
+            --expected-source "$GITHUB_SHA" --native-candidate build/windows-candidate \
+            --godot-archive "$RUNNER_TEMP/godot-windows.zip" \
+            --output build/completion-002-domain-abba
+      - name: Retain diagnostic observations without admission credit
+        if: always()
+        timeout-minutes: 10
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: completion-002-domain-abba-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/completion-002-domain-abba/
+            !build/completion-002-domain-abba/profiles/
+            build/completion-002-acquisition/
             build/windows-candidate/candidate-provenance.json
             build/windows-candidate/source-sha.txt
             build/windows-candidate/toolchain.txt
@@ -646,7 +759,7 @@ jobs:
 
   scoped-aggregate:
     name: Admission 003 real scoped aggregate
-    needs: [source-inventory, windows-build, linux-build, windows-originals, linux-originals, windows-strict, windows-palette]
+    needs: [source-inventory, windows-build, linux-build, windows-originals, linux-originals, windows-strict, windows-palette, windows-domain-abba]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 5

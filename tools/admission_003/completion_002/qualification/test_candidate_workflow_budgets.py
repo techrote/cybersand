@@ -36,6 +36,11 @@ def validate(workflow):
     scopes = (
         ("windows-palette", "Execute unchanged original complete presentation population", longest_palette),
         ("windows-strict", "Qualify the source-matched shader component", execution_seconds([600, 600, 1200, 1200, 1200])),
+        ("windows-originals", "Execute original graphical Main before any compiler diagnostic", execution_seconds([imp, 600])),
+        ("windows-originals", "Attribute exact post-cold ANGLE compiler and device stages",
+         180 + 180 + 8 * 180 + 2 * policy.watchdog_seconds("godot_metadata_seconds")
+             + policy.watchdog_seconds("aggregate_headroom_seconds")),
+        ("windows-domain-abba", "Observe same-host original seed frames with balanced domain arms", execution_seconds([imp, 1200])),
         ("windows-originals", "Execute original cases with explicit variant selection and full watchdogs",
          max(execution_seconds([imp, *([ordinary] * 6)]), execution_seconds([imp, *([graphical] * 3)]),
              execution_seconds([imp, policy.complex_process_seconds(), policy.complex_process_seconds()]), execution_seconds([imp, 600]),
@@ -50,7 +55,7 @@ def validate(workflow):
         allowed = int(step(jobs[job_id], name)["timeout-minutes"]) * 60
         if allowed < needed:
             errors.append(f"{job_id}/{name}: step {allowed}s underfunds original children/reserves {needed}s")
-    for job_id in ("windows-palette", "windows-strict", "windows-originals", "linux-originals"):
+    for job_id in ("windows-palette", "windows-strict", "windows-originals", "linux-originals", "windows-domain-abba"):
         job = jobs[job_id]
         if not 0 < int(job["timeout-minutes"]) <= 360:
             errors.append(job_id + ": invalid hosted job ceiling")
@@ -58,9 +63,16 @@ def validate(workflow):
         if job_id == "linux-originals":
             # Its matrix chooses either Mature or controls, never both.
             selected = [item for item in selected if item.get("if") != "${{ matrix.group == 'mature' }}"]
+        routes = [selected]
+        if job_id == "windows-originals":
+            main_names = {"Execute original graphical Main before any compiler diagnostic", "Attribute exact post-cold ANGLE compiler and device stages"}
+            require_if = step(job, "Execute original cases with explicit variant selection and full watchdogs").get("if")
+            if require_if != "${{ matrix.group != 'main' }}": errors.append("Non-Main route is not exclusive")
+            routes = [[item for item in selected if item.get("name") not in main_names],
+                      [item for item in selected if item.get("name") != "Execute original cases with explicit variant selection and full watchdogs"]]
         if any("timeout-minutes" not in item for item in selected):
             errors.append(job_id + ": unbudgeted setup or artifact step")
-        elif sum(int(item["timeout-minutes"]) for item in selected) > int(job["timeout-minutes"]):
+        elif any(sum(int(item["timeout-minutes"]) for item in route) > int(job["timeout-minutes"]) for route in routes):
             errors.append(job_id + ": setup, full execution and retention exceed the parent")
     return errors
 
@@ -89,6 +101,29 @@ class CandidateWorkflowBudgets(unittest.TestCase):
             self.assertIn('"' + name + '"', text)
         self.assertIn('600 if smoke else 1200', text)
         self.assertEqual(execution_seconds([600, 600, 1200, 1200, 1200]), 9900)
+
+    def test_ordinary_default_has_three_distinct_hosts_and_original_mature(self):
+        job = self.workflow["jobs"]["windows-originals"]
+        rows = job["strategy"]["matrix"]["include"]
+        identities = [(row["group"], row["domain"], str(row["repeat"])) for row in rows]
+        self.assertEqual(len(identities), len(set(identities)))
+        self.assertEqual({repeat for group, domain, repeat in identities if group == "main" and domain == "default"}, {"1", "2", "3"})
+        self.assertIn(("mature", "default", "1"), identities)
+        self.assertIn("${{ matrix.repeat }}", job["name"])
+        artifacts = next(item for item in job["steps"] if "upload-artifact@" in item.get("uses", ""))
+        self.assertIn("${{ matrix.repeat }}", artifacts["with"]["name"])
+
+    def test_post_cold_probe_is_separate_and_cannot_warm_an_original(self):
+        job = self.workflow["jobs"]["windows-originals"]
+        cold = step(job, "Execute original graphical Main before any compiler diagnostic")
+        diagnostic = step(job, "Attribute exact post-cold ANGLE compiler and device stages")
+        self.assertEqual(cold["if"], "${{ matrix.group == 'main' }}")
+        self.assertIn("steps.cold.outcome == 'success'", diagnostic["if"])
+        self.assertIn("matrix.domain != 'default'", diagnostic["if"])
+        self.assertLess(job["steps"].index(cold), job["steps"].index(diagnostic))
+        self.assertIn("--repetitions 1", diagnostic["run"])
+        self.assertIn("--driver-type WARP", diagnostic["run"])
+        self.assertEqual(self.workflow["jobs"]["windows-domain-abba"]["needs"], ["windows-build"])
 
     def test_historical_small_step_or_missing_retention_cannot_pass(self):
         for job, name, smaller in (

@@ -19,6 +19,18 @@ const FAMILIES := [
 const BODY_REPLACEMENT := "{\n\t// Complete current/previous material-domain proof excludes this call.\n\treturn colour;\n}"
 
 
+static func selection_policy(environment: String) -> String:
+	# Default candidate retains only the actually measured Workbench program.
+	# Explicit1 keeps the broader31-program diagnostic;0/unknown values refuse.
+	if environment.is_empty(): return "startup"
+	return "all" if environment == "1" else "off"
+
+
+static func policy_allows(policy: String, absent: int) -> bool:
+	if policy == "startup": return absent == (1 << FAMILY_COUNT) - 1
+	return policy == "all" and absent > 0 and absent < (1 << FAMILY_COUNT)
+
+
 static func union(current: PackedByteArray, previous: PackedByteArray) -> PackedByteArray:
 	if current.size() != MASK_BYTES or previous.size() != MASK_BYTES:
 		return PackedByteArray()

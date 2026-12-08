@@ -45,7 +45,9 @@ class ScopeControls(unittest.TestCase):
         row = {"rows":59, "exact_rows":59, "adverse_rows":59, "failures":0,
                "smoke_only":False, "driver":"opengl3_angle"}
         details = [{"name":str(i), "exact":True, "adverse_control_differs":True,
-                    "domain":{"active":True, "absent_families":1}} for i in range(59)]
+                    "domain":{"active":True, "absent_families":1},
+                    "variant":{"variant":"angle_bounded_crossfade", "program_specialization":"material_domain"}}
+                   for i in range(59)]
         control = {"ok":True, "pixels":10, "differences":[], "format":11, "error":""}
         def raw(): return ("PALETTE_MATERIAL_DOMAIN_RENDER_RESULT " + json.dumps(row) + "\n"
             + "FOUNDATION_HDR_READBACK_CONTROL " + json.dumps(control) + "\n"
@@ -74,7 +76,7 @@ class ScopeControls(unittest.TestCase):
         masks = sorted(set(range(32)) - {31, 30, 29, 27, 23, 15})
         details = [{"name":"mask_"+str(mask), "exact":True, "adverse_control_differs":True,
                     "domain":{"active":mask != 0, "absent_families":mask},
-                    "variant":{"variant":"angle_material_domain" if mask else "angle_bounded_crossfade"}}
+                    "variant":{"variant":"angle_bounded_crossfade", "program_specialization":"material_domain" if mask else "none"}}
                    for mask in masks]
         footer = {"rows":26, "exact_rows":26, "adverse_rows":26, "failures":0,
                   "smoke_only":False, "additional_mask_coverage":True, "driver":"opengl3_angle"}
@@ -84,6 +86,12 @@ class ScopeControls(unittest.TestCase):
                     "differences":[],"format":11,"error":""}) + "\n"
                 + "\n".join("PALETTE_MATERIAL_DOMAIN_RENDER_ROW " + json.dumps(row) for row in details))
         self.assertEqual(len(candidate.validate_domain_render(raw(), True)["rows"]), 26)
+        for index, field, bad in ((1,"program_specialization","none"), (0,"program_specialization","material_domain"),
+                                  (1,"variant","angle_material_domain")):
+            original = details[index]["variant"][field]
+            details[index]["variant"][field] = bad
+            with self.assertRaises(ValueError): candidate.validate_domain_render(raw(), True)
+            details[index]["variant"][field] = original
         with self.assertRaises(ValueError): candidate.validate_domain_render(raw(), False)
         details[0]["domain"]["active"] = True
         with self.assertRaises(ValueError): candidate.validate_domain_render(raw(), True)
@@ -91,6 +99,46 @@ class ScopeControls(unittest.TestCase):
         details[1]["domain"]["absent_families"] = 0
         with self.assertRaises(ValueError): candidate.validate_domain_render(raw(), True)
 
+    def test_default_on_off_cannot_alias_after_startup_policy_change(self):
+        self.assertEqual(candidate.material_domain_environment("default"), {})
+        self.assertEqual(candidate.material_domain_environment("off"), {"CYBERSAND_PALETTE_MATERIAL_DOMAIN":"0"})
+        self.assertEqual(candidate.material_domain_environment("on"), {"CYBERSAND_PALETTE_MATERIAL_DOMAIN":"1"})
+        for selection, policy, active, mask in (("default","startup",True,31), ("on","all",True,7), ("off","off",False,0)):
+            receipt = {"first_requested_world_drawn":True,
+                "palette_shader":{"variant":"angle_bounded_crossfade", "program_specialization":"material_domain" if active else "none"},
+                "material_publication":{"palette_material_domain_policy":policy,
+                    "palette_material_domain":{"active":active,"absent_families":mask}}}
+            self.assertIn("Installed-world", candidate.validate_installed_world(receipt, selection))
+            for other in {"default","off","on"} - {selection}:
+                with self.assertRaises(ValueError): candidate.validate_installed_world(receipt, other)
+            if selection == "default":
+                receipt["material_publication"]["palette_material_domain"]["absent_families"] = 7
+                with self.assertRaises(ValueError): candidate.validate_installed_world(receipt, selection)
 
+    def test_default_mature_fallback_is_distinct_from_default_blank_startup(self):
+        receipt = {"first_requested_world_drawn":True,
+            "palette_shader":{"variant":"angle_bounded_crossfade", "program_specialization":"none"},
+            "material_publication":{"palette_material_domain_policy":"startup",
+                "palette_material_domain":{"active":False,"absent_families":0,"reason":"material_domain_policy_refused"}}}
+        candidate.validate_installed_world(receipt, "default", "mature")
+        with self.assertRaises(ValueError): candidate.validate_installed_world(receipt, "default", "main")
+        raw = "WORKBENCH_LAUNCH_READY " + json.dumps(receipt)
+        self.assertEqual(candidate.validate_readiness_log(raw, receipt, "default", "mature"), [receipt])
+        stale = json.loads(json.dumps(receipt))
+        stale["material_publication"]["palette_material_domain"]["reason"] = "arbitrary_failure"
+        with self.assertRaises(ValueError): candidate.validate_readiness_log(raw, stale, "default", "mature")
+        with self.assertRaises(ValueError): candidate.validate_installed_world(stale, "default", "mature")
+
+    def test_mature_footer_requires_original_source_and_natural_shutdown(self):
+        row = {"ok":True,"failures":[],"native_backend":True,"performance":{"natural_shutdown":True},
+            "source_identity":{"source_sha":"a"*40,
+                "performance_app_sha256":candidate.runner.sha256(candidate.ROOT / "godot/tests/test_megaflora_performance_app.gd"),
+                "performance_fixture_sha256":candidate.runner.sha256(candidate.ROOT / "godot/tests/fixtures/megaflora_performance_rest_cut.json")}}
+        process = {"status":"passed","returncode":0,"natural_completion":True}
+        def raw(): return "MEGAFLORA_PERFORMANCE_APP_RESULT " + json.dumps(row)
+        self.assertTrue(candidate.validate_mature_terminal(raw(), process, "a"*40)["terminal_ok"])
+        with self.assertRaises(ValueError): candidate.validate_mature_terminal(raw(), process | {"natural_completion":False}, "a"*40)
+        row["performance"]["natural_shutdown"] = False
+        with self.assertRaises(ValueError): candidate.validate_mature_terminal(raw(), process, "a"*40)
 if __name__ == "__main__":
     unittest.main()

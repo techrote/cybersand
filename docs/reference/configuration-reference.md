@@ -794,7 +794,7 @@ Sources: [main.gd](../../godot/scripts/main.gd),
 | Pending render-byte recovery threshold | Greater than 2,097,152 bytes |
 | `RENDER_PATCH_METADATA_STRIDE` | 6 integers |
 | `CYBERSAND_PALETTE_FULL_HISTORY` | Experimental Main rendering contract: only exact `1` selects `CANONICAL_FULL_HISTORY`; default/off is `SELECTED_SHADER`, preserving P5's bounded previous colour on ANGLE and existing full previous finish on native OpenGL |
-| `CYBERSAND_PALETTE_MATERIAL_DOMAIN` | Default off; exact `1` requests the Experimental/HOLD material-family construction proof on ordinary ANGLE two-slot full-image publication. Unknown resources, callbacks, source edits, unsupported contracts and proof-capacity refusal preserve ordinary rendering. |
+| `CYBERSAND_PALETTE_MATERIAL_DOMAIN` | Experimental/HOLD candidate: unset/empty permits only mask31, proving all five optional material families absent from both complete histories. Exact `0` retains the complete original program; exact `1` enables all31 proved masks for investigation; other nonempty values refuse. Ordinary ANGLE two-slot full-image publication only. Unknown resources, callbacks, source edits, unsupported contracts and proof-capacity refusal preserve ordinary rendering. |
 | Material-domain proof capacities | Two texture records, 4,194,304 pixels / 8,388,608 bytes per plane; four source identities × at most 31 variants. These limits do not change World capacity, image format or the 32,768-rectangle production cap. |
 
 The [rendering contract](../systems/material-appearance-and-rendering.md#definitive-admission-003-full-history-candidate)
@@ -806,9 +806,12 @@ On ANGLE, exact opt-in also selects the separately compiled
 that side-transport ABI; the opt-in changes no engine, renderer or driver setting.
 
 The [material-domain experiment](../systems/material-appearance-and-rendering.md#exact-material-domain-construction-experiment)
-has a separate opt-in and refuses the explicit full-history contract. Its domain
+has an independent startup policy and refuses the explicit full-history contract. Its domain
 includes both complete material planes and every byte ID. It prunes no live
 appearance-program arm, changes no cadence and supplies no cold-cache claim.
+Default policy restores the complete shader before drawing a population with
+any optional family in current or previous history. The original Main60,
+launcher90 and Mature1200 gates still apply to the actual selected source.
 
 The 750 µs check excludes extraction and packet validation/copy/queueing; a single
 chunk can exceed it. Pending limits trigger recovery after accumulation and are

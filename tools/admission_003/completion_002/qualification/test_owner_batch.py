@@ -53,6 +53,32 @@ class OwnerBatchControls(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Input differs"):
             owner_batch.verify_input_files(self.root, files)
 
+    def test_return_manifest_retains_only_explicit_framebuffer_locations(self):
+        allowed = [directory + "/actual-frame.png" for directory in owner_batch.PNG_EVIDENCE_DIRECTORIES]
+        allowed += list(owner_batch.PNG_EVIDENCE_FILES)
+        forbidden = ["profiles/child/TEMP/private.png", "standalone/icon.png", "archive/icon.png",
+            "owner-main1080/main1080/not-the-authored-witness.png",
+            "mature-repeat/test_megaflora_performance_app-artifacts/userdata/a.png",
+            "independent-evaluator/execution/cumulative-workbench-user/secret.json"]
+        for name in [*allowed, *forbidden, "batch-results.json", "supervisor.log", "runtime.dll", "RETURN-MANIFEST.json"]:
+            path = self.root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(name.encode())
+        retained = owner_batch.return_manifest(self.root)
+        self.assertEqual(set(retained), set(allowed) | {"batch-results.json", "supervisor.log"})
+        for name in allowed:
+            self.assertEqual(retained[name], {"sha256": hashlib.sha256(name.encode()).hexdigest(), "bytes": len(name)})
+
+    @unittest.skipIf(os.name == "nt", "Symlink privilege is not assumed for owner Windows")
+    def test_return_manifest_does_not_follow_external_framebuffer_link(self):
+        outside = self.root / "outside.png"
+        outside.write_bytes(b"private unrelated data")
+        output = self.root / "output"
+        frame = output / "owner-main1080/main1080/owner-main1080-after-timing.png"
+        frame.parent.mkdir(parents=True)
+        frame.symlink_to(outside)
+        self.assertEqual(owner_batch.return_manifest(output), {})
+
     def test_ignored_godot_code_cannot_contaminate_sealed_owner_source(self):
         # Use real Git ignored-file semantics, not a mocked clean-diff result.
         sys.path.insert(0, str(owner_batch.BASE / "tools/ci"))

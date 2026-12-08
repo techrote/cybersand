@@ -46,6 +46,22 @@ func run() -> void:
 	expect(Domain.absent_families(PackedByteArray()) == 0, "invalid mask refuses")
 	expect(Domain.transform(Palette.code + "\n", 31).is_empty(), "edited source refuses")
 	expect(Domain.transform(Palette.code, 32).is_empty() and Domain.transform(Palette.code, -1).is_empty(), "invalid family bits refuse")
+	expect(Domain.selection_policy("") == "startup", "default is measured startup population only")
+	expect(Domain.selection_policy("0") == "off", "explicit0 preserves original complete rendering")
+	expect(Domain.selection_policy("1") == "all", "explicit1 retains all-mask diagnostic")
+	expect(Domain.selection_policy("true") == "off", "unknown environment cannot broaden selection")
+	for absent: int in range(32):
+		expect(Domain.policy_allows("startup", absent) == (absent == 31), "default mask policy %d" % absent)
+		expect(Domain.policy_allows("all", absent) == (absent > 0), "diagnostic mask policy %d" % absent)
+		expect(not Domain.policy_allows("off", absent), "explicit complete fallback %d" % absent)
+	var semantic_variant := Selector.material_domain_for_driver(Palette, "opengl3_angle", 31)
+	var semantic := Selector.provenance(semantic_variant)
+	expect(semantic.variant == "angle_bounded_crossfade" and semantic.program_specialization == "material_domain"
+		and semantic.absent_material_families == 31 and semantic.variant_sha256 == semantic_variant.code.sha256_text(),
+		"original rendering contract and actual specialized program have separate truthful provenance")
+	var generic := Selector.provenance(Selector.palette_for_driver(Palette, "opengl3_angle"))
+	expect(generic.variant == "angle_bounded_crossfade" and generic.program_specialization == "none"
+		and generic.absent_material_families == 0, "complete fallback provenance")
 	for absent: int in range(1, 32):
 		var transformed := Domain.transform(Palette.code, absent)
 		expect(not transformed.is_empty(), "registered transform %d" % absent)
@@ -119,12 +135,18 @@ func test_certificate() -> void:
 		drawable.material = material
 		expect(proof.bind(material, drawable, current, previous, "opengl3_angle"), "complete pair admits")
 		expect(proof.status().absent_families == 31, "initial absent families")
+		expect(proof.bind(material, drawable, current, previous, "opengl3_angle", "startup"), "default Workbench domain admits")
 		# Caller mutation after queued upload cannot change the immutable payload.
 		source.set_pixel(0, 0, Color(197.0/255.0, 0, 0))
 		expect(proof.pair_domain(current, previous) == mask([0, 2, 3, 58]), "mutable CPU plane has no queued alias")
 		expect(proof.publish(previous, plane([167, 168, 197, 58], channels)), "previous full update")
+		expect(not proof.bind(material, drawable, current, previous, "opengl3_angle", "startup")
+			and Selector.material_domain_identity(material.shader).is_empty(),
+			"default previous-only family restores complete program before drawing")
 		expect(proof.bind(material, drawable, current, previous, "opengl3_angle") and proof.status().absent_families == 15,
 			"previous-only new family is retained before binding")
+		expect(not proof.bind(material, drawable, current, previous, "opengl3_angle", "off")
+			and Selector.material_domain_identity(material.shader).is_empty(), "runtime explicit off retires existing selected program")
 		var foreign := ImageTexture.create_from_image(plane([0, 2, 3, 58], channels))
 		material.set_shader_parameter("current_world_texture", foreign)
 		expect(not proof.bind(material, drawable, current, previous, "opengl3_angle"), "foreign sampler alias refuses")

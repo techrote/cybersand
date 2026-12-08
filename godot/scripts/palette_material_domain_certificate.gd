@@ -213,7 +213,7 @@ func pair_domain(current: Texture2D, previous: Texture2D) -> PackedByteArray:
 
 
 func bind(material: ShaderMaterial, drawable: TextureRect, current: Texture2D,
-		previous: Texture2D, driver: String) -> bool:
+		previous: Texture2D, driver: String, policy: String = "all") -> bool:
 	if _active_id != 0 or _restoring: return false
 	if OS.get_thread_caller_id() != OS.get_main_thread_id() or material == null \
 			or material.get_class() != "ShaderMaterial" or material.get_script() != null \
@@ -225,6 +225,17 @@ func bind(material: ShaderMaterial, drawable: TextureRect, current: Texture2D,
 			or material.get_shader_parameter("previous_world_texture") != previous \
 			or not Selector.uses_bounded_crossfade(driver):
 		_restore("drawable_alias_or_driver_refused")
+		return false
+	# Complete published masks are cheap to combine. Refuse an ineligible
+	# population before repeated source hashing/variant lookups. A previous-only
+	# family also selects the complete program before the next actual draw.
+	var domain := pair_domain(current, previous)
+	if domain.is_empty():
+		_restore("current_or_previous_domain_unproved")
+		return false
+	var absent := VariantSource.absent_families(domain)
+	if not VariantSource.policy_allows(policy, absent):
+		_restore("material_domain_policy_refused")
 		return false
 	var shader: Shader = material.shader
 	if shader == null or shader.get_script() != null \
@@ -243,16 +254,8 @@ func bind(material: ShaderMaterial, drawable: TextureRect, current: Texture2D,
 	if source.get_script() != null or source.code.sha256_text() != VariantSource.SOURCE_SHA256:
 		_restore("custom_or_changed_shader")
 		return false
-	var domain := pair_domain(current, previous)
-	if domain.is_empty():
-		_restore("current_or_previous_domain_unproved")
-		return false
 	if material.get_shader_parameter("world_size_px") != Vector2(current.get_size()):
 		_restore("world_extent_alias_refused")
-		return false
-	var absent := VariantSource.absent_families(domain)
-	if absent == 0:
-		_restore("all_families_reachable")
 		return false
 	var selected := Selector.material_domain_for_driver(source, driver, absent)
 	if Selector.material_domain_identity(selected).is_empty():

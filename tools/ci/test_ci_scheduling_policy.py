@@ -167,6 +167,7 @@ class SchedulingPolicyTests(unittest.TestCase):
             'integration/cumulative-production-admission-closure-001',
             'integration/cumulative-production-admission-recovery-002',
             'integration/cumulative-production-delivery-closure-003',
+            'integration/cumulative-foundation-performance-closure-002',
         ])
         paths = workflow['on']['push']['paths']
         self.assertEqual(len(paths), 8)

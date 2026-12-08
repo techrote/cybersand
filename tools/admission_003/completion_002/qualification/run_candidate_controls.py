@@ -97,20 +97,89 @@ def validate_domain_render(raw, mask_coverage=False):
             "Material-domain raw rows missing or duplicated")
     require(all(row.get("exact") is True and row.get("adverse_control_differs") is True for row in details),
             "Raw HDR row failed exactness or adverse control")
+    require(all(row.get("variant", {}).get("variant") == "angle_bounded_crossfade"
+                and row["variant"].get("program_specialization") == ("material_domain"
+                    if row.get("domain", {}).get("active") is True else "none") for row in details),
+            "Original precision contract or actual program specialization differs")
     if mask_coverage:
         expected = set(range(32)) - {31, 30, 29, 27, 23, 15}
         require({row.get("domain", {}).get("absent_families") for row in details} == expected,
                 "Additional compiled-mask population changed")
         require(all(row.get("name") == "mask_" + str(row["domain"]["absent_families"])
                     and row["domain"].get("active") is (row["domain"]["absent_families"] != 0)
-                    and row.get("variant", {}).get("variant") == ("angle_material_domain"
-                        if row["domain"]["absent_families"] else "angle_bounded_crossfade") for row in details),
+                    for row in details),
                 "Compiled-mask active/fallback identity differs")
     else:
         require(all(row.get("domain", {}).get("active") is True
                     and row.get("domain", {}).get("absent_families", 0) > 0 for row in details),
                 "Default raw HDR population did not use active variants")
     return {"summary": result, "rows": details}
+
+
+def material_domain_environment(selection):
+    require(selection in ("default", "off", "on"), "Unknown material-domain selection")
+    return {} if selection == "default" else {"CYBERSAND_PALETTE_MATERIAL_DOMAIN": "1" if selection == "on" else "0"}
+
+
+def validate_installed_world(receipt, selection, group="main"):
+    require(receipt.get("first_requested_world_drawn") is True,
+            "Main's actual requested-world return is missing")
+    publication = receipt.get("material_publication", {})
+    require(publication.get("palette_material_domain_policy") == {
+        "default":"startup", "off":"off", "on":"all"}[selection],
+        "Installed Main selection policy differs")
+    domain = publication.get("palette_material_domain", {})
+    shader = receipt.get("palette_shader", {})
+    require(shader.get("variant") == "angle_bounded_crossfade", "Original Main precision contract differs")
+    active = selection == "on" or (selection == "default" and group == "main")
+    require(shader.get("program_specialization") == ("material_domain" if active else "none"),
+            "Installed Main program specialization differs")
+    if not active:
+        require(domain.get("active") is False, "Expected generic installed population was specialized")
+        if selection == "default" and group == "mature":
+            require(domain.get("reason") == "material_domain_policy_refused",
+                    "Mature default did not record the conservative material-family fallback")
+    else:
+        require(domain.get("active") is True and domain.get("absent_families", 0) > 0,
+                "Selected process did not prove an active installed-world variant")
+        if selection == "default":
+            require(domain.get("absent_families") == 31,
+                    "Default startup must use exactly the all-absent31 mask")
+        elif group == "mature":
+            require(domain.get("absent_families") == 7, "Original Mature explicit ON family mask differs")
+    return "Installed-world receipt only; later scenes require their own observed domain"
+
+
+def validate_readiness_log(raw, receipt, selection, group):
+    rows = [json.loads(line.split(" ", 1)[1]) for line in raw.splitlines()
+            if line.startswith("WORKBENCH_LAUNCH_READY ")]
+    require(rows and rows[-1] == receipt, "Serialized readiness differs from the last actual raw READY")
+    for index, row in enumerate(rows):
+        # An early normal startup may precede the final Mature population. Keep
+        # every real row; never infer a second row when this fixture emits one.
+        scope = "main" if (group == "mature" and index < len(rows) - 1
+            and row.get("material_publication", {}).get("palette_material_domain", {}).get("absent_families") == 31) else group
+        validate_installed_world(row, selection, scope)
+    return rows
+
+
+def validate_mature_terminal(raw, process, source):
+    rows = [json.loads(line.split(" ", 1)[1]) for line in raw.splitlines()
+            if line.startswith("MEGAFLORA_PERFORMANCE_APP_RESULT ")]
+    require(len(rows) == 1, "Original complete Mature terminal result missing or duplicated")
+    row = rows[0]
+    require(row.get("ok") is True and row.get("failures") == [] and row.get("native_backend") is True
+            and row.get("performance", {}).get("natural_shutdown") is True,
+            "Original Mature population failed or did not shut down naturally")
+    identity = row.get("source_identity", {})
+    require(identity.get("source_sha") == source
+            and identity.get("performance_app_sha256") == runner.sha256(ROOT / "godot/tests/test_megaflora_performance_app.gd")
+            and identity.get("performance_fixture_sha256") == runner.sha256(ROOT / "godot/tests/fixtures/megaflora_performance_rest_cut.json"),
+            "Original Mature fixture/source identities differ")
+    require(process.get("returncode") == 0 and process.get("natural_completion") is True
+            and process.get("status") == "passed", "Mature result did not survive natural zero exit")
+    return {"terminal_ok":True, "source_identity":identity, "checks":row.get("checks"),
+            "natural_shutdown":True, "original_outer_watchdog_seconds":1200}
 
 
 def validate_liquid_host(raw, process):
@@ -126,7 +195,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--platform", choices=("windows", "linux"), required=True)
     parser.add_argument("--group", choices=("mature", "main", *GROUPS), required=True)
-    parser.add_argument("--material-domain", choices=("off", "on"), default="off")
+    parser.add_argument("--material-domain", choices=("default", "off", "on"), default="default")
     parser.add_argument("--expected-source", required=True)
     parser.add_argument("--godot-archive", type=Path, required=True)
     parser.add_argument("--godot", type=Path)
@@ -178,8 +247,7 @@ def main(argv=None):
             environment.update(CYBERSAND_SOURCE_REVISION=args.expected_source,
                 CYBERSAND_CI_WATCHDOG_SCALE="1", GODOT_SILENCE_ROOT_WARNING="1",
                 **runner.native_qualification_environment(native_sha, args.expected_source))
-            if args.material_domain == "on":
-                environment["CYBERSAND_PALETTE_MATERIAL_DOMAIN"] = "1"
+            environment.update(material_domain_environment(args.material_domain))
             if args.group in ("main", "mature") and index:
                 environment["CYBERSAND_LAUNCH_READY_RECEIPT"] = str(directory / "installed-world.json")
                 environment["CYBERSAND_LAUNCH_QUIT_AFTER_READY"] = "0"
@@ -207,11 +275,12 @@ def main(argv=None):
                 if args.group == "main" and index and not failed:
                     require(ready.is_file() and entry["installed_world"].get("first_requested_world_drawn") is True,
                             "Main's actual requested-world return is missing")
-                if args.material_domain == "on" and index and args.group in ("main", "mature") and not failed:
-                    domain = entry.get("installed_world", {}).get("material_publication", {}).get("palette_material_domain", {})
-                    require(domain.get("active") is True and domain.get("absent_families", 0) > 0,
-                            "Opt-in process did not prove an active installed-world variant")
-                    entry["variant_scope"] = "Installed-world receipt; later scenes require their own observed domain"
+                if args.platform == "windows" and index and args.group in ("main", "mature") and not failed:
+                    raw = (directory / record["log"]).read_text(encoding="utf-8", errors="replace")
+                    entry["installed_world_raw_rows"] = validate_readiness_log(raw, entry.get("installed_world", {}), args.material_domain, args.group)
+                    entry["variant_scope"] = validate_installed_world(entry.get("installed_world", {}), args.material_domain, args.group)
+                    if args.group == "mature":
+                        entry["original_mature_terminal"] = validate_mature_terminal(raw, record, args.expected_source)
             except (ValueError, KeyError, OSError) as error:
                 entry["failed"] = True
                 entry["reader_error"] = str(error)

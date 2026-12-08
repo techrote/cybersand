@@ -2024,7 +2024,8 @@ var _ambient_bounds_valid := false
 var _vapour_history_possible := false
 var _vapour_source_certificate := VapourSourceCertificate.new()
 var _palette_domain_certificate := PaletteMaterialDomainCertificate.new()
-var _palette_domain_requested := OS.get_environment("CYBERSAND_PALETTE_MATERIAL_DOMAIN") == "1"
+var _palette_domain_policy := CyberPaletteShader.MaterialDomain.selection_policy(OS.get_environment("CYBERSAND_PALETTE_MATERIAL_DOMAIN"))
+var _palette_domain_requested := _palette_domain_policy != "off"
 # Opt-in, read-only per-callback accounting. No scheduler or render waits.
 var _foundation_timing := OS.get_environment("CYBERSAND_FOUNDATION_TIMING") == "1"
 var _foundation_process_usec: int = 0
@@ -2752,6 +2753,7 @@ func _launcher_ready_progress(phase: String, immediate: bool = false) -> void:
 	# Bounded diagnostics for the original strict readiness deadline. These
 	# copied counters never admit the launch or modify native/physical state.
 	print("WORKBENCH_LAUNCH_PROGRESS ",JSON.stringify({"phase":phase,"elapsed_msec":now,
+		"process_id":OS.get_process_id(),
 		"scene_path":scene_file_path,"worker_start_error":worker_start_error,"rapier_start_error":rapier_start_error,
 		"workbench_exists":shared_workbench != null,"workbench_installed":shared_workbench != null and not shared_workbench.applied.is_empty(),
 		"pending_apply":not pending_microscenario_apply.is_empty(),"pending_physical":_pending_physical_candidate != null,
@@ -2793,7 +2795,13 @@ func _write_launcher_ready_receipt() -> void:
 	_launcher_ready_frames += 1
 	if _launcher_ready_frames < 2: return
 	var receipt := {"ok":true,"source":OS.get_environment("CYBERSAND_SOURCE_REVISION"),
+		"process_id":OS.get_process_id(),
 		"executable_path":OS.get_executable_path(), "project_path":ProjectSettings.globalize_path("res://"),
+		"rendering_driver":RenderingServer.get_current_rendering_driver_name(),
+		"video_adapter":RenderingServer.get_video_adapter_name(),
+		"root_hdr_2d":get_viewport().use_hdr_2d,
+		"palette_cache":_palette_presentation_cache.status(),
+		"palette_shader":CyberPaletteShader.provenance(world_shader.shader),
 		"scene_path":scene_file_path,
 		"production_owned_requested":OS.get_cmdline_user_args().has("--rapier-production-owned"),
 		"first_requested_world_drawn":_initial_workbench_world_drawn,
@@ -4285,8 +4293,11 @@ func consume_worker_snapshot() -> void:
 
 
 func _consume_worker_snapshot(snapshot: CyberSimulationSnapshot) -> void:
-	if snapshot == null or _consuming_worker_snapshot or snapshot.serial <= consumed_snapshot_serial:
+	if snapshot == null or _consuming_worker_snapshot:
 		return
+	# The publication counter is the one serial-admission gate. It refuses
+	# duplicate/older immutable packets before any consumer mutation and records
+	# that refusal; a separate early serial test would hide genuine refusals.
 	if not worker_publication_counter.observe(snapshot.serial):
 		return
 	_consuming_worker_snapshot = true
@@ -8689,6 +8700,7 @@ func material_publication_status() -> Dictionary:
 	result["policy"] = ""
 	result["driver"] = RenderingServer.get_current_rendering_driver_name()
 	result["palette_material_domain_requested"] = _palette_domain_requested
+	result["palette_material_domain_policy"] = _palette_domain_policy
 	result["palette_material_domain"] = _palette_domain_certificate.status()
 	result["logical_source_format"] = "R8" if render_channels == 1 else "RG8"
 	result["gpu_storage_format"] = "RGBA8_LINEAR" if texture is MaterialPublisher.MaterialPlane else result.logical_source_format
@@ -8716,9 +8728,9 @@ func set_material_publication_mode(mode: String) -> bool:
 
 
 func _palette_domain_owner_supported() -> bool:
-	# A separately identified opt-in until original graphical/numerical/cold
-	# qualification passes. The full-history and other publication contracts keep
-	# their existing complete programs and original resources.
+	# Default candidate selects only mask31, the measured blank Workbench subset.
+	# Explicit1 diagnoses other masks;0 restores the complete original path.
+	# Full-history and other publication contracts keep their original resources.
 	return _palette_domain_requested and not _workbench_submission_requested \
 		and DisplayServer.get_name() != "headless" \
 		and RenderingServer.get_current_rendering_driver_name() == CyberPaletteShader.ANGLE_DRIVER_NAME \
@@ -8735,12 +8747,14 @@ func _palette_domain_revoked() -> void:
 
 
 func _update_palette_material_domain() -> void:
-	if not _palette_domain_requested: return
+	if not _palette_domain_requested:
+		_palette_domain_certificate.refuse("material_domain_disabled")
+		return
 	if not _palette_domain_owner_supported():
 		_palette_domain_certificate.refuse("owner_or_publication_contract_refused")
 		return
 	_palette_domain_certificate.bind(world_shader, world_view, texture, previous_texture,
-		RenderingServer.get_current_rendering_driver_name())
+		RenderingServer.get_current_rendering_driver_name(), _palette_domain_policy)
 
 
 func _guard_palette_material_domain() -> void:

@@ -53,9 +53,12 @@ retains the former stale ordering as an adverse control.
 
 ### Exact material-domain construction experiment
 
-**Experimental / Draft / HOLD, default off:** exact
-`CYBERSAND_PALETTE_MATERIAL_DOMAIN=1` enables a bounded construction experiment
-for Main's ordinary ANGLE two-slot full-image publisher. A native value helper
+**Experimental / Draft / HOLD:** the default candidate permits only the
+all-five-families-absent startup program (mask31) on Main's ordinary ANGLE
+two-slot full-image publisher. Exact `CYBERSAND_PALETTE_MATERIAL_DOMAIN=0`
+retains the complete original program; exact `1` enables all31 proved masks
+for separately identified investigation. Other nonempty values refuse the
+optimization. A native value helper
 scans the exact immutable current and previous R8/RG8 payloads into two 256-ID
 bitmaps. The full planes cover every neighbour coordinate; Empty is included
 for the existing view boundary and Water projection. Only complete material
@@ -63,6 +66,12 @@ families proved absent from both histories may have their unreachable finish
 bodies replaced. The canonical shader digest seals the dispatch proof. All
 other source expressions, arbitrary live appearance/LUT arms, precision stages,
 effects and current/previous selection remain unchanged.
+
+Any family present in either history restores the complete program under the
+default policy before the next draw. Required compilation and returned-world
+readiness remain inside the original measurement. Shader provenance keeps the
+ordinary bounded-crossfade rendering contract and separately records actual
+program specialization, absent-family bits and complete variant hash.
 
 The owner revokes the variant before replacing bytes and checks actual texture,
 sampler, extent, filter, shader and draw-callback identities before drawing.
@@ -76,6 +85,10 @@ owned RIDs remain outside the supported main-thread owner interface.
 
 The [implementation and executable controls](../../tools/admission_003/material_domain/README.md)
 record the exact family predicates, lifetime proof and conservative fallbacks.
+The [construction decision](../decisions/ADR-017-exact-material-domain-construction.md)
+records the narrow default, its reversal control and the retained failed Mature
+observation. The [program construction map](../../tools/admission_003/material_domain/PROGRAM-CONSTRUCTION.md)
+separates actual engine readiness from isolated compiler/device/shader calls.
 The [scanner audit](../audits/cumulative-foundation-definitive-admission-003/2026-12-08-material-domain-scanner.md)
 and source-bound execution packet distinguish component evidence from required
 Windows compiler, strict numerical, installed-world60, portable90, Mature1200

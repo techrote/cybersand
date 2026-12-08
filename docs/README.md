@@ -51,6 +51,10 @@ The [completion-002 material-domain candidate](systems/material-appearance-and-r
 and [source-guarded qualification tools](../tools/admission_003/completion_002/qualification/README.md)
 continue PR #966 under Experimental / Draft / HOLD. Actual source, original
 gate outcomes, diagnostic evidence and physical acceptance remain distinct.
+The [construction decision](decisions/ADR-017-exact-material-domain-construction.md)
+limits default selection to the proved mask31 startup population and preserves
+complete fallback for other populations. [API attribution](../tools/admission_003/material_domain/PROGRAM-CONSTRUCTION.md)
+keeps compiler, device and shader creation observations separate from readiness.
 
 [Foundation performance closure002](audits/cumulative-foundation-performance-closure-002/README.md) is the Draft/HOLD corrective successor to #958. Implementation, focused rendering, full cumulative and portable qualification remain distinct.
 

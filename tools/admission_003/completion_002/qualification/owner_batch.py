@@ -27,6 +27,44 @@ DEPENDENCY = "tools/admission_003/completion_002/qualification/coverage_inventor
 NATIVE = "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll"
 RAPIER = "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll"
 
+# These are the original supervisors' generated framebuffer directories, not
+# arbitrary PNGs found inside the evaluator, imported project or user profiles.
+PNG_EVIDENCE_DIRECTORIES = frozenset({
+    "independent-evaluator/execution/cumulative-workbench-images",
+    "independent-evaluator/execution/collision-images",
+    "independent-evaluator/execution/fresh-zip-mechanical-consumers-images",
+    "independent-evaluator/execution/fresh-zip-objectshard-images",
+    "water-mature-original/test_workbench_water_composition_native-artifacts",
+    "water-mature-original/test_megaflora_performance_app-artifacts",
+    "mature-repeat/test_megaflora_performance_app-artifacts",
+})
+PNG_EVIDENCE_FILES = frozenset({
+    "owner-main1080/main1080/owner-main1080-after-timing.png",
+})
+
+
+def return_manifest(output):
+    """Hash only evidence files, including the explicitly generated witnesses."""
+    output = Path(output)
+    retained = {}
+    for path in sorted(output.rglob("*")):
+        relative = path.relative_to(output)
+        # A symlink anywhere below the output root cannot import outside data.
+        if (not path.is_file() or path.is_symlink()
+                or any(parent.is_symlink() for parent in path.parents if parent != output and output in parent.parents)
+                or "profiles" in relative.parts or "standalone" in relative.parts
+                or any(part.endswith("-user") or part.startswith("userdata") for part in relative.parts)):
+            continue
+        extension = path.suffix.lower()
+        explicit_png = extension == ".png" and (relative.parent.as_posix() in PNG_EVIDENCE_DIRECTORIES
+            or relative.as_posix() in PNG_EVIDENCE_FILES)
+        if extension not in (".json", ".jsonl", ".log", ".txt", ".csv") and not explicit_png:
+            continue
+        if relative.as_posix() == "RETURN-MANIFEST.json":
+            continue
+        retained[relative.as_posix()] = {"sha256": digest(path), "bytes": path.stat().st_size}
+    return retained
+
 
 def source_identity(repo, source, tree):
     def git(*command):
@@ -203,14 +241,7 @@ def run(args):
     save()
     # Only generated evidence is enumerated. User profiles, imported projects,
     # runtime copies and compiler artifacts are deliberately not return payloads.
-    retained = {}
-    for path in output.rglob("*"):
-        relative = path.relative_to(output)
-        if not path.is_file() or "profiles" in relative.parts or "standalone" in relative.parts:
-            continue
-        if path.suffix.lower() not in (".json", ".jsonl", ".log", ".txt", ".csv"):
-            continue
-        retained[relative.as_posix()] = {"sha256": digest(path), "bytes": path.stat().st_size}
+    retained = return_manifest(output)
     (output / "RETURN-MANIFEST.json").write_text(json.dumps(retained, indent=2, sort_keys=True) + "\n")
     return 0 if results["all_commands_returned_zero"] else 1
 

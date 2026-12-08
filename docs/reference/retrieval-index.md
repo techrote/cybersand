@@ -10,10 +10,12 @@ related-documents: [../README.md, retrieval-corpus.json, ../operations/documenta
 
 # Retrieval question index
 
-For the default-off ANGLE material-domain construction experiment, exact
+For the mask31-only default ANGLE material-domain construction candidate, exact
 current/previous ownership, preserved live appearance controls and bounded
 fallback, use the [appearance contract](../systems/material-appearance-and-rendering.md#exact-material-domain-construction-experiment)
 and [configuration capacities](configuration-reference.md#desktop-presentation-and-pacing).
+The [construction decision](../decisions/ADR-017-exact-material-domain-construction.md)
+explains explicit0 fallback, explicit1 all-mask investigation and unchanged gates.
 The [additive palette questions](retrieval-questions-palette-contracts.json)
 retain the two full-history questions and add two domain-proof questions.
 They do not replace the original general or challenge retrieval populations.
