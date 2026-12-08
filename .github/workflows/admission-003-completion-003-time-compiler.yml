@@ -22,7 +22,7 @@ jobs:
   compiler-pair:
     name: Authenticated E C C E original compiler APIs
     runs-on: windows-2022
-    # 5+3+25+20+35+5 declared minutes=93; original build180 and four API180
+    # 2+5+3+25+20+35+5 declared minutes=95; original build180 and four API180
     # clocks remain literal. Acquisition allows two original+observer source
     # checks (14 Git operations x30s each) and one shared HTTP540s deadline.
     # Build allows both original12-Git source guards plus build180/cleanup.
@@ -30,6 +30,11 @@ jobs:
     # No application/native/engine workload is run.
     timeout-minutes: 100
     steps:
+      - name: Preserve source text and repository long paths
+        timeout-minutes: 2
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
       - name: Check out exact observer source
         timeout-minutes: 5
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683

@@ -72,7 +72,7 @@ leave all source/probe/compiler/program identities unchanged. Raw wall, thread
 CPU and process CPU samples precede balanced means. There is no automatic
 performance pass threshold or candidate selection.
 
-The single job has a 100-minute outer scheduling envelope with 93 declared step
+The single job has a 100-minute outer scheduling envelope with 95 declared step
 minutes. It accounts for the original guards' bounded individual Git operations
 as well as the original 180-second helper build and four 180-second API processes.
 Both acquisitions share one 540-second HTTP deadline. No application or API
@@ -80,3 +80,9 @@ watchdog increases.
 
 Actual paired execution is pending when this record is authored. Original
 MainOFF failures remain startup admission failures if compiler cost improves.
+
+The first observer run48118717853 at979329fdef20f4863eae60f23a50fe8dcac01658
+failed during Windows checkout because the minimal workflow omitted the
+repository's existing long-path Git configuration. No API arm executed. The
+follow-up restores the established pre-checkout `core.longpaths=true` and
+`core.autocrlf=false` setup. The failed run and raw errors remain retained.
