@@ -1479,9 +1479,6 @@ vec4 apply_material_flair(
 	vec2 pixel,
 	float condition
 ) {
-	if (material_id >= 167 && material_id <= 197) {
-		colour = apply_megaflora_finish(colour, material_id, pixel, condition);
-	} else
 	if (material_id >= 161 && material_id <= 166) {
 		colour = apply_laboratory_finish(colour, material_id, pixel, condition);
 	} else
@@ -3221,14 +3218,38 @@ vec4 material_base_colour(int material_id, float condition, vec2 world_pixel, ou
 	return colour;
 }
 
+// Megaflora replaces every incoming RGB component and retains alpha verbatim.
+// Preserve the original variation, live alpha curve and multiplication, without
+// evaluating RGB inputs that the exact finish cannot observe. The separate
+// material_base_colour remains unchanged for the bounded history crossfade.
+vec4 material_megaflora_colour(int material_id, float condition, vec2 world_pixel) {
+	float variation = stable_pixel_hash(world_pixel, material_id);
+	float variation_index = floor(variation * material_lut_size.x);
+	vec2 lut_uv = vec2(
+		(variation_index + 0.5) / material_lut_size.x,
+		(float(material_id) + 0.5) / material_lut_size.y
+	);
+	vec4 colour = textureLod(material_lut, lut_uv, 0.0);
+	float program_v = (float(material_id) + 0.5) / 256.0;
+	vec4 curve_value = textureLod(material_program_lut, vec2(0.375, program_v), 0.0);
+	vec4 alpha_emission = textureLod(material_program_lut, vec2(0.625, program_v), 0.0);
+	float response = smoothstep(curve_value.x, curve_value.y, condition);
+	colour.a *= mix(alpha_emission.x, alpha_emission.y, response);
+	return apply_megaflora_finish(colour, material_id, world_pixel, condition);
+}
+
 vec4 material_colour(
 	int material_id,
 	float condition,
 	vec2 world_pixel,
 	bool previous_snapshot
 ) {
+	vec4 colour;
+	if (material_id >= 167 && material_id <= 197) {
+		colour = material_megaflora_colour(material_id, condition, world_pixel);
+	} else {
 	int flair;
-	vec4 colour = material_base_colour(material_id, condition, world_pixel, flair);
+	colour = material_base_colour(material_id, condition, world_pixel, flair);
 	// Renaissance finishes (including Megaflora) use only their own cell,
 	// world coordinate and live appearance program. None enters structured
 	// fills, neighbour relief or volume/contact. Keep their one ordinary-flair
@@ -3278,6 +3299,7 @@ vec4 material_colour(
 	}
 	if (!local_finish_only) {
 		colour = apply_neighbour_relief(colour, material_id, neighbours);
+	}
 	}
 	return colour;
 }
