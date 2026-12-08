@@ -45,6 +45,31 @@ physical ANGLE; startup improvement is unestablished for this correction.
 Original numerical, portable90s/60s, mature1200s and exact-source gates remain
 independently required. Experimental / Draft / HOLD continues.
 
+**Experimental, 8 December 2026 — ambient single-exit candidate:**
+`apply_ambient_particles` now has one final return and a local resolved flag.
+Rocket stops at its first matching neighbour; an ember candidate ends the
+remaining work even when its source strength is zero; a leak ends the work only
+for material 68/69; fumes run only when no earlier effect resolved. Growth, vapour,
+all sample arguments, arithmetic expressions, call order, both material histories
+and every live control are preserved. No shader family, effect or scientific work
+is omitted. The material-domain source seal and all three exact zero-vapour
+program seals follow these candidate bytes; unknown source still refuses them.
+
+This isolated correction is motivated by the authenticated source9 complete
+palette diagnostic in [run48004658100](https://github.com/techrote/cybersand/actions/runs/48004658100),
+job 147270456599, artifact 16143892075. Its separate offline D3DCompile took
+62.1762998 seconds and warned that the `apply_ambient_particles` result might be
+uninitialized. Its 589072-byte DXBC exactly matched the engine cache artifact
+(SHA256 `ba5fc1af77b824e9e5273132f38803121a87402679e36c356fc584dd84ebac38`).
+That warning is a discriminating compiler lead, not proof of a speedup or a
+startup pass. The [isolated workflow](../../.github/workflows/admission-003-completion-003-ambient.yml)
+retains the original pinned Windows native producer, ordinary Main60 (three
+complete-fallback repetitions plus default), full palette/sampling/prepass/
+emission/history populations, vapour/source/domain/region controls and the
+independent 106-row/212-comparison strict oracle. Only the compile-bound source
+guard adds two checks. Original references, tolerances, populations and watchdogs
+are unchanged; production admission and physical performance remain unqualified.
+
 The palette cache is initialized after both production vapour-history targets.
 Godot's sibling viewport order then lets the cache sample the history generated
 for the current draw. The

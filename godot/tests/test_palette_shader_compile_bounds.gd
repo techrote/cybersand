@@ -14,6 +14,7 @@ const SINGLE_EXIT_FUNCTIONS: Array[String] = [
 	"vec4 apply_material_flair(",
 	"vec4 apply_neighbour_relief(",
 	"vec4 apply_structured_fill(",
+	"vec4 apply_ambient_particles(",
 ]
 
 var _failures: int = 0

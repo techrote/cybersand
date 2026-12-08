@@ -2420,6 +2420,9 @@ vec4 apply_ambient_particles(vec4 colour, vec2 pixel) {
 	float t = presentation_time();
 	colour = apply_growth_decor(colour, pixel);
 	colour = apply_vapour_trail(colour, pixel);
+	// Single-exit control flow keeps the accumulated value explicit for FXC analysis.
+	// The first matching effect still ends all later sampling and arithmetic.
+	bool resolved = false;
 	// Firework sparks around an activated Rocket (flight state > 0).
 	vec2 spark = lattice_particle(pixel + vec2(sin(t * 5.0 + pixel.y) * 0.6, t * 11.0), 3.0, 0.55, 131.0);
 	if (spark.x > 0.5) {
@@ -2430,46 +2433,53 @@ vec4 apply_ambient_particles(vec4 colour, vec2 pixel) {
 				vec3 hue = 0.5 + 0.5 * cos(6.2832 * (floor(t * 5.0) * 0.17 + spark.y + vec3(0.0, 0.33, 0.67)));
 				float flash = 0.6 + 0.4 * sin(t * 29.0 + spark.y * 70.0);
 				colour.rgb = mix(colour.rgb, (hue * 0.6 + vec3(0.6)) * 1.4, flash);
-				return colour;
+				resolved = true;
+				break;
 			}
 		}
 	}
-	vec2 ember_p = pixel + vec2(sin(t * 1.7 + pixel.y * 0.35) * 1.2, t * 14.0);
-	vec2 ember = lattice_particle(ember_p, 5.0, 0.45, 11.0);
-	float tail = 1.0;
-	if (ember.x < 0.5) {
-		ember = lattice_particle(ember_p - vec2(0.0, 1.0), 5.0, 0.45, 11.0);
-		tail = 0.45;
-	}
-	if (ember.x > 0.5) {
-		float strength = 0.0;
-		if (is_hot_source(sampled_cell(pixel + vec2(0.0, 2.0)))) strength = 1.0;
-		else if (is_hot_source(sampled_cell(pixel + vec2(0.0, 5.0)))) strength = 0.75;
-		else if (is_hot_source(sampled_cell(pixel + vec2(0.0, 9.0)))) strength = 0.45;
-		float flicker = 0.55 + 0.45 * sin(t * 11.0 + ember.y * 60.0);
-		colour.rgb = mix(colour.rgb, heat_ramp(0.45 + flicker * 0.5 * tail), strength * flicker * tail);
-		return colour;
-	}
-	vec2 leak = lattice_particle(
-		pixel + vec2(sin(t * 1.3 + pixel.y * 0.5) * 1.0, t * 6.0), 4.0, 0.35, 29.0);
-	if (leak.x > 0.5 && cheap_hash(floor(pixel / 14.0) + vec2(5.0)) > 0.72) {
-		int side = cell_material(sampled_cell(pixel + vec2(0.0, 2.0)));
-		if (side != 68 && side != 69) side = cell_material(sampled_cell(pixel + vec2(0.0, 4.0)));
-		if (side == 68 || side == 69) {
-			float puff = 0.45 + 0.35 * sin(t * 4.0 + leak.y * 20.0);
-			colour.rgb = mix(colour.rgb, vec3(0.86, 0.90, 0.92), puff);
-			return colour;
+	if (!resolved) {
+		vec2 ember_p = pixel + vec2(sin(t * 1.7 + pixel.y * 0.35) * 1.2, t * 14.0);
+		vec2 ember = lattice_particle(ember_p, 5.0, 0.45, 11.0);
+		float tail = 1.0;
+		if (ember.x < 0.5) {
+			ember = lattice_particle(ember_p - vec2(0.0, 1.0), 5.0, 0.45, 11.0);
+			tail = 0.45;
+		}
+		if (ember.x > 0.5) {
+			float strength = 0.0;
+			if (is_hot_source(sampled_cell(pixel + vec2(0.0, 2.0)))) strength = 1.0;
+			else if (is_hot_source(sampled_cell(pixel + vec2(0.0, 5.0)))) strength = 0.75;
+			else if (is_hot_source(sampled_cell(pixel + vec2(0.0, 9.0)))) strength = 0.45;
+			float flicker = 0.55 + 0.45 * sin(t * 11.0 + ember.y * 60.0);
+			colour.rgb = mix(colour.rgb, heat_ramp(0.45 + flicker * 0.5 * tail), strength * flicker * tail);
+			resolved = true;
 		}
 	}
-	vec2 fume = lattice_particle(
-		pixel + vec2(sin(t * 0.9 + pixel.y * 0.25) * 1.6, t * 5.0), 5.0, 0.30, 17.0);
-	if (fume.x > 0.5) {
-		float strength = 0.0;
-		int below = cell_material(sampled_cell(pixel + vec2(0.0, 2.0)));
-		if (below != 12 && below != 32) below = cell_material(sampled_cell(pixel + vec2(0.0, 4.0)));
-		if (below == 12 || below == 32) strength = 0.55;
-		vec3 tint = below == 12 ? vec3(0.78, 0.92, 0.25) : vec3(0.35, 0.85, 0.30);
-		colour.rgb = mix(colour.rgb, tint, strength * (0.6 + 0.4 * sin(t * 3.0 + fume.y * 30.0)));
+	if (!resolved) {
+		vec2 leak = lattice_particle(
+			pixel + vec2(sin(t * 1.3 + pixel.y * 0.5) * 1.0, t * 6.0), 4.0, 0.35, 29.0);
+		if (leak.x > 0.5 && cheap_hash(floor(pixel / 14.0) + vec2(5.0)) > 0.72) {
+			int side = cell_material(sampled_cell(pixel + vec2(0.0, 2.0)));
+			if (side != 68 && side != 69) side = cell_material(sampled_cell(pixel + vec2(0.0, 4.0)));
+			if (side == 68 || side == 69) {
+				float puff = 0.45 + 0.35 * sin(t * 4.0 + leak.y * 20.0);
+				colour.rgb = mix(colour.rgb, vec3(0.86, 0.90, 0.92), puff);
+				resolved = true;
+			}
+		}
+	}
+	if (!resolved) {
+		vec2 fume = lattice_particle(
+			pixel + vec2(sin(t * 0.9 + pixel.y * 0.25) * 1.6, t * 5.0), 5.0, 0.30, 17.0);
+		if (fume.x > 0.5) {
+			float strength = 0.0;
+			int below = cell_material(sampled_cell(pixel + vec2(0.0, 2.0)));
+			if (below != 12 && below != 32) below = cell_material(sampled_cell(pixel + vec2(0.0, 4.0)));
+			if (below == 12 || below == 32) strength = 0.55;
+			vec3 tint = below == 12 ? vec3(0.78, 0.92, 0.25) : vec3(0.35, 0.85, 0.30);
+			colour.rgb = mix(colour.rgb, tint, strength * (0.6 + 0.4 * sin(t * 3.0 + fume.y * 30.0)));
+		}
 	}
 	return colour;
 }
