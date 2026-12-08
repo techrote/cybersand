@@ -1,0 +1,279 @@
+{
+  "schema": "cybersand.completion003.final-publication-qualification-plan.v1",
+  "actual_final_source": null,
+  "actual_final_tree": null,
+  "armed": false,
+  "baseline_application": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+  "baseline_tree": "009cde4ce9ccbf78ab95c74090cb088d5d1276bc",
+  "prerequisite": "Original stage at actual dce0 source must succeed; independently verified observer must produce only exact eight immutable blobs/tree; parent independently reviews and commits under live75 principal lease. Only that actual child is P.",
+  "registrations": {
+    "tools/admission_003/completion_002/relay/exact_source_relay.py": {
+      "source": "dce0fde7fdaa88faf5fd3ebfe2e4543ed632a526",
+      "bytes": 32150,
+      "sha256": "38af684afb2ac9dc859798177047d5376a1ac589623d4d62685473bf0e05be8b"
+    },
+    ".github/workflows/admission-003-exact-source-relay.yml": {
+      "source": "dce0fde7fdaa88faf5fd3ebfe2e4543ed632a526",
+      "bytes": 8498,
+      "sha256": "e71b10ab5f3105687a3c8f92561e66aa9ab6824c3b8b53869dc1ea38aee344cc"
+    },
+    "tools/admission_003/completion_002/qualification/workflow_relay.py": {
+      "source": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+      "bytes": 12057,
+      "sha256": "ab368824cf3f9a5e3b25c18a8da373bfd4cef13977709870c0f8a8a2e90c0c0b"
+    },
+    ".github/workflows/cumulative-foundation-full-002.yml": {
+      "source": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+      "bytes": 10989,
+      "sha256": "a1acb9cae364b19591ffc95b672b4e0426a78498c1db5848ca524092a7680f08"
+    },
+    ".github/workflows/gdextension.yml": {
+      "source": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+      "bytes": 49796,
+      "sha256": "39c3a65bc69be753ef3347fb7b5b521c765c72d502fcb2cd14e84998dd414165"
+    },
+    ".github/workflows/native.yml": {
+      "source": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+      "bytes": 12176,
+      "sha256": "4f7ca780adfc88497c8d234fcf506eed5d933cba001e33e0f01d850756b4a542"
+    },
+    ".github/workflows/cumulative-foundation-001.yml": {
+      "source": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+      "bytes": 38690,
+      "sha256": "95747d414103d29ef1fb9f19627329e377572d1ca9637ffac2df0007e6ecf84a"
+    },
+    ".github/workflows/foundation-presentation-002.yml": {
+      "source": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+      "bytes": 4536,
+      "sha256": "efa89c98a45ff2db83264e02319d92bf1abc0f9a266382b9302f58b0bd6667c4"
+    },
+    ".github/workflows/foundation-full-history-cost-002.yml": {
+      "source": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+      "bytes": 2373,
+      "sha256": "525b97ee4d877a1df61e5a91cf528d55ab97393d146c8d3be7de431006ffac08"
+    },
+    ".github/workflows/issue49-water-apparatus.yml": {
+      "source": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+      "bytes": 4000,
+      "sha256": "e862bc6511cfcd489c99f76f2bfe7d37eea9d754c3230a4f0f2c8c3b9428a582"
+    },
+    ".github/workflows/documentation.yml": {
+      "source": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+      "bytes": 11507,
+      "sha256": "27d91d46858bc387fe5d04b42a425603c4aa5b754672f8fa9c50b91aac9d105b"
+    },
+    ".github/workflows/cumulative-production-published-runtime.yml": {
+      "source": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+      "bytes": 13585,
+      "sha256": "0605e5e3b6f0f56999857d71066eb646eec93e80418f73f491cfb652fa9224d6"
+    },
+    ".github/workflows/admission-003-completion-002.yml": {
+      "source": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+      "bytes": 40126,
+      "sha256": "04b4a556fb45232c09a2014e55ae47877e946f38a8a3ead4a348a0d9b154c6f3"
+    },
+    ".github/workflows/wave-flow.yml": {
+      "source": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+      "bytes": 10155,
+      "sha256": "42716639eb49bcf2c28ace447101d46797ee650a1e364099497e30834f347acb"
+    },
+    ".github/workflows/simulation-derived-state.yml": {
+      "source": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+      "bytes": 12883,
+      "sha256": "d441d2b724fb1667bbc1b7c26d06a2b0ad802a2c5ef9276871ba40669bcd58b9"
+    },
+    ".github/workflows/admission-003-wave-column-qualification.yml": {
+      "source": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+      "bytes": 5248,
+      "sha256": "506bdeb72c3b08e2ccde84058039cd27c4d8a3beb6b6637fd8f39568c98ad59a"
+    },
+    "tools/admission_003/completion_002/qualification/native_columns.py": {
+      "source": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+      "bytes": 16527,
+      "sha256": "0d1c04f19220515bb010da58b78e1657dc850704a7cf7f98dea9213220170771"
+    },
+    ".github/workflows/art-session-logging.yml": {
+      "source": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+      "bytes": 34512,
+      "sha256": "c6241290f61a316a259c1c9a84051d1a331a01312fc05597b7c14fbd5470de14"
+    },
+    ".github/workflows/cumulative-runtime-delivery-001.yml": {
+      "source": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+      "bytes": 54689,
+      "sha256": "b5f2a588e60d800f8e6c33b8cc5dbab8ae6ab1211d39df8cdc37ff9fd824b026"
+    }
+  },
+  "preserved_population": {
+    "historical_p5_jobs": 104,
+    "historical_p5_descriptors": 1328,
+    "source9_jobs": 108,
+    "source9_descriptors": 1374,
+    "current_original_full_expected_jobs": 109,
+    "current_descriptors": 1376,
+    "linux": 705,
+    "windows": 671,
+    "scope": "Counts describe preserved original registry expansion, not substituted qualifications. Final source-inventory/full aggregate must independently derive and prove every identity."
+  },
+  "operations": [
+    {
+      "order": 1,
+      "route": "automatic P push/PR",
+      "actions": [
+        "Read actual PR/ref/source/tree and the exactly-eight-path parent diff before dispatch.",
+        "Inventory every actual same-head run, its event, source, attempt, jobs and legitimate skips."
+      ],
+      "expected": [
+        "cumulative-production-published-runtime.yml direct push (2 real platform jobs)",
+        "art-session-logging.yml PR (4 jobs; both source materialization/application gates must actually execute)",
+        "documentation.yml PR (1 job; Draft explicitly skips materialized provenance)",
+        "Other path-applicable advisory/Architecture/Art/provider PR checks"
+      ],
+      "not_automatically_triggered_by_eight_path_only_push": [
+        "cumulative-foundation-full-002.yml",
+        "cumulative-foundation-001.yml",
+        "foundation-presentation-002.yml",
+        "cumulative-runtime-delivery-001.yml",
+        "foundation-full-history-cost-002.yml"
+      ],
+      "qualification": "Do not credit Draft-skipped native/Godot/Wave/derived workflows."
+    },
+    {
+      "order": 2,
+      "route": "unchanged original relay phase candidate",
+      "workflows": [
+        [
+          "cumulative-foundation-full-002.yml",
+          {}
+        ],
+        [
+          "cumulative-foundation-001.yml",
+          {}
+        ],
+        [
+          "foundation-presentation-002.yml",
+          {}
+        ],
+        [
+          "foundation-full-history-cost-002.yml",
+          {}
+        ],
+        [
+          "cumulative-runtime-delivery-001.yml",
+          {
+            "use_committed_selection": "false"
+          }
+        ],
+        [
+          "issue49-water-apparatus.yml",
+          {}
+        ],
+        [
+          "documentation.yml",
+          {}
+        ]
+      ],
+      "scope": "One complete new published-head campaign is justified by genuine committed runtime replacement; no repeated unchanged source dispatch after a failure.",
+      "checks": [
+        "Full campaign reuses original native.yml, gdextension.yml and Issue49. Do not separately dispatch native.yml.",
+        "Full genuine Linux/Windows aggregates must independently prove all1376 cases; preserve every failed prerequisite.",
+        "Focused originals provide distinct Windows Architecture/Water/Mature repetitions, with original1200 guards.",
+        "Presentation ordinary palette/cache/sampling/emission/history controls remain distinct from full-history strict106/212.",
+        "Full-history cold/visual/natural jobs preserve explicit experimental transport scope and original106rows/212first-steady comparisons.",
+        "Fresh9/9 final P must include actual same-source producers, portable cold3,12 entrypoint archive execution and99+import registry.",
+        "Manual docs executes dependency/materialized provenance, provider/scheduling/actionlint, source catalogue, M11, repository, retrieval and LFS checks omitted by Draft PR route."
+      ]
+    },
+    {
+      "order": 3,
+      "route": "original scoped branch push",
+      "branch": "codex/admission-003-completion-002",
+      "authenticated_current_head": "42a4b55a0b338343828af2b3d6aa4424dd03cacb",
+      "operation": "Parent expected-head lease fast-forward G to actual P once; preserve any newer legitimate work.",
+      "expected_jobs": 34,
+      "groups": {
+        "producers_and_inventory": 3,
+        "strict_full_history": 1,
+        "ordinary_palette_groups": 5,
+        "windows_originals": 16,
+        "windows_same_host_domain_region_ABBA": 2,
+        "linux_originals": 6,
+        "genuine_aggregate": 1
+      },
+      "scope": "Actual Main125 default3/OFF/ON, Mature default/OFF/ON/regional plus Linux, Wave1274+Step33, repeated liquid, original source/render/static-region controls, particle/live controls. Full-history106/212 remains separately scoped.",
+      "owner_input": "Source-matched generic Windows native producer from this actual P run may supply the final owner kit only after exact ID/API/job/upload/native153 verification."
+    },
+    {
+      "order": 4,
+      "route": "unchanged original relay phase selection",
+      "workflows": [
+        [
+          "cumulative-runtime-delivery-001.yml",
+          {
+            "use_committed_selection": "true"
+          }
+        ]
+      ],
+      "expected_jobs": {
+        "success": 7,
+        "legitimate_native_build_skip": 1
+      },
+      "scope": "New published application identity P with committed N selection remains a separate producer/consumer join. Do not substitute75 or isolated75 preflight."
+    },
+    {
+      "order": 5,
+      "route": "unchanged original relay phase published",
+      "workflows": [
+        [
+          "cumulative-production-published-runtime.yml",
+          {}
+        ],
+        [
+          "documentation.yml",
+          {}
+        ]
+      ],
+      "scope": "Preserve the existing two-workflow phase if used; it intentionally creates independent manual committed-runtime and full-provenance results alongside auto push/PR. Do not infer one from the other.",
+      "optional_avoidance": "If parent elects to use already successful exact-P auto committed run and exact-P candidate manual docs, record that concrete coverage decision instead of blindly dispatching a redundant manual pair; do not edit the phase or its original consumers."
+    },
+    {
+      "order": 6,
+      "route": "scientific and additive exact-column controls",
+      "existing_wave_only_phase": "wave-checkout",
+      "wave_expected_jobs": 8,
+      "derived_expected_jobs": 5,
+      "columns_expected_jobs": 5,
+      "columns_original_inputs": {
+        "expected_source": "actual P SHA, unresolved"
+      },
+      "scope": "One actual P execution of original Wave, derived-state invariants and additive normal/literal/ASan/TSan column proof. Source-owned column route already supports exact principal manual input, reviewed native hashes and retained ancestor19578058.",
+      "transport_gap": "Current relay has no column-proof or derived-only phase. Native-science sends Wave+derived and also repeats frozenD baseline plus candidate spill3. Do not arm it casually merely to get derived/columns. Prepare a narrowly reviewed auxiliary dispatcher or new non-mutating relay phase for original missing manual routes after P exists; preserve original workflow files and previous phase semantics.",
+      "spill_obligation": "Final-source original47 spill controls remain applicable and expected historical policy-hash failures must be retained. PriorD/E45/47 are historical evidence, not finalPpasses. A candidate-only finalP original-target execution is distinct from gratuitously repeating frozenD baseline. No golden/hash substitution or waiver."
+    },
+    {
+      "order": 7,
+      "route": "original owner batch preparation and independent kit review",
+      "owner_source": "actual P only",
+      "helper_source": "b49578afefe308fd04c450811553d75fb80d396b",
+      "dependencies": [
+        "P fresh whole9/9 evaluator outer+inner receipt",
+        "P genuine generic Windows native producer153 manifest and exact artifact",
+        "P committed pointer/provenance byte equality",
+        "Original pinned4.7 engine SHA512"
+      ],
+      "scope": "S2 reviewed hosted generator uses unchanged original21-route owner plus acquisition helpers; exact five-file executable kit, parser only, independent input acquisition and byte-identical regeneration. Physical Windows acceptance remains unexecuted absent owner evidence."
+    },
+    {
+      "order": 8,
+      "route": "final independent admission",
+      "scope": "Only all required actualP original obligations plus owner physical acceptance permit Ready; then actual exact-head required checks/reviews and ordinary merge/readback. Any failure retains Draft/HOLD."
+    }
+  ],
+  "retained_failures": {
+    "principal75_focused": "48177857645:5success/2failure/1skip; Water107.839s originalreadiness failure and Mature1200.039s timeout.",
+    "principal75_art": "48177883784:2success/2failure; authentic native/src/world.cpp stale-publication refusal.",
+    "nativeN_original_full": "48157460753:109jobs104success/2failure/3skip, Water+correctWindowsaggregatefailed; original Mature/Mega actual terminalpasses retained at5fe only.",
+    "matched_windows_mature": "48159162843 all4G/N/N/G original1200 timeouts; no source-specific causal claim.",
+    "dated_scientific": "Original47 spill and24policy_hash pair failures remain failed; old catalogue identity explanation is not a passing qualification."
+  },
+  "no_production_mutation_by_this_plan": true
+}

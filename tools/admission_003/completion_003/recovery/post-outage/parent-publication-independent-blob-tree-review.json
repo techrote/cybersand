@@ -1,0 +1,1594 @@
+{
+  "schema": "cybersand.completion003.parent-publication-review.v1",
+  "observed_at": "2026-12-08 23:41:22 UTC",
+  "source": {
+    "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+    "tree": "f22108570a1da921814793ddae503590a213b89d",
+    "parent": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+    "branch": "integration/cumulative-foundation-performance-closure-002",
+    "pr": 966,
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "disposition": "Experimental / Draft / HOLD",
+    "emission_experiment_included": false
+  },
+  "readback": {
+    "admission": false,
+    "archive_sha256": "d1f1f6815c4d31917af3bcad4a49caa27353d98013d98ced1cadb431364b3d66",
+    "artifact_id": 16229431688,
+    "commit_created": false,
+    "expected_tree": "f22108570a1da921814793ddae503590a213b89d",
+    "ref_mutated": false,
+    "request": {
+      "branch": "integration/cumulative-foundation-performance-closure-002",
+      "fresh_attempt": 1,
+      "fresh_run": 48178371924,
+      "phase": "stage-lfs",
+      "qualification_attempt": 1,
+      "qualification_run": 48178931548,
+      "repository": "techrote/cybersand",
+      "schema": "cybersand.admission003.exact-source-request.v1",
+      "source": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+      "tree": "009cde4ce9ccbf78ab95c74090cb088d5d1276bc"
+    },
+    "stage_attempt": 1,
+    "stage_run": 48185474628,
+    "stage_source": "dce0fde7fdaa88faf5fd3ebfe2e4543ed632a526",
+    "staged_payload_sha256": "01471745495ae1f569db4dce6092471b35b8fbdd421031cd2aef41686fc43752",
+    "status": "passed",
+    "tree_elements": [
+      {
+        "bytes": 132,
+        "mode": "100644",
+        "path": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+        "sha": "128d17ba42657da3faf7bdf545d891d0f1818e60",
+        "sha256": "817ad12a883531d3beb16b4cae4d7b85c03e8f886c74ce5cada3af856015e8a4",
+        "type": "blob"
+      },
+      {
+        "bytes": 132,
+        "mode": "100644",
+        "path": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+        "sha": "f4e04900a4876ef574b867bf9ce255a67a098785",
+        "sha256": "7a90bc1ab2d995f1f89b65ceb61955821f235f0c3cdde1bf6dd77ca69920308a",
+        "type": "blob"
+      },
+      {
+        "bytes": 961507,
+        "mode": "100644",
+        "path": "godot/addons/cybersand_native/runtime-provenance.json",
+        "sha": "c011430be79696be12368b7571414e138111e611",
+        "sha256": "5b02c514592a4f1a7a78efd68adff935f0dfde55fdff796dbf89eb4980236230",
+        "type": "blob"
+      },
+      {
+        "bytes": 958464,
+        "mode": "100644",
+        "path": "godot/addons/cybersand_native/runtime-provenance.linux.json",
+        "sha": "be486a3d0253cd9f473721e86125490b87154792",
+        "sha256": "913ffd92777b68a4a279ee22524c39a64c87bcea497bcf6e6d4e9b4207cf523e",
+        "type": "blob"
+      },
+      {
+        "bytes": 134,
+        "mode": "100644",
+        "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+        "sha": "2ce64981f722dbbed2f9abebfb7046699a30df23",
+        "sha256": "f7e6a97f600bf04f6dd2abfc8e797af811026c9b10dbb4a4a805b03b0ae9e75f",
+        "type": "blob"
+      },
+      {
+        "bytes": 132,
+        "mode": "100644",
+        "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+        "sha": "7c8f4a4b4e584d7c413c869404bf8191768aff7c",
+        "sha256": "60ad36628be7dcd6a50c8abd9d3277c38203339b9ac227c151508353691540a0",
+        "type": "blob"
+      },
+      {
+        "bytes": 993779,
+        "mode": "100644",
+        "path": "godot/addons/godot-rapier2d/runtime-provenance.linux.json",
+        "sha": "d11075cfee674882d884e8cd27e2ac49eebbfe15",
+        "sha256": "96f0e1c16a84a20c2165fb4279ff0bd26ecdf0f5c5e77f142c0ac5a2a5940272",
+        "type": "blob"
+      },
+      {
+        "bytes": 997107,
+        "mode": "100644",
+        "path": "godot/addons/godot-rapier2d/runtime-provenance.windows.json",
+        "sha": "fdfa6032ad21e16695099c96cb52eb4fe135886e",
+        "sha256": "b2cf9c98a0fd89ccce8188c063cd5bc4c92c5d4ad81544f57631d2eb1f4d64f7",
+        "type": "blob"
+      }
+    ]
+  },
+  "verified_blobs": [
+    {
+      "path": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+      "blob": "128d17ba42657da3faf7bdf545d891d0f1818e60",
+      "bytes": 132,
+      "sha256": "817ad12a883531d3beb16b4cae4d7b85c03e8f886c74ce5cada3af856015e8a4",
+      "content": "version https://git-lfs.github.com/spec/v1\noid sha256:de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26\nsize 7892480\n"
+    },
+    {
+      "path": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+      "blob": "f4e04900a4876ef574b867bf9ce255a67a098785",
+      "bytes": 132,
+      "sha256": "7a90bc1ab2d995f1f89b65ceb61955821f235f0c3cdde1bf6dd77ca69920308a",
+      "content": "version https://git-lfs.github.com/spec/v1\noid sha256:4972dd5a2addc801bf7fe35f35e168ca23aa9aa5bbe3e8faa56d1849d560bf0c\nsize 6728272\n"
+    },
+    {
+      "path": "godot/addons/cybersand_native/runtime-provenance.json",
+      "blob": "c011430be79696be12368b7571414e138111e611",
+      "bytes": 961507,
+      "sha256": "5b02c514592a4f1a7a78efd68adff935f0dfde55fdff796dbf89eb4980236230",
+      "content": {
+        "keys": [
+          "application_qualification",
+          "artifact",
+          "build_commit",
+          "build_custody",
+          "build_record",
+          "build_record_canonical_sha256",
+          "disposition",
+          "godot_sha256",
+          "godot_version",
+          "kind",
+          "mainline_promotion",
+          "owner_physical_acceptance",
+          "platform",
+          "preparation_frontier",
+          "qualification_scope",
+          "runtime_selection",
+          "schema",
+          "schema_version",
+          "sha256",
+          "size",
+          "source_commit",
+          "source_inputs",
+          "source_tree",
+          "status"
+        ],
+        "schema": "cybersand.rapier-production.runtime-provenance.v1",
+        "source_commit": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+        "source_tree": "93d62fc4cb7436d8690ed5b91daaa82dd3882b71",
+        "sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26",
+        "size": 7892480
+      }
+    },
+    {
+      "path": "godot/addons/cybersand_native/runtime-provenance.linux.json",
+      "blob": "be486a3d0253cd9f473721e86125490b87154792",
+      "bytes": 958464,
+      "sha256": "913ffd92777b68a4a279ee22524c39a64c87bcea497bcf6e6d4e9b4207cf523e",
+      "content": {
+        "keys": [
+          "application_qualification",
+          "artifact",
+          "build_commit",
+          "build_custody",
+          "build_record",
+          "build_record_canonical_sha256",
+          "disposition",
+          "godot_sha256",
+          "godot_version",
+          "kind",
+          "mainline_promotion",
+          "owner_physical_acceptance",
+          "platform",
+          "preparation_frontier",
+          "qualification_scope",
+          "runtime_selection",
+          "schema",
+          "schema_version",
+          "sha256",
+          "size",
+          "source_commit",
+          "source_inputs",
+          "source_tree",
+          "status"
+        ],
+        "schema": "cybersand.rapier-production.runtime-provenance.v1",
+        "source_commit": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+        "source_tree": "93d62fc4cb7436d8690ed5b91daaa82dd3882b71",
+        "sha256": "4972dd5a2addc801bf7fe35f35e168ca23aa9aa5bbe3e8faa56d1849d560bf0c",
+        "size": 6728272
+      }
+    },
+    {
+      "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+      "blob": "2ce64981f722dbbed2f9abebfb7046699a30df23",
+      "bytes": 134,
+      "sha256": "f7e6a97f600bf04f6dd2abfc8e797af811026c9b10dbb4a4a805b03b0ae9e75f",
+      "content": "version https://git-lfs.github.com/spec/v1\noid sha256:e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e\nsize 117219088\n"
+    },
+    {
+      "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+      "blob": "7c8f4a4b4e584d7c413c869404bf8191768aff7c",
+      "bytes": 132,
+      "sha256": "60ad36628be7dcd6a50c8abd9d3277c38203339b9ac227c151508353691540a0",
+      "content": "version https://git-lfs.github.com/spec/v1\noid sha256:8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22\nsize 9985536\n"
+    },
+    {
+      "path": "godot/addons/godot-rapier2d/runtime-provenance.linux.json",
+      "blob": "d11075cfee674882d884e8cd27e2ac49eebbfe15",
+      "bytes": 993779,
+      "sha256": "96f0e1c16a84a20c2165fb4279ff0bd26ecdf0f5c5e77f142c0ac5a2a5940272",
+      "content": {
+        "keys": [
+          "application_qualification",
+          "artifact",
+          "build_commit",
+          "build_custody",
+          "build_record",
+          "build_record_canonical_sha256",
+          "disposition",
+          "godot_sha256",
+          "godot_version",
+          "kind",
+          "mainline_promotion",
+          "owner_physical_acceptance",
+          "platform",
+          "preparation_frontier",
+          "qualification_scope",
+          "runtime_selection",
+          "schema",
+          "schema_version",
+          "sha256",
+          "size",
+          "source_commit",
+          "source_inputs",
+          "source_tree"
+        ],
+        "schema": "cybersand.rapier-production.runtime-provenance.v1",
+        "source_commit": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+        "source_tree": "71e439cc1d3389568d8b5eddf1b2ee4d5fc63709",
+        "sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+        "size": 117219088
+      }
+    },
+    {
+      "path": "godot/addons/godot-rapier2d/runtime-provenance.windows.json",
+      "blob": "fdfa6032ad21e16695099c96cb52eb4fe135886e",
+      "bytes": 997107,
+      "sha256": "b2cf9c98a0fd89ccce8188c063cd5bc4c92c5d4ad81544f57631d2eb1f4d64f7",
+      "content": {
+        "keys": [
+          "application_qualification",
+          "artifact",
+          "build_commit",
+          "build_custody",
+          "build_record",
+          "build_record_canonical_sha256",
+          "disposition",
+          "godot_sha256",
+          "godot_version",
+          "kind",
+          "mainline_promotion",
+          "owner_physical_acceptance",
+          "platform",
+          "preparation_frontier",
+          "qualification_scope",
+          "runtime_selection",
+          "schema",
+          "schema_version",
+          "sha256",
+          "size",
+          "source_commit",
+          "source_inputs",
+          "source_tree"
+        ],
+        "schema": "cybersand.rapier-production.runtime-provenance.v1",
+        "source_commit": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+        "source_tree": "71e439cc1d3389568d8b5eddf1b2ee4d5fc63709",
+        "sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
+        "size": 9985536
+      }
+    }
+  ],
+  "tree_frontier": [
+    {
+      "path": "godot/addons/cybersand_native/runtime-provenance.json",
+      "old": "4fde66ab3ac7cf17edf2b49e4ade0b1b4affb20c",
+      "new": "c011430be79696be12368b7571414e138111e611"
+    },
+    {
+      "path": "godot/addons/cybersand_native/runtime-provenance.linux.json",
+      "old": "bfa0fcf7f5bcb9c18ec37a66fe0a302dd7b8156b",
+      "new": "be486a3d0253cd9f473721e86125490b87154792"
+    },
+    {
+      "path": "godot/addons/godot-rapier2d/runtime-provenance.linux.json",
+      "old": "3fc58724a1127791e5139c225cdf3e8b8b0095f6",
+      "new": "d11075cfee674882d884e8cd27e2ac49eebbfe15"
+    },
+    {
+      "path": "godot/addons/godot-rapier2d/runtime-provenance.windows.json",
+      "old": "ea65573fb640057f423e3d9323d7983977ec5044",
+      "new": "fdfa6032ad21e16695099c96cb52eb4fe135886e"
+    },
+    {
+      "path": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+      "old": "97128dc3ce5d967a2b464de6f0d4431417d77701",
+      "new": "128d17ba42657da3faf7bdf545d891d0f1818e60"
+    },
+    {
+      "path": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+      "old": "af4a152434d84aeea1852a82837905dd8d12ea68",
+      "new": "f4e04900a4876ef574b867bf9ce255a67a098785"
+    }
+  ],
+  "tree_identities": [
+    {
+      "sha": "f22108570a1da921814793ddae503590a213b89d",
+      "truncated": false,
+      "entries": [
+        {
+          "path": ".codex",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "7d0944300f10ff13a280b1e7e638e2c5af390452"
+        },
+        {
+          "path": ".gitattributes",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "25ec55a73a6967d94e3f5578f87cee10ddf3890b"
+        },
+        {
+          "path": ".github",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "5491f0d79903fb8f8b1d6ad496ca706fb46609b8"
+        },
+        {
+          "path": ".gitignore",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "552232f6ab578614f3f93bf9be10602fbbdf17fd"
+        },
+        {
+          "path": "AGENTS.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5325fb6750575409d17476380ee66b3e429c5c0e"
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3ef2434b9ea6f30dcdde61f42e8d68354931e2d8"
+        },
+        {
+          "path": "LICENSE_STATUS.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "02990b16026b63b91a0c498afc5c57c1010d5a2e"
+        },
+        {
+          "path": "Makefile",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6cc840586ebaa758322a1ea8a726a181d0d41001"
+        },
+        {
+          "path": "README.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "003d2233498932e87d5d00ec2ac54daddb8182cd"
+        },
+        {
+          "path": "SCHEDUSWARM.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6443accf5b84f96e2d0ea52fe89d9649dc4e5bba"
+        },
+        {
+          "path": "THIRD_PARTY_NOTICES.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "46cf8e2e1a8249b623bd13e2d28d96a7ef52f30a"
+        },
+        {
+          "path": "build_windows_msvc.bat",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1596cdc25b1128a409435973aef8b14239cffb20"
+        },
+        {
+          "path": "docs",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "53bd026a3f414c4640080b07836a78be25cc201e"
+        },
+        {
+          "path": "examples",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "a1a1118e18ebfa579143c4d259a75604e08d6cbc"
+        },
+        {
+          "path": "fixtures",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "0d092551e93f91a6292722ca52d0d909d9dd2e81"
+        },
+        {
+          "path": "godot",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "a8feb978429fd021e90fc58378c66590ce7fa14f"
+        },
+        {
+          "path": "launch-desktop.cmd",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "19545a297312ddd0541ca69a6368273ef1f67fdb"
+        },
+        {
+          "path": "materials",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "1496a462bd271e3e5cb7c2414f49022fc4c1258c"
+        },
+        {
+          "path": "native",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "53c97551ee3a45e1eb655ea6cb750ebc2b0b3a4b"
+        },
+        {
+          "path": "research",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "2dc94656e6cf3a44007efc7792113077e79d9f5d"
+        },
+        {
+          "path": "third_party",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "0cfbe984989521f5d690ddabb6045d6f332e03fc"
+        },
+        {
+          "path": "tools",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "35a5faaf888c566bdc9192c0dcf657f7f922e728"
+        }
+      ]
+    },
+    {
+      "sha": "009cde4ce9ccbf78ab95c74090cb088d5d1276bc",
+      "truncated": false,
+      "entries": [
+        {
+          "path": ".codex",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "7d0944300f10ff13a280b1e7e638e2c5af390452"
+        },
+        {
+          "path": ".gitattributes",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "25ec55a73a6967d94e3f5578f87cee10ddf3890b"
+        },
+        {
+          "path": ".github",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "5491f0d79903fb8f8b1d6ad496ca706fb46609b8"
+        },
+        {
+          "path": ".gitignore",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "552232f6ab578614f3f93bf9be10602fbbdf17fd"
+        },
+        {
+          "path": "AGENTS.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5325fb6750575409d17476380ee66b3e429c5c0e"
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3ef2434b9ea6f30dcdde61f42e8d68354931e2d8"
+        },
+        {
+          "path": "LICENSE_STATUS.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "02990b16026b63b91a0c498afc5c57c1010d5a2e"
+        },
+        {
+          "path": "Makefile",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6cc840586ebaa758322a1ea8a726a181d0d41001"
+        },
+        {
+          "path": "README.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "003d2233498932e87d5d00ec2ac54daddb8182cd"
+        },
+        {
+          "path": "SCHEDUSWARM.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6443accf5b84f96e2d0ea52fe89d9649dc4e5bba"
+        },
+        {
+          "path": "THIRD_PARTY_NOTICES.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "46cf8e2e1a8249b623bd13e2d28d96a7ef52f30a"
+        },
+        {
+          "path": "build_windows_msvc.bat",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1596cdc25b1128a409435973aef8b14239cffb20"
+        },
+        {
+          "path": "docs",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "53bd026a3f414c4640080b07836a78be25cc201e"
+        },
+        {
+          "path": "examples",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "a1a1118e18ebfa579143c4d259a75604e08d6cbc"
+        },
+        {
+          "path": "fixtures",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "0d092551e93f91a6292722ca52d0d909d9dd2e81"
+        },
+        {
+          "path": "godot",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "7e1a48189745d946e10f68c030e5f189706a8f0a"
+        },
+        {
+          "path": "launch-desktop.cmd",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "19545a297312ddd0541ca69a6368273ef1f67fdb"
+        },
+        {
+          "path": "materials",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "1496a462bd271e3e5cb7c2414f49022fc4c1258c"
+        },
+        {
+          "path": "native",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "53c97551ee3a45e1eb655ea6cb750ebc2b0b3a4b"
+        },
+        {
+          "path": "research",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "2dc94656e6cf3a44007efc7792113077e79d9f5d"
+        },
+        {
+          "path": "third_party",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "0cfbe984989521f5d690ddabb6045d6f332e03fc"
+        },
+        {
+          "path": "tools",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "35a5faaf888c566bdc9192c0dcf657f7f922e728"
+        }
+      ]
+    },
+    {
+      "sha": "a8feb978429fd021e90fc58378c66590ce7fa14f",
+      "truncated": false,
+      "entries": [
+        {
+          "path": ".godot",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "0d6e71fa137bc79473383c027e786fd79db16847"
+        },
+        {
+          "path": "addons",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "16ac6e787d0d3fd4e5a4c67394350bd093dfd0f8"
+        },
+        {
+          "path": "authoring",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "4ce6bffa783f5502ac3f4068877bfe9c455ae521"
+        },
+        {
+          "path": "batch_lab",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "ca05fa98cbeb2e0dbc822df88b2ee12e1c05068c"
+        },
+        {
+          "path": "data",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "94ecb5e3dddb1faefb3a33182565cbdf50783717"
+        },
+        {
+          "path": "deepworks.tscn",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4620507ac735f5f6eea9b4c469e60731b81e368e"
+        },
+        {
+          "path": "depth_lab.tscn",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8ec6b54e0262d50d5b52a1e325956c644bf39cfe"
+        },
+        {
+          "path": "examples",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "20a221d9975651952b3f8897185bcf39f0e76175"
+        },
+        {
+          "path": "export_presets.cfg",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "77bacf2f42068625be5d3a534b6f1f6d79345764"
+        },
+        {
+          "path": "feature_launcher.tscn",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "527b8c40d9cd11790f08626dfd9c9f716b400f9e"
+        },
+        {
+          "path": "flight_lab.tscn",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b407279f61c5ec682a54e36ae6913fe2a23f2460"
+        },
+        {
+          "path": "gen007_qualification.tscn",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c71f88398e026f3d26f74596e99f1ea3744ccfc8"
+        },
+        {
+          "path": "goblin",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "1d60117e6c5be6470e91a15f7fca444f7be76e5d"
+        },
+        {
+          "path": "main.tscn",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ba3be59daa9ee1a9f8d1b015c92e747675a8a986"
+        },
+        {
+          "path": "materials_lab.tscn",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "beb63cf4c20969c5e21b0a44c879c5fff3c7d196"
+        },
+        {
+          "path": "mechanical_consumer_workshop.tscn",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b873a10e5ff9ed6979cc37ba3169e524bca2ac55"
+        },
+        {
+          "path": "native_extension",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "521c47a5d65c1f005d1857208972858c39f61cad"
+        },
+        {
+          "path": "object_shard_workshop.tscn",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "bd833f080de080ec077989497d1076be3e20be59"
+        },
+        {
+          "path": "persistent_areas.tscn",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3fda9e9b76f5bb915323f93fe7a35e61377e3627"
+        },
+        {
+          "path": "player_playground.tscn",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "186d9f1ded64319b822efb05a729fd195052ca76"
+        },
+        {
+          "path": "project.godot",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3055b7976da5d9378d226805492554b75717a1a1"
+        },
+        {
+          "path": "qualification",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "628de7772d3b8c78158c0095f5da4726a7cd89ad"
+        },
+        {
+          "path": "rapier_collision_bench.tscn",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0b17de2f880b1cc999295a5328096c52cd92fbb3"
+        },
+        {
+          "path": "rapier_continuity.tscn",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5e0a3922d1eacfd0c332bd1c03d9deda317f1ed4"
+        },
+        {
+          "path": "rapier_synthesis.tscn",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "50afdab0dc9e48f865f2d1e7eeac27c9f46a60fb"
+        },
+        {
+          "path": "scripts",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "2681de38150af8c31bbd750ffe07caa2dedacd5c"
+        },
+        {
+          "path": "semantic_depth.tscn",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "43b9ac314a88b7801396bd06cd0690a234c8b326"
+        },
+        {
+          "path": "shaders",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "362f0b967904894b346a8a0358548c1d32668d96"
+        },
+        {
+          "path": "tests",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "02ad004c6dac1da21fa644d3a9ca1b8ed9e6980b"
+        },
+        {
+          "path": "third_party",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "f1879f120147fd02c68cd7de2856cf770ae682ec"
+        },
+        {
+          "path": "tools",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "6f7cff09cbe6da2f61ab2c168552a7cb25f893fe"
+        },
+        {
+          "path": "wave_flow_evaluation.tscn",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a84729ccfdfd6ba1f0670cb73832c6b4ba48155d"
+        },
+        {
+          "path": "web_main.tscn",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9abbb4d12700a5a3f71863f6663edd58e85f1031"
+        },
+        {
+          "path": "worldgen_workbench.tscn",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "497a5b064e95aaf259fe8c162bbd870f40581c29"
+        }
+      ]
+    },
+    {
+      "sha": "7e1a48189745d946e10f68c030e5f189706a8f0a",
+      "truncated": false,
+      "entries": [
+        {
+          "path": ".godot",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "0d6e71fa137bc79473383c027e786fd79db16847"
+        },
+        {
+          "path": "addons",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "0da07f6866ca3801cee62cab597fb5175e38c906"
+        },
+        {
+          "path": "authoring",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "4ce6bffa783f5502ac3f4068877bfe9c455ae521"
+        },
+        {
+          "path": "batch_lab",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "ca05fa98cbeb2e0dbc822df88b2ee12e1c05068c"
+        },
+        {
+          "path": "data",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "94ecb5e3dddb1faefb3a33182565cbdf50783717"
+        },
+        {
+          "path": "deepworks.tscn",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4620507ac735f5f6eea9b4c469e60731b81e368e"
+        },
+        {
+          "path": "depth_lab.tscn",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8ec6b54e0262d50d5b52a1e325956c644bf39cfe"
+        },
+        {
+          "path": "examples",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "20a221d9975651952b3f8897185bcf39f0e76175"
+        },
+        {
+          "path": "export_presets.cfg",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "77bacf2f42068625be5d3a534b6f1f6d79345764"
+        },
+        {
+          "path": "feature_launcher.tscn",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "527b8c40d9cd11790f08626dfd9c9f716b400f9e"
+        },
+        {
+          "path": "flight_lab.tscn",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b407279f61c5ec682a54e36ae6913fe2a23f2460"
+        },
+        {
+          "path": "gen007_qualification.tscn",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c71f88398e026f3d26f74596e99f1ea3744ccfc8"
+        },
+        {
+          "path": "goblin",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "1d60117e6c5be6470e91a15f7fca444f7be76e5d"
+        },
+        {
+          "path": "main.tscn",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ba3be59daa9ee1a9f8d1b015c92e747675a8a986"
+        },
+        {
+          "path": "materials_lab.tscn",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "beb63cf4c20969c5e21b0a44c879c5fff3c7d196"
+        },
+        {
+          "path": "mechanical_consumer_workshop.tscn",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b873a10e5ff9ed6979cc37ba3169e524bca2ac55"
+        },
+        {
+          "path": "native_extension",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "521c47a5d65c1f005d1857208972858c39f61cad"
+        },
+        {
+          "path": "object_shard_workshop.tscn",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "bd833f080de080ec077989497d1076be3e20be59"
+        },
+        {
+          "path": "persistent_areas.tscn",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3fda9e9b76f5bb915323f93fe7a35e61377e3627"
+        },
+        {
+          "path": "player_playground.tscn",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "186d9f1ded64319b822efb05a729fd195052ca76"
+        },
+        {
+          "path": "project.godot",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3055b7976da5d9378d226805492554b75717a1a1"
+        },
+        {
+          "path": "qualification",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "628de7772d3b8c78158c0095f5da4726a7cd89ad"
+        },
+        {
+          "path": "rapier_collision_bench.tscn",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0b17de2f880b1cc999295a5328096c52cd92fbb3"
+        },
+        {
+          "path": "rapier_continuity.tscn",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5e0a3922d1eacfd0c332bd1c03d9deda317f1ed4"
+        },
+        {
+          "path": "rapier_synthesis.tscn",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "50afdab0dc9e48f865f2d1e7eeac27c9f46a60fb"
+        },
+        {
+          "path": "scripts",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "2681de38150af8c31bbd750ffe07caa2dedacd5c"
+        },
+        {
+          "path": "semantic_depth.tscn",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "43b9ac314a88b7801396bd06cd0690a234c8b326"
+        },
+        {
+          "path": "shaders",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "362f0b967904894b346a8a0358548c1d32668d96"
+        },
+        {
+          "path": "tests",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "02ad004c6dac1da21fa644d3a9ca1b8ed9e6980b"
+        },
+        {
+          "path": "third_party",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "f1879f120147fd02c68cd7de2856cf770ae682ec"
+        },
+        {
+          "path": "tools",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "6f7cff09cbe6da2f61ab2c168552a7cb25f893fe"
+        },
+        {
+          "path": "wave_flow_evaluation.tscn",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a84729ccfdfd6ba1f0670cb73832c6b4ba48155d"
+        },
+        {
+          "path": "web_main.tscn",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9abbb4d12700a5a3f71863f6663edd58e85f1031"
+        },
+        {
+          "path": "worldgen_workbench.tscn",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "497a5b064e95aaf259fe8c162bbd870f40581c29"
+        }
+      ]
+    },
+    {
+      "sha": "16ac6e787d0d3fd4e5a4c67394350bd093dfd0f8",
+      "truncated": false,
+      "entries": [
+        {
+          "path": "cybersand_native",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "026cf1d1e790e732427ed91e49a253d19ca35c78"
+        },
+        {
+          "path": "godot-rapier2d",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "e20252c104dc76b0e53477c82a0bdb10cb2192d2"
+        }
+      ]
+    },
+    {
+      "sha": "0da07f6866ca3801cee62cab597fb5175e38c906",
+      "truncated": false,
+      "entries": [
+        {
+          "path": "cybersand_native",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "71d1aa9eb4ca30b19febb244a7df97e88e125b46"
+        },
+        {
+          "path": "godot-rapier2d",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "ae78237933149c423cba3b946d837452d3096ca1"
+        }
+      ]
+    },
+    {
+      "sha": "71d1aa9eb4ca30b19febb244a7df97e88e125b46",
+      "truncated": false,
+      "entries": [
+        {
+          "path": "LICENSE-godot-cpp.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "eb446fe72ce5c705f70413394200f10f67a123cd"
+        },
+        {
+          "path": "bin",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "ad653fcc4018bb4be4e1bd8d3ddcbbc191faf5a5"
+        },
+        {
+          "path": "cybersand_native.gdextension",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7c1fe4a2fe94d0e6ef4b23df4c67ecdf2e6e3a71"
+        },
+        {
+          "path": "cybersand_native.gdextension.uid",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "61e862a17de2b41ef4b8d82d76a48e971a34f395"
+        },
+        {
+          "path": "runtime-provenance.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4fde66ab3ac7cf17edf2b49e4ade0b1b4affb20c"
+        },
+        {
+          "path": "runtime-provenance.linux.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "bfa0fcf7f5bcb9c18ec37a66fe0a302dd7b8156b"
+        }
+      ]
+    },
+    {
+      "sha": "026cf1d1e790e732427ed91e49a253d19ca35c78",
+      "truncated": false,
+      "entries": [
+        {
+          "path": "LICENSE-godot-cpp.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "eb446fe72ce5c705f70413394200f10f67a123cd"
+        },
+        {
+          "path": "bin",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "0527eeb8655f4bdb851facb69bb2303210f66235"
+        },
+        {
+          "path": "cybersand_native.gdextension",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7c1fe4a2fe94d0e6ef4b23df4c67ecdf2e6e3a71"
+        },
+        {
+          "path": "cybersand_native.gdextension.uid",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "61e862a17de2b41ef4b8d82d76a48e971a34f395"
+        },
+        {
+          "path": "runtime-provenance.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c011430be79696be12368b7571414e138111e611"
+        },
+        {
+          "path": "runtime-provenance.linux.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "be486a3d0253cd9f473721e86125490b87154792"
+        }
+      ]
+    },
+    {
+      "sha": "ae78237933149c423cba3b946d837452d3096ca1",
+      "truncated": false,
+      "entries": [
+        {
+          "path": "LICENSE",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "556baa8c51b8ca4cfc2ba930418dd7ff7baff6e0"
+        },
+        {
+          "path": "Radial2D.svg",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e7f0c49eb9b353c556f7ec2ef09e5537b54481cd"
+        },
+        {
+          "path": "Radial2D.svg.import",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1c37720ae6771b74fd47554112cbfaa12c4265b0"
+        },
+        {
+          "path": "THIRDPARTY.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d115c877bb78eca9b5fadbbcf91caf5e83a4e451"
+        },
+        {
+          "path": "bin",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "6a2aa41b8b2f917bbfda3bfc9538353b912da038"
+        },
+        {
+          "path": "circle_mesh.tres",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "630e7ea21d42257d0e3834db7543036706402d9a"
+        },
+        {
+          "path": "custom_nodes",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "06c5670006218209614d0137548804a42b80335e"
+        },
+        {
+          "path": "faucet_2d.gd",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6fd8653d231fff795b1d12ec6fef0b6cc964f55c"
+        },
+        {
+          "path": "faucet_2d.gd.uid",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "734fd1efd610421439935e682b54dced5002f8aa"
+        },
+        {
+          "path": "fluid_2d_circle.gd",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5c93e74fde62620a60561c8127fcffcb0aa8624e"
+        },
+        {
+          "path": "fluid_2d_circle.gd.uid",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4f873db18b57058a166ecf6210c05c364368abb1"
+        },
+        {
+          "path": "fluid_2d_rectangle.gd",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d1eb6a2972e68354004913ae7a14430acd78313a"
+        },
+        {
+          "path": "fluid_2d_rectangle.gd.uid",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "71eea231053f8be4bce194c4f28fff7ee053b0c8"
+        },
+        {
+          "path": "fluid_2d_renderer.gd",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "dca76ddd208bbdf2e5cd6c369388949b4bf75664"
+        },
+        {
+          "path": "fluid_2d_renderer.gd.uid",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "661433f9749750f7d50cf0e69c8b25d05913872e"
+        },
+        {
+          "path": "fluid_2d_shader_renderer.gd",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f2a4c0cffde0791a756886a0608b34d0e6a93c72"
+        },
+        {
+          "path": "fluid_2d_shader_renderer.gd.uid",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7f240a28d22cc573a3432e03d729a8abbf5f580b"
+        },
+        {
+          "path": "godot-rapier2d.gdextension",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1667e5f100e375b04a81cdc27314f3db65b4995c"
+        },
+        {
+          "path": "godot-rapier2d.gdextension.uid",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "bdc0fd727214c4d2cf33ef301ae749bf7850e355"
+        },
+        {
+          "path": "icons",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "1c150b87cf68a55b67714a9cbe0b71175148d8d8"
+        },
+        {
+          "path": "logo_square_2d.png",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3a0eb7f4547c6d6a1b28548876fbf79cab1224b0"
+        },
+        {
+          "path": "logo_square_2d.png.import",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b791ec3b2586c1ca3eebd6f64b14dd15e2f78c59"
+        },
+        {
+          "path": "plugin.info.cfg",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3d41557eae7c47dab456e78145cc27954e53c0c1"
+        },
+        {
+          "path": "runtime-provenance.linux.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3fc58724a1127791e5139c225cdf3e8b8b0095f6"
+        },
+        {
+          "path": "runtime-provenance.windows.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ea65573fb640057f423e3d9323d7983977ec5044"
+        },
+        {
+          "path": "water_shader.gdshader",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ce31fd6085c7fc79cfeabec576fab44fb2b5541e"
+        },
+        {
+          "path": "water_shader.gdshader.uid",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "fb186573d398e7aedb391f0c59ef23546c106126"
+        },
+        {
+          "path": "water_shader.tres",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1566b3c6f365e129808dd086be5276b8f75a21c0"
+        }
+      ]
+    },
+    {
+      "sha": "e20252c104dc76b0e53477c82a0bdb10cb2192d2",
+      "truncated": false,
+      "entries": [
+        {
+          "path": "LICENSE",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "556baa8c51b8ca4cfc2ba930418dd7ff7baff6e0"
+        },
+        {
+          "path": "Radial2D.svg",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e7f0c49eb9b353c556f7ec2ef09e5537b54481cd"
+        },
+        {
+          "path": "Radial2D.svg.import",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1c37720ae6771b74fd47554112cbfaa12c4265b0"
+        },
+        {
+          "path": "THIRDPARTY.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d115c877bb78eca9b5fadbbcf91caf5e83a4e451"
+        },
+        {
+          "path": "bin",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "6a2aa41b8b2f917bbfda3bfc9538353b912da038"
+        },
+        {
+          "path": "circle_mesh.tres",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "630e7ea21d42257d0e3834db7543036706402d9a"
+        },
+        {
+          "path": "custom_nodes",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "06c5670006218209614d0137548804a42b80335e"
+        },
+        {
+          "path": "faucet_2d.gd",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6fd8653d231fff795b1d12ec6fef0b6cc964f55c"
+        },
+        {
+          "path": "faucet_2d.gd.uid",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "734fd1efd610421439935e682b54dced5002f8aa"
+        },
+        {
+          "path": "fluid_2d_circle.gd",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5c93e74fde62620a60561c8127fcffcb0aa8624e"
+        },
+        {
+          "path": "fluid_2d_circle.gd.uid",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4f873db18b57058a166ecf6210c05c364368abb1"
+        },
+        {
+          "path": "fluid_2d_rectangle.gd",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d1eb6a2972e68354004913ae7a14430acd78313a"
+        },
+        {
+          "path": "fluid_2d_rectangle.gd.uid",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "71eea231053f8be4bce194c4f28fff7ee053b0c8"
+        },
+        {
+          "path": "fluid_2d_renderer.gd",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "dca76ddd208bbdf2e5cd6c369388949b4bf75664"
+        },
+        {
+          "path": "fluid_2d_renderer.gd.uid",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "661433f9749750f7d50cf0e69c8b25d05913872e"
+        },
+        {
+          "path": "fluid_2d_shader_renderer.gd",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f2a4c0cffde0791a756886a0608b34d0e6a93c72"
+        },
+        {
+          "path": "fluid_2d_shader_renderer.gd.uid",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7f240a28d22cc573a3432e03d729a8abbf5f580b"
+        },
+        {
+          "path": "godot-rapier2d.gdextension",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1667e5f100e375b04a81cdc27314f3db65b4995c"
+        },
+        {
+          "path": "godot-rapier2d.gdextension.uid",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "bdc0fd727214c4d2cf33ef301ae749bf7850e355"
+        },
+        {
+          "path": "icons",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "1c150b87cf68a55b67714a9cbe0b71175148d8d8"
+        },
+        {
+          "path": "logo_square_2d.png",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3a0eb7f4547c6d6a1b28548876fbf79cab1224b0"
+        },
+        {
+          "path": "logo_square_2d.png.import",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b791ec3b2586c1ca3eebd6f64b14dd15e2f78c59"
+        },
+        {
+          "path": "plugin.info.cfg",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3d41557eae7c47dab456e78145cc27954e53c0c1"
+        },
+        {
+          "path": "runtime-provenance.linux.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d11075cfee674882d884e8cd27e2ac49eebbfe15"
+        },
+        {
+          "path": "runtime-provenance.windows.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "fdfa6032ad21e16695099c96cb52eb4fe135886e"
+        },
+        {
+          "path": "water_shader.gdshader",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ce31fd6085c7fc79cfeabec576fab44fb2b5541e"
+        },
+        {
+          "path": "water_shader.gdshader.uid",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "fb186573d398e7aedb391f0c59ef23546c106126"
+        },
+        {
+          "path": "water_shader.tres",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1566b3c6f365e129808dd086be5276b8f75a21c0"
+        }
+      ]
+    },
+    {
+      "sha": "ad653fcc4018bb4be4e1bd8d3ddcbbc191faf5a5",
+      "truncated": false,
+      "entries": [
+        {
+          "path": "cybersand_native.windows.x86_64.dll",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "97128dc3ce5d967a2b464de6f0d4431417d77701"
+        },
+        {
+          "path": "libcybersand_native.linux.x86_64.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "af4a152434d84aeea1852a82837905dd8d12ea68"
+        }
+      ]
+    },
+    {
+      "sha": "0527eeb8655f4bdb851facb69bb2303210f66235",
+      "truncated": false,
+      "entries": [
+        {
+          "path": "cybersand_native.windows.x86_64.dll",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "128d17ba42657da3faf7bdf545d891d0f1818e60"
+        },
+        {
+          "path": "libcybersand_native.linux.x86_64.so",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f4e04900a4876ef574b867bf9ce255a67a098785"
+        }
+      ]
+    }
+  ],
+  "actual_commit": {
+    "sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+    "node_id": "C_kwDOUHiL-9oAKDRlZjNiODBhYmVjOWZmYjI5MTg2NDY3YmExMTI1OGFiYjUzOGVmM2I",
+    "url": "https://api.github.com/repos/techrote/cybersand/git/commits/4ef3b80abec9ffb29186467ba11258abb538ef3b",
+    "html_url": "https://github.com/techrote/cybersand/commit/4ef3b80abec9ffb29186467ba11258abb538ef3b",
+    "author": {
+      "name": "tom",
+      "email": "261801702+techrote@users.noreply.github.com",
+      "date": "2026-12-08T23:33:15Z"
+    },
+    "committer": {
+      "name": "tom",
+      "email": "261801702+techrote@users.noreply.github.com",
+      "date": "2026-12-08T23:33:15Z"
+    },
+    "tree": {
+      "sha": "f22108570a1da921814793ddae503590a213b89d",
+      "url": "https://api.github.com/repos/techrote/cybersand/git/trees/f22108570a1da921814793ddae503590a213b89d"
+    },
+    "message": "runtime: publish verified cumulative native and Rapier custody for source75\n\nOriginal selected and fresh principal preflights passed. Stage 48185474628 and independent readback 48186912092 authenticate the original eight-path frontier. Preserve actual build identities and Draft/HOLD; final committed-checkout, complete application and physical admission remain independent.",
+    "parents": [
+      {
+        "sha": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+        "url": "https://api.github.com/repos/techrote/cybersand/git/commits/75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+        "html_url": "https://github.com/techrote/cybersand/commit/75d74b9fe66c85b546d4a29d2137280f036b4fdc"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "source_diff": [
+    {
+      "path": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+      "status": "modified",
+      "sha": "128d17ba42657da3faf7bdf545d891d0f1818e60"
+    },
+    {
+      "path": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+      "status": "modified",
+      "sha": "f4e04900a4876ef574b867bf9ce255a67a098785"
+    },
+    {
+      "path": "godot/addons/cybersand_native/runtime-provenance.json",
+      "status": "modified",
+      "sha": "c011430be79696be12368b7571414e138111e611"
+    },
+    {
+      "path": "godot/addons/cybersand_native/runtime-provenance.linux.json",
+      "status": "modified",
+      "sha": "be486a3d0253cd9f473721e86125490b87154792"
+    },
+    {
+      "path": "godot/addons/godot-rapier2d/runtime-provenance.linux.json",
+      "status": "modified",
+      "sha": "d11075cfee674882d884e8cd27e2ac49eebbfe15"
+    },
+    {
+      "path": "godot/addons/godot-rapier2d/runtime-provenance.windows.json",
+      "status": "modified",
+      "sha": "fdfa6032ad21e16695099c96cb52eb4fe135886e"
+    }
+  ],
+  "physical_acceptance": false,
+  "admission": false
+}

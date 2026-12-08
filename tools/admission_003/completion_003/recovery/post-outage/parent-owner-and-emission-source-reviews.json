@@ -1,0 +1,30 @@
+{
+  "schema": "cybersand.completion003.parent-corrective-source-review.v1",
+  "observed_at": "2026-12-08 23:41:22 UTC",
+  "owner": {
+    "helper_blob": "03562b80c047d3d36904e9438dee4b0821675891",
+    "helper_sha256": "29b6ac3710a5eb7e68192e930780f0b968176200611780f66013c17f0a5b6589",
+    "tests_blob": "2bdcb598af0b5c5ef6a7fdff194ef9677d5fc907",
+    "tests_sha256": "4551b8490233b094485462367fedf1c3d5ad7b0963aa0d023c6ad6a7085f9b12",
+    "workflow_blob": "0098f17cc2d858e4449950600ebc9feda7830cca",
+    "workflow_sha256": "4a9d7a092d83105988fcdc441d876dccf9c6dd1da2c5b125efe0220fe5f5ad4a",
+    "original_21_routes_unchanged": true,
+    "actual_no_override_published_runtime_required": true,
+    "post_command_git_budget_enforced": true,
+    "audit_only_when_pins_absent": true,
+    "original_hardware_adjudication": "Requires actual CIM Ryzen5600X/TITANRTX/Win11 plus source-bound actual ANGLE/D3D11 renderer header and1080p raw frames; no inference of physical60FPS/uncapped/cache-coldness.",
+    "physical_execution": false
+  },
+  "emission": {
+    "inventory_blob": "c33ecfdce223c6c47b4411d4b77981c9ad6f1820",
+    "helper_exact_declared_reconstruction": true,
+    "all_five_blobs_rehashed": true,
+    "late_entries": "Factories, enable, refuse, guard, postreturn and all three callbacks; repeat retire remains idempotent.",
+    "ordinary_replacement_not_terminal": true,
+    "main_and_shader_and_certificate_unchanged": true,
+    "strict_main_terminal_assertion_preserved": true,
+    "execution_pending": true,
+    "default_enabled": false,
+    "selected": false
+  }
+}

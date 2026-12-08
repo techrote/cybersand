@@ -1,0 +1,91 @@
+{
+  "admission": false,
+  "archive_sha256": "d1f1f6815c4d31917af3bcad4a49caa27353d98013d98ced1cadb431364b3d66",
+  "artifact_id": 16229431688,
+  "commit_created": false,
+  "expected_tree": "f22108570a1da921814793ddae503590a213b89d",
+  "ref_mutated": false,
+  "request": {
+    "branch": "integration/cumulative-foundation-performance-closure-002",
+    "fresh_attempt": 1,
+    "fresh_run": 48178371924,
+    "phase": "stage-lfs",
+    "qualification_attempt": 1,
+    "qualification_run": 48178931548,
+    "repository": "techrote/cybersand",
+    "schema": "cybersand.admission003.exact-source-request.v1",
+    "source": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+    "tree": "009cde4ce9ccbf78ab95c74090cb088d5d1276bc"
+  },
+  "stage_attempt": 1,
+  "stage_run": 48185474628,
+  "stage_source": "dce0fde7fdaa88faf5fd3ebfe2e4543ed632a526",
+  "staged_payload_sha256": "01471745495ae1f569db4dce6092471b35b8fbdd421031cd2aef41686fc43752",
+  "status": "passed",
+  "tree_elements": [
+    {
+      "bytes": 132,
+      "mode": "100644",
+      "path": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+      "sha": "128d17ba42657da3faf7bdf545d891d0f1818e60",
+      "sha256": "817ad12a883531d3beb16b4cae4d7b85c03e8f886c74ce5cada3af856015e8a4",
+      "type": "blob"
+    },
+    {
+      "bytes": 132,
+      "mode": "100644",
+      "path": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+      "sha": "f4e04900a4876ef574b867bf9ce255a67a098785",
+      "sha256": "7a90bc1ab2d995f1f89b65ceb61955821f235f0c3cdde1bf6dd77ca69920308a",
+      "type": "blob"
+    },
+    {
+      "bytes": 961507,
+      "mode": "100644",
+      "path": "godot/addons/cybersand_native/runtime-provenance.json",
+      "sha": "c011430be79696be12368b7571414e138111e611",
+      "sha256": "5b02c514592a4f1a7a78efd68adff935f0dfde55fdff796dbf89eb4980236230",
+      "type": "blob"
+    },
+    {
+      "bytes": 958464,
+      "mode": "100644",
+      "path": "godot/addons/cybersand_native/runtime-provenance.linux.json",
+      "sha": "be486a3d0253cd9f473721e86125490b87154792",
+      "sha256": "913ffd92777b68a4a279ee22524c39a64c87bcea497bcf6e6d4e9b4207cf523e",
+      "type": "blob"
+    },
+    {
+      "bytes": 134,
+      "mode": "100644",
+      "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+      "sha": "2ce64981f722dbbed2f9abebfb7046699a30df23",
+      "sha256": "f7e6a97f600bf04f6dd2abfc8e797af811026c9b10dbb4a4a805b03b0ae9e75f",
+      "type": "blob"
+    },
+    {
+      "bytes": 132,
+      "mode": "100644",
+      "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+      "sha": "7c8f4a4b4e584d7c413c869404bf8191768aff7c",
+      "sha256": "60ad36628be7dcd6a50c8abd9d3277c38203339b9ac227c151508353691540a0",
+      "type": "blob"
+    },
+    {
+      "bytes": 993779,
+      "mode": "100644",
+      "path": "godot/addons/godot-rapier2d/runtime-provenance.linux.json",
+      "sha": "d11075cfee674882d884e8cd27e2ac49eebbfe15",
+      "sha256": "96f0e1c16a84a20c2165fb4279ff0bd26ecdf0f5c5e77f142c0ac5a2a5940272",
+      "type": "blob"
+    },
+    {
+      "bytes": 997107,
+      "mode": "100644",
+      "path": "godot/addons/godot-rapier2d/runtime-provenance.windows.json",
+      "sha": "fdfa6032ad21e16695099c96cb52eb4fe135886e",
+      "sha256": "b2cf9c98a0fd89ccce8188c063cd5bc4c92c5d4ad81544f57631d2eb1f4d64f7",
+      "type": "blob"
+    }
+  ]
+}

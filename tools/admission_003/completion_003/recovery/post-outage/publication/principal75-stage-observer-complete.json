@@ -1,0 +1,1447 @@
+{
+  "schema": "cybersand.completion003.original-stage-and-independent-publication-readback.v1",
+  "stage": {
+    "run": {
+      "id": 48185474628,
+      "name": "Admission 003 exact-source manual workflow and LFS relay",
+      "node_id": "WFR_kwLOUHiL-88AAAALOBP-RA",
+      "head_branch": "codex/admission-003-exact-source-relay",
+      "head_sha": "dce0fde7fdaa88faf5fd3ebfe2e4543ed632a526",
+      "path": ".github/workflows/admission-003-exact-source-relay.yml",
+      "display_title": "ci: prepare original eight-path runtime stage request for principal75",
+      "run_number": 28,
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "workflow_id": 444991033,
+      "check_suite_id": 130263127898,
+      "check_suite_node_id": "CS_kwDOUHiL-88AAAAeVEmXWg",
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48185474628",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/48185474628",
+      "pull_requests": [],
+      "created_at": "2026-12-08T23:19:02Z",
+      "updated_at": "2026-12-08T23:21:53Z",
+      "actor": {
+        "login": "techrote",
+        "id": 261801702,
+        "node_id": "U_kgDOD5rG5g",
+        "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/techrote",
+        "html_url": "https://github.com/techrote",
+        "followers_url": "https://api.github.com/users/techrote/followers",
+        "following_url": "https://api.github.com/users/techrote/following{/other_user}",
+        "gists_url": "https://api.github.com/users/techrote/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/techrote/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/techrote/subscriptions",
+        "organizations_url": "https://api.github.com/users/techrote/orgs",
+        "repos_url": "https://api.github.com/users/techrote/repos",
+        "events_url": "https://api.github.com/users/techrote/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/techrote/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "run_attempt": 1,
+      "referenced_workflows": [],
+      "run_started_at": "2026-12-08T23:19:02Z",
+      "triggering_actor": {
+        "login": "techrote",
+        "id": 261801702,
+        "node_id": "U_kgDOD5rG5g",
+        "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/techrote",
+        "html_url": "https://github.com/techrote",
+        "followers_url": "https://api.github.com/users/techrote/followers",
+        "following_url": "https://api.github.com/users/techrote/following{/other_user}",
+        "gists_url": "https://api.github.com/users/techrote/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/techrote/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/techrote/subscriptions",
+        "organizations_url": "https://api.github.com/users/techrote/orgs",
+        "repos_url": "https://api.github.com/users/techrote/repos",
+        "events_url": "https://api.github.com/users/techrote/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/techrote/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "jobs_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48185474628/jobs",
+      "logs_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48185474628/logs",
+      "check_suite_url": "https://api.github.com/repos/techrote/cybersand/check-suites/130263127898",
+      "artifacts_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48185474628/artifacts",
+      "cancel_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48185474628/cancel",
+      "rerun_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48185474628/rerun",
+      "previous_attempt_url": null,
+      "workflow_url": "https://api.github.com/repos/techrote/cybersand/actions/workflows/444991033",
+      "head_commit": {
+        "id": "dce0fde7fdaa88faf5fd3ebfe2e4543ed632a526",
+        "tree_id": "6b65651f4ee907f2d923877e356b5fd54346013c",
+        "message": "ci: prepare original eight-path runtime stage request for principal75\n\nBind actual principal selected48178931548/1 and fresh48178371924/1. The original source/attempt/preflight guards remain authoritative. This request may be armed only after both whole runs have genuinely succeeded. It preserves Draft/HOLD and performs no principal ref mutation or admission.",
+        "timestamp": "2026-12-08T23:10:52Z",
+        "author": {
+          "name": "tom",
+          "email": "261801702+techrote@users.noreply.github.com"
+        },
+        "committer": {
+          "name": "tom",
+          "email": "261801702+techrote@users.noreply.github.com"
+        }
+      },
+      "repository": {
+        "id": 1350077435,
+        "node_id": "R_kgDOUHiL-w",
+        "name": "cybersand",
+        "full_name": "techrote/cybersand",
+        "private": false,
+        "owner": {
+          "login": "techrote",
+          "id": 261801702,
+          "node_id": "U_kgDOD5rG5g",
+          "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/techrote",
+          "html_url": "https://github.com/techrote",
+          "followers_url": "https://api.github.com/users/techrote/followers",
+          "following_url": "https://api.github.com/users/techrote/following{/other_user}",
+          "gists_url": "https://api.github.com/users/techrote/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/techrote/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/techrote/subscriptions",
+          "organizations_url": "https://api.github.com/users/techrote/orgs",
+          "repos_url": "https://api.github.com/users/techrote/repos",
+          "events_url": "https://api.github.com/users/techrote/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/techrote/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "html_url": "https://github.com/techrote/cybersand",
+        "description": "godot sand physics engine",
+        "fork": false,
+        "url": "https://api.github.com/repos/techrote/cybersand",
+        "forks_url": "https://api.github.com/repos/techrote/cybersand/forks",
+        "keys_url": "https://api.github.com/repos/techrote/cybersand/keys{/key_id}",
+        "collaborators_url": "https://api.github.com/repos/techrote/cybersand/collaborators{/collaborator}",
+        "teams_url": "https://api.github.com/repos/techrote/cybersand/teams",
+        "hooks_url": "https://api.github.com/repos/techrote/cybersand/hooks",
+        "issue_events_url": "https://api.github.com/repos/techrote/cybersand/issues/events{/number}",
+        "events_url": "https://api.github.com/repos/techrote/cybersand/events",
+        "assignees_url": "https://api.github.com/repos/techrote/cybersand/assignees{/user}",
+        "branches_url": "https://api.github.com/repos/techrote/cybersand/branches{/branch}",
+        "tags_url": "https://api.github.com/repos/techrote/cybersand/tags",
+        "blobs_url": "https://api.github.com/repos/techrote/cybersand/git/blobs{/sha}",
+        "git_tags_url": "https://api.github.com/repos/techrote/cybersand/git/tags{/sha}",
+        "git_refs_url": "https://api.github.com/repos/techrote/cybersand/git/refs{/sha}",
+        "trees_url": "https://api.github.com/repos/techrote/cybersand/git/trees{/sha}",
+        "statuses_url": "https://api.github.com/repos/techrote/cybersand/statuses/{sha}",
+        "languages_url": "https://api.github.com/repos/techrote/cybersand/languages",
+        "stargazers_url": "https://api.github.com/repos/techrote/cybersand/stargazers",
+        "contributors_url": "https://api.github.com/repos/techrote/cybersand/contributors",
+        "subscribers_url": "https://api.github.com/repos/techrote/cybersand/subscribers",
+        "subscription_url": "https://api.github.com/repos/techrote/cybersand/subscription",
+        "commits_url": "https://api.github.com/repos/techrote/cybersand/commits{/sha}",
+        "git_commits_url": "https://api.github.com/repos/techrote/cybersand/git/commits{/sha}",
+        "comments_url": "https://api.github.com/repos/techrote/cybersand/comments{/number}",
+        "issue_comment_url": "https://api.github.com/repos/techrote/cybersand/issues/comments{/number}",
+        "contents_url": "https://api.github.com/repos/techrote/cybersand/contents/{+path}",
+        "compare_url": "https://api.github.com/repos/techrote/cybersand/compare/{base}...{head}",
+        "merges_url": "https://api.github.com/repos/techrote/cybersand/merges",
+        "archive_url": "https://api.github.com/repos/techrote/cybersand/{archive_format}{/ref}",
+        "downloads_url": "https://api.github.com/repos/techrote/cybersand/downloads",
+        "issues_url": "https://api.github.com/repos/techrote/cybersand/issues{/number}",
+        "pulls_url": "https://api.github.com/repos/techrote/cybersand/pulls{/number}",
+        "milestones_url": "https://api.github.com/repos/techrote/cybersand/milestones{/number}",
+        "notifications_url": "https://api.github.com/repos/techrote/cybersand/notifications{?since,all,participating}",
+        "labels_url": "https://api.github.com/repos/techrote/cybersand/labels{/name}",
+        "releases_url": "https://api.github.com/repos/techrote/cybersand/releases{/id}",
+        "deployments_url": "https://api.github.com/repos/techrote/cybersand/deployments"
+      },
+      "head_repository": {
+        "id": 1350077435,
+        "node_id": "R_kgDOUHiL-w",
+        "name": "cybersand",
+        "full_name": "techrote/cybersand",
+        "private": false,
+        "owner": {
+          "login": "techrote",
+          "id": 261801702,
+          "node_id": "U_kgDOD5rG5g",
+          "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/techrote",
+          "html_url": "https://github.com/techrote",
+          "followers_url": "https://api.github.com/users/techrote/followers",
+          "following_url": "https://api.github.com/users/techrote/following{/other_user}",
+          "gists_url": "https://api.github.com/users/techrote/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/techrote/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/techrote/subscriptions",
+          "organizations_url": "https://api.github.com/users/techrote/orgs",
+          "repos_url": "https://api.github.com/users/techrote/repos",
+          "events_url": "https://api.github.com/users/techrote/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/techrote/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "html_url": "https://github.com/techrote/cybersand",
+        "description": "godot sand physics engine",
+        "fork": false,
+        "url": "https://api.github.com/repos/techrote/cybersand",
+        "forks_url": "https://api.github.com/repos/techrote/cybersand/forks",
+        "keys_url": "https://api.github.com/repos/techrote/cybersand/keys{/key_id}",
+        "collaborators_url": "https://api.github.com/repos/techrote/cybersand/collaborators{/collaborator}",
+        "teams_url": "https://api.github.com/repos/techrote/cybersand/teams",
+        "hooks_url": "https://api.github.com/repos/techrote/cybersand/hooks",
+        "issue_events_url": "https://api.github.com/repos/techrote/cybersand/issues/events{/number}",
+        "events_url": "https://api.github.com/repos/techrote/cybersand/events",
+        "assignees_url": "https://api.github.com/repos/techrote/cybersand/assignees{/user}",
+        "branches_url": "https://api.github.com/repos/techrote/cybersand/branches{/branch}",
+        "tags_url": "https://api.github.com/repos/techrote/cybersand/tags",
+        "blobs_url": "https://api.github.com/repos/techrote/cybersand/git/blobs{/sha}",
+        "git_tags_url": "https://api.github.com/repos/techrote/cybersand/git/tags{/sha}",
+        "git_refs_url": "https://api.github.com/repos/techrote/cybersand/git/refs{/sha}",
+        "trees_url": "https://api.github.com/repos/techrote/cybersand/git/trees{/sha}",
+        "statuses_url": "https://api.github.com/repos/techrote/cybersand/statuses/{sha}",
+        "languages_url": "https://api.github.com/repos/techrote/cybersand/languages",
+        "stargazers_url": "https://api.github.com/repos/techrote/cybersand/stargazers",
+        "contributors_url": "https://api.github.com/repos/techrote/cybersand/contributors",
+        "subscribers_url": "https://api.github.com/repos/techrote/cybersand/subscribers",
+        "subscription_url": "https://api.github.com/repos/techrote/cybersand/subscription",
+        "commits_url": "https://api.github.com/repos/techrote/cybersand/commits{/sha}",
+        "git_commits_url": "https://api.github.com/repos/techrote/cybersand/git/commits{/sha}",
+        "comments_url": "https://api.github.com/repos/techrote/cybersand/comments{/number}",
+        "issue_comment_url": "https://api.github.com/repos/techrote/cybersand/issues/comments{/number}",
+        "contents_url": "https://api.github.com/repos/techrote/cybersand/contents/{+path}",
+        "compare_url": "https://api.github.com/repos/techrote/cybersand/compare/{base}...{head}",
+        "merges_url": "https://api.github.com/repos/techrote/cybersand/merges",
+        "archive_url": "https://api.github.com/repos/techrote/cybersand/{archive_format}{/ref}",
+        "downloads_url": "https://api.github.com/repos/techrote/cybersand/downloads",
+        "issues_url": "https://api.github.com/repos/techrote/cybersand/issues{/number}",
+        "pulls_url": "https://api.github.com/repos/techrote/cybersand/pulls{/number}",
+        "milestones_url": "https://api.github.com/repos/techrote/cybersand/milestones{/number}",
+        "notifications_url": "https://api.github.com/repos/techrote/cybersand/notifications{?since,all,participating}",
+        "labels_url": "https://api.github.com/repos/techrote/cybersand/labels{/name}",
+        "releases_url": "https://api.github.com/repos/techrote/cybersand/releases{/id}",
+        "deployments_url": "https://api.github.com/repos/techrote/cybersand/deployments"
+      }
+    },
+    "jobs": {
+      "total_count": 5,
+      "jobs": [
+        {
+          "id": 147899239550,
+          "run_id": 48185474628,
+          "workflow_name": "Admission 003 exact-source manual workflow and LFS relay",
+          "head_branch": "codex/admission-003-exact-source-relay",
+          "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48185474628",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOUHiL-88AAAAib3tMfg",
+          "head_sha": "dce0fde7fdaa88faf5fd3ebfe2e4543ed632a526",
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/147899239550",
+          "html_url": "https://github.com/techrote/cybersand/actions/runs/48185474628/job/147899239550",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-08T23:19:03Z",
+          "started_at": "2026-12-08T23:19:05Z",
+          "completed_at": "2026-12-08T23:19:36Z",
+          "name": "request",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-12-08T23:19:05Z",
+              "completed_at": "2026-12-08T23:19:06Z"
+            },
+            {
+              "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-12-08T23:19:06Z",
+              "completed_at": "2026-12-08T23:19:29Z"
+            },
+            {
+              "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-12-08T23:19:29Z",
+              "completed_at": "2026-12-08T23:19:30Z"
+            },
+            {
+              "name": "Install the relay source's pinned audit parser",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-12-08T23:19:30Z",
+              "completed_at": "2026-12-08T23:19:34Z"
+            },
+            {
+              "name": "Execute adversarial source, attempt and prerequisite controls",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5,
+              "started_at": "2026-12-08T23:19:34Z",
+              "completed_at": "2026-12-08T23:19:34Z"
+            },
+            {
+              "name": "Admit only an exact principal source request",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6,
+              "started_at": "2026-12-08T23:19:34Z",
+              "completed_at": "2026-12-08T23:19:34Z"
+            },
+            {
+              "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11,
+              "started_at": "2026-12-08T23:19:34Z",
+              "completed_at": "2026-12-08T23:19:34Z"
+            },
+            {
+              "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12,
+              "started_at": "2026-12-08T23:19:34Z",
+              "completed_at": "2026-12-08T23:19:35Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13,
+              "started_at": "2026-12-08T23:19:35Z",
+              "completed_at": "2026-12-08T23:19:35Z"
+            }
+          ],
+          "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/147899239550",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_id": 1000204234,
+          "runner_name": "GitHub Actions 1000204234",
+          "runner_group_id": 0,
+          "runner_group_name": "GitHub Actions"
+        },
+        {
+          "id": 147899569955,
+          "run_id": 48185474628,
+          "workflow_name": "Admission 003 exact-source manual workflow and LFS relay",
+          "head_branch": "codex/admission-003-exact-source-relay",
+          "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48185474628",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOUHiL-88AAAAib4BXIw",
+          "head_sha": "dce0fde7fdaa88faf5fd3ebfe2e4543ed632a526",
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/147899569955",
+          "html_url": "https://github.com/techrote/cybersand/actions/runs/48185474628/job/147899569955",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-08T23:19:37Z",
+          "started_at": "2026-12-08T23:19:40Z",
+          "completed_at": "2026-12-08T23:21:52Z",
+          "name": "stage-lfs",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-12-08T23:19:41Z",
+              "completed_at": "2026-12-08T23:19:43Z"
+            },
+            {
+              "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-12-08T23:19:43Z",
+              "completed_at": "2026-12-08T23:20:28Z"
+            },
+            {
+              "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-12-08T23:20:28Z",
+              "completed_at": "2026-12-08T23:21:05Z"
+            },
+            {
+              "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-12-08T23:21:05Z",
+              "completed_at": "2026-12-08T23:21:05Z"
+            },
+            {
+              "name": "Prepare pinned historical documentation companions",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5,
+              "started_at": "2026-12-08T23:21:05Z",
+              "completed_at": "2026-12-08T23:21:07Z"
+            },
+            {
+              "name": "Require successful original preflights and stage exact original runtime objects",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6,
+              "started_at": "2026-12-08T23:21:07Z",
+              "completed_at": "2026-12-08T23:21:46Z"
+            },
+            {
+              "name": "Retain reviewable eight-path payload and custody; omit binaries and credentials",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7,
+              "started_at": "2026-12-08T23:21:46Z",
+              "completed_at": "2026-12-08T23:21:49Z"
+            },
+            {
+              "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12,
+              "started_at": "2026-12-08T23:21:49Z",
+              "completed_at": "2026-12-08T23:21:49Z"
+            },
+            {
+              "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13,
+              "started_at": "2026-12-08T23:21:49Z",
+              "completed_at": "2026-12-08T23:21:49Z"
+            },
+            {
+              "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14,
+              "started_at": "2026-12-08T23:21:49Z",
+              "completed_at": "2026-12-08T23:21:49Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15,
+              "started_at": "2026-12-08T23:21:49Z",
+              "completed_at": "2026-12-08T23:21:49Z"
+            }
+          ],
+          "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/147899569955",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_id": 1000204238,
+          "runner_name": "GitHub Actions 1000204238",
+          "runner_group_id": 0,
+          "runner_group_name": "GitHub Actions"
+        },
+        {
+          "id": 147899572399,
+          "run_id": 48185474628,
+          "workflow_name": "Admission 003 exact-source manual workflow and LFS relay",
+          "head_branch": "codex/admission-003-exact-source-relay",
+          "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48185474628",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOUHiL-88AAAAib4Bgrw",
+          "head_sha": "dce0fde7fdaa88faf5fd3ebfe2e4543ed632a526",
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/147899572399",
+          "html_url": "https://github.com/techrote/cybersand/actions/runs/48185474628/job/147899572399",
+          "status": "completed",
+          "conclusion": "skipped",
+          "created_at": "2026-12-08T23:19:37Z",
+          "started_at": "2026-12-08T23:19:37Z",
+          "completed_at": "2026-12-08T23:19:36Z",
+          "name": "Original spill / ${{ matrix.source }} / ${{ matrix.mode }}",
+          "steps": [],
+          "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/147899572399",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_id": null,
+          "runner_name": null,
+          "runner_group_id": null,
+          "runner_group_name": null
+        },
+        {
+          "id": 147899573568,
+          "run_id": 48185474628,
+          "workflow_name": "Admission 003 exact-source manual workflow and LFS relay",
+          "head_branch": "codex/admission-003-exact-source-relay",
+          "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48185474628",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOUHiL-88AAAAib4BlQA",
+          "head_sha": "dce0fde7fdaa88faf5fd3ebfe2e4543ed632a526",
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/147899573568",
+          "html_url": "https://github.com/techrote/cybersand/actions/runs/48185474628/job/147899573568",
+          "status": "completed",
+          "conclusion": "skipped",
+          "created_at": "2026-12-08T23:19:37Z",
+          "started_at": "2026-12-08T23:19:37Z",
+          "completed_at": "2026-12-08T23:19:37Z",
+          "name": "native-spill-aggregate",
+          "steps": [],
+          "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/147899573568",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_id": null,
+          "runner_name": null,
+          "runner_group_id": null,
+          "runner_group_name": null
+        },
+        {
+          "id": 147899573700,
+          "run_id": 48185474628,
+          "workflow_name": "Admission 003 exact-source manual workflow and LFS relay",
+          "head_branch": "codex/admission-003-exact-source-relay",
+          "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48185474628",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOUHiL-88AAAAib4BlxA",
+          "head_sha": "dce0fde7fdaa88faf5fd3ebfe2e4543ed632a526",
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/147899573700",
+          "html_url": "https://github.com/techrote/cybersand/actions/runs/48185474628/job/147899573700",
+          "status": "completed",
+          "conclusion": "skipped",
+          "created_at": "2026-12-08T23:19:37Z",
+          "started_at": "2026-12-08T23:19:37Z",
+          "completed_at": "2026-12-08T23:19:36Z",
+          "name": "dispatch",
+          "steps": [],
+          "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/147899573700",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_id": null,
+          "runner_name": null,
+          "runner_group_id": null,
+          "runner_group_name": null
+        }
+      ]
+    },
+    "artifacts": {
+      "total_count": 1,
+      "artifacts": [
+        {
+          "id": 16229431688,
+          "node_id": "MDg6QXJ0aWZhY3QxNjIyOTQzMTY4OA==",
+          "name": "exact-source-lfs-stage-48185474628-1",
+          "size_in_bytes": 1071641,
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16229431688",
+          "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16229431688/zip",
+          "expired": false,
+          "digest": "sha256:d1f1f6815c4d31917af3bcad4a49caa27353d98013d98ced1cadb431364b3d66",
+          "created_at": "2026-12-08T23:21:48Z",
+          "updated_at": "2026-12-08T23:21:48Z",
+          "expires_at": "2027-01-07T23:21:46Z",
+          "workflow_run": {
+            "id": 48185474628,
+            "repository_id": 1350077435,
+            "head_repository_id": 1350077435,
+            "head_branch": "codex/admission-003-exact-source-relay",
+            "head_sha": "dce0fde7fdaa88faf5fd3ebfe2e4543ed632a526"
+          }
+        }
+      ]
+    },
+    "actual_relay_commit": {
+      "sha": "dce0fde7fdaa88faf5fd3ebfe2e4543ed632a526",
+      "node_id": "C_kwDOUHiL-9oAKGRjZTBmZGU3ZmRhYTg4ZmFmNWZkM2ViZmUyZTQ1NDNlZDYzMmE1MjY",
+      "url": "https://api.github.com/repos/techrote/cybersand/git/commits/dce0fde7fdaa88faf5fd3ebfe2e4543ed632a526",
+      "html_url": "https://github.com/techrote/cybersand/commit/dce0fde7fdaa88faf5fd3ebfe2e4543ed632a526",
+      "author": {
+        "name": "tom",
+        "email": "261801702+techrote@users.noreply.github.com",
+        "date": "2026-12-08T23:10:52Z"
+      },
+      "committer": {
+        "name": "tom",
+        "email": "261801702+techrote@users.noreply.github.com",
+        "date": "2026-12-08T23:10:52Z"
+      },
+      "tree": {
+        "sha": "6b65651f4ee907f2d923877e356b5fd54346013c",
+        "url": "https://api.github.com/repos/techrote/cybersand/git/trees/6b65651f4ee907f2d923877e356b5fd54346013c"
+      },
+      "message": "ci: prepare original eight-path runtime stage request for principal75\n\nBind actual principal selected48178931548/1 and fresh48178371924/1. The original source/attempt/preflight guards remain authoritative. This request may be armed only after both whole runs have genuinely succeeded. It preserves Draft/HOLD and performs no principal ref mutation or admission.",
+      "parents": [
+        {
+          "sha": "c3cef86dd16f5d212e795117e8652bc1220889d6",
+          "url": "https://api.github.com/repos/techrote/cybersand/git/commits/c3cef86dd16f5d212e795117e8652bc1220889d6",
+          "html_url": "https://github.com/techrote/cybersand/commit/c3cef86dd16f5d212e795117e8652bc1220889d6"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    }
+  },
+  "activation": {
+    "intent": {
+      "schema": "cybersand.completion003.publication-readback-intent.v1",
+      "state": "armed",
+      "observer_source": "6c98c99c342cc306cff150f4be4c551c1aeddd2a",
+      "observer_tree": "26d476ded1ea3784a00e74ac841c492aadef64d6",
+      "application_source": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+      "application_tree": "009cde4ce9ccbf78ab95c74090cb088d5d1276bc",
+      "stage": {
+        "run": 48185474628,
+        "attempt": 1,
+        "source": "dce0fde7fdaa88faf5fd3ebfe2e4543ed632a526",
+        "tree": "6b65651f4ee907f2d923877e356b5fd54346013c",
+        "artifact_id": 16229431688
+      }
+    },
+    "expected_child_tree": {
+      "base": "c05d5f8ad96235b1441a65931f84fd2d992d7166",
+      "base_github": "b2237699fdc56343a03e16172fef107f860383a3",
+      "github": "8ea39358f4c3eeed6d62500bd4278345f6a60452",
+      "tree": "30721d05ade960df73bcab87a89f3f57aae19d80",
+      "intent_blob": "513e23e6bf0e561c6c2db2d0fbee903d8e4d8a96"
+    },
+    "actual_source": "7ef038d00a0319e35d7872c1ecc6c7e6db4a16f0",
+    "run": 48186804673,
+    "jobs": {
+      "total_count": 2,
+      "jobs": [
+        {
+          "id": 147903895233,
+          "run_id": 48186804673,
+          "workflow_name": "Admission003 one-shot publication observer activation",
+          "head_branch": "codex/admission-003-completion-003-publication-dispatch",
+          "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48186804673",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOUHiL-88AAAAib8JWwQ",
+          "head_sha": "7ef038d00a0319e35d7872c1ecc6c7e6db4a16f0",
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/147903895233",
+          "html_url": "https://github.com/techrote/cybersand/actions/runs/48186804673/job/147903895233",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-08T23:27:09Z",
+          "started_at": "2026-12-08T23:27:12Z",
+          "completed_at": "2026-12-08T23:27:27Z",
+          "name": "Observer activation adverse controls and exact intent",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-12-08T23:27:12Z",
+              "completed_at": "2026-12-08T23:27:14Z"
+            },
+            {
+              "name": "Preserve source bytes",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-12-08T23:27:14Z",
+              "completed_at": "2026-12-08T23:27:15Z"
+            },
+            {
+              "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-12-08T23:27:15Z",
+              "completed_at": "2026-12-08T23:27:20Z"
+            },
+            {
+              "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-12-08T23:27:20Z",
+              "completed_at": "2026-12-08T23:27:20Z"
+            },
+            {
+              "name": "Execute both original reader and activation adversaries",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5,
+              "started_at": "2026-12-08T23:27:20Z",
+              "completed_at": "2026-12-08T23:27:23Z"
+            },
+            {
+              "name": "Read the exact committed intent without dispatching",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6,
+              "started_at": "2026-12-08T23:27:23Z",
+              "completed_at": "2026-12-08T23:27:23Z"
+            },
+            {
+              "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11,
+              "started_at": "2026-12-08T23:27:23Z",
+              "completed_at": "2026-12-08T23:27:23Z"
+            },
+            {
+              "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12,
+              "started_at": "2026-12-08T23:27:23Z",
+              "completed_at": "2026-12-08T23:27:23Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13,
+              "started_at": "2026-12-08T23:27:23Z",
+              "completed_at": "2026-12-08T23:27:24Z"
+            }
+          ],
+          "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/147903895233",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_id": 1000204321,
+          "runner_name": "GitHub Actions 1000204321",
+          "runner_group_id": 0,
+          "runner_group_name": "GitHub Actions"
+        },
+        {
+          "id": 147904072846,
+          "run_id": 48186804673,
+          "workflow_name": "Admission003 one-shot publication observer activation",
+          "head_branch": "codex/admission-003-completion-003-publication-dispatch",
+          "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48186804673",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOUHiL-88AAAAib8UMjg",
+          "head_sha": "7ef038d00a0319e35d7872c1ecc6c7e6db4a16f0",
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/147904072846",
+          "html_url": "https://github.com/techrote/cybersand/actions/runs/48186804673/job/147904072846",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-08T23:27:28Z",
+          "started_at": "2026-12-08T23:27:31Z",
+          "completed_at": "2026-12-08T23:27:53Z",
+          "name": "One actual original-stage observer request",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-12-08T23:27:32Z",
+              "completed_at": "2026-12-08T23:27:32Z"
+            },
+            {
+              "name": "Preserve source bytes",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-12-08T23:27:32Z",
+              "completed_at": "2026-12-08T23:27:33Z"
+            },
+            {
+              "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-12-08T23:27:33Z",
+              "completed_at": "2026-12-08T23:27:36Z"
+            },
+            {
+              "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-12-08T23:27:36Z",
+              "completed_at": "2026-12-08T23:27:36Z"
+            },
+            {
+              "name": "Authenticate actual stage and issue one observer dispatch",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5,
+              "started_at": "2026-12-08T23:27:36Z",
+              "completed_at": "2026-12-08T23:27:50Z"
+            },
+            {
+              "name": "Retain attempted-write and literal custody outcomes",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6,
+              "started_at": "2026-12-08T23:27:50Z",
+              "completed_at": "2026-12-08T23:27:51Z"
+            },
+            {
+              "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11,
+              "started_at": "2026-12-08T23:27:51Z",
+              "completed_at": "2026-12-08T23:27:51Z"
+            },
+            {
+              "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12,
+              "started_at": "2026-12-08T23:27:51Z",
+              "completed_at": "2026-12-08T23:27:51Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13,
+              "started_at": "2026-12-08T23:27:51Z",
+              "completed_at": "2026-12-08T23:27:51Z"
+            }
+          ],
+          "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/147904072846",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_id": 1000204326,
+          "runner_name": "GitHub Actions 1000204326",
+          "runner_group_id": 0,
+          "runner_group_name": "GitHub Actions"
+        }
+      ]
+    }
+  },
+  "observer": {
+    "run": {
+      "id": 48186912092,
+      "name": "Admission003 immutable publication readback",
+      "node_id": "WFR_kwLOUHiL-88AAAALOCntXA",
+      "head_branch": "codex/admission-003-completion-003-publication-readback",
+      "head_sha": "6c98c99c342cc306cff150f4be4c551c1aeddd2a",
+      "path": ".github/workflows/admission-003-publication-readback.yml",
+      "display_title": "Admission003 immutable publication readback",
+      "run_number": 2,
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "workflow_id": 446176086,
+      "check_suite_id": 130266884675,
+      "check_suite_node_id": "CS_kwDOUHiL-88AAAAeVILqQw",
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48186912092",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/48186912092",
+      "pull_requests": [],
+      "created_at": "2026-12-08T23:27:49Z",
+      "updated_at": "2026-12-08T23:30:39Z",
+      "actor": {
+        "login": "github-actions[bot]",
+        "id": 41898282,
+        "node_id": "MDM6Qm90NDE4OTgyODI=",
+        "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/github-actions%5Bbot%5D",
+        "html_url": "https://github.com/apps/github-actions",
+        "followers_url": "https://api.github.com/users/github-actions%5Bbot%5D/followers",
+        "following_url": "https://api.github.com/users/github-actions%5Bbot%5D/following{/other_user}",
+        "gists_url": "https://api.github.com/users/github-actions%5Bbot%5D/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/github-actions%5Bbot%5D/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/github-actions%5Bbot%5D/subscriptions",
+        "organizations_url": "https://api.github.com/users/github-actions%5Bbot%5D/orgs",
+        "repos_url": "https://api.github.com/users/github-actions%5Bbot%5D/repos",
+        "events_url": "https://api.github.com/users/github-actions%5Bbot%5D/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/github-actions%5Bbot%5D/received_events",
+        "type": "Bot",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "run_attempt": 1,
+      "referenced_workflows": [],
+      "run_started_at": "2026-12-08T23:27:49Z",
+      "triggering_actor": {
+        "login": "github-actions[bot]",
+        "id": 41898282,
+        "node_id": "MDM6Qm90NDE4OTgyODI=",
+        "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/github-actions%5Bbot%5D",
+        "html_url": "https://github.com/apps/github-actions",
+        "followers_url": "https://api.github.com/users/github-actions%5Bbot%5D/followers",
+        "following_url": "https://api.github.com/users/github-actions%5Bbot%5D/following{/other_user}",
+        "gists_url": "https://api.github.com/users/github-actions%5Bbot%5D/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/github-actions%5Bbot%5D/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/github-actions%5Bbot%5D/subscriptions",
+        "organizations_url": "https://api.github.com/users/github-actions%5Bbot%5D/orgs",
+        "repos_url": "https://api.github.com/users/github-actions%5Bbot%5D/repos",
+        "events_url": "https://api.github.com/users/github-actions%5Bbot%5D/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/github-actions%5Bbot%5D/received_events",
+        "type": "Bot",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "jobs_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48186912092/jobs",
+      "logs_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48186912092/logs",
+      "check_suite_url": "https://api.github.com/repos/techrote/cybersand/check-suites/130266884675",
+      "artifacts_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48186912092/artifacts",
+      "cancel_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48186912092/cancel",
+      "rerun_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48186912092/rerun",
+      "previous_attempt_url": null,
+      "workflow_url": "https://api.github.com/repos/techrote/cybersand/actions/workflows/446176086",
+      "head_commit": {
+        "id": "6c98c99c342cc306cff150f4be4c551c1aeddd2a",
+        "tree_id": "26d476ded1ea3784a00e74ac841c492aadef64d6",
+        "message": "Add isolated original-stage publication readback observer\n\nRequire hosted self-tests, exact successful stage custody, the original four provenance readers and authenticated LFS bytes before emitting only eight immutable blobs and their tree. Preserve principal, relay, commit and ref ownership.",
+        "timestamp": "2026-12-08T22:38:59Z",
+        "author": {
+          "name": "tom",
+          "email": "261801702+techrote@users.noreply.github.com"
+        },
+        "committer": {
+          "name": "tom",
+          "email": "261801702+techrote@users.noreply.github.com"
+        }
+      },
+      "repository": {
+        "id": 1350077435,
+        "node_id": "R_kgDOUHiL-w",
+        "name": "cybersand",
+        "full_name": "techrote/cybersand",
+        "private": false,
+        "owner": {
+          "login": "techrote",
+          "id": 261801702,
+          "node_id": "U_kgDOD5rG5g",
+          "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/techrote",
+          "html_url": "https://github.com/techrote",
+          "followers_url": "https://api.github.com/users/techrote/followers",
+          "following_url": "https://api.github.com/users/techrote/following{/other_user}",
+          "gists_url": "https://api.github.com/users/techrote/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/techrote/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/techrote/subscriptions",
+          "organizations_url": "https://api.github.com/users/techrote/orgs",
+          "repos_url": "https://api.github.com/users/techrote/repos",
+          "events_url": "https://api.github.com/users/techrote/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/techrote/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "html_url": "https://github.com/techrote/cybersand",
+        "description": "godot sand physics engine",
+        "fork": false,
+        "url": "https://api.github.com/repos/techrote/cybersand",
+        "forks_url": "https://api.github.com/repos/techrote/cybersand/forks",
+        "keys_url": "https://api.github.com/repos/techrote/cybersand/keys{/key_id}",
+        "collaborators_url": "https://api.github.com/repos/techrote/cybersand/collaborators{/collaborator}",
+        "teams_url": "https://api.github.com/repos/techrote/cybersand/teams",
+        "hooks_url": "https://api.github.com/repos/techrote/cybersand/hooks",
+        "issue_events_url": "https://api.github.com/repos/techrote/cybersand/issues/events{/number}",
+        "events_url": "https://api.github.com/repos/techrote/cybersand/events",
+        "assignees_url": "https://api.github.com/repos/techrote/cybersand/assignees{/user}",
+        "branches_url": "https://api.github.com/repos/techrote/cybersand/branches{/branch}",
+        "tags_url": "https://api.github.com/repos/techrote/cybersand/tags",
+        "blobs_url": "https://api.github.com/repos/techrote/cybersand/git/blobs{/sha}",
+        "git_tags_url": "https://api.github.com/repos/techrote/cybersand/git/tags{/sha}",
+        "git_refs_url": "https://api.github.com/repos/techrote/cybersand/git/refs{/sha}",
+        "trees_url": "https://api.github.com/repos/techrote/cybersand/git/trees{/sha}",
+        "statuses_url": "https://api.github.com/repos/techrote/cybersand/statuses/{sha}",
+        "languages_url": "https://api.github.com/repos/techrote/cybersand/languages",
+        "stargazers_url": "https://api.github.com/repos/techrote/cybersand/stargazers",
+        "contributors_url": "https://api.github.com/repos/techrote/cybersand/contributors",
+        "subscribers_url": "https://api.github.com/repos/techrote/cybersand/subscribers",
+        "subscription_url": "https://api.github.com/repos/techrote/cybersand/subscription",
+        "commits_url": "https://api.github.com/repos/techrote/cybersand/commits{/sha}",
+        "git_commits_url": "https://api.github.com/repos/techrote/cybersand/git/commits{/sha}",
+        "comments_url": "https://api.github.com/repos/techrote/cybersand/comments{/number}",
+        "issue_comment_url": "https://api.github.com/repos/techrote/cybersand/issues/comments{/number}",
+        "contents_url": "https://api.github.com/repos/techrote/cybersand/contents/{+path}",
+        "compare_url": "https://api.github.com/repos/techrote/cybersand/compare/{base}...{head}",
+        "merges_url": "https://api.github.com/repos/techrote/cybersand/merges",
+        "archive_url": "https://api.github.com/repos/techrote/cybersand/{archive_format}{/ref}",
+        "downloads_url": "https://api.github.com/repos/techrote/cybersand/downloads",
+        "issues_url": "https://api.github.com/repos/techrote/cybersand/issues{/number}",
+        "pulls_url": "https://api.github.com/repos/techrote/cybersand/pulls{/number}",
+        "milestones_url": "https://api.github.com/repos/techrote/cybersand/milestones{/number}",
+        "notifications_url": "https://api.github.com/repos/techrote/cybersand/notifications{?since,all,participating}",
+        "labels_url": "https://api.github.com/repos/techrote/cybersand/labels{/name}",
+        "releases_url": "https://api.github.com/repos/techrote/cybersand/releases{/id}",
+        "deployments_url": "https://api.github.com/repos/techrote/cybersand/deployments"
+      },
+      "head_repository": {
+        "id": 1350077435,
+        "node_id": "R_kgDOUHiL-w",
+        "name": "cybersand",
+        "full_name": "techrote/cybersand",
+        "private": false,
+        "owner": {
+          "login": "techrote",
+          "id": 261801702,
+          "node_id": "U_kgDOD5rG5g",
+          "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/techrote",
+          "html_url": "https://github.com/techrote",
+          "followers_url": "https://api.github.com/users/techrote/followers",
+          "following_url": "https://api.github.com/users/techrote/following{/other_user}",
+          "gists_url": "https://api.github.com/users/techrote/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/techrote/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/techrote/subscriptions",
+          "organizations_url": "https://api.github.com/users/techrote/orgs",
+          "repos_url": "https://api.github.com/users/techrote/repos",
+          "events_url": "https://api.github.com/users/techrote/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/techrote/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "html_url": "https://github.com/techrote/cybersand",
+        "description": "godot sand physics engine",
+        "fork": false,
+        "url": "https://api.github.com/repos/techrote/cybersand",
+        "forks_url": "https://api.github.com/repos/techrote/cybersand/forks",
+        "keys_url": "https://api.github.com/repos/techrote/cybersand/keys{/key_id}",
+        "collaborators_url": "https://api.github.com/repos/techrote/cybersand/collaborators{/collaborator}",
+        "teams_url": "https://api.github.com/repos/techrote/cybersand/teams",
+        "hooks_url": "https://api.github.com/repos/techrote/cybersand/hooks",
+        "issue_events_url": "https://api.github.com/repos/techrote/cybersand/issues/events{/number}",
+        "events_url": "https://api.github.com/repos/techrote/cybersand/events",
+        "assignees_url": "https://api.github.com/repos/techrote/cybersand/assignees{/user}",
+        "branches_url": "https://api.github.com/repos/techrote/cybersand/branches{/branch}",
+        "tags_url": "https://api.github.com/repos/techrote/cybersand/tags",
+        "blobs_url": "https://api.github.com/repos/techrote/cybersand/git/blobs{/sha}",
+        "git_tags_url": "https://api.github.com/repos/techrote/cybersand/git/tags{/sha}",
+        "git_refs_url": "https://api.github.com/repos/techrote/cybersand/git/refs{/sha}",
+        "trees_url": "https://api.github.com/repos/techrote/cybersand/git/trees{/sha}",
+        "statuses_url": "https://api.github.com/repos/techrote/cybersand/statuses/{sha}",
+        "languages_url": "https://api.github.com/repos/techrote/cybersand/languages",
+        "stargazers_url": "https://api.github.com/repos/techrote/cybersand/stargazers",
+        "contributors_url": "https://api.github.com/repos/techrote/cybersand/contributors",
+        "subscribers_url": "https://api.github.com/repos/techrote/cybersand/subscribers",
+        "subscription_url": "https://api.github.com/repos/techrote/cybersand/subscription",
+        "commits_url": "https://api.github.com/repos/techrote/cybersand/commits{/sha}",
+        "git_commits_url": "https://api.github.com/repos/techrote/cybersand/git/commits{/sha}",
+        "comments_url": "https://api.github.com/repos/techrote/cybersand/comments{/number}",
+        "issue_comment_url": "https://api.github.com/repos/techrote/cybersand/issues/comments{/number}",
+        "contents_url": "https://api.github.com/repos/techrote/cybersand/contents/{+path}",
+        "compare_url": "https://api.github.com/repos/techrote/cybersand/compare/{base}...{head}",
+        "merges_url": "https://api.github.com/repos/techrote/cybersand/merges",
+        "archive_url": "https://api.github.com/repos/techrote/cybersand/{archive_format}{/ref}",
+        "downloads_url": "https://api.github.com/repos/techrote/cybersand/downloads",
+        "issues_url": "https://api.github.com/repos/techrote/cybersand/issues{/number}",
+        "pulls_url": "https://api.github.com/repos/techrote/cybersand/pulls{/number}",
+        "milestones_url": "https://api.github.com/repos/techrote/cybersand/milestones{/number}",
+        "notifications_url": "https://api.github.com/repos/techrote/cybersand/notifications{?since,all,participating}",
+        "labels_url": "https://api.github.com/repos/techrote/cybersand/labels{/name}",
+        "releases_url": "https://api.github.com/repos/techrote/cybersand/releases{/id}",
+        "deployments_url": "https://api.github.com/repos/techrote/cybersand/deployments"
+      }
+    },
+    "jobs": {
+      "total_count": 2,
+      "jobs": [
+        {
+          "id": 147904285025,
+          "run_id": 48186912092,
+          "workflow_name": "Admission003 immutable publication readback",
+          "head_branch": "codex/admission-003-completion-003-publication-readback",
+          "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48186912092",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOUHiL-88AAAAib8hJYQ",
+          "head_sha": "6c98c99c342cc306cff150f4be4c551c1aeddd2a",
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/147904285025",
+          "html_url": "https://github.com/techrote/cybersand/actions/runs/48186912092/job/147904285025",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-08T23:27:51Z",
+          "started_at": "2026-12-08T23:27:53Z",
+          "completed_at": "2026-12-08T23:28:00Z",
+          "name": "Publication readback adverse controls",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-12-08T23:27:54Z",
+              "completed_at": "2026-12-08T23:27:55Z"
+            },
+            {
+              "name": "Preserve source text",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-12-08T23:27:55Z",
+              "completed_at": "2026-12-08T23:27:55Z"
+            },
+            {
+              "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-12-08T23:27:55Z",
+              "completed_at": "2026-12-08T23:27:56Z"
+            },
+            {
+              "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-12-08T23:27:56Z",
+              "completed_at": "2026-12-08T23:27:56Z"
+            },
+            {
+              "name": "Reject foreign, tampered, premature and uncertain publication inputs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5,
+              "started_at": "2026-12-08T23:27:56Z",
+              "completed_at": "2026-12-08T23:27:58Z"
+            },
+            {
+              "name": "Preserve original provider policy",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6,
+              "started_at": "2026-12-08T23:27:58Z",
+              "completed_at": "2026-12-08T23:27:58Z"
+            },
+            {
+              "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11,
+              "started_at": "2026-12-08T23:27:58Z",
+              "completed_at": "2026-12-08T23:27:58Z"
+            },
+            {
+              "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12,
+              "started_at": "2026-12-08T23:27:58Z",
+              "completed_at": "2026-12-08T23:27:58Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13,
+              "started_at": "2026-12-08T23:27:58Z",
+              "completed_at": "2026-12-08T23:27:58Z"
+            }
+          ],
+          "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/147904285025",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_id": 1000204329,
+          "runner_name": "GitHub Actions 1000204329",
+          "runner_group_id": 0,
+          "runner_group_name": "GitHub Actions"
+        },
+        {
+          "id": 147904367122,
+          "run_id": 48186912092,
+          "workflow_name": "Admission003 immutable publication readback",
+          "head_branch": "codex/admission-003-completion-003-publication-readback",
+          "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48186912092",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOUHiL-88AAAAib8mKEg",
+          "head_sha": "6c98c99c342cc306cff150f4be4c551c1aeddd2a",
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/147904367122",
+          "html_url": "https://github.com/techrote/cybersand/actions/runs/48186912092/job/147904367122",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-08T23:28:00Z",
+          "started_at": "2026-12-08T23:28:03Z",
+          "completed_at": "2026-12-08T23:30:38Z",
+          "name": "Verify stage and prepare immutable Git objects",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-12-08T23:28:04Z",
+              "completed_at": "2026-12-08T23:28:05Z"
+            },
+            {
+              "name": "Preserve source and validate actual stage identifiers",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-12-08T23:28:05Z",
+              "completed_at": "2026-12-08T23:28:05Z"
+            },
+            {
+              "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-12-08T23:28:05Z",
+              "completed_at": "2026-12-08T23:28:07Z"
+            },
+            {
+              "name": "Check out exact qualified application source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-12-08T23:28:07Z",
+              "completed_at": "2026-12-08T23:29:03Z"
+            },
+            {
+              "name": "Check out the actual original stage relay",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5,
+              "started_at": "2026-12-08T23:29:03Z",
+              "completed_at": "2026-12-08T23:29:43Z"
+            },
+            {
+              "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6,
+              "started_at": "2026-12-08T23:29:43Z",
+              "completed_at": "2026-12-08T23:29:43Z"
+            },
+            {
+              "name": "Replay source-owned original publication adversaries",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7,
+              "started_at": "2026-12-08T23:29:43Z",
+              "completed_at": "2026-12-08T23:29:47Z"
+            },
+            {
+              "name": "Authenticate original stage and emit immutable objects only",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8,
+              "started_at": "2026-12-08T23:29:47Z",
+              "completed_at": "2026-12-08T23:30:32Z"
+            },
+            {
+              "name": "Retain original ZIP and literal readback without runtime copies",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9,
+              "started_at": "2026-12-08T23:30:32Z",
+              "completed_at": "2026-12-08T23:30:33Z"
+            },
+            {
+              "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15,
+              "started_at": "2026-12-08T23:30:33Z",
+              "completed_at": "2026-12-08T23:30:34Z"
+            },
+            {
+              "name": "Post Check out the actual original stage relay",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 16,
+              "started_at": "2026-12-08T23:30:34Z",
+              "completed_at": "2026-12-08T23:30:34Z"
+            },
+            {
+              "name": "Post Check out exact qualified application source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 17,
+              "started_at": "2026-12-08T23:30:34Z",
+              "completed_at": "2026-12-08T23:30:34Z"
+            },
+            {
+              "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 18,
+              "started_at": "2026-12-08T23:30:34Z",
+              "completed_at": "2026-12-08T23:30:34Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 19,
+              "started_at": "2026-12-08T23:30:34Z",
+              "completed_at": "2026-12-08T23:30:34Z"
+            }
+          ],
+          "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/147904367122",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_id": 1000204335,
+          "runner_name": "GitHub Actions 1000204335",
+          "runner_group_id": 0,
+          "runner_group_name": "GitHub Actions"
+        }
+      ]
+    },
+    "artifacts": {
+      "total_count": 1,
+      "artifacts": [
+        {
+          "id": 16229836223,
+          "node_id": "MDg6QXJ0aWZhY3QxNjIyOTgzNjIyMw==",
+          "name": "immutable-publication-readback-6c98c99c342cc306cff150f4be4c551c1aeddd2a-48186912092-1",
+          "size_in_bytes": 1129490,
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16229836223",
+          "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16229836223/zip",
+          "expired": false,
+          "digest": "sha256:3f2cb3097fe9c2de0c30598dcd28ffc73aeed99fcda4bddb23bbc21a768eea48",
+          "created_at": "2026-12-08T23:30:33Z",
+          "updated_at": "2026-12-08T23:30:33Z",
+          "expires_at": "2027-03-08T23:27:51Z",
+          "workflow_run": {
+            "id": 48186912092,
+            "repository_id": 1350077435,
+            "head_repository_id": 1350077435,
+            "head_branch": "codex/admission-003-completion-003-publication-readback",
+            "head_sha": "6c98c99c342cc306cff150f4be4c551c1aeddd2a"
+          }
+        }
+      ]
+    },
+    "readback": {
+      "admission": false,
+      "archive_sha256": "d1f1f6815c4d31917af3bcad4a49caa27353d98013d98ced1cadb431364b3d66",
+      "artifact_id": 16229431688,
+      "commit_created": false,
+      "expected_tree": "f22108570a1da921814793ddae503590a213b89d",
+      "ref_mutated": false,
+      "request": {
+        "branch": "integration/cumulative-foundation-performance-closure-002",
+        "fresh_attempt": 1,
+        "fresh_run": 48178371924,
+        "phase": "stage-lfs",
+        "qualification_attempt": 1,
+        "qualification_run": 48178931548,
+        "repository": "techrote/cybersand",
+        "schema": "cybersand.admission003.exact-source-request.v1",
+        "source": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+        "tree": "009cde4ce9ccbf78ab95c74090cb088d5d1276bc"
+      },
+      "stage_attempt": 1,
+      "stage_run": 48185474628,
+      "stage_source": "dce0fde7fdaa88faf5fd3ebfe2e4543ed632a526",
+      "staged_payload_sha256": "01471745495ae1f569db4dce6092471b35b8fbdd421031cd2aef41686fc43752",
+      "status": "passed",
+      "tree_elements": [
+        {
+          "bytes": 132,
+          "mode": "100644",
+          "path": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+          "sha": "128d17ba42657da3faf7bdf545d891d0f1818e60",
+          "sha256": "817ad12a883531d3beb16b4cae4d7b85c03e8f886c74ce5cada3af856015e8a4",
+          "type": "blob"
+        },
+        {
+          "bytes": 132,
+          "mode": "100644",
+          "path": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+          "sha": "f4e04900a4876ef574b867bf9ce255a67a098785",
+          "sha256": "7a90bc1ab2d995f1f89b65ceb61955821f235f0c3cdde1bf6dd77ca69920308a",
+          "type": "blob"
+        },
+        {
+          "bytes": 961507,
+          "mode": "100644",
+          "path": "godot/addons/cybersand_native/runtime-provenance.json",
+          "sha": "c011430be79696be12368b7571414e138111e611",
+          "sha256": "5b02c514592a4f1a7a78efd68adff935f0dfde55fdff796dbf89eb4980236230",
+          "type": "blob"
+        },
+        {
+          "bytes": 958464,
+          "mode": "100644",
+          "path": "godot/addons/cybersand_native/runtime-provenance.linux.json",
+          "sha": "be486a3d0253cd9f473721e86125490b87154792",
+          "sha256": "913ffd92777b68a4a279ee22524c39a64c87bcea497bcf6e6d4e9b4207cf523e",
+          "type": "blob"
+        },
+        {
+          "bytes": 134,
+          "mode": "100644",
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+          "sha": "2ce64981f722dbbed2f9abebfb7046699a30df23",
+          "sha256": "f7e6a97f600bf04f6dd2abfc8e797af811026c9b10dbb4a4a805b03b0ae9e75f",
+          "type": "blob"
+        },
+        {
+          "bytes": 132,
+          "mode": "100644",
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+          "sha": "7c8f4a4b4e584d7c413c869404bf8191768aff7c",
+          "sha256": "60ad36628be7dcd6a50c8abd9d3277c38203339b9ac227c151508353691540a0",
+          "type": "blob"
+        },
+        {
+          "bytes": 993779,
+          "mode": "100644",
+          "path": "godot/addons/godot-rapier2d/runtime-provenance.linux.json",
+          "sha": "d11075cfee674882d884e8cd27e2ac49eebbfe15",
+          "sha256": "96f0e1c16a84a20c2165fb4279ff0bd26ecdf0f5c5e77f142c0ac5a2a5940272",
+          "type": "blob"
+        },
+        {
+          "bytes": 997107,
+          "mode": "100644",
+          "path": "godot/addons/godot-rapier2d/runtime-provenance.windows.json",
+          "sha": "fdfa6032ad21e16695099c96cb52eb4fe135886e",
+          "sha256": "b2cf9c98a0fd89ccce8188c063cd5bc4c92c5d4ad81544f57631d2eb1f4d64f7",
+          "type": "blob"
+        }
+      ]
+    }
+  },
+  "scope": {
+    "hosted_original_stage_archive_independently_downloaded_and_rehashed": true,
+    "hosted_exact_19_member_stage_population_verified": true,
+    "hosted_four_original_provenance_readers_executed": true,
+    "hosted_actual_four_lfs_binaries_rehashed": true,
+    "hosted_git_blob_and_tree_only": true,
+    "parent_still_owns_commit_ref_update": true,
+    "local_executor_available": false,
+    "local_zip_rehash_claimed": false,
+    "admission": false,
+    "physical_acceptance": false
+  },
+  "raw_logs": [
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/principal75-stage-147899569955.log",
+      "blob_sha": "7458b874ea0a36468dafbfbcc5f8dcae78398841",
+      "bytes": 216024,
+      "sha256": "3c084d06d817dbfea4a1e698ac8244eb008795a7961f02c2f00811bdf57527dd"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/principal75-observer-147904367122.log",
+      "blob_sha": "dd345ef8438804f343f485a7cbd3a6e88ced9217",
+      "bytes": 241473,
+      "sha256": "eb850400925acb588ab4c84e4f3a1bdba6cf1b4acf36cf50e49c0beefca65dae"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/principal75-activator-controls-147903895233.log",
+      "blob_sha": "5976381d8148e63420c52f11619e929cce203240",
+      "bytes": 206868,
+      "sha256": "41ee9f1b990bb4e3862229ea7bba161e7f0823f7e49166490e7dfb8a7dcbd43e"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/principal75-activator-dispatch-147904072846.log",
+      "blob_sha": "f960df4c7d5ff5ea52eba84942019a7832b5f34b",
+      "bytes": 203569,
+      "sha256": "88ef181ca06743e76e1a8bd7955914affcd8a869f91b10486237dcf6304a2b14"
+    }
+  ]
+}

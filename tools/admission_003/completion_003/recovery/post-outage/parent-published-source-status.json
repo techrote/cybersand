@@ -1,0 +1,233 @@
+{
+  "schema": "cybersand.completion003.parent-published-source-checkpoint.v1",
+  "observed_at": "2026-12-08 23:41:22 UTC",
+  "principal": {
+    "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+    "tree": "f22108570a1da921814793ddae503590a213b89d",
+    "parent": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+    "branch": "integration/cumulative-foundation-performance-closure-002",
+    "pr": 966,
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "disposition": "Experimental / Draft / HOLD",
+    "emission_experiment_included": false
+  },
+  "publication": {
+    "selected": {
+      "run": 48178931548,
+      "attempt": 1,
+      "success": 7,
+      "legitimate_skips": 1
+    },
+    "fresh": {
+      "run": 48178371924,
+      "attempt": 1,
+      "success": 9
+    },
+    "stage": {
+      "source": "dce0fde7fdaa88faf5fd3ebfe2e4543ed632a526",
+      "tree": "6b65651f4ee907f2d923877e356b5fd54346013c",
+      "run": 48185474628,
+      "attempt": 1,
+      "job": 147899569955,
+      "conclusion": "success",
+      "artifact": 16229431688,
+      "bytes": 1071641,
+      "sha256": "d1f1f6815c4d31917af3bcad4a49caa27353d98013d98ced1cadb431364b3d66"
+    },
+    "observer": {
+      "source": "6c98c99c342cc306cff150f4be4c551c1aeddd2a",
+      "run": 48186912092,
+      "attempt": 1,
+      "job": 147904367122,
+      "event": "workflow_dispatch",
+      "conclusion": "success",
+      "artifact": 16229836223,
+      "bytes": 1129490,
+      "sha256": "3f2cb3097fe9c2de0c30598dcd28ffc73aeed99fcda4bddb23bbc21a768eea48",
+      "natural_seconds": 44.349258523,
+      "watchdog_seconds": 4800,
+      "retired": true,
+      "parent_left_descendants": false,
+      "commit_created": false,
+      "ref_mutated": false
+    },
+    "parent_review": {
+      "all_eight_utf8_blobs_rehashed": true,
+      "actual_git_trees_read": 12,
+      "allowed_publication_paths": 8,
+      "actual_changed_paths": 6,
+      "unchanged_paths": "Both verified Rapier LFS pointers are unchanged; four provenance records and both native pointers changed.",
+      "published_at": "2026-12-08 23:33:28 UTC",
+      "artifact_download_rehash_by": "Independent genuine hosted observer; parent independently checked raw provider log, source/run/attempt, all eight Git blob bytes and tree frontier."
+    }
+  },
+  "final_source_qualification": {
+    "candidate_relay": {
+      "source": "d61470223e00d2e985e4293048235ac698f2fcb1",
+      "run": 48188159311,
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    "full": {
+      "run": 48188490691,
+      "attempt": 1,
+      "status": "in_progress"
+    },
+    "focused": {
+      "run": 48188499907,
+      "attempt": 1,
+      "status": "in_progress"
+    },
+    "presentation": {
+      "run": 48188507792,
+      "attempt": 1,
+      "status": "in_progress"
+    },
+    "full_history": {
+      "run": 48188516016,
+      "attempt": 1,
+      "status": "in_progress",
+      "scope": "Original experimental transport; 106/212 is separately scoped from ordinary application."
+    },
+    "fresh": {
+      "run": 48188525500,
+      "attempt": 1,
+      "status": "queued"
+    },
+    "issue49": {
+      "run": 48188534392,
+      "attempt": 1,
+      "status": "in_progress"
+    },
+    "manual_docs": {
+      "run": 48188547934,
+      "attempt": 1,
+      "status": "queued"
+    },
+    "scoped": {
+      "run": 48188171570,
+      "attempt": 1,
+      "status": "in_progress"
+    },
+    "committed_checkout": {
+      "run": 48187826324,
+      "attempt": 1,
+      "status": "in_progress"
+    },
+    "art": {
+      "run": 48187855523,
+      "attempt": 1,
+      "status": "in_progress"
+    },
+    "selection": {
+      "relay_source": "13b64889d84ad0134323c2a2c4c50cf347e6519b",
+      "relay_tree": "fac842e9811059640ada2b2679f97c3473c934db",
+      "armed_at": "2026-12-08 23:39:23 UTC",
+      "status": "Actual selection run not yet independently inventoried in this snapshot"
+    },
+    "scientific_columns": {
+      "status": "Required; minimal original-workflow transport addition under review, not armed."
+    },
+    "physical": {
+      "status": "Unexecuted; owner hardware unavailable."
+    }
+  },
+  "retained_failures": {
+    "source75_focused": {
+      "run": 48177857645,
+      "success": 5,
+      "failure": 2,
+      "skipped": 1,
+      "water_seconds": 107.839,
+      "mature_seconds": 1200.039
+    },
+    "source75_art": {
+      "run": 48177883784,
+      "success": 2,
+      "failure": 2,
+      "reason": "Correct stale native/src/world.cpp publication refusal before application."
+    },
+    "matched_windows_mature": {
+      "run": 48159162843,
+      "source": "a229d7a6c905b62aff701544b12a0c16e6b9e411",
+      "four_original1200_timeouts": true,
+      "comparison": null
+    },
+    "historical_nativeN_full": {
+      "run": 48157460753,
+      "source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "total_jobs": 109,
+      "success": 104,
+      "failure": 2,
+      "skipped": 3,
+      "scope": "Original Mature/Megaflora natural passes at this source are not source75 or P qualification."
+    },
+    "dated_science": "Original 47-spill golden/policy-hash failures remain failed; no oracle/hash waiver."
+  },
+  "emission": {
+    "branch": "codex/admission-003-completion-003-emission-target",
+    "latest_source": "453a9605d4add0d9388e703dd6aa1d536ff15dab",
+    "tree": "18c38aa4ded3f322c55b61516c10ca0ab2bafa37",
+    "run": 48188139313,
+    "default_enabled": false,
+    "selected": false,
+    "prior57fa": {
+      "status": "Failed actual Main terminal-retirement assertion; original125 not reached.",
+      "component": {
+        "checks": 1505,
+        "rows": 84,
+        "raw_frames": 336,
+        "pixel_parity": "Exact original first/steady readback"
+      },
+      "actual_main": {
+        "rows": 2,
+        "nonzero_hdr": true,
+        "exact_literal_retained": true,
+        "generation": [
+          3,
+          4
+        ],
+        "fills": [
+          1,
+          2
+        ],
+        "texture_replacement": "Both current/previous slot RIDs changed by exchanging the existing pair, not allocating two new textures."
+      }
+    },
+    "correction": "Irreversible terminal retirement, independently reviewed helper-only production change; factories, enable, guard, returned callback and late signals cannot rearm.",
+    "pending": "Actual corrected controls, original125, genuine pending-Step cancellation, original Mature1200 balanced end-to-end evidence; none claimed passed."
+  },
+  "owner": {
+    "helper_source": "88f026e1c88cb0242cf12cdb27e680a51eef309b",
+    "tree": "d6dd50522b3bf978341dd85dd33516901e97ee4c",
+    "run": 48188218160,
+    "attempt": 1,
+    "audit_job": 147908810372,
+    "checks": 53,
+    "conclusion": "Audit passed; two legitimate unarmed generation/review skips",
+    "pins_present": false,
+    "kit_generated": false,
+    "physical_acceptance": false,
+    "route_count": 21,
+    "scope": "Original unchanged one-batch route; final P fresh evaluator and generic native producer are required before generation."
+  },
+  "capabilities": {
+    "local_executor": "Unavailable; one read-only recheck after two hours at23:38 returned Selected environment unavailable. No local post-outage extraction/hash/build claims.",
+    "github_hosted_execution": true
+  },
+  "recovery": {
+    "prior_full_J_sha256": "01e6496f3c5ad0eacb8546b571499744c8709eea79eff5ce7200da65f76b9247",
+    "prior_J_scope": "Pre-outage G/frozen21:18, unchanged.",
+    "last_independent_delta": {
+      "run": 48181488330,
+      "source": "d3222bcfe0fdf40bf0c19d59ab043ec1aafdaa1e",
+      "artifact": 16227590783,
+      "outer_sha256": "48010e67766766f4f7440336a86a233aa1b9b7ad4bec319dacd398e9d6eaf221",
+      "inner_sha256": "417857f04d541661392915fc39f3967e900be605cacf333e0d9e88b43759eb3f",
+      "scope": "80 evidence files frozen15f; does not contain this later publication/owner/emission progress."
+    },
+    "parent_evidence_base": "3d218c67f290a64d972921e93b6ac4159c118687"
+  }
+}

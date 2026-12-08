@@ -1,0 +1,247 @@
+{
+  "schema": "cybersand.emission-target.first-parser-failure-and-exact-fixture-correction.v1",
+  "failed_source": "d67f64fc809b8d6712a9eb2431f923c2bfac7bf8",
+  "failed_tree": "8625707c51de5508d4956a71aa86a517a44f2bef",
+  "run": 48181110242,
+  "attempt": 1,
+  "job": 147887242876,
+  "failure": {
+    "classification": "additive GDScript fixture type-inference error before component/Main execution",
+    "message": "Cannot infer the type of \"equal\" variable because the value doesn't have a set type.",
+    "path": "godot/tests/probe_emission_target_reuse.gd",
+    "line": 210,
+    "parser_watchdog_seconds": 300,
+    "elapsed_seconds": 0.312,
+    "exit": 1,
+    "original_supervisor_verdict": "failed",
+    "import_completed_before_parser": true,
+    "component_executed": false,
+    "main_executed": false
+  },
+  "raw_log": {
+    "blob": "43c29a4c26ad4b68eed18714f98a29a337fe992f",
+    "bytes": 350179,
+    "sha256": "ecadbab1fb9a55f6a0cdd078afa611b2bf0b2da49583524db52ae97f17857fbe"
+  },
+  "provider_job": {
+    "id": 147887242876,
+    "run_id": 48181110242,
+    "workflow_name": "Admission 003 isolated immutable emission target correctness",
+    "head_branch": "codex/admission-003-completion-003-emission-target",
+    "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48181110242",
+    "run_attempt": 1,
+    "node_id": "CR_kwDOUHiL-88AAAAibsQ-fA",
+    "head_sha": "d67f64fc809b8d6712a9eb2431f923c2bfac7bf8",
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/147887242876",
+    "html_url": "https://github.com/techrote/cybersand/actions/runs/48181110242/job/147887242876",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-08T22:58:49Z",
+    "started_at": "2026-12-08T22:58:52Z",
+    "completed_at": "2026-12-08T23:00:20Z",
+    "name": "Actual opt-in emission target and Main correctness",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-08T22:58:52Z",
+        "completed_at": "2026-12-08T22:58:54Z"
+      },
+      {
+        "name": "Preserve source text and long paths",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-08T22:58:54Z",
+        "completed_at": "2026-12-08T22:58:54Z"
+      },
+      {
+        "name": "Check out exact candidate and immutable controls",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-08T22:58:54Z",
+        "completed_at": "2026-12-08T22:59:43Z"
+      },
+      {
+        "name": "Select Python 3.12",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-08T22:59:43Z",
+        "completed_at": "2026-12-08T22:59:43Z"
+      },
+      {
+        "name": "Install pinned original audit dependencies",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-08T22:59:43Z",
+        "completed_at": "2026-12-08T22:59:48Z"
+      },
+      {
+        "name": "Download official pinned Windows Godot",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-08T22:59:48Z",
+        "completed_at": "2026-12-08T22:59:49Z"
+      },
+      {
+        "name": "Download exact same-run Windows candidate",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-12-08T22:59:49Z",
+        "completed_at": "2026-12-08T22:59:50Z"
+      },
+      {
+        "name": "Download exact same-run Rapier payload",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8,
+        "started_at": "2026-12-08T22:59:50Z",
+        "completed_at": "2026-12-08T22:59:51Z"
+      },
+      {
+        "name": "Authenticate source-built native and retained production Rapier",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9,
+        "started_at": "2026-12-08T22:59:51Z",
+        "completed_at": "2026-12-08T22:59:51Z"
+      },
+      {
+        "name": "Execute parser exact HDR lifetime and actual Main controls",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 10,
+        "started_at": "2026-12-08T22:59:51Z",
+        "completed_at": "2026-12-08T23:00:16Z"
+      },
+      {
+        "name": "Retain complete correctness observations and original failures",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11,
+        "started_at": "2026-12-08T23:00:16Z",
+        "completed_at": "2026-12-08T23:00:17Z"
+      },
+      {
+        "name": "Post Select Python 3.12",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 21,
+        "started_at": "2026-12-08T23:00:17Z",
+        "completed_at": "2026-12-08T23:00:17Z"
+      },
+      {
+        "name": "Post Check out exact candidate and immutable controls",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 22,
+        "started_at": "2026-12-08T23:00:17Z",
+        "completed_at": "2026-12-08T23:00:19Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 23,
+        "started_at": "2026-12-08T23:00:19Z",
+        "completed_at": "2026-12-08T23:00:19Z"
+      }
+    ],
+    "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/147887242876",
+    "labels": [
+      "windows-2022"
+    ],
+    "runner_id": 1000204073,
+    "runner_name": "GitHub Actions 1000204073",
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions"
+  },
+  "artifact": {
+    "id": 16228156488,
+    "node_id": "MDg6QXJ0aWZhY3QxNjIyODE1NjQ4OA==",
+    "name": "emission-target-controls-d67f64fc809b8d6712a9eb2431f923c2bfac7bf8-48181110242-1",
+    "size_in_bytes": 122259,
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16228156488",
+    "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16228156488/zip",
+    "expired": false,
+    "digest": "sha256:3308c3433f274015219fd6ce9f00be2af66144b144b5416d2ad43733a2366300",
+    "created_at": "2026-12-08T23:00:17Z",
+    "updated_at": "2026-12-08T23:00:17Z",
+    "expires_at": "2027-03-08T22:53:18Z",
+    "workflow_run": {
+      "id": 48181110242,
+      "repository_id": 1350077435,
+      "head_repository_id": 1350077435,
+      "head_branch": "codex/admission-003-completion-003-emission-target",
+      "head_sha": "d67f64fc809b8d6712a9eb2431f923c2bfac7bf8"
+    }
+  },
+  "historical_successes": {
+    "source_audit19": true,
+    "native_producer": true,
+    "original_default_off_emission44": true,
+    "experimental106_212": "still running at this snapshot"
+  },
+  "correction": {
+    "source": "8a1f0de4a872f196f04b3c7d81d57b89a8fa4626",
+    "tree": "7ab6c3edfbf8712baae80407242a17ced507e038",
+    "parent": "d67f64fc809b8d6712a9eb2431f923c2bfac7bf8",
+    "changed_files": [
+      {
+        "path": "godot/tests/probe_emission_target_reuse.gd",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fb8851077aec72484a485af14840187bd28f373f",
+        "bytes": 20888,
+        "sha256": "b9f9134f008b0ed50ec7c2980d59fbeb881890639bf562de8e79b17791382bd1",
+        "change": {
+          "from": "var equal :=",
+          "to": "var equal: bool ="
+        }
+      },
+      {
+        "path": "godot/tests/probe_emission_target_main.gd",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8af126fc334328f57bbab1bfe6f741e654f48c13",
+        "bytes": 10503,
+        "sha256": "7781314499f5d914097808c6ca5e6ac52f3e52d5715809e60ffe65ffcec87d0b",
+        "change": {
+          "from": "var exact :=",
+          "to": "var exact: bool ="
+        }
+      }
+    ],
+    "api_patches": [
+      {
+        "path": "godot/tests/probe_emission_target_main.gd",
+        "additions": 1,
+        "deletions": 1,
+        "patch": "@@ -88,7 +88,7 @@ func actual_main_row(name: String) -> bool:\n \tvar cached: Image = await hdr.read(host.glow_viewport.get_texture(), size)\n \tvar a := raw_frame(name + \"-literal\", literal)\n \tvar b := raw_frame(name + \"-retained\", cached)\n-\tvar exact := not a.is_empty() and not b.is_empty() and a.sha256 == b.sha256 and a.bytes == b.bytes\n+\tvar exact: bool = not a.is_empty() and not b.is_empty() and a.sha256 == b.sha256 and a.bytes == b.bytes\n \tcheck(exact, \"actual Main nonzero returned emission exactly equals literal scheduling\")\n \tcheck(not a.is_empty() and bool(a.get(\"positive\",false)), \"actual172 source contributes nonzero light\")\n \tcheck(host.glow_enabled and host.glow_overlay.visible \\"
+      },
+      {
+        "path": "godot/tests/probe_emission_target_reuse.gd",
+        "additions": 1,
+        "deletions": 1,
+        "patch": "@@ -207,7 +207,7 @@ func capture_pair(name: String, stage: String) -> Dictionary:\n \tvar candidate_image: Image = await hdr.read(candidate.viewport.get_texture(), candidate.viewport.size)\n \tvar a := save_frame(name, \"literal\", stage, reference_image)\n \tvar b := save_frame(name, \"reuse\", stage, candidate_image)\n-\tvar equal := not a.is_empty() and not b.is_empty() and a.sha256 == b.sha256 \\\n+\tvar equal: bool = not a.is_empty() and not b.is_empty() and a.sha256 == b.sha256 \\\n \t\tand a.bytes == b.bytes and a.size == b.size\n \tcheck(equal, \"exact first/steady returned HDR equality: \" + name + \"/\" + stage)\n \tcandidate.viewport.render_target_update_mode = mode"
+      }
+    ],
+    "production_bytes_changed": false,
+    "assertions_or_populations_changed": false,
+    "independent_source_review": "S2 confirms the two explicit bool annotations preserve all operands/predicates; parent approved exact two-file correction",
+    "lease_and_tree_readback_passed": true,
+    "new_run": 48182924745,
+    "new_attempt": 1,
+    "new_runtime_outcome": "pending"
+  },
+  "admission": false,
+  "performance_claim": false,
+  "pending_native_cancellation_proved": false
+}
