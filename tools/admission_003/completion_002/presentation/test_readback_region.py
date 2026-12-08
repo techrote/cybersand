@@ -26,8 +26,8 @@ def valid():
             value["palette"] = {
                 "variant": "angle_bounded_crossfade", "program_specialization": "none",
                 "absent_material_families": 0, "source_bound": True, "source_file_bound": True,
-                "source_sha256": "8f8c6021b259f9e5eddf2ddbd463796951cf8d13f5295e5b2d8da7b934a67349",
-                "variant_sha256": "eba0fa886aaa011824cb8d9500fe9b3222ce5352a3a18e32a732253a91525268"}
+                "source_sha256": "6d5e0b31463860892bf3bb43d1a329c4c1f5e1fce4df9dd1ad31917df62c0e60",
+                "variant_sha256": "9c52bb8f36ebde1875d500f48ace457935e5c51e88c48043aa48a76b30503363"}
             value["palette_cache"].update(active=active, reason="static_region_reused" if active else "direct_path_cheaper_or_capacity")
             value["region"] = {"active": active, "pending_draw": False, "halo": 8,
                 "max_storage_texels": 1048576, "logical_size": [1024, 468] if active else [0, 0],

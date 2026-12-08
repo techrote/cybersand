@@ -505,3 +505,15 @@ artist-authored assets or an appearance graph compiled into bounded programs.
 Current profiles are authored in GDScript. No general graph editor, serialized
 graph schema, orientation channel, or compiler exists. Final HDR/downsample/
 animation policy remains open until visual and performance evidence supports it.
+
+## Isolated fragment-time selection (8 December 2026)
+
+The current mission separately investigates an ANGLE-only scalar selection at
+fragment entry. It retains the original TIME/override ternary and all62 finish
+call sites, with no vertex work or change to native OpenGL effective source.
+Actual retained DXBC shows repeated selections of the same two immutable draw
+inputs; a compiler benefit remains unqualified. The exact source proof, frozen
+reference, 18-job qualification route and additive live scalar controls
+are recorded in [FRAGMENT-TIME](../../tools/admission_003/completion_003/presentation/FRAGMENT-TIME.md).
+This isolated candidate is Experimental / Draft / HOLD and changes no admitted
+production policy or numerical, readiness or physical requirement.

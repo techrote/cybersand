@@ -96,8 +96,17 @@ uniform float vapour_trail_strength = 0.0;
 // their own bounded finishes and must not enter building extent/relief probes.
 const int LAST_MATERIAL_ID = 131;
 
+#ifdef CYBER_BOUNDED_CROSSFADE
+// Assigned once at fragment entry. Godot lowers this to fragment-local storage,
+// not a vertex output; all finish calls read the same original scalar choice.
+varying float fragment_presentation_time;
+#endif
 float presentation_time() {
+#ifdef CYBER_BOUNDED_CROSSFADE
+	return fragment_presentation_time;
+#else
 	return presentation_time_override >= 0.0 ? presentation_time_override : TIME;
+#endif
 }
 
 // Oil's wave phase rate in cycles per second. Decorative presentation phase,
@@ -3346,6 +3355,9 @@ vec4 material_side_colour(sampler2D side_texture, vec2 logical_pixel) {
 #endif
 
 void fragment() {
+#ifdef CYBER_BOUNDED_CROSSFADE
+	fragment_presentation_time = presentation_time_override >= 0.0 ? presentation_time_override : TIME;
+#endif
 	bool inside_view;
 	vec2 continuous_world_pixel;
 	vec2 cache_storage_pixel = vec2(0.0);
