@@ -1,0 +1,64 @@
+{
+  "schema": "cybersand.completion003.post-outage-pins.v1",
+  "repository": "techrote/cybersand",
+  "workflow_path": ".github/workflows/admission-003-completion-003-recovery.yml",
+  "workflow_branch": "codex/admission-003-completion-003-recovery",
+  "base": {
+    "commit": "42a4b55a0b338343828af2b3d6aa4424dd03cacb",
+    "tree": "caf3582411574edf0676711acf48a93612afc352"
+  },
+  "native_n": {
+    "commit": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+    "tree": "93d62fc4cb7436d8690ed5b91daaa82dd3882b71"
+  },
+  "heads": {
+    "selection": {
+      "commit": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+      "tree": "009cde4ce9ccbf78ab95c74090cb088d5d1276bc"
+    },
+    "fresh_dispatch": {
+      "commit": "6a569410a86e46730b327c9b19a5f890bf8f8adf",
+      "tree": "d2a55752244d6cbac4a69aea08090fe7458e9cec"
+    },
+    "evidence": {
+      "commit": "50bb2efa7fac5fa355a514e905212fe6446b3725",
+      "tree": "08639cadcc8ef951ee7b862b705da9e3b5e53397"
+    }
+  },
+  "evidence_prefix": "tools/admission_003/completion_003/recovery/post-outage/",
+  "evidence_file_count": 51,
+  "recovery_j": {
+    "bytes": 246726112,
+    "sha256": "01e6496f3c5ad0eacb8546b571499744c8709eea79eff5ce7200da65f76b9247",
+    "manifest_sha256": "08de78a4b1d8c44703a1ae28ba73c7873724f82154f77111dcd73b3a6c38f9e4",
+    "files": 12966,
+    "evidence_files": 12332,
+    "heads": 53,
+    "library_file_id": "libfile_afc9cb58cfc08191941314db213bc61f",
+    "library_version": 6,
+    "included_in_delta": false,
+    "reauthenticated_by_delta": false
+  },
+  "limits": {
+    "archive_bytes": 268435456,
+    "expanded_bytes": 536870912,
+    "members": 8192,
+    "command_seconds": 900,
+    "package_seconds": 1800,
+    "review_seconds": 1800,
+    "provider_read_seconds": 540
+  },
+  "claims": {
+    "application_execution": false,
+    "native_build": false,
+    "admission": false,
+    "physical_acceptance": false,
+    "runtime_lfs_payloads_included": false,
+    "private_recovery_j_heads_recreated": false,
+    "later_terminal_observations": "Excluded unless explicitly present in frozen evidence50bb. Prior evidence6d887 remains unchanged. This is a dated recovery delta, not a latest-status report."
+  },
+  "previous_evidence": {
+    "commit": "6d8874094796133ad9bb8547da2a47504718ff8d",
+    "tree": "47ad24250276c9e5c156b89f675a84201a9a6dcc"
+  }
+}

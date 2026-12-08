@@ -1,0 +1,126 @@
+name: Admission003 post-outage recovery delta
+on:
+  push:
+    branches: [codex/admission-003-completion-003-recovery]
+    paths:
+      - '.github/workflows/admission-003-completion-003-recovery.yml'
+      - 'tools/admission_003/completion_003/recovery/pack_post_outage.py'
+      - 'tools/admission_003/completion_003/recovery/test_pack_post_outage.py'
+      - 'tools/admission_003/completion_003/recovery/post_outage_pins.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: completion003-recovery-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  produce-delta:
+    name: Produce recovery delta
+    runs-on: ubuntu-24.04
+    # 56 declared step minutes; no application or native-build watchdog is used.
+    timeout-minutes: 60
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+      artifact_digest: ${{ steps.upload.outputs.artifact-digest }}
+      producer_attempt: ${{ steps.identity.outputs.producer_attempt }}
+      producer_source: ${{ steps.identity.outputs.producer_source }}
+    steps:
+      - name: Preserve exact source bytes
+        timeout-minutes: 1
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        timeout-minutes: 10
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            .github/workflows
+            tools/ci
+            tools/admission_003/completion_003/recovery
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        timeout-minutes: 1
+        with:
+          python-version: '3.12'
+      - name: Exercise corruption, custody and real prerequisite refusals
+        timeout-minutes: 3
+        run: python -B -m unittest discover -s tools/admission_003/completion_003/recovery -p test_pack_post_outage.py -v
+      - name: Audit provider policy and source formatting
+        timeout-minutes: 1
+        run: |
+          python -B tools/ci/check_ci_provider_policy.py
+          git diff --check
+      - name: Record actual producer identity
+        id: identity
+        timeout-minutes: 1
+        run: |
+          printf 'producer_attempt=%s\nproducer_source=%s\n' "$GITHUB_RUN_ATTEMPT" "$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+      - name: Package fixed sources and restore against G
+        timeout-minutes: 34
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          python -B tools/admission_003/completion_003/recovery/pack_post_outage.py
+          package --expected-source "$GITHUB_SHA" --output build/post-outage-delta
+      - name: Upload recovery bytes and literal producer status
+        id: upload
+        if: always()
+        timeout-minutes: 5
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: completion003-recovery-delta-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/post-outage-delta/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 90
+  review-delta:
+    name: Independently acquire and restore recovery delta
+    needs: produce-delta
+    runs-on: ubuntu-24.04
+    # 54 declared step minutes. The inner shared review allowance is 30 minutes,
+    # including the original bounded 540-second provider-read allowance.
+    timeout-minutes: 60
+    steps:
+      - name: Preserve exact source bytes
+        timeout-minutes: 1
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        timeout-minutes: 10
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            .github/workflows
+            tools/ci
+            tools/admission_003/completion_003/recovery
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        timeout-minutes: 1
+        with:
+          python-version: '3.12'
+      - name: Independently exercise source and archive refusals
+        timeout-minutes: 3
+        run: python -B -m unittest discover -s tools/admission_003/completion_003/recovery -p test_pack_post_outage.py -v
+      - name: Acquire exact provider artifact and independently recover
+        timeout-minutes: 34
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRODUCER_ID: ${{ needs.produce-delta.outputs.artifact_id }}
+          PRODUCER_DIGEST: ${{ needs.produce-delta.outputs.artifact_digest }}
+          PRODUCER_ATTEMPT: ${{ needs.produce-delta.outputs.producer_attempt }}
+          PRODUCER_SOURCE: ${{ needs.produce-delta.outputs.producer_source }}
+        run: |
+          test "$PRODUCER_SOURCE" = "$GITHUB_SHA"
+          python -B tools/admission_003/completion_003/recovery/pack_post_outage.py review --expected-source "$GITHUB_SHA" --artifact-id "$PRODUCER_ID" --upload-digest "$PRODUCER_DIGEST" --producer-attempt "$PRODUCER_ATTEMPT" --output build/post-outage-review
+      - name: Retain independent provider and extraction receipts
+        if: always()
+        timeout-minutes: 5
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: completion003-recovery-review-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/post-outage-review/report/
+          if-no-files-found: error
+          retention-days: 90

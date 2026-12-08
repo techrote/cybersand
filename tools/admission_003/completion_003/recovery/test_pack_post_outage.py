@@ -1,0 +1,438 @@
+#!/usr/bin/env python3
+"""Meaningful refusal and real-Git recovery controls for the post-outage delta."""
+import copy
+import io
+import json
+import os
+from pathlib import Path
+import stat
+import subprocess
+import tempfile
+import unittest
+from unittest.mock import patch
+import zipfile
+
+import pack_post_outage as target
+
+
+LIMITS = {"archive_bytes": 8 * 1024 * 1024, "expanded_bytes": 16 * 1024 * 1024,
+          "members": 1000, "package_seconds": 120, "review_seconds": 120,
+          "provider_read_seconds": 30, "command_seconds": 30}
+
+
+def zip_bytes(entries):
+    stream = io.BytesIO()
+    with zipfile.ZipFile(stream, "w") as archive:
+        for name, data, mode in entries:
+            info = zipfile.ZipInfo(name)
+            info.create_system = 3
+            info.external_attr = mode << 16
+            archive.writestr(info, data)
+    return stream.getvalue()
+
+
+class ArchiveControls(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.pins = {"limits": LIMITS}
+
+    def archive(self, entries):
+        path = self.root / "input.zip"
+        path.write_bytes(zip_bytes(entries))
+        return path
+
+    def sealed(self):
+        stage = self.root / "stage"
+        stage.mkdir()
+        target.add_file(stage, "a/value.bin", b"\0one\xff", 0o755)
+        target.add_file(stage, "b.txt", b"two\n")
+        path = self.root / "sealed.zip"
+        digest = target.seal_zip(stage, path, self.pins)
+        return path, digest
+
+    def rewrite(self, path, change):
+        with zipfile.ZipFile(path) as archive:
+            rows = [(item.filename, archive.read(item), item.external_attr >> 16)
+                    for item in archive.infolist()]
+        rows = change(rows)
+        path.write_bytes(zip_bytes(rows))
+
+    def test_safe_regular_paths(self):
+        for name in ("source/native/world.cpp", "a-b/value_2.json", "Unicode/alpha-\u03b1.txt"):
+            self.assertEqual(target.safe_name(name), name)
+
+    def test_unsafe_paths_refused(self):
+        for name in ("../x", "/x", "a//x", "a/./x", "a/../x", r"a\x", "C:x",
+                     "a\0x", "CON", "x/NUL.txt", "a.", "a ", "a/\nvalue"):
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                target.safe_name(name)
+
+    def test_duplicate_json_refused(self):
+        with self.assertRaisesRegex(ValueError, "Duplicate JSON"):
+            target.strict_json('{"x":1,"x":2}')
+
+    def test_zip_symlink_refused(self):
+        path = self.archive([("link", b"../outside", stat.S_IFLNK | 0o777)])
+        with zipfile.ZipFile(path) as archive, self.assertRaisesRegex(ValueError, "Nonregular"):
+            target.validate_members(archive, LIMITS)
+
+    def test_zip_directory_refused(self):
+        path = self.archive([("directory/", b"", stat.S_IFDIR | 0o755)])
+        with zipfile.ZipFile(path) as archive, self.assertRaises(ValueError):
+            target.validate_members(archive, LIMITS)
+
+    def test_case_alias_refused(self):
+        path = self.archive([("A", b"x", stat.S_IFREG | 0o644),
+                             ("a", b"x", stat.S_IFREG | 0o644)])
+        with zipfile.ZipFile(path) as archive, self.assertRaisesRegex(ValueError, "case-aliased"):
+            target.validate_members(archive, LIMITS)
+
+    def test_file_directory_collision_refused(self):
+        path = self.archive([("a", b"x", stat.S_IFREG | 0o644),
+                             ("a/b", b"x", stat.S_IFREG | 0o644)])
+        with zipfile.ZipFile(path) as archive, self.assertRaisesRegex(ValueError, "collision"):
+            target.validate_members(archive, LIMITS)
+
+    def test_case_folded_file_directory_collision_refused(self):
+        path = self.archive([("A", b"x", stat.S_IFREG | 0o644),
+                             ("a/b", b"x", stat.S_IFREG | 0o644)])
+        with zipfile.ZipFile(path) as archive, self.assertRaisesRegex(ValueError, "collision"):
+            target.validate_members(archive, LIMITS)
+
+    def test_member_and_expansion_bounds(self):
+        path = self.archive([("a", b"xx", stat.S_IFREG | 0o644),
+                             ("b", b"yy", stat.S_IFREG | 0o644)])
+        with zipfile.ZipFile(path) as archive:
+            with self.assertRaisesRegex(ValueError, "member count"):
+                target.validate_members(archive, {**LIMITS, "members": 1})
+            with self.assertRaisesRegex(ValueError, "expansion"):
+                target.validate_members(archive, {**LIMITS, "expanded_bytes": 3})
+
+    def test_real_round_trip_bytes_modes_and_manifest(self):
+        path, digest = self.sealed()
+        result = target.extract_verified(path, self.root / "restored", digest, self.pins,
+                                         target.Deadline(30))
+        self.assertEqual(len(result["files"]), 2)
+        self.assertEqual((self.root / "restored/a/value.bin").read_bytes(), b"\0one\xff")
+        self.assertEqual(stat.S_IMODE((self.root / "restored/a/value.bin").stat().st_mode), 0o755)
+
+    def test_manifest_digest_refusal(self):
+        path, _ = self.sealed()
+        with self.assertRaisesRegex(ValueError, "Manifest digest"):
+            target.extract_verified(path, self.root / "restored", "0" * 64, self.pins,
+                                    target.Deadline(30))
+        self.assertFalse((self.root / "restored").exists())
+
+    def test_tampered_member_refusal(self):
+        path, digest = self.sealed()
+        self.rewrite(path, lambda rows: [(n, b"bad" if n == "b.txt" else d, m) for n, d, m in rows])
+        with self.assertRaisesRegex(ValueError, "Extracted bytes"):
+            target.extract_verified(path, self.root / "restored", digest, self.pins,
+                                    target.Deadline(30))
+
+    def test_mode_refusal(self):
+        path, digest = self.sealed()
+        self.rewrite(path, lambda rows: [(n, d, stat.S_IFREG | 0o644 if n == "a/value.bin" else m)
+                                        for n, d, m in rows])
+        with self.assertRaisesRegex(ValueError, "mode differ"):
+            target.extract_verified(path, self.root / "restored", digest, self.pins,
+                                    target.Deadline(30))
+
+    def test_missing_and_extra_members_refused(self):
+        for mutation in ("missing", "extra"):
+            with self.subTest(mutation=mutation):
+                sub = self.root / mutation
+                sub.mkdir()
+                stage = sub / "stage"
+                stage.mkdir()
+                target.add_file(stage, "file", b"value")
+                path = sub / "delta.zip"
+                digest = target.seal_zip(stage, path, self.pins)
+                self.rewrite(path, lambda rows: rows[:-1] if mutation == "missing" else
+                             rows + [("extra", b"x", stat.S_IFREG | 0o644)])
+                with self.assertRaises(ValueError):
+                    target.extract_verified(path, sub / "out", digest, self.pins,
+                                            target.Deadline(30))
+
+    def test_duplicate_manifest_path_refused(self):
+        path, _ = self.sealed()
+        with zipfile.ZipFile(path) as archive:
+            data = target.strict_json(archive.read("manifest.json"))
+        data["files"][1] = copy.deepcopy(data["files"][0])
+        encoded = target.encoded(data)
+        self.rewrite(path, lambda rows: [(n, encoded if n == "manifest.json" else d, m)
+                                        for n, d, m in rows])
+        with self.assertRaisesRegex(ValueError, "Invalid manifest"):
+            target.extract_verified(path, self.root / "out", target.sha(encoded), self.pins,
+                                    target.Deadline(30))
+
+    def test_existing_destination_refused(self):
+        path, digest = self.sealed()
+        (self.root / "out").mkdir()
+        with self.assertRaisesRegex(ValueError, "destination exists"):
+            target.extract_verified(path, self.root / "out", digest, self.pins,
+                                    target.Deadline(30))
+
+    def test_deadline_is_shared_and_expired(self):
+        with patch.object(target.time, "monotonic", side_effect=[10, 12]):
+            deadline = target.Deadline(1)
+            with self.assertRaisesRegex(ValueError, "deadline exhausted"):
+                deadline.remaining()
+
+    def test_git_environment_has_no_hidden_object_or_token_route(self):
+        with patch.dict(os.environ, {"GIT_ALTERNATE_OBJECT_DIRECTORIES": "/hidden",
+                                    "GIT_OBJECT_DIRECTORY": "/hidden2",
+                                    "GIT_CONFIG_COUNT": "5", "GH_TOKEN": "secret"}):
+            env = target.git_env()
+            self.assertNotIn("GIT_ALTERNATE_OBJECT_DIRECTORIES", env)
+            self.assertNotIn("GIT_OBJECT_DIRECTORY", env)
+            self.assertNotIn("GIT_CONFIG_VALUE_0", env)
+            self.assertEqual(env["GIT_ALLOW_PROTOCOL"], "file")
+            self.assertEqual(env["GIT_NO_LAZY_FETCH"], "1")
+            network = target.git_env(network=True)
+            self.assertEqual(network["GIT_CONFIG_KEY_0"], "http.https://github.com/.extraheader")
+
+
+class GitRecoveryControls(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.repo = self.root / "author"
+        self.repo.mkdir()
+        self.deadline = target.Deadline(120)
+        self.git_text("init", ".")
+        self.git_text("config", "user.name", "Recovery fixture")
+        self.git_text("config", "user.email", "fixture@example.invalid")
+        self.write("keep.txt", b"base\n")
+        self.write("remove.bin", b"\0base\xff")
+        self.write("script.sh", b"#!/bin/sh\nexit 0\n")
+        base = self.commit("base")
+        self.write("native.cpp", b"native change\n")
+        native = self.commit("native")
+        self.write("keep.txt", b"changed\n")
+        (self.repo / "remove.bin").unlink()
+        (self.repo / "script.sh").chmod(0o755)
+        self.write("pointer", b"version https://git-lfs.github.com/spec/v1\n"
+                              b"oid sha256:" + b"a" * 64 + b"\nsize 123\n")
+        selection = self.commit("selection")
+        self.write("dispatch.py", b"source-bound dispatcher\n")
+        fresh = self.commit("fresh")
+        self.git_text("checkout", "--detach", base)
+        self.write("evidence/first.json", b'{"failed":true}\n')
+        previous = self.commit("previous evidence")
+        self.write("evidence/second.json", b'{"scope":"new snapshot"}\n')
+        evidence = self.commit("evidence")
+        self.write("packer.py", b"read-only packer\n")
+        packer = self.commit("packer")
+        def row(source):
+            return {"commit": source, "tree": target.commit_tree(self.repo, self.deadline, source)}
+        self.pins = {"repository": "techrote/cybersand", "base": row(base),
+                     "native_n": row(native), "previous_evidence": row(previous),
+                     "heads": {"selection": row(selection), "fresh_dispatch": row(fresh),
+                               "evidence": row(evidence)}, "limits": LIMITS}
+        self.observer = {"commit": packer, "tree": row(packer)["tree"],
+                         "run_id": 1, "run_attempt": 1, "event": "push",
+                         "workflow_path": "fixture.yml", "branch": "fixture"}
+        self.stage = self.root / "stage"
+        self.stage.mkdir()
+        self.records = [target.export_delta(self.repo, self.deadline, self.stage, *entry, LIMITS)
+                        for entry in target.expected_deltas(self.pins, {"observer": self.observer})]
+        heads = {**self.pins["heads"], "packer": row(packer)}
+        identity = {"schema": "cybersand.completion003.recovery-delta-identity.v1",
+                    "repository": "techrote/cybersand", "observer": self.observer,
+                    "base": self.pins["base"], "heads": heads}
+        target.add_file(self.stage, "pins.json", target.encoded(self.pins))
+        target.add_file(self.stage, "identity.json", target.encoded(identity))
+        target.make_bundle(self.repo, self.deadline, self.stage / "recovery.bundle",
+                           heads, base)
+
+    def git_text(self, *args):
+        return target.output(self.repo, self.deadline, *args).decode().strip()
+
+    def write(self, path, data):
+        value = self.repo / path
+        value.parent.mkdir(parents=True, exist_ok=True)
+        value.write_bytes(data)
+
+    def commit(self, message):
+        self.git_text("add", "--all")
+        self.git_text("commit", "-m", message)
+        return self.git_text("rev-parse", "HEAD")
+
+    def recover(self):
+        return target.recover_bundle(self.stage, self.root / "restored.git", self.deadline,
+                                     self.pins, self.observer, repository_url=str(self.repo))
+
+    def test_real_bundle_fails_without_prerequisite_then_recovers_all_heads(self):
+        empty = self.root / "empty.git"
+        empty.mkdir()
+        target.git(empty, self.deadline, "init", "--bare", ".")
+        refused = target.git(empty, self.deadline, "bundle", "verify",
+                             str(self.stage / "recovery.bundle"), accepted=(0, 1, 128))
+        self.assertNotEqual(refused.returncode, 0)
+        result = self.recover()
+        self.assertEqual(result["status"], "passed")
+        self.assertTrue(result["base_only_seed"]["candidate_heads_absent_before_bundle"])
+        self.assertFalse(result["network_after_seed"])
+        self.assertEqual(set(result["heads"]), {"selection", "fresh_dispatch", "evidence", "packer"})
+        self.assertGreater(result["delta_objects_readable"], 0)
+
+    def test_source_inventory_includes_deletion_mode_binary_and_lfs_pointer(self):
+        record = next(row for row in self.records if row["label"] == "selection")
+        rows = {row["path"]: row for row in record["entries"]}
+        self.assertEqual(rows["remove.bin"]["status"], "D")
+        self.assertEqual(rows["script.sh"]["before"]["mode"], "100644")
+        self.assertEqual(rows["script.sh"]["after"]["mode"], "100755")
+        self.assertTrue(rows["pointer"]["git_lfs_pointer"])
+        self.assertEqual((self.stage / rows["native.cpp"]["member"]).read_bytes(), b"native change\n")
+
+    def test_source_omission_is_refused_against_recovered_git(self):
+        path = self.stage / "deltas/selection.json"
+        record = target.strict_json(path.read_bytes())
+        record["entries"].pop()
+        path.write_bytes(target.encoded(record))
+        with self.assertRaisesRegex(ValueError, "Incomplete changed source"):
+            self.recover()
+
+    def test_self_consistent_source_forgery_is_refused_against_git_blob(self):
+        path = self.stage / "deltas/selection.json"
+        record = target.strict_json(path.read_bytes())
+        row = next(value for value in record["entries"] if value["path"] == "keep.txt")
+        changed = b"forged\n"
+        (self.stage / row["member"]).write_bytes(changed)
+        row.update(bytes=len(changed), sha256=target.sha(changed))
+        path.write_bytes(target.encoded(record))
+        with self.assertRaisesRegex(ValueError, "Git blob"):
+            self.recover()
+
+    def test_wrong_bundle_prerequisite_is_refused(self):
+        path = self.stage / "recovery.bundle"
+        data = path.read_bytes().replace(("-" + self.pins["base"]["commit"]).encode(),
+                                        b"-" + b"0" * 40, 1)
+        path.write_bytes(data)
+        with self.assertRaisesRegex(ValueError, "prerequisites"):
+            self.recover()
+
+    def test_wrong_recovered_tree_is_refused(self):
+        self.pins["heads"]["selection"]["tree"] = "0" * 40
+        identity_path = self.stage / "identity.json"
+        identity = target.strict_json(identity_path.read_bytes())
+        identity["heads"]["selection"]["tree"] = "0" * 40
+        identity_path.write_bytes(target.encoded(identity))
+        (self.stage / "pins.json").write_bytes(target.encoded(self.pins))
+        with self.assertRaisesRegex(ValueError, "source/tree"):
+            self.recover()
+
+    def test_bundle_truncation_fails_actual_git(self):
+        path = self.stage / "recovery.bundle"
+        path.write_bytes(path.read_bytes()[:-20])
+        with self.assertRaisesRegex(ValueError, "Git operation failed"):
+            self.recover()
+
+
+class ProviderControls(unittest.TestCase):
+    def setUp(self):
+        self.source = "a" * 40
+        self.digest = "b" * 64
+        self.pins = {"workflow_path": "fixture.yml", "workflow_branch": "fixture", "limits": LIMITS}
+        self.observer = {"commit": self.source, "run_id": 20, "run_attempt": 2, "event": "push"}
+        self.run_data = {"id": 20, "run_attempt": 2, "head_sha": self.source,
+                         "head_branch": "fixture", "event": "push", "path": "fixture.yml"}
+        self.job = {"run_id": 20, "run_attempt": 1, "head_sha": self.source,
+                    "name": target.PRODUCER_JOB, "status": "completed", "conclusion": "success"}
+        self.name = "completion003-recovery-delta-" + self.source + "-20-1"
+        self.artifact = {"id": 30, "name": self.name, "expired": False,
+                         "workflow_run": {"id": 20, "head_sha": self.source},
+                         "digest": "sha256:" + self.digest, "size_in_bytes": 123}
+        self.log = (self.name + "\nArtifact ID 30\n"
+                    "SHA256 digest of uploaded artifact zip is " + self.digest + "\n")
+
+    def validate(self):
+        return target.validate_provider(self.run_data, self.job, self.artifact, self.log,
+                                        self.pins, self.observer, 1, 30, self.digest)
+
+    def test_actual_prior_successful_attempt_is_preserved(self):
+        row = self.validate()
+        self.assertEqual(row["artifact_id"], 30)
+        self.assertEqual(row["name"], self.name)
+
+    def test_wrong_workflow_source_refused(self):
+        self.run_data["head_sha"] = "c" * 40
+        with self.assertRaisesRegex(ValueError, "workflow identity"):
+            self.validate()
+
+    def test_failed_or_wrong_attempt_producer_refused(self):
+        for key, value in (("conclusion", "failure"), ("status", "in_progress"),
+                           ("run_attempt", 2), ("head_sha", "c" * 40)):
+            with self.subTest(key=key):
+                old = self.job[key]
+                self.job[key] = value
+                with self.assertRaisesRegex(ValueError, "successful job"):
+                    self.validate()
+                self.job[key] = old
+
+    def test_expired_or_wrong_artifact_refused(self):
+        for key, value in (("expired", True), ("id", 31), ("name", self.name + "-other"),
+                           ("digest", "sha256:" + "c" * 64), ("size_in_bytes", True)):
+            with self.subTest(key=key):
+                old = self.artifact[key]
+                self.artifact[key] = value
+                with self.assertRaisesRegex(ValueError, "artifact ID"):
+                    self.validate()
+                self.artifact[key] = old
+
+    def test_upload_id_and_digest_and_name_are_all_required(self):
+        for value in (self.name, "Artifact ID 30", self.digest):
+            with self.subTest(value=value[:30]):
+                previous = self.log
+                self.log = self.log.replace(value, "removed")
+                with self.assertRaisesRegex(ValueError, "upload log"):
+                    self.validate()
+                self.log = previous
+
+    def test_complete_job_pagination_and_duplicate_refusal(self):
+        class Client:
+            def __init__(self, pages):
+                self.pages = iter(pages)
+            def json(self, _):
+                return next(self.pages)
+        pins = {"repository": "techrote/cybersand"}
+        rows = target.complete_jobs(Client([
+            {"total_count": 2, "jobs": [{"id": 1}]},
+            {"total_count": 2, "jobs": [{"id": 2}]}]), pins, 20, 1)
+        self.assertEqual([row["id"] for row in rows], [1, 2])
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
+            target.complete_jobs(Client([{"total_count": 2, "jobs": [{"id": 1}, {"id": 1}]}]),
+                                 pins, 20, 1)
+        with self.assertRaisesRegex(ValueError, "Incomplete"):
+            target.complete_jobs(Client([{"total_count": 2, "jobs": []}]), pins, 20, 1)
+
+    def test_producer_receipt_preserves_old_attempt_and_current_reviewer(self):
+        exact = {"commit": self.source, "tree": "d" * 40}
+        producer = {"schema": "cybersand.completion003.recovery-producer.v1", "status": "passed",
+                    "observer": {**self.observer, "run_attempt": 1}, "pins": self.pins,
+                    "admission": False, "source_guard": exact, "recovery": {"status": "passed"}}
+        result = target.validate_producer_receipt(producer, self.pins, self.observer, 1, exact)
+        self.assertEqual(result["run_attempt"], 1)
+        self.assertEqual(self.observer["run_attempt"], 2)
+        producer["observer"]["run_attempt"] = 2
+        with self.assertRaisesRegex(ValueError, "Producer receipt"):
+            target.validate_producer_receipt(producer, self.pins, self.observer, 1, exact)
+
+    def test_failed_producer_or_source_drift_is_refused(self):
+        exact = {"commit": self.source, "tree": "d" * 40}
+        original = {"schema": "cybersand.completion003.recovery-producer.v1", "status": "passed",
+                    "observer": {**self.observer, "run_attempt": 1}, "pins": self.pins,
+                    "admission": False, "source_guard": exact, "recovery": {"status": "passed"}}
+        for key, value in (("status", "failed"), ("source_guard", {}),
+                           ("admission", True), ("recovery", {"status": "preparing"})):
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, "Producer receipt"):
+                producer = {**original, key: value}
+                target.validate_producer_receipt(producer, self.pins, self.observer, 1, exact)
+
+
+if __name__ == "__main__":
+    unittest.main()
