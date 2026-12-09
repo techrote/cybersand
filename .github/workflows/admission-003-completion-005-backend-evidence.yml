@@ -1,0 +1,62 @@
+name: Completion005 original palette evidence custody
+on:
+  push:
+    branches: [codex/admission-003-completion-005-correctness]
+    paths:
+      - '.github/workflows/admission-003-completion-005-backend-evidence.yml'
+      - 'tools/admission_003/completion_005/correctness/extract_original_palette.py'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: completion005-original-palette-evidence-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  authenticate-and-extract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: Preserve source text bytes
+        timeout-minutes: 1
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        timeout-minutes: 5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          lfs: false
+      - name: Authenticate original provider objects and preserve selected raw evidence
+        timeout-minutes: 25
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B tools/admission_003/completion_005/correctness/extract_original_palette.py --output build/completion005-original-palette
+      - name: Retain shard zero and complete member inventory
+        if: always()
+        timeout-minutes: 3
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: completion005-palette-original-16288886428-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/completion005-original-palette/original-16288886428/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Retain shard one and complete member inventory
+        if: always()
+        timeout-minutes: 3
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: completion005-palette-original-16289660283-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/completion005-original-palette/original-16289660283/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Retain original run and final extraction receipt
+        if: always()
+        timeout-minutes: 1
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: completion005-palette-original-custody-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/completion005-original-palette/original-run.json
+            build/completion005-original-palette/extraction-receipt.json
+          if-no-files-found: error
+          retention-days: 90
