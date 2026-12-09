@@ -1,7 +1,7 @@
-name: Completion004 Empty program balanced original Main startup
+name: Completion004 grouped switches balanced original Main startup
 on:
   push:
-    branches: [codex/admission-003-completion-004-empty-main-abba]
+    branches: [codex/admission-003-completion-004-bucket-main-abba]
     paths:
       - '.github/workflows/admission-003-completion-004-main-abba.yml'
       - 'tools/admission_003/completion_004/startup/run_original_main_abba.py'
@@ -14,9 +14,9 @@ env:
   GIT_LFS_SKIP_SMUDGE: '1'
   PYTHONUTF8: '1'
   GODOT_SILENCE_ROOT_WARNING: '1'
-  # Reviewed isolated live Empty program transport; no implementation is overlaid.
-  CANDIDATE_SOURCE: 'a10cebe28547d3540714c45c23a4070787927bbc'
-  CANDIDATE_TREE: '6e3ab94954b06669f31de4ce422ad2dc9bdb1606'
+  # Reviewed isolated existing-switch grouping; no implementation is overlaid.
+  CANDIDATE_SOURCE: 'ea6b6cd628beefeb8913d9821baa5c85a3822dba'
+  CANDIDATE_TREE: 'f6f614ee7647cce728a1325de93e4349233de8c0'
 jobs:
   originals:
     name: Original Main ${{ matrix.domain }} P candidate candidate P
