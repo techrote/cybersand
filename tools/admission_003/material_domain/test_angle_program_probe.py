@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 from types import SimpleNamespace
 
 import angle_program_probe as probe
@@ -29,6 +29,51 @@ def container(stage):
 
 
 TEMPLATE = b"struct PS_INPUT\n{ float4 p:SV_POSITION; };\nfloat4 f_m_material_colour();\nstatic float4 out_frag_color;\n@@ PIXEL OUTPUT @@\n"
+
+
+class PublishedRuntimeCustodyTests(unittest.TestCase):
+    def test_neither_or_both_runtime_routes_are_refused(self):
+        windows = Mock()
+        for candidate, published in ((None, False), (Path("candidate"), True)):
+            with self.subTest(candidate=candidate, published=published), self.assertRaises(ValueError):
+                probe.diagnostic_runtime(windows, native_candidate=candidate, published_runtime=published)
+        windows.verify_retained_runtime.assert_not_called()
+
+    def test_original_candidate_identity_is_preserved(self):
+        windows = Mock()
+        windows.verify_retained_runtime.return_value = {"actual_build_source": "original"}
+        candidate = Path("candidate").resolve()
+        result, custody = probe.diagnostic_runtime(windows, native_candidate=candidate)
+        self.assertEqual(result, {"actual_build_source": "original"})
+        self.assertIsNone(custody)
+        windows.verify_retained_runtime.assert_called_once_with(probe.ROOT, native_candidate=candidate)
+
+    def test_committed_publication_requires_both_original_provenances_and_hashes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for name in ("native.json", "backend.json"):
+                (root / name).write_text('{"actual_build_source":"historical"}')
+            publication = SimpleNamespace(
+                PROVENANCE={kind: {"windows": kind + ".json"} for kind in ("native", "backend")},
+                verify_provenance=Mock(return_value={"materialization": "materialized and hash-verified"}))
+            windows = SimpleNamespace(
+                verify_retained_runtime=Mock(return_value={"actual_build_source": "historical"}),
+                git=Mock(side_effect=lambda _root, _show, spec: (root / spec.removeprefix("HEAD:")).read_bytes()))
+            with patch.object(probe, "ROOT", root), patch.dict(sys.modules, runtime_publication=publication):
+                runtime, custody = probe.diagnostic_runtime(windows, published_runtime=True)
+                self.assertEqual(runtime["actual_build_source"], "historical")
+                self.assertEqual(set(custody), {"native", "backend"})
+                self.assertEqual(publication.verify_provenance.call_count, 2)
+                windows.verify_retained_runtime.assert_called_once_with(root)
+                publication.verify_provenance.return_value = {"materialization": "pointer only"}
+                with self.assertRaises(ValueError):
+                    probe.diagnostic_runtime(windows, published_runtime=True)
+                publication.verify_provenance.reset_mock()
+                windows.git.return_value = b"different committed record"
+                windows.git.side_effect = None
+                with self.assertRaises(ValueError):
+                    probe.diagnostic_runtime(windows, published_runtime=True)
+                publication.verify_provenance.assert_not_called()
 
 
 class JsonEncoderTests(unittest.TestCase):
