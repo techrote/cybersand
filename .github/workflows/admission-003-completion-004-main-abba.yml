@@ -1,7 +1,7 @@
-name: Completion004 balanced original Main startup
+name: Completion004 Empty program balanced original Main startup
 on:
   push:
-    branches: [codex/admission-003-completion-004-main-abba]
+    branches: [codex/admission-003-completion-004-empty-main-abba]
     paths:
       - '.github/workflows/admission-003-completion-004-main-abba.yml'
       - 'tools/admission_003/completion_004/startup/run_original_main_abba.py'
@@ -14,9 +14,9 @@ env:
   GIT_LFS_SKIP_SMUDGE: '1'
   PYTHONUTF8: '1'
   GODOT_SILENCE_ROOT_WARNING: '1'
-  # Reviewed isolated integer-predicate source; no implementation is overlaid.
-  CANDIDATE_SOURCE: 'ed6f59f642bdfc31a3c9e9b6e56746811209bfb8'
-  CANDIDATE_TREE: 'f74bd5e9897a79386b8bc3d967862a6768d945ac'
+  # Reviewed isolated live Empty program transport; no implementation is overlaid.
+  CANDIDATE_SOURCE: 'a10cebe28547d3540714c45c23a4070787927bbc'
+  CANDIDATE_TREE: '6e3ab94954b06669f31de4ce422ad2dc9bdb1606'
 jobs:
   originals:
     name: Original Main ${{ matrix.domain }} P candidate candidate P
