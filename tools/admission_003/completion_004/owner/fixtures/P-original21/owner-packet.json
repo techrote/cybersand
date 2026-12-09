@@ -1,0 +1,89 @@
+{
+  "disposition": "Experimental / Draft / HOLD",
+  "engine": {
+    "archive_sha512": "41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9",
+    "archive_size": 83764371,
+    "console_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+    "runtime_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+    "version": "4.7.stable.official.5b4e0cb0f"
+  },
+  "evaluator_name": "CyberSand-Cumulative-Production-Admission-Recovery-002-Windows-4ef3b80abec9ffb29186467ba11258abb538ef3b.zip",
+  "godot_version": "4.7.stable.official.5b4e0cb0f",
+  "inputs": {
+    "CyberSand-Cumulative-Production-Admission-Recovery-002-Windows-4ef3b80abec9ffb29186467ba11258abb538ef3b.zip": {
+      "bytes": 110441548,
+      "sha256": "4859328e7ce60d18d9a9bf37b5af0ec506aacbd269a1b8b57935540a375a399f"
+    },
+    "delivery-receipt.json": {
+      "bytes": 965,
+      "sha256": "03912e2960b460f9dc9158feafba08b201103a4bcdb4674567bdfde6f1446e6f"
+    },
+    "godot-windows.zip": {
+      "bytes": 83764371,
+      "sha256": "02a5312236f4e0209c78bcb2f52135b1963e6b8888c873c9cee81459e60bcd71"
+    },
+    "native-candidate/candidate-provenance.json": {
+      "bytes": 18913,
+      "sha256": "299eecfc675e9bc7d63e0e2c1354464e8a4bee3cbc12ae7866ae592af753df56"
+    },
+    "native-candidate/cybersand_native.windows.x86_64.dll": {
+      "bytes": 7892480,
+      "sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26"
+    },
+    "native-candidate/runtime.sha256": {
+      "bytes": 102,
+      "sha256": "5df5afc6d3b167e1ff715fe85c093f29208622988e1e43a1468308818f86dd91"
+    },
+    "native-candidate/source-sha.txt": {
+      "bytes": 41,
+      "sha256": "6bec35ff9d3f0e34ce5191b47fdf0579d1859c1662c33b552778a6b5203455cb"
+    },
+    "native-candidate/toolchain.txt": {
+      "bytes": 141,
+      "sha256": "f98fdba363587b356edff2f39e9ed1ec133eea37829be352d5737c0a3b869b16"
+    }
+  },
+  "native_sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26",
+  "owner_platform": "Windows11, Ryzen5 5600X, TITAN RTX,1920x1080,ANGLE/D3D11",
+  "physical_acceptance": false,
+  "rapier_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
+  "rectangle_cap": 32768,
+  "required_physical_configuration": {
+    "backend": "D3D11",
+    "cores": 6,
+    "cpu": "AMD Ryzen 5 5600X",
+    "driver": "opengl3_angle",
+    "gpu": "NVIDIA TITAN RTX",
+    "logical_processors": 12,
+    "os": "Windows 11",
+    "rendering_method": "Compatibility",
+    "window_size": [
+      1920,
+      1080
+    ]
+  },
+  "schema": "cybersand.admission003.owner-batch.v1",
+  "scope": "Sealed inputs and unchanged original commands; final original readers and physical evidence remain authoritative",
+  "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+  "support": {
+    "tools/admission_003/completion_002/presentation/readback.py": "3d56dd61a6b1b4b681c821cccc47dac2d2da7a1fd053aac847245c47a72fa0d5",
+    "tools/admission_003/completion_002/presentation/readback_region.py": "e2e34cf832fdf1f324d0f5cbecc94834c6bebaa566b0aa045da93a0060bb3057",
+    "tools/admission_003/completion_002/presentation/region_abba.gd": "e30c76af048fa56b597310064007a2f9c6e4906ba1c5d56a59fae7e6fc31d3f0",
+    "tools/admission_003/completion_002/presentation/run_domain_abba.py": "38adb07c649e11c8b41335c59128218dd74bcf749628723dc26cd2a60c2205be",
+    "tools/admission_003/completion_002/qualification/coverage_inventory.py": "a693db7633dee1072e7419c82163fbe1cf0fd2462cb34db78a6b758c5c656979",
+    "tools/admission_003/completion_002/qualification/isolated_cli.py": "6799250dd0d1c78507dfd8140a0555348eea5d662b3c991f774559e4d3d886e5",
+    "tools/admission_003/completion_002/qualification/owner_adjudication.py": "110abf38ddd4538e96aded59666a9a87b244c35569bf9261ee2d2e137b534f25",
+    "tools/admission_003/completion_002/qualification/owner_batch.py": "58ef01d1de795c846bf0ac7df9c391e9b8f2273efdf50a22eceec56ccfbc80e9",
+    "tools/admission_003/completion_002/qualification/owner_cache_custody.py": "7d9a43b215ab1a8570b477505a24ea396cffa2b9c79fc08a4fc49db2e3e62ed2",
+    "tools/admission_003/completion_002/qualification/owner_main_1080.gd": "a653daa9a812f70073b0c700ffc53693d81932d4539b27d87974e9fc42dcad70",
+    "tools/admission_003/completion_002/qualification/run_candidate_controls.py": "7a8b2ad34367bb4b6d6dbbf562c3b87bd5aa023fc203a8332235868e7daba9a3",
+    "tools/admission_003/completion_002/qualification/run_owner_main1080.py": "c3c4c3d1cd76bf28e5efcd04a820d59df4eab89bd3740ea44edce3562d65063a",
+    "tools/admission_003/completion_002/qualification/static_region_readback.py": "1be4dab83bedb77e16be95b47dabbab1aca0f9f3afa27bb5c715556e6680e883"
+  },
+  "tree": "f22108570a1da921814793ddae503590a213b89d",
+  "uncovered_physical_gates": [
+    "Authenticate shader/driver-cache coldness; fresh profiles alone are insufficient",
+    "Assess actual1920x1080 Main600-sample windows against60FPS and required frame tails; orbital workload scope is explicit",
+    "Owner configuration accessibility and interactive visual acceptance"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "application": {
+    "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+    "tree": "f22108570a1da921814793ddae503590a213b89d"
+  },
+  "artifacts": {
+    "evaluator": {
+      "artifact_id": 16233201924,
+      "bytes": 110443149,
+      "event": "workflow_dispatch",
+      "head_branch": "integration/cumulative-foundation-performance-closure-002",
+      "job_id": 147929236581,
+      "job_name": "windows-evaluator",
+      "name": "cumulative-mechanical-windows-evaluator-48188525500-1",
+      "run_attempt": 1,
+      "run_id": 48188525500,
+      "sha256": "7b6f21343435b2c2e2b309617515cf9c983281b8e9cd0cffaa5442bc7cd61437",
+      "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+      "workflow_path": ".github/workflows/cumulative-runtime-delivery-001.yml"
+    },
+    "native": {
+      "artifact_id": 16231371340,
+      "bytes": 2911474,
+      "event": "push",
+      "head_branch": "codex/admission-003-completion-002",
+      "job_id": 147908652347,
+      "job_name": "windows x86_64",
+      "name": "native-candidate-windows-48188171570-1",
+      "run_attempt": 1,
+      "run_id": 48188171570,
+      "sha256": "25adefd672053a0c7346db58d557e8088ce1adc122dbfc00f3549deb0ef1214f",
+      "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+      "workflow_path": ".github/workflows/admission-003-completion-002.yml"
+    }
+  },
+  "engine": {
+    "bytes": 83764371,
+    "sha512": "41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9",
+    "url": "https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip"
+  },
+  "helpers_commit": "b49578afefe308fd04c450811553d75fb80d396b",
+  "owner_batch_sha256": "58ef01d1de795c846bf0ac7df9c391e9b8f2273efdf50a22eceec56ccfbc80e9",
+  "repository": "techrote/cybersand",
+  "schema": "cybersand.admission003.hosted-owner-refresh-pins.v1"
+}
