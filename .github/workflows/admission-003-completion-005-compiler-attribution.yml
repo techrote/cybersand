@@ -1,0 +1,64 @@
+name: Completion005 exact Q compiler-cost attribution
+on:
+  push:
+    branches: [codex/admission-003-completion-005-graphics]
+    paths:
+      - '.github/workflows/admission-003-completion-005-compiler-attribution.yml'
+      - 'tools/admission_003/completion_005/compiler_attribution.py'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: completion005-compiler-attribution-${{ github.sha }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+jobs:
+  compiler-attribution:
+    name: Original Q whole-DXBC controls and diagnostic body attribution
+    runs-on: windows-2022
+    # Parent allowance includes bounded acquisition, build, all original180s
+    # diagnostic trials, and unconditional raw-evidence upload.
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve exact text and retained long paths
+        timeout-minutes: 2
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
+          git config --global core.longpaths true
+      - name: Check out the exact isolated observer
+        timeout-minutes: 8
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - name: Select Python 3.12
+        timeout-minutes: 5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Execute fixed eight-trial compiler attribution
+        timeout-minutes: 28
+        shell: cmd
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
+          if errorlevel 1 exit /b 1
+          python tools/admission_003/completion_005/compiler_attribution.py --expected-source "%GITHUB_SHA%" --output build/completion005-compiler-attribution
+      - name: Retain original archive all programs and adverse compiler results
+        if: always()
+        timeout-minutes: 10
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: completion005-compiler-attribution-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/completion005-compiler-attribution/
+          if-no-files-found: error
+          retention-days: 90
