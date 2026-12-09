@@ -93,8 +93,8 @@ func _capture(phase: String, boundary: int) -> void:
 			uniforms[key] = [value.x,value.y,value.z,value.w]
 		else:
 			uniforms[key] = value
-	var current := _store_input(host._presentation_current_image)
-	var previous := _store_input(host._presentation_previous_image)
+	var current := _store_input(host.image)
+	var previous := _store_input(host._material_previous_cpu_image())
 	var row := {"schema":"cybersand.completion005.emission-fixedwork-capture.v1","phase":phase,"boundary":boundary,
 		"raw":name,"raw_sha256":_hash(raw),"bytes":raw.size(),"format":frame.get_format(),"size":[frame.get_width(),frame.get_height()],
 		"source":OS.get_environment("MEGAFLORA_SOURCE_SHA"),"observer_sha256":_observer_hash,
