@@ -623,8 +623,7 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 
 #endif
 	// ---- woods, fibres and combustible polymers (81-97) ----
-	
-#ifdef CYBER_BOUNDED_CROSSFADE
+	#ifdef CYBER_BOUNDED_CROSSFADE
 	// Exact integer buckets bound this existing id switch only.
 	switch (id / 8) {
 		case 10: {
@@ -719,14 +718,13 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 	
 			break;
 		}
-		
-#ifdef CYBER_BOUNDED_CROSSFADE
+		#ifdef CYBER_BOUNDED_CROSSFADE
 		default: {
 	colour = colour;
-	
+
 			break;
 		}
-		}
+	}
 		break;
 		}
 		case 11: {
@@ -837,14 +835,13 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 	
 			break;
 		}
-		
-#ifdef CYBER_BOUNDED_CROSSFADE
+		#ifdef CYBER_BOUNDED_CROSSFADE
 		default: {
 	colour = colour;
-	
+
 			break;
 		}
-		}
+	}
 		break;
 		}
 		case 12: {
@@ -952,14 +949,13 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 	
 			break;
 		}
-		
-#ifdef CYBER_BOUNDED_CROSSFADE
+		#ifdef CYBER_BOUNDED_CROSSFADE
 		default: {
 	colour = colour;
-	
+
 			break;
 		}
-		}
+	}
 		break;
 		}
 		case 13: {
@@ -1073,14 +1069,13 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 	
 			break;
 		}
-		
-#ifdef CYBER_BOUNDED_CROSSFADE
+		#ifdef CYBER_BOUNDED_CROSSFADE
 		default: {
 	colour = colour;
-	
+
 			break;
 		}
-		}
+	}
 		break;
 		}
 		case 14: {
@@ -1177,14 +1172,13 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 	
 			break;
 		}
-		
-#ifdef CYBER_BOUNDED_CROSSFADE
+		#ifdef CYBER_BOUNDED_CROSSFADE
 		default: {
 	colour = colour;
-	
+
 			break;
 		}
-		}
+	}
 		break;
 		}
 		case 15: {
@@ -1284,14 +1278,13 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 	
 			break;
 		}
-		
-#ifdef CYBER_BOUNDED_CROSSFADE
+		#ifdef CYBER_BOUNDED_CROSSFADE
 		default: {
 	colour = colour;
-	
+
 			break;
 		}
-		}
+	}
 		break;
 		}
 		case 16: {
@@ -1354,10 +1347,10 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		}
 		default: {
 	colour = colour;
-	
+
 			break;
 		}
-		}
+	}
 	// End exact id bucket dispatch.
 #endif
 	if (burn_finish) colour = apply_burn(colour, pixel, condition);
@@ -1588,8 +1581,7 @@ vec4 apply_material_flair(
 	} else
 	{
 
-	
-#ifdef CYBER_BOUNDED_CROSSFADE
+	#ifdef CYBER_BOUNDED_CROSSFADE
 	// Exact integer buckets bound this existing flair switch only.
 	switch (flair / 8) {
 		case 0: {
@@ -1701,15 +1693,14 @@ vec4 apply_material_flair(
 	
 			break;
 		}
-		
-#ifdef CYBER_BOUNDED_CROSSFADE
+		#ifdef CYBER_BOUNDED_CROSSFADE
 		default: {
 
 	colour = colour;
-	
+
 			break;
 		}
-		}
+	}
 		break;
 		}
 		case 1: {
@@ -1819,15 +1810,14 @@ vec4 apply_material_flair(
 	
 			break;
 		}
-		
-#ifdef CYBER_BOUNDED_CROSSFADE
+		#ifdef CYBER_BOUNDED_CROSSFADE
 		default: {
 
 	colour = colour;
-	
+
 			break;
 		}
-		}
+	}
 		break;
 		}
 		case 2: {
@@ -1924,15 +1914,14 @@ vec4 apply_material_flair(
 	
 			break;
 		}
-		
-#ifdef CYBER_BOUNDED_CROSSFADE
+		#ifdef CYBER_BOUNDED_CROSSFADE
 		default: {
 
 	colour = colour;
-	
+
 			break;
 		}
-		}
+	}
 		break;
 		}
 		case 3: {
@@ -2064,15 +2053,14 @@ vec4 apply_material_flair(
 	
 			break;
 		}
-		
-#ifdef CYBER_BOUNDED_CROSSFADE
+		#ifdef CYBER_BOUNDED_CROSSFADE
 		default: {
 
 	colour = colour;
-	
+
 			break;
 		}
-		}
+	}
 		break;
 		}
 		case 4: {
@@ -2252,15 +2240,14 @@ vec4 apply_material_flair(
 	
 			break;
 		}
-		
-#ifdef CYBER_BOUNDED_CROSSFADE
+		#ifdef CYBER_BOUNDED_CROSSFADE
 		default: {
 
 	colour = colour;
-	
+
 			break;
 		}
-		}
+	}
 		break;
 		}
 		case 5: {
@@ -2394,15 +2381,14 @@ vec4 apply_material_flair(
 	
 			break;
 		}
-		
-#ifdef CYBER_BOUNDED_CROSSFADE
+		#ifdef CYBER_BOUNDED_CROSSFADE
 		default: {
 
 	colour = colour;
-	
+
 			break;
 		}
-		}
+	}
 		break;
 		}
 		case 6: {
@@ -2468,10 +2454,10 @@ vec4 apply_material_flair(
 		default: {
 
 	colour = colour;
-	
+
 			break;
 		}
-		}
+	}
 	// End exact flair bucket dispatch.
 #endif
 	}

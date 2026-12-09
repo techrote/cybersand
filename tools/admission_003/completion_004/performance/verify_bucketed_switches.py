@@ -92,6 +92,10 @@ def clauses(code: str) -> tuple[list[dict], str]:
 
 def partition_switch(code: str, selector: str) -> tuple[str, list[str], dict]:
     records, default = clauses(code)
+    # New wrappers copy the no-op default without introducing trailing whitespace.
+    # Every original case and the original final default remain byte-identical.
+    copied_default = "\n".join(line.rstrip(" \t") for line in default.splitlines()).rstrip("\n") + "\n"
+    assert copied_default.split() == default.split()
     groups = []
     for row in records:
         buckets = {value // 8 for value in row["ids"]}
@@ -102,12 +106,12 @@ def partition_switch(code: str, selector: str) -> tuple[str, list[str], dict]:
         groups[-1][1].append(row)
     assert [g[0] for g in groups] == sorted(set(g[0] for g in groups))
     insertions = []
-    start = "\n#ifdef CYBER_BOUNDED_CROSSFADE\n\t// Exact integer buckets bound this existing " + selector + " switch only.\n\tswitch (" + selector + " / 8) {\n\t\tcase " + str(groups[0][0]) + ": {\n#endif\n\t"
+    start = "#ifdef CYBER_BOUNDED_CROSSFADE\n\t// Exact integer buckets bound this existing " + selector + " switch only.\n\tswitch (" + selector + " / 8) {\n\t\tcase " + str(groups[0][0]) + ": {\n#endif\n\t"
     insertions.append((0, start))
     for bucket, rows in groups[1:]:
-        bridge = "\n#ifdef CYBER_BOUNDED_CROSSFADE\n\t\t" + default + "\t}\n\t\tbreak;\n\t\t}\n\t\tcase " + str(bucket) + ": {\n\t\tswitch (" + selector + ") {\n#endif\n\t\t"
+        bridge = "#ifdef CYBER_BOUNDED_CROSSFADE\n\t\t" + copied_default + "\t}\n\t\tbreak;\n\t\t}\n\t\tcase " + str(bucket) + ": {\n\t\tswitch (" + selector + ") {\n#endif\n\t\t"
         insertions.append((rows[0]["start"], bridge))
-    end = "\n#ifdef CYBER_BOUNDED_CROSSFADE\n\t\tbreak;\n\t\t}\n\t\t" + default + "\t}\n\t// End exact " + selector + " bucket dispatch.\n#endif"
+    end = "\n#ifdef CYBER_BOUNDED_CROSSFADE\n\t\tbreak;\n\t\t}\n\t\t" + copied_default + "\t}\n\t// End exact " + selector + " bucket dispatch.\n#endif"
     insertions.append((len(code), end))
     result = code
     for position, text in reversed(insertions):
