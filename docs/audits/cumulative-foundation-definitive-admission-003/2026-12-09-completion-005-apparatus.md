@@ -92,3 +92,27 @@ Final publication and committed-checkout qualification retain that original
 strict boundary. Explicit owner scientific applicability and physical Windows
 acceptance remain independent requirements; no Ready or merge is authorized
 by this apparatus checkpoint.
+
+## Follow-up: exact ordinary Main program identity
+
+The original rerun [48405235039](https://github.com/techrote/cybersand/actions/runs/48405235039)
+reached the previously blocked Windows Main-cache cohort. Its cold and warm
+processes naturally completed in32.503 and7.407 seconds, but the independent
+reader rejected the actual ordinary material-domain program. Both lifetimes
+in each case used the original mask31 specialization; they did not execute the
+complete bounded program expected by the stale generic readback.
+
+Correctness commit `d3d16035b9753138e2d8b09755d7ca7ede3a2f8b` adds a Main-only
+registry for the exact Q and literal-endpoint shader identities. It binds the
+unchanged Main producer and selector, the source-specific domain helper, and
+the independently reconstructed emitted program. Unknown sources, mask7,
+missing or forged bindings, stale variants and altered producers are refused.
+The generic shader, visual, atlas, context and process contracts remain intact.
+No fixture, application default, cache assertion or deadline changes.
+
+All49 reader tests pass normally and under optimized Python. Independent
+review replayed both original raw cases and refused sixteen forged identity
+mutations. Its receipt SHA256 is
+`840815dfcfe1595a23d5302383681c6b66fa46d71e02da26a4aad7ad9ffb7621`.
+The old reader's rejection and original provider failure remain adverse
+evidence. Complete resulting-source backend execution is still required.

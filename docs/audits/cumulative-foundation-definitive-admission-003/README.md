@@ -4,6 +4,14 @@ The owner requested completion through mainline merge on 6 December 2026.
 Correctness, watchdog, runtime provenance and graphical gates remain mandatory.
 The candidate remains Draft/HOLD until applicable qualification completes.
 
+The [Completion005 native GL endpoint admission](2026-12-09-completion005-native-gl-endpoint-source-admission.md)
+binds the exact palette-only correction to two complete original raw-atlas
+passes and the retained four-byte Q adverse failure. Ordered transition12 and
+five existing source seals preserve original ANGLE tokens, native/Rapier inputs,
+rendering predicates and remaining final-source application gates. The
+[apparatus checkpoint](2026-12-09-completion-005-apparatus.md) retains the earlier
+Windows checkout and palette inventory correction at its own source.
+
 The [palette source registration](palette-source-admission.md) authenticates only
 the exact retained palette bytes. Its separately named, one-path compatibility
 mission grants no execution PASS and requires a fresh application/provenance

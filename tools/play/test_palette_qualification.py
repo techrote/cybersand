@@ -644,6 +644,75 @@ class MainReadback(unittest.TestCase):
             with self.subTest(key=key), self.assertRaises(ValueError): self.check()
             self.result[key] = 2
 
+    def domain_report(self, canonical):
+        registration = c.MAIN_DOMAIN_PROGRAMS[canonical]
+        inputs = dict(c.MAIN_DOMAIN_PRODUCERS)
+        inputs['godot/scripts/palette_material_domain_variant.gd'] = registration['helper_sha256']
+        report = {'platform': 'win32', 'source_inputs': inputs,
+                  'shader_hashes': {'full_crossfade': canonical, 'angle_bounded_crossfade': 'b' * 64}}
+        for life in self.result['lifetimes']:
+            life['bounded_define_count'] = 1
+            life['shader'].update(variant='angle_bounded_crossfade', source_sha256=canonical,
+                source_file_sha256=canonical, variant_sha256=registration['variant_sha256'],
+                program_specialization='material_domain', absent_material_families=31,
+                full_history_transport=False)
+        return report
+
+    def test_original_main_accepts_only_exact_registered_mask31_programs(self):
+        for canonical in c.MAIN_DOMAIN_PROGRAMS:
+            report = self.domain_report(canonical)
+            self.assertEqual(c.verify_main(self.result, self.context, self.directory, report)['lifetimes'], 2)
+            for life in self.result['lifetimes']:
+                with self.assertRaisesRegex(ValueError, 'source-bound'):
+                    c.verify_shader(life['shader'], 'angle_bounded_crossfade', report['shader_hashes'])
+
+    def test_main_domain_rejects_missing_stale_or_forged_source_producers(self):
+        report = self.domain_report(next(iter(c.MAIN_DOMAIN_PROGRAMS)))
+        for path in list(report['source_inputs']):
+            for missing in (False, True):
+                damaged = copy.deepcopy(report)
+                if missing: del damaged['source_inputs'][path]
+                else: damaged['source_inputs'][path] = '0' * 64
+                with self.subTest(path=path, missing=missing), self.assertRaisesRegex(ValueError, 'producer'):
+                    c.verify_main(self.result, self.context, self.directory, damaged)
+        damaged = copy.deepcopy(report); damaged['shader_hashes']['full_crossfade'] = '0' * 64
+        with self.assertRaisesRegex(ValueError, 'Unregistered Main material-domain source'):
+            c.verify_main(self.result, self.context, self.directory, damaged)
+
+    def test_main_domain_rejects_wrong_masks_programs_backends_and_binding(self):
+        report = self.domain_report(next(iter(c.MAIN_DOMAIN_PROGRAMS)))
+        original = copy.deepcopy(self.result)
+        mutations = [('absent_material_families', value) for value in (0, 7, 30, 32, True, 31.0)]
+        mutations += [('program_specialization', value) for value in ('none', 'unknown', None)]
+        mutations += [('variant_sha256', report['shader_hashes']['angle_bounded_crossfade']),
+                      ('variant_sha256', '0' * 64), ('full_history_transport', True),
+                      ('source_bound', False), ('source_file_bound', False),
+                      ('source_sha256', '0' * 64), ('source_file_sha256', '0' * 64),
+                      ('source_path', 'res://foreign.gdshader'), ('variant', 'full_crossfade')]
+        for key, value in mutations:
+            self.result = copy.deepcopy(original)
+            self.result['lifetimes'][0]['shader'][key] = value
+            with self.subTest(key=key, value=value), self.assertRaises(ValueError):
+                c.verify_main(self.result, self.context, self.directory, report)
+        self.result = original
+        with self.assertRaisesRegex(ValueError, 'specialization'):
+            c.verify_main(self.result, self.context, self.directory, {**report, 'platform': 'linux'})
+
+    def test_main_domain_retains_original_lifetime_progress_and_capture_refusals(self):
+        report = self.domain_report(next(iter(c.MAIN_DOMAIN_PROGRAMS)))
+        original = copy.deepcopy(self.result)
+        for key, value in [('worker_id', 10), ('session_id', 20), ('shader_instance_id', 31),
+                           ('bounded_define_count', 0), ('native_tick', 10), ('rapier_tick', 22),
+                           ('frames_after_ready', 0), ('worker_joined', False), ('session_retired', False),
+                           ('world_surface_visible', False), ('world_material_bound', False), ('world_texture_bound', False)]:
+            self.result = copy.deepcopy(original); self.result['lifetimes'][1][key] = value
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                c.verify_main(self.result, self.context, self.directory, report)
+        self.result = original
+        self.result['lifetimes'][0]['capture'] = capture(self.directory, 'flat-domain', np.ones((540, 960, 4)))
+        with self.assertRaisesRegex(ValueError, 'empty/flat'):
+            c.verify_main(self.result, self.context, self.directory, report)
+
     def test_godot_opaque_signed_ids_are_nonzero_and_lossless(self):
         for index, life in enumerate(self.result['lifetimes']):
             life['worker_id'] = -9223371963387345224 + index

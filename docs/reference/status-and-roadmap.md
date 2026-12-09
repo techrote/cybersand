@@ -32,6 +32,24 @@ authority for those separate candidates.
 
 ## Admission 003 rendering contracts — Draft/HOLD
 
+The [Completion005 literal native GL endpoint correction](../systems/material-appearance-and-rendering.md#literal-native-gl-blend-endpoint-restoration)
+reproduces Q's four-byte raw atlas failure and restores all original raw frames
+in two complete executions. It preserves ANGLE tokens and the eight-ID selector.
+Its ordered palette-only source admission is separate from final-source backend,
+Main60, graphical Mature1200, publication and physical qualification. The original
+Windows checkout preparation now reaches both Gentek application jobs, which
+pass on apparatus source `f6500abbb0e480b0de9555e1313bbe3fff7f6061`; desktop
+step-budget accounting and the remaining actual palette readback require their
+resulting-source runs. Q's successful populations retain their own source.
+
+The owner approved the bounded Q scientific applicability decision, preserving
+all original failed observations and production policy identities. Only the
+documented12+4 spill terminal pins,24 dated policy equalities and72 dated physical
+checkpoint equalities are covered; any successor requires a fresh authenticated
+join of relevant scientific inputs and results. This is no physical or merge
+acceptance. The [literal approval receipt](https://github.com/techrote/cybersand/blob/d5d9ce6ffd53957f71bff2ee89a31c9913740039/tools/admission_003/completion_005/correctness/SCIENTIFIC-OWNER-AUTHORIZATION.json)
+and its referenced causal evidence retain the precise scope.
+
 The [Completion004 eight-ID dispatch candidate](../systems/material-appearance-and-rendering.md#exact-eight-id-finish-dispatch-candidate)
 preserves the original finish bodies and all existing defaults. Its isolated
 compiler result, selected original controls and failed complete-shader startup

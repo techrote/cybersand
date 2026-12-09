@@ -187,7 +187,8 @@ class OptimizationCustody(unittest.TestCase):
             if mission not in (optimization.ADMISSION_CLOSURE_MISSION,
                                optimization.FOUNDATION_PERFORMANCE_CLOSURE_MISSION,
                                optimization.FOUNDATION_DEFINITIVE_ADMISSION_MISSION,
-                               optimization.ASTRA_PALETTE_COMPLETION_MISSION):
+                               optimization.ASTRA_PALETTE_COMPLETION_MISSION,
+                               optimization.ASTRA_PALETTE_BACKEND_COMPLETION_MISSION):
                 self.assertNotIn(self.shader, paths)
             if mission != optimization.ADMISSION_CLOSURE_MISSION:
                 self.refuse([self.entry, {**shader, "mission": mission}])
@@ -448,6 +449,53 @@ class OptimizationCustody(unittest.TestCase):
         self.commit("mislabelled palette review")
         with self.assertRaisesRegex(guard.CompatibilityError, "record omits"):
             self.check([self.entry, palette])
+
+    def test_palette_backend_completion_has_only_ordered_palette_authority(self):
+        mission = optimization.ASTRA_PALETTE_BACKEND_COMPLETION_MISSION
+        self.assertEqual(optimization.MISSION_PATHS[mission], frozenset((self.shader,)))
+        self.assertGreater(optimization.MISSION_ORDER[mission],
+                           optimization.MISSION_ORDER[optimization.ASTRA_PALETTE_COMPLETION_MISSION])
+        prior = self.successor_entry(self.shader, mission=optimization.ASTRA_PALETTE_COMPLETION_MISSION)
+        current = self.successor_entry(self.shader, mission=mission)
+        entries = [self.entry, prior, current]
+        result = self.check(entries)
+        self.assertEqual(result["transitions"], entries)
+        self.assertEqual(result["disposition"], "Draft/HOLD")
+        self.assertFalse(result["runtime_execution"])
+        for path in (self.path, self.wave, self.header, self.storage, self.catalogue):
+            self.assertNotIn(path, optimization.MISSION_PATHS[mission])
+            self.refuse([self.entry, prior, {**current, "path": path}])
+        resumed = self.successor_entry(self.shader, mission=optimization.ASTRA_PALETTE_COMPLETION_MISSION)
+        with self.assertRaisesRegex(guard.CompatibilityError, "earlier mission cannot resume"):
+            self.check([*entries, resumed])
+
+    def test_palette_backend_completion_keeps_hash_record_and_drift_refusals(self):
+        mission = optimization.ASTRA_PALETTE_BACKEND_COMPLETION_MISSION
+        current = self.successor_entry(self.shader, mission=mission)
+        for field in ("from_lf_sha256", "to_lf_sha256"):
+            self.refuse([self.entry, {**current, field: "0" * 64}])
+        self.refuse([self.entry, {**current, "source_commit": current["source_commit"][:12]}])
+        self.write(self.shader, b"unreviewed endpoint change\n")
+        with self.assertRaisesRegex(guard.CompatibilityError, "unreviewed source-byte drift"):
+            self.check([self.entry, current])
+        self.git("checkout", "--", self.shader)
+        record = self.root / current["record"]
+        self.write(current["record"], record.read_bytes().replace(mission.encode(), b"wrong mission"))
+        self.commit("mislabelled endpoint source record")
+        with self.assertRaisesRegex(guard.CompatibilityError, "record omits"):
+            self.check([self.entry, current])
+
+    def test_palette_backend_completion_requires_actual_implementation_ancestry(self):
+        current = self.successor_entry(self.shader,
+            mission=optimization.ASTRA_PALETTE_BACKEND_COMPLETION_MISSION)
+        target = (self.root / self.shader).read_bytes()
+        reviewed = self.git("rev-parse", "HEAD")
+        self.git("checkout", "--quiet", "-b", "unrelated-endpoint", self.base)
+        self.write(self.shader, target)
+        unrelated = self.commit("identical endpoint on unrelated branch")
+        self.git("checkout", "--quiet", reviewed)
+        with self.assertRaisesRegex(guard.CompatibilityError, "outside ordered retained ancestry"):
+            self.check([self.entry, {**current, "source_commit": unrelated}])
 
     def test_definitive_admission_rejects_same_bytes_outside_retained_ancestry(self):
         shader = self.successor_entry(self.shader,

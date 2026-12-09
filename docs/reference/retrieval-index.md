@@ -10,6 +10,12 @@ related-documents: [../README.md, retrieval-corpus.json, ../operations/documenta
 
 # Retrieval question index
 
+For the four-byte native GL atlas failure, blend-one floating-point endpoint
+semantics, repeated raw framebuffer equality and unchanged ANGLE program, use
+the [literal endpoint restoration contract](../systems/material-appearance-and-rendering.md#literal-native-gl-blend-endpoint-restoration).
+The [current admission roadmap](status-and-roadmap.md#admission-003-rendering-contracts--drafthold)
+also records the bounded Q scientific owner approval and required successor joins.
+
 Completion005 checkout questions route to the
 [Windows preparation and evidence repair](../operations/ci-execution-and-performance.md#completion005-windows-checkout-and-palette-evidence-repair).
 Questions about 34 guard assertions, 198-slot completion markers and unchanged

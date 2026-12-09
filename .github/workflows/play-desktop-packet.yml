@@ -36,6 +36,7 @@ jobs:
       engine_minutes: ${{ steps.plan.outputs.engine_minutes }}
       packet_minutes: ${{ steps.plan.outputs.packet_minutes }}
       setup_minutes: ${{ steps.plan.outputs.setup_minutes }}
+      longpaths_minutes: ${{ steps.plan.outputs.longpaths_minutes }}
       artifact_minutes: ${{ steps.plan.outputs.artifact_minutes }}
       job_minutes: ${{ steps.plan.outputs.job_minutes }}
     steps:
@@ -203,7 +204,7 @@ jobs:
         working-directory: workspace/source
     steps:
       - name: Allow the original retained evidence paths before either checkout
-        timeout-minutes: ${{ fromJSON(needs.plan.outputs.setup_minutes) }}
+        timeout-minutes: ${{ fromJSON(needs.plan.outputs.longpaths_minutes) }}
         shell: pwsh
         working-directory: ${{ github.workspace }}
         run: git config --global core.longpaths true

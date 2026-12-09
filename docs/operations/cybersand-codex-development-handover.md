@@ -36,9 +36,34 @@ It changes no application, shader, native implementation or runtime pointer.
 Execute the original affected workflows on the new source; retain Q's complete
 successful campaign separately from its failed scoped, backend and dated
 scientific obligations. Exact final publication, Main60, graphical Mature1200,
-physical owner acceptance and the explicit scientific applicability decision
-remain required. Do not rebuild or relabel Q's authenticated evaluator merely
-to establish its existence.
+physical owner acceptance and exact successor scientific joins remain required.
+The owner approved the documented Q-specific scientific applicability decision
+for only the twelve plus four historical spill pins, twenty-four dated policy
+equalities and seventy-two dated checkpoint equalities. Original failures,
+production policy identities and every other admission gate remain unchanged;
+successors require authenticated relevant-input and result equivalence.
+Do not rebuild or relabel Q's authenticated evaluator merely to establish its
+existence.
+
+The [literal native GL endpoint correction](../systems/material-appearance-and-rendering.md#literal-native-gl-blend-endpoint-restoration)
+restores original raw atlas equality without changing the ANGLE program. Its
+palette-only public implementation and ordered transition12 retain the exact
+original comparator and independently reproduced Q adverse control. The desktop
+workflow also accounts for its new two-minute long-path preparation within the
+unchanged180-minute job: original allowances remain166 minutes, Windows adds2,
+and the original10-minute headroom remains. Execute the resulting source through
+the original backend and desktop routes before claiming closure. Genuine native
+and Rapier inputs remain unchanged; final application publication still needs
+its original successful prerequisites and independent provenance review.
+
+The resulting Windows palette Main-cache route exposed a distinct reader defect:
+the unchanged ordinary Main producer selected its registered mask31 program,
+while the reader required the complete bounded variant. The Main-only repair
+authenticates exact canonical, emitted-variant, producer, selector and helper
+hashes for Q and the literal endpoint successor. Other palette readers retain
+their original full-program requirements. Both original cold/warm case records
+replay successfully and forged identities are rejected; their original provider
+failure remains retained until the complete affected workflow executes again.
 
 ## PressureFlow production reconciliation — 2026-12-04
 

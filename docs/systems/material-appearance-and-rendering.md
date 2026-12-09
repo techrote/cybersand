@@ -80,6 +80,23 @@ Mature, complete Linux/Windows application, portable and physical acceptance.
 Authentic native/Rapier builds remain unchanged; changed application provenance
 requires the original successful prerequisites and independent publication review.
 
+### Literal native GL blend endpoint restoration
+
+The [Completion005 endpoint source admission](../audits/cumulative-foundation-definitive-admission-003/2026-12-09-completion005-native-gl-endpoint-source-admission.md)
+restores the historical native GL floating-point mix at blend one. The original
+Q atlas retained identical PNGs while four raw bytes differed across three
+pixels. Two complete corrected sixteen-frame executions match the original raw
+framebuffers exactly; the Q adverse control still reproduces all four bytes.
+The change confines the endpoint shortcut to the existing ANGLE macro, whose
+complete preprocessed programs remain unchanged. Eight-ID dispatch, original
+inner predicates, authored effects, both histories and user defaults remain.
+
+Palette-only implementation `00f95fbca36142fdedd47ffdde1ee645edf73626` is registered
+as ordered transition12. Five existing source registries are resealed to those
+executed bytes. These actual atlas results do not qualify final-source Main60,
+Mature1200, Windows backend readback, strict numerical populations or physical
+owner acceptance. The original comparator and raw equality requirement remain.
+
 ### Actual palette backend evidence inventory
 
 The current qualification reader seals the cumulative guard and material

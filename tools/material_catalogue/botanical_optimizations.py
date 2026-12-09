@@ -27,6 +27,7 @@ FOUNDATION_DEFINITIVE_ADMISSION_MISSION = "CUMULATIVE-FOUNDATION-DEFINITIVE-ADMI
 ASTRA_COMPLETION_MISSION = "ADMISSION-003-ASTRA-PRO-COMPLETION-003"
 ASTRA_COLUMN_SUCCESSOR_MISSION = "ADMISSION-003-ASTRA-PRO-COMPLETION-003-EXACT-COLUMN-SUCCESSOR"
 ASTRA_PALETTE_COMPLETION_MISSION = "ADMISSION-003-ASTRA-PRO-COMPLETION-004"
+ASTRA_PALETTE_BACKEND_COMPLETION_MISSION = "ADMISSION-003-ASTRA-PRO-COMPLETION-005"
 # This single new path belongs exclusively to the accepted-liquid source join.
 LIQUID_PREFLIGHT_ONLY_PATHS = frozenset(("native/src/world_inertial.inc",))
 # Renderer source admission is exclusive to this later programme. It cannot
@@ -95,6 +96,9 @@ MISSION_PATHS = {
     # The later palette correction owns only the exact reviewed palette bytes.
     # It cannot reopen the preceding native, botanical or scientific scopes.
     ASTRA_PALETTE_COMPLETION_MISSION: PALETTE_ADMISSION_PATHS,
+    # Native GL endpoint arithmetic is restored only in the exact palette.
+    # This does not admit native compiled inputs or change scientific authority.
+    ASTRA_PALETTE_BACKEND_COMPLETION_MISSION: PALETTE_ADMISSION_PATHS,
 }
 MISSION_ORDER = {MISSION: 0, CONVERGENCE_MISSION: 1, PERFORMANCE_CLOSURE_MISSION: 2,
                  NATIVE_CONVERGENCE_MISSION: 3, MECHANICAL_CONVERGENCE_MISSION: 4,
@@ -103,7 +107,8 @@ MISSION_ORDER = {MISSION: 0, CONVERGENCE_MISSION: 1, PERFORMANCE_CLOSURE_MISSION
                  FOUNDATION_DEFINITIVE_ADMISSION_MISSION: 8,
                  ASTRA_COMPLETION_MISSION: 9,
                  ASTRA_COLUMN_SUCCESSOR_MISSION: 10,
-                 ASTRA_PALETTE_COMPLETION_MISSION: 11}
+                 ASTRA_PALETTE_COMPLETION_MISSION: 11,
+                 ASTRA_PALETTE_BACKEND_COMPLETION_MISSION: 12}
 ABSENT = "0" * 64
 FIELDS = frozenset(("path", "source_commit", "from_lf_sha256", "to_lf_sha256", "record", "mission"))
 
@@ -352,6 +357,18 @@ TRANSITIONS += (
      "to_lf_sha256": "02351ec1b2cee3f21272c74f6f1952c0152cac1141ec780a00251c7c68fceecf",
      "record": "docs/audits/cumulative-foundation-definitive-admission-003/2026-12-09-completion004-eight-id-source-admission.md",
      "mission": ASTRA_PALETTE_COMPLETION_MISSION},
+)
+
+
+# The original native-GL atlas requires its literal endpoint mix. The actual
+# implementation is a public ancestor; original scientific goldens stay frozen.
+TRANSITIONS += (
+    {"path": "godot/shaders/material_palette.gdshader",
+     "source_commit": "00f95fbca36142fdedd47ffdde1ee645edf73626",
+     "from_lf_sha256": "02351ec1b2cee3f21272c74f6f1952c0152cac1141ec780a00251c7c68fceecf",
+     "to_lf_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+     "record": "docs/audits/cumulative-foundation-definitive-admission-003/2026-12-09-completion005-native-gl-endpoint-source-admission.md",
+     "mission": ASTRA_PALETTE_BACKEND_COMPLETION_MISSION},
 )
 
 

@@ -41,6 +41,23 @@ VISUAL_PRODUCERS = {
     'guard': ('a328ae32fa5ae78500e6ccf53c4daa285a7eda7a76bbf87f8a4437258326a00c', 34),
     'material': ('ab7ab3acd2f0f47892d6e786c77656525df1725f0ea0a3765631078247dd1ec2', 198),
 }
+# The original Main probe observes the ordinary authored program, including its
+# existing mask31 construction. These independently derived exact variants are
+# exclusive to that probe; visual/oracle/atlas readers retain their full hashes.
+MAIN_DOMAIN_PRODUCERS = {
+    'godot/tests/play_palette_shader_main_probe.gd': '97422b0dca4dc0669fb7176ee7407be90c70de74300f421031c2777ff57a070a',
+    'godot/scripts/palette_shader_selector.gd': '2bf569bbc1755e352129bfb0a56fa4bee57045a3bcd4c2406ab167d0dc878ddb',
+}
+MAIN_DOMAIN_PROGRAMS = {
+    '02351ec1b2cee3f21272c74f6f1952c0152cac1141ec780a00251c7c68fceecf': {
+        'variant_sha256': '19ccc841f9798150e3ce194076126215a8047bb6867cd7005e57840425417489',
+        'helper_sha256': 'ba05b037114247eac345783b46bf97c3b22db666825b37352707307d97817813',
+    },
+    '884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673': {
+        'variant_sha256': '5183825c90944969785061cf8a6e7932bf420a32d28252b6bb765ddc8951c1c3',
+        'helper_sha256': 'fc8fa8b3b3a85904bedf17aec7052c8697382c68dd3fa8c52474f3c49b57c863',
+    },
+}
 # Runtime preparation is separate from the immutable scientific inputs.
 PYTHON_PACKAGES = ('numpy==2.3.5', 'Pillow==12.3.0')
 VISUAL = (
@@ -247,6 +264,34 @@ def verify_shader(value: dict, variant: str, shader_hashes: dict) -> None:
             and value.get('source_sha256') == shader_hashes['full_crossfade']
             and value.get('source_file_sha256') == shader_hashes['full_crossfade']
             and value.get('variant_sha256') == shader_hashes[variant], 'Actual shader is not source-bound to its registered variant')
+
+
+def verify_main_shader(value: dict, report: dict) -> None:
+    """Authenticate the unchanged Main contract and its exact observed program."""
+    require(isinstance(value, dict), 'Main shader identity missing')
+    variant = 'angle_bounded_crossfade' if report['platform'] == 'win32' else 'full_crossfade'
+    specialization = value.get('program_specialization', 'none')
+    absent = value.get('absent_material_families', 0)
+    require(type(absent) is int and value.get('full_history_transport', False) is False,
+            'Main program construction identity differs')
+    if specialization == 'none':
+        require(absent == 0, 'Generic Main program claims absent families')
+        verify_shader(value, variant, report['shader_hashes'])
+        return
+    require(specialization == 'material_domain' and report['platform'] == 'win32' and absent == 31,
+            'Unregistered Main program specialization')
+    registration = MAIN_DOMAIN_PROGRAMS.get(report['shader_hashes']['full_crossfade'])
+    require(registration is not None, 'Unregistered Main material-domain source')
+    expected_sources = dict(MAIN_DOMAIN_PRODUCERS)
+    expected_sources['godot/scripts/palette_material_domain_variant.gd'] = registration['helper_sha256']
+    source_inputs = report.get('source_inputs', {})
+    require(isinstance(source_inputs, dict) and all(source_inputs.get(path) == digest
+            for path, digest in expected_sources.items()), 'Main program producer or source helper changed')
+    # Reuse every original path/source/file/variant binding predicate. Only the
+    # independently registered emitted-program identity differs for this Main.
+    hashes = dict(report['shader_hashes'])
+    hashes[variant] = registration['variant_sha256']
+    verify_shader(value, variant, hashes)
 
 
 def verify_process(process: dict, case: dict, log: str, report: dict) -> None:
@@ -561,12 +606,11 @@ def verify_main(result: dict, context: dict, directory: Path, report: dict) -> d
     require(all(type(row.get(key)) is int and -(2**63) <= row[key] < 2**63 and row[key] != 0 for row in lives
                 for key in ('worker_id', 'session_id', 'shader_instance_id'))
             and lives[0]['shader_instance_id'] == lives[1]['shader_instance_id'], 'Main shader/owner instance identity differs')
-    variant = 'angle_bounded_crossfade' if report['platform'] == 'win32' else 'full_crossfade'
     started = result['fixture_started_usec']; finished = result['fixture_finished_usec']
     require(type(started) is int and type(finished) is int and 0 <= started < finished
             and _same(result.get('elapsed_usec'), finished - started), 'Main whole-fixture clock differs')
     for life in lives:
-        verify_shader(life.get('shader'), variant, report['shader_hashes'])
+        verify_main_shader(life.get('shader'), report)
         require(life.get('ready') is True and life.get('worker_joined') is True and life.get('session_retired') is True
                 and life.get('world_surface_visible') is True and life.get('world_material_bound') is True
                 and life.get('world_texture_bound') is True
