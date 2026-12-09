@@ -554,7 +554,67 @@ float static_glint(vec2 pixel, float threshold) {
 	return step(threshold, cheap_hash(pixel + vec2(13.0, 71.0)));
 }
 
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_BUILDING_NOISE_3 shared_building_noise_3
+#else
+#define CYBER_BUILDING_NOISE_3 value_noise(pixel / 3.0)
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_BUILDING_NOISE_5 shared_building_noise_5
+#else
+#define CYBER_BUILDING_NOISE_5 value_noise(pixel / 5.0)
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_BUILDING_NOISE_2 shared_building_noise_2
+#else
+#define CYBER_BUILDING_NOISE_2 value_noise(pixel / 2.0)
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_BUILDING_NOISE_7 shared_building_noise_7
+#else
+#define CYBER_BUILDING_NOISE_7 value_noise(pixel / 7.0)
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_BUILDING_NOISE_6 shared_building_noise_6
+#else
+#define CYBER_BUILDING_NOISE_6 value_noise(pixel / 6.0)
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_BUILDING_NOISE_4 shared_building_noise_4
+#else
+#define CYBER_BUILDING_NOISE_4 value_noise(pixel / 4.0)
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_BUILDING_NOISE_1_5 shared_building_noise_1_5
+#else
+#define CYBER_BUILDING_NOISE_1_5 value_noise(pixel / 1.5)
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_BUILDING_FBM_6 shared_building_fbm_6
+#else
+#define CYBER_BUILDING_FBM_6 fbm3(pixel / 6.0)
+#endif
 vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, float condition) {
+#ifdef CYBER_BOUNDED_CROSSFADE
+	// Share only literal pure coordinate terms under their original ID guards.
+	float shared_building_noise_3 = 0.0;
+	if (id == 87 || id == 93 || id == 102 || id == 118 || id == 124 || id == 131) shared_building_noise_3 = value_noise(pixel / 3.0);
+	float shared_building_noise_5 = 0.0;
+	if (id == 88 || id == 94 || id == 103 || id == 124) shared_building_noise_5 = value_noise(pixel / 5.0);
+	float shared_building_noise_2 = 0.0;
+	if (id == 102 || id == 107 || id == 109 || id == 118) shared_building_noise_2 = value_noise(pixel / 2.0);
+	float shared_building_noise_7 = 0.0;
+	if (id == 82 || id == 87 || id == 111) shared_building_noise_7 = value_noise(pixel / 7.0);
+	float shared_building_noise_6 = 0.0;
+	if (id == 98 || id == 108 || id == 125) shared_building_noise_6 = value_noise(pixel / 6.0);
+	float shared_building_noise_4 = 0.0;
+	if (id == 99 || id == 123 || id == 126) shared_building_noise_4 = value_noise(pixel / 4.0);
+	float shared_building_noise_1_5 = 0.0;
+	if (id == 83 || id == 116) shared_building_noise_1_5 = value_noise(pixel / 1.5);
+	float shared_building_fbm_6 = 0.0;
+	if (id == 103 || id == 117 || id == 119) shared_building_fbm_6 = fbm3(pixel / 6.0);
+#endif
+
 	bool burn_finish = false;
 	float t = presentation_time();
 	float along = g.along;
@@ -648,7 +708,7 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		float scar = 1.0 - smoothstep(0.0, 0.09, abs(value_noise(vec2(along / 9.0, across / 2.0)) - 0.5));
 		float curl = step(0.84, value_noise(pixel / 2.2 + vec2(7.0)));
 		colour.rgb *= 0.70 + cylinder * 0.36;
-		colour.rgb = mix(colour.rgb, vec3(0.08, 0.07, 0.07), max(lenticel * 0.85, scar * step(0.62, value_noise(pixel / 7.0)) * 0.8));
+		colour.rgb = mix(colour.rgb, vec3(0.08, 0.07, 0.07), max(lenticel * 0.85, scar * step(0.62, CYBER_BUILDING_NOISE_7) * 0.8));
 		colour.rgb = mix(colour.rgb, vec3(0.84, 0.66, 0.50), curl * 0.45);
 		burn_finish = true;
 	
@@ -661,7 +721,7 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		float plate_break = step(0.80, value_noise(vec2(along / 2.0, floor(furrow_coord) * 3.1)));
 		colour.rgb *= (0.62 + cylinder * 0.50) * (1.0 - furrow * 0.68) * (1.0 - plate_break * 0.30);
 		colour.rgb += vec3(0.10, 0.08, 0.05) * (1.0 - furrow) * cylinder;
-		colour.rgb += vec3(0.07, 0.06, 0.05) * (1.0 - furrow) * value_noise(pixel / 1.5);
+		colour.rgb += vec3(0.07, 0.06, 0.05) * (1.0 - furrow) * CYBER_BUILDING_NOISE_1_5;
 		float lichen = step(0.84, value_noise(pixel / 3.0 + vec2(41.0))) * (1.0 - furrow);
 		colour.rgb = mix(colour.rgb, vec3(0.50, 0.58, 0.40), lichen * 0.55);
 		burn_finish = true;
@@ -706,8 +766,8 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		{ // plywood: cathedral face veneer, ply laminations on exposed edges
 		float centre = (floor(along / 17.0) + 0.5) * 17.0;
 		float arch = length(vec2((along - centre) * 0.35, across - floor(across / 13.0) * 13.0 + 3.0));
-		float cathedral = smoothstep(0.65, 0.95, fract(arch / 2.1 + value_noise(pixel / 7.0) * 0.6));
-		colour.rgb *= 0.92 - cathedral * 0.20 + value_noise(pixel / 3.0) * 0.08;
+		float cathedral = smoothstep(0.65, 0.95, fract(arch / 2.1 + CYBER_BUILDING_NOISE_7 * 0.6));
+		colour.rgb *= 0.92 - cathedral * 0.20 + CYBER_BUILDING_NOISE_3 * 0.08;
 		float sheet = 1.0 - step(0.7, mod(along, 24.0));
 		colour.rgb *= 1.0 - sheet * 0.40;
 		if (g.edge < 1.5) { // laminations: alternating plies
@@ -735,7 +795,7 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		float grain = wood_grain(along, across, 0.3, 2.2, 3.2);
 		float streak = smoothstep(0.55, 0.85, value_noise(vec2(along / 9.0, across * 0.9)));
 		colour.rgb *= 0.84 + streak * 0.22 - grain * 0.30;
-		colour.rgb = mix(colour.rgb, vec3(0.80, 0.80, 0.78), smoothstep(0.7, 0.95, value_noise(pixel / 5.0)) * 0.3);
+		colour.rgb = mix(colour.rgb, vec3(0.80, 0.80, 0.78), smoothstep(0.7, 0.95, CYBER_BUILDING_NOISE_5) * 0.3);
 		float hole = step(0.975, cheap_hash(floor(pixel / 2.0) + vec2(31.0)));
 		colour.rgb *= 1.0 - hole * 0.6;
 		burn_finish = true;
@@ -803,7 +863,7 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		}
 		case 93:
 		{ // cardboard: fibre mottle, fold creases, fluting on exposed edges
-		colour.rgb *= 0.92 + value_noise(pixel / 3.0) * 0.10 + (cheap_hash(pixel) - 0.5) * 0.06;
+		colour.rgb *= 0.92 + CYBER_BUILDING_NOISE_3 * 0.10 + (cheap_hash(pixel) - 0.5) * 0.06;
 		float crease = 1.0 - step(0.6, mod(along, 19.0));
 		colour.rgb *= 1.0 - crease * 0.20;
 		float tape = step(abs(g.across_u - 0.5), 0.12) * step(4.5, g.across_span);
@@ -816,7 +876,7 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		case 94:
 		{ // shoji paper screen: backlit paper in a kumiko lattice
 		float bar = max(1.0 - step(0.8, mod(pixel.x, 6.0)), 1.0 - step(0.8, mod(pixel.y, 8.0)));
-		float glow = 0.94 + value_noise(pixel / 5.0) * 0.10 + fbm3(pixel / 2.0) * 0.04;
+		float glow = 0.94 + CYBER_BUILDING_NOISE_5 * 0.10 + fbm3(pixel / 2.0) * 0.04;
 		colour.rgb *= glow;
 		colour.rgb = mix(colour.rgb, vec3(0.30, 0.20, 0.12), max(bar, step(g.edge, 0.5)));
 		colour.a = mix(colour.a, 1.0, max(bar, step(g.edge, 0.5)));
@@ -873,7 +933,7 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		float field = fbm3(pixel / 9.0 + vec2(value_noise(pixel / 17.0) * 3.0, 0.0));
 		float vein = field_contours(field, 2.0, 0.06);
 		float gold = field_contours(fbm3(pixel / 13.0 + vec2(5.0)), 1.5, 0.02);
-		colour.rgb *= 0.95 + value_noise(pixel / 6.0) * 0.07;
+		colour.rgb *= 0.95 + CYBER_BUILDING_NOISE_6 * 0.07;
 		colour.rgb = mix(colour.rgb, vec3(0.34, 0.36, 0.40), vein * 0.85);
 		colour.rgb = mix(colour.rgb, vec3(0.78, 0.62, 0.32), gold * 0.55);
 		float slab = max(1.0 - step(0.6, mod(pixel.x, 16.0)), 1.0 - step(0.6, mod(pixel.y, 12.0)));
@@ -886,7 +946,7 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		case 99:
 		{ // chalk: soft powdery blocks, smudges and loose dust on top
 		vec2 block = block_courses(pixel, vec2(9.0, 6.0), 4.0);
-		colour.rgb *= 0.95 + block.y * 0.05 + (value_noise(pixel / 4.0) - 0.5) * 0.08;
+		colour.rgb *= 0.95 + block.y * 0.05 + (CYBER_BUILDING_NOISE_4 - 0.5) * 0.08;
 		colour.rgb *= 1.0 - block.x * 0.12;
 		colour.rgb *= 1.0 - step(0.86, value_noise(pixel / 3.0 + vec2(11.0))) * 0.10;
 		if (g.top_open) colour.rgb = colour.rgb * 1.04 + vec3(0.03);
@@ -929,8 +989,8 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		case 102:
 		{ // adobe: large mud bricks with straw flecks and eroded corners
 		vec2 block = block_courses(pixel, vec2(9.0, 5.0), 21.0);
-		float erosion = step(0.65, value_noise(pixel / 2.0)) * block.x;
-		colour.rgb *= 0.88 + block.y * 0.16 + (value_noise(pixel / 3.0) - 0.5) * 0.10;
+		float erosion = step(0.65, CYBER_BUILDING_NOISE_2) * block.x;
+		colour.rgb *= 0.88 + block.y * 0.16 + (CYBER_BUILDING_NOISE_3 - 0.5) * 0.10;
 		colour.rgb *= 1.0 - block.x * 0.30 - erosion * 0.15;
 		float straw = step(0.80, value_noise(vec2(pixel.x * 0.8 + pixel.y * 0.4, pixel.y * 1.6)))
 			* step(0.6, cheap_hash(pixel + vec2(9.0)));
@@ -941,8 +1001,8 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		}
 		case 103:
 		{ // raw clay: smooth damp body with finger-smoothed swirls
-		float smear = field_contours(fbm3(pixel / 6.0), 2.5, 0.08);
-		colour.rgb *= 0.90 + value_noise(pixel / 5.0) * 0.12;
+		float smear = field_contours(CYBER_BUILDING_FBM_6, 2.5, 0.08);
+		colour.rgb *= 0.90 + CYBER_BUILDING_NOISE_5 * 0.12;
 		colour.rgb *= 1.0 - smear * 0.14;
 		colour.rgb += vec3(0.08, 0.06, 0.05) * smoothstep(0.88, 1.0, 1.0 - triangle_wave((pixel.x + pixel.y * 0.5) / 17.0));
 		colour = colour;
@@ -1004,7 +1064,7 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		float joint = 1.0 - step(1.6, mod(pixel.x, 24.0));
 		float screw = step(mod(pixel.x, 24.0), 4.5) * (1.0 - step(0.6, abs(mod(pixel.x, 24.0) - 3.5)))
 			* (1.0 - step(0.6, mod(pixel.y, 8.0)));
-		colour.rgb *= 0.97 + value_noise(pixel / 2.0) * 0.04;
+		colour.rgb *= 0.97 + CYBER_BUILDING_NOISE_2 * 0.04;
 		colour.rgb *= 1.0 + joint * 0.04;
 		colour.rgb *= 1.0 - screw * 0.30;
 		if (g.edge < 0.5) colour.rgb *= 0.88;
@@ -1021,7 +1081,7 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 #endif
 		colour.rgb *= 0.94 + cheap_hash(floor(pixel / 1.0)) * 0.06;
 		colour.rgb *= 1.0 - (1.0 - smoothstep(0.0, 0.35, craze.y)) * 0.22;
-		colour.rgb = mix(colour.rgb, vec3(0.94, 0.92, 0.80), smoothstep(0.6, 0.9, value_noise(pixel / 6.0)) * 0.2);
+		colour.rgb = mix(colour.rgb, vec3(0.94, 0.92, 0.80), smoothstep(0.6, 0.9, CYBER_BUILDING_NOISE_6) * 0.2);
 		colour = colour;
 	
 			break;
@@ -1032,7 +1092,7 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		float stratum = floor(pixel.y / 3.0 + wave);
 		float pick = cheap_hash(vec2(stratum, 9.0));
 		vec3 band = pick < 0.33 ? vec3(0.70, 0.48, 0.30) : pick < 0.66 ? vec3(0.60, 0.34, 0.22) : vec3(0.48, 0.34, 0.24);
-		colour.rgb = mix(colour.rgb, band, 0.85) * (0.90 + value_noise(pixel / 2.0) * 0.14);
+		colour.rgb = mix(colour.rgb, band, 0.85) * (0.90 + CYBER_BUILDING_NOISE_2 * 0.14);
 		colour.rgb *= 1.0 - (1.0 - step(0.6, fract(pixel.y / 3.0 + wave))) * 0.18;
 		colour.rgb = mix(colour.rgb, vec3(0.62, 0.60, 0.56), step(0.95, cheap_hash(pixel)) * 0.8);
 		float lift = 1.0 - step(0.7, mod(pixel.y, 12.0));
@@ -1063,7 +1123,7 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		float is_chip = 1.0 - smoothstep(0.55, 0.95, chip.x);
 		vec3 chip_colour = chip.z < 0.2 ? vec3(0.62, 0.20, 0.16) : chip.z < 0.4 ? vec3(0.20, 0.42, 0.30)
 			: chip.z < 0.6 ? vec3(0.12, 0.12, 0.13) : chip.z < 0.8 ? vec3(0.95, 0.94, 0.92) : vec3(0.80, 0.66, 0.42);
-		colour.rgb = mix(colour.rgb * (0.96 + value_noise(pixel / 7.0) * 0.06), chip_colour, is_chip * step(0.35, chip.z + 0.2));
+		colour.rgb = mix(colour.rgb * (0.96 + CYBER_BUILDING_NOISE_7 * 0.06), chip_colour, is_chip * step(0.35, chip.z + 0.2));
 		colour.rgb += vec3(0.05) * smoothstep(0.9, 1.0, 1.0 - triangle_wave((pixel.x + pixel.y) / 31.0));
 		colour = colour;
 	
@@ -1123,7 +1183,7 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		float rivet = (1.0 - step(0.9, length(panel - vec2(1.5, 1.5))));
 		colour.rgb *= mix(0.88 + brushed * 0.18, 0.55, seam);
 		colour.rgb += vec3(0.20) * rivet;
-		if (id == 119) colour.rgb = mix(colour.rgb, vec3(0.36, 0.40, 0.24), smoothstep(0.65, 0.9, fbm3(pixel / 6.0)) * 0.35);
+		if (id == 119) colour.rgb = mix(colour.rgb, vec3(0.36, 0.40, 0.24), smoothstep(0.65, 0.9, CYBER_BUILDING_FBM_6) * 0.35);
 		colour.rgb += vec3(manufactured_glint(pixel, 0.26) * (1.0 - seam) * 0.50);
 		colour = colour;
 	
@@ -1142,7 +1202,7 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		case 116:
 		{ // thermite brick: red oxide grain with silver aluminium flecks
 		vec2 block = block_courses(pixel, vec2(8.0, 4.0), 31.0);
-		colour.rgb *= 0.84 + value_noise(pixel / 1.5) * 0.24;
+		colour.rgb *= 0.84 + CYBER_BUILDING_NOISE_1_5 * 0.24;
 		colour.rgb = mix(colour.rgb, vec3(0.80, 0.82, 0.86), step(0.93, cheap_hash(pixel + vec2(17.0))) * 0.8);
 		colour.rgb *= 1.0 - block.x * 0.45;
 		colour = colour;
@@ -1151,7 +1211,7 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		}
 		case 117:
 		{ // bare iron: mill-scale mottle, heat tint and early flash rust
-		float mottle = fbm3(pixel / 6.0);
+		float mottle = CYBER_BUILDING_FBM_6;
 		colour.rgb *= 0.84 + mottle * 0.26;
 		colour.rgb = mix(colour.rgb, vec3(0.30, 0.30, 0.42), smoothstep(0.65, 0.85, value_noise(pixel / 9.0 + vec2(4.0))) * 0.25);
 		vec2 rust = corrosion_field(pixel, g.top_open ? 0.2 : -0.1);
@@ -1164,8 +1224,8 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		{ // gold leaf: overlapping gilded squares, crinkles and bright sparkle
 		vec2 leaf = mod(pixel + vec2(floor(pixel.y / 5.0) * 1.3, 0.0), 5.0);
 		float overlap = max(1.0 - step(0.6, leaf.x), 1.0 - step(0.6, leaf.y));
-		float crinkle = field_contours(value_noise(pixel / 2.0), 2.0, 0.12);
-		colour.rgb *= 0.86 + value_noise(pixel / 3.0) * 0.22 - overlap * 0.14 + crinkle * 0.10;
+		float crinkle = field_contours(CYBER_BUILDING_NOISE_2, 2.0, 0.12);
+		colour.rgb *= 0.86 + CYBER_BUILDING_NOISE_3 * 0.22 - overlap * 0.14 + crinkle * 0.10;
 		colour.rgb += vec3(1.0, 0.86, 0.46) * manufactured_glint(pixel, 0.30) * 0.85;
 		colour.rgb += vec3(0.40, 0.34, 0.16) * static_glint(pixel, 0.985);
 		colour = colour;
@@ -1222,7 +1282,7 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		}
 		case 123:
 		{ // uranium glass: fluorescent green body with bright edges and seed bubbles
-		colour.rgb *= 0.92 + value_noise(pixel / 4.0) * 0.12;
+		colour.rgb *= 0.92 + CYBER_BUILDING_NOISE_4 * 0.12;
 		if (g.edge < 0.5) colour.rgb = colour.rgb * 1.25 + vec3(0.10, 0.25, 0.05);
 		vec2 bubble = lattice_particle(pixel, 5.0, 0.25, 101.0);
 		colour.rgb = mix(colour.rgb, vec3(0.80, 1.0, 0.70), bubble.x * 0.5);
@@ -1232,9 +1292,9 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		}
 		case 124:
 		{ // sugar glass: amber with bubbles and fine stress cracks
-		float crack = 1.0 - smoothstep(0.0, 0.04, abs(value_noise(pixel / 5.0) - 0.5));
+		float crack = 1.0 - smoothstep(0.0, 0.04, abs(CYBER_BUILDING_NOISE_5 - 0.5));
 		vec2 bubble = lattice_particle(pixel, 4.0, 0.30, 103.0);
-		colour.rgb *= 0.92 + value_noise(pixel / 3.0) * 0.12;
+		colour.rgb *= 0.92 + CYBER_BUILDING_NOISE_3 * 0.12;
 		colour.rgb += vec3(0.30, 0.24, 0.12) * crack;
 		colour.rgb = mix(colour.rgb, vec3(1.0, 0.92, 0.70), bubble.x * 0.45);
 		colour = colour;
@@ -1243,7 +1303,7 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		}
 		case 125:
 		{ // wax: soft translucent body, drip runs under open edges
-		colour.rgb *= 0.94 + value_noise(pixel / 6.0) * 0.08;
+		colour.rgb *= 0.94 + CYBER_BUILDING_NOISE_6 * 0.08;
 		colour.rgb = mix(colour.rgb, vec3(1.0, 0.96, 0.84), smoothstep(0.6, 1.0, cylinder) * 0.12);
 		if (g.bottom_open || g.down < 1.5) {
 			float drip = step(0.55, cheap_hash(vec2(pixel.x, 7.0)));
@@ -1255,7 +1315,7 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		}
 		case 126:
 		{ // sulfur: clustered needle crystals with orange-ochre tint
-		float needle = triangle_wave((pixel.x * 0.8 + pixel.y * 1.7 + value_noise(pixel / 4.0) * 6.0) / 2.5);
+		float needle = triangle_wave((pixel.x * 0.8 + pixel.y * 1.7 + CYBER_BUILDING_NOISE_4 * 6.0) / 2.5);
 #ifdef CYBER_BOUNDED_CROSSFADE
 		vec3 cluster = shared_building_cell;
 #else
@@ -1331,7 +1391,7 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		float gap = max(1.0 - step(0.6, tile.x), 1.0 - step(0.6, tile.y));
 		colour.rgb *= 0.88 + cheap_hash(floor(pixel / 6.0)) * 0.22;
 		colour.rgb = mix(colour.rgb, vec3(0.78, 0.76, 0.70), gap * 0.75);
-		colour.rgb = mix(colour.rgb, vec3(0.42, 0.38, 0.34), smoothstep(0.6, 0.9, value_noise(pixel / 3.0)) * 0.15 * (1.0 - gap));
+		colour.rgb = mix(colour.rgb, vec3(0.42, 0.38, 0.34), smoothstep(0.6, 0.9, CYBER_BUILDING_NOISE_3) * 0.15 * (1.0 - gap));
 		colour = colour;
 	
 			break;
@@ -1356,6 +1416,15 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 	if (burn_finish) colour = apply_burn(colour, pixel, condition);
 	return colour;
 }
+#undef CYBER_BUILDING_NOISE_3
+#undef CYBER_BUILDING_NOISE_5
+#undef CYBER_BUILDING_NOISE_2
+#undef CYBER_BUILDING_NOISE_7
+#undef CYBER_BUILDING_NOISE_6
+#undef CYBER_BUILDING_NOISE_4
+#undef CYBER_BUILDING_NOISE_1_5
+#undef CYBER_BUILDING_FBM_6
+
 
 // New industrial/nanomatter IDs retain distinct hues and obey the exact native
 // projection semantics. Zero is a valid persistent state for FuelGas, Aerogel,
