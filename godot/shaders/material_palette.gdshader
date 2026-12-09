@@ -96,6 +96,15 @@ uniform float vapour_trail_strength = 0.0;
 // their own bounded finishes and must not enter building extent/relief probes.
 const int LAST_MATERIAL_ID = 131;
 
+#ifdef CYBER_BOUNDED_CROSSFADE
+// Internal exact-one execution boundary. Every vertex writes the same full
+// precision value on every draw; no position, UV, colour or body state changes.
+varying flat float palette_family_execution_count;
+void vertex() {
+	palette_family_execution_count = 1.0;
+}
+#endif
+
 float presentation_time() {
 	return presentation_time_override >= 0.0 ? presentation_time_override : TIME;
 }
@@ -555,6 +564,10 @@ float static_glint(vec2 pixel, float threshold) {
 }
 
 vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, float condition) {
+#ifdef CYBER_BOUNDED_CROSSFADE
+	for (int palette_family_pass = 0; palette_family_pass < int(palette_family_execution_count); palette_family_pass++) {
+#endif
+
 	bool burn_finish = false;
 	float t = presentation_time();
 	float along = g.along;
@@ -1266,6 +1279,9 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		}
 	}
 	if (burn_finish) colour = apply_burn(colour, pixel, condition);
+#ifdef CYBER_BOUNDED_CROSSFADE
+	}
+#endif
 	return colour;
 }
 
@@ -1479,6 +1495,10 @@ vec4 apply_material_flair(
 	vec2 pixel,
 	float condition
 ) {
+#ifdef CYBER_BOUNDED_CROSSFADE
+	for (int palette_family_pass = 0; palette_family_pass < int(palette_family_execution_count); palette_family_pass++) {
+#endif
+
 	if (material_id >= 167 && material_id <= 197) {
 		colour = apply_megaflora_finish(colour, material_id, pixel, condition);
 	} else
@@ -2278,6 +2298,9 @@ vec4 apply_material_flair(
 		}
 	}
 	}
+#ifdef CYBER_BOUNDED_CROSSFADE
+	}
+#endif
 	return colour;
 }
 
@@ -2793,6 +2816,10 @@ vec4 apply_structured_fill(
 	vec4 extent,
 	float condition
 ) {
+#ifdef CYBER_BOUNDED_CROSSFADE
+	for (int palette_family_pass = 0; palette_family_pass < int(palette_family_execution_count); palette_family_pass++) {
+#endif
+
 	bool burn_finish = false;
 	float t = presentation_time();
 	// Run geometry. Horizontal when the run is at least as wide as it is tall.
@@ -3190,6 +3217,9 @@ vec4 apply_structured_fill(
 	}
 	}
 	if (burn_finish) colour = apply_burn(colour, pixel, condition);
+#ifdef CYBER_BOUNDED_CROSSFADE
+	}
+#endif
 	return colour;
 }
 
