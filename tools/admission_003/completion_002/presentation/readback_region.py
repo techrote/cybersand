@@ -158,8 +158,8 @@ def readback(path: Path, *, expected_source: str, expected_native: str, expected
             require(palette.get("variant") == "angle_bounded_crossfade" and palette.get("program_specialization") == "none"
                     and palette.get("absent_material_families") == 0 and palette.get("source_bound") is True
                     and palette.get("source_file_bound") is True
-                    and palette.get("source_sha256") == "6504e02be94edee72d4d7f26fd7606ca9acb4961706fa3994f16ceff87f63506"
-                    and palette.get("variant_sha256") == "58c02bdf9aa483d7a48aea5f3aaf85e91e7bae380caf6068ff93f251b16c0e96",
+                    and palette.get("source_sha256") == "969dba62d6059a18fc2ceac95be6d096e0a526e8d57163d937271e9d7b037aaf"
+                    and palette.get("variant_sha256") == "a85c6c0722a69e7b162582df276e0d905dd46409ef48125f69a8c007d66c946e",
                     "Regional arms did not retain the exact same original generic bounded program")
             region = control.get("region", {})
             require_counters(region, ("halo", "max_storage_texels", "fills", "guarded_fill_returns", "guarded_reuse_returns"))

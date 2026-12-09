@@ -229,9 +229,10 @@ bool is_relief_solid(int material_id) {
 	// Preserve the original inclusive high range and its unknown-ID fallback.
 	if (material_id >= 38) return material_id <= LAST_MATERIAL_ID;
 	// Fixed membership for 1,7,9,13,28,29,31,35. Negative IDs fail the
-	// unsigned bound. Mask the shift independently of short-circuit behavior.
+	// unsigned bound. Small literal halves avoid signed-literal overflow in
+	// Godot before uint conversion. Every actual shift remains within0..31.
 	uint bit = uint(material_id);
-	uint members = bit < uint(32) ? uint(0xb0002282) : uint(0x00000008);
+	uint members = bit < uint(32) ? ((uint(0xb000) << uint(16)) | uint(0x2282)) : uint(0x00000008);
 	return bit < uint(38) && ((members >> (bit & uint(31))) & uint(1)) != uint(0);
 }
 
@@ -239,7 +240,7 @@ bool is_liquid_surface(int material_id) {
 	// The original eleven IDs, with no floating-point classification work.
 	// Every possible input uses a defined0..31 shift; unknown IDs remain false.
 	uint bit = uint(material_id);
-	uint members = bit < uint(32) ? uint(0x41311108) : uint(0x00000013);
+	uint members = bit < uint(32) ? ((uint(0x4131) << uint(16)) | uint(0x1108)) : uint(0x00000013);
 	return bit <= uint(36) && ((members >> (bit & uint(31))) & uint(1)) != uint(0);
 }
 

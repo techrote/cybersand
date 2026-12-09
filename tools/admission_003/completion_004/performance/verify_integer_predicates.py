@@ -53,12 +53,12 @@ def prove(root):
     expected_solid = '''bool is_relief_solid(int material_id) {
         if (material_id >= 38) return material_id <= LAST_MATERIAL_ID;
         uint bit = uint(material_id);
-        uint members = bit < uint(32) ? uint(0xb0002282) : uint(0x00000008);
+        uint members = bit < uint(32) ? ((uint(0xb000) << uint(16)) | uint(0x2282)) : uint(0x00000008);
         return bit < uint(38) && ((members >> (bit & uint(31))) & uint(1)) != uint(0);
     }'''
     expected_liquid = '''bool is_liquid_surface(int material_id) {
         uint bit = uint(material_id);
-        uint members = bit < uint(32) ? uint(0x41311108) : uint(0x00000013);
+        uint members = bit < uint(32) ? ((uint(0x4131) << uint(16)) | uint(0x1108)) : uint(0x00000013);
         return bit <= uint(36) && ((members >> (bit & uint(31))) & uint(1)) != uint(0);
     }'''
     restored = new
@@ -72,6 +72,9 @@ def prove(root):
     solid_masks = [sum(1 << (item - word * 32) for item in SOLID if word * 32 <= item < (word + 1) * 32) for word in (0, 1)]
     liquid_masks = [sum(1 << (item - word * 32) for item in LIQUID if word * 32 <= item < (word + 1) * 32) for word in (0, 1)]
     require(solid_masks == [0xb0002282, 0x8] and liquid_masks == [0x41311108, 0x13], 'Masks differ from literal original sets')
+    halves = [(0xb000, 0x2282), (0x4131, 0x1108)]
+    require(all(0 <= value <= 65535 for pair in halves for value in pair), 'Constructor input exceeds exact16-bit bound')
+    require([(high << 16) | low for high, low in halves] == [solid_masks[0], liquid_masks[0]], 'Split words do not reconstruct literal masks')
     def candidate_solid(value):
         if value >= 38:
             return value <= 131
@@ -104,6 +107,9 @@ def prove(root):
             'original_liquid_ids':sorted(LIQUID), 'solid_masks':solid_masks, 'liquid_masks':liquid_masks,
             'explicit_truth_inputs':values, 'explicit_predicate_comparisons':len(values)*2,
             'all_material_ids_0_through255_checked':True,
+            'mask_constructor_literals_at_most65535_and_exact_in_float32':True,
+            'failed_large_literal_candidate':'ed6f59f642bdfc31a3c9e9b6e56746811209bfb8',
+            'Godot_translation_requires_separate_actual_execution':True,
             'signed32_partition_proof':[
                 '[-2**31,-1]: uint conversion is at least2**31; both low-ID guards fail, original enumerations and high solid range also fail.',
                 '[0,37]: every value explicitly enumerated; bitsets are independently generated from the original literal ID sets.',

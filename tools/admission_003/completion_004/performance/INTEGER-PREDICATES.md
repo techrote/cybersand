@@ -19,3 +19,9 @@ Raw receipts and logs are retained externally with the mission recovery evidence
 ## Historical discrimination
 
 The complete predecessor transcript and retained source were searched deliberately before this candidate. The earlier structured-fill if-to-switch transformation was recovered at `f790415e92c7e4c99e0474ce1c71afef56e9f31a` and rejected because ordinary complete-shader startup still failed; it is not repeated here. The subsequent cell-bound candidate was withdrawn after actual DXBC showed the baseline already contained the same loops and the balanced compiler comparison was adverse. Neither negative experiment is a premise of this candidate's acceptance.
+
+## Corrective split-word source
+
+The first large-literal candidate `ed6f59f642bdfc31a3c9e9b6e56746811209bfb8` failed actual original palette, sampling and full-history numerical controls. Its mathematical source proof and direct GLSL/Mesa screen did not pass through Godot's numeric-literal parser and do not establish renderer equivalence. Those original failures and the four Main-OFF failures remain retained.
+
+This separate corrective candidate constructs each32-bit mask from two unsigned16-bit halves before any shift/OR. Each source literal is at most65535, exactly representable as signed32 and float32; no out-of-range signed source literal enters the uint constructor. Both complete words and all guards are mathematically unchanged. The primary pinned Godot source parses an unsuffixed hex value as an integer token before assigning it to signed32 storage; actual emitted-program and pinned-engine witnesses adjudicate the earlier failure. This correction requires its own complete original numerical and workload execution and does not inherit failed-candidate acceptance.

@@ -106,7 +106,7 @@ expected[:,0]=np.isin(signed,[1,7,9,13,28,29,31,35]) | ((signed>=38)&(signed<=13
 expected[:,1]=np.isin(signed,[3,8,12,16,20,21,24,30,32,33,36])
 expected[:,2]=0;expected[:,3]=1
 predicate_programs=[];predicate_program_hashes=[]
-for code in [old,new,new.replace('uint(0xb0002282)','uint(0xb0002283)',1)]:
+for code in [old,new,new.replace('uint(0x2282)','uint(0x2283)',1)]:
  fs=head+'\n'.join(function(code,n) for n in ('is_relief_solid','is_liquid_surface'))+'\nvoid main(){int m=int(texelFetch(ids,ivec2(gl_FragCoord.xy),0).r);result=vec4(float(is_relief_solid(m)),float(is_liquid_surface(m)),0.,1.);}\n'
  s=shader(0x8B30,fs);p=progcreate();attach(p,vert);attach(p,s);link(p);ok=C.c_int();getp(p,0x8B82,C.byref(ok))
  if not ok.value:
