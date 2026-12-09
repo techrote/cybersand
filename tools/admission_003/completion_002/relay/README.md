@@ -129,3 +129,24 @@ registered filters. They may be run manually at a reviewed final source without
 changing PR state. They do not declare any pre-Ready mission gate satisfied or
 waive the resulting exact-head Ready checks. Existing outcomes at the same source
 must be consumed; the dispatcher refuses a duplicate regardless of outcome.
+
+## Completion005 retained-path checkout correction
+
+The three fixed manual routes now admit the exact workflow bytes reviewed at
+`e9c432c54b28c664edb54b3a810526f2e0993006`. Their only operational change prepares
+Git for the original retained long paths before Windows checkout. Palette retains
+its exact LF preparation; desktop preparation explicitly uses the existing
+workspace root before either checkout. All original refs, pinned actions, full
+history, LFS behavior, permissions, populations, predicates and clocks remain.
+
+| Route | Reviewed workflow SHA256 |
+| --- | --- |
+| palette-backend | `20391f7b49095f62afd9b4f8495b5f366510af1d99bd2217260385b057e4949f` |
+| gentek2048 | `48d044b3b5ce575897ee577bae77647f2858bfd02cb7837814eccba6132d1c91` |
+| desktop-packet | `740cd8ee5dcb2f476cdae7636fb30ca299264d3a996a7cce94cd89fe69d79585` |
+
+This helper checkpoint is disarmed: the prior Q request is removed. Exact
+principal source/tree leases, duplicate-run rejection, original no-input shapes
+and the recorded single-write boundary are unchanged. A separately reviewed
+request is required to execute one of the corrected original routes. Updating
+a workflow pin grants no application or physical acceptance.
